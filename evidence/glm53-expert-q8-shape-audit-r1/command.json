@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie.local-analysis-commands.v1",
+  "SPDX-License-Identifier": "MIT",
+  "gpu_run": false,
+  "source_trace_sha256": "ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee",
+  "commands": [
+    {
+      "purpose": "Stream trace CSV with Python csv.DictReader; group expert kernels and pair each main dense-Q8 GEMM with the immediately preceding activation quantizer",
+      "exit_code": 0,
+      "result": "336 IQ2, 336 Q2, 1464 main dense-Q8 calls; seven shapes; dispatch gaps 1:1104 and 2:360; zero unmatched"
+    },
+    {
+      "purpose": "Hash saved trace CSV with SHA256 while streaming it in 8 MiB blocks",
+      "exit_code": 0,
+      "result": "ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee"
+    },
+    {
+      "purpose": "Validate machine-readable audit JSON and shape count/sum/gap arithmetic",
+      "exit_code": 0,
+      "result": "audit arithmetic: OK"
+    },
+    {
+      "purpose": "Check repository diff whitespace with git diff --check",
+      "exit_code": 0,
+      "result": "no whitespace errors"
+    },
+    {
+      "purpose": "Classify long kernel dispatches by saved batch_embeddings and embedding_vector phase markers",
+      "exit_code": 0,
+      "result": "prefill long launches in chunks 1, 2, 4, 7; decode long launches at tokens 3, 7, 84"
+    },
+    {
+      "purpose": "Cross-check every recorded chunk/category duration and long dispatch duration against the saved attribution and raw CSV",
+      "exit_code": 0,
+      "result": "chunk/dispatch/decode cross-check: OK"
+    },
+    {
+      "purpose": "Join seven long GPU dispatches to HIP runtime API calls by Correlation_Id and verify every launch duration",
+      "exit_code": 0,
+      "result": "API correlation cross-check: OK; launch API durations 2575-12904 ns"
+    }
+  ]
+}

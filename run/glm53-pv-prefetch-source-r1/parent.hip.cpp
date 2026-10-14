@@ -1,0 +1,182 @@
+/* SPDX-License-Identifier: MIT */
+/* Flash sparse prefill composition using the pinned owned Qwen WMMA fragment
+ * and load bodies. Two-pass QK/statistics then PV follows the Kyojin source
+ * review, with LIE token-major state, causal IDs, F32 output and C17 scratch.
+ * No Qwen/Gufo/Kyojin executor, allocator or model state is imported. */
+#include "latent_prefill_internal.h"
+#include <hip/hip_runtime.h>
+#include <hip/hip_fp16.h>
+#include <cmath>
+#include <cstdint>
+namespace glm53_qwen_latent {
+#include "f16-fragments.inc"
+#include "f16-load.inc"
+
+/* QK reuses each query across all 64-key blocks. Match the original scaled
+ * F32-to-F16 rounding once per slice, before the key loop. */
+__global__ void narrow_scaled_query(const float *query,__half *narrowed,size_t count) {
+    size_t i=(size_t)blockIdx.x*blockDim.x+threadIdx.x;
+    if(i<count)narrowed[i]=__float2half_rn(query[i]*0.0625f);
+}
+
+/* 32 heads share gathered K. Limit each QK reduction tile to64 dimensions
+ * instead of holding512-dimensional fragments in registers. Original Qwen
+ * fragment layout: lane&15 selects an A row/B column; accumulator i stores
+ * row2*i+lane/16. Padded LDS rows retain16-byte fragment alignment. */
+__launch_bounds__(256,2) __global__ void latent_qk_stats(
+    const __half *query,const __half *latent,const int32_t *selected,
+    float *scores,float *stats,unsigned position,unsigned stride) {
+    const unsigned tid=threadIdx.x,lane=tid&31,sub=lane&15,half=lane>>4,wave=tid>>5;
+    const unsigned row=blockIdx.x,h0=blockIdx.y*32,visible=position+row+1;
+    const unsigned count=visible<=2048?visible:2051;
+    const unsigned rb=wave&1,kb=wave>>1;
+    query+=(size_t)row*64*512;selected+=(size_t)row*2051;
+    __shared__ __attribute__((aligned(16))) __half qtile[32][72],ktile[64][72];
+    __shared__ float tile[32][72];
+    __shared__ int32_t ids[64];
+    float maximum=-INFINITY,total=0;
+    const unsigned head=tid/8,segment=tid%8;
+    for(unsigned start=0;start<stride;start+=64) {
+        if(tid<64) {
+            int32_t id=start+tid<count?selected[start+tid]:-1;
+            ids[tid]=id>=0 && (unsigned)id<visible?id:-1;
+        }
+        __syncthreads();
+        v8f acc={};
+        for(unsigned d=0;d<512;d+=64) {
+            /* Each lane owns one aligned 16-byte query fragment and two key
+             * fragments. Retain the same F16 bits and WMMA reduction order. */
+            {
+                unsigned head=tid/8,offset=(tid%8)*8;
+                uint4 packed=*reinterpret_cast<const uint4 *>(
+                    query+(h0+head)*512+d+offset);
+                *reinterpret_cast<uint4 *>(&qtile[head][offset])=packed;
+            }
+            for(unsigned i=tid;i<64*8;i+=256) {
+                unsigned key=i/8,offset=(i%8)*8;
+                int32_t id=ids[key];
+                uint4 packed=make_uint4(0,0,0,0);
+                if(id>=0)packed=*reinterpret_cast<const uint4 *>(
+                    latent+(size_t)id*512+d+offset);
+                *reinterpret_cast<uint4 *>(&ktile[key][offset])=packed;
+            }
+            __syncthreads();
+#pragma unroll
+            for(unsigned k=0;k<4;++k)
+                acc=Wmma(LoadFrag(&qtile[rb*16+sub][k*16]),
+                    LoadFrag(&ktile[kb*16+sub][k*16]),acc);
+            __syncthreads();
+        }
+#pragma unroll
+        for(unsigned i=0;i<8;++i)
+            tile[rb*16+2*i+half][kb*16+sub]=acc[i];
+        __syncthreads();
+        float values[8],local_max=-INFINITY;
+#pragma unroll
+        for(unsigned i=0;i<8;++i) {
+            unsigned key=segment*8+i;
+            values[i]=ids[key]>=0?tile[head][key]:-INFINITY;
+            scores[((size_t)row*64+h0+head)*stride+start+key]=values[i];
+            local_max=fmaxf(local_max,values[i]);
+        }
+#pragma unroll
+        for(unsigned offset=1;offset<8;offset<<=1)
+            local_max=fmaxf(local_max,__shfl_xor(local_max,offset));
+        float next=fmaxf(maximum,local_max),sum=0;
+#pragma unroll
+        for(unsigned i=0;i<8;++i)
+            sum+=isfinite(values[i])?__expf(values[i]-next):0;
+#pragma unroll
+        for(unsigned offset=1;offset<8;offset<<=1)sum+=__shfl_xor(sum,offset);
+        total=total*(isfinite(maximum)?__expf(maximum-next):0)+sum;maximum=next;
+        __syncthreads();
+    }
+    if(segment==0) {
+        size_t at=((size_t)row*64+h0+head)*2;
+        stats[at]=maximum;stats[at+1]=total;
+    }
+}
+
+/* Separate PV avoids repeatedly rescaling a512-wide output accumulator.
+ * Only16 gathered values are staged at once. Both operands use the selected
+ * Qwen half fragments and F32 WMMA accumulation; final latent output is F32. */
+__launch_bounds__(256,2) __global__ void latent_pv(
+    const __half *latent,const int32_t *selected,const float *scores,
+    const float *stats,float *out,unsigned position,unsigned stride) {
+    const unsigned tid=threadIdx.x,lane=tid&31,sub=lane&15,half=lane>>4,wave=tid>>5;
+    const unsigned row=blockIdx.x,h0=blockIdx.y*32,visible=position+row+1;
+    const unsigned count=visible<=2048?visible:2051;
+    selected+=(size_t)row*2051;
+    __shared__ __half probabilities[32][24],values[512][24];
+    v8f acc[2][4]={};
+    for(unsigned start=0;start<count;start+=16) {
+        for(unsigned i=tid;i<32*16;i+=256) {
+            unsigned head=i/16,key=i%16;size_t at=((size_t)row*64+h0+head);
+            float maximum=stats[at*2],sum=stats[at*2+1];
+            float score=scores[at*stride+start+key];
+            probabilities[head][key]=__float2half_rn(
+                isfinite(maximum) && sum>0 && isfinite(score)?__expf(score-maximum):0);
+        }
+        /* 16-byte global loads are contiguous within each latent row;
+         * the padded LDS transpose feeds the B fragments directly. */
+        for(unsigned i=tid;i<16*64;i+=256) {
+            unsigned key=i/64,d=(i%64)*8;
+            int32_t id=start+key<count?selected[start+key]:-1;
+            uint4 packed=make_uint4(0,0,0,0);
+            if(id>=0 && (unsigned)id<visible)
+                packed=*reinterpret_cast<const uint4 *>(latent+(size_t)id*512+d);
+            const __half *v=reinterpret_cast<const __half *>(&packed);
+#pragma unroll
+            for(unsigned j=0;j<8;++j)values[d+j][key]=v[j];
+        }
+        __syncthreads();
+#pragma unroll
+        for(unsigned t=0;t<4;++t) {
+            v16h v=LoadFrag(&values[(wave+t*8)*16+sub][0]);
+#pragma unroll
+            for(unsigned rb=0;rb<2;++rb)
+                acc[rb][t]=Wmma(LoadFrag(&probabilities[rb*16+sub][0]),v,acc[rb][t]);
+        }
+        __syncthreads();
+    }
+#pragma unroll
+    for(unsigned rb=0;rb<2;++rb) {
+#pragma unroll
+        for(unsigned i=0;i<8;++i) {
+            unsigned head=h0+rb*16+2*i+half;
+            size_t at=(size_t)row*64+head;float maximum=stats[at*2],sum=stats[at*2+1];
+#pragma unroll
+            for(unsigned t=0;t<4;++t)
+                out[at*512+(wave+t*8)*16+sub]=isfinite(maximum) && sum>0?acc[rb][t][i]/sum:0;
+        }
+    }
+}
+}
+extern "C" int lie_glm53_qwen_latent_prefill_launch(void *opaque,
+    const lie_glm53_latent_prefill_plan *plan,const float *query,const void *latent,
+    const int32_t *selected,void *workspace,float *out) {
+    lie_glm53_latent_prefill_plan p;
+    if(!opaque || !plan || !query || !latent || !selected || !workspace || !out ||
+       lie_glm53_latent_prefill_plan_make(plan->position,plan->tokens,plan->capacity,&p,nullptr)!=LIE_OK)
+        return int(hipErrorInvalidValue);
+    hipStream_t stream=static_cast<hipStream_t>(opaque);
+    __half *narrowed=static_cast<__half *>(workspace);
+    float *scores=reinterpret_cast<float *>(static_cast<unsigned char *>(workspace)+p.score_offset);
+    float *stats=reinterpret_cast<float *>(static_cast<unsigned char *>(workspace)+p.stats_offset);
+    for(unsigned offset=0;offset<p.tokens;offset+=p.slice_tokens) {
+        unsigned n=p.tokens-offset;if(n>p.slice_tokens)n=p.slice_tokens;
+        size_t count=(size_t)n*64*512;
+        hipLaunchKernelGGL(glm53_qwen_latent::narrow_scaled_query,
+            dim3((count+255)/256),dim3(256),0,stream,query+(size_t)offset*64*512,narrowed,count);
+        hipError_t rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+        hipLaunchKernelGGL(glm53_qwen_latent::latent_qk_stats,dim3(n,2),dim3(256),0,stream,
+            narrowed,static_cast<const __half *>(latent),selected+(size_t)offset*2051,
+            scores,stats,p.position+offset,p.score_stride);
+        rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+        hipLaunchKernelGGL(glm53_qwen_latent::latent_pv,dim3(n,2),dim3(256),0,stream,
+            static_cast<const __half *>(latent),selected+(size_t)offset*2051,scores,stats,
+            out+(size_t)offset*64*512,p.position+offset,p.score_stride);
+        rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+    }
+    return int(hipSuccess);
+}

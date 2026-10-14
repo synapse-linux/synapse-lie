@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-pair-bn128-core16k-157-20261013-r1/candidate/synapse-lie-bench",
+    "--build-info"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-10-12T23:01:28.195435+00:00",
+  "gpu_masked": true,
+  "guard_error": null,
+  "observations": [
+    {
+      "cpu_c": [
+        37.125
+      ],
+      "kfd": [],
+      "mem_available": 131015983104,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T23:01:27.194153+00:00"
+    }
+  ],
+  "post_child_kfd": [
+    {
+      "cpu_c": [
+        37.125
+      ],
+      "kfd": [],
+      "mem_available": 131019268096,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T23:01:28.195405+00:00"
+    }
+  ],
+  "started_at": "2026-10-12T23:01:27.192057+00:00"
+}

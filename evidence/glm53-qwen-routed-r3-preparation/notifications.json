@@ -1,0 +1,108 @@
+{
+  "start": {
+    "prompt": "NOTIFICATION ONLY owner155/no ACK: compact r3/f15a755da95bbcbc92307cde015f5bac83e8ec5846fc483269ffdc84c9e94884, numeric0523aa10. Four remaining T33/65/1024/2048 synthetic operator cases only; T1/T8 retained, no replay. Correct test control calls existing batch SwiGLU instead of bounded scalar API; all candidate numerical bodies unchanged. Full live-mid byte comparison vs separate GPU projections, legacy FP64 threshold unchanged and exit1 for exceedances, actual4096/2048 shape/guards/maps/refusals. Fresh16:26:55:112source/bin/boot/FS pass, KFDempty CPU48.125C free113GB, original52/110474256free; frozen source archive454KB. Bound300s CPU98; collect/hash/original release/independent closure/all4 finals. No original weights/model benchmark/build/other-host/tuning/cleanup. Root .1575be81479 exact NON-USE persists.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "final": {
+    "prompt": "FINAL .155 compact r3/f15a755d: all4 remaining cases finish; full live-middle arrays match separate original GPU IQ2+Flash batch SwiGLU at T33/65/1024 and actual T2048 hidden4096/FF2048. All guards/maps/refusals/finite checks pass. Legacy FP64 remains FAIL:430 exceedances in high-amplitude T65,maxabs0.00307465; other three cases zero. Child1/runner1 retained, no threshold relaxation or model-quality claim. Release16:27:36.772758 SHA6acda2ae3ead3af75ef273acd40c802aa1276ab5bec36101a6a7a26f698263ca; collection9c97a51df08f543f101d055027fb2e4e32092f4e578e65e34be57c6f69535c8c. Strong16:29:20.969027 confirms owner/child/group gone,KFDempty,hashes,original52/110474256free. No live GLM GPU handle/lease/window; owner155 persists. Preparing opt-in C17 graph connection and original-model diagnostic under owner's prior performance-even-with-numerical-flags instruction. No other-host scope; .1575be81479 NON-USE persists.",
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  }
+}

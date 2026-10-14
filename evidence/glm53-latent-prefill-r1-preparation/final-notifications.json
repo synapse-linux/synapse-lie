@@ -1,0 +1,59 @@
+{
+  "threads": [
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d",
+    "01a0fb73-1367-7313-b771-6e721a4155bc"
+  ],
+  "prompt": "Chiusura .155 glm53-latent-prefill-functional-155-r1/piano1637fc48: child/runner0,4 casi GPU passati,600 output FP64/max4.478e-6,0 fuori soglia. Split32+33 byteexact; casoT2048/pos16K confronta DSA completo .950936s coppie originali\u2192.412190s WMMA, stato/cache/seletti bitexact, maxdelta5.679e-6,0 fuori soglia. Tempi componenti diagnostici, no modello/bench/performance canonica. CPU78.625C. Release19:10:23.060309/SHA381e3a6c,collectioncbef22a0,strong19:11:10.453261:147 fonti/hash verificati,processi/gruppo ritirati,KFDempty,originale52:110474256free. OWN GPU/lease/job/waiter NONE; owner .155 persistente, nessun altrohost.",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ]
+}

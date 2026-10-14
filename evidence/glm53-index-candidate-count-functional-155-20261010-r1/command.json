@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-candidate-diag-local/test_glm53_index_wmma_gpu",
+    "--candidate-count-only"
+  ],
+  "environment": {
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "instrumentation": "none",
+  "exit_code": 2,
+  "guard_reason": null,
+  "cpu_peak": 47.625,
+  "finished": "2026-10-10T01:15:49.985175+00:00"
+}

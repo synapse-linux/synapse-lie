@@ -1,0 +1,104 @@
+{
+  "schema": "synapse-lie.glm53-long-context-timeout-preflight.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "CPU-only CLI parser/input/maximum-timeout check on the exact measured opt-in binary with a deliberately missing model; no GPU or model forward",
+  "binary_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+  "timeout_ms": 3600000,
+  "steps": [
+    {
+      "label": "128k",
+      "prompt_tokens": 131072,
+      "context_capacity": 131200,
+      "tokens_file_sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/run/glm53-lossless-rate-157-r1/bench-ready/lossless-head64",
+        "--suite",
+        "core",
+        "--model",
+        "/tmp/glm53-long-context-timeout-preflight-no-such-model.gguf",
+        "--tokens-file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-long-context-timeout-preflight-r1/128k.jsonl",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "3600000",
+        "--kv-cache-ram-mb",
+        "0"
+      ],
+      "actual_exit_code": 1,
+      "events": [
+        "identity",
+        "failed"
+      ],
+      "failure": {
+        "event": "failed",
+        "exit_code": 1,
+        "error": "core readiness failed"
+      },
+      "output_sha256": "6f5eecbeabcda895eae4edffaea60fe87df1f387ae9cbe531c2f381b33bbc09f",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "256k",
+      "prompt_tokens": 262144,
+      "context_capacity": 262272,
+      "tokens_file_sha256": "857b7d22cb0630597d2def243434ae2191acea8576d87bea323d3a73a7a9a4df",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/run/glm53-lossless-rate-157-r1/bench-ready/lossless-head64",
+        "--suite",
+        "core",
+        "--model",
+        "/tmp/glm53-long-context-timeout-preflight-no-such-model.gguf",
+        "--tokens-file",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-existing-bench-input-262144-r1/physical-ids.json",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-long-context-timeout-preflight-r1/256k.jsonl",
+        "--context",
+        "262272",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "3600000",
+        "--kv-cache-ram-mb",
+        "0"
+      ],
+      "actual_exit_code": 1,
+      "events": [
+        "identity",
+        "failed"
+      ],
+      "failure": {
+        "event": "failed",
+        "exit_code": 1,
+        "error": "core readiness failed"
+      },
+      "output_sha256": "f34a8e4f013d9976a9a5871841a61eec4aea27f327cd7ed9b5fc5a6d4ab71b0f",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "gpu_run": false,
+  "model_forward": false,
+  "performance_qualification": false
+}

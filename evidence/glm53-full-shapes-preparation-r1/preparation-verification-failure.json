@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-08T13:22:52.538505+00:00",
+  "actual_exit_code": 1,
+  "stage": "local preparation receipt verification",
+  "error": "KeyError: 'source_sha256'",
+  "source": "first verifier expected wrong frozen benchmark manifest key",
+  "writes_before_error": [
+    "config/glm53-full-shapes-preparation.json updated unadmitted document SHA only"
+  ],
+  "GPU_run": false,
+  "original_weight_access": false,
+  "remote_access": false
+}

@@ -1,0 +1,25 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "root_q2": "Frozen plan-bound NON USE request to be queued; no peer read ACK claimed before receipt."
+  },
+  "plan_sha256": "b75fe65ea5dda6e678a3a7c2a6c46e18b36d4cbdc30824b47d9b34242595f7d3",
+  "predecessor": {
+    "no_active_job_or_lease": true,
+    "release_sha256": "573a8d54ff0f6d608c1d9f1a0d0190c1550bc11339261b4110fb9d375bac6c1c",
+    "run_id": "glm53-iq2-act-fragment-core16k-157-20261013-r1",
+    "strong_closure_sha256": "3cb15ee8b9ec808e08834dd314e0ecd5ca6ea17af8b51e0d3b2ed4fe7a90f125"
+  },
+  "run_id": "glm53-iq2-act-fragment-v2-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user authorization to follow Kyojin roadmap and test GLM on .157 when free; explicit user direction to avoid repetitive peer permission requests. Prior GLM IQ2 screen is strongly closed, five-FD released and externally verified. Request exact Q2 NON USE for this frozen v2 window; live five-original-FD/KFD/registry/model barriers remain mandatory. No future grant.",
+    "explicit": true,
+    "plan_sha256": "b75fe65ea5dda6e678a3a7c2a6c46e18b36d4cbdc30824b47d9b34242595f7d3",
+    "run_id": "glm53-iq2-act-fragment-v2-core16k-157-20261013-r1",
+    "scope": "One isolated original-GLM Q2 v2 IQ2 activation-fragment prefill screen: saved equivalent OFF control and revised ON binary, four C1 AR core16K requests ABBA, physical16384/context16512/chunk2048/TG128/cache0. Source revision is contained in the compile-time ON branch; non-target device instruction streams audited equivalent. Five original FDs before stage, masked preflights, collection/hash/independent CPU review/strong closure under FDs, release and external retirement. No build/install/conversion/model hash/tuning/service/container/Terminal Bench/foreign cleanup/future grant."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source_archive_sha256": "1b606aac5a5fcefa3612873df5fc7d22462ee6ac036faa173b8bf706ef8d2877",
+  "source_files": 547,
+  "source_members_verified": true,
+  "raw_archive_sha256": "58f8f2792ff272d00ba630f0b895be83593e4f45ad433f186349412fb66dd4c0",
+  "raw_archive_bytes": 14991264,
+  "raw_bytes": 154958376,
+  "raw_files": {
+    "glm53-latent-16k-trace_kernel_stats.csv": "1d8adaa566100d755a4e463705b0e58138c308780f4f675702fcb3954c697940",
+    "glm53-latent-16k-trace_kernel_trace.csv": "223d5b65994a18fc1f92162fde12250284f22d62d654f216bd65c4d49b72c7e8",
+    "glm53-latent-16k-trace_hip_api_stats.csv": "645e4613201833400924d502eaad141b7dd5ef69a42b8cf2478808cd33ae8dfc",
+    "glm53-latent-16k-trace_hip_api_trace.csv": "1ceb2a8e8b49eb12cd23f08e36e6cfe621751f7bec157806e0899ddda52cbbe4",
+    "glm53-latent-16k-trace_memory_copy_stats.csv": "4edda1f066e7499b8de0a844dd75fcb2cec20a4b8c937c06e7477d934e44134f",
+    "glm53-latent-16k-trace_memory_copy_trace.csv": "2c8f6e3aba83c96c903b16835743bfcf5fc9a13ad2cb57c56c76f206896f6a0c",
+    "glm53-latent-16k-trace_memory_allocation_stats.csv": "70b416dc05f8bab44ebc4c140d223acffa4d7e3bd9898b6f562063990adf5a87",
+    "glm53-latent-16k-trace_memory_allocation_trace.csv": "2e1c1778d0ebec4662d273f1f39903738b8d954f5a56bd5ccdc3aff925af8555",
+    "glm53-latent-16k-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-latent-16k-trace_domain_stats.csv": "77e0e3bcb436266e43c15718d67f71e903dcd22b5b1a63ed24156b7d6d13ac99"
+  },
+  "raw_members_verified": true,
+  "original_CSVs_retained": true
+}

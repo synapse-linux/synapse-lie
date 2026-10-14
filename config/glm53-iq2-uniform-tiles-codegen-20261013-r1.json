@@ -1,0 +1,76 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate": {
+    "binary_bytes": 3704616,
+    "binary_sha256": "ec08017bd001b929f7a3ae7c486b0181511ba0abf357e65b879df68f9132d197",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg4356c7652f56",
+    "build_info_exit_code": 0,
+    "device_image_sha256": "2e013fb33e68b21598b844574090d8c3bbef8aea48d71b957b5b52db1ace9552",
+    "object_sha256": "2047dfaaa78e4b02ae523b51bf6bd3bc99286634ea854ae9d14597df2fb125a9"
+  },
+  "changed_body_symbols": [
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 256, 64, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 64, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+  ],
+  "control": {
+    "binary_bytes": 3704616,
+    "binary_sha256": "6d03e060ccd6c030d8bb64ad75116ac34d5733cb56b77c8ebb5f3d04069dfabf",
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfgc67eddb6ae4c",
+    "build_info_exit_code": 0,
+    "device_image_sha256": "6e7532dd23938bb41b67aa4ab1902260c0dfca64eefe1d8bffa448496fb137eb",
+    "object_sha256": "518f6abe130a3305a23eba9cce34baa417b89fddb9278084797e4eb48ed72e46"
+  },
+  "interpretation": "Only the selected paired original-IQ2 BM128/BN128 opcode/resource signature changes. Two other IQ2 bodies differ only in relocation bytes. The uniform schedule stores zero-padded activation rows and executes all eight token tiles for short buckets; output emission remains guarded. Static resource counts do not prove request throughput.",
+  "opcode_or_resource_changed_symbols": [
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+  ],
+  "option_delta": {
+    "LIE_GLM53_IQ2_UNIFORM_TILES": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "routed_function_count": 12,
+  "schema": "synapse-lie.glm53-iq2-uniform-tiles-codegen.v1",
+  "selected_kernel": {
+    "candidate": {
+      "body_sha256": "b06652088627a2c4b08d4f50cd6c6957d16b656d4c03325609b6547a9ffd17d9",
+      "bytes": 19456,
+      "opcode_sequence_sha256": "ce1838210f4fe32c3b897a89796ef2bcc6ab05720497ad44eb5d8ed9c8446d24",
+      "resources": {
+        "group_segment_fixed_size": 42240,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 32,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 189,
+        "vgpr_spill_count": 0
+      },
+      "static_ds_load": 102,
+      "static_global_load": 44,
+      "static_scratch_load": 0,
+      "static_scratch_store": 0,
+      "static_wmma": 32
+    },
+    "control": {
+      "body_sha256": "ccb2378c296f0012150b9791f89cca4a59ef067b5be4c78192e31fda17bfd212",
+      "bytes": 19792,
+      "opcode_sequence_sha256": "843ac39ef38e2aed662811974c9a5e52ebbfad8935c8308d687eb1e77986a2df",
+      "resources": {
+        "group_segment_fixed_size": 42240,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 42,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 143,
+        "vgpr_spill_count": 0
+      },
+      "static_ds_load": 102,
+      "static_global_load": 44,
+      "static_scratch_load": 0,
+      "static_scratch_store": 0,
+      "static_wmma": 32
+    },
+    "symbol": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+  },
+  "unchanged_selected_parent_sha256": true
+}

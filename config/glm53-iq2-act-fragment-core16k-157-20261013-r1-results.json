@@ -1,0 +1,93 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 13.565868856972234,
+      "decode_tps": 13.56586878421558,
+      "prefill_per_request_median_tps": 432.71987763017034,
+      "prefill_tps": 432.71987682672335
+    },
+    "control": {
+      "decode_per_request_median_tps": 13.563897701161336,
+      "decode_tps": 13.563897636596169,
+      "prefill_per_request_median_tps": 437.2362972961745,
+      "prefill_tps": 437.23491224220703
+    }
+  },
+  "build_pair_sha256": "9650e7f7138cd7841f9692ea768f9b2317379f31a736e9e938de43974a05f305",
+  "candidate_delta_percent": {
+    "decode_percent": 0.014532309755077577,
+    "prefill_percent": -1.0326337831372823
+  },
+  "candidate_source_issue": "Full-row-group fast path plus partial-row fallback emits 56 vs 32 static WMMA and raises VGPR from155 to203, with unchanged LDS35072 and no spills. This static difference does not establish why whole-request PP slowed.",
+  "collection_hash_count": 38,
+  "comparison_basis": "Original antirez GLM Q2, matched physical 16384 token IDs, C1 AR/no MTP, context16512/chunk2048/TG128/cache off, same source and named composition; sole build delta IQ2_ACT_FRAGMENT_PIPELINE OFF->ON; PV_LDS_DOUBLE and IQ2_SCALE_REUSE ON in both arms. Two requests per arm, ABBA.",
+  "external_post_release_passed": true,
+  "external_registry_sha256": "9dda169170db0cf378c4fb161acbc8d5a6484e1d59e16f61a775a8f065476274",
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "passed": true,
+  "plan_sha256": "7734b7d01070997591cd31ecedd9a84bdba141dbd44ee219b1578907ba30e86d",
+  "promotion": "OFF: two candidate PP samples below both controls; unchanged decode dispatch effectively flat; preserve Kyojin fragment idea for a less register-heavy port.",
+  "quality_gate_used": false,
+  "release_sha256": "573a8d54ff0f6d608c1d9f1a0d0190c1550bc11339261b4110fb9d375bac6c1c",
+  "run_id": "glm53-iq2-act-fragment-core16k-157-20261013-r1",
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "10228552fc1fb2295fe5a10bc7b7c1d05a09e76d51c5dcec53127032b5cf6465",
+      "decode_calls": 128,
+      "decode_ns": 9434753357,
+      "decode_tps": 13.566862339335238,
+      "finish": "length",
+      "first_token_ns": 39140820947,
+      "output_tokens": 128,
+      "prefill_ns": 37861200497,
+      "prefill_tps": 432.73852347334355,
+      "total_ns": 48872978433
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "81fa498bce6d1413b733f3fdc8f2150996da7b21ac0e005780576627ca94c91a",
+      "decode_calls": 128,
+      "decode_ns": 9436135347,
+      "decode_tps": 13.564875374609228,
+      "finish": "length",
+      "first_token_ns": 39150411234,
+      "output_tokens": 128,
+      "prefill_ns": 37864463506,
+      "prefill_tps": 432.70123178699714,
+      "total_ns": 48887309645
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "57eaa218f574d83fc90151063285f3d2b15d8b6b9d506d103dfdf8b7bc9539fa",
+      "decode_calls": 128,
+      "decode_ns": 9437466617,
+      "decode_tps": 13.562961883163608,
+      "finish": "length",
+      "first_token_ns": 52953145717,
+      "output_tokens": 128,
+      "prefill_ns": 37405154592,
+      "prefill_tps": 438.01449769984686,
+      "total_ns": 62689612000
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "294260a4c0baa0e146e509c8993b89e4fa7eab576c93de9ef08e78cd001ef330",
+      "decode_calls": 128,
+      "decode_ns": 9436164463,
+      "decode_tps": 13.564833519159064,
+      "finish": "length",
+      "first_token_ns": 38829486700,
+      "output_tokens": 128,
+      "prefill_ns": 37538540622,
+      "prefill_tps": 436.45809689250206,
+      "total_ns": 48596192101
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-act-fragment-core16k-results.v1",
+  "source_commit": "b16131f805d206e3eac1fc79f49cfb36dd88ba90",
+  "strong_closure_sha256": "3cb15ee8b9ec808e08834dd314e0ecd5ca6ea17af8b51e0d3b2ed4fe7a90f125",
+  "workload_exit_code": 0
+}

@@ -1,0 +1,72 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-reopened-control16k-155-20261010-r1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "d2de506cfc662d34d7947f783e8e6c5afaa3a4a2ae0b1c729d91f01a112d9057",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 1200,
+  "command": [
+    ".deps/glm53-index-dpp-cap256-candidate-r1/synapse-lie-bench",
+    "--suite",
+    "core",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    ".deps/glm53-source-import-functional-155-r1/physical-ids.json",
+    "--context",
+    "32768",
+    "--chunk",
+    "2048",
+    "--users",
+    "1",
+    "--tg",
+    "128",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--timeout-ms",
+    "900000",
+    "--kv-cache-ram-mb",
+    "0",
+    "--output",
+    "evidence/glm53-reopened-control16k-155-20261010-r1/bench.jsonl"
+  ],
+  "executable_sha256": "6caffe506d309da53163c1411822b17ec85cdbff8f64161405b084594b317b0c",
+  "environment": {},
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    }
+  },
+  "host_checks": [],
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "scope": "First canonical 16K C1/TG128 .155 rate for the saved DPP/cap256 baseline; unchanged binary, no rebuild. Same physical IDs/chunk2048/context32768/cache0/warmup0 as candidate comparisons. No .157 use.",
+  "source": {
+    "tools/run-glm53-gpu-155.py": "55165e046d734a2951ce47088069291937e65b989f04590b94af24c7b9800677",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    ".deps/glm53-source-import-functional-155-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    ".deps/glm53-index-dpp-cap256-candidate-r1/CMakeCache.txt": "aec9d75b0e422f4007a2c0e9983c0e9e2329a2db0f5a1dfaa33836bb23ba9138",
+    "evidence/glm53-reopened-preparation-20261010-r1/preflight.json": "b0292d3037e6da0ab650ddb59775f1dc7744095525d176785179ce19dce9aa52",
+    "evidence/glm53-iq2-wave-pipeline-numeric-155-20261010-r1/strong-closure.json": "990fe231452a22c677c07075ec41df39c1ecad7f132806a5b6c9b69d968ba779"
+  },
+  "performance_evidence": true,
+  "task_quality_assessed": false,
+  "preparation_memory": {
+    "MemTotal": 134149505024,
+    "MemAvailable": 115094327296
+  }
+}

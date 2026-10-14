@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-10T06:00:03.154589+00:00",
+  "message": "GLM .155: combined 16K window glm53-matrix-iq2-wave-core16k-155-20261010-r1 strongly closed exit0; release SHA256 b9bfede52385bc42199c849a7e827f4cbfdae021e1251981fe203cee10d51311. PP274.628950, TG10.300112, all128 output IDs match the BF16/router arm. Next .155-only existing canonical 128K point: glm53-matrix-iq2-wave-core128k-155-20261010-r1 frozen plan SHA256 526b8eb547af5b9206afb2560b05feb2ac37ce45beeeced1bd6089f7b794c1c4. Same unchanged131072 physical IDs/64x2048/capacity131200/C1/TG128/cache0, timeout1200s, fresh original lease. Historical same-host parent retained, not rerun. No .157 stage/job/FD/lease/reservation/waiter or future grant. .155 is owner-reserved to GLM; notification only.",
+  "deliveries": [
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "exit_code": 0,
+      "stdout": "Queued message 01a12465-a30f-7fd1-84d3-451c097691ef for thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "exit_code": 0,
+      "stdout": "Queued message 01a12465-a32e-7621-9a60-6c95ff9b8c69 for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "exit_code": 0,
+      "stdout": "Queued message 01a12465-a34f-7292-b1d4-4856950af35a for thread 01a0fb73-1367-7313-b771-6e721a4155bc.\n",
+      "stderr": ""
+    }
+  ]
+}

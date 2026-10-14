@@ -1,0 +1,104 @@
+{
+  "schema": "synapse-lie.glm53-frozen-bundle-diff.v1",
+  "gpu_run": false,
+  "model_opened": false,
+  "remote_stage": false,
+  "method": "Copy the five SHA-verified frozen executables to a temporary local run directory; extract gfx1151 bundles with llvm-objdump --offloading, hash each bundle, then remove temporary copies and bundles.",
+  "plan_sha256": "9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a",
+  "binaries": {
+    "all-imports": {
+      "executable_sha256": "ccacfcf58610cd2f39bd1ca0da32c9f806f887fc4d114ab2171f59e70de7319c",
+      "gfx1151_bundle_sha256": [
+        "8afc177da2f8accce2072ff8b16536b73a7fb952b2902104a1ee71c5928ae787",
+        "2cd2c9d97466383abbf50b8330f68cfa835cac96145465d9fd884e3cd9e4a0f2",
+        "da794d7f452b27bdf6e8dfe622eb4b2979e91cd5199c2c770fda5813444811a8",
+        "28ffa032bfe49724ba236b5e700bdf083305e0df80a035d7acdc0b339462d326",
+        "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439",
+        "6631e10b6e51217528a9909d675efd0187e06b74fc1e07b85be213d18f7490cd",
+        "85ce375a90fc6b998ee78dcec8258837a3906c932fbdd88b94dddd83d5aded60",
+        "dd73aa4accab11052c0680b8cc4af15009e68300decdb169aade06951051fb34",
+        "808973376dcc74eaffcf1c564844b94d5a0afd26c97ba0d0075b72988217937a",
+        "896f1152ad170fd8a054835d491a63a6859121ce42e8568d48aa7f6c6250954f"
+      ]
+    },
+    "lossless-head64": {
+      "executable_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+      "gfx1151_bundle_sha256": [
+        "636bcef83d1dbb803a8b9262513a0f6b706a12f8834d115dd4fdca01b3083653",
+        "2cd2c9d97466383abbf50b8330f68cfa835cac96145465d9fd884e3cd9e4a0f2",
+        "da794d7f452b27bdf6e8dfe622eb4b2979e91cd5199c2c770fda5813444811a8",
+        "079aae18d9d59f4dbd962ee215ad991ec1d970e33546344b372ac481e72982c4",
+        "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439",
+        "6631e10b6e51217528a9909d675efd0187e06b74fc1e07b85be213d18f7490cd",
+        "85ce375a90fc6b998ee78dcec8258837a3906c932fbdd88b94dddd83d5aded60",
+        "dd73aa4accab11052c0680b8cc4af15009e68300decdb169aade06951051fb34",
+        "2da74c53a5c574945bc9a90ea0713a6b632cf6fed0117694cc7e3bb7133eebfe",
+        "896f1152ad170fd8a054835d491a63a6859121ce42e8568d48aa7f6c6250954f"
+      ]
+    },
+    "lossless-imports": {
+      "executable_sha256": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd",
+      "gfx1151_bundle_sha256": [
+        "636bcef83d1dbb803a8b9262513a0f6b706a12f8834d115dd4fdca01b3083653",
+        "2cd2c9d97466383abbf50b8330f68cfa835cac96145465d9fd884e3cd9e4a0f2",
+        "da794d7f452b27bdf6e8dfe622eb4b2979e91cd5199c2c770fda5813444811a8",
+        "079aae18d9d59f4dbd962ee215ad991ec1d970e33546344b372ac481e72982c4",
+        "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439",
+        "6631e10b6e51217528a9909d675efd0187e06b74fc1e07b85be213d18f7490cd",
+        "85ce375a90fc6b998ee78dcec8258837a3906c932fbdd88b94dddd83d5aded60",
+        "dd73aa4accab11052c0680b8cc4af15009e68300decdb169aade06951051fb34",
+        "808973376dcc74eaffcf1c564844b94d5a0afd26c97ba0d0075b72988217937a",
+        "896f1152ad170fd8a054835d491a63a6859121ce42e8568d48aa7f6c6250954f"
+      ]
+    },
+    "numeric-head64": {
+      "executable_sha256": "b41cb22a17220b3fff967b55b8065ac819a8e317c8c37866cfea853d2ae511d9",
+      "gfx1151_bundle_sha256": [
+        "636bcef83d1dbb803a8b9262513a0f6b706a12f8834d115dd4fdca01b3083653",
+        "2cd2c9d97466383abbf50b8330f68cfa835cac96145465d9fd884e3cd9e4a0f2",
+        "da794d7f452b27bdf6e8dfe622eb4b2979e91cd5199c2c770fda5813444811a8",
+        "079aae18d9d59f4dbd962ee215ad991ec1d970e33546344b372ac481e72982c4",
+        "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439",
+        "6631e10b6e51217528a9909d675efd0187e06b74fc1e07b85be213d18f7490cd",
+        "85ce375a90fc6b998ee78dcec8258837a3906c932fbdd88b94dddd83d5aded60",
+        "dd73aa4accab11052c0680b8cc4af15009e68300decdb169aade06951051fb34",
+        "2da74c53a5c574945bc9a90ea0713a6b632cf6fed0117694cc7e3bb7133eebfe",
+        "896f1152ad170fd8a054835d491a63a6859121ce42e8568d48aa7f6c6250954f"
+      ]
+    },
+    "saved-index-control": {
+      "executable_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+      "gfx1151_bundle_sha256": [
+        "70dae9b0cef1e14c0956f39be0d16b6e37908ce1b46395ce7a8361d72437115b",
+        "2cd2c9d97466383abbf50b8330f68cfa835cac96145465d9fd884e3cd9e4a0f2",
+        "da794d7f452b27bdf6e8dfe622eb4b2979e91cd5199c2c770fda5813444811a8",
+        "8c5ff731e4e1378cb66d2377a577fa8df42b2af06b06a299077b1213e020f4e7",
+        "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439",
+        "6631e10b6e51217528a9909d675efd0187e06b74fc1e07b85be213d18f7490cd",
+        "85ce375a90fc6b998ee78dcec8258837a3906c932fbdd88b94dddd83d5aded60",
+        "dd73aa4accab11052c0680b8cc4af15009e68300decdb169aade06951051fb34",
+        "8cea7256f1a3a8db92c8ea187a849c47b069767444481dcd2642e00583f070dd",
+        "896f1152ad170fd8a054835d491a63a6859121ce42e8568d48aa7f6c6250954f"
+      ]
+    }
+  },
+  "changed_bundle_indices_vs_lossless": {
+    "all-imports": [
+      0,
+      3
+    ],
+    "lossless-head64": [
+      8
+    ],
+    "lossless-imports": [],
+    "numeric-head64": [
+      8
+    ],
+    "saved-index-control": [
+      0,
+      3,
+      8
+    ]
+  },
+  "bundle_indices_describe_modules_not_per_kernel_changes": true
+}

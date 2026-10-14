@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-12T18:38:21.562713+00:00",
+  "plan_sha256": "315a9a434517306896548f4ea89e8853ba987f41ba4a3226151a59f360898f81",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-oct11-profile-core16k-157-20261012-r4",
+  "runner_sha256": "a8ca4de4f97f795a4340f95ad2948d817244b6e30ddd4c511f668394e2ce1e16",
+  "scope": "Only the rebuilt Oct-11 full Kyojin profile binary on original antirez GLM-5.3-Flash Q2: four saved-binary C1 AR requests in sequence; physical IDs16384; context16512; chunk2048; TG128; cache0; warmups0; output limit128. No MTP, build, install, model hash/conversion, tuning, HTTP/server, Terminal Bench, containers, foreign cleanup or model changes. Two GPU-masked build-info preflights. Five original FDs before stage through collection/hash, independent CPU review, strong workload closure/two scans, FD release and external keeper verification. Stop on first command failure. No future grant."
+}

@@ -1,0 +1,34 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "coordination_requests": [
+    {
+      "queue_id": "01a130f0-69d0-7021-b2e2-807c446237af",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "scope_sha256": "4e175acf030240fe7fb46a1621cd37fa6ed904c064451d7b9a4f6b3d24a9b901",
+      "delivery_status": "queued",
+      "read_acknowledged": false
+    }
+  ],
+  "current_ownership": {
+    "job": false,
+    "stage": false,
+    "fd": false,
+    "lease": false,
+    "waiter": false,
+    "reservation": false
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": [],
+  "plan_sha256": "4e175acf030240fe7fb46a1621cd37fa6ed904c064451d7b9a4f6b3d24a9b901",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "status": "authorized_by_user_pending_runtime_five_fd_admission",
+  "user_authorization": {
+    "explicit": true,
+    "basis": "Direct user instruction: benchmark GLM on .157 whenever free; isolate each optimization to its favorable phase. This window measures HC_FUSED_DECODE at 128K ABBA.",
+    "plan_sha256": "4e175acf030240fe7fb46a1621cd37fa6ed904c064451d7b9a4f6b3d24a9b901",
+    "run_id": "glm53-hc-fused-decode-core128k-157-20261012-r1",
+    "scope": "Four canonical original-antirez GLM-5.3-Flash Q2 C1 requests, 128K physical prompt, ABBA control/candidate/candidate/control, no MTP, no quality gate; exclusive live five-FD runtime admission required."
+  }
+}

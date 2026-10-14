@@ -1,0 +1,35 @@
+{
+  "scope": "glm53-mmq-functional-r1",
+  "declarations": [
+    {
+      "thread": "01a0fb43-105f-7bc3-98b8-84d12528db0d",
+      "scope": "glm53-mmq-functional-r1",
+      "plan_sha256": "eb76f7bb72c376095e4dc0a839a579ba2ba6cdae7056a7c2af3dc7f4abb53322",
+      "declaration": "CURRENT OWN ALL NONE; specific .155 NON-USE/no intent through child, collection/hash, independent strong closure, original lease release and all4 notifications; no .155 operation or lease acquisition planned; not fresh admission/future ownership",
+      "source": "received directed peer message"
+    },
+    {
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "scope": "glm53-mmq-functional-r1",
+      "plan_sha256": "eb76f7bb72c376095e4dc0a839a579ba2ba6cdae7056a7c2af3dc7f4abb53322",
+      "declaration": "CURRENT specific .155 NON-USE/no intent through collection/hash/independent closure/original release/all4notifications; Q2 OWN .157 ONLY, outside .157 no processes/handles/leases/windows/waiters/reservations/intent; fresh global/original EXNB/in-lease and owner scope required",
+      "source": "received directed peer message"
+    },
+    {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "scope": "glm53-mmq-functional-r1",
+      "plan_sha256": "eb76f7bb72c376095e4dc0a839a579ba2ba6cdae7056a7c2af3dc7f4abb53322",
+      "declaration": "In direct reply to exact proposal: no .155 job/client/build/handle/lease/waiter/reservation/current plan; no conflict; will not start .155 activity; not admission/reservation; global preflight/original lease/verified closure required",
+      "source": "read_thread latest completed direct response 01a11b2f-5ddc-7e21-85ca-b1ff88f134cc"
+    },
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "scope": "glm53-mmq-functional-r1",
+      "plan_sha256": "eb76f7bb72c376095e4dc0a839a579ba2ba6cdae7056a7c2af3dc7f4abb53322",
+      "declaration": "CURRENT specific .155 GPU NON-USE/no-intent through31 synthetic cases/120s child, collection/hash, independent closure, originallease52/110474256 release/all4notifications; no root .155 GPU job/lease/window/waiter/reservation/planned build/model/GPU use; local coordinator observes only .161 job; OWN .161 ONLY; fresh .155 global/originalEXNB/in-lease mandatory; no GPU admission or future ownership",
+      "source": "received directed peer message and matching completed send in current read_thread"
+    }
+  ],
+  "admission_granted": false,
+  "future_grant": false
+}

@@ -1,0 +1,120 @@
+{
+  "start": {
+    "prompt": "NOTICE .155 owner-reserved new GLM scope: glm53-qwen-routed-model-155-r1 plan6af67879035bdb37, binaryb6182d1a,478 frozen files; boot0313add9/FS24ff5532/original lease52:110474256. Fresh16:41:04UTC global KFDempty, original leasefree, previous R3 supervisor/child/group retired, model6stats unchanged. One existing lie-bench on original FlashQ2 physical2048/chunk2048/cap4096/C1/greedy/TG128/cache0/warm0/reps1 plus same installed ROCm trace;1200s CPU98. New Qwen compact pairedIQ2/scaledQ2 prefill graph, decode unchanged. Synthetic GPU fusion bytes exact; FP64 high-amplitude failures retained, experimental output drift allowed/reported, no quality/performance qualification. Notification only per owner e934d94b; no ACK. OWN NONE .157/.161/.158/TB, no clients/leases/waiters/intents there. Fresh runner guards precede admission; all4 closure follows.",
+    "recipients": [
+      "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "01a0fb43-105f-7bc3-98b8-84d12528db0d",
+      "01a0fb73-1367-7313-b771-6e721a4155bc"
+    ],
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  },
+  "final": {
+    "prompt": "FINAL .155 RELEASE glm53-qwen-routed-model-155-r1 /6af67879035bdb37: original FlashQ2 lie-bench child0/runner0. Release16:42:17.202208UTC SHA620b9d56c6b3e7f2, collectionce3f12ab903786db. Independent strong16:42:28.170579UTC verifies supervisor3052482/start491943125, child3052494/start491943131 and whole group retired, global KFDempty, all artifacts hashes, unchanged model6stats, original52:110474256 leasefree. New pairedIQ2/scaledQ2 prefill graph executed under exact2048/chunk2048/C1/greedy/TG128 settings; output/trace analysis follows offline, no quality or .157 performance claim. OWN NONE .155/.157/.161/.158/TB: no live job/handle/lease/waiter/reservation/queued GPU intent. Any later slice is a fresh automatic .155 owner-reserved window.",
+    "recipients": [
+      "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "01a0fb43-105f-7bc3-98b8-84d12528db0d",
+      "01a0fb73-1367-7313-b771-6e721a4155bc"
+    ],
+    "results": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+            }
+          ],
+          "isError": false
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+            }
+          ],
+          "isError": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-12T21:54:07.528462+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "event": "window_admit",
+  "label": "glm53-pv-lds-double-core16k-157-20261012-r2",
+  "owner": "synapse-lie-glm",
+  "plan_sha256": "65b286c3ec560a61c93127c03b92dcf31d1aa945a6acecbc99f3e27b39d73f8d",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-pv-lds-double-core16k-157-20261012-r2/evidence/admission.json",
+  "supervisor": {
+    "pgrp": 1029139,
+    "pid": 1029142,
+    "start": 40167984,
+    "state": "R"
+  }
+}

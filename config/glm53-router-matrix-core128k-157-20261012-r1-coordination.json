@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "q2_root": {
+      "queued_message": "01a12dec-ab39-76f1-a8b5-eaea54c9140b",
+      "read_ack": false,
+      "scope": "same frozen 128K router matrix plan; no GPU stage yet"
+    }
+  },
+  "plan_sha256": "a9a48ee117f194a524a65c4d6527f460e1bd914c0bd078003f1d6b651fdf1ea8",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: test GLM prefill/decode improvements on .157 when free, including 128K context and separate small increments. This window repeats the isolated ROUTER_MATRIX prefill gain at128K after Q2 handover.",
+    "explicit": true,
+    "plan_sha256": "a9a48ee117f194a524a65c4d6527f460e1bd914c0bd078003f1d6b651fdf1ea8",
+    "run_id": "glm53-router-matrix-core128k-157-20261012-r1"
+  }
+}

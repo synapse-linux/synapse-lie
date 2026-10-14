@@ -1,0 +1,189 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "profile": {
+      "bytes": 3280656,
+      "path": "run/glm53-oct11-profile-rebuild-20261012/synapse-lie-bench",
+      "profile_sha256": "6d2bbd3606cfd5bae3fa05cc543f110e51253be091f1e743ab0965f1b5ab149e",
+      "profile_source_commit": "59e8845b8c97e636799dd9386f9450ba4cb9d53d",
+      "sha256": "4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c",
+      "staged_path": "candidate/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--kernel-trace",
+        "--hip-runtime-trace",
+        "--memory-copy-trace",
+        "--scratch-memory-trace",
+        "--stats",
+        "--output-format",
+        "csv",
+        "--output-directory",
+        "evidence/trace-a",
+        "--output-file",
+        "trace",
+        "--",
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-a.jsonl"
+      ],
+      "tag": "profile-a"
+    },
+    {
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--kernel-trace",
+        "--hip-runtime-trace",
+        "--memory-copy-trace",
+        "--scratch-memory-trace",
+        "--stats",
+        "--output-format",
+        "csv",
+        "--output-directory",
+        "evidence/trace-b",
+        "--output-file",
+        "trace",
+        "--",
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-b.jsonl"
+      ],
+      "tag": "profile-b"
+    }
+  ],
+  "coordination_file": "config/glm53-prefill-kernel-costs-core16k-157-20261012-r2-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--build-info"
+      ],
+      "tag": "profile-build-info"
+    },
+    {
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--version"
+      ],
+      "tag": "rocprof-version"
+    }
+  ],
+  "inputs": {
+    "physical_ids": {
+      "bytes": 78084,
+      "path": "evidence/glm53-oct11-profile-core16k-157-20261012-r4/collected/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json"
+    },
+    "predecessor_strong": {
+      "bytes": 4469,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/q2-prefill-recovery/evidence/halo-q2-indexer-profile8k-20261012-r1/strong-closure.json",
+      "sha256": "2c2f43586e7090f0cbc8f39b3198dc3d0d785816ffc663cb5de311fb5dd9e115",
+      "staged_path": "evidence/predecessor-strong-closure.json"
+    },
+    "stage_classifier": {
+      "bytes": 27263,
+      "path": "tools/analyze-glm53-runtime-trace.py",
+      "sha256": "bf3a278d22b2732ad87d1287c15f9f4fb08e3e36962d3339772473879a1d024d",
+      "staged_path": "tools/analyze-glm53-runtime-trace.py"
+    },
+    "stage_trace_reader": {
+      "bytes": 8483,
+      "path": "tools/glm53-kernel-stage-trace.py",
+      "sha256": "742fdbd635baf4b4461b36c7bf9997204c977fbc11c1a602ffcd747d59e91b78",
+      "staged_path": "tools/glm53-kernel-stage-trace.py"
+    }
+  },
+  "minimum_available_bytes": 17179869184,
+  "no_external_cleanup": true,
+  "predecessor": {
+    "label": "halo-q2-indexer-profile8k-20261012-r1",
+    "release_sha256": "2eadff505ae01cfacc6e42edc666223a7b976403630723fe158bf58f77a73cb8",
+    "retired_groups": [],
+    "retired_identities": [],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/q2-prefill-recovery/evidence/halo-q2-indexer-profile8k-20261012-r1/strong-closure.json",
+    "strong_closure_sha256": "2c2f43586e7090f0cbc8f39b3198dc3d0d785816ffc663cb5de311fb5dd9e115"
+  },
+  "previous_binary_sha256": "4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c",
+  "previous_physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "previous_profile_result_sha256": "31b1e0efd8645c0ee548e9050013a17f1801b30d5c10fe41d28e2433c6eeae0e",
+  "previous_run": "glm53-oct11-profile-core16k-157-20261012-r4",
+  "profiler": {
+    "path": "/opt/rocm/bin/rocprofv3",
+    "profile_mode": "kernel, HIP runtime, memory copy and scratch traces; diagnostic timings only",
+    "sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc"
+  },
+  "release_checker": "tools/glm53-prefill-kernel-cost-release-check.py",
+  "release_checker_sha256": "fd5f74412652c48320bbdef05e3302173e6fb4e6aaf4415d551d8a736a8dd81b",
+  "result_policy": {
+    "kernel_costs": "Report each trace and their per-stage values; do not scale or relabel them as the unprofiled 428.6-tok/s executor timer.",
+    "output_ids": "Record equality as diagnostic only; never gate profile acceptance or discard timing for ID divergence."
+  },
+  "reviewer": "tools/review-glm53-prefill-kernel-cost.py",
+  "reviewer_sha256": "02bfa8b7a0fdeaf07ec5f9042d689019c30bb0c67f89b9ceac2a8dc085e6d2ef",
+  "run_id": "glm53-prefill-kernel-costs-core16k-157-20261012-r2",
+  "runner": "tools/glm53-prefill-kernel-cost-window.py",
+  "runner_sha256": "fd9c34a1039c135a93693e83c43f176bf0f0fccf8b376f086a855ee76f9d07ac",
+  "schema": "synapse-lie.glm53-prefill-kernel-cost-window.v1",
+  "scope": "Two diagnostic rocprofv3 traces of the exact saved 428.6-tok/s original antirez GLM Q2 binary at 16K C1, using the same physical IDs, C1, context16512, chunk2048, TG128, cache0 and no warmups. No build, source/numerical change, model hash/conversion, server, MTP, tuning or quality gate. Stage only after original five FDs are acquired; retain through independent CPU review, strong closure and two scans, then release and externally verify all five FDs and owned groups. The prior Q2 strong-closure receipt is transferred only after acquiring the five original FDs and hash-verified before stage so the remote host can independently verify the closed predecessor.",
+  "source_pins": {
+    "tools/analyze-glm53-runtime-trace.py": "bf3a278d22b2732ad87d1287c15f9f4fb08e3e36962d3339772473879a1d024d",
+    "tools/glm53-kernel-stage-trace.py": "742fdbd635baf4b4461b36c7bf9997204c977fbc11c1a602ffcd747d59e91b78"
+  },
+  "user_authorization_basis": "User instruction 2026-10-12: proceed with per-kernel profiling of the 428 tok/s binary; r2 uses identical frozen workload after r1 stopped before remote admission/stage.",
+  "window_timeout_seconds": 2400
+}

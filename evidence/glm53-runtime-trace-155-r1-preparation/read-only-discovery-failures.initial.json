@@ -1,0 +1,20 @@
+{
+  "actual_exit_codes": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "scope": "read-only source discovery attempts, not builds or numerical tests",
+  "details": [
+    "No AGENTS.md inside linked worktree; actual canonical parent/repository policy read successfully",
+    "Nonexistent matrix/core/bench globs; resolved via rg --files",
+    "Nonexistent session_batch.inc; actual file prefill.inc read successfully",
+    "Nonexistent bench_executor.c; actual executor.c read successfully",
+    "Gufo historical source directory contains no requested qwen/ds4 globs",
+    "Prelude located in selected quant subset, not matrix subset"
+  ],
+  "raw_GPU_exit_code": 0
+}

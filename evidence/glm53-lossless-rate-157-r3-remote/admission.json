@@ -1,0 +1,15 @@
+{
+  "event": "window_admit",
+  "owner": "synapse-lie-glm",
+  "label": "glm53-lossless-rate-20261009-r3",
+  "at": "2026-10-09T16:27:22.622975+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-lossless-rate-20261009-r3/evidence/admission.json",
+  "plan_sha256": "cf2593f9cd6d0364a2d7aed9244c04e9ce13ec89981f430906c3bc3ad3af429e",
+  "supervisor": {
+    "pid": 332893,
+    "state": "R",
+    "group": 332890,
+    "start": 12287539
+  }
+}

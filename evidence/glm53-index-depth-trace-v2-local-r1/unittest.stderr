@@ -1,0 +1,9 @@
+test_256k_prompt_depth_without_gpu (glm53_index_depth_trace_test.IndexDepthTraceTest.test_256k_prompt_depth_without_gpu) ... ok
+test_hash_streams_multiple_blocks (glm53_index_depth_trace_test.IndexDepthTraceTest.test_hash_streams_multiple_blocks) ... ok
+test_rejects_wrong_selector_mode_at_256k (glm53_index_depth_trace_test.IndexDepthTraceTest.test_rejects_wrong_selector_mode_at_256k) ... ok
+test_scalar_and_wave_decode_boundaries (glm53_index_depth_trace_test.IndexDepthTraceTest.test_scalar_and_wave_decode_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.046s
+
+OK

@@ -1,0 +1,171 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kda-block16-performance.v1",
+  "recorded_at": "2026-10-10T08:03:46.674563+00:00",
+  "host": "192.168.5.155",
+  "comparison": "One previously collected same-host matrix+IQ2 reference against the new same-input KDA-block16 candidate at each context; no reference rebuild and no correctness gate.",
+  "candidate": {
+    "build_record": "evidence/glm53-kda-block16-core16k-155-20261010-r1-build.json",
+    "executable": ".deps/glm53-kyojin-kda-block16-r1/synapse-lie-bench",
+    "executable_sha256": "666d7fcb0f66f455d9e26a24c61c0716ddba40520ecaa4d7d4d724ad03ee4fc2",
+    "cmake": {
+      "LIE_GLM53_KYOJIN_KDA": "ON",
+      "LIE_GLM53_KDA_BLOCK_INVERSE": "ON",
+      "LIE_GLM53_BF16_MATRIX": "ON",
+      "LIE_GLM53_ROUTER_MATRIX": "ON",
+      "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON"
+    },
+    "dispatch": "Kyojin chunk KDA for prefill chunks of at least 512 tokens; block-16 inverse enabled. Decode route unchanged."
+  },
+  "runs": [
+    {
+      "context_tokens": 16384,
+      "context_capacity": 32768,
+      "users": 1,
+      "chunk_tokens": 2048,
+      "tg_tokens": 128,
+      "cache": "off",
+      "sampling": "greedy AR",
+      "repetitions": 1,
+      "reference": {
+        "run_id": "glm53-matrix-iq2-wave-core16k-155-20261010-r1",
+        "binary_sha256": "7920241125382e8119a75627a4d0c458d288a22c0241571ac4e981257520d1f3",
+        "bench": "evidence/glm53-matrix-iq2-wave-core16k-155-20261010-r1/bench.jsonl",
+        "bench_sha256": "8e4958de249d9d5dcfdbe2487d4494db422976ca3f3d92b386d9ebe95bb745d6",
+        "plan": "config/glm53-matrix-iq2-wave-core16k-155-20261010-r1-plan.json",
+        "plan_sha256": "711e7ec28713149234117dc8d2e2c46368dd64502a58832eb39be2682681d9ee",
+        "metrics": {
+          "prefill_tokens": 16384,
+          "output_tokens": 128,
+          "prefill_ns": 59658677602,
+          "decode_ns": 12427049231,
+          "first_token_ns": 65237953866,
+          "total_ns": 80309419136,
+          "prefill_tps": 274.62895019735976,
+          "decode_tps": 10.300112087807339,
+          "first_token_s": 65.237953866,
+          "total_s": 80.309419136,
+          "finish": "length"
+        }
+      },
+      "candidate": {
+        "run_id": "glm53-kda-block16-core16k-155-20261010-r2",
+        "binary_sha256": "666d7fcb0f66f455d9e26a24c61c0716ddba40520ecaa4d7d4d724ad03ee4fc2",
+        "bench": "evidence/glm53-kda-block16-core16k-155-20261010-r2/bench.jsonl",
+        "bench_sha256": "4d7f6d995e6f0611e86b3b0703ea98176cef097610ace9adf14942fe42656021",
+        "plan": "config/glm53-kda-block16-core16k-155-20261010-r2-plan.json",
+        "plan_sha256": "3d87340692ec064f1e48600c14e1caadd7894e818048c7cfc2e7c69a2f5be08b",
+        "exit_code": 0,
+        "metrics": {
+          "prefill_tokens": 16384,
+          "output_tokens": 128,
+          "prefill_ns": 57216792977,
+          "decode_ns": 13332246785,
+          "first_token_ns": 62703788984,
+          "total_ns": 78650573066,
+          "prefill_tps": 286.3494989414391,
+          "decode_tps": 9.600782378556909,
+          "first_token_s": 62.703788984,
+          "total_s": 78.650573066,
+          "finish": "length"
+        },
+        "release_sha256": "b0b50aa27b6a2af8e660b291cfd409e8eded78db0428910a3a201d8dadcd9b5e",
+        "collection_sha256": "64d76b9549db5636491e5b492574b95073ed182133caf00809f275bf4b1e4518",
+        "strong_closure_sha256": "d7b4e53c0d0241dab931fc09c9d93abce3811b95e1e5c1099ad50bbf8727cace"
+      },
+      "change_percent": {
+        "prefill_tps": 4.267776115976285,
+        "decode_tps": -6.789534941840625,
+        "first_token_s": -3.8844947332425828,
+        "total_s": -2.065568507214355
+      },
+      "first_output_difference_zero_based": 19,
+      "output_tokens_each": 128
+    },
+    {
+      "context_tokens": 131072,
+      "context_capacity": 131200,
+      "users": 1,
+      "chunk_tokens": 2048,
+      "tg_tokens": 128,
+      "cache": "off",
+      "sampling": "greedy AR",
+      "repetitions": 1,
+      "reference": {
+        "run_id": "glm53-matrix-iq2-wave-core128k-155-20261010-r1",
+        "binary_sha256": "7920241125382e8119a75627a4d0c458d288a22c0241571ac4e981257520d1f3",
+        "bench": "evidence/glm53-matrix-iq2-wave-core128k-155-20261010-r1/bench.jsonl",
+        "bench_sha256": "1d927b3d7c7ea19e631dd71e612a60bb930b8eac37bdb17926963fb938bc06fd",
+        "plan": "config/glm53-matrix-iq2-wave-core128k-155-20261010-r1-plan.json",
+        "plan_sha256": "526b8eb547af5b9206afb2560b05feb2ac37ce45beeeced1bd6089f7b794c1c4",
+        "metrics": {
+          "prefill_tokens": 131072,
+          "output_tokens": 128,
+          "prefill_ns": 544773357337,
+          "decode_ns": 15550258261,
+          "first_token_ns": 550335803603,
+          "total_ns": 568416245092,
+          "prefill_tps": 240.59913766839756,
+          "decode_tps": 8.231374543857166,
+          "first_token_s": 550.335803603,
+          "total_s": 568.416245092,
+          "finish": "length"
+        }
+      },
+      "candidate": {
+        "run_id": "glm53-kda-block16-core128k-155-20261010-r1",
+        "binary_sha256": "666d7fcb0f66f455d9e26a24c61c0716ddba40520ecaa4d7d4d724ad03ee4fc2",
+        "bench": "evidence/glm53-kda-block16-core128k-155-20261010-r1/bench.jsonl",
+        "bench_sha256": "5d962c7aa3abd2078b6996ec8ba3d4b898e934fb4e93955278a114989058e027",
+        "plan": "config/glm53-kda-block16-core128k-155-20261010-r1-plan.json",
+        "plan_sha256": "6fe9e6bbb08cf2a833e57f3f7f18b6cab55d3ac79c726eba413d0c0614ebc118",
+        "exit_code": 0,
+        "metrics": {
+          "prefill_tokens": 131072,
+          "output_tokens": 128,
+          "prefill_ns": 494011636293,
+          "decode_ns": 15958241128,
+          "first_token_ns": 499596498970,
+          "total_ns": 517916392334,
+          "prefill_tps": 265.3216855043081,
+          "decode_tps": 8.020934072453251,
+          "first_token_s": 499.59649897,
+          "total_s": 517.916392334,
+          "finish": "length"
+        },
+        "release_sha256": "13706569f2c8c652d651cb5a6a7c85086d3a8a0c136be26580be50e37dd8b0b7",
+        "collection_sha256": "14c708814a8c3f7207c4fc89bce48bbf1b81eae6892358e58da7371554db40a3",
+        "strong_closure_sha256": "07c51f4d31d135bbcd96f3617d9dd369f13909ee23d5b4067d68b533d802460e"
+      },
+      "change_percent": {
+        "prefill_tps": 10.27540999335752,
+        "decode_tps": -2.556565374138642,
+        "first_token_s": -9.219699009371052,
+        "total_s": -8.884308496465742
+      },
+      "first_output_difference_zero_based": 47,
+      "output_tokens_each": 128
+    }
+  ],
+  "task_quality": "unassessed",
+  "quality_diagnostics": {
+    "different_greedy_outputs": true,
+    "first_output_difference_zero_based": 19,
+    "diagnostic_is_performance_gate": false
+  },
+  "statistical_qualification": false,
+  "non_use_157": {
+    "scope": "halo-original-core19-q2-full-20261010-r9 only",
+    "declaration": "evidence/coordination/halo-original-core19-q2-full-20261010-r9-glm-exact-non-use.txt",
+    "queued_message_id": "01a124d1-926b-7721-bc3f-eb5d3aceb990",
+    "queue_exit_code": 0,
+    "predecessor_correction": "evidence/coordination/halo-original-core19-q2-full-20261010-r9-glm-predecessor-correction.txt",
+    "predecessor_correction_sha256": "71b89b69986c4c31b9efb57e565205ea544e969d3f03a5c45a43b8bb06d320a1"
+  },
+  "failed_no_device_attempt": {
+    "run_id": "glm53-kda-block16-core16k-155-20261010-r1",
+    "exit_code": 1,
+    "cause": "sandbox had no /dev/kfd or /dev/dri; no model inference",
+    "record": "evidence/glm53-kda-block16-core16k-155-20261010-r1-runner-preflight-failure.json"
+  }
+}

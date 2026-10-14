@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "ssh",
+    "-F",
+    "/dev/null",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "paperboy@192.168.5.157",
+    "python3 -c 'import json,platform,subprocess\nfrom pathlib import Path\nr=Path('\"'\"'/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-develop-q2-build-20261008-r1'\"'\"')\nout={name:json.loads((r/name).read_text()) for name in ['\"'\"'manifest.json'\"'\"','\"'\"'release.json'\"'\"','\"'\"'strong-closure.json'\"'\"']}\nout['\"'\"'host_runtime'\"'\"']={'\"'\"'boot'\"'\"':Path('\"'\"'/proc/sys/kernel/random/boot_id'\"'\"').read_text().strip(),'\"'\"'glibc'\"'\"':platform.libc_ver(),'\"'\"'rocm_version'\"'\"':Path('\"'\"'/opt/rocm/.info/version'\"'\"').read_text().strip(),'\"'\"'machine'\"'\"':platform.machine()}\nprint(json.dumps(out))\n'"
+  ],
+  "started": "2026-10-08T19:48:17.235764+00:00",
+  "finished": "2026-10-08T19:48:18.858762+00:00",
+  "exit_code": 0,
+  "read_only": true,
+  "GPU_or_lease_access": false
+}

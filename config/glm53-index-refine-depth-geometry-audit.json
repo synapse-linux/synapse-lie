@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-depth-geometry-audit.v1",
+  "scope": "Offline source arithmetic and saved original-model 16K trace only; no new GPU run or 128K timing claim",
+  "sources_sha256": {
+    "src/models/glm53/dsa_batch.hip.inc": "500bbb5d41cf4330f377f345f8fa054a2f0198e83acf591c226541fbb22723d4",
+    "src/models/glm53/index_scores_wmma.hip.inc": "de07f02c20594e3382f71cf823e519548bd04ba173c3001fe1d4dfff940bac38",
+    "evidence/glm53-index-depth-trace-16k-r1.json": "fc4323140a07ae42db127d41f513c94f855e731750e6d964006be9612a765249"
+  },
+  "saved_original_model_16k_trace": {
+    "host": "192.168.5.155",
+    "dsa_layers": 11,
+    "first_sparse_chunk_end_tokens": 4096,
+    "first_sparse_chunk_valid_score_cells_per_layer": 1572352,
+    "first_sparse_chunk_exact_refine_duration_ns_all_layers": 208273246,
+    "first_sparse_chunk_wmma_score_duration_ns_all_layers": 19996948,
+    "last_sparse_chunk_end_tokens": 16384,
+    "last_sparse_chunk_valid_score_cells_per_layer": 7863808,
+    "last_sparse_chunk_exact_refine_duration_ns_all_layers": 372636553,
+    "last_sparse_chunk_wmma_score_duration_ns_all_layers": 73163762,
+    "valid_score_cells_last_over_first": 5,
+    "exact_refine_time_last_over_first": 1.789171,
+    "wmma_score_time_last_over_first": 3.658746,
+    "actual_passing_candidate_counts_known": false,
+    "interpretation": "The trace does not separate score-scan cost from exact-dot cost or justify projecting either ratio to 128K."
+  },
+  "final_sparse_chunk_source_geometry": [
+    {
+      "prompt_tokens": 16384,
+      "last_query_visible_pool_rows": 4096,
+      "refine_grid_x": 512,
+      "refine_waves_per_cta": 8,
+      "row_stride_per_wave": 4096,
+      "row_checks_per_wave_at_last_query": 1,
+      "rank512_floor_fraction_of_last_query_visible_rows_percent": 12.5,
+      "minimum_exact_dots_over_complete_prompt_all_layers": 80740352,
+      "minimum_logical_f32_query_element_loads": 330712481792
+    },
+    {
+      "prompt_tokens": 131072,
+      "last_query_visible_pool_rows": 32768,
+      "refine_grid_x": 1024,
+      "refine_waves_per_cta": 8,
+      "row_stride_per_wave": 8192,
+      "row_checks_per_wave_at_last_query": 4,
+      "rank512_floor_fraction_of_last_query_visible_rows_percent": 1.5625,
+      "minimum_exact_dots_over_complete_prompt_all_layers": 726663168,
+      "minimum_logical_f32_query_element_loads": 2976412336128
+    }
+  ],
+  "source_scaling": {
+    "minimum_exact_dot_growth_128k_over_16k": 9,
+    "all_visible_score_scan_growth_128k_over_16k": 65.006077,
+    "minimum_exact_dot_formula": "11 * (prompt_tokens - 2048) * 512 for complete prompts aligned to 2048",
+    "grid_x_formula": "min(ceil(((position + tokens) / 4) / 8), 1024) for 4-aligned final chunks",
+    "limitations": "Minimum counts apply to the present rank-512 threshold scheme, not other certified selection algorithms. Actual bound-passing rows can exceed 512 or include all visible rows on nonfinite fallback. Logical query loads are not measured DRAM bytes."
+  },
+  "next_diagnostic": "On a separately admitted original-model long-context diagnostic, count actual bound-passing rows by DSA chunk/layer alongside WMMA and refinement kernel durations. Keep that instrumentation outside canonical PP/TG timing; choose row compaction, exact-dot reuse or score-producer work only after observing those counts."
+}

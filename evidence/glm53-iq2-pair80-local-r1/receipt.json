@@ -1,0 +1,49 @@
+{
+  "schema": "synapse-lie.glm53-iq2-pair80-local-screen.v1",
+  "SPDX-License-Identifier": "MIT",
+  "date_utc": "2026-10-09",
+  "baseline_commit": "61a6e362",
+  "scope": "Local gfx1151 compile/resource screen and C17 capacity tests; no GPU execution, model read, remote build, numerical or performance result",
+  "build_environment": {
+    "hip_architecture": "gfx1151",
+    "hip_visible_devices": "-1",
+    "rocr_visible_devices": "-1",
+    "build_type": "Release",
+    "source_port": "config/glm53-qwen-routed-port.json"
+  },
+  "source_sha256": {
+    "src/models/glm53/qwen_routed.hip.cpp": "e885b0d7f5ac00c3aeba3432de6e31dec72de7e602797402b584ea9a86ee3642",
+    "src/models/glm53/qwen_routed_layout.c": "178247bf467ddcbc4634b3f39a93f2f2ac5cbd3eefa8fdc3af1d06cee50083d0",
+    "cmake/glm53/CMakeLists.txt": "1cb264b2d5f0e6bf9c0464e599ed72232e4f44610b5b026ba327e01332331ecd",
+    "tests/glm53_mmq_layout.c": "206d0343696fbe6248e3f65ae99c5e9a6050ca1b9180bfa4273863010619e1ac",
+    "evidence/glm53-routed-count-model16k-155-r1/command.stderr": "e50863be86148cb4c1f2e90eb5a2816d407fc7695b3fed0125fe800a4c061311"
+  },
+  "commands": [
+    {"name": "configure-control", "command": "cmake -S cmake/glm53 -B .deps/glm53-iq2-bn-screen-r1 -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_HIP_ARCHITECTURES=gfx1151 -DLIE_GLM53_HIP=ON -DLIE_GLM53_QWEN_PROJECTIONS=ON -DLIE_GLM53_QWEN_MMQ=ON -DLIE_GLM53_GPU_SCOPES=ON -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_IQ2_PAIR80=OFF", "exit_code": 0},
+    {"name": "build-control", "command": "env HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-iq2-bn-screen-r1 --target lie_glm53_qwen_routed --parallel 2", "exit_code": 0},
+    {"name": "build-isolated-bn80", "command": "Temporarily instantiate pair<80> in qwen_routed.hip.cpp, build lie_glm53_qwen_routed with GPU masked, then restore the source", "exit_code": 0, "log": "build-bn80.log"},
+    {"name": "build-isolated-bn96", "command": "Temporarily instantiate pair<96> in qwen_routed.hip.cpp, build lie_glm53_qwen_routed with GPU masked, then restore the source", "exit_code": 0, "log": "build-bn96.log"},
+    {"name": "configure-connected-on", "command": "cmake -S cmake/glm53 -B .deps/glm53-iq2-bn-screen-r1 -DLIE_GLM53_IQ2_PAIR80=ON", "exit_code": 0},
+    {"name": "build-connected-on", "command": "env HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-iq2-bn-screen-r1 --target lie_glm53_qwen_routed test_glm53_mmq_layout --parallel 2", "exit_code": 0},
+    {"name": "ctest-connected-on", "command": "ctest --test-dir .deps/glm53-iq2-bn-screen-r1 -R '^glm53_(compact_layout|mmq_routed_grid)$' --output-on-failure", "exit_code": 0, "passed": 2},
+    {"name": "configure-connected-off", "command": "cmake -S cmake/glm53 -B .deps/glm53-iq2-bn-screen-r1 -DLIE_GLM53_IQ2_PAIR80=OFF", "exit_code": 0},
+    {"name": "build-connected-off", "command": "env HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-iq2-bn-screen-r1 --target lie_glm53_qwen_routed test_glm53_mmq_layout --parallel 2", "exit_code": 0},
+    {"name": "ctest-connected-off", "command": "ctest --test-dir .deps/glm53-iq2-bn-screen-r1 -R '^glm53_(compact_layout|mmq_routed_grid)$' --output-on-failure", "exit_code": 0, "passed": 2},
+    {"name": "configure-composed-on", "command": "cmake -S cmake/glm53 -B .deps/glm53-iq2-bn-screen-r1 -DLIE_GLM53_IQ2_PAIR80=ON -DLIE_GLM53_IQ2_COMPACT_PREFETCH=ON", "exit_code": 0},
+    {"name": "build-composed-on", "command": "env HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-iq2-bn-screen-r1 --target lie_glm53_qwen_routed --parallel 2", "exit_code": 0}
+  ],
+  "static_resources": [
+    {"variant": "control_bn64", "paired_iq2": true, "vgpr": 102, "lds_bytes": 17536, "private_bytes": 0, "vgpr_spills": 0, "code_bytes": 11292, "host_object_sha256": "eed9da6e07ea19f098f9c15e3b7f283be0fa34cd797344fe7e2665a30e81b500"},
+    {"variant": "isolated_bn80", "paired_iq2": true, "vgpr": 117, "lds_bytes": 19584, "private_bytes": 0, "vgpr_spills": 0, "code_bytes": 13548, "host_object_sha256": "c976e51d3bad3e681bb597c41cd9c736bcc206c09944447b12430c4b0995a742"},
+    {"variant": "isolated_bn96", "paired_iq2": true, "vgpr": 125, "lds_bytes": 21632, "private_bytes": 0, "vgpr_spills": 0, "code_bytes": 15484, "host_object_sha256": "17db2e5beee9952bec90bd94b7ad238d962367759c5d56f623fdc8ad37fd96a6"},
+    {"variant": "connected_bn80", "paired_iq2": true, "vgpr": 117, "lds_bytes": 19584, "private_bytes": 0, "vgpr_spills": 0, "code_bytes": 13548, "host_object_sha256": "abce8465f4ed8a583b8d572d9b6f5f064cbdd8e6b88753f2ffa3c033cfba7552"},
+    {"variant": "connected_bn80_compact_prefetch", "paired_iq2": true, "vgpr": 111, "lds_bytes": 19584, "private_bytes": 0, "vgpr_spills": 0, "code_bytes": 12968, "host_object_sha256": "d7017c2f9bf1f7e9b2c23dd2ecb95651c533725015819ce8378729c661d5b844"},
+    {"variant": "connected_bn80_separate_fixture", "paired_iq2": false, "vgpr": 185, "lds_bytes": 19584, "private_bytes": 0, "vgpr_spills": 0}
+  ],
+  "default_off_original_device_functions_code_bytes_identical": 12,
+  "task_capacity_at_2048_tokens_top8_288_experts": {"bn64": 539, "bn80": 489, "bn96": 455},
+  "live_task_count_bn80": null,
+  "gpu_numerical_result": null,
+  "full_model_pp_tg_result": null,
+  "limits": "Resource metadata and host layout checks do not establish actual occupancy, live task reduction, numerical equivalence, quality or PP/TG. The saved count probe lacks per-expert assignments. No GPU or model was accessed."
+}

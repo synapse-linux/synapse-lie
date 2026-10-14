@@ -1,0 +1,6 @@
+GLM WITHDRAWAL / SUSPENSION — PLAN ONLY
+
+Plan: glm53-kyojin-scale-reuse-core16k-157-20261012-r1
+Frozen plan SHA256: eff9b38bfe10e26e74e9a3d07e407049d7d5cafce8645215edd1fb0a6f2d61ab
+
+I withdraw this prepared scale-reuse GPU proposal before admission. It remains preparation-only and must not be staged or run. No .157 stage, job, GPU client, FD, lease, waiter, or reservation was created for it. This withdrawal does not alter any other plan and grants no future window.

@@ -1,0 +1,76 @@
+{
+  "schema": "synapse-lie.glm53-index-plan-128k-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Host assertion of production 131200-capacity index score stride and visible rows at original 128K+TG128 boundary",
+  "gpu_run": false,
+  "original_weight_model_forward": false,
+  "environment": {
+    "HIP_VISIBLE_DEVICES": "-1",
+    "ROCR_VISIBLE_DEVICES": "-1",
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "steps": [
+    {
+      "name": "release_build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-existing-bench",
+        "--target",
+        "test_glm53_index_plan",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_build.stdout",
+      "stderr_log": "release_build.stderr"
+    },
+    {
+      "name": "release_ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-existing-bench",
+        "--output-on-failure",
+        "-R",
+        "^glm53_index_plan$"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_ctest.stdout",
+      "stderr_log": "release_ctest.stderr"
+    },
+    {
+      "name": "asan_ubsan_build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-executor-clang-sanitized",
+        "--target",
+        "test_glm53_index_plan",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_build.stdout",
+      "stderr_log": "asan_ubsan_build.stderr"
+    },
+    {
+      "name": "asan_ubsan_ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-executor-clang-sanitized",
+        "--output-on-failure",
+        "-R",
+        "^glm53_index_plan$"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_ctest.stdout",
+      "stderr_log": "asan_ubsan_ctest.stderr"
+    }
+  ],
+  "source_sha256": {
+    "tests/glm53_index_plan.c": "25ed6a2fea1a33d5de45b072386c487d390ed32b77cf3a94d8ea590662fbfd0a",
+    "src/models/glm53/index_plan.c": "6ed2c26d0fdd36ad17d3274f8440b2ab2d9e5b215786aca7fdb66de37e146ab1"
+  }
+}

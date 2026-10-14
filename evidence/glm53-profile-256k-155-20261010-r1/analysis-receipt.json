@@ -1,0 +1,149 @@
+{
+  "schema": "synapse-lie.glm53-profile-256k-analysis.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T01:09:08.800119+00:00",
+  "scope": "One original-model 256K C1/TG128 kernel-only diagnostic on .155; canonical PP/TG remain the separate unprofiled run",
+  "run_id": "glm53-profile-256k-155-20261010-r1",
+  "runner_exit_code": 0,
+  "closure_exit_code": 0,
+  "profile_review_exit_code": 0,
+  "stage_reader_exit_code": 0,
+  "depth_reader_first_exit_code": 1,
+  "depth_reader_first_error": "ValueError: key_max: expected 2640 calls, found 1397; reader assumed parallel parts-plus-merge at >=32K although selected binary uses scalar key_max.",
+  "depth_reader_corrected_exit_code": 0,
+  "reader_tests_exit_code": 0,
+  "reader_tests": 8,
+  "trace_sha256": "dbcbfee3ee9cef5ed6388584c6e2b37feaf314520447abeb948f60a078de02b6",
+  "archive_sha256": "cfa28e813dcc7cb0fab67249a2658fccb6caa6d78fc370ec0cb6a772f578f3b6",
+  "profile_review_sha256": "972682b0c04723dca8dbec9a8b6e5001b0748a6b0f9a0b30b71e115c271f2237",
+  "control_review_sha256": "45433ac652285617500ee5c073ef6b1ff368881cdd9c8c549ddea419d6abce61",
+  "stage_review_sha256": "d0bd5c7c718a10b2e9d822b2730e3500410b3b85a8081b845eb70c663a962afd",
+  "depth_review_sha256": "a72cfb7db9295c4971978dd842035078d281a27bbaed376de2b51546f523c9c8",
+  "source_sha256": {
+    "tools/glm53-index-depth-trace.py": "41fad26bd80e9bc6ce5bdb20dc751f780cfa33af6bdbf76c5641540791770b36",
+    "tools/glm53-kernel-stage-trace.py": "742fdbd635baf4b4461b36c7bf9997204c977fbc11c1a602ffcd747d59e91b78",
+    "tools/analyze-glm53-runtime-trace.py": "bf3a278d22b2732ad87d1287c15f9f4fb08e3e36962d3339772473879a1d024d"
+  },
+  "same_input_and_output_ids": true,
+  "profiled_prefill_tps_diagnostic_only": 172.37349513697777,
+  "unprofiled_prefill_tps_canonical": 159.7034233616029,
+  "prefill_gpu_span_ns": 1520785744829,
+  "prefill_gpu_busy_union_ns": 1514752926908,
+  "prefill_gpu_gap_ns": 6032817921,
+  "prefill_gpu_busy_percent": 99.60330914847717,
+  "prefill_kernel_sum_ns": 1514753192105,
+  "index_total_ns": 236684747694,
+  "index_total_percent_of_kernel_sum": 15.62530113338711,
+  "topk_preview_final_ns": 19892241115,
+  "topk_zero_cost_upper_bound_percent_of_gpu_span": 1.3080239068940458,
+  "index_key_max_dispatch": "scalar",
+  "index_first_128k_ns": 71697596671,
+  "index_second_128k_ns": 164987151023,
+  "all_kernel_first_128k_ns": 718965937830,
+  "all_kernel_second_128k_ns": 795787254275,
+  "top_prefill_stages": [
+    {
+      "name": "Original BF16 groups",
+      "calls": 17130,
+      "duration_ns": 224542126906,
+      "kernel_sum_percent": 14.82367741994731
+    },
+    {
+      "name": "Flash KDA",
+      "calls": 13056,
+      "duration_ns": 194347274069,
+      "kernel_sum_percent": 12.830293085497468
+    },
+    {
+      "name": "Routed IQ2 paired F16",
+      "calls": 5376,
+      "duration_ns": 152108540143,
+      "kernel_sum_percent": 10.04180357142011
+    },
+    {
+      "name": "DSA index exact refinement",
+      "calls": 1397,
+      "duration_ns": 119725528476,
+      "kernel_sum_percent": 7.903962777567848
+    },
+    {
+      "name": "Routed Q2 scaled F16",
+      "calls": 5376,
+      "duration_ns": 116783977570,
+      "kernel_sum_percent": 7.70976936564229
+    },
+    {
+      "name": "Original F32 router groups",
+      "calls": 5376,
+      "duration_ns": 103714118636,
+      "kernel_sum_percent": 6.846931841871354
+    },
+    {
+      "name": "Qwen dense Q8 I8",
+      "calls": 37888,
+      "duration_ns": 96986954235,
+      "kernel_sum_percent": 6.40282223800569
+    },
+    {
+      "name": "DSA sparse WMMA PV",
+      "calls": 44704,
+      "duration_ns": 94022761237,
+      "kernel_sum_percent": 6.207134055042975
+    },
+    {
+      "name": "DSA index WMMA scores",
+      "calls": 1397,
+      "duration_ns": 86097737243,
+      "kernel_sum_percent": 5.683944928569714
+    },
+    {
+      "name": "DSA sparse WMMA QK",
+      "calls": 44704,
+      "duration_ns": 67663196333,
+      "kernel_sum_percent": 4.46694528756667
+    },
+    {
+      "name": "GLM Q4_K MMQ",
+      "calls": 8704,
+      "duration_ns": 63781815153,
+      "kernel_sum_percent": 4.210706766319114
+    },
+    {
+      "name": "mHC and normalization",
+      "calls": 49280,
+      "duration_ns": 49295232760,
+      "kernel_sum_percent": 3.254340906289567
+    }
+  ],
+  "selector_modes": {
+    "resident-8192": {
+      "preview_topk_calls": 165,
+      "preview_topk_ns": 149684553,
+      "final_topk_calls": 165,
+      "final_topk_ns": 157954524
+    },
+    "resident-16384": {
+      "preview_topk_calls": 176,
+      "preview_topk_ns": 391694294,
+      "final_topk_calls": 176,
+      "final_topk_ns": 390134288
+    },
+    "resident-32768": {
+      "preview_topk_calls": 352,
+      "preview_topk_ns": 1629597249,
+      "final_topk_calls": 352,
+      "final_topk_ns": 1428773712
+    },
+    "streaming": {
+      "preview_topk_calls": 704,
+      "preview_topk_ns": 7944298333,
+      "final_topk_calls": 704,
+      "final_topk_ns": 7800104162
+    }
+  },
+  "limitations": [
+    "One profiled run; callbacks and warm state make its rates ineligible for the canonical curve.",
+    "The trace does not count actual radix iterations or measure model quality beyond same generated IDs.",
+    "GPU idle intervals are not an isolated CPU/reactive scheduler measurement."
+  ]
+}

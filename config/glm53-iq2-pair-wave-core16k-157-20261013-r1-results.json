@@ -1,0 +1,73 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.48242958989153,
+      "decode_tps": 14.48242851007912,
+      "prefill_per_request_median_tps": 465.67174037957454,
+      "prefill_tps": 465.6717403039191
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.487050243682136,
+      "decode_tps": 14.487050132897968,
+      "prefill_per_request_median_tps": 466.6556393785628,
+      "prefill_tps": 466.6478816380863
+    }
+  },
+  "build_pair_receipt": "config/glm53-iq2-pair-wave-codegen-20261013-r1.json",
+  "candidate_delta_percent": {
+    "decode_percent": -0.031901752092045044,
+    "prefill_percent": -0.20918156335364424
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "collection_sha256": "c21ef412a5853ee6b92d62a6a13ee45634d782749999af0e86d2822b48231598",
+  "decision": "Keep LIE_GLM53_IQ2_PAIR_WAVE_EPILOGUE OFF in the selected profile. A 0.21% aggregate PP decrease lies within the observed control-arm spread, so there is no demonstrated whole-request gain. The barrier reduction is real but insufficient alone; retain source for later composition or a better data-layout trial.",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": "Original antirez GLM Q2, 16384 physical IDs, context16512, C1, chunk2048, AR TG128, cache0, no MTP; ABBA, two requests per arm",
+  "independent_review_passed": true,
+  "limits": "Two samples per arm at 16K do not qualify 8K-256K performance or model quality. Static barrier counts do not measure dynamic stall time.",
+  "numerical_diagnostic": {
+    "cross_arm_changed_ids": 0,
+    "cross_arm_equal": true,
+    "quality_gate_used": false,
+    "within_candidate_equal": true,
+    "within_control_equal": true
+  },
+  "plan_sha256": "d8d200face2dcf201895748fbc1e379ff0dcc1777adebd211708185f19d26558",
+  "release_sha256": "e1097cccfcaf4cdb8db97fc855aac22414eddffc906da202b473c67b44f45222",
+  "remote_runner_exit_code": 0,
+  "review_exit_code": 0,
+  "run_id": "glm53-iq2-pair-wave-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.478475059935151,
+      "prefill_tps": 465.66580484074694
+    },
+    "candidate-b": {
+      "decode_tps": 14.486384119847907,
+      "prefill_tps": 465.6776759184022
+    },
+    "control-a": {
+      "decode_tps": 14.485783383069162,
+      "prefill_tps": 468.5583199461261
+    },
+    "control-b": {
+      "decode_tps": 14.48831710429511,
+      "prefill_tps": 464.7529588109994
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-pair-wave-core16k-result.v1",
+  "source_commit": "e7eb710a6d90a00ebf4b5a6f55f93fd124a1cd5d",
+  "static_isa": {
+    "candidate_vgpr": 145,
+    "control_vgpr": 143,
+    "lds_bytes_each": 42240,
+    "selected_iq2_bn128_s_barrier_candidate": 2,
+    "selected_iq2_bn128_s_barrier_control": 18,
+    "source": "GPU-masked gfx1151 disassembly via llvm-objdump --offloading and --disassemble-symbols; counts are static instructions, not dynamic stalls"
+  },
+  "strong_closure_sha256": "59d9e9a73a6f032ad6de4c5e3ee8ef70ff99ec11b80745a24ee0c911ff7330b8"
+}

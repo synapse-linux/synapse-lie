@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "restored_binary_sha256": "498ef547da6f70acb40a4c5742c65da8984243448272081685ba89897df916a6",
+  "expected_parent_sha256": "498ef547da6f70acb40a4c5742c65da8984243448272081685ba89897df916a6",
+  "parent_exact": true,
+  "patch_sha256": "dbac98ad43c17b5ba5746a57b37db538a6b1cd2442a9ef06b4d931875cd1502d",
+  "at": "2026-10-08T23:07:22.017866+00:00"
+}

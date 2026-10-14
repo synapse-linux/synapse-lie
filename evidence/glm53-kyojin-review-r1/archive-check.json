@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-review-check.v1",
+  "at": "2026-10-08T18:08:41.082600+00:00",
+  "exit_code": 0,
+  "source_members_verified": 25,
+  "source_archive_sha256": "0c5a1d30a3a8dc40071c63965438a09e2556a1e914150f304b5378ad3eea4a95",
+  "source_archive_bytes": 145280,
+  "audit_sha256": "a0db2cc3e2d7bb7f0edfa45d4fdfc68e4ed096f933c8b7ad1247e11e72f541dc",
+  "source_only": true,
+  "GPU_build_run": false,
+  "owner_lease_held": false
+}

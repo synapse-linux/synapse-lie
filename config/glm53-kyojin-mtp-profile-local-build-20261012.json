@@ -1,0 +1,372 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kyojin-mtp-profile-local-build.v1",
+  "date": "2026-10-12",
+  "source_commit": "cfa36cea",
+  "purpose": "Build an MTP-enabled generic control alongside the integrated Kyojin candidate for later separate MTP performance comparison.",
+  "configuration": {
+    "control_command": "cmake -S cmake/glm53 -B run/glm53-kyojin-mtp-control-r1 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++ -DLIE_GLM53_HIP=ON -DLIE_GLM53_BENCH=ON -DLIE_GLM53_MTP=ON -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_QWEN_MMQ=ON -DLIE_GLM53_GPU_SCOPES_PREFILL=ON",
+    "build_command": "cmake --build run/glm53-kyojin-mtp-control-r1 --target synapse-lie-bench -j 8",
+    "configure_exit_code": 0,
+    "build_exit_code": 0
+  },
+  "control": {
+    "build_dir": "run/glm53-kyojin-mtp-control-r1",
+    "binary_sha256": "6cefa8e3f23ccd687ddf77b196e5cbd788c2ef7f18674c1d920e37128864ba7f",
+    "build_info": {
+      "event": "identity",
+      "schema": "synapse-lie.bench.v1",
+      "program": "synapse-lie-bench",
+      "build_id": "glm53-qwen-mmq-layer-prefill-candidate-scopes-prefill-only-cfg514cbbfb173d",
+      "engine": "LIE-owned-GLM53-HIP-QwenMMQ-prefill-candidate",
+      "source_pin": "Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; Flash KDA prefill: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+      "ownership": "C17 GLM graph/state/contracts; selected HIP operators",
+      "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+      "synthetic": false,
+      "suite": "single",
+      "mode": "ar",
+      "pp_target": 2048,
+      "output_limit": 128,
+      "repetitions": 1,
+      "warmups": 1,
+      "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+      "prefill_chunk": 2048,
+      "timing_clock": "CLOCK_MONOTONIC",
+      "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+      "unsupported": "MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle",
+      "execution": "LIE-reactive-ready-batch"
+    },
+    "profile_option_count": 65,
+    "profile_options": {
+      "LIE_GLM53_ARGMAX_WAVE_REDUCE": "OFF",
+      "LIE_GLM53_BATCH_FLAT_HC2_ALIAS": "OFF",
+      "LIE_GLM53_BATCH_PREFILL": "ON",
+      "LIE_GLM53_BATCH_STAGE_REUSE": "OFF",
+      "LIE_GLM53_BENCH": "ON",
+      "LIE_GLM53_BF16_GROUP8": "OFF",
+      "LIE_GLM53_BF16_MATRIX": "OFF",
+      "LIE_GLM53_DECODE_INDEX_WAVE": "ON",
+      "LIE_GLM53_DSA_DECODE_PAIR_HEADS": "OFF",
+      "LIE_GLM53_DSA_DECODE_SPLIT": "OFF",
+      "LIE_GLM53_DSA_VERIFY_SPLIT": "OFF",
+      "LIE_GLM53_FUSED_DECODE": "OFF",
+      "LIE_GLM53_GPU_SCOPES": "OFF",
+      "LIE_GLM53_GPU_SCOPES_DECODE": "OFF",
+      "LIE_GLM53_GPU_SCOPES_PREFILL": "ON",
+      "LIE_GLM53_GREEDY_DECODE": "OFF",
+      "LIE_GLM53_HC_APPLY_FUSED_PREFILL": "OFF",
+      "LIE_GLM53_HC_FUSED_PREFILL": "OFF",
+      "LIE_GLM53_HIP": "ON",
+      "LIE_GLM53_INDEX_CANDIDATE_DIAG": "OFF",
+      "LIE_GLM53_INDEX_KEYMAX_PARALLEL": "OFF",
+      "LIE_GLM53_INDEX_REFINE_CTA_CAP": "1024",
+      "LIE_GLM53_INDEX_REFINE_DPP": "OFF",
+      "LIE_GLM53_INDEX_ROW4": "OFF",
+      "LIE_GLM53_INDEX_SCORE_TILE512": "OFF",
+      "LIE_GLM53_INDEX_WMMA": "OFF",
+      "LIE_GLM53_INDEX_WMMA_BOUND": "OFF",
+      "LIE_GLM53_INDEX_WMMA_DIRECT_TOPK": "OFF",
+      "LIE_GLM53_INDEX_WMMA_M64N128": "OFF",
+      "LIE_GLM53_IQ2_COMPACT_PREFETCH": "OFF",
+      "LIE_GLM53_IQ2_PAIR80": "OFF",
+      "LIE_GLM53_IQ2_PAIR_ADAPTIVE": "OFF",
+      "LIE_GLM53_IQ2_PAIR_BM256": "OFF",
+      "LIE_GLM53_IQ2_SCALE_REUSE": "OFF",
+      "LIE_GLM53_KDA_BLOCK_INVERSE": "OFF",
+      "LIE_GLM53_KDA_FUSED_PREP": "OFF",
+      "LIE_GLM53_KDA_QKV_DECODE_GROUP": "OFF",
+      "LIE_GLM53_KYOJIN_KDA": "OFF",
+      "LIE_GLM53_KYOJIN_KDA_DECODE_GROUP": "OFF",
+      "LIE_GLM53_MTP": "ON",
+      "LIE_GLM53_MTP_PREDICTOR_HISTORY": "OFF",
+      "LIE_GLM53_MTP_PRIME_NORMS": "OFF",
+      "LIE_GLM53_MTP_VERIFY_BATCH_HEAD": "OFF",
+      "LIE_GLM53_PREFILL_CHUNK4096": "OFF",
+      "LIE_GLM53_PV_HEAD64": "OFF",
+      "LIE_GLM53_PV_LDS_DOUBLE": "OFF",
+      "LIE_GLM53_PV_PACKED_PROBS": "OFF",
+      "LIE_GLM53_PV_SUM_IN_PV": "OFF",
+      "LIE_GLM53_Q2_DOWN_BM256": "OFF",
+      "LIE_GLM53_Q2_DOWN_PACKED_PIPELINE": "OFF",
+      "LIE_GLM53_Q2_HALF_OUTPUT": "OFF",
+      "LIE_GLM53_Q8_DECODE_PIPELINE": "OFF",
+      "LIE_GLM53_Q8_DENSE_I8_BK4": "OFF",
+      "LIE_GLM53_Q8_PLACEMENT_FIXTURE": "OFF",
+      "LIE_GLM53_Q8_SHORT_ROWS": "OFF",
+      "LIE_GLM53_Q8_WIDE_F16": "OFF",
+      "LIE_GLM53_Q8_WIDE_I8_BK4": "OFF",
+      "LIE_GLM53_QWEN_MMQ": "ON",
+      "LIE_GLM53_QWEN_PROJECTIONS": "OFF",
+      "LIE_GLM53_QWEN_PROJECTIONS_DECODE": "OFF",
+      "LIE_GLM53_QWEN_PROJECTIONS_PREFILL": "OFF",
+      "LIE_GLM53_ROUTED_FAST_SWIGLU": "OFF",
+      "LIE_GLM53_ROUTED_SKIP_PADDED_ACT": "OFF",
+      "LIE_GLM53_ROUTED_SMALL_PREP": "OFF",
+      "LIE_GLM53_ROUTER_MATRIX": "OFF"
+    }
+  },
+  "candidate": {
+    "build_dir": "run/glm53-kyojin-candidate-integrated-r3",
+    "binary_sha256": "340d31c6fe2d570d6bb90a815b506f58458e659344abbc04d4c7b2f7d0bb51b0",
+    "build_info": {
+      "event": "identity",
+      "schema": "synapse-lie.bench.v1",
+      "program": "synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfgea3cbb1d05fd",
+      "engine": "LIE-owned-GLM53-HIP-F32router-prefill-candidate",
+      "source_pin": "Kyojin chunk KDA: 9b43d671640f227277dad68002679f9857aba336; Qwen MMQ: Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e + retained LIE; residual Flash KDA: kyuz0 4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+      "ownership": "C17 GLM graph/state/contracts; selected HIP operators",
+      "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+      "synthetic": false,
+      "suite": "single",
+      "mode": "ar",
+      "pp_target": 2048,
+      "output_limit": 128,
+      "repetitions": 1,
+      "warmups": 1,
+      "scope": "simplified direct executor; physical-prefix reuse, not HTTP conversation/cache restore or independent kernels",
+      "prefill_chunk": 4096,
+      "timing_clock": "CLOCK_MONOTONIC",
+      "wall_clock_scope": "CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds",
+      "unsupported": "MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle",
+      "execution": "LIE-reactive-ready-batch"
+    },
+    "profile_option_count": 65,
+    "profile_options": {
+      "LIE_GLM53_ARGMAX_WAVE_REDUCE": "ON",
+      "LIE_GLM53_BATCH_FLAT_HC2_ALIAS": "ON",
+      "LIE_GLM53_BATCH_PREFILL": "ON",
+      "LIE_GLM53_BATCH_STAGE_REUSE": "OFF",
+      "LIE_GLM53_BENCH": "ON",
+      "LIE_GLM53_BF16_GROUP8": "OFF",
+      "LIE_GLM53_BF16_MATRIX": "ON",
+      "LIE_GLM53_DECODE_INDEX_WAVE": "ON",
+      "LIE_GLM53_DSA_DECODE_PAIR_HEADS": "ON",
+      "LIE_GLM53_DSA_DECODE_SPLIT": "ON",
+      "LIE_GLM53_DSA_VERIFY_SPLIT": "ON",
+      "LIE_GLM53_FUSED_DECODE": "ON",
+      "LIE_GLM53_GPU_SCOPES": "ON",
+      "LIE_GLM53_GPU_SCOPES_DECODE": "ON",
+      "LIE_GLM53_GPU_SCOPES_PREFILL": "ON",
+      "LIE_GLM53_GREEDY_DECODE": "ON",
+      "LIE_GLM53_HC_APPLY_FUSED_PREFILL": "ON",
+      "LIE_GLM53_HC_FUSED_PREFILL": "ON",
+      "LIE_GLM53_HIP": "ON",
+      "LIE_GLM53_INDEX_CANDIDATE_DIAG": "OFF",
+      "LIE_GLM53_INDEX_KEYMAX_PARALLEL": "OFF",
+      "LIE_GLM53_INDEX_REFINE_CTA_CAP": "256",
+      "LIE_GLM53_INDEX_REFINE_DPP": "ON",
+      "LIE_GLM53_INDEX_ROW4": "OFF",
+      "LIE_GLM53_INDEX_SCORE_TILE512": "ON",
+      "LIE_GLM53_INDEX_WMMA": "ON",
+      "LIE_GLM53_INDEX_WMMA_BOUND": "ON",
+      "LIE_GLM53_INDEX_WMMA_DIRECT_TOPK": "ON",
+      "LIE_GLM53_INDEX_WMMA_M64N128": "ON",
+      "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+      "LIE_GLM53_IQ2_PAIR80": "OFF",
+      "LIE_GLM53_IQ2_PAIR_ADAPTIVE": "OFF",
+      "LIE_GLM53_IQ2_PAIR_BM256": "ON",
+      "LIE_GLM53_IQ2_SCALE_REUSE": "OFF",
+      "LIE_GLM53_KDA_BLOCK_INVERSE": "ON",
+      "LIE_GLM53_KDA_FUSED_PREP": "ON",
+      "LIE_GLM53_KDA_QKV_DECODE_GROUP": "OFF",
+      "LIE_GLM53_KYOJIN_KDA": "ON",
+      "LIE_GLM53_KYOJIN_KDA_DECODE_GROUP": "OFF",
+      "LIE_GLM53_MTP": "ON",
+      "LIE_GLM53_MTP_PREDICTOR_HISTORY": "OFF",
+      "LIE_GLM53_MTP_PRIME_NORMS": "OFF",
+      "LIE_GLM53_MTP_VERIFY_BATCH_HEAD": "ON",
+      "LIE_GLM53_PREFILL_CHUNK4096": "ON",
+      "LIE_GLM53_PV_HEAD64": "ON",
+      "LIE_GLM53_PV_LDS_DOUBLE": "OFF",
+      "LIE_GLM53_PV_PACKED_PROBS": "ON",
+      "LIE_GLM53_PV_SUM_IN_PV": "OFF",
+      "LIE_GLM53_Q2_DOWN_BM256": "OFF",
+      "LIE_GLM53_Q2_DOWN_PACKED_PIPELINE": "ON",
+      "LIE_GLM53_Q2_HALF_OUTPUT": "OFF",
+      "LIE_GLM53_Q8_DECODE_PIPELINE": "ON",
+      "LIE_GLM53_Q8_DENSE_I8_BK4": "ON",
+      "LIE_GLM53_Q8_PLACEMENT_FIXTURE": "OFF",
+      "LIE_GLM53_Q8_SHORT_ROWS": "ON",
+      "LIE_GLM53_Q8_WIDE_F16": "OFF",
+      "LIE_GLM53_Q8_WIDE_I8_BK4": "OFF",
+      "LIE_GLM53_QWEN_MMQ": "ON",
+      "LIE_GLM53_QWEN_PROJECTIONS": "ON",
+      "LIE_GLM53_QWEN_PROJECTIONS_DECODE": "ON",
+      "LIE_GLM53_QWEN_PROJECTIONS_PREFILL": "ON",
+      "LIE_GLM53_ROUTED_FAST_SWIGLU": "OFF",
+      "LIE_GLM53_ROUTED_SKIP_PADDED_ACT": "ON",
+      "LIE_GLM53_ROUTED_SMALL_PREP": "OFF",
+      "LIE_GLM53_ROUTER_MATRIX": "ON"
+    }
+  },
+  "option_diff_count": 37,
+  "option_diff": {
+    "LIE_GLM53_ARGMAX_WAVE_REDUCE": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_BATCH_FLAT_HC2_ALIAS": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_BF16_MATRIX": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_DSA_DECODE_PAIR_HEADS": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_DSA_DECODE_SPLIT": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_DSA_VERIFY_SPLIT": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_FUSED_DECODE": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_GPU_SCOPES": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_GPU_SCOPES_DECODE": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_GREEDY_DECODE": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_HC_APPLY_FUSED_PREFILL": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_HC_FUSED_PREFILL": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_INDEX_REFINE_CTA_CAP": {
+      "control": "1024",
+      "candidate": "256"
+    },
+    "LIE_GLM53_INDEX_REFINE_DPP": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_INDEX_SCORE_TILE512": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_INDEX_WMMA": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_INDEX_WMMA_BOUND": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_INDEX_WMMA_DIRECT_TOPK": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_INDEX_WMMA_M64N128": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_IQ2_COMPACT_PREFETCH": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_IQ2_PAIR_BM256": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_KDA_BLOCK_INVERSE": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_KDA_FUSED_PREP": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_KYOJIN_KDA": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_MTP_VERIFY_BATCH_HEAD": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_PREFILL_CHUNK4096": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_PV_HEAD64": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_PV_PACKED_PROBS": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_Q2_DOWN_PACKED_PIPELINE": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_Q8_DECODE_PIPELINE": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_Q8_DENSE_I8_BK4": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_Q8_SHORT_ROWS": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_QWEN_PROJECTIONS": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_QWEN_PROJECTIONS_DECODE": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_QWEN_PROJECTIONS_PREFILL": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_ROUTED_SKIP_PADDED_ACT": {
+      "control": "OFF",
+      "candidate": "ON"
+    },
+    "LIE_GLM53_ROUTER_MATRIX": {
+      "control": "OFF",
+      "candidate": "ON"
+    }
+  },
+  "validation": {
+    "binary_ids_differ": true,
+    "mtp_build_admission": true,
+    "single_ar_build_info_lists_mtp_unsupported": true,
+    "mtp_inference_run": false,
+    "model_loaded": false,
+    "gpu_run": false,
+    "performance_claim": false
+  },
+  "configure_failures": {
+    "evidence": "evidence/glm53-kyojin-mtp-build-r1/prerequisite-errors.txt",
+    "attempt_1_exit_code": 1,
+    "attempt_1_cause": "MTP requires owned benchmark and batched target path.",
+    "attempt_2_exit_code": 1,
+    "attempt_2_cause": "Batched prefill requires Qwen MMQ and prefill GPU scopes.",
+    "corrected_by": "LIE_GLM53_QWEN_MMQ=ON and LIE_GLM53_GPU_SCOPES_PREFILL=ON"
+  },
+  "next": "Use these hashes only in a future frozen MTP-specific plan; an AR run does not exercise MTP."
+}

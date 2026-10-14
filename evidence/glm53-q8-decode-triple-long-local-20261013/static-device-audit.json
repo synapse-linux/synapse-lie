@@ -1,0 +1,195 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate": {
+    "binary_sha256": "47a7056ebf82296accbfd9aca1ef8bae880a6bb324d8a8cd06242b4aaac8fda1",
+    "device_image_sha256": "c01094069d6ed9820a821687e0837c8f0dc3c4a28b80aeb8eaaad2febde4a894",
+    "functions": {
+      "q8_decode_pipeline<16384u>": {
+        "bytes": 644,
+        "demangled": "void glm53_qwen::q8_decode_pipeline<16384u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+        "function_sha256": "676e5ea00372af0a17232ff017f14f7fcf0114f85230ecfe79f8c25deaf3baeb",
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 11,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 19,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        },
+        "static_opcodes": {
+          "ds_read_b32": 0,
+          "ds_write_b32": 0,
+          "global_load_b128": 0,
+          "global_load_b32": 2,
+          "global_load_b64": 4,
+          "global_load_d16_b16": 1,
+          "global_load_d16_hi_b16": 1,
+          "s_waitcnt": 8,
+          "v_dot4_i32_iu8": 4
+        },
+        "symbol": "_ZN10glm53_qwenL18q8_decode_pipelineILj16384EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj"
+      },
+      "q8_decode_pipeline<8192u>": {
+        "bytes": 644,
+        "demangled": "void glm53_qwen::q8_decode_pipeline<8192u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+        "function_sha256": "399c06ea6ecea10a4579843ac60a22767ba469081b909b26ad903866051e740d",
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 11,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 19,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        },
+        "static_opcodes": {
+          "ds_read_b32": 0,
+          "ds_write_b32": 0,
+          "global_load_b128": 0,
+          "global_load_b32": 2,
+          "global_load_b64": 4,
+          "global_load_d16_b16": 1,
+          "global_load_d16_hi_b16": 1,
+          "s_waitcnt": 8,
+          "v_dot4_i32_iu8": 4
+        },
+        "symbol": "_ZN10glm53_qwenL18q8_decode_pipelineILj8192EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj"
+      },
+      "q8_decode_pipeline_triple<16384u>": {
+        "bytes": 840,
+        "demangled": "void glm53_qwen::q8_decode_pipeline_triple<16384u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+        "function_sha256": "c4b2ad4e1ce46533a4ce7c3572258a0bd90e8e76a0a0151efb2804615c40910f",
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 11,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 25,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        },
+        "static_opcodes": {
+          "ds_read_b32": 0,
+          "ds_write_b32": 0,
+          "global_load_b128": 0,
+          "global_load_b32": 4,
+          "global_load_b64": 8,
+          "global_load_d16_b16": 3,
+          "global_load_d16_hi_b16": 1,
+          "s_waitcnt": 18,
+          "v_dot4_i32_iu8": 8
+        },
+        "symbol": "_ZN10glm53_qwenL25q8_decode_pipeline_tripleILj16384EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj"
+      },
+      "q8_decode_pipeline_triple<8192u>": {
+        "bytes": 980,
+        "demangled": "void glm53_qwen::q8_decode_pipeline_triple<8192u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+        "function_sha256": "9f065f33dd869c61544da3a52865bea1dcca1dcc0284511aad946e03ddbe2925",
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 11,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 25,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        },
+        "static_opcodes": {
+          "ds_read_b32": 0,
+          "ds_write_b32": 0,
+          "global_load_b128": 0,
+          "global_load_b32": 5,
+          "global_load_b64": 10,
+          "global_load_d16_b16": 4,
+          "global_load_d16_hi_b16": 1,
+          "s_waitcnt": 21,
+          "v_dot4_i32_iu8": 10
+        },
+        "symbol": "_ZN10glm53_qwenL25q8_decode_pipeline_tripleILj8192EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj"
+      }
+    }
+  },
+  "cmake_option_deltas": {
+    "LIE_GLM53_Q8_DECODE_TRIPLE_LONG": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "control": {
+    "binary_sha256": "48adac0059eb033ee4090bf7624984dab85d8d84372d58aadc403b59152468a3",
+    "device_image_sha256": "268936e662a9250c24c7192b0c77405c637aa321b559bd7ba0e1ac7e5934ef87",
+    "functions": {
+      "q8_decode_pipeline<16384u>": {
+        "bytes": 644,
+        "demangled": "void glm53_qwen::q8_decode_pipeline<16384u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+        "function_sha256": "676e5ea00372af0a17232ff017f14f7fcf0114f85230ecfe79f8c25deaf3baeb",
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 11,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 19,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        },
+        "static_opcodes": {
+          "ds_read_b32": 0,
+          "ds_write_b32": 0,
+          "global_load_b128": 0,
+          "global_load_b32": 2,
+          "global_load_b64": 4,
+          "global_load_d16_b16": 1,
+          "global_load_d16_hi_b16": 1,
+          "s_waitcnt": 8,
+          "v_dot4_i32_iu8": 4
+        },
+        "symbol": "_ZN10glm53_qwenL18q8_decode_pipelineILj16384EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj"
+      },
+      "q8_decode_pipeline<8192u>": {
+        "bytes": 644,
+        "demangled": "void glm53_qwen::q8_decode_pipeline<8192u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+        "function_sha256": "399c06ea6ecea10a4579843ac60a22767ba469081b909b26ad903866051e740d",
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 11,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 19,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        },
+        "static_opcodes": {
+          "ds_read_b32": 0,
+          "ds_write_b32": 0,
+          "global_load_b128": 0,
+          "global_load_b32": 2,
+          "global_load_b64": 4,
+          "global_load_d16_b16": 1,
+          "global_load_d16_hi_b16": 1,
+          "s_waitcnt": 8,
+          "v_dot4_i32_iu8": 4
+        },
+        "symbol": "_ZN10glm53_qwenL18q8_decode_pipelineILj8192EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj"
+      }
+    }
+  },
+  "gpu_masked": true,
+  "model_opened": false,
+  "schema": "synapse-lie.glm53-q8-decode-triple-long-static.v1",
+  "source": "Same original Q8_0/Q8_1 block reader and ordered dot; long K loop groups three independent eight-block loads.",
+  "static_group_coverage": {
+    "256": {
+      "ordered_coverage": true,
+      "standard_groups": 16,
+      "triple_full_iterations": 10,
+      "triple_tail_groups": 2
+    },
+    "512": {
+      "ordered_coverage": true,
+      "standard_groups": 32,
+      "triple_full_iterations": 21,
+      "triple_tail_groups": 1
+    }
+  }
+}

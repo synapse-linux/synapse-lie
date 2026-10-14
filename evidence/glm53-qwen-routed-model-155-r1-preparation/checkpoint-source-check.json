@@ -1,0 +1,10 @@
+{
+  "initial_staged_whitespace_check_exit_code": 2,
+  "immutable_source_and_evidence_exceptions": [
+    ".deps/glm53-qwen-routed-kernels-v1/routed-original.inc",
+    ".deps/glm53-qwen-routed-kernels-v1/scaled-rows.inc",
+    "evidence/glm53-qwen-routed-r1-preparation/numerical-adaptation.diff"
+  ],
+  "reason": "Preserve byte-exact original upstream extraction and raw diff evidence; no first-party runtime source exception.",
+  "first_party_check_exit_code": 0
+}

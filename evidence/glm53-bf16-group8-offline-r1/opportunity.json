@@ -1,0 +1,71 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "baseline_isa_sha256": "5db921cc40d6969bd24dd317e1c0e9f9d12e3ee8b33d9b5ee7a263ddc3add018",
+  "existing_group": 4,
+  "hypothetical_group": 8,
+  "limits": [
+    "Source requests are not DRAM bytes; cache may eliminate repeated reads.",
+    "The larger group may use more registers and reduce occupancy.",
+    "Saved profiled GPU seconds cannot predict a group8 rate or quality."
+  ],
+  "numerical_hypothesis": "Each token retains its own i=lane+32*j FMA order and unchanged warp reduction; GPU whole-array parity remains required.",
+  "profile_sha256": "3d2c3e92460cde40a75264c61db9c05df0b84f3ef5d211e8970352c5a235a70b",
+  "roles": [
+    {
+      "calls": 11520,
+      "k": 16384,
+      "m": 24,
+      "request_reduction_bytes": 2319282339840,
+      "role": "mhc",
+      "saved_gpu_seconds_approx": 112.122,
+      "source_weight_load_requested_bytes_group4": 4638564679680,
+      "source_weight_load_requested_bytes_group8": 2319282339840
+    },
+    {
+      "calls": 1397,
+      "k": 1536,
+      "m": 4096,
+      "request_reduction_bytes": 4500051984384,
+      "role": "index_query",
+      "saved_gpu_seconds_approx": 82.255,
+      "source_weight_load_requested_bytes_group4": 9000103968768,
+      "source_weight_load_requested_bytes_group8": 4500051984384
+    },
+    {
+      "calls": 1408,
+      "k": 4096,
+      "m": 128,
+      "request_reduction_bytes": 377957122048,
+      "role": "index_key",
+      "saved_gpu_seconds_approx": 13.952,
+      "source_weight_load_requested_bytes_group4": 755914244096,
+      "source_weight_load_requested_bytes_group8": 377957122048
+    },
+    {
+      "calls": 1408,
+      "k": 4096,
+      "m": 128,
+      "request_reduction_bytes": 377957122048,
+      "role": "index_pool_gate",
+      "saved_gpu_seconds_approx": 12.578,
+      "source_weight_load_requested_bytes_group4": 755914244096,
+      "source_weight_load_requested_bytes_group8": 377957122048
+    },
+    {
+      "calls": 1397,
+      "k": 4096,
+      "m": 32,
+      "request_reduction_bytes": 93751083008,
+      "role": "index_weight",
+      "saved_gpu_seconds_approx": 3.636,
+      "source_weight_load_requested_bytes_group4": 187502166016,
+      "source_weight_load_requested_bytes_group8": 93751083008
+    }
+  ],
+  "schema": "synapse-lie.glm53-bf16-group8-opportunity.v1",
+  "scope": "Source-level 256K original-model BF16 weight-request arithmetic using saved role counts; no group8 implementation or GPU performance",
+  "source_sha256": "64b343cde3f63c3adbe6ab8493bd23703823200f72c01f5b1b559bcf780bbd5e",
+  "tokens_per_full_call": 2048,
+  "total_source_weight_load_requested_bytes_group4": 15337999302656,
+  "total_source_weight_load_requested_bytes_group8": 7668999651328
+}

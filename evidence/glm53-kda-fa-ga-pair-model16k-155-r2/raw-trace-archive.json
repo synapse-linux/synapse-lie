@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.glm53-raw-trace-archive.v1",
+  "archive": "run/glm53-kda-fa-ga-pair-r1/raw-trace-r2.tar.gz",
+  "sha256": "fc5489a0a6d462af0a20bfa881b877270b36e090e72355f46a3f8a6b3627e516",
+  "bytes": 16175331,
+  "files": {
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_agent_info.csv": {
+      "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+      "bytes": 1336
+    },
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_domain_stats.csv": {
+      "sha256": "d7e78bce0e06f74ea9ef9a46c1ba1c438f8413b325a97b54d818ee6bdf8273de",
+      "bytes": 406
+    },
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_hip_api_stats.csv": {
+      "sha256": "ef8262d61642649abc4b18598822b1bd6906a0ea4fcafbe520f32f4f211bcab4",
+      "bytes": 1220
+    },
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_hip_api_trace.csv": {
+      "sha256": "fc394b09b42c91d635a609f819308267fadc495fb235b7b8233bf2a896c1ed10",
+      "bytes": 68917935
+    },
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_kernel_stats.csv": {
+      "sha256": "743959baaa79143be0b88e4626ce650c959c63f4d7baf8430cc4b7ccde6d1b40",
+      "bytes": 13859
+    },
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_kernel_trace.csv": {
+      "sha256": "3db06c9c55d39364ec2f9d1bbb6cf6b6c94702e0069acb7d966bb074b068175a",
+      "bytes": 87219372
+    },
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_memory_allocation_stats.csv": {
+      "sha256": "04757229974d42afc3ba4bcfe8d5260f6727820f6344809fb8ed03bdae8e63d9",
+      "bytes": 257
+    },
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_memory_allocation_trace.csv": {
+      "sha256": "0d0d3bc9f5911edd24404f26b178d8639fe8b91764236cb84535dd0ad30d2473",
+      "bytes": 45502
+    },
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_memory_copy_stats.csv": {
+      "sha256": "2ccd69cd4093c5a11ef288183b035be5e5e7fae1e45c4e8fbf1f6440f788bfa1",
+      "bytes": 168
+    },
+    "glm53-kda-fa-ga-pair-model16k-r2-trace_memory_copy_trace.csv": {
+      "sha256": "1588c95e2cf27828c879966dc1726175e0ed4ff092dafe3300e543a3be8a6844",
+      "bytes": 14523
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-full-shapes-functional-r2-mmq-ffn-down",
+  "at": "2026-10-08T13:35:11.007176+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "9895a48499cc05016b9df3e23477aff4736ba895797e5b1b659f7b6a900b57e9"
+}

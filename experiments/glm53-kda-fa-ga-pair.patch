@@ -1,0 +1,75 @@
+diff --git a/src/models/glm53/prefill.inc b/src/models/glm53/prefill.inc
+index 43a67cd7..63f06a8a 100644
+--- a/src/models/glm53/prefill.inc
++++ b/src/models/glm53/prefill.inc
+@@ -121,9 +121,14 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,lie_e
+     buffer **b=s->batch;
+     BD(batch_matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,
+         b[GB_Q],b[GB_K],b[GB_NORM],n,0,NULL,e));
+-    BD(BM(LIE_GLM53_KDA_V,GB_V,GB_NORM));BD(BM(LIE_GLM53_KDA_F_A,GB_LOWRANK,GB_NORM));
++    BD(BM(LIE_GLM53_KDA_V,GB_V,GB_NORM));
++    /* F_A and G_A share the same Q8 4096->128 input geometry. Keep both
++     * low-rank outputs live so the owned paired Qwen path packs NORM once.
++     * Q_RANK is retired until the later DSA layer in this FIFO GPU stream. */
++    BD(batch_matrix_pair(s,layer,LIE_GLM53_KDA_F_A,LIE_GLM53_KDA_G_A,
++        b[GB_LOWRANK],b[GB_Q_RANK],b[GB_NORM],n,0,NULL,e));
+     BD(BM(LIE_GLM53_KDA_F_B,GB_GATE,GB_LOWRANK));BD(BM(LIE_GLM53_KDA_BETA,GB_BETA,GB_NORM));
+-    BD(BM(LIE_GLM53_KDA_G_A,GB_LOWRANK,GB_NORM));BD(BM(LIE_GLM53_KDA_G_B,GB_OUT_GATE,GB_LOWRANK));
++    BD(BM(LIE_GLM53_KDA_G_B,GB_OUT_GATE,GB_Q_RANK));
+     buffer *inputs[GLM_KDA_BUFFERS]={b[GB_KDA_OUT],s->conv[layer],s->recurrent[layer],
+         b[GB_Q],b[GB_K],b[GB_V],b[GB_GATE],b[GB_BETA],b[GB_OUT_GATE],
+         s->weights[layer][LIE_GLM53_KDA_Q_CONV],s->weights[layer][LIE_GLM53_KDA_K_CONV],
+diff --git a/tests/glm53_batch_graph.c b/tests/glm53_batch_graph.c
+index 55dc1c54..e9e1275a 100644
+--- a/tests/glm53_batch_graph.c
++++ b/tests/glm53_batch_graph.c
+@@ -616,7 +616,7 @@ int main(int argc,char **argv) {
+     CHECK(bf16_indexer_calls==22+44+44);
+     CHECK(bf16_matrix_calls==(LIE_GLM53_BF16_MATRIX?246u:0u));
+     CHECK(router_matrix_calls==(LIE_GLM53_ROUTER_MATRIX?84u:0u));
+-    CHECK(!direct_q8_calls && direct_router_calls==42*3 && dense_pairs==45*3);
++    CHECK(!direct_q8_calls && direct_router_calls==42*3 && dense_pairs==79*3);
+     CHECK(route_calls==42*3 && routed_calls==42*3*3 && unique_calls==42*3);
+     CHECK(map_begins==42*3 && map_ends==42*3 && groups==34*3 &&
+         paired_groups==34*3 && pack_families==34*3 && compact_groups==42*3);
+@@ -634,7 +634,7 @@ int main(int argc,char **argv) {
+     CHECK(bf16_indexer_calls==44);
+     CHECK(!bf16_matrix_calls);
+     CHECK(!router_matrix_calls);
+-    CHECK(!direct_q8_calls && direct_router_calls==42 && dense_pairs==45);
++    CHECK(!direct_q8_calls && direct_router_calls==42 && dense_pairs==79);
+     /* Whole-input validation precedes all transfer/state calls. */
+     tokens[2]=154880;reset_recording(4106);output[0]=-123;
+     CHECK(lie_glm53_session_prefill(s,tokens,3,output,154880,&e)==LIE_INVALID);
+diff --git a/tests/glm53_projection_inventory.inc b/tests/glm53_projection_inventory.inc
+index d5636ef2..f2f64915 100644
+--- a/tests/glm53_projection_inventory.inc
++++ b/tests/glm53_projection_inventory.inc
+@@ -42,11 +42,16 @@ static void inventory_begin(lie_glm53_gpu *g,
+      * query/key and gate/up pairs retain descriptor order in this C17 contract.
+      * KDA convolutions and pool APE are operators/lookups, not projections.
+      * Layer45 belongs to deferred MTP, not the greedy trunk. */
+-    static const char *const kda[]={
++    static const char *const kda_decode[]={
+         "kda_q.weight","kda_k.weight","kda_v.weight","kda_f_a.weight",
+         "kda_f_b.weight","kda_beta.weight","kda_g_a.weight","kda_g_b.weight",
+         "kda_output.weight"
+     };
++    static const char *const kda_prefill[]={
++        "kda_q.weight","kda_k.weight","kda_v.weight","kda_f_a.weight",
++        "kda_g_a.weight","kda_f_b.weight","kda_beta.weight","kda_g_b.weight",
++        "kda_output.weight"
++    };
+     static const char *const dense[]={
+         "ffn_gate.weight","ffn_up.weight","ffn_down.weight"
+     };
+@@ -58,7 +63,8 @@ static void inventory_begin(lie_glm53_gpu *g,
+     for(unsigned layer=0;layer<45;++layer) {
+         inventory_append(layer,"hc_attn_fn.weight");
+         if(layer%4!=3) {
+-            for(unsigned i=0;i<sizeof(kda)/sizeof(kda[0]);++i)
++            const char *const *kda=prefill?kda_prefill:kda_decode;
++            for(unsigned i=0;i<sizeof(kda_prefill)/sizeof(kda_prefill[0]);++i)
+                 inventory_append(layer,kda[i]);
+         } else {
+             inventory_append(layer,"attn_q_a.weight");

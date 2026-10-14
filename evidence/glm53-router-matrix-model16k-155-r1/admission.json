@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-router-matrix-model16k-155-r1",
+  "at": "2026-10-08T22:06:59.084623+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3212521,
+    "start": 493894826,
+    "group": 3212521,
+    "state": "R"
+  },
+  "plan_sha256": "1af3a9a85927847a7352abd8df87679eedf603b8dc0d667cecc730e8cb273596",
+  "preflight": {
+    "at": "2026-10-08T22:06:59.084606+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      48.875
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {},
+  "plan_sha256": "abc6aeca26fe3ff5e6f1dee07975c73343bff4153734829a47099e53316d9611",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: test each GLM optimization on .157 when free, including small gains; isolate each prefill or decode increment. This window measures PV_PACKED_PROBS at 16K BAAB with PV_HEAD64 OFF in both arms.",
+    "explicit": true,
+    "plan_sha256": "abc6aeca26fe3ff5e6f1dee07975c73343bff4153734829a47099e53316d9611",
+    "run_id": "glm53-pv-packed-probs-core16k-157-20261012-r1"
+  }
+}

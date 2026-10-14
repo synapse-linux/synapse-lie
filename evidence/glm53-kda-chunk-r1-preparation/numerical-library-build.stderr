@@ -1,0 +1,24 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/gpu.hip.cpp:186:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/kda_chunk_wrapper.hip.inc:13:15: error: use of undeclared identifier 'has'
+   13 |     if(!b || !has(g,scratch,plan.workspace_bytes,true) ||
+      |               ^~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/kda_chunk_wrapper.hip.inc:14:60: error: use of undeclared identifier 'overlaps'
+   14 |        (reinterpret_cast<uintptr_t>(scratch->data)&255) || overlaps(scratch,g->routes_buffer))
+      |                                                            ^~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/kda_chunk_wrapper.hip.inc:21:13: error: use of undeclared identifier 'has'
+   21 |         if(!has(g,b[i],count[i]*4,i<3) || (reinterpret_cast<uintptr_t>(b[i]->data)&15) ||
+      |             ^~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/kda_chunk_wrapper.hip.inc:22:12: error: use of undeclared identifier 'overlaps'
+   22 |            overlaps(b[i],scratch) || overlaps(b[i],g->routes_buffer))
+      |            ^~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/kda_chunk_wrapper.hip.inc:22:38: error: use of undeclared identifier 'overlaps'
+   22 |            overlaps(b[i],scratch) || overlaps(b[i],g->routes_buffer))
+      |                                      ^~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/kda_chunk_wrapper.hip.inc:24:37: error: use of undeclared identifier 'overlaps'
+   24 |         for(unsigned j=0;j<i;++j)if(overlaps(b[i],b[j]))
+      |                                     ^~~~~~~~
+6 errors generated when compiling for gfx1151.
+make[3]: *** [CMakeFiles/lie_glm53_gpu.dir/build.make:78: CMakeFiles/lie_glm53_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/gpu.hip.cpp.o] Error 1
+make[2]: *** [CMakeFiles/Makefile2:384: CMakeFiles/lie_glm53_gpu.dir/all] Error 2
+make[1]: *** [CMakeFiles/Makefile2:391: CMakeFiles/lie_glm53_gpu.dir/rule] Error 2
+make: *** [Makefile:186: lie_glm53_gpu] Error 2

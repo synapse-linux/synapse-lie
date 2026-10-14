@@ -1,0 +1,41 @@
+{
+  "schema": "synapse-lie.glm53-latent-prefill-candidate.v1",
+  "at": "2026-10-08T19:22:33.406474+00:00",
+  "parent_checkpoint": "c6ae1364380e55670227b83ef175dab72bb47ded",
+  "qualified_functional_plan": "config/glm53-latent-prefill-functional-155-r1-plan.json",
+  "functional_runtime_sources_and_archive_verified": true,
+  "post_run_documentation_updates": {
+    "README.md": {
+      "qualified_snapshot": "cf4bafee83fb8ec770a96e944394a3a2be51b92e1c5251597211d52fa35c46e3",
+      "post_run_documentation": "f211589bbfb7428d4ac2d9286052749d629a2f5ed68a67ca5308e55401df3780"
+    },
+    "docs/GLM53-Q2-REUSE-AUDIT.md": {
+      "qualified_snapshot": "725f47f5c838944421a44d73816fcaecf9e0023fe92a08edad2119b53af1717c",
+      "post_run_documentation": "68584143895b26b1c0695f077f039e49c9d109d4f5bbcf3c94fe060052173664"
+    },
+    "docs/PROGRESS.md": {
+      "qualified_snapshot": "7580ecab0e7b06b6be0af0f2ce4f588cb46551a57e2c14c660eeaad5024deaeb",
+      "post_run_documentation": "9efa787df79c3e2a7dc117e17c61e5353dd4f9f1c2753c9a39143c5f1ebf7ca4"
+    }
+  },
+  "candidate_binaries": {
+    "run/glm53-latent-prefill-r1/candidate/test_glm53_numeric_gpu": {
+      "sha256": "363a5a05103392eae08499a5b830843fb28a2a8deb1310b02b27b8414b6a9ecb",
+      "bytes": 2497696
+    },
+    "run/glm53-latent-prefill-r1/candidate/synapse-lie-bench": {
+      "sha256": "2c811659ba66da54957d437b06cea52ee2798a075c44db922eade78dbedcb013",
+      "bytes": 2650776
+    }
+  },
+  "benchmark_core_files_verified": 333,
+  "benchmark_core_changed": false,
+  "retained_MHA_parent_binary": "run/glm53-qwen-mha-r1/candidate/synapse-lie-bench",
+  "retained_MHA_parent_sha256": "7ee2c74d41b1bfe30c5d4bd22290cd982698b8901fe148767eaddd59a29edfcf",
+  "parent_rebuilt": false,
+  "prepared_input": "config/glm53-existing-bench-input-16384.json",
+  "original_model_16K_executed": false,
+  "performance_qualified": false,
+  "model_quality_qualified": false,
+  "active_GPU_job_lease_waiter": false
+}

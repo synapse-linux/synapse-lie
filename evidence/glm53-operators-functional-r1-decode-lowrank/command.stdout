@@ -1,0 +1,1 @@
+{"checks":626245,"decode_lowrank_q8_k128":true,"cases":4,"independent_low_half_scales_and_codes":true,"full_fp64_operator_dots":true,"original_one_and_four_row_output_bytes":true,"max_abs_error":6.4088962972164154e-06,"complete_activation_quantizer_qualified":false,"original_weights":false,"model_forward":false,"bench":false,"pass":true}

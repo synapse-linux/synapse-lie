@@ -1,0 +1,30 @@
+{
+  "schema": "synapse-lie.glm53-index-refinement-depth-budget-audit.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline source and saved original-model .155 16K trace analysis; the fixed-rate column is a sensitivity scenario, not a long-context measurement or prediction",
+  "sources_sha256": {
+    "evidence/glm53-index-long-context-work-r1.json": "ecdc51db838fac8217e553f9a3ef4615d15060bf4d6b16ba527a16b729e504fe",
+    "config/glm53-index-wmma-bound-model16k-r2-attribution.json": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb",
+    "src/models/glm53/index_scores_wmma.hip.inc": "de07f02c20594e3382f71cf823e519548bd04ba173c3001fe1d4dfff940bac38",
+    "src/models/glm53/dsa_batch.hip.inc": "500bbb5d41cf4330f377f345f8fa054a2f0198e83acf591c226541fbb22723d4"
+  },
+  "source_invariant": "For each sparse query, index_refine_scores reads each causally visible approximate F32 score once and either skips or recomputes its exact dot. The candidate count changes exact-dot work but does not eliminate this full score scan.",
+  "saved_16k": {
+    "host": "192.168.5.155",
+    "physical_prompt_tokens": 16384,
+    "all_layer_visible_score_cells": 363292160,
+    "exact_refinement_duration_ns": 2156600865,
+    "wmma_score_duration_ns": 322103732,
+    "observed_effective_refinement_scanned_cells_per_second": 168455909,
+    "observed_effective_wmma_scored_cells_per_second": 1127873178,
+    "qualification_limit": "These effective rates blend score checks, candidate-dependent exact dots, launch geometry and memory behavior at 16K; they are not isolated scan or memory bandwidth."
+  },
+  "rows": [
+    {"complete_prompt_tokens": 16384, "all_layer_visible_score_cells": 363292160, "cell_growth_vs_16k": 1.0, "fixed_16k_effective_refinement_rate_seconds_diagnostic": 2.157},
+    {"complete_prompt_tokens": 131072, "all_layer_visible_score_cells": 23616198144, "cell_growth_vs_16k": 65.006077, "fixed_16k_effective_refinement_rate_seconds_diagnostic": 140.192},
+    {"complete_prompt_tokens": 262144, "all_layer_visible_score_cells": 94482798080, "cell_growth_vs_16k": 260.07387, "fixed_16k_effective_refinement_rate_seconds_diagnostic": 560.876},
+    {"complete_prompt_tokens": 1048576, "all_layer_visible_score_cells": 1511819843072, "cell_growth_vs_16k": 4161.443625, "fixed_16k_effective_refinement_rate_seconds_diagnostic": 8974.573}
+  ],
+  "interpretation": "The 16K trace ranks exact refinement above the key-maximum and approximate WMMA scorer. The current refinement kernel has quadratic full-score scan work over a prompt. Holding its observed 16K effective rate constant would make that stage alone 140.192 s at 128K and 560.876 s at 256K, but candidate density, occupancy, memory and launch behavior can change with depth. Those values are sensitivity calculations only. No original-model 128K/256K stage trace exists for this arm.",
+  "next_gate": "At the already agreed original-model long-context point, preserve canonical physical IDs and PP/TG timing while collecting separate WMMA scorer, preview selector, exact-refinement and final-selector durations plus per-chunk bound-passing candidate counts. If exact refinement is material, compare a same-input candidate that reduces full-row scans or repeated exact-dot work without changing the final F32 top-512 order."
+}

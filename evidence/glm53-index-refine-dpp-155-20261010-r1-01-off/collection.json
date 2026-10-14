@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-10T02:00:59.920272+00:00",
+  "artifacts": {
+    "preflight.json": "c547b16d2a07aae11fc63dccc553550148f36b5b5874689bd50db50caaec3cfd",
+    "admission.json": "ffd8a5d6f733f69961fc485afa4a63cf255be89b32ce7dbae9d1e2350d4e619d",
+    "command.stdout": "7ed108cef5aa0355aae2acd0f7a93e4d35bfd8bc67ecb3332cbe76269cf2ab32",
+    "command.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child.json": "e4d0c4dd64b7291d3fb9f98b0aa06d5569af95a947f93f436fa897515144ff32",
+    "FINITE.bin": "4f5138740dc8522e7b734f45674966dc15a5ebbf34f5dbda0afd6444203a679b",
+    "FALLBACK.bin": "44fa0f7d96cb22e4a7c0814182d255944031f4ba7d7331953c27c9db2f47e850",
+    "FLOOR.bin": "f4bf2af006a7f51ad4b91e6ecf877bab613fcf93a365b0aeafcb2164aa23985e",
+    "command.json": "ac0886e8fea8ce11c10d554e41052cbfce45e325b6c8705a2569c49fe1e4cff3",
+    "postflight.json": "f960f585ab006da3c2db6ecfc83f77548845b50ce6bc142977248838a297f236"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

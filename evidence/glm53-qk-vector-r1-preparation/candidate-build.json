@@ -1,0 +1,15 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--target",
+    "lie_glm53_qwen_latent",
+    "test_glm53_numeric_gpu",
+    "synapse-lie-bench",
+    "-j",
+    "8"
+  ],
+  "exit_code": 0,
+  "at": "2026-10-08T23:20:57.215782+00:00"
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-157-plan.v1",
+  "run_id": "glm53-lossless-rate-20261009-r1",
+  "host": "192.168.5.157",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "scope": "One same-window canonical C1 16K physical-ID PP/TG comparison of saved control, lossless imports, and lossless plus PV head64. No F16 Q2 all-imports arm, quality rerun, fallback variation or implicit rerun.",
+  "predecessor": {
+    "window": "halo-optimized-core19-q2-full-20261009-r3",
+    "manifest_sha256": "429ee344a7a2ea89146f3cda68c27a1a18fb2b94e6abbdef5da80b20e3d0a461",
+    "strong_closure_sha256": "72181c72e4c0685141be42c7ab505819af37f5c65628534400723c2c7c6e0b22",
+    "five_fd_release_sha256": "d26c92b4ec61382a71561b951498715c96c981ed1f242bda92258a104dbae4ca"
+  },
+  "source_plan_superseded": {
+    "path": "config/glm53-source-import-final-gate-r3-plan.json",
+    "sha256": "9fe9a6b4ea4103391fd8f3c9baa942ead61565c6a63d0818f7789ab9de44a84a",
+    "reason": "F16 all-imports output divergence on .155 original model"
+  },
+  "local_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/run/glm53-lossless-rate-157-r1/bench-ready",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-lossless-rate-20261009-r1",
+  "files_sha256": {
+    "saved-index-control": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+    "lossless-imports": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd",
+    "lossless-head64": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+    "physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "runner.py": "d36413a3dbac783f043a2f2dc4d6c044e63a08458ca4ee0889d66fa617ed978b"
+  },
+  "commands": [
+    {
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/core-saved-index-control.jsonl"
+      ],
+      "executable": "saved-index-control",
+      "name": "core-saved-index-control",
+      "timeout_seconds": 900
+    },
+    {
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/core-lossless-imports.jsonl"
+      ],
+      "executable": "lossless-imports",
+      "name": "core-lossless-imports",
+      "timeout_seconds": 900
+    },
+    {
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/core-lossless-head64.jsonl"
+      ],
+      "executable": "lossless-head64",
+      "name": "core-lossless-head64",
+      "timeout_seconds": 900
+    }
+  ],
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat_at_preparation": {
+    "st_dev": 53,
+    "st_ino": 786094,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1787989371366313995,
+    "st_ctime_ns": 1787989421761133727,
+    "st_atime_ns": 1787939182094821252
+  },
+  "physical_ids_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "physical_ids_logical_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "quality_review_sha256": "168433bfcb85a93288d8b361b5ab38db30fc5dc51eeab7c5f0556552c837237a",
+  "quality_result": "lossless-imports and lossless-head64 byte-exact versus same-host .155 control over all129 F32 frontiers and128 generated IDs; no .157 quality claim",
+  "runner_sha256": "d36413a3dbac783f043a2f2dc4d6c044e63a08458ca4ee0889d66fa617ed978b",
+  "lease_identities_at_preparation": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+      "identity": [
+        53,
+        4486194
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+      "identity": [
+        53,
+        3232146
+      ]
+    },
+    {
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+      "identity": [
+        53,
+        3206482
+      ]
+    },
+    {
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+      "identity": [
+        53,
+        3228451
+      ]
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock",
+      "identity": [
+        53,
+        5078770
+      ]
+    }
+  ],
+  "cpu_limit_celsius": 98,
+  "minimum_available_memory_bytes": 17179869184,
+  "coordination": {
+    "fresh_exact_nonuse_required_from": [
+      "Qwen3.8 Q2/main owner",
+      "isolated Qwen3.6 quantization owner",
+      "Strix Point shared-host owner"
+    ],
+    "dgx_spark_excluded_by_user": true,
+    "no_remote_stage_until_admission": true,
+    "same_boot_current_registry_and_original_five_leases_required": true,
+    "global_kfd_empty_required": true,
+    "strong_closure_and_three_final_notices_required": true,
+    "no_future_grant": true
+  },
+  "interpretation": "Report every raw PP/TG/wall value and command exit; one paired arm per binary is diagnostic, not an automatic promotion. .155 full-F32 quality evidence remains separate.",
+  "status": "prepared_local_only_not_staged_not_admitted"
+}

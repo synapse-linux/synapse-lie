@@ -1,0 +1,28 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-host-sanitized
+    Start 3: glm53_mmq_layout
+1/3 Test #3: glm53_mmq_layout .................***Failed    0.00 sec
+==61==LeakSanitizer has encountered a fatal error.
+==61==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==61==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 4: glm53_full_shapes
+2/3 Test #4: glm53_full_shapes ................***Failed    0.00 sec
+==64==LeakSanitizer has encountered a fatal error.
+==64==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==64==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 6: glm53_compact_layout
+3/3 Test #6: glm53_compact_layout .............***Failed    0.00 sec
+==67==LeakSanitizer has encountered a fatal error.
+==67==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==67==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+
+0% tests passed, 3 tests failed out of 3
+
+Total Test time (real) =   0.01 sec
+
+The following tests FAILED:
+	  3 - glm53_mmq_layout (Failed)
+	  4 - glm53_full_shapes (Failed)
+	  6 - glm53_compact_layout (Failed)

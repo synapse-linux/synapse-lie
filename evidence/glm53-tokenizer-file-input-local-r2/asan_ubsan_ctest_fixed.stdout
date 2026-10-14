@@ -1,0 +1,21 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-executor-clang-sanitized
+    Start 15: glm53_tokenizer
+1/1 Test #15: glm53_tokenizer ..................***Failed    0.02 sec
+Check failed at 30: lie_glm53_tokenize(t,"",1024*1024+1,0,NULL,0,&n,&e)==LIE_RESOURCE_LIMIT
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_tokenizer_test.py", line 110, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_tokenizer_test.py", line 44, in main
+    subprocess.run([str(unit.resolve()),str(path.resolve())],check=True)
+  File "/home/paperboy/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-executor-clang-sanitized/test_glm53_tokenizer', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-executor-clang-sanitized/tokenizer-fixtures/tokenizer.gguf']' returned non-zero exit status 1.
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.02 sec
+
+The following tests FAILED:
+	 15 - glm53_tokenizer (Failed)

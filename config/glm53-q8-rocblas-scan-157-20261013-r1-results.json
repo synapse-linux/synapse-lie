@@ -1,0 +1,48 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-rocblas-scan-result.v1",
+  "run_id": "glm53-q8-rocblas-scan-157-20261013-r1",
+  "source_commit": "5a6a07a5",
+  "plan_sha256": "2ef4bbf547418f2b34be81b2d47cf9a0913fe73d91a4db87556de471a97a15f9",
+  "collection_sha256": "d782ca6d2743ac601314ca2d13b223ab9e77a6964162b3e535ab09baf439d141",
+  "collection_inventory_entries": 28,
+  "collection_hashes_verified_locally": true,
+  "review_sha256": "5de2895a355665358f0565b4afd6fc8c7aafc99721c5e2d41e951bca84f9ba40",
+  "independent_timing_review_passed": true,
+  "original_model_inference": false,
+  "geometry": "Synthetic F16 operands; original-Q8 reconstruction GEMM shapes K4096/M8192 and K8192/M4096, N2048, K+64 input pitch, F32 accumulation",
+  "shapes": [
+    {
+      "shape": "k4096-m8192",
+      "valid_solutions": 66,
+      "default_ms": 5.22975636,
+      "winner_index": -1162086260,
+      "winner_ms": 4.90816593,
+      "gemm_gain_percent": 6.14924431,
+      "output_comparison_performed": false
+    },
+    {
+      "shape": "k8192-m4096",
+      "valid_solutions": 66,
+      "default_ms": 5.27818632,
+      "winner_index": -1162086269,
+      "winner_ms": 4.81261539,
+      "gemm_gain_percent": 8.82065868,
+      "output_comparison_performed": false
+    }
+  ],
+  "weighted_gemm_gain_percent": 7.4911082404191305,
+  "required_gemm_gain_percent_to_tie_saved_full_operator": 40.55547899666225,
+  "clears_full_operator_gate": false,
+  "decision": "Keep per-shape rocBLAS tuning out of the GLM model executor. On these two reached shapes its GEMM-only gain is far below the saved full-operator break-even; retain the native original-Q8 I8 WMMA path and target routed IQ2/DSA next.",
+  "numerical_diagnostic": "The frozen probe incorrectly treated all negative signed rocBLAS solution indices as default and skipped its output-bit comparison. Reported zero differences are not measured equivalence. The probe and reviewer were corrected locally after this run; this frozen evidence was not modified or rerun.",
+  "quality_gate_used": false,
+  "review_exit_code": 0,
+  "two_shape_command_exit_codes": [0, 0],
+  "strong_closure_sha256": "48f53b3eb11a6e96653b858d18dde162bf15d209a699061107c73ed19d1fe550",
+  "release_sha256": "c632ee090307b85ed3cc6a83795584b43fe42e04d9675b495ccf6335e3124ecf",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "limits": "Operator timing with synthetic operands is a screen, not whole-model PP/TG, numerical quality or long-context evidence. The 40.56% comparison uses a separately profiled full-operator deficit and holds conversion costs fixed."
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "python3",
+    "tools/run-glm53-gpu-155.py",
+    "--plan",
+    "config/glm53-qwen-dense-model-155-r1-plan.json"
+  ],
+  "started": "2026-10-08T17:37:17.128123+00:00",
+  "finished": "2026-10-08T17:37:54.473235+00:00",
+  "exit_code": 0
+}

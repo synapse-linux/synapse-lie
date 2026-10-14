@@ -1,0 +1,92 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 13.55210741679318,
+      "decode_tps": 13.552106121679527,
+      "prefill_per_request_median_tps": 430.33954085081325,
+      "prefill_tps": 430.3374655600464
+    },
+    "control": {
+      "decode_per_request_median_tps": 13.589127272907294,
+      "decode_tps": 13.58912653971082,
+      "prefill_per_request_median_tps": 432.0189657750776,
+      "prefill_tps": 432.0185869158133
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_percent": -0.27242676652623476,
+    "prefill_percent": -0.38913171948652403
+  },
+  "comparison_basis": "Saved isolated Q8 pair; PV_LDS_DOUBLE OFF in both arms. No percentage is added to a different composition.",
+  "decode_comparison_valid": true,
+  "external_post_release_passed": true,
+  "interpretation": "Report canonical per-sample PP/TG and elapsed aggregate. Decode K4096 is the sole changed dispatch. Prefill movement is observational, not a causal win. Output differences are diagnostics; equal generated work and complete execution gate only TG comparability.",
+  "passed": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "promotion": "OFF; both candidate TG samples are below both controls; no quality gate",
+  "quality_gate_used": false,
+  "run_id": "glm53-q8-triple-core16k-157-20261013-r1",
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "d103e5b46ea2a4d5c011d76ad00e9985b81bda62dcec4a8d125c3bcaebc8f05a",
+      "decode_calls": 128,
+      "decode_ns": 9442106589,
+      "decode_tps": 13.556296870141168,
+      "finish": "length",
+      "first_token_ns": 39630423516,
+      "output_tokens": 128,
+      "prefill_ns": 38156053571,
+      "prefill_tps": 429.3945119222823,
+      "total_ns": 49330424490
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "4d8af823fdf1973ab610571285e6a1dfe6742cfd59ae3729dc80ecfbe7d8e448",
+      "decode_calls": 128,
+      "decode_ns": 9447946197,
+      "decode_tps": 13.547917963445194,
+      "finish": "length",
+      "first_token_ns": 39249442767,
+      "output_tokens": 128,
+      "prefill_ns": 37988838804,
+      "prefill_tps": 431.2845697793443,
+      "total_ns": 48976889832
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "1c8f900cbf6af28fadfdaf358d904108e969b50ea7fd755fcdc4f3d6e42c994a",
+      "decode_calls": 128,
+      "decode_ns": 9421483540,
+      "decode_tps": 13.58597077164771,
+      "finish": "length",
+      "first_token_ns": 39478589865,
+      "output_tokens": 128,
+      "prefill_ns": 37888779776,
+      "prefill_tps": 432.4235326886448,
+      "total_ns": 49178692012
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "d2c56f300f4365545b799210856c3c4076ae916cbdb3d0ede19f3e9edcc90a82",
+      "decode_calls": 128,
+      "decode_ns": 9417107686,
+      "decode_tps": 13.592283774166878,
+      "finish": "length",
+      "first_token_ns": 39235841409,
+      "output_tokens": 128,
+      "prefill_ns": 37959808670,
+      "prefill_tps": 431.6143988615104,
+      "total_ns": 48912874341
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-decode-triple-core16k-review.v1",
+  "verified_artifact_count": 47
+}

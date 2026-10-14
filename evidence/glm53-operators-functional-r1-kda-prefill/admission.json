@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-operators-functional-r1-kda-prefill",
+  "at": "2026-10-08T12:24:22.091874+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 2930296,
+    "start": 490399129,
+    "group": 2930288,
+    "state": "R"
+  },
+  "plan_sha256": "078040b7ddabf9933fdb0a60b8bdf4281e3f4681bbf7c2a84540fd862bff1ce7",
+  "preflight": {
+    "at": "2026-10-08T12:24:22.091855+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      48.75
+    ]
+  }
+}

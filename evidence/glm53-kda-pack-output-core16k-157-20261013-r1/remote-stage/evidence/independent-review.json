@@ -1,0 +1,87 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.470461201178,
+      "decode_tps": 14.47046102600324,
+      "prefill_per_request_median_tps": 460.1602092803627,
+      "prefill_tps": 460.15639314747074
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.451966452668511,
+      "decode_tps": 14.451933262260676,
+      "prefill_per_request_median_tps": 454.8159457108982,
+      "prefill_tps": 454.8151314596575
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_percent": 0.1282026660816893,
+    "prefill_percent": 1.1743808238462217
+  },
+  "decode_comparison_valid": true,
+  "interpretation": "Canonical per-sample PP/TG and elapsed aggregate for physical 16K C1/chunk2048/TG128/cache0/noMTP. Sole effective option delta is prefill KDA finish and Q8_1 packing fusion; AR decode route unchanged and its rate is a noise guard. Output token IDs and numeric flags are diagnostic, never an eligibility veto.",
+  "passed": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "quality_gate_used": false,
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "1b2de6e739d5de7fccb7ac18ecc5dcae43e6ffc5d76068caf53545e0437fedc3",
+      "decode_calls": 128,
+      "decode_ns": 8846579461,
+      "decode_tps": 14.468869076945039,
+      "finish": "length",
+      "first_token_ns": 37109092837,
+      "output_tokens": 128,
+      "prefill_ns": 35502751142,
+      "prefill_tps": 461.48536304888256,
+      "total_ns": 46236812509
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "ffcd215aef69133885f1fc5c3dcf1472ea8d2d37ea55bd562e5736cab0c5b6e7",
+      "decode_calls": 128,
+      "decode_ns": 8844632971,
+      "decode_tps": 14.472053325410963,
+      "finish": "length",
+      "first_token_ns": 37155867447,
+      "output_tokens": 128,
+      "prefill_ns": 35707820933,
+      "prefill_tps": 458.8350555118429,
+      "total_ns": 46296843527
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "8bc6953b7813cb168414dad78331a45d5fbc4e0da7a5919f8171b37f1f7c418c",
+      "decode_calls": 128,
+      "decode_ns": 8870368816,
+      "decode_tps": 14.430065159085489,
+      "finish": "length",
+      "first_token_ns": 37643199364,
+      "output_tokens": 128,
+      "prefill_ns": 35975227759,
+      "prefill_tps": 455.42449681645667,
+      "total_ns": 46794200597
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "4923cec00caf9e36fcb8f0b3d0a49f2427e098efc5a0eacd9fb2c75965d83b8a",
+      "decode_calls": 128,
+      "decode_ns": 8843524222,
+      "decode_tps": 14.473867746251535,
+      "finish": "length",
+      "first_token_ns": 37525476469,
+      "output_tokens": 128,
+      "prefill_ns": 36071627619,
+      "prefill_tps": 454.20739460533963,
+      "total_ns": 46650959259
+    }
+  },
+  "schema": "synapse-lie.glm53-kda-pack-output-core16k-review.v1"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "synapse-lie.glm53-read-only-q2-admission.v1",
+  "host": "192.168.5.157",
+  "scope": "read-only registry and boot check; no GLM GPU admission",
+  "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=6 -o StrictHostKeyChecking=accept-new paperboy@192.168.5.157 'sha256sum <current-boot-epoch>/runs.jsonl; tail -n 2 <current-boot-epoch>/runs.jsonl; cat /proc/sys/kernel/random/boot_id'",
+  "exit_code": 0,
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "registry_sha256": "3c32f75ff9ff70dd2ddbc69ee61ebf3afab0a8c82c8fef59fc0e89f710bb8989",
+  "tail": {
+    "event": "window_admit",
+    "owner": "synapse-lie-root",
+    "label": "halo-optimized-core19-q2-full-20261009-r4",
+    "at": "2026-10-09T16:09:53.033104+00:00",
+    "receipt_sha256": "9f2df5b79366bcb7c1c1f820bbc07ff4534e3038adbb7a2b1fb29b6114b17717"
+  },
+  "glm_r2_stage_started": false,
+  "glm_gpu_job": false,
+  "glm_lease": false,
+  "interpretation": "The r2 GLM rate plan's predecessor and exact peer scope cannot confer admission across this intervening Q2 window."
+}

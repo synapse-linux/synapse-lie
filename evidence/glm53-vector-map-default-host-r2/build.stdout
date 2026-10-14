@@ -1,0 +1,3 @@
+[ 50%] Building CXX object CMakeFiles/test_glm53_vector_map_guard.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_vector_map_guard.cpp.o
+[100%] Linking CXX executable test_glm53_vector_map_guard
+[100%] Built target test_glm53_vector_map_guard

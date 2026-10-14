@@ -1,0 +1,168 @@
+{
+  "schema": "synapse-lie.glm53-functional-155-review.v1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "plan_sha256": "4d93155d6da5af379336d3ce938a8d001301745cfbaa1af0fe910cc80da4ecf4",
+  "registry_sha256": "4925148458d71d2d3ed1bf15e11dd8a6fcad2d7e50846f31bd89c070d96d56a6",
+  "lease_free": true,
+  "kfd_empty": true,
+  "owned_pid_groups_absent_two_scans": true,
+  "model_stat_unchanged": true,
+  "windows": [
+    {
+      "run_id": "glm53-functional-155-numeric-head64-r1",
+      "exit_code": 1,
+      "admission_sha256": "8d142fe3e0a7e536a37181ef969cd0874cca4375d04b45aa4a2de4918e2dc9a3",
+      "collection_sha256": "d87ba1efde866dbc7e680c41d281ef7f0aef0138aa9f4dcdafafd77ee43faa16",
+      "release_sha256": "576b32bc97e09ec3ca9ae4fa913d6f4deeb1db2cf3967ce3b48ca44124e03e27",
+      "child_identity": {
+        "pid": 9,
+        "start": 499972702,
+        "group": 9,
+        "state": "R"
+      },
+      "artifact_count": 7
+    },
+    {
+      "run_id": "glm53-functional-155-numeric-head64-r2",
+      "exit_code": 0,
+      "admission_sha256": "e017bf76cc69eb250a0492f79fa222389b058e94a36e69ed6209153e50f1bef3",
+      "collection_sha256": "d8df6354052822c220bb83250c8ae6617dd171d33af047980f010ee163b12cf9",
+      "release_sha256": "0bf6b0c24e67533792bf13df706697439d596bb8238c33c206b35ad1c014c62e",
+      "child_identity": {
+        "pid": 3888507,
+        "start": 499978048,
+        "group": 3888507,
+        "state": "R"
+      },
+      "artifact_count": 7
+    },
+    {
+      "run_id": "glm53-functional-155-quality-control-r1",
+      "exit_code": 0,
+      "admission_sha256": "cc85f3fc8fa4d83e747daf07fde09eaba81d095b6e35dffa70db53edbb8766d9",
+      "collection_sha256": "015f472323e477710903519189378a2af3dc36dab624603fcb77d92ecb004484",
+      "release_sha256": "93512ad33d54c9bff0a997fb2cb1dbfdecd38c6e1c19011c82c7c1985f7aad86",
+      "child_identity": {
+        "pid": 3888780,
+        "start": 499981032,
+        "group": 3888780,
+        "state": "R"
+      },
+      "artifact_count": 9
+    },
+    {
+      "run_id": "glm53-functional-155-quality-lossless-imports-r1",
+      "exit_code": 0,
+      "admission_sha256": "1cd499c0cfa9760d61aba362f5c15065d31ea60068ef429a8964fe2f5a65b21c",
+      "collection_sha256": "49bed5a08f4f4f2e4a42a61a8b8bb7894d51ed6e922c59b1ad916ce0dc3fc0a5",
+      "release_sha256": "86f529b822dddb5c4c72a4dba15db735d5af2d8456021b2cfe0584bb52230104",
+      "child_identity": {
+        "pid": 3891506,
+        "start": 500011347,
+        "group": 3891506,
+        "state": "R"
+      },
+      "artifact_count": 9
+    },
+    {
+      "run_id": "glm53-functional-155-quality-lossless-head64-r1",
+      "exit_code": 0,
+      "admission_sha256": "658e3f88597c443b5c2c50b9be8bc4168a2cbc50f398fca457f20ca295f6ff3a",
+      "collection_sha256": "89c91b1500fa960241462a32d3236fe80a88a1304bf7b0fd130703250356214b",
+      "release_sha256": "a97e928e83b07a47da34820f7d9b9ef567fed263b1577c45b86fa66168d0f5f2",
+      "child_identity": {
+        "pid": 3894187,
+        "start": 500028705,
+        "group": 3894187,
+        "state": "R"
+      },
+      "artifact_count": 9
+    },
+    {
+      "run_id": "glm53-functional-155-quality-all-imports-r1",
+      "exit_code": 0,
+      "admission_sha256": "73f3b2a12222e39191f1e556b67d7c1a04127da15051d1672795af4b89c08b80",
+      "collection_sha256": "f017b6376037d4867028be375d2d212c67d00d67a7d5cc5dcc1be842abb754d6",
+      "release_sha256": "86771f895c0144ff2fcd4200e4c0eb9008f34ea74994617ad9009e4485cab7e1",
+      "child_identity": {
+        "pid": 3896208,
+        "start": 500042143,
+        "group": 3896208,
+        "state": "R"
+      },
+      "artifact_count": 9
+    }
+  ],
+  "numeric_summary": {
+    "checks": 150136532,
+    "sparse_prefill": true,
+    "cases": 4,
+    "FP64_checks": 600,
+    "max_abs_error": 4.4778305363576965e-06,
+    "FP64_outside": 0,
+    "query_rounding_peak": 6.700617330365755e-07,
+    "original_model": false,
+    "quality_qualified": false,
+    "pass": true
+  },
+  "comparisons": {
+    "quality-lossless-imports": {
+      "schema": "synapse-lie.glm53-quality-comparison.v1",
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "prompt_tokens": 16384,
+      "control_output_tokens": 128,
+      "candidate_output_tokens": 128,
+      "same_output_ids": true,
+      "first_different_output_index": null,
+      "aligned_frontiers": 129,
+      "excluded_after_prefix_divergence": 0,
+      "max_abs": 0.0,
+      "max_rel_floor_1e_6": 0.0,
+      "rmse": 0.0,
+      "classification": "byte_exact",
+      "quality_threshold_applied": false,
+      "comparison_sha256": "a374cadf1128eca1cbf1cb8af5568733d268e6b744ab994dccf96f035c3ea297",
+      "non_byte_equal_frontiers": 0
+    },
+    "quality-lossless-head64": {
+      "schema": "synapse-lie.glm53-quality-comparison.v1",
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "prompt_tokens": 16384,
+      "control_output_tokens": 128,
+      "candidate_output_tokens": 128,
+      "same_output_ids": true,
+      "first_different_output_index": null,
+      "aligned_frontiers": 129,
+      "excluded_after_prefix_divergence": 0,
+      "max_abs": 0.0,
+      "max_rel_floor_1e_6": 0.0,
+      "rmse": 0.0,
+      "classification": "byte_exact",
+      "quality_threshold_applied": false,
+      "comparison_sha256": "a374cadf1128eca1cbf1cb8af5568733d268e6b744ab994dccf96f035c3ea297",
+      "non_byte_equal_frontiers": 0
+    },
+    "quality-all-imports": {
+      "schema": "synapse-lie.glm53-quality-comparison.v1",
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "prompt_tokens": 16384,
+      "control_output_tokens": 128,
+      "candidate_output_tokens": 128,
+      "same_output_ids": false,
+      "first_different_output_index": 19,
+      "aligned_frontiers": 20,
+      "excluded_after_prefix_divergence": 218,
+      "max_abs": 2.792514681816101,
+      "max_rel_floor_1e_6": 390034.94366197183,
+      "rmse": 0.26293295242578524,
+      "classification": "output_divergence",
+      "quality_threshold_applied": false,
+      "comparison_sha256": "2de997e768d382f7d90c1309c25b4f23fc30361baf301068fb0571ae61e880ec",
+      "non_byte_equal_frontiers": 20
+    }
+  },
+  "sandbox_failure_retained": "glm53-functional-155-numeric-head64-r1",
+  "review_exit_code": 0,
+  "performance_evidence": false
+}

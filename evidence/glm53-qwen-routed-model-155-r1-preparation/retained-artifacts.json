@@ -1,0 +1,12 @@
+{
+  "synapse-lie-bench": {
+    "path": "run/glm53-qwen-routed-r1/candidate/synapse-lie-bench",
+    "sha256": "b6182d1aff5f76edcada0c5fefce1d3cd7eef64e6ae37ede58239ba60381c0d8",
+    "bytes": 2432072
+  },
+  "test_glm53_numeric_gpu": {
+    "path": "run/glm53-qwen-routed-r1/candidate/test_glm53_numeric_gpu",
+    "sha256": "0523aa10b25beb8304c735018b05c6ff617bade99b50312d3ef31b4bb5ff9bd2",
+    "bytes": 2222592
+  }
+}

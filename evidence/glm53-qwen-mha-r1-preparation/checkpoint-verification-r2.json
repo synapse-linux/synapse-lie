@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,re,subprocess,tarfile\nfrom pathlib import Path\ndef H(p):\n with Path(p).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()\nallowed={'README.md','docs/GLM53-Q2-REUSE-AUDIT.md','docs/PROGRESS.md'}\ndiffs={}\nfor spec,archive in [\n ('config/glm53-qwen-mha-functional-155-r1-plan.json','evidence/glm53-qwen-mha-r1-preparation/candidate-source.tar.gz'),\n ('config/glm53-qwen-mha-model-155-r1-plan.json','evidence/glm53-qwen-mha-model-155-r1-preparation/candidate-source.tar.gz')]:\n p=json.loads(Path(spec).read_text());current={}\n with tarfile.open(archive,'r:gz') as t:\n  for name,sha in p['source'].items():\n   if not Path(name).is_absolute():\n    assert hashlib.file_digest(t.extractfile(name),'sha256').hexdigest()==sha,name\n   actual=H(name)\n   if actual!=sha:\n    assert name in allowed,name\n    current[name]={'qualified_snapshot_sha256':sha,'post_run_documentation_sha256':actual}\n assert set(current)==allowed\n diffs[spec]=current\nreceipt=json.loads(Path('config/glm53-qwen-mha-model-qualification.json').read_text())\nassert receipt['benchmark_core_unchanged'] and not receipt['retained_reference_rebuilt_or_replayed']\nname='docs/GLM53-DENSE-MHA.md'\nfor link in re.findall(r'\\]\\(([^)]+)\\)',Path(name).read_text()):\n if not re.match(r'[a-z]+://',link):assert (Path(name).parent/link.split('#')[0]).exists(),link\nrc=subprocess.run(['git','diff','--check']).returncode\nassert rc==0\nprint(json.dumps({'qualified_source_archives_verified':2,'all_runtime_build_and_test_sources_unchanged':True,\n 'post_run_documentation_updates':diffs,\n 'previous_check_exit':1,'previous_check_failure':'Compared current README/progress/audit documentation after reporting results against their pre-run snapshots; no runtime source or evidence changed.',\n 'benchmark_core_unchanged':True,'retained_reference_replayed':False,'new_document_links_resolve':True,\n 'git_diff_check_exit':rc,'GPU_access':False}))\n"
+  ],
+  "started": "2026-10-08T18:50:16.355474+00:00",
+  "finished": "2026-10-08T18:50:16.454716+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

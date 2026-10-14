@@ -1,0 +1,37 @@
+diff --git a/src/models/glm53/qwen_routed.hip.cpp b/src/models/glm53/qwen_routed.hip.cpp
+index 98968801..02627ad2 100644
+--- a/src/models/glm53/qwen_routed.hip.cpp
++++ b/src/models/glm53/qwen_routed.hip.cpp
+@@ -7,7 +7,10 @@
+ #include <algorithm>
+ #include <cmath>
+ #include <cstdint>
++#include <cstdio>
++#include <cstdlib>
+ #include <type_traits>
++#include <vector>
+ #include "ggml-common.h"
+ 
+ namespace glm53_qwen_routed {
+@@ -72,6 +75,21 @@ static int prepare(hipStream_t stream,const lie_glm53_routed_plan &p,
+     hipLaunchKernelGGL(narrow,dim3((size_t(p.tokens)*p.hidden+255)/256),dim3(256),0,stream,
+         input,half_input,size_t(p.tokens)*p.hidden);
+     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
++    if(std::getenv("LIE_GLM53_ROUTED_COUNT_TRACE")) {
++        std::vector<int32_t> pair_host(p.pair_capacity),down_host(p.down_capacity);
++        rc=hipStreamSynchronize(stream);if(rc!=hipSuccess)return int(rc);
++        rc=hipMemcpy(pair_host.data(),pt,p.pair_capacity*4,hipMemcpyDeviceToHost);
++        if(rc!=hipSuccess)return int(rc);
++        rc=hipMemcpy(down_host.data(),dt,p.down_capacity*4,hipMemcpyDeviceToHost);
++        if(rc!=hipSuccess)return int(rc);
++        const auto count=[](const std::vector<int32_t> &tiles) {
++            return std::find(tiles.begin(),tiles.end(),-1)-tiles.begin();
++        };
++        std::fprintf(stderr,"LIE_GLM53_ROUTED_COUNT tokens=%u pair=%zu/%u down=%zu/%u\n",
++            p.tokens,size_t(count(pair_host)),p.pair_capacity,
++            size_t(count(down_host)),p.down_capacity);
++        std::fflush(stderr);
++    }
+     return int(hipSuccess);
+ }
+ template<int BN> static void pair(hipStream_t stream,const lie_glm53_routed_plan &p,

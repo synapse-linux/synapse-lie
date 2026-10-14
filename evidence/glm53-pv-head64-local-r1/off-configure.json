@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "cmake",
+    "-S",
+    "cmake/glm53",
+    "-B",
+    ".deps/glm53-pv-head64-local-r1",
+    "-DLIE_GLM53_PV_HEAD64=OFF"
+  ],
+  "exit_code": 0,
+  "gpu_visibility_masked": true
+}

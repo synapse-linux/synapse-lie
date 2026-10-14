@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.glm53-prior-closure-review.v1",
+  "run_id": "glm53-functional-155-quality-all-imports-r1",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "source_plan": "config/glm53-source-import-functional-155-r1-plan.json",
+  "scope": "Independent read-only verification of the latest .155 GLM release before a new window"
+}

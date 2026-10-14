@@ -1,0 +1,11 @@
+{
+  "schema": "synapse-lie.glm53-index-refinement-depth-budget-check.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Local static arithmetic and saved-trace read only; no new GPU run, remote build or model access",
+  "checks": [
+    {"name": "extract saved 16K kernel sums and four previously verified source score-cell counts", "exit_code": 0},
+    {"name": "verify source hashes, rate arithmetic and fixed-rate scenario rounding", "exit_code": 0},
+    {"name": "git diff --check", "exit_code": 0}
+  ],
+  "result": "The scenario is labeled diagnostic because no original-model 128K or 256K timing exists for this arm."
+}

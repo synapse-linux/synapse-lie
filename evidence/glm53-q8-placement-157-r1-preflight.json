@@ -1,0 +1,71 @@
+{
+  "observation": {
+    "available_memory_bytes": 130859610112,
+    "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "cpu_celsius": [
+      37.0
+    ],
+    "kfd_clients": [],
+    "last_registry_event": {
+      "at": "2026-10-09T19:59:04.588174+00:00",
+      "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "event": "window_release",
+      "label": "halo-q2-prefill-recheck-20261009-r1",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-prefill-recheck-20261009-r1/release.json",
+      "receipt_sha256": "34538bf74e11cc9390e14bc7ab45c46e17c1a1689c914584ccb6bdafec62ca25"
+    },
+    "lease_stat": [
+      {
+        "identity": [
+          53,
+          4486194
+        ],
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock"
+      },
+      {
+        "identity": [
+          53,
+          3232146
+        ],
+        "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock"
+      },
+      {
+        "identity": [
+          53,
+          3206482
+        ],
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock"
+      },
+      {
+        "identity": [
+          53,
+          3228451
+        ],
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock"
+      },
+      {
+        "identity": [
+          53,
+          5078770
+        ],
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock"
+      }
+    ],
+    "model_stat": {
+      "st_atime_ns": 1787939182094821252,
+      "st_ctime_ns": 1787989421761133727,
+      "st_dev": 53,
+      "st_ino": 786094,
+      "st_mtime_ns": 1787989371366313995,
+      "st_size": 96505816384
+    },
+    "observed_at_utc": "2026-10-09T20:08:44.470505+00:00",
+    "registry_sha256": "c3b5dfcb050812f8fdf56313cae8f19a7b812106c95fceeb7e153e93b009edb8",
+    "release_receipt_sha256": "34538bf74e11cc9390e14bc7ab45c46e17c1a1689c914584ccb6bdafec62ca25"
+  },
+  "plan_sha256": "15898cec4c01c46a42f103ad6d577d9b870f44726c2a6c49551dba4463430f2b",
+  "schema": "synapse-lie.glm53-q8-placement-readonly-preflight.v1",
+  "ssh_exit_code": 0,
+  "stderr": ""
+}

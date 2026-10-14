@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-placement-20261009-r1/q8-report",
+    "--input",
+    "evidence/q8-placement.stdout",
+    "--output",
+    "evidence/q8-placement-report.json",
+    "--binary",
+    "q8-placement"
+  ],
+  "exit_code": 0,
+  "guard_reason": null,
+  "started": "2026-10-09T20:11:47.361599+00:00",
+  "finished": "2026-10-09T20:11:47.865251+00:00",
+  "cpu_peak": 59.0
+}

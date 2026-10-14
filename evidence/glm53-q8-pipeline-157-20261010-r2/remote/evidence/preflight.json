@@ -1,0 +1,104 @@
+{
+  "original_fds": [
+    {
+      "device": 53,
+      "fd": 3,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t4486194\nlock:\t1: FLOCK  ADVISORY  WRITE 723267 00:21:4486194 0 EOF\n",
+      "inode": 4486194,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock"
+    },
+    {
+      "device": 53,
+      "fd": 4,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3232146\nlock:\t1: FLOCK  ADVISORY  WRITE 723267 00:21:3232146 0 EOF\n",
+      "inode": 3232146,
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock"
+    },
+    {
+      "device": 53,
+      "fd": 5,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3206482\nlock:\t1: FLOCK  ADVISORY  WRITE 723267 00:21:3206482 0 EOF\n",
+      "inode": 3206482,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock"
+    },
+    {
+      "device": 53,
+      "fd": 6,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3228451\nlock:\t1: FLOCK  ADVISORY  WRITE 723267 00:21:3228451 0 EOF\n",
+      "inode": 3228451,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock"
+    },
+    {
+      "device": 53,
+      "fd": 7,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t5078770\nlock:\t1: FLOCK  ADVISORY  WRITE 723267 00:21:5078770 0 EOF\n",
+      "inode": 5078770,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock"
+    }
+  ],
+  "predecessor": {
+    "at": "2026-10-10T16:46:27.044181+00:00",
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "collection_sha256": "efef53302ed25741650749711b47b0b46afe320edbe713b24d6016f507720813",
+    "error": null,
+    "event": "window_release",
+    "future_grant": false,
+    "label": "glm53-q8-pipeline-157-20261010-r1",
+    "original_fds_released": [
+      {
+        "device": 53,
+        "fd": 7,
+        "inode": 5078770,
+        "released_at": "2026-10-10T16:46:27.044152+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 6,
+        "inode": 3228451,
+        "released_at": "2026-10-10T16:46:27.044162+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 5,
+        "inode": 3206482,
+        "released_at": "2026-10-10T16:46:27.044166+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 4,
+        "inode": 3232146,
+        "released_at": "2026-10-10T16:46:27.044170+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 3,
+        "inode": 4486194,
+        "released_at": "2026-10-10T16:46:27.044173+00:00"
+      }
+    ],
+    "owner": "synapse-lie-glm",
+    "passed": true,
+    "plan_sha256": "ce130a2b5c610cea6c55a6cac73cd8b0d27429faa3671e24780e5f6d78233ce8",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-pipeline-157-20261010-r1/evidence/release.json",
+    "receipt_sha256": "896cb27c248204036689a7835695db006102a192692f7e1092df1edf61489513",
+    "strong_closure_sha256": "36e64f8be234d184e945c83566f7a0bdf2ffeed95ac5ab7d163f2a227065b577"
+  },
+  "predecessor_strong_sha256": "36e64f8be234d184e945c83566f7a0bdf2ffeed95ac5ab7d163f2a227065b577",
+  "registry_before_sha256": "c4c398ce0cff12117d7a46d77e9efa71f45d4c1249878cdf4046df6bef3bba3a",
+  "state": {
+    "cpu_c": [
+      36.125
+    ],
+    "kfd": [],
+    "mem_available": 131158417408,
+    "model_stat": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "utc": "2026-10-10T16:52:55.905612+00:00"
+  }
+}

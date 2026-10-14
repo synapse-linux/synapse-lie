@@ -1,0 +1,263 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfgf68750966553",
+      "bytes": 3462040,
+      "path": "run/glm53-route-top8-wave-decode-candidate-20261013/synapse-lie-bench",
+      "sha256": "15cefa8aa9838d5a90364ec7c5396c2fb37bb3841056bdf2cb5f0bfd84abecbf",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg12884fdc8ba0",
+      "bytes": 3466512,
+      "path": "run/glm53-route-top8-wave-local-20261013/synapse-lie-bench",
+      "sha256": "44152668ac444aabb9ab1dbe57a0923e20da4ea53dfae68a79df13525e83e84e",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "binaries_order": "control,candidate,candidate,control",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "build_pair_config": "config/glm53-route-top8-wave-decode-build-20261013.json",
+  "build_profile_sha256": "aaa79b3bc3d600443d67d5459ed3cde57a37405f60be196ffd75b3734c2a9aaf",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    }
+  ],
+  "comparison_limit": "Two original-model requests per arm, not full-context or statistical qualification. One-token AR TG is the target and unchanged batched prefill is a PP guard. If TG gains, enable only decode dispatch. Do not arithmetically add this delta to older screens.",
+  "coordination_file": "config/glm53-route-top8-wave-decode-core16k-157-20261013-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "build_pair_receipt": {
+      "bytes": 1972,
+      "path": "config/glm53-route-top8-wave-decode-build-20261013.json",
+      "sha256": "208e032a267b51ac3d9f342a346e9be696558652f85e096e3a82054a7224f29b",
+      "staged_path": "config/glm53-route-top8-wave-decode-build-20261013.json"
+    },
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "lease": {
+    "device": 53,
+    "inode": 5078770
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "glm53-current-prefill-profile16k-157-20261013-r2",
+    "release_sha256": "6c43d53c9023d6befc17606ae219e76a3b66788510bc86aeb8941a0502a112a8",
+    "retired_groups": [
+      1031689,
+      1031693,
+      1031694,
+      1031695,
+      1031745,
+      1031758
+    ],
+    "retired_identities": [
+      {
+        "pid": 1031692,
+        "start_ticks": 40969082
+      },
+      {
+        "pid": 1031693,
+        "start_ticks": 40969225
+      },
+      {
+        "pid": 1031694,
+        "start_ticks": 40969326
+      },
+      {
+        "pid": 1031695,
+        "start_ticks": 40969429
+      },
+      {
+        "pid": 1031745,
+        "start_ticks": 40974367
+      },
+      {
+        "pid": 1031758,
+        "start_ticks": 40979324
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-current-prefill-profile16k-157-20261013-r2/evidence/strong-closure.json",
+    "strong_closure_sha256": "cb2ffff161955dea251c4eaff3dff881906f83d54fe9563dccb78aa416a983d4"
+  },
+  "previous_registry_sha256": "8b6700e93c6ab62180fe41bcc0bddf9f9187960a7ed6343c690750abdf66ca74",
+  "review_interpretation": "Report canonical per-sample PP/TG and elapsed aggregate. Only the direct one-token original-GLM top-8 route changes from one thread to one wave; batched prefill wave, GGUF weights, BN128/BN64 tiles, C1 AR and cache0 stay fixed. PP is an unchanged-phase guard. Output differences are diagnostics, not a quality veto.",
+  "review_requirements": "Pinned control and candidate hashes and build IDs; saved control binary reused without rebuild, staged hash-pinned receipt with sole ROUTE_TOP8_WAVE_DECODE option delta; same physical IDs, C1 AR geometry, eight prefill calls, no cache, canonical PP/TG timers and actual command exits. No numerical/output-ID gate.",
+  "reviewer": "tests/review_glm53_route_top8_wave_decode_core16k.py",
+  "reviewer_sha256": "e5b861377445eac066c2efa209803fb8ee5468fcdd044f7495501d83cb93a448",
+  "run_id": "glm53-route-top8-wave-decode-core16k-157-20261013-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-incremental-core16k-plan.v1",
+  "scope": "Four original antirez GLM Q2 16K C1/chunk2048/TG128/cache0/no-MTP ABBA requests using the previously qualified prefill-wave binary as unchanged scalar-decode control and a GPU-masked locally built decode-wave candidate. No remote build, model hash/conversion, install, tuning, service, server, cleanup or quality gate. Five original FDs before stage through collection, independent CPU review and strong closure, then release and external keeper verification. No future grant.",
+  "source_commit": "027f67a7",
+  "source_pins": {
+    "cmake/glm53/CMakeLists.txt": "8d8b1536697b9f14a7d0a79b1a09be5c1fe429eea7cc9eb823a56a231cd22a3a",
+    "cmake/glm53/KyojinCandidate.cmake": "aaa79b3bc3d600443d67d5459ed3cde57a37405f60be196ffd75b3734c2a9aaf",
+    "config/glm53-route-top8-wave-decode-build-20261013.json": "208e032a267b51ac3d9f342a346e9be696558652f85e096e3a82054a7224f29b",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "src/models/glm53/batch.hip.inc": "8655e37b03e041ca8bfeafde47bbad8579bb71235bf78120e5aac7a364cbac7e",
+    "src/models/glm53/numeric.hip.inc": "a332aaa47777469f6d535f5fadc437f80ccdfd8f42b6795143081ac89618896e",
+    "tests/review_glm53_route_top8_wave_decode_core16k.py": "e5b861377445eac066c2efa209803fb8ee5468fcdd044f7495501d83cb93a448",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e"
+  },
+  "source_sha256": "a332aaa47777469f6d535f5fadc437f80ccdfd8f42b6795143081ac89618896e",
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-route-top8-wave-decode-core16k-157-20261013-r1",
+  "user_authorization_basis": "Standing user request to complete the Kyojin roadmap, improve decode independently of prefill, and run GLM benchmarks on .157 when free. The preceding selected-composition profile r2 is strongly closed and released. Fresh peer notice plus runtime five-FD/KFD/registry/model admission remain mandatory.",
+  "window_timeout_seconds": 4800
+}

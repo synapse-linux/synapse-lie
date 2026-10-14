@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-default-host",
+    "-R",
+    "^glm53_batch_graph$",
+    "--output-on-failure"
+  ],
+  "started": "2026-10-08T21:22:41.607777+00:00",
+  "finished": "2026-10-08T21:22:41.757984+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

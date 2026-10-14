@@ -1,0 +1,27 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-r2-readiness.v1",
+  "scope": "read-only host checks and exact peer state; no GPU admission",
+  "plan": "config/glm53-lossless-rate-157-r2-plan.json",
+  "plan_sha256": "53548b840dc58eca20cd7922b2b90ac5ca6299a2d28ceef5b7c71343e57f144f",
+  "host_157": {
+    "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=6 -o StrictHostKeyChecking=accept-new paperboy@192.168.5.157 'sha256sum <current-boot-epoch>/runs.jsonl; tail -n 1 <current-boot-epoch>/runs.jsonl; cat /proc/sys/kernel/random/boot_id'",
+    "exit_code": 0,
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "registry_sha256": "1934cb54e229427fe28b629699636994f20594afec2db9812866c31da28c4163",
+    "registry_tail_event": "window_release",
+    "registry_tail_label": "halo-q2-optimized-core-qual-20261009-r1",
+    "registry_tail_release_sha256": "1ac70f8c40a36297019396aad93421cdd374d02fcbb21df0dcc1b424f42cacf0",
+    "gpu_run": false
+  },
+  "host_155": {
+    "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=6 -o StrictHostKeyChecking=accept-new paperboy@192.168.5.155 true",
+    "exit_code": 255,
+    "failure": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+    "gpu_run": false
+  },
+  "exact_nonuse_replies_observed": ["Qwen3.6", "Strix Point"],
+  "exact_nonuse_reply_unobserved": ["Q2/main"],
+  "admitted": false,
+  "remote_stage_started": false,
+  "future_grant": false
+}

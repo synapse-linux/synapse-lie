@@ -1,0 +1,138 @@
+diff --git a/src/models/glm53/qwen_routed_body.hip.inc b/src/models/glm53/qwen_routed_body.hip.inc
+index faf95da6..6116b503 100644
+--- a/src/models/glm53/qwen_routed_body.hip.inc
++++ b/src/models/glm53/qwen_routed_body.hip.inc
+@@ -147,6 +147,10 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+   // The Q2 half-output instantiation has no F32 epilogue or pointer branch.
+   static_assert(!kStoreHalf || kScaled);
+   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
++  // Kyojin's grouped MoE pipeline keeps each wave's weights private and
++  // ping-pongs only the shared activation tile. Restrict the first port to
++  // the paired IQ2 body selected by full 2048-token GLM prefill chunks.
++  constexpr bool kWavePipeline = kIQ2 && kPair && BN == 64;
+   constexpr bool kSigned = kQ8 || kIQ2;
+   [[maybe_unused]] constexpr bool kKQuant = kType == WeightType::kQ4_K || kQ5K;
+   // 16-byte code chunks per row and stage: Q4_K's nibble pair and Q5_1's
+@@ -165,7 +169,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+   // a token then land on eight bank groups when they are written.
+   constexpr int kActStride = BN + 1;
+   constexpr int kActPlaneBytes = BK * 4 * kActStride * 16;
+-  constexpr int kActBytes = (kResidual ? 2 : 1) * kActPlaneBytes;
++  constexpr int kActBytes = (kResidual || kWavePipeline ? 2 : 1) * kActPlaneBytes;
+   // The epilogue transposes one 16x16 tile per wave through the same
+   // bytes (8 KB), which the narrow tile's stages do not reach.
+   constexpr int kStageBytes = kCodeBytes + kHighBytes + kScaleBytes + kActBytes;
+@@ -290,7 +294,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+            (c ^ (kChunks == 4 ? ((row >> 1) & 3) : ((row >> 2) & 1)));
+   };
+ 
+-  const auto fetch_stage = [&](int kb0) {
++  const auto fetch_weights = [&](int kb0) {
+ #pragma unroll
+     for (int u = 0; u < kWaveRowTiles; ++u) {
+       if constexpr (kQ5) {
+@@ -421,6 +425,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+         }
+       }
+     }
++  };
++  const auto fetch_activations = [&](int kb0) {
+ #pragma unroll
+     for (int i = 0; i < kActFetch; ++i) {
+       if constexpr (kResidual && kPacked) {
+@@ -462,7 +468,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+     }
+   };
+ 
+-  const auto commit_stage = [&]() {
++  const auto commit_weights = [&]() {
+ #pragma unroll
+     for (int u = 0; u < kWaveRowTiles; ++u) {
+       const int row = (tid >> 1) + (u * 128);
+@@ -553,12 +559,15 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+       if constexpr (!kQ2)
+         s_scale[(f_c * BM) + row] = scale_bias;
+     }
++  };
++  const auto commit_activations = [&](int bank) {
++    auto *target = s_act + bank * (kActPlaneBytes / 16);
+ #pragma unroll
+     for (int i = 0; i < kActFetch; ++i) {
+       if (a_slot[i] >= 0) {
+-        s_act[a_slot[i]] = a_data[i];
++        target[a_slot[i]] = a_data[i];
+         if constexpr (kResidual)
+-          s_act[kActPlaneBytes / 16 + a_slot[i]] = a_residual[i];
++          target[kActPlaneBytes / 16 + a_slot[i]] = a_residual[i];
+       }
+     }
+   };
+@@ -577,7 +586,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+ 
+   const __half2 magic = __floats2half2_rn(kSigned ? -1152.0F : -1024.0F,
+                                           kSigned ? -1152.0F : -1024.0F);
+-  const auto compute_stage = [&]() {
++  const auto compute_stage = [&](int bank) {
+     uint4 raw[kWaveRowTiles][BK];
+     if constexpr (!kSigned && !kQ2) {
+ #pragma unroll
+@@ -725,7 +734,8 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+             continue;
+         }
+         const uint4* frag =
+-            s_act + ((kb * 4) * kActStride) + (j * 16) + sub_lane;
++            s_act + bank * (kActPlaneBytes / 16) +
++            ((kb * 4) * kActStride) + (j * 16) + sub_lane;
+         uint4 b[4];
+ #pragma unroll
+         for (int q = 0; q < 4; ++q) {
+@@ -756,15 +766,42 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
+     }
+   };
+ 
+-  fetch_stage(0);
+-  for (int kb0 = 0; kb0 < num_kb; kb0 += BK) {
+-    commit_stage();
+-    __syncthreads();
+-    if (kb0 + BK < num_kb) {
+-      fetch_stage(kb0 + BK);
++  fetch_weights(0);
++  fetch_activations(0);
++  if constexpr (kWavePipeline) {
++    commit_activations(0);
++    if (BK < num_kb) fetch_activations(BK);
++    for (int kb0 = 0; kb0 < num_kb; kb0 += BK) {
++      // The previous iteration has finished with the other activation bank.
++      // The two lanes loading each weight row and all lanes consuming it
++      // belong to the same wave; only activations need a block barrier.
++      // Keep future global prefetches in flight. Every current-stage load
++      // is consumed through an ordinary data dependency before its store.
++      asm volatile("s_waitcnt lgkmcnt(0)\n\ts_barrier" ::: "memory");
++      commit_weights();
++      __builtin_amdgcn_wave_barrier();
++      const int bank = (kb0 / BK) & 1;
++      if (kb0 + BK < num_kb) {
++        fetch_weights(kb0 + BK);
++        commit_activations(bank ^ 1);
++      }
++      if (kb0 + 2 * BK < num_kb) fetch_activations(kb0 + 2 * BK);
++      compute_stage(bank);
+     }
+-    compute_stage();
++    // The epilogue reuses both activation banks and the weight stage.
+     __syncthreads();
++  } else {
++    for (int kb0 = 0; kb0 < num_kb; kb0 += BK) {
++      commit_weights();
++      commit_activations(0);
++      __syncthreads();
++      if (kb0 + BK < num_kb) {
++        fetch_weights(kb0 + BK);
++        fetch_activations(kb0 + BK);
++      }
++      compute_stage(0);
++      __syncthreads();
++    }
+   }
+ 
+   if constexpr (kResidual) {

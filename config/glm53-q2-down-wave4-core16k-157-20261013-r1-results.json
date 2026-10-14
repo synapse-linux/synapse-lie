@@ -1,0 +1,124 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.475622640822689,
+      "decode_tps": 14.475621873849436,
+      "prefill_per_request_median_tps": 449.1915989259451,
+      "prefill_tps": 449.19142213394736
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.479122042918,
+      "decode_tps": 14.479121043006927,
+      "prefill_per_request_median_tps": 455.0604464224521,
+      "prefill_tps": 455.05694802107524
+    }
+  },
+  "collected_evidence": {
+    "collection.json": {
+      "artifacts_verified": 47,
+      "sha256": "5f4aca73d13c3abd0bd83216e7378f1646b6a6de635113e6c518d39c4c1f9785"
+    },
+    "run-collection.json": {
+      "artifacts_verified": 38,
+      "sha256": "b2f3a342e6bd43b0f2eafd8aabf921db6eb9d6ca712373cbd22dc8a4cbdc3d32"
+    }
+  },
+  "command_exit_codes": {
+    "candidate-a": 0,
+    "candidate-b": 0,
+    "control-a": 0,
+    "control-b": 0,
+    "preflight-candidate": 0,
+    "preflight-control": 0,
+    "review": 0
+  },
+  "decode_comparison_valid": true,
+  "delta_percent": {
+    "decode_percent": -0.024166999827524016,
+    "prefill_percent": -1.2889652410836838
+  },
+  "external_release": {
+    "at": "2026-10-13T01:25:43.788948+00:00",
+    "five_original_locks_reacquired_and_released": 5,
+    "kfd": [],
+    "label": "glm53-q2-down-wave4-core16k-157-20261013-r1",
+    "listeners_8000_19880": [],
+    "model_stat": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "owned_process_group_scans": [
+      0,
+      0
+    ],
+    "passed": true,
+    "plan_sha256": "b1f9d622e93866d9f030c8ca3195d33a5399be6a9086bb7b9e62387eb46464f6",
+    "registry_sha256": "3f9d9001c27e7fc5d8ca67c57f5470cff3eff3e92f6677d872e685629f165080",
+    "release_sha256": "91aa00391661d3334d5853c9c922a532d375a6b61e56578a0cf35eeeb5a4a6de"
+  },
+  "external_release_sha256": "e35deee8c741d2e7d53250f1042de26d7f28e058e6e41c373cd254f883e3cb49",
+  "geometry": {
+    "ar_output_limit": 128,
+    "cache": "off",
+    "chunk_tokens": 2048,
+    "context_capacity": 16512,
+    "mtp": "off",
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_prompt_tokens": 16384,
+    "users": 1
+  },
+  "independent_review_sha256": "9eef785390ca61539d4fb2d56acf595a40360be01f037b0a148831c2b5190475",
+  "interpretation": "The four-wave original-Q2 down BN64 option is slower in both candidate PP samples than both controls. Static private scratch traffic is consistent with a lifetime cost but is not a measured hardware-counter attribution. The one-token decode dispatch is unchanged; its -0.024% movement is a timing guard. Keep the option OFF at 16K. Two samples per arm do not establish a long-context result.",
+  "mean_prefill_seconds": {
+    "candidate": 36.4744275885,
+    "control": 36.004284895
+  },
+  "no_future_grant": true,
+  "plan_sha256": "b1f9d622e93866d9f030c8ca3195d33a5399be6a9086bb7b9e62387eb46464f6",
+  "quality_gate_used": false,
+  "release5fd_sha256": "91aa00391661d3334d5853c9c922a532d375a6b61e56578a0cf35eeeb5a4a6de",
+  "run_id": "glm53-q2-down-wave4-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "ar_tg_tps": 14.472290612102483,
+      "decode_ns": 8844487955,
+      "output_tokens": 128,
+      "pp_tps": 449.4734029005533,
+      "prefill_ns": 36451545062
+    },
+    "candidate-b": {
+      "ar_tg_tps": 14.478954669542894,
+      "decode_ns": 8840417207,
+      "output_tokens": 128,
+      "pp_tps": 448.9097949513368,
+      "prefill_ns": 36497310115
+    },
+    "control-a": {
+      "ar_tg_tps": 14.482927017880268,
+      "decode_ns": 8837992475,
+      "output_tokens": 128,
+      "pp_tps": 456.3221849422427,
+      "prefill_ns": 35904456414
+    },
+    "control-b": {
+      "ar_tg_tps": 14.475317067955734,
+      "decode_ns": 8842638776,
+      "output_tokens": 128,
+      "pp_tps": 453.79870790266153,
+      "prefill_ns": 36104113376
+    }
+  },
+  "schema": "synapse-lie.glm53-q2-down-wave4-core16k-results.v1",
+  "source_commit": "0948be5f",
+  "strong_closure_sha256": "9bfa14baba920bd33160ab2ddc80f89851b670074be6a8d173e0affb49b5ac61"
+}

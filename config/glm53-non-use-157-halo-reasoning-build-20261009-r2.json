@@ -1,0 +1,21 @@
+{
+  "schema": "synapse-lie.glm53-exact-non-use.v1",
+  "host": "192.168.5.157",
+  "run_id": "halo-reasoning-build-20261009-r2",
+  "manifest_sha256": "0222591685890d9c30aea03035ca35d0edb1bae57745413e0d97b3b0624ad22a",
+  "previous_glm_release_sha256": "b34feeab49f835cc0437d6c55a15cd859436e4cbe77214097fd926f800cf0d61",
+  "previous_glm_strong_closure_sha256": "f1fb345358d3a80ef72360bbac6234b68bdeefc5c17c3d4ff390e1944de74f11",
+  "non_use_through": [
+    "stage",
+    "compile",
+    "collection_and_hash",
+    "independent_review",
+    "whole_group_strong_closure",
+    "original_five_fd_release",
+    "four_final_notices"
+  ],
+  "glm_has_157_job_fd_lease_waiter_or_reservation": false,
+  "future_gpu_grant": false,
+  "message_delivery_claimed": false,
+  "note": "GLM will do only host preparation during this exact core window. The outgoing thread-message transport fails; this file and its copies in the local and .157 LIE run directories record the declaration. A later GPU run requires new coordination."
+}

@@ -1,0 +1,225 @@
+{
+  "schema": "synapse-lie.glm53-q8-frozen-device-audit.v1",
+  "source_plan_sha256": "97216d1518dab0524f6a411efd0f9bc342152d3c8f0ffd9c826be81b4fd3a597",
+  "benchmark_contract": "16K physical IDs / chunk 2048 / TG128 / C1",
+  "arms": {
+    "saved-index-control": {
+      "executable_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+      "offload_extraction_exit_code": 0,
+      "functions": [
+        {
+          "symbol": "_ZN10glm53_qwenL17mul_mat_vec_q_moeILNS_9ggml_typeE8ELi1ELb0EEEvPKvS3_PKiPfjjjjjjjjjS3_",
+          "bytes": 812,
+          "sha256": "9dd89c905119532181c5524003088bcebfa7687881c96abc8960448ae9989896",
+          "selected_static_opcodes": {
+            "global_load_b32": 2,
+            "global_load_b64": 2,
+            "global_load_d16_b16": 1,
+            "v_dot4_i32_iu8": 2
+          },
+          "dot4_instructions": [
+            "v_dot4_i32_iu8 v11, v15, v13, 0 neg_lo:[1,1,0]",
+            "v_dot4_i32_iu8 v11, v16, v14, v11 neg_lo:[1,1,0]"
+          ],
+          "disassembly_exit_code": 0,
+          "bundle": "1",
+          "bundle_sha256": "2cd2c9d97466383abbf50b8330f68cfa835cac96145465d9fd884e3cd9e4a0f2"
+        },
+        {
+          "symbol": "_ZN16glm53_qwen_dense25W8A8BlockedWmmaGEMMKernelILi128ELi128ELi2ELi4ELi2ELb0EEEvPKvS2_PNSt11conditionalIXT4_E6__halffE4typeEmmm",
+          "bytes": 12188,
+          "sha256": "3731184b73098d1557effd36791a7895a2dc207c67a0fb88d32f89a946e0bc3d",
+          "selected_static_opcodes": {
+            "global_load_b128": 8,
+            "global_load_b32": 4,
+            "global_load_d16_b16": 2,
+            "v_wmma_i32_16x16x16_iu8": 32
+          },
+          "dot4_instructions": [],
+          "disassembly_exit_code": 0,
+          "bundle": "4",
+          "bundle_sha256": "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439"
+        },
+        {
+          "symbol": "_ZN16glm53_qwen_dense25W8A8BlockedWmmaGEMMKernelILi128ELi64ELi4ELi4ELi2ELb0EEEvPKvS2_PNSt11conditionalIXT4_E6__halffE4typeEmmm",
+          "bytes": 8920,
+          "sha256": "a08038b136993e15a4b4d0d8e1648c0fe0bdd7ccdaa59c6f1dd47edbb49706b1",
+          "selected_static_opcodes": {
+            "global_load_b128": 16,
+            "global_load_b32": 8,
+            "global_load_d16_b16": 2,
+            "global_load_d16_hi_b16": 2,
+            "v_wmma_i32_16x16x16_iu8": 32
+          },
+          "dot4_instructions": [],
+          "disassembly_exit_code": 0,
+          "bundle": "4",
+          "bundle_sha256": "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439"
+        },
+        {
+          "symbol": "_ZN16glm53_qwen_dense25W8A8BlockedWmmaGEMMKernelILi64ELi128ELi4ELi2ELi4ELb0EEEvPKvS2_PNSt11conditionalIXT4_E6__halffE4typeEmmm",
+          "bytes": 8636,
+          "sha256": "6890f59f800456fde7ae1ecad347f3313d322d1957943c65e2f11b5e304180a9",
+          "selected_static_opcodes": {
+            "global_load_b128": 12,
+            "global_load_b32": 8,
+            "global_load_d16_b16": 2,
+            "v_wmma_i32_16x16x16_iu8": 32
+          },
+          "dot4_instructions": [],
+          "disassembly_exit_code": 0,
+          "bundle": "4",
+          "bundle_sha256": "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439"
+        }
+      ]
+    },
+    "lossless-imports": {
+      "executable_sha256": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd",
+      "offload_extraction_exit_code": 0,
+      "functions": [
+        {
+          "symbol": "_ZN10glm53_qwenL17mul_mat_vec_q_moeILNS_9ggml_typeE8ELi1ELb0EEEvPKvS3_PKiPfjjjjjjjjjS3_",
+          "bytes": 812,
+          "sha256": "9dd89c905119532181c5524003088bcebfa7687881c96abc8960448ae9989896",
+          "selected_static_opcodes": {
+            "global_load_b32": 2,
+            "global_load_b64": 2,
+            "global_load_d16_b16": 1,
+            "v_dot4_i32_iu8": 2
+          },
+          "dot4_instructions": [
+            "v_dot4_i32_iu8 v11, v15, v13, 0 neg_lo:[1,1,0]",
+            "v_dot4_i32_iu8 v11, v16, v14, v11 neg_lo:[1,1,0]"
+          ],
+          "disassembly_exit_code": 0,
+          "bundle": "1",
+          "bundle_sha256": "2cd2c9d97466383abbf50b8330f68cfa835cac96145465d9fd884e3cd9e4a0f2"
+        },
+        {
+          "symbol": "_ZN16glm53_qwen_dense25W8A8BlockedWmmaGEMMKernelILi128ELi128ELi2ELi4ELi2ELb0EEEvPKvS2_PNSt11conditionalIXT4_E6__halffE4typeEmmm",
+          "bytes": 12188,
+          "sha256": "3731184b73098d1557effd36791a7895a2dc207c67a0fb88d32f89a946e0bc3d",
+          "selected_static_opcodes": {
+            "global_load_b128": 8,
+            "global_load_b32": 4,
+            "global_load_d16_b16": 2,
+            "v_wmma_i32_16x16x16_iu8": 32
+          },
+          "dot4_instructions": [],
+          "disassembly_exit_code": 0,
+          "bundle": "4",
+          "bundle_sha256": "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439"
+        },
+        {
+          "symbol": "_ZN16glm53_qwen_dense25W8A8BlockedWmmaGEMMKernelILi128ELi64ELi4ELi4ELi2ELb0EEEvPKvS2_PNSt11conditionalIXT4_E6__halffE4typeEmmm",
+          "bytes": 8920,
+          "sha256": "a08038b136993e15a4b4d0d8e1648c0fe0bdd7ccdaa59c6f1dd47edbb49706b1",
+          "selected_static_opcodes": {
+            "global_load_b128": 16,
+            "global_load_b32": 8,
+            "global_load_d16_b16": 2,
+            "global_load_d16_hi_b16": 2,
+            "v_wmma_i32_16x16x16_iu8": 32
+          },
+          "dot4_instructions": [],
+          "disassembly_exit_code": 0,
+          "bundle": "4",
+          "bundle_sha256": "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439"
+        },
+        {
+          "symbol": "_ZN16glm53_qwen_dense25W8A8BlockedWmmaGEMMKernelILi64ELi128ELi4ELi2ELi4ELb0EEEvPKvS2_PNSt11conditionalIXT4_E6__halffE4typeEmmm",
+          "bytes": 8636,
+          "sha256": "6890f59f800456fde7ae1ecad347f3313d322d1957943c65e2f11b5e304180a9",
+          "selected_static_opcodes": {
+            "global_load_b128": 12,
+            "global_load_b32": 8,
+            "global_load_d16_b16": 2,
+            "v_wmma_i32_16x16x16_iu8": 32
+          },
+          "dot4_instructions": [],
+          "disassembly_exit_code": 0,
+          "bundle": "4",
+          "bundle_sha256": "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439"
+        }
+      ]
+    },
+    "lossless-head64": {
+      "executable_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+      "offload_extraction_exit_code": 0,
+      "functions": [
+        {
+          "symbol": "_ZN10glm53_qwenL17mul_mat_vec_q_moeILNS_9ggml_typeE8ELi1ELb0EEEvPKvS3_PKiPfjjjjjjjjjS3_",
+          "bytes": 812,
+          "sha256": "9dd89c905119532181c5524003088bcebfa7687881c96abc8960448ae9989896",
+          "selected_static_opcodes": {
+            "global_load_b32": 2,
+            "global_load_b64": 2,
+            "global_load_d16_b16": 1,
+            "v_dot4_i32_iu8": 2
+          },
+          "dot4_instructions": [
+            "v_dot4_i32_iu8 v11, v15, v13, 0 neg_lo:[1,1,0]",
+            "v_dot4_i32_iu8 v11, v16, v14, v11 neg_lo:[1,1,0]"
+          ],
+          "disassembly_exit_code": 0,
+          "bundle": "1",
+          "bundle_sha256": "2cd2c9d97466383abbf50b8330f68cfa835cac96145465d9fd884e3cd9e4a0f2"
+        },
+        {
+          "symbol": "_ZN16glm53_qwen_dense25W8A8BlockedWmmaGEMMKernelILi128ELi128ELi2ELi4ELi2ELb0EEEvPKvS2_PNSt11conditionalIXT4_E6__halffE4typeEmmm",
+          "bytes": 12188,
+          "sha256": "3731184b73098d1557effd36791a7895a2dc207c67a0fb88d32f89a946e0bc3d",
+          "selected_static_opcodes": {
+            "global_load_b128": 8,
+            "global_load_b32": 4,
+            "global_load_d16_b16": 2,
+            "v_wmma_i32_16x16x16_iu8": 32
+          },
+          "dot4_instructions": [],
+          "disassembly_exit_code": 0,
+          "bundle": "4",
+          "bundle_sha256": "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439"
+        },
+        {
+          "symbol": "_ZN16glm53_qwen_dense25W8A8BlockedWmmaGEMMKernelILi128ELi64ELi4ELi4ELi2ELb0EEEvPKvS2_PNSt11conditionalIXT4_E6__halffE4typeEmmm",
+          "bytes": 8920,
+          "sha256": "a08038b136993e15a4b4d0d8e1648c0fe0bdd7ccdaa59c6f1dd47edbb49706b1",
+          "selected_static_opcodes": {
+            "global_load_b128": 16,
+            "global_load_b32": 8,
+            "global_load_d16_b16": 2,
+            "global_load_d16_hi_b16": 2,
+            "v_wmma_i32_16x16x16_iu8": 32
+          },
+          "dot4_instructions": [],
+          "disassembly_exit_code": 0,
+          "bundle": "4",
+          "bundle_sha256": "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439"
+        },
+        {
+          "symbol": "_ZN16glm53_qwen_dense25W8A8BlockedWmmaGEMMKernelILi64ELi128ELi4ELi2ELi4ELb0EEEvPKvS2_PNSt11conditionalIXT4_E6__halffE4typeEmmm",
+          "bytes": 8636,
+          "sha256": "6890f59f800456fde7ae1ecad347f3313d322d1957943c65e2f11b5e304180a9",
+          "selected_static_opcodes": {
+            "global_load_b128": 12,
+            "global_load_b32": 8,
+            "global_load_d16_b16": 2,
+            "v_wmma_i32_16x16x16_iu8": 32
+          },
+          "dot4_instructions": [],
+          "disassembly_exit_code": 0,
+          "bundle": "4",
+          "bundle_sha256": "4f49e3b2d617dde251e984f81d6fe79cda227ed425361e10e2670adca4058439"
+        }
+      ]
+    }
+  },
+  "all_selected_q8_functions_byte_exact_across_arms": true,
+  "gpu_run": false,
+  "model_read": false,
+  "limits": [
+    "Static instruction counts are not dynamic execution counts.",
+    "Embedded device instructions do not alone prove runtime dispatch.",
+    "Function identity does not attribute benchmark timing or establish repeatability."
+  ]
+}

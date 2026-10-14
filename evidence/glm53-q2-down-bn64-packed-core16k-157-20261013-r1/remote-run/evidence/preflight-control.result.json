@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q2-down-bn64-packed-core16k-157-20261013-r1/parent/synapse-lie-bench",
+    "--build-info"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-10-12T23:26:55.581082+00:00",
+  "gpu_masked": true,
+  "guard_error": null,
+  "observations": [
+    {
+      "cpu_c": [
+        35.875
+      ],
+      "kfd": [],
+      "mem_available": 131025096704,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T23:26:54.579171+00:00"
+    }
+  ],
+  "post_child_kfd": [
+    {
+      "cpu_c": [
+        35.875
+      ],
+      "kfd": [],
+      "mem_available": 131023994880,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T23:26:55.581027+00:00"
+    }
+  ],
+  "started_at": "2026-10-12T23:26:54.577286+00:00"
+}

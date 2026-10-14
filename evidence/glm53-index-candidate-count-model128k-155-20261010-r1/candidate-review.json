@@ -1,0 +1,246 @@
+{
+  "schema": "synapse-lie.glm53-candidate-depth-review.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "One original-model diagnostic; synchronized candidate counts, no PP/TG claim",
+  "stderr_sha256": "e427c26e9ec23f8a2ee8304a8d66220d565b5ab576250dc2088271dccf7e1a21",
+  "prompt_tokens": 131072,
+  "chunk_tokens": 2048,
+  "dsa_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31,
+    35,
+    39,
+    43
+  ],
+  "expected_records": 693,
+  "totals": {
+    "records": 693,
+    "live_rows": 23616198144,
+    "passing_rows": 1373012985,
+    "rank512_floor": 726663168,
+    "neg_inf_cut_queries": 0,
+    "all_passing_queries": 490,
+    "passing_percent_of_live": 5.813861,
+    "excess_over_rank512_floor": 646349817,
+    "excess_percent_of_passing": 47.075288
+  },
+  "by_16k_window": {
+    "16384": {
+      "records": 77,
+      "live_rows": 363292160,
+      "passing_rows": 118918789,
+      "rank512_floor": 80740352,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 490,
+      "passing_percent_of_live": 32.733651,
+      "excess_over_rank512_floor": 38178437,
+      "excess_percent_of_passing": 32.10463
+    },
+    "32768": {
+      "records": 88,
+      "live_rows": 1107251200,
+      "passing_rows": 155718707,
+      "rank512_floor": 92274688,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 0,
+      "passing_percent_of_live": 14.063539,
+      "excess_over_rank512_floor": 63444019,
+      "excess_percent_of_passing": 40.742709
+    },
+    "49152": {
+      "records": 88,
+      "live_rows": 1845448704,
+      "passing_rows": 167586208,
+      "rank512_floor": 92274688,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 0,
+      "passing_percent_of_live": 9.081055,
+      "excess_over_rank512_floor": 75311520,
+      "excess_percent_of_passing": 44.938973
+    },
+    "65536": {
+      "records": 88,
+      "live_rows": 2583646208,
+      "passing_rows": 175467083,
+      "rank512_floor": 92274688,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 0,
+      "passing_percent_of_live": 6.791452,
+      "excess_over_rank512_floor": 83192395,
+      "excess_percent_of_passing": 47.411967
+    },
+    "81920": {
+      "records": 88,
+      "live_rows": 3321843712,
+      "passing_rows": 181210019,
+      "rank512_floor": 92274688,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 0,
+      "passing_percent_of_live": 5.455104,
+      "excess_over_rank512_floor": 88935331,
+      "excess_percent_of_passing": 49.078595
+    },
+    "98304": {
+      "records": 88,
+      "live_rows": 4060041216,
+      "passing_rows": 187603060,
+      "rank512_floor": 92274688,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 0,
+      "passing_percent_of_live": 4.620718,
+      "excess_over_rank512_floor": 95328372,
+      "excess_percent_of_passing": 50.813868
+    },
+    "114688": {
+      "records": 88,
+      "live_rows": 4798238720,
+      "passing_rows": 190559816,
+      "rank512_floor": 92274688,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 0,
+      "passing_percent_of_live": 3.971453,
+      "excess_over_rank512_floor": 98285128,
+      "excess_percent_of_passing": 51.577048
+    },
+    "131072": {
+      "records": 88,
+      "live_rows": 5536436224,
+      "passing_rows": 195949303,
+      "rank512_floor": 92274688,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 0,
+      "passing_percent_of_live": 3.539268,
+      "excess_over_rank512_floor": 103674615,
+      "excess_percent_of_passing": 52.908897
+    }
+  },
+  "by_layer": {
+    "3": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 113978015,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 153,
+      "passing_percent_of_live": 5.308891,
+      "excess_over_rank512_floor": 47917727,
+      "excess_percent_of_passing": 42.041202
+    },
+    "7": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 137899093,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 102,
+      "passing_percent_of_live": 6.423092,
+      "excess_over_rank512_floor": 71838805,
+      "excess_percent_of_passing": 52.095198
+    },
+    "11": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 134882426,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 46,
+      "passing_percent_of_live": 6.282581,
+      "excess_over_rank512_floor": 68822138,
+      "excess_percent_of_passing": 51.023799
+    },
+    "15": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 109851010,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 37,
+      "passing_percent_of_live": 5.116662,
+      "excess_over_rank512_floor": 43790722,
+      "excess_percent_of_passing": 39.863741
+    },
+    "19": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 144162620,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 17,
+      "passing_percent_of_live": 6.714835,
+      "excess_over_rank512_floor": 78102332,
+      "excess_percent_of_passing": 54.176549
+    },
+    "23": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 109787578,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 29,
+      "passing_percent_of_live": 5.113708,
+      "excess_over_rank512_floor": 43727290,
+      "excess_percent_of_passing": 39.828996
+    },
+    "27": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 130440589,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 21,
+      "passing_percent_of_live": 6.075688,
+      "excess_over_rank512_floor": 64380301,
+      "excess_percent_of_passing": 49.356034
+    },
+    "31": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 119037427,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 37,
+      "passing_percent_of_live": 5.544549,
+      "excess_over_rank512_floor": 52977139,
+      "excess_percent_of_passing": 44.504607
+    },
+    "35": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 134880736,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 13,
+      "passing_percent_of_live": 6.282502,
+      "excess_over_rank512_floor": 68820448,
+      "excess_percent_of_passing": 51.023185
+    },
+    "39": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 119669201,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 18,
+      "passing_percent_of_live": 5.573976,
+      "excess_over_rank512_floor": 53608913,
+      "excess_percent_of_passing": 44.797586
+    },
+    "43": {
+      "records": 63,
+      "live_rows": 2146927104,
+      "passing_rows": 118424290,
+      "rank512_floor": 66060288,
+      "neg_inf_cut_queries": 0,
+      "all_passing_queries": 17,
+      "passing_percent_of_live": 5.51599,
+      "excess_over_rank512_floor": 52364002,
+      "excess_percent_of_passing": 44.217282
+    }
+  }
+}

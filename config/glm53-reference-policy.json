@@ -1,0 +1,111 @@
+{
+  "schema": "synapse-lie.glm53-reference-policy.v1",
+  "owner_required_order": [
+    "LIE/Qwen",
+    "Gufo including its antirez DeepSeek port",
+    "kyuz0/ds4 main-gfx1151 GLM5.3-Flash"
+  ],
+  "target": {
+    "model": "GLM-5.3-Flash",
+    "architecture": "glm5-next",
+    "ordinary_glm_in_scope": false,
+    "trunk_layers": 45,
+    "hidden": 4096,
+    "experts": 288,
+    "selected_experts": 8,
+    "expert_ff": 2048,
+    "kda_heads": 64,
+    "kda_head_dimension": 128,
+    "latent_kv": 512,
+    "rope_dimensions": 0,
+    "binder": "src/models/glm53.c",
+    "binder_sha256": "18c70e0ce5e9e11caa4020961702469da42a3b30fd0aea6c2cacf88b86eedf41"
+  },
+  "selection_rule": "Record missing applicable coverage at each preceding level before selecting a lower-priority source; matching quantized blocks permit direct numerical kernel reuse, with model-specific dimensions/epilogues/activation precision qualified separately",
+  "reference_levels": [
+    {
+      "rank": 1,
+      "owner": "LIE",
+      "qwen_source": "Owned antirez-compat-audit feature worktree and retained qualified numerical snapshots",
+      "prepared_direct_port": "config/glm53-qwen-quant-port.json",
+      "prepared_port_gpu_qualified": true,
+      "historical_preparation_checkpoint": "90bb60e6",
+      "projection_graph_checkpoint": "7db7422a",
+      "head_prefill_checkpoint": "25478550",
+      "gpu_qualification_scope": "759 selected-kernel and36981 actual Flash Q2/Q4 geometry checks; operator evidence, not broad original-model quality",
+      "integration_receipts": [
+        "config/glm53-qwen-group-qualification.json",
+        "config/glm53-qwen-flash-extra-qualification.json",
+        "config/glm53-qwen-q4-phase-answer-qualification.json",
+        "config/glm53-qwen-native2048-qualification.json",
+        "config/glm53-prefill-head-answer-qualification.json",
+        "config/glm53-prefill-head-native2048-qualification.json"
+      ],
+      "experimental_gpu_scopes": "Default OFF, wired to the token and layer-wise prefill graphs; completed public boundaries and host checks, actual GPU/model/performance acceptance pending",
+      "matrix_numerical_port": {
+        "receipt": "config/glm53-qwen-mmq-port.json",
+        "scope": "Exact numerical WMMA/MMQ templates and stable expert maps, caller-owned C17 scratch; wired through default-OFF BATCH_PREFILL, prepared groups/maps and head strides",
+        "GPU_qualified": false,
+        "historical_compilation_only_checkpoint": "006fb3b8",
+        "graph_and_limits": "docs/GLM53-BATCH-PREFILL.md"
+      }
+    },
+    {
+      "rank": 2,
+      "repository": "https://github.com/gufo-org/gufo",
+      "revision": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "independently_fetched": true,
+      "retained_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/gufo-q2-curve-q2",
+      "qualification_manifest": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/config/q2-curve-source.json",
+      "deepseek_antirez_origin_revision": "84cc882352757baf628a1776badf7cc54d584e28",
+      "verified_source_hashes": {
+        "src/models/deepseek_v4_flash/UPSTREAM.md": "989024538f0d87b55e6fff25eaf61fe2559b43262f2b338bb26eea5884f4a88f",
+        "src/models/deepseek_v4_flash/kernels/rocm/detail/ds4_rocm_hc.hip.hpp": "b527bf3c25c27d489ba15940b018f79954b0f3e93632a700c5a7d2036dd191b3",
+        "src/models/deepseek_v4_flash/kernels/rocm/detail/ds4_rocm_moe.hip.hpp": "19a2761f6b4cfe0703117fa40ea064ccad1adef10d76d06c735dbecdaed6c495",
+        "src/models/deepseek_v4_flash/kernels/rocm/detail/ds4_rocm_indexer_score.hip.hpp": "50c935ddb19a3c492e632c0dd6843632bd43895cec7696798e050ba10558fefc",
+        "src/models/deepseek_v4_flash/kernels/rocm/detail/ds4_rocm_indexer_topk.hip.hpp": "48503b2df3e2a367dee1aa2ef1b9208ac545d8425cd27b89b9cf756009be5805",
+        "src/models/deepseek_v4_flash/kernels/rocm/detail/ds4_rocm_attention.hip.hpp": "4f302317ad65d98d5af77c6bf3b481d60cd37371d8836f830b7b7e2edd239ab1"
+      },
+      "candidates": [
+        "mHC/Sinkhorn split-collapse-normalization and expansion",
+        "IQ2 gate/up with model clamp",
+        "bounded top-k and selector scheduling",
+        "latent/selected-attention tiling"
+      ],
+      "kda_in_retained_model_sources_found": false,
+      "precision_caveat": "DeepSeek FP4/Hadamard indexer encoding is not the Flash F16 pooled indexer contract"
+    },
+    {
+      "rank": 3,
+      "repository": "https://github.com/kyuz0/ds4",
+      "branch": "main-gfx1151",
+      "revision": "4738e702dbb1eeba2a3296b9bbd153e586a76f70",
+      "source_files": {
+        "branch.json": "74f3100c6414263ec99836dfad3a80459588a17270c360bcad52b0c21d1724a9",
+        "README.md": "7e8397c9d4283ef5bdc4accb1f47b9efceab0cdb0ce90414e1c3948154738e1c",
+        "LICENSE": "4a8a1358f5b048627d71e4988de0bafd386f4988991929629e6cb9e29b7b9b2f",
+        "ds4.c": "933e9fc4c33c144ddb45e20e86632a02296b529f60b078659fefde1dd677f13e",
+        "ds4_rocm_glm.cuh": "fdb8d45d2ef7e122a15b1ce48395afb52f7640850e6ff08d512d8fc408938289"
+      },
+      "flash_shape_name_line": 760,
+      "flash_shape_variant_line": 762,
+      "flash_kda_prefill_call_line": 49535,
+      "flash_indexer_pool_update_call_line": 54357,
+      "flash_indexer_batch_score_call_line": 55846,
+      "kernel_symbols_checked": [
+        "ds4_gpu_glm53_kda_prefill",
+        "ds4_gpu_glm53_indexer_pool_update_tensor",
+        "ds4_gpu_glm53_indexer_scores_batch_tensor"
+      ],
+      "scope": "Initial read-only reference audit remains preserved; separately selected three Flash KDA prefill numerical kernels now source-ported after the preceding-level KDA gap",
+      "selected_numerical_ports": [
+        "config/glm53-kda-prefill-port.json"
+      ]
+    }
+  ],
+  "historical_origin_rule": "Retain prior antirez/ds4 b1b4ea03 provenance and qualified receipts unchanged; historical origin is not current selection priority",
+  "gpu_run": false,
+  "performance_claim": false,
+  "evidence": "evidence/glm53-reference-order-r1",
+  "gpu_run_and_performance_flags_scope": "The initial read-only reference audit itself, not the separately linked later integration receipts"
+}

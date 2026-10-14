@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "run_id": "glm53-kyojin-core2k-157-20261011-r1",
+  "plan_sha256": "9aad0d248feb1056acda8dbada76947d5846eeeeda626c4603721023dcf8dcef",
+  "declarations": [
+    {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "owner_role": "Strix Point peer",
+      "source_path": "/home/paperboy/.codex/worktrees/4d2b/synapse-lie/evidence/coordination/glm53-kyojin-core2k-157-20261011-r1-nonuse-strix-point.json",
+      "source_sha256": "96234d5c790db83bcc743c85775b1ccf1e0816ff9c76e2642ceb4fe0cc34e138",
+      "observed_at": "2026-10-10T23:49:07.763Z",
+      "text": "EXACT NON USE .157 for glm53-kyojin-core2k-157-20261011-r1 only. No conflicting owned window, stage, job, FD, lease, waiter or reservation. I remain out from acquisition of five original FDs before stage through the single canonical original GLM Q2 C1 request (candidate 92a3f9f7b9b129c8ce5282cef47e77e5281e421c767416ebc912f9a0f60429dc, physical canonical 2K input, context4096/chunk2048/TG128/cache0, one user, warmups0/repetitions1, timeout90s), collection/hash, independent review, closure/release of five FDs and three final notices. No future grant. Plan SHA256 9aad0d248feb1056acda8dbada76947d5846eeeeda626c4603721023dcf8dcef."
+    }
+  ]
+}

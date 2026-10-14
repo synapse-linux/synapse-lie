@@ -1,0 +1,120 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "build_pair_receipt": "config/glm53-kda-qkv-f16-codegen-20261013-r2.json",
+  "candidate": {
+    "decode_per_request_median_tps": 14.475768611672324,
+    "decode_tps": 14.475768595166027,
+    "prefill_per_request_median_tps": 465.78357815698524,
+    "prefill_tps": 465.7833700280077
+  },
+  "candidate_delta_percent": {
+    "decode_percent": -0.03104704040480799,
+    "prefill_percent": -0.37995172515681297
+  },
+  "collection_artifacts_sha256_verified": 47,
+  "collection_sha256": "7e0d9a799e3da8d2f806defd6fc08b09d3def969932fc3a29c5ac1d214151894",
+  "control": {
+    "decode_per_request_median_tps": 14.480264345074158,
+    "decode_tps": 14.480264288670453,
+    "prefill_per_request_median_tps": 467.5623528250533,
+    "prefill_tps": 467.559871827156
+  },
+  "decode_comparison_valid": true,
+  "exits": {
+    "external_release_check": 0,
+    "independent_review": 0,
+    "model_requests": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "preflights": [
+      0,
+      0
+    ],
+    "workload": 0
+  },
+  "external_release_check_passed": true,
+  "future_gpu_grant": false,
+  "geometry": "original antirez GLM-5.3-Flash Q2; physical 16K, C1, AR/no-MTP, chunk2048, TG128, cache0",
+  "independent_review_sha256": "f92f2caf01548d05c1404986870a5a6d00d8c146af71cdf2ed2c688e30a39551",
+  "interpretation": "The 1.777 PP tok/s candidate deficit is smaller than the 2.154 tok/s spread of control requests. No demonstrated gain; the prefill-only option remains OFF in the selected profile. AR decode dispatch is unchanged and its 0.031% movement is noise. Output-ID divergence is diagnostic, not the performance decision.",
+  "original_weight_types": {
+    "KDA_K": "Q4_K",
+    "KDA_Q": "Q4_K",
+    "KDA_V": "Q8_0"
+  },
+  "output_ids_diagnostic": {
+    "cross_arm_identical": false,
+    "performance_veto": false,
+    "within_candidate_identical": true,
+    "within_control_identical": true
+  },
+  "plan_sha256": "dd1155cecd4a3643f86d227729b930451cc1886694092f89a76f473586e5048f",
+  "prefill_control_pair_spread_tps": 2.1540856196862705,
+  "release_five_original_fds_sha256": "e0498d0c8ccd5c5682dc65ebdaf18151c50937e630c4c290bbfec65dfadeda2d",
+  "run_id": "glm53-kda-qkv-f16-core16k-157-20261013-r2",
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "64d13c85773b302f4732307eb929e272609fd882a0afef4bf43308b905992682",
+      "decode_calls": 128,
+      "decode_ns": 8842064369,
+      "decode_tps": 14.47625742793323,
+      "finish": "length",
+      "first_token_ns": 36422663507,
+      "output_tokens": 128,
+      "prefill_ns": 35151637083,
+      "prefill_tps": 466.09493496175213,
+      "total_ns": 45559661878
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "94877939bca179ee0615b60dd711601b6d19e423985a54c1390b2cedecf8e62c",
+      "decode_calls": 128,
+      "decode_ns": 8842661545,
+      "decode_tps": 14.475279795411417,
+      "finish": "length",
+      "first_token_ns": 36472672167,
+      "output_tokens": 128,
+      "prefill_ns": 35198663311,
+      "prefill_tps": 465.47222135221836,
+      "total_ns": 45607529207
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "c0e351a924ad8846617378c12c4f18a10d2e7c428309fe6dd93bd16f49eb4d01",
+      "decode_calls": 128,
+      "decode_ns": 8839065970,
+      "decode_tps": 14.481168082061503,
+      "finish": "length",
+      "first_token_ns": 36541058131,
+      "output_tokens": 128,
+      "prefill_ns": 34960782539,
+      "prefill_tps": 468.63939563489646,
+      "total_ns": 45665323020
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "e580f2ef036ee5113ccdac372f2e5167d51dfa233701ea6e2abc7baa6b082ae6",
+      "decode_calls": 128,
+      "decode_ns": 8840169360,
+      "decode_tps": 14.479360608086811,
+      "finish": "length",
+      "first_token_ns": 36398142643,
+      "output_tokens": 128,
+      "prefill_ns": 35122220675,
+      "prefill_tps": 466.4853100152102,
+      "total_ns": 45527793057
+    }
+  },
+  "sole_option_delta": {
+    "LIE_GLM53_KDA_QKV_F16": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "status": "completed_not_promoted",
+  "strong_closure_sha256": "2a31431d81179886a63064bbe7ea3798651669544d9dc27ae86919208615803f"
+}

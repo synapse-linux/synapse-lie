@@ -1,0 +1,42 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-hc-decode-wide-warp-static-metadata.v1",
+  "target": "gfx1151",
+  "source_pin": "Kyojin 9b43d671640f227277dad68002679f9857aba336 execution-layout adaptation",
+  "source_file": "src/models/glm53/hc_decode.hip.inc",
+  "build_receipt_sha256": "6181ca46104c65cac7f47bc2cfad878b2c779004ba7ae065a2372a9e74061b96",
+  "extracted_object_sha256": {
+    "control": "401bd84ee66cdcac84261c19c742599b2950063165e8d578bdf0201bbda5b50d",
+    "candidate": "84e04b2c7f4ff7702e1aaad7f7aa7d0810e8517f841052b6522ccf67d0463afd"
+  },
+  "kernel": {
+    "control_symbol": "hc_decode_bf16",
+    "candidate_symbol": "hc_decode_bf16_wide",
+    "control": {
+      "vgpr_count": 14,
+      "vgpr_spill_count": 0,
+      "sgpr_count": 12,
+      "sgpr_spill_count": 0,
+      "group_segment_fixed_bytes": 0,
+      "private_segment_fixed_bytes": 0,
+      "wavefront_size": 32
+    },
+    "candidate": {
+      "vgpr_count": 10,
+      "vgpr_spill_count": 0,
+      "sgpr_count": 12,
+      "sgpr_spill_count": 0,
+      "group_segment_fixed_bytes": 16,
+      "private_segment_fixed_bytes": 0,
+      "wavefront_size": 32
+    }
+  },
+  "observed_instruction_features": {
+    "candidate_has_cta_barrier": true,
+    "candidate_has_shared_partial_store": true,
+    "candidate_has_second_wave_reduction": true
+  },
+  "interpretation": "Candidate reduces register demand by four VGPR per thread and adds a 16-byte shared partial array, CTA barrier and second wave reduction. Static metadata does not establish throughput or occupancy; the original-model TG ABBA remains necessary.",
+  "gpu_execution": false,
+  "performance_result": null
+}

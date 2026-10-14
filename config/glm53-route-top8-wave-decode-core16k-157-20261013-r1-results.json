@@ -1,0 +1,128 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.464878899376362,
+      "decode_tps": 14.464876017279387,
+      "prefill_per_request_median_tps": 454.7810453674322,
+      "prefill_tps": 454.78097830982756
+    },
+    "control": {
+      "decode_per_request_median_tps": 13.572271809493493,
+      "decode_tps": 13.57227109908901,
+      "prefill_per_request_median_tps": 455.33782949197746,
+      "prefill_tps": 455.33621399300847
+    }
+  },
+  "all_128_output_ids_identical": true,
+  "build_pair_config": "config/glm53-route-top8-wave-decode-build-20261013.json",
+  "collection_artifact_count": 47,
+  "collection_sha256": "f47c1749821ee5092f9f573c9b77e9f5e7571298c1cbbea5772b119be4794042",
+  "command_exits": {
+    "candidate-a": 0,
+    "candidate-b": 0,
+    "control-a": 0,
+    "control-b": 0
+  },
+  "decode_seconds_saved": 0.5819718839999997,
+  "delta_percent": {
+    "decode_percent": 6.576680584064443,
+    "prefill_percent": -0.12193971533953629
+  },
+  "external_release_passed": true,
+  "external_verification_sha256": "6bfb44c7fb6621970d0cb7d14efdfce2dbee6471472ee08d9ed8daccf75d7f44",
+  "limitations": "Two samples per arm at 16K; no long-context curve or task-quality conclusion. The prefill dispatch is unchanged and its -0.122% timing shift is a guard, not a causal regression.",
+  "mode": "original GLM-5.3-Flash antirez Q2; C1 AR, physical16384/context16512/chunk2048/TG128/cache0/no MTP",
+  "option_delta": {
+    "ROUTE_TOP8_WAVE_DECODE": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "phase_seconds_mean": {
+    "candidate": {
+      "decode_seconds": 8.849021578,
+      "prefill_seconds": 36.026132977
+    },
+    "control": {
+      "decode_seconds": 9.430993462,
+      "prefill_seconds": 35.982202813
+    }
+  },
+  "plan_sha256": "6e5c4732e1e4bf140c243b89bccbeaf476c61fad8006cfc78ace3a94b1c4a604",
+  "quality_gate_used": false,
+  "release_sha256": "6011cd9a92b043e3d332fd67bc42d7de00bb7dd4045e41c3cea9b92aa307c95f",
+  "review_exit": 0,
+  "review_passed": true,
+  "run_id": "glm53-route-top8-wave-decode-core16k-157-20261013-r1",
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "1a3c804317cfdc9c9f98cd881bec85a330bd4c345d4afbad79f401957a3c6fdf",
+      "decode_calls": 128,
+      "decode_ns": 8845071623,
+      "decode_tps": 14.471335615548808,
+      "finish": "length",
+      "first_token_ns": 37325685650,
+      "output_tokens": 128,
+      "prefill_ns": 36012299209,
+      "prefill_tps": 454.9556779175432,
+      "total_ns": 46461848434
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "52704bdaa06121c2dc64d8a77f5c4edb50e8a5f4d7e65cf0e5c64f03fec74a66",
+      "decode_calls": 128,
+      "decode_ns": 8852971533,
+      "decode_tps": 14.458422183203918,
+      "finish": "length",
+      "first_token_ns": 37557170039,
+      "output_tokens": 128,
+      "prefill_ns": 36039966745,
+      "prefill_tps": 454.60641281732126,
+      "total_ns": 46722849476
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "d826f028bcaa2bf690a4d156d3376ab01ab1c6cd1bf2cd788fa3f5615611edac",
+      "decode_calls": 128,
+      "decode_ns": 9428835797,
+      "decode_tps": 13.575376934735266,
+      "finish": "length",
+      "first_token_ns": 37420755761,
+      "output_tokens": 128,
+      "prefill_ns": 35914427080,
+      "prefill_tps": 456.19549947168474,
+      "total_ns": 47147531380
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "99078d70d121d0dd129f6de6326455f8b62f31837f33f1eae81376ea62e45cca",
+      "decode_calls": 128,
+      "decode_ns": 9433151127,
+      "decode_tps": 13.569166684251723,
+      "finish": "length",
+      "first_token_ns": 37369955356,
+      "output_tokens": 128,
+      "prefill_ns": 36049978546,
+      "prefill_tps": 454.48015951227023,
+      "total_ns": 47109823174
+    }
+  },
+  "schema": "synapse-lie.glm53-route-top8-wave-decode-core16k-result.v1",
+  "selected_profile_check": {
+    "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 CUDA_VISIBLE_DEVICES=-1 cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-route-top8-decode-selected-profile-check-20261013 -DLIE_GLM53_HIP=ON -DLIE_GLM53_BENCH=ON -DCMAKE_HIP_ARCHITECTURES=gfx1151 -DCMAKE_BUILD_TYPE=Release",
+    "exit_code": 0,
+    "glm_cache_option_count": 77,
+    "glm_cache_option_differences_from_measured_candidate": 0
+  },
+  "selection": "ON for direct one-token decode in named Kyojin profile; batched prefill wave remains independently ON",
+  "source_commit": "027f67a7",
+  "strong_closure_sha256": "acc8a20817232ed88702293aa55f9728f317522df65c29348d8e4217b45f1f7b"
+}

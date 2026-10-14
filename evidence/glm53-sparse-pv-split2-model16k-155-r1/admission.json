@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-sparse-pv-split2-model16k-155-r1",
+  "at": "2026-10-08T23:00:20.010389+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3246833,
+    "start": 494214918,
+    "group": 3246833,
+    "state": "R"
+  },
+  "plan_sha256": "091647fdccbe09c7773f0fa43c757f4463f3917fdfeb0712d90919a0fe76719e",
+  "preflight": {
+    "at": "2026-10-08T23:00:20.010371+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      48.0
+    ]
+  }
+}

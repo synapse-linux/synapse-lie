@@ -1,0 +1,36 @@
+{
+  "schema": "synapse-lie.glm53-core-rate-r3-replay.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Independent CPU-only replay of three retained 16K original-model core JSONLs; no new GPU run or long-context result",
+  "source_results_sha256": "1fa38bef012d815a89499fd95b6d1db527794119ee493e926cfc4005278884af",
+  "arms": {
+    "saved-index-control": {
+      "bench_sha256": "49b40ab05d13f43d87e85564241508fc6b50b272c53364167031c06ade566cf4",
+      "prefill_tps": 269.83229889372325,
+      "decode_tps": 11.895653660979656,
+      "output_ids_sha256": "865801e404d9793cd5dadba250fa557bc4e69827a4bd51244689d416a0dcf06e",
+      "saved_ns_exact": true,
+      "saved_rates_match_rounded6": true,
+      "saved_output_hash_exact": true
+    },
+    "lossless-imports": {
+      "bench_sha256": "6745b75f228dd44932751bc346048c684e700d7a232b7c8f8f27514cbc291138",
+      "prefill_tps": 272.0963235780704,
+      "decode_tps": 11.902090610482105,
+      "output_ids_sha256": "865801e404d9793cd5dadba250fa557bc4e69827a4bd51244689d416a0dcf06e",
+      "saved_ns_exact": true,
+      "saved_rates_match_rounded6": true,
+      "saved_output_hash_exact": true
+    },
+    "lossless-head64": {
+      "bench_sha256": "eabdb9139fe529e4670da62b511f95fb6d7f046ff70c54b4aac0d67261674b01",
+      "prefill_tps": 284.971192846007,
+      "decode_tps": 11.888553371528827,
+      "output_ids_sha256": "865801e404d9793cd5dadba250fa557bc4e69827a4bd51244689d416a0dcf06e",
+      "saved_ns_exact": true,
+      "saved_rates_match_rounded6": true,
+      "saved_output_hash_exact": true
+    }
+  },
+  "all_match": true
+}

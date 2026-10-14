@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-08T22:35:11.355410+00:00",
+  "artifacts": {
+    "preflight.json": "186eabcd860efe738ab9ee4de684c196b32aa9eaaa3c2a1ef6b3c8dafcc0b992",
+    "admission.json": "0d39c0696a8eb77d3bd20bf277df6a1351b98af4ac007b50224e51793aad51ab",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "c079182cf6ad28266af2ffb12fed219f2ca75b98e19d953d0b6b521163b98726",
+    "child.json": "e0be95e70b369f3aa3c5ea359185247aea69b1c975c9229e9525ec47a12347f9",
+    "bench.jsonl": "798e1f8a9ee6778ef290eb98152d02c30f484d969fd764f26e3a774670fb1674",
+    "glm53-latent-query-pack-16k-r1-trace_kernel_stats.csv": "b9c8a7e566cb33beab14af3059873c591d04c25f4ddc7eaff776188dd73442ef",
+    "glm53-latent-query-pack-16k-r1-trace_kernel_trace.csv": "41b63fa09fa36dcce055262909098565d377f195b4732391fd6baa13d1e1c749",
+    "glm53-latent-query-pack-16k-r1-trace_hip_api_stats.csv": "39dffd9e85a211798ff812e873ff29e09166cf2acab18e47979da6f3e57bdd46",
+    "glm53-latent-query-pack-16k-r1-trace_hip_api_trace.csv": "ed8f5235296c7718c652d0cdd91cd02a9f5e2e541efd5acfc5f7b5bbb820805d",
+    "glm53-latent-query-pack-16k-r1-trace_memory_copy_stats.csv": "afa41244132476f909a957fa3c316409ca67030d8cd547e885c0f98598bea6e4",
+    "glm53-latent-query-pack-16k-r1-trace_memory_copy_trace.csv": "c51725fb6c3c5b6c96e3cd28f0f59d6fdd613c93b56bf983392438585ba13239",
+    "glm53-latent-query-pack-16k-r1-trace_memory_allocation_stats.csv": "c3af2c7e376df6b2df85afd9ee28c8a756cfde24b8db4f0b9188da1f6d6efa11",
+    "glm53-latent-query-pack-16k-r1-trace_memory_allocation_trace.csv": "994fab1b03fd4dec81aa1f97c23e75f6bec31a692639dcb3baaea15ef172a882",
+    "glm53-latent-query-pack-16k-r1-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-latent-query-pack-16k-r1-trace_domain_stats.csv": "79e6517bd03ee95fdefb1034c6d3018c7a1916ea14ca394eb6129e55204f8a81",
+    "command.json": "cdb16938fadc2ee5eba3c83737a4c77d12cd1f6d4ca1a4700742387c96753513",
+    "postflight.json": "93e845cd1a974727b20afe113c18703d6c1beb7008c62bc2137863919848b955"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

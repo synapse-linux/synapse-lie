@@ -1,0 +1,25 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "root_q2": "Fresh plan-bound NON USE request will be sent before remote stage; no read ACK is presumed."
+  },
+  "plan_sha256": "e047fbb39918fba4594f0e04e0c99fd14932eb7dbbd8c1953d5f654ed72a7882",
+  "predecessor": {
+    "no_active_job_or_lease": true,
+    "release_sha256": "d56c3a0b10e53009b28cc1454ee37d57ae09a4f70e9fabf3476dcc731dfcf91b",
+    "run_id": "halo-q2-r13-free-attention-20261013-r1",
+    "strong_closure_sha256": "b46ef26232d342351b3f668e726a3122a9b9ff2bf7eae840f4e36b82f4b657f5"
+  },
+  "run_id": "glm53-iq2-pair-bn128-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user authorization to follow the Kyojin roadmap and test GLM on .157 when free, and to avoid repetitive peer permission requests. Q2 free-attention r1 is strongly closed and externally released. Notify Q2 of this fresh plan; mandatory live five-original-FD/KFD/registry/model barriers remain. No future grant.",
+    "explicit": true,
+    "plan_sha256": "e047fbb39918fba4594f0e04e0c99fd14932eb7dbbd8c1953d5f654ed72a7882",
+    "run_id": "glm53-iq2-pair-bn128-core16k-157-20261013-r1",
+    "scope": "One isolated original-GLM Q2 paired-IQ2 BN128 prefill screen: archived device-equivalent OFF control and opt-in ON binary, four C1 AR core16K requests ABBA, physical16384/context16512/chunk2048/TG128/cache0/no MTP. Five original FDs before stage; two masked identity preflights; collection/hash/independent CPU review/strong closure under FDs; release and external retirement. No remote build/install/conversion/model hash/tuning/service/container/Terminal Bench/foreign cleanup/future grant."
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "synapse-lie.glm53-index-score-tiling-audit.v1",
+  "scope": "Source-derived DSA score-buffer/launch geometry only; no GPU or model run",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "2718dd58993231a4b5918b0cc9c30aae1b1cd4cd977d67182dd21d844449c3d6",
+    "src/models/glm53/batch_layout.c": "fdc45fd4483e1a040d79239e5c5b0e185551f6ddc92418610f2e6193524b63a7",
+    "src/models/glm53/dsa_batch.hip.inc": "5cebe965c1eaa00798a5125d37b0c6f3ea8f369c516bb0685c38d13f09d21281",
+    "src/models/glm53/index_plan.c": "9bd4556f170798a9edf159ee17a608fa4f3fbb7e08f650186e8979ea9ce3be39",
+    "src/models/glm53/index_scores_wmma.hip.inc": "b320fde5a75de0c1f5194adc83d72bc3255c17ec7f6a65838aebb238716dd95c",
+    "src/models/glm53/index_select_batch.hip.inc": "7ce00b66d5fd3d92f0dd1465ad760eee69a6ac19fc177a06fc93fc8b352791ed",
+    "src/models/glm53/gpu_buffer_checks.hip.inc": "af8d4733d8598e4663af3294f26b117fc6a9ab55f783f6c3c458776f492ace2a",
+    "src/models/glm53/numeric.hip.inc": "d04259111f5f3e46149a9b4a62d7ae320619fc8d18154594882a2b6074d87ebd"
+  },
+  "geometry": {
+    "chunk_tokens": 2048,
+    "selected_slots_per_token": 2051,
+    "score_stride_floats": "capacity/4, unchanged",
+    "pack_and_index_stages_repeated_per_tile": 6
+  },
+  "contexts": {
+    "16384": {
+      "full_batch_score_backing_bytes": 33554432,
+      "full_2048_token_chunks": 8,
+      "sparse_chunks_per_dsa_layer": 7,
+      "dsa_layers": 11,
+      "tile_alternatives": {
+        "128": {
+          "score_backing_bytes": 2097152,
+          "score_backing_saved_bytes": 31457280,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 2097152,
+          "tiles_per_full_sparse_chunk": 16,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 6930
+        },
+        "256": {
+          "score_backing_bytes": 4194304,
+          "score_backing_saved_bytes": 29360128,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 4194304,
+          "tiles_per_full_sparse_chunk": 8,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 3234
+        },
+        "512": {
+          "score_backing_bytes": 8388608,
+          "score_backing_saved_bytes": 25165824,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 8388608,
+          "tiles_per_full_sparse_chunk": 4,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 1386
+        }
+      }
+    },
+    "131072": {
+      "full_batch_score_backing_bytes": 268435456,
+      "full_2048_token_chunks": 64,
+      "sparse_chunks_per_dsa_layer": 63,
+      "dsa_layers": 11,
+      "tile_alternatives": {
+        "128": {
+          "score_backing_bytes": 16777216,
+          "score_backing_saved_bytes": 251658240,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 2097152,
+          "tiles_per_full_sparse_chunk": 16,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 62370
+        },
+        "256": {
+          "score_backing_bytes": 33554432,
+          "score_backing_saved_bytes": 234881024,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 4194304,
+          "tiles_per_full_sparse_chunk": 8,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 29106
+        },
+        "512": {
+          "score_backing_bytes": 67108864,
+          "score_backing_saved_bytes": 201326592,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 8388608,
+          "tiles_per_full_sparse_chunk": 4,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 12474
+        }
+      }
+    },
+    "262144": {
+      "full_batch_score_backing_bytes": 536870912,
+      "full_2048_token_chunks": 128,
+      "sparse_chunks_per_dsa_layer": 127,
+      "dsa_layers": 11,
+      "tile_alternatives": {
+        "128": {
+          "score_backing_bytes": 33554432,
+          "score_backing_saved_bytes": 503316480,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 2097152,
+          "tiles_per_full_sparse_chunk": 16,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 125730
+        },
+        "256": {
+          "score_backing_bytes": 67108864,
+          "score_backing_saved_bytes": 469762048,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 4194304,
+          "tiles_per_full_sparse_chunk": 8,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 58674
+        },
+        "512": {
+          "score_backing_bytes": 134217728,
+          "score_backing_saved_bytes": 402653184,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 8388608,
+          "tiles_per_full_sparse_chunk": 4,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 25146
+        }
+      }
+    },
+    "1048576": {
+      "full_batch_score_backing_bytes": 2147483648,
+      "full_2048_token_chunks": 512,
+      "sparse_chunks_per_dsa_layer": 511,
+      "dsa_layers": 11,
+      "tile_alternatives": {
+        "128": {
+          "score_backing_bytes": 134217728,
+          "score_backing_saved_bytes": 2013265920,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 2097152,
+          "tiles_per_full_sparse_chunk": 16,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 505890
+        },
+        "256": {
+          "score_backing_bytes": 268435456,
+          "score_backing_saved_bytes": 1879048192,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 4194304,
+          "tiles_per_full_sparse_chunk": 8,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 236082
+        },
+        "512": {
+          "score_backing_bytes": 536870912,
+          "score_backing_saved_bytes": 1610612736,
+          "selected_output_bytes_unchanged": 16801792,
+          "packed_query_tile_bytes": 8388608,
+          "tiles_per_full_sparse_chunk": 4,
+          "canonical_tiles_with_different_selector_strategy": 0,
+          "additional_pack_and_index_launches_over_full_prompt": 101178
+        }
+      }
+    }
+  },
+  "required_invariants": [
+    "Store every tile output in the original full-batch selected slot.",
+    "Pack each tile into contiguous high-then-low halves; rebasing the full-chunk packed pointer reads the wrong low half.",
+    "Rebase original F32 query, head-weight and selected-ID views to tile start while keeping absolute causal position.",
+    "Compute pooled-key maximum once at the original whole-batch horizon and keep it outside reused per-tile threshold slots.",
+    "Keep the original full-batch selector strategy even when an early tile crosses a strategy threshold.",
+    "Reuse scores only after scorer, preview, threshold, exact refinement and final selection for that tile complete in one stream.",
+    "Avoid persistent GPU-view handles per tile and preserve submission scope to avoid a synchronization for each tile.",
+    "Do not tile the dense MHA path or change the one-token decode score buffer."
+  ],
+  "limits": [
+    "Tiling saves allocated score backing, not score cells or packed-weight traffic.",
+    "The launch estimate counts one query pack plus five index stages per tile; it excludes one whole-batch key maximum and sparse attention.",
+    "More launches and different cache behavior can regress PP; no speedup or 1M memory fit is predicted.",
+    "Source geometry and causal slot equality do not prove bitwise GPU results or lifetime safety."
+  ]
+}

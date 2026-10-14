@@ -1,0 +1,150 @@
+{
+  "KFD_empty": true,
+  "all_original_model_stats_unchanged": true,
+  "at_utc": "2026-10-12T11:26:08.109679+00:00",
+  "collection_sha256": "23b1082416fb5aa0a7e51887b3e96dbc8ad5e4ebe20bcb517de347101c69a24b",
+  "future_grant": false,
+  "independent_review": {
+    "collection_and_review_complete": true,
+    "collection_sha256": "23b1082416fb5aa0a7e51887b3e96dbc8ad5e4ebe20bcb517de347101c69a24b",
+    "manifest_sha256": "c6ce48b9f5a02f33626e09da0b60dd268a1e082f5fd2a5f2042d428d9b203003",
+    "review_actual_exit_code": 0,
+    "review_receipt_sha256": "7dc7756b884d6649a62ab40e5844ff31f47a5f6032f043352046c1ad3abf1caa",
+    "runner_window_passed": true,
+    "workload_strong_closure_sha256": "b1a6d2b535779ba7def0c026c336cd5c19f942eb8066c99302c370a22554e082"
+  },
+  "manifest_sha256": "c6ce48b9f5a02f33626e09da0b60dd268a1e082f5fd2a5f2042d428d9b203003",
+  "original_five_leases_verified_free_and_released": [
+    {
+      "device": 53,
+      "inode": 4486194,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock"
+    },
+    {
+      "device": 53,
+      "inode": 3232146,
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock"
+    },
+    {
+      "device": 53,
+      "inode": 3206482,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock"
+    },
+    {
+      "device": 53,
+      "inode": 3228451,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock"
+    },
+    {
+      "device": 53,
+      "inode": 5078770,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock"
+    }
+  ],
+  "owned_containers_absent": true,
+  "ports_free": [
+    8000,
+    19880
+  ],
+  "release_sha256": "fc5336aba986dc8f48bf794881883f09b2e4809d7b236d51ead34387a91417d8",
+  "retired_groups": [
+    1016983,
+    1016989
+  ],
+  "retired_identities": [
+    {
+      "group": 1016983,
+      "pid": 1016983,
+      "session": 1016983,
+      "start_ticks": 36397225,
+      "state": "R"
+    },
+    {
+      "pid": 1016989,
+      "start_ticks": 36397241
+    },
+    {
+      "group": 1016989,
+      "pid": 1017000,
+      "session": 1016989,
+      "start_ticks": 36397321,
+      "state": "R"
+    },
+    {
+      "group": 1016989,
+      "pid": 1017005,
+      "session": 1016989,
+      "start_ticks": 36397896,
+      "state": "R"
+    },
+    {
+      "group": 1016989,
+      "pid": 1017000,
+      "session": 1016989,
+      "start_ticks": 36397321,
+      "state": "R"
+    },
+    {
+      "group": 1016989,
+      "pid": 1017005,
+      "session": 1016989,
+      "start_ticks": 36397896,
+      "state": "R"
+    },
+    {
+      "group": 1016989,
+      "pid": 1016991,
+      "session": 1016989,
+      "start_ticks": 36397244,
+      "state": "D"
+    },
+    {
+      "group": 1016989,
+      "pid": 1016998,
+      "session": 1016989,
+      "start_ticks": 36397269,
+      "state": "R"
+    },
+    {
+      "group": 1016989,
+      "pid": 1016999,
+      "session": 1016989,
+      "start_ticks": 36397295,
+      "state": "R"
+    },
+    {
+      "group": 1016989,
+      "pid": 1017000,
+      "session": 1016989,
+      "start_ticks": 36397321,
+      "state": "R"
+    },
+    {
+      "group": 1016989,
+      "pid": 1017005,
+      "session": 1016989,
+      "start_ticks": 36397896,
+      "state": "R"
+    },
+    {
+      "pid": 1016989,
+      "start_ticks": 36397241
+    }
+  ],
+  "runner_window_actual_exit_code": 0,
+  "state": "Q2_CORPUS_COLLECTED_REVIEWED_STRONGLY_CLOSED",
+  "two_process_scans": [
+    {
+      "exact_identities_absent": true,
+      "pass": 0,
+      "processes_checked": 457,
+      "whole_groups_absent": true
+    },
+    {
+      "exact_identities_absent": true,
+      "pass": 1,
+      "processes_checked": 457,
+      "whole_groups_absent": true
+    }
+  ]
+}

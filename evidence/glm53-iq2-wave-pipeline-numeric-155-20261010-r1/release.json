@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-iq2-wave-pipeline-numeric-155-20261010-r1",
+  "at": "2026-10-10T05:41:36.278519+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "21ae70acd1d6868bdfa99b78d459e943359505d6bf86ef4d9cf6a23d288cba6a"
+}

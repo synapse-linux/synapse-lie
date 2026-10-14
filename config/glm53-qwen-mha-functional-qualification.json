@@ -1,0 +1,137 @@
+{
+  "schema": "synapse-lie.glm53-qwen-mha-functional-qualification.v1",
+  "at": "2026-10-08T18:36:12.647809+00:00",
+  "host": "192.168.5.155",
+  "plan": "config/glm53-qwen-mha-functional-155-r1-plan.json",
+  "plan_sha256": "57c29d13bccbadd7e60454eb05f10bd4b96deeeaab70aaffb07d537403318563",
+  "source_files": 142,
+  "binary_sha256": "8445bed9c57e9e9dd5ccec3d92d7b793a4fcb6783042fbd6732c60e175021a10",
+  "candidate_source_archive_sha256": "978263e52ec0a80cbbf5506be1ea1834607076e0bcccc29fc6529560fb5be3f6",
+  "results": [
+    {
+      "dense_mha": true,
+      "position": 7,
+      "tokens": 17,
+      "split_exact": null,
+      "new_FP64_outside": 0,
+      "original_weights": false,
+      "model_forward": false
+    },
+    {
+      "dense_mha": true,
+      "position": 0,
+      "tokens": 65,
+      "split_exact": true,
+      "new_FP64_outside": 0,
+      "original_weights": false,
+      "model_forward": false
+    },
+    {
+      "dense_mha": true,
+      "position": 2031,
+      "tokens": 17,
+      "split_exact": null,
+      "new_FP64_outside": 0,
+      "original_weights": false,
+      "model_forward": false
+    },
+    {
+      "dense_mha": true,
+      "position": 0,
+      "tokens": 2048,
+      "split_exact": null,
+      "new_FP64_outside": 0,
+      "original_weights": false,
+      "model_forward": false
+    },
+    {
+      "checks": 196298601,
+      "dense_mha": true,
+      "cases": 4,
+      "max_abs_error": 7.62939453125e-06,
+      "FP64_projection_checks": 2949120,
+      "FP64_attention_checks": 420,
+      "FP64_outside": 0,
+      "original_weights": false,
+      "model_forward": false,
+      "pass": true
+    }
+  ],
+  "command": {
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+      "--mha-only"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "cpu_peak": 71.125,
+    "finished": "2026-10-08T18:33:13.527422+00:00"
+  },
+  "closure": {
+    "at": "2026-10-08T18:33:46.259381+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "b60eb2d876a949d0af8f8d9239a23daf68bd90899a6251f84a39f66fcadf4a8f",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "four_release_host_tests_pass": true,
+  "four_native_ASan_UBSan_LSan_tests_pass": true,
+  "first_HIP_build_exit_code": 2,
+  "first_HIP_build_failure": "Selected LoadFrag helper omitted; preserved logs; exact pinned helper then added; rebuilt exit0",
+  "source_files_and_archive_members_verified": true,
+  "original_weights": false,
+  "model_quality_qualified": false,
+  "performance_qualified": false,
+  "scope_limits": [
+    "Synthetic structured Q8 operators only; original-model output and independent quality remain open",
+    "Small expanded arrays exhaustive, prefix2048 projections sampled; all expanded/output values finite and all guards checked",
+    "One65-token chunk matches32+33 full output and persistent state; broad state/fault qualification remains open"
+  ],
+  "evidence": {
+    "preflight.json": {
+      "bytes": 153,
+      "sha256": "88d053bc0b3af5b19f97b3ca86c793dff87cc5de6a90359da5bd17f3249952bf"
+    },
+    "admission.json": {
+      "bytes": 598,
+      "sha256": "ec3a7a24b41bc2a1d8286766535ba9c9a7dd13e07488d8b1d945c27556e1f1ff"
+    },
+    "command.stdout": {
+      "bytes": 748,
+      "sha256": "17abdc42aaa284f18acec47584fd88cfe9c9ecd42601f3e0c6385ea7a12e3459"
+    },
+    "command.stderr": {
+      "bytes": 189,
+      "sha256": "92ac094841c46d1f60ba4e87c7a22d3fc219a13a34356a47f4e4238e46afe19e"
+    },
+    "child.json": {
+      "bytes": 79,
+      "sha256": "dfade91bfd46a9e1322222c16a2ca3aa9297c2f5bc82bf86172e42a092d8e220"
+    },
+    "command.json": {
+      "bytes": 300,
+      "sha256": "643fc47e46464897a579de7857bbad207ea10bf7faee9a0bd85be788c8f64326"
+    },
+    "postflight.json": {
+      "bytes": 153,
+      "sha256": "1aae28ef5a8755480eaf5716ee0f8b5e78fc6dffcede158e13e23f2df94aa1a6"
+    },
+    "collection.json": {
+      "bytes": 746,
+      "sha256": "66dd3472fbf5abbba716c43d9748118c27ba02752d399e29508e81e26b736511"
+    },
+    "release.json": {
+      "bytes": 413,
+      "sha256": "b60eb2d876a949d0af8f8d9239a23daf68bd90899a6251f84a39f66fcadf4a8f"
+    },
+    "strong-closure.json": {
+      "bytes": 376,
+      "sha256": "b95ffe8c32869fac2c86bd64f880cc9352317ed34155220cb9d56e6b9e5fb726"
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-decode-triple-codegen.v1",
+  "scope": "Local build and offline gfx1151 static codegen; no GPU execution or model access",
+  "control": {
+    "binary_sha256": "00c140f771c850fb0e2a0c34e2c67ebe9ee276405cd6c1c11b5804757bc0e448",
+    "device_image_sha256": "268936e662a9250c24c7192b0c77405c637aa321b559bd7ba0e1ac7e5934ef87",
+    "functions": {
+      "q8_decode_pipeline<4096u>": {
+        "symbol": "_ZN10glm53_qwenL18q8_decode_pipelineILj4096EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj",
+        "demangled": "void glm53_qwen::q8_decode_pipeline<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+        "bytes": 644,
+        "function_sha256": "3fcdc62f4fcef72f8f62e3ae97e4b2130913f6cdb395cc364a4c39e8f4b4f173",
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 11,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 19,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        },
+        "static_opcodes": {
+          "global_load_b32": 2,
+          "global_load_b64": 4,
+          "global_load_b128": 0,
+          "global_load_d16_b16": 1,
+          "global_load_d16_hi_b16": 1,
+          "s_waitcnt": 8,
+          "v_dot4_i32_iu8": 4,
+          "ds_read_b32": 0,
+          "ds_write_b32": 0
+        }
+      }
+    }
+  },
+  "candidate": {
+    "binary_sha256": "5089f52045378e694fa58235a43157951d6f1bbb60fcde1d52ac2fcc9bce1f47",
+    "device_image_sha256": "f28bdf5140ff436ec3127008769229af1162ea81588c975baf9bd04160b89d88",
+    "functions": {
+      "q8_decode_pipeline_triple<4096u>": {
+        "symbol": "_ZN10glm53_qwenL25q8_decode_pipeline_tripleILj4096EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj",
+        "demangled": "void glm53_qwen::q8_decode_pipeline_triple<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+        "bytes": 840,
+        "function_sha256": "cbeef0630bfc92469a63e16ced3304473a594487018068a2a6563e1d0e895703",
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 11,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 25,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        },
+        "static_opcodes": {
+          "global_load_b32": 4,
+          "global_load_b64": 8,
+          "global_load_b128": 0,
+          "global_load_d16_b16": 3,
+          "global_load_d16_hi_b16": 1,
+          "s_waitcnt": 18,
+          "v_dot4_i32_iu8": 8,
+          "ds_read_b32": 0,
+          "ds_write_b32": 0
+        }
+      },
+      "q8_decode_pipeline<4096u>": {
+        "symbol": "_ZN10glm53_qwenL18q8_decode_pipelineILj4096EEEvPKNS_10block_q8_0EPKNS_10block_q8_1EPfj",
+        "demangled": "void glm53_qwen::q8_decode_pipeline<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)",
+        "bytes": 644,
+        "function_sha256": "3fcdc62f4fcef72f8f62e3ae97e4b2130913f6cdb395cc364a4c39e8f4b4f173",
+        "resources": {
+          "group_segment_fixed_size": 0,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 11,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 19,
+          "vgpr_spill_count": 0,
+          "wavefront_size": 32
+        },
+        "static_opcodes": {
+          "global_load_b32": 2,
+          "global_load_b64": 4,
+          "global_load_b128": 0,
+          "global_load_d16_b16": 1,
+          "global_load_d16_hi_b16": 1,
+          "s_waitcnt": 8,
+          "v_dot4_i32_iu8": 4,
+          "ds_read_b32": 0,
+          "ds_write_b32": 0
+        }
+      }
+    }
+  },
+  "cmake_option_deltas": {
+    "LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "standard_4096_function_byte_identical": true,
+  "static_group_coverage": {
+    "control_block_sequence_exactly_0_to_127": true,
+    "candidate_block_sequence_exactly_0_to_127": true,
+    "control_full_iterations": 8,
+    "candidate_full_iterations": 5,
+    "candidate_tail_groups": 1,
+    "candidate_tail_blocks": 8
+  },
+  "build_exit_codes": {
+    "candidate_configure": 0,
+    "candidate_build": 0,
+    "candidate_build_info": 0
+  },
+  "interpretation": "Static loads/waits/register resources screen the schedule only; measured decode TG is still required."
+}

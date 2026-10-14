@@ -1,0 +1,27 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "final_message_ids": {
+    "point": "01a132f0-9440-79a2-bc90-69c6db75c550",
+    "q2": "01a132f0-9728-7f23-adad-e9601a9ef089",
+    "qwen36": "01a132f0-8a1a-78e2-a162-2d964154d710"
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "7d99eba158dd3e91972edbd110a7f98b9be4caf48a376dead6e76d81e93213e6",
+  "q2_exact_non_use_path": "worktrees/q2-prefill-recovery/evidence/coordination/glm53-q8-decode-rows2-core16k-157-20261013-r1-q2-main-exact-non-use.txt",
+  "q2_exact_non_use_sha256": "610f3cd1030e0ef2030115a2e69f18dd0d657b1655211745195f6346de0a7b71",
+  "q2_notified": true,
+  "q2_prior_notice_message_id": "01a132ec-48c0-7b93-8ba6-b410abf6b179",
+  "q2_read_ack_after_admission": true,
+  "q2_start_message_id": "01a132ec-c417-7793-9437-be5df47b14be",
+  "run_id": "glm53-q8-decode-rows2-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to improve GLM AR decode with Kyojin mechanisms and benchmark GLM on .157 when free. Previous GLM window is strongly closed/released; read-only preflight found its registry release and KFD empty. Use documented user-authorized direct-admission peer-declaration bypass with runtime five-original-FD, KFD, registry and model checks; no future grant or prospective peer read ACK is claimed.",
+    "explicit": true,
+    "plan_sha256": "7d99eba158dd3e91972edbd110a7f98b9be4caf48a376dead6e76d81e93213e6",
+    "run_id": "glm53-q8-decode-rows2-core16k-157-20261013-r1"
+  }
+}

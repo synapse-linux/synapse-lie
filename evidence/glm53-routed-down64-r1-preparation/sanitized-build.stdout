@@ -1,0 +1,6 @@
+[  6%] Building C object CMakeFiles/lie_glm53.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed_layout.c.o
+[ 13%] Linking C static library liblie_glm53.a
+[ 86%] Built target lie_glm53
+[ 93%] Building C object CMakeFiles/test_glm53_mmq_layout.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_mmq_layout.c.o
+[100%] Linking C executable test_glm53_mmq_layout
+[100%] Built target test_glm53_mmq_layout

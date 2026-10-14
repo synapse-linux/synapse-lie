@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "stage": "read-only output text helper",
+  "error": "SyntaxError: no binding for nonlocal pos found; metadata-parser body needed its function scope",
+  "metadata_access_before_error": false,
+  "GPU_or_model_failure": false,
+  "GPU_replay": false
+}

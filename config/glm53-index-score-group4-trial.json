@@ -1,0 +1,71 @@
+{
+  "schema": "synapse-lie.glm53-index-score-group4-trial.v1",
+  "candidate": "four original F16 pool rows per CTA, original F32 query/weights and ordered F32 score sum",
+  "Kyojin_reference": "pinned two-pass DSA indexer query/key tiling; numerical source not imported",
+  "parent_commit": "e2c679bcffcfc88da59411d0c7c806568571829f",
+  "status": "not promoted",
+  "active_parent_binary_sha256": "498ef547da6f70acb40a4c5742c65da8984243448272081685ba89897df916a6",
+  "active_binary_rebuild_exact": true,
+  "register_variant_patch": "experiments/glm53-index-score-group4-register.patch",
+  "shared_variant_patch": "experiments/glm53-index-score-group4-shared.patch",
+  "functional": {
+    "plan": "config/glm53-index-score-group4-functional-155-r2-plan.json",
+    "cases": 15,
+    "max_abs_error": 0,
+    "child_exit_code": 0,
+    "cpu_peak_celsius": 88.375,
+    "strong_closure_sha256": "88b932ecaa09277a6555f5564aab1e9d15cb7901baab0d37377ffa7976888e71",
+    "original_weights": false
+  },
+  "preflight_blocked": {
+    "plan": "config/glm53-index-score-group4-functional-155-r1-plan.json",
+    "runner_exit_code": 1,
+    "reason": "pi-live-155-r1 KFD client active; no GLM lease/admission/child",
+    "evidence": "evidence/glm53-index-score-group4-r1-preparation/preflight-blocked.json"
+  },
+  "model": {
+    "plan": "config/glm53-index-score-group4-model16k-155-r1-plan.json",
+    "same_physical_ids_as_parent": true,
+    "job_record": false,
+    "child_exit_code": -9,
+    "runner_exit_code": 1,
+    "guard_reason": "KeyboardInterrupt()",
+    "cpu_peak_celsius": 95.0,
+    "strong_closure_sha256": "9fe6db6919336dbb5bfa8526a9df29533a20da258a7eec136719427ab3f86c3a",
+    "original_model_six_stats_unchanged": true,
+    "no_valid_prefill_or_decode_rate": true
+  },
+  "code_object_resources": {
+    "parent": {
+      "VGPR": 18,
+      "SGPR": 54,
+      "LDS_bytes": 640,
+      "spills": 0
+    },
+    "four_rows_register": {
+      "VGPR": 69,
+      "SGPR": 22,
+      "LDS_bytes": 640,
+      "spills": 0
+    },
+    "four_rows_shared_unrolled_off": {
+      "VGPR": 52,
+      "SGPR": 18,
+      "LDS_bytes": 17024,
+      "spills": 0
+    }
+  },
+  "shared_variant_GPU_run": false,
+  "model_repeat_not_started": "pi-live-155-r2 acquired the coordination registry/KFD before a new repeat plan could be frozen",
+  "numerical_qualification": false,
+  "performance_qualification": false,
+  "conclusion": "Exact synthetic state/score equivalence alone is insufficient; model run was intentionally stopped after >6min without job output, and no profiler CSV survived child -9. Register pressure increased but cannot be assigned as the sole cause; cold original model pages after pi-live may also matter. Retain parent, no throughput claim.",
+  "coordination": {
+    "functional_and_model_scopes_strongly_closed": true,
+    "lease_free_after_model": true,
+    "kfd_empty_after_model": true,
+    "no_157_access": true,
+    "peer_notices_attempted": true,
+    "peer_delivery": "MCP HTTP transport unavailable"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    ".deps/glm53-index-dpp-cap128-candidate-r1",
+    "-j2",
+    "--target",
+    "synapse-lie-bench"
+  ],
+  "gpu_visible": false,
+  "exit_code": 0
+}

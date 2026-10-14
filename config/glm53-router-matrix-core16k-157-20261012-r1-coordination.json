@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "q2_root": {
+      "queued_message": "01a12de2-5bdf-7e21-bc5f-638ed137124f",
+      "read_ack": false,
+      "scope": "same frozen router matrix plan; no GPU stage yet"
+    }
+  },
+  "plan_sha256": "8340ca2ae5b238d3e1782942b4526cc0d551e1f13104af6d58710e7983f378ab",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: test each GLM optimization on .157 when free, including small gains; isolate each prefill or decode increment. This window measures ROUTER_MATRIX at 16K BAAB after Q2 handover.",
+    "explicit": true,
+    "plan_sha256": "8340ca2ae5b238d3e1782942b4526cc0d551e1f13104af6d58710e7983f378ab",
+    "run_id": "glm53-router-matrix-core16k-157-20261012-r1"
+  }
+}

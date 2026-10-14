@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib, json, tarfile\nfrom pathlib import Path\nr=Path.cwd();d=r/'evidence/glm53-kda-chunk-model16k-155-r1'\nH=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()\npaths=sorted(p for p in d.iterdir() if p.is_file() and p.suffix in ('.csv','.pftrace'))\nassert paths\nrecords={p.name:{'bytes':p.stat().st_size,'sha256':H(p)} for p in paths}\narchive=d/'raw-trace.tar.gz'\nwith tarfile.open(archive,'x:gz') as t:\n for p in paths:t.add(p,arcname=p.name,recursive=False)\nwith tarfile.open(archive,'r:gz') as t:\n for name,v in records.items():assert hashlib.sha256(t.extractfile(name).read()).hexdigest()==v['sha256']\nmeta={'path':str(archive.relative_to(r)),'bytes':archive.stat().st_size,'sha256':H(archive),'members':records,'all_members_verified':True,'original_raw_files_retained':True}\nwith (d/'raw-trace-archive.json').open('x') as f:json.dump(meta,f,indent=2);f.write('\\n')\nprint(json.dumps({k:v for k,v in meta.items() if k!='members'}))\n"
+  ],
+  "started": "2026-10-08T21:21:54.211715+00:00",
+  "finished": "2026-10-08T21:21:56.103199+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

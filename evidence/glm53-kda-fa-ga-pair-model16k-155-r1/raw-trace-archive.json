@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.glm53-raw-trace-archive.v1",
+  "archive": "run/glm53-kda-fa-ga-pair-r1/raw-trace-r1.tar.gz",
+  "sha256": "270173d0de7a17f419c67517101bcea80b07a953f3344766b3b12e27a26e0a8e",
+  "bytes": 16063490,
+  "files": {
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_agent_info.csv": {
+      "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+      "bytes": 1336
+    },
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_domain_stats.csv": {
+      "sha256": "1594cf6d3da07f32e826a2a5268e78f026459094fe86b40c5a93d227cb74b4e3",
+      "bytes": 406
+    },
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_hip_api_stats.csv": {
+      "sha256": "b30f565e8cb3011eb0bc2740fc0a1a5425ac4ee02268ff484dd8f980282f2381",
+      "bytes": 1238
+    },
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_hip_api_trace.csv": {
+      "sha256": "d5ac6e5c275643dd7c2551f259f6bffd5ffd3ec21f8949538f6c61b6f21c3ab1",
+      "bytes": 68917935
+    },
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_kernel_stats.csv": {
+      "sha256": "71692b9b982aa359049e68b9dbc5964ca85f89613204567b76644382fcbe28f1",
+      "bytes": 13909
+    },
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_kernel_trace.csv": {
+      "sha256": "d93c91ab901d87548d7d5d926fdd2b4577d2237590b84de7dae92a6339db2819",
+      "bytes": 87165644
+    },
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_memory_allocation_stats.csv": {
+      "sha256": "6b7fbefb91368c835b2cf6aa18df0434fbce3bd4b632c41d7f50f5a46a4abb55",
+      "bytes": 255
+    },
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_memory_allocation_trace.csv": {
+      "sha256": "00f9a0e85225ab0735e497624c20a81cb031f8be1918c3fd08791104f9e2dc17",
+      "bytes": 45502
+    },
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_memory_copy_stats.csv": {
+      "sha256": "b9091b5bf0ff47365f66a094eab5f098841ecdb40e99786251196cc0598548df",
+      "bytes": 168
+    },
+    "glm53-kda-fa-ga-pair-model16k-r1-trace_memory_copy_trace.csv": {
+      "sha256": "5b27971f65bf6fcf53253fecef8e7fef6acbed5dea894f0e9d10e536a4141053",
+      "bytes": 14523
+    }
+  }
+}

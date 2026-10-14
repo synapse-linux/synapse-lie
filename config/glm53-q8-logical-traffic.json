@@ -1,0 +1,307 @@
+{
+  "schema": "synapse-lie.glm53-q8-logical-traffic.v1",
+  "scope": "Offline original-Q8_0 packed tensor footprint visited by saved .155 16K/TG128 decode roles; no DRAM or cache counter and no changed PP/TG.",
+  "source_sha256": {
+    "include/lie/glm53_roles.def": "cf040b1019298971ab6b72f4c67a42db734f7f14d900fdb0173b90af2c064c29",
+    "src/models/glm53/gpu_buffer_checks.hip.inc": "af8d4733d8598e4663af3294f26b117fc6a9ab55f783f6c3c458776f492ace2a",
+    "src/models/glm53/qwen_quant.hip.cpp": "c7d139a59c68ac498f25f04e0a693825832a9c46c9b2925d8fde6ba2c35dad6b",
+    ".deps/glm53-qwen-quant-kernels-v2/vector.inc": "06984c95a48a37aacd9c4ab54c2cc861b49cc9852464832bfa781bdb6aee3b12",
+    ".deps/glm53-qwen-quant-kernels-v2/vecdotq.hpp": "3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe",
+    ".deps/glm53-qwen-quant-kernels-v2/common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7"
+  },
+  "role_count": 19,
+  "q8_dispatches": 56320,
+  "all_calls_packed_bytes": 793390350336,
+  "below_10ms_packed_bytes": 793319047168,
+  "below_10ms_kernel_ns": 4252229851,
+  "roles": {
+    "KDA_output": {
+      "tensor_roles": [
+        "KDA_OUTPUT"
+      ],
+      "k": 8192,
+      "m": 4096,
+      "banks": 1,
+      "calls": 4352,
+      "packed_bytes_per_call": 35651584,
+      "all_calls_packed_bytes": 155155693568,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 155155693568,
+      "below_10ms_kernel_ns": 812182211,
+      "logical_packed_bytes_per_ns": 191.03557239571208
+    },
+    "KDA_V": {
+      "tensor_roles": [
+        "KDA_V"
+      ],
+      "k": 4096,
+      "m": 8192,
+      "banks": 1,
+      "calls": 4352,
+      "packed_bytes_per_call": 35651584,
+      "all_calls_packed_bytes": 155155693568,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 155155693568,
+      "below_10ms_kernel_ns": 720654743,
+      "logical_packed_bytes_per_ns": 215.2982341059816
+    },
+    "DSA_output": {
+      "tensor_roles": [
+        "ATTN_OUTPUT"
+      ],
+      "k": 16384,
+      "m": 4096,
+      "banks": 1,
+      "calls": 1408,
+      "packed_bytes_per_call": 71303168,
+      "all_calls_packed_bytes": 100394860544,
+      "diagnostic_excluded_calls": 1,
+      "below_10ms_packed_bytes": 100323557376,
+      "below_10ms_kernel_ns": 511029454,
+      "logical_packed_bytes_per_ns": 196.31658525889978
+    },
+    "vocabulary_head": {
+      "tensor_roles": [
+        "OUTPUT"
+      ],
+      "k": 4096,
+      "m": 154880,
+      "banks": 1,
+      "calls": 128,
+      "packed_bytes_per_call": 674037760,
+      "all_calls_packed_bytes": 86276833280,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 86276833280,
+      "below_10ms_kernel_ns": 379309230,
+      "logical_packed_bytes_per_ns": 227.45777443907704
+    },
+    "shared_FFN_gate": {
+      "tensor_roles": [
+        "FFN_GATE_SHEXP"
+      ],
+      "k": 4096,
+      "m": 2048,
+      "banks": 1,
+      "calls": 5376,
+      "packed_bytes_per_call": 8912896,
+      "all_calls_packed_bytes": 47915728896,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 47915728896,
+      "below_10ms_kernel_ns": 274569800,
+      "logical_packed_bytes_per_ns": 174.51201441673484
+    },
+    "shared_FFN_up": {
+      "tensor_roles": [
+        "FFN_UP_SHEXP"
+      ],
+      "k": 4096,
+      "m": 2048,
+      "banks": 1,
+      "calls": 5376,
+      "packed_bytes_per_call": 8912896,
+      "all_calls_packed_bytes": 47915728896,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 47915728896,
+      "below_10ms_kernel_ns": 260853211,
+      "logical_packed_bytes_per_ns": 183.68847641288954
+    },
+    "shared_FFN_down": {
+      "tensor_roles": [
+        "FFN_DOWN_SHEXP"
+      ],
+      "k": 2048,
+      "m": 4096,
+      "banks": 1,
+      "calls": 5376,
+      "packed_bytes_per_call": 8912896,
+      "all_calls_packed_bytes": 47915728896,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 47915728896,
+      "below_10ms_kernel_ns": 270403486,
+      "logical_packed_bytes_per_ns": 177.20085493276517
+    },
+    "DSA_Q_B": {
+      "tensor_roles": [
+        "ATTN_Q_B"
+      ],
+      "k": 1536,
+      "m": 16384,
+      "banks": 1,
+      "calls": 1408,
+      "packed_bytes_per_call": 26738688,
+      "all_calls_packed_bytes": 37648072704,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 37648072704,
+      "below_10ms_kernel_ns": 184136144,
+      "logical_packed_bytes_per_ns": 204.45780978230977
+    },
+    "dense_FFN_gate": {
+      "tensor_roles": [
+        "FFN_GATE"
+      ],
+      "k": 4096,
+      "m": 12288,
+      "banks": 1,
+      "calls": 384,
+      "packed_bytes_per_call": 53477376,
+      "all_calls_packed_bytes": 20535312384,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 20535312384,
+      "below_10ms_kernel_ns": 100729662,
+      "logical_packed_bytes_per_ns": 203.86559406900423
+    },
+    "dense_FFN_up": {
+      "tensor_roles": [
+        "FFN_UP"
+      ],
+      "k": 4096,
+      "m": 12288,
+      "banks": 1,
+      "calls": 384,
+      "packed_bytes_per_call": 53477376,
+      "all_calls_packed_bytes": 20535312384,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 20535312384,
+      "below_10ms_kernel_ns": 93303593,
+      "logical_packed_bytes_per_ns": 220.09133543228072
+    },
+    "dense_FFN_down": {
+      "tensor_roles": [
+        "FFN_DOWN"
+      ],
+      "k": 12288,
+      "m": 4096,
+      "banks": 1,
+      "calls": 384,
+      "packed_bytes_per_call": 53477376,
+      "all_calls_packed_bytes": 20535312384,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 20535312384,
+      "below_10ms_kernel_ns": 96177820,
+      "logical_packed_bytes_per_ns": 213.51401377157435
+    },
+    "DSA_K_B_heads": {
+      "tensor_roles": [
+        "ATTN_K_B"
+      ],
+      "k": 256,
+      "m": 512,
+      "banks": 64,
+      "calls": 1408,
+      "packed_bytes_per_call": 8912896,
+      "all_calls_packed_bytes": 12549357568,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 12549357568,
+      "below_10ms_kernel_ns": 91928194,
+      "logical_packed_bytes_per_ns": 136.5126086127614
+    },
+    "DSA_V_B_heads": {
+      "tensor_roles": [
+        "ATTN_V_B"
+      ],
+      "k": 512,
+      "m": 256,
+      "banks": 64,
+      "calls": 1408,
+      "packed_bytes_per_call": 8912896,
+      "all_calls_packed_bytes": 12549357568,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 12549357568,
+      "below_10ms_kernel_ns": 75412048,
+      "logical_packed_bytes_per_ns": 166.4105126544236
+    },
+    "DSA_Q_A": {
+      "tensor_roles": [
+        "ATTN_Q_A"
+      ],
+      "k": 4096,
+      "m": 1536,
+      "banks": 1,
+      "calls": 1408,
+      "packed_bytes_per_call": 6684672,
+      "all_calls_packed_bytes": 9412018176,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 9412018176,
+      "below_10ms_kernel_ns": 53263566,
+      "logical_packed_bytes_per_ns": 176.70649719547504
+    },
+    "KDA_F_A_G_A": {
+      "tensor_roles": [
+        "KDA_F_A",
+        "KDA_G_A"
+      ],
+      "k": 4096,
+      "m": 128,
+      "banks": 1,
+      "calls": 8704,
+      "packed_bytes_per_call": 557056,
+      "all_calls_packed_bytes": 4848615424,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 4848615424,
+      "below_10ms_kernel_ns": 91546236,
+      "logical_packed_bytes_per_ns": 52.96356940333407
+    },
+    "KDA_F_B": {
+      "tensor_roles": [
+        "KDA_F_B"
+      ],
+      "k": 128,
+      "m": 8192,
+      "banks": 1,
+      "calls": 4352,
+      "packed_bytes_per_call": 1114112,
+      "all_calls_packed_bytes": 4848615424,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 4848615424,
+      "below_10ms_kernel_ns": 84819564,
+      "logical_packed_bytes_per_ns": 57.16388054057906
+    },
+    "KDA_G_B": {
+      "tensor_roles": [
+        "KDA_G_B"
+      ],
+      "k": 128,
+      "m": 8192,
+      "banks": 1,
+      "calls": 4352,
+      "packed_bytes_per_call": 1114112,
+      "all_calls_packed_bytes": 4848615424,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 4848615424,
+      "below_10ms_kernel_ns": 84802868,
+      "logical_packed_bytes_per_ns": 57.17513497302945
+    },
+    "DSA_KV_A_MQA": {
+      "tensor_roles": [
+        "ATTN_KV_A_MQA"
+      ],
+      "k": 4096,
+      "m": 512,
+      "banks": 1,
+      "calls": 1408,
+      "packed_bytes_per_call": 2228224,
+      "all_calls_packed_bytes": 3137339392,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 3137339392,
+      "below_10ms_kernel_ns": 21512520,
+      "logical_packed_bytes_per_ns": 145.83783731520063
+    },
+    "KDA_beta": {
+      "tensor_roles": [
+        "KDA_BETA"
+      ],
+      "k": 4096,
+      "m": 64,
+      "banks": 1,
+      "calls": 4352,
+      "packed_bytes_per_call": 278528,
+      "all_calls_packed_bytes": 1212153856,
+      "diagnostic_excluded_calls": 0,
+      "below_10ms_packed_bytes": 1212153856,
+      "below_10ms_kernel_ns": 45595501,
+      "logical_packed_bytes_per_ns": 26.584944334749167
+    }
+  },
+  "limits": "Packed row bytes are a source-level logical footprint, not measured DRAM traffic or bandwidth. Cache reuse, repeated header loads, coalescing, outstanding requests, occupancy and dispatch overhead are unmeasured. The one long DSA-output call remains in the original benchmark; excluding it here only matches the paired diagnostic partition.",
+  "role_result_sha256": "a08014ef234c565ba7bc9ebdd13e04eab551e513aed410cf9447d52c91fa3dd1"
+}

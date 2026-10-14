@@ -1,0 +1,16 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      ".deps/glm53-dsa-decode-split-asan-r1",
+      "--target",
+      "test_glm53_batch_graph",
+      "test_glm53_session_lifetime",
+      "test_glm53_executor_contract",
+      "-j",
+      "4"
+    ],
+    "exit_code": 2
+  }
+]

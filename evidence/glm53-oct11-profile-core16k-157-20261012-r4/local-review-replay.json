@@ -1,0 +1,78 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "decode": {
+      "elapsed_aggregate_tps": 12.195058577232034,
+      "max_tps": 12.197424296402609,
+      "min_tps": 12.19357645025651,
+      "per_request_median_tps": 12.19461714924336
+    },
+    "prefill": {
+      "elapsed_aggregate_tps": 428.7567105932441,
+      "max_tps": 429.75687214513636,
+      "min_tps": 428.075062103586,
+      "per_request_median_tps": 428.5993800809245
+    }
+  },
+  "interpretation": "Report all four PP/TG samples, medians and elapsed-time aggregate rates. Keep first-token/total times alongside executor phase timers. No output-ID/task-quality veto. Mode AR with zero MTP draft tokens; no predictor model is loaded or used. Same physical IDs, context16512, chunk2048, TG128, C1 and cache-off for every request.",
+  "passed": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "quality_gate_used": false,
+  "sample_order": [
+    "profile-a",
+    "profile-b",
+    "profile-c",
+    "profile-d"
+  ],
+  "samples": {
+    "profile-a": {
+      "bench_sha256": "a701d64276b7b50b6e041ac9951c4e0374c287830b9e99266a439ed57d0fe1ff",
+      "decode_calls": 128,
+      "decode_ns": 10494018810,
+      "decode_tps": 12.197424296402609,
+      "finish": "length",
+      "first_token_ns": 52390950668,
+      "output_tokens": 128,
+      "prefill_ns": 38123881343,
+      "prefill_tps": 429.75687214513636,
+      "total_ns": 63128385520
+    },
+    "profile-b": {
+      "bench_sha256": "d9b0f5b07197fce264f17b5af52e9ec92a22aa9cbf9915780006250d5d85d379",
+      "decode_calls": 128,
+      "decode_ns": 10497330338,
+      "decode_tps": 12.19357645025651,
+      "finish": "length",
+      "first_token_ns": 39438861206,
+      "output_tokens": 128,
+      "prefill_ns": 38203381237,
+      "prefill_tps": 428.8625631945919,
+      "total_ns": 50200095679
+    },
+    "profile-c": {
+      "bench_sha256": "cc4680fe8e8aed52858527cbd0ad53a1211a47cc34e0f14dd191f6760ab7ca4d",
+      "decode_calls": 128,
+      "decode_ns": 10496977497,
+      "decode_tps": 12.193986320022308,
+      "finish": "length",
+      "first_token_ns": 39514478786,
+      "output_tokens": 128,
+      "prefill_ns": 38273661445,
+      "prefill_tps": 428.075062103586,
+      "total_ns": 50254051867
+    },
+    "profile-d": {
+      "bench_sha256": "2159ce39855903e05e9522e215bc0790ec5d274aebb1c38903b64549a55788b8",
+      "decode_calls": 128,
+      "decode_ns": 10495891533,
+      "decode_tps": 12.195247978464414,
+      "finish": "length",
+      "first_token_ns": 39484405993,
+      "output_tokens": 128,
+      "prefill_ns": 38250327934,
+      "prefill_tps": 428.3361969672571,
+      "total_ns": 50239649430
+    }
+  },
+  "schema": "synapse-lie.glm53-oct11-profile-core16k-review.v1"
+}

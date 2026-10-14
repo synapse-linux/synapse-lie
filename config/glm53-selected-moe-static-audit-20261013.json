@@ -1,0 +1,56 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "bench_sha256": "e49f49611b90f7b2e8226ec7c601faf5e071a9bab7717071213ca7bf58d59ea8",
+  "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg2ff19f7f2da9",
+  "device_image_sha256": "52e4bf204a010db736bdec58ef3becb12d3403d45a1c30d629a9522b40839995",
+  "interpretation": "These are selected first-party routed IQ2/Q2 prefill kernels, with no scratch/spills. Static instructions and resources do not establish throughput or active memory stalls.",
+  "kernels": {
+    "iq2_paired_bn128": {
+      "body_sha256": "ccb2378c296f0012150b9791f89cca4a59ef067b5be4c78192e31fda17bfd212",
+      "bytes": 19792,
+      "opcode_sequence_sha256": "843ac39ef38e2aed662811974c9a5e52ebbfad8935c8308d687eb1e77986a2df",
+      "resources": {
+        "group_segment_fixed_size": 42240,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 42,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 143,
+        "vgpr_spill_count": 0
+      },
+      "static_ds_load": 102,
+      "static_global_load": 44,
+      "static_scratch_load": 0,
+      "static_scratch_store": 0,
+      "static_wmma": 32,
+      "symbol": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+    },
+    "q2_down_bn64": {
+      "body_sha256": "09a8b18e4b3b0b123414a46339b992af0ae706e0f04acc94064f51b3623bbcc1",
+      "bytes": 14620,
+      "opcode_sequence_sha256": "f4351a90b342ac7cd7a4a983ec57020d4d960457f6bc0c22b30fc095b82992d8",
+      "resources": {
+        "group_segment_fixed_size": 24832,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 40,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 98,
+        "vgpr_spill_count": 0
+      },
+      "static_ds_load": 54,
+      "static_global_load": 78,
+      "static_scratch_load": 0,
+      "static_scratch_store": 0,
+      "static_wmma": 16,
+      "symbol": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 64, 2, false, false, true, true, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)10 == (glm53_qwen_routed::WeightType)10 && !true, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+    }
+  },
+  "method": "GPU-masked build-info and saved gfx1151 object extraction; no GPU/model inference",
+  "routed_object_sha256": "ece8a0e6ba4f5704cf861d77f098f00ef6edbd11b8f0cea624b10ab255c3d7cc",
+  "schema": "synapse-lie.glm53-selected-moe-static-audit.v1",
+  "selected_options": {
+    "LIE_GLM53_IQ2_PAIR_BN128": "ON",
+    "LIE_GLM53_Q2_DOWN_BN64_PACKED": "ON",
+    "LIE_GLM53_Q2_DOWN_PACKED_PIPELINE": "ON"
+  },
+  "source_build": "run/glm53-kda-qkv-f16-control-20261013"
+}

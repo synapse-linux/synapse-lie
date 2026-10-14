@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-host-sanitized",
+    "--target",
+    "test_glm53_batch_layout",
+    "test_glm53_batch_graph",
+    "test_glm53_session_lifetime",
+    "test_glm53_executor_contract",
+    "-j4"
+  ],
+  "started": "2026-10-08T18:30:12.410813+00:00",
+  "finished": "2026-10-08T18:30:13.160788+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

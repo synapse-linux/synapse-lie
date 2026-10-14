@@ -1,0 +1,90 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.78703355349677,
+      "prefill_tps": 387.8114477215117
+    },
+    "control": {
+      "decode_tps": 12.781325775595473,
+      "prefill_tps": 382.81780137565994
+    }
+  },
+  "all_command_exit_codes_zero": true,
+  "candidate_delta_percent": {
+    "decode_tps": 0.044657166255746006,
+    "prefill_tps": 1.3044446543256427
+  },
+  "caveat": "PV_HEAD64 was OFF in both arms. The result isolates packed probabilities under that alternative route, not an increment that can be added to the measured PV_HEAD64 gain. Two samples per arm; original GGUF and physical IDs fixed.",
+  "collection_artifacts_verified": 46,
+  "decision": {
+    "decode": "unchanged dispatch; +0.045% TG movement is noncausal",
+    "prefill": "retain packed probability candidate for prefill; +1.304% observed, but one candidate and control sample nearly touch, so repeat before calling stable",
+    "quality": "diagnostic only; no automatic numerical veto"
+  },
+  "external_scan_sha256": [
+    "ba2a1d5e63bae03d73bc4d4c3eb42b7c11394b1002306b89a66509f946b2c439",
+    "dbb9402e8da51370d471c5af01fbdc923069d98a8debf04706189a5bde60d3d4"
+  ],
+  "fixed_geometry": {
+    "cache": "off",
+    "changed_switch": "PV_PACKED_PROBS only; PV_HEAD64 OFF in both arms",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "model": "GLM-5.3-Flash-Q2 original antirez",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "physical_ids": 16384,
+    "tg": 128,
+    "users": 1
+  },
+  "input_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "plan_sha256": "abc6aeca26fe3ff5e6f1dee07975c73343bff4153734829a47099e53316d9611",
+  "release_sha256": "4d3a7902cd4d6b09e2ca37c83c90526b4dcbd530ceb158fc7a84c135f0737b32",
+  "review_sha256": "b7a22272922355c2352e86cab0944903e349d6c5c7d1da485177f51d5bf9da70",
+  "run_id": "glm53-pv-packed-probs-core16k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "189fe874d9775f8ffc31ca701dd1171c80dd40ee67f18cac6ed82ada4a5a4b03",
+      "decode_ns": 10013876734,
+      "decode_tps": 12.782262394483356,
+      "first_token_ns": 45823222091,
+      "prefill_ns": 42607145262,
+      "prefill_tps": 384.5364409948485,
+      "total_ns": 56453883427
+    },
+    "candidate-b": {
+      "bench_sha256": "969ad4c36acbcd26edd4d46e518433dfcd54ba4d03288c1b57125c67c926f402",
+      "decode_ns": 10006403883,
+      "decode_tps": 12.791808275644435,
+      "first_token_ns": 45030142476,
+      "prefill_ns": 41887523971,
+      "prefill_tps": 391.1427185656316,
+      "total_ns": 55646634678
+    },
+    "control-a": {
+      "bench_sha256": "e089977b496e3b7c87910e3103245000bdd7fe6551d3b25ca610b7b8dfca8b16",
+      "decode_ns": 10014141653,
+      "decode_tps": 12.781924246263705,
+      "first_token_ns": 45018637103,
+      "prefill_ns": 42990830758,
+      "prefill_tps": 381.10452185088707,
+      "total_ns": 55648195018
+    },
+    "control-b": {
+      "bench_sha256": "9be548156b606ce7d5f9e0bc329fdd0a274294d488b1019a74e4ef5c736ed0c1",
+      "decode_ns": 10015079454,
+      "decode_tps": 12.780727360967376,
+      "first_token_ns": 45090135322,
+      "prefill_ns": 42606024671,
+      "prefill_tps": 384.5465547775418,
+      "total_ns": 55726674971
+    }
+  },
+  "schema": "synapse-lie.glm53-incremental-result.v1",
+  "strong_closure_sha256": "10e021e03206a0b5f0034884a1c6eda55b2b5cc728f3a1ac3db0128875d0c6ca"
+}

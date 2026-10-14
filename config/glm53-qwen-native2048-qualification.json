@@ -1,0 +1,727 @@
+{
+  "schema": "synapse-lie.glm53-qwen-native2048-qualification.v1",
+  "checkpoint": "7db7422a5679969be616b5757e44412b53744ff5",
+  "control": "evidence/glm53-existing-bench-native2048-r3",
+  "candidate": "evidence/glm53-qwen-native2048-r2",
+  "benchmark": "existing synapse-lie-bench --suite core, no HTTP",
+  "contract": {
+    "mode": "ar",
+    "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+    "cache_policy": "off",
+    "prefix_cache_bytes": 0,
+    "context_capacity": 4096,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "output_limit": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "input_kind": "physical-tokens"
+  },
+  "physical_ids_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+  "prompt_and_full_input_identical": true,
+  "prompt_tokens": 2048,
+  "output_tokens": 128,
+  "control_not_rebuilt_or_rerun": true,
+  "control_rates": {
+    "prefill_tokens_per_second": 3.6355969606695515,
+    "decode_tokens_per_second": 2.349629638433235,
+    "prefill_seconds": 563.318767772,
+    "decode_seconds": 54.476670666,
+    "total_seconds": 643.942899861,
+    "first_token_seconds": 589.465550533
+  },
+  "candidate_rates": {
+    "prefill_tokens_per_second": 8.471241573902558,
+    "decode_tokens_per_second": 3.766202210774568,
+    "prefill_seconds": 241.759130835,
+    "decode_seconds": 33.986491653,
+    "total_seconds": 461.654992633,
+    "first_token_seconds": 427.201066944
+  },
+  "observed_change_percent": {
+    "prefill_tokens_per_second": 133.00826977098276,
+    "decode_tokens_per_second": 60.28918554525566
+  },
+  "candidate_output_ids_match_control": false,
+  "broad_quality_qualified": false,
+  "quality_neutrality_qualified": false,
+  "single_observation": true,
+  "last_token_only_head_in_this_candidate": false,
+  "actual_command": {
+    "at": "2026-10-08T00:14:05.436044+00:00",
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-qwen-native2048-r2/source/.deps/glm53-existing-bench/synapse-lie-bench",
+      "--suite",
+      "core",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+      "--tokens-file",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-qwen-native2048-r2/source/evidence/glm53-existing-bench-input-2048-r1/physical-ids.json",
+      "--context",
+      "4096",
+      "--chunk",
+      "2048",
+      "--users",
+      "1",
+      "--tg",
+      "128",
+      "--warmups",
+      "0",
+      "--repetitions",
+      "1",
+      "--timeout-ms",
+      "1750000",
+      "--kv-cache-ram-mb",
+      "0",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-qwen-native2048-r2/artifacts/bench.jsonl",
+      "--graphs",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-qwen-native2048-r2/artifacts/graphs"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-qwen-native2048-r2/source",
+    "exit_code": 0,
+    "guard_reason": null,
+    "elapsed_seconds": 462.19287524899846,
+    "cpu_peak_celsius": 67.5,
+    "gpu_run": true
+  },
+  "release": {
+    "at": "2026-10-08T00:14:05.498213+00:00",
+    "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+    "state": "GLM53_EXISTING_BENCH157_RELEASED",
+    "plan_sha256": "298c24a7e1243a0e1b01c8a26e6de1212f6559ebe45f54722e777500c0a0e25c",
+    "admission_sha256": "4d0731f8b2368ea2cf1964c6daeaaf4df8c9e743f6aa683879a49025b6fb07b7",
+    "collection_sha256": "0a147b8e566296130614d53147dcfd5e6c223017236c2ede0d608c82ffd9daa1",
+    "actual_runner_exit_code": 0,
+    "original_model_stats_unchanged": true,
+    "kfd_empty": true,
+    "original_leases_free": true,
+    "retired_owned_identities": [
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 42343,
+        "start_ticks": 3413269,
+        "process_group": 42340
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 42345,
+        "start_ticks": 3413276,
+        "process_group": 42345
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 42600,
+        "start_ticks": 3413479,
+        "process_group": 42600
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 43178,
+        "start_ticks": 3413882,
+        "process_group": 43178
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 43254,
+        "start_ticks": 3413964,
+        "process_group": 43254
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 43255,
+        "start_ticks": 3413985,
+        "process_group": 43255
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 43262,
+        "start_ticks": 3414007,
+        "process_group": 43262
+      }
+    ],
+    "retired_identities": [
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 4683,
+        "start_ticks": 183766,
+        "process_group": 4683
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 4755,
+        "start_ticks": 184946,
+        "process_group": 4755
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 7300,
+        "start_ticks": 438311,
+        "process_group": 7300
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 7361,
+        "start_ticks": 439391,
+        "process_group": 7361
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 9337,
+        "start_ticks": 645240,
+        "process_group": 9337
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 15082,
+        "start_ticks": 1232115,
+        "process_group": 15078
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 15084,
+        "start_ticks": 1232132,
+        "process_group": 15084
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 15146,
+        "start_ticks": 1233238,
+        "process_group": 15146
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 16912,
+        "start_ticks": 1387836,
+        "process_group": 16912
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 18436,
+        "start_ticks": 1511057,
+        "process_group": 18436
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 19316,
+        "start_ticks": 1579073,
+        "process_group": 19316
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 20623,
+        "start_ticks": 1691894,
+        "process_group": 20623
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 22115,
+        "start_ticks": 1824109,
+        "process_group": 22115
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 23456,
+        "start_ticks": 1934955,
+        "process_group": 23445
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 23458,
+        "start_ticks": 1934967,
+        "process_group": 23458
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 23525,
+        "start_ticks": 1936072,
+        "process_group": 23525
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 25606,
+        "start_ticks": 2130794,
+        "process_group": 25606
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 26920,
+        "start_ticks": 2236486,
+        "process_group": 26920
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 27562,
+        "start_ticks": 2278715,
+        "process_group": 27562
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 29245,
+        "start_ticks": 2419404,
+        "process_group": 29241
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 29247,
+        "start_ticks": 2419421,
+        "process_group": 29247
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 29308,
+        "start_ticks": 2420526,
+        "process_group": 29308
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 30801,
+        "start_ticks": 2545894,
+        "process_group": 30801
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 30803,
+        "start_ticks": 2545901,
+        "process_group": 30803
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 31546,
+        "start_ticks": 2586656,
+        "process_group": 31546
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 31549,
+        "start_ticks": 2586666,
+        "process_group": 31549
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 31794,
+        "start_ticks": 2586828,
+        "process_group": 31794
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 32426,
+        "start_ticks": 2649827,
+        "process_group": 32426
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 32428,
+        "start_ticks": 2649842,
+        "process_group": 32428
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 32685,
+        "start_ticks": 2650004,
+        "process_group": 32685
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 33231,
+        "start_ticks": 2650326,
+        "process_group": 33231
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 33305,
+        "start_ticks": 2650408,
+        "process_group": 33305
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 33306,
+        "start_ticks": 2650429,
+        "process_group": 33306
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 33307,
+        "start_ticks": 2650452,
+        "process_group": 33307
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 34936,
+        "start_ticks": 2808956,
+        "process_group": 34932
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 34938,
+        "start_ticks": 2808969,
+        "process_group": 34938
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 35026,
+        "start_ticks": 2810100,
+        "process_group": 35026
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 35141,
+        "start_ticks": 2823852,
+        "process_group": 35141
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 35208,
+        "start_ticks": 2824957,
+        "process_group": 35208
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 36575,
+        "start_ticks": 2920470,
+        "process_group": 36571
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 36577,
+        "start_ticks": 2920489,
+        "process_group": 36577
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 36633,
+        "start_ticks": 2921594,
+        "process_group": 36633
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 36876,
+        "start_ticks": 2944575,
+        "process_group": 36876
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 36944,
+        "start_ticks": 2945680,
+        "process_group": 36944
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 37240,
+        "start_ticks": 2969060,
+        "process_group": 37240
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 37308,
+        "start_ticks": 2970165,
+        "process_group": 37308
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 39916,
+        "start_ticks": 3181935,
+        "process_group": 39912
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 39918,
+        "start_ticks": 3181948,
+        "process_group": 39918
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 40239,
+        "start_ticks": 3209074,
+        "process_group": 40239
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 40517,
+        "start_ticks": 3233600,
+        "process_group": 40517
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 42343,
+        "start_ticks": 3413269,
+        "process_group": 42340
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 42345,
+        "start_ticks": 3413276,
+        "process_group": 42345
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 42600,
+        "start_ticks": 3413479,
+        "process_group": 42600
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 43178,
+        "start_ticks": 3413882,
+        "process_group": 43178
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 43254,
+        "start_ticks": 3413964,
+        "process_group": 43254
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 43255,
+        "start_ticks": 3413985,
+        "process_group": 43255
+      },
+      {
+        "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+        "pid": 43262,
+        "start_ticks": 3414007,
+        "process_group": 43262
+      }
+    ],
+    "retired_groups": [
+      4683,
+      4755,
+      7300,
+      7361,
+      9337,
+      15078,
+      15084,
+      15146,
+      16912,
+      18436,
+      19316,
+      20623,
+      22115,
+      23445,
+      23458,
+      23525,
+      25606,
+      26920,
+      27562,
+      29241,
+      29247,
+      29308,
+      30801,
+      30803,
+      31546,
+      31549,
+      31794,
+      32426,
+      32428,
+      32685,
+      33231,
+      33305,
+      33306,
+      33307,
+      34932,
+      34938,
+      35026,
+      35141,
+      35208,
+      36571,
+      36577,
+      36633,
+      36876,
+      36944,
+      37240,
+      37308,
+      39912,
+      39918,
+      40239,
+      40517,
+      42340,
+      42345,
+      42600,
+      43178,
+      43254,
+      43255,
+      43262
+    ],
+    "models": [
+      {
+        "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+        "device": 54,
+        "inode": 3116203,
+        "bytes": 147207127040,
+        "mtime_ns": 1789830972390000000,
+        "ctime_ns": 1790245042601989314
+      },
+      {
+        "path": "/home/paperboy/ds4-tests/gufo-qwen38-38bb39ee/model/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+        "device": 54,
+        "inode": 3206497,
+        "bytes": 10946624,
+        "mtime_ns": 1790711324843554872,
+        "ctime_ns": 1790711324862554699
+      },
+      {
+        "path": "/home/paperboy/ds4-tests/gufo-qwen38-38bb39ee/model/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf",
+        "device": 54,
+        "inode": 3228516,
+        "bytes": 49859583136,
+        "mtime_ns": 1790736177583897747,
+        "ctime_ns": 1790736200535707812
+      },
+      {
+        "path": "/home/paperboy/ds4-tests/gufo-qwen38-38bb39ee/model/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf",
+        "device": 54,
+        "inode": 3211726,
+        "bytes": 49376141504,
+        "mtime_ns": 1790722377225361874,
+        "ctime_ns": 1790722399329150549
+      },
+      {
+        "path": "/home/paperboy/ds4-tests/gufo-qwen38-38bb39ee/model/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf",
+        "device": 54,
+        "inode": 3207513,
+        "bytes": 12087983520,
+        "mtime_ns": 1790713947624076845,
+        "ctime_ns": 1790713953424001688
+      },
+      {
+        "path": "/home/paperboy/ds4-tests/gufo-qwen38-38bb39ee/model/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf",
+        "device": 54,
+        "inode": 3206512,
+        "bytes": 2786568256,
+        "mtime_ns": 1790711824619908153,
+        "ctime_ns": 1790711826279892467
+      },
+      {
+        "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q4.gguf",
+        "device": 54,
+        "inode": 3116346,
+        "bytes": 177280286720,
+        "mtime_ns": 1789871998360000000,
+        "ctime_ns": 1790258428459084412
+      }
+    ],
+    "glm_model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+    "glm_model_stats": {
+      "st_dev": 54,
+      "st_ino": 786094,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1787989371366313995,
+      "st_ctime_ns": 1787989421761133727,
+      "st_atime_ns": 1787939182094821252
+    },
+    "leases": [
+      {
+        "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock",
+        "device": 54,
+        "inode": 3232146
+      },
+      {
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock",
+        "device": 54,
+        "inode": 3206482
+      },
+      {
+        "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock",
+        "device": 54,
+        "inode": 3228451
+      },
+      {
+        "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653/gpu.lock",
+        "device": 54,
+        "inode": 5068717
+      }
+    ],
+    "core_cpu_lease": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock",
+      "device": 54,
+      "inode": 4486194
+    },
+    "remote_cleanup": false,
+    "gpu_reserved": false,
+    "next_window_owner": null
+  },
+  "strong_closure": {
+    "at": "2026-10-08T00:18:20.887148+00:00",
+    "boot_id": "8b9cbb46-c7d4-47c3-b5cc-32e1fdad0653",
+    "release_sha256": "1c09adb26fe5f6d8916db1e62a8ce86204b329d1a08a6b8c57a2f1abae2ef645",
+    "artifacts_verified": 36,
+    "retired_identities": 57,
+    "retired_groups": 57,
+    "supervisor_and_children_retired": true,
+    "complete_proc_scans": 2,
+    "kfd_empty": true,
+    "five_original_leases_free": true,
+    "seven_reference_models_unchanged": true,
+    "glm_six_stat_fields_unchanged": true,
+    "actual_runner_exit_code": 0,
+    "registry_sha256": "c103c6fb546382820d1eb750acaf676bbb573e6ab01b8462cc7e5810bb0c9a01"
+  },
+  "artifacts": {
+    "evidence/glm53-qwen-native2048-r2/admission-power.json": "898c00661d5c8548305199426eff3dee43cab308ca6c8ce1b6d078a6e1d006d7",
+    "evidence/glm53-qwen-native2048-r2/admission.json": "4d0731f8b2368ea2cf1964c6daeaaf4df8c9e743f6aa683879a49025b6fb07b7",
+    "evidence/glm53-qwen-native2048-r2/bench.jsonl": "85f5407f016db5d6ede09fa40f4e7e430cddf27c84735a6657f96e7a96df4623",
+    "evidence/glm53-qwen-native2048-r2/benchmark-child.json": "7d78f4ff789c02837475236c70c935bd6cd8de8384983852c76beb49c6d04714",
+    "evidence/glm53-qwen-native2048-r2/benchmark.json": "67f877625a3e6765ce3c1981112135d0863915e21037456ea944acbcadb9266c",
+    "evidence/glm53-qwen-native2048-r2/benchmark.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-native2048-r2/benchmark.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-native2048-r2/build-child.json": "64d390cd582208dd4f0b8bb1891b654707281b2833d193d14538136de62d86bf",
+    "evidence/glm53-qwen-native2048-r2/build-info-child.json": "d513931ba279c3a321d9a7006241188b5bded7f79247f97a1f847ad6d0b1f354",
+    "evidence/glm53-qwen-native2048-r2/build-info.json": "5df071709e0f12fa3686f18b98fe9312153fdbd294a9b2e622e312d3594a7e5e",
+    "evidence/glm53-qwen-native2048-r2/build-info.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-native2048-r2/build-info.stdout": "eaa505018b1debf26620ab51b12babab1dca58deeafc1f4dea89ad868261d73c",
+    "evidence/glm53-qwen-native2048-r2/build.json": "67b062588dfde636e7f9f34f5aa24b6121c80b7f1a1a458d934930bd0772b151",
+    "evidence/glm53-qwen-native2048-r2/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-native2048-r2/build.stdout": "af651b6b5f961a691987ef2a20c98af045f3d6caaa466ef06b3f0d9e866fa4f2",
+    "evidence/glm53-qwen-native2048-r2/collection.json": "0a147b8e566296130614d53147dcfd5e6c223017236c2ede0d608c82ffd9daa1",
+    "evidence/glm53-qwen-native2048-r2/configure-child.json": "35099b44baa0462d2ecabf19c195e63e77489897b45cae7db80bfb1de2700eb3",
+    "evidence/glm53-qwen-native2048-r2/configure.json": "501d93cb943c50af9cbdcce1e406cb8a1c1208fe6cf09a2aed2ae3681de72416",
+    "evidence/glm53-qwen-native2048-r2/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-native2048-r2/configure.stdout": "6a6ce11578a855bc03d33a062dc3478e42af427105a24fa483254fb1cd3662d7",
+    "evidence/glm53-qwen-native2048-r2/ctest-child.json": "fc75db2242bc2049a91e92f515b136fa3c902490561ad701099936aa609c6654",
+    "evidence/glm53-qwen-native2048-r2/ctest.json": "514cd47f74954eb8ef1b0f8b8b9638d892901ed041a476de6750ba1eff7af5f0",
+    "evidence/glm53-qwen-native2048-r2/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-native2048-r2/ctest.stdout": "72e19d70dfe1f4fe272e1da7584c54eb35a295cbb10fac6893b273488fb8e3c5",
+    "evidence/glm53-qwen-native2048-r2/gpu-executable.json": "184a874035acf574eb50c171111420a4862e7a7c68f1abd2aef3a947b0a6fa58",
+    "evidence/glm53-qwen-native2048-r2/graphs/benchmark.png": "4d39482dee64508a3314cdf250c0b252442b6f9e00dadf484f7ab58b6728859a",
+    "evidence/glm53-qwen-native2048-r2/graphs/benchmark.svg": "f6264ac846f852f0283b44db749ea2f0b0c98124c7155ae5480cfe086cb3ac5f",
+    "evidence/glm53-qwen-native2048-r2/graphs/summary.csv": "17a7ff423bdf919f79af186be3f8eab2d7b8b6d97cfbdeb804bd5cafd2e3345a",
+    "evidence/glm53-qwen-native2048-r2/graphs/summary.json": "9ff9c816e22cd7ff18351647b5ae3091a5cda642377ccf46d6b1e3aec0067fc7",
+    "evidence/glm53-qwen-native2048-r2/postflight.json": "cb418856132909b1a36ef9d6a80192281ff7bde2fdb6ab95950ca27af8ed4193",
+    "evidence/glm53-qwen-native2048-r2/preflight.json": "209d8e1421da3cc8eddcee8faf77eade26c0ef4172cb85d6796a914426145f1c",
+    "evidence/glm53-qwen-native2048-r2/release-power.json": "726c241fa4d57b1fffb089b5e4c20a75e266007ef048a777da59e53ec8aa5048",
+    "evidence/glm53-qwen-native2048-r2/release.json": "1c09adb26fe5f6d8916db1e62a8ce86204b329d1a08a6b8c57a2f1abae2ef645",
+    "evidence/glm53-qwen-native2048-r2/strong-closure.json": "4b60a68f49f495d46dc9318549611915726f29d4a44e28042ba0ae7a3727f634",
+    "evidence/glm53-qwen-native2048-r2/supervisor.json": "de1ca34f14befeea5a754189238b2850241fdbbdf5b7131db54505ec126a3648",
+    "evidence/glm53-qwen-native2048-r2/tokenize-child.json": "a6d2fed9cd66169d72494d4624b6883c7f4d488ac3e5659bf5b5590e1fda7b81",
+    "evidence/glm53-qwen-native2048-r2/tokenize.json": "fa2029e0b76aa72571544fb6095b158ffa9b4030ade33e08b3c290b65700bb44",
+    "evidence/glm53-qwen-native2048-r2/tokenize.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-native2048-r2/tokenize.stdout": "7fe50eb6d06854770c31eafba711550cee3fdb5f88a07c89e42a0d728477651d"
+  },
+  "control_bench_sha256": "764bcf87c262f57e943974a9952ca413e3d8f33d237ce63ed08cfb89f2d968da",
+  "plan_sha256": "298c24a7e1243a0e1b01c8a26e6de1212f6559ebe45f54722e777500c0a0e25c",
+  "same_recorded_power_and_fan_settings": {
+    "apu_power_mode": "performance",
+    "tdp_watts": 120,
+    "fan1": {
+      "mode": "curve",
+      "rampup_curve": "40,50,60,70,82",
+      "rampdown_curve": "35,45,55,65,78"
+    },
+    "fan2": {
+      "mode": "curve",
+      "rampup_curve": "40,50,60,70,82",
+      "rampdown_curve": "35,45,55,65,78"
+    },
+    "fan3": {
+      "mode": "curve",
+      "rampup_curve": "40,50,60,70,82",
+      "rampdown_curve": "35,45,55,65,78"
+    }
+  },
+  "load_or_other_overhead_seconds": {
+    "control": 26.147461423000003,
+    "candidate": 185.909370145
+  },
+  "operator_gain_is_not_isolated": true
+}

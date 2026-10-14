@@ -1,0 +1,6 @@
+[ 86%] Built target lie_glm53
+[ 93%] Building C object CMakeFiles/synapse-lie-glm53-tokenize.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tools/glm53_tokenize.c.o
+[100%] Linking C executable synapse-lie-glm53-tokenize
+[100%] Built target synapse-lie-glm53-tokenize
+[ 86%] Built target lie_glm53
+[100%] Built target test_glm53_tokenizer

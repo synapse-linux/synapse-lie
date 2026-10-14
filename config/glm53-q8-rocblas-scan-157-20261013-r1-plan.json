@@ -1,0 +1,135 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "bytes": 39560,
+      "path": "run/glm53-q8-rocblas-scan-20261013",
+      "sha256": "98a9f6c126fc4e5c8236d77b62c8935f24f9b3418d52270bb6584ceacbcab2d0",
+      "staged_path": "candidate/glm53-q8-rocblas-scan"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 1200,
+  "commands": [
+    {
+      "argv": [
+        "candidate/glm53-q8-rocblas-scan",
+        "--shape",
+        "k4096-m8192"
+      ],
+      "tag": "shape-a"
+    },
+    {
+      "argv": [
+        "candidate/glm53-q8-rocblas-scan",
+        "--shape",
+        "k8192-m4096"
+      ],
+      "tag": "shape-b"
+    }
+  ],
+  "coordination_file": "config/glm53-q8-rocblas-scan-157-20261013-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/glm53-q8-rocblas-scan",
+        "--build-info"
+      ],
+      "tag": "preflight-scan"
+    }
+  ],
+  "inputs": {},
+  "lease": {
+    "device": 53,
+    "inode": 5078770
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "operator_gate": {
+    "interpretation": "Tuned GEMM savings needed merely to offset prior full-operator deficit if unpack/narrow/widen and all other costs stay fixed. Synthetic shape gain is a screen, not full-model evidence.",
+    "measured_gemm_seconds": 3.0955508135,
+    "measured_reconstruction_deficit_seconds": 1.25541546,
+    "profile_result_path": "config/glm53-q8-recon-stage-profile16k-157-20261013-r1-results.json",
+    "profile_result_sha256": "ca47988517109c0bf1d226094195de418318096b615bdb46d58ddf10261b8a34",
+    "required_gemm_gain_percent": 40.55547899666225
+  },
+  "predecessor": {
+    "label": "glm53-iq2-ordered-decode-core16k-157-20261013-r1",
+    "release_sha256": "5d8adcaedb45ceb5cea116d71c5d6e6f714ad9736fbf0a94dbd09fa86075a213",
+    "retired_groups": [
+      1050257,
+      1050267,
+      1050231,
+      1050279,
+      1050230,
+      1050229,
+      1050285
+    ],
+    "retired_identities": [
+      {
+        "pid": 1050257,
+        "start_ticks": 43770167
+      },
+      {
+        "pid": 1050267,
+        "start_ticks": 43774771
+      },
+      {
+        "pid": 1050231,
+        "start_ticks": 43765563
+      },
+      {
+        "pid": 1050279,
+        "start_ticks": 43779375
+      },
+      {
+        "pid": 1050230,
+        "start_ticks": 43765462
+      },
+      {
+        "pid": 1050229,
+        "start_ticks": 43765360
+      },
+      {
+        "pid": 1050285,
+        "start_ticks": 43783980
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-ordered-decode-core16k-157-20261013-r1/evidence/strong-closure.json",
+    "strong_closure_sha256": "953e25488b34a42a11ceae5aa2362efb3f4dda7c7fd2565c5b5f28a99d2c5159"
+  },
+  "previous_registry_sha256": "da5fd9fcfb1a17de9d772186163fcc25d040d2d84f14616ebdddc6534d2a7005",
+  "review_requirements": "Verify build-info under GPU mask, exact reached shapes/pitch/F16/F32 geometry, every enumerated solution and six default/finalist timing rounds, command exits, operator gate and no quality veto. Synthetic operands only; do not infer model throughput.",
+  "reviewer": "tests/review_glm53_q8_rocblas_scan.py",
+  "reviewer_sha256": "4c09c40678f999a99573a1487ef6c9c743a91cb78eadb66d7c703a2df1351839",
+  "run_id": "glm53-q8-rocblas-scan-157-20261013-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "52bdab7bf4fb67d6aeb0e184d7f645c8e17c728a5912e78ab3d582523f343433",
+  "schema": "synapse-lie.glm53-q8-solution-scan-plan.v1",
+  "scope": "One bounded synthetic operator window on .157: scan all rocBLAS solutions up to 4096 for exact LIE original-Q8 F16 GEMM shapes K4096/M8192 and K8192/M4096 at 2048 tokens with K+64 input pitch. One GPU-masked build-info preflight, two sequential GPU commands, independent review, collection/hash, strong owned-process closure under five original FDs, release and external verification. No original-model inference, model conversion/hash, remote build, install, driver/clock/fan tuning, service, deployment, cleanup or future grant.",
+  "source_commit": "5a6a07a5",
+  "source_pins": {
+    "config/glm53-q8-recon-stage-profile16k-157-20261013-r1-results.json": "ca47988517109c0bf1d226094195de418318096b615bdb46d58ddf10261b8a34",
+    "tests/review_glm53_q8_rocblas_scan.py": "4c09c40678f999a99573a1487ef6c9c743a91cb78eadb66d7c703a2df1351839",
+    "tools/build-glm53-q8-rocblas-scan.sh": "4c026b3442556e4cc148cfcfee0f275eced59156599d736d1cb0aa59c12cb2a4",
+    "tools/glm53-incremental-core16k-window.py": "52bdab7bf4fb67d6aeb0e184d7f645c8e17c728a5912e78ab3d582523f343433",
+    "tools/glm53-q8-rocblas-scan.hip.cpp": "1a5f4c0974a7c48e849dc5ffd7f035da41c48b8a0d0482a0ed33424fa6749a35"
+  },
+  "source_sha256": "1a5f4c0974a7c48e849dc5ffd7f035da41c48b8a0d0482a0ed33424fa6749a35",
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-rocblas-scan-157-20261013-r1",
+  "user_authorization_basis": "Standing user goal to complete the Kyojin-based GLM roadmap and run performance probes on .157 when free. Fresh read-only KFD/registry/model check shows prior GLM window strongly closed, released and no GPU client. Documented user-authorized direct-admission peer-declaration bypass still requires all five original FD leases before stage and grants no future window.",
+  "window_timeout_seconds": 3000
+}

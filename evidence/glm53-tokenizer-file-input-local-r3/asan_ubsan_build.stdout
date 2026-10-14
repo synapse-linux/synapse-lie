@@ -1,0 +1,20 @@
+[  6%] Building C object CMakeFiles/lie_glm53.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/tokenizer.c.o
+[ 13%] Linking C static library liblie_glm53.a
+[ 86%] Built target lie_glm53
+[ 93%] Building C object CMakeFiles/synapse-lie-glm53-tokenize.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tools/glm53_tokenize.c.o
+[100%] Linking C executable synapse-lie-glm53-tokenize
+[100%] Built target synapse-lie-glm53-tokenize
+[ 86%] Built target lie_glm53
+[ 93%] Building C object CMakeFiles/test_glm53_tokenizer.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_tokenizer.c.o
+[100%] Linking C executable test_glm53_tokenizer
+[100%] Built target test_glm53_tokenizer
+[ 11%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/executor.c.o
+[ 22%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/batch_layout.c.o
+[ 33%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mmq_layout.c.o
+[ 44%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed_layout.c.o
+[ 55%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_dense_layout.c.o
+[ 66%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/mha_layout.c.o
+[ 77%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/latent_prefill_layout.c.o
+[ 88%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_executor_contract.c.o
+[100%] Linking C executable test_glm53_executor_contract
+[100%] Built target test_glm53_executor_contract

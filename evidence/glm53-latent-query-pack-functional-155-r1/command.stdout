@@ -1,0 +1,6 @@
+{"sparse_prefill":true,"tokens":17,"position":2032,"FP64_outside":0,"split_exact":null,"original_model":false}
+{"sparse_prefill":true,"tokens":65,"position":16384,"FP64_outside":0,"split_exact":true,"original_model":false}
+{"sparse_prefill":true,"tokens":17,"position":131055,"FP64_outside":0,"split_exact":null,"original_model":false}
+{"sparse_prefill":true,"tokens":2048,"position":16384,"FP64_outside":0,"split_exact":null,"original_model":false}
+{"coupled_sparse_prefill":true,"tokens":2048,"position":16384,"state_selection_exact":true,"candidate_stage_s":0.321979631,"retained_pair_stage_s":0.970834171,"control_max_abs":5.679205060005188e-06,"control_outside":0,"canonical_performance":false}
+{"checks":150136532,"sparse_prefill":true,"cases":4,"FP64_checks":600,"max_abs_error":4.4778305363576965e-06,"FP64_outside":0,"query_rounding_peak":6.7006173303657546e-07,"original_model":false,"quality_qualified":false,"pass":true}

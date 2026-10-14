@@ -1,0 +1,57 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-pipeline-157-20261010-r1/candidate/synapse-lie-bench",
+    "--suite",
+    "glm-quality",
+    "--tokens-file",
+    "inputs/2k.json",
+    "--context",
+    "4096",
+    "--chunk",
+    "2048",
+    "--tg",
+    "128",
+    "--validate-input-only"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-10-10T16:45:57.543409+00:00",
+  "gpu_masked": true,
+  "guard_error": null,
+  "observations": [
+    {
+      "cpu_c": [
+        36.625
+      ],
+      "kfd": [],
+      "mem_available": 131121836032,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-10T16:45:56.541309+00:00"
+    }
+  ],
+  "post_child_kfd": [
+    {
+      "cpu_c": [
+        36.625
+      ],
+      "kfd": [],
+      "mem_available": 131121922048,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-10T16:45:57.543350+00:00"
+    }
+  ],
+  "started_at": "2026-10-10T16:45:56.539848+00:00"
+}

@@ -1,5 +1,13 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+## GLM53 metrics scope
+
+GLM53 bench and server use the same core token, timing and retirement ledger.
+The GLM attention-dispatch snapshot currently reports `supported=false`; it
+does not report invented zero kernel counts as observations. No performance
+claim follows from host fixtures or from linking the common ledger.
+
+
 Pipeline diagnostics are published on regular server ticks and completed jobs.
 `--debug-pipeline` and standalone Prometheus scrapes do not require a preceding
 management JSON request. Job completion flushes the last human summary even

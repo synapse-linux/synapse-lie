@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "run_id": "glm53-kda-qkv-f16-core16k-157-20261013-r1",
+  "plan_sha256": "34882beeffed755071fd693cb45452c25a997fe2d4faec930b0ba11dfab476a5",
+  "status": "candidate_binding_failure_no_performance_comparison",
+  "actual_window_exit_code": 1,
+  "preflight_control_exit_code": 0,
+  "preflight_candidate_exit_code": 0,
+  "control_a_exit_code": 0,
+  "candidate_a_exit_code": 1,
+  "candidate_b_executed": false,
+  "control_b_executed": false,
+  "candidate_error": "GLM batch layer 0: Unexpected Flash KDA QKV binding",
+  "cause": "The r1 option incorrectly required Q8_0 for Q/K. Original model Q/K are Q4_K (GGUF type 12); V is Q8_0 (type 8).",
+  "interpretation": "No candidate PP/TG value exists and the successful control-a must not be used as a comparison. The corrected Q4_K/Q8_0 route requires a new frozen plan and fresh ABBA run.",
+  "collection_artifacts_sha256_verified": 32,
+  "strong_closure_sha256": "257efe0d55b892e6d77c2ccb6a8c075ee1f10e4e52ff82c8fe17bf7828773359",
+  "release_five_original_fds_sha256": "9e8bd8e1b60acf50d145a04ca63922a28f44d566157a9bd9294492ae4633f5bc",
+  "external_failure_release_check": "evidence/glm53-kda-qkv-f16-core16k-157-20261013-r1/external-failure-release-check-corrected.json",
+  "external_failure_release_check_passed": true,
+  "future_gpu_grant": false
+}

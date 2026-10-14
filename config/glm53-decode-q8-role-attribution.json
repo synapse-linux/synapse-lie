@@ -1,0 +1,237 @@
+{
+  "schema": "synapse-lie.glm53-decode-q8-role-attribution.v1",
+  "scope": "Saved original-model .155 16K/TG128 decode; source-order attribution, no new GPU run",
+  "trace_sha256": "ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee",
+  "attribution_sha256": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb",
+  "source_sha256": {
+    "include/lie/glm53_roles.def": "cf040b1019298971ab6b72f4c67a42db734f7f14d900fdb0173b90af2c064c29",
+    "src/models/glm53/session.c": "bbe43f1ce4053a7ca68fca32fa0929e671ed2d63535d94a8d107f4e1c7f64f4b",
+    "src/models/glm53/qwen_quant.hip.cpp": "c7d139a59c68ac498f25f04e0a693825832a9c46c9b2925d8fde6ba2c35dad6b"
+  },
+  "decode_start_ns": 4969987032067448,
+  "completed_steps": 128,
+  "q8_calls": 56320,
+  "q8_duration_ns": 5654797262,
+  "decode_kernel_sum_ns": 16348283337,
+  "executor_decode_ns": 17684514647,
+  "roles": {
+    "DSA_output": {
+      "calls": 1408,
+      "sum_ns": 1913596865,
+      "median_ns": 362361.0,
+      "maximum": {
+        "duration_ns": 1402567411,
+        "dispatch_id": 44333,
+        "step": 6,
+        "layer": 3
+      }
+    },
+    "KDA_output": {
+      "calls": 4352,
+      "sum_ns": 812182211,
+      "median_ns": 186069.5,
+      "maximum": {
+        "duration_ns": 227949,
+        "dispatch_id": 87171,
+        "step": 22,
+        "layer": 44
+      }
+    },
+    "KDA_V": {
+      "calls": 4352,
+      "sum_ns": 720654743,
+      "median_ns": 165431.0,
+      "maximum": {
+        "duration_ns": 212881,
+        "dispatch_id": 297419,
+        "step": 106,
+        "layer": null
+      }
+    },
+    "vocabulary_head": {
+      "calls": 128,
+      "sum_ns": 379309230,
+      "median_ns": 2958661.0,
+      "maximum": {
+        "duration_ns": 3131046,
+        "dispatch_id": 99861,
+        "step": 27,
+        "layer": null
+      }
+    },
+    "shared_FFN_gate": {
+      "calls": 5376,
+      "sum_ns": 274569800,
+      "median_ns": 50294.0,
+      "maximum": {
+        "duration_ns": 74220,
+        "dispatch_id": 206558,
+        "step": 70,
+        "layer": null
+      }
+    },
+    "shared_FFN_down": {
+      "calls": 5376,
+      "sum_ns": 270403486,
+      "median_ns": 49653.0,
+      "maximum": {
+        "duration_ns": 384684,
+        "dispatch_id": 328144,
+        "step": 118,
+        "layer": 7
+      }
+    },
+    "shared_FFN_up": {
+      "calls": 5376,
+      "sum_ns": 260853211,
+      "median_ns": 48531.0,
+      "maximum": {
+        "duration_ns": 73058,
+        "dispatch_id": 305649,
+        "step": 109,
+        "layer": null
+      }
+    },
+    "DSA_Q_B": {
+      "calls": 1408,
+      "sum_ns": 184136144,
+      "median_ns": 130545.5,
+      "maximum": {
+        "duration_ns": 149762,
+        "dispatch_id": 186330,
+        "step": 62,
+        "layer": null
+      }
+    },
+    "dense_FFN_gate": {
+      "calls": 384,
+      "sum_ns": 100729662,
+      "median_ns": 261231.0,
+      "maximum": {
+        "duration_ns": 307137,
+        "dispatch_id": 84759,
+        "step": 22,
+        "layer": null
+      }
+    },
+    "dense_FFN_down": {
+      "calls": 384,
+      "sum_ns": 96177820,
+      "median_ns": 249529.0,
+      "maximum": {
+        "duration_ns": 294474,
+        "dispatch_id": 335386,
+        "step": 121,
+        "layer": 0
+      }
+    },
+    "dense_FFN_up": {
+      "calls": 384,
+      "sum_ns": 93303593,
+      "median_ns": 242135.5,
+      "maximum": {
+        "duration_ns": 268144,
+        "dispatch_id": 335382,
+        "step": 121,
+        "layer": null
+      }
+    },
+    "DSA_K_B_heads": {
+      "calls": 1408,
+      "sum_ns": 91928194,
+      "median_ns": 65361.5,
+      "maximum": {
+        "duration_ns": 94177,
+        "dispatch_id": 273341,
+        "step": 96,
+        "layer": null
+      }
+    },
+    "KDA_F_A_G_A": {
+      "calls": 8704,
+      "sum_ns": 91546236,
+      "median_ns": 9138.0,
+      "maximum": {
+        "duration_ns": 30297,
+        "dispatch_id": 44429,
+        "step": 6,
+        "layer": null
+      }
+    },
+    "KDA_F_B": {
+      "calls": 4352,
+      "sum_ns": 84819564,
+      "median_ns": 18715.0,
+      "maximum": {
+        "duration_ns": 195047,
+        "dispatch_id": 192019,
+        "step": 64,
+        "layer": null
+      }
+    },
+    "KDA_G_B": {
+      "calls": 4352,
+      "sum_ns": 84802868,
+      "median_ns": 18555.0,
+      "maximum": {
+        "duration_ns": 197532,
+        "dispatch_id": 336343,
+        "step": 121,
+        "layer": null
+      }
+    },
+    "DSA_V_B_heads": {
+      "calls": 1408,
+      "sum_ns": 75412048,
+      "median_ns": 52539.0,
+      "maximum": {
+        "duration_ns": 72536,
+        "dispatch_id": 243188,
+        "step": 84,
+        "layer": null
+      }
+    },
+    "DSA_Q_A": {
+      "calls": 1408,
+      "sum_ns": 53263566,
+      "median_ns": 36749.0,
+      "maximum": {
+        "duration_ns": 57749,
+        "dispatch_id": 120721,
+        "step": 36,
+        "layer": null
+      }
+    },
+    "KDA_beta": {
+      "calls": 4352,
+      "sum_ns": 45595501,
+      "median_ns": 9057.5,
+      "maximum": {
+        "duration_ns": 27212,
+        "dispatch_id": 62103,
+        "step": 13,
+        "layer": null
+      }
+    },
+    "DSA_KV_A_MQA": {
+      "calls": 1408,
+      "sum_ns": 21512520,
+      "median_ns": 14226.0,
+      "maximum": {
+        "duration_ns": 30176,
+        "dispatch_id": 250995,
+        "step": 87,
+        "layer": null
+      }
+    }
+  },
+  "largest_dsa_output_call": {
+    "duration_ns": 1402567411,
+    "dispatch_id": 44333,
+    "step": 6,
+    "layer": 3
+  },
+  "dsa_output_without_largest_call_ns": 511029454,
+  "q8_without_largest_dsa_output_call_ns": 4252229851,
+  "limits": "The outlier remains in all measured sums. Removing it is diagnostic arithmetic only. Role attribution requires the recorded C17 45-layer order and the exact per-step grid inventory; changed code or trace shape must fail rather than inherit these labels."
+}

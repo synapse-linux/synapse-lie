@@ -1,0 +1,52 @@
+[
+  {
+    "name": "fast-exp",
+    "argv": [
+      "/usr/bin/python3",
+      "tools/analyze_glm53_quality.py",
+      "--control-report",
+      "evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-control.jsonl",
+      "--control-logits",
+      "run/glm53-kyojin-fast-swiglu-20261009-r2/evidence-remote/quality-control.bin",
+      "--candidate-report",
+      "evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-candidate.jsonl",
+      "--candidate-logits",
+      "run/glm53-kyojin-fast-swiglu-20261009-r2/evidence-remote/quality-candidate.bin",
+      "--output",
+      "evidence/glm53-quality-audit-20261010-r1/fast-exp-comparison.json"
+    ],
+    "exit_code": 0,
+    "inputs_sha256": {
+      "evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-control.jsonl": "4775606f8a82177c7ed676b8de0cacdf4e65dc859fa5821988ee28df8cdd0b32",
+      "run/glm53-kyojin-fast-swiglu-20261009-r2/evidence-remote/quality-control.bin": "b125dd04479e6746d764a7be85f73a4002ccb6d845a244444ffa5d66bc35fa47",
+      "evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-candidate.jsonl": "6e8395886c40cadcbc5bfeb296e1df94051768de6999c8b0917cc9c5f4df3ae0",
+      "run/glm53-kyojin-fast-swiglu-20261009-r2/evidence-remote/quality-candidate.bin": "584ab91acfa9d376ba8cfa28c988d15f4360eebb2c91804ded8c77e1d8e0b3dd"
+    },
+    "gpu_run": false
+  },
+  {
+    "name": "bf16-matrix",
+    "argv": [
+      "/usr/bin/python3",
+      "tools/analyze_glm53_quality.py",
+      "--control-report",
+      "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.jsonl",
+      "--control-logits",
+      "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.bin",
+      "--candidate-report",
+      "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.jsonl",
+      "--candidate-logits",
+      "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.bin",
+      "--output",
+      "evidence/glm53-quality-audit-20261010-r1/bf16-matrix-comparison.json"
+    ],
+    "exit_code": 0,
+    "inputs_sha256": {
+      "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.jsonl": "96ce1a983638126fb2779bf3c09b023c2622a06a8764f890d0a2f96059870a79",
+      "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.bin": "b125dd04479e6746d764a7be85f73a4002ccb6d845a244444ffa5d66bc35fa47",
+      "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.jsonl": "75cd3e9eeab7790944dfcfe1d672eec574d6607dccdbb849f4d39a544f33b610",
+      "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.bin": "42363934c4e04cd516dbb90a3dee5980128ae70886d2ad59b4f1bd95d371b5ca"
+    },
+    "gpu_run": false
+  }
+]

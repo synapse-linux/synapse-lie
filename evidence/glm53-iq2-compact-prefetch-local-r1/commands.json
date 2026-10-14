@@ -1,0 +1,91 @@
+{
+  "schema": "synapse-lie.glm53-iq2-compact-prefetch-local.v1",
+  "gpu_visible": false,
+  "model_opened": false,
+  "integration_tests_run": false,
+  "commands": [
+    {
+      "name": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/cmake/glm53",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-iq2-compact-prefetch-r1",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_QWEN_MMQ=ON",
+        "-DLIE_GLM53_BATCH_PREFILL=ON",
+        "-DLIE_GLM53_IQ2_COMPACT_PREFETCH=ON",
+        "-DLIE_GLM53_IQ2_SCALE_REUSE=OFF",
+        "-DLIE_GLM53_ROUTED_FAST_SWIGLU=OFF",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 1,
+      "seconds": 0.10773134231567383,
+      "log": "evidence/glm53-iq2-compact-prefetch-local-r1/configure.log"
+    },
+    {
+      "name": "configure-r2",
+      "command": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/cmake/glm53",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-iq2-compact-prefetch-r1",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_QWEN_MMQ=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DLIE_GLM53_BATCH_PREFILL=ON",
+        "-DLIE_GLM53_IQ2_COMPACT_PREFETCH=ON",
+        "-DLIE_GLM53_IQ2_SCALE_REUSE=OFF",
+        "-DLIE_GLM53_ROUTED_FAST_SWIGLU=OFF",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 0.9817671775817871,
+      "log": "evidence/glm53-iq2-compact-prefetch-local-r1/configure-r2.log"
+    },
+    {
+      "name": "routed-build",
+      "command": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-iq2-compact-prefetch-r1",
+        "--target",
+        "lie_glm53_qwen_routed",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "seconds": 1.6080412864685059,
+      "log": "evidence/glm53-iq2-compact-prefetch-local-r1/routed-build.log"
+    },
+    {
+      "name": "generator-check",
+      "command": [
+        "python3",
+        "tools/generate-glm53-iq2-half-grid.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.08044028282165527,
+      "log": "evidence/glm53-iq2-compact-prefetch-local-r1/generator-check.log"
+    }
+  ]
+}

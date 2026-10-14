@@ -1,0 +1,81 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 13.56794530748219,
+      "decode_tps": 13.567945301072742,
+      "prefill_per_request_median_tps": 433.81625059521355,
+      "prefill_tps": 433.81598398095406
+    },
+    "control": {
+      "decode_per_request_median_tps": 13.565946257345031,
+      "decode_tps": 13.565946223645277,
+      "prefill_per_request_median_tps": 437.0318313767739,
+      "prefill_tps": 437.02935672662255
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_percent": 0.01473599699208794,
+    "prefill_percent": -0.7352761768080862
+  },
+  "collection_artifact_count": 47,
+  "hash_mismatches": [],
+  "release_sha256": "3fe48040553abf71ca5a8ff989f7d6b95e195c5bf1591cdcec89f09d7df0aff5",
+  "review_passed": true,
+  "run_id": "glm53-iq2-act-fragment-v2-core16k-157-20261013-r2",
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "27cb47bd6b9fd9ec7dd9dcb6e32e428eb80f340b74625cc38229c6d0a3b4fee9",
+      "decode_calls": 128,
+      "decode_ns": 9433795252,
+      "decode_tps": 13.568240202463958,
+      "finish": "length",
+      "first_token_ns": 39014772260,
+      "output_tokens": 128,
+      "prefill_ns": 37737557756,
+      "prefill_tps": 434.1563411690324,
+      "total_ns": 48724579987
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "b57df0cc334eee79aeae21a82bdb66f89f8acb071bcc705516dc87727dd72a46",
+      "decode_calls": 128,
+      "decode_ns": 9434205342,
+      "decode_tps": 13.567650412500424,
+      "finish": "length",
+      "first_token_ns": 39115863501,
+      "output_tokens": 128,
+      "prefill_ns": 37796772951,
+      "prefill_tps": 433.4761600213947,
+      "total_ns": 48834862693
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "2b96814ee594fc49a572d75389e5c40fa1c06ddb9e820ee7debb89d3c1e32c68",
+      "decode_calls": 128,
+      "decode_ns": 9434920220,
+      "decode_tps": 13.566622400120306,
+      "finish": "length",
+      "first_token_ns": 38733493567,
+      "output_tokens": 128,
+      "prefill_ns": 37400263173,
+      "prefill_tps": 438.0717837255204,
+      "total_ns": 48455082049
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "233ccf948ed345d85ab9ce770019340f6b05e1cca36d7b779c43c189311a63b3",
+      "decode_calls": 128,
+      "decode_ns": 9435860762,
+      "decode_tps": 13.565270114569756,
+      "finish": "length",
+      "first_token_ns": 38938496653,
+      "output_tokens": 128,
+      "prefill_ns": 37578681595,
+      "prefill_tps": 435.9918790280274,
+      "total_ns": 48673968878
+    }
+  },
+  "strong_closure_sha256": "651db791a596f6539551abf8d451a069a96b920e190122616c0bc50607deb563"
+}

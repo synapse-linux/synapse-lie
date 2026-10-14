@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "tools/run-glm53-gpu-155.py",
+    "--plan",
+    "config/glm53-hc-decode-functional-155-r1-plan.json"
+  ],
+  "started": "2026-10-08T20:28:03.308968+00:00",
+  "finished": "2026-10-08T20:28:03.789561+00:00",
+  "exit_code": 0,
+  "GPU_run": true
+}

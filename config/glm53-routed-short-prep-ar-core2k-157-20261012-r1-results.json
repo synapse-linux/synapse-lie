@@ -1,0 +1,68 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate_a": {
+    "decode_ns": 9812136321,
+    "decode_tps": 13.045069474427658,
+    "exit_code": 0,
+    "finish": "length",
+    "jsonl_sha256": "09add41acf0bcfae50d4f10c9a1a7a4ba0df575ce35388fa3b1b3c15526f266d",
+    "output_tokens": 128,
+    "prefill_ns": 4073034456,
+    "prefill_tps": 502.81921798699364
+  },
+  "closure": {
+    "collection_sha256": "647d723de31345e15ca112f1a1c97391d3d94f6a2769eed5e24ce625904e33b7",
+    "external_postflight": "KFD empty; run PIDs absent; no known original-lease holders; model stat unchanged; registry tail is this release",
+    "external_two_scan_verification_passed": true,
+    "five_original_fds_released": true,
+    "future_grant": false,
+    "release_event": "window_release",
+    "release_sha256": "84ddcbc299afd2bb74621ed11d5211f598b0213f91f32d6708bdee501d5d4d2a",
+    "strong_closure_passed": true,
+    "strong_closure_sha256": "3a5568e562555d99b42d57b0fecfeb2212c4e41709cacc90b070e55fb644ce34"
+  },
+  "control_a": {
+    "completed_request_receipt_emitted": false,
+    "elapsed_timeout_seconds": 700,
+    "exit_code": -9,
+    "guard_error": "AssertionError('command timeout')",
+    "interpretation": "Whole benchmark request timed out; the core bench emits its physical-input witness only after generation and job retirement. No PP/TG timers exist, so the stall phase is unknown.",
+    "jsonl_bytes": 1527,
+    "jsonl_sha256": "680c6cae06ae18b8219508a5ff4c2731dd95b9724867071d8359866c58468bf4",
+    "phase_timers_emitted": false
+  },
+  "diagnostic_review": {
+    "collected_artifact_hashes_verified": 31,
+    "external_postflight_sha256": "83b09771eedbed2f325b5da080f8afe6816344032d26db762ed4e48739b9f5ca",
+    "passed": true,
+    "receipt_path": "diagnostic-review.json",
+    "sha256": "0fc91786c907e8b1da54ad2c38267f9eb709331ac3f47a1a0a9fee734dfa3d6d"
+  },
+  "evidence_dir": "remote-full/",
+  "geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 4096,
+    "mode": "AR C1",
+    "mtp": false,
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "physical_prompt_tokens": 2048,
+    "repetitions": 1,
+    "tg": 128,
+    "users": 1,
+    "warmups": 0
+  },
+  "independent_performance_review": "not run; window stopped at first failed request",
+  "interpretation": "Candidate sample A completed and provides one PP/TG observation. Control A exceeded the 700-second whole-request watchdog before generation and job retirement produced the physical-input witness or PP/TG timers. This shows an extreme control-side execution problem in this run, but does not identify the phase or establish a repeatable speedup. Retain the candidate; do not promote or reject it from this incomplete pair.",
+  "only_binary_switch": "LIE_GLM53_ROUTED_SMALL_PREP",
+  "performance_comparison_valid": false,
+  "plan_sha256": "d6934d987e0c259afda0c68241363b939fb6bd6ffb0516432eee8377dada2dc9",
+  "run_id": "glm53-routed-short-prep-ar-core2k-157-20261012-r1",
+  "schema": "synapse-lie.glm53-routed-short-prep-ar-core2k-result.v1",
+  "status": "INCONCLUSIVE_TIMEOUT"
+}

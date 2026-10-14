@@ -1,0 +1,6 @@
+{
+  "git_restore_exit_code": 128,
+  "cause": "Sandbox denied index.lock write; source unchanged, subsequent build succeeded against trial code but parent SHA assertion failed",
+  "aggregate_exit_code": 1,
+  "incorrect_interim_record_replaced": true
+}

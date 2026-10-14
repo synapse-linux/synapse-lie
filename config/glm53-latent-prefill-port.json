@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.glm53-latent-prefill-port.v1",
+  "parent_checkpoint": "c6ae1364380e55670227b83ef175dab72bb47ded",
+  "selected_Qwen_manifest": "config/glm53-qwen-mha-port.json",
+  "selected_Qwen_manifest_sha256": "fea5555f24624b2b68560be4991d7fcbd1642580674ed3c0cdd5d3fd87c52e03",
+  "selected_helpers": {
+    "f16-fragments.inc": "6b59caafcf063fd9a2bf5bcf9ec32b19907ce667de018e5b5a657f4dd0aa2f86",
+    "f16-load.inc": "a7f25ea8f70910a26141d298465ecf0ef94c62252224b6fa43c037b614aaa90e",
+    "LICENSE": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001"
+  },
+  "reference_order": [
+    "owned LIE/Qwen WMMA fragments and causal numerical mechanisms",
+    "independently pinned Gufo/DeepSeek state/select mechanisms already retained",
+    "owner-requested Kyojin two-pass latent attention design"
+  ],
+  "Kyojin_review": "config/glm53-kyojin-audit.json",
+  "Kyojin_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "source_origin": "New LIE HIP composition using selected Qwen helpers; Kyojin algorithm reference, no Python/Triton/runtime/executor import",
+  "source_sha256": {
+    "src/models/glm53/latent_prefill_layout.c": "b0c22353822211f11a7c1401076a127b40f5935c5d2a6043aeb857d0d03cef59",
+    "src/models/glm53/latent_prefill_internal.h": "cf225c1fb667c48036ea711a6af6133e1f3f39eaebc8067be612804522152946",
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "401ee5683be0e6def3d47bd6234d648ad03d2afa8dcb9861b2a6ef305bd85c1d"
+  },
+  "license": "MIT; selected upstream notices retained",
+  "phase": "PREFILL only; tokens17..2048 and visible prefix>2048; one-token DECODE and short PREFILL unchanged",
+  "geometry": {
+    "heads": 64,
+    "latent_dimension": 512,
+    "head_tile": 32,
+    "QK_key_tile": 64,
+    "QK_dimension_chunk": 64,
+    "PV_key_tile": 16,
+    "query_slice_limit": 64,
+    "score_stride": 2112,
+    "workspace_limit_bytes": 38830080,
+    "initial_workspace_limit_bytes": 34635776,
+    "scaled_f16_query_bytes_per_64_row_slice": 4194304
+  },
+  "resources": "C17 bounded scaled-F16 query, F32 scores/statistics in retired GB_EXPERT;44-buffer count and existing canonical capacity unchanged; no persistent cache or hidden allocation",
+  "arithmetic": "F32 query scaled by1/16 then RNE half, original F16 latents, FP32 WMMA QK and softmax stats, half unnormalized exponentials, FP32 WMMA PV divided by full row sum; arithmetic changes from original scalar F32",
+  "selection_state": "Original causal2051-slot IDs, pool4, latent/tail state and selected order are preserved",
+  "GPU_qualified": false,
+  "original_model_quality_qualified": false,
+  "performance_qualified": false,
+  "initial_source_sha256": {
+    "src/models/glm53/latent_prefill_layout.c": "6fddba897affbf1d316ea0a687e4617fe0884cf40af508d232d15815d5716771",
+    "src/models/glm53/latent_prefill_internal.h": "556160acdf841dd3b1a5e4d4035860420e5affd1ca32916d311b5dd45951ea7c",
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "d357152c59f46bda718ff49903cb7f5440704b720262abac15275838adb870a4"
+  },
+  "query_reuse_revision": {
+    "source_checkpoint": "cd28fad7",
+    "design_reference": "Pinned Kyojin F16-query two-pass sparse attention; first-party LIE C17/HIP implementation",
+    "active_scope": "experimental batch PREFILL only",
+    "qualified_evidence": "config/glm53-latent-query-pack-qualification.json",
+    "full_quality_qualified": false,
+    "canonical_performance_qualified": false
+  }
+}

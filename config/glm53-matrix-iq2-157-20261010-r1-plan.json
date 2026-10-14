@@ -1,0 +1,304 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-matrix-iq2-157-plan.v1",
+  "run_id": "glm53-matrix-iq2-157-20261010-r1",
+  "host": "192.168.5.157",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "created_at": "2026-10-10T06:32:58.897574+00:00",
+  "source_commit": "b8ecb1b9ba0268a00499e306ea9541b3af840617",
+  "scope": "Four canonical original GLM-5.3-Flash Q2 core benchmarks: saved DPP/cap256 parent versus BF16/router matrix plus IQ2 wave pipeline candidate, at 16K and 128K physical prompt tokens. Existing synapse-lie-bench binaries; no build, new quantization, HTTP or task-quality gate.",
+  "model": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "runner": "tools/glm53-matrix-iq2-157-window.py",
+  "runner_sha256": "6886e121b70a414058e7c583262c3c83fac186423610ea4884de13e5d11e211d",
+  "reviewer": "tools/review-glm53-matrix-iq2-157.py",
+  "reviewer_sha256": "d08e513166262382a94f98a3fe24520db748a9361ef53c9f9984fe250adfeca0",
+  "controller_provenance": "Derived from own tools/glm53-index-refine-dpp-window.py; five original leases before staging, separate canonical benchmark reviewer.",
+  "binaries": {
+    "parent": {
+      "path": ".deps/glm53-index-dpp-cap256-candidate-r1/synapse-lie-bench",
+      "staged_path": "parent/synapse-lie-bench",
+      "sha256": "6caffe506d309da53163c1411822b17ec85cdbff8f64161405b084594b317b0c"
+    },
+    "candidate": {
+      "path": ".deps/glm53-matrix-iq2-wave-r1/synapse-lie-bench",
+      "staged_path": "candidate/synapse-lie-bench",
+      "sha256": "7920241125382e8119a75627a4d0c458d288a22c0241571ac4e981257520d1f3"
+    }
+  },
+  "inputs": {
+    "16k": {
+      "path": ".deps/glm53-source-import-functional-155-r1/physical-ids.json",
+      "staged_path": "inputs/16k.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "physical_prompt_tokens": 16384,
+      "context_capacity": 32768,
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+    },
+    "128k": {
+      "path": "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+      "staged_path": "inputs/128k.json",
+      "sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+      "physical_prompt_tokens": 131072,
+      "context_capacity": 131200,
+      "physical_ids_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5"
+    }
+  },
+  "commands": [
+    {
+      "tag": "01-parent-16k",
+      "arm": "parent",
+      "input": "16k",
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "inputs/16k.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/01-parent-16k.bench.jsonl"
+      ]
+    },
+    {
+      "tag": "02-candidate-16k",
+      "arm": "candidate",
+      "input": "16k",
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "inputs/16k.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/02-candidate-16k.bench.jsonl"
+      ]
+    },
+    {
+      "tag": "03-parent-128k",
+      "arm": "parent",
+      "input": "128k",
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "inputs/128k.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/03-parent-128k.bench.jsonl"
+      ]
+    },
+    {
+      "tag": "04-candidate-128k",
+      "arm": "candidate",
+      "input": "128k",
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "inputs/128k.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/04-candidate-128k.bench.jsonl"
+      ]
+    }
+  ],
+  "input_preflights": [
+    {
+      "tag": "input-01-parent-16k",
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "glm-quality",
+        "--tokens-file",
+        "inputs/16k.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--validate-input-only"
+      ]
+    },
+    {
+      "tag": "input-02-candidate-16k",
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "glm-quality",
+        "--tokens-file",
+        "inputs/16k.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--validate-input-only"
+      ]
+    },
+    {
+      "tag": "input-03-parent-128k",
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "glm-quality",
+        "--tokens-file",
+        "inputs/128k.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--validate-input-only"
+      ]
+    },
+    {
+      "tag": "input-04-candidate-128k",
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "glm-quality",
+        "--tokens-file",
+        "inputs/128k.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--validate-input-only"
+      ]
+    }
+  ],
+  "command_timeout_seconds_each": 1000,
+  "maximum_window_seconds": 4800,
+  "window_timeout_policy": "Four bounded commands plus CPU preflights, collection/review/strong closure; no automatic retry or future waiter.",
+  "cpu_limit_celsius": 98,
+  "minimum_mem_available_bytes": 17179869184,
+  "fixed_parameters": {
+    "chunk": 2048,
+    "users": 1,
+    "tg": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "kv_cache_ram_mb": 0,
+    "timeout_ms": 900000
+  },
+  "peer_threads": [
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a0fb73-1367-7313-b771-6e721a4155bc"
+  ],
+  "reply_thread": "01a1173b-a1f8-7012-a112-37039d798596",
+  "coordination_file": "config/glm53-matrix-iq2-157-20261010-r1-coordination.json",
+  "predecessor": {
+    "label": "halo-original-core19-q2-full-20261010-r8",
+    "release_sha256": "bd1e942258da273f4d7a4b13cc63e1e005bc5b97b6bbbe08768db50f52a07402",
+    "strong_closure_sha256": "8e444b77dbb72ebcd99b00dc8eb6618a2e03546faae45c7206d2c55839931838"
+  },
+  "coordination": {
+    "fresh_exact_nonuse_from_all_three_peers": true,
+    "all_five_original_fds_before_first_stage": true,
+    "custody_until_collection_hash_review_and_owned_workload_strong_closure": true,
+    "two_retirement_scans": true,
+    "external_supervisor_retirement_and_five_original_lease_release_verification": true,
+    "three_final_notices": true,
+    "no_future_grant": true
+  },
+  "task_quality_assessed": false,
+  "statistical_qualification": false,
+  "sequence_equality_required": false,
+  "performance_contract": "Single ordered samples; actual input IDs and confirmed per-job prefill/decode nanoseconds. Four same-host comparisons. Retain outputs; sequence divergence alone is not a task-quality failure. No cross-host speedup attribution.",
+  "forbidden_actions": [
+    "dependency installation",
+    "service change",
+    "GPU/CPU tuning",
+    "foreign process termination",
+    "model payload hashing",
+    "model conversion",
+    "remote GPU build",
+    "remote cleanup"
+  ],
+  "source_pins": {
+    "src/models/glm53/qwen_routed_body.hip.inc": "28e1d81cf64bc88900c8391b37d9cdc206ae5ba8347de8ff5002ea4d4a5bfd68",
+    "src/models/glm53/session.c": "78a1b1ea863f3f223b82cc434e46fecd17627776f7c02da67b3cd5f4595d19b7",
+    "src/models/glm53/prefill.inc": "b5168af58a1893d18d8f8d62d42d8989134b0ac0bc2ee14a018897096d42a809",
+    "config/glm53-matrix-iq2-reopened-20261010-r1-results.json": "ee288c0b5cb20da3e5d028a34d0aaa51f1820a2453dee483943aee6a56394a78",
+    "evidence/glm53-matrix-iq2-wave-local-r1/ready.json": "ae25ebd32d7dda2070f852de4f7f6f2f749522e49f3179162974425bf0bc9dd8",
+    "evidence/glm53-matrix-iq2-wave-local-r1/link.json": "8d6ee69132877d1924b3aa394e05179cd9e26a2e0dfc58c7ca1cad363c8153f6",
+    "evidence/glm53-matrix-reopened-local-r1/ready.json": "9841f5f035eb1c59e26eeaf2ee0bdbcc789906d25d9a7b357dfea849a7b015c9"
+  }
+}

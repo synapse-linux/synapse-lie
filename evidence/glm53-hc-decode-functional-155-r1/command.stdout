@@ -1,0 +1,1 @@
+{"checks":2920,"hc_decode":true,"FP64_checks":2160,"max_abs_error":0.00016006505575205665,"full_original_output_bytes_equal":true,"rotating_matrices":90,"mapped_readonly_weight_bytes":70778880,"reference_seconds":0.015738726,"candidate_seconds":0.004883138,"original_model":false,"canonical_performance":false,"pass":true}

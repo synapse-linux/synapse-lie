@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.glm53-q2-exact-non-use.v1",
+  "host": "192.168.5.157",
+  "q2_window": "halo-q2-corpus8k-baseline-20261009-r1",
+  "q2_manifest_sha256": "9d7765b025ac2a5b6a72504655c6402594fd79db41950a7f7064f7e5e78db093",
+  "scope": [
+    "stage",
+    "run",
+    "collection-and-hash",
+    "independent-review",
+    "owned-process-group-and-container-closure",
+    "release-of-original-five-FDs",
+    "four-final-notices"
+  ],
+  "glm_exact_non_use": true,
+  "glm_own_gpu_job": false,
+  "glm_own_fd_or_lease": false,
+  "glm_waiter_or_reservation": false,
+  "glm_future_grant": false,
+  "withdrawn_glm_r3_handover_queue_id": "01a12103-5c81-7aa2-925c-76b61066dc1b",
+  "withdrawal_queue_ids": {
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c": "01a12105-8b13-7e90-b9f8-b2797fcfe446",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3": "01a12105-ac51-7210-bc8c-86185ae6f2ec",
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d": "01a12105-c77c-7c11-91c6-a239a311121a",
+    "01a0fb73-1367-7313-b771-6e721a4155bc": "01a12105-e500-7051-a3b8-6aaafd0fe04b"
+  },
+  "queue_exits": [0, 0, 0, 0],
+  "queue_acceptance_is_peer_ack": false,
+  "q2_admission_observed": false,
+  "glm_remote_stage_or_gpu_run": false
+}

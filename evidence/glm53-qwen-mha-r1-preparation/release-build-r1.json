@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--target",
+    "test_glm53_batch_layout",
+    "test_glm53_batch_graph",
+    "test_glm53_session_lifetime",
+    "test_glm53_executor_contract",
+    "test_glm53_numeric_gpu",
+    "synapse-lie-bench",
+    "-j4"
+  ],
+  "started": "2026-10-08T18:22:16.670597+00:00",
+  "finished": "2026-10-08T18:22:18.185921+00:00",
+  "exit_code": 2,
+  "GPU_run": false
+}

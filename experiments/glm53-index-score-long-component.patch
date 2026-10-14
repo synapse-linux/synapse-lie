@@ -1,0 +1,76 @@
+diff --git a/tests/glm53_index_wmma_gpu.hip.cpp b/tests/glm53_index_wmma_gpu.hip.cpp
+index b646dae5..5ea66fe9 100644
+--- a/tests/glm53_index_wmma_gpu.hip.cpp
++++ b/tests/glm53_index_wmma_gpu.hip.cpp
+@@ -465,8 +465,71 @@ static void run(unsigned position,unsigned tokens,bool subnormal_edge=false) {
+     check(hipFree(db),"free new");check(hipFree(packed),"free pack");
+     check(hipFree(dp),"free preview");check(hipFree(dt),"free threshold");
+ }
++/* One final 16-query tile at each canonical long-context boundary. This is a
++ * synthetic scorer component, not an original-model PP/TG measurement. */
++static void run_long_scorer(unsigned prompt,unsigned capacity) {
++    const unsigned tokens=16,position=prompt-tokens,pools=prompt/4,stride=capacity/4;
++    const size_t qcount=(size_t)tokens*4096,cells=(size_t)tokens*stride;
++    std::vector<__half> keys((size_t)pools*128);
++    std::vector<float> query(qcount),weights((size_t)tokens*32),scores(cells,0.0f);
++    for(size_t i=0;i<keys.size();++i)
++        keys[i]=__float2half_rn(float(int((i*43+i/128)%509)-254)*0.002f);
++    for(size_t i=0;i<query.size();++i)
++        query[i]=float(int((i*37+i/128)%1021)-510)*0.0013f;
++    for(size_t i=0;i<weights.size();++i)
++        weights[i]=float(int((i*17+i/32)%211)-105)*0.004f;
++    __half *dk=device(keys),*packed=nullptr;
++    float *dq=device(query),*dw=device(weights),*ds=device(scores);
++    check(hipMalloc(&packed,qcount*2*sizeof(__half)),"allocate packed query");
++    hipLaunchKernelGGL(index_pack_query_halves,dim3((qcount+255)/256),dim3(256),
++        0,0,dq,packed,qcount);
++    check(hipDeviceSynchronize(),"pack query");
++    auto launch=[&]() {
++        hipLaunchKernelGGL(index_scores_wmma16,dim3((pools+15)/16),dim3(32),0,0,
++            ds,dk,packed,dw,position,stride,tokens);
++    };
++    for(unsigned i=0;i<3;++i)launch();
++    check(hipDeviceSynchronize(),"scorer warmup");
++    hipEvent_t start,stop;check(hipEventCreate(&start),"score start event");
++    check(hipEventCreate(&stop),"score stop event");
++    float raw[9]={};
++    for(unsigned i=0;i<9;++i) {
++        check(hipEventRecord(start),"score start");launch();
++        check(hipEventRecord(stop),"score stop");
++        check(hipEventSynchronize(stop),"score wait");
++        check(hipEventElapsedTime(&raw[i],start,stop),"score time");
++        if(!std::isfinite(raw[i]) || raw[i]<=0)std::exit(3);
++    }
++    check(hipMemcpy(scores.data(),ds,cells*sizeof(float),hipMemcpyDeviceToHost),
++        "download long scores");
++    size_t valid=0;
++    for(unsigned t=0;t<tokens;++t)for(unsigned row=0;row<stride;++row) {
++        float v=scores[(size_t)t*stride+row];
++        if(row<(position+t+1)/4) {
++            if(!std::isfinite(v))std::exit(3);
++            ++valid;
++        } else if(v!=0.0f)std::exit(3);
++    }
++    float sorted[9];std::memcpy(sorted,raw,sizeof(raw));std::sort(sorted,sorted+9);
++    std::printf("{\"event\":\"long_index_scorer\",\"prompt_tokens\":%u,"
++        "\"context_capacity\":%u,\"query_tokens\":%u,\"valid_scores\":%zu,"
++        "\"warmups\":3,\"median_ms\":%.9g,\"raw_ms\":[",
++        prompt,capacity,tokens,valid,sorted[4]);
++    for(unsigned i=0;i<9;++i)std::printf("%s%.9g",i?",":"",raw[i]);
++    std::printf("],\"original_weights\":false,\"model_throughput\":false}\n");
++    check(hipEventDestroy(start),"destroy score start");
++    check(hipEventDestroy(stop),"destroy score stop");
++    check(hipFree(dk),"free keys");check(hipFree(dq),"free query");
++    check(hipFree(dw),"free weights");check(hipFree(ds),"free scores");
++    check(hipFree(packed),"free packed query");
++}
+ int main(int argc,char **argv) {
+     (void)argv;
++    if(argc==2 && !std::strcmp(argv[1],"--score-long-component")) {
++        run_long_scorer(131072,131200);
++        run_long_scorer(262144,262272);
++        return 0;
++    }
+ #if LIE_GLM53_INDEX_WMMA_BOUND
+     if(argc==2 && !std::strcmp(argv[1],"--bound-subnormal-edge")) {
+         run(4095,1,true);return 0;

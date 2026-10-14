@@ -1,0 +1,29 @@
+{
+  "event": "admit",
+  "run_id": "glm53-kda-block16-core16k-155-20261010-r2",
+  "at": "2026-10-10T07:48:41.836350+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 413183,
+    "start": 506025100,
+    "group": 413183,
+    "state": "R"
+  },
+  "plan_sha256": "3d87340692ec064f1e48600c14e1caadd7894e818048c7cfc2e7c69a2f5be08b",
+  "preflight": {
+    "at": "2026-10-10T07:48:41.836331+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_device": "/dev/kfd",
+    "render_devices": [
+      "/dev/dri/renderD128"
+    ],
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.625
+    ]
+  }
+}

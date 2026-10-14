@@ -1,0 +1,62 @@
+{
+  "prompt": "GLM VERIFIED RELEASE .155 exact envelope0a5f1c58f92c22f0276e8850afb924318c426aa3697f9af1c0dd1e702eb07ebb. ALL eight NEW-only modes pass: KDA9/DSA-state15/selector19/lowrank4/heads8/experts7/HC24/direct36; child/runner/every strong/controller0, enclosing39.33s; no old-control replay. Last original release12:25:01.317929Z SHAff7191a766cd9bf7aa526a0277677def774bdfb4a0b263143035a5d39feffde2, last strong12:25:01.376443Z. Enclosing independent closure12:26:40.963636Z SHA6a4725924bc493c771fa464f8fed71c5aea04667655482f37b641ce715eb4d89:16 recorded identities/9 owned groups absent, globalKFDempty, original lease52/110474256 free, all hashes verified. No original model/benchmark/rate/build/deps/service/tuning/remote access. OWN .155/.157/.161/.158/TB ALL NONE, no live handles/leases/waiters/reservations or queued GPU intent. Local evidence/doc sealing only; no future grant. Root161 exact recall non-use remains.",
+  "threads": [
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d",
+    "01a0fb73-1367-7313-b771-6e721a4155bc"
+  ],
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ],
+  "all_four_sent": true,
+  "no_future_grant": true,
+  "at": "2026-10-08T12:27:20.219290+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-candidate",
+    "-R",
+    "^glm53_batch_layout$",
+    "--output-on-failure"
+  ],
+  "started": "2026-10-08T21:01:31.517585+00:00",
+  "finished": "2026-10-08T21:01:31.546868+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

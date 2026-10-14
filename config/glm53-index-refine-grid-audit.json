@@ -1,0 +1,189 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-grid-audit.v1",
+  "scope": "Source launch counts for 2K-aligned WMMA sparse prefill and 11 DSA layers; no GPU execution, candidate count, DRAM traffic, or speed claim",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "bacd21647588d475596b4ddd6ea941ca0742eb165d69a04934c69b11e6ec6716",
+    "src/models/glm53/dsa_batch.hip.inc": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880",
+    "src/models/glm53/index_scores_wmma.hip.inc": "18cef572bc8bafa097a9693144156e6e101b378688205d7ebd9aa32cac8ea603"
+  },
+  "current_cap": 1024,
+  "selectable_caps_are_unmeasured": [
+    256,
+    512,
+    1024
+  ],
+  "analytical_only_caps": [
+    2048,
+    4096
+  ],
+  "prompts": {
+    "16384": {
+      "256": {
+        "refine_ctas": 36044800,
+        "wmma_score_ctas": 1576960,
+        "refine_over_score_ctas": 22.857143,
+        "last_query_grid_x": 256,
+        "last_query_rows_per_wave_max": 2,
+        "last_query_minimum_exact_rows_per_cta_mean": 2.0
+      },
+      "512": {
+        "refine_ctas": 50462720,
+        "wmma_score_ctas": 1576960,
+        "refine_over_score_ctas": 32.0,
+        "last_query_grid_x": 512,
+        "last_query_rows_per_wave_max": 1,
+        "last_query_minimum_exact_rows_per_cta_mean": 1.0
+      },
+      "1024": {
+        "refine_ctas": 50462720,
+        "wmma_score_ctas": 1576960,
+        "refine_over_score_ctas": 32.0,
+        "last_query_grid_x": 512,
+        "last_query_rows_per_wave_max": 1,
+        "last_query_minimum_exact_rows_per_cta_mean": 1.0
+      },
+      "2048": {
+        "refine_ctas": 50462720,
+        "wmma_score_ctas": 1576960,
+        "refine_over_score_ctas": 32.0,
+        "last_query_grid_x": 512,
+        "last_query_rows_per_wave_max": 1,
+        "last_query_minimum_exact_rows_per_cta_mean": 1.0
+      },
+      "4096": {
+        "refine_ctas": 50462720,
+        "wmma_score_ctas": 1576960,
+        "refine_over_score_ctas": 32.0,
+        "last_query_grid_x": 512,
+        "last_query_rows_per_wave_max": 1,
+        "last_query_minimum_exact_rows_per_cta_mean": 1.0
+      }
+    },
+    "131072": {
+      "256": {
+        "refine_ctas": 359006208,
+        "wmma_score_ctas": 93671424,
+        "refine_over_score_ctas": 3.832612,
+        "last_query_grid_x": 256,
+        "last_query_rows_per_wave_max": 16,
+        "last_query_minimum_exact_rows_per_cta_mean": 2.0
+      },
+      "512": {
+        "refine_ctas": 696385536,
+        "wmma_score_ctas": 93671424,
+        "refine_over_score_ctas": 7.434343,
+        "last_query_grid_x": 512,
+        "last_query_rows_per_wave_max": 8,
+        "last_query_minimum_exact_rows_per_cta_mean": 1.0
+      },
+      "1024": {
+        "refine_ctas": 1301938176,
+        "wmma_score_ctas": 93671424,
+        "refine_over_score_ctas": 13.89899,
+        "last_query_grid_x": 1024,
+        "last_query_rows_per_wave_max": 4,
+        "last_query_minimum_exact_rows_per_cta_mean": 0.5
+      },
+      "2048": {
+        "refine_ctas": 2236219392,
+        "wmma_score_ctas": 93671424,
+        "refine_over_score_ctas": 23.873016,
+        "last_query_grid_x": 2048,
+        "last_query_rows_per_wave_max": 2,
+        "last_query_minimum_exact_rows_per_cta_mean": 0.25
+      },
+      "4096": {
+        "refine_ctas": 2997485568,
+        "wmma_score_ctas": 93671424,
+        "refine_over_score_ctas": 32.0,
+        "last_query_grid_x": 4096,
+        "last_query_rows_per_wave_max": 1,
+        "last_query_minimum_exact_rows_per_cta_mean": 0.125
+      }
+    },
+    "262144": {
+      "256": {
+        "refine_ctas": 728104960,
+        "wmma_score_ctas": 371937280,
+        "refine_over_score_ctas": 1.957601,
+        "last_query_grid_x": 256,
+        "last_query_rows_per_wave_max": 32,
+        "last_query_minimum_exact_rows_per_cta_mean": 2.0
+      },
+      "512": {
+        "refine_ctas": 1434583040,
+        "wmma_score_ctas": 371937280,
+        "refine_over_score_ctas": 3.857056,
+        "last_query_grid_x": 512,
+        "last_query_rows_per_wave_max": 16,
+        "last_query_minimum_exact_rows_per_cta_mean": 1.0
+      },
+      "1024": {
+        "refine_ctas": 2778333184,
+        "wmma_score_ctas": 371937280,
+        "refine_over_score_ctas": 7.469897,
+        "last_query_grid_x": 1024,
+        "last_query_rows_per_wave_max": 8,
+        "last_query_minimum_exact_rows_per_cta_mean": 0.5
+      },
+      "2048": {
+        "refine_ctas": 5189009408,
+        "wmma_score_ctas": 371937280,
+        "refine_over_score_ctas": 13.951302,
+        "last_query_grid_x": 2048,
+        "last_query_rows_per_wave_max": 4,
+        "last_query_minimum_exact_rows_per_cta_mean": 0.25
+      },
+      "4096": {
+        "refine_ctas": 8903065600,
+        "wmma_score_ctas": 371937280,
+        "refine_over_score_ctas": 23.937008,
+        "last_query_grid_x": 4096,
+        "last_query_rows_per_wave_max": 2,
+        "last_query_minimum_exact_rows_per_cta_mean": 0.125
+      }
+    },
+    "1048576": {
+      "256": {
+        "refine_ctas": 2942697472,
+        "wmma_score_ctas": 5917069312,
+        "refine_over_score_ctas": 0.497323,
+        "last_query_grid_x": 256,
+        "last_query_rows_per_wave_max": 128,
+        "last_query_minimum_exact_rows_per_cta_mean": 2.0
+      },
+      "512": {
+        "refine_ctas": 5863768064,
+        "wmma_score_ctas": 5917069312,
+        "refine_over_score_ctas": 0.990992,
+        "last_query_grid_x": 512,
+        "last_query_rows_per_wave_max": 64,
+        "last_query_minimum_exact_rows_per_cta_mean": 1.0
+      },
+      "1024": {
+        "refine_ctas": 11636703232,
+        "wmma_score_ctas": 5917069312,
+        "refine_over_score_ctas": 1.966633,
+        "last_query_grid_x": 1024,
+        "last_query_rows_per_wave_max": 32,
+        "last_query_minimum_exact_rows_per_cta_mean": 0.5
+      },
+      "2048": {
+        "refine_ctas": 22905749504,
+        "wmma_score_ctas": 5917069312,
+        "refine_over_score_ctas": 3.871131,
+        "last_query_grid_x": 2048,
+        "last_query_rows_per_wave_max": 16,
+        "last_query_minimum_exact_rows_per_cta_mean": 0.25
+      },
+      "4096": {
+        "refine_ctas": 44336545792,
+        "wmma_score_ctas": 5917069312,
+        "refine_over_score_ctas": 7.492991,
+        "last_query_grid_x": 4096,
+        "last_query_rows_per_wave_max": 8,
+        "last_query_minimum_exact_rows_per_cta_mean": 0.125
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-index-wmma-quality-20261009-r1/quality-control",
+    "--suite",
+    "glm-quality",
+    "--model",
+    "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    "physical-ids.json",
+    "--context",
+    "32768",
+    "--chunk",
+    "2048",
+    "--tg",
+    "128",
+    "--output",
+    "evidence/quality-control.jsonl",
+    "--logits-file",
+    "evidence/quality-control.bin"
+  ],
+  "exit_code": 0,
+  "guard_reason": null,
+  "started": "2026-10-09T11:59:10.053370+00:00",
+  "finished": "2026-10-09T12:00:36.147294+00:00",
+  "cpu_peak": 84.125
+}

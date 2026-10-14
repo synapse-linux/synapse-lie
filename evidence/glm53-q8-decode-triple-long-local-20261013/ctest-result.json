@@ -1,0 +1,14 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "argv": [
+    "ctest",
+    "--test-dir",
+    "run/glm53-q8-decode-triple-long-local-20261013",
+    "--output-on-failure",
+    "-R",
+    "glm53_(compact_layout|mmq_routed_grid|executor_contract)$"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.00898430123925209,
+  "gpu_masked": true
+}

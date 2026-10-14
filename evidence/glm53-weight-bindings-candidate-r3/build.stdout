@@ -1,0 +1,6 @@
+[ 72%] Built target lie_glm53
+[ 81%] Building C object CMakeFiles/test_glm53_batch_graph.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_batch_graph.c.o
+[ 90%] Linking C executable test_glm53_batch_graph
+[100%] Built target test_glm53_batch_graph
+[ 72%] Built target lie_glm53
+[100%] Built target test_glm53_session_lifetime

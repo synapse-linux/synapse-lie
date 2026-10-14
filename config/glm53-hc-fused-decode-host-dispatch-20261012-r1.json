@@ -1,0 +1,40 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-hc-fused-decode-host-dispatch.v1",
+  "date": "2026-10-12",
+  "base_commit": "715a3c20f6eee67d97a62e69a62f7c3b26b3ff75",
+  "purpose": "Exercise the real C17 decode dispatch in the host-only batch graph fixture for both matched build arms.",
+  "scope": "No GPU, model or numerical kernel execution. The fixture verifies phase routing, tensor binding extents and per-layer invocation count only.",
+  "arms": {
+    "control": {
+      "build": "run/glm53-hc-fused-decode-pair-r1/control",
+      "LIE_GLM53_HC_FUSED_DECODE": false,
+      "fused_decode_calls_per_decode_step": 0,
+      "ctest_exit_code": 0,
+      "ctest_log": "evidence/glm53-hc-fused-decode-host-dispatch-20261012-r1/control-ctest.log",
+      "ctest_log_sha256": "952934853599d9f11d3c0daa9e55d0021925a0c00915bb412239ae4e092ad7ab"
+    },
+    "candidate": {
+      "build": "run/glm53-hc-fused-decode-local-r1/candidate",
+      "LIE_GLM53_HC_FUSED_DECODE": true,
+      "fused_decode_calls_per_decode_step": 90,
+      "ctest_exit_code": 0,
+      "ctest_log": "evidence/glm53-hc-fused-decode-host-dispatch-20261012-r1/candidate-ctest.log",
+      "ctest_log_sha256": "4958d310b73dcb8fcf3d732f61090423ae336f0d78db6dcdc9d434773ff42fab"
+    }
+  },
+  "command": "ctest --output-on-failure -R 'glm53_(session_lifetime|executor_contract|batch_graph)'",
+  "tests": [
+    "glm53_session_lifetime",
+    "glm53_executor_contract",
+    "glm53_batch_graph"
+  ],
+  "build_reconfigured_and_test_target_rebuilt": true,
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "9a21420847e8c6c2c4ff4bbcf33bf8216bb7e44c6dba89aa3ee098831c7771c4",
+    "tests/glm53_batch_graph.c": "d4361fcb0d5b5583297c3456e38bf7c621ed417e7c7483c43782575c5ade6bb2",
+    "docs/PROGRESS.md": "de0160b7383117b8cba16761ed3ae2a55af1f62cd7a47384861daa5e6a7b7176",
+    "docs/GLM53-KYOJIN-PORT-ROADMAP.md": "b8e37ea18df78d399d7b82bb2c8cc812ac798bedcd95b3a9ced457b6e044ede0"
+  },
+  "performance_status": "Not measured. Requires a fresh exact-plan .157 coordination window after current Q2 scope closes."
+}

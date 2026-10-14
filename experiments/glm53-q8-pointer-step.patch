@@ -1,0 +1,58 @@
+--- a/.deps/glm53-qwen-quant-kernels-v2/vector.inc
++++ b/.deps/glm53-qwen-quant-kernels-v2/vector.inc
+@@ -22,6 +22,19 @@
+         case GGML_TYPE_Q2_K:    return VDR_Q2_K_Q8_1_MMVQ;
+         default:                return 1;
+     }
++}
++
++static __device__ __forceinline__ float lie_vec_dot_q8_0_q8_1_ptr(
++    const block_q8_0 *bq8_0, const block_q8_1 *bq8_1, int iqs) {
++    int v[VDR_Q8_0_Q8_1_MMVQ];
++    int u[VDR_Q8_0_Q8_1_MMVQ];
++#pragma unroll
++    for (int i = 0; i < VDR_Q8_0_Q8_1_MMVQ; ++i) {
++        v[i] = get_int_b2(bq8_0->qs, iqs + i);
++        u[i] = get_int_b4(bq8_1->qs, iqs + i);
++    }
++    return vec_dot_q8_0_q8_1_impl<float, VDR_Q8_0_Q8_1_MMVQ>(
++        v, u, bq8_0->d, __low2half(bq8_1->ds));
+ }
+ 
+ template<ggml_type type, int c_rows_per_block, bool gated = false>
+@@ -78,6 +91,22 @@
+     // partial sum for each thread
+     float tmp[c_rows_per_block] = {0.0f};
+ 
++    if constexpr (type == GGML_TYPE_Q8_0 && c_rows_per_block == 1 && !gated) {
++      const int first = threadIdx.x / (qi/vdr);
++      const int kqs = vdr * (threadIdx.x % (qi/vdr));
++      if (!invalid_id && first < blocks_per_row_x) {
++        const auto *weight = static_cast<const block_q8_0 *>(vx) + row_offsets[0] + first;
++        const auto *activation = y + first * (qk/QK8_1);
++        for (int kbx = first;;) {
++          tmp[0] += lie_vec_dot_q8_0_q8_1_ptr(weight, activation, kqs);
++          const int next = kbx + blocks_per_iter;
++          if (next >= blocks_per_row_x) break;
++          weight += blocks_per_iter;
++          activation += blocks_per_iter * (qk/QK8_1);
++          kbx = next;
++        }
++      }
++    } else {
+     for (int kbx = threadIdx.x / (qi/vdr); !invalid_id && kbx < blocks_per_row_x; kbx += blocks_per_iter) {
+         const int kby = kbx * (qk/QK8_1);
+         const int kqs = vdr * (threadIdx.x % (qi/vdr));
+@@ -86,6 +115,7 @@
+         for (int i = 0; i < c_rows_per_block; ++i) {
+             tmp[i] += vec_dot_q_hip(vx, &y[kby], row_offsets[i] + kbx, kqs);
+         }
++    }
+     }
+ 
+     // Warp-level reduction only - no shared memory needed
+@@ -121,4 +151,3 @@
+             isfinite(value) ? value : 0.0f;
+     }
+ }
+-

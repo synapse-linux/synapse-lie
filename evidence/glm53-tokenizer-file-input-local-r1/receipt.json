@@ -1,0 +1,200 @@
+{
+  "schema": "synapse-lie.glm53-tokenizer-file-input-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Bounded regular-file input for the existing original-GLM tokenizer CLI; CPU-only fixture verification",
+  "gpu_run": false,
+  "model_payload_access": false,
+  "original_vocabulary_128k_input_frozen": true,
+  "commands": [
+    {
+      "name": "release-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-existing-bench",
+        "-R",
+        "^glm53_tokenizer$",
+        "--output-on-failure"
+      ],
+      "exit_code": 8,
+      "stdout": "Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench\n    Start 16: glm53_tokenizer\n1/1 Test #16: glm53_tokenizer ..................***Failed    0.07 sec\nGLM tokenizer ownership, BPE order, specials, binary bytes, UTF-8 and bounds pass\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_tokenizer_test.py\", line 99, in <module>\n    if __name__=='__main__': main()\n                             ^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_tokenizer_test.py\", line 86, in main\n    alias.symlink_to(input_file)\n  File \"/home/paperboy/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/pathlib.py\", line 1198, in symlink_to\n    os.symlink(target, self, target_is_directory)\nFileExistsError: [Errno 17] File exists: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/tokenizer-fixtures/input.txt' -> '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/tokenizer-fixtures/input-link.txt'\n\n\n0% tests passed, 1 tests failed out of 1\n\nTotal Test time (real) =   0.07 sec\n\nThe following tests FAILED:\n\t 16 - glm53_tokenizer (Failed)\n",
+      "stderr": "Errors while running CTest\n",
+      "environment_override": {}
+    },
+    {
+      "name": "asan-ubsan-ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-executor-clang-sanitized",
+        "-R",
+        "^glm53_tokenizer$",
+        "--output-on-failure"
+      ],
+      "exit_code": 8,
+      "stdout": "Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-executor-clang-sanitized\n    Start 15: glm53_tokenizer\n1/1 Test #15: glm53_tokenizer ..................***Failed    0.27 sec\nGLM tokenizer ownership, BPE order, specials, binary bytes, UTF-8 and bounds pass\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_tokenizer_test.py\", line 99, in <module>\n    if __name__=='__main__': main()\n                             ^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_tokenizer_test.py\", line 86, in main\n    alias.symlink_to(input_file)\n  File \"/home/paperboy/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/pathlib.py\", line 1198, in symlink_to\n    os.symlink(target, self, target_is_directory)\nFileExistsError: [Errno 17] File exists: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-executor-clang-sanitized/tokenizer-fixtures/input.txt' -> '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-executor-clang-sanitized/tokenizer-fixtures/input-link.txt'\n\n\n0% tests passed, 1 tests failed out of 1\n\nTotal Test time (real) =   0.27 sec\n\nThe following tests FAILED:\n\t 15 - glm53_tokenizer (Failed)\n",
+      "stderr": "Errors while running CTest\n",
+      "environment_override": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      }
+    },
+    {
+      "name": "git-diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "environment_override": {}
+    },
+    {
+      "name": "release-ctest-after-fixture-reuse-fix",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-existing-bench",
+        "-R",
+        "^glm53_tokenizer$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "stdout": "Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench\n    Start 16: glm53_tokenizer\n1/1 Test #16: glm53_tokenizer ..................   Passed    0.07 sec\n\n100% tests passed out of 1\n\nTotal Test time (real) =   0.07 sec\n",
+      "stderr": "",
+      "environment_override": {}
+    },
+    {
+      "name": "asan-ubsan-ctest-after-fixture-reuse-fix",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-executor-clang-sanitized",
+        "-R",
+        "^glm53_tokenizer$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "stdout": "Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-executor-clang-sanitized\n    Start 15: glm53_tokenizer\n1/1 Test #15: glm53_tokenizer ..................   Passed    0.27 sec\n\n100% tests passed out of 1\n\nTotal Test time (real) =   0.27 sec\n",
+      "stderr": "",
+      "environment_override": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      }
+    },
+    {
+      "name": "git-diff-check-after-fix",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "environment_override": {}
+    },
+    {
+      "name": "release-build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-existing-bench",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout": "[ 84%] Built target lie_glm53\n[100%] Built target synapse-lie-glm53-tokenize\n[ 84%] Built target lie_glm53\n[100%] Built target test_glm53_tokenizer\n",
+      "stderr": "",
+      "environment_override": {
+        "HIP_VISIBLE_DEVICES": "-1",
+        "ROCR_VISIBLE_DEVICES": "-1",
+        "HSA_VISIBLE_DEVICES": "-1",
+        "CUDA_VISIBLE_DEVICES": "-1"
+      }
+    },
+    {
+      "name": "asan-ubsan-build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-executor-clang-sanitized",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout": "[ 86%] Built target lie_glm53\n[100%] Built target synapse-lie-glm53-tokenize\n[ 86%] Built target lie_glm53\n[100%] Built target test_glm53_tokenizer\n",
+      "stderr": "",
+      "environment_override": {
+        "HIP_VISIBLE_DEVICES": "-1",
+        "ROCR_VISIBLE_DEVICES": "-1",
+        "HSA_VISIBLE_DEVICES": "-1",
+        "CUDA_VISIBLE_DEVICES": "-1"
+      }
+    }
+  ],
+  "fixture_cases": 42,
+  "file_cases": [
+    {
+      "case": "file-equals-positional",
+      "special": false,
+      "exit_code": 0
+    },
+    {
+      "case": "file-equals-positional",
+      "special": true,
+      "exit_code": 0
+    },
+    {
+      "case": "file-equals-positional",
+      "special": false,
+      "exit_code": 0
+    },
+    {
+      "case": "file-equals-positional",
+      "special": true,
+      "exit_code": 0
+    },
+    {
+      "case": "file-beyond-argv-limit",
+      "input_bytes": 190000,
+      "tokens": 190000,
+      "exit_code": 0
+    },
+    {
+      "case": "symlink-rejected",
+      "exit_code": 2
+    },
+    {
+      "case": "oversize-rejected",
+      "exit_code": 2
+    }
+  ],
+  "source_sha256": {
+    "tools/glm53_tokenize.c": "9e8752a3d550c98b786fded9e6129703b1f677c79f9129e22f1c580a085a466c",
+    "tests/glm53_tokenizer_test.py": "aadab31f3989effb659c0814a76eaa68b3c057de52628cb37b5c4d59ab124fa4"
+  },
+  "binary_sha256": {
+    ".deps/glm53-existing-bench/synapse-lie-glm53-tokenize": "a7782e574103ec0f81346789458c7f402b8401a2fbb1de537b7bb4e97abaaf22",
+    ".deps/glm53-executor-clang-sanitized/synapse-lie-glm53-tokenize": "025d48ff47cf62bfc0a8f1472e6153277651ca4ef4c3ba7400690dabb675a8ca"
+  },
+  "limits": [
+    "The 1 MiB tokenizer contract is unchanged.",
+    "The 128K physical IDs are frozen separately, but no original-weight model forward or PP/TG run has occurred.",
+    "256K and 1M text preparation remain outside this bounded tokenizer input contract."
+  ],
+  "result": "Initial repeated fixture runs exited 8 because an owned symlink already existed; the fixture now removes only its own prior symlink and both focused reruns exit 0.",
+  "host_probe": {
+    "name": "SSH .155 reachability check",
+    "exit_code": 255,
+    "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+    "interpretation": "The same host boot has the original USB GGUF mounted locally; bounded catalog tokenization proceeded without SSH or GPU."
+  },
+  "followup_input": "evidence/glm53-existing-bench-input-131072-r1/input.json"
+}

@@ -1,0 +1,427 @@
+{
+  "envelope_sha256": "44efbd9276aafa1d4e81051da6710ec49f4d8c44e917875c6a54ead7d6eb0e02",
+  "records": [
+    {
+      "id": "kda-full",
+      "run_id": "glm53-full-shapes-functional-r2-kda-full",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/kda-full-plan.json",
+      "plan_sha256": "8d9f49a1cceb0d0daf43f1d146568d3df47479e3a588a175a9b529771f29e37a",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/kda-full-plan.json"
+      ],
+      "started": "2026-10-08T13:35:02.751721+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-kda-full\", \"at\": \"2026-10-08T13:35:05.645131+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"5af78f9bd4b2d8864dfb6a67a5fc85c6a03300429281dc44d57ee2ed55d91738\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/kda-full-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:05.701646+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"fdf6231f9d1d290672ffedac9bc791d81aed5ca7b089e875cb00431074365f10\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:05.705736+00:00"
+    },
+    {
+      "id": "hc-full",
+      "run_id": "glm53-full-shapes-functional-r2-hc-full",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/hc-full-plan.json",
+      "plan_sha256": "ec3a784aa0024b6f8b4bd471338705f42d9733d7606453a6f8518683798b845a",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/hc-full-plan.json"
+      ],
+      "started": "2026-10-08T13:35:05.710883+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-hc-full\", \"at\": \"2026-10-08T13:35:06.378606+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"5531840a0eb1d8d053317de0bcc84738cd3953db72abd600d9b280c3009bf3f8\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/hc-full-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:06.435970+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"650a62170d6673002eb17ae36e4b3b0e6a3f0f239b7a5f97016945d4ccb698ec\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:06.440342+00:00"
+    },
+    {
+      "id": "mmq-kda-q",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-kda-q",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-q-plan.json",
+      "plan_sha256": "b575efff8019e0a35108967fedd2c452c5129e861ec7c1fec7445c3184f5f385",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-q-plan.json"
+      ],
+      "started": "2026-10-08T13:35:06.446216+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-kda-q\", \"at\": \"2026-10-08T13:35:06.913839+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"acf056bf26267d3c0c423355d823e5bd43345f3dbfaaed592d3816fd7b21515e\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-q-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:06.970698+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"80fdd187444c7b702278ffa20aa475bf1f13b91af9534ff05c1169c17b9ba339\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:06.975399+00:00"
+    },
+    {
+      "id": "mmq-kda-v",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-kda-v",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-v-plan.json",
+      "plan_sha256": "2059119848aa3452172a65397d54cd93dc3c6089df86c00edec24ad38fc2ed07",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-v-plan.json"
+      ],
+      "started": "2026-10-08T13:35:06.980675+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-kda-v\", \"at\": \"2026-10-08T13:35:07.351492+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"346c3f8ad78d5c9890bb918c180d65036918ea5263652cb617dbe7bf518f4c9c\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-v-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:07.408157+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"1a0f6eebda11221a5717c2b20e53a2e4664f02f28018c1bb2d9456b041bec213\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:07.413046+00:00"
+    },
+    {
+      "id": "mmq-kda-f-a",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-kda-f-a",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-f-a-plan.json",
+      "plan_sha256": "9f3cde1580aba2b302c3e70f41ff33c53f0a3d72d4b7cbd9b7853b4e0b6d6138",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-f-a-plan.json"
+      ],
+      "started": "2026-10-08T13:35:07.418668+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-kda-f-a\", \"at\": \"2026-10-08T13:35:07.594239+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"1caf62ba12683f2d9ab83ec002cfd966bcebcb1194047bd2ff85583e35cc3dcf\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-f-a-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:07.652404+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"0f6d3b28ce83a36de0a74cfb54319117a028f848d2dab076a492085982f1e50e\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:07.657657+00:00"
+    },
+    {
+      "id": "mmq-kda-beta",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-kda-beta",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-beta-plan.json",
+      "plan_sha256": "539d6b62b12b08b51f52106752bd3e8d987afbd0a78f888a2f96b6230014eddc",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-beta-plan.json"
+      ],
+      "started": "2026-10-08T13:35:07.663450+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-kda-beta\", \"at\": \"2026-10-08T13:35:07.827595+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"9a106d5fc4a204061063e79e8ad21719fddd4539d13c2977b6698d1353b3970d\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-beta-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:07.886504+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"059dbc2705027aecb590ee3b99382daf7aaefeed5b589396e2edf57b7a329905\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:07.892389+00:00"
+    },
+    {
+      "id": "mmq-kda-output",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-kda-output",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-output-plan.json",
+      "plan_sha256": "de81ee5bdce75f37dd2a880e064cf4a1e7a8642752f13283dc6cbfe27ba67b41",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-output-plan.json"
+      ],
+      "started": "2026-10-08T13:35:07.898328+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-kda-output\", \"at\": \"2026-10-08T13:35:08.266754+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"1b711f65b37eedb7430894c5999875a3c2c6e807be764317fdb358364d8b5c31\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-kda-output-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:08.325462+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"ce53429cdf30c8e3ed813113c128c64efb46247a5077b0d58a60cb0b234b916c\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:08.330023+00:00"
+    },
+    {
+      "id": "mmq-attn-q-a",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-attn-q-a",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-q-a-plan.json",
+      "plan_sha256": "8801a13f9d78f865a8d888f160f5580f7bcb3d8f931911cacad5b3391c79338b",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-q-a-plan.json"
+      ],
+      "started": "2026-10-08T13:35:08.335779+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-attn-q-a\", \"at\": \"2026-10-08T13:35:08.604847+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"4c2ac9b5207cfc0452aa3fb2b93d0b6a8618ca6058f74c61903cbb6a1375a964\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-q-a-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:08.661338+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"d5be7e9fd66a3502ffc3b72dadebc626a5a2b906475a488f05f1cc7a3bf62f47\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:08.665773+00:00"
+    },
+    {
+      "id": "mmq-attn-q-b",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-attn-q-b",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-q-b-plan.json",
+      "plan_sha256": "bff4cb504147312bfc239e4473ed971a2134fcd5c2fb8213435d3f313cf72985",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-q-b-plan.json"
+      ],
+      "started": "2026-10-08T13:35:08.672995+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-attn-q-b\", \"at\": \"2026-10-08T13:35:09.050088+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"d1a77735e7df202adb9add050baae2923ffab363f913cc852c0eed3520dc2014\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-q-b-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:09.113312+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"eca9d0e86e9ae9174b31ab0925f89eb9448f7dea403f5fb12c3eef76971bc601\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:09.118144+00:00"
+    },
+    {
+      "id": "mmq-attn-kv-a-mqa",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-attn-kv-a-mqa",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-kv-a-mqa-plan.json",
+      "plan_sha256": "e0264e2856ad93bf76b7f2f4358e637cbb8f2338336c13e15919c01f158bb334",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-kv-a-mqa-plan.json"
+      ],
+      "started": "2026-10-08T13:35:09.124881+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-attn-kv-a-mqa\", \"at\": \"2026-10-08T13:35:09.393476+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"c01b455b764219f0bda906a1dfa5abf56696a14705d58edbb8b4d288a64edab4\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-kv-a-mqa-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:09.451284+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"e90a8dd4776532bdd5c9fcca8b07bd647c62e59159ee341c6c440ba6d484278c\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:09.455777+00:00"
+    },
+    {
+      "id": "mmq-attn-output",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-attn-output",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-output-plan.json",
+      "plan_sha256": "9609ecff2481667763351a96422a01c41dcc78e42dd7af98b66e4f4026352253",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-output-plan.json"
+      ],
+      "started": "2026-10-08T13:35:09.460863+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-attn-output\", \"at\": \"2026-10-08T13:35:09.931547+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"b71785e60b2d46b3022c143b5bfeef23a33ca13a602919ae327f8a2ae5dccee8\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-attn-output-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:09.988149+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"16814fb263f060ad0e4a4fb6b16774c420be84906162f8f02f67eae859fa298e\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:09.993144+00:00"
+    },
+    {
+      "id": "mmq-ffn-gate",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-ffn-gate",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-gate-plan.json",
+      "plan_sha256": "90b3635202e6a616fffa10e779ca76d18ec809695f22a468dbbb5254d2873f45",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-gate-plan.json"
+      ],
+      "started": "2026-10-08T13:35:09.998670+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-ffn-gate\", \"at\": \"2026-10-08T13:35:10.568205+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"c43d0d0cfa90a0b4731ec93868bc4c9a130af585b9aaf3070f5253f599e2b9c5\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-gate-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:10.626099+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"898189320835b55e567c82b56fb4440219cba924089bfaeec10efac53ddb9f3b\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:10.630557+00:00"
+    },
+    {
+      "id": "mmq-ffn-down",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-ffn-down",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-down-plan.json",
+      "plan_sha256": "a42fb904b23794072e94dae487114c71b3a9aa3149480b025aa6a283724cee2b",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-down-plan.json"
+      ],
+      "started": "2026-10-08T13:35:10.635367+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-ffn-down\", \"at\": \"2026-10-08T13:35:11.007176+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"9895a48499cc05016b9df3e23477aff4736ba895797e5b1b659f7b6a900b57e9\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-down-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:11.071618+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"c6b46de2e59c22c0e4ff115b0b9628bf9d326cafb4f913a0f43c3bcde0673051\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:11.076448+00:00"
+    },
+    {
+      "id": "mmq-ffn-gate-shexp",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-ffn-gate-shexp",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-gate-shexp-plan.json",
+      "plan_sha256": "7367dc7b0fe30e7a5078dd7763298348f15e16c0f8413219f7bcc0da14a5a127",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-gate-shexp-plan.json"
+      ],
+      "started": "2026-10-08T13:35:11.082916+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-ffn-gate-shexp\", \"at\": \"2026-10-08T13:35:11.351509+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"a412f56206701f00fc665303d37e5f104a3437e15036920e367347fe7da28b82\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-gate-shexp-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:11.408866+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"0d8f30d593028e5849c15271cee9d7438449e75956cfd3f8609a975fa218e296\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:11.414088+00:00"
+    },
+    {
+      "id": "mmq-ffn-down-shexp",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-ffn-down-shexp",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-down-shexp-plan.json",
+      "plan_sha256": "dcda551743f71eb84c043bbc5c4923734690c660d4dddd174789185a2add492a",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-down-shexp-plan.json"
+      ],
+      "started": "2026-10-08T13:35:11.420044+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-ffn-down-shexp\", \"at\": \"2026-10-08T13:35:11.690634+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"df447de982ad1d8a74bc5894d46b4ee8258bc53b832b636f7a9314299a40251f\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-down-shexp-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:11.752598+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"78887b502b961a7bafee20cb45b48c4668cc003c928353450d16c0d66debea5f\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:11.758688+00:00"
+    },
+    {
+      "id": "mmq-ffn-gate-exps",
+      "run_id": "glm53-full-shapes-functional-r2-mmq-ffn-gate-exps",
+      "plan_path": "evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-gate-exps-plan.json",
+      "plan_sha256": "da8eb727fa4d9637493489c8e2c698f2e2f7e31a8f962b0a21879268e74e084b",
+      "argv": [
+        "python3",
+        "tools/run-glm53-gpu-155.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-gate-exps-plan.json"
+      ],
+      "started": "2026-10-08T13:35:11.764149+00:00",
+      "runner_exit_code": 0,
+      "runner_stdout": "{\"event\": \"release\", \"run_id\": \"glm53-full-shapes-functional-r2-mmq-ffn-gate-exps\", \"at\": \"2026-10-08T13:35:16.361120+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"lease\": {\"device\": 52, \"inode\": 110474256}, \"actual_exit_code\": 0, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"collection_sha256\": \"b5af9196208652cb416c3f82bfcdf0332fcbc5624641a2019e9c88db52a755ff\"}\n",
+      "runner_stderr": "",
+      "closure_argv": [
+        "python3",
+        "tools/verify-glm53-gpu-closure.py",
+        "--plan",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-full-shapes-functional-155-r2-preparation/mmq-ffn-gate-exps-plan.json"
+      ],
+      "closure_exit_code": 0,
+      "closure_stdout": "{\"at\": \"2026-10-08T13:35:16.430570+00:00\", \"boot\": \"0313add9-6287-4d22-badd-990e2a37d6fb\", \"release_sha256\": \"c699f8b7bd7826b3fbde3a4ef0e0c917f9421904d6d8eb3b9837716261c1c7dd\", \"supervisor_retired\": true, \"child_retired\": true, \"group_retired\": true, \"kfd_clients\": [], \"original_lease_free\": true, \"artifacts_verified\": true, \"actual_gpu_exit_code\": 0}\n",
+      "closure_stderr": "",
+      "finished": "2026-10-08T13:35:16.435235+00:00"
+    }
+  ],
+  "controller_exit_code": 0,
+  "elapsed_seconds": 13.688869459554553,
+  "finished": "2026-10-08T13:35:16.435312+00:00",
+  "all_requested_stages_completed": true,
+  "no_replay": true,
+  "performance_claim": false
+}

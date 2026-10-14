@@ -1,0 +1,340 @@
+{
+  "schema": "synapse-lie.glm53-router-matrix-qualification.v1",
+  "created": "2026-10-08T22:09:37.106760+00:00",
+  "checkpoint_parent": "ea67d62bde42e775599774bf54597157f2f2b4aa",
+  "candidate_binary_sha256": "279e1de68a4b6f2d40351191dba4762737a4a1cd2e1d894e75011d4362f782d3",
+  "reference_binary_sha256": "8521151a6f25e8a1f6edbc84e7d257441ff634a06555b6a9a9d739e0ace97e19",
+  "model_plan_sha256": "1af3a9a85927847a7352abd8df87679eedf603b8dc0d667cecc730e8cb273596",
+  "implementation": "First-party original F32 router weights and F32 activations. Each value is split into three transient BF16 terms, nine WMMA product terms,128-column partials and compensated F32 merge. No weight repack or new persistent buffers. Opt-in PREFILL>=32 only.",
+  "reference_material": {
+    "Kyojin": "9b43d671640f227277dad68002679f9857aba336 hgemm.cu wide-matrix policy; EXL3 F16 implementation not copied",
+    "owned_Qwen": "LIE Qwen dense LDS/WMMA scheduling experience"
+  },
+  "component": {
+    "records": [
+      {
+        "event": "router_matrix",
+        "tokens": 1,
+        "banks": 1,
+        "mapped_weight_bytes": 4718592,
+        "GPU_input_bytes": 16384,
+        "outputs": 288,
+        "changed": 0,
+        "outside": 0,
+        "max_abs_delta": 0,
+        "relative_l2": 0,
+        "FP64_samples": 1,
+        "FP64_outside": 0,
+        "route_changed": 0,
+        "original_seconds": 0.001260438,
+        "candidate_seconds": 0.000309952,
+        "original_model": false,
+        "canonical_performance": false
+      },
+      {
+        "event": "router_matrix",
+        "tokens": 17,
+        "banks": 1,
+        "mapped_weight_bytes": 4718592,
+        "GPU_input_bytes": 278528,
+        "outputs": 4896,
+        "changed": 4112,
+        "outside": 0,
+        "max_abs_delta": 1.5087425708770752e-07,
+        "relative_l2": 2.638062591099046e-07,
+        "FP64_samples": 17,
+        "FP64_outside": 0,
+        "route_changed": 0,
+        "original_seconds": 0.000368172,
+        "candidate_seconds": 0.000154249,
+        "original_model": false,
+        "canonical_performance": false
+      },
+      {
+        "event": "router_matrix",
+        "tokens": 2048,
+        "banks": 32,
+        "mapped_weight_bytes": 150994944,
+        "GPU_input_bytes": 33554432,
+        "outputs": 18874368,
+        "changed": 16236464,
+        "outside": 0,
+        "max_abs_delta": 2.384185791015625e-07,
+        "relative_l2": 2.6124956858173387e-07,
+        "FP64_samples": 2048,
+        "FP64_outside": 0,
+        "route_changed": 0,
+        "original_seconds": 0.60295234,
+        "candidate_seconds": 0.074584135,
+        "original_model": false,
+        "canonical_performance": false
+      },
+      {
+        "event": "router_matrix_summary",
+        "checks": 23640554,
+        "outside": 0,
+        "FP64_samples": 2066,
+        "FP64_outside": 0,
+        "route_changed": 0,
+        "pass": true
+      }
+    ],
+    "command": {
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+        "--router-matrix-only"
+      ],
+      "exit_code": 0,
+      "guard_reason": null,
+      "cpu_peak": 61.25,
+      "finished": "2026-10-08T22:05:06.264777+00:00"
+    },
+    "strong_closure": {
+      "at": "2026-10-08T22:05:17.330324+00:00",
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "release_sha256": "a7a6333722c1fadc09302d49c1d33986946573bb9aa7b1eba0268d0ab3c2fe24",
+      "supervisor_retired": true,
+      "child_retired": true,
+      "group_retired": true,
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "artifacts_verified": true,
+      "actual_gpu_exit_code": 0
+    }
+  },
+  "model": {
+    "contract": {
+      "suite": "core",
+      "execution": "shared-reactive-core",
+      "mode": "ar",
+      "vision_model": "",
+      "mtp_model": "",
+      "mtp_draft_tokens_requested": 0,
+      "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+      "synthetic": false,
+      "cache_policy": "off",
+      "prefix_cache_bytes": 0,
+      "ssd_quota_bytes": 0,
+      "ssd_staging_bytes": 0,
+      "context_capacity": 32768,
+      "prefill_chunk": 2048,
+      "users": 1,
+      "output_limit": 128,
+      "warmups": 0,
+      "repetitions": 1,
+      "input_kind": "physical-tokens",
+      "physical_prompt_tokens": 16384,
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+    },
+    "measures": {
+      "glm53-hc-decode-model16k-155-r1": {
+        "prefill_seconds": 86.899924932,
+        "prefill_tokens_per_second": 188.53871292547873,
+        "decode_seconds": 13.21497869,
+        "decode_tokens_per_second": 9.685978540159114,
+        "first_token_seconds": 91.443065678,
+        "total_job_seconds": 106.146095755
+      },
+      "glm53-kda-chunk-model16k-155-r1": {
+        "prefill_seconds": 82.870396996,
+        "prefill_tokens_per_second": 197.70630519352798,
+        "decode_seconds": 13.313600393,
+        "decode_tokens_per_second": 9.614228775207915,
+        "first_token_seconds": 105.027764778,
+        "total_job_seconds": 119.887951709
+      },
+      "glm53-bf16-matrix-model16k-155-r1": {
+        "prefill_seconds": 74.130763142,
+        "prefill_tokens_per_second": 221.01485679590118,
+        "decode_seconds": 16.809666374,
+        "decode_tokens_per_second": 7.614666296886256,
+        "first_token_seconds": 80.744779606,
+        "total_job_seconds": 98.89900053
+      },
+      "glm53-router-matrix-model16k-155-r1": {
+        "prefill_seconds": 68.642213115,
+        "prefill_tokens_per_second": 238.68694286635255,
+        "decode_seconds": 13.175761533,
+        "decode_tokens_per_second": 9.71480848977202,
+        "first_token_seconds": 74.083706299,
+        "total_job_seconds": 88.74635406
+      }
+    },
+    "prefill_rate_gain_percent": 7.99588151070354,
+    "prefill_seconds_saved": 5.488550027000002,
+    "router_parent": {
+      "name": "Original F32 router groups",
+      "calls": 336,
+      "duration_ns": 6527652615,
+      "kernel_sum_percent": 8.85543535311757
+    },
+    "router_candidate": {
+      "name": "Compensated F32 router matrix",
+      "calls": 336,
+      "duration_ns": 712319445,
+      "kernel_sum_percent": 1.0400610679024942
+    },
+    "router_kernel_reduction_percent": 89.08766310016024,
+    "output_comparison": {
+      "exact_IDs": false,
+      "matched_prefix_tokens": 22,
+      "first_difference_index": 22,
+      "candidate_ID_at_difference": 7548,
+      "control_ID_at_difference": 57681,
+      "candidate_tokens": 128,
+      "control_tokens": 128,
+      "same_token_count": true,
+      "same_finish": true,
+      "independent_quality_qualification": false
+    },
+    "projection_invocations": {
+      "prefill": 6458,
+      "prefill_chunks": 8,
+      "prefill_projection_kernel_calls": 6122,
+      "decode_total": 103680,
+      "decode_per_token": 810
+    },
+    "decode_longest": [
+      {
+        "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+        "seconds": 0.003053817,
+        "start_ns": 4939027045543375,
+        "end_ns": 4939027048597192
+      },
+      {
+        "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+        "seconds": 0.00303915,
+        "start_ns": 4939023756508208,
+        "end_ns": 4939023759547358
+      },
+      {
+        "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+        "seconds": 0.003025765,
+        "start_ns": 4939024161073560,
+        "end_ns": 4939024164099325
+      }
+    ],
+    "decode_Q8_kernel_seconds": {
+      "parent": 7.242943318,
+      "candidate": 4.274479942
+    },
+    "hipHostRegister_seconds": {
+      "parent": 5.736167435,
+      "candidate": 3.592332323
+    },
+    "command": {
+      "command": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1100000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/glm53-router-matrix-model16k-155-r1/bench.jsonl"
+      ],
+      "exit_code": 0,
+      "guard_reason": null,
+      "cpu_peak": 94.25,
+      "finished": "2026-10-08T22:08:29.391663+00:00"
+    },
+    "strong_closure": {
+      "at": "2026-10-08T22:08:36.253652+00:00",
+      "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+      "release_sha256": "05668d72e08e5d9063c272098df3bdbb040a1f4c3bd00edafcd10afd231266fa",
+      "supervisor_retired": true,
+      "child_retired": true,
+      "group_retired": true,
+      "kfd_clients": [],
+      "original_lease_free": true,
+      "artifacts_verified": true,
+      "actual_gpu_exit_code": 0
+    }
+  },
+  "host_tests": {
+    "release-host-tests": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-candidate",
+        "-R",
+        "^glm53_(batch_layout|batch_graph|session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-08T22:06:04.614755+00:00",
+      "finished": "2026-10-08T22:06:04.892211+00:00",
+      "exit_code": 0,
+      "GPU_run": false
+    },
+    "sanitized-host-tests": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-host-sanitized",
+        "-R",
+        "^glm53_(batch_layout|batch_graph|session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-08T22:06:07.420888+00:00",
+      "finished": "2026-10-08T22:06:07.847272+00:00",
+      "exit_code": 0,
+      "GPU_run": false
+    },
+    "trace-analyzer-tests": {
+      "argv": [
+        "python3",
+        "tests/glm53_runtime_trace_test.py"
+      ],
+      "started": "2026-10-08T22:05:53.888323+00:00",
+      "finished": "2026-10-08T22:05:53.934391+00:00",
+      "exit_code": 0,
+      "GPU_run": false
+    },
+    "default-off-host-test": {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-default-host",
+        "-R",
+        "^glm53_batch_graph$",
+        "--output-on-failure"
+      ],
+      "started": "2026-10-08T22:06:21.553798+00:00",
+      "finished": "2026-10-08T22:06:21.699583+00:00",
+      "exit_code": 0,
+      "GPU_run": false
+    }
+  },
+  "numerical_operator_tolerance": {
+    "absolute": 8e-05,
+    "relative": 5e-05,
+    "unchanged": true
+  },
+  "quality_qualified": false,
+  "default_option": "OFF",
+  "limits": [
+    "Component top-eight equality on 2066 sampled token rows does not establish full-model route or semantic equality.",
+    "Whole-model candidate differs after22 generated IDs; Kyojin KDA parent remains numerically experimental.",
+    "Very small F32 activation/weight residuals may underflow in BF16; full F32 domain equivalence is not claimed.",
+    "One cold instrumented .155 original16K sample; not a .157 rate or broad context curve.",
+    "DECODE branch is unchanged; prior 2.858804-second Q8 dispatch disappears. Its cause is not established, and no elapsed time/outlier was removed.",
+    "Model registration also varies despite unchanged implementation; no causal gain assigned."
+  ]
+}

@@ -1,0 +1,7 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-executor-clang-sanitized
+    Start 15: glm53_tokenizer
+1/1 Test #15: glm53_tokenizer ..................   Passed    1.51 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.51 sec

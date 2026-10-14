@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-operators-functional-r1-decode-experts",
+  "at": "2026-10-08T12:25:00.437314+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "67196611b1e77494366895420bd0022fed1a63929062903878543c08f35c4a4f"
+}

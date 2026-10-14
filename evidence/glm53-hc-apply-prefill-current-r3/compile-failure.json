@@ -1,0 +1,10 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.build-failure.v1",
+  "command": "cmake --build run/glm53-hc-apply-prefill-current-r1/candidate --target synapse-lie-bench test_glm53_numeric_gpu -j 4",
+  "exit_code": 2,
+  "diagnostic": "hc_batch.hip.inc:263:5: error: expected a for, while, or do-while loop to follow '#pragma unroll'; same diagnostic at line 289.",
+  "cause": "The pragma preceded an if statement, not directly a loop.",
+  "resolution": "Moved the tid guard inside the unrolled loop body; candidate and control HIP builds then passed.",
+  "gpu_fixture_executed": false
+}

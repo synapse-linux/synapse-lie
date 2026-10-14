@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--target",
+    "test_glm53_kda_gpu",
+    "-j2"
+  ],
+  "started": "2026-10-08T10:37:36.399473+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.2879961859434843,
+  "stdout": "[ 13%] Built target lie_glm53_qwen_quant\n[ 60%] Built target lie_glm53\n[ 73%] Built target lie_glm53_qwen_mmq\n[ 86%] Built target lie_glm53_gpu\n[ 93%] Building C object CMakeFiles/test_glm53_kda_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_kda_gpu.c.o\n[100%] Linking HIP executable test_glm53_kda_gpu\n[100%] Built target test_glm53_kda_gpu\n",
+  "stderr": "",
+  "GPU_run": false,
+  "remote_access": false,
+  "model_access": false
+}

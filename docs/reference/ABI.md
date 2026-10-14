@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 5
 
+## GLM53 provider on the current executor contract
+
+The GLM53 provider is rebuilt against executor ABI 5 and generation ABI 3.
+It supports C1 and native RoPE only; unsupported controls fail explicitly.
+AR EOS-ignore advances through a selected stop token; EOS-stop retains its
+actual terminal ID without emitting it. Per-sequence chunk limits may shrink
+below the reserved capacity before the first prefill. MTP terminal observation
+and EOS-ignore remain unsupported. Optional async, vision, steering, state
+transfer and forced-reasoning APIs refuse. See [GLM53 integration](../GLM53-CORE-INTEGRATION.md).
+
+
 ## C17 sequence admission and completed frontiers
 
 `lie/sequence_policy.h` adds an allocation-free, owner-only policy library.

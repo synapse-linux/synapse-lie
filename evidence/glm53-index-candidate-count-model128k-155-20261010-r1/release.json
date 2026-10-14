@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-index-candidate-count-model128k-155-20261010-r1",
+  "at": "2026-10-10T01:30:46.984162+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "ca89acbd4f0dc5cf4b89813ceaae7cb3a07637ba07f2a67f2037278c2d24a3eb"
+}

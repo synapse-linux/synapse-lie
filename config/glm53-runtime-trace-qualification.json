@@ -1,0 +1,168 @@
+{
+  "schema": "synapse-lie.glm53-runtime-trace-qualification.v1",
+  "at": "2026-10-08T14:35:06.561940+00:00",
+  "plan_sha256": "1251dc3f3ed61482f535c8b5566045c53a00ae97b1c5a1c715e34a608638ecb8",
+  "source_checkpoint_at_execution": "26ab0ec510d03b0b5cee209ee9efac44e3214fe2",
+  "same_original_model_and_physical_tokens": true,
+  "same_executable": "7f72b1bf0cc8e400097df5ab795af3713167f65bb339f390b259b9b2a75f28da",
+  "command": {
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/synapse-lie-bench",
+      "--suite",
+      "core",
+      "--model",
+      "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+      "--tokens-file",
+      "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json",
+      "--context",
+      "4096",
+      "--chunk",
+      "2048",
+      "--users",
+      "1",
+      "--tg",
+      "128",
+      "--warmups",
+      "0",
+      "--repetitions",
+      "1",
+      "--timeout-ms",
+      "1100000",
+      "--kv-cache-ram-mb",
+      "0",
+      "--output",
+      "evidence/glm53-runtime-trace-155-r1/bench.jsonl"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "cpu_peak": 94.125,
+    "finished": "2026-10-08T14:19:22.692417+00:00"
+  },
+  "strong_closure": {
+    "at": "2026-10-08T14:20:31.420438+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "59a9baa073d56b3f6c4389a2aa7d9c22bbb154527726576075e8837cfdf56770",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "attribution_sha256": "7d722588ecc1f68bc57f0696bccaba94e3b1cf2b67f1d73601814e849445033a",
+  "analyzer_sha256": "e2253f93e73792c9278eccf7e5044cef9db9a2bab586471bf1d95238b35db056",
+  "raw_artifacts": {
+    "evidence/glm53-runtime-trace-155-r1/preflight.json": "6bec4021b0cd0c1a93bde0cd79eb3881fc631879c13c43c372fc3037a9cf7693",
+    "evidence/glm53-runtime-trace-155-r1/admission.json": "d58c1cbed5a2b2ada4cc864459434b6a7e20dda587078da33010c428ab5cb18b",
+    "evidence/glm53-runtime-trace-155-r1/command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-runtime-trace-155-r1/command.stderr": "01d42afc166d6f88e51ab0274be26698d6f8d2865c0471c3d9efa80901b8ecb1",
+    "evidence/glm53-runtime-trace-155-r1/child.json": "5c91f0b821c2e3e72abae9d950c448c18e8496f4366f77c6e6981780a171f8ee",
+    "evidence/glm53-runtime-trace-155-r1/bench.jsonl": "4b455333cbadb1ebbb41c4a0862e32c94f43362521105922ac4ea35f902d0942",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_kernel_stats.csv": "612235878810d84d260810e5375e0b94002992064429f6472b63767432dedf6a",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_kernel_trace.csv": "07bb185ba4843a8386febd573e41d1fddb1ef3b97bcfced760739fa24d26659a",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_hip_api_stats.csv": "6b961bebef88120dea0b6900000a2affd901ac19ac65c8f2dcbee24970ddf284",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_hip_api_trace.csv": "b39daea682e2d53313d6c3d7d72952444156d38e74708fbd3c02bdeea5d8cfd3",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_memory_copy_stats.csv": "555d26ff881527eb42151d6fd633b29bb87d6ec0a8a91e3a91743dad606dae0e",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_memory_copy_trace.csv": "9e4169edb0fc9719512e467a1911bfe840147fe6f518ebda500364ca0ce4447c",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_memory_allocation_stats.csv": "c6158d0b6c332634afe11f6a1a6b05ce689470d09b0531b53006de62c8280887",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_memory_allocation_trace.csv": "6ff31a108030cf4b790642d3a40561122d92cbbe31e216f8f03ac827c85fbbda",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "evidence/glm53-runtime-trace-155-r1/glm53-trace_domain_stats.csv": "55006b9315fc5dc376a2cd1226b2997320e588238b7d2673c99f7290361de280",
+    "evidence/glm53-runtime-trace-155-r1/command.json": "945a8eca1bc044f9ad6afea63dc48e79eaa1a88cca5d37e588979debb5232487",
+    "evidence/glm53-runtime-trace-155-r1/postflight.json": "84dc7edb06eb732e22816de72b70ed8c6ae6af85e03bef43467c9e24d49d3b09",
+    "evidence/glm53-runtime-trace-155-r1/collection.json": "c98f56d37404ce8e24306c569f2a4bf72dc252977468d1877691f6dc300aa6d8",
+    "evidence/glm53-runtime-trace-155-r1/release.json": "59a9baa073d56b3f6c4389a2aa7d9c22bbb154527726576075e8837cfdf56770",
+    "evidence/glm53-runtime-trace-155-r1/strong-closure.json": "caae67184765b10c9654680386e7159f0817f3c776a2f258364147871db964bb"
+  },
+  "archive_manifest_sha256": "81f017d352a059ccdf6b3e250bf463ce93f3714c39f72bd06a458ba62f2829ab",
+  "preparation_artifacts": {
+    "evidence/glm53-runtime-trace-155-r1-preparation/host-metadata.json": "48ee9a9a6c5f33d7362ef21480733de0143e09a6426b03141185553b64c10a86",
+    "evidence/glm53-runtime-trace-155-r1-preparation/global-preflight.json": "95186cd3ed69dcd18d61eb3d44a66d9ce916d45cd6a78888632bf061418449cb",
+    "evidence/glm53-runtime-trace-155-r1-preparation/analysis.stdout": "428ea8bd69df5be36a492b383bd14f8a0a03bc2eb304a065761d21e9d77866ae",
+    "evidence/glm53-runtime-trace-155-r1-preparation/analysis.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-runtime-trace-155-r1-preparation/analysis-command.json": "6880076fac7d54efe5f2f90cfc4f6d0826d695564097add61b740a15633f7a31",
+    "evidence/glm53-runtime-trace-155-r1-preparation/notifications-and-terminal.json": "c3986fec572b8a7c7b5ce5cd5e71b39fcc2d81d86aea946d0077912a42f1e01c",
+    "evidence/glm53-runtime-trace-155-r1-preparation/analysis-reader-failure.json": "9a48d20339c63b96ac0a1c9f67f60b55640ec513c3c9addc5d06e4564ff74e4f",
+    "evidence/glm53-runtime-trace-155-r1-preparation/read-only-discovery-failures.json": "4446e018af6f2bec0432b426ab7d714604df9605f4ba81e40ed0d30daf4aaddc",
+    "evidence/glm53-runtime-trace-155-r1-preparation/read-only-discovery-failures.initial.json": "d8384a1bb82627daf76f3513d087aab313f5aa93d16f2730df71a155cd761c09",
+    "evidence/glm53-runtime-trace-155-r1-preparation/configure-host-only.stdout": "34a3a95847c5d687ed7db905c586a13d9697531ed809e712b412f72213ea230a",
+    "evidence/glm53-runtime-trace-155-r1-preparation/configure-host-only.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-runtime-trace-155-r1-preparation/new-host-checks.json": "a64f701926bd1136e6eadc0173137f6f4e9b6c3ca9bc9e8073f70cac03ee1948",
+    "evidence/glm53-runtime-trace-155-r1-preparation/new-ctest.stdout": "3d76e0e6d4596cdf5e3d1893c3b471be9451518632f4f69d000e5eb1fab68451",
+    "evidence/glm53-runtime-trace-155-r1-preparation/new-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-runtime-trace-155-r1-preparation/plan-preparation.py": "379d2359c3698d14ebe8dc1a40681c0d72de2de427688c7b26e50cff3117f401",
+    "evidence/glm53-runtime-trace-155-r1-preparation/preflight.py": "f4f8fbb1b1ffc4cd23fed0b7502e9851f1dbcd9f71045dc5b38ef562253b2acf",
+    "evidence/glm53-runtime-trace-155-r1-preparation/artifact-preparation.py": "e84b8ad3e5062d235df84ee0c17fefe23d5bb918a0fe4357067d7906d21b2c0f",
+    "evidence/glm53-runtime-trace-155-r1-preparation/post-documentation-verification.json": "f1573e652ad7cc51fb370ea07231c99207ef69355370fdb7e4c297bd95d25de9",
+    "evidence/glm53-runtime-trace-155-r1-preparation/staged-whitespace.initial.stdout": "637b977656b4ac1fe735c59bbc9466b6596487092a562e53f38d4ac1ed75233a",
+    "evidence/glm53-runtime-trace-155-r1-preparation/staged-whitespace.initial.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-runtime-trace-155-r1-preparation/derived-figure.initial.csv": "42ad5e82faee81ffad0e285ce983d73601868a98c4752a4925e3eb46311a6750",
+    "evidence/glm53-runtime-trace-155-r1-preparation/derived-figure.initial.svg": "367a906c56ef894878e5a0b2df275cdc6e25bf4255c82c394c6d4b27da01e1fe",
+    "evidence/glm53-runtime-trace-155-r1-preparation/whitespace-correction.json": "d8d77d4d2f3405ba34ab481910bc52d92571d356b65e507e539f136e6e39eb7e"
+  },
+  "performance_qualified": false,
+  "quality_neutrality_qualified": false,
+  "runtime_numerical_changed": false,
+  "profiling_only": true,
+  "discovery_metadata_correction_preserved": true,
+  "native_runtime_source_changed": false,
+  "new_offline_test": {
+    "ctest_exit_code": 0,
+    "Python_cases": 4,
+    "GPU": false,
+    "ASan_applicability": "No native lifetime/parser/metrics ABI source changed; offline Python is not sanitized"
+  },
+  "post_documentation_source_verification": {
+    "at": "2026-10-08T14:38:46.362994+00:00",
+    "actual_exit_code": 0,
+    "source_at_execution_verified": 451,
+    "unchanged_current_sources": 447,
+    "documentation_build_definition_verified_at_execution_checkpoint": [
+      "cmake/glm53/CMakeLists.txt",
+      "docs/GLM53-Q2-REUSE-AUDIT.md",
+      "README.md",
+      "docs/PROGRESS.md"
+    ],
+    "runtime_numerical_benchmark_unchanged": true,
+    "executable_unchanged": true,
+    "original_CSVs_retained_and_gzip_hashes_verified": true,
+    "attribution_raw_hashes_verified": true,
+    "new_offline_CTest": {
+      "ctest_exit_code": 0,
+      "Python_cases": 4,
+      "GPU": false,
+      "ASan_applicability": "No native lifetime/parser/metrics ABI source changed; offline Python is not sanitized"
+    },
+    "GPU_rerun": false
+  },
+  "documentation_artifacts": {
+    "docs/GLM53-RUNTIME-ATTRIBUTION.md": "8f6a294dc76258b201764b89a4e47ef46a7c38b2edff3672d5bef45472b4647d",
+    "docs/figures/glm53-runtime-attribution-155-r1.csv": "cdd3375e7f2b0173363ab0db9ed4072e1ecfd122afbd1f37ff4914f4dec16c0b",
+    "docs/figures/glm53-runtime-attribution-155-r1.svg": "6622bdafcffbce332d7fc676de81db2ca2b6b58fe9e18b8527c332f43e0c0e9b",
+    "docs/figures/glm53-runtime-attribution-155-r1.png": "122ddf4b52b85d51012ea296c00fe539839d24db0a6ba081483ddd56bdbb958f"
+  },
+  "whitespace_verification": {
+    "initial_check_actual_exit_code": 2,
+    "causes": [
+      "Default csv writer CRLF",
+      "Matplotlib SVG path trailing spaces",
+      "Original retained output terminates with a literal space at generated token boundary"
+    ],
+    "derived_files_normalized": [
+      {
+        "path": "docs/figures/glm53-runtime-attribution-155-r1.csv",
+        "derived_only": true,
+        "semantic_tokens_unchanged": true
+      },
+      {
+        "path": "docs/figures/glm53-runtime-attribution-155-r1.svg",
+        "derived_only": true,
+        "semantic_tokens_unchanged": true
+      }
+    ],
+    "original_GPU_model_output_kept_byte_exact": true,
+    "scoped_source_check_excludes_raw_evidence": true,
+    "GPU_replayed": false
+  }
+}

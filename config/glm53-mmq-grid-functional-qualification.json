@@ -1,0 +1,101 @@
+{
+  "schema": "synapse-lie.glm53-mmq-grid-qualification.v1",
+  "at": "2026-10-08T15:38:43.899883+00:00",
+  "plan": "config/glm53-mmq-grid-functional-155-r1-plan.json",
+  "plan_sha256": "1f293a68956ed96a20892194f582c08d2803f80d2e913da5b1fd0854c89e7da2",
+  "host": "192.168.5.155",
+  "cases": [
+    {
+      "event": "routed_grid_case",
+      "case": 0,
+      "tokens": 65,
+      "tile_columns": 16,
+      "pattern": 1,
+      "full_output_equal": true
+    },
+    {
+      "event": "routed_grid_case",
+      "case": 1,
+      "tokens": 257,
+      "tile_columns": 32,
+      "pattern": 2,
+      "full_output_equal": true
+    },
+    {
+      "event": "routed_grid_case",
+      "case": 2,
+      "tokens": 257,
+      "tile_columns": 64,
+      "pattern": 3,
+      "full_output_equal": true
+    },
+    {
+      "event": "routed_grid_case",
+      "case": 3,
+      "tokens": 2048,
+      "tile_columns": 80,
+      "pattern": 1,
+      "full_output_equal": true
+    },
+    {
+      "event": "routed_grid_case",
+      "case": 4,
+      "tokens": 257,
+      "actual_IQ2_gate_up_Q2_down_geometry": true,
+      "skewed_repeated_IDs": true,
+      "full_output_equal": true
+    },
+    {
+      "event": "routed_grid_case",
+      "case": 5,
+      "tokens": 2048,
+      "actual_IQ2_gate_up_Q2_down_geometry": true,
+      "full_output_equal": true
+    }
+  ],
+  "summary": {
+    "checks": 490433320,
+    "mmq_routed_grid_cap": 4,
+    "cases": 6,
+    "full_grid_reference": true,
+    "max_sampled_abs_error": 4.965604561979475e-07,
+    "original_weights": false,
+    "model_forward": false,
+    "pass": true
+  },
+  "checks_are_element_and_guard_assertions_not_quality_samples": true,
+  "full_grid_control_retained": true,
+  "selected_numerical_bodies_unchanged": true,
+  "frozen_sources_verified": 101,
+  "actual_child_exit_code": 0,
+  "actual_runner_exit_code": 0,
+  "CPU_peak_celsius": 71.0,
+  "strong_closure": {
+    "at": "2026-10-08T15:36:30.267614+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "dfb4ffb8c748d8bcdeb862678b4a1b9a957ffd725c716f457fc508904b51a7bb",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "focused_CTest": {
+    "Release": "1/1",
+    "native_ASan_UBSan_LSan": "1/1",
+    "actual_exit_codes": [
+      0,
+      0
+    ],
+    "canonical_plans": 60,
+    "bucket_geometries": 420,
+    "all_tiles_exactly_once": true
+  },
+  "all4_final_notifications_sent": true,
+  "original_weights": false,
+  "independent_model_quality": false,
+  "model_performance_qualification": false,
+  "goal_met": false
+}

@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "gpu_lease_acquired": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": "Direct user authorization to continue phase-specific GLM checks on .157 when free; Q2 r11 exact release and KFD-empty state independently observed read-only before this frozen window. No peer process termination or foreign access.",
+  "plan_sha256": "9ca61052aaa2eb498d93070a37969166887ff988806dbd15bc86ea0e32374521",
+  "run_id": "glm53-phase-prefill-highctx-157-20261011-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "user_authorization": {
+    "basis": "Direct user instruction: continue the GLM phase-route checks on .157 when free, comparing prefill routing at 16K and 128K while holding the decode route fixed.",
+    "explicit": true,
+    "plan_sha256": "9ca61052aaa2eb498d93070a37969166887ff988806dbd15bc86ea0e32374521",
+    "run_id": "glm53-phase-prefill-highctx-157-20261011-r1",
+    "scope": "Exactly four frozen C1 requests using two already-built binaries and two saved physical-ID files. Fresh five-original-FD admission before stage; runtime checks; stop first failure; collection/hash/review/closure/release. No future grant."
+  }
+}

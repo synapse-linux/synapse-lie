@@ -1,0 +1,14 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.coordination-nonuse-delivery.v1",
+  "plan": "halo-q2-gufo-register-block-20261012-r1",
+  "manifest_sha256": "b573c8b7011c79a7243f6d7a4a77c4098b64eead3af2d4e2c3a9f38ee6930f96",
+  "declaration": "evidence/coordination/halo-q2-gufo-register-block-20261012-r1-glm-exact-non-use.txt",
+  "declaration_sha256": "85964ed48741c77085020101a4567cd9fddb21dc76a1c55ac01b82631b961ac6",
+  "recipient_thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "transport": "codex queue",
+  "exit_code": 1,
+  "result": "Delivery failed before submission: codex could not initialize its local SQLite state database because /home/paperboy/.codex/state_5.sqlite is read-only.",
+  "no_retry": true,
+  "future_grant": false
+}

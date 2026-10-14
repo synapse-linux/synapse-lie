@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-10T16:38:45.438682+00:00",
+  "gpu_masked": true,
+  "commands": [
+    {
+      "argv": [
+        "cmake",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-mmq-candidate",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_GLM53_Q8_DECODE_PIPELINE=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-candidate",
+        "--target",
+        "synapse-lie-bench",
+        "test_glm53_numeric_gpu",
+        "test_glm53_batch_graph",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "-j",
+        "4"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "saved": {
+    ".deps/glm53-q8-decode-pipeline-20261010-r1/synapse-lie-bench": "37e2e36489fd635deeefa36383282a9e9904a75005c8b81d95b893c44c6b622f",
+    ".deps/glm53-q8-decode-pipeline-20261010-r1/test_glm53_numeric_gpu": "5b0449c76975a1656e879e452017bea0f6f00d89a8ddb97927bfcb7048dc7e96",
+    ".deps/glm53-q8-decode-pipeline-20261010-r1/CMakeCache.txt": "47ff59cdc8cd889df76b3a57a95cfb018c98de9a82039cc08a3302a73e0a198f"
+  }
+}

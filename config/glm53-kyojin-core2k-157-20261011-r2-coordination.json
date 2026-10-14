@@ -1,0 +1,14 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-window-coordination.v2",
+  "run_id": "glm53-kyojin-core2k-157-20261011-r2",
+  "plan_sha256": "4d4e362d53ee9b8a5c24db0d402ab6af830047645328e22b1560ce641d2acefd",
+  "user_authorization": {
+    "explicit": true,
+    "run_id": "glm53-kyojin-core2k-157-20261011-r2",
+    "plan_sha256": "4d4e362d53ee9b8a5c24db0d402ab6af830047645328e22b1560ce641d2acefd",
+    "basis": "User instructed to proceed with the performance test on .157 and clarified that the two other referenced workloads are not using .157.",
+    "scope": "Exactly the one unchanged canonical Q2 C1 request defined by this plan; no future grant."
+  },
+  "reused_peer_declarations": []
+}

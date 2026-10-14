@@ -1,0 +1,873 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-canonical-core-integration.v1",
+  "recorded_at_utc": "2026-10-14T02:06:59.797050+00:00",
+  "integration_branch": "feature/integrate-glm53-core",
+  "parents": {
+    "develop": "60686141bbc9af2287b46dc83a7f72703efae45f",
+    "glm53": "153f6bafef0e39b92c91b783b20a23af2a022d2e"
+  },
+  "scope": "Local source integration, GPU-masked host fixtures, ASan/UBSan, HIP product compilation and build-info only. No original-weight inference, throughput, GPU qualification, publication or deployment.",
+  "outcome": "Focused integration checks pass. General suite retains three independently reproduced develop failures; full-suite green is not claimed.",
+  "source_audit": {
+    "checked_at_utc": "2026-10-14T02:05:24.721070+00:00",
+    "source_worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez",
+    "source_head": "153f6bafef0e39b92c91b783b20a23af2a022d2e",
+    "source_clean": true,
+    "staged_changes": "",
+    "unstaged_changes": "",
+    "hidden_index_flags": [],
+    "ignored_source_tree_files": 69,
+    "ignored_non_pycache": [],
+    "glm_stash_found": false,
+    "all_stashes": [
+      "stash@{0} eb10d1d6edd299a21311eadc6787c8e016cc269e On feature/context-million-openai: WIP finite schema values; isolated from Point GPU checkpoint 1bff953",
+      "stash@{1} 50ebdc6283d537573b186c5fe859b220404d784c On feature/openai-reactive-api: openai-reactive-api preliminary extension before native-tools base alignment"
+    ],
+    "other_worktree_pending_glm_source": false,
+    "detail_receipt": "evidence/glm53-core-integration-20261014/glm-uncommitted-audit.json",
+    "detail_sha256": "cf6e6237a7d164962347a36e88ce0d46456c3acc46e737ed1e5ae88f1ae5f9f4",
+    "last_committed_experiment": {
+      "patch": "experiments/glm53-iq2-live8-only.patch",
+      "status": "Unapplied, object-only, no original-model qualification",
+      "source_commit": "153f6bafef0e39b92c91b783b20a23af2a022d2e"
+    }
+  },
+  "integration_checks": {
+    "provider_identity_equal": true,
+    "build_id": "glm53-shared-core-cfg6cf90bec4ae8",
+    "profile_sha256": "6cf90bec4ae8fc87dcaae0e06207dd7579ce36915a85df8a22d8652a25f7bfda",
+    "numerical_and_graph_sources_compared": 74,
+    "changes_from_glm_source": [
+      "src/models/glm53/capabilities.c",
+      "src/models/glm53/executor.c"
+    ],
+    "kernel_profile_unchanged": true,
+    "frozen_worker_in_product_builds": false,
+    "legacy_entry_same_profile": true,
+    "binary_sha256": {
+      "synapse-lie-bench": "43b45fd0fd077d7989bd6aead4f5f91f60e96b2ed464088dbe5445d4c00c98e2",
+      "synapse-lie-server": "214cd816f1f4ad8bc27599a230319f76bdb0d6b6f7dcc21a7d53cda6863dd2cd"
+    },
+    "model_inference_performed": false,
+    "gpu_access_performed": false
+  },
+  "validation": {
+    "host_focused": {
+      "label": "host-final-focused",
+      "passed": 25,
+      "failed": 0
+    },
+    "asan_ubsan_focused": {
+      "label": "asan-final-focused",
+      "passed": 33,
+      "failed": 0,
+      "leak_detection": false
+    },
+    "general_host_suite_after_socket_rerun": {
+      "passed": 146,
+      "failed": 3,
+      "skipped": 2,
+      "total": 151,
+      "labels": [
+        "host-suite",
+        "host-socket-recheck"
+      ],
+      "full_suite_passed": false
+    },
+    "known_develop_failures": {
+      "baseline_label": "baseline-existing-failures",
+      "baseline_exit_code": 8,
+      "tests": [
+        {
+          "name": "steering-core-aligned-admission-text-ram-ssd",
+          "failure": "test_steering_core.c:206 expected decode_batches and decode_batch_rows >= 2"
+        },
+        {
+          "name": "steering-core-kvc-admission-text-ram-ssd",
+          "failure": "test_steering_core.c:206 expected decode_batches and decode_batch_rows >= 2"
+        },
+        {
+          "name": "prefill-http-runtime",
+          "failure": "Prometheus sample grammar/bound parser failure"
+        }
+      ],
+      "source_equivalence": [
+        {
+          "path": "src/worker.c",
+          "identical_to_develop": true,
+          "sha256": "0dede6d7bc3ba766626fc629ed7f753fcdf8f12119b1c7fd6ef3a9b7e2be5dd1"
+        },
+        {
+          "path": "src/scheduler.c",
+          "identical_to_develop": true,
+          "sha256": "e0ac0906a4fec9d5f30948ee182ee2928b726117aad312e449764172f14fa96c"
+        },
+        {
+          "path": "src/inference.c",
+          "identical_to_develop": true,
+          "sha256": "da9b2eb5b53161422e3ba122208f6a5d5be1bd4c3093120da0685b6e345ea62b"
+        },
+        {
+          "path": "tests/fake_executor.c",
+          "identical_to_develop": true,
+          "sha256": "3608af873b4451ad8bebdd4757352a0a348101bbee389a62d53f6046d46e1c57"
+        },
+        {
+          "path": "tests/test_steering_core.c",
+          "identical_to_develop": true,
+          "sha256": "e28a8c0c7b4deb2c4967473366c03c81d76e3d2ab1271237272bdbcdddf4a109"
+        },
+        {
+          "path": "tests/test_prefill_http.c",
+          "identical_to_develop": true,
+          "sha256": "0dcb755e743f077454c68f556cf49b8b1f9a40790c40c81cd152dd6e04297d44"
+        },
+        {
+          "path": "src/server.c",
+          "identical_to_develop": true,
+          "sha256": "9ad031cb4156548ff31d88046305c5a2132f0b964ea294b0e061c370bf3639cd"
+        }
+      ]
+    },
+    "sandbox_recheck": "Initial loopback restrictions caused additional failures; allowed local ephemeral-loopback rerun removed those failures without source edits.",
+    "hip_products": [
+      "synapse-lie-bench",
+      "synapse-lie-server"
+    ],
+    "hip_architecture": "gfx1151",
+    "hip_build_label": "hip-products-build-v3",
+    "legacy_entry_configures_canonical_core": true,
+    "staged_whitespace": {
+      "exit_code": 2,
+      "policy": "Preserve byte-identical frozen port and historical CSV/evidence files; no normalization of hashed artifacts. Own integration diff check passed before staging.",
+      "paths": [
+        {
+          "path": ".deps/glm53-qwen-routed-kernels-v1/routed-original.inc",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": ".deps/glm53-qwen-routed-kernels-v1/scaled-rows.inc",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "docs/figures/glm53-all-kernel-roadmap-20261012.csv",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "docs/figures/glm53-hc-fused-decode-screens-20261012.svg",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-bf16-lossless-isolated-build-r1/configure.stderr",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-bf16-lossless-isolated-build-r1/control-configure.stderr",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-decode-index-r1-preparation/artifact-script.py",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-decode-index-r1-preparation/build-script.py",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-decode-index-r1-preparation/model-prepare-script.py",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-decode-index-r1-preparation/plot-script.py",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-decode-index-r1-preparation/synthetic-prepare-script.py",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-existing-bench-input-16384-r1/rendered.txt",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-existing-bench-input-16384-r1/user.txt",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-full-shapes-preparation-r1/candidate-host-flags.make",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-full-shapes-preparation-r1/sanitized-host-flags.make",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-hc-split-collapse-decode-r1/build.md",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-iq2-wave-pipeline-local-r2/source.patch",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-oct11-profile-core16k-157-20261012-r3/ssh.stderr",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-operators-functional-155-preparation-r1/controller.py",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-optimized-model-functional-155-r1-preparation/retained-q8-output.txt",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-qwen-routed-r1-preparation/numerical-adaptation.diff",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-runtime-trace-155-r1-preparation/derived-figure.initial.csv",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-runtime-trace-155-r1-preparation/derived-figure.initial.svg",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "evidence/glm53-runtime-trace-155-r1-preparation/staged-whitespace.initial.stdout",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "src/models/glm53/kda_kernel.hip.inc",
+          "unchanged_from_glm": true
+        },
+        {
+          "path": "src/models/glm53/qwen_dense_body.hip.inc",
+          "unchanged_from_glm": true
+        }
+      ],
+      "log": "evidence/glm53-core-integration-20261014/staged-whitespace-check.log",
+      "log_sha256": "133ffdc0aaa89e7f6d263a408d47ff05ce27c45633acbc94bbf5f44b2618a3b3"
+    }
+  },
+  "conflicts": {
+    "develop": "60686141bbc9af2287b46dc83a7f72703efae45f",
+    "glm": "153f6bafef0e39b92c91b783b20a23af2a022d2e",
+    "records": [
+      {
+        "path": ".gitignore",
+        "develop_sha256": "10b4a3648c33d6400d969f1e2e5702e75b18d4666ee0b63e0fbb888ff9623d34",
+        "glm_sha256": "fdf5481ef8ab78015068e7a4fe12f69d9102c2800353c688897e6063eef90a13",
+        "initial_resolution_sha256": "659f1cfd51ccef211d6bc938ef7203f92062095e6c0603f22a8c3e2367c68971",
+        "final_integration_sha256": "659f1cfd51ccef211d6bc938ef7203f92062095e6c0603f22a8c3e2367c68971"
+      },
+      {
+        "path": "README.md",
+        "develop_sha256": "e6e017f27df5b92ec3912ab4629c2a10d98534ed297300612f644e2e1fdcbed1",
+        "glm_sha256": "c05b6f55c6c9027fed43b654eb63b4266e3e70df881721348d4235c6eac31dc1",
+        "initial_resolution_sha256": "e6e017f27df5b92ec3912ab4629c2a10d98534ed297300612f644e2e1fdcbed1",
+        "final_integration_sha256": "bf7379de3fdf0d37d99e3282f9ed7d047e3b51fdc907ebaae82e1c273e148043"
+      },
+      {
+        "path": "docs/COORDINATION.md",
+        "develop_sha256": "be8480aaee578bb5510a6a64301f61ba3e68965a56470e1fed4f884a31a7f895",
+        "glm_sha256": "315540d338df52a4abf578317316ac702f989bac349c0699956aa3b3d3317b1c",
+        "initial_resolution_sha256": "be8480aaee578bb5510a6a64301f61ba3e68965a56470e1fed4f884a31a7f895",
+        "final_integration_sha256": "be8480aaee578bb5510a6a64301f61ba3e68965a56470e1fed4f884a31a7f895"
+      },
+      {
+        "path": "docs/PROGRESS.md",
+        "develop_sha256": "b999cbaba7f6e41e52bb365f3083044806978f057b4e4338ec24a9b7821739c0",
+        "glm_sha256": "2dc9c96ed5a34bfcb59a7035f92e5e531a9c614893d1e12f1b0fb71c5105aed4",
+        "initial_resolution_sha256": "b999cbaba7f6e41e52bb365f3083044806978f057b4e4338ec24a9b7821739c0",
+        "final_integration_sha256": "e4756295bc180831746aacb885f20dc7e9ed5796a25be1b09fc09f4b6c7f9d42"
+      },
+      {
+        "path": "include/lie/executor.h",
+        "develop_sha256": "70037735de2695f562ff10712dd4185b11b3655bc0cd269a5f13f0cbc6eca890",
+        "glm_sha256": "f5e256c3175544480a06a733ea2a24036bad41a0b3479aa10f12fd1dc64525bb",
+        "initial_resolution_sha256": "70037735de2695f562ff10712dd4185b11b3655bc0cd269a5f13f0cbc6eca890",
+        "final_integration_sha256": "70037735de2695f562ff10712dd4185b11b3655bc0cd269a5f13f0cbc6eca890"
+      },
+      {
+        "path": "include/lie/mtp.h",
+        "develop_sha256": "fd8076e1df0aba28827a4f1e3b55e9f76c31797f1bdbd35b1715d4b29b3bd372",
+        "glm_sha256": "4de145ab1ba31712be7dd36083886d3ae5d66795c4a13e29df92ae4c2bef05dc",
+        "initial_resolution_sha256": "fd8076e1df0aba28827a4f1e3b55e9f76c31797f1bdbd35b1715d4b29b3bd372",
+        "final_integration_sha256": "fd8076e1df0aba28827a4f1e3b55e9f76c31797f1bdbd35b1715d4b29b3bd372"
+      },
+      {
+        "path": "include/lie/state.h",
+        "develop_sha256": "2b1e1733ec114b69ac84bdbf25a0dc2d4b51812a30b299c3d671e9c56259a815",
+        "glm_sha256": "d1ce59fab5b72dc8e23e7d3cdcc99676c0c51389516fc92818bbc1a8e880605a",
+        "initial_resolution_sha256": "2b1e1733ec114b69ac84bdbf25a0dc2d4b51812a30b299c3d671e9c56259a815",
+        "final_integration_sha256": "2b1e1733ec114b69ac84bdbf25a0dc2d4b51812a30b299c3d671e9c56259a815"
+      },
+      {
+        "path": "src/state_internal.h",
+        "develop_sha256": "0b6b203224dba52fa1462c4f24992352480dead38cb28f423aaf7c1b47382d46",
+        "glm_sha256": "c9d2b3db1ee2a3f22c33155a2fb9d6e80f4e832d45af77d3e57713e7e4e70546",
+        "initial_resolution_sha256": "0b6b203224dba52fa1462c4f24992352480dead38cb28f423aaf7c1b47382d46",
+        "final_integration_sha256": "0b6b203224dba52fa1462c4f24992352480dead38cb28f423aaf7c1b47382d46"
+      },
+      {
+        "path": "src/state_layout.c",
+        "develop_sha256": "751f90b93e467ec138bf7bdf1e7419c1446c63f7b6115459168895d0232977f7",
+        "glm_sha256": "c6e7d7a0b1ca98f618e42c6bf09df66075b3b6f2e401c82f38bf5567090c156c",
+        "initial_resolution_sha256": "751f90b93e467ec138bf7bdf1e7419c1446c63f7b6115459168895d0232977f7",
+        "final_integration_sha256": "751f90b93e467ec138bf7bdf1e7419c1446c63f7b6115459168895d0232977f7"
+      },
+      {
+        "path": "third_party/README.md",
+        "develop_sha256": "d60461e1a5ed91797d796c3516de3513f8335e4b7820d78ba8d394b021e854d3",
+        "glm_sha256": "88873d51561b63e53afd7acf290fe5cedeea9e2f36142c452cc46a8c45688020",
+        "initial_resolution_sha256": "8522390c797066aed9b0b8151eb40de6f8f93f0b51a63352d3e30f864817d9a4",
+        "final_integration_sha256": "8522390c797066aed9b0b8151eb40de6f8f93f0b51a63352d3e30f864817d9a4"
+      },
+      {
+        "path": "config/glm53-flash-integration-fork-plan.json",
+        "develop_sha256": "15b8134ab5cb57aa1ec9d42166ce548efdddc710826e97d5b0b4c6b16250004e",
+        "glm_sha256": "1c2d93afb2727aad32f8c682e4d7b42a80e87b73cd1517591b5427efd923ea2a",
+        "initial_resolution_sha256": "1c2d93afb2727aad32f8c682e4d7b42a80e87b73cd1517591b5427efd923ea2a",
+        "final_integration_sha256": "1c2d93afb2727aad32f8c682e4d7b42a80e87b73cd1517591b5427efd923ea2a"
+      }
+    ],
+    "initial_merge_error": "default sandbox denied ORIG_HEAD.lock; escalated local merge returned 1 for recorded conflicts"
+  },
+  "commands": [
+    {
+      "label": "asan-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-asan",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 19.097,
+      "gpu_visibility": "masked",
+      "log": "asan-build.log",
+      "log_sha256": "5f32afee1e423ec544bd47de4ca419b95a79488964ae67843a8581c6ba01da27"
+    },
+    {
+      "label": "asan-configure-v2",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/glm-asan",
+        "-G",
+        "Ninja",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-DLIE_GLM53_HIP=OFF",
+        "-DLIE_GLM53_BENCH=OFF",
+        "-DLIE_GLM53_HOST_TESTS=ON",
+        "-DLIE_SANITIZERS=ON",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.777,
+      "gpu_visibility": "masked",
+      "log": "asan-configure-v2.log",
+      "log_sha256": "4c9f1ed83158b826ef4bb876095785f8a9420e5b4e8d747f0a129bb9d209b871"
+    },
+    {
+      "label": "asan-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/glm-asan",
+        "-G",
+        "Ninja",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-DLIE_GLM53_HIP=OFF",
+        "-DLIE_GLM53_BENCH=OFF",
+        "-DLIE_GLM53_HOST_TESTS=ON",
+        "-DLIE_SANITIZERS=ON",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 0.157,
+      "gpu_visibility": "masked",
+      "log": "asan-configure.log",
+      "log_sha256": "392fdfc3288d045692a1ad0aaec4543151b55f4d9e7f4372d3308262c97f2b2f"
+    },
+    {
+      "label": "asan-final-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-asan",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.641,
+      "gpu_visibility": "masked",
+      "log": "asan-final-build.log",
+      "log_sha256": "b97761b09ed0d72c84abcf3d2927e697c8de610d2133718697de828027ec8046"
+    },
+    {
+      "label": "asan-final-focused",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/glm-asan",
+        "--output-on-failure",
+        "-R",
+        "glm53|gguf|executor-c-layout|core-prefill|state-components|worker-executor|metrics|reactive-flow|core-headless"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 10.469,
+      "gpu_visibility": "masked",
+      "log": "asan-final-focused.log",
+      "log_sha256": "1ab06b04d03d5d03a767a60533b88280f42b31f980236f23901999cf8c5a71c2"
+    },
+    {
+      "label": "asan-focused",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/glm-asan",
+        "--output-on-failure",
+        "-R",
+        "glm53|gguf|executor-c-layout|core-prefill|state-components|worker-executor|metrics|reactive-flow|core-headless",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.773,
+      "gpu_visibility": "masked",
+      "log": "asan-focused.log",
+      "log_sha256": "f5f82324b4f4f541f30fa0add8c59c272feb1a4960c99c9cbce970c46fbda190"
+    },
+    {
+      "label": "baseline-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "/tmp/lie-glm-merge-baseline-20261014",
+        "--target",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-prefill-http",
+        "test-synthetic-server",
+        "synapse-lie-monitor",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.847,
+      "gpu_visibility": "masked",
+      "log": "baseline-build.log",
+      "log_sha256": "7c17c41f02706feb5cdeb8c14eba4bad702e57af27771d5664f76e708f0eb71f"
+    },
+    {
+      "label": "baseline-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/develop-integration",
+        "-B",
+        "/tmp/lie-glm-merge-baseline-20261014",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.774,
+      "gpu_visibility": "masked",
+      "log": "baseline-configure.log",
+      "log_sha256": "84ea2772c890a18808d01422629ec15ab02782dc0a0f2aa64c6c6e4f5db8bb61"
+    },
+    {
+      "label": "baseline-existing-failures",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "/tmp/lie-glm-merge-baseline-20261014",
+        "--output-on-failure",
+        "-R",
+        "steering-core-(aligned|kvc)|prefill-http-runtime",
+        "--parallel",
+        "1"
+      ],
+      "exit_code": 8,
+      "wall_seconds": 0.336,
+      "gpu_visibility": "masked",
+      "log": "baseline-existing-failures.log",
+      "log_sha256": "63a16ce1a5f64638485d383df60c60c2c8575694124a1140a82dcbde8a81f765"
+    },
+    {
+      "label": "hip-bench-identity",
+      "argv": [
+        "build/glm-hip/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--build-info"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.015,
+      "gpu_visibility": "masked",
+      "log": "hip-bench-identity.log",
+      "log_sha256": "6c8cc681121148fde0cf94c49de8da5ca6bf818fc5b03fba53c833594f98e357"
+    },
+    {
+      "label": "hip-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/glm-hip",
+        "-G",
+        "Ninja",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-DLIE_GLM53_RUNTIME=ON",
+        "-DLIE_GLM53_PORT_ROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.533,
+      "gpu_visibility": "masked",
+      "log": "hip-configure.log",
+      "log_sha256": "028c174927ed6faaa889bbcc6909fd90d8e8c8a76e15863c12996077c6b52cb8"
+    },
+    {
+      "label": "hip-products-build-v2",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-hip",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "--parallel",
+        "1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 48.751,
+      "gpu_visibility": "masked",
+      "log": "hip-products-build-v2.log",
+      "log_sha256": "60c3a08da5f84f7270e15ad54a9a9ca228fb8374f0a8156f78575b9dd4463435"
+    },
+    {
+      "label": "hip-products-build-v3",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-hip",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "--parallel",
+        "1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 18.198,
+      "gpu_visibility": "masked",
+      "log": "hip-products-build-v3.log",
+      "log_sha256": "1cb658111cfbaa9c1664c39091dd3e8a0d2ccec9e2134a6b4446057c4d29988f"
+    },
+    {
+      "label": "hip-products-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-hip",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "--parallel",
+        "1"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 51.142,
+      "gpu_visibility": "masked",
+      "log": "hip-products-build.log",
+      "log_sha256": "eff6d7ea51c1262a6512094d5deabaddb694f63cdb6363d2ef3d6e733f804b89"
+    },
+    {
+      "label": "hip-server-identity",
+      "argv": [
+        "build/glm-hip/synapse-lie-server",
+        "--build-info"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.013,
+      "gpu_visibility": "masked",
+      "log": "hip-server-identity.log",
+      "log_sha256": "2caadee90e018c0347e321508c0581a173f68eb541e493c5d965657a7cb03a09"
+    },
+    {
+      "label": "host-build-v2",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-host",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 1.566,
+      "gpu_visibility": "masked",
+      "log": "host-build-v2.log",
+      "log_sha256": "024202f6fcec5257d453696d0e76d516bca2e8338b5b518ef20b640cbc3a70c4"
+    },
+    {
+      "label": "host-build-v3",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-host",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.829,
+      "gpu_visibility": "masked",
+      "log": "host-build-v3.log",
+      "log_sha256": "b0d402de10fed418306466e719b2600ba512cc722358547a06dd6df69de01dcc"
+    },
+    {
+      "label": "host-build-v4",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-host",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.375,
+      "gpu_visibility": "masked",
+      "log": "host-build-v4.log",
+      "log_sha256": "74f81d066eeac188d2bbb84ef3659dec0d3cfb93e02900436b510354b9f1fd87"
+    },
+    {
+      "label": "host-build-v5",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-host",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.036,
+      "gpu_visibility": "masked",
+      "log": "host-build-v5.log",
+      "log_sha256": "2deed7bf7e3279b386dc0eefccf36798e34ffd60267014c0cc72dc457b13f223"
+    },
+    {
+      "label": "host-build-v6",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-host",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.516,
+      "gpu_visibility": "masked",
+      "log": "host-build-v6.log",
+      "log_sha256": "1bb7ae4ccf161ff0336f9fdeb2057d7c376c65cb858b2cf428fa2fc3ce8c36df"
+    },
+    {
+      "label": "host-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-host",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 5.626,
+      "gpu_visibility": "masked",
+      "log": "host-build.log",
+      "log_sha256": "abbd5aa842371ab91d5d42f77f33c97a8549072829f17d86a0f5b3255b5ee2ac"
+    },
+    {
+      "label": "host-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/glm-host",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_GLM53_HOST_TESTS=ON"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.89,
+      "gpu_visibility": "masked",
+      "log": "host-configure.log",
+      "log_sha256": "7bee8f6a65e0aaae829cf926c305a43377705c468903b858f73ec17665e1dba5"
+    },
+    {
+      "label": "host-final-build",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/glm-host",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.807,
+      "gpu_visibility": "masked",
+      "log": "host-final-build.log",
+      "log_sha256": "8b6f8daa416af953f08746f5820482ffc40b5823c4dcc9f75bfd7cc5badc8b06"
+    },
+    {
+      "label": "host-final-focused",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/glm-host",
+        "--output-on-failure",
+        "-R",
+        "glm53|gguf|executor-c-layout|state-components",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.816,
+      "gpu_visibility": "masked",
+      "log": "host-final-focused.log",
+      "log_sha256": "efad809cb11e4d2cec7ac24a52b0621d41110f2002aa019b994aa0e31b3ed90f"
+    },
+    {
+      "label": "host-focused-v2",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/glm-host",
+        "--output-on-failure",
+        "-R",
+        "glm53|gguf|executor-abi|state-components",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 8,
+      "wall_seconds": 0.848,
+      "gpu_visibility": "masked",
+      "log": "host-focused-v2.log",
+      "log_sha256": "70ba7c3c8a0d9e6dbc32755e59eb3137ec5c7183750d7b19e66b2a35743adb22"
+    },
+    {
+      "label": "host-focused-v3",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/glm-host",
+        "--output-on-failure",
+        "-R",
+        "glm53|gguf|executor-abi|state-components",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 8,
+      "wall_seconds": 0.855,
+      "gpu_visibility": "masked",
+      "log": "host-focused-v3.log",
+      "log_sha256": "abec0b513fb19b237fc75bb8163fe705031c6d71c1a5607d57a9704ecb3e4c4f"
+    },
+    {
+      "label": "host-focused",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/glm-host",
+        "--output-on-failure",
+        "-R",
+        "glm53|gguf|executor-abi|state-components",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 8,
+      "wall_seconds": 0.649,
+      "gpu_visibility": "masked",
+      "log": "host-focused.log",
+      "log_sha256": "1113c958918939ab4e0d384110eeaa1e1ebcd845e42a53e0ae70e06367e2d9a0"
+    },
+    {
+      "label": "host-socket-recheck",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/glm-host",
+        "--rerun-failed",
+        "--output-on-failure",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 8,
+      "wall_seconds": 27.015,
+      "gpu_visibility": "masked",
+      "log": "host-socket-recheck.log",
+      "log_sha256": "6c675c04514568461c5dec56fa881ed6860af7b709dca1ed92dadf9623dc6beb"
+    },
+    {
+      "label": "host-suite",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/glm-host",
+        "--output-on-failure",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 8,
+      "wall_seconds": 23.028,
+      "gpu_visibility": "masked",
+      "log": "host-suite.log",
+      "log_sha256": "3bdd66ebdc19e888c6e3d2be9f84ba018cdfc5e7ad2aa2ace323298a8a76eebe"
+    },
+    {
+      "label": "legacy-entry-configure",
+      "argv": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        "build/glm-legacy-entry",
+        "-G",
+        "Ninja",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-DLIE_GLM53_PORT_ROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.663,
+      "gpu_visibility": "masked",
+      "log": "legacy-entry-configure.log",
+      "log_sha256": "f011baa8affe3c65e37e39a8897d8446edfff55fcf093969b6844ba50b0f86e8"
+    }
+  ],
+  "local_evidence_root": "evidence/glm53-core-integration-20261014",
+  "limitations": [
+    "Numerical graph, ports and selected profile are retained; common worker/ABI integration requires a fresh matched original-model run before using old PP/TG results.",
+    "GLM remains C1 with greedy sampling, native RoPE and no live prefix-cache support.",
+    "Chat supports a single user message with explicit Low reasoning only; generic Qwen-oriented server defaults, tools and history need follow-up.",
+    "Optional unsupported capabilities refuse explicitly; no quality gate is inferred from host fixtures or HIP linking.",
+    "CUDA owner corrections and uncommitted Q2 reactive work are excluded."
+  ]
+}

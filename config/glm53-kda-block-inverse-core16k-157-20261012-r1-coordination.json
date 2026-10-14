@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {},
+  "plan_sha256": "a18778bab33f1e386bf237904044c97d4d68902107c927b74a31713b1f2a3dec",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: test each GLM optimization on .157 when free, including small gains; isolate each prefill or decode increment. This window measures KDA_BLOCK_INVERSE at 16K BAAB with KDA_FUSED_PREP OFF in both arms.",
+    "explicit": true,
+    "plan_sha256": "a18778bab33f1e386bf237904044c97d4d68902107c927b74a31713b1f2a3dec",
+    "run_id": "glm53-kda-block-inverse-core16k-157-20261012-r1"
+  }
+}

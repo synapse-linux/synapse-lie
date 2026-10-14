@@ -1,0 +1,89 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.790094737350353,
+      "prefill_tps": 422.091005048285
+    },
+    "control": {
+      "decode_tps": 12.795039010872161,
+      "prefill_tps": 387.0616865285753
+    }
+  },
+  "all_command_exit_codes_zero": true,
+  "candidate_delta_percent": {
+    "decode_tps": -0.03864211369427606,
+    "prefill_tps": 9.050060943483128
+  },
+  "caveat": "At 2K, the first control was cold/anomalous and the late pair indicated +1.21% PP. This fresh 16K candidate-first BAAB replication has two close candidate samples and two close controls; context curves above 16K remain pending.",
+  "collection_artifacts_verified": 46,
+  "decision": {
+    "decode": "no causal change, observed -0.039% is measurement noise",
+    "prefill": "retain PV_HEAD64; source dispatch already prefill-only",
+    "quality": "diagnostic only; no automatic numerical veto"
+  },
+  "external_scan_sha256": [
+    "c9fae76ec2ea9a41e8ef9b4924dec34e4af505386e3afb6157c89004f9529b56",
+    "cdbac882dceab373ae2fcc6fa18ed054f815be53c5da107342dd5efcd87a19b6"
+  ],
+  "fixed_geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "model": "GLM-5.3-Flash-Q2 original antirez",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "physical_ids": 16384,
+    "tg": 128,
+    "users": 1
+  },
+  "input_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "plan_sha256": "db58e1f9a5f11c9c967e3bca187e3259c0e4c4e737aea9bc8b2d0e2d979b7c37",
+  "release_sha256": "736378b4c63bf9b017a1c7a5a8279504910e80c907809e0d631637fbba9f5c3b",
+  "review_sha256": "4f5e78de072f8329fd8f88d2796153f40256c35fc9628cfcebcead8c41cd7139",
+  "run_id": "glm53-pv-head64-core16k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "e028a3c31b05fb952e7673c571766e972f6a6a56af6a1a07f37217b273180e95",
+      "decode_ns": 10004166590,
+      "decode_tps": 12.794668986014957,
+      "first_token_ns": 61902213590,
+      "prefill_ns": 38591291002,
+      "prefill_tps": 424.55174664021723,
+      "total_ns": 72494723839
+    },
+    "candidate-b": {
+      "bench_sha256": "e16f7fd6b1e676abb73a5664c1a219cd58ad4db0c5d59781623ddfe3a8b42944",
+      "decode_ns": 10011322369,
+      "decode_tps": 12.785523758215122,
+      "first_token_ns": 41032126622,
+      "prefill_ns": 39041256501,
+      "prefill_tps": 419.6586244497623,
+      "total_ns": 51663822089
+    },
+    "control-a": {
+      "bench_sha256": "903df98f2c67faaccfc83f9b0b9544d8ea8253a4b7eb5284ae177184dcd5f26c",
+      "decode_ns": 10003407464,
+      "decode_tps": 12.795639931757558,
+      "first_token_ns": 45878410718,
+      "prefill_ns": 42837354680,
+      "prefill_tps": 382.4699289297945,
+      "total_ns": 56484683404
+    },
+    "control-b": {
+      "bench_sha256": "e81c10154055f82dba2a05e5d1bd89bbf9a0b6f98408ccaac49439ab2cf7e521",
+      "decode_ns": 10004347087,
+      "decode_tps": 12.794438146426137,
+      "first_token_ns": 43852192520,
+      "prefill_ns": 41820985684,
+      "prefill_tps": 391.7650369074931,
+      "total_ns": 54469600444
+    }
+  },
+  "schema": "synapse-lie.glm53-incremental-result.v1",
+  "strong_closure_sha256": "f6c9bb9c8e7fce2493d561e4f6b4021d77771ff0fcacb3a092e266ce83582a47"
+}

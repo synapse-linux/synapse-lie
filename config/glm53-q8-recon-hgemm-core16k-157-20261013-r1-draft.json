@@ -1,0 +1,47 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-core16k-unadmitted-draft.v1",
+  "status": "DRAFT_NOT_ADMITTED",
+  "run_id_proposed": "glm53-q8-recon-hgemm-core16k-157-20261013-r1",
+  "host": "192.168.5.157",
+  "binary_pair_receipt": "config/glm53-q8-recon-hgemm-codegen-20261013-r1.json",
+  "binaries": {
+    "control": {
+      "path": "run/glm53-q8-recon-control-20261013/synapse-lie-bench",
+      "bytes": 3467432,
+      "sha256": "a44a6217bf0a725977067c8666e850a3acf08a8f239e07afd0969f447bfbc9d8"
+    },
+    "candidate": {
+      "path": "run/glm53-q8-recon-hgemm-20261013/synapse-lie-bench",
+      "bytes": 3488456,
+      "sha256": "abe1d8b676d46f346d536a35ad084b7774a6a1a1633b2e79758a5bacc483849f"
+    }
+  },
+  "physical_input": {
+    "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+    "tokens": 16384,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "fixed_geometry": {
+    "order": ["control-a", "candidate-a", "candidate-b", "control-b"],
+    "users": 1,
+    "context": 16512,
+    "chunk": 2048,
+    "tg": 128,
+    "cache": "off",
+    "mode": "ar",
+    "mtp_draft_tokens": 0,
+    "warmups": 0,
+    "repetitions": 1
+  },
+  "reviewer": "tests/review_glm53_q8_recon_hgemm_core16k.py",
+  "quality_gate": false,
+  "phase_policy": "Promote only if prefill improves; decode is unchanged and is a noise guard. A loss from the default HIPBLAS heuristic leaves per-shape rocBLAS tuning untested and does not reject that follow-up",
+  "pending_before_freeze": [
+    "Strong closure and five-FD release of current Q2 .157 window",
+    "Fresh registry and model witness read-only checks",
+    "Five original leases and run-specific coordination receipt",
+    "Frozen complete plan, independent review and external keeper verification"
+  ],
+  "scope": "Four original-weight GLM Q2 16K C1 AR requests; no model conversion, build, tuning, cleanup or server work on .157"
+}

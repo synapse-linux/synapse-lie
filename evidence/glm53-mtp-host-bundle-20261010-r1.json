@@ -1,0 +1,85 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-mtp-host-bundle.v1",
+  "date": "2026-10-10",
+  "branch": "feature/glm53-dsa-decode-split",
+  "source_commit_parent": "75684770",
+  "host_build": ".deps/glm53-mmq-host-sanitized",
+  "configuration": {
+    "LIE_GLM53_HIP": false,
+    "LIE_GLM53_BATCH_PREFILL": true,
+    "LIE_SANITIZERS": true,
+    "scope": "host C17 and literal/mock CPU fixtures only; no weights or GPU forward"
+  },
+  "failed_attempts": [
+    {
+      "command": "ctest --test-dir .deps/glm53-mmq-host-sanitized --output-on-failure -R '^(glm53_executor_contract|glm53_session_lifetime|glm53_batch_graph)$'",
+      "exit_code": 8,
+      "finding": "The tests passed their assertions but LeakSanitizer terminated each process because this runner reports that it cannot operate under ptrace; rerunning with ASAN_OPTIONS=detect_leaks=0 keeps ASan/UBSan active and passes."
+    },
+    {
+      "command": "cmake --build .deps/glm53-mmq-host-sanitized --target test_glm53_executor_contract -j2",
+      "exit_code": 2,
+      "finding": "include/lie/mtp.h was referenced but absent from the tracked source tree"
+    },
+    {
+      "command": "ctest --test-dir .deps/glm53-mmq-host-sanitized --output-on-failure -R ^glm53_executor_contract$",
+      "exit_code": 8,
+      "finding": "fixture injected the stop token at the first prompt position; expected current-frontier stop was not constructed"
+    },
+    {
+      "command": "cmake --build .deps/glm53-mmq-host-sanitized --target test_glm53_executor_contract test_glm53_session_lifetime test_glm53_batch_graph -j2",
+      "exit_code": 2,
+      "finding": "session.c had duplicate mtp_checkpoint_tail member declarations and called mtp_prime_batch before a declaration"
+    },
+    {
+      "command": "cmake --build .deps/glm53-mmq-host-sanitized --target test_glm53_executor_contract test_glm53_session_lifetime test_glm53_batch_graph -j2",
+      "exit_code": 2,
+      "finding": "session lifetime fixture lacked host stubs for the new MTP GPU primitives"
+    }
+  ],
+  "repairs": [
+    "Added the LIE-owned public include/lie/mtp.h ABI contract.",
+    "Renamed the predictor-tail rollback buffer to distinguish it from the trunk per-layer checkpoint array.",
+    "Declared mtp_prime_batch before the session code that calls it.",
+    "Added mock-only GPU primitive stubs to the CPU session-lifetime fixture.",
+    "Moved the stop fixture to the final prompt token so it tests the published frontier.",
+    "Extended the actual session-lifetime fixture to open and close an MTP session and inject failures at each of its final two GPU-buffer/view allocations, checking cleanup."
+  ],
+  "final_build": {
+    "command": "cmake --build .deps/glm53-mmq-host-sanitized --target test_glm53_executor_contract test_glm53_session_lifetime test_glm53_batch_graph -j2",
+    "exit_code": 0,
+    "targets": [
+      "test_glm53_executor_contract",
+      "test_glm53_session_lifetime",
+      "test_glm53_batch_graph"
+    ]
+  },
+  "focused_ctest": {
+    "command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir .deps/glm53-mmq-host-sanitized --output-on-failure -R '^(glm53_executor_contract|glm53_session_lifetime|glm53_batch_graph)$'",
+    "exit_code": 0,
+    "passed": 3,
+    "failed": 0,
+    "results": {
+      "glm53_session_lifetime": "passed; 52 checks, including MTP session allocation, close and late-failure cleanup",
+      "glm53_executor_contract": "passed; 546 fixture assertions",
+      "glm53_batch_graph": "passed"
+    },
+    "sanitizers": "ASan and UBSan active; LeakSanitizer disabled because this runner reports that it cannot operate under ptrace"
+  },
+  "local_hip_compile": {
+    "command": "cmake -S cmake/glm53 -B .deps/glm53-mmq-candidate -DLIE_GLM53_HIP=ON -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_QWEN_MMQ=ON -DLIE_GLM53_QWEN_PROJECTIONS=ON -DLIE_GLM53_GPU_SCOPES=ON -DLIE_GLM53_KYOJIN_KDA=ON -DLIE_GLM53_KDA_BLOCK_INVERSE=ON -DLIE_GLM53_KDA_FUSED_PREP=ON && cmake --build .deps/glm53-mmq-candidate --target lie_glm53_kda_chunk lie_glm53_executor -j2",
+    "exit_code": 0,
+    "architecture": "gfx1151",
+    "targets": [
+      "lie_glm53_kda_chunk",
+      "lie_glm53_executor"
+    ],
+    "scope": "Local HIP source compilation and static-library link only; no GPU runtime, weights, model forward or benchmark. The opt-in KDA candidate was compiled with both block-inverse and fused-prep enabled."
+  },
+  "limits": [
+    "The HIP build was local compile/link only; no GPU device code was executed.",
+    "The fake-GPU session fixture does not execute MTP checkpoint/replay or numeric kernels.",
+    "No model, task-quality or performance run was made."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "synapse-lie.glm53-155-256k-memory-audit-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-09T23:36:28.720997+00:00",
+  "scope": "CPU-only exact-capacity workspace fixture; no model payload, GPU, or memory fit",
+  "command": [
+    ".deps/glm53-existing-bench/test_glm53_batch_layout"
+  ],
+  "exit_code": 0,
+  "binary_sha256": "dfbfefc6ac6d9129ef67f3d22d2cc2041c31b78588ab034d9d92b590c0af0ced",
+  "batch_layout_source_sha256": "32c670ec7615acbd359c4d8d86f62e1739e6f4d3566087e5776276d123ed3de1",
+  "fixture_source_sha256": "0971d5aed2c48b485a32bec1e84f0aa140fcf86ca085ed99f50c6268b66b0058",
+  "stdout_sha256": "ba61b10ba7976a7420f0c416af2cc857a50ac673372cae7bf25354a8b6362bff",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

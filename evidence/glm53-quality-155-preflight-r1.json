@@ -1,0 +1,29 @@
+{
+  "schema": "synapse-lie.glm53-quality-host-preflight.v1",
+  "host": "192.168.5.155",
+  "scope": "Read-only SSH reachability before fresh GPU lease or staging",
+  "attempts": [
+    {
+      "command": "ssh -o BatchMode=yes -o ConnectTimeout=5 paperboy@192.168.5.155 'hostname && cat /proc/sys/kernel/random/boot_id && ls /sys/class/kfd/kfd/proc'",
+      "exit_code": 255,
+      "stderr": "Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf"
+    },
+    {
+      "command": "ssh -F none -o BatchMode=yes -o ConnectTimeout=5 paperboy@192.168.5.155 'hostname && cat /proc/sys/kernel/random/boot_id && ls /sys/class/kfd/kfd/proc'",
+      "exit_code": 255,
+      "stderr": "socket: Operation not permitted; ssh: connect to host 192.168.5.155 port 22: failure",
+      "sandboxed": true
+    },
+    {
+      "command": "ssh -F none -o BatchMode=yes -o ConnectTimeout=5 paperboy@192.168.5.155 'hostname && cat /proc/sys/kernel/random/boot_id && ls /sys/class/kfd/kfd/proc'",
+      "exit_code": 255,
+      "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+      "network_permission_granted": true
+    }
+  ],
+  "remote_staging": false,
+  "gpu_job_started": false,
+  "model_accessed": false,
+  "lease_acquired": false,
+  "conclusion": "The host refused SSH after the local SSH configuration and sandbox restrictions were bypassed; no remote qualification started."
+}

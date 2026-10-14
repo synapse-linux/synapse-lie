@@ -1,0 +1,70 @@
+{
+  "retained_artifact_sha256": {
+    ".deps/glm53-mmq-candidate/liblie_glm53_qwen_quant.a": "399ec6196be84c70dcd19cba5a1119e59a7d033e10cb13a35dafb65470424ffe",
+    ".deps/glm53-mmq-default-host/liblie_glm53_qwen_quant.a": "399ec6196be84c70dcd19cba5a1119e59a7d033e10cb13a35dafb65470424ffe",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_index_plan": "7649190bbf827323c629afad7276f2036d944edb875d5526a1507e77c245587c",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_batch_layout": "6a84a823eee739c39f76e478b7c2e8ccada1905df6bb4d3b3848c9f7677c5044",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_layout": "95939a67a4846a99ab1297e2633a06a93340b2a374a50b189aa8f5d44caa921e",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_heads": "6b6ba2e00125d10807f55fee6a28e06368ef928354115376af245111eff59d44",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_prepared": "958c0341a168c446bbfbf02c472ebe6e0860de8fa7fa727335e56d75c2af7232",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_executor_contract": "3c8210d7d4c6e51399e6dff3235fb932f092b5b351df2892eb664fdf8e4503e1",
+    ".deps/glm53-mmq-candidate/test_glm53_session_lifetime": "bbb2b3e4238af11df8e62b84d2b1831390b6f46fabe98cd12b3156b9849035b2",
+    ".deps/glm53-mmq-candidate/CMakeFiles/test_glm53_batch_graph.dir/link.txt": "2c85ae9079d7092096d554e4b555d52a37618c9e999ee5da65d402cf4b1fa638",
+    ".deps/glm53-mmq-candidate/CMakeFiles/test_glm53_batch_graph.dir/flags.make": "ca57ddd7a2a024d82cf8985df5649ba573911ad81140e6f41b4d5a45e92d3ff2",
+    ".deps/glm53-mmq-candidate/CMakeFiles/test_glm53_session_lifetime.dir/flags.make": "47dcb798fd8863679b80060a0582055fc587ee90c93e68f50043ba72e36291a6",
+    ".deps/glm53-mmq-candidate/liblie_glm53_executor.a": "d1e629e150b6d17589c339316817da523298a67820ab25a6ee2e64ce0e37e6ba",
+    ".deps/glm53-mmq-default-host/test_glm53_session_lifetime": "831cd70d204d8fbb3d165cdaab4bf71e7dac50b37103557397b46658d50e35cd",
+    ".deps/glm53-mmq-default-host/CMakeFiles/test_glm53_batch_graph.dir/link.txt": "2c85ae9079d7092096d554e4b555d52a37618c9e999ee5da65d402cf4b1fa638",
+    ".deps/glm53-mmq-default-host/CMakeFiles/test_glm53_batch_graph.dir/flags.make": "ca57ddd7a2a024d82cf8985df5649ba573911ad81140e6f41b4d5a45e92d3ff2",
+    ".deps/glm53-mmq-default-host/CMakeFiles/test_glm53_session_lifetime.dir/flags.make": "09d0ce928c3da95c639d72c4ade47a289a383cee2ca6237751b87f519f7931e2",
+    ".deps/glm53-mmq-default-host/liblie_glm53_executor.a": "8e3f50bea60ed94a441e54298048019276fcd445708d19eab9881c8026959633",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_session_lifetime": "1fb505830d123523a539ebb3d0be34a9b2641847b3d5bb9e5a53d4ce54b65506",
+    ".deps/glm53-mmq-host-sanitized/CMakeFiles/test_glm53_batch_graph.dir/link.txt": "800a56866cda776953f3fe253b9d23cb2fee430bbeb92508935b33385c4a69ae",
+    ".deps/glm53-mmq-host-sanitized/CMakeFiles/test_glm53_batch_graph.dir/flags.make": "8a82087ba814adee44422f1e4776132e07a3a5b47d68414270f0fb31abb614cd",
+    ".deps/glm53-mmq-host-sanitized/CMakeFiles/test_glm53_session_lifetime.dir/flags.make": "1a3889b9384a6f4a01f428372551bee0d2c6c542499e9d471480b6a94d806df4",
+    ".deps/glm53-mmq-candidate/test_glm53_batch_graph": "421d3e286ad9214ada736742251b490156ac7308fd9149c55b78fa64f6d11e44",
+    ".deps/glm53-mmq-default-host/test_glm53_batch_graph": "421d3e286ad9214ada736742251b490156ac7308fd9149c55b78fa64f6d11e44",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_batch_graph": "c5516555b604f9e493d640d1bdb13129ad906b5d363552cf960ca10b2e739107"
+  },
+  "changed_existing_artifact_sha256": {
+    ".deps/glm53-mmq-candidate/test_glm53_dsa_gpu": "9ea409cf5daad781e024db2319cb590ef558a885592bff1932b220da3b8f64d9",
+    ".deps/glm53-mmq-candidate/liblie_glm53_gpu.a": "fa18093f80f3cfc2df108d0df43445f5acda2f64c2fc2b44d172caf4a2372d8f",
+    ".deps/glm53-mmq-default-host/test_glm53_dsa_gpu": "f55ff54fcd118f6955a43bf87254fa96eedb0ea7769993c2480c9812ed21a1dc",
+    ".deps/glm53-mmq-default-host/liblie_glm53_gpu.a": "ec2a14ee889d541fce6a0d9a530ccc35c2c99ee317d96c064fa2735459c52c65",
+    ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu": "46080788f23022cd0afa6916e6cbecc4ef7686bb2fdc69407b190fa33b36f2ff",
+    ".deps/glm53-mmq-default-host/test_glm53_numeric_gpu": "fc57f7e3acb50768ff39b3afd73dce90a93482b6dc797eca8aab51f6d2cb1207",
+    ".deps/glm53-mmq-candidate/CMakeCache.txt": "2a08cdddffbe87b9a690fa4d12241fafaadd2ef637b97e4d982c0f52bda56c97",
+    ".deps/glm53-mmq-candidate/CTestTestfile.cmake": "b07d1f6c9a80cab04ce67a514f003a2bb396450b170eddf88ec895d3c6532dc4",
+    ".deps/glm53-mmq-candidate/synapse-lie-glm53": "656e39db18fa56e86b676d44b748da788e4419d2cad5db6cc5912d21d1f8864f",
+    ".deps/glm53-mmq-candidate/synapse-lie-bench": "7f72b1bf0cc8e400097df5ab795af3713167f65bb339f390b259b9b2a75f28da",
+    ".deps/glm53-mmq-default-host/CMakeCache.txt": "e699914494fbbd98b5e4d544ebb08bd2d72a5f7bd35e72f5aab80666f8bad592",
+    ".deps/glm53-mmq-default-host/CTestTestfile.cmake": "325ea3df62ce20fa5fd590ad75d74098d76f2b43b878fbea9ec632c35cbc046e",
+    ".deps/glm53-mmq-default-host/synapse-lie-glm53": "27e4017e9ad38f9ecbedf86113e75b52285cf8da8d695a7bc4f1c1c9edf4a456",
+    ".deps/glm53-mmq-host-sanitized/CMakeCache.txt": "69099d98d555124083609d06ad287060ae201469f9a7433d66696ad5606dda6f",
+    ".deps/glm53-mmq-host-sanitized/CTestTestfile.cmake": "ec7ff4a99d3a85408f15d0a9d60d2c3f4a2b0661f81f054660783b55e43b05ef"
+  },
+  "new_native_artifact_sha256": {
+    ".deps/glm53-mmq-candidate/test_glm53_vector_map_guard": "8f18aa4fb8cc620fcee2d6db376d4197ad06b788b1ffbdd482b641606e44013d",
+    ".deps/glm53-mmq-default-host/test_glm53_vector_map_guard": "8f18aa4fb8cc620fcee2d6db376d4197ad06b788b1ffbdd482b641606e44013d",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_vector_map_guard": "0bf7b6cf09f0f187f22b591f7e5b4ddc2c3e250e801b225293a9bb955f1a20c6",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_vector_map_guard_control": "e85c8118298e0f0321fa60d0861ce8025088feb1e10f0f23be722ce1a9112bf4"
+  },
+  "selected_vector_archives_unchanged": {
+    ".deps/glm53-mmq-candidate/liblie_glm53_qwen_quant.a": "399ec6196be84c70dcd19cba5a1119e59a7d033e10cb13a35dafb65470424ffe",
+    ".deps/glm53-mmq-default-host/liblie_glm53_qwen_quant.a": "399ec6196be84c70dcd19cba5a1119e59a7d033e10cb13a35dafb65470424ffe"
+  },
+  "all8_saved_native_controls_unchanged": {
+    ".deps/glm53-mmq-host-sanitized/test_glm53_index_plan": "7649190bbf827323c629afad7276f2036d944edb875d5526a1507e77c245587c",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_batch_layout": "6a84a823eee739c39f76e478b7c2e8ccada1905df6bb4d3b3848c9f7677c5044",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_layout": "95939a67a4846a99ab1297e2633a06a93340b2a374a50b189aa8f5d44caa921e",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_heads": "6b6ba2e00125d10807f55fee6a28e06368ef928354115376af245111eff59d44",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_mmq_prepared": "958c0341a168c446bbfbf02c472ebe6e0860de8fa7fa727335e56d75c2af7232",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_executor_contract": "3c8210d7d4c6e51399e6dff3235fb932f092b5b351df2892eb664fdf8e4503e1",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_session_lifetime": "1fb505830d123523a539ebb3d0be34a9b2641847b3d5bb9e5a53d4ce54b65506",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_batch_graph": "c5516555b604f9e493d640d1bdb13129ad906b5d363552cf960ca10b2e739107"
+  },
+  "host_guard_HIP_runtime_linked": false,
+  "GPU_run": false,
+  "remote_access": false,
+  "original_weight_access": false
+}

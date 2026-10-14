@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-08T13:42:19.569686+00:00",
+  "local_IPs": [
+    "127.0.0.1",
+    "172.17.0.1",
+    "192.168.5.155"
+  ],
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "filesystem_UUID": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a",
+  "original_lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "registry_last": {
+    "event": "release",
+    "run_id": "glm53-full-shapes-functional-r2-mmq-ffn-gate-exps",
+    "at": "2026-10-08T13:35:16.361120+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "b5af9196208652cb416c3f82bfcdf0332fcbc5624641a2019e9c88db52a755ff"
+  },
+  "registry_sha256": "d73f29caae80550dfde7f89dd91d7d23759ea4c3ae16c699dfab4c415c2afc63",
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791395604000000000
+    }
+  },
+  "global_KFD": [],
+  "MemAvailable_bytes": 112488558592,
+  "GPU_run": false,
+  "model_payload_access": false,
+  "model_hash": false,
+  "remote_access": false
+}

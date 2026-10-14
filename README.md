@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The optional [GLM53 integration](docs/GLM53-CORE-INTEGRATION.md) builds both
+`synapse-lie-bench` and `synapse-lie-server` against the current C17 core.
+Its numerical profile remains opt-in and requires fresh model qualification.
+
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive
 scheduling, concurrent requests, cancellation, metrics and prompt caching.

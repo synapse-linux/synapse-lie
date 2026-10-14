@@ -1,0 +1,37 @@
+{
+  "event": "window_release",
+  "owner": "synapse-lie-glm",
+  "label": "glm53-index-wmma-quality-20261009-r1",
+  "at": "2026-10-09T12:04:21.074556+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-index-wmma-quality-20261009-r1/evidence/release.json",
+  "collection_sha256": "aea09d08c5b8626da3f96ffd570ad168857eefcefe20886f0ddedf3f44bb57f4",
+  "command_results": {
+    "quality-control": {
+      "exit_code": 0,
+      "passed": true,
+      "continue_after": true,
+      "fp64_diagnostic": false
+    },
+    "quality-candidate": {
+      "exit_code": 0,
+      "passed": true,
+      "continue_after": true,
+      "fp64_diagnostic": false
+    },
+    "control": {
+      "exit_code": 0,
+      "passed": true,
+      "continue_after": true,
+      "fp64_diagnostic": false
+    },
+    "candidate": {
+      "exit_code": 0,
+      "passed": true,
+      "continue_after": true,
+      "fp64_diagnostic": false
+    }
+  },
+  "failure": null,
+  "closure_error": null
+}

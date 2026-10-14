@@ -1,0 +1,40 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "actual_ssh_exit_code": 0,
+  "calls": 336,
+  "decision": "The 6/7/8 specialization is reached by 35.006% of original-IQ2 tasks at physical16K. Screen its isolated saved binary pair on the canonical AR TG128 request; do not promote from frequency alone because its selected device body rises from 143 to 256 VGPR/thread.",
+  "evidence_path": "evidence/glm53-iq2-live-histogram-core16k-157-20261013-r1",
+  "external_keeper_sha256": "4a5d44fce8ddc5b98250316cd9b5666948008aa109f75cf12d656e394368ce2f",
+  "future_grant": false,
+  "geometry": {
+    "kv_cache_ram_mb": 0,
+    "mtp": false,
+    "output_limit": 1,
+    "physical_prompt_tokens": 16384,
+    "prefill_chunk": 2048,
+    "users": 1
+  },
+  "kyojin_6_7_8_task_fraction": 0.3500582318687136,
+  "kyojin_6_7_8_tasks": 33063,
+  "live_tiles": [
+    26513,
+    30070,
+    12372,
+    8201,
+    6003,
+    4741,
+    3525,
+    2771,
+    26767
+  ],
+  "model": "original antirez GLM-5.3-Flash Q2 GGUF",
+  "performance_claim": false,
+  "plan_sha256": "9545cf8f62e179f8194c88e24a8228e26483f51bd9f6b62ef359d0416224faef",
+  "release_sha256": "05763e4f4ea255c0fec7cc2fb4126b66bea0a19f25425fb7edb59187935a550b",
+  "review_passed": true,
+  "review_sha256": "5cd9227c02fb00b5b0c48f1e8cbb256c99c652a7b03ae010ce4aab36a8ee95e3",
+  "run_id": "glm53-iq2-live-histogram-core16k-157-20261013-r1",
+  "schema": "synapse-lie.glm53-iq2-live-histogram-core16k-results.v1",
+  "strong_closure_sha256": "59c0a38015cebda6b365e4aca2e64df822baff9283cc9ecd2d8a4b03ba38d2e3",
+  "tasks": 94450
+}

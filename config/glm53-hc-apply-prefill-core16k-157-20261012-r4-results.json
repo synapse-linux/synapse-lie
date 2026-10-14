@@ -1,0 +1,99 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.97591326231316,
+      "prefill_tps": 428.8620803857772
+    },
+    "control": {
+      "decode_tps": 12.998250543017123,
+      "prefill_tps": 421.37071664123494
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": -0.1718483624395417,
+    "prefill_tps": 1.777855804564732
+  },
+  "candidate_mode": "Only the prefill dispatch changes. Control and candidate share the same decode-only mHC split/collapse kernel and all other 65 profile settings.",
+  "changed_switch": "LIE_GLM53_HC_APPLY_FUSED_PREFILL",
+  "closure": {
+    "collection_sha256": "7af7ec3de0da3011ed687c7d5b0f63f08757c10643b39232909f5c6821eeaa50",
+    "external_closure_sha256": "1585cab7fe269bc50a9c525141a4905dff860e00b9299cef657fa0399d967885",
+    "five_original_leases_probed_free_then_released": true,
+    "future_grant": false,
+    "kfd_empty": true,
+    "model_stat_unchanged": true,
+    "ports_8000_19880_free": true,
+    "post_release_checker_sha256": "07348f1a4a0cdd0e468e2c89597eeedea6230d0adcd3115e705e3db46818135c",
+    "release_sha256": "b24b1dfcc652698e2b530f87069c5c48a53800d149daeeaefaa80904cdc6a1ae",
+    "strong_closure_sha256": "4e375294db1e7dcfb2eb8ddbe5058dea9f5e8481ce6f4965a0e1ae37871b3459",
+    "two_external_scans": true
+  },
+  "evidence": {
+    "build_pair": "config/glm53-hc-apply-prefill-current-r4-build.json",
+    "external_closure": "evidence/glm53-hc-apply-prefill-core16k-157-20261012-r4/external-closure.stdout",
+    "plan": "config/glm53-hc-apply-prefill-core16k-157-20261012-r4-plan.json",
+    "raw_evidence": "evidence/glm53-hc-apply-prefill-core16k-157-20261012-r4/remote-evidence.tar.gz"
+  },
+  "interpretation": "The targeted 16K prefill metric improved in both ABBA candidate samples; aggregate PP is +1.78%. TG is a non-target observation and is -0.17%; do not attribute that small difference to the prefill-only switch or combine it with decode deltas. Retain the feature as prefill-scoped and screen it at 128K before composition claims.",
+  "plan_sha256": "2f7839acdd7f6a77edfc234f69c3b629a3770870a2007f10ba6f370d1e97e5c5",
+  "review": {
+    "all_collected_hashes_verified": true,
+    "local_exit_code": 0,
+    "quality_gate_used": false,
+    "remote_and_local_reviews_equal": true,
+    "remote_exit_code": 0,
+    "review_sha256": "274c7b9d6d856d8143c7acb84b649dec3341f5912173e2c167cd3846bf434976",
+    "verified_artifact_count": 46
+  },
+  "run_id": "glm53-hc-apply-prefill-core16k-157-20261012-r4",
+  "samples": {
+    "candidate-a": {
+      "decode_ns": 9864448443,
+      "decode_tps": 12.975890212172098,
+      "output_tokens": 128,
+      "prefill_ns": 38111258129,
+      "prefill_tps": 429.8992162510878
+    },
+    "candidate-b": {
+      "decode_ns": 9864413397,
+      "decode_tps": 12.975936312536112,
+      "output_tokens": 128,
+      "prefill_ns": 38295590363,
+      "prefill_tps": 427.82993667672264
+    },
+    "control-a": {
+      "decode_ns": 9850406767,
+      "decode_tps": 12.994387239805647,
+      "output_tokens": 128,
+      "prefill_ns": 38865395576,
+      "prefill_tps": 421.55752584485157
+    },
+    "control-b": {
+      "decode_ns": 9844551347,
+      "decode_tps": 13.002116144074595,
+      "output_tokens": 128,
+      "prefill_ns": 38899856507,
+      "prefill_tps": 421.18407292972176
+    }
+  },
+  "schema": "synapse-lie.glm53-hc-apply-prefill-core16k-result.v1",
+  "workload": {
+    "cache_policy": "off",
+    "context_capacity": 16512,
+    "host": "192.168.5.157",
+    "mode": "AR C1",
+    "model": "original antirez GLM-5.3-Flash-Q2.gguf",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "output_tokens": 128,
+    "physical_ids_file_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "physical_ids_packed_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "prefill_chunk": 2048,
+    "prompt_tokens": 16384
+  }
+}

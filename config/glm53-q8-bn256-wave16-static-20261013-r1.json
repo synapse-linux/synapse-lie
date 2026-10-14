@@ -1,0 +1,136 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "compile": {
+    "arch": "gfx1151",
+    "exit_code": 0,
+    "gpu_masked": true,
+    "object_sha256": "9857d16919fb5c3dcd9e79592811147e88b9f99b14b57e2bc3e97144a45740df"
+  },
+  "geometry": {
+    "ctas_per_output_row": {
+      "bn128": 16,
+      "bn256": 8
+    },
+    "logical_weight_bytes_per_call_each_shape": {
+      "bn128": 570425344,
+      "bn256": 285212672
+    },
+    "matrix_shapes": [
+      [
+        4096,
+        8192
+      ],
+      [
+        8192,
+        4096
+      ]
+    ],
+    "n_tokens": 2048,
+    "output_rows": 128,
+    "q8_0_weight_bytes_each_shape": 35651584,
+    "threads_per_cta": 512,
+    "tokens_per_cta": {
+      "bn128": 128,
+      "bn256": 256
+    },
+    "waves_per_cta": 16
+  },
+  "kernels": {
+    "f16_output": {
+      "bn128_wave16": {
+        "device_image_sha256": "d138791cdaeedf9d4c0a48a02fef8d6dd95a0a5474b34b85324d7434ea5caea8",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 4, false, true>(void const*, void const*, std::conditional<false || true, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 9036,
+          "function_sha256": "ea3bfcea266c046debf155dec104d956c7807f82916128ca2f97fb785dbbc4c6",
+          "resources": {
+            "group_segment_fixed_size": 36864,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 30,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 162,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 92,
+          "static_global_load": 22,
+          "static_wmma": 32
+        },
+        "object_sha256": "a9905a0553de287b1baf1113fb38563f65afb4644fdabb3b05e7c6592191dc7e"
+      },
+      "bn256_wave16": {
+        "device_image_sha256": "98f2449c61f8162efb808cf8cccb29c38b3ca23cbd5d29bed804f410141dcdf7",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 256, 4, 4, 4, false, true>(void const*, void const*, std::conditional<false || true, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 15676,
+          "function_sha256": "a9378b4de0a14ac8dbe1cc3c83fa56f1060e9aef65becca7fea274d1375f8853",
+          "resources": {
+            "group_segment_fixed_size": 55296,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 30,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 196,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 152,
+          "static_global_load": 22,
+          "static_wmma": 64
+        },
+        "object_sha256": "9857d16919fb5c3dcd9e79592811147e88b9f99b14b57e2bc3e97144a45740df"
+      }
+    },
+    "f32_output": {
+      "bn128_wave16": {
+        "device_image_sha256": "d138791cdaeedf9d4c0a48a02fef8d6dd95a0a5474b34b85324d7434ea5caea8",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 4, false, false>(void const*, void const*, std::conditional<false || false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 8680,
+          "function_sha256": "ef0234a07a946998893b089f1d3c60ae7a427864c5e82f86b634a9180e2c8bf1",
+          "resources": {
+            "group_segment_fixed_size": 36864,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 30,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 162,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 92,
+          "static_global_load": 22,
+          "static_wmma": 32
+        },
+        "object_sha256": "a9905a0553de287b1baf1113fb38563f65afb4644fdabb3b05e7c6592191dc7e"
+      },
+      "bn256_wave16": {
+        "device_image_sha256": "98f2449c61f8162efb808cf8cccb29c38b3ca23cbd5d29bed804f410141dcdf7",
+        "kernel": {
+          "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 256, 4, 4, 4, false, false>(void const*, void const*, std::conditional<false || false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+          "function_bytes": 14968,
+          "function_sha256": "61398f851fa4cd63606102a9a767368560739577e9503b2d25d1857c308f2022",
+          "resources": {
+            "group_segment_fixed_size": 55296,
+            "private_segment_fixed_size": 0,
+            "sgpr_count": 30,
+            "sgpr_spill_count": 0,
+            "vgpr_count": 196,
+            "vgpr_spill_count": 0
+          },
+          "static_ds_load": 152,
+          "static_global_load": 22,
+          "static_wmma": 64
+        },
+        "object_sha256": "9857d16919fb5c3dcd9e79592811147e88b9f99b14b57e2bc3e97144a45740df"
+      }
+    }
+  },
+  "limitations": "Logical repeated weight reads are not measured DRAM bytes: cache can serve them. 55,296-byte LDS per BN256 CTA and 512-thread scheduling may offset reuse. This object alone proves neither GPU launch, numerical equivalence nor PP/TG throughput.",
+  "patch": {
+    "git_apply_check_exit_code": 0,
+    "path": "experiments/glm53-q8-bn256-wave16.patch",
+    "sha256": "a3fbd423d21183140e9db03e174d7eca48859b189475015651e1d98332c76111"
+  },
+  "schema": "synapse-lie.glm53-q8-bn256-wave16-static-feasibility.v1",
+  "scope": "Local GPU-masked gfx1151 HIP object compilation and ISA inspection only; no GPU execution or performance result",
+  "scratch_source_sha256": {
+    "qwen_dense.hip.cpp": "43eb05e7d972e6e2dace9e90b590cda876d7ef05d6a77b1333892dd7f9f09ef1",
+    "w8a8_port.hip.inc": "1fbac2ba023c780ad151e26edeade2178fde138a6af22fd55b7255fceb9e4af6"
+  }
+}

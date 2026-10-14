@@ -1,0 +1,115 @@
+{
+  "schema": "synapse-lie.glm53-16k-timer-long-context-audit.v1",
+  "scope": "Offline analysis of the already completed r3 same-window run and current source; no additional GPU run, code change or model read",
+  "r3_results": "config/glm53-lossless-rate-157-r3-results.json",
+  "r3_scope_plan_sha256": "2cde17932421fba1edba69028f242bf10ff704b6789391e3d56b8be49a44b4de",
+  "source_sha256": {
+    ".deps/glm53-lie-bench-core/tools/core-bench.c": "061c5eeae854536076cfc61797e38cba79195a38a5eacd44628c7223d115211c",
+    ".deps/glm53-lie-bench-core/src/worker.c": "a206116f4570a49892979d3b38ba5163e0e79a9fb85b4c27653eb01cef095585",
+    "src/models/glm53/executor.c": "8a576218535a47da04292a69431d2a60c7fe8c0bcb9a781dc6e342e9d7f3b750",
+    "src/models/glm53/session.c": "bbe43f1ce4053a7ca68fca32fa0929e671ed2d63535d94a8d107f4e1c7f64f4b",
+    "src/models/glm53/numeric.hip.inc": "d04259111f5f3e46149a9b4a62d7ae320619fc8d18154594882a2b6074d87ebd",
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "befea37e9744de7539d927281eaed419ded41fbac816af2ae9bb413b941997cd",
+    "src/models/glm53/dsa_batch.hip.inc": "500bbb5d41cf4330f377f345f8fa054a2f0198e83acf591c226541fbb22723d4",
+    "src/models/glm53/index_scores_wmma.hip.inc": "de07f02c20594e3382f71cf823e519548bd04ba173c3001fe1d4dfff940bac38"
+  },
+  "timer_contract": {
+    "core_bench": "Client total and first-token start before lie_core_submit and end on observed events; per-job prefill/decode come from worker executor calls",
+    "worker_prefill": "Clock starts immediately before lie_sequence_prefill and stops before the metadata gate",
+    "worker_first_token": "The first observed token follows the first lie_inference_run call, which is included in aggregate decode_ns; the saved job record does not time that first call separately",
+    "session_create": "lie_sequence_create invokes lie_glm53_session_open before the first timed prefill call",
+    "gpu_registration": "session_open mmaps payload and calls hipHostRegister on the mapped weight bytes, then creates views and device scratch; exact time is not separately measured"
+  },
+  "arms": {
+    "saved-index-control": {
+      "core_ready_ns": 203505389,
+      "prefill_ns": 60719195097,
+      "decode_ns": 10760232573,
+      "first_token_ns": 72400239498,
+      "total_ns": 83399839074,
+      "outside_executor_ns": 11920411404,
+      "first_token_minus_all_prefill_ns": 11681044401,
+      "total_minus_first_token_minus_all_decode_ns": 239367003
+    },
+    "lossless-imports": {
+      "core_ready_ns": 199143578,
+      "prefill_ns": 60213970496,
+      "decode_ns": 10754413169,
+      "first_token_ns": 61452658360,
+      "total_ns": 72455792132,
+      "outside_executor_ns": 1487408467,
+      "first_token_minus_all_prefill_ns": 1238687864,
+      "total_minus_first_token_minus_all_decode_ns": 248720603
+    },
+    "lossless-head64": {
+      "core_ready_ns": 150638882,
+      "prefill_ns": 57493530614,
+      "decode_ns": 10766658987,
+      "first_token_ns": 58741326802,
+      "total_ns": 69748437481,
+      "outside_executor_ns": 1488247880,
+      "first_token_minus_all_prefill_ns": 1247796188,
+      "total_minus_first_token_minus_all_decode_ns": 240451692
+    }
+  },
+  "residual_interpretation": "The control has about 10.43 s more first-token-minus-prefill time than the two later arms and about 10.43 s more total-minus-prefill-minus-decode time. The first-token interval includes the first decode call, and total-minus-first-token-minus-all-decode is only an arithmetic diagnostic because it subtracts that same first call from the post-first interval. Sequence creation and HIP host registration are outside prefill_ns and plausible contributors, but the saved run cannot attribute their duration or exclude scheduling and cold-start effects.",
+  "source_scaling": {
+    "selected_sparse_keys_after_2k": 2051,
+    "pv_count_formula": "11*(prompt_tokens-2048)/64 for multiples of 2048; same 16-key tile and selected cap after 2K",
+    "index_cell_formula": "11*sum(floor((p+1)/4), p=2048..prompt_tokens-1); current scorer writes complete score matrix",
+    "rows": [
+      {
+        "prompt_tokens": 16384,
+        "sparse_prefill_tokens": 14336,
+        "sparse_pv_kernel_calls": 2464,
+        "index_valid_score_cells_per_layer": 33026560,
+        "minimum_score_stores_bytes_all_layers": 1453168640,
+        "index_cell_ratio_to_16k": 1.0,
+        "sparse_pv_token_ratio_to_16k": 1.0,
+        "index_to_sparse_work_growth_proxy": 1.0
+      },
+      {
+        "prompt_tokens": 32768,
+        "sparse_prefill_tokens": 30720,
+        "sparse_pv_kernel_calls": 5280,
+        "index_valid_score_cells_per_layer": 133685760,
+        "minimum_score_stores_bytes_all_layers": 5882173440,
+        "index_cell_ratio_to_16k": 4.047826,
+        "sparse_pv_token_ratio_to_16k": 2.142857,
+        "index_to_sparse_work_growth_proxy": 1.888985
+      },
+      {
+        "prompt_tokens": 131072,
+        "sparse_prefill_tokens": 129024,
+        "sparse_pv_kernel_calls": 22176,
+        "index_valid_score_cells_per_layer": 2146927104,
+        "minimum_score_stores_bytes_all_layers": 94464792576,
+        "index_cell_ratio_to_16k": 65.006077,
+        "sparse_pv_token_ratio_to_16k": 9.0,
+        "index_to_sparse_work_growth_proxy": 7.222897
+      },
+      {
+        "prompt_tokens": 262144,
+        "sparse_prefill_tokens": 260096,
+        "sparse_pv_kernel_calls": 44704,
+        "index_valid_score_cells_per_layer": 8589345280,
+        "minimum_score_stores_bytes_all_layers": 377931192320,
+        "index_cell_ratio_to_16k": 260.07387,
+        "sparse_pv_token_ratio_to_16k": 18.142857,
+        "index_to_sparse_work_growth_proxy": 14.33478
+      }
+    ],
+    "interpretation": "Index score cells grow 65.0x from 16K to 128K while sparse PV query rows grow 9.0x. This is executed-work geometry, not measured time, bytes from DRAM, or a 128K rate. The 16K head64 benefit cannot be extrapolated to high context without tracing index and PV on the original model."
+  },
+  "external_reference": "https://github.com/Yamz-Labs/kyojin/blob/main/doc/benchmarks.md",
+  "external_comparison_limit": "Published Kyojin GLM table uses different EXL3 pack, prompts, warmup, server timer, and speculative decode; it has no 16K point matching this LIE run.",
+  "canonical_saved_control_index": {
+    "executable": "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+    "executable_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+    "build_cache": ".deps/glm53-index-wmma-quality-r1/CMakeCache.txt",
+    "build_cache_sha256": "449f2938e81caa0229de7ffd5d56f680b2b291bf33c0425589b199b2f337f4bf",
+    "wmma_enabled": true,
+    "input_scaled_bound_enabled": true,
+    "row4_option_absent_from_build_cache": true
+  }
+}

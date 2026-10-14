@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-08T13:50:58.415464+00:00",
+  "actual_exit_code": 1,
+  "stage": "post-run read-only summary helper",
+  "error": "JSONDecodeError: treated pretty-printed command.json as JSONL",
+  "GPU_run_or_model_failure": false,
+  "no_result_or_raw_file_modified": true,
+  "no_GPU_replay": true
+}

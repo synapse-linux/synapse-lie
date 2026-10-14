@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-default-host",
+    "--target",
+    "test_glm53_batch_graph",
+    "-j",
+    "2"
+  ],
+  "started": "2026-10-08T22:06:20.972096+00:00",
+  "finished": "2026-10-08T22:06:21.506447+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

@@ -1,0 +1,14 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "argv": [
+    "ctest",
+    "--test-dir",
+    "run/glm53-q2-down-bn64-packed-local-20261013",
+    "--output-on-failure",
+    "-R",
+    "glm53_(compact_layout|mmq_routed_grid|executor_contract)$"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 0.00987817719578743,
+  "gpu_masked": true
+}

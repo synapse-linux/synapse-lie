@@ -1,0 +1,62 @@
+{
+  "observation": {
+    "at_utc": "2026-10-09T20:13:12.880500+00:00",
+    "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "lease_identities_free": true,
+    "model_stat": {
+      "st_atime_ns": 1787939182094821252,
+      "st_ctime_ns": 1787989421761133727,
+      "st_dev": 53,
+      "st_ino": 786094,
+      "st_mtime_ns": 1787989371366313995,
+      "st_size": 96505816384
+    },
+    "model_stat_unchanged": true,
+    "ports_connect_ex": {
+      "19880": 111,
+      "8000": 111
+    },
+    "registry_sha256": "b7182a9f4ea9e2380cb7d4b0036a9e6bb5a071080e44dd66a8bcd604324c0e17",
+    "registry_tail": {
+      "at": "2026-10-09T20:11:47.875002+00:00",
+      "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "closure_error": null,
+      "collection_sha256": "81a9b0681d75517bc8689fcfa227af95d247e32dc4a29f99ff46f9a6d159903a",
+      "command_results": {
+        "q8-placement": {
+          "continue_after": true,
+          "exit_code": 0,
+          "fp64_diagnostic": false,
+          "passed": true
+        },
+        "q8-report": {
+          "continue_after": true,
+          "exit_code": 0,
+          "fp64_diagnostic": false,
+          "passed": true
+        }
+      },
+      "event": "window_release",
+      "failure": null,
+      "label": "glm53-q8-placement-20261009-r1",
+      "owner": "synapse-lie-glm",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-placement-20261009-r1/evidence/release.json",
+      "receipt_sha256": "dfcc5fea0d7bf408341016b7d5aef524f5a6a461f0c259e5d6037047fb7054eb"
+    },
+    "remote_release_sha256": "dfcc5fea0d7bf408341016b7d5aef524f5a6a461f0c259e5d6037047fb7054eb",
+    "two_scans": [
+      {
+        "kfd_clients": [],
+        "own_identities_or_groups": []
+      },
+      {
+        "kfd_clients": [],
+        "own_identities_or_groups": []
+      }
+    ]
+  },
+  "plan_sha256": "15898cec4c01c46a42f103ad6d577d9b870f44726c2a6c49551dba4463430f2b",
+  "schema": "synapse-lie.glm53-q8-placement-157-strong-closure.v1",
+  "ssh_exit_code": 0,
+  "stderr": ""
+}

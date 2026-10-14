@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-decode-index-model-155-r1",
+  "at": "2026-10-08T15:07:06.941797+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "8afcdfa0f4ed80268198e87529f643e42d708cf1dcfb82a06dc908f61e96fdc2"
+}

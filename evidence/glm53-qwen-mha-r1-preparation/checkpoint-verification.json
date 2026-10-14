@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import hashlib,json,re,subprocess,tarfile\nfrom pathlib import Path\nroot=Path.cwd()\nreceipt=json.loads(Path('config/glm53-qwen-mha-model-qualification.json').read_text())\nfor spec in ['config/glm53-qwen-mha-functional-155-r1-plan.json','config/glm53-qwen-mha-model-155-r1-plan.json']:\n p=json.loads(Path(spec).read_text())\n for name,sha in p['source'].items():\n  with Path(name).open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==sha,name\n for key in ['benchmark_core_unchanged','retained_reference_rebuilt_or_replayed']:\n  assert receipt[key] == (key=='benchmark_core_unchanged')\nfor name in ['docs/GLM53-DENSE-MHA.md']:\n text=Path(name).read_text()\n for link in re.findall(r'\\]\\(([^)]+)\\)',text):\n  if not re.match(r'[a-z]+://',link):assert (Path(name).parent/link.split('#')[0]).exists(),link\nrc=subprocess.run(['git','diff','--check']).returncode\nassert rc==0\nprint(json.dumps({'frozen_source_sets_verified':2,'benchmark_core_unchanged':True,'retained_reference_replayed':False,'new_document_links_resolve':True,'git_diff_check_exit':rc,'GPU_access':False}))\n"
+  ],
+  "started": "2026-10-08T18:49:33.421299+00:00",
+  "finished": "2026-10-08T18:49:33.456120+00:00",
+  "exit_code": 1,
+  "GPU_run": false
+}

@@ -1,0 +1,127 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 14.470803857487045,
+      "prefill_median_tps": 449.1208427871607,
+      "prefill_tps": 449.1208415475365
+    },
+    "control": {
+      "decode_tps": 14.480763774585615,
+      "prefill_median_tps": 455.2553971527874,
+      "prefill_tps": 455.2538952798854
+    }
+  },
+  "candidate_binary_sha256": "7034f9bdc930a7ad0ac371987d619dfb308c30e99f44aa5583d16c1f6e2c4b13",
+  "candidate_delta_percent": {
+    "decode_percent": -0.06878032991636251,
+    "prefill_percent": -1.3471721595217478
+  },
+  "collection_all_hashes_verified": true,
+  "collection_entries": 47,
+  "control_binary_sha256": "c8d9576d9b8a4e18765e761e9e88a74e5958bc9aa2cbfc730a5deba686554976",
+  "decision": "Do not select F16 wide prefill at 16K: candidate loses 1.347% PP with unchanged AR decode; old FP64 fixture flags were not a veto.",
+  "decode_comparison_valid": true,
+  "external_release_check": {
+    "at": "2026-10-13T01:35:58.311617+00:00",
+    "five_original_locks_reacquired_and_released": 5,
+    "kfd": [],
+    "label": "glm53-q8-wide-f16-core16k-157-20261013-r1",
+    "listeners_8000_19880": [],
+    "model_stat": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "owned_process_group_scans": [
+      0,
+      0
+    ],
+    "passed": true,
+    "plan_sha256": "0677e01414532c489540ff0762ed2f6395050d3c4324d8326dba9fc411ad58b0",
+    "registry_sha256": "5069a5aa83b89f98bba324777863f78e2dd653f4c4ba96eed3b09c456bc73605",
+    "release_sha256": "037b5bf73c716ec8197bf3e20395578352b4ce174e1fc66809ecf995bfb1334b"
+  },
+  "external_release_check_exit_code": 0,
+  "independent_review_exit_code": 0,
+  "limitations": "Two samples per arm, one original model and one 16K prompt; no 128K inference or statistical confidence claim.",
+  "only_cmake_delta": {
+    "LIE_GLM53_Q8_WIDE_F16": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "output_id_diagnostic": {
+    "candidate_ids_sha256": "f8ac36c1f03d5c5f0c93525546eddb8d92447ddc1c28acc43d76d1ace25c1959",
+    "candidate_matches_control": false,
+    "candidate_repetitions_identical": true,
+    "control_ids_sha256": "4b1851cc9e929c37a4f1bd23bab74dbfd56b6f480e9486d08cce2d0ef6e00546",
+    "control_repetitions_identical": true,
+    "first_divergence": 0,
+    "matching_positions": 0,
+    "meaning": "Diagnostic only; different greedy IDs do not determine task quality, and identical IDs do not prove numerical equivalence.",
+    "output_tokens_per_request": 128
+  },
+  "plan_sha256": "0677e01414532c489540ff0762ed2f6395050d3c4324d8326dba9fc411ad58b0",
+  "quality_gate_used": false,
+  "release_sha256": "037b5bf73c716ec8197bf3e20395578352b4ce174e1fc66809ecf995bfb1334b",
+  "run_id": "glm53-q8-wide-f16-core16k-157-20261013-r1",
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "bench_sha256": "9b843290bf17cf8305ba288cee63d0f23b7a1f641cce2be00cfd1683127fab86",
+      "decode_calls": 128,
+      "decode_ns": 8850974228,
+      "decode_tps": 14.461684861206896,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_ns": 36482076196,
+      "prefill_tps": 449.0972474257479
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "bench_sha256": "12f23c794ba128e7b37e62c468de9ae5d37ad89267816334466124ffd2a729d2",
+      "decode_calls": 128,
+      "decode_ns": 8839819077,
+      "decode_tps": 14.479934361217696,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_ns": 36478243096,
+      "prefill_tps": 449.1444381485735
+    },
+    "control-a": {
+      "arm": "control",
+      "bench_sha256": "5f788ef67155c805309b99f7d85e1eb8ced66664f3ae9258529163f22e5b4fbf",
+      "decode_calls": 128,
+      "decode_ns": 8842179823,
+      "decode_tps": 14.476068408725462,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_ns": 35923342580,
+      "prefill_tps": 456.0822803032156
+    },
+    "control-b": {
+      "arm": "control",
+      "bench_sha256": "4497d4270a14105a3fc015bfec5c1e4ff6055c08f842aed3d2a5c7d6188b4e16",
+      "decode_calls": 128,
+      "decode_ns": 8836445696,
+      "decode_tps": 14.485462187352303,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_ns": 36054075603,
+      "prefill_tps": 454.4285140023591
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-wide-f16-core16k-result.v1",
+  "scope": "Original antirez GLM Q2, physical16K C1/chunk2048/TG128/cache0/noMTP, two samples per arm ABBA on .157",
+  "strong_closure_sha256": "21b74d703784a27b74390c51cfc64849dfee0cafc3f7092484b1e1cafce6ae37",
+  "workload_exit_codes": {
+    "candidate-a": 0,
+    "candidate-b": 0,
+    "control-a": 0,
+    "control-b": 0
+  }
+}

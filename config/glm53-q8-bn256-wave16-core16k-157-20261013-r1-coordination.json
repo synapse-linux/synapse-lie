@@ -1,0 +1,41 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closed_predecessor": {
+    "future_grant": false,
+    "label": "halo-original-core19-q2-residual-full-20261013-r1",
+    "no_active_job_or_lease": true,
+    "release_sha256": "e926cdee1289fdb096888b13f2b065b5efc0697573aa323de59855ba6d256220",
+    "strong_closure_sha256": "bee70d340d8d2031dae4414c8254160f75bedb0164b0e3d88e5cdf963de38a4e"
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notice_attempts": {
+    "Point": "MCP transport failed, no delivery claimed",
+    "Q2/main": "MCP transport failed, no delivery claimed",
+    "Qwen3.6": "MCP transport failed, no delivery claimed",
+    "stale_plan_sha256": "98f4d7015739058876a3f6fcfca9307b495f36ba731ed153016a6667af72d8e4"
+  },
+  "peer_notice_limit": "Queue delivery is notice only; occupied original FD, KFD or registry mismatch aborts before stage.",
+  "peer_notice_queue": {
+    "Point": "01a0fb73-1367-7313-b771-6e721a4155bc",
+    "Q2/main": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "Qwen3.6": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+  },
+  "peer_notice_receipt": "evidence/coordination/glm53-q8-bn256-wave16-core16k-157-20261013-r1-peer-notices-escalated.json",
+  "peer_notices_queued": {
+    "Point": "Queued message 01a13708-4720-7ef0-a546-8edcb6c0774d for thread 01a0fb73-1367-7313-b771-6e721a4155bc.",
+    "Q2/main": "Queued message 01a13708-46e2-7d02-bfce-af1addf441d7 for thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.",
+    "Qwen3.6": "Queued message 01a13708-4703-7bd2-b2c8-3fe39f215675 for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3."
+  },
+  "peer_response_required": false,
+  "plan_sha256": "6389fa22a1baa3ce5a7cae762c9424b0ce9ad15c74f7cfc5dd9ad447b60f7921",
+  "run_id": "glm53-q8-bn256-wave16-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin GLM roadmap and benchmark original-weight performance on .157 when free. The original-Q8 BN256 candidate has matched GPU-masked Release build/codegen evidence; Q2 Core19 is strongly closed and its original five leases released. Fresh five-original-FD/KFD/registry/model admission is mandatory. No future grant.",
+    "explicit": true,
+    "plan_sha256": "6389fa22a1baa3ce5a7cae762c9424b0ce9ad15c74f7cfc5dd9ad447b60f7921",
+    "run_id": "glm53-q8-bn256-wave16-core16k-157-20261013-r1"
+  }
+}

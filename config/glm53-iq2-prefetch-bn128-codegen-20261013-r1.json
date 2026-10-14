@@ -1,0 +1,91 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "audit_tool_sha256": "ee4f4b2c3d123a0497c78783c0bb67c7f5aabbeb8275e8988fb932dfc57efcba",
+  "baseline_equivalence": {
+    "release_off_device_symbol_differences": 0,
+    "saved_measured_control": "run/glm53-route-top8-wave-decode-candidate-20261013/synapse-lie-bench",
+    "saved_measured_control_sha256": "15cefa8aa9838d5a90364ec7c5396c2fb37bb3841056bdf2cb5f0bfd84abecbf"
+  },
+  "candidate_cmake_sha256": "ab60318a099dc501681b4f05d1b7f38dca985d7549b54823b82098d65808bfc3",
+  "candidate_source_sha256": "c735913d47c5c37153f29dac3fec23aa5f2bfab40ea90af6e7da4d138b1a0b1f",
+  "compiler": "ROCm clang++ 22.0.0; gfx1151; Release -O3; HIP/ROCR visibility masked",
+  "decision": "Keep candidate default OFF; prepare matched original-model ABBA only after new .157 admission and Q2 strong closure.",
+  "evidence": {
+    "historical_tool_regression": {
+      "path": "evidence/glm53-iq2-prefetch-bn128-local-20261013/codegen-old-shape-tool-regression.json",
+      "sha256": "cf5d9afb03a5133c21a8962b5da8c20c32a703427b7f86e1f1024d58a56b0abc"
+    },
+    "local_attempts": {
+      "path": "evidence/glm53-iq2-prefetch-bn128-local-20261013/attempts.json",
+      "sha256": "e2a0cf941a6094d9ee2fb104757be3116b03f419c04d0ecc97d677cf5903bebc"
+    },
+    "release_baseline": {
+      "path": "evidence/glm53-iq2-prefetch-bn128-local-20261013/codegen-release-baseline.json",
+      "sha256": "5ce8cf620417c25335110d6bada89b568692e13e188efa1f373788068a6d0ae0"
+    },
+    "release_pair": {
+      "path": "evidence/glm53-iq2-prefetch-bn128-local-20261013/codegen-release-pair.json",
+      "sha256": "ea00780420fb5810c7b6dff797fb0290a288ad7b245a1c24a4d30ae694bbda49"
+    }
+  },
+  "failed_preflight": {
+    "cause": "First local pair used empty CMAKE_BUILD_TYPE, not Release; audit showed spills in both arms and was not comparable to the measured reference. Rebuilt both Release -O3 without model/GPU use. Local failed command exits were 1, 1 before reviewer correction."
+  },
+  "gpu_run": false,
+  "model_opened": false,
+  "pair": {
+    "candidate": {
+      "binary": "run/glm53-iq2-prefetch-bn128-local-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg556ef519b0d6",
+      "resources": {
+        "group_segment_fixed_size": 42240,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 44,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 147,
+        "vgpr_spill_count": 0
+      },
+      "sha256": "b9318538ca538926711fa9cca7dd6bfe761c930991d2f5e3cd871245e37588bb"
+    },
+    "control": {
+      "binary": "run/glm53-iq2-prefetch-bn128-off-local-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfgbe5c82fa77b9",
+      "resources": {
+        "group_segment_fixed_size": 42240,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 42,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 143,
+        "vgpr_spill_count": 0
+      },
+      "sha256": "b5e982e6ee2f06de7223dae5ce96f23c141446e2e2f3f9ec24116d75b26b8043"
+    },
+    "different_device_symbol_count": 1,
+    "effective_glm_option_count": 78,
+    "non_target_device_symbol_count": 0,
+    "sole_option_delta": {
+      "LIE_GLM53_IQ2_PREFETCH_DEPTH2_BN128": [
+        "OFF",
+        "ON"
+      ]
+    }
+  },
+  "performance_run_performed": false,
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "reference": "Kyojin mpw2x PF ring adapted to original GGUF IQ2_XXS; earlier negative BM256/BN64 screen does not measure this BM128/BN128 tile",
+  "schema": "synapse-lie.glm53-iq2-prefetch-bn128-codegen.v1",
+  "selected_profile_sha256": "ac2301baa6c9383d2f737483fb1cda9e53df55dc8058966ab8c2ffc61e070143",
+  "source_base_commit": "187571cd872f01b6bf1bd7f3013438717e12b276",
+  "source_reference_pin": "Kyojin 9b43d671640f227277dad68002679f9857aba336",
+  "state": "LOCAL_RELEASE_CODEGEN_ONLY_NO_MODEL_PERFORMANCE",
+  "static_effect": {
+    "private_bytes_delta": 0,
+    "sgpr_delta": 2,
+    "sgpr_spills_delta": 0,
+    "vgpr_delta": 4,
+    "vgpr_spills_delta": 0,
+    "waitcnt_static_delta": 1,
+    "wmma_static_delta": 0
+  },
+  "target_kernel": "RoutedF16GEMMKernel<WeightType::kIQ2_XXS,128,128,2,true>"
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "synapse-lie.glm53-256k-capacity-local.v2",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "262144 physical tokens plus TG128: 262272-capacity C17 index and batch planner fixtures",
+  "gpu_run": false,
+  "model_forward": false,
+  "steps": [
+    {
+      "name": "release_build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-existing-bench",
+        "--target",
+        "test_glm53_index_plan",
+        "test_glm53_batch_layout",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_build.stdout",
+      "stderr_log": "release_build.stderr"
+    },
+    {
+      "name": "release_ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-existing-bench",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(index_plan|batch_layout)$"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_ctest.stdout",
+      "stderr_log": "release_ctest.stderr"
+    },
+    {
+      "name": "asan_ubsan_build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-executor-clang-sanitized",
+        "--target",
+        "test_glm53_index_plan",
+        "test_glm53_batch_layout",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_build.stdout",
+      "stderr_log": "asan_ubsan_build.stderr"
+    },
+    {
+      "name": "asan_ubsan_ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-executor-clang-sanitized",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(index_plan|batch_layout)$"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_ctest.stdout",
+      "stderr_log": "asan_ubsan_ctest.stderr"
+    }
+  ],
+  "source_sha256": {
+    "tests/glm53_index_plan.c": "7efccb594fad18a232c67894790d19781d15c4016cef352119a8f61dbc359b01",
+    "tests/glm53_batch_layout.c": "0971d5aed2c48b485a32bec1e84f0aa140fcf86ca085ed99f50c6268b66b0058",
+    "src/models/glm53/index_plan.c": "6ed2c26d0fdd36ad17d3274f8440b2ab2d9e5b215786aca7fdb66de37e146ab1",
+    "src/models/glm53/batch_layout.c": "32c670ec7615acbd359c4d8d86f62e1739e6f4d3566087e5776276d123ed3de1"
+  }
+}

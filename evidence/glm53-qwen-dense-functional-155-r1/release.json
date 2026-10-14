@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-qwen-dense-functional-155-r1",
+  "at": "2026-10-08T17:32:25.889809+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "c5affc3d78c9152e1559f6ef20c9561b142bf39cf829829f45629335223574a8"
+}

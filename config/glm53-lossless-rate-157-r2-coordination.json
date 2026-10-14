@@ -1,0 +1,44 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-157-coordination.v2",
+  "run_id": "glm53-lossless-rate-20261009-r2",
+  "plan_sha256": "53548b840dc58eca20cd7922b2b90ac5ca6299a2d28ceef5b7c71343e57f144f",
+  "predecessor_strong_closure_sha256": "33d9627970f0bc16eeb7158a350c3b186e5b18ab87e564df2326150c24e5ea26",
+  "request_queue_ids": {
+    "q2_main": "01a12163-295a-7653-a159-68a55e815471",
+    "qwen36": "01a12163-3d7d-7ed0-9ea4-1c84e53365c9",
+    "strix": "01a12163-4f65-7282-83be-d45c99b5c5c2"
+  },
+  "request_exit_codes": {"q2_main": 0, "qwen36": 0, "strix": 0},
+  "exact_nonuse_replies_observed": {
+    "qwen36": {
+      "thread_id": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "source": "read-only owner session log; exact reply queued to GLM",
+      "source_line": 136513,
+      "source_line_sha256": "3fa4abe2e54fe8e4b8f46edcca72ab5f5194c26bfc9956d0424a1bd8322158eb",
+      "reply_queue_id": "01a12163-7152-7750-8685-b6c217e3a237",
+      "reply_exit_code": 0,
+      "exact_plan_sha256": true,
+      "full_scope_through_three_final_notices": true
+    },
+    "strix": {
+      "thread_id": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "source": "read-only owner session log; exact declaration",
+      "source_line": 37922,
+      "source_line_sha256": "9aeccb4c651f22a5d9154ff4f528af05552bebf2c3ac0e21db6afc0a19df97a0",
+      "exact_plan_sha256": true,
+      "full_scope_through_three_final_notices": true
+    }
+  },
+  "dgx_spark_contacted": false,
+  "gpu_admitted": false,
+  "remote_stage_started": false,
+  "future_grant": false,
+  "superseded_before_admission": {
+    "intervening_window": "halo-optimized-core19-q2-full-20261009-r4",
+    "intervening_event": "window_admit",
+    "intervening_at_utc": "2026-10-09T16:09:53.033104+00:00",
+    "registry_sha256_at_read_only_check": "3c32f75ff9ff70dd2ddbc69ee61ebf3afab0a8c82c8fef59fc0e89f710bb8989",
+    "admission_receipt_sha256": "9f2df5b79366bcb7c1c1f820bbc07ff4534e3038adbb7a2b1fb29b6114b17717"
+  },
+  "note": "Qwen3.6 and Strix exact r2 replies remain valid historical evidence, including the user-relayed Qwen3.6 declaration. Q2/main r2 reply was unobserved, and Q2 r4 was admitted before GLM. No GLM remote stage or GPU admission occurred. A later GLM window requires a new frozen plan after Q2 strong closure and fresh peer declarations plus current-boot KFD, registry, model-stat and five-original-lease checks."
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-mmq-host-sanitized",
+      "--output-on-failure",
+      "-V",
+      "-R",
+      "^glm53_vector_map_guard$"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:36:30.391823+00:00",
+    "finished": "2026-10-08T09:36:30.524307+00:00",
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "LSAN_suppressions": false,
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate": {
+    "bench_sha256": "160b7efcfc38e4e992fa92fff7839c12a3b598d779e96d6e57c366cfcf266442",
+    "decode_ns": 10620009012,
+    "decode_tps": 12.052720469009712,
+    "first_token_ns": 344021342504,
+    "prefill_ns": 336962512984,
+    "prefill_tps": 388.98095470407327,
+    "total_ns": 355623069537
+  },
+  "candidate_exit_code": 0,
+  "closure": {
+    "collected_artifacts": 27,
+    "collection_sha256": "4a5c82972de6c94d50b2e2bbecfcc36ce8fd786e3a6bf6dbcb1df6eb118bda17",
+    "external_sha256": "eb99d9637ca3f40120453df42d7abc361f44dfec71e4365a46b46a4feeb3bda8",
+    "hash_mismatches": 0,
+    "release_sha256": "0caa8e48dd56106cc6ab5267b7d73c98fc7261014a74d2c5a46def425feaeda5",
+    "strong_sha256": "0df443ebbc24c8660e9cdf55dc7bb000c7e3e3ab5300d3898075e4a8faa73eab"
+  },
+  "control": {
+    "bench_sha256": "4426f3eb191dbfac1a7b98ceaf537582497db8640586fd2033f7ca4f3bf82fe6",
+    "decode_ns": 10955225882,
+    "decode_tps": 11.68392157119376,
+    "first_token_ns": 348957790414,
+    "prefill_ns": 337502432594,
+    "prefill_tps": 388.3586823140728,
+    "total_ns": 360898429139
+  },
+  "delta_percent": {
+    "decode_tps": 3.156465023911248,
+    "prefill_tps": 0.16023135785008247
+  },
+  "interpretation": "Corrected three-alias stage reuse completes 128K and saves 384 MiB in planned batch storage. One-shot prefill is +0.16%; decode is +3.16% despite unchanged decode dispatch, so neither establishes a speed gain. Keep opt-in while resource benefit is evaluated independently.",
+  "plan_sha256": "3c801a391079aeda9e005199a50b2cc8beec2819074f62a63003301702510891",
+  "planned_buffer_bytes": {
+    "candidate": 2481771268,
+    "control": 2884424452,
+    "saved": 402653184
+  },
+  "review_exit_code": 0,
+  "run_id": "glm53-stage-highctx-128k-157-20261012-r2",
+  "saved_control_run_id": "glm53-stage-highctx-128k-157-20261012-r1",
+  "schema": "synapse-lie.glm53-stage-highctx-128k-retest-result.v1"
+}

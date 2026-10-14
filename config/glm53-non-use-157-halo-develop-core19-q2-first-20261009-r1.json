@@ -1,0 +1,19 @@
+{
+  "schema": "synapse-lie.glm53-exact-non-use.v1",
+  "host": "192.168.5.157",
+  "run_id": "halo-develop-core19-q2-first-20261009-r1",
+  "manifest_sha256": "db50e91dd90e1a760cf76b2151410ee70f6f76b0ee5927c7f0e2764c6be364d0",
+  "non_use_through": [
+    "stage",
+    "run",
+    "collection",
+    "independent_review",
+    "whole_group_and_container_strong_closure",
+    "original_five_fd_release",
+    "four_final_notices"
+  ],
+  "glm_has_157_job_fd_lease_waiter_or_reservation": false,
+  "future_gpu_grant": false,
+  "message_delivery_claimed": false,
+  "note": "The exact thread message was attempted but MCP transport failed; this file records GLM's declaration in its own repository. A fresh admission would require new coordination."
+}

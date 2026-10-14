@@ -1,0 +1,29 @@
+{
+  "event": "admit",
+  "run_id": "glm53-kyojin-chunk-128k-155-20261010-r1-2048",
+  "at": "2026-10-10T21:55:19.458234+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 973205,
+    "start": 511104865,
+    "group": 973205,
+    "state": "R"
+  },
+  "plan_sha256": "4f7a2da49bb5c3199a7a231a899fffc136860ef907cc1a65a2b5fa3eb3892569",
+  "preflight": {
+    "at": "2026-10-10T21:55:19.458218+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_device": "/dev/kfd",
+    "render_devices": [
+      "/dev/dri/renderD128"
+    ],
+    "kfd_clients": [],
+    "cpu_celsius": [
+      46.875
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-mtp-first-tail-build.v1",
+  "host": ".155 localhost",
+  "source_commit": "92ff4e6da835632c9590c9357769d885a6eea6fd",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "target": "synapse-lie-bench",
+  "build_type": "Release",
+  "gpu_run": false,
+  "original_model_inference": false,
+  "comparison": "Only LIE_GLM53_MTP_PREDICTOR_HISTORY differs across 59 LIE_GLM53_* boolean CMake cache options.",
+  "arms": {
+    "on": {
+      "binary": "run/glm53-mtp-predictor-history-pair-20261012/corrected-on-synapse-lie-bench",
+      "sha256": "8eaae970d27d6e39b7a52682e9756cd406342b2a9eb430b5e518e6ba77822330",
+      "bytes": 3298272,
+      "cmake_cache": "run/glm53-mtp-predictor-history-pair-20261012/corrected-on-CMakeCache.txt",
+      "configure_exit_code": 0,
+      "build_exit_code": 0,
+      "masked_core_help_exit_code": 0,
+      "configure_log": "evidence/glm53-mtp-predictor-history-corrected-on-configure.log",
+      "configure_log_sha256": "719577d1de876020257966f83c7a9974654cb46b23388ae5f7e27f0163ad1d5d",
+      "build_log": "evidence/glm53-mtp-predictor-history-corrected-on-build.log",
+      "build_log_sha256": "db3b16f7e3b57e0eba5b6ca6c659ebffca4d776f92a017c5c90b183696469f89"
+    },
+    "off": {
+      "binary": "run/glm53-mtp-predictor-history-pair-20261012/corrected-off-synapse-lie-bench",
+      "sha256": "05dc4d9aab052c56396081934b7bca11f96f8547d414d2c2153b9101cb7350a8",
+      "bytes": 3297952,
+      "cmake_cache": "run/glm53-mtp-predictor-history-pair-20261012/corrected-off-CMakeCache.txt",
+      "configure_exit_code": 0,
+      "build_exit_code": 0,
+      "masked_core_help_exit_code": 0,
+      "configure_log": "evidence/glm53-mtp-predictor-history-corrected-off-configure.log",
+      "configure_log_sha256": "719577d1de876020257966f83c7a9974654cb46b23388ae5f7e27f0163ad1d5d",
+      "build_log": "evidence/glm53-mtp-predictor-history-corrected-off-build.log",
+      "build_log_sha256": "a930f3d4fb1fb2a5833221fbd39afaced4aedf712ae361e6dc323e2a8bccfbce"
+    }
+  },
+  "configure_pattern": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-mtp-predictor-history-bench -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_GLM53_MTP_PREDICTOR_HISTORY=<ON|OFF>",
+  "build_command": "nice -n 19 ionice -c3 cmake --build run/glm53-mtp-predictor-history-bench --target synapse-lie-bench -j1",
+  "masked_core_help_pattern": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 run/glm53-mtp-predictor-history-pair-20261012/corrected-<on|off>-synapse-lie-bench --suite core --help",
+  "test_route": "--suite core --model-mtp PREDICTOR.gguf --mtp-draft-tokens 3",
+  "limits": "These are compile and CLI checks, not original-model MTP state, quality or throughput results."
+}

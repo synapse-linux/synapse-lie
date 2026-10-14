@@ -1,0 +1,121 @@
+{
+  "arms": {
+    "candidate": {
+      "assembly_sha256": "e7e17b2b8b5bc55962fe2c99c6d6f108098d065d9738fff6fb238dc397a65856",
+      "device_image_sha256": "86d06f1bfb5376673a75ad9be405ddc6a9cf2026301989dee0facae171b1d1b4",
+      "pv_global_load_count": 37,
+      "pv_lds_bytes": 19456,
+      "pv_lds_load_opcodes": {
+        "ds_load_b128": 8,
+        "ds_load_b64": 16
+      },
+      "pv_lds_store_opcodes": {
+        "ds_store_2addr_b32": 2,
+        "ds_store_b32": 1
+      },
+      "pv_private_bytes": 0,
+      "pv_static_instruction_mnemonics": 2729,
+      "pv_vgpr": 132,
+      "pv_wmma_count": 8,
+      "source_sha256": "9db457be6322e2bc482c66cdfac2d2b7b0fb3418c88f63111be142e9cb88fe30"
+    },
+    "control": {
+      "assembly_sha256": "16383556c9bc23d55d8a87362d0e23462178c1aa600ab446a0a7bbaf56f4fc57",
+      "device_image_sha256": "bbe57f13973f26cb8e8389ac7cbca803769dc1011d69e08ba9e47db8e9633599",
+      "pv_global_load_count": 37,
+      "pv_lds_bytes": 27648,
+      "pv_lds_load_opcodes": {
+        "ds_load_b128": 12
+      },
+      "pv_lds_store_opcodes": {
+        "ds_store_b16": 4,
+        "ds_store_b16_d16_hi": 4,
+        "ds_store_b32": 1
+      },
+      "pv_private_bytes": 0,
+      "pv_static_instruction_mnemonics": 2453,
+      "pv_vgpr": 136,
+      "pv_wmma_count": 8,
+      "source_sha256": "befea37e9744de7539d927281eaed419ded41fbac816af2ae9bb413b941997cd"
+    }
+  },
+  "commands": [
+    {
+      "exit_code": 0,
+      "kind": "control masked gfx1151 HIP compile"
+    },
+    {
+      "exit_code": 0,
+      "kind": "candidate masked gfx1151 HIP compile"
+    },
+    {
+      "exit_code": 0,
+      "kind": "git apply --check experiments/glm53-pv-pair-layout.patch"
+    },
+    {
+      "exit_code": 1,
+      "kind": "git diff --check --no-index control candidate",
+      "meaning": "Expected source difference; no whitespace errors"
+    },
+    {
+      "exit_code": 0,
+      "kind": "512-dimension x 16-key unique-store and fragment-bits host enumeration"
+    }
+  ],
+  "compile_flags": "-DLIE_GLM53_PV_HEAD64=1 -DLIE_GLM53_PV_PACKED_PROBS=1 -DLIE_GLM53_PV_SUM_IN_PV=0 -DLIE_GLM53_Q8_WIDE_F16=0 -D__HIP_ROCclr__=1 -I include -I src/models/glm53 -isystem .deps/glm53-qwen-mha-kernels-v1 -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx1151 -Wall -Wextra -Wpedantic -Werror -fno-common -Wno-unused-function -save-temps=obj",
+  "date_utc": "2026-10-09T18:38:27.619072+00:00",
+  "decision": "Reject before GPU qualification: pair-interleaved LDS reduces static stores and LDS footprint, but doubles static LDS load opcodes, adds 276 instruction mnemonics and does not cross the register-limited CTA residency threshold. The active PV source is unchanged.",
+  "mapping_check": {
+    "all_exact": true,
+    "dimensions": 512,
+    "reconstructed_half_values": 8192,
+    "selected_keys_per_tile": 16,
+    "unique_paired_stores": 4096
+  },
+  "patch_path": "experiments/glm53-pv-pair-layout.patch",
+  "patch_sha256": "b143ba5347f8558f0a8c412364772ec6d824990315c6ff80fa6522ab54a0dd87",
+  "qualification_limit": "Source arithmetic and masked codegen only. Static instructions do not predict latency; no original-model numerical, quality, occupancy or throughput result.",
+  "schema": "glm53-pv-pair-layout-static-v1",
+  "scope": "Isolated local masked gfx1151 source/codegen screen of original-format PV_HEAD64+PACKED_PROBS layout. No GPU run, model read, numerical or PP/TG result.",
+  "source_sha256": "befea37e9744de7539d927281eaed419ded41fbac816af2ae9bb413b941997cd",
+  "static_resource_model": {
+    "both_rounded_vgpr": 144,
+    "candidate_lds_saves_bytes": 8192,
+    "register_limited_ctas_per_wgp_candidate": 2,
+    "register_limited_ctas_per_wgp_control": 2,
+    "simd_vgpr_capacity": 1536,
+    "static_instruction_increase": 276,
+    "vgpr_allocation_granule": 24,
+    "waves_per_512_thread_cta_per_simd": 4
+  },
+  "trace_reader_false_start": {
+    "commands": [
+      {
+        "exit_code": 1,
+        "kind": "python3 tests/glm53_index_depth_trace_test.py on erroneous provisional CTA-as-dispatch change",
+        "result": "Four failures exposed the mistaken doubled dispatch expectation"
+      },
+      {
+        "exit_code": 128,
+        "kind": "git restore for the two provisional files",
+        "result": "Read-only shared Git index refused index.lock"
+      },
+      {
+        "exit_code": 0,
+        "kind": "write HEAD file bytes back through read-only git show"
+      },
+      {
+        "exit_code": 0,
+        "kind": "python3 tests/glm53_index_depth_trace_test.py after restoration",
+        "result": "3 tests passed"
+      }
+    ],
+    "finding": "ROCm CSV records KERNEL_DISPATCH once per 64-query slice; changing PV heads from 32 to 64 changes CTA grid Y from 2 to 1, not dispatch count. The proposed reader change was fully restored; it is not in this patch.",
+    "unchanged_fixture_sha256": "defee6b1fb8f1dc2ecf5590153ee19ef28921401143555dedb2e71ca0a1788e5",
+    "unchanged_reader_sha256": "66123ba95a5f2812c252bd51ae8d13a8ce44db9f69b4261e35911c2f2bf2575a"
+  },
+  "unchanged_other_device_assembly_sha256": {
+    "latent_qk_stats": "2d6dd40826cf5ce603114ff7e4b5621a673a93d1e1b282fa223d5579d4c6eab2",
+    "narrow_scaled_query": "4e655b3d76b6183e79db83f610ec140a326ab218e0639c9b49023340ff2a98b0"
+  }
+}

@@ -1,0 +1,1 @@
+{"checks":3432731,"hc_batch":true,"bf16_indexer":true,"tokens":[1,3,4,5,7,8,9,17],"exact_original_gpu_arrays":true,"model_forward":false,"pass":true}

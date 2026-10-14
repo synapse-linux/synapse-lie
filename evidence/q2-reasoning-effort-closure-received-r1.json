@@ -1,0 +1,24 @@
+{
+  "schema": "synapse-lie.glm53-peer-closure-received.v1",
+  "run_id": "halo-q2-reasoning-effort-20261009-r1",
+  "manifest_sha256": "c9bce69840aac66f41fd721b7f78167dcc980e5b675fa7c07a9517909e4a2bc6",
+  "peer_reported_run_exit": 0,
+  "peer_reported_requests": 2,
+  "peer_reported_review_exit": 0,
+  "strong_closure_sha256": "386051281e9f0817d2d36b24d777dfe1b97b30503e263b47f93329b3f5b2e5a8",
+  "release_sha256": "6c3c380758bff4e566e46380d0207a141308174dd7d44324f512ea2692573c05",
+  "independent_glm_read_only_check": {
+    "host": "192.168.5.157",
+    "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "registry_latest_event": "window_release",
+    "registry_latest_label": "halo-q2-reasoning-effort-20261009-r1",
+    "registry_latest_receipt_sha256": "6c3c380758bff4e566e46380d0207a141308174dd7d44324f512ea2692573c05",
+    "registry_sha256": "782364f98135d755c1d5bbb0833f04019519c167c4e28921a5d5a0e4cf58dcc3",
+    "remote_manifest_sha256_matches": true,
+    "remote_strong_closure_sha256_matches": true,
+    "remote_release_sha256_matches": true,
+    "kfd_clients": []
+  },
+  "future_glm_grant": false,
+  "fresh_admission_required": true
+}

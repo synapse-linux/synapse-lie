@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "command": [
+    ".deps/glm53-bf16-index-group8-local-r1/test_glm53_numeric_gpu",
+    "--hc-batch-only"
+  ],
+  "cpu_limit_celsius": 98,
+  "environment": {},
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "executable_sha256": "430903a186dd7968b8569b28fad48df1d82a211b0e1ac42096aca32edb9d76b4",
+  "host": "192.168.5.155",
+  "host_checks": [],
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "models": {},
+  "previous_registry_sha256": "752713db901f41314bcc80852d971f85f186f78c83df4cf93d160c35cdc4cf09",
+  "run_id": "glm53-bf16-index-group8-ragged-numeric-155-20261010-r1",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "scope": "Index-only BF16 group8 candidate, ragged token lengths 1/3/4/5/7/8/9/17 and index geometries, byte-exact synthetic fixture",
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "ef84f63883344573192a46fb27fac556fedf6e183dfc65200b9ef9cb5ee710e8",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "src/models/glm53/hc_batch.hip.inc": "fee94fb9c302318a7a85ef916d0b2e4a9f3fe7956e041760ed18c681799e1ed0",
+    "tests/glm53_bf16_mapped_group_gpu.inc": "1ddd6769fa5824cb493557463ad6072303da0e0be0c62274426c153e7fa9c705",
+    "tests/glm53_numeric_gpu.c": "3a19b9282c809ca6bdf413372fd23efb0871a9f94c8605ca494efa82f2b60bdd",
+    "tools/run-glm53-gpu-155.py": "4cc56dbaf75b65997904417e322eebf1b9b18d3aa93a1d29b0deb73ebcea15f4"
+  },
+  "timeout_seconds": 300
+}

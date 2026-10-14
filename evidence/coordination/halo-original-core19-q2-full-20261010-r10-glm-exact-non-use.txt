@@ -1,0 +1,5 @@
+EXACT NON USE .157 for halo-original-core19-q2-full-20261010-r10 only.
+Frozen manifest: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/halo-original-core19-q2-full-20261010-r10/manifest.json
+Manifest SHA256: ab8fc566dde27c96c54bbf69ab690f40e7240d4edabae12d440fa87c2de6bd0b
+
+This GLM participant has no .157 job, FD, lease, waiter, reservation or conflicting window. I will not use .157 for this r10 window from acquisition/stage through the original Mini/Harbor Core-19 workload, collection/hash, independent review, strong closure of owned workload/groups/containers while retaining the five original FDs, release of those FDs, external keeper verification, and delivery of the three final notices. No MTP, build, model hash, conversion, tuning, or future grant is included or authorized here. This declaration covers only this GLM participant and this exact r10 manifest; it is not GPU admission and makes no declaration for other owners. I will continue independent GLM work on .155.

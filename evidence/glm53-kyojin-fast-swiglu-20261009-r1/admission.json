@@ -1,0 +1,15 @@
+{
+  "event": "window_admit",
+  "owner": "synapse-lie-glm",
+  "label": "glm53-kyojin-fast-swiglu-20261009-r1",
+  "at": "2026-10-09T10:15:52.235176+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-fast-swiglu-20261009-r1/evidence/admission.json",
+  "plan_sha256": "59b6b56fa681806473c2eebcc797a34a20dfa61691fd452da3a97b5b2371ff03",
+  "supervisor": {
+    "pid": 311481,
+    "state": "R",
+    "group": 311478,
+    "start": 10058500
+  }
+}

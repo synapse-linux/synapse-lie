@@ -1,0 +1,29 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate_run_id": "glm53-index-dpp-cap128-core256k-155-20261010-r1",
+  "chunk_tokens": 2048,
+  "context_capacity": 262272,
+  "decision_rule": "Compare the new candidate descriptively against both saved cap256 points. If it exceeds both in prefill with identical physical and output IDs and a clean closure, run a fresh cap256 control in the same host window before claiming a directional gain; if it does not, avoid additional full-model runs unless the sample is operationally invalid. No causal percentage uses an older control.",
+  "host": "192.168.5.155",
+  "kv_cache_ram_mb": 0,
+  "numerical_gate": "The original-model 16K cap128 quality witness has 129/129 full-F32 frontiers byte equal to saved cap256. Long-context F32 equality remains unproven.",
+  "output_tokens": 128,
+  "prior_cap256_points": [
+    {
+      "decode_tps": 6.458699250014269,
+      "prefill_tps": 178.71776487836405,
+      "review_sha256": "14bc4deb8f3cbece812ed2acf7df5a6de73a364f925be9454c20f55d27a4c198",
+      "run_id": "glm53-index-dpp-cap256-core256k-155-20261010-r1"
+    },
+    {
+      "decode_tps": 6.32648161750804,
+      "prefill_tps": 178.81329493688298,
+      "review_sha256": "0b93c6edc364a360bac28260e2506176d2ca3b70c196c555555284cf9b791925",
+      "run_id": "glm53-index-dpp-cap256-candidate256k-recheck-155-20261010-r1"
+    }
+  ],
+  "prompt_tokens": 262144,
+  "schema": "synapse-lie.glm53-cap128-256k-screen-contract.v1",
+  "statistical_limit": "One 256K sample has no confidence interval; a later same-window comparison is needed before performance attribution.",
+  "users": 1
+}

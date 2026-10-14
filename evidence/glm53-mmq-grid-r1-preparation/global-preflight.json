@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-08T15:34:32.884464+00:00",
+  "local_IPs": [
+    "127.0.0.1",
+    "172.17.0.1",
+    "192.168.5.155"
+  ],
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "filesystem_UUID": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a",
+  "global_KFD": [],
+  "CPU_celsius": [
+    48.625
+  ],
+  "MemAvailable_bytes": 113130848256,
+  "original_lease_free": true,
+  "prior_supervisor_child_group_retired": true,
+  "registry_sha256": "3e16ff8ee81a60fee7f512c4497c3e428cafe7b6a7781ddb5e008f083c327120",
+  "source_files_verified": 100,
+  "actual_exit_code": 0,
+  "GPU_started": false,
+  "peer_confirmation_required": false
+}

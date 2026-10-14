@@ -1,0 +1,92 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-mtp-followup.v1",
+  "comparison_group": "glm53-kyojin-mtp-argmax-20261010-r1",
+  "host": "192.168.5.155",
+  "plans": {
+    "original_model": {
+      "path": "config/glm53-kyojin-mtp-core2k-155-20261010-r2-plan.json",
+      "sha256": "578ab83db7d2175044d31d15b6eea4cac6873bae1a2fd183823731928cbdd298",
+      "binary_sha256": "58179d89315f0df2692ae5682283121c7966f2c45cb21a4b451c687143654006",
+      "bench": "evidence/glm53-kyojin-mtp-core2k-155-20261010-r2/bench.jsonl",
+      "bench_sha256": "8105e428b0e2b484719d86dcce0e71191a97b4a58f6a6d413f805b50088ad822",
+      "strong_closure_sha256": "7cb0c357bb53d1b39f08ed6408ac8db4e88b79fa8793f6adb7a4d63e7b1e34b1",
+      "exit_code": 0
+    },
+    "gpu_operator_fixture": {
+      "path": "config/glm53-kyojin-mtp-argmax-op-155-20261010-r1-plan.json",
+      "sha256": "aa5f16e1c35aa2bcdc23cf7262de67c25fd66751bed563cf2201894d47e501f4",
+      "binary_sha256": "cfa0ac1789176fa601bf819ab477d44e273cce3a89963a9b8ffd92204b872d6c",
+      "strong_closure_sha256": "e4489b42beee3e9b55181e8889198a6f6a9bed0bd277e2322cd56e9014898446",
+      "exit_code": 0,
+      "checks": 18,
+      "rows": 4,
+      "vocabulary_width": 154880,
+      "lowest_token_tie_break": true,
+      "nonfinite_reported": true
+    }
+  },
+  "contract": {
+    "model": "original antirez GLM-5.3-Flash Q2 GGUF",
+    "physical_prompt_tokens": 2048,
+    "physical_ids_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+    "context": 4096,
+    "chunk": 2048,
+    "users": 1,
+    "output_tokens": 128,
+    "mtp_draft_tokens": 3,
+    "cache": "off",
+    "warmups": 0,
+    "repetitions": 1
+  },
+  "candidate": {
+    "prefill_ns": 5808720874,
+    "decode_ns": 25883598329,
+    "first_token_ns": 11661722174,
+    "total_ns": 39660283036,
+    "prefill_tokens_per_second": 352.46,
+    "decode_tokens_per_second": 4.945,
+    "mtp_drafted_tokens": 157,
+    "mtp_accepted_tokens": 75,
+    "decode_calls": 53
+  },
+  "comparisons": {
+    "saved_same_composition_ar": {
+      "plan": "config/glm53-kyojin-mtp-core2k-155-20261010-r1-plan.json",
+      "bench_sha256": "fcafccc722cd5179addd55947d4a73075efc9bcc8b780891c5daf0524106b4c3",
+      "strong_closure_sha256": "28bd4e07268a7b5bbf6aac90fd7154c2566469a8be2354ddbf14cc1d492affba",
+      "prefill_tokens_per_second": 362.9069,
+      "decode_tokens_per_second": 10.4307,
+      "first_token_s": 11.1117,
+      "total_s": 26.0989,
+      "physical_ids_match": true
+    },
+    "previous_mtp_screen": {
+      "bench_sha256": "94ed729704817c3a3d320b15866a5327a815f3ea7b5acc4899a3d39643427f4c",
+      "mtp_decode_tokens_per_second": 5.0328,
+      "mtp_total_s": 42.0336
+    }
+  },
+  "observed_change_percent_vs_saved_ar": {
+    "prefill_tokens_per_second": -2.88,
+    "decode_tokens_per_second": -52.59,
+    "first_token_s": 4.95,
+    "total_s": 52.00
+  },
+  "observed_change_percent_vs_previous_mtp": {
+    "decode_tokens_per_second": -1.75,
+    "total_s": -5.65
+  },
+  "interpretation": "The GPU argmax path greatly reduces logits copied to the host, but this one-shot original-model screen does not show a decode improvement. MTP remains opt-in. Output-token differences and correctness-oracle signals are diagnostics, not performance vetoes.",
+  "source_review": {
+    "finding": "Partial target acceptance restores the trunk KDA convolution/recurrent and DSA tail checkpoint, then reruns the accepted target prefix. The checkpoint allocation is 152678400 bytes (145.606 MiB).",
+    "next_step": "Attribute target-verification, restore/replay, predictor and head time separately. Only then prototype a bounded state-retention design; do not allocate one full recurrent snapshot per proposal without memory and bandwidth evidence.",
+    "kyojin_catchup_relevance": "Kyojin deferred catch-up updates predictor cache inputs and does not remove LIE target-side KDA replay."
+  },
+  "limitations": [
+    "One original-model run per MTP arm; not an interleaved statistical comparison.",
+    "No phase-level timing was collected, so target replay is a source-level candidate cost, not an attributed measured cause.",
+    "No quality conclusion is drawn from token divergence or correctness-oracle output."
+  ],
+  "gpu_host_157_used": false
+}

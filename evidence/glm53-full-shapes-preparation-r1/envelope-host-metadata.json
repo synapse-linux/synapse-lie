@@ -1,0 +1,39 @@
+{
+  "at": "2026-10-08T13:24:17.933829+00:00",
+  "local_IPs": [
+    "127.0.0.1",
+    "172.17.0.1",
+    "192.168.5.155"
+  ],
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "filesystem_UUID": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a",
+  "findmnt_actual_exit_code": 0,
+  "original_lease_stat": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "registry_sha256": "dcc7443fcba321a2f1a7c1fdac17daa58ab2ceb9035e77c2b5c47a5cb1c1172a",
+  "registry_last": {
+    "event": "release",
+    "run_id": "glm53-operators-functional-r1-direct",
+    "at": "2026-10-08T12:25:01.317929+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "9a8b8c855113bc886b65445068dda6866571f16086d6b20cc93527ba37832927"
+  },
+  "global_kfd_clients": [],
+  "mem_available_bytes": 113063854080,
+  "GPU_run": false,
+  "GPU_query": false,
+  "original_weight_access": false,
+  "remote_access": false,
+  "lease_acquired": false,
+  "reservation": false
+}

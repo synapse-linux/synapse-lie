@@ -1,0 +1,70 @@
+--- a/cmake/glm53/CMakeLists.txt
++++ b/cmake/glm53/CMakeLists.txt
+@@ -13,6 +13,7 @@
+ option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
+ option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
+ option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
++option(LIE_GLM53_BF16_GROUP8 "Experimental eight-token original-order BF16 grouping" OFF)
+ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
+ option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
+ option(LIE_GLM53_Q8_WIDE_I8_BK4 "Experimental four-block I8 WMMA stage for the wide GLM Q8 prefill projection" OFF)
+@@ -37,6 +38,9 @@
+ option(LIE_GLM53_PV_PACKED_PROBS "Experimental paired F16 sparse PV probability stores" OFF)
+ option(LIE_GLM53_PV_HEAD64 "Experimental shared-value sparse PV for all 64 heads" OFF)
+ option(LIE_GLM53_PV_LDS_DOUBLE "Experimental double-buffered sparse PV LDS staging" OFF)
++if(LIE_GLM53_BF16_GROUP8 AND NOT LIE_GLM53_BATCH_PREFILL)
++  message(FATAL_ERROR "Eight-token BF16 grouping requires batched prefill")
++endif()
+ if(LIE_GLM53_INDEX_WMMA_BOUND AND NOT LIE_GLM53_INDEX_WMMA)
+   message(FATAL_ERROR "Input-scaled index refinement requires matrix scorer")
+ endif()
+@@ -199,6 +203,7 @@
+   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
+   target_compile_definitions(lie_glm53_gpu PRIVATE
+     LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
++    LIE_GLM53_BF16_GROUP8=$<BOOL:${LIE_GLM53_BF16_GROUP8}>
+     LIE_GLM53_Q2_HALF_OUTPUT=$<BOOL:${LIE_GLM53_Q2_HALF_OUTPUT}>
+     LIE_GLM53_INDEX_WMMA=$<BOOL:${LIE_GLM53_INDEX_WMMA}>
+     LIE_GLM53_INDEX_WMMA_BOUND=$<BOOL:${LIE_GLM53_INDEX_WMMA_BOUND}>
+--- a/src/models/glm53/hc_batch.hip.inc
++++ b/src/models/glm53/hc_batch.hip.inc
+@@ -4,21 +4,26 @@
+  * lane/column order, zero-initialized collapse and exact20-pass split body.
+  * Gufo's fused RMS tree and initial-product collapse are not substituted.
+  * These source candidates have no GPU/numerical/performance qualification. */
++#if LIE_GLM53_BF16_GROUP8
++static constexpr unsigned BF16_GROUP_TOKENS=8;
++#else
++static constexpr unsigned BF16_GROUP_TOKENS=4;
++#endif
+ __global__ static void bf16_group(float *out,const unsigned char *w,
+     const float *x,unsigned k,unsigned m,unsigned tokens) {
+     unsigned lane=threadIdx.x&31,row=blockIdx.x*8+(threadIdx.x>>5);
+     if(row>=m)return;
+-    unsigned first=blockIdx.y*4;
++    unsigned first=blockIdx.y*BF16_GROUP_TOKENS;
+     const unsigned char *weight=w+(size_t)row*k*2;
+-    float sum[4]={0,0,0,0};
++    float sum[BF16_GROUP_TOKENS]={};
+     for(unsigned i=lane;i<k;i+=32) {
+         float v=original_value(weight,30,i);
+ #pragma unroll
+-        for(unsigned token=0;token<4;++token)if(first+token<tokens)
++        for(unsigned token=0;token<BF16_GROUP_TOKENS;++token)if(first+token<tokens)
+             sum[token]=fmaf(v,x[(size_t)(first+token)*k+i],sum[token]);
+     }
+ #pragma unroll
+-    for(unsigned token=0;token<4;++token) {
++    for(unsigned token=0;token<BF16_GROUP_TOKENS;++token) {
+         float result=warp_sum_f32(sum[token]);
+         if(!lane && first+token<tokens)out[(size_t)(first+token)*m+row]=result;
+     }
+@@ -34,7 +39,7 @@
+        overlaps(out,w) || overlaps(out,x) || overlaps(out,g->routes_buffer) ||
+        overlaps(w,g->routes_buffer) || overlaps(x,g->routes_buffer))
+         return fail(e,LIE_INVALID,"Invalid Flash grouped BF16 projection");
+-    hipLaunchKernelGGL(bf16_group,dim3((m+7)/8,(tokens+3)/4),dim3(256),0,g->stream,
++    hipLaunchKernelGGL(bf16_group,dim3((m+7)/8,(tokens+BF16_GROUP_TOKENS-1)/BF16_GROUP_TOKENS),dim3(256),0,g->stream,
+         out->data,reinterpret_cast<const unsigned char *>(w->data),x->data,k,m,tokens);
+     return complete(g,e);
+ }

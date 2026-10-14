@@ -1,0 +1,8 @@
+{
+  "at": "2026-10-08T20:36:57.507578+00:00",
+  "endpoint": "127.0.0.1:35765",
+  "operation": "TCP connectivity only",
+  "messages_sent": false,
+  "connected": false,
+  "error": "[Errno 111] Connection refused"
+}

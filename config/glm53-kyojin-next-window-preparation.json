@@ -1,0 +1,122 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-preparation.v1",
+  "status": "fast_exp_rejected_other_local_artifacts_pending_qualification",
+  "source_branch": "feature/glm53-flash-antirez",
+  "source_checkpoint": "0c0a721b",
+  "performance_host": "192.168.5.157",
+  "non_use_during": {
+    "label": "halo-reasoning-build-20261009-r2",
+    "manifest_sha256": "0222591685890d9c30aea03035ca35d0edb1bae57745413e0d97b3b0624ad22a",
+    "through": [
+      "stage",
+      "masked_gpu_compile",
+      "collection_and_hash",
+      "independent_review",
+      "whole_group_and_container_strong_closure",
+      "original_five_fd_release",
+      "four_final_notices"
+    ],
+    "exact_declaration": "config/glm53-non-use-157-halo-reasoning-build-20261009-r2.json",
+    "codex_queue_delivery_claimed": false
+  },
+  "additional_non_use_during": {
+    "label": "halo-q2-reasoning-diagnosis-20261009-r1",
+    "manifest_sha256": "aa3af722c4a6507809fc6d7141fb55bb245f6cf2341645f35528f716043ac927",
+    "through": ["stage", "run", "collection_and_hash", "independent_review", "whole_group_strong_closure", "custody_of_original_five_fd", "release_of_original_five_fd", "four_final_notices"],
+    "exact_fallback_declaration": "evidence/q2-reasoning-diagnosis-nonuse-r1.json",
+    "peer_reported_closure": "evidence/q2-reasoning-diagnosis-closure-received-r1.json",
+    "codex_queue_delivery_claimed": false
+  },
+  "latest_non_use_during": {
+    "label": "halo-q2-reasoning-effort-20261009-r1",
+    "manifest_sha256": "c9bce69840aac66f41fd721b7f78167dcc980e5b675fa7c07a9517909e4a2bc6",
+    "through": ["stage", "run", "collection_and_hash", "independent_review", "whole_group_strong_closure", "custody_of_original_five_fd", "release_of_original_five_fd", "four_final_notices"],
+    "exact_fallback_declaration": "evidence/q2-reasoning-effort-nonuse-r1.json",
+    "codex_queue_delivery_claimed": false
+  },
+  "admission_required_after_non_use": true,
+  "fixed_input": {
+    "path": "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
+    "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "physical_tokens": 16384,
+    "chunk_tokens": 2048,
+    "context_capacity": 32768,
+    "greedy_output_tokens": 128,
+    "kv_cache_ram_mb": 0
+  },
+  "priority_1_matrix_index": {
+    "quality_candidate_bench": "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+    "quality_candidate_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+    "quality_control_bench": "run/glm53-quality-r1/bench-ready/control",
+    "quality_control_sha256": "13fa17df940fa0dde14b8976be468219f65646dea34c4a5439cc76cb4e081054",
+    "quality_local_preparation": "evidence/glm53-index-wmma-quality-local-r1/qualification.json",
+    "numerical_fixture": "run/glm53-index-wmma-bound-r1/numeric-ready/test_glm53_index_wmma_gpu",
+    "numerical_fixture_sha256": "2a75cd758b15f6d60ec3d1bab4e210b5481f82ce3862bc79ff63c0862a544625",
+    "saved_candidate_bench": "run/glm53-index-wmma-bound-r1/candidate/synapse-lie-bench",
+    "saved_candidate_sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e",
+    "saved_scalar_bench": "run/glm53-index-wmma-bound-r1/parent/synapse-lie-bench",
+    "saved_scalar_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+    "gate": "The saved selected-order numerical fixture already exited 0 on .155 at the 2K boundary and 16K shape; do not rerun the same synthetic fixture. After Q2 closure and fresh .157 admission, use the new matched --suite glm-quality pair on original weights and exact 16384 physical IDs, then canonical --suite core with context 32768, chunk 2048, users 1, tg 128, warmups 0, repetitions 1 and kv-cache-ram-mb 0. Preserve prior 177.532 and 259.881 candidate PP observations. Synthetic top-k and 128 matching generated IDs do not establish full logits, state or task quality.",
+    "full_logits_gate": "A matched matrix-index WMMA candidate with --suite glm-quality is built and frozen; CPU fixed-physical-ID checks and three focused CTests pass. The scalar control source has no source-code delta since its saved build. Neither matrix-index quality binary has run the original model as this pair; GPU numerical, full-logit comparison, recurrent state and independent task quality remain open."
+  },
+  "priority_2_routed_fast_swiglu": {
+    "status": "rejected_for_quality_preserving_promotion_default_off",
+    "trial_record": "config/glm53-kyojin-fast-swiglu-trial.json",
+    "source_option": "LIE_GLM53_ROUTED_FAST_SWIGLU=ON",
+    "source_path": "src/models/glm53/qwen_routed_body.hip.inc",
+    "numerical_fixture": "run/glm53-routed-fast-swiglu-r1/numeric-ready/test_glm53_numeric_gpu",
+    "numerical_fixture_sha256": "c6077330b91984984c6cc0d442e2a184600ce516bb8e0036ee3c7a99025c4935",
+    "numerical_fixture_args": ["--compact-experts-fast-exp"],
+    "unchanged_exact_fixture_args": ["--compact-experts-only"],
+    "saved_control_bench": "run/glm53-routed-fast-swiglu-r1/bench-ready/control",
+    "saved_control_sha256": "fea93aefdf40f8f50f4b9d323f29041d4b02f7e701e3a37eca45f2d6af52c7a4",
+    "saved_candidate_bench": "run/glm53-routed-fast-swiglu-r1/bench-ready/candidate",
+    "saved_candidate_sha256": "35ec0d31b9b6788b61a2ce3f7e319e7edac6029834de84729356925f36ff23e1",
+    "static_evidence": "evidence/glm53-routed-fast-swiglu-local-r1/static.json",
+    "quality_control_bench": "run/glm53-quality-r1/bench-ready/control",
+    "quality_control_sha256": "13fa17df940fa0dde14b8976be468219f65646dea34c4a5439cc76cb4e081054",
+    "quality_candidate_bench": "run/glm53-quality-r1/bench-ready/candidate",
+    "quality_candidate_sha256": "4b80c11b1414a65354eca04cf1c29137f30461de45f8ebda061a73d759700e2f",
+    "quality_contract": "docs/GLM53-QUALITY-BENCH.md",
+    "result": "The r1 numerical fixture exited 1 with 478 pre-existing legacy FP64 flags; all fast-exp fused changes passed the existing middle-output bound. In r2 all four original-weight commands exited 0, but exact-ID prefill argmax changed 785 to 7984. One-shot core PP was +0.228% and TG -0.050%. The option remains default OFF; do not promote. Independent task quality and recurrent state remain open."
+  },
+  "priority_3_sparse_pv_sum": {
+    "source_option": "LIE_GLM53_PV_SUM_IN_PV=ON",
+    "source_path": "src/models/glm53/qwen_latent_prefill.hip.cpp",
+    "source_sha256": "ce328fc711d88fea861552fd09c49c26ee5c303ca9c8c95aa8d458008fa60ceb",
+    "numerical_fixture": "run/glm53-pv-sum-in-pv-r1/numeric-ready/test_glm53_numeric_gpu",
+    "numerical_fixture_sha256": "319d8f4cad6fa7beef24c1206bd6270b3128ddf3726a259c40241fa168ef06d8",
+    "numerical_fixture_args": ["--latent-prefill-only"],
+    "static_evidence": "evidence/glm53-pv-sum-in-pv-local-r1/static.json",
+    "static_evidence_sha256": "8ff6b6a9310d7242c98956649d31a2a7ef76c8151d77a01e48743319f9272f9b",
+    "cpu_denominator_screen": "evidence/glm53-pv-sum-in-pv-local-r1/denominator-oracle.json",
+    "cpu_denominator_screen_sha256": "d596e313f6d7da28260bb89b212d5ac182e2ebcbfea62dc371b5a995076d0ad2",
+    "cpu_screen_is_not_gpu_numerical_qualification": true,
+    "gate": "Four existing sparse numerical geometries and unchanged FP64 tolerances first. If they pass, build/freeze the original-model bench and compare exact 16384 physical IDs, PP/TG and output on a fresh admitted GPU window. No model/performance result exists yet."
+  },
+  "priority_4_iq2_scale_reuse": {
+    "status": "deferred_after_index_quality_due_to_low_whole_prefill_ceiling",
+    "priority_evidence": "The related Qwen original-model scale-reuse trial was below repeated reference at six of eight depths despite 0.815-3.743% component gains. GLM paired IQ2 accounts for 10.525 of 62.902 seconds in the saved 16K GPU trace; a hypothetical 1-3% improvement isolated to it yields only about 0.17-0.50% complete-prefill gain before other costs and the candidate adds one VGPR. This is a screening estimate, not a GLM measurement.",
+    "numerical_fixture": "run/glm53-iq2-scale-reuse-r1/candidate/test_glm53_numeric_gpu",
+    "numerical_fixture_sha256": "974ae8360c8176c7e6be7fbea7047034b58566bf0ea821cf342353a97935b85a",
+    "numerical_fixture_args": ["--compact-experts-only"],
+    "saved_candidate_bench": "run/glm53-iq2-scale-reuse-r1/candidate/synapse-lie-bench",
+    "saved_candidate_sha256": "d964bae7e999f774a8080ccf20efb3de79f872c7d1ccdbc107079770c603de15",
+    "saved_scalar_bench": "run/glm53-index-wmma-bound-r1/parent/synapse-lie-bench",
+    "saved_scalar_bench_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+    "gate": "After the higher-value index WMMA quality and canonical performance gate, compare full original-format IQ2 component arrays and existing FP64 diagnostics before timing. Advance to original-model PP/TG only if the component gain clearly exceeds the roughly 0.5% complete-prefill ceiling suggested by transferring the Qwen 1-3% component result; this estimate is not a GLM measurement."
+  },
+  "priority_5_routed_padded_activation_stores": {
+    "source_option": "LIE_GLM53_ROUTED_SKIP_PADDED_ACT=ON",
+    "source_path": "src/models/glm53/qwen_routed_body.hip.inc",
+    "numerical_fixture": "run/glm53-routed-pad-lds-r1/numeric-ready/test_glm53_numeric_gpu",
+    "numerical_fixture_sha256": "26bdeef460973580934dd1be2004d46b748498f5e5dff4f00a39e7c3e6273db5",
+    "numerical_fixture_args": ["--compact-experts-only"],
+    "static_evidence": "evidence/glm53-routed-pad-lds-local-r1/static.json",
+    "gate": "Use the corrected saved fixture; the initial unrun fixture was superseded after the separate-IQ2 guard review. Qualify original-format full arrays and error first. Only then build a matched original-model bench pair on exact 16384 physical IDs and compare routed component plus complete PP/TG on the same admitted GPU host. No performance result exists."
+  },
+  "not_an_admission_or_reservation": true,
+  "remote_gpu_build": false,
+  "model_conversion": false,
+  "dependency_installation": false
+}

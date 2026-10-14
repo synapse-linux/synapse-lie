@@ -1,0 +1,282 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "candidate_loop_29_vs_control_33": true,
+    "candidate_no_spills": true,
+    "candidate_two_dot4_and_four_loads_per_loop": true,
+    "full_control_code_object_differs_but_q8_function_identical": true,
+    "full_kernel_instructions_151_to_241": true,
+    "local_control_q8_function_matches_saved_scalar": true,
+    "patch_applies_to_pinned_vector_source": true,
+    "q8_kbx_order_same_for_all_supported_widths": true,
+    "vgpr_18_to_20": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "llvm-objdump",
+        "-d",
+        "--disassemble-symbols=_ZN10glm53_qwenL17mul_mat_vec_q_moeILNS_9ggml_typeE8ELi1ELb0EEEvPKvS3_PKiPfjjjjjjjjjS3_",
+        ".deps/glm53-mmq-candidate/synapse-lie-bench.1.hipv4-amdgcn-amd-amdhsa--gfx1151"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "llvm-readobj",
+        "--notes",
+        ".deps/glm53-mmq-candidate/synapse-lie-bench.1.hipv4-amdgcn-amd-amdhsa--gfx1151"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "llvm-objdump",
+        "-d",
+        "--disassemble-symbols=_ZN10glm53_qwenL17mul_mat_vec_q_moeILNS_9ggml_typeE8ELi1ELb0EEEvPKvS3_PKiPfjjjjjjjjjS3_",
+        ".deps/glm53-q8-uniform-loop-probe/control/qwen_quant.hip.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "llvm-readobj",
+        "--notes",
+        ".deps/glm53-q8-uniform-loop-probe/control/qwen_quant.hip.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "llvm-objdump",
+        "-d",
+        "--disassemble-symbols=_ZN10glm53_qwenL17mul_mat_vec_q_moeILNS_9ggml_typeE8ELi1ELb0EEEvPKvS3_PKiPfjjjjjjjjjS3_",
+        ".deps/glm53-q8-uniform-loop-probe/qwen_quant.hip.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "llvm-readobj",
+        "--notes",
+        ".deps/glm53-q8-uniform-loop-probe/qwen_quant.hip.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "experiments/glm53-q8-uniform-loop.patch"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cmp",
+        "-s",
+        ".deps/glm53-q8-uniform-loop-probe/control/qwen_quant.hip.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151",
+        ".deps/glm53-mmq-candidate/synapse-lie-bench.1.hipv4-amdgcn-amd-amdhsa--gfx1151"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "compile_exits": {
+    "local_control": 0,
+    "uniform_candidate": 0
+  },
+  "compile_flags": "-D__HIP_ROCclr__=1 -I src/models/glm53 -isystem .deps/glm53-qwen-quant-kernels-v2 -O3 -DNDEBUG -std=gnu++17 --offload-arch=gfx1151 -Wall -Wextra -Wpedantic -Werror -fno-common -Wno-unused-function",
+  "date_utc": "2026-10-09T18:20:25.835974+00:00",
+  "geometry_contract": "All 65 Q8 one-row column widths accepted by lie_glm53_qwen_project_launch: 128 and multiples of 256 through 16384. Row-group-4 uses a different unchanged kernel.",
+  "geometry_widths_checked": [
+    128,
+    256,
+    512,
+    768,
+    1024,
+    1280,
+    1536,
+    1792,
+    2048,
+    2304,
+    2560,
+    2816,
+    3072,
+    3328,
+    3584,
+    3840,
+    4096,
+    4352,
+    4608,
+    4864,
+    5120,
+    5376,
+    5632,
+    5888,
+    6144,
+    6400,
+    6656,
+    6912,
+    7168,
+    7424,
+    7680,
+    7936,
+    8192,
+    8448,
+    8704,
+    8960,
+    9216,
+    9472,
+    9728,
+    9984,
+    10240,
+    10496,
+    10752,
+    11008,
+    11264,
+    11520,
+    11776,
+    12032,
+    12288,
+    12544,
+    12800,
+    13056,
+    13312,
+    13568,
+    13824,
+    14080,
+    14336,
+    14592,
+    14848,
+    15104,
+    15360,
+    15616,
+    15872,
+    16128,
+    16384
+  ],
+  "interpretation": "For the active Q8 one-row kernel, the uniform loop removes four static operations from its steady body while preserving the two dot4 and four global-load instructions. The fallback for K128 inflates the whole kernel from 151 to 241 instructions and raises VGPR 18 to 20; no spill. This is a weak performance candidate and does not address dominant packed-weight traffic. Keep it off the active path pending a directly paired component timing if ever reprioritized.",
+  "objects": {
+    "local_control": {
+      "group_segment_fixed_size": 0,
+      "path": ".deps/glm53-q8-uniform-loop-probe/control/qwen_quant.hip.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151",
+      "private_segment_fixed_size": 0,
+      "q8_one_row_kernel_instruction_encoding_sha256": "f7007d526e973e81c2eee68524cc78fe02ece2529386bcfb917680693dec3960",
+      "q8_one_row_kernel_static_instructions": 151,
+      "selected_loop_address_range": [
+        "0xdb40",
+        "0xdbf8"
+      ],
+      "selected_loop_ops": {
+        "global_load_b32": 1,
+        "global_load_b64": 2,
+        "global_load_d16_b16": 1,
+        "s_and_not1_b32": 1,
+        "s_cbranch_execnz": 1,
+        "s_clause": 1,
+        "s_delay_alu": 5,
+        "s_or_b32": 1,
+        "s_waitcnt": 3,
+        "v_add_co_ci_u32_e64": 3,
+        "v_add_co_u32": 3,
+        "v_add_nc_u32_e32": 2,
+        "v_cmp_le_u32_e32": 1,
+        "v_cvt_f32_f16_e32": 2,
+        "v_cvt_f32_i32_e32": 1,
+        "v_dot4_i32_i8": 2,
+        "v_fmac_f32_e32": 1,
+        "v_mad_i64_i32": 1,
+        "v_mul_f32_e32": 1
+      },
+      "selected_loop_static_instructions": 33,
+      "sgpr_count": 24,
+      "sgpr_spill_count": 0,
+      "sha256": "dad0c49fc58b065c6561ca6cc61e319575ecdc373a4a8c96f830dec82ac5932d",
+      "vgpr_count": 18,
+      "vgpr_spill_count": 0
+    },
+    "saved_scalar": {
+      "group_segment_fixed_size": 0,
+      "path": ".deps/glm53-mmq-candidate/synapse-lie-bench.1.hipv4-amdgcn-amd-amdhsa--gfx1151",
+      "private_segment_fixed_size": 0,
+      "q8_one_row_kernel_instruction_encoding_sha256": "f7007d526e973e81c2eee68524cc78fe02ece2529386bcfb917680693dec3960",
+      "q8_one_row_kernel_static_instructions": 151,
+      "selected_loop_address_range": [
+        "0xdb40",
+        "0xdbf8"
+      ],
+      "selected_loop_ops": {
+        "global_load_b32": 1,
+        "global_load_b64": 2,
+        "global_load_d16_b16": 1,
+        "s_and_not1_b32": 1,
+        "s_cbranch_execnz": 1,
+        "s_clause": 1,
+        "s_delay_alu": 5,
+        "s_or_b32": 1,
+        "s_waitcnt": 3,
+        "v_add_co_ci_u32_e64": 3,
+        "v_add_co_u32": 3,
+        "v_add_nc_u32_e32": 2,
+        "v_cmp_le_u32_e32": 1,
+        "v_cvt_f32_f16_e32": 2,
+        "v_cvt_f32_i32_e32": 1,
+        "v_dot4_i32_i8": 2,
+        "v_fmac_f32_e32": 1,
+        "v_mad_i64_i32": 1,
+        "v_mul_f32_e32": 1
+      },
+      "selected_loop_static_instructions": 33,
+      "sgpr_count": 24,
+      "sgpr_spill_count": 0,
+      "sha256": "a76d52b3e3787e70685300ef237e818f9676d6a432b601a15751899461fc6a93",
+      "vgpr_count": 18,
+      "vgpr_spill_count": 0
+    },
+    "uniform_candidate": {
+      "group_segment_fixed_size": 0,
+      "path": ".deps/glm53-q8-uniform-loop-probe/qwen_quant.hip.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151",
+      "private_segment_fixed_size": 0,
+      "q8_one_row_kernel_instruction_encoding_sha256": "4d56b871266d87df851003951f035e3a603476fbcff43c58e497ab67e8539d25",
+      "q8_one_row_kernel_static_instructions": 241,
+      "selected_loop_address_range": [
+        "0xdd04",
+        "0xddb0"
+      ],
+      "selected_loop_ops": {
+        "global_load_b32": 1,
+        "global_load_b64": 2,
+        "global_load_d16_b16": 1,
+        "s_add_i32": 1,
+        "s_cbranch_scc0": 1,
+        "s_cmp_eq_u32": 1,
+        "s_delay_alu": 5,
+        "s_waitcnt": 3,
+        "v_add_co_ci_u32_e64": 3,
+        "v_add_co_u32": 3,
+        "v_cvt_f32_f16_e32": 2,
+        "v_cvt_f32_i32_e32": 1,
+        "v_dot4_i32_i8": 2,
+        "v_dual_fmac_f32": 1,
+        "v_mad_i64_i32": 1,
+        "v_mul_f32_e32": 1
+      },
+      "selected_loop_static_instructions": 29,
+      "sgpr_count": 22,
+      "sgpr_spill_count": 0,
+      "sha256": "6461c287ace6a40eeeb91f71fc07ed4da401cce001ca71b7d4f423a5b00a36ee",
+      "vgpr_count": 20,
+      "vgpr_spill_count": 0
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-uniform-loop-static.v1",
+  "scope": "Offline local gfx1151 codegen screen; no GPU execution, original model, numerical output or rate claim. Candidate is a patch only and is not active.",
+  "source_sha256": {
+    "candidate_vector": "8086ee833438364c12eb62a50be03d3ac7a2a1f553a8f1d53de9899b303298e6",
+    "pinned_vector": "06984c95a48a37aacd9c4ab54c2cc861b49cc9852464832bfa781bdb6aee3b12",
+    "qwen_quant_source": "c7d139a59c68ac498f25f04e0a693825832a9c46c9b2925d8fde6ba2c35dad6b",
+    "reapplicable_patch": "8fccba56f264b37165484553b5377d88881f14804b4eafa33313c7e41fcf938c"
+  },
+  "whole_object_comparison_limit": "Full local control and saved executable sidecar differ (cmp exit 1), while the complete targeted Q8 function encoding hash matches exactly. Differences outside that function are not attributed to this Q8 loop trial."
+}

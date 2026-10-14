@@ -1,0 +1,16 @@
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate
+[  4%] Building C object CMakeFiles/lie_glm53.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/kda_chunk_layout.c.o
+[  8%] Built target lie_glm53_qwen_quant
+[ 13%] Linking C static library liblie_glm53.a
+[ 47%] Built target lie_glm53
+[ 52%] Building HIP object CMakeFiles/lie_glm53_kda_chunk.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/kda_chunk.hip.cpp.o
+[ 60%] Built target lie_glm53_qwen_mmq
+[ 69%] Built target lie_glm53_qwen_routed
+[ 78%] Built target lie_glm53_qwen_dense
+[ 86%] Built target lie_glm53_qwen_mha
+[ 91%] Built target lie_glm53_qwen_latent
+[ 95%] Linking HIP static library liblie_glm53_kda_chunk.a
+[ 95%] Built target lie_glm53_kda_chunk
+[ 95%] Building HIP object CMakeFiles/lie_glm53_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/gpu.hip.cpp.o

@@ -1,0 +1,22 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-score-tile512-asan-local
+    Start 12: glm53_index_plan
+1/2 Test #12: glm53_index_plan .................***Failed    0.04 sec
+==14==LeakSanitizer has encountered a fatal error.
+==14==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==14==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 13: glm53_batch_layout
+2/2 Test #13: glm53_batch_layout ...............***Failed    0.01 sec
+==17==LeakSanitizer has encountered a fatal error.
+==17==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==17==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+
+0% tests passed, 2 tests failed out of 2
+
+Total Test time (real) =   0.05 sec
+
+The following tests FAILED:
+	 12 - glm53_index_plan (Failed)
+	 13 - glm53_batch_layout (Failed)
+Errors while running CTest

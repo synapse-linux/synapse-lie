@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "peer_declaration_gate_bypassed_by_user": true,
+  "plan_sha256": "506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82",
+  "run_id": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "user_authorization": {
+    "basis": "Direct user instruction: continue the GLM optimization work and run benchmarks on .157 whenever it is free; .157 predecessor is strongly closed and the runtime five-FD barrier is mandatory.",
+    "explicit": true,
+    "plan_sha256": "506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82",
+    "run_id": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1",
+    "scope": "One matched integrated GLM Q2 16K C1 ABBA comparison; no remote build and no future grant."
+  }
+}

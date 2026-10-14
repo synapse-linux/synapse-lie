@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {},
+  "plan_sha256": "5ddb805c4d721c85d146bacad71f548a9ea611d367939eea6b402862025afbce",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing direct user instruction: run GLM optimization benchmarks on .157 whenever it is free, include small gains, and isolate prefill/decode changes. Latest Q2 r2 exact FINE establishes predecessor release; live read-only preflight showed empty KFD and unchanged GLM model metadata.",
+    "explicit": true,
+    "plan_sha256": "5ddb805c4d721c85d146bacad71f548a9ea611d367939eea6b402862025afbce",
+    "run_id": "glm53-iq2-compact-scale-reuse-core16k-157-20261012-r1"
+  }
+}

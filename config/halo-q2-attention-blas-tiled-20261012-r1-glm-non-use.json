@@ -1,0 +1,13 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.peer-non-use.v1",
+  "run_id": "halo-q2-attention-blas-tiled-20261012-r1",
+  "plan_sha256": "15ad265f4fd41e77e83f49d4c47c0e6f6e2decc26a650ba9726728726fea7931",
+  "peer": "synapse-lie-root / Q2 main",
+  "declaration_path": "evidence/coordination/halo-q2-attention-blas-tiled-20261012-r1-glm-non-use.txt",
+  "declaration_sha256": "bf20dacd0958066e0df0af8d298bd5928908fefdf74a7ce419ee24d5ad1a7711",
+  "queue_thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "queue_message_id": "01a130d1-99a6-7e72-9cd4-e31012640e1a",
+  "queue_status": "accepted",
+  "scope": "Exact NON USE .157 for this Q2 synthetic diagnostic plan only; no future grant."
+}

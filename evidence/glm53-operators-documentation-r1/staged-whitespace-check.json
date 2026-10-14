@@ -1,0 +1,11 @@
+{
+  "checkpoint": "22eabb8c57474931aaddbac24e43a58c14a94cec",
+  "staged_full_whitespace_check_actual_exit_code": 2,
+  "actual_output": "evidence/glm53-operators-functional-155-preparation-r1/controller.py:81: new blank line at EOF.",
+  "decision": "Preserve exact hash-bound executed controller bytes as immutable evidence. One trailing empty line is archival whitespace, not numerical or runtime rejection. No source or evidence body edit, suppression, GPU replay or benchmark change.",
+  "scoped_code_docs_configuration_and_other_evidence_check_actual_exit_code": 0,
+  "exact_scoped_command": "git diff --check HEAD^ HEAD -- . ':!evidence/glm53-operators-functional-155-preparation-r1/controller.py'",
+  "qualification_sha256": "a76cfb829304cdfde31c35d7e58d6a48fb1cfc0287553e597ebeeb9c0f355326",
+  "GPU_run": false,
+  "at": "2026-10-08T12:40:41.313799+00:00"
+}

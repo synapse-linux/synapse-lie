@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-full-shapes-functional-r2-mmq-kda-q",
+  "at": "2026-10-08T13:35:06.913839+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "acf056bf26267d3c0c423355d823e5bd43345f3dbfaaed592d3816fd7b21515e"
+}

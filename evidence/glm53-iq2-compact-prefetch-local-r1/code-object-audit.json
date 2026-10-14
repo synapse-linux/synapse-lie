@@ -1,0 +1,308 @@
+{
+  "schema": "synapse-lie.q2-native-device-code.v1",
+  "saved": {
+    "path": ".deps/glm53-index-wmma-quality-r1/CMakeFiles/lie_glm53_qwen_routed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed.hip.cpp.o",
+    "sha256": "275e2ee84daff00ccc3458c3796006554f5c8789da899d80011e003eb2ca663d",
+    "bundles": {
+      "0": {
+        "bytes": 140352,
+        "sha256": "8c5ff731e4e1378cb66d2377a577fa8df42b2af06b06a299077b1213e020f4e7"
+      }
+    },
+    "compiler_comments": {
+      "0": "Linker: AMD LLD 22.0.0 (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\u0000\u0000AMD clang version 22.0.0git (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\u0000"
+    },
+    "functions": {
+      "_ZN17glm53_qwen_routed22PackQ2ScaledRowsKernelEPKfP6__halfPfm": {
+        "sha256": "6b1596e67b0911fa7d56d323e2ca946cb1bf667080c4ea1f64c93abfa8e20c47",
+        "bytes": 1016,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 11,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed14compact_boundsEPKiPiS2_S2_jjj": {
+        "sha256": "bdecaa8be1b7df068e21973063503bf9a820dce005c93f644cf2b0f3e127da89",
+        "bytes": 588,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 3,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed12compact_rowsEPKiS1_S1_S1_PiS2_": {
+        "sha256": "1e9ed11bfc60bb0879d501cbf3eaf29cf8c958234ccef62c81ead03008f522ab",
+        "bytes": 516,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 7,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed6narrowEPKfP6__halfm": {
+        "sha256": "e95653c2434ee37bf5f6c4a9b32f6a8da59926518fca05aa703ebb466d2b4ec1",
+        "bytes": 160,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 5,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "fc13d8610b0acfa8719df38b09e40aaabb4e5a2df9c5240eecf25895f2a9c500",
+        "bytes": 6820,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 84,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "4637bf45fa45c3cc30cca113c91b7c5bbf294fe4d72c4775b4658d5597dca993",
+        "bytes": 16164,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 138,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "5b9f5542474ba3ad7ee8e94041628b42250647fbd6a85c352efa8292d231dc0d",
+        "bytes": 20332,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 154,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "693ca5409c9371d6a9f2f9fbe0ec97674e6b7c1866a102c883cec0bcfa4bde8c",
+        "bytes": 5116,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 82,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "e1c49a5a6a2078c4daf5d566b12373d8dc593daddd8b5ba7d52edc4353d6e391",
+        "bytes": 9336,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 94,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "e0e82e75c9a6f4dc1202ee9475561caef085f9bfea1957b8dd365c4e6f0b6364",
+        "bytes": 11292,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 102,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi16ELi2ELb0ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "e80b1d7da38d6557862ddd235ae5ca8c03c18ed7f2a002f6150dca56d3e61068",
+        "bytes": 6996,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 86,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "0072688463a9b726eb8a8fddf32179a8c8004c815a4527ad874ea61329cf22d7",
+        "bytes": 17096,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 96,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      }
+    },
+    "extraction_exit_code": 0
+  },
+  "candidate": {
+    "path": ".deps/glm53-iq2-compact-prefetch-r1/CMakeFiles/lie_glm53_qwen_routed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed.hip.cpp.o",
+    "sha256": "ffd2bec77ed3a2b21959ed7443dc96aab4cfe6dea6d9dd16f952ec274a7d447c",
+    "bundles": {
+      "0": {
+        "bytes": 136800,
+        "sha256": "a48878cd701ab56dcc07bde288f444ece361bc072adb507be76fb8eb9fe8b1db"
+      }
+    },
+    "compiler_comments": {
+      "0": "Linker: AMD LLD 22.0.0 (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\u0000\u0000AMD clang version 22.0.0git (/startdir/rocm-llvm f58b06dce1f9c15707c5f808fd002e18c2accf7e)\u0000"
+    },
+    "functions": {
+      "_ZN17glm53_qwen_routed22PackQ2ScaledRowsKernelEPKfP6__halfPfm": {
+        "sha256": "6b1596e67b0911fa7d56d323e2ca946cb1bf667080c4ea1f64c93abfa8e20c47",
+        "bytes": 1016,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 11,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed14compact_boundsEPKiPiS2_S2_jjj": {
+        "sha256": "bdecaa8be1b7df068e21973063503bf9a820dce005c93f644cf2b0f3e127da89",
+        "bytes": 588,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 3,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed12compact_rowsEPKiS1_S1_S1_PiS2_": {
+        "sha256": "1e9ed11bfc60bb0879d501cbf3eaf29cf8c958234ccef62c81ead03008f522ab",
+        "bytes": 516,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 7,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed6narrowEPKfP6__halfm": {
+        "sha256": "e95653c2434ee37bf5f6c4a9b32f6a8da59926518fca05aa703ebb466d2b4ec1",
+        "bytes": 160,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 5,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "f5f7d7bd7419a7b0cec30244281afe39fc4d165946184f49b67edbbe92632331",
+        "bytes": 6224,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 79,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "392e69d37ecc7fe90250a67f97cebe80c6bf3384a6c230426c21dbb7abb5a726",
+        "bytes": 15540,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 130,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "c70ee27e87bd82a0038acd462b28502ea37ae62fafeb4e833b0f0d5019121f48",
+        "bytes": 19728,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 146,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "8c680fe40b48544d28662c445028d0ccae721833cb20510e29836926dcccf69f",
+        "bytes": 4520,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 78,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "8cf501b555a3da16d0315fa44278bf6a9ad040cee5724fb8fbacb7b58296a86d",
+        "bytes": 8728,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 88,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "1b41ec7ecdf56f1145377cc9ae7009bcf2790e74273b16d5cee4439ca0baf444",
+        "bytes": 10692,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 96,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi16ELi2ELb0ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "e80b1d7da38d6557862ddd235ae5ca8c03c18ed7f2a002f6150dca56d3e61068",
+        "bytes": 6996,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 86,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      },
+      "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_": {
+        "sha256": "0072688463a9b726eb8a8fddf32179a8c8004c815a4527ad874ea61329cf22d7",
+        "bytes": 17096,
+        "bundle": "0",
+        "resources": {
+          "num_vgpr": 96,
+          "num_agpr": 0,
+          "private_seg_size": 0
+        }
+      }
+    },
+    "extraction_exit_code": 0
+  },
+  "common_functions": 12,
+  "byte_exact_functions": 6,
+  "changed_functions": [
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+  ],
+  "changed_function_sizes": [
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+  ],
+  "changed_resources": [
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi16ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi48ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+    "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_"
+  ],
+  "added_functions": [],
+  "removed_functions": [],
+  "gpu_run": false,
+  "limits": [
+    "Raw function differences can include relocated address literals.",
+    "Exact function bytes alone do not prove runtime dispatch or performance."
+  ]
+}

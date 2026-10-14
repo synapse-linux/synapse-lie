@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-host-sanitized",
+    "-R",
+    "^glm53_(compact_layout|batch_layout)$",
+    "--output-on-failure"
+  ],
+  "actual_exit_code": 0,
+  "native_ASan_UBSan_LSan": true
+}

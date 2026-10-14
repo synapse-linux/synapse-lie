@@ -1,0 +1,88 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aligned_distribution": {
+    "aligned_frontiers": 20,
+    "max_kl": 0.09902370134700085,
+    "max_tv": 0.14824280198176334,
+    "mean_kl": 0.012305226252873256,
+    "mean_tv": 0.02987496312462563
+  },
+  "artifact_sha256": {
+    "evidence/glm53-bf16-lossless-isolated-build-r1/static-diff.json": "c7dce20246ae3e75e578bb52cc0214255142976afc44d490ae0f0a5e9551666c",
+    "evidence/glm53-bf16-lossless-quality-155-20261010-r1/aligned-distribution.json": "e6640ba0083ef9a31b020168d33d96981686cfdc2838630aa94264db66957c8c",
+    "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality-comparison.json": "68c9fcae3b538c9bfb3224ee5de62742f18e43ff6595d4d6d6556d4de8430481",
+    "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.bin": "42363934c4e04cd516dbb90a3dee5980128ae70886d2ad59b4f1bd95d371b5ca",
+    "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.jsonl": "75cd3e9eeab7790944dfcfe1d672eec574d6607dccdbb849f4d39a544f33b610",
+    "evidence/glm53-bf16-lossless-quality-155-20261010-r1/strong-closure.json": "448710ec948632065602f2fc79a84484d3cefc26d6e7fcd277ec458a420bbb07"
+  },
+  "binary_sha256": {
+    "bf16": {
+      "bundles": 10,
+      "sha256": "f88d126888d095a8c7c64d47c3c68046407f878ad9c706f011f2ba74a35f6685",
+      "symbol_count": 147
+    },
+    "control": {
+      "bundles": 10,
+      "sha256": "7eeae2eaff3aad2cda320c45d72de001649bec75a637d8be754ee6fb29ee726a",
+      "symbol_count": 147
+    },
+    "frozen": {
+      "bundles": 10,
+      "sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+      "symbol_count": 147
+    }
+  },
+  "command_exit_code": 0,
+  "first_difference_margin": {
+    "candidate": 0.10070419311523438,
+    "control": 0.10409164428710938
+  },
+  "frozen_plan_sha256": "c4603ab768578a8f5f1891cce40823a9adf38acb8300b21147dcbd81dfa8752d",
+  "gpu_close": {
+    "actual_gpu_exit_code": 0,
+    "artifacts_verified": true,
+    "at": "2026-10-10T01:44:45.042474+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "release_sha256": "d08e68f15e3eedafbbef9212f9494066400e6700734744b2fcfd1eef76822c91",
+    "supervisor_retired": true
+  },
+  "host": "192.168.5.155",
+  "limits": [
+    "The glm-quality suite is not a canonical performance benchmark.",
+    "Different output IDs do not alone establish task-quality loss; no task-quality oracle was run.",
+    "The frozen baseline and newly built control device function bodies match, but host binary hashes differ."
+  ],
+  "output_tokens": 128,
+  "performance_measurement": false,
+  "promotion": false,
+  "quality": {
+    "aligned_frontiers": 20,
+    "classification": "output_divergence",
+    "first_different_output_index": 19,
+    "max_abs": 2.828736662864685,
+    "rmse": 0.28067420148454547,
+    "same_output_ids": false
+  },
+  "quality_comparison_exit_code": 0,
+  "schema": "synapse-lie.glm53-bf16-lossless-isolation-result.v1",
+  "static_comparisons": {
+    "control_vs_bf16": {
+      "common": 147,
+      "different_count": 0,
+      "equal": 147,
+      "only_left_count": 0,
+      "only_right_count": 0
+    },
+    "frozen_vs_control": {
+      "common": 147,
+      "different_count": 0,
+      "equal": 147,
+      "only_left_count": 0,
+      "only_right_count": 0
+    }
+  }
+}

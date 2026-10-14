@@ -1,0 +1,160 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 13.048364018225158,
+      "prefill_tps": 502.8179137947734
+    },
+    "control": {
+      "decode_tps": 13.04456566100291,
+      "prefill_tps": 501.12452539249847
+    }
+  },
+  "artifact_verification": {
+    "collection_entries": 47,
+    "hash_mismatches": [],
+    "missing": [],
+    "verified": true
+  },
+  "build_ids": {
+    "candidate": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+    "control": "glm53-gpu-greedy-decode-candidate-argmax-shared-control-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads"
+  },
+  "build_pair_config": "config/glm53-greedy-argmax-wave-r2-build-20261012.json",
+  "candidate_delta_percent": {
+    "decode_tps": 0.029118311187659174,
+    "prefill_tps": 0.3379176864170885
+  },
+  "changed_switch": "LIE_GLM53_ARGMAX_WAVE_REDUCE",
+  "closure": {
+    "collection_sha256": "163d23a71bbdce07f192e4c20eb512f9147f6def9363c3f87edb60a02bb88ad3",
+    "external_check_sha256": "deebf29fe0cc8873564b7be8bda491c69f3fbe67128fd6f92896913684a43625",
+    "external_scans": [
+      {
+        "KFD": [],
+        "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+        "groups_present": {},
+        "held_original_leases": {},
+        "identities_present": [],
+        "listening_ports": [],
+        "model_matches": true,
+        "model_stat": [
+          53,
+          786094,
+          96505816384,
+          1787989371366313995,
+          1787989421761133727,
+          1787939182094821252
+        ],
+        "pass": 1,
+        "processes_scanned": 474
+      },
+      {
+        "KFD": [],
+        "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+        "groups_present": {},
+        "held_original_leases": {},
+        "identities_present": [],
+        "listening_ports": [],
+        "model_matches": true,
+        "model_stat": [
+          53,
+          786094,
+          96505816384,
+          1787989371366313995,
+          1787989421761133727,
+          1787939182094821252
+        ],
+        "pass": 2,
+        "processes_scanned": 474
+      }
+    ],
+    "future_grant": false,
+    "release_passed": true,
+    "release_sha256": "94246216ca438d2ba0c37a1a288d708bafef0d55f37784c6985f3b14be049edc",
+    "review_sha256": "d721e6dd7e3d05804fc712556ff0d95f322cf2af23cf779ea3f4224ffd106aca",
+    "strong_closure_sha256": "28ebad7da4cbc9f67efd584af19dda81a251e769993e3c12d3604490b6f2fadf",
+    "strong_passed": true
+  },
+  "decision": {
+    "decode": "Observed +0.029% across two samples per arm. Retain decode-only as an experimental candidate, but do not call the gain stable or qualified; it is below a useful practical threshold.",
+    "next": "Compare only against a freshly matched ABBA control if pursuing this small decode change; otherwise prioritize higher-impact Kyojin ports.",
+    "prefill": "Observed +0.338%; not attributable to this decode-only switch. Treat as drift/noise.",
+    "quality": "No numerical-quality veto was applied in this performance comparison. The review validates the frozen C1 geometry and timers."
+  },
+  "evidence_path": "evidence/glm53-greedy-argmax-wave-core2k-157-20261012-r8",
+  "exit_codes": {
+    "candidate_a": 0,
+    "candidate_b": 0,
+    "control_a": 0,
+    "control_b": 0,
+    "independent_review_local_replay": 0,
+    "independent_review_remote": 0,
+    "preflight_candidate": 0,
+    "preflight_control": 0,
+    "workload": 0
+  },
+  "geometry": {
+    "context_capacity": 4096,
+    "decode_tokens": 128,
+    "kv_cache": "off",
+    "model": "original antirez GLM-5.3-Flash-Q2",
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_prompt_tokens": 2048,
+    "prefill_chunk": 2048,
+    "users": 1
+  },
+  "input_file_sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+  "input_physical_id_digest": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+  "interpretation": "Screening measurement only. The positive deltas are small and not statistically qualified. Absolute PP/TG apply to this exact 2K C1 setup, not to other context lengths or historical benchmark contracts.",
+  "notification": {
+    "notice_path": "evidence/glm53-greedy-argmax-wave-core2k-157-20261012-r8/glm53-r8-fine-notice.txt",
+    "q2_root_delivery": "failed: MCP transport refused connection and local codex queue is at its 100-submission limit; exact notice retained locally"
+  },
+  "plan_sha256": "70132d9479152ef7df900e2081228cf220a912020b9903cf62e057b1562f747d",
+  "run_id": "glm53-greedy-argmax-wave-core2k-157-20261012-r8",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "40162be292d6c2cda563a31da7747c7c795fc970a180b5ef7977e07cd2e3a460",
+      "decode_ns": 9810263623,
+      "decode_tps": 13.047559670048635,
+      "first_token_ns": 5454333534,
+      "prefill_ns": 4068287435,
+      "prefill_tps": 503.40592515189377,
+      "total_ns": 15513559020
+    },
+    "candidate-b": {
+      "bench_sha256": "50339e32aeeb195fdafe2d5c3db996074d320e6944065614b2e308bd9228cc49",
+      "decode_ns": 9809054143,
+      "decode_tps": 13.04916846557975,
+      "first_token_ns": 5335488482,
+      "prefill_ns": 4077802606,
+      "prefill_tps": 502.2312745071604,
+      "total_ns": 15393974391
+    },
+    "control-a": {
+      "bench_sha256": "372a3f09dbf506735ee9c85152238f66c6144e608fc2360bdae20450e649ab44",
+      "decode_ns": 9813182214,
+      "decode_tps": 13.043679125553023,
+      "first_token_ns": 17681921468,
+      "prefill_ns": 4082314609,
+      "prefill_tps": 501.6761803426209,
+      "total_ns": 27744939141
+    },
+    "control-b": {
+      "bench_sha256": "f109600df4532134fedd2a766d3a8535d1b23a7e3f25c7966b2745cff6e637cc",
+      "decode_ns": 9811848366,
+      "decode_tps": 13.045452316970712,
+      "first_token_ns": 5414922976,
+      "prefill_ns": 4091302511,
+      "prefill_tps": 500.57408233531623,
+      "total_ns": 15489335023
+    }
+  },
+  "schema": "synapse-lie.glm53-incremental-result.v1"
+}

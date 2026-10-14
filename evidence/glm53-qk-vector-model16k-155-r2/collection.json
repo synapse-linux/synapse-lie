@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-08T23:27:13.738179+00:00",
+  "artifacts": {
+    "preflight.json": "55325d5ff788d872feb2136639ae2aff5835c43f947db7b67ff0f88b661f3b32",
+    "admission.json": "39183117f9a475421ce29382b722724c31ae5cd9f8ca48d9bdf67a685854f890",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "0c18da73d8d3e7ab0b09ecbd915137b929b61b7e02660218a797830306450cde",
+    "child.json": "859a0d0c68e877799c5d51ddceccbaa222c720603335f939f71aafdba6c2c21c",
+    "bench.jsonl": "7d34bf015b44ff0b941a07198455dee2520525250f13d61d840f40dbb6f1c3d9",
+    "glm53-qk-vector-model16k-r2-trace_kernel_stats.csv": "68aa8da3fcf601c9670656518f68b6f44162491a60c25c8a170cd2d2e041d0ea",
+    "glm53-qk-vector-model16k-r2-trace_kernel_trace.csv": "f58572fb4fb19aafd09310007ef7ca63484924f1d4406f07ea4e49e71c588229",
+    "glm53-qk-vector-model16k-r2-trace_hip_api_stats.csv": "ab2669fba4b59b1a4470650b250d45bfd2029d40aa1ca7dea0ad568d27542e35",
+    "glm53-qk-vector-model16k-r2-trace_hip_api_trace.csv": "651d2565dcb49f0d61e6d2e15f31c0999e84aac9d02f6d32d96c6a2320b31434",
+    "glm53-qk-vector-model16k-r2-trace_memory_copy_stats.csv": "0624346cbb1ed54dab06929d26cf93c07e140386a8dd7bf84c7f7f10ca5e1a8e",
+    "glm53-qk-vector-model16k-r2-trace_memory_copy_trace.csv": "a75cc3d72954b44b2247011414cba9f15d96c057d8a9fa09723d693c5968ba9d",
+    "glm53-qk-vector-model16k-r2-trace_memory_allocation_stats.csv": "1841b720ac770107c387332c8d9ffb4c6735b576970604c0d1a9f5f3e9d20b39",
+    "glm53-qk-vector-model16k-r2-trace_memory_allocation_trace.csv": "f6b88e3704fa52131d06cd561967888a1e7e81cb3cfc9cfa5f356c5143f117a8",
+    "glm53-qk-vector-model16k-r2-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-qk-vector-model16k-r2-trace_domain_stats.csv": "bac87dbf961f36688ac549b84376e2b6b0847d386ad865c1ac5b7b50b9d8d799",
+    "command.json": "d261dc9a5b434000508d551d18eb1eb0c08f5c856cdedd5ffba3505ccf75772b",
+    "postflight.json": "4d194d3f9460de62e7d240952a8e9aa0e132c7172240dee6a6ec1ed1398505ff"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

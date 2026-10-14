@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-10T16:46:26.804715+00:00",
+  "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "source": "https://learn.chatgpt.com/docs/app-server#steer-an-active-turn",
+  "new_thread_created": false,
+  "turn_interrupt_called": false,
+  "owner_status": {
+    "type": "active",
+    "activeFlags": []
+  },
+  "latest_turn": {
+    "id": "01a1269a-3875-72b0-8400-73bfacc9fca3",
+    "status": "inProgress"
+  },
+  "delivery_method": "turn/steer",
+  "accepted": {
+    "turnId": "01a1269a-3875-72b0-8400-73bfacc9fca3"
+  },
+  "message": "START glm53-q8-pipeline-157-20261010-r1 SHA ce130a2b5c610cea6c55a6cac73cd8b0d27429faa3671e24780e5f6d78233ce8. All three exact NON USE declarations read/retained. Five original FDs acquired BEFORE stage. Single saved-candidate original GLM Q2 2K core request, C1/chunk2048/TG128/cache0; saved reference is not rerun. Keeper retains FDs through collection/hash/independent CPU review/two scans and strong workload closure, then release/external closure/three final notices. No future grant. Admission: {\"event\":\"window_admit\",\"owner\":\"synapse-lie-glm\",\"label\":\"glm53-q8-pipeline-157-20261010-r1\",\"at\":\"2026-10-10T16:45:54.214819+00:00\",\"boot_id\":\"be3e89fd-955b-47a4-a385-11c3ad98bb78\",\"plan_sha256\":\"ce130a2b5c610cea6c55a6cac73cd8b0d27429faa3671e24780e5f6d78233ce8\",\"supervisor\":{\"pid\":723103,\"state\":\"R\",\"pgrp\":723100,\"start\":21038700},\"receipt\":\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-pipeline-157-20261010-r1/evidence/admission.json\"}\n"
+}

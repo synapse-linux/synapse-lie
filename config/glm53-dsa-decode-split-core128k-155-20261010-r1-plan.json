@@ -1,0 +1,90 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-dsa-decode-split-core128k-155-20261010-r1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "1255d3f1863e92bfdac2cca868801d90c1e0a09349ad447e058e36976470789c",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 1200,
+  "command": [
+    ".deps/glm53-dsa-decode-split-r1/synapse-lie-bench",
+    "--suite",
+    "core",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+    "--context",
+    "131200",
+    "--chunk",
+    "2048",
+    "--users",
+    "1",
+    "--tg",
+    "128",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--timeout-ms",
+    "900000",
+    "--kv-cache-ram-mb",
+    "0",
+    "--output",
+    "evidence/glm53-dsa-decode-split-core128k-155-20261010-r1/bench.jsonl"
+  ],
+  "executable_sha256": "0cb1084a7633983ab50aa1386ec059a015f21eb346e257ee47a853f095e6aae0",
+  "comparison_candidate": {
+    "run_id": "glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1",
+    "executable_sha256": "289f198f883f4367515e87dbe0b4ff3c2ca3c7f481b0813c324d5a3fb9b962ab",
+    "result": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json",
+    "result_sha256": "88ec37ca383e90e3aa2c4137dbb0d68903736caba8b32ce5a716b1beeb649cbe",
+    "bench": "evidence/glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1/bench.jsonl",
+    "bench_sha256": "b65a76b3d48608eab9062f05f0d36edcec77c4516a9115ba9686d966c732b398",
+    "total_seconds": 478.725964214,
+    "prefill_tokens_per_second": 288.07336743627883,
+    "decode_tokens_per_second": 8.042847022883837
+  },
+  "environment": {},
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    }
+  },
+  "host_checks": [],
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "scope": "One original-Q2 128K C1 performance sample for the opt-in Kyojin-shaped split-key latent DSA decode. Compare with the saved direct-top-k parent using the same physical IDs, capacity131200, chunk2048, TG128, cache off. Only the decode attention dispatch changes; the direct-top-k prefill profile remains and score-tile512 stays OFF. Preserve output differences as diagnostics, not rejection gates. Require accessible KFD+DRM, empty KFD before admission, CPU <=98C. Uses .155 only; no .157 use.",
+  "source": {
+    "tools/run-glm53-gpu-155.py": "ea61a0c37ff00aa0094a44e38a20c26deb2a8f062a7df896cc6c5d8e89e894cf",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    ".deps/glm53-dsa-decode-split-r1/CMakeCache.txt": "991d38b5d9ef14607d5cec6afeb9be0d8a5d98cbde9431d718df400cf9293c3e",
+    "evidence/glm53-dsa-decode-split-r1-build.json": "513f693633f30d05984ad87ed930ce1dea086219b42055951e64d031c472b7b5",
+    "cmake/glm53/CMakeLists.txt": "e7270f4917084b3f2401339cc150951763f3425f2b365d0b5829ba425953cb02",
+    "src/models/glm53/dsa.hip.inc": "e2734ec65e458a18ca6f7360177f25ce7a6f647c8cfec125021b6d3994c9d43d",
+    "src/models/glm53/gpu_internal.h": "ebb4c2f8e34a64b6f46535d6c69607770a2bbccb2499b4fae43b4ad95cbfc97c",
+    "src/models/glm53/session.c": "15d0e016ee63ebffae148051caaaa9cb14bf89d6672c010dd3f6df640a740e09",
+    "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json": "88ec37ca383e90e3aa2c4137dbb0d68903736caba8b32ce5a716b1beeb649cbe",
+    "evidence/glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1/bench.jsonl": "b65a76b3d48608eab9062f05f0d36edcec77c4516a9115ba9686d966c732b398",
+    ".deps/kyojin-review-9b43d671640f/exllamav3/modules/attention_fn/dsa_triton.py": "08cd276eb0cda9d4dff1cb65cadcd7284f77f06f53f7f59581ca754c6c15570d"
+  },
+  "coordination": {
+    "performance_host": ".155",
+    "host_strongly_closed_predecessor": "glm53-dsa-direct-topk-score512-core128k-155-20261010-r1",
+    "predecessor_closure_sha256": "d8686fee68d8b54e62b68c73bf8e5ecaa519e3401b5408161f7503ae55a049bf",
+    "157_used": false,
+    "157_future_grant": false
+  }
+}

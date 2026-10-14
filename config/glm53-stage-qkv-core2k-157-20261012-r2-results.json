@@ -1,0 +1,52 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "cache_reuse": false,
+  "candidate": {
+    "bench_sha256": "88478d5ca8bec605b7c9dda0bc74876ec0dbab6c2f8fa0b7a50df058f354f07d",
+    "decode_ns": 10331180710,
+    "decode_tps": 12.389677771883635,
+    "first_token_ns": 9304111594,
+    "prefill_ns": 5710592681,
+    "prefill_tps": 358.63177684060776,
+    "total_ns": 20671425943
+  },
+  "candidate_delta_percent": {
+    "decode_tps": -2.7671185610303795,
+    "prefill_tps": -16.8001888524117
+  },
+  "chunk_tokens": 2048,
+  "closure": {
+    "collected_artifacts": 36,
+    "collection_sha256": "332df8dc3fe50130b8d3c95e5f02a5ab72d21a6e1be48fe3dc3ba0e867ee8d84",
+    "external_closure_sha256": "ef862bc3ff24f1216bb473c3c6a49c2b208bd230a5c34b2f28db0c6376038116",
+    "hash_mismatches": 0,
+    "independent_review_sha256": "038b5591e7a783f89720595b3f9879fc9f24e4111c352c799db3c801e863f4bc",
+    "release_sha256": "f35472dfa978967d39266ef33262376672cbd4cbeb8c77c150b8de2cfa915556",
+    "strong_closure_sha256": "f0260eba8ddac19d8cba35f4c98569968383b03d6f3cd61479fad6ec37000bbd"
+  },
+  "context_capacity": 4096,
+  "control": {
+    "bench_sha256": "86275e5c035cc19c285a4e216668ae2f367c16d6c19aaef26fa390e81054dd44",
+    "decode_ns": 10045304691,
+    "decode_tps": 12.742271532557936,
+    "first_token_ns": 9559673768,
+    "prefill_ns": 4751202326,
+    "prefill_tps": 431.0487871233628,
+    "total_ns": 20612328603
+  },
+  "future_grant": false,
+  "generated_tokens": 128,
+  "interpretation": "The reversed order retains a large prefill deficit (\u221216.80%, after \u221221.97% in control-first r1). The combined stage-reuse/QKV candidate must remain OFF for short-context prefill. Decode moved \u22122.77% versus +0.15% in r1, so QKV grouping has no repeatable useful gain. No quality gate.",
+  "order": [
+    "candidate",
+    "control"
+  ],
+  "plan_sha256": "f15649768c9c03d01c9653a124c0602009c8d1b42d8fec7554917510bdf55b4a",
+  "prompt_tokens": 2048,
+  "review_exit_code": 0,
+  "run_exit_code": 0,
+  "run_id": "glm53-stage-qkv-core2k-157-20261012-r2",
+  "samples_per_arm": 1,
+  "schema": "synapse-lie.glm53-stage-qkv-core2k-result.v1",
+  "users": 1
+}

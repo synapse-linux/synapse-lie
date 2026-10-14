@@ -1,0 +1,14 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "batch_prefill": "ON",
+  "candidate_and_selected_profile_glm_options_identical": true,
+  "configure_exit_code": 0,
+  "gpu_masked": true,
+  "model_opened": false,
+  "new_profile_sha256": "085897df764077cdd133f9372677a766058fab1a67b7eea264ee4122e2540af7",
+  "option_count": 73,
+  "pair_bm256": "ON",
+  "pair_bn128": "ON",
+  "performance_evidence": "config/glm53-iq2-pair-bn128-core16k-157-20261013-r1-results.json",
+  "schema": "synapse-lie.glm53-iq2-pair-bn128-profile-select.v1"
+}

@@ -1,0 +1,29 @@
+{
+  "event": "admit",
+  "run_id": "glm53-q2down-bm256-core128k-155-20261010-r1",
+  "at": "2026-10-10T08:35:48.331785+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 438392,
+    "start": 506307752,
+    "group": 438392,
+    "state": "R"
+  },
+  "plan_sha256": "84002b3a8514137b694a66ef19a35adaa3282b0b1e9b705f9bcf07315ea40e7f",
+  "preflight": {
+    "at": "2026-10-10T08:35:48.331776+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_device": "/dev/kfd",
+    "render_devices": [
+      "/dev/dri/renderD128"
+    ],
+    "kfd_clients": [],
+    "cpu_celsius": [
+      55.625
+    ]
+  }
+}

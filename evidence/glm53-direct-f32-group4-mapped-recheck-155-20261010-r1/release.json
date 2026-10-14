@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-direct-f32-group4-mapped-recheck-155-20261010-r1",
+  "at": "2026-10-10T04:53:21.940843+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "da6850425d8e602e87fc111f16cb8a2481c83a4a64c01c09eb02074c91ffcab5"
+}

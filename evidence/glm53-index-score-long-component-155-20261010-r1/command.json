@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-score-long-component-r1/test_glm53_index_wmma_gpu",
+    "--score-long-component"
+  ],
+  "environment": {},
+  "instrumentation": "none",
+  "exit_code": 0,
+  "guard_reason": null,
+  "cpu_peak": 48.875,
+  "finished": "2026-10-10T05:09:53.752484+00:00"
+}

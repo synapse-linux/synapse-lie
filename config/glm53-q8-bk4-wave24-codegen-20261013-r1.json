@@ -1,0 +1,52 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate": {
+    "device_image_sha256": "ca112faddce30862bfdab574cb23a4148daa470f66bc171fca0ab650aa62a043",
+    "kernel": {
+      "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+      "function_bytes": 15224,
+      "function_sha256": "daeaec7f87830a6a3edff64d5430b5366c39d0c2fd301ef1b3c8fcb6c8b624c8",
+      "resources": {
+        "group_segment_fixed_size": 36864,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 31,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 235,
+        "vgpr_spill_count": 0
+      },
+      "static_ds_load": 164,
+      "static_global_load": 28,
+      "static_wmma": 64
+    },
+    "object_sha256": "69dfdf3a77494de04e71117b8c0de37cc74d4c76614ab3a62d764473e48983dd"
+  },
+  "cmake_option_delta": {
+    "LIE_GLM53_Q8_BK4_WAVE24": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "control": {
+    "device_image_sha256": "79761652df9f8bac93e6ec78c0413466f085948a4d2a005fc22646485041ced4",
+    "kernel": {
+      "demangled": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",
+      "function_bytes": 15164,
+      "function_sha256": "e9e4017c1d9b2ea988954204326cf4fc631a8f09e61f8bf6d50cf8250f4ffd55",
+      "resources": {
+        "group_segment_fixed_size": 36864,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 31,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 203,
+        "vgpr_spill_count": 0
+      },
+      "static_ds_load": 152,
+      "static_global_load": 28,
+      "static_wmma": 64
+    },
+    "object_sha256": "8ec15a966a7ad69494eafbc36a13ea6e4b37939f4b89b42f0dd0fbfe0d1c2f83"
+  },
+  "limitations": "Static registers, spills and instruction counts cannot establish throughput or full-request gain.",
+  "schema": "synapse-lie.glm53-q8-bk4-wave24-codegen.v1",
+  "scope": "GPU-masked local Release -O3 object-code comparison only; no model inference or performance qualification."
+}

@@ -1,0 +1,140 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "path": ".deps/glm53-flat-hc2-alias-kyojin-r1/synapse-lie-bench",
+      "sha256": "bfd93d2f4736494b6b3c29025e47bbc336befa6680b6a1e9557e0754cc843b4c",
+      "staged_path": "candidate/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 90,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "4096",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "90000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/bench.jsonl"
+      ],
+      "tag": "candidate"
+    }
+  ],
+  "coordination_file": "config/glm53-kyojin-decode-composite-core2k-157-20261011-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight"
+    }
+  ],
+  "inputs": {
+    "core2k": {
+      "path": "evidence/glm53-existing-bench-input-2048-r1/physical-ids.json",
+      "sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+      "staged_path": "physical-ids.json"
+    }
+  },
+  "leases": [
+    {
+      "identity": [
+        53,
+        4486194
+      ],
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock"
+    },
+    {
+      "identity": [
+        53,
+        3232146
+      ],
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock"
+    },
+    {
+      "identity": [
+        53,
+        3206482
+      ],
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock"
+    },
+    {
+      "identity": [
+        53,
+        3228451
+      ],
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock"
+    },
+    {
+      "identity": [
+        53,
+        5078770
+      ],
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock"
+    }
+  ],
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": {
+    "st_atime_ns": 1787939182094821252,
+    "st_ctime_ns": 1787989421761133727,
+    "st_dev": 53,
+    "st_ino": 786094,
+    "st_mtime_ns": 1787989371366313995,
+    "st_size": 96505816384
+  },
+  "no_quality_gate": true,
+  "peer_threads": [
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a0fb73-1367-7313-b771-6e721a4155bc"
+  ],
+  "predecessor": {
+    "label": "halo-original-core19-q2-full-20261011-r11",
+    "release_sha256": "2485de07406719efe2bfa5207670582c0fbe82485124709588bf16de1b6a0f4f",
+    "strong_closure_sha256": "eb4ccfaf1d4cc7f0624c0ae40a831c3a2e5179ff7bcd9554fe98be95a94b6963"
+  },
+  "previous_registry_sha256": "97d458528534488ddf99fd62be49357b7cf74180cd9c4cb2afc1c97645322a61",
+  "reviewer": "tools/review-glm53-kyojin-core2k-157.py",
+  "reviewer_sha256": "c566c06d518702b2f46cab8c037fc45d7dbfec4c15f0622cf5aa9ff312754b01",
+  "run_id": "glm53-kyojin-decode-composite-core2k-157-20261011-r1",
+  "runner": "tools/glm53-kyojin-decode-composite-core2k-157-20261011-r1-window.py",
+  "runner_sha256": "aafdba615993f4a2e6b392fce7e9ab6d641ecc15a14424cb23e43eaa3bddf441",
+  "schema": "synapse-lie.glm53-kyojin-decode-composite-157-plan.v1",
+  "scope": "One canonical original-antirez-GLM-Q2 C1 performance request on .157 using the current candidate profile: wave DSA index scoring ON, original-Q8 decode pipeline ON, split-key latent attention ON, grouped KDA decode OFF; capacity4096, chunk2048, TG128, cache0, warmups0/repetitions1. Compare PP/TG, first-token and total time with the retained same-input .157 r3 observation. The r3 binary already had wave scoring and Q8 pipeline enabled, so TG is an incremental split-key comparison, not a remeasurement of those two isolated gains. The candidate additionally contains the fused-mHC output-extent admission fix, therefore PP differences are confounded and must be reported without attributing them to decode. Performance-only; token/numerical differences are diagnostic, not eligibility gates. Stop after 90 seconds. No build on .157, install, tuning, quality test, model conversion or future grant. User explicitly instructed retry on .157; admission still requires exclusive acquisition of the five original FDs and empty KFD before stage.",
+  "source_pins": {
+    "cmake/glm53/CMakeLists.txt": "d6837474159b5f41aecd0c707044b316a340ff1bd71a8556ddd0878c299f2d2d",
+    "cmake/glm53/KyojinCandidate.cmake": "cbf3c05662fb5e4406cb3c0865b3eb3ac7365776f521587d7fcc325788cd83d2",
+    "evidence/glm53-kyojin-decode-composite-20261011-r1/build.json": "8b3e5108b33d4d10aad7938a92c4d0573dc9d8d7f980b93c4beb7c237498fcda",
+    "src/models/glm53/dsa.hip.inc": "e2734ec65e458a18ca6f7360177f25ce7a6f647c8cfec125021b6d3994c9d43d",
+    "src/models/glm53/hc_batch.hip.inc": "a3be364a4d105ad1f317287e5e6ec855eed5bdf61967f314431f250cdf5f8cf3",
+    "src/models/glm53/session.c": "12011dc070db600e4f156a06d9049900ed868501b82f50ca96f4a6928ea96159"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-decode-composite-core2k-157-20261011-r1"
+}

@@ -1,0 +1,68 @@
+[  3%] Built target lie_glm53_router_matrix
+[  6%] Built target lie_glm53_bf16_matrix
+[  8%] Building HIP object CMakeFiles/lie_glm53_qwen_quant.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_quant.hip.cpp.o
+[ 24%] Built target lie_glm53
+[ 25%] Built target lie_flow
+[ 30%] Built target lie_state
+[ 38%] Built target lie_glm53_bench_native
+[ 41%] Built target lie_retention
+[ 45%] Built target lie_vision
+[ 46%] Built target lie_sampling
+[ 48%] Building HIP object CMakeFiles/lie_glm53_qwen_routed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed.hip.cpp.o
+[ 50%] Built target lie_glm53_qwen_dense
+[ 51%] Built target lie_glm53_qwen_mha
+[ 54%] Built target lie_glm53_qwen_latent
+[ 56%] Building HIP object CMakeFiles/lie_glm53_kda_chunk.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/kda_chunk.hip.cpp.o
+[ 59%] Built target lie_glm53_qwen_mmq
+[ 61%] Built target lie_inference
+[ 67%] Built target lie_store
+[ 82%] Built target lie_core
+[ 82%] Linking HIP static library liblie_glm53_qwen_quant.a
+[ 82%] Built target lie_glm53_qwen_quant
+[ 83%] Linking HIP static library liblie_glm53_kda_chunk.a
+[ 83%] Built target lie_glm53_kda_chunk
+[ 85%] Linking HIP static library liblie_glm53_qwen_routed.a
+[ 85%] Built target lie_glm53_qwen_routed
+[ 85%] Building HIP object CMakeFiles/lie_glm53_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/gpu.hip.cpp.o
+[ 87%] Linking HIP static library liblie_glm53_gpu.a
+[ 87%] Built target lie_glm53_gpu
+[ 88%] Building C object CMakeFiles/lie_glm53_executor.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/session.c.o
+[ 90%] Linking HIP static library liblie_glm53_executor.a
+[ 90%] Built target lie_glm53_executor
+[ 93%] Built target lie_glm53_provider
+[ 95%] Linking HIP executable synapse-lie-bench
+[100%] Built target synapse-lie-bench
+[  7%] Built target lie_glm53_router_matrix
+[ 14%] Built target lie_glm53_bf16_matrix
+[ 18%] Built target lie_glm53_qwen_quant
+[ 55%] Built target lie_glm53
+[ 62%] Built target lie_glm53_qwen_dense
+[ 66%] Built target lie_glm53_qwen_routed
+[ 77%] Built target lie_glm53_qwen_mha
+[ 77%] Built target lie_glm53_qwen_latent
+[ 85%] Built target lie_glm53_qwen_mmq
+[ 92%] Built target lie_glm53_kda_chunk
+[ 96%] Built target lie_glm53_gpu
+[ 96%] Building C object CMakeFiles/test_glm53_numeric_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_numeric_gpu.c.o
+[100%] Linking HIP executable test_glm53_numeric_gpu
+[100%] Built target test_glm53_numeric_gpu
+[ 83%] Built target lie_glm53
+[ 83%] Building C object CMakeFiles/test_glm53_batch_graph.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/session.c.o
+[ 91%] Building C object CMakeFiles/test_glm53_batch_graph.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_batch_graph.c.o
+[100%] Linking C executable test_glm53_batch_graph
+[100%] Built target test_glm53_batch_graph
+[ 83%] Built target lie_glm53
+[ 91%] Building C object CMakeFiles/test_glm53_session_lifetime.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/session.c.o
+[100%] Building C object CMakeFiles/test_glm53_session_lifetime.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_session_lifetime.c.o
+[100%] Linking C executable test_glm53_session_lifetime
+[100%] Built target test_glm53_session_lifetime
+[ 14%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/batch_layout.c.o
+[ 28%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/latent_prefill_layout.c.o
+[ 28%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/executor.c.o
+[ 42%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/mha_layout.c.o
+[ 42%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mmq_layout.c.o
+[ 57%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_dense_layout.c.o
+[ 71%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed_layout.c.o
+[ 85%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_executor_contract.c.o
+[100%] Linking C executable test_glm53_executor_contract
+[100%] Built target test_glm53_executor_contract

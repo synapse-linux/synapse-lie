@@ -1,0 +1,73 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate_a": {
+    "complete": true,
+    "decode_ns": 9880921566,
+    "decode_tps": 12.954257266897528,
+    "output_tokens": 128,
+    "prefill_calls": 8,
+    "prefill_ns": 38322099703,
+    "prefill_tps": 427.5339850106751,
+    "prompt_tokens": 16384,
+    "total_ns": 50188166811
+  },
+  "comparison_valid": false,
+  "control_a": {
+    "complete": false,
+    "events": [
+      "identity",
+      "core_ready",
+      "partial",
+      "failed"
+    ],
+    "generated_tokens": 0,
+    "timeout_ns": 1000067371861
+  },
+  "external_closure": {
+    "five_original_fds_reacquired_released": 5,
+    "model_stat_unchanged": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "passed": true,
+    "registry_sha256": "bc867184859b8c610dfc98ff3793bf804dc243537440a22060bdc26800c0689b",
+    "release_sha256": "b2bd45f35ebe297c175d61d022e12eeabd1a8ef28448e2188c3044f9ac48524f",
+    "scans": [
+      {
+        "groups_live": {},
+        "kfd": [],
+        "pass": 1,
+        "present": []
+      },
+      {
+        "groups_live": {},
+        "kfd": [],
+        "pass": 2,
+        "present": []
+      }
+    ],
+    "strong_closure_sha256": "8855735c0927acf4518c298a6d584b7ad2611f6c4d5775757465971f2908addb"
+  },
+  "future_grant": false,
+  "independent_cpu_review_exit_code": 0,
+  "independent_cpu_review_sha256": "3e4fdb96d3561d58d68c38316eb7248ce3fea410ecaeb8b5197d5a768a039c4d",
+  "interpretation": "Candidate single observation is retained. Control did not yield its first token within 1000 s, so no paired PP/TG delta or profile qualification is reported. This is an execution/performance timeout, not a quality rejection.",
+  "mcp_notice_delivery": "failed: local MCP endpoint 127.0.0.1:35765 refused connection; full notice preserved in coordination delivery record.",
+  "plan_sha256": "506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82",
+  "predecessor": {
+    "label": "halo-q2-gufo-register-wide-20261012-r1",
+    "release_sha256": "6757ae2057577133223924501a16120773f2ec8afc602856dac5bb29535e8028",
+    "strong_closure_sha256": "88f8888f731ffa2d38ae5ef655b87232213d961d938e61e90c383a14b3bd64f0"
+  },
+  "quality_gate_used": false,
+  "remote_collection_sha256": "237a7e1f5b654ae690ac89c2f6d067c7b6ce3db769e49cf23b299e8717506d3c",
+  "remote_release_sha256": "b2bd45f35ebe297c175d61d022e12eeabd1a8ef28448e2188c3044f9ac48524f",
+  "remote_strong_closure_sha256": "8855735c0927acf4518c298a6d584b7ad2611f6c4d5775757465971f2908addb",
+  "run_id": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1",
+  "runner_exit_code": 1,
+  "schema": "synapse-lie.glm53-kyojin-ar-integrated-window-result.v1"
+}

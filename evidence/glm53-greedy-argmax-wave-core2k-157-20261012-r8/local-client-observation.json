@@ -1,0 +1,6 @@
+{
+  "observation": "The local runner produced no ssh-result.json and stdout stopped after control-a. The remote owner-runner continued through all four requests, independent review, strong closure and release; its full evidence was fetched and hash-verified.",
+  "remote_release_passed": true,
+  "remote_release_sha256": "94246216ca438d2ba0c37a1a288d708bafef0d55f37784c6985f3b14be049edc",
+  "scope": "local ssh client invocation"
+}

@@ -1,0 +1,30 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate": {
+    "decode_ns": 19818231976,
+    "decode_tps": 6.458699250014269,
+    "prefill_ns": 1466804378280,
+    "prefill_tps": 178.71776487836405
+  },
+  "candidate_review_sha256": "14bc4deb8f3cbece812ed2acf7df5a6de73a364f925be9454c20f55d27a4c198",
+  "candidate_strong_closure_sha256": "d365b07be17b2a7edb63a68fb96278baf2f006364e95697a08b9f9a52bac17ed",
+  "causal_attribution": "unqualified: observed prefill saving exceeds the entire 119.726-second exact-refinement stage in the separate profiled control; one immediate unchanged control repeat is running to assess temporal drift",
+  "control": {
+    "decode_ns": 20018461211,
+    "decode_tps": 6.3940978605121215,
+    "prefill_ns": 1641442584524,
+    "prefill_tps": 159.7034233616029
+  },
+  "control_review_sha256": "45433ac652285617500ee5c073ef6b1ff368881cdd9c8c549ddea419d6abce61",
+  "host": "192.168.5.155",
+  "input_ids_equal": true,
+  "output_ids_equal": true,
+  "output_tokens": 128,
+  "prompt_tokens": 262144,
+  "repeat_plan": "config/glm53-index-dpp-cap256-control256k-recheck-155-20261010-r1-plan.json",
+  "schema": "synapse-lie.glm53-dpp-cap256-256k-preliminary-comparison.v1",
+  "throughput_change_percent": {
+    "decode": 1.0103284452542605,
+    "prefill": 11.90603251735476
+  }
+}

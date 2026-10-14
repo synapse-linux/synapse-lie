@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.glm53-bf16-role-trace-failure.v1",
+  "SPDX-License-Identifier": "MIT",
+  "attempt": 2,
+  "exit_code": 1,
+  "error": "ValueError: Unexpected BF16 run of 1 at chunk 11",
+  "cause": "Full CSV file order interleaves unrelated kernels with the BF16/HC graph; adjacent raw rows are not reliable role markers.",
+  "correction": "Sort only BF16, HC split, latent store and phase markers by GPU start timestamp; require exact 1/2/4-call group geometry and terminators.",
+  "gpu_run": false
+}

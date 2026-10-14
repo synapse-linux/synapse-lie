@@ -1,0 +1,35 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closed_predecessor": {
+    "future_grant": false,
+    "label": "glm53-iq2-live-histogram-core16k-157-20261013-r1",
+    "no_active_job_or_lease": true,
+    "release_sha256": "05763e4f4ea255c0fec7cc2fb4126b66bea0a19f25425fb7edb59187935a550b",
+    "strong_closure_sha256": "59c0a38015cebda6b365e4aca2e64df822baff9283cc9ecd2d8a4b03ba38d2e3"
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notice_limit": "Queue delivery is notice only; occupied original FD, KFD or registry mismatch aborts before stage.",
+  "peer_notice_queue": {
+    "Point": "01a0fb73-1367-7313-b771-6e721a4155bc",
+    "Q2/main": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "Qwen3.6": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+  },
+  "peer_notice_receipt": "evidence/coordination/glm53-iq2-live-tiles-core16k-157-20261013-r1-peer-notices.json",
+  "peer_notices_queued": {
+    "Point": "Queued message 01a1371b-0211-7d01-91e6-9ebff3c989bc for thread 01a0fb73-1367-7313-b771-6e721a4155bc.",
+    "Q2/main": "Queued message 01a1371b-01cf-73f3-bb7c-ac9fab829060 for thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.",
+    "Qwen3.6": "Queued message 01a1371b-01ed-7ac3-aa09-18656bf08500 for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3."
+  },
+  "peer_response_required": false,
+  "plan_sha256": "3e6e8662450879b6cc2f1fe7bc88340d0bcb714884f8332c7bce56aeb45dae06",
+  "run_id": "glm53-iq2-live-tiles-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin GLM roadmap and use Gufo kernel guidance, with original-weight performance benchmarks on .157 when free. The one-request IQ2 histogram found 35.006% of tasks in the specialized 6/7/8 cases. Previous diagnostic is strongly closed and released; fresh five-original-FD/KFD/registry/model admission is mandatory. No future grant.",
+    "explicit": true,
+    "plan_sha256": "3e6e8662450879b6cc2f1fe7bc88340d0bcb714884f8332c7bce56aeb45dae06",
+    "run_id": "glm53-iq2-live-tiles-core16k-157-20261013-r1"
+  }
+}

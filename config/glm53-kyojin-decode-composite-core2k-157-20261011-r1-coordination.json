@@ -1,0 +1,106 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "declaration_requests": [
+    {
+      "message_id": "01a129b7-708f-78f3-b20b-39e48b54f9f6",
+      "owner": "Q2/main",
+      "state": "queued_exact_plan_bound_NON_USE",
+      "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    },
+    {
+      "message_id": "01a129b7-82bf-7510-aff1-7d5c7453ca2a",
+      "owner": "Qwen",
+      "state": "queued_exact_plan_bound_NON_USE",
+      "thread_id": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+    },
+    {
+      "message_id": "01a129b7-8d8d-7d13-9fd7-e6d9340b6c42",
+      "owner": "Point",
+      "state": "queued_exact_plan_bound_NON_USE",
+      "thread_id": "01a0fb73-1367-7313-b771-6e721a4155bc"
+    }
+  ],
+  "declarations": [
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "owner": "Q2/main",
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/coordination/glm53-kyojin-decode-composite-core2k-157-20261011-r1-root-nonuse-768d7759.json",
+      "sha256": "32f02db0526574faf6bf7909d93905c64b8337f469ce4cc8ab0944a16b02f917",
+      "text": "EXACT NON USE .157. Owner: Synapse LIE Q2/main, thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c; this declaration speaks only for this owner. For glm53-kyojin-decode-composite-core2k-157-20261011-r1 ONLY, frozen plan SHA256 768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f, read and hash-verified locally. I have no .157 stage, job, GPU client, FD, lease, waiter, reservation or conflicting window. I will not use .157 from acquisition of all five original FDs BEFORE any remote stage, through staging the one saved candidate binary and existing physical 2048-token input, one GPU-masked --build-info preflight and exactly one original GLM Q2 C1 performance request (capacity4096/chunk2048/TG128/cache0/greedy/warmups0/repetitions1, command timeout90s, frozen CPU limit98C), collection and hashes, independent CPU review, owned workload/process/group/container retirement and closure scans, strong workload closure while retaining all five original FDs, release of all five original FDs, external keeper/process/group/lease retirement verification, and delivery of all three final notices. No build, install, tuning, quality gate, model conversion or cleanup is included. Wave scoring and Q8 pipeline already exist in comparator r3; split-key is incremental, and the candidate mHC output-extent fix confounds PP attribution. This is one performance sample, not a quality qualification. This exact declaration is not GPU admission, speaks for no other owner and grants no future window."
+    }
+  ],
+  "gpu_lease_acquired": false,
+  "peer_observations": [
+    {
+      "classification": "response to superseded initial plan; not accepted as current-plan declaration",
+      "observed_current_plan_sha256": "768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f",
+      "owner": "Q2/main",
+      "reply_message_id": "01a129b6-358f-7463-8ef2-a6413a1efbb2",
+      "requested_sha256": "67bc4df49eb4705369a3109afeee8d1e681e57a118952c6afb58873cb1da3f9e",
+      "response": "NON USE .157; no matching-plan ACK; no stage/job/GPU/FD/lease/waiter/reservation; no future grant.",
+      "retained_evidence_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/coordination/glm53-kyojin-decode-composite-core2k-157-20261011-r1-root-plan-mismatch.json",
+      "retained_evidence_sha256": "0a8386b4ac0fa6cdb65fa196eb2568176294d5eda58a026e1e213740fb332fa4",
+      "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    }
+  ],
+  "plan_sha256": "768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f",
+  "remote_stage_started": false,
+  "reused_peer_declarations": [],
+  "run_id": "glm53-kyojin-decode-composite-core2k-157-20261011-r1",
+  "schema": "synapse-lie.glm53-window-coordination.v2",
+  "stale_declaration_requests": [
+    {
+      "message_id": "01a129a8-8850-7cc2-900e-50f7c00651f9",
+      "plan_sha256": "67bc4df49eb4705369a3109afeee8d1e681e57a118952c6afb58873cb1da3f9e",
+      "reason": "runner constants incorrectly referenced predecessor r3; superseded before stage"
+    },
+    {
+      "message_id": "01a129a8-7977-7823-bda9-5811c75d6dde",
+      "plan_sha256": "67bc4df49eb4705369a3109afeee8d1e681e57a118952c6afb58873cb1da3f9e",
+      "reason": "runner constants incorrectly referenced predecessor r3; superseded before stage"
+    },
+    {
+      "message_id": "01a129a8-8976-7003-9b10-d7d35a8d388e",
+      "plan_sha256": "67bc4df49eb4705369a3109afeee8d1e681e57a118952c6afb58873cb1da3f9e",
+      "reason": "runner constants incorrectly referenced predecessor r3; superseded before stage"
+    },
+    {
+      "message_id": "01a129ac-d27d-7830-87cc-0e9c3ff2d2c6",
+      "plan_sha256": "8140b888f8505295fa35b2227d1e8ad70098ff522b62759abf8dbb172349e8d2",
+      "reason": "comparison scope corrected: r3 already had wave/Q8 enabled and new candidate has mHC extent fix; superseded before stage"
+    },
+    {
+      "message_id": "01a129ac-d9f7-7571-bf0d-218d56617edd",
+      "plan_sha256": "8140b888f8505295fa35b2227d1e8ad70098ff522b62759abf8dbb172349e8d2",
+      "reason": "comparison scope corrected: r3 already had wave/Q8 enabled and new candidate has mHC extent fix; superseded before stage"
+    },
+    {
+      "message_id": "01a129ac-e011-7711-ac39-cc2a5095953b",
+      "plan_sha256": "8140b888f8505295fa35b2227d1e8ad70098ff522b62759abf8dbb172349e8d2",
+      "reason": "comparison scope corrected: r3 already had wave/Q8 enabled and new candidate has mHC extent fix; superseded before stage"
+    },
+    {
+      "message_id": "01a129af-7f3d-7621-b541-037fb41dfd4f",
+      "plan_sha256": "09deeadbb1197b37774cf169ad7fa1f8c416a5dd9ded14f64af1cd2f0d214525",
+      "reason": "runner now enforces all three exact thread-bound NON USE declarations before stage; superseded before stage"
+    },
+    {
+      "message_id": "01a129af-844e-7ed2-8157-0e2d71224987",
+      "plan_sha256": "09deeadbb1197b37774cf169ad7fa1f8c416a5dd9ded14f64af1cd2f0d214525",
+      "reason": "runner now enforces all three exact thread-bound NON USE declarations before stage; superseded before stage"
+    },
+    {
+      "message_id": "01a129af-8a00-79f1-bba4-1be186a3efda",
+      "plan_sha256": "09deeadbb1197b37774cf169ad7fa1f8c416a5dd9ded14f64af1cd2f0d214525",
+      "reason": "runner now enforces all three exact thread-bound NON USE declarations before stage; superseded before stage"
+    }
+  ],
+  "state": "waiting_for_remaining_exact_owner_declarations_before_remote_stage",
+  "user_authorization": {
+    "basis": "User instructed: retry on .157 if needed; the previous test was blocked locally by the batch graph mock. This request is the single composed-profile performance sample in this exact plan.",
+    "explicit": true,
+    "plan_sha256": "768d7759e7163872f050dbc084b21ccd489499ed5c54b7f05fb6056be9a1503f",
+    "run_id": "glm53-kyojin-decode-composite-core2k-157-20261011-r1",
+    "scope": "Exactly one canonical Q2 C1 performance request with the pinned composite profile. The local and remote runner require three exact thread-bound NON USE declarations for this plan SHA before remote staging. No future grant."
+  }
+}

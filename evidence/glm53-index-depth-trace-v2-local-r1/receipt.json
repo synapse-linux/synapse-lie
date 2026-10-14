@@ -1,0 +1,60 @@
+{
+  "schema": "synapse-lie.glm53-index-depth-trace-v2-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Offline parser tests and reanalysis of saved original-model 16K trace; no GPU or new performance result",
+  "tool_sha256": "723e3911b33d010dad7d21a14ff0c5cd2ef61096a66d047cb520cae7c679fe87",
+  "test_sha256": "d5fb6592f26b49d0af53fa18b446bf4f0a6d3f408680a2096e33a171593b5742",
+  "steps": [
+    {
+      "label": "unittest",
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "glm53_index_depth_trace_test.py",
+        "-v"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "930dfb3e12ef409bf08fc68f2692e2227cc138037a8dabeefdbb385ff5d0c2ec"
+    },
+    {
+      "label": "saved_trace",
+      "argv": [
+        "python3",
+        "tools/glm53-index-depth-trace.py",
+        "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_trace.csv",
+        "--prompt-tokens",
+        "16384",
+        "--chunk",
+        "2048",
+        "--dsa-layers",
+        "11",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/config/glm53-index-depth-trace-16k-v2.json"
+      ],
+      "actual_exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "saved_trace_replay": {
+    "old_report_sha256": "fc4323140a07ae42db127d41f513c94f855e731750e6d964006be9612a765249",
+    "new_report_sha256": "e14b0bcbdabcc7d08999922c525bfe74b0f23cf2ce1b693cb97893f9128c8811",
+    "old_totals_and_layer_durations_preserved": true,
+    "selector_mode": {
+      "resident-8192": {
+        "preview_topk_calls": 77,
+        "preview_topk_ns": 66624997,
+        "final_topk_calls": 77,
+        "final_topk_ns": 64624942
+      }
+    },
+    "trace_sha256": "ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee"
+  },
+  "gpu_run": false
+}

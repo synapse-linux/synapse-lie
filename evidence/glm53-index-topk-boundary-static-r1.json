@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.glm53-index-topk-boundary-static.v1",
+  "scope": "Source and gfx1151 assembly analysis only; finite-score selector path; no GPU timing",
+  "sources_sha256": {
+    "src/models/glm53/index_plan.c": "9bd4556f170798a9edf159ee17a608fa4f3fbb7e08f650186e8979ea9ce3be39",
+    "src/models/glm53/index_select_batch.hip.inc": "7ce00b66d5fd3d92f0dd1465ad760eee69a6ac19fc177a06fc93fc8b352791ed"
+  },
+  "assembly": {
+    "path": "run/glm53-decode-index-wave-local-r1/gpu.s",
+    "sha256": "67f06ef5838c90e2be4d30de978cd5647ad08e7c422d6219a25137def0283004",
+    "finite_no_preview_resources": [
+      {"strategy": "RADIX_8192", "threads": 256, "lds_bytes": 17096, "vgpr": 115, "private_bytes": 0},
+      {"strategy": "RADIX_16384", "threads": 256, "lds_bytes": 17096, "vgpr": 167, "private_bytes": 0},
+      {"strategy": "RADIX_32768", "threads": 512, "lds_bytes": 25960, "vgpr": 169, "private_bytes": 0},
+      {"strategy": "RADIX_STREAM", "threads": 512, "lds_bytes": 25960, "vgpr": 55, "private_bytes": 0}
+    ]
+  },
+  "first_streaming_visible_tokens": 131076,
+  "focused_cpu_planner_ctest": {"name": "glm53_index_plan", "exit_code": 0, "passed": 1, "total": 1},
+  "threshold_cases": [
+    {"visible_tokens": 131072, "pool_scores": 32768, "strategy": "RADIX_32768"},
+    {"visible_tokens": 131075, "pool_scores": 32768, "strategy": "RADIX_32768"},
+    {"visible_tokens": 131076, "pool_scores": 32769, "strategy": "RADIX_STREAM"}
+  ],
+  "finite_streaming_score_read_upper_bound": {
+    "formula": "(2 + 2*d) * n F32 score reads, where n=floor(visible/4) and d<=16 four-bit radix iterations; excludes 512 destructive score writes",
+    "at_first_streaming_visible_tokens": {"n": 32769, "bytes_per_layer": 4456584, "mib_all_11_layers": 46.751426696777344},
+    "at_1m_visible_tokens": {"n": 262144, "bytes_per_layer": 35651584, "mib_all_11_layers": 374.0}
+  },
+  "limits": "Worst finite-path memory-read bound, not measured DRAM or wall time. Caches and common-prefix digit skipping reduce traffic. Nonfinite fallback uses a different scalar search and is excluded. The 128K+4 synthetic boundary is a component diagnostic, not a canonical model benchmark or token variation for comparison."
+}

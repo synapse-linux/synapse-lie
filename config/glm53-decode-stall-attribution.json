@@ -1,0 +1,71 @@
+{
+  "schema": "synapse-lie.glm53-decode-stall-attribution.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline reanalysis of the saved .155 original-model 16K/TG128 same-binary decode trace. No new GPU run, adjusted benchmark result, outlier deletion or cause attribution.",
+  "source_sha256": {
+    "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_trace.csv": "ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee",
+    "config/glm53-index-wmma-bound-model16k-r2-attribution.json": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb",
+    "src/models/glm53/session.c": "bbe43f1ce4053a7ca68fca32fa0929e671ed2d63535d94a8d107f4e1c7f64f4b",
+    "src/models/glm53/dsa.hip.inc": "8a2fb484a635b92efa0a50dc27b06cd73e9b75405a5cfd8c714b6327616e6ae4",
+    "src/models/glm53/numeric.hip.inc": "d04259111f5f3e46149a9b4a62d7ae320619fc8d18154594882a2b6074d87ebd",
+    "src/models/glm53/dsa_attention_batch.hip.inc": "f51a25087006a8ddcb75c07c2e93f1a67adcc8241c1b6d2f0c4e1bd217ab7889",
+    ".deps/kyojin-review-9b43d671640f/exllamav3/modules/attention_fn/dsa_triton.py": "08cd276eb0cda9d4dff1cb65cadcd7284f77f06f53f7f59581ca754c6c15570d"
+  },
+  "saved_phase": {
+    "completed_decode_tokens": 128,
+    "executor_decode_ns": 17684514647,
+    "gpu_kernel_sum_ns": 16348283337,
+    "gpu_busy_union_ns": 16347956140,
+    "gpu_span_ns": 17685080781,
+    "gpu_gap_ns": 1337124641,
+    "completed_step_kernel_sum_ns": 16348276444,
+    "trailing_after_last_vocab_ns": 6893,
+    "step_kernel_median_ns": 92412419.5,
+    "step_kernel_p95_ns": 95564175,
+    "dispatches_over_10ms": 3
+  },
+  "long_dispatches": [
+    {
+      "kernel": "latent_attention",
+      "dispatch_id": 34880,
+      "decode_step_zero_based": 2,
+      "trunk_layer_zero_based": 15,
+      "duration_ns": 1744234718,
+      "same_kernel_median_ns": 721476,
+      "family_sum_ns": 2763828048,
+      "family_without_this_one_call_ns_diagnostic": 1019593330,
+      "step_kernel_sum_ns": 1836550697
+    },
+    {
+      "kernel": "route_top8",
+      "dispatch_id": 240560,
+      "decode_step_zero_based": 83,
+      "trunk_layer_zero_based": 25,
+      "duration_ns": 1499264928,
+      "same_kernel_median_ns": 119624,
+      "family_sum_ns": 2151654689,
+      "family_without_this_one_call_ns_diagnostic": 652389761,
+      "step_kernel_sum_ns": 1592467835
+    },
+    {
+      "kernel": "Q8 DSA attention output vector",
+      "dispatch_id": 44333,
+      "decode_step_zero_based": 6,
+      "trunk_layer_zero_based": 3,
+      "duration_ns": 1402567411,
+      "same_role_median_ns": 362361,
+      "family_sum_ns": 5654797262,
+      "role_sum_ns": 1913596865,
+      "role_without_this_one_call_ns_diagnostic": 511029454,
+      "step_kernel_sum_ns": 1497511800
+    }
+  ],
+  "three_dispatches_sum_ns": 4646067057,
+  "three_dispatches_fraction_of_gpu_kernel_sum": 0.284193,
+  "source_observations": [
+    "Only the three listed decode dispatches exceed 10 ms in this saved trace. They occur in different decode steps and different GPU kernels.",
+    "LIE decode DSA attention launches 64 CTAs of 256 threads, one CTA per head, and processes up to 2051 selected IDs in F32 order. Pinned Kyojin uses a split-key path for few-query decode, but its F16/online-softmax arithmetic is not an original-format drop-in.",
+    "The already-compiled LIE prefill latent_attention_pairs kernel can represent one-token geometry with position=visible-1 and a 32-CTA head-pair grid. It shares F16 latent loads across two heads while retaining source-level per-head F32 accumulation order; GPU numerical and rate qualification for decode are missing. Pairing halves CTA count and increases per-CTA LDS, so its benefit is unknown."
+  ],
+  "next_gate": "Do not rank DSA attention or routing by raw family sum without identifying these isolated calls. In a future admitted original-model run, collect the same per-dispatch timings and residency/fault counters if available. A separate opt-in one-token paired-head candidate can be compared against the unchanged 64-CTA scalar decode path using full F32 attention outputs and identical generated IDs before any PP/TG claim."
+}

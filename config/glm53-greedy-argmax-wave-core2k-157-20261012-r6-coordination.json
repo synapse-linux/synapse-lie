@@ -1,0 +1,29 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {
+    "q2_root": {
+      "read_ack": false,
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    },
+    "qwen36": {
+      "read_ack": false,
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+    },
+    "strix_point": {
+      "read_ack": false,
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc"
+    }
+  },
+  "plan_sha256": "c2ba7b1fe910c6850b7a0a6e345ee32327a8862d724f3b8bd4c48c2c17d33952",
+  "run_id": "glm53-greedy-argmax-wave-core2k-157-20261012-r6",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "User standing instruction: continue Kyojin-to-GLM optimizations, run synapse-lie-bench on .157 when free, keep small gains, and isolate decode-only changes. This window measures only LIE_GLM53_ARGMAX_WAVE_REDUCE after halo-q2-q8-store-tile-20261012-r1 closed.",
+    "explicit": true,
+    "plan_sha256": "c2ba7b1fe910c6850b7a0a6e345ee32327a8862d724f3b8bd4c48c2c17d33952",
+    "run_id": "glm53-greedy-argmax-wave-core2k-157-20261012-r6"
+  }
+}

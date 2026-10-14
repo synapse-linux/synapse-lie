@@ -1,0 +1,9 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.coordination-send-failure.v1",
+  "target_thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "intent": "Report no active GLM window, pre-admission abort, no stage/model/workload, and stop while Q2 prepares its next .157 window.",
+  "transport_error": "HTTP request failed to http://127.0.0.1:35765/mcp",
+  "exact_message": "Non c'\u00e8 una finestra GLM concorrente attiva. Il piano mHC r1 ha tentato solo l'ammissione; il runner ha ricevuto admitted=false/exit 1 prima dello stage, quindi nessun binario, modello o benchmark \u00e8 partito. I descrittori eventualmente aperti dal tentativo sono stati rilasciati nel finally. Mi fermo sulla .157 mentre prepari register-block r2; mandami il piano/FINE per coordinare il prossimo slot.",
+  "delivery": "failed; no acknowledgment received"
+}

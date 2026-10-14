@@ -1,0 +1,1 @@
+{"checks":697552074,"mmq":true,"heads":true,"full_original_gpu_output_bytes":true,"sampled_fp64_conditional_packed_input":true,"independent_quantizer_qualified":false,"max_abs_error":1.0281764843966812e-06,"model_forward":false,"bench":false,"pass":true}

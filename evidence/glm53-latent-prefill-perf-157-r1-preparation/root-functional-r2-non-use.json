@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-08T20:03:02.378310+00:00",
+  "label": "halo-develop-q2-functional-20261008-r2",
+  "manifest": "49cea499c4a9421fb2cdce0773dff7e660a0e2f4b4a33946aa7590f31fe57e3d",
+  "supersedes": "r1/8203eb8e before any stage or admission",
+  "prompt": "GLM sostituisce NON USO r1/8203eb8e con NON USO ESATTO .157 halo-develop-q2-functional-20261008-r2, SHA49cea499c4a9421fb2cdce0773dff7e660a0e2f4b4a33946aa7590f31fe57e3d, stessi14comandi/3600s dichiarati. OWN .157 GPU/job/lease/waiter/reservation/stage NONE. Astensione attraverso stage/run/raccolta/hash/oracolo/strong closure, interi gruppi,5FD originali chiusi e4notifiche. Nessun futuro grant; .155 owner assignment indipendente. GLMperformance resta pronta localmente dopo il rilascio finale.",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+      }
+    ],
+    "isError": false
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "synapse-lie.glm53-qwen-quant-port.v1",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "revision": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "llama_cpp_revision": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "owned_lie_source": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/.deps/gufo-q2-curve-q2",
+  "qualification_manifest": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/antirez-compat-audit/config/q2-curve-source.json",
+  "qualification_manifest_sha256": "53a35366f2ee3699c7fd9adf371e55c5b71c883c3abdbbb7df104cbd28453540",
+  "scope": "Selected numerical kernels only; no executor, loader, scheduler, scratch pool or upstream model types at C ABI",
+  "default_glm_dispatch_changed": false,
+  "gpu_qualified": false,
+  "performance_qualified": false,
+  "files": {
+    "qfn_mmq_prelude.h": "8d94863a4b812eca0df782181433280db4b578c2071ca9ccdcff0ec64335ba63",
+    "common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",
+    "ggml.h": "d25d2dd12fc3c1e8878c89c95c9b01d4031f9fe83c72b37cb688b45aee7b413f",
+    "ggml-impl.h": "f91fc885874bdb9fddf1fedbe5315eabcf7ece33ba9cdf1894885273ff249178",
+    "ggml-hip.h": "f91fc885874bdb9fddf1fedbe5315eabcf7ece33ba9cdf1894885273ff249178",
+    "ggml-common.h": "3a6ac624e0c93e18168e31fd6c2b0f418dc6528723e2f489d6b272393bd6555b",
+    "qfn_ggml_stubs.h": "bd37707e73fc009e5b3b9aeef1d6a4fe7e5b1ef2db6e9d0f8457612d0c1c13f0",
+    "vendors/hip.h": "de177755573ad337b7712278de4ca788c9ed1a546d167805be8d75ea99a42200",
+    "vecdotq.hpp": "3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe",
+    "mmvq.hpp": "151ba7c862bd5732d205938f6a6b4c9311361461f9c63ed5dc5b79bd47b4497a",
+    "quantizer.inc": "9ce1168c25bb465cbcecf4805115b7d76141cd076ef4c60de45717d6a7c6ffc9",
+    "vector.inc": "06984c95a48a37aacd9c4ab54c2cc861b49cc9852464832bfa781bdb6aee3b12",
+    "down_rows4.inc": "c176c244104c1d0f0b3cd4213e2751240fd9f6ff2e19fdac8455e50351269156",
+    "LICENSE": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001",
+    "VENDOR.md": "8368cf5423c4b2bd42f5417aa3df91498a4c969e5506ebcba3bf2f70862dad4d"
+  },
+  "extracts": {
+    "quantizer.inc": {
+      "source": "src/models/qwen38_flash_next/kernels/rocm/mmq/quantize.hip.cpp",
+      "source_sha256": "984332a72a689511810aff9a272ea1afa873f39c50f4ed105ddf84838ba67cbb",
+      "first_line": 6,
+      "last_line": 51,
+      "exact_bytes": true
+    },
+    "vector.inc": {
+      "source": "src/models/qwen38_flash_next/kernels/rocm/mmq/mmvq.hip.cpp",
+      "source_sha256": "f868ab8ae8fb55a520aed7eaf695fa8197db1ce322f9906559ed45fa9bff166a",
+      "first_line": 144,
+      "last_line": 267,
+      "exact_bytes": true
+    },
+    "down_rows4.inc": {
+      "source": "experiments/q2-decode-down-rows.inc",
+      "source_sha256": "5721e2818fae494367a080f35ec4c238191eaae9d6c18013d6720357ddb7cb1f",
+      "first_line": 46,
+      "exact_bytes": true,
+      "ownership": "First-party retained LIE-Q2 numerical kernel; generic body, no fixed-dimension launcher"
+    }
+  },
+  "total_bytes": 204637
+}

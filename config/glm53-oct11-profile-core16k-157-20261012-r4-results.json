@@ -1,0 +1,200 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closure": {
+    "collection_sha256": "7e436f440161fba0dd7f93b8a906f2e9c5c6dd8698b4cd6e8f3e3405a976046f",
+    "external_check": {
+      "at": "2026-10-12T18:43:20.155821+00:00",
+      "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "cpu_scans": [],
+      "five_original_locks_reacquired_and_released": 5,
+      "kfd": [],
+      "label": "glm53-oct11-profile-core16k-157-20261012-r4",
+      "listeners_8000_19880": [],
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "owned_identities_and_groups_in_two_scans": [
+        0,
+        0
+      ],
+      "passed": true,
+      "registry_sha256": "1fb5707559acdf60ee9ae55154f4a628eebcb3d44d2544726036dd631dd25d72",
+      "tail": {
+        "at": "2026-10-12T18:42:04.507082+00:00",
+        "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+        "collection_sha256": "7e436f440161fba0dd7f93b8a906f2e9c5c6dd8698b4cd6e8f3e3405a976046f",
+        "error": null,
+        "event": "window_release",
+        "future_grant": false,
+        "label": "glm53-oct11-profile-core16k-157-20261012-r4",
+        "original_fds_released": [
+          {
+            "device": 53,
+            "fd": 7,
+            "inode": 5078770,
+            "released_at": "2026-10-12T18:42:04.507015+00:00"
+          },
+          {
+            "device": 53,
+            "fd": 6,
+            "inode": 3228451,
+            "released_at": "2026-10-12T18:42:04.507039+00:00"
+          },
+          {
+            "device": 53,
+            "fd": 5,
+            "inode": 3206482,
+            "released_at": "2026-10-12T18:42:04.507048+00:00"
+          },
+          {
+            "device": 53,
+            "fd": 4,
+            "inode": 3232146,
+            "released_at": "2026-10-12T18:42:04.507054+00:00"
+          },
+          {
+            "device": 53,
+            "fd": 3,
+            "inode": 4486194,
+            "released_at": "2026-10-12T18:42:04.507060+00:00"
+          }
+        ],
+        "owner": "synapse-lie-glm",
+        "passed": true,
+        "plan_sha256": "315a9a434517306896548f4ea89e8853ba987f41ba4a3226151a59f360898f81",
+        "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-oct11-profile-core16k-157-20261012-r4/evidence/release.json",
+        "receipt_sha256": "75cffe882def615e2a5c2a605ad39d1e6a62b47516802f1e7d6a1181af56e677",
+        "strong_closure_sha256": "35db36689948bb7e3a7d594dbf53513f335b8b53711dc61e24dc153c553257c5"
+      }
+    },
+    "future_grant": false,
+    "local_replay_review_sha256": "11fa4f2aaf0ff8fc978d2657767f575f7cd4206ae3f81ec3e765b22b6dd20f46",
+    "release_passed": true,
+    "release_sha256": "75cffe882def615e2a5c2a605ad39d1e6a62b47516802f1e7d6a1181af56e677",
+    "remote_independent_review_sha256": "11fa4f2aaf0ff8fc978d2657767f575f7cd4206ae3f81ec3e765b22b6dd20f46",
+    "reviews_match": true,
+    "strong_closure_sha256": "35db36689948bb7e3a7d594dbf53513f335b8b53711dc61e24dc153c553257c5"
+  },
+  "comparison": "Descriptive only versus prior reduced-profile same-geometry measurements (264.322 PP / 4.246 TG tok/s): this full-profile run is +62.21% PP / +187.21% TG in absolute rates, but was not paired ABBA with that binary and does not isolate causal contribution.",
+  "failed_local_invocation_r3": {
+    "cause": "SSH socket denied by local sandbox before any connection or remote stage; retained at evidence/glm53-oct11-profile-core16k-157-20261012-r3/ssh.stderr; no remote work occurred.",
+    "coordination_sha256": "5bf414d27cca831e96d21737162862b0834d25db1bfdc4534345957c233b4790",
+    "exit_code": 255,
+    "plan_sha256": "5c3e688acdaec58e8099fdb732e434b0532032a92d63051eaafdc74a24310ee9"
+  },
+  "geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "mode": "AR",
+    "mtp_draft_tokens": 0,
+    "output_limit": 128,
+    "physical_prompt_tokens": 16384,
+    "repetitions": 1,
+    "users": 1,
+    "warmups": 0
+  },
+  "passed": true,
+  "plan_sha256": "315a9a434517306896548f4ea89e8853ba987f41ba4a3226151a59f360898f81",
+  "preflight_exit_codes": {
+    "preflight-profile-a": 0,
+    "preflight-profile-b": 0
+  },
+  "profile_binary_sha256": "4d3f894350d19593bd2186a89f7e15ba2d7249e4973f1200b276182f3774e45c",
+  "profile_sha256": "6d2bbd3606cfd5bae3fa05cc543f110e51253be091f1e743ab0965f1b5ab149e",
+  "profile_source_commit": "59e8845b8c97e636799dd9386f9450ba4cb9d53d",
+  "quality_gate_used": false,
+  "review": {
+    "SPDX-License-Identifier": "MIT",
+    "aggregate": {
+      "decode": {
+        "elapsed_aggregate_tps": 12.195058577232034,
+        "max_tps": 12.197424296402609,
+        "min_tps": 12.19357645025651,
+        "per_request_median_tps": 12.19461714924336
+      },
+      "prefill": {
+        "elapsed_aggregate_tps": 428.7567105932441,
+        "max_tps": 429.75687214513636,
+        "min_tps": 428.075062103586,
+        "per_request_median_tps": 428.5993800809245
+      }
+    },
+    "interpretation": "Report all four PP/TG samples, medians and elapsed-time aggregate rates. Keep first-token/total times alongside executor phase timers. No output-ID/task-quality veto. Mode AR with zero MTP draft tokens; no predictor model is loaded or used. Same physical IDs, context16512, chunk2048, TG128, C1 and cache-off for every request.",
+    "passed": true,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "quality_gate_used": false,
+    "sample_order": [
+      "profile-a",
+      "profile-b",
+      "profile-c",
+      "profile-d"
+    ],
+    "samples": {
+      "profile-a": {
+        "bench_sha256": "a701d64276b7b50b6e041ac9951c4e0374c287830b9e99266a439ed57d0fe1ff",
+        "decode_calls": 128,
+        "decode_ns": 10494018810,
+        "decode_tps": 12.197424296402609,
+        "finish": "length",
+        "first_token_ns": 52390950668,
+        "output_tokens": 128,
+        "prefill_ns": 38123881343,
+        "prefill_tps": 429.75687214513636,
+        "total_ns": 63128385520
+      },
+      "profile-b": {
+        "bench_sha256": "d9b0f5b07197fce264f17b5af52e9ec92a22aa9cbf9915780006250d5d85d379",
+        "decode_calls": 128,
+        "decode_ns": 10497330338,
+        "decode_tps": 12.19357645025651,
+        "finish": "length",
+        "first_token_ns": 39438861206,
+        "output_tokens": 128,
+        "prefill_ns": 38203381237,
+        "prefill_tps": 428.8625631945919,
+        "total_ns": 50200095679
+      },
+      "profile-c": {
+        "bench_sha256": "cc4680fe8e8aed52858527cbd0ad53a1211a47cc34e0f14dd191f6760ab7ca4d",
+        "decode_calls": 128,
+        "decode_ns": 10496977497,
+        "decode_tps": 12.193986320022308,
+        "finish": "length",
+        "first_token_ns": 39514478786,
+        "output_tokens": 128,
+        "prefill_ns": 38273661445,
+        "prefill_tps": 428.075062103586,
+        "total_ns": 50254051867
+      },
+      "profile-d": {
+        "bench_sha256": "2159ce39855903e05e9522e215bc0790ec5d274aebb1c38903b64549a55788b8",
+        "decode_calls": 128,
+        "decode_ns": 10495891533,
+        "decode_tps": 12.195247978464414,
+        "finish": "length",
+        "first_token_ns": 39484405993,
+        "output_tokens": 128,
+        "prefill_ns": 38250327934,
+        "prefill_tps": 428.3361969672571,
+        "total_ns": 50239649430
+      }
+    },
+    "schema": "synapse-lie.glm53-oct11-profile-core16k-review.v1"
+  },
+  "review_exit_code": 0,
+  "run_id": "glm53-oct11-profile-core16k-157-20261012-r4",
+  "runner_sha256": "a8ca4de4f97f795a4340f95ad2948d817244b6e30ddd4c511f668394e2ce1e16",
+  "schema": "synapse-lie.glm53-oct11-profile-core16k-results.v1",
+  "workload_exit_codes": {
+    "profile-a": 0,
+    "profile-b": 0,
+    "profile-c": 0,
+    "profile-d": 0
+  }
+}

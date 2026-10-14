@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-08T22:25:38.557707+00:00",
+  "artifacts": {
+    "preflight.json": "c1bb585b4b6c29aa0b86bbf321b1016adc38fee270968e5c15c13fea40641206",
+    "admission.json": "8bcfe8f263ca42b7ab2b3587b023ea7d350fca1407ff191cc02f2e9032fd450c",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "9d62dc7a29956b4c90c20cb818cf27a09721dab44f786ab8619b2f00dde8af46",
+    "child.json": "a9c9fa15de8e800f42c8b5ba84b7db0274e9290f11db5c0fbbbd93a3302fb2cf",
+    "bench.jsonl": "0a058b5aba62a090123e963ffe7c92f0b8d1111be66a49bf78a7bddda3879dc5",
+    "glm53-down64-16k-r2-trace_kernel_stats.csv": "99ff0d4bb5763b7f3551bac3c87e9dd1d2b07b16b63c7f665a919bfc8fd1cd2d",
+    "glm53-down64-16k-r2-trace_kernel_trace.csv": "a44e64eb1aab0abe3b2bf34b66003c26315e9b317a843dfc9bf94ba8c89adeda",
+    "glm53-down64-16k-r2-trace_hip_api_stats.csv": "c27d1c69af180ee9b0d4f8b014cc4e384d965478d7eb8eded46aa376f7030932",
+    "glm53-down64-16k-r2-trace_hip_api_trace.csv": "f37cc376f7d25f22ed83300fc6abbe9451029f8ba778410ee04466c577be034e",
+    "glm53-down64-16k-r2-trace_memory_copy_stats.csv": "34fde37930d2dc748686a9f79118dba2b8c8995818f521ab18ff14d3a9429132",
+    "glm53-down64-16k-r2-trace_memory_copy_trace.csv": "6fd7e62f375393c20b56c90c00d7c6afb12545d47d547e0c78109474bea7e2d9",
+    "glm53-down64-16k-r2-trace_memory_allocation_stats.csv": "93e274d1f508bca6bccf792e6956638a49b597bc6f6698ab3e65436bc3ae4908",
+    "glm53-down64-16k-r2-trace_memory_allocation_trace.csv": "3f834dea2c56954dce7f74a2f4cbf4d4f58f7599e16caa409aae2328ce63a17e",
+    "glm53-down64-16k-r2-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-down64-16k-r2-trace_domain_stats.csv": "65cce0b11115b0ed61c70e8ed5306cbed2d6aab6102c73937ae3d81562d440cc",
+    "command.json": "35297a8c743de939b7bbbfc6a3db560a6ab9ded441c27e11ce76de5ec5ee5c5d",
+    "postflight.json": "5e00856f40ce32d9e9d07d2e5e361440ef4c1efb41ca8381c0d074b599492b9d"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

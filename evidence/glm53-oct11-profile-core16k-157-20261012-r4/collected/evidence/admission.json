@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-12T18:38:23.795818+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "event": "window_admit",
+  "label": "glm53-oct11-profile-core16k-157-20261012-r4",
+  "owner": "synapse-lie-glm",
+  "plan_sha256": "315a9a434517306896548f4ea89e8853ba987f41ba4a3226151a59f360898f81",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-oct11-profile-core16k-157-20261012-r4/evidence/admission.json",
+  "supervisor": {
+    "pgrp": 1025478,
+    "pid": 1025481,
+    "start": 38993485,
+    "state": "R"
+  }
+}

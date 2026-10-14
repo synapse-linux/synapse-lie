@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-candidate-build.v1",
+  "recorded_at": "2026-10-10T10:08:47.195181+00:00",
+  "candidate": "KDA block16 + IQ2 gate/up BM256 + DSA 64x128 direct top-k + wave decode index scorer from the GLM CMake default; split-key OFF",
+  "configure_exit_code": 0,
+  "configure_command": "Fresh Release CMake profile copied from the measured direct-top-k candidate, omitting LIE_GLM53_DECODE_INDEX_WAVE so the new ON default is exercised",
+  "build_command": "cmake --build .deps/glm53-dsa-decode-wave-default-r1 --target synapse-lie-bench -j4",
+  "build_exit_code": 0,
+  "cmake_cache": ".deps/glm53-dsa-decode-wave-default-r1/CMakeCache.txt",
+  "cmake_cache_sha256": "a58b172bac0af0463719285bfd65b08431d0501623c20bd6b2de88d69617c7a9",
+  "executable": ".deps/glm53-dsa-decode-wave-default-r1/synapse-lie-bench",
+  "executable_sha256": "f1296708a046304c7f3027751f7446f4bd5acbdcc74e7b6013551a3d01e7afbf",
+  "measured_explicit_ON_executable_sha256": "f1296708a046304c7f3027751f7446f4bd5acbdcc74e7b6013551a3d01e7afbf",
+  "binary_identical_to_measured_candidate": true,
+  "architecture": "gfx1151",
+  "options": {
+    "LIE_GLM53_DECODE_INDEX_WAVE:BOOL": "ON",
+    "LIE_GLM53_DSA_DECODE_SPLIT:BOOL": "OFF",
+    "LIE_GLM53_INDEX_WMMA_DIRECT_TOPK:BOOL": "ON",
+    "LIE_GLM53_INDEX_WMMA_M64N128:BOOL": "ON",
+    "LIE_GLM53_IQ2_PAIR_BM256:BOOL": "ON",
+    "LIE_GLM53_KYOJIN_KDA:BOOL": "ON"
+  },
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "a5bbb0a7156955b198e49f290f7b9b0c32d783852a600b0c126fba31600a7243",
+    "src/models/glm53/dsa.hip.inc": "e2734ec65e458a18ca6f7360177f25ce7a6f647c8cfec125021b6d3994c9d43d",
+    "src/models/glm53/index_scores_prefill.hip.inc": "3e9942fe00866258a9c888631a4c68fb715b18387a863f494c8ebd0056d2bad6"
+  },
+  "tests_run": false,
+  "notes": "Compile-only confirmation of the new default; the byte-identical explicit-ON binary has the original-model 128K performance sample recorded in config/glm53-dsa-decode-wave-155-20261010-r2-results.json. No integration or task test is run here."
+}

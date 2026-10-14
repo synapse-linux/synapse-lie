@@ -1,0 +1,90 @@
+{
+  "rows": [
+    {
+      "kernel": "glm53_rocm_kda_prefill_prepare_kernel(float*, float*, float*, float*, float*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float)",
+      "seconds": 2.417555448,
+      "phase": "prefill",
+      "decode_token_index": null,
+      "overlapping_HIP_calls_over_100ms": [
+        {
+          "function": "hipStreamSynchronize",
+          "seconds": 10.204992328,
+          "start_ns": 4930019592766833,
+          "end_ns": 4930029797759161
+        }
+      ]
+    },
+    {
+      "kernel": "index_scores_prefill(float*, __half const*, float const*, float const*, unsigned int, unsigned int)",
+      "seconds": 2.084852393,
+      "phase": "prefill",
+      "decode_token_index": null,
+      "overlapping_HIP_calls_over_100ms": [
+        {
+          "function": "hipStreamSynchronize",
+          "seconds": 13.279180199,
+          "start_ns": 4930074441928106,
+          "end_ns": 4930087721108305
+        }
+      ]
+    },
+    {
+      "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "seconds": 2.392440312,
+      "phase": "decode",
+      "decode_token_index": 6,
+      "overlapping_HIP_calls_over_100ms": [
+        {
+          "function": "hipStreamSynchronize",
+          "seconds": 2.47838735,
+          "start_ns": 4930112193049971,
+          "end_ns": 4930114671437321
+        }
+      ]
+    },
+    {
+      "kernel": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "seconds": 1.447602682,
+      "phase": "decode",
+      "decode_token_index": 12,
+      "overlapping_HIP_calls_over_100ms": [
+        {
+          "function": "hipStreamSynchronize",
+          "seconds": 1.545494542,
+          "start_ns": 4930115262521598,
+          "end_ns": 4930116808016140
+        }
+      ]
+    },
+    {
+      "kernel": "matrix_vector(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long, int)",
+      "seconds": 1.342963188,
+      "phase": "decode",
+      "decode_token_index": 111,
+      "overlapping_HIP_calls_over_100ms": [
+        {
+          "function": "hipStreamSynchronize",
+          "seconds": 1.46419263,
+          "start_ns": 4930128723697264,
+          "end_ns": 4930130187889894
+        }
+      ]
+    },
+    {
+      "kernel": "route_top8(int*, float*, float const*, float const*)",
+      "seconds": 2.25301032,
+      "phase": "decode",
+      "decode_token_index": 119,
+      "overlapping_HIP_calls_over_100ms": [
+        {
+          "function": "hipStreamSynchronize",
+          "seconds": 2.350839885,
+          "start_ns": 4930130997195577,
+          "end_ns": 4930133348035462
+        }
+      ]
+    }
+  ],
+  "no_removed_or_retimed_samples": true,
+  "cause_established": false
+}

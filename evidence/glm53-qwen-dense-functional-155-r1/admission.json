@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-qwen-dense-functional-155-r1",
+  "at": "2026-10-08T17:32:24.940809+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3075595,
+    "start": 492247411,
+    "group": 3075587,
+    "state": "R"
+  },
+  "plan_sha256": "6fda4a84f16ef4ada1e808cf64f88f1493012a89a302a592d8a74f2d17cafdc3",
+  "preflight": {
+    "at": "2026-10-08T17:32:24.940790+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.0
+    ]
+  }
+}

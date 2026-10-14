@@ -1,0 +1,17 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-static-review.v1",
+  "plan_sha256": "67b41893f46af9fe0269d49c211621d5e36f18dca83ab8e2add197ddb63a3166",
+  "runner_sha256": "d36413a3dbac783f043a2f2dc4d6c044e63a08458ca4ee0889d66fa617ed978b",
+  "stage_file_sha256": {
+    "saved-index-control": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+    "lossless-imports": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd",
+    "lossless-head64": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+    "physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "runner.py": "d36413a3dbac783f043a2f2dc4d6c044e63a08458ca4ee0889d66fa617ed978b"
+  },
+  "command_count": 3,
+  "same_physical_ids_and_canonical_geometry": true,
+  "f16_arm_excluded": true,
+  "status": "local_only_not_staged_not_admitted",
+  "review_exit_code": 0
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-10T16:45:53.496093+00:00",
+  "plan_sha256": "ce130a2b5c610cea6c55a6cac73cd8b0d27429faa3671e24780e5f6d78233ce8",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-pipeline-157-20261010-r1",
+  "runner_sha256": "0c4e8023ced709225ed1aca122686a41eac1d96d1252103a4cf3d6926710f2bd",
+  "scope": "One new-only canonical original GLM Q2 2K AR core request. Same composed candidate plus phase-specific original-Q8 load pipeline. Saved control from packed-Q2 r2 is reused without rebuild or rerun. No numerical sequence gate, build, profiling, integration test, model conversion, tuning, installation or cleanup."
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "synapse-lie.glm53-exact-winner-bound-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Conditional finite top-k theorem and exhaustive toy enumeration; no GPU, model payload, original-model candidate count or performance result",
+  "source_sha256": {
+    "tests/glm53_exact_winner_bound.py": "cb7ce2b5c9d9d0fb5a874e44f5af0f6851fdd18fab5de8e343ed20083d26ea7b",
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "src/models/glm53/index_select_batch.hip.inc": "0b3877a9d87603442b19565314e89b0c582ead893d25b871bc8b3939a073d542",
+    "docs/GLM53-EXACT-WINNER-BOUND.md": "f7095672c7f86eb9dd299fa5aedeed5f1c405c8dea1bb3464570b1642004562a"
+  },
+  "commands": [
+    {
+      "command": "python3 tests/glm53_exact_winner_bound.py",
+      "input_grid": "(-4, 0, 4), error=1",
+      "exit_code": 1,
+      "reason": "The coarse grid contained no strict-reduction case; safety assertions had not failed."
+    },
+    {
+      "command": "python3 tests/glm53_exact_winner_bound.py",
+      "input_grid": "(-2, 0, 2), error=1",
+      "exit_code": 0,
+      "result": {
+        "cases": 59049,
+        "strict_reduction_cases": 25380,
+        "max_candidates_saved_in_toy_case": 3,
+        "conditional_on_error_envelope": true,
+        "original_model_or_gpu_test": false,
+        "explicit_lower_index_equality_case": true
+      }
+    }
+  ],
+  "assumption": "For every finite row, abs(exact_score - approximate_score) <= E, where E is the same global bound used by the current implementation.",
+  "conclusion": "The exact-winner cutoff produces a candidate subset of the present rank-minus-2E cutoff and retains all true exact top-k rows under that assumption; no speedup or model quality conclusion.",
+  "gpu_run": false,
+  "model_payload_read": false
+}

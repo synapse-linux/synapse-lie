@@ -1,0 +1,41 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-index-score-ldskey-static.v1",
+  "scope": "Masked gfx1151 Release code-object resource inspection; no GPU execution",
+  "binary_sha256": "dbd2a117f688eb5478f924cd369e0b9c28ca2eb8aaedec64da7491f8f601c52d",
+  "source_sha256": "ba6f813dc9c9808e20eba8d5536a78048b83cab9c7829b28b7117ccd527b3dfa",
+  "kernels": {
+    "_ZL19index_scores_wmma16PfPK6__halfS2_PKfjjj": {
+      "resources": {
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 31,
+        "vgpr_count": 247,
+        "sgpr_spill_count": 0,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      },
+      "static_instructions": 661,
+      "wmma_instructions": 16,
+      "global_loads": 56,
+      "lds_reads": 0,
+      "lds_writes": 0
+    },
+    "_ZL26index_scores_wmma16_ldskeyPfPK6__halfS2_PKfjjj": {
+      "resources": {
+        "group_segment_fixed_size": 4096,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 34,
+        "vgpr_count": 254,
+        "sgpr_spill_count": 0,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      },
+      "static_instructions": 836,
+      "wmma_instructions": 16,
+      "global_loads": 56,
+      "lds_reads": 0,
+      "lds_writes": 0
+    }
+  }
+}

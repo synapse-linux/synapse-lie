@@ -1,0 +1,39 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binary": {
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg56450f155fe2",
+    "path": "run/glm53-iq2-live-histogram-gpu-masked-20261013/synapse-lie-bench",
+    "sha256": "5631743b6d146ce885a570dbd9669f766c72cda6d76b836adafaeafbb7185cb1"
+  },
+  "diagnostic_env": "LIE_GLM53_IQ2_LIVE_HISTOGRAM=1",
+  "focused_ctest": {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/run/glm53-q8-bn256-reach-cpu-20261013",
+      "-R",
+      "^(glm53_compact_layout|glm53_dense_layout|glm53_live_histogram_analysis)$",
+      "--output-on-failure"
+    ],
+    "asan_options": "detect_leaks=0",
+    "exit_code": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "9fd41b0a815ee5ed74b7cc0bda2f6750ec6516305176c6371624ecc76f04c5c6",
+    "ubsan_options": "halt_on_error=1"
+  },
+  "limitations": "Device code identity and CPU histogram correctness do not prove actual model occupancy or throughput; opt-in copy/sync perturbs timing.",
+  "normal_path": "No HIP copy or stream synchronization when the environment variable is absent",
+  "parent_binary_sha256": "78dfc783acb493dfd502d95894c002c2836a9a1b6878109bfde03816fa8034f1",
+  "routed_device_function_count": 17,
+  "routed_device_functions_byte_identical_to_untraced_parent": true,
+  "schema": "synapse-lie.glm53-iq2-live-histogram-local.v1",
+  "scope": "GPU-masked gfx1151 Release build and CPU fixture, no original-model launch or performance",
+  "source_sha256": {
+    "src/models/glm53/qwen_routed.hip.cpp": "0e3639a5fd1b6afff4eb044194bbef3c519cb54398c78684ed9a56a5f4f36300",
+    "src/models/glm53/qwen_routed_internal.h": "eda778c40cf530f920023d1101f91071e322476ef886624794ec2a158f9be059",
+    "src/models/glm53/qwen_routed_layout.c": "795bbcdc7cdb60033cf8e636ad07fa7d586d1ffc66c5568fdf6b6ac8cfb6b65b",
+    "tests/glm53_live_histogram_test.py": "e6588c5bc1291bdbe5f4b376a202e3d2e5de4ebb973244bc1fe860d179425b4a",
+    "tests/glm53_mmq_layout.c": "216c0745c374f940128c1a3755584c1159a5ce37db2cf432abe3cf5d5647e9a1",
+    "tools/glm53-summarize-live-histogram.py": "0cd0e8671e7f310e0daec803331e9b746b0ccb140213612b6d5d9871d52c3cf2"
+  }
+}

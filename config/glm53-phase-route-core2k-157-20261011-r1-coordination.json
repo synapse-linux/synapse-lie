@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "gpu_lease_acquired": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": "Not collected for this exact window. The user directly requested rerunning these GLM phase-specific comparisons. This is not a persistent grant: the runner must acquire all five original FDs before staging and verify current-boot registry tail, KFD emptiness, model stat, CPU and memory.",
+  "plan_sha256": "727aea24eb5b621c94d426d59c94a2e64e5abfbd57c0701123af29cad2ff8faa",
+  "run_id": "glm53-phase-route-core2k-157-20261011-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "user_authorization": {
+    "basis": "Direct user instruction: rerun the GLM prefill/decode tradeoff tests, with .157 used when free and fresh exclusive admission retained.",
+    "explicit": true,
+    "plan_sha256": "727aea24eb5b621c94d426d59c94a2e64e5abfbd57c0701123af29cad2ff8faa",
+    "run_id": "glm53-phase-route-core2k-157-20261011-r1",
+    "scope": "Exactly five one-shot C1 GLM Q2 phase-route samples in the frozen plan; stop on first failure; no future grant."
+  }
+}

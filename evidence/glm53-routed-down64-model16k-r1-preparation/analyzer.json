@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "python3",
+    "tools/analyze-glm53-runtime-trace.py",
+    "--directory",
+    "evidence/glm53-routed-down64-model16k-155-r1",
+    "--control",
+    "evidence/glm53-router-matrix-model16k-155-r1/bench.jsonl",
+    "--output",
+    "config/glm53-routed-down64-model16k-attribution.json",
+    "--trace-prefix",
+    "glm53-down64-16k-trace",
+    "--decode-selector",
+    "parallel",
+    "--expert-prefill",
+    "compact",
+    "--dense-prefill",
+    "wmma",
+    "--attention-prefill",
+    "dense-mha-sparse",
+    "--prompt-tokens",
+    "16384",
+    "--hc-decode",
+    "--kda-chunk",
+    "--bf16-matrix",
+    "--router-matrix"
+  ],
+  "started": "2026-10-08T22:22:12.913059+00:00",
+  "finished": "2026-10-08T22:22:18.034031+00:00",
+  "duration_seconds": 5.12097339052707,
+  "exit_code": 0
+}

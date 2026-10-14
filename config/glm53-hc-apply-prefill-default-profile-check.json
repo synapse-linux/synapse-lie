@@ -1,0 +1,20 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate_configure": {
+    "HC_APPLY_FUSED_PREFILL": "ON",
+    "HC_FUSED_PREFILL": "ON",
+    "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/glm53-hc-default-candidate-20261012 -DBUILD_TESTING=OFF",
+    "exit_code": 0
+  },
+  "change": "HC_APPLY_FUSED_PREFILL now defaults to HC_FUSED_PREFILL so a generic profile remains OFF/OFF, while an explicit candidate profile inherits ON/ON.",
+  "focused_ctest": "glm53_batch_layout and glm53_batch_graph passed in current-r3 build record; no test rerun was needed because this change only controls the configure default.",
+  "generic_configure": {
+    "HC_APPLY_FUSED_PREFILL": "OFF",
+    "HC_FUSED_PREFILL": "OFF",
+    "command": "cmake -S cmake/glm53 -B /tmp/glm53-hc-default-generic-20261012 -DBUILD_TESTING=OFF",
+    "exit_code": 0
+  },
+  "schema": "synapse-lie.glm53-hc-apply-prefill-default-check.v1",
+  "source": "cmake/glm53/CMakeLists.txt",
+  "temporary_build_directories_removed": true
+}

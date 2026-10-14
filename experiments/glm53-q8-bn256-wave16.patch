@@ -1,0 +1,35 @@
+--- a/src/models/glm53/w8a8_port.hip.inc
++++ b/src/models/glm53/w8a8_port.hip.inc
+@@ -120,7 +120,7 @@
+   static_assert(kWaves == 8 || kWaves == 16,
+                 "the Q8 tile uses eight or sixteen waves");
+   static_assert(BM % (16 * WM) == 0 && BN % (16 * WN) == 0);
+-  static_assert(BN / 16 <= 8,
++  static_assert(BN / 16 <= (kWaves == 16 ? 16 : 8),
+                 "the activation stage assigns one wave per token subtile");
+   constexpr int kRowTiles = BM / 16;
+   constexpr int kTokTiles = BN / 16;
+--- a/src/models/glm53/qwen_dense.hip.cpp
++++ b/src/models/glm53/qwen_dense.hip.cpp
+@@ -78,8 +78,8 @@
+ #elif LIE_GLM53_Q8_BK4_WAVE16
+         // Four row waves x four token waves retain the 128x128 tile while
+         // assigning half as many output fragments to each wave.
+-        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,4>),
+-            dim3((n+127)/128,(m+127)/128),dim3(512),0,stream,w,scratch,out,n,m,k);
++        hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,256,4,4,4>),
++            dim3((n+255)/256,(m+127)/128),dim3(512),0,stream,w,scratch,out,n,m,k);
+ #else
+         hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,2>),
+             dim3((n+127)/128,(m+127)/128),dim3(256),0,stream,w,scratch,out,n,m,k);
+@@ -113,8 +113,8 @@
+         dim3((p.tokens+127)/128,(p.rows+127)/128),dim3(256),0,stream,
+         w,scratch,out,p.tokens,p.rows,p.columns);
+ #elif LIE_GLM53_Q8_BK4_WAVE16
+-    hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,4,false,true>),
+-        dim3((p.tokens+127)/128,(p.rows+127)/128),dim3(512),0,stream,
++    hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,256,4,4,4,false,true>),
++        dim3((p.tokens+255)/256,(p.rows+127)/128),dim3(512),0,stream,
+         w,scratch,out,p.tokens,p.rows,p.columns);
+ #else
+     hipLaunchKernelGGL((W8A8BlockedWmmaGEMMKernel<128,128,4,4,2,false,true>),

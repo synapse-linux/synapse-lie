@@ -1,0 +1,55 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "admission_at_utc": "2026-10-11T22:35:28.899897+00:00",
+  "coordination_requests": [
+    {
+      "queue_id": "01a12d18-ded2-7c71-bbe6-9375f138cecc",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    },
+    {
+      "queue_id": "01a12d19-0b73-79e1-b5c1-ec16ed5a8d6f",
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+    },
+    {
+      "queue_id": "01a12d19-1166-7852-b68c-7a11cb8fef51",
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc"
+    }
+  ],
+  "external_closure_sha256": "e9ff73f07de89e006aff221c00fa29dadf2430449bba4f3601df17397862c2e2",
+  "final_notice_queue_ids": [
+    "01a12d1f-b829-73f0-a1eb-53397d6efa45",
+    "01a12d1f-bf03-7b33-905c-da54da7b1f2f",
+    "01a12d1f-c568-7391-a325-d294e9b79354"
+  ],
+  "gpu_lease_acquired": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": [
+    {
+      "owner": "Strix Point",
+      "record_sha256": "dde7fbe1db8fcd055c179ed22967da343a2db7901a44f2f090c712968d33fda8",
+      "reply_at_utc": "2026-10-11T22:33:22.109Z",
+      "timing": "before_admission"
+    },
+    {
+      "owner": "Q2/root",
+      "record_sha256": "f6c70bc072c48bb96b19e7ea3b85e17d536e5529993c3eaae829e430953b923a",
+      "reply_at_utc": "2026-10-11T22:40:16.394Z",
+      "timing": "after_release"
+    }
+  ],
+  "plan_sha256": "bc4fc8e9101b896b40dac2e8378b46e8178141256f68caeab8e3b7c9f86ea6d2",
+  "release_at_utc": "2026-10-11T22:36:59.581846+00:00",
+  "release_sha256": "3981e6b1e9d5983af18552075dc27a7ed4b7abfeb28ab455f1ea88e12d819116",
+  "run_id": "glm53-stage-qkv-core2k-157-20261012-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "status": "strongly_closed_no_future_grant",
+  "strong_closure_sha256": "3e68f9b65a1e353425ea1a06ec5e93fab88764b610bdf0ed602299503877f978",
+  "user_authorization": {
+    "basis": "Direct user instruction: continue GLM optimizations and run benchmarks on .157 whenever it is free; r13 reports strong closure, and this window contains one matched 2K pair.",
+    "explicit": true,
+    "plan_sha256": "bc4fc8e9101b896b40dac2e8378b46e8178141256f68caeab8e3b7c9f86ea6d2",
+    "run_id": "glm53-stage-qkv-core2k-157-20261012-r1",
+    "scope": "One matched GLM Q2 original-model 2K pair, no remote build, no future grant."
+  }
+}

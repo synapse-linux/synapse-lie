@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-10T16:45:54.214819+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "event": "window_admit",
+  "label": "glm53-q8-pipeline-157-20261010-r1",
+  "owner": "synapse-lie-glm",
+  "plan_sha256": "ce130a2b5c610cea6c55a6cac73cd8b0d27429faa3671e24780e5f6d78233ce8",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-pipeline-157-20261010-r1/evidence/admission.json",
+  "supervisor": {
+    "pgrp": 723100,
+    "pid": 723103,
+    "start": 21038700,
+    "state": "R"
+  }
+}

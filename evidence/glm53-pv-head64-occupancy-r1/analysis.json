@@ -1,0 +1,57 @@
+{
+  "schema": "synapse-lie.glm53-pv-head64-occupancy-screen.v1",
+  "target": "gfx1151",
+  "gpu_visibility_masked": true,
+  "gpu_run": false,
+  "control": {
+    "threads_per_cta": 256,
+    "waves_per_cta": 8,
+    "vgpr_per_thread": 136,
+    "lds_bytes_per_cta": 26112,
+    "private_bytes_per_thread": 0
+  },
+  "candidate": {
+    "threads_per_cta": 512,
+    "waves_per_cta": 16,
+    "vgpr_per_thread": 136,
+    "lds_bytes_per_cta": 27648,
+    "private_bytes_per_thread": 0,
+    "saved_device_bundle_sha256": "6285e481840f02e452d5618440a933de1635f8dbc4b64fb613ddc86b3743cdeb"
+  },
+  "gfx1151_resource_model": {
+    "simd32_per_wgp": 4,
+    "vgpr_per_simd": 1536,
+    "vgpr_allocation_granule": 24,
+    "allocated_vgpr_per_wave": 144,
+    "register_limited_waves_per_simd": 10,
+    "register_limited_control_ctas_per_wgp": 5,
+    "register_limited_candidate_ctas_per_wgp": 2,
+    "physical_lds_bytes_per_wgp": 131072,
+    "unrounded_lds_limited_control_ctas_per_wgp": 5,
+    "unrounded_lds_limited_candidate_ctas_per_wgp": 4,
+    "vgpr_target_for_three_candidate_ctas": 120,
+    "note": "Capacity bounds omit LDS allocation rounding, barrier/group caps and live placement; no actual occupancy is claimed."
+  },
+  "masked_compile_hints": [
+    {
+      "launch_bounds_min_waves_per_eu": 3,
+      "configure_receipt": "occ3-configure.json",
+      "build_receipt": "occ3-build.json",
+      "build_exit_code": 0,
+      "device_bundle_sha256": "6285e481840f02e452d5618440a933de1635f8dbc4b64fb613ddc86b3743cdeb"
+    },
+    {
+      "launch_bounds_min_waves_per_eu": 12,
+      "build_receipt": "occ12-build.json",
+      "build_exit_code": 0,
+      "device_bundle_sha256": "6285e481840f02e452d5618440a933de1635f8dbc4b64fb613ddc86b3743cdeb"
+    }
+  ],
+  "restored_launch_bounds_min_waves_per_eu": 1,
+  "restore_build_receipt": "restore-build.json",
+  "limits": [
+    "No original-weight execution, numerical comparison or measured occupancy.",
+    "The same device-bundle hash proves these two hints generated no new device code, not that their host objects are identical.",
+    "The 128-KiB LDS arithmetic is before architecture-specific allocation rounding."
+  ]
+}

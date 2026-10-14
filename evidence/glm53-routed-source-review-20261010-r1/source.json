@@ -1,0 +1,39 @@
+{
+  "pin": "9b43d671640f227277dad68002679f9857aba336",
+  "files": [
+    {
+      "path": "exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+      "bytes": 77191,
+      "git_blob": "d25f4d322c2b85dbc29b08bc97ad5c9c9f74aa1c",
+      "sha256": "09a88fb976c6ee0005878ac056addcea7da6aeab71027798ebf80d0811c24309"
+    },
+    {
+      "path": "exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cuh",
+      "bytes": 2253,
+      "git_blob": "fe03c00876034b6152ef30f26c3c3e6842ec23fd",
+      "sha256": "5da47282fca3e585b2c1cb67a8346d86644f139b1f6e68e6d1f92dd5cdb8aa5c"
+    },
+    {
+      "path": "exllamav3/modules/block_sparse_mlp.py",
+      "bytes": 126913,
+      "git_blob": "0ca8800b63d963ccf4dc0da6ec2a6ba2e483ffad",
+      "sha256": "fb84774d9c6dd6300a55f98ea844be10ed564cf71375865cce2cd559670cff69"
+    },
+    {
+      "path": "exllamav3/modules/quant/exl3.py",
+      "bytes": 39018,
+      "git_blob": "86ff6a350216f608b8b3569561de260c8b8aac30",
+      "sha256": "00c7d4a1137268e617b07b1411dd5568c5c38beea24be9be46aa90b824289c26"
+    },
+    {
+      "path": "exllamav3/modules/moe_batch_recon.py",
+      "bytes": 16606,
+      "git_blob": "118b1ddff1cd8ceb8cc15d9cd3ffa3e4180db2d1",
+      "sha256": "dfa7d2c1659dc341ede535668cbd45b1ddb69461e07f88cb93c351319c10f0e8"
+    }
+  ],
+  "initial_sandbox_fetch": {
+    "exit_code": 1,
+    "error": "Temporary failure in name resolution"
+  }
+}

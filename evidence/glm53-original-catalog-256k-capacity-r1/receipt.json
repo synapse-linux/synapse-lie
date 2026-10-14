@@ -1,0 +1,64 @@
+{
+  "schema": "synapse-lie.glm53-original-catalog-256k-capacity.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Original USB GGUF bounded catalog-only state plans at exact physical prompt plus TG128 capacities; no payload/GPU",
+  "steps": [
+    {
+      "context_capacity": 131200,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/synapse-lie-glm53-inspect",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--context",
+        "131200"
+      ],
+      "exit_code": 0,
+      "state_bytes": 1724024320,
+      "weights_bytes": 96496299384,
+      "tensor_payload_read": false,
+      "gpu_access": false,
+      "stdout_log": "context-131200.stdout",
+      "stderr_log": "context-131200.stderr"
+    },
+    {
+      "context_capacity": 262272,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-existing-bench/synapse-lie-glm53-inspect",
+        "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+        "--context",
+        "262272"
+      ],
+      "exit_code": 0,
+      "state_bytes": 3293218304,
+      "weights_bytes": 96496299384,
+      "tensor_payload_read": false,
+      "gpu_access": false,
+      "stdout_log": "context-262272.stdout",
+      "stderr_log": "context-262272.stderr"
+    }
+  ],
+  "model_stats_before": {
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1788618853720000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_atime_ns": 1791587598000000000
+  },
+  "model_stats_after": {
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1788618853720000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_atime_ns": 1791587598000000000
+  },
+  "model_identity_unchanged": true,
+  "binary_sha256": "4d95e6c86d4e6cba809a1f2b94b7ab39675f0b1d07c82acb04012c1fb95ca5ad",
+  "source_sha256": {
+    "tools/glm53_inspect.c": "e407aed5b755851493de52b507349798af639e38f7f44f81ff79668abae302bc",
+    "src/models/glm53.c": "18c70e0ce5e9e11caa4020961702469da42a3b30fd0aea6c2cacf88b86eedf41"
+  },
+  "gpu_run": false,
+  "model_forward": false,
+  "memory_fit_verified": false
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "synapse-lie.glm53-decode-index-wave-local.v1",
+  "scope": "default-OFF exact-order decode scorer candidate, local masked GPU syntax only",
+  "sources_sha256": {
+    "src/models/glm53/index_scores_prefill.hip.inc": "6856d164789dfc2a9117740788505f4a64769279a0910247b7f04cd0087a1b71",
+    "src/models/glm53/dsa.hip.inc": "8a2fb484a635b92efa0a50dc27b06cd73e9b75405a5cfd8c714b6327616e6ae4",
+    "src/models/glm53/dsa_batch.hip.inc": "2da3225deba125afe893feffac638e709af6bdf83c70da7a47cce84d8ce7ae41",
+    "src/models/glm53/gpu.hip.cpp": "93df97536eabb980605e0210c740ada5b42d7e9cf584057a62315e810c288b7b",
+    "cmake/glm53/CMakeLists.txt": "76518c3a482ec08880d834a152d0daca7d574a8d5ba572e30130f944110193e0",
+    "tests/glm53_decode_index_gpu.inc": "ae1aac4e12c41413d192176bdad15db93fbf29c9ac0427ba82384ba4c33de8a3"
+  },
+  "read_only_inspiration": {
+    "path": ".deps/kyojin-review-9b43d671640f/exllamav3/modules/attention_fn/dsa_triton.py",
+    "sha256": "08cd276eb0cda9d4dff1cb65cadcd7284f77f06f53f7f59581ca754c6c15570d",
+    "detail": "few-query head-parallel MMA scheduling; no numerical source or F16 score boundary imported"
+  },
+  "local_commands": [
+    {
+      "kind": "hipcc -fsyntax-only with candidate ON",
+      "exit_code": 1,
+      "failure": "hipcc wrapper injects --hip-link, rejected as unused with -Werror",
+      "gpu_visible": false
+    },
+    {
+      "kind": "ROCm clang++ -x hip -fsyntax-only --offload-arch=gfx1151 with candidate ON",
+      "exit_code": 0,
+      "gpu_visible": false
+    },
+    {
+      "kind": "ROCm clang++ -x hip -fsyntax-only --offload-arch=gfx1151 with candidate OFF",
+      "exit_code": 0,
+      "gpu_visible": false
+    },
+    {
+      "kind": "CMake configure with HIP gfx1151 and decode wave ON",
+      "exit_code": 0,
+      "gpu_visible": false
+    },
+    {
+      "kind": "CMake build lie_glm53_gpu",
+      "exit_code": 0,
+      "gpu_visible": false
+    },
+    {
+      "kind": "CMake build test_glm53_dsa_gpu",
+      "exit_code": 0,
+      "gpu_visible": false
+    },
+    {
+      "kind": "ROCm clang++ gfx1151 device assembly generation",
+      "exit_code": 0,
+      "gpu_visible": false
+    },
+    {
+      "kind": "read-only SSH probe to 192.168.5.155",
+      "exit_code": 255,
+      "failure": "port 22 Connection refused",
+      "gpu_visible": false
+    },
+    {
+      "kind": "second read-only SSH probe to 192.168.5.155",
+      "exit_code": 255,
+      "failure": "port 22 Connection refused",
+      "gpu_visible": false
+    },
+    {
+      "kind": "third read-only SSH probe to 192.168.5.155 after Q2 release",
+      "exit_code": 255,
+      "failure": "port 22 Connection refused",
+      "gpu_visible": false
+    }
+  ],
+  "local_build": {
+    "directory": ".deps/glm53-decode-index-wave-local-r1",
+    "size_mib_rounded": 12,
+    "lie_glm53_gpu_archive_sha256": "35b58a67e41d847c23156fa9945361b2d7129c0b530a9071504f0c9df09f0ae7",
+    "decode_fixture_executable_sha256": "268d274309bd44b8a54f56226d0af5080a8ad95bc5cea5cc4ca9eecd98aaf1a1"
+  },
+  "device_assembly": {
+    "path": "run/glm53-decode-index-wave-local-r1/gpu.s",
+    "sha256": "67f06ef5838c90e2be4d30de978cd5647ad08e7c422d6219a25137def0283004",
+    "candidate": {
+      "static_barrier_sites": 2,
+      "threads_per_cta": 256,
+      "lds_bytes": 640,
+      "vgpr": 18
+    },
+    "original": {
+      "static_barrier_sites": 9,
+      "threads_per_cta": 128,
+      "lds_bytes": 512,
+      "vgpr": 9
+    },
+    "interpretation": "Static sites and resources are not elapsed time; original source executes its barrier sequence for each of 32 heads."
+  },
+  "gpu_numerical_run": false,
+  "original_model_run": false,
+  "performance_claim": false,
+  "next_existing_fixture": "test_glm53_dsa_gpu --decode-index-only"
+}

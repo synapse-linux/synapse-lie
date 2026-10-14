@@ -1,0 +1,32 @@
+--- a/src/models/glm53/qwen_latent_prefill.hip.cpp
++++ b/src/models/glm53/qwen_latent_prefill.hip.cpp
+@@ -135,11 +135,20 @@
+     if(tid<32)denominators[tid]=0;
+     __syncthreads();
+ #endif
++#if !LIE_GLM53_PV_SUM_IN_PV
++    const size_t stat0=((size_t)row*64+h0+tid/16)*2;
++    const float maximum0=stats[stat0], sum0=stats[stat0+1];
++    const float maximum1=stats[stat0+32], sum1=stats[stat0+33];
++#endif
+     v8f acc[2][4]={};
+     for(unsigned start=0;start<count;start+=16) {
+         for(unsigned i=tid;i<32*16;i+=256) {
+             unsigned head=i/16,key=i%16;size_t at=((size_t)row*64+h0+head);
++#if LIE_GLM53_PV_SUM_IN_PV
+             float maximum=stats[at*2];
++#else
++            float maximum=i<256?maximum0:maximum1;
++#endif
+             float score=scores[at*stride+start+key];
+ #if LIE_GLM53_PV_SUM_IN_PV
+             float probability=isfinite(maximum) && isfinite(score)?
+@@ -150,7 +159,7 @@
+                 subtotal+=__shfl_down(subtotal,offset,16);
+             if(!key)denominators[head]+=subtotal;
+ #else
+-            float sum=stats[at*2+1];
++            float sum=i<256?sum0:sum1;
+             float probability=isfinite(maximum) && sum>0 && isfinite(score)?
+                 __expf(score-maximum):0;
+ #endif

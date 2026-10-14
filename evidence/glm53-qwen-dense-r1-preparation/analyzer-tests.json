@@ -1,0 +1,9 @@
+{
+  "command": [
+    "python3",
+    "tests/glm53_runtime_trace_test.py"
+  ],
+  "started": "2026-10-08T17:35:24.089472+00:00",
+  "finished": "2026-10-08T17:35:24.140551+00:00",
+  "exit_code": 0
+}

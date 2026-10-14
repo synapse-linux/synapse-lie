@@ -1,0 +1,25 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mha.hip.cpp:15:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mha_attention.hip.inc:360:13: error: use of undeclared identifier 'LoadFrag'
+  360 |             LoadFrag(&kv_lds[(((s_kb * 16) + sub) * kWmmaKStride) + d0]);
+      |             ^~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mha.hip.cpp:90:41: note: in instantiation of function template specialization 'glm53_qwen_mha::FlashDenseAttentionKernel<32U, 16U, false, false>' requested here
+   90 |     hipLaunchKernelGGL((glm53_qwen_mha::FlashDenseAttentionKernel<32,16,false>),
+      |                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:232:73: note: expanded from macro 'hipLaunchKernelGGL'
+  232 | #define hipLaunchKernelGGL(kernelName, ...) hipLaunchKernelGGLInternal((kernelName), __VA_ARGS__)
+      |                                                                         ^
+/opt/rocm/include/hip/amd_detail/amd_hip_runtime.h:229:5: note: expanded from macro 'hipLaunchKernelGGLInternal'
+  229 |     kernelName<<<(numBlocks), (numThreads), (memPerBlock), (streamId)>>>(__VA_ARGS__);             \
+      |     ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mha.hip.cpp:15:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mha_attention.hip.inc:477:22: error: use of undeclared identifier 'LoadFrag'
+  477 |         v_frag[kb] = LoadFrag(
+      |                      ^~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mha_attention.hip.inc:484:31: error: use of undeclared identifier 'LoadFrag'
+  484 |           const v16h p_frag = LoadFrag(&p_lds[(rb * 16) + sub][kb * 16]);
+      |                               ^~~~~~~~
+3 errors generated when compiling for gfx1151.
+make[3]: *** [CMakeFiles/lie_glm53_qwen_mha.dir/build.make:78: CMakeFiles/lie_glm53_qwen_mha.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_mha.hip.cpp.o] Error 1
+make[2]: *** [CMakeFiles/Makefile2:504: CMakeFiles/lie_glm53_qwen_mha.dir/all] Error 2
+make[1]: *** [CMakeFiles/Makefile2:587: CMakeFiles/test_glm53_numeric_gpu.dir/rule] Error 2
+make: *** [Makefile:251: test_glm53_numeric_gpu] Error 2

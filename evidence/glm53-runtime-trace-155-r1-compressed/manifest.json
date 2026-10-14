@@ -1,0 +1,97 @@
+{
+  "schema": "synapse-lie.glm53-lossless-trace-archive.v1",
+  "originals_retained": true,
+  "GPU_rerun": false,
+  "files": [
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_agent_info.csv",
+      "original_bytes": 1336,
+      "original_sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_agent_info.csv.gz",
+      "gzip_bytes": 636,
+      "gzip_sha256": "af9ac92500970fcdf7713ce869126421ef56c5a0390df4fa2cd7c37991f0c4af",
+      "uncompressed_sha256_verified": true
+    },
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_domain_stats.csv",
+      "original_bytes": 403,
+      "original_sha256": "55006b9315fc5dc376a2cd1226b2997320e588238b7d2673c99f7290361de280",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_domain_stats.csv.gz",
+      "gzip_bytes": 332,
+      "gzip_sha256": "36b558ff591f698a6b558a271f55d921bb06c55278e01c3628071b7340da9d72",
+      "uncompressed_sha256_verified": true
+    },
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_hip_api_stats.csv",
+      "original_bytes": 1224,
+      "original_sha256": "6b961bebef88120dea0b6900000a2affd901ac19ac65c8f2dcbee24970ddf284",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_hip_api_stats.csv.gz",
+      "gzip_bytes": 647,
+      "gzip_sha256": "6aa7f362bda7235aa25a6a9897a1836549b12c2aa9404731765525bd63383f1d",
+      "uncompressed_sha256_verified": true
+    },
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_hip_api_trace.csv",
+      "original_bytes": 63476002,
+      "original_sha256": "b39daea682e2d53313d6c3d7d72952444156d38e74708fbd3c02bdeea5d8cfd3",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_hip_api_trace.csv.gz",
+      "gzip_bytes": 7288949,
+      "gzip_sha256": "acb7dcab632eb873608298f7d7358267c34a67a8d982d732acc0437df75ab340",
+      "uncompressed_sha256_verified": true
+    },
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_kernel_stats.csv",
+      "original_bytes": 9814,
+      "original_sha256": "612235878810d84d260810e5375e0b94002992064429f6472b63767432dedf6a",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_kernel_stats.csv.gz",
+      "gzip_bytes": 2738,
+      "gzip_sha256": "d00ebd59d9090a73439f6ec0653756b0b2ae32102f6cdb8d1f0dc7932f1834c9",
+      "uncompressed_sha256_verified": true
+    },
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_kernel_trace.csv",
+      "original_bytes": 81604452,
+      "original_sha256": "07bb185ba4843a8386febd573e41d1fddb1ef3b97bcfced760739fa24d26659a",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_kernel_trace.csv.gz",
+      "gzip_bytes": 6591386,
+      "gzip_sha256": "d30466a279f65b36c97281f5fdd158d96b2a416544a49d2726719bceb6b95786",
+      "uncompressed_sha256_verified": true
+    },
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_memory_allocation_stats.csv",
+      "original_bytes": 254,
+      "original_sha256": "c6158d0b6c332634afe11f6a1a6b05ce689470d09b0531b53006de62c8280887",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_memory_allocation_stats.csv.gz",
+      "gzip_bytes": 243,
+      "gzip_sha256": "346f263d7f1cc8a5dc19daccb18ec90735118d3943195776792289813911bc45",
+      "uncompressed_sha256_verified": true
+    },
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_memory_allocation_trace.csv",
+      "original_bytes": 45478,
+      "original_sha256": "6ff31a108030cf4b790642d3a40561122d92cbbe31e216f8f03ac827c85fbbda",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_memory_allocation_trace.csv.gz",
+      "gzip_bytes": 6679,
+      "gzip_sha256": "8931981f5ca45d7f10ebcc21cbeefd93bd489e201aa05e14e3ea11b08d06cb5e",
+      "uncompressed_sha256_verified": true
+    },
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_memory_copy_stats.csv",
+      "original_bytes": 168,
+      "original_sha256": "555d26ff881527eb42151d6fd633b29bb87d6ec0a8a91e3a91743dad606dae0e",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_memory_copy_stats.csv.gz",
+      "gzip_bytes": 196,
+      "gzip_sha256": "3f7f9ba612db672e83790b34750f715db5cf3c0452377046a19191f525ddab26",
+      "uncompressed_sha256_verified": true
+    },
+    {
+      "original": "evidence/glm53-runtime-trace-155-r1/glm53-trace_memory_copy_trace.csv",
+      "original_bytes": 13777,
+      "original_sha256": "9e4169edb0fc9719512e467a1911bfe840147fe6f518ebda500364ca0ce4447c",
+      "gzip": "evidence/glm53-runtime-trace-155-r1-compressed/glm53-trace_memory_copy_trace.csv.gz",
+      "gzip_bytes": 2454,
+      "gzip_sha256": "a970787308f512ffbe96dbd2709272a8a8a4801cc377123676ff600a1bacfedf",
+      "uncompressed_sha256_verified": true
+    }
+  ]
+}

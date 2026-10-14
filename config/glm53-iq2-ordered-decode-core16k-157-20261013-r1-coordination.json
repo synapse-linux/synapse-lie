@@ -1,0 +1,52 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closed_predecessor": {
+    "label": "glm53-pv-precompute-core16k-157-20261013-r1",
+    "no_active_job_or_lease": true,
+    "release_sha256": "919da6007d54c96e6d1fd1307577787b433b98e6424bfe955ca43ec43e454e44",
+    "strong_closure_sha256": "651b47651ca72f7147b61ed730549e933124a7b7db77c8a09c8dcc4f17f4cd79"
+  },
+  "external_release_check_passed": true,
+  "external_release_check_sha256": "e7b15c5145a7461bdf5a511ddd010c3a64af1f6766058c2d7a626be97e14eed9",
+  "final_notice_message_ids": {
+    "Point": "01a13445-7987-7341-835e-fbbf1cd77906",
+    "Q2/main": "01a13445-7946-7173-9237-9b348f73067a",
+    "Qwen3.6": "01a13445-7968-73a2-8bd5-eb58204b01c1"
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notice_limit": "Queue delivery is notification only, not peer read ACK; any occupied original FD, KFD or registry mismatch aborts before stage.",
+  "peer_notice_queue": {
+    "Point": "01a0fb73-1367-7313-b771-6e721a4155bc",
+    "Q2/main": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "Qwen3.6": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+  },
+  "peer_response_required": false,
+  "plan_notice_message_ids": {
+    "Point": "01a13440-3efc-7933-ac05-fc0a9a850a4e",
+    "Q2/main": "01a13440-3ebd-7c62-b857-82dfbaeae8c6",
+    "Qwen3.6": "01a13440-3edd-7181-a0f9-01243e9c3a98"
+  },
+  "plan_sha256": "f61576c2f15df3388304b61eaa1c82f018415b878cddb01cb49f4b673fb98059",
+  "q2_main_exact_non_use": {
+    "path": "worktrees/q2-prefill-recovery/evidence/coordination/glm53-iq2-ordered-decode-core16k-157-20261013-r1-q2-main-exact-non-use.txt",
+    "read_ack": true,
+    "sha256": "7bd223d9087c938063686199c2526ae57d4d1527ef5ec561a8e5b3102808737e"
+  },
+  "release_sha256": "5d8adcaedb45ceb5cea116d71c5d6e6f714ad9736fbf0a94dbd09fa86075a213",
+  "run_id": "glm53-iq2-ordered-decode-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "start_notice_message_ids": {
+    "Point": "01a13441-3c4a-7da1-90e4-bf48abce1166",
+    "Q2/main": "01a13441-3c08-79d0-8a20-ff7bb622f50e",
+    "Qwen3.6": "01a13441-3c27-7a61-a75b-13253515bd11"
+  },
+  "strong_closure_sha256": "953e25488b34a42a11ceae5aa2362efb3f4dda7c7fd2565c5b5f28a99d2c5159",
+  "user_authorization": {
+    "basis": "Standing user request to port Kyojin/Q2 optimizations to GLM and benchmark original GLM on .157 when free; recent user FINE notice and fresh read-only GPU/registry/model check show no occupied GPU client or unreleased GLM window. Documented user-authorized direct-admission peer-declaration bypass still requires five original FD leases before stage, and grants no future window.",
+    "explicit": true,
+    "plan_sha256": "f61576c2f15df3388304b61eaa1c82f018415b878cddb01cb49f4b673fb98059",
+    "run_id": "glm53-iq2-ordered-decode-core16k-157-20261013-r1"
+  }
+}

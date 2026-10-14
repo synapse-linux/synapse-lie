@@ -1,0 +1,242 @@
+diff --git a/cmake/glm53/CMakeLists.txt b/cmake/glm53/CMakeLists.txt
+index 4acfb0f7..666cc49f 100644
+--- a/cmake/glm53/CMakeLists.txt
++++ b/cmake/glm53/CMakeLists.txt
+@@ -14,6 +14,10 @@ option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill ca
+ option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
+ option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
+ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
++option(LIE_GLM53_INDEX_QUERY_TILE "Experimental Kyojin-style four-query DSA index tile" OFF)
++if(LIE_GLM53_INDEX_QUERY_TILE AND NOT LIE_GLM53_BATCH_PREFILL)
++  message(FATAL_ERROR "Four-query DSA index tile requires explicit batched prefill")
++endif()
+ if(LIE_GLM53_ROUTER_MATRIX AND NOT LIE_GLM53_BATCH_PREFILL)
+   message(FATAL_ERROR "F32 router matrix candidate requires explicit batched prefill")
+ endif()
+@@ -85,7 +89,14 @@ if(LIE_GLM53_HIP)
+   find_package(Threads REQUIRED)
+   target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
+   target_compile_definitions(lie_glm53_gpu PRIVATE
+-    LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>)
++    LIE_GLM53_QWEN_MMQ=$<BOOL:${LIE_GLM53_QWEN_MMQ}>
++    LIE_GLM53_INDEX_QUERY_TILE=$<BOOL:${LIE_GLM53_INDEX_QUERY_TILE}>)
++  if(LIE_GLM53_INDEX_QUERY_TILE)
++    set_source_files_properties("${LIE_ROOT}/tests/glm53_index_query_tile_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
++    add_executable(test_glm53_index_query_tile_gpu
++      "${LIE_ROOT}/tests/glm53_index_query_tile_gpu.hip.cpp")
++    target_compile_definitions(test_glm53_index_query_tile_gpu PRIVATE LIE_GLM53_INDEX_QUERY_TILE=1)
++  endif()
+   if(LIE_GLM53_QWEN_MMQ)
+     set(glm_mmq_port "${LIE_ROOT}/.deps/glm53-qwen-mmq-kernels-v1")
+     file(READ "${LIE_ROOT}/config/glm53-qwen-mmq-port.json" glm_mmq_manifest)
+diff --git a/src/models/glm53/dsa_batch.hip.inc b/src/models/glm53/dsa_batch.hip.inc
+index f047d32d..a4f5de60 100644
+--- a/src/models/glm53/dsa_batch.hip.inc
++++ b/src/models/glm53/dsa_batch.hip.inc
+@@ -148,9 +148,17 @@ static lie_status dsa_batch(lie_glm53_gpu *g,
+     }
+ #endif
+     if(position+tokens>2048) {
++#if LIE_GLM53_INDEX_QUERY_TILE
++        hipLaunchKernelGGL(index_scores_prefill_query4,
++            dim3((position+tokens)/4,(tokens+kIndexQueryTile-1)/kIndexQueryTile),
++            dim3(256),0,g->stream,
++            b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
++            b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows,tokens);
++#else
+         hipLaunchKernelGGL(index_scores_prefill,dim3((position+tokens)/4,tokens),dim3(256),0,g->stream,
+             b[GB_SCORES]->data,reinterpret_cast<const __half *>(pool->data),
+             b[GB_INDEX_Q]->data,b[GB_INDEX_WEIGHTS]->data,position,(unsigned)rows);
++#endif
+         s=checked(g,hipGetLastError(),e);if(s!=LIE_OK)return s;
+     }
+     s=lie_glm53_gpu_index_select_batch(g,b[GB_SELECTED],b[GB_SCORES],
+diff --git a/src/models/glm53/index_scores_prefill.hip.inc b/src/models/glm53/index_scores_prefill.hip.inc
+index cf0c1f2e..9270d18f 100644
+--- a/src/models/glm53/index_scores_prefill.hip.inc
++++ b/src/models/glm53/index_scores_prefill.hip.inc
+@@ -6,7 +6,7 @@
+  * local contraction-off applies only to that first two-level reduction.
+  * Thread0 retains the original ascending32 head/weight accumulator.
+  * No query narrowing, WMMA, changed score order or extra global scratch. */
+-__global__ static void index_scores_prefill(float *scores,const __half *pool,
++[[maybe_unused]] __global__ static void index_scores_prefill(float *scores,const __half *pool,
+     const float *q,const float *weights,unsigned position,unsigned score_stride) {
+     unsigned t=blockIdx.y,visible=position+t+1,row=blockIdx.x,tid=threadIdx.x;
+     if(visible<=2048 || row>=visible/4)return;
+@@ -36,3 +36,55 @@ __global__ static void index_scores_prefill(float *scores,const __half *pool,
+         scores[row]=score;
+     }
+ }
++
++#if LIE_GLM53_INDEX_QUERY_TILE
++/* Kyojin's GEMM-shaped indexer keeps a key tile resident across multiple
++ * query rows. This original-format variant groups four query tokens while
++ * retaining the existing F32 dot tree and ordered F32 head epilogue. The
++ * pooled F16 key is converted once per CTA; no query or score is narrowed. */
++static constexpr unsigned kIndexQueryTile=4;
++__global__ static void index_scores_prefill_query4(float *scores,const __half *pool,
++    const float *q,const float *weights,unsigned position,unsigned score_stride,
++    unsigned tokens) {
++    unsigned row=blockIdx.x,t0=blockIdx.y*kIndexQueryTile,tid=threadIdx.x;
++    if(t0>=tokens)return;
++    unsigned last=t0+kIndexQueryTile-1;
++    if(last>=tokens)last=tokens-1;
++    unsigned max_visible=position+last+1;
++    if(max_visible<=2048 || row>=max_visible/4)return;
++    unsigned lane=tid&31,wave=tid>>5;
++    __shared__ float key[128],head_dot[32];
++    if(tid<128)key[tid]=__half2float(pool[(size_t)row*128+tid]);
++    __syncthreads();
++#pragma clang loop unroll(disable)
++    for(unsigned u=0;u<kIndexQueryTile;++u) {
++        unsigned t=t0+u;
++        if(t>=tokens)break;
++        unsigned visible=position+t+1;
++        if(visible<=2048 || row>=visible/4)continue;
++        const float *query=q+(size_t)t*4096,*weight=weights+(size_t)t*32;
++#pragma clang loop unroll(disable)
++        for(unsigned h=wave;h<32;h+=8) {
++            float dot;
++            {
++#pragma clang fp contract(off)
++                float p0=query[h*128+lane]*key[lane];
++                float p64=query[h*128+lane+64]*key[lane+64];
++                float p32=query[h*128+lane+32]*key[lane+32];
++                float p96=query[h*128+lane+96]*key[lane+96];
++                dot=(p0+p64)+(p32+p96);
++            }
++            for(unsigned offset=16;offset;offset>>=1)
++                dot+=__shfl_down(dot,offset,32);
++            if(!lane)head_dot[h]=dot;
++        }
++        __syncthreads();
++        if(!tid) {
++            float score=0;
++            for(unsigned h=0;h<32;++h)score+=fmaxf(head_dot[h]/64,0)*weight[h];
++            scores[(size_t)t*score_stride+row]=score;
++        }
++        __syncthreads();
++    }
++}
++#endif
+diff --git a/tools/run-glm53-gpu-155.py b/tools/run-glm53-gpu-155.py
+index fce3166d..411143d2 100644
+--- a/tools/run-glm53-gpu-155.py
++++ b/tools/run-glm53-gpu-155.py
+@@ -43,7 +43,7 @@ def main():
+     pre=probe();save('preflight.json',pre);assert not pre['kfd_clients']
+     for name,h in p['source'].items():assert digest(ROOT/name)==h,name
+     command=p['command'];exe=(ROOT/command[0]).resolve()
+-    assert exe.is_relative_to(ROOT/'.deps') and exe.name in ('test_glm53_numeric_gpu','test_glm53_kda_gpu','synapse-lie-glm53','test_glm53_dsa_gpu','synapse-lie-bench')
++    assert exe.is_relative_to(ROOT/'.deps') and exe.name in ('test_glm53_numeric_gpu','test_glm53_kda_gpu','synapse-lie-glm53','test_glm53_dsa_gpu','test_glm53_index_query_tile_gpu','synapse-lie-bench')
+     assert digest(exe)==p['executable_sha256'];command=[str(exe),*command[1:]]
+     for item in p.get('host_checks',[]):assert json.loads((ROOT/item).read_text())['exit_code']==0,item
+     models={}
+diff --git a/tests/glm53_index_query_tile_gpu.hip.cpp b/tests/glm53_index_query_tile_gpu.hip.cpp
+new file mode 100644
+index 00000000..08d23421
+--- /dev/null
++++ b/tests/glm53_index_query_tile_gpu.hip.cpp
+@@ -0,0 +1,101 @@
++/* SPDX-License-Identifier: MIT */
++/* Same-input, exact-output and timing comparison of the two production DSA
++ * index score kernels. No model weights, selection, or request is involved. */
++#include <hip/hip_runtime.h>
++#include <hip/hip_fp16.h>
++#include <algorithm>
++#include <cmath>
++#include <cstdint>
++#include <cstdio>
++#include <cstring>
++#include <vector>
++#include "../src/models/glm53/index_scores_prefill.hip.inc"
++
++static bool check(hipError_t result,const char *step) {
++    if(result==hipSuccess)return true;
++    std::fprintf(stderr,"%s: %s\n",step,hipGetErrorString(result));return false;
++}
++static bool run(unsigned position,unsigned tokens) {
++    unsigned pools=(position+tokens)/4,stride=pools;
++    size_t count=size_t(tokens)*stride;
++    std::vector<uint16_t> keys(size_t(pools)*128);
++    std::vector<float> query(size_t(tokens)*4096),weights(size_t(tokens)*32);
++    std::vector<float> old(count),tile(count);
++    const uint16_t values[]={0x3c00,0xbc00,0x3800,0xb800,0x3400,0xb400};
++    for(size_t i=0;i<keys.size();++i)keys[i]=values[(i*17+i/128)%6];
++    for(size_t i=0;i<query.size();++i)query[i]=float(int((i*13+i/128)%1021)-510)*0.0003f;
++    for(size_t i=0;i<weights.size();++i)weights[i]=float(int((i*7+i/32)%97)-48)*0.01f;
++    uint16_t *dev_keys=nullptr;float *dev_query=nullptr,*dev_weights=nullptr;
++    float *dev_old=nullptr,*dev_tile=nullptr;
++    hipEvent_t start=nullptr,stop=nullptr;
++    bool pass=true;float old_times[3]={},tile_times[3]={};
++    if(!check(hipMalloc(&dev_keys,keys.size()*2),"allocate keys") ||
++       !check(hipMalloc(&dev_query,query.size()*4),"allocate query") ||
++       !check(hipMalloc(&dev_weights,weights.size()*4),"allocate weights") ||
++       !check(hipMalloc(&dev_old,count*4),"allocate old scores") ||
++       !check(hipMalloc(&dev_tile,count*4),"allocate tile scores") ||
++       !check(hipMemcpy(dev_keys,keys.data(),keys.size()*2,hipMemcpyHostToDevice),"copy keys") ||
++       !check(hipMemcpy(dev_query,query.data(),query.size()*4,hipMemcpyHostToDevice),"copy query") ||
++       !check(hipMemcpy(dev_weights,weights.data(),weights.size()*4,hipMemcpyHostToDevice),"copy weights") ||
++       !check(hipEventCreate(&start),"create start") ||
++       !check(hipEventCreate(&stop),"create stop")) {pass=false;goto done;}
++    {
++        auto launch_old=[&]() {
++            hipLaunchKernelGGL(index_scores_prefill,dim3(pools,tokens),dim3(256),0,0,
++                dev_old,reinterpret_cast<const __half *>(dev_keys),dev_query,dev_weights,
++                position,stride);
++        };
++        auto launch_tile=[&]() {
++            hipLaunchKernelGGL(index_scores_prefill_query4,
++                dim3(pools,(tokens+kIndexQueryTile-1)/kIndexQueryTile),dim3(256),0,0,
++                dev_tile,reinterpret_cast<const __half *>(dev_keys),dev_query,dev_weights,
++                position,stride,tokens);
++        };
++        if(!check(hipMemset(dev_old,0,count*4),"clear old") ||
++           !check(hipMemset(dev_tile,0,count*4),"clear tile")) {pass=false;goto done;}
++        launch_old();launch_tile();
++        if(!check(hipDeviceSynchronize(),"warmup")) {pass=false;goto done;}
++        for(unsigned i=0;i<3;++i) {
++            if(!check(hipEventRecord(start),"record old start")) {pass=false;goto done;}
++            launch_old();
++            if(!check(hipEventRecord(stop),"record old stop") ||
++               !check(hipEventSynchronize(stop),"wait old") ||
++               !check(hipEventElapsedTime(&old_times[i],start,stop),"time old"))
++                {pass=false;goto done;}
++            if(!check(hipEventRecord(start),"record tile start")) {pass=false;goto done;}
++            launch_tile();
++            if(!check(hipEventRecord(stop),"record tile stop") ||
++               !check(hipEventSynchronize(stop),"wait tile") ||
++               !check(hipEventElapsedTime(&tile_times[i],start,stop),"time tile"))
++                {pass=false;goto done;}
++        }
++    }
++    if(!check(hipMemcpy(old.data(),dev_old,count*4,hipMemcpyDeviceToHost),"read old") ||
++       !check(hipMemcpy(tile.data(),dev_tile,count*4,hipMemcpyDeviceToHost),"read tile"))
++        {pass=false;goto done;}
++    {
++        size_t unequal=0,nonfinite=0;double largest=0;
++        for(size_t i=0;i<count;++i) {
++            unequal+=std::memcmp(&old[i],&tile[i],sizeof(float))!=0;
++            nonfinite+=!std::isfinite(old[i]) || !std::isfinite(tile[i]);
++            largest=std::max(largest,std::fabs(double(old[i])-tile[i]));
++        }
++        std::sort(old_times,old_times+3);std::sort(tile_times,tile_times+3);
++        std::printf("{\"position\":%u,\"tokens\":%u,\"pools\":%u,"
++            "\"elements\":%zu,\"unequal_f32\":%zu,\"nonfinite\":%zu,"
++            "\"max_abs\":%.9g,\"old_ms_median\":%.9g,\"query4_ms_median\":%.9g,"
++            "\"timing_pairs\":3,\"original_weights\":false}\n",
++            position,tokens,pools,count,unequal,nonfinite,largest,old_times[1],tile_times[1]);
++        if(unequal || nonfinite)pass=false;
++    }
++done:
++    if(start && !check(hipEventDestroy(start),"destroy start"))pass=false;
++    if(stop && !check(hipEventDestroy(stop),"destroy stop"))pass=false;
++    if(dev_keys && !check(hipFree(dev_keys),"free keys"))pass=false;
++    if(dev_query && !check(hipFree(dev_query),"free query"))pass=false;
++    if(dev_weights && !check(hipFree(dev_weights),"free weights"))pass=false;
++    if(dev_old && !check(hipFree(dev_old),"free old"))pass=false;
++    if(dev_tile && !check(hipFree(dev_tile),"free tile"))pass=false;
++    return pass;
++}
++int main() {return run(2044,9) && run(14336,2048)?0:1;}

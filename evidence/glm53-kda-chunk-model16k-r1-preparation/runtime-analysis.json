@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "python3",
+    "tools/analyze-glm53-runtime-trace.py",
+    "--directory",
+    "evidence/glm53-kda-chunk-model16k-155-r1",
+    "--control",
+    "evidence/glm53-hc-decode-model16k-155-r1/bench.jsonl",
+    "--output",
+    "config/glm53-kda-chunk-model16k-attribution.json",
+    "--trace-prefix",
+    "glm53-kda16k-trace",
+    "--decode-selector",
+    "parallel",
+    "--expert-prefill",
+    "compact",
+    "--dense-prefill",
+    "wmma",
+    "--attention-prefill",
+    "dense-mha-sparse",
+    "--prompt-tokens",
+    "16384",
+    "--hc-decode",
+    "--kda-chunk"
+  ],
+  "started": "2026-10-08T21:19:15.400051+00:00",
+  "finished": "2026-10-08T21:19:20.548077+00:00",
+  "exit_code": 0,
+  "GPU_run": false
+}

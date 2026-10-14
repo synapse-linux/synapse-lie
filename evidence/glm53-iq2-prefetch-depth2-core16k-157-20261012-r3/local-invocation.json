@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-12T21:43:27.107857+00:00",
+  "plan_sha256": "0313efd1eeed7f9b2c474b3b7769f3b7fece7a35b4a7660e8ff93b8b38552863",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-prefetch-depth2-core16k-157-20261012-r3",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "scope": "One isolated original-format IQ2 prefill test: four C1 AR requests on the same physical 16384-token IDs in control/candidate/candidate/control ABBA order, context16512, chunk2048, TG128, cache0, no MTP. Only IQ2_PREFETCH_DEPTH2 differs; scale reuse and compact prefetch remain ON in both. PP is causal and TG is reported separately as guard. Numerical/output differences are retained as diagnostics and cannot veto the performance sample. Stop on first command failure. Two GPU-masked build-info preflights. No build, installation, model hash, conversion, tuning, service, container, Terminal Bench, foreign cleanup or future grant."
+}

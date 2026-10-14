@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--target",
+    "test_glm53_numeric_gpu",
+    "-j",
+    "2"
+  ],
+  "actual_exit_code": 0
+}

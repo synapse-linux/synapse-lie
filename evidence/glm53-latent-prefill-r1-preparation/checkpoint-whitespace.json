@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-08T19:24:19.711879+00:00",
+  "initial_staging_wrapper_exit": 1,
+  "initial_git_diff_cached_check_exit": 2,
+  "reason": "Two byte-exact calibrated benchmark input files end the generated body prefix with a space before the original request tail. Trimming would alter frozen prompt bytes.",
+  "intentional_data_whitespace_paths": [
+    "evidence/glm53-existing-bench-input-16384-r1/user.txt",
+    "evidence/glm53-existing-bench-input-16384-r1/rendered.txt"
+  ],
+  "input_bytes_preserved": true,
+  "physical_token_count": 16384,
+  "padding_or_input_retokenization": false,
+  "source_and_other_evidence_whitespace_check_exit": 0,
+  "input_file_sha256": {
+    "evidence/glm53-existing-bench-input-16384-r1/user.txt": "c4f56bfc27773e6856835bbd2e7a9eb4f55d4cb1339aa3733ccd444a5215a62f",
+    "evidence/glm53-existing-bench-input-16384-r1/rendered.txt": "c7855159dbf13d6f08d3fd24505b6b94ee99ec58b6560e32de59967fa2fb3757"
+  },
+  "source_validation_failure": false,
+  "GPU_access": false
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-dsa-decode-split-asan-r1",
+    "-R",
+    "^glm53_(batch_graph|session_lifetime|executor_contract)$",
+    "--output-on-failure"
+  ],
+  "exit_code": 0,
+  "gpu_masked": true,
+  "reason": "Sandbox ptrace prevents LeakSanitizer; unchanged CPU fixtures on the host."
+}

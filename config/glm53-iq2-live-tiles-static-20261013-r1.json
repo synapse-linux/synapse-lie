@@ -1,0 +1,234 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "changed_device_functions": {
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 48, 2, false, false, true, true, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)10 == (glm53_qwen_routed::WeightType)10 && !true, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": {
+      "candidate": {
+        "body_sha256": "602bed0978a416afbc9749e8ecb50e31903d88197ce81a1f16e3b8e6490486aa",
+        "bytes": 11840,
+        "opcode_sequence_sha256": "a22a5a5d3b0a243f859cd8e76efcfd3fc0c6db8e4cf73aaa7a2fe2ca3a809982",
+        "resources": {
+          "group_segment_fixed_size": 20736,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 38,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 91,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 42,
+        "static_global_load": 62,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 12
+      },
+      "control": {
+        "body_sha256": "d042f9f9f597d21e9fb46177ed7c0ebe8ac4b38f7953b51d309d32885437a096",
+        "bytes": 11836,
+        "opcode_sequence_sha256": "d3df50900a86be1bc514937695b47dd0f9600ac6c8fefb619b91cf2043ff95a2",
+        "resources": {
+          "group_segment_fixed_size": 20736,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 38,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 90,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 42,
+        "static_global_load": 62,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 12
+      }
+    },
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 64, 2, false, false, true, true, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)10 == (glm53_qwen_routed::WeightType)10 && !true, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": {
+      "candidate": {
+        "body_sha256": "c455699f825ab9b41f89ac04df2c1c3cac67d8f67964fe33cd91e5131574760b",
+        "bytes": 14632,
+        "opcode_sequence_sha256": "92f8f45f956a7dbfdc124e80daf225044775cc9580f054b4945bdcfbba10b479",
+        "resources": {
+          "group_segment_fixed_size": 24832,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 40,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 99,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 54,
+        "static_global_load": 78,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 16
+      },
+      "control": {
+        "body_sha256": "09a8b18e4b3b0b123414a46339b992af0ae706e0f04acc94064f51b3623bbcc1",
+        "bytes": 14620,
+        "opcode_sequence_sha256": "f4351a90b342ac7cd7a4a983ec57020d4d960457f6bc0c22b30fc095b82992d8",
+        "resources": {
+          "group_segment_fixed_size": 24832,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 40,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 98,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 54,
+        "static_global_load": 78,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 16
+      }
+    },
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": {
+      "candidate": {
+        "body_sha256": "2c6e08eba589c0d846de32d05c032df70f7919dfcc3f2c6fc3dcb74b78ff6107",
+        "bytes": 30288,
+        "opcode_sequence_sha256": "7568c0f17505eeda7b17059c7b919368e15e5a92d3d694d90c632108b75bc754",
+        "resources": {
+          "group_segment_fixed_size": 42240,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 44,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 256,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 288,
+        "static_global_load": 86,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 116
+      },
+      "control": {
+        "body_sha256": "ccb2378c296f0012150b9791f89cca4a59ef067b5be4c78192e31fda17bfd212",
+        "bytes": 19792,
+        "opcode_sequence_sha256": "843ac39ef38e2aed662811974c9a5e52ebbfad8935c8308d687eb1e77986a2df",
+        "resources": {
+          "group_segment_fixed_size": 42240,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 42,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 143,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 102,
+        "static_global_load": 44,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 32
+      }
+    },
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 64, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": {
+      "candidate": {
+        "body_sha256": "72f820e886895651a8fff5cc50ec23f92e7c1a2a216132c4ca4be861825c82ab",
+        "bytes": 11032,
+        "opcode_sequence_sha256": "cb3a4e400e2d832d2b5139e7e529508fd93fa74328ec83bcf41e7c7e132c15e8",
+        "resources": {
+          "group_segment_fixed_size": 25856,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 34,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 97,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 54,
+        "static_global_load": 28,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 16
+      },
+      "control": {
+        "body_sha256": "f0bc715b3462c6b4c85ec0d105d184600aafa6cd680b08fb08c34a011817f019",
+        "bytes": 11044,
+        "opcode_sequence_sha256": "92a96645c7630e97adc11354fdd44c84e37d1064f58de83836d58a32bd06ac66",
+        "resources": {
+          "group_segment_fixed_size": 25856,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 34,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 97,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 54,
+        "static_global_load": 28,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 16
+      }
+    },
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 256, 64, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": {
+      "candidate": {
+        "body_sha256": "6d017f5edb0682b779391025a8ca72c4ab20bd46c2c0478c7df147532c50431d",
+        "bytes": 19888,
+        "opcode_sequence_sha256": "74ade2f3e7b4de6d35a586454988be17ef57b4d3b1d19af3e9e47cfbf6fe853f",
+        "resources": {
+          "group_segment_fixed_size": 35072,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 34,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 155,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 75,
+        "static_global_load": 48,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 32
+      },
+      "control": {
+        "body_sha256": "ee698ae2477ad204cf9a1e2327b1eced7415c5db377367207cedf5e098494bfe",
+        "bytes": 19896,
+        "opcode_sequence_sha256": "7f5de0659c8a36a9096ec32f34b652eff0ddd3c776e0f5f50c4ee39771145af0",
+        "resources": {
+          "group_segment_fixed_size": 35072,
+          "private_segment_fixed_size": 0,
+          "sgpr_count": 34,
+          "sgpr_spill_count": 0,
+          "vgpr_count": 155,
+          "vgpr_spill_count": 0
+        },
+        "static_ds_load": 75,
+        "static_global_load": 48,
+        "static_scratch_load": 0,
+        "static_scratch_store": 0,
+        "static_wmma": 32
+      }
+    }
+  },
+  "compile": {
+    "exit_code": 0,
+    "gpu_masked": true,
+    "target": "gfx1151"
+  },
+  "device_function_counts": {
+    "candidate": 17,
+    "changed": 5,
+    "control": 17,
+    "non_target_changed": 4
+  },
+  "kyojin_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "kyojin_source": ".deps/kyojin-review-9b43d671640f/exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+  "kyojin_source_sha256": "09a88fb976c6ee0005878ac056addcea7da6aeab71027798ebf80d0811c24309",
+  "limitations": "Four non-target routed kernels also change by this generic-lambda prototype; selected IQ2 VGPR reaches 256 and 116 static WMMA across mutually exclusive branches. Static opcode counts are not executed work. Isolate the target and measure occupancy distribution before a whole-model performance claim.",
+  "objects": {
+    "candidate": {
+      "device_image_sha256": "74e1ff684b2a2c14fd5a6601a06e80401ec304bbde5bccb06cf7a05cd868a352",
+      "object_sha256": "b3265aa92c0427656d97194959f4655144ae41cb022ee0eaef6b92d90ec23e27"
+    },
+    "control": {
+      "device_image_sha256": "6ae58edaf931d63a3062fea567e2c78fa9849b6036e47f2f0963448b7aee10eb",
+      "object_sha256": "1a5ebf483e7404761868b6b2208dd2fda6f0ad3b2966bb844f6ca439594a6d24"
+    }
+  },
+  "patch": {
+    "git_apply_check_exit_code": 0,
+    "path": "experiments/glm53-iq2-live-tiles-mpw2x.patch",
+    "sha256": "5e5f2a9e7e5774c79633ee7956ca7fdb0412b2b2a3c721b38138ac53e2d98424"
+  },
+  "schema": "synapse-lie.glm53-iq2-live-tiles-static.v1",
+  "scope": "GPU-masked local gfx1151 HIP object prototype; no GPU launch, model inference or throughput qualification",
+  "selected_kernel": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "source_sha256": {
+    "candidate": "run/glm53-iq2-live-tiles-scratch/src/qwen_routed_body.hip.inc",
+    "candidate_digest": "e503cc1c29d06ce16f2b296e0f6c580d2d90bf53e1a612142afa9df75cae2716",
+    "control": "src/models/glm53/qwen_routed_body.hip.inc",
+    "control_digest": "5ca00a672394f500f96339a3032aa1f919a80a341fc6228fb6a62b26aed9d177"
+  }
+}

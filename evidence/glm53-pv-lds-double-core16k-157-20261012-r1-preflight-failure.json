@@ -1,0 +1,9 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-12T21:54:02.372964+00:00",
+  "command": "python3 -B tools/glm53-incremental-core16k-window.py --plan config/glm53-pv-lds-double-core16k-157-20261012-r1-plan.json",
+  "exit_code": 1,
+  "failure": "Runner rejected reviewer SHA256 before SSH/stage/FD acquisition; actual reviewer file had changed after the first freeze. No remote connection or GPU activity occurred.",
+  "plan_sha256": "fb979f68344bffbb02611faf05ac2ee28b23ff275737f3eb713782d9162168fb",
+  "run_id": "glm53-pv-lds-double-core16k-157-20261012-r1"
+}

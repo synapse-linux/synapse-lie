@@ -1,0 +1,46 @@
+{
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "command": [
+    ".deps/glm53-index-refine-dpp-local/test_glm53_index_wmma_gpu",
+    "--refine-dpp-dump",
+    "evidence/glm53-index-refine-dpp-155-20261010-r1-01-off/FINITE.bin",
+    "evidence/glm53-index-refine-dpp-155-20261010-r1-01-off/FALLBACK.bin",
+    "evidence/glm53-index-refine-dpp-155-20261010-r1-01-off/FLOOR.bin"
+  ],
+  "cpu_limit_celsius": 98,
+  "environment": {
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "executable_sha256": "25f2a135b0c679bfe5b568a613940f90e1dea7da3717ac423d8c18d760dad3b8",
+  "host": "192.168.5.155",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_atime_ns": 1791587598000000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_mtime_ns": 1788618853720000000,
+      "st_size": 96505816384
+    }
+  },
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "previous_registry_sha256": "5c63da7c6d73b6f6095e7de39e54d3e13e1dbe0f76169df1d076e731d7a06f95",
+  "run_id": "glm53-index-refine-dpp-155-20261010-r1-01-off",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "source": {
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "config/glm53-index-refine-dpp-155-20261010-r1-plan.json": "1c6e97ddb8c2d153317f3e83619a544f26c5ec7000cf4dd51d64ecb7900db8b3",
+    "config/glm53-index-refine-dpp-fixture-r4.json": "a83daf581ab4bd69bdbcddd65d90f419d8b6ae5e1cd57daf63f2a9fd784504ff",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "b7d3da937ebd4ee3b6028c0da909f46f29638aa885caade9fadb735500948bea",
+    "tools/glm53-index-refine-dpp-155-campaign.py": "f27d8ff60b06772ca6a57aafe2038757489a31f8d67f9c36e418a3d7c70d1fd3",
+    "tools/run-glm53-gpu-155.py": "c0575327cfa6c6e45abade670f917f89bbdfd2056385b21824aee9078cf3a4e7",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73"
+  },
+  "timeout_seconds": 300
+}

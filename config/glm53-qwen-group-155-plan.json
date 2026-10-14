@@ -1,0 +1,41 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "ee564334ab4d3b3d64802e44ee0c4677cd2eeae8d3f0cdab217d4fec9ccaabf1",
+  "run_id": "glm53-qwen-group-functional-r1",
+  "command": [
+    ".deps/glm53-qwen-quant-candidate/test_glm53_numeric_gpu",
+    "--qwen-only"
+  ],
+  "executable_sha256": "34397b4b1a64d4718a64e9b1dbb63b76143de4f50610006c1c18b8e579f4756b",
+  "timeout_seconds": 120,
+  "cpu_limit_celsius": 98,
+  "source": {
+    "src/models/glm53/gpu.hip.cpp": "87049e13d064cc360416a481eaeece01ac32a6ac604adc012446739731bdb602",
+    "src/models/glm53/gpu_internal.h": "bdd2cbeef6dd911d7c82055acfdda668445c8c696e816ef9e9da925a343de58e",
+    "src/models/glm53/numeric.hip.inc": "c3f1f94ffedfec0d2c489b1a6239c41b999e90fa47fe59bc88fab8407797ed9d",
+    "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+    "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "src/models/glm53/dsa.hip.inc": "79bcad57e86161bf92cdee15c48ae2c70259f6880fafa4c3c40c1b8d3681cfed",
+    "src/models/glm53/qwen_quant.hip.cpp": "6a130498a80e3a8a4bd36a447164f898534d8606e5031763e83b9bceb5b7f8dd",
+    "src/models/glm53/qwen_quant_internal.h": "e8cf1e3dfdcaa81a09d4cae82489cff0a7455c66d0da7c820a78fab02911d037",
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": "14c8297f8b69fbf02ce6511cf6d5cc0703cac35d9d007a4a9a29bdf9f44c44af",
+    "tests/glm53_numeric_gpu.c": "ad1f29d0f1965da9e3747f2afeae0064b24fe4b8ab9eadcddd7353c709d02ae7",
+    "config/glm53-qwen-quant-port.json": "7bd72c57001efeaf2ca634874ca2e61712de80b142448b0e1dca98afd450bf3e",
+    "tools/run-glm53-gpu-155.py": "a8db0756cf30a4c3d65f2a19a11865c160fb1cb090745c56a1cabb6b244dfd51"
+  },
+  "models": {},
+  "original_weight_access": false,
+  "host_checks": [
+    "evidence/glm53-qwen-group-host-r1/build.json"
+  ],
+  "scope": "New Qwen original IQ2_XXS/Q2_K/Q8_0 activation quantization and one/four-row projection; shared input groups and rejection-before-write only. No old scalar/operator qualification repeated.",
+  "bench": false,
+  "reference_policy": "config/glm53-reference-policy.json"
+}

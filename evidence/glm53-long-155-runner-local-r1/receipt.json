@@ -1,0 +1,26 @@
+{
+  "schema": "synapse-lie.glm53-long-155-runner-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-09T23:30:47.799887+00:00",
+  "scope": "CPU-only validation of frozen .155 long-window command contract; no GPU, model forward, admission, or performance result",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "tests/glm53_gpu155_long_plan_test.py"
+  ],
+  "exit_code": 0,
+  "runner_sha256": "3e540d7400c56723f67f86ee874b27957d6621e7b5a605b30f5f1b1076ebc00f",
+  "test_sha256": "c4dc393121c1452d4b7267303e1d1a58cb5d4da7357570e5122cd5020070f2d3",
+  "binary_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+  "physical_id_sha256": {
+    "131072": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "262144": "857b7d22cb0630597d2def243434ae2191acea8576d87bea323d3a73a7a9a4df"
+  },
+  "artifacts": {
+    "test.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "test.stderr": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6"
+  },
+  "host": "192.168.5.155",
+  "remote_run": false
+}

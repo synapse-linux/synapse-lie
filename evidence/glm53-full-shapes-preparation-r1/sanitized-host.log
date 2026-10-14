@@ -1,0 +1,19 @@
+Start testing: Oct 08 13:03 UTC
+----------------------------------------------------------
+3/13 Testing: glm53_full_shapes
+3/13 Test: glm53_full_shapes
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-host-sanitized/test_glm53_mmq_layout" "--full-shapes-only"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-host-sanitized
+"glm53_full_shapes" start time: Oct 08 13:03 UTC
+Output:
+----------------------------------------------------------
+{"checks":132,"full_shape_groups":14,"covered_projection_roles":20,"tokens":2048,"gpu_access":false,"model_forward":false,"scope":"C17 full Flash test geometry catalog and workspace bounds"}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"glm53_full_shapes" end time: Oct 08 13:03 UTC
+"glm53_full_shapes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 08 13:03 UTC

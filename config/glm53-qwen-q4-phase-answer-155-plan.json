@@ -1,0 +1,71 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "dbe20ae633822db60725e0db440d7d9ce16c36fd96554e2e001fc28f7357c2c0",
+  "run_id": "glm53-qwen-q4-phase-answer-r1",
+  "command": [
+    ".deps/glm53-qwen-group-on/synapse-lie-glm53",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--prompt",
+    "What is 2 + 2? Reply in English.",
+    "--context",
+    "256",
+    "--max-new-tokens",
+    "96"
+  ],
+  "executable_sha256": "44104076a66aa68c2af9144a9f15e32d3215d022049f074383521921f3bc8977",
+  "timeout_seconds": 1200,
+  "cpu_limit_celsius": 98,
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "5bcce6fb626ef086d0d758e935bce323a4a02faa340b75fa4cff6fa0754da694",
+    "include/lie/gguf.h": "8b222cd09e0bae112cf77ea6b4d15430939452d22d21f4adb3384ada0b2b3aa1",
+    "include/lie/glm53.h": "edc824658bb5e47408295aed222127f7d772121534c68775287d78a9eb0bbd51",
+    "include/lie/glm53_roles.def": "cf040b1019298971ab6b72f4c67a42db734f7f14d900fdb0173b90af2c064c29",
+    "include/lie/glm53_session.h": "385c0307ab72e2f384eabd7cda6ae2d46a7d32c0909162c8c5e1272801a4246c",
+    "include/lie/glm53_tokenizer.h": "a9949b31730f5fee02ca584957bcb74120ad9bd69dc7b01a39a5de95280c9a46",
+    "src/gguf.c": "521bc18bdfbcacaff870a1d2f67d32d03887232ccff0f2a6f7c67ce98e53284a",
+    "src/models/glm53.c": "18c70e0ce5e9e11caa4020961702469da42a3b30fd0aea6c2cacf88b86eedf41",
+    "src/models/glm53/session.c": "bace9a5b4a61ea5802d0f1719342a45aa56f9f590b76549cb7f6a0df46d8fac7",
+    "src/models/glm53/tokenizer.c": "38e24039aa6f7acc1780afd92313c13d2d494f9ccaf85ffbae7896192f5e4325",
+    "src/models/glm53/gpu.hip.cpp": "87049e13d064cc360416a481eaeece01ac32a6ac604adc012446739731bdb602",
+    "src/models/glm53/gpu_internal.h": "6a89e6e380cd526654ceecb654bb48e7b1397966366bd73449fbfa206bce1776",
+    "src/models/glm53/numeric.hip.inc": "c3f1f94ffedfec0d2c489b1a6239c41b999e90fa47fe59bc88fab8407797ed9d",
+    "src/models/glm53/dsa.hip.inc": "79bcad57e86161bf92cdee15c48ae2c70259f6880fafa4c3c40c1b8d3681cfed",
+    "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+    "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "tools/glm53_generate.c": "68acf4a3dac5774202bd65cf23c308dd3e7d2e0f26486660939bcb262719dd02",
+    "tools/run-glm53-gpu-155.py": "a8db0756cf30a4c3d65f2a19a11865c160fb1cb090745c56a1cabb6b244dfd51",
+    "src/models/glm53/qwen_quant.hip.cpp": "0b5c041ab9ed443d745c1bc4d88eb9bd74071921cb7685b16ea3e27bdacda94a",
+    "src/models/glm53/qwen_quant_internal.h": "e8cf1e3dfdcaa81a09d4cae82489cff0a7455c66d0da7c820a78fab02911d037",
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": "5e7bae3cef58f6137dd818885f766e76b11a8d6e5af6177dfdec402e7c538e8f",
+    "config/glm53-qwen-quant-port.json": "7bd72c57001efeaf2ca634874ca2e61712de80b142448b0e1dca98afd450bf3e"
+  },
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791395604000000000
+    }
+  },
+  "original_weight_access": true,
+  "host_checks": [
+    "evidence/glm53-qwen-phase-host-r5/build.json",
+    "evidence/glm53-qwen-phase-host-r2/on-ctest.json",
+    "evidence/glm53-qwen-phase-host-r4/ctest.json",
+    "evidence/glm53-qwen-flash-extra-functional-r1/command.json"
+  ],
+  "scope": "Original GLM5.3-Flash with copied Qwen IQ2/Q2/Q4/Q8 kernels, paired FFN and KDA-Q/K inputs; explicit PREFILL rows1/DECODE Q2 down rows4. Same retained 24-token 2+2 prompt,max96/context256. .155 functional answer/stop only,no benchmark/generalquality/normalGLM/weight conversion.",
+  "bench": false,
+  "environment": {},
+  "reference_policy": "config/glm53-reference-policy.json"
+}

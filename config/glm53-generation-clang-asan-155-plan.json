@@ -1,0 +1,67 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "f1ca14e27cc1ce9d886b8c3ae4e6ecbcd3ca155c7194cdecadd573533150a60d",
+  "run_id": "glm53-generation-clang-asan-r1",
+  "command": [
+    ".deps/glm53-executor-clang-sanitized/synapse-lie-glm53",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--prompt",
+    "Explain why an even integer plus an odd integer is odd. Answer in one sentence.",
+    "--context",
+    "256",
+    "--max-new-tokens",
+    "128"
+  ],
+  "executable_sha256": "13f027c8c4a9e700993ecd1b1ad21fe5ca8413c08aa76e1d76c515ad11ae38e7",
+  "timeout_seconds": 1200,
+  "cpu_limit_celsius": 98,
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "b8f72a7b2336f913ab71cdab1ecb503b6bdc4db8a8b843f93d1e4cd9fc6767c9",
+    "include/lie/gguf.h": "8b222cd09e0bae112cf77ea6b4d15430939452d22d21f4adb3384ada0b2b3aa1",
+    "include/lie/glm53.h": "edc824658bb5e47408295aed222127f7d772121534c68775287d78a9eb0bbd51",
+    "include/lie/glm53_roles.def": "cf040b1019298971ab6b72f4c67a42db734f7f14d900fdb0173b90af2c064c29",
+    "include/lie/glm53_session.h": "8ed4ab1e6fb81a5a23e03c59b11572f4c677662316b56833ec18cb45d98c4218",
+    "include/lie/glm53_tokenizer.h": "a9949b31730f5fee02ca584957bcb74120ad9bd69dc7b01a39a5de95280c9a46",
+    "src/gguf.c": "521bc18bdfbcacaff870a1d2f67d32d03887232ccff0f2a6f7c67ce98e53284a",
+    "src/models/glm53.c": "18c70e0ce5e9e11caa4020961702469da42a3b30fd0aea6c2cacf88b86eedf41",
+    "src/models/glm53/session.c": "b874ee991a21b55c45e246d3f847ed9ae941cb9c8c90cfb45135ec010e2b69bd",
+    "src/models/glm53/tokenizer.c": "38e24039aa6f7acc1780afd92313c13d2d494f9ccaf85ffbae7896192f5e4325",
+    "src/models/glm53/gpu.hip.cpp": "87e04a3787871b5c993a62259aef969921c1ad1625747c5016951c0beb615c51",
+    "src/models/glm53/gpu_internal.h": "bf1fca59ff5f98543a4e1c96dc25c1207680ebe8ff0def22f66204bad18215b0",
+    "src/models/glm53/numeric.hip.inc": "c3f1f94ffedfec0d2c489b1a6239c41b999e90fa47fe59bc88fab8407797ed9d",
+    "src/models/glm53/dsa.hip.inc": "79bcad57e86161bf92cdee15c48ae2c70259f6880fafa4c3c40c1b8d3681cfed",
+    "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+    "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "tools/glm53_generate.c": "4b5f6502997ccec406c5c1677f05a1a05a70f49fe02c5cbbff8bf51f168276e8",
+    "tools/run-glm53-gpu-155.py": "46e3cc387eafaa091e6e1429d2a272eb0f4fe40bb1d86846a7900f3e91cdb908"
+  },
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791395604000000000
+    }
+  },
+  "original_weight_access": true,
+  "host_checks": [
+    "evidence/glm53-session-ci-r1/clang-asan-build.json",
+    "evidence/glm53-session-ci-r1/clang-asan-ctest.json"
+  ],
+  "scope": "Additional original GLM full45-layer generation with matched Clang C17/HIP ASan composition,4/4host tests including session lifecycle; parity explanation, original Low chat/template, greedy,256context/128maxoutput, no benchmark/HTTP/MTP/CPU model forward.",
+  "bench": false,
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  }
+}

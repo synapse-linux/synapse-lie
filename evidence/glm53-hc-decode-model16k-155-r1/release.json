@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-hc-decode-model16k-155-r1",
+  "at": "2026-10-08T20:35:26.981401+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "1a3257e074af7a3cd463f791c5b541e1cf16f740b65e621f4712c6f754f5da42"
+}

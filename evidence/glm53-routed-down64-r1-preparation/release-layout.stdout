@@ -1,0 +1,11 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate
+    Start 3: glm53_mmq_layout
+1/3 Test #3: glm53_mmq_layout .................   Passed    0.00 sec
+    Start 4: glm53_full_shapes
+2/3 Test #4: glm53_full_shapes ................   Passed    0.00 sec
+    Start 6: glm53_compact_layout
+3/3 Test #6: glm53_compact_layout .............   Passed    0.00 sec
+
+100% tests passed out of 3
+
+Total Test time (real) =   0.01 sec

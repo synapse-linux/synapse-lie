@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-lie.read-only-discovery-observations.v1",
+  "supersedes": "read-only-discovery-failures.initial.json",
+  "reason": "Initial summary assigned nonzero statuses to rg pipelines whose actual shell exit was zero. Preserve that metadata mistake and record actual tool statuses.",
+  "observations": [
+    {
+      "command": "cat AGENTS.md (linked worktree)",
+      "actual_exit_code": 1
+    },
+    {
+      "command": "rg initial multiple model/core/bench paths",
+      "actual_exit_code": 2
+    },
+    {
+      "command": "sed session_batch.inc (actual prefill.inc)",
+      "actual_exit_code": 2
+    },
+    {
+      "command": "sed bench_executor.c (actual executor.c)",
+      "actual_exit_code": 2
+    },
+    {
+      "command": "rg historical Gufo qwen/ds4 globs piped to head",
+      "actual_exit_code": 0,
+      "stderr_contains_missing_paths": true
+    },
+    {
+      "command": "rg incorrect prelude globs piped to head",
+      "actual_exit_code": 0,
+      "stderr_contains_missing_paths": true
+    }
+  ],
+  "scope": "Source discovery only; missing paths corrected with rg --files or actual repository policies. No build/GPU/model replay.",
+  "actual_GPU_exit_code": 0
+}

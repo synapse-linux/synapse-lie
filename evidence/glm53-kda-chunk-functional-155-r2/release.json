@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-kda-chunk-functional-155-r2",
+  "at": "2026-10-08T21:10:03.994115+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 1,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "ad2cdbd11e2bdd1f65dae96d6538b4f65fa5f06dbc6da13668a0a5ebdfa6867c"
+}

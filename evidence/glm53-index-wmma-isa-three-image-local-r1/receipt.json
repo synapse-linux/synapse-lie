@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-10-09 21:40:46 UTC",
+  "scope": "Offline function-byte/resource comparison of local fixture and frozen original-model GLM binaries; no GPU or model run",
+  "commands": [
+    {
+      "command": "python3 tools/glm53-audit-index-wmma-isa.py --binary .deps/glm53-index-candidate-diag-local/test_glm53_index_wmma_gpu --expected-sha256 863e8f5be421c31ce6af49f8f476197d4945c5f24fff552c52adac5d8d58b69a --output config/glm53-index-wmma-isa-local.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/glm53-audit-index-wmma-isa.py --binary run/glm53-index-wmma-bound-r1/candidate/synapse-lie-bench --expected-sha256 c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e --output config/glm53-index-wmma-isa-frozen155.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/glm53-audit-index-wmma-isa.py --binary run/glm53-index-wmma-quality-20261009-r1/candidate --expected-sha256 7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414 --output config/glm53-index-wmma-isa-frozen157.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 inline three-image binary/plan SHA256 and function/resource assertion",
+      "exit_code": 0,
+      "stdout": "WMMA three-image audit: 3/3 binary hashes, plan hashes, function bytes and metadata verified"
+    },
+    {
+      "command": "python3 -m json.tool config/glm53-index-wmma-isa-three-image-compare.json >/dev/null",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "gpu_run": false,
+  "performance_result": null,
+  "quality_result": null
+}

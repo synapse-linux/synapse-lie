@@ -1,0 +1,36 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "run_id": "glm53-q2-packed-157-20261010-r1",
+  "plan_sha256": "3f155e6fc8b3bc89eabaa76c2d9ed278f03919f92c79fec908cf611ce94c597f",
+  "observed_at": "2026-10-10T16:02:42.743706+00:00",
+  "requests": "evidence/glm53-q2-packed-157-preparation-r1/exact-requests.json",
+  "declarations": [
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "at": "2026-10-10T16:02:42.743680+00:00",
+      "source": "Direct owner message and read-only retained exact declaration",
+      "source_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/sampling-penalties/evidence/coordination/glm53-q2-packed-157-20261010-r1-root-non-use.txt",
+      "retained_declaration_sha256": "16fb459c9152fb0d819a736666ecdcd957162ce4d97e285da3effeb1b7baa62a",
+      "text": "EXACT NON USE .157\nOwner: Synapse LIE root / Q2 main owner, local feature/sampling-penalties worktree. This declaration speaks only for this owner.\nWindow: glm53-q2-packed-157-20261010-r1 ONLY.\nFrozen plan SHA256: 3f155e6fc8b3bc89eabaa76c2d9ed278f03919f92c79fec908cf611ce94c597f.\nI have read the retained plan and independently verified that SHA256 locally.\nI have no .157 stage, job, GPU client, FD, lease, waiter, reservation or conflicting window.\nI will not use .157 through the complete exact scope: acquire all five original FDs BEFORE first remote stage; stage the two saved binaries and existing physical 2048-token input; two GPU-masked input validation checks; exactly two original GLM-5.3-Flash-Q2 core requests (saved composite then packed candidate), C1/chunk2048/TG128/cache0/capacity4096/warmups0/repetitions1; collection and hashes; separate CPU review; two owned process/group retirement scans; strong closure while retaining all five original FDs; release of all five original FDs; external keeper retirement/release verification; all three final notices.\nI acknowledge this frozen plan's CPU limit98 C, each model command max300 seconds and bounded900-second workload window, with no build, conversion, profiler, containers, installation, tuning, service changes or remote cleanup.\nAcknowledged predecessor: halo-original-core19-q2-full-20261010-r9; strong SHA256 a333e31ea66fb301a7af5d047694cc6f020ac4f00a5f5781ebe5a552ee71e27a; release SHA256 168f9bf3aa3959c716a12174dd189c66b13a6e99e1cde59255caba00787e954e. These are the predecessor identities in the locally verified plan, not a new remote admission check by this owner.\nThis declaration is specific to this r1, is not admission, speaks for no other owner and grants no future window. Local CPU source work continues independently; no .157 operation is required for that work. Queue acceptance is not a recipient read ACK.\n"
+    },
+    {
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "at": "2026-10-10T15:37:26.217Z",
+      "source": "read-only owner session message",
+      "source_path": "/home/paperboy/.codex/sessions/2026/10/02/rollout-2026-10-02T01-50-41-01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.jsonl",
+      "message_line_sha256": "8b5f83dce44e28604218c40d399d26ea5ef10d9e553d64310cbf58e6234b435b",
+      "text": "**EXACT NON USE `.157`** \u2014 ruolo: proprietario del worktree Gemma 4 `feature/gemma4-26b-antirez-quant`. Per la sola finestra `glm53-q2-packed-157-20261010-r1`, piano SHA256 `3f155e6fc8b3bc89eabaa76c2d9ed278f03919f92c79fec908cf611ce94c597f`, non ho stage, job, FD, lease, waiter, prenotazioni o finestre concorrenti sulla `.157`.\n\nNon user\u00f2 la `.157` dall\u2019acquisizione dei cinque FD originali **prima dello stage** fino allo stage dei due binari e dell\u2019input, ai due controlli senza GPU, alle due richieste GLM Q2, a raccolta e hash, review CPU, due scansioni dei processi e gruppi, chiusura forte con i FD detenuti, rilascio dei cinque FD, verifica esterna del keeper e tre notifiche finali. La dichiarazione vale solo per r1; nessun grant futuro.\n\nIl predecessore osservato \u00e8 Q2 r9: strong `a333e31ea66fb301a7af5d047694cc6f020ac4f00a5f5781ebe5a552ee71e27a`, release `168f9bf3aa3959c716a12174dd189c66b13a6e99e1cde59255caba00787e954e`. La [dichiarazione salvata](/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/gemma4-antirez-quant/evidence/gemma4-coordination/glm53-q2-packed-157-20261010-r1-exact-non-use.json) ha SHA256 `2f738b82f93cd53b617613da47ac5f73362658f1479c93a63d52deb7e7cd05c8`.\n\nIl recapito diretto al thread GLM \u00e8 fallito per errore del trasporto Codex; la dichiarazione \u00e8 conservata qui e nel file indicato."
+    },
+    {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "at": "2026-10-10T15:37:46.539Z",
+      "source": "read-only owner session message",
+      "source_path": "/home/paperboy/.codex/sessions/2026/10/02/rollout-2026-10-02T09-10-17-01a0fb73-1367-7313-b771-6e721a4155bc.jsonl",
+      "message_line_sha256": "3254d0f5497b1576d6f0098d3a602e68617fdc393bdb806f58bcd39f2051ee19",
+      "text": "**Peer Strix Point \u2014 EXACT NON USE confermato** per `glm53-q2-packed-157-20261010-r1`, SHA256 `3f155e6fc8b3bc89eabaa76c2d9ed278f03919f92c79fec908cf611ce94c597f`. Non user\u00f2 `.157` dall\u2019acquisizione delle cinque FD prima dello staging fino a staging, entrambi i preflight GPU-masked, le due richieste Q2 (composite salvato e candidato packed), raccolta/hash, revisione CPU, due scansioni di ritiro dei processi/gruppi, chiusura forte mantenendo le cinque FD, rilascio FD, verifica esterna del keeper e tre notifiche finali.\n\nNon ho conflitti n\u00e9 job, stage, FD, lease, waiter o prenotazioni su `.157`; non avvier\u00f2 n\u00e9 prenoter\u00f2 attivit\u00e0. Nessun grant futuro. La dichiarazione \u00e8 conservata e validata in [nonuse-strix-point-peer.json](/home/paperboy/.codex/worktrees/4d2b/synapse-lie/evidence/glm53-q2-packed-157-20261010-r1/nonuse-strix-point-peer.json).\n\nL\u2019invio al thread GLM indicato \u00e8 fallito per errore di trasporto MCP; non risulta consegnato."
+    }
+  ],
+  "admission_started": false,
+  "no_future_grant": true,
+  "status": "ready"
+}

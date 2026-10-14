@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "ae3f5c2aa5bc7794dfad0a2039b49e07dae6bab5fdc2c9c8ee94ebd0572dbfd8",
+  "run_id": "glm53-dsa-functional-r1",
+  "command": [
+    ".deps/glm53-hip/test_glm53_dsa_gpu"
+  ],
+  "executable_sha256": "e3a41dffbc960c49e38e901aa0139b5bfb92c7489dba339e9b24379adc279ca0",
+  "timeout_seconds": 120,
+  "cpu_limit_celsius": 98,
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "468efc561bbd2d5b64582f4e96e29e90efafde65433e0e0f1c60c60bd49ea71c",
+    "src/models/glm53/gpu.hip.cpp": "87e04a3787871b5c993a62259aef969921c1ad1625747c5016951c0beb615c51",
+    "src/models/glm53/gpu_internal.h": "13161a18d1803045f598ab5673f3b2bf35d7e742f7f631d4e43ec4420883da03",
+    "src/models/glm53/numeric.hip.inc": "c3f1f94ffedfec0d2c489b1a6239c41b999e90fa47fe59bc88fab8407797ed9d",
+    "src/models/glm53/dsa.hip.inc": "79bcad57e86161bf92cdee15c48ae2c70259f6880fafa4c3c40c1b8d3681cfed",
+    "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+    "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "tests/glm53_dsa_gpu.c": "5e8dcc044d01b9296c643679a2c6acad8a18fb225253a5d0bafdc1d1c0008c02",
+    "tools/run-glm53-gpu-155.py": "46e3cc387eafaa091e6e1429d2a272eb0f4fe40bb1d86846a7900f3e91cdb908"
+  },
+  "models": {},
+  "original_weight_access": false,
+  "host_checks": [
+    "evidence/glm53-dsa-host-r1/build.json",
+    "evidence/glm53-dsa-host-r1/ctest.json",
+    "evidence/glm53-numeric-host-r1/sanitized-command.json"
+  ],
+  "scope": "Synthetic independent-double DSA: 64 Q8 head banks, repeat4, pool4 layernorm F16, partial tails, causal selection through 2052, original F16 latent store and softmax; no original payload, no benchmark",
+  "bench": false
+}

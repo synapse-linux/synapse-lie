@@ -1,0 +1,53 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-isa-three-image-compare.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Offline comparison of the WMMA index scorer in a local fixture and two retained original-model executables",
+  "gpu_run_for_this_comparison": false,
+  "function_sha256": "871fa09febd8db10177ac0e2b45ebd3d01f76333d4a47f29d35205e0cdcd80f0",
+  "function_bytes": 3964,
+  "same_function_bytes_all_three": true,
+  "same_resource_metadata_all_three": true,
+  "resources": {
+    "vgpr_count": 247,
+    "vgpr_spill_count": 0,
+    "sgpr_count": 31,
+    "sgpr_spill_count": 0,
+    "private_segment_fixed_size": 0,
+    "group_segment_fixed_size": 0,
+    "wavefront_size": 32
+  },
+  "static_instruction_counts": {
+    "global_load_b128": 48,
+    "global_load_b32": 8,
+    "v_wmma_f32_16x16x16_f16": 16
+  },
+  "images": [
+    {
+      "role": "local_gpu_masked_fixture",
+      "report": "config/glm53-index-wmma-isa-local.json",
+      "report_sha256": "508a5eb87a00c52c2b39188282ced7307e0a7c9735e77147efde3f220c146135",
+      "binary_sha256": "863e8f5be421c31ce6af49f8f476197d4945c5f24fff552c52adac5d8d58b69a"
+    },
+    {
+      "role": "retained_original_model_155_bound_r2",
+      "report": "config/glm53-index-wmma-isa-frozen155.json",
+      "report_sha256": "faaa5870d682fb6b0c78a09c0797dfc45a4103f862d28a110102cf38fbc2ed2f",
+      "binary_sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e",
+      "frozen_plan": "config/glm53-index-wmma-bound-model16k-155-r2-plan.json",
+      "frozen_plan_sha256": "66a1ebd253b4e703bbaa47f8330333c3cd8c122fef41eba124e6040ce44a64f9"
+    },
+    {
+      "role": "retained_original_model_157_quality_r1",
+      "report": "config/glm53-index-wmma-isa-frozen157.json",
+      "report_sha256": "75943d99a05d77fc5a6c1386ccff91dff4042050b8dfe4af104425833c5ec473",
+      "binary_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+      "frozen_plan": "run/glm53-index-wmma-quality-20261009-r1/plan.json",
+      "frozen_plan_sha256": "1d55439da1fafa0d493eeed8b193e6c5e24f9338bff57b49f9a9ce4695787923"
+    }
+  ],
+  "limits": [
+    "The comparison verifies kernel bytes and metadata, not 128K/256K occupancy or timing.",
+    "The unchanged score kernel does not prove the entire executables have equal model behavior.",
+    "No new performance or numerical qualification follows from static ISA parity."
+  ]
+}

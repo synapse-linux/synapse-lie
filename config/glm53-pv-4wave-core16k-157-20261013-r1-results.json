@@ -1,0 +1,70 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 15.107531635957457,
+      "prefill_tps": 481.9086032540062
+    },
+    "control": {
+      "decode_tps": 15.10434512469484,
+      "prefill_tps": 468.02957821099926
+    }
+  },
+  "archive_bytes": 22740,
+  "archive_sha256": "ba3ac1a781a0b651401894bda043cd329ff18b97466cb228d43dd58fc373bc19",
+  "candidate_binary_sha256": "72a05e4f3dfc3c93c86ceb34ecf8dfa3f6d53f0123649f85b190c7879d1d281c",
+  "candidate_delta_percent": {
+    "decode_percent": 0.02109665289233842,
+    "prefill_percent": 2.965416223491313
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "collection_sha256": "c48eebbb3b97101b615c238e7ee0b109703c8de2af6820d65e8a9408c7b7f079",
+  "control_binary_sha256": "456ed80e7b76779d2af53fb28c4b9418624e5337fa79dd67f58e3fb4984194f0",
+  "decision": "Select LIE_GLM53_PV_4WAVE_SPLIT4 for batched prefill in KyojinCandidate and turn PV_OSPLIT2 off there. Both candidate PP samples exceed both controls; same-window aggregate improves 2.965%. Decode dispatch is unchanged and measured AR TG is flat. Keep generic default OFF. Longer-context composition remains unqualified.",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": "Original antirez GLM Q2 physical16K C1/chunk2048/TG128/cache0/noMTP, ABBA two requests per arm",
+  "independent_review_passed": true,
+  "limits": "Two requests per arm at physical16K; no statistical or long-context qualification. Cross-arm output IDs match here but are only a numerical diagnostic. Static codegen resource counts do not prove GPU occupancy or the mechanism of gain.",
+  "numerical_diagnostic": {
+    "cross_arm_output_ids_equal": true,
+    "output_id_sha256": "8de26a310e6f7f030ae9e6ca5fe934992275675bfb8835740e22caaffd577cd2",
+    "output_tokens_per_request": 128
+  },
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "plan_sha256": "122eb06cedfb4af806b27cf2413225f5b26dddf32bbbffb62772a45d4edc0d39",
+  "quality_gate_used": false,
+  "release_sha256": "6ae51534c317cf50accecdffcd4fda5ac6991dd95942b3f707ff42e1d325b9af",
+  "remote_runner_exit_code": 0,
+  "review_exit_code": 0,
+  "run_id": "glm53-pv-4wave-core16k-157-20261013-r1",
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 15.101969133886163,
+      "prefill_tps": 482.20691316792227
+    },
+    "candidate-b": {
+      "decode_tps": 15.113098237206794,
+      "prefill_tps": 481.61066220160905
+    },
+    "control-a": {
+      "decode_tps": 15.114251563630933,
+      "prefill_tps": 469.2013634057456
+    },
+    "control-b": {
+      "decode_tps": 15.094451663344987,
+      "prefill_tps": 466.86363127698996
+    }
+  },
+  "schema": "synapse-lie.glm53-pv-4wave-core16k-result.v1",
+  "source_commit": "f67a7db6",
+  "strong_closure_sha256": "b40a533abfd1b266ef7b3df44b2fba5a44de8330c89b4eb08c96df0f45669a57"
+}

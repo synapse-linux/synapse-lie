@@ -1,0 +1,21 @@
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate
+[ 13%] Built target lie_glm53_qwen_quant
+[ 60%] Built target lie_glm53
+[ 73%] Built target lie_glm53_qwen_mmq
+[ 86%] Built target lie_glm53_gpu
+[ 93%] Building C object CMakeFiles/test_glm53_numeric_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_numeric_gpu.c.o
+[100%] Linking HIP executable test_glm53_numeric_gpu
+[100%] Built target test_glm53_numeric_gpu
+[ 13%] Built target lie_glm53_qwen_quant
+[ 60%] Built target lie_glm53
+[ 73%] Built target lie_glm53_qwen_mmq
+[ 86%] Built target lie_glm53_gpu
+[ 93%] Building C object CMakeFiles/test_glm53_kda_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_kda_gpu.c.o
+[100%] Linking HIP executable test_glm53_kda_gpu
+[100%] Built target test_glm53_kda_gpu
+[ 77%] Built target lie_glm53
+[ 88%] Building C object CMakeFiles/test_glm53_mmq_layout.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_mmq_layout.c.o
+[100%] Linking C executable test_glm53_mmq_layout
+[100%] Built target test_glm53_mmq_layout

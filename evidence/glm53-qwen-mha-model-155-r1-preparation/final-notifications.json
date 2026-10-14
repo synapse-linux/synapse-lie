@@ -1,0 +1,59 @@
+{
+  "threads": [
+    "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+    "01a0fb43-105f-7bc3-98b8-84d12528db0d",
+    "01a0fb73-1367-7313-b771-6e721a4155bc"
+  ],
+  "prompt": "Chiusura finale .155 modello MHA7d59c47f: child/runner/analyzer0,CPU93.375C. Stesso2048\u2192128: PP12.054\u21928.007s (169.898\u2192255.774t/s,+50.546% diagnostico); attenzione4.048\u2192.192s,+.198s espansioneKV. TG14.362s,105 IDs uguali poi drift; qualit\u00e0 aperta. SetupHostRegister7.104\u219217.462s, job35.604\u219241.632s: regressione conservata. Release18:38:22.138001/SHA c3e94d69,collectionc8e59c4c,strong18:38:40.537235 verificano530fonti,modello6stats,processi/gruppo assenti,KFDempty,originale52:110474256free. OWN GPU/lease/job/waiter NONE su ogni host; owner .155 persistente. Nessuna promozione performance/qualit\u00e0.",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f71e-b42a-7f80-b04b-780e3c4bd45c\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb43-105f-7bc3-98b8-84d12528db0d\"}"
+          }
+        ],
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"threadId\":\"01a0fb73-1367-7313-b771-6e721a4155bc\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  ]
+}

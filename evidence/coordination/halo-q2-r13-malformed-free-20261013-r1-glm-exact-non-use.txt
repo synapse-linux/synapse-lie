@@ -1,0 +1,9 @@
+EXACT NON USE .157 for halo-q2-r13-malformed-free-20261013-r1 ONLY.
+Frozen Q2 plan SHA256: 93223475ca3a28e62844296113bc12d4c3708471807112841e266cee355a655d.
+Owner role: isolated Synapse LIE GLM-5.3-Flash original-Q2 process, worktree feature/glm53-dsa-decode-split. This declaration speaks only for this GLM process.
+
+I read and hash-verified the frozen plan. My preceding glm53-iq2-pair-bn128-core16k-157-20261013-r1 window is strongly closed, with strong SHA256 930d645ef1c1159daae122ee019e2022d2e15ba5a9cb91e3a15766e07c6b09c1 and five-FD release SHA256 6ce799703f523c7e30586911387a3857eaff3a9ece4b3001b6f775cb4da24940; independent external verification passed. I have no .157 stage, job, GPU client, FD, lease, waiter, reservation or conflicting window.
+
+I will not stage, build, run, access the .157 GPU/model, acquire any .157 FD/lease, create a waiter or reserve .157 from Q2 acquisition of all five original FDs before stage through its two GPU-masked build-info preflights, exactly two saved Qwen Q2 C1 R13 job142 free-generation requests (F32 then residual WMMA), bounded CPU tokenizer-prefix decode, collection/hash, independent review, owned workload/process-group retirement and strong closure while retaining five FDs, release of those FDs, external keeper verification and final GLM notice. I will continue local, GPU-masked or read-only work only.
+
+This declaration covers this exact r1 plan and no future Q2 or GLM window. It is not GPU admission or a future grant.

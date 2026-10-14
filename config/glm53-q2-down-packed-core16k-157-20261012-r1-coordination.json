@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {},
+  "plan_sha256": "816e65e23849e0e4ec721a52491c02a6638b75044dcffbdac63cc3ff4f2b71cb",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: test each GLM optimization on .157 when free, including small gains; isolate each prefill or decode increment. This window measures LIE_GLM53_Q2_DOWN_PACKED_PIPELINE at 16K BAAB with all other GLM switches identical.",
+    "explicit": true,
+    "plan_sha256": "816e65e23849e0e4ec721a52491c02a6638b75044dcffbdac63cc3ff4f2b71cb",
+    "run_id": "glm53-q2-down-packed-core16k-157-20261012-r1"
+  }
+}

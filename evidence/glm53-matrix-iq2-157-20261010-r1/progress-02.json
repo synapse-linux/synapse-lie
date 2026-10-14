@@ -1,0 +1,6 @@
+{
+  "at": "2026-10-10T06:41:42.826974+00:00",
+  "exit_code": 0,
+  "stdout": "[{\"file\": \"01-parent-16k.bench.jsonl\", \"pp_tps\": 261.57690790562145, \"tg_tps\": 11.818735047125703, \"pp_ns\": 62635498413, \"tg_ns\": 10830262248, \"total_ns\": 245976265485, \"ready\": {\"event\": \"core_ready\", \"load_to_ready_ns\": 205524317}, \"output_tokens\": 128, \"prefill_calls\": 8}]\n",
+  "stderr": ""
+}

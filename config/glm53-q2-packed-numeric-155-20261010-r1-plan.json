@@ -1,0 +1,39 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-q2-packed-numeric-155-20261010-r1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "9c9f974574287e4b6e6250a66b26b53889d3ab8abd51a276a3927d57e332bcce",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 300,
+  "command": [
+    ".deps/glm53-q2-packed-pipeline-20261010-r1/test_glm53_numeric_gpu",
+    "--compact-experts-wide-only"
+  ],
+  "executable_sha256": "234b69ece3a795c80105f5bcb4774515efadf7ef0f1f1fd8f789150eaae65dde",
+  "environment": {},
+  "models": {},
+  "host_checks": [],
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "scope": "Existing T1024 and T2048 compact-expert GPU operator fixtures exercise the new Q2 down packed pipeline. Skip unchanged T1/T8/T33/T65 while preserving synthetic bytes. Full guards/maps/finite and sampled software-half/FP64 dots; IQ2 fused/separate comparison is unchanged. The original-model performance run has already completed independently. No model, .157 use, task-quality verdict or correctness-based performance veto.",
+  "source": {
+    ".deps/glm53-q2-packed-pipeline-20261010-r1/CMakeCache.txt": "c00d1151da3c3fd59318a4b768c6a14197c800ff503268701ec256d825dc6607",
+    ".deps/glm53-q2-packed-pipeline-20261010-r1/test_glm53_numeric_gpu": "234b69ece3a795c80105f5bcb4774515efadf7ef0f1f1fd8f789150eaae65dde",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-q2-packed-pipeline-build-20261010-r1/build.json": "09f5e47fb83282ce7e02a3d37d34f2791a1385b8efec6ab15e90d4e2d886629a",
+    "src/models/glm53/qwen_routed.hip.cpp": "2294b1f061dd1c9456e5885940ad0dc752e667b60eb51d5811e653fe44a705a7",
+    "src/models/glm53/qwen_routed_body.hip.inc": "b9ca3945e9089337fe44fd0cff2d0d507c906b7fec52cfb9bede4139fc9c79e2",
+    "tests/glm53_numeric_gpu.c": "1d2a189a67e14e67b9fb8aa40a6d89035a9bbcba89a7e3231d8c29e2c2096f48",
+    "tests/glm53_routed_gpu.inc": "29b572c53777f53cd139ea790e0eaf3e13947f1312b60f6e6257a16c1bad498c",
+    "tools/run-glm53-gpu-155.py": "ea61a0c37ff00aa0094a44e38a20c26deb2a8f062a7df896cc6c5d8e89e894cf",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73"
+  },
+  "quality_policy": "Numerical operator evidence only; no automatic task-quality verdict. Preserve actual exit and all failures.",
+  "recorded_at": "2026-10-10T14:54:18.628730+00:00"
+}

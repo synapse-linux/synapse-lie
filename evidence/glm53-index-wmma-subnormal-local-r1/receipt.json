@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-10-09 21:28:12 UTC",
+  "scope": "Synthetic F16-subnormal bounded-WMMA top-512 gate, prepared offline only",
+  "commands": [
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-candidate-diag-local --target test_glm53_index_wmma_gpu -j 8",
+      "exit_code": 0,
+      "result": "gfx1151 HIP object and executable linked"
+    },
+    {
+      "command": "python3 half-rounded winner/challenger/cutoff algebra assertion",
+      "exit_code": 0,
+      "winner": 0.003200531005859375,
+      "challenger_without_subnormal": 0.002880096435546875,
+      "challenger_f32": 0.0044803619384765625,
+      "cutoff": 0.0031972482330322265
+    },
+    {
+      "command": "ctest --test-dir .deps/glm53-index-candidate-diag-local --output-on-failure -R '^(glm53_index_depth_trace_analysis|glm53_index_plan|glm53_batch_graph)$'",
+      "exit_code": 0,
+      "passed": 3,
+      "total": 3
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "sha256": {
+    "tests/glm53_index_wmma_gpu.hip.cpp": "55080cda2a70d3a2e130df23da089ff799e6883923f8f1903dc073ddad358971",
+    "docs/GLM53-INDEX-WMMA-NUMERIC.md": "28f97431b09b9d26ea20d7eaefed683dc9fcd7c86cd7207e05c3d66efa62d13d",
+    ".deps/glm53-index-candidate-diag-local/test_glm53_index_wmma_gpu": "863e8f5be421c31ce6af49f8f476197d4945c5f24fff552c52adac5d8d58b69a"
+  },
+  "gpu_fixture_run": false,
+  "model_run": false,
+  "performance_result": null,
+  "quality_result": null
+}

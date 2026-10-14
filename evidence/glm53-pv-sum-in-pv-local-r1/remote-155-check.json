@@ -1,0 +1,13 @@
+{
+  "schema": "synapse-lie.glm53-readonly-connectivity.v1",
+  "observed_utc": "2026-10-09 08:56:01 UTC",
+  "host": "192.168.5.155",
+  "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=3 -o StrictHostKeyChecking=yes paperboy@192.168.5.155 true",
+  "default_sandbox_exit_code": 255,
+  "default_sandbox_stderr": "socket: Operation not permitted; ssh: connect to host 192.168.5.155 port 22: failure",
+  "read_only_escalated_exit_code": 255,
+  "read_only_escalated_stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+  "remote_process_started": false,
+  "gpu_opened": false,
+  "fixture_run": false
+}

@@ -1,0 +1,96 @@
+{
+  "all_checks_pass": false,
+  "checks": {
+    "bundle_1_cmp_exit_zero": true,
+    "current_and_saved_source_.deps/glm53-qwen-quant-kernels-v2/common.hpp": true,
+    "current_and_saved_source_.deps/glm53-qwen-quant-kernels-v2/vecdotq.hpp": true,
+    "current_and_saved_source_.deps/glm53-qwen-quant-kernels-v2/vector.inc": true,
+    "current_and_saved_source_.deps/glm53-qwen-quant-kernels-v2/vendors/hip.h": true,
+    "current_and_saved_source_src/models/glm53/qwen_quant.hip.cpp": true,
+    "device_object_sha256_matches": true,
+    "embedded_bundle_0_differs_from_sidecar": true,
+    "embedded_bundle_1_equals_sidecar": true,
+    "executable_sha256_matches": true,
+    "fatbin_sha256_matches": true,
+    "gfx1151_bundle_count_matches": true,
+    "native_dot4_count_two": true,
+    "no_spill_or_allocated_lds": false,
+    "q8_metadata_present": true,
+    "q8_one_row_symbol_present": true,
+    "rdna3_and_rdna35_defined": true,
+    "weight_address_mad_present": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "llvm-objcopy",
+        "--dump-section",
+        ".hip_fatbin=/tmp/glm53-q8-codegen-w_c0ulze/fatbin.bin",
+        ".deps/glm53-mmq-candidate/synapse-lie-bench",
+        "/tmp/glm53-q8-codegen-w_c0ulze/executable-copy"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "cmp",
+        "-s",
+        "/tmp/glm53-q8-codegen-w_c0ulze/bundle0.co",
+        ".deps/glm53-mmq-candidate/synapse-lie-bench.1.hipv4-amdgcn-amd-amdhsa--gfx1151"
+      ],
+      "exit_code": 1
+    },
+    {
+      "argv": [
+        "cmp",
+        "-s",
+        "/tmp/glm53-q8-codegen-w_c0ulze/bundle1.co",
+        ".deps/glm53-mmq-candidate/synapse-lie-bench.1.hipv4-amdgcn-amd-amdhsa--gfx1151"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "llvm-nm",
+        "/tmp/glm53-q8-codegen-w_c0ulze/bundle1.co"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "llvm-objdump",
+        "-d",
+        "--disassemble-symbols=_ZN10glm53_qwenL17mul_mat_vec_q_moeILNS_9ggml_typeE8ELi1ELb0EEEvPKvS3_PKiPfjjjjjjjjjS3_",
+        "/tmp/glm53-q8-codegen-w_c0ulze/bundle1.co"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "llvm-readobj",
+        "--notes",
+        "/tmp/glm53-q8-codegen-w_c0ulze/bundle1.co"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/opt/rocm/llvm/bin/clang++",
+        "-x",
+        "hip",
+        "--offload-arch=gfx1151",
+        "-dM",
+        "-E",
+        "-I.deps/glm53-qwen-quant-kernels-v2",
+        "-"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "date_utc": "2026-10-09T18:13:02.905246+00:00",
+  "failure_explanation": "The first metadata parser searched only after the kernel name; the group-segment field precedes the name in llvm-readobj output.",
+  "note": "Bundle 0 cmp exit 1 is expected: it is a different translation unit. Bundle 1 is byte-identical to the retained sidecar. The saved r1/r2 candidate binary remains unavailable.",
+  "schema": "synapse-lie.glm53-q8-gfx1151-codegen-validation.v1",
+  "scope": "Offline source, fatbin and gfx1151 code object audit. No GPU or model run.",
+  "validation_runner_exit_code": 1
+}

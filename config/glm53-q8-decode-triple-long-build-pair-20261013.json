@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "build_profile": "cmake/glm53/KyojinCandidate.cmake",
+  "build_profile_sha256": "d02a392ae0b19e112aefe4504b1cb8ac2bf29da107e9799e8e699980f091ff94",
+  "original_model_performance_measured": false,
+  "pair": {
+    "candidate": {
+      "binary": "run/glm53-q8-decode-triple-long-local-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-q8-decode-triple-k8192-16384-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg6f990e7ba8d1",
+      "build_info_exit": 0,
+      "bytes": 3454856,
+      "sha256": "47a7056ebf82296accbfd9aca1ef8bae880a6bb324d8a8cd06242b4aaac8fda1"
+    },
+    "control": {
+      "binary": "run/glm53-q2-down-bn64-packed-local-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg4085ef2bd1e0",
+      "build_info_exit": 0,
+      "bytes": 3445648,
+      "sha256": "48adac0059eb033ee4090bf7624984dab85d8d84372d58aadc403b59152468a3"
+    },
+    "effective_option_delta": {
+      "LIE_GLM53_Q8_DECODE_TRIPLE_LONG": [
+        "OFF",
+        "ON"
+      ]
+    }
+  },
+  "phase": "one-token AR decode Q8_0/Q8_1 K8192/K16384 only; prefill and K4096 unchanged",
+  "schema": "synapse-lie.glm53-q8-decode-triple-long-core16k-build.v1",
+  "source_commit": "c612fcfa",
+  "static_audit": "evidence/glm53-q8-decode-triple-long-local-20261013/static-device-audit.json"
+}

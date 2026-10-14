@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-bf16-index-group8-local-r1/test_glm53_numeric_gpu",
+    "--hc-full-only"
+  ],
+  "environment": {},
+  "instrumentation": "none",
+  "exit_code": 0,
+  "guard_reason": null,
+  "cpu_peak": 55.25,
+  "finished": "2026-10-10T03:59:42.606984+00:00"
+}

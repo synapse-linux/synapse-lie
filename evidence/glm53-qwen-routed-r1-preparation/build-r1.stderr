@@ -1,0 +1,9 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed.hip.cpp:24:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed_body.hip.inc:128:18: error: unused variable 'kKQuant' [-Werror,-Wunused-variable]
+  128 |   constexpr bool kKQuant = kType == WeightType::kQ4_K || kQ5K;
+      |                  ^~~~~~~
+1 error generated when compiling for gfx1151.
+make[3]: *** [CMakeFiles/lie_glm53_qwen_routed.dir/build.make:78: CMakeFiles/lie_glm53_qwen_routed.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed.hip.cpp.o] Error 1
+make[2]: *** [CMakeFiles/Makefile2:432: CMakeFiles/lie_glm53_qwen_routed.dir/all] Error 2
+make[1]: *** [CMakeFiles/Makefile2:511: CMakeFiles/test_glm53_numeric_gpu.dir/rule] Error 2
+make: *** [Makefile:225: test_glm53_numeric_gpu] Error 2

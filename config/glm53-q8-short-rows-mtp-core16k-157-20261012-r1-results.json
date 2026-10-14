@@ -1,0 +1,132 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_calls": 142,
+      "decode_tps": 6.414983090463913,
+      "mtp_accepted_tokens": 114,
+      "mtp_drafted_tokens": 424,
+      "prefill_tps": 418.861431600604
+    },
+    "control": {
+      "decode_calls": 142,
+      "decode_tps": 6.214798712185394,
+      "mtp_accepted_tokens": 114,
+      "mtp_drafted_tokens": 418,
+      "prefill_tps": 418.92434997563697
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": 3.2210919057767073,
+    "prefill_tps": -0.015019030294283198
+  },
+  "collection_artifact_count": 46,
+  "collection_artifacts_verified": true,
+  "collection_sha256": "343206e44f6cd812bdea0b7c8d0550e82b19cfba26dfcd23259e1b0e0b084386",
+  "decode_comparison_valid": true,
+  "external_check": {
+    "collection_sha256": "343206e44f6cd812bdea0b7c8d0550e82b19cfba26dfcd23259e1b0e0b084386",
+    "groups": 8,
+    "kfd_empty": true,
+    "model_unchanged": true,
+    "original_leases_free": true,
+    "owned_identities": 8,
+    "passed": true,
+    "ports_free": [
+      8000,
+      19880
+    ],
+    "release_sha256": "c620a50881bc11af8be8f3962b6835e87de03d4b92a44e47393783445d5e232b",
+    "run_id": "glm53-q8-short-rows-mtp-core16k-157-20261012-r1",
+    "scans": 2,
+    "strong_sha256": "a5bf78d3eb743c8a98418c5b674fd94644a05cb2e0cd8ff23110a66aad1845ea"
+  },
+  "external_check_exit_code": 0,
+  "geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "mode": "mtp",
+    "mtp_draft_tokens": 3,
+    "prompt_tokens": 16384,
+    "tg": 128,
+    "users": 1
+  },
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "20a91ef1e23d84eb19ecfa944123569486c68f83fd5ed8d13716ae12b4fc9c5a",
+  "interpretation": "The original GLM Q2 MTP 16K BAAB comparison shows +3.221% end-to-end decode with original-Q8 dense short-row sharing. Prefill is unchanged (-0.015%). Both arms emit 128 and accept 57 drafted tokens per request; the candidate drafts 212 versus 209, so work is not identical and the rate difference is not an isolated kernel-time speedup. Output IDs are stable within arms and differ at four late positions across arms. Task quality remains unassessed; numerical divergence is diagnostic, not a performance veto. Two samples per arm and one context point.",
+  "order": [
+    "candidate-a",
+    "control-a",
+    "control-b",
+    "candidate-b"
+  ],
+  "output_ids_cross_arm_first_mismatch": 122,
+  "output_ids_cross_arm_mismatch_count": 4,
+  "output_ids_exact_within_arms": true,
+  "plan_sha256": "ad39619a88429d4d20ebc76c5f35979553d6e8ed187d401b0832138255a826d1",
+  "quality_gate_used": false,
+  "release_sha256": "c620a50881bc11af8be8f3962b6835e87de03d4b92a44e47393783445d5e232b",
+  "run_id": "glm53-q8-short-rows-mtp-core16k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "c625c9f5223349579264d7ff6f6ff98d54637a6f3641a9d1251726a6eef53a0f",
+      "decode_calls": 71,
+      "decode_ns": 19823378454,
+      "decode_tps": 6.457022464511941,
+      "finish": "length",
+      "first_token_ns": 40497956972,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 212,
+      "output_tokens": 128,
+      "prefill_ns": 38967857871,
+      "prefill_tps": 420.4490802198553,
+      "total_ns": 60383468201
+    },
+    "candidate-b": {
+      "bench_sha256": "fb9be0429207228d37af225c9a2af6c3727d3ef0a4a2cfeb39221313dc3dc0d8",
+      "decode_calls": 71,
+      "decode_ns": 20083195950,
+      "decode_tps": 6.373487582288914,
+      "finish": "length",
+      "first_token_ns": 40842476382,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 212,
+      "output_tokens": 128,
+      "prefill_ns": 39263264710,
+      "prefill_tps": 417.2857280466324,
+      "total_ns": 60985948614
+    },
+    "control-a": {
+      "bench_sha256": "773000d1d76009f490c2ba9926f3fe4581bdbcbd4640dd5c481f1583ac76a702",
+      "decode_calls": 71,
+      "decode_ns": 20599544080,
+      "decode_tps": 6.213729755517968,
+      "finish": "length",
+      "first_token_ns": 40654283637,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 209,
+      "output_tokens": 128,
+      "prefill_ns": 39118151214,
+      "prefill_tps": 418.83369974131926,
+      "total_ns": 61313878149
+    },
+    "control-b": {
+      "bench_sha256": "c484ff03e18c4dd37a4bbc7efe247cf8eaee57d6102c746346bb6340029612cb",
+      "decode_calls": 71,
+      "decode_ns": 20592457762,
+      "decode_tps": 6.21586803670434,
+      "finish": "length",
+      "first_token_ns": 40818623538,
+      "mtp_accepted_tokens": 57,
+      "mtp_drafted_tokens": 209,
+      "output_tokens": 128,
+      "prefill_ns": 39101221811,
+      "prefill_tps": 419.01503945820014,
+      "total_ns": 61449883989
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-short-rows-mtp-core16k-result.v1",
+  "strong_closure_sha256": "a5bf78d3eb743c8a98418c5b674fd94644a05cb2e0cd8ff23110a66aad1845ea",
+  "workload_exit_code": 0
+}

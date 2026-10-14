@@ -1,0 +1,7 @@
+The user wants a detailed analysis plus a long fictional narrative, 2000+ words. Write it.</think># Analysis and Narrative: The Seventeen-Team District Review
+
+## Part I: Analysis of the Project Notes
+
+The reference notes describe a large, systematic civic-infrastructure review spanning 47 districts (district 0 through district 47, with the final entries truncated in the source material). The structure is highly regular, and that regularity is itself the most important thing to understand about the project.
+
+**The assignment pattern.** Seventeen teams (team 1 through team 17) are rotated across the districts in a strict

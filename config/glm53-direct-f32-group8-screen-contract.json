@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-direct-f32-group8-screen.v1",
+  "host": "192.168.5.155",
+  "scope": "Original F32 K4096/M288 router projection, 2048 synthetic tokens, read-only host-mapped weights; no original-model rate",
+  "baseline": "direct_group<0,4>",
+  "candidate": "direct_group<0,8> only for original F32 K4096/M288 with tokens >= 8",
+  "quality_gate": "Each binary must compare every F32 output byte to the original per-token GPU projection, including the full 2048-token mapped-weight case; candidate also passes the existing ragged direct-batch fixture.",
+  "performance_gate": "If the candidate median of nine calls is at least 5% faster than the first group4 control with clean closure, repeat group4 in a third .155 window and compare against both controls. Otherwise stop before original-model work.",
+  "model_gate": "Only a passing component screen justifies a separate original-model 16K full-F32 quality and canonical long-context PP/TG plan. Static resource changes and synthetic timings cannot be reported as model improvement.",
+  "default": "OFF"
+}

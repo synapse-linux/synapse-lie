@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T01:31:34.122807+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "cpu_celsius": [
+    54.5
+  ],
+  "disk_available_bytes": 75238092800,
+  "exit_code": 0,
+  "host": "192.168.5.155",
+  "kfd_clients": [],
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "mem_available_bytes": 115449806848,
+  "previous_registry_sha256": "300f43584c2b89c9faf887462bb0a487f857e4bdfab7f5e51dd4536610ff3482",
+  "previous_run_id": "glm53-index-candidate-count-model128k-155-20261010-r1",
+  "previous_strong_closure_sha256": "65e1fa71235b274dae9e2dc2e991558d68177c7b42bd70e2ea90050c026ff540",
+  "schema": "synapse-lie.glm53-gpu155-readiness.v1",
+  "scope": "Read-only preflight for paired cap1024/cap256 128K-shaped synthetic kernel fixture."
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "synapse-lie.glm53-routed-preparation-ceiling-check.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Read-only local trace/source audit; no GPU, remote build or model access",
+  "checks": [
+    {"name": "extract six kernel sums and complete prefill kernel sum from saved trace", "exit_code": 0},
+    {"name": "verify source hashes, call counts and derived subtotals", "exit_code": 0},
+    {"name": "git diff --check", "exit_code": 0}
+  ],
+  "result": "The four measured preparation kernels total 595088004 ns against 18068968065 ns for the paired IQ2 and Q2 down bodies in this saved 16K trace."
+}

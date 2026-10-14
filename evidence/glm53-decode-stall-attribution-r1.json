@@ -1,0 +1,22 @@
+{
+  "schema": "synapse-lie.glm53-decode-stall-validation.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline saved ROCm trace and pinned-source reanalysis; no model read, new GPU run, remote build, .157 operation or amended benchmark.",
+  "audit": "config/glm53-decode-stall-attribution.json",
+  "commands": [
+    {
+      "command": "python3 inline SHA256/CSV step-boundary/long-dispatch/stage-duration verifier",
+      "exit_code": 0,
+      "result": "Seven source hashes, 128 complete decode steps, exactly three dispatches over 10 ms, their dispatch IDs/steps, saved stage totals and unchanged executor decode time matched."
+    },
+    {
+      "command": "python3 -m json.tool config/glm53-decode-stall-attribution.json >/dev/null",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "limits": "The trace identifies device dispatch intervals but has no page-residency, cache-miss, fault or power counters. Subtracting any call is only diagnostic arithmetic; all original TG/PP observations and output IDs remain unchanged. The one-token paired-head proposal has no GPU qualification."
+}

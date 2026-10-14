@@ -1,0 +1,17 @@
+{
+  "at": "2026-10-10T16:53:09.779243+00:00",
+  "thread_id": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+  "source": "https://learn.chatgpt.com/docs/app-server#steer-an-active-turn",
+  "new_thread_created": false,
+  "turn_interrupt_called": false,
+  "owner_status": {
+    "type": "idle"
+  },
+  "delivery_method": "codex queue (owner not active)",
+  "accepted": {
+    "exit_code": 0,
+    "stdout": "Queued message 01a126bb-9467-74a0-966b-b2b56458af96 for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.\n",
+    "stderr": ""
+  },
+  "message": "START glm53-q8-pipeline-157-20261010-r2 SHA dacbc7a1a3f10d8c21c87296f42de53c7baf42655d4e633f69212299e4d19761. All3 exact NON USE read/retained; original5FD acquired BEFORE stage. One new r2 candidate core request at fixed physical2K/C1/chunk2048/TG128/cache0; no control or r1 rerun. Full keeper scope through collection/hash/CPU review/strong workload closure/release5FD/external check/all3 notices. No future grant. Admission {\"event\":\"window_admit\",\"owner\":\"synapse-lie-glm\",\"label\":\"glm53-q8-pipeline-157-20261010-r2\",\"at\":\"2026-10-10T16:52:55.906833+00:00\",\"boot_id\":\"be3e89fd-955b-47a4-a385-11c3ad98bb78\",\"plan_sha256\":\"dacbc7a1a3f10d8c21c87296f42de53c7baf42655d4e633f69212299e4d19761\",\"supervisor\":{\"pid\":723267,\"state\":\"R\",\"pgrp\":723264,\"start\":21080870},\"receipt\":\"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-pipeline-157-20261010-r2/evidence/admission.json\"}\n"
+}

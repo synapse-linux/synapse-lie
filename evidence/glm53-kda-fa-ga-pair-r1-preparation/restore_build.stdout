@@ -1,0 +1,33 @@
+[  6%] Built target lie_glm53_qwen_quant
+[  8%] Built target lie_glm53_bf16_matrix
+[  8%] Built target lie_glm53_router_matrix
+[  9%] Built target lie_vision
+[ 11%] Built target lie_flow
+[ 20%] Built target lie_retention
+[ 25%] Built target lie_state
+[ 37%] Built target lie_glm53
+[ 40%] Built target lie_sampling
+[ 48%] Built target lie_glm53_bench_native
+[ 50%] Built target lie_inference
+[ 53%] Built target lie_glm53_qwen_latent
+[ 61%] Built target lie_glm53_qwen_dense
+[ 61%] Built target lie_glm53_kda_chunk
+[ 59%] Built target lie_glm53_qwen_mha
+[ 61%] Built target lie_glm53_qwen_mmq
+[ 64%] Built target lie_glm53_qwen_routed
+[ 70%] Built target lie_store
+[ 74%] Built target lie_glm53_gpu
+[ 88%] Built target lie_core
+[ 88%] Building C object CMakeFiles/lie_glm53_executor.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/session.c.o
+[ 90%] Linking HIP static library liblie_glm53_executor.a
+[ 90%] Built target lie_glm53_executor
+[ 95%] Built target lie_glm53_provider
+[ 95%] Linking HIP executable synapse-lie-bench
+[100%] Built target synapse-lie-bench
+[ 84%] Built target lie_glm53
+[ 92%] Building C object CMakeFiles/test_glm53_batch_graph.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_batch_graph.c.o
+[ 92%] Building C object CMakeFiles/test_glm53_batch_graph.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/session.c.o
+[100%] Linking C executable test_glm53_batch_graph
+[100%] Built target test_glm53_batch_graph
+[ 84%] Built target lie_glm53
+[100%] Built target test_glm53_batch_layout

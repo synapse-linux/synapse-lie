@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 1,
+  "operation": "documentation updater",
+  "failure": "SyntaxError: unexpected character after line continuation character",
+  "cause": "Double-backslash escaped apostrophe inside a Python raw script",
+  "before_any_file_write": true,
+  "GPU_run": false,
+  "numerical_rejection": false,
+  "no_GPU_replay": true
+}

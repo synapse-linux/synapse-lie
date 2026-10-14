@@ -1,5 +1,14 @@
 # Backend evolution — bootstrap, then requirement-driven refactoring
 
+## GLM53 canonical provider integration
+
+The optional GLM53 provider now links both product clients to the current C17
+core. It does not link the frozen benchmark core or the Gufo executor. See
+[the integration contract](GLM53-CORE-INTEGRATION.md) for build, capability
+refusals and pending original-weight qualification. Numerical ports retain
+their upstream provenance and MIT notices.
+
+
 The destination is **an autonomous Synapse LIE inference backend**, primarily in
 C. The user also permits an initial embedded Gufo adapter to establish real
 inference before completing that reimplementation. This supersedes the previous

@@ -1,0 +1,95 @@
+{
+  "schema": "synapse-lie.glm53-existing-bench-input.v1",
+  "at": "2026-10-07T21:34:42.639526+00:00",
+  "program": "synapse-lie-bench",
+  "workload": "existing benchmark project notes and substantial prose",
+  "benchmark_source_sha256": "6cd6dc9bf03bd60936c87f7ea398fb9f9f864961c1478ade1d610ee750412b93",
+  "tokenizer_sha256": "a8c5b4abd252bee84603fad6173fcc8b0ed0c25bfb6160c4de86204cbe95599f",
+  "model": "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stats": {
+    "st_dev": 2051,
+    "st_ino": 219741,
+    "st_size": 96505816384,
+    "st_mtime_ns": 1788618853720000000,
+    "st_ctime_ns": 1788618853720000000,
+    "st_atime_ns": 1791395604000000000
+  },
+  "physical_prompt_tokens": 2048,
+  "body_prefix_bytes": 10815,
+  "calibration_bound_bytes": 32768,
+  "prefix_tokens": 10,
+  "suffix_tokens": 2,
+  "template": "original GLM single-user Low",
+  "ordinary_user_specials": false,
+  "full_roundtrip": true,
+  "segmented_template_matches": true,
+  "probes": [
+    {
+      "body_bytes": 16384,
+      "physical_tokens": 3068,
+      "exit_code": 0,
+      "roundtrip": true
+    },
+    {
+      "body_bytes": 8191,
+      "physical_tokens": 1566,
+      "exit_code": 0,
+      "roundtrip": true
+    },
+    {
+      "body_bytes": 12287,
+      "physical_tokens": 2315,
+      "exit_code": 0,
+      "roundtrip": true
+    },
+    {
+      "body_bytes": 10239,
+      "physical_tokens": 1940,
+      "exit_code": 0,
+      "roundtrip": true
+    },
+    {
+      "body_bytes": 11263,
+      "physical_tokens": 2129,
+      "exit_code": 0,
+      "roundtrip": true
+    },
+    {
+      "body_bytes": 10751,
+      "physical_tokens": 2033,
+      "exit_code": 0,
+      "roundtrip": true
+    },
+    {
+      "body_bytes": 11007,
+      "physical_tokens": 2080,
+      "exit_code": 0,
+      "roundtrip": true
+    },
+    {
+      "body_bytes": 10879,
+      "physical_tokens": 2060,
+      "exit_code": 0,
+      "roundtrip": true
+    },
+    {
+      "body_bytes": 10815,
+      "physical_tokens": 2048,
+      "exit_code": 0,
+      "roundtrip": true
+    }
+  ],
+  "original_stop_preserved": true,
+  "token_id_padding": false,
+  "model_forward": false,
+  "gpu_access": false,
+  "performance_qualification": false,
+  "files": {
+    "user.txt": "a315055dff0a11c680bb2c36918bc5dadaeff9784fce803b04b87fca37df57a3",
+    "rendered.txt": "f03fd2c96b8fd8c8ae4bc38c2d464295b2e7046f0ca1040f732a3bd354264c89",
+    "physical-ids.json": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5",
+    "tokenizer.json": "0c605cdbb34c1af583789ae5d17a8e9fa01aa3619dfe5a257e81b8360f38d0a2"
+  },
+  "ids_little_endian_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+  "evidence_directory": "evidence/glm53-existing-bench-input-2048-r1"
+}

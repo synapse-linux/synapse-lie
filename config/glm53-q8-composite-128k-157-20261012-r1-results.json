@@ -1,0 +1,40 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate": {
+    "bench_sha256": "8bd185a77154019cb2746511f0f67ed6123655642c4178f09f663b8de83f889b",
+    "decode_ns": 10536264201,
+    "decode_tps": 12.148518446210895,
+    "first_token_ns": 343437348878,
+    "prefill_ns": 335640574886,
+    "prefill_tps": 390.51297669990726,
+    "total_ns": 354944023382
+  },
+  "candidate_exit_code": 0,
+  "closure": {
+    "collected_artifacts": 27,
+    "collection_sha256": "faea5256e85eece88ce14b23f4a6358ef57510891d698b67cc672f08415a1095",
+    "external_sha256": "383bdee3d454bfe6696b0cae7bee95f11ae2bccba597670b0d7353227dde6509",
+    "hash_mismatches": 0,
+    "release_sha256": "7f75c73d610f5ebc1e7aeafc611a8a2011c965e26f722db5cbb6b14fa5489e10",
+    "strong_sha256": "48f5fd797a8498bb0363e49f5adc62c0f3dab6b8083a563535a379da1f2e9970"
+  },
+  "control": {
+    "bench_sha256": "4426f3eb191dbfac1a7b98ceaf537582497db8640586fd2033f7ca4f3bf82fe6",
+    "decode_ns": 10955225882,
+    "decode_tps": 11.68392157119376,
+    "first_token_ns": 348957790414,
+    "prefill_ns": 337502432594,
+    "prefill_tps": 388.3586823140728,
+    "total_ns": 360898429139
+  },
+  "delta_percent": {
+    "decode_tps": 3.9763778983469056,
+    "prefill_tps": 0.5547177091543176
+  },
+  "interpretation": "One-shot 128K Q8 pipeline candidate: TG +3.98% versus saved control and PP +0.55% on identical prefill dispatch. A separate stage-reuse-only candidate already showed TG +3.16% versus that same control with unchanged decode dispatch, demonstrating temporal drift. A fresh Q8-OFF control is required before attributing the full +3.98% to Q8.",
+  "plan_sha256": "80bbf22accdec50a1e37c2ac439cdb80d9f07d11644c80161b5efbd0e487996d",
+  "review_exit_code": 0,
+  "run_id": "glm53-q8-composite-128k-157-20261012-r1",
+  "saved_control_run_id": "glm53-stage-highctx-128k-157-20261012-r1",
+  "schema": "synapse-lie.glm53-q8-composite-128k-result.v1"
+}

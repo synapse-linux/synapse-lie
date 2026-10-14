@@ -1,0 +1,9 @@
+[ 84%] Built target lie_glm53
+[ 92%] Linking C executable test_glm53_batch_graph
+[100%] Built target test_glm53_batch_graph
+[ 84%] Built target lie_glm53
+[ 84%] Linking C executable test_glm53_session_lifetime
+[100%] Built target test_glm53_session_lifetime
+[ 14%] Building C object CMakeFiles/test_glm53_executor_contract.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_routed_layout.c.o
+[ 28%] Linking C executable test_glm53_executor_contract
+[100%] Built target test_glm53_executor_contract

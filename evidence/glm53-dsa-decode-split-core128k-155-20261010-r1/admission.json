@@ -1,0 +1,29 @@
+{
+  "event": "admit",
+  "run_id": "glm53-dsa-decode-split-core128k-155-20261010-r1",
+  "at": "2026-10-10T09:38:54.526370+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 465719,
+    "start": 506686372,
+    "group": 465719,
+    "state": "R"
+  },
+  "plan_sha256": "bec289e445f8aa537bb7061e647349339715ea02c807fa6395ae1416a2096639",
+  "preflight": {
+    "at": "2026-10-10T09:38:54.526364+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_device": "/dev/kfd",
+    "render_devices": [
+      "/dev/dri/renderD128"
+    ],
+    "kfd_clients": [],
+    "cpu_celsius": [
+      45.5
+    ]
+  }
+}

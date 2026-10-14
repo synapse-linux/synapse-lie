@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "run_id": "glm53-hc-split-collapse-core16k-157-20261012-r3",
+  "plan_sha256": "9a747ba5558b67357da6f21cd7d3478b6f2afe7e134055170899d104f79fa35c",
+  "runtime_lease_barrier": true,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "user_authorization": {
+    "explicit": true,
+    "run_id": "glm53-hc-split-collapse-core16k-157-20261012-r3",
+    "plan_sha256": "9a747ba5558b67357da6f21cd7d3478b6f2afe7e134055170899d104f79fa35c",
+    "basis": "Direct user instruction: continue GLM optimization work and run benchmarks on .157 whenever it is free; isolate prefill/decode increments. The exact Q2 predecessor is strongly closed and the runtime five-FD barrier is mandatory. This window measures the decode-only mHC split/collapse fusion at 16K C1 ABBA; no future grant.",
+    "scope": "One matched original antirez GLM Q2 16K C1 ABBA measurement of the decode-only mHC fusion. Four requests, fixed physical IDs, candidate/control/control/candidate. No remote build, install, model conversion, tuning or future grant."
+  }
+}

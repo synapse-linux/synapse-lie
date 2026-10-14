@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "external_release_check_exit_code": 0,
+  "final_message_ids": {
+    "point": "01a132fd-abd0-7b52-8f2b-efb074b89874",
+    "q2": "01a132fd-a815-79f2-bb51-d64895635c78",
+    "qwen36": "01a132fd-abd1-7450-a9b4-cfc72840eb7b"
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "edcbf6c40c888db4d338838c3bad31ca3205b9b3df22be325dc85373fa1804b5",
+  "point_prior_notice_message_id": "01a132f9-5444-7e41-a26f-6f0c66988f95",
+  "q2_coordination_ack_message_id": "01a132fb-dc0f-7441-9ad2-7da56f4d499a",
+  "q2_notified": true,
+  "q2_prior_notice_message_id": "01a132f9-4e35-7f82-b1a0-1f04266c45c3",
+  "q2_read_ack_after_admission": false,
+  "qwen36_prior_notice_message_id": "01a132f9-503d-74c2-84ab-331ae2920c01",
+  "run_id": "glm53-iq2-lds-table-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "start_message_ids": {
+    "point": "01a132fa-6930-7f81-baa7-8c5f83e3aeba",
+    "q2": "01a132fa-62f7-7190-99fd-16e55d617294",
+    "qwen36": "01a132fa-5cee-76c0-a83d-cf6022190e6c"
+  },
+  "user_authorization": {
+    "basis": "Standing user request to improve GLM prefill using Kyojin mechanisms and benchmark GLM on .157 when free. Previous GLM window is strongly closed/released; read-only preflight found its registry release and KFD empty. Use documented user-authorized direct-admission peer-declaration bypass with runtime five-original-FD, KFD, registry and model checks; no future grant or prospective peer read ACK is claimed.",
+    "explicit": true,
+    "plan_sha256": "edcbf6c40c888db4d338838c3bad31ca3205b9b3df22be325dc85373fa1804b5",
+    "run_id": "glm53-iq2-lds-table-core16k-157-20261013-r1"
+  }
+}

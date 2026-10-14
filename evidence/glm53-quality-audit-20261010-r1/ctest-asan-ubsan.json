@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-quality-asan-r1",
+    "-R",
+    "^glm53_quality_(input|compare)_cpu$",
+    "--output-on-failure"
+  ],
+  "exit_code": 0,
+  "gpu_visibility": "masked",
+  "leak_detection": false,
+  "note": "Python analysis checks plus the unchanged sanitizer-built C input reader; no GPU inference."
+}

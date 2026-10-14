@@ -1,0 +1,9 @@
+{
+  "schema": "synapse-lie.glm53-profile-256k-preflight-attempt.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc_recorded": "2026-10-10T00:39:20.129385+00:00",
+  "scope": "First read-only preflight attempt; no GPU/model forward; original lease released in finally",
+  "actual_exit_code": 1,
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 21, in <module>\nAssertionError\n",
+  "interpretation": "An unlabeled assertion in the first one-off preflight script failed. A second diagnostic verified KFD, registry, prior closure, binary, input, both ROCm library digests and lease; a labeled fresh preflight then exited 0. The first failure is retained, not a GPU result."
+}

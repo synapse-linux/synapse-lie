@@ -1,0 +1,29 @@
+{
+  "event": "admit",
+  "run_id": "glm53-iq2-adaptive-core16k-155-20261010-r1",
+  "at": "2026-10-10T17:45:39.158021+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 758865,
+    "start": 509606835,
+    "group": 758865,
+    "state": "R"
+  },
+  "plan_sha256": "d0e2fa741208481bb398bfec90835aa816c984f047f4839fb30fc6270bd74e5b",
+  "preflight": {
+    "at": "2026-10-10T17:45:39.158013+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_device": "/dev/kfd",
+    "render_devices": [
+      "/dev/dri/renderD128"
+    ],
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.375
+    ]
+  }
+}

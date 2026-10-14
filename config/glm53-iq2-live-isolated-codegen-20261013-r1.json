@@ -1,0 +1,67 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "baseline_kernel": {
+    "body_sha256": "ccb2378c296f0012150b9791f89cca4a59ef067b5be4c78192e31fda17bfd212",
+    "bytes": 19792,
+    "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "opcode_sequence_sha256": "843ac39ef38e2aed662811974c9a5e52ebbfad8935c8308d687eb1e77986a2df",
+    "resources": {
+      "group_segment_fixed_size": 42240,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 42,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 143,
+      "vgpr_spill_count": 0
+    },
+    "static_ds_load": 102,
+    "static_global_load": 44,
+    "static_scratch_load": 0,
+    "static_scratch_store": 0,
+    "static_wmma": 32
+  },
+  "candidate": {
+    "device_image_sha256": "f2e5b33c278bfee0886bdbcac91cbe9bed7e730f6495220192366d0dcaf14d76",
+    "object_sha256": "cb6ae5f044231dfa7a60284892ffb75639395754cc1c4d4cf036b0ad81897a1e"
+  },
+  "candidate_bench_sha256": "51917a7da044c583f40c85490a761aad309ef104690c7669e3778caa9d5c1914",
+  "candidate_build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg0689b28e40c3",
+  "cmake_option_delta": {
+    "LIE_GLM53_IQ2_LIVE_TILES": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "control": {
+    "device_image_sha256": "4df1d378ef6ee702362606f0208c3b441dbf0423416c5d5de5efbe13129fbce9",
+    "object_sha256": "09f609044a9a975e0f5245de3e04c173227ae0be61c6225c1cb8090ef7a1346f"
+  },
+  "control_bench_sha256": "37ffc74d2de1e44758bdb8a9e8f0088aad39edb25c0f169c0de67986d435bafd",
+  "control_build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg56450f155fe2",
+  "existing_routed_device_functions_unchanged": 17,
+  "limitations": "Static resources and code identity do not establish latency or numerical accuracy.",
+  "live_kernel": {
+    "body_sha256": "082b115acd5cb8d8bfb4876f287e8a25451342efb312d5478d6f955b8cb91ddb",
+    "bytes": 30288,
+    "name": "void glm53_qwen_routed_live::RoutedF16GEMMKernel<(glm53_qwen_routed_live::WeightType)16, 128, 128, 2, true, false, false, false, 8, false>(void const*, std::conditional<(glm53_qwen_routed_live::WeightType)16 == (glm53_qwen_routed_live::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "opcode_sequence_sha256": "7568c0f17505eeda7b17059c7b919368e15e5a92d3d694d90c632108b75bc754",
+    "resources": {
+      "group_segment_fixed_size": 42240,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 44,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 256,
+      "vgpr_spill_count": 0
+    },
+    "static_ds_load": 288,
+    "static_global_load": 86,
+    "static_scratch_load": 0,
+    "static_scratch_store": 0,
+    "static_wmma": 116
+  },
+  "live_object": {
+    "device_image_sha256": "56c26847e582de4dc92e94be6bd90618aca00a74246055f5ad8ba0d185dedf14",
+    "object_sha256": "bbd6b0ce864600fa8d3d4727726ade49a93215122996949116fe9ed17f036861"
+  },
+  "schema": "synapse-lie.glm53-iq2-live-codegen.v1",
+  "scope": "Local GPU-masked gfx1151 Release compilation, not model inference"
+}

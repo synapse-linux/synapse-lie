@@ -1,0 +1,84 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.470461201178,
+      "decode_tps": 14.47046102600324,
+      "prefill_per_request_median_tps": 460.1602092803627,
+      "prefill_tps": 460.15639314747074
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.451966452668511,
+      "decode_tps": 14.451933262260676,
+      "prefill_per_request_median_tps": 454.8159457108982,
+      "prefill_tps": 454.8151314596575
+    }
+  },
+  "build_pair_receipt": "config/glm53-kda-pack-output-codegen-20261013-r1.json",
+  "candidate_delta_percent": {
+    "decode_percent": 0.1282026660816893,
+    "prefill_percent": 1.1743808238462217
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "decision": "Promote LIE_GLM53_KDA_PACK_OUTPUT in the explicit Kyojin candidate composition for prefill only. The 16K matched ABBA prefill gain is 1.174%; AR decode dispatch is unchanged and its 0.128% rate difference is diagnostic noise, not a claimed decode improvement.",
+  "decode_comparison_valid": true,
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "mode": "ar",
+    "mtp_draft_tokens": 0,
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "physical_prompt_tokens": 16384,
+    "suite": "core",
+    "tg": 128,
+    "users": 1
+  },
+  "independent_review_passed": true,
+  "limits": "Two matched requests per arm at physical 16K; full context curve, statistical repeatability and task quality are not assessed. Numerical/output-ID checks are not a performance veto.",
+  "numerical_quality_evaluated": false,
+  "plan_sha256": "221a4d90769b0ea8ec1b086476762367e6aad9cdc3dd8150e7d61462c518151d",
+  "quality_gate_used": false,
+  "release_sha256": "9b35778d12cef6dc43e9d3126fa9170003888f4fd4155b3fbc34a8ce312420ca",
+  "review_exit_code": 0,
+  "run_id": "glm53-kda-pack-output-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.468869076945039,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 461.48536304888256
+    },
+    "candidate-b": {
+      "decode_tps": 14.472053325410963,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 458.8350555118429
+    },
+    "control-a": {
+      "decode_tps": 14.430065159085489,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 455.42449681645667
+    },
+    "control-b": {
+      "decode_tps": 14.473867746251535,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 454.20739460533963
+    }
+  },
+  "schema": "synapse-lie.glm53-kda-pack-output-core16k-result.v1",
+  "strong_closure_sha256": "2fbc3fa0b532f07f44d7f851a4b01f38c643b40a6eaaa3f4e098a2af434cacfa",
+  "workload_exit_code": 0
+}

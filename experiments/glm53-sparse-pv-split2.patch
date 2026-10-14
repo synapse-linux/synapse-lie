@@ -1,0 +1,71 @@
+diff --git a/src/models/glm53/qwen_latent_prefill.hip.cpp b/src/models/glm53/qwen_latent_prefill.hip.cpp
+index a2185f9d..d7b73307 100644
+--- a/src/models/glm53/qwen_latent_prefill.hip.cpp
++++ b/src/models/glm53/qwen_latent_prefill.hip.cpp
+@@ -88,17 +88,19 @@ __launch_bounds__(256,2) __global__ void latent_qk_stats(
+ }
+ 
+ /* Separate PV avoids repeatedly rescaling a512-wide output accumulator.
++ * Two CTAs own disjoint256-column halves of each output head, bounding the
++ * F32 accumulator while preserving each element's original key order.
+  * Only16 gathered values are staged at once. Both operands use the selected
+  * Qwen half fragments and F32 WMMA accumulation; final latent output is F32. */
+ __launch_bounds__(256,2) __global__ void latent_pv(
+     const __half *latent,const int32_t *selected,const float *scores,
+     const float *stats,float *out,unsigned position,unsigned stride) {
+     const unsigned tid=threadIdx.x,lane=tid&31,sub=lane&15,half=lane>>4,wave=tid>>5;
+-    const unsigned row=blockIdx.x,h0=blockIdx.y*32,visible=position+row+1;
++    const unsigned row=blockIdx.x,h0=blockIdx.y*32,output_base=blockIdx.z*256,visible=position+row+1;
+     const unsigned count=visible<=2048?visible:2051;
+     selected+=(size_t)row*2051;
+-    __shared__ __half probabilities[32][24],values[512][24];
+-    v8f acc[2][4]={};
++    __shared__ __half probabilities[32][24],values[256][24];
++    v8f acc[2][2]={};
+     for(unsigned start=0;start<count;start+=16) {
+         for(unsigned i=tid;i<32*16;i+=256) {
+             unsigned head=i/16,key=i%16;size_t at=((size_t)row*64+h0+head);
+@@ -109,19 +111,19 @@ __launch_bounds__(256,2) __global__ void latent_pv(
+         }
+         /* 16-byte global loads are contiguous within each latent row;
+          * the padded LDS transpose feeds the B fragments directly. */
+-        for(unsigned i=tid;i<16*64;i+=256) {
+-            unsigned key=i/64,d=(i%64)*8;
++        for(unsigned i=tid;i<16*32;i+=256) {
++            unsigned key=i/32,d=(i%32)*8;
+             int32_t id=start+key<count?selected[start+key]:-1;
+             uint4 packed=make_uint4(0,0,0,0);
+             if(id>=0 && (unsigned)id<visible)
+-                packed=*reinterpret_cast<const uint4 *>(latent+(size_t)id*512+d);
++                packed=*reinterpret_cast<const uint4 *>(latent+(size_t)id*512+output_base+d);
+             const __half *v=reinterpret_cast<const __half *>(&packed);
+ #pragma unroll
+             for(unsigned j=0;j<8;++j)values[d+j][key]=v[j];
+         }
+         __syncthreads();
+ #pragma unroll
+-        for(unsigned t=0;t<4;++t) {
++        for(unsigned t=0;t<2;++t) {
+             v16h v=LoadFrag(&values[(wave+t*8)*16+sub][0]);
+ #pragma unroll
+             for(unsigned rb=0;rb<2;++rb)
+@@ -136,8 +138,8 @@ __launch_bounds__(256,2) __global__ void latent_pv(
+             unsigned head=h0+rb*16+2*i+half;
+             size_t at=(size_t)row*64+head;float maximum=stats[at*2],sum=stats[at*2+1];
+ #pragma unroll
+-            for(unsigned t=0;t<4;++t)
+-                out[at*512+(wave+t*8)*16+sub]=isfinite(maximum) && sum>0?acc[rb][t][i]/sum:0;
++            for(unsigned t=0;t<2;++t)
++                out[at*512+output_base+(wave+t*8)*16+sub]=isfinite(maximum) && sum>0?acc[rb][t][i]/sum:0;
+         }
+     }
+ }
+@@ -163,7 +165,7 @@ extern "C" int lie_glm53_qwen_latent_prefill_launch(void *opaque,
+             narrowed,static_cast<const __half *>(latent),selected+(size_t)offset*2051,
+             scores,stats,p.position+offset,p.score_stride);
+         rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+-        hipLaunchKernelGGL(glm53_qwen_latent::latent_pv,dim3(n,2),dim3(256),0,stream,
++        hipLaunchKernelGGL(glm53_qwen_latent::latent_pv,dim3(n,2,2),dim3(256),0,stream,
+             static_cast<const __half *>(latent),selected+(size_t)offset*2051,scores,stats,
+             out+(size_t)offset*64*512,p.position+offset,p.score_stride);
+         rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);

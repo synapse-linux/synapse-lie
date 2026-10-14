@@ -11,3 +11,9 @@ __pycache__/
 /docs/figures/.mpl-cache/
 # Frozen private native-core source used by qualification CMake.
 /curve-core
+!/evidence/glm53-lie-bench-core-chunk-control-r1/
+!/evidence/glm53-kyojin-chunk-capacity-r1/
+!/evidence/glm53-kyojin-chunk-128k-155-20261010-r1-2048/
+!/evidence/glm53-kyojin-chunk-128k-155-20261010-r1-4096/
+!/evidence/glm53-hc-apply-prefill-current-r1/
+!/evidence/glm53-hc-apply-prefill-core2k-157-20261012-r1/

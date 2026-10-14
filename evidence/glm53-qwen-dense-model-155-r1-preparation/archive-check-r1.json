@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "stage": "Offline source archive verification, after successful model and closure",
+  "error": "KeyError: filename '/opt/rocm/bin/rocprofv3' not found",
+  "cause": "The frozen plan hashes installed tools separately; the source archive intentionally contains repository-relative members only. The verifier incorrectly required an installed tool as an archive member.",
+  "GPU_or_model_rerun": false,
+  "correction": "Verify all current plan hashes, then compare archive members only for repository-relative paths; report installed tool hashes separately."
+}

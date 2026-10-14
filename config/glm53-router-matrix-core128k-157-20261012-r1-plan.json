@@ -1,0 +1,229 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline",
+      "bytes": 3283936,
+      "path": "run/glm53-isolated-pv-head64-20261012/on/synapse-lie-bench",
+      "sha256": "d18b36e0faa69f23d5f9a27774350b82223435c1b58f065e2c80c331d2072375",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-qwen-both-scopes-both-q8-decode-pipeline",
+      "bytes": 3283808,
+      "path": "run/glm53-isolated-options-20261012/router-matrix-off/synapse-lie-bench",
+      "sha256": "81d19cf901087619b43decda073a2b6ad5f84c0b254952b9b4b5be9874752e49",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 1100,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1100000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1100000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1100000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "131200",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "1100000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    }
+  ],
+  "coordination_file": "config/glm53-router-matrix-core128k-157-20261012-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core128k": {
+      "bytes": 620694,
+      "path": "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json",
+      "sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+      "staged_path": "physical-ids.json",
+      "token_count": 131072
+    }
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "halo-q2-attention-wmma-wide-20261012-r1",
+    "release_sha256": "35bcd72d1c7a29ce76317a2432ffd81abf70ca83305c1afe5dc031ad7e7518c5",
+    "retired_groups": [
+      1004485,
+      1004489
+    ],
+    "retired_identities": [
+      {
+        "pid": 1004485,
+        "start_ticks": 33131651
+      },
+      {
+        "pid": 1004489,
+        "start_ticks": 33131668
+      },
+      {
+        "pid": 1004493,
+        "start_ticks": 33131696
+      },
+      {
+        "pid": 1004490,
+        "start_ticks": 33131671
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-attention-wmma-wide-20261012-r1/strong-closure.json",
+    "strong_closure_sha256": "c2e21838f026252b147480d8ca11123bd9295821d10427ad8ed74362e62fab15"
+  },
+  "previous_registry_sha256": "0ab817aa46e748ad56d1fb1481afd9a61f8452c080567c59d3e799d07aa3989e",
+  "review_interpretation": "BAAB order compares saved original-model ROUTER_MATRIX ON and OFF binaries at 128K. Only the F32 router batched prefill path changes. Compare prefill separately; decode movement is noncausal and omitted if generated lengths or finish reasons differ. A first-token cold interval is retained, not silently discarded.",
+  "review_requirements": "CPU-only independent review validates exact binary hashes, 131072 physical IDs, C1 128K geometry, 64 complete prefill calls, successful requests, each PP timer and BAAB aggregate. Valid early EOS is accepted. Decode delta is unavailable if lengths or finish reasons differ. Numerical differences are diagnostic, not a performance veto.",
+  "reviewer": "tests/review_glm53_incremental_core.py",
+  "reviewer_sha256": "100972c9382f30387a7d87a373ff6a6ee418e3c68f2715e25ee8f7392e50a183",
+  "run_id": "glm53-router-matrix-core128k-157-20261012-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-incremental-core16k-plan.v1",
+  "scope": "Four saved-binary original GLM Q2 C1 128K physical-ID requests in ON/OFF/OFF/ON BAAB order, chunk2048/TG128/cache0. Only LIE_GLM53_ROUTER_MATRIX differs; all other GLM switches and original weights identical. F32 router matrix selects prefill only, not decode. No quality gate. Five original FDs before stage through review and strong closure; no remote build, conversion, installation, tuning or cleanup.",
+  "source_pins": {
+    "evidence/glm53-existing-bench-input-131072-r1/physical-ids.json": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "tests/review_glm53_incremental_core.py": "100972c9382f30387a7d87a373ff6a6ee418e3c68f2715e25ee8f7392e50a183",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-router-matrix-core128k-157-20261012-r1",
+  "user_authorization_basis": "Direct user instruction: test GLM prefill/decode improvements on .157 when free, including 128K context and separate small increments. This window repeats the isolated ROUTER_MATRIX prefill gain at128K after Q2 handover.",
+  "window_timeout_seconds": 5000
+}

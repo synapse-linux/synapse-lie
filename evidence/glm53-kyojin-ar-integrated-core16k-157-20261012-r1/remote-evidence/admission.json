@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-12T13:08:12.359052+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "event": "window_admit",
+  "label": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1",
+  "owner": "synapse-lie-glm",
+  "plan_sha256": "506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-ar-integrated-core16k-157-20261012-r1/evidence/admission.json",
+  "supervisor": {
+    "pgrp": 1018660,
+    "pid": 1018663,
+    "start": 37012229,
+    "state": "R"
+  }
+}

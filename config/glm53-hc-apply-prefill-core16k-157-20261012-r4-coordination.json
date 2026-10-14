@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "run_id": "glm53-hc-apply-prefill-core16k-157-20261012-r4",
+  "plan_sha256": "2f7839acdd7f6a77edfc234f69c3b629a3770870a2007f10ba6f370d1e97e5c5",
+  "runtime_lease_barrier": true,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "user_authorization": {
+    "explicit": true,
+    "run_id": "glm53-hc-apply-prefill-core16k-157-20261012-r4",
+    "plan_sha256": "2f7839acdd7f6a77edfc234f69c3b629a3770870a2007f10ba6f370d1e97e5c5",
+    "basis": "Direct user instruction in this conversation: continue the optimizations and test on .157 when available. Scope is one matched 16K original-model screen; no future grant.",
+    "scope": "Exactly four original antirez GLM Q2 16K C1 ABBA requests, two masked build-info preflights, five original FDs acquired before stage, collection/hash, independent CPU review, strong closure while retaining FDs, release and external lease verification. No future grant."
+  }
+}

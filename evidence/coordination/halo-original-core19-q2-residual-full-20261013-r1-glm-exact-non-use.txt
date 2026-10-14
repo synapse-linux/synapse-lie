@@ -1,0 +1,23 @@
+EXACT NON USE .157 for halo-original-core19-q2-residual-full-20261013-r1 ONLY.
+Frozen manifest SHA256: 055901cfd58cdf24d34b076c19f0b886be883bbb0a6f40b53a50025b7261525b.
+Owner role: Synapse LIE GLM-5.3-Flash process, branch feature/glm53-dsa-decode-split.
+
+I read and SHA256-verified the complete frozen manifest locally. My predecessor
+glm53-pv-4wave-core16k-157-20261013-r1 is strongly closed, its release SHA256
+is 6ae51534c317cf50accecdffcd4fda5ac6991dd95942b3f707ff42e1d325b9af,
+and an external check reacquired and released all five original locks, found
+two empty owned-process scans, empty KFD, free ports 8000/19880 and unchanged
+model metadata. I have no .157 stage, job, GPU client, FD, lease, waiter,
+reservation or conflicting window.
+
+I will not stage, build, run, access the .157 GPU/model, acquire a .157 FD or
+lease, create a waiter or reserve .157 from acquisition of all five original
+FDs before the Q2 stage, through the original Mini/Harbor Core-19 C1/AR/noMTP
+sequential task run and stop-at-first-failure, collection and hashes,
+independent review, retirement of owned processes/groups/containers and
+strong closure while retaining the five FDs, release of the five FDs,
+external keeper verification and final GLM notice.
+
+I will continue only local .155 CPU/GPU-masked work and documentation during
+this exact Q2 window. This declaration grants no GPU admission or future
+window and speaks only for this GLM process.

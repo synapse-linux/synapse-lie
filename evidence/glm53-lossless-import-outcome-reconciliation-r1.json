@@ -1,0 +1,60 @@
+{
+  "attribution_limits": [
+    "The lossless-imports binary changes both the routed expert bundle and sparse PV relative to saved-index-control; the +0.839% model result does not isolate IQ2 compact prefetch or packed-probability stores.",
+    "The lossless-head64 binary changes only latent_pv relative to lossless-imports in the frozen device-code audit, making the additional 16K change specific to that arm, but one ordered sample does not establish repeatability.",
+    "The .155 exact frontiers qualify only the tested input/continuation; no 128K/256K original-model quality or rate is measured."
+  ],
+  "combined_lossless_imports_vs_control": {
+    "pp_tps_change_percent": 0.839049,
+    "prefill_seconds_saved": 0.505225
+  },
+  "frozen_device_code_relation": {
+    "head64_vs_lossless_imports": "Only latent_pv differs among audited batch, routed and latent bundles",
+    "saved_control_vs_lossless_imports": "Eight routed expert instantiations differ and latent_pv differs; no isolation of IQ2 versus packed PV stores",
+    "validated_from_frozen_binary_audit": true
+  },
+  "head64_increment_vs_lossless_imports": {
+    "pp_tps_change_percent": 4.731732,
+    "prefill_seconds_saved": 2.72044
+  },
+  "input_sha256": {
+    "config/glm53-lossless-rate-157-r3-results.json": "1fa38bef012d815a89499fd95b6d1db527794119ee493e926cfc4005278884af",
+    "evidence/glm53-frozen-kernel-code-diff-r1/receipt.json": "73392c930abc3136a2f69c652addd1ee64093f67c97882b842c29ce71582f97f",
+    "evidence/glm53-functional-155-review-r1.json": "168433bfcb85a93288d8b361b5ab38db30fc5dc51eeab7c5f0556552c837237a"
+  },
+  "output_limit": 128,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "prompt_tokens": 16384,
+  "same_host_155_quality": {
+    "quality-lossless-head64": {
+      "full_f32_frontiers_byte_exact": 129,
+      "generated_ids_equal": true
+    },
+    "quality-lossless-imports": {
+      "full_f32_frontiers_byte_exact": 129,
+      "generated_ids_equal": true
+    }
+  },
+  "same_window_157_rates": {
+    "lossless-head64": {
+      "decode_ns": 10766658987,
+      "pp_tps": 284.971193,
+      "prefill_ns": 57493530614,
+      "tg_tps": 11.888553
+    },
+    "lossless-imports": {
+      "decode_ns": 10754413169,
+      "pp_tps": 272.096324,
+      "prefill_ns": 60213970496,
+      "tg_tps": 11.902091
+    },
+    "saved-index-control": {
+      "decode_ns": 10760232573,
+      "pp_tps": 269.832299,
+      "prefill_ns": 60719195097,
+      "tg_tps": 11.895654
+    }
+  },
+  "schema": "synapse-lie.glm53-lossless-import-outcome-reconciliation.v1",
+  "scope": "Read-only reconciliation of saved same-input .155 full-F32 quality, frozen device-code differences and one ordered .157 canonical 16K C1 rate sample; no new GPU/model run"
+}

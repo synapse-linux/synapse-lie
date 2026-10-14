@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.glm53-bf16-role-trace-failure.v1",
+  "SPDX-License-Identifier": "MIT",
+  "command": "python3 tools/glm53-bf16-role-trace.py --trace evidence/glm53-profile-256k-155-20261010-r1/glm53-profile-256k-155-20261010-r1-trace_kernel_trace.csv --prompt-tokens 262144 --output evidence/glm53-profile-256k-155-20261010-r1/bf16-role-trace.json",
+  "exit_code": 1,
+  "error": "ValueError: Unordered or invalid GPU timestamps",
+  "cause": "ROCm CSV has out-of-order timestamps for unrelated fill and routing events; BF16 start timestamps are monotonic.",
+  "correction": "Validate BF16 order and durations; retain source adjacency checks for role attribution.",
+  "gpu_run": false
+}

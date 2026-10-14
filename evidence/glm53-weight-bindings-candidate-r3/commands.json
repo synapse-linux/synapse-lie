@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "cmake",
+      "--build",
+      ".deps/glm53-mmq-candidate",
+      "--target",
+      "test_glm53_batch_graph",
+      "test_glm53_session_lifetime",
+      "-j",
+      "2"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:12:15.294515+00:00",
+    "finished": "2026-10-08T09:12:15.685489+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  },
+  {
+    "command": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-mmq-candidate",
+      "--output-on-failure",
+      "-R",
+      "^glm53_(batch_graph|session_lifetime)$"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T09:12:21.107875+00:00",
+    "finished": "2026-10-08T09:12:21.374899+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  }
+]

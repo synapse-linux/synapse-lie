@@ -1,0 +1,240 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "profile": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg83b19a6f6322",
+      "bytes": 3488688,
+      "path": "run/glm53-q8-recon-padded-hgemm-20261013/synapse-lie-bench",
+      "sha256": "6836e5f5e91e90aa0fe8698370f57f59defd2caf4bf2061b5cad9613a8df77a7",
+      "staged_path": "candidate/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--kernel-trace",
+        "--hip-runtime-trace",
+        "--memory-copy-trace",
+        "--scratch-memory-trace",
+        "--stats",
+        "--output-format",
+        "csv",
+        "--output-directory",
+        "evidence/trace-a",
+        "--output-file",
+        "trace",
+        "--",
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-a.jsonl"
+      ],
+      "tag": "profile-a"
+    },
+    {
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--kernel-trace",
+        "--hip-runtime-trace",
+        "--memory-copy-trace",
+        "--scratch-memory-trace",
+        "--stats",
+        "--output-format",
+        "csv",
+        "--output-directory",
+        "evidence/trace-b",
+        "--output-file",
+        "trace",
+        "--",
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "900000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/profile-b.jsonl"
+      ],
+      "tag": "profile-b"
+    }
+  ],
+  "coordination_file": "config/glm53-q8-recon-stage-profile16k-157-20261013-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--build-info"
+      ],
+      "tag": "profile-build-info"
+    },
+    {
+      "argv": [
+        "/opt/rocm/bin/rocprofv3",
+        "--version"
+      ],
+      "tag": "rocprof-version"
+    }
+  ],
+  "inputs": {
+    "physical_ids": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json"
+    },
+    "predecessor_strong": {
+      "bytes": 2044,
+      "path": "evidence/glm53-q8-recon-hgemm-core16k-157-20261013-r2/remote-stage/evidence/strong-closure.json",
+      "sha256": "6e70c027f5b77b071c66f0be7867d23fad9ce13231b2de67bdbe27e0e72dc760",
+      "staged_path": "evidence/predecessor-strong-closure.json"
+    },
+    "stage_classifier": {
+      "bytes": 27263,
+      "path": "tools/analyze-glm53-runtime-trace.py",
+      "sha256": "bf3a278d22b2732ad87d1287c15f9f4fb08e3e36962d3339772473879a1d024d",
+      "staged_path": "tools/analyze-glm53-runtime-trace.py"
+    },
+    "stage_trace_reader": {
+      "bytes": 8483,
+      "path": "tools/glm53-kernel-stage-trace.py",
+      "sha256": "742fdbd635baf4b4461b36c7bf9997204c977fbc11c1a602ffcd747d59e91b78",
+      "staged_path": "tools/glm53-kernel-stage-trace.py"
+    }
+  },
+  "minimum_available_bytes": 17179869184,
+  "no_external_cleanup": true,
+  "predecessor": {
+    "label": "glm53-q8-recon-hgemm-core16k-157-20261013-r2",
+    "release_sha256": "2236360713f835c2a02e21dde8f1ed5bb19daec06712a350ecd7c04bb77c4706",
+    "retired_groups": [
+      1046467,
+      1046522,
+      1046529,
+      1046530,
+      1046596,
+      1046679,
+      1046697,
+      1046703
+    ],
+    "retired_identities": [
+      {
+        "pid": 1046473,
+        "start_ticks": 41942258
+      },
+      {
+        "pid": 1046596,
+        "start_ticks": 41949676
+      },
+      {
+        "pid": 1046679,
+        "start_ticks": 41954680
+      },
+      {
+        "pid": 1046530,
+        "start_ticks": 41943251
+      },
+      {
+        "pid": 1046697,
+        "start_ticks": 41959585
+      },
+      {
+        "pid": 1046529,
+        "start_ticks": 41943150
+      },
+      {
+        "pid": 1046522,
+        "start_ticks": 41943048
+      },
+      {
+        "pid": 1046703,
+        "start_ticks": 41964390
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-recon-hgemm-core16k-157-20261013-r2/evidence/strong-closure.json",
+    "strong_closure_sha256": "6e70c027f5b77b071c66f0be7867d23fad9ce13231b2de67bdbe27e0e72dc760"
+  },
+  "previous_binary_sha256": "6836e5f5e91e90aa0fe8698370f57f59defd2caf4bf2061b5cad9613a8df77a7",
+  "previous_physical_ids_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "previous_profile_result_sha256": "508ffe21778808e2b970b60866e27b84df8bf6656f75c67205a023f0dfe014be",
+  "previous_registry_sha256": "82bad7583ceab8593a67fff12eb00f4e8c1a58d13ff22bd6eea9c7d590b4b7ea",
+  "previous_run": "glm53-q8-recon-hgemm-core16k-157-20261013-r2",
+  "profiler": {
+    "path": "/opt/rocm/bin/rocprofv3",
+    "profile_mode": "kernel, HIP runtime, memory copy and scratch traces; diagnostic timings only",
+    "sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc"
+  },
+  "release_checker": "tools/glm53-prefill-kernel-cost-release-check.py",
+  "release_checker_sha256": "fd5f74412652c48320bbdef05e3302173e6fb4e6aaf4415d551d8a736a8dd81b",
+  "result_policy": {
+    "kernel_costs": "Report both traces and the four reconstruction stages separately; do not scale profiler time to canonical unprofiled PP/TG. Compare only matched shape costs from the existing selected control trace.",
+    "output_ids": "Diagnostic equality only; never reject a performance candidate for ID divergence alone."
+  },
+  "reviewer": "tools/review-glm53-q8-recon-profile.py",
+  "reviewer_sha256": "fd5e81a99b725cf0789bc038b04ef32592e7f496926598d83374887307a0ffe5",
+  "run_id": "glm53-q8-recon-stage-profile16k-157-20261013-r1",
+  "runner": "tools/glm53-current-prefill-profile-window.py",
+  "runner_sha256": "db88826aafd2815176507c68a3f0b132c508a2a459088f83321deb2e1aa12ee9",
+  "schema": "synapse-lie.glm53-prefill-kernel-cost-window.v1",
+  "scope": "Two diagnostic rocprofv3 traces of the saved padded original-Q8 reconstruction/HIPBLAS GLM Q2 candidate at 16K C1, fixed physical IDs/context16512/chunk2048/TG128/cache0/noMTP. Attribute unpack, F32-to-padded-F16 conversion, library GEMM and F16-to-F32 widening separately. GPU trace times are diagnostic; canonical PP/TG remains the uninstrumented ABBA result. No build, model hash/conversion, server, tuning or quality gate. Five original FDs before stage through review/strong closure/release/external check; no future grant.",
+  "source_commit": "9ae493e20d34a6f488364276a0058172b8ca05a7",
+  "source_pins": {
+    "cmake/glm53/KyojinCandidate.cmake": "796a129cec92623bc44e36d6e5abee0b5fa88403bde0814506f1db7d4e66085a",
+    "config/glm53-q8-recon-hgemm-codegen-20261013-r2.json": "fd54d953df2d2ef2ad3ad3708290a3fc99cb455e0092300b453cfc5a2acb4d4f",
+    "config/glm53-q8-recon-hgemm-core16k-157-20261013-r2-results.json": "508ffe21778808e2b970b60866e27b84df8bf6656f75c67205a023f0dfe014be",
+    "src/models/glm53/q8_recon_hgemm.hip.cpp": "badf97918a8cc809b16e333f0d0f40f32851fd2032eaaa7bb9e79635166301ee",
+    "tools/analyze-glm53-runtime-trace.py": "bf3a278d22b2732ad87d1287c15f9f4fb08e3e36962d3339772473879a1d024d",
+    "tools/glm53-current-prefill-profile-window.py": "db88826aafd2815176507c68a3f0b132c508a2a459088f83321deb2e1aa12ee9",
+    "tools/glm53-kernel-stage-trace.py": "742fdbd635baf4b4461b36c7bf9997204c977fbc11c1a602ffcd747d59e91b78",
+    "tools/glm53-prefill-kernel-cost-release-check.py": "fd5f74412652c48320bbdef05e3302173e6fb4e6aaf4415d551d8a736a8dd81b",
+    "tools/review-glm53-q8-recon-profile.py": "fd5e81a99b725cf0789bc038b04ef32592e7f496926598d83374887307a0ffe5"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-recon-stage-profile16k-157-20261013-r1",
+  "user_authorization_basis": "Standing user request to complete the Kyojin roadmap, investigate the exact original-Q8 path and profile GLM on .157 when free. Prior GLM 16K ABBA window is strongly closed and externally verified, and a fresh read-only check found its registry release tail with empty KFD. User-authorized direct peer-declaration bypass plus live five-original-FD/registry/KFD/model checks; no future grant.",
+  "window_timeout_seconds": 2400
+}

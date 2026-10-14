@@ -1,0 +1,35 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-mtp-prime-norms-build.v1",
+  "host": ".155 localhost",
+  "source_commit": "a4cb1477",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "build_type": "Release",
+  "target": "synapse-lie-bench",
+  "gpu_run": false,
+  "original_model_inference": false,
+  "comparison": "Only LIE_GLM53_MTP_PRIME_NORMS differs in the complete CMake caches; first-tail history OFF in both arms.",
+  "arms": {
+    "candidate": {
+      "binary": "run/glm53-mtp-predictor-history-pair-20261012/prime-norms-on-r2-synapse-lie-bench",
+      "sha256": "c846a428b60943b5c85b020dc17fcb1fe29c56e3c04d9d22d9a5e681ac474eb4",
+      "cmake_cache": "run/glm53-mtp-predictor-history-pair-20261012/prime-norms-on-r2-CMakeCache.txt",
+      "cmake_cache_sha256": "cd4c28a403946f7b90ec2c35a5dcc9aacba91bb3b5c2665919d69bba6ec67242",
+      "configure_exit_code": 0,
+      "build_exit_code": 0,
+      "masked_core_help_exit_code": 0
+    },
+    "control": {
+      "binary": "run/glm53-mtp-predictor-history-pair-20261012/prime-norms-off-synapse-lie-bench",
+      "sha256": "05dc4d9aab052c56396081934b7bca11f96f8547d414d2c2153b9101cb7350a8",
+      "cmake_cache": "run/glm53-mtp-predictor-history-pair-20261012/prime-norms-off-CMakeCache.txt",
+      "cmake_cache_sha256": "f855a8d0a1c0c3ae633bb51ba173b8c342cf083d42a9c5cb27accb12f2f1e8a0",
+      "build_exit_code": 0,
+      "masked_core_help_exit_code": 0
+    }
+  },
+  "debug_ctest": {"session_lifetime": 0, "executor_contract": 0, "batch_graph": 0},
+  "asan_ubsan_ctest": {"session_lifetime": 0, "executor_contract": 0, "batch_graph": 0},
+  "asan_options": "detect_leaks=0",
+  "limits": "Build, masked CLI and CPU/fake-GPU tests only. Corrected candidate has no original-model rate result."
+}

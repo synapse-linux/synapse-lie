@@ -1,0 +1,27 @@
+{
+  "at": "2026-10-09T16:31:10.047887+00:00",
+  "artifacts": {
+    "preflight.json": "a9c1dedeaeacd0380c574218c770e466c4ef4764ae3f1bef7e3dadc91b7f421a",
+    "admission.json": "a39140dcb5e135704b216a4aa0e5090815bb5ae5be7517e3a1f0a6075845181a",
+    "core-saved-index-control.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-saved-index-control.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-saved-index-control.child.json": "732b43d8ea61b42075867b7e7cfef89e475cf9a228a9c9190d0d302288b0c956",
+    "core-saved-index-control.jsonl": "49b40ab05d13f43d87e85564241508fc6b50b272c53364167031c06ade566cf4",
+    "core-saved-index-control.result.json": "98e98ff3087ad9d725971d9917af59909bc50802e00562a0f8cfdadee72c6ad4",
+    "core-saved-index-control.postflight.json": "fcfb48f298c08a6396cbdc84014ffb0cde74353aae1ba45f3b1242668ed8aecd",
+    "core-lossless-imports.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-lossless-imports.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-lossless-imports.child.json": "0fbdb85120be11fff7f58cea00c665bee14284ec7cbc976cdc6388e7ec1065a7",
+    "core-lossless-imports.jsonl": "6745b75f228dd44932751bc346048c684e700d7a232b7c8f8f27514cbc291138",
+    "core-lossless-imports.result.json": "3695afe60d25c823a7bd569d21e4e886f08f6f2da3f810adbf726b3fe77d6347",
+    "core-lossless-imports.postflight.json": "bdd3b076b7d816ece822c920d0a2de36e61e7c5718bc4d0f8fb459a9cd8400fa",
+    "core-lossless-head64.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-lossless-head64.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-lossless-head64.child.json": "628a985c2cbc8c1a1459f118fc88de602194c9c23c493ecd39c6383900571a46",
+    "core-lossless-head64.jsonl": "eabdb9139fe529e4670da62b511f95fb6d7f046ff70c54b4aac0d67261674b01",
+    "core-lossless-head64.result.json": "a94b93492d5ddf3c5a8e9cd88eb5a706f3d85223d6abc21485380d2d811f5af7",
+    "core-lossless-head64.postflight.json": "9890153e44cfcbc9da8e1cabfff84f32fe580d8277645671dffbf6c024c9d0b0"
+  },
+  "closure_error": null,
+  "all_commands_passed": true
+}

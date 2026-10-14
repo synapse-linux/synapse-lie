@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie.glm53-pv-head64-source-import.v1",
+  "branch": "feature/glm53-flash-antirez",
+  "option": "LIE_GLM53_PV_HEAD64",
+  "default_enabled": false,
+  "phase": "sparse PREFILL PV only",
+  "upstream_code_copied": false,
+  "gpu_visible": false,
+  "model_opened": false,
+  "integration_tests_run": false,
+  "static_candidate": {
+    "control_ctas_per_query_row": 2,
+    "candidate_ctas_per_query_row": 1,
+    "control_threads_per_cta": 256,
+    "candidate_threads_per_cta": 512,
+    "control_pv_code_bytes": 12060,
+    "candidate_pv_code_bytes": 14712,
+    "control_lds_bytes": 26112,
+    "candidate_lds_bytes": 27648,
+    "control_vgpr": 136,
+    "candidate_vgpr": 136,
+    "control_private_bytes": 0,
+    "candidate_private_bytes": 0,
+    "unchanged_device_functions": 2,
+    "off_option_device_functions_identical_to_saved_control": 3
+  },
+  "ownership": {
+    "output_cells_exactly_once": 32768,
+    "probability_cells_exactly_once": 1024,
+    "value_cells_exactly_once": 8192
+  },
+  "nominal_value_payload_16k_gib": {
+    "parent_two_head_ctas": 616,
+    "candidate_shared_head_cta": 308,
+    "measured_dram_bytes": false
+  },
+  "sha256": {
+    "cmake/glm53/CMakeLists.txt": "6de888b2f2a87f5135d876fa0ba15e2f565a703a31758378eadc3925ee5bfdd3",
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "befea37e9744de7539d927281eaed419ded41fbac816af2ae9bb413b941997cd",
+    "evidence/glm53-pv-head64-local-r1/candidate.o": "5d19460ca137b4d064e2e2e3a0589e948140af3f6be09dbe4c19ed9a7d1480ed"
+  },
+  "next_gate": "One grouped sparse-PV numeric, full-F32 original-model quality and matched canonical 16K PP/TG comparison after source import and fresh coordinated admission"
+}

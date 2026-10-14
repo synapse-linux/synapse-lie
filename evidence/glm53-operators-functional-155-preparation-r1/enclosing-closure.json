@@ -1,0 +1,249 @@
+{
+  "at": "2026-10-08T12:26:40.963636+00:00",
+  "envelope_sha256": "0a5f1c58f92c22f0276e8850afb924318c426aa3697f9af1c0dd1e702eb07ebb",
+  "actual_exit_code": 0,
+  "execution_sha256": "2eea4875b2be001b8cf837738a0d3b7eac06e61a556347453bb1d149f97da204",
+  "controller_terminal_actual_exit_code": 0,
+  "recorded_identities_absent": [
+    {
+      "pid": 2930296,
+      "start": 490399129,
+      "group": 2930288,
+      "state": "R"
+    },
+    {
+      "pid": 2930297,
+      "start": 490399133,
+      "group": 2930297,
+      "state": "R"
+    },
+    {
+      "pid": 2930305,
+      "start": 490399224,
+      "group": 2930288,
+      "state": "R"
+    },
+    {
+      "pid": 2930306,
+      "start": 490399227,
+      "group": 2930306,
+      "state": "R"
+    },
+    {
+      "pid": 2930398,
+      "start": 490401335,
+      "group": 2930288,
+      "state": "R"
+    },
+    {
+      "pid": 2930399,
+      "start": 490401339,
+      "group": 2930399,
+      "state": "R"
+    },
+    {
+      "pid": 2930498,
+      "start": 490402730,
+      "group": 2930288,
+      "state": "R"
+    },
+    {
+      "pid": 2930499,
+      "start": 490402733,
+      "group": 2930499,
+      "state": "R"
+    },
+    {
+      "pid": 2930509,
+      "start": 490402774,
+      "group": 2930288,
+      "state": "R"
+    },
+    {
+      "pid": 2930510,
+      "start": 490402779,
+      "group": 2930510,
+      "state": "R"
+    },
+    {
+      "pid": 2930516,
+      "start": 490402820,
+      "group": 2930288,
+      "state": "R"
+    },
+    {
+      "pid": 2930517,
+      "start": 490402823,
+      "group": 2930517,
+      "state": "R"
+    },
+    {
+      "pid": 2930524,
+      "start": 490402974,
+      "group": 2930288,
+      "state": "R"
+    },
+    {
+      "pid": 2930525,
+      "start": 490402978,
+      "group": 2930525,
+      "state": "R"
+    },
+    {
+      "pid": 2930531,
+      "start": 490403008,
+      "group": 2930288,
+      "state": "R"
+    },
+    {
+      "pid": 2930532,
+      "start": 490403012,
+      "group": 2930532,
+      "state": "R"
+    }
+  ],
+  "owned_groups_absent": [
+    2930288,
+    2930297,
+    2930306,
+    2930399,
+    2930499,
+    2930510,
+    2930517,
+    2930525,
+    2930532
+  ],
+  "global_kfd_clients": [],
+  "original_lease_free": true,
+  "original_lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "registry_last_release": {
+    "event": "release",
+    "run_id": "glm53-operators-functional-r1-direct",
+    "at": "2026-10-08T12:25:01.317929+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "9a8b8c855113bc886b65445068dda6866571f16086d6b20cc93527ba37832927"
+  },
+  "registry_sha256": "dcc7443fcba321a2f1a7c1fdac17daa58ab2ceb9035e77c2b5c47a5cb1c1172a",
+  "stage_strong_closure_sha256": {
+    "kda-prefill": "3ea09e66f3fbf8a96f925a09e0f2fd2afa7d281300f34d43192d5f4f715841e3",
+    "dsa-state": "86d89854a5ea03f5be48e11bc1e67f7f28102b57907b7478dde3732fe7d158b7",
+    "dsa-selector": "864ad03871a06eca5b2568897e92c4567e76d808fc738c9c27fc7d822f14cf1c",
+    "decode-lowrank": "38a878e9e2a9c6c0a30e7fa1af77325a6594f95ce80add3f22f4f583f6f0dd19",
+    "decode-heads": "1a594cbc27c4fbc96cc16fc8d89053a0949ba5897038237f628b217fe94be0f7",
+    "decode-experts": "05ee89669c5d9e6791b2d3ac7005d75e72e73acf54617884191953289c835e2d",
+    "hc": "a52794637b7aa9fb3bc97d038edcebd5d1f16dc948b1e3379979c585b731e572",
+    "direct": "bc9bb968d6bc43b133ba25cd03c152c34f9ea6a5f15837bedca92f5118f3d203"
+  },
+  "stage_release_sha256": {
+    "kda-prefill": "8810281514fd5b929fdfa4bdcc7fa53f02b7e596e3905bf3a637b186aaaf9509",
+    "dsa-state": "ee4f09868f2e047e613522ea1babde2bc167f58cdff0cd51822c4fbfb0788e36",
+    "dsa-selector": "45fc77781e536f0ac31a624aba2c0553a5a8e4412f6ffe0621eb9375c57bbe4d",
+    "decode-lowrank": "6c7e354975396fc8a24e95067cd7e40ba214b310d2f5aaaca870aaa803d260ff",
+    "decode-heads": "2608080ee442dae8b52b9805ee1725f3ddda9d8dda12cfcf565d7b58c68fbcca",
+    "decode-experts": "cad92ba2b088aecd33ceeb839a0117654708db8ee2a8d700f169d0d2e203987d",
+    "hc": "5353bacc51493ceb7aa054486521f7c09aa4e912e9f195d41b8c46f4d6ee7b47",
+    "direct": "ff7191a766cd9bf7aa526a0277677def774bdfb4a0b263143035a5d39feffde2"
+  },
+  "runtime_artifacts_sha256": {
+    "evidence/glm53-operators-functional-r1-kda-prefill/preflight.json": "df965bbcd97ee21e313b87252272d1f481181c9039e8a9d92720960ce1270a7c",
+    "evidence/glm53-operators-functional-r1-kda-prefill/admission.json": "ae54a8ef30483d65b2e43a39fc3a168547d9bbc7d806a813baa613f413d9bf29",
+    "evidence/glm53-operators-functional-r1-kda-prefill/command.stdout": "e37d752265a07f390e2a170bc8ba014ee056c4c2e302446a69c238e61bd79b60",
+    "evidence/glm53-operators-functional-r1-kda-prefill/command.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-operators-functional-r1-kda-prefill/child.json": "799337e5f31c74e50571133d73ec0a38bfbc7a3accf3e24a37f6a36e75c253de",
+    "evidence/glm53-operators-functional-r1-kda-prefill/command.json": "afd9e2d66b8406fa6ae3e92dfdbce0808ea9518186715fa8fefa704550500fd3",
+    "evidence/glm53-operators-functional-r1-kda-prefill/postflight.json": "674803599e3582bef7dfafc8034536d3d6dfd4ad05e50fc399c12de7480c2bf2",
+    "evidence/glm53-operators-functional-r1-kda-prefill/collection.json": "25c48af75da30773ac188245aa553231364ebb813837f7a4192d1b689f73d17c",
+    "evidence/glm53-operators-functional-r1-kda-prefill/release.json": "8810281514fd5b929fdfa4bdcc7fa53f02b7e596e3905bf3a637b186aaaf9509",
+    "evidence/glm53-operators-functional-r1-kda-prefill/strong-closure.json": "3ea09e66f3fbf8a96f925a09e0f2fd2afa7d281300f34d43192d5f4f715841e3",
+    "evidence/glm53-operators-functional-r1-dsa-state/preflight.json": "7ab4bbacfba98af37cef66450f769f92af18eecfa485330c7569126d22aa7e0c",
+    "evidence/glm53-operators-functional-r1-dsa-state/admission.json": "b2477a6c8844f57aeed5df1a30afd978753bc1ff527b1c58edab52baf0d41681",
+    "evidence/glm53-operators-functional-r1-dsa-state/command.stdout": "bc591c654e4558781e56af670b29ad2d1ac7531a8354102486370c7a1826945d",
+    "evidence/glm53-operators-functional-r1-dsa-state/command.stderr": "0f390f33ed1da044f373a8f7d14566223bfd28378ddb45828ec35b57b303529d",
+    "evidence/glm53-operators-functional-r1-dsa-state/child.json": "720bc517e87d1cf703ae68192b1df90c198166c13466d7b8456d87d3f8a6afbe",
+    "evidence/glm53-operators-functional-r1-dsa-state/command.json": "5741b59c1b8c12da496efb911b87f5fc1b9678a45887e856b2f1ed0cab412ce1",
+    "evidence/glm53-operators-functional-r1-dsa-state/postflight.json": "755a016c692710777eff24b0043b8f27c65ca8f4600dab99068ca0744886de26",
+    "evidence/glm53-operators-functional-r1-dsa-state/collection.json": "56e3e401dc383eb2f929c65482d1ce026270c90b618fd9f467eb3c73392fff1b",
+    "evidence/glm53-operators-functional-r1-dsa-state/release.json": "ee4f09868f2e047e613522ea1babde2bc167f58cdff0cd51822c4fbfb0788e36",
+    "evidence/glm53-operators-functional-r1-dsa-state/strong-closure.json": "86d89854a5ea03f5be48e11bc1e67f7f28102b57907b7478dde3732fe7d158b7",
+    "evidence/glm53-operators-functional-r1-dsa-selector/preflight.json": "e989e333a88ae3968feff58f6837ccb94c9df5615e04c11ad799026cd4bee703",
+    "evidence/glm53-operators-functional-r1-dsa-selector/admission.json": "7be349a9476da50c05d1fba960365a135261309b892fcd6d46530f51c98ce2f6",
+    "evidence/glm53-operators-functional-r1-dsa-selector/command.stdout": "3e3b1c2aacfee36d493b3dd179d1cb5813cd7d6226566ac3768fa3e1902083b9",
+    "evidence/glm53-operators-functional-r1-dsa-selector/command.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-operators-functional-r1-dsa-selector/child.json": "656621d61b90551b0749704cb6d27c76ec5cb3963c72ef5c9a0eae96d5a74785",
+    "evidence/glm53-operators-functional-r1-dsa-selector/command.json": "afc9e1faea64188b112991be5a6db64bb7216dedba0c5ecaeda72bf2c9a1b0f7",
+    "evidence/glm53-operators-functional-r1-dsa-selector/postflight.json": "8fbf789c5016e3100bde3bf25b790bfcecb3a132aac95871d4d9f634309f21d3",
+    "evidence/glm53-operators-functional-r1-dsa-selector/collection.json": "631116b0c27c38a7f3fc8f5d7d4225a6e9d6e9470f24483d16af43272cfca6e3",
+    "evidence/glm53-operators-functional-r1-dsa-selector/release.json": "45fc77781e536f0ac31a624aba2c0553a5a8e4412f6ffe0621eb9375c57bbe4d",
+    "evidence/glm53-operators-functional-r1-dsa-selector/strong-closure.json": "864ad03871a06eca5b2568897e92c4567e76d808fc738c9c27fc7d822f14cf1c",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/preflight.json": "14ea1e78af73ea6d9f647c70b2c5bf28d0f2bce920439f92f53bba4089fef3f9",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/admission.json": "f375b57de3ce41dac20e02d4b5c398d130f6afb816610a688ba8cf2bca3012c9",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/command.stdout": "1b3dc9a18bfc2f3300491a782b63f1db4e70f5a7572b6e57c40d97b914ef9622",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/command.stderr": "6d4a8c7099c37f4474060a31a957ac34d55f2ce8362eb1ad8c2adca2a4f00ef0",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/child.json": "339b1f06dbfbcce7259c31b3b6e1021fdb4665ffc1a1f417958f3439729c95de",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/command.json": "80f9a607e5472f1bd0483bffc24e9ec911a31f319311c23a5df8bd3c0f3a1adb",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/postflight.json": "706489357429e206000b347d562e8e81e03bddd725e0be616ec2513f9e996832",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/collection.json": "a0fbf302c55cf1670bcd40d63c7a803cadc34c14c0515fd446c67ae6c5b7945c",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/release.json": "6c7e354975396fc8a24e95067cd7e40ba214b310d2f5aaaca870aaa803d260ff",
+    "evidence/glm53-operators-functional-r1-decode-lowrank/strong-closure.json": "38a878e9e2a9c6c0a30e7fa1af77325a6594f95ce80add3f22f4f583f6f0dd19",
+    "evidence/glm53-operators-functional-r1-decode-heads/preflight.json": "d32e9652818046332d1d69a648a5ba4c9397c7514fae1dffc87788d9b8b0a2a8",
+    "evidence/glm53-operators-functional-r1-decode-heads/admission.json": "0fa0968b3eecaf369d32ed5f6d3ce4acb5085607577fba071c9c1fd787b469e4",
+    "evidence/glm53-operators-functional-r1-decode-heads/command.stdout": "36fae5928a3c8366ae951bba9144b02f752e631992af2306c82f38cbf659483a",
+    "evidence/glm53-operators-functional-r1-decode-heads/command.stderr": "7e495319d9f7e5890277bfb1dfe0e9488e790f02e8973cec27eac664bc8d0604",
+    "evidence/glm53-operators-functional-r1-decode-heads/child.json": "9e966f9936272a6efbcbdd9006d5d5353452502fbc4fe9c03e87727c56d79e9b",
+    "evidence/glm53-operators-functional-r1-decode-heads/command.json": "83fee8c9762fea3deb3ee3ea1c08231dcf688d54db42816d3c45c2022d1cfe8c",
+    "evidence/glm53-operators-functional-r1-decode-heads/postflight.json": "2067d51d8323b5cdeb94fdc3776e25e42db97d72b6b31712ab83212b7daefc35",
+    "evidence/glm53-operators-functional-r1-decode-heads/collection.json": "49fff93d25982f7c40433bffab3feaf650ca8c2af8eb567d190127f61cab7741",
+    "evidence/glm53-operators-functional-r1-decode-heads/release.json": "2608080ee442dae8b52b9805ee1725f3ddda9d8dda12cfcf565d7b58c68fbcca",
+    "evidence/glm53-operators-functional-r1-decode-heads/strong-closure.json": "1a594cbc27c4fbc96cc16fc8d89053a0949ba5897038237f628b217fe94be0f7",
+    "evidence/glm53-operators-functional-r1-decode-experts/preflight.json": "3af800b8006a690b77e6fdfb68d0e6329794321c3653ce654a12284aecc074d4",
+    "evidence/glm53-operators-functional-r1-decode-experts/admission.json": "a4aa9d61a6e35b62808e55d697baa5351483d1419918f0b62525305ef362895e",
+    "evidence/glm53-operators-functional-r1-decode-experts/command.stdout": "c4eca35a83eccbd2bb6a4e0f6645e7aae5781ae01a2a21f2b206f19839a97693",
+    "evidence/glm53-operators-functional-r1-decode-experts/command.stderr": "197f79b815d5b81095c6f758bb3fbf290c6eec0b43adaa45c8c02e3b57244a09",
+    "evidence/glm53-operators-functional-r1-decode-experts/child.json": "7313bc57f95232e4daec02d1875b792c3e7e8c5338c0cc2198ef634be4a22926",
+    "evidence/glm53-operators-functional-r1-decode-experts/command.json": "08c458bd4736d53362e6a9ef2e85cdbbb0b1a573a482387cc604c92f699792a5",
+    "evidence/glm53-operators-functional-r1-decode-experts/postflight.json": "76ff76cbd0ebfba78d6425c1a86a665a19255a5c2d123dfa390f38f80c6e1797",
+    "evidence/glm53-operators-functional-r1-decode-experts/collection.json": "67196611b1e77494366895420bd0022fed1a63929062903878543c08f35c4a4f",
+    "evidence/glm53-operators-functional-r1-decode-experts/release.json": "cad92ba2b088aecd33ceeb839a0117654708db8ee2a8d700f169d0d2e203987d",
+    "evidence/glm53-operators-functional-r1-decode-experts/strong-closure.json": "05ee89669c5d9e6791b2d3ac7005d75e72e73acf54617884191953289c835e2d",
+    "evidence/glm53-operators-functional-r1-hc/preflight.json": "5423284f1736e310ebc7a34f88bbc80ee39da4022f343cc0d84791581e642f80",
+    "evidence/glm53-operators-functional-r1-hc/admission.json": "d0cdee71389dc9e3f180a14dabd12b645d94c88e48ec07b7036aec1163bdd7e3",
+    "evidence/glm53-operators-functional-r1-hc/command.stdout": "28ec9ab5ac59def2908bc032cb3ee3cb325c7b663ed9c1b586d8a1212fdd1352",
+    "evidence/glm53-operators-functional-r1-hc/command.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-operators-functional-r1-hc/child.json": "c37111988b2648ff68b7b9ed8e56ee73c2413b5c5b8e707729ae7a4aa5402f2c",
+    "evidence/glm53-operators-functional-r1-hc/command.json": "6ca5f4a04966e7627eec2ad9f1c85e569e442b486cbd3ba9498365c6e2e3efa2",
+    "evidence/glm53-operators-functional-r1-hc/postflight.json": "2708e12e02511ac4fdf980275054824e833787ce417f7b2571a8c346c45f0d25",
+    "evidence/glm53-operators-functional-r1-hc/collection.json": "eca09e51a6026e507ea31b4b8b405bc1db4977c7a4c0157db2906945bda72996",
+    "evidence/glm53-operators-functional-r1-hc/release.json": "5353bacc51493ceb7aa054486521f7c09aa4e912e9f195d41b8c46f4d6ee7b47",
+    "evidence/glm53-operators-functional-r1-hc/strong-closure.json": "a52794637b7aa9fb3bc97d038edcebd5d1f16dc948b1e3379979c585b731e572",
+    "evidence/glm53-operators-functional-r1-direct/preflight.json": "93f971cc125d286a96f0d2ca78405de8167fdb64cced308a15b696e8e936a9e7",
+    "evidence/glm53-operators-functional-r1-direct/admission.json": "45d3ddd1d59e0794814a72c91e18c7cff797dfc26913f3e31f74f445837c77e5",
+    "evidence/glm53-operators-functional-r1-direct/command.stdout": "7cef200e5e25c2412674069fb6ff84576500684bd68c014a980ec7fa3c863b11",
+    "evidence/glm53-operators-functional-r1-direct/command.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-operators-functional-r1-direct/child.json": "b85d2ecda87047a0ac797960db90e1899986a25977bc1513fb605d7e92656803",
+    "evidence/glm53-operators-functional-r1-direct/command.json": "f1535bffae37b4df706bb967f865073681c7b20dabc975da7a2ac700a17c7a13",
+    "evidence/glm53-operators-functional-r1-direct/postflight.json": "c9e8ca8aa9c88667a1d9dc49420987bcf832650008b839976ceb1188e8da1080",
+    "evidence/glm53-operators-functional-r1-direct/collection.json": "9a8b8c855113bc886b65445068dda6866571f16086d6b20cc93527ba37832927",
+    "evidence/glm53-operators-functional-r1-direct/release.json": "ff7191a766cd9bf7aa526a0277677def774bdfb4a0b263143035a5d39feffde2",
+    "evidence/glm53-operators-functional-r1-direct/strong-closure.json": "bc9bb968d6bc43b133ba25cd03c152c34f9ea6a5f15837bedca92f5118f3d203"
+  },
+  "source_hashes_verified": 89,
+  "cpu_celsius_at_closure": [
+    50.25
+  ],
+  "no_live_handle_lease_waiter_or_reservation": true,
+  "OWN_all_hosts": "NONE",
+  "future_grant": false,
+  "model_access": false,
+  "new_performance_result": false
+}

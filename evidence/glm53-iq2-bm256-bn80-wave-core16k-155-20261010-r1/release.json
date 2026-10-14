@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-iq2-bm256-bn80-wave-core16k-155-20261010-r1",
+  "at": "2026-10-10T17:22:11.238511+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "0654bf0c97297e4f53f35f8ce487269dac1d3afabec4a6f896e76d39c0b16652"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "cmake",
+      "--build",
+      ".deps/glm53-mmq-candidate",
+      "--target",
+      "lie_glm53_batch_graph",
+      "lie_glm53_session_lifetime",
+      "-j",
+      "2"
+    ],
+    "exit_code": 2,
+    "started": "2026-10-08T09:09:53.269747+00:00",
+    "finished": "2026-10-08T09:09:53.277912+00:00",
+    "GPU_run": false,
+    "remote_access": false,
+    "original_weight_access": false
+  }
+]

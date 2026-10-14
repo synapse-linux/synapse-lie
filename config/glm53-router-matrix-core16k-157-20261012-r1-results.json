@@ -1,0 +1,123 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "changed_switch": "LIE_GLM53_ROUTER_MATRIX only",
+  "collection_artifacts_verified": 46,
+  "decision": {
+    "decode": "unchanged dispatch; observed -0.021% TG movement is noncausal, no decode optimization claimed",
+    "prefill": "retain ROUTER_MATRIX ON as a repeatable 16K prefill increment; +10.913% observed with both ON samples above both OFF samples; measure 128K before full-curve claim",
+    "quality": "both arms are deterministic within this fixed prompt and finish at TG128, but generated IDs diverge at the first token; numerical/task impact remains diagnostic, not a performance veto"
+  },
+  "external_scan_sha256": [
+    "b0f8e365d4054b2de6fb2b8d8b482e03b57d37697ef25adc4ae0e4611a7614c1",
+    "02aa079d3f6d17f7125cb7210f86aa67f56e972abc2cb179f4b79453c2620da0"
+  ],
+  "fixed_geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "model": "GLM-5.3-Flash-Q2 original antirez",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "physical_ids": 16384,
+    "tg_limit": 128,
+    "users": 1
+  },
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "82db582d3f3b99e66ab6827c6fcc6396c6fa596e06fd6586f980bf64f3812ecf",
+  "limitations": "Same-window 16K ABBA only; first candidate first-token/total time includes an unexplained cold interval. Do not extrapolate or sum independent percentage gains.",
+  "output_diagnostic": {
+    "candidate_first_token_id": 7941,
+    "control_first_token_id": 715,
+    "first_generated_token_differs_between_arms": true,
+    "task_quality_assessed": false,
+    "within_candidate_repetitions_identical": true,
+    "within_control_repetitions_identical": true
+  },
+  "plan_sha256": "8340ca2ae5b238d3e1782942b4526cc0d551e1f13104af6d58710e7983f378ab",
+  "release_sha256": "dbb561825dee753d792dbc63c14b96ff08c3baf38fabe9a9e67fb10e7b860357",
+  "review": {
+    "SPDX-License-Identifier": "MIT",
+    "aggregate": {
+      "candidate": {
+        "decode_tps": 12.782979148802083,
+        "prefill_tps": 421.18440235344184
+      },
+      "control": {
+        "decode_tps": 12.78569385189235,
+        "prefill_tps": 379.74368016829743
+      }
+    },
+    "candidate_delta_percent": {
+      "decode_tps": -0.021232348605515483,
+      "prefill_tps": 10.912814182128972
+    },
+    "decode_comparison_valid": true,
+    "interpretation": "BAAB order compares saved original-model ROUTER_MATRIX ON and OFF binaries. The F32 router batched prefill matrix is the only changed route; decode movement is noncausal. Valid early EOS is accepted, with no cross-arm decode delta when output lengths or finish reasons differ.",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "passed": true,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "quality_gate_used": false,
+    "samples": {
+      "candidate-a": {
+        "bench_sha256": "8d094e0b03844aebc84afdc12dce4527d1fd5c6dab95028ecfed69b70e64a3b0",
+        "decode_calls": 128,
+        "decode_ns": 10015951307,
+        "decode_tps": 12.779614844028115,
+        "finish": "length",
+        "first_token_ns": 58815352779,
+        "output_tokens": 128,
+        "prefill_ns": 38793910596,
+        "prefill_tps": 422.3343238227016,
+        "total_ns": 69441004592
+      },
+      "candidate-b": {
+        "bench_sha256": "033f8fb57ba0284b9cb27096945e218a01bc8e8cb2a6c602383c4caffe3994e8",
+        "decode_calls": 128,
+        "decode_ns": 10010679185,
+        "decode_tps": 12.786345225386423,
+        "finish": "length",
+        "first_token_ns": 41028511092,
+        "output_tokens": 128,
+        "prefill_ns": 39005741568,
+        "prefill_tps": 420.0407258361498,
+        "total_ns": 51663167397
+      },
+      "control-a": {
+        "bench_sha256": "77c162d9a4ef2a0b8a3a3b6774942aa40819138a59d209fbcacb7c3e4fa4cbaa",
+        "decode_calls": 128,
+        "decode_ns": 10005970056,
+        "decode_tps": 12.7923628877188,
+        "finish": "length",
+        "first_token_ns": 45127867307,
+        "output_tokens": 128,
+        "prefill_ns": 43109924864,
+        "prefill_tps": 380.0516946315038,
+        "total_ns": 55728689615
+      },
+      "control-b": {
+        "bench_sha256": "9716db01ad56d14ccb4a4baa60499fae4684c956f42a7786bc49f26b8d14d4cb",
+        "decode_calls": 128,
+        "decode_ns": 10016408312,
+        "decode_tps": 12.7790317659726,
+        "finish": "length",
+        "first_token_ns": 45233569942,
+        "output_tokens": 128,
+        "prefill_ns": 43179858775,
+        "prefill_tps": 379.4361645639727,
+        "total_ns": 55860500485
+      }
+    },
+    "schema": "synapse-lie.glm53-incremental-core16k-review.v2"
+  },
+  "run_id": "glm53-router-matrix-core16k-157-20261012-r1",
+  "schema": "synapse-lie.glm53-incremental-result.v1",
+  "strong_closure_sha256": "d3b7ae2acad1460e9adfff1ce64bca9988334d73a78e1b6645bf44309bd552b2"
+}

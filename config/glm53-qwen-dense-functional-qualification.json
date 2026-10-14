@@ -1,0 +1,250 @@
+{
+  "schema": "synapse-lie.glm53-qwen-dense-functional.v1",
+  "plan": "config/glm53-qwen-dense-functional-155-r1-plan.json",
+  "plan_sha256": "6fda4a84f16ef4ada1e808cf64f88f1493012a89a302a592d8a74f2d17cafdc3",
+  "host": "192.168.5.155",
+  "source_files": 128,
+  "executable_sha256": "9e6e43aa7c476c17e371ea7065acdfff9dfaff929499034ed7c417ed6b4ab44c",
+  "cases": [
+    {
+      "event": "dense_q8_case",
+      "columns": 128,
+      "rows": 68,
+      "tokens": 1,
+      "mode": "I8",
+      "group_single_full_bytes_equal": true,
+      "finite_outputs": true,
+      "independent_preparation_differences": 0,
+      "FP64_dots": 136,
+      "FP64_outside": 0
+    },
+    {
+      "event": "dense_q8_case",
+      "columns": 256,
+      "rows": 132,
+      "tokens": 17,
+      "mode": "I8",
+      "group_single_full_bytes_equal": true,
+      "finite_outputs": true,
+      "independent_preparation_differences": 0,
+      "FP64_dots": 4488,
+      "FP64_outside": 0
+    },
+    {
+      "event": "dense_q8_case",
+      "columns": 128,
+      "rows": 68,
+      "tokens": 97,
+      "mode": "I8",
+      "group_single_full_bytes_equal": true,
+      "finite_outputs": true,
+      "independent_preparation_differences": 0,
+      "FP64_dots": 13192,
+      "FP64_outside": 0
+    },
+    {
+      "event": "dense_q8_case",
+      "columns": 32,
+      "rows": 2052,
+      "tokens": 3,
+      "mode": "F16",
+      "group_single_full_bytes_equal": true,
+      "finite_outputs": true,
+      "independent_preparation_differences": 0,
+      "FP64_dots": 12312,
+      "FP64_outside": 0
+    },
+    {
+      "event": "dense_q8_case",
+      "columns": 128,
+      "rows": 2052,
+      "tokens": 97,
+      "mode": "F16",
+      "group_single_full_bytes_equal": true,
+      "finite_outputs": true,
+      "independent_preparation_differences": 0,
+      "FP64_dots": 136,
+      "FP64_outside": 0
+    },
+    {
+      "event": "dense_q8_case",
+      "columns": 4096,
+      "rows": 4096,
+      "tokens": 2048,
+      "mode": "I8",
+      "group_single_full_bytes_equal": true,
+      "finite_outputs": true,
+      "independent_preparation_differences": 0,
+      "FP64_dots": 136,
+      "FP64_outside": 0
+    },
+    {
+      "event": "dense_q8_case",
+      "columns": 128,
+      "rows": 8192,
+      "tokens": 2048,
+      "mode": "F16",
+      "group_single_full_bytes_equal": true,
+      "finite_outputs": true,
+      "independent_preparation_differences": 0,
+      "FP64_dots": 136,
+      "FP64_outside": 0
+    },
+    {
+      "event": "dense_q8_case",
+      "columns": 1536,
+      "rows": 16384,
+      "tokens": 2048,
+      "mode": "F16",
+      "group_single_full_bytes_equal": true,
+      "finite_outputs": true,
+      "independent_preparation_differences": 0,
+      "FP64_dots": 136,
+      "FP64_outside": 0
+    }
+  ],
+  "result": {
+    "checks": 605681462,
+    "dense_q8": true,
+    "cases": 8,
+    "max_abs_error": 0.0001374068669974804,
+    "group_single_full_bytes_equal": true,
+    "independent_preparation_differences": 0,
+    "FP64_outside": 0,
+    "original_weights": false,
+    "model_forward": false,
+    "pass": true
+  },
+  "GPU_command": {
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+      "--dense-wmma-only"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "cpu_peak": 53.0,
+    "finished": "2026-10-08T17:32:25.859584+00:00"
+  },
+  "closure": {
+    "at": "2026-10-08T17:32:55.082245+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "40e31107b347d23e25492c5a0f450562b770080c554cc4fc4db0d56739ff92e6",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "evidence": {
+    "evidence/glm53-qwen-dense-functional-155-r1/preflight.json": "02ff0893b316f2a706ea27d1ffcdcb8ab52e27fe51871d30e640e99a4f5a8a2f",
+    "evidence/glm53-qwen-dense-functional-155-r1/admission.json": "126d1e16d0d5ea592c82720c0de9825a6e07adc4b71efb185bcce8611b05fb12",
+    "evidence/glm53-qwen-dense-functional-155-r1/command.stdout": "9c2cb1ab8a68fd561eb54f27d0857e67931934683e0262e4a06dfb28e33ace5d",
+    "evidence/glm53-qwen-dense-functional-155-r1/command.stderr": "3e2e1c30f7697b32431e0b7be44e4e85e04f51b120bce79a07d64b45ccd85b0b",
+    "evidence/glm53-qwen-dense-functional-155-r1/child.json": "8f5475dce30bf738f06aedcd16606a16762bf53b1c0ba0df5b97e812f8ac8f82",
+    "evidence/glm53-qwen-dense-functional-155-r1/command.json": "78fd7de833a8d17d2843c69624f468a6ad4ea86645f0ab32d303d8ade55cb7da",
+    "evidence/glm53-qwen-dense-functional-155-r1/postflight.json": "c6e4bfc394224411ce5156c52377eaf202bbd7c673bcf75c1656683bf46b6694",
+    "evidence/glm53-qwen-dense-functional-155-r1/collection.json": "c5affc3d78c9152e1559f6ef20c9561b142bf39cf829829f45629335223574a8",
+    "evidence/glm53-qwen-dense-functional-155-r1/release.json": "40e31107b347d23e25492c5a0f450562b770080c554cc4fc4db0d56739ff92e6",
+    "evidence/glm53-qwen-dense-functional-155-r1/strong-closure.json": "a7a4bb22f85aadcf33725faa62c0b6eacc33bccf2bb6b5b46a73582a7c26462d"
+  },
+  "host_checks": {
+    "evidence/glm53-qwen-dense-r1-preparation/source-verification.json": {
+      "command": [
+        "python3",
+        "tools/prepare-glm53-qwen-dense.py",
+        "--verify"
+      ],
+      "started": "2026-10-08T17:27:12.216254+00:00",
+      "finished": "2026-10-08T17:27:12.247414+00:00",
+      "exit_code": 0
+    },
+    "evidence/glm53-qwen-dense-r1-preparation/build-release-r1.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-candidate",
+        "--parallel",
+        "4",
+        "--target",
+        "test_glm53_numeric_gpu",
+        "synapse-lie-bench",
+        "test_glm53_mmq_layout",
+        "test_glm53_batch_layout",
+        "test_glm53_batch_graph",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract"
+      ],
+      "started": "2026-10-08T17:27:12.247537+00:00",
+      "finished": "2026-10-08T17:27:19.576698+00:00",
+      "exit_code": 0
+    },
+    "evidence/glm53-qwen-dense-r1-preparation/build-numeric-r2.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-candidate",
+        "--parallel",
+        "4",
+        "--target",
+        "test_glm53_numeric_gpu"
+      ],
+      "started": "2026-10-08T17:30:20.921270+00:00",
+      "finished": "2026-10-08T17:30:21.949655+00:00",
+      "exit_code": 0
+    },
+    "evidence/glm53-qwen-dense-r1-preparation/release-ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-candidate",
+        "--output-on-failure",
+        "-R",
+        "glm53_(dense_layout|batch_layout|batch_graph|session_lifetime|executor_contract)$"
+      ],
+      "started": "2026-10-08T17:27:55.512356+00:00",
+      "finished": "2026-10-08T17:27:55.779360+00:00",
+      "exit_code": 0
+    },
+    "evidence/glm53-qwen-dense-r1-preparation/build-sanitized.json": {
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-host-sanitized",
+        "--parallel",
+        "4",
+        "--target",
+        "test_glm53_mmq_layout",
+        "test_glm53_batch_layout",
+        "test_glm53_batch_graph",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract"
+      ],
+      "started": "2026-10-08T17:27:55.512290+00:00",
+      "finished": "2026-10-08T17:27:56.323062+00:00",
+      "exit_code": 0
+    },
+    "evidence/glm53-qwen-dense-r1-preparation/sanitized-ctest.json": {
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-host-sanitized",
+        "--output-on-failure",
+        "-R",
+        "glm53_(dense_layout|batch_layout|batch_graph|session_lifetime|executor_contract)$"
+      ],
+      "started": "2026-10-08T17:30:26.658015+00:00",
+      "finished": "2026-10-08T17:30:27.059631+00:00",
+      "exit_code": 0
+    }
+  },
+  "limitations": [
+    "Synthetic operator arithmetic only, including original GLM projection dimensions.",
+    "Full small and sampled large FP64 dots; no whole-matrix independent FP64 oracle at large shapes.",
+    "Full grouped versus single output bytes use the same selected numerical bodies.",
+    "Stored Q8 weights are unchanged; F16 or I8 activation arithmetic changes versus prior generic MMQ/direct F32.",
+    "Independent complete-model quality, state and canonical performance remain open.",
+    "Prior compact IQ2/Q2 threshold failures remain separate and are not reclassified."
+  ]
+}

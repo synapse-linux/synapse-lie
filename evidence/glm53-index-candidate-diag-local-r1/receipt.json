@@ -1,0 +1,62 @@
+{
+  "schema": "synapse-lie.glm53-index-candidate-diag-local.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Local gfx1151 HIP compilation with GPU visibility masked and CPU-only fixtures; no model or remote GPU run",
+  "candidate": {
+    "cmake_option": "LIE_GLM53_INDEX_CANDIDATE_DIAG=ON",
+    "bench_path": ".deps/glm53-index-candidate-diag-local/synapse-lie-bench",
+    "bench_sha256": "335602a2975cfef613d57be8303d6cc7a1dd845f220b60e807384bb8b378628d",
+    "build_exit_code": 0,
+    "device_symbol_present": "index_count_candidates",
+    "symbol_search_exit_code": 0,
+    "fixture_path": ".deps/glm53-index-candidate-diag-local/test_glm53_index_wmma_gpu",
+    "fixture_sha256": "dd5115193f9ac2f750ec24366cbde74a246273a7f2594101dd6651b6159be14a",
+    "fixture_build_exit_code": 0,
+    "candidate_count_mode": "COMPILED_UNRUN_GPU"
+  },
+  "control": {
+    "cmake_option": "LIE_GLM53_INDEX_CANDIDATE_DIAG=OFF",
+    "bench_path": ".deps/glm53-index-candidate-diag-off-local/synapse-lie-bench",
+    "bench_sha256": "7b3b5a54998997f75fe2c3893be99572c0c09650a8d4a7f5eea7c1fa4639a21c",
+    "build_exit_code": 0,
+    "device_symbol_absent": "index_count_candidates",
+    "symbol_search_exit_code": 1,
+    "fixture_path": ".deps/glm53-index-candidate-diag-off-local/test_glm53_index_wmma_gpu",
+    "fixture_sha256": "017033eac04fe7e555203233785444b38c30c3d27771f2fc8b64d0cd3ff4dd6d",
+    "fixture_build_exit_code": 0
+  },
+  "focused_cpu_checks": {
+    "diagnostic_on_ctest_regex": "^(glm53_index_plan|glm53_batch_layout|glm53_batch_graph|glm53_quality_input_cpu)$",
+    "final_exit_code": 0,
+    "passed": 4,
+    "asan_ubsan_ctest_regex": "^(glm53_index_plan|glm53_batch_layout|glm53_batch_graph)$",
+    "asan_options": "detect_leaks=0",
+    "asan_ubsan_final_exit_code": 0,
+    "asan_ubsan_passed": 3,
+    "git_diff_check_exit_code": 0
+  },
+  "retained_failures": [
+    {
+      "phase": "first diagnostic-on host graph test before updating its mock",
+      "command": "ctest --test-dir .deps/glm53-index-candidate-diag-local --output-on-failure -R '^(glm53_index_plan|glm53_batch_layout|glm53_batch_graph|glm53_quality_input_cpu)$'",
+      "exit_code": 8,
+      "result": "3/4 passed; glm53_batch_graph rejected the new scoped GB_HEADS diagnostic read at mock line 240. Mock now checks the exact GB_HEADS buffer and supplies bounded fixture counts."
+    },
+    {
+      "phase": "first sanitizer run with LeakSanitizer enabled",
+      "command": "ctest --test-dir .deps/glm53-index-candidate-diag-asan --output-on-failure -R '^(glm53_index_plan|glm53_batch_layout|glm53_batch_graph)$'",
+      "exit_code": 8,
+      "result": "0/3 passed; LeakSanitizer fatal error: LSAN does not work under local ptrace. A later ASan/UBSan run with leak detection disabled passes 3/3; leak detection remains unverified here."
+    }
+  ],
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "2bc96c27224dc2cb94eaa33ad7c017405a7a7b973064b1a6e2f0cc9672966ba0",
+    "src/models/glm53/index_scores_wmma.hip.inc": "18cef572bc8bafa097a9693144156e6e101b378688205d7ebd9aa32cac8ea603",
+    "src/models/glm53/dsa_batch.hip.inc": "58405a7e8cee73188577af99f6d2415a1ab7b8095b6b27de3469115d1658518e",
+    "src/models/glm53/prefill.inc": "a91395e6eb28502129c9ee52e5271bfca6df54482e68b64a1d357df6ad487b53",
+    "src/models/glm53/session.c": "78a1b1ea863f3f223b82cc434e46fecd17627776f7c02da67b3cd5f4595d19b7",
+    "tests/glm53_batch_graph.c": "19571d3efa9d0a95b366c4bb2ad688aae6d50f3116f03627b5ab8bedf2637d96",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "dbc1bfd485908d9121eea179903deb1a667bccb679e8fea1aa6e5733ae4fb0cb"
+  },
+  "remaining_gate": "Admitted GPU fixture must compare all per-query counts to a direct CPU predicate count, including finite, non-finite and tile-boundary cases; original-model 128K counts and canonical uninstrumented PP/TG remain unmeasured."
+}

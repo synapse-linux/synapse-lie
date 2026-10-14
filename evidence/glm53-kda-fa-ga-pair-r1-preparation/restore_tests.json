@@ -1,0 +1,12 @@
+{
+  "command": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-candidate",
+    "--output-on-failure",
+    "-R",
+    "glm53_batch_(graph|layout)"
+  ],
+  "exit_code": 0,
+  "at": "2026-10-08T23:17:00.164814+00:00"
+}

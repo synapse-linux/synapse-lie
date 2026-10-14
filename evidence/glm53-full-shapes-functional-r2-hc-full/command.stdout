@@ -1,0 +1,1 @@
+{"checks":25176288,"hc_full":true,"tokens":2048,"compositions":1,"bf16_indexer_geometries":3,"exact_original_gpu_arrays":true,"original_weights":false,"model_forward":false,"bench":false,"pass":true}

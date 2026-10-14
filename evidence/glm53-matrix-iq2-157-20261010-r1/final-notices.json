@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-10T06:58:50.914916+00:00",
+  "message": "FINE glm53-matrix-iq2-157-20261010-r1, frozen plan SHA256 ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c. All four original-model core requests and four GPU-masked input preflights exit0; independent canonical input/timer/hash review exit0. Same-host .157 results: 16K parent PP261.576908/TG11.818735, combined PP371.246854/TG11.821458 (+41.926% PP); 128K parent PP264.387137/TG10.131333, combined PP330.536629/TG10.132857 (+25.020% PP). 2048 chunks, C1, TG128, cache0 unchanged. Task quality unassessed, no decode/reactive or statistical speedup claimed. Each arm reproduces its own .155 output IDs at both contexts. Remote collection SHA256 9073260ed2f4c0c808d842bcc6a5a895ea4395b78b41d19de94633214fea43a5; strong workload closure while holding original five FDs 7d293d5378b8a3f91bd1ba3a5aa2bce3a1f1917b80c1eb45e6e6e2ebb709a8d5; release5FD 8f0558b92613d41f5a99a9f21369ec76d076867b6ef565b3c8219f2e485a645d; independent external keeper/process/group/lease closure 48901e49b0e445a3ee6cdc1b46f9f99a26924d9ee37a5ec91c89ca92a972ac60. All55 collection hashes verified locally; two external scans find all owned PID/start and groups absent, KFD empty, ports8000/19880 free, original model six-stat identity unchanged, all five original lease identities free and probe FDs released. No containers created. Report /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/config/glm53-matrix-iq2-157-20261010-r1-results.json SHA256 a6c85aa229e7c4a11d7e32d4cbfb6c4e5a56ff001446646ac538b24af50a6a4d. No .157 job, FD, lease, waiter, reservation, automatic restart or future grant remains. This closure completes only r1; any later window requires new coordination.",
+  "deliveries": [
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "exit_code": 0,
+      "stdout": "Queued message 01a1249b-775f-7171-8482-91b7defcc042 for thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "exit_code": 0,
+      "stdout": "Queued message 01a1249b-777e-7782-af24-dd7ae2e37255 for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "exit_code": 0,
+      "stdout": "Queued message 01a1249b-779f-7031-afce-cb8e785cfcfb for thread 01a0fb73-1367-7313-b771-6e721a4155bc.\n",
+      "stderr": ""
+    }
+  ]
+}

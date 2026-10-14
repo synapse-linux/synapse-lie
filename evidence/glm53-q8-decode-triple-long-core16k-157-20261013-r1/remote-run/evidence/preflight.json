@@ -1,0 +1,152 @@
+{
+  "original_fds": [
+    {
+      "device": 53,
+      "fd": 3,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t4486194\nlock:\t1: FLOCK  ADVISORY  WRITE 1031250 00:21:4486194 0 EOF\n",
+      "inode": 4486194,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock"
+    },
+    {
+      "device": 53,
+      "fd": 4,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3232146\nlock:\t1: FLOCK  ADVISORY  WRITE 1031250 00:21:3232146 0 EOF\n",
+      "inode": 3232146,
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock"
+    },
+    {
+      "device": 53,
+      "fd": 5,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3206482\nlock:\t1: FLOCK  ADVISORY  WRITE 1031250 00:21:3206482 0 EOF\n",
+      "inode": 3206482,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock"
+    },
+    {
+      "device": 53,
+      "fd": 6,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t3228451\nlock:\t1: FLOCK  ADVISORY  WRITE 1031250 00:21:3228451 0 EOF\n",
+      "inode": 3228451,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock"
+    },
+    {
+      "device": 53,
+      "fd": 7,
+      "fdinfo": "pos:\t0\nflags:\t02500002\nmnt_id:\t57\nino:\t5078770\nlock:\t1: FLOCK  ADVISORY  WRITE 1031250 00:21:5078770 0 EOF\n",
+      "inode": 5078770,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock"
+    }
+  ],
+  "predecessor": {
+    "at": "2026-10-12T23:30:25.420499+00:00",
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "collection_sha256": "0164523117c6469f9fbca1ed336062e2945532f779f90e4d4af61809011a8894",
+    "error": null,
+    "event": "window_release",
+    "future_grant": false,
+    "label": "glm53-q2-down-bn64-packed-core16k-157-20261013-r1",
+    "original_fds_released": [
+      {
+        "device": 53,
+        "fd": 7,
+        "inode": 5078770,
+        "released_at": "2026-10-12T23:30:25.420444+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 6,
+        "inode": 3228451,
+        "released_at": "2026-10-12T23:30:25.420462+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 5,
+        "inode": 3206482,
+        "released_at": "2026-10-12T23:30:25.420470+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 4,
+        "inode": 3232146,
+        "released_at": "2026-10-12T23:30:25.420476+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 3,
+        "inode": 4486194,
+        "released_at": "2026-10-12T23:30:25.420482+00:00"
+      }
+    ],
+    "owner": "synapse-lie-glm",
+    "passed": true,
+    "plan_sha256": "721ba6c50e61b2f5e5c3c519edc8604f0b7781592959880665d8501276816b35",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q2-down-bn64-packed-core16k-157-20261013-r1/evidence/release.json",
+    "receipt_sha256": "bfa493dabf25db85210a48521bf0f007ee2e6bfa9049a9d4013238a6a3f3c1cc",
+    "strong_closure_sha256": "3c7fb5eafbff2d5094f8f4ab63dff578b5cff2d6aeed2ea4a6e5ae3d66990b68"
+  },
+  "predecessor_retirement": {
+    "checked_groups": [
+      1031103,
+      1031107,
+      1031109,
+      1031110,
+      1031153,
+      1031159,
+      1031165,
+      1031178
+    ],
+    "checked_identities": [
+      {
+        "pid": 1031106,
+        "start_ticks": 40724620
+      },
+      {
+        "pid": 1031107,
+        "start_ticks": 40724739
+      },
+      {
+        "pid": 1031109,
+        "start_ticks": 40724848
+      },
+      {
+        "pid": 1031110,
+        "start_ticks": 40724950
+      },
+      {
+        "pid": 1031153,
+        "start_ticks": 40730954
+      },
+      {
+        "pid": 1031159,
+        "start_ticks": 40735858
+      },
+      {
+        "pid": 1031165,
+        "start_ticks": 40740762
+      },
+      {
+        "pid": 1031178,
+        "start_ticks": 40745674
+      }
+    ],
+    "live_groups": {},
+    "present_identities": []
+  },
+  "predecessor_strong_sha256": "3c7fb5eafbff2d5094f8f4ab63dff578b5cff2d6aeed2ea4a6e5ae3d66990b68",
+  "registry_before_sha256": "dd56def097e073b3961d1b044e15a648e29b0be5e5bda6ec2bda98c179fe05bd",
+  "state": {
+    "cpu_c": [
+      37.0
+    ],
+    "kfd": [],
+    "mem_available": 131080626176,
+    "model_stat": [
+      53,
+      786094,
+      96505816384,
+      1787989371366313995,
+      1787989421761133727,
+      1787939182094821252
+    ],
+    "utc": "2026-10-12T23:40:08.063757+00:00"
+  }
+}

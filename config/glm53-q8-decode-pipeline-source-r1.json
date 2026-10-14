@@ -1,0 +1,58 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-q8-decode-pipeline-source.v1",
+  "at": "2026-10-10T16:44:54.552033+00:00",
+  "base_commit": "253c21f9ae6b",
+  "option": "LIE_GLM53_Q8_DECODE_PIPELINE",
+  "default": false,
+  "phase": "DECODE only, including explicit MTP predictor decode; one-token PREFILL head retains the old entry",
+  "shapes": {
+    "type": "original Q8_0 weights with original Q8_1 activation packing",
+    "columns": [
+      2048,
+      4096,
+      8192,
+      16384
+    ],
+    "minimum_rows": 2048,
+    "maximum_rows": 154880,
+    "rows_per_wave": 1,
+    "waves_per_cta": 4
+  },
+  "changed_source": {
+    "src/models/glm53/q8_decode_pipeline.hip.inc": "0bf5ad90f470174e761c97bd62aab5ad959c9f040b2093fd0d939cf522a303a2",
+    "src/models/glm53/qwen_quant.hip.cpp": "c7af4eea6426f3b1d764df41676bddf89c325c79b1844cb44fb6284fbd270146",
+    "src/models/glm53/qwen_quant_internal.h": "f8cdd72c7f0da423b9f25986fae202995d0468db132835ef7dc54ca5b8d56436",
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": "d5aacb50b37340094c02194766456bc128dc0fac673cb30731843d593fa0db48",
+    "src/models/glm53/gpu_internal.h": "02dc14e69b110c845e23d2d64d988b2e077a0058b7906070dab1d7b650889a53",
+    "src/models/glm53/session.c": "fb71cd3d8f3f45363875413c8f05c343bd3bb6fb14949039417713c059077501",
+    "cmake/glm53/CMakeLists.txt": "93b1b9d3947aaf7aa2570e007bb00af967aa2c72326ac09a7f06d7f85557bf02",
+    "cmake/glm53/KyojinCandidate.cmake": "c023ddd1c215bbed80847e2e38d047b169e9855c056dd99cdbcae79b7bef0391",
+    "tests/glm53_batch_graph.c": "9f0721757f0e6cf5f7c2486f094bf7b2aa3a95c1bc0172fde4d5d5172e77b69e",
+    "tests/glm53_session_lifetime.c": "5da29935f1dc89791db9b389fdcf229ea886ad1ee78aa404b91711b679eccfc2"
+  },
+  "provenance": {
+    "original_readers": "config/glm53-qwen-quant-port.json",
+    "scheduling_reference": {
+      "repository": "https://github.com/Yamz-Labs/kyojin",
+      "revision": "9b43d671640f227277dad68002679f9857aba336",
+      "path": ".deps/kyojin-review-9b43d671640f/exllamav3/exllamav3_ext/quant/exl3_gemv_int8_kernel.cuh",
+      "sha256": "8bac8af59ccec3724dc506ba26865f704202c5bbca2ef3e05fddfe82203f726b",
+      "mechanism": "Wide independent loads, load/compute overlap and multiple row waves; EXL3 codebook decoding and Hadamard stages are not imported."
+    }
+  },
+  "arithmetic_intent": "Same per-lane Q8 block sequence, two dp4a products, per-block scale product, float accumulation and descending-XOR reduction. Runtime arithmetic comparison pending; intent is not a bitwise proof.",
+  "preexisting_experiments": "Qwen Q8 rows4 and compact results are retained; this candidate instead uses four independent waves, compile-time K and a future-load source schedule.",
+  "static_audit": "evidence/glm53-q8-pipeline-build-20261010-r1/device-audit.json",
+  "static_limits": [
+    "The compiler may reschedule the future load; the emitted loop still includes vmcnt(0), so this is not evidence of sustained two-stage asynchronous memory overlap.",
+    "No reduction in logical weight bytes or DRAM transactions is claimed.",
+    "Native I8 dot is already present in the reference."
+  ],
+  "source_archive": {
+    "path": "evidence/glm53-q8-pipeline-build-20261010-r1/source.tar.gz",
+    "sha256": "f50352de3b3186f80de450f46aa15b28c2454131d28daf82d033368275ca44ed"
+  },
+  "performance_run_pending": true,
+  "quality_diagnostics_veto_performance": false
+}

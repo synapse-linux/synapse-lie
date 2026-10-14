@@ -1,0 +1,40 @@
+{
+  "schema": "synapse-lie.glm53-index-query-reuse-static.v1",
+  "scope": "Source-only F32 prefill indexer analysis; no GPU run or performance claim",
+  "sources": {
+    "src/models/glm53/index_scores_prefill.hip.inc": "6856d164789dfc2a9117740788505f4a64769279a0910247b7f04cd0087a1b71",
+    "src/models/glm53/dsa_batch.hip.inc": "da718d7c38c2b7b18827883c2122626ab078ccee4ad8718bcbeeebb0e7b2d72d",
+    "src/models/glm53/index_plan.c": "9bd4556f170798a9edf159ee17a608fa4f3fbb7e08f650186e8979ea9ce3be39"
+  },
+  "formula": {
+    "valid_scores_per_dsa_layer": "sum(floor((p+1)/4), p=2048..P-1)",
+    "dsa_layers": 11,
+    "logical_f32_query_elements_loaded_per_score": 4096,
+    "hypothetical_uncached_query_bytes_per_score": 16384
+  },
+  "counts": [
+    {
+      "prompt_tokens": 16384,
+      "all_layer_scores": 363292160,
+      "logical_query_element_reads": 1488044687360,
+      "uncached_query_bytes": 5952178749440,
+      "uncached_query_tib": 5.413475036621094
+    },
+    {
+      "prompt_tokens": 131072,
+      "all_layer_scores": 23616198144,
+      "logical_query_element_reads": 96731947597824,
+      "uncached_query_bytes": 386927790391296,
+      "uncached_query_tib": 351.90877532958984
+    },
+    {
+      "prompt_tokens": 262144,
+      "all_layer_scores": 94482798080,
+      "logical_query_element_reads": 387001540935680,
+      "uncached_query_bytes": 1548006163742720,
+      "uncached_query_tib": 1407.9034042358398
+    }
+  ],
+  "candidate": "Tile several pool rows per CTA and stage the unchanged F32 query once per CTA; preserve each head's product, tree and ascending head/weight accumulation order. This removes repeated global query loads but not the number of dot products or score stores.",
+  "limitations": "Hardware caches can already reuse query lines; byte figures are an uncached upper bound, not measured DRAM traffic. CTA occupancy, LDS pressure and synchronization can negate the benefit. Quality and rate require separate gates."
+}

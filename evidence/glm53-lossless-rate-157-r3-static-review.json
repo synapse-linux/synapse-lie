@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-r3-static-review.v1",
+  "scope": "local freeze and read-only predecessor validation; no GPU stage or admission",
+  "scope_plan": "config/glm53-lossless-rate-157-r3-plan.json",
+  "scope_plan_sha256": "2cde17932421fba1edba69028f242bf10ff704b6789391e3d56b8be49a44b4de",
+  "operational_plan": "run/glm53-lossless-rate-157-r3/plan.json",
+  "operational_plan_sha256": "cf2593f9cd6d0364a2d7aed9244c04e9ce13ec89981f430906c3bc3ad3af429e",
+  "predecessor": {
+    "window": "halo-optimized-core19-q2-full-20261009-r4",
+    "manifest_sha256": "02820b51e3048c2fabfb4d756c9c87fb5882d7b5fa8ea9ff5dd5c068187c63e5",
+    "strong_closure_sha256": "403f0cafbb3a1ffde3065d5b4c77568001579d45a2c985225825581afe6f57ca",
+    "release_sha256": "9aed72c1b12a10a97764f26358da7da356abd27ed47f9ff6f280a7737f41f8fa",
+    "read_only_remote_hash_command_exit_code": 0
+  },
+  "remote_read_only": {
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "registry_sha256": "30075634bf128a5145b5eb3802f239413e06a4788a911aa6c3490b3e4e483aca",
+    "registry_tail_event": "window_release",
+    "registry_tail_label": "halo-optimized-core19-q2-full-20261009-r4",
+    "kfd_clients": [],
+    "stage_absence_check": {"command": "test -e <remote-stage>", "exit_code": 1, "meaning": "absent"},
+    "prior_stage_check_failure": {"exit_code": 127, "reason": "remote login shell is fish; Bash if/then syntax rejected before any filesystem action"}
+  },
+  "artifact_sha256": {
+    "saved-index-control": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+    "lossless-imports": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd",
+    "lossless-head64": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+    "physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "runner.py": "d36413a3dbac783f043a2f2dc4d6c044e63a08458ca4ee0889d66fa617ed978b"
+  },
+  "comparison_to_r2": {
+    "same_three_command_arrays": true,
+    "same_five_artifact_hashes": true,
+    "same_physical_ids": true,
+    "same_local_stage": true,
+    "changes": ["predecessor Q2 window", "remote stage path", "run ID", "registry anchor"]
+  },
+  "gpu_admitted": false,
+  "remote_stage_started": false,
+  "peer_declarations_complete": false,
+  "future_grant": false
+}

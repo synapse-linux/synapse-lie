@@ -1,0 +1,10 @@
+{
+  "command": [
+    "ldd",
+    ".deps/glm53-mmq-host-sanitized/test_glm53_vector_map_guard"
+  ],
+  "exit_code": 0,
+  "stdout": "\tlinux-vdso.so.1 (0x00007f1277dc0000)\n\tlibstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007f1276c00000)\n\tlibm.so.6 => /usr/lib/libm.so.6 (0x00007f1277c74000)\n\tlibresolv.so.2 => /usr/lib/libresolv.so.2 (0x00007f1277c5f000)\n\tlibgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007f1276fcb000)\n\tlibc.so.6 => /usr/lib/libc.so.6 (0x00007f1276800000)\n\t/lib64/ld-linux-x86-64.so.2 => /usr/lib64/ld-linux-x86-64.so.2 (0x00007f1277dc2000)\n",
+  "stderr": "",
+  "HIP_runtime_linked": false
+}

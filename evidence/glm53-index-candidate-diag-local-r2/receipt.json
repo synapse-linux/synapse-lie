@@ -1,0 +1,72 @@
+{
+  "schema": "synapse-lie.glm53-index-candidate-diag-local.v2",
+  "date_utc": "2026-10-09",
+  "parent_commit": "6b04cf7d",
+  "scope": "Default-OFF diagnostic output schema v2 and cutoff saturation classification; local HIP gfx1151 compile with GPU masked, CPU graph and sanitizer checks; no original weights or remote GPU run",
+  "flags": {
+    "diag_on_build": "ON",
+    "diag_off_build": "OFF",
+    "refine_cta_cap": 1024
+  },
+  "commands": [
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-candidate-diag-local --target synapse-lie-bench test_glm53_index_wmma_gpu test_glm53_batch_graph -j 8",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir .deps/glm53-index-candidate-diag-local --output-on-failure -R '^(glm53_index_plan|glm53_batch_layout|glm53_batch_graph|glm53_quality_input_cpu)$'",
+      "exit_code": 0,
+      "passed": 4
+    },
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-candidate-diag-asan --target test_glm53_batch_graph -j 8",
+      "exit_code": 0
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir .deps/glm53-index-candidate-diag-asan --output-on-failure -R '^(glm53_index_plan|glm53_batch_layout|glm53_batch_graph)$'",
+      "exit_code": 0,
+      "passed": 3
+    },
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-candidate-diag-off-local --target synapse-lie-bench -j 8",
+      "exit_code": 0
+    },
+    {
+      "command": "strings .deps/glm53-index-candidate-diag-local/synapse-lie-bench | rg -q index_count_candidates",
+      "exit_code": 0
+    },
+    {
+      "command": "strings .deps/glm53-index-candidate-diag-off-local/synapse-lie-bench | rg -q index_count_candidates",
+      "exit_code": 1,
+      "expected_absence": true
+    }
+  ],
+  "retained_failure": {
+    "phase": "first mock diagnostic invariant parse",
+    "exit_code": 1,
+    "cause": "The first graph mock marked -Inf while returning only 512 passing rows at later positions; corrected it to return the full causal row count for flagged queries, then repeated the host and sanitizer graph tests."
+  },
+  "host_graph_output": {
+    "path": "evidence/glm53-index-candidate-diag-local-r2/host-graph-result.json",
+    "sha256": "ca2068e6dade203ff1a0c4fa17232200d12f10497a0e448788089a1eb3247cd7",
+    "exit_code": 0,
+    "schema": "synapse-lie.glm53-index-candidates.v2",
+    "records": 56,
+    "neg_inf_cut_total": 56,
+    "all_passing_total": 146,
+    "invariants_verified": true
+  },
+  "source_sha256": {
+    "src/models/glm53/index_scores_wmma.hip.inc": "ab4d94fe6cb290b01ba8d21d1b83edcdb3e68250d239ffa0876ddb1f4cbad4bd",
+    "src/models/glm53/prefill.inc": "c0754aaadfc9f3a517584fa47e901f4bc8c1f6f216e2891819633e2884e7e7b7",
+    "tests/glm53_batch_graph.c": "4d006d736a42fd401c3bc94a0df613a36d0473c626643c9ebdadedf5d71cc3ec",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "dafb931f7a8a5b8c777be59d2252448c3d4ec719cb74fa2504757dbed73f86c2"
+  },
+  "binary_sha256": {
+    ".deps/glm53-index-candidate-diag-local/synapse-lie-bench": "a3d28c61e2c6185eea2f9543ef981b8731056bfd7c55e299288be2e168a6ffb7",
+    ".deps/glm53-index-candidate-diag-local/test_glm53_index_wmma_gpu": "994914478a844197e0312c0194a001c61b9038b89f0299a1b6931bb62a2820e2",
+    ".deps/glm53-index-candidate-diag-off-local/synapse-lie-bench": "c82960abe17b776052190c88b9ff6e6ed83fe0ac856aba982bc0a2b96053f6dd"
+  },
+  "gpu_fixture_status": "COMPILED_UNRUN",
+  "original_model_candidate_distribution": "UNMEASURED"
+}

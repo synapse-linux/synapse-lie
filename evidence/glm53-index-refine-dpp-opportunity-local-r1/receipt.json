@@ -1,0 +1,46 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-opportunity-evidence.v1",
+  "SPDX-License-Identifier": "MIT",
+  "observed_at_utc": "2026-10-09T21:57:28+00:00",
+  "scope": "Offline lower-bound arithmetic and read-only host availability only; no GLM GPU job, FD, lease, waiter or stage",
+  "commands": [
+    {
+      "name": "read-only .157 current-boot registry and admission receipt",
+      "exit_code": 0,
+      "observation": "Q2 r7 window_admit registry tail; receipt SHA matches"
+    },
+    {
+      "name": "read-only .157 Q2 r7 supervisor PID/start check",
+      "exit_code": 0,
+      "observation": "PID 391591 present with admitted start tick 13841380 at 21:56:01 UTC"
+    },
+    {
+      "name": "read-only .155 SSH availability probe",
+      "exit_code": 255,
+      "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+      "lease_acquired": false
+    },
+    {
+      "name": "DPP source-work arithmetic generation",
+      "exit_code": 0
+    },
+    {
+      "name": "three-prompt/source-hash/original-job/trace/peer-observation validator",
+      "exit_code": 0,
+      "stdout": "DPP floor: 3/3 prompts, 16K job/trace, source hashes and r7 observation verified"
+    },
+    {
+      "name": "two JSON parse checks",
+      "exit_code": 0
+    },
+    {
+      "name": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "artifact_sha256": {
+    "config/glm53-index-refine-dpp-opportunity.json": "ec7aad987edb0ea3a6092af5a89b9e68eb71b95c94415f109022192ce1042ccf",
+    "evidence/glm53-q2-r7-live-observation-20261009.json": "ac7b8fa5ce0781bda303707c914b6f858515b3f94406eab2d1132bcce080d63f"
+  },
+  "result": "128K current-algorithm floor 726663168 exact rows and 93012885504 source-level DPP replacement opportunities; 16K zero-cost whole-refinement removal ceiling 3.5419352417 percent. Neither is a DPP speedup measurement."
+}

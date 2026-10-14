@@ -1,0 +1,49 @@
+{
+  "schema": "synapse-lie.glm53-index-key-maximum-depth-audit.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline source geometry and existing original-model .155 16K trace; no new GPU run or long-context timing claim",
+  "sources_sha256": {
+    "src/models/glm53/index_scores_wmma.hip.inc": "de07f02c20594e3382f71cf823e519548bd04ba173c3001fe1d4dfff940bac38",
+    "src/models/glm53/dsa_batch.hip.inc": "500bbb5d41cf4330f377f345f8fa054a2f0198e83acf591c226541fbb22723d4",
+    "src/models/glm53/batch_layout.c": "fdc45fd4483e1a040d79239e5c5b0e185551f6ddc92418610f2e6193524b63a7",
+    "config/glm53-index-wmma-bound-model16k-r2-attribution.json": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb"
+  },
+  "current_kernel": {
+    "name": "index_refine_key_max",
+    "cta_grid": 1,
+    "threads_per_cta": 256,
+    "elements_per_pool_row": 128,
+    "element_bytes": 2,
+    "rows": "(position + tokens) / 4",
+    "output": "One F32 maximum absolute finite pooled-key value, or +infinity if any source value is nonfinite",
+    "scratch_lifetime": "Writes GB_ATTENDED[tokens], read by index_refine_threshold_bound; GB_ATTENDED becomes sparse attention output after refinement"
+  },
+  "saved_original_model_16k": {
+    "host": "192.168.5.155",
+    "physical_input_tokens": 16384,
+    "prefill_chunk_tokens": 2048,
+    "dsa_layers": 11,
+    "calls": 77,
+    "key_max_duration_ns": 32975305,
+    "threshold_duration_ns": 19177887,
+    "exact_refinement_duration_ns": 2156600865,
+    "wmma_score_duration_ns": 322103732,
+    "key_max_over_exact_refinement_percent": 1.529,
+    "last_sparse_chunk_key_max_duration_ns_all_layers": 7533601,
+    "last_sparse_chunk_exact_refinement_duration_ns_all_layers": 372636553,
+    "key_max_median_ns_by_sparse_chunk": [134373, 283092, 382399, 430850, 474211, 581252, 688053],
+    "interpretation": "The single-CTA scan grows through the 16K trace, but its total is small beside exact refinement. No 128K/256K duration is measured."
+  },
+  "source_geometry": [
+    {"complete_prompt_tokens": 16384, "key_max_calls_all_layers": 77, "last_chunk_key_input_bytes_per_layer": 1048576, "whole_prompt_key_input_bytes_all_layers": 50462720},
+    {"complete_prompt_tokens": 131072, "key_max_calls_all_layers": 693, "last_chunk_key_input_bytes_per_layer": 8388608, "whole_prompt_key_input_bytes_all_layers": 2997485568},
+    {"complete_prompt_tokens": 262144, "key_max_calls_all_layers": 1397, "last_chunk_key_input_bytes_per_layer": 16777216, "whole_prompt_key_input_bytes_all_layers": 11901992960},
+    {"complete_prompt_tokens": 1048576, "key_max_calls_all_layers": 5621, "last_chunk_key_input_bytes_per_layer": 67108864, "whole_prompt_key_input_bytes_all_layers": 189346217984}
+  ],
+  "possible_exact_replacement": {
+    "design": "At deep context only, distribute the finite/nonfinite maximum across independent CTAs, write partial F32 maxima into retired GB_ATTENDED space after the per-query thresholds, then reduce partials to the existing GB_ATTENDED[tokens] location before index_refine_threshold_bound",
+    "equivalence": "The current operation starts at +0, applies absolute value to finite F16 values, maps any nonfinite to +infinity and takes maxima; a two-stage maximum preserves this output without reassociating score arithmetic",
+    "costs": "One additional launch and partial-buffer traffic per DSA layer/chunk; the threshold and exact-refinement kernels retain their inputs and order",
+    "decision_gate": "Profile key_max separately at the agreed original-model 256K point. Implement only if its share is material relative to score production, exact refinement and both selectors. Preserve the 16K path otherwise."
+  }
+}

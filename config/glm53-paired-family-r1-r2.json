@@ -1,0 +1,792 @@
+{
+  "schema": "synapse-lie.glm53-paired-stall-families.v1",
+  "scope": "Diagnostic per-family partitions of two saved same-binary .155 traces; original PP/TG unchanged.",
+  "classifier_sha256": "e9b43ca5f355eca1005bb193777f375a61b4a79dfd1f414343bd93d6f2513194",
+  "input_sha256": {
+    "left": {
+      "config/glm53-index-wmma-bound-model16k-attribution.json": "c11a819dc7312537a94ce8c9c7397ff011bb0dc6d86fcbf4aa64a59976b7caae",
+      "evidence/glm53-index-wmma-bound-model16k-155-r1/glm53-index-wmma-bound-model16k-r1-trace_kernel_trace.csv": "041a0e753b0cca2bed21f259810cabaaad35b37e6980d8f71a2b4f5242a3eca5"
+    },
+    "right": {
+      "config/glm53-index-wmma-bound-model16k-r2-attribution.json": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb",
+      "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_trace.csv": "ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee"
+    }
+  },
+  "phases": {
+    "prefill": {
+      "long_threshold_ns": 500000000,
+      "families": {
+        "Routed IQ2 paired F16": {
+          "left": {
+            "calls": 336,
+            "kernel_sum_ns": 20021049375,
+            "long_calls": 2,
+            "long_sum_ns": 9333465688,
+            "below_threshold_sum_ns": 10687583687
+          },
+          "right": {
+            "calls": 336,
+            "kernel_sum_ns": 10525471234,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 10525471234
+          },
+          "below_threshold_left_minus_right_ns": 162112453
+        },
+        "DSA sparse WMMA PV": {
+          "left": {
+            "calls": 2464,
+            "kernel_sum_ns": 8275320245,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 8275320245
+          },
+          "right": {
+            "calls": 2464,
+            "kernel_sum_ns": 8056098186,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 8056098186
+          },
+          "below_threshold_left_minus_right_ns": 219222059
+        },
+        "Routed Q2 scaled F16": {
+          "left": {
+            "calls": 336,
+            "kernel_sum_ns": 10674099929,
+            "long_calls": 1,
+            "long_sum_ns": 3912205650,
+            "below_threshold_sum_ns": 6761894279
+          },
+          "right": {
+            "calls": 336,
+            "kernel_sum_ns": 7543496831,
+            "long_calls": 1,
+            "long_sum_ns": 820401346,
+            "below_threshold_sum_ns": 6723095485
+          },
+          "below_threshold_left_minus_right_ns": 38798794
+        },
+        "Flash Kyojin chunk KDA": {
+          "left": {
+            "calls": 2720,
+            "kernel_sum_ns": 6519148726,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 6519148726
+          },
+          "right": {
+            "calls": 2720,
+            "kernel_sum_ns": 6532563684,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 6532563684
+          },
+          "below_threshold_left_minus_right_ns": -13414958
+        },
+        "Qwen dense Q8 I8": {
+          "left": {
+            "calls": 2368,
+            "kernel_sum_ns": 5868383110,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 5868383110
+          },
+          "right": {
+            "calls": 2368,
+            "kernel_sum_ns": 7373959437,
+            "long_calls": 1,
+            "long_sum_ns": 1548089644,
+            "below_threshold_sum_ns": 5825869793
+          },
+          "below_threshold_left_minus_right_ns": 42513317
+        },
+        "GLM Q4_K MMQ": {
+          "left": {
+            "calls": 544,
+            "kernel_sum_ns": 4038468146,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 4038468146
+          },
+          "right": {
+            "calls": 544,
+            "kernel_sum_ns": 3938882136,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 3938882136
+          },
+          "below_threshold_left_minus_right_ns": 99586010
+        },
+        "DSA sparse WMMA QK": {
+          "left": {
+            "calls": 2464,
+            "kernel_sum_ns": 3127705406,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 3127705406
+          },
+          "right": {
+            "calls": 2464,
+            "kernel_sum_ns": 3169039148,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 3169039148
+          },
+          "below_threshold_left_minus_right_ns": -41333742
+        },
+        "mHC and normalization": {
+          "left": {
+            "calls": 3080,
+            "kernel_sum_ns": 3071151171,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 3071151171
+          },
+          "right": {
+            "calls": 3080,
+            "kernel_sum_ns": 3060770077,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 3060770077
+          },
+          "below_threshold_left_minus_right_ns": 10381094
+        },
+        "DSA index exact refinement": {
+          "left": {
+            "calls": 77,
+            "kernel_sum_ns": 4731238513,
+            "long_calls": 1,
+            "long_sum_ns": 2640436134,
+            "below_threshold_sum_ns": 2090802379
+          },
+          "right": {
+            "calls": 77,
+            "kernel_sum_ns": 2156600865,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 2156600865
+          },
+          "below_threshold_left_minus_right_ns": -65798486
+        },
+        "Activation packing": {
+          "left": {
+            "calls": 4082,
+            "kernel_sum_ns": 1851761413,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 1851761413
+          },
+          "right": {
+            "calls": 4082,
+            "kernel_sum_ns": 1821825869,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 1821825869
+          },
+          "below_threshold_left_minus_right_ns": 29935544
+        },
+        "Compensated BF16 matrix": {
+          "left": {
+            "calls": 1050,
+            "kernel_sum_ns": 1589357731,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 1589357731
+          },
+          "right": {
+            "calls": 1050,
+            "kernel_sum_ns": 1630175189,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 1630175189
+          },
+          "below_threshold_left_minus_right_ns": -40817458
+        },
+        "Qwen dense Q8 F16": {
+          "left": {
+            "calls": 968,
+            "kernel_sum_ns": 1469759080,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 1469759080
+          },
+          "right": {
+            "calls": 968,
+            "kernel_sum_ns": 1372995713,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 1372995713
+          },
+          "below_threshold_left_minus_right_ns": 96763367
+        },
+        "Expert routing": {
+          "left": {
+            "calls": 2352,
+            "kernel_sum_ns": 1209167701,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 1209167701
+          },
+          "right": {
+            "calls": 2352,
+            "kernel_sum_ns": 1203243138,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 1203243138
+          },
+          "below_threshold_left_minus_right_ns": 5924563
+        },
+        "Compensated F32 router matrix": {
+          "left": {
+            "calls": 336,
+            "kernel_sum_ns": 728346464,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 728346464
+          },
+          "right": {
+            "calls": 336,
+            "kernel_sum_ns": 1984406648,
+            "long_calls": 1,
+            "long_sum_ns": 1273147079,
+            "below_threshold_sum_ns": 711259569
+          },
+          "below_threshold_left_minus_right_ns": 17086895
+        },
+        "Qwen Q8 MMQ": {
+          "left": {
+            "calls": 154,
+            "kernel_sum_ns": 696225167,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 696225167
+          },
+          "right": {
+            "calls": 154,
+            "kernel_sum_ns": 683696436,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 683696436
+          },
+          "below_threshold_left_minus_right_ns": 12528731
+        },
+        "Activation and expert combination": {
+          "left": {
+            "calls": 696,
+            "kernel_sum_ns": 651609547,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 651609547
+          },
+          "right": {
+            "calls": 696,
+            "kernel_sum_ns": 652583276,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 652583276
+          },
+          "below_threshold_left_minus_right_ns": -973729
+        },
+        "DSA index WMMA scores": {
+          "left": {
+            "calls": 77,
+            "kernel_sum_ns": 319505375,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 319505375
+          },
+          "right": {
+            "calls": 77,
+            "kernel_sum_ns": 322103732,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 322103732
+          },
+          "below_threshold_left_minus_right_ns": -2598357
+        },
+        "DSA sparse query packing": {
+          "left": {
+            "calls": 2464,
+            "kernel_sum_ns": 221641771,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 221641771
+          },
+          "right": {
+            "calls": 2464,
+            "kernel_sum_ns": 225638098,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 225638098
+          },
+          "below_threshold_left_minus_right_ns": -3996327
+        },
+        "DSA dense WMMA attention": {
+          "left": {
+            "calls": 11,
+            "kernel_sum_ns": 1697050300,
+            "long_calls": 1,
+            "long_sum_ns": 1513574676,
+            "below_threshold_sum_ns": 183475624
+          },
+          "right": {
+            "calls": 11,
+            "kernel_sum_ns": 190264880,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 190264880
+          },
+          "below_threshold_left_minus_right_ns": -6789256
+        },
+        "Flash dense KV expansion": {
+          "left": {
+            "calls": 22,
+            "kernel_sum_ns": 159480992,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 159480992
+          },
+          "right": {
+            "calls": 22,
+            "kernel_sum_ns": 155100378,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 155100378
+          },
+          "below_threshold_left_minus_right_ns": 4380614
+        },
+        "DSA parallel selection": {
+          "left": {
+            "calls": 154,
+            "kernel_sum_ns": 130978162,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 130978162
+          },
+          "right": {
+            "calls": 154,
+            "kernel_sum_ns": 131249939,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 131249939
+          },
+          "below_threshold_left_minus_right_ns": -271777
+        },
+        "DSA index F32 query packing": {
+          "left": {
+            "calls": 77,
+            "kernel_sum_ns": 35310531,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 35310531
+          },
+          "right": {
+            "calls": 77,
+            "kernel_sum_ns": 35892742,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 35892742
+          },
+          "below_threshold_left_minus_right_ns": -582211
+        },
+        "MHA cache packing": {
+          "left": {
+            "calls": 22,
+            "kernel_sum_ns": 35067923,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 35067923
+          },
+          "right": {
+            "calls": 22,
+            "kernel_sum_ns": 33963078,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 33963078
+          },
+          "below_threshold_left_minus_right_ns": 1104845
+        },
+        "DSA index refinement key maximum": {
+          "left": {
+            "calls": 77,
+            "kernel_sum_ns": 32483919,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 32483919
+          },
+          "right": {
+            "calls": 77,
+            "kernel_sum_ns": 32975305,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 32975305
+          },
+          "below_threshold_left_minus_right_ns": -491386
+        },
+        "Qwen Q8 vectors": {
+          "left": {
+            "calls": 8,
+            "kernel_sum_ns": 24528323,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 24528323
+          },
+          "right": {
+            "calls": 8,
+            "kernel_sum_ns": 24507548,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 24507548
+          },
+          "below_threshold_left_minus_right_ns": 20775
+        },
+        "DSA index refinement bounded threshold": {
+          "left": {
+            "calls": 77,
+            "kernel_sum_ns": 18910520,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 18910520
+          },
+          "right": {
+            "calls": 77,
+            "kernel_sum_ns": 19177887,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 19177887
+          },
+          "below_threshold_left_minus_right_ns": -267367
+        },
+        "Other": {
+          "left": {
+            "calls": 272,
+            "kernel_sum_ns": 12718362,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 12718362
+          },
+          "right": {
+            "calls": 272,
+            "kernel_sum_ns": 13196602,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 13196602
+          },
+          "below_threshold_left_minus_right_ns": -478240
+        },
+        "MHA weight expansion": {
+          "left": {
+            "calls": 22,
+            "kernel_sum_ns": 6921901,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 6921901
+          },
+          "right": {
+            "calls": 22,
+            "kernel_sum_ns": 6883301,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 6883301
+          },
+          "below_threshold_left_minus_right_ns": 38600
+        },
+        "Runtime fill/copy kernels": {
+          "left": {
+            "calls": 1465,
+            "kernel_sum_ns": 4767226,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 4767226
+          },
+          "right": {
+            "calls": 1465,
+            "kernel_sum_ns": 4952620,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 4952620
+          },
+          "below_threshold_left_minus_right_ns": -185394
+        }
+      }
+    },
+    "decode": {
+      "long_threshold_ns": 10000000,
+      "families": {
+        "Qwen Q8 vectors": {
+          "left": {
+            "calls": 56320,
+            "kernel_sum_ns": 7392321610,
+            "long_calls": 3,
+            "long_sum_ns": 3132346851,
+            "below_threshold_sum_ns": 4259974759
+          },
+          "right": {
+            "calls": 56320,
+            "kernel_sum_ns": 5654797262,
+            "long_calls": 1,
+            "long_sum_ns": 1402567411,
+            "below_threshold_sum_ns": 4252229851
+          },
+          "below_threshold_left_minus_right_ns": 7744908
+        },
+        "Routed IQ2 vectors": {
+          "left": {
+            "calls": 10752,
+            "kernel_sum_ns": 6618582490,
+            "long_calls": 2,
+            "long_sum_ns": 5064518804,
+            "below_threshold_sum_ns": 1554063686
+          },
+          "right": {
+            "calls": 10752,
+            "kernel_sum_ns": 1534964032,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 1534964032
+          },
+          "below_threshold_left_minus_right_ns": 19099654
+        },
+        "DSA attention": {
+          "left": {
+            "calls": 1408,
+            "kernel_sum_ns": 1570954243,
+            "long_calls": 1,
+            "long_sum_ns": 538415963,
+            "below_threshold_sum_ns": 1032538280
+          },
+          "right": {
+            "calls": 1408,
+            "kernel_sum_ns": 2763828048,
+            "long_calls": 1,
+            "long_sum_ns": 1744234718,
+            "below_threshold_sum_ns": 1019593330
+          },
+          "below_threshold_left_minus_right_ns": 12944950
+        },
+        "GLM Q4_K vectors": {
+          "left": {
+            "calls": 8704,
+            "kernel_sum_ns": 901320763,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 901320763
+          },
+          "right": {
+            "calls": 8704,
+            "kernel_sum_ns": 897050677,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 897050677
+          },
+          "below_threshold_left_minus_right_ns": 4270086
+        },
+        "Expert routing": {
+          "left": {
+            "calls": 10752,
+            "kernel_sum_ns": 899623979,
+            "long_calls": 1,
+            "long_sum_ns": 198162961,
+            "below_threshold_sum_ns": 701461018
+          },
+          "right": {
+            "calls": 10752,
+            "kernel_sum_ns": 2188488911,
+            "long_calls": 1,
+            "long_sum_ns": 1499264928,
+            "below_threshold_sum_ns": 689223983
+          },
+          "below_threshold_left_minus_right_ns": 12237035
+        },
+        "mHC and normalization": {
+          "left": {
+            "calls": 60800,
+            "kernel_sum_ns": 682590430,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 682590430
+          },
+          "right": {
+            "calls": 60800,
+            "kernel_sum_ns": 682681456,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 682681456
+          },
+          "below_threshold_left_minus_right_ns": -91026
+        },
+        "Original BF16/F32 vectors": {
+          "left": {
+            "calls": 11008,
+            "kernel_sum_ns": 686509307,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 686509307
+          },
+          "right": {
+            "calls": 11008,
+            "kernel_sum_ns": 679783626,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 679783626
+          },
+          "below_threshold_left_minus_right_ns": 6725681
+        },
+        "Routed Q2 vectors": {
+          "left": {
+            "calls": 5376,
+            "kernel_sum_ns": 584539893,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 584539893
+          },
+          "right": {
+            "calls": 5376,
+            "kernel_sum_ns": 581738656,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 581738656
+          },
+          "below_threshold_left_minus_right_ns": 2801237
+        },
+        "Flash BF16 mHC decode": {
+          "left": {
+            "calls": 11520,
+            "kernel_sum_ns": 544243057,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 544243057
+          },
+          "right": {
+            "calls": 11520,
+            "kernel_sum_ns": 543708638,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 543708638
+          },
+          "below_threshold_left_minus_right_ns": 534419
+        },
+        "DSA scalar scores": {
+          "left": {
+            "calls": 1408,
+            "kernel_sum_ns": 313799005,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 313799005
+          },
+          "right": {
+            "calls": 1408,
+            "kernel_sum_ns": 307869184,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 307869184
+          },
+          "below_threshold_left_minus_right_ns": 5929821
+        },
+        "Flash KDA": {
+          "left": {
+            "calls": 4352,
+            "kernel_sum_ns": 162710362,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 162710362
+          },
+          "right": {
+            "calls": 4352,
+            "kernel_sum_ns": 161426505,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 161426505
+          },
+          "below_threshold_left_minus_right_ns": 1283857
+        },
+        "Activation packing": {
+          "left": {
+            "calls": 65664,
+            "kernel_sum_ns": 118132770,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 118132770
+          },
+          "right": {
+            "calls": 65664,
+            "kernel_sum_ns": 121765189,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 121765189
+          },
+          "below_threshold_left_minus_right_ns": -3632419
+        },
+        "Runtime fill/copy kernels": {
+          "left": {
+            "calls": 52351,
+            "kernel_sum_ns": 99471793,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 99471793
+          },
+          "right": {
+            "calls": 52351,
+            "kernel_sum_ns": 98575317,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 98575317
+          },
+          "below_threshold_left_minus_right_ns": 896476
+        },
+        "DSA parallel selection": {
+          "left": {
+            "calls": 1408,
+            "kernel_sum_ns": 57418209,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 57418209
+          },
+          "right": {
+            "calls": 1408,
+            "kernel_sum_ns": 56996599,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 56996599
+          },
+          "below_threshold_left_minus_right_ns": 421610
+        },
+        "Activation and expert combination": {
+          "left": {
+            "calls": 16512,
+            "kernel_sum_ns": 52844106,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 52844106
+          },
+          "right": {
+            "calls": 16512,
+            "kernel_sum_ns": 53848816,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 53848816
+          },
+          "below_threshold_left_minus_right_ns": -1004710
+        },
+        "Other": {
+          "left": {
+            "calls": 5760,
+            "kernel_sum_ns": 20721804,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 20721804
+          },
+          "right": {
+            "calls": 5760,
+            "kernel_sum_ns": 20760421,
+            "long_calls": 0,
+            "long_sum_ns": 0,
+            "below_threshold_sum_ns": 20760421
+          },
+          "below_threshold_left_minus_right_ns": -38617
+        }
+      }
+    }
+  }
+}

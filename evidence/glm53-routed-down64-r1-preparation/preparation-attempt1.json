@@ -1,0 +1,11 @@
+{
+  "schema": "synapse-lie.glm53-preparation-attempt.v1",
+  "step": "read-only local IP observation before plan creation",
+  "attempt_exit_code": 1,
+  "subcommand": ["hostname", "-I"],
+  "subcommand_exit_code": 64,
+  "stderr": "hostname: invalid option -- 'I'",
+  "GPU_started": false,
+  "plan_created": false,
+  "explanation": "This hostname implementation has no -I option; the subsequent preflight uses exact boot, filesystem, lease, model and KFD identities."
+}

@@ -1,0 +1,76 @@
+"Name","Calls","TotalDurationNs","AverageNs","Percentage","MinNs","MaxNs","StdDev"
+"bf16_group(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int)",17130,224542126906,13108121.827554,14.64,2298675,2801479237,28707101.824412
+"void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 64, 2, true, false, false, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",5376,152108540143,28293999.282552,9.92,23763579,35023161,28325408.589375
+"void glm53_rocm_kda_prefill_recurrence_kernel<16u>(float*, float*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int)",4352,121839217966,27996143.834099,7.94,17450207,2405017192,45916059.881401
+"index_refine_scores(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int)",1397,119725528476,85701881.514674,7.80,16292033,4173673202,92801100.935316
+"void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",5376,116783977570,21723210.113467,7.61,16030421,173152932,21923490.709362
+"void direct_group<0u>(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long)",5376,103714118636,19292060.758185,6.76,15895728,2510250817,45347490.862477
+"void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",23424,94495380850,4034126.573173,6.16,812526,4420456713,8469067.209863
+"glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)",44704,94022761237,2103229.268902,6.13,1787196,2577760,2104037.090671
+"index_scores_wmma16(float*, __half const*, __half const*, float const*, unsigned int, unsigned int, unsigned int)",1397,86097737243,61630448.992842,5.61,1578484,1873998997,86533938.802024
+"glm53_qwen_latent::latent_qk_stats(__half const*, __half const*, int const*, float*, float*, unsigned int, unsigned int)",44704,67663196333,1513582.595137,4.41,1087682,2116855,1520339.538110
+"void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)12, 80, false, false, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",8704,63781815153,7327873.983571,4.16,5685556,15496617,7334597.879507
+"glm53_rocm_kda_prefill_prepare_kernel(float*, float*, float*, float*, float*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float)",4352,44286422133,10176108.026884,2.89,6034050,6392425038,44704480.822301
+"glm53_rocm_kda_prefill_output_kernel(float*, float const*, float const*, unsigned int, unsigned int, float)",4352,28221633970,6484750.452665,1.84,6271616,17629202,6474671.241539
+"rms_vector(float*, float const*, float const*, unsigned int, float)",51968,24651340611,474356.153999,1.61,2244,1985168,804867.412501
+"void glm53_qwen_dense::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)",15488,24552763953,1585276.598205,1.60,762431,6173030,1991243.779866
+"route_top8(int*, float*, float const*, float const*)",10752,19087075161,1775211.603516,1.24,114135,3736816,2396795.407991
+"glm53_qwen_latent::narrow_scaled_query(float const*, __half*, unsigned long)",44704,17018750614,380698.608939,1.11,72416,12849486937,19805704.939116
+"hc_expand_vec4(float*, float const*, float const*, float const*)",11520,15623038442,1356166.531424,1.02,1319919,1622166,1344414.661148
+"void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)8, 80, false, true, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)",2794,12035769188,4307719.823908,0.7846,3166185,6297182,4122229.086455
+"glm53_qwen_dense::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)",32128,10494066250,326633.038160,0.6841,167915,1253754,346188.298211
+"index_refine_key_max(float*, __half const*, unsigned int)",1397,10001739298,7159441.158196,0.6520,97703,15082840,8026778.069615
+"hc_split_collapse(float*, float*, float const*, float const*, float const*, float const*)",11520,9270014809,804688.785503,0.6043,768121,938081,745816.452348
+"experts_combine(float*, float const*, float const*, float const*)",10752,8491777779,789785.879743,0.5536,1803,2039148,1047013.308807
+"void glm53_index::partial_topk<0u, 512u, false, false>(int*, float*, unsigned int, unsigned int)",2112,8036726499,3805268.228693,0.5239,93015,1396682134,30836829.638541
+"void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)0>(float const*, int const*, void*, long, long, long, long, long, int, int)",2794,7989612594,2859560.699356,0.5208,2738342,3184620,2664629.648152
+"void glm53_index::partial_topk<0u, 512u, false, true>(int*, float*, unsigned int, unsigned int)",704,7944298333,11284514.677557,0.5179,6440612,17821821,10835272.946140
+"glm53_qwen_routed::PackQ2ScaledRowsKernel(float const*, __half*, float*, unsigned long)",5376,7725899065,1437109.201079,0.5036,1288500,1694621,1384833.017766
+"index_scores(float*, __half const*, float const*, float const*, unsigned int, unsigned int)",1408,6192794111,4398291.272017,0.4037,3103587,6406027,4387425.989499
+"void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",56448,5883536015,104229.308656,0.3835,6652,1238023320,5215415.936844
+"void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)",14464,2491573385,172260.328056,0.1624,70973,542899,98846.886963
+"swiglu_vector(float*, float const*, float const*, unsigned int, float)",16896,2038434946,120646.007694,0.1329,1322,1844222,269819.395581
+"glm53_qwen_routed::narrow(float const*, __half*, unsigned long)",5376,1881137200,349913.913690,0.1226,294072,467919,21749.464313
+"void glm53_index::partial_topk<32768u, 512u, true, true>(int*, float*, unsigned int, unsigned int)",352,1629597249,4629537.639205,0.1062,3391849,6226931,630553.633600
+"void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)1>(float const*, int const*, void*, long, long, long, long, long, int, int)",4352,1615861056,371291.602941,0.1053,362681,456136,5768.563745
+"void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",10752,1599145924,148730.089658,0.1042,130926,183624,4489.467964
+"void glm53_index::partial_topk<32768u, 512u, true, false>(int*, float*, unsigned int, unsigned int)",352,1428773712,4059016.227273,0.0931,2898161,5177841,497301.568581
+"latent_attention(float*, float const*, __half const*, int const*, unsigned int, unsigned int, unsigned int)",1408,1086114041,771387.813210,0.0708,696708,1213599,26706.560553
+"glm53_qwen_dense::narrow(float const*, __half*, unsigned long)",15488,990865701,63976.349496,0.0646,4087,230993,64930.195186
+"void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)12, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",8704,910353351,104590.228745,0.0593,95820,132970,4424.387528
+"matrix_vector(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long, int)",11008,702776397,63842.332576,0.0458,33222,155532,23200.091846
+"index_pack_query_halves(float const*, __half*, unsigned long)",1397,646352483,462671.784538,0.0421,399711,588826,30638.684804
+"void glm53_qwen::Q2DownRowsKernel<(glm53_qwen::ggml_type)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",5376,585607835,108930.028832,0.0382,103434,149560,2995.672171
+"hc_decode_bf16(float*, unsigned short const*, float const*)",11520,548139384,47581.543750,0.0357,38712,90370,4975.393027
+"void glm53_index::partial_topk<16384u, 256u, true, true>(int*, float*, unsigned int, unsigned int)",176,391694294,2225535.761364,0.0255,1677630,2996065,294870.601297
+"void glm53_index::partial_topk<16384u, 256u, true, false>(int*, float*, unsigned int, unsigned int)",176,390134288,2216672.090909,0.0254,1736099,2774689,229384.384728
+"index_refine_threshold_bound(float*, float const*, int const*, float const*, float const*, float const*, unsigned int, unsigned int)",1397,321149079,229884.809592,0.0209,215525,328737,7032.097813
+"__amd_rocclr_fillBufferAligned",75688,241355462,3188.820711,0.0157,922,2799817,30327.860598
+"hc_repeat(float*, float const*, unsigned int)",256,224764141,877984.925781,0.0147,2044,1977954,886355.841041
+"glm53_qwen_mmq::mm_ids_bounds_kernel(int*, int*, int, int)",5376,222338094,41357.532366,0.0145,26089,100829,4823.003409
+"glm53_qwen_routed::compact_bounds(int const*, int*, int*, int*, unsigned int, unsigned int, unsigned int)",5376,198249714,36876.806920,0.0129,32141,97343,2060.617349
+"void glm53_qwen_mha::FlashDenseAttentionKernel<32u, 16u, false, false>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",11,195038240,17730749.090909,0.0127,16055188,18675909,817493.681760
+"glm53_rocm_kda_decode_kernel(float*, float*, float*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float, float)",4352,161555824,37122.202206,0.0105,30978,59071,3083.076196
+"void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)",165,157954524,957300.145455,0.0103,642165,1348571,182407.461113
+"void glm53_qwen_mha::MhaProjectionKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)",22,151158203,6870827.409091,9.854e-03,5874190,7293575,349123.427233
+"void glm53_index::partial_topk<8192u, 256u, true, true>(int*, float*, unsigned int, unsigned int)",165,149684553,907179.109091,9.758e-03,587624,1263332,172247.945185
+"hc_split(float*, float const*, float const*, float const*)",11520,148217289,12866.084115,9.662e-03,9538,31820,2371.104976
+"glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",65792,122673603,1864.567166,7.997e-03,1002,43241,1404.510314
+"latent_store(__half*, float const*, unsigned int)",2816,94756696,33649.394886,6.177e-03,1282,157977,32081.018692
+"batch_pool(__half*, float const*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)",1408,65410218,46456.120739,4.264e-03,38432,58109,2245.771760
+"glm53_qwen_mmq::mm_ids_scatter_kernel(int const*, int const*, int const*, int const*, int*, int*, int, int, int, int, int, int)",5376,43507977,8093.001674,2.836e-03,2445,32100,1381.900214
+"hc_expand(float*, float const*, float const*, float const*, unsigned int)",11520,41428002,3596.180729,2.701e-03,1764,38231,1808.907510
+"glm53_qwen_routed::compact_rows(int const*, int const*, int const*, int const*, int*, int*)",5376,39688988,7382.624256,2.587e-03,2083,21080,1423.637448
+"batch_embeddings(float*, unsigned char const*, int const*)",128,39496360,308565.312500,2.575e-03,212359,769284,59369.221891
+"decode_safe_routes(int*, unsigned int*, int const*, float const*)",5376,38847231,7226.047433,2.532e-03,1562,13706,2024.207356
+"glm53_qwen_mmq::mm_ids_rank_kernel(int const*, int*, int*, int, int, int, int)",5376,36445745,6779.342448,2.376e-03,4689,54462,1585.590309
+"route_fault(unsigned int*, int const*, float const*)",5376,34956829,6502.386347,2.279e-03,4248,26690,1842.488799
+"glm53_qwen_mha::narrow_kv(float const*, __half*, unsigned long)",22,33975951,1544361.409091,2.215e-03,1311862,1748844,141567.902949
+"hc_collapse(float*, float const*, float const*, unsigned int, int)",11776,24267365,2060.747707,1.582e-03,921,33903,1319.472573
+"decode_head_ids(int*)",2816,11647066,4136.031960,7.592e-04,961,16030,2276.349801
+"index_pool(__half*, float*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)",1408,5684672,4037.409091,3.706e-04,1243,18475,2218.081050
+"glm53_qwen_mha::expand_v_q8(unsigned char const*, __half*)",11,4410282,400934.727273,2.875e-04,356670,428364,21240.592506
+"batch_pool_tail(float*, float const*, float const*, unsigned int, unsigned int)",1408,4127727,2931.624290,2.691e-04,1803,13185,1673.362617
+"__amd_rocclr_copyBuffer",640,3676246,5744.134375,2.396e-04,1322,34505,2843.505283
+"glm53_qwen_mha::expand_k_q8(unsigned char const*, __half*)",11,1966893,178808.454545,1.282e-04,165350,189797,7047.283539
+"embedding_vector(float*, unsigned char const*, unsigned int, unsigned int)",128,708887,5538.179688,4.621e-05,3566,15550,1942.357507

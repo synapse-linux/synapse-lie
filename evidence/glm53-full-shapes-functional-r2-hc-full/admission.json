@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-full-shapes-functional-r2-hc-full",
+  "at": "2026-10-08T13:35:05.742492+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 2962534,
+    "start": 490823495,
+    "group": 2962512,
+    "state": "R"
+  },
+  "plan_sha256": "ec3a784aa0024b6f8b4bd471338705f42d9733d7606453a6f8518683798b845a",
+  "preflight": {
+    "at": "2026-10-08T13:35:05.742486+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      72.375
+    ]
+  }
+}

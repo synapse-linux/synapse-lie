@@ -1,0 +1,50 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "coordination_requests": [
+    {
+      "queue_id": "01a130d8-0171-7583-8a81-61ac6d172c4e",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "scope_sha256": "9adaac16e18f52e4e14594b3f51335868980dcaca8a9d9e08632d8d49686a3f4",
+      "delivery_status": "queued",
+      "read_acknowledged": false,
+      "superseded": true
+    },
+    {
+      "queue_id": "01a130d8-795a-7c63-98c2-32085d0a75c7",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "scope_sha256": "9adaac16e18f52e4e14594b3f51335868980dcaca8a9d9e08632d8d49686a3f4",
+      "delivery_status": "queued",
+      "read_acknowledged": false,
+      "superseded": true
+    },
+    {
+      "queue_id": "01a130db-ae3b-75d3-9651-89dd03eb5bce",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "scope_sha256": "81d29c0ad91228d7299bf7dee0c01424f5008bc7155100494d614b12f848cf20",
+      "delivery_status": "queued",
+      "read_acknowledged": false
+    }
+  ],
+  "current_ownership": {
+    "job": false,
+    "stage": false,
+    "fd": false,
+    "lease": false,
+    "waiter": false,
+    "reservation": false
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": [],
+  "plan_sha256": "81d29c0ad91228d7299bf7dee0c01424f5008bc7155100494d614b12f848cf20",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "status": "authorized_by_user_pending_runtime_five_fd_admission",
+  "user_authorization": {
+    "explicit": true,
+    "basis": "Direct user instruction: benchmark GLM on .157 whenever free; isolate each optimization to its favorable phase. This window measures HC_FUSED_DECODE at 2K ABBA.",
+    "plan_sha256": "81d29c0ad91228d7299bf7dee0c01424f5008bc7155100494d614b12f848cf20",
+    "run_id": "glm53-hc-fused-decode-core2k-157-20261012-r1",
+    "scope": "Four canonical original-antirez GLM-5.3-Flash Q2 C1 requests, 2K physical prompt, ABBA control/candidate/candidate/control, no MTP, no quality gate; exclusive live five-FD runtime admission required."
+  }
+}

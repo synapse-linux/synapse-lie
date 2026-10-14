@@ -1,0 +1,81 @@
+{
+  "schema": "synapse-lie.glm53-q8-shape-bk4-build.v1",
+  "date": "2026-10-10",
+  "branch": "feature/glm53-dsa-decode-split",
+  "kyojin_source_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "candidate_source": "Original antirez Q8_0 weights and Qwen-derived Q8_1/I8 path; no model loaded",
+  "option": "LIE_GLM53_Q8_DENSE_I8_BK4",
+  "generic_default": false,
+  "candidate_profile_value": true,
+  "dispatch": {
+    "prefill_tokens_minimum": 96,
+    "shapes_k_m": [
+      [
+        4096,
+        8192
+      ],
+      [
+        8192,
+        4096
+      ]
+    ],
+    "kernel": "W8A8BlockedWmmaGEMMKernel<128,128,4,4,2>",
+    "decode_changed": false
+  },
+  "geometry_tests": [
+    {
+      "mode": "ON",
+      "configure": "cmake -S cmake/glm53 -B /tmp/lie-glm53-q8-shape-on -DBUILD_TESTING=ON -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_QWEN_MMQ=ON -DLIE_GLM53_QWEN_PROJECTIONS=ON -DLIE_GLM53_GPU_SCOPES=ON -DLIE_GLM53_Q8_DENSE_I8_BK4=ON -DLIE_GLM53_HIP=OFF -DCMAKE_BUILD_TYPE=Release",
+      "build": "cmake --build /tmp/lie-glm53-q8-shape-on --target test_glm53_mmq_layout -j4",
+      "ctest": "ctest --test-dir /tmp/lie-glm53-q8-shape-on -R '^glm53_mmq_layout$' --output-on-failure",
+      "exit": 0
+    },
+    {
+      "mode": "OFF",
+      "configure": "cmake -S cmake/glm53 -B /tmp/lie-glm53-q8-shape-off -DBUILD_TESTING=ON -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_QWEN_MMQ=ON -DLIE_GLM53_QWEN_PROJECTIONS=ON -DLIE_GLM53_GPU_SCOPES=ON -DLIE_GLM53_Q8_DENSE_I8_BK4=OFF -DLIE_GLM53_HIP=OFF -DCMAKE_BUILD_TYPE=Release",
+      "build": "cmake --build /tmp/lie-glm53-q8-shape-off --target test_glm53_mmq_layout -j4",
+      "ctest": "ctest --test-dir /tmp/lie-glm53-q8-shape-off -R '^glm53_mmq_layout$' --output-on-failure",
+      "exit": 0
+    }
+  ],
+  "candidate_build": {
+    "configure": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-compose-next -DCMAKE_BUILD_TYPE=Release",
+    "effective_cache": "LIE_GLM53_Q8_DENSE_I8_BK4=ON",
+    "build": "cmake --build /tmp/lie-glm53-kyojin-compose-next --target synapse-lie-bench -j4",
+    "build_exit": 0,
+    "build_info": "/tmp/lie-glm53-kyojin-compose-next/synapse-lie-bench --build-info",
+    "build_info_exit": 0,
+    "executable_sha256": "24837929cb8042f0d3bcb0c7af0f85fb1aa5d3aec802519108515718a5889dc3"
+  },
+  "existing_resource_reference": {
+    "same_kernel_shape": "W8A8BlockedWmmaGEMMKernel<128,128,4,4,2>",
+    "prior_k16384_m4096_vgpr": 203,
+    "vgpr_spills": 0,
+    "private_segment_bytes": 0,
+    "lds_bytes": 36864,
+    "source": "evidence/glm53-q8-wide-i8-bk4-local-r1/static.json",
+    "not_a_measurement_for_new_shapes": true
+  },
+  "gpu_or_model_execution": false,
+  "performance_claim": false,
+  "executor_contract_tests": {
+    "option_on": {
+      "command": "cmake --build /tmp/lie-glm53-q8-shape-on --target test_glm53_executor_contract -j4 && ctest --test-dir /tmp/lie-glm53-q8-shape-on -R ^glm53_executor_contract$ --output-on-failure",
+      "exit": 0
+    },
+    "option_off": {
+      "command": "cmake --build /tmp/lie-glm53-q8-shape-off --target test_glm53_executor_contract -j4 && ctest --test-dir /tmp/lie-glm53-q8-shape-off -R ^glm53_executor_contract$ --output-on-failure",
+      "exit": 0
+    },
+    "composed_candidate": {
+      "configure": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-compose-next -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release",
+      "command": "cmake --build /tmp/lie-glm53-kyojin-compose-next --target test_glm53_executor_contract -j4 && ctest --test-dir /tmp/lie-glm53-kyojin-compose-next -R ^glm53_executor_contract$ --output-on-failure",
+      "exit": 0
+    },
+    "superseded_attempt": {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B /tmp/lie-glm53-kyojin-compose-next -DCMAKE_BUILD_TYPE=Release && cmake --build /tmp/lie-glm53-kyojin-compose-next --target test_glm53_executor_contract -j4",
+      "exit": 2,
+      "result": "That pre-existing candidate build had BUILD_TESTING disabled, so CMake had no test target. It was reconfigured with BUILD_TESTING=ON and the target then built and passed."
+    }
+  }
+}

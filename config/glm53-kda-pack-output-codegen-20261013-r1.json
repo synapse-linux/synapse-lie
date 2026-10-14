@@ -1,0 +1,50 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "arms": {
+    "candidate": {
+      "binary_path": "run/glm53-kda-pack-output-20261013/synapse-lie-bench",
+      "binary_sha256": "ac8244d9a30c2b68d3df7f8457f78c6319216d23b938c25ee6bd8e138497f7ad",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg75cb976e64cd",
+      "objects_sha256": {
+        "kda_chunk": "cfd6900d49b7990c38217bab1fc2f3cc3c8ce4acc71601d1d1932b04a6f46719",
+        "qwen_dense": "db11c045d40d4cce09be3045350519b80ba1441c6eeca945ddeebfdb29e6bbf9"
+      },
+      "pack_option": "ON"
+    },
+    "control": {
+      "binary_path": "run/glm53-kda-pack-control-20261013/synapse-lie-bench",
+      "binary_sha256": "76df2f677001bcd33ce7ee0aef8633abe4dbc1ec9ab70b1efb9c0dc3b7de4c0c",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg1febc545e50f",
+      "objects_sha256": {
+        "kda_chunk": "cfd6900d49b7990c38217bab1fc2f3cc3c8ce4acc71601d1d1932b04a6f46719",
+        "qwen_dense": "db11c045d40d4cce09be3045350519b80ba1441c6eeca945ddeebfdb29e6bbf9"
+      },
+      "pack_option": "OFF"
+    }
+  },
+  "focus": "Prefill KDA normalization emits existing Q8_1 tiled input for original Q8_0 output projection; AR decode route unchanged",
+  "focused_tests": {
+    "glm53_batch_graph": "exit 0",
+    "glm53_dense_layout": "exit 0; updated invalid token count from 2049 to 4097 for current 4096 maximum"
+  },
+  "gpu_run": false,
+  "method": "GPU-masked local gfx1151 Release builds; exact C17 option comparison",
+  "original_weight_access": false,
+  "performance_claim": false,
+  "sole_glm_option_delta": {
+    "LIE_GLM53_KDA_PACK_OUTPUT": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "schema": "synapse-lie.glm53-kda-pack-output-codegen.v1",
+  "source_commit": "d7a89ef7433225265ca7483602433509f837283d",
+  "target_shape": {
+    "columns": 8192,
+    "head_width": 128,
+    "heads": 64,
+    "prefill_min_tokens": 512,
+    "rows": 4096
+  },
+  "uncommitted_source_diff_sha256": "9a45009e05f12287920a6c238eba42cea66735e266c2932236e43d0c0c336206"
+}

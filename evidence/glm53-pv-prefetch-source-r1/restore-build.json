@@ -1,0 +1,19 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--target",
+    "lie_glm53_qwen_latent",
+    "test_glm53_numeric_gpu",
+    "synapse-lie-bench",
+    "-j",
+    "8"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.2961623668670654,
+  "active_source_sha256": "02e0cabe253d728258eda0db47c24d46dd3746191c41508ec71956d9ddd2ccf7",
+  "restored_bench_sha256": "d450883521781a064f9ee645da8e9be46328fb6718f7ff7aabcd24033de6ebbe",
+  "saved_parent_bench_sha256": "d450883521781a064f9ee645da8e9be46328fb6718f7ff7aabcd24033de6ebbe",
+  "binary_exact": true
+}

@@ -1,0 +1,269 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg251ce3ab197b",
+      "bytes": 3696464,
+      "path": "run/glm53-iq2-ordered-decode-candidate-20261013/synapse-lie-bench",
+      "sha256": "3c818219124f1cc246b2e93faf9e866483dbc9f7a15a0ec1f3f6253dcd21b1ee",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "control": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg268b832dd3f1",
+      "bytes": 3704656,
+      "path": "run/glm53-iq2-ordered-decode-control-20261013/synapse-lie-bench",
+      "sha256": "fffa7304ac7425dea13e3155f4b9fca90023a22b2d5d6e0d0a05ddb7df55e17a",
+      "staged_path": "parent/synapse-lie-bench"
+    }
+  },
+  "binaries_order": "control,candidate,candidate,control",
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "build_pair_config": "config/glm53-iq2-ordered-decode-codegen-20261013-r1.json",
+  "build_profile_sha256": "502b1a94dd0b932cd97335a657a108f91826a171a34ca4d738537bde55856e0d",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-a.jsonl"
+      ],
+      "tag": "control-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-a.jsonl"
+      ],
+      "tag": "candidate-a"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate-b.jsonl"
+      ],
+      "tag": "candidate-b"
+    },
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "128",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control-b.jsonl"
+      ],
+      "tag": "control-b"
+    }
+  ],
+  "comparison_limit": "Two original-model requests per arm; evaluate PP and AR TG separately. This is neither statistical nor long-context qualification. Output token IDs are diagnostic and not an eligibility veto.",
+  "coordination_file": "config/glm53-iq2-ordered-decode-core16k-157-20261013-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "parent/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-control"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "build_pair_receipt": {
+      "bytes": 12581,
+      "path": "config/glm53-iq2-ordered-decode-codegen-20261013-r1.json",
+      "sha256": "2a9b2bd925e7b5b94a3cb5f4e8cdd97685b6c8e89196f020d710f31573bd081c",
+      "staged_path": "config/glm53-iq2-ordered-decode-codegen-20261013-r1.json"
+    },
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "lease": {
+    "device": 53,
+    "inode": 5078770
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "glm53-pv-precompute-core16k-157-20261013-r1",
+    "release_sha256": "919da6007d54c96e6d1fd1307577787b433b98e6424bfe955ca43ec43e454e44",
+    "retired_groups": [
+      1049835,
+      1049857,
+      1049804,
+      1049863,
+      1049803,
+      1049802,
+      1049937
+    ],
+    "retired_identities": [
+      {
+        "pid": 1049835,
+        "start_ticks": 43548517
+      },
+      {
+        "pid": 1049857,
+        "start_ticks": 43553221
+      },
+      {
+        "pid": 1049804,
+        "start_ticks": 43543912
+      },
+      {
+        "pid": 1049863,
+        "start_ticks": 43557925
+      },
+      {
+        "pid": 1049803,
+        "start_ticks": 43543811
+      },
+      {
+        "pid": 1049802,
+        "start_ticks": 43543710
+      },
+      {
+        "pid": 1049937,
+        "start_ticks": 43562529
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-pv-precompute-core16k-157-20261013-r1/evidence/strong-closure.json",
+    "strong_closure_sha256": "651b47651ca72f7147b61ed730549e933124a7b7db77c8a09c8dcc4f17f4cd79"
+  },
+  "previous_registry_sha256": "1802042ce12ad08d4d3466524f5cf853178a7e4d28a0890427e824971287f9da",
+  "review_interpretation": "Canonical original-Q2 per-sample PP and AR TG for physical16K C1/chunk2048/TG128/cache0/noMTP. Sole GLM option delta is ordered IQ2 routed decode. TG is promotion metric; PP is unchanged-path guard. Output IDs and numerical diagnostics are not eligibility vetoes.",
+  "review_requirements": "Two pinned Release binaries with sole IQ2 ordered-decode option delta, identical physical IDs and ABBA C1 AR geometry, eight 2K prefill calls, cache0, canonical PP/TG timers and actual command exits. GPU-masked codegen isolates only two IQ2 decode specializations with no spill. No output-ID/numerical performance gate.",
+  "reviewer": "tests/review_glm53_iq2_ordered_decode_core16k.py",
+  "reviewer_sha256": "222e9025cda7c8b796f81be9efdb6ea5f6988cff6706b3f21b82ab40eb37ee98",
+  "run_id": "glm53-iq2-ordered-decode-core16k-157-20261013-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+  "schema": "synapse-lie.glm53-incremental-core16k-plan.v1",
+  "scope": "Four original antirez GLM Q2 physical16K C1/chunk2048/TG128/cache0/no-MTP ABBA requests isolating ordered packed IQ2 signs in the reached routed AR vector-dot; tiled prefill unchanged. Five original FDs before stage through collection/review/strong closure, release and external verification. No remote build, install, tuning, conversion, service, server, cleanup or future grant.",
+  "source_commit": "a7c35501",
+  "source_pins": {
+    "cmake/glm53/CMakeLists.txt": "2f6b375ba6e46c44a13eeaf137012f4ac0f327aa3fb5c6cc2df047f4f5f794f4",
+    "cmake/glm53/KyojinCandidate.cmake": "502b1a94dd0b932cd97335a657a108f91826a171a34ca4d738537bde55856e0d",
+    "config/glm53-iq2-ordered-decode-codegen-20261013-r1.json": "2a9b2bd925e7b5b94a3cb5f4e8cdd97685b6c8e89196f020d710f31573bd081c",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "tests/review_glm53_iq2_ordered_decode_core16k.py": "222e9025cda7c8b796f81be9efdb6ea5f6988cff6706b3f21b82ab40eb37ee98",
+    "tools/glm53-audit-iq2-ordered-decode-codegen.py": "657150a9560a94345c295dbb718851c03c1e37d5668018f2273b84ce638f73a2",
+    "tools/glm53-incremental-core16k-window.py": "3606b930a0281213589f3d42dca887aefa0d29c29488e87e7dec0a716f1d679e",
+    "tools/prepare-glm53-iq2-ordered-decode.py": "de70b0517d738d7cd36a4bff374b375c866a1b2d0a3123317a1f2c71e406ab18"
+  },
+  "source_sha256": "de70b0517d738d7cd36a4bff374b375c866a1b2d0a3123317a1f2c71e406ab18",
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-ordered-decode-core16k-157-20261013-r1",
+  "user_authorization_basis": "Standing user request to port Kyojin/Q2 optimizations to GLM and benchmark original GLM on .157 when free; recent user FINE notice and fresh read-only GPU/registry/model check show no occupied GPU client or unreleased GLM window. Documented user-authorized direct-admission peer-declaration bypass still requires five original FD leases before stage, and grants no future window.",
+  "window_timeout_seconds": 4800
+}

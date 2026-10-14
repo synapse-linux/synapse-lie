@@ -1,0 +1,111 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "benchmark": {
+    "aggregate": {
+      "candidate": {
+        "decode_per_request_median_tps": 14.479981563597658,
+        "decode_tps": 14.479981327932853,
+        "prefill_per_request_median_tps": 461.03157747407283,
+        "prefill_tps": 461.0308001283642
+      },
+      "control": {
+        "decode_per_request_median_tps": 14.480707383402784,
+        "decode_tps": 14.480707383080588,
+        "prefill_per_request_median_tps": 468.04655842816635,
+        "prefill_tps": 468.04282658704494
+      }
+    },
+    "ar_tg_limit": 128,
+    "cache_mb": 0,
+    "candidate_delta_percent": {
+      "decode_percent": -0.005013948065712981,
+      "prefill_percent": -1.498159155608092
+    },
+    "chunk": 2048,
+    "context": 16512,
+    "mtp": false,
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_tokens": 16384,
+    "samples": {
+      "candidate-a": {
+        "arm": "candidate",
+        "bench_sha256": "0dfc3f8d535504668c6fb4e499aa92eb309c1a30c374a97e791d278d5cfe2f40",
+        "decode_calls": 128,
+        "decode_ns": 8838662674,
+        "decode_tps": 14.48182883780909,
+        "finish": "length",
+        "first_token_ns": 36918438471,
+        "output_tokens": 128,
+        "prefill_ns": 35583901575,
+        "prefill_tps": 460.43292822928737,
+        "total_ns": 46052126396
+      },
+      "candidate-b": {
+        "arm": "candidate",
+        "bench_sha256": "7f8a3c695700b799638c7ba6406e7f9cf0b9d4972857026e6c14ed0db7ea798a",
+        "decode_calls": 128,
+        "decode_ns": 8840918135,
+        "decode_tps": 14.478134289386224,
+        "finish": "length",
+        "first_token_ns": 36841406582,
+        "output_tokens": 128,
+        "prefill_ns": 35491610063,
+        "prefill_tps": 461.63022671885824,
+        "total_ns": 45978884142
+      },
+      "control-a": {
+        "arm": "control",
+        "bench_sha256": "285825a85254cee0746694dc91f31ae79eef19b6409a63c70f3ae925cd72b4f9",
+        "decode_calls": 128,
+        "decode_ns": 8839305487,
+        "decode_tps": 14.480775688570791,
+        "finish": "length",
+        "first_token_ns": 36394398443,
+        "output_tokens": 128,
+        "prefill_ns": 34906499431,
+        "prefill_tps": 469.3681769031697,
+        "total_ns": 45521777665
+      },
+      "control-b": {
+        "arm": "control",
+        "bench_sha256": "b6672ef3761c9ffb0c03a5d7a75cc95708546207844c978adccdec8abe3a1f13",
+        "decode_calls": 128,
+        "decode_ns": 8839388877,
+        "decode_tps": 14.480639078234775,
+        "finish": "length",
+        "first_token_ns": 36446855447,
+        "output_tokens": 128,
+        "prefill_ns": 35104187922,
+        "prefill_tps": 466.724939953163,
+        "total_ns": 45580593350
+      }
+    },
+    "users": 1
+  },
+  "candidate_binary_sha256": "b2e519a2af0150244f11fa062a2729248db205aeda912a35305a60f2c2bc1a36",
+  "control_binary_sha256": "792f9415b069b9417e6fe885f805873229b78e4444a2e4b6ad86dee8aaec214e",
+  "decision": "Keep OFF: matched original-model prefill regresses; ordinary AR decode remains flat.",
+  "external_release_check_passed": true,
+  "external_release_check_sha256": "be5d4c778afb1bfe0c7b07d60de4c3da5bfcbebba585f90aa52f4aeb5850d3e7",
+  "future_grant": false,
+  "no_quality_gate": true,
+  "option_delta": {
+    "LIE_GLM53_PV_PRECOMPUTE_PROBS": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "output_token_ids_recorded": false,
+  "plan_sha256": "77bd5b72bba4962ae35b05916aec517f62b8a85385937a0ea4b6597fb15af0e9",
+  "release_sha256": "919da6007d54c96e6d1fd1307577787b433b98e6424bfe955ca43ec43e454e44",
+  "review_sha256": "a0690a7c4d8c4bb13ff57888e3188c8657cf57e691740343191eed05f0e06cd1",
+  "run_id": "glm53-pv-precompute-core16k-157-20261013-r1",
+  "schema": "synapse-lie.glm53-pv-precompute-core16k-result.v1",
+  "strong_closure_sha256": "651b47651ca72f7147b61ed730549e933124a7b7db77c8a09c8dcc4f17f4cd79",
+  "verified_collection_hashes": 47
+}

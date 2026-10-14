@@ -1,0 +1,21 @@
+{
+  "at": "2026-10-08T13:41:19.662568+00:00",
+  "actual_exit_code": 0,
+  "raw_evidence_files_verified": 207,
+  "source_at_execution_files_verified": 105,
+  "post_release_document_updates_verified_at_checkpoint": [
+    "docs/GLM53-OPTIMIZED-VALIDATION.md",
+    "docs/GLM53-FULL-SHAPES.md",
+    "README.md",
+    "docs/PROGRESS.md"
+  ],
+  "model_sources_unchanged": 36,
+  "selected_numerical_files_unchanged": 21,
+  "benchmark_files_unchanged": 333,
+  "retained_artifacts_verified": 8,
+  "old_controls_rerun": false,
+  "new_test_execution": false,
+  "original_weight_access": false,
+  "remote_access": false,
+  "goal_met": false
+}

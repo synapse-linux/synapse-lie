@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-08T18:38:40.537235+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "release_sha256": "c3e94d698c1f81df0f4c79dc7bae4a8862d80ae0fbab5fff3ac22aed865c0812",
+  "supervisor_retired": true,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "original_lease_free": true,
+  "artifacts_verified": true,
+  "actual_gpu_exit_code": 0
+}

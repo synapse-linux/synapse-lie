@@ -1,0 +1,18 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "bench_sha256": "222edf85f59c6dc04e1cdd91c27a52499c0621eb992a6a9a061ce3a31b3ede7b",
+  "build_command": "cmake --build run/glm53-kyojin-candidate-iq2-scale-reuse-r1 --target synapse-lie-bench -j 8",
+  "build_exit_code": 0,
+  "build_info_gpu_masked_exit_code": 0,
+  "configure_command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-kyojin-candidate-iq2-scale-reuse-r1 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+  "configure_exit_code": 0,
+  "date": "2026-10-12",
+  "gpu_accessed": false,
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "profile_options": {
+    "LIE_GLM53_BATCH_PREFILL": "ON",
+    "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+    "LIE_GLM53_IQ2_SCALE_REUSE": "ON"
+  },
+  "schema": "synapse-lie.glm53-iq2-scale-reuse-profile-build.v1"
+}

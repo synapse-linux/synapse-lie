@@ -1,0 +1,176 @@
+{
+  "schema": "synapse-lie.glm53-prefill-head-host-qualification.v1",
+  "scope": "C17 contract/lifetime only; no GPU, original weights, numerical forward or performance",
+  "mechanism": "LIE/Qwen last-n_logits semantic reuse; all45 causal trunk/state updates, head only last known token",
+  "input_validation_before_mutation": true,
+  "one_token_tail_is_prefill": true,
+  "partial_error_and_cancellation_checked": true,
+  "leak_detection": true,
+  "leak_suppression": false,
+  "original_model_or_performance_qualified": false,
+  "source_sha256": {
+    "include/lie/glm53_session.h": "1d976e510a8f6a3a394f4dfbf005bf77e6d117c6973b30500af82df758c869d4",
+    "src/models/glm53/session.c": "09ae62bc00da6d35f0f24a6411a1570e021cbff0467cb6e55b9622d376e4d0c2",
+    "src/models/glm53/executor.c": "564a7f6dd80283522bfea756dd63c892e2e1aad1d8ae6b3128304f7a72818bee",
+    "tools/glm53_generate.c": "604c97850d01d2731fbe96192249f08dbe2cfc880ee94bb3c6a53463b18be595",
+    "tests/glm53_session_lifetime.c": "b473ae7c768e7d30928e2fa0604b2c6fdfc261f483f5cebd9648cf7d04255e85",
+    "tests/glm53_executor_contract.c": "db32fa0ecb186dac4f3aeaa75bf3fd834d1119c0b16eb40111a113983a6ce902"
+  },
+  "commands": [
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r1/build.json",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-prefill-head-candidate",
+        "-j2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r1/configure.json",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-prefill-head-candidate",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_BENCH=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r1/ctest.json",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-prefill-head-candidate",
+        "-R",
+        "^glm53_(session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r1/sanitized-build.json",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-prefill-head-sanitized",
+        "-j2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r1/sanitized-configure.json",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-prefill-head-sanitized",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang",
+        "-DBUILD_TESTING=ON"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r2/ctest.json",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-prefill-head-sanitized",
+        "-R",
+        "^glm53_(session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r3/build.json",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-prefill-head-candidate",
+        "-j2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r3/ctest.json",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-prefill-head-candidate",
+        "-R",
+        "^glm53_(session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r3/sanitized-build.json",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-prefill-head-sanitized",
+        "-j2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "evidence/glm53-prefill-head-host-r4/ctest.json",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-prefill-head-sanitized",
+        "-R",
+        "^glm53_(session_lifetime|executor_contract)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "artifacts": {
+    "evidence/glm53-prefill-head-host-r1/build.json": "e9e0d718dbbd2d5427926de4c6d26607a692c5fa65047a3ebcc70bc07d01f565",
+    "evidence/glm53-prefill-head-host-r1/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r1/build.stdout": "f2aaa4a355d69547edbc072a1ec6e9ad3fae476fdc9c69d518d60ef892cacdd8",
+    "evidence/glm53-prefill-head-host-r1/configure.json": "adab4ae8449d9dcbae81d4db180b0b8e908a497bc58af2a559d73c57047a4459",
+    "evidence/glm53-prefill-head-host-r1/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r1/configure.stdout": "88df6f4fbd66fcfe576c08142ed167591942318e928f3e398e1c8de7ffa6e193",
+    "evidence/glm53-prefill-head-host-r1/ctest.json": "0d9a00b116a731910c910ab3b4470db90dbbf74725e28c5be33e15bd5417bee0",
+    "evidence/glm53-prefill-head-host-r1/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r1/ctest.stdout": "0a85398531380de4cc927ed4301e4502a0630cf8b46873c57ac9c35ce80e0409",
+    "evidence/glm53-prefill-head-host-r1/sanitized-build.json": "6cc16553227b6106f1411cc65dee56f1bfe2568f858862011f12ce456dbb4006",
+    "evidence/glm53-prefill-head-host-r1/sanitized-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r1/sanitized-build.stdout": "79d672b02e44aa55f7ab6c6d5d5d3dea1bcff22f2cbf2a4e1ff67ec21f03f45c",
+    "evidence/glm53-prefill-head-host-r1/sanitized-configure.json": "e11420f09dd53d464cf317c4c04c0da26d4f1cc09eda6c479b23e91b7cc1ca9e",
+    "evidence/glm53-prefill-head-host-r1/sanitized-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r1/sanitized-configure.stdout": "ee718739a0933f56df0fac22203db0b8dfd5cc072c4afdcd46304534bc8c5f16",
+    "evidence/glm53-prefill-head-host-r2/ctest.json": "0c1a7e2c269b8176cc0a80ed9eeb1caae7c2e0a87a224c50526d5900641a26b4",
+    "evidence/glm53-prefill-head-host-r2/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r2/ctest.stdout": "0d641d0e510a87e02bfb38782d633333a01cf483bef3f74a3e8634df2f04ff89",
+    "evidence/glm53-prefill-head-host-r3/build.json": "e8efd5e035603416d5ce8a4fe93e5e918919b746827e9c758d6476a74f5ddb2a",
+    "evidence/glm53-prefill-head-host-r3/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r3/build.stdout": "8d1a3a90bf95aef7191ce9f787abd7f984724fdb48780f919964118a86675ec5",
+    "evidence/glm53-prefill-head-host-r3/ctest.json": "0988864ffd7a3ee44bd89e2294261b54f0ed88364e710cbf33e4785cfc9fc4ca",
+    "evidence/glm53-prefill-head-host-r3/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r3/ctest.stdout": "0704235bf49871939bca37db204c7a2bf58a68391faddbb7fc5857d9b07f1a03",
+    "evidence/glm53-prefill-head-host-r3/sanitized-build.json": "bf51fdc9a163697fad015188a80b4890e98270143a45ad8dc532bf80acdb7158",
+    "evidence/glm53-prefill-head-host-r3/sanitized-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r3/sanitized-build.stdout": "fdfdec8532287af3e8f5aab04a1e2beacb3ef8409021b64ead4c0432eb68d148",
+    "evidence/glm53-prefill-head-host-r4/ctest.json": "9380139921bac66686e0701b8cc100feecc7742d7ab3193a34dc5c7d1704ab46",
+    "evidence/glm53-prefill-head-host-r4/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-prefill-head-host-r4/ctest.stdout": "bac291cdf38bd5e895774190102c8bc792910a9798fa62ee87d491332f9d1a14"
+  }
+}

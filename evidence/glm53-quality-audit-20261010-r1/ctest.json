@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-index-wmma-quality-r1",
+    "-R",
+    "^glm53_quality_(input|compare)_cpu$",
+    "--output-on-failure"
+  ],
+  "exit_code": 0,
+  "gpu_visibility": "masked"
+}

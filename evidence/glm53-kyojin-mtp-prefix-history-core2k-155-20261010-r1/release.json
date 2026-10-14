@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-kyojin-mtp-prefix-history-core2k-155-20261010-r1",
+  "at": "2026-10-10T20:00:39.448111+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "f6cbafe2693ef9ad37a5b9559bb8075f531415965e648f3d392338eb27b3fc3e"
+}

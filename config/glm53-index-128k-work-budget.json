@@ -1,0 +1,70 @@
+{
+  "schema": "synapse-lie.glm53-index-128k-work-budget.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Static causal score-matrix work count; no 128K GPU run, DRAM counter or rate estimate",
+  "source_sha256": {
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "src/models/glm53/index_select_batch.hip.inc": "0b3877a9d87603442b19565314e89b0c582ead893d25b871bc8b3939a073d542",
+    "src/models/glm53/dsa_batch.hip.inc": "33ebb8bad6ef05e06304313805700ccbe64912441a80beb292efd2afe4afd880"
+  },
+  "trace_sha256": "a1fd220cc2b933a189d2a8805508e595b241de00eb99aa1a83a8c9a9d153c8cb",
+  "trace_host": "192.168.5.155",
+  "trace_phase": "prefill",
+  "trace_contract": {
+    "physical_prompt_tokens": 16384,
+    "prefill_chunk": 2048,
+    "prefill_span_seconds": 63.042161418
+  },
+  "formula": "sum(floor(visible/4) for visible=2049..N) * 11 DSA layers; one F32 cell per score. Four distinct kernel traversals: WMMA score write, preview-selector read, refinement predicate read, final-selector read. The two resident selectors may each issue more than one source load; caches and compiler may change physical DRAM traffic.",
+  "contexts": {
+    "16384": {
+      "physical_prompt_tokens": 16384,
+      "sparse_query_tokens": 14336,
+      "sparse_dsa_layers": 11,
+      "approximate_score_cells_written": 363292160,
+      "one_f32_matrix_traversal_gib": 1.3533687591552734,
+      "four_logical_matrix_traversals_gib": 5.413475036621094,
+      "exact_refinement_floor_rows": 80740352,
+      "floor_fraction_of_scanned_cells": 0.2222463374932176,
+      "last_query_pool_rows": 4096,
+      "last_2048_query_chunk_logical_score_bytes_per_layer": 31455232
+    },
+    "131072": {
+      "physical_prompt_tokens": 131072,
+      "sparse_query_tokens": 129024,
+      "sparse_dsa_layers": 11,
+      "approximate_score_cells_written": 23616198144,
+      "one_f32_matrix_traversal_gib": 87.97719383239746,
+      "four_logical_matrix_traversals_gib": 351.90877532958984,
+      "exact_refinement_floor_rows": 726663168,
+      "floor_fraction_of_scanned_cells": 0.030769693054282666,
+      "last_query_pool_rows": 32768,
+      "last_2048_query_chunk_logical_score_bytes_per_layer": 266336256
+    }
+  },
+  "ratios_128k_over_16k": {
+    "score_cell_work": 65.00607704829083,
+    "prompt_tokens": 8
+  },
+  "saved_16k_trace_seconds": {
+    "Routed IQ2 paired F16": 10.525471234,
+    "DSA sparse WMMA PV": 8.056098186,
+    "Routed Q2 scaled F16": 7.543496831,
+    "Qwen dense Q8 I8": 7.373959437,
+    "Flash Kyojin chunk KDA": 6.532563684,
+    "DSA index exact refinement": 2.156600865,
+    "DSA index WMMA scores": 0.322103732,
+    "DSA parallel selection": 0.131249939
+  },
+  "index_selector_boundary": {
+    "visible_131072_pool_rows": 32768,
+    "strategy": "RADIX_32768 resident, 169 VGPR, no private bytes in saved static build",
+    "first_streaming_visible_tokens": 131076
+  },
+  "interpretation": "At 128K the materialized score matrix causes at least 65x the 16K F32 score-cell work across the full prompt, while the exact-refinement minimum is only 9x. Real candidate counts determine whether exact F32 dots or the all-row score/selector/refiner scan dominates; 16K stage times cannot be extrapolated as a 128K rate.",
+  "limits": [
+    "Counts are source-level logical cell accesses, not measured DRAM transactions or GPU time.",
+    "The saved 16K trace is a .155 diagnostic, not a .157 performance qualification.",
+    "This does not establish candidate fractions, numerical quality, 128K throughput or a speedup."
+  ]
+}

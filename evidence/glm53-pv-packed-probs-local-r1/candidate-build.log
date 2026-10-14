@@ -1,0 +1,2 @@
+[1/2] Building HIP object CMakeFiles/lie_glm53_qwen_latent.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/qwen_latent_prefill.hip.cpp.o
+[2/2] Linking HIP static library liblie_glm53_qwen_latent.a

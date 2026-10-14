@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "argv": [
+    "cmake",
+    "--build",
+    "run/glm53-q8-decode-triple-long-local-20261013",
+    "--target",
+    "synapse-lie-bench",
+    "test_glm53_mmq_layout",
+    "test_glm53_executor_contract",
+    "-j",
+    "8"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 18.856419160030782,
+  "gpu_masked": true
+}

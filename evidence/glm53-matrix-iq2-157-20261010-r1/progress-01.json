@@ -1,0 +1,6 @@
+{
+  "at": "2026-10-10T06:39:15.626261+00:00",
+  "exit_code": 0,
+  "stdout": "{\"kfd\": [\"577007\"], \"completed\": [{\"tag\": \"input-01-parent-16k.result.json\", \"exit\": 0}, {\"tag\": \"input-02-candidate-16k.result.json\", \"exit\": 0}, {\"tag\": \"input-03-parent-128k.result.json\", \"exit\": 0}, {\"tag\": \"input-04-candidate-128k.result.json\", \"exit\": 0}], \"bench\": [{\"file\": \"01-parent-16k.bench.jsonl\", \"bytes\": 1369, \"jobs\": []}], \"stderr_tail\": {\"01-parent-16k.stderr\": \"\"}}\n",
+  "stderr": ""
+}

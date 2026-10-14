@@ -1,0 +1,7 @@
+{"event":"routed_grid_case","case":0,"tokens":65,"tile_columns":16,"pattern":1,"full_output_equal":true}
+{"event":"routed_grid_case","case":1,"tokens":257,"tile_columns":32,"pattern":2,"full_output_equal":true}
+{"event":"routed_grid_case","case":2,"tokens":257,"tile_columns":64,"pattern":3,"full_output_equal":true}
+{"event":"routed_grid_case","case":3,"tokens":2048,"tile_columns":80,"pattern":1,"full_output_equal":true}
+{"event":"routed_grid_case","case":4,"tokens":257,"actual_IQ2_gate_up_Q2_down_geometry":true,"skewed_repeated_IDs":true,"full_output_equal":true}
+{"event":"routed_grid_case","case":5,"tokens":2048,"actual_IQ2_gate_up_Q2_down_geometry":true,"full_output_equal":true}
+{"checks":490433320,"mmq_routed_grid_cap":4,"cases":6,"full_grid_reference":true,"max_sampled_abs_error":4.9656045619794753e-07,"original_weights":false,"model_forward":false,"pass":true}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--target",
+    "test_glm53_dsa_gpu",
+    "synapse-lie-bench",
+    "-j",
+    "8"
+  ],
+  "exit_code": 0,
+  "at": "2026-10-08T22:43:18.795439+00:00"
+}

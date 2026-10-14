@@ -1,0 +1,41 @@
+{
+  "schema": "synapse-lie.glm53-q2-half-layout-audit.v2",
+  "source_sha256": {
+    "src/models/glm53/qwen_routed.hip.cpp": "13ecd08c843e455e4c04809dcbd9afb6d368b0522af5fcfdc1be5021761bf332",
+    "src/models/glm53/qwen_routed_body.hip.inc": "bf47cb344250dac76b0d08ec48362efd7dbf9375936946d61ac70eb0c2115ac4",
+    "src/models/glm53/batch.hip.inc": "638ce0f77a30ce471e7a3aa9488f36a5e14d546c2e3d5a9adaa9049543f8d2aa",
+    "src/models/glm53/prefill.inc": "2b0d46794dbcc4fa5e82f0e2ffe33674bbe9590663df339e0fde43cbadb8e563"
+  },
+  "checks": [
+    {
+      "bn": 16,
+      "accumulator_elements": 2048,
+      "distinct_destinations": 2048,
+      "masked_edges_checked": 3,
+      "independent_epilogue_maps": false,
+      "identical_layout": true
+    },
+    {
+      "bn": 32,
+      "accumulator_elements": 4096,
+      "distinct_destinations": 4096,
+      "masked_edges_checked": 3,
+      "independent_epilogue_maps": false,
+      "identical_layout": true
+    },
+    {
+      "bn": 48,
+      "accumulator_elements": 6144,
+      "distinct_destinations": 6144,
+      "masked_edges_checked": 3,
+      "independent_epilogue_maps": true,
+      "identical_layout": true
+    }
+  ],
+  "f32_output_allocation_bytes": 268435456,
+  "f16_written_prefix_bytes": 134217728,
+  "maximum_saved_write_bytes_per_full_chunk": 134217728,
+  "scope": "Source index mapping only; no GPU result, numeric equivalence or rate claim",
+  "prior_receipt": "glm53-q2-half-layout-audit-r1.json was tautological and is superseded",
+  "exit_code": 0
+}

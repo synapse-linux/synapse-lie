@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-latent-prefill-model-16k-candidate-155-r1",
+  "at": "2026-10-08T19:38:04.857405+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3140268,
+    "start": 493001403,
+    "group": 3140268,
+    "state": "R"
+  },
+  "plan_sha256": "cb4e4f48b82a017dbf4fff613391cca61b6cd38dbe7020b0f542868f6687eff1",
+  "preflight": {
+    "at": "2026-10-08T19:38:04.857393+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      52.375
+    ]
+  }
+}

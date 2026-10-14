@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/synapse-lie-bench",
+    "--suite",
+    "glm-quality",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    ".deps/glm53-source-import-functional-155-r1/physical-ids.json",
+    "--context",
+    "32768",
+    "--chunk",
+    "2048",
+    "--tg",
+    "128",
+    "--output",
+    "evidence/glm53-index-dpp-cap256-quality16k-155-20261010-r1/quality.jsonl",
+    "--logits-file",
+    "evidence/glm53-index-dpp-cap256-quality16k-155-20261010-r1/quality.bin"
+  ],
+  "environment": {
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  },
+  "instrumentation": "none",
+  "exit_code": 0,
+  "guard_reason": null,
+  "cpu_peak": 93.5,
+  "finished": "2026-10-10T02:05:19.194702+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "command": [
+    ".deps/glm53-bf16-group4-mapped-local-r1/test_glm53_numeric_gpu",
+    "--bf16-mapped-group-only"
+  ],
+  "cpu_limit_celsius": 98,
+  "environment": {},
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "executable_sha256": "4552b1e8fd41c8ef0ab59b2d6289c85bceb6031e48c47969cb633f58373fc40c",
+  "host": "192.168.5.155",
+  "host_checks": [],
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "models": {},
+  "previous_registry_sha256": "569cc78845cb90013457d589a4f76fd973692c8300787ef659e5640baea1160c",
+  "run_id": "glm53-bf16-group4-mapped-rate-155-20261010-r1",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "scope": "Synthetic four-role 2048-token BF16 group4 with mapped read-only host weights and full output equality; operator-only rate, not original model PP/TG",
+  "source": {
+    "cmake/glm53/CMakeLists.txt": "89a3c36de2e3fdd011bc93e2e38173ce727d97cd79fe6eacde0fdba59b550ff0",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "src/models/glm53/hc_batch.hip.inc": "803150c4092c6da34c196465005b78d94c1ebde52271a9ef35dba09d27b3e8a4",
+    "tests/glm53_bf16_mapped_group_gpu.inc": "1ddd6769fa5824cb493557463ad6072303da0e0be0c62274426c153e7fa9c705",
+    "tests/glm53_numeric_gpu.c": "3a19b9282c809ca6bdf413372fd23efb0871a9f94c8605ca494efa82f2b60bdd",
+    "tools/run-glm53-gpu-155.py": "4cc56dbaf75b65997904417e322eebf1b9b18d3aa93a1d29b0deb73ebcea15f4"
+  },
+  "timeout_seconds": 300
+}

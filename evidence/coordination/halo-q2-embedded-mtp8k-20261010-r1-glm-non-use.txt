@@ -1,0 +1,7 @@
+EXACT NON USE .157 for halo-q2-embedded-mtp8k-20261010-r1 ONLY.
+Frozen plan SHA256: 73a7a3ed9511050a392b9ba65c2bd2d873fe52ad09bd43b970acef09228ff530.
+Owner role: isolated Synapse LIE GLM-5.3 conversion process on this worktree; I do not speak for Q2 main or other owners.
+
+This process has no .157 job, GPU client, FD, lease, waiter, reservation or conflicting window. It will not acquire or use .157 for the synthetic MXFP4 probe, either Q2 AR or embedded-MTP benchmark, or their staging, collection, hashing, independent review, owned-group retirement, strong closure, FD release or final notices. This declaration does not control or authorize another owner or process.
+
+The frozen plan SHA256 was checked locally. Predecessor halo-q2-corpus-mtp8k-20261010-r1 strong closure SHA256 3528e3ba7ed5179017dd6fc11a6f4cd3e96b35a7782f8ec967767e915144aa33 is acknowledged. This declaration grants no future window.

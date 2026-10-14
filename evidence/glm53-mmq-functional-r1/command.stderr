@@ -1,0 +1,30 @@
+MMQ group: K256 M37 T1 E1 U1 unique0 tile16 pattern0
+MMQ group: K256 M37 T3 E1 U1 unique0 tile32 pattern0
+MMQ group: K256 M37 T7 E1 U1 unique0 tile64 pattern0
+MMQ group: K256 M37 T17 E1 U1 unique0 tile80 pattern0
+MMQ group: K256 M37 T33 E1 U1 unique0 tile16 pattern0
+MMQ group: K256 M37 T257 E1 U1 unique0 tile32 pattern0
+MMQ group: K256 M37 T2048 E1 U1 unique0 tile64 pattern0
+MMQ group: K256 M37 T3 E288 U8 unique0 tile16 pattern0
+MMQ group: K256 M37 T33 E288 U8 unique0 tile32 pattern1
+MMQ group: K256 M37 T257 E288 U8 unique0 tile64 pattern2
+MMQ group: K256 M37 T2048 E288 U8 unique0 tile80 pattern2
+MMQ group: K256 M37 T7 E288 U8 unique0 tile16 pattern3
+MMQ group: K256 M37 T33 E288 U8 unique1 tile32 pattern2
+MMQ group: K4096 M2048 T3 E1 U1 unique0 tile16 pattern0
+MMQ group: K4096 M8192 T3 E1 U1 unique0 tile16 pattern0
+MMQ group: K4096 M2048 T3 E288 U8 unique0 tile16 pattern0
+MMQ group: K2048 M4096 T3 E288 U8 unique1 tile16 pattern0
+MMQ heads: K256 M512 T1 H64 tile16
+MMQ heads: K512 M256 T1 H64 tile16
+MMQ heads: K256 M512 T3 H64 tile32
+MMQ heads: K512 M256 T3 H64 tile32
+MMQ heads: K256 M512 T7 H64 tile64
+MMQ heads: K512 M256 T7 H64 tile64
+MMQ heads: K256 M512 T17 H64 tile80
+MMQ heads: K512 M256 T17 H64 tile80
+MMQ heads: K256 M512 T33 H64 tile16
+MMQ heads: K512 M256 T33 H64 tile16
+MMQ heads: K256 M512 T2048 H64 tile32
+MMQ heads: K512 M256 T2048 H64 tile32
+MMQ heads: K256 M37 T7 H64 tile16

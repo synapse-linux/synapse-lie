@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## GLM53 source integration with the canonical core — October 14, 2026
+
+The owner requested GLM integration with corrections so numerical optimization
+can resume. Source `153f6bafef0e39b92c91b783b20a23af2a022d2e` is integrated
+from `develop` `60686141bbc9af2287b46dc83a7f72703efae45f`. Current executor,
+state and MTP contracts win the merge; the private frozen worker is removed
+from product builds. Both products link the same GLM provider and core.
+The profile and numerical source are preserved; experimental negatives are
+retained for history, with their switches unchanged.
+
+Canonical ABI corrections cover native RoPE refusal, explicit sampling and chat
+limits, empty copied tool arrays, per-sequence prefill bounds, AR EOS policy,
+terminal-token observation and the build-time MTP gate. HIP uses C++20; core
+and model graph remain C17. Both products carry the same profile digest.
+[Integration recipe, restrictions and validation](GLM53-CORE-INTEGRATION.md).
+No original-weight inference or performance promotion follows from this merge.
+CUDA remains with its owner for the final corrections before its separate merge.
+
+
 ## Completion observations and corrected prefill clocks — October 9, 2026
 
 Core prefill timing now excludes the metadata gate and begin-trace publication,

@@ -1,0 +1,159 @@
+{
+  "schema": "synapse-lie.glm53-index-selector-frozen157-isa.v1",
+  "scope": "Offline frozen gfx1151 device-image selector resource screen; no GPU/model run",
+  "source_plan_sha256": "97216d1518dab0524f6a411efd0f9bc342152d3c8f0ffd9c826be81b4fd3a597",
+  "source_binary_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+  "device_bundle0_sha256": "70dae9b0cef1e14c0956f39be0d16b6e37908ce1b46395ce7a8361d72437115b",
+  "sources_sha256": {
+    "src/models/glm53/index_plan.c": "9bd4556f170798a9edf159ee17a608fa4f3fbb7e08f650186e8979ea9ce3be39",
+    "src/models/glm53/index_select_batch.hip.inc": "7ce00b66d5fd3d92f0dd1465ad760eee69a6ac19fc177a06fc93fc8b352791ed"
+  },
+  "tool": "llvm-objdump --offloading, llvm-readelf --notes, pyelftools ELF function extraction",
+  "command_exit_codes": {
+    "offloading": 0,
+    "notes": 0
+  },
+  "functions": [
+    {
+      "max_pools_template": 0,
+      "threads": 512,
+      "resident": false,
+      "preview": false,
+      "function_bytes": 6704,
+      "function_sha256": "db8fc6b90886f87892005ad93a714c16ebb690d6365a88377b67aa90af6b015a",
+      "resources": {
+        "group_segment_fixed_size": 25960,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 32,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 55,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      }
+    },
+    {
+      "max_pools_template": 0,
+      "threads": 512,
+      "resident": false,
+      "preview": true,
+      "function_bytes": 5828,
+      "function_sha256": "8b8d07d3ceb7a3eb140f6f3a2302a41c421bebd1a333aab2b2ff124239a3ccc0",
+      "resources": {
+        "group_segment_fixed_size": 25960,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 26,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 55,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      }
+    },
+    {
+      "max_pools_template": 8192,
+      "threads": 256,
+      "resident": true,
+      "preview": false,
+      "function_bytes": 26180,
+      "function_sha256": "715f5989025a5a608f6e3686b8d0bd9172bda85c0a92d67e9e929ffde58237c2",
+      "resources": {
+        "group_segment_fixed_size": 17096,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 64,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 115,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      }
+    },
+    {
+      "max_pools_template": 8192,
+      "threads": 256,
+      "resident": true,
+      "preview": true,
+      "function_bytes": 25028,
+      "function_sha256": "553cb2c7f6e4ea037b6c81f758c96b3f19f017e578ad91b35047c0c67c842ab4",
+      "resources": {
+        "group_segment_fixed_size": 17096,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 53,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 115,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      }
+    },
+    {
+      "max_pools_template": 16384,
+      "threads": 256,
+      "resident": true,
+      "preview": false,
+      "function_bytes": 45860,
+      "function_sha256": "301aa5c06ebb5f51576142469c9b5b73537e9ded266e6da1ebcc2f7b09efea29",
+      "resources": {
+        "group_segment_fixed_size": 17096,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 96,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 167,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      }
+    },
+    {
+      "max_pools_template": 16384,
+      "threads": 256,
+      "resident": true,
+      "preview": true,
+      "function_bytes": 44484,
+      "function_sha256": "b3716974ff7c73e157d4156bb9bd03bb6e326458d181f5c105e474d67a3ed651",
+      "resources": {
+        "group_segment_fixed_size": 17096,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 85,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 167,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      }
+    },
+    {
+      "max_pools_template": 32768,
+      "threads": 512,
+      "resident": true,
+      "preview": false,
+      "function_bytes": 44644,
+      "function_sha256": "c52979589abc8f82a4a6b9af881f6353740e748a157ffd61abe03e155865b005",
+      "resources": {
+        "group_segment_fixed_size": 25960,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 94,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 169,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      }
+    },
+    {
+      "max_pools_template": 32768,
+      "threads": 512,
+      "resident": true,
+      "preview": true,
+      "function_bytes": 43432,
+      "function_sha256": "96520305b2b539b6a97debfdc100c6b67a001484ac8d4df377a7ed17e93149c7",
+      "resources": {
+        "group_segment_fixed_size": 25960,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 85,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 169,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      }
+    }
+  ],
+  "limits": [
+    "Static register and LDS counts do not establish occupancy or latency.",
+    "No original-model 128K selector timing or actual radix-digit count is available.",
+    "At most 32768 pooled rows the runtime dispatch is resident; above it the runtime dispatch is streaming."
+  ]
+}

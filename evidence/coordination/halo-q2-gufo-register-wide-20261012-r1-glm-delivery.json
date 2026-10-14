@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "acknowledgment": "Q2 owner confirms reading and recording this exact r1 declaration; no future grant. The Q2 bootstrap will repeat same-boot, predecessor, KFD and five-FD checks before stage.",
+  "acknowledgment_received": true,
+  "acknowledgment_transport": "Codex delegation response",
+  "codex_queue": "failed: queue cannot contain more than 100 submissions",
+  "declaration": "evidence/coordination/halo-q2-gufo-register-wide-20261012-r1-glm-exact-non-use.txt",
+  "declaration_saved": true,
+  "declaration_sha256": "756836b6395758bf7dad507a4784d0eb0434a4c7832ae5f2d5b5e753d09c7d30",
+  "manifest_sha256": "5858b0295f73c8789f653158168538137bf283a2dee77d56e6eb20b406834d50",
+  "mcp_transport": "failed: local endpoint 127.0.0.1:35765 unavailable",
+  "no_future_grant": true,
+  "plan": "halo-q2-gufo-register-wide-20261012-r1",
+  "recipient_thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "schema": "synapse-lie.coordination-nonuse-delivery.v1"
+}

@@ -1,0 +1,71 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "arms": {
+    "group4": {
+      "binary": ".deps/glm53-bf16-group4-control-local-r1/test_glm53_numeric_gpu",
+      "binary_sha256": "bc0d432ff66123495858a52c2bc01d8c2d69715639dcf81bc83aafc5a2e76978",
+      "device_bundle_index": 0,
+      "device_image_sha256": "41831c90cc70f8f1c4708cb62c4768507d8fc5b4cba935235f3a7f9f511330bf",
+      "dpp_row_shift_controls": {
+        "1": 0,
+        "2": 0,
+        "4": 0,
+        "8": 0
+      },
+      "refinement_function_bytes": 1472,
+      "refinement_function_sha256": "85c49e2f7bf40cb4b63c2e4c0702280a0e5919bc3bc4848eeae6139ba87cfce6",
+      "resources": {
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 24,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 20,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      },
+      "static_instruction_counts": {
+        "ds_bpermute_b32": 20,
+        "global_load_b32": 4,
+        "global_load_u16": 1,
+        "v_dual_mov_b32": 5,
+        "v_fma_f32": 4
+      },
+      "static_instructions_total": 278
+    },
+    "group8": {
+      "binary": ".deps/glm53-bf16-group8-local-r1/test_glm53_numeric_gpu",
+      "binary_sha256": "dc86a9dc9b44d08b56a952a5a4a94abc127b1eb9cf71dbefd3a4905d32283941",
+      "device_bundle_index": 0,
+      "device_image_sha256": "e4e3f096ca78f1f714b0c3223e6f70999772f89f11b024aa6dc1b3724d0126c2",
+      "dpp_row_shift_controls": {
+        "1": 0,
+        "2": 0,
+        "4": 0,
+        "8": 0
+      },
+      "refinement_function_bytes": 2564,
+      "refinement_function_sha256": "a5458546d7c5646f4e412e71faa784b9be4393c763cd063db257cb8b7f714a17",
+      "resources": {
+        "group_segment_fixed_size": 0,
+        "private_segment_fixed_size": 0,
+        "sgpr_count": 40,
+        "sgpr_spill_count": 0,
+        "vgpr_count": 18,
+        "vgpr_spill_count": 0,
+        "wavefront_size": 32
+      },
+      "static_instruction_counts": {
+        "ds_bpermute_b32": 40,
+        "global_load_b32": 8,
+        "global_load_u16": 1,
+        "v_dual_mov_b32": 4,
+        "v_fma_f32": 8
+      },
+      "static_instructions_total": 508
+    }
+  },
+  "schema": "synapse-lie.glm53-bf16-group8-static-pair.v1",
+  "scope": "Masked-gfx1151 static device-code screen, no GPU run or performance claim",
+  "source_sha256": "803150c4092c6da34c196465005b78d94c1ebde52271a9ef35dba09d27b3e8a4",
+  "symbol": "_ZL10bf16_groupPfPKhPKfjjj"
+}

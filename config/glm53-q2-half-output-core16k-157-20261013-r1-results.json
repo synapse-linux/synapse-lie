@@ -1,0 +1,91 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.477901496954846,
+      "decode_tps": 14.477901379047156,
+      "prefill_per_request_median_tps": 465.8260815168869,
+      "prefill_tps": 465.82450180494374
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.479186957297276,
+      "decode_tps": 14.47918685707852,
+      "prefill_per_request_median_tps": 459.8896259275528,
+      "prefill_tps": 459.88926713694514
+    }
+  },
+  "build_pair_receipt": "config/glm53-q2-half-output-kda-codegen-20261013-r1.json",
+  "candidate_delta_percent": {
+    "decode_percent": -0.008878109275423096,
+    "prefill_percent": 1.2905790789484062
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "current_numerical_quality_evaluated": false,
+  "decision": "Select LIE_GLM53_Q2_HALF_OUTPUT in the explicit Kyojin performance composition for prefill only. Matched 16K ABBA PP gain is 1.291% with both candidate samples above both controls. AR decode is unchanged and its -0.009% difference is noise. Retain generic default OFF and keep historical GLM numerical divergence visible for later quality evaluation.",
+  "decode_comparison_valid": true,
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "focused_ctest": {
+    "binary_sha256_unchanged_after_test_configure": true,
+    "build": "GPU-masked local gfx1151 Release candidate with BUILD_TESTING=ON after benchmark binary pin",
+    "glm53_batch_graph": 0,
+    "glm53_executor_contract": 0
+  },
+  "future_grant": false,
+  "geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "mode": "ar",
+    "mtp_draft_tokens": 0,
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "physical_prompt_tokens": 16384,
+    "suite": "core",
+    "tg": 128,
+    "users": 1
+  },
+  "historical_numeric_divergence_diagnostic": "A prior .155 all-imports GLM F16 Q2 run changed full-F32 logits and generated ID 19; this matched performance screen neither repeats nor resolves that quality question.",
+  "independent_review_passed": true,
+  "limits": "Two matched requests per arm at physical 16K; full context curve, statistical repeatability and task quality are not assessed. Numeric/output-ID checks are not a performance veto.",
+  "plan_sha256": "6e6d466ac5e60423e528b0fa7f4251dc0877533b6650070d3c8deffae9a239a3",
+  "quality_gate_used": false,
+  "release_sha256": "2daa8a17061bf7c35ddd84914d74856bc73c2e518ecc4530110df51344b0c219",
+  "review_exit_code": 0,
+  "run_id": "glm53-q2-half-output-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.479208040449832,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 466.68391076819654
+    },
+    "candidate-b": {
+      "decode_tps": 14.476594953459859,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 464.96825226557723
+    },
+    "control-a": {
+      "decode_tps": 14.480391567644123,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 459.48341898725266
+    },
+    "control-b": {
+      "decode_tps": 14.477982346950428,
+      "finish": "length",
+      "output_tokens": 128,
+      "prefill_tps": 460.29583286785294
+    }
+  },
+  "schema": "synapse-lie.glm53-q2-half-output-core16k-result.v1",
+  "strong_closure_sha256": "9c8985b72047d7c8a491a54b691ee4f0770e9d41bc785c956554fd5bde19b295",
+  "workload_exit_code": 0
+}

@@ -1,0 +1,19 @@
+SPDX-License-Identifier: MIT
+
+Plan-bound coordination receipt — 2026-10-12
+
+GLM plan: `config/glm53-kyojin-scale-reuse-core16k-157-20261012-r1.json`
+SHA256: `eff9b38bfe10e26e74e9a3d07e407049d7d5cafce8645215edd1fb0a6f2d61ab`.
+
+Read the complete Q2/main EXACT NON USE declaration at
+`worktrees/q2-prefill-recovery/evidence/coordination/glm53-kyojin-scale-reuse-core16k-157-20261012-r1-q2-main-exact-non-use.txt`;
+SHA256 verified: `dc8ba245402c9d55743a08a2dea28953dcb87def296a78486be9ba8782658b60`.
+The declaration covers Q2/main only, not Point. It confirms Q2 has no conflicting
+window and will not use `.157` throughout the frozen GLM scope. It is NON USE,
+not GPU admission. Q2 notes that the plan names two binaries and no separate
+whole-window deadline; the hashed plan remains authoritative.
+
+GLM sent an explicit READ ACK to Q2 via codex queue, message
+`01a131c7-da8a-74d2-a312-1762e89adf45`. This ACK does not imply Point's
+condition, a live resource preflight, or admission. No remote stage, lease,
+waiter, reservation, model access or GPU run has started.

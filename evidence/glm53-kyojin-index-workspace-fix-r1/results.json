@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-index-workspace-fix.v1",
+  "status": "ready_for_single_corrected_4096_retest",
+  "diagnosed_failure": {
+    "run_id": "glm53-kyojin-chunk-admission-fixed-128k-155-20261010-r1-4096",
+    "summary": "../glm53-kyojin-chunk-admission-fixed-128k-155-20261010-r1-4096/summary.json",
+    "summary_sha256": "88f8e333257740044f1842c1578a6c5f57b434c54f622afb6e7db3fdbdf93561",
+    "exit_code": 1,
+    "error": "Flash index query workspace is too small",
+    "stage": "batch layer 3 after core_ready; no completed benchmark job or PP/TG rate",
+    "strong_closure_sha256": "046d1f84a06b1cbadb1a53f53fc8ddcb249b897b2829849711bd28680419a13b"
+  },
+  "root_cause": "The runtime compared the unrelated 64-token-sliced latent-plan workspace size with four bytes per DSA index query. The packed FP16 query plane is written to GB_EXPERT, whose batch planner allocation is the relevant capacity.",
+  "change": {
+    "file": "src/models/glm53/dsa_batch.hip.inc",
+    "sha256": "37486cb9027b23c3d51769786c2db5bcc637a4fce1cf5e02324a3c2a5505d8f2",
+    "guard": "Require GB_EXPERT bytes >= query_count * sizeof(__half), matching the destination of index_pack_query_halves.",
+    "test_file": "tests/glm53_batch_layout.c",
+    "test_sha256": "2d3bf43f58167971707189a4d039e574f42462ac4ae0b98758be86134fc8cfae",
+    "test_case": "131200 context capacity with a 4096-token chunk; assert the planned GB_EXPERT allocation covers the FP16 packed query plane and is distinct from the smaller latent workspace."
+  },
+  "verification": {
+    "build_directory": "/tmp/glm53-kyojin-chunk4096-runner-r1",
+    "binary_sha256": "f516f2947bd3cfb4467b8a139f4f5ad9418e32e6f05e5a5c35084d943c9595e4",
+    "focused_ctest": {"command": "ctest --test-dir /tmp/glm53-kyojin-chunk4096-runner-r1 -R '^glm53_batch_layout$' --output-on-failure", "exit_code": 0},
+    "gpu_plan_tests": {"command": "python3 tests/glm53_gpu155_long_plan_test.py", "passed": 10},
+    "kfd_used": false,
+    "performance_measurement": false
+  },
+  "next": "Run one C1 131072-physical-token, context 131200, chunk4096, TG128, cache-off request on the corrected binary. Only if it completes, run the same point with chunk2048 on that exact executable; do not compare against the older pre-fix binary as a matched chunk experiment."
+}

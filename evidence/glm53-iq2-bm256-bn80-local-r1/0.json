@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "cmake",
+    "-C",
+    "cmake/glm53/KyojinCandidate.cmake",
+    "-S",
+    "cmake/glm53",
+    "-B",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DLIE_GLM53_IQ2_PAIR80=ON"
+  ],
+  "exit_code": 0,
+  "gpu_masked": true
+}

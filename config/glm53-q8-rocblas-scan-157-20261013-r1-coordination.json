@@ -1,0 +1,50 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closed_predecessor": {
+    "label": "glm53-iq2-ordered-decode-core16k-157-20261013-r1",
+    "no_active_job_or_lease": true,
+    "release_sha256": "5d8adcaedb45ceb5cea116d71c5d6e6f714ad9736fbf0a94dbd09fa86075a213",
+    "strong_closure_sha256": "953e25488b34a42a11ceae5aa2362efb3f4dda7c7fd2565c5b5f28a99d2c5159"
+  },
+  "future_grant": false,
+  "q2_main_exact_non_use_read_ack": {
+    "path": "../q2-prefill-recovery/evidence/coordination/glm53-q8-rocblas-scan-157-20261013-r1-q2-main-exact-non-use.txt",
+    "sha256": "ab93c25a03beb9af726c80a22c5168d295d3721edf4505ae2639e4384fd6623b"
+  },
+  "fine_notice_message_ids": {
+    "Q2/main": "01a1345b-664f-73f0-8447-a0307f416629",
+    "Qwen3.6": "01a1345b-73ca-7363-b6eb-8c625fc9df4e",
+    "Point": "01a1345b-835e-7c41-8fba-0d475ffcbb87"
+  },
+  "strong_closure_sha256": "48f53b3eb11a6e96653b858d18dde162bf15d209a699061107c73ed19d1fe550",
+  "five_original_fd_release_sha256": "c632ee090307b85ed3cc6a83795584b43fe42e04d9675b495ccf6335e3124ecf",
+  "external_release_check_exit_code": 0,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notice_limit": "Queue delivery is notification only; occupied original FD, KFD or registry mismatch aborts before stage.",
+  "peer_notice_queue": {
+    "Point": "01a0fb73-1367-7313-b771-6e721a4155bc",
+    "Q2/main": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "Qwen3.6": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+  },
+  "peer_response_required": false,
+  "plan_notice_message_ids": {
+    "Point": "01a13455-aae0-7e43-a987-d03f9ed47459",
+    "Q2/main": "01a13455-aa9e-7292-8ee7-db4dc48373ba",
+    "Qwen3.6": "01a13455-aac0-7ac1-a4aa-acac301ef16f"
+  },
+  "plan_sha256": "2ef4bbf547418f2b34be81b2d47cf9a0913fe73d91a4db87556de471a97a15f9",
+  "run_id": "glm53-q8-rocblas-scan-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "start_notice_message_ids": {
+    "Point": "01a13456-a075-7192-831e-10714578ec4f",
+    "Q2/main": "01a13456-a02f-7c53-926d-8162fc909465",
+    "Qwen3.6": "01a13456-a052-7c63-8e9c-42393f1e8762"
+  },
+  "user_authorization": {
+    "basis": "Standing user goal to complete the Kyojin-based GLM roadmap and run performance probes on .157 when free. Fresh read-only KFD/registry/model check shows prior GLM window strongly closed, released and no GPU client. Documented user-authorized direct-admission peer-declaration bypass still requires all five original FD leases before stage and grants no future window.",
+    "explicit": true,
+    "plan_sha256": "2ef4bbf547418f2b34be81b2d47cf9a0913fe73d91a4db87556de471a97a15f9",
+    "run_id": "glm53-q8-rocblas-scan-157-20261013-r1"
+  }
+}

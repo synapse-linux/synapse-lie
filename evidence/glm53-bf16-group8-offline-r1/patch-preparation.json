@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "corrected_generation": {
+    "exit_code": 0,
+    "patch": "experiments/glm53-bf16-group8.patch"
+  },
+  "corrected_git_apply_check": {
+    "exit_code": 0
+  },
+  "first_apply_check": {
+    "exit_code": 128,
+    "reason": "Patch file was absent after the failed generator."
+  },
+  "first_generation": {
+    "exit_code": 1,
+    "reason": "Expected one token-loop occurrence; source contains two, so assertion stopped before writing a patch."
+  },
+  "gpu_run": false,
+  "schema": "synapse-lie.glm53-bf16-group8-patch-preparation.v1",
+  "source_applied": false
+}

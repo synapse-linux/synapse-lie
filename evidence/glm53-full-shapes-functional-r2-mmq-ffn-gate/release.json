@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-full-shapes-functional-r2-mmq-ffn-gate",
+  "at": "2026-10-08T13:35:10.568205+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "c43d0d0cfa90a0b4731ec93868bc4c9a130af585b9aaf3070f5253f599e2b9c5"
+}

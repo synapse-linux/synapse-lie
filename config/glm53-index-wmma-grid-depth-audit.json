@@ -1,0 +1,57 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-grid-depth-audit.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline launch-grid and score-backing audit for complete aligned 2048-token-chunk prompts. Source arithmetic only; no new GPU run or matched Kyojin benchmark.",
+  "sources_sha256": {
+    "src/models/glm53/index_scores_wmma.hip.inc": "de07f02c20594e3382f71cf823e519548bd04ba173c3001fe1d4dfff940bac38",
+    "src/models/glm53/dsa_batch.hip.inc": "500bbb5d41cf4330f377f345f8fa054a2f0198e83acf591c226541fbb22723d4",
+    "src/models/glm53/batch_layout.c": "fdc45fd4483e1a040d79239e5c5b0e185551f6ddc92418610f2e6193524b63a7",
+    ".deps/kyojin-review-9b43d671640f/exllamav3/modules/attention_fn/dsa_triton.py": "08cd276eb0cda9d4dff1cb65cadcd7284f77f06f53f7f59581ca754c6c15570d",
+    ".deps/kyojin-review-9b43d671640f/exllamav3/modules/mla_attn.py": "fa1cf02ac834ab4fb77d8b6d8e67ea08f822fee19a48628925069fb3f441e44d"
+  },
+  "lie_geometry": {
+    "sparse_start_token": 2048,
+    "chunk_tokens": 2048,
+    "dsa_layers": 11,
+    "query_tile": 16,
+    "pool_key_tile": 16,
+    "threads_per_cta": 32,
+    "grid_x": "ceil(((position + tokens) / 4) / 16)",
+    "grid_y": "ceil(tokens / 16)",
+    "launched_ctas_per_layer_for_aligned_chunk_j": "4096*j, where position=(j-1)*2048 and j>=2",
+    "ctas_passing_kernel_early_return_per_layer_for_aligned_chunk_j": "4096*j-1984",
+    "active_definition": "CTA whose coarse 16-query causal guard does not return. Some lanes can still have no valid score store.",
+    "score_backing_bytes_at_capacity_C": "2048*(C/4)*sizeof(float)"
+  },
+  "kyojin_pinned_source_geometry": {
+    "query_tile": 64,
+    "pool_key_tile": 128,
+    "warps_per_cta": 8,
+    "query_slab_rows": 256,
+    "default_score_tile_keys": 32768,
+    "default_score_backing_bytes_when_page_entries_divide_tile": 16777216,
+    "score_dtype": "F16",
+    "path": "_indexer_topk_kpool calls dsa_indexer_scores and tile-local top-k, then merges candidates across key tiles. Prefill tiling is the default; optional no-tile prefill is disabled by default.",
+    "geometry_ratio_only": "A 64x128 output tile covers 32 times the cells of a 16x16 tile. Different warp count, arithmetic, score dtype, tiling and selection prevent a 32x speed inference."
+  },
+  "rows": [
+    {"prompt_tokens": 16384, "sparse_chunks": 7, "launched_lie_ctas_all_layers": 1576960, "lie_ctas_passing_early_return": 1424192, "early_return_fraction": 0.096875, "lie_score_backing_mib_if_capacity_equals_prompt": 32},
+    {"prompt_tokens": 131072, "sparse_chunks": 63, "launched_lie_ctas_all_layers": 93671424, "lie_ctas_passing_early_return": 92296512, "early_return_fraction": 0.014678, "lie_score_backing_mib_if_capacity_equals_prompt": 256},
+    {"prompt_tokens": 262144, "sparse_chunks": 127, "launched_lie_ctas_all_layers": 371937280, "lie_ctas_passing_early_return": 369165632, "early_return_fraction": 0.007452, "lie_score_backing_mib_if_capacity_equals_prompt": 512},
+    {"prompt_tokens": 1048576, "sparse_chunks": 511, "launched_lie_ctas_all_layers": 5917069312, "lie_ctas_passing_early_return": 5905917248, "early_return_fraction": 0.001885, "lie_score_backing_mib_if_capacity_equals_prompt": 2048}
+  ],
+  "saved_original_model_16k_trace": {
+    "host": ".155",
+    "wmma_score_seconds": 0.322103732,
+    "exact_refinement_seconds": 2.156600865,
+    "index_family_seconds_rounded": 2.698,
+    "source": "config/glm53-index-refinement-depth-budget-audit.json",
+    "interpretation": "The scorer is 11.94% of the 16K index family; reducing scorer CTAs alone cannot explain a whole-model 2x improvement at this point. Long-context stage shares are unmeasured."
+  },
+  "qualification_limits": [
+    "The actual saved 16K model run used 32K context capacity, so its score backing was 64 MiB rather than the 32 MiB same-capacity row above.",
+    "Kyojin uses a different mixed-bpw pack, F16 score representation and selection path; its 16 MiB score backing excludes selection and model state allocations.",
+    "A wider LIE scorer tile would retain F32 score/refinement semantics and require a numerical and register-pressure gate. Kyojin's score tiling cannot be transplanted without changing the C17 planner, WMMA scorer, preview, exact refinement and final selection together."
+  ],
+  "next_gate": "When an original-model long-context window is admitted, time scorer, preview, exact refinement and final selector separately on canonical physical IDs at 128K/256K, and record bound-passing candidate counts. Prioritize a pipeline-level bounded score backing if memory fit or score traffic is material; otherwise target the dominant measured stage."
+}

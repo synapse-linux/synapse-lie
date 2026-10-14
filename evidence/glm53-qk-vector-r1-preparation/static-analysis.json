@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.glm53-qk-vector-static.v1",
+  "reference": "Pinned Kyojin two-pass DSA contiguous tl.load tiles; LIE first-party HIP vector transfer",
+  "parent_binary": "run/glm53-latent-query-pack-r1/candidate/synapse-lie-bench",
+  "parent_binary_sha256": "498ef547da6f70acb40a4c5742c65da8984243448272081685ba89897df916a6",
+  "candidate_binary_sha256": "d450883521781a064f9ee645da8e9be46328fb6718f7ff7aabcd24033de6ebbe",
+  "source_sha256": "02e0cabe253d728258eda0db47c24d46dd3746191c41508ec71956d9ddd2ccf7",
+  "per_thread_per_64D_QK_tile": {
+    "parent_query_half_loads": 8,
+    "parent_key_half_loads": 16,
+    "candidate_query_16byte_loads": 1,
+    "candidate_key_16byte_loads": 2,
+    "bytes_unchanged": true,
+    "WMMA_order_unchanged": true
+  },
+  "code_object": {
+    "parent": {
+      "sha256": "f974c7333c07227edd059db603b44808e989b454261a5c82c771fec7586a87d7",
+      "kernel_machine_bytes": 2560,
+      "static_instruction_count": 427,
+      "vgpr_per_thread": 102,
+      "lds_bytes": 23296,
+      "relevant_opcodes": {
+        "ds_store_2addr_b32": 4,
+        "ds_store_b16": 2,
+        "ds_store_b32": 1,
+        "global_load_b32": 1,
+        "global_load_d16_b16": 2,
+        "v_wmma_f32_16x16x16_f16": 4
+      }
+    },
+    "candidate": {
+      "sha256": "496b5e427e6b665d97b4a1066ba5ca451ca1ad38e92068d7e8b5037596011440",
+      "kernel_machine_bytes": 2560,
+      "static_instruction_count": 423,
+      "vgpr_per_thread": 104,
+      "lds_bytes": 23296,
+      "relevant_opcodes": {
+        "ds_store_2addr_b32": 4,
+        "ds_store_b128": 2,
+        "ds_store_b32": 1,
+        "global_load_b128": 2,
+        "global_load_b32": 1,
+        "v_wmma_f32_16x16x16_f16": 4
+      }
+    }
+  }
+}

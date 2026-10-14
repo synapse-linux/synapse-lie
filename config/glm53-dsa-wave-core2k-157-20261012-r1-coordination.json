@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notices": {},
+  "plan_sha256": "a61371bad1bd9ecc77a0b0ea45a286399b5cf9dce4b78fdde02fa5d3315f182f",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction: test each GLM optimization on .157 when free, including small gains; isolate each prefill or decode increment. This window measures DECODE_INDEX_WAVE at 2K ABBA.",
+    "explicit": true,
+    "plan_sha256": "a61371bad1bd9ecc77a0b0ea45a286399b5cf9dce4b78fdde02fa5d3315f182f",
+    "run_id": "glm53-dsa-wave-core2k-157-20261012-r1"
+  }
+}

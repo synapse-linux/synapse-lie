@@ -1,0 +1,23 @@
+{
+  "at": "2026-10-08T14:38:46.362994+00:00",
+  "actual_exit_code": 0,
+  "source_at_execution_verified": 451,
+  "unchanged_current_sources": 447,
+  "documentation_build_definition_verified_at_execution_checkpoint": [
+    "cmake/glm53/CMakeLists.txt",
+    "docs/GLM53-Q2-REUSE-AUDIT.md",
+    "README.md",
+    "docs/PROGRESS.md"
+  ],
+  "runtime_numerical_benchmark_unchanged": true,
+  "executable_unchanged": true,
+  "original_CSVs_retained_and_gzip_hashes_verified": true,
+  "attribution_raw_hashes_verified": true,
+  "new_offline_CTest": {
+    "ctest_exit_code": 0,
+    "Python_cases": 4,
+    "GPU": false,
+    "ASan_applicability": "No native lifetime/parser/metrics ABI source changed; offline Python is not sanitized"
+  },
+  "GPU_rerun": false
+}

@@ -1,0 +1,403 @@
+{
+  "schema": "synapse-lie.glm53-heads-mmq-host-qualification.v1",
+  "at": "2026-10-08T02:52:43.087215+00:00",
+  "base_checkpoint": "8254adadd7c88db0bb9e4f55b7364b515751d677",
+  "scope": "Q8_0 DSA per-head projections over original [T,H,K/M] layouts using selected Qwen MMQ channel strides; C17 planning, offline gfx1151 linkage, host address/control/lifetime mocks only",
+  "default_enabled": false,
+  "owner_gpu_hold": true,
+  "gpu_access": false,
+  "remote_operations": false,
+  "model_weight_access": false,
+  "cpu_numerical_model_forward": false,
+  "working_directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez",
+  "source_sha256": {
+    "cmake/glm53/CMakeLists.txt": "e5d97d9d7a5e572aea9545158810b1aaf089afd27add5b9297808541c3e4e61c",
+    "include/lie/glm53_roles.def": "cf040b1019298971ab6b72f4c67a42db734f7f14d900fdb0173b90af2c064c29",
+    "src/models/glm53/batch_layout.c": "29e7f8cb2341779984078fcd1161e8b62bf248c08d9c393f19f6ea0399ab3d8b",
+    "src/models/glm53/gpu.hip.cpp": "e2ff372f74cbdfad90799da919b63a0adf4782d684e30c83ad78a8bd4842347a",
+    "src/models/glm53/gpu_internal.h": "045c65e5a6a42c192ec55e8b41c36303b479a60340e7021c77682908017fb3a1",
+    "src/models/glm53/prefill.inc": "3c3424e5a6ea390ee85435634cd07c5c957143c07564850e603cb6a3db242314",
+    "src/models/glm53/qwen_mmq.hip.cpp": "499f7cbbfdd46710cbef8c0d0f7addabb3942b5863a64d141cc4aeae7f247eee",
+    "src/models/glm53/qwen_mmq_internal.h": "3f949a1d96ff47afe8d868e635f26d1eacf09f080d8f7c721ac76758117593d1",
+    "src/models/glm53/qwen_mmq_layout.c": "609e296a052e624ee64dfcdd16ac6e7fe251ef4b3a42dd6a5a426373126207e8",
+    "src/models/glm53/qwen_mmq_wrapper.hip.inc": "d7e51d3ead4503e3227587d84fdf213b3e469fe3cc7c4211bdf9132a789b219c",
+    "src/models/glm53/session.c": "29f6b4cbe3782a9357a131f96052dcdd42bb0d749f6801adbd9e45903642d5d8",
+    "tests/glm53_batch_graph.c": "e8c5366ba825376e6049817f0e416551ae44fbcb80bf2b1f70d23643fe4cec03",
+    "tests/glm53_batch_layout.c": "4ee73fb4917667b6be17390056fc49377629b67a00d2babd2a3b9887514dc72f",
+    "tests/glm53_mmq_heads.c": "6381844769dd97f278a496b45f259746c6868b5c6e66b491d147fb2304570ed5",
+    "tests/glm53_session_lifetime.c": "8c2ac198876d2a6840b4006903fbb37cc41847b2405efec8eac4ab1b8e1505ba"
+  },
+  "selected_numerical_subsets": {
+    "config/glm53-qwen-quant-port.json": {
+      "sha256": "7bd72c57001efeaf2ca634874ca2e61712de80b142448b0e1dca98afd450bf3e",
+      "files_verified": 15,
+      "unchanged": true
+    },
+    "config/glm53-qwen-mmq-port.json": {
+      "sha256": "2fc54fb49baceddd9f6e8fa57f23bc3f45e52ac97f1e5f088d9037934a966881",
+      "files_verified": 6,
+      "unchanged": true
+    }
+  },
+  "geometry": {
+    "stored_weight_type": "Q8_0",
+    "K_B": [
+      256,
+      512,
+      64
+    ],
+    "V_B": [
+      512,
+      256,
+      64
+    ],
+    "tokens_max": 2048,
+    "head_projection_dispatches_per_block": 22,
+    "padding_columns": 512,
+    "packed_heads_bytes_at_2048": 75508992,
+    "batch_buffers": 44,
+    "batch_total_bytes_at_2048_context131072": 3018642180,
+    "additional_device_allocations": 0,
+    "transposition": false,
+    "per_head_host_loop": false,
+    "expert_ids_used_for_heads": false
+  },
+  "commands": [
+    {
+      "receipt": "evidence/glm53-heads-host-r1/commands.json",
+      "label": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-mmq-candidate",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_BENCH=ON",
+        "-DLIE_GLM53_QWEN_MMQ=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DLIE_GLM53_BATCH_PREFILL=ON"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:47:11.374807+00:00",
+      "finished": "2026-10-08T02:47:11.707406+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r1/commands.json",
+      "label": "build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-candidate",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_mmq_heads",
+        "test_glm53_mmq_prepared",
+        "test_glm53_batch_layout",
+        "test_glm53_batch_graph",
+        "test_glm53_mmq_layout",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "synapse-lie-glm53",
+        "synapse-lie-bench"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:47:11.707516+00:00",
+      "finished": "2026-10-08T02:47:25.290435+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r1/commands.json",
+      "label": "ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-candidate",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(mmq_heads|mmq_prepared|batch_layout|batch_graph|mmq_layout|session_lifetime|executor_contract)$"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:47:25.290585+00:00",
+      "finished": "2026-10-08T02:47:25.558124+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r2/commands.json",
+      "label": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-mmq-host-sanitized",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_SANITIZERS=ON",
+        "-DLIE_GLM53_HIP=OFF",
+        "-DLIE_GLM53_QWEN_MMQ=ON",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=ON",
+        "-DLIE_GLM53_GPU_SCOPES=ON",
+        "-DLIE_GLM53_BATCH_PREFILL=ON"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:47:11.374822+00:00",
+      "finished": "2026-10-08T02:47:11.493909+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r2/commands.json",
+      "label": "build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-host-sanitized",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_mmq_heads",
+        "test_glm53_mmq_prepared",
+        "test_glm53_batch_layout",
+        "test_glm53_batch_graph",
+        "test_glm53_mmq_layout",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:47:11.494028+00:00",
+      "finished": "2026-10-08T02:47:12.401073+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r3/commands.json",
+      "label": "native-ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-host-sanitized",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(mmq_heads|mmq_prepared|batch_layout|batch_graph|mmq_layout|session_lifetime|executor_contract)$"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:47:30.838464+00:00",
+      "finished": "2026-10-08T02:47:31.200140+00:00",
+      "gpu_access": false,
+      "remote": false,
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "native_outside_ptrace": true
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r4/commands.json",
+      "label": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        ".deps/glm53-mmq-default-host",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DLIE_GLM53_HIP=ON",
+        "-DLIE_GLM53_QWEN_MMQ=OFF",
+        "-DLIE_GLM53_QWEN_PROJECTIONS=OFF",
+        "-DLIE_GLM53_GPU_SCOPES=OFF",
+        "-DLIE_GLM53_BATCH_PREFILL=OFF"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:48:08.767805+00:00",
+      "finished": "2026-10-08T02:48:08.883240+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r4/commands.json",
+      "label": "build",
+      "command": [
+        "cmake",
+        "--build",
+        ".deps/glm53-mmq-default-host",
+        "--parallel",
+        "2",
+        "--target",
+        "test_glm53_mmq_heads",
+        "test_glm53_mmq_prepared",
+        "test_glm53_batch_layout",
+        "test_glm53_batch_graph",
+        "test_glm53_mmq_layout",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "synapse-lie-glm53"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:48:08.883392+00:00",
+      "finished": "2026-10-08T02:48:11.290596+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r4/commands.json",
+      "label": "ctest",
+      "command": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-mmq-default-host",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(mmq_heads|mmq_prepared|batch_layout|batch_graph|mmq_layout|session_lifetime|executor_contract)$"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:48:11.290744+00:00",
+      "finished": "2026-10-08T02:48:11.545092+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r5/commands.json",
+      "label": "vector-port",
+      "command": [
+        "python3",
+        "tools/prepare-glm53-qwen-kernels.py",
+        "--verify"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:48:53.441800+00:00",
+      "finished": "2026-10-08T02:48:53.472674+00:00",
+      "gpu_access": false,
+      "remote": false
+    },
+    {
+      "receipt": "evidence/glm53-heads-host-r5/commands.json",
+      "label": "matrix-port",
+      "command": [
+        "python3",
+        "tools/prepare-glm53-qwen-mmq.py",
+        "--verify"
+      ],
+      "exit_code": 0,
+      "started": "2026-10-08T02:48:53.472783+00:00",
+      "finished": "2026-10-08T02:48:53.499827+00:00",
+      "gpu_access": false,
+      "remote": false
+    }
+  ],
+  "focused_ctest_entries": 7,
+  "test_results": {
+    "candidate": [
+      "{\"checks\":477,\"gpu_access\":false,\"model_forward\":false,\"scope\":\"C17 matrix workspace and indexing contract\"}",
+      "CPU prepared matrix fixture: 220 checks pass; no GPU or numerical forward",
+      "CPU Flash per-head matrix layout fixture: 174739 checks pass; no GPU or numerical forward; packed64x2048xKp512=75508992 bytes",
+      "CPU Flash batch resource fixture: 2364 checks pass; no GPU or numerical forward; planned workspace2048/131072=3018642180 bytes",
+      "CPU GLM session lifetime fixture: 45 checks pass; no numerical forward or GPU access",
+      "CPU GLM executor ABI fixture: 258 checks pass; literal mock logits, no model forward or GPU access",
+      "CPU Flash batch graph fixture: 39325 checks pass; no GPU or numerical forward"
+    ],
+    "native-sanitized": [
+      "{\"checks\":477,\"gpu_access\":false,\"model_forward\":false,\"scope\":\"C17 matrix workspace and indexing contract\"}",
+      "CPU prepared matrix fixture: 220 checks pass; no GPU or numerical forward",
+      "CPU Flash per-head matrix layout fixture: 174739 checks pass; no GPU or numerical forward; packed64x2048xKp512=75508992 bytes",
+      "CPU Flash batch resource fixture: 2364 checks pass; no GPU or numerical forward; planned workspace2048/131072=3018642180 bytes",
+      "CPU GLM session lifetime fixture: 45 checks pass; no numerical forward or GPU access",
+      "CPU GLM executor ABI fixture: 258 checks pass; literal mock logits, no model forward or GPU access",
+      "CPU Flash batch graph fixture: 39325 checks pass; no GPU or numerical forward"
+    ],
+    "default": [
+      "{\"checks\":477,\"gpu_access\":false,\"model_forward\":false,\"scope\":\"C17 matrix workspace and indexing contract\"}",
+      "CPU prepared matrix fixture: 220 checks pass; no GPU or numerical forward",
+      "CPU Flash per-head matrix layout fixture: 174739 checks pass; no GPU or numerical forward; packed64x2048xKp512=75508992 bytes",
+      "CPU Flash batch resource fixture: 2364 checks pass; no GPU or numerical forward; planned workspace2048/131072=3018642180 bytes",
+      "CPU GLM session lifetime fixture: 43 checks pass; no numerical forward or GPU access",
+      "CPU GLM executor ABI fixture: 257 checks pass; literal mock logits, no model forward or GPU access",
+      "CPU Flash batch graph fixture: 39325 checks pass; no GPU or numerical forward"
+    ]
+  },
+  "native_sanitizers": {
+    "asan": true,
+    "ubsan": true,
+    "lsan": true,
+    "detect_leaks": 1,
+    "suppressions": false,
+    "outside_ptrace": true,
+    "device_sanitizers": false
+  },
+  "editor_note": {
+    "path": "run/glm53-heads-edit-notes-r1.json",
+    "sha256": "07e9da67c349173a751c364b350b7ec1a4f41f6d401baf01803dcba733d8399c",
+    "kind": "Patch context mismatch only; not a shell/compiler/numerical failure",
+    "evidence_path": "evidence/glm53-heads-final-artifacts/patch-context-note.json"
+  },
+  "evidence_sha256": {
+    "evidence/glm53-heads-final-artifacts/candidate/CMakeCache.txt": "6e87fff9dbf6052ba205da161d0be0c9e12f374245ab7a65288e77313d7910c1",
+    "evidence/glm53-heads-final-artifacts/candidate/LastTest.log": "9639a2f4a1eb16613529d9f219a9844d4e6546ad75dc0ef7570ebde76bb5484c",
+    "evidence/glm53-heads-final-artifacts/candidate/batch-graph-fixtures-result.json": "634f484a9e58fefdb8c2341abc6782c497452b30e529aef136bb2cebe0ce3fe6",
+    "evidence/glm53-heads-final-artifacts/candidate/binary-metadata.json": "dc246ce9764d200cc4fccdc5b270d4f7ac6b3e59d11c66c4f0bdf565eff935f3",
+    "evidence/glm53-heads-final-artifacts/candidate/session-fixtures-result.json": "bc6eab493ce6b9921af0a11603a150d40abfaf3ffd2008aea09116bb625b7346",
+    "evidence/glm53-heads-final-artifacts/default/CMakeCache.txt": "c7552966a38665f3d334718415f5af13f96c1bcf86481a698b2d47dedea2d6f7",
+    "evidence/glm53-heads-final-artifacts/default/LastTest.log": "50fc42fa1acddcb7dda9c5d75d3eef33c48bf1a0cd81cce5d96f9c39066e8a44",
+    "evidence/glm53-heads-final-artifacts/default/batch-graph-fixtures-result.json": "699c1116bd060a6bcb5b044f15393d52f18a280f9f2434aa3ad609e7a455fde8",
+    "evidence/glm53-heads-final-artifacts/default/binary-metadata.json": "5d868de537a6a2804cedde641e87d58333f52d8860fbe99a80a74c8e584c293a",
+    "evidence/glm53-heads-final-artifacts/default/session-fixtures-result.json": "0703b494a9815e4cc62b19d548fb7cb9976e7502e5551492f6c8897613a0990a",
+    "evidence/glm53-heads-final-artifacts/native-sanitized/CMakeCache.txt": "88df801600d7aa4829e4e534d0ff6fa276a20e93ca90e3b8a9f024f322754e4c",
+    "evidence/glm53-heads-final-artifacts/native-sanitized/LastTest.log": "b13456d6585daccc4caf4ddcb2f17c6f7f746aeef458d274046889b980885c51",
+    "evidence/glm53-heads-final-artifacts/native-sanitized/batch-graph-fixtures-result.json": "75064f360e42c2f68175710972b52b151b2fc2241e3a7dc22d6d738dbd93a23a",
+    "evidence/glm53-heads-final-artifacts/native-sanitized/binary-metadata.json": "44efa8d70bb201129809f3edf4d6e858fe50bf6d127b8aa55c3f039028641bec",
+    "evidence/glm53-heads-final-artifacts/native-sanitized/session-fixtures-result.json": "3011ed83cbfb3e5e3caa24053e5c72a2102b72feed5fe673b13579f10e18a834",
+    "evidence/glm53-heads-host-r1/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r1/build.stdout": "ee44334b3c6da95adea3fcb453a67da77225d6a38d738219567f54dbf82249e7",
+    "evidence/glm53-heads-host-r1/commands.json": "73bfe48067feeee90279ef073ffd61771125c251e137ec91bd8a8db821e808ad",
+    "evidence/glm53-heads-host-r1/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r1/configure.stdout": "dc808293e23c2952db19b2bc945d34c41acf119d18dc581de469a8b280da8d4f",
+    "evidence/glm53-heads-host-r1/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r1/ctest.stdout": "47fe1969efb63bc567aef5055f75499433355f8853c19f2fdda6f461693e835b",
+    "evidence/glm53-heads-host-r2/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r2/build.stdout": "828ff3e890c12b7a7d27d4c6aa02d72a5c3de6839e23d839a6e9cf6d11f6a3f9",
+    "evidence/glm53-heads-host-r2/commands.json": "ad46b80ad47e30e7d08c3a7f18e6b141d55e30415d9ba06f0beae1dd04e4e2ce",
+    "evidence/glm53-heads-host-r2/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r2/configure.stdout": "34a3a95847c5d687ed7db905c586a13d9697531ed809e712b412f72213ea230a",
+    "evidence/glm53-heads-host-r3/commands.json": "94dffa97adc4ee8a45a03e11d0d58282f4982111580f7fb8d308046c868110ce",
+    "evidence/glm53-heads-host-r3/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r3/ctest.stdout": "895d6e4f9de94be529920baa632a06c248cd369a38ad588ab54fdbf19f2f5d09",
+    "evidence/glm53-heads-host-r4/build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r4/build.stdout": "c95db6d71425d718fecb5a72c6820c86a3df61317f2fcf96f3f42504f583cf85",
+    "evidence/glm53-heads-host-r4/commands.json": "18ec958a162c641de34f68cc3c530721303c71394f2b3c9adc3133a916fdee69",
+    "evidence/glm53-heads-host-r4/configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r4/configure.stdout": "3cfab3cd78ee113495fbd4632b448f60dc5f455e0ac5c4812f27a7a141440d48",
+    "evidence/glm53-heads-host-r4/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r4/ctest.stdout": "bf2f0c7570bcefb2f5151e44c6fdf0d21a513c3f591eecf1999c525ea41f9464",
+    "evidence/glm53-heads-host-r5/commands.json": "2605959abe6b338ebaf7ebd7b7127701b8d7c19d8cac16222b7d6d5abd2dfd44",
+    "evidence/glm53-heads-host-r5/matrix-port.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r5/matrix-port.stdout": "fc8bfe84cc0468f0b191e3640f5b97c073b2873ccabe82d0c166063f6436d0cc",
+    "evidence/glm53-heads-host-r5/vector-port.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-heads-host-r5/vector-port.stdout": "0e30d777ca5e1033def4319d83fcb66264bd950ba4b64e5846156b9aecce9e37",
+    "evidence/glm53-heads-final-artifacts/patch-context-note.json": "07e9da67c349173a751c364b350b7ec1a4f41f6d401baf01803dcba733d8399c"
+  },
+  "performance_result": null,
+  "remaining_gates": [
+    "Direct BF16 mHC fusion and original reduction association review",
+    "Long-context serial top512 selector review",
+    "Actual GPU ragged/channel output and full KDA/DSA state",
+    "Original-model continuation/task quality; tiled activation encoding differs from F32",
+    "Unchanged existing synapse-lie-bench measurement after implementation alignment and fresh coordination"
+  ],
+  "qualification_limits": [
+    "Mocked C17 tests evaluate literal outputs and address bookkeeping, not quantization or original weights",
+    "Offline compilation/linkage is not numerical/device/fit/performance acceptance",
+    "Source dispatch counts imply no measured speedup",
+    "Decode per-head F32 path remains unchanged",
+    "No remote reservation, deployment, tuning, service/dependency/model change or .157 cleanup"
+  ]
+}

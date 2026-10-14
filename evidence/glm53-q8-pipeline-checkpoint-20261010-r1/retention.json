@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.glm53-q8-checkpoint-retention.v1",
+  "file_count": 178,
+  "file_bytes_without_this_receipt": 2023777,
+  "large_builds_and_binaries_added": false,
+  "model_payload_added": false,
+  "remote_cleanup": false,
+  "excluded_duplicate_transport": "Base64 external-collection stdout is retained locally; decoded artifact files and their manifests are included instead.",
+  "static_asm_selection": "K4096 candidate per revision and original Q8 vector example; complete symbol/resource/hash audit covers all four admitted K shapes.",
+  "source_history": "r1/r2 source archives, manifests, compile commands and saved binary paths retained.",
+  "byte_count_note": "Includes complete already-tracked README/PROGRESS/COORDINATION files, not only their Git deltas."
+}

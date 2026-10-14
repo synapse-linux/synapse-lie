@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-qk-vector-model16k-155-r1",
+  "at": "2026-10-08T23:24:25.861367+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "2baacb3c7caf07740933a518e7e5290bd14b2b169baa7da35f2ccc941271193c"
+}

@@ -1,0 +1,62 @@
+{
+  "schema": "synapse-lie.glm53-dpp-topk-literal-diff.v1",
+  "functions": [
+    {
+      "symbol": "_ZN11glm53_indexL12partial_topkILj0ELj512ELb0ELb0EEEvPiPfjj",
+      "instruction_count": 1289,
+      "changed_instruction_index": 857,
+      "before": "s_add_u32 s4, s4, 0xfffb24c0",
+      "after": "s_add_u32 s4, s4, 0xfffb25c0"
+    },
+    {
+      "symbol": "_ZN11glm53_indexL12partial_topkILj0ELj512ELb0ELb1EEEvPiPfjj",
+      "instruction_count": 1106,
+      "changed_instruction_index": 691,
+      "before": "s_add_u32 s4, s4, 0xfffb3ec0",
+      "after": "s_add_u32 s4, s4, 0xfffb3fc0"
+    },
+    {
+      "symbol": "_ZN11glm53_indexL12partial_topkILj16384ELj256ELb1ELb0EEEvPiPfjj",
+      "instruction_count": 9145,
+      "changed_instruction_index": 8453,
+      "before": "s_add_u32 s0, s0, 0xfffcb588",
+      "after": "s_add_u32 s0, s0, 0xfffcb688"
+    },
+    {
+      "symbol": "_ZN11glm53_indexL12partial_topkILj16384ELj256ELb1ELb1EEEvPiPfjj",
+      "instruction_count": 8852,
+      "changed_instruction_index": 8188,
+      "before": "s_add_u32 s0, s0, 0xfffd6814",
+      "after": "s_add_u32 s0, s0, 0xfffd6914"
+    },
+    {
+      "symbol": "_ZN11glm53_indexL12partial_topkILj32768ELj512ELb1ELb0EEEvPiPfjj",
+      "instruction_count": 8930,
+      "changed_instruction_index": 8501,
+      "before": "s_add_u32 s4, s4, 0xfffb568c",
+      "after": "s_add_u32 s4, s4, 0xfffb578c"
+    },
+    {
+      "symbol": "_ZN11glm53_indexL12partial_topkILj32768ELj512ELb1ELb1EEEvPiPfjj",
+      "instruction_count": 8665,
+      "changed_instruction_index": 8251,
+      "before": "s_add_u32 s4, s4, 0xfffc04dc",
+      "after": "s_add_u32 s4, s4, 0xfffc05dc"
+    },
+    {
+      "symbol": "_ZN11glm53_indexL12partial_topkILj8192ELj256ELb1ELb0EEEvPiPfjj",
+      "instruction_count": 5185,
+      "changed_instruction_index": 4493,
+      "before": "s_add_u32 s0, s0, 0xfffe1768",
+      "after": "s_add_u32 s0, s0, 0xfffe1868"
+    },
+    {
+      "symbol": "_ZN11glm53_indexL12partial_topkILj8192ELj256ELb1ELb1EEEvPiPfjj",
+      "instruction_count": 4948,
+      "changed_instruction_index": 4284,
+      "before": "s_add_u32 s0, s0, 0xfffe7d14",
+      "after": "s_add_u32 s0, s0, 0xfffe7e14"
+    }
+  ],
+  "scope": "Offline machine-instruction diff; eight top-k bodies change one s_add_u32 literal each; address semantics not independently proved"
+}

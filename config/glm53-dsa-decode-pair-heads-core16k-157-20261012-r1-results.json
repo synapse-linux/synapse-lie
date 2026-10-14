@@ -1,0 +1,117 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.962177888837045,
+      "prefill_tps": 428.7887448841101
+    },
+    "control": {
+      "decode_tps": 12.824930459911853,
+      "prefill_tps": 427.99684475349966
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": 1.0701611938887412,
+    "prefill_tps": 0.18502475901813753
+  },
+  "collection_artifact_count": 46,
+  "collection_artifacts_verified": true,
+  "collection_sha256": "da9d213881e06e0545452123fbcadda1c59617cf0a822e3e9b29280236f64a5d",
+  "decode_comparison_valid": true,
+  "external_check": {
+    "collection_sha256": "da9d213881e06e0545452123fbcadda1c59617cf0a822e3e9b29280236f64a5d",
+    "groups": 8,
+    "kfd_empty": true,
+    "model_unchanged": true,
+    "original_leases_free": true,
+    "owned_identities": 8,
+    "passed": true,
+    "ports_free": [
+      8000,
+      19880
+    ],
+    "release_sha256": "777518fb2715f1b09324cbc1a07667d4c8e5f40edbba2b60b26b6adbc8d6c784",
+    "run_id": "glm53-dsa-decode-pair-heads-core16k-157-20261012-r1",
+    "scans": 2,
+    "strong_sha256": "698c939b5bda1eecee5903d84bb919758b2c16260d7415ce1d6e5adef5166824"
+  },
+  "external_check_exit_code": 0,
+  "geometry": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "mode": "ar",
+    "mtp_draft_tokens": 0,
+    "prompt_tokens": 16384,
+    "tg": 128,
+    "users": 1
+  },
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "9ab43973ecd4e185ee8f0b9c6036316c9c8a73138d07f0872e0cac1d2d261b0e",
+  "interpretation": "The original GLM Q2 AR 16K BAAB comparison shows +1.070% decode for paired-head DSA, with exact 128-token output IDs in all arms. The +0.185% prefill difference is outside the changed decode path and is treated as run variation. Two samples per arm, one context point; retain the opt-in until larger-context and integrated measurements.",
+  "order": [
+    "candidate-a",
+    "control-a",
+    "control-b",
+    "candidate-b"
+  ],
+  "output_ids_exact_across_all_four": true,
+  "output_ids_sha256": "83281d6e0ac3816f86748b6ad2a9f385c41b91d402ade894ddc152f0c1c150b5",
+  "plan_sha256": "135b012dc8964957d226284f3f8965d6527bcf897418bb22ca7741201872692e",
+  "quality_gate_used": false,
+  "release_sha256": "777518fb2715f1b09324cbc1a07667d4c8e5f40edbba2b60b26b6adbc8d6c784",
+  "run_id": "glm53-dsa-decode-pair-heads-core16k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "edf64d0e1a540e1128963597d058b50989f23ce9552554e2b41ccec9585ee76d",
+      "decode_calls": 128,
+      "decode_ns": 9873667402,
+      "decode_tps": 12.963774734205899,
+      "finish": "length",
+      "first_token_ns": 52709236013,
+      "output_tokens": 128,
+      "prefill_ns": 38139471716,
+      "prefill_tps": 429.5811992887857,
+      "total_ns": 62848083131
+    },
+    "candidate-b": {
+      "bench_sha256": "d4c1e285fe46ac5841d5964a84988560d575d4c57afcad37f02abe9bd922210b",
+      "decode_calls": 128,
+      "decode_ns": 9876100129,
+      "decode_tps": 12.960581436810582,
+      "finish": "length",
+      "first_token_ns": 39545547570,
+      "output_tokens": 128,
+      "prefill_ns": 38280444597,
+      "prefill_tps": 427.9992087992624,
+      "total_ns": 49696201720
+    },
+    "control-a": {
+      "bench_sha256": "777f1280b4208c2b7b6410ffacdf4e9c5bafcb99133e43b91f816489d094d373",
+      "decode_calls": 128,
+      "decode_ns": 9981095249,
+      "decode_tps": 12.824243913795357,
+      "finish": "length",
+      "first_token_ns": 39527875202,
+      "output_tokens": 128,
+      "prefill_ns": 38260420704,
+      "prefill_tps": 428.22320556154017,
+      "total_ns": 49774129750
+    },
+    "control-b": {
+      "bench_sha256": "f772402c02ec2edafaa28baadc76f21d06b520585e63a49760f48830757f9180",
+      "decode_calls": 128,
+      "decode_ns": 9980026630,
+      "decode_tps": 12.825617079540798,
+      "finish": "length",
+      "first_token_ns": 39573581812,
+      "output_tokens": 128,
+      "prefill_ns": 38300891375,
+      "prefill_tps": 427.77072312980863,
+      "total_ns": 49817285247
+    }
+  },
+  "schema": "synapse-lie.glm53-dsa-pair-heads-core16k-result.v1",
+  "strong_closure_sha256": "698c939b5bda1eecee5903d84bb919758b2c16260d7415ce1d6e5adef5166824",
+  "workload_exit_code": 0
+}

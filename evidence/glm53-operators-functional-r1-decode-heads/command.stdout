@@ -1,0 +1,1 @@
+{"checks":3588667,"decode_heads":true,"cases":8,"full_original_gpu_output_and_packed_bytes":true,"sampled_fp64_conditional_packed_input":true,"max_abs_error":4.136236384510994e-06,"independent_quantizer_qualified":false,"original_weights":false,"model_forward":false,"bench":false,"pass":true}

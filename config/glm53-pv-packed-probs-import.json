@@ -1,0 +1,60 @@
+{
+  "branch": "feature/glm53-flash-antirez",
+  "command_exit_codes": {
+    "candidate-build": 0,
+    "candidate-configure": 0,
+    "control-build": 0,
+    "control-configure": 0
+  },
+  "default_enabled": false,
+  "gpu_run": false,
+  "integration_tests_run": false,
+  "model_opened": false,
+  "next_gate": "One grouped final numerical/full-logit/canonical fixed-16K PP-TG window after source import; no automatic GPU admission.",
+  "option": "LIE_GLM53_PV_PACKED_PROBS",
+  "phase": "sparse PREFILL only",
+  "schema": "synapse-lie.glm53-pv-packed-probs-import.v1",
+  "sha256": {
+    "cmake/glm53/CMakeLists.txt": "0257178a4b39cadc9ab55754b9f404631cfda72423159203452e7f4e69343f30",
+    "docs/GLM53-PV-PACKED-PROBS.md": "b355c6cecea5fee971400f8a58b07a75a67eb97c2423e38de9d4f1eedae015c8",
+    "evidence/glm53-pv-packed-probs-local-r1/candidate.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151": "808973376dcc74eaffcf1c564844b94d5a0afd26c97ba0d0075b72988217937a",
+    "evidence/glm53-pv-packed-probs-local-r1/commands.json": "3b01b4459ec3d9fa169a335c541ba7f3761671143a08b5f1878d8202b2024af8",
+    "evidence/glm53-pv-packed-probs-local-r1/control.o.0.hipv4-amdgcn-amd-amdhsa--gfx1151": "eb6435d88024c0bfb3ea5c31f889e5a2755fbc4e470b152ad368750c903da27b",
+    "evidence/glm53-pv-packed-probs-local-r1/static-audit.json": "0be01cdcb143cf629520e0f91d4467abdea62a88f9aee95cb31e1efdb09fa79c",
+    "src/models/glm53/qwen_latent_prefill.hip.cpp": "6c9e9dcdeb852339726f516f016eead2ccf81180deedb734d8f004d3674c7b21"
+  },
+  "source_inspiration": "pinned Kyojin two-pass PV tile review; first-party LIE HIP using existing Qwen WMMA fragments",
+  "static_audit": {
+    "lds_store_static": {
+      "candidate": {
+        "ds_store_b16": 4,
+        "ds_store_b16_d16_hi": 4,
+        "ds_store_b32": 1
+      },
+      "control": {
+        "ds_store_b16": 5,
+        "ds_store_b16_d16_hi": 4,
+        "ds_store_b32": 0
+      }
+    },
+    "mapping_pairs": 512,
+    "pv_body_bytes": {
+      "candidate": 12060,
+      "control": 12192
+    },
+    "pv_lds_bytes": {
+      "candidate": 26112,
+      "control": 26112
+    },
+    "pv_private_bytes": {
+      "candidate": 0,
+      "control": 0
+    },
+    "pv_vgpr": {
+      "candidate": 136,
+      "control": 136
+    },
+    "qk_device_body_identical": true
+  },
+  "upstream_code_copied": false
+}

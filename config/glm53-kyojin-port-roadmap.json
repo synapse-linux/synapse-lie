@@ -1,0 +1,500 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-kyojin-port-roadmap.v1",
+  "created_at": "2026-10-10T07:27:28.549666+00:00",
+  "status": "composed-2k-checkpoint-measured; Q8-decode-r1-r2-measured; marginal-r2-TG-and-slower-PP-retained-default-off",
+  "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "starting_checkpoint": "83162ed75f8115a3bcec5a1f0d8d02817ba37ca3",
+  "weights": "Original antirez GLM-5.3-Flash-Q2.gguf; no stored-weight conversion",
+  "source_root": ".deps/kyojin-review-9b43d671640f",
+  "reference": {
+    "host": ".157",
+    "candidate_binary_sha256": "7920241125382e8119a75627a4d0c458d288a22c0241571ac4e981257520d1f3",
+    "result": "config/glm53-matrix-iq2-157-20261010-r1-results.json",
+    "context_tokens": [
+      16384,
+      131072
+    ],
+    "pp_tokens_per_second": [
+      371.2468536540816,
+      330.5366290506005
+    ],
+    "tg_tokens_per_second": [
+      11.821458462919741,
+      10.132857055022235
+    ],
+    "chunk_tokens": 2048,
+    "concurrency": 1,
+    "tg_tokens": 128,
+    "cache_reuse": false,
+    "sampling": "greedy AR",
+    "repetitions": 1,
+    "statistical_qualification": false,
+    "task_quality": "unassessed",
+    "rebuild_control": false
+  },
+  "evaluation_policy": {
+    "numerical_diagnostics_binding": false,
+    "performance_requires_numeric_pass": false,
+    "greedy_identity_required_for_performance": false,
+    "preserve_mismatches_and_actual_exits": true,
+    "discard_candidate_on_oracle_flag": false,
+    "final_task_evaluation_after_imports": true,
+    "rerun_unchanged_qualified_cases": false,
+    "rebuild_saved_reference": false,
+    "full_curve_after_each_edit": false,
+    "small_measured_gains_retained": true,
+    "execution_crash": "Incomplete run; retain and repair candidate, not a numerical-oracle rejection.",
+    "profile_scope": "One attribution for a completed bundle when needed; old profiles are not current stage shares."
+  },
+  "modules": [
+    {
+      "id": "composite_kda",
+      "order": 1,
+      "status": "fused-prep-measured-2k-16k-128k-one-shot-mixed-context; experimental-default-off",
+      "phase": "prefill",
+      "depends_on": [],
+      "upstream": [
+        "exllamav3/vendor/fla/__init__.py",
+        "exllamav3/vendor/fla/kda_chunk_intra.py",
+        "exllamav3/vendor/fla/kda_intra_fused.py",
+        "exllamav3/vendor/fla/hip/kda_fused_h.hip"
+      ],
+      "lie": [
+        "cmake/glm53/CMakeLists.txt",
+        "cmake/glm53/ExistingBench.cmake",
+        "src/models/glm53/prefill.inc",
+        "src/models/glm53/kda_chunk.hip.cpp",
+        "src/models/glm53/kda_chunk_layout.c"
+      ],
+      "deliverable": "Preserve the measured block-16 KDA candidate as a control, then fuse diagonal, off-diagonal and triangular chunk preparation without changing the 2048-token outer chunk or decode dispatch.",
+      "present_state": "Connected and built for gfx1151 with only LIE_GLM53_KDA_FUSED_PREP differing between arms. Direct original-Q2 C1 tests used matched canonical physical IDs at 2K/16K/128K. Candidate PP deltas are +0.66%/−0.74%/+2.53%; total-time deltas +4.32%/+1.08%/−2.04%. Single samples are not statistical qualification; TG shifts are observational because this is prefill-only. Retain as an experimental option; no token/oracle gate was applied. The candidate uses scalar float4 FMA instead of WMMA/MFMA and changes diagonal beta association to match upstream.",
+      "measurement": "config/glm53-kda-fused-prep-155-20261010-r1-results.json; six completed original-model C1 runs as three matched one-shot pairs; all exits 0; no statistical qualification; no correctness gate.",
+      "evidence": [
+        "cmake/glm53/CMakeLists.txt",
+        "src/models/glm53/kda_chunk.hip.cpp",
+        "evidence/glm53-kda-block16-core16k-155-20261010-r1-build.json",
+        "config/glm53-kda-block16-155-20261010-r1-results.json",
+        "config/glm53-kda-fused-prep-155-20261010-r1-results.json",
+        "config/glm53-kda-fused-core2k-control-155-20261010-r2-plan.json",
+        "config/glm53-kda-fused-core2k-candidate-155-20261010-r1-plan.json",
+        "config/glm53-kda-fused-core16k-candidate-155-20261010-r1-plan.json",
+        "config/glm53-kda-fused-core16k-control-155-20261010-r1-plan.json",
+        "config/glm53-kda-fused-core128k-control-155-20261010-r1-plan.json",
+        "config/glm53-kda-fused-core128k-candidate-155-20261010-r1-plan.json"
+      ]
+    },
+    {
+      "id": "native_moe",
+      "order": 2,
+      "status": "original-format-packed-Q2-pipeline-connected-and-measured; retained-experimental",
+      "phase": "prefill",
+      "depends_on": [
+        "composite_kda"
+      ],
+      "upstream": [
+        "exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+        "exllamav3/modules/block_sparse_mlp.py"
+      ],
+      "lie": [
+        "src/models/glm53/qwen_routed_body.hip.inc",
+        "src/models/glm53/qwen_routed.hip.cpp",
+        "src/models/glm53/qwen_routed_layout.c",
+        "src/models/glm53/batch.hip.inc"
+      ],
+      "deliverable": "Original IQ2/Q2 two-output-tile scheduling with adapted addressing, gate/up epilogue and coalesced layout.",
+      "present_state": "Paired IQ2 gate/up BM256 and an opt-in single-matrix Q2-down BM256 path are connected. Versus the saved same-host KDA+gate/up BM256 checkpoint, one C1 sample per context gives Q2-down PP -3.19% at 16K and +1.06% at 128K. Decode code is unchanged; observed TG shifts are not causally attributed. All128 output IDs match the parent as diagnostics only. Task quality unassessed. A separate BN48 Q2 packed-code wave pipeline now preserves the original affine/palette/WMMA operations. Same-composite 2K runs measure PP 253.76 and 367.20, with variability also observed in unchanged stages; no stable effect is attributed. Both existing wide numerical fixtures exit 0. This is retained default OFF, not rejected on correctness.",
+      "measurement": "config/glm53-q2down-bm256-155-20261010-r1-results.json; complete original-model C1 samples at16K and128K against saved same-host/same-input KDA+gate/up BM256 candidate; one sample per point, no statistical qualification.",
+      "evidence": [
+        "cmake/glm53/CMakeLists.txt",
+        "src/models/glm53/qwen_routed.hip.cpp",
+        "evidence/glm53-q2down-bm256-r1-build.json",
+        "config/glm53-q2down-bm256-155-20261010-r1-results.json",
+        "config/glm53-q2-packed-pipeline-155-20261010-results.json"
+      ]
+    },
+    {
+      "id": "long_context_dsa",
+      "order": 3,
+      "status": "direct-topk-positive-bounded-score-timeout-quality-unassessed",
+      "phase": "prefill",
+      "depends_on": [
+        "composite_kda",
+        "native_moe"
+      ],
+      "upstream": [
+        "exllamav3/modules/attention_fn/dsa_triton.py",
+        "exllamav3/modules/mla_attn.py"
+      ],
+      "lie": [
+        "src/models/glm53/index_scores_wmma.hip.inc",
+        "src/models/glm53/index_select_batch.hip.inc",
+        "src/models/glm53/index_plan.c",
+        "src/models/glm53/dsa_attention_batch.hip.inc",
+        "src/models/glm53/qwen_latent_prefill.hip.cpp"
+      ],
+      "deliverable": "Larger reusable query/key score tile and bounded score/select/attention pipeline for fixed 128K.",
+      "present_state": "Original-format 64x128 WMMA score tile and direct existing F32 radix top-k are connected. At128K, one C1 sample gives PP +8.04%, TTFT -7.34% and total -7.14% versus the same tile with preview/refinement; decode source is unchanged. First generated-token difference is index78, diagnostic only; task quality is unassessed. The 512-query score slab reduced the planned score allocation 75% but exceeded the 900-second core deadline without timed completion; leave it disabled. Direct top-k, split-key decode and the wave scorer are already connected; no further integration sweep is due until the MTP source import is complete.",
+      "measurement": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json records the completed 128K direct-top-k gain. config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json records the separate 512-query backing timeout; neither run is statistical qualification.",
+      "evidence": [
+        "cmake/glm53/CMakeLists.txt",
+        "src/models/glm53/index_scores_wmma.hip.inc",
+        "src/models/glm53/dsa_batch.hip.inc",
+        "evidence/glm53-dsa-tile64x128-r1-build.json",
+        "evidence/glm53-dsa-tile64x128-build-attempt1.json",
+        "config/glm53-dsa-m64n128-155-20261010-r1-results.json",
+        "src/models/glm53/index_select_batch.hip.inc",
+        "evidence/glm53-dsa-direct-topk-r1-build.json",
+        "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json",
+        "config/glm53-dsa-direct-topk-score512-155-20261010-r1-results.json",
+        "evidence/glm53-dsa-direct-topk-score512-r1-build.json",
+        "config/glm53-dsa-direct-topk-score512-core128k-155-20261010-r1-plan.json"
+      ]
+    },
+    {
+      "id": "decode_verify_kernels",
+      "order": 4,
+      "status": "wave-scorer-default-on-after-one-shot; split-key-measured-flat",
+      "phase": "decode-and-short-query-verify",
+      "depends_on": [
+        "composite_kda"
+      ],
+      "upstream": [
+        "exllamav3/modules/attention_fn/dsa_triton.py",
+        "exllamav3/modules/mla_attn.py",
+        "exllamav3/modules/gated_delta_net.py",
+        "exllamav3/exllamav3_ext/quant/exl3_gemv_int8_kernel.cuh"
+      ],
+      "lie": [
+        "src/models/glm53.c",
+        "src/models/glm53/session.c",
+        "src/models/glm53/dsa.hip.inc",
+        "src/models/glm53/index_scores_prefill.hip.inc",
+        "src/models/glm53/decode.inc",
+        "src/models/glm53/decode_heads.hip.inc",
+        "src/models/glm53/decode_experts.hip.inc",
+        "src/models/glm53/qwen_quant.hip.cpp",
+        "src/models/glm53/qwen_dense.hip.cpp",
+        "src/models/glm53/q8_decode_pipeline.hip.inc"
+      ],
+      "deliverable": "Separate short-query split-key attention and useful original-weight projection/shape policies.",
+      "present_state": "The opt-in split-key latent-attention port is built and measured: at128K its one-shot TG change is +0.31% and total time +0.81% versus saved direct-top-k parent, so this sample shows no practical gain. The separate eight-wave index scorer was measured with split-key OFF: TG +12.00%, PP +0.55%, TTFT -0.53%, total -0.76%. All128 output IDs matched in the wave sample as a diagnostic only; task quality remains unassessed. The GLM CMake default selects wave ON and LIE_GLM53_DECODE_INDEX_WAVE=OFF retains the scalar control. MTP source and CLI admission are now connected; original-model MTP evaluation remains grouped at the end.",
+      "measurement": "Split-key: config/glm53-dsa-decode-split-155-20261010-r1-results.json. Wave scorer: config/glm53-dsa-decode-wave-155-20261010-r2-results.json, one original-antirez-Q2 C1 128K sample on .155 against saved direct-top-k with identical physical IDs, chunk2048/TG128/cache off. Both windows have independent strong closure. One sample is not statistical qualification.",
+      "q8_projection_experiment": {
+        "id": "q8_decode_pipeline",
+        "result": "config/glm53-q8-pipeline-157-20261010-results.json",
+        "result_sha256": "1e5abf63dc2f54df045eadfaa55323be812d9ac5f5092d2707556b0c61bed07b",
+        "new_source_connected": true,
+        "performance_measured": true,
+        "promoted": false,
+        "numerical_diagnostics_binding": false,
+        "host": ".157",
+        "reference_prefill_tps": 347.77498830897406,
+        "reference_decode_tps": 12.141958585681568,
+        "prefill_tps": [
+          347.74347585174127,
+          295.4767921826485
+        ],
+        "decode_tps": [
+          11.31141367853475,
+          12.224474727280821
+        ],
+        "statistical_qualification": false,
+        "reference_rebuilt_or_rerun": false,
+        "interpretation": "r2 observes TG+0.68% and PP-15.04%, with preceding prefill dispatch retained. No substantial or repeatable speedup is established. Keep r1/r2 source and saved binaries; option default OFF."
+      }
+    },
+    {
+      "id": "glm_mtp",
+      "order": 5,
+      "status": "host-compiled-provider-contract-passes-gpu-session-unqualified",
+      "phase": "speculative-decode",
+      "depends_on": [
+        "decode_verify_kernels"
+      ],
+      "upstream": [
+        "exllamav3/architecture/glm5_next_mtp.py",
+        "exllamav3/generator/generator.py",
+        "exllamav3/generator/job.py"
+      ],
+      "lie": [
+        "src/models/glm53.c",
+        "src/models/glm53/session.c",
+        "src/models/glm53/prefill.inc",
+        "src/models/glm53/capabilities.c",
+        "src/models/glm53/executor.c"
+      ],
+      "deliverable": "Embedded original layer-45 predictor, per-position verification, accepted-prefix state commit and existing MTP ABI.",
+      "present_state": "The pinned Kyojin predictor has one embedded GLM block, defaults to three draft tokens, consumes target hidden state plus the previous token embedding, and shares the target output head. LIE maps blk.45 and nextn.* weights into separate views over the registered GGUF mapping, with no weight copy, and an explicit MTP session-open entry allocates an independent layer-45 DSA latent/pool/tail frontier only for MTP sessions. MTP-session prefill now builds shifted target-hidden rows on the GPU, flushes the prior pending row across chunk boundaries, and withholds the final prompt token/hidden pair for the first predictor step; the full hidden sequence is never downloaded. A one-position layer-45 forward computes shared-head logits and the half-rounded predictor hidden output. Predictor draft begin/abort/accepted-input-prefix APIs restore the rolling DSA tail, deferred prompt row and frontier while append-only latent/pool rows stay unpublished. Target verification captures logits and post-norm hidden rows for up to three suffix tokens, checkpoints the 34 KDA convolution/recurrent frontiers and 11 DSA tail rings, and replays only the accepted target prefix. Ordinary AR sessions remain unchanged. Source-only added GPU allocations are: 152,678,400 bytes for target checkpoints, 1,907,712 for target row outputs, 142,610,432 for the predictor DSA frontier at128K, 4,096 for predictor-tail rollback, and 32,768 for prompt carry/deferred hidden rows; host staging is 2,543,616 bytes per MTP session. The existing LIE-owned C17 MTP ABI is now source-connected: explicit admission requires the predictor path to resolve to the same GGUF, C1 only, and up to three greedy drafts; verification publishes only target-greedy tokens plus correction or bonus, while EOS stays un-emitted. The single-token ABI uses the same MTP reconciliation. Model info reports 297,233,408 added GPU bytes at128K over ordinary session state. Host MTP allocations are 2,543,616 bytes of session staging plus 2,560,000 bytes of provider buffers and up to81,920 transient reconciliation bytes; host allocations have no ABI estimate field. Prefix-state transfer, MTP task quality and performance qualification remain open. The provider/session C targets compile, and executor, session-lifetime and batch-graph ASan/UBSan fixtures pass 3/3. The provider fixture checks acceptance, correction, EOS, single-token, frontier-stop and pre-cancel behavior. Fixtures use literal logits/fake GPU handles and do not execute MTP GPU checkpoint/replay. HIP composition, original-model fit, numerical behavior, task quality and performance remain unqualified. Build admission correction: the prior benchmark forced MTP OFF even though the provider ABI existed. LIE_GLM53_MTP now controls both shared-worker and CLI gates, confirmed by CPU-only build-info. Original-model MTP still unmeasured.",
+      "measurement": "After the remaining source imports and static review are complete, include plain AR versus explicit MTP in the grouped final device suite with KDA fusion disabled. Record PP/TG, drafted/accepted/emitted counts, target/predictor/verification time and memory. Then compose selected contributors and run the documented 2K/8K/16K/32K/64K/128K curve. Task evaluation runs at the end; numerical divergence and task-quality flags do not veto performance."
+    },
+    {
+      "id": "final_integration",
+      "order": 6,
+      "status": "composed-2k-measured-final-quality-pending",
+      "phase": "prefill-decode-and-serving",
+      "depends_on": [
+        "native_moe",
+        "long_context_dsa",
+        "decode_verify_kernels",
+        "glm_mtp"
+      ],
+      "upstream": [],
+      "lie": [
+        "src/models/glm53/executor.c",
+        "src/models/glm53/capabilities.c",
+        "cmake/glm53/ExistingBench.cmake"
+      ],
+      "deliverable": "Integrated candidate on the existing bench/server provider with complete curve and separate task evaluation.",
+      "present_state": "Named profile composes selected prefill/decode contributors and has two retained 2K AR observations (368.61 and 362.91 PP). Final build exposes MTP in CLI/worker. Full context curve, original-model MTP and task evaluation remain.",
+      "measurement": "2K/8K/16K/32K/64K/128K PP/TG graph and full table; labelled MTP series; final task/integration results."
+    }
+  ],
+  "full_curve_context_tokens": [
+    2048,
+    8192,
+    16384,
+    32768,
+    65536,
+    131072
+  ],
+  "diagnostic_context_tokens": [
+    16384,
+    131072
+  ],
+  "source_audit": "evidence/glm53-kyojin-port-roadmap-r1/dispatch-audit.json",
+  "coordination": {
+    "performance_host": ".157 for latest Q8 screen; .155 historical windows retained",
+    "performance_runs": [
+      "glm53-kda-block16-core16k-155-20261010-r2",
+      "glm53-kda-block16-core128k-155-20261010-r1",
+      "glm53-q2down-bm256-core16k-155-20261010-r1",
+      "glm53-q2down-bm256-core128k-155-20261010-r1",
+      "glm53-dsa-m64n128-core128k-155-20261010-r1",
+      "glm53-dsa-m64n128-direct-topk-core128k-155-20261010-r1",
+      "glm53-dsa-direct-topk-score512-core128k-155-20261010-r1",
+      "glm53-dsa-decode-wave-core128k-155-20261010-r2",
+      "glm53-q8-pipeline-157-20261010-r1",
+      "glm53-q8-pipeline-157-20261010-r2"
+    ],
+    "performance_windows_strongly_closed": true,
+    "future_157_grant": false,
+    "last_strongly_closed_performance_run": {
+      "run_id": "glm53-q8-pipeline-157-20261010-r2",
+      "result": "config/glm53-q8-pipeline-157-20261010-r2-results.json",
+      "release_sha256": "66ec0cc8250489d53db2443929eda194e13b21f730962d4153407a411bcebdf9",
+      "strong_closure_sha256": "f538ece8365142f0a4f74ee630d236b5086c15ec9ba4824de74f564f310d88c1",
+      "host": ".157",
+      "157_used": true
+    },
+    "historical_no_157_use": "halo-original-core19-q2-full-20261010-r9",
+    "historical_no_157_use_declaration": "evidence/coordination/halo-original-core19-q2-full-20261010-r9-glm-exact-non-use.txt"
+  },
+  "new_inference_code": true,
+  "new_gpu_result": true,
+  "latest_result": "config/glm53-composed-core2k-155-20261010-results.json",
+  "latest_experiment": "config/glm53-q8-pipeline-157-20261010-results.json",
+  "candidate_under_test": {
+    "build": "evidence/glm53-composed-mtp-admission-build-20261010-r1/build.json",
+    "build_record_sha256": "45aa873075ebf0088b58ad819074e8ca282e785b6b0eae3ebd2a300289bfefe9",
+    "binary_sha256": "6d9ee278625c97a80c37828bf91a669b3c52360b16ec18774ec16f2452c7c7ba",
+    "plan": "config/glm53-composed-core2k-155-20261010-r2-plan.json",
+    "result": "config/glm53-composed-core2k-155-20261010-results.json",
+    "result_sha256": "b83631a2b499ffd28339ba8e071d5c2bb2bfc9087bf4a851d75ab4b21e78b439"
+  },
+  "same_host_porting_checkpoint": {
+    "host": ".155",
+    "candidate_binary_sha256": "289f198f883f4367515e87dbe0b4ff3c2ca3c7f481b0813c324d5a3fb9b962ab",
+    "result": "config/glm53-dsa-m64n128-direct-topk-155-20261010-r1-results.json",
+    "context_tokens": [
+      131072
+    ],
+    "pp_tokens_per_second": [
+      288.07336743627883
+    ],
+    "tg_tokens_per_second": [
+      8.042847022883837
+    ],
+    "chunk_tokens": 2048,
+    "concurrency": 1,
+    "tg_tokens": 128,
+    "cache_reuse": false,
+    "repetitions": 1,
+    "statistical_qualification": false,
+    "task_quality": "unassessed"
+  },
+  "previous_decode_experiment": "config/glm53-dsa-decode-split-155-20261010-r1-results.json",
+  "next_source_work": {
+    "id": "dense-q8-and-routed-expert-hot-paths-after-composition",
+    "why_next": "The requested 2K checkpoint now measures the selected composition, with +41.01% PP against the saved same-input control. This does not establish a 128K curve or individual attribution. The tiny off-diagonal KDA body is not the next performance target. Review the existing Qwen dense Q8 paths at K4096/M8192 and K8192/M4096, plus the IQ2/Q2 matrix bodies against pinned Kyojin reuse/staging. Integration/task and explicit AR/MTP evaluation stay grouped at the end.",
+    "workstreams": {
+      "prefill": {
+        "source": "LIE/Qwen dense and routed matrix bodies, compared with pinned Kyojin native MoE and hgemm shape selection",
+        "lie": [
+          "src/models/glm53/qwen_dense.hip.cpp",
+          "src/models/glm53/qwen_dense_body.hip.inc",
+          "src/models/glm53/qwen_routed_body.hip.inc"
+        ],
+        "source_only_sequence": [
+          "Use the composed named profile as the current candidate; preserve the saved scalar/refined control and the canonical physical inputs. The measured 2K checkpoint is not a long-context result.",
+          "Prioritize the dense Q8 K4096/M8192 and K8192/M4096 shapes and the actual IQ2/Q2 numerical bodies. Identify a concrete staging, weight reuse or shape-selection difference in pinned Kyojin before another isolated GPU cycle.",
+          "Keep original antirez bytes, current model architecture and the outer2048 token chunk. Prefill improvements remain phase-specific; no unrelated decode or reactive rewrite.",
+          "Group the final original-model integration, AR/MTP comparison and task evaluation after source work. Numerical differences remain diagnostics and do not remove performance candidates."
+        ],
+        "hypotheses": "Historical stage traces identify expert computation and dense Q8 as substantial costs. KDA off-diagonal preparation is only about0.3% in the retained block16 trace. These older shares prioritize source inspection; they do not predict a current composed-profile speedup. The two new 2K composition observations show +43.22% and +41.01% PP versus the same saved control, without per-contributor attribution."
+      },
+      "decode": {
+        "source": "exllamav3/architecture/glm5_next_mtp.py",
+        "lie": [
+          "src/models/glm53.c",
+          "src/models/glm53/session.c",
+          "src/models/glm53/prefill.inc",
+          "src/models/glm53/capabilities.c"
+        ],
+        "source_only_sequence": [
+          "Imported: bind layer-45 predictor weights and an independent DSA frontier as views over the existing GGUF mapping.",
+          "Imported: implement one-position MTP input projection, plain DSA/MoE forward, shared output head and GPU-side prompt priming with the final row deferred.",
+          "Imported: expose target logits/hidden rows and independent target/predictor accepted-prefix transactions.",
+          "Imported: connect the LIE-owned C17 MTP outcome ABI with same-GGUF admission, memory reporting, greedy verification, correction/bonus, stop/cancel and output publication.",
+          "Build integration repaired: LIE_GLM53_MTP now enables both frozen CLI and shared-worker admission. Old --model-mtp build-info exits2; corrected MTP and AR checks exit0 with GPUs masked. No MTP GPU result yet.",
+          "After all source imports are connected, include a grouped original-model AR/MTP comparison in the final integration/performance cycle. Record drafted, accepted and emitted tokens plus target, predictor and verification time; task/numerical diagnostics do not veto the performance result."
+        ]
+      }
+    },
+    "performance_policy": "Keep prefill/decode results separate. Keep plain AR as fallback. Numerical mismatches and greedy-token divergence are diagnostics, not performance vetoes.",
+    "gpu_status": "All GLM .155 and .157 windows in this roadmap are closed. Latest .157 Q8 r2 has collection/hash/review, strong workload closure under five original FDs, release, external two-scan verification and three final notices. No job/lease/reservation or future grant.",
+    "q8_decode_status": "Two phase-specific source revisions connected and measured. r2 shows only marginal TG, with slower PP retained. Future Q8 changes need a concrete repeated-read or scheduling mechanism beyond static instruction reduction; do not repeat measured row-width or mapped/device placement screens."
+  },
+  "source_audit_findings": {
+    "moe_dispatch": {
+      "upstream": "exllamav3/exllamav3_ext/quant/exl3_moe_prefill.cu",
+      "lie": "src/models/glm53/qwen_routed.hip.cpp",
+      "finding": "Both implementations build the expert-sorted tile list and valid tile count on device, launch a capacity-bounded grid, then early-return CTAs whose tile index exceeds the valid count. The core compact-list scheduling mechanism is already mirrored; a persistent smaller grid would be a separate LIE experiment, not a missing source import."
+    },
+    "mtp_boundary": {
+      "upstream": "exllamav3/architecture/glm5_next_mtp.py",
+      "lie": [
+        "src/models/glm53.c",
+        "src/models/glm53/session.c",
+        "src/models/glm53/prefill.inc",
+        "src/models/glm53/capabilities.c"
+      ],
+      "finding": "Model admission binds blk.45 DSA/MoE roles and nextn.* weights; session setup maps all 46 indexed blocks separately from globals. The MTP session source now has independent DSA state, GPU-side shifted prompt cache priming with the final row deferred, one-position predictor forward, per-position target capture and separate predictor/trunk prefix transactions. executor.c source-connects the LIE-owned MTP ABI, explicit same-GGUF admission, up-to-three greedy drafts, per-position verification, accepted-prefix replay, correction/bonus, EOS suppression, cancellation-safe output publication and added GPU memory reporting. C1 remains the only admitted width and prefix-state transfer remains unsupported. Three focused host ASan/UBSan fixtures pass; the session fixture covers MTP allocation/close and late allocation cleanup. The local HIP executor and linked numerical libraries compile for gfx1151. Fixtures use fake GPU handles and do not exercise MTP state replay. Device composition, original-model performance and task evaluation remain."
+    },
+    "kda_fusion": {
+      "upstream": "exllamav3/vendor/fla/kda_intra_fused.py",
+      "lie": "src/models/glm53/kda_chunk.hip.cpp",
+      "finding": "The pinned fused variant computes diagonal 16x16 blocks, inter-subchunk off-diagonal blocks and blocked triangular composition in one chunk/head program. LIE has an opt-in staged implementation adapted from the pinned Kyojin inter-off tile: stages diagonal q/k rows, reuses block-local gate transforms and performs block-16 inversion in the same CTA. It saves two launches per KDA operator invocation, retains the F32 lower workspace, and uses scalar float4 FMA rather than WMMA/MFMA. Local HIP compilation passes. Matched one-shot original-Q2 model screens show mixed context results: total time is +1.08% at16K and −2.04% at128K versus current-source control. Candidate remains experimental; profile/source analysis indicates matrix-throughput and register/LDS pressure may offset launch savings.",
+      "evidence": "docs/GLM53-KYOJIN-AUDIT.md and docs/GLM53-KDA-BLOCK16.md"
+    },
+    "benchmark_mtp_admission": {
+      "finding": "Provider ABI existed but ExistingBench.cmake forced LIE_MTP=OFF both in shared worker and CLI, so --model-mtp was rejected before provider admission. LIE_GLM53_MTP now drives both gates; named composition enables support and runtime still requires explicit --model-mtp. CPU-only build-info proves old exit2, corrected MTP exit0 and unchanged AR mode. No original-model MTP run yet.",
+      "evidence": "evidence/glm53-composed-mtp-admission-build-20261010-r1/admission-checks.json"
+    },
+    "q2_down_packed_pipeline": {
+      "finding": "Q2 loaders redundantly read the same packed 32-byte plane and global scale. An opt-in first-party wave pipeline retains original codes in LDS and per-superblock scale in registers, halving the code LDS and double-buffering activations. Static VGPR 96 -> 89, scratch 0, LDS 18560 -> 20736; only one of ten offload bundles changes. New original-model 2K observations vary widely and a trace records an unchanged MMQ call at 2.278 s versus the next-largest 8.027 ms. No stable gain/regression attribution is made; keep the candidate and all observations.",
+      "result": "config/glm53-q2-packed-pipeline-155-20261010-results.json"
+    },
+    "q8_decode_loads": {
+      "finding": "Original Q8 already uses native I8 dot4. New r2 loads two original eight-block K groups before four dot4 operations, retains half scales until consumption and preserves the sum/reduction order. Static instructions 151 to 117, VGPR 18 to 19, no spill/LDS. The phase-specific entry prevents the single-token PREFILL vocabulary head entering this decode kernel.",
+      "result": "config/glm53-q8-pipeline-157-20261010-results.json",
+      "source": "config/glm53-q8-decode-pipeline-source.json",
+      "bandwidth_measured": false
+    }
+  },
+  "previous_candidate_under_test": {
+    "build": "evidence/glm53-kda-core2k-pair-20261010/build-receipt.json",
+    "build_record_sha256": "b31e3503ab94a79f010fedbbc4c8d9793942d83cc67780cf8413aa2b48a8e6ec5",
+    "binary_sha256": "a752baa97eb24469ee2f26e0997a0d5abb2fa518e3eff02f822b3edfe7d3e3d7",
+    "plan": "config/glm53-kda-fused-core128k-candidate-155-20261010-r1-plan.json",
+    "result": "config/glm53-kda-fused-prep-155-20261010-r1-results.json",
+    "result_sha256": "2c7bb23fdc04247f752474a38c7c01d67924323ecd832e470490dd5b0714fd98"
+  },
+  "composed_checkpoint": {
+    "result": "config/glm53-composed-core2k-155-20261010-results.json",
+    "host": ".155",
+    "context_tokens": 2048,
+    "prefill_tps": 362.9069279924346,
+    "decode_tps": 10.430722980098547,
+    "same_saved_control": "evidence/glm53-kda-fused-core2k-control-155-20261010-r2/bench.jsonl",
+    "statistical_qualification": false,
+    "task_quality": "unassessed",
+    "numerical_diagnostics_binding": false
+  },
+  "latest_experiment_detail": {
+    "id": "q8_decode_pipeline",
+    "result": "config/glm53-q8-pipeline-157-20261010-results.json",
+    "result_sha256": "1e5abf63dc2f54df045eadfaa55323be812d9ac5f5092d2707556b0c61bed07b",
+    "new_source_connected": true,
+    "performance_measured": true,
+    "promoted": false,
+    "numerical_diagnostics_binding": false,
+    "host": ".157",
+    "reference_prefill_tps": 347.77498830897406,
+    "reference_decode_tps": 12.141958585681568,
+    "prefill_tps": [
+      347.74347585174127,
+      295.4767921826485
+    ],
+    "decode_tps": [
+      11.31141367853475,
+      12.224474727280821
+    ],
+    "statistical_qualification": false,
+    "reference_rebuilt_or_rerun": false,
+    "interpretation": "r2 observes TG+0.68% and PP-15.04%, with preceding prefill dispatch retained. No substantial or repeatable speedup is established. Keep r1/r2 source and saved binaries; option default OFF."
+  },
+  "previous_experiment_detail": {
+    "id": "q2_down_packed_pipeline",
+    "result": "config/glm53-q2-packed-pipeline-155-20261010-results.json",
+    "result_sha256": "46dae891eadac335e3ad92293f1d5239ba37e0f9e75f0f5c82311d29475c1737",
+    "new_source_connected": true,
+    "performance_measured": true,
+    "promoted": false,
+    "numerical_diagnostics_binding": false,
+    "prefill_tps": [
+      253.763472573188,
+      367.2014199908412
+    ],
+    "decode_tps": [
+      10.560807377684327,
+      6.608462099444076
+    ]
+  },
+  "performance_policy": "Keep prefill/decode results separate. A candidate must be routed only into the measured phase; shared kernel families need independent prefill/decode selectors. Do not discard an experiment from a one-shot change in an unchanged phase. Keep plain AR as fallback. Numerical mismatches and greedy-token divergence are diagnostics, not performance vetoes.",
+  "phase_specific_dispatch": {
+    "source_change": "LIE_GLM53_QWEN_PROJECTIONS_PREFILL/DECODE independently guard matrix, matrix_pair and the Flash low-rank KDA decode Qwen specialization; LIE_GLM53_GPU_SCOPES_PREFILL/DECODE independently bracket GPU submissions by phase. The legacy global options supply defaults. Candidates rejected only for an opposite-phase movement are reopened for phase-isolated comparison.",
+    "previously_retained_phase_routes": {
+      "prefill": [
+        "HC_FUSED_PREFILL",
+        "HC_APPLY_FUSED_PREFILL",
+        "KYOJIN_KDA",
+        "KDA_FUSED_PREP",
+        "Q8_DENSE_I8_BK4",
+        "Q2_DOWN_BM256",
+        "Q2_DOWN_PACKED_PIPELINE",
+        "INDEX_WMMA_DIRECT_TOPK"
+      ],
+      "decode": [
+        "Q8_DECODE_PIPELINE",
+        "KYOJIN_KDA_DECODE_GROUP",
+        "DECODE_INDEX_WAVE",
+        "DSA_DECODE_SPLIT",
+        "GREEDY_DECODE"
+      ]
+    },
+    "latest_glm_diagnostic": {
+      "run_id": "glm53-kyojin-decode-composite-core2k-157-20261011-r2",
+      "prompt_tokens": 2048,
+      "output_tokens": 128,
+      "prefill_tps": 390.79609553483783,
+      "decode_tps": 12.822099393495405,
+      "reference_run": "glm53-kyojin-core2k-157-20261011-r3",
+      "reference_prefill_tps": 482.20641982234827,
+      "reference_decode_tps": 12.239800870916778,
+      "total_wall_ns": 83974415278,
+      "first_token_ns": 73444447050,
+      "qualification": "Single sample; composed binary differs and does not isolate causal edits. PP/TG are executor timers; total and first-token worsened. Do not discard a phase route from this cross-phase swing."
+    }
+  }
+}

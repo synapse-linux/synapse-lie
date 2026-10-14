@@ -1,0 +1,16 @@
+{
+  "at": "2026-10-08T12:20:48.794197+00:00",
+  "exit_code": 0,
+  "git_show_exit_code": 0,
+  "envelope_sha256": "0a5f1c58f92c22f0276e8850afb924318c426aa3697f9af1c0dd1e702eb07ebb",
+  "source_hash_count": 89,
+  "runner_is_exact_one_literal_change": true,
+  "runner_AST_valid": true,
+  "controller_AST_valid": true,
+  "unique_binaries_verified": 3,
+  "existing_test_modes": 8,
+  "new_C17_or_HIP_math_change": false,
+  "GPU_run": false,
+  "model_access": false,
+  "tests_rerun": false
+}

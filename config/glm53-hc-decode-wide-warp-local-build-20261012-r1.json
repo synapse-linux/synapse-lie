@@ -1,0 +1,69 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "builds": {
+    "candidate": {
+      "build_exit_code": 0,
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg82e07aefbc8b",
+      "bytes": 3331568,
+      "compile_option": "ON",
+      "configure_exit_code": 0,
+      "hip_visible_devices": "",
+      "path": "run/glm53-hc-decode-wide-warp-r1/candidate/synapse-lie-bench",
+      "sha256": "722dac8224e9c812a9ebf68483ad2432635bea632eff8ffe10a9cd4c5aa15551"
+    },
+    "control": {
+      "build_exit_code": 0,
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-apply-prefill-cfg18cd5f3cda38",
+      "bytes": 3331560,
+      "compile_option": "OFF",
+      "configure_exit_code": 0,
+      "hip_visible_devices": "",
+      "path": "run/glm53-hc-decode-wide-warp-r1/control/synapse-lie-bench",
+      "sha256": "5aedf2fabb373297d45a68a907fc1f26f4edd0b14c3195703516c95dd7819f4a"
+    }
+  },
+  "cache_comparison": "All LIE_GLM53_* BOOL cache values match except the named option.",
+  "candidate_source": "Kyojin 9b43d671640f227277dad68002679f9857aba336 execution-layout adaptation; original GLM BF16 mHC projection",
+  "changed_options": {
+    "LIE_GLM53_HC_DECODE_WIDE_WARP": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "commands": {
+    "build_candidate": "HIP_VISIBLE_DEVICES='' cmake --build run/glm53-hc-decode-wide-warp-r1/candidate --target synapse-lie-bench -j 4",
+    "build_control": "HIP_VISIBLE_DEVICES='' cmake --build run/glm53-hc-decode-wide-warp-r1/control --target synapse-lie-bench -j 4",
+    "build_gpu_fixture": "HIP_VISIBLE_DEVICES='' cmake --build run/glm53-hc-decode-wide-warp-r1/candidate --target test_glm53_numeric_gpu -j 4",
+    "configure_candidate": "HIP_VISIBLE_DEVICES='' cmake -C cmake/glm53/KyojinCandidate.cmake -D LIE_GLM53_HC_DECODE_WIDE_WARP=ON -S cmake/glm53 -B run/glm53-hc-decode-wide-warp-r1/candidate -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++",
+    "configure_control": "HIP_VISIBLE_DEVICES='' cmake -C cmake/glm53/KyojinCandidate.cmake -D LIE_GLM53_HC_DECODE_WIDE_WARP=OFF -S cmake/glm53 -B run/glm53-hc-decode-wide-warp-r1/control -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_HIP_COMPILER=/opt/rocm/lib/llvm/bin/clang++"
+  },
+  "date": "2026-10-12",
+  "first_candidate_build_failure": {
+    "build_exit_code": 2,
+    "cause": "-Werror=unused-function for the single-wave kernel when wide-wave mode was selected; fixed by compile-time selection around the unused kernel. Retained as an observed build failure, not hidden.",
+    "configure_exit_code": 0
+  },
+  "gpu_visible": false,
+  "host": "local",
+  "next": "After a fresh .157 window and five-FD admission, run matched original-antirez Q2 AR C1 ABBA at 16K, prompt16384/context16512, chunk2048, TG128, cache0. Treat PP as a phase-isolation readout; decode TG is the target. Numerical/output diagnostics are nonbinding.",
+  "original_model_opened": false,
+  "purpose": "Compile-only matched profile pair for a decode-only four-wave mHC projection candidate. Does not demonstrate GPU correctness or performance.",
+  "schema": "synapse-lie.glm53-hc-decode-wide-warp-local-build.v1",
+  "source_hashes": {
+    "cmake/glm53/CMakeLists.txt": "d3cc3ad41843698d9bd63df02a0ad08f4a78dcbba6778bb766b6056d061f65f1",
+    "cmake/glm53/KyojinCandidate.cmake": "96ff98bf0a013f1761a1ef4606b6c37528b258c4c7013adf678847a0d6b90b32",
+    "src/models/glm53/hc_decode.hip.inc": "52bb95217d0c7e8fa4afda1e8c4e0cf95ed7bdaf083dd9d90a14205fc231a4ef",
+    "tests/glm53_hc_decode_gpu.inc": "6dc1b62fc41c68e220412dde422056cad071a53c5a81865c5c1d68c8dcacc16b",
+    "tests/glm53_numeric_gpu.c": "9ab14d1e7912d0e0f9ae6daf27b8ad16dc2f7a4f1375cd2491061713e66fcb60"
+  },
+  "validation": {
+    "build_info_exit_code_each": 0,
+    "candidate_build_exit_code": 0,
+    "control_build_exit_code": 0,
+    "git_diff_check_exit_code": 0,
+    "gpu_fixture_build_exit_code": 0,
+    "performance_run": false,
+    "synthetic_gpu_fixture_compiled_only": true,
+    "synthetic_gpu_run": false
+  }
+}

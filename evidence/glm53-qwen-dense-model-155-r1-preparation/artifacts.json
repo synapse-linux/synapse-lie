@@ -1,0 +1,9 @@
+{
+  "candidate": {
+    "synapse-lie-bench": "9fea8ff653630d3c228156a43efde7f90149fc2904e90786890eca722aed6e1b",
+    "test_glm53_numeric_gpu": "9e6e43aa7c476c17e371ea7065acdfff9dfaff929499034ed7c417ed6b4ab44c"
+  },
+  "reference_bench_sha256": "b6182d1aff5f76edcada0c5fefce1d3cd7eef64e6ae37ede58239ba60381c0d8",
+  "reference_recompiled_or_replayed": false,
+  "existing_build_directory_reused": true
+}

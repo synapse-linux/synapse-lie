@@ -1,0 +1,68 @@
+diff --git a/src/models/glm53/qwen_latent_prefill.hip.cpp b/src/models/glm53/qwen_latent_prefill.hip.cpp
+index c5e45b4e..6ebb34d3 100644
+--- a/src/models/glm53/qwen_latent_prefill.hip.cpp
++++ b/src/models/glm53/qwen_latent_prefill.hip.cpp
+@@ -109,6 +109,17 @@ __launch_bounds__(256,2) __global__ void latent_pv(
+     selected+=(size_t)row*2051;
+     __shared__ __half probabilities[32][24],values[512][24];
+     v8f acc[2][4]={};
++    /* Follow the owned Qwen attention value pipeline: stage the next
++     * selected 16-key tile in registers while WMMA consumes this tile. */
++    uint4 current[4],next[4];
++#pragma unroll
++    for(unsigned slot=0;slot<4;++slot) {
++        unsigned i=tid+slot*256,key=i/64,d=(i%64)*8;
++        int32_t id=key<count?selected[key]:-1;
++        current[slot]=make_uint4(0,0,0,0);
++        if(id>=0 && (unsigned)id<visible)
++            current[slot]=*reinterpret_cast<const uint4 *>(latent+(size_t)id*512+d);
++    }
+     for(unsigned start=0;start<count;start+=16) {
+         for(unsigned i=tid;i<32*16;i+=256) {
+             unsigned head=i/16,key=i%16;size_t at=((size_t)row*64+h0+head);
+@@ -117,19 +128,25 @@ __launch_bounds__(256,2) __global__ void latent_pv(
+             probabilities[head][key]=__float2half_rn(
+                 isfinite(maximum) && sum>0 && isfinite(score)?__expf(score-maximum):0);
+         }
+-        /* 16-byte global loads are contiguous within each latent row;
+-         * the padded LDS transpose feeds the B fragments directly. */
+-        for(unsigned i=tid;i<16*64;i+=256) {
+-            unsigned key=i/64,d=(i%64)*8;
+-            int32_t id=start+key<count?selected[start+key]:-1;
+-            uint4 packed=make_uint4(0,0,0,0);
+-            if(id>=0 && (unsigned)id<visible)
+-                packed=*reinterpret_cast<const uint4 *>(latent+(size_t)id*512+d);
+-            const __half *v=reinterpret_cast<const __half *>(&packed);
++        /* Preserve the original LDS transpose and fragment layout. */
++#pragma unroll
++        for(unsigned slot=0;slot<4;++slot) {
++            unsigned i=tid+slot*256,key=i/64,d=(i%64)*8;
++            const __half *v=reinterpret_cast<const __half *>(&current[slot]);
+ #pragma unroll
+             for(unsigned j=0;j<8;++j)values[d+j][key]=v[j];
+         }
+         __syncthreads();
++        if(start+16<count) {
++#pragma unroll
++            for(unsigned slot=0;slot<4;++slot) {
++                unsigned i=tid+slot*256,key=i/64,d=(i%64)*8;
++                int32_t id=start+16+key<count?selected[start+16+key]:-1;
++                next[slot]=make_uint4(0,0,0,0);
++                if(id>=0 && (unsigned)id<visible)
++                    next[slot]=*reinterpret_cast<const uint4 *>(latent+(size_t)id*512+d);
++            }
++        }
+ #pragma unroll
+         for(unsigned t=0;t<4;++t) {
+             v16h v=LoadFrag(&values[(wave+t*8)*16+sub][0]);
+@@ -138,6 +155,10 @@ __launch_bounds__(256,2) __global__ void latent_pv(
+                 acc[rb][t]=Wmma(LoadFrag(&probabilities[rb*16+sub][0]),v,acc[rb][t]);
+         }
+         __syncthreads();
++        if(start+16<count) {
++#pragma unroll
++            for(unsigned slot=0;slot<4;++slot)current[slot]=next[slot];
++        }
+     }
+ #pragma unroll
+     for(unsigned rb=0;rb<2;++rb) {

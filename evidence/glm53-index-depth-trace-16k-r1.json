@@ -1,0 +1,232 @@
+{
+  "schema": "synapse-lie.glm53-index-depth-trace.v1",
+  "scope": "Saved C1 ROCm trace only; dispatch counts checked, model/token identity require a separate parent receipt, no new GPU run or high-context rate inference",
+  "trace": "evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_trace.csv",
+  "trace_sha256": "ffc8d07b303fb22ea6f0b1dbb59ce988520c589a88d767f19ac8cfc6130bafee",
+  "prompt_tokens": 16384,
+  "chunk_tokens": 2048,
+  "dsa_layers": 11,
+  "decode_boundary_timestamp_ns": 4969987038271791,
+  "expected_calls": {
+    "query_pack": 77,
+    "wmma_score": 77,
+    "preview_topk": 77,
+    "key_max": 77,
+    "threshold": 77,
+    "exact_refine": 77,
+    "final_topk": 77,
+    "sparse_qk": 2464,
+    "sparse_pv": 2464
+  },
+  "total_duration_ns": {
+    "query_pack": 35892742,
+    "wmma_score": 322103732,
+    "preview_topk": 66624997,
+    "key_max": 32975305,
+    "threshold": 19177887,
+    "exact_refine": 2156600865,
+    "final_topk": 64624942,
+    "sparse_qk": 3169039148,
+    "sparse_pv": 8056098186,
+    "index_total": 2698000470
+  },
+  "exact_refine_share_of_index_percent": 79.933302,
+  "wmma_score_share_of_index_percent": 11.938609,
+  "by_prompt_depth": [
+    {
+      "prompt_depth_tokens": 4096,
+      "duration_ns": {
+        "query_pack": 5069526,
+        "wmma_score": 19996948,
+        "preview_topk": 7984009,
+        "key_max": 1531683,
+        "threshold": 2724922,
+        "exact_refine": 208273246,
+        "final_topk": 8242371,
+        "sparse_qk": 422889773,
+        "sparse_pv": 1144611127,
+        "index_total": 253822705
+      }
+    },
+    {
+      "prompt_depth_tokens": 6144,
+      "duration_ns": {
+        "query_pack": 5157292,
+        "wmma_score": 28258799,
+        "preview_topk": 8941128,
+        "key_max": 2952510,
+        "threshold": 2766519,
+        "exact_refine": 266552553,
+        "final_topk": 8451360,
+        "sparse_qk": 449085850,
+        "sparse_pv": 1156980454,
+        "index_total": 323080161
+      }
+    },
+    {
+      "prompt_depth_tokens": 8192,
+      "duration_ns": {
+        "query_pack": 5278723,
+        "wmma_score": 36688041,
+        "preview_topk": 9186349,
+        "key_max": 4085760,
+        "threshold": 2751089,
+        "exact_refine": 302158758,
+        "final_topk": 8944967,
+        "sparse_qk": 449537537,
+        "sparse_pv": 1146416309,
+        "index_total": 369093687
+      }
+    },
+    {
+      "prompt_depth_tokens": 10240,
+      "duration_ns": {
+        "query_pack": 5094457,
+        "wmma_score": 45602318,
+        "preview_topk": 9557165,
+        "key_max": 4828316,
+        "threshold": 2773374,
+        "exact_refine": 321543076,
+        "final_topk": 9166701,
+        "sparse_qk": 454738193,
+        "sparse_pv": 1150120558,
+        "index_total": 398565407
+      }
+    },
+    {
+      "prompt_depth_tokens": 12288,
+      "duration_ns": {
+        "query_pack": 5101028,
+        "wmma_score": 54748993,
+        "preview_topk": 9957277,
+        "key_max": 5522619,
+        "threshold": 2730334,
+        "exact_refine": 325971321,
+        "final_topk": 9412806,
+        "sparse_qk": 456431670,
+        "sparse_pv": 1147312396,
+        "index_total": 413444378
+      }
+    },
+    {
+      "prompt_depth_tokens": 14336,
+      "duration_ns": {
+        "query_pack": 5140662,
+        "wmma_score": 63644871,
+        "preview_topk": 10355301,
+        "key_max": 6520816,
+        "threshold": 2737826,
+        "exact_refine": 359465358,
+        "final_topk": 9953780,
+        "sparse_qk": 468217933,
+        "sparse_pv": 1163647303,
+        "index_total": 457818614
+      }
+    },
+    {
+      "prompt_depth_tokens": 16384,
+      "duration_ns": {
+        "query_pack": 5051054,
+        "wmma_score": 73163762,
+        "preview_topk": 10643768,
+        "key_max": 7533601,
+        "threshold": 2693823,
+        "exact_refine": 372636553,
+        "final_topk": 10452957,
+        "sparse_qk": 468138192,
+        "sparse_pv": 1147010039,
+        "index_total": 482175518
+      }
+    }
+  ],
+  "by_dsa_layer": [
+    {
+      "model_layer": 3,
+      "duration_ns": {
+        "wmma_score": 28681391,
+        "exact_refine": 188144811,
+        "sparse_pv": 738143930
+      }
+    },
+    {
+      "model_layer": 7,
+      "duration_ns": {
+        "wmma_score": 28966087,
+        "exact_refine": 196883917,
+        "sparse_pv": 729386189
+      }
+    },
+    {
+      "model_layer": 11,
+      "duration_ns": {
+        "wmma_score": 29127069,
+        "exact_refine": 207103445,
+        "sparse_pv": 734192240
+      }
+    },
+    {
+      "model_layer": 15,
+      "duration_ns": {
+        "wmma_score": 29637426,
+        "exact_refine": 195402133,
+        "sparse_pv": 734485622
+      }
+    },
+    {
+      "model_layer": 19,
+      "duration_ns": {
+        "wmma_score": 29053491,
+        "exact_refine": 192524602,
+        "sparse_pv": 731713502
+      }
+    },
+    {
+      "model_layer": 23,
+      "duration_ns": {
+        "wmma_score": 29817770,
+        "exact_refine": 201434110,
+        "sparse_pv": 732796299
+      }
+    },
+    {
+      "model_layer": 27,
+      "duration_ns": {
+        "wmma_score": 29105108,
+        "exact_refine": 195791386,
+        "sparse_pv": 729630946
+      }
+    },
+    {
+      "model_layer": 31,
+      "duration_ns": {
+        "wmma_score": 29716579,
+        "exact_refine": 191674247,
+        "sparse_pv": 733617267
+      }
+    },
+    {
+      "model_layer": 35,
+      "duration_ns": {
+        "wmma_score": 29080782,
+        "exact_refine": 200498351,
+        "sparse_pv": 733654950
+      }
+    },
+    {
+      "model_layer": 39,
+      "duration_ns": {
+        "wmma_score": 29338188,
+        "exact_refine": 189789382,
+        "sparse_pv": 728525421
+      }
+    },
+    {
+      "model_layer": 43,
+      "duration_ns": {
+        "wmma_score": 29579841,
+        "exact_refine": 197354481,
+        "sparse_pv": 729951820
+      }
+    }
+  ]
+}

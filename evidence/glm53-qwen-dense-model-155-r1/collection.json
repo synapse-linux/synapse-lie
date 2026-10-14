@@ -1,0 +1,25 @@
+{
+  "at": "2026-10-08T17:37:54.461168+00:00",
+  "artifacts": {
+    "preflight.json": "8ca7ff4e744b807456bdf1ae776550d9aaa963405dc4f51fe875305ba35dc011",
+    "admission.json": "27571c6c2a8d5ae382b23b2b2fef90d5deb569a192ff824256cac1b4e479315c",
+    "command.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "command.stderr": "12712334158eed568ecb21cbcd8b4314b4e2fd600083c8be7434519b47085204",
+    "child.json": "50ae8d049d94a112be75ccb1d0f54870ea22cf713e55a8a022b106deb353cf5d",
+    "bench.jsonl": "d1b2ba4a79ac4fb497888bc895d0667c29978c790950b54eee10a737536cbb76",
+    "glm53-qwen-dense-trace_kernel_stats.csv": "d43ae0159b4f5ecf5ac7a033a6ddd98a9321384b617ee06a4be98bb12d24817a",
+    "glm53-qwen-dense-trace_kernel_trace.csv": "490dfe6831833738f585616dd5b0ccfe2d9c1f064b3f9a38e6df151c535226ab",
+    "glm53-qwen-dense-trace_hip_api_stats.csv": "dfabbcb0ae1334e1cd0cd35b7b8652c27c1c1e7176cf620fe461005d78594bbb",
+    "glm53-qwen-dense-trace_hip_api_trace.csv": "3877a69c4654f5ddc83db429e0253f70056ad4486fe4e3b719be0fd8f46066b3",
+    "glm53-qwen-dense-trace_memory_copy_stats.csv": "cb7224a57ae67c10efa22eac441e2e131542737f1d6de15627f32d991a5d4b16",
+    "glm53-qwen-dense-trace_memory_copy_trace.csv": "666abbcb129a5a8e49a4bfb81eb16ee576f6a24459b2b0692114b0bae00869b4",
+    "glm53-qwen-dense-trace_memory_allocation_stats.csv": "6c00d2f1b27a790af699aed21b21e6b2fc09fbb8af7aea22699c94690d4916ae",
+    "glm53-qwen-dense-trace_memory_allocation_trace.csv": "b3ed540c83d7fec97e13757e8fe225848bebc98b161f8314f1d9a3b00187ad14",
+    "glm53-qwen-dense-trace_agent_info.csv": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de",
+    "glm53-qwen-dense-trace_domain_stats.csv": "e339f05cfea27d7724ef616cb4ddb55e323756fb5dba4b8c84c24d1c1bebabb5",
+    "command.json": "1b7348ff46ea9d47519c378c556bc1e3e5ae46029ada83aed8e99266a43f0b48",
+    "postflight.json": "25e78a1151a5f1d5a69109b73c717b0ca2d48f9a584bc5e876332b22f3e183fc"
+  },
+  "verified": true,
+  "model_stats_unchanged": true
+}

@@ -1,0 +1,41 @@
+{
+  "gpu_visible": false,
+  "integration_tests_run": false,
+  "mapping_count": 512,
+  "model_opened": false,
+  "paired_stores_aligned": true,
+  "qk_device_body_identical": true,
+  "schema": "synapse-lie.glm53-pv-packed-probs-static.v1",
+  "variants": {
+    "candidate": {
+      "lds_bytes": 26112,
+      "lds_store_static": {
+        "ds_store_b16": 4,
+        "ds_store_b16_d16_hi": 4,
+        "ds_store_b32": 1
+      },
+      "object_sha256": "808973376dcc74eaffcf1c564844b94d5a0afd26c97ba0d0075b72988217937a",
+      "private_bytes": 0,
+      "pv_bytes": 12060,
+      "pv_sha256": "c4344cfc32e41fda24c467090afd3134f1d6d5c2465a8eb6f0029983a664a041",
+      "qk_bytes": 2536,
+      "qk_sha256": "564ac3254e52db2fe2af9f3c78b27ffac6117a27899763a32b2cd83cad56fccb",
+      "vgpr": 136
+    },
+    "control": {
+      "lds_bytes": 26112,
+      "lds_store_static": {
+        "ds_store_b16": 5,
+        "ds_store_b16_d16_hi": 4,
+        "ds_store_b32": 0
+      },
+      "object_sha256": "eb6435d88024c0bfb3ea5c31f889e5a2755fbc4e470b152ad368750c903da27b",
+      "private_bytes": 0,
+      "pv_bytes": 12192,
+      "pv_sha256": "c7fa1d66cf1193292cddb26d87d67d0b0d170bc6f4e42ee243fad76401aa2353",
+      "qk_bytes": 2536,
+      "qk_sha256": "564ac3254e52db2fe2af9f3c78b27ffac6117a27899763a32b2cd83cad56fccb",
+      "vgpr": 136
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-isolated-build-receipt.v1",
+  "source_commit_before_receipt": "5ab5b2392169398c8d29d9147b2f346de9906796",
+  "candidate_composite_sha256": "d18b36e0faa69f23d5f9a27774350b82223435c1b58f065e2c80c331d2072375",
+  "reference_path": "run/glm53-bf16-router-both-off-20261012/synapse-lie-bench",
+  "reference_sha256": "4fbc79333fcafb06eaa44d012ac4df94ff56580c562b2b1941928fbeda857c27",
+  "reference_bytes": 3283744,
+  "option_source": "config/glm53-incremental-variant-inventory-20261012.json#variants.candidate_composite.flags",
+  "only_option_differences": {
+    "LIE_GLM53_BF16_MATRIX": ["ON", "OFF"],
+    "LIE_GLM53_ROUTER_MATRIX": ["ON", "OFF"]
+  },
+  "all_other_inventory_flags_match": true,
+  "configure_exit_code": 0,
+  "configure_log": "evidence/glm53-bf16-router-both-off-configure-20261012.log",
+  "configure_log_sha256": "9b25daeee502224bf7e679acd390aab0a1074693c4b1db5339bb90c3b89402c3",
+  "build_command": "nice -n 19 ionice -c3 cmake --build run/glm53-bf16-router-both-off-20261012 --target synapse-lie-bench -j1",
+  "build_exit_code": 0,
+  "masked_build_info_exit_code": 0,
+  "model_inference_run": false,
+  "gpu_run": false,
+  "performance_claim": false
+}

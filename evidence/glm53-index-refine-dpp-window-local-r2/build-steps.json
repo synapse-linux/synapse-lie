@@ -1,0 +1,58 @@
+[
+  {
+    "name": "on-configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/cmake/glm53",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-dpp-local",
+      "-DLIE_GLM53_INDEX_REFINE_DPP=ON"
+    ],
+    "exit_code": 0,
+    "stdout_log": "on-configure.stdout",
+    "stderr_log": "on-configure.stderr"
+  },
+  {
+    "name": "on-build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-dpp-local",
+      "--target",
+      "test_glm53_index_wmma_gpu",
+      "-j2"
+    ],
+    "exit_code": 0,
+    "stdout_log": "on-build.stdout",
+    "stderr_log": "on-build.stderr"
+  },
+  {
+    "name": "off-configure",
+    "argv": [
+      "cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/cmake/glm53",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-dpp-local",
+      "-DLIE_GLM53_INDEX_REFINE_DPP=OFF"
+    ],
+    "exit_code": 0,
+    "stdout_log": "off-configure.stdout",
+    "stderr_log": "off-configure.stderr"
+  },
+  {
+    "name": "off-build",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-refine-dpp-local",
+      "--target",
+      "test_glm53_index_wmma_gpu",
+      "-j2"
+    ],
+    "exit_code": 0,
+    "stdout_log": "off-build.stdout",
+    "stderr_log": "off-build.stderr"
+  }
+]

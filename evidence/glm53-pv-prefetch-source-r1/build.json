@@ -1,0 +1,13 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-candidate",
+    "--target",
+    "lie_glm53_qwen_latent",
+    "-j",
+    "8"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.1878907680511475
+}

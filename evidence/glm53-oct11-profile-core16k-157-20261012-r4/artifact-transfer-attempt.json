@@ -1,0 +1,14 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "corrected_collection_attempt": {
+    "candidate_binary_verified_separately": true,
+    "status": 0,
+    "verified_final_collection_entries": 45,
+    "verified_run_collection_entries": 36
+  },
+  "first_collection_attempt": {
+    "cause": "tar was passed output JSONL names at the stage root though they are under evidence/; stderr reported those four root paths missing. The tar stream still included all evidence/ files and physical-ids.json. Corrected transfer then exited 0 and both inventory maps fully verified.",
+    "pipeline_status": 0,
+    "remote_tar_status": "nonzero"
+  }
+}

@@ -1,0 +1,349 @@
+diff --git a/cmake/glm53/CMakeLists.txt b/cmake/glm53/CMakeLists.txt
+index 3db5f195..be12a922 100644
+--- a/cmake/glm53/CMakeLists.txt
++++ b/cmake/glm53/CMakeLists.txt
+@@ -12,6 +12,7 @@ option(LIE_GLM53_GPU_SCOPES "Explicit completed-token GPU submission scope candi
+ option(LIE_GLM53_QWEN_MMQ "Compile selected multi-token Qwen matrix numerical candidate" OFF)
+ option(LIE_GLM53_BATCH_PREFILL "Explicit unqualified layer-wise Flash prefill candidate" OFF)
+ option(LIE_GLM53_KYOJIN_KDA "Experimental BF16 chunk KDA; numerical drift is not qualified" OFF)
++option(LIE_GLM53_KDA_SHARED_Q8 "Experimental shared Q8 activation preparation for KDA prefill" OFF)
+ option(LIE_GLM53_BF16_MATRIX "Experimental compensated BF16 matrix prefill" OFF)
+ option(LIE_GLM53_ROUTER_MATRIX "Experimental compensated F32 router matrix prefill" OFF)
+ option(LIE_GLM53_Q8_WIDE_F16 "Experimental F16 WMMA for the wide GLM Q8 prefill projection" OFF)
+@@ -67,6 +68,9 @@ endif()
+ if(LIE_GLM53_KYOJIN_KDA AND NOT LIE_GLM53_BATCH_PREFILL)
+   message(FATAL_ERROR "Kyojin chunk KDA requires explicit batched prefill")
+ endif()
++if(LIE_GLM53_KDA_SHARED_Q8 AND NOT LIE_GLM53_BATCH_PREFILL)
++  message(FATAL_ERROR "Shared KDA Q8 preparation requires explicit batched prefill")
++endif()
+ if(LIE_GLM53_PV_SUM_IN_PV AND NOT LIE_GLM53_BATCH_PREFILL)
+   message(FATAL_ERROR "Sparse PV normalization candidate requires explicit batched prefill")
+ endif()
+@@ -291,6 +295,7 @@ if(LIE_GLM53_HIP)
+     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
+     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
+     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
++    LIE_GLM53_KDA_SHARED_Q8=$<BOOL:${LIE_GLM53_KDA_SHARED_Q8}>
+     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
+     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
+@@ -373,6 +378,7 @@ if(BUILD_TESTING)
+     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
+     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
+     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
++    LIE_GLM53_KDA_SHARED_Q8=$<BOOL:${LIE_GLM53_KDA_SHARED_Q8}>
+     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
+     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>
+     LIE_GLM53_GPU_SCOPES=$<BOOL:${LIE_GLM53_GPU_SCOPES}>)
+@@ -393,6 +399,7 @@ if(BUILD_TESTING)
+     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
+     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
+     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
++    LIE_GLM53_KDA_SHARED_Q8=$<BOOL:${LIE_GLM53_KDA_SHARED_Q8}>
+     LIE_GLM53_Q8_WIDE_F16=$<BOOL:${LIE_GLM53_Q8_WIDE_F16}>
+     LIE_GLM53_BATCH_PREFILL=$<BOOL:${LIE_GLM53_BATCH_PREFILL}>
+     LIE_GLM53_QWEN_PROJECTIONS=$<BOOL:${LIE_GLM53_QWEN_PROJECTIONS}>)
+@@ -406,6 +413,7 @@ if(BUILD_TESTING)
+     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
+     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
+     LIE_GLM53_KYOJIN_KDA=$<BOOL:${LIE_GLM53_KYOJIN_KDA}>
++    LIE_GLM53_KDA_SHARED_Q8=$<BOOL:${LIE_GLM53_KDA_SHARED_Q8}>
+     LIE_GLM53_BATCH_PREFILL=1 LIE_GLM53_QWEN_PROJECTIONS=1 LIE_GLM53_GPU_SCOPES=1)
+   target_link_libraries(test_glm53_batch_graph PRIVATE lie_glm53 Threads::Threads m)
+   target_link_options(test_glm53_batch_graph PRIVATE
+diff --git a/src/models/glm53/gpu_internal.h b/src/models/glm53/gpu_internal.h
+index 143b32f9..eeeabc5f 100644
+--- a/src/models/glm53/gpu_internal.h
++++ b/src/models/glm53/gpu_internal.h
+@@ -39,6 +39,17 @@ typedef struct lie_glm53_dense_projection {
+ lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *,const lie_glm53_dense_plan *,
+     lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *input,
+     const lie_glm53_dense_projection *,uint32_t count,lie_error *);
++typedef struct lie_glm53_dense_mixed_projection {
++    lie_glm53_gpu_buffer *out;
++    const lie_glm53_gpu_buffer *weights;
++    uint32_t rows;
++} lie_glm53_dense_mixed_projection;
++/* Same Q8_0 input/encoding, distinct output widths. The whole group is
++ * validated before packing; no prepared activation survives this call. */
++lie_status lie_glm53_gpu_qwen_dense_mixed(lie_glm53_gpu *,uint32_t columns,
++    uint32_t tokens,lie_glm53_gpu_buffer *scratch,
++    const lie_glm53_gpu_buffer *input,
++    const lie_glm53_dense_mixed_projection *,uint32_t count,lie_error *);
+ lie_status lie_glm53_gpu_open(lie_glm53_gpu **, lie_error *);
+ lie_status lie_glm53_gpu_close(lie_glm53_gpu **, lie_error *);
+ /* No nesting. Buffers must remain alive through end even after a launch,
+diff --git a/src/models/glm53/prefill.inc b/src/models/glm53/prefill.inc
+index 43a67cd7..edc35190 100644
+--- a/src/models/glm53/prefill.inc
++++ b/src/models/glm53/prefill.inc
+@@ -121,9 +121,35 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,lie_e
+     buffer **b=s->batch;
+     BD(batch_matrix_pair(s,layer,LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,
+         b[GB_Q],b[GB_K],b[GB_NORM],n,0,NULL,e));
++#if LIE_GLM53_KDA_SHARED_Q8
++    /* The four original Q8_0 projections read the same completed norm.
++     * Preserve each projection body; one I8 preparation serves all four.
++     * INDEX_RAW is idle on KDA layers and holds G_A until G_B consumes it. */
++    const lie_glm53_role roles[]={LIE_GLM53_KDA_V,LIE_GLM53_KDA_F_A,
++        LIE_GLM53_KDA_G_A,LIE_GLM53_KDA_BETA};
++    const uint32_t rows[]={8192,128,128,64};
++    const unsigned outputs[]={GB_V,GB_LOWRANK,GB_INDEX_RAW,GB_BETA};
++    lie_glm53_dense_mixed_projection group[4];
++    for(unsigned i=0;i<4;++i) {
++        const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
++        if(!t || t->type!=8 || t->rank!=2 || t->ne[0]!=4096 || t->ne[1]!=rows[i])
++            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash KDA shared Q8 binding");
++        lie_glm53_dense_plan p;
++        BD(lie_glm53_dense_plan_make(4096,rows[i],n,&p,e));
++        if(p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
++            return fail(e,LIE_RESOURCE_LIMIT,"Flash KDA shared Q8 scratch exceeds plan");
++        group[i]=(lie_glm53_dense_mixed_projection){b[outputs[i]],
++            s->weights[layer][roles[i]],rows[i]};
++    }
++    BD(lie_glm53_gpu_qwen_dense_mixed(s->gpu,4096,n,b[GB_SCRATCH],
++        b[GB_NORM],group,4,e));
++    BD(BM(LIE_GLM53_KDA_F_B,GB_GATE,GB_LOWRANK));
++    BD(BM(LIE_GLM53_KDA_G_B,GB_OUT_GATE,GB_INDEX_RAW));
++#else
+     BD(BM(LIE_GLM53_KDA_V,GB_V,GB_NORM));BD(BM(LIE_GLM53_KDA_F_A,GB_LOWRANK,GB_NORM));
+     BD(BM(LIE_GLM53_KDA_F_B,GB_GATE,GB_LOWRANK));BD(BM(LIE_GLM53_KDA_BETA,GB_BETA,GB_NORM));
+     BD(BM(LIE_GLM53_KDA_G_A,GB_LOWRANK,GB_NORM));BD(BM(LIE_GLM53_KDA_G_B,GB_OUT_GATE,GB_LOWRANK));
++#endif
+     buffer *inputs[GLM_KDA_BUFFERS]={b[GB_KDA_OUT],s->conv[layer],s->recurrent[layer],
+         b[GB_Q],b[GB_K],b[GB_V],b[GB_GATE],b[GB_BETA],b[GB_OUT_GATE],
+         s->weights[layer][LIE_GLM53_KDA_Q_CONV],s->weights[layer][LIE_GLM53_KDA_K_CONV],
+diff --git a/src/models/glm53/qwen_dense.hip.cpp b/src/models/glm53/qwen_dense.hip.cpp
+index 58b6ed68..8b877ea0 100644
+--- a/src/models/glm53/qwen_dense.hip.cpp
++++ b/src/models/glm53/qwen_dense.hip.cpp
+@@ -79,3 +79,23 @@ extern "C" int lie_glm53_qwen_dense_launch(void *opaque,const lie_glm53_dense_pl
+         rc=glm53_qwen_dense::project(stream,p,weights[i],scratch,outputs[i]);
+     return int(rc);
+ }
++extern "C" int lie_glm53_qwen_dense_mixed_launch(void *opaque,
++    const lie_glm53_dense_plan *plans,const float *input,void *scratch,
++    const void *const *weights,float *const *outputs,uint32_t count) {
++    if(!opaque || !plans || !input || !scratch || !weights || !outputs ||
++       !count || count>4)return int(hipErrorInvalidValue);
++    const auto &first=plans[0];
++    for(uint32_t i=0;i<count;++i) {
++        const auto &p=plans[i];lie_glm53_dense_plan checked;
++        if(!weights[i] || !outputs[i] ||
++           lie_glm53_dense_plan_make(p.columns,p.rows,p.tokens,&checked,nullptr)!=LIE_OK ||
++           p.columns!=first.columns || p.tokens!=first.tokens ||
++           p.mode!=first.mode || p.scratch_bytes!=first.scratch_bytes)
++            return int(hipErrorInvalidValue);
++    }
++    auto stream=static_cast<hipStream_t>(opaque);
++    hipError_t rc=glm53_qwen_dense::prepare(stream,first,input,scratch);
++    for(uint32_t i=0;rc==hipSuccess && i<count;++i)
++        rc=glm53_qwen_dense::project(stream,plans[i],weights[i],scratch,outputs[i]);
++    return int(rc);
++}
+diff --git a/src/models/glm53/qwen_dense_internal.h b/src/models/glm53/qwen_dense_internal.h
+index 8c525a44..fda5f0eb 100644
+--- a/src/models/glm53/qwen_dense_internal.h
++++ b/src/models/glm53/qwen_dense_internal.h
+@@ -18,6 +18,9 @@ lie_status lie_glm53_dense_plan_make(uint32_t columns,uint32_t rows,
+ int lie_glm53_qwen_dense_launch(void *stream,const lie_glm53_dense_plan *,
+     const float *input,void *scratch,const void *const *weights,
+     float *const *outputs,uint32_t count);
++int lie_glm53_qwen_dense_mixed_launch(void *stream,
++    const lie_glm53_dense_plan *plans,const float *input,void *scratch,
++    const void *const *weights,float *const *outputs,uint32_t count);
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/src/models/glm53/qwen_dense_wrapper.hip.inc b/src/models/glm53/qwen_dense_wrapper.hip.inc
+index cd7fbe13..20db19e8 100644
+--- a/src/models/glm53/qwen_dense_wrapper.hip.inc
++++ b/src/models/glm53/qwen_dense_wrapper.hip.inc
+@@ -33,3 +33,50 @@ extern "C" lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *g,
+     return s==LIE_OK?complete(g,e):s;
+ #endif
+ }
++extern "C" lie_status lie_glm53_gpu_qwen_dense_mixed(lie_glm53_gpu *g,
++    uint32_t columns,uint32_t tokens,lie_glm53_gpu_buffer *scratch,
++    const lie_glm53_gpu_buffer *input,
++    const lie_glm53_dense_mixed_projection *group,uint32_t count,lie_error *e) {
++    lie_status s=owned(g,e);if(s!=LIE_OK)return s;
++#if !LIE_GLM53_QWEN_MMQ
++    (void)columns;(void)tokens;(void)scratch;(void)input;(void)group;(void)count;
++    return fail(e,LIE_UNSUPPORTED,"GLM Q8 mixed group is not compiled");
++#else
++    if(!group || count<2 || count>4)
++        return fail(e,LIE_INVALID,"Invalid Flash mixed Q8 group");
++    lie_glm53_dense_plan plans[4];
++    const void *weights[4];float *outputs[4];
++    for(uint32_t i=0;i<count;++i) {
++        s=lie_glm53_dense_plan_make(columns,group[i].rows,tokens,&plans[i],e);
++        if(s!=LIE_OK)return s;
++        if(i && (plans[i].mode!=plans[0].mode ||
++                 plans[i].scratch_bytes!=plans[0].scratch_bytes))
++            return fail(e,LIE_INVALID,"Incompatible Flash Q8 input encodings");
++    }
++    if(!has(g,scratch,plans[0].scratch_bytes,true) ||
++       !has(g,input,plans[0].input_bytes) ||
++       (reinterpret_cast<uintptr_t>(scratch->data)&15u) ||
++       (reinterpret_cast<uintptr_t>(input->data)&15u) ||
++       overlaps(scratch,input) || overlaps(scratch,g->routes_buffer) ||
++       overlaps(input,g->routes_buffer))
++        return fail(e,LIE_INVALID,"Invalid Flash mixed Q8 input");
++    for(uint32_t i=0;i<count;++i) {
++        const auto &d=group[i];const auto &p=plans[i];
++        if(!has(g,d.out,p.output_bytes,true) || !has(g,d.weights,p.weight_bytes) ||
++           (reinterpret_cast<uintptr_t>(d.out->data)&15u) ||
++           (reinterpret_cast<uintptr_t>(d.weights->data)&1u) ||
++           overlaps(d.out,input) || overlaps(d.out,scratch) ||
++           overlaps(d.out,g->routes_buffer) ||
++           overlaps(d.weights,scratch) || overlaps(d.weights,g->routes_buffer))
++            return fail(e,LIE_INVALID,"Invalid Flash mixed Q8 buffers");
++        for(uint32_t j=0;j<count;++j)
++            if(overlaps(d.out,group[j].weights) ||
++               (i!=j && overlaps(d.out,group[j].out)))
++                return fail(e,LIE_INVALID,"Aliased Flash mixed Q8 group");
++        weights[i]=d.weights->data;outputs[i]=d.out->data;
++    }
++    s=checked(g,static_cast<hipError_t>(lie_glm53_qwen_dense_mixed_launch(g->stream,
++        plans,input->data,scratch->data,weights,outputs,count)),e);
++    return s==LIE_OK?complete(g,e):s;
++#endif
++}
+diff --git a/tests/glm53_batch_graph.c b/tests/glm53_batch_graph.c
+index 55dc1c54..afd53748 100644
+--- a/tests/glm53_batch_graph.c
++++ b/tests/glm53_batch_graph.c
+@@ -18,6 +18,7 @@ static int inject_kda_chunk;
+ static unsigned fault_reads,logit_reads,writes;
+ static unsigned map_begins,map_ends,groups,paired_groups,pack_families;
+ static unsigned dense_pairs,dense_calls;
++static unsigned dense_mixed_calls;
+ static unsigned compact_groups;
+ static unsigned heads_k_calls,heads_v_calls;
+ static unsigned mha_calls;
+@@ -318,6 +319,25 @@ lie_status lie_glm53_gpu_qwen_dense(lie_glm53_gpu *g,const lie_glm53_dense_plan
+     if(inject_dense==(int)count)return LIE_BACKEND_FAILED;
+     return LIE_OK;
+ }
++lie_status lie_glm53_gpu_qwen_dense_mixed(lie_glm53_gpu *g,uint32_t k,
++    uint32_t t,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,
++    const lie_glm53_dense_mixed_projection *d,uint32_t count,lie_error *e) {
++    CHECK(scope_active && !g->routes_buffer && k==4096 && t==block_tokens &&
++        count==4 && d && scratch!=x && x->bytes>=t*k*4ull);
++    const uint32_t rows[]={8192,128,128,64};
++    for(unsigned i=0;i<count;++i) {
++        CHECK(d[i].rows==rows[i]);
++        lie_glm53_dense_plan p;
++        CHECK(lie_glm53_dense_plan_make(k,rows[i],t,&p,e)==LIE_OK);
++        CHECK(p.mode==LIE_GLM53_DENSE_I8 && scratch->bytes>=p.scratch_bytes &&
++            d[i].out->bytes>=p.output_bytes);
++        WEIGHT(d[i].weights,8,k,rows[i],1);
++        CHECK(d[i].out!=scratch && d[i].out!=x && d[i].out!=d[i].weights);
++        for(unsigned j=0;j<i;++j)CHECK(d[i].out!=d[j].out && d[i].out!=d[j].weights);
++    }
++    ++dense_mixed_calls;dense_calls+=count;
++    GO("dense_q8_mixed");return LIE_OK;
++}
+ lie_status lie_glm53_gpu_routes_begin(lie_glm53_gpu *g,lie_glm53_gpu_buffer *maps,
+     const lie_glm53_gpu_buffer *ids,uint32_t t,uint32_t ex,uint32_t u,
+     lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
+@@ -568,7 +588,7 @@ static void reset_recording(uint32_t position) {
+     kda_chunk_calls=0;inject_kda_chunk=0;
+     fault_reads=logit_reads=writes=scope_begins=scope_ends=0;
+     map_begins=map_ends=groups=paired_groups=pack_families=0;
+-    dense_pairs=dense_calls=0;
++    dense_pairs=dense_calls=dense_mixed_calls=0;
+     compact_groups=0;
+     heads_k_calls=heads_v_calls=0;
+     mha_calls=0;inject_mha=0;
+@@ -617,6 +637,7 @@ int main(int argc,char **argv) {
+     CHECK(bf16_matrix_calls==(LIE_GLM53_BF16_MATRIX?246u:0u));
+     CHECK(router_matrix_calls==(LIE_GLM53_ROUTER_MATRIX?84u:0u));
+     CHECK(!direct_q8_calls && direct_router_calls==42*3 && dense_pairs==45*3);
++    CHECK(dense_mixed_calls==(LIE_GLM53_KDA_SHARED_Q8?34u*3u:0u));
+     CHECK(route_calls==42*3 && routed_calls==42*3*3 && unique_calls==42*3);
+     CHECK(map_begins==42*3 && map_ends==42*3 && groups==34*3 &&
+         paired_groups==34*3 && pack_families==34*3 && compact_groups==42*3);
+@@ -635,6 +656,7 @@ int main(int argc,char **argv) {
+     CHECK(!bf16_matrix_calls);
+     CHECK(!router_matrix_calls);
+     CHECK(!direct_q8_calls && direct_router_calls==42 && dense_pairs==45);
++    CHECK(dense_mixed_calls==(LIE_GLM53_KDA_SHARED_Q8?34u:0u));
+     /* Whole-input validation precedes all transfer/state calls. */
+     tokens[2]=154880;reset_recording(4106);output[0]=-123;
+     CHECK(lie_glm53_session_prefill(s,tokens,3,output,154880,&e)==LIE_INVALID);
+@@ -663,6 +685,7 @@ int main(int argc,char **argv) {
+         CHECK(!scope_active && scope_begins==1 && scope_ends==1);
+         CHECK(fault_reads==1 && logit_reads==1 && live_handles==phase_handles && allocations==phase_allocations);
+         if(prefill) {
++            CHECK(dense_mixed_calls==(LIE_GLM53_KDA_SHARED_Q8?34u:0u));
+             CHECK(router_matrix_calls==((LIE_GLM53_ROUTER_MATRIX && steps[step][1]>=32)?42u:0u));
+             CHECK(bf16_matrix_calls==((LIE_GLM53_BF16_MATRIX && steps[step][1]>=32)?
+                 (steps[step][2]>2048?134u:112u):0u));
+@@ -674,6 +697,7 @@ int main(int argc,char **argv) {
+             CHECK(!decode_lowrank_calls && !scalar_lowrank_calls);
+             CHECK(bf16_indexer_calls==(steps[step][2]>2048?44u:22u));
+         } else {
++            CHECK(!dense_mixed_calls);
+             CHECK(!router_matrix_calls);
+             CHECK(!bf16_matrix_calls);
+             CHECK(!kda_chunk_calls);
+diff --git a/tests/glm53_projection_inventory.inc b/tests/glm53_projection_inventory.inc
+index d5636ef2..47f2229b 100644
+--- a/tests/glm53_projection_inventory.inc
++++ b/tests/glm53_projection_inventory.inc
+@@ -47,6 +47,13 @@ static void inventory_begin(lie_glm53_gpu *g,
+         "kda_f_b.weight","kda_beta.weight","kda_g_a.weight","kda_g_b.weight",
+         "kda_output.weight"
+     };
++#if LIE_GLM53_KDA_SHARED_Q8
++    static const char *const kda_shared[]={
++        "kda_q.weight","kda_k.weight","kda_v.weight","kda_f_a.weight",
++        "kda_g_a.weight","kda_beta.weight","kda_f_b.weight","kda_g_b.weight",
++        "kda_output.weight"
++    };
++#endif
+     static const char *const dense[]={
+         "ffn_gate.weight","ffn_up.weight","ffn_down.weight"
+     };
+@@ -58,6 +65,12 @@ static void inventory_begin(lie_glm53_gpu *g,
+     for(unsigned layer=0;layer<45;++layer) {
+         inventory_append(layer,"hc_attn_fn.weight");
+         if(layer%4!=3) {
++#if LIE_GLM53_KDA_SHARED_Q8
++            if(prefill) {
++                for(unsigned i=0;i<sizeof(kda_shared)/sizeof(kda_shared[0]);++i)
++                    inventory_append(layer,kda_shared[i]);
++            } else
++#endif
+             for(unsigned i=0;i<sizeof(kda)/sizeof(kda[0]);++i)
+                 inventory_append(layer,kda[i]);
+         } else {
+@@ -93,6 +106,13 @@ static const char *inventory_path(const lie_gguf_tensor *t,int head) {
+         strstr(t->name,".ffn_gate_shexp.weight") || strstr(t->name,".ffn_up_shexp.weight");
+     if(inventory_prefill) {
+         if(routed)return "lie_glm53_gpu_qwen_routed";
++#if LIE_GLM53_KDA_SHARED_Q8
++        if(strstr(t->name,".kda_v.weight") ||
++           strstr(t->name,".kda_f_a.weight") ||
++           strstr(t->name,".kda_g_a.weight") ||
++           strstr(t->name,".kda_beta.weight"))
++            return "lie_glm53_gpu_qwen_dense_mixed";
++#endif
+         if(t->type==8)return "lie_glm53_gpu_qwen_dense";
+         if(t->type==30)return "lie_glm53_gpu_bf16_batch";
+         if(t->type==0 || t->ne[0]==128)return "lie_glm53_gpu_direct_batch";
+diff --git a/tests/glm53_session_lifetime.c b/tests/glm53_session_lifetime.c
+index c4ef41ca..ecd0df14 100644
+--- a/tests/glm53_session_lifetime.c
++++ b/tests/glm53_session_lifetime.c
+@@ -114,6 +114,7 @@ STUB(lie_glm53_gpu_qwen_heads,lie_glm53_gpu *g,const lie_glm53_mmq_heads_plan *p
+ STUB(lie_glm53_gpu_qwen_mmq_group,lie_glm53_gpu *g,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,const lie_glm53_mmq_projection *p,uint32_t n,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e)
+ STUB(lie_glm53_gpu_qwen_routed,lie_glm53_gpu *g,const lie_glm53_routed_plan *p,lie_glm53_gpu_buffer *out,lie_glm53_gpu_buffer *mid,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,const lie_glm53_gpu_buffer *gate,const lie_glm53_gpu_buffer *up,const lie_glm53_gpu_buffer *down,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e)
+ STUB(lie_glm53_gpu_qwen_dense,lie_glm53_gpu *g,const lie_glm53_dense_plan *p,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,const lie_glm53_dense_projection *group,uint32_t count,lie_error *e)
++STUB(lie_glm53_gpu_qwen_dense_mixed,lie_glm53_gpu *g,uint32_t k,uint32_t t,lie_glm53_gpu_buffer *scratch,const lie_glm53_gpu_buffer *x,const lie_glm53_dense_mixed_projection *group,uint32_t count,lie_error *e)
+ STUB(lie_glm53_gpu_routes_begin,lie_glm53_gpu *g,lie_glm53_gpu_buffer *maps,const lie_glm53_gpu_buffer *ids,uint32_t t,uint32_t ex,uint32_t u,lie_glm53_gpu_routes_ticket *ticket,lie_error *e)
+ STUB(lie_glm53_gpu_routes_end,lie_glm53_gpu *g,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e)
+ STUB(lie_glm53_gpu_matrix_batch,lie_glm53_gpu *g,lie_glm53_gpu_buffer *out,const lie_glm53_gpu_buffer *w,uint32_t type,uint32_t k,uint32_t m,uint32_t heads,const lie_glm53_gpu_buffer *x,uint32_t t,lie_error *e)

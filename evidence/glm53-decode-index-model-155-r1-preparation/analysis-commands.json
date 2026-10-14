@@ -1,0 +1,36 @@
+[
+  {
+    "stage": "offline-trace-ctest",
+    "command": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-mmq-host-sanitized",
+      "--output-on-failure",
+      "-R",
+      "^glm53_runtime_trace_analysis$"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T15:09:49.905422+00:00",
+    "finished": "2026-10-08T15:09:49.945858+00:00"
+  },
+  {
+    "stage": "trace-analysis",
+    "command": [
+      "python3",
+      "tools/analyze-glm53-runtime-trace.py",
+      "--directory",
+      "evidence/glm53-decode-index-model-155-r1",
+      "--control",
+      "evidence/glm53-runtime-trace-155-r1/bench.jsonl",
+      "--trace-prefix",
+      "glm53-decode-index-trace",
+      "--decode-selector",
+      "parallel",
+      "--output",
+      "config/glm53-decode-index-attribution-155-r1.json"
+    ],
+    "exit_code": 0,
+    "started": "2026-10-08T15:09:49.946017+00:00",
+    "finished": "2026-10-08T15:09:54.174728+00:00"
+  }
+]

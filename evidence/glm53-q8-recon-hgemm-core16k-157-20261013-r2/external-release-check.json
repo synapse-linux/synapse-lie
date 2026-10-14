@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "actual_exit_code": 0,
+  "at": "2026-10-13T02:54:17.212255+00:00",
+  "five_original_locks_reacquired_and_released": 5,
+  "kfd": [],
+  "label": "glm53-q8-recon-hgemm-core16k-157-20261013-r2",
+  "listeners_8000_19880": [],
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "owned_process_group_scans": [
+    0,
+    0
+  ],
+  "passed": true,
+  "plan_sha256": "bc48378e4083679b726167d96d65278144a10bf0ea73852d8a2aed606ce702b2",
+  "registry_sha256": "82bad7583ceab8593a67fff12eb00f4e8c1a58d13ff22bd6eea9c7d590b4b7ea",
+  "release_sha256": "2236360713f835c2a02e21dde8f1ed5bb19daec06712a350ecd7c04bb77c4706",
+  "schema": "synapse-lie.glm53-external-release-check.v1"
+}

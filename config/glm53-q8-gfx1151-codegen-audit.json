@@ -1,0 +1,61 @@
+{
+  "schema": "synapse-lie.glm53-q8-gfx1151-codegen-audit.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Offline preprocessing and disassembly of the retained LIE Q8_0 vector source and locally available scalar gfx1151 image. No GPU execution, model read, changed kernel or rate claim.",
+  "source_sha256": {
+    "src/models/glm53/qwen_quant.hip.cpp": "c7d139a59c68ac498f25f04e0a693825832a9c46c9b2925d8fde6ba2c35dad6b",
+    ".deps/glm53-qwen-quant-kernels-v2/vendors/hip.h": "de177755573ad337b7712278de4ca788c9ed1a546d167805be8d75ea99a42200",
+    ".deps/glm53-qwen-quant-kernels-v2/common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",
+    ".deps/glm53-qwen-quant-kernels-v2/vector.inc": "06984c95a48a37aacd9c4ab54c2cc861b49cc9852464832bfa781bdb6aee3b12",
+    ".deps/glm53-qwen-quant-kernels-v2/vecdotq.hpp": "3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe"
+  },
+  "saved_r1_source_archive": "evidence/glm53-index-wmma-bound-model-source-r1/source.tar.gz",
+  "saved_archive_member_hashes_match_current": [
+    "src/models/glm53/qwen_quant.hip.cpp",
+    ".deps/glm53-qwen-quant-kernels-v2/vendors/hip.h",
+    ".deps/glm53-qwen-quant-kernels-v2/common.hpp",
+    ".deps/glm53-qwen-quant-kernels-v2/vector.inc",
+    ".deps/glm53-qwen-quant-kernels-v2/vecdotq.hpp"
+  ],
+  "preprocessor": {
+    "compiler": "/opt/rocm/llvm/bin/clang++",
+    "offload_arch": "gfx1151",
+    "macros_after_vendors_hip_h": [
+      "RDNA3",
+      "RDNA3_5",
+      "__GFX11__",
+      "__gfx1151__"
+    ],
+    "selected_dot_branch": "common.hpp defined(RDNA3) || defined(RDNA4): __builtin_amdgcn_sudot4, even though RDNA3_5 is also defined"
+  },
+  "available_local_image": {
+    "executable_path": ".deps/glm53-mmq-candidate/synapse-lie-bench",
+    "executable_sha256": "a302c3f54ec1795a5535c96d7dcc32f44955d25c6f9ad8c936870fe8af5ab1f1",
+    "embedded_fatbin_sha256": "9bdf7c5db3abbfcd0261bf7124bc714db48f2dd1237cd4be64b5bf765592320c",
+    "embedded_hipv4_gfx1151_bundle_count": 10,
+    "matching_bundle_zero_based_index": 1,
+    "matching_embedded_bundle_sha256": "a76d52b3e3787e70685300ef237e818f9676d6a432b601a15751899461fc6a93",
+    "device_object_path": ".deps/glm53-mmq-candidate/synapse-lie-bench.1.hipv4-amdgcn-amd-amdhsa--gfx1151",
+    "device_object_sha256": "a76d52b3e3787e70685300ef237e818f9676d6a432b601a15751899461fc6a93",
+    "kernel": "glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>",
+    "symbol_offset_hex": "0xda00",
+    "code_object": {
+      "sgpr_count": 24,
+      "vgpr_count": 18,
+      "sgpr_spill_count": 0,
+      "vgpr_spill_count": 0,
+      "private_segment_fixed_size": 0,
+      "group_segment_fixed_size": 0,
+      "wavefront_size": 32
+    },
+    "inner_loop_instructions": {
+      "v_dot4_i32_i8": 2,
+      "v_mad_i64_i32_weight_address": 1,
+      "global_load_b64_weight_codes": 2,
+      "global_load_d16_b16_weight_scale": 1
+    }
+  },
+  "saved_same_binary_candidate_sha256": "c9a4b6d70416401e335086029f3e97dc8bc8bc5787fb2c908f2be47ca289f12e",
+  "validation_receipt": "evidence/glm53-q8-gfx1151-codegen-validation.json",
+  "limits": "The inspected code object is byte-identical to embedded gfx1151 bundle 1 of the available restored scalar executable; bundle 0 is a different translation unit. The exact r1/r2 candidate executable/device image is not retained for disassembly. Matching saved source hashes and gfx1151 preprocessor selection strongly constrain the path but do not prove byte-identical candidate codegen. Static opcodes establish no performance, memory-controller bandwidth or cause of stalls."
+}

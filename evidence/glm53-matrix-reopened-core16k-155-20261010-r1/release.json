@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-matrix-reopened-core16k-155-20261010-r1",
+  "at": "2026-10-10T05:55:12.311836+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "d5114e4a959fd3e9c39d1f10e2731b283d34cfb2e0e589f0e18f8390380cf22e"
+}

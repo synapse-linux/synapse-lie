@@ -1,0 +1,29 @@
+{
+  "event": "admit",
+  "run_id": "glm53-dsa-decode-wave-core128k-155-20261010-r2",
+  "at": "2026-10-10T09:52:53.880159+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 471758,
+    "start": 506770303,
+    "group": 471758,
+    "state": "R"
+  },
+  "plan_sha256": "dd72a2e6145d6075c05b43864b0dc5017a82aae4643d02bfddb580db15103a5d",
+  "preflight": {
+    "at": "2026-10-10T09:52:53.880140+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_device": "/dev/kfd",
+    "render_devices": [
+      "/dev/dri/renderD128"
+    ],
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.125
+    ]
+  }
+}

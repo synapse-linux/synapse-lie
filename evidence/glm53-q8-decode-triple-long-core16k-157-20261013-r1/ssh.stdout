@@ -1,0 +1,9 @@
+{"event": "window_admit", "owner": "synapse-lie-glm", "label": "glm53-q8-decode-triple-long-core16k-157-20261013-r1", "at": "2026-10-12T23:40:08.124645+00:00", "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78", "plan_sha256": "e3bab1f2d52eb170a88ef98e68e3264df69f748e757086a834af02588bf35fee", "supervisor": {"pid": 1031250, "state": "R", "pgrp": 1031247, "start": 40804036}, "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-decode-triple-long-core16k-157-20261013-r1/evidence/admission.json"}
+{"event": "command_complete", "tag": "preflight-control", "exit_code": 0, "at": "2026-10-12T23:40:09.140104+00:00"}
+{"event": "command_complete", "tag": "preflight-candidate", "exit_code": 0, "at": "2026-10-12T23:40:10.152345+00:00"}
+{"event": "command_complete", "tag": "control-a", "exit_code": 0, "at": "2026-10-12T23:40:59.192044+00:00"}
+{"event": "command_complete", "tag": "candidate-a", "exit_code": 0, "at": "2026-10-12T23:41:48.243566+00:00"}
+{"event": "command_complete", "tag": "candidate-b", "exit_code": 0, "at": "2026-10-12T23:42:37.284213+00:00"}
+{"event": "command_complete", "tag": "control-b", "exit_code": 0, "at": "2026-10-12T23:43:26.323630+00:00"}
+{"event": "command_complete", "tag": "review", "exit_code": 0, "at": "2026-10-12T23:43:27.343580+00:00"}
+{"admitted": true, "error": null, "passed": true, "plan_sha256": "e3bab1f2d52eb170a88ef98e68e3264df69f748e757086a834af02588bf35fee", "run_id": "glm53-q8-decode-triple-long-core16k-157-20261013-r1"}

@@ -1,0 +1,82 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 13.598970439928543,
+      "decode_tps": 13.598970300715214,
+      "prefill_per_request_median_tps": 436.07392213650365,
+      "prefill_tps": 436.0738496307669
+    },
+    "control": {
+      "decode_per_request_median_tps": 13.594705697538924,
+      "decode_tps": 13.594705493047277,
+      "prefill_per_request_median_tps": 430.7013266541516,
+      "prefill_tps": 430.7002841402697
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_percent": 0.031371092739873596,
+    "prefill_percent": 1.2476345357476548
+  },
+  "interpretation": "Candidate improves PP in this small diagnostic screen; TG is effectively flat. Do not promote a TG route from this result. Workload commands all exited 0; automated runner qualification failed only at reviewer file lookup, so candidate remains unqualified pending a corrected review/measurement.",
+  "passed": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "qualification_status": "diagnostic_only_runner_review_path_error",
+  "quality_gate_used": false,
+  "release_sha256": "77d2f36b37e30ec680030184d378b6502a8e4ab771858dc1038544cffadf2671",
+  "runner_review_failure": "reviewer looked for the pinned build-pair config at a repository-relative path that was not staged on the remote host",
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "samples": {
+    "candidate-a": {
+      "arm": "candidate",
+      "decode_ns": 9413429693,
+      "decode_tps": 13.597594519156303,
+      "first_token_ns": 38920531738,
+      "jsonl_sha256": "da2d1ac4201622ab790626c372810a4a5ad8a9f293fa204f013e99560ed0eb0b",
+      "output_tokens": 128,
+      "prefill_ns": 37556297519,
+      "prefill_tps": 436.2517362557163,
+      "total_ns": 48607768128
+    },
+    "candidate-b": {
+      "arm": "candidate",
+      "decode_ns": 9411525016,
+      "decode_tps": 13.600346360700785,
+      "first_token_ns": 38919930914,
+      "jsonl_sha256": "1f6be665415dec27453fc584e3b087b36d793525778334a6cc7dfef7a7bdae0d",
+      "output_tokens": 128,
+      "prefill_ns": 37586938031,
+      "prefill_tps": 435.896108017291,
+      "total_ns": 48591251874
+    },
+    "control-a": {
+      "arm": "control",
+      "decode_ns": 9414275388,
+      "decode_tps": 13.596373031869927,
+      "first_token_ns": 39541716950,
+      "jsonl_sha256": "b05d2204723ee45abbbfa652cc4a974acf0bdd605c2f268edba68c523128e2c4",
+      "output_tokens": 128,
+      "prefill_ns": 37981191169,
+      "prefill_tps": 431.371410314601,
+      "total_ns": 49210163989
+    },
+    "control-b": {
+      "arm": "control",
+      "decode_ns": 9416584915,
+      "decode_tps": 13.59303836320792,
+      "first_token_ns": 39581263608,
+      "jsonl_sha256": "3c831b9d9a69e43b645ff08a35386a6058ece4fba275c80b23ff3f036c00f96c",
+      "output_tokens": 128,
+      "prefill_ns": 38099557339,
+      "prefill_tps": 430.0312429937022,
+      "total_ns": 49272662253
+    }
+  },
+  "schema": "synapse-lie.glm53-pv-lds-double-posthoc-review.v1",
+  "strong_closure_sha256": "17a1d1371e2e12ae3afabab29c79d239fab462d1736e3d95ddb639455fce69ce"
+}

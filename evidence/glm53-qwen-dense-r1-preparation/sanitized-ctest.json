@@ -1,0 +1,13 @@
+{
+  "command": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-host-sanitized",
+    "--output-on-failure",
+    "-R",
+    "glm53_(dense_layout|batch_layout|batch_graph|session_lifetime|executor_contract)$"
+  ],
+  "started": "2026-10-08T17:30:26.658015+00:00",
+  "finished": "2026-10-08T17:30:27.059631+00:00",
+  "exit_code": 0
+}

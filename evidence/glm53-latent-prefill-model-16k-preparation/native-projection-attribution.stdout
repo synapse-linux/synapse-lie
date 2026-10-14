@@ -1,0 +1,273 @@
+{
+  "at": "2026-10-08T20:12:45.884960+00:00",
+  "actual_exit_code": 0,
+  "arms": {
+    "reference": [
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          3,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 mHC (16384 ->24)",
+        "calls": 11520,
+        "duration_ns": 1567360657,
+        "seconds": 1.567360657
+      },
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          36,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "F32 router (4096 ->288)",
+        "calls": 5376,
+        "duration_ns": 351708658,
+        "seconds": 0.351708658
+      },
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          512,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer Q_B (1536 ->4096)",
+        "calls": 1408,
+        "duration_ns": 156866886,
+        "seconds": 0.156866886
+      },
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          16,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer K/pool gate (4096 ->128)",
+        "calls": 2816,
+        "duration_ns": 111279177,
+        "seconds": 0.111279177
+      },
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          4,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer projection (4096 ->32)",
+        "calls": 1408,
+        "duration_ns": 52260568,
+        "seconds": 0.052260568
+      },
+      {
+        "phase": "prefill",
+        "kernel": "bf16_group",
+        "grid_workgroups": [
+          3,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 mHC (16384 ->24)",
+        "calls": 720,
+        "duration_ns": 6430920650,
+        "seconds": 6.43092065
+      },
+      {
+        "phase": "prefill",
+        "kernel": "void direct_group<0u>",
+        "grid_workgroups": [
+          36,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "F32 router (4096 ->288)",
+        "calls": 336,
+        "duration_ns": 6199689964,
+        "seconds": 6.199689964
+      },
+      {
+        "phase": "prefill",
+        "kernel": "bf16_group",
+        "grid_workgroups": [
+          512,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer Q_B (1536 ->4096)",
+        "calls": 77,
+        "duration_ns": 5149860796,
+        "seconds": 5.149860796
+      },
+      {
+        "phase": "prefill",
+        "kernel": "bf16_group",
+        "grid_workgroups": [
+          16,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer K/pool gate (4096 ->128)",
+        "calls": 176,
+        "duration_ns": 1619451619,
+        "seconds": 1.619451619
+      },
+      {
+        "phase": "prefill",
+        "kernel": "bf16_group",
+        "grid_workgroups": [
+          4,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer projection (4096 ->32)",
+        "calls": 77,
+        "duration_ns": 195486682,
+        "seconds": 0.195486682
+      }
+    ],
+    "candidate": [
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          3,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 mHC (16384 ->24)",
+        "calls": 11520,
+        "duration_ns": 2950037320,
+        "seconds": 2.95003732
+      },
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          36,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "F32 router (4096 ->288)",
+        "calls": 5376,
+        "duration_ns": 360307378,
+        "seconds": 0.360307378
+      },
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          512,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer Q_B (1536 ->4096)",
+        "calls": 1408,
+        "duration_ns": 159058610,
+        "seconds": 0.15905861
+      },
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          16,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer K/pool gate (4096 ->128)",
+        "calls": 2816,
+        "duration_ns": 113616752,
+        "seconds": 0.113616752
+      },
+      {
+        "phase": "decode",
+        "kernel": "matrix_vector",
+        "grid_workgroups": [
+          4,
+          1,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer projection (4096 ->32)",
+        "calls": 1408,
+        "duration_ns": 54421950,
+        "seconds": 0.05442195
+      },
+      {
+        "phase": "prefill",
+        "kernel": "bf16_group",
+        "grid_workgroups": [
+          3,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 mHC (16384 ->24)",
+        "calls": 720,
+        "duration_ns": 6457813211,
+        "seconds": 6.457813211
+      },
+      {
+        "phase": "prefill",
+        "kernel": "void direct_group<0u>",
+        "grid_workgroups": [
+          36,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "F32 router (4096 ->288)",
+        "calls": 336,
+        "duration_ns": 6021669394,
+        "seconds": 6.021669394
+      },
+      {
+        "phase": "prefill",
+        "kernel": "bf16_group",
+        "grid_workgroups": [
+          512,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer Q_B (1536 ->4096)",
+        "calls": 77,
+        "duration_ns": 4424667125,
+        "seconds": 4.424667125
+      },
+      {
+        "phase": "prefill",
+        "kernel": "bf16_group",
+        "grid_workgroups": [
+          16,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer K/pool gate (4096 ->128)",
+        "calls": 176,
+        "duration_ns": 1591895736,
+        "seconds": 1.591895736
+      },
+      {
+        "phase": "prefill",
+        "kernel": "bf16_group",
+        "grid_workgroups": [
+          4,
+          512,
+          1
+        ],
+        "role_by_unique_grid_and_catalog": "BF16 indexer projection (4096 ->32)",
+        "calls": 77,
+        "duration_ns": 197587556,
+        "seconds": 0.197587556
+      }
+    ]
+  },
+  "catalog": "include/lie/glm53_roles.def",
+  "method": "Unique output grid plus exact role invocation count; input K from admitted catalog, not inferred from timestamp. No outlier removal.",
+  "independent_quality_or_new_performance_test": false
+}

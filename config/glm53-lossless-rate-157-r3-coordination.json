@@ -1,0 +1,55 @@
+{
+  "schema": "synapse-lie.glm53-lossless-rate-157-coordination.v1",
+  "run_id": "glm53-lossless-rate-20261009-r3",
+  "frozen_plan_sha256": "2cde17932421fba1edba69028f242bf10ff704b6789391e3d56b8be49a44b4de",
+  "predecessor_strong_closure_sha256": "403f0cafbb3a1ffde3065d5b4c77568001579d45a2c985225825581afe6f57ca",
+  "predecessor_release_sha256": "9aed72c1b12a10a97764f26358da7da356abd27ed47f9ff6f280a7737f41f8fa",
+  "requests_queued_at_utc": "2026-10-09T16:23:56Z",
+  "owners": {
+    "q2_main": {
+      "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "request_queue_message_id": "01a12179-f1e8-7753-a87b-9e99f1389102",
+      "request_exit_code": 0,
+      "routing_correction_message_id": "01a1217a-6214-7f41-ab89-2e632b572aef",
+      "routing_correction_exit_code": 0,
+      "exact_nonuse_observed": true,
+      "declaration_message_id": "msg_0f592e27abe2f96a016ac91552f28087d2ac63ec5d34c43889"
+    },
+    "qwen36": {
+      "thread_id": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "request_queue_message_id": "01a12179-fe1f-70a3-9e5a-24489d80fb29",
+      "request_exit_code": 0,
+      "routing_correction_message_id": "01a1217a-659d-7392-96ac-f56f55993779",
+      "routing_correction_exit_code": 0,
+      "exact_nonuse_observed": true,
+      "declaration_message_id": "msg_0f592e27abe2f96a016ac915607f8c87d2896c417663943261"
+    },
+    "strix_point": {
+      "thread_id": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "request_queue_message_id": "01a12179-f97a-7400-8a48-077fbe567786",
+      "request_exit_code": 0,
+      "routing_correction_message_id": "01a1217a-5b55-7043-a7f4-c55d02954f9e",
+      "routing_correction_exit_code": 0,
+      "exact_nonuse_observed": true,
+      "declaration_message_id": "msg_0f592e27abe2f96a016ac9150be7e087d2b358b6024d624de6"
+    }
+  },
+  "routing_correction": "Initial requests named an unverified reply destination. Follow-up messages instructed peers to disregard that destination only and reply through the initiating task or user relay. The plan and NON USE scope did not change.",
+  "declarations_evidence": "evidence/glm53-lossless-rate-157-r3-peer-declarations.json",
+  "exact_declarations_observed": 3,
+  "queued_is_ack": false,
+  "remote_stage_started": true,
+  "gpu_admitted": true,
+  "runner_exit_code": 0,
+  "independent_review_exit_code": 0,
+  "release_sha256": "4b0aeb16f8d1d12fa9cfbcb08c218b62f94e98f217714b8dc1b95b8f1bf1bf18",
+  "strong_closure_sha256": "ab864d2390697f8e7174e729040628a81ef3a451fea4498d92aa42a07f5317b2",
+  "second_scan": "evidence/glm53-lossless-rate-157-r3-second-scan.json",
+  "final_notices": {
+    "q2_main": {"message_id": "01a12182-9721-7000-83df-d92b1a694597", "queue_exit_code": 0},
+    "qwen36": {"message_id": "01a12182-9722-77d1-ac71-101346ac9b8c", "queue_exit_code": 0},
+    "strix_point": {"message_id": "01a12182-8e74-72e2-9a47-a56760d21bfd", "queue_exit_code": 0}
+  },
+  "current_state": "strongly_closed_released_no_glm_gpu_job_or_lease",
+  "future_grant": false
+}

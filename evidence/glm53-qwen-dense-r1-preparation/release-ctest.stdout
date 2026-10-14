@@ -1,0 +1,15 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate
+    Start  7: glm53_dense_layout
+1/5 Test  #7: glm53_dense_layout ...............   Passed    0.00 sec
+    Start 11: glm53_batch_layout
+2/5 Test #11: glm53_batch_layout ...............   Passed    0.00 sec
+    Start 15: glm53_session_lifetime
+3/5 Test #15: glm53_session_lifetime ...........   Passed    0.12 sec
+    Start 16: glm53_executor_contract
+4/5 Test #16: glm53_executor_contract ..........   Passed    0.00 sec
+    Start 17: glm53_batch_graph
+5/5 Test #17: glm53_batch_graph ................   Passed    0.13 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   0.26 sec

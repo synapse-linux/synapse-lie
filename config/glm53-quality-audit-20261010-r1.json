@@ -1,0 +1,199 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-quality-audit.v1",
+  "at": "2026-10-10T05:33:18.637986+00:00",
+  "scope": "Offline audit of GLM operator and frontier comparisons, no inference or model reads",
+  "gpu_executed": false,
+  "host_157_used": false,
+  "tolerances_changed": false,
+  "qualified_controls_rebuilt_or_rerun": false,
+  "original_evidence_changed": false,
+  "quality_oracle_defect_proven": false,
+  "decision": "Withdraw task-quality rejection based only on greedy divergence; retained arithmetic candidates require task evaluation, not automatic discard",
+  "supersedes_interpretation_only": {
+    "config/glm53-kyojin-fast-swiglu-trial.json": "reject_fast_exp_for_quality_preservation",
+    "config/glm53-kda-block16-results.json": "Greedy divergence is not a task-quality rejection; whole-model performance is still unproven"
+  },
+  "candidates": [
+    {
+      "name": "fast-exp",
+      "task_quality": "unassessed",
+      "performance": "one PP pair +0.228%, no repeatable gain",
+      "priority": "retain, behind larger measured opportunities",
+      "baseline_legacy_FP64_violations": 478,
+      "candidate_legacy_FP64_violations": 478,
+      "all_failed_coordinates_available": false
+    },
+    {
+      "name": "BF16 matrix compensated revision",
+      "task_quality": "unassessed",
+      "operator": "5248 sampled FP64 outputs pass, full-array tolerance checks pass",
+      "priority": "reopen current-parent performance and final task evaluation",
+      "known_caveat": "Old +11.789% PP is not measured on current parent"
+    },
+    {
+      "name": "F32 router matrix",
+      "task_quality": "unassessed",
+      "operator": "2066 sampled FP64 dots and sampled top-eight route checks pass, full-array tolerance checks pass",
+      "priority": "reopen current-parent performance and final task evaluation",
+      "known_caveat": "Old +7.996% PP is not measured on current parent"
+    },
+    {
+      "name": "block-16 KDA inverse",
+      "task_quality": "unassessed",
+      "priority": "retain candidate; investigate recurrent operator differences",
+      "performance": "inverse faster, complete-prefill improvement unproven"
+    }
+  ],
+  "unchanged_comparisons": [
+    {
+      "candidate": "fast-exp",
+      "original_path": "evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-comparison.json",
+      "original_sha256": "48b751a7a8933d147207e0b9f935b7dc1191fc5a73a38acee212cfb9cf0b4730",
+      "retained_numerical_fields_identical": [
+        "classification",
+        "first_different_output_index",
+        "aligned_frontiers",
+        "excluded_after_prefix_divergence",
+        "same_output_ids",
+        "max_abs",
+        "rmse",
+        "max_rel_floor_1e_6"
+      ]
+    },
+    {
+      "candidate": "bf16-matrix",
+      "original_path": "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality-comparison.json",
+      "original_sha256": "68c9fcae3b538c9bfb3224ee5de62742f18e43ff6595d4d6d6556d4de8430481",
+      "retained_numerical_fields_identical": [
+        "classification",
+        "first_different_output_index",
+        "aligned_frontiers",
+        "excluded_after_prefix_divergence",
+        "same_output_ids",
+        "max_abs",
+        "rmse",
+        "max_rel_floor_1e_6"
+      ]
+    }
+  ],
+  "bf16_prior_probability_metrics_reproduced": true,
+  "offline_reanalysis": [
+    {
+      "name": "fast-exp",
+      "argv": [
+        "/usr/bin/python3",
+        "tools/analyze_glm53_quality.py",
+        "--control-report",
+        "evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-control.jsonl",
+        "--control-logits",
+        "run/glm53-kyojin-fast-swiglu-20261009-r2/evidence-remote/quality-control.bin",
+        "--candidate-report",
+        "evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-candidate.jsonl",
+        "--candidate-logits",
+        "run/glm53-kyojin-fast-swiglu-20261009-r2/evidence-remote/quality-candidate.bin",
+        "--output",
+        "evidence/glm53-quality-audit-20261010-r1/fast-exp-comparison.json"
+      ],
+      "exit_code": 0,
+      "inputs_sha256": {
+        "evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-control.jsonl": "4775606f8a82177c7ed676b8de0cacdf4e65dc859fa5821988ee28df8cdd0b32",
+        "run/glm53-kyojin-fast-swiglu-20261009-r2/evidence-remote/quality-control.bin": "b125dd04479e6746d764a7be85f73a4002ccb6d845a244444ffa5d66bc35fa47",
+        "evidence/glm53-kyojin-fast-swiglu-20261009-r2/quality-candidate.jsonl": "6e8395886c40cadcbc5bfeb296e1df94051768de6999c8b0917cc9c5f4df3ae0",
+        "run/glm53-kyojin-fast-swiglu-20261009-r2/evidence-remote/quality-candidate.bin": "584ab91acfa9d376ba8cfa28c988d15f4360eebb2c91804ded8c77e1d8e0b3dd"
+      },
+      "gpu_run": false
+    },
+    {
+      "name": "bf16-matrix",
+      "argv": [
+        "/usr/bin/python3",
+        "tools/analyze_glm53_quality.py",
+        "--control-report",
+        "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.jsonl",
+        "--control-logits",
+        "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.bin",
+        "--candidate-report",
+        "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.jsonl",
+        "--candidate-logits",
+        "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.bin",
+        "--output",
+        "evidence/glm53-quality-audit-20261010-r1/bf16-matrix-comparison.json"
+      ],
+      "exit_code": 0,
+      "inputs_sha256": {
+        "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.jsonl": "96ce1a983638126fb2779bf3c09b023c2622a06a8764f890d0a2f96059870a79",
+        "evidence/glm53-functional-155-quality-lossless-head64-r1/quality.bin": "b125dd04479e6746d764a7be85f73a4002ccb6d845a244444ffa5d66bc35fa47",
+        "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.jsonl": "75cd3e9eeab7790944dfcfe1d672eec574d6607dccdbb849f4d39a544f33b610",
+        "evidence/glm53-bf16-lossless-quality-155-20261010-r1/quality.bin": "42363934c4e04cd516dbb90a3dee5980128ae70886d2ad59b4f1bd95d371b5ca"
+      },
+      "gpu_run": false
+    }
+  ],
+  "validation": [
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-index-wmma-quality-r1",
+        "-R",
+        "^glm53_quality_(input|compare)_cpu$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "gpu_visibility": "masked"
+    },
+    {
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-quality-asan-r1",
+        "-R",
+        "^glm53_quality_(input|compare)_cpu$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "gpu_visibility": "masked",
+      "leak_detection": false,
+      "note": "Python analysis checks plus the unchanged sanitizer-built C input reader; no GPU inference."
+    }
+  ],
+  "source_sha256": {
+    "tools/analyze_glm53_quality.py": "9a7c1f189df0392dd26beba8b013638652f251e0578673b23db6ee7f6ec35137",
+    "tests/glm53_quality_compare_test.py": "87ed8a3bfc97b11b09917ea3fcb4008cb1f5552682427a610d52dd6accd7622f"
+  },
+  "retained_evidence_sha256": {
+    "config/glm53-kyojin-fast-swiglu-trial.json": "c2f180596c46121457819578568faf37c2c64e2c2046760d1cd337f4595a7f3d",
+    "config/glm53-bf16-lossless-isolated-result.json": "3469a7c77cb0f0d597b5befdcb0009ea81234c35ca8e4e4dade681224dda6a81",
+    "config/glm53-router-matrix-qualification.json": "9497cb985f6c416abc9952d71f28a6ce1abf01155c550f4b3513384eb5bb4fae",
+    "config/glm53-bf16-matrix-qualification.json": "aa9fdc68f7be10bb2ec0b4586013029f5385432210abdd208d9bd4f0060bbc46",
+    "config/glm53-kda-block16-results.json": "c677e8abcb848f79ed4ec329711ca3d49d72b412b51ab3451333397783c62a0b",
+    "config/glm53-routed-down64-qualification.json": "376965fa9ae72df0ecdf184ab77e0ce8c1f24a40670501ceec8c9dd7344414b0",
+    "config/q2-rejected-test-reaudit-oracle-update.json": "094535e64d35491f945148a510b2ffcb39fc9319a700f64883bad12163f4f337",
+    "evidence/glm53-kyojin-fast-swiglu-20261009-r1/numeric.stdout": "da67d839c149749568997c62567acfac90565562c4e56707a8c2452943e14816",
+    "evidence/glm53-kyojin-fast-swiglu-20261009-r1/numeric.stderr": "1e5f60be28adf8f1fad3da8743b8a10686181fc6616458f483133faa848da201",
+    "evidence/glm53-routed-down64-functional-155-r1/command.stdout": "f8692859f40e1a35b2a295b033a818ef2500301037a63b95b75cc36b616c97f1",
+    "evidence/glm53-routed-down64-functional-155-r1/command.stderr": "df8d33beb6bb6d1d80a36f147289600ec1abf564fcb82b098aeb8136b29e51a0"
+  },
+  "new_evidence_sha256": {
+    "evidence/glm53-quality-audit-20261010-r1/bf16-matrix-comparison.json": "0fbb36ae52751dd7da6a0eed7d5de00442990ddaf4852767690c4bdaea193ab7",
+    "evidence/glm53-quality-audit-20261010-r1/bf16-matrix.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-quality-audit-20261010-r1/bf16-matrix.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-quality-audit-20261010-r1/ctest-asan-ubsan.json": "a6e79e98adc9217d88a9ce1b2dce49e685d757026d68b5a7fd95882d64b911ce",
+    "evidence/glm53-quality-audit-20261010-r1/ctest-asan-ubsan.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-quality-audit-20261010-r1/ctest-asan-ubsan.stdout": "e92b8a7495dd9e91acf593fae3dcdebaa33d3c8d3af7220747080bb16064d669",
+    "evidence/glm53-quality-audit-20261010-r1/ctest.json": "9fb03bb7e4de971a186c430447327dfe6257c1cfc58c13388a09bd7750170d32",
+    "evidence/glm53-quality-audit-20261010-r1/ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-quality-audit-20261010-r1/ctest.stdout": "03b94598c57720a96f709e2c024cd57f1aa98ab54e7a3bbd6ddd125e9514eb35",
+    "evidence/glm53-quality-audit-20261010-r1/fast-exp-comparison.json": "01b1f0dd43bc49ccc74857b1497da3ff51f94d968c7cbeb74b53073e09741920",
+    "evidence/glm53-quality-audit-20261010-r1/fast-exp.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-quality-audit-20261010-r1/fast-exp.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-quality-audit-20261010-r1/offline-reanalysis.json": "cbd5342a7ac07dba68c922dd9938333bd25261a345918275f83569159a88bc2f"
+  },
+  "pending": [
+    "Independent failing-row arithmetic replay for the 478 legacy IQ2 flags",
+    "Matched-history decode replay after greedy divergence",
+    "Fixed task scoring for the original GLM model at final integration"
+  ],
+  "no_task_quality_pass_claim": true
+}

@@ -1,0 +1,9 @@
+{
+  "body_prefix_bytes": 1391323,
+  "exit_code": 0,
+  "physical_tokens": 261761,
+  "rendered_bytes": 1391658,
+  "rendered_sha256": "59f383ad3f45ab189c5a7014e74af433e2638dbd3aee8f20cb07c32147ba19e4",
+  "stderr": "",
+  "stdout_sha256": "b0ab46fa4bee4f172f9470aa20fd1c1873c9992685f8e96c62c2a43cd1dcd2f3"
+}

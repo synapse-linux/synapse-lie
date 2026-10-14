@@ -1,0 +1,79 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-direct-f32-group8-screen.v1",
+  "host": "192.168.5.155",
+  "scope": "Synthetic 2048-token original F32 K4096/M288 router with read-only host-mapped weights; no original-model PP/TG",
+  "runs": [
+    {
+      "run_id": "glm53-direct-f32-group4-mapped-155-20261010-r1",
+      "plan_sha256": "246c036d1e245cdaa2ed46699c590396c12e05575f852be2058a6bab9c881ceb",
+      "stdout_sha256": "47246507fe5654e74d5667e35edfec9e69064dfe1d60cbf980542715f3e57537",
+      "closure_sha256": "8619c05e54b5bbdaffba70defd7efe727a276b7b4d496bbdea080c469383ca5f",
+      "seconds_raw": [
+        0.017953012,
+        0.018038462,
+        0.017992857,
+        0.017466508,
+        0.015447773,
+        0.015490764,
+        0.017382329,
+        0.018007885,
+        0.018066054
+      ],
+      "median_seconds": 0.017953012,
+      "complete_f32_bytes_equal": true,
+      "command_exit_code": 0,
+      "closure_exit_code": 0
+    },
+    {
+      "run_id": "glm53-direct-f32-group8-mapped-155-20261010-r1",
+      "plan_sha256": "c911b7de021fc1ca829dc2b6275f42e08644e18bbd375c7f86b27a0b3f29bdb8",
+      "stdout_sha256": "a4806080540d2a070a1a4eca942362330f3baeb3c6258873a0e784204db70776",
+      "closure_sha256": "4c77ab2bf813c119d20314747404cef20d853df72618f84737aa763d03d6fb7b",
+      "seconds_raw": [
+        0.016645604,
+        0.016082675,
+        0.016435791,
+        0.016317166,
+        0.016616369,
+        0.016361029,
+        0.016583337,
+        0.016693764,
+        0.016816495
+      ],
+      "median_seconds": 0.016583337,
+      "complete_f32_bytes_equal": true,
+      "command_exit_code": 0,
+      "closure_exit_code": 0
+    },
+    {
+      "run_id": "glm53-direct-f32-group4-mapped-recheck-155-20261010-r1",
+      "plan_sha256": "60a37e2ba517532a8d48ae1bb9241d439760cc5adef7c8f03e673c26320fad0d",
+      "stdout_sha256": "2a6ca98622920f6f2a20aca0e7f3c65495db2d3755ced404bdd1f6623ee29cb4",
+      "closure_sha256": "c6dd18ef58dd849077b20b0fcd9c2400d7ba82e460eaba9d55dd50d4555bd9fa",
+      "seconds_raw": [
+        0.015966658,
+        0.016738819,
+        0.017393989,
+        0.016431301,
+        0.016399763,
+        0.016546407,
+        0.016523644,
+        0.016768064,
+        0.016507986
+      ],
+      "median_seconds": 0.016523644,
+      "complete_f32_bytes_equal": true,
+      "command_exit_code": 0,
+      "closure_exit_code": 0
+    }
+  ],
+  "group8_change_vs_first_control_pct": -7.629221213688265,
+  "group8_change_vs_recheck_control_pct": 0.3612580856861891,
+  "screen_passed": false,
+  "decision": "The candidate is 0.361% slower than the group4 recheck, so the frozen at-least-5%-faster threshold fails. Do not run full-model qualification or promote group8.",
+  "limits": [
+    "Nine within-run calls are correlated, not a confidence interval.",
+    "The first baseline drifted; no model rate or causal improvement follows."
+  ]
+}

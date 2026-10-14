@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.offline-audit-receipt.v1",
+  "date_utc": "2026-10-09",
+  "scope": "GLM bounded-WMMA refinement source geometry only; no GPU, model, remote build, or inference",
+  "commands": [
+    {
+      "command": "python3 -B tools/glm53-index-refine-grid.py > config/glm53-index-refine-grid-audit.json",
+      "exit_code": 0,
+      "checks": "Source launch guards and exact row ownership for 35 shapes/caps"
+    },
+    {
+      "command": "python3 -B tools/glm53-index-refine-grid.py | cmp - config/glm53-index-refine-grid-audit.json",
+      "exit_code": 0,
+      "checks": "Deterministic regeneration"
+    },
+    {
+      "command": "python3 -B - <independent closed-form CTA assertions>",
+      "exit_code": 0,
+      "checks": "20 of 20 refinement counts and four WMMA-score counts match an independent chunk-sum formula"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "artifacts_sha256": {
+    "tools/glm53-index-refine-grid.py": "3235222b8a398354a7d25a2ccb8b3e51a08ff4acb6b7ff3f26582b8d0b197c5f",
+    "config/glm53-index-refine-grid-audit.json": "c581d202ec70fd7dfacb72e68b464c11271e429583cdeabfb80c0be680bb5660"
+  },
+  "limits": "CTA counts do not establish candidate fraction, GPU duration, memory traffic, numerical or model quality, or PP/TG performance."
+}

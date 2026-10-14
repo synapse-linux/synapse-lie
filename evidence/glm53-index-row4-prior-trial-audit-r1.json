@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.glm53-index-row4-prior-trial-audit.v1",
+  "scope": "source and retained evidence comparison only; no new GPU run",
+  "current_row4": {
+    "source": "src/models/glm53/index_scores_prefill.hip.inc",
+    "assembly_path": "run/glm53-index-row4-local-r1/gpu.s",
+    "assembly_sha256": "912c6645f6453507993580fb3eaadd12179b945455da45466b64932d6ae08126",
+    "vgpr": 43,
+    "sgpr": 40,
+    "lds_bytes": 2560,
+    "private_bytes": 0,
+    "source_block_barriers_per_full_four_row_cta": 2,
+    "gpu_numerical_or_rate_run": false
+  },
+  "prior_group4_register": {
+    "patch": "experiments/glm53-index-score-group4-register.patch",
+    "patch_sha256": "2a58c19420405922b9a63800c50e2f3178b412ba72e99ae7c9f7916c7cd53753",
+    "vgpr": 69,
+    "lds_bytes": 640,
+    "source_block_barriers_per_full_four_row_cta": 8,
+    "synthetic_cases": 15,
+    "synthetic_max_abs_score_error": 0,
+    "original_model_child_exit_code": -9,
+    "valid_model_rate": false,
+    "model_run_elapsed_before_stop_seconds": 372,
+    "cause_of_incomplete_run": "undetermined"
+  },
+  "prior_group4_shared": {
+    "patch": "experiments/glm53-index-score-group4-shared.patch",
+    "patch_sha256": "7c275f509b16ce6508c3f790e071b8e395964ae435c292d19a3fb8c442d40377",
+    "vgpr": 52,
+    "lds_bytes": 17024,
+    "source_block_barriers_per_full_four_row_cta": 9,
+    "gpu_run": false
+  },
+  "prior_query4_different_axis": {
+    "patch": "experiments/glm53-index-query4.patch",
+    "patch_sha256": "acc35e745b918aaf962888687dcf5646d1d4f1eecb680ff21eddc6879ea0772a",
+    "same_input_component_old_ms_median": 97.4717407,
+    "same_input_component_query4_ms_median": 105.871262,
+    "slowdown_percent": 8.617391296880772,
+    "model_run": false
+  },
+  "sources": [
+    "config/glm53-index-score-group4-trial.json",
+    "evidence/glm53-index-score-group4-r1-preparation/register-resource-audit.json",
+    "evidence/glm53-index-score-group4-r1-preparation/shared-resource-audit.json",
+    "config/glm53-index-query4-trial.json",
+    "docs/GLM53-INDEX-WMMA-BOUND.md"
+  ],
+  "latest_155_reachability": {
+    "command": "ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=6 -o StrictHostKeyChecking=accept-new paperboy@192.168.5.155 true",
+    "exit_code": 255,
+    "failure": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+    "gpu_or_lease_access": false
+  },
+  "decision": "Keep row4 default-OFF. Run existing exact batch fixture, then a direct same-input score-kernel comparison before any original-model window. Do not rerun either historical group4 or query4 arm."
+}

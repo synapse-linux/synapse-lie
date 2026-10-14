@@ -1,0 +1,128 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-iq2-adaptive-155-results.v1",
+  "recorded_at": "2026-10-10T17:58:14Z",
+  "host": "192.168.5.155",
+  "contract": {
+    "model": "Original antirez GLM-5.3-Flash Q2",
+    "suite": "synapse-lie-bench core C1",
+    "contexts": [
+      16384,
+      131072
+    ],
+    "chunk_tokens": 2048,
+    "tg_tokens": 128,
+    "cache": "off",
+    "warmups": 0,
+    "repetitions": 1,
+    "exact_physical_ids_per_context": true
+  },
+  "policy": "Device-side compact_bounds assigns BN80 only where it reduces ceil(padded_rows/BN); otherwise descriptors indicate BN64. A single BM256/BN80 kernel launch consumes both task widths. No host readback. Compile option LIE_GLM53_IQ2_PAIR_ADAPTIVE remains default OFF.",
+  "runs": [
+    {
+      "run_id": "glm53-iq2-adaptive-core16k-155-20261010-r1",
+      "plan": "config/glm53-iq2-adaptive-core16k-155-20261010-r1-plan.json",
+      "plan_sha256": "d0e2fa741208481bb398bfec90835aa816c984f047f4839fb30fc6270bd74e5b",
+      "executable_sha256": "223cf7c352d6f76ef52393ace34d0d18042b6ad3e1932c575162d3eb23fb0797",
+      "candidate": {
+        "prompt_tokens": 16384,
+        "output_tokens": 128,
+        "pp_tps": 252.9337881869846,
+        "tg_tps": 10.074344676475661,
+        "prefill_s": 64.775845558,
+        "decode_s": 12.705541066,
+        "ttft_s": 78.338871837,
+        "total_s": 93.464984523
+      },
+      "control": {
+        "run_id": "glm53-iq2-bm256-bn80-bn64-core16k-155-20261010-r2-control",
+        "plan": "config/glm53-iq2-bm256-bn80-bn64-core16k-155-20261010-r2-control-plan.json",
+        "plan_sha256": "3ef748feffd6dc1a7223be75833f32fe9f4c5abbf96cac6fff46c15fa7efc085",
+        "physical_ids_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+        "pp_tps": 308.59174536357966,
+        "tg_tps": 10.545820206760396,
+        "prefill_s": 53.092800589,
+        "decode_s": 12.137510169,
+        "ttft_s": 82.219425002,
+        "total_s": 96.963843915
+      },
+      "change_pct": {
+        "pp_tps": -18.03611341289101,
+        "tg_tps": -4.470733627551282,
+        "prefill_s": 22.004951404692985,
+        "decode_s": 4.679962274724092,
+        "ttft_s": -4.719752254294651,
+        "total_s": -3.608416550675486
+      },
+      "output_ids_equal": true,
+      "bench_sha256": "206577fdd7444d160a0095fca8491df117cfc231435d913e206ade925865a696",
+      "collection_sha256": "06da17e3a448b5511094d2cc0c2d3ff275c078067cff662d7bcd3ba7b211d7e6",
+      "release_sha256": "f58bae19e282dc3a41acaaec7d682c42d2878e0810cfa5a9a3a1300d70a67b05",
+      "strong_closure_sha256": "cdbf8bdd7cb8a83e7aff9b8a70efc0ef31ef87228a7276c7cfae4bb00dadf39d",
+      "exit_code": 0,
+      "cpu_peak_celsius": 92.625,
+      "actual_gpu_exit_code": 0
+    },
+    {
+      "run_id": "glm53-iq2-adaptive-core128k-155-20261010-r1",
+      "plan": "config/glm53-iq2-adaptive-core128k-155-20261010-r1-plan.json",
+      "plan_sha256": "991882940c5927228ac17a6f3715c0439df62692f34330a118819f326f42cd84",
+      "executable_sha256": "223cf7c352d6f76ef52393ace34d0d18042b6ad3e1932c575162d3eb23fb0797",
+      "candidate": {
+        "prompt_tokens": 131072,
+        "output_tokens": 128,
+        "pp_tps": 260.7745657210001,
+        "tg_tps": 9.246846099476238,
+        "prefill_s": 502.625705224,
+        "decode_s": 13.842557627,
+        "ttft_s": 513.238089304,
+        "total_s": 529.386896891
+      },
+      "control": {
+        "run_id": "glm53-kda-pair-bm256-core128k-155-20261010-r1",
+        "plan": "config/glm53-kda-pair-bm256-core128k-155-20261010-r1-plan.json",
+        "plan_sha256": "577f0ce5b891adfa2b7ba429fe6b6f251581e879877ee464e571ea002975438a",
+        "physical_ids_sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+        "pp_tps": 264.8442773025652,
+        "tg_tps": 7.943672804794505,
+        "prefill_s": 494.902141496,
+        "decode_s": 16.113453203,
+        "ttft_s": 500.554075402,
+        "total_s": 519.211651022
+      },
+      "change_pct": {
+        "pp_tps": -1.5366432014371156,
+        "tg_tps": 16.405173358791746,
+        "prefill_s": 1.5606244306506811,
+        "decode_s": -14.09316517937449,
+        "ttft_s": 2.5339947321002976,
+        "total_s": 1.9597491406387668
+      },
+      "output_ids_equal": false,
+      "bench_sha256": "0cdabf6d180c7541bb075224f74a5008e51c5512c756203055ba5511eabe76ce",
+      "collection_sha256": "4f046bacd683543a778f184b6da61dbe24af86981c5cf2759264d80007fa7312",
+      "release_sha256": "1dc83e77fbf830c233a7c9626be7684985f9aef66046a03b157c3f3bab1b953b",
+      "strong_closure_sha256": "dee64a1f6901333a32f564a5cfbce4c77447eefdec781f6bacd6bca3105e3cc5",
+      "exit_code": 0,
+      "cpu_peak_celsius": 95.625,
+      "actual_gpu_exit_code": 0
+    }
+  ],
+  "interpretation": {
+    "16k": "PP \u221218.04%, TG \u22124.47%, prefill time +22.00%, decode time +4.68%; first-token \u22124.72% and total \u22123.61%. One sample, mixed; no PP/TG gain.",
+    "128k": "PP \u22121.54%, TG +16.41%, prefill time +1.56%, decode time \u221214.09%; first-token +2.53% and total +1.96%. One sample, mixed; output differs. Decode delta is observed, not attributed to prefill-only tile selection.",
+    "disposition": "Keep implementation opt-in/default OFF. These samples do not show a reliable PP/TG or total-request improvement; neither is a statistical qualification. Preserve both and all output diagnostics. No numerical/task-quality result vetoed performance.",
+    "next": "Audit the original Q8 prefill fused W8A8 tile/staging candidates already present, beginning with source and existing local assembly evidence. Do not pursue another tile sweep unless it reduces repeated weight/activation delivery in the two frequent shapes."
+  },
+  "guard_closure": {
+    "all_candidate_commands_exit0": true,
+    "independent_closure_exit0": true,
+    "kfd_empty_after_run": true,
+    "owned_process_groups_retired": true,
+    "original_lease_free": true,
+    "model_identity_unchanged": true,
+    "cpu_limit_celsius": 98,
+    "max_cpu_celsius": 95.625,
+    "no_dot157_use": true
+  }
+}

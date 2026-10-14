@@ -1,0 +1,7 @@
+W20261008 22:46:19.678947 140111638769344 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.001997 sec
+W20261008 22:46:19.680509 140111638769344 simple_timer.cpp:55] [rocprofv3] '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/synapse-lie-bench --suite core --model /run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf --tokens-file evidence/glm53-existing-bench-input-16384-r1/physical-ids.json --context 32768 --chunk 2048 --users 1 --tg 128 --warmups 0 --repetitions 1 --timeout-ms 1100000 --kv-cache-ram-mb 0 --output evidence/glm53-index-score-group4-model16k-155-r1/bench.jsonl' ::     0.000000 sec
+W20261008 22:46:19.858568 140111579424448 tool.cpp:2423] HIP (runtime) version 7.2.0 initialized (instance=0)
+W20261008 22:46:19.991883 140111579424448 tool.cpp:2423] HSA version 1.18.0 initialized (instance=0)
+W20261008 22:52:31.143080 140111638769344 tool.cpp:3105] [PPID=3237479][PID=3237486][TID=3237486][rocprofv3_error_signal_handler] rocprofv3 caught signal 15...
+W20261008 22:52:31.143226 140111638769344 tool.cpp:3128] [PPID=3237479][PID=3237486][TID=3237486][rocprofv3_error_signal_handler] rocprofv3 will wait for 0 children to exit
+W20261008 22:52:31.143229 140111638769344 tool.cpp:3143] [PPID=3237479][PID=3237486][TID=3237486][rocprofv3_error_signal_handler] rocprofv3 finalizing after signal 15...

@@ -1,0 +1,12 @@
+{
+  "at": "2026-10-10T08:44:25.838501+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "kfd_device": "/dev/kfd",
+  "render_devices": [
+    "/dev/dri/renderD128"
+  ],
+  "kfd_clients": [],
+  "cpu_celsius": [
+    79.75
+  ]
+}

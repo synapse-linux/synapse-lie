@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-12T22:48:16.370902+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "collection_sha256": "437585d52ef27e1ec5f8a9501f275dac3e5083eac5a8de4be032bec01f63082c",
+  "error": null,
+  "event": "window_release",
+  "future_grant": false,
+  "label": "glm53-iq2-act-fragment-v2-core16k-157-20261013-r2",
+  "original_fds_released": [
+    {
+      "device": 53,
+      "fd": 7,
+      "inode": 5078770,
+      "released_at": "2026-10-12T22:48:16.370872+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 6,
+      "inode": 3228451,
+      "released_at": "2026-10-12T22:48:16.370881+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 5,
+      "inode": 3206482,
+      "released_at": "2026-10-12T22:48:16.370886+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 4,
+      "inode": 3232146,
+      "released_at": "2026-10-12T22:48:16.370889+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 3,
+      "inode": 4486194,
+      "released_at": "2026-10-12T22:48:16.370892+00:00"
+    }
+  ],
+  "owner": "synapse-lie-glm",
+  "passed": true,
+  "plan_sha256": "d570d3eb93622fc260727924911a1cfd2853df460686649bd4ab5d87797eb1b1",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-act-fragment-v2-core16k-157-20261013-r2/evidence/release.json",
+  "strong_closure_sha256": "651db791a596f6539551abf8d451a069a96b920e190122616c0bc50607deb563"
+}

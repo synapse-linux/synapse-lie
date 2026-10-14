@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-12T13:25:46.637668+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "collection_sha256": "237a7e1f5b654ae690ac89c2f6d067c7b6ce3db769e49cf23b299e8717506d3c",
+  "error": "AssertionError(('control-a', 1, \"AssertionError('command timeout')\"))",
+  "event": "window_release",
+  "future_grant": false,
+  "label": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1",
+  "original_fds_released": [
+    {
+      "device": 53,
+      "fd": 7,
+      "inode": 5078770,
+      "released_at": "2026-10-12T13:25:46.637604+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 6,
+      "inode": 3228451,
+      "released_at": "2026-10-12T13:25:46.637625+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 5,
+      "inode": 3206482,
+      "released_at": "2026-10-12T13:25:46.637636+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 4,
+      "inode": 3232146,
+      "released_at": "2026-10-12T13:25:46.637642+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 3,
+      "inode": 4486194,
+      "released_at": "2026-10-12T13:25:46.637648+00:00"
+    }
+  ],
+  "owner": "synapse-lie-glm",
+  "passed": false,
+  "plan_sha256": "506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-ar-integrated-core16k-157-20261012-r1/evidence/release.json",
+  "strong_closure_sha256": "8855735c0927acf4518c298a6d584b7ad2611f6c4d5775757465971f2908addb"
+}

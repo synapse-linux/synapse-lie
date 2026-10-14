@@ -1,0 +1,39 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "external_release_check_exit_code": 0,
+  "final_delivery": {
+    "point": "01a1332f-393f-77b0-a4a6-6bda9b954512",
+    "q2": "01a1332f-06cb-7203-9a0d-e620f4985f6b",
+    "qwen36": "01a1332f-1eef-7140-aae0-052a48351739"
+  },
+  "final_notice_transport": "codex queue accepted all three final messages; acceptance does not claim peer read ACK",
+  "five_fd_release_sha256": "2236360713f835c2a02e21dde8f1ed5bb19daec06712a350ecd7c04bb77c4706",
+  "future_grant": false,
+  "notice_delivery": {
+    "point": "01a1332a-0541-7e22-8da3-4923204efc9a",
+    "q2": "01a13329-b82a-7ed1-8e44-ca6400b17947",
+    "qwen36": "01a13329-ec05-7363-8793-e50bfece4401"
+  },
+  "notice_transport": "codex queue accepted all three messages; acceptance does not claim peer read ACK",
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "bc48378e4083679b726167d96d65278144a10bf0ea73852d8a2aed606ce702b2",
+  "q2_notified": true,
+  "q2_plan_specific_read_ack": true,
+  "q2_read_ack_text": "Q2/main reported read/hash verification of the exact r2 plan and no conflicting .157 job/FD/lease/waiter/reservation through strong closure/release/external verification; this is not GPU admission or future grant.",
+  "run_id": "glm53-q8-recon-hgemm-core16k-157-20261013-r2",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "start_delivery": {
+    "point": "01a1332b-2c42-7122-a73c-7bae89c76aae",
+    "q2": "01a1332b-0021-73a3-a7af-f25ab34c3b5d",
+    "qwen36": "01a1332b-1677-7351-b4ee-5b28cb301f25"
+  },
+  "strong_closure_sha256": "6e70c027f5b77b071c66f0be7867d23fad9ce13231b2de67bdbe27e0e72dc760",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin roadmap and benchmark GLM on .157 when free, with an earlier explicit peer-declaration bypass. The latest Q2 window is strongly closed/released; fresh read-only preflight found its release registry tail, KFD empty and unchanged GLM model metadata. Runtime five-original-FD, registry and model checks remain mandatory; no future grant or prospective peer ACK is claimed.",
+    "explicit": true,
+    "plan_sha256": "bc48378e4083679b726167d96d65278144a10bf0ea73852d8a2aed606ce702b2",
+    "run_id": "glm53-q8-recon-hgemm-core16k-157-20261013-r2"
+  }
+}

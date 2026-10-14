@@ -1,0 +1,118 @@
+{
+  "ar_q8_bytes": 6872399872,
+  "ar_q8_tensors": 441,
+  "catalog_sha256": "05a6c0949b3a03941a977d61eb90b14ac07b63706301abde2079b260dc515f7f",
+  "input_file_sha256": "7d709c1e91f4459b6e1cf6cf1bb0d785bfe2def245fa22bf328cb3414b57f057",
+  "mtp_only_q8_bytes": 151519232,
+  "q8_bytes": 7023919104,
+  "q8_tensors": 450,
+  "roles": {
+    "attn_k_b": {
+      "ar_bytes": 98041856,
+      "bytes": 106954752,
+      "tensors": 12
+    },
+    "attn_kv_a_mqa": {
+      "ar_bytes": 24510464,
+      "bytes": 26738688,
+      "tensors": 12
+    },
+    "attn_output": {
+      "ar_bytes": 784334848,
+      "bytes": 855638016,
+      "tensors": 12
+    },
+    "attn_q_a": {
+      "ar_bytes": 73531392,
+      "bytes": 80216064,
+      "tensors": 12
+    },
+    "attn_q_b": {
+      "ar_bytes": 294125568,
+      "bytes": 320864256,
+      "tensors": 12
+    },
+    "attn_v_b": {
+      "ar_bytes": 98041856,
+      "bytes": 106954752,
+      "tensors": 12
+    },
+    "ffn_down": {
+      "ar_bytes": 160432128,
+      "bytes": 160432128,
+      "tensors": 3
+    },
+    "ffn_down_shexp": {
+      "ar_bytes": 374341632,
+      "bytes": 383254528,
+      "tensors": 43
+    },
+    "ffn_gate": {
+      "ar_bytes": 160432128,
+      "bytes": 160432128,
+      "tensors": 3
+    },
+    "ffn_gate_shexp": {
+      "ar_bytes": 374341632,
+      "bytes": 383254528,
+      "tensors": 43
+    },
+    "ffn_up": {
+      "ar_bytes": 160432128,
+      "bytes": 160432128,
+      "tensors": 3
+    },
+    "ffn_up_shexp": {
+      "ar_bytes": 374341632,
+      "bytes": 383254528,
+      "tensors": 43
+    },
+    "kda_beta": {
+      "ar_bytes": 9469952,
+      "bytes": 9469952,
+      "tensors": 34
+    },
+    "kda_f_a": {
+      "ar_bytes": 18939904,
+      "bytes": 18939904,
+      "tensors": 34
+    },
+    "kda_f_b": {
+      "ar_bytes": 37879808,
+      "bytes": 37879808,
+      "tensors": 34
+    },
+    "kda_g_a": {
+      "ar_bytes": 18939904,
+      "bytes": 18939904,
+      "tensors": 34
+    },
+    "kda_g_b": {
+      "ar_bytes": 37879808,
+      "bytes": 37879808,
+      "tensors": 34
+    },
+    "kda_output": {
+      "ar_bytes": 1212153856,
+      "bytes": 1212153856,
+      "tensors": 34
+    },
+    "kda_v": {
+      "ar_bytes": 1212153856,
+      "bytes": 1212153856,
+      "tensors": 34
+    },
+    "output": {
+      "ar_bytes": 674037760,
+      "bytes": 674037760,
+      "tensors": 1
+    },
+    "token_embd": {
+      "ar_bytes": 674037760,
+      "bytes": 674037760,
+      "tensors": 1
+    }
+  },
+  "schema": "synapse-lie.glm53-q8-placement-audit.v1",
+  "scope": "Original-format catalog geometry only; no model payload, GPU allocation, memory counter or performance measurement."
+}

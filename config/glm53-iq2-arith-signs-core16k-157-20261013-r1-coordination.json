@@ -1,0 +1,39 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closed_predecessor": {
+    "future_grant": false,
+    "label": "glm53-q8-rocblas-scan-157-20261013-r1",
+    "no_active_job_or_lease": true,
+    "release_sha256": "c632ee090307b85ed3cc6a83795584b43fe42e04d9675b495ccf6335e3124ecf",
+    "strong_closure_sha256": "48f53b3eb11a6e96653b858d18dde162bf15d209a699061107c73ed19d1fe550"
+  },
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_notice_limit": "Queue delivery is notice only; occupied original FD, KFD or registry mismatch aborts before stage.",
+  "peer_notice_queue": {
+    "Point": "01a0fb73-1367-7313-b771-6e721a4155bc",
+    "Q2/main": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "Qwen3.6": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+  },
+  "peer_notices_queued": {
+    "Point": "01a13479-f038-7f30-91b9-15ea8bbcd5b2",
+    "Q2/main": "01a13479-b6ba-7f20-beff-044c8105905a",
+    "Qwen3.6": "01a13479-ef83-7413-aa09-9b45c6ed9c3c"
+  },
+  "peer_response_required": false,
+  "plan_sha256": "3ead3229b45b944875a1a1082c070aa8c2fb2af5e6ef1170a393e7f86c309b46",
+  "q2_main_read_ack": {
+    "plan_sha256": "3ead3229b45b944875a1a1082c070aa8c2fb2af5e6ef1170a393e7f86c309b46",
+    "statement": "Q2/main read/hash-verified the frozen plan and stated no .157 stage/job/FD/lease/waiter/reservation or conflicting window, and no .157 work during this exact r1 scope through strong closure, five-FD release and external keeper verification. No GPU admission or future grant.",
+    "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+  },
+  "run_id": "glm53-iq2-arith-signs-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin GLM roadmap and run performance benchmarks on .157 when free. This isolated original-IQ2 prefill candidate has CPU proof and GPU-masked build evidence; latest GLM Q8 operator scan is strongly closed and released. Fresh five-original-FD/KFD/registry/model admission is mandatory; no future grant.",
+    "explicit": true,
+    "plan_sha256": "3ead3229b45b944875a1a1082c070aa8c2fb2af5e6ef1170a393e7f86c309b46",
+    "run_id": "glm53-iq2-arith-signs-core16k-157-20261013-r1"
+  }
+}

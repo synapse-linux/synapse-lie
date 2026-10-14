@@ -1,0 +1,57 @@
+{
+  "message": "GLM .155 CHIUSA mHC funzionale fb8c301f/33fe0af8: child/runner0, CPU50.125; release20:28:03.781262 SHA351eb9fd35614270b9cedd93238a0e1ea23f2792b331bdd218a2b17e5614abb9; strong20:28:10.362011, processi/gruppi assenti/KFDvuoto/original52:110474256free e hashverificati.90matrici BF16 mapped67.5MiB/2160FP64/fulloutput-byte-exact:15.739\u21924.883ms, solo componente. OWN GPU/job/lease/waiter NONE; owner .155 assignment persiste. MCP trasporto fallisce da20:26: notifiche fallite preservate, fallback persistente main/run/glm53-hc-decode-functional-155-r1-notice.json. .157 proposta110e6d88 NON STAGED, pending dichiarazioni specifiche; piano in main/run/glm53-latent-prefill-perf-157-r1-proposal/plan.json. No futuro grant.",
+  "deliveries": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_tui/send_message_to_thread`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>] error: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:35765/mcp)"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_tui/send_message_to_thread`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>] error: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:35765/mcp)"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_tui/send_message_to_thread`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>] error: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:35765/mcp)"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_tui/send_message_to_thread`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>] error: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:35765/mcp)"
+          }
+        ],
+        "isError": true
+      }
+    }
+  ],
+  "peer_confirmation_required": false,
+  "notification_delivery_failed": true,
+  "persistent_owner_assignment": true,
+  "own_GPU_jobs_leases_waiters": []
+}

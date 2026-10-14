@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "b03b4b115a1c18f77ba9f3e4c01955e1ca6148db91797a5ad43bbcf841c47423",
+  "run_id": "glm53-qwen-flash-extra-functional-r1",
+  "command": [
+    ".deps/glm53-qwen-group-on/test_glm53_numeric_gpu",
+    "--qwen-flash-extra"
+  ],
+  "executable_sha256": "6451535408d79a95d9e9169c06d3d776a553edc4cfd585b02c5e35fa25905155",
+  "timeout_seconds": 120,
+  "cpu_limit_celsius": 98,
+  "source": {
+    "src/models/glm53/gpu.hip.cpp": "87049e13d064cc360416a481eaeece01ac32a6ac604adc012446739731bdb602",
+    "src/models/glm53/gpu_internal.h": "6a89e6e380cd526654ceecb654bb48e7b1397966366bd73449fbfa206bce1776",
+    "src/models/glm53/numeric.hip.inc": "c3f1f94ffedfec0d2c489b1a6239c41b999e90fa47fe59bc88fab8407797ed9d",
+    "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+    "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+    "src/models/glm53/dsa.hip.inc": "79bcad57e86161bf92cdee15c48ae2c70259f6880fafa4c3c40c1b8d3681cfed",
+    "src/models/glm53/qwen_quant.hip.cpp": "0b5c041ab9ed443d745c1bc4d88eb9bd74071921cb7685b16ea3e27bdacda94a",
+    "src/models/glm53/qwen_quant_internal.h": "e8cf1e3dfdcaa81a09d4cae82489cff0a7455c66d0da7c820a78fab02911d037",
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": "5e7bae3cef58f6137dd818885f766e76b11a8d6e5af6177dfdec402e7c538e8f",
+    "tests/glm53_numeric_gpu.c": "816413a8606bd4407d7b0393bdb219724cbc39fd9cd9a2daf5d27c95a6f8ea37",
+    "config/glm53-qwen-quant-port.json": "7bd72c57001efeaf2ca634874ca2e61712de80b142448b0e1dca98afd450bf3e",
+    "tools/run-glm53-gpu-155.py": "a8db0756cf30a4c3d65f2a19a11865c160fb1cb090745c56a1cabb6b244dfd51"
+  },
+  "models": {},
+  "original_weight_access": false,
+  "host_checks": [
+    "evidence/glm53-qwen-phase-host-r2/on-build.json",
+    "evidence/glm53-qwen-phase-host-r2/on-ctest.json",
+    "evidence/glm53-qwen-phase-host-r3/ctest.json"
+  ],
+  "scope": "New-only actual Flash Q2 routed down K2048/M4096 and Q4 KDA K4096/M8192 geometry; copied Qwen integer kernels/one/four/group equivalence/independent FP64. No model, throughput or prior Q8/IQ2 suite rerun.",
+  "bench": false,
+  "reference_policy": "config/glm53-reference-policy.json"
+}

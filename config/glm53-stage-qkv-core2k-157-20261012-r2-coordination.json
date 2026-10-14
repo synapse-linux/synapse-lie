@@ -1,0 +1,31 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "coordination_requests": [
+    {
+      "queue_id": "01a12d24-beb4-7233-9a9e-949346320966",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    },
+    {
+      "queue_id": "01a12d24-c610-76d0-9c74-f2b27cf3b7f5",
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+    },
+    {
+      "queue_id": "01a12d24-cb91-7621-a1ae-4899fa2fa32f",
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc"
+    }
+  ],
+  "gpu_lease_acquired": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": [],
+  "plan_sha256": "f15649768c9c03d01c9653a124c0602009c8d1b42d8fec7554917510bdf55b4a",
+  "run_id": "glm53-stage-qkv-core2k-157-20261012-r2",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "user_authorization": {
+    "basis": "Direct user instruction: .157 is free for GLM benchmarking; repeat the same 2K pair in candidate-then-control order to test the prior prefill regression.",
+    "explicit": true,
+    "plan_sha256": "f15649768c9c03d01c9653a124c0602009c8d1b42d8fec7554917510bdf55b4a",
+    "run_id": "glm53-stage-qkv-core2k-157-20261012-r2",
+    "scope": "Exactly two saved-binary original GLM Q2 C1 2K physical-ID requests, candidate then control, same binaries/input/geometry as r1, chunk2048/TG128/cache0, no quality gate; stop at first failure. Five original FDs before stage, own workloads only, collection/review/strong closure/release. No remote build, install, conversion, service change, tuning, cleanup or future grant."
+  }
+}

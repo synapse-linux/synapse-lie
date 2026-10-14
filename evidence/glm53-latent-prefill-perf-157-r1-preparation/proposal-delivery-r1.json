@@ -1,0 +1,57 @@
+{
+  "at": "2026-10-08T20:27:20.718Z",
+  "message": "GLM propone .157 glm53-latent-prefill-perf-157-r1, piano SHA110e6d88f3f49bf333cf599e34c9f8836c194a5e1f84d30b1dc5831f094effb1; fresh read20:24:36 bootbe3e89fd, release rootcc67e1a3/stronge617614f, KFDvuoto. Solo9 comandi seriali: metadata9.5MB/tokenizer/build-info poi lie-bench salvati ref7ee2c74d/cand2c811659 a2K+16K, chunk2048/TG128/C1AR/cache0, no profiler, bound2400s. Nessun rebuild/install/tuning/conversione/heavyhash/cleanup. CPU98, NVMe85 o meno, GPU osservata;5 lease originali dev53/inode4486194,3232146,3206482,3228451,5078770. Serve NON USE corrente specifico fino a staging/run/raccolta/hash/strong closure, gruppi e FD originali rilasciati +4notifiche. OWN GLM ora job/GPU/lease/waiter NONE; .155 indipendente riservata owner. Nessun grant futuro. Piano locale config/glm53-latent-prefill-perf-157-r1-plan.json.",
+  "deliveries": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_tui/send_message_to_thread`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>] error: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:35765/mcp)"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_tui/send_message_to_thread`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>] error: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:35765/mcp)"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_tui/send_message_to_thread`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>] error: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:35765/mcp)"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_tui/send_message_to_thread`\n\nCaused by:\n    Transport send error: Transport [codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>] error: Client error: HTTP request failed: http/request failed: error sending request for url (http://127.0.0.1:35765/mcp)"
+          }
+        ],
+        "isError": true
+      }
+    }
+  ],
+  "current_remote_gpu_or_stage": false,
+  "plan_sha256": "110e6d88f3f49bf333cf599e34c9f8836c194a5e1f84d30b1dc5831f094effb1",
+  "own_jobs_leases_waiters": []
+}

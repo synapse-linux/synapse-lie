@@ -1,0 +1,13 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-index-score-ldskey-build.v1",
+  "scope": "Masked gfx1151 Release local fixture; no GPU execution",
+  "configure_exit_code": 0,
+  "first_build_exit_code": 1,
+  "first_build_error": "Unused static index_scores_wmma16_ldskey under -Werror before a fixture launch referenced it",
+  "corrected_build_exit_code": 0,
+  "static_inspection_exit_code": 0,
+  "binary_sha256": "dbd2a117f688eb5478f924cd369e0b9c28ca2eb8aaedec64da7491f8f601c52d",
+  "cmake_cache_sha256": "e1ed85df7153c00239fa87e2a1496b904c4826f526a134301f3d4cdecf838b8a",
+  "source_sha256": "ba6f813dc9c9808e20eba8d5536a78048b83cab9c7829b28b7117ccd527b3dfa"
+}

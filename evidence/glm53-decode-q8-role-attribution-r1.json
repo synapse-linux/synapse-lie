@@ -1,0 +1,28 @@
+{
+  "schema": "synapse-lie.glm53-decode-q8-role-validation.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Local source and saved 84 MiB ROCm trace reanalysis only; no .157 operation, new GPU run, model read, remote build or performance claim.",
+  "reader": "tools/glm53-decode-q8-trace.py",
+  "result": "config/glm53-decode-q8-role-attribution.json",
+  "commands": [
+    {
+      "command": "python3 tools/glm53-decode-q8-trace.py --trace evidence/glm53-index-wmma-bound-model16k-155-r2/glm53-index-wmma-bound-model16k-r2-trace_kernel_trace.csv --attribution config/glm53-index-wmma-bound-model16k-r2-attribution.json --output config/glm53-decode-q8-role-attribution.json",
+      "exit_code": 0,
+      "result": "128 complete per-step Q8 inventories; 56,320 Q8 launches and 5,654,797,262 ns exactly match saved stage attribution."
+    },
+    {
+      "command": "python3 inline independent result/source-pin/role-total/outlier assertions",
+      "exit_code": 0,
+      "result": "Nineteen role totals, all three source hashes, 128 steps, DSA outlier dispatch 44333 and its 511,029,454 ns residual matched."
+    },
+    {
+      "command": "python3 -m json.tool config/glm53-decode-q8-role-attribution.json >/dev/null",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "limitations": "Ordering plus exact saved grid inventory attributes source roles for this pinned C17 graph, not for future code revisions. The 1.402567411 s call remains in all observed decode totals; the trace does not identify its cause. No same-host comparative decode benchmark is produced."
+}

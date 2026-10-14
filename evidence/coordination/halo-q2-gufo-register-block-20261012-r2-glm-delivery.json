@@ -1,0 +1,13 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.coordination-nonuse-delivery.v1",
+  "plan": "halo-q2-gufo-register-block-20261012-r2",
+  "manifest_sha256": "c25e4a2c240b84fa5f9bb64c641bbcf23aea0fcc7f3c05816cb8ee7de03020c6",
+  "declaration": "evidence/coordination/halo-q2-gufo-register-block-20261012-r2-glm-exact-non-use.txt",
+  "declaration_sha256": "1cc7c9b5db6045dd4dbc8a1f40ac7d9062f90b4aa0d9c2625ad7988a7693c7d4",
+  "recipient_thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+  "transport": "codex_tui delegation message",
+  "delivery": "read acknowledgment received",
+  "acknowledgment": "Owner confirms reading the exact plan-bound declaration and SHA, retains it with admission, and will repeat same-boot/registry/five-FD admission before stage.",
+  "future_grant": false
+}

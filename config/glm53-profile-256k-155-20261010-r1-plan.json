@@ -1,0 +1,104 @@
+{
+  "schema": "synapse-lie.glm53-gpu155-long-profile.v1",
+  "run_id": "glm53-profile-256k-155-20261010-r1",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "scope": "Diagnostic-only ROCm kernel trace of the exact original GLM-5.3-Flash-Q2 256K C1/TG128 physical-ID benchmark on .155; same lossless-head64 binary, chunk2048, cache off. Profiled PP/TG are not canonical; no .157, server, MTP, model conversion or tuning.",
+  "checkpoint": "8aa719a4199ec8321df257e99f3006046f92b5db",
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "peer_confirmation_required": false,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "a0aab159a0d8d6a1905d757abc6d46d2400c1442a42d648c5f892abf8d212d2c",
+  "previous_run_id": "glm53-long-256k-155-20261010-r1",
+  "previous_strong_closure_sha256": "bc08a3b8e61ce89f57e773b6dcc6311daebe9b40ee859417714c9b9d876caf69",
+  "prompt_tokens": 262144,
+  "timeout_seconds": 3900,
+  "cpu_limit_celsius": 98,
+  "command": [
+    "run/glm53-lossless-rate-157-r1/bench-ready/lossless-head64",
+    "--suite",
+    "core",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    "evidence/glm53-existing-bench-input-262144-r1/physical-ids.json",
+    "--context",
+    "262272",
+    "--chunk",
+    "2048",
+    "--users",
+    "1",
+    "--tg",
+    "128",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--timeout-ms",
+    "3600000",
+    "--kv-cache-ram-mb",
+    "0",
+    "--output",
+    "evidence/glm53-profile-256k-155-20261010-r1/bench.jsonl"
+  ],
+  "environment": {
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "ROCPROFILER_LIBRARY_CTOR": "1",
+    "LD_PRELOAD": "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so:/opt/rocm/lib/librocprofiler-sdk.so",
+    "ROCP_TOOL_LIBRARIES": "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so",
+    "ROCPROF_OUTPUT_FILE_NAME": "glm53-profile-256k-155-20261010-r1-trace",
+    "ROCPROF_OUTPUT_PATH": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-profile-256k-155-20261010-r1",
+    "ROCPROF_OUTPUT_FORMAT": "csv",
+    "ROCPROF_KERNEL_TRACE": "1",
+    "ROCPROF_STATS": "1"
+  },
+  "executable_sha256": "039086e355ce4e85e5b94bbdc6c442db5c3b854827e4c1416c1a6412756c3b66",
+  "source": {
+    "tools/run-glm53-gpu-155.py": "c0575327cfa6c6e45abade670f917f89bbdfd2056385b21824aee9078cf3a4e7",
+    "evidence/glm53-existing-bench-input-262144-r1/physical-ids.json": "857b7d22cb0630597d2def243434ae2191acea8576d87bea323d3a73a7a9a4df",
+    "evidence/glm53-profile-256k-155-preflight-r1.json": "ae61568521dfb77920b096ff2530976aa092ee97e50387abf4fce9eb2ecc306d",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    "evidence/glm53-long-256k-155-20261010-r1/strong-closure.json": "bc08a3b8e61ce89f57e773b6dcc6311daebe9b40ee859417714c9b9d876caf69"
+  },
+  "host_checks": [
+    "evidence/glm53-profile-256k-155-preflight-r1.json"
+  ],
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    }
+  },
+  "result_review": "tools/glm53-core-rate-review.py",
+  "result_contract": {
+    "prompt_tokens": 262144,
+    "context_capacity": 262272,
+    "output_tokens": 128,
+    "physical_ids_sha256": "857b7d22cb0630597d2def243434ae2191acea8576d87bea323d3a73a7a9a4df",
+    "parent_original_model_stat": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    },
+    "unprofiled_review_sha256": "45433ac652285617500ee5c073ef6b1ff368881cdd9c8c549ddea419d6abce61"
+  },
+  "GPU_job_started": false,
+  "instrumentation": "rocprofiler-kernel-csv",
+  "headline_eligible": false,
+  "external_source": {
+    "/opt/rocm/lib/rocprofiler-sdk/librocprofiler-sdk-tool.so": "c2e55f35aced8b1e6908b5efe6ad6adbd0ef64d2ea263d51ba13e09586ff19f1",
+    "/opt/rocm/lib/librocprofiler-sdk.so": "88bec357fc33c6a3c2a1dd3f795d2bfe6e22247cc471c02aeff581b54e08889f"
+  }
+}

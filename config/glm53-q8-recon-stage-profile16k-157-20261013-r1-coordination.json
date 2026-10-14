@@ -1,0 +1,46 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "closed_predecessor": {
+    "future_grant": false,
+    "label": "glm53-q8-recon-hgemm-core16k-157-20261013-r2",
+    "no_active_job_or_lease": true,
+    "release_sha256": "2236360713f835c2a02e21dde8f1ed5bb19daec06712a350ecd7c04bb77c4706",
+    "strong_closure_sha256": "6e70c027f5b77b071c66f0be7867d23fad9ce13231b2de67bdbe27e0e72dc760"
+  },
+  "external_release_check_exit_code": 0,
+  "final_delivery": {
+    "point": "01a13336-d4ab-7eb3-a73b-1a60eb8d30a2",
+    "q2": "01a13336-99bc-7472-b4c9-c8adcab9e4a2",
+    "qwen36": "01a13336-bd80-7123-af64-efa636de8312"
+  },
+  "final_notice_transport": "codex queue accepted all three FINE messages; acceptance does not claim peer read ACK",
+  "five_fd_release_sha256": "f4e13d7057962fba460b1a47251c625c5186cccca809b3e0e7b58d250ad28105",
+  "future_grant": false,
+  "notice_delivery": {
+    "point": "01a13334-0c8a-7212-91a4-e915b6e44c1c",
+    "q2": "01a13333-b50f-7bc2-a6d7-feae10d3d251",
+    "qwen36": "01a13333-eb8e-7401-8e51-1c87c913415f"
+  },
+  "notice_transport": "codex queue accepted all three notices; acceptance is not a peer read ACK",
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_response_required": false,
+  "plan_sha256": "ff265dd24a718a66d9b776783091b121e641ea2def5ba525498381ae0d16cd3b",
+  "q2_notified": true,
+  "q2_plan_specific_read_ack": true,
+  "q2_read_ack_text": "Q2/main reported read/hash verification of exact r1 profile plan and no .157 job/FD/lease/waiter/reservation or conflicting window through external verification; this is not GPU admission or future grant.",
+  "run_id": "glm53-q8-recon-stage-profile16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-prefill-kernel-cost-coordination.v1",
+  "start_delivery": {
+    "point": "01a13335-15cc-7be0-93b1-34b41e0a344d",
+    "q2": "01a13334-d6df-7c11-b78f-ca8e17164d64",
+    "qwen36": "01a13334-f36d-70a0-95f0-5ee40e4bf90f"
+  },
+  "strong_closure_sha256": "9e837758fe3d76c4557badf3c6d021cea209a1947774c577d7d97ec7bb31e7b0",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin roadmap, investigate the exact original-Q8 path and profile GLM on .157 when free. Prior GLM 16K ABBA window is strongly closed and externally verified, and a fresh read-only check found its registry release tail with empty KFD. User-authorized direct peer-declaration bypass plus live five-original-FD/registry/KFD/model checks; no future grant.",
+    "explicit": true,
+    "plan_sha256": "ff265dd24a718a66d9b776783091b121e641ea2def5ba525498381ae0d16cd3b",
+    "run_id": "glm53-q8-recon-stage-profile16k-157-20261013-r1"
+  }
+}

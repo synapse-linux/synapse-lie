@@ -1,0 +1,49 @@
+{
+  "path": "evidence/glm53-router-matrix-model16k-155-r1/raw-trace.tar.gz",
+  "bytes": 15390763,
+  "sha256": "8a58e3d39d3b8c3662b85df9bb735ed4a15beab257abb8cc36343a19d782b4be",
+  "members": {
+    "glm53-router16k-trace_agent_info.csv": {
+      "bytes": 1336,
+      "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de"
+    },
+    "glm53-router16k-trace_domain_stats.csv": {
+      "bytes": 402,
+      "sha256": "c8529db21cf29ffc6487952e4afd529d7e0050b65bd612c4b2e5e11759a79704"
+    },
+    "glm53-router16k-trace_hip_api_stats.csv": {
+      "bytes": 1221,
+      "sha256": "30d8e3d7b83fbc49e584b2d40f20b2c6df04544dbd19514552e08abef8d0f461"
+    },
+    "glm53-router16k-trace_hip_api_trace.csv": {
+      "bytes": 68519071,
+      "sha256": "88dba654462515091baeacb4b5c94a967760647f27dec747290fad44e5e25793"
+    },
+    "glm53-router16k-trace_kernel_stats.csv": {
+      "bytes": 13710,
+      "sha256": "acd4ac8c3d3bd49cd18657cbbd59a0cae8a814f7056234a469696a8afbe0e98e"
+    },
+    "glm53-router16k-trace_kernel_trace.csv": {
+      "bytes": 86723549,
+      "sha256": "4f5ed045954e29ddd00e4c8070416260e617e5465f31e837c83c30d80a30f4d9"
+    },
+    "glm53-router16k-trace_memory_allocation_stats.csv": {
+      "bytes": 256,
+      "sha256": "0af0cad3b99a2f44ddd026b84f455b0943d177caeccc5582a87492344af2919d"
+    },
+    "glm53-router16k-trace_memory_allocation_trace.csv": {
+      "bytes": 45502,
+      "sha256": "ae955049f602dadff4424dbca0873e72ae9020a2a3331f9224038fdfe542915f"
+    },
+    "glm53-router16k-trace_memory_copy_stats.csv": {
+      "bytes": 168,
+      "sha256": "d8df944f8733422e303a5177e21e307685cbab13905f3f4041ab4c0826b764e8"
+    },
+    "glm53-router16k-trace_memory_copy_trace.csv": {
+      "bytes": 14522,
+      "sha256": "14b6941567467426cc23b85186ba847446ef4a46c7b31c3702e87f830ae1fe27"
+    }
+  },
+  "all_members_verified": true,
+  "original_raw_files_retained": true
+}

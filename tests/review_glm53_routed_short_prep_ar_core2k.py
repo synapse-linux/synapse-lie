@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Review a matched AR 2K routed short-prep comparison; no quality gate."""
+import hashlib
+import json
+from pathlib import Path
+import struct
+
+
+def main():
+    evidence = Path("evidence")
+    plan = json.loads((evidence / "plan.json").read_text())
+    ids = json.loads(Path("physical-ids.json").read_text())
+    if len(ids) != 2048:
+        raise ValueError("physical token count differs from frozen plan")
+    digest = hashlib.sha256(b"".join(struct.pack("<I", value) for value in ids)).hexdigest()
+    expected_order = ("candidate-a", "control-a", "control-b", "candidate-b")
+    if tuple(row["tag"] for row in plan["commands"]) != expected_order:
+        raise ValueError("window order differs from frozen BAAB design")
+    samples = {}
+    for tag, arm in (("candidate-a", "candidate"), ("control-a", "control"),
+                     ("control-b", "control"), ("candidate-b", "candidate")):
+        spec = plan["binaries"][arm]
+        preflight = json.loads((evidence / f"preflight-{arm}.stdout").read_text())
+        if preflight.get("build_id") != spec["build_id"]:
+            raise ValueError(f"{arm}: binary build ID differs")
+        raw = (evidence / f"{tag}.jsonl").read_bytes()
+        rows = [json.loads(line) for line in raw.splitlines()]
+        if tuple(row.get("event") for row in rows) != (
+                "identity", "core_ready", "input", "job", "sample", "complete"):
+            raise ValueError(f"{tag}: incomplete event sequence")
+        identity, _, input_row, job, _, complete = rows
+        if (identity.get("schema") != "synapse-lie.core-bench.v1" or
+                identity.get("suite") != "core" or identity.get("mode") != "ar" or
+                identity.get("synthetic") is not False or
+                identity.get("input_kind") != "physical-tokens" or
+                identity.get("build_id") != spec["build_id"] or
+                identity.get("context_capacity") != 4096 or
+                identity.get("prefill_chunk") != 2048 or identity.get("users") != 1 or
+                identity.get("output_limit") != 128 or identity.get("warmups") != 0 or
+                identity.get("repetitions") != 1 or identity.get("cache_policy") != "off" or
+                identity.get("mtp_draft_tokens_requested") != 0):
+            raise ValueError(f"{tag}: C1 geometry differs")
+        if (input_row.get("physical_ids") != ids or
+                input_row.get("physical_ids_sha256") != digest or
+                job.get("prompt_tokens") != 2048 or job.get("prefill_tokens") != 2048 or
+                job.get("prefill_calls") != 1 or job.get("cached_tokens") != 0 or
+                complete.get("exit_code") != 0):
+            raise ValueError(f"{tag}: request failed frozen input/geometry")
+        emitted, calls, finish = (job.get(k) for k in ("output_tokens", "decode_calls", "finish"))
+        if (type(emitted) is not int or not 1 <= emitted <= 128 or
+                finish not in ("length", "stop") or calls != emitted + (finish == "stop") or
+                (finish == "length" and emitted != 128)):
+            raise ValueError(f"{tag}: invalid decode completion")
+        result = json.loads((evidence / f"{tag}.result.json").read_text())
+        if result.get("exit_code") != 0 or result.get("guard_error") is not None:
+            raise ValueError(f"{tag}: runner command failed")
+        pp_ns, tg_ns = job.get("prefill_ns"), job.get("decode_ns")
+        if type(pp_ns) is not int or pp_ns <= 0 or type(tg_ns) is not int or tg_ns <= 0:
+            raise ValueError(f"{tag}: phase timing missing")
+        samples[tag] = {"prefill_ns": pp_ns, "decode_ns": tg_ns,
+                        "prefill_tps": 2048e9 / pp_ns,
+                        "decode_tps": emitted * 1e9 / tg_ns,
+                        "output_tokens": emitted, "decode_calls": calls,
+                        "finish": finish,
+                        "first_token_ns": job.get("first_token_ns"),
+                        "total_ns": job.get("total_ns"),
+                        "bench_sha256": hashlib.sha256(raw).hexdigest()}
+    comparable = len({(x["output_tokens"], x["finish"]) for x in samples.values()}) == 1
+    aggregate = {}
+    for arm in ("control", "candidate"):
+        pair = [samples[f"{arm}-{suffix}"] for suffix in ("a", "b")]
+        aggregate[arm] = {
+            "prefill_tps": 4096e9 / sum(x["prefill_ns"] for x in pair),
+            "decode_tps": (sum(x["output_tokens"] for x in pair) * 1e9 /
+                           sum(x["decode_ns"] for x in pair))}
+    delta = {"prefill_tps": (aggregate["candidate"]["prefill_tps"] /
+                              aggregate["control"]["prefill_tps"] - 1) * 100,
+             "decode_tps": ((aggregate["candidate"]["decode_tps"] /
+                             aggregate["control"]["decode_tps"] - 1) * 100
+                            if comparable else None)}
+    result = {"SPDX-License-Identifier": "MIT",
+              "schema": "synapse-lie.glm53-routed-short-prep-ar-core2k-review.v1",
+              "passed": True, "quality_gate_used": False,
+              "physical_ids_sha256": digest, "prompt_tokens": 2048,
+              "context_capacity": 4096, "decode_comparison_valid": comparable,
+              "order": list(expected_order), "samples": samples,
+              "aggregate": aggregate, "candidate_delta_percent": delta,
+              "interpretation": plan["review_interpretation"]}
+    with (evidence / "independent-review.json").open("x") as stream:
+        json.dump(result, stream, indent=2, sort_keys=True)
+        stream.write("\n")
+
+
+if __name__ == "__main__":
+    main()

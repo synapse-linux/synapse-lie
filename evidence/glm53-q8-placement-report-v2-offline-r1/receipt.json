@@ -1,0 +1,18 @@
+{
+  "frozen_v1_report_sha256": "16de0ccc79d6117edbc73dc53ea0cfe1e48a2bd0387aa9076a8beded66744b09",
+  "gpu_run": false,
+  "incomplete_log_rejection_exit_code": 1,
+  "independent_order_review_sha256": "206c17473b8bb31f483b0bfe9621e9578e3a9796bef570452d0ef0b177f9c025",
+  "order_confounded_roles": [
+    "ffn_gate_shexp",
+    "ffn_up_shexp",
+    "ffn_down_shexp"
+  ],
+  "original_v1_evidence_untouched": true,
+  "raw_log_sha256": "f6a23fb9e68f97e4dde39165b4f122bc880aae89b2dd74b00f60c38624722f62",
+  "replay_exit_code": 0,
+  "schema": "synapse-lie.glm53-q8-placement-report-v2-offline.v1",
+  "source_sha256": "967f31a730f00c45ba610b73221d0b32381b9107de1386319f2fd0d6c33a28b2",
+  "v2_matches_all_seven_historical_strata": true,
+  "v2_replay_sha256": "c5e192770577da4318122c46d1fb178e9cbeaf34e2e103e1aa25049891a2538e"
+}

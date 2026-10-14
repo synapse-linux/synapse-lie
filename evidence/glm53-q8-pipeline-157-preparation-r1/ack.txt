@@ -1,0 +1,1 @@
+READ ACK GLM: all three exact NON USE declarations read and retained for glm53-q8-pipeline-157-20261010-r1 plan SHA256 ce130a2b5c610cea6c55a6cac73cd8b0d27429faa3671e24780e5f6d78233ce8. Fresh admission follows; no GPU job or original FD acquired yet. Full scope remains frozen through strong closure, five-FD release, external verification and three final notices. No future grant.

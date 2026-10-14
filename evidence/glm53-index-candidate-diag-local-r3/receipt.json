@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-lie.glm53-index-candidate-diag-local.v3",
+  "date_utc": "2026-10-09",
+  "parent_commit": "0cb9e28e",
+  "scope": "Correct dense-to-sparse boundary accounting in default-OFF index diagnostic; local gfx1151 HIP compile masked and C17 host checks only",
+  "correction": "Queries with visible<=2048 return zero count and flag before loading the unset threshold; C17 counts zero live rows for them. The 2K-boundary GPU fixture checks this logic when admitted.",
+  "commands": [
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-candidate-diag-local --target synapse-lie-bench test_glm53_index_wmma_gpu test_glm53_batch_graph -j 8",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir .deps/glm53-index-candidate-diag-local --output-on-failure -R '^(glm53_index_plan|glm53_batch_layout|glm53_batch_graph|glm53_quality_input_cpu)$'",
+      "exit_code": 0,
+      "passed": 4
+    },
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 HSA_VISIBLE_DEVICES=-1 cmake --build .deps/glm53-index-candidate-diag-asan --target test_glm53_batch_graph -j 8",
+      "exit_code": 0
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir .deps/glm53-index-candidate-diag-asan --output-on-failure -R '^(glm53_index_plan|glm53_batch_layout|glm53_batch_graph)$'",
+      "exit_code": 0,
+      "passed": 3
+    }
+  ],
+  "host_graph_output": {
+    "path": "evidence/glm53-index-candidate-diag-local-r3/host-graph-result.json",
+    "sha256": "fa35d38fdfb4b746b2e11beded587b5888d57e0bae3ef3b6644ea45c54d101ed",
+    "exit_code": 0,
+    "schema": "synapse-lie.glm53-index-candidates.v2",
+    "records": 67,
+    "invariants_verified": true,
+    "crossing_boundary_records": 11,
+    "crossing_live_rows_per_layer": 12354
+  },
+  "source_sha256": {
+    "src/models/glm53/index_scores_wmma.hip.inc": "a3db03f2232a3332d0dff193803bf70f253cf11da45c3c65e2d7cdc5ce4d5c65",
+    "src/models/glm53/prefill.inc": "b5168af58a1893d18d8f8d62d42d8989134b0ac0bc2ee14a018897096d42a809",
+    "tests/glm53_batch_graph.c": "948a42581663d8f86224c9131e03682aed912eaa551bc9070d426dd176e1070c",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "fbd9c4a417f3aee9aa6fa47cbffd4f943d992f4f414a04158207117ec1855d45"
+  },
+  "binary_sha256": {
+    ".deps/glm53-index-candidate-diag-local/synapse-lie-bench": "83f5403f1f10ca21f9155bec6cfe7006732e1418c8ee32c6b382596a7b802986",
+    ".deps/glm53-index-candidate-diag-local/test_glm53_index_wmma_gpu": "17f882165ce2a6c59bf9086f9c4b5678d67c92d42da08e953be16053e7591cae",
+    ".deps/glm53-index-candidate-diag-off-local/synapse-lie-bench": "c82960abe17b776052190c88b9ff6e6ed83fe0ac856aba982bc0a2b96053f6dd"
+  },
+  "gpu_fixture_status": "COMPILED_UNRUN",
+  "original_model_candidate_distribution": "UNMEASURED",
+  "previous_receipt": "evidence/glm53-index-candidate-diag-local-r2/receipt.json"
+}

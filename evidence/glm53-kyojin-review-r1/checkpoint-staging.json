@@ -1,0 +1,87 @@
+{
+  "schema": "synapse-lie.glm53-kyojin-staging.v1",
+  "at": "2026-10-08T18:10:07.561883+00:00",
+  "exit_code": 0,
+  "scope": "documentation and small pinned source-review evidence only",
+  "source_implementation_changed": false,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "8ab441e897fcf7068072fceb9e9c74a7c3159878\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "--",
+        "README.md",
+        "THIRD_PARTY_GLM.md",
+        "docs/GLM53-Q2-REUSE.md",
+        "docs/PROGRESS.md",
+        "docs/GLM53-KYOJIN-AUDIT.md",
+        "config/glm53-kyojin-audit.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "-f",
+        "--",
+        "evidence/glm53-kyojin-review-r1/commit.json",
+        "evidence/glm53-kyojin-review-r1/tree.json",
+        "evidence/glm53-kyojin-review-r1/observation.json",
+        "evidence/glm53-kyojin-review-r1/selected-source.json",
+        "evidence/glm53-kyojin-review-r1/selected-source-kda-dispatch.json",
+        "evidence/glm53-kyojin-review-r1/selected-source.tar.xz",
+        "evidence/glm53-kyojin-review-r1/archive-check.json"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only",
+        "-z"
+      ],
+      "exit_code": 0,
+      "stdout": "README.md\u0000THIRD_PARTY_GLM.md\u0000config/glm53-kyojin-audit.json\u0000docs/GLM53-KYOJIN-AUDIT.md\u0000docs/GLM53-Q2-REUSE.md\u0000docs/PROGRESS.md\u0000evidence/glm53-kyojin-review-r1/archive-check.json\u0000evidence/glm53-kyojin-review-r1/commit.json\u0000evidence/glm53-kyojin-review-r1/observation.json\u0000evidence/glm53-kyojin-review-r1/selected-source-kda-dispatch.json\u0000evidence/glm53-kyojin-review-r1/selected-source.json\u0000evidence/glm53-kyojin-review-r1/selected-source.tar.xz\u0000evidence/glm53-kyojin-review-r1/tree.json\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

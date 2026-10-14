@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-host-sanitized",
+    "--parallel",
+    "8",
+    "--target",
+    "test_glm53_batch_graph",
+    "test_glm53_session_lifetime",
+    "test_glm53_executor_contract"
+  ],
+  "started": "2026-10-08T22:19:09.383171+00:00",
+  "finished": "2026-10-08T22:19:09.619367+00:00",
+  "duration_seconds": 0.23621103912591934,
+  "exit_code": 0
+}

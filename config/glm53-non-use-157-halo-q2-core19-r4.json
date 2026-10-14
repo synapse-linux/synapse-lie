@@ -1,0 +1,17 @@
+{
+  "schema": "synapse-lie.peer-non-use.v1",
+  "owner": "GLM-5.3-Flash antirez integration in feature/glm53-flash-antirez",
+  "target_owner": "Synapse LIE Qwen3.8 Q2/main",
+  "window": "halo-optimized-core19-q2-full-20261009-r4",
+  "plan_sha256": "02820b51e3048c2fabfb4d756c9c87fb5882d7b5fa8ea9ff5dd5c068187c63e5",
+  "declaration": "EXACT NON USE .157 from GLM owner for halo-optimized-core19-q2-full-20261009-r4 ONLY, frozen plan SHA256 02820b51e3048c2fabfb4d756c9c87fb5882d7b5fa8ea9ff5dd5c068187c63e5. I have no .157 stage, job, GPU, FD, lease, waiter, reservation or conflicting window. I will not use .157 from stage through C1 prechecks and Core-19 run, collection/hash, independent review, owned process/group/container strong closure, release of all five original FDs and delivery of all three final notices. This is specific to r4 and gives no future grant. I acknowledge predecessor strong closure 33d9627970f0bc16eeb7158a350c3b186e5b18ab87e564df2326150c24e5ea26 and release 1ac70f8c40a36297019396aad93421cdd374d02fcbb21df0dcc1b424f42cacf0. GLM rate plan remains local-only and is suspended across this window; .155 alone would be used for nonperformance if reachable.",
+  "queue": {
+    "thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "message_id": "01a1216a-6e6c-7c72-8d33-87a2424cc3a4",
+    "exit_code": 0
+  },
+  "remote_stage_started": false,
+  "gpu_job": false,
+  "fd_or_lease": false,
+  "future_grant": false
+}

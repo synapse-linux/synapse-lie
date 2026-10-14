@@ -1,0 +1,656 @@
+{
+  "schema": "synapse-lie.glm53-kda-chunk-qualification.v1",
+  "at": "2026-10-08T21:25:17.454076+00:00",
+  "host": "192.168.5.155",
+  "canonical_performance": false,
+  "upstream_pin": "9b43d671640f227277dad68002679f9857aba336",
+  "operator_results": [
+    {
+      "run_id": "glm53-kda-chunk-functional-155-r1",
+      "plan_sha256": "4884def3d5d7ae6609c9781092c7fa5c4389586849598808413f64ea9e6b7b47",
+      "command": {
+        "command": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_kda_gpu",
+          "--chunk-only"
+        ],
+        "exit_code": 1,
+        "guard_reason": null,
+        "cpu_peak": 59.25,
+        "finished": "2026-10-08T21:04:30.854510+00:00"
+      },
+      "measurements": [
+        {
+          "kind": "KDA chunk complete operator timing",
+          "heads": 1,
+          "tokens": 65,
+          "reference_seconds": 0.001633699,
+          "candidate_seconds": 0.004958174,
+          "workspace_bytes": 182528,
+          "timing_pairs": 1,
+          "includes_preparation_and_state": true,
+          "model_benchmark": false
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "output GPU F32",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 8320,
+          "violations": 7198,
+          "nonfinite": 0,
+          "max_abs": 0.010361731052398682,
+          "rms": 0.0008663480697863965,
+          "relative_l2": 0.005023224780783546,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "output FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 8320,
+          "violations": 7198,
+          "nonfinite": 0,
+          "max_abs": 0.01036173294229209,
+          "rms": 0.000866350454504871,
+          "relative_l2": 0.005023238491781119,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "control FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 8320,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 2.909857058641663e-07,
+          "rms": 2.5325332957245437e-08,
+          "relative_l2": 1.4684033079974907e-07,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "convolution GPU F32",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 1152,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rms": 0,
+          "relative_l2": 0,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "convolution FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 1152,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rms": 0,
+          "relative_l2": 0,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "control FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 1152,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rms": 0,
+          "relative_l2": 0,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "recurrent GPU F32",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 16384,
+          "violations": 3604,
+          "nonfinite": 0,
+          "max_abs": 0.001255333423614502,
+          "rms": 5.973537582555379e-05,
+          "relative_l2": 0.0054937261664115035,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "recurrent FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 16384,
+          "violations": 3604,
+          "nonfinite": 0,
+          "max_abs": 0.0012553160756117454,
+          "rms": 5.9734670246197425e-05,
+          "relative_l2": 0.00549366167491412,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "control FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 16384,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 1.8962395861854553e-08,
+          "rms": 1.341910438375724e-09,
+          "relative_l2": 1.2341244901977518e-07,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk state contract",
+          "heads": 1,
+          "tokens": 65,
+          "split": 64,
+          "split_full_bytes": true,
+          "guards_and_inputs_unchanged": true,
+          "numerical_pass": false,
+          "original_weights": false
+        },
+        {
+          "kind": "KDA chunk complete operator timing",
+          "heads": 64,
+          "tokens": 2048,
+          "reference_seconds": 0.038557974,
+          "candidate_seconds": 0.03307834,
+          "workspace_bytes": 239337472,
+          "timing_pairs": 1,
+          "includes_preparation_and_state": true,
+          "model_benchmark": false
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "output GPU F32",
+          "heads": 64,
+          "tokens": 2048,
+          "elements": 16777216,
+          "violations": 14605558,
+          "nonfinite": 0,
+          "max_abs": 0.045400381088256836,
+          "rms": 0.0009658622625741119,
+          "relative_l2": 0.004706210964780326,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "convolution GPU F32",
+          "heads": 64,
+          "tokens": 2048,
+          "elements": 73728,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rms": 0,
+          "relative_l2": 0,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "recurrent GPU F32",
+          "heads": 64,
+          "tokens": 2048,
+          "elements": 1048576,
+          "violations": 241836,
+          "nonfinite": 0,
+          "max_abs": 0.0029888153076171875,
+          "rms": 6.0954655717574666e-05,
+          "relative_l2": 0.004428024147280055,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk state contract",
+          "heads": 64,
+          "tokens": 2048,
+          "split": 1024,
+          "split_full_bytes": true,
+          "guards_and_inputs_unchanged": true,
+          "numerical_pass": false,
+          "original_weights": false
+        }
+      ],
+      "closure": {
+        "at": "2026-10-08T21:05:02.858575+00:00",
+        "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+        "release_sha256": "ff8cbd2783b231026c36631a082f07061e3f59e5f06d98d23d0b33e516d6af0b",
+        "supervisor_retired": true,
+        "child_retired": true,
+        "group_retired": true,
+        "kfd_clients": [],
+        "original_lease_free": true,
+        "artifacts_verified": true,
+        "actual_gpu_exit_code": 1
+      },
+      "performance_qualification": false
+    },
+    {
+      "run_id": "glm53-kda-chunk-functional-155-r2",
+      "plan_sha256": "d0de881d686ad6532e8f8ba6ed6992c17febd8cf3711cab8d8d93db3bc1fe4d2",
+      "command": {
+        "command": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_kda_gpu",
+          "--chunk-only"
+        ],
+        "exit_code": 1,
+        "guard_reason": null,
+        "cpu_peak": 55.75,
+        "finished": "2026-10-08T21:10:03.962622+00:00"
+      },
+      "measurements": [
+        {
+          "kind": "KDA chunk complete operator timing",
+          "heads": 1,
+          "tokens": 65,
+          "reference_seconds": 0.002672191,
+          "candidate_seconds": 0.001811362,
+          "workspace_bytes": 182528,
+          "timing_pairs": 1,
+          "includes_preparation_and_state": true,
+          "model_benchmark": false
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "output GPU F32",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 8320,
+          "violations": 7198,
+          "nonfinite": 0,
+          "max_abs": 0.010361731052398682,
+          "rms": 0.0008663480697863965,
+          "relative_l2": 0.005023224780783546,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "output FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 8320,
+          "violations": 7198,
+          "nonfinite": 0,
+          "max_abs": 0.01036173294229209,
+          "rms": 0.000866350454504871,
+          "relative_l2": 0.005023238491781119,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "control FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 8320,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 2.909857058641663e-07,
+          "rms": 2.5325332957245437e-08,
+          "relative_l2": 1.4684033079974907e-07,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "convolution GPU F32",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 1152,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rms": 0,
+          "relative_l2": 0,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "convolution FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 1152,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rms": 0,
+          "relative_l2": 0,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "control FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 1152,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rms": 0,
+          "relative_l2": 0,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "recurrent GPU F32",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 16384,
+          "violations": 3604,
+          "nonfinite": 0,
+          "max_abs": 0.001255333423614502,
+          "rms": 5.973537582555379e-05,
+          "relative_l2": 0.0054937261664115035,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "recurrent FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 16384,
+          "violations": 3604,
+          "nonfinite": 0,
+          "max_abs": 0.0012553160756117454,
+          "rms": 5.9734670246197425e-05,
+          "relative_l2": 0.00549366167491412,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "control FP64",
+          "heads": 1,
+          "tokens": 65,
+          "elements": 16384,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 1.8962395861854553e-08,
+          "rms": 1.341910438375724e-09,
+          "relative_l2": 1.2341244901977518e-07,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk state contract",
+          "heads": 1,
+          "tokens": 65,
+          "split": 64,
+          "split_full_bytes": true,
+          "guards_and_inputs_unchanged": true,
+          "numerical_pass": false,
+          "original_weights": false
+        },
+        {
+          "kind": "KDA chunk complete operator timing",
+          "heads": 64,
+          "tokens": 2048,
+          "reference_seconds": 0.202825498,
+          "candidate_seconds": 0.1171536,
+          "workspace_bytes": 239337472,
+          "timing_pairs": 1,
+          "includes_preparation_and_state": true,
+          "model_benchmark": false
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "output GPU F32",
+          "heads": 64,
+          "tokens": 2048,
+          "elements": 16777216,
+          "violations": 14605559,
+          "nonfinite": 0,
+          "max_abs": 0.045400381088256836,
+          "rms": 0.0009658627898380017,
+          "relative_l2": 0.004706213533899335,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "convolution GPU F32",
+          "heads": 64,
+          "tokens": 2048,
+          "elements": 73728,
+          "violations": 0,
+          "nonfinite": 0,
+          "max_abs": 0,
+          "rms": 0,
+          "relative_l2": 0,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk numerical",
+          "comparison": "recurrent GPU F32",
+          "heads": 64,
+          "tokens": 2048,
+          "elements": 1048576,
+          "violations": 241836,
+          "nonfinite": 0,
+          "max_abs": 0.0029888153076171875,
+          "rms": 6.0954655717574666e-05,
+          "relative_l2": 0.004428024147280055,
+          "absolute_tolerance": 3e-05,
+          "relative_tolerance": 3e-05
+        },
+        {
+          "kind": "KDA chunk state contract",
+          "heads": 64,
+          "tokens": 2048,
+          "split": 1024,
+          "split_full_bytes": true,
+          "guards_and_inputs_unchanged": true,
+          "numerical_pass": false,
+          "original_weights": false
+        }
+      ],
+      "closure": {
+        "at": "2026-10-08T21:10:16.909623+00:00",
+        "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+        "release_sha256": "13bfbb021751bff74c5c8be2a3281844b96fcbc354eee6bdb038ebced818b73d",
+        "supervisor_retired": true,
+        "child_retired": true,
+        "group_retired": true,
+        "kfd_clients": [],
+        "original_lease_free": true,
+        "artifacts_verified": true,
+        "actual_gpu_exit_code": 1
+      },
+      "performance_qualification": false
+    }
+  ],
+  "model_plan_sha256": "0221be4cdcdc157f25baf3799cadce97da34e39fc7b091c6d1312af024f3be55",
+  "model_binary_sha256": "1cbbf447507f07ff12fcd890bd2c3c5b80744bd5077b14aa1398be6dcd2942d1",
+  "post_run_metadata_only_binary_sha256": "afa1b6de0df4f02d52b2aed5f07782766c4d65b550563216171e3618ac00eac2",
+  "post_run_source_difference": {
+    "files": [
+      "src/models/glm53/executor.c"
+    ],
+    "scope": "Only backend name and source-pin strings corrected. Saved measured binary still emits the older kyuz0 source label; its Kyojin-specific build ID and complete trace prove actual dispatch. No numerical source differs. Current metadata build was not rerun on model."
+  },
+  "model_contract": {
+    "suite": "core",
+    "execution": "shared-reactive-core",
+    "mode": "ar",
+    "vision_model": "",
+    "mtp_model": "",
+    "mtp_draft_tokens_requested": 0,
+    "dense_sampling": "owned-C17-greedy; GLM-template-Low",
+    "synthetic": false,
+    "cache_policy": "off",
+    "prefix_cache_bytes": 0,
+    "ssd_quota_bytes": 0,
+    "ssd_staging_bytes": 0,
+    "context_capacity": 32768,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "output_limit": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "input_kind": "physical-tokens",
+    "physical_prompt_tokens": 16384,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "comparison": [
+    {
+      "run_id": "glm53-hc-decode-model16k-155-r1",
+      "bench_sha256": "6243237f7184799b2a03b48716b937bfcfa7b385ff118f00f86dba141c610c09",
+      "PP_seconds": 86.899924932,
+      "PP_tokens_per_second": 188.53871292547873,
+      "TG_seconds": 13.21497869,
+      "TG_tokens_per_second": 9.685978540159114,
+      "TTFT_seconds": 91.443065678,
+      "job_seconds": 106.146095755,
+      "output_tokens": 128
+    },
+    {
+      "run_id": "glm53-kda-chunk-model16k-155-r1",
+      "bench_sha256": "607bf9c561359ec19cd07b0109c3342deda3b41832600bd22935de31fc61063b",
+      "PP_seconds": 82.870396996,
+      "PP_tokens_per_second": 197.70630519352798,
+      "TG_seconds": 13.313600393,
+      "TG_tokens_per_second": 9.614228775207915,
+      "TTFT_seconds": 105.027764778,
+      "job_seconds": 119.887951709,
+      "output_tokens": 128
+    }
+  ],
+  "output_comparison": {
+    "exact_IDs": false,
+    "matched_prefix_tokens": 12,
+    "first_difference_index": 12,
+    "candidate_ID_at_difference": 220,
+    "control_ID_at_difference": 518,
+    "candidate_tokens": 128,
+    "control_tokens": 128,
+    "same_token_count": true,
+    "same_finish": true,
+    "independent_quality_qualification": false
+  },
+  "PP_throughput_change_percent": 4.862445556034323,
+  "KDA_prefill_kernel_seconds": [
+    10.982949088,
+    6.384704818
+  ],
+  "KDA_kernel_time_change_percent": -41.86711814064634,
+  "chunk_invocations": {
+    "intra": 272,
+    "inverse": 272,
+    "finish": 272,
+    "prepare": 272,
+    "kda_fused_h_o": 272,
+    "kda_inter_off_kernel": 272,
+    "gate_prefix": 272,
+    "transpose_state": 544,
+    "save_history": 272
+  },
+  "chunk_KDA_absent_from_decode": true,
+  "hipHostRegister_seconds": [
+    3.478748785,
+    18.545561926
+  ],
+  "hipHostRegister_cause": "Unproven; same original model registration path. Durations are retained and not subtracted from job/TTFT.",
+  "raw_trace_archive": {
+    "path": "evidence/glm53-kda-chunk-model16k-155-r1/raw-trace.tar.gz",
+    "bytes": 15365519,
+    "sha256": "ff1d92ce0e22f2b2e729b667c08664df2a85090c8783fdf987810cca527a50ca",
+    "members": {
+      "glm53-kda16k-trace_agent_info.csv": {
+        "bytes": 1336,
+        "sha256": "83b4d1605847e9a60adbfcf7003c8c5b59731b83db49ed041a959aca4e89c8de"
+      },
+      "glm53-kda16k-trace_domain_stats.csv": {
+        "bytes": 409,
+        "sha256": "950956b9120d0e532339aa9bc1d03d2f80df696c433abad5c1ed3e6c3744f06b"
+      },
+      "glm53-kda16k-trace_hip_api_stats.csv": {
+        "bytes": 1229,
+        "sha256": "f8fee600d4411e70a57c21b7f66dd757a312677f68646b060e92ad21d820f3da"
+      },
+      "glm53-kda16k-trace_hip_api_trace.csv": {
+        "bytes": 68384629,
+        "sha256": "5ac37be1e235f7543972129636658f6a860eb3983a5cd67a56724bbac29184f1"
+      },
+      "glm53-kda16k-trace_kernel_stats.csv": {
+        "bytes": 13482,
+        "sha256": "4cbd9ff3a5e022177ee241051d78a5a3f6c892ab222fb2ed3b69d1e29046b035"
+      },
+      "glm53-kda16k-trace_kernel_trace.csv": {
+        "bytes": 86680385,
+        "sha256": "4686aa3d59e069221b5433b52a663638cbf0907a0fcfe8fc9715c4b695065750"
+      },
+      "glm53-kda16k-trace_memory_allocation_stats.csv": {
+        "bytes": 261,
+        "sha256": "7c6d804c5a246659930ef00e0912ddcbccb3342a949f273a42327e3ecf84ec67"
+      },
+      "glm53-kda16k-trace_memory_allocation_trace.csv": {
+        "bytes": 45502,
+        "sha256": "538474ffb5c89519eb9848eeb6545516bbd2c43eee028cf9c6cd8020193629df"
+      },
+      "glm53-kda16k-trace_memory_copy_stats.csv": {
+        "bytes": 168,
+        "sha256": "4bbce9b111935d3c73f9304bba96f038e2197b9b864e61e22a159b95966c7c49"
+      },
+      "glm53-kda16k-trace_memory_copy_trace.csv": {
+        "bytes": 14522,
+        "sha256": "7827bbaae9d817476dcb6f5c8e15f61c580f514bd33d74a3683378f40b539a61"
+      }
+    },
+    "all_members_verified": true,
+    "original_raw_files_retained": true
+  },
+  "host_validation": {
+    "release_graph_lifetime_layout": "3/3",
+    "native_ASan_UBSan_LSan_graph_lifetime_layout": "3/3",
+    "metadata_contract_each": "1/1",
+    "default_OFF_graph": "1/1",
+    "offline_analyzer": "12/12"
+  },
+  "model_closure": {
+    "at": "2026-10-08T21:19:15.341461+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "8d618e991075f8f61a90ca2debbbde7558439b39be1bc9da86c4be1662127b83",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "quality_qualified": false,
+  "limitations": [
+    "Synthetic output/state exceed unchanged FP64/F32 tolerance; both component children exit1. No nonfinite values, guard/input mutation or aligned continuation mismatch observed.",
+    "Original model128 IDs first diverge at index12; this neither proves quality harm nor independent quality parity.",
+    "One instrumented .155 diagnostic; new-only16K, no retained model control replay/rebuild; not .157 performance.",
+    "Initial component timings include cold dispatch overhead and vary strongly; do not extrapolate their ratios to whole-model throughput.",
+    "Current native fused kernel reports56 bytes private scratch and256 VGPR; upstream spill-free claim is not locally established.",
+    "Original model formats are fixed; transient BF16 arithmetic is explicit and default OFF.",
+    "No128K model/quality/concurrency/speculative/state-snapshot qualification is established."
+  ]
+}

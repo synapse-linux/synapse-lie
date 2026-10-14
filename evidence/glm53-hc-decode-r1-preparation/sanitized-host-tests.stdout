@@ -1,0 +1,53 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-host-sanitized
+    Start 15: glm53_session_lifetime
+1/3 Test #15: glm53_session_lifetime ...........***Failed    0.16 sec
+ ==11==LeakSanitizer has encountered a fatal error.
+==11==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==11==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 16: glm53_executor_contract
+2/3 Test #16: glm53_executor_contract ..........***Failed    0.02 sec
+==15==LeakSanitizer has encountered a fatal error.
+==15==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==15==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+    Start 17: glm53_batch_graph
+3/3 Test #17: glm53_batch_graph ................***Failed    0.24 sec
+ Projection catalog bindings: 3 blocks, 2406 exact tensors, 1 final head; no arithmetic
+Projection catalog bindings: 1 blocks, 810 exact tensors, 1 final head; no arithmetic
+Projection catalog bindings: 1 blocks, 788 exact tensors, 1 final head; no arithmetic
+Shared frontier: PREFILL count2047 position2047; fixed KDA/DSA handles
+Projection catalog bindings: 1 blocks, 788 exact tensors, 1 final head; no arithmetic
+Shared frontier: DECODE count1 position2048; fixed KDA/DSA handles
+Projection catalog bindings: 1 blocks, 810 exact tensors, 1 final head; no arithmetic
+Shared frontier: PREFILL count1 position2049; fixed KDA/DSA handles
+Projection catalog bindings: 1 blocks, 810 exact tensors, 1 final head; no arithmetic
+Shared frontier: DECODE count1 position2050; fixed KDA/DSA handles
+Projection catalog bindings: 1 blocks, 810 exact tensors, 1 final head; no arithmetic
+Shared frontier: PREFILL count2 position2052; fixed KDA/DSA handles
+Projection catalog bindings: 1 blocks, 810 exact tensors, 1 final head; no arithmetic
+Shared frontier: PREFILL count2047 position4099; fixed KDA/DSA handles
+Equal-shape catalog swap refused: DECODE blk.0.kda_q.weight / blk.0.kda_k.weight
+Equal-shape catalog swap refused: DECODE blk.0.kda_q.weight / blk.1.kda_q.weight
+Equal-shape catalog swap refused: DECODE blk.0.kda_f_b.weight / blk.0.kda_g_b.weight
+Equal-shape catalog swap refused: PREFILL blk.0.kda_q.weight / blk.0.kda_k.weight
+Equal-shape catalog swap refused: PREFILL blk.0.kda_q.weight / blk.1.kda_q.weight
+Equal-shape catalog swap refused: PREFILL blk.0.kda_f_b.weight / blk.0.kda_g_b.weight
+Final publication gate: DECODE / concurrent cancel
+Final publication gate: DECODE / identity failure
+Final publication gate: PREFILL / concurrent cancel
+Final publication gate: PREFILL / identity failure
+Projection catalog bindings: 1 blocks, 788 exact tensors, 1 final head; no arithmetic
+==21==LeakSanitizer has encountered a fatal error.
+==21==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==21==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+
+0% tests passed, 3 tests failed out of 3
+
+Total Test time (real) =   0.42 sec
+
+The following tests FAILED:
+	 15 - glm53_session_lifetime (Failed)
+	 16 - glm53_executor_contract (Failed)
+	 17 - glm53_batch_graph (Failed)

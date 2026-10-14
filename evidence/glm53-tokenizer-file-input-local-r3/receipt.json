@@ -1,0 +1,85 @@
+{
+  "schema": "synapse-lie.glm53-256k-input-local-tests.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "8 MiB tokenizer and GLM one-user renderer limits; synthetic CPU tests, no original-weight forward",
+  "gpu_run": false,
+  "model_forward": false,
+  "environment": {
+    "HIP_VISIBLE_DEVICES": "-1",
+    "ROCR_VISIBLE_DEVICES": "-1",
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "steps": [
+    {
+      "name": "release_build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-existing-bench",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "test_glm53_executor_contract",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_build.stdout",
+      "stderr_log": "release_build.stderr"
+    },
+    {
+      "name": "release_ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-existing-bench",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(tokenizer|executor_contract)$"
+      ],
+      "exit_code": 0,
+      "stdout_log": "release_ctest.stdout",
+      "stderr_log": "release_ctest.stderr"
+    },
+    {
+      "name": "asan_ubsan_build",
+      "argv": [
+        "cmake",
+        "--build",
+        ".deps/glm53-executor-clang-sanitized",
+        "--target",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_tokenizer",
+        "test_glm53_executor_contract",
+        "-j2"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_build.stdout",
+      "stderr_log": "asan_ubsan_build.stderr"
+    },
+    {
+      "name": "asan_ubsan_ctest",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        ".deps/glm53-executor-clang-sanitized",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(tokenizer|executor_contract)$"
+      ],
+      "exit_code": 0,
+      "stdout_log": "asan_ubsan_ctest.stdout",
+      "stderr_log": "asan_ubsan_ctest.stderr"
+    }
+  ],
+  "source_sha256": {
+    "include/lie/glm53_tokenizer.h": "6c118e1e37e8dd2a866b151a99d7294fa400bd6f641f586cb272b4381f671f48",
+    "src/models/glm53/tokenizer.c": "be5080a22a2cfbf2be72a895d4051a3c95da293ec85cf61f5422d7d9a2b7f062",
+    "src/models/glm53/executor.c": "b756cb02e12ca24ddaa558c0d5134f041f74392fa99cebbc1b721597a1d9b76a",
+    "tools/glm53_tokenize.c": "673fc36991ea0021528656e1f24b89c33d974348ec3b049fab7aec1399e63325",
+    "tests/glm53_tokenizer.c": "e329e4af86d7c0723c70f6aa2bd9b5cd0bfb1d912bc040c6e75cccbe744398c0",
+    "tests/glm53_tokenizer_test.py": "c2cfedd922cc64a5f47c46f400f7d8d067c198a3219437ce29eb49b52deeb859",
+    "tests/glm53_executor_contract.c": "2fcc622c40cb55ac1d68b54bfc224ac6623037754cc9567ba4fa36e168aee682"
+  }
+}

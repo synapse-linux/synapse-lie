@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binary_sha256": "6caffe506d309da53163c1411822b17ec85cdbff8f64161405b084594b317b0c",
+  "gpu_run": false,
+  "instructions_total": 278,
+  "opcodes": {
+    "ds_bpermute_b32": 20,
+    "global_load_b32": 4,
+    "global_load_u16": 1,
+    "v_dual_mov_b32": 5,
+    "v_fma_f32": 4
+  },
+  "resources": {
+    "private_segment_fixed_size": 0,
+    "sgpr_count": 24,
+    "vgpr_count": 20,
+    "vgpr_spill_count": 0
+  },
+  "schema": "synapse-lie.glm53-bf16-group-baseline-isa.v1",
+  "source_sha256": "64b343cde3f63c3adbe6ab8493bd23703823200f72c01f5b1b559bcf780bbd5e",
+  "symbol": "_ZL10bf16_groupPfPKhPKfjjj"
+}

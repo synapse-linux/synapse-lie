@@ -1,0 +1,5 @@
+{"event": "window_admit", "owner": "synapse-lie-glm", "label": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1", "at": "2026-10-12T13:08:12.359052+00:00", "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78", "plan_sha256": "506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82", "supervisor": {"pid": 1018663, "state": "R", "pgrp": 1018660, "start": 37012229}, "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-ar-integrated-core16k-157-20261012-r1/evidence/admission.json"}
+{"event": "command_complete", "tag": "preflight-control", "exit_code": 0, "at": "2026-10-12T13:08:13.374180+00:00"}
+{"event": "command_complete", "tag": "preflight-candidate", "exit_code": 0, "at": "2026-10-12T13:08:14.387354+00:00"}
+{"event": "command_complete", "tag": "candidate-a", "exit_code": 0, "at": "2026-10-12T13:09:05.428211+00:00"}
+{"admitted": true, "error": "AssertionError(('control-a', 1, \"AssertionError('command timeout')\"))", "passed": false, "plan_sha256": "506bae8c42d32e5885ae7c02188976420fb6f909aba06c313e93ce00721e1c82", "run_id": "glm53-kyojin-ar-integrated-core16k-157-20261012-r1"}

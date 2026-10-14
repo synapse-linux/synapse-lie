@@ -1,0 +1,28 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "candidate": {
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfgea3cc8224993",
+    "bytes": 3462128,
+    "cache_sha256": "7587d65b108c9442ce242b2e414994c19b4bb3b1bd0972b31e91a4028d59e240",
+    "path": "run/glm53-q8-wide-f16-recheck-20261013/synapse-lie-bench",
+    "sha256": "7034f9bdc930a7ad0ac371987d619dfb308c30e99f44aa5583d16c1f6e2c4b13"
+  },
+  "cmake_option_delta": {
+    "LIE_GLM53_Q8_WIDE_F16": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "control": {
+    "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg673c2929b7d9",
+    "bytes": 3462128,
+    "cache_sha256": "8943865f95c359a936a8f5995663a1e4b3d89a8cfc41b56aa058a822946cf26b",
+    "path": "run/glm53-q2-down-wave4-control-20261013/synapse-lie-bench",
+    "sha256": "c8d9576d9b8a4e18765e761e9e88a74e5958bc9aa2cbfc730a5deba686554976"
+  },
+  "dispatch": "Original Q8_0 K16384/M4096 switches to F16 WMMA only for n>=96. AR decode n=1 remains I8.",
+  "limitations": "Static CMake/dispatch check and masked build do not establish full-model speed or numerical impact.",
+  "profile": "cmake/glm53/KyojinCandidate.cmake",
+  "schema": "synapse-lie.glm53-q8-wide-f16-build-pair.v1",
+  "scope": "GPU-masked local gfx1151 Release builds; no model inference"
+}

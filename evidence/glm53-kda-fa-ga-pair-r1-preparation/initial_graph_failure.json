@@ -1,0 +1,4 @@
+{
+  "exit_code": 8,
+  "cause": "Host projection oracle retained the old sequential F_A,F_B,BETA,G_A binding order; expected kda_f_b when paired call supplied kda_g_a. After changing the prefill-only oracle order the graph reached the later dense_pairs assertion. No model/GPU run occurred."
+}

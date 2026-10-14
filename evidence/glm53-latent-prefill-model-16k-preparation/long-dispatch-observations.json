@@ -1,0 +1,46 @@
+{
+  "threshold_ns": 1000000000,
+  "observations": {
+    "reference": [],
+    "candidate": [
+      {
+        "name": "glm53_rocm_kda_prefill_prepare_kernel(float*, float*, float*, float*, float*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float)",
+        "duration_ns": 2417555448,
+        "start": 4930020149586650,
+        "phase": "prefill"
+      },
+      {
+        "name": "index_scores_prefill(float*, __half const*, float const*, float const*, unsigned int, unsigned int)",
+        "duration_ns": 2084852393,
+        "start": 4930079971623936,
+        "phase": "prefill"
+      },
+      {
+        "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+        "duration_ns": 2392440312,
+        "start": 4930112255948128,
+        "phase": "decode"
+      },
+      {
+        "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+        "duration_ns": 1447602682,
+        "start": 4930115296700690,
+        "phase": "decode"
+      },
+      {
+        "name": "matrix_vector(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long, int)",
+        "duration_ns": 1342963188,
+        "start": 4930128777837397,
+        "phase": "decode"
+      },
+      {
+        "name": "route_top8(int*, float*, float const*, float const*)",
+        "duration_ns": 2253010320,
+        "start": 4930131041440261,
+        "phase": "decode"
+      }
+    ]
+  },
+  "durations_not_removed_from_results": true,
+  "cause_established": false
+}

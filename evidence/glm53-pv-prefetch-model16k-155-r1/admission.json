@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-pv-prefetch-model16k-155-r1",
+  "at": "2026-10-08T23:38:36.749699+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3284765,
+    "start": 494444590,
+    "group": 3284765,
+    "state": "R"
+  },
+  "plan_sha256": "70991b0f641db957fdd123ab5b171bdb08f13513c0f50f91c8fa783662f7c3ed",
+  "preflight": {
+    "at": "2026-10-08T23:38:36.749689+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      51.5
+    ]
+  }
+}

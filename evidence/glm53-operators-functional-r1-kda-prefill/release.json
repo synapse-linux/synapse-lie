@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-operators-functional-r1-kda-prefill",
+  "at": "2026-10-08T12:24:22.936317+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "25c48af75da30773ac188245aa553231364ebb813837f7a4192d1b689f73d17c"
+}

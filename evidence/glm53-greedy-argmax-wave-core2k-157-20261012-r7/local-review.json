@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "all_collected_artifacts_hash_match": true,
+    "five_original_fds_released": true,
+    "model_metadata_unchanged": true,
+    "no_model_command_spawned": true,
+    "registry_tail_is_this_release": true,
+    "strong_closure_passed": true,
+    "two_external_scans_clean": true,
+    "two_masked_build_info_preflights_passed": true
+  },
+  "collected_artifacts": 24,
+  "hash_verified": 24,
+  "mismatches": [],
+  "performance_result": null,
+  "plan_sha256": "413768e7954547a0c8dfdd06b07302692e25499284dc2b73f4d1106cbe76aea2",
+  "release_error": "FileNotFoundError(2, 'No such file or directory')",
+  "release_passed": false,
+  "release_sha256": "77bb12dd78b842833c28059372e25c1c129f910a8098d243eb4161349767985d",
+  "review_exit_code": 0,
+  "run_id": "glm53-greedy-argmax-wave-core2k-157-20261012-r7",
+  "run_result": "failed before first model request: control executable path was not staged at the command path",
+  "schema": "synapse-lie.glm53-r7-local-review.v1",
+  "strong_closure_sha256": "cf482a53a5ce8ca8f5b3f47b640b6dd63adfd2d3c3380dc62f1f868027dd525e"
+}

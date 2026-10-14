@@ -1,0 +1,10 @@
+W20261010 03:53:50.851539 139817051868800 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000540 sec
+W20261010 03:53:50.851711 139817051868800 simple_timer.cpp:55] [rocprofv3] '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-bf16-group8-local-r1/test_glm53_numeric_gpu --hc-full-only' ::     0.000000 sec
+W20261010 03:53:51.028251 139817051868800 tool.cpp:2423] HSA version 1.18.0 initialized (instance=0)
+W20261010 03:53:51.472874 139817051868800 simple_timer.cpp:55] [rocprofv3] '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-bf16-group8-local-r1/test_glm53_numeric_gpu --hc-full-only' ::     0.621163 sec
+E20261010 03:53:51.478579 139817051868800 output_stream.cpp:111] Opened result file: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-bf16-group8-profile-full-155-20261010-r2/glm53-bf16-group8-profile-full-155-20261010-r2-trace_kernel_stats.csv
+E20261010 03:53:51.478677 139817051868800 output_stream.cpp:111] Opened result file: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-bf16-group8-profile-full-155-20261010-r2/glm53-bf16-group8-profile-full-155-20261010-r2-trace_kernel_trace.csv
+E20261010 03:53:51.482091 139817051868800 output_stream.cpp:111] Opened result file: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-bf16-group8-profile-full-155-20261010-r2/glm53-bf16-group8-profile-full-155-20261010-r2-trace_agent_info.csv
+E20261010 03:53:51.482150 139817051868800 output_stream.cpp:111] Opened result file: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/evidence/glm53-bf16-group8-profile-full-155-20261010-r2/glm53-bf16-group8-profile-full-155-20261010-r2-trace_domain_stats.csv
+W20261010 03:53:51.482996 139817051868800 simple_timer.cpp:55] [rocprofv3] output generation ::     0.009542 sec
+W20261010 03:53:51.483036 139817051868800 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.009610 sec

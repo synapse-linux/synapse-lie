@@ -1,0 +1,71 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "byte_different_shared_functions": [
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, false, false, false, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 16, 2, false, false, false, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 16, 2, true, false, false, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 48, 2, false, false, false, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 48, 2, true, false, false, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 64, 2, false, false, false, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 64, 2, true, false, false, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+    "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 256, 64, 2, true, false, false, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)16 == (glm53_qwen_routed::WeightType)10 && !false, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+  ],
+  "candidate_kernel": {
+    "body_sha256": "3b96bf539ac4d20d8143d2773948cc9a0a10a81227a73f1a0303ee2e16e70a9c",
+    "bytes": 42888,
+    "opcode_sequence_sha256": "26c8de84be7182805607eca2c1f4070b5ab3b6bd7723f0064258a45dced28433",
+    "resources": {
+      "group_segment_fixed_size": 24832,
+      "private_segment_fixed_size": 48,
+      "sgpr_count": 53,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 161,
+      "vgpr_spill_count": 0
+    },
+    "static_ds_load": 140,
+    "static_global_load": 252,
+    "static_scratch_load": 2,
+    "static_scratch_store": 4,
+    "static_wmma": 32
+  },
+  "candidate_name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 64, 2, false, false, true, false, 4>(void const*, std::conditional<(glm53_qwen_routed::WeightType)10 == (glm53_qwen_routed::WeightType)10 && !true, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "candidate_object": {
+    "device_image_sha256": "a1307125533ae1526a152724684a1b6b0bbbb9a2750f60b32c00c8a9bd1609e4",
+    "object_sha256": "98ae8d06c27c23e1a3d0d28f6ae376724a2b7578c965e2c55c410fed8bbdcc2c"
+  },
+  "cmake_option_delta": {
+    "LIE_GLM53_Q2_DOWN_WAVE4": [
+      "OFF",
+      "ON"
+    ]
+  },
+  "control_kernel": {
+    "body_sha256": "e69045704d847645bc47bd4b5dba638636aee8fae6c3d832355ffd8e28c818e0",
+    "bytes": 21856,
+    "opcode_sequence_sha256": "875ac73c3bf4f8b8c7e60906c3a4932805e9d5a799040d981190c88bc280a7f2",
+    "resources": {
+      "group_segment_fixed_size": 24832,
+      "private_segment_fixed_size": 0,
+      "sgpr_count": 42,
+      "sgpr_spill_count": 0,
+      "vgpr_count": 97,
+      "vgpr_spill_count": 0
+    },
+    "static_ds_load": 86,
+    "static_global_load": 126,
+    "static_scratch_load": 0,
+    "static_scratch_store": 0,
+    "static_wmma": 16
+  },
+  "control_name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 64, 2, false, false, true, false, 8>(void const*, std::conditional<(glm53_qwen_routed::WeightType)10 == (glm53_qwen_routed::WeightType)10 && !true, float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+  "control_object": {
+    "device_image_sha256": "56b04a0a42125c3aea7b6d1e87524b726e135d02b24f879dbfbfe86a779e2f82",
+    "object_sha256": "c5c39544c2a77b3e0be773d45c1fe60be7a58ebac35892a4fde6d4ca7045b67b"
+  },
+  "limitations": "Static resource and instruction counts do not prove numerical equivalence or full-request speed.",
+  "resource_or_opcode_different_shared_functions": [],
+  "schema": "synapse-lie.glm53-q2-wave4-codegen.v1",
+  "scope": "GPU-masked local gfx1151 Release object comparison; no model inference",
+  "shared_functions": 17
+}

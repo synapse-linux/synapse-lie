@@ -1,0 +1,18 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "argv": [
+    "cmake",
+    "-C",
+    "cmake/glm53/KyojinCandidate.cmake",
+    "-S",
+    "cmake/glm53",
+    "-B",
+    "run/glm53-iq2-pair-bn128-local-20261013",
+    "-DLIE_GLM53_IQ2_PAIR_BN128=ON",
+    "-DBUILD_TESTING=ON",
+    "-DCMAKE_BUILD_TYPE=Release"
+  ],
+  "exit_code": 0,
+  "gpu_masked": true,
+  "elapsed_seconds": 0.2895970344543457
+}

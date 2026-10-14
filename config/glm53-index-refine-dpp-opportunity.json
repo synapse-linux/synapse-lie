@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-dpp-opportunity.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Offline lower-bound work arithmetic for complete aligned prompts; no new GPU/model run and no performance projection",
+  "sources_sha256": {
+    "src/models/glm53/index_scores_wmma.hip.inc": "3c6e8c8a450e87a552d8f8f24015a89cdfa700bdf183353f6325765f901bb8f3",
+    "config/glm53-index-refine-bound-audit.json": "150720876606d0491353d2e2f66d10c4832425c0c80500555a793251a0381918",
+    "config/glm53-index-refinement-depth-budget-audit.json": "65cecb93222059eae198942e60ecc7970d0b98cb24952df4485d573ada8b13cb",
+    "config/glm53-index-refine-dpp-local-isa-compare.json": "ae60ed8f68aee8db477e24845d96024b281d31a2a65aef3b9218be45a800c2c6",
+    "evidence/glm53-index-wmma-bound-model16k-155-r2/bench.jsonl": "838c98f4f6c15b7825f79b8b5ea5de776e644df5ad979d7db214681580a92f0d"
+  },
+  "formula": "11 DSA layers * (physical_prompt_tokens - 2048 sparse threshold) * 512 approximate winners * 32 heads * 4 replaced row-local wave reduction steps",
+  "rows": [
+    {
+      "physical_prompt_tokens": 16384,
+      "minimum_refined_rows_current_algorithm": 80740352,
+      "heads_per_exact_row": 32,
+      "replaced_wave_reduction_steps_per_head": 4,
+      "minimum_changed_wave_reduction_steps": 10334765056
+    },
+    {
+      "physical_prompt_tokens": 131072,
+      "minimum_refined_rows_current_algorithm": 726663168,
+      "heads_per_exact_row": 32,
+      "replaced_wave_reduction_steps_per_head": 4,
+      "minimum_changed_wave_reduction_steps": 93012885504
+    },
+    {
+      "physical_prompt_tokens": 262144,
+      "minimum_refined_rows_current_algorithm": 1464860672,
+      "heads_per_exact_row": 32,
+      "replaced_wave_reduction_steps_per_head": 4,
+      "minimum_changed_wave_reduction_steps": 187502166016
+    }
+  ],
+  "saved_original_model_16k": {
+    "full_prefill_seconds": 63.044243293,
+    "exact_refinement_duration_ns": 2156600865,
+    "zero_cost_removal_of_all_refinement_throughput_ceiling_percent": 3.5419352417039196,
+    "limit": "This ceiling is for one saved 16K prefill; DPP changes only part of refinement and must gain less than an impossible zero-cost removal. It is not a 128K ceiling."
+  },
+  "decision": "The four row-local reductions remain a large source-level work opportunity even at the current algorithm\u2019s 512-candidate floor. Prioritize actual OFF/ON GPU equality and component timing once an admitted host is available; candidate counts and stage timing remain necessary to choose scan/compaction work at 128K.",
+  "limits": [
+    "The source-level step count is not a GPU instruction counter, latency estimate, throughput prediction or DRAM traffic.",
+    "The 512 floor applies to this bounded-refinement algorithm, not all possible exact top-k algorithms.",
+    "No original-model 128K/256K candidate distribution or DPP numerical equality has been measured."
+  ]
+}

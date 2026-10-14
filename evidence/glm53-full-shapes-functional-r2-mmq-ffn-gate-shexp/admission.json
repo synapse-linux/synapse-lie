@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-full-shapes-functional-r2-mmq-ffn-gate-shexp",
+  "at": "2026-10-08T13:35:11.115584+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 2962627,
+    "start": 490824032,
+    "group": 2962512,
+    "state": "R"
+  },
+  "plan_sha256": "7367dc7b0fe30e7a5078dd7763298348f15e16c0f8413219f7bcc0da14a5a127",
+  "preflight": {
+    "at": "2026-10-08T13:35:11.115579+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      63.25
+    ]
+  }
+}

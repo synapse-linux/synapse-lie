@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-bf16-group8-mapped-rate-155-20261010-r1",
+  "at": "2026-10-10T03:57:20.569807+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 274295,
+    "start": 504636976,
+    "group": 274295,
+    "state": "R"
+  },
+  "plan_sha256": "41d19b299424f3a9bc0293e9f829615c10e79bce280060f82da44417eae1a85f",
+  "preflight": {
+    "at": "2026-10-10T03:57:20.569797+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      49.25
+    ]
+  }
+}

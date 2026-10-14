@@ -1,0 +1,65 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.479920453907276,
+      "decode_tps": 14.479920292966485,
+      "prefill_per_request_median_tps": 414.4074471720181,
+      "prefill_tps": 414.407292746802
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.482133600282872,
+      "decode_tps": 14.48213359685084,
+      "prefill_per_request_median_tps": 467.3483450371908,
+      "prefill_tps": 467.34597700649607
+    }
+  },
+  "build_pair_receipt": "config/glm53-iq2-split-codegen-20261013-r1.json",
+  "candidate_delta_percent": {
+    "decode_percent": -0.015282995903564967,
+    "prefill_percent": -11.327514703086495
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "collection_sha256": "4e25704add39036f2eb1d49badaefafb64f97956353a16ea4c2342cc7c4675c4",
+  "decision": "Keep LIE_GLM53_IQ2_SPLIT_PROJECTIONS OFF in the selected profile: original-Q2 prefill regressed 11.33%; one-token decode is unchanged. Preserve the code as an opt-in Kyojin source adaptation for future row-layout work, but do not retest the same two-launch algorithm at 16K.",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": "Original antirez GLM Q2, 16384 physical IDs, context16512, C1, chunk2048, AR TG128, cache0, no MTP; ABBA, two requests per arm",
+  "independent_review_passed": true,
+  "limits": "This is a matched 16K performance screen, not the full 8K-256K curve or a quality qualification. Static codegen shows reduced VGPR and no spill, but the doubled projections and extra activation pass increased full-request prefill time.",
+  "numerical_diagnostic": {
+    "cross_arm_changed_ids": 0,
+    "cross_arm_equal": true,
+    "quality_gate_used": false,
+    "within_candidate_equal": true,
+    "within_control_equal": true
+  },
+  "plan_sha256": "889ee0605a10adff97147beba86863a252ecf39459a1df4a1437e31b9321ece1",
+  "release_sha256": "f08d28d88d1a712408853477b705cb95d5777fe9230c129db3c2008d22900149",
+  "remote_runner_exit_code": 0,
+  "review_exit_code": 0,
+  "run_id": "glm53-iq2-split-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.481447021910348,
+      "prefill_tps": 414.6604194226521
+    },
+    "candidate-b": {
+      "decode_tps": 14.478393885904206,
+      "prefill_tps": 414.1544749213842
+    },
+    "control-a": {
+      "decode_tps": 14.481910658238176,
+      "prefill_tps": 468.4003408671298
+    },
+    "control-b": {
+      "decode_tps": 14.482356542327569,
+      "prefill_tps": 466.2963492072519
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-split-core16k-result.v1",
+  "source_commit": "16a2d37d09725955e013b3603ca5e8baa17b4d96",
+  "strong_closure_sha256": "dfb6f606e5e3b4a60309bb01fdcc9d4414551bf483be26806c96d871952e922c"
+}

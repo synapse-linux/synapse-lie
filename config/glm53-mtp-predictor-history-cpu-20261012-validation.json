@@ -1,0 +1,70 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-mtp-predictor-history-cpu-validation.v1",
+  "host": ".155 localhost",
+  "gpu_run": false,
+  "original_model_inference": false,
+  "option": "LIE_GLM53_MTP_PREDICTOR_HISTORY=ON",
+  "commands": [
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-mtp-predictor-history-cpu -DCMAKE_BUILD_TYPE=Debug -DLIE_GLM53_MTP_PREDICTOR_HISTORY=ON",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake --build run/glm53-mtp-predictor-history-cpu --target test_glm53_session_lifetime test_glm53_batch_graph test_glm53_executor_contract -j2",
+      "exit_code": 2,
+      "failure": "BUILD_TESTING was not enabled in the initial configure; test target absent"
+    },
+    {
+      "command": "cmake -S cmake/glm53 -B run/glm53-mtp-predictor-history-cpu -DBUILD_TESTING=ON",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake --build run/glm53-mtp-predictor-history-cpu --target test_glm53_session_lifetime test_glm53_batch_graph test_glm53_executor_contract -j2",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir run/glm53-mtp-predictor-history-cpu --output-on-failure -R 'glm53_(session_lifetime|batch_graph|executor_contract)'",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B run/glm53-mtp-predictor-history-asan -DCMAKE_BUILD_TYPE=Debug -DLIE_GLM53_MTP_PREDICTOR_HISTORY=ON -DLIE_SANITIZERS=ON -DBUILD_TESTING=ON",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake --build run/glm53-mtp-predictor-history-asan --target test_glm53_session_lifetime test_glm53_batch_graph test_glm53_executor_contract -j2",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir run/glm53-mtp-predictor-history-asan --output-on-failure -R 'glm53_(session_lifetime|batch_graph|executor_contract)'",
+      "exit_code": 8,
+      "failure": "LeakSanitizer is incompatible with the test environment's ptrace; all three tests report its fatal setup error"
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir run/glm53-mtp-predictor-history-asan --output-on-failure -R 'glm53_(session_lifetime|batch_graph|executor_contract)'",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "command": "Focused Debug and sanitizer rebuilds and reruns after cancellation-history reset",
+      "exit_code": 0,
+      "passed_each_profile": 3,
+      "failed_each_profile": 0
+    }
+  ],
+  "correction": {
+    "finding": "Only the first draft consumes target hidden input. Later drafts use predictor hidden input and cannot supply a tail equivalent to verified target replay.",
+    "change": "Store one 4 KiB first-draft DSA tail; use it only when reconciliation emits one token; retain rollback/replay for all other counts.",
+    "focused_debug_rebuild_exit_code": 0,
+    "focused_debug_ctest_exit_code": 0,
+    "focused_debug_tests_passed": 3,
+    "focused_asan_ubsan_rebuild_exit_code": 0,
+    "focused_asan_ubsan_ctest_command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir run/glm53-mtp-predictor-history-asan --output-on-failure -R 'glm53_(session_lifetime|batch_graph|executor_contract)'",
+    "focused_asan_ubsan_ctest_exit_code": 0,
+    "focused_asan_ubsan_tests_passed": 3
+  },
+  "limits": "These CPU fixtures do not execute the new predictor tail history through original-model GPU arithmetic. No decode throughput or task-quality claim follows."
+}

@@ -1,0 +1,7 @@
+/usr/bin/ld: CMakeFiles/test_glm53_batch_graph.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/src/models/glm53/session.c.o: in function `dsa_state':
+session.c:(.text+0x1182e): undefined reference to `lie_glm53_gpu_latent_attention_split'
+collect2: error: ld returned 1 exit status
+make[3]: *** [CMakeFiles/test_glm53_batch_graph.dir/build.make:119: test_glm53_batch_graph] Error 1
+make[2]: *** [CMakeFiles/Makefile2:2086: CMakeFiles/test_glm53_batch_graph.dir/all] Error 2
+make[1]: *** [CMakeFiles/Makefile2:2093: CMakeFiles/test_glm53_batch_graph.dir/rule] Error 2
+make: *** [Makefile:875: test_glm53_batch_graph] Error 2

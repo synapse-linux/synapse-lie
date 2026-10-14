@@ -1,0 +1,34 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "coordination_requests": [
+    {
+      "delivery": "queued",
+      "queue_id": "01a12d52-6f8d-7a70-8881-6d2fe7e1166c",
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c"
+    },
+    {
+      "delivery": "queued",
+      "queue_id": "01a12d52-6adb-7fe3-b194-e3b36500cbdc",
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3"
+    },
+    {
+      "delivery": "queued",
+      "queue_id": "01a12d52-680c-7d03-b652-4770b12a4815",
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc"
+    }
+  ],
+  "gpu_lease_acquired": false,
+  "peer_declaration_gate_bypassed_by_user": true,
+  "peer_declarations": [],
+  "plan_sha256": "8fc0e39c4467c98c6b7ac22d581b0f17aefa10c1e7bf3480e780770560923330",
+  "run_id": "glm53-q8-composite-128k-157-20261012-r2-control",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-window-coordination.v3",
+  "user_authorization": {
+    "basis": "Direct user instruction: benchmark GLM on .157 when free; run a fresh 128K Q8-OFF control because temporal drift makes the saved-control Q8 comparison ambiguous.",
+    "explicit": true,
+    "plan_sha256": "8fc0e39c4467c98c6b7ac22d581b0f17aefa10c1e7bf3480e780770560923330",
+    "run_id": "glm53-q8-composite-128k-157-20261012-r2-control",
+    "scope": "One fresh saved-binary original GLM Q2 C1 128K physical-ID Q8-OFF control, chunk2048/TG128/cache0, compared with exact saved Q8-ON candidate bytes from r1. Wave scorer and split-key attention ON in both; stage reuse and QKV grouping OFF. No candidate replay or quality gate. Five original FDs before stage, own workloads only, collection/review/strong closure/release. No remote build, install, conversion, service change, tuning, cleanup or future grant."
+  }
+}

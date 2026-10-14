@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-runtime-trace-155-r1",
+  "at": "2026-10-08T14:19:22.881019+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "c98f56d37404ce8e24306c569f2a4bf72dc252977468d1877691f6dc300aa6d8"
+}

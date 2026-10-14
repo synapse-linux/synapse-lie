@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.glm53-q8-library-contract-audit.v1",
+  "SPDX-License-Identifier": "MIT",
+  "scope": "Offline arithmetic and resource screen of ordinary INT8 GEMM versus original Q8_0/Q8_1 projections",
+  "gpu_run": false,
+  "new_performance_result": false,
+  "original_projection": "sum_over_32_value_blocks((weight_f16_scale[row,block] * activation_f32_scale[token,block]) * int32_dot32(weight_i8_codes,activation_i8_codes))",
+  "ordinary_int8_gemm_limitation": "The integer products are summed across K before an output-only scale; a per-block scale product cannot generally be reconstructed from that one sum",
+  "hipblaslt_documentation": {
+    "gfx1151_linux_support": "https://rocm.docs.amd.com/en/docs-6.4.2/about/release-notes.html",
+    "int8_type": "https://rocm.docs.amd.com/projects/hipBLASLt/en/docs-7.2.4/reference/datatypes.html",
+    "matmul_and_block_scale": "https://rocm.docs.amd.com/projects/hipBLASLt/en/docs-7.2.4/reference/api-reference.html",
+    "limitation": "Type and device support do not prove that the installed library has an algorithm preserving original F16/F32 scales and reduction order"
+  },
+  "saved_original_model_shapes": [
+    {
+      "tokens": 2048,
+      "k": 4096,
+      "rows": 8192,
+      "saved_calls": 272,
+      "saved_gpu_kernel_seconds": 1.738336,
+      "q8_blocks_per_dot": 128,
+      "final_output_mib": 64,
+      "hypothetical_all_int32_partials_gib_per_call": 8
+    },
+    {
+      "tokens": 2048,
+      "k": 8192,
+      "rows": 4096,
+      "saved_calls": 272,
+      "saved_gpu_kernel_seconds": 1.365877,
+      "q8_blocks_per_dot": 256,
+      "final_output_mib": 32,
+      "hypothetical_all_int32_partials_gib_per_call": 8
+    },
+    {
+      "tokens": 2048,
+      "k": 16384,
+      "rows": 4096,
+      "saved_calls": 88,
+      "saved_gpu_kernel_seconds": 0.978661,
+      "q8_blocks_per_dot": 512,
+      "final_output_mib": 32,
+      "hypothetical_all_int32_partials_gib_per_call": 16
+    }
+  ],
+  "partial_formula_bytes_per_call": "tokens * rows * 4 * (k / 32)",
+  "active_q8_storage": {
+    "packed_bytes": 6872399872,
+    "packed_block_bytes": 34,
+    "values_per_block": 32,
+    "unpacked_f16_bytes": 12936282112,
+    "unpacked_f32_bytes": 25872564224,
+    "allocation_note": "Current session retains the complete GGUF mapping, so an additional unpacked buffer adds its full byte count unless a different ownership policy is implemented"
+  },
+  "source_sha256": {
+    "src/models/glm53/qwen_dense.hip.cpp": "950a263bb9fbd57fee3cf739b910ef5ee8f5a6bf5c7987b78053a5178c7a7811",
+    "src/models/glm53/qwen_dense_layout.c": "f3371e92f1f7a7fc9c2d52b48953b2b667efbd32357a3926acc14d108bb80ede",
+    "generated_w8a8_inc": "fce6e93bf9c2f76213a03168fd289791f7e02652e60620acdbdabd3a919d2da9",
+    "config/glm53-expert-q8-shape-audit.json": "e53dbe50428cef7bef25ca8373d7c57d42f961befbb8069675b9b96d025cb38e",
+    "config/glm53-q8-placement-audit.json": "2133ce5ee160de214b7276139d9c51f842953ee3d780a28da200fec841b82cc2"
+  }
+}

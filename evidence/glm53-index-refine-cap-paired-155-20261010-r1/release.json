@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-index-refine-cap-paired-155-20261010-r1",
+  "at": "2026-10-10T01:31:40.354169+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "b3986e51ad9a7fb5b0a956f82f1b4b64c80e730abf6782c02c3bcb490fb2a6f8"
+}

@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-latent-query-pack-model16k-155-r2",
+  "at": "2026-10-08T22:38:05.394565+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "47ade92cd4dd5417d037adc3d314dbe6817a0cda7fc97a656529abf874f8571f"
+}

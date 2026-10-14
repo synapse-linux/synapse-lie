@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="title desc">
+  <title id="title">GLM fused mHC decode screen: phase throughput changes</title>
+  <desc id="desc">ABBA control-versus-candidate percentage deltas at 2K, 16K and 128K physical prompt tokens. Decode gains are 4.653, 4.687 and 4.464 percent. Prefill changes are negative and noncausal because the switch dispatches only in decode. Two samples per arm; screening evidence, not statistical qualification.</desc>
+  <rect width="760" height="440" fill="#fff"/>
+  <text x="380" y="30" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="600" fill="#17212b">HC_FUSED_DECODE: phase-rate delta by prompt length</text>
+  <text x="380" y="52" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#4d5965">Original GLM-5.3-Flash Q2 · ABBA · two requests per arm · screen only</text>
+  <g font-family="sans-serif" font-size="12" fill="#34404a" stroke="#cbd2d8" stroke-width="1">
+    <line x1="92" y1="330" x2="700" y2="330" stroke="#38434d" stroke-width="1.5"/>
+    <line x1="92" y1="72" x2="92" y2="330" stroke="#38434d" stroke-width="1.5"/>
+    <line x1="92" y1="293.1" x2="700" y2="293.1"/><line x1="92" y1="256.3" x2="700" y2="256.3"/>
+    <line x1="92" y1="219.4" x2="700" y2="219.4"/><line x1="92" y1="182.6" x2="700" y2="182.6"/>
+    <line x1="92" y1="145.7" x2="700" y2="145.7"/><line x1="92" y1="108.9" x2="700" y2="108.9"/>
+    <line x1="92" y1="72" x2="700" y2="72"/>
+    <text x="78" y="334" text-anchor="end" stroke="none">−1%</text><text x="78" y="297" text-anchor="end" stroke="none">0%</text>
+    <text x="78" y="260" text-anchor="end" stroke="none">1%</text><text x="78" y="223" text-anchor="end" stroke="none">2%</text>
+    <text x="78" y="186" text-anchor="end" stroke="none">3%</text><text x="78" y="149" text-anchor="end" stroke="none">4%</text>
+    <text x="78" y="112" text-anchor="end" stroke="none">5%</text>
+    <text x="150" y="352" text-anchor="middle" stroke="none">2K</text><text x="395" y="352" text-anchor="middle" stroke="none">16K</text>
+    <text x="640" y="352" text-anchor="middle" stroke="none">128K</text>
+  </g>
+  <text x="396" y="380" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#34404a">Physical prompt tokens</text>
+  <text x="22" y="202" text-anchor="middle" transform="rotate(-90 22 202)" font-family="sans-serif" font-size="13" fill="#34404a">Candidate vs control throughput</text>
+  <polyline points="150,121.7 395,120.5 640,128.4" fill="none" stroke="#087e8b" stroke-width="3"/>
+  <circle cx="150" cy="121.7" r="5" fill="#087e8b"/><circle cx="395" cy="120.5" r="5" fill="#087e8b"/><circle cx="640" cy="128.4" r="5" fill="#087e8b"/>
+  <text x="150" y="108" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#087e8b">+4.653%</text>
+  <text x="395" y="107" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#087e8b">+4.687%</text>
+  <text x="640" y="115" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#087e8b">+4.464%</text>
+  <polyline points="150,303.7 395,297.0 640,320.2" fill="none" stroke="#61758a" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <rect x="145" y="298.7" width="10" height="10" fill="#61758a"/><rect x="390" y="292" width="10" height="10" fill="#61758a"/><rect x="635" y="315.2" width="10" height="10" fill="#61758a"/>
+  <text x="150" y="292" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#61758a">−0.288%</text>
+  <text x="395" y="285" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#61758a">−0.107%</text>
+  <text x="640" y="309" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#61758a">−0.752%</text>
+  <line x1="205" y1="412" x2="238" y2="412" stroke="#087e8b" stroke-width="3"/><circle cx="221" cy="412" r="4" fill="#087e8b"/>
+  <text x="245" y="416" font-family="sans-serif" font-size="12" fill="#34404a">Decode (causal target)</text>
+  <line x1="420" y1="412" x2="453" y2="412" stroke="#61758a" stroke-width="2.5" stroke-dasharray="7 5"/><rect x="432" y="408" width="8" height="8" fill="#61758a"/>
+  <text x="460" y="416" font-family="sans-serif" font-size="12" fill="#34404a">Prefill (noncausal noise)</text>
+</svg>

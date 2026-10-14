@@ -1,0 +1,94 @@
+{
+  "schema": "synapse-lie.glm53-mtp-core-screen.v1",
+  "SPDX-License-Identifier": "MIT",
+  "run_id": "glm53-kyojin-mtp-core2k-155-20261010-r1",
+  "plan": "config/glm53-kyojin-mtp-core2k-155-20261010-r1-plan.json",
+  "plan_sha256": "2482732bcd7f333c42119936ca11304bca288c5f191cde1754a1f813a7007bb4",
+  "candidate_binary": ".deps/glm53-mmq-candidate/synapse-lie-bench",
+  "candidate_binary_sha256": "5b2cc4968ce174886aea277190f12acd9be19eb28f34b9c5a587b2d5c3497776",
+  "bench": "evidence/glm53-kyojin-mtp-core2k-155-20261010-r1/bench.jsonl",
+  "bench_sha256": "94ed729704817c3a3d320b15866a5327a815f3ea7b5acc4899a3d39643427f4c",
+  "strong_closure": "evidence/glm53-kyojin-mtp-core2k-155-20261010-r1/strong-closure.json",
+  "strong_closure_sha256": "28bd4e07268a7b5bbf6aac90fd7154c2566469a8be2354ddbf14cc1d492affba",
+  "actual_exit_code": 0,
+  "contract": {
+    "mode": "mtp",
+    "mtp_model": "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "mtp_draft_tokens_requested": 3,
+    "context_capacity": 4096,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "output_limit": 128,
+    "warmups": 0,
+    "repetitions": 1,
+    "cache_policy": "off",
+    "synthetic": false
+  },
+  "input": {
+    "physical_tokens": 2048,
+    "physical_ids_sha256": "622f01dc382ad5d7678d0da3804dbea1c8d31999b578dfdac83dbb68b4e4605f",
+    "input_file_sha256": "85d97306ecce205ae41e25b9898c48cd54e9125c0b782d391928ab29d2f1fff5"
+  },
+  "candidate": {
+    "prefill_tps": 246.14656855836543,
+    "decode_tps": 5.032798772404631,
+    "first_token_s": 14.488389659,
+    "total_s": 42.03359881,
+    "prompt_tokens": 2048,
+    "output_tokens": 128,
+    "prefill_ns": 8320245990,
+    "decode_ns": 25433164684,
+    "mtp_drafted_tokens": 157,
+    "mtp_accepted_tokens": 75,
+    "decode_calls": 53,
+    "accepted_per_drafted": 0.47770700636942676,
+    "output_ids_sha256": "725b6fd9a6e53cad8a029ec74fed31f2814d010b8a748d74ddc14eb79772a21d",
+    "output_ids_equal_saved_ar": false,
+    "first_output_difference": 58
+  },
+  "saved_same_composition_ar": {
+    "prefill_tps": 362.9069279924346,
+    "decode_tps": 10.430722980098547,
+    "first_token_s": 11.1116558,
+    "total_s": 26.098918684,
+    "binary_sha256": "6d9ee278625c97a80c37828bf91a669b3c52360b16ec18774ec16f2452c7c7ba",
+    "bench_sha256": "fcafccc722cd5179addd55947d4a73075efc9bcc8b780891c5daf0524106b4c3",
+    "matched_physical_ids": true,
+    "binary_identical": false
+  },
+  "observed_change_percent": {
+    "prefill_tps": -32.17363748881179,
+    "decode_tps": -51.750240304463716,
+    "first_token_s": 30.38911499580468,
+    "total_s": 61.0549437658074
+  },
+  "interpretation": "One-shot MTP screen observed slower PP and TG than the saved same-composition AR sample. MTP is not a demonstrated performance contributor in this screen. This is not statistical qualification, does not establish task quality, and does not use any numerical/oracle threshold.",
+  "review_invocation_failures": [
+    {
+      "command": "python3 tools/glm53-core-rate-review.py evidence/.../bench.jsonl",
+      "exit_code": 2,
+      "reason": "invoked an AR-only reviewer without required arguments; no artifact was read or altered"
+    }
+  ],
+  "nonbinding_diagnostics": {
+    "output_ids_equal_saved_ar": false,
+    "first_output_difference": 58,
+    "role": "Diagnostic only; no performance veto."
+  },
+  "local_setup_attempts": [
+    {
+      "command": "cmake -C cmake/glm53/KyojinCandidate.cmake -S cmake/glm53 -B .deps/glm53-mmq-candidate -DCMAKE_BUILD_TYPE=Release",
+      "exit_code": 1,
+      "reason": "Stale LIE_GLM53_IQ2_PAIR_ADAPTIVE=ON required BN80 kernel support; rerun in same build tree with that stale flag forced OFF before compilation."
+    }
+  ],
+  "source_review_finding": {
+    "observed_in_source": [
+      "prefill_mtp_capture evaluates the full proposed draft batch before acceptance is known",
+      "mtp_commit_prefix restores the trunk checkpoint and reruns the accepted prefix on partial acceptance",
+      "mtp_reconcile_verified restores and rebuilds the predictor frontier"
+    ],
+    "timing_attribution": "unmeasured; the current benchmark has no timers for these phases",
+    "next_candidate": "Investigate frontier retirement for appended DSA cache state and bounded snapshots for compact KDA recurrent state, then benchmark one changed MTP candidate against retained AR."
+  }
+}

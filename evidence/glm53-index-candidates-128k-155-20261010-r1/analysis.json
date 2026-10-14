@@ -1,0 +1,81 @@
+{
+  "schema": "synapse-lie.glm53-index-candidates-128k-analysis.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T01:33:25.655144+00:00",
+  "scope": "Original antirez Q2 128K C1/TG128 candidate-count diagnostic on .155 plus separate paired synthetic 128K-shaped cap1024/cap256 component; no canonical PP/TG or model-level candidate speedup claimed.",
+  "run_ids": {
+    "sandbox_failure": "glm53-index-candidate-count-functional-155-20261010-r1",
+    "functional_success": "glm53-index-candidate-count-functional-155-20261010-r2",
+    "original_model_count": "glm53-index-candidate-count-model128k-155-20261010-r1",
+    "paired_cap_component": "glm53-index-refine-cap-paired-155-20261010-r1"
+  },
+  "plans_sha256": {
+    "glm53-index-candidate-count-functional-155-20261010-r1": "dd1a56bcf3ebd5f2d6d148047f5964f4cd221d65c7ff5c2b6897547ca35c3320",
+    "glm53-index-candidate-count-functional-155-20261010-r2": "53446207f8d5ed1d741d01f91e276704c344093ef4014a953dcea53d9e19a214",
+    "glm53-index-candidate-count-model128k-155-20261010-r1": "e6c59014ea4aefc76620ab16e9b96f24e3695f20a1e7ab1f5477b923441913fb",
+    "glm53-index-refine-cap-paired-155-20261010-r1": "2a87d5edbfb4fcb82984e895437cc909153edf4acde3894b734e8244ff3072e2"
+  },
+  "exits": {
+    "glm53-index-candidate-count-functional-155-20261010-r1": {
+      "command": 2,
+      "strong_closure": 0
+    },
+    "glm53-index-candidate-count-functional-155-20261010-r2": {
+      "command": 0,
+      "strong_closure": 0
+    },
+    "glm53-index-candidate-count-model128k-155-20261010-r1": {
+      "command": 0,
+      "strong_closure": 0
+    },
+    "glm53-index-refine-cap-paired-155-20261010-r1": {
+      "command": 0,
+      "strong_closure": 0
+    }
+  },
+  "sandbox_failure_reason": "allocate: no ROCm-capable device is detected",
+  "same_physical_input_ids": true,
+  "same_128_generated_ids_as_canonical": true,
+  "candidate_records": 693,
+  "total_live_rows": 23616198144,
+  "total_passing_rows": 1373012985,
+  "passing_percent_of_live": 5.813861,
+  "rank512_floor": 726663168,
+  "excess_over_floor": 646349817,
+  "excess_percent_of_passing": 47.075288,
+  "neg_inf_cut_queries": 0,
+  "all_passing_queries": 490,
+  "last_16k_window_passing_percent": 3.539268,
+  "paired_component": {
+    "mixed_passing_percent": 5.658365289327416,
+    "mixed_cap1024_ms_median": 0.408059001,
+    "mixed_cap256_ms_median": 0.363171995,
+    "mixed_cap256_latency_change_percent": -11.000126425345035,
+    "fallback_cap1024_ms_median": 0.230278999,
+    "fallback_cap256_ms_median": 0.273622006,
+    "fallback_cap256_latency_change_percent": 18.82195388559942,
+    "both_f32_outputs_byte_equal": true
+  },
+  "diagnostic_prefill_tps_ineligible": 179.90953546388658,
+  "canonical_prefill_tps": 183.666371228119,
+  "source_sha256": {
+    "tools/glm53-candidate-depth-review.py": "8c1190865f4fd984e403ac67b11549c5dea55ac3df7c763518ad9f4844501496",
+    "tests/glm53_candidate_depth_review_test.py": "b0ef56aa621a3a6b0e2fad7f3b5958584a498928c5362aa5f6beaaa8de3cd55e",
+    "tools/plot-glm53-candidate-depth.py": "87a2cf72f63b54366bdf974582a3781e1730cf06b81149e5dfb3c330dfecface"
+  },
+  "artifacts_sha256": {
+    "evidence/glm53-index-candidate-count-model128k-155-20261010-r1/review.json": "862fbc25f024982585b9435ebcfca8dac8989071d69f8c2014ee4de1b32f80c7",
+    "evidence/glm53-index-candidate-count-model128k-155-20261010-r1/candidate-review.json": "e97f0cc3cdd909d2cbaba1c282dd4a81327d17a947535ca5dfd8092f232a8491",
+    "evidence/glm53-index-candidate-count-model128k-155-20261010-r1/strong-closure.json": "65e1fa71235b274dae9e2dc2e991558d68177c7b42bd70e2ea90050c026ff540",
+    "evidence/glm53-index-refine-cap-paired-155-20261010-r1/command.stdout": "392a48a548ae9fd55b4b55763ce6237e0e68f97e6f67067d1e503c681396c74c",
+    "evidence/glm53-index-refine-cap-paired-155-20261010-r1/strong-closure.json": "2004aaecdaaef68bd1b3bc6825330f3d5a68070657db8495fb22dae86221a3e1",
+    "docs/figures/glm53-128k-index-candidates.png": "bb50621d9221996317635187629d16f26530e420ef1788c924f4f2a813a4b00a",
+    "docs/figures/glm53-128k-index-candidates.svg": "a5395eb024d86422885cf8c397df4032b48e2bf488521482d29cb06b61814c68"
+  },
+  "limitations": [
+    "One original-model count run; output IDs match the canonical request but complete F32 state equivalence is unproved.",
+    "Counting adds a GPU scan and per-layer readback; its PP/TG rates are not performance evidence.",
+    "Paired cap fixture uses synthetic 17-query mixed and one-query full fallback inputs, not the original-model score buffer.",
+    "The gfx1151 WMMA approximate-score error envelope remains independently unproved."
+  ]
+}

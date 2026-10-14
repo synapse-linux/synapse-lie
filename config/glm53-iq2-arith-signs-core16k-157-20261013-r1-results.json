@@ -1,0 +1,82 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 15.098322971528262,
+      "prefill_tps": 466.1739101623698
+    },
+    "control": {
+      "decode_tps": 15.09517463590171,
+      "prefill_tps": 467.0318410058021
+    }
+  },
+  "archive_bytes": 26913,
+  "archive_sha256": "aa8cf63a4d2311175597db69b76377ab67f7e52403a66ef365b3c97125af7783",
+  "candidate_binary_sha256": "9982895d1db2ccaba2619683a402ed76060cea20ab9bde6ad14cb81c2286d27b",
+  "candidate_delta_percent": {
+    "decode_percent": 0.0208565697482177,
+    "prefill_percent": -0.18369857643638632
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "collection_sha256": "d6ab69b57dda99ff53e02576f0079c9f099369793121d1422ed724bc1374208b",
+  "control_binary_sha256": "59a004bfb2e933a80f1a330e4732da80ae6061e1b472de1cc72f60832b548986",
+  "decision": "Keep LIE_GLM53_IQ2_ARITH_SIGNS OFF in the selected profile. The same-window whole-request prefill difference is -0.184%, below the 0.55% control sample spread, and neither candidate beats both controls. Decode uses an unchanged kernel and its +0.021% movement is noise, not a decode gain.",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": "Original antirez GLM Q2; physical 16K C1/chunk2048/TG128/cache0/noMTP, ABBA two samples per arm",
+  "independent_review_passed": true,
+  "limits": "Two requests per arm at physical 16K only; no long-context or statistical qualification. The static load reduction does not imply lower dynamic latency; no dynamic microcounter attribution. Identical output IDs are a diagnostic, not exhaustive numerical validation.",
+  "numerical_diagnostic": {
+    "cross_arm_output_ids_equal": true,
+    "output_id_sha256_all_samples": "301103249240fa952383221bad161e6289ac8124bc1578b517f36eaa5bf8ddb2",
+    "output_tokens_per_request": 128
+  },
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "plan_sha256": "3ead3229b45b944875a1a1082c070aa8c2fb2af5e6ef1170a393e7f86c309b46",
+  "quality_gate_used": false,
+  "release_sha256": "59f4882e455e4b37002592d10f4291ad4a4163dd830e6ca2a2d9aedf2ff6690f",
+  "remote_runner_exit_code": 0,
+  "review_exit_code": 0,
+  "run_id": "glm53-iq2-arith-signs-core16k-157-20261013-r1",
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 15.099746697702885,
+      "prefill_tps": 466.53028479558384
+    },
+    "candidate-b": {
+      "decode_tps": 15.096899513809152,
+      "prefill_tps": 465.81807957074113
+    },
+    "control-a": {
+      "decode_tps": 15.094587583282964,
+      "prefill_tps": 468.32653005329536
+    },
+    "control-b": {
+      "decode_tps": 15.095761734185059,
+      "prefill_tps": 465.7442905613426
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-arith-signs-core16k-result.v1",
+  "source_commit": "33a37d56b3ae9811ada7c768b519b7d2a35f6c58",
+  "static_isa": {
+    "bitcount_candidate": 4,
+    "bitcount_control": 0,
+    "global_loads_candidate": 40,
+    "global_loads_control": 44,
+    "integer_multiply_candidate": 10,
+    "integer_multiply_control": 2,
+    "lds_bytes_both": 42240,
+    "private_segment_bytes_both": 0,
+    "source": "config/glm53-iq2-arith-signs-codegen-20261013-r1.json",
+    "vgpr_both": 143
+  },
+  "strong_closure_sha256": "cd586decfd1e00d8445f38faa4214fd5ccb7e66df5429924cd7f2e1432a540c3"
+}

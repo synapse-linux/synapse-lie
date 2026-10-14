@@ -1,0 +1,139 @@
+{
+  "external_scans": [
+    {
+      "KFD": [],
+      "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "groups_present": {},
+      "held_original_leases": {},
+      "identities_present": [],
+      "listening_ports": [],
+      "model_matches": true,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "pass": 1,
+      "processes_scanned": 474
+    },
+    {
+      "KFD": [],
+      "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "groups_present": {},
+      "held_original_leases": {},
+      "identities_present": [],
+      "listening_ports": [],
+      "model_matches": true,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "pass": 2,
+      "processes_scanned": 474
+    }
+  ],
+  "own_release_registry_event": {
+    "at": "2026-10-12T11:54:00.625166+00:00",
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "collection_sha256": "163d23a71bbdce07f192e4c20eb512f9147f6def9363c3f87edb60a02bb88ad3",
+    "error": null,
+    "event": "window_release",
+    "future_grant": false,
+    "label": "glm53-greedy-argmax-wave-core2k-157-20261012-r8",
+    "original_fds_released": [
+      {
+        "device": 53,
+        "fd": 7,
+        "inode": 5078770,
+        "released_at": "2026-10-12T11:54:00.625134+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 6,
+        "inode": 3228451,
+        "released_at": "2026-10-12T11:54:00.625143+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 5,
+        "inode": 3206482,
+        "released_at": "2026-10-12T11:54:00.625148+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 4,
+        "inode": 3232146,
+        "released_at": "2026-10-12T11:54:00.625152+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 3,
+        "inode": 4486194,
+        "released_at": "2026-10-12T11:54:00.625156+00:00"
+      }
+    ],
+    "owner": "synapse-lie-glm",
+    "passed": true,
+    "plan_sha256": "70132d9479152ef7df900e2081228cf220a912020b9903cf62e057b1562f747d",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-greedy-argmax-wave-core2k-157-20261012-r8/evidence/release.json",
+    "receipt_sha256": "94246216ca438d2ba0c37a1a288d708bafef0d55f37784c6985f3b14be049edc",
+    "strong_closure_sha256": "28ebad7da4cbc9f67efd584af19dda81a251e769993e3c12d3604490b6f2fadf"
+  },
+  "plan_sha256": "70132d9479152ef7df900e2081228cf220a912020b9903cf62e057b1562f747d",
+  "registry_tail": {
+    "at": "2026-10-12T11:54:00.625166+00:00",
+    "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "collection_sha256": "163d23a71bbdce07f192e4c20eb512f9147f6def9363c3f87edb60a02bb88ad3",
+    "error": null,
+    "event": "window_release",
+    "future_grant": false,
+    "label": "glm53-greedy-argmax-wave-core2k-157-20261012-r8",
+    "original_fds_released": [
+      {
+        "device": 53,
+        "fd": 7,
+        "inode": 5078770,
+        "released_at": "2026-10-12T11:54:00.625134+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 6,
+        "inode": 3228451,
+        "released_at": "2026-10-12T11:54:00.625143+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 5,
+        "inode": 3206482,
+        "released_at": "2026-10-12T11:54:00.625148+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 4,
+        "inode": 3232146,
+        "released_at": "2026-10-12T11:54:00.625152+00:00"
+      },
+      {
+        "device": 53,
+        "fd": 3,
+        "inode": 4486194,
+        "released_at": "2026-10-12T11:54:00.625156+00:00"
+      }
+    ],
+    "owner": "synapse-lie-glm",
+    "passed": true,
+    "plan_sha256": "70132d9479152ef7df900e2081228cf220a912020b9903cf62e057b1562f747d",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-greedy-argmax-wave-core2k-157-20261012-r8/evidence/release.json",
+    "receipt_sha256": "94246216ca438d2ba0c37a1a288d708bafef0d55f37784c6985f3b14be049edc",
+    "strong_closure_sha256": "28ebad7da4cbc9f67efd584af19dda81a251e769993e3c12d3604490b6f2fadf"
+  },
+  "release_sha256": "94246216ca438d2ba0c37a1a288d708bafef0d55f37784c6985f3b14be049edc",
+  "strong_closure_sha256": "28ebad7da4cbc9f67efd584af19dda81a251e769993e3c12d3604490b6f2fadf"
+}

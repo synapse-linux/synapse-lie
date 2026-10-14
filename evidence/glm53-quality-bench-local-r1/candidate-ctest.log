@@ -1,0 +1,7 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-routed-fast-swiglu-candidate
+    Start 1: glm53_quality_input_cpu
+1/1 Test #1: glm53_quality_input_cpu ..........   Passed    0.15 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.15 sec

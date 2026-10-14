@@ -1,0 +1,18 @@
+{
+  "schema": "synapse-lie.glm53-exact-nonuse-157.v1",
+  "owner": "synapse-lie-glm53",
+  "other_window": "halo-q2-optimized-core-qual-20261009-r1",
+  "other_plan_sha256": "08be602ef99b132c9829a14f9a5f17616e0cf0e4e423b6c8dc4ef1495b3072ea",
+  "other_owner": "synapse-lie-root Qwen3.8 Q2/main",
+  "scope": "No GLM .157 use from Q2 remote stage and nine core C1/C2/C4 commands through collection/hash, independent review, owned process/group/container strong closure, custody and release of five original FDs, and delivery of three final notices.",
+  "reply_queue_id": "01a12157-e6f4-7cd2-b740-730649cef4e2",
+  "reply_exit_code": 0,
+  "no_glm_stage_job_fd_lease_waiter_or_reservation": true,
+  "glm_local_plan": "glm53-lossless-rate-20261009-r1",
+  "glm_local_plan_sha256": "67b41893f46af9fe0269d49c211621d5e36f18dca83ab8e2add197ddb63a3166",
+  "glm_remote_stage_started": false,
+  "glm_gpu_admitted": false,
+  "future_grant": false,
+  "dgx_spark_contacted": false,
+  "note": "Codex queue exit 0 is delivery to the Q2 thread, not its GPU admission. This declaration ends at Q2 strong closure and cannot admit the separate GLM rate gate."
+}

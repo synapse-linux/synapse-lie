@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-12T23:30:25.420499+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "collection_sha256": "0164523117c6469f9fbca1ed336062e2945532f779f90e4d4af61809011a8894",
+  "error": null,
+  "event": "window_release",
+  "future_grant": false,
+  "label": "glm53-q2-down-bn64-packed-core16k-157-20261013-r1",
+  "original_fds_released": [
+    {
+      "device": 53,
+      "fd": 7,
+      "inode": 5078770,
+      "released_at": "2026-10-12T23:30:25.420444+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 6,
+      "inode": 3228451,
+      "released_at": "2026-10-12T23:30:25.420462+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 5,
+      "inode": 3206482,
+      "released_at": "2026-10-12T23:30:25.420470+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 4,
+      "inode": 3232146,
+      "released_at": "2026-10-12T23:30:25.420476+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 3,
+      "inode": 4486194,
+      "released_at": "2026-10-12T23:30:25.420482+00:00"
+    }
+  ],
+  "owner": "synapse-lie-glm",
+  "passed": true,
+  "plan_sha256": "721ba6c50e61b2f5e5c3c519edc8604f0b7781592959880665d8501276816b35",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q2-down-bn64-packed-core16k-157-20261013-r1/evidence/release.json",
+  "strong_closure_sha256": "3c7fb5eafbff2d5094f8f4ab63dff578b5cff2d6aeed2ea4a6e5ae3d66990b68"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "synapse-lie.glm53-host-preflight.v1",
+  "attempted_at_utc": "2026-10-09T10:52:44Z",
+  "host": "192.168.5.155",
+  "action": "read-only SSH hostname and UTC date check",
+  "exit_code": 255,
+  "stderr": "ssh: connect to host 192.168.5.155 port 22: Connection refused",
+  "stage_or_gpu_access": false,
+  "model_access": false,
+  "lease_or_job": false
+}

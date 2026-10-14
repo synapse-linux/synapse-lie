@@ -1,0 +1,77 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_per_request_median_tps": 14.484586164575429,
+      "decode_tps": 14.484585644474604,
+      "prefill_per_request_median_tps": 458.91981488961846,
+      "prefill_tps": 458.9194561363973
+    },
+    "control": {
+      "decode_per_request_median_tps": 14.478664712783365,
+      "decode_tps": 14.478660625753946,
+      "prefill_per_request_median_tps": 467.23298900290996,
+      "prefill_tps": 467.23003082102474
+    }
+  },
+  "build_pair_receipt": "config/glm53-iq2-sorted-input-codegen-20261013-r1.json",
+  "candidate_delta_percent": {
+    "decode_percent": 0.04092242282494052,
+    "prefill_percent": -1.778690181798448
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "collection_sha256": "056f15ec98718a6b81d9b145e871f171884245a01333501888f2c7c692ff9783",
+  "decision": "Keep LIE_GLM53_IQ2_SORTED_INPUT OFF in the selected profile. The full-request prefill loss of 1.78% in both candidate samples outweighs reduced static indirect loads in paired IQ2; gather traffic and launch cost are included. Decode is unchanged. Do not repeat this exact standalone gather at 16K.",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": "Original antirez GLM Q2, 16384 physical IDs, context16512, C1, chunk2048, AR TG128, cache0, no MTP; ABBA, two requests per arm",
+  "independent_review_passed": true,
+  "limits": "Two samples per arm at 16K do not qualify 2K-256K performance or quality. Static load counts are not dynamic traffic; the whole-request loss does not isolate which gather cost dominates.",
+  "numerical_diagnostic": {
+    "cross_arm_equal": true,
+    "output_id_sha256_by_sample": {
+      "candidate-a": "8de26a310e6f7f030ae9e6ca5fe934992275675bfb8835740e22caaffd577cd2",
+      "candidate-b": "8de26a310e6f7f030ae9e6ca5fe934992275675bfb8835740e22caaffd577cd2",
+      "control-a": "8de26a310e6f7f030ae9e6ca5fe934992275675bfb8835740e22caaffd577cd2",
+      "control-b": "8de26a310e6f7f030ae9e6ca5fe934992275675bfb8835740e22caaffd577cd2"
+    },
+    "quality_gate_used": false
+  },
+  "plan_sha256": "84461ee21461a1cf5463cccb03655697aa421ff591a2211913cb2821b9b069d3",
+  "release_sha256": "c54c43904ec0b84208fb50d259ad51ce0f6f5d314ee5fc0dd5e4649203422f34",
+  "remote_runner_exit_code": 0,
+  "review_exit_code": 0,
+  "run_id": "glm53-iq2-sorted-input-core16k-157-20261013-r1",
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.487330876797976,
+      "prefill_tps": 459.32557215922975
+    },
+    "candidate-b": {
+      "decode_tps": 14.48184145235288,
+      "prefill_tps": 458.5140576200071
+    },
+    "control-a": {
+      "decode_tps": 14.486357223986872,
+      "prefill_tps": 468.4086420827937
+    },
+    "control-b": {
+      "decode_tps": 14.470972201579858,
+      "prefill_tps": 466.05733592302624
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-sorted-input-core16k-result.v1",
+  "source_commit": "1da59c516b8f89c721f98bf09c40a5e01ef7bd71",
+  "static_isa": {
+    "candidate_global_load_instructions": 40,
+    "candidate_vgpr": 143,
+    "control_global_load_instructions": 44,
+    "control_vgpr": 143,
+    "lds_bytes_each": 42240,
+    "sorted_gather_kernel_bytes": 376,
+    "source": "GPU-masked gfx1151 disassembly; static instructions, not dynamic memory transactions"
+  },
+  "strong_closure_sha256": "cc27f2638cc36936f50a0e7ea68452cf6c834601f451532af17f9d8c3dc921dc"
+}

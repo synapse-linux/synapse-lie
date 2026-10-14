@@ -1,0 +1,39 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-grid-depth-validation.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Local source-only validation while .157 was admitted to Core-19 R6; no GPU, remote build, model hash or original-weight inference was run.",
+  "audit": "config/glm53-index-wmma-grid-depth-audit.json",
+  "checks": [
+    {
+      "command": "python3 inline JSON/source-SHA256/saved-trace/independent per-chunk grid validation",
+      "exit_code": 0,
+      "result": "Five source hashes, saved 16K scorer/refinement durations, Kyojin default backing and all four prompt grid/causal/score-memory rows matched."
+    },
+    {
+      "command": "python3 -m json.tool config/glm53-index-wmma-grid-depth-audit.json >/dev/null",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "retained_diagnostic_failures": [
+    {
+      "command": "rg -n PAGE_SIZE on a guessed Kyojin constants.py path",
+      "exit_code": 2,
+      "reason": "The guessed file path was absent; the relevant page-entry geometry was located in the pinned cache/dsa.py and mla_attn.py sources."
+    },
+    {
+      "command": "apply_patch comparison/progress first context",
+      "result": "context-match failure",
+      "reason": "The expected comparison paragraph omitted one source line; a corrected patch applied."
+    },
+    {
+      "command": "python3 first independent grid validation using a per-CTA loop",
+      "exit_code": 130,
+      "reason": "Stopped the accidentally quadratic 1M validation loop. Replaced it with a per-query-tile arithmetic count; the corrected validation exited 0."
+    }
+  ],
+  "limitations": "These are source-grid and buffer-capacity counts, not GPU launch timing, actual DRAM traffic, 128K/256K measured throughput, memory fit or Kyojin/LIE same-model performance."
+}

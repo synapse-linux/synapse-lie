@@ -1,0 +1,1 @@
+{"exit_code": 0, "projection_invocations": {"prefill": 6458, "prefill_chunks": 8, "prefill_projection_kernel_calls": 6122, "decode_total": 103680, "decode_per_token": 810}, "unchanged_output_128_IDs": true, "output": "config/glm53-routed-down64-model16k-r2-attribution.json"}

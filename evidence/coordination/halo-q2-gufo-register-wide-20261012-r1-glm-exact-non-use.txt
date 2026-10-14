@@ -1,0 +1,13 @@
+SPDX-License-Identifier: MIT
+
+EXACT NON USE .157 for halo-q2-gufo-register-wide-20261012-r1 ONLY, frozen plan SHA256 5858b0295f73c8789f653158168538137bf283a2dee77d56e6eb20b406834d50.
+
+Owner role: Synapse LIE GLM-5.3-Flash integration. I have no .157 job, GPU client, FD, lease, waiter, reservation or conflicting window. I will not stage, build, run, access the GPU/model, acquire any .157 FD/lease, create a waiter or reserve .157 during this Q2 scope:
+- Acquisition of all five original FDs before any remote stage.
+- Two masked preflights.
+- One synthetic HIP Q2 BM128 control/register and BM256 register fixture, maximum 300 seconds, with 42 guarded byte-pair comparisons and timing only after parity.
+- Collection/hash, independent review, strong workload closure while retaining all five FDs, release of all five FDs, external keeper verification and one final GLM notice.
+
+The scope is CPU limit 100 C and a bounded 1080-second window. It includes no model payload/read/hash/conversion/inference, profiler, build/install/tuning, service/container changes, Terminal Bench, foreign cleanup or future grant. This declaration is specific to this plan only and grants no later GPU window.
+
+Acknowledged GLM predecessor: glm53-hc-apply-prefill-core2k-157-20261012-r3, plan SHA256 e5c6ec900339a6ee80fe9bb80b2c5051fd1518c6e7a80852a32b0a1127a109d6, strong closure SHA256 a9d7b955dfe61dbb90aef47d4705a7950954fb04648ecd4dc5e00b83d9ffc28c, release SHA256 3c3d18af935c029436d48fade51a5c708b1d3b186c13bab9225ae9791b007d95, post-release external check exit 0 and SHA256 62a80351222c577bf8470ea3b1b189567493f1a35065f2f6c862bb5cfb8e17f5.

@@ -1,0 +1,15 @@
+{
+  "at": "2026-10-10T06:36:36.667274+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "event": "window_admit",
+  "label": "glm53-matrix-iq2-157-20261010-r1",
+  "owner": "synapse-lie-glm",
+  "plan_sha256": "ccb9dc72d63804cb75e657bc7fa3b8136ebec997c187c1bdd4f47b1c23254c2c",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-matrix-iq2-157-20261010-r1/evidence/admission.json",
+  "supervisor": {
+    "pgrp": 576999,
+    "pid": 577002,
+    "start": 17382945,
+    "state": "R"
+  }
+}

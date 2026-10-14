@@ -1,0 +1,70 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu155-window.v1",
+  "run_id": "glm53-kyojin-kda-decode-group-core16k-155-20261010-r1-control",
+  "host": "192.168.5.155",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "previous_registry_sha256": "34a2ce7cb9d25865187a30d4f37f23ed76960c62e780972db7ca6a406da2f40c",
+  "cpu_limit_celsius": 98,
+  "timeout_seconds": 1200,
+  "prompt_tokens": 16384,
+  "command": [
+    ".deps/glm53-kda-decode-group-155-r1/control/synapse-lie-bench",
+    "--suite",
+    "core",
+    "--model",
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    ".deps/glm53-source-import-functional-155-r1/physical-ids.json",
+    "--context",
+    "32768",
+    "--chunk",
+    "2048",
+    "--users",
+    "1",
+    "--tg",
+    "128",
+    "--warmups",
+    "0",
+    "--repetitions",
+    "1",
+    "--timeout-ms",
+    "900000",
+    "--kv-cache-ram-mb",
+    "0",
+    "--output",
+    "evidence/glm53-kyojin-kda-decode-group-core16k-155-20261010-r1-control/bench.jsonl"
+  ],
+  "executable_sha256": "15ce7c244b09a75a9949bbc78d189dd46e5f3dc44ffa0c9fa3ebc4293ea64ba6",
+  "environment": {},
+  "models": {
+    "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf": {
+      "st_dev": 2051,
+      "st_ino": 219741,
+      "st_size": 96505816384,
+      "st_mtime_ns": 1788618853720000000,
+      "st_ctime_ns": 1788618853720000000,
+      "st_atime_ns": 1791587598000000000
+    }
+  },
+  "host_checks": [],
+  "owner_authorization": "config/glm53-155-owner-reservation.json",
+  "scope": "Same-current-source/profile C1 control for the Kyojin KDA decode grouped-projection trial. The new option is OFF. Original antirez Q2, exact 16K physical IDs, eight 2048-token chunks, TG128, cache0. One run; no output or numerical oracle gate.",
+  "source": {
+    "tools/run-glm53-gpu-155.py": "ea61a0c37ff00aa0094a44e38a20c26deb2a8f062a7df896cc6c5d8e89e894cf",
+    "tools/verify-glm53-gpu-closure.py": "2882695e1a4499bde941f24b4f5da28d450fdf187ea683ade1f394953a115b73",
+    "config/glm53-155-owner-reservation.json": "e934d94b981edde66a665bf3115a5902b2dd9532a2a9d2d391701538c5ee8b66",
+    ".deps/glm53-source-import-functional-155-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "src/models/glm53/session.c": "de9314d6758f7a21e91764d4d501bd04b4125482eca7a89b7716d03bde9165cf",
+    "src/models/glm53/gpu_internal.h": "02dc14e69b110c845e23d2d64d988b2e077a0058b7906070dab1d7b650889a53",
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": "d5aacb50b37340094c02194766456bc128dc0fac673cb30731843d593fa0db48",
+    "cmake/glm53/CMakeLists.txt": "9d240dbc29ebe1fbe5a79bc08c2126495234dc1267fdfe630b14b99944cb0bfc",
+    "cmake/glm53/KyojinCandidate.cmake": "ce0bd48a2fc06c227fd950b178cdd30390f8e07ff01971c0eeac681c32bc783a",
+    "config/glm53-qwen-quant-port.json": "7bd72c57001efeaf2ca634874ca2e61712de80b142448b0e1dca98afd450bf3e"
+  }
+}

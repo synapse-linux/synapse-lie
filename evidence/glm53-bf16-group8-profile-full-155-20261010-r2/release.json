@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-bf16-group8-profile-full-155-20261010-r2",
+  "at": "2026-10-10T03:53:51.561595+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "5b048757f66aa4f2454ea30e5bf6996adcae139e493fa69ae7ec3903c6559056"
+}

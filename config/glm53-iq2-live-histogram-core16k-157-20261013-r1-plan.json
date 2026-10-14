@@ -1,0 +1,163 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binaries": {
+    "candidate": {
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg56450f155fe2",
+      "bytes": 3712112,
+      "path": "run/glm53-iq2-live-histogram-gpu-masked-20261013/synapse-lie-bench",
+      "sha256": "5631743b6d146ce885a570dbd9669f766c72cda6d76b836adafaeafbb7185cb1",
+      "staged_path": "candidate/synapse-lie-bench"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--chunk",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "300000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/histogram.jsonl"
+      ],
+      "diagnostic_env": {
+        "LIE_GLM53_IQ2_LIVE_HISTOGRAM": "1"
+      },
+      "tag": "histogram"
+    }
+  ],
+  "comparison_limit": "Single diagnostic request; frequencies of reached original-IQ2 task live tiles only. Timings are invalidated by opt-in device-to-host synchronization.",
+  "coordination_file": "config/glm53-iq2-live-histogram-core16k-157-20261013-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-candidate"
+    }
+  ],
+  "inputs": {
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json",
+      "token_count": 16384
+    }
+  },
+  "lease": {
+    "device": 53,
+    "inode": 5078770
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_quality_gate": true,
+  "predecessor": {
+    "label": "glm53-q8-bn256-wave16-core16k-157-20261013-r1",
+    "release_sha256": "7892101b798fcdff56e55cba01dbac90e812a7932eeba81ed58ced022497dece",
+    "retired_groups": [
+      1198882,
+      1198887,
+      1198888,
+      1198889,
+      1199257,
+      1199283,
+      1199298,
+      1199305
+    ],
+    "retired_identities": [
+      {
+        "pid": 1198887,
+        "start_ticks": 48429978
+      },
+      {
+        "pid": 1198888,
+        "start_ticks": 48430079
+      },
+      {
+        "pid": 1198889,
+        "start_ticks": 48430182
+      },
+      {
+        "pid": 1199257,
+        "start_ticks": 48459495
+      },
+      {
+        "pid": 1199283,
+        "start_ticks": 48464241
+      },
+      {
+        "pid": 1199298,
+        "start_ticks": 48468888
+      },
+      {
+        "pid": 1199305,
+        "start_ticks": 48473536
+      },
+      {
+        "pid": 1198885,
+        "start_ticks": 48429621
+      }
+    ],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-bn256-wave16-core16k-157-20261013-r1/evidence/strong-closure.json",
+    "strong_closure_sha256": "1e729cf822c181033513aaaaa39d519e1e311378aec1cc8d38dcb51d034324f9"
+  },
+  "previous_registry_sha256": "62ab2e99ec74003ea5798046faac2a2ac7412127eff07f01cd5975c8d63cac36",
+  "review_interpretation": "Observed 6/7/8 live-tile task frequency guides whether the Kyojin mpw2x branch specialization reaches enough original-Q2 work to justify a separate performance comparison.",
+  "review_requirements": "Pinned complete Release bench, exact 16K physical IDs and C1/chunk2048/TG1/cache0/noMTP identity; original-model input, actual command exit0, structured IQ2 histogram rows, independent count and hash review. No performance or quality gate.",
+  "reviewer": "tests/review_glm53_iq2_live_histogram_core16k.py",
+  "reviewer_sha256": "304f57bd4a8c9bef0d609944032b4abc5a039c8df452e6764fa27c314cf43230",
+  "run_id": "glm53-iq2-live-histogram-core16k-157-20261013-r1",
+  "runner": "tools/glm53-incremental-core16k-window.py",
+  "runner_sha256": "c2066c4a7e8b3ae93ff472a31756f18e0cc1ccd6fc58bb9757d0816dedc4d869",
+  "schema": "synapse-lie.glm53-iq2-live-histogram-plan.v1",
+  "scope": "One original antirez GLM Q2 physical16K C1/chunk2048/TG1/cache0/noMTP diagnostic. Opt-in IQ2 live-tile stderr histogram synchronizes the GPU, so no PP/TG performance claim. One masked build-info preflight. Five original FDs before stage through collection/review/strong closure, release and external keeper verification. No build, installation, conversion, tuning, service, cleanup or future grant.",
+  "source_commit": "6569da3a",
+  "source_pins": {
+    "config/glm53-iq2-live-histogram-local-20261013-r1.json": "bbb5eea8edbb234e64014f43edbbc616c6317a829046c84c7a426d4a9b6f6d3c",
+    "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+    "src/models/glm53/qwen_routed.hip.cpp": "0e3639a5fd1b6afff4eb044194bbef3c519cb54398c78684ed9a56a5f4f36300",
+    "src/models/glm53/qwen_routed_internal.h": "eda778c40cf530f920023d1101f91071e322476ef886624794ec2a158f9be059",
+    "src/models/glm53/qwen_routed_layout.c": "795bbcdc7cdb60033cf8e636ad07fa7d586d1ffc66c5568fdf6b6ac8cfb6b65b",
+    "tests/review_glm53_iq2_live_histogram_core16k.py": "304f57bd4a8c9bef0d609944032b4abc5a039c8df452e6764fa27c314cf43230",
+    "tools/glm53-incremental-core16k-window.py": "c2066c4a7e8b3ae93ff472a31756f18e0cc1ccd6fc58bb9757d0816dedc4d869",
+    "tools/glm53-summarize-live-histogram.py": "0cd0e8671e7f310e0daec803331e9b746b0ccb140213612b6d5d9871d52c3cf2"
+  },
+  "stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-iq2-live-histogram-core16k-157-20261013-r1",
+  "user_authorization_basis": "Standing user request to complete the Kyojin GLM roadmap, use the Gufo optimize-kernel skill and run GPU diagnostics on .157 when free. Previous Q8 window is strongly closed and released; a fresh five-original-FD/KFD/registry/model admission is mandatory. No future grant.",
+  "window_timeout_seconds": 1200
+}

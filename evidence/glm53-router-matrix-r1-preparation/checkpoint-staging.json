@@ -1,0 +1,251 @@
+{
+  "schema": "synapse-lie.glm53-checkpoint-staging.v1",
+  "selected_files": {
+    "evidence/glm53-router-matrix-r1-preparation/candidate-configure.json": {
+      "bytes": 277,
+      "sha256": "195558975a771ab22cda06459b59578921c3bc6079f5fe264be5e000bfe7b1e6"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/candidate-configure.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/candidate-configure.stdout": {
+      "bytes": 206,
+      "sha256": "dc808293e23c2952db19b2bc945d34c41acf119d18dc581de469a8b280da8d4f"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/candidate-model-host-build.json": {
+      "bytes": 378,
+      "sha256": "8833a410afa188b34576f4cac29c19d27030973ca9f4d83dda99dfd0e6ba3e34"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/candidate-model-host-build.stderr": {
+      "bytes": 51,
+      "sha256": "5a9501eb2361434a1a31780737ec6e06e1725ed6f8fe783c73c29f50a27639c9"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/candidate-model-host-build.stdout": {
+      "bytes": 7155,
+      "sha256": "7117c237f110aaa4a0a9803123f6f5f2450e13c726319af0fc03209d75cb9221"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/candidate-source.tar.gz": {
+      "bytes": 558598,
+      "sha256": "80d7ce56d561e9ba2a96c2e70eebc0a0fb2a25869e0d0749bdcb3da2b301bd25"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/default-off-host-build.json": {
+      "bytes": 285,
+      "sha256": "d2ef39ed767a58076a2b313ba8df0480040131667f22b97bea32f679d9a0bb5a"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/default-off-host-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/default-off-host-build.stdout": {
+      "bytes": 694,
+      "sha256": "242a11cfe9682907dcdcd239f970bfba260f7c7f3b79722d2a367f8b2c42e4a8"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/default-off-host-test.json": {
+      "bytes": 287,
+      "sha256": "4d8f15bae8406c68a0d4b0ae2174031ad0c3d8ea95f8df49dc25c135bb0a97a9"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/default-off-host-test.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/default-off-host-test.stdout": {
+      "bytes": 299,
+      "sha256": "a324cef29de1cecc9980b8d56f657c9ee81ffc4fe78bdf0cd031da43a99cef18"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/fixture-build.json": {
+      "bytes": 282,
+      "sha256": "600bb0f0092fb25feb5e0c02fdf4aa50064260a0117a518d543ea109caf12523"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/fixture-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/fixture-build.stdout": {
+      "bytes": 710,
+      "sha256": "7b67becb58065d7f9eb6be93485323bb238ef8d5a2ca9561eff45bfcdf0c9f1a"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/global-preflight.json": {
+      "bytes": 615,
+      "sha256": "f9aa28bb052ac706d71aacbb939529050febe0559e345530b01a05696bd21daf"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/gpu-fixture-build.json": {
+      "bytes": 282,
+      "sha256": "800cf6da4d329c87077360972679f9ad0afb8b3f159ba8e136b2a90164198680"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/gpu-fixture-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/gpu-fixture-build.stdout": {
+      "bytes": 1445,
+      "sha256": "4947c105f8b93602fff1e9cd40b89bc0c35d0c69fd001617a92aedcf1c407bbe"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/peer-notification-attempts.json": {
+      "bytes": 755,
+      "sha256": "8f5c0afa824b146ee0bcfe37bd3e3505c1fb1b09f7f16ef0283ce2d8a67fe57d"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/release-host-tests.json": {
+      "bytes": 334,
+      "sha256": "deee4990bd27264a5378cda22acbed9cd64b0219452c3c8d02116e5813f0078b"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/release-host-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/release-host-tests.stdout": {
+      "bytes": 614,
+      "sha256": "551d78215573fdbf45f505c4e18a4bbd261fe0a13f857116b943fdc79d9aa2c9"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/sanitized-configure.json": {
+      "bytes": 282,
+      "sha256": "1a65133996cdb1a4faa9ae0214e3b2429ef541433e5bd2265a078955b9aabae3"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/sanitized-configure.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/sanitized-configure.stdout": {
+      "bytes": 211,
+      "sha256": "34a3a95847c5d687ed7db905c586a13d9697531ed809e712b412f72213ea230a"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/sanitized-host-build.json": {
+      "bytes": 358,
+      "sha256": "58fb217a0b322e27dfb938da31b040615f852de821ada958120fdc454ea2f718"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/sanitized-host-build.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/sanitized-host-build.stdout": {
+      "bytes": 2654,
+      "sha256": "d149bb83e5f626964d2798c79999305f174b46205519b64e52df1f20a1989efa"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/sanitized-host-tests.json": {
+      "bytes": 339,
+      "sha256": "5fb9dbda376c86ab776b30e8914453e5ac659bd69a0c98c04b1e0140f3119844"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/sanitized-host-tests.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/sanitized-host-tests.stdout": {
+      "bytes": 619,
+      "sha256": "f581a7a44e8e109e277067de035037341105e7e5c419909cb049b1eedc040d5a"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/trace-analyzer-tests.json": {
+      "bytes": 212,
+      "sha256": "244955159b1f8520c952f85296493ad7445ad4f4e47ed426a1819030523e3c22"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/trace-analyzer-tests.stderr": {
+      "bytes": 111,
+      "sha256": "3af354abd6afd2f4f662a367159a8b8107385935ded6c8a2b929734becedb43c"
+    },
+    "evidence/glm53-router-matrix-r1-preparation/trace-analyzer-tests.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/admission.json": {
+      "bytes": 602,
+      "sha256": "1e688d98dfbb40f749f50475677ac3a7c19e24a1bd9cf334e42fedd1117eba24"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/child.json": {
+      "bytes": 79,
+      "sha256": "24a127ab5664aea9b0c078ad36c3a010866264d8482cc66a7eedd0ee0bf4fc75"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/collection.json": {
+      "bytes": 746,
+      "sha256": "6b4a324bfa67b1858be4eec52f00defd9708e42bffc31bfb91a432918522585a"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/command.json": {
+      "bytes": 309,
+      "sha256": "36c092f517344d6be96847ec8c22dad7145990e8a65ae5c8ecea07b1fe2c9b3e"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/command.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/command.stdout": {
+      "bytes": 1267,
+      "sha256": "296a8cf21636a6a2b54862011057e70d1ad69115bf1c77f5e0bbf25afa5827c7"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/postflight.json": {
+      "bytes": 153,
+      "sha256": "bdffc9f97e70ed82918397b20bd740a5dc6ff22b5ec728b854c9b908b464bdb8"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/preflight.json": {
+      "bytes": 152,
+      "sha256": "6d540761bff67f5a19fa7cd544ce1c2c7e7cd6e5b795adf69c7411d81e706f0d"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/release.json": {
+      "bytes": 418,
+      "sha256": "a7a6333722c1fadc09302d49c1d33986946573bb9aa7b1eba0268d0ab3c2fe24"
+    },
+    "evidence/glm53-router-matrix-functional-155-r1/strong-closure.json": {
+      "bytes": 376,
+      "sha256": "84328ea784dfbd62f0ab0408a95a267841ae42676a3236cfdc9952ed54f42989"
+    },
+    "evidence/glm53-router-matrix-model16k-r1-preparation/candidate-source.tar.gz": {
+      "bytes": 1681187,
+      "sha256": "402f2d025d07efd7e8a611b1c6917b7bc7e1fa2ad19cc9db25f66e21af76a65a"
+    },
+    "evidence/glm53-router-matrix-model16k-r1-preparation/global-preflight.json": {
+      "bytes": 431,
+      "sha256": "0e745c9405156853503aaadc446bbcae104cf0ef47fe25abb1c95b5d867c4f3d"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/admission.json": {
+      "bytes": 601,
+      "sha256": "347167415c1a5be0f5999e1025497f298dcd392f1dfa474dde29fd479f6043a3"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/bench.jsonl": {
+      "bytes": 81320,
+      "sha256": "c88e4416539b3efdf4a85173a48d6e80d2eeddccd11550b9c7835d7f719c6c2c"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/child.json": {
+      "bytes": 79,
+      "sha256": "af8fca5d949e44cd53022bea399f6322dbd78801dc5924ceff066d8373660742"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/collection.json": {
+      "bytes": 2005,
+      "sha256": "f6f296c6084e2d8a25213e8521f71cf549dbfd72c756e72c56732ac0d35dfe57"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/command.json": {
+      "bytes": 813,
+      "sha256": "3c33f889be35eb430eb4ecd6097750a0f741c068c0a7758d453630b20db5d0f6"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/command.stderr": {
+      "bytes": 4374,
+      "sha256": "d6842e332cc1f897d060630d532b75d1c3d9f67378a6da4367b92dad76587e72"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/command.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/postflight.json": {
+      "bytes": 153,
+      "sha256": "4dfcdb9a59f4e62b06a8c5821e06502bebf0040e149bce015e7b66b6b7124a36"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/preflight.json": {
+      "bytes": 152,
+      "sha256": "7257ec09d90be6342cb65898e006da93a9ee982d6d5aa0c797bf96e9c99971eb"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/raw-trace-archive.json": {
+      "bytes": 1899,
+      "sha256": "4d9a29d09fc12583884d8e9e7bc6ee9283e60753376914458fb19e349a867e65"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/raw-trace.tar.gz": {
+      "bytes": 15390763,
+      "sha256": "8a58e3d39d3b8c3662b85df9bb735ed4a15beab257abb8cc36343a19d782b4be"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/release.json": {
+      "bytes": 416,
+      "sha256": "05668d72e08e5d9063c272098df3bdbb040a1f4c3bd00edafcd10afd231266fa"
+    },
+    "evidence/glm53-router-matrix-model16k-155-r1/strong-closure.json": {
+      "bytes": 376,
+      "sha256": "c5fd1033746ed9ec94cfcfd065bea4b6c63846c00a4efd35917f9b078b7f509e"
+    }
+  },
+  "excluded_raw_csv": true,
+  "scope": "router matrix only; no binaries or model files"
+}

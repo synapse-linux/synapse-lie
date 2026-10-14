@@ -1,0 +1,68 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "cmake": {
+    "build_candidate_numeric_fixture_exit_code": 0,
+    "build_candidate_synapse_lie_bench_exit_code": 0,
+    "build_control_numeric_fixture_exit_code": 0,
+    "build_control_synapse_lie_bench_exit_code": 0,
+    "configure_candidate_exit_code": 0,
+    "configure_control_exit_code": 0,
+    "generated_benchmark_sources_sha256": {
+      "core-bench-chunk.c": "177a10e9f65a0fac81fe9e90a50a8fd35830b56ab8874ab29de6d318e06b7646",
+      "core-worker-chunk.c": "efb904dcfe8e7f8cfc6e2b7ce0b09f9e69891b01c561efa5f7fdd0a1d10b6caf",
+      "lie-bench-chunk.c": "c347c3bb83799bb94b709bdb86af6c9314c8a447beb74759c19ee3577907849f"
+    }
+  },
+  "comparison_contract": "Same KyojinCandidate profile, Release build, greedy decode ON; only the wave-local greedy argmax switch differs. The wave candidate includes the offset-4/2/1 final combine.",
+  "date": "2026-10-12",
+  "only_cmake_boolean_difference": {
+    "LIE_GLM53_ARGMAX_WAVE_REDUCE": [
+      "ON",
+      "OFF"
+    ]
+  },
+  "pair": {
+    "candidate": {
+      "binary": "run/glm53-greedy-argmax-wave-20261012-r2/candidate/synapse-lie-bench",
+      "binary_bytes": 3309328,
+      "binary_sha256": "16e699d2f97ba3921ae571e4a8616158bf1c790a80d923ea7c219d9d765a7f35",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+      "build_info_sha256": "e934afd9ea206143455bbadb662e08fc0e19fff8a39867157886be7efa42d583",
+      "cmake_bool_options": "run/glm53-greedy-argmax-wave-20261012-r2/candidate/build-options.json",
+      "cmake_bool_options_sha256": "2f1267e81fe5a84532ec55915383e5e961579d5082526197ba6828efc05098c7",
+      "numeric_gpu_fixture": "run/glm53-greedy-argmax-wave-20261012-r2/candidate/test_glm53_numeric_gpu",
+      "numeric_gpu_fixture_bytes": 3029920,
+      "numeric_gpu_fixture_sha256": "c578fada64aae77ba590b5e50dd7060813a0a4c581505c732db4a12dbb1ef081"
+    },
+    "control": {
+      "binary": "run/glm53-greedy-argmax-wave-20261012-r2/control/synapse-lie-bench",
+      "binary_bytes": 3309328,
+      "binary_sha256": "9273ed479d255098b7a79ecc275387f357927975851512f69629018ff29245b2",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-shared-control-qwen-both-scopes-both-q8-decode-pipeline-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads",
+      "build_info_sha256": "d2c67cdfee01d87e53248e03eb3af9a8774eefc8cfcb7ae82de30bb94d60e05e",
+      "cmake_bool_options": "run/glm53-greedy-argmax-wave-20261012-r2/control/build-options.json",
+      "cmake_bool_options_sha256": "ecd43febc1a3831a81f01fe3132cf5158d3b2b3b7b15c5e919368d8194f1f2bb",
+      "numeric_gpu_fixture": "run/glm53-greedy-argmax-wave-20261012-r2/control/test_glm53_numeric_gpu",
+      "numeric_gpu_fixture_bytes": 3029920,
+      "numeric_gpu_fixture_sha256": "b11c5549523688a4169da2848645d4065faaa1c3e766863c261e6c63dd7e90ad"
+    }
+  },
+  "schema": "synapse-lie.glm53-greedy-argmax-wave-build-pair.v1",
+  "source": {
+    "src/models/glm53/numeric.hip.inc": "f944fbbe255626447760995215625f224450b361d7938be7b4133ad8d1f792ec"
+  },
+  "source_commit": "30206e84",
+  "toolchain": {
+    "architecture": "gfx1151",
+    "clang": "AMD clang 22.0.0git",
+    "hipcc": "HIP version 7.2.53211-3d9ef42"
+  },
+  "validation": {
+    "build_info_invoked_device": false,
+    "fixture_executed": false,
+    "hip_objects_built": true,
+    "numeric_gpu_fixture_built": true,
+    "original_model_run": false,
+    "performance_claim": false
+  }
+}

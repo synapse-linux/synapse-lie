@@ -1,0 +1,21 @@
+{
+  "peer_declaration_gate_bypassed_by_user": true,
+  "plan_sha256": "5c3e688acdaec58e8099fdb732e434b0532032a92d63051eaafdc74a24310ee9",
+  "q2_closed_predecessor": {
+    "future_grant": false,
+    "label": "halo-q2-q8-output-rowgroup5-corpus8k-20261012-r1",
+    "no_active_job_or_lease": true,
+    "release_sha256": "ae5b2618c2e9714aaee8a5e1201bd12f9dbcbbe0e09d550b60fd6dc2c183ca79",
+    "strong_closure_sha256": "ec1556f338cfcbd11818ea96c84dd1e6fdc2875dd2ffa079f9ac0a3828f60c3e"
+  },
+  "run_id": "glm53-oct11-profile-core16k-157-20261012-r3",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-oct11-profile-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Direct user instruction to proceed with the Oct-11 GLM profile, request to run performance benchmarks on .157 when it is free, and current live verification of a free GPU with the Q2 predecessor strongly closed. One window only; no future grant.",
+    "explicit": true,
+    "plan_sha256": "5c3e688acdaec58e8099fdb732e434b0532032a92d63051eaafdc74a24310ee9",
+    "run_id": "glm53-oct11-profile-core16k-157-20261012-r3",
+    "scope": "Four sequential C1 AR GLM Q2 requests on the reconstructed Oct-11 profile; 16,384 physical prompt IDs, context 16,512, chunk 2,048, TG 128, cache off. Two GPU-masked build-info preflights. Acquire and verify five original FDs nonblocking before stage; stop on first failure; collect, review, close, release, verify. No future grant."
+  }
+}

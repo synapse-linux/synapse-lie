@@ -1,0 +1,1 @@
+{"physical_tokens": 16384, "full_2048_chunks": 8, "body_bytes": 88721, "physical_ids_LE_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5", "tokenizer_calls": 17, "all_actual_exits_zero": true, "no_ID_padding": true, "full_roundtrip_and_segmented_template": true, "model_six_stats_unchanged": true, "GPU_access": false}

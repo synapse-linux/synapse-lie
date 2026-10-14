@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-incremental-core16k-build.v1",
+  "build_profile": "cmake/glm53/KyojinCandidate.cmake",
+  "build_profile_sha256": "b4e9de8e4036977c1c358eb6921dd479d80431df0cde307b363f60c89568dc36",
+  "device_isolation": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 CUDA_VISIBLE_DEVICES=-1; gfx1151 explicit target; no model loaded",
+  "original_model_performance_measured": false,
+  "pair": {
+    "control": {
+      "binary": "run/glm53-route-top8-wave-control-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg13ccc36a5650",
+      "build_info_exit": 0,
+      "bytes": 3445648,
+      "sha256": "b6699103d885d947c90ec989b2d76a32d87f86b9786a6bd8695dacbfabfc6074"
+    },
+    "candidate": {
+      "binary": "run/glm53-route-top8-wave-local-20261013/synapse-lie-bench",
+      "build_id": "glm53-gpu-greedy-decode-candidate-argmax-wave-reduce-qwen-both-scopes-both-q8-decode-pipeline-iq2-pair-bn128-q2-down-bn64-packed-mtp-verify-batch-head-q8-short-rows-dsa-decode-pair-heads-mhc-fused-prefill-mhc-fused-decode-mhc-apply-prefill-cfg12884fdc8ba0",
+      "build_info_exit": 0,
+      "bytes": 3466512,
+      "sha256": "44152668ac444aabb9ab1dbe57a0923e20da4ea53dfae68a79df13525e83e84e"
+    },
+    "effective_option_delta": {
+      "ROUTE_TOP8_WAVE": ["OFF", "ON"]
+    }
+  },
+  "phase": "original GLM sigmoid/bias top-8 selection during batched prefill only; one-token AR retains scalar router",
+  "static_candidate": {
+    "gfx": "gfx1151",
+    "vgpr": 48,
+    "sgpr": 18,
+    "vgpr_spills": 0,
+    "sgpr_spills": 0,
+    "lds_bytes": 0,
+    "private_bytes": 0
+  }
+}

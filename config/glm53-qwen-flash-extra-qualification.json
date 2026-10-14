@@ -1,0 +1,78 @@
+{
+  "schema": "synapse-lie.glm53-qwen-flash-extra-qualification.v1",
+  "frozen_plan": "config/glm53-qwen-flash-extra-155-plan.json",
+  "plan_sha256": "43dddd4eaed42d45796f3cd10ef6e83ee29575f127e049f39e8799a0dfda3e45",
+  "original_model_run": false,
+  "performance_qualified": false,
+  "actual_geometries": {
+    "Q2_K": [
+      2048,
+      4096
+    ],
+    "Q4_K": [
+      4096,
+      8192
+    ]
+  },
+  "result": {
+    "checks": 36981,
+    "max_abs_error": 2.491287887096405e-06,
+    "original_formats": 2,
+    "qwen_only": true,
+    "glm_q2_down_geometry": true,
+    "glm_q4_kda_geometry": true,
+    "model_forward": false,
+    "pass": true
+  },
+  "grouped_separate_byte_exact": true,
+  "one_four_row_byte_exact": true,
+  "command": {
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-qwen-group-on/test_glm53_numeric_gpu",
+      "--qwen-flash-extra"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "cpu_peak": 66.5,
+    "finished": "2026-10-07T23:41:23.433914+00:00"
+  },
+  "release": {
+    "event": "release",
+    "run_id": "glm53-qwen-flash-extra-functional-r1",
+    "at": "2026-10-07T23:41:23.468714+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "3d25b25405eb0911c6e51c78d987b557d352ec8d63d6cd14015d5d8d085470dc"
+  },
+  "strong_closure": {
+    "at": "2026-10-07T23:42:59.401481+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "8a42ea3aba28ca3a73d41c158e0217e2465c5d57a9c6ab2892ff0d60886e2618",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "artifacts": {
+    "evidence/glm53-qwen-flash-extra-functional-r1/preflight.json": "157563420bf0ba20e7a8233fa446f7d25154e44b0c974d7ac0d4108a26ba949d",
+    "evidence/glm53-qwen-flash-extra-functional-r1/admission.json": "d5de2911478d9358eaa7e4837d86bf09292ffc3968950ba7116f3772907c1ce5",
+    "evidence/glm53-qwen-flash-extra-functional-r1/command.stdout": "25b053f68ae3234f90b94bc1241dd14722d169a13d6d5441ee00821e86a9354a",
+    "evidence/glm53-qwen-flash-extra-functional-r1/command.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/glm53-qwen-flash-extra-functional-r1/child.json": "19b2370182c723f4a96a99de59743e01191f207e21c9932301b203d78a26cbb9",
+    "evidence/glm53-qwen-flash-extra-functional-r1/command.json": "460557c4ca12c093d04de8ca2dd28abe0602cf0ff9ab40c3c237de612d3f7304",
+    "evidence/glm53-qwen-flash-extra-functional-r1/postflight.json": "5f941b23e5ada3564d9306b4c92d50e8a2bee6510a90bd0ea230d0a02e385bbd",
+    "evidence/glm53-qwen-flash-extra-functional-r1/collection.json": "3d25b25405eb0911c6e51c78d987b557d352ec8d63d6cd14015d5d8d085470dc",
+    "evidence/glm53-qwen-flash-extra-functional-r1/release.json": "8a42ea3aba28ca3a73d41c158e0217e2465c5d57a9c6ab2892ff0d60886e2618",
+    "evidence/glm53-qwen-flash-extra-functional-r1/strong-closure.json": "17c43bbce73f41963df8535a5253b39be9ab79ef4d6e975663096eef17625da7"
+  }
+}

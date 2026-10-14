@@ -1,0 +1,87 @@
+{
+  "at": "2026-10-10T16:18:43.386845+00:00",
+  "run_id": "glm53-q2-packed-157-20261010-r2",
+  "passed": true,
+  "two_scans": [
+    {
+      "at": "2026-10-10T16:18:42.960826+00:00",
+      "state": {
+        "utc": "2026-10-10T16:18:42.959198+00:00",
+        "kfd": [],
+        "cpu_c": [
+          40.625
+        ],
+        "mem_available": 131178233856,
+        "model_stat": [
+          53,
+          786094,
+          96505816384,
+          1787989371366313995,
+          1787989421761133727,
+          1787939182094821252
+        ]
+      },
+      "all_owned_identities_and_groups_retired": true,
+      "all_five_original_leases_verified_free": true,
+      "ports_free": true
+    },
+    {
+      "at": "2026-10-10T16:18:43.186559+00:00",
+      "state": {
+        "utc": "2026-10-10T16:18:43.184956+00:00",
+        "kfd": [],
+        "cpu_c": [
+          40.625
+        ],
+        "mem_available": 131178262528,
+        "model_stat": [
+          53,
+          786094,
+          96505816384,
+          1787989371366313995,
+          1787989421761133727,
+          1787939182094821252
+        ]
+      },
+      "all_owned_identities_and_groups_retired": true,
+      "all_five_original_leases_verified_free": true,
+      "ports_free": true
+    }
+  ],
+  "retired_identities": [
+    {
+      "pgrp": 722815,
+      "pid": 722818,
+      "start": 20870875,
+      "state": "R"
+    },
+    {
+      "pgrp": 722819,
+      "pid": 722819,
+      "start": 20870922,
+      "state": "R"
+    },
+    {
+      "pgrp": 722820,
+      "pid": 722820,
+      "start": 20871023,
+      "state": "R"
+    },
+    {
+      "pgrp": 722849,
+      "pid": 722849,
+      "start": 20873927,
+      "state": "R"
+    }
+  ],
+  "collection_sha256": "caa605c44d9085346f870bba8c2d879363e4ad00e2056f727977a0c001efee93",
+  "strong_closure_sha256": "20c1f166401e49db53ad5a5c27888d8baf335187654fc6ab6d50bd1a7ec710f0",
+  "release_sha256": "6dfa14c0979a591a9b1c167e024fede5eb248526ccb0b8b50321e99178b5d9b2",
+  "verified_remote_artifacts": 26,
+  "independent_review_exit_code": 0,
+  "containers_created": false,
+  "future_grant": false,
+  "gpu_reserved": false,
+  "verified_local_artifacts": 26,
+  "local_verified_at": "2026-10-10T16:18:47.161031+00:00"
+}

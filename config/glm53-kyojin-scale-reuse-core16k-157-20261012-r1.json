@@ -1,0 +1,84 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-gpu-window-plan.v1",
+  "label": "glm53-kyojin-scale-reuse-core16k-157-20261012-r1",
+  "state": "PREPARATION_ONLY_NOT_ADMITTED",
+  "intent": "Measure the incremental prefill effect of IQ2 superblock-scale reuse inside the current composed KyojinCandidate build profile. This is not a projected gain and does not authorize GPU access.",
+  "owner": "Synapse LIE GLM",
+  "device": ".157",
+  "source_commit": "966b12f3b454d447958820573b7c8acc6dd7f265",
+  "build_profile": "cmake/glm53/KyojinCandidate.cmake",
+  "build_profile_sha256": "17980d0cc47be9673832adf09fa0c5c2c877e1f546790e3852629d2973203475",
+  "local_artifacts": {
+    "control": {
+      "path": "run/glm53-roadmap-kyojin-control-20261012/synapse-lie-bench",
+      "sha256": "646d0a66d511b0fd0a97a43101f562d1ce5df6ad18fb6950d19b1d98e34633a3",
+      "bytes": 3346872,
+      "only_delta": "LIE_GLM53_IQ2_SCALE_REUSE=OFF"
+    },
+    "candidate": {
+      "path": "run/glm53-roadmap-kyojin-candidate-20261012/synapse-lie-bench",
+      "sha256": "222edf85f59c6dc04e1cdd91c27a52499c0621eb992a6a9a061ce3a31b3ede7b",
+      "bytes": 3346872,
+      "only_delta": "LIE_GLM53_IQ2_SCALE_REUSE=ON"
+    },
+    "fixed_options": {
+      "LIE_GLM53_IQ2_COMPACT_PREFETCH": "ON",
+      "LIE_GLM53_PV_LDS_DOUBLE": "OFF",
+      "LIE_GLM53_PREFILL_CHUNK4096": "ON in build default; overridden on every request with --chunk 2048"
+    }
+  },
+  "model": {
+    "description": "Original antirez GLM-5.3-Flash Q2 GGUF",
+    "path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+    "identity_source": "Fresh five-original-FD admission and unchanged model stat verification before stage; no model hash",
+    "token_ids_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd"
+  },
+  "frozen_geometry": {
+    "benchmark": "synapse-lie-bench",
+    "suite": "core",
+    "mode": "AR",
+    "mtp": false,
+    "physical_prompt_tokens": 16384,
+    "context_tokens": 16512,
+    "chunk_tokens": 2048,
+    "chunks": 8,
+    "output_tokens": 128,
+    "users": 1,
+    "kv_cache_ram_mb": 0,
+    "warmups": 0,
+    "repetitions_per_request": 1,
+    "order": ["control", "candidate", "candidate", "control"],
+    "required_overrides": ["--chunk 2048", "--kv-cache-ram-mb 0"],
+    "request_template": [
+      "synapse-lie-bench", "--suite", "core", "--model", "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+      "--tokens-file", "physical-ids.json", "--context", "16512", "--chunk", "2048", "--users", "1", "--tg", "128",
+      "--warmups", "0", "--repetitions", "1", "--timeout-ms", "300000", "--kv-cache-ram-mb", "0"
+    ]
+  },
+  "admission_and_scope": {
+    "required_before_remote_stage": [
+      "Fresh plan-specific coordination with Q2, Point and GLM owners; confirm no conflicting .157 window",
+      "Acquire and verify all five original FDs before staging either saved binary or physical-ID input",
+      "Read/hash this exact plan and verify live registry, boot epoch, KFD empty, model identity and device ownership",
+      "Two GPU-masked validate-input-only preflights"
+    ],
+    "run_limit": "Exactly four original-model C1 requests in the frozen ABBA order; stop on first failure",
+    "cpu_temperature_limit_c": 100,
+    "prohibited": ["build", "install", "model hash", "conversion", "tuning", "server", "container", "Terminal Bench", "MTP", "quality-gate veto", "foreign cleanup"],
+    "closure": [
+      "Collect and hash the complete evidence set",
+      "Independent CPU review of canonical timers and separate PP/TG outputs",
+      "Retire only owned processes/groups and perform two external scans while retaining all five FDs",
+      "Strong closure, release all five FDs, verify external keeper release, send final notices"
+    ],
+    "future_grant": false
+  },
+  "measurement_contract": {
+    "attribution": "IQ2 scale reuse is prefill-dispatched. Record PP as the causal metric and TG as a guard; do not attribute TG movement to this switch unless dispatch evidence changes.",
+    "comparison": "ABBA, same physical IDs, same binary pair, source and runtime options; preserve all actual exits, partial outputs and timing records.",
+    "promotion": "No default change from this screen alone. Retain a small observed gain as a candidate; compose only after isolated review and repeat if samples overlap or order drift is material.",
+    "gpu_run_performed": false,
+    "model_opened": false
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.782790852080453,
+      "prefill_tps": 413.9036689171325
+    },
+    "control": {
+      "decode_tps": 12.778608659579369,
+      "prefill_tps": 417.4371531530795
+    }
+  },
+  "all_command_exit_codes_zero": true,
+  "candidate_delta_percent": {
+    "decode_tps": 0.03272807402197042,
+    "prefill_tps": -0.8464709499998002
+  },
+  "caveat": "ON candidate samples 418.985/408.944 PP t/s overlap and drift below OFF controls 419.753/415.146. A single four-request window indicates -0.846% mean, not a stable regression or a reason to discard the source adaptation.",
+  "collection_artifacts_verified": 46,
+  "decision": {
+    "decode": "unchanged dispatch; observed +0.033% is noncausal",
+    "prefill": "no measured gain at 16K; retain both saved variants and do not count BM256 as a positive increment; repeat before changing the composite default",
+    "quality": "diagnostic only; no automatic numerical veto"
+  },
+  "external_scan_sha256": [
+    "d0f733691bfc0f130b5f77c27690bbbca60c820b56168e27a6f4e9dbb19f8a83",
+    "5c4b839fb184d0ac8d005fbbd0ae26503f49c0650f6fc97d81d0d98566730154"
+  ],
+  "fixed_geometry": {
+    "cache": "off",
+    "changed_switch": "IQ2_PAIR_BM256 only",
+    "chunk": 2048,
+    "context_capacity": 16512,
+    "model": "GLM-5.3-Flash-Q2 original antirez",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "physical_ids": 16384,
+    "tg": 128,
+    "users": 1
+  },
+  "input_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "plan_sha256": "11f381834031409c0d9e345e7dd34388351325db4013afb795c1e4b346c3ad8b",
+  "release_sha256": "74f7895f75292e9477c2bd4615fc81c58f30053fb029f3cc9e43cc8a0fe5cc26",
+  "review_sha256": "e532a12e1d9d28abc64beb15ab5003bf3042c77be49789d2007a800b884d79a0",
+  "run_id": "glm53-iq2-bm256-core16k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "5a23319af113d6f6991eecde8923bd31795e3e2633f2474d8aa6a8a72c32d01f",
+      "decode_ns": 10014383914,
+      "decode_tps": 12.781615034855752,
+      "first_token_ns": 42327343200,
+      "prefill_ns": 39104056228,
+      "prefill_tps": 418.9846675872062,
+      "total_ns": 52956789079
+    },
+    "candidate-b": {
+      "bench_sha256": "4681050bc0a9008766cc0d8e2c0ccf5b539c7b7f32c4ad7ae4256e21c02e6ec2",
+      "decode_ns": 10012541580,
+      "decode_tps": 12.783966885658616,
+      "first_token_ns": 42715756437,
+      "prefill_ns": 40064123377,
+      "prefill_tps": 408.944427557492,
+      "total_ns": 53327146185
+    },
+    "control-a": {
+      "bench_sha256": "59b4a07a76cb2b41b93d349f15e4e02cfbdf794250171bdb40fbe9d8280ca928",
+      "decode_ns": 10015872036,
+      "decode_tps": 12.779715988775639,
+      "first_token_ns": 41913233113,
+      "prefill_ns": 39032455931,
+      "prefill_tps": 419.7532440429312,
+      "total_ns": 52525878536
+    },
+    "control-b": {
+      "bench_sha256": "05a1d77908688b2c9a8f72248a60607ea37485b169b836c9cdc2ddc1c34b8d76",
+      "decode_ns": 10017607885,
+      "decode_tps": 12.77750152226087,
+      "first_token_ns": 41835547494,
+      "prefill_ns": 39465588032,
+      "prefill_tps": 415.1464812006681,
+      "total_ns": 52459427998
+    }
+  },
+  "schema": "synapse-lie.glm53-incremental-result.v1",
+  "strong_closure_sha256": "66420c39b4a7aa902977441e92aba8e5a5442b25c2ec3455a922049af2c11327"
+}

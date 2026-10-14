@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "stage": "source archive verification",
+  "error": "KeyError: filename /opt/rocm/bin/rocprofv3 not found; tar strips leading slash from absolute tool paths",
+  "GPU_started": false,
+  "plan_changed": false
+}

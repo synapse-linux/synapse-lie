@@ -1,0 +1,167 @@
+{
+  "schema": "synapse-lie.glm53-index-wmma-window-prepared.v1",
+  "status": "prepared_not_staged_not_admitted",
+  "run_id": "glm53-index-wmma-quality-20261009-r1",
+  "branch": "feature/glm53-flash-antirez",
+  "host": "192.168.5.157",
+  "source_commit": "a37de988",
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "frozen_files": {
+    "runner.py": {
+      "local_path": "tools/run-glm53-gpu-157.py",
+      "sha256": "c4e60ba63516dd21fed260ff45ac1eb9f646bca1a67670b16ac0b99de56b2eac"
+    },
+    "control": {
+      "local_path": "run/glm53-quality-r1/bench-ready/control",
+      "sha256": "13fa17df940fa0dde14b8976be468219f65646dea34c4a5439cc76cb4e081054"
+    },
+    "candidate": {
+      "local_path": "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+      "sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414"
+    },
+    "quality-control": {
+      "local_path": "run/glm53-quality-r1/bench-ready/control",
+      "sha256": "13fa17df940fa0dde14b8976be468219f65646dea34c4a5439cc76cb4e081054"
+    },
+    "quality-candidate": {
+      "local_path": "run/glm53-index-wmma-quality-r1/bench-ready/candidate",
+      "sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414"
+    },
+    "physical-ids.json": {
+      "local_path": "run/glm53-latent-prefill-perf-157-r2/payload/inputs/16384-physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd"
+    }
+  },
+  "commands": [
+    {
+      "name": "quality-control",
+      "executable": "quality-control",
+      "args": [
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/quality-control.jsonl",
+        "--logits-file",
+        "evidence/quality-control.bin"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "name": "quality-candidate",
+      "executable": "quality-candidate",
+      "args": [
+        "--suite",
+        "glm-quality",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--output",
+        "evidence/quality-candidate.jsonl",
+        "--logits-file",
+        "evidence/quality-candidate.bin"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "name": "control",
+      "executable": "control",
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/control.jsonl"
+      ],
+      "timeout_seconds": 900
+    },
+    {
+      "name": "candidate",
+      "executable": "candidate",
+      "args": [
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "32768",
+        "--chunk",
+        "2048",
+        "--tg",
+        "128",
+        "--users",
+        "1",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "850000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/candidate.jsonl"
+      ],
+      "timeout_seconds": 900
+    }
+  ],
+  "post_collection_analyzer": {
+    "path": "tools/analyze_glm53_quality.py",
+    "sha256": "c5b2da2cd84d5a3527f4d31f275ac6eaec50cc7cd69564d27866987b4933a221"
+  },
+  "admission": {
+    "required": true,
+    "after_window": "halo-eos-core19-q2-first-20261009-r1",
+    "strong_closure_and_original_five_fd_release_required": true,
+    "fresh_registry_hash_and_boot_required": true,
+    "all_five_original_leases_ex_nb_required": true,
+    "kfd_empty_required": true,
+    "original_model_six_stat_fields_required": true,
+    "cpu_limit_celsius": 98,
+    "minimum_available_memory_bytes": 17179869184
+  },
+  "evaluation": {
+    "first": "Both quality commands exit0, analyzer validates complete full-F32 frontiers and identical physical IDs. Record exactness, numerical differences and generated IDs without assuming task quality.",
+    "second": "Both canonical core commands exit0 with identical fixed 16K IDs, context32768, chunk2048, greedy128, users1, warmup0, repetitions1, KV-RAM0. Report all raw PP/TG and wall time; no median substitution.",
+    "promotion": "Do not promote the default-OFF WMMA candidate on synthetic top-k alone or on throughput alone; require original-weight quality and repeatability appropriate to the observed magnitude."
+  },
+  "no_remote_stage_or_gpu_job_yet": true
+}

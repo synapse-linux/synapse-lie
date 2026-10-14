@@ -1,0 +1,160 @@
+{
+  "schema": "synapse-lie.glm53-latent-prefill-functional-qualification.v1",
+  "at": "2026-10-08T19:14:40.818454+00:00",
+  "host": "192.168.5.155",
+  "plan": "config/glm53-latent-prefill-functional-155-r1-plan.json",
+  "plan_sha256": "1637fc48548924212e64e5996517e857e30a1b933d8be6eaeb0c583185bc6731",
+  "source_files": 147,
+  "binary_sha256": "363a5a05103392eae08499a5b830843fb28a2a8deb1310b02b27b8414b6a9ecb",
+  "candidate_source_archive_sha256": "a24c677918a74293354c4468ecf41a42fb921c75753f69d6ef8d29e320ea4639",
+  "results": [
+    {
+      "sparse_prefill": true,
+      "tokens": 17,
+      "position": 2032,
+      "FP64_outside": 0,
+      "split_exact": null,
+      "original_model": false
+    },
+    {
+      "sparse_prefill": true,
+      "tokens": 65,
+      "position": 16384,
+      "FP64_outside": 0,
+      "split_exact": true,
+      "original_model": false
+    },
+    {
+      "sparse_prefill": true,
+      "tokens": 17,
+      "position": 131055,
+      "FP64_outside": 0,
+      "split_exact": null,
+      "original_model": false
+    },
+    {
+      "sparse_prefill": true,
+      "tokens": 2048,
+      "position": 16384,
+      "FP64_outside": 0,
+      "split_exact": null,
+      "original_model": false
+    },
+    {
+      "coupled_sparse_prefill": true,
+      "tokens": 2048,
+      "position": 16384,
+      "state_selection_exact": true,
+      "candidate_stage_s": 0.412190058,
+      "retained_pair_stage_s": 0.950936277,
+      "control_max_abs": 5.679205060005188e-06,
+      "control_outside": 0,
+      "canonical_performance": false
+    },
+    {
+      "checks": 149022420,
+      "sparse_prefill": true,
+      "cases": 4,
+      "FP64_checks": 600,
+      "max_abs_error": 4.4778305363576965e-06,
+      "FP64_outside": 0,
+      "query_rounding_peak": 6.700617330365755e-07,
+      "original_model": false,
+      "quality_qualified": false,
+      "pass": true
+    }
+  ],
+  "command": {
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+      "--latent-prefill-only"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "cpu_peak": 78.625,
+    "finished": "2026-10-08T19:10:23.030223+00:00"
+  },
+  "closure": {
+    "at": "2026-10-08T19:11:10.453261+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "381e3a6ce1ee30b87c156985f3cf6259340e6582818dd24dbec5c7b473f07a9c",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "four_release_host_tests_pass": true,
+  "four_native_ASan_UBSan_LSan_tests_pass": true,
+  "first_build_exit_code": 2,
+  "first_build_failure": "New CMake target was requested before reconfiguration; preserved make failure; configure and actual HIP build then exit0",
+  "source_files_and_archive_members_verified": true,
+  "original_weights": false,
+  "model_quality_qualified": false,
+  "performance_qualified": false,
+  "goal_met": false,
+  "component_diagnostic": {
+    "whole_DSA_stage_includes_pooling_selection_attention": true,
+    "new_candidate_seconds": 0.412190058,
+    "retained_pair_seconds": 0.950936277,
+    "time_reduction_percent": 56.654292409542805,
+    "rate_ratio": 2.3070335117107557,
+    "one_new_component_pair_only": true,
+    "measurement": "host monotonic time through explicit GPU scope drain; synthetic data; single pair, no canonical performance or end-to-end model claim"
+  },
+  "scope_limits": [
+    "Synthetic selected-latent operators only; no original-model long-context inference or independent quality acceptance",
+    "600 sampled independent FP64 output checks, including declared F16 query operands; original F32-query reference drift reported separately",
+    "All complete output arrays finite; coupled new/original pair outputs compare every value with the unchanged threshold; all input/guards retained",
+    "One65-token call matches32+33 full outputs; direct attention is state-read-only and coupled original pooling/cache/tail/selection bytes match",
+    "Broad state/cancellation/GPU-fault/long-context model fit and canonical .157 performance remain open",
+    "No active-map overlap GPU case is added, though the new wrapper validates it before mutation",
+    "The new matrix path is PREFILL-only; one-token DECODE and short PREFILL keep their entries"
+  ],
+  "all_four_start_final_notices_succeeded": true,
+  "active_GPU_handle_job_lease_waiter": false,
+  "evidence": {
+    "preflight.json": {
+      "bytes": 153,
+      "sha256": "c1bc8ca67423f1c617a2b41ae7755c3b637bc892dd0b19542b67d813ba362ad4"
+    },
+    "admission.json": {
+      "bytes": 604,
+      "sha256": "212607e178b3cc3d43ab0b48889eb494ee752024e9bdac78369bf50f7387a4eb"
+    },
+    "command.stdout": {
+      "bytes": 933,
+      "sha256": "988752d6bd65738ded7e8955829a855ab1fdffdaf7bcdb8fe0bf484f8607fa86"
+    },
+    "command.stderr": {
+      "bytes": 234,
+      "sha256": "6e6016377da5c8b87968b972fc3a1c89ae3f46c7e317009465f7e72e8e231f50"
+    },
+    "child.json": {
+      "bytes": 79,
+      "sha256": "caabace3bf981928b3df0b33c9f28e3c96cef37b8bd40e0fa5f4402c051486b2"
+    },
+    "command.json": {
+      "bytes": 311,
+      "sha256": "1f9a0fdade3dd632d9ec8f0f00e841deeceb29466a3838d06bf737f0e6c2e3f4"
+    },
+    "postflight.json": {
+      "bytes": 152,
+      "sha256": "e9c9bc6a74c07c080c92868b0e8a46788f2ccfd1ae8dc2c03279d5c9689b6ef8"
+    },
+    "collection.json": {
+      "bytes": 746,
+      "sha256": "cbef22a0e3c28543ae4f9003482eda4e06c9d95d9c9d04edd1e633c154e0ba98"
+    },
+    "release.json": {
+      "bytes": 419,
+      "sha256": "381e3a6ce1ee30b87c156985f3cf6259340e6582818dd24dbec5c7b473f07a9c"
+    },
+    "strong-closure.json": {
+      "bytes": 376,
+      "sha256": "d9b342a487df773bb93cd2635e40a46c69f2215e396905980f1e97d42d31821c"
+    }
+  }
+}

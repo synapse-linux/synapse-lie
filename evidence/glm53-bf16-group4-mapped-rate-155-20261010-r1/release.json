@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-bf16-group4-mapped-rate-155-20261010-r1",
+  "at": "2026-10-10T03:57:03.078839+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "9510d090446807e3aa74d32bc8f37576a7be5f32a67009d96b8f236692d166eb"
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      ".deps/glm53-mmq-candidate",
+      "--target",
+      "test_glm53_numeric_gpu",
+      "test_glm53_mmq_layout",
+      "test_glm53_batch_layout",
+      "-j",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "ctest",
+      "--test-dir",
+      ".deps/glm53-mmq-candidate",
+      "-R",
+      "^glm53_(compact_layout|batch_layout)$",
+      "--output-on-failure"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "cmake",
+      "--build",
+      ".deps/glm53-mmq-host-sanitized",
+      "--target",
+      "test_glm53_mmq_layout",
+      "test_glm53_batch_layout",
+      "-j",
+      "2"
+    ],
+    "actual_exit_code": 0
+  }
+]

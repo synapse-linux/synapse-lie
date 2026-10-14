@@ -1,0 +1,35 @@
+{
+  "at": "2026-10-08T13:48:24.048857+00:00",
+  "admitted_at": "2026-10-08T13:46:10.367538+00:00",
+  "supervisor_recorded": {
+    "pid": 2968105,
+    "start": 490889952,
+    "group": 2968105,
+    "state": "R"
+  },
+  "child_recorded": {
+    "pid": 2968112,
+    "start": 490889961,
+    "group": 2968112,
+    "state": "R"
+  },
+  "child_current": {
+    "pid": 2968112,
+    "start": 490889961,
+    "group": 2968112,
+    "state": "S"
+  },
+  "global_kfd_clients": [
+    "2968112"
+  ],
+  "CPU_celsius": [
+    86.875
+  ],
+  "mem_available_bytes": 109353545728,
+  "command_stdout_tail": "",
+  "command_stderr_tail": "",
+  "benchmark_file_exists": true,
+  "release_exists": false,
+  "observation_only": true,
+  "no_replay": true
+}

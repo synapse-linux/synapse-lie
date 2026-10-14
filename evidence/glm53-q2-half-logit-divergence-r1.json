@@ -1,0 +1,176 @@
+{
+  "schema": "synapse-lie.glm53-half-logit-divergence.v1",
+  "control_bin_sha256": "b125dd04479e6746d764a7be85f73a4002ccb6d845a244444ffa5d66bc35fa47",
+  "candidate_bin_sha256": "11d1ef4839d47ab025bf892a2dd38d0b4efc29e9973880a898f89d09e55bec99",
+  "aligned_frontiers": 20,
+  "first_output_difference_zero_based": 19,
+  "mean_kl_control_to_candidate_nats": 0.006723833944579793,
+  "max_kl_control_to_candidate_nats": 0.052731710538935626,
+  "prefill_kl_control_to_candidate_nats": 0.052731710538935626,
+  "frontiers": [
+    {
+      "step": 0,
+      "control_argmax": 785,
+      "candidate_argmax": 785,
+      "kl_control_to_candidate_nats": 0.052731710538935626,
+      "control_argmax_probability": 0.2810437626945412,
+      "candidate_argmax_probability": 0.2958246731174661
+    },
+    {
+      "step": 1,
+      "control_argmax": 1196,
+      "candidate_argmax": 1196,
+      "kl_control_to_candidate_nats": 0.02659657940514011,
+      "control_argmax_probability": 0.7304364785229388,
+      "candidate_argmax_probability": 0.7870370603595286
+    },
+    {
+      "step": 2,
+      "control_argmax": 6801,
+      "candidate_argmax": 6801,
+      "kl_control_to_candidate_nats": 0.005487155815380276,
+      "control_argmax_probability": 0.7500719309847781,
+      "candidate_argmax_probability": 0.7194672531358473
+    },
+    {
+      "step": 3,
+      "control_argmax": 264,
+      "candidate_argmax": 264,
+      "kl_control_to_candidate_nats": 0.0026643082830592594,
+      "control_argmax_probability": 0.7121634701945784,
+      "candidate_argmax_probability": 0.7118158812599987
+    },
+    {
+      "step": 4,
+      "control_argmax": 11676,
+      "candidate_argmax": 11676,
+      "kl_control_to_candidate_nats": 0.0006154599811290276,
+      "control_argmax_probability": 0.9549520515893555,
+      "candidate_argmax_probability": 0.9606982692029863
+    },
+    {
+      "step": 5,
+      "control_argmax": 6358,
+      "candidate_argmax": 6358,
+      "kl_control_to_candidate_nats": 4.406187344647258e-05,
+      "control_argmax_probability": 0.9996223070075703,
+      "candidate_argmax_probability": 0.9997451735560248
+    },
+    {
+      "step": 6,
+      "control_argmax": 5519,
+      "candidate_argmax": 5519,
+      "kl_control_to_candidate_nats": 0.0033373188224642423,
+      "control_argmax_probability": 0.5762959270440522,
+      "candidate_argmax_probability": 0.5997787641286776
+    },
+    {
+      "step": 7,
+      "control_argmax": 264,
+      "candidate_argmax": 264,
+      "kl_control_to_candidate_nats": 0.003380234105386696,
+      "control_argmax_probability": 0.8818291583330943,
+      "candidate_argmax_probability": 0.9023360398456146
+    },
+    {
+      "step": 8,
+      "control_argmax": 1293,
+      "candidate_argmax": 1293,
+      "kl_control_to_candidate_nats": 4.7192799185243846e-05,
+      "control_argmax_probability": 0.9485211140839835,
+      "candidate_argmax_probability": 0.9500784107295722
+    },
+    {
+      "step": 9,
+      "control_argmax": 43333,
+      "candidate_argmax": 43333,
+      "kl_control_to_candidate_nats": 1.9185868012589918e-06,
+      "control_argmax_probability": 0.9996739818150097,
+      "candidate_argmax_probability": 0.999701241802414
+    },
+    {
+      "step": 10,
+      "control_argmax": 2692,
+      "candidate_argmax": 2692,
+      "kl_control_to_candidate_nats": 0.0011848652382420955,
+      "control_argmax_probability": 0.7445330676726498,
+      "candidate_argmax_probability": 0.7235273034972622
+    },
+    {
+      "step": 11,
+      "control_argmax": 11,
+      "candidate_argmax": 11,
+      "kl_control_to_candidate_nats": 0.002831197125509448,
+      "control_argmax_probability": 0.890222689543981,
+      "candidate_argmax_probability": 0.872334574485418
+    },
+    {
+      "step": 12,
+      "control_argmax": 518,
+      "candidate_argmax": 518,
+      "kl_control_to_candidate_nats": 0.007866131944956957,
+      "control_argmax_probability": 0.37209573933198664,
+      "candidate_argmax_probability": 0.3713234258940929
+    },
+    {
+      "step": 13,
+      "control_argmax": 3245,
+      "candidate_argmax": 3245,
+      "kl_control_to_candidate_nats": 5.206348999575472e-06,
+      "control_argmax_probability": 0.999796692433699,
+      "candidate_argmax_probability": 0.999823345046914
+    },
+    {
+      "step": 14,
+      "control_argmax": 220,
+      "candidate_argmax": 220,
+      "kl_control_to_candidate_nats": 0.00047598278476900787,
+      "control_argmax_probability": 0.9658200474046783,
+      "candidate_argmax_probability": 0.9601854011343137
+    },
+    {
+      "step": 15,
+      "control_argmax": 98867,
+      "candidate_argmax": 98867,
+      "kl_control_to_candidate_nats": 1.5088985740887627e-06,
+      "control_argmax_probability": 0.9999803202202358,
+      "candidate_argmax_probability": 0.9999866494100335
+    },
+    {
+      "step": 16,
+      "control_argmax": 15,
+      "candidate_argmax": 15,
+      "kl_control_to_candidate_nats": 4.364921786457041e-08,
+      "control_argmax_probability": 0.9999949264792811,
+      "candidate_argmax_probability": 0.9999943407395334
+    },
+    {
+      "step": 17,
+      "control_argmax": 4244,
+      "candidate_argmax": 4244,
+      "kl_control_to_candidate_nats": 3.5845114847111243e-06,
+      "control_argmax_probability": 0.9999811016650519,
+      "candidate_argmax_probability": 0.9999880738991977
+    },
+    {
+      "step": 18,
+      "control_argmax": 13,
+      "candidate_argmax": 13,
+      "kl_control_to_candidate_nats": 0.0013848942997346481,
+      "control_argmax_probability": 0.9494468913184313,
+      "candidate_argmax_probability": 0.9408340421235467
+    },
+    {
+      "step": 19,
+      "control_argmax": 358,
+      "candidate_argmax": 576,
+      "kl_control_to_candidate_nats": 0.025817323879179253,
+      "control_argmax_probability": 0.3605457294060628,
+      "candidate_argmax_probability": 0.3768332424658955
+    }
+  ],
+  "scope": "Same-state aligned prefix only; excludes all frontiers after first generated-ID divergence",
+  "quality_comparison_sha256": "2de997e768d382f7d90c1309c25b4f23fc30361baf301068fb0571ae61e880ec",
+  "calculation": "Per aligned frontier, softmax uses max-subtracted F32 logits; KL(P||Q)=sum_i P_i*((x_i-logsumexp(x))-(y_i-logsumexp(y))). Only first 20 frontiers share token history.",
+  "exit_code": 0
+}

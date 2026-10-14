@@ -1,0 +1,45 @@
+{
+  "scope": "Current candidate KDA fixture compilation and offline relink only",
+  "build_exit_code": 0,
+  "C17_fixture_objects_compiled": [
+    "[ 93%] Building C object CMakeFiles/test_glm53_kda_gpu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tests/glm53_kda_gpu.c.o"
+  ],
+  "production_or_selected_numerical_objects_recompiled": false,
+  "changed_artifacts": [
+    ".deps/glm53-mmq-candidate/test_glm53_kda_gpu"
+  ],
+  "unchanged_candidate_archives_and_other_executables": [
+    ".deps/glm53-mmq-candidate/test_glm53_numeric_gpu",
+    ".deps/glm53-mmq-candidate/test_glm53_dsa_gpu",
+    ".deps/glm53-mmq-candidate/synapse-lie-glm53",
+    ".deps/glm53-mmq-candidate/synapse-lie-bench",
+    ".deps/glm53-mmq-candidate/liblie_glm53_gpu.a",
+    ".deps/glm53-mmq-candidate/liblie_glm53_qwen_quant.a",
+    ".deps/glm53-mmq-candidate/liblie_glm53_qwen_mmq.a"
+  ],
+  "new_build_directories": 0,
+  "tests_executed": false,
+  "GPU_run": false,
+  "remote_access": false,
+  "model_access": false,
+  "failures": [
+    {
+      "type": "source_read",
+      "exit_code": 2,
+      "diagnostics": [
+        "rg: tests/glm53_dsa_gpu.inc: No such file or directory (os error 2)",
+        "rg: tests/glm53_kda_gpu.inc: No such file or directory (os error 2)"
+      ],
+      "resolution": "rg --files located glm53_dsa_batch_gpu.inc and glm53_kda_prefill_gpu.inc; corrected reads succeeded",
+      "numerical_failure": false
+    },
+    {
+      "type": "preparation_helper",
+      "exit_code": 1,
+      "diagnostic": "AssertionError: unexpected compilation: inspect before accepting",
+      "actual_build_exit_code": 0,
+      "resolution": "One current C17 KDA fixture object needed compilation; all three production/numerical archives and the other four binaries are hash-identical. No build or test was retried.",
+      "numerical_failure": false
+    }
+  ]
+}

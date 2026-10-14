@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-index-dpp-cap256-core256k-155-20261010-r1",
+  "at": "2026-10-10T02:50:58.552327+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "9f7c30b8332a5cbfc84f669db2085281a91fa8717b666ad879ac453ac2c307d2"
+}

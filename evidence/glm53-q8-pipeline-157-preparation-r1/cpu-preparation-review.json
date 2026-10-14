@@ -1,0 +1,19 @@
+{
+  "at": "2026-10-10T16:43:31.564604+00:00",
+  "pins": {
+    "src/models/glm53/session.c": true,
+    "src/models/glm53/qwen_quant.hip.cpp": true,
+    "src/models/glm53/qwen_quant_internal.h": true,
+    "src/models/glm53/qwen_quant_wrapper.hip.inc": true,
+    "src/models/glm53/q8_decode_pipeline.hip.inc": true,
+    "src/models/glm53/gpu_internal.h": true,
+    "cmake/glm53/CMakeLists.txt": true,
+    "cmake/glm53/KyojinCandidate.cmake": true,
+    "evidence/glm53-q8-pipeline-build-20261010-r1/build.json": true,
+    "evidence/glm53-q8-pipeline-build-20261010-r1/ctest.json": true,
+    ".deps/glm53-q8-decode-pipeline-20261010-r1/CMakeCache.txt": true
+  },
+  "passed": true,
+  "plan_sha256": "ce130a2b5c610cea6c55a6cac73cd8b0d27429faa3671e24780e5f6d78233ce8",
+  "gpu_run": false
+}

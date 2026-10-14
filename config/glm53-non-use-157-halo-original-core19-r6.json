@@ -1,0 +1,20 @@
+{
+  "schema": "synapse-lie.peer-non-use.v1",
+  "owner": "GLM-5.3-Flash antirez integration in feature/glm53-flash-antirez",
+  "target_owner": "Synapse LIE Qwen3.8 Q2/main",
+  "window": "halo-original-core19-q2-full-20261009-r6",
+  "plan_sha256": "832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548",
+  "declaration": "EXACT NON USE .157 from isolated Synapse LIE GLM-5.3-Flash antirez owner for halo-original-core19-q2-full-20261009-r6 ONLY, frozen plan SHA256 832d3e32b2ffb85de23a75b232cf53bd6f1c29b5e7282f8a59dac7ded1695548. I have no .157 job, FD, lease, waiter, reservation or conflicting window. I will not stage, build, run or acquire .157 GPU/lease from original Mini/Harbor container CPU setup through Q2f7c4d148 Core19 sequential C1 run and stop1fail, collection/hash, independent review, strong closure of owned processes/groups/containers, custody and release of five original FDs, and all three final notices. I acknowledge R5 strong closure af233628a5fb76d4d6ec1321b8ab02d56c5e1369ed285f02588cff0a24095271 without model or tasks. This declaration is specific to R6; no automatic future grant. I continue offline GLM analysis.",
+  "delivery": {
+    "target_thread_id": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+    "first_codex_queue_exit_code": 1,
+    "first_codex_queue_failure": "Local Codex state database is read-only under the workspace sandbox; no delivery claimed",
+    "escalated_codex_queue_exit_code": 0,
+    "escalated_codex_queue_message_id": "01a1219d-e2b7-70f2-a96e-3a262a82b293",
+    "owner_ack_observed": false
+  },
+  "glm_remote_stage_started": false,
+  "glm_gpu_job": false,
+  "glm_fd_or_lease": false,
+  "future_grant": false
+}

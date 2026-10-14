@@ -1,0 +1,15 @@
+{
+  "command": [
+    "ctest",
+    "--test-dir",
+    ".deps/glm53-mmq-default-host",
+    "-R",
+    "^glm53_(compact_layout|batch_layout)$",
+    "--output-on-failure"
+  ],
+  "exit_code": 0,
+  "gpu_masked": true,
+  "saved_host_layout_contracts": true,
+  "new_HIP_code_exercised": false,
+  "leak_detection": null
+}

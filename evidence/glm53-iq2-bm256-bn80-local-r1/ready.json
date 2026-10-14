@@ -1,0 +1,16 @@
+{
+  "build_tree": ".deps/glm53-mmq-candidate",
+  "binary": ".deps/glm53-mmq-candidate/synapse-lie-bench",
+  "binary_sha256": "4c71b9479b2eef139747791d932331e808b891825cbb1f103b9fd123bfbdbfee",
+  "cache_sha256": "7adf2e21333097406b58aac075f39a661278f3cbfed0ba59a7d6efa20c5664e0",
+  "options": [
+    "LIE_GLM53_BATCH_PREFILL:BOOL=ON",
+    "LIE_GLM53_IQ2_PAIR80:BOOL=ON",
+    "LIE_GLM53_IQ2_PAIR_BM256:BOOL=ON",
+    "LIE_GLM53_Q8_DECODE_PIPELINE:BOOL=OFF"
+  ],
+  "source_commit_base": "7bac4b1a",
+  "gpu_masked": true,
+  "model_read": false,
+  "gpu_kernel_run": false
+}

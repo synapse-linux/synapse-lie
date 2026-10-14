@@ -1,0 +1,47 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-ar-integrated-core16k-157-20261012-r1/candidate/synapse-lie-bench",
+    "--build-info"
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-10-12T13:08:14.378678+00:00",
+  "gpu_masked": true,
+  "guard_error": null,
+  "observations": [
+    {
+      "cpu_c": [
+        38.625
+      ],
+      "kfd": [],
+      "mem_available": 130992447488,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T13:08:13.376545+00:00"
+    }
+  ],
+  "post_child_kfd": [
+    {
+      "cpu_c": [
+        38.625
+      ],
+      "kfd": [],
+      "mem_available": 130991411200,
+      "model_stat": [
+        53,
+        786094,
+        96505816384,
+        1787989371366313995,
+        1787989421761133727,
+        1787939182094821252
+      ],
+      "utc": "2026-10-12T13:08:14.378611+00:00"
+    }
+  ],
+  "started_at": "2026-10-12T13:08:13.374484+00:00"
+}

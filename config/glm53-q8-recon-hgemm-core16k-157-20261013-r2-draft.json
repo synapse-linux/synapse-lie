@@ -1,0 +1,52 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-core16k-unadmitted-draft.v1",
+  "status": "DRAFT_NOT_ADMITTED",
+  "run_id_proposed": "glm53-q8-recon-hgemm-core16k-157-20261013-r2",
+  "host": "192.168.5.157",
+  "binary_pair_receipt": "config/glm53-q8-recon-hgemm-codegen-20261013-r2.json",
+  "binaries": {
+    "control": {
+      "path": "run/glm53-q8-recon-padded-control-20261013/synapse-lie-bench",
+      "bytes": 3467464,
+      "sha256": "8221aa2e6aa534aa2c968cc764ff3208ebebed36eae7f50ce05434b7640d1da9"
+    },
+    "candidate": {
+      "path": "run/glm53-q8-recon-padded-hgemm-20261013/synapse-lie-bench",
+      "bytes": 3488688,
+      "sha256": "6836e5f5e91e90aa0fe8698370f57f59defd2caf4bf2061b5cad9613a8df77a7"
+    }
+  },
+  "physical_input": {
+    "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+    "tokens": 16384,
+    "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5"
+  },
+  "fixed_geometry": {
+    "order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ],
+    "users": 1,
+    "context": 16512,
+    "chunk": 2048,
+    "tg": 128,
+    "cache": "off",
+    "mode": "ar",
+    "mtp_draft_tokens": 0,
+    "warmups": 0,
+    "repetitions": 1
+  },
+  "reviewer": "tests/review_glm53_q8_recon_hgemm_core16k.py",
+  "quality_gate": false,
+  "phase_policy": "Promote only if prefill improves; decode is unchanged and is a noise guard. A loss from the default HIPBLAS heuristic leaves per-shape rocBLAS tuning untested and does not reject that follow-up",
+  "pending_before_freeze": [
+    "Fresh latest registry/owner, KFD, five original leases and model witness checks",
+    "Fresh run-specific coordination and admission receipt",
+    "Frozen complete plan, independent review and external keeper verification"
+  ],
+  "scope": "Four original-weight GLM Q2 16K C1 AR requests; no model conversion, build, tuning, cleanup or server work on .157",
+  "padding_f16_elements": 64
+}

@@ -1,0 +1,12 @@
+{
+  "runtime_sources_unchanged_after_model_run": true,
+  "post_run_documentation_changes": [
+    "docs/GLM53-Q2-REUSE-AUDIT.md",
+    "README.md",
+    "docs/PROGRESS.md"
+  ],
+  "exact_source_archive_verified": true,
+  "source_files": 478,
+  "benchmark_binary_unchanged": true,
+  "actual_exit_code": 0
+}

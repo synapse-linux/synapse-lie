@@ -1,0 +1,110 @@
+{
+  "schema": "synapse-lie.glm53-kda-fa-ga-pair-trial.v1",
+  "status": "not promoted",
+  "reference": "Kyojin pinned 9b43d671640f227277dad68002679f9857aba336 KDA small input consumers; first-party original-format Qwen dense group2",
+  "parent_commit": "8656aff63d08b3430c18dd3aa9ada25bfacbb427",
+  "parent_binary_sha256": "498ef547da6f70acb40a4c5742c65da8984243448272081685ba89897df916a6",
+  "candidate_binary_sha256": "e67f1f5b4bcfa8cbcf2390c1c3d77c39bdb07f94c4d716f848fcfbea1751d460",
+  "active_parent_binary_restored_exact": true,
+  "patch": "experiments/glm53-kda-fa-ga-pair.patch",
+  "patch_sha256": "d9c7190511470d90d3af865f8c290fb56a16be67a438df7964be01e0793036c2",
+  "contract": {
+    "phase": "PREFILL only",
+    "original_Q8_weights": true,
+    "original_F32_lowrank_outputs": true,
+    "original_model_state_unchanged": true,
+    "decode_unchanged": true,
+    "uses_retired_GB_Q_RANK_temporary": true,
+    "original_physical_IDs_SHA256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+    "prompt_tokens": 16384,
+    "generated_tokens": 128
+  },
+  "host_checks": {
+    "release_build": 0,
+    "release_ctest": 0,
+    "ASan_UBSan_build": 0,
+    "ASan_UBSan_ctest": 0,
+    "initial_graph_oracle_failure": 8,
+    "initial_wrong_sanitizer_target_failure": 2
+  },
+  "runs": {
+    "r1": {
+      "plan": "config/glm53-kda-fa-ga-pair-model16k-155-r1-plan.json",
+      "child_exit_code": 0,
+      "runner_exit_code": 0,
+      "analyzer_exit_code": 0,
+      "cpu_peak_celsius": 95.0,
+      "model_six_stats_unchanged": true,
+      "strong_closure_sha256": "a0634cef874399587299e6fcf6d1e0e809bd7d08aeb176a8f96951e7e0d32f6e",
+      "raw_trace_archive": "run/glm53-kda-fa-ga-pair-r1/raw-trace-r1.tar.gz",
+      "raw_trace_archive_sha256": "270173d0de7a17f419c67517101bcea80b07a953f3344766b3b12e27a26e0a8e",
+      "peer_notifications_attempted": true,
+      "peer_notifications_delivered": false
+    },
+    "r2": {
+      "plan": "config/glm53-kda-fa-ga-pair-model16k-155-r2-plan.json",
+      "child_exit_code": 0,
+      "runner_exit_code": 0,
+      "analyzer_exit_code": 0,
+      "cpu_peak_celsius": 95.125,
+      "model_six_stats_unchanged": true,
+      "strong_closure_sha256": "924410ea2e7ea23566a7496b983b06c949bf89e4440414493d8e5304b4739557",
+      "raw_trace_archive": "run/glm53-kda-fa-ga-pair-r1/raw-trace-r2.tar.gz",
+      "raw_trace_archive_sha256": "fc5489a0a6d462af0a20bfa881b877270b36e090e72355f46a3f8a6b3627e516",
+      "peer_notifications_attempted": true,
+      "peer_notifications_delivered": false
+    }
+  },
+  "observations": {
+    "parent_r2": {
+      "prefill_seconds": 67.175050879,
+      "prefill_tps": 243.90007578128834,
+      "decode_seconds": 14.816201549,
+      "decode_tps": 8.63919133231818,
+      "total_seconds": 87.558725144,
+      "Q8_quantize_calls": 2008,
+      "Q8_quantize_seconds": 0.656893319,
+      "Q8_128x128_GEMM_calls": 1464,
+      "Q8_128x128_GEMM_seconds": 5.612418681,
+      "all_128_output_IDs_equal_parent": true
+    },
+    "candidate_r1": {
+      "prefill_seconds": 77.995431909,
+      "prefill_tps": 210.0635844816628,
+      "decode_seconds": 23.573179939,
+      "decode_tps": 5.4298995863614445,
+      "total_seconds": 134.762218721,
+      "Q8_quantize_calls": 1736,
+      "Q8_quantize_seconds": 0.608029854,
+      "Q8_128x128_GEMM_calls": 1464,
+      "Q8_128x128_GEMM_seconds": 6.165104534,
+      "all_128_output_IDs_equal_parent": true
+    },
+    "candidate_r2": {
+      "prefill_seconds": 67.904016494,
+      "prefill_tps": 241.28175100581407,
+      "decode_seconds": 14.326935495,
+      "decode_tps": 8.93422044404898,
+      "total_seconds": 93.545328521,
+      "Q8_quantize_calls": 1736,
+      "Q8_quantize_seconds": 0.608252889,
+      "Q8_128x128_GEMM_calls": 1464,
+      "Q8_128x128_GEMM_seconds": 5.923698872,
+      "all_128_output_IDs_equal_parent": true
+    }
+  },
+  "quantizer_calls_saved_each_run": 272,
+  "limits": [
+    "Original model output ID equality does not qualify all logits or state numerics",
+    "Candidate repeated PP below saved parent; quantizer savings do not prove complete-model speedup",
+    "Unchanged Q8 GEMM/KDA/PV/decode stage timings vary; do not attribute entire differences to pairing",
+    "No canonical .157 performance result"
+  ],
+  "coordination": {
+    "both_scopes_strongly_closed": true,
+    "KFD_empty": true,
+    "original_lease_free": true,
+    "no_other_host_access": true,
+    "notification_failure": "MCP loopback HTTP transport unavailable"
+  }
+}

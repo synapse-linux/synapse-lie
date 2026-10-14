@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-runtime-trace-155-r1",
+  "at": "2026-10-08T14:18:24.315142+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 2982482,
+    "start": 491083349,
+    "group": 2982482,
+    "state": "R"
+  },
+  "plan_sha256": "1251dc3f3ed61482f535c8b5566045c53a00ae97b1c5a1c715e34a608638ecb8",
+  "preflight": {
+    "at": "2026-10-08T14:18:24.315133+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      48.375
+    ]
+  }
+}

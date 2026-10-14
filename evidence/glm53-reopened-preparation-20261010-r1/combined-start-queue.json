@@ -1,0 +1,24 @@
+{
+  "at": "2026-10-10T05:57:02.585420+00:00",
+  "message": "GLM .155: BF16/router 16K window glm53-matrix-reopened-core16k-155-20261010-r1 exited 0, independently closed with release SHA256 e9d49f7a4e96d1cdcca82d696f8667d23637d740d5d95da34340dff9dc4583e1, KFD empty/original lease free. Canonical PP260.197361 vs saved current parent196.370291; TG9.952690 vs9.972100. Different greedy output is recorded, no task-quality verdict. Next .155-only combination glm53-matrix-iq2-wave-core16k-155-20261010-r1 frozen plan SHA256 711e7ec28713149234117dc8d2e2c46368dd64502a58832eb39be2682681d9ee, same 16384 IDs/2048/C1/TG128/cache off/timeout1200s; linked existing tested objects only. Fresh original lease checks. No .157 stage/job/FD/lease/reservation/waiter; no future .157 grant. Notification under dedicated .155 owner authorization.",
+  "deliveries": [
+    {
+      "thread": "01a0f71e-b42a-7f80-b04b-780e3c4bd45c",
+      "exit_code": 0,
+      "stdout": "Queued message 01a12462-e1b8-7143-8ac8-3e90bdc65086 for thread 01a0f71e-b42a-7f80-b04b-780e3c4bd45c.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3",
+      "exit_code": 0,
+      "stdout": "Queued message 01a12462-e1d6-7591-990f-7a993cdf1dbe for thread 01a0f9e0-98e7-7ff2-8bd1-b4ce767f18a3.\n",
+      "stderr": ""
+    },
+    {
+      "thread": "01a0fb73-1367-7313-b771-6e721a4155bc",
+      "exit_code": 0,
+      "stdout": "Queued message 01a12462-e1f5-75b3-8532-e203e7ea7665 for thread 01a0fb73-1367-7313-b771-6e721a4155bc.\n",
+      "stderr": ""
+    }
+  ]
+}

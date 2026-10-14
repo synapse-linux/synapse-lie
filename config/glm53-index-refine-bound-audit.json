@@ -1,0 +1,50 @@
+{
+  "schema": "synapse-lie.glm53-index-refine-bound-audit.v1",
+  "scope": "Offline source and saved synthetic fixture analysis; no GPU/model run or performance measurement added",
+  "sources_sha256": {
+    "src/models/glm53/index_scores_wmma.hip.inc": "de07f02c20594e3382f71cf823e519548bd04ba173c3001fe1d4dfff940bac38",
+    "tests/glm53_index_wmma_gpu.hip.cpp": "066410835b985f1edc18be662e3928d30835956c0311974c92987e837d71b2f6",
+    "evidence/glm53-index-wmma-bound-paired-155-r1/command.stdout": "2eafe3f324f598d9ccd5f883b561add2fe2df22a88d6abb65f5ae35f5911a7d0",
+    "config/glm53-index-wmma-bound-trial.json": "2e46db4e591f35fe2e5d3f09022054fe0fc478b67b81b2faacaf72b3e44176b2"
+  },
+  "current_filter": {
+    "key_max_scope": "One maximum absolute F16 pooled-key value across all pool rows through the end of the current chunk, shared by its queries; early query rows include later keys in this magnitude bound even though their score mask is causal",
+    "query_max_scope": "Maximum absolute F32 query element across all 4096 elements of one query",
+    "error_formula": "2e-4 * (query_max + 0.002) * key_max * sum(abs(head_weights)) + 1e-6",
+    "cut_formula": "nextafterf(approx_rank_512 - 2 * error, -infinity)",
+    "refine_condition": "recompute when approximate_score >= cut or approximate_score is nonfinite",
+    "floor_for_this_algorithm": "The approximate top 512 pass the cut and are recomputed for each sparse query; this is not an information-theoretic minimum for all possible algorithms",
+    "numerical_limit": "The gfx1151 WMMA error envelope is not independently proved; a smaller bound cannot be presumed safe"
+  },
+  "saved_synthetic_cases": [
+    {
+      "position": 2044,
+      "tokens": 9,
+      "sparse_queries": 5,
+      "current_top512_floor": 2560,
+      "observed_exact_rescores": 2561,
+      "rescores_above_floor": 1,
+      "max_reducible_rescore_fraction_percent": 0.039047,
+      "input_is_original_model": false
+    },
+    {
+      "position": 14336,
+      "tokens": 2048,
+      "sparse_queries": 2048,
+      "current_top512_floor": 1048576,
+      "observed_exact_rescores": 1274598,
+      "rescores_above_floor": 226022,
+      "max_reducible_rescore_fraction_percent": 17.732807,
+      "input_is_original_model": false
+    }
+  ],
+  "long_context_source_counts": {
+    "dsa_layers": 11,
+    "rescore_floor_formula_for_complete_2k_aligned_prompt": "11 * (prompt_tokens - 2048) * 512",
+    "complete_16k_current_algorithm_rescore_floor": 80740352,
+    "complete_128k_current_algorithm_rescore_floor": 726663168,
+    "floor_growth_128k_over_16k": 9,
+    "approximate_score_scan_growth_128k_over_16k": 65.006077
+  },
+  "conclusion": "The chunk-global key maximum can make the bound conservative, including through later keys for earlier queries, but the saved synthetic 16K-shaped fixture leaves only 17.73 percent of its current rescored cells removable by bound tightening alone. This does not bound original-model or 128K behavior. Measure original-model passing-candidate counts at the diagnostic long-context point before choosing bound tightening; if near the top-512 floor, optimize exact-dot execution instead."
+}

@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-routed-down64-functional-155-r1",
+  "at": "2026-10-08T22:18:26.438983+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3219110,
+    "start": 493963563,
+    "group": 3219102,
+    "state": "R"
+  },
+  "plan_sha256": "cea4318e330d8d79aae15daf60887ca43ee188eb9c3b8fc25c08b77aa399ff52",
+  "preflight": {
+    "at": "2026-10-08T22:18:26.438977+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      47.0
+    ]
+  }
+}

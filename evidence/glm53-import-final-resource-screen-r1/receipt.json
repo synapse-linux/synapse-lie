@@ -1,0 +1,147 @@
+{
+  "schema": "synapse-lie.glm53-composed-expert-resource-screen.v1",
+  "target": "gfx1151",
+  "gpu_run": false,
+  "binaries_unchanged": true,
+  "method": "llvm-objdump --offloading then llvm-readelf --notes; select actual paired IQ2 BN64 and scaled Q2 BN48 instantiations from routed device bundle",
+  "canonical_full_chunk_dispatch": {
+    "source": "src/models/glm53/qwen_routed_layout.c",
+    "tokens": 2048,
+    "slots": 8,
+    "experts": 288,
+    "assignments": 16384,
+    "sixteen_times_experts": 4608,
+    "pair_tile": 64,
+    "down_tile": 48,
+    "scope": "Source-planner result for every full 2048-token chunk; not a measured dispatch trace or GPU result."
+  },
+  "resource_model": {
+    "vgpr_per_simd32": 1536,
+    "vgpr_allocation_granule": 24,
+    "assumed_max_wave_slots_per_simd32": 16,
+    "simd32_per_wgp": 4,
+    "waves_per_cta": 8,
+    "physical_lds_bytes_per_wgp": 131072,
+    "lds_allocation_granules_screened": [
+      512,
+      1024
+    ],
+    "limits": "Register/LDS-only upper bounds. Hardware/group placement, live wave occupancy, cache behavior and runtime are not measured."
+  },
+  "arms": [
+    {
+      "name": "saved-index-control",
+      "executable_sha256": "7e07a7b53c9335d33ea1242b1778b27a5b691ebfb9118adf447c5a1a96dde414",
+      "routed_device_bundle_sha256": "8c5ff731e4e1378cb66d2377a577fa8df42b2af06b06a299077b1213e020f4e7",
+      "readelf_exit_code": 0,
+      "paired_iq2_bn64": {
+        "mangled_symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+        "vgpr_count": 102,
+        "allocated_vgpr": 120,
+        "lds_bytes": 17536,
+        "private_bytes": 0,
+        "vgpr_spill_count": 0,
+        "max_flat_workgroup_size": 256,
+        "register_limited_ctas_per_wgp": 6,
+        "lds_limited_ctas_per_wgp": {
+          "512": 7,
+          "1024": 7
+        },
+        "combined_upper_bound_ctas_per_wgp": 6
+      },
+      "scaled_q2_bn48": {
+        "mangled_symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+        "vgpr_count": 96,
+        "allocated_vgpr": 96,
+        "lds_bytes": 18560,
+        "private_bytes": 0,
+        "vgpr_spill_count": 0,
+        "max_flat_workgroup_size": 256,
+        "register_limited_ctas_per_wgp": 8,
+        "lds_limited_ctas_per_wgp": {
+          "512": 6,
+          "1024": 6
+        },
+        "combined_upper_bound_ctas_per_wgp": 6
+      }
+    },
+    {
+      "name": "lossless-imports",
+      "executable_sha256": "a38202ac446cdf2e35154f3bacdb73caee58c2299d1614bb80c0c55d4a5decbd",
+      "routed_device_bundle_sha256": "079aae18d9d59f4dbd962ee215ad991ec1d970e33546344b372ac481e72982c4",
+      "readelf_exit_code": 0,
+      "paired_iq2_bn64": {
+        "mangled_symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+        "vgpr_count": 96,
+        "allocated_vgpr": 96,
+        "lds_bytes": 17536,
+        "private_bytes": 0,
+        "vgpr_spill_count": 0,
+        "max_flat_workgroup_size": 256,
+        "register_limited_ctas_per_wgp": 8,
+        "lds_limited_ctas_per_wgp": {
+          "512": 7,
+          "1024": 7
+        },
+        "combined_upper_bound_ctas_per_wgp": 7
+      },
+      "scaled_q2_bn48": {
+        "mangled_symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+        "vgpr_count": 96,
+        "allocated_vgpr": 96,
+        "lds_bytes": 18560,
+        "private_bytes": 0,
+        "vgpr_spill_count": 0,
+        "max_flat_workgroup_size": 256,
+        "register_limited_ctas_per_wgp": 8,
+        "lds_limited_ctas_per_wgp": {
+          "512": 6,
+          "1024": 6
+        },
+        "combined_upper_bound_ctas_per_wgp": 6
+      }
+    },
+    {
+      "name": "all-imports",
+      "executable_sha256": "ccacfcf58610cd2f39bd1ca0da32c9f806f887fc4d114ab2171f59e70de7319c",
+      "routed_device_bundle_sha256": "28ffa032bfe49724ba236b5e700bdf083305e0df80a035d7acdc0b339462d326",
+      "readelf_exit_code": 0,
+      "paired_iq2_bn64": {
+        "mangled_symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE16ELi128ELi64ELi2ELb1ELb0ELb0ELb0EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+        "vgpr_count": 96,
+        "allocated_vgpr": 96,
+        "lds_bytes": 17536,
+        "private_bytes": 0,
+        "vgpr_spill_count": 0,
+        "max_flat_workgroup_size": 256,
+        "register_limited_ctas_per_wgp": 8,
+        "lds_limited_ctas_per_wgp": {
+          "512": 7,
+          "1024": 7
+        },
+        "combined_upper_bound_ctas_per_wgp": 7
+      },
+      "scaled_q2_bn48": {
+        "mangled_symbol": "_ZN17glm53_qwen_routed19RoutedF16GEMMKernelILNS_10WeightTypeE10ELi128ELi48ELi2ELb0ELb0ELb1ELb1EEEvPKvPKNSt11conditionalIXaaeqT_LS1_10EntT5_Ef6__halfE4typeEPKiSB_SB_SB_PKfPfPS5_mmS3_",
+        "vgpr_count": 97,
+        "allocated_vgpr": 120,
+        "lds_bytes": 18560,
+        "private_bytes": 0,
+        "vgpr_spill_count": 0,
+        "max_flat_workgroup_size": 256,
+        "register_limited_ctas_per_wgp": 6,
+        "lds_limited_ctas_per_wgp": {
+          "512": 6,
+          "1024": 6
+        },
+        "combined_upper_bound_ctas_per_wgp": 6
+      }
+    }
+  ],
+  "source_references": [
+    "https://www.llvm.org/docs/doxygen/AMDGPUTargetParser_8cpp_source.html",
+    "https://gpuopen.com/learn/occupancy-explained/",
+    "https://rocm.docs.amd.com/projects/rocprofiler-compute/en/7.13.0-preview/conceptual/rdna/wgp.html",
+    "https://www.llvm.org/doxygen/AMDGPUSubtarget_8cpp_source.html"
+  ]
+}

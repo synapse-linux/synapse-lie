@@ -1,0 +1,46 @@
+{
+  "at": "2026-10-10T16:53:27.102225+00:00",
+  "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "collection_sha256": "944470fe6813863bc52afbe633bcd0eb0decb81f8d3b4858fd3d7550ad7f8831",
+  "error": null,
+  "event": "window_release",
+  "future_grant": false,
+  "label": "glm53-q8-pipeline-157-20261010-r2",
+  "original_fds_released": [
+    {
+      "device": 53,
+      "fd": 7,
+      "inode": 5078770,
+      "released_at": "2026-10-10T16:53:27.102195+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 6,
+      "inode": 3228451,
+      "released_at": "2026-10-10T16:53:27.102205+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 5,
+      "inode": 3206482,
+      "released_at": "2026-10-10T16:53:27.102209+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 4,
+      "inode": 3232146,
+      "released_at": "2026-10-10T16:53:27.102213+00:00"
+    },
+    {
+      "device": 53,
+      "fd": 3,
+      "inode": 4486194,
+      "released_at": "2026-10-10T16:53:27.102216+00:00"
+    }
+  ],
+  "owner": "synapse-lie-glm",
+  "passed": true,
+  "plan_sha256": "dacbc7a1a3f10d8c21c87296f42de53c7baf42655d4e633f69212299e4d19761",
+  "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-q8-pipeline-157-20261010-r2/evidence/release.json",
+  "strong_closure_sha256": "f538ece8365142f0a4f74ee630d236b5086c15ec9ba4824de74f564f310d88c1"
+}

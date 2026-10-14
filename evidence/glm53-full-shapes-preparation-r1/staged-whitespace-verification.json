@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-08T13:23:35.670674+00:00",
+  "archive_check_actual_exit_code": 2,
+  "archive_check_stdout": "evidence/glm53-full-shapes-preparation-r1/candidate-host-flags.make:5: trailing whitespace.\n+C_DEFINES = \nevidence/glm53-full-shapes-preparation-r1/candidate-host-flags.make:10: new blank line at EOF.\nevidence/glm53-full-shapes-preparation-r1/sanitized-host-flags.make:5: trailing whitespace.\n+C_DEFINES = \nevidence/glm53-full-shapes-preparation-r1/sanitized-host-flags.make:10: new blank line at EOF.\n",
+  "archive_check_stderr": "",
+  "source_and_other_evidence_check_argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".",
+    ":!evidence/glm53-full-shapes-preparation-r1/candidate-host-flags.make",
+    ":!evidence/glm53-full-shapes-preparation-r1/sanitized-host-flags.make"
+  ],
+  "source_and_other_evidence_actual_exit_code": 0,
+  "source_and_other_evidence_stdout": "",
+  "source_and_other_evidence_stderr": "",
+  "reason": "Preserve exact already-hash-bound generated CMake flags.make copies. No first-party source whitespace failure.",
+  "raw_generated_bytes_modified": false,
+  "GPU_run": false
+}

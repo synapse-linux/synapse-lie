@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/test_glm53_session_lifetime",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-mmq-candidate/session-fixtures/owned-mn2s1th9/synthetic.gguf"
+  ],
+  "exit_code": 0,
+  "stdout": "CPU GLM session lifetime fixture: 45 checks pass; no numerical forward or GPU access\n",
+  "stderr": "",
+  "original_weight_access": false,
+  "gpu_access": false,
+  "model_forward": false
+}

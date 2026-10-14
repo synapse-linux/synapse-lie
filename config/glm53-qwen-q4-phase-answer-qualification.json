@@ -1,0 +1,85 @@
+{
+  "schema": "synapse-lie.glm53-qwen-q4-phase-answer-qualification.v1",
+  "checkpoint": "7db7422a",
+  "frozen_plan": "config/glm53-qwen-q4-phase-answer-155-plan.json",
+  "plan_sha256": "97efc77d184e8af7ab77c8877c21dc28b6b842b63b99a9d5b2a61c755a515ae4",
+  "actual_reply": "Simple: 4</think>2 + 2 = **4**",
+  "correct_short_arithmetic_answer": true,
+  "genuine_stop": true,
+  "original_model_run": true,
+  "original_prompt_unchanged": true,
+  "recorded_control_reply": "Simple: 4</think>2 + 2 = **4**",
+  "short_reply_bytes_match_recorded_control": true,
+  "broad_model_quality_qualified": false,
+  "token_ids_or_logits_parity_qualified": false,
+  "performance_qualified": false,
+  "result": {
+    "status": 0,
+    "prompt_tokens": 24,
+    "generated_tokens": 13,
+    "position": 37,
+    "stop": true,
+    "load_seconds": 4.893298,
+    "prefill_seconds": 5.459824,
+    "decode_seconds": 2.035317,
+    "sampling": "greedy",
+    "model_forward": true,
+    "performance_qualification": false
+  },
+  "command": {
+    "command": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-qwen-group-on/synapse-lie-glm53",
+      "--model",
+      "/run/media/paperboy/models/models/gguf/antirez/glm-5.3-flash-gguf/GLM-5.3-Flash-Q2.gguf",
+      "--prompt",
+      "What is 2 + 2? Reply in English.",
+      "--context",
+      "256",
+      "--max-new-tokens",
+      "96"
+    ],
+    "exit_code": 0,
+    "guard_reason": null,
+    "cpu_peak": 72.75,
+    "finished": "2026-10-07T23:48:08.319124+00:00"
+  },
+  "release": {
+    "event": "release",
+    "run_id": "glm53-qwen-q4-phase-answer-r1",
+    "at": "2026-10-07T23:48:08.382301+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "lease": {
+      "device": 52,
+      "inode": 110474256
+    },
+    "actual_exit_code": 0,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "collection_sha256": "a9ea74bd2ac4ae5014a15e74e866730bcc778c623b6a0b36a7d32d80941aafe4"
+  },
+  "strong_closure": {
+    "at": "2026-10-07T23:50:12.361869+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "release_sha256": "6f7108927b2049a0d97df38f06c31c6abca8948e9a71dc80abdd20ba124625aa",
+    "supervisor_retired": true,
+    "child_retired": true,
+    "group_retired": true,
+    "kfd_clients": [],
+    "original_lease_free": true,
+    "artifacts_verified": true,
+    "actual_gpu_exit_code": 0
+  },
+  "artifacts": {
+    "evidence/glm53-qwen-q4-phase-answer-r1/preflight.json": "1c116b9a7c7809323ae233f6d688db77820c3a829876f414f0faa873980ec92e",
+    "evidence/glm53-qwen-q4-phase-answer-r1/admission.json": "2584f9cd4820758da260da2459f0bef7b1e100e9508022c020a6cda4a513618a",
+    "evidence/glm53-qwen-q4-phase-answer-r1/command.stdout": "803f9682e5b7232f32e1062baa7f154a0d84bacb7ba2f7de8225f40c3da0f438",
+    "evidence/glm53-qwen-q4-phase-answer-r1/command.stderr": "ddc04f7b826fcd3ee57807baf16b8315239502af5a2fb13ed8b774ae15e6832a",
+    "evidence/glm53-qwen-q4-phase-answer-r1/child.json": "9d0bf561cd971fc002f3e4a0c9301accb673fd50e448b096a56c26144aa62a8e",
+    "evidence/glm53-qwen-q4-phase-answer-r1/command.json": "0f933e156f5f034081d5f44d04da29d6ba5984ac146dc71e3604a5cfaf921a0a",
+    "evidence/glm53-qwen-q4-phase-answer-r1/postflight.json": "d5f3d48ec937fe9cec6b031cf74b472e57ea5df133272abd91dcf26866cc7183",
+    "evidence/glm53-qwen-q4-phase-answer-r1/collection.json": "a9ea74bd2ac4ae5014a15e74e866730bcc778c623b6a0b36a7d32d80941aafe4",
+    "evidence/glm53-qwen-q4-phase-answer-r1/release.json": "6f7108927b2049a0d97df38f06c31c6abca8948e9a71dc80abdd20ba124625aa",
+    "evidence/glm53-qwen-q4-phase-answer-r1/strong-closure.json": "768b11aabbdda2a7843881426cab81792f7364fe9361b7eb468297634acd7afe"
+  }
+}

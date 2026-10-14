@@ -1,0 +1,688 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "binary_sha256": "44152668ac444aabb9ab1dbe57a0923e20da4ea53dfae68a79df13525e83e84e",
+  "collection_hashes_verified": 58,
+  "collection_sha256": "651f2ea75037c250a75fca3ac479ab20cd827e7910de0f1038e8195383ed6b71",
+  "decode_kernel_sum_seconds": 8.9397964885,
+  "external_release_check_exit": 0,
+  "independent_review_sha256": "fd0434b85400ac7e80ee2e34e57f815281ccaa5ba248e758ef6f83229da1ec5c",
+  "input_sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+  "interpretation": "ROCprof kernel times rank the selected composition. The canonical PP/TG rates come from the separate unprofiled ABBA benchmark. Do not subtract historical 428.6 binary stage times as an isolated change or infer task quality from this profile.",
+  "kernel_costs": {
+    "decode": [
+      {
+        "calls_per_trace": 16000,
+        "mean_kernel_seconds": 1.735152829,
+        "name": "void glm53_qwen::q8_decode_pipeline<4096u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 10752,
+        "mean_kernel_seconds": 1.3537434525,
+        "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)16, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+      },
+      {
+        "calls_per_trace": 8704,
+        "mean_kernel_seconds": 0.788084463,
+        "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)12, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+      },
+      {
+        "calls_per_trace": 4352,
+        "mean_kernel_seconds": 0.734566491,
+        "name": "void glm53_qwen::q8_decode_pipeline<8192u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 29184,
+        "mean_kernel_seconds": 0.6975872285,
+        "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+      },
+      {
+        "calls_per_trace": 5376,
+        "mean_kernel_seconds": 0.6160259585,
+        "name": "route_top8(int*, float*, float const*, float const*)"
+      },
+      {
+        "calls_per_trace": 11008,
+        "mean_kernel_seconds": 0.604868048,
+        "name": "matrix_vector(float*, unsigned char const*, float const*, unsigned int, unsigned int, unsigned int, unsigned long, int)"
+      },
+      {
+        "calls_per_trace": 5376,
+        "mean_kernel_seconds": 0.54782802,
+        "name": "void glm53_qwen::Q2DownRowsKernel<(glm53_qwen::ggml_type)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+      },
+      {
+        "calls_per_trace": 1408,
+        "mean_kernel_seconds": 0.48515105,
+        "name": "void glm53_qwen::q8_decode_pipeline<16384u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 1408,
+        "mean_kernel_seconds": 0.3075933055,
+        "name": "latent_attention_split_pair(float*, float const*, __half const*, int const*, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 5376,
+        "mean_kernel_seconds": 0.226529377,
+        "name": "void glm53_qwen::q8_decode_pipeline<2048u>(glm53_qwen::block_q8_0 const*, glm53_qwen::block_q8_1 const*, float*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 11520,
+        "mean_kernel_seconds": 0.1597008685,
+        "name": "hc_decode_projection_partials(float const*, unsigned char const*, float*)"
+      },
+      {
+        "calls_per_trace": 4352,
+        "mean_kernel_seconds": 0.131280477,
+        "name": "glm53_rocm_kda_decode_kernel(float*, float*, float*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int, unsigned int, float, float)"
+      },
+      {
+        "calls_per_trace": 11520,
+        "mean_kernel_seconds": 0.12702876,
+        "name": "hc_decode_collapse_partials(float*, float*, float const*, float const*, float const*, float const*)"
+      },
+      {
+        "calls_per_trace": 14464,
+        "mean_kernel_seconds": 0.0998217645,
+        "name": "rms_vector(float*, float const*, float const*, unsigned int, float)"
+      },
+      {
+        "calls_per_trace": 65664,
+        "mean_kernel_seconds": 0.0779168125,
+        "name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)"
+      },
+      {
+        "calls_per_trace": 1408,
+        "mean_kernel_seconds": 0.064251159,
+        "name": "index_scores_prefill(float*, __half const*, float const*, float const*, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 52096,
+        "mean_kernel_seconds": 0.06097246,
+        "name": "__amd_rocclr_fillBufferAligned"
+      },
+      {
+        "calls_per_trace": 1408,
+        "mean_kernel_seconds": 0.0454491275,
+        "name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 11520,
+        "mean_kernel_seconds": 0.015827402,
+        "name": "hc_expand(float*, float const*, float const*, float const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 1408,
+        "mean_kernel_seconds": 0.015433214,
+        "name": "latent_attention_split_combine(float*, float const*)"
+      },
+      {
+        "calls_per_trace": 128,
+        "mean_kernel_seconds": 0.011773758,
+        "name": "greedy_argmax_rows(float const*, int*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 11136,
+        "mean_kernel_seconds": 0.011368248,
+        "name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)"
+      },
+      {
+        "calls_per_trace": 5376,
+        "mean_kernel_seconds": 0.008052987,
+        "name": "decode_safe_routes(int*, unsigned int*, int const*, float const*)"
+      },
+      {
+        "calls_per_trace": 5376,
+        "mean_kernel_seconds": 0.006028468,
+        "name": "experts_combine(float*, float const*, float const*, float const*)"
+      },
+      {
+        "calls_per_trace": 1408,
+        "mean_kernel_seconds": 0.0024677185,
+        "name": "index_pool(__half*, float*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 2816,
+        "mean_kernel_seconds": 0.002360001,
+        "name": "decode_head_ids(int*)"
+      },
+      {
+        "calls_per_trace": 1408,
+        "mean_kernel_seconds": 0.0016822735,
+        "name": "latent_store(__half*, float const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 383,
+        "mean_kernel_seconds": 0.0006776045,
+        "name": "__amd_rocclr_copyBuffer"
+      },
+      {
+        "calls_per_trace": 128,
+        "mean_kernel_seconds": 0.000254792,
+        "name": "embedding_vector(float*, unsigned char const*, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 128,
+        "mean_kernel_seconds": 0.000172776,
+        "name": "hc_repeat(float*, float const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 128,
+        "mean_kernel_seconds": 0.000145594,
+        "name": "hc_collapse(float*, float const*, float const*, unsigned int, int)"
+      }
+    ],
+    "prefill": [
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 6.393693685,
+        "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)16, 128, 128, 2, true, false, false, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)16)==((glm53_qwen_routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+      },
+      {
+        "calls_per_trace": 2464,
+        "mean_kernel_seconds": 4.044199255,
+        "name": "glm53_qwen_latent::latent_pv(__half const*, int const*, float const*, float const*, float*, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 3.913521461,
+        "name": "void glm53_qwen_routed::RoutedF16GEMMKernel<(glm53_qwen_routed::WeightType)10, 128, 64, 2, false, false, true, false>(void const*, std::conditional<(((glm53_qwen_routed::WeightType)10)==((glm53_qwen_routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)"
+      },
+      {
+        "calls_per_trace": 544,
+        "mean_kernel_seconds": 2.7895419285,
+        "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)12, 80, false, false, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)"
+      },
+      {
+        "calls_per_trace": 544,
+        "mean_kernel_seconds": 2.293229752,
+        "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 4, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+      },
+      {
+        "calls_per_trace": 2464,
+        "mean_kernel_seconds": 2.17687251,
+        "name": "glm53_qwen_latent::latent_qk_stats(__half const*, __half const*, int const*, float*, float*, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 920,
+        "mean_kernel_seconds": 2.03160986,
+        "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<128, 128, 2, 4, 2, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+      },
+      {
+        "calls_per_trace": 360,
+        "mean_kernel_seconds": 1.5236666025,
+        "name": "hc_apply_fused_onepass(float*, float*, float const*, float const*, unsigned char const*, float const*, float const*, float const*)"
+      },
+      {
+        "calls_per_trace": 272,
+        "mean_kernel_seconds": 1.1559985615,
+        "name": "glm53_kda_chunk::finish(float*, unsigned short const*, float const*, float const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 272,
+        "mean_kernel_seconds": 1.021792397,
+        "name": "glm53_kda_chunk::kda_intra_off_inverse_kernel(unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short*, float*, unsigned short*, float, int, int, int)"
+      },
+      {
+        "calls_per_trace": 360,
+        "mean_kernel_seconds": 0.9507251625,
+        "name": "hc_fused_onepass(float*, float*, float const*, unsigned char const*, float const*, float const*, float const*)"
+      },
+      {
+        "calls_per_trace": 968,
+        "mean_kernel_seconds": 0.919588947,
+        "name": "void glm53_qwen_dense::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)"
+      },
+      {
+        "calls_per_trace": 272,
+        "mean_kernel_seconds": 0.7368828355,
+        "name": "glm53_kda_chunk::kda_fused_h_o(unsigned short const*, unsigned short const*, unsigned short const*, float const*, unsigned short const*, unsigned short const*, unsigned short const*, unsigned short*, float const*, float*, float, int, int, int, float*, int, float*, int)"
+      },
+      {
+        "calls_per_trace": 272,
+        "mean_kernel_seconds": 0.7243388545,
+        "name": "glm53_kda_chunk::prepare(unsigned short*, unsigned short*, unsigned short*, float*, unsigned short*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, float const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.6237193105,
+        "name": "void glm53_router_matrix::project<32, 64, 1, 4>(float*, float const*, float const*, unsigned int, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 2008,
+        "mean_kernel_seconds": 0.551041908,
+        "name": "glm53_qwen_dense::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.520573432,
+        "name": "experts_combine(float*, float const*, float const*, float const*)"
+      },
+      {
+        "calls_per_trace": 360,
+        "mean_kernel_seconds": 0.4691643555,
+        "name": "hc_expand_vec4(float*, float const*, float const*, float const*)"
+      },
+      {
+        "calls_per_trace": 154,
+        "mean_kernel_seconds": 0.4401625885,
+        "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)0>(float const*, int const*, void*, long, long, long, long, long, int, int)"
+      },
+      {
+        "calls_per_trace": 154,
+        "mean_kernel_seconds": 0.425090996,
+        "name": "void glm53_qwen_mmq::mul_mat_q<(glm53_qwen_mmq::ggml_type)8, 80, false, true, false>(char const*, int const*, int const*, int const*, float*, float*, HIP_vector_type<unsigned int, 3u>, int, int, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, HIP_vector_type<unsigned int, 3u>, int, int, int, HIP_vector_type<unsigned int, 3u>, char const*, long, float const*, float const*, float*, __half*, float)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.3221035515,
+        "name": "glm53_qwen_routed::PackQ2ScaledRowsKernel(float const*, __half*, float*, unsigned long)"
+      },
+      {
+        "calls_per_trace": 253,
+        "mean_kernel_seconds": 0.3027783035,
+        "name": "void glm53_bf16_matrix::project<64, 64, 2, 4>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 77,
+        "mean_kernel_seconds": 0.2603964715,
+        "name": "index_scores_wmma64x128(float*, __half const*, __half const*, float const*, unsigned int, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 272,
+        "mean_kernel_seconds": 0.148992807,
+        "name": "glm53_kda_chunk::gate_prefix(float*, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 11,
+        "mean_kernel_seconds": 0.136979213,
+        "name": "void glm53_qwen_mha::FlashDenseAttentionKernel<32u, 16u, false, false>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 2464,
+        "mean_kernel_seconds": 0.131534889,
+        "name": "glm53_qwen_latent::narrow_scaled_query(float const*, __half*, unsigned long)"
+      },
+      {
+        "calls_per_trace": 22,
+        "mean_kernel_seconds": 0.120481402,
+        "name": "void glm53_qwen_mha::MhaProjectionKernel<256, 128, 1, 4, 2, 1>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long)"
+      },
+      {
+        "calls_per_trace": 360,
+        "mean_kernel_seconds": 0.113964674,
+        "name": "swiglu_vector(float*, float const*, float const*, unsigned int, float)"
+      },
+      {
+        "calls_per_trace": 904,
+        "mean_kernel_seconds": 0.1061088765,
+        "name": "void glm53_qwen_dense::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)"
+      },
+      {
+        "calls_per_trace": 544,
+        "mean_kernel_seconds": 0.101313825,
+        "name": "glm53_kda_chunk::transpose_state(float*, float const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 272,
+        "mean_kernel_seconds": 0.0834277995,
+        "name": "void glm53_qwen_mmq::quantize_mmq_q8_1<(glm53_qwen_mmq::mmq_q8_1_ds_layout)1>(float const*, int const*, void*, long, long, long, long, long, int, int)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.0499701475,
+        "name": "glm53_qwen_routed::narrow(float const*, __half*, unsigned long)"
+      },
+      {
+        "calls_per_trace": 77,
+        "mean_kernel_seconds": 0.045678812,
+        "name": "void glm53_index::partial_topk<8192u, 256u, true, false>(int*, float*, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 77,
+        "mean_kernel_seconds": 0.0393678,
+        "name": "void glm53_bf16_matrix::project<32, 32, 1, 2>(float*, unsigned short const*, float const*, unsigned int, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 968,
+        "mean_kernel_seconds": 0.034876599,
+        "name": "glm53_qwen_dense::narrow(float const*, __half*, unsigned long)"
+      },
+      {
+        "calls_per_trace": 77,
+        "mean_kernel_seconds": 0.0261360145,
+        "name": "index_pack_query_halves(float const*, __half*, unsigned long)"
+      },
+      {
+        "calls_per_trace": 8,
+        "mean_kernel_seconds": 0.0240373725,
+        "name": "void glm53_qwen::mul_mat_vec_q_moe<(glm53_qwen::ggml_type)8, 1, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)"
+      },
+      {
+        "calls_per_trace": 22,
+        "mean_kernel_seconds": 0.0209093765,
+        "name": "glm53_qwen_mha::narrow_kv(float const*, __half*, unsigned long)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.012606099,
+        "name": "glm53_qwen_mmq::mm_ids_bounds_kernel(int*, int*, int, int)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.0101170315,
+        "name": "void glm53_qwen_routed::compact_bounds<false>(int const*, int*, int*, int*, unsigned int, unsigned int, unsigned int, int const*, int const*, int*, int*)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.008567028,
+        "name": "route_top8_wave(int*, float*, float const*, float const*)"
+      },
+      {
+        "calls_per_trace": 184,
+        "mean_kernel_seconds": 0.007655766,
+        "name": "rms_vector(float*, float const*, float const*, unsigned int, float)"
+      },
+      {
+        "calls_per_trace": 8,
+        "mean_kernel_seconds": 0.006990011,
+        "name": "hc_repeat(float*, float const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 88,
+        "mean_kernel_seconds": 0.0046520695,
+        "name": "latent_store(__half*, float const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 11,
+        "mean_kernel_seconds": 0.003781237,
+        "name": "glm53_qwen_mha::expand_v_q8(unsigned char const*, __half*)"
+      },
+      {
+        "calls_per_trace": 88,
+        "mean_kernel_seconds": 0.00338209,
+        "name": "batch_pool(__half*, float const*, float const*, float const*, float const*, float const*, unsigned short const*, unsigned int)"
+      },
+      {
+        "calls_per_trace": 1442,
+        "mean_kernel_seconds": 0.002040004,
+        "name": "__amd_rocclr_fillBufferAligned"
+      },
+      {
+        "calls_per_trace": 272,
+        "mean_kernel_seconds": 0.001781033,
+        "name": "glm53_kda_chunk::save_history(float*, float const*, float const*, float const*, unsigned int, unsigned int)"
+      },
+      {
+        "calls_per_trace": 8,
+        "mean_kernel_seconds": 0.0015078395,
+        "name": "batch_embeddings(float*, unsigned char const*, int const*)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.0014490645,
+        "name": "glm53_qwen_mmq::mm_ids_rank_kernel(int const*, int*, int*, int, int, int, int)"
+      },
+      {
+        "calls_per_trace": 11,
+        "mean_kernel_seconds": 0.001225167,
+        "name": "glm53_qwen_mha::expand_k_q8(unsigned char const*, __half*)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.001130648,
+        "name": "glm53_qwen_routed::compact_rows(int const*, int const*, int const*, int const*, int*, int*)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.0009544765,
+        "name": "route_fault(unsigned int*, int const*, float const*)"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.000855272,
+        "name": "glm53_qwen_mmq::mm_ids_scatter_kernel(int const*, int const*, int const*, int const*, int*, int*, int, int, int, int, int, int)"
+      },
+      {
+        "calls_per_trace": 88,
+        "mean_kernel_seconds": 0.000139739,
+        "name": "batch_pool_tail(float*, float const*, float const*, unsigned int, unsigned int, float*)"
+      },
+      {
+        "calls_per_trace": 23,
+        "mean_kernel_seconds": 5.76375e-05,
+        "name": "__amd_rocclr_copyBuffer"
+      },
+      {
+        "calls_per_trace": 8,
+        "mean_kernel_seconds": 1.474e-05,
+        "name": "hc_collapse(float*, float const*, float const*, unsigned int, int)"
+      },
+      {
+        "calls_per_trace": 8,
+        "mean_kernel_seconds": 1.17195e-05,
+        "name": "glm53_qwen::quantize_q8_1(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)"
+      }
+    ]
+  },
+  "local_compressed_evidence": {
+    "bytes": 27089410,
+    "path": "evidence/glm53-current-prefill-profile16k-157-20261013-r2/remote-evidence.tar.gz",
+    "sha256": "e711ec6f5c5af53df9960678761c6a68e5788be42693612189a6ebb40d3018f9"
+  },
+  "plan_sha256": "c64b5548d26af14c8b2152cf61a14051c0c34beb64f7b7caa13b46f2bee3d144",
+  "prefill_kernel_sum_seconds": 35.8433910095,
+  "profiled_request_count": 2,
+  "r1_preflight": "Earlier r1 plan stopped before admission and stage on missing future_grant field in prior strong receipt; five original FDs released, registry unchanged. r2 verifies no future grant in predecessor release.",
+  "release_sha256": "6c43d53c9023d6befc17606ae219e76a3b66788510bc86aeb8941a0502a112a8",
+  "remote_run_exit": 0,
+  "review_passed": true,
+  "run_id": "glm53-current-prefill-profile16k-157-20261013-r2",
+  "schema": "synapse-lie.glm53-current-profile16k-result.v1",
+  "stage_costs": {
+    "decode": [
+      {
+        "calls_per_trace": 35840,
+        "mean_kernel_seconds": 3.5229648095,
+        "name": "Other"
+      },
+      {
+        "calls_per_trace": 10752,
+        "mean_kernel_seconds": 1.3537434525,
+        "name": "Routed IQ2 vectors"
+      },
+      {
+        "calls_per_trace": 8704,
+        "mean_kernel_seconds": 0.788084463,
+        "name": "GLM Q4_K vectors"
+      },
+      {
+        "calls_per_trace": 29184,
+        "mean_kernel_seconds": 0.6975872285,
+        "name": "Qwen Q8 vectors"
+      },
+      {
+        "calls_per_trace": 10752,
+        "mean_kernel_seconds": 0.6240789455,
+        "name": "Expert routing"
+      },
+      {
+        "calls_per_trace": 11008,
+        "mean_kernel_seconds": 0.604868048,
+        "name": "Original BF16/F32 vectors"
+      },
+      {
+        "calls_per_trace": 5376,
+        "mean_kernel_seconds": 0.54782802,
+        "name": "Routed Q2 vectors"
+      },
+      {
+        "calls_per_trace": 49280,
+        "mean_kernel_seconds": 0.402697165,
+        "name": "mHC and normalization"
+      },
+      {
+        "calls_per_trace": 4352,
+        "mean_kernel_seconds": 0.131280477,
+        "name": "Flash KDA"
+      },
+      {
+        "calls_per_trace": 65664,
+        "mean_kernel_seconds": 0.0779168125,
+        "name": "Activation packing"
+      },
+      {
+        "calls_per_trace": 1408,
+        "mean_kernel_seconds": 0.064251159,
+        "name": "DSA prefill scores"
+      },
+      {
+        "calls_per_trace": 52479,
+        "mean_kernel_seconds": 0.0616500645,
+        "name": "Runtime fill/copy kernels"
+      },
+      {
+        "calls_per_trace": 1408,
+        "mean_kernel_seconds": 0.0454491275,
+        "name": "DSA parallel selection"
+      },
+      {
+        "calls_per_trace": 16512,
+        "mean_kernel_seconds": 0.017396716,
+        "name": "Activation and expert combination"
+      }
+    ],
+    "prefill": [
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 6.393693685,
+        "name": "Routed IQ2 paired F16"
+      },
+      {
+        "calls_per_trace": 2368,
+        "mean_kernel_seconds": 4.4309484885,
+        "name": "Qwen dense Q8 I8"
+      },
+      {
+        "calls_per_trace": 2464,
+        "mean_kernel_seconds": 4.044199255,
+        "name": "DSA sparse WMMA PV"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 3.913521461,
+        "name": "Routed Q2 scaled F16"
+      },
+      {
+        "calls_per_trace": 2176,
+        "mean_kernel_seconds": 3.8911003135,
+        "name": "Flash Kyojin chunk KDA"
+      },
+      {
+        "calls_per_trace": 1280,
+        "mean_kernel_seconds": 2.9582166375,
+        "name": "mHC and normalization"
+      },
+      {
+        "calls_per_trace": 544,
+        "mean_kernel_seconds": 2.7895419285,
+        "name": "GLM Q4_K MMQ"
+      },
+      {
+        "calls_per_trace": 2464,
+        "mean_kernel_seconds": 2.17687251,
+        "name": "DSA sparse WMMA QK"
+      },
+      {
+        "calls_per_trace": 4082,
+        "mean_kernel_seconds": 1.4815943135,
+        "name": "Activation packing"
+      },
+      {
+        "calls_per_trace": 968,
+        "mean_kernel_seconds": 0.919588947,
+        "name": "Qwen dense Q8 F16"
+      },
+      {
+        "calls_per_trace": 696,
+        "mean_kernel_seconds": 0.634538106,
+        "name": "Activation and expert combination"
+      },
+      {
+        "calls_per_trace": 336,
+        "mean_kernel_seconds": 0.6237193105,
+        "name": "Compensated F32 router matrix"
+      },
+      {
+        "calls_per_trace": 154,
+        "mean_kernel_seconds": 0.425090996,
+        "name": "Qwen Q8 MMQ"
+      },
+      {
+        "calls_per_trace": 330,
+        "mean_kernel_seconds": 0.3421461035,
+        "name": "Compensated BF16 matrix"
+      },
+      {
+        "calls_per_trace": 685,
+        "mean_kernel_seconds": 0.280195241,
+        "name": "Other"
+      },
+      {
+        "calls_per_trace": 11,
+        "mean_kernel_seconds": 0.136979213,
+        "name": "DSA dense WMMA attention"
+      },
+      {
+        "calls_per_trace": 2464,
+        "mean_kernel_seconds": 0.131534889,
+        "name": "DSA sparse query packing"
+      },
+      {
+        "calls_per_trace": 22,
+        "mean_kernel_seconds": 0.120481402,
+        "name": "Flash dense KV expansion"
+      },
+      {
+        "calls_per_trace": 77,
+        "mean_kernel_seconds": 0.045678812,
+        "name": "DSA parallel selection"
+      },
+      {
+        "calls_per_trace": 77,
+        "mean_kernel_seconds": 0.0261360145,
+        "name": "DSA index F32 query packing"
+      },
+      {
+        "calls_per_trace": 2016,
+        "mean_kernel_seconds": 0.025562588,
+        "name": "Expert routing"
+      },
+      {
+        "calls_per_trace": 8,
+        "mean_kernel_seconds": 0.0240373725,
+        "name": "Qwen Q8 vectors"
+      },
+      {
+        "calls_per_trace": 22,
+        "mean_kernel_seconds": 0.0209093765,
+        "name": "MHA cache packing"
+      },
+      {
+        "calls_per_trace": 22,
+        "mean_kernel_seconds": 0.005006404,
+        "name": "MHA weight expansion"
+      },
+      {
+        "calls_per_trace": 1465,
+        "mean_kernel_seconds": 0.0020976415,
+        "name": "Runtime fill/copy kernels"
+      }
+    ]
+  },
+  "strong_closure_sha256": "cb2ffff161955dea251c4eaff3dff881906f83d54fe9563dccb78aa416a983d4",
+  "unprofiled_canonical_reference": {
+    "decode_tps": 13.553374289215535,
+    "prefill_tps": 454.04784831452156,
+    "source": "config/glm53-route-top8-wave-core16k-157-20261013-r1-results.json"
+  }
+}

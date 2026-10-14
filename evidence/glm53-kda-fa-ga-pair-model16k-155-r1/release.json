@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-kda-fa-ga-pair-model16k-155-r1",
+  "at": "2026-10-08T23:13:14.157894+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 0,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "4ee116d50890758f3f3514053078760ff930a61e2b926be9ecbec454b4e39750"
+}

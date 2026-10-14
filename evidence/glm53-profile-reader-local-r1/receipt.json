@@ -1,0 +1,72 @@
+{
+  "schema": "synapse-lie.glm53-profile-reader-local.v1",
+  "SPDX-License-Identifier": "MIT",
+  "at_utc": "2026-10-10T00:47:16.280159+00:00",
+  "scope": "Offline reader tests and replay of saved original-model 16K kernel trace; no GPU/model forward",
+  "test_command": "python3 -m unittest tests.glm53_kernel_stage_trace_test tests.glm53_index_depth_trace_test -v",
+  "test_exit_code": 0,
+  "tests": 7,
+  "source_sha256": {
+    "tools/glm53-kernel-stage-trace.py": "742fdbd635baf4b4461b36c7bf9997204c977fbc11c1a602ffcd747d59e91b78",
+    "tools/glm53-index-depth-trace.py": "939e4ae2af08e45a0c1feb9b8fa130edfb2208218b60c51324636c9712af3a6a",
+    "tools/analyze-glm53-runtime-trace.py": "bf3a278d22b2732ad87d1287c15f9f4fb08e3e36962d3339772473879a1d024d",
+    "tests/glm53_kernel_stage_trace_test.py": "31fafb78b6187c573b7fbb94c619a7e23f74f64f23348acb0efc15cad5a99b51",
+    "tests/glm53_index_depth_trace_test.py": "c6abc8dd19bf5af8e7c88e37af39c786469a8766262a584926118468c87ed1f7"
+  },
+  "replay_trace_sha256": "15e9f6e61e5902733dbcc45451dc4c0cc777011028da5111879bd180e1130668",
+  "replay_prefill_chunks": 8,
+  "replay_decode_kernel_calls": 324095,
+  "replay_prefill_kernel_sum_ns": 64264797233,
+  "replay_prefill_gpu_span_ns": 67987295667,
+  "replay_top_stages": [
+    {
+      "name": "Routed IQ2 paired F16",
+      "calls": 336,
+      "duration_ns": 11208552816,
+      "kernel_sum_percent": 17.441201557614818
+    },
+    {
+      "name": "DSA sparse WMMA PV",
+      "calls": 2464,
+      "duration_ns": 8663316929,
+      "kernel_sum_percent": 13.480657065780616
+    },
+    {
+      "name": "Qwen dense Q8 I8",
+      "calls": 2368,
+      "duration_ns": 8655588549,
+      "kernel_sum_percent": 13.468631228412795
+    },
+    {
+      "name": "Routed Q2 scaled F16",
+      "calls": 336,
+      "duration_ns": 7219212606,
+      "kernel_sum_percent": 11.233541404987008
+    },
+    {
+      "name": "Flash Kyojin chunk KDA",
+      "calls": 2720,
+      "duration_ns": 6960758610,
+      "kernel_sum_percent": 10.831370998904587
+    },
+    {
+      "name": "GLM Q4_K MMQ",
+      "calls": 544,
+      "duration_ns": 4545199140,
+      "kernel_sum_percent": 7.0726110338772505
+    },
+    {
+      "name": "DSA sparse WMMA QK",
+      "calls": 2464,
+      "duration_ns": 3602414601,
+      "kernel_sum_percent": 5.605579969293295
+    },
+    {
+      "name": "mHC and normalization",
+      "calls": 3080,
+      "duration_ns": 3079247256,
+      "kernel_sum_percent": 4.791499216648591
+    }
+  ],
+  "diff_check_exit_code": 0
+}

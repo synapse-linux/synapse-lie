@@ -1,0 +1,15 @@
+{"event":"decode_index_case","visible":1,"capacity":14,"pattern":0,"selected_bytes":8204,"score_bytes":12,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":2048,"capacity":2061,"pattern":0,"selected_bytes":8204,"score_bytes":2060,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":2049,"capacity":2062,"pattern":0,"selected_bytes":8204,"score_bytes":2060,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":2051,"capacity":2064,"pattern":0,"selected_bytes":8204,"score_bytes":2064,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":2052,"capacity":2065,"pattern":0,"selected_bytes":8204,"score_bytes":2064,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":32772,"capacity":32785,"pattern":0,"selected_bytes":8204,"score_bytes":32784,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":65540,"capacity":65553,"pattern":0,"selected_bytes":8204,"score_bytes":65552,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":131076,"capacity":131089,"pattern":0,"selected_bytes":8204,"score_bytes":131088,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":1048576,"capacity":1048576,"pattern":0,"selected_bytes":8204,"score_bytes":1048576,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":2052,"capacity":2065,"pattern":1,"selected_bytes":8204,"score_bytes":2064,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":2052,"capacity":2065,"pattern":2,"selected_bytes":8204,"score_bytes":2064,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":2052,"capacity":2065,"pattern":3,"selected_bytes":8204,"score_bytes":2064,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":2052,"capacity":2065,"pattern":4,"selected_bytes":8204,"score_bytes":2064,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"event":"decode_index_case","visible":2052,"capacity":2065,"pattern":5,"selected_bytes":8204,"score_bytes":2064,"full_bytes_equal":true,"guards_and_inputs_unchanged":true}
+{"passed":7867,"max_abs_error":0,"selector_only":false,"batch_state_only":false,"decode_index_only":true,"original_weight_access":false,"model_forward":false,"bench":false}

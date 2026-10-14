@@ -1,0 +1,40 @@
+{
+  "schema": "synapse-lie.glm53-index-selector-dual-pass-prefill-audit.v1",
+  "scope": "Offline source arithmetic for the opt-in WMMA plus exact-refinement GLM sparse prefill; no GPU run or measured memory traffic",
+  "sources_sha256": {
+    "src/models/glm53/index_plan.c": "9bd4556f170798a9edf159ee17a608fa4f3fbb7e08f650186e8979ea9ce3be39",
+    "src/models/glm53/index_select_batch.hip.inc": "7ce00b66d5fd3d92f0dd1465ad760eee69a6ac19fc177a06fc93fc8b352791ed",
+    "src/models/glm53/dsa_batch.hip.inc": "500bbb5d41cf4330f377f345f8fa054a2f0198e83acf591c226541fbb22723d4"
+  },
+  "dispatch": {
+    "dsa_layers": 11,
+    "prefill_chunk_tokens": 2048,
+    "resident_limit_pool_rows": 32768,
+    "last_resident_chunk": {"position": 129024, "tokens": 2048, "end": 131072, "last_pools": 32768},
+    "first_streaming_chunk": {"position": 131072, "tokens": 2048, "end": 133120, "last_pools": 33280, "first_query_visible_pools": 32768},
+    "strategy_scope": "The planner chooses one strategy from the end of the complete 2048-token batch, not independently per query",
+    "selector_calls_per_sparse_chunk_per_layer": 2,
+    "calls": ["non-destructive approximate preview", "destructive final selection after exact refinement"]
+  },
+  "finite_streaming_upper_bound": {
+    "radix_digits_max": 16,
+    "score_reads_per_selector_per_visible_pool_max": 34,
+    "score_reads_per_preview_plus_final_per_visible_pool_max": 68,
+    "score_read_formula_per_selector": "1 initial nonfinite scan + 2 * at-most-16 radix digit scans + 1 candidate gather",
+    "first_streaming_2k_chunk": {
+      "all_layer_visible_score_cells": 743959040,
+      "two_selector_max_source_score_bytes": 202356858880,
+      "two_selector_max_source_score_gib": 188.459511
+    },
+    "prompt_128k_to_256k_suffix": {
+      "all_layer_visible_score_cells": 70866599936,
+      "two_selector_max_source_score_bytes": 19275715182592,
+      "two_selector_max_source_score_tib": 17.531161
+    },
+    "cell_formula": "11 * sum(floor((p + 1) / 4), p = start..end - 1)",
+    "byte_formula": "all_layer_visible_score_cells * 68 * sizeof(float)",
+    "exclusions": "Score production, refinement scan and exact dots, candidate LDS sort, output writes, nonfinite scalar fallback and caching effects",
+    "interpretation_limit": "This is a worst finite-path source read-request bound, not measured DRAM bytes or runtime. Radix prefix skipping can substantially reduce actual passes; device caches can serve rereads."
+  },
+  "next_diagnostic": "At the first admitted original-model long-context window, record separate preview, exact-refinement and final-selection kernel times at canonical 128K and 256K. The first 2K chunk after 128K is an optional diagnostic for the selector transition, not a replacement canonical benchmark. Count actual bound-passing rows and radix passes before choosing a selector redesign."
+}

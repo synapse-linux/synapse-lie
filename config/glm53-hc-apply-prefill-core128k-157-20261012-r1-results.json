@@ -1,0 +1,121 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 12.330316293326891,
+      "prefill_tps": 389.6308358183318
+    },
+    "control": {
+      "decode_tps": 12.363644745204029,
+      "prefill_tps": 387.0921086868063
+    }
+  },
+  "candidate_delta_percent": {
+    "decode_tps": -0.26956817802505917,
+    "prefill_tps": 0.6558457469303614
+  },
+  "candidate_mode": "Only the prefill dispatch differs. Both binaries share the current profile and decode-only HC split/collapse path.",
+  "changed_switch": "LIE_GLM53_HC_APPLY_FUSED_PREFILL",
+  "closure": {
+    "collection_sha256": "3559331e9d87c71d67d980f82087287ca4599f2f91a8c0bd9f253c4239b93c92",
+    "external_closure_record_sha256": "7b9aaf9991182c294bc6a6bc5bc5891ab94a1ddc8ddb64623353efcda6006ac1",
+    "external_closure_sha256": "3313b65922ea4cb0f654610ebe4781abd9ca206c1535e5c8c0bb2521cad3dd01",
+    "five_original_leases_probed_free_then_released": true,
+    "future_grant": false,
+    "kfd_empty": true,
+    "model_stat_unchanged": true,
+    "ports_8000_19880_free": true,
+    "post_release_checker_sha256": "63ed679091f3d97f6d5f82ccea74dd38ac3286db25a2df7c937d70e930a35d30",
+    "release_sha256": "5012ea5c5df0682f61c1ff5e1fadfd56437a4f158530fb16251f7a65f3067e39",
+    "strong_closure_sha256": "30fb58dc9da3597ef02978b65a776cdcbacf2ac0aecb7cebd1597dbc278ab3e7",
+    "two_external_scans": true
+  },
+  "evidence": {
+    "build_pair": "config/glm53-hc-apply-prefill-current-r4-build.json",
+    "external_closure": "evidence/glm53-hc-apply-prefill-core128k-157-20261012-r1/external-closure.json",
+    "plan": "config/glm53-hc-apply-prefill-core128k-157-20261012-r1-plan.json",
+    "raw_evidence": "evidence/glm53-hc-apply-prefill-core128k-157-20261012-r1/remote-evidence.tar.gz",
+    "reviewer": "tests/review_glm53_incremental_core128k.py"
+  },
+  "interpretation": "At 128K, aggregate PP is +0.656%, but this is marginal: candidate-a is faster while candidate-b is slightly below both controls, so within-arm drift dominates this small increment. TG is -0.270% as a non-target observation. Keep the path prefill-scoped; do not treat this as a confirmed high-context gain or discard the 2K/16K signals. A repeat or integrated curve is required.",
+  "plan_sha256": "7abb433fce064d12f7ab6f6ac755cd2b35741ab4f6afa671d59610cb4d97b60e",
+  "review": {
+    "all_collected_hashes_verified": true,
+    "local_exit_code": 0,
+    "quality_gate_used": false,
+    "remote_and_local_reviews_equal": true,
+    "remote_exit_code": 0,
+    "review_sha256": "4f307d4ea925c04d39d9bdd62b732ead009cea57d2d8a589dad622a577a0f423",
+    "verified_artifact_count": 46
+  },
+  "run_id": "glm53-hc-apply-prefill-core128k-157-20261012-r1",
+  "samples": {
+    "candidate-a": {
+      "bench_sha256": "5db8ee99d010b4dabd771e10e2bed2fd3321857dc3657c6ddc78fa07116b281c",
+      "decode_calls": 128,
+      "decode_ns": 10381131652,
+      "decode_tps": 12.330062298683966,
+      "finish": "length",
+      "first_token_ns": 335514739185,
+      "output_tokens": 128,
+      "prefill_ns": 334007192049,
+      "prefill_tps": 392.4226876550948,
+      "total_ns": 346139548522
+    },
+    "candidate-b": {
+      "bench_sha256": "ae3b16a8797a2c9939bb0e4c839c8165a2d2e53dbf134af44d6bfecfbce5d603",
+      "decode_calls": 128,
+      "decode_ns": 10380703966,
+      "decode_tps": 12.330570298434422,
+      "finish": "length",
+      "first_token_ns": 340217295895,
+      "output_tokens": 128,
+      "prefill_ns": 338793766965,
+      "prefill_tps": 386.87842806016187,
+      "total_ns": 350847322662
+    },
+    "control-a": {
+      "bench_sha256": "c728319d5bc3629d43f8233cd1dd645761994cea6f77bebd183be91502bb29cc",
+      "decode_calls": 128,
+      "decode_ns": 10352110784,
+      "decode_tps": 12.364628110224057,
+      "finish": "length",
+      "first_token_ns": 340082768995,
+      "output_tokens": 128,
+      "prefill_ns": 338743558510,
+      "prefill_tps": 386.93577104915084,
+      "total_ns": 350680433141
+    },
+    "control-b": {
+      "bench_sha256": "03a112a33145f7ac6882efce964d66192ef8e9ff93c7cc98a61b5b6b02f7192b",
+      "decode_calls": 128,
+      "decode_ns": 10353757532,
+      "decode_tps": 12.36266153658658,
+      "finish": "length",
+      "first_token_ns": 339752699744,
+      "output_tokens": 128,
+      "prefill_ns": 338469936979,
+      "prefill_tps": 387.2485727089323,
+      "total_ns": 350351335559
+    }
+  },
+  "schema": "synapse-lie.glm53-hc-apply-prefill-core128k-result.v1",
+  "workload": {
+    "cache_policy": "off",
+    "context_capacity": 131200,
+    "host": "192.168.5.157",
+    "mode": "AR C1",
+    "model": "original antirez GLM-5.3-Flash-Q2.gguf",
+    "order": [
+      "candidate-a",
+      "control-a",
+      "control-b",
+      "candidate-b"
+    ],
+    "output_tokens": 128,
+    "physical_ids_file_sha256": "c28c9f84ee5f7e501fe251964443439083d7459aad294d8d907ba3c5374e2f39",
+    "physical_ids_packed_sha256": "f512bb905eddea76aa8c2d0a4e42a1e4e7845210c9a6ecf316f40c0e8d2d69f5",
+    "prefill_chunk": 2048,
+    "prompt_tokens": 131072
+  }
+}

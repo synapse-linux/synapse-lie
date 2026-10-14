@@ -1,0 +1,20 @@
+{
+  "at": "2026-10-08T22:18:03.465510+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "filesystem_UUID": "24ff5532-42ad-4d4e-87ca-fd7ea9f8192a",
+  "global_KFD": [],
+  "CPU_celsius": [
+    46.875
+  ],
+  "MemAvailable_bytes": 114072080384,
+  "original_lease_free": true,
+  "prior_supervisor_child_group_retired": true,
+  "previous_run_id": "glm53-router-matrix-model16k-155-r1",
+  "registry_sha256": "005b0e42d554420ed4935495787592d8c40b0d28f34fd6e1796ebe5377aa82e3",
+  "source_files_verified": 160,
+  "model_hash_computed": false,
+  "GPU_started": false,
+  "actual_exit_code": 0,
+  "peer_confirmation_required": false,
+  "IP_observation": "sandbox network namespace; identity verified by exact boot, FS UUID and original lease"
+}

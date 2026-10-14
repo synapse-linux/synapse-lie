@@ -1,0 +1,41 @@
+diff --git a/src/models/glm53/qwen_routed.hip.cpp b/src/models/glm53/qwen_routed.hip.cpp
+index 98968801..b7d4b5be 100644
+--- a/src/models/glm53/qwen_routed.hip.cpp
++++ b/src/models/glm53/qwen_routed.hip.cpp
+@@ -153,6 +153,7 @@ extern "C" int lie_glm53_qwen_routed_launch(void *opaque,const lie_glm53_routed_
+         mid,scaled,inverse,p.ff);
+     rc=hipGetLastError();if(rc!=hipSuccess)return int(rc);
+     if(p.down_tile==16)down<16>(stream,p,dw,scaled,inverse,dt,bounds,slots,output);
+-    else down<48>(stream,p,dw,scaled,inverse,dt,bounds,slots,output);
++    else if(p.down_tile==48)down<48>(stream,p,dw,scaled,inverse,dt,bounds,slots,output);
++    else down<64>(stream,p,dw,scaled,inverse,dt,bounds,slots,output);
+     return int(hipGetLastError());
+ }
+diff --git a/src/models/glm53/qwen_routed_layout.c b/src/models/glm53/qwen_routed_layout.c
+index 1152c486..f4e152e9 100644
+--- a/src/models/glm53/qwen_routed_layout.c
++++ b/src/models/glm53/qwen_routed_layout.c
+@@ -17,7 +17,9 @@ lie_status lie_glm53_routed_plan_make(uint32_t t,uint32_t h,uint32_t f,
+     lie_glm53_routed_plan p={0};
+     p.tokens=t;p.hidden=h;p.ff=f;p.experts=e;p.slots=s;p.assignments=t*s;
+     p.compact_rows=p.assignments+15*e;
+-    p.down_tile=p.assignments>=16*e?48:16;
++    /* For the full prefill bucket distribution, a 64-row down tile can
++     * cover the common padded bucket in one CTA. Keep the short path. */
++    p.down_tile=p.assignments>=16*e?(t>=1024?64:48):16;
+     p.pair_tile=t>=1024 && p.down_tile==48?64:p.down_tile;
+     /* Sum ceil(padded_bucket / tile) <= floor(total_padded / tile)+E.
+      * Repeated IDs may put every assignment in one bucket. */
+diff --git a/tests/glm53_mmq_layout.c b/tests/glm53_mmq_layout.c
+index 8162e9a8..f6440ffc 100644
+--- a/tests/glm53_mmq_layout.c
++++ b/tests/glm53_mmq_layout.c
+@@ -55,6 +55,8 @@ static int compact_layout(void) {
+         CHECK(p.gate_bytes==(size_t)es[j]*2048*16*66);
+         CHECK(p.down_bytes==(size_t)es[j]*4096*8*84);
+         CHECK(p.mid_bytes==(size_t)p.assignments*2048*4);
++        CHECK(p.down_tile==(ts[i]>=1024 && p.assignments>=16*es[j]?64:
++            p.assignments>=16*es[j]?48:16));
+         CHECK(p.scratch_bytes<=(size_t)p.tokens*4096*2+(size_t)p.assignments*2048*2+300000);
+         for(unsigned concentrated=0;concentrated<=p.assignments;concentrated+=p.assignments/7+1) {
+             unsigned counts[288]={0},rows=0,pt=0,dt=0;

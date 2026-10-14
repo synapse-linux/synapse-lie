@@ -1,0 +1,15 @@
+{
+  "event": "release",
+  "run_id": "glm53-qwen-routed-functional-155-r3",
+  "at": "2026-10-08T16:27:36.772758+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "actual_exit_code": 1,
+  "child_retired": true,
+  "group_retired": true,
+  "kfd_clients": [],
+  "collection_sha256": "9c97a51df08f543f101d055027fb2e4e32092f4e578e65e34be57c6f69535c8c"
+}

@@ -1,0 +1,47 @@
+{
+  "at": "2026-10-10T05:56:07.289920+00:00",
+  "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-matrix-iq2-wave-r1/synapse-lie-bench",
+  "sha256": "7920241125382e8119a75627a4d0c458d288a22c0241571ac4e981257520d1f3",
+  "matrix_parent_sha256": "5b61a14ce66131d9e8b96d08263ab8bfe475f09b3a566fd51bb9d356be46a4c4",
+  "iq2_routed_archive_sha256": "f7ed10ce48dedf154e5485cb9b4adc4454643babd48115c81c6112ced2a09ae7",
+  "GPU_recompiled": false,
+  "saved_control_rebuilt": false,
+  "options": {
+    "bf16_matrix": true,
+    "router_matrix": true,
+    "iq2_wave_pipeline": true
+  },
+  "linked_inputs_sha256": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/CMakeFiles/synapse-lie-bench.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/tools/glm53_bench_quality.c.o": "e4180b1ded025adca0fa94566d0818ff9e72bd77716e672b2d24035441f203fd",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/CMakeFiles/synapse-lie-bench.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-lie-bench-core/tools/lie-bench.c.o": "d657d2cee199b2de0598a1038596cac7a9dcc47b995fa9b0ffb2d0deb4dcb27b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/CMakeFiles/synapse-lie-bench.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-lie-bench-core/tools/core-bench.c.o": "46de7bbeed7f670b55e5d2ef1b94563627d53e4cc84bbc6183cf188c5598d3d1",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/CMakeFiles/synapse-lie-bench.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-lie-bench-core/tools/state-bench.c.o": "61ca33b77915fe5d7e072e67f19f91d4d9292e53262753315a96c0e58a60e351",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/existing-core/liblie_core.a": "441255966cc5c8cfd07223136a6c64e0012d8f079399f27b3ac0f9276a12249b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_provider.a": "367497422aada12133e86af01bb5dd428996d004a7f4f0d924fb4f778dd679e4",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_bench_native.a": "f6da6aea8a331c57e42d425ad59ca0bb54e2945d76eb75a80249aaa2eeb8bae3",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/existing-core/liblie_sampling.a": "474c426e4f9afae7dded1d08cfe1f0cee1655ecaf345b6dab894c6a8dd302cc5",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/existing-core/liblie_vision.a": "dff3a168cabb82967d71d398dbffa2670c0cd5310f6ae0a8b9802fb0ddfe0503",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/existing-core/liblie_store.a": "62e80c8a960fa03a1b3833253dbc62516c4515b93b626a897214359bd6709427",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/existing-core/liblie_retention.a": "b4c8e85e86d92aba63c800ef0bf71f62621d20786647d7c8f4f4d6a568558797",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/existing-core/liblie_state.a": "a45f8b3dd88e04f5c20c8dfbd0421a93f417409d15a2a2eccdd46b9daca890ed",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/existing-core/liblie_inference.a": "09c0b75188f93d989b73e78d674706ef1231c524f078198b140c8f85de2bfc2a",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/existing-core/liblie_flow.a": "e418404317c6796540c6727c67ccf568ddb81760e56c9ad78bf53ce6463976a4",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-matrix-reopened-bf16-router-r1/liblie_glm53_executor.a": "8656e9977c5bdbaab5d2482d78a4e1d56decee5b19fb7b82bf8eeae047b9dc08",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_gpu.a": "2f24c457906483ef32058ac5b1a59fa385267ee27682bd07c6b46c3a1fe5e79e",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_qwen_quant.a": "b3dd9ce0d4514564120ef7fb36e0dfe5a817d29c46e0532f7bfbc93da8a535c6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_qwen_mmq.a": "9acc891c8c24a9f4067d4fa3a528f26b3d6f504814905599fbb83357d0d4b8b9",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-iq2-wave-pipeline-r2/liblie_glm53_qwen_routed.a": "f7ed10ce48dedf154e5485cb9b4adc4454643babd48115c81c6112ced2a09ae7",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_qwen_dense.a": "77b3129275732d0e0bb6fe2350313b76444cd4f85e7a8954aa1331bb50ea2e2a",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_bf16_matrix.a": "f3a2b0277c2e8f85cafab97cd347c0afa3b12aa18c88ea7f42020b08532b9190",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_router_matrix.a": "7ab78db582907c95a9bba2526e52eb9cd9fe0436339a99cd2988800774a4bfd6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_qwen_mha.a": "0d13dfd343b0d8479888327bd93aa6a556d5c3cf89c4009e37de891e892ef430",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_qwen_latent.a": "3628fec6c4cf2915ea7d04002a51a208f26691a7043a0c7cadb5298d78352bb3",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53_kda_chunk.a": "3069786becff10794432956c34d204cc29dc143d143e55d5dcb5608320070b8d",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-flash-antirez/.deps/glm53-index-dpp-cap256-candidate-r1/liblie_glm53.a": "d5de2c461caac562a81b1387dcb29c4031d5f2b4ecd412e161f731b17ffac638"
+  },
+  "source": {
+    "src/models/glm53/qwen_routed_body.hip.inc": "28e1d81cf64bc88900c8391b37d9cdc206ae5ba8347de8ff5002ea4d4a5bfd68",
+    "src/models/glm53/prefill.inc": "b5168af58a1893d18d8f8d62d42d8989134b0ac0bc2ee14a018897096d42a809",
+    "src/models/glm53/session.c": "78a1b1ea863f3f223b82cc434e46fecd17627776f7c02da67b3cd5f4595d19b7"
+  }
+}

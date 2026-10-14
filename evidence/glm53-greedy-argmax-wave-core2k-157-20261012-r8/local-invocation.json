@@ -1,0 +1,7 @@
+{
+  "at": "2026-10-12T11:52:31.406353+00:00",
+  "plan_sha256": "70132d9479152ef7df900e2081228cf220a912020b9903cf62e057b1562f747d",
+  "remote_stage": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-greedy-argmax-wave-core2k-157-20261012-r8",
+  "runner_sha256": "0921abbbfcb9c046be5994d29d104d523574b6c119261da9a8767459b974475d",
+  "scope": "Four canonical original-antirez GLM Q2 AR C1 requests at 2K prompt; compare candidate wave-local GPU greedy argmax against original shared-memory reduction. Only ARGMAX_WAVE_REDUCE differs; both retain GREEDY_DECODE and the same composed profile, physical input, chunk, context and output budget. Predecessor is the completed Q8 Gufo packed-rows window. ABBA control/candidate/candidate/control; CPU-only evidence review, diagnostics only, no quality gate."
+}

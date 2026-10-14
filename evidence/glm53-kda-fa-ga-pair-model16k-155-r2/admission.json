@@ -1,0 +1,25 @@
+{
+  "event": "admit",
+  "run_id": "glm53-kda-fa-ga-pair-model16k-155-r2",
+  "at": "2026-10-08T23:14:23.587194+00:00",
+  "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+  "lease": {
+    "device": 52,
+    "inode": 110474256
+  },
+  "supervisor": {
+    "pid": 3257004,
+    "start": 494299277,
+    "group": 3257004,
+    "state": "R"
+  },
+  "plan_sha256": "7dd17a1844aed581c54fac148d9b0f8e86f9ae58bd4e3d473acd7e4e78984c32",
+  "preflight": {
+    "at": "2026-10-08T23:14:23.587178+00:00",
+    "boot": "0313add9-6287-4d22-badd-990e2a37d6fb",
+    "kfd_clients": [],
+    "cpu_celsius": [
+      55.75
+    ]
+  }
+}

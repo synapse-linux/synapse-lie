@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "stage": "source archive verification",
+  "error": "installed profiler symlink target was not included in first archive",
+  "GPU_started": false,
+  "plan_changed": false
+}

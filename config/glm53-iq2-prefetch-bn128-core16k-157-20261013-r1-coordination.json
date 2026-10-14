@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "future_grant": false,
+  "peer_declaration_gate_bypassed_by_user": false,
+  "plan_sha256": "22f8dc5b0d4443dc837539ec2e9b25ca7730f821922a54a61a5f507d264a9f63",
+  "q2_exact_non_use": "PENDING_READ_ACK",
+  "q2_request_message_id": "01a132b6-5857-7772-a8d9-3ad68dba5578",
+  "run_id": "glm53-iq2-prefetch-bn128-core16k-157-20261013-r1",
+  "runtime_lease_barrier": true,
+  "schema": "synapse-lie.glm53-incremental-core16k-coordination.v1",
+  "user_authorization": {
+    "basis": "Standing user request to complete the Kyojin roadmap and benchmark GLM on .157 when free. The halo-q2-r13-malformed-free32k-20261013-r1 predecessor is strongly closed and released. Fresh Q2 exact non-use plus runtime five-FD/KFD/registry/model admission are mandatory.",
+    "explicit": true,
+    "plan_sha256": "22f8dc5b0d4443dc837539ec2e9b25ca7730f821922a54a61a5f507d264a9f63",
+    "run_id": "glm53-iq2-prefetch-bn128-core16k-157-20261013-r1"
+  }
+}

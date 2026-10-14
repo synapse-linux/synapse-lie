@@ -1,0 +1,80 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "aggregate": {
+    "candidate": {
+      "decode_tps": 14.478812875589718,
+      "prefill_tps": 414.96686066349633
+    },
+    "control": {
+      "decode_tps": 14.477945822156306,
+      "prefill_tps": 467.72145689950605
+    }
+  },
+  "archive_bytes": 26575,
+  "archive_sha256": "4807b0e8094a79f7457a6a514a2bd3c5d7655a2282a40e57f4c54d16076846d2",
+  "candidate_binary_sha256": "ec08017bd001b929f7a3ae7c486b0181511ba0abf357e65b879df68f9132d197",
+  "candidate_delta_percent": {
+    "decode_percent": 0.005988787664090722,
+    "prefill_percent": -11.279062668135087
+  },
+  "collection_hashes_verified_locally": true,
+  "collection_inventory_entries": 47,
+  "collection_sha256": "385d9125ebab1cd98c310b636e409ffb8fb6c2671cc4031577a0503e5c503902",
+  "control_binary_sha256": "6d03e060ccd6c030d8bb64ad75116ac34d5733cb56b77c8ebb5f3d04069dfabf",
+  "decision": "Keep LIE_GLM53_IQ2_UNIFORM_TILES OFF in the selected profile. Both uniform-tile requests are slower than both controls for whole-request prefill; the unchanged one-token decode path is flat. Extra WMMA work on padded short buckets and 143-to-189 VGPR increase outweigh any tail-branch saving in this test.",
+  "external_release_check_exit_code": 0,
+  "five_original_locks_reacquired_and_released": 5,
+  "future_grant": false,
+  "geometry": "Original antirez GLM Q2, 16384 physical IDs, context16512, C1, chunk2048, AR TG128, cache0, no MTP; ABBA, two requests per arm",
+  "independent_review_passed": true,
+  "limits": "Two original-weight requests per arm at 16K do not qualify long-context behavior. Identical output IDs are diagnostic, not a numerical or quality proof for all inputs. Attribution of the loss to padded work versus VGPR requires dynamic counters; both are source/static differences.",
+  "numerical_diagnostic": {
+    "cross_arm_output_ids_equal": true,
+    "output_id_sha256_all_samples": "301103249240fa952383221bad161e6289ac8124bc1578b517f36eaa5bf8ddb2",
+    "output_tokens_per_request": 128,
+    "quality_gate_used": false
+  },
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "plan_sha256": "b1b020404a3e97f76eafb0d6fea6735456afb1bd618bdf24f2f0bba86184751f",
+  "release_sha256": "4c4b0920fda1fb0ba353addef68d74ec5b8652c8f9be7bf085e2cfd457e4cfd7",
+  "remote_runner_exit_code": 0,
+  "review_exit_code": 0,
+  "run_id": "glm53-iq2-uniform-tiles-core16k-157-20261013-r1",
+  "sample_order": [
+    "control-a",
+    "candidate-a",
+    "candidate-b",
+    "control-b"
+  ],
+  "sample_rates": {
+    "candidate-a": {
+      "decode_tps": 14.476912353637454,
+      "prefill_tps": 416.0752279663743
+    },
+    "candidate-b": {
+      "decode_tps": 14.480713896606675,
+      "prefill_tps": 413.8643827488494
+    },
+    "control-a": {
+      "decode_tps": 14.477455093785114,
+      "prefill_tps": 469.04003446609005
+    },
+    "control-b": {
+      "decode_tps": 14.478436583796121,
+      "prefill_tps": 466.4102721891582
+    }
+  },
+  "schema": "synapse-lie.glm53-iq2-uniform-tiles-core16k-result.v1",
+  "source_commit": "c32f202de7252931ded2a479c2d0d4da5925c174",
+  "static_isa": {
+    "private_segment_bytes": 0,
+    "selected_iq2_bm128_bn128_lds_bytes_candidate": 42240,
+    "selected_iq2_bm128_bn128_lds_bytes_control": 42240,
+    "selected_iq2_bm128_bn128_vgpr_candidate": 189,
+    "selected_iq2_bm128_bn128_vgpr_control": 143,
+    "source": "config/glm53-iq2-uniform-tiles-codegen-20261013-r1.json",
+    "static_wmma_candidate": 32,
+    "static_wmma_control": 32
+  },
+  "strong_closure_sha256": "5fe61c86ea3dc40a211ab9f9ff99a5d07d4731fe4a25a9e00b7775f5b5ab53a5"
+}

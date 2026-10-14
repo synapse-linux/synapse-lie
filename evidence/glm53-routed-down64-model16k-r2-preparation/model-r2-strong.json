@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python3",
+    "tools/verify-glm53-gpu-closure.py",
+    "--plan",
+    "config/glm53-routed-down64-model16k-155-r2-plan.json"
+  ],
+  "started": "2026-10-08T22:25:41.677875+00:00",
+  "finished": "2026-10-08T22:25:41.799864+00:00",
+  "duration_seconds": 0.12199662066996098,
+  "exit_code": 0
+}

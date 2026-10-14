@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.glm53-q8-logical-traffic-validation.v1",
+  "date_utc": "2026-10-09",
+  "scope": "Source and saved-trace arithmetic only. No model read, GPU execution, .157 operation, modified kernel or adjusted PP/TG.",
+  "tool_sha256": "adeac58ac21f3424679f80f4472afb3ddbd1a8d91101f0032fc837e95b528538",
+  "result_sha256": "4b5521a9c9a56223d9f7243c4221ef9122f705e64777898c97e51f71b8ef4a59",
+  "commands": [
+    {
+      "command": "python3 tools/glm53-q8-logical-traffic.py --roles config/glm53-decode-q8-role-attribution.json --output config/glm53-q8-logical-traffic.json",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 inline Q8 logical traffic invariants",
+      "exit_code": 0,
+      "result": "All 19 roles and 56,320 dispatches accounted for; exact packed row bytes and the one long Q8 call match; total and below-threshold bytes/sums reproduce saved role and paired-family evidence."
+    },
+    {
+      "command": "python3 -m json.tool config/glm53-q8-logical-traffic.json >/dev/null",
+      "exit_code": 0
+    },
+    {
+      "command": "Python ast.parse tools/glm53-q8-logical-traffic.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "limits": "The numerator is source-level packed tensor footprint, not memory-controller bytes; the quotient is not measured bandwidth. No speedup or cause of the long dispatch is inferred."
+}

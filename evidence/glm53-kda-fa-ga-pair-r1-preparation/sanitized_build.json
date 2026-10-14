@@ -1,0 +1,14 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    ".deps/glm53-mmq-host-sanitized",
+    "--target",
+    "test_glm53_batch_graph",
+    "test_glm53_batch_layout",
+    "-j",
+    "8"
+  ],
+  "exit_code": 0,
+  "at": "2026-10-08T23:10:14.608916+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-lie.glm53-routed-small-prep-masked-build.v1",
+  "date": "2026-10-12",
+  "host": ".155 (localhost)",
+  "gpu_masked": true,
+  "configuration": "cmake -C cmake/glm53/KyojinCandidate.cmake -DLIE_GLM53_ROUTED_SMALL_PREP=ON -S cmake/glm53 -B /tmp/glm53-routed-small-prep-20261012",
+  "configuration_exit_code": 0,
+  "build": "env HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 nice -n 19 ionice -c3 cmake --build /tmp/glm53-routed-small-prep-20261012 --target lie_glm53_qwen_routed --parallel 1",
+  "build_exit_code": 0,
+  "target": "lie_glm53_qwen_routed",
+  "archive_sha256": "f61aa0b6f9d6359ceda5a0996bd14561ac080943e8c7c70340ca219303385900",
+  "initial_cache_sha256": "f60638ea3c7178658321a7ddb86e75d21457787e0a4483b1fac53975740b0047",
+  "flags": {
+    "LIE_GLM53_ROUTED_SMALL_PREP": true,
+    "LIE_GLM53_BATCH_PREFILL": true,
+    "LIE_GLM53_QWEN_MMQ": true,
+    "LIE_GLM53_MTP": true
+  },
+  "pair": {
+    "directory": "run/glm53-routed-small-prep-pair-20261012",
+    "build_target": "synapse-lie-bench",
+    "on_build_exit_code": 0,
+    "off_build_exit_code": 0,
+    "on_build_info_exit_code": 0,
+    "off_build_info_exit_code": 0,
+    "on_binary_sha256": "1aea2caef3e7b52ebfd59c5e415f2233acf450cec5696d20ebab2a8b194abb92",
+    "off_binary_sha256": "f6a7c72452df6bb0c99a7f2ab029dbe14901cb95e84dd3bd2a1b2a72770ffdec",
+    "on_cache_sha256": "ab7fabbea7496312f7a71bb62ad0a12172be42abe7e8d71f516a3feb06f6b84f",
+    "off_cache_sha256": "03df42e3da6162b2f88cfd93b58ab1ac1bb2f8bfc17f9cac33eb8faa706b116c",
+    "glm_boolean_flags_each": 63,
+    "only_different_flag": "LIE_GLM53_ROUTED_SMALL_PREP",
+    "on_build_id_suffix": "-routed-small-prep"
+  },
+  "scope": "GPU-masked compile and build-info only; no model inference, GPU access or throughput claim"
+}

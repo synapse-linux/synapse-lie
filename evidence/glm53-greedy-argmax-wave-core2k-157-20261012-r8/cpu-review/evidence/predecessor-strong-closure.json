@@ -1,0 +1,122 @@
+{
+  "KFD_empty": true,
+  "all_original_model_stats_unchanged": true,
+  "at_utc": "2026-10-12T11:48:34.050236+00:00",
+  "collection_sha256": "0ef1bcfe672c5b61260382857b5e28000e47f78b1286ad0a3fade2e4fd5cb84f",
+  "future_grant": false,
+  "independent_review": {
+    "collection_and_review_complete": true,
+    "collection_sha256": "0ef1bcfe672c5b61260382857b5e28000e47f78b1286ad0a3fade2e4fd5cb84f",
+    "manifest_sha256": "a2688256af49331f7aa3a098d74d6b96cb7d09446c6d8efc6e95be75f31d35ed",
+    "review_actual_exit_code": 0,
+    "review_receipt_sha256": "72480796e9cee23b8d2ac3ab214934e3d0057b2eba46cd866d58a1cffd36c6d9",
+    "runner_window_passed": true,
+    "workload_strong_closure_sha256": "9228f0fa2e5ae5bf2faa1ba78a9cd7e4da1113dce5e78be941b2de7f0d926bc9"
+  },
+  "manifest_sha256": "a2688256af49331f7aa3a098d74d6b96cb7d09446c6d8efc6e95be75f31d35ed",
+  "original_five_leases_verified_free_and_released": [
+    {
+      "device": 53,
+      "inode": 4486194,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/root-terminal-bench-r16/client.lock"
+    },
+    {
+      "device": 53,
+      "inode": 3232146,
+      "path": "/home/paperboy/workspace/projects/cachyos/ai/ds4-gufo/qualification/.pipeline.lock"
+    },
+    {
+      "device": 53,
+      "inode": 3206482,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/download-gufo-native/download.lock"
+    },
+    {
+      "device": 53,
+      "inode": 3228451,
+      "path": "/home/paperboy/.local/state/ds4-kernel-work/20260927T161150Z-qwen-hip-prefill/.qualification.lock"
+    },
+    {
+      "device": 53,
+      "inode": 5078770,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/gpu.lock"
+    }
+  ],
+  "owned_containers_absent": true,
+  "ports_free": [
+    8000,
+    19880
+  ],
+  "release_sha256": "a8c00b65e95222224a323c4f1fe428dcc8ad98d59c5ccd98358134d5e383648f",
+  "retired_groups": [
+    1017301,
+    1017304
+  ],
+  "retired_identities": [
+    {
+      "group": 1017301,
+      "pid": 1017301,
+      "session": 1017301,
+      "start_ticks": 36532065,
+      "state": "R"
+    },
+    {
+      "pid": 1017304,
+      "start_ticks": 36532081
+    },
+    {
+      "group": 1017304,
+      "pid": 1017307,
+      "session": 1017304,
+      "start_ticks": 36532134,
+      "state": "R"
+    },
+    {
+      "group": 1017304,
+      "pid": 1017307,
+      "session": 1017304,
+      "start_ticks": 36532134,
+      "state": "R"
+    },
+    {
+      "group": 1017304,
+      "pid": 1017305,
+      "session": 1017304,
+      "start_ticks": 36532083,
+      "state": "R"
+    },
+    {
+      "group": 1017304,
+      "pid": 1017306,
+      "session": 1017304,
+      "start_ticks": 36532109,
+      "state": "R"
+    },
+    {
+      "group": 1017304,
+      "pid": 1017307,
+      "session": 1017304,
+      "start_ticks": 36532134,
+      "state": "R"
+    },
+    {
+      "pid": 1017304,
+      "start_ticks": 36532081
+    }
+  ],
+  "runner_window_actual_exit_code": 0,
+  "state": "Q2_CORPUS_COLLECTED_REVIEWED_STRONGLY_CLOSED",
+  "two_process_scans": [
+    {
+      "exact_identities_absent": true,
+      "pass": 0,
+      "processes_checked": 457,
+      "whole_groups_absent": true
+    },
+    {
+      "exact_identities_absent": true,
+      "pass": 1,
+      "processes_checked": 457,
+      "whole_groups_absent": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.glm53-candidate-build-attempts.v1",
+  "candidate": "glm53-dsa-decode-split-r1",
+  "attempts": [
+    {
+      "command": "cmake --build .deps/glm53-dsa-decode-split-r1 --target test_glm53_session_lifetime -j4",
+      "exit_code": 2,
+      "outcome": "The fresh CMake tree had BUILD_TESTING absent, so no rule for the test target existed. Reconfigured with BUILD_TESTING=ON and the focused CTest passed."
+    },
+    {
+      "command": "cmake -S cmake/glm53 -B .deps/glm53-dsa-decode-split-asan-r1 -DLIE_GLM53_HIP=OFF -DLIE_GLM53_BENCH=OFF -DLIE_GLM53_BATCH_PREFILL=ON -DLIE_GLM53_DSA_DECODE_SPLIT=ON -DLIE_SANITIZERS=ON -DBUILD_TESTING=ON",
+      "exit_code": 1,
+      "outcome": "Configuration rejected the batch-prefill profile because Qwen MMQ, projections and GPU scopes are required. Reconfigured with those prerequisites and HIP enabled; only the host lifetime test target was built and run."
+    },
+    {
+      "command": "ctest --test-dir .deps/glm53-dsa-decode-split-asan-r1 -R '^glm53_session_lifetime$' --output-on-failure",
+      "exit_code": 8,
+      "outcome": "LeakSanitizer reported that it cannot operate under ptrace used by the Python test wrapper. Re-ran with ASAN_OPTIONS=detect_leaks=0; AddressSanitizer/UndefinedBehaviorSanitizer test passed 1/1."
+    }
+  ],
+  "gpu_work_started": false
+}

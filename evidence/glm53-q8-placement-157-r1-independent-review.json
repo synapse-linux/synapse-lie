@@ -1,0 +1,28 @@
+{
+  "bad_artifacts": [],
+  "collection_sha256": "81a9b0681d75517bc8689fcfa227af95d247e32dc4a29f99ff46f9a6d159903a",
+  "exact_output_pairs": 28,
+  "independent_report_byte_exact": true,
+  "independent_report_sha256": "16de0ccc79d6117edbc73dc53ea0cfe1e48a2bd0387aa9076a8beded66744b09",
+  "kept_samples": 98,
+  "five_leases_free_kfd_empty_twice_and_model_stat_unchanged": true,
+  "limits": [
+    "Component-only event timings exclude model-level scheduling, activation packing, registration and copy setup",
+    "Unbalanced retained order causes misleading naive FFN arm medians",
+    "One mapped DSA-output 265.030243 ms outlier is retained in raw evidence",
+    "No full-model PP/TG or high-context fit result"
+  ],
+  "model_and_report_exits": {
+    "q8-placement": 0,
+    "q8-report": 0
+  },
+  "order_review_sha256": "206c17473b8bb31f483b0bfe9621e9578e3a9796bef570452d0ef0b177f9c025",
+  "plan_sha256": "15898cec4c01c46a42f103ad6d577d9b870f44726c2a6c49551dba4463430f2b",
+  "raw_timing_samples": 126,
+  "release_sha256": "dfcc5fea0d7bf408341016b7d5aef524f5a6a461f0c259e5d6037047fb7054eb",
+  "remote_artifacts_verified": 13,
+  "retained_outlier_count": 1,
+  "schema": "synapse-lie.glm53-q8-placement-157-independent-review.v1",
+  "stage_plan_sha256": "e7880c7ade384760754f460f7d6da30345a11d8459b6cc07f732d319f0202e46",
+  "strong_closure_sha256": "5cbfa28817c1b856708f37a6b09eb22929b2d0a430a15c3c68172a32e89554ae"
+}

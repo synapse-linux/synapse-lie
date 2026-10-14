@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/glm53-kyojin-fast-swiglu-20261009-r2/quality-control",
+    "--suite",
+    "glm-quality",
+    "--model",
+    "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+    "--tokens-file",
+    "physical-ids.json",
+    "--context",
+    "32768",
+    "--chunk",
+    "2048",
+    "--tg",
+    "128",
+    "--output",
+    "evidence/quality-control.jsonl",
+    "--logits-file",
+    "evidence/quality-control.bin"
+  ],
+  "exit_code": 0,
+  "guard_reason": null,
+  "started": "2026-10-09T10:19:49.618835+00:00",
+  "finished": "2026-10-09T10:21:30.738079+00:00",
+  "cpu_peak": 82.875
+}
