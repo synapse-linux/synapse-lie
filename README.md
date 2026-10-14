@@ -10,6 +10,9 @@ The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.
 OpenAI model list and detail responses share one protocol projection.
+Stored-response objects, tool-call JSON, request options and live JSON/SSE
+decoration now share a dedicated OpenAI wire module; libuv transport stays in
+the server.
 Actuator telemetry registration and projection are isolated from the HTTP
 transport in a C17 module. That module also owns HTTP metric handles and
 worker observation counters; the transport reports request and lifecycle

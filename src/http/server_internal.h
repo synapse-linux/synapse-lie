@@ -11,6 +11,7 @@
 #include "lie/wire.h"
 #include "lie/worker.h"
 #include "json_text.h"
+#include "openai_wire.h"
 #include "telemetry_state.h"
 #include "telemetry.h"
 #include <json-c/json.h>
@@ -118,7 +119,6 @@ struct stored_request {
 void lie_http_respond(connection *c, int code, const char *type, const char *body);
 void lie_http_error_detail(connection *c, int code, const char *key, const char *message);
 void lie_http_error_response(connection *c, int code, const char *key);
-json_object *lie_http_stored_object(stored_request *r);
 stored_request *lie_http_stored_find(server *s, const char *id, bool responses);
 void lie_http_stored_steering(connection *c, stored_request *r, const char *id,
                               unsigned choice, bool explicit_choice);

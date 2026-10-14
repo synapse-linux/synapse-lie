@@ -88,7 +88,20 @@ def main():
                         continue
                     delta = chunk['choices'][0]['delta']
                     merged['content'] += delta.get('content') or ''
-                    merged['tool_calls'].extend(delta.get('tool_calls', []))
+                    for part in delta.get('tool_calls', []):
+                        index = part['index']
+                        while len(merged['tool_calls']) <= index:
+                            merged['tool_calls'].append(
+                                {'index': len(merged['tool_calls']), 'id': '',
+                                 'type': '', 'function': {'name': '', 'arguments': ''}})
+                        merged_call = merged['tool_calls'][index]
+                        for field in ('id', 'type'):
+                            if field in part:
+                                merged_call[field] = part[field]
+                        function = part.get('function', {})
+                        if 'name' in function:
+                            merged_call['function']['name'] = function['name']
+                        merged_call['function']['arguments'] += function.get('arguments', '')
                 check_message(merged)
                 assert chunks[-2]['choices'][0]['finish_reason'] == 'tool_calls'
                 assert chunks[-1]['usage'] == dict(full['usage'], prompt_tokens_details={'cached_tokens': 4})
@@ -103,13 +116,17 @@ def main():
                 result = json.loads(body)
                 assert result['choices'][0]['finish_reason'] == 'stop'
                 assert result['choices'][0]['message']['content'] == 'Tool result received.'
-                # Incomplete/invalid generated calls are errors, not executable deltas.
+                # Streaming can expose partial arguments before validation;
+                # none may become a successful terminal tool call.
                 for fixture in ('TOOL-TRUNCATED', 'TOOL-UNKNOWN', 'TOOL-DUPLICATE', 'TOOL-JSON-BAD'):
                     for stream in (False, True):
                         status, body = exchange(a, '/v1/chat/completions', request(fixture, stream))
                         if status == 200:
-                            assert stream and '"error"' in body, body
-                            assert '"tool_calls"' not in body and '"finish_reason":"stop"' not in body
+                            assert stream and body.endswith('data: [DONE]\n\n'), body
+                            events = [json.loads(s[6:]) for s in body.split('\n\n') if s.startswith('data: {')]
+                            assert any('error' in event for event in events), body
+                            assert all(choice.get('finish_reason') not in ('stop', 'tool_calls')
+                                       for event in events for choice in event.get('choices', [])), body
                         else:
                             assert status == 502, (status, body)
                         assert exchange(m, '/actuator/health/readiness')[0] == 200

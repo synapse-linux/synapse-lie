@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # HTTP / SSE and monitor contract — native function tools
 
+OpenAI live and retained Chat/Responses output use the same C17 wire projection
+in `src/http/openai_wire.c`; `server.c` retains connection writes, output
+credits, cancellation and replay timing. Streamed function arguments are
+fragments identified by call index. A validation error may follow partial
+fragments, but cannot publish a successful terminal tool call.
+
 The optional real provider is linked. A separately leased original-weight C1
 JSON/SSE smoke passed (`t0-model-smoke-r4`), but full numerical/hardware qualification
 remains open. The native tool extension has [original-weight function-call and

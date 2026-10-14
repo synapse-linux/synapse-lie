@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## OpenAI wire projection separated from libuv transport — October 14, 2026
+
+Stored Chat/Responses objects, request option echoes, tool-call JSON and live
+JSON/SSE decoration now reside in `src/http/openai_wire.c`. `server.c` keeps
+connection, write, credit and cancellation ownership; it calls the same
+projection for live and replay paths. The response byte bound has one private
+constant. The module still borrows the broad private request layout, so a
+narrow request-lifecycle interface is the next boundary.
+
+The existing tool HTTP fixture now reconstructs streaming tool arguments by
+call index and verifies that invalid partial streams end in an error without a
+successful terminal tool call. Its older assumption that every delta was a
+complete call failed on the unchanged previous binary. Host and ASan/UBSan
+OpenAI route, SSE, loop, tool, synthetic serving and no-model management tests
+pass on private loopback ports. LeakSanitizer remains disabled in this sandbox
+because ptrace support is unavailable. No model or GPU measurement was made.
+
 ## Narrow HTTP telemetry view — October 14, 2026
 
 `src/http/telemetry.c` no longer includes the broad private server layout. The
