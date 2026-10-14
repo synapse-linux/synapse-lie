@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Matched checkpoint after stored visibility and route-view work — October 14, 2026
+
+Two source slices (`b0ec8291`, `2fe0b339`) are closed. The authoritative
+`corpus-walk-v2` uses the same saved historical/selected Q2 binaries and
+physical 2K/4K/6K/8K prefixes, C1 AR/no MTP, context 133,760, chunk 2,048
+and TG128. Fresh ABBA median prefill token/s (historical -> selected) is
+**1,552.054 -> 1,474.677** at 2K (-4.99%), **1,423.056 -> 1,355.684** at
+4K (-4.73%), **1,428.357 -> 1,354.241** at 6K (-5.19%) and **1,415.667 ->
+1,333.356** at 8K (-5.81%). Decode remains approximately 27.7–27.8
+token/s. One selected 8K arm is low (1,313.718 versus 1,352.993 token/s);
+this run has no clock/kernel trace, so that difference is unassigned. Physical
+input hashes and output IDs passed independent review, including comparison
+with the preceding same-binary walk. Both binaries predate these HTTP changes;
+their Q2 gap is not evidence that this source refactor reduced provider speed.
+
+The separate Release CPU-fixture checks found a repeatable lower cost for
+listing 50 stored records: 839.612 -> 793.768 microseconds median, then
+884.355 -> 827.038 in the replica (100 requests per arm). Empty-list and
+metadata route checks did not establish a stable cost change across replicas.
+Focused HTTP contracts passed in Release and ASan/UBSan. The frozen plan,
+raw results, independent review and external closure are retained in local
+`evidence/stored-visible-route-checkpoint-20261014/`. Strong closure SHA256 is
+`6c70e1ba513b2295ca3017b23bb70fe8769be9b41ee7c3b4ffad2634c3a01a58`;
+five-FD release SHA256 is
+`0360911ab4244e8df760efd45c282887ae6a4ac7c56a3f2b74b17cbb9a425719`.
+Two owned scans and KFD are empty, and all five original locks are free. This
+checkpoint grants no later GPU window.
+
 ## Stored OpenAI routes borrow transport fields — October 14, 2026
 
 `openai_stored.c` no longer includes the full `server_internal.h` layout. The
@@ -12,9 +40,9 @@ Release CPU-fixture ABBA against parent `b0ec8291`, 100 metadata and 100 list
 requests per arm with a replica, shows no stable per-request cost change: the
 list median difference changes sign across runs, and the second run has
 substantial host drift. Raw samples and exact command exits are retained in
-local `evidence/stored-route-view-20261014/`. This is the second source slice
-since the matched Q2 checkpoint below; the next source edit waits for a new
-matched `corpus-walk-v2` checkpoint.
+local `evidence/stored-route-view-20261014/`. This was the second source slice
+since the preceding matched Q2 checkpoint; the new checkpoint is recorded
+above.
 
 ## Stored Chat visibility is checked once per list walk — October 14, 2026
 
