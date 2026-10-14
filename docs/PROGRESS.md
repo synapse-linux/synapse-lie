@@ -22,10 +22,15 @@ different Q2 numerical kernels. Their prefill logits differ beyond 2K, so
 the trace localizes cost but does not prove which change should be reverted.
 The HTTP/GLM refactor commits after `11273215` did not modify the Q2 bench
 or provider path, and the reactive binary predates those commits. Further
-refactoring is paused pending a same-reference, one-change-at-a-time Q2
-isolation. Raw ABBA samples and traces are in local
+same-corpus ABBA isolates the reactive product from its pre-reactive
+residual-WMMA predecessor: output IDs match at 2K/4K/6K/8K, and median PP
+changes by +0.05%, -0.58%, -0.02% and -0.17%. Thus the 4–5% historical
+loss predates reactive C1. The older provider's two-row-per-lane GDN kernel
+alone measures about 20 ms faster per 8K prefill frontier than the current
+generic GDN path; IQ2 and routed F16 differences remain to be isolated
+before a numerical rollback or port. Raw ABBA samples and traces are in local
 `evidence/refactor-task8-9-20261014/`; both five-FD windows strongly closed
-and released.
+and released, as did the follow-up residual-versus-reactive window.
 
 ## Refactoring performance checkpoint after tasks 8–9 — October 14, 2026
 
