@@ -287,21 +287,23 @@ primitives and bounded, explicit ownership.
 
 Phase 4 has begun with an in-file C17 `prepare_job()` boundary in `worker.c`.
 Its wait/ready/finished result makes job retirement explicit to `step()` while
-preserving the numerical and cache order. Further source-file separation
-requires a narrower private owner-state interface; decode and completion are
-still in the monolithic worker. The focused host/sanitizer tests passed; three
+preserving the numerical and cache order. The later source-file splits use a
+private owner-state interface; decode and completion now have dedicated C17
+modules. The focused host/sanitizer tests passed; three
 unrelated failures were reproduced on clean `develop`, so they remain open
 baseline defects rather than qualification evidence for this refactor.
 
 The first physical split now places public policy controls and snapshots in
 `src/core_control.c`. A private owner-state header connects that module to the
 single worker; no public layout or second scheduler was introduced. The owner
-loop, admission and numerical dispatch remain together in
-`worker.c`, so the phase-4 split and control-path profiling are still open.
+loop and admission remain in `worker.c`; decode dispatch is now in
+`src/core_decode.c`. The phase-4 split and control-path profiling are still open.
 
 `src/core_cache.c` now owns the cache lookup, checkpoint, RAM capture/restore
 and SSD completion path. The single worker still decides when those operations
 run. `src/core_retire.c` owns the direct completion, flow and reference-release
-path; the worker remains its sole inference owner. Numerical prefill/decode
-remain in `worker.c`. Host-control profiling and any performance change require
-separate measurement before phase 4 can close.
+path; the worker remains its sole inference owner. `src/core_decode.c` now owns
+decode batch selection, the executor call and output publication, called by the
+same worker turn loop. Numerical prefill and owner admission remain in
+`worker.c`. Host-control profiling and any performance change require separate
+measurement before phase 4 can close.

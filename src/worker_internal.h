@@ -2,7 +2,7 @@
 #ifndef LIE_WORKER_INTERNAL_H
 #define LIE_WORKER_INTERNAL_H
 
-/* Private owner state shared only by worker and its C17 control module. */
+/* Private owner state shared by the worker and its direct C17 modules. */
 #include "core_events.h"
 #include "core_input.h"
 #include "generation.h"
@@ -114,8 +114,6 @@ void lie_core_publish_outcome(lie_job *j, lie_job_finish finish,
                               const char *message);
 void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
                          const char *message);
-
-
 /* Direct owner hooks used by the cache module; no second scheduler. */
 bool lie_worker_clock_ns(uint64_t *out);
 void lie_worker_trace_job_locked(lie_core *w, lie_job *j,
@@ -123,8 +121,10 @@ void lie_worker_trace_job_locked(lie_core *w, lie_job *j,
                                  uint32_t position, uint32_t tokens,
                                  uint64_t duration, bool valid);
 void lie_worker_poison(lie_core *w, const lie_error *error);
+void lie_worker_publish_attention_dispatch(lie_core *w);
 lie_status lie_worker_steering_refresh(lie_job *j, lie_error *error);
 uint64_t lie_worker_steering_boundary(const lie_job *j);
+bool lie_core_decode_ready(lie_core *w);
 
 bool lie_core_cache_append_text(lie_job *j, const char *text, size_t bytes);
 bool lie_core_cache_render_prompt(lie_core *w, lie_job *j);

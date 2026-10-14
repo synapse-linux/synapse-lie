@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core decode dispatch has one source module — October 14, 2026
+
+`src/core_decode.c` now owns decode batch selection, the executor call,
+per-row validation, output publication and decode tracing. `worker.c` remains
+the sole inference owner and invokes the module directly from its existing
+turn loop. The extracted bodies match the previous source apart from private
+symbol names; no scheduling, numerical, cache or completion policy changed.
+
+The full host build passes. Focused core, lifetime, cache, MTP, HTTP and
+benchmark tests pass 42/42 in both normal and ASan/UBSan builds. Three older
+test failures reproduced on clean `develop` remain excluded from this focused
+acceptance. No original-weight run or host/GPU timing was made for this source
+split, so it establishes no performance gain.
+
 ## Core retirement has one source module — October 14, 2026
 
 `src/core_retire.c` now owns job completion publication, sequence/flow
