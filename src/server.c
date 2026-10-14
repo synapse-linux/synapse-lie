@@ -11,6 +11,7 @@
 #include "http/server_internal.h"
 #include "http/event_delivery.h"
 #include "http/openai_steering.h"
+#include "http/stored_lifecycle.h"
 #include "http/output_policy.h"
 #include "http/actuator_api.h"
 #include "http/telemetry.h"
@@ -202,83 +203,6 @@ void lie_http_error_detail(connection *c, int code, const char *key, const char 
     error_parameter(c,code,key,message,NULL);
 }
 void lie_http_error_response(connection *c, int code, const char *key) { lie_http_error_detail(c,code,key,reason(code)); }
-stored_request *lie_http_stored_find(server *s, const char *id, bool responses) {
-  lie_record *record = lie_records_get(s->records, id, (int64_t)time(NULL));
-  if (!record)
-    return NULL;
-  lie_record_release(record);
-  for (stored_request *r = s->stored; r; r = r->next) {
-    lie_record_view v;
-    lie_record_snapshot(r->record, &v);
-    if (r->responses == responses && !strcmp(v.id, id))
-      return r;
-  }
-  return NULL;
-}
-static void stored_release_choices(stored_request *r){
-  for(unsigned i=1;i<r->choices;++i){if(r->steering_choices[i])lie_job_release(r->steering_choices[i]);r->steering_choices[i]=NULL;}
-}
-static void stored_closed(uv_handle_t *h) {
-  stored_request *r = h->data;
-  stored_release_choices(r);
-  lie_record_release(r->record);
-  json_object_put(r->options);
-  json_object_put(r->completion);
-  free(r);
-}
-static void stored_dispose(stored_request *r) {
-  if (r->closing)
-    return;
-  r->closing = true;
-  stored_request **p = &r->owner->stored;
-  while (*p && *p != r)
-    p = &(*p)->next;
-  if (*p)
-    *p = r->next;
-  if (r->polling) {
-    uv_poll_stop(&r->poll);
-    uv_close((uv_handle_t *)&r->poll, stored_closed);
-  } else {
-    stored_release_choices(r);
-    lie_record_release(r->record);
-    json_object_put(r->options);
-    json_object_put(r->completion);
-    free(r);
-  }
-}
-static void stored_event(uv_poll_t *poll, int status, int events) {
-  stored_request *r = poll->data;
-  if (status < 0 || !(events & UV_READABLE)) {
-    lie_job_cancel(lie_record_job(r->record));
-    uv_poll_stop(poll);
-    return;
-  }
-  lie_job_event_drain(lie_record_job(r->record));
-  if (!lie_record_pump(r->record)) {
-    lie_job_cancel(lie_record_job(r->record));
-  }
-  lie_record_view v;
-  lie_record_snapshot(r->record, &v);
-  if (v.done)
-    uv_poll_stop(poll);
-  for (connection *c = r->owner->connections; c; c = c->next)
-    if (c->replay && c->record == r->record)
-      lie_http_pump_replay(c);
-}
-static bool stored_start(stored_request *r) {
-  if (r->polling)
-    return true;
-  lie_job *job = lie_record_job(r->record);
-  if (!job)
-    return false;
-  if (uv_poll_init(&r->owner->loop, &r->poll, lie_job_event_fd(job)))
-    return false;
-  r->poll.data = r;
-  r->polling = true;
-  if (uv_poll_start(&r->poll, UV_READABLE, stored_event))
-    return false;
-  return lie_record_pump(r->record);
-}
 static char *wire_join(char *a, char *b) {
   if (!a || !b) {
     free(a);
@@ -1114,7 +1038,7 @@ void lie_http_submit_chat(connection *c) {
   if (result) {
     if (stored) {
       lie_records_delete(s->records, c->request_id);
-      stored_dispose(stored);
+      lie_http_stored_dispose(stored);
       c->stored = NULL;
       lie_record_release(c->record);
       c->record = NULL;
@@ -1150,7 +1074,7 @@ void lie_http_submit_chat(connection *c) {
         lie_job_release(c->job);
       c->job = NULL;
       lie_records_delete(s->records, c->request_id);
-      stored_dispose(stored);
+      lie_http_stored_dispose(stored);
       c->stored = NULL;
       lie_record_release(c->record);
       c->record = NULL;
@@ -1192,7 +1116,7 @@ void lie_http_submit_chat(connection *c) {
   }
   if (stored && stored->background && !c->streaming) {
     stored->foreground = NULL;
-    if (!stored_start(stored)) {
+    if (!lie_http_stored_start(stored)) {
       lie_http_error_response(c, 500, "background_unavailable");
       return;
     }
@@ -1287,8 +1211,8 @@ static void closed(uv_handle_t *h) {
     lie_record_view v;
     lie_record_snapshot(r->record, &v);
     if (s->stopping)
-      stored_dispose(r);
-    else if (!v.done && !stored_start(r))
+      lie_http_stored_dispose(r);
+    else if (!v.done && !lie_http_stored_start(r))
       lie_job_cancel(lie_record_job(r->record));
   }
   if (c->record)
@@ -1375,7 +1299,7 @@ static void tick(uv_timer_t *timer) {
       if (live)
         lie_record_release(live);
       else
-        stored_dispose(r);
+        lie_http_stored_dispose(r);
     }
     r = next;
   }
@@ -1424,7 +1348,7 @@ static void shutdown_server(uv_signal_t *signal, int number) {
   while (r) {
     stored_request *next = r->next;
     if (!r->foreground)
-      stored_dispose(r);
+      lie_http_stored_dispose(r);
     r = next;
   }
   uv_walk(&s->loop, close_handle, s);

@@ -2,6 +2,7 @@
 #include "openai_stored.h"
 #include "openai_steering.h"
 #include "server_internal.h"
+#include "stored_lifecycle.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

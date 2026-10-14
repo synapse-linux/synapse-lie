@@ -205,6 +205,10 @@ history, metadata and cancellation, into `src/http/openai_stored.c`.
 broad private HTTP layout; admission and replay ownership must be narrowed
 before phase 1/2 is complete. Synthetic host and sanitizer HTTP fixtures
 pass; no model throughput is inferred from the source split.
+Retained-request lookup, event polling and retirement now have one source owner
+in `src/http/stored_lifecycle.c`, with a narrow three-operation caller header.
+Connection ownership and admission remain in `server.c`; phase 2 still needs
+their shared lifecycle interface.
 
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The

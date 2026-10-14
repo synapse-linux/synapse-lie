@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored request lifecycle has one source owner — October 14, 2026
+
+`src/http/stored_lifecycle.c` now owns retained-request lookup, its libuv event
+poll and retirement. It keeps the record's borrowed event consumer on the
+server loop and releases retained choices, record and JSON after any poll close
+callback. `server.c` still owns connection handles and admission. This is a
+source ownership split with the same poll and release transitions; the private
+request layout remains broad.
+
+Host OpenAI/semantic CTest and Responses fixtures pass. Responses and tool
+fixtures also pass under ASan/UBSan. These are synthetic CPU checks and do not
+measure original-model throughput.
+
 ## Stored OpenAI routes separated — October 14, 2026
 
 `src/http/openai_stored.c` now owns Chat/Responses retrieval, replay,

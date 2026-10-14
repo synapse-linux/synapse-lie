@@ -119,7 +119,6 @@ struct stored_request {
 void lie_http_respond(connection *c, int code, const char *type, const char *body);
 void lie_http_error_detail(connection *c, int code, const char *key, const char *message);
 void lie_http_error_response(connection *c, int code, const char *key);
-stored_request *lie_http_stored_find(server *s, const char *id, bool responses);
 uint32_t lie_http_output_policy_limit(server *s);
 bool lie_http_backend_ready(server *s);
 void lie_http_pump_replay(connection *c);

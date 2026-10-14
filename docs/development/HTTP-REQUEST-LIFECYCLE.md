@@ -6,7 +6,9 @@ The C17 core owns jobs, event tickets and output credit. `lie_records` owns
 retained history; a live foreground connection is its sole event consumer when
 attached. `src/http/event_delivery.c` is the HTTP consumer boundary for both
 Chat and Responses, with the same operations for one or several choices.
-`server.c` owns libuv handles, response buffers and the timing of writes.
+`server.c` owns connection libuv handles, response buffers and the timing of
+writes. `src/http/stored_lifecycle.c` owns the retained record's event poll,
+lookup and retirement on the same libuv loop.
 
 | Transition | Owner | Rule |
 | --- | --- | --- |
@@ -16,6 +18,7 @@ Chat and Responses, with the same operations for one or several choices.
 | Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |
 | Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |
 | Disconnect | HTTP transport and event delivery | The transport marks closing. Event delivery cancels foreground work and releases an unwritten ticket; a pending write releases its ticket in its completion callback. |
+| Stored record retirement | Stored lifecycle | Remove it from the server list, close its event poll when present, then release retained choices, record and JSON after the close callback. |
 | Final retirement | HTTP transport | The connection is freed only after all libuv handles close and no write or ticket loan remains. |
 
 This slice centralizes the event loan and cancellation transition without a
