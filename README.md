@@ -6,6 +6,9 @@ The optional [GLM53 integration](docs/GLM53-CORE-INTEGRATION.md) builds both
 Its numerical profile remains opt-in and requires fresh model qualification.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)
 tracks the remaining common engine, HTTP, state and numerical-selection work.
+The GLM index selector has a C17 strategy resolver consumed by its HIP
+launcher; broader typed kernel selection and model-path qualification remain
+in that roadmap.
 The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.

@@ -8477,3 +8477,21 @@ records the exact revisions, source hashes, commands and exits. Core/adapter
 sources are unchanged from `d22265e9`; CPU peak is 71.875 C with no guard trip.
 These checks use synthetic fixtures and private loopback children only. No
 GPU window, runtime replacement, push or gh-pages publication is performed.
+
+## 2026-10-14: GLM index selection planning boundary
+
+The C17 index planner now resolves the actual HIP selector variant for F32
+score rows and I32 selected IDs. It keeps requested override, selected
+strategy, launch width and reason distinct. The HIP launcher consumes this
+result and no longer rewrites `strategy` after planning. Undersized radix
+overrides and destructive preview paths are rejected before launch; short
+identity preview and tiled full-batch strategy reuse remain supported.
+
+The focused host and ASan/UBSan CTests pass. A local gfx1151 HIP library build
+with batched WMMA selection enabled also passes after disabling unrelated
+unused-parameter and unused-function warnings in the build command. The ordinary HIP target build
+fails on those existing warnings with `-Werror`; its exit is preserved in
+`evidence/glm53-index-selection-20261014/validation.json`. No GPU request,
+original-weight execution or performance measurement was made. This is one
+indexer slice of phase 0b; model tensor binding, common-core plan publication,
+other numerical variants and a launch witness remain open.

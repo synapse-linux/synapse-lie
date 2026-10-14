@@ -234,6 +234,14 @@ remains score-descending, expanded in pool4 order with the original tail.
 Scores are still marked -Inf for selected finite pools. Non-finite query rows
 retain the original strict-comparison scalar behavior, including repeated IDs.
 The original scalar decode/scoring/attention source is unchanged.
+The index selector now resolves its launch strategy in the C17 plan before
+the HIP launcher reads it. The plan records F32 score input, I32 selected-ID
+output, requested override, selected variant, launch width and selection
+reason. A radix override cannot cover fewer pools than the causal frontier.
+Preview rejects the destructive scalar path above 2048 visible tokens; the
+short scalar identity branch remains valid. The tiled WMMA scorer may retain
+the full-batch radix strategy across its smaller tiles. This is one operator's
+dispatch contract, not a GGUF tensor-type binder or a GPU launch witness.
 All15 batched DSA buffers now require natural F16/BF16/F32/int32 alignment
 before any latent/pool/tail mutation. Completed pool groups consume the original
 prefix tail before its final publication; row3 remains untouched. Each query

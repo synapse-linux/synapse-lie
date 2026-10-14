@@ -2,6 +2,7 @@
 #ifndef LIE_GLM53_INDEX_PLAN_H
 #define LIE_GLM53_INDEX_PLAN_H
 #include "lie/executor.h"
+#include <stdbool.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -23,6 +24,32 @@ typedef struct lie_glm53_index_plan {
     uint32_t strategy,threads;
     size_t score_bytes,selected_bytes;
 } lie_glm53_index_plan;
+/* Index selection consumes F32 score rows and writes I32 token IDs. This is
+ * a numerical buffer contract; GGUF weight types are bound separately. */
+typedef enum {
+    GLM_INDEX_VALUE_F32 = 1,
+    GLM_INDEX_VALUE_I32 = 2
+} lie_glm53_index_value_type;
+typedef enum {
+    GLM_INDEX_SELECTED_AUTO = 0,
+    GLM_INDEX_SELECTED_REFERENCE = 1,
+    GLM_INDEX_SELECTED_OVERRIDE = 2
+} lie_glm53_index_selection_reason;
+typedef struct lie_glm53_index_selection {
+    lie_glm53_index_plan geometry;
+    uint32_t score_type, output_type;
+    uint32_t selected_strategy, launch_threads, reason;
+    int32_t requested_strategy; /* -1 means geometry-selected AUTO. */
+    bool preview;
+} lie_glm53_index_selection;
+/* One C17 resolver owns strategy applicability for the actual HIP launcher.
+ * Preview must preserve scores for exact refinement; scalar selection can
+ * serve that mode only through its non-destructive visible<=2048 branch.
+ * Override may select a larger radix or the stream variant,
+ * but cannot truncate the visible key rows. */
+lie_status lie_glm53_index_selection_make(uint32_t context,uint32_t position,
+    uint32_t tokens,bool reference,bool preview,int strategy_override,
+    lie_glm53_index_selection *,lie_error *);
 /* One bounded score-buffer tile within an unchanged causal batch. The C17
  * planner owns offsets and the full-batch selector strategy; HIP only binds
  * the resulting views and launches the existing numerical bodies. */

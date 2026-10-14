@@ -21,6 +21,41 @@ lie_status lie_glm53_index_plan_make(uint32_t context,uint32_t position,
     p.selected_bytes=(size_t)tokens*2051*4;
     *out=p;return LIE_OK;
 }
+lie_status lie_glm53_index_selection_make(uint32_t context,uint32_t position,
+    uint32_t tokens,bool reference,bool preview,int strategy_override,
+    lie_glm53_index_selection *out,lie_error *e) {
+    if(!out || strategy_override<-1 || strategy_override>GLM_INDEX_RADIX_STREAM ||
+       (reference && (preview || strategy_override!=-1))) {
+        if(e)snprintf(e->message,sizeof(e->message),"Invalid Flash selection request");
+        return LIE_INVALID;
+    }
+    lie_glm53_index_plan geometry;
+    lie_status status=lie_glm53_index_plan_make(context,position,tokens,&geometry,e);
+    if(status!=LIE_OK)return status;
+    const uint32_t selected=reference?GLM_INDEX_DENSE:
+        strategy_override>=0?(uint32_t)strategy_override:geometry.strategy;
+    const uint32_t capacity=selected==GLM_INDEX_RADIX_8192?8192:
+        selected==GLM_INDEX_RADIX_16384?16384:
+        selected==GLM_INDEX_RADIX_32768?32768:UINT32_MAX;
+    if((preview && selected==GLM_INDEX_DENSE && position+tokens>2048) ||
+       geometry.last_pools>capacity) {
+        if(e)snprintf(e->message,sizeof(e->message),"Flash selection strategy cannot cover visible pools or preview");
+        return LIE_INVALID;
+    }
+    lie_glm53_index_selection selection={0};
+    selection.geometry=geometry;
+    selection.score_type=GLM_INDEX_VALUE_F32;
+    selection.output_type=GLM_INDEX_VALUE_I32;
+    selection.selected_strategy=selected;
+    selection.launch_threads=selected==GLM_INDEX_DENSE?1:
+        selected<=GLM_INDEX_RADIX_16384?256:512;
+    selection.reason=reference?GLM_INDEX_SELECTED_REFERENCE:
+        strategy_override>=0?GLM_INDEX_SELECTED_OVERRIDE:GLM_INDEX_SELECTED_AUTO;
+    selection.requested_strategy=strategy_override;
+    selection.preview=preview;
+    *out=selection;
+    return LIE_OK;
+}
 lie_status lie_glm53_index_score_tile_make(uint32_t context,uint32_t position,
     uint32_t tokens,uint32_t offset,uint32_t tile_rows,
     lie_glm53_index_score_tile *out,lie_error *e) {

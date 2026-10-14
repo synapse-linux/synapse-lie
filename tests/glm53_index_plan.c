@@ -158,11 +158,79 @@ static void frozen_256k_geometry(void) {
     CHECK(p.score_bytes==UINT64_C(262272));
     CHECK(p.strategy==GLM_INDEX_RADIX_STREAM);
 }
+static void resolved_selection(void) {
+    lie_glm53_index_selection selection,old;
+    lie_error e={{0}};
+    CHECK(lie_glm53_index_selection_make(131072,32751,17,false,false,-1,
+        &selection,&e)==LIE_OK);
+    CHECK(selection.score_type==GLM_INDEX_VALUE_F32);
+    CHECK(selection.output_type==GLM_INDEX_VALUE_I32);
+    CHECK(selection.selected_strategy==GLM_INDEX_RADIX_8192);
+    CHECK(selection.launch_threads==256);
+    CHECK(selection.reason==GLM_INDEX_SELECTED_AUTO);
+    CHECK(selection.requested_strategy==-1 && !selection.preview);
+    CHECK(selection.geometry.last_pools==8192);
+
+    /* A tiled caller may retain a larger full-batch strategy. */
+    CHECK(lie_glm53_index_selection_make(131072,32751,17,false,true,
+        GLM_INDEX_RADIX_32768,&selection,&e)==LIE_OK);
+    CHECK(selection.selected_strategy==GLM_INDEX_RADIX_32768);
+    CHECK(selection.launch_threads==512);
+    CHECK(selection.reason==GLM_INDEX_SELECTED_OVERRIDE && selection.preview);
+    CHECK(lie_glm53_index_selection_make(131072,32751,17,false,false,
+        GLM_INDEX_RADIX_STREAM,&selection,&e)==LIE_OK);
+    CHECK(selection.selected_strategy==GLM_INDEX_RADIX_STREAM);
+
+    CHECK(lie_glm53_index_selection_make(131072,32751,17,true,false,-1,
+        &selection,&e)==LIE_OK);
+    CHECK(selection.selected_strategy==GLM_INDEX_DENSE);
+    CHECK(selection.launch_threads==1);
+    CHECK(selection.reason==GLM_INDEX_SELECTED_REFERENCE);
+    /* The short scalar identity branch does not write scores. */
+    CHECK(lie_glm53_index_selection_make(4096,2040,8,false,true,-1,
+        &selection,&e)==LIE_OK);
+    CHECK(selection.selected_strategy==GLM_INDEX_DENSE && selection.preview);
+
+    const struct {uint32_t visible;int strategy;bool valid;} radix_edges[]={
+        {32768,GLM_INDEX_RADIX_8192,true},
+        {32772,GLM_INDEX_RADIX_8192,false},
+        {65536,GLM_INDEX_RADIX_16384,true},
+        {65540,GLM_INDEX_RADIX_16384,false},
+        {131072,GLM_INDEX_RADIX_32768,true},
+        {131076,GLM_INDEX_RADIX_32768,false},
+        {1048576,GLM_INDEX_RADIX_STREAM,true}};
+    for(unsigned i=0;i<sizeof(radix_edges)/sizeof(radix_edges[0]);++i) {
+        memset(&selection,0x5a,sizeof(selection));old=selection;
+        CHECK(lie_glm53_index_selection_make(1048576,radix_edges[i].visible-1,
+            1,false,false,radix_edges[i].strategy,&selection,&e)==
+            (radix_edges[i].valid?LIE_OK:LIE_INVALID));
+        if(radix_edges[i].valid)
+            CHECK(selection.selected_strategy==(uint32_t)radix_edges[i].strategy);
+        else CHECK(!memcmp(&selection,&old,sizeof(selection)));
+    }
+
+    const struct {uint32_t pos,tokens;bool reference,preview;int override;} bad[]={
+        {32751,17,false,false,-2},
+        {32751,17,false,false,GLM_INDEX_RADIX_STREAM+1},
+        {32751,17,false,true,GLM_INDEX_DENSE},
+        {65535,17,false,false,GLM_INDEX_RADIX_8192},
+        {32751,17,true,true,-1},
+        {32751,17,true,false,GLM_INDEX_RADIX_8192}};
+    for(unsigned i=0;i<sizeof(bad)/sizeof(bad[0]);++i) {
+        memset(&selection,0x5a,sizeof(selection));old=selection;
+        CHECK(lie_glm53_index_selection_make(131072,bad[i].pos,bad[i].tokens,
+            bad[i].reference,bad[i].preview,bad[i].override,&selection,&e)==LIE_INVALID);
+        CHECK(!memcmp(&selection,&old,sizeof(selection)));
+    }
+    CHECK(lie_glm53_index_selection_make(131072,32751,17,false,false,-1,
+        NULL,&e)==LIE_INVALID);
+}
 int main(void) {
     half_boundaries();
     score_tiles();
     frozen_128k_geometry();
     frozen_256k_geometry();
+    resolved_selection();
     const uint32_t caps[]={1,3,4,2048,2049,2051,2052,32768,65536,131072,262144,262272,1048576};
     const uint32_t sizes[]={1,3,7,17,2048};
     lie_glm53_index_plan p,old;lie_error e={{0}};

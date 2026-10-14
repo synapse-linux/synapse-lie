@@ -171,6 +171,15 @@ records; libuv still owns writes and handles. This is a phase 2 slice, not
 completion of the request contract: admission, replay and the broad private
 header remain to be narrowed.
 
+The first phase 0b operator slice puts GLM index-selection applicability in
+the C17 planner. Its HIP launcher consumes the resolved strategy, rather than
+overwriting the planner result. The selector records F32 score and I32 output
+types, requested/selected strategies and the reason; undersized radix and
+destructive preview requests are rejected. Host geometry tests and local HIP
+compilation cover this source boundary. Model tensor binding, compiled-support
+metadata, shared-core exposure and original-model launch witnesses remain open,
+so phase 0b is not complete.
+
 Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The
 module now owns a single mutable telemetry state and receives typed response,

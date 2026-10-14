@@ -208,21 +208,18 @@ static lie_status index_select_batch_checked(lie_glm53_gpu *g,
     uint32_t position,uint32_t capacity,uint32_t tokens,bool reference,
     bool preview,int strategy_override,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
-    lie_glm53_index_plan p;
-    s=lie_glm53_index_plan_make(capacity,position,tokens,&p,e);if(s!=LIE_OK)return s;
-    if(strategy_override>=0) {
-        if(strategy_override>GLM_INDEX_RADIX_STREAM)
-            return fail(e,LIE_INVALID,"Invalid Flash selection strategy override");
-        p.strategy=static_cast<uint32_t>(strategy_override);
-    }
+    lie_glm53_index_selection selection;
+    s=lie_glm53_index_selection_make(capacity,position,tokens,reference,
+        preview,strategy_override,&selection,e);if(s!=LIE_OK)return s;
+    const lie_glm53_index_plan &p=selection.geometry;
     if(!has(g,selected,p.selected_bytes,true) || !has(g,scores,p.score_bytes,true) ||
        overlaps(selected,scores) || (reinterpret_cast<uintptr_t>(selected->data)&3) ||
        (reinterpret_cast<uintptr_t>(scores->data)&3))
         return fail(e,LIE_INVALID,"Invalid Flash parallel selection buffers");
-    if(reference || p.strategy==GLM_INDEX_DENSE)
+    if(selection.selected_strategy==GLM_INDEX_DENSE)
         hipLaunchKernelGGL(index_select,dim3(tokens),dim3(1),0,g->stream,
             reinterpret_cast<int32_t *>(selected->data),scores->data,position,p.score_stride);
-    else switch(p.strategy) {
+    else switch(selection.selected_strategy) {
     case GLM_INDEX_RADIX_8192:
         if(preview)hipLaunchKernelGGL((glm53_index::partial_topk<8192,256,true,true>),
             dim3(tokens),dim3(256),0,g->stream,reinterpret_cast<int32_t *>(selected->data),
