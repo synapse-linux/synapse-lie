@@ -59,4 +59,17 @@ lie_flow_status lie_job_event_drain(lie_job *);
 lie_flow_status lie_job_event_request(lie_job *, uint64_t tokens);
 lie_flow_status lie_job_event_next(lie_job *, lie_event *);
 lie_flow_status lie_job_event_release(lie_job *, lie_event_ticket);
+/* One loan-to-credit transition for both direct and HTTP consumers. The
+ * consumer decides whether it can accept more output; credit is requested
+ * only after a successful release. A terminal event has no loan. */
+static inline lie_flow_status lie_job_event_ack(lie_job *job,
+                                                const lie_event *event,
+                                                bool grant_credit) {
+  if (!event || event->kind == LIE_EVENT_TURN_END)
+    return LIE_FLOW_INVALID;
+  lie_flow_status status = lie_job_event_release(job, event->ticket);
+  if (status == LIE_FLOW_OK && grant_credit && event->tokens)
+    (void)lie_job_event_request(job, event->tokens);
+  return status;
+}
 #endif

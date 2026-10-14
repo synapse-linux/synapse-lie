@@ -17,10 +17,8 @@ void lie_http_loan_release(lie_http_event_loan *loan, lie_job *job,
                            bool grant_credit) {
   if (!loan->borrowed)
     return;
-  if (lie_job_event_release(job, loan->event.ticket) != LIE_FLOW_OK)
+  if (lie_job_event_ack(job, &loan->event, grant_credit) != LIE_FLOW_OK)
     abort();
-  if (grant_credit && loan->event.tokens)
-    (void)lie_job_event_request(job, loan->event.tokens);
   loan->borrowed = false;
 }
 

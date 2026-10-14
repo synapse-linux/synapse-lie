@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Bench and HTTP share the event release-to-credit operation — October 14, 2026
+
+The shared C17 event contract now provides `lie_job_event_ack`: it releases a
+nonterminal loan before requesting replacement output credit. Bench and HTTP
+still decide independently whether to grant credit; reactive probes retain
+their explicit status checks. The headless event contract, synthetic HTTP
+Chat/Responses contract and 25 bench contracts pass; event and HTTP checks
+also pass with ASan/UBSan. This is a lifecycle rule consolidation, not a new
+scheduler or an original-model throughput result.
+
 ## Kernel selection requires a named provider and entry — October 14, 2026
 
 The shared C17 admission rejects a supported kernel plan whose provider or

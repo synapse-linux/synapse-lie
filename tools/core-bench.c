@@ -263,8 +263,7 @@ static bool sample(lie_core *c,const lie_core_request *r,unsigned users,bool cha
                 if(!rows[i].first && e.tokens)rows[i].first=seen;
                 bool ordered=e.token_offset==rows[i].tokens;
                 rows[i].tokens+=e.tokens;rows[i].bytes+=e.bytes;
-                if(lie_job_event_release(rows[i].job,e.ticket)!=LIE_FLOW_OK||!ordered){snprintf(error,256,"core token order failure");goto done;}
-                if(e.tokens)(void)lie_job_event_request(rows[i].job,e.tokens);
+                if(lie_job_event_ack(rows[i].job,&e,ordered)!=LIE_FLOW_OK||!ordered){snprintf(error,256,"core token order failure");goto done;}
             }
             if(!rows[i].terminal)fds[count++]=(struct pollfd){lie_job_event_fd(rows[i].job),POLLIN,0};
         }

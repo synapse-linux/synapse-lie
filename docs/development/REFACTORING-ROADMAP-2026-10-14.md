@@ -75,6 +75,12 @@ does not close a phase or establish a speed change.
 | 6. Retire Gufo responsibility by responsibility | Complete the owned C17 model binder and session executor, then replace remaining Gufo reader/model, forward, sampler/template, state and vision calls. HIP/CUDA modules keep kernels, streams and launches behind a narrow C ABI. Remove an upstream call and its link dependency only after that selected end-to-end path passes its acceptance gate. | The product path performs original-weight prefill/decode, state, vision/MTP as supported and cancellation without Gufo `Model`, `Session` or whole-engine libraries. Preserve MIT SPDX/provenance for independently ported kernels. No CPU model-forward fallback. |
 | 7. Build and public contracts | Remove obsolete options/headers after callers migrate. Keep generic core headers free of Qwen/Gufo types. Simplify CMake target groups, update README, `docs/PROGRESS.md`, ABI/state/metrics contracts and build provenance. | Build graph has one source owner per feature, no stale product Gufo link, and docs describe observed behavior rather than intended behavior. |
 
+The core event contract now owns the common release-then-credit operation used
+by bench and HTTP. Each client retains the decision to grant credit, and the
+single- and multi-choice pumps still own their protocol projections. This
+removes one duplicated loan transition; it does not complete phase 2's
+terminal-publication and slow-client acceptance gates.
+
 Phase 5 source ownership: GLM session creation, weight binding, buffer
 allocation and close now live in `session_open.c`; token execution remains in
 `session.c`. Their shared layout is private to `session_state.h`. This removes
