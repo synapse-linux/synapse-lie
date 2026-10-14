@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 5
 
+## Model profile ownership
+
+`lie_model_config_load` parses an explicit YAML profile, `apply` supplies only
+fields present in it, and `resolve` canonicalizes profile-owned model, MTP and
+vision artifacts after CLI overrides. The config owns all borrowed path and ID
+strings until `lie_model_config_clear`. The shared CLI opener retains a single
+process-lifetime config for both server and canonical core bench; `--config-check`
+prints the resolved settings without model/GPU access. This is a control-plane
+contract and does not change the executor or request ABI. Legacy benchmark
+suites retain their separate argument formats.
+
 ## GLM53 provider on the current executor contract
 
 The GLM53 provider is rebuilt against executor ABI 5 and generation ABI 3.

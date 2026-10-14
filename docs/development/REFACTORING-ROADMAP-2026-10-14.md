@@ -132,10 +132,13 @@ now publishes authoritative family types and the monitor consumes them.
 The broad private header and common admission/response lifecycle remain the
 next phase 1/2 work; these slices do not complete the phase.
 
-Package B parser foundation is split into five C17 modules in
+Package B parser foundation is split into six C17 modules in
 `src/config/`, with an explicit opt-in public API. Host and sanitizer fixture
-tests pass. Bench/server CLI wiring and normalized profile equivalence remain
-open, so package B is not complete.
+tests pass. The server and canonical core bench now use the same loader and
+produce equivalent normalized settings under `--config-check`; CPU fixture
+smoke passes through both products. Package B's configuration slice is complete
+for those two clients. The default corpus-walk and other legacy suites still
+need phase 3 review, and no original-weight result is implied.
 
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was

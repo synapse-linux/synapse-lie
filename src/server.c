@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/choices.h"
 #include "lie/metrics.h"
+#include "lie/model_config.h"
 #include "lie/records.h"
 #include "lie/responses.h"
 #include "lie/state.h"
@@ -2444,6 +2445,7 @@ int main(int argc, char **argv) {
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
   bool debug_timings=false;
   bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
+  bool config_check=false;
   lie_loop_options loop_options;lie_loop_options_init(&loop_options);
   const char *model_id =
       lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
@@ -2453,6 +2455,16 @@ int main(int argc, char **argv) {
   lie_generation_policy_init(&generation_policy);
   lie_prefill_options prefill;
   lie_prefill_options_init(&prefill);
+  lie_model_config *model_config = NULL;
+  char config_error[256];
+  if (lie_model_config_cli_open(argc, argv, &model_config, config_error,
+                                sizeof(config_error)) < 0) {
+    fprintf(stderr, "Model configuration: %s\n", config_error);
+    return 2;
+  }
+  if (model_config)
+    lie_model_config_apply(model_config, &options, &prefill,
+                            &generation_policy, &model_id);
   lie_steering_model_options steering;
   lie_steering_model_options_init(&steering);
   unsigned steering_seen=0;
@@ -2480,7 +2492,7 @@ int main(int argc, char **argv) {
           "[--management-host IPv4] [--management-port N]\n  [--model "
           "FIRST-SHARD.gguf] [--model-mtp PREDICTOR.gguf --mtp-draft-tokens "
           "N] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
-          "128..1048576] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
+          "128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
@@ -2531,6 +2543,11 @@ int main(int argc, char **argv) {
           "it never fabricates an answer or EOS. Repetitions can be legitimate.");
       return 0;
     }
+    if (!strcmp(key, "--config-dir") || !strcmp(key, "--profile")) {
+      if (++i == argc) return 2;
+      continue;
+    }
+    if (!strcmp(key, "--config-check")) {config_check=true;continue;}
     if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
     if(!strcmp(key,"--debug-completions")){debug_completions=true;continue;}
     if(!strcmp(key,"--debug-loops")){debug_loops=true;continue;}
@@ -2658,6 +2675,12 @@ int main(int argc, char **argv) {
       ++i;
     }
   }
+  if (model_config && lie_model_config_resolve(model_config,
+                                               &options, config_error,
+                                               sizeof(config_error))) {
+    fprintf(stderr, "Model configuration: %s\n", config_error);
+    return 2;
+  }
   if(steering_seen&&(!steering.file||!options.model_path)){
     fputs("Directional steering requires --model and --dir-steering-file\n",stderr);return 2;
   }
@@ -2700,6 +2723,14 @@ int main(int argc, char **argv) {
           "requires complete admitted predictor state\n",
           stderr);
     return 2;
+  }
+  if (config_check) {
+    if (!model_config) {
+      fputs("--config-check requires --config-dir\n", stderr);
+      return 2;
+    }
+    return lie_model_config_print_resolved(stdout, model_config, &options,
+                                            &prefill, &generation_policy) ? 1 : 0;
   }
   server s = {0};
   s.records = lie_records_create(&record_options);

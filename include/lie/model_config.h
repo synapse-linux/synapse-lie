@@ -7,6 +7,7 @@
 #include "lie/prefill.h"
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdio.h>
 #include <stdint.h>
 
 #define LIE_CONFIG_ROOTS_MAX 16u
@@ -76,5 +77,17 @@ void lie_model_config_apply(const lie_model_config *config,
                             lie_prefill_options *prefill,
                             lie_generation_policy *generation,
                             const char **model_id);
+
+/* Shared opt-in CLI selection for bench and server. Returns 1 with a process-
+ * lifetime config, 0 when no --config-dir was requested, or -1 on error.
+ * --profile requires --config-dir; both flags may appear in either order. */
+int lie_model_config_cli_open(int argc, char *const argv[],
+                              lie_model_config **out,
+                              char *error, size_t error_capacity);
+/* Diagnostic control-plane view; performs no model load or GPU operation. */
+int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
+                                     const lie_core_options *core,
+                                     const lie_prefill_options *prefill,
+                                     const lie_generation_policy *generation);
 
 #endif

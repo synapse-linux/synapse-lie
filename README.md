@@ -6,6 +6,9 @@ The optional [GLM53 integration](docs/GLM53-CORE-INTEGRATION.md) builds both
 Its numerical profile remains opt-in and requires fresh model qualification.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)
 tracks the remaining common engine, HTTP, state and numerical-selection work.
+The server and canonical core bench now share an explicit
+[model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
+default.
 
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive

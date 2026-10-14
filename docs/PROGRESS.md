@@ -12,6 +12,15 @@ precedence and malformed YAML. Focused host and ASan/UBSan CTest pass. The next
 slice must connect both frontends to the same library and verify the resolved
 options without loading model weights.
 
+The following slice wires that library to the HTTP server and canonical
+`--suite core` benchmark. Both accept explicit `--config-dir`/`--profile`,
+preserve CLI override precedence and expose `--config-check`; matching profile
+and override outputs are byte-equivalent in the focused fixture. A synthetic
+core sample and profile-backed synthetic server start pass, as do the existing
+20 core-bench cases and no-model HTTP/monitor suite. Host and ASan/UBSan
+profile/route tests pass. The default corpus-walk suite has not been migrated,
+and this validation loads no original weights or GPU kernels.
+
 
 ## HTTP protocol routing split — October 14, 2026
 

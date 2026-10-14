@@ -1,0 +1,19 @@
+{
+  "scope": "explicit shared profile selection in server and canonical core bench",
+  "client_options": ["--config-dir", "--profile", "--config-check"],
+  "host": {
+    "profile_frontend_parity_ctest_exit": 0,
+    "profile_parser_ctest_exit": 0,
+    "legacy_core_bench_tests": 20,
+    "legacy_core_bench_exit": 0,
+    "no_model_http_monitor_exit": 0
+  },
+  "asan_ubsan": {
+    "parser_route_frontend_ctest_count": 3,
+    "ctest_exit": 0,
+    "legacy_core_bench_tests": 20,
+    "legacy_core_bench_exit": 0
+  },
+  "synthetic_model_or_gpu_evidence": false,
+  "remaining": "legacy/default benchmark suites and original-model qualification"
+}
