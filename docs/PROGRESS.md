@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Narrow HTTP telemetry view — October 14, 2026
+
+`src/http/telemetry.c` no longer includes the broad private server layout. The
+transport bridge constructs a synchronous borrowed view of the metric registry,
+worker, telemetry state and required metadata. No libuv handle or connection
+layout crosses this boundary, and the output-token policy has one shared C17
+helper for OpenAI and Actuator. The bridge is stack-only and adds no heap
+allocation or per-token dispatch.
+
+Host and ASan/UBSan builds pass. Metric/monitor parser tests and synthetic
+serving, performance-accounting and no-model monitor HTTP fixtures pass in both
+builds. LeakSanitizer is disabled because ptrace support is unavailable in the
+sandbox. No model or GPU run was made, so runtime throughput is unmeasured.
+
 ## HTTP telemetry state ownership — October 14, 2026
 
 `src/http/telemetry_state.h` now groups the HTTP metric handles, observation

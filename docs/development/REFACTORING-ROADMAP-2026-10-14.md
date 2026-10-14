@@ -165,8 +165,10 @@ Actuator's telemetry projections, publication and metric registration now
 reside in `src/http/telemetry.c`, rather than the libuv transport file. The
 module now owns a single mutable telemetry state and receives typed response,
 rejection, connection, timer and worker events from the libuv transport. It
-still sees the broad private `server` layout. Passing a narrow borrowed
-core/registry view is the next boundary before shrinking `server_internal.h`.
+now receives a narrow synchronous borrowed view through
+`src/http/telemetry_bridge.c`; the telemetry implementation no longer includes
+the private `server` layout. The remaining OpenAI and request-lifecycle modules
+still use `server_internal.h`, so shrinking that header remains open.
 
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was

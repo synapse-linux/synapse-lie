@@ -13,7 +13,7 @@ OpenAI model list and detail responses share one protocol projection.
 Actuator telemetry registration and projection are isolated from the HTTP
 transport in a C17 module. That module also owns HTTP metric handles and
 worker observation counters; the transport reports request and lifecycle
-events to it.
+events through a narrow borrowed view that does not expose libuv connections.
 Bench and server share the core's
 [queue pickup and executor timing](docs/reference/HTTP.md#per-request-executor-timings)
 snapshot; queue pickup is separate from prefill and decode work.

@@ -10,7 +10,9 @@
 #include "lie/tools.h"
 #include "lie/wire.h"
 #include "lie/worker.h"
+#include "json_text.h"
 #include "telemetry_state.h"
+#include "telemetry.h"
 #include <json-c/json.h>
 #include <llhttp.h>
 #include <stdbool.h>
@@ -113,7 +115,6 @@ struct stored_request {
   lie_job *steering_choices[LIE_CORE_JOBS]; /* Retained extra choices; record owns 0. */
 };
 
-char *lie_http_json_text(json_object *j);
 void lie_http_respond(connection *c, int code, const char *type, const char *body);
 void lie_http_error_detail(connection *c, int code, const char *key, const char *message);
 void lie_http_error_response(connection *c, int code, const char *key);

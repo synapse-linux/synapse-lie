@@ -5,7 +5,10 @@ Actuator metric registration and projections are owned by
 publication cursors and debug observation flags. `server.c` reports response,
 rejection, connection, tick and worker events through typed functions while
 retaining libuv, the registry and connection ownership. This source split does
-not change metric names, types, units or timing boundaries.
+not change metric names, types, units or timing boundaries. The telemetry
+implementation receives a synchronous borrowed view with only the registry,
+worker, observation state and metadata it reads; `telemetry_bridge.c` builds
+that view from the private server layout. No allocation is added per event.
 
 ## GLM53 metrics scope
 

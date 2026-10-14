@@ -10,6 +10,7 @@
 #include "lie/worker.h"
 #include "output_json.h"
 #include "http/server_internal.h"
+#include "http/output_policy.h"
 #include "http/actuator_api.h"
 #include "http/telemetry.h"
 #include <errno.h>
@@ -1026,11 +1027,7 @@ static void job_error(connection *c, const lie_job_info *info) {
                  info->error[0]?info->error:"inference_failed");
 }
 uint32_t lie_http_output_policy_limit(server *s) {
-  lie_generation_policy p;
-  lie_generation_policy_init(&p);
-  if (s->worker)
-    (void)lie_core_generation_policy_snapshot(s->worker, &p, NULL);
-  return p.max_output_tokens;
+  return lie_http_worker_output_policy_limit(s->worker);
 }
 bool lie_http_backend_ready(server *s) {
     if (!s->worker || s->stopping) return false;

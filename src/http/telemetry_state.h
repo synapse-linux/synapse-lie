@@ -7,7 +7,7 @@
 #include "lie/worker.h"
 #include <stdbool.h>
 #include <stdint.h>
-typedef struct {
+typedef struct lie_http_telemetry_state {
   lie_meter uptime, ready, connections_meter, rejected, tokens, http[3][3];
   lie_meter rejected_capacity, rejected_invalid, tool_errors, reasoning_tokens;
   lie_meter reasoning_diagnostics[4];

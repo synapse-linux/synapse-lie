@@ -1,72 +1,83 @@
 /* SPDX-License-Identifier: MIT */
-#include "server_internal.h"
 #include "telemetry.h"
+#include "telemetry_state.h"
+#include "json_text.h"
+#include "output_policy.h"
+#include "lie/rope.h"
+#include "lie/state.h"
 #include <stdio.h>
 #include <string.h>
 
-static void publish_diagnostics(server *, const lie_diagnostics_info *, bool);
-static void publish_loops(server *, const lie_loop_info *);
-static void publish_completions(server *, const lie_completion_info *);
-
-void lie_http_telemetry_configure(server *s, bool timings, bool pipeline,
-                                  bool loops, bool completions, bool diagnostics) {
-    s->telemetry.debug_timings = timings;
-    s->telemetry.debug_pipeline = pipeline;
-    s->telemetry.debug_loops = loops || pipeline;
-    s->telemetry.debug_completions = completions || pipeline;
-    s->telemetry.diagnostics_enabled = diagnostics;
+static bool telemetry_ready(const lie_http_telemetry_view *s) {
+    if (!s->worker || s->stopping) return false;
+    lie_worker_info info;
+    lie_worker_snapshot(s->worker, &info);
+    return info.state == LIE_READY;
 }
 
-void lie_http_telemetry_response(server *s, size_t method, int code, uint64_t started_ns) {
+static void publish_diagnostics(lie_http_telemetry_view *, const lie_diagnostics_info *, bool);
+static void publish_loops(lie_http_telemetry_view *, const lie_loop_info *);
+static void publish_completions(lie_http_telemetry_view *, const lie_completion_info *);
+
+void lie_http_telemetry_configure_view(lie_http_telemetry_view *s, bool timings, bool pipeline,
+                                  bool loops, bool completions, bool diagnostics) {
+    s->telemetry->debug_timings = timings;
+    s->telemetry->debug_pipeline = pipeline;
+    s->telemetry->debug_loops = loops || pipeline;
+    s->telemetry->debug_completions = completions || pipeline;
+    s->telemetry->diagnostics_enabled = diagnostics;
+}
+
+void lie_http_telemetry_response_view(lie_http_telemetry_view *s, size_t method, int code, uint64_t started_ns) {
     if (method >= 3) method = 2;
     const size_t status = code < 400 ? 0 : code < 500 ? 1 : 2;
-    (void)lie_timer_record(s->metrics, s->telemetry.http[method][status],
+    (void)lie_timer_record(s->metrics, s->telemetry->http[method][status],
                            (double)(lie_monotonic_ns() - started_ns) / 1e9);
 }
 
-void lie_http_telemetry_reject(server *s, lie_http_rejection reason) {
-    lie_meter meter = reason == LIE_HTTP_REJECT_INVALID ? s->telemetry.rejected_invalid
-                    : reason == LIE_HTTP_REJECT_CAPACITY ? s->telemetry.rejected_capacity
-                    : s->telemetry.rejected;
+void lie_http_telemetry_reject_view(lie_http_telemetry_view *s, lie_http_rejection reason) {
+    lie_meter meter = reason == LIE_HTTP_REJECT_INVALID ? s->telemetry->rejected_invalid
+                    : reason == LIE_HTTP_REJECT_CAPACITY ? s->telemetry->rejected_capacity
+                    : s->telemetry->rejected;
     (void)lie_counter_add(s->metrics, meter, 1);
 }
 
-void lie_http_telemetry_tool_error(server *s) {
-    (void)lie_counter_add(s->metrics, s->telemetry.tool_errors, 1);
+void lie_http_telemetry_tool_error_view(lie_http_telemetry_view *s) {
+    (void)lie_counter_add(s->metrics, s->telemetry->tool_errors, 1);
 }
 
-void lie_http_telemetry_connections(server *s, size_t active) {
-    (void)lie_gauge_set(s->metrics, s->telemetry.connections_meter, (double)active);
+void lie_http_telemetry_connections_view(lie_http_telemetry_view *s, size_t active) {
+    (void)lie_gauge_set(s->metrics, s->telemetry->connections_meter, (double)active);
 }
 
-void lie_http_telemetry_tick(server *s, uint64_t now_ns) {
-    (void)lie_gauge_set(s->metrics, s->telemetry.uptime,
+void lie_http_telemetry_tick_view(lie_http_telemetry_view *s, uint64_t now_ns) {
+    (void)lie_gauge_set(s->metrics, s->telemetry->uptime,
                         (double)(now_ns - s->started) / 1e9);
-    (void)lie_gauge_set(s->metrics, s->telemetry.ready, lie_http_backend_ready(s) ? 1 : 0);
+    (void)lie_gauge_set(s->metrics, s->telemetry->ready, telemetry_ready(s) ? 1 : 0);
     if (!s->worker) return;
     lie_worker_info info;
     lie_worker_snapshot(s->worker, &info);
-    lie_http_update_throughput(s, false);
-    if (info.generated_tokens > s->telemetry.generated_seen) {
-        (void)lie_counter_add(s->metrics, s->telemetry.tokens,
-                              (double)(info.generated_tokens - s->telemetry.generated_seen));
-        s->telemetry.generated_seen = info.generated_tokens;
+    lie_http_update_throughput_view(s, false);
+    if (info.generated_tokens > s->telemetry->generated_seen) {
+        (void)lie_counter_add(s->metrics, s->telemetry->tokens,
+                              (double)(info.generated_tokens - s->telemetry->generated_seen));
+        s->telemetry->generated_seen = info.generated_tokens;
     }
-    if (info.generated_reasoning_tokens > s->telemetry.reasoning_seen) {
-        (void)lie_counter_add(s->metrics, s->telemetry.reasoning_tokens,
-                              (double)(info.generated_reasoning_tokens - s->telemetry.reasoning_seen));
-        s->telemetry.reasoning_seen = info.generated_reasoning_tokens;
+    if (info.generated_reasoning_tokens > s->telemetry->reasoning_seen) {
+        (void)lie_counter_add(s->metrics, s->telemetry->reasoning_tokens,
+                              (double)(info.generated_reasoning_tokens - s->telemetry->reasoning_seen));
+        s->telemetry->reasoning_seen = info.generated_reasoning_tokens;
     }
     const uint64_t values[] = {info.reasoning_only_stops, info.length_in_reasoning,
                                info.length_in_answer, info.forced_reasoning_tokens};
     bool changed = false;
-    for (unsigned i = 0; i < 4; ++i) if (values[i] > s->telemetry.reasoning_diagnostics_seen[i]) {
-        (void)lie_counter_add(s->metrics, s->telemetry.reasoning_diagnostics[i],
-                              (double)(values[i] - s->telemetry.reasoning_diagnostics_seen[i]));
-        s->telemetry.reasoning_diagnostics_seen[i] = values[i];
+    for (unsigned i = 0; i < 4; ++i) if (values[i] > s->telemetry->reasoning_diagnostics_seen[i]) {
+        (void)lie_counter_add(s->metrics, s->telemetry->reasoning_diagnostics[i],
+                              (double)(values[i] - s->telemetry->reasoning_diagnostics_seen[i]));
+        s->telemetry->reasoning_diagnostics_seen[i] = values[i];
         changed = true;
     }
-    if (changed && s->telemetry.debug_timings) {
+    if (changed && s->telemetry->debug_timings) {
         printf("LIE reasoning: thought-only stops %llu | length in reasoning %llu | length in answer %llu | forced close tokens %llu | totals since core creation\n",
                (unsigned long long)values[0], (unsigned long long)values[1],
                (unsigned long long)values[2], (unsigned long long)values[3]);
@@ -74,11 +85,11 @@ void lie_http_telemetry_tick(server *s, uint64_t now_ns) {
     }
 }
 
-void lie_http_telemetry_worker_event(server *s, const lie_worker_info *info) {
+void lie_http_telemetry_worker_event_view(lie_http_telemetry_view *s, const lie_worker_info *info) {
     uint64_t settled = info->completed_requests + info->cancelled_requests + info->failed_requests;
-    lie_http_update_throughput(s, settled != s->telemetry.settled_seen || info->state == LIE_STOPPED);
-    s->telemetry.settled_seen = settled;
-    (void)lie_gauge_set(s->metrics, s->telemetry.ready, lie_http_backend_ready(s) ? 1 : 0);
+    lie_http_update_throughput_view(s, settled != s->telemetry->settled_seen || info->state == LIE_STOPPED);
+    s->telemetry->settled_seen = settled;
+    (void)lie_gauge_set(s->metrics, s->telemetry->ready, telemetry_ready(s) ? 1 : 0);
 }
 
 static const char *worker_state(lie_worker_state state) {
@@ -89,7 +100,7 @@ static const char *worker_state(lie_worker_state state) {
     }
     return "UNKNOWN";
 }
-json_object *lie_http_backend_json(server *s) {
+json_object *lie_http_backend_json_view(lie_http_telemetry_view *s) {
     if (!s->worker) return NULL;
     lie_worker_info info; lie_worker_snapshot(s->worker,&info);
     json_object *b=json_object_new_object();
@@ -109,7 +120,7 @@ json_object *lie_http_backend_json(server *s) {
     json_object_object_add(b,"context_tokens",json_object_new_int64(info.model.context_tokens));
     json_object_object_add(b,"rope_scaling",json_object_new_string(lie_rope_profile_name(info.rope_profile)));
     json_object_object_add(b, "max_output_tokens",
-                           json_object_new_int64(lie_http_output_policy_limit(s)));
+                           json_object_new_int64(lie_http_worker_output_policy_limit(s->worker)));
     json_object_object_add(b,"max_request_bytes",json_object_new_int64(LIE_CHAT_BODY_BYTES));
     json_object_object_add(b,"max_messages",json_object_new_int64(LIE_CHAT_MAX_MESSAGES));
     json_object_object_add(b,"vision",json_object_new_boolean(info.vision.max_images!=0));
@@ -201,26 +212,26 @@ static json_object *prefix_cache_json(const lie_prefix_cache_info *i,const lie_s
 }
 /* Only the core owns timing and rate arithmetic. Wall time here throttles
  * printing; it never contributes to a throughput numerator or denominator. */
-static void publish_throughput(server *s, const lie_throughput_info *info, bool force) {
+static void publish_throughput(lie_http_telemetry_view *s, const lie_throughput_info *info, bool force) {
     const lie_phase_throughput *phase[]={&info->prefill,&info->decode};
-    const lie_phase_throughput *seen[]={&s->telemetry.throughput_seen.prefill,&s->telemetry.throughput_seen.decode};
-    uint64_t now=s->telemetry.debug_timings?lie_monotonic_ns():0;
-    bool print=s->telemetry.debug_timings&&(force||!s->telemetry.debug_last_ns||
-        (now>=s->telemetry.debug_last_ns&&now-s->telemetry.debug_last_ns>=UINT64_C(1000000000)));
+    const lie_phase_throughput *seen[]={&s->telemetry->throughput_seen.prefill,&s->telemetry->throughput_seen.decode};
+    uint64_t now=s->telemetry->debug_timings?lie_monotonic_ns():0;
+    bool print=s->telemetry->debug_timings&&(force||!s->telemetry->debug_last_ns||
+        (now>=s->telemetry->debug_last_ns&&now-s->telemetry->debug_last_ns>=UINT64_C(1000000000)));
     bool printed=false;
     for(unsigned n=0;n<2;++n){
         const lie_phase_throughput *p=phase[n]; double mean=0,chunk=0;
         bool mean_valid=lie_throughput_rate(p,false,&mean);
         bool chunk_valid=lie_throughput_rate(p,true,&chunk);
         if(p->tokens>seen[n]->tokens)
-            (void)lie_counter_add(s->metrics,s->telemetry.phase_tokens[n],(double)(p->tokens-seen[n]->tokens));
+            (void)lie_counter_add(s->metrics,s->telemetry->phase_tokens[n],(double)(p->tokens-seen[n]->tokens));
         if(p->duration_ns>seen[n]->duration_ns)
-            (void)lie_counter_add(s->metrics,s->telemetry.phase_duration[n],(double)(p->duration_ns-seen[n]->duration_ns)/1e9);
-        if(mean_valid)(void)lie_gauge_set(s->metrics,s->telemetry.phase_mean[n],mean);
-        else (void)lie_gauge_unset(s->metrics,s->telemetry.phase_mean[n]);
-        if(chunk_valid)(void)lie_gauge_set(s->metrics,s->telemetry.phase_chunk[n],chunk);
-        else (void)lie_gauge_unset(s->metrics,s->telemetry.phase_chunk[n]);
-        if(print&&p->calls!=s->telemetry.debug_calls[n]){
+            (void)lie_counter_add(s->metrics,s->telemetry->phase_duration[n],(double)(p->duration_ns-seen[n]->duration_ns)/1e9);
+        if(mean_valid)(void)lie_gauge_set(s->metrics,s->telemetry->phase_mean[n],mean);
+        else (void)lie_gauge_unset(s->metrics,s->telemetry->phase_mean[n]);
+        if(chunk_valid)(void)lie_gauge_set(s->metrics,s->telemetry->phase_chunk[n],chunk);
+        else (void)lie_gauge_unset(s->metrics,s->telemetry->phase_chunk[n]);
+        if(print&&p->calls!=s->telemetry->debug_calls[n]){
             char current[64]="n/a",average[64]="n/a";
             if(chunk_valid)snprintf(current,sizeof(current),"%.2f t/s",chunk);
             if(mean_valid)snprintf(average,sizeof(average),"%.2f t/s",mean);
@@ -230,17 +241,17 @@ static void publish_throughput(server *s, const lie_throughput_info *info, bool 
             if(!n)printf(" | cached %llu%s",(unsigned long long)info->cached_tokens,
                 info->cache_count_valid?"":" (invalid count)");
             puts(" | executor time; avg since core creation");
-            s->telemetry.debug_calls[n]=p->calls;printed=true;
+            s->telemetry->debug_calls[n]=p->calls;printed=true;
         }
     }
-    s->telemetry.throughput_seen=*info;
-    if(printed){s->telemetry.debug_last_ns=now;fflush(stdout);}
+    s->telemetry->throughput_seen=*info;
+    if(printed){s->telemetry->debug_last_ns=now;fflush(stdout);}
 }
-static bool read_throughput(server *s,lie_throughput_info *info){
+static bool read_throughput(lie_http_telemetry_view *s,lie_throughput_info *info){
     lie_throughput_info_init(info);
     return s->worker&&lie_core_throughput_snapshot(s->worker,info,NULL)==LIE_OK;
 }
-void lie_http_update_throughput(server *s,bool force){
+void lie_http_update_throughput_view(lie_http_telemetry_view *s,bool force){
     lie_throughput_info info;
     if(read_throughput(s,&info))publish_throughput(s,&info,force);
     lie_loop_info loops;lie_loop_info_init(&loops);
@@ -248,7 +259,7 @@ void lie_http_update_throughput(server *s,bool force){
     lie_completion_info completions;lie_completion_info_init(&completions);
     if(s->worker&&lie_core_completion_snapshot(s->worker,&completions,NULL)==LIE_OK)
         publish_completions(s,&completions);
-    if(s->telemetry.diagnostics_enabled&&s->worker){
+    if(s->telemetry->diagnostics_enabled&&s->worker){
         lie_diagnostics_info diagnostics;lie_diagnostics_info_init(&diagnostics);
         if(lie_core_diagnostics_snapshot(s->worker,&diagnostics,NULL)==LIE_OK)
             publish_diagnostics(s,&diagnostics,force);
@@ -290,11 +301,11 @@ static void completion_counts(const lie_completion_info *i,uint64_t v[5]){
     v[0]=i->empty_open;v[1]=i->empty_closed;v[2]=i->empty_no_reasoning;
     v[3]=i->stop_token_known;v[4]=i->stop_token_unknown;
 }
-static void publish_completions(server *s,const lie_completion_info *i){
-    uint64_t v[5],old[5];completion_counts(i,v);completion_counts(&s->telemetry.completions_seen,old);
+static void publish_completions(lie_http_telemetry_view *s,const lie_completion_info *i){
+    uint64_t v[5],old[5];completion_counts(i,v);completion_counts(&s->telemetry->completions_seen,old);
     for(unsigned k=0;k<5;++k)if(v[k]>old[k])
-        (void)lie_counter_add(s->metrics,s->telemetry.completion_counters[k],(double)(v[k]-old[k]));
-    if(s->telemetry.debug_completions&&i->retired_jobs!=s->telemetry.completions_seen.retired_jobs){
+        (void)lie_counter_add(s->metrics,s->telemetry->completion_counters[k],(double)(v[k]-old[k]));
+    if(s->telemetry->debug_completions&&i->retired_jobs!=s->telemetry->completions_seen.retired_jobs){
         const lie_job_completion_info *r=&i->last;char token[32]="unavailable";
         if(r->terminal_token>=0)snprintf(token,sizeof(token),"%d",r->terminal_token);
         printf("LIE completion: job %llu | finish %s | output %u | reasoning %u (%s) | close marker %s | pending close bytes %u | answer %s | stop string %s | terminal token %s | retired total %llu; latest snapshot\n",
@@ -303,7 +314,7 @@ static void publish_completions(server *s,const lie_completion_info *i){
             r->pending_close_bytes,r->has_answer?"present":"empty",r->stop_string?"matched":"none",token,
             (unsigned long long)i->retired_jobs);fflush(stdout);
     }
-    s->telemetry.completions_seen=*i;
+    s->telemetry->completions_seen=*i;
 }
 static json_object *completions_json(const lie_completion_info *i){
     json_object *j=json_object_new_object();uint64_t values[5];completion_counts(i,values);
@@ -330,16 +341,16 @@ static void loop_values(const lie_loop_info *i,uint64_t v[6]){
     v[0]=i->observed_tokens;v[1]=i->detected_jobs;v[2]=i->episodes;
     v[3]=i->stopped_jobs;v[4]=i->reasoning_episodes;v[5]=i->answer_episodes;
 }
-static void publish_loops(server *s,const lie_loop_info *i){
-    uint64_t v[6],old[6];loop_values(i,v);loop_values(&s->telemetry.loops_seen,old);
+static void publish_loops(lie_http_telemetry_view *s,const lie_loop_info *i){
+    uint64_t v[6],old[6];loop_values(i,v);loop_values(&s->telemetry->loops_seen,old);
     for(unsigned k=0;k<6;++k)if(v[k]>old[k])
-        (void)lie_counter_add(s->metrics,s->telemetry.loop_counters[k],(double)(v[k]-old[k]));
+        (void)lie_counter_add(s->metrics,s->telemetry->loop_counters[k],(double)(v[k]-old[k]));
     uint64_t last[]={i->last.period_tokens,i->last.repetitions,i->last.end_offset-i->last.start_offset};
     for(unsigned k=0;k<3;++k){
-        if(i->episodes)(void)lie_gauge_set(s->metrics,s->telemetry.loop_last[k],(double)last[k]);
-        else (void)lie_gauge_unset(s->metrics,s->telemetry.loop_last[k]);
+        if(i->episodes)(void)lie_gauge_set(s->metrics,s->telemetry->loop_last[k],(double)last[k]);
+        else (void)lie_gauge_unset(s->metrics,s->telemetry->loop_last[k]);
     }
-    if(s->telemetry.debug_loops&&(i->episodes!=s->telemetry.loops_seen.episodes||i->stopped_jobs!=s->telemetry.loops_seen.stopped_jobs)){
+    if(s->telemetry->debug_loops&&(i->episodes!=s->telemetry->loops_seen.episodes||i->stopped_jobs!=s->telemetry->loops_seen.stopped_jobs)){
         printf("LIE token loop: job %llu | %s | period %u tokens | repetitions %u | span %llu tokens | output offsets %llu..%llu | detected at %llu | action %s | total episodes %llu; exact repetition, not a correctness verdict\n",
             (unsigned long long)i->last_job_id,i->last.reasoning?"reasoning":"answer",
             i->last.period_tokens,i->last.repetitions,(unsigned long long)last[2],
@@ -348,7 +359,7 @@ static void publish_loops(server *s,const lie_loop_info *i){
             (unsigned long long)i->episodes);
         fflush(stdout);
     }
-    s->telemetry.loops_seen=*i;
+    s->telemetry->loops_seen=*i;
 }
 static json_object *loops_json(const lie_loop_info *i){
     json_object *j=json_object_new_object(),*policy=json_object_new_object(),*last=NULL;
@@ -381,27 +392,27 @@ static void diagnostic_times(const lie_diagnostics_info *d,uint64_t values[8]){
     values[3]=d->decode_gap_ns;values[4]=d->gap_other_service_ns;values[5]=d->blocked_ns;
     values[6]=d->restore.duration_ns;values[7]=d->capture.duration_ns;
 }
-static void publish_diagnostics(server *s,const lie_diagnostics_info *d,bool force){
-    uint64_t values[8],seen[8];diagnostic_times(d,values);diagnostic_times(&s->telemetry.diagnostics_seen,seen);
-    (void)lie_gauge_set(s->metrics,s->telemetry.diagnostic_enabled,d->enabled?1:0);
-    (void)lie_gauge_set(s->metrics,s->telemetry.diagnostic_valid,d->valid?1:0);
+static void publish_diagnostics(lie_http_telemetry_view *s,const lie_diagnostics_info *d,bool force){
+    uint64_t values[8],seen[8];diagnostic_times(d,values);diagnostic_times(&s->telemetry->diagnostics_seen,seen);
+    (void)lie_gauge_set(s->metrics,s->telemetry->diagnostic_enabled,d->enabled?1:0);
+    (void)lie_gauge_set(s->metrics,s->telemetry->diagnostic_valid,d->valid?1:0);
     for(unsigned i=0;i<8;++i)if(values[i]>seen[i])
-        (void)lie_counter_add(s->metrics,s->telemetry.diagnostic_time[i],(double)(values[i]-seen[i])/1e9);
+        (void)lie_counter_add(s->metrics,s->telemetry->diagnostic_time[i],(double)(values[i]-seen[i])/1e9);
     for(unsigned i=0;i<4;++i){
-        const lie_phase_throughput *p=&d->prefill_sizes[i],*old=&s->telemetry.diagnostics_seen.prefill_sizes[i];
+        const lie_phase_throughput *p=&d->prefill_sizes[i],*old=&s->telemetry->diagnostics_seen.prefill_sizes[i];
         uint64_t v[]={p->calls,p->tokens,p->duration_ns},o[]={old->calls,old->tokens,old->duration_ns};
         for(unsigned k=0;k<3;++k)if(v[k]>o[k])
-            (void)lie_counter_add(s->metrics,s->telemetry.diagnostic_bucket[i][k],(double)(v[k]-o[k])/(k==2?1e9:1));
+            (void)lie_counter_add(s->metrics,s->telemetry->diagnostic_bucket[i][k],(double)(v[k]-o[k])/(k==2?1e9:1));
     }
     for(unsigned i=0;i<2;++i){
-        const lie_phase_throughput *p=&d->prefill_shapes[i],*old=&s->telemetry.diagnostics_seen.prefill_shapes[i];
+        const lie_phase_throughput *p=&d->prefill_shapes[i],*old=&s->telemetry->diagnostics_seen.prefill_shapes[i];
         uint64_t v[]={p->calls,p->tokens,p->duration_ns},o[]={old->calls,old->tokens,old->duration_ns};
         for(unsigned k=0;k<3;++k)if(v[k]>o[k])
-            (void)lie_counter_add(s->metrics,s->telemetry.diagnostic_shape[i][k],(double)(v[k]-o[k])/(k==2?1e9:1));
+            (void)lie_counter_add(s->metrics,s->telemetry->diagnostic_shape[i][k],(double)(v[k]-o[k])/(k==2?1e9:1));
     }
-    uint64_t now=s->telemetry.debug_pipeline?lie_monotonic_ns():0,calls=d->prefill.calls+d->decode.calls;
-    if(s->telemetry.debug_pipeline&&d->enabled&&calls!=s->telemetry.pipeline_calls&&
-       (force||!s->telemetry.pipeline_last_ns||now-s->telemetry.pipeline_last_ns>=UINT64_C(1000000000))){
+    uint64_t now=s->telemetry->debug_pipeline?lie_monotonic_ns():0,calls=d->prefill.calls+d->decode.calls;
+    if(s->telemetry->debug_pipeline&&d->enabled&&calls!=s->telemetry->pipeline_calls&&
+       (force||!s->telemetry->pipeline_last_ns||now-s->telemetry->pipeline_last_ns>=UINT64_C(1000000000))){
         printf("LIE pipeline: owner other %.6f s | active wait %.6f s | decode gaps %.6f s (other executor %.6f s) | output blocked %.6f s | restore %.6f s | checkpoint %.6f s | %s; gaps/blocking overlap\n",
             (double)values[0]/1e9,(double)values[1]/1e9,(double)values[3]/1e9,
             (double)values[4]/1e9,(double)values[5]/1e9,(double)values[6]/1e9,(double)values[7]/1e9,d->valid?"enabled-interval totals":"INVALID timing");
@@ -413,9 +424,9 @@ static void publish_diagnostics(server *s,const lie_diagnostics_info *d,bool for
         for(unsigned i=0;i<2;++i){const lie_phase_throughput *p=&d->prefill_shapes[i];double rate=0;
             if(lie_throughput_rate(p,false,&rate))printf("LIE prefill %s: %llu calls | %llu tokens | %.6f s | avg %.2f t/s\n",
                 diagnostic_shapes[i],(unsigned long long)p->calls,(unsigned long long)p->tokens,(double)p->duration_ns/1e9,rate);}
-        s->telemetry.pipeline_last_ns=now;s->telemetry.pipeline_calls=calls;fflush(stdout);
+        s->telemetry->pipeline_last_ns=now;s->telemetry->pipeline_calls=calls;fflush(stdout);
     }
-    s->telemetry.diagnostics_seen=*d;
+    s->telemetry->diagnostics_seen=*d;
 }
 static json_object *diagnostics_json(const lie_diagnostics_info *d){
     json_object *j=json_object_new_object();
@@ -442,11 +453,11 @@ static json_object *diagnostics_json(const lie_diagnostics_info *d){
     for(unsigned i=0;i<2;++i)json_object_object_add(shapes,diagnostic_shapes[i],phase_throughput_json(&d->prefill_shapes[i]));
     json_object_object_add(j,"prefill_shapes",shapes);return j;
 }
-char *lie_http_llm_json(server *s) {
+char *lie_http_llm_json_view(lie_http_telemetry_view *s) {
     json_object *j=json_object_new_object();
     json_object_object_add(j,"schema",json_object_new_string("synapse-lie.llm.v1"));
-    json_object_object_add(j,"ready",json_object_new_boolean(lie_http_backend_ready(s)));
-    json_object_object_add(j,"backend",lie_http_backend_json(s));
+    json_object_object_add(j,"ready",json_object_new_boolean(telemetry_ready(s)));
+    json_object_object_add(j,"backend",lie_http_backend_json_view(s));
     json_object *scheduler=NULL;
     if (s->worker) {
         lie_worker_info info; lie_worker_snapshot(s->worker,&info);
@@ -496,24 +507,24 @@ char *lie_http_llm_json(server *s) {
     for (size_t i=0;i<sizeof(unknown)/sizeof(*unknown);++i) json_object_object_add(j,unknown[i],NULL);
     return lie_http_json_text(j);
 }
-bool lie_http_init_metrics(server *s) {
+bool lie_http_init_metrics_view(lie_http_telemetry_view *s) {
     lie_metric_spec spec = {"runtime.uptime", "Runtime uptime", "seconds", LIE_GAUGE, NULL, 0};
-    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry.uptime)) return false;
+    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry->uptime)) return false;
     spec = (lie_metric_spec){"runtime.ready", "Model and executor ready", NULL, LIE_GAUGE, NULL, 0};
-    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry.ready)) return false;
+    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry->ready)) return false;
     spec = (lie_metric_spec){"http.connections.active", "Open HTTP connections", NULL, LIE_GAUGE, NULL, 0};
-    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry.connections_meter)) return false;
+    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry->connections_meter)) return false;
     spec = (lie_metric_spec){"llm.requests.rejected", "Requests refused before inference", NULL, LIE_COUNTER, NULL, 0};
     lie_tag tag = {"reason", "backend_unavailable"};
-    if (lie_metrics_register(s->metrics, &spec, &tag, 1, &s->telemetry.rejected)) return false;
+    if (lie_metrics_register(s->metrics, &spec, &tag, 1, &s->telemetry->rejected)) return false;
     tag.value="queue_full";
-    if (lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry.rejected_capacity)) return false;
+    if (lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry->rejected_capacity)) return false;
     tag.value="invalid_request";
-    if (lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry.rejected_invalid)) return false;
+    if (lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry->rejected_invalid)) return false;
     spec = (lie_metric_spec){"llm.responses.tool_errors", "Completed model outputs rejected by tool protocol validation", NULL, LIE_COUNTER, NULL, 0};
-    if (lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry.tool_errors)) return false;
+    if (lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->tool_errors)) return false;
     spec = (lie_metric_spec){"llm.tokens.generated", "Confirmed generated tokens", "tokens", LIE_COUNTER, NULL, 0};
-    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry.tokens)) return false;
+    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry->tokens)) return false;
     spec = (lie_metric_spec){
         "llm.tokens.reasoning",
         "Confirmed generated tokens selected in reasoning frames",
@@ -521,7 +532,7 @@ bool lie_http_init_metrics(server *s) {
         LIE_COUNTER,
         NULL,
         0};
-    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry.reasoning_tokens))
+    if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry->reasoning_tokens))
       return false;
     const char *diagnostic_names[] = {"llm.responses.reasoning_only", "llm.responses.length_reasoning",
         "llm.responses.length_answer", "llm.tokens.reasoning_forced"};
@@ -530,19 +541,19 @@ bool lie_http_init_metrics(server *s) {
         "Confirmed forced reasoning-close tokens, included in generated tokens"};
     for (unsigned i = 0; i < 4; ++i) {
       spec = (lie_metric_spec){diagnostic_names[i], diagnostic_help[i], NULL, LIE_COUNTER, NULL, 0};
-      if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry.reasoning_diagnostics[i])) return false;
+      if (lie_metrics_register(s->metrics, &spec, NULL, 0, &s->telemetry->reasoning_diagnostics[i])) return false;
     }
     const char *loop_names[]={"llm.loop.tokens","llm.loop.jobs","llm.loop.episodes","llm.loop.stopped","llm.loop.reasoning","llm.loop.answer"};
     const char *loop_help[]={"Accepted output IDs observed for exact repetition","Jobs with a suspected token loop","Distinct consecutive repetition episodes","Jobs cancelled by explicit loop stop policy","Episodes detected during reasoning","Episodes detected during answer"};
     for(unsigned i=0;i<6;++i){
       spec=(lie_metric_spec){loop_names[i],loop_help[i],NULL,LIE_COUNTER,NULL,0};
-      if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry.loop_counters[i]))return false;
+      if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->loop_counters[i]))return false;
     }
     const char *loop_gauges[]={"llm.loop.last.period","llm.loop.last.repetitions","llm.loop.last.tokens"};
     for(unsigned i=0;i<3;++i){
       spec=(lie_metric_spec){loop_gauges[i],"Latest detected exact repetition; absent before first hit",NULL,LIE_GAUGE,NULL,0};
-      if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry.loop_last[i])||
-         lie_gauge_unset(s->metrics,s->telemetry.loop_last[i]))return false;
+      if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->loop_last[i])||
+         lie_gauge_unset(s->metrics,s->telemetry->loop_last[i]))return false;
     }
     for(unsigned n=0;n<2;++n){
         const char *phase=n?"decode":"prefill";
@@ -551,7 +562,7 @@ bool lie_http_init_metrics(server *s) {
             "Completed executor call time; shared batch duration counted once",
             "Total confirmed tokens / total executor time since core creation",
             "Confirmed tokens / executor time in the current service chunk"};
-        lie_meter *meter[]={&s->telemetry.phase_tokens[n],&s->telemetry.phase_duration[n],&s->telemetry.phase_mean[n],&s->telemetry.phase_chunk[n]};
+        lie_meter *meter[]={&s->telemetry->phase_tokens[n],&s->telemetry->phase_duration[n],&s->telemetry->phase_mean[n],&s->telemetry->phase_chunk[n]};
         const char *unit[]={"tokens","seconds","tokens_per_second","tokens_per_second"};
         for(unsigned k=0;k<4;++k){
             char name[64];snprintf(name,sizeof(name),"llm.%s.%s",phase,suffix[k]);
@@ -561,36 +572,36 @@ bool lie_http_init_metrics(server *s) {
         }
     }
     spec=(lie_metric_spec){"llm.diagnostic.enabled","Optional shared core diagnostics enabled","",LIE_GAUGE,NULL,0};
-    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry.diagnostic_enabled))return false;
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->diagnostic_enabled))return false;
     spec=(lie_metric_spec){"llm.diagnostic.valid","Shared diagnostic clocks and counters remain exact","",LIE_GAUGE,NULL,0};
-    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry.diagnostic_valid))return false;
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->diagnostic_valid))return false;
     for(unsigned i=0;i<8;++i){
         spec=(lie_metric_spec){"llm.diagnostic.time","Completed enabled intervals; per-job gaps and blocking overlap","seconds",LIE_COUNTER,NULL,0};
         lie_tag phase={"phase",pipeline_phase_names[i]};
-        if(lie_metrics_register(s->metrics,&spec,&phase,1,&s->telemetry.diagnostic_time[i]))return false;}
+        if(lie_metrics_register(s->metrics,&spec,&phase,1,&s->telemetry->diagnostic_time[i]))return false;}
     for(unsigned i=0;i<4;++i)for(unsigned k=0;k<3;++k){
         const char *names[]={"llm.diagnostic.prefill.calls","llm.diagnostic.prefill.tokens","llm.diagnostic.prefill.duration"};
         spec=(lie_metric_spec){names[k],"Prefill grouped by new input size per executor call",k==2?"seconds":k==1?"tokens":"calls",LIE_COUNTER,NULL,0};
         lie_tag tag={"input_tokens",diagnostic_buckets[i]};
-        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry.diagnostic_bucket[i][k]))return false;
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry->diagnostic_bucket[i][k]))return false;
     }
     for(unsigned i=0;i<5;++i){
         spec=(lie_metric_spec){"llm.completion.observations","Natural-stop observations from the shared core","responses",LIE_COUNTER,NULL,0};
         lie_tag tag={"kind",completion_kinds[i]};
-        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry.completion_counters[i]))return false;
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry->completion_counters[i]))return false;
     }
     for(unsigned i=0;i<2;++i)for(unsigned k=0;k<3;++k){
         const char *names[]={"llm.diagnostic.prefill_shape.calls","llm.diagnostic.prefill_shape.tokens","llm.diagnostic.prefill_shape.duration"};
         spec=(lie_metric_spec){names[k],"Prefill grouped by configured full chunk versus remainder",k==2?"seconds":k==1?"tokens":"calls",LIE_COUNTER,NULL,0};
         lie_tag tag={"shape",diagnostic_shapes[i]};
-        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry.diagnostic_shape[i][k]))return false;
+        if(lie_metrics_register(s->metrics,&spec,&tag,1,&s->telemetry->diagnostic_shape[i][k]))return false;
     }
     double buckets[] = {.001, .01, .1, 1, 5};
     spec = (lie_metric_spec){"http.server.requests", "Connection acceptance to response enqueue; not write completion", "seconds", LIE_TIMER, buckets, 5};
     const char *methods[] = {"GET", "POST", "OTHER"}, *statuses[] = {"2xx", "4xx", "5xx"};
     for (size_t m = 0; m < 3; ++m) for (size_t st = 0; st < 3; ++st) {
         lie_tag tags[] = {{"method", methods[m]}, {"status", statuses[st]}};
-        if (lie_metrics_register(s->metrics, &spec, tags, 2, &s->telemetry.http[m][st])) return false;
+        if (lie_metrics_register(s->metrics, &spec, tags, 2, &s->telemetry->http[m][st])) return false;
     }
     return true;
 }
