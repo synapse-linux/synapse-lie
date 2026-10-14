@@ -1,30 +1,32 @@
 /* SPDX-License-Identifier: MIT */
 #include "stored_admission.h"
-#include "server_internal.h"
 #include "stored_lifecycle.h"
 #include "stored_job_attach.h"
 #include "stored_record_prepare.h"
 #include "stored_request_internal.h"
+#include "lie/metrics.h"
 #include <stdlib.h>
 
-void lie_http_stored_abort(connection *c) {
-  if (!c->request.stored)
+void lie_http_stored_abort(const lie_http_stored_admission_view *view) {
+  lie_http_request_state *state = view->request;
+  if (!state->stored)
     return;
-  lie_records_delete(c->owner->records, c->request.request_id);
-  lie_http_stored_dispose(c->request.stored);
-  c->request.stored = NULL;
-  c->request.stored_options = NULL;
-  c->request.stored_store = false;
-  c->request.stored_background = false;
-  if (c->request.record)
-    lie_record_release(c->request.record);
-  c->request.record = NULL;
+  lie_records_delete(view->records, state->request_id);
+  lie_http_stored_dispose(state->stored);
+  state->stored = NULL;
+  state->stored_options = NULL;
+  state->stored_store = false;
+  state->stored_background = false;
+  if (state->record)
+    lie_record_release(state->record);
+  state->record = NULL;
 }
 
-bool lie_http_stored_prepare(connection *c, lie_chat_request *request,
+bool lie_http_stored_prepare(const lie_http_stored_admission_view *view,
+                             lie_chat_request *request,
                              lie_core_request *input,
                              const lie_generation_policy *policy) {
-  server *s = c->owner;
+  lie_http_request_state *state = view->request;
   stored_request *stored = calloc(1, sizeof(*stored));
   if (!stored)
     return false;
@@ -32,47 +34,47 @@ bool lie_http_stored_prepare(connection *c, lie_chat_request *request,
   lie_record *record = NULL;
   json_object *options = NULL;
   if (!lie_http_stored_record_prepare(
-          s->records, s->worker, c->request.request_id, c->request.created, c->request.responses,
-          request, input, policy, &record, &options)) {
+          view->records, view->worker, state->request_id, state->created,
+          state->responses, request, input, policy, &record, &options)) {
     free(stored);
     return false;
   }
-  stored->owner = s;
+  stored->owner = view->owner;
   stored->record = record;
-  stored->responses = c->request.responses;
+  stored->responses = state->responses;
   stored->store = request->store;
   stored->background = request->background;
   stored->choices = request->choices;
   stored->options = options;
-  stored->foreground = c;
-  stored->next = s->stored;
-  s->stored = stored;
-  c->request.stored = stored;
-  c->request.stored_options = stored->options;
-  c->request.stored_store = stored->store;
-  c->request.stored_background = stored->background;
-  c->request.record = lie_records_get(s->records, c->request.request_id, c->request.created);
-  if (!c->request.record) {
-    lie_http_stored_abort(c);
+  stored->foreground = view->foreground;
+  stored->next = *view->stored_head;
+  *view->stored_head = stored;
+  state->stored = stored;
+  state->stored_options = stored->options;
+  state->stored_store = stored->store;
+  state->stored_background = stored->background;
+  state->record = lie_records_get(view->records, state->request_id, state->created);
+  if (!state->record) {
+    lie_http_stored_abort(view);
     return false;
   }
   return true;
 }
 
-bool lie_http_stored_attach(connection *c) {
-  stored_request *stored = c->request.stored;
+bool lie_http_stored_attach(const lie_http_stored_admission_view *view) {
+  lie_http_request_state *state = view->request;
+  stored_request *stored = state->stored;
   if (!stored)
     return true;
-  server *s = c->owner;
-  const lie_http_stored_job_view view = {
+  const lie_http_stored_job_view job_view = {
       .record = stored->record,
-      .job = &c->request.job,
-      .choices = &c->request.choices,
-      .choice_count = c->request.choice_count,
-      .steering_enabled = s->steering_enabled,
+      .job = &state->job,
+      .choices = &state->choices,
+      .choice_count = state->choice_count,
+      .steering_enabled = view->steering_enabled,
       .steering_choices = stored->steering_choices};
-  if (!lie_http_stored_attach_job(&view)) {
-    lie_http_stored_abort(c);
+  if (!lie_http_stored_attach_job(&job_view)) {
+    lie_http_stored_abort(view);
     return false;
   }
   return true;

@@ -3,6 +3,7 @@
 #include "openai_route_api.h"
 #include "openai_stored.h"
 #include "openai_admission.h"
+#include "stored_admission.h"
 #include "lie/model_config.h"
 
 lie_http_admission_view lie_http_openai_admission_borrow(connection *c) {
@@ -16,6 +17,19 @@ lie_http_admission_view lie_http_openai_admission_borrow(connection *c) {
       .instance = s->instance,
       .worker = s->worker,
       .request_counter = &s->request_counter,
+  };
+}
+
+lie_http_stored_admission_view lie_http_stored_admission_borrow(connection *c) {
+  server *s = c->owner;
+  return (lie_http_stored_admission_view){
+      .owner = s,
+      .foreground = c,
+      .stored_head = &s->stored,
+      .request = &c->request,
+      .records = s->records,
+      .worker = s->worker,
+      .steering_enabled = s->steering_enabled,
   };
 }
 
