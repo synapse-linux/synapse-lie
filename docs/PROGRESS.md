@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Stored OpenAI routes borrow a lifecycle-owned view — October 14, 2026
+
+The stored retrieve, steering, cancellation, history, metadata and list routes
+now use a borrowed route view instead of including the mutable
+`stored_request` layout. Metadata replacement is performed by the stored
+lifecycle owner. The view is taken on the server's libuv thread and adds no
+per-token or GPU dispatch work. This narrows the HTTP ownership boundary but
+does not yet make the entire connection private to the transport.
+
+The stored, generation-state, semantic-event and stop contracts pass 4/4 in
+both Release and ASan/UBSan builds. Commands and exits are retained in local
+`evidence/stored-route-boundary-20261014/validation.json`. This is the first
+source slice after the matched `corpus-walk-v2` checkpoint.
+
 ## Matched checkpoint after two stored-HTTP slices — October 14, 2026
 
 The Q2 checkpoint uses the authoritative historical `corpus-walk-v2`, not the

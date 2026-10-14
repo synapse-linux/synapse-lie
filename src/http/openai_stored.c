@@ -3,7 +3,6 @@
 #include "openai_steering.h"
 #include "server_internal.h"
 #include "stored_lifecycle.h"
-#include "stored_request_internal.h"
 #include "url.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -37,6 +36,8 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
       lie_http_error_response(c, 404, "response_not_found");
       return true;
     }
+    lie_http_stored_route_view stored;
+    lie_http_stored_route_snapshot(r, &stored);
     const char *tail = prefix + n;
     if ((!strcmp(tail, "/steering") || !strncmp(tail, "/steering/", 10)) &&
         !query &&
@@ -66,9 +67,9 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
           .body = c->body,
           .body_size = c->body_size,
           .steering_enabled = s->steering_enabled,
-          .choices = r->choices,
-          .record = r->record,
-          .steering_choices = r->steering_choices,
+          .choices = stored.choices,
+          .record = stored.record,
+          .steering_choices = stored.steering_choices,
       };
       lie_http_stored_steering(c, &steering, id, choice, explicit_choice);
       return true;
@@ -99,11 +100,11 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
         c->buffer_tool_turn = input->chat.tool_count ||
                               input->tool_choice != LIE_TOOLS_AUTO ||
                               (input->stop_count && input->generation.logprobs);
-        c->wire_options = json_object_get(r->options);
+        c->wire_options = json_object_get(stored.options);
         json_object_object_add(c->wire_options, "store",
-                               json_object_new_boolean(r->store));
+                               json_object_new_boolean(stored.store));
         json_object_object_add(c->wire_options, "background",
-                               json_object_new_boolean(r->background));
+                               json_object_new_boolean(stored.background));
         lie_http_pump_replay(c);
         return true;
       }
@@ -128,13 +129,13 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
     }
     if (responses && !strcmp(tail, "/cancel") &&
         c->parser.method == HTTP_POST && !query) {
-      if (!lie_record_cancel(r->record)) {
+      if (!lie_record_cancel(stored.record)) {
         lie_http_error_response(c, 400, "response_not_background");
         return true;
       }
       c->record = lie_records_get(s->records, id, (int64_t)time(NULL));
       c->await_cancel = true;
-      lie_record_pump(r->record);
+      lie_record_pump(stored.record);
       lie_http_pump_job(c);
       return true;
     }
@@ -142,11 +143,11 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
          (!responses && !strcmp(tail, "/messages"))) &&
         c->parser.method == HTTP_GET) {
       json_object *instructions = NULL;
-      json_object_object_get_ex(r->options, "instructions", &instructions);
+      json_object_object_get_ex(stored.options, "instructions", &instructions);
       json_object *items =
-          responses ? lie_response_input_items(lie_record_input(r->record),
+          responses ? lie_response_input_items(lie_record_input(stored.record),
                                                instructions ? 1 : 0)
-                    : lie_chat_history_json(lie_record_input(r->record));
+                    : lie_chat_history_json(lie_record_input(stored.record));
       if (!items) {
         lie_http_error_response(c, 500, "history_unavailable");
         return true;
@@ -202,7 +203,7 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
         lie_http_error_response(c, 400, "invalid_metadata");
         return true;
       }
-      json_object_object_add(r->options, "metadata", json_object_get(metadata));
+      lie_http_stored_set_metadata(r, metadata);
       json_object_put(j);
       char *body = lie_http_json_text(lie_http_stored_object(r));
       lie_http_respond(c, 200, "application/json", body);
@@ -214,16 +215,20 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
   }
   if (!strcmp(c->url, "/v1/chat/completions") && c->parser.method == HTTP_GET) {
     json_object *items = json_object_new_array();
-    for (stored_request *r = s->stored; r; r = r->next)
-      if (!r->responses) {
+    for (stored_request *r = s->stored; r;) {
+      lie_http_stored_route_view stored;
+      lie_http_stored_route_snapshot(r, &stored);
+      if (!stored.responses) {
         lie_record_view v;
-        lie_record_snapshot(r->record, &v);
+        lie_record_snapshot(stored.record, &v);
         if (lie_http_stored_find(s, v.id, false)) {
           json_object *o = lie_http_stored_object(r);
           if (o)
             json_object_array_add(items, o);
         }
       }
+      r = stored.next;
+    }
     json_object *ordered = json_object_new_array();
     size_t count = json_object_array_length(items);
     for (size_t i = 0; i < count; ++i)

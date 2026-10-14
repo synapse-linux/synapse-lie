@@ -21,6 +21,23 @@ stored_request *lie_http_stored_find(server *s, const char *id,
   }
   return NULL;
 }
+void lie_http_stored_route_snapshot(stored_request *r,
+                                    lie_http_stored_route_view *out) {
+  *out = (lie_http_stored_route_view){
+      .next = r->next,
+      .record = r->record,
+      .options = r->options,
+      .steering_choices = r->steering_choices,
+      .choices = r->choices,
+      .responses = r->responses,
+      .store = r->store,
+      .background = r->background,
+  };
+}
+void lie_http_stored_set_metadata(stored_request *r,
+                                  json_object *metadata) {
+  json_object_object_add(r->options, "metadata", json_object_get(metadata));
+}
 bool lie_http_stored_history(stored_request *r, lie_core_request *out,
                              void **storage) {
   return r && lie_record_history(r->record, out, storage);

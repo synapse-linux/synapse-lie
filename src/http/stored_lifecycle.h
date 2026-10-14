@@ -2,15 +2,31 @@
 #ifndef LIE_HTTP_STORED_LIFECYCLE_H
 #define LIE_HTTP_STORED_LIFECYCLE_H
 #include "lie/core.h"
+#include "lie/records.h"
+#include "lie/worker.h"
 #include <json-c/json.h>
 #include <stdbool.h>
 #include <stdint.h>
 struct server;
 struct stored_request;
+/* Borrowed only during one stored-route call on the server's libuv thread.
+ * The lifecycle retains the record, options and steering jobs. */
+typedef struct {
+  struct stored_request *next;
+  lie_record *record;
+  json_object *options;
+  lie_job *const *steering_choices;
+  unsigned choices;
+  bool responses, store, background;
+} lie_http_stored_route_view;
 /* The server owns each stored request; these operations run on its libuv loop.
  */
 struct stored_request *lie_http_stored_find(struct server *s, const char *id,
                                             bool responses);
+void lie_http_stored_route_snapshot(struct stored_request *r,
+                                    lie_http_stored_route_view *out);
+void lie_http_stored_set_metadata(struct stored_request *r,
+                                  json_object *metadata);
 /* Borrow completed record history; the caller frees *storage. */
 bool lie_http_stored_history(struct stored_request *r, lie_core_request *out,
                              void **storage);
