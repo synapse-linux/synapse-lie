@@ -1687,7 +1687,10 @@ lie_status lie_cuda_qwen4exp_runtime_cohort_sampling_begin(
         lie_cuda_qwen_state_status state={0};
         s=lie_cuda_qwen_state_snapshot(r->cohort_states[i],&state,e);
         if(s!=LIE_OK)return s;
-        if(state.phase!=LIE_QWEN_STATE_READY||
+        /* Cohort acceptance retires each State to IDLE; READY is the
+         * pre-commit frontier and must not authorize sampling. */
+        if(state.phase!=LIE_QWEN_STATE_IDLE||state.rows||
+           r->cohort_tickets[i].owner!=r->cohort_states[i]||
            state.generation!=r->cohort_tickets[i].generation||
            r->cohort_slots[i]>=r->state_slots)
             return fail(e,LIE_INVALID,"Qwen4Exp cohort sampling State is not the accepted physical slot");

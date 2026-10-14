@@ -670,8 +670,11 @@ now reserve rows*4 bytes before tables are attached; both workspace fixtures
 pass normally and with ASan/UBSan. R32 passes those QSA checks, then reaches a PLE phase mismatch:
 bootstrap selected PREFILL for multiple rows and cohort binding omitted the
 DECODE assignment. The staged binder now sets the phase; host red/green and
-ASan/UBSan pass. GPU confirmation remains pending. C2/C4/C8 are unqualified
-and SP18 stays open.
+ASan/UBSan pass. R33 reaches sampling after forward/acceptance, then rejects
+State READY versus post-commit IDLE. Sampling now requires retired IDLE,
+zero pending rows and matching owner/generation. The existing acceptance
+fixture passes; the changed runtime guard awaits GPU confirmation. C2/C4/C8
+are unqualified and SP18 stays open.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

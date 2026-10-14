@@ -2,6 +2,21 @@
 
 # Development progress
 
+## SP18 sample only retired cohort States — October 14, 2026
+
+R33 builds1bb574d6 and reaches cohort sampling after forward and acceptance.
+Sampling rejects `State is not the accepted physical slot`: it required State
+READY, but commit retires each State to IDLE with rows=0 while the runtime
+itself becomes READY. The guard now requires IDLE, zero pending rows, matching
+ticket owner/generation and valid physical slot; pre-commit READY is rejected.
+
+The existing cohort acceptance fixture passes normally and with ASan/UBSan
+(LSan disabled as documented); it verifies the acceptance lifecycle but does
+not execute this CUDA runtime sampling guard. CUDA/model confirmation of the
+changed guard is pending. R33 runner exit1, postflight exit0; resources and
+original lease released, C4/C8 not run. No speed or SP18 closure claim.
+Evidence: `evidence/qwen38-ds4-cohort-phase-20261014-r33/analysis.json`.
+
 ## SP18 explicit PLE decode phase for cohorts — October 14, 2026
 
 R32 builds9f141f16 and passes canonical QSA cache/pooling checks. C2 reaches
