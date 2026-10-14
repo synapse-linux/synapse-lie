@@ -9,6 +9,9 @@ tracks the remaining common engine, HTTP, state and numerical-selection work.
 The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.
+Bench and server share the core's
+[queue pickup and executor timing](docs/reference/HTTP.md#per-request-executor-timings)
+snapshot; queue pickup is separate from prefill and decode work.
 
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive

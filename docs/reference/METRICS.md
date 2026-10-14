@@ -127,6 +127,13 @@ equal the prefill ledger; a remainder does not identify why a boundary occurred.
 Prefill timing begins after metadata/trace publication and ends immediately
 after the executor returns. The earlier timer included the pre-call lock and
 trace; no numerical throughput improvement is implied by correcting that scope.
+Each job also records a separate monotonic admission-to-first-worker-step
+duration. `queue_timing_valid` and `queue_ns` are in core snapshots and
+direct core benchmark job rows; successful Chat timing JSON projects
+`queue_admission_ms`. This is pickup latency, not the full wait for an
+available model slot. It is excluded from executor PP/TG and has no GPU event
+interpretation. A failed or regressing queue clock leaves the request running
+and publishes a null queue duration.
 
 `owner_other_ns` measures completed owner-turn wall time outside the separately
 timed PP/TG/restore/capture calls. It includes preparation, token rendering,

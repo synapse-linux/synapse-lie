@@ -15,9 +15,14 @@
 
 enum clock_fault { NONE, START_ERROR, END_ERROR, BACKWARD, BAD_NSEC, NEGATIVE_SEC,
                    CLOCK_OVERFLOW, SUM_OVERFLOW };
+enum queue_clock_fault { QUEUE_NONE, QUEUE_ADMISSION_ERROR, QUEUE_START_ERROR,
+                         QUEUE_BACKWARD };
 static enum clock_fault fault;
+static enum queue_clock_fault queue_fault;
 static atomic_uint reads;
 static atomic_uint_fast64_t ticks;
+static atomic_uint queue_reads;
+static atomic_uint_fast64_t queue_ticks;
 static uint64_t stride=1000000;
 int __wrap_clock_gettime(clockid_t clock, struct timespec *out);
 int __wrap_clock_gettime(clockid_t clock, struct timespec *out) {
@@ -33,9 +38,20 @@ int __wrap_clock_gettime(clockid_t clock, struct timespec *out) {
     if (fault==CLOCK_OVERFLOW && !n) out->tv_sec=(time_t)(UINT64_MAX/1000000000+1);
     return 0;
 }
+bool __wrap_lie_core_queue_clock_ns(uint64_t *out) {
+    unsigned n=atomic_fetch_add(&queue_reads,1);
+    uint64_t t=atomic_fetch_add(&queue_ticks,stride);
+    if ((queue_fault==QUEUE_ADMISSION_ERROR && !n) ||
+        (queue_fault==QUEUE_START_ERROR && n==1))
+        return false;
+    if (queue_fault==QUEUE_BACKWARD && n==1) t=0;
+    *out=t; return true;
+}
 static void pause_short(void) { struct timespec t={0,1000000}; nanosleep(&t,NULL); }
 static lie_worker *start(enum clock_fault f, uint64_t step) {
-    fault=f; stride=step; atomic_store(&ticks,1000000); atomic_store(&reads,0);
+    fault=f; queue_fault=QUEUE_NONE; stride=step;
+    atomic_store(&ticks,1000000); atomic_store(&reads,0);
+    atomic_store(&queue_ticks,100000000); atomic_store(&queue_reads,0);
     lie_worker_options opts={.model_path=":fixture:",.context=1024,.chunk=2,.max_active=1};
     lie_worker *w=lie_worker_create(&opts); assert(w);
     for (unsigned i=0;i<3000;++i) {
@@ -87,6 +103,12 @@ static void wire_timing(const lie_job_info *i, bool valid, bool zero) {
     json_object *j=json_tokener_parse(text), *t, *v;
     assert(j && json_object_object_get_ex(j,"lie_timings",&t));
     assert(json_object_object_get_ex(t,"valid",&v) && json_object_get_boolean(v)==valid);
+    assert(json_object_object_get_ex(t,"queue_timing_valid",&v) &&
+           json_object_get_boolean(v)==i->queue_timing_valid);
+    if (i->queue_timing_valid) {
+        assert(json_object_object_get_ex(t,"queue_admission_ms",&v) &&
+               json_object_get_double(v)==(double)i->queue_ns/1e6);
+    } else null_field(t,"queue_admission_ms");
     if (!valid) { null_field(t,"prefill_ms"); null_field(t,"decode_ms"); }
     if (!valid || zero) { null_field(t,"prefill_tokens_per_second"); null_field(t,"decode_tokens_per_second"); }
     else {
@@ -101,6 +123,7 @@ static void check_counts(lie_job_info i, unsigned tokens, unsigned calls) {
     assert(i.timing_valid && i.prompt_tokens==4 && i.prefill_tokens==4 && i.prefill_calls==2);
     assert(i.output_tokens==tokens && i.decode_calls==calls);
     assert(i.prefill_ns==2000000 && i.decode_ns==(uint64_t)calls*1000000);
+    assert(i.queue_timing_valid);
 }
 static lie_throughput_info throughput(lie_worker *w){
     lie_throughput_info info;lie_throughput_info_init(&info);
@@ -113,6 +136,7 @@ int main(void) {
     for (unsigned k=0;k<3;++k) {
         lie_job *j=submit(w,texts[k],budgets[k]);
         lie_job_info i=consume(j,LIE_FLOW_COMPLETE); check_counts(i,tokens[k],calls[k]);
+        assert(i.queue_ns==1000000);
         wire_timing(&i,true,false); lie_job_release(j);
     }
     lie_throughput_info total=throughput(w);double rate=0;
@@ -162,6 +186,12 @@ int main(void) {
         wire_timing(&ai,false,false);total=throughput(w);
         assert(!total.prefill.valid&&total.prefill.tokens==4&&total.decode.tokens==3);
         assert(!lie_throughput_rate(&total.prefill,false,&rate));lie_job_release(a);stop(w);
+    }
+    for (enum queue_clock_fault f=QUEUE_ADMISSION_ERROR;f<=QUEUE_BACKWARD;++f) {
+        w=start(NONE,1000000); queue_fault=f; a=submit(w,"normal",3);
+        ai=consume(a,LIE_FLOW_COMPLETE);
+        assert(ai.timing_valid && !ai.queue_timing_valid && !ai.queue_ns);
+        wire_timing(&ai,true,false); lie_job_release(a); stop(w);
     }
     w=start(NONE,0); a=submit(w,"normal",3); ai=consume(a,LIE_FLOW_COMPLETE);
     assert(ai.timing_valid && !ai.prefill_ns && !ai.decode_ns); wire_timing(&ai,true,true);

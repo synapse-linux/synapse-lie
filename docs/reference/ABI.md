@@ -1,5 +1,11 @@
 # Experimental transitional execution ABI 5
 
+The unversioned `lie_job_info` snapshot structure includes
+`queue_timing_valid` and `queue_ns` for admission-to-first-worker-step
+timing. All consumers of this experimental static core API must rebuild
+together; executor and core request ABI versions are unchanged. Queue clock
+validity is independent of completed executor-call timing validity.
+
 ## Model profile ownership
 
 `lie_model_config_load` parses an explicit YAML profile, `apply` supplies only

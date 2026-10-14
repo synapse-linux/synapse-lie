@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "core_events.h"
+#include "core_clock.h"
 #include "core_input.h"
 #include "generation.h"
 #include "lie/core.h"
@@ -57,6 +58,8 @@ struct lie_job {
   /* Metadata synchronized separately from the model; never holds GPU work. */
   pthread_mutex_t gate;
   lie_job_info info;
+  uint64_t queue_enqueued_ns;
+  bool queue_enqueued_valid, queue_started;
   lie_prefill_info prefill; /* Immutable job admission configuration. */
   lie_sequence *sequence; /* worker only */
   unsigned char cache_scope[32];
@@ -837,6 +840,20 @@ static bool step(lie_core *w, size_t index) {
   lie_job *j = w->jobs[index];
   if (!j)
     return false;
+  if (!j->queue_started) {
+    uint64_t started = 0;
+    bool started_ok = lie_core_queue_clock_ns(&started);
+    j->queue_started = true;
+    pthread_mutex_lock(&j->gate);
+    if (!j->queue_enqueued_valid || !started_ok ||
+        started < j->queue_enqueued_ns) {
+      j->info.queue_timing_valid = false;
+    } else {
+      j->info.queue_ns = started - j->queue_enqueued_ns;
+      j->info.queue_timing_valid = true;
+    }
+    pthread_mutex_unlock(&j->gate);
+  }
   bool changed=false;
   lie_error error = {0};
   lie_core_info wi;
@@ -2228,6 +2245,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
   }
   if (!result) {
     j->prefill = w->prefill;
+    j->queue_enqueued_valid = lie_core_queue_clock_ns(&j->queue_enqueued_ns);
     w->jobs[index] = j;
     ++w->info.queued;
     *out = j;

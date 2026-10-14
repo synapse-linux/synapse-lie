@@ -34,6 +34,8 @@ static json_object *timings(const lie_job_info *i) {
     json_object_object_add(t,"schema",json_object_new_string("synapse-lie.request-timings.v1"));
     json_object_object_add(t,"scope",json_object_new_string("synchronous_executor_calls"));
     json_object_object_add(t,"valid",json_object_new_boolean(i->timing_valid));
+    json_object_object_add(t,"queue_timing_valid",json_object_new_boolean(i->queue_timing_valid));
+    json_object_object_add(t,"queue_admission_ms",i->queue_timing_valid?json_object_new_double((double)i->queue_ns/1e6):NULL);
     json_object_object_add(t,"prefill_tokens",json_object_new_int64(i->prefill_tokens));
     json_object_object_add(t,"cached_tokens",json_object_new_int64(i->cached_tokens));
     json_object_object_add(t,"cache_capture_ms",i->timing_valid?json_object_new_double((double)i->cache_capture_ns/1e6):NULL);

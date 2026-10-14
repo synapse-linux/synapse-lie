@@ -164,6 +164,9 @@ typedef struct {
     /* Completed executor-call wall durations. Shared batch durations overlap
      * across jobs; they exclude queue/flow/client waits and are not GPU-only. */
     bool timing_valid;
+    /* Admission to first worker step; independent of executor PP/TG timing. */
+    bool queue_timing_valid;
+    uint64_t queue_ns;
     unsigned prefill_tokens, prefill_calls, decode_calls;
     uint32_t max_decode_output_tokens; /* Admitted completed burst, AR = 1. */
     uint64_t mtp_drafted, mtp_accepted;

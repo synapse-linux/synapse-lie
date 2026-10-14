@@ -230,6 +230,7 @@ Schema `synapse-lie.request-timings.v1`, scope `synchronous_executor_calls`:
 | Field | Meaning |
 |---|---|
 | `valid` | False if a monotonic-clock read fails, is malformed/regresses within a call, or accumulated nanoseconds overflow |
+| `queue_timing_valid`, `queue_admission_ms` | Independent clock validity and elapsed time from successful core admission to the first worker scheduling step; duration is null if invalid |
 | `prefill_tokens` | Successfully completed physical input deltas, not repeatedly counted cumulative prefixes |
 | `decode_tokens` | Confirmed emitted tokens, equal to completion usage on success |
 | `prefill_calls`, `decode_calls` | Returned synchronous executor calls; decode includes un-emitted EOS detection |
@@ -240,6 +241,10 @@ On invalid timing, **both** durations and rates are null, not fabricated zero or
 client-time substitutes; counts remain known. This telemetry failure alone does
 not poison inference or trigger a retry. Zero emitted tokens with positive valid
 decode duration has rate zero, and the EOS detection call remains in the time.
+Queue timing has its own validity bit; a queue-clock failure does not invalidate
+executor PP/TG. The first worker step can precede model-capacity admission, so
+`queue_admission_ms` is scheduling pickup latency, not the entire wait for
+capacity, first token or HTTP delivery.
 
 Calls include required provider synchronization, sampling and transfers. No new
 GPU barrier is added. The sums exclude rendering/tokenization, session creation/

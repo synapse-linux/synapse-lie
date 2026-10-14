@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Shared core queue pickup timing — October 14, 2026
+
+The common C17 worker now records the interval from successful job admission
+to its first owner step. Bench job rows and successful Chat timing JSON expose
+the same snapshot with independent validity; executor prefill/decode timers
+exclude this interval. Synthetic clock-fault tests cover failed and regressing
+reads, and the worker, route and bench/server profile tests pass in host and
+ASan/UBSan builds. This is scheduling pickup latency, not the full model-capacity
+wait, GPU timing or a performance gain. The core request and provider ABIs are
+unchanged; consumers of the unversioned static job snapshot rebuild together.
+No GPU or model was used.
+
 ## Narrow Actuator to transport boundary — October 14, 2026
 
 Actuator routing now receives one borrowed request view containing its worker,

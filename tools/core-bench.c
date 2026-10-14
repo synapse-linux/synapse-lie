@@ -308,6 +308,8 @@ static bool sample(lie_core *c,const lie_core_request *r,unsigned users,unsigned
         number(job,"prefill_chunk",prefill.chunk_tokens);number(job,"prefill_capacity",prefill.capacity_tokens);number(job,"prefill_revision",prefill.revision);
         number(job,"prompt_tokens",info.prompt_tokens);number(job,"output_tokens",info.output_tokens);number(job,"output_bytes",rows[i].bytes);
         number(job,"prefill_tokens",info.prefill_tokens);number(job,"prefill_ns",info.prefill_ns);number(job,"decode_ns",info.decode_ns);
+        json_object_object_add(job,"queue_timing_valid",json_object_new_boolean(info.queue_timing_valid));
+        json_object_object_add(job,"queue_ns",info.queue_timing_valid?json_object_new_uint64(info.queue_ns):NULL);
         number(job,"cached_tokens",info.cached_tokens);number(job,"cache_capture_ns",info.cache_capture_ns);number(job,"cache_restore_ns",info.cache_restore_ns);
         number(job,"ssd_cached_tokens",info.ssd_cached_tokens);number(job,"ssd_read_ns",info.ssd_read_ns);
         number(job,"max_decode_output_tokens",info.max_decode_output_tokens);

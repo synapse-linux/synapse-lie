@@ -4,8 +4,9 @@
 
 This roadmap covers source complexity, ownership and the one-engine rule for
 bench and server. It starts from the [source audit](REFACTORING-AUDIT-2026-10-14.md),
-which is a dated inspection of the Q2 worktree. The current local integration
-base is `develop` at `5e4e82bf`, including the [corrected GLM provider](../GLM53-CORE-INTEGRATION.md).
+which is a dated inspection of the Q2 worktree. Local `develop` integration
+includes the [corrected GLM provider](../GLM53-CORE-INTEGRATION.md), HTTP
+route split, shared opt-in profiles and the Actuator transport boundary.
 The current reactive lookahead selection is a **test baseline**, not a change
 to the production default. Numerical and task qualification retain their own
 gates. Each phase below is a reviewable source change, not a request to launch
@@ -140,10 +141,17 @@ smoke passes through both products. Package B's configuration slice is complete
 for those two clients. The default corpus-walk and other legacy suites still
 need phase 3 review, and no original-weight result is implied.
 
-The next phase 1 slice removes `actuator.c`'s dependency on the transport
+The latest phase 1 slice removes `actuator.c`'s dependency on the transport
 structs: a borrowed route view replaces direct
 `server`/`connection` field access. OpenAI still uses the broad private header;
 its admission and response projection require a separate ownership refactor.
+
+Package C queue timing is now adapted to the current shared core without
+copying Point's older worker. It measures admission to first worker step and
+publishes a separate validity bit in both core clients. The current integration
+base still has a monolithic `worker.c`; extracting its owner lifecycle and
+reconciling the tool-history fix remain open. The queue metric does not measure
+the entire capacity wait.
 
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was
