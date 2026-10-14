@@ -1,5 +1,13 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark selected-path profile r39 retired — October 14, 2026
+
+Plan7c92bf9e18d9e00a1643cea36ae4afc53d4251f05315bc34ea0fae5b3f410794
+profiles the verified R38 candidate binary without rebuilding. Runner0 and
+two-scan postflight0; original lease released, owned processes/containers absent,
+compute clients empty and model stat unchanged. SQLite and raw trace collected.
+No .156/.157 access or future reservation. Instrumented timings are diagnostic.
+
 ## Dedicated Spark exact-input quality r38 retired — October 14, 2026
 
 Planb4c8d662f05449f871aa8f4bfa776281ab765c39ad3b870cdc67a5c10745cd2f

@@ -2,6 +2,34 @@
 
 # Development progress
 
+## SP07/SP11/SP16 selected-path section profile — October 14, 2026
+
+R39 profiles the unchanged hash-verified R38 candidate once through the public
+executor (physical2048/chunk2048/TG256). No rebuild or throughput comparison.
+The257 lookup boundaries comprise one prefill and256 decode submissions;
+253 complete steady intervals exclude initial capture windows and the last
+incomplete interval. Wall36.649 ms/token, GPU-event union35.599, outside1.050.
+Largest per-token families: GDN joined Q8 input6.798 ms, routed/shared gate/up
+4.645 and down3.240, GDN/QSA Q8 output3.095+1.018, HC mix3.015, HC down2.945,
+head Q82.857, QSA joint1.928. DS4 GDN scan itself is0.584 ms. Both graph halves
+retain2 captures/253 replays with zero invalidations.
+
+Prefill boundary interval1880.354 ms includes the cold FP8 staging in this
+single trace, so it is not R36 steady PP. IQ2 gate/up998.435 ms and Q2 down
+185.853 dominate; native F16 HC components100.215 ms follow. Preserve the
+separate prefill policy. Broad Q8 DS4 replacement and lossless source-tile
+variants already have negative retained evidence; do not repeat those unchanged
+experiments. Next dense work should address the selected Spark Q8 K32 staging
+and per-group synchronization, preserving each original Q8 scale and arithmetic
+order, rather than selecting the previously slower broad matvec replacement.
+
+Logical weight size divided by kernel time gives roughly235–237 GB/s for the
+joined Q8/head sections and209–216 GB/s for HC F16. These are logical operand
+rates, not measured DRAM traffic or a proof of the hardware limit. They explain
+why encoding and weight feeding deserve attention; no CPU-thread speed claim.
+The49 tok/s target remains open. Evidence and section tables:
+`evidence/qwen38-ds4-selected-profile-20261014-r39/analysis.json`.
+
 ## SP16/SP17 DS4 decode selected after exact-input quality — October 14, 2026
 
 R38 builds sourcee39a908f with the R36 numerical policies, then compares four

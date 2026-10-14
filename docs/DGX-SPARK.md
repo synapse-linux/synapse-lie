@@ -706,7 +706,15 @@ with R36, fresh builds now select GDN GGUF decode and HC rows1..8 automatically;
 previous prefill is retained. Explicit CMake cache overrides remain diagnostic.
 SP16/17 stay open for their broader scope; no performance target is lowered.
 
-Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
+R39 updates section attribution for the selected R36/R38 paths: wall36.649,
+GPU union35.599 and outside1.050 ms/token; GDN joined Q86.798, MoE7.885,
+HC mix/down5.959, head Q82.857 and QSA joint1.928. GDN scan0.584. This is a
+single instrumented profile, not a speed comparison. Prioritize selected Q8
+staging and dominant weight feeding; broad matvec/source-tile regressions remain
+retained and must not be retested unchanged. Prefill still spends998.435 ms
+in IQ2 gate/up and185.853 in Q2 down for2048 tokens. See R39 analysis.
+
+Historical corrected-GDN profile (same fixed2K geometry, prior selected paths): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN
 input6.778, routed/shared MoE7.752, HC projections5.939 ms/token; prefill expert
 gate/up+down1196.641 ms/2048. Prioritize those numerical sections; graph halves
