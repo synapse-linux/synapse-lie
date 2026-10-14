@@ -9060,3 +9060,15 @@ Focused scheduler, HTTP and native bench contract tests pass in the normal and
 ASan/UBSan builds. These fixtures use synthetic providers; an original-model
 profile and a matched diagnostic-overhead comparison remain open. No GPU run,
 model access or inference speedup is claimed.
+
+## 2026-10-14: per-slot owner step has one source module
+
+The per-slot owner step moved intact from `worker.c` to
+`src/core_owner_step.c`; the worker keeps the only scheduler, slot owner and
+thread. The moved function body was checked byte-for-byte apart from its
+private function name. This makes admission, cache, steering and prefill
+ordering easier to audit beside their dedicated modules. No provider, kernel,
+GPU behavior or performance path was changed.
+The normal CTest selection passed 132/132 with two expected source-contract
+skips; 12 focused cache/MTP/scheduler/HTTP/bench tests passed under ASan/UBSan.
+Three unrelated baseline failures remain excluded as documented in the roadmap.

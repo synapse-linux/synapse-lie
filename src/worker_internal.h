@@ -139,6 +139,7 @@ lie_status lie_core_steering_schedule_apply(lie_job *j, lie_error *error);
 lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
                                         const lie_core_info *info);
 bool lie_core_decode_ready(lie_core *w);
+bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host);
 bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
                            lie_error *error);
 

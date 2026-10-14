@@ -341,3 +341,7 @@ and store call sites. Bench and Actuator project the same counters. The
 categories are not additive and do not isolate GPU time. A matched original-
 model profile and diagnostic on/off cost check remain necessary before phase 4
 can close or a control-path performance change can be justified.
+The per-slot owner step now lives in `src/core_owner_step.c`. Its body was
+moved byte-for-byte apart from the exported private function name; `worker.c`
+continues to own slot selection, polling, the sole thread and lifecycle.
+This file split changes no dispatch, cache, steering or retirement order.
