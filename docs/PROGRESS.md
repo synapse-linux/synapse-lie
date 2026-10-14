@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core prefill dispatch has one source module — October 14, 2026
+
+`src/core_prefill.c` now owns input-chunk selection, the prefill executor call,
+its timing and counters, and the confirmed checkpoint capture that follows it.
+`worker.c` still owns the inference thread, job preparation and the decision
+to run prefill. The moved code matches its previous source, apart from passing
+the existing error record as a private pointer. Scheduling and numerical policy
+are unchanged.
+
+The full host build passes. Focused core, cache, MTP, HTTP and benchmark tests
+pass 42/42 in normal and ASan/UBSan builds. Three older failures reproduced on
+clean `develop` remain excluded from this focused acceptance. No original-weight
+run or host/GPU timing was made for this source split.
+
 ## Core decode dispatch has one source module — October 14, 2026
 
 `src/core_decode.c` now owns decode batch selection, the executor call,

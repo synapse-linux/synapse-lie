@@ -125,6 +125,8 @@ void lie_worker_publish_attention_dispatch(lie_core *w);
 lie_status lie_worker_steering_refresh(lie_job *j, lie_error *error);
 uint64_t lie_worker_steering_boundary(const lie_job *j);
 bool lie_core_decode_ready(lie_core *w);
+bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
+                           lie_error *error);
 
 bool lie_core_cache_append_text(lie_job *j, const char *text, size_t bytes);
 bool lie_core_cache_render_prompt(lie_core *w, lie_job *j);

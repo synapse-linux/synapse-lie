@@ -288,7 +288,7 @@ primitives and bounded, explicit ownership.
 Phase 4 has begun with an in-file C17 `prepare_job()` boundary in `worker.c`.
 Its wait/ready/finished result makes job retirement explicit to `step()` while
 preserving the numerical and cache order. The later source-file splits use a
-private owner-state interface; decode and completion now have dedicated C17
+private owner-state interface; prefill, decode and completion now have dedicated C17
 modules. The focused host/sanitizer tests passed; three
 unrelated failures were reproduced on clean `develop`, so they remain open
 baseline defects rather than qualification evidence for this refactor.
@@ -296,14 +296,15 @@ baseline defects rather than qualification evidence for this refactor.
 The first physical split now places public policy controls and snapshots in
 `src/core_control.c`. A private owner-state header connects that module to the
 single worker; no public layout or second scheduler was introduced. The owner
-loop and admission remain in `worker.c`; decode dispatch is now in
-`src/core_decode.c`. The phase-4 split and control-path profiling are still open.
+loop and admission remain in `worker.c`; prefill and decode dispatch are now in
+`src/core_prefill.c` and `src/core_decode.c`. Control-path profiling is still open.
 
 `src/core_cache.c` now owns the cache lookup, checkpoint, RAM capture/restore
 and SSD completion path. The single worker still decides when those operations
 run. `src/core_retire.c` owns the direct completion, flow and reference-release
 path; the worker remains its sole inference owner. `src/core_decode.c` now owns
 decode batch selection, the executor call and output publication, called by the
-same worker turn loop. Numerical prefill and owner admission remain in
-`worker.c`. Host-control profiling and any performance change require separate
+same worker turn loop. `src/core_prefill.c` owns input-chunk dispatch, call
+metrics and confirmed checkpoint capture; owner admission remains in `worker.c`.
+Host-control profiling and any performance change require separate
 measurement before phase 4 can close.
