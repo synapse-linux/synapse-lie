@@ -290,6 +290,7 @@ static json_object *throughput_json(const lie_throughput_info *info){
 }
 static const char *const pipeline_phase_names[]={"owner.other", "poll.active", "poll.idle",
     "decode.gap", "gap.other_service", "output.blocked", "cache.restore", "cache.capture"};
+static const char *const host_cpu_phase_names[]={"turn","snapshot","prepare","steering","slot_scan","store"};
 static const char *const diagnostic_buckets[]={"1-32", "33-128", "129-512", "513+"};
 static const char *const diagnostic_shapes[]={"full_chunk","remainder"};
 static const char *const completion_kinds[]={"empty_open","empty_closed","empty_no_reasoning","stop_token_known","stop_token_unknown"};
@@ -392,12 +393,22 @@ static void diagnostic_times(const lie_diagnostics_info *d,uint64_t values[8]){
     values[3]=d->decode_gap_ns;values[4]=d->gap_other_service_ns;values[5]=d->blocked_ns;
     values[6]=d->restore.duration_ns;values[7]=d->capture.duration_ns;
 }
+static void diagnostic_host_cpu_times(const lie_diagnostics_info *d,uint64_t values[6]){
+    values[0]=d->owner_cpu_ns;values[1]=d->owner_snapshot_cpu_ns;
+    values[2]=d->owner_prepare_cpu_ns;values[3]=d->owner_steering_cpu_ns;
+    values[4]=d->owner_slot_scan_cpu_ns;values[5]=d->owner_store_cpu_ns;
+}
 static void publish_diagnostics(lie_http_telemetry_view *s,const lie_diagnostics_info *d,bool force){
     uint64_t values[8],seen[8];diagnostic_times(d,values);diagnostic_times(&s->telemetry->diagnostics_seen,seen);
+    uint64_t cpu[6],cpu_seen[6];diagnostic_host_cpu_times(d,cpu);
+    diagnostic_host_cpu_times(&s->telemetry->diagnostics_seen,cpu_seen);
     (void)lie_gauge_set(s->metrics,s->telemetry->diagnostic_enabled,d->enabled?1:0);
     (void)lie_gauge_set(s->metrics,s->telemetry->diagnostic_valid,d->valid?1:0);
+    (void)lie_gauge_set(s->metrics,s->telemetry->diagnostic_host_cpu_valid,d->host_cpu_valid?1:0);
     for(unsigned i=0;i<8;++i)if(values[i]>seen[i])
         (void)lie_counter_add(s->metrics,s->telemetry->diagnostic_time[i],(double)(values[i]-seen[i])/1e9);
+    for(unsigned i=0;i<6;++i)if(cpu[i]>cpu_seen[i])
+        (void)lie_counter_add(s->metrics,s->telemetry->diagnostic_host_cpu[i],(double)(cpu[i]-cpu_seen[i])/1e9);
     for(unsigned i=0;i<4;++i){
         const lie_phase_throughput *p=&d->prefill_sizes[i],*old=&s->telemetry->diagnostics_seen.prefill_sizes[i];
         uint64_t v[]={p->calls,p->tokens,p->duration_ns},o[]={old->calls,old->tokens,old->duration_ns};
@@ -433,8 +444,13 @@ static json_object *diagnostics_json(const lie_diagnostics_info *d){
     json_object_object_add(j,"scope",json_object_new_string("enabled_intervals; completed calls and owner turns; per-job gaps and blocked intervals overlap"));
     json_object_object_add(j,"enabled",json_object_new_boolean(d->enabled));
     json_object_object_add(j,"valid",json_object_new_boolean(d->valid));
+    json_object_object_add(j,"host_cpu_valid",json_object_new_boolean(d->host_cpu_valid));
 #define DIAG_FIELD(name) json_object_object_add(j,#name,json_object_new_uint64(d->name))
     DIAG_FIELD(owner_turns);DIAG_FIELD(owner_ns);DIAG_FIELD(owner_other_ns);
+    DIAG_FIELD(owner_cpu_turns);DIAG_FIELD(owner_cpu_ns);
+    DIAG_FIELD(owner_snapshot_cpu_ns);DIAG_FIELD(owner_prepare_cpu_ns);
+    DIAG_FIELD(owner_steering_cpu_ns);DIAG_FIELD(owner_slot_scan_cpu_ns);
+    DIAG_FIELD(owner_store_cpu_ns);
     DIAG_FIELD(poll_active_ns);DIAG_FIELD(poll_idle_ns);
     DIAG_FIELD(decode_gaps);DIAG_FIELD(decode_gap_ns);DIAG_FIELD(gap_other_service_ns);
     DIAG_FIELD(blocked_intervals);DIAG_FIELD(blocked_ns);
@@ -575,10 +591,18 @@ bool lie_http_init_metrics_view(lie_http_telemetry_view *s) {
     if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->diagnostic_enabled))return false;
     spec=(lie_metric_spec){"llm.diagnostic.valid","Shared diagnostic clocks and counters remain exact","",LIE_GAUGE,NULL,0};
     if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->diagnostic_valid))return false;
+    spec=(lie_metric_spec){"llm.diagnostic.host_cpu.valid","Owner thread CPU diagnostic clock remains exact","",LIE_GAUGE,NULL,0};
+    if(lie_metrics_register(s->metrics,&spec,NULL,0,&s->telemetry->diagnostic_host_cpu_valid))return false;
     for(unsigned i=0;i<8;++i){
         spec=(lie_metric_spec){"llm.diagnostic.time","Completed enabled intervals; per-job gaps and blocking overlap","seconds",LIE_COUNTER,NULL,0};
         lie_tag phase={"phase",pipeline_phase_names[i]};
         if(lie_metrics_register(s->metrics,&spec,&phase,1,&s->telemetry->diagnostic_time[i]))return false;}
+    for(unsigned i=0;i<6;++i){
+        spec=(lie_metric_spec){"llm.diagnostic.host_cpu.time",
+            "Owner thread CPU time in enabled intervals; phase observations are non-additive",
+            "seconds",LIE_COUNTER,NULL,0};
+        lie_tag phase={"phase",host_cpu_phase_names[i]};
+        if(lie_metrics_register(s->metrics,&spec,&phase,1,&s->telemetry->diagnostic_host_cpu[i]))return false;}
     for(unsigned i=0;i<4;++i)for(unsigned k=0;k<3;++k){
         const char *names[]={"llm.diagnostic.prefill.calls","llm.diagnostic.prefill.tokens","llm.diagnostic.prefill.duration"};
         spec=(lie_metric_spec){names[k],"Prefill grouped by new input size per executor call",k==2?"seconds":k==1?"tokens":"calls",LIE_COUNTER,NULL,0};

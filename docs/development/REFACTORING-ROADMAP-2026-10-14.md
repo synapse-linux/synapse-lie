@@ -335,5 +335,9 @@ decode batch selection, the executor call and output publication, called by the
 same worker turn loop. `src/core_prefill.c` owns input-chunk dispatch, call
 metrics and confirmed checkpoint capture. `src/core_admission.c` owns prompt
 preparation and sequence setup; the worker remains the only job-slot owner.
-Host-control profiling and any performance change require separate
-measurement before phase 4 can close.
+Phase 4 now has an opt-in owner-thread CPU ledger in the shared core. It
+samples complete turns and selected snapshot, preparation, steering, slot-scan
+and store call sites. Bench and Actuator project the same counters. The
+categories are not additive and do not isolate GPU time. A matched original-
+model profile and diagnostic on/off cost check remain necessary before phase 4
+can close or a control-path performance change can be justified.

@@ -2,7 +2,7 @@
 #ifndef LIE_DIAGNOSTICS_H
 #define LIE_DIAGNOSTICS_H
 #include "lie/throughput.h"
-#define LIE_DIAGNOSTICS_ABI 2u
+#define LIE_DIAGNOSTICS_ABI 3u
 #define LIE_DIAGNOSTICS_PREFILL_BUCKETS 4u
 /* Opt-in owner observations, independent of HTTP. Completed calls use the same
  * clocks as throughput. Owner-other includes preparation, rendering and any
@@ -12,8 +12,14 @@
  * Concurrent per-job gaps/blocking overlap; owner times are counted only once. */
 typedef struct {
     uint32_t abi_version, struct_bytes;
-    bool enabled, valid;
+    bool enabled, valid, host_cpu_valid;
     uint64_t owner_turns, owner_ns, owner_other_ns;
+    /* Thread CPU time: opt-in, no device synchronization. Categories are
+     * independent observations, not an additive partition of owner_cpu_ns. */
+    uint64_t owner_cpu_turns, owner_cpu_ns;
+    uint64_t owner_snapshot_cpu_ns, owner_prepare_cpu_ns;
+    uint64_t owner_steering_cpu_ns, owner_slot_scan_cpu_ns;
+    uint64_t owner_store_cpu_ns;
     uint64_t poll_active_ns, poll_idle_ns;
     uint64_t decode_gaps, decode_gap_ns, gap_other_service_ns;
     uint64_t blocked_intervals, blocked_ns;

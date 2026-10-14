@@ -9046,3 +9046,17 @@ receipts without a plan remain comparable under the existing rules. The
 focused native benchmark fixture checks both historical compatibility and
 the mismatch refusal. This prevents a static dispatch change from being
 mistaken for a controlled PP/TG comparison; it is not a launch witness.
+
+## 2026-10-14: opt-in owner-thread CPU diagnostics
+
+The shared owner now records thread CPU time for complete turns and selected
+snapshot, preparation, steering, slot-scan and store call sites when diagnostics
+are enabled. Direct core bench and Actuator publish the same cumulative ledger;
+Prometheus exports each observed category and its separate clock-validity
+gauge. The categories can overlap and omit other owner work, so their sum is
+not an estimate of GPU time or a partition of the turn. Diagnostics ABI is 3.
+
+Focused scheduler, HTTP and native bench contract tests pass in the normal and
+ASan/UBSan builds. These fixtures use synthetic providers; an original-model
+profile and a matched diagnostic-overhead comparison remain open. No GPU run,
+model access or inference speedup is claimed.

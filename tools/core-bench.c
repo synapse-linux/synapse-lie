@@ -355,8 +355,13 @@ static bool sample(lie_core *c,const lie_core_request *r,unsigned users,unsigned
         json_object *d=json_object_new_object();
         text(d,"scope","cumulative enabled intervals including warmups; per-job gaps/blocking overlap");
         json_object_object_add(d,"valid",json_object_new_boolean(diagnostics.valid));
+        json_object_object_add(d,"host_cpu_valid",json_object_new_boolean(diagnostics.host_cpu_valid));
 #define DIAG_FIELD(name) number(d,#name,diagnostics.name)
         DIAG_FIELD(owner_turns);DIAG_FIELD(owner_ns);DIAG_FIELD(owner_other_ns);
+        DIAG_FIELD(owner_cpu_turns);DIAG_FIELD(owner_cpu_ns);
+        DIAG_FIELD(owner_snapshot_cpu_ns);DIAG_FIELD(owner_prepare_cpu_ns);
+        DIAG_FIELD(owner_steering_cpu_ns);DIAG_FIELD(owner_slot_scan_cpu_ns);
+        DIAG_FIELD(owner_store_cpu_ns);
         DIAG_FIELD(poll_active_ns);DIAG_FIELD(poll_idle_ns);DIAG_FIELD(decode_gaps);
         DIAG_FIELD(decode_gap_ns);DIAG_FIELD(gap_other_service_ns);DIAG_FIELD(blocked_ns);
 #undef DIAG_FIELD

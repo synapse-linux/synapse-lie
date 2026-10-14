@@ -12,8 +12,8 @@ typedef struct lie_http_telemetry_state {
   lie_meter rejected_capacity, rejected_invalid, tool_errors, reasoning_tokens;
   lie_meter reasoning_diagnostics[4];
   lie_meter phase_tokens[2], phase_duration[2], phase_mean[2], phase_chunk[2];
-  lie_meter diagnostic_time[8], diagnostic_bucket[4][3];
-  lie_meter diagnostic_enabled, diagnostic_valid;
+  lie_meter diagnostic_time[8], diagnostic_host_cpu[6], diagnostic_bucket[4][3];
+  lie_meter diagnostic_enabled, diagnostic_valid, diagnostic_host_cpu_valid;
   lie_meter loop_counters[6], loop_last[3];
   lie_meter completion_counters[5], diagnostic_shape[2][3];
   uint64_t generated_seen, reasoning_seen, reasoning_diagnostics_seen[4];

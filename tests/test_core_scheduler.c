@@ -172,6 +172,12 @@ static void batch_trace(void){
     assert(diagnostics.prefill.tokens==throughput.prefill.tokens&&diagnostics.prefill.duration_ns==throughput.prefill.duration_ns);
     assert(diagnostics.prefill_sizes[0].tokens==4&&diagnostics.decode_gaps>=12);
     assert(diagnostics.owner_ns>=diagnostics.owner_other_ns&&diagnostics.owner_other_ns>0);
+    assert(diagnostics.host_cpu_valid&&diagnostics.owner_cpu_turns>0&&diagnostics.owner_cpu_ns>0);
+    assert(diagnostics.owner_snapshot_cpu_ns<=diagnostics.owner_cpu_ns);
+    assert(diagnostics.owner_prepare_cpu_ns<=diagnostics.owner_cpu_ns);
+    assert(diagnostics.owner_steering_cpu_ns<=diagnostics.owner_cpu_ns);
+    assert(diagnostics.owner_slot_scan_cpu_ns<=diagnostics.owner_cpu_ns);
+    assert(diagnostics.owner_store_cpu_ns<=diagnostics.owner_cpu_ns);
     lie_job_info ai,bi;lie_job_snapshot(a,&ai);lie_job_snapshot(b,&bi);
     assert(ai.decode_ns+bi.decode_ns>decode_ns); /* Shared batch time counted once. */
     lie_job_cancel(a);lie_job_cancel(b);retired(a);retired(b);

@@ -725,6 +725,9 @@ static void core_progress_contract(char *bench) {
     json_object *d=nb_get(json_object_array_get_idx(result,i),"diagnostics");if(!d)continue;
     require(json_object_get_boolean(nb_get(d,"valid"))&&nb_number(d,"prefill_ns")>0&&nb_number(d,"decode_ns")>0,
             "native diagnostic completed executor times");
+    require(json_object_get_boolean(nb_get(d,"host_cpu_valid"))&&
+            nb_number(d,"owner_cpu_turns")>0&&nb_number(d,"owner_cpu_ns")>0,
+            "native owner CPU diagnostic");
     require(nb_number(json_object_array_get_idx(nb_get(d,"prefill_sizes"),0),"tokens")==32,
             "native diagnostic bucket preserves physical input count");diagnostic_sample=true;
   }

@@ -234,7 +234,7 @@ uint64_t lie_worker_steering_boundary(const lie_job *j){
     return j->schedule&&j->schedule->completed<j->schedule->count?
            j->schedule->steps[j->schedule->completed].position:UINT64_MAX;
 }
-static bool step(lie_core *w, size_t index) {
+static bool step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
   lie_job *j = w->jobs[index];
   if (!j)
     return false;
@@ -255,11 +255,15 @@ static bool step(lie_core *w, size_t index) {
   bool changed=false;
   lie_error error = {0};
   lie_core_info wi;
+  uint64_t cpu_started=lie_host_cpu_mark(host);
   lie_core_snapshot(w, &wi);
+  lie_host_cpu_add(host,cpu_started,&host->snapshot_ns);
   if (j->capture_pending && !atomic_load(&j->cancel) &&
       wi.state != LIE_FAILED) {
     lie_store_info store;
+    cpu_started=lie_host_cpu_mark(host);
     lie_store_snapshot(w->store, &store);
+    lie_host_cpu_add(host,cpu_started,&host->snapshot_ns);
     if (store.pending)
       return false;
     lie_cache_reason reason = j->capture_pending;
@@ -294,7 +298,9 @@ static bool step(lie_core *w, size_t index) {
     return true;
   }
   if (!j->sequence) {
+    cpu_started=lie_host_cpu_mark(host);
     lie_prepare_result prepared = lie_core_prepare_job(w, index, &wi);
+    lie_host_cpu_add(host,cpu_started,&host->prepare_ns);
     if (prepared == LIE_PREP_WAIT)
       return false;
     if (prepared == LIE_PREP_FINISHED)
@@ -339,15 +345,22 @@ static bool step(lie_core *w, size_t index) {
     if (j->ssd_ticket)
       return true;
     lie_store_info store;
+    cpu_started=lie_host_cpu_mark(host);
     lie_store_snapshot(w->store, &store);
+    lie_host_cpu_add(host,cpu_started,&host->snapshot_ns);
     if (store.pending)
       return changed;      /* Other rows may still prefill/decode. */
     j->ssd_checked = true; /* Allocation/budget refusal before any mutation. */
   }
-  if(lie_core_steering_apply(j,&error)!=LIE_OK){
+  cpu_started=lie_host_cpu_mark(host);
+  lie_status applied=lie_core_steering_apply(j,&error);
+  lie_host_cpu_add(host,cpu_started,&host->steering_ns);
+  if(applied!=LIE_OK){
     lie_worker_poison(w,&error);lie_core_finish_job(w,index,LIE_FINISH_BACKEND,error.message);return true;
   }
+  cpu_started=lie_host_cpu_mark(host);
   lie_status planned=lie_core_steering_schedule_apply(j,&error);
+  lie_host_cpu_add(host,cpu_started,&host->steering_ns);
   if(planned!=LIE_OK){
     if(planned==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);
     lie_core_finish_job(w,index,planned==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:planned==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return true;
@@ -365,20 +378,26 @@ static void *work(void *arg) {
         pthread_mutex_lock(&w->gate);
         bool profile=w->diagnostics.enabled;
         uint64_t profile_revision=w->diagnostics_revision;
+        lie_host_cpu_probe host;
+        lie_host_cpu_begin(&host,profile);
         uint64_t turn_start=0,service_before=0;
         bool turn_clock=profile&&lie_worker_clock_ns(&turn_start);
         if(profile)service_before=lie_diagnostics_service(&w->diagnostics);
         lie_schedule_mode mode=w->scheduler.info.mode;
         lie_scheduler_count(&w->scheduler,&w->scheduler.info.turns);
         pthread_mutex_unlock(&w->gate);
+        uint64_t cpu_started=lie_host_cpu_mark(&host);
         bool progress=lie_core_ssd_collect(w); size_t present=0;
+        lie_host_cpu_add(&host,cpu_started,&host.store_ns);
         if(mode==LIE_SCHEDULE_SWEEP){
             /* Preserve the original live slot sweep for a matched control. */
             for(size_t i=0;i<LIE_CORE_JOBS;++i){
+                cpu_started=lie_host_cpu_mark(&host);
                 pthread_mutex_lock(&w->gate);bool has=w->jobs[i]!=NULL;pthread_mutex_unlock(&w->gate);
+                lie_host_cpu_add(&host,cpu_started,&host.slot_scan_ns);
                 if(!has)continue;
                 ++present;
-                if(!step(w,i))continue;
+                if(!step(w,i,&host))continue;
                 progress=true;
                 pthread_mutex_lock(&w->gate);
                 lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
@@ -389,6 +408,7 @@ static void *work(void *arg) {
             progress=lie_core_decode_ready(w)||progress;
             uint32_t candidates=0,queued=0;unsigned oldest=LIE_CORE_JOBS;
             uint64_t oldest_id=UINT64_MAX;
+            cpu_started=lie_host_cpu_mark(&host);
             pthread_mutex_lock(&w->gate);
             for(size_t i=0;i<LIE_CORE_JOBS;++i)if(w->jobs[i]){
                 ++present;
@@ -401,6 +421,7 @@ static void *work(void *arg) {
             bool retire=atomic_load(&w->stop)||w->info.state==LIE_FAILED;
             bool admit=w->info.active<w->options.max_active;
             pthread_mutex_unlock(&w->gate);
+            lie_host_cpu_add(&host,cpu_started,&host.slot_scan_ns);
             if(retire){candidates|=queued;oldest=LIE_CORE_JOBS;}
             else if(admit&&oldest<LIE_CORE_JOBS)candidates|=UINT32_C(1)<<oldest;
             else oldest=LIE_CORE_JOBS;
@@ -410,7 +431,7 @@ static void *work(void *arg) {
                 unsigned index=oldest<LIE_CORE_JOBS?oldest:lie_scheduler_pick(candidates,w->scheduler.cursor);
                 oldest=LIE_CORE_JOBS;
                 candidates&=~(UINT32_C(1)<<index);
-                if(!step(w,index))continue;
+                if(!step(w,index,&host))continue;
                 progress=true;
                 pthread_mutex_lock(&w->gate);
                 lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
@@ -419,13 +440,18 @@ static void *work(void *arg) {
                 break;
             }
         }
-        lie_store_info store;lie_store_snapshot(w->store,&store);
+        lie_store_info store;
+        cpu_started=lie_host_cpu_mark(&host);
+        lie_store_snapshot(w->store,&store);
+        lie_host_cpu_add(&host,cpu_started,&host.snapshot_ns);
         pthread_mutex_lock(&w->gate);w->info.ssd=store;w->info.cache=w->cache.info;pthread_mutex_unlock(&w->gate);
         if(profile){
             uint64_t end=0;bool valid=lie_worker_clock_ns(&end)&&turn_clock&&end>=turn_start;
             pthread_mutex_lock(&w->gate);
-            if(w->diagnostics.enabled&&profile_revision==w->diagnostics_revision)
+            if(w->diagnostics.enabled&&profile_revision==w->diagnostics_revision){
                 lie_diagnostics_turn(&w->diagnostics,valid?end-turn_start:0,service_before,valid);
+                lie_host_cpu_finish(&w->diagnostics,&host);
+            }
             pthread_mutex_unlock(&w->gate);
         }
         if (atomic_load(&w->stop) && !present && !store.pending) break;

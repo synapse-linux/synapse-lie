@@ -120,7 +120,7 @@ text, sampling override or extra inference worker is introduced.
 `--debug-pipeline` enables the same ledger and readable stdout summaries,
 including normal `--debug-timings`. Both default off. Direct clients use
 `lie_core_diagnostics_enable` / `lie_core_diagnostics_snapshot` (diagnostics ABI
-2); changing mode requires no admitted or preparing jobs. Snapshots do not
+3); changing mode requires no admitted or preparing jobs. Snapshots do not
 reset counters. The mode can change only across job boundaries; incomplete
 owner turns/polls crossing a mode change are excluded.
 
@@ -149,6 +149,18 @@ and publishes a null queue duration.
 timed PP/TG/restore/capture calls. It includes preparation, token rendering,
 validation and other unclassified owner work, potentially provider work: it is
 not a pure scheduler or CPU-only cost. Active and idle owner polls are separate.
+The opt-in `owner_cpu_ns` and `owner_cpu_turns` use the owner's thread CPU clock,
+not wall time or GPU events. `host_cpu_valid` reports that clock separately
+from the existing wall-clock `valid` flag. The `owner_snapshot_cpu_ns`,
+`owner_prepare_cpu_ns`, `owner_steering_cpu_ns`, `owner_slot_scan_cpu_ns` and
+`owner_store_cpu_ns` fields time selected call sites in that same thread. They
+are independent observations and **not an additive partition** of
+`owner_cpu_ns`: uninstrumented owner work remains, and a category can include
+CPU spent in provider API calls. They do not measure GPU execution, GPU idle
+time, blocked wall time, or CPU work in a different thread. Clock reads are
+disabled with the ledger and add no device synchronization. Compare diagnostic
+on/off overhead with a matched workload before using these values to guide a
+performance change.
 `decode_gap_ns` sums each job's previous decode end to next decode start;
 `gap_other_service_ns` identifies intervening timed executor/cache work from
 other dispatches. `blocked_ns` records completed output-credit/slot stalls.
@@ -164,7 +176,10 @@ Prometheus exposes `llm_diagnostic_time_seconds_total{phase="..."}` for
 `llm_diagnostic_prefill_{calls,tokens,duration_seconds}_total{input_tokens="..."}`
 for each input-size bucket. The equivalent
 `llm_diagnostic_prefill_shape_{calls,tokens,duration_seconds}_total{shape="full_chunk"}`
-and `shape="remainder"` project the second partition. Enable/validity are gauges. Counters accumulate only
+and `shape="remainder"` project the second partition.
+`llm_diagnostic_host_cpu_time_seconds_total{phase="turn|snapshot|prepare|steering|slot_scan|store"}`
+projects the selected thread-CPU observations; `llm_diagnostic_host_cpu_valid`
+is their validity gauge. Enable/validity are gauges. Counters accumulate only
 observed enabled intervals; the owner never prints or performs network work.
 Measure enabled/disabled overhead separately; do not infer a scheduling
 slowdown from these counters without a matched workload.

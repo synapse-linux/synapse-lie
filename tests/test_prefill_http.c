@@ -227,6 +227,7 @@ static void diagnostics(unsigned p,bool enabled){
     json_object *d=nb_get(j,"diagnostics"),*t=nb_get(j,"throughput");
     require(d&&json_object_get_boolean(nb_get(d,"enabled"))==enabled,"optional diagnostic mode");
     require(json_object_get_boolean(nb_get(d,"valid")),"diagnostic clocks remain valid");
+    require(json_object_get_boolean(nb_get(d,"host_cpu_valid")),"owner CPU clock remains valid");
     const char *phases[]={"prefill","decode"};
     for(unsigned i=0;i<2;++i){
         json_object *a=nb_get(d,phases[i]),*b=nb_get(t,phases[i]);
@@ -234,12 +235,16 @@ static void diagnostics(unsigned p,bool enabled){
         require(nb_number(a,"duration_ns")== (enabled?nb_number(b,"duration_ns"):0),"diagnostics use canonical executor clocks");
     }
     if(enabled){
+        require(nb_number(d,"owner_cpu_turns")>0&&nb_number(d,"owner_cpu_ns")>0,
+                "owner CPU diagnostic reaches Actuator");
         json_object *bucket=nb_get(nb_get(d,"prefill_sizes"),"1-32");
         require(nb_number(bucket,"tokens")==nb_number(nb_get(t,"prefill"),"tokens"),"small prefill attribution");
         buffer b={0};transfer(p,"/actuator/prometheus","GET",NULL,200,&b);
         char expected[256];
         snprintf(expected,sizeof(expected),"llm_diagnostic_prefill_tokens_total{input_tokens=\"1-32\"} %.17g\n",(double)nb_number(bucket,"tokens"));
         require(strstr(b.data,expected)!=NULL,"diagnostic Prometheus/API token parity");
+        require(strstr(b.data,"llm_diagnostic_host_cpu_time_seconds_total{phase=\"turn\"}")!=NULL,
+                "owner CPU diagnostic reaches Prometheus");
         const char *label="llm_diagnostic_prefill_duration_seconds_total{input_tokens=\"1-32\"} ";
         const char *value=strstr(b.data,label);char *end=NULL;
         require(value!=NULL,"diagnostic Prometheus duration present");
