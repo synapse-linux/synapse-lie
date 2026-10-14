@@ -10059,3 +10059,51 @@ five-FD release SHA256 is
 `0b7088d886f0844800e585226b27f2fa18475d5dc17ee50ad3939a9599e1c16f`.
 Two external scans found no owned processes or KFD clients; all five locks
 were free. Evidence is in `evidence/http-admission-view-20261014/`.
+
+## 2026-10-14: live HTTP pumps use a borrowed request view
+
+The single- and multi-choice OpenAI event pumps now receive a stack-only
+`lie_http_pump_view` from request lifecycle instead of including the private
+connection layout. The view borrows the request, model ID and live transport
+flags. `request_event.h` centralizes the inline event-loan, cancellation and
+credit-return rule used by both pumps and transport. Lifecycle registers the
+choice poll callback; the transport retains writes and connection closure.
+There is no new per-event allocation or extra function call to construct the
+view. Replay, retained-record linkage and transport still need further
+separation before the phase 1/2 request boundary is complete.
+
+Release and ASan/UBSan server builds passed five focused HTTP CTests and the
+Chat, Responses and tool-call integration checks. Release context and cache
+checks also passed. The parent/current CPU fixture witness matched status,
+header order and SSE frame counts. Synthetic host ABBA medians changed by
+−0.015% for single Chat, −0.300% for choices and +0.261% for Responses; these
+short fixture timings do not establish a serving throughput change.
+
+The first required Q2 `corpus-walk-v2` attempt stopped after the second ABBA
+arm with exit 1: the runner checked process-group/KFD retirement immediately
+after the model command returned and still saw a child or GPU client. Its
+strong and release receipts correctly record `passed=false`. An independent
+post-release check verified two empty owned-process/KFD scans, unchanged model
+metadata, free ports and all five original locks free. The original runner and
+failure are retained. A new r2 plan gave owned KFD clients at most five seconds
+to disappear while holding all five locks and still rejected foreign clients
+immediately; two CPU-only retirement tests passed.
+
+The r2 ABBA run and independent output-ID/hash review passed. It reused the
+same saved Q2 binaries and physical 2K/4K/6K/8K corpus, C1 AR,
+chunk2048/TG128 and cache zero. Historic PP medians were 1557.769, 1426.756,
+1429.760 and 1424.767 tok/s; selected medians were 1491.995, 1356.090,
+1355.754 and 1314.577 tok/s. The gaps were −4.22%, −4.95%, −5.18% and
+−7.73%; TG stayed near 27.8 tok/s. At 8K the selected samples were
+1306.410/1322.744 tok/s, compared with 1327.282/1349.694 in the prior
+checkpoint. The 8K variation remains under investigation. Both saved binaries
+predate this HTTP source edit, so the Q2 gap cannot be assigned to it.
+
+R2 strong closure SHA256 is
+`4cf5a9fe1a2fb974724ee9f0b98dbd80b01669c5780a8b9178d36845415a8576`;
+five-FD release SHA256 is
+`0a4088d81788c00414795ccf175eabcad5a9c52a578b74561241bb896fc9e200`.
+The external keeper check passed two empty owned-process/KFD scans, unchanged
+model metadata, free ports and reacquisition/release of all five locks.
+Evidence, including the r1 failure, is in
+`evidence/http-live-pump-view-20261014/`.

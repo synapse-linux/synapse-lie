@@ -21,10 +21,15 @@ second copy. Progress and provisional tool deltas do not enter the completed
 output. The route pumps still decide wire format and when to return credit.
 `src/http/openai_choices.c` owns multiple-choice event assembly and scheduling
 on the same libuv thread; it calls the shared event-loan operations and asks
-the transport to write or close. No second listener or core job owner exists.
+the transport to write or close. The poll callback and choice-poll index stay
+in `request_lifecycle.c`, which registers those libuv handles. No second
+listener or core job owner exists.
 `src/http/openai_single.c` owns the one-choice event pump and final Chat/Responses
-assembly. Both pumps use the same event-loan operations; `request_lifecycle.c`
-selects the pump, while `server.c` keeps connection writes and closure. Their
+assembly. Both pumps receive a stack-only `lie_http_pump_view` from
+`request_lifecycle.c`: it borrows request state, model ID and live pointers to
+the transport flags. `request_event.h` provides one inline event-loan rule for
+the pumps and transport. Neither pump includes the private connection layout;
+`server.c` keeps connection writes and closure. Their
 terminal failures use one lifecycle decision for foreground cancellation, tool-validation
 accounting and the pre-header HTTP error. Each pump retains its own Chat or
 Responses SSE terminal formatting after headers have been sent.
@@ -123,8 +128,9 @@ original job's event ticket or returns its output credit.
 
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
-Live event pumps still use the broad private server layout; the full phase 1/2
-request boundary remains open. CPU fixture tests establish
+live pumps use borrowed views; replay, retained-record linkage and lifecycle
+still use the private server layout, so the full phase 1/2 request boundary
+remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.
 
 The connection embeds a `lie_http_request_state` that holds the job, record,
@@ -132,9 +138,9 @@ event loan, replay cursor, wire options and single/multiple-choice output.
 The separate transport fields hold the parser, TCP/write handles, body and
 choice polls. `lie_http_retire_request()` accepts only the request state and
 runs exactly once after the last handle closes. This adds no allocation or
-dynamic dispatch to the token path. Admission and the live output pumps still
-access the private connection layout, so opaque request accessors and the
-broader phase 1/2 boundary remain open. Request preparation and core submission
-operate on that state directly. The admission bridge now borrows a narrow view
-from `openai_connection.c`, while history resolution, stored-record linkage
-and HTTP error projection still use opaque server/connection operations.
+dynamic dispatch to the token path. Request preparation and core submission
+operate on that state directly. The admission bridge borrows a narrow view
+from `openai_connection.c`; both live output pumps borrow their view from the
+lifecycle. History resolution, stored-record linkage and HTTP error projection
+still use opaque server/connection operations. Replay, retained-record
+lifecycle and transport remain the broader phase 1/2 work.
