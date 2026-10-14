@@ -134,9 +134,7 @@ static void wrote(uv_write_t *w, int status) {
 }
 static void record_response(connection *c, int code) {
     size_t method=c->parser.method==HTTP_GET?0:c->parser.method==HTTP_POST?1:2;
-    size_t status=code<400?0:code<500?1:2;
-    (void)lie_timer_record(c->owner->metrics,c->owner->http[method][status],
-                          (double)(lie_monotonic_ns()-c->started)/1e9);
+    lie_http_telemetry_response(c->owner, method, code, c->started);
 }
 static void queue_write(connection *c, char *owned, size_t bytes, int kind) {
   if (owned && kind != WRITE_FINAL && strncmp(owned, "HTTP/", 5)) {
@@ -1292,7 +1290,7 @@ void lie_http_pump_job(connection *c) {
           info.finish == LIE_FINISH_STOP || info.finish == LIE_FINISH_LENGTH;
       if (!finished) {
         if (info.output_invalid)
-          (void)lie_counter_add(c->owner->metrics, c->owner->tool_errors, 1);
+          lie_http_telemetry_tool_error(c->owner);
         if (!c->streaming) {
           if (info.output_invalid)
             lie_http_error_detail(c, 502, "invalid_tool_output", info.error);
@@ -1397,7 +1395,7 @@ void lie_http_pump_job(connection *c) {
 void lie_http_submit_chat(connection *c) {
   server *s = c->owner;
   if (!lie_http_backend_ready(s)) {
-    lie_counter_add(s->metrics, s->rejected, 1);
+    lie_http_telemetry_reject(s, LIE_HTTP_REJECT_BACKEND);
     lie_http_error_response(c, 503, "backend_unavailable");
     return;
   }
@@ -1438,7 +1436,7 @@ void lie_http_submit_chat(connection *c) {
                                     &request, error, &parameter);
   free(history_storage);
   if (!parsed) {
-    lie_counter_add(s->metrics, s->rejected_invalid, 1);
+    lie_http_telemetry_reject(s, LIE_HTTP_REJECT_INVALID);
     int code = !strcmp(error, "allocation_failed") ? 500 : 400;
     error_parameter(c, code, error, parameter ?
       "Unsupported request field; see error.param." : reason(code), parameter);
@@ -1449,7 +1447,7 @@ void lie_http_submit_chat(connection *c) {
   lie_steering_step steering_steps[LIE_STEERING_SCHEDULE_MAX]={0};
   lie_steering_schedule steering_plan={0};
   if(!steering_plan_parse(c,request.json_owner,steering_steps,&steering_plan)){
-    lie_chat_free(&request);lie_counter_add(s->metrics,s->rejected_invalid,1);
+    lie_chat_free(&request);lie_http_telemetry_reject(s, LIE_HTTP_REJECT_INVALID);
     lie_http_error_response(c,400,"invalid_steering_plan");return;
   }
   c->streaming = request.stream;
@@ -1567,8 +1565,7 @@ void lie_http_submit_chat(connection *c) {
       lie_record_release(c->record);
       c->record = NULL;
     }
-    lie_counter_add(s->metrics,
-                    result == 2 ? s->rejected_capacity : s->rejected, 1);
+    lie_http_telemetry_reject(s, result == 2 ? LIE_HTTP_REJECT_CAPACITY : LIE_HTTP_REJECT_BACKEND);
     lie_http_error_response(c,
                    result == 2   ? 429
                    : result == 3 ? 400
@@ -1752,7 +1749,7 @@ static void closed(uv_handle_t *h) {
   if (*p)
     *p = c->next;
   --s->active;
-  (void)lie_gauge_set(s->metrics, s->connections_meter, (double)s->active);
+  lie_http_telemetry_connections(s, s->active);
   json_object_put(c->calls);
   json_object_put(c->wire_options);
   for (unsigned i = 0; i < c->choice_count; ++i) {
@@ -1797,7 +1794,7 @@ static void accepted(uv_stream_t *stream, int status) {
     c->owner = s; c->management = l->management; c->started = lie_monotonic_ns(); c->tcp.data = c; c->handles=1;
     c->next = s->connections; s->connections = c; ++s->active;
     if (uv_accept(stream, (uv_stream_t *)&c->tcp) || s->active > MAX_CONNECTIONS) { close_connection(c); return; }
-    (void)lie_gauge_set(s->metrics, s->connections_meter, (double)s->active);
+    lie_http_telemetry_connections(s, s->active);
     int send_bytes=16384; (void)uv_send_buffer_size((uv_handle_t *)&c->tcp,&send_bytes);
     (void)uv_tcp_nodelay(&c->tcp,1);
     llhttp_init(&c->parser, HTTP_REQUEST, &s->settings); c->parser.data = c;
@@ -1806,40 +1803,7 @@ static void accepted(uv_stream_t *stream, int status) {
 static void tick(uv_timer_t *timer) {
   server *s = timer->data;
   uint64_t now_ns = lie_monotonic_ns();
-  (void)lie_gauge_set(s->metrics, s->uptime,
-                      (double)(now_ns - s->started) / 1e9);
-  (void)lie_gauge_set(s->metrics, s->ready, lie_http_backend_ready(s) ? 1 : 0);
-  if (s->worker) {
-    lie_worker_info info;
-    lie_worker_snapshot(s->worker, &info);
-    lie_http_update_throughput(s,false);
-    if (info.generated_tokens > s->generated_seen) {
-      (void)lie_counter_add(
-          s->metrics, s->tokens,
-          (double)(info.generated_tokens - s->generated_seen));
-      s->generated_seen = info.generated_tokens;
-    }
-    if (info.generated_reasoning_tokens > s->reasoning_seen) {
-      (void)lie_counter_add(
-          s->metrics, s->reasoning_tokens,
-          (double)(info.generated_reasoning_tokens - s->reasoning_seen));
-      s->reasoning_seen = info.generated_reasoning_tokens;
-    }
-    const uint64_t values[] = {info.reasoning_only_stops, info.length_in_reasoning,
-                               info.length_in_answer, info.forced_reasoning_tokens};
-    bool changed = false;
-    for (unsigned i = 0; i < 4; ++i) if (values[i] > s->reasoning_diagnostics_seen[i]) {
-      (void)lie_counter_add(s->metrics, s->reasoning_diagnostics[i],
-                           (double)(values[i] - s->reasoning_diagnostics_seen[i]));
-      s->reasoning_diagnostics_seen[i] = values[i]; changed = true;
-    }
-    if (changed && s->debug_timings) {
-      printf("LIE reasoning: thought-only stops %llu | length in reasoning %llu | length in answer %llu | forced close tokens %llu | totals since core creation\n",
-        (unsigned long long)values[0], (unsigned long long)values[1],
-        (unsigned long long)values[2], (unsigned long long)values[3]);
-      fflush(stdout);
-    }
-  }
+  lie_http_telemetry_tick(s, now_ns);
   for (connection *c = s->connections; c; c = c->next)
     if (now_ns - c->started >= ((c->job || c->await_cancel || c->replay)
                                     ? s->inference_timeout_ns
@@ -1878,10 +1842,7 @@ static void worker_event(uv_poll_t *poll, int status, int events) {
       lie_http_pump_job(c);
   lie_worker_info info;
   lie_worker_snapshot(s->worker, &info);
-  uint64_t settled=info.completed_requests+info.cancelled_requests+info.failed_requests;
-  lie_http_update_throughput(s,settled!=s->settled_seen||info.state==LIE_STOPPED);
-  s->settled_seen=settled;
-  (void)lie_gauge_set(s->metrics, s->ready, lie_http_backend_ready(s) ? 1 : 0);
+  lie_http_telemetry_worker_event(s, &info);
   if (s->stopping && info.state == LIE_STOPPED &&
       !uv_is_closing((uv_handle_t *)poll)) {
     uv_poll_stop(poll);
@@ -2232,11 +2193,8 @@ int main(int argc, char **argv) {
   s.started = lie_monotonic_ns();
   s.model_id = model_id;
   s.max_active = options.max_active;
-  s.debug_timings=debug_timings;
-  s.debug_pipeline=debug_pipeline;
-  s.debug_loops=debug_loops||debug_pipeline;
-  s.debug_completions=debug_completions||debug_pipeline;
-  s.diagnostics_enabled=diagnostics;
+  lie_http_telemetry_configure(&s, debug_timings, debug_pipeline,
+                               debug_loops, debug_completions, diagnostics);
   s.inference_timeout_ns = (uint64_t)timeout_ms * 1000000;
   snprintf(s.instance, sizeof(s.instance), "%ld-%llu", (long)getpid(),
            (unsigned long long)s.started);

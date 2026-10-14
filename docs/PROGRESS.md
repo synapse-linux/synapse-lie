@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## HTTP telemetry state ownership — October 14, 2026
+
+`src/http/telemetry_state.h` now groups the HTTP metric handles, observation
+cursors and debug flags in one reactor-owned state. The transport reports
+responses, rejections, connection counts, ticks and worker events through
+`src/http/telemetry.h`; it no longer updates individual metric handles. The
+registry lifetime and libuv connections remain with the server. The telemetry
+module still reads the broad private server layout, so the borrowed-view
+boundary remains open.
+
+Host and ASan/UBSan builds passed. The metrics and monitor parser tests, plus
+synthetic HTTP serving, performance-accounting and no-model monitor fixtures,
+passed in both builds on private loopback ports. LeakSanitizer was disabled
+because this sandbox blocks its ptrace support. No model or GPU was used; this
+change has no measured throughput claim.
+
 ## Exact tool-history spans — October 14, 2026
 
 The protocol parser and core now preserve decoded argument key/string lengths

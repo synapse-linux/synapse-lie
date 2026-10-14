@@ -10,6 +10,7 @@
 #include "lie/tools.h"
 #include "lie/wire.h"
 #include "lie/worker.h"
+#include "telemetry_state.h"
 #include <json-c/json.h>
 #include <llhttp.h>
 #include <stdbool.h>
@@ -85,7 +86,7 @@ struct server {
   size_t active;
   bool stopping;
   lie_metrics *metrics;
-  lie_meter uptime, ready, connections_meter, rejected, tokens, http[3][3];
+  lie_http_telemetry_state telemetry;
   uint64_t started;
   char instance[64];
   const char *model_id;
@@ -94,29 +95,9 @@ struct server {
   stored_request *stored;
   uv_poll_t worker_poll;
   bool worker_poll_initialized;
-  uint64_t request_counter, generated_seen, reasoning_seen,
-      inference_timeout_ns;
+  uint64_t request_counter, inference_timeout_ns;
   unsigned max_active;
   bool steering_enabled;
-  lie_meter rejected_capacity, rejected_invalid, tool_errors, reasoning_tokens;
-  lie_meter reasoning_diagnostics[4];
-  uint64_t reasoning_diagnostics_seen[4];
-  lie_meter phase_tokens[2], phase_duration[2], phase_mean[2], phase_chunk[2];
-  lie_throughput_info throughput_seen;
-  uint64_t debug_calls[2], debug_last_ns, settled_seen;
-  bool debug_timings;
-  bool debug_pipeline;
-  bool diagnostics_enabled;
-  uint64_t pipeline_last_ns, pipeline_calls;
-  lie_meter diagnostic_time[8], diagnostic_bucket[4][3];
-  lie_meter diagnostic_enabled, diagnostic_valid;
-  lie_diagnostics_info diagnostics_seen;
-  bool debug_loops;
-  lie_loop_info loops_seen;
-  lie_meter loop_counters[6],loop_last[3];
-  bool debug_completions;
-  lie_completion_info completions_seen;
-  lie_meter completion_counters[5],diagnostic_shape[2][3];
 };
 struct stored_request {
   server *owner;
