@@ -144,6 +144,11 @@ One server-owned terminal-failure decision now serves the one-choice and
 multiple-choice pumps. It fixes the multi-choice malformed-tool response and
 counter while leaving Chat/Responses SSE projection with their wire owners.
 Admission and the broad request layout still prevent completion of phase 2.
+Final connection close now delegates release of job, record, choices, wire
+options and accumulated output to the request lifecycle owner. The transport
+still closes libuv handles and frees its body/connection storage. This is one
+once-per-request ownership transition, with no added token-path dispatch;
+the broad private layout and admission interface remain open.
 Telemetry still uses one synchronous stack view per call; the remaining HTTP
 bridges and private request header need the same ownership review.
 

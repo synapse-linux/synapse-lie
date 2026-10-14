@@ -9927,3 +9927,31 @@ cause. Independent review, strong closure, five-FD release and external
 two-scan/KFD checks passed. Evidence is in
 `evidence/http-output-event-20261014/`. Admission and terminal SSE projection
 remain separate work in the broader reactive request lifecycle.
+
+## 2026-10-14: request lifecycle owns final HTTP state retirement
+
+After the last libuv handle closes and no event ticket is borrowed,
+`request_lifecycle.c` now detaches the foreground stored request and releases
+the connection-held record, job or choice references, output buffers and wire
+options. `server.c` retains ownership of its HTTP body and connection memory.
+The reference-release order is unchanged. This once-per-request source
+boundary adds no token-path work; the private connection layout remains broad.
+
+Release and ASan/UBSan synthetic server builds pass. Five focused HTTP
+contracts plus serving, Responses and tool-call integration pass in each
+build. A parent/current loopback witness matches status, headers and SSE
+frame counts for Chat single-choice, Chat multi-choice, Responses and stored
+replay. Synthetic HTTP ABBA latency changes are −0.10%, +1.03% and +0.08%
+for those first three routes; this short CPU fixture does not establish a
+runtime speed change.
+
+The required end-of-delivery `corpus-walk-v2` used the same saved Q2 binaries
+and physical 2K/4K/6K/8K input in C1 AR and ABBA order. Selected PP medians
+were 1489.639, 1354.809, 1342.444 and 1351.865 tok/s; historical medians
+were 1555.424, 1426.326, 1393.802 and 1420.312 tok/s. Selected PP gaps
+were −4.23%, −5.01%, −3.68% and −4.82%; TG remained near 27.8 tok/s. All
+same-arm PP drift was below 1.6%. These binaries predate the HTTP change, so
+the checkpoint monitors the existing Q2 gap and cannot attribute it to this
+refactor. Independent hash/output-ID review passed, followed by strong
+closure, release of all five original FDs and two clean external scans. Raw
+evidence is in `evidence/http-request-retirement-20261014/`.
