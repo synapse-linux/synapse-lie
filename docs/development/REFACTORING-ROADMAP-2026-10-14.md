@@ -80,6 +80,9 @@ by bench and HTTP. Each client retains the decision to grant credit, and the
 single- and multi-choice pumps still own their protocol projections. This
 removes one duplicated loan transition; it does not complete phase 2's
 terminal-publication and slow-client acceptance gates.
+An HTTP rejection during a pending libuv write now leaves the event loan with
+the write-completion callback. Synthetic HTTP checks pass in normal and
+ASan/UBSan builds; an observed slow-client run is still required for phase 2.
 
 Phase 5 source ownership: GLM session creation, weight binding, buffer
 allocation and close now live in `session_open.c`; token execution remains in
@@ -166,9 +169,10 @@ keeps the earlier refusal reason in the diagnostic and stops admission; a
 successful close leaves refusal behavior unchanged. The Gufo adapter can
 return an owner error before deleting the opaque prompt, so a failed close
 does not prove resource release. Synthetic job/core/flow and ASan/UBSan tests
-cover propagation; original-model vision qualification remains a separate
-gate. The available history does not show this discarded result as a fix for
-loop or malformed output.
+cover propagation only. They do not exercise original image inference;
+original-model visual parity, retirement and performance remain a separate
+vision gate. The available history does not show this discarded result as a
+fix for loop or malformed output.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in

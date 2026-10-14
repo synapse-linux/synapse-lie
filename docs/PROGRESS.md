@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Pending HTTP writes retain their event loan — October 14, 2026
+
+If a new response is rejected while an earlier libuv write is pending, the
+connection closes but leaves that write's event loan with its completion
+callback. Releasing it immediately could grant output credit before the
+pending write finished. The synthetic OpenAI HTTP route checks pass in normal
+and ASan/UBSan builds. This is shared HTTP lifecycle behavior; it does not
+establish original-model vision correctness or complete the slow-client gate.
+
+The vision prompt-close fault test below uses a synthetic provider. Original
+image inference, visual parity and performance remain unqualified here.
+
 ## Bench and HTTP share the event release-to-credit operation — October 14, 2026
 
 The shared C17 event contract now provides `lie_job_event_ack`: it releases a

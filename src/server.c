@@ -63,7 +63,10 @@ void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind) {
   if (!owned || c->closing || c->writing || bytes > MAX_RESPONSE) {
     free(owned);
     lie_http_close_connection(c);
-    lie_http_event_release(c);
+    /* A pending uv_write still owns the event loan. Its callback releases
+     * the ticket after the borrowed write has completed or failed. */
+    if (!c->writing)
+      lie_http_event_release(c);
     return;
   }
   c->response = owned;
