@@ -37,24 +37,21 @@ void lie_http_pump_single(connection *c, lie_http_pump_view view) {
   if (r->streaming && !*view.responded)
     return;
   for (;;) {
-    lie_flow_status status = lie_http_request_event_next(r, r->record != NULL);
-    if (status == LIE_FLOW_WOULD_BLOCK || status == LIE_FLOW_CLOSED)
+    bool retain_text = !r->streaming || r->buffer_tool_turn || r->responses;
+    lie_http_output_next_status status = lie_http_request_next_output(
+        r, &r->output, r->record != NULL, retain_text, *view.closing);
+    if (status == LIE_HTTP_OUTPUT_WAIT)
       return;
-    if (status != LIE_FLOW_OK) {
+    if (status == LIE_HTTP_OUTPUT_FLOW_ERROR) {
       lie_http_close_connection(c);
+      return;
+    }
+    if (status == LIE_HTTP_OUTPUT_COPY_ERROR) {
+      lie_http_close_connection(c);
+      lie_http_request_event_release(r, *view.closing);
       return;
     }
     bool terminal = r->delivery.event.kind == LIE_EVENT_TURN_END;
-    if (r->delivery.event.kind == LIE_EVENT_PROGRESS) {
-      lie_http_request_event_release(r, *view.closing);
-      continue;
-    }
-    bool retain_text = !r->streaming || r->buffer_tool_turn || r->responses;
-    if (!lie_http_output_apply(&r->output, &r->delivery.event, retain_text)) {
-      lie_http_close_connection(c);
-      lie_http_request_event_release(r, *view.closing);
-      return;
-    }
     if (r->delivery.event.kind == LIE_EVENT_REASONING) {
       if (r->streaming && r->delivery.event.bytes) {
         char *chunk =

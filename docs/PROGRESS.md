@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Shared HTTP event-to-output transition — October 14, 2026
+
+The single-choice and multi-choice OpenAI pumps now use one inline C17
+transition for borrowing the next core event, discarding progress events and
+copying retained output before event credit can be returned. Their distinct
+Chat/Responses wire formats, choice scheduling and libuv writes remain at the
+transport boundary. The helper preserves the existing error order: a failed
+copy leaves the event loan borrowed until the transport closes and releases
+it. Four focused HTTP loopback contracts pass in the normal and ASan/UBSan
+builds. This reduces a duplicated phase-2 lifecycle rule but does not complete
+phase 2: admission, terminal wire projection and broad transport layout access
+still need their ownership work. No performance benchmark was run.
+
 ## Phase D remains open; performance gate moved to phase completion — October 14, 2026
 
 The GLM host matrix dispatch witness is a committed phase-0b slice, not a

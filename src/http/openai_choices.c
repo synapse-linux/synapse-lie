@@ -81,23 +81,20 @@ void lie_http_pump_choices(connection *c, lie_http_pump_view view) {
       continue;
     r->job = lie_choices_job(r->choices, i);
     for (;;) {
-      lie_flow_status rc = lie_http_request_event_next(r, r->record && i == 0);
-      if (rc == LIE_FLOW_WOULD_BLOCK || rc == LIE_FLOW_CLOSED)
+      lie_http_output_next_status rc = lie_http_request_next_output(
+          r, &row->output, r->record && i == 0, true, *view.closing);
+      if (rc == LIE_HTTP_OUTPUT_WAIT)
         break;
-      if (rc != LIE_FLOW_OK) {
+      if (rc == LIE_HTTP_OUTPUT_FLOW_ERROR) {
         lie_http_close_connection(c);
+        return;
+      }
+      if (rc == LIE_HTTP_OUTPUT_COPY_ERROR) {
+        lie_http_close_connection(c);
+        lie_http_request_event_release(r, *view.closing);
         return;
       }
       bool terminal = r->delivery.event.kind == LIE_EVENT_TURN_END;
-      if (r->delivery.event.kind == LIE_EVENT_PROGRESS) {
-        lie_http_request_event_release(r, *view.closing);
-        continue;
-      }
-      if (!lie_http_output_apply(&row->output, &r->delivery.event, true)) {
-        lie_http_close_connection(c);
-        lie_http_request_event_release(r, *view.closing);
-        return;
-      }
       if(r->delivery.event.kind==LIE_EVENT_TOOL_START || r->delivery.event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
         if(r->streaming) {
           char *chunk=lie_wire_reindex(lie_wire_tool_event(r->request_id,view.model_id,

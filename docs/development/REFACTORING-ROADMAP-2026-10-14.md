@@ -122,6 +122,9 @@ The OpenAI event pumps now use one owned output-state type for each request or
 choice, with one init/dispose path for accumulated text, reasoning and tool
 calls. Wire cursors and libuv handles remain with the transport. This is a
 source-ownership slice within D; the broader lifecycle contract remains open.
+Both pumps also use one inline event-to-output transition for progress filtering,
+event borrowing and payload copy before credit release. Wire projection and
+choice scheduling remain distinct; the full phase-2 lifecycle is still open.
 The same response-state module now also owns the bounded text/reasoning append
 and completed tool-call JSON copy for both live pumps. Their Chat/Responses
 wire formatting and choice scheduling stay separate. This removes duplicated
