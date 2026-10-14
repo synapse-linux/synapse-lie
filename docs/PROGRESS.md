@@ -43,6 +43,22 @@ metadata and all five original locks free. The frozen plan, raw results and
 independent review are retained in local
 `evidence/http-output-state-20261014/`. No future GPU window follows.
 
+A separate fresh five-FD repeat used the *same* `corpus-walk-v2` binaries,
+physical IDs and ABBA order. Its selected 8K prefill samples returned to
+**1,350.658 and 1,348.005 token/s** (median 1,349.331); historical 8K was
+1,417.219 and 1,430.201 (median 1,423.710). The selected 8K drop in the
+delivery checkpoint is therefore not persistent in this repeat. At 2K/4K/6K,
+repeat selected medians are 1,489.439/1,355.193/1,340.361 token/s. The 6K
+arms drift in both binaries, so their median is less stable. Physical input
+hashes, output IDs and independent review pass. The source of the transient
+8K slowdown remains unidentified without GPU clocks or a kernel trace; it is
+not evidence of an HTTP-source regression. Repeat strong closure SHA256 is
+`2a40446fc0c4b78648a10fefbc1fb67d2920aeda7bf94fe5912dd72a5509050c`;
+five-FD release SHA256 is
+`4472a0b3ecb62397a10b629a3274d6bef39b78950b1485a0955f4ec7e8144cb6`.
+Two external scans found no owned process or KFD client and all five original
+locks free. Evidence is local in `evidence/http-output-state-repeat-20261014/`.
+
 ## Stored-record lookup reuses the record-store identity — October 14, 2026
 
 The retained route now looks up and pins a visible record once, then matches
