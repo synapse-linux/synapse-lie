@@ -1,0 +1,110 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_WORKER_INTERNAL_H
+#define LIE_WORKER_INTERNAL_H
+
+/* Private owner state shared only by worker and its C17 control module. */
+#include "core_events.h"
+#include "core_input.h"
+#include "generation.h"
+#include "lie/core.h"
+#include "lie/reasoning.h"
+#include "prefix_cache.h"
+#include "scheduler.h"
+#include "throughput.h"
+#include "diagnostics.h"
+#include <pthread.h>
+#include <stdatomic.h>
+
+struct lie_job {
+  lie_core *owner;
+  lie_core_request request;
+  void *request_storage;
+  size_t request_bytes;
+  bool automatic_output;
+  unsigned output_limit; /* Worker-owned; input reservation remains immutable. */
+  int32_t *output_ids;
+  lie_token_logprobs *scores;
+  size_t *score_offsets, visible_bytes, scored_bytes;
+  float *reporting_logits;
+  lie_stop_state stop;
+  lie_reasoning_decoder reasoning;
+  bool thinking_started;
+  lie_job_completion_info completion; /* Job gate; final physical observation. */
+  lie_loop_options loop_options;
+  lie_loop_detector *loop_detector;
+  lie_loop_report loop_report; /* Job gate; accepted physical output only. */
+  int32_t reasoning_close[LIE_REASONING_CLOSE_MAX];
+  size_t reasoning_close_count, reasoning_close_offset;
+  bool forcing_reasoning, has_answer;
+  lie_flow *flow;
+  lie_event_stream *events;
+  unsigned
+      output_mode; /* Single consumer: 0 unset, 1 legacy raw, 2 semantic. */
+  char output_identity[64];
+  atomic_uint refs;
+  atomic_bool cancel;
+  atomic_bool semantic_active, semantic_done;
+  /* Metadata synchronized separately from the model; never holds GPU work. */
+  pthread_mutex_t gate;
+  lie_job_info info;
+  uint64_t queue_enqueued_ns;
+  bool queue_enqueued_valid, queue_started;
+  lie_prefill_info prefill; /* Immutable job admission configuration. */
+  lie_sequence *sequence; /* worker only */
+  unsigned char cache_scope[32];
+  unsigned char semantic_scope[32]; /* Image/chunk identity before steering composition. */
+  lie_job_steering_info steering; /* Copied requests/snapshots under job gate. */
+  lie_steering_schedule_info *schedule; /* Optional copied immutable steps. */
+  int32_t *prompt;
+  size_t tokens, fed;
+  size_t checkpoint, next_continued, last_capture;
+  char *rendered;
+  size_t rendered_bytes, rendered_capacity;
+  size_t *text_offsets;
+  bool text_lookup, text_complete, shutdown_saved, finish_pending;
+  lie_cache_reason capture_pending;
+  lie_cache_metadata restored_metadata;
+  bool cache_checked, capture_checked;
+  bool ssd_checked;
+  uint64_t ssd_ticket;
+  uint32_t position;   /* Last validated completed frontier; worker only. */
+  uint64_t trace_id;   /* Immutable admission identity, independent of slot reuse. */
+  bool executing;      /* Protected by owner gate; cancellation observation. */
+  bool output_blocked; /* Worker-owned, aggregate snapshot under owner gate. */
+  uint64_t diagnostic_decode_end, diagnostic_service_end, diagnostic_blocked;
+};
+struct lie_core {
+  pthread_t thread;
+  pthread_mutex_t gate;
+  atomic_bool stop;
+  lie_core_info info;
+  lie_attention_dispatch_info attention_dispatch;
+  lie_kernel_plan_info kernel_plan;
+  lie_core_options options;
+  lie_generation_policy generation_policy;
+  lie_loop_info loops; /* Core gate; shared authoritative observations. */
+  lie_completion_info completions; /* Core gate; one latest record, all counts. */
+  lie_prefill_info prefill; /* Configuration protected by the core gate. */
+  char *path;
+  char output_namespace[33]; /* Independent of HTTP; unique across core
+                                restarts. */
+  char *mtp_path, *vision_path;
+  char *steering_path;
+  lie_steering_model_options steering_options;
+  lie_steering_model_info steering_info; /* Immutable READY admission record. */
+  lie_job *jobs[LIE_CORE_JOBS];
+  unsigned preparing; /* Bounded admission copies, protected by gate. */
+  int wake, notice;
+  lie_model *model;
+  lie_prefix_cache cache;
+  lie_store *store;
+  char *ssd_path;
+  lie_job *dispatch; /* Pinned worker job, protected by owner gate. */
+  lie_scheduler scheduler; /* State/trace protected by the core gate. */
+  lie_throughput_info throughput; /* Same completed-call clocks; core gate. */
+  lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
+  uint64_t diagnostics_revision;
+};
+void lie_worker_signal_fd(int fd);
+
+#endif

@@ -292,3 +292,9 @@ requires a narrower private owner-state interface; decode and completion are
 still in the monolithic worker. The focused host/sanitizer tests passed; three
 unrelated failures were reproduced on clean `develop`, so they remain open
 baseline defects rather than qualification evidence for this refactor.
+
+The first physical split now places public policy controls and snapshots in
+`src/core_control.c`. A private owner-state header connects that module to the
+single worker; no public layout or second scheduler was introduced. The owner
+loop, admission, cache, numerical dispatch and completion remain together in
+`worker.c`, so the phase-4 split and control-path profiling are still open.

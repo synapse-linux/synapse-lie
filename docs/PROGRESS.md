@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Core controls are separate from the inference owner — October 14, 2026
+
+`src/core_control.c` now owns generation/loop policies, scheduling and prefill
+controls, diagnostics toggles, and their public snapshots. `worker.c` retains
+the single inference owner and event loop. Both C17 modules share only a
+private `worker_internal.h` layout and one internal eventfd signal function;
+the public ABI, lock ownership and control behavior are unchanged. The moved
+control block matches its former source apart from that signal name.
+
+The full host build and focused 26-case core suite pass in normal and
+ASan/UBSan builds. HTTP, Actuator and benchmark control tests also pass. The
+three earlier core test failures were already reproduced on clean `develop`
+and remain open independently. This source split makes controls easier to
+locate; it does not establish a PP/TG or host-latency gain.
+
 ## Core owner preparation has an explicit outcome — October 14, 2026
 
 The C17 worker now keeps admission, prompt preparation, sequence setup and
