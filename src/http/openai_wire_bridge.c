@@ -6,7 +6,7 @@ char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
       .request_id = c->request_id,
       .reasoning = c->reasoning,
       .reasoning_bytes = c->reasoning_bytes,
-      .event_token_end = c->event.token_offset + c->event.tokens,
+      .event_token_end = c->delivery.event.token_offset + c->delivery.event.tokens,
       .options = c->stored ? c->stored->options : c->wire_options,
       .job = c->job,
       .logprob_cursor = &c->logprob_cursor,

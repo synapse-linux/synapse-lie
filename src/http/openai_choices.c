@@ -98,24 +98,24 @@ void lie_http_pump_choices(connection *c) {
         lie_http_close_connection(c);
         return;
       }
-      bool terminal = c->event.kind == LIE_EVENT_TURN_END;
-      if (c->event.kind == LIE_EVENT_PROGRESS) {
+      bool terminal = c->delivery.event.kind == LIE_EVENT_TURN_END;
+      if (c->delivery.event.kind == LIE_EVENT_PROGRESS) {
         lie_http_event_release(c);
         continue;
       }
-      if(c->event.kind==LIE_EVENT_TOOL_START || c->event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
+      if(c->delivery.event.kind==LIE_EVENT_TOOL_START || c->delivery.event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
         if(c->streaming) {
           char *chunk=lie_wire_reindex(lie_wire_tool_event(c->request_id,c->owner->model_id,
-              c->created,c->event.call,c->event.kind==LIE_EVENT_TOOL_START),i,false);
+              c->created,c->delivery.event.call,c->delivery.event.kind==LIE_EVENT_TOOL_START),i,false);
           row->semantic_streamed=true;c->choice_cursor=(i+1)%c->choice_count;
           lie_http_queue_write(c,chunk,chunk?strlen(chunk):0,WRITE_STREAM);return;
         }
         lie_http_event_release(c);continue;
       }
-      if (c->event.kind == LIE_EVENT_TOOL_CALL) {
+      if (c->delivery.event.kind == LIE_EVENT_TOOL_CALL) {
         if (!row->calls)
           row->calls = json_object_new_array();
-        json_object *call = lie_output_call_json(c->event.call);
+        json_object *call = lie_output_call_json(c->delivery.event.call);
         if (!call || !row->calls) {
           json_object_put(call);
           lie_http_close_connection(c);
@@ -126,19 +126,19 @@ void lie_http_pump_choices(connection *c) {
         lie_http_event_release(c);
         continue;
       }
-      if (c->event.kind == LIE_EVENT_REASONING) {
+      if (c->delivery.event.kind == LIE_EVENT_REASONING) {
         if (!lie_http_output_append(&row->reasoning, &row->reasoning_capacity,
-                           &row->reasoning_bytes, c->event.text,
-                           c->event.bytes)) {
+                           &row->reasoning_bytes, c->delivery.event.text,
+                           c->delivery.event.bytes)) {
           lie_http_close_connection(c);
           lie_http_event_release(c);
           return;
         }
-        if (c->streaming && c->event.bytes) {
+        if (c->streaming && c->delivery.event.bytes) {
           char *chunk =
               lie_wire_reindex(lie_wire_reasoning_chunk(
                                    c->request_id, c->owner->model_id,
-                                   c->created, c->event.text, c->event.bytes),
+                                   c->created, c->delivery.event.text, c->delivery.event.bytes),
                                i, false);
           row->semantic_streamed = true;
           c->choice_cursor = (i + 1) % c->choice_count;
@@ -148,20 +148,20 @@ void lie_http_pump_choices(connection *c) {
         lie_http_event_release(c);
         continue;
       }
-      if (!lie_http_output_append(&row->text, &row->capacity, &row->bytes, c->event.text,
-                         c->event.bytes)) {
+      if (!lie_http_output_append(&row->text, &row->capacity, &row->bytes, c->delivery.event.text,
+                         c->delivery.event.bytes)) {
         lie_http_close_connection(c);
         lie_http_event_release(c);
         return;
       }
       if (!terminal) {
-        if (c->streaming && c->event.bytes) {
+        if (c->streaming && c->delivery.event.bytes) {
           row->semantic_streamed=true;
           c->choice_cursor = (i + 1) % c->choice_count;
           c->logprob_cursor = row->logprob_cursor;
           char *chunk = lie_wire_reindex(
               lie_wire_chunk(c->request_id, c->owner->model_id, c->created,
-                             c->event.text, c->event.bytes, false),
+                             c->delivery.event.text, c->delivery.event.bytes, false),
               i, false);
           lie_http_queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
           row->logprob_cursor = c->logprob_cursor;
@@ -170,7 +170,7 @@ void lie_http_pump_choices(connection *c) {
         lie_http_event_release(c);
         continue;
       }
-      row->info = c->event.info;
+      row->info = c->delivery.event.info;
       row->done = true;
       ++c->choice_done;
       if (row->info.finish != LIE_FINISH_STOP &&

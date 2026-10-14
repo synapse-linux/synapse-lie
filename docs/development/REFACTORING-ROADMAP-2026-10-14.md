@@ -185,6 +185,9 @@ across single- and multiple-choice streams. The core still owns credit and
 records; libuv still owns writes and handles. This is a phase 2 slice, not
 completion of the request contract: admission, replay and the broad private
 header remain to be narrowed.
+The event loan now owns only its event and borrowed-ticket bit; its C module
+uses core types rather than the private libuv connection layout. Inline
+adapters pass close/background/write policy without a new per-event call.
 
 The first phase 0b operator slice puts GLM index-selection applicability in
 the C17 planner. Its HIP launcher consumes the resolved strategy, rather than

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## HTTP event loan no longer borrows the transport layout — October 14, 2026
+
+`src/http/event_delivery.c` now owns a typed event loan containing the current
+event and its borrowed-ticket bit. It receives the job/record and the
+transport's close/background/write policy explicitly, without including the
+libuv connection layout. Inline adapters preserve the existing one-call event
+path and keep job, record and choice references with the request. Streaming
+still releases the ticket after the write callback; a closing foreground
+stops granting output credit while a background record can continue.
+
+Focused synthetic OpenAI/semantic HTTP and tool disconnect fixtures pass on
+host and under ASan/UBSan; Responses replay passes on host. The private HTTP
+header and admission path remain broad. No GPU or throughput result follows.
+
 ## Steering response projection is transport-independent — October 14, 2026
 
 `src/http/openai_steering_wire.c` now builds the steering JSON from borrowed

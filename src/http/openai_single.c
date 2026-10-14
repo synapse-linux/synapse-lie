@@ -54,54 +54,54 @@ void lie_http_pump_single(connection *c) {
       lie_http_close_connection(c);
       return;
     }
-    bool terminal = c->event.kind == LIE_EVENT_TURN_END;
-    if (c->event.kind == LIE_EVENT_PROGRESS) {
+    bool terminal = c->delivery.event.kind == LIE_EVENT_TURN_END;
+    if (c->delivery.event.kind == LIE_EVENT_PROGRESS) {
       lie_http_event_release(c);
       continue;
     }
-    if (c->event.kind == LIE_EVENT_REASONING) {
+    if (c->delivery.event.kind == LIE_EVENT_REASONING) {
       if (!lie_http_output_append(&c->reasoning, &c->reasoning_capacity,
-                         &c->reasoning_bytes, c->event.text, c->event.bytes)) {
+                         &c->reasoning_bytes, c->delivery.event.text, c->delivery.event.bytes)) {
         lie_http_close_connection(c);
         lie_http_event_release(c);
         return;
       }
-      if (c->streaming && c->event.bytes) {
+      if (c->streaming && c->delivery.event.bytes) {
         char *chunk =
             c->responses
                 ? lie_response_reasoning_event(
-                      c->request_id, c->event.text, c->event.bytes,
+                      c->request_id, c->delivery.event.text, c->delivery.event.bytes,
                       &c->response_sequence, &c->response_reasoning_started)
                 : lie_wire_reasoning_chunk(c->request_id, c->owner->model_id,
-                                           c->created, c->event.text,
-                                           c->event.bytes);
+                                           c->created, c->delivery.event.text,
+                                           c->delivery.event.bytes);
         lie_http_queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
         return;
       }
       lie_http_event_release(c);
       continue;
     }
-    if(c->event.kind==LIE_EVENT_TOOL_START || c->event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
+    if(c->delivery.event.kind==LIE_EVENT_TOOL_START || c->delivery.event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
       if(c->streaming) {
-        bool start=c->event.kind==LIE_EVENT_TOOL_START;
+        bool start=c->delivery.event.kind==LIE_EVENT_TOOL_START;
         char *chunk =
             c->responses
                 ? lie_response_tool_event(
-                      c->request_id, c->event.call, start,
-                      c->event.call->index +
+                      c->request_id, c->delivery.event.call, start,
+                      c->delivery.event.call->index +
                           (c->response_text_started ? 1 : 0) +
                           (c->response_reasoning_started ? 1 : 0),
                       &c->response_sequence)
                 : lie_wire_tool_event(c->request_id, c->owner->model_id,
-                                      c->created, c->event.call, start);
+                                      c->created, c->delivery.event.call, start);
         c->semantic_streamed=true;
-        if(start) c->tool_start_count=c->event.call->index+1;
+        if(start) c->tool_start_count=c->delivery.event.call->index+1;
         lie_http_queue_write(c,chunk,chunk?strlen(chunk):0,WRITE_STREAM);return;
       }
       lie_http_event_release(c);continue;
     }
-    if (c->event.kind == LIE_EVENT_TOOL_CALL) {
-      json_object *call = lie_output_call_json(c->event.call);
+    if (c->delivery.event.kind == LIE_EVENT_TOOL_CALL) {
+      json_object *call = lie_output_call_json(c->delivery.event.call);
       if (!c->calls)
         c->calls = json_object_new_array();
       if (!call || !c->calls) {
@@ -114,10 +114,10 @@ void lie_http_pump_single(connection *c) {
       lie_http_event_release(c);
       continue;
     }
-    const char *text = c->event.text;
-    size_t bytes = c->event.bytes;
+    const char *text = c->delivery.event.text;
+    size_t bytes = c->delivery.event.bytes;
     if (terminal)
-      info = c->event.info;
+      info = c->delivery.event.info;
     if (!c->streaming || c->buffer_tool_turn || c->responses) {
       if (!lie_http_output_append(&c->text, &c->text_capacity, &c->text_bytes, text,
                          bytes)) {

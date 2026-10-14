@@ -73,7 +73,7 @@ bool lie_http_route_openai_stored(connection *c, char *query) {
       if (stream) {
         c->record = lie_records_get(s->records, id, (int64_t)time(NULL));
         c->replay = true;
-        c->replay_state.event = &c->event;
+        c->replay_state.event = &c->delivery.event;
         c->responses = true;
         c->streaming = true;
         c->replay_after = after;

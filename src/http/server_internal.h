@@ -11,6 +11,7 @@
 #include "lie/wire.h"
 #include "lie/worker.h"
 #include "json_text.h"
+#include "event_delivery.h"
 #include "openai_wire.h"
 #include "openai_replay.h"
 #include "telemetry_state.h"
@@ -57,8 +58,8 @@ struct connection {
   unsigned handles;
   enum { WRITE_FINAL, WRITE_STREAM, WRITE_STREAM_END } write_kind;
   uv_poll_t output_poll;
-  bool poll_initialized, loan;
-  lie_event event;
+  bool poll_initialized;
+  lie_http_event_loan delivery;
   lie_job *job;
   lie_record *record;
   stored_request *stored;
@@ -116,6 +117,26 @@ struct stored_request {
   unsigned choices;
   lie_job *steering_choices[LIE_CORE_JOBS]; /* Retained extra choices; record owns 0. */
 };
+
+/* The request holds job/record/choice references; delivery owns only the
+ * borrowed event ticket. These inline adapters add no per-token dispatch. */
+static inline lie_flow_status lie_http_event_next(connection *c,
+                                                   bool recorded) {
+  return lie_http_loan_next(&c->delivery, c->job, c->record, recorded);
+}
+static inline void lie_http_event_release(connection *c) {
+  /* A background record continues after its foreground disconnects. */
+  bool background = c->stored && c->stored->background;
+  lie_http_loan_release(&c->delivery, c->job, !c->closing || background);
+}
+static inline void lie_http_event_cancel(connection *c) {
+  bool background = c->stored && c->stored->background;
+  lie_http_loan_cancel(&c->delivery, c->job, c->choices, background, c->writing,
+                       !c->closing || background);
+}
+static inline bool lie_http_event_has_loan(const connection *c) {
+  return c->delivery.borrowed;
+}
 
 void lie_http_respond(connection *c, int code, const char *type, const char *body);
 /* Shared transport operations for source-owned HTTP output modules. The

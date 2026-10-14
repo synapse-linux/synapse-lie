@@ -5,7 +5,10 @@
 The C17 core owns jobs, event tickets and output credit. `lie_records` owns
 retained history; a live foreground connection is its sole event consumer when
 attached. `src/http/event_delivery.c` is the HTTP consumer boundary for both
-Chat and Responses, with the same operations for one or several choices.
+Chat and Responses, with the same operations for one or several choices. Its
+event loan stores the event and borrowed-ticket bit; request-owned job/record
+references and transport close/background/write policy are passed explicitly.
+Inline transport adapters avoid another call in the per-event path.
 `src/http/openai_choices.c` owns multiple-choice event assembly and scheduling
 on the same libuv thread; it calls the shared event-loan operations and asks
 the transport to write or close. No second listener or core job owner exists.
@@ -29,7 +32,7 @@ original job's event ticket or returns its output credit.
 | Transition | Owner | Rule |
 | --- | --- | --- |
 | Request admission | OpenAI admission and core | Parse and validate once, submit to the shared core, and attach the optional record only after the job is admitted. Errors are sent before transport polls start. |
-| Event acquisition | HTTP event delivery | `next` borrows at most one nonterminal ticket. A retained first choice goes through `lie_record_next`; other choices use the job stream. |
+| Event acquisition | HTTP event delivery | `next` borrows at most one nonterminal ticket. A retained first choice goes through `lie_record_next`; other choices use the job stream. The loan does not retain a job or record reference. |
 | Buffered or written output | HTTP transport | A streamed event keeps its ticket until the libuv write completes. A buffered event releases its ticket after the bytes are copied. |
 | Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |
 | Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |
