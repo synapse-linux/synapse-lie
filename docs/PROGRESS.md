@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Single-choice OpenAI delivery has one source owner — October 14, 2026
+
+`src/http/openai_single.c` now owns the one-choice event pump and Chat/Responses
+JSON/SSE completion assembly. The event-loan boundary remains shared with
+multiple-choice delivery; `server.c` still dispatches, owns libuv handles,
+writes and closes connections. The pump was moved without changing its event
+branches or introducing a numerical-path callback. The broad private HTTP
+header remains a refactoring target.
+
+Focused synthetic HTTP protocol, generation-state and semantic tests pass on
+host and under ASan/UBSan; Responses and tool-call HTTP fixtures pass on host.
+The moved pump body is byte-identical to its parent revision. This source
+split has no model, GPU or throughput result.
+
 ## Multiple-choice OpenAI delivery has one source owner — October 14, 2026
 
 `src/http/openai_choices.c` now owns the choice poll callback, round-robin

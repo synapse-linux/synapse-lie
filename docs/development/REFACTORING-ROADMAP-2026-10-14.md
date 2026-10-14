@@ -166,6 +166,10 @@ private header can be retired.
 The multiple-choice OpenAI pump is now source-owned by `openai_choices.c`;
 its connection and write dependencies remain explicit in the private HTTP
 contract. This reduces `server.c` without adding another reactor or job owner.
+The one-choice pump is likewise source-owned by `openai_single.c`. The shared
+event-loan boundary still handles credit, while `server.c` dispatches the two
+pumps and owns libuv writes and shutdown. Both pumps still borrow the broad
+private connection layout; phase 1/2 remain open.
 The optional steering plan parser now has a separate OpenAI source file and a
 single scale validator shared with the retained-choice control endpoint. The
 core worker still owns steering state. The endpoint remains transport-bound;

@@ -9,6 +9,9 @@ Chat and Responses, with the same operations for one or several choices.
 `src/http/openai_choices.c` owns multiple-choice event assembly and scheduling
 on the same libuv thread; it calls the shared event-loan operations and asks
 the transport to write or close. No second listener or core job owner exists.
+`src/http/openai_single.c` owns the one-choice event pump and final Chat/Responses
+assembly. Both pumps use the same event-loan operations; `server.c` selects
+the pump and keeps connection writes and closure.
 `src/http/openai_admission.c` owns parsing, policy validation, optional
 record creation and job attachment. `server.c` owns connection libuv handles,
 response buffers and the timing of
