@@ -1,5 +1,14 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark quality r37 retired — October 14, 2026
+
+Plancf0aed11356e51e7eb0119eea47ae4ef6c2d6cd1ec59d90c8023d73d5baa5e62
+reuses hash-verified R36 binaries (no build) for eight original-model executions.
+Runner0/postflight0; two scans confirm owned resources absent, model unchanged,
+compute clients empty and original .158 lease released. Local prompt-identity
+review exits1; results are not accepted as the intended quality comparison.
+No .156/.157 modification or future grant. Evidence retained under r37.
+
 ## Dedicated Spark phase-separated r36 completed — October 14, 2026
 
 Planf1822199241f12932ba436e448d245e3ed11db48cc077391d230c7654bc9f0e9

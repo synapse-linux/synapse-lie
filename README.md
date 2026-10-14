@@ -150,6 +150,10 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   Text-prefix reuse preserves saved token boundaries in both RAM and SSD.
   [SSD text-restart checks](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
   cover original-weight AR/MTP histories longer than fresh tokenization.
+- For exact-token diagnostics, `synapse-lie-bench --prompt-ids FILE` accepts
+  whitespace-separated nonnegative vocabulary IDs instead of `--prompt-file`.
+  It bypasses tokenization, preserves chat special IDs and labels evidence
+  `explicit-token-ids`. The file must cover the requested physical context.
 - `synapse-lie-bench` defaults to an [advancing raw-corpus walk](docs/guides/BENCHMARKS.md#corpus-walk-prefill-and-decode-through-context):
   DS4-style context flags, serial prefill and native reactive decode at
   `--concurrency 1..8`. It records separate prefill/decode durations and

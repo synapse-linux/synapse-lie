@@ -150,6 +150,27 @@ int main(int argc,char **argv){
     "--output",modern_c2,NULL};
   run(c2,0);
   json_object *m1=load(modern_c1),*m2=load(modern_c2);
+  char ids_file[2600],ids_out[2600];path(ids_file,"physical.ids");path(ids_out,"physical.jsonl");
+  json_object *original_ids=nb_get(nth(m1,"corpus",0),"physical_ids");
+  FILE *ids_stream=fopen(ids_file,"wx");require(ids_stream!=NULL,"physical ID file");
+  for(size_t i=0;i<json_object_array_length(original_ids);++i)
+    require(fprintf(ids_stream,"%d\n",json_object_get_int(json_object_array_get_idx(original_ids,i)))>0,"ID write");
+  require(!fclose(ids_stream),"ID close");
+  c1[3]="--prompt-ids";c1[4]=ids_file;c1[16]=ids_out;run(c1,0);
+  json_object *physical=load(ids_out);
+  require(nb_same(nth(physical,"corpus",0),nth(m1,"corpus",0),"physical_ids")&&
+          !strcmp(nb_string(nth(physical,"corpus",0),"tokenization"),"explicit-token-ids")&&
+          nb_same(nth(physical,"sample",0),nth(m1,"sample",0),"prefill_logits_sha256"),
+          "explicit IDs bypass tokenizer without changing physical frontier");
+  report(argv[2],ids_out,"physical-report",0,modern_c1);json_object_put(physical);
+  const char *invalid_ids[]={"-1","999999999999999999999999","1,2","1x"," ","1"};
+  for(unsigned i=0;i<sizeof(invalid_ids)/sizeof(*invalid_ids);++i){
+    char name[80];snprintf(name,sizeof(name),"invalid-ids-%u.txt",i);
+    save(name,invalid_ids[i],strlen(invalid_ids[i]));path(ids_file,name);
+    snprintf(name,sizeof(name),"invalid-ids-%u.jsonl",i);path(ids_out,name);run(c1,1);
+  }
+  c1[3]="--prompt-file";c1[4]=corpus;c1[16]=modern_c1;
+
   require(!strcmp(nb_string(json_object_array_get_idx(m1,0),"suite"),"corpus-walk")&&
           !strcmp(nb_string(json_object_array_get_idx(m2,0),"measurement_contract"),"corpus-walk-v2")&&
           count(m2,"sample")==3&&count(m2,"walk_restore")==2,"default corpus walk and C2 work");

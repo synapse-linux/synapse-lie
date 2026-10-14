@@ -2,6 +2,28 @@
 
 # Development progress
 
+## SP16 exact quality-input correction — October 14, 2026
+
+R37 reuses the two hashed R36 binaries for four retained paired text cases,
+TG512. All eight executions and resource closure exit0, but local evidence
+review exits1: raw tokenization expands special chat spellings, produces2066
+source IDs instead of2048, and truncates the original assistant prefix.
+Therefore R37 is rejected as quality acceptance; no default is promoted.
+The tokenizer's raw contract is correct. The quality harness incorrectly
+assumed its special-token policy matched the external tokenizer.
+
+The public C17 bench now offers diagnostic `--prompt-ids FILE`, reading bounded
+whitespace-separated original IDs with vocabulary/range checks and unchanged
+file-identity checks. It preserves exact special IDs without altering raw-text
+semantics or model execution. Corpus evidence labels `explicit-token-ids` and
+retains source bytes/hash and physical-ID hash. The native report accepts this
+explicit mode with the same physical-prefix/timing validation. Host tests prove
+exact input/frontier preservation and reject negative, overflow, malformed,
+empty and insufficient token input. Focused CTest and ASan/UBSan pass (LSan
+disabled under sandbox ptrace). GPU quality rerun with this input is pending;
+R36's fixed-corpus performance evidence remains valid and separate.
+Evidence: `evidence/qwen38-ds4-decode-quality-20261014-r37/rejected-quality.json`.
+
 ## SP16 phase-separated decode gain — October 14, 2026
 
 R36 source836a0806 retains selected FP8/native prefill in both arms and changes

@@ -690,7 +690,10 @@ end-to-end result, not attribution to any single kernel. R36 now measures that p
 DS4 GDN decode and HC writeback for1..8 rows. Median PP1120.570/TG27.683
 versus control1119.549/26.036: PP+0.09%, TG+6.33%, all256 IDs and prefill
 logits hashes equal. HC selection is row-based, so short prefill tails remain
-a separate acceptance case. Broader quality/default acceptance remains open. SP11/12/16/17 acceptance scopes remain distinct; no checkbox closes.
+a separate acceptance case. Broader quality/default acceptance remains open. R37 cannot close quality:
+raw tokenization split chat markers and truncated all four retained prompts.
+The bench now accepts exact diagnostic `--prompt-ids`; corrected GPU quality
+acceptance remains pending, with the invalid R37 evidence preserved. SP11/12/16/17 acceptance scopes remain distinct; no checkbox closes.
 Evidence: `evidence/qwen38-ds4-c1-combined-20261014-r35/analysis.json` and native
 CSV/SVG/PNG report. The native report now accepts sample-bound execution-profile
 events; these diagnostics do not substitute for numerical validation.

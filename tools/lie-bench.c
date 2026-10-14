@@ -70,7 +70,7 @@ static bool list(const char *s,unsigned maximum,unsigned *values,unsigned *count
     }
     free(copy);return ok&&*count>0;
 }
-struct config {const char *model,*output,*csv,*suite,*graphs,*compare,*execution,*corpus,*restore;unsigned chunk,pp,tg,repetitions,warmups,depths[MAX_POINTS],depth_count,users[MAX_POINTS],user_count,sizes[MAX_POINTS],size_count,context,walk_context,ctx_start,ctx_max,step_incr,concurrency;double step_mul;lie_rope_profile rope;bool sizes_given,walk_options,users_given,depths_given,warmups_given,geometry_given,context_given,old_geometry_given;};
+struct config {const char *model,*output,*csv,*suite,*graphs,*compare,*execution,*corpus,*restore;unsigned chunk,pp,tg,repetitions,warmups,depths[MAX_POINTS],depth_count,users[MAX_POINTS],user_count,sizes[MAX_POINTS],size_count,context,walk_context,ctx_start,ctx_max,step_incr,concurrency;double step_mul;lie_rope_profile rope;bool corpus_ids,sizes_given,walk_options,users_given,depths_given,warmups_given,geometry_given,context_given,old_geometry_given;};
 static json_object *identity(const struct config *c) {
     json_object *j=event("identity");str(j,"schema","synapse-lie.bench.v1");str(j,"program","synapse-lie-bench");str(j,"build_id",LIE_BUILD_ID);
     str(j,"engine",lie_backend_name());str(j,"source_pin",lie_backend_source_pin());str(j,"ownership",lie_backend_ownership());
@@ -374,6 +374,7 @@ int main(int argc,char **argv) {
                  "  [--prefill-chunk 2048] [--warmups 0] [--repetitions 1]\n"
                  "  [--graphs DIRECTORY] [--compare REFERENCE-JSONL]\n"
                  "Default corpus-walk: serial prefill, reactive batched decode. Raw UTF-8, no chat template.\n"
+                 "Diagnostic --prompt-ids FILE accepts whitespace-separated original token IDs.\n"
                  "Without --output, --csv NEW-CSV preserves raw evidence as NEW-CSV.jsonl.\n"
                  "Advanced: --restore auto|replay, --rope-scaling native|yarn2|yarn4.\n"
                  "Legacy ds4-walk (C1, natural EOS) and other diagnostics remain explicit --suite choices.\n"
@@ -386,7 +387,7 @@ int main(int argc,char **argv) {
         if(i+1==argc)goto usage;
         const char *key=argv[i],*value=argv[++i];
         if(!strcmp(key,"--model")||!strcmp(key,"-m"))c.model=value;else if(!strcmp(key,"--output"))c.output=value;else if(!strcmp(key,"--suite"))c.suite=value;
-        else if(!strcmp(key,"--corpus")||!strcmp(key,"--prompt-file")){c.corpus=value;c.walk_options=true;}
+        else if(!strcmp(key,"--corpus")||!strcmp(key,"--prompt-file")||!strcmp(key,"--prompt-ids")){if(c.corpus)goto usage;c.corpus=value;c.corpus_ids=!strcmp(key,"--prompt-ids");c.walk_options=true;}
         else if(!strcmp(key,"--ctx-start")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.ctx_start)||!c.ctx_start)goto usage;c.geometry_given=true;}
         else if(!strcmp(key,"--ctx-max")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.ctx_max)||!c.ctx_max)goto usage;c.geometry_given=true;}
         else if(!strcmp(key,"--step-incr")){if(!integer(value,LIE_CONTEXT_LIMIT,&c.step_incr))goto usage;c.geometry_given=true;}

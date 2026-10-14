@@ -88,7 +88,8 @@ static bool walk_evidence(json_object *rows,json_object *id,json_object *inputs,
   for(size_t i=1;i<json_object_array_length(rows);++i){
     json_object *row=json_object_array_get_idx(rows,i);
     if(eqs(row,"event","corpus")){
-      CHECK(!corpus&&!seen&&ids(row)&&eqs(row,"tokenization","raw-utf8-no-chat-template")&&
+      CHECK(!corpus&&!seen&&ids(row)&&(eqs(row,"tokenization","raw-utf8-no-chat-template")||
+            eqs(row,"tokenization","explicit-token-ids"))&&
             nb_count(row,"source_bytes",1,LIE_CHAT_BODY_BYTES,NULL)&&
             nb_count(row,"tokenized_source_tokens",nb_number(row,"prompt_tokens"),LIE_CHAT_BODY_BYTES,NULL)&&
             walk_hash_string(row,"source_text_sha256"),"Invalid DS4 physical corpus");

@@ -2,6 +2,26 @@
 /* Current C17 adaptation of the first-party Q2 raw-corpus/DS4 advancing method.
  * No DS4 code or historical provider capsule is imported. Multi-user clients
  * continue to submit independent jobs to the production shared core. */
+/* Explicit physical-ID input bypasses raw text tokenization. Special chat
+ * tokens remain their original IDs; raw corpus semantics never change. */
+static bool walk_parse_ids(const char *text,size_t bytes,unsigned vocab,
+                           int32_t *ids,size_t *count) {
+    size_t at=0,n=0;
+    while(at<bytes){
+        while(at<bytes&&(text[at]==' '||text[at]=='\n'||text[at]=='\r'||text[at]=='\t'))++at;
+        if(at==bytes)break;
+        if(text[at]<'0'||text[at]>'9')return false;
+        uint64_t value=0;
+        while(at<bytes&&text[at]>='0'&&text[at]<='9'){
+            value=value*10u+(unsigned)(text[at++]-'0');
+            if(value>=vocab||value>INT32_MAX)return false;
+        }
+        if(at<bytes&&text[at]!=' '&&text[at]!='\n'&&text[at]!='\r'&&text[at]!='\t')return false;
+        if(ids)ids[n]=(int32_t)value;
+        ++n;
+    }
+    *count=n;return n>0;
+}
 static bool walk_corpus(lie_model *m,const struct config *c,unsigned vocab,
                         struct prompt *p,FILE *f,lie_error *e) {
     int fd=open(c->corpus,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NONBLOCK);
@@ -21,11 +41,19 @@ static bool walk_corpus(lie_model *m,const struct config *c,unsigned vocab,
        before.st_mtim.tv_nsec!=after.st_mtim.tv_nsec||before.st_ctim.tv_sec!=after.st_ctim.tv_sec||
        before.st_ctim.tv_nsec!=after.st_ctim.tv_nsec||!lie_utf8_valid(text,bytes,false))goto done;
     text[bytes]=0;
-    size_t needed=0;lie_status rc=lie_model_tokenize(m,text,bytes,NULL,0,&needed,e);
-    if((rc!=LIE_BUFFER_SMALL&&rc!=LIE_OK)||!needed||needed>LIE_CHAT_BODY_BYTES)goto done;
-    p->ids=malloc(needed*sizeof(*p->ids));if(!p->ids)goto done;
-    rc=lie_model_tokenize(m,text,bytes,p->ids,needed,&p->n,e);
-    if(rc!=LIE_OK||p->n!=needed||p->n<c->sizes[c->size_count-1])goto done;
+    size_t needed=0;
+    if(c->corpus_ids){
+        if(!walk_parse_ids(text,bytes,vocab,NULL,&needed))goto done;
+        p->ids=malloc(needed*sizeof(*p->ids));if(!p->ids)goto done;
+        if(!walk_parse_ids(text,bytes,vocab,p->ids,&p->n))goto done;
+    }else{
+        lie_status rc=lie_model_tokenize(m,text,bytes,NULL,0,&needed,e);
+        if((rc!=LIE_BUFFER_SMALL&&rc!=LIE_OK)||!needed||needed>LIE_CHAT_BODY_BYTES)goto done;
+        p->ids=malloc(needed*sizeof(*p->ids));if(!p->ids)goto done;
+        rc=lie_model_tokenize(m,text,bytes,p->ids,needed,&p->n,e);
+        if(rc!=LIE_OK||p->n!=needed)goto done;
+    }
+    if(p->n<c->sizes[c->size_count-1])goto done;
     for(size_t i=0;i<p->n;++i)if(p->ids[i]<0||(unsigned)p->ids[i]>=vocab)goto done;
     /* Retain each used physical ID once, even for 512 advancing frontiers.
      * Whole-source tokenization remains separately counted and identified. */
@@ -35,7 +63,7 @@ static bool walk_corpus(lie_model *m,const struct config *c,unsigned vocab,
      * exact I32-LE IDs, matching the native report's explicit LE hashing. */
     uint32_t endian=1;if(*(unsigned char *)&endian!=1)goto done;
     if(!hash(text,bytes,source_hash)||!hash(p->ids,p->n*sizeof(*p->ids),token_hash))goto done;
-    json_object *j=event("corpus");str(j,"tokenization","raw-utf8-no-chat-template");
+    json_object *j=event("corpus");str(j,"tokenization",c->corpus_ids?"explicit-token-ids":"raw-utf8-no-chat-template");
     str(j,"source_text_sha256",source_hash);num(j,"source_bytes",bytes);
     num(j,"tokenized_source_tokens",needed);
     num(j,"prompt_tokens",p->n);str(j,"physical_ids_sha256",token_hash);
