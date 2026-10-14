@@ -79,7 +79,7 @@ the `connection` and `server` layouts; `openai.c` retains route decisions and
 the narrow borrowed view. The live wire-view constructor is now also owned by
 `server.c` while `openai_wire.c` retains JSON/SSE formatting. Four HTTP modules
 still include the broad private header: the OpenAI and Actuator transport
-bridges, telemetry bridge and request lifecycle. These are source-owner splits, not
+bridges, telemetry bridge and request transport. These are source-owner splits, not
 phase 1 completion.
 The server CLI parser and startup validation now live in
 `src/http/server_options.c`; `server.c` receives one parsed value and keeps
@@ -113,9 +113,11 @@ libuv handles close, including background continuation and failure cancel. The
 stored lookup now pins a visible record once and matches that record's identity
 to the retained request without per-request ID snapshots. The
 stored admission and retained-record lifecycle now borrow transport-owned
-views; the transport retains replay connection iteration. Request lifecycle
-and transport still share the private connection layout, so the phase 1/2
-ownership boundary remains incomplete.
+views; the transport retains replay connection iteration. Request state
+transitions and reference ownership now live in `request_lifecycle.c` without
+the broad layout, while `request_transport.c` owns libuv polling and response
+publication. The transport still requires the private connection layout, so
+the phase 1/2 ownership boundary remains incomplete.
 The OpenAI event pumps now use one owned output-state type for each request or
 choice, with one init/dispose path for accumulated text, reasoning and tool
 calls. Wire cursors and libuv handles remain with the transport. This is a

@@ -22,16 +22,16 @@ output. The route pumps still decide wire format and when to return credit.
 `src/http/openai_choices.c` owns multiple-choice event assembly and scheduling
 on the same libuv thread; it calls the shared event-loan operations and asks
 the transport to write or close. The poll callback and choice-poll index stay
-in `request_lifecycle.c`, which registers those libuv handles. No second
+in `request_transport.c`, which registers those libuv handles. No second
 listener or core job owner exists.
 `src/http/openai_single.c` owns the one-choice event pump and final Chat/Responses
 assembly. Both pumps receive a stack-only `lie_http_pump_view` from
-`request_lifecycle.c`: it borrows request state, model ID and live pointers to
+`request_transport.c`: it borrows request state, model ID and live pointers to
 the transport flags. `request_event.h` provides one inline event-loan rule for
 the pumps and transport. Neither pump includes the private connection layout;
-`server.c` keeps connection writes and closure. Their
-terminal failures use one lifecycle decision for foreground cancellation, tool-validation
-accounting and the pre-header HTTP error. Each pump retains its own Chat or
+`server.c` keeps connection writes and closure. Their terminal failures use
+one request-state decision for foreground cancellation; the transport handles
+tool-validation accounting and the pre-header HTTP error. Each pump retains its own Chat or
 Responses SSE terminal formatting after headers have been sent.
 `src/http/openai_admission.c` owns Chat/Responses parsing and steering
 validation from a borrowed, stack-only body/model/history/worker view.
@@ -70,11 +70,13 @@ remain with the respective OpenAI projectors. The existing `nosniff` header
 on one-choice output, absent on the other two paths, remains unchanged.
 `src/http/openai_connection.c` constructs borrowed OpenAI route/model views
 from the connection, while `src/http/openai.c` retains route selection.
-`request_lifecycle.c` submits the selected Chat or Responses request and owns
-the connection-held reference acquired for stored replay or cancellation
-polling. It acquires that reference before requesting cancellation, releases
-it when a foreground record refuses cancellation, and only then starts the
-wait pump. The stored route only selects the endpoint and maps HTTP errors.
+`request_transport.c` submits the selected Chat or Responses request and
+registers the libuv poll callbacks. `request_lifecycle.c` owns the
+request-state transition and the observer reference acquired for stored replay
+or cancellation. It acquires that reference before requesting cancellation
+and releases it when a foreground record refuses cancellation; the transport
+then starts the wait pump. The stored route selects the endpoint and maps HTTP
+errors.
 For live JSON/SSE output, `openai_connection.c` borrows the connection, job
 and retained record fields into a stack-only wire view. `src/http/openai_wire.c` formats
 that view without owning transport state or including the connection layout.
@@ -127,7 +129,7 @@ original job's event ticket or returns its output credit.
 | Output event application | HTTP response state | One event-kind rule copies reasoning, completed tool calls and text only when the route needs it for terminal projection. The route retains event order and output-credit release. |
 | Credit return | HTTP event delivery | Release returns the ticket once and requests the consumed token count. A closing foreground requests no more credit; an attached background record may continue. |
 | Terminal event | Core job and record | `TURN_END` carries final job information but no borrowed ticket. The transport formats the terminal JSON or SSE response. |
-| Terminal failure | Request lifecycle | One decision cancels outstanding choices, counts an observed invalid tool output once, and sends the same 502 error before headers for one or several choices. After SSE headers, the selected wire projector emits the terminal error. |
+| Terminal failure | Request lifecycle and HTTP transport | The request-state decision cancels outstanding choices. The transport counts an observed invalid tool output once and sends the same 502 error before headers for one or several choices. After SSE headers, the selected wire projector emits the terminal error. |
 | Disconnect | HTTP transport and event delivery | The transport marks closing. Event delivery cancels foreground work and releases an unwritten ticket; a pending write releases its ticket in its completion callback. |
 | Stored record retirement | Stored lifecycle | Remove it from the server list, close its event poll when present, then release retained choices, record and JSON after the close callback. |
 | Background timeout and expiry | Stored lifecycle | On the server timer, cancel an unowned unfinished job after the configured inference timeout. Dispose a completed record only after the record store no longer returns it. Shutdown retires records with no foreground connection. |
@@ -138,7 +140,7 @@ original job's event ticket or returns its output credit.
 This slice centralizes the event loan and cancellation transition without a
 new job scheduler, per-token callback layer or per-request heap object. The
 live pumps, stored admission and retained-record lifecycle use borrowed views;
-replay request pumping and transport still use the private server layout, so the full
+replay request pumping and `request_transport.c` still use the private server layout, so the full
 phase 1/2 request boundary remains open. CPU fixture tests establish
 protocol and lifetime behavior, not model quality or GPU performance.
 
@@ -150,6 +152,6 @@ runs exactly once after the last handle closes. This adds no allocation or
 dynamic dispatch to the token path. Request preparation and core submission
 operate on that state directly. The admission bridge borrows a narrow view
 from `openai_connection.c`; both live output pumps borrow their view from the
-lifecycle. History resolution, stored-record linkage and HTTP error projection
+transport. History resolution, stored-record linkage and HTTP error projection
 still use opaque server/connection operations. Replay, retained-record
 lifecycle and transport remain the broader phase 1/2 work.

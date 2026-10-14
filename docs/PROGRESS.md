@@ -10199,3 +10199,40 @@ five-FD release SHA256 is
 The external check passed two empty owned-process/KFD scans, unchanged model
 metadata, free ports and reacquisition/release of all five original locks.
 Evidence is in `evidence/http-stored-lifecycle-view-20261014/`.
+
+## 2026-10-14: request state separated from HTTP transport polling
+
+Source commit `a519f53b` moves libuv polling, SSE/output pumping, request
+submission and terminal HTTP projection into `src/http/request_transport.c`.
+`request_lifecycle.c` now handles the request-owned terminal, replay,
+cancellation and retirement transitions without including the private
+connection/server layout. The transport still owns the libuv handles and
+connection; this is one source-owner split, not completion of the phase 1/2
+HTTP interface. It adds no per-token heap object or new event loop.
+
+Release and ASan/UBSan builds passed five focused HTTP CTests each. Direct
+Chat/serving, Responses and tool-call integration passed in both builds. The
+exact source-parent/current loopback witness matched status, header order and
+SSE frame counts for stored Chat, stored Responses and replay. Synthetic CPU
+ABBA medians were 8722.096/8654.837 microseconds (−0.771%) for stored Chat
+and 8547.670/8566.636 (+0.222%) for stored Responses. These short fixture
+measurements do not establish a production throughput change.
+
+The end-of-delivery Q2 `corpus-walk-v2` used the same saved historic and
+selected binaries, physical 2K/4K/6K/8K inputs, C1 AR, chunk2048/TG128,
+zero cache and ABBA order. Independent artifact, 128 output-ID and hash review
+passed. Historic PP medians were 1556.015, 1409.016, 1421.546 and 1417.406
+tok/s; selected medians were 1488.822, 1355.467, 1354.435 and 1348.727
+tok/s. Selected gaps were −4.32%, −3.80%, −4.72% and −4.85%; TG remained near
+27.8 tok/s. Both saved binaries predate this HTTP source edit, so this
+checkpoint documents the persistent model gap and cannot attribute it to the
+refactor. It is not a same-workload comparison with the older 1571.716 PP
+exact-2K counting result.
+
+Strong closure SHA256 is
+`41239a889da19bdeb270f70c450a8faad6233061f678387b8e9e7846e4cf0812`;
+five-FD release SHA256 is
+`05a9eb68262076f3fbd432e12eed18b70a9b40e5d7fc85bf8eba97b8b80ea25c`.
+The external check passed two empty owned-process/KFD scans, unchanged model
+metadata, free ports and reacquisition/release of all five original locks.
+Evidence is in `evidence/http-request-transport-split-20261014/`.
