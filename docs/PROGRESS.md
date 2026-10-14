@@ -2,6 +2,24 @@
 
 # Development progress
 
+## SP11/SP18 combined model admission still fails — October 14, 2026
+
+R22 ran the verified r21 public binary with all compiled candidates. Model
+loading succeeds and metadata confirms cuBLAS, HC2 and both DS4 GDN phases,
+but C1's first2048-token prefill exits1 with the same generic dense-loan error.
+No C2/C4/C8 command ran and no throughput sample was accepted. Postflight
+exits0 and confirms original lease release and owned-resource retirement.
+Evidence: `evidence/qwen38-ds4-model-cohorts-20261014-r22/analysis.json`.
+
+The joined-GDN sizing defect was real in the host regression, but its correction
+is not sufficient and cannot be claimed as the complete model failure's cause.
+Dense validation now names the failing operand and reports m/n/k/type, required
+and supplied bytes and alignment remainder, without exposing device addresses.
+The existing contract fixture verifies the detailed scratch failure and keeps
+output sizes unchanged on failure; it passes normally and under ASan/UBSan.
+No new model run has yet exercised this diagnostic. SP11 candidates and SP18
+remain unaccepted; operator qualification is retained, not generalized.
+
 ## SP16 GDN CUDA qualification — October 14, 2026
 
 Dedicated `.158` window `qwen38-ds4-gdn-integration-20261014-r21` compiled

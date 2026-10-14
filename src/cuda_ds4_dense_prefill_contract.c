@@ -69,11 +69,20 @@ lie_status lie_cuda_ds4_dense_validate(const lie_cuda_ds4_dense_args *a,
     if(s!=LIE_OK)return s;
     z.x_bytes=((uint64_t)(a->m-1u)*a->input_stride+a->k)*2u;
     z.output_bytes=(uint64_t)a->m*a->n*(a->output_f32?4u:2u);
-    if(!span(a->x,z.x_bytes,2u)||!span(a->weights,z.weight_bytes,a->weight_type==LIE_GGUF_F32?4u:2u)||
-       !span(a->output,z.output_bytes,a->output_f32?4u:2u)||
-       !span(a->scratch,z.scratch_bytes,256u)||
-       (a->guard.data&&!span(a->guard,4u,4u)))
-        return fail(e,LIE_INVALID,"DS4 dense prefill loan is misaligned or too small");
+    const lie_cuda_span loans[]={a->x,a->weights,a->output,a->scratch,a->guard};
+    const uint64_t required[]={z.x_bytes,z.weight_bytes,z.output_bytes,z.scratch_bytes,4u};
+    const uint32_t alignment[]={2u,a->weight_type==LIE_GGUF_F32?4u:2u,
+        a->output_f32?4u:2u,256u,4u};
+    const char *names[]={"input","weight","output","scratch","guard"};
+    for(unsigned i=0;i<(a->guard.data?5u:4u);++i) {
+        if(span(loans[i],required[i],alignment[i]))continue;
+        if(e)snprintf(e->message,sizeof(e->message),
+            "DS4 dense %s loan invalid: m=%u n=%u k=%u type=%u have=%llu need=%llu align=%u remainder=%u present=%u",
+            names[i],a->m,a->n,a->k,a->weight_type,
+            (unsigned long long)loans[i].bytes,(unsigned long long)required[i],alignment[i],
+            (unsigned)((uintptr_t)loans[i].data%alignment[i]),loans[i].data!=NULL);
+        return LIE_INVALID;
+    }
     if(overlap(a->output,z.output_bytes,a->x,z.x_bytes)||
        overlap(a->output,z.output_bytes,a->weights,z.weight_bytes)||
        overlap(a->scratch,z.scratch_bytes,a->x,z.x_bytes)||

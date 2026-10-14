@@ -36,7 +36,10 @@ int main(void) {
         a.x.bytes+=(uint64_t)(a.m-1u)*32u*2u;
         assert(lie_cuda_ds4_dense_validate(&a,&z,NULL)==LIE_OK);
         unchanged=z;a.scratch.bytes--;
-        assert(lie_cuda_ds4_dense_validate(&a,&z,NULL)==LIE_INVALID);
+        lie_error error={0};
+        assert(lie_cuda_ds4_dense_validate(&a,&z,&error)==LIE_INVALID);
+        assert(strstr(error.message,"scratch loan invalid: m=2048 n=16384 k=2560"));
+        assert(strstr(error.message,"have=")&&strstr(error.message,"need="));
         assert(memcmp(&z,&unchanged,sizeof(z))==0);a.scratch.bytes++;
         a.guard=(lie_cuda_span){(void *)(uintptr_t)UINT64_C(0x500000000),4};
         assert(lie_cuda_ds4_dense_validate(&a,&z,NULL)==LIE_OK);

@@ -628,7 +628,10 @@ numerical cases; model/performance acceptance still does not close SP16.
 Their linked variants are exposed by both benchmark clients and included in
 the executor cache identity; changing a candidate cannot reuse an old-policy
 prefix silently. Host policy separation and GDN operator qualification pass;
-original-model qualification remains pending.
+original-model qualification remains open: r22 still fails the initial C1
+prefill with a dense-loan validation error. The validator now identifies the
+operand, geometry and extent so the remaining binding defect can be localized;
+no C2/C4/C8 or throughput acceptance follows from r22.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

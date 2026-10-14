@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark combined model integration r22 — October 14, 2026
+
+Plan `a2df5ad5138892db0e65085452408824226fb21fa7fcc4f6d185af889bb01a4c`
+uses the r21 source capsule and verified public benchmark binary
+`4d124fbfc25fb07377d55b1d40338a20d20d97755462aea6ec4330ad6b43e29f`.
+The bounded functional window runs C1/C2/C4/C8, physical2048/chunk2048,
+context8192/TG32, no warmups, one repetition. Model/source/build are read-only;
+only the owned evidence directory is writable. No performance promotion,
+deployment or `.156` change. Original lease identity, model metadata, empty
+compute list, source manifest and binary hash passed preflight. The existing
+runner owns the lease and fan supervisor with110000 MiB headroom and1800-second
+timeout. R22 ended with run exit1 at the initial C1 dense-loan validation; C2/C4/C8
+were not reached. Postflight exits0 with two empty owned-process/container
+scans, no compute clients, original model metadata unchanged and lease
+released. No remaining job or reservation from this window.
+
 ## Dedicated Spark GDN qualification r21 — October 14, 2026
 
 Plan `3da5566939390c88b31c75e7c0c6402172247ce19c4e1e616d7ff815cefba989`
