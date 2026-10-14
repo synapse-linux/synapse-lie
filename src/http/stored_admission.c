@@ -8,17 +8,17 @@
 #include <stdlib.h>
 
 void lie_http_stored_abort(connection *c) {
-  if (!c->stored)
+  if (!c->request.stored)
     return;
-  lie_records_delete(c->owner->records, c->request_id);
-  lie_http_stored_dispose(c->stored);
-  c->stored = NULL;
-  c->stored_options = NULL;
-  c->stored_store = false;
-  c->stored_background = false;
-  if (c->record)
-    lie_record_release(c->record);
-  c->record = NULL;
+  lie_records_delete(c->owner->records, c->request.request_id);
+  lie_http_stored_dispose(c->request.stored);
+  c->request.stored = NULL;
+  c->request.stored_options = NULL;
+  c->request.stored_store = false;
+  c->request.stored_background = false;
+  if (c->request.record)
+    lie_record_release(c->request.record);
+  c->request.record = NULL;
 }
 
 bool lie_http_stored_prepare(connection *c, lie_chat_request *request,
@@ -32,14 +32,14 @@ bool lie_http_stored_prepare(connection *c, lie_chat_request *request,
   lie_record *record = NULL;
   json_object *options = NULL;
   if (!lie_http_stored_record_prepare(
-          s->records, s->worker, c->request_id, c->created, c->responses,
+          s->records, s->worker, c->request.request_id, c->request.created, c->request.responses,
           request, input, policy, &record, &options)) {
     free(stored);
     return false;
   }
   stored->owner = s;
   stored->record = record;
-  stored->responses = c->responses;
+  stored->responses = c->request.responses;
   stored->store = request->store;
   stored->background = request->background;
   stored->choices = request->choices;
@@ -47,12 +47,12 @@ bool lie_http_stored_prepare(connection *c, lie_chat_request *request,
   stored->foreground = c;
   stored->next = s->stored;
   s->stored = stored;
-  c->stored = stored;
-  c->stored_options = stored->options;
-  c->stored_store = stored->store;
-  c->stored_background = stored->background;
-  c->record = lie_records_get(s->records, c->request_id, c->created);
-  if (!c->record) {
+  c->request.stored = stored;
+  c->request.stored_options = stored->options;
+  c->request.stored_store = stored->store;
+  c->request.stored_background = stored->background;
+  c->request.record = lie_records_get(s->records, c->request.request_id, c->request.created);
+  if (!c->request.record) {
     lie_http_stored_abort(c);
     return false;
   }
@@ -60,15 +60,15 @@ bool lie_http_stored_prepare(connection *c, lie_chat_request *request,
 }
 
 bool lie_http_stored_attach(connection *c) {
-  stored_request *stored = c->stored;
+  stored_request *stored = c->request.stored;
   if (!stored)
     return true;
   server *s = c->owner;
   const lie_http_stored_job_view view = {
       .record = stored->record,
-      .job = &c->job,
-      .choices = &c->choices,
-      .choice_count = c->choice_count,
+      .job = &c->request.job,
+      .choices = &c->request.choices,
+      .choice_count = c->request.choice_count,
       .steering_enabled = s->steering_enabled,
       .steering_choices = stored->steering_choices};
   if (!lie_http_stored_attach_job(&view)) {

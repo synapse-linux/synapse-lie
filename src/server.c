@@ -117,7 +117,7 @@ void lie_http_respond(connection *c, int code, const char *type,
     body = "{\"error\":\"response_unavailable\"}";
   }
   char *decorated = NULL;
-  if (code == 200 && c->request_id[0] && !strcmp(type, "application/json")) {
+  if (code == 200 && c->request.request_id[0] && !strcmp(type, "application/json")) {
     decorated = lie_http_decorate_wire(c, strdup(body), false);
     if (decorated)
       body = decorated;
@@ -211,7 +211,7 @@ static void closed(uv_handle_t *h) {
     return;
   if (c->writing || lie_http_event_has_loan(c))
     abort();
-  lie_http_retire_request(c, s->stopping);
+  lie_http_retire_request(&c->request, s->stopping);
   connection **p = &s->connections;
   while (*p && *p != c)
     p = &(*p)->next;
@@ -232,11 +232,11 @@ void lie_http_close_connection(connection *c) {
     uv_poll_stop(&c->output_poll);
     uv_close((uv_handle_t *)&c->output_poll, closed);
   }
-  for (unsigned i = 0; i < c->choice_count; ++i)
-    if (c->choice[i].initialized) {
-      uv_poll_stop(&c->choice[i].poll);
-      uv_close((uv_handle_t *)&c->choice[i].poll, closed);
-      c->choice[i].poll.data = c;
+  for (unsigned i = 0; i < c->request.choice_count; ++i)
+    if (c->choice_poll[i].initialized) {
+      uv_poll_stop(&c->choice_poll[i].poll);
+      uv_close((uv_handle_t *)&c->choice_poll[i].poll, closed);
+      c->choice_poll[i].poll.data = c;
     }
   uv_close((uv_handle_t *)&c->tcp, closed);
 }
@@ -259,12 +259,12 @@ static void tick(uv_timer_t *timer) {
   uint64_t now_ns = lie_monotonic_ns();
   lie_http_telemetry_tick(s, now_ns);
   for (connection *c = s->connections; c; c = c->next)
-    if (now_ns - c->started >= ((c->job || c->await_cancel || c->replay)
+    if (now_ns - c->started >= ((c->request.job || c->request.await_cancel || c->request.replay)
                                     ? s->inference_timeout_ns
                                     : TIMEOUT_NS))
       lie_http_close_connection(c);
   for (connection *c = s->connections; c; c = c->next)
-    if (c->replay)
+    if (c->request.replay)
       lie_http_pump_replay(c);
   lie_http_stored_tick(s, now_ns);
 }
@@ -275,7 +275,7 @@ static void worker_event(uv_poll_t *poll, int status, int events) {
     abort();
   lie_worker_drain(s->worker);
   for (connection *c = s->connections; c; c = c->next)
-    if (c->job || c->await_cancel || c->replay)
+    if (c->request.job || c->request.await_cancel || c->request.replay)
       lie_http_pump_job(c);
   lie_worker_info info;
   lie_worker_snapshot(s->worker, &info);

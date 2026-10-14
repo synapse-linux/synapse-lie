@@ -14,7 +14,7 @@ lie_http_stored_connection_view lie_http_stored_connection_borrow(connection *c)
       .url = c->url,
       .body = c->body,
       .body_size = c->body_size,
-      .request_id_capacity = sizeof(c->request_id),
+      .request_id_capacity = sizeof(c->request.request_id),
       .method = c->parser.method,
       .steering_enabled = c->owner->steering_enabled,
   };
@@ -34,20 +34,20 @@ bool lie_http_openai_model_view(connection *c, lie_openai_model_view *out) {
 
 char *lie_http_decorate_wire(connection *c, char *owned, bool stream) {
   lie_live_wire_view view = {
-      .request_id = c->request_id,
-      .reasoning = c->output.reasoning,
-      .reasoning_bytes = c->output.reasoning_bytes,
-      .event_token_end = c->delivery.event.token_offset + c->delivery.event.tokens,
-      .options = c->stored ? c->stored_options : c->wire_options,
-      .job = c->job,
-      .logprob_cursor = &c->logprob_cursor,
-      .responses = c->responses,
-      .replay = c->replay,
-      .logprobs = c->logprobs,
-      .stored = c->stored != NULL,
-      .store = c->stored && c->stored_store,
-      .background = c->stored && c->stored_background,
-      .multiple_choices = c->choices != NULL,
+      .request_id = c->request.request_id,
+      .reasoning = c->request.output.reasoning,
+      .reasoning_bytes = c->request.output.reasoning_bytes,
+      .event_token_end = c->request.delivery.event.token_offset + c->request.delivery.event.tokens,
+      .options = c->request.stored ? c->request.stored_options : c->request.wire_options,
+      .job = c->request.job,
+      .logprob_cursor = &c->request.logprob_cursor,
+      .responses = c->request.responses,
+      .replay = c->request.replay,
+      .logprobs = c->request.logprobs,
+      .stored = c->request.stored != NULL,
+      .store = c->request.stored && c->request.stored_store,
+      .background = c->request.stored && c->request.stored_background,
+      .multiple_choices = c->request.choices != NULL,
   };
   return lie_http_decorate_wire_view(&view, owned, stream);
 }

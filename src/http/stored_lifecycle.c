@@ -182,7 +182,7 @@ static void stored_event(uv_poll_t *poll, int status, int events) {
   if (v.done)
     uv_poll_stop(poll);
   for (connection *c = r->owner->connections; c; c = c->next)
-    if (c->replay && c->record == r->record)
+    if (c->request.replay && c->request.record == r->record)
       lie_http_pump_replay(c);
 }
 bool lie_http_stored_start(stored_request *r) {

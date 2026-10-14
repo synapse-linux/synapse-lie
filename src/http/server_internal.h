@@ -26,16 +26,11 @@
 #include <uv.h>
 typedef struct server server;
 typedef struct connection connection;
-typedef struct stored_request stored_request;
 typedef struct {
   uv_poll_t poll;
   connection *parent;
-  bool initialized, done;
-  lie_http_output_state output;
-  uint64_t logprob_cursor;
-  json_object *completion;
-  lie_job_info info;
-} choice_output;
+  bool initialized;
+} choice_poll;
 typedef struct {
   uv_tcp_t tcp;
   server *owner;
@@ -52,37 +47,13 @@ struct connection {
   uint64_t started;
   char *response, *body;
   size_t body_capacity;
-  lie_http_output_state output;
-  bool response_reasoning_started;
-  bool management, responded, input_done, closing, writing, streaming,
-      include_usage;
+  bool management, responded, input_done, closing, writing;
   unsigned handles;
   enum { WRITE_FINAL, WRITE_STREAM, WRITE_STREAM_END } write_kind;
   uv_poll_t output_poll;
   bool poll_initialized;
-  lie_http_event_loan delivery;
-  lie_job *job;
-  lie_record *record;
-  stored_request *stored;
-  json_object *stored_options; /* Borrowed while the stored record is attached. */
-  bool stored_store;
-  bool stored_background; /* Copied at admission for the per-event loan path. */
-  lie_choices *choices;
-  choice_output choice[LIE_CORE_JOBS];
-  unsigned choice_count, choice_done, choice_cursor;
-  bool logprobs;
-  uint64_t logprob_cursor;
-  json_object *wire_options;
-  bool buffer_tool_turn, responses;
-  bool response_text_started;
-  size_t tool_start_count;
-  bool await_cancel;
-  bool replay;
-  lie_http_replay_state replay_state;
-  int64_t replay_after;
-  uint64_t response_sequence;
-  char request_id[96];
-  int64_t created;
+  lie_http_request_state request;
+  choice_poll choice_poll[LIE_CORE_JOBS];
 };
 struct server {
   uv_loop_t loop;
@@ -111,20 +82,23 @@ struct server {
  * borrowed event ticket. These inline adapters add no per-token dispatch. */
 static inline lie_flow_status lie_http_event_next(connection *c,
                                                    bool recorded) {
-  return lie_http_loan_next(&c->delivery, c->job, c->record, recorded);
+  return lie_http_loan_next(&c->request.delivery, c->request.job,
+                            c->request.record, recorded);
 }
 static inline void lie_http_event_release(connection *c) {
   /* A background record continues after its foreground disconnects. */
-  bool background = c->stored && c->stored_background;
-  lie_http_loan_release(&c->delivery, c->job, !c->closing || background);
+  bool background = c->request.stored && c->request.stored_background;
+  lie_http_loan_release(&c->request.delivery, c->request.job,
+                        !c->closing || background);
 }
 static inline void lie_http_event_cancel(connection *c) {
-  bool background = c->stored && c->stored_background;
-  lie_http_loan_cancel(&c->delivery, c->job, c->choices, background, c->writing,
+  bool background = c->request.stored && c->request.stored_background;
+  lie_http_loan_cancel(&c->request.delivery, c->request.job, c->request.choices,
+                       background, c->writing,
                        !c->closing || background);
 }
 static inline bool lie_http_event_has_loan(const connection *c) {
-  return c->delivery.borrowed;
+  return c->request.delivery.borrowed;
 }
 
 void lie_http_respond(connection *c, int code, const char *type, const char *body);

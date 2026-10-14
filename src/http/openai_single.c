@@ -6,104 +6,105 @@
 #include <string.h>
 
 void lie_http_pump_single(connection *c) {
-  if (c->closing || c->writing || !c->job)
+  lie_http_request_state *r = &c->request;
+  if (c->closing || c->writing || !r->job)
     return;
   lie_job_info info;
-  lie_job_snapshot(c->job, &info);
+  lie_job_snapshot(r->job, &info);
   if (!c->responded && info.retired &&
       (info.finish == LIE_FINISH_BACKEND ||
        info.finish == LIE_FINISH_INVALID)) {
     (void)lie_http_terminal_failure(c, &info);
     return;
   }
-  if (c->streaming && !c->responded && info.prepared) {
+  if (r->streaming && !c->responded && info.prepared) {
     char *intro =
-        c->responses
-            ? lie_response_begin(c->request_id, c->owner->model_id, c->created,
-                                 &c->response_sequence, false)
-            : lie_wire_chunk(c->request_id, c->owner->model_id, c->created, "",
+        r->responses
+            ? lie_response_begin(r->request_id, c->owner->model_id, r->created,
+                                 &r->response_sequence, false)
+            : lie_wire_chunk(r->request_id, c->owner->model_id, r->created, "",
                              0, true);
-    c->response_text_started = false;
+    r->response_text_started = false;
     intro = lie_http_decorate_wire(c, intro, true);
     lie_http_begin_stream(c, intro, WRITE_STREAM, true);
     return;
   }
-  if (c->streaming && !c->responded)
+  if (r->streaming && !c->responded)
     return;
   for (;;) {
-    lie_flow_status status = lie_http_event_next(c, c->record != NULL);
+    lie_flow_status status = lie_http_event_next(c, r->record != NULL);
     if (status == LIE_FLOW_WOULD_BLOCK || status == LIE_FLOW_CLOSED)
       return;
     if (status != LIE_FLOW_OK) {
       lie_http_close_connection(c);
       return;
     }
-    bool terminal = c->delivery.event.kind == LIE_EVENT_TURN_END;
-    if (c->delivery.event.kind == LIE_EVENT_PROGRESS) {
+    bool terminal = r->delivery.event.kind == LIE_EVENT_TURN_END;
+    if (r->delivery.event.kind == LIE_EVENT_PROGRESS) {
       lie_http_event_release(c);
       continue;
     }
-    bool retain_text = !c->streaming || c->buffer_tool_turn || c->responses;
-    if (!lie_http_output_apply(&c->output, &c->delivery.event, retain_text)) {
+    bool retain_text = !r->streaming || r->buffer_tool_turn || r->responses;
+    if (!lie_http_output_apply(&r->output, &r->delivery.event, retain_text)) {
       lie_http_close_connection(c);
       lie_http_event_release(c);
       return;
     }
-    if (c->delivery.event.kind == LIE_EVENT_REASONING) {
-      if (c->streaming && c->delivery.event.bytes) {
+    if (r->delivery.event.kind == LIE_EVENT_REASONING) {
+      if (r->streaming && r->delivery.event.bytes) {
         char *chunk =
-            c->responses
+            r->responses
                 ? lie_response_reasoning_event(
-                      c->request_id, c->delivery.event.text, c->delivery.event.bytes,
-                      &c->response_sequence, &c->response_reasoning_started)
-                : lie_wire_reasoning_chunk(c->request_id, c->owner->model_id,
-                                           c->created, c->delivery.event.text,
-                                           c->delivery.event.bytes);
+                      r->request_id, r->delivery.event.text, r->delivery.event.bytes,
+                      &r->response_sequence, &r->response_reasoning_started)
+                : lie_wire_reasoning_chunk(r->request_id, c->owner->model_id,
+                                           r->created, r->delivery.event.text,
+                                           r->delivery.event.bytes);
         lie_http_queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
         return;
       }
       lie_http_event_release(c);
       continue;
     }
-    if(c->delivery.event.kind==LIE_EVENT_TOOL_START || c->delivery.event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
-      if(c->streaming) {
-        bool start=c->delivery.event.kind==LIE_EVENT_TOOL_START;
+    if(r->delivery.event.kind==LIE_EVENT_TOOL_START || r->delivery.event.kind==LIE_EVENT_TOOL_ARGUMENT_DELTA) {
+      if(r->streaming) {
+        bool start=r->delivery.event.kind==LIE_EVENT_TOOL_START;
         char *chunk =
-            c->responses
+            r->responses
                 ? lie_response_tool_event(
-                      c->request_id, c->delivery.event.call, start,
-                      c->delivery.event.call->index +
-                          (c->response_text_started ? 1 : 0) +
-                          (c->response_reasoning_started ? 1 : 0),
-                      &c->response_sequence)
-                : lie_wire_tool_event(c->request_id, c->owner->model_id,
-                                      c->created, c->delivery.event.call, start);
-        c->output.semantic_streamed = true;
-        if(start) c->tool_start_count=c->delivery.event.call->index+1;
+                      r->request_id, r->delivery.event.call, start,
+                      r->delivery.event.call->index +
+                          (r->response_text_started ? 1 : 0) +
+                          (r->response_reasoning_started ? 1 : 0),
+                      &r->response_sequence)
+                : lie_wire_tool_event(r->request_id, c->owner->model_id,
+                                      r->created, r->delivery.event.call, start);
+        r->output.semantic_streamed = true;
+        if(start) r->tool_start_count=r->delivery.event.call->index+1;
         lie_http_queue_write(c,chunk,chunk?strlen(chunk):0,WRITE_STREAM);return;
       }
       lie_http_event_release(c);continue;
     }
-    if (c->delivery.event.kind == LIE_EVENT_TOOL_CALL) {
+    if (r->delivery.event.kind == LIE_EVENT_TOOL_CALL) {
       lie_http_event_release(c);
       continue;
     }
-    const char *text = c->delivery.event.text;
-    size_t bytes = c->delivery.event.bytes;
+    const char *text = r->delivery.event.text;
+    size_t bytes = r->delivery.event.bytes;
     if (terminal)
-      info = c->delivery.event.info;
+      info = r->delivery.event.info;
     if (retain_text) {
       if (!terminal) {
-        if (c->streaming && bytes) {
+        if (r->streaming && bytes) {
           char *chunk =
-              c->responses
+              r->responses
                   ? lie_response_text_event_at(
-                        c->request_id, text, bytes, &c->response_sequence,
-                        &c->response_text_started,
-                        c->response_reasoning_started ? 1 : 0)
-                  : lie_wire_chunk(c->request_id, c->owner->model_id,
-                                   c->created, text, bytes, false);
-          c->output.semantic_streamed = true;
+                        r->request_id, text, bytes, &r->response_sequence,
+                        &r->response_text_started,
+                        r->response_reasoning_started ? 1 : 0)
+                  : lie_wire_chunk(r->request_id, c->owner->model_id,
+                                   r->created, text, bytes, false);
+          r->output.semantic_streamed = true;
           lie_http_queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
           return;
         }
@@ -111,48 +112,48 @@ void lie_http_pump_single(connection *c) {
         continue;
       }
       if (lie_http_terminal_failure(c, &info)) {
-        if (c->streaming && c->responded) {
-          char *end = c->responses
-                          ? lie_response_end(c->request_id, c->owner->model_id,
-                                             c->created, "", 0, NULL, &info,
-                                             &c->response_sequence, false)
-                          : lie_wire_end(c->request_id, c->owner->model_id,
-                                         c->created, &info, false);
+        if (r->streaming && c->responded) {
+          char *end = r->responses
+                          ? lie_response_end(r->request_id, c->owner->model_id,
+                                             r->created, "", 0, NULL, &info,
+                                             &r->response_sequence, false)
+                          : lie_wire_end(r->request_id, c->owner->model_id,
+                                         r->created, &info, false);
           lie_http_queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
         }
         return;
       }
-      if (c->buffer_tool_turn) {
+      if (r->buffer_tool_turn) {
         json_object *message = lie_http_assistant_message(
-            c->output.text, c->output.text_bytes, c->output.reasoning,
-            c->output.reasoning_bytes, c->output.calls);
+            r->output.text, r->output.text_bytes, r->output.reasoning,
+            r->output.reasoning_bytes, r->output.calls);
         if (!message) {
           lie_http_close_connection(c);
           return;
         }
         char *response =
-            c->responses
-                ? (c->streaming
+            r->responses
+                ? (r->streaming
                        ? lie_response_end_reasoning(
-                             c->request_id, c->owner->model_id, c->created,
-                             c->output.text, c->output.text_bytes,
-                             c->output.calls, &info,
-                             &c->response_sequence, c->response_text_started,
-                             c->tool_start_count,
-                             c->output.reasoning ? c->output.reasoning : "",
-                             c->output.reasoning_bytes, c->response_reasoning_started)
+                             r->request_id, c->owner->model_id, r->created,
+                             r->output.text, r->output.text_bytes,
+                             r->output.calls, &info,
+                             &r->response_sequence, r->response_text_started,
+                             r->tool_start_count,
+                             r->output.reasoning ? r->output.reasoning : "",
+                             r->output.reasoning_bytes, r->response_reasoning_started)
                        : lie_http_json_text(lie_response_object(
-                             c->request_id, c->owner->model_id, c->created,
-                             c->output.text, c->output.text_bytes,
-                             c->output.calls, &info)))
-            : c->streaming && c->output.semantic_streamed
-                ? lie_wire_end(c->request_id, c->owner->model_id, c->created,
-                               &info, c->include_usage)
-                : lie_wire_message(c->request_id, c->owner->model_id,
-                                   c->created, message, &info, c->streaming,
-                                   c->include_usage);
+                             r->request_id, c->owner->model_id, r->created,
+                             r->output.text, r->output.text_bytes,
+                             r->output.calls, &info)))
+            : r->streaming && r->output.semantic_streamed
+                ? lie_wire_end(r->request_id, c->owner->model_id, r->created,
+                               &info, r->include_usage)
+                : lie_wire_message(r->request_id, c->owner->model_id,
+                                   r->created, message, &info, r->streaming,
+                                   r->include_usage);
         json_object_put(message);
-        if (c->streaming)
+        if (r->streaming)
           lie_http_queue_write(c, response, response ? strlen(response) : 0,
                       WRITE_STREAM_END);
         else {
@@ -161,24 +162,24 @@ void lie_http_pump_single(connection *c) {
         }
         return;
       }
-      if (c->responses && c->streaming) {
+      if (r->responses && r->streaming) {
         char *end = lie_response_end_reasoning(
-            c->request_id, c->owner->model_id, c->created, c->output.text,
-            c->output.text_bytes, NULL, &info, &c->response_sequence,
-            c->response_text_started, 0,
-            c->output.reasoning ? c->output.reasoning : "",
-            c->output.reasoning_bytes, c->response_reasoning_started);
+            r->request_id, c->owner->model_id, r->created, r->output.text,
+            r->output.text_bytes, NULL, &info, &r->response_sequence,
+            r->response_text_started, 0,
+            r->output.reasoning ? r->output.reasoning : "",
+            r->output.reasoning_bytes, r->response_reasoning_started);
         lie_http_queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
         return;
       }
       char *response =
-          c->responses
-              ? lie_http_json_text(lie_response_object(c->request_id, c->owner->model_id,
-                                              c->created, c->output.text,
-                                              c->output.text_bytes, NULL,
+          r->responses
+              ? lie_http_json_text(lie_response_object(r->request_id, c->owner->model_id,
+                                              r->created, r->output.text,
+                                              r->output.text_bytes, NULL,
                                               &info))
-              : lie_wire_completion(c->request_id, c->owner->model_id,
-                                    c->created, c->output.text, c->output.text_bytes, &info);
+              : lie_wire_completion(r->request_id, c->owner->model_id,
+                                    r->created, r->output.text, r->output.text_bytes, &info);
       lie_http_respond(c, 200, "application/json", response);
       free(response);
       return;
@@ -188,13 +189,13 @@ void lie_http_pump_single(connection *c) {
         lie_http_event_release(c);
         continue;
       }
-      char *chunk = lie_wire_chunk(c->request_id, c->owner->model_id,
-                                   c->created, text, bytes, false);
+      char *chunk = lie_wire_chunk(r->request_id, c->owner->model_id,
+                                   r->created, text, bytes, false);
       lie_http_queue_write(c, chunk, chunk ? strlen(chunk) : 0, WRITE_STREAM);
       return;
     }
-    char *end = lie_wire_end(c->request_id, c->owner->model_id, c->created,
-                             &info, c->include_usage);
+    char *end = lie_wire_end(r->request_id, c->owner->model_id, r->created,
+                             &info, r->include_usage);
     lie_http_queue_write(c, end, end ? strlen(end) : 0, WRITE_STREAM_END);
     return;
   }

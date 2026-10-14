@@ -19,7 +19,7 @@ bool lie_http_admit_chat(connection *c) {
   }
   lie_core_request history = {0};
   void *history_storage = NULL;
-  if (c->responses) {
+  if (c->request.responses) {
     bool valid = false;
     json_object *root = lie_json_parse(c->body, c->body_size, &valid),
                 *previous = NULL;
@@ -53,7 +53,7 @@ bool lie_http_admit_chat(connection *c) {
       .model_id = s->model_id,
       .history = history_storage ? &history : NULL,
       .worker = s->worker,
-      .responses = c->responses};
+      .responses = c->request.responses};
   lie_http_openai_parse_status parsed = lie_http_openai_request_parse(
       &view, &request, steering_steps, &steering_plan, error, &parameter);
   free(history_storage);
@@ -72,29 +72,29 @@ bool lie_http_admit_chat(connection *c) {
     lie_http_error_response(c, 400, "invalid_steering_plan");
     return false;
   }
-  c->streaming = request.stream;
-  c->include_usage = request.include_usage;
-  c->logprobs = request.generation.logprobs != 0;
-  c->wire_options = lie_http_stored_options(&request, c->responses);
-  if (c->wire_options && !json_object_object_length(c->wire_options)) {
-    json_object_put(c->wire_options);
-    c->wire_options = NULL;
+  c->request.streaming = request.stream;
+  c->request.include_usage = request.include_usage;
+  c->request.logprobs = request.generation.logprobs != 0;
+  c->request.wire_options = lie_http_stored_options(&request, c->request.responses);
+  if (c->request.wire_options && !json_object_object_length(c->request.wire_options)) {
+    json_object_put(c->request.wire_options);
+    c->request.wire_options = NULL;
   }
-  c->buffer_tool_turn = request.tool_count != 0 ||
+  c->request.buffer_tool_turn = request.tool_count != 0 ||
                         request.tool_choice != LIE_TOOLS_AUTO ||
-                        (c->logprobs && request.stop_count);
-  c->choice_count = request.choices;
-  if (!c->streaming || c->buffer_tool_turn || c->responses) {
-    if (!lie_http_output_state_init(&c->output)) {
+                        (c->request.logprobs && request.stop_count);
+  c->request.choice_count = request.choices;
+  if (!c->request.streaming || c->request.buffer_tool_turn || c->request.responses) {
+    if (!lie_http_output_state_init(&c->request.output)) {
       lie_chat_free(&request);
       lie_http_error_response(c, 500, "allocation_failed");
       return false;
     }
   }
-  snprintf(c->request_id, sizeof(c->request_id), "%s%s-%llu",
-           c->responses ? "resp_" : "chatcmpl-", s->instance,
+  snprintf(c->request.request_id, sizeof(c->request.request_id), "%s%s-%llu",
+           c->request.responses ? "resp_" : "chatcmpl-", s->instance,
            (unsigned long long)++s->request_counter);
-  c->created = (int64_t)time(NULL);
+  c->request.created = (int64_t)time(NULL);
   lie_core_request input;
   lie_chat_core_request(&request, &input);
   lie_generation_policy generation_policy;
@@ -117,16 +117,16 @@ bool lie_http_admit_chat(connection *c) {
     return false;
   }
   int result =
-      c->choice_count > 1
+      c->request.choice_count > 1
           ? lie_core_submit_choices_steering(
-                s->worker, &input, c->choice_count,
-                steering_plan.count ? &steering_plan : NULL, &c->choices)
+                s->worker, &input, c->request.choice_count,
+                steering_plan.count ? &steering_plan : NULL, &c->request.choices)
           : lie_core_submit_steering(
                 s->worker, &input, steering_plan.count ? &steering_plan : NULL,
-                &c->job);
+                &c->request.job);
   lie_chat_free(&request);
-  if (!result && c->choices)
-    c->job = lie_choices_job(c->choices, 0);
+  if (!result && c->request.choices)
+    c->request.job = lie_choices_job(c->request.choices, 0);
   if (result) {
     lie_http_stored_abort(c);
     lie_http_telemetry_reject(s, result == 2 ? LIE_HTTP_REJECT_CAPACITY
