@@ -71,6 +71,9 @@ typedef lie_glm53_gpu_buffer buffer;
 struct lie_glm53_session {
     const lie_glm53_model *model;
     lie_glm53_matrix_catalog matrix_catalog;
+#if LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
+    bool kda_lowrank_grouped[LIE_GLM53_LAYERS];
+#endif
     lie_gguf_payload *payload;
     lie_glm53_gpu *gpu;
     buffer *mapping,*weights[LIE_GLM53_LAYERS][LIE_GLM53_ROLE_COUNT],*global[LIE_GLM53_ROLE_COUNT];
@@ -151,8 +154,17 @@ static lie_status bind_matrix_plans(lie_glm53_session *s,lie_error *e) {
         LIE_GLM53_QWEN_PROJECTIONS_DECODE,
         LIE_GLM53_BATCH_PREFILL,
         LIE_GLM53_KDA_QKV_DECODE_GROUP};
-    return lie_glm53_matrix_catalog_from_model(s->model,&profile,
+    lie_status status=lie_glm53_matrix_catalog_from_model(s->model,&profile,
         &s->matrix_catalog,e);
+#if LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
+    for(unsigned layer=0;status==LIE_OK && layer<LIE_GLM53_LAYERS;++layer)
+        status=lie_glm53_kda_lowrank_group_plan_make(
+            lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_F_A),
+            lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_BETA),
+            lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_G_A),
+            true,true,&s->kda_lowrank_grouped[layer],e);
+#endif
+    return status;
 }
 lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
     if(!ptr || !*ptr)return LIE_OK;
@@ -619,23 +631,15 @@ static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
     DO(matrix(s,layer,LIE_GLM53_KDA_V,s->v,s->norm,0,e));
 #endif
 #if LIE_GLM53_KYOJIN_KDA_DECODE_GROUP
-    int grouped=0;
-    if(s->phase==LIE_GLM53_DECODE) {
-        const lie_gguf_tensor *fa=lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_F_A);
-        const lie_gguf_tensor *be=lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_BETA);
-        const lie_gguf_tensor *ga=lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_G_A);
-        if(fa && be && ga && fa->rank==2 && be->rank==2 && ga->rank==2 &&
-           fa->type==8 && be->type==8 && ga->type==8 &&
-           fa->ne[0]==4096 && be->ne[0]==4096 && ga->ne[0]==4096 &&
-           fa->ne[1]==128 && be->ne[1]==64 && ga->ne[1]==128) {
-            const lie_glm53_qwen_projection p[3]={
-                {s->lowrank,s->weights[layer][LIE_GLM53_KDA_F_A],8,128,1,0,1},
-                {s->beta,s->weights[layer][LIE_GLM53_KDA_BETA],8,64,1,0,1},
-                {s->lowrank_gate,s->weights[layer][LIE_GLM53_KDA_G_A],8,128,1,0,1}};
-            DO(lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,
-                s->norm,4096,p,3,e));
-            grouped=1;
-        }
+    const bool grouped=s->phase==LIE_GLM53_DECODE &&
+        s->kda_lowrank_grouped[layer];
+    if(grouped) {
+        const lie_glm53_qwen_projection p[3]={
+            {s->lowrank,s->weights[layer][LIE_GLM53_KDA_F_A],GLM53_GGUF_Q8_0,128,1,0,1},
+            {s->beta,s->weights[layer][LIE_GLM53_KDA_BETA],GLM53_GGUF_Q8_0,64,1,0,1},
+            {s->lowrank_gate,s->weights[layer][LIE_GLM53_KDA_G_A],GLM53_GGUF_Q8_0,128,1,0,1}};
+        DO(lie_glm53_gpu_qwen_matvecs_decode(s->gpu,s->qwen_scratch,
+            s->norm,4096,p,3,e));
     }
     if(grouped) {
         DO(matrix(s,layer,LIE_GLM53_KDA_F_B,s->gate,s->lowrank,0,e));

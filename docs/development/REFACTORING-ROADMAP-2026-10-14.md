@@ -283,6 +283,12 @@ types and shapes. Other specialized routes, compiled-support metadata,
 shared-core plan publication and original-model launch witnesses remain open,
 so phase 0b is not complete.
 
+The optional Kyojin KDA F_A/beta/G_A grouped-decode eligibility now also has
+one C17 type/shape rule. The session evaluates it once per admitted layer and
+uses the cached result when decoding; the separate-projection fallback stays
+in place. This adds a CPU-tested binding rule without qualifying an original-
+model GPU launch or completing the remaining numerical selection contract.
+
 The role/phase planner is now a pure C17 catalog builder consumed by the GLM
 session and provider. It accepts admitted role tensors and one compiled profile.
 The provider publishes its admitted static selection through a tagged ABI;

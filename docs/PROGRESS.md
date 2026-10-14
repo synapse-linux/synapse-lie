@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## GLM KDA grouped decode uses a typed C17 eligibility rule — October 14, 2026
+
+The optional Kyojin KDA decode group now selects its F_A, beta and G_A
+projections through one C17 rule for the admitted Q8_0 tensors and exact
+dimensions. Session binding evaluates that rule once per layer; decode reads
+the resulting flag and retains the same grouped HIP call or separate-matrix
+fallback. This removes the type/shape test from the inner graph and avoids a
+new per-token planning call. It does not change the numerical kernel.
+
+The pure planner fixture checks matching, wrong storage, wrong dimensions,
+prefill, disabled and absent-tensor cases. The planner and provider contract
+tests pass in normal and ASan/UBSan builds; the enabled session branch passes
+a C17 compile check. Original-model launch and PP/TG qualification remain
+open. This is the second task since the last matched host benchmark.
+
 ## Bench and server share CLI integer validation — October 14, 2026
 
 `lie_cli_uint` is now the C17 startup-only integer parser used by the native

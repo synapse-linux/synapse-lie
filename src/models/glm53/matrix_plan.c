@@ -116,6 +116,18 @@ lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
         q->ne[1]==8192 && k->ne[1]==8192 && v->ne[1]==8192;
     return LIE_OK;
 }
+lie_status lie_glm53_kda_lowrank_group_plan_make(const lie_gguf_tensor *fa,
+    const lie_gguf_tensor *beta,const lie_gguf_tensor *ga,bool decode,
+    bool enabled,bool *grouped,lie_error *e) {
+    if(!grouped)return invalid(e);
+    *grouped=decode && enabled && fa && beta && ga &&
+        fa->rank==2 && beta->rank==2 && ga->rank==2 &&
+        fa->type==GLM53_GGUF_Q8_0 && beta->type==GLM53_GGUF_Q8_0 &&
+        ga->type==GLM53_GGUF_Q8_0 &&
+        fa->ne[0]==4096 && beta->ne[0]==4096 && ga->ne[0]==4096 &&
+        fa->ne[1]==128 && beta->ne[1]==64 && ga->ne[1]==128;
+    return LIE_OK;
+}
 lie_status lie_glm53_matrix_catalog_make(
     const lie_gguf_tensor *const roles[LIE_GLM53_ROLE_COUNT],
     const lie_glm53_matrix_profile *profile,lie_glm53_matrix_catalog *out,

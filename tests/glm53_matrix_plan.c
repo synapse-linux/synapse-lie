@@ -122,6 +122,34 @@ static void kda_actual_types(void) {
     CHECK(lie_glm53_kda_qkv_group_plan_make(&q,&k,&v,true,true,
         NULL,NULL)==LIE_BACKEND_FAILED);
 }
+static void kda_lowrank_group_actual_types(void) {
+    lie_gguf_tensor fa=tensor(GLM53_GGUF_Q8_0,2,4096,128,0);
+    lie_gguf_tensor beta=tensor(GLM53_GGUF_Q8_0,2,4096,64,0);
+    lie_gguf_tensor ga=fa;
+    bool grouped=false;
+    CHECK(lie_glm53_kda_lowrank_group_plan_make(&fa,&beta,&ga,true,true,
+        &grouped,NULL)==LIE_OK && grouped);
+    fa.type=GLM53_GGUF_Q4_K;
+    CHECK(lie_glm53_kda_lowrank_group_plan_make(&fa,&beta,&ga,true,true,
+        &grouped,NULL)==LIE_OK && !grouped);
+    fa.type=GLM53_GGUF_Q8_0;
+    beta.ne[1]=128;
+    CHECK(lie_glm53_kda_lowrank_group_plan_make(&fa,&beta,&ga,true,true,
+        &grouped,NULL)==LIE_OK && !grouped);
+    beta.ne[1]=64;
+    ga.ne[0]=2048;
+    CHECK(lie_glm53_kda_lowrank_group_plan_make(&fa,&beta,&ga,true,true,
+        &grouped,NULL)==LIE_OK && !grouped);
+    ga.ne[0]=4096;
+    CHECK(lie_glm53_kda_lowrank_group_plan_make(&fa,&beta,&ga,false,true,
+        &grouped,NULL)==LIE_OK && !grouped);
+    CHECK(lie_glm53_kda_lowrank_group_plan_make(&fa,&beta,&ga,true,false,
+        &grouped,NULL)==LIE_OK && !grouped);
+    CHECK(lie_glm53_kda_lowrank_group_plan_make(NULL,&beta,&ga,true,true,
+        &grouped,NULL)==LIE_OK && !grouped);
+    CHECK(lie_glm53_kda_lowrank_group_plan_make(&fa,&beta,&ga,true,true,
+        NULL,NULL)==LIE_BACKEND_FAILED);
+}
 static void specialized_decode(void) {
     lie_gguf_tensor hc=tensor(GLM53_GGUF_BF16,2,16384,24,0);
     lie_glm53_matrix_request request={&hc,LIE_GLM53_HC_ATTN_FN,0,
@@ -183,7 +211,8 @@ static void catalog_roles_and_phases(void) {
     CHECK(catalog.plans[1][LIE_GLM53_HC_ATTN_FN].variant==GLM53_MATRIX_GENERIC);
 }
 int main(void) {
-    single_paths();paired_paths();kda_actual_types();specialized_decode();
+    single_paths();paired_paths();kda_actual_types();
+    kda_lowrank_group_actual_types();specialized_decode();
     catalog_roles_and_phases();
     printf("GLM matrix selection fixture: %u checks pass; no GPU or model forward\n",checks);
     return 0;

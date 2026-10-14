@@ -78,6 +78,11 @@ lie_status lie_glm53_matrix_pair_plan_from_resolved(
 lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
     const lie_gguf_tensor *k,const lie_gguf_tensor *v,bool decode,
     bool enabled,bool *grouped,lie_error *);
+/* Kyojin decode groups F_A, beta and G_A only for their original Q8_0
+ * storage and exact dimensions. Other layers keep separate projections. */
+lie_status lie_glm53_kda_lowrank_group_plan_make(const lie_gguf_tensor *fa,
+    const lie_gguf_tensor *beta,const lie_gguf_tensor *ga,bool decode,
+    bool enabled,bool *grouped,lie_error *);
 /* Immutable role/phase catalog. Unbound or nonmatrix roles remain invalid;
  * all other plans derive from actual admitted GGUF tensors. No GPU work. */
 lie_status lie_glm53_matrix_catalog_make(
