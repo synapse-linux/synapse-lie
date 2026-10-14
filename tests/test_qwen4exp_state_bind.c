@@ -759,9 +759,11 @@ int main(void) {
                 .mixer={.abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,
                     .struct_bytes=sizeof(joined.head.mixer),.rows=64u}},
             .completion_status=span(0x79040000u,4u)};
+        ple_cohort.layer.ple.mode=LIE_CUDA_QMM_PREFILL; /* Multi-row bootstrap default. */
         assert(lie_cuda_qwen4exp_compute_bind_cohort(&joined,members,tickets,
             2,layers,LAYERS,&ple_cohort,span(0x79050000u,8u),
             span(0x79060000u,2u*16u*160u*2u),LIE_CUDA_QMM_DECODE,NULL)==LIE_OK);
+        assert(ple_cohort.layer.ple.mode==LIE_CUDA_QMM_DECODE);
         assert(mock_compute_validate_calls==1u&&joined.embedding.rows==2u&&
             joined.embedding.ids.data==(void *)(uintptr_t)0x79050000u&&
             joined.decoder.rows==2u&&joined.decoder.layers==layers&&

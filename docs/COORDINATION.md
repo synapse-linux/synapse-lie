@@ -1,5 +1,13 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark combined QSA check r32 — October 14, 2026
+
+Plan `cc7b9eb2bf3f8d432e943f7ff5bd3bee5c3005fcfb8fab74d040be76bb8909c9`
+ran9f141f16 under the original .158 lease, unchanged model stat, pinned image
+and fan supervisor. CUDA build passes; C2 passes QSA and rejects PLE phase
+consistency. Run exit1, two-scan postflight exit0; original lease released and
+owned resources absent. No .156/.157 access or future grant. Evidence in r32.
+
 ## Dedicated Spark cohort cycle check r31 — October 14, 2026
 
 Plan `a568744b772889f76429c2d92f98d53b789911a65df6caa2c81c6a0527f819b6`

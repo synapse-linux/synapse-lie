@@ -1350,6 +1350,8 @@ lie_status lie_cuda_qwen4exp_compute_bind_cohort(
     memcpy(bound_segments,segments,(size_t)count*sizeof(*segments));
     lie_cuda_qwen4exp_ple_cohort_args staged_ple=*ple_cohort;
     staged_ple.segments=bound_segments;
+    /* Multiple independent decode rows are not a serial prefill window. */
+    staged_ple.layer.ple.mode=mode;
     lie_status s=lie_cuda_qwen4exp_qsa_cohort_bind_states(compute->model,
         states,tickets,count,staged_layers,layer_count,mode,e);
     if(s!=LIE_OK)return s;

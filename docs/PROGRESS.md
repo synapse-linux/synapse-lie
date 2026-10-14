@@ -2,6 +2,22 @@
 
 # Development progress
 
+## SP18 explicit PLE decode phase for cohorts — October 14, 2026
+
+R32 builds9f141f16 and passes canonical QSA cache/pooling checks. C2 reaches
+the decoder PLE consistency guard and fails. Although its error names shared
+H, the guard also checks phase. Multi-row bootstrap initializes PLE to PREFILL;
+cohort State binding omitted the explicit DECODE assignment already present
+in serial binding. The transactional staged cohort descriptor now receives the
+requested phase before validation/publication. No H-pointer mismatch has been
+established and no alias restriction was relaxed.
+
+A fixture starting with PREFILL reproduces the omitted assignment before the
+fix and passes after, normally and with ASan/UBSan (LSan disabled as documented).
+GPU confirmation remains pending. R32 runner exit1, postflight exit0; resources
+absent and original lease released. C4/C8 did not run; SP18 remains open.
+Evidence: `evidence/qwen38-ds4-cohort-qsa-20261014-r32/analysis.json`.
+
 ## SP18 QSA pooling status cohort capacity — October 14, 2026
 
 Before another model run, source review found an additional cohort admission
