@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Chat terminal message has one wire constructor — October 14, 2026
+
+Single-choice and multiple-choice Chat now call the same C17 helper to build
+their terminal assistant JSON message. The helper preserves the existing
+`role`, `content`, optional `reasoning_content` and `tool_calls` field order
+and borrows the call array with the same JSON reference ownership. It runs
+only on terminal output; no work was added per token or GPU launch. The
+routes still own their separate streaming and Responses formats.
+
+Six focused HTTP contracts, including tools, semantic events, stored
+admission and loop termination, pass in both normal and ASan/UBSan builds.
+This is the first completed task since the host benchmark checkpoint; no
+original-model or throughput measurement is claimed.
+
 ## Host benchmark after two roadmap tasks — October 14, 2026
 
 After shared CLI validation and the GLM KDA binding rule, matched Release

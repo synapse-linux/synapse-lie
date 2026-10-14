@@ -86,6 +86,10 @@ the listener and request lifecycle. This removes 261 net lines from
 `server.c` without adding a per-request object. Bench and server still use
 the same core options validator and profile resolver; original-model parity
 and the remaining broad HTTP layout consumers are open.
+Single- and multiple-choice Chat now construct their terminal assistant JSON
+message through one pure wire helper. Its data and reference ownership remain
+the same, and it runs once per completed choice. The distinct SSE/Responses
+terminal flows and the broader reactive request lifecycle remain open.
 The OpenAI Chat/Responses parser and steering validation now also take a
 borrowed, stack-only request view; the HTTP bridge retains the connection,
 history and job/record transaction. This removes two layout dependencies;

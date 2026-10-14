@@ -7,6 +7,28 @@
 
 #define MAX_RESPONSE LIE_HTTP_MAX_RESPONSE
 
+json_object *lie_http_assistant_message(const char *text, size_t text_bytes,
+                                        const char *reasoning,
+                                        size_t reasoning_bytes,
+                                        json_object *calls) {
+  json_object *message = json_object_new_object();
+  if (!message)
+    return NULL;
+  json_object_object_add(message, "role",
+                         json_object_new_string("assistant"));
+  json_object_object_add(message, "content",
+                         text_bytes || !calls
+                             ? json_object_new_string_len(text, (int)text_bytes)
+                             : NULL);
+  if (reasoning_bytes)
+    json_object_object_add(message, "reasoning_content",
+                           json_object_new_string_len(reasoning,
+                                                      (int)reasoning_bytes));
+  if (calls)
+    json_object_object_add(message, "tool_calls", json_object_get(calls));
+  return message;
+}
+
 static void project_options(const lie_live_wire_view *view, json_object *o) {
   if (view->options) {
     json_object_object_foreach(view->options, k, v) {

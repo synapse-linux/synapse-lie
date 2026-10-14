@@ -155,25 +155,13 @@ void lie_http_pump_single(connection *c) {
         return;
       }
       if (c->buffer_tool_turn) {
-        json_object *message = json_object_new_object();
+        json_object *message = lie_http_assistant_message(
+            c->text, c->text_bytes, c->reasoning, c->reasoning_bytes,
+            c->calls);
         if (!message) {
           lie_http_close_connection(c);
           return;
         }
-        json_object_object_add(message, "role",
-                               json_object_new_string("assistant"));
-        json_object_object_add(
-            message, "content",
-            c->text_bytes || !c->calls
-                ? json_object_new_string_len(c->text, (int)c->text_bytes)
-                : NULL);
-        if (c->reasoning_bytes)
-          json_object_object_add(message, "reasoning_content",
-                                 json_object_new_string_len(
-                                     c->reasoning, (int)c->reasoning_bytes));
-        if (c->calls)
-          json_object_object_add(message, "tool_calls",
-                                 json_object_get(c->calls));
         char *response =
             c->responses
                 ? (c->streaming

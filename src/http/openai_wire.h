@@ -29,6 +29,12 @@ typedef struct {
  * record and libuv ownership. Returned JSON/options belong to the caller. */
 json_object *lie_http_record_calls(lie_record_view *view);
 json_object *lie_http_stored_object(stored_request *request);
+/* One terminal Chat message for both single- and multiple-choice routes.
+ * Borrows strings and calls; the caller owns the returned JSON object. */
+json_object *lie_http_assistant_message(const char *text, size_t text_bytes,
+                                        const char *reasoning,
+                                        size_t reasoning_bytes,
+                                        json_object *calls);
 /* Consumes owned and returns a new owned wire string or NULL. */
 char *lie_http_decorate_wire(connection *connection, char *owned, bool stream);
 char *lie_http_decorate_wire_view(lie_live_wire_view *view, char *owned,

@@ -181,21 +181,13 @@ void lie_http_pump_choices(connection *c) {
         }
         return;
       }
-      json_object *message = json_object_new_object();
-      json_object_object_add(message, "role",
-                             json_object_new_string("assistant"));
-      json_object_object_add(
-          message, "content",
-          row->bytes || !row->calls
-              ? json_object_new_string_len(row->text, (int)row->bytes)
-              : NULL);
-      if (row->reasoning_bytes)
-        json_object_object_add(message, "reasoning_content",
-                               json_object_new_string_len(
-                                   row->reasoning, (int)row->reasoning_bytes));
-      if (row->calls)
-        json_object_object_add(message, "tool_calls",
-                               json_object_get(row->calls));
+      json_object *message = lie_http_assistant_message(
+          row->text, row->bytes, row->reasoning, row->reasoning_bytes,
+          row->calls);
+      if (!message) {
+        lie_http_close_connection(c);
+        return;
+      }
       char *plain = lie_wire_reindex(
           lie_wire_message(c->request_id, c->owner->model_id, c->created,
                            message, &row->info, false, false),
