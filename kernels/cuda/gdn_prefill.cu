@@ -165,3 +165,11 @@ extern "C" lie_status lie_cuda_gdn_prefill(const lie_cuda_gdn_args *a,lie_cuda_s
     else { if(a->nv>=a->launch.sms)launch<128,false>(a,guard);else launch<64,false>(a,guard); }
     return gr(cudaGetLastError(),e);
 }
+
+extern "C" uint32_t lie_cuda_gdn_ds4_prefill_enabled(void) {
+#ifdef LIE_DS4_GDN_SCAN_CANDIDATE
+    return 1u;
+#else
+    return 0u;
+#endif
+}

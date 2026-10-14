@@ -5,6 +5,38 @@
 #undef main
 #include "../src/cuda_qwen4exp_executor.c"
 static int calls,closed,discarded,fail_forward,cancel_forward,fail_profile;
+static uint32_t variants[5];
+static char identity_policy[512];
+uint32_t lie_cuda_qwen4exp_ds4_dense_prefill_enabled(void){return variants[0];}
+uint32_t lie_cuda_gdn_ds4_prefill_enabled(void){return variants[1];}
+uint32_t lie_cuda_gdn_ds4_decode_enabled(void){return variants[2];}
+uint32_t lie_cuda_qwen4exp_hc_writeback_variant(void){return variants[3];}
+uint32_t lie_cuda_qwen4exp_shared_q8_vector_enabled(void){return variants[4];}
+cudaError_t cudaGetDevice(int *d){*d=0;return cudaSuccess;}
+cudaError_t cudaGetDeviceProperties(struct cudaDeviceProp *p,int d){assert(d==0);memset(p,0,sizeof(*p));p->major=12;p->minor=1;return cudaSuccess;}
+cudaError_t cudaRuntimeGetVersion(int *v){*v=13030;return cudaSuccess;}
+cudaError_t cudaDriverGetVersion(int *v){*v=13030;return cudaSuccess;}
+lie_status lie_state_identity_files(const int *fds,size_t n,const char *policy,
+    lie_state_identity *id,lie_error *e) {
+    (void)e;assert(fds&&n==1&&fds[0]>=0&&id);
+    assert(strlen(policy)<sizeof(identity_policy));strcpy(identity_policy,policy);
+    memset(id,0,sizeof(*id));return LIE_OK;
+}
+static void check_variant_identity(lie_model *m) {
+    lie_state_identity id;uint64_t domain;lie_error e={0};
+    assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+    char baseline[512];strcpy(baseline,identity_policy);
+    const char *changed[]={"ds4-blas=1/","gdn-pp=1/","gdn-tg=1/","hc-write=1/","shared-vector=1"};
+    for(unsigned i=0;i<5;++i) {
+        variants[i]=1;
+        assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+        assert(strcmp(baseline,identity_policy)&&strstr(identity_policy,changed[i]));
+        variants[i]=0;
+    }
+    assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+    assert(!strcmp(baseline,identity_policy));
+}
+
 static uint32_t active_slot,joined_count,joined_slots[8],joined_calls,recycled;
 static int32_t pick=260;
 static lie_sequence *running;
@@ -96,6 +128,7 @@ int main(void) {
     m.view.weights=(void *)&calls;profile_check(&m,0);
     m.plan.resolved.context=32;m.plan.resolved.chunk=4;
     assert(lie_gguf_open(path,&m.file,&e)==LIE_OK);
+    check_variant_identity(&m);
     assert(lie_qwen_gguf_tokenizer_create(m.file,1048576,&m.tokenizer,&e)==LIE_OK);
     lie_sequence *q=NULL;assert(lie_sequence_create(&m,&q,&e)==LIE_OK);running=q;
     lie_generation_options generation=q->generation;

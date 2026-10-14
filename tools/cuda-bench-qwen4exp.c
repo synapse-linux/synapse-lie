@@ -405,6 +405,8 @@ static lie_status execution_profile(FILE *out,lie_cuda_qwen4exp_weights *weights
 #else
     fputs(",\"q8_native_pair_decode\":false",out);
 #endif
+    fprintf(out,",\"ds4_gdn_prefill\":%u,\"ds4_gdn_decode\":%u",
+        lie_cuda_gdn_ds4_prefill_enabled(),lie_cuda_gdn_ds4_decode_enabled());
     fprintf(out,",\"ds4_cublas_prefill\":%u,\"shared_q8_vector_decode\":%u,\"hc_writeback_variant\":%u,\"iq2_packed_kind\":%u",
         lie_cuda_qwen4exp_ds4_dense_prefill_enabled(),
         lie_cuda_qwen4exp_shared_q8_vector_enabled(),lie_cuda_qwen4exp_hc_writeback_variant(),

@@ -260,3 +260,11 @@ extern "C" lie_status lie_cuda_gdn_replay(const lie_cuda_gdn_args *a,lie_cuda_sp
     else { if(a->nv==48)launch(replay_kernel<16,48,false>);else launch(replay_kernel<8,24,false>); }
     return gr(cudaGetLastError(),e);
 }
+
+extern "C" uint32_t lie_cuda_gdn_ds4_decode_enabled(void) {
+#ifdef LIE_DS4_GDN_DECODE_CANDIDATE
+    return 1u;
+#else
+    return 0u;
+#endif
+}

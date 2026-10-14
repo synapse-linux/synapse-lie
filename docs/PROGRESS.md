@@ -31,10 +31,15 @@ Two existing/new host contract fixtures pass with candidate OFF/ON, normally
 and under ASan/UBSan. They cover buffer extents, guard aliases, rejected spans,
 serial layout and submission failure ordering, not the CUDA kernel body.
 Evidence is under the same directory (`decode-*-ctest.log`). GPU compilation
-and arithmetic remain pending for both phases. Before any persistent-cache
-qualification, the compiled candidates must also enter the executor's cache
-identity and linked-path metadata; their arithmetic is not interchangeable
-with historical cached prefixes.
+and arithmetic remain pending for both phases. The follow-up adds linked GDN prefill/decode queries from their numerical
+translation units to both public and diagnostic benchmark metadata. Executor
+cache identity now includes those variants, DS4 cuBLAS, HC writeback and shared
+Q8 vector selection, alongside the existing runtime policy. A host fixture
+changes each linked variant independently and verifies that the policy passed
+to the identity hasher changes and returns to its original value when reset.
+The executor fixture passes normally and under ASan/UBSan; this checks cache
+policy separation, not SSD inference or GPU execution. Logs are retained as
+`identity-*-ctest.log` in the same evidence directory.
 No SP item closes, and no performance result is claimed for this candidate.
 
 ## SP11/SP18 joined projection integration correction — October 14, 2026

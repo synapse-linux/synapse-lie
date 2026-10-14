@@ -133,6 +133,8 @@ static bool open_model(const struct config *c,unsigned context,unsigned users,li
     num(p,"shared_q8_vector_decode",lie_cuda_qwen4exp_shared_q8_vector_enabled());
     num(p,"hc_writeback_variant",lie_cuda_qwen4exp_hc_writeback_variant());
     num(p,"ds4_cublas_prefill",lie_cuda_qwen4exp_ds4_dense_prefill_enabled());
+    num(p,"ds4_gdn_prefill",lie_cuda_gdn_ds4_prefill_enabled());
+    num(p,"ds4_gdn_decode",lie_cuda_gdn_ds4_decode_enabled());
     num(p,"packed_joint_decode_bytes",(int64_t)weight_sizes.packed_joint_decode_bytes);
     num(p,"fp8_prefill_budget_bytes",(int64_t)policy.fp8_prefill_budget);
     num(p,"ple_read_ahead",policy.ple_read_ahead);num(p,"io_workers",policy.io_workers);

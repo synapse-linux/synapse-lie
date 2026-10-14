@@ -8,6 +8,7 @@
 #include "lie/cuda_qwen_checkpoint.h"
 #include "lie/state.h"
 #include "lie/store.h"
+#include "lie/cuda_qwen4exp_linear.h"
 #include <cuda_runtime_api.h>
 #include <errno.h>
 #include <math.h>
@@ -547,7 +548,8 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         "lie-qwen4exp-cuda-aligned-v2/prefill-only/kv8/ctx=%u/chunk=%u/"
         "gpu=%s/cc=%d.%d/runtime=%d/driver=%d/"
         "gdn=%u/qsa=%u/packed-expert=%u/dense=%u/"
-        "shared=%u/packed-gu=%u/packed-down=%u/fp8-budget=%llu",
+        "shared=%u/packed-gu=%u/packed-down=%u/fp8-budget=%llu/"
+        "ds4-blas=%u/gdn-pp=%u/gdn-tg=%u/hc-write=%u/shared-vector=%u",
         m->plan.resolved.context,m->plan.resolved.chunk,uuid,
         prop.major,prop.minor,runtime,driver,
         m->plan.runtime.gdn_projection_fusion,
@@ -557,7 +559,10 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         m->plan.runtime.shared_expert_fusion,
         m->plan.runtime.packed_gate_up_prefill,
         m->plan.runtime.packed_down_prefill,
-        (unsigned long long)m->plan.resolved.fp8_prefill_budget);
+        (unsigned long long)m->plan.resolved.fp8_prefill_budget,
+        lie_cuda_qwen4exp_ds4_dense_prefill_enabled(),
+        lie_cuda_gdn_ds4_prefill_enabled(),lie_cuda_gdn_ds4_decode_enabled(),
+        lie_cuda_qwen4exp_hc_writeback_variant(),lie_cuda_qwen4exp_shared_q8_vector_enabled());
     if(n<0||(size_t)n>=sizeof(policy))return LIE_RESOURCE_LIMIT;
     int fd=lie_gguf_file_fd(m->file);
     if(fd<0)return LIE_INVALID;

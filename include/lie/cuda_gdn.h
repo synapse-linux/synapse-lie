@@ -8,6 +8,9 @@
 extern "C" {
 #endif
 #define LIE_CUDA_GDN_ABI 1u
+/* Linked numerical implementations, independent of client build flags. */
+uint32_t lie_cuda_gdn_ds4_prefill_enabled(void);
+uint32_t lie_cuda_gdn_ds4_decode_enabled(void);
 typedef enum { LIE_GDN_DECODE=0, LIE_GDN_PREFILL=1, LIE_GDN_REPLAY=2 } lie_cuda_gdn_mode;
 /* Contiguous row-major device spans. Dk=Dv=128, C=(2*nk+nv)*128,
  * PW=C+nv*128+2*nv. Projection order: qkv | z | b | a. */

@@ -624,6 +624,9 @@ through the common prefill entry with existing loans. Source mapping and the
 The same scan is now connected to decode as a separately selectable internal
 candidate, with planner-owned Q/Y and serial fault handling. Both candidates
 remain OFF and require CUDA qualification; neither closes SP16.
+Their linked variants are exposed by both benchmark clients and included in
+the executor cache identity; changing a candidate cannot reuse an old-policy
+prefix silently. Host policy separation passes, CUDA qualification is pending.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN
