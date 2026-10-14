@@ -1,5 +1,15 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark cohort PLE check r29 — October 14, 2026
+
+Plan `dc1941bc065e543dc149897014e0a2a220f7fa9c7435c87fad398b0c98f1ed2e`
+freezes 0b137e6a plus the workspace-lifecycle patch. Original .158 lease,
+model stat, pinned image and fan supervisor were verified. Initial transfer
+connection timed out before staging; a read-only check confirmed no r29 window
+before retry. CUDA build passes, C2 rejects GDN operand overlap; run exit1,
+two-scan postflight exit0, owned resources absent and original lease released.
+No .156/.157 access or future grant. Evidence retained under r29.
+
 ## Dedicated Spark cohort descriptor check r28 — October 14, 2026
 
 Frozen plan `17f3893ade68fe9b667d83b7215c52d7ee3d787d80fa9007521ee64764e3882b`

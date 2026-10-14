@@ -2,6 +2,23 @@
 
 # Development progress
 
+## SP18 retain workspace loans across cohort stages — October 14, 2026
+
+Source review found two redundant workspace binds after cohort State/stage
+binding. The workspace API requires empty scratch descriptors; those calls
+would reject already populated head/layer loans. Runtime now binds once after
+snapshot restoration, preserves those loans through State binding, and retains
+both prefix submission and post-gather suffix submission. Two focused fixtures
+verify repeated binding is rejected transactionally; normal and ASan/UBSan
+checks pass (LSan disabled for the documented sandbox limitation).
+
+R29 compiles the frozen patch and passes the prior PLE rejection. C2 now fails
+`Native GDN cycle enclosing operands overlap`; C4/C8 do not run. The enclosing
+operand list includes shared arena scratch and later FFN operands; next work
+must reconcile its alias rules with actual workspace lifetimes, not bypass the
+check. Runner exit1, postflight exit0; no speed or cohort acceptance. Evidence:
+`evidence/qwen38-ds4-cohort-ple-20261014-r29/analysis.json`. SP18 remains open.
+
 ## SP18 cohort PLE workspace ownership correction — October 14, 2026
 
 R28 built source b54051c1 and passed the previous tiled-QSA admission, then

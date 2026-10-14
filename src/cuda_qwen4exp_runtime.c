@@ -548,13 +548,8 @@ static lie_status cohort_bind_and_submit(lie_cuda_qwen4exp_runtime *r,
         LIE_QWEN4EXP_Q2_LAYERS,&r->cohort_ple,&r->cohort_stage,
         &r->cohort_io_result,r->cohort_ids_device,LIE_CUDA_QMM_DECODE,e);
     if(s!=LIE_OK)return s;
-    s=cohort_workspace_bind(r,e);
-    if(s!=LIE_OK)return s;
-    s=lie_cuda_qwen4exp_compute_bind_ple_cohort_stage(&r->compute,
-        r->cohort_states,r->cohort_tickets,r->cohort_count,r->layers,
-        LIE_QWEN4EXP_Q2_LAYERS,&r->cohort_ple,&r->cohort_stage,
-        &r->cohort_io_result,r->cohort_ids_device,LIE_CUDA_QMM_DECODE,e);
-    if(s!=LIE_OK)return s;
+    /* State/stage binding preserves the admitted arena loans. Rebinding the
+     * same nonempty descriptors would violate the workspace loan contract. */
     s=lie_cuda_qwen4exp_compute_enqueue_from_ple(&r->compute,e);
     if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_compute_seal_cohort(&r->compute,r->cohort_states,
@@ -1268,11 +1263,6 @@ lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
     if(s==LIE_OK)s=lie_cuda_qwen4exp_cohort_ids_upload(
         (lie_cuda_span){r->cohort_prefix_ids_host,(uint64_t)count*sizeof(int32_t)},
         r->cohort_ids_device,count,r->vocabulary,r->stream,e);
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_compute_bind_cohort(&r->compute,
-        r->cohort_states,r->cohort_tickets,count,r->layers,
-        LIE_QWEN4EXP_Q2_LAYERS,&r->cohort_ple,r->cohort_ids_device,
-        graph.ple_words_host,LIE_CUDA_QMM_DECODE,e);
-    if(s==LIE_OK)s=cohort_workspace_bind(r,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_compute_bind_cohort(&r->compute,
         r->cohort_states,r->cohort_tickets,count,r->layers,
         LIE_QWEN4EXP_Q2_LAYERS,&r->cohort_ple,r->cohort_ids_device,

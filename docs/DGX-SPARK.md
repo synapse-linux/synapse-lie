@@ -650,7 +650,11 @@ that QSA admission but fails PLE device-span validation: workspace binding was
 updating the serial copy instead of the consumed cohort descriptor. Runtime
 now binds the cohort copy throughout admission and stage rebinding; both host
 workspace fixtures pass normally and with ASan/UBSan (LSan unavailable under
-sandbox ptrace). Corrected GPU confirmation remains pending; SP18 stays open.
+sandbox ptrace). R29 now passes PLE after removing redundant binds of nonempty workspace
+loans, then rejects GDN enclosing-operand overlap. CUDA build and two host
+workspace fixtures (normal/ASan/UBSan) pass. Review shared-arena lifetimes and
+the GDN alias contract before the next GPU run; C2/C4/C8 remain unqualified
+and SP18 stays open.
 
 Current corrected-GDN profile (same fixed2K geometry): decode38.938 ms/token
 wall,37.802 ms GPU-event union,1.136 ms outside. Largest sections: Q8 GDN

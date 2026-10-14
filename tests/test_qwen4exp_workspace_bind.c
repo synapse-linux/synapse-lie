@@ -358,6 +358,14 @@ int main(void) {
         &head_mixer,&cohort_ple,owner,&layout,staging,LAYERS,&error);
     assert(!memcmp(&ple,&serial_before,sizeof(ple)));
     assert(cohort_ple.q8_partials.data);
+    /* A live bound window must retain its loans across State/stage binding;
+     * attempting to bind it again is a contract error, not a refresh. */
+    const lie_cuda_qwen4exp_hc_readout_args bound_head=head_mixer;
+    const lie_cuda_qwen4exp_ple_args bound_ple=cohort_ple;
+    assert(lie_qwen4exp_workspace_decoder_bind_staged(&decoder,&head_mixer,
+        &cohort_ple,owner,&layout,staging,LAYERS,&error)==LIE_INVALID);
+    assert(!memcmp(&head_mixer,&bound_head,sizeof(head_mixer)));
+    assert(!memcmp(&cohort_ple,&bound_ple,sizeof(cohort_ple)));
     ple=cohort_ple;decoder.ple=&ple;
     if(bind_status!=LIE_OK)fprintf(stderr,"workspace bind: status=%d %s\n",bind_status,error.message);
     assert(bind_status==LIE_OK);
