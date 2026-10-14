@@ -284,6 +284,8 @@ lie_metric_status lie_metrics_detail(lie_metrics *r, const char *name, const lie
     json_object_object_add(j, "name", json_object_new_string(f->name));
     json_object_object_add(j, "description", json_object_new_string(f->description));
     json_object_object_add(j, "baseUnit", *f->unit ? json_object_new_string(f->unit) : NULL);
+    json_object_object_add(j, "meterType", json_object_new_string(
+        f->type == LIE_TIMER ? "TIMER" : f->type == LIE_COUNTER ? "COUNTER" : "GAUGE"));
     if (f->type == LIE_TIMER) { measurement(a, "COUNT", count); measurement(a, "TOTAL_TIME", total); measurement(a, "MAX", mx); }
     else if(f->type==LIE_GAUGE&&!known){
         json_object *m=json_object_new_object();

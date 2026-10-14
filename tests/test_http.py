@@ -164,11 +164,12 @@ def main():
             assert 'n/d' in monitor(['watch', '--url', url, '--duration', '.2', '--interval', '.1']).stdout
             fixture = d / 'fixture.json'; fixture.write_text(json.dumps(rows[0]))
             monitor(['check', '--file', str(fixture)])
-            for mutation in ('missing_metric', 'histogram_corrupt', 'statistic', 'missing_prom', 'duplicate_sample', 'trailing_json'):
+            for mutation in ('missing_metric', 'histogram_corrupt', 'statistic', 'meter_type', 'missing_prom', 'duplicate_sample', 'trailing_json'):
                 obj = copy.deepcopy(rows[0])
                 if mutation == 'missing_metric': obj['names']['names'].remove('runtime.ready')
                 elif mutation == 'histogram_corrupt': obj['prometheus'] = re.sub(r'(le="\+Inf"\}) [0-9.eE+-]+', r'\1 9999999', obj['prometheus'], count=1)
                 elif mutation == 'statistic': obj['details']['http.server.requests']['measurements'][0]['statistic'] = 'VALUE'
+                elif mutation == 'meter_type': obj['details']['runtime.ready']['meterType'] = 'UNKNOWN'
                 elif mutation == 'missing_prom': del obj['prometheus']
                 elif mutation == 'duplicate_sample': obj['prometheus'] += 'runtime_ready 0\n'
                 fixture.write_text(json.dumps(obj) + ('{}' if mutation == 'trailing_json' else ''))

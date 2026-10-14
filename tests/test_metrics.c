@@ -48,7 +48,8 @@ int main(void) {
     CHECK(statistic(r, spec.name, &filter, 1, "MAX") == 4);
     char *json = NULL;
     CHECK(!lie_metrics_detail(r, spec.name, &filter, 1, &json));
-    CHECK(strstr(json, "\"tag\":\"model\"") && !strstr(json, "\"tag\":\"backend\"")); free(json);
+    CHECK(strstr(json, "\"tag\":\"model\"") && !strstr(json, "\"tag\":\"backend\""));
+    CHECK(strstr(json, "\"meterType\":\"TIMER\"")); free(json);
     CHECK(!lie_metrics_detail(r, spec.name, a, 2, &json)); CHECK(strstr(json, "\"availableTags\":[]")); free(json);
     lie_tag absent = {"backend", "cuda"};
     CHECK(lie_metrics_detail(r, spec.name, &absent, 1, &json) == LIE_METRIC_NOT_FOUND);

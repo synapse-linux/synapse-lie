@@ -29,13 +29,16 @@ int main(void) {
     b = a; CHECK(lie_scrape_token_rate(&a, &b, 1, 1, &rate) && rate == 0);
     char extended[4096];
     snprintf(extended,sizeof(extended),"%s# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput NaN\n",valid);
-    CHECK(!lie_prometheus_check(extended,&a,error,sizeof(error)));
+    if (lie_prometheus_check(extended,&a,error,sizeof(error))) {
+        fprintf(stderr,"extended scrape rejected: %s\n",error); abort();
+    }
     snprintf(extended,sizeof(extended),"%s# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput 1000\n",valid);
     CHECK(!lie_prometheus_check(extended,&b,error,sizeof(error)));
     CHECK(a.layout_hash==b.layout_hash&&lie_scrape_token_rate(&a,&b,1,1,&rate));
+    snprintf(extended,sizeof(extended),"%s# TYPE llm_loop_last_period gauge\nllm_loop_last_period NaN\n",valid);
+    CHECK(!lie_prometheus_check(extended,&a,error,sizeof(error)));
     const char *unavailable_bad[]={"llm_prefill_throughput NaN\n",
         "# TYPE llm_prefill_throughput counter\nllm_prefill_throughput NaN\n",
-        "# TYPE other gauge\nother NaN\n",
         "# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput +Inf\n",
         "# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput -1\n",
         "# TYPE llm_prefill_throughput gauge\nllm_prefill_throughput nan\n",

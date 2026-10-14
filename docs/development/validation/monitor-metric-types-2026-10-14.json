@@ -1,0 +1,14 @@
+{
+  "schema": "synapse-lie.refactoring-validation.v1",
+  "scope": "authoritative C17 metric type metadata and monitor validation",
+  "previous_failure": "Monitor snapshot failed on untouched develop because it bounded names to 32 and maintained an incomplete metric name-to-type table.",
+  "result": "host_and_asan_ubsan_checks_pass",
+  "checks": {
+    "host_metrics_monitor_parser_and_routes_ctest": 0,
+    "asan_ubsan_metrics_monitor_parser_and_routes_ctest": 0,
+    "host_complete_http_monitor_integration": 0,
+    "asan_ubsan_complete_http_monitor_integration": 0
+  },
+  "contract": "Actuator metric detail adds meterType as COUNTER, GAUGE or TIMER; the registry is authoritative. Prometheus NaN is accepted only for a declared gauge.",
+  "limitations": "Local no-model HTTP and CPU parser validation only. No original-model request or GPU performance result."
+}

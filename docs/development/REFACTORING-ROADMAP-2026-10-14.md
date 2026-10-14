@@ -127,9 +127,10 @@ packages remain the next refactoring sequence.
 
 The initial phase 1 source slice now separates OpenAI, Actuator and URL routing
 in `feature/refactor-http-protocols`. The discovery mapping is corrected and
-focused host and ASan/UBSan route/serving checks pass. The broad private
-header, metric metadata and common admission/response lifecycle remain the
-next phase 1/2 work; this route move alone does not complete the phase.
+focused host and ASan/UBSan route/serving checks pass. The metric registry
+now publishes authoritative family types and the monitor consumes them.
+The broad private header and common admission/response lifecycle remain the
+next phase 1/2 work; these slices do not complete the phase.
 
 Documentation and offline conversion recipes can be reconciled separately;
 they do not establish support for a new model family. The GLM merge was

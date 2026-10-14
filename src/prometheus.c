@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/prometheus.h"
+#include "lie/metrics.h"
 #include <ctype.h>
 #include <math.h>
 #include <stdbool.h>
@@ -51,8 +52,7 @@ static bool parse(const char *p, sample *s) {
     while(*p==' '||*p=='\t')++p;
     char *end; s->value = strtod(p, &end);
     if(p==end)return false;
-    if(!isfinite(s->value)&&!(isnan(s->value)&&optional_rate(s->name)>=0&&
-        end-p==3&&!memcmp(p,"NaN",3)))return false;
+    if(!isfinite(s->value)&&!(isnan(s->value)&&end-p==3&&!memcmp(p,"NaN",3)))return false;
     while (*end == ' ' || *end == '\t') ++end;
     if (*end) return false; /* No timestamps/exemplars in this subset. */
     qsort(s->labels, s->nlabels, sizeof(label), compare);
@@ -88,20 +88,24 @@ int lie_prometheus_check(const char *text, lie_scrape *out, char *error, size_t 
     if (!samples || !copy) { free(samples); free(copy); snprintf(error, cap, "allocation failure"); return -1; }
     memset(out, 0, sizeof(*out)); out->layout_hash = 1469598103934665603ULL;
     size_t n = 0; bool have_tokens = false, have_uptime = false, have_ready = false;
-    bool rate_gauge[4]={0};
+    struct { char name[160]; bool gauge; } types[LIE_MAX_METERS] = {0};
+    size_t type_count = 0;
     char *save = NULL;
     for (char *line = strtok_r(copy, "\n", &save); line; line = strtok_r(NULL, "\n", &save)) {
         if (*line == '#') {
             if (strncmp(line, "# HELP ", 7) && strncmp(line, "# TYPE ", 7)) { failure = "unsupported metadata"; goto fail; }
             const char *p = line + 7; char name[160];
             if (!ident(&p, name, sizeof(name)) || *p++ != ' ') { failure = "invalid metadata name"; goto fail; }
-            if (!strncmp(line, "# TYPE ", 7) && strcmp(p, "counter") && strcmp(p, "gauge") && strcmp(p, "histogram") && strcmp(p, "summary")) {
-                failure = "unsupported metric type"; goto fail;
-            }
-            int rate=optional_rate(name);
-            if(rate>=0&&!strncmp(line,"# TYPE ",7)){
-                if(strcmp(p,"gauge")){failure="throughput type must be gauge";goto fail;}
-                rate_gauge[rate]=true;
+            if (!strncmp(line, "# TYPE ", 7)) {
+                if (strcmp(p, "counter") && strcmp(p, "gauge") &&
+                    strcmp(p, "histogram") && strcmp(p, "summary")) {
+                    failure = "unsupported metric type"; goto fail;
+                }
+                if (type_count == LIE_MAX_METERS) { failure = "too many metric types"; goto fail; }
+                for (size_t i = 0; i < type_count; ++i)
+                    if (!strcmp(types[i].name, name)) { failure = "duplicate metric type"; goto fail; }
+                strcpy(types[type_count].name, name);
+                types[type_count++].gauge = !strcmp(p, "gauge");
             }
             continue;
         }
@@ -109,8 +113,10 @@ int lie_prometheus_check(const char *text, lie_scrape *out, char *error, size_t 
         if (n == SAMPLE_LIMIT || !parse(line, &samples[n])) { failure = "invalid sample grammar/bound"; goto fail; }
         sample *s = &samples[n];
         if(isnan(s->value)){
-            int rate=optional_rate(s->name);
-            if(rate<0||!rate_gauge[rate]){failure="unavailable rate lacks gauge metadata";goto fail;}
+            bool gauge = false;
+            for (size_t i = 0; i < type_count; ++i)
+                if (!strcmp(types[i].name, s->name)) gauge = types[i].gauge;
+            if (!gauge) { failure = "unavailable sample lacks gauge metadata"; goto fail; }
         }
         if(optional_rate(s->name)>=0&&s->value<0){failure="negative throughput";goto fail;}
         for (size_t i = 0; i < n; ++i) if (!strcmp(samples[i].name, s->name) && same_labels(&samples[i], s, false)) { failure = "duplicate series"; goto fail; }

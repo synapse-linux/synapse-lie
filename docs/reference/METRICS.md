@@ -451,6 +451,11 @@ A metric name fixes its type, description, unit, tag-key set and histogram
 configuration. Registration with reordered tag pairs returns the same series
 handle; conflicting metadata/key sets or Prometheus name/suffix collisions are
 refused. Families/series have registry lifetime; no stale handles from eviction.
+Actuator detail exports the registered `meterType` (`COUNTER`, `GAUGE` or
+`TIMER`) with each family. The monitor validates measurement statistics using
+this field rather than maintaining a second name-to-type table. A gauge with
+no available value remains JSON `null` and Prometheus `NaN`; Prometheus
+metadata must identify it as a gauge.
 Registration, updates and snapshots are mutex-protected. Shutdown must join all
 registry users before destruction. JSON/export serialization runs on a detached
 copy, not under the mutex. No GPU call or hardware query occurs in a scrape.

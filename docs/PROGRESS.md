@@ -11,11 +11,15 @@ The host and ASan/UBSan builds pass a focused port and route test. Synthetic
 serving and Responses transport tests also pass in both builds. This changes
 source ownership; no model or GPU performance claim is made.
 
+The metric registry now exports `meterType`, and the monitor validates from
+that authoritative field. It accepts all 64 bounded families and unavailable
+gauges; the full historical HTTP/monitor test now passes in host and sanitizer
+builds. The previous 32-family cap, duplicate name-to-type table and
+throughput-only Prometheus NaN exception are removed.
+
 The larger phase remains open: `server_internal.h` still exposes broad server
-state, and OpenAI admission/response projection and Actuator metrics need
-smaller interfaces. The historical monitor integration test fails at an
-unavailable snapshot on both this branch and the untouched `develop` base;
-the test's old metric-count and NaN assumptions were also stale.
+state, and OpenAI admission/response projection and Actuator controls need
+smaller interfaces.
 
 ## Refactoring roadmap and GLM merge status — October 14, 2026
 
