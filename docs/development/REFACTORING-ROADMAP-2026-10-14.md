@@ -128,6 +128,12 @@ The shared owner also rejects invalid executor metadata before READY: ABI,
 requested context, vocabulary, native batch capacity and the speculative
 capability bit. This closes a pre-existing fail-open admission gap; it does
 not change either provider's valid capability record.
+Raw flow completion now follows sequence and pending-cache retirement. The
+owner reports a provider close failure as a backend failure rather than
+silently publishing a successful terminal. A zero-token stop releases its
+reservation without closing the flow early. Synthetic core, flow, cache, MTP
+and HTTP checks pass; phase-4 host cost and matched original-model PP/TG remain
+open.
 
 Phase 4 acceptance needs a new causal comparison after Q2 integration. The
 Q2 recovery worktree still uses a monolithic `lie_owner_step()` in

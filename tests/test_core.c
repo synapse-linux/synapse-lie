@@ -152,10 +152,39 @@ static void invalid_model_capabilities(void) {
     }
     assert(fake_calls_snapshot().create==before.create);
 }
+static void sequence_close_failure(void) {
+    lie_core_options options={.model_path=":fixture:",.context=128,
+                              .chunk=4,.max_active=1};
+    fake_close_fault(true);
+    lie_core *core=lie_core_create(&options);assert(core);
+    wait_state(core,LIE_READY);
+    lie_core_request request;lie_core_request_init(&request);
+    int32_t prompt[]={1,10,10,10};request.kind=LIE_INPUT_TOKENS;
+    request.tokens=prompt;request.token_count=4;request.max_tokens=1;
+    lie_job *job=NULL;
+    fake_barrier_arm_phase(FAKE_CLOSE);
+    assert(!lie_core_submit(core,&request,&job));
+    fake_barrier_wait();
+    lie_flow_event event=next(job);
+    assert(event.end==LIE_FLOW_ACTIVE&&event.tokens==1);
+    assert(lie_flow_release(lie_job_flow(job),event.ticket)==LIE_FLOW_OK);
+    assert(lie_flow_next(lie_job_flow(job),&event)==LIE_FLOW_WOULD_BLOCK);
+    fake_barrier_release();
+    event=next(job);
+    assert(event.end==LIE_FLOW_ERROR&&event.error_code==LIE_FINISH_BACKEND);
+    lie_job_info info;lie_job_snapshot(job,&info);
+    assert(info.retired&&info.finish==LIE_FINISH_BACKEND&&
+           !strcmp(info.error,"synthetic_sequence_close_failure"));
+    lie_core_info core_info=wait_state(core,LIE_FAILED);
+    assert(!strcmp(core_info.error,"synthetic_sequence_close_failure"));
+    lie_job_release(job);
+    stopped(core);
+}
 int main(void) {
     eos_sequence_contract();
     automatic_output_budget();
     invalid_model_capabilities();
+    sequence_close_failure();
     lie_core_options options={.model_path=":fixture:",.context=1024,.chunk=2,.max_active=2};
     lie_core *c=lie_core_create(&options);assert(c);wait_state(c,LIE_READY);
     lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;

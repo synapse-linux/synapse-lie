@@ -13,6 +13,13 @@ that violates these conditions enters FAILED before accepting a job. The
 `lie_model_info` layout and ABI version are unchanged; both product clients
 use the same check.
 
+`lie_flow_commit_empty` is an additive flow operation for a completed running
+reservation with no emitted token or bytes. It frees the reservation while
+leaving the flow active. The core uses it for a zero-token stop, then publishes
+COMPLETE or ERROR only after the provider sequence and pending cache work
+retire. `lie_flow_commit` retains its existing validation and `finish` option
+for other producers. No executor or request structure changes.
+
 The current source uses executor ABI 6, core request ABI 11 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names

@@ -108,7 +108,15 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
     }
     if (finish == LIE_FINISH_CANCEL)
       lie_sequence_cancel(sequence);
-    (void)lie_sequence_close(&sequence, &error);
+    lie_status closed = lie_sequence_close(&sequence, &error);
+    if (closed != LIE_OK) {
+      if (!error.message[0])
+        snprintf(error.message, sizeof(error.message),
+                 "sequence_close_failed");
+      lie_worker_poison(w, &error);
+      finish = LIE_FINISH_BACKEND;
+      message = error.message;
+    }
     publish_kernel_dispatch(w);
     pthread_mutex_lock(&w->gate);
     --w->info.active;

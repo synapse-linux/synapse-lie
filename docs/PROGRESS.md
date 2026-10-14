@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Decode terminal follows sequence retirement — October 14, 2026
+
+The shared core previously allowed the raw output flow to report COMPLETE
+before `lie_sequence_close` returned. That hid a provider close failure after
+the final token. The decode path now commits confirmed bytes without ending
+the flow; `core_retire.c` publishes the terminal after sequence and pending
+cache retirement. A zero-token stop releases its running reservation through
+the additive `lie_flow_commit_empty` operation. If close fails, the job and
+core report backend failure, and pending output receives an error terminal.
+The test fixture forces a close failure after its final token is consumed and
+checks that no terminal is visible while close is blocked.
+
+Normal and ASan/UBSan bench/server builds pass. Six focused flow, core,
+scheduler, prefill, semantic and worker tests pass in each build. SSD/KV/MTP
+tests pass 3/3 in each build. Three synthetic HTTP loopback tests pass in each
+build when socket creation is permitted. The canonical GLM core contract also
+passes in both builds. The first attempted implementation
+failed the core tests because zero-token stop still required an in-flight
+reservation; that failure is retained in local evidence. No original-model
+benchmark ran while the shared-core phase remains open.
+
 ## Shared model metadata is checked before READY — October 14, 2026
 
 The owner now rejects an executor that reports the wrong ABI, less context

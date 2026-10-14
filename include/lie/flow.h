@@ -68,10 +68,15 @@ lie_flow_status lie_flow_begin(lie_flow *, lie_flow_ticket);
  * late completion after cancel/fail is discarded, never delivered as data. */
 lie_flow_status lie_flow_commit(lie_flow *, lie_flow_ticket, size_t bytes,
                                 uint64_t tokens, int finish);
+/* Retire a completed running reservation that emitted no token or bytes.
+ * The flow remains active; the producer publishes its terminal separately
+ * after owner-side sequence and cache retirement. */
+lie_flow_status lie_flow_commit_empty(lie_flow *, lie_flow_ticket);
 /* Retire failed work ONLY after it completed or was never dispatched.
  * This does not interrupt/wait for a kernel. Never use it as async GPU abort. */
 lie_flow_status lie_flow_abort(lie_flow *, lie_flow_ticket, int error_code);
-/* Finishes an empty/idle producer; an in-flight step must commit(finish=1). */
+/* Finishes an idle producer; an in-flight step must first commit or
+ * commit_empty. */
 lie_flow_status lie_flow_finish(lie_flow *);
 lie_flow_status lie_flow_cancel(lie_flow *);
 lie_flow_status lie_flow_fail(lie_flow *, int error_code);

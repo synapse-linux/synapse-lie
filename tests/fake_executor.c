@@ -44,6 +44,8 @@ static atomic_uint prefill_calls, decode_calls, text_calls, create_calls, close_
 static atomic_uint_fast64_t domain_counter=1;
 static atomic_uint state_padding;
 static atomic_uint steering_fault;
+static atomic_bool close_fault;
+void fake_close_fault(bool enabled){atomic_store(&close_fault,enabled);}
 void fake_steering_fault(unsigned value){atomic_store(&steering_fault,value);}
 static atomic_bool merge_tokenizer;
 void fake_tokenizer_merge(bool enabled){atomic_store(&merge_tokenizer,enabled);}
@@ -249,9 +251,11 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
     atomic_fetch_add(&create_calls,1);atomic_init(&s->cancelled,false); ++m->sequences; *out=s; return LIE_OK;
 }
 lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
-    (void)e; owner((*s)->model); atomic_fetch_add(&close_calls,1);
+    owner((*s)->model); atomic_fetch_add(&close_calls,1);
     barrier(FAKE_CLOSE);
-    --(*s)->model->sequences; lie_steering_policy_release(&(*s)->steering_policy);free((*s)->prompt);free(*s); *s=NULL; return LIE_OK;
+    bool fault=atomic_exchange(&close_fault,false);
+    --(*s)->model->sequences; lie_steering_policy_release(&(*s)->steering_policy);free((*s)->prompt);free(*s); *s=NULL;
+    return fault ? error(e,LIE_BACKEND_FAILED,"synthetic_sequence_close_failure") : LIE_OK;
 }
 static lie_status fixture_prefill(lie_sequence *s, const int32_t *tokens, size_t count, lie_error *e) {
     owner(s->model); assert(!s->model->failed && count>s->position && count-s->position<=s->model->chunk);

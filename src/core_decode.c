@@ -425,10 +425,13 @@ static bool publish_decode_batch(lie_core *w, lie_inference_row *rows,
         continue;
       }
     }
-    /* The legacy raw flow can close at EOS. Semantic TURN_END additionally
-     * waits for lie_core_finish_job to retire the sequence and cache work. */
-    lie_flow_status f = lie_flow_commit(j->flow, r->reservation.ticket,
-                                        output->bytes[i], d.emitted, end);
+    /* Publish the bytes now, but let retirement set the terminal after the
+     * sequence closes and any pending cache capture finishes. */
+    lie_flow_status f = d.emitted
+                            ? lie_flow_commit(j->flow, r->reservation.ticket,
+                                              output->bytes[i], d.emitted, false)
+                            : lie_flow_commit_empty(j->flow,
+                                                    r->reservation.ticket);
     if (f != LIE_FLOW_OK && f != LIE_FLOW_CLOSED)
       abort();
     if(loop_cancel){
