@@ -66,6 +66,19 @@ class WindowPlanValidateTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "is not any declared staged_path"):
             MODULE.validate_plan(plan)
 
+    def test_phase_e_http_probe_must_be_declared_staged_script(self):
+        plan = {
+            "schema": "synapse-lie.glm53-phase-e-integrated.v1",
+            "binaries": {"bench": {"staged_path": "candidate/synapse-lie-bench"}},
+            "inputs": {"http_probe": {"staged_path": "candidate/http-probe.py"}},
+            "input_preflights": [{"argv": ["candidate/synapse-lie-bench", "--build-info"]}],
+            "commands": [{"tag": "http-c1", "argv": ["python3", "-B", "candidate/http-probe.py"]}],
+        }
+        self.assertTrue(MODULE.validate_plan(plan))
+        plan["commands"][0]["argv"][2] = "candidate/other.py"
+        with self.assertRaisesRegex(ValueError, "declared staged script"):
+            MODULE.validate_plan(plan)
+
     def test_r8_rejects_unstaged_control_before_remote_admission(self):
         plan = {
             "binaries": {
