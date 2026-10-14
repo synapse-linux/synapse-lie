@@ -27,7 +27,7 @@ def private_port():
         return sock.getsockname()[1]
 
 
-def serve_profile(server, root):
+def serve_profile(server, root, chat_request):
     api, management = private_port(), private_port()
     while api == management:
         management = private_port()
@@ -49,7 +49,15 @@ def serve_profile(server, root):
                 conn.close()
                 if response.status == 200 and body["data"]:
                     assert body["data"][0]["id"] == "demo", body
-                    return
+                    conn = http.client.HTTPConnection("127.0.0.1", api, timeout=5)
+                    conn.request("POST", "/v1/chat/completions",
+                                 json.dumps(chat_request).encode(),
+                                 {"Content-Type": "application/json"})
+                    response = conn.getresponse()
+                    body = json.loads(response.read())
+                    conn.close()
+                    assert response.status == 200, body
+                    return body
             except (OSError, ValueError, KeyError):
                 pass
             time.sleep(0.02)
@@ -112,7 +120,26 @@ def main(bench, server):
         assert events[0]["model_profile"] == "demo"
         assert events[0]["prefill_chunk"] == 1024
         assert events[-1] == {"event": "complete", "exit_code": 0}
-        serve_profile(server, root)
+        chat_request = {"model": "demo", "messages": [
+            {"role": "system", "content": "Be concise."},
+            {"role": "user", "content": "one two three"}],
+            "max_tokens": 16, "chat_template_kwargs": {"enable_thinking": False}}
+        chat_file = root / "chat.json"
+        chat_file.write_text(json.dumps(chat_request), encoding="utf-8")
+        chat_output = root / "chat.jsonl"
+        chat_sample = run(bench, "--suite", "core", "--config-dir", str(root),
+                          "--model", ":fixture:", "--chat-file", str(chat_file),
+                          "--output", str(chat_output), "--repetitions", "1",
+                          "--warmups", "0")
+        assert chat_sample.returncode == 0, chat_sample.stderr
+        chat_events = [json.loads(line) for line in chat_output.read_text().splitlines()]
+        chat_input = next(row for row in chat_events if row["event"] == "input")
+        chat_job = next(row for row in chat_events if row["event"] == "job")
+        served = serve_profile(server, root, chat_request)
+        assert chat_events[0]["input_kind"] == "chat-messages"
+        assert served["usage"]["prompt_tokens"] == chat_input["prompt_tokens"], (served["usage"], chat_input)
+        assert served["usage"]["completion_tokens"] == chat_job["output_tokens"]
+        assert served["choices"][0]["finish_reason"] == chat_job["finish"]
 
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             assert run(binary, *base, "--config-check").returncode == 2

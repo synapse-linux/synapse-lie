@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Development progress
 
+## Chat input in the canonical core bench — October 14, 2026
+
+The native core bench now accepts `--chat-file` for one non-streaming, text-only
+OpenAI Chat request. It links `lie_runtime` and calls the same
+`lie_chat_parse`/`lie_chat_core_request` pair as the server before submitting
+to the shared core. The Chat model field must match `--model-id` (or the
+resolved model-profile ID). The request's `max_tokens` supplies `--tg` when
+that CLI option is omitted. Sampling comes from the JSON; ambiguous CLI
+overrides, multiple choices, stored/background modes and image inputs refuse.
+The report labels this path `chat-messages` and keeps a physical-token input
+witness, so raw-text and token benchmarks remain distinct.
+
+The 22-case synthetic core-bench suite and Chat parser test pass in normal and
+ASan/UBSan builds. A matched HTTP/bench fixture using the same synthetic
+executor also agrees on prompt token count, completion count and finish reason.
+This is a host frontend-parity step, not a GPU performance or original-weight
+quality result. HTTP stream framing, state restore, exact output-ID parity and
+the remaining feature matrix still need matched client witnesses.
+
 ## One C17 startup options gate — October 14, 2026
 
 `src/core_config.c` now owns the default core/prefill options and the shared

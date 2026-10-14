@@ -273,6 +273,43 @@ class CoreBench(unittest.TestCase):
             self.assertEqual(r['jobs'][0]['output_tokens'],7)
             self.assertEqual(r['jobs'][0]['finish'],'stop')
 
+    def test_chat_request_uses_server_parser_and_core_mapping(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-chat-') as tmp:
+            root=Path(tmp);source=root/'chat.json';output=root/'chat.jsonl'
+            request={'model':'cpu-test-fixture',
+                     'messages':[{'role':'system','content':'Be concise.'},
+                                 {'role':'user','content':'one two three'}],
+                     'max_tokens':16,
+                     'chat_template_kwargs':{'enable_thinking':False}}
+            source.write_text(json.dumps(request))
+            base=[BINARY,'--suite','core','--model',':fixture:',
+                  '--chat-file',str(source),'--output',str(output),
+                  '--context','128','--chunk','4','--kv-cache-ram-mb','0',
+                  '--repetitions','2']
+            run=subprocess.run(base,capture_output=True,text=True,timeout=15)
+            self.assertEqual(run.returncode,0,run.stderr)
+            result=REPORT['read_result'](output)
+            self.assertEqual(result['identity']['input_kind'],'chat-messages')
+            self.assertEqual(result['identity']['model_id'],'cpu-test-fixture')
+            self.assertEqual(result['identity']['output_limit'],16)
+            self.assertEqual(result['identity']['reasoning_mode'],'off')
+            self.assertGreaterEqual(result['configurations'][0]['prompt_tokens'],3)
+            self.assertEqual(len(result['jobs']),2)
+            self.assertEqual(result['jobs'][0]['output_ids'],result['jobs'][1]['output_ids'])
+            output.unlink()
+            for change in ({'model':'wrong-model'}, {'stream':True},
+                           {'temperature':0.7}, {'n':2}):
+                bad=request|change;source.write_text(json.dumps(bad))
+                run=subprocess.run(base,capture_output=True,text=True,timeout=15)
+                self.assertEqual(run.returncode,2,run.stderr)
+                self.assertFalse(output.exists())
+            source.write_text(json.dumps(request))
+            for extra in (['--tg','17'],['--temperature','0.1'],
+                          ['--prompt-file',str(source)]):
+                run=subprocess.run(base+extra,capture_output=True,text=True,timeout=15)
+                self.assertEqual(run.returncode,2,run.stderr)
+                self.assertFalse(output.exists())
+
     def test_failure_preserved_and_no_average(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-failure-') as tmp:
             p,path=self.run_case(tmp,model=':failure:')

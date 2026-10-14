@@ -21,6 +21,9 @@ includes it in `core_ready`; the management listener exposes it at
 The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.
+The direct core bench accepts `--chat-file` for a single text-only OpenAI Chat
+request. It uses the server's C parser and Chat-to-core conversion, and labels
+this input separately from raw text and physical tokens in benchmark reports.
 OpenAI model list and detail responses share one protocol projection.
 Stored-response objects, tool-call JSON, request options and live JSON/SSE
 decoration now share a dedicated OpenAI wire module; libuv transport stays in

@@ -50,6 +50,12 @@ parser and both apply loop and generation policies to `lie_core`. Benchmark
 identity and comparison include loop and reasoning policies. Matching raw-ID and HTTP
 message inputs, reasoning, multi-choice, state and feature capability gates
 still need their separate parity witnesses; this is not completion of phase 3.
+The bench now has an explicit `--chat-file` path through the server's Chat
+parser and Chat-to-core conversion, with a separate report input kind and a
+physical-ID witness. A matched synthetic HTTP-versus-bench run on the same
+fixture agrees on prompt/output counts and finish reason. Original-weight
+output-ID parity, streaming and feature gates are still required before
+claiming end-to-end frontend parity.
 `src/core_config.c` now holds their shared startup options gate and defaults;
 provider-specific capability admission still belongs to the owner after load.
 

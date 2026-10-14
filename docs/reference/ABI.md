@@ -1331,6 +1331,14 @@ shared core owns jobs/sessions, scheduling and resource/cache policy; HTTP,
 direct benchmark and future chat/eval consume owned normalized inputs and typed
 events. Input paths must include physical tokens as well as messages, with
 explicit capability-gated scoring/logit operations for evaluation when added.
+The canonical core bench's `--chat-file` uses the same C Chat parser and
+Chat-to-`lie_core_request` conversion as HTTP admission, then submits to this
+client-facing core API. It accepts one text-only, non-streaming choice and
+records `input_kind=chat-messages` plus the resulting physical IDs. Raw-text
+and physical-token inputs remain separate benchmark modes. This adds no core
+or executor ABI field. A matched synthetic HTTP/bench fixture confirms prompt
+and completion counts and finish reason; exact IDs and retirement on original
+weights still require an end-to-end witness.
 Core headers and admitted jobs must not depend on HTTP parser trees, socket
 types, SSE options or wire status codes. The implemented copy/release rules
 below replace the former worker ownership of `lie_chat_request.json_owner`.
