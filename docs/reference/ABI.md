@@ -2711,3 +2711,35 @@ refuse without synthesizing capability. Runtime/state/sampler retire before
 the resident resource group; partial failed owners stay live until checked
 retirement succeeds. HTTP and general bench both use this binding. Host
 lifecycle tests are separate from pending CUDA/HTTP qualification.
+
+
+## DS4 dense prefill contract
+
+`lie/cuda_ds4_dense_prefill.h` ABI1 borrows original F16/Q8/F32/BF16 weights,
+BF16 activations, an explicit CUDA stream and a model-owned cuBLAS handle.
+Its C17 plan preserves the source two/three-product component and pedantic-F32
+variants. The planner accounts for all activation, bounded weight, F32 output
+and32-MiB cuBLAS scratch regions before enqueue; insufficient/misaligned or
+aliasing loans fail without submission or output mutation. A guarded request
+uses private result storage and leaves output unchanged when status is set.
+Enqueue allocates no model buffer and performs no host wait. Create/close are
+startup/retirement operations; a failed close preserves the handle for retry.
+The caller must retire stream work before releasing scratch or the handle.
+The library handle/context overhead remains part of CUDA startup overhead,
+not an exact allocator-owned byte count. `cublasSetStream` is followed by
+`cublasSetWorkspace` because the former resets the library workspace selection,
+as documented in the [NVIDIA cuBLAS API](https://docs.nvidia.com/cuda/cublas/index.html#cublassetworkspace).
+
+The Qwen shared dense bridge selects this path only for eligible prefill rows
+in the source-bound qualification build. Linked-choice metadata and separate
+F16/Q8/F32 profile IDs identify admission and actual enqueues respectively.
+These additions do not change the executor ABI or the selected C1 decode path.
+
+The Qwen CUDA executor exposes `lie_cuda_qwen4exp_model_profile_snapshot` as an
+owner-thread, host-only diagnostic. Success publishes dispatch and weight
+snapshots together with the currently live runtime's graph counters; failure
+leaves the output unchanged. Dispatch totals are cumulative for the model
+owner, while graph totals restart with each runtime. Absent runtime means zero
+graph counters and `live_runtime=0`. The operation does not advance inference,
+consume logits, reset counters or wait for CUDA. Benchmark clients share the
+formatter and identify this scope explicitly in each diagnostic event.

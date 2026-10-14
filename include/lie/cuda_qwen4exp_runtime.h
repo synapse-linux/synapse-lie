@@ -215,9 +215,10 @@ int lie_cuda_qwen4exp_runtime_sampling_fd(const lie_cuda_qwen4exp_runtime *,unsi
 lie_status lie_cuda_qwen4exp_runtime_snapshot(
     lie_cuda_qwen4exp_runtime *,lie_cuda_qwen4exp_runtime_status *,lie_error *);
 /* Completed text-prefix checkpoint bridge. Borrows the single CUDA State;
- * caller retains no view across begin/close. The logits transfer preserves
- * BF16 bits through an exact F32 representation required by the shared ABI.
- * Restore publishes READY only after the State upload has completed. */
+ * caller retains no view across begin/close. The non-consuming logits read
+ * also supports the active slot of a multi-State runtime. It preserves BF16
+ * bits through an exact F32 representation required by the shared ABI.
+ * Restore remains single-State and publishes READY only after upload. */
 lie_status lie_cuda_qwen4exp_runtime_checkpoint_state(
     lie_cuda_qwen4exp_runtime *,lie_cuda_qwen_state **,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_checkpoint_logits_read(

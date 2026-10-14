@@ -7,7 +7,7 @@
 
 extern "C" lie_status lie_cuda_qwen4exp_hc_ds4_upmix_kernel(
     const lie_cuda_qwen4exp_hc_readout_args *a, lie_error *e) {
-    if (!a || a->rows != 1u ||
+    if (!a || !a->rows || a->rows > 8u ||
         (a->up.type != LIE_GGUF_F16 && a->up.type != LIE_GGUF_Q8_0))
         return LIE_INVALID;
     // The C readout owner validates all loans before calling this continuation.

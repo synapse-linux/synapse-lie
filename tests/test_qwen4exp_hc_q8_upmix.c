@@ -73,6 +73,7 @@ static int equal(allocation a,allocation b,const char *name) {
     free(x);free(y);return ok;
 }
 static int ds4_prefill;
+static int cohort_correctness;
 static lie_status fused(const lie_cuda_qwen4exp_hc_readout_args *a,lie_error *e) {
     if(ds4_prefill&&a->mode==LIE_CUDA_QMM_PREFILL&&a->up.type==LIE_GGUF_F16)
         return lie_cuda_qwen4exp_hc_ds4_prefill_kernel(a,e);
@@ -147,7 +148,7 @@ static int run_case(uint32_t type,uint32_t rows,uint16_t scale,uint32_t unaligne
     if(s!=LIE_OK){fprintf(stderr,"HC compact upmix enqueue: %s\n",e.message);goto done;}
     if(!cuda_ok(cudaStreamSynchronize(stream),"HC compact upmix synchronize"))goto done;
     ok=(ds4||ds4_prefill)?near(mixed_fast,mixed_ref,"compact mix"):equal(mixed_fast,mixed_ref,"compact mix");
-    if(ok&&ds4&&!unaligned&&!exceptional&&scale==0x3c00u) {
+    if(ok&&ds4&&!cohort_correctness&&!unaligned&&!exceptional&&scale==0x3c00u) {
         cudaEvent_t start=NULL,stop=NULL;
         float elapsed[4]={0.f};
         ok=cuda_ok(cudaEventCreate(&start),"timer create")&&
@@ -175,11 +176,22 @@ done:
 }
 int main(int argc,char **argv) {
     ds4_prefill=argc==2&&!strcmp(argv[1],"--ds4-prefill");
-    if(argc!=1&&!ds4_prefill)return 2;
+    cohort_correctness=argc==2&&!strcmp(argv[1],"--cohort-correctness");
+    if(argc!=1&&!ds4_prefill&&!cohort_correctness)return 2;
     int devices=0;
     if(cudaGetDeviceCount(&devices)!=cudaSuccess||!devices)return 77;
     cudaStream_t stream=NULL;
     if(!cuda_ok(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking),"create stream"))return 1;
+    if(cohort_correctness) {
+        int ok=1;const unsigned rows[]={2u,4u,8u};
+        for(unsigned i=0;i<3u&&ok;++i)
+            ok=run_case(LIE_GGUF_F16,rows[i],0x3555u,0u,0u,1u,stream)&&
+                run_case(LIE_GGUF_Q8_0,rows[i],0x3555u,0u,0u,1u,stream);
+        int synced=cuda_ok(cudaStreamSynchronize(stream),"cohort synchronize");
+        int closed=cuda_ok(cudaStreamDestroy(stream),"close stream");
+        if(ok&&synced&&closed)puts("{\"scope\":\"ds4-hc-cohort\",\"cases\":6,\"compact_and_materialized\":true}");
+        return ok&&synced&&closed?0:1;
+    }
     if(ds4_prefill) {
         int ok=1;const unsigned cases[]={17u,65u,2048u};
         for(unsigned i=0;i<3u&&ok;++i)

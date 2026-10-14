@@ -1,5 +1,36 @@
 # DS4 / synapse-lie coordination
 
+## Dedicated Spark combined import qualification — October 14, 2026
+
+Plan `8cbdefcef4107d84fd9bd7e05fc4bfcf3378e00749820fa72fb164e14278a14d`
+freezes `qwen38-ds4-integration-20261014-r17`: one CUDA build of the public
+server/bench, kernel diagnostic and focused synthetic numeric fixtures for
+DS4 dense component GEMMs, HC writeback/upmix and cohort MoE. Source hashes
+are verified in the isolated persistent capsule before execution. The runner
+uses the original `.158` lease66306:35395086, pinned dependency image and
+existing fan-controller/firmware-margin supervisor, bounded to1800 seconds
+and16 GiB admission headroom. Original model payload is not mounted or read;
+only its original metadata is checked. No throughput comparison, deployment,
+foreign termination, `.156` change or `.157` use is authorized by this window.
+Preflight found unchanged boot/model identity, empty compute/container lists
+and the original lease available. A staging SSH connection timed out before
+connection; a fresh check proved the candidate path absent before retrying.
+The r17 runner exited1 at public-client link: the full build had ICU disabled
+while the native schema sampler requires Unicode symbols. CUDA source objects
+and the kernel diagnostic linked; no numerical fixture ran. Two-scan postflight
+passed, the owned container/processes are absent, original model metadata is
+unchanged and the original lease is released. Collected hashes are retained.
+Follow-up r18 plan `1419df2b138a62ff64279beef6be4cc331d93491d50fba72ba2cea68e7a8adf2`
+enables the ICU dependency already present in the pinned image, corrects
+`make spark`, and reuses r17 build objects. It preserves numerical source and
+the same bounded fixture commands. R18 exits0: complete public/kernel builds
+and113 synthetic numeric cases pass. Two-scan closure
+`52b85824763e38c0e8038d0c095b8c5c557cfeb4bbc9599e81e8619788cc51b6`
+confirms no owned process/container or compute client and release of the
+original lease. Collected file hashes and results are verified locally.
+No remaining job, reservation or future grant; original-model and throughput
+acceptance remain separate.
+
 ## .156 LIE service ACPI100 admission — October 13, 2026
 
 After the r2 thermal closure, a fresh read-only preflight found boot

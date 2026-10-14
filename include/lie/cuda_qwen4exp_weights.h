@@ -91,6 +91,10 @@ typedef struct {
  * opt-in fp8_prefill_budget_bytes and selected packed dense/joint bytes before any
  * payload read. A zero FP8 budget preserves native Q8 prefill. */
 uint32_t lie_cuda_qwen4exp_weights_gate_up_kind(const lie_cuda_qwen4exp_weights *);
+/* Creator-only borrowed cuBLAS handle, prepared during model startup in the
+ * source-bound DS4 prefill build. NULL means that variant is not compiled. */
+lie_status lie_cuda_qwen4exp_weights_dense_prefill_handle(
+    lie_cuda_qwen4exp_weights *,void **,lie_error *);
 lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *,
     const lie_cuda_qwen4exp_weights_options *,lie_cuda_qwen4exp_weights_sizes *,lie_error *);
 /* Creator/device-only blocking startup. Reads each admitted original tensor

@@ -4,6 +4,7 @@
 #include "lie/cuda_qwen_bf16_mm.h"
 #include "lie/cuda_qwen4exp_scalar_mm.h"
 #include "lie/cuda_modelopt_prefill8w.h"
+#include "lie/cuda_ds4_dense_prefill.h"
 #include "lie/gguf.h"
 #include <stdio.h>
 
@@ -17,6 +18,13 @@ uint32_t lie_cuda_qwen4exp_dense_q8_decode_profile(void) {
     return 64u;
 #else
     return 32u;
+#endif
+}
+uint32_t lie_cuda_qwen4exp_ds4_dense_prefill_enabled(void) {
+#ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
+    return 1u;
+#else
+    return 0u;
 #endif
 }
 static lie_status recorded(const lie_cuda_qwen4exp_tensor_view *w,
@@ -60,6 +68,34 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
     if(use_q8_k64&&(mode!=LIE_CUDA_QMM_DECODE||weight->type!=LIE_GGUF_Q8_0))
         return fail(e,LIE_UNSUPPORTED,
             "Explicit K64 decode requires original Q8_0 weights and decode phase");
+#ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
+    /* Source dense_mm dispatch: T>=32 uses bounded cuBLAS projections. This
+     * is a prefill alternative to W8A8, never a change to the decode policy.
+     * Guarded Q8 computes in private scratch and publishes only if valid. */
+    if(mode==LIE_CUDA_QMM_PREFILL&&m>=32u&&weight->owner&&
+       (!guard||weight->type==LIE_GGUF_Q8_0)&&
+       (weight->type==LIE_GGUF_F16||weight->type==LIE_GGUF_Q8_0||
+        weight->type==LIE_GGUF_F32||weight->type==LIE_GGUF_BF16)) {
+        void *handle=NULL;
+        lie_status s=lie_cuda_qwen4exp_weights_dense_prefill_handle(weight->owner,&handle,e);
+        if(s!=LIE_OK)return s;
+        if(!handle)return fail(e,LIE_BACKEND_FAILED,"Selected DS4 prefill handle was not prepared");
+        lie_cuda_ds4_dense_args args={.abi_version=LIE_CUDA_DS4_DENSE_ABI,
+            .struct_bytes=sizeof(args),.m=m,.n=n,.k=k,.input_stride=input_stride,
+            .weight_type=weight->type,.output_f32=output_f32,
+            .stream=stream,.handle=handle,.x=x,.weights=weight->encoded,
+            .output=output,.scratch=partials,.guard=guard?*guard:(lie_cuda_span){0}};
+        lie_cuda_ds4_dense_sizes sizes;
+        s=lie_cuda_ds4_dense_validate(&args,&sizes,e);
+        if(s!=LIE_OK||!enqueue)return s;
+        s=lie_cuda_ds4_dense_enqueue(&args,e);
+        return recorded(weight,m,n,k,mode,
+            sizes.kind==LIE_DS4_DENSE_F16_COMPONENTS?LIE_Q4_PATH_F16_DS4_BLAS:
+            sizes.kind==LIE_DS4_DENSE_Q8_COMPONENTS?LIE_Q4_PATH_Q8_DS4_BLAS:LIE_Q4_PATH_F32_DS4_BLAS,
+            weight->type==LIE_GGUF_Q8_0?LIE_Q4_FP8_DISABLED:LIE_Q4_FP8_NON_Q8,
+            0u,1u,output_f32,s);
+    }
+#endif
     if(weight->type==LIE_GGUF_Q8_0) {
         uint32_t reason=mode==LIE_CUDA_QMM_DECODE?LIE_Q4_FP8_DECODE:
             !weight->fp8_prefill_budget_bytes?LIE_Q4_FP8_DISABLED:

@@ -18,6 +18,17 @@ typedef struct {
     uint64_t sampler_device_budget,sampler_pinned_budget,sampler_metadata_budget;
     uint64_t client_host_bytes;
 } lie_cuda_qwen4exp_admission_options;
+/* Internal policy sentinel: resolve joint packing from the dense and phase
+ * selections. Explicit diagnostic OFF/ON remain 0/1. Never passed to weights. */
+#define LIE_QWEN4EXP_PACKED_JOINT_AUTO 2u
+/* C17 policy shared by serving and diagnostic clients; no CUDA calls or model
+ * access. Callers set request geometry and resource limits, not kernel defaults. */
+lie_cuda_qwen4exp_admission_options lie_cuda_qwen4exp_policy_defaults(void);
+/* Resolves dependent selections before memory planning. Output is unchanged
+ * on refusal; input and output may alias. SSD persistence is outside this policy. */
+lie_status lie_cuda_qwen4exp_policy_resolve(
+    const lie_cuda_qwen4exp_admission_options *,
+    lie_cuda_qwen4exp_admission_options *,lie_error *);
 typedef struct {
     lie_cuda_qwen4exp_admission_options resolved;
     lie_cuda_qwen4exp_resources_options resources;

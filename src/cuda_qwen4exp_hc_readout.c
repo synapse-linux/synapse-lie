@@ -9,8 +9,8 @@ static lie_status enqueue(const lie_cuda_qwen4exp_hc_readout_args *a,
     lie_status st = lie_cuda_qwen4exp_hc_readout_validate(a, &sizes, e);
     if (st != LIE_OK) return st;
     /* Down/inject use the common dense owner. The selected DS4 up/mix below
-     * is decode-only; Spark's Tensor Core path retains prefill and other row
-     * counts. The older norm/down scalar fusion is still only a fixture. */
+     * is decode-only for the admitted 1..8 request slots. Each token owns a
+     * donor grid.y row; prompt windows retain the independent prefill path. */
     if(!normalized) {
         st = lie_cuda_qwen4exp_hc_readout_normed_kernel(a, e);
         if (st != LIE_OK) return st;
@@ -27,7 +27,7 @@ static lie_status enqueue(const lie_cuda_qwen4exp_hc_readout_args *a,
     st = lie_cuda_qwen4exp_hc_readout_act_kernel(a, e);
     if (st != LIE_OK) return st;
     if (lie_cuda_qwen4exp_hc_readout_upmix_eligible(a)) {
-        if (a->mode == LIE_CUDA_QMM_DECODE && a->rows == 1u)
+        if (a->mode == LIE_CUDA_QMM_DECODE && a->rows <= 8u)
             return lie_cuda_qwen4exp_hc_ds4_upmix_kernel(a,e);
 #ifdef LIE_DS4_NATIVE_PREFILL_CANDIDATE
         if(a->mode==LIE_CUDA_QMM_PREFILL&&a->up.type==LIE_GGUF_F16)

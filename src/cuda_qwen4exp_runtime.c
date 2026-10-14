@@ -18,7 +18,7 @@
 
 typedef struct {
     lie_cuda_graph_capture prefix,suffix;
-    uint32_t parity,cache_capacity,context_bucket;
+    uint32_t parity,cache_capacity,context_bucket,state_slot;
     const void *ple_host;
 } qwen4exp_decode_graph;
 
@@ -294,7 +294,7 @@ static lie_status graph_for_window(lie_cuda_qwen4exp_runtime *r,
     if(s!=LIE_OK)return s;
     qwen4exp_decode_graph *g=&r->decode_graphs[(size_t)parity*r->graph_cache_slots+slot];
     if((g->prefix.owner||g->suffix.owner)&&
-       (g->parity!=parity||g->cache_capacity!=cache_capacity||
+       (g->state_slot!=r->active_slot||g->parity!=parity||g->cache_capacity!=cache_capacity||
         g->context_bucket!=bucket))
     {
         /* A clamped context bucket can change while cache capacity stays the
@@ -303,6 +303,7 @@ static lie_status graph_for_window(lie_cuda_qwen4exp_runtime *r,
         s=graph_pair_clear(r,g,e);if(s!=LIE_OK)return s;
         lie_qwen4exp_profile_increment(&r->graphs.window_invalidations);
     }
+    g->state_slot=r->active_slot;
     g->parity=parity;g->cache_capacity=cache_capacity;g->context_bucket=bucket;
     *out=g;return LIE_OK;
 }
@@ -973,6 +974,9 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,uint32_t slot,
         s=lie_cuda_qwen4exp_decoder_bind_weights(r->model,r->weights,r->layers,
             LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
     }
+    /* Storage reserves a head row per admitted slot. A serial window only
+     * publishes its last row; capacity must not become a row selection. */
+    r->compute.head.mixer.rows=1u;
     s=lie_cuda_qwen_state_begin(r->state,ids,rows,&r->state_ticket,e);
     if(s!=LIE_OK)return s;
     r->generation=r->state_ticket.generation;r->pending_error=LIE_OK;
@@ -1194,15 +1198,16 @@ lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
     r->cohort_ple.abi_version=LIE_CUDA_QWEN4EXP_PLE_COHORT_ABI;
     r->cohort_ple.struct_bytes=sizeof(r->cohort_ple);
     r->cohort_ple.segment_count=count;r->cohort_ple.segments=r->cohort_ple_segments;
-    bind_phase_policy(r,LIE_CUDA_QMM_DECODE);
     lie_cuda_qwen4exp_graph_init_options graph={0};
     s=lie_cuda_qwen4exp_graph_storage_options_get(r->storage,&graph,e);
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_graph_init(r->model,r->weights,&graph,
-        r->layers,r->recurrent,r->attention,&r->ple,&r->compute,e);
-    if(s==LIE_OK)r->cohort_ple.layer=r->ple;
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_decoder_bind_weights(r->model,r->weights,
-        r->layers,LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);
     if(s!=LIE_OK){r->cohort_count=0;return s;}
+    /* Restore the same admitted decode policy used by C1. Calling graph_init
+     * after bind_phase_policy discarded all packed/fused descriptor choices. */
+    const lie_qwen4exp_descriptor_snapshot *saved=&r->decode_descriptors;
+    lie_qwen4exp_descriptor_copy(r->layers,r->recurrent,r->attention,
+        &r->ple,&r->compute,saved->layers,saved->recurrent,saved->attention,
+        &saved->ple,&saved->compute);
+    r->cohort_ple.layer=r->ple;
     for(uint32_t i=0;i<count;++i) {
         const uint32_t slot=items[i].slot;
         r->cohort_slots[i]=slot;r->cohort_states[i]=r->states[slot];
@@ -1881,8 +1886,8 @@ lie_status lie_cuda_qwen4exp_runtime_checkpoint_state(
 static lie_status checkpoint_logits(lie_cuda_qwen4exp_runtime *r,
     float *values,size_t count,int restore,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(!values||count!=r->vocabulary||r->state_slots!=1u||r->sampling_active||
-       (restore?r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE:
+    if(!values||count!=r->vocabulary||r->sampling_active||
+       (restore?r->state_slots!=1u||r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE:
         r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits)||
        !r->compute.head.logits.data)
         return fail(e,LIE_INVALID,"Qwen4Exp checkpoint logits are not available");

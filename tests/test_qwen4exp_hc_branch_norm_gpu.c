@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 /* GPU comparison: fused residual/norm against separate existing kernels. */
 #include "cuda_qwen4exp_hc_branch_internal.h"
+extern lie_status lie_test_qwen4exp_hc_branch_original(
+    const lie_cuda_qwen4exp_hc_branch_args *,lie_error *);
 #include "cuda_qwen4exp_hc_readout_internal.h"
 #include <cuda_runtime_api.h>
 #include <stdint.h>
@@ -74,7 +76,7 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,cudaStream_t stream)
         .h=x.hout,.pss=x.pss,.normed=span(a[6]),
         .norm={.encoded=span(a[10]),.type=type,.rank=2,.dimensions={H,S}}};
     lie_cuda_qwen4exp_hc_readout_args q=r;q.h=y.hout;q.pss=y.pss;q.normed=span(a[7]);
-    lie_error e={0};lie_status s=lie_cuda_qwen4exp_hc_branch_kernel(&y,&e);
+    lie_error e={0};lie_status s=lie_test_qwen4exp_hc_branch_original(&y,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_hc_readout_normed_kernel(&q,&e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_hc_branch_norm_kernel(&x,&r,&e);
     if(s!=LIE_OK){fprintf(stderr,"enqueue: %s\n",e.message);goto done;}
@@ -100,10 +102,10 @@ int main(void) {
     int count=0;if(cudaGetDeviceCount(&count)!=cudaSuccess||!count)return 77;
     cudaStream_t stream=NULL;if(!check(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking)))return 1;
     const uint32_t types[]={LIE_GGUF_F32,LIE_GGUF_F16,LIE_GGUF_BF16,LIE_GGUF_Q8_0};
-    const uint32_t rows[]={1u,17u,129u};int ok=1;
-    for(size_t t=0;t<4u&&ok;++t)for(size_t r=0;r<3u&&ok;++r)
+    const uint32_t rows[]={1u,17u,129u,2048u};int ok=1;
+    for(size_t t=0;t<4u&&ok;++t)for(size_t r=0;r<4u&&ok;++r)
         for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,stream);
     const int sync=check(cudaStreamSynchronize(stream)),destroy=check(cudaStreamDestroy(stream));
-    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-branch-norm\",\"cases\":24,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
+    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-branch-norm\",\"cases\":32,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
     return ok&&sync&&destroy?0:1;
 }

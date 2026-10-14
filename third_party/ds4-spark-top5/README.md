@@ -127,7 +127,22 @@ The TF32 fallback remains unselected (`LIE_DS4_NATIVE_TF32_CANDIDATE` is
 internal opt-in) after its section profile exposes a major prefill regression.
 These two paths are evaluated separately; the HC improvement is retained.
 Numerical, whole-model and quality status belongs to SP11 and PROGRESS.
-The remaining DS4 cuBLAS F16/Q8 component routes are not implemented here.
+`kernels/cuda/ds4_spark_dense_prefill.cu` now imports `dense_f16_blas`,
+`dense_q8_blas`, `dense_blas`, their component preparation and rescale kernels.
+Two F16 GEMMs and three Q8 GEMMs retain source order, coefficients and FP32
+accumulation. Original Q8 codes/scales are expanded in bounded32-MiB component
+tiles; the pedantic F32 fallback bounds decoded weights to64 MiB. The existing
+short-F16 WMMA body is reused with an F32 output instantiation. BF16 activation
+loans and optional final BF16 stores adapt the LIE boundary; sticky guards
+prevent publication without introducing a host device-status wait.
+`cuda_qwen4exp_weights.c` owns the startup/retirement handle;
+`cuda_qwen4exp_workspace_bind.c` admits the complete projection scratch and
+an explicit32-MiB cuBLAS workspace. The C17 common dense bridge is the runtime
+caller in the internal qualification build. Synthetic CUDA arithmetic qualification passes24 dense cases in r18; model
+quality/performance qualification is pending. Original FP8/native prefill
+remains the default. The selected MoE and HC decode adapters also retain the donor's
+per-token grid for1..8 rows;6 MoE8-row and6 HC2/4/8-row numeric cases pass.
+Original-model cohort qualification remains SP18.
 
 ## Qwen35 tokenizer import
 

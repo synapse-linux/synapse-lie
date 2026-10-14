@@ -8,7 +8,7 @@ start it with `pi`.
 The newer SP17 CUDA defaults passed one functional public `synapse-lie-bench`
 run through the same C17 core on `.158`; the shared production policy is still
 open and has not been deployed to `.156`. Long-context and multi-session
-qualification is SP18, deferred until the fixed2K performance goal is reached.
+qualification is SP18; the current integration is still under qualification.
 Chat, SSE, reasoning and a Pi read-tool round trip are functionally verified.
 This deployment permits one active sequence, a262144-token configured context
 and4096 output tokens; long-context serving is not qualified by these smoke
@@ -109,6 +109,13 @@ original-weight qualification of the full separator remains pending.
 [Benchmark usage](docs/guides/BENCHMARKS.md) explains each workload, timing scope
 and the core report's prefill-dispatch fields.
 
+The current source adds shared executor dispatch snapshots to the public
+benchmark, using the kernel diagnostic's formatter and explicit counter lifetime.
+The combined CUDA server/bench build and113 synthetic DS4 dense/HC/cohort cases
+pass in `evidence/qwen38-ds4-integration-20261014-r18/analysis.json`; original-model
+cohort and combined performance acceptance remain open. The candidate defaults
+and the frozen `.156` deployment are not changed by these numerical checks.
+
 ## Features
 
 - Chat Completions and Responses, with JSON/SSE, multiple choices, token
@@ -197,8 +204,14 @@ copy-quote case omits the memo rewrite. Broad quality, corrected-path matched
 performance and shared-Q8 promotion remain open; see the
 [qualification evidence](docs/PROGRESS.md#sp16-gdn-correction-passes-cuda-text-coherence-restored--october-13-2026).
 
-On DGX Spark, `make spark` compiles the CUDA inference client and the
-Antirez Q2 GGUF/operator path for SM 12.1 into `build/spark/`. The public
+The additional DS4 cuBLAS F16/Q8/F32 prefill import is integrated into the
+C17 model owner, workspace planner and phase dispatcher as an internal
+qualification candidate. CUDA numerical and combined performance acceptance
+are pending; its presence is not a new throughput result.
+
+On DGX Spark, `make spark` builds `synapse-lie-server`, the public
+`synapse-lie-bench`, its report tool and the separate
+`synapse-lie-kernel-bench` diagnostic for SM 12.1 into `build/spark/`. The public
 benchmark and HTTP server link the same CUDA executor through the C17 core;
 the current `.156` service uses an earlier qualified binary. The model's FFN
 subgraph includes typed HC readout, routed/shared MoE and grouped HC write-back;

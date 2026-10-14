@@ -116,8 +116,8 @@ __device__ __forceinline__ void copy16(void *dst,const void *src,bool valid) {
 // Source dense_f16_components: 64x64 tile, eight warps, three padded planes,
 // two FP32 accumulators and original rescale; HC hc_rows epilogue is fused
 // only to preserve LIE's existing compact output loan, not to change math.
-template<bool HC>
-__global__ void dense_f16_components(B *out, const __half *xh, const __half *xl,
+template<bool HC,bool OUTPUT_F32=false>
+__global__ void dense_f16_components(void *out, const __half *xh, const __half *xl,
         const __half *w, const float *scales, unsigned T, unsigned K, unsigned M, const B *normed=nullptr, B *projected=nullptr) {
 #if __CUDA_ARCH__ >= 800
     namespace wm = nvcuda::wmma;
@@ -171,14 +171,15 @@ __global__ void dense_f16_components(B *out, const __half *xh, const __half *xl,
                 if(projected)projected[at]=rounded;
                 const float gate=__bfloat162float(__float2bfloat16_rn(1.f/(1.f+expf(-__bfloat162float(rounded)))));
                 mixed[i/256]=__fadd_rn(mixed[i/256],__bfloat162float(__float2bfloat16_rn(gate*__bfloat162float(normed[at]))));
-            } else out[(uint64_t)t*M+m]=rounded;
+            } else if constexpr(OUTPUT_F32)((float *)out)[(uint64_t)t*M+m]=v;
+            else ((B *)out)[(uint64_t)t*M+m]=rounded;
         }
     }
     __syncthreads();
     } // stream
     if constexpr(HC)for(unsigned i=tid;i<4096;i+=256) {
         const unsigned m=m0+i%64,t=t0+i/64;
-        if(m<M&&t<T)out[(uint64_t)t*M+m]=__float2bfloat16_rn(__fdiv_rn(mixed[i/256],4.f));
+        if(m<M&&t<T)((B *)out)[(uint64_t)t*M+m]=__float2bfloat16_rn(__fdiv_rn(mixed[i/256],4.f));
     }
 #endif
 }

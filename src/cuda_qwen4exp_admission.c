@@ -24,10 +24,12 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
        !input->io_workers||input->io_workers>64u||input->outputs>input->context||
        input->prompt_count>input->context||input->sampler_metadata_budget>UINT64_MAX-input->sampler_pinned_budget)
         return fail(e,LIE_INVALID,"Invalid shared Qwen4Exp admission geometry");
-    lie_cuda_qwen4exp_admission_options o=*input;
+    lie_cuda_qwen4exp_admission_options o;
+    lie_status s=lie_cuda_qwen4exp_policy_resolve(input,&o,e);
+    if(s!=LIE_OK)return s;
     const uint32_t prompt_count=o.prompt_count;
     lie_gguf_stats gguf_stats={0};
-    lie_status s=lie_gguf_file_stats(lie_qwen4exp_gguf_file(model),&gguf_stats,e);
+    s=lie_gguf_file_stats(lie_qwen4exp_gguf_file(model),&gguf_stats,e);
     if(s!=LIE_OK)return s;
     lie_memory_live_options live;s=lie_memory_live_options_parse(reserve_gib,&live,e);
     lie_memory_live_observation observation;lie_memory_live_result available;

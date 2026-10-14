@@ -18,6 +18,14 @@
 #include <cstdint>
 #include <type_traits>
 
+extern "C" uint32_t lie_cuda_qwen4exp_shared_q8_vector_enabled(void) {
+#ifdef LIE_DS4_SHARED_Q8_VECTOR_CANDIDATE
+    return 1u;
+#else
+    return 0u;
+#endif
+}
+
 namespace {
 constexpr int PREFILL_M=16,PREFILL_N=64,PREFILL_K=64,PREFILL_WARPS=4,PREFILL_THREADS=128;
 constexpr int PREFILL_STAGES=3;
@@ -753,7 +761,7 @@ static lie_status expert_enqueue_impl(
         st = cuda_result(cudaMemsetAsync(a->status.data, 0, sizeof(uint32_t), stream), e);
         if (st != LIE_OK) return st;
     }
-    if(source_decode&&a->rows==1u&&!a->grouped_prefill) {
+    if(source_decode&&a->rows<=8u&&!a->grouped_prefill) {
         auto launch=[&](auto iq2,auto packed_mode,auto shared_mode) {
             constexpr bool IQ2=decltype(iq2)::value,PACKED=decltype(packed_mode)::value;
             constexpr bool SHARED=decltype(shared_mode)::value;
@@ -944,7 +952,7 @@ static lie_status gate_up_enqueue_impl(
     cudaStream_t stream = static_cast<cudaStream_t>(a->stream);
     st = cuda_result(cudaMemsetAsync(a->status.data, 0, sizeof(uint32_t), stream), e);
     if (st != LIE_OK) return st;
-    if(source_decode&&a->rows==1u&&!a->grouped_prefill) {
+    if(source_decode&&a->rows<=8u&&!a->grouped_prefill) {
         auto launch=[&](auto packed_mode,auto shared_mode) {
             constexpr bool PACKED=decltype(packed_mode)::value,SHARED=decltype(shared_mode)::value;
             auto format=[&](auto expanded_mode) {

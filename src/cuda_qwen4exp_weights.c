@@ -3,6 +3,7 @@
 #include "lie/cuda_memory.h"
 #include "lie/cuda_modelopt_prefill8w.h"
 #include "lie/cuda_q8_0_mm.h"
+#include "lie/cuda_ds4_dense_prefill.h"
 #include "lie/gguf_source.h"
 #include "lie/weight_decode.h"
 #include <cuda_runtime_api.h>
@@ -65,6 +66,7 @@ typedef struct {
 struct lie_cuda_qwen4exp_weights {
     lie_qwen4exp_dispatch_profile profile;
     pthread_t owner;
+    void *dense_prefill_handle;
     const lie_qwen4exp_gguf *model;
     lie_direct_reader *reader;
     lie_cuda_memory *memory;
@@ -624,6 +626,12 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
 uint32_t lie_cuda_qwen4exp_weights_gate_up_kind(const lie_cuda_qwen4exp_weights *w) {
     return w?w->packed_gate_up_kind:0u;
 }
+lie_status lie_cuda_qwen4exp_weights_dense_prefill_handle(
+    lie_cuda_qwen4exp_weights *w,void **out,lie_error *e) {
+    if(!w||!out)return fail(e,LIE_INVALID,"Missing DS4 prefill handle owner");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"DS4 prefill handle belongs to another creator");
+    *out=w->dense_prefill_handle;return LIE_OK;
+}
 lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *model,
     const lie_cuda_qwen4exp_weights_options *o,lie_cuda_qwen4exp_weights_sizes *out,lie_error *e) {
     return plan_internal(model,o,out,1,e);
@@ -688,6 +696,10 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     *out=w;
     s=lie_cuda_weight_source_create_gguf(model,reader,memory,&source_options,&w->source,e);
     if(s!=LIE_OK) {w->failed=1;return s;}
+#ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
+    s=lie_cuda_ds4_dense_handle_create(&w->dense_prefill_handle,e);
+    if(s!=LIE_OK){w->failed=1;return s;}
+#endif
     return LIE_OK;
 }
 
@@ -1527,6 +1539,11 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
     if(!out)return fail(e,LIE_INVALID,"Missing Qwen4Exp CUDA weight close handle");
     lie_cuda_qwen4exp_weights *w=*out;if(!w)return LIE_OK;
     if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp CUDA weights belong to another creator");
+#ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
+    /* Runtime/stream consumers must already be drained by the resource owner. */
+    lie_status closed=lie_cuda_ds4_dense_handle_close(&w->dense_prefill_handle,e);
+    if(closed!=LIE_OK)return closed;
+#endif
     if(w->pending) {
         lie_status s=lie_cuda_weight_tensor_retire(&w->pending,e);if(s!=LIE_OK)return s;
     }

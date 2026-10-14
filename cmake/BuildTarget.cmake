@@ -107,18 +107,19 @@ endfunction()
 if(LIE_BUILD_TARGET STREQUAL "spark")
   message(STATUS "Configuring the local DGX Spark CUDA engine for SM 12.1; no model execution")
   run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}" -B "${build}" -G "Unix Makefiles"
-    -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_CORE_ONLY=ON
+    -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_CORE_ONLY=OFF
     -DLIE_TARGET_PLATFORM=dgx-spark -DLIE_CUDA_KERNELS=ON
     "-DLIE_Q8_K64_DECODE=${SPARK_Q8_K64_DECODE}"
     -DCMAKE_CUDA_ARCHITECTURES=121 -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
     -DLIE_GUFO_RUNTIME=OFF -DLIE_GUFO_HEADER_CHECK=OFF
     -DLIE_TENSORFOLD_PATH=OFF -DLIE_XGRAMMAR=OFF
-    -DLIE_UNICODE_ICU=OFF)
+    -DLIE_UNICODE_ICU=ON)
   run_recorded(products "${CMAKE_COMMAND}" --build "${build}" --parallel "${LIE_BUILD_JOBS}"
-    --target synapse-lie-bench)
+    --target synapse-lie-server synapse-lie-bench synapse-lie-bench-report
+    synapse-lie-kernel-bench)
   string(JSON receipt SET "${receipt}" state "\"BUILT_NOT_EXECUTED\"")
   file(WRITE "${run}/result.json" "${receipt}\n")
-  message(STATUS "CUDA engine build is ready in ${build}; HTTP backend integration remains separate")
+  message(STATUS "CUDA shared-core server, benchmark, report and kernel diagnostic are ready in ${build}")
   return()
 endif()
 

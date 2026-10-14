@@ -9,6 +9,7 @@ extern "C" {
  * of client definitions. This is not a resolved kernel identifier: profile
  * bins distinguish raw DS4, packed MMA and fallback execution. */
 uint32_t lie_cuda_qwen4exp_dense_q8_decode_profile(void);
+uint32_t lie_cuda_qwen4exp_ds4_dense_prefill_enabled(void);
 /* Dense projection bridge: GGUF [K,N] descriptors map to CUDA row-major
  * [N,K] operators; rank-one [K] vectors map to one output row. Q8_0 is
  * consumed directly, BF16 uses the shared tensor-core operator, and F16/F32

@@ -10,6 +10,8 @@ extern "C" {
 
 #define LIE_CUDA_QWEN4EXP_Q2_EXPERTS_ABI 9u
 #define LIE_CUDA_QWEN4EXP_EXPERT_LAUNCH_ABI 3u
+/* Actual linked CUDA implementation, for common-client execution metadata. */
+uint32_t lie_cuda_qwen4exp_shared_q8_vector_enabled(void);
 /* Prepared once by the current device/context owner before graph capture.
  * Each capacity belongs to its exact raw/packed and shared specialization. */
 typedef struct {

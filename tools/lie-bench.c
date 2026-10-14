@@ -1,6 +1,11 @@
 /* SPDX-License-Identifier: MIT */
 /* Direct corpus walk and explicit diagnostics over completed executor calls. */
 #include "lie/executor.h"
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+#include "lie/cuda_qwen4exp_executor.h"
+#include "lie/cuda_qwen4exp_linear.h"
+#include "qwen4exp-profile.inc"
+#endif
 #include "lie/prefill.h"
 #include "native/bench_native.h"
 #include "lie/inference.h"
@@ -105,8 +110,34 @@ static bool open_model(const struct config *c,unsigned context,unsigned users,li
 #endif
     uint64_t elapsed=ns()-begin;
     if(lie_model_get_info(*m,info,e)!=LIE_OK||info->context_tokens!=context||!info->vocab_tokens||info->vocab_tokens>1048576)return false;
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+    lie_cuda_qwen4exp_admission_options policy;
+    lie_cuda_qwen4exp_weights_sizes weight_sizes;
+    if(lie_cuda_qwen4exp_model_policy_snapshot(*m,&policy,&weight_sizes,e)!=LIE_OK)return false;
+#endif
     json_object *j=event("model_loaded");num(j,"context_capacity",context);num(j,"users",users);num(j,"model_load_ns",(int64_t)elapsed);
     num(j,"resident_bytes_estimate",(int64_t)info->weights_bytes);num(j,"session_bytes_estimate",(int64_t)info->session_bytes);
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+    json_object *p=json_object_new_object();
+    str(p,"owner","shared-c17-model-admission");
+    num(p,"kv_bits",policy.kv_bits);num(p,"prefill_chunk",policy.chunk);
+    num(p,"expert_decode_grouped",policy.expert_decode_grouped);
+    num(p,"shared_expert_fusion",policy.shared_expert_fusion);
+    num(p,"gdn_projection_fusion",policy.gdn_projection_fusion);
+    num(p,"qsa_projection_fusion",policy.qsa_projection_fusion);
+    num(p,"packed_gate_up_prefill",policy.packed_gate_up_prefill);
+    num(p,"packed_down_prefill",policy.packed_down_prefill);
+    num(p,"packed_expert_decode",policy.packed_expert_decode);
+    num(p,"packed_dense_decode",policy.packed_dense_decode);
+    num(p,"packed_joint_decode",policy.packed_joint_decode);
+    num(p,"shared_q8_vector_decode",lie_cuda_qwen4exp_shared_q8_vector_enabled());
+    num(p,"hc_writeback_variant",lie_cuda_qwen4exp_hc_writeback_variant());
+    num(p,"ds4_cublas_prefill",lie_cuda_qwen4exp_ds4_dense_prefill_enabled());
+    num(p,"packed_joint_decode_bytes",(int64_t)weight_sizes.packed_joint_decode_bytes);
+    num(p,"fp8_prefill_budget_bytes",(int64_t)policy.fp8_prefill_budget);
+    num(p,"ple_read_ahead",policy.ple_read_ahead);num(p,"io_workers",policy.io_workers);
+    json_object_object_add(j,"admitted_execution_policy",p);
+#endif
     str(j,"loading_scope","model load in existing OS cache conditions; excludes HTTP readiness, not cold-file loading");return emit(f,j);
 }
 struct prompt {int32_t *ids;size_t n;};
@@ -243,6 +274,11 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
     uint64_t tg_end=ns();
     if(!tg_begin||tg_end<=tg_begin){snprintf(e->message,sizeof(e->message),"invalid decode clock interval");goto done;}
     uint64_t tg_ns=tg_end-tg_begin;
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+    /* Take counters before the untimed final-frontier forward. */
+    lie_cuda_qwen4exp_execution_profile execution_profile;
+    if(lie_cuda_qwen4exp_model_profile_snapshot(m,&execution_profile,e)!=LIE_OK)goto done;
+#endif
     if(!strcmp(c->suite,"corpus-walk"))for(unsigned i=0;i<users;++i){
         if(counts[i]!=c->tg||stopped[i]){
             snprintf(e->message,sizeof(e->message),"corpus-walk-v2 requires the full decode budget without an EOS stop");
@@ -267,6 +303,18 @@ static bool sample(lie_model *m,const struct prompt *p,unsigned depth,unsigned u
 #endif
     if(walk){str(j,"checkpoint_method",capture_method);num(j,"checkpoint_begin_monotonic_ns",capture_begin);num(j,"checkpoint_end_monotonic_ns",capture_end);num(j,"checkpoint_ns",capture_end-capture_begin);num(j,"checkpoint_bytes",capture_bytes);}
     num(j,"full_output_budget",counts[0]==c->tg);ok=emit(f,j);
+#ifdef LIE_BENCH_QWEN4EXP_CUDA
+    if(ok) {
+        fprintf(f,"{\"event\":\"execution_profile\",\"point\":%u,\"rep\":%u,"
+            "\"warmup\":%u,\"live_runtime\":%u,"
+            "\"dispatch_scope\":\"model-lifetime-through-decode-end\","
+            "\"graph_scope\":\"live-runtime-through-decode-end\"",
+            point,rep,(unsigned)warmup,execution_profile.live_runtime);
+        ok=qwen4exp_profile_write(f,&execution_profile.dispatch,
+            &execution_profile.weights,&execution_profile.graphs)==LIE_OK;
+        if(fputs("}\n",f)==EOF||fflush(f))ok=false;
+    }
+#endif
     fprintf(stderr,"point=%u depth=%u users=%u warmup=%u output=%u completed\n",point,depth,users,warmup,counts[0]);
 done:
     if(!ok && !e->message[0])snprintf(e->message,sizeof(e->message),"%s failed",phase);

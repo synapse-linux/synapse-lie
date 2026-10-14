@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Existing C17 core executor binding. Transport and scheduling stay in lie_core. */
 #define _POSIX_C_SOURCE 200809L
-#include "lie/executor.h"
+#include "lie/cuda_qwen4exp_executor.h"
 #include "lie/cuda_qwen4exp_admission.h"
 #include "lie/qwen_gguf_tokenizer.h"
 #include "lie/qwen_chat.h"
@@ -27,22 +27,24 @@ struct lie_model {
     lie_cuda_qwen4exp_admission plan;
     lie_cuda_qwen4exp_resources *resources;
     lie_cuda_qwen4exp_resources_view view;
-    struct lie_sequence *sequence;
+    struct lie_sequence *sequences[8];
+    lie_cuda_qwen4exp_runtime *shared_runtime;
     uint64_t state_domain;
-    uint32_t closing,failed;
+    uint32_t width,closing,failed;
 };
 struct lie_sequence {
     lie_model *model;
     lie_cuda_qwen4exp_runtime *runtime;
     int32_t *prefix;
+    float *cached_logits;
     size_t count;
-    uint32_t prefill_chunk;
+    uint32_t slot,prefill_chunk;
     unsigned char cache_scope[32];
     lie_generation_options generation;
     atomic_bool cancelled;
     uint32_t started,ready,emitted,stopped;
     lie_eos_policy eos;
-    int32_t last,terminal,forced;
+    int32_t last,terminal,forced,cached_token;
 };
 static atomic_uint_fast64_t next_state_domain=1;
 static lie_status fail(lie_error *e,lie_status s,const char *message) {
@@ -94,27 +96,24 @@ const char *lie_backend_source_pin(void){return "ds4:31a4f814eb0c1c653d5ca1a3ca9
 lie_status lie_backend_open_batch(const char *path,const lie_model_options *o,uint32_t width,lie_model **out,lie_error *e) {
     if(!path||!o||!out||*out||o->abi_version!=LIE_EXECUTOR_ABI||o->struct_bytes!=sizeof(*o))
         return fail(e,LIE_INVALID,"Invalid CUDA executor admission");
-    if(width!=1||o->rope_profile!=LIE_ROPE_NATIVE)
-        return fail(e,LIE_UNSUPPORTED,"CUDA executor currently exposes one native-RoPE sequence");
+    if(!width||width>8||o->rope_profile!=LIE_ROPE_NATIVE)
+        return fail(e,LIE_UNSUPPORTED,"CUDA executor supports one to eight native-RoPE sequences");
     lie_model *m=calloc(1,sizeof(*m));if(!m)return LIE_RESOURCE_LIMIT;
     m->state_domain=atomic_fetch_add(&next_state_domain,1);
     if(!m->state_domain){free(m);return fail(e,LIE_RESOURCE_LIMIT,"CUDA state domain exhausted");}
-    m->owner=pthread_self();*out=m;
+    m->owner=pthread_self();m->width=width;*out=m;
     lie_status s=lie_gguf_open(path,&m->file,e);
     if(s==LIE_OK)s=lie_qwen4exp_gguf_q2_open(m->file,&m->model,e);
     if(s!=LIE_OK){m->failed=1;return s;}
     const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
     const uint64_t cells=cfg->vocabulary;
-    lie_cuda_qwen4exp_admission_options a={
-        .context=o->context_tokens,.chunk=o->prefill_chunk_tokens,.sessions=1,.kv_bits=8,
-        .io_workers=64,.expert_decode_grouped=1,.shared_expert_fusion=2,
-        .gdn_projection_fusion=3,.qsa_projection_fusion=3,.ple_read_ahead=1,
-        .packed_gate_up_prefill=1,.packed_down_prefill=1,.packed_expert_decode=3,
-        .packed_dense_decode=1,.fp8_prefill_budget=4096u*MIB,
-        .sampler_device_budget=32u*MIB+cells*192u,
-        .sampler_pinned_budget=8u*MIB+cells*48u,
-        .sampler_metadata_budget=8u*MIB+cells*16u,
-        .client_host_bytes=256u*MIB+(uint64_t)o->context_tokens*sizeof(int32_t)};
+    lie_cuda_qwen4exp_admission_options a=lie_cuda_qwen4exp_policy_defaults();
+    a.context=o->context_tokens;a.chunk=o->prefill_chunk_tokens;a.sessions=width;
+    a.sampler_device_budget=32u*MIB+cells*192u;
+    a.sampler_pinned_budget=8u*MIB+cells*48u;
+    a.sampler_metadata_budget=8u*MIB+cells*16u;
+    a.client_host_bytes=256u*MIB+(uint64_t)width*o->context_tokens*sizeof(int32_t)+
+        (width>1?(uint64_t)width*cells*sizeof(float):0u);
     s=lie_cuda_qwen4exp_admit(m->model,&a,getenv("TENSORFOLD_MEMORY_RESERVE_GIB"),&m->plan,e);
     if(s==LIE_OK)s=lie_qwen_gguf_tokenizer_create(m->file,256u*MIB,&m->tokenizer,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_create(m->model,&m->plan.resources,&m->resources,e);
@@ -130,14 +129,41 @@ lie_status lie_model_get_info(lie_model *m,lie_model_info *out,lie_error *e) {
     if(!out)return LIE_INVALID;
     *out=(lie_model_info){.abi_version=LIE_EXECUTOR_ABI,.context_tokens=m->plan.resolved.context,
         .vocab_tokens=lie_qwen4exp_gguf_config(m->model)->vocabulary,.prefill_capacity=m->plan.resolved.chunk,
-        .native_batch_capacity=1,.weights_bytes=m->plan.weights.resident_bytes,
+        .native_batch_capacity=m->width,.weights_bytes=m->plan.weights.resident_bytes,
         .session_bytes=m->plan.state.device_bytes,.deferred_workspace_bytes=m->plan.resolved.workspace_budget};
     return LIE_OK;
 }
+lie_status lie_cuda_qwen4exp_model_policy_snapshot(lie_model *m,
+    lie_cuda_qwen4exp_admission_options *out,lie_cuda_qwen4exp_weights_sizes *weights,
+    lie_error *e) {
+    lie_status s=owner(m,e);if(s!=LIE_OK)return s;
+    if(!out||!weights)return fail(e,LIE_INVALID,"Missing CUDA policy snapshot destination");
+    *out=m->plan.resolved;*weights=m->plan.weights;
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_model_profile_snapshot(lie_model *m,
+    lie_cuda_qwen4exp_execution_profile *out,lie_error *e) {
+    lie_status s=owner(m,e);if(s!=LIE_OK)return s;
+    if(!out||!m->view.weights)return fail(e,LIE_INVALID,"Missing CUDA profile owner or destination");
+    lie_cuda_qwen4exp_execution_profile p={0};
+    s=lie_cuda_qwen4exp_weights_profile_snapshot(m->view.weights,&p.dispatch,e);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_snapshot(m->view.weights,&p.weights,e);
+    lie_cuda_qwen4exp_runtime *runtime=m->shared_runtime;
+    if(!runtime&&m->width==1u&&m->sequences[0])runtime=m->sequences[0]->runtime;
+    if(s==LIE_OK&&runtime) {
+        lie_cuda_qwen4exp_runtime_status state;
+        s=lie_cuda_qwen4exp_runtime_snapshot(runtime,&state,e);
+        if(s==LIE_OK){p.graphs=state.graphs;p.live_runtime=1u;}
+    }
+    if(s==LIE_OK)*out=p;
+    return s;
+}
+
 lie_status lie_model_close(lie_model **p,lie_error *e) {
     if(!p||!*p)return LIE_INVALID;
     lie_model *m=*p;lie_status s=owner(m,e);if(s!=LIE_OK)return s;
-    if(m->sequence)return fail(e,LIE_INVALID,"Close the active sequence before its model");
+    for(uint32_t i=0;i<m->width;++i)if(m->sequences[i])
+        return fail(e,LIE_INVALID,"Close active sequences before their model");
     m->closing=1;const uint64_t deadline=now_ms()+60000u;
     while(m->resources) {
         s=lie_cuda_qwen4exp_resources_retire_step(&m->resources,e);if(s!=LIE_OK)return s;
@@ -181,14 +207,18 @@ lie_status lie_model_reasoning_close_tokens(lie_model *m,int32_t *out,size_t cap
 lie_status lie_sequence_create(lie_model *m,lie_sequence **out,lie_error *e) {
     lie_status s=usable(m,e);if(s!=LIE_OK)return s;
     if(!out||*out)return LIE_INVALID;
-    if(m->sequence)return fail(e,LIE_RESOURCE_LIMIT,"CUDA executor sequence capacity is occupied");
+    uint32_t slot=0;while(slot<m->width&&m->sequences[slot])++slot;
+    if(slot==m->width)return fail(e,LIE_RESOURCE_LIMIT,"CUDA executor sequence capacity is occupied");
     lie_sequence *q=calloc(1,sizeof(*q));if(!q)return LIE_RESOURCE_LIMIT;
     q->prefix=calloc(m->plan.resolved.context,sizeof(*q->prefix));
-    if(!q->prefix){free(q);return LIE_RESOURCE_LIMIT;}
-    q->model=m;q->terminal=q->forced=-1;atomic_init(&q->cancelled,0);
+    if(m->width>1)q->cached_logits=malloc((size_t)lie_qwen4exp_gguf_config(m->model)->vocabulary*sizeof(float));
+    if(!q->prefix||(m->width>1&&!q->cached_logits)){
+        free(q->cached_logits);free(q->prefix);free(q);return LIE_RESOURCE_LIMIT;
+    }
+    q->model=m;q->slot=slot;q->terminal=q->forced=q->cached_token=-1;atomic_init(&q->cancelled,0);
     q->prefill_chunk=m->plan.resolved.chunk;
     q->generation=(lie_generation_options){.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(q->generation),.top_p=1,.seed=0};
-    m->sequence=q;*out=q;return LIE_OK;
+    m->sequences[slot]=q;*out=q;return LIE_OK;
 }
 lie_status lie_sequence_configure(lie_sequence *q,const lie_generation_options *o,lie_error *e) {
     lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
@@ -202,6 +232,8 @@ lie_status lie_sequence_configure(lie_sequence *q,const lie_generation_options *
     if(o->frequency_penalty||o->presence_penalty||o->logit_bias_count||o->logprobs||o->top_logprobs||
        penalties.repeat_penalty!=1.0f||lie_dry_enabled(&penalties.dry))
         return fail(e,LIE_UNSUPPORTED,"CUDA executor penalty, bias and logprob bindings are not available");
+    if(q->model->width>1&&o->temperature>0)
+        return fail(e,LIE_UNSUPPORTED,"CUDA cohort sampling currently supports greedy generation");
     q->generation=*o;return LIE_OK;
 }
 lie_status lie_sequence_configure_prefill(lie_sequence *q,uint32_t chunk,const unsigned char scope[32],lie_error *e) {
@@ -219,6 +251,24 @@ lie_status lie_sequence_set_eos_policy(lie_sequence *q,lie_eos_policy p,lie_erro
 }
 static lie_status start(lie_sequence *q,lie_error *e) {
     lie_model *m=q->model;
+    if(m->width>1) {
+        if(!m->shared_runtime) {
+            lie_status s=lie_cuda_qwen4exp_runtime_create(m->model,m->view.weights,
+                m->view.table,m->view.io,m->view.memory,&m->plan.runtime,
+                &m->shared_runtime,e);
+            if(s!=LIE_OK){m->failed=1;return s;}
+            lie_draft_sampling profiles[8]={0};
+            lie_cuda_qwen4exp_sampling_slots_options o={
+                .abi_version=LIE_CUDA_QWEN4EXP_SAMPLING_SLOTS_ABI,
+                .struct_bytes=sizeof(o),.profile_count=m->width,.profiles=profiles,
+                .device_budget_bytes=m->plan.resolved.sampler_device_budget,
+                .pinned_budget_bytes=m->plan.resolved.sampler_pinned_budget,
+                .metadata_budget_bytes=m->plan.resolved.sampler_metadata_budget};
+            s=lie_cuda_qwen4exp_runtime_sampling_configure_slots(m->shared_runtime,&o,e);
+            if(s!=LIE_OK){m->failed=1;return s;}
+        }
+        q->runtime=m->shared_runtime;q->started=1;return LIE_OK;
+    }
     lie_status s=lie_cuda_qwen4exp_runtime_create(m->model,m->view.weights,m->view.table,m->view.io,
         m->view.memory,&m->plan.runtime,&q->runtime,e);
     q->started=1;
@@ -234,6 +284,29 @@ static lie_status start(lie_sequence *q,lie_error *e) {
     }
     return s;
 }
+static lie_status cache_cohort_frontier(lie_sequence *q,lie_error *e) {
+    const size_t count=lie_qwen4exp_gguf_config(q->model->model)->vocabulary;
+    lie_status s=lie_cuda_qwen4exp_runtime_checkpoint_logits_read(q->runtime,
+        q->cached_logits,count,e);
+    int32_t selected=-1;
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_argmax(q->runtime,&selected,e);
+    if(s!=LIE_OK)return checked(q->model,s);
+    q->cached_token=selected;q->ready=1;return LIE_OK;
+}
+static lie_status commit_token(lie_sequence *q,int32_t token,
+                               lie_decode_result *out,lie_error *e) {
+    if(atomic_load(&q->cancelled))return LIE_CANCELLED;
+    uint32_t stop=0;
+    lie_status s=lie_model_token_is_stop(q->model,token,&stop,e);if(s!=LIE_OK)return s;
+    if(stop&&q->eos==LIE_EOS_STOP){
+        q->stopped=1;q->terminal=token;
+        *out=(lie_decode_result){.token=token,.stop=1,.position=(uint32_t)q->count};
+    } else {
+        q->last=token;q->prefix[q->count++]=token;q->emitted++;
+        *out=(lie_decode_result){.token=token,.emitted=1,.position=(uint32_t)q->count};
+    }
+    q->ready=0;q->forced=q->cached_token=-1;return LIE_OK;
+}
 lie_status lie_sequence_prefill(lie_sequence *q,const int32_t *tokens,size_t n,lie_error *e) {
     lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
     if(atomic_load(&q->cancelled))return LIE_CANCELLED;
@@ -242,9 +315,14 @@ lie_status lie_sequence_prefill(lie_sequence *q,const int32_t *tokens,size_t n,l
     const uint32_t vocab=lie_qwen4exp_gguf_config(q->model->model)->vocabulary;
     for(size_t i=q->count;i<n;++i)if(tokens[i]<0||(uint32_t)tokens[i]>=vocab)return LIE_INVALID;
     if(!q->started)s=start(q,e);
-    if(s==LIE_OK&&q->ready){s=lie_cuda_qwen4exp_runtime_logits_discard(q->runtime,e);if(s==LIE_OK)q->ready=0;}
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_begin_slot_window(q->runtime,0,tokens+q->count,(uint32_t)(n-q->count),LIE_CUDA_QMM_PREFILL,1,e);
+    if(s==LIE_OK&&q->ready){
+        if(q->model->width==1)s=lie_cuda_qwen4exp_runtime_logits_discard(q->runtime,e);
+        if(s==LIE_OK)q->ready=0;
+    }
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_begin_slot_window(q->runtime,q->slot,
+        tokens+q->count,(uint32_t)(n-q->count),LIE_CUDA_QMM_PREFILL,1,e);
     if(s==LIE_OK)s=drive(q,e);
+    if(s==LIE_OK&&q->model->width>1)s=cache_cohort_frontier(q,e);
     if(s!=LIE_OK)return checked(q->model,s);
     memcpy(q->prefix,tokens,n*sizeof(*tokens));q->count=n;
     return atomic_load(&q->cancelled)?LIE_CANCELLED:LIE_OK;
@@ -253,8 +331,18 @@ lie_status lie_sequence_decode(lie_sequence *q,lie_decode_result *out,lie_error 
     lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
     if(!out||!q->count||q->stopped||q->count>=q->model->plan.resolved.context)return LIE_INVALID;
     if(atomic_load(&q->cancelled))return LIE_CANCELLED;
+    if(q->model->width>1) {
+        if(!q->ready){
+            s=lie_cuda_qwen4exp_runtime_begin_slot_window(q->runtime,q->slot,
+                &q->last,1,LIE_CUDA_QMM_DECODE,1,e);
+            if(s==LIE_OK)s=drive(q,e);
+            if(s==LIE_OK)s=cache_cohort_frontier(q,e);
+            if(s!=LIE_OK)return checked(q->model,s);
+        }
+        return commit_token(q,q->forced>=0?q->forced:q->cached_token,out,e);
+    }
     if(!q->ready) {
-        s=lie_cuda_qwen4exp_runtime_begin_slot_window(q->runtime,0,&q->last,1,LIE_CUDA_QMM_DECODE,1,e);
+        s=lie_cuda_qwen4exp_runtime_begin_slot_window(q->runtime,q->slot,&q->last,1,LIE_CUDA_QMM_DECODE,1,e);
         if(s==LIE_OK)s=drive(q,e);
         if(s!=LIE_OK)return checked(q->model,s);
     }
@@ -274,19 +362,80 @@ lie_status lie_sequence_decode(lie_sequence *q,lie_decode_result *out,lie_error 
         }
     }
     if(s!=LIE_OK)return checked(q->model,s);
-    q->ready=0;q->forced=-1;
-    if(atomic_load(&q->cancelled))return LIE_CANCELLED;
-    uint32_t stop=0;s=lie_model_token_is_stop(q->model,token,&stop,e);if(s!=LIE_OK)return s;
-    if(stop&&q->eos==LIE_EOS_STOP){q->stopped=1;q->terminal=token;*out=(lie_decode_result){.token=token,.stop=1,.position=(uint32_t)q->count};}
-    else {q->last=token;q->prefix[q->count++]=token;q->emitted++;*out=(lie_decode_result){.token=token,.emitted=1,.position=(uint32_t)q->count};}
-    return LIE_OK;
+    return commit_token(q,token,out,e);
 }
 lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,lie_decode_outcome *out,lie_error *e) {
-    if(!rows||!out||n!=1)return LIE_INVALID;
-    lie_decode_outcome result={0};result.status=lie_sequence_decode(rows[0],&result.result,e);
-    if(result.status!=LIE_OK&&result.status!=LIE_CANCELLED)return result.status;
-    *out=result;return LIE_OK;
+    if(!rows||!out||!n||n>8||!rows[0])return LIE_INVALID;
+    if(n==1){
+        lie_decode_outcome result={0};result.status=lie_sequence_decode(rows[0],&result.result,e);
+        if(result.status!=LIE_OK&&result.status!=LIE_CANCELLED)return result.status;
+        *out=result;return LIE_OK;
+    }
+    lie_model *m=rows[0]->model;
+    lie_status s=usable(m,e);if(s!=LIE_OK)return s;
+    if(m->width<n||!m->shared_runtime)return LIE_INVALID;
+    uint32_t seen=0,pending_count=0,pending[8]={0};
+    lie_decode_outcome result[8]={0};
+    int32_t tokens[8]={0};
+    for(size_t i=0;i<n;++i) {
+        lie_sequence *q=rows[i];
+        if(!q||q->model!=m||q->slot>=m->width||
+           (seen&(1u<<q->slot))||q->runtime!=m->shared_runtime||!q->count||q->stopped||
+           q->count>=m->plan.resolved.context)return LIE_INVALID;
+        seen|=1u<<q->slot;
+    }
+    for(size_t i=0;i<n;++i) {
+        lie_sequence *q=rows[i];
+        if(atomic_load(&q->cancelled))result[i].status=LIE_CANCELLED;
+        else if(q->ready)tokens[i]=q->cached_token;
+        else pending[pending_count++]=(uint32_t)i;
+    }
+    if(pending_count==1u) {
+        const uint32_t i=pending[0];
+        result[i].status=lie_sequence_decode(rows[i],&result[i].result,e);
+        if(result[i].status!=LIE_OK&&result[i].status!=LIE_CANCELLED)return result[i].status;
+    } else if(pending_count>1u) {
+        lie_cuda_qwen4exp_runtime_cohort_item items[8];
+        for(uint32_t i=0;i<pending_count;++i)items[i]=(lie_cuda_qwen4exp_runtime_cohort_item){
+            .slot=rows[pending[i]]->slot,.physical_token_id=rows[pending[i]]->last};
+        s=lie_cuda_qwen4exp_runtime_begin_decode_cohort(m->shared_runtime,items,pending_count,e);
+        lie_sequence *first=rows[pending[0]];
+        if(s==LIE_OK)s=drive(first,e);
+        first->ready=0;
+        if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_cohort_sampling_begin(m->shared_runtime,e);
+        uint32_t slots[8]={0},count=0,ready=0;
+        int32_t selected[8]={0};
+        const uint64_t deadline=now_ms()+60000u;
+        while(s==LIE_OK&&!ready){
+            s=lie_cuda_qwen4exp_runtime_cohort_sampling_advance(m->shared_runtime,
+                &ready,slots,8,selected,8,&count,e);
+            if(s!=LIE_OK||ready)break;
+            if(now_ms()>=deadline){s=fail(e,LIE_BACKEND_FAILED,"CUDA cohort sampling timeout");break;}
+            struct pollfd fds[2]={{lie_cuda_qwen4exp_runtime_sampling_fd(m->shared_runtime,0),POLLIN,0},
+                {lie_cuda_qwen4exp_runtime_sampling_fd(m->shared_runtime,1),POLLIN,0}};
+            if(poll(fds,2,50)<0&&errno!=EINTR){
+                s=fail(e,LIE_BACKEND_FAILED,"CUDA cohort sampling wait failed");break;
+            }
+        }
+        if(s!=LIE_OK)return checked(m,s);
+        if(count!=pending_count)return checked(m,fail(e,LIE_BACKEND_FAILED,"CUDA cohort returned an unexpected row count"));
+        for(uint32_t i=0;i<count;++i){
+            if(slots[i]!=rows[pending[i]]->slot)
+                return checked(m,fail(e,LIE_BACKEND_FAILED,"CUDA cohort changed request slot order"));
+            tokens[pending[i]]=selected[i];
+        }
+    }
+    /* Ready rows keep their own frontier while peers advance. Cancellation is
+     * a row outcome; it must never cancel an unrelated member of the cohort. */
+    for(size_t i=0;i<n;++i){
+        if(result[i].status==LIE_CANCELLED||(pending_count==1u&&pending[0]==i))continue;
+        result[i].status=commit_token(rows[i],rows[i]->forced>=0?rows[i]->forced:tokens[i],
+            &result[i].result,e);
+        if(result[i].status!=LIE_OK&&result[i].status!=LIE_CANCELLED)return result[i].status;
+    }
+    memcpy(out,result,n*sizeof(*out));return LIE_OK;
 }
+
 lie_status lie_sequence_force_next_token(lie_sequence *q,int32_t t,lie_error *e) {
     lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
     if(!q->count||q->stopped||t<0||(uint32_t)t>=lie_qwen4exp_gguf_config(q->model->model)->vocabulary)return LIE_INVALID;
@@ -307,6 +456,18 @@ lie_status lie_sequence_logits(lie_sequence *q,float *out,size_t capacity,
     if(!q->runtime||!q->count||q->stopped)
         return fail(e,LIE_INVALID,"CUDA sequence has no next-token logits");
     if(atomic_load(&q->cancelled))return LIE_CANCELLED;
+    if(q->model->width>1) {
+        if(!q->ready) {
+            if(q->count>=q->model->plan.resolved.context)
+                return fail(e,LIE_RESOURCE_LIMIT,"CUDA sequence has reached its context limit");
+            s=lie_cuda_qwen4exp_runtime_begin_slot_window(q->runtime,q->slot,
+                &q->last,1,LIE_CUDA_QMM_DECODE,1,e);
+            if(s==LIE_OK)s=drive(q,e);
+            if(s==LIE_OK)s=cache_cohort_frontier(q,e);
+            if(s!=LIE_OK)return checked(q->model,s);
+        }
+        memcpy(out,q->cached_logits,count*sizeof(*out));return LIE_OK;
+    }
     if(!q->ready) {
         if(q->count>=q->model->plan.resolved.context)
             return fail(e,LIE_RESOURCE_LIMIT,"CUDA sequence has reached its context limit");
@@ -324,6 +485,30 @@ void lie_sequence_cancel(lie_sequence *q){if(q)atomic_store(&q->cancelled,1);}
 lie_status lie_sequence_close(lie_sequence **ptr,lie_error *e) {
     if(!ptr||!*ptr)return LIE_INVALID;
     lie_sequence *q=*ptr;lie_status s=owner(q->model,e);if(s!=LIE_OK)return s;
+    lie_model *m=q->model;
+    if(m->width>1) {
+        uint32_t others=0;
+        for(uint32_t i=0;i<m->width;++i)if(i!=q->slot&&m->sequences[i])++others;
+        if(others&&m->shared_runtime&&!m->failed&&q->started){
+            s=lie_cuda_qwen4exp_runtime_slot_recycle(m->shared_runtime,q->slot,e);
+            if(s!=LIE_OK)return s;
+        }
+        if(!others&&m->shared_runtime){
+            const uint64_t deadline=now_ms()+60000u;
+            while(m->shared_runtime){
+                s=lie_cuda_qwen4exp_runtime_io_drain(m->shared_runtime,e);
+                if(s!=LIE_OK)return s;
+                s=lie_cuda_qwen4exp_runtime_close(&m->shared_runtime,e);
+                if(s==LIE_OK)break;
+                if(s!=LIE_INVALID||now_ms()>=deadline)return s;
+                struct pollfd fds[2]={{lie_cuda_qwen4exp_runtime_io_fd(m->shared_runtime,0),POLLIN,0},
+                    {lie_cuda_qwen4exp_runtime_io_fd(m->shared_runtime,1),POLLIN,0}};
+                if(poll(fds,2,50)<0&&errno!=EINTR)return LIE_BACKEND_FAILED;
+            }
+        }
+        m->sequences[q->slot]=NULL;free(q->cached_logits);free(q->prefix);free(q);
+        *ptr=NULL;return LIE_OK;
+    }
     const uint64_t deadline=now_ms()+60000u;
     while(q->runtime) {
         s=lie_cuda_qwen4exp_runtime_io_drain(q->runtime,e);if(s!=LIE_OK)return s;
@@ -334,7 +519,7 @@ lie_status lie_sequence_close(lie_sequence **ptr,lie_error *e) {
             {lie_cuda_qwen4exp_runtime_io_fd(q->runtime,1),POLLIN,0}};
         if(poll(fds,2,50)<0&&errno!=EINTR)return LIE_BACKEND_FAILED;
     }
-    q->model->sequence=NULL;free(q->prefix);free(q);*ptr=NULL;return LIE_OK;
+    m->sequences[q->slot]=NULL;free(q->prefix);free(q);*ptr=NULL;return LIE_OK;
 }
 
 int lie_backend_prefix_state_supported(void) { return 1; }
@@ -415,6 +600,8 @@ static lie_status state_description(lie_sequence *q,uint32_t count,
 lie_status lie_sequence_state_describe(lie_sequence *q,
     const lie_state_layout *source,lie_state_layout *out,lie_error *e) {
     lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
+    if(q->model->width>1)
+        return fail(e,LIE_UNSUPPORTED,"CUDA cohort checkpoints require a separate per-slot format");
     if(!out||atomic_load(&q->cancelled))return LIE_INVALID;
     uint32_t count=0;
     if(source) {

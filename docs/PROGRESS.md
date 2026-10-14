@@ -2,6 +2,107 @@
 
 # Development progress
 
+## SP17 public dispatch counters — October 14, 2026
+
+The shared C17 executor now exposes an owner-thread snapshot of actual dense,
+MoE, packed and FP8 dispatch counters, weight residency and live-runtime graph
+counters. Both benchmark clients use the same JSON formatter. The public
+benchmark takes the snapshot after the decode timer stops and before its
+untimed final-logit forward, then emits an `execution_profile` event identified
+by point, repetition and warmup. Dispatch counts are explicitly model-lifetime
+cumulative; graph counts belong to the live runtime. They are not per-sample
+GPU execution counts, and captured enqueues remain distinct from graph replay.
+
+The host fixture verifies serial and shared-runtime counters, absent-runtime
+behavior, unchanged output on failure, thread ownership and no forward or
+logit consumption. Two focused host CTests and the executor ASan/UBSan fixture
+pass; the CUDA-enabled public client passes warning-clean C17 syntax checking.
+The initial syntax command omitted CMake's `LIE_BUILD_ID` definition; its exit1
+is retained alongside the corrected exit0 command. Evidence:
+`evidence/qwen38-sp17-dispatch-20261014-r1/`. The combined r17 CUDA build compiled the imports and linked the kernel
+diagnostic, then exposed a public-bench link failure: ICU was disabled while
+the sampling schema module requires its Unicode symbols. `make spark` and
+the follow-up build now enable the existing ICU dependency. No numeric fixture
+ran in r17; its exit1 and successful owned-resource closure are retained.
+The r18 retry compiled and linked server, public bench/report, kernel diagnostic
+and fixtures with exit0. All113 synthetic CUDA cases passed:24 dense component
+GEMMs/FP64/guards,32 single-branch and42 grouped HC write/norm,6 MoE cases with
+8 rows,6 HC cohort cases and3 HC prefill cases including2048 rows. Logs, binary
+hashes and verified resource closure are retained under
+`evidence/qwen38-ds4-integration-20261014-r18/analysis.json`. These establish
+selected operator arithmetic, not original-model C2/C4/C8, model quality or
+throughput. SP17 remains open and no default candidate promotion follows.
+
+## DS4 dense prefill source import and cohort dispatch — October 14, 2026
+
+The pinned DS4 `dense_f16_blas`, `dense_q8_blas` and `dense_blas` paths now
+have a C ABI/CUDA implementation in `ds4_spark_dense_prefill.cu`. It preserves
+the two F16 products, three Q8 products, source power-of-two component scales,
+32-MiB component/64-MiB F32 weight tiles and pedantic-F32 fallback. Short F16
+projections reuse the imported `dense_f16_components` body, now also able to
+publish F32 before LIE's final BF16 boundary. Inputs retain their actual GGUF
+types. No original model data is rewritten.
+
+The C17 model weight owner prepares and retires the cuBLAS handle; the common
+dense bridge selects the prefill implementation and the existing workspace
+planner reserves its scratch, including a32-MiB explicit library workspace.
+Guarded Q8 publishes only when the immutable device status is clear. The
+internal source-bound `LIE_DS4_CUBLAS_PREFILL_CANDIDATE` build selects this
+alternative to FP8 for eligible prompt projections; decode is independent.
+Profile bins and both benchmark clients report the linked choice. It is not
+promoted before CUDA numeric and final combined performance qualification.
+cuBLAS handle/context overhead remains library-managed startup overhead;
+the explicit projection scratch is accounted by the existing arena admission.
+
+The DS4 MoE and HC adapters now accept1..8 decode rows using their existing
+per-token donor grid dimensions, instead of reverting solely because there
+is more than one request. Extended cohort fixtures are numerical only.
+Three focused CPU contracts pass normally and under ASan/UBSan
+(`detect_leaks=0`); candidate C17 dispatch/planning passes warning-clean syntax
+compilation. These checks cover extents/aliasing and existing native workspace
+contracts, not GPU arithmetic or model quality. The new CUDA fixture covers
+independent FP64 dots, short/tail shapes, Q8 tile seams,2048 prompt rows and
+guarded immutable output; it now passes on CUDA in the combined r18 window above. Initial host evidence:
+`evidence/qwen38-ds4-dense-import-20261014-r1/`.
+SP11/SP17/SP18 retain their qualification work; no new task IDs, throughput
+claim or `.156` deployment is introduced.
+
+## SP17/SP18 integration after source audit — October 14, 2026
+
+The public executor and kernel diagnostic now call the same C17 execution
+policy defaults/resolver. Joint GDN/QSA packing therefore follows the same
+resolved admission rather than two independent client defaults. The public
+benchmark reports that admission and the linked shared-Q8/writeback variants.
+The measured DS4 shared-Q8 vector traversal is the normal compile choice;
+`make spark` now selects the public server, benchmark and report, with a
+separately named kernel diagnostic.
+
+The retained C2 patch is restored and repaired: serial prefill selects the
+last head row independently of the admitted cohort capacity; joined decode
+restores the same immutable packed/fused descriptors as C1. Serial graph
+reuse additionally checks the request slot. The shared executor owns up to
+eight slots, preserves ready rows while other rows advance, treats cancellation
+as a per-row outcome and recycles only the retired slot. C2 sampling is currently
+greedy and multi-slot persistent checkpoints remain unsupported; these limits
+are explicit rather than silent fallbacks.
+
+Five focused host CTests pass normally and under ASan/UBSan, including reordered
+cohort slots, unequal readiness, independent cancellation, duplicate refusal
+without output mutation, shared-runtime retirement and slot reuse. These are
+simulated lifecycle checks, not inference. LeakSanitizer remains disabled in
+the ptrace environment. The initial fixture compile failed on misleading
+indentation; its exit1 log is retained with the corrected exit0 build.
+Evidence: `evidence/qwen38-sp17-sp18-integration-20261014-r16/`.
+
+The DS4 HC writeback decomposition (`hc_combine` / `hc_norm_prefill`, pinned
+MIT donor31a4f814) now has a CUDA adapter with the existing BF16/FMA/PSS
+boundaries. It is retained as an unqualified phase-selectable build candidate;
+the default is unchanged until the combined numerical/performance evidence.
+CUDA compilation and the113 focused numerical cases now pass in r18; original-model qualification of this combined source is pending.
+SP12, SP16, SP17 and SP18 remain open. No new checklist or numbering was added.
+The later instruction to finish through SP18 supersedes the old implementation
+peak prerequisite. `.156` remains frozen.
+
 ## SP18 C1 long-context progression (exploratory) — October 14, 2026
 
 The public shared-core CUDA benchmark completed one raw-corpus walk with
@@ -1715,7 +1816,7 @@ long-context quality. The SP13 run separately crosses the physical 8192
 cache boundary. SP14 source, binary hashes, raw fixture/model outputs and
 two-scan lease closure are in `evidence/qwen38-sp14-kv-attn-20261014-r9/`.
 
-## SP16 closed: combined C1 qualification — October 14, 2026
+## SP16 partial: combined C1 qualification — October 14, 2026
 
 The existing same-binary SP09 comparison is the full fixed2048/chunk2048,
 KV8, C1, TG256, all-compatible-feature performance gate: one warmup and
@@ -1737,8 +1838,8 @@ policies under the same CUDA binary. Both produce coherent text, but both
 truncate two cases, miss one reasoning objective, and copy the requested
 quote without completing its rewrite. The additional native-Q8/FP8 paired
 cases preserve the first generated ID and show no bounded FP8 text regression.
-This closes the C1 comparison and its failure accounting, not broad task
-quality or cohort correctness. Raw trials and decoded text are in
+This records the C1 comparison and its failure accounting. SP16 remains open
+for integrated quality and common-client acceptance; cohort correctness is SP18. Raw trials and decoded text are in
 `evidence/qwen38-sp09-phase-20261014-r2/`,
 `evidence/qwen38-sp09-quality-20261014-r3/` and
 `evidence/qwen38-sp12-quality-20261014-r7/`.

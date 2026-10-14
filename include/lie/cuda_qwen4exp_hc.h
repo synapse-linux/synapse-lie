@@ -7,6 +7,8 @@ extern "C" {
 #endif
 
 #define LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI 3u
+/* Linked writeback selector: 0 retained path, 1 small rows, 2 all rows. */
+uint32_t lie_cuda_qwen4exp_hc_writeback_variant(void);
 typedef struct {
     uint32_t abi_version, struct_bytes, rows,expert_output_f32;
     void *stream;

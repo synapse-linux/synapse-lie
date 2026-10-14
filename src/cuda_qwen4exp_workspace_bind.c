@@ -5,6 +5,7 @@
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/cuda_qwen_bf16_mm.h"
 #include "lie/cuda_qwen4exp_scalar_mm.h"
+#include "lie/cuda_ds4_dense_prefill.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -116,7 +117,7 @@ static lie_status add_readout(lie_cuda_qwen4exp_workspace_request *r,uint32_t *n
     }
     return LIE_OK;
 }
-static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weight,
+static lie_status native_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weight,
     uint32_t rows,uint64_t *out,lie_error *e) {
     if(!out)return fail(e,LIE_INVALID,"Missing Qwen4Exp Q8 scratch size output");
     *out=0;
@@ -184,6 +185,21 @@ static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weigh
     if(s==LIE_OK&&outputs>=64u&&!*out)*out=4u;
 #endif
     (void)split;return s;
+}
+static lie_status q8_projection_bytes(const lie_cuda_qwen4exp_tensor_view *weight,
+    uint32_t rows,uint64_t *out,lie_error *e) {
+    lie_status s=native_projection_bytes(weight,rows,out,e);
+#ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
+    if(s==LIE_OK&&weight&&rows>=32u&&weight->rank&&
+       (weight->type==LIE_GGUF_F16||weight->type==LIE_GGUF_Q8_0||
+        weight->type==LIE_GGUF_F32||weight->type==LIE_GGUF_BF16)) {
+        lie_cuda_ds4_dense_sizes z;
+        s=lie_cuda_ds4_dense_plan(rows,weight->rank==1u?1u:(uint32_t)weight->dimensions[1],
+            (uint32_t)weight->dimensions[0],weight->type,LIE_DS4_DENSE_SOURCE,&z,e);
+        if(s==LIE_OK&&z.scratch_bytes>*out)*out=z.scratch_bytes;
+    }
+#endif
+    return s;
 }
 static lie_status add_q8_projection(lie_cuda_qwen4exp_workspace_request *r,
     uint32_t *n,const lie_cuda_qwen4exp_tensor_view *weight,uint32_t rows,

@@ -6,6 +6,7 @@
 #include "cuda_qwen4exp_hc_internal.h"
 #include "hc_reduce.cuh"
 #include "bf16_vector.cuh"
+#include "ds4_spark_hc_writeback.cuh"
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -148,6 +149,12 @@ lie_status backend_error(cudaError_t status, lie_error *e) {
 
 extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_kernel(
     const lie_cuda_qwen4exp_hc_grouped_args *a, lie_error *e) {
+    if(lie_ds4_hc_writeback::selected(a->rows)) {
+        if(a->expert_output_f32)
+            lie_ds4_hc_writeback::combine<true,true><<<dim3(10,4,a->rows),64,0,(cudaStream_t)a->stream>>>(*a);
+        else lie_ds4_hc_writeback::combine<true,false><<<dim3(10,4,a->rows),64,0,(cudaStream_t)a->stream>>>(*a);
+        return backend_error(cudaGetLastError(),e);
+    }
     if(a->expert_output_f32)
         grouped_writeback<false,true><<<a->rows,128,0,(cudaStream_t)a->stream>>>(
             *a,lie_cuda_qwen4exp_hc_readout_args{});
@@ -160,6 +167,11 @@ extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_kernel(
 extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_norm_kernel(
     const lie_cuda_qwen4exp_hc_grouped_args *a,
     const lie_cuda_qwen4exp_hc_readout_args *r,lie_error *e) {
+    if(lie_ds4_hc_writeback::selected(a->rows)) {
+        lie_status s=lie_cuda_qwen4exp_hc_grouped_kernel(a,e);if(s!=LIE_OK)return s;
+        lie_ds4_hc_writeback::norm<<<dim3(10,4,a->rows),64,0,(cudaStream_t)a->stream>>>(*r,(const unsigned *)a->fault.data);
+        return backend_error(cudaGetLastError(),e);
+    }
     if(a->expert_output_f32)
         grouped_writeback<true,true><<<a->rows,128,0,(cudaStream_t)a->stream>>>(*a,*r);
     else

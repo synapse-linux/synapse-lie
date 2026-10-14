@@ -95,9 +95,14 @@ performance objective. They add no permission or inter-thread approval gate.
   output length in every arm/trial. Chunk2048 over an8K prompt is not the
   requested2K comparison. Retain prior8K evidence as historical; do not use it
   to claim the requested fixed2K gain. Numerical corner/shape fixtures remain
-  separate from performance comparisons. Optimize the fixed2K peak first;
-  do not schedule longer-prefill/context performance windows or curve tuning
-  until the peak target is reached. Long-context roadmap items stay deferred.
+  separate from performance comparisons. The later owner instruction is to
+  finish the implementation through SP18, preserving every intermediate phase,
+  before the overall performance comparison. It supersedes the old condition
+  that blocked SP18 implementation until the fixed2K speed target. Keep gain
+  comparisons at fixed2K; the existing SP18 context/cohort scope stays intact.
+  Do not repeat per-file model benchmarks while those integration gaps remain.
+- The live `.156` deployment is frozen until a new explicit owner instruction.
+  Development and authorized CUDA qualification use this worktree and `.158`.
 - The owner requires chunk2048 for performance tests. Compare the complete
   active implementation with all compatible features enabled, including routed
   gate/up, down and shared Q8 together. Do not spend performance windows on
