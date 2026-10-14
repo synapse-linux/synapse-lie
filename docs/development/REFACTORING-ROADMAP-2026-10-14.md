@@ -268,12 +268,11 @@ Q2 reference walk passed independent review and external five-FD closure;
 its 8K saved-binary prefill medians were 1415.197 versus 1349.853 t/s.
 These binaries predate D and do not causally measure its source changes.
 The complete receipt is recorded in `docs/PROGRESS.md`.
-E has the GLM common-core source merge, but still needs its original-weight
-end-to-end qualification and the separately owned CUDA review. Its selected
-KyojinCandidate numerical packages now reproduce from pinned sources and the
-common bench/server HIP build completes with GPU visibility masked; both
-executables report one GLM core profile identity. That is a build gate, not
-the original-weight or HTTP acceptance gate. F has not
+E has the GLM common-core source merge and its bounded original-weight C1/HTTP
+functional acceptance. The selected KyojinCandidate numerical packages
+reproduce from pinned sources, and both products report one GLM core profile
+identity. Output-ID parity across raw-ID and Chat clients, task quality and
+the separately owned CUDA integration are still open. F has not
 passed its feature gates. These six packages overlap the eleven ordered phases
 above; adding package and phase counts would double-count work. The two latest
 stored-route source slices (`b0ec8291`, `2fe0b339`) and their matched
