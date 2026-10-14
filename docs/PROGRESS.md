@@ -10096,8 +10096,13 @@ chunk2048/TG128 and cache zero. Historic PP medians were 1557.769, 1426.756,
 1355.754 and 1314.577 tok/s. The gaps were −4.22%, −4.95%, −5.18% and
 −7.73%; TG stayed near 27.8 tok/s. At 8K the selected samples were
 1306.410/1322.744 tok/s, compared with 1327.282/1349.694 in the prior
-checkpoint. The 8K variation remains under investigation. Both saved binaries
-predate this HTTP source edit, so the Q2 gap cannot be assigned to it.
+checkpoint. A read-only review of 18 distinct checkpoints with the exact same
+selected binary and physical corpus found an 8K median of 1349.523 tok/s,
+range 1308.485–1355.520; five checkpoints were below 1340. One earlier low
+result (1308.485) immediately rebounded to 1349.331 on repeat. This shows the
+new 8K low value is recurrent rather than unique to this HTTP change; its
+run-to-run cause remains unresolved. Both saved binaries predate this HTTP
+source edit, so the Q2 gap cannot be assigned to it.
 
 R2 strong closure SHA256 is
 `4cf5a9fe1a2fb974724ee9f0b98dbd80b01669c5780a8b9178d36845415a8576`;
@@ -10106,4 +10111,5 @@ five-FD release SHA256 is
 The external keeper check passed two empty owned-process/KFD scans, unchanged
 model metadata, free ports and reacquisition/release of all five locks.
 Evidence, including the r1 failure, is in
-`evidence/http-live-pump-view-20261014/`.
+`evidence/http-live-pump-view-20261014/`; the 18-checkpoint 8K inventory is
+`q2-8k-variance.json` there.
