@@ -2,12 +2,13 @@
 
 # C17 engine and HTTP refactoring roadmap
 
-This is the single current work queue for the refactoring. The source branch
-is `feature/http-private-transport-header`; its accepted core slice is being
-reconciled on `feature/core-owner-phase4-integration` in
-`worktrees/refactor-core-integration`. It covers both Qwen on Strix Halo and
-GLM through the shared C17 core. The owner's latest instruction is to merge each
-completed phase into `develop`, after its acceptance checks and delivery-end
+This is the single current work queue for the refactoring. Active work continues
+on `feature/core-owner-phase4-integration` in `worktrees/refactor-core-integration`.
+The accepted owner slice is integrated locally into `develop` as `5a26a8de`.
+The original `feature/http-private-transport-header` worktree retains 68
+protected unfinished paths, each mapped to the ledger below. Scope is both
+Qwen on Strix Halo and GLM through the shared C17 core. Merge each completed
+phase locally into develop after its acceptance checks and delivery-end
 benchmark. Partial phases stay on the feature branch. DGX Spark and other
 owners' projects remain outside this work.
 
@@ -65,10 +66,11 @@ and [GLM E receipt](validation/glm53-phase-e-integrated-2026-10-14.json)
 retain their limits. D's saved-binary throughput check predates its source
 changes and is not causal performance evidence for D.
 
-The eleven architectural gates below are broader than those packages. Nine gates remain partial and two are open. Gate 4 has passed integrated source, build and phase-end benchmark checks;
-its local commit/develop integration is the only remaining delivery action. This count describes remaining
-acceptance, not zero implemented work or a new eleven-phase restart. A phase
-is delivered only after its local develop merge and integration checks.
+The eleven architectural gates below are broader than those packages. **Gate 4
+is merged and accepted within its recorded scope; eight gates remain partial
+and two are open.** Nineteen detailed later work items remain, plus three
+explicitly deferred findings. Those are items, not nineteen new phases. A phase
+is delivered only after its local develop integration and acceptance checks.
 
 ## Workstreams and acceptance gates
 
@@ -80,16 +82,19 @@ is delivered only after its local develop merge and integration checks.
 | 1 — HTTP protocol separation | Partial. OpenAI, Actuator, transport and wire projection have distinct owners and borrowed views. | Finish the remaining broad private request interfaces; preserve status/headers/JSON/SSE, query decoding, metric metadata and port/shutdown behavior. |
 | 2 — one reactive request lifecycle | Partial. Admission, event loans, output credit, retained records and final release have common C17 owners. | Complete exactly-once terminal, cancellation and pending-write acceptance across Chat/Responses, single/multiple choices and replay, without a second event loop. |
 | 3 — bench/server parity | Partial. Both link the same core and resolve the same profile; matched Chat counts/finish and synthetic feature paths exist. | Close the [feature matrix](BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md), including physical/output ID and state parity for matched inputs, explicit unsupported modes, and model-specific feature evidence. |
-| 4 — reactive core owner | Integrated source/build checks and historical Q2 guard passed; local merge pending. One owner thread, explicit lifecycle modules. | Finish the accepted local merge in item 4.6, preserving current develop contracts. [Source record](REFACTORING-PHASE4-2026-10-15.md) retains lifecycle/sanitizer checks, matched-source IDs/logit hashes, historical rates and owner CPU observation. No completed merge is claimed. |
+| 4 — reactive core owner | Merged and accepted in `5a26a8de`; one owner thread and explicit lifecycle modules. | None within the recorded owner slice. Full client/features and Gufo retirement remain their own gates. The [delivery record](REFACTORING-PHASE4-2026-10-15.md) retains checks, preserved IDs/logits, historical rates and limits. |
 | 5 — shared state/features | Partial. Core policy/lifecycle is shared; model codecs and numerical work remain family-specific. | Qwen and GLM reuse KV/cache, concurrency, MTP and vision lifecycle without copied managers; preserve state identity and explicitly reject unsupported capabilities. Qualify supported model paths. |
 | 5a — owned numerical dispatch | Partial. Owned GLM operators and Qwen binding work exist. | Migrate remaining projection, attention, indexer, recurrent and expert launchers into owned HIP/CUDA modules, preserving the existing algorithms, selection rules and arithmetic order, with actual-path qualification. New Gufo edit recipes do not satisfy this gate. |
 | 6 — retire Gufo | Open. Product execution still depends on Gufo. | Replace remaining reader/model/session/forward/sampling/template/state/vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
 | 7 — build/public contracts | Open. Obsolete dependencies/options cannot yet all be removed. | One source owner per target/feature, no stale product Gufo link, generic core headers free of family/upstream types; README, ABI, state, metrics and provenance match the delivered product. |
 
-## Current delivery: gate 4 integration
+## Current delivery: shared clients and HTTP (3/1/2)
 
-First finish integration item 4.6. The next delivery is shared client/HTTP
-lifecycle acceptance (3/1/2). Do not insert numerical experiments into either.
+Gate 4 and item 4.6 are delivered locally in `5a26a8de`. The next delivery is
+shared client/HTTP lifecycle acceptance (3/1/2). First reconcile 1.1 private
+request interfaces and the protected changes mapped to it; then finish 2.1
+lifecycle cases and 3.1–3.3 matched-client acceptance. Do not insert numerical
+experiments into this sequence.
 A completed functional subgate is reused; it is not rerun merely to record more
 activity. Source changes after a witness require the affected checks, not a new
 unrelated suite.
@@ -101,15 +106,15 @@ unrelated suite.
 | 4.3 Original-Q2 live credit/cancellation and RAM/SSD restore | Functional observations passed; combined commands retained exit 1 | [Functional review](../../evidence/refactor-phase4-functional-20261015/verification.md): held-credit peer progress, cancel/recovery and five-stage full-8K RAM/SSD restore observed. Failure is the cross-chunk comparison in 4.4, plus a preserved corrected SSD runner setup failure. These are not fully passing numerical runs. |
 | 4.4 Preserve numerical behavior during the core refactor | Matched-source preservation passed | Final current arms match both prior reader-OFF and reader-ON arms at all four frontiers: all 128 output IDs and both prefill/decode logit hashes. Historical output parity remains false and cross-chunk sensitivity predates this delivery. No numerical repair is selected. |
 | 4.5 Final host cost and Q2 performance | Collected; limits retained | ABBA `corpus-walk-v2` at 2K/4K/6K/8K against the saved historical reference; no observed PP/TG decrease. Separate core-owner 8K CPU observation completed. Different historical/current client implementations prevent causal speedup claims. Gate 3 remains open. |
-| 4.6 Local develop integration | In progress on the isolated integration branch; not delivered | Source commit `0ddfbcd8f18f04571cdf49f51036233d887d9074`, documentation checkpoint `0ec4b3ab`, base `d00352805684c8ba0b4bf16acce43b6a34768482`. The 43 original conflicted paths are resolved in the index; semantic review and acceptance remain open. The active merge must not be aborted or restarted. Develop has not received this phase. See 4.6a–e and the current reconciliation checkpoint below. |
+| 4.6 Local develop integration | Merged and accepted | `5a26a8de9dc2a6d64ab3fe35c7ad8bd791bf8f6a` preserves both parents (`d0035280`, `0ec4b3ab`). The existing merge was completed and clean local develop fast-forwarded; no push. Integrated checks, phase-end benchmark and exact limits are recorded below. |
 
-**Next concrete action:** commit the accepted reconciliation and fast-forward
-clean local develop, then record the exact commits. All affected integrated
-checks and the required phase-end benchmark have completed. Do not repeat them
-for documentation-only updates. Continue shared client/HTTP acceptance (3/1/2)
-on the integrated core. Keep the 68 protected future paths separate. The
-[delivery record](REFACTORING-PHASE4-2026-10-15.md) retains raw rates, source and
-binary identities, command failures and qualification limits.
+**Next concrete action:** item 1.1, review the protected private-HTTP changes
+against the integrated core and narrow the request/transport interfaces without
+changing wire behavior. Reuse completed core acceptance. The same delivery
+then closes pending-write/replay/cancellation cases (2.1) and client
+normalization/parity (3.1–3.3). Item 2.2 first requires contract reconciliation;
+do not silently change decoded-NUL acceptance. Benchmark only at this whole
+delivery's end using the unchanged historical reference.
 
 Acceptance correction: making an attention algorithm repair a prerequisite
 for the owner split mixed two scopes. Matching current-source IDs and logit
@@ -158,24 +163,25 @@ each delivery, record the source commit, affected checks, benchmark receipt,
 merge commit and remaining limits. Do not replace open entries with vague
 percentages or remove them when another task starts.
 
-### 4.6 — accepted reconciliation, local merge pending
+### 4.6 — merged and accepted
 
-**Status:** integrated source/build checks and phase-end Q2 guard passed.
-The active reconciliation is on `feature/core-owner-phase4-integration`, base
-`d00352805684c8ba0b4bf16acce43b6a34768482`, incoming
-`0ec4b3ab2876c54b36031d08dc41d23794fed646`. All 43 original conflicts are
-resolved and reviewed. The [original abort](validation/refactor-phase4-integration-2026-10-15.json)
+**Status:** merged and accepted. Integration commit
+`5a26a8de9dc2a6d64ab3fe35c7ad8bd791bf8f6a` has parents
+`d00352805684c8ba0b4bf16acce43b6a34768482` and
+`0ec4b3ab2876c54b36031d08dc41d23794fed646`; clean local develop fast-forwarded
+to it. All 43 original conflicts were reconciled without restarting the merge.
+The [original abort](validation/refactor-phase4-integration-2026-10-15.json)
 remains historical. The [current checkpoint](validation/refactor-phase4-reconciliation-2026-10-15.json)
-binds current source hashes, command exits, retained failures and final evidence.
-Only the existing merge commit and local develop integration remain here.
+binds source hashes, command exits, retained failures and final evidence.
+There is no remaining commit or GPU task for this owner delivery. No push.
 
 | Item | Accepted result | Remaining boundary |
 | --- | --- | --- |
-| **4.6a Prepared-phase accounting** | Split owners retain the work-clock cohort union and `LIE_TIMING_PREPARED_PHASES`; cancellation, ticket release, shutdown capture and SSD checks pass. | Merge receipt only; no change to accounting units or numerical work. |
-| **4.6b Existing core metadata** | Reasoning, budgets, complete forced-close suffix, whitespace state, tool planning, signed zero and initial plus retirement errors survive reconciliation. Core lifecycle/event/steering checks pass. | Merge receipt only; N2 remains a historical causal investigation. |
-| **4.6c Model-neutral formats and binding** | Distinct MLX448/Qwen64 contracts and extended codecs remain; reader ON/OFF syntax passes; selected provider builds with F32 prefill OFF. All 147 numerical kernel files match the retained profile. | Merge receipt only. No reader-OFF runtime, full model feature or other model's numerical qualification is inferred. |
-| **4.6d Flow and client contracts** | Shared core APIs bind GLM's actual literal tokenizer, vocabulary-type control metadata and existing Low reasoning markers. Forced-close stays explicitly unsupported. Five GLM sanitizer checks pass; existing flow, shutdown, HTTP and bench contracts pass. | Merge receipt only; full client/model feature parity remains 3.1–3.3. |
-| **4.6e Build/provenance and delivery** | Root/standalone GLM share `cmake/model-storage.cmake`. Qwen and selected GLM bench/server link. Phase-end unchanged historical Q2 2/4/6/8K ABBA completes with preservation and external retirement checks. | Commit this accepted feature merge and fast-forward clean local develop; record exact identities, no push. |
+| **4.6a Prepared-phase accounting** | Split owners retain the work-clock cohort union and `LIE_TIMING_PREPARED_PHASES`; cancellation, ticket release, shutdown capture and SSD checks pass. | Closed in `5a26a8de`; accounting units and numerical work preserved. |
+| **4.6b Existing core metadata** | Reasoning, budgets, complete forced-close suffix, whitespace state, tool planning, signed zero and initial plus retirement errors survive reconciliation. Core lifecycle/event/steering checks pass. | Closed in `5a26a8de`; N2 remains a historical causal investigation. |
+| **4.6c Model-neutral formats and binding** | Distinct MLX448/Qwen64 contracts and extended codecs remain; reader ON/OFF syntax passes; selected provider builds with F32 prefill OFF. All 147 numerical kernel files match the retained profile. | Closed in `5a26a8de`. Reader-OFF runtime and broader model qualification remain outside this slice. |
+| **4.6d Flow and client contracts** | Shared core APIs bind GLM's actual literal tokenizer, vocabulary-type control metadata and existing Low reasoning markers. Forced-close stays explicitly unsupported. Five GLM sanitizer checks pass; existing flow, shutdown, HTTP and bench contracts pass. | Closed in `5a26a8de`; full client/model feature parity remains 3.1–3.3. |
+| **4.6e Build/provenance and delivery** | Root/standalone GLM share `cmake/model-storage.cmake`. Qwen and selected GLM bench/server link. Phase-end unchanged historical Q2 2/4/6/8K ABBA completes with preservation and external retirement checks. | Closed in `5a26a8de`; local develop fast-forward complete, no push. |
 
 **Final affected verification:** 40 distinct focused ASan/UBSan CPU checks pass
 (row/ngram 3, core 18, clients 15 with one shared test, GLM 5). Standalone GLM
@@ -333,8 +339,8 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 
 ## Current execution order
 
-1. Integrate the source-verified core owner delivery (gate 4), retaining inventory and
-   typed boundaries from 0/0b/5; keep partial work separate.
+1. Gate 4 is delivered in `5a26a8de`; reuse its acceptance and preserve its
+   core owners and typed boundaries. Do not reopen it to repeat passing checks.
 2. Complete matched client parity (3) and the remaining HTTP lifecycle/interface
    acceptance (1/2) on that core. Reuse existing evidence where applicable.
 3. Complete shared feature and numerical ownership for Qwen Halo and GLM (5/5a,

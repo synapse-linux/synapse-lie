@@ -98,10 +98,12 @@ is not a claim that the phase is already merged or fully delivered.
 
 
 The follow-up reconciliation on `feature/core-owner-phase4-integration`
-now passes the affected checks and delivery-end benchmark. The roadmap's
-4.6a–e ledger and `validation/refactor-phase4-reconciliation-2026-10-15.json`
-are authoritative; only the local feature/develop integration remains at this
-checkpoint. Original failures above are retained, not replaced.
+passes the affected checks and delivery-end benchmark and is now integrated
+locally into develop as `5a26a8de9dc2a6d64ab3fe35c7ad8bd791bf8f6a`.
+Its parents are `d0035280` and `0ec4b3ab`; develop was clean and fast-forwarded.
+The roadmap's 4.6a–e ledger and
+`validation/refactor-phase4-reconciliation-2026-10-15.json` retain current status.
+Original failures above remain historical; no push occurred.
 
 ## Integrated executable acceptance — October 15
 
@@ -145,3 +147,10 @@ release SHA256:
 `ab3a6014f6c2474cd3e589d88ed7317bdeb875dcd1db19601e59df83ca7ccbd6`.
 No job or future grant remains. All 8,780 frozen source paths and 68 protected
 pending-source entries were rehashed unchanged after the run.
+
+Historical pre-integration evidence cited above is retained under
+`worktrees/glm53-matrix-selection-plan/evidence/`; current integration evidence
+is under `worktrees/refactor-core-integration/evidence/`. The 68 protected
+future source entries in the former worktree are unchanged. The next delivery
+is the existing shared-client/HTTP group (3/1/2), beginning with private request
+interfaces (1.1); this phase does not close those later gates.

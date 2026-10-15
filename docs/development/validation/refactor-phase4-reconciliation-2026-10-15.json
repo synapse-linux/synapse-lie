@@ -1,16 +1,23 @@
 {
   "schema": "synapse-lie.refactor-reconciliation.v1",
-  "recorded_at_utc": "2026-10-15T12:04:05.461670+00:00",
+  "recorded_at_utc": "2026-10-15T12:08:54.141973+00:00",
   "scope": "Gate 4.6 behavior-preserving integration; CPU validation and one completed original-Q2 phase-end historical corpus guard.",
   "worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
   "branch": "feature/core-owner-phase4-integration",
   "base": "d00352805684c8ba0b4bf16acce43b6a34768482",
   "merge_head": "0ec4b3ab2876c54b36031d08dc41d23794fed646",
   "source_verified_commit": "0ddfbcd8f18f04571cdf49f51036233d887d9074",
-  "merge_in_progress": true,
-  "merge_commit": null,
-  "develop_merge": null,
-  "develop_ref": "d00352805684c8ba0b4bf16acce43b6a34768482",
+  "merge_in_progress": false,
+  "merge_commit": "5a26a8de9dc2a6d64ab3fe35c7ad8bd791bf8f6a",
+  "develop_merge": {
+    "kind": "fast-forward",
+    "from": "d00352805684c8ba0b4bf16acce43b6a34768482",
+    "to": "5a26a8de9dc2a6d64ab3fe35c7ad8bd791bf8f6a",
+    "clean_before": true,
+    "clean_after": true,
+    "push": false
+  },
+  "develop_ref": "5a26a8de9dc2a6d64ab3fe35c7ad8bd791bf8f6a",
   "original_conflict_count": 43,
   "original_conflict_paths": [
     "CMakeLists.txt",
@@ -58,7 +65,7 @@
     "tools/core-bench.c"
   ],
   "unmerged_index_paths": [],
-  "conflict_resolution": "43 original conflicts resolved. Final automatic-merge review preserves prepared-phase accounting, model metadata, signed zero, codecs and initiating/retirement errors. Source/build/checks accepted; local commits remain.",
+  "conflict_resolution": "All 43 original conflicts resolved and reviewed; existing merge completed, accepted local develop fast-forward. No restart or protected pending-source import.",
   "protected_source_worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan",
   "protected_pending_paths_checked": 68,
   "protected_pending_path_mismatches": [],
@@ -336,13 +343,7 @@
       "resolution": "GLM product uses explicit existing row-reader OFF profile. Second configure and both product links pass; guard unchanged."
     }
   ],
-  "remaining_before_gate4_delivery": [
-    {
-      "id": "4.6",
-      "state": "source/build/checks/phase-end guard accepted; integration pending",
-      "next": "Commit the existing feature merge, fast-forward clean develop locally, record exact commits. No source edits or repeat benchmark needed."
-    }
-  ],
+  "remaining_before_gate4_delivery": [],
   "unchanged_reference": {
     "sha256": "f5005d005359efaa46ed782039998d3575f29a3ef1fd95422466215698a01441",
     "host": ".157",
@@ -1929,7 +1930,7 @@
       "sha256": "8bd2a617e8d3d11d01fbabe48ef1a3d7d6e71bcc9de7d3fda8d8ca680f4ebd59"
     }
   ],
-  "checkpoint_limits": "Accepted integrated CPU/lifecycle/provider contracts and bounded Qwen corpus preservation. Full shared-client, GLM model, vision and Gufo-retirement acceptance remain open in their stable ledger items. Historical parity and cross-chunk numerical debt remain failures. Local merge still pending at this precommit checkpoint.",
+  "checkpoint_limits": "Delivered gate 4 owner scope only. Full shared-client, GLM model, vision and Gufo-retirement acceptance remain open under stable ledger items. Historical output parity and cross-chunk numerical debt remain failures. Source hashes describe the accepted integration commit; subsequent delivery bookkeeping is documentation-only.",
   "integration_delivery_evidence": [
     {
       "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/collection.json",
@@ -1967,5 +1968,27 @@
       "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/window-plan.json",
       "sha256": "75ab085affa294a8e25a882e9896dcab258720cfa3d65e6eb50f46aeeaae634c"
     }
-  ]
+  ],
+  "ledger_remaining_stable_ids": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "1.1",
+    "2.1",
+    "2.2",
+    "3.1",
+    "3.2",
+    "3.3",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5a.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "next_concrete_action": "1.1: review protected private HTTP changes against integrated core, narrow request/transport interfaces while preserving wire behavior. Then 2.1 and 3.1\u20133.3 acceptance in one delivery."
 }

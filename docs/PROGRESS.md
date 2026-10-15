@@ -17272,3 +17272,16 @@ no job or future grant remains. All 8,780 frozen source paths and 68 protected
 future entries remain unchanged. The canonical roadmap keeps the nineteen
 later stable IDs and deferred findings, with files, dependencies, exit criteria
 and explicit limits; 4.6 now needs only its accepted local commit/develop merge.
+
+
+### 2026-10-15: gate 4 delivered to local develop
+
+The existing reconciliation completed as merge commit
+`5a26a8de9dc2a6d64ab3fe35c7ad8bd791bf8f6a`, parents `d0035280` / `0ec4b3ab`.
+Clean local develop fast-forwarded to the accepted commit. No push, new model
+run, numerical change or protected future-work import occurred. Gate 4 and
+4.6a–e are closed within the owner-delivery scope. The canonical ledger retains
+19 later stable items and three deferred findings; eight architectural gates
+remain partial and two open. Next is 1.1 private HTTP interfaces, then lifecycle
+and matched-client acceptance (2.1, 3.1–3.3) within one delivery. Historical Q2
+reference, phase-end-only benchmarks and explicit qualification limits remain.
