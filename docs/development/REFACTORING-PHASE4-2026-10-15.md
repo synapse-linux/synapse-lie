@@ -2,7 +2,7 @@
 
 # Reactive core owner delivery — source-preserving scope
 
-The delivered boundary separates C17 owner scheduling, preparation, cache work,
+The source-verified boundary separates C17 owner scheduling, preparation, cache work,
 prefill, decode dispatch/validation/publication and retirement. One owner loop,
 reactive credit, cancellation and existing numerical policy remain. No attention
 repair, tokenizer selection or kernel tuning is promoted in this delivery.
@@ -84,3 +84,14 @@ separate numerical debt. Changing arithmetic or reduction order is outside the
 refactoring roadmap. Gufo retirement must preserve the selected algorithm.
 Original-model vision and full bench/server feature and ID parity remain open.
 The limited owner delivery does not qualify those separate gates.
+
+## Integration status
+
+Source commit: `0ddfbcd8f18f04571cdf49f51036233d887d9074`. The local merge
+into develop `d00352805684c8ba0b4bf16acce43b6a34768482` encountered 43 conflicts.
+No merge commit was made. The attempt was aborted after preserving the full
+inventory and conflict patch; develop was verified clean at its original HEAD.
+Prepared-phase timing, reasoning metadata and extended model/codec contracts
+must be reconciled without overwriting current behavior. Item 4.6 of the
+roadmap records the exact remaining integration work. This source qualification
+is not a claim that the phase is already merged or fully delivered.

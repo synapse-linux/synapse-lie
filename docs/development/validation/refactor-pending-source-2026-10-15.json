@@ -1,0 +1,642 @@
+{
+  "schema": "synapse-lie.refactor-pending-source.v1",
+  "source_head": "0ddfbcd8f18f04571cdf49f51036233d887d9074",
+  "branch": "feature/http-private-transport-header",
+  "scope": "Uncommitted work intentionally excluded from source-verified phase 4; no numerical changes authorized by refactoring.",
+  "path_count": 68,
+  "paths": [
+    {
+      "path": "CMakeLists.txt",
+      "git_status": " M",
+      "sha256": "c141e43607242c66421e33ddf05c4d0cfb0e430510f8585893f9994902574855",
+      "gate_items": [
+        "7.1",
+        "0a.1"
+      ],
+      "remaining": "Mixed pending feature registration; stage per accepted slice."
+    },
+    {
+      "path": "README.md",
+      "git_status": " M",
+      "sha256": "89bd6101cc97e5e81e8f9870238e08ddacd14a37a2a4ec00bf54fe265a3723d5",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "adapters/gufo-state/access.hpp",
+      "git_status": " M",
+      "sha256": "23c05591c53982011067cc948a47374ac1bda5ca0996bce901145e8b1b27b976",
+      "gate_items": [
+        "5.1"
+      ],
+      "remaining": "Generic/family-specific state boundary."
+    },
+    {
+      "path": "adapters/gufo.cpp",
+      "git_status": " M",
+      "sha256": "4d198aa722d6083fd40578ce30382ada0a084cb7bf7bd43ffc0db15c68120a75",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "cmake/glm53/CMakeLists.txt",
+      "git_status": " M",
+      "sha256": "b5303e354cafbaf75e76381da1328a0c3e3bdbdd481114ed526e0b3352665ed9",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "cmake/hip/CMakeLists.txt",
+      "git_status": " M",
+      "sha256": "b42fa547a440653e967d952cba40c27a8effe1a02ba4c080059ee2805e8a255c",
+      "gate_items": [
+        "N1"
+      ],
+      "remaining": "Unselected numerical diagnostic; no product promotion."
+    },
+    {
+      "path": "docs/GLM53-INCREMENTAL-TESTS.md",
+      "git_status": " M",
+      "sha256": "0d3a33f0a65561eaf43024e5fb1016fe8bd31f71eb79178a7532ecc60b9ec30b",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "docs/GLM53-KYOJIN-CHUNK-HC-AUDIT.md",
+      "git_status": " M",
+      "sha256": "5247226891f3eb6e017bb8a7c2fa140b373d3251ac2224d1d83825adb293e7a4",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "docs/GLM53-KYOJIN-PORT-ROADMAP.md",
+      "git_status": " M",
+      "sha256": "e77108970329db4d49c3ebbf68fe9d721bbae190e8c264ca246796c3e21b64f6",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "docs/GLM53-LIE-KYOJIN-COMPARISON.md",
+      "git_status": " M",
+      "sha256": "d71d67e8c3c89f3ff7dd8bd2fcfbd9f3e3074aab1915dc3cb48d0c5e779c59c4",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "docs/GLM53-MTP-DECODE-BOUND.md",
+      "git_status": " M",
+      "sha256": "211893ed1e46985230f5192187a87fa38d90523fa6d02e3a2adb5b3f85148dbd",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "git_status": " M",
+      "sha256": "95a77c92b77789940d665ee2d2ad397c465ee475b794a17faf715a6e981c4487",
+      "gate_items": [
+        "0.1",
+        "7.2"
+      ],
+      "remaining": "Reconcile current sources/contracts and evidence; not standalone feature acceptance."
+    },
+    {
+      "path": "docs/development/BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md",
+      "git_status": " M",
+      "sha256": "c20e87b069030d62ffe022e8ea2ebe0e0c09b5fc01c906df90dd23a6aeec1adf",
+      "gate_items": [
+        "3.1",
+        "3.2"
+      ],
+      "remaining": "Common client path, normalization and measurement scope."
+    },
+    {
+      "path": "docs/development/HTTP-REQUEST-LIFECYCLE.md",
+      "git_status": " M",
+      "sha256": "49c0ec4c5d632e5ec1e7dee5c6d68cc228f5bbca3c96e5bfe31b9acf88478d19",
+      "gate_items": [
+        "1.1",
+        "2.1"
+      ],
+      "remaining": "HTTP/private lifecycle boundaries and acceptance."
+    },
+    {
+      "path": "docs/development/REFACTORING-AUDIT-2026-10-14.md",
+      "git_status": " M",
+      "sha256": "961a6e102e6e4be4c9b0fbcfdbf75eee4364082a9e6290086d527e26bf12ded7",
+      "gate_items": [
+        "0.1",
+        "7.2"
+      ],
+      "remaining": "Reconcile current sources/contracts and evidence; not standalone feature acceptance."
+    },
+    {
+      "path": "docs/guides/BENCHMARKS.md",
+      "git_status": " M",
+      "sha256": "cea9e95b65e583f9ea85bfabc944720fb905d75fee0be5091c5c81b7dde3ab0c",
+      "gate_items": [
+        "3.1",
+        "3.2"
+      ],
+      "remaining": "Common client path, normalization and measurement scope."
+    },
+    {
+      "path": "docs/reference/ABI.md",
+      "git_status": " M",
+      "sha256": "7896ec62c7b063bfd4bc9d5bf329bdfcda17b2144552369a4c63a68bcae98dfd",
+      "gate_items": [
+        "0.1",
+        "7.2"
+      ],
+      "remaining": "Reconcile current sources/contracts and evidence; not standalone feature acceptance."
+    },
+    {
+      "path": "docs/reference/KVC.md",
+      "git_status": " M",
+      "sha256": "6c532844d7192d570139e1512cc3897585efbbdad50581e70dae84d13e29eb55",
+      "gate_items": [
+        "0.1",
+        "7.2"
+      ],
+      "remaining": "Reconcile current sources/contracts and evidence; not standalone feature acceptance."
+    },
+    {
+      "path": "docs/reference/METRICS.md",
+      "git_status": " M",
+      "sha256": "19baf19c8abb61c14659da4ffc0ca06fc0e82991b495ff91f5d49463fd00642d",
+      "gate_items": [
+        "0.1",
+        "7.2"
+      ],
+      "remaining": "Reconcile current sources/contracts and evidence; not standalone feature acceptance."
+    },
+    {
+      "path": "include/lie/kvc_state.h",
+      "git_status": " M",
+      "sha256": "52f98c8bd3171de460f5ae98a442d5b1ce5b6103e1cbf7e6c9f51f9d228d28f2",
+      "gate_items": [
+        "5.1"
+      ],
+      "remaining": "Generic/family-specific state boundary."
+    },
+    {
+      "path": "include/lie/qwen_chat.h",
+      "git_status": " M",
+      "sha256": "9e4bdde7a06053f4455509ee6e71282ecc15b0360bca358329cc12f142d18fda",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "src/config/cli.c",
+      "git_status": " M",
+      "sha256": "cf373270b34fd32d4cf610c3a9f89d07cb5a5dd53b2444af405a6a6d93a4c09e",
+      "gate_items": [
+        "3.1",
+        "3.2"
+      ],
+      "remaining": "Common client path, normalization and measurement scope."
+    },
+    {
+      "path": "src/config/profile.c",
+      "git_status": " M",
+      "sha256": "2e59b85c5472fddba752b15d7256eff15c51a27b32114c7078a157a82e4254a4",
+      "gate_items": [
+        "3.1",
+        "3.2"
+      ],
+      "remaining": "Common client path, normalization and measurement scope."
+    },
+    {
+      "path": "src/gguf.c",
+      "git_status": " M",
+      "sha256": "ffc929f90f042de0b80a69bca00f18f38d8d4096c07c830eb7ef97450381b3b7",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "src/http/request_lifecycle.c",
+      "git_status": " M",
+      "sha256": "e2c341f7a43f031669aa7048213fd81f6ec71ab69354982d43697015de913b5e",
+      "gate_items": [
+        "1.1",
+        "2.1"
+      ],
+      "remaining": "HTTP/private lifecycle boundaries and acceptance."
+    },
+    {
+      "path": "src/http/stored_lifecycle.h",
+      "git_status": " M",
+      "sha256": "975fc0dcd738e5052a9e645c4b129836171e2d396542a08e5987e6a6aeb03e86",
+      "gate_items": [
+        "1.1",
+        "2.1"
+      ],
+      "remaining": "HTTP/private lifecycle boundaries and acceptance."
+    },
+    {
+      "path": "src/http/telemetry.c",
+      "git_status": " M",
+      "sha256": "30ab2cee659300b34b8a371c2539d0e41983ffe7a58f0f516437d6d99800398a",
+      "gate_items": [
+        "1.1",
+        "2.1"
+      ],
+      "remaining": "HTTP/private lifecycle boundaries and acceptance."
+    },
+    {
+      "path": "src/models/glm53/decode.inc",
+      "git_status": " D",
+      "sha256": null,
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "src/models/glm53/prefill.inc",
+      "git_status": " D",
+      "sha256": null,
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "src/models/glm53/session.c",
+      "git_status": " M",
+      "sha256": "5fc84c8b67f4eac73160477dd28b1a8ad92ae71a25230f7ad1587a065cc1f67c",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "src/models/glm53/tokenizer.c",
+      "git_status": " M",
+      "sha256": "f9a8147e00e92689c1b2353892e379250adc96b17503c9a0234cfc9e7a302526",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "src/models/kvc_qwen_state.c",
+      "git_status": " M",
+      "sha256": "fd36c2e4e0172300fa6f7ab0278c0ad80be7bd70572394cc1a0892e2d83ec66b",
+      "gate_items": [
+        "5.1"
+      ],
+      "remaining": "Generic/family-specific state boundary."
+    },
+    {
+      "path": "src/models/qwen_chat.c",
+      "git_status": " M",
+      "sha256": "370c55c16d2162af7b30c1674562f0c3eb20ec3eab50e72839ee04671aa39b3d",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "src/output_json.c",
+      "git_status": " M",
+      "sha256": "7c2e570ad124649ec18938aae1aeade1b19756539b3c53f87e19ef0037ec068b",
+      "gate_items": [
+        "2.2"
+      ],
+      "remaining": "Semantic JSON span correction; review separately from refactoring."
+    },
+    {
+      "path": "tests/gguf.c",
+      "git_status": " M",
+      "sha256": "2c15b4ddde065174dc5151be428fbea886cccd480fa2849b329c3550dfbdccad",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "tests/glm53_tokenizer_test.py",
+      "git_status": " M",
+      "sha256": "a999f95f849e479a6d497bddd0014f5b728a628e4a5208df084e67b58928eea0",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "tests/test_core_events.c",
+      "git_status": " M",
+      "sha256": "454de6d8df3270f3882fa1d3af6fbc2cc8416266ea600cb614a7d0cf9a059581",
+      "gate_items": [
+        "2.2"
+      ],
+      "remaining": "Semantic JSON span correction; review separately from refactoring."
+    },
+    {
+      "path": "tests/test_kvc_state.c",
+      "git_status": " M",
+      "sha256": "2731988eb84ac5f080b750a3ed62f87dd72bb3a65010d7f96251f166a2fd7f59",
+      "gate_items": [
+        "5.1"
+      ],
+      "remaining": "Generic/family-specific state boundary."
+    },
+    {
+      "path": "tests/test_model_config_frontends.py",
+      "git_status": " M",
+      "sha256": "3f4c51a52ab42dc806a1f2749b0a078784d2b26ac43e5190473416f0b71a32f2",
+      "gate_items": [
+        "3.1",
+        "3.2"
+      ],
+      "remaining": "Common client path, normalization and measurement scope."
+    },
+    {
+      "path": "tests/test_qwen_chat.c",
+      "git_status": " M",
+      "sha256": "35a7c6d1a54c89cc0f03afb102b6066d39884abc8219dbaab5ea305306890304",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "tests/test_responses_http.py",
+      "git_status": " M",
+      "sha256": "a51bafcef9869713f77a01990859aa96de519c35dbaafc34c72413e33bb3dbd4",
+      "gate_items": [
+        "1.1",
+        "2.1"
+      ],
+      "remaining": "HTTP/private lifecycle boundaries and acceptance."
+    },
+    {
+      "path": "tests/test_serving.py",
+      "git_status": " M",
+      "sha256": "0340095716f7645ed8f5215bec55bbb83a82c394998b55a694aece737a2df51a",
+      "gate_items": [
+        "1.1",
+        "2.1"
+      ],
+      "remaining": "HTTP/private lifecycle boundaries and acceptance."
+    },
+    {
+      "path": "tests/test_state_aux.c",
+      "git_status": " M",
+      "sha256": "3c0afd3b17e219a68ba1419120e775923300c52e5f355b6354b1a1b93bf1a001",
+      "gate_items": [
+        "5.1"
+      ],
+      "remaining": "Generic/family-specific state boundary."
+    },
+    {
+      "path": "tests/test_steering_binding.c",
+      "git_status": " M",
+      "sha256": "5dcbf584b42ea9799a6d8f1542a146ca9f980f7db785b7138b7faf802991fbcb",
+      "gate_items": [
+        "5.1"
+      ],
+      "remaining": "Generic/family-specific state boundary."
+    },
+    {
+      "path": "tools/core-bench.c",
+      "git_status": " M",
+      "sha256": "3b8b1b6057cb84af496c8514419c6097c253ed583c38c90813d82e2a93250066",
+      "gate_items": [
+        "3.1",
+        "3.2"
+      ],
+      "remaining": "Common client path, normalization and measurement scope."
+    },
+    {
+      "path": "include/lie/kvc_qwen_state.h",
+      "git_status": "??",
+      "sha256": "74a407ee709b92016fb063932a83f7886db124a275ddb2df5d8148043faf3c42",
+      "gate_items": [
+        "5.1"
+      ],
+      "remaining": "Generic/family-specific state boundary."
+    },
+    {
+      "path": "include/lie/qwen_matrix.h",
+      "git_status": "??",
+      "sha256": "4c898d3be881b0567234c0d885ca448f56eeb1e6fe9ab825e8c0a43aa7f798da",
+      "gate_items": [
+        "0b.1"
+      ],
+      "remaining": "Binding and actual launcher reconciliation."
+    },
+    {
+      "path": "include/lie/qwen_tokenizer.h",
+      "git_status": "??",
+      "sha256": "c1484ac81dba75ba49e9d98ddac66ff28fd3342f2e202ef63153ba0422f2cc07",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "src/http/telemetry_detail.c",
+      "git_status": "??",
+      "sha256": "1465c6f0151bec08c1a63bc7369e86ac292ae3da5294900c8485866daff902ac",
+      "gate_items": [
+        "1.1",
+        "2.1"
+      ],
+      "remaining": "HTTP/private lifecycle boundaries and acceptance."
+    },
+    {
+      "path": "src/http/telemetry_detail.h",
+      "git_status": "??",
+      "sha256": "e23df7cc3ec8d9cfeaf75f1a281776c1d50712a897aef64b99a328c350a8a4fb",
+      "gate_items": [
+        "1.1",
+        "2.1"
+      ],
+      "remaining": "HTTP/private lifecycle boundaries and acceptance."
+    },
+    {
+      "path": "src/models/byte_bpe.c",
+      "git_status": "??",
+      "sha256": "81616dc2252cdceb154357e155ec9fea7afd4c8534f8f94039833506512495cf",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "src/models/byte_bpe.h",
+      "git_status": "??",
+      "sha256": "0179f1fdd0316c4d8e1f55887b0d257804e796a392665f481d5c2b35630d2b56",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "src/models/glm53/session_decode.c",
+      "git_status": "??",
+      "sha256": "2b3e7875bbca4c6f4d108dbb3ee3f6165e9f485740ff84c3c15e79b6e8ad3985",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "src/models/glm53/session_matrix.c",
+      "git_status": "??",
+      "sha256": "aa60fb937b20a68abcbd84f987ea2aca8f02622f4a68772048f2503c53c2eb19",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "src/models/glm53/session_mtp.c",
+      "git_status": "??",
+      "sha256": "4035ca54a46b2c6c0bed99c62bcd585894380e304f144124c0b356257680362c",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "src/models/glm53/session_ops.h",
+      "git_status": "??",
+      "sha256": "8df2002e6a62b095e989d53941b6f75b05cbc418c562d2286ad27d6602c3bb57",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "src/models/glm53/session_prefill.c",
+      "git_status": "??",
+      "sha256": "b4a178bb7f6946811a17ef775e5c79e6b43e8371340c5d16147557cf7cbb9169",
+      "gate_items": [
+        "5a.1"
+      ],
+      "remaining": "GLM execution source split and related documentation."
+    },
+    {
+      "path": "src/models/qwen35_split.c",
+      "git_status": "??",
+      "sha256": "45e07e47ab1029db9469290069a0d37d7b7c5afb08c82f25969cd445955b11a2",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "src/models/qwen35_split.h",
+      "git_status": "??",
+      "sha256": "d4f806d1bd91121d3a955a50a7707dab7aa8b94be46c4cf6dded01d4307131e0",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "src/models/qwen_matrix.c",
+      "git_status": "??",
+      "sha256": "69ac45d69543b11527548b38858c30303612e37e9d9f603a061422f1f6df4fef",
+      "gate_items": [
+        "0b.1"
+      ],
+      "remaining": "Binding and actual launcher reconciliation."
+    },
+    {
+      "path": "src/models/qwen_tokenizer.c",
+      "git_status": "??",
+      "sha256": "35b33ba623ef429bb281169cae88d41cc2e92e96543809c5426e12b5e3911e28",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "tests/q2_attention_dense_sparse.hip",
+      "git_status": "??",
+      "sha256": "9f9ea990b59573dbcd069d0c030c68cf430f2419cd848959dfdbe0fc196f78f7",
+      "gate_items": [
+        "N1"
+      ],
+      "remaining": "Unselected numerical diagnostic; no product promotion."
+    },
+    {
+      "path": "tests/qwen_tokenizer_test.py",
+      "git_status": "??",
+      "sha256": "5d16e0ea15e6d84871c9f523a7cb8dcbd7106a5ccb36f4f90d722d323285af1a",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "tests/test_http_pending_write.py",
+      "git_status": "??",
+      "sha256": "4418f06a63336eac7200dc1432c22c6d6e06f376494700c73570623f5e37abad",
+      "gate_items": [
+        "1.1",
+        "2.1"
+      ],
+      "remaining": "HTTP/private lifecycle boundaries and acceptance."
+    },
+    {
+      "path": "tests/test_qwen35_split.c",
+      "git_status": "??",
+      "sha256": "830f009b8e46184bc118940176f0e324e559f90a02765cd75a2bc5eb97a7ffdf",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "tests/test_qwen_matrix.c",
+      "git_status": "??",
+      "sha256": "b08c8a751ca44c77624bdc3aa17eaddbe9f40c3fa537f6fc6b9bbc040c8286ab",
+      "gate_items": [
+        "0b.1"
+      ],
+      "remaining": "Binding and actual launcher reconciliation."
+    },
+    {
+      "path": "tests/test_qwen_tokenizer.c",
+      "git_status": "??",
+      "sha256": "a6885eebcbda6e4265de0f233f46bbd303ba0308c630f61c914a392a2f013b7e",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    },
+    {
+      "path": "tests/test_qwen_tokenizer_oracle.cpp",
+      "git_status": "??",
+      "sha256": "50d8aa442210b52508c514586d187d3f88eb47e57750792b8d00084a92f35b39",
+      "gate_items": [
+        "6.1"
+      ],
+      "remaining": "Owned text path; selection and supported scope still pending."
+    }
+  ]
+}

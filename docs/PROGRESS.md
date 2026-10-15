@@ -10941,3 +10941,22 @@ Both .157 windows have complete owned closure and external verification.
 Unfinished tokenizer, client parity, HTTP and provider work stays separate.
 The next delivery is shared client/lifecycle acceptance (3/1/2). Local develop
 integration is authorized at each completed phase; no push is authorized.
+
+
+### 2026-10-15: phase 4 integration and remaining-work checkpoint
+
+Source-verified core commit: `0ddfbcd8f18f04571cdf49f51036233d887d9074`.
+The attempted local merge into develop encountered 43 conflicts involving
+concurrent core/preparation accounting, reasoning metadata, model-specific
+n-gram contracts and extended weight codecs. The attempt was aborted after
+retaining its inventory and patch; develop is clean at its original
+`d00352805684c8ba0b4bf16acce43b6a34768482`. No phase merge is claimed.
+
+The roadmap now separates source verification from completed integration and
+records item 4.6a–e as the immediate remaining work. Existing algorithm,
+precision, reduction and selection behavior must be preserved. The same
+roadmap expands all remaining gate IDs with concrete sources, missing work and
+exit conditions. Its versioned pending-source snapshot retains 68 deliberately
+uncommitted paths and their hashes; unfinished work was not discarded or
+smuggled into the phase commit. See the roadmap's detailed ledger and
+`validation/refactor-phase4-integration-2026-10-15.json`.
