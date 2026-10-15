@@ -162,6 +162,52 @@ class CoreBench(unittest.TestCase):
             bad=copy.deepcopy(results[1]);bad['configurations'][0]['ssd_staging_bytes']*=2
             with self.assertRaises(ValueError):REPORT['compare'](results[1],bad)
 
+    def test_state_report_retains_native_frontier_and_stop_diagnostics(self):
+        with tempfile.TemporaryDirectory(prefix='lie-state-diagnostics-') as tmp:
+            root=Path(tmp);source=root/'input.json';source.write_text(json.dumps(list(range(12))))
+            output=root/'state.jsonl'
+            command=[BINARY,'--suite','state','--model',':eos:',
+                     '--output',str(output),'--tokens-file',str(source),
+                     '--pp','5','--chunk','4','--context','128','--verify-capture']
+            run=subprocess.run(command,capture_output=True,text=True,timeout=15)
+            self.assertEqual(run.returncode,0,run.stderr)
+            data=REPORT['read_result'](output)
+            frontiers=[r for r in data['diagnostics'] if r['event']=='first_frontier']
+            stops=[r for r in data['diagnostics'] if r['event']=='decode_stop']
+            self.assertEqual(len(frontiers),9)
+            self.assertEqual(len(stops),9)
+            self.assertEqual({r['arm'] for r in frontiers},{'fresh','restore','capture_only'})
+            self.assertTrue(all(r['top_logits'][0]['token']==255 and
+                                r['top_logits'][0]['is_stop'] is True for r in frontiers))
+            self.assertTrue(all(r['terminal_token']==255 and r['result_token']==-1 and
+                                r['step']==7 and r['emitted']==0 for r in stops))
+            self.assertEqual(len(data['pairs']),3)
+            rows=[json.loads(line) for line in output.read_text().splitlines()]
+            broken=root/'broken.jsonl'
+            def rejected(changed):
+                broken.write_text(''.join(json.dumps(row)+'\n' for row in changed))
+                with self.assertRaises(ValueError):REPORT['read_result'](broken)
+            for update in ({'pair':True},{'arm':'unknown'},{'full_logits_sha256':'x'*64}):
+                changed=copy.deepcopy(rows)
+                next(r for r in changed if r['event']=='first_frontier').update(update)
+                rejected(changed)
+            changed=copy.deepcopy(rows)
+            next(r for r in changed if r['event']=='decode_stop')['terminal_token']='255'
+            rejected(changed)
+            changed=copy.deepcopy(rows)
+            changed.insert(-1,frontiers[0])
+            rejected(changed)
+            changed=copy.deepcopy(rows)
+            changed[-1]['exit_code']=1
+            rejected(changed)
+            rejected(rows[:-1])
+            # Retained v1 files without diagnostic events stay readable.
+            legacy=[r for r in rows if r['event'] not in ('first_frontier','decode_stop')]
+            output.write_text(''.join(json.dumps(row)+'\n' for row in legacy))
+            old=REPORT['read_result'](output)
+            self.assertEqual(old['diagnostics'],[])
+            self.assertEqual(old['pairs'],data['pairs'])
+
     def test_typed_state_clone_and_suffix(self):
         with tempfile.TemporaryDirectory(prefix='lie-state-bench-') as tmp:
             root=Path(tmp);source=root/'input.json';source.write_text(json.dumps(list(range(12))))

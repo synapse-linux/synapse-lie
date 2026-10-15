@@ -787,3 +787,18 @@ borrow it, and retired before the raw bundle parent. A retirement failure
 retains the sidecar and owner for checked retry. The two joined projections
 borrow that sidecar only for decode; original F32 rates and prefill retain
 their own typed views. No State or reactive ownership changes.
+
+## Native state diagnostics and optional reports — October 15, 2026
+
+The native state qualification records bounded `first_frontier` top-logit
+observations and `decode_stop` records with the provider-observed terminal ID.
+These are diagnostics, not extra timing samples or inferred EOS outcomes.
+`tools/bench-report.py` now validates and retains them in `diagnostics`, while
+keeping the same pair accounting and failed/incomplete-run refusal. Older
+files without diagnostic events remain readable. Completed partial final
+chunks are supported by the native writer's provider/state admission; the
+optional report no longer applies a separate modulo rule. The
+[checkpoint](../development/validation/refactor-state-report-2026-10-15.json)
+records the three resolved report failures, new EOS/invalid-record checks and
+unchanged native measurement/state code. No original-model or performance
+qualification is implied.

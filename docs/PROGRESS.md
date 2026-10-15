@@ -2,6 +2,24 @@
 
 # Development progress
 
+## Optional state reader matches the native diagnostics — October 15, 2026
+
+The three recorded optional Python state-report errors are resolved. The
+reader retains and validates native first-frontier/EOS diagnostics separately
+from pair/timing records, accepts completed partial chunks already supported
+by native state admission, and still refuses malformed, failed or incomplete
+records. Historical files without diagnostics remain readable. Native state,
+numerical and benchmark sources, measurement definitions and the historical
+performance reference are unchanged.
+
+Four affected Python cases pass with normal and ASan/UBSan synthetic producers:
+RAM clone/suffix, generated frontier, SSD restart/corruption and the new EOS
+case with all nine arm frontiers/stops. The latter also rejects malformed or
+duplicate diagnostics and failed/incomplete terminals. The former 22/25 run
+and the first new EOS-case failure on the stale modulo rule remain retained.
+This is not a new full-suite or GPU result. The [checkpoint](development/validation/refactor-state-report-2026-10-15.json)
+closes the named7.1 report subtask; provider/build retirement remains open.
+
 ## Vision truncation close failures retain their cause — October 15, 2026
 
 The current vision ownership review found a missed branch: closing a prepared

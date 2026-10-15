@@ -257,8 +257,8 @@ See `evidence/refactor-phase4-integrated-delivery-20261015-r1/` and the
 **Protected unfinished work:** all 68 pending-source entries were rehashed and
 remain unchanged, including intended deletions. Their owners and next actions
 remain in the inventory and ledger below. The decoded-NUL acceptance change is
-excluded (2.2); the optional Python state's three stale-report failures remain
-7.1. GLM product compilation is not new GLM model qualification. Source presence,
+excluded (2.2); the optional Python state's three stale-report failures are
+retained historically and resolved in the 7.1 checkpoint below. GLM product compilation is not new GLM model qualification. Source presence,
 focused checks, original-model qualification and merge status remain distinct.
 
 ### 0 / 0a / 0b — inventory and binding
@@ -509,13 +509,17 @@ focused checks, original-model qualification and merge status remain distinct.
   duplicate recipes only after 5a/6 acceptance. Keep MIT provenance for copied
   numerical code. Exit: each feature has one build/source owner and no stale
   Gufo product dependency; HIP/CUDA C++ remains only where required.
-  The optional Python state-report oracle is also stale: the unchanged
-  `tools/state-bench.c` emits `first_frontier` diagnostics, but
-  `tools/bench-report.py:read_state_result` requires the older exact event
-  sequence. The integration's optional Python run passed 22/25 cases and
-  failed three state cases; the native benchmark contract passed. Reconcile
-  or retire this duplicate oracle against the native report without changing
-  the authoritative measurement protocol or silently discarding diagnostics.
+  The optional Python state-reader drift is resolved in the
+  [checkpoint](validation/refactor-state-report-2026-10-15.json): current native
+  frontier/EOS diagnostics are validated and retained separately from pair
+  timing records. The obsolete partial-chunk modulo refusal was also removed;
+  native provider/state admission remains authoritative. Four affected cases
+  pass with normal and ASan/UBSan synthetic producers, including the three
+  previously failing RAM/generated/SSD report tests. Historical files remain
+  readable; malformed diagnostics and failed/incomplete runs still refuse.
+  The prior 22/25 suite and the newly exposed alignment failure remain saved.
+  Native state/benchmark/numerical sources and the performance reference are
+  unchanged. This resolves that subtask, not Gufo build retirement or7.1.
   Remaining: after dependency retirement, remove only unreachable product
   sources/flags/links and duplicate build declarations; keep numerical licenses.
   The current provider receipt also includes the transitional adapter's broad
@@ -524,10 +528,10 @@ focused checks, original-model qualification and merge status remain distinct.
   avoided a numerical rebuild without weakening the verifier. Remove that
   build coupling with the actual adapter/provider retirement, rather than
   regenerating unchanged numerical archives for unrelated host boundaries.
-  Reconcile the three retained Python report errors against the native state
-  contract, preserving first_frontier diagnostics and the failed receipt. Check
-  root/standalone compositions and client build identities without changing the
-  benchmark reference or reporting schema merely to make a test pass.
+  Reuse the completed optional state-reader check unless affected source
+  changes. Check root/standalone compositions and client build identities at
+  delivery boundaries without changing the benchmark reference or accepting
+  failed/incomplete records merely to make a test pass.
 - **7.2 — open:** reconcile README, ABI/state/metrics/provenance and feature
   matrix with actual defaults and supported paths. Record final phase commits
   and local merges. No push or publication is implied.
