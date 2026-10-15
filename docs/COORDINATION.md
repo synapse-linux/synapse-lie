@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## Resident C1 delivery windows closed — October15,2026
+
+Original plain-Qwen AR C1 native/HTTP plan c8766e1e passes review and49 hashes:
+strong3703effff0b584ce2ce337b6cb3294124be991d2b1e57860820586aff38a0c95,
+releaseb6b40247ea809a8344677c9f18812bebc9aef87b62b87febfb97609ff6ef0355.
+Historical-reference guard8ff63996 passes; strong3c54acba16163834809c70291be0dbbad54b3fd04f2fb2cc684084eb8a986554,
+release414552781ce0a08cf900a529d915b28ce9f50ec83854c373fd38092707831d1c.
+One separate old/current diagnostic6506f4a4 follows the lower6K sample:
+strong6a034d5ce644e39cc4458c332d54d1cee58925a660bbfd5e98ce90db5beb5923,
+release7d1814f28e99b698d35e30655936be016f0ae7b3e3154b5605ad7b06e22d3d18.
+All independent closure checks pass two empty owned/KFD scans, free ports and
+unchanged model metadata. Five locks remain explicitly owner-waived. All first
+failed harness/probe attempts remain preserved. No owned job, FD, lease, waiter,
+reservation or future grant remains; no further window is implied.
+
 ## Native text tokenizer window closed — October15,2026
 
 `lie-refactor-client-parity-tokenizer-20261015-r2`, frozen plan

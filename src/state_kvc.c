@@ -5,7 +5,6 @@
 #include "state_kvc.h"
 #include "state_internal.h"
 #include "kvc_internal.h"
-#include "cache_session.h"
 #include <errno.h>
 #include <openssl/evp.h>
 #include <stdlib.h>
@@ -14,7 +13,7 @@
 #include <unistd.h>
 #define FOOTER 192u
 #define SECTION 64u
-typedef struct {unsigned char h[52],f[FOOTER];uint64_t size,payload,aux,text,client,table;unsigned session_bytes;char session_sha[41];} frame;
+typedef struct {unsigned char h[52],f[FOOTER];uint64_t size,payload,aux,text,client,table;} frame;
 static bool stopped(const atomic_bool *c){return c&&atomic_load(c);}
 static bool io(int fd,void *p,size_t n,uint64_t offset,bool write,const atomic_bool *c,EVP_MD_CTX *hash){
     unsigned char *at=p;
@@ -39,11 +38,11 @@ static bool inspect(int fd,const lie_state_identity *id,frame *r){
        !io(fd,r->h,52,0,false,NULL,NULL)||!io(fd,r->f,FOOTER,r->size-FOOTER,false,NULL,NULL))return false;
     const unsigned char *h=r->h,*f=r->f;unsigned q=h[4];
     if(memcmp(h,"KVC\1",4)||h[20]!=2||(q!=2&&q!=4&&q!=5&&q!=6&&q!=8)||
-       !kvc_u32(h+8)||kvc_u32(h+8)>kvc_u32(h+16)||h[5]>LIE_CACHE_AGENT_SESSION||(h[6]&~31u)||
+       !kvc_u32(h+8)||kvc_u32(h+8)>kvc_u32(h+16)||h[5]>LIE_CACHE_AGENT_SESSION||(h[6]&~15u)||
        memcmp(f,"LIEKVC1",8)||(kvc_u32(f+8)!=1&&kvc_u32(f+8)!=2)||kvc_u32(f+12)!=FOOTER||
        memcmp(f+32,id->bytes,32)||!kvc_u32(f+16)||!kvc_u32(f+20)||
        !kvc_u32(f+24)||kvc_u32(f+24)>LIE_STATE_MAX_SECTIONS||kvc_u32(f+28)!=LIE_STATE_ABI)return false;
-    if(h[21]>LIE_CACHE_RETENTION_STABLE_PREFIX||h[22]||h[23])return false;
+    for(unsigned i=21;i<24;++i)if(h[i])return false;
     r->aux=0;
     if(kvc_u32(f+8)==1){for(unsigned i=176;i<FOOTER;++i)if(f[i])return false;}
     else{
@@ -52,22 +51,16 @@ static bool inspect(int fd,const lie_state_identity *id,frame *r){
     }
     r->text=kvc_u32(h+48);r->payload=kvc_u64(h+40);r->client=kvc_u64(f+128);
     uint64_t table=(uint64_t)kvc_u32(f+24)*SECTION;
-    if(r->text>LIE_CACHE_TEXT_MAX||!r->payload||r->payload>SIZE_MAX||r->client>LIE_CACHE_TRAILER_MAX+LIE_CACHE_SESSION_SECTION_BYTES||
+    if(r->text>LIE_CACHE_TEXT_MAX||!r->payload||r->payload>SIZE_MAX||r->client>LIE_CACHE_TRAILER_MAX||
        r->payload>SIZE_MAX-r->aux||r->payload!=kvc_u64(f+136)||r->size<52+FOOTER+table+r->text+r->client||
        r->size-52-FOOTER-table-r->text-r->client!=r->payload+r->aux)return false;
-    r->session_bytes=(h[6]&16u)?LIE_CACHE_SESSION_SECTION_BYTES:0;
-    r->session_sha[0]=0;
-    if(r->client<r->session_bytes||r->client-r->session_bytes>LIE_CACHE_TRAILER_MAX)return false;
-    if(r->session_bytes){unsigned char b[LIE_CACHE_SESSION_SECTION_BYTES];
-        if(!io(fd,b,sizeof(b),52+r->text+r->payload,false,NULL,NULL)||!lie_cache_session_decode(b,r->session_sha))return false;
-    }
     r->table=52+r->text+r->payload+r->client+r->aux;return true;
 }
 uint64_t lie_state_kvc_bytes(const lie_state *s,const lie_cache_metadata *m){
     uint64_t model,aux;
     if(!s||!lie_state_kvc_parts(&s->layout,&model,&aux)||model+aux!=s->payload_bytes||s->codec||s->storage_bytes!=s->payload_bytes||
        (m&&!lie_cache_metadata_valid(m)))return UINT64_MAX;
-    uint64_t overhead=52+FOOTER+(uint64_t)s->layout.section_count*SECTION+(m?m->text_bytes+m->trailer_bytes+(m->session_sha[0]?LIE_CACHE_SESSION_SECTION_BYTES:0):0);
+    uint64_t overhead=52+FOOTER+(uint64_t)s->layout.section_count*SECTION+(m?m->text_bytes+m->trailer_bytes:0);
     return s->payload_bytes>UINT64_MAX-overhead?UINT64_MAX:s->payload_bytes+overhead;
 }
 static void encode(unsigned char b[SECTION],const lie_state_section *s){
@@ -91,13 +84,13 @@ bool lie_state_kvc_write(int fd,const lie_state_identity *id,const lie_state *s,
        lie_state_kvc_bytes(s,m)>INT64_MAX)return false;
     unsigned char h[52]={0},f[FOOTER]={0},b[SECTION];
     memcpy(h,"KVC\1",4);h[4]=(uint8_t)s->layout.quant_bits;h[5]=(uint8_t)m->reason;
-    h[6]=(uint8_t)(m->flags|(m->session_sha[0]?16u:0));h[21]=(uint8_t)m->retention;h[7]=(uint8_t)s->layout.model_id;h[20]=2;
+    h[6]=(uint8_t)m->flags;h[7]=(uint8_t)s->layout.model_id;h[20]=2;
     kvc_put32(h+8,s->layout.token_count);kvc_put32(h+12,m->hits);kvc_put32(h+16,s->layout.context_tokens);
     kvc_put64(h+24,m->created_at);kvc_put64(h+32,m->last_used);kvc_put64(h+40,payload);kvc_put32(h+48,(uint32_t)m->text_bytes);
     memcpy(f,"LIEKVC1",8);kvc_put32(f+8,aux?2:1);kvc_put32(f+12,FOOTER);kvc_put32(f+16,s->layout.representation_version);
     kvc_put32(f+20,s->layout.prefill_chunk);kvc_put32(f+24,s->layout.section_count);kvc_put32(f+28,LIE_STATE_ABI);
     memcpy(f+32,id->bytes,32);for(unsigned i=0;i<8;++i)kvc_put32(f+96+4*i,s->layout.model_data[i]);
-    kvc_put64(f+128,m->trailer_bytes+(m->session_sha[0]?LIE_CACHE_SESSION_SECTION_BYTES:0));kvc_put64(f+136,payload);
+    kvc_put64(f+128,m->trailer_bytes);kvc_put64(f+136,payload);
     if(aux){kvc_put64(f+176,aux);kvc_put32(f+184,LIE_STATE_KVC_AUX);}
     unsigned char scope[32];char key[65];if(!lie_state_cache_scope(s,scope)||!lie_state_scoped_prefix_key(id,lie_state_tokens(s),s->layout.token_count,scope,key))return false;
     for(unsigned i=0;i<32;++i){unsigned hi=(unsigned)(key[2*i]<='9'?key[2*i]-'0':key[2*i]-'a'+10);
@@ -107,8 +100,6 @@ bool lie_state_kvc_write(int fd,const lie_state_identity *id,const lie_state *s,
     uint64_t at=52;
     ok=ok&&io(fd,(void *)m->text,m->text_bytes,at,true,c,hash);at+=m->text_bytes;
     ok=ok&&io(fd,(void *)s->payload,(size_t)payload,at,true,c,hash);at+=payload;
-    if(m->session_sha[0]){unsigned char section[LIE_CACHE_SESSION_SECTION_BYTES];lie_cache_session_encode(section,m->session_sha);
-        ok=ok&&io(fd,section,sizeof(section),at,true,c,hash);at+=sizeof(section);}
     ok=ok&&io(fd,(void *)m->trailer,m->trailer_bytes,at,true,c,hash);at+=m->trailer_bytes;
     ok=ok&&io(fd,(void *)(s->payload+payload),(size_t)aux,at,true,c,hash);at+=aux;
     for(unsigned i=0;ok&&i<s->layout.section_count;++i){encode(b,&s->layout.sections[i]);ok=io(fd,b,SECTION,at,true,c,hash);at+=SECTION;}
@@ -153,14 +144,12 @@ bool lie_state_kvc_metadata(int fd,const lie_state_identity *id,uint64_t budget,
     if(!out)return false;
     memset(out,0,sizeof(*out));frame r;
     if(!inspect(fd,id,&r)||r.text+r.client+(r.text?1:0)>budget)return false;
-    uint64_t client=r.client-r.session_bytes;
-    char *text=r.text?malloc((size_t)r.text+1):NULL;void *trailer=client?malloc((size_t)client):NULL;
-    if((r.text&&!text)||(client&&!trailer)||!io(fd,text,(size_t)r.text,52,false,NULL,NULL)||
-       !io(fd,trailer,(size_t)client,52+r.text+r.payload+r.session_bytes,false,NULL,NULL)){free(text);free(trailer);return false;}
+    char *text=r.text?malloc((size_t)r.text+1):NULL;void *trailer=r.client?malloc((size_t)r.client):NULL;
+    if((r.text&&!text)||(r.client&&!trailer)||!io(fd,text,(size_t)r.text,52,false,NULL,NULL)||
+       !io(fd,trailer,(size_t)r.client,52+r.text+r.payload,false,NULL,NULL)){free(text);free(trailer);return false;}
     if(text)text[r.text]=0;
-    *out=(lie_cache_metadata){.text=text,.text_bytes=(size_t)r.text,.trailer=trailer,.trailer_bytes=(size_t)client,
-        .reason=r.h[5],.flags=r.h[6]&15u,.retention=r.h[21],.hits=kvc_u32(r.h+12),.created_at=kvc_u64(r.h+24),.last_used=kvc_u64(r.h+32)};
-    memcpy(out->session_sha,r.session_sha,sizeof(out->session_sha));
+    *out=(lie_cache_metadata){.text=text,.text_bytes=(size_t)r.text,.trailer=trailer,.trailer_bytes=(size_t)r.client,
+        .reason=r.h[5],.flags=r.h[6],.hits=kvc_u32(r.h+12),.created_at=kvc_u64(r.h+24),.last_used=kvc_u64(r.h+32)};
     return true;
 }
 bool lie_state_kvc_touch(int fd,const lie_state_identity *id,uint32_t hits,uint64_t last){

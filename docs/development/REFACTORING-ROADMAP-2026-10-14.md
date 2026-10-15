@@ -89,31 +89,38 @@ is delivered only after its local develop integration and acceptance checks.
 | 6 — retire Gufo | Open. Product execution still depends on Gufo. | Replace remaining reader/model/session/forward/sampling/template/state/vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
 | 7 — build/public contracts | Open. Obsolete dependencies/options cannot yet all be removed. | One source owner per target/feature, no stale product Gufo link, generic core headers free of family/upstream types; README, ABI, state, metrics and provenance match the delivered product. |
 
-## Requested header/cache extension (1.1 / 3.1 / 5.1 / 7.2)
+## Resident-session correction (3.1 / 5.1 / 7.2)
 
-**Delivered and locally merged in `16d986bf`; no push.** The accepted feature
-and merge trees are identical. This closes this explicit extension only.
+**Plain-AR C1 slice qualified; local integration pending. Full upstream parity remains open.** The owner withdrew the custom fork headers and
+priority policy on October15. Their former delivery `16d986bf` and
+[receipt](validation/refactor-http-headers-2026-10-15.json) remain historical.
+The replacement is common-core resident KV reuse, including C1, following the
+ordinary upstream lifetime without a custom header. Source removes header,
+provenance and priority fields; request ABI13 prevents mixing layouts.
 
-The owner requested the DS4 session/origin headers and refactoring of touched
-sections. This is an explicit feature extension of the delivered HTTP/cache
-contracts, not a numerical algorithm change or a replacement roadmap.
-One C17 fragmented-header owner feeds both Chat and Responses; fixed metadata
-is copied into the shared core, RAM and SSD. One pressure selector owns optional
-session-window/retention-class behavior for both cache tiers; legacy defaults,
-cache compatibility and immutable sequence ownership are preserved.
+Implemented: bounded active/idle ownership; complete physical-prefix and safe
+text-prefix reuse; per-request sampler/grammar/EOS reset; RAM/SSD fallback;
+old-consumer cancellation isolation; eviction and shutdown close-error handling.
+The initial strong binding is Qwen plain AR; unsupported feature/provider
+combinations keep their prior lifecycle. Normal and sanitizer fixture evidence
+lives under `evidence/refactor-resident-sessions-20261015/`.
 
-Implementation,13 normal and13 ASan/UBSan contracts pass. The single
-end-of-delivery unchanged historical Q2 guard and64 accepted-source ID/full-logit
-comparisons pass (plan7a7aa0d6). PP means2/4/6/8K are1591.035/1510.386/1476.143/
-1482.985, TG27.964/27.959/28.000/27.967; a slower6K sample remains recorded.
-Both8K candidates return to the prior accepted range. No header-caused speedup
-or proven zero regression is claimed; earlier decreases are not erased.
-This functional header/native-text slice is locally integrated with those timing
-limits; it does not close the remaining engine roadmap.
-The [receipt](validation/refactor-http-headers-2026-10-15.json) binds checks and limits. Full Gufo/model/vision retirement and the nine remaining
-stable IDs below are still open. No completed numerical/quality gate is inferred
-from header tests. See [HTTP](../reference/HTTP.md#request-headers-and-session-provenance)
-and [state](../reference/STATE.md#session-provenance-and-retention) contracts.
+Original Qwen C1 native/HTTP checks pass without custom headers or host/disk
+cache (plan c8766e1e;49 verified artifacts). Native hot history381+4 new tokens;
+HTTP21+20. Eleven distinct normal and sanitizer tests pass. The unchanged
+historical2/4/6/8K guard passes saved behavior checks; PP1590.714/1510.042/
+1389.657/1482.802. Lower6K triggered one paired old/current diagnostic:6K
+1446.130/1447.811, within old-arm spread1398.050..1494.210. No causal regression
+or speedup is established; absolute6K variability remains open. Evidence and
+limits: [receipt](validation/refactor-resident-sessions-2026-10-15.json).
+
+Detailed remaining5.1 acceptance conditions: live visible-transcript/tool-ID
+mapping; supported memory rewind; vision/MTP/steering residency; native GLM
+binding; exact cold-anchor/cold_max policy alignment (current LIE additionally
+trims/aligns a selected anchor and caps overlong prompts, while pinned upstream
+keeps the anchor and gates capture by full length). These are not closed by
+plain-prefix fixtures. Preserve existing algorithms until that policy change
+has its own qualification. The nine existing architectural items remain.
 
 ## Current delivery: shared clients and HTTP (3/1/2)
 

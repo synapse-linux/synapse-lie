@@ -55,7 +55,7 @@ static void unsupported_prefix_cache(void) {
     assert(snprintf(store,sizeof(store),"%s/store",directory)<(int)sizeof(store));
     for(unsigned disk=0;disk<2;++disk){
         lie_core_options options={.model_path="literal-mock-only",.context=128,.chunk=2,.max_active=1};
-        if(disk)options.ssd=(lie_store_options){.directory=store,.quota_bytes=1024*1024,.staging_bytes=65536};
+        if(disk)options.ssd=(lie_store_options){store,1024*1024,65536};
         else options.prefix_cache_bytes=65536;
         unsigned before_opens=opens,before_steps=steps;
         lie_core *core=lie_core_create(&options);assert(core);wait_core(core,LIE_FAILED);

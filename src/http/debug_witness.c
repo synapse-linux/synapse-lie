@@ -111,6 +111,7 @@ void lie_http_debug_request_end(connection *c) {
     json_object_object_add(record, #name, json_object_new_uint64(info.name))
     WITNESS_FIELD(prompt_tokens);
     WITNESS_FIELD(cached_tokens);
+    WITNESS_FIELD(live_cached_tokens);
     WITNESS_FIELD(output_tokens);
     WITNESS_FIELD(output_token_limit);
     WITNESS_FIELD(reasoning_tokens);

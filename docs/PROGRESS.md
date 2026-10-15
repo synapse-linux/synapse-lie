@@ -2,7 +2,67 @@
 
 # Development progress
 
-## October 15 — owner-fork header and shared KV provenance extension
+## October15 — withdraw fork headers; restore ordinary resident C1 ownership
+
+The latest owner instruction withdraws the three fork headers, session
+provenance/retention fields and `--kv-cache-priority`. Their earlier receipt
+below remains historical. Current source adds common C17 active/idle slot
+ownership and an optional provider request-rebind contract, preserving physical
+history and resetting request-local policies. Qwen plain AR is the initial
+binding. Direct bench and HTTP share the same owner; no numerical kernel or
+algorithm changes. Request ABI13 deliberately replaces the withdrawn ABI12.
+
+C1 continuation, A/B/A RAM recovery, two idle histories, noncanonical BPE text
+rebasing, request policy reset, old-consumer cancellation isolation and idle
+close failures pass synthetic fixtures. Ten focused normal and ten sanitizer
+owner/cache/configuration tests pass. The broader sanitizer selection also exposed a
+pre-existing miswired `cache-policy-original-cpu` oracle: it invokes the DS4
+policy fixture with `--trace` but expects a TensorFold decoder trace. Its
+JSONDecodeError and actual exit8 are retained; it is not a residency failure or
+a passed oracle. This delivery does not modify the Spark owner's trace work.
+An invalid new-test submit pointer and a mistyped optional build target were
+corrected; first failed commands remain under evidence.
+
+The r1 original-model harness stopped before admission because its retained
+stage inventory rejected the new probe inputs; no GPU work started. r2 executed
+one cold Qwen request but the probe incorrectly treated CLOSED returned by a
+post-retirement credit request as a task failure. Its failed result, 14 verified
+artifacts and successful independent retirement/release are retained. The probe
+now drains the terminal after CLOSED, with a zero-delay synthetic producer
+fixture passing normally and under ASan/UBSan. No engine algorithm or sampler
+fix was needed for this harness defect.
+
+Original Qwen plain-AR C1 qualification now passes native and HTTP without
+custom headers, RAM or SSD. Native continuation keeps381 physical tokens and
+prefills4; HTTP continuation keeps21 and prefills20. An incompatible conversation
+is cold. Frozen plan c8766e1e, independent review and49 collected hashes pass;
+owned retirement/release/external verification passed. Eleven distinct normal
+and eleven ASan/UBSan tests pass, counting the new probe consumer once.
+
+The authoritative historical-reference delivery guard passes execution,
+collection, review and64 saved-ID/full-logit comparisons (plan8ff63996).
+Candidate2/4/6/8K PP means are1590.714/1510.042/1389.657/1482.802, TG around28.
+The lower6K point triggered one separate before/after diagnostic with the sealed
+previous LIE build, preserving the authoritative reference. It passes all16
+cross-arm ID/full-logit comparisons and64 saved-source comparisons. New6K is
+1447.811 vs old1446.130 (+0.116%, within old1398.050..1494.210 spread). Other PP
+means old/new:2K1590.021/1592.644,4K1509.707/1511.120,8K1485.401/1484.911.
+No causal regression or speedup is demonstrated; absolute6K variability remains
+unexplained. Both windows have clean independent retirement/release checks.
+The first guard attempt had a stale internal destination and stopped before
+admission/stage; its two empty scans and unchanged registry remain recorded.
+
+Upstream-only audit at fc80bd69 confirms stable cold chat anchors and a2x
+anchor-reason retention factor. These pre-existing C17 mechanisms remain.
+A separate pre-existing parity gap is now explicit in5.1: LIE trims/aligns an
+already chosen chat anchor and caps overlong cold prompts; pinned upstream
+keeps the anchor itself and gates cold capture by full prompt length. This
+policy alignment is not silently folded into a behavior-preserving refactor.
+Visible-history/tool-ID mappings, rewind and non-AR feature residency remain
+open. See the [receipt](development/validation/refactor-resident-sessions-2026-10-15.json).
+No full upstream session parity or model-quality qualification is claimed.
+
+## October 15 — historical owner-fork header extension (withdrawn by later instruction)
 
 The priority option and reference behavior belong to the repository owner's
 antirez/DS4 fork, not official antirez upstream. The explicitly requested

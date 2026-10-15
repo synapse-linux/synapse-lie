@@ -169,7 +169,6 @@ static json_object *executor_json(const lie_worker_info *i) {
 }
 static json_object *prefix_cache_json(const lie_prefix_cache_info *i,const lie_store_info *ssd,const lie_cache_policy *p) {
     json_object *o=json_object_new_object();
-    json_object_object_add(o,"priority",json_object_new_string(p->prioritize_retention?"multiagent":"none"));
     json_object_object_add(o,"kind",json_object_new_string("ram-prefix-checkpoints"));
     json_object_object_add(o,"enabled",json_object_new_boolean(i->budget_bytes!=0));
     json_object_object_add(o,"ssd_enabled",json_object_new_boolean(ssd->enabled));

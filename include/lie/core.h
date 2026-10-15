@@ -23,7 +23,7 @@
 #define LIE_CORE_DEFAULT_OUTPUT 16384u
 #define LIE_CORE_TOKEN_BYTES 256u
 #define LIE_CORE_INPUT_BYTES (32u * 1024u * 1024u)
-#define LIE_CORE_REQUEST_ABI 12u
+#define LIE_CORE_REQUEST_ABI 13u
 #define LIE_STOP_MAX 4u
 #define LIE_STOP_BYTES 256u
 #define LIE_PREFIX_CACHE_DEFAULT_BYTES (UINT64_C(4) * 1024u * 1024u * 1024u)
@@ -198,6 +198,7 @@ typedef struct {
     uint64_t prefill_ns, decode_ns;
     unsigned cached_tokens;
     uint64_t cache_capture_ns, cache_restore_ns;
+    unsigned live_cached_tokens; /* Resident GPU prefix, no snapshot upload. */
     unsigned ssd_cached_tokens;
     uint64_t ssd_read_ns; /* File read/validation, excludes owner GPU upload. */
     char error[256];

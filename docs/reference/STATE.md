@@ -16,65 +16,64 @@ The [state-boundary checkpoint](../development/validation/refactor-state-boundar
 verifies those refusals and 14 normal/sanitizer state contracts. These CPU
 fixtures do not establish original-model restore or vision correctness.
 
-## Session provenance and retention
+## Resident GPU sessions
 
-`lie_cache_metadata` owns a fixed retention class and an optional 40-character
-lower-case SHA-1 session digest. Core submission, RAM checkpoint capture,
-asynchronous SSD admission, restored metadata and stored request copies use the
-same contract. Identity is advisory provenance, separate from tokens and the
-model/numerical/media/steering scope. An independent live sequence restores
-immutable bytes; a shared session identifier never aliases mutable GPU state.
+The common C17 owner keeps completed, valid device sequences in a bounded idle
+pool. `max_active` bounds active plus idle device sessions; at C1 there is one
+slot, not one allocation per request. An idle compatible slot is selected
+before RAM/SSD lookup. The complete saved physical history must prefix the new
+prompt. The existing bounded text-prefix rebase can preserve noncanonical
+sampled BPE history when decoded bytes and control-token framing agree. Only
+the new suffix is prefetched. Reused tokens count in `cached_tokens` and
+`live_cached_tokens`; no snapshot upload time is fabricated.
 
-`--kv-cache-priority multiagent` originates in the repository owner's
-antirez/DS4 fork; it is not an official antirez upstream feature. LIE independently
-implements compatibility with that extension.
+An active sequence belongs to exactly one job. Retirement detaches it under
+the cancellation gate before making it idle. Old consumers keep their immutable
+input/output witnesses and cannot cancel the next request. A provider-owned
+request reset preserves KV/logits while resetting sampler, grammar, EOS,
+forced-token and request-policy state. The first inference closes its
+configuration window. Cancellation, failure, incompatible scope and shutdown
+never publish an unsafe idle slot. Idle close failures remain backend errors.
+All idle sequences close before their model closes.
 
-Both server and core bench accept `--kv-cache-priority none|multiagent` through
-one C17 policy parser. The default is `none`, preserving ordinary utility/LRU
-selection. YAML uses `kv_cache.policy.prioritize_retention: true|false`.
-Resolved configuration, bench identity and Actuator cache telemetry report the
-selected priority. Metadata is retained even when the pressure preference is off.
+Selection prefers the longest reusable history. When a new allocation needs
+room, it closes the oldest slot idle more than one hour, otherwise the smallest
+checkpoint. Compatible stale state remains reusable. At C1, alternating A/B
+cannot keep two GPU contexts: admitted finish checkpoints allow A to return
+through RAM/SSD after B. With storage disabled, incompatible history is cold.
+No custom session header, identity hash or owner-fork pressure class is used.
 
-With `multiagent`, selection under pressure prefers background, legacy,
-foreground and stable-prefix entries in that order, subject to the incoming
-class. Background admission may fall back to oldest foreground checkpoints, but
-cannot displace legacy or stable prefixes merely because its class is drained.
-A deduplicated checkpoint can be promoted to a more durable class, not demoted.
-The current capture's session digest becomes its provenance; it is not a list of
-all historical consumers of a shared checkpoint.
+The initial strong provider binding is plain Qwen AR. Vision, MTP, steering,
+request-supplied visible-text metadata and providers without the optional
+`lie/live_session.h` capability retain the qualified fresh lifecycle. This
+binding does not implement upstream memory rewind, tool-output-only live
+routing, or the mapping from omitted hidden reasoning/canonicalized tool
+transcripts to retained physical history. Such histories safely miss and use
+normal full-history/cached preparation; do not claim complete upstream session
+feature parity. The standard upstream single-slot lifetime is the reference:
+[`antirez/ds4@fc80bd69` server documentation](https://github.com/antirez/ds4/blob/fc80bd695da76ee14bcb86820bf900a5cdfda806/docs/SERVER.md).
 
-Before ordinary class selection, existing foreground/background checkpoints of
-a session whose cumulative token count exceeds the incoming context capacity
-prefer their globally oldest eligible checkpoint. Stable prefixes do not count.
-Totals are recomputed after each eviction and do not include the incoming
-checkpoint. This is a pressure-only preference, not an eager per-session quota:
-entries remain available while the byte budget has room. Existing pinned restore
-and prompt-protection rules still exclude their records from victim selection.
-RAM and SSD call the same C17 selector; the RAM preference extends the owner fork's disk
-policy consistently to LIE's host checkpoints. A protected optional write counts
-as skipped, while actual filesystem failures remain errors.
+### Stable prefixes and retention utility
 
-Native aligned checkpoints retain legacy `LIECACH1` metadata readability.
-Records with provenance/retention use `LIECACH2`: the same 64-byte metadata
-header, retention at byte48, optional extension length at byte52, followed by a
-44-byte `KSI` version1 section before text/trailer bytes. The digest authenticates
-these immutable fields. Old binaries cannot consume the new metadata tag;
-rebuild consumers together. Model tensor descriptors/payload and public state
-ABI2 are unchanged.
+The existing C17 cache policy selects a stable chat anchor before the first
+assistant turn and stores completed prefixes as cold checkpoints. This lets
+independent conversations with the same static system/tool scaffolding reuse
+work. Under storage pressure, utility combines decayed hits, token count and
+bytes; cold/evict/shutdown reasons receive a factor2. Superseded continued
+prefixes receive a penalty. This is cache retention policy, not agent execution
+priority. Source reference: [official pinned kvstore](https://github.com/antirez/ds4/blob/fc80bd695da76ee14bcb86820bf900a5cdfda806/ds4_kvstore.c).
 
-KVC records store the retention byte at envelope offset21 and use extension
-flag bit4 for the same 44-byte session section immediately after the model
-payload and before protocol trailers. The client-facing trailer remains separate
-and byte-exact. LIE's footer, scope and auxiliary component binding still apply;
-touching hits/time preserves provenance and does not rehash tensors. Existing
-files without the section read with empty session provenance and legacy retention.
-The session digest is not part of a numerical compatibility key.
+Presence is not full policy parity: current LIE also trims/aligns an already
+selected anchor and caps the cold checkpoint for overlong prompts. The pinned
+upstream keeps the anchor itself and gates cold capture by full prompt length.
+That existing difference remains an explicit5.1 acceptance condition. No new
+cache-selection algorithm is introduced by the resident-lifetime correction.
 
-Host fixtures cover fragmented headers, owned core copies across session
-changes, Chat/Responses-to-SSD propagation, RAM/native/KVC metadata, authenticated
-round trips, touch/restart, pressure-only session selection, stable-prefix
-protection and refusal accounting. These checks are synthetic, not
-original-weight cache-restore or numerical qualification.
+The former owner-fork header/provenance extension was withdrawn on October15.
+Its prior LIECACH2/session-section files and qualification receipts are
+historical, not this reader's metadata contract. Ordinary LIECACH1/KVC state,
+model/media/steering scopes and existing utility/pressure policy are unchanged.
+No existing cache file is modified by withdrawal.
 
 ## Matched capture and restore checks
 

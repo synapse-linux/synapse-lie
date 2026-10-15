@@ -6,7 +6,7 @@ static int parse_cache_policy(yaml_document_t *document, yaml_node_t *node,
                               lie_model_profile *profile, char *error,
                               size_t error_capacity) {
     static const char *const keys[] = {
-        "enabled", "text_prefix", "capture_finish", "prioritize_retention", "min_tokens",
+        "enabled", "text_prefix", "capture_finish", "min_tokens",
         "cold_max_tokens", "continued_interval_tokens",
         "boundary_trim_tokens", "boundary_align_tokens"};
     if (!node) return 0;
@@ -21,8 +21,6 @@ static int parse_cache_policy(yaml_document_t *document, yaml_node_t *node,
                     NULL, error, error_capacity) < 0 ||
         lie_config_scalar_bool(document, node, "capture_finish", "kv_cache.policy", &policy.capture_finish,
                     NULL, error, error_capacity) < 0) return -1;
-    if(lie_config_scalar_bool(document,node,"prioritize_retention","kv_cache.policy",
-        &policy.prioritize_retention,NULL,error,error_capacity)<0)return -1;
     struct field { const char *name; uint32_t *value; uint32_t maximum; } fields[] = {
         {"min_tokens", &policy.min_tokens, 1048576u},
         {"cold_max_tokens", &policy.cold_max_tokens, 1048576u},

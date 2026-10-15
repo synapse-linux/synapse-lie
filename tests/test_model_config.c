@@ -88,7 +88,6 @@ int main(void) {
         "  policy:\n"
         "    enabled: true\n"
         "    text_prefix: false\n"
-        "    prioritize_retention: true\n"
         "    min_tokens: 128\n"
         "generation:\n"
         "  max_output_tokens: 2048\n"
@@ -113,7 +112,6 @@ int main(void) {
     assert(config.profile.kv_cache_ram_set &&
            config.profile.kv_cache_ram_bytes == UINT64_C(64) * 1024u * 1024u);
     assert(config.profile.cache_policy_set && !config.profile.cache_policy.text_prefix);
-    assert(config.profile.cache_policy.prioritize_retention);
     assert(config.profile.max_output_tokens_set &&
            config.profile.max_output_tokens == 2048);
     assert(config.profile.thinking_mode_set &&

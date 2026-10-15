@@ -12,7 +12,6 @@ typedef struct {
     lie_prefix_entry *entries;
     unsigned capacity;
     uint64_t clock;
-    bool prioritize_retention;
     lie_prefix_cache_info info;
 } lie_prefix_cache;
 void lie_prefix_cache_init(lie_prefix_cache *,uint64_t budget);
@@ -31,8 +30,6 @@ const lie_cache_metadata *lie_prefix_cache_record(lie_prefix_cache *,const lie_s
 bool lie_prefix_cache_metadata(lie_prefix_cache *,lie_state *,const lie_cache_metadata *);
 lie_state *lie_prefix_cache_find(lie_prefix_cache *,const int32_t *,size_t);
 void lie_prefix_cache_insert(lie_prefix_cache *,lie_state *);
-/* SSD import supplies provenance before RAM eviction/allocation decisions. */
-void lie_prefix_cache_insert_ex(lie_prefix_cache *,lie_state *,const lie_cache_metadata *);
 lie_status lie_prefix_cache_restore(lie_prefix_cache *,lie_sequence *,const int32_t *,
                                     size_t tokens,uint32_t chunk,unsigned *reused,lie_error *);
 lie_status lie_prefix_cache_restore_key(lie_prefix_cache *,lie_sequence *,const int32_t *,

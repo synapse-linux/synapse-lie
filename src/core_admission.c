@@ -17,7 +17,13 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
     return result;
   lie_vision_prompt *vision = prepared.vision;
   lie_sequence *sequence = NULL;
-  lie_status rc = lie_sequence_create(w->model, &sequence, &error);
+  lie_status rc = lie_core_prepare_scope(j, vision, &error);
+  if (rc == LIE_OK && lie_core_resident_text(w,j)) {
+    j->text_complete = lie_core_cache_render_prompt(w, j);
+    j->text_lookup = j->text_complete;
+  }
+  if (rc == LIE_OK)
+    rc = lie_core_resident_acquire(w, j, &sequence, &error);
   if (rc != LIE_OK) {
     lie_status closed = lie_core_close_vision_prompt(&vision, &error);
     if (rc == LIE_BACKEND_FAILED || closed != LIE_OK)
@@ -59,15 +65,17 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
   rc=lie_core_steering_schedule_apply(j,&error);
   if(rc==LIE_OK)rc=lie_core_steering_refresh(j,&error);
   if(rc!=LIE_OK){if(rc==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);lie_core_finish_job(w,index,rc==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return LIE_PREP_FINISHED;}
-  if (w->store || ((w->options.prefix_cache_bytes || w->store) &&
-                   w->options.cache_policy.enabled &&
-                   w->options.cache_policy.text_prefix &&
-                   j->request.kind != LIE_INPUT_TOKENS)) {
+  bool resident_text = lie_core_resident_text(w,j);
+  bool snapshot_text = (w->options.prefix_cache_bytes || w->store) &&
+                       w->options.cache_policy.enabled &&
+                       w->options.cache_policy.text_prefix &&
+                       j->request.kind != LIE_INPUT_TOKENS;
+  if (!j->text_complete && (resident_text || w->store || snapshot_text)) {
     j->text_complete = lie_core_cache_render_prompt(w, j);
     j->text_lookup = !j->schedule && !j->request.image_count &&
                      j->request.kind != LIE_INPUT_TOKENS &&
-                     w->options.cache_policy.enabled &&
-                     w->options.cache_policy.text_prefix &&
+                     (resident_text || (w->options.cache_policy.enabled &&
+                                       w->options.cache_policy.text_prefix)) &&
                      (j->text_complete || j->request.cache.text_bytes);
   }
   lie_worker_signal_fd(w->notice);

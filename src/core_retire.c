@@ -103,7 +103,12 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
     }
     if (finish == LIE_FINISH_CANCEL)
       lie_sequence_cancel(sequence);
-    lie_status closed = lie_sequence_close(&sequence, &error);
+    lie_status retained = lie_core_resident_retain(w, j, &sequence, finish, &error);
+    lie_error close_error = {0};
+    lie_status closed = sequence ? lie_sequence_close(&sequence, &close_error) : LIE_OK;
+    if (closed != LIE_OK)
+      lie_core_append_lifecycle_error(&error, &close_error, "close", "sequence_close_failed");
+    if (retained != LIE_OK) closed = retained;
     if (closed != LIE_OK) {
       lie_error combined = {0};
       if (message)

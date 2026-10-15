@@ -14,9 +14,6 @@
 bool lie_http_admit_chat(struct connection *c) {
   lie_http_admission_view borrowed = lie_http_openai_admission_borrow(c);
   struct server *s = borrowed.owner;
-  if(!borrowed.headers_valid){
-    lie_http_error_response(c,500,"session_digest_failed");return false;
-  }
   if (!lie_http_backend_ready(s)) {
     lie_http_telemetry_reject(s, LIE_HTTP_REJECT_BACKEND);
     lie_http_error_response(c, 503, "backend_unavailable");
@@ -95,8 +92,6 @@ bool lie_http_admit_chat(struct connection *c) {
   }
   lie_http_stored_admission_view stored_view =
       lie_http_stored_admission_borrow(c);
-  input.cache.retention=borrowed.cache_context.retention;
-  memcpy(input.cache.session_sha,borrowed.cache_context.session_sha,sizeof(input.cache.session_sha));
   if ((request.store || request.background) &&
       !lie_http_stored_prepare(&stored_view, &request, &input,
                                &generation_policy)) {

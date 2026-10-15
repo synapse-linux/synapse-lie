@@ -676,7 +676,7 @@ if(BUILD_TESTING)
     set_tests_properties(core-prompt-real-tokenizer-fixture PROPERTIES TIMEOUT 30)
   endif()
 endif()
-add_library(lie_core STATIC src/worker.c src/core_owner_wait.c src/core_owner_schedule.c src/core_observation.c src/core_event_client.c src/core_owner_step.c src/core_owner_cache.c src/core_model_admission.c src/core_kernel_plan.c src/core_control.c src/core_cache.c src/core_retire.c src/core_decode.c src/core_decode_dispatch.c src/core_decode_validate.c src/core_decode_publish.c src/core_preparation.c src/core_prefill_execute.c src/core_admission.c src/core_sequence_configure.c src/core_prompt.c src/core_steering.c src/core_submit.c src/core_config.c src/core_clock.c src/work_clock.c src/token_loop.c src/throughput.c src/diagnostics.c src/core_input.c src/core_events.c src/generation.c src/records.c src/choices.c
+add_library(lie_core STATIC src/worker.c src/core_owner_wait.c src/core_owner_schedule.c src/core_observation.c src/core_event_client.c src/core_owner_step.c src/core_owner_cache.c src/core_model_admission.c src/core_kernel_plan.c src/core_control.c src/core_cache.c src/core_retire.c src/core_decode.c src/core_decode_dispatch.c src/core_decode_validate.c src/core_decode_publish.c src/core_preparation.c src/core_prefill_execute.c src/core_admission.c src/core_resident.c src/live_session.c src/core_sequence_configure.c src/core_prompt.c src/core_steering.c src/core_submit.c src/core_config.c src/core_clock.c src/work_clock.c src/token_loop.c src/throughput.c src/diagnostics.c src/core_input.c src/core_events.c src/generation.c src/records.c src/choices.c
   src/output_json.c src/output_schema.c src/models/qwen_output.c src/prefix_cache.c)
 target_include_directories(lie_core PUBLIC include)
 target_compile_definitions(lie_core PUBLIC LIE_DS4_CACHE_POLICY=$<BOOL:${LIE_DS4_CACHE_POLICY}>)
@@ -1369,13 +1369,6 @@ if(BUILD_TESTING)
   add_test(NAME cache-ds4-policy COMMAND test-cache-policy)
   set_tests_properties(cache-ds4-policy PROPERTIES TIMEOUT 60)
   foreach(format IN ITEMS native kvc)
-    add_executable(test-cache-session-${format} tests/test_cache_session.c tests/fake_executor.c)
-    target_link_libraries(test-cache-session-${format} PRIVATE lie_core)
-    target_compile_options(test-cache-session-${format} PRIVATE -UNDEBUG)
-    if(format STREQUAL "kvc")
-      target_compile_definitions(test-cache-session-${format} PRIVATE LIE_TEST_KVC_STATE=1)
-    endif()
-    add_test(NAME cache-session-${format} COMMAND test-cache-session-${format})
     add_executable(test-prompt-retention-${format} tests/test_prompt_retention.c tests/fake_executor.c)
     target_link_libraries(test-prompt-retention-${format} PRIVATE lie_core)
     if(format STREQUAL "kvc")
@@ -3273,6 +3266,18 @@ if(BUILD_TESTING)
   target_link_libraries(test-qwen-mlx-config PRIVATE lie_qwen_mlx_config)
   add_test(NAME qwen-mlx-config-cpu COMMAND test-qwen-mlx-config "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/qwen-mlx-config.json")
   set_tests_properties(qwen-mlx-config-cpu PROPERTIES TIMEOUT 30)
+  if(NOT LIE_CORE_ONLY)
+    add_executable(test-resident-capture tests/test_resident_capture.c tests/fake_executor.c)
+    target_link_libraries(test-resident-capture PRIVATE lie_core PkgConfig::JSON)
+    target_compile_options(test-resident-capture PRIVATE -UNDEBUG)
+    add_test(NAME resident-probe-consumer COMMAND test-resident-capture)
+    set_tests_properties(resident-probe-consumer PROPERTIES TIMEOUT 30)
+  endif()
+  add_executable(test-core-resident tests/test_core_resident.c tests/fake_executor.c)
+  target_link_libraries(test-core-resident PRIVATE lie_core)
+  target_compile_options(test-core-resident PRIVATE -UNDEBUG)
+  add_test(NAME core-resident-sessions COMMAND test-core-resident)
+  set_tests_properties(core-resident-sessions PROPERTIES TIMEOUT 30)
   add_executable(test-core tests/test_core.c tests/fake_executor.c)
   target_link_libraries(test-core PRIVATE lie_core)
   add_test(NAME core-headless-lifecycle COMMAND test-core)
@@ -3392,7 +3397,6 @@ set(LIE_SERVER_HTTP_SOURCES
   src/server.c
   src/http/server_options.c
   src/http/connection_transport.c
-  src/http/request_headers.c
   src/http/debug_witness.c
   src/http/response.c
   src/http/event_delivery.c
@@ -3490,6 +3494,8 @@ if(LIE_GUFO_RUNTIME)
   add_executable(lie-executor-bench tools/executor-bench.c)
   target_include_directories(lie-executor-bench PRIVATE include)
   target_link_libraries(lie-executor-bench PRIVATE lie_gufo PkgConfig::JSON OpenSSL::Crypto m)
+  add_executable(lie-resident-capture tools/resident-capture.c)
+  target_link_libraries(lie-resident-capture PRIVATE lie_core lie_gufo PkgConfig::JSON OpenSSL::Crypto m)
   add_executable(lie-sampling-capture tools/sampling-capture.c)
   target_include_directories(lie-sampling-capture PRIVATE include)
   target_link_libraries(lie-sampling-capture PRIVATE lie_gufo lie_core PkgConfig::JSON OpenSSL::Crypto m)
@@ -3650,12 +3656,8 @@ if(BUILD_TESTING)
   # The fixture is a different binary. It cannot be selected in the server.
   add_executable(test-synthetic-server ${LIE_SERVER_HTTP_SOURCES} tests/fake_executor.c)
   target_link_libraries(test-synthetic-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP)
-  add_executable(test-request-headers tests/test_request_headers.c src/http/request_headers.c)
-  target_compile_options(test-request-headers PRIVATE -UNDEBUG)
-  target_link_libraries(test-request-headers PRIVATE lie_retention PkgConfig::HTTP OpenSSL::Crypto)
-  add_test(NAME http-request-headers COMMAND test-request-headers)
   add_executable(test-http-write-lifetime tests/test_http_write_lifetime.c
-    tests/fake_executor.c src/http/connection_transport.c src/http/request_headers.c
+    tests/fake_executor.c src/http/connection_transport.c
     src/http/request_lifecycle.c src/http/event_delivery.c src/http/response.c)
   target_compile_options(test-http-write-lifetime PRIVATE -UNDEBUG)
   target_link_options(test-http-write-lifetime PRIVATE -Wl,--wrap=uv_write)
@@ -3664,9 +3666,6 @@ if(BUILD_TESTING)
   set_tests_properties(http-write-lifetime PROPERTIES TIMEOUT 30)
   find_package(Python3 QUIET COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
-    add_test(NAME http-headers-cache COMMAND ${Python3_EXECUTABLE} -B
-      ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_headers_cache_http.py $<TARGET_FILE:test-synthetic-server>)
-    set_tests_properties(http-headers-cache PROPERTIES TIMEOUT 30)
     add_test(NAME http-protocol-routes COMMAND ${Python3_EXECUTABLE} -B
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_http_routes.py $<TARGET_FILE:test-synthetic-server>)
     set_tests_properties(http-protocol-routes PROPERTIES TIMEOUT 15)
