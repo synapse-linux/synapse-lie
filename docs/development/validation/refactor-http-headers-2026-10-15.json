@@ -84,7 +84,51 @@
     },
     "origin": "repository owner-maintained antirez/DS4 fork",
     "official_upstream_feature": false,
-    "owner_clarification": "kv-cache-priority multiagent is the owner's fork extension, not an official antirez modification"
+    "owner_clarification": "kv-cache-priority multiagent is the owner's fork extension, not an official antirez modification",
+    "header_origin_audit": {
+      "path": "evidence/header-origin-audit-20261015/audit.json",
+      "sha256": "bf90d15e84842cdc62b4f8f329702b11b8db68a4cb7150b0829717d37110d043",
+      "official_commit": "fc80bd695da76ee14bcb86820bf900a5cdfda806",
+      "owner_fork_commit": "d28c368009ee0057b8dbd6afde5e8d5706e10e5a",
+      "classification": {
+        "X-DS4-Message-Origin": "present in owner fork; absent from inspected official upstream server/header/docs",
+        "X-DS4-Session-ID": "present in owner fork; absent from inspected official upstream server/header/docs",
+        "X-Session-Affinity": "present in owner fork; absent from inspected official upstream server/header/docs",
+        "--kv-cache-priority": "present in owner fork; absent from inspected official upstream server/header/docs"
+      },
+      "official_source_files": {
+        "ds4_server.c": {
+          "url": "https://raw.githubusercontent.com/antirez/ds4/fc80bd695da76ee14bcb86820bf900a5cdfda806/ds4_server.c",
+          "sha256": "eb23b37b957ffeb9bbe4c399842f02f7a9a7a771549fbdb99b919a2bf84f8ae6",
+          "exact_case_insensitive_occurrences": {
+            "X-DS4-Message-Origin": 0,
+            "X-DS4-Session-ID": 0,
+            "X-Session-Affinity": 0,
+            "--kv-cache-priority": 0
+          }
+        },
+        "ds4_kvstore.h": {
+          "url": "https://raw.githubusercontent.com/antirez/ds4/fc80bd695da76ee14bcb86820bf900a5cdfda806/ds4_kvstore.h",
+          "sha256": "e6d0e2836385285718436d89292d1052099b7cc9a2c8a1c79d3d59e214d81c3b",
+          "exact_case_insensitive_occurrences": {
+            "X-DS4-Message-Origin": 0,
+            "X-DS4-Session-ID": 0,
+            "X-Session-Affinity": 0,
+            "--kv-cache-priority": 0
+          }
+        },
+        "docs/SERVER.md": {
+          "url": "https://raw.githubusercontent.com/antirez/ds4/fc80bd695da76ee14bcb86820bf900a5cdfda806/docs/SERVER.md",
+          "sha256": "14e92c35f8e6c1db1a39f5e30676180ba753dfc1134a589e590a8307aba5e5dd",
+          "exact_case_insensitive_occurrences": {
+            "X-DS4-Message-Origin": 0,
+            "X-DS4-Session-ID": 0,
+            "X-Session-Affinity": 0,
+            "--kv-cache-priority": 0
+          }
+        }
+      }
+    }
   },
   "headers": [
     "X-DS4-Message-Origin",

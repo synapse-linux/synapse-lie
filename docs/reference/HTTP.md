@@ -54,6 +54,15 @@ This interoperates with the repository owner's antirez/DS4 fork inspected at
 antirez upstream feature. LIE implements this fork contract independently; no
 DS4 implementation was imported or modified.
 
+All three application headers above are extensions supported by that owner
+fork. A read-only comparison with official `antirez/ds4` at
+[`fc80bd695da76ee14bcb86820bf900a5cdfda806`](https://github.com/antirez/ds4/blob/fc80bd695da76ee14bcb86820bf900a5cdfda806/ds4_server.c)
+found none of their names in the server implementation, kvstore header or server
+documentation. The same comparison found no `--kv-cache-priority` option.
+The pinned source hashes and owner-fork matches are retained in
+`evidence/header-origin-audit-20261015/audit.json`. This attribution is specific
+to the compared commits; it makes no claim about future upstream versions.
+
 Session affinity here is provenance and optional retention under pressure. It
 does not pin a GPU slot, change request scheduling, share mutable live sequence
 state, or prevent reuse of an otherwise compatible immutable prefix from another
