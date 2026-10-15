@@ -2951,3 +2951,12 @@ enqueue, not completion. The caller owns buffers and normal HIP completion/error
 checks. No allocation, synchronization, conversion or CPU forward is added.
 The component is bit-qualified against the immutable original archive, including
 grouped tails and graph replay; this does not qualify all Qwen operators.
+
+`lie/hip_qwen_activations.h` uses the same borrowed enqueue boundary for
+narrowing F32 to F16/BF16, widening F16 to F32, SiLU(x*scale), SwiGLU F32/F16
+and sigmoid multiplication. It preserves the selected GPU conversions and
+arithmetic; no CPU conversion, allocation or synchronization is added. Widening
+retains its zero-count no-op; other invalid/zero host bindings refuse before
+enqueue.252 original-archive bit/tail cases cover direct and graph replay,
+normal and edge operands; the separate C1 model witness covers its reached
+subset, not all operator shapes or model quality. No existing ABI layout changes.

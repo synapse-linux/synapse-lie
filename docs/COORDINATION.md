@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## Phase E activation windows closed — October16,2026
+
+Synthetic `lie-refactor-activations-gpu-20261015-r1`, plan8a5c31b1, passed252
+original/owned bit/tail cases; no model or performance run. Strong
+96a646537f72b30ef8f47cab198020edfc0a25379886f192d0ffa7d28aac438a,
+release29eab1bcb977425017e1e2e23706e403d20bde5680bf126ed34a725f7d57ea56.
+Original Qwen C1 `lie-refactor-client-parity-e-activations-20261015-r1`,
+planbb0186a0, passed saved-control/new-bench/new-HTTP IDs and Dense catalogs.
+Strongb9b410f10eafec4f8b1e4193a3e34e5a97b7d5a674b786844a95fef3ca923de4;
+releasebafdf2eaf0c3bb46aca4a98a33d490197c5f24d9632a5267d824ceabd591544c.
+External verification passed two empty owned/KFD scans, unchanged models and
+free ports19897/19898 after one preserved bind refusal. No inference replay.
+Current registry SHA07928a8cb460bb6e8953908ce5e1e1897a324045ccb7be6b8cda884cc7dabdea.
+Five locks and GLM peer declarations were owner-waived; fresh live gates and
+owned closure remained. No owned job/lease/waiter/reservation/future grant.
+
 ## Phase E Dense/extraction functional windows closed — October15,2026
 
 `lie-refactor-small-gpu-20261015-r1`, plan96e904f8, completed one synthetic

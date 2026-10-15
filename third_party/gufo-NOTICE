@@ -458,3 +458,9 @@ transitional C++/HIP path pending separate qualification and replacement.
   changing arithmetic or launch geometry. Source hashes and exact copied
   ranges are retained in the phase-E numerical-port provenance receipt;
   original-GPU equivalence remains a separate acceptance gate.
+
+- Activation staging and pointwise kernels in qwen_flash/activations.hip and
+  their shared scalar helpers have the same independently pinned MIT origin.
+  Narrowing/widening, SiLU, SwiGLU and sigmoid multiplication retain their exact
+  selected numerical bodies and launch geometries. The activation provenance
+  receipt records copied blocks; source extraction alone is not GPU acceptance.

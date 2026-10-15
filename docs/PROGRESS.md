@@ -17843,3 +17843,34 @@ All68 protected pending paths remain unchanged. E remains partial with the
 same nine remaining ledger items; F stays deferred. Fused, recurrent, routed,
 attention and Model/Session retirement are explicitly still open. No phase-end
 benchmark or develop merge is claimed for this intermediate checkpoint.
+
+### Phase E activation boundary — October16,2026
+
+Following checkpoint `de41a74c`, six more numerical launchers move to owned
+HIP source: narrowing F32→F16/BF16, widening F16→F32, SiLU scale, SwiGLU
+F32/F16 and sigmoid multiplication. The C contract owns the borrowed enqueue
+boundary; numerical C++20/HIP bodies and launch geometry remain unchanged.
+Sigmoid/SiLU helpers and launch-block constants are centralized without
+duplicated numerical definitions. Existing SmallGemm bodies/helpers remain
+identical to the accepted checkpoint. No core scheduling or reactive lifetime
+algorithm changes, GPU allocation/synchronization or CPU forward were added.
+
+All15 copied bodies match their independently pinned MIT source. New provider
+and both clients build; all six symbols link from the owned HIP object.
+Synthetic plan8a5c31b1 passes252 bit/tail cases, including126 graph/replay and
+126 edge cases with NaN/Inf;974952 output bytes compare exactly. Strong96a64653,
+release29eab1bc,11 hashes and independent external scans pass. Separate original
+Qwen C1 planbb0186a0 preserves all31 prompt/seven output IDs and finish/counts
+against the saved checkpoint; bench and HTTP share the same40-entry Dense plan
+and observed route masks. Strongb9b410f1/releasebafdf2ea and31 hashes verify.
+The first external verifier exits1 on a private-port bind refusal; later TCP/KFD
+inventory is empty and the same read-only checks pass, no inference replay.
+The exact cause remains unproven; the first failure is preserved. No owned .157
+job, lease, waiter, reservation or future grant remains.
+
+[Activation receipt](development/validation/refactor-qwen-activation-boundary-2026-10-16.json)
+records the bounded acceptance and actual exits. The nine remaining E ledger
+items are unchanged: full fused/routed/recurrent/attention coverage, remaining
+Qwen/GLM ownership and Gufo/build retirement are still open. F remains deferred;
+performance checks remain at the completed delivery/phase boundary. This is an
+intermediate source checkpoint, with no develop merge or performance claim.

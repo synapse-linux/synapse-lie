@@ -21,6 +21,10 @@ bit-parity cases, including graph replay. A separate original Qwen C1 witness
 preserves all IDs against the saved control and exposes the same40-entry Dense
 plan through bench and HTTP. Wider operator retirement remains under
 qualification; these checks establish no model quality or throughput result.
+The next owned HIP boundary covers activation narrowing/widening, SiLU,
+SwiGLU and sigmoid multiplication.252 original-kernel bit/tail checks and a
+separate original Qwen bench/HTTP C1 comparison pass; fused and recurrent
+operators and model/session ownership remain transitional.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

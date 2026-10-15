@@ -51,18 +51,21 @@ find_package(PNG REQUIRED)
 find_package(JPEG REQUIRED)
 find_package(CURL REQUIRED)
 find_package(Threads REQUIRED)
-add_executable(qwen-small-fixture "${LIE_ROOT}/tests/hip/qwen_small_fixture.cpp"
-  "${LIE_ROOT}/kernels/hip/qwen_flash/small.hip")
-set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/small.hip" PROPERTIES LANGUAGE HIP)
+function(lie_qwen_extraction_fixture target host_source numerical_source)
+add_executable(${target} "${LIE_ROOT}/${host_source}" "${LIE_ROOT}/${numerical_source}")
+set_source_files_properties("${LIE_ROOT}/${numerical_source}" PROPERTIES LANGUAGE HIP)
 # The port uses the exact selected original numerical flags; the test's host
 # comparison is deliberately not fast-math, so nonfinite checks remain valid.
-target_compile_options(qwen-small-fixture PRIVATE
+target_compile_options(${target} PRIVATE
   $<$<COMPILE_LANGUAGE:HIP>:-O3;-ffast-math;-fno-finite-math-only>)
-target_include_directories(qwen-small-fixture PRIVATE "${LIE_ROOT}/include" "${GUFO_SOURCE}")
-target_compile_definitions(qwen-small-fixture PRIVATE __HIP_PLATFORM_AMD__=1 ENGINE_ENABLE_HIP=1)
-target_link_libraries(qwen-small-fixture PRIVATE -Wl,--start-group
+target_include_directories(${target} PRIVATE "${LIE_ROOT}/include" "${GUFO_SOURCE}")
+target_compile_definitions(${target} PRIVATE __HIP_PLATFORM_AMD__=1 ENGINE_ENABLE_HIP=1)
+target_link_libraries(${target} PRIVATE -Wl,--start-group
   "${LIE_CONTROL_PROVIDER}/src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a"
   "${LIE_CONTROL_PROVIDER}/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a"
   "${LIE_CONTROL_PROVIDER}/libgufo_core.a" -Wl,--end-group
   hip::host roc::hipblas roc::hipblaslt roc::rocblas ICU::uc ICU::i18n
   OpenSSL::Crypto PNG::PNG JPEG::JPEG CURL::libcurl Threads::Threads m)
+endfunction()
+lie_qwen_extraction_fixture(qwen-small-fixture tests/hip/qwen_small_fixture.cpp kernels/hip/qwen_flash/small.hip)
+lie_qwen_extraction_fixture(qwen-activations-fixture tests/hip/qwen_activations_fixture.cpp kernels/hip/qwen_flash/activations.hip)

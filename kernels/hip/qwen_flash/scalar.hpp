@@ -8,6 +8,17 @@
 #include <cstddef>
 #include <cstdint>
 namespace lie::qwen_hip::scalar {
+inline constexpr unsigned kThreads = 256;
+__device__ __forceinline__ float SigmoidF(float x) {
+  return 1.0f / (1.0f + __expf(-x));
+}
+__device__ __forceinline__ float SiluF(float x) {
+  return x * SigmoidF(x);
+}
+inline unsigned Blocks(std::size_t count) {
+  return static_cast<unsigned>((count + kThreads - 1) / kThreads);
+}
+
 __device__ __forceinline__ float Bf16ToF32(std::uint16_t h) {
   return __uint_as_float(static_cast<std::uint32_t>(h) << 16);
 }

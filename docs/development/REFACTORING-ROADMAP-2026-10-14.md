@@ -513,6 +513,17 @@ focused checks, original-model qualification and merge status remain distinct.
   Qwen C1 old/new/HTTP witness passes with ordinary-Dense observations. The
   [bounded receipt](validation/refactor-qwen-dense-boundary-2026-10-15.json)
   distinguishes these gates. This does not retire Model/Session or close5a.2.
+  The next accepted boundary moves narrowing/widening, SiLU scale, SwiGLU
+  F32/F16 and sigmoid multiplication into `qwen_flash/activations.hip`, with
+  an owned C enqueue contract and shared scalar helpers/constants. All15
+  copied helper/kernel/launcher bodies are identical.252 synthetic bit/tail
+  cases pass, including126 graph/replay and126 edge cases (NaN/Inf included).
+  A separate original Qwen old/new/HTTP C1 witness preserves31 prompt/seven
+  output IDs, finish/counts and the same Dense plan. Both clients link all six
+  owned activation symbols. [Activation receipt](validation/refactor-qwen-activation-boundary-2026-10-16.json).
+  First external port bind refusal is retained; later TCP/KFD inventory is
+  empty and the unchanged read-only verifier passes. Cause remains unproven;
+  no inference replay or suppressed failure. No performance claim or E closure.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -522,7 +533,7 @@ focused checks, original-model qualification and merge status remain distinct.
 
   | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |
   | --- | --- | --- |
-  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector/F16/I8 staging and BLAS/Lt projections | Same shapes, quantization, half-cache identity, piece/tail launches and error propagation. SmallGemm alone is accepted. |
+  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector/tiled quantization, staging-cache ownership and BLAS/Lt projections | SmallGemm and plain narrowing/widening are accepted; preserve half-cache identity, piece/tail launches and error propagation for remaining routes. |
   | `GatedDense`, `HcMix`, `Combine` | Fused gate/up, HC norm/inject/writeback paths | Preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
   | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
   | `Attention` | Indexer, sparse mask/list, KV/attention and split combine | Preserve mask order, positions, tail/split, selected residual WMMA and KV precision. |
@@ -633,8 +644,8 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 ## Current execution order
 
 Owner direction: complete phase E before phase F. The first0b.1/5a.2 boundary
-now has C17 row/format policy, actual Dense observations, an owned SmallGemm
-port and a qualified original Qwen client witness. Continue with the bypassing
+now has C17 row/format policy, actual Dense observations, owned SmallGemm and
+activation ports with qualified original Qwen client witnesses. Continue with the bypassing
 fused/recurrent/routed/attention boundaries above, then remaining Model/Session
 ownership. The ordinary-Dense snapshot is supported; it is not full graph
 coverage and does not close the already separate GLM integration gates.
