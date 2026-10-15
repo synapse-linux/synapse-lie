@@ -466,6 +466,7 @@ set(lie_glm53_session_sources
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(PCRE2 REQUIRED IMPORTED_TARGET libpcre2-8)
 include("${LIE_ROOT}/cmake/model-storage.cmake")
+include("${LIE_ROOT}/cmake/byte-bpe.cmake")
 add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53/tokenizer.c"
   "${LIE_ROOT}/src/models/glm53.c"
@@ -503,7 +504,7 @@ target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_DSA_VERIFY_SPLIT=$<BOOL:${LIE_GLM53_DSA_VERIFY_SPLIT}>)
 target_compile_definitions(lie_glm53 PUBLIC
   LIE_GLM53_PV_PRECOMPUTE_PROBS=$<BOOL:${LIE_GLM53_PV_PRECOMPUTE_PROBS}>)
-target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2 lie_gguf)
+target_link_libraries(lie_glm53 PUBLIC PkgConfig::PCRE2 lie_gguf lie_byte_bpe)
 add_executable(synapse-lie-glm53-inspect "${LIE_ROOT}/tools/glm53_inspect.c")
 target_link_libraries(synapse-lie-glm53-inspect PRIVATE lie_glm53)
 add_executable(synapse-lie-glm53-tokenize "${LIE_ROOT}/tools/glm53_tokenize.c")

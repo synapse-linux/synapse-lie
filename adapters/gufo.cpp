@@ -12,6 +12,9 @@
 #include "lie/sequence_policy.h"
 #include "lie/prefill.h"
 #include "lie/qwen_chat.h"
+#if LIE_C17_QWEN_TOKENIZER
+#include "lie/qwen_tokenizer.h"
+#endif
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/activation_observer.h"
@@ -62,6 +65,9 @@ struct Runtime {
     lie_attention_dispatch_counter attention_dispatch{};
     std::shared_ptr<qfn::Model> model;
     lie_qwen_preparation *preparation{};
+#if LIE_C17_QWEN_TOKENIZER
+    lie_qwen_tokenizer *tokenizer{};
+#endif
     std::thread::id owner{std::this_thread::get_id()};
     std::uint32_t chunk{}, width{1}, drafts{};
     uint8_t state_quant{};
@@ -74,7 +80,9 @@ struct Runtime {
     struct StateFile { int fd;struct stat stat; };
     std::vector<StateFile> state_files;
     std::shared_ptr<const gufo::sampling::ConstraintVocabulary> vocabulary;
+#if !LIE_C17_QWEN_TOKENIZER
     std::unique_ptr<lie_gufo::PromptVocabulary> prompt_vocabulary;
+#endif
 #if defined(LIE_GUFO_STATE_ACCESS) && LIE_C17_SAMPLING
     lie_penalty_options dry_breaker_key{};
     std::shared_ptr<const std::vector<lie_dry_breaker>> dry_breakers;
@@ -88,12 +96,42 @@ struct Runtime {
 #endif
                                     state_domain);
     }
-    ~Runtime(){lie_qwen_preparation_destroy(preparation);for(auto& f:state_files)::close(f.fd);if(steering_bank)lie_steering_bank_release(&steering_bank);}
+    ~Runtime(){
+#if LIE_C17_QWEN_TOKENIZER
+        lie_qwen_tokenizer_close(&tokenizer);
+#endif
+        lie_qwen_preparation_destroy(preparation);for(auto& f:state_files)::close(f.fd);if(steering_bank)lie_steering_bank_release(&steering_bank);
+    }
 };
 struct lie_model { std::shared_ptr<Runtime> runtime; };
 static uint32_t vocab_size(const Runtime& runtime) noexcept {
+#if LIE_C17_QWEN_TOKENIZER
+    return lie_qwen_tokenizer_vocab_size(runtime.tokenizer);
+#else
     return runtime.model->VocabSize();
+#endif
 }
+#if LIE_C17_QWEN_TOKENIZER
+static lie_status qwen_ids(const Runtime& runtime,std::string_view text,int special,
+                           std::vector<int32_t>& ids,lie_error *e) {
+    size_t required=0;
+    auto rc=lie_qwen_tokenize(runtime.tokenizer,text.data(),text.size(),special,
+                             nullptr,0,&required,e);
+    if(rc!=LIE_BUFFER_SMALL && rc!=LIE_OK)return rc;
+    ids.resize(required);
+    return lie_qwen_tokenize(runtime.tokenizer,text.data(),text.size(),special,
+                             ids.data(),ids.size(),&required,e);
+}
+static std::string qwen_piece(const lie_qwen_tokenizer *tokenizer,int32_t token) {
+    lie_error e{};size_t bytes=0;
+    auto rc=lie_qwen_token_text(tokenizer,token,nullptr,0,&bytes,&e);
+    if(rc!=LIE_BUFFER_SMALL && rc!=LIE_OK)throw std::runtime_error(e.message);
+    std::string piece(bytes,'\0');
+    if(lie_qwen_token_text(tokenizer,token,piece.data(),piece.size(),&bytes,&e)!=LIE_OK)
+        throw std::runtime_error(e.message);
+    return piece;
+}
+#endif
 struct lie_vision_prompt { std::shared_ptr<Runtime> runtime;std::shared_ptr<const gufo::models::qwen::vision::Prompt> prompt; };
 struct lie_sequence {
     std::shared_ptr<Runtime> runtime;
@@ -306,6 +344,14 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
 #ifndef LIE_DS4_RUNTIME_CACHE
         auto pinned=pin_files(*metadata);if(pinned!=LIE_OK)return pinned;
 #endif
+#if LIE_C17_QWEN_TOKENIZER
+        lie_gguf_catalog *native_catalog=nullptr;
+        auto native_status=lie_gguf_catalog_open(path,&native_catalog,e);
+        if(native_status!=LIE_OK)return native_status;
+        native_status=lie_qwen_tokenizer_open(native_catalog,&r->tokenizer,e);
+        lie_gguf_catalog_close(&native_catalog);
+        if(native_status!=LIE_OK)return native_status;
+#endif
         metadata.reset(); // Validation before GPU admission; no model forward on CPU.
         const auto device_status = lie_gufo_device_validate(e);
         if (device_status != LIE_OK) return device_status;
@@ -475,18 +521,30 @@ extern "C" lie_status lie_model_tokenize(lie_model *m, const char *text, size_t 
     if (!m || !text || !required || (!out && capacity) || bytes > LIE_CHAT_BODY_BYTES)
         return error(e, LIE_INVALID, "invalid/bounded tokenizer input");
     return guarded(m->runtime, e, [&] {
+#if LIE_C17_QWEN_TOKENIZER
+        return lie_qwen_tokenize(m->runtime->tokenizer,text,bytes,1,out,capacity,required,e);
+#else
         auto tokens = m->runtime->model->Tokenize(std::string_view(text, bytes));
         *required = tokens.size();
         if (tokens.size() > capacity) return error(e, LIE_BUFFER_SMALL, "token buffer too small");
         if (!tokens.empty()) std::copy(tokens.begin(), tokens.end(), out);
         return LIE_OK;
+#endif
     });
 }
 extern "C" lie_status lie_model_chat_anchor(lie_model *m,const int32_t *tokens,size_t n,size_t *out,lie_error *e){
     if(!m||!tokens||!out)return error(e,LIE_INVALID,"invalid chat anchor input");
     return guarded(m->runtime,e,[&]{
+#if LIE_C17_QWEN_TOKENIZER
+        std::vector<int32_t> user,assistant;
+        auto rc=qwen_ids(*m->runtime,"<|im_start|>user\n",1,user,e);
+        if(rc!=LIE_OK)return rc;
+        rc=qwen_ids(*m->runtime,"<|im_start|>assistant\n",1,assistant,e);
+        if(rc!=LIE_OK)return rc;
+#else
         auto user=m->runtime->model->Tokenize("<|im_start|>user\n");
         auto assistant=m->runtime->model->Tokenize("<|im_start|>assistant\n");
+#endif
         *out=0;
         for(size_t i=0;i<n;++i){
             if(!assistant.empty()&&assistant.size()<=n-i&&std::equal(assistant.begin(),assistant.end(),tokens+i))break;
@@ -500,20 +558,28 @@ extern "C" lie_status lie_model_tokenize_literal(lie_model *m,const char *text,s
     if(!m||!text||!required||(!out&&capacity)||bytes>LIE_CHAT_BODY_BYTES)
         return error(e,LIE_INVALID,"invalid/bounded literal tokenizer input");
     return guarded(m->runtime,e,[&]{
+#if LIE_C17_QWEN_TOKENIZER
+        return lie_qwen_tokenize(m->runtime->tokenizer,text,bytes,0,out,capacity,required,e);
+#else
         gufo::tokenization::TokenizerOptions options{false,false,false};
         auto tokens=m->runtime->model->tokenizer().Encode(std::string_view(text,bytes),options);
         *required=tokens.size();
         if(tokens.size()>capacity)return error(e,LIE_BUFFER_SMALL,"literal token buffer too small");
         if(!tokens.empty())std::copy(tokens.begin(),tokens.end(),out);
         return LIE_OK;
+#endif
     });
 }
 extern "C" lie_status lie_model_token_is_control(lie_model *m,int32_t token,uint32_t *out,lie_error *e){
     if(!m||!out||token<0)return error(e,LIE_INVALID,"invalid token/control destination");
     return guarded(m->runtime,e,[&]{
-        if(static_cast<uint32_t>(token)>=m->runtime->model->VocabSize())
+        if(static_cast<uint32_t>(token)>=vocab_size(*m->runtime))
             return error(e,LIE_INVALID,"token out of vocabulary");
+#if LIE_C17_QWEN_TOKENIZER
+        *out=lie_qwen_token_is_control(m->runtime->tokenizer,token)?1u:0u;
+#else
         *out=m->runtime->model->tokenizer().IsSpecialToken(static_cast<uint32_t>(token))?1u:0u;
+#endif
         return LIE_OK;
     });
 }
@@ -523,10 +589,14 @@ extern "C" lie_status lie_model_token_text(lie_model *m, int32_t token, char *ou
         return error(e, LIE_INVALID, "invalid token/output");
     return guarded(m->runtime, e, [&] {
         if (static_cast<uint32_t>(token) >= vocab_size(*m->runtime)) return error(e, LIE_INVALID, "token out of vocabulary");
+#if LIE_C17_QWEN_TOKENIZER
+        return lie_qwen_token_text(m->runtime->tokenizer,token,out,capacity,required,e);
+#else
         auto text = m->runtime->model->TokenText(token); *required = text.size();
         if (text.size() > capacity) return error(e, LIE_BUFFER_SMALL, "text buffer too small");
         if (!text.empty()) std::memcpy(out, text.data(), text.size());
         return LIE_OK; // Raw token bytes, no NUL terminator or assumed UTF-8 boundary.
+#endif
     });
 }
 extern "C" lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages, size_t count,
@@ -548,7 +618,11 @@ extern "C" lie_status lie_model_token_is_stop(lie_model *m, int32_t token,
     return guarded(m->runtime, e, [&] {
         if (static_cast<uint32_t>(token) >= vocab_size(*m->runtime))
             return error(e, LIE_INVALID, "token out of vocabulary");
+#if LIE_C17_QWEN_TOKENIZER
+        *out = lie_qwen_token_is_stop(m->runtime->tokenizer,token) ? 1u : 0u;
+#else
         *out = m->runtime->model->IsStopToken(token) ? 1u : 0u;
+#endif
         return LIE_OK;
     });
 }
@@ -572,12 +646,17 @@ extern "C" lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_temp
         rc=lie_qwen_chat_render_spans(input,&native,rendered.data(),rendered.size()+1,&bytes,
             spans.data(),spans.size(),&span_count,e);
         if(rc!=LIE_OK)return rc;
+#if LIE_C17_QWEN_TOKENIZER
+        return lie_qwen_tokenize_prompt(m->runtime->tokenizer,rendered.data(),bytes,
+            spans.data(),span_count,0,bytes,out,capacity,required,e);
+#else
         if(!m->runtime->prompt_vocabulary)
             m->runtime->prompt_vocabulary=std::make_unique<lie_gufo::PromptVocabulary>(
                 m->runtime->model->tokenizer());
         auto tokens=std::make_optional(lie_gufo::encode_prompt(m->runtime->model->tokenizer(),
             *m->runtime->prompt_vocabulary,rendered,spans,0,rendered.size()));
         std::string message;
+#endif
 #else
         auto chat=lie_gufo::translate_chat(*input);
         if (!chat) return error(e,LIE_INVALID,"invalid/bounded chat template");
@@ -598,11 +677,13 @@ extern "C" lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_temp
         auto tokens = gufo::tokenization::QwenChatTemplate::RenderAndTokenize(
             m->runtime->model->tokenizer(), chat->messages, chat->tools, options, &message);
 #endif
+#if !LIE_C17_QWEN_TOKENIZER
         if (!tokens) return error(e, LIE_INVALID, message.c_str());
         *required = tokens->size();
         if (tokens->size() > capacity) return error(e, LIE_BUFFER_SMALL, "chat token buffer too small");
         if (!tokens->empty()) std::copy(tokens->begin(), tokens->end(), out);
         return LIE_OK;
+#endif
     });
 }
 extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
@@ -707,21 +788,34 @@ extern "C" lie_status lie_sequence_set_eos_policy(lie_sequence *s,lie_eos_policy
 #if defined(LIE_GUFO_STATE_ACCESS) && LIE_C17_SAMPLING
 namespace {
 struct DryTokenizerContext {
-  qfn::Model *model;
+  Runtime *runtime;
   std::string piece;
   std::exception_ptr error;
 };
 int dry_piece(void *raw, uint32_t id, const char **bytes, size_t *size) {
   auto &c=*static_cast<DryTokenizerContext *>(raw);
-  try {c.piece=c.model->TokenText(static_cast<int32_t>(id));*bytes=c.piece.data();*size=c.piece.size();return 0;}
+  try {
+#if LIE_C17_QWEN_TOKENIZER
+    c.piece=qwen_piece(c.runtime->tokenizer,static_cast<int32_t>(id));
+#else
+    c.piece=c.runtime->model->TokenText(static_cast<int32_t>(id));
+#endif
+    *bytes=c.piece.data();*size=c.piece.size();return 0;
+  }
   catch (...) {c.error=std::current_exception();return 1;}
 }
 int dry_tail(void *raw, const char *bytes, size_t size, uint32_t *ids, size_t cap, size_t *used) {
   auto &c=*static_cast<DryTokenizerContext *>(raw);
   try {
+#if LIE_C17_QWEN_TOKENIZER
+    std::vector<int32_t> tokens;lie_error e{};
+    if(qwen_ids(*c.runtime,std::string_view(bytes,size),0,tokens,&e)!=LIE_OK)
+      throw std::runtime_error(e.message);
+#else
     gufo::tokenization::TokenizerOptions o;
     o.add_bos=false;o.add_eos=false;o.parse_special_tokens=false;
-    auto tokens=c.model->tokenizer().Encode(std::string_view(bytes,size),o);
+    auto tokens=c.runtime->model->tokenizer().Encode(std::string_view(bytes,size),o);
+#endif
     *used=std::min(cap,tokens.size());
     for(size_t i=0;i<*used;++i)ids[i]=static_cast<uint32_t>(tokens[i]);
     return 0;
@@ -733,9 +827,9 @@ std::shared_ptr<const lie_gufo::DryConfig> dry_config(Runtime &r,const lie_penal
      std::memcmp(r.dry_breaker_key.breakers,p.breakers,p.breaker_count*sizeof(p.breakers[0]))) {
     const char *strings[LIE_DRY_BREAKERS_MAX];
     for(size_t i=0;i<p.breaker_count;++i)strings[i]=p.breakers[i];
-    DryTokenizerContext context{r.model.get(),{}, {}};
+    DryTokenizerContext context{&r,{}, {}};
     lie_dry_breaker *records=nullptr;size_t count=0;
-    auto rc=lie_dry_compile_breakers(r.model->VocabSize(),strings,p.breaker_count,
+    auto rc=lie_dry_compile_breakers(vocab_size(r),strings,p.breaker_count,
         dry_piece,dry_tail,&context,8u*1024u*1024u,&records,&count);
     std::unique_ptr<lie_dry_breaker,decltype(&lie_dry_breakers_free)> owned(records,lie_dry_breakers_free);
     if(context.error)std::rethrow_exception(context.error);
@@ -745,7 +839,7 @@ std::shared_ptr<const lie_gufo::DryConfig> dry_config(Runtime &r,const lie_penal
     r.dry_breakers=std::move(compiled);r.dry_breaker_key=p;
   }
   auto c=std::make_shared<lie_gufo::DryConfig>();
-  c->options=p.dry;c->vocabulary=r.model->VocabSize();c->breakers=r.dry_breakers;
+  c->options=p.dry;c->vocabulary=vocab_size(r);c->breakers=r.dry_breakers;
   return c;
 }
 }
@@ -818,14 +912,28 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
     auto grammar = lie_gufo::generation_grammar(*o, lie_qwen_tool_syntax());
     if (!grammar) return LIE_OK;
     if (!s->runtime->vocabulary) {
+#if LIE_C17_QWEN_TOKENIZER
+      auto tokenizer = s->runtime->tokenizer;
+#else
       auto model = s->runtime->model;
+#endif
       s->runtime->vocabulary =
           std::make_shared<gufo::sampling::ConstraintVocabulary>(
-              vocab_size(*s->runtime), [model
+              vocab_size(*s->runtime), [
+#if LIE_C17_QWEN_TOKENIZER
+                                  tokenizer
+#else
+                                  model
+#endif
                                   ](uint32_t t) {
                 return gufo::sampling::ConstraintVocabulary::Piece{
+#if LIE_C17_QWEN_TOKENIZER
+                    qwen_piece(tokenizer,static_cast<int32_t>(t)),
+                    lie_qwen_token_is_stop(tokenizer,static_cast<int32_t>(t))};
+#else
                     model->TokenText(static_cast<int32_t>(t)),
                     model->IsStopToken(static_cast<int32_t>(t))};
+#endif
               });
     }
     auto constraint = std::make_shared<gufo::sampling::TokenConstraint>();
@@ -891,12 +999,26 @@ extern "C" lie_status lie_model_reasoning_close_tokens(lie_model *m,
     return error(e, LIE_INVALID, "invalid reasoning close destination");
   return guarded(m->runtime, e, [&] {
     const char *close = lie_qwen_reasoning_close_text();
+#if LIE_C17_QWEN_TOKENIZER
+    std::vector<int32_t> tokens;
+    auto rc=qwen_ids(*m->runtime,close,1,tokens,e);
+    if(rc!=LIE_OK)return rc;
+#else
     auto tokens = m->runtime->model->Tokenize(close);
+#endif
     std::string text;
     for (auto token : tokens) {
+#if LIE_C17_QWEN_TOKENIZER
+      if (lie_qwen_token_is_stop(m->runtime->tokenizer,token))
+#else
       if (m->runtime->model->IsStopToken(token))
+#endif
         return error(e, LIE_UNSUPPORTED, "reasoning close is a stop token");
+#if LIE_C17_QWEN_TOKENIZER
+      text += qwen_piece(m->runtime->tokenizer,token);
+#else
       text += m->runtime->model->TokenText(token);
+#endif
     }
     if (text != close || tokens.empty() || tokens.size() > LIE_REASONING_CLOSE_MAX)
       return error(e, LIE_UNSUPPORTED, "model has no supported reasoning close sequence");
@@ -911,7 +1033,11 @@ extern "C" lie_status lie_sequence_force_next_token(lie_sequence *s,
   if (!s || token < 0) return error(e, LIE_INVALID, "invalid forced token");
   return guarded(s->runtime, e, [&] {
     if (static_cast<uint32_t>(token) >= vocab_size(*s->runtime) ||
+#if LIE_C17_QWEN_TOKENIZER
+        lie_qwen_token_is_stop(s->runtime->tokenizer,token) ||
+#else
         s->runtime->model->IsStopToken(token) ||
+#endif
         s->forced_token >= 0 ||
         s->stopped || !s->session->IsValid() || !s->session->Position() ||
         s->session->Position() >= s->session->ContextSize())

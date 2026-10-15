@@ -2,6 +2,25 @@
 
 # Development progress
 
+## October 15 — C17 tokenizer text ownership, qualification in progress
+
+Qwen vocabulary/merges, byte/NFC splitting, raw/literal prompt encoding,
+stop/control metadata and token text now have a C17 owner. Qwen and GLM use
+one ranked byte-BPE library. The diagnostic product selects this native text
+path; the default remains OFF until original-model and delivery acceptance.
+Four focused normal and four ASan/UBSan checks pass, as does standalone GLM
+tokenization. Final pristine oracle runs on the exact original248,320-token
+metadata pass normally and under sanitizers, including malformed raw byte
+suffixes, literal markers, tool history, reasoning and DRY breakers.
+Earlier compile failures and the malformed-byte mismatch are retained.
+
+The [checkpoint](development/validation/refactor-tokenizer-owner-2026-10-15.json)
+records scope and source checks. Numerical archives, kernel selection,
+sampler/RNG algorithms and the public executor ABI are unchanged. The bounded
+original-model text/reasoning/MTP comparison is next; no performance or task
+quality claim follows from the CPU oracle. Vision Prepare and private Gufo
+Model/Session remain delegated. Item6.1 and the whole roadmap stay open.
+
 
 ## October 15 — shared-client delivery merged locally
 

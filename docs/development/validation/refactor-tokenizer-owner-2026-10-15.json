@@ -1,0 +1,133 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.tokenizer-text-owner.v1",
+  "status": "host-qualified-original-model-pending",
+  "base_commit": "0c2cd282d7302ad8994c28ca84c922a4a856033b",
+  "source_files": {
+    "CMakeLists.txt": "8b328929c1233ff3cf467988665a4d5a8347979d2ba9bb04bad7224d25f03365",
+    "adapters/gufo.cpp": "4ad62dad97423339289d7a4f8822261871b7e526bd2a6798bb6ae291931242ce",
+    "cmake/glm53/CMakeLists.txt": "41d99a299bab2cb01c5fcfadda2a982f48459f72f246d23ba70108adabe89dfb",
+    "docs/PROGRESS.md": "9e8b62982eb3aac6826dc3259309eb51a6355993336195718a6be4f4e8215c3e",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "7b229789377711c9730b0c5aee0294f423faeed6d70e0b86a93742e0189e26b8",
+    "docs/reference/ABI.md": "d66eddea35b2b48dd6c80e833cb04f0e3626b3393b767db7c1f50b82a474d1cd",
+    "src/models/glm53/tokenizer.c": "d2a6b916f64c209b31dfcacf8724c30be029e28bb9b1a53ac48a3ec8568db615",
+    "tests/glm53_tokenizer_test.py": "207c248a922f3fba9c0dbf847fe02f79407402215647de697234092d751a62b2",
+    "third_party/gufo-NOTICE": "e37170ea41265c6a380568f6f1c914698cd0830c25feca608850c8ca4574aba2",
+    "cmake/byte-bpe.cmake": "9c7a7bde4a49b04daab9f13977ecf3617558da800c911a25b5bfd263d3b66a7d",
+    "include/lie/qwen_tokenizer.h": "26266ffe9031186e6c137aeb5921dd4292bf48a0de7be95621a6e2c7594599e8",
+    "src/models/byte_bpe.c": "81616dc2252cdceb154357e155ec9fea7afd4c8534f8f94039833506512495cf",
+    "src/models/byte_bpe.h": "0179f1fdd0316c4d8e1f55887b0d257804e796a392665f481d5c2b35630d2b56",
+    "src/models/qwen35_split.c": "6b584bbc8ce95a4a8f58b47beacf56ef0349af8028f765a962be6756d94fe146",
+    "src/models/qwen35_split.h": "d4f806d1bd91121d3a955a50a7707dab7aa8b94be46c4cf6dded01d4307131e0",
+    "src/models/qwen_tokenizer.c": "65f7515b04e37a69c817a0ed1233c82a5275b2fe0d5db60e78f2a9742290cc14",
+    "tests/qwen_tokenizer_test.py": "5d16e0ea15e6d84871c9f523a7cb8dcbd7106a5ccb36f4f90d722d323285af1a",
+    "tests/test_qwen35_split.c": "0a0837a036d5b4e9576c08d129e37c5a32c7d033e97e3529d973ef3f81922900",
+    "tests/test_qwen_tokenizer.c": "77be975a8621ff1a8c3d7d5d837dcb6af696abf7cf6a993a39ddd0ec7cba3c8c",
+    "tests/test_qwen_tokenizer_oracle.cpp": "2c4077904cacbe665492089d2349e16791f21f3d58881bf3d25c28ba8b1ad149"
+  },
+  "checks": [
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-native-final/result.json",
+      "sha256": "6e8a38a00dfae05e796d252fbf4fdd62f62dda8e3cee3387974b22bd6976c612",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-asan-native-final/result.json",
+      "sha256": "aa6c165b5d35994b008ad349e8d57a93279783c10df21f2d562a1e52d59128c9",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-glm-standalone/result.json",
+      "sha256": "17e8e517b8933436264790bff738164c34f00c4a91a136304a20b24d5277b617",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-original-final/result.json",
+      "sha256": "fba43c96ec7a585b71bf2bf599545f98158b134cca090f8cbf4e409f2a218cde",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-original-final-asan/result.json",
+      "sha256": "32e87e7608fe0c200b5c4358235cbfd1070f73b8d47e799c7605ce6a1b2eea97",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-product-final/result.json",
+      "sha256": "07035607f877217474fc33d0e73c121625c5a05ac048dedf1241656285c88243",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/check-model-driver/result.json",
+      "sha256": "f47ea2337c8e1ef0e346159ee78f99abb5fdf6b799f9faf19a05943c4456314e",
+      "exit_code": 0
+    }
+  ],
+  "source_review": {
+    "SPDX-License-Identifier": "MIT",
+    "passed": true,
+    "unchanged_glm_functions": [
+      "fail",
+      "le",
+      "hash",
+      "unmap",
+      "next_string",
+      "lookup",
+      "lie_glm53_tokenizer_close",
+      "lie_glm53_tokenize",
+      "lie_glm53_token_bytes",
+      "lie_glm53_token_is_control"
+    ],
+    "bpe_boundary": "Rank/leftmost heap, node versions, neighbor offer and decoded-byte IDs preserved; GLM admissions make new missing-byte/result guards unreachable. Shared implementation also preserves the pinned Qwen missing-result break.",
+    "protected_paths_unchanged": 68,
+    "product_existing_option_changes": {
+      "LIE_BUILD_ID": {
+        "before": "refactor-core-owner-20261015",
+        "after": "refactor-tokenizer-owner-20261015"
+      }
+    },
+    "new_selection": {
+      "LIE_C17_QWEN_TOKENIZER": "ON"
+    },
+    "public_abi_changed": false,
+    "numerical_kernels_changed": false,
+    "limits": "Text/literal/reasoning/control/DRY native ABI callers are selected. Vision Prepare and Gufo Model/Session private internals remain delegated and are not claimed retired."
+  },
+  "protected_pending_paths_reverified": 68,
+  "original_metadata": {
+    "vocabulary_tokens": 248320,
+    "merges": 247587,
+    "path": "../glm53-matrix-selection-plan/evidence/refactor-qwen-long-tokenizer-q2-20261015-r1/vocab.gguf",
+    "sha256": "03d96b462e30fcc2b453d0ec86ad18580d3b48ec7160a5fb415b30e369cdb57f"
+  },
+  "default_native_tokenizer": false,
+  "selected_diagnostic_product_native_tokenizer": true,
+  "remaining": [
+    "Original-model OFF/native-ON bench/HTTP text/reasoning/MTP qualification",
+    "Delivery-end unchanged historical Q2 corpus guard and accepted local merge",
+    "Vision Prepare tokenization and private Gufo Model/Session ownership"
+  ],
+  "performance_claim": false,
+  "task_quality_claim": false,
+  "preserved_failures": [
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-normal/result.json",
+      "exit_code": 1
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-normal-r2/result.json",
+      "exit_code": 1
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-oracle-history/result.json",
+      "exit_code": 1
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-normal/result.json",
+      "exit_code": 8
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-raw-and-dry/result.json",
+      "exit_code": 1
+    }
+  ]
+}

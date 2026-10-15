@@ -1,5 +1,14 @@
 # Experimental transitional execution ABI 6
 
+The optional `LIE_C17_QWEN_TOKENIZER` composition preserves this executor ABI.
+`lie/qwen_tokenizer.h` owns copied GGUF vocabulary/merges and stop/control/raw
+byte views until tokenizer close. Encoding uses the shared C17 ranked BPE;
+prompt encoding consumes the existing literal/framing segment plan without
+adding BOS/EOS. Refusal or insufficient output capacity publishes no partial
+output. The native text selection also supplies reasoning/DRY token views;
+vision Prepare and private Gufo Model/Session uses remain transitional.
+It is diagnostic and default OFF pending original-model delivery acceptance.
+
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass
 before a stored-list walk. Record layouts and existing executor/request ABI

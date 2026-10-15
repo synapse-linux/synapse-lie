@@ -7,6 +7,16 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- The C17 Qwen tokenizer/splitter in src/models/qwen_tokenizer.c and
+  qwen35_split.c preserves the byte alphabet, ranked leftmost BPE, cached
+  special-marker scan and NFC/byte-preserving split behavior of independently
+  fetched official Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e (MIT).
+  src/models/byte_bpe.c centralizes the existing GLM ranked merge mechanism
+  for both family owners. LIE owns copied vocabulary/merge storage, bounded
+  output publication, literal prompt segmentation and C lifetime contracts.
+  The pristine tokenizer oracle pins both upstream source hashes; no DS4 or
+  sibling project code is imported. Vision Prepare and private Model/Session
+  tokenizer uses remain delegated; this port does not retire those objects.
 - Native typed parameters, subset-order construction and envelope policy in
   schema_frontend.c and grammar_composition.c follow independently fetched MIT
   Gufo a41e88da229441f31b49cef5ea1cbfc5f2704dc3, json_constraint.cpp (PR441).
