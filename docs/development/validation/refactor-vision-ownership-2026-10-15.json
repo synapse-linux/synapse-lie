@@ -1,0 +1,182 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-vision-ownership.v1",
+  "source_base": "dee66abac56cfe956f6e9fe154933365f6396d39",
+  "roadmap_items": [
+    "5.3",
+    "3.3",
+    "0.1",
+    "7.2"
+  ],
+  "source_files": [
+    {
+      "path": "src/core_prompt.c",
+      "sha256": "774382d797d84f619889f0b390bd46a334b528cd7dcd287e20c872f19e9f6d3e"
+    },
+    {
+      "path": "tests/test_vision.c",
+      "sha256": "e9f790ae337bdf39446cf8c40792ef62e8b3fa89d25fb8d827a7377555e7235b"
+    },
+    {
+      "path": "tests/glm53_core_contract.c",
+      "sha256": "2a9fcc5795decd92783d58efc3c59d04f5fae6ed7074262f0a2fc88c09002ab8"
+    }
+  ],
+  "commands": [
+    {
+      "receipt": "evidence/refactor-vision-ownership-20261015/build-asan/result.json",
+      "sha256": "2965559a1d36b615939809ec4b82d8d48fcc23fa99686e03b46b2549520886aa",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-vision",
+        "test_glm53_core_contract",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-vision-ownership-20261015/build-normal/result.json",
+      "sha256": "cf2b02bf01caa6d0db27624154a11f72546f00ebace3e6400f57c71d792ee91b",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-vision",
+        "test_glm53_core_contract",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-vision-ownership-20261015/build-products-glm/result.json",
+      "sha256": "a325f16ef3dc0cb17ae180dd170e5f22bebb7a6170840c953c16c956b1372e83",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-glm-product-20261015",
+        "--target",
+        "synapse-lie-bench",
+        "synapse-lie-server",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-vision-ownership-20261015/build-products-qwen/result.json",
+      "sha256": "bcff55fbf532ff86f55ca4de24707c8fcfdda624944d4b6ecebd07b78c00d5d9",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "synapse-lie-bench",
+        "synapse-lie-server",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-vision-ownership-20261015/build-regression/result.json",
+      "sha256": "40a9b529f6795e55b43f0dcad662b442a7800f2a07430a14f1fcbd5e58f107f3",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-vision",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-vision-ownership-20261015/test-asan/result.json",
+      "sha256": "b1b79a5ef250f3c831bdf822b25b9e7098ac57ea3e75638eb40eef339f9711a7",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(vision-model-neutral-contract|glm53_canonical_core_contract)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-vision-ownership-20261015/test-normal/result.json",
+      "sha256": "b54112e11fe0885e5cae67e2038a38b8c48aa4fae2d8214a2c534446380011b3",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(vision-model-neutral-contract|glm53_canonical_core_contract)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-vision-ownership-20261015/test-regression/result.json",
+      "sha256": "94b9d88a1b25a5955bae8872cd3674751b1bb48ab0b5443230d88cbccdf0b292",
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^vision-model-neutral-contract$"
+      ]
+    }
+  ],
+  "source_review": {
+    "path": "evidence/refactor-vision-ownership-20261015/source-review.json",
+    "sha256": "682d47d2ddfb69f8ff4b73ba14cd2c7a3dfef4b7942bf55ff012bd172f542f73"
+  },
+  "verification": {
+    "normal_host_checks_passed": 2,
+    "asan_ubsan_host_checks_passed": 2,
+    "qwen_bench_server_linked": true,
+    "glm_bench_server_linked": true,
+    "numerical_algorithm_changed": false,
+    "input_or_position_algorithm_changed": false,
+    "original_model_run": false,
+    "performance_benchmark": false,
+    "develop_merge": false
+  },
+  "accepted_scope": [
+    "Three vision close failures: context refusal, post-attach close, and context-overflow truncation retry.",
+    "Initiating context-budget diagnostic plus close failure retained in core and retired job metadata; one raw flow error terminal.",
+    "No prefill/decode in any refusal; no numerical sequence for context/truncation failure; post-attach sequence closes exactly once.",
+    "Actual GLM provider refuses vision and MTP+vision before model admission/session/forward, with no fallback.",
+    "Existing image copy, UTF8 placement, parser rejection and scope checks remain in the focused vision fixture."
+  ],
+  "retained_failure": {
+    "receipt": "evidence/refactor-vision-ownership-20261015/test-regression/result.json",
+    "exit_code": 8,
+    "cause": "New truncation retry case reproduces loss of initiating context-budget diagnostic when closing the prepared vision prompt fails."
+  },
+  "limits": [
+    "Current original Qwen image encoder/physical-position/state/client parity remains3.3/5.3. Historical image receipts are tied to their own sources/models.",
+    "N2 historical loop/close causality is not resolved by this concrete vision error propagation fix.",
+    "Qwen encoder/prepared layout remains upstream private; retiring that dependency remains6.3.",
+    "No claim about performance, image recognition or numerical quality."
+  ],
+  "remaining_ledger": "docs/development/REFACTORING-ROADMAP-2026-10-14.md"
+}

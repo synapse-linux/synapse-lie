@@ -430,17 +430,25 @@ focused checks, original-model qualification and merge status remain distinct.
   providers from explicit GLM C2/state/vision refusals. Preserve each model's
   predictor, sampling and acceptance algorithms. No new lifecycle manager is
   needed; Qwen private predictor ownership remains 6.2/6.3, not closed here.
-- **5.3 — open:** finish vision ownership and image identity through the same
-  admission/retirement path. The close-error source correction and synthetic
-  checks exist; original-model vision has never been qualified by text-only
-  Terminal Bench. Exit: supported image positions, state and retirement are
-  checked; unsupported models fail explicitly before work.
-  Remaining: trace image input/identity and position mapping from each client
-  through admission, preparation and model close. Preserve both the initiating
-  failure and a later close failure. Qualify a supported original-model image
-  path before claiming vision completion; its model/fixture is not established
-  by the existing Terminal Bench runs. Keep N2's historical causal question
-  separate from this required resource/error handling.
+- **5.3 — local code / qualification pending:** the [vision owner map](VISION.md#ownership-after-the-core-refactoring--october-15-2026)
+  traces parser spans, one copied job arena, prepared layout, physical positions,
+  scope/attachment and common retirement. No image-specific lifecycle manager
+  is needed. A remaining truncation-retry close failure lost the initiating
+  context/provider diagnostic; a failing regression reproduced it, and the
+  corrected branch now retains both errors before any retry or prefill.
+  Two focused normal and ASan/UBSan checks pass, covering rejection, post-attach
+  close and truncation close failures, plus actual GLM vision/MTP+vision refusal
+  before model/session creation. Bench/server for Qwen and GLM link. The
+  [checkpoint](validation/refactor-vision-ownership-2026-10-15.json) retains the
+  failure and source-preservation proof; image/position/numerical algorithms
+  are unchanged. The ABI note now uses the existing flow operation's actual
+  name, `lie_flow_return_empty`, and the vision note points to the current
+  request ABI instead of its historical version.
+  Remaining: current original Qwen image positions, semantic state and matched
+  client retirement qualification under3.3/5.3, then delivery integration.
+  Text-only Terminal Bench and historical image builds do not qualify this
+  current encoder path. Qwen vision delegation remains6.3; N2's historical
+  causal question remains separate and open.
 - **5a.1 — source verified / integration pending:** GLM session operations now
   have separate C17 owners in `session_prefill.c`, `session_decode.c`,
   `session_matrix.c`, `session_mtp.c` and private `session_ops.h`.

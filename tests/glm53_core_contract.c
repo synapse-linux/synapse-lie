@@ -70,6 +70,23 @@ static void unsupported_prefix_cache(void) {
     }
     assert(!rmdir(directory));
 }
+static void unsupported_vision(void) {
+    for(unsigned joint=0;joint<2;++joint){
+        lie_core_options options={.model_path="literal-mock-only",.context=128,
+            .chunk=2,.max_active=1,.vision_model_path="literal-projector-only"};
+        if(joint)options.mtp_model_path="literal-mock-only";
+        unsigned before_models=model_admissions,before_opens=opens,before_steps=steps;
+        lie_core *core=lie_core_create(&options);assert(core);wait_core(core,LIE_FAILED);
+        lie_core_info state;lie_core_snapshot(core,&state);
+        assert(strstr(state.error,"does not implement this capability"));
+        assert(!state.active&&!state.queued&&!state.vision.max_images);
+        lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
+        /* Actual GLM capability refusal: no target admission, numerical
+         * session or plaintext fallback, including the combined mode. */
+        assert(model_admissions==before_models&&opens==before_opens&&
+               steps==before_steps&&!live_sessions);
+    }
+}
 int main(void) {
     lie_core_options options={.model_path="literal-mock-only",.context=128,.chunk=2,.max_active=1};
     lie_core *core=lie_core_create(&options);assert(core);wait_core(core,LIE_READY);
@@ -78,6 +95,7 @@ int main(void) {
     lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
     assert(live_sessions==0);
     unsupported_prefix_cache();
+    unsupported_vision();
     puts("GLM canonical core contract passed; mock device only, not inference");
     return 0;
 }

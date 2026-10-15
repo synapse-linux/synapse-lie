@@ -2,6 +2,27 @@
 
 # Development progress
 
+## Vision truncation close failures retain their cause — October 15, 2026
+
+The current vision ownership review found a missed branch: closing a prepared
+image prompt before a context-truncation retry reported only the close failure.
+A regression failed exit8 on this branch. The correction retains the initiating
+provider/context-budget error and appends the close failure, then retires before
+another preparation or prefill. Image parsing, physical positions, scope,
+numerical algorithms and ordinary successful paths are unchanged.
+
+Two focused normal and ASan/UBSan checks pass. They verify three close-failure
+locations with no forward work, including exactly-once sequence close after
+attachment, and actual GLM vision/MTP+vision refusal before model admission.
+Both Qwen and GLM bench/server link. The [checkpoint](development/validation/refactor-vision-ownership-2026-10-15.json)
+and [vision owner map](development/VISION.md#ownership-after-the-core-refactoring--october-15-2026)
+record current source boundaries. The ABI note now names the existing
+`lie_flow_return_empty` operation; no ABI was changed.
+
+Current original-image/model-state/client qualification remains3.3/5.3;
+Qwen private encoder removal remains6.3. N2 historical loop/close causality
+stays deferred. No GPU, performance test or develop merge occurred here.
+
 ## Shared MTP failure/retirement ownership verified — October 15, 2026
 
 Two identical failed-cohort output clearing blocks now share one private

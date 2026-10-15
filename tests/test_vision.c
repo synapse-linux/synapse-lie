@@ -189,7 +189,8 @@ static void family(const char *encoder, unsigned max_images,
   lie_core_destroy(c);
 }
 static void failed_vision_close(void) {
-  for (unsigned admission = 0; admission < 2; ++admission) {
+  for (unsigned scenario = 0; scenario < 3; ++scenario) {
+    fake_calls_reset();
     lie_core_options options;
     lie_core_options_init(&options);
     options.model_path = ":fixture:";
@@ -203,19 +204,23 @@ static void failed_vision_close(void) {
     size_t bytes = 0;
     unsigned char *data = pixels(&bytes);
     lie_image_input image = {data, bytes, LIE_IMAGE_PNG, 0, 0};
-    lie_chat_message message = {LIE_CHAT_USER, "image", 5};
+    lie_chat_message messages[] = {{LIE_CHAT_USER, "old", 3},
+                                    {LIE_CHAT_USER, "image", 5}};
+    bool truncate = scenario == 2;
+    image.message_index = truncate ? 1 : 0;
     lie_core_request request;
     lie_core_request_init(&request);
-    request.chat.messages = &message;
-    request.chat.count = 1;
+    request.chat.messages = truncate ? messages : messages + 1;
+    request.chat.count = truncate ? 2 : 1;
     request.images = &image;
     request.image_count = 1;
-    request.max_tokens = admission ? 4 : 127;
+    request.max_tokens = scenario == 1 ? 4 : 127;
+    request.truncate_oldest = truncate;
     fake_vision_close_fault(true);
     lie_job *job = NULL;
     assert(lie_core_submit(core, &request, &job) == 0);
     lie_core_info state = ready(core, LIE_FAILED);
-    const char *expected = admission ? "synthetic_vision_close_failure"
+    const char *expected = scenario == 1 ? "synthetic_vision_close_failure"
         : "context_budget_exceeded; close: synthetic_vision_close_failure";
     assert(!strcmp(state.error, expected));
     lie_job_info info = {0};
@@ -229,6 +234,9 @@ static void failed_vision_close(void) {
     lie_flow_event terminal = {0};
     assert(lie_flow_next(lie_job_flow(job), &terminal) == LIE_FLOW_OK &&
            terminal.end == LIE_FLOW_ERROR);
+    fake_calls calls = fake_calls_snapshot();
+    assert(calls.create == (scenario == 1) && calls.close == (scenario == 1) &&
+           !calls.prefill && !calls.decode);
     lie_job_release(job);
     free(data);
     lie_core_stop(core);
