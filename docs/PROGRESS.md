@@ -17,17 +17,17 @@ end-of-delivery historical-reference guard is complete. No DS4 source,
 service, model or cache was changed. Numerical algorithms and reactive ownership
 are preserved.
 
-The final unchanged historical-reference Q2 guard (plan7a7aa0d6, source547c81f8)
-passes execution/review/collection/closure and64 accepted-source ID/full-logit
-comparisons. Candidate PP means at2/4/6/8K are1591.035/1510.386/1476.143/1482.985;
-TG27.964/27.959/28.000/27.967. Both8K samples return to the earlier accepted range
-(1483.456/1482.515). One6K sample is slower (1497.288/1454.998), alongside varying
+The final unchanged historical-reference Q2 guard (plan 7a7aa0d6, source 547c81f8)
+passes execution/review/collection/closure and 64 accepted-source ID/full-logit
+comparisons. Candidate PP means at 2/4/6/8K are 1591.035/1510.386/1476.143/1482.985;
+TG 27.964/27.959/28.000/27.967. Both 8K samples return to the earlier accepted range
+(1483.456/1482.515). One 6K sample is slower (1497.288/1454.998), alongside varying
 historical controls; no header-caused speedup or proven zero regression is
-claimed. Earlier8K decreases remain recorded. Strong0f52b24a; releasec65110a9;
+claimed. Earlier 8K decreases remain recorded. Strong 0f52b24a; release c65110a9;
 external scans clean. The owner waived original locks; none are claimed held.
-The header/native-text functional slice is accepted for local integration with
-these limits; the full Gufo retirement and nine remaining stable roadmap IDs stay
-open. [Delivery receipt](development/validation/refactor-http-headers-2026-10-15.json).
+The header/native-text functional slice is merged locally into develop in
+`16d986bf`, with an identical accepted feature/merge tree and no push. The full Gufo retirement and nine remaining stable roadmap
+IDs stay open. [Delivery receipt](development/validation/refactor-http-headers-2026-10-15.json).
 
 ## October 15 — tokenizer8K diagnosis narrows the attribution
 
@@ -76,8 +76,8 @@ unchanged verifier was retried. No task-quality or performance claim follows.
 
 New ICU/native-chat configurations now select the C17 text tokenizer by default;
 the existing OFF override remains diagnostic. The whole text delivery has run its historical-reference Q2 guard; develop
-integration of the combined header/text slice follows the subsequent completed
-guard. Earlier performance diagnostics remain preserved.
+the combined header/text slice is integrated in `16d986bf` after the
+subsequent completed guard. Earlier performance diagnostics remain preserved.
 Full6.1, Gufo Model/Session/vision retirement and the nine remaining stable
 roadmap items remain open. No mathematical kernel or sampling policy changed.
 

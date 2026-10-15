@@ -91,6 +91,9 @@ is delivered only after its local develop integration and acceptance checks.
 
 ## Requested header/cache extension (1.1 / 3.1 / 5.1 / 7.2)
 
+**Delivered and locally merged in `16d986bf`; no push.** The accepted feature
+and merge trees are identical. This closes this explicit extension only.
+
 The owner requested the DS4 session/origin headers and refactoring of touched
 sections. This is an explicit feature extension of the delivered HTTP/cache
 contracts, not a numerical algorithm change or a replacement roadmap.
@@ -105,8 +108,8 @@ comparisons pass (plan7a7aa0d6). PP means2/4/6/8K are1591.035/1510.386/1476.143/
 1482.985, TG27.964/27.959/28.000/27.967; a slower6K sample remains recorded.
 Both8K candidates return to the prior accepted range. No header-caused speedup
 or proven zero regression is claimed; earlier decreases are not erased.
-This functional header/native-text slice is accepted for local develop integration
-with those timing limits; it does not close the remaining engine roadmap.
+This functional header/native-text slice is locally integrated with those timing
+limits; it does not close the remaining engine roadmap.
 The [receipt](validation/refactor-http-headers-2026-10-15.json) binds checks and limits. Full Gufo/model/vision retirement and the nine remaining
 stable IDs below are still open. No completed numerical/quality gate is inferred
 from header tests. See [HTTP](../reference/HTTP.md#request-headers-and-session-provenance)

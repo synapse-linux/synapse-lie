@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.http-cache-headers.v1",
-  "status": "implemented-host-and-sanitizer-qualified-delivery-guard-complete",
+  "status": "delivered-local-develop-with-recorded-timing-variation",
   "base_commit": "a359454ee91e48172e15d3b78e3aaaab60c51d56",
   "roadmap_items": [
     "1.1",
@@ -197,5 +197,12 @@
     "sha256": "0cd19d8a443702412d34939bae9aa904973d2a3bccb85924c0542168d65c61b9",
     "unchanged_paths": 68
   },
-  "merge": "pending local develop integration of this accepted functional slice; no publication"
+  "merge": {
+    "commit": "16d986bfc8c7852a23d89840c0d2281bd4d399b3",
+    "feature_commit": "ff7f6bed286f4b5d07f5f38db1c44b3357b48cae",
+    "tree": "1f279c3a55b5fff37a4c29f91d4d4154ff8012de",
+    "trees_identical": true,
+    "receipt": "evidence/refactor-http-headers-20261015/merge-receipt.json",
+    "publication": false
+  }
 }

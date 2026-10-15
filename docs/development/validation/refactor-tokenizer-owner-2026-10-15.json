@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.tokenizer-text-owner.v1",
-  "status": "functional-path-qualified-final-header-delivery-guard-complete-local-integration-accepted-with-timing-variation",
+  "status": "functional-native-text-slice-delivered-local-develop-with-recorded-timing-variation",
   "base_commit": "0c2cd282d7302ad8994c28ca84c922a4a856033b",
   "source_files": {
     "CMakeLists.txt": "8b328929c1233ff3cf467988665a4d5a8347979d2ba9bb04bad7224d25f03365",
@@ -295,6 +295,7 @@
       1483.4560092901895,
       1482.5148610442186
     ],
-    "finding": "Both8K candidates return to prior accepted throughput in the final delivery; previous lower samples and unestablished variation root cause are retained. One6K candidate still varies. No causal speedup attributed to tokenizer or headers."
+    "finding": "Both8K candidates return to prior accepted throughput in the final delivery; previous lower samples and unestablished variation root cause are retained. One6K candidate still varies. No causal speedup attributed to tokenizer or headers.",
+    "local_develop_merge": "16d986bfc8c7852a23d89840c0d2281bd4d399b3"
   }
 }
