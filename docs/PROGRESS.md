@@ -2,6 +2,29 @@
 
 # Development progress
 
+
+## October 15 — remaining client state witnesses
+
+Original SSD/joint r1 exited1 on a test assumption: bench restart restored all
+1140 tokens, while HTTP correctly missed the executable-bound SSD namespace.
+The existing contract hashes full executable/loaded libraries; no cross-client
+binary portability was promised. Actual HTTP output IDs still matched the
+cold bench; MTP+vision was not reached. External closure passed, all29 hashes
+verified. Strong `ed97921e2027538df14be0c56d991d4799fe184169ad750d72c81934d648c224`;
+release `2da7d7c0d1160a393fa4fc2f04e6f01cb8367a42f2fe32abb08a0c2545852f4d`.
+
+The bounded r2 functional plan `f2f899e1…cd875a` reuses the passing bench rows,
+hash-verifies/copies the sealed producer state into a fresh owned directory,
+then restarts the identical HTTP executable and runs joint MTP+vision. Its
+synthetic driver/reviewer and both original cases pass. The original HTTP
+restart restores1140 SSD tokens with zero prefill; joint image/MTP matches
+99 physical IDs and32 output IDs, including25 drafted/23 accepted tokens.
+Independent review/collection pass (71 hashes); external retirement passed
+after a retained first bind failure. See the [checkpoint](development/validation/refactor-ssd-joint-2026-10-15.json). No algorithms,
+identity validation, kernels or numerical profiles changed. Follow the single
+[roadmap](development/REFACTORING-ROADMAP-2026-10-14.md): finish these witnesses,
+run one unchanged historical Q2 phase-end guard, then merge locally.
+
 ## Current original-model client features pass — October 15, 2026
 
 One frozen suite on source `2d98828b` passed all five current Qwen/GLM feature

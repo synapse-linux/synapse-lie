@@ -63,6 +63,11 @@ and retired witnesses agree at the recorded geometries. Separate original
 held-loan peer completion/cancellation checks pass for Qwen AR and MTP.
 Different224 red/blue images expand to the same86 IDs, but only the same image
 restores its cached state. These are functional same-provider witnesses;
-current SSD and joint MTP+vision still need their next frozen scope. Large-
+the [remaining feature receipt](validation/refactor-ssd-joint-2026-10-15.json)
+now adds same-executable SSD restart through both clients at1140 tokens with
+RAM off, zero prefill and exact output IDs. Joint MTP+vision also passes at99
+physical tokens/32 outputs,25 drafted/23 accepted, with red/blue isolation.
+SSD identities include the full executable, so cross-binary reuse is
+unsupported and remains6.2/7.1; no identity check was weakened. Large-
 context, stochastic RNG, independent numerical/vision quality and throughput
 claims are not inferred. GLM's unsupported C2/state/vision cases stay refused.

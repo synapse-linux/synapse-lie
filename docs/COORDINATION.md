@@ -1,5 +1,32 @@
 # DS4 / synapse-lie coordination
 
+
+## SSD/joint r1 closed; bounded functional r2 — October 15, 2026
+
+`lie-refactor-client-parity-ssd-joint-20261015-r1` failed its cross-executable
+SSD assertion; own retirement/release and two external scans passed. Strong
+`ed97921e2027538df14be0c56d991d4799fe184169ad750d72c81934d648c224`;
+release `2da7d7c0d1160a393fa4fc2f04e6f01cb8367a42f2fe32abb08a0c2545852f4d`;
+registry `2599d81c45347eda2db3d530cf221d35dfd33bedbe179fc5ca29ee48937e3545`.
+All29 hashes verified, model metadata unchanged, KFD/groups empty, ports free.
+No r1 job or future grant remains. The failed assertion is preserved.
+
+Next single frozen scope is `lie-refactor-client-parity-ssd-joint-20261015-r2`,
+plan `f2f899e10ea33d07e5074099a23d7de34a071d8b34d785c065a9687369cd875a`:
+reuse sealed bench restart rows, privately copy/hash-verify own retained SSD
+payloads (at most1GiB, producer unchanged), independently restart the identical
+HTTP executable, then joint MTP+vision. Full Qwen weight identity read is
+explicitly scoped to that one SSD HTTP process. No sidecar/GLM heavyweight hash,
+remote build/install/tuning/cleanup. Owner-waived five locks/GLM peer declaration;
+fresh live admission and owned closure/release/external verification required.
+Original r2 runner/review exit0; all71 hashes verify. Strong closure
+`686f9757deb6a867490dd94102709e996fde85ac3ca615d645d61ef4c96a1c26`;
+release `8bd973e4470036db6a833682a0c6fe4f33e20b58f8716343a295f8d5a75dd46b`.
+External checks passed two empty owned/KFD scans, unchanged model metadata and
+free private ports; first temporary bind refusal retained. Registry
+`1060b205f7d674e70c1a97ec02b8e3638c41ea11444689aa4c803e1762bcb234`.
+No owned job, waiter, reservation or future grant remains.
+
 ## Current-client feature window closed — October 15, 2026
 
 `lie-refactor-client-parity-features-20261015-r2`, plan

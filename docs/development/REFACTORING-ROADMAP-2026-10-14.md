@@ -158,15 +158,38 @@ remain in the receipt. This is functional evidence, not a new throughput run.
 
 The remaining functional scope for this delivery is now precise:
 
-- Qwen durable state with RAM disabled: cold bench write, independently restarted
-  bench and HTTP full-prefix restore, identical physical/output IDs and finish,
-  explicit SSD counters, drained writes, bounded store/staging and no fallback.
-  Its heavyweight SSD model-identity read must be declared in the next frozen
-  scope; previous RAM-only plans do not grant it.
+- Qwen durable state with RAM disabled: same-executable cold/write and independent
+  restart through each client, identical physical/output IDs and finish, explicit
+  SSD counters, drained writes, bounded store/staging and no fallback. The r1
+  bench restart passed (1140 SSD tokens, zero prefill); its combined command
+  exited1 because the test incorrectly expected the different HTTP executable
+  to consume that checkpoint. `state_identity.c` and the existing SSD contract
+  hash the complete executable/loaded libraries: HTTP correctly missed and
+  produced its own checkpoint. This is not an inference or cache-retirement
+  failure. Cross-executable SSD portability remains unsupported; do not weaken
+  identity checks to make a test pass. Its future engine/build identity boundary
+  belongs to6.2/7.1, separately from current feature parity.
+  r1 strong/release and external checks passed; all29 artifacts verified.
+  The r2 plan below reuses the passing bench rows and copies the sealed prior
+  store into a new private directory before one identical-server restart.
+  Previous payloads remain unchanged; no bench replay. Full model identity
+  hashing is authorized once for that HTTP process only.
 - Joint Qwen MTP+vision: explicitly admit this target/predictor/projector trio,
   preserve image-scoped cold/hot state and verified output through both clients,
   and record real accepted drafts. Separate image and MTP receipts do not alone
   establish the combination. Reuse the verified GLM unsupported-mode checks.
+
+Current frozen functional retry: `lie-refactor-client-parity-ssd-joint-20261015-r2`,
+plan `f2f899e10ea33d07e5074099a23d7de34a071d8b34d785c065a9687369cd875a`.
+Its two original cases and independent review pass; all71 hashes are verified.
+HTTP SSD restart restores1140 tokens with RAM disabled and zero prefill. Joint
+MTP+vision uses99 physical tokens and32 outputs, with25 drafted/23 accepted;
+red/blue cache isolation and matched client IDs/finish/counters pass. The
+[checkpoint](validation/refactor-ssd-joint-2026-10-15.json) preserves r1 and the
+first external bind failure; the unchanged external checker subsequently passed.
+Evidence: `evidence/refactor-feature-qualification-20261015/ssd-joint-r1/`
+and `ssd-joint-r2/`. The failed original r1 assertion is retained, not relabeled
+as a passing suite. No product code or numerical policy changed for the retry.
 
 Then run the unchanged historical Q2 corpus-walk-v2 2/4/6/8K guard once at
 whole-delivery end and merge the accepted delivery locally. Do not repeat the
@@ -429,8 +452,11 @@ focused checks, original-model qualification and merge status remain distinct.
   [checkpoint](validation/refactor-state-boundary-2026-10-15.json) retains source
   proof, symbol ownership and actual command failures/exits.
   Current original RAM cold/hot1140-token bench/HTTP IDs, full-prefix state
-  and retirement now match. Remaining: durable restart with RAM off under
-  3.3/5.1, then the whole delivery's performance guard and integration.
+  and retirement now match. Same-executable SSD restart with RAM off now also
+  passes through both clients at1140 tokens, with zero prefill and exact IDs.
+  The executable-bound identity intentionally prevents cross-binary reuse; its
+  future ownership boundary remains6.2/7.1. Remaining: the whole delivery's
+  performance guard and integration.
   This source split does not qualify original MTP/vision or retire Gufo. Reuse
   the completed host contracts unless their code changes.
 - **5.2 — local code / qualification pending:** concurrency and MTP share the
@@ -448,8 +474,9 @@ focused checks, original-model qualification and merge status remain distinct.
   two failed test setups that overlooked automatic initial demand.
   Current original Qwen/GLM MTP and independent Qwen C2 now match clients;
   GLM27/23 drafts exercise rejection with preserved pre-split IDs. Original
-  Qwen held-loan peer/cancellation also passes. Remaining: joint MTP+vision
-  state, phase-end guard and integration under3.3; distinguish supported
+  Qwen held-loan peer/cancellation also passes. Joint MTP+vision now passes
+  cold/hot/scoped state and client parity at99 physical tokens,25 drafted/
+  23 accepted tokens. Remaining: phase-end guard and integration under3.3; distinguish supported
   providers from explicit GLM C2/state/vision refusals. Preserve each model's
   predictor, sampling and acceptance algorithms. No new lifecycle manager is
   needed; Qwen private predictor ownership remains 6.2/6.3, not closed here.

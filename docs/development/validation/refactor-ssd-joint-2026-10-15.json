@@ -1,0 +1,122 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-ssd-joint.v1",
+  "source_commit": "df07f4dc",
+  "product_source_unchanged_since": "2d98828b",
+  "items": [
+    "3.3",
+    "5.1",
+    "5.2",
+    "5.3"
+  ],
+  "passed": true,
+  "cases": [
+    {
+      "case": "qwen-ssd",
+      "prompt_tokens": 1140,
+      "output_tokens": [
+        32
+      ],
+      "durable_write_independent_bench_restart_restore": true,
+      "bench_restart_reused_from_sealed_producer": true,
+      "cross_executable_ssd_portability_claimed": false,
+      "durable_independent_http_restore": true,
+      "ids_finish_counts_retirement_match": true
+    },
+    {
+      "case": "qwen-joint",
+      "prompt_tokens": 99,
+      "output_tokens": [
+        32,
+        32
+      ],
+      "mtp_drafted": 25,
+      "mtp_accepted": 23,
+      "full_prefix_cold_hot_match": true,
+      "same_image_hot_changed_image_miss_red_restore": true,
+      "ids_finish_counts_retirement_match": true
+    }
+  ],
+  "receipts": [
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r1/window-plan.json",
+      "sha256": "8906cb6a52b0126f429fd273d51a2d437719b2e390b3e384365d2d93ee270687"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r1/partial-offline-review.json",
+      "sha256": "694a097557b71c2c2756c3dec69295028b56ced78a4b338e18fcae514a502683"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r1/collection.json",
+      "sha256": "0b3ff81dcf1b9cde66259dd876e5f47052c1668cb4018c8185aa59edd8f963c4"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r1/external-check.json",
+      "sha256": "4961f140ff2b4a86d8aa68bf5870c3316e448fc6e2178e7d85518ac335515117"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r1/collected/strong-closure.json",
+      "sha256": "ed97921e2027538df14be0c56d991d4799fe184169ad750d72c81934d648c224"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r1/collected/release.json",
+      "sha256": "2da7d7c0d1160a393fa4fc2f04e6f01cb8367a42f2fe32abb08a0c2545852f4d"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r2/window-plan.json",
+      "sha256": "f2f899e10ea33d07e5074099a23d7de34a071d8b34d785c065a9687369cd875a"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r2/collection.json",
+      "sha256": "2669fbb97420f4b466de25eb21956d9966f091a4dafba78bbd47488c2d127106"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r2/external-check.json",
+      "sha256": "7632d28f6ef4231c73f0ed5d4662b43d06ba028dd79e0ea58f5402121fecd4c0"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r2/external-check-attempt1.json",
+      "sha256": "eb5c479e26c3a8eff25bf666e7da677a9babe4f6963bd379a1fa4a73b18d6ad1"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r2/collected/independent-review.json",
+      "sha256": "316bd54ab8fa33a57884d1e0888a587b36fbb1aa2a5fb7713e0470b323a5822e"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r2/collected/strong-closure.json",
+      "sha256": "686f9757deb6a867490dd94102709e996fde85ac3ca615d645d61ef4c96a1c26"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/ssd-joint-r2/collected/release.json",
+      "sha256": "8bd973e4470036db6a833682a0c6fe4f33e20b58f8716343a295f8d5a75dd46b"
+    }
+  ],
+  "actual_exit_codes": {
+    "r1_runner": 1,
+    "r1_partial_offline_review": 0,
+    "r1_external": 0,
+    "r2_runner": 0,
+    "r2_review": 0,
+    "r2_external_attempt1": 1,
+    "r2_external": 0
+  },
+  "collected_hashes_verified": {
+    "r1": 29,
+    "r2": 71
+  },
+  "strong_closure_sha256": "686f9757deb6a867490dd94102709e996fde85ac3ca615d645d61ef4c96a1c26",
+  "release_sha256": "8bd973e4470036db6a833682a0c6fe4f33e20b58f8716343a295f8d5a75dd46b",
+  "registry_sha256": "1060b205f7d674e70c1a97ec02b8e3638c41ea11444689aa4c803e1762bcb234",
+  "numerical_product_changed": false,
+  "five_locks_owner_waived": true,
+  "future_grant": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "limits": [
+    "Same-executable SSD namespace/restart through each client, not cross-binary portability. Existing full executable/loaded library identity preserved.",
+    "Bench restart evidence reused from failed combined r1; HTTP r2 reads a private hash-verified copy of sealed producer state. Producer payloads are unchanged.",
+    "Joint image/MTP functional witness at99 physical tokens and32 output tokens; no broad vision quality, stochastic RNG or long-context state acceptance.",
+    "First external bind attempt failed; later read-only TCP inventory was empty and unchanged checker passed. No inference replay."
+  ],
+  "next": "One whole-delivery unchanged historical Q2 corpus-walk-v2 ABBA guard, then local develop integration; broader5a/6 ownership remains open."
+}
