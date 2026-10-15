@@ -17912,3 +17912,44 @@ retains exact scopes, source identities and exits. All68 protected pending paths
 remain unchanged. Continue E with dense GPU projections, fused/routed/recurrent/
 attention ownership and remaining Model/Session/Gufo retirement. F remains
 deferred; no phase closure, develop merge or intermediate performance benchmark.
+
+### Phase E selected Q8 GEMM ownership — October16,2026
+
+C17 owns selected dense Q8 launch geometry and eligibility; the narrow C enqueue
+boundary owns wave32 short/narrow/wide, native wave64 Q8_0, fixed HC down and
+shared gate/up. The selected HIP bodies preserve ordered K32 arithmetic, HC F32
+rounding barriers, tile layouts and launch shapes. Q8 block/math helpers are
+shared with remaining consumers. The transitional wave64 numerical definition,
+header declaration and build entry are removed; Model/Session, scratch arenas,
+streams/graphs and the remaining operators are still transitional.
+
+Four focused CTests pass normally and under ASan/UBSan.154 dense policy shapes,
+fixed HC/pair thresholds and refusal/output-preservation checks pass; three HIP
+syntax checks pass. The first complete provider build exits1 because the wave64
+flag was set outside the target source directory. Fresh r5 with TARGET_DIRECTORY
+passes, and its actual Ninja command includes native wave64. A first local audit
+path error is also preserved; its corrected audit passes. No numerical changes
+were needed. Bench and server link all five owned policy/enqueue symbols.
+
+Synthetic plan8cce3748 passes114 cases/171 exact-bit reports,57 graph captures
+and replays with changed operands,315190440 bytes and output tail guards. This
+covers all three wave32 plans, the1024-token wave64 boundary, HC down and shared
+pair. Plan-derived route counts are not rocprof dispatch counts. Strong492f48b4,
+release782e67b7,11 collected hashes and two external empty owned/KFD scans pass.
+
+Original Qwen plan167dcbc3 preserves old/new/HTTP C1 physical31/seven output IDs,
+finish/counts and identical40-entry Dense plans. A separate raw1025-token C1 pair
+preserves output IDs and counts; native C2 preserves both complete32-token output
+streams on the accepted30-token input. The C2 reactive peer completes while the
+other output is borrowed; that held job is cancelled and retired. Eight model
+processes and eleven jobs include one intentional cancellation. No MTP, vision,
+quality or performance gate. Strong851f55e9/release835b2a5e,48 collected hashes,
+identical local review replay and first-try external closure pass; private ports
+19901/19902 are free, owned groups/KFD empty and model metadata unchanged.
+
+[Q8 GEMM receipt](development/validation/refactor-qwen-q8-gemm-2026-10-16.json)
+records accepted scopes and preserved failures. All68 protected pending paths
+remain unchanged. The nine remaining E ledger IDs remain open; next numerical
+boundaries are Q8 vector/F16/BLAS, remaining fused/routed/recurrent/attention,
+then full Model/Session/build retirement. F stays deferred. This intermediate
+checkpoint does not merge develop or run the phase-end throughput benchmark.

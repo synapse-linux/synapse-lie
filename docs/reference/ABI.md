@@ -2976,3 +2976,17 @@ over borrowed device spans and stream. Inputs require the original16-byte
 alignment and output4-byte alignment; model GPU arenas supply these. Completion
 and resource bounds remain with the owner. Existing core/state ABI layouts and
 the selected numerical cache identity are unchanged.
+
+`lie/qwen_gemm.h` owns the selected Q8_0 GEMM shape plan: short128x64,
+wide128x128, narrow64x128, and native wave64 only for batch>=1024 with
+m2560/k6144. Fixed HC down m320/k10240 and shared gate/up m640/k2560 retain
+batch>=96. Invalid operation/shape, signed dimension overflow or unsigned
+launch/output range overflow leaves the plan unchanged. The plan is host-only
+and carries no model/provider types, allocations or stream operations.
+`lie/hip_qwen_q8_gemm.h` borrows Q8_0 weights, tiled Q8 activations, output and
+stream. Ordinary output is F32; HC down and shared pair output are F16. Weight
+blocks remain34 bytes; the existing activation layout is unchanged. The caller
+retains device-buffer capacity, alignment, lifetime and completion ownership.
+The shared pair retains its immediate HIP last-error check; ordinary/HC launches
+retain their prior enqueue-only status. Separate wave64 compilation is internal,
+not a precision switch. No core/state ABI layouts or numerical defaults change.

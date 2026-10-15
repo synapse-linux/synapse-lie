@@ -1,0 +1,240 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-qwen-q8-gemm.v1",
+  "source_parent_commit": "fc6e851e355ceaa3d2fad6ebe9ef52a6cb6389ae",
+  "branch": "feature/core-owner-phase4-integration",
+  "status": "Selected dense Q8 projection boundary qualified; full phase E remains active/incomplete, F deferred",
+  "roadmap_items": [
+    "0b.1",
+    "5a.2",
+    "7.1",
+    "7.2"
+  ],
+  "algorithms_changed": false,
+  "launch_geometry_changed": false,
+  "f32_prefill_attention": false,
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "source_owner": "C17 selected Q8 GEMM shape plan; owned HIP wave32/wave64, HC down and shared gate/up bodies",
+  "transitional_owner": "Gufo Executor still owns model topology, scratch arena, streams/graphs and Model/Session lifetime",
+  "contracts": [
+    "include/lie/qwen_gemm.h",
+    "include/lie/hip_qwen_q8_gemm.h"
+  ],
+  "caller_map": [
+    {
+      "caller": "Executor::Dense",
+      "previous": "W8A8Gemm",
+      "owned": "lie_hip_qwen_w8a8_gemm"
+    },
+    {
+      "caller": "Executor::LinearAttention output",
+      "previous": "W8A8Gemm",
+      "owned": "lie_hip_qwen_w8a8_gemm"
+    },
+    {
+      "caller": "Executor::HcMix",
+      "previous": "HcDownF16Gemm / W8A8Gemm",
+      "owned": "lie_hip_qwen_hc_down_q8_half / lie_hip_qwen_w8a8_gemm"
+    },
+    {
+      "caller": "Executor::GatedDense",
+      "previous": "SharedQ8PairHalf",
+      "owned": "lie_hip_qwen_shared_q8_pair_half"
+    }
+  ],
+  "checks": [
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/host-tests/result.json",
+      "sha256": "aae87bcc40c0fa650a37e793004b737b9259aa7b70392a6a9fdc4f0ac40e0cac"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/asan-tests/result.json",
+      "sha256": "0d25d663f6f2ca9ae77734d707f7254bce382813eb05a476fcf082117e33687e"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/source-audit.json",
+      "sha256": "534dab0d519c59036858f879b5b8bdb5d72673194998533e0ce877203ff32270"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/syntax-results.json",
+      "sha256": "9d918104fff2cbd99b787e1aaecba4011a9bf4d1a8f8d82a5a130c92b61a0d0f"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/wave64-integration-audit.json",
+      "sha256": "5022a59658e63783b0ca500c91c6cbe277551b76b4553fb1aeaa8a4b3b1f0894"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/fixture-build/result.json",
+      "sha256": "4b0dd407b6ab165b36bde9452a3cc83e4f79198ca24bc6e7b458f36b1e0cbbec"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/provider-build-retry-supervisor/result.json",
+      "sha256": "718de2a1ab8249f23b56ef82b12285302981f42274fb901f4810b8749c90acdf"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/product-configure/result.json",
+      "sha256": "be60be7497d35c26e50add7c3a1deabe889d68846700dc239c775942bb5f4179"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/product-build/result.json",
+      "sha256": "b454c9de5bd03fb139e18f9b402c2565634bcc026c16067382f47227b29bcb05"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/sealed-binaries.json",
+      "sha256": "2e0b70caf8bfe6390be3e780a2bf1f411bbc0caa98628f58e72a34616c1b0db5"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/linked-symbols.json",
+      "sha256": "c2797a25b3c6f908d01c9d60f4e7013f1c218063d3e7ef46a7e2b3ae4b9fbe8a"
+    }
+  ],
+  "source_provenance": {
+    "path": "third_party/gufo/qwen-q8-gemm-port.json",
+    "sha256": "07906dc7e29df40d2d0f53bd0682bb6293682be0b688a1224d60ef03d81e4159"
+  },
+  "provenance_status_scope": "built/gpu_qualified/measured flags in source provenance are frozen import-time status; acceptance is recorded by this receipt",
+  "provider_receipt": {
+    "path": "build/refactor-e-provider-r5-20261016/BUILD-RECEIPT.json",
+    "sha256": "b8cd2091560d984f7853e3b34b251ae2239019cfdc9208a8de172429da8b93c0"
+  },
+  "synthetic": {
+    "passed": true,
+    "plan_sha256": "8cce37481b37ed076cfce1327815a567ef0311818e02ff49f494a252e31d4682",
+    "cases": 114,
+    "reports": 171,
+    "bit_parity": true,
+    "tail_guards": true,
+    "graph_cases": 57,
+    "graph_replay_reports": 114,
+    "plan_route_reports": {
+      "0": 54,
+      "1": 45,
+      "2": 27,
+      "3": 18,
+      "4": 27
+    },
+    "compared_bytes": 315190440,
+    "model_inference": false,
+    "performance": false
+  },
+  "original_model": {
+    "passed": true,
+    "plan_sha256": "167dcbc37f6f3e0d23aba603d293723eb006d1043310fee382d2ccd0bd6aa361",
+    "prompt_tokens": 31,
+    "output_tokens": 7,
+    "ids_finish_counts_retirement_match": true,
+    "static_plan_identical": true,
+    "reached_route_masks_identical": true,
+    "catalog_entries": 40,
+    "fingerprint": "13f672fdcf0eb62d",
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "scope": "Ordinary Dense catalog only; host calls are not GPU replay counts",
+    "c2_complete_ids_equal": true,
+    "c2_prompt_tokens": 30,
+    "c2_output_tokens": [
+      32,
+      32
+    ],
+    "reactive_peer_completed_while_output_borrowed": true,
+    "reactive_cancellation_retired": true,
+    "long_c1_prompt_tokens": 1025,
+    "long_c1_ids_finish_counts_equal": true,
+    "long_c1_quality_assessed": false,
+    "device_launch_trace_assessed": false
+  },
+  "windows": [
+    {
+      "plan": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/gpu-r1/window-plan.json",
+        "sha256": "8cce37481b37ed076cfce1327815a567ef0311818e02ff49f494a252e31d4682"
+      },
+      "label": "lie-refactor-q8-gemm-gpu-20261016-r1",
+      "strong_sha256": "492f48b4026c5cabe8f8143c8b126a4fa278f54438a7c8f2afb6f9b2b7f7c574",
+      "release_sha256": "782e67b7895d1035d5925f0c1d01f2c81072038a601efb599bf8d8c399860738",
+      "collection": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/gpu-r1/collection.json",
+        "sha256": "ac86fc07866f82b8e8e615bb283a03bd544bb312391fbde1de270237fa8c294c"
+      },
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/gpu-r1/collected/independent-review.json",
+        "sha256": "f191570605b748e241760fc96c5cccc78d76245ea3a1859ac030795ca4b8ae80"
+      },
+      "external_check": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/gpu-r1/external-check.json",
+        "sha256": "c321fb10105352bb27591db65359294f0bd2c804cab8825ea4a91168920561e4"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/gpu-r1/local-review-replay.json",
+        "sha256": "8f8b4b8eaf3f145d92c6dc496b5bd451f6ea8e8487d5b77ad7a1188769e31fbb"
+      },
+      "performance_assessed": false,
+      "future_grant": false
+    },
+    {
+      "plan": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/model-r1/window-plan.json",
+        "sha256": "167dcbc37f6f3e0d23aba603d293723eb006d1043310fee382d2ccd0bd6aa361"
+      },
+      "label": "lie-refactor-client-parity-e-q8-gemm-20261016-r1",
+      "strong_sha256": "851f55e9614ab2fe7e8b7421e4ba22f2f1d1c821c88b3bbe4b2ea7f43fd6bd1f",
+      "release_sha256": "835b2a5e79d02ea22cab3039b3fb7e2c73b149163580190ffa0beb947f91ee8e",
+      "collection": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/model-r1/collection.json",
+        "sha256": "1f5d43a21569f0fa725c6030ec18f5639ad7ed2449ede666555c3e5d7c639e0b"
+      },
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/model-r1/collected/independent-review.json",
+        "sha256": "5121d8088107ca168487f1e47b7a010837614139d0a95b5d2741727879a81004"
+      },
+      "external_check": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/model-r1/external-check.json",
+        "sha256": "a6d464a84112cd6c7f86ed74a6fe200a93ee47b2b8f1f8a35ffc661b3fd92c37"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-q8-gemm-20261016/model-r1/local-review-replay.json",
+        "sha256": "2025754f40a1959c3805f908a252fe9f23472dbf3e8d23d30fbc27d59b13cf68"
+      },
+      "performance_assessed": false,
+      "future_grant": false
+    }
+  ],
+  "failures_preserved": [
+    {
+      "path": "evidence/refactor-e-provider-r4-20261016/result.json",
+      "actual_exit_code": 1,
+      "cause": "wave64 compile flag set outside source target directory",
+      "correction": "TARGET_DIRECTORY gufo_qwen38_flash_next; fresh r5 build exit0; numerical fixture unchanged"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-gemm-20261016/wave64-integration-audit-first-attempt.json",
+      "actual_exit_code": 1,
+      "cause": "local audit path construction",
+      "correction": "actual Ninja stanza selection; corrected audit exit0"
+    }
+  ],
+  "protected_pending_paths_unchanged": 68,
+  "performance_assessed": false,
+  "model_quality_assessed": false,
+  "phase_e_complete": false,
+  "phase_f_deferred": true,
+  "develop_merge": false,
+  "future_grant": false,
+  "remaining_ledger_ids": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "limits": [
+    "Ordinary Dense observations are successful host launcher returns, not device trace/replay counts",
+    "Q8 vector GEMV, dense F16/BLAS, remaining fused/routed/recurrent/attention kernels and full provider retirement remain open",
+    "No MTP/vision/Terminal Bench or broad model-quality claim from these functional witnesses",
+    "Authoritative unchanged Q2 2K/4K/6K/8K performance guard remains at a completed delivery/phase boundary"
+  ]
+}

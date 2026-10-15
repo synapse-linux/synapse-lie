@@ -29,6 +29,11 @@ Qwen's Q8 activation layout, launch shape and scratch-cache identity policy
 are also owned C17, with preserved GPU quantization/SwiGLU kernels.168 bit/tail
 cases and original C1/C2/reactive checks pass. Scratch arenas and the remaining
 model executor still have transitional ownership.
+The selected dense Q8 WMMA, HC down and shared gate/up kernels also use owned
+HIP source and a C17 launch plan.114 GPU cases with171 exact-bit reports and
+an original bench/HTTP C1/C2/reactive witness pass, including a1025-token C1
+comparison. F16/BLAS and the remaining operator/model owners stay in phase E;
+these functional checks establish no throughput or broad quality result.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

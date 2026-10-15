@@ -36,7 +36,10 @@ foreach(file IN LISTS archives)
   endif()
 endforeach()
 foreach(file src/models/qwen38_flash_next/kernels/rocm/kernels.hpp
-             src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp)
+             src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp
+             src/models/qwen38_flash_next/kernels/rocm/w8a8_wave64.hip
+             src/models/qwen/hip/kernels/prefill_quant_gemm.hpp
+             src/models/qwen/hip/quant_ops.hpp)
   string(JSON expected GET "${receipt}" variant_files "${file}")
   file(SHA256 "${GUFO_SOURCE}/${file}" actual)
   if(NOT actual STREQUAL expected)
@@ -74,3 +77,9 @@ lie_qwen_extraction_fixture(qwen-small-fixture tests/hip/qwen_small_fixture.cpp 
 lie_qwen_extraction_fixture(qwen-activations-fixture tests/hip/qwen_activations_fixture.cpp kernels/hip/qwen_flash/activations.hip)
 lie_qwen_extraction_fixture(qwen-q8-stage-fixture tests/hip/qwen_q8_stage_fixture.cpp kernels/hip/qwen_flash/q8_stage.hip)
 target_sources(qwen-q8-stage-fixture PRIVATE "${LIE_ROOT}/src/models/qwen_stage.c")
+
+lie_qwen_extraction_fixture(qwen-q8-gemm-fixture tests/hip/qwen_q8_gemm_fixture.cpp kernels/hip/qwen_flash/q8_gemm.hip)
+target_sources(qwen-q8-gemm-fixture PRIVATE "${LIE_ROOT}/src/models/qwen_gemm.c"
+  "${LIE_ROOT}/src/models/qwen_stage.c" "${LIE_ROOT}/kernels/hip/qwen_flash/q8_wave64.hip")
+set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/q8_wave64.hip" PROPERTIES
+  LANGUAGE HIP COMPILE_OPTIONS "-mwavefrontsize64")

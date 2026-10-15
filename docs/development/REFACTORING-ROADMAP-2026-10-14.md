@@ -539,6 +539,20 @@ focused checks, original-model qualification and merge status remain distinct.
   closed. [Q8 staging receipt](validation/refactor-qwen-q8-stage-2026-10-16.json).
   Arena/container lifetime is still transitional; this is not Model retirement,
   full kernel-trace coverage or performance evidence.
+  Selected dense Q8 WMMA, HC down and shared gate/up now have an owned C17
+  launch plan and C enqueue ABI. Wave32 short/narrow/wide bodies are exact
+  copies; the selected wave64 Q8_0 template retains its ordered K32 body and
+  decoder with a private type and Q8-only assertion. The native wave64 flag is
+  bound in the actual target directory.114 component cases/171 bit reports
+  pass (57 graph captures/replays,315190440 compared bytes, intact tails).
+  The original model witness preserves bench/HTTP C1, a separate1025-token
+  C1 pair, C2 full32-token streams and reactive output-loan/cancellation behavior.
+  The first provider build fails because CMake does not propagate a source
+  flag across directory scope; corrected fresh r5 passes. That failure and
+  the local audit-path failure remain retained. Both GPU windows have reviewed
+  hash collections and external closure. [Q8 GEMM receipt](validation/refactor-qwen-q8-gemm-2026-10-16.json).
+  This is numerical-boundary ownership, not full Model/Session retirement,
+  device-trace coverage, model-quality assessment or a throughput claim.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -548,8 +562,8 @@ focused checks, original-model qualification and merge status remain distinct.
 
   | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |
   | --- | --- | --- |
-  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector GEMV/WMMA/F16 projections, BLAS/Lt and scratch arena/container lifetime | SmallGemm, activation conversions, Q8 tiling and C17 cache-identity policy are accepted; preserve remaining GEMM plans, piece/tail launches and error propagation. |
-  | `GatedDense`, `HcMix`, `Combine` | Fused gate/up, HC norm/inject/writeback paths | Preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
+  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector GEMV, F16 projections, BLAS/Lt and scratch arena/container lifetime | SmallGemm, activation/Q8 staging and selected Q8 WMMA/HC/shared-pair ports are accepted; preserve remaining plans, piece/tail launches and error propagation. |
+  | `GatedDense`, `HcMix`, `Combine` | Remaining fused gate/up and HC norm/inject/writeback paths | Selected shared Q8 pair and Q8 HC-down are owned; preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
   | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
   | `Attention` | Indexer, sparse mask/list, KV/attention and split combine | Preserve mask order, positions, tail/split, selected residual WMMA and KV precision. |
   | `LinearAttention`, `PleFetch`, `Ple`, `WaitPle` | Recurrent convolution/GDN and PLE row preparation | Preserve recurrent state, row loans, cancellation, event/wait and rollback order. |
@@ -660,7 +674,8 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 
 Owner direction: complete phase E before phase F. The first0b.1/5a.2 boundary
 now has C17 row/format policy, actual Dense observations, owned SmallGemm and
-activation/Q8-stage ports with qualified original Qwen C1/C2/reactive witnesses.
+activation/Q8-stage/selected Q8-GEMM ports with qualified original Qwen
+C1/C2/reactive witnesses.
 Continue with remaining dense GPU projections and the bypassing
 fused/recurrent/routed/attention boundaries above, then remaining Model/Session
 ownership. The ordinary-Dense snapshot is supported; it is not full graph

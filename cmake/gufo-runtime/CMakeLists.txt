@@ -129,6 +129,10 @@ foreach(file IN LISTS LIE_QWEN_NUMERICAL_SOURCES)
   target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/${file}")
   set_source_files_properties("${LIE_ROOT}/${file}" PROPERTIES LANGUAGE HIP)
 endforeach()
+foreach(file IN LISTS LIE_QWEN_WAVE64_NUMERICAL_SOURCES)
+  set_source_files_properties("${LIE_ROOT}/${file}" TARGET_DIRECTORY gufo_qwen38_flash_next
+    PROPERTIES COMPILE_OPTIONS "-mwavefrontsize64")
+endforeach()
 if(LIE_DIRECTIONAL_STEERING)
   target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/adapters/hip/steering.hip")
   # Preserve float reduction/update arithmetic even though the inherited

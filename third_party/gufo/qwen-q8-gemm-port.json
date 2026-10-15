@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "control_variant_directory": ".deps/gufo-state-access-refactor-e-provider-r3-20261016",
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "reference_files": {
+    "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp": "4f3f54d13fa56637658edb1915900e498f4629641981b4762b09e928efcec9dd",
+    "src/models/qwen38_flash_next/kernels/rocm/w8a8_wave64.hip": "7314d5ac3accf546149ae3c9f94a956a3d9d1cf654a1de372afe7397f060a3b0",
+    "src/models/qwen38_flash_next/kernels/rocm/q2_shared_q8_pair.inc": "e3c393572a99a6ff81910c8d05932c7a3849f20414b97740bcc8b7def6c1ad8f",
+    "src/models/qwen/hip/kernels/prefill_quant_gemm.hpp": "57c2221b7bb23c32e850bc1ae942c3f469c094254a861740b8386a2803f8b3eb",
+    "src/models/qwen/hip/quant_ops.hpp": "741adbf38e7d9a6334c0fa98da16b94a0cf0440917c7f87b1dd56f385aeecceb"
+  },
+  "exact_blocks": {
+    "W8A8BlockedWmmaGEMMKernel": "609bb856495819bc0a1a669192498401a5ea2843e994a7a7515c383c35e5c1cd",
+    "SharedQ8PairKernel": "e3c393572a99a6ff81910c8d05932c7a3849f20414b97740bcc8b7def6c1ad8f",
+    "HcScaledSilu": "8fd234ebbfd6c4e953b559c041802ede56ca1f51502c6be2364f73eef2eef783",
+    "Q8_0Block_and_WmmaI8": "464fbb21451dfef8261a0c80c30b65dd1dd0a930f86366f71ea486d032228511",
+    "wave64_template_before_owned_type_substitution": "bcb33c744d6d283868614a9734cfd80265799f316f2844c5afb28ae2e0504b14",
+    "Q8_decoder_case_before_owned_type_substitution": "0796295876086bb5659ad402814693d22a648bba1c3d6e58fbb68d1bca4ce1c9"
+  },
+  "wave64_changes": [
+    "private format enum replaces upstream type",
+    "static assertion permits Q8_0 only",
+    "Q8 row stride and exact Q8 decoder branch retained; unused format decoders excluded",
+    "unchanged selected template body and native wave64 launch flags"
+  ],
+  "arithmetic_changed": false,
+  "launch_geometry_changed": false,
+  "built": false,
+  "gpu_qualified": false,
+  "measured": false,
+  "source_notice": "third_party/gufo/LICENSE; third_party/gufo-NOTICE"
+}

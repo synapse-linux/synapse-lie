@@ -469,3 +469,12 @@ transitional C++/HIP path pending separate qualification and replacement.
   retain the same selected MIT kernel bodies and rounding. The shared Q8 tile
   helper retains its source body. C17 owns the equivalent layout/launch and
   scratch-identity transitions; source and GPU qualification remain separate.
+
+- Selected dense Q8_0 wave32/wave64, HC down and shared gate/up kernels in
+  qwen_flash/q8_gemm.hip, q8_wave64.hip and q8_math.hpp retain the same pinned
+  MIT origin. Ordered K32 accumulation, compiler rounding boundaries, tile
+  geometries and native wave64 compilation are preserved. The private wave64
+  format contract admits Q8_0 only; the exact Q8 decoder branch is retained.
+  C17 owns the unchanged launcher selection. Provenance and component/model
+  qualification are recorded separately; source copying is not retirement of
+  Gufo Model/Session or an automatic performance claim.
