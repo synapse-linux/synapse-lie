@@ -1,0 +1,254 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-qwen-q8-stage.v1",
+  "source_parent_commit": "700129817650d4114e05ccff8fdf82bb33872bd2",
+  "branch": "feature/core-owner-phase4-integration",
+  "status": "Q8 staging/cache-policy boundary qualified within phase E; full phase E remains active/incomplete, F deferred",
+  "roadmap_items": [
+    "0b.1",
+    "5a.2",
+    "7.1",
+    "7.2"
+  ],
+  "algorithms_changed": false,
+  "launch_geometry_changed": false,
+  "f32_prefill_attention": false,
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "contracts": [
+    "include/lie/qwen_stage.h",
+    "include/lie/hip_qwen_q8_stage.h"
+  ],
+  "source_owner": "C17 layout, launch and scratch-identity policy; owned HIP quantization/SwiGLU numerical bodies",
+  "transitional_owner": "Gufo Executor still retains scratch arena/container and model/session lifetime",
+  "producer_transitions": {
+    "publications": 14,
+    "invalidations": 15,
+    "hit_checks": 6,
+    "q8_slot_transition": 1
+  },
+  "new_allocation": false,
+  "new_gpu_synchronization": false,
+  "new_core_scheduling_algorithm": false,
+  "cpu_model_forward": false,
+  "checks": [
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/host-tests/result.json",
+      "sha256": "8b190514950038c93dd0de00d96b86d69ab3ee1cdb94036e420c4f7e4ce87c93"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/asan-tests/result.json",
+      "sha256": "06ef2885714d261a51f24848a5e1a218c7af1c859da6e17554446be8dcf234fd"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/source-body-review.json",
+      "sha256": "abdd2a01329902bdf611689bec308d964e9b861aa0c455a4669258bd876329ef"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/syntax-results.json",
+      "sha256": "f2ed5d3a5aacd3412b83134bc8cce69c806ce994b126d48c9f3740bbf4407f9e"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/fixture-build/result.json",
+      "sha256": "b3978530be79250cf2542fd6900754d105956269ac8a8d1c6f4b41d680cf1908"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/provider-build-supervisor/result.json",
+      "sha256": "1262b4d97a664d05050b64b1c5ac64c9a24af666ca914a69ce5343581e608f31"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/product-build/result.json",
+      "sha256": "7f524f25a9f48f23d8133f0a5e06f40dfbab01b18ca6f1607010dafa0e310fa5"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/built-provider-review.json",
+      "sha256": "f39166bf2de721d9f4d6def6c5f9bdfaeb286bf9f8499b1b0890354f7deb6e10"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/qualified-code-preservation.json",
+      "sha256": "640c135348990b5521c6865ea0afa2a5687c3d10df27e076912e4a1c5973c82c"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/protected-source-review.json",
+      "sha256": "7e6292937e21cb47717ae28c44ba4801daefce2ceaa8259ec4101091e7051670"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-stage-20261016/shared-fixture-helper-build/result.json",
+      "sha256": "e21d2b2cb43655e4695c6d14fe94631153fab69dd4ae99b64ab6963798c7780c"
+    }
+  ],
+  "provider_build_receipt": {
+    "path": "build/refactor-e-provider-r3-20261016/BUILD-RECEIPT.json",
+    "sha256": "a5e7a8dbe4dd64f80d47eb6a984ef06d9d974ddb366e902de550e04b5e484ee8"
+  },
+  "provenance": {
+    "path": "third_party/gufo/qwen-q8-stage-port.json",
+    "sha256": "137e7b254f0320b09baf14115ce0b111653add43ca8fdd44a02126e62efccb92"
+  },
+  "scopes": [
+    {
+      "label": "lie-refactor-q8-stage-gpu-20261016-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-q8-stage-20261016/gpu-r1/window-plan.json",
+        "sha256": "ab180a61f2466028cbe0fa86698ecaf815b556881938be76892e35389c73979f"
+      },
+      "review": {
+        "passed": true,
+        "plan_sha256": "ab180a61f2466028cbe0fa86698ecaf815b556881938be76892e35389c73979f",
+        "cases": 168,
+        "bit_parity": true,
+        "tail_guards": true,
+        "graph_cases": 84,
+        "quant_wave_cases": 30,
+        "quant_vector_cases": 54,
+        "fused_swiglu_cases": 84,
+        "compared_bytes": 90132480,
+        "model_inference": false,
+        "performance": false
+      },
+      "external_closure": {
+        "actual_exit_code": 0,
+        "stderr": "",
+        "artifact_count": 11,
+        "free_ports": [],
+        "future_grant": false,
+        "model_metadata_unchanged": true,
+        "passed": true,
+        "plan_sha256": "ab180a61f2466028cbe0fa86698ecaf815b556881938be76892e35389c73979f",
+        "registry_sha256": "61b987f5ff50c42c35766219043c9a97fdf89cf93e607e25bce1366080d4dabe",
+        "registry_tail": {
+          "at": "2026-10-15T22:27:15.567207+00:00",
+          "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+          "event": "window_release",
+          "future_grant": false,
+          "label": "lie-refactor-q8-stage-gpu-20261016-r1",
+          "owner": "synapse-lie-root",
+          "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-refactor-q8-stage-gpu-20261016-r1/release.json",
+          "receipt_sha256": "ebf2d5da393e05c59e31ddfd34d6490744366ae0e30c872ee1c02e846ded20e8",
+          "strong_closure_sha256": "48b70b17ec5f812bdbcf45f148027e50e4a35f195fd808a6fd3c93d301b39042"
+        },
+        "release_sha256": "ebf2d5da393e05c59e31ddfd34d6490744366ae0e30c872ee1c02e846ded20e8",
+        "scans": [
+          {
+            "kfd": [],
+            "owned": []
+          },
+          {
+            "kfd": [],
+            "owned": []
+          }
+        ],
+        "strong_sha256": "48b70b17ec5f812bdbcf45f148027e50e4a35f195fd808a6fd3c93d301b39042",
+        "workload_accepted": true
+      },
+      "collection": {
+        "actual_exit_code": 0,
+        "verified_artifacts": 11,
+        "archive_sha256": "c054247f1ba37b976bcb1d4464518e44f74a55b2b2d8b414ed0bccb235b3a7d6",
+        "workload_accepted": true,
+        "performance": false
+      }
+    },
+    {
+      "label": "lie-refactor-client-parity-e-q8-stage-20261016-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-q8-stage-20261016/model-r1/window-plan.json",
+        "sha256": "acc3feefd97bc02e317195f390a25f2adb2c3007f74536334054c95eace88cbd"
+      },
+      "review": {
+        "passed": true,
+        "plan_sha256": "acc3feefd97bc02e317195f390a25f2adb2c3007f74536334054c95eace88cbd",
+        "prompt_tokens": 31,
+        "output_tokens": 7,
+        "ids_finish_counts_retirement_match": true,
+        "static_plan_identical": true,
+        "reached_route_masks_identical": true,
+        "catalog_entries": 40,
+        "fingerprint": "13f672fdcf0eb62d",
+        "quality_assessed": false,
+        "performance_assessed": false,
+        "scope": "Ordinary Dense catalog only; host calls are not GPU replay counts",
+        "c2_complete_ids_equal": true,
+        "c2_prompt_tokens": 30,
+        "c2_output_tokens": [
+          32,
+          32
+        ],
+        "reactive_peer_completed_while_output_borrowed": true,
+        "reactive_cancellation_retired": true
+      },
+      "external_closure": {
+        "actual_exit_code": 0,
+        "stderr": "",
+        "artifact_count": 41,
+        "free_ports": [
+          19901,
+          19902
+        ],
+        "future_grant": false,
+        "model_metadata_unchanged": true,
+        "passed": true,
+        "plan_sha256": "acc3feefd97bc02e317195f390a25f2adb2c3007f74536334054c95eace88cbd",
+        "registry_sha256": "45ae6951b86da224dcf2456fff57daf77fcfc4545b4c0ccae15e83925a8a5ce7",
+        "registry_tail": {
+          "at": "2026-10-15T22:36:20.686184+00:00",
+          "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+          "event": "window_release",
+          "future_grant": false,
+          "label": "lie-refactor-client-parity-e-q8-stage-20261016-r1",
+          "owner": "synapse-lie-root",
+          "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-refactor-client-parity-e-q8-stage-20261016-r1/release.json",
+          "receipt_sha256": "268687afc55517cb3584c8b0912bc0763ad4ef52a8c591e2b3921ff3e760624b",
+          "strong_closure_sha256": "4babb835a316b08bbeeb81f1c07fe616aff2913b5385d6a9d62923acbf937c6c"
+        },
+        "release_sha256": "268687afc55517cb3584c8b0912bc0763ad4ef52a8c591e2b3921ff3e760624b",
+        "scans": [
+          {
+            "kfd": [],
+            "owned": []
+          },
+          {
+            "kfd": [],
+            "owned": []
+          }
+        ],
+        "strong_sha256": "4babb835a316b08bbeeb81f1c07fe616aff2913b5385d6a9d62923acbf937c6c",
+        "workload_accepted": true
+      },
+      "collection": {
+        "actual_exit_code": 0,
+        "verified_artifacts": 41,
+        "archive_sha256": "af419493bb4d3548d96496cf01e5b0a2c69bd9e27cf671b1a3c2bdb4dbaa7260",
+        "workload_accepted": true,
+        "performance": false
+      }
+    }
+  ],
+  "scope_limits": [
+    "Synthetic output parity is relative to the independently retained original selected archive",
+    "Synthetic branch counts describe the C17 launch plan, not rocprof device-dispatch counts",
+    "C1 control/native/HTTP and native C2/reactive cover their fixed saved inputs, not broad model quality",
+    "No original MTP or vision request in this window",
+    "No throughput benchmark in this intermediate phase checkpoint"
+  ],
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "kernel_trace_assessed": false,
+  "asan_ubsan_passed": true,
+  "lsan_assessed": false,
+  "protected_pending_paths_unchanged": 68,
+  "develop_merge": false,
+  "failures_preserved": [],
+  "remaining_ledger_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "next_scope": "Preserve and transfer remaining Q8/F16 dense GPU projections and BLAS plan ownership, then fused/routed/recurrent/attention boundaries; retain full model/session/dependency retirement requirements",
+  "future_grant": false
+}

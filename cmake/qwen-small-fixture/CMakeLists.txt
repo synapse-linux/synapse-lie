@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.21)
 set(CMAKE_HIP_ARCHITECTURES gfx1151)
-project(lie_qwen_small_fixture LANGUAGES CXX HIP)
+project(lie_qwen_small_fixture LANGUAGES C CXX HIP)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_HIP_STANDARD 20)
@@ -69,3 +72,5 @@ target_link_libraries(${target} PRIVATE -Wl,--start-group
 endfunction()
 lie_qwen_extraction_fixture(qwen-small-fixture tests/hip/qwen_small_fixture.cpp kernels/hip/qwen_flash/small.hip)
 lie_qwen_extraction_fixture(qwen-activations-fixture tests/hip/qwen_activations_fixture.cpp kernels/hip/qwen_flash/activations.hip)
+lie_qwen_extraction_fixture(qwen-q8-stage-fixture tests/hip/qwen_q8_stage_fixture.cpp kernels/hip/qwen_flash/q8_stage.hip)
+target_sources(qwen-q8-stage-fixture PRIVATE "${LIE_ROOT}/src/models/qwen_stage.c")

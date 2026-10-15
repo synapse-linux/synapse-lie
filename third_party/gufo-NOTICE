@@ -464,3 +464,8 @@ transitional C++/HIP path pending separate qualification and replacement.
   Narrowing/widening, SiLU, SwiGLU and sigmoid multiplication retain their exact
   selected numerical bodies and launch geometries. The activation provenance
   receipt records copied blocks; source extraction alone is not GPU acceptance.
+
+- Q8 activation tiling/quantization and fused SwiGLU in qwen_flash/q8_stage.hip
+  retain the same selected MIT kernel bodies and rounding. The shared Q8 tile
+  helper retains its source body. C17 owns the equivalent layout/launch and
+  scratch-identity transitions; source and GPU qualification remain separate.

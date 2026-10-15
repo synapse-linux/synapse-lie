@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## Phase E Q8 staging windows closed — October16,2026
+
+Synthetic `lie-refactor-q8-stage-gpu-20261016-r1`, planab180a61, passed168
+original/owned bit/padding/tail comparisons, no model or throughput run.
+Strong48b70b17ec5f812bdbcf45f148027e50e4a35f195fd808a6fd3c93d301b39042;
+releaseebf2d5da393e05c59e31ddfd34d6490744366ae0e30c872ee1c02e846ded20e8.
+Original `lie-refactor-client-parity-e-q8-stage-20261016-r1`, planacc3feef,
+passed C1 control/bench/HTTP, C2 complete IDs and reactive held-loan/cancel.
+Strong4babb835a316b08bbeeb81f1c07fe616aff2913b5385d6a9d62923acbf937c6c;
+release268687afc55517cb3584c8b0912bc0763ad4ef52a8c591e2b3921ff3e760624b.
+Both independent external checks pass two empty owned/KFD scans and unchanged
+model metadata; ports19901/19902 are free. Current registry SHA
+45ae6951b86da224dcf2456fff57daf77fcfc4545b4c0ccae15e83925a8a5ce7.
+Standing owner five-lock/GLM-peer waivers applied, with fresh live admission.
+No owned job/FD/lease/waiter/reservation/future grant remains.
+
 ## Phase E activation windows closed — October16,2026
 
 Synthetic `lie-refactor-activations-gpu-20261015-r1`, plan8a5c31b1, passed252

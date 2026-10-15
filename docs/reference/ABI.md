@@ -2960,3 +2960,19 @@ retains its zero-count no-op; other invalid/zero host bindings refuse before
 enqueue.252 original-archive bit/tail cases cover direct and graph replay,
 normal and edge operands; the separate C1 model witness covers its reached
 subset, not all operator shapes or model quality. No existing ABI layout changes.
+
+`lie/qwen_stage.h` defines the existing16-token/576-byte activation tile with
+F32 scales at offset512 and128-token macro padding. This layout is distinct
+from GGUF Q8_0 weight blocks. Its pure C17 planner preserves the4096-element
+quantization threshold and unsigned grids; invalid geometry/overflow leaves
+the output unchanged. Zero rows describes an empty allocation only.
+Owner-thread scratch identities compare source pointer, row/column shape and
+half type, with the original two alternating Q8 slots. Invalidation retains
+dead shape metadata but clears the pointer. No pointer is dereferenced and no
+allocation, lock, callback, synchronization or new cache algorithm is added.
+The transitional executor still owns arena/container lifetime.
+`lie/hip_qwen_q8_stage.h` enqueues the preserved Q8 encoding and fused SwiGLU
+over borrowed device spans and stream. Inputs require the original16-byte
+alignment and output4-byte alignment; model GPU arenas supply these. Completion
+and resource bounds remain with the owner. Existing core/state ABI layouts and
+the selected numerical cache identity are unchanged.

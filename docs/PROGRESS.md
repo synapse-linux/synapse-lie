@@ -17874,3 +17874,41 @@ items are unchanged: full fused/routed/recurrent/attention coverage, remaining
 Qwen/GLM ownership and Gufo/build retirement are still open. F remains deferred;
 performance checks remain at the completed delivery/phase boundary. This is an
 intermediate source checkpoint, with no develop merge or performance claim.
+
+### Phase E Q8 staging/cache ownership — October16,2026
+
+C17 now owns the Q8 activation layout/launch policy and scratch hit/publish/
+invalidate/two-slot transitions. The selected wave/vec4 quantization and fused
+SwiGLU kernels move unchanged to `qwen_flash/q8_stage.hip`; the tile helper is
+shared by legacy fused consumers and the owned module. Parallel C++ cache
+fields disappear from ordinary, fused, routed and batched callers:14
+publications,15 invalidations,6 hit checks and1 alternating-slot selection now
+use the single C17 contract. Arena/container lifetime remains transitional.
+No new allocation, GPU synchronization, core scheduling or numerical algorithm.
+
+Normal and ASan/UBSan checks pass144 valid geometries plus overflow, pointer/
+shape/type alias refusal, invalidation and slot transitions. Four C++/HIP syntax
+checks and the full provider/product builds pass. Source audits confirm exact
+copies of three numerical bodies and the tile helper; only four generated
+provider files change. Both clients link the owned Q8 staging symbols.
+Synthetic planab180a61 passes168 GPU bit/padding/tail comparisons, including84
+graph/replay cases and both sides of the4096-element policy boundary;90132480
+bytes compare exactly. Strong48b70b17/releaseebf2d5da,11 hashes and two external
+empty owned/KFD scans pass. Plan-derived branch counts are not device trace
+dispatch counts or a throughput result.
+
+Original Qwen functional planacc3feef passes saved-control/new-bench/new-HTTP C1
+IDs31/seven, finish/counts and identical40-entry Dense plans. Native C2 compares
+the exact saved30-token input with the prior selected control: both complete
+32-token streams match. The C2 reactive probe completes its peer while holding
+the other output loan, then cancels and retires that job. Six model processes,
+nine jobs total (one intentional cancellation), no MTP/vision/quality/performance
+gate. Independent review,41 hashes and external closure pass first try:
+strong4babb835/release268687af, owned groups/KFD empty, private ports19901/19902
+free and model metadata unchanged. No owned job, lease or future grant remains.
+
+[Q8 staging receipt](development/validation/refactor-qwen-q8-stage-2026-10-16.json)
+retains exact scopes, source identities and exits. All68 protected pending paths
+remain unchanged. Continue E with dense GPU projections, fused/routed/recurrent/
+attention ownership and remaining Model/Session/Gufo retirement. F remains
+deferred; no phase closure, develop merge or intermediate performance benchmark.

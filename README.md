@@ -25,6 +25,10 @@ The next owned HIP boundary covers activation narrowing/widening, SiLU,
 SwiGLU and sigmoid multiplication.252 original-kernel bit/tail checks and a
 separate original Qwen bench/HTTP C1 comparison pass; fused and recurrent
 operators and model/session ownership remain transitional.
+Qwen's Q8 activation layout, launch shape and scratch-cache identity policy
+are also owned C17, with preserved GPU quantization/SwiGLU kernels.168 bit/tail
+cases and original C1/C2/reactive checks pass. Scratch arenas and the remaining
+model executor still have transitional ownership.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

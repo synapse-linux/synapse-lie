@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Original-archive versus owned HIP bit witness, not a benchmark or inference.
 #include "lie/hip_qwen_activations.h"
+#include "fixture_resources.hpp"
 #include "src/models/qwen38_flash_next/kernels/rocm/kernels.hpp"
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
@@ -12,28 +13,7 @@
 #include <string>
 #include <vector>
 namespace original=gufo::models::qwen38_flash_next::rocm;
-static bool cleanup_failed=false;
-static void check(hipError_t code) {
-  if(code!=hipSuccess)throw std::runtime_error(hipGetErrorString(code));
-}
-static void cleanup(hipError_t code) noexcept {
-  if(code!=hipSuccess){cleanup_failed=true;std::fprintf(stderr,"HIP cleanup failed: %s\n",hipGetErrorString(code));}
-}
-struct Buffer {
-  void* data=nullptr;
-  explicit Buffer(std::size_t bytes){check(hipMalloc(&data,bytes));}
-  ~Buffer(){if(data)cleanup(hipFree(data));}
-  Buffer(const Buffer&)=delete;Buffer& operator=(const Buffer&)=delete;
-};
-struct Stream {
-  hipStream_t value=nullptr;
-  Stream(){check(hipStreamCreate(&value));}
-  ~Stream(){cleanup(hipStreamDestroy(value));}
-};
-struct Graph {
-  hipGraph_t value=nullptr;hipGraphExec_t exec=nullptr;
-  ~Graph(){if(exec)cleanup(hipGraphExecDestroy(exec));if(value)cleanup(hipGraphDestroy(value));}
-};
+using namespace lie::hip_fixture;
 static void run(unsigned op,std::size_t count,bool edge,bool capture,unsigned index) {
   std::vector<float> x(count),up(count);
   std::vector<std::uint16_t> half(count);

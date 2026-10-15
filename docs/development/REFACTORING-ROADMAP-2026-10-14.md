@@ -524,6 +524,21 @@ focused checks, original-model qualification and merge status remain distinct.
   First external port bind refusal is retained; later TCP/KFD inventory is
   empty and the unchanged read-only verifier passes. Cause remains unproven;
   no inference replay or suppressed failure. No performance claim or E closure.
+  The Q8 staging boundary now owns layout/launch policy and scratch identities
+  in `qwen_stage.c/.h`. The existing Q8 quantization (wave/vec4) and fused
+  SwiGLU bodies live in owned HIP; their shared tile helper has one definition.
+  Fourteen publications, fifteen invalidations, six hit checks and the two-slot
+  transition replace the parallel C++ cache fields, including batched paths.
+  No new allocation, GPU synchronization or scheduling rule is introduced.
+  Normal and ASan/UBSan shape/overflow/alias tests pass;168 GPU bit/padding/tail
+  cases cover the4096-element boundary and graph replay. Original Qwen C1
+  control/bench/HTTP preserves all31/seven IDs and its40-entry Dense plan;
+  native C2 preserves both complete32-token outputs against the saved control.
+  The original C2 reactive probe passes peer completion under a borrowed loan
+  and cancellation/retirement. All scopes reviewed, collected and externally
+  closed. [Q8 staging receipt](validation/refactor-qwen-q8-stage-2026-10-16.json).
+  Arena/container lifetime is still transitional; this is not Model retirement,
+  full kernel-trace coverage or performance evidence.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -533,7 +548,7 @@ focused checks, original-model qualification and merge status remain distinct.
 
   | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |
   | --- | --- | --- |
-  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector/tiled quantization, staging-cache ownership and BLAS/Lt projections | SmallGemm and plain narrowing/widening are accepted; preserve half-cache identity, piece/tail launches and error propagation for remaining routes. |
+  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector GEMV/WMMA/F16 projections, BLAS/Lt and scratch arena/container lifetime | SmallGemm, activation conversions, Q8 tiling and C17 cache-identity policy are accepted; preserve remaining GEMM plans, piece/tail launches and error propagation. |
   | `GatedDense`, `HcMix`, `Combine` | Fused gate/up, HC norm/inject/writeback paths | Preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
   | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
   | `Attention` | Indexer, sparse mask/list, KV/attention and split combine | Preserve mask order, positions, tail/split, selected residual WMMA and KV precision. |
@@ -645,7 +660,8 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 
 Owner direction: complete phase E before phase F. The first0b.1/5a.2 boundary
 now has C17 row/format policy, actual Dense observations, owned SmallGemm and
-activation ports with qualified original Qwen client witnesses. Continue with the bypassing
+activation/Q8-stage ports with qualified original Qwen C1/C2/reactive witnesses.
+Continue with remaining dense GPU projections and the bypassing
 fused/recurrent/routed/attention boundaries above, then remaining Model/Session
 ownership. The ordinary-Dense snapshot is supported; it is not full graph
 coverage and does not close the already separate GLM integration gates.
