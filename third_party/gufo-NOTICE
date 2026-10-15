@@ -450,3 +450,11 @@ the current plan and promotes it only after exact frontier confirmation.
 This extends first-party scheduling/retirement; no new upstream code is copied.
 Core scheduling/API/accounting are owned C17; GPU/model execution remains the
 transitional C++/HIP path pending separate qualification and replacement.
+
+- The owned HIP small-projection and HC up/down wave kernels in
+  kernels/hip/qwen_flash/small.hip and shared scalar.hpp preserve the selected
+  Qwen source at the same independent pin, including existing Synapse Q2
+  recipe adaptations. Namespace/template/C-boundary changes do not authorize
+  changing arithmetic or launch geometry. Source hashes and exact copied
+  ranges are retained in the phase-E numerical-port provenance receipt;
+  original-GPU equivalence remains a separate acceptance gate.

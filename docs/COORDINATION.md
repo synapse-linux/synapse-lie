@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## Phase E Dense/extraction functional windows closed — October15,2026
+
+`lie-refactor-small-gpu-20261015-r1`, plan96e904f8, completed one synthetic
+original-archive versus owned HIP comparison:130 cases bit-identical, no model
+inference or performance claim. Strongc886dd289c2c69351b1526533848e941022c2817dd03a4d345f000d590d796cc,
+release2b8eced2f68641af4f8d63b5ed2049794c35349c1779388e6198d1875298d1be.
+The separate original Qwen C1 functional window
+`lie-refactor-client-parity-e-dense-20261015-r1`, plan2e8c6858, passed saved-
+control/new-bench/new-HTTP IDs and matched ordinary-Dense catalogs. Strong
+eab159800cdcc2664aaf7577f87f4325e8e022ff91b095391bd53b51f75a451d;
+release649e4a02a4dc0d77423d7997a21896ad6240e34bc92e59bc5e0b1d49c57850b4.
+Both independent external checks passed two empty owned/KFD scans and unchanged
+model metadata; functional private ports19895/19896 are free. Current registry
+SHA d3710b8be49f72a570da7fc36cdcc1b4dd5cf17a536b5a2e1bc3980bfe91f1eb.
+The five-lock/GLM-off owner waivers applied. No current owned job, lease,
+waiter, reservation or future grant remains. A later scope needs fresh checks.
+
 ## Resident C1 delivery windows closed — October15,2026
 
 Original plain-Qwen AR C1 native/HTTP plan c8766e1e passes review and49 hashes:

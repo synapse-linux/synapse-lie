@@ -1,0 +1,43 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "selected_source_path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+  "selected_source_sha256": "89f79ae384e9003ce6baeb309da1061c1ea50edbbd46034e7ec0d44abfcf6ae5",
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "reference_functions": [
+    "RowElement",
+    "RowBytes",
+    "WaveSum",
+    "SmallGemmKernel",
+    "HcUpF16VecKernel",
+    "HcDownF16VecKernel",
+    "LaunchSmallGemm",
+    "SmallGemmForType",
+    "SmallGemm"
+  ],
+  "candidate_files": [
+    "kernels/hip/qwen_flash/scalar.hpp",
+    "kernels/hip/qwen_flash/small.hip",
+    "include/lie/hip_qwen_small.h"
+  ],
+  "blocks": {
+    "scalar_helpers": "29b9fcfbb706abab6b354f709063e91ac7ccaadbaf3771a200801214346a1182",
+    "small_and_hc_kernels": "8ec7bf3024e5b614550841d90b878eaf2b2c688e0401664133d75684df156f3d",
+    "small_launchers": "c821b004976de6dabe91106f4ed991552d5812c6d88ebc2193dd7f968cdb07f3"
+  },
+  "allowed_non_arithmetic_changes": [
+    "private namespace/type ownership",
+    "scalar weight-type template parameter",
+    "C enqueue boundary and host input refusal",
+    "remove old definitions and route old callers to owned C symbol"
+  ],
+  "arithmetic_changed": false,
+  "launch_geometry_changed": false,
+  "source_notice": "third_party/gufo/LICENSE; third_party/gufo-NOTICE",
+  "status_at_import": {
+    "built": false,
+    "selected": false,
+    "measured": false,
+    "gpu_qualified": false
+  }
+}

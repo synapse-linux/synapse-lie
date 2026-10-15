@@ -2931,3 +2931,23 @@ formatter and identify this scope explicitly in each diagnostic event.
 eligible chat anchor or the trimmed full-prompt fallback, and zero when cold
 capture is disabled/ineligible. No request, state or persisted metadata layout
 changes accompany the centralized retention rules (request ABI remains13).
+
+
+Phase-E source work adds model-neutral Qwen matrix binding and Dense row-policy
+contracts in `lie/qwen_matrix.h`; the kernel-plan ABI remains2. Provider
+`qwen-dense` reports a bounded ordinary-Dense catalog. `storage_type` is the
+original GGUF type; policy IDs8/9/10/11 describe numerical Q8/F32/F16/BF16 row
+families, including the uploader's existing conversions. Observed route bits
+1..7 identify small, Q8-vector, Q8-F16, Q8-I8, F32-BLAS, F16-BLASLt and
+BF16-BLASLt successful host launcher returns. A bounded original Qwen C1
+bench/HTTP witness qualifies the40-entry ordinary-Dense catalog with identical
+selection and reached route masks. This is partial graph coverage;
+fused/routed/recurrent/attention routes remain the0b.1 integration gate.
+
+`lie/hip_qwen_small.h` exposes only borrowed weight/input/output device pointers,
+canonical GGUF type IDs and an opaque borrowed HIP stream. Supported storage is
+F32/F16/BF16; false refuses an invalid host binding before enqueue. True means
+enqueue, not completion. The caller owns buffers and normal HIP completion/error
+checks. No allocation, synchronization, conversion or CPU forward is added.
+The component is bit-qualified against the immutable original archive, including
+grouped tails and graph replay; this does not qualify all Qwen operators.

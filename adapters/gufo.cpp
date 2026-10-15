@@ -8,6 +8,8 @@
 #endif
 #include "lie/executor.h"
 #include "lie/live_session.h"
+#include "lie/qwen_matrix.h"
+#include "gufo_matrix_observer.hpp"
 #include "lie/preparation.h"
 #include "lie/qwen_preparation.h"
 #include "lie/sequence_policy.h"
@@ -48,6 +50,7 @@
 #include <unistd.h>
 #ifdef LIE_GUFO_STATE_ACCESS
 #include "gufo-state/access.hpp"
+#include "gufo_matrix_plan.hpp"
 #include "gufo_sampling_observer.hpp"
 #include "gufo_activation_observer.hpp"
 #endif
@@ -64,6 +67,8 @@ static bool same_file_snapshot(const struct stat& a,const struct stat& b) noexce
 }
 struct Runtime {
     lie_attention_dispatch_counter attention_dispatch{};
+    lie_qwen_matrix_observer matrix_observer{};
+    lie_qwen_output_binding output_binding{};
     std::shared_ptr<qfn::Model> model;
     lie_qwen_preparation *preparation{};
 #if LIE_C17_QWEN_TOKENIZER
@@ -178,7 +183,7 @@ lie_status owner(const std::shared_ptr<Runtime> &r, lie_error *e, bool closing =
 template<class F> lie_status guarded(const std::shared_ptr<Runtime> &r, lie_error *e, F f) noexcept {
     auto status = owner(r, e); if (status != LIE_OK) return status;
     if (e) e->message[0] = 0;
-    try { return f(); }
+    try { lie_gufo::MatrixObservationScope matrices(&r->matrix_observer);return f(); }
     catch (const std::exception &ex) { r->failed = true; lie_gufo_quiesce_or_exit(); return error(e, LIE_BACKEND_FAILED, ex.what()); }
     catch (...) { r->failed = true; lie_gufo_quiesce_or_exit(); return error(e, LIE_BACKEND_FAILED, "unknown backend exception"); }
 }
@@ -345,14 +350,15 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
 #ifndef LIE_DS4_RUNTIME_CACHE
         auto pinned=pin_files(*metadata);if(pinned!=LIE_OK)return pinned;
 #endif
-#if LIE_C17_QWEN_TOKENIZER
         lie_gguf_catalog *native_catalog=nullptr;
         auto native_status=lie_gguf_catalog_open(path,&native_catalog,e);
         if(native_status!=LIE_OK)return native_status;
-        native_status=lie_qwen_tokenizer_open(native_catalog,&r->tokenizer,e);
+        native_status=lie_qwen_bind_output(native_catalog,&r->output_binding,e);
+#if LIE_C17_QWEN_TOKENIZER
+        if(native_status==LIE_OK)native_status=lie_qwen_tokenizer_open(native_catalog,&r->tokenizer,e);
+#endif
         lie_gguf_catalog_close(&native_catalog);
         if(native_status!=LIE_OK)return native_status;
-#endif
         metadata.reset(); // Validation before GPU admission; no model forward on CPU.
         const auto device_status = lie_gufo_device_validate(e);
         if (device_status != LIE_OK) return device_status;
@@ -379,6 +385,12 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         if(mtp_path)options.mtp_model_path=mtp_path;
         std::string message; r->model = qfn::Model::Load(path, options, &message);
         if (!r->model) return error(e, LIE_BACKEND_FAILED, message.c_str());
+#ifdef LIE_GUFO_QWEN_MATRIX_PLAN
+        const auto matrix_status=lie_gufo::bind_model_matrices(*r->model,r->output_binding,r->matrix_observer,e);
+        if(matrix_status!=LIE_OK)return matrix_status;
+#else
+        lie_qwen_matrix_observer_init(&r->matrix_observer,0);
+#endif
 #if defined(LIE_GUFO_STATE_ACCESS) && LIE_ATTENTION_DISPATCH_STATS
         r->model->LieBindAttentionDispatch(&r->attention_dispatch);
 #endif
@@ -1112,6 +1124,7 @@ extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t ch
 extern "C" lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *prefix, size_t n, lie_error *e) {
     if (!s || !prefix || !n) return error(e, LIE_INVALID, "empty/invalid prefill");
     return guarded(s->runtime, e, [&] {
+        lie_gufo::MatrixPrefillScope matrix_phase;
         s->live_configuring=false;
         const auto prior = s->session->Tokens();
         const auto view = frontier(s);
@@ -1192,8 +1205,7 @@ extern "C" lie_status lie_model_kernel_plan_snapshot(lie_model *m,
     if(!m||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out))
         return error(e,LIE_INVALID,"invalid kernel plan snapshot");
     auto rc=owner(m->runtime,e,true);if(rc!=LIE_OK)return rc;
-    lie_kernel_plan_info_init(out);
-    return LIE_OK;
+    return lie_qwen_matrix_observer_snapshot(&m->runtime->matrix_observer,out,e);
 }
 extern "C" lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,lie_error *e) {
     if(!s||!out)return error(e,LIE_INVALID,"invalid terminal token destination");

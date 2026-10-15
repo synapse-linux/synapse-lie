@@ -17769,3 +17769,77 @@ limits, hashes and remaining5.1 work are in the
 [delivery receipt](development/validation/refactor-kv-retention-2026-10-15.json).
 Local merge identity is recorded in
 `evidence/refactor-kv-policy-20261015/integration.json`; no push.
+
+
+### Phase E resumed, F deferred — ordinary Qwen dense binding source increment
+
+Owner direction is to complete E before F. Work remains on
+`feature/core-owner-phase4-integration`; the last accepted merge is `795f2eb6`.
+The Qwen product's formerly unsupported kernel-plan snapshot has a source
+binding to an owned C17 Dense policy/catalog and actual successful host launcher
+returns. Model-owned opaque device descriptors supply source GGUF type,
+existing converted device type, K/M and immutable observer slots; no upstream
+type crosses the public C contract. Logical request phase stays distinct from
+output-head decode-style numerical policy. Static variants describe row
+policies, while route masks report returned launchers. Graph construction
+observations are not counts of replayed GPU kernels or a GPU trace.
+
+`cmake/qwen-matrix.cmake` owns the product/provider source and receipt lists.
+Dense/vector/expert row thresholds and all existing kernels/arithmetic remain
+unchanged; counters add no GPU operation, allocation or synchronization and do
+not repeat shape resolution. The protected worktree's68 paths remain unchanged.
+New source: `src/models/qwen_matrix.c`, `qwen_dense.c`, `qwen_kernel_plan.c` and
+private transitional binding/observation headers. Exact source edits are a
+transitional integration bridge, not numerical/model retirement.
+
+Focused CPU route/catalog and borrowed-scope tests and C++ syntax checks are
+intermediate evidence under `evidence/refactor-phase-e-binding-20261015/`.
+The initial syntax-source generation failed on a local include path before any
+build/GPU stage; corrected generation passed. The subsequent provider build and
+bounded original-model witness below qualify this ordinary-Dense boundary.
+No performance benchmark, full0b.1 closure or E acceptance is claimed.
+Remaining ordinary-Dense coverage is not fused/routed/GDN/attention coverage;
+those and remaining ownership are tracked under0b/5a/6. Performance validation
+stays at the completed delivery boundary, not each file change.
+
+
+The same E increment now extracts ordinary SmallGemm and the existing F16 HC
+up/down wave specializations into `kernels/hip/qwen_flash/small.hip`, through
+`lie/hip_qwen_small.h`. Exact copied arithmetic/launch blocks are hash-bound in
+`third_party/gufo/qwen-small-port.json`; MIT notices are retained. Embedding and
+the owned port share `scalar.hpp`; only weight-type template/namespace glue
+changes. The old numerical definitions are removed and old callers forward
+to the owned C symbol. This is real numerical source ownership for one boundary,
+not whole-model retirement. The port uses the original target's C++20/gfx1151
+HIP/fast-math flags; source checks and HIP syntax pass. Independent original-
+archive versus owned-port GPU qualification now passes130 cases/43800 output
+elements bit-for-bit, including29 graph capture/replay cases with changed input.
+The fixture covers F32/F16/BF16, all small row widths and grouped tails,
+partial dimensions and both F16 HC shapes. Frozen plan96e904f8, strongc886dd28,
+release2b8eced2 and11 collected hashes pass; two independent owned/KFD scans are
+empty and model metadata is unchanged. The first sandbox SSH refusal is retained;
+the authorized network retry passed. No model inference or performance
+benchmark occurred in that scope.105 other HIP source files remain byte-
+identical to the accepted provider; the one changed numerical file contains
+only the source extraction/bridge for this boundary.
+
+The separate `refactor-e-provider-r1-20261015` build passes with the unchanged
+selected Q2 numerical profile, F32 prefill OFF. Both new clients link the owned
+SmallGemm symbol; the original numerical file has an unresolved C reference
+and the owned HIP object supplies its definition. Original Qwen C1 scope
+`lie-refactor-client-parity-e-dense-20261015-r1`, plan2e8c6858, passes three
+functional requests (saved control, new bench, new HTTP): all31 prompt IDs,
+seven output IDs, finish/counts and retirement match. Both clients report the
+same40-entry admitted catalog, fingerprint13f672fdcf0eb62d, and identical
+observed route masks. This is ordinary-Dense host observation, not full graph
+coverage or replayed-kernel counting. Review and31 collected hashes pass;
+strongeab15980/release649e4a02 and two external owned/KFD scans pass, private
+ports are free, model metadata is unchanged. No current owned .157 job,
+reservation or future grant remains.
+
+The [bounded E checkpoint](development/validation/refactor-qwen-dense-boundary-2026-10-15.json)
+retains CPU/sanitizer, source, component GPU, link and original-client evidence.
+All68 protected pending paths remain unchanged. E remains partial with the
+same nine remaining ledger items; F stays deferred. Fused, recurrent, routed,
+attention and Model/Session retirement are explicitly still open. No phase-end
+benchmark or develop merge is claimed for this intermediate checkpoint.

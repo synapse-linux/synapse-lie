@@ -28,6 +28,8 @@
 namespace gufo::models::qwen38_flash_next {
 class LieStateAccess {
 public:
+  // Borrow immutable numerical descriptors; only host observer slots mutate.
+  static const auto& MatrixDevice(Model& m) noexcept { return *m.device_; }
 #ifdef LIE_DS4_RUNTIME_CACHE
 #if LIE_C17_ROW_READER
   // Borrow only the row table and committed n-gram history. The C17

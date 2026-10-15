@@ -96,6 +96,10 @@ list(APPEND CORE "${LIE_ROOT}/src/weight_decode.c" "${LIE_ROOT}/src/dispatch.c"
 set_source_files_properties("${LIE_ROOT}/src/weight_decode.c" PROPERTIES
   COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 list(APPEND CORE "${LIE_ROOT}/src/steering_activation.c")
+include("${LIE_ROOT}/cmake/qwen-matrix.cmake")
+foreach(file IN LISTS LIE_QWEN_DENSE_POLICY_SOURCES)
+  list(APPEND CORE "${LIE_ROOT}/${file}")
+endforeach()
 add_library(gufo_core STATIC ${CORE})
 target_include_directories(gufo_core PUBLIC "${GUFO_SOURCE}")
 target_include_directories(gufo_core PUBLIC "${LIE_ROOT}/include")
@@ -118,6 +122,13 @@ target_link_libraries(gufo_core PUBLIC ICU::uc ICU::i18n OpenSSL::Crypto PNG::PN
 set(PROJECT_SOURCE_DIR "${GUFO_SOURCE}")
 add_subdirectory("${GUFO_SOURCE}/src/models/qwen38_flash_next" src/models/qwen38_flash_next)
 target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/adapters")
+target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/kernels/hip")
+# Owned numerical ports inherit the exact original target's HIP dialect, wave
+# size and arithmetic flags. They do not create a different precision profile.
+foreach(file IN LISTS LIE_QWEN_NUMERICAL_SOURCES)
+  target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/${file}")
+  set_source_files_properties("${LIE_ROOT}/${file}" PROPERTIES LANGUAGE HIP)
+endforeach()
 if(LIE_DIRECTIONAL_STEERING)
   target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/adapters/hip/steering.hip")
   # Preserve float reduction/update arithmetic even though the inherited

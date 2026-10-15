@@ -59,7 +59,7 @@ completed package when an architectural acceptance gate remains open.
 | C — tool history and queue timing | Complete | Exact argument spans and the shared core queue metric. |
 | D — HTTP/core boundary slice | Complete within its recorded scope | Shared request state, event-loan policy, borrowed HTTP views and resolved GLM matrix catalog; 20/20 normal and sanitizer checks. This did not close every architectural gate below. |
 | E — model integration | Partial | GLM original-weight C1 and HTTP functional witness passed. Broader parity and model feature gates remain; the CUDA merge belongs to the user. |
-| F — optional switching, compaction, NPU | Open, outside the current delivery | These future features do not authorize interrupting the core refactoring or changing another owner's source. |
+| F — optional switching, compaction, NPU | Deferred by owner until E is complete | These future features do not authorize interrupting the core refactoring or changing another owner's source. |
 
 Thus **A–D remain complete; E is partial; F is open**. The
 [phase-D checkpoint](../../evidence/phase-d-completion-20261014/checkpoint-review.json)
@@ -119,7 +119,7 @@ mapping; supported memory rewind; vision/MTP/steering residency; native GLM
 binding. These are not closed by plain-prefix fixtures. The nine existing
 architectural items remain.
 
-**5.1 retention-policy segment qualified for local integration.** One C17
+**5.1 retention-policy segment qualified and merged locally in `795f2eb6`.** One C17
 owner now supplies cold-frontier classification, versioned utility rules,
 prefix dominance and protected-victim ranking to RAM/SSD. Exact anchors,
 full-prompt cold eligibility and disabled-zero behavior replace the previously
@@ -392,8 +392,20 @@ focused checks, original-model qualification and merge status remain distinct.
   support, resolved variant and launch observations for Qwen and GLM. Exit:
   both clients report the same binding/selection for matching inputs and
   explicit unsupported shapes. No algorithm or selection-policy redesign.
-  Remaining: connect Qwen's binding description to its actual selected
-  launcher; reconcile the corresponding GLM catalog observations. Cover actual
+  Current E source increment: the protected Qwen output binder is imported
+  read-only onto this branch; ordinary Dense row/format policy is centralized
+  in C17, with borrowed actual-device descriptor binding and successful host
+  launcher counters. GGUF source type and existing device conversion remain
+  distinct. CPU route/scope checks and ASan/UBSan pass. The new provider archives
+  and both products build/link; one original Qwen C1 comparison preserves all
+  31 prompt IDs/seven output IDs and finish/counts against the saved control.
+  Bench and HTTP expose identical40-entry admitted plans and reached route
+  masks, fingerprint13f672fdcf0eb62d. This accepts the bounded ordinary-Dense
+  witness, not the full0b gate. No performance test or develop integration has
+  occurred for this intermediate E checkpoint.
+  Remaining: finish actual-path coverage for fused, recurrent, routed and
+  attention calls beyond the ordinary Dense boundary; reconcile GLM catalog
+  observations and qualify the bound provider from both clients. Cover actual
   GGUF types, phase, shape, mask/tail/split and workspace refusal. Compare the
   two clients' resolved and reached paths without adding per-token logging or
   synchronization. Preserve existing fallbacks and selected algorithms.
@@ -487,11 +499,35 @@ focused checks, original-model qualification and merge status remain distinct.
   selected algorithms and reduction order. Model C code owns topology and
   bindings; device modules own numerical execution. Exit: actual-path parity
   and ownership, not a renamed Gufo wrapper or a new edit recipe.
+  Current E source increment: SmallGemm and the existing HC up/down wave
+  specializations are transferred byte-for-byte into owned HIP source with a
+  narrow C enqueue ABI. Embedding and the port share one scalar arithmetic
+  header; the old numerical definitions are removed from the transitional
+  source. Source-body/launch identity and HIP syntax pass. The independent
+  original-archive versus owned-port GPU fixture passes all130 cases/43800
+  output elements bit-for-bit, including29 graph capture/replay cases with
+  changed activation data. This covers F32/F16/BF16, row groups1..9/16/17,
+  partial dimensions and both HC specializations. Frozen scope96e904f8 has
+  reviewed collection and two external retirement scans; no model or
+  performance claim. Both products link the owned symbol, and the original
+  Qwen C1 old/new/HTTP witness passes with ordinary-Dense observations. The
+  [bounded receipt](validation/refactor-qwen-dense-boundary-2026-10-15.json)
+  distinguishes these gates. This does not retire Model/Session or close5a.2.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
   symbol, caller and qualified shape. Keep C++20 for required GPU code, C17 for
   orchestration. Do not change precision, reduction order or dispatch policy.
+  Next boundaries remain attached to this same item:
+
+  | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |
+  | --- | --- | --- |
+  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector/F16/I8 staging and BLAS/Lt projections | Same shapes, quantization, half-cache identity, piece/tail launches and error propagation. SmallGemm alone is accepted. |
+  | `GatedDense`, `HcMix`, `Combine` | Fused gate/up, HC norm/inject/writeback paths | Preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
+  | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
+  | `Attention` | Indexer, sparse mask/list, KV/attention and split combine | Preserve mask order, positions, tail/split, selected residual WMMA and KV precision. |
+  | `LinearAttention`, `PleFetch`, `Ple`, `WaitPle` | Recurrent convolution/GDN and PLE row preparation | Preserve recurrent state, row loans, cancellation, event/wait and rollback order. |
+  | `ForwardBody`, `MtpBody`, `MtpHead`, snapshot/rollback methods | Model topology, graph/session/state ownership | C17 owns scheduling/bindings; preserve graph validity and MTP/vision/state behavior under6.2/6.3. |
 
 ### 6 / 7 — Gufo retirement and build contracts
 
@@ -595,6 +631,15 @@ checkpoint. It is a snapshot to prevent lost work, not acceptance of those
 changes. Refresh it at delivery boundaries; use this ledger for live status.
 
 ## Current execution order
+
+Owner direction: complete phase E before phase F. The first0b.1/5a.2 boundary
+now has C17 row/format policy, actual Dense observations, an owned SmallGemm
+port and a qualified original Qwen client witness. Continue with the bypassing
+fused/recurrent/routed/attention boundaries above, then remaining Model/Session
+ownership. The ordinary-Dense snapshot is supported; it is not full graph
+coverage and does not close the already separate GLM integration gates.
+No algorithm/precision/selection-policy changes; performance checks only at
+completed delivery boundaries.
 
 1. Gate 4 is delivered in `5a26a8de`; reuse its acceptance and preserve its
    core owners and typed boundaries. Do not reopen it to repeat passing checks.

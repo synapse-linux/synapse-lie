@@ -15,6 +15,12 @@ selected by default in new ICU/native-chat configurations. The original-model
 text/tool-history, reasoning-close and MTP comparison preserves bench/server
 IDs and finish behavior. Vision preparation and private Gufo Model/Session
 ownership remain transitional; this is not complete Gufo retirement.
+Phase E is transferring Qwen numerical boundaries without changing their
+algorithms. The owned SmallGemm/HC HIP extraction has passed130 original-kernel
+bit-parity cases, including graph replay. A separate original Qwen C1 witness
+preserves all IDs against the saved control and exposes the same40-entry Dense
+plan through bench and HTTP. Wider operator retirement remains under
+qualification; these checks establish no model quality or throughput result.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

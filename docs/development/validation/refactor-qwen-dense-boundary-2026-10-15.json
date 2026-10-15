@@ -1,0 +1,220 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-qwen-dense-boundary.v1",
+  "source_parent_commit": "795f2eb608645d74f12ea0db55a1650e4d8fdf0e",
+  "branch": "feature/core-owner-phase4-integration",
+  "status": "Intermediate phase E checkpoint: ordinary Dense policy/observer and SmallGemm extraction qualified within bounded scope; E remains partial, F deferred",
+  "roadmap_items": [
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "7.1",
+    "7.2"
+  ],
+  "algorithms_changed": false,
+  "f32_prefill_attention": false,
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "checks": [
+    {
+      "path": "evidence/refactor-phase-e-binding-20261015/host-tests-final/result.json",
+      "sha256": "d02dd73b7b8734aa4f4bd887a34386e2166036903c1d96f8d5c9b2494dee1531"
+    },
+    {
+      "path": "evidence/refactor-phase-e-binding-20261015/asan-tests-current/result.json",
+      "sha256": "c961b46f1f2e90b1820f6410056cb35db51fa13636146d628a547cdf78a76ea1"
+    },
+    {
+      "path": "evidence/refactor-phase-e-binding-20261015/product-tests/result.json",
+      "sha256": "8b48be17041ef283e81220e81c304ce51b11ca09f2481babbe23ad21493ac13a"
+    },
+    {
+      "path": "evidence/refactor-phase-e-binding-20261015/provider-build-supervisor/result.json",
+      "sha256": "508777393e25ccaea72f105a8efd8762152a5d4dbb44bbe8d4b749670019c1e1"
+    },
+    {
+      "path": "evidence/refactor-phase-e-binding-20261015/product-build/result.json",
+      "sha256": "5cc8a46f69d91ac98ecd9cf53209b85337b417f7f28561c1eeca6bb12ce07afb"
+    },
+    {
+      "path": "evidence/refactor-phase-e-binding-20261015/small-port-source-review.json",
+      "sha256": "cadca8ef38dbe348fc551cc0c94c75e03f92a6624021aba706505bca40a77d6e"
+    },
+    {
+      "path": "evidence/refactor-phase-e-binding-20261015/built-provider-source-review.json",
+      "sha256": "02bfa4818187c72b6e432b88d5d5d35a1070a9bca99fde07e156c04bcc738424"
+    },
+    {
+      "path": "evidence/refactor-phase-e-binding-20261015/owned-small-symbol-link.json",
+      "sha256": "e92a42a04862cf94549c4c794c32cb411df684b79ea53bfe2ee746d8c0617366"
+    },
+    {
+      "path": "evidence/refactor-phase-e-binding-20261015/protected-source-review-current.json",
+      "sha256": "7e6292937e21cb47717ae28c44ba4801daefce2ceaa8259ec4101091e7051670"
+    }
+  ],
+  "provider_build_receipt": {
+    "path": "build/refactor-e-provider-r1-20261015/BUILD-RECEIPT.json",
+    "sha256": "e4247c1b317460943c4986644b7cbeb7dcef2d6bc742391fe74a511318d590fe"
+  },
+  "provenance": {
+    "path": "third_party/gufo/qwen-small-port.json",
+    "sha256": "76182cbdbeaab95e36410fd8131ff9002721f470400ce3f73d05323a44c88043"
+  },
+  "scopes": [
+    {
+      "label": "lie-refactor-small-gpu-20261015-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-binding-20261015/small-gpu-r1/window-plan.json",
+        "sha256": "96e904f8d5e57a3e4149022d7a11fcc6d47adc5aa6fde3cace26a6e706a330f7"
+      },
+      "review": {
+        "passed": true,
+        "plan_sha256": "96e904f8d5e57a3e4149022d7a11fcc6d47adc5aa6fde3cace26a6e706a330f7",
+        "cases": 130,
+        "bit_parity": true,
+        "graph_cases": 29,
+        "elements": 43800,
+        "original_model_inference": false,
+        "performance": false
+      },
+      "external_closure": {
+        "actual_exit_code": 0,
+        "stderr": "",
+        "artifact_count": 11,
+        "free_ports": [],
+        "future_grant": false,
+        "model_metadata_unchanged": true,
+        "passed": true,
+        "plan_sha256": "96e904f8d5e57a3e4149022d7a11fcc6d47adc5aa6fde3cace26a6e706a330f7",
+        "registry_sha256": "01963848c9b77b25e6c484811f7d70a353b21e892d4c8b81ac1fb90b5b218608",
+        "registry_tail": {
+          "at": "2026-10-15T21:28:06.894678+00:00",
+          "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+          "event": "window_release",
+          "future_grant": false,
+          "label": "lie-refactor-small-gpu-20261015-r1",
+          "owner": "synapse-lie-root",
+          "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-refactor-small-gpu-20261015-r1/release.json",
+          "receipt_sha256": "2b8eced2f68641af4f8d63b5ed2049794c35349c1779388e6198d1875298d1be",
+          "strong_closure_sha256": "c886dd289c2c69351b1526533848e941022c2817dd03a4d345f000d590d796cc"
+        },
+        "release_sha256": "2b8eced2f68641af4f8d63b5ed2049794c35349c1779388e6198d1875298d1be",
+        "scans": [
+          {
+            "kfd": [],
+            "owned": []
+          },
+          {
+            "kfd": [],
+            "owned": []
+          }
+        ],
+        "strong_sha256": "c886dd289c2c69351b1526533848e941022c2817dd03a4d345f000d590d796cc",
+        "workload_accepted": true
+      },
+      "collection": {
+        "actual_exit_code": 0,
+        "verified_artifacts": 11,
+        "archive_sha256": "11c4456b4bd5d85c6a449e505e6bd5217839288dcff4f2b76bd472aa27444cdd",
+        "workload_accepted": true,
+        "performance": false
+      }
+    },
+    {
+      "label": "lie-refactor-client-parity-e-dense-20261015-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-binding-20261015/model-r1/window-plan.json",
+        "sha256": "2e8c68582da5dc9080b1740115d3ae415d7f75819cc5e2355409c8bf3dd4ac84"
+      },
+      "review": {
+        "passed": true,
+        "plan_sha256": "2e8c68582da5dc9080b1740115d3ae415d7f75819cc5e2355409c8bf3dd4ac84",
+        "prompt_tokens": 31,
+        "output_tokens": 7,
+        "ids_finish_counts_retirement_match": true,
+        "static_plan_identical": true,
+        "reached_route_masks_identical": true,
+        "catalog_entries": 40,
+        "fingerprint": "13f672fdcf0eb62d",
+        "quality_assessed": false,
+        "performance_assessed": false,
+        "scope": "Ordinary Dense catalog only; host calls are not GPU replay counts"
+      },
+      "external_closure": {
+        "actual_exit_code": 0,
+        "stderr": "",
+        "artifact_count": 31,
+        "free_ports": [
+          19895,
+          19896
+        ],
+        "future_grant": false,
+        "model_metadata_unchanged": true,
+        "passed": true,
+        "plan_sha256": "2e8c68582da5dc9080b1740115d3ae415d7f75819cc5e2355409c8bf3dd4ac84",
+        "registry_sha256": "d3710b8be49f72a570da7fc36cdcc1b4dd5cf17a536b5a2e1bc3980bfe91f1eb",
+        "registry_tail": {
+          "at": "2026-10-15T21:37:34.424707+00:00",
+          "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+          "event": "window_release",
+          "future_grant": false,
+          "label": "lie-refactor-client-parity-e-dense-20261015-r1",
+          "owner": "synapse-lie-root",
+          "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-refactor-client-parity-e-dense-20261015-r1/release.json",
+          "receipt_sha256": "649e4a02a4dc0d77423d7997a21896ad6240e34bc92e59bc5e0b1d49c57850b4",
+          "strong_closure_sha256": "eab159800cdcc2664aaf7577f87f4325e8e022ff91b095391bd53b51f75a451d"
+        },
+        "release_sha256": "649e4a02a4dc0d77423d7997a21896ad6240e34bc92e59bc5e0b1d49c57850b4",
+        "scans": [
+          {
+            "kfd": [],
+            "owned": []
+          },
+          {
+            "kfd": [],
+            "owned": []
+          }
+        ],
+        "strong_sha256": "eab159800cdcc2664aaf7577f87f4325e8e022ff91b095391bd53b51f75a451d",
+        "workload_accepted": true
+      },
+      "collection": {
+        "actual_exit_code": 0,
+        "verified_artifacts": 31,
+        "archive_sha256": "efce8d90e0937f7c57b4a98bbebe45c48cb96018ce3b67606a5b7852782a3115",
+        "workload_accepted": true,
+        "performance": false
+      }
+    }
+  ],
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "asan_ubsan_passed": true,
+  "lsan_assessed": false,
+  "protected_pending_paths_unchanged": 68,
+  "unchanged_provider_hip_files": 105,
+  "develop_merge": false,
+  "remaining_ledger_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "remaining_scope": [
+    "Fused/recurrent/routed/attention actual path coverage and numerical ownership",
+    "Qwen/GLM model/session/state/vision/template/sampler retirement",
+    "Remaining protected GLM pending-hunk mapping",
+    "Final build dependency retirement and phase-end unchanged historical Q2 2/4/6/8K guard"
+  ],
+  "failures_preserved": [
+    "Initial syntax variant generation bad local include path (no GPU)",
+    "Initial HIP command preparation argument-shape error (no GPU)",
+    "Initial synthetic preflight SSH socket denial by filesystem/network sandbox; authorized network retry passed"
+  ],
+  "future_grant": false
+}
