@@ -80,6 +80,16 @@ struct lie_job {
   bool output_blocked; /* Worker-owned, aggregate snapshot under owner gate. */
   uint64_t diagnostic_decode_end, diagnostic_service_end, diagnostic_blocked;
 };
+typedef struct {
+  lie_sequence *sequence;
+  int32_t *tokens;
+  size_t count;
+  char *text;
+  size_t text_bytes;
+  unsigned char scope[32];
+  uint32_t flags;
+  uint64_t used;
+} lie_resident_slot;
 struct lie_core {
   pthread_t thread;
   pthread_mutex_t gate;
@@ -104,6 +114,8 @@ struct lie_core {
   unsigned preparing; /* Bounded admission copies, protected by gate. */
   int wake, notice;
   lie_model *model;
+  lie_resident_slot resident[LIE_DECODE_MAX_ROWS]; /* Idle slots, owner only. */
+  bool live_supported;
   bool preparation_progress_needed; /* Owner-only ticket or FD transition. */
   lie_prefix_cache cache;
   lie_store *store;
@@ -196,6 +208,15 @@ lie_status lie_core_steering_apply(lie_job *j, lie_error *error);
 lie_status lie_core_steering_schedule_apply(lie_job *j, lie_error *error);
 lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
                                         const lie_core_owner_view *info);
+lie_status lie_core_prepare_scope(lie_job *, lie_vision_prompt *, lie_error *);
+bool lie_core_resident_text(const lie_core *, const lie_job *);
+lie_status lie_core_resident_acquire(lie_core *, lie_job *, lie_sequence **,
+                                    lie_error *);
+lie_status lie_core_resident_retain(lie_core *, lie_job *, lie_sequence **,
+                                   lie_job_finish, lie_error *);
+lie_status lie_core_resident_close(lie_core *, lie_error *);
+bool lie_core_rebase_prompt(lie_core *, lie_job *, const int32_t *, size_t,
+                            const lie_cache_metadata *);
 lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
                                        lie_sequence *sequence,
                                        lie_vision_prompt **vision,

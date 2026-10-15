@@ -35,7 +35,7 @@ static lie_core *start(const char *path,uint64_t ram){
 #ifdef TEST_MTP_CACHE
     o.mtp_model_path=test_predictor;o.mtp_draft_tokens=test_drafts;
 #endif
-    o.prefix_cache_bytes=ram;if(path)o.ssd=(lie_store_options){.directory=path,.quota_bytes=1024*1024,.staging_bytes=65536};
+    o.prefix_cache_bytes=ram;if(path)o.ssd=(lie_store_options){path,1024*1024,65536};
     lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);return c;
 }
 static lie_core_info stop(lie_core *c){lie_core_stop(c);lie_core_info i=wait_state(c,LIE_STOPPED);assert(!i.ssd.pending&&!i.ssd.staging_bytes);lie_core_destroy(c);return i;}
@@ -122,7 +122,7 @@ int main(int argc,char **argv){
 #ifdef TEST_MTP_CACHE
         o.mtp_model_path=test_predictor;o.mtp_draft_tokens=test_drafts;
 #endif
-        o.prefix_cache_bytes=0;o.ssd=(lie_store_options){.directory=path,.quota_bytes=1024*1024,.staging_bytes=65536};o.cache_policy.min_tokens=0;
+        o.prefix_cache_bytes=0;o.ssd=(lie_store_options){path,1024*1024,65536};o.cache_policy.min_tokens=0;
         fake_calls_reset();c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
         atomic_store(&entered,false);atomic_store(&held,true);pending=submit(c,a,8,8);wait_read();
         lie_core_stop(c);atomic_store(&held,false);consume(pending,LIE_FLOW_CANCELLED);

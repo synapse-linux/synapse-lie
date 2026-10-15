@@ -22,16 +22,8 @@ uint32_t lie_cache_continued_step(const lie_cache_policy *p){
     if(step&&p->boundary_align_tokens)step=((step+p->boundary_align_tokens-1)/p->boundary_align_tokens)*p->boundary_align_tokens;
     return step<=UINT32_MAX?(uint32_t)step:0;
 }
-bool lie_cache_session_valid(const char sha[LIE_CACHE_SESSION_SHA_BYTES+1]){
-    if(!sha||sha[LIE_CACHE_SESSION_SHA_BYTES])return false;
-    for(unsigned i=0;i<LIE_CACHE_SESSION_SHA_BYTES;++i)
-        if(!((sha[i]>='0'&&sha[i]<='9')||(sha[i]>='a'&&sha[i]<='f')))return false;
-    return true;
-}
 bool lie_cache_metadata_valid(const lie_cache_metadata *m){
     return m&&m->reason<=LIE_CACHE_AGENT_SESSION&&!(m->flags&~15u)&&
-        m->retention<=LIE_CACHE_RETENTION_STABLE_PREFIX&&
-        (!m->session_sha[0]||lie_cache_session_valid(m->session_sha))&&
         m->text_bytes<=LIE_CACHE_TEXT_MAX&&m->trailer_bytes<=LIE_CACHE_TRAILER_MAX&&
         (!m->text_bytes||m->text)&&(!m->trailer_bytes||m->trailer);
 }
@@ -70,10 +62,6 @@ const char *lie_cache_option_name(const char *key){
 
 int lie_cache_policy_option(lie_cache_policy *p,const char *key,const char *value){
     key=lie_cache_option_name(key);
-    if(!strcmp(key,"--kv-cache-priority")){
-        if(strcmp(value,"none")&&strcmp(value,"multiagent"))return -1;
-        p->prioritize_retention=!strcmp(value,"multiagent");return 1;
-    }
     if(!strcmp(key,"--kv-cache-policy")){
         if(strcmp(value,"ds4")&&strcmp(value,"legacy"))return -1;
         p->enabled=!strcmp(value,"ds4");return 1;

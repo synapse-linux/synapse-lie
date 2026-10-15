@@ -121,27 +121,26 @@ static bool cache_prefix_controls(lie_core *w, lie_job *j,
     *suffix = current;
     return true;
 }
-static bool rebuild_prompt(lie_core *w, lie_job *j, const lie_state *state,
-                           const lie_cache_metadata *m) {
-    const lie_state_layout *l = lie_state_description(state);
+bool lie_core_rebase_prompt(lie_core *w, lie_job *j, const int32_t *saved,
+                            size_t saved_count, const lie_cache_metadata *m) {
     size_t key_bytes;
     const char *key = lie_core_cache_lookup_text(j, &key_bytes);
     if (!j->text_lookup || !m->text_bytes || m->text_bytes > key_bytes ||
         (m->flags & 6u) != (j->request.cache.flags & 6u) ||
         memcmp(m->text, key, m->text_bytes) ||
-        l->token_count > w->options.context || !j->text_complete ||
+        saved_count > w->options.context || !j->text_complete ||
         key_bytes != j->rendered_bytes ||
         memcmp(key, j->rendered, key_bytes))
       return false;
     size_t next = 0;
-    if (!cache_prefix_controls(w, j, lie_state_tokens(state), l->token_count,
+    if (!cache_prefix_controls(w, j, saved, saved_count,
                                m->text_bytes, &next))
       return false;
     int32_t *tokens = malloc((size_t)w->options.context * sizeof(*tokens));
     if (!tokens)
       return false;
-    memcpy(tokens, lie_state_tokens(state), l->token_count * sizeof(*tokens));
-    size_t count = l->token_count;
+    memcpy(tokens, saved, saved_count * sizeof(*tokens));
+    size_t count = saved_count;
     bool ok = true;
     if (next < j->tokens && j->text_offsets[next] < m->text_bytes) {
       /* The cache cuts an ordinary token. Encode only its remaining literal
@@ -215,14 +214,12 @@ lie_status lie_core_cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_rea
         memcpy(owned,j->prompt,j->tokens*sizeof(*owned));memcpy(owned+j->tokens,j->output_ids,(frontier-j->tokens)*sizeof(*owned));tokens=owned;
     }
     lie_cache_metadata metadata={.reason=reason,.flags=j->request.cache.flags&~6u,.trailer=j->request.cache.trailer,.trailer_bytes=j->request.cache.trailer_bytes};
-    metadata.retention=j->request.cache.retention;
-    memcpy(metadata.session_sha,j->request.cache.session_sha,sizeof(metadata.session_sha));
     if(j->text_complete&&j->text_offsets&&frontier<=w->options.context){metadata.text=j->rendered;metadata.text_bytes=j->text_offsets[frontier];}
     if(frontier==j->tokens&&j->request.cache.text_bytes){metadata.text=j->request.cache.text;metadata.text_bytes=j->request.cache.text_bytes;metadata.flags=j->request.cache.flags;}
     if(restore&&j->text_lookup){const lie_cache_metadata *m=NULL;
         size_t key_bytes;const char *key=lie_core_cache_lookup_text(j,&key_bytes);
         lie_state *candidate=lie_prefix_cache_match_text_scope(&w->cache,key,key_bytes,j->request.cache.flags,j->cache_scope,&m);
-        if(candidate)(void)rebuild_prompt(w,j,candidate,m);
+        if(candidate)(void)lie_core_rebase_prompt(w,j,lie_state_tokens(candidate),lie_state_description(candidate)->token_count,m);
         tokens=j->prompt;
     }
     pthread_mutex_lock(&w->gate);
@@ -305,7 +302,7 @@ bool lie_core_ssd_collect(lie_core *w){
          * schedules keep text reconstruction disabled and their physical
          * steering boundaries remain exact. */
         bool text_ok=lie_state_scope_equal(result.state,j->cache_scope)&&
-            (!j->text_lookup||rebuild_prompt(w,j,result.state,&result.metadata))&&layout->token_count<=lie_core_cache_steering_restore_limit(j);
+            (!j->text_lookup||lie_core_rebase_prompt(w,j,lie_state_tokens(result.state),layout->token_count,&result.metadata))&&layout->token_count<=lie_core_cache_steering_restore_limit(j);
         lie_status rc=info.state==LIE_READY&&text_ok?lie_sequence_state_describe(j->sequence,layout,&expected,&error):LIE_INVALID;
         if(rc==LIE_OK&&lie_state_layout_equal(layout,&expected)){
             pthread_mutex_lock(&w->gate);w->dispatch=j;j->executing=true;w->info.executor_phase=LIE_EXECUTOR_RESTORE;pthread_mutex_unlock(&w->gate);
@@ -329,7 +326,8 @@ bool lie_core_ssd_collect(lie_core *w){
                     valid?end-start:0,valid,rc!=LIE_OK);
                 if(!valid)w->diagnostics.valid=false;}
             w->dispatch=NULL;j->executing=false;w->info.executor_phase=LIE_EXECUTOR_IDLE;pthread_mutex_unlock(&w->gate);
-            if(rc==LIE_OK)lie_prefix_cache_insert_ex(&w->cache,result.state,&result.metadata);
+            if(rc==LIE_OK){lie_prefix_cache_insert(&w->cache,result.state);
+                (void)lie_prefix_cache_metadata(&w->cache,result.state,&result.metadata);}
             else if(rc!=LIE_CANCELLED)lie_worker_poison(w,&error);
         }else if(rc!=LIE_OK&&rc!=LIE_INVALID&&rc!=LIE_UNSUPPORTED&&rc!=LIE_CANCELLED)lie_worker_poison(w,&error);
     }

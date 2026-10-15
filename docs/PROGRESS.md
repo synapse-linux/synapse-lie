@@ -2,7 +2,33 @@
 
 # Development progress
 
-## October 15 — owner-fork header and shared KV provenance extension
+## October15 — withdraw fork headers; restore ordinary resident C1 ownership
+
+The latest owner instruction withdraws the three fork headers, session
+provenance/retention fields and `--kv-cache-priority`. Their earlier receipt
+below remains historical. Current source adds common C17 active/idle slot
+ownership and an optional provider request-rebind contract, preserving physical
+history and resetting request-local policies. Qwen plain AR is the initial
+binding. Direct bench and HTTP share the same owner; no numerical kernel or
+algorithm changes. Request ABI13 deliberately replaces the withdrawn ABI12.
+
+C1 continuation, A/B/A RAM recovery, two idle histories, noncanonical BPE text
+rebasing, request policy reset, old-consumer cancellation isolation and idle
+close failures pass synthetic fixtures. Ten focused normal and ten sanitizer
+owner/cache/configuration tests pass. The broader sanitizer selection also exposed a
+pre-existing miswired `cache-policy-original-cpu` oracle: it invokes the DS4
+policy fixture with `--trace` but expects a TensorFold decoder trace. Its
+JSONDecodeError and actual exit8 are retained; it is not a residency failure or
+a passed oracle. This delivery does not modify the Spark owner's trace work.
+An invalid new-test submit pointer and a mistyped optional build target were
+corrected; first failed commands remain under evidence.
+
+Original-model resident/HTTP qualification and the single delivery-end Q2
+historical guard remain pending. No speedup, full upstream session parity or
+completed integration is claimed. Visible-history/tool-ID mappings, rewind and
+non-AR feature residency remain explicit conditions in the existing roadmap.
+
+## October 15 — historical owner-fork header extension (withdrawn by later instruction)
 
 The priority option and reference behavior belong to the repository owner's
 antirez/DS4 fork, not official antirez upstream. The explicitly requested

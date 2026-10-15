@@ -24,7 +24,7 @@ static lie_core *start(const char *family,const char *path,uint64_t ram){
     o.mtp_model_path=!strcmp(family,":vision-b:")?":wide-fixture:":":fixture:";
 #endif
     o.prefix_cache_bytes=ram;o.cache_policy.min_tokens=1;o.cache_policy.boundary_trim_tokens=0;o.cache_policy.boundary_align_tokens=0;
-    o.cache_policy.capture_finish=false;if(path)o.ssd=(lie_store_options){.directory=path,.quota_bytes=1u<<20,.staging_bytes=1u<<20};
+    o.cache_policy.capture_finish=false;if(path)o.ssd=(lie_store_options){path,1u<<20,1u<<20};
     lie_core *c=lie_core_create(&o);assert(c);lie_core_info i=ready(c,LIE_READY);
 #ifdef TEST_MTP
     assert(i.mtp.prefix_state_supported&&i.vision.prefix_state_supported&&i.mtp.max_output_tokens==(!strcmp(family,":vision-b:")?13u:8u));

@@ -3,7 +3,6 @@
 #define LIE_SERVER_HTTP_INTERNAL_H
 /* Private server contract. The transport owns every connection and libuv handle. */
 #include "request_event.h"
-#include "request_headers.h"
 #include "telemetry_state.h"
 #include <llhttp.h>
 #include <stdbool.h>
@@ -39,7 +38,6 @@ struct connection {
   uv_poll_t output_poll;
   bool poll_initialized;
   lie_http_request_state request;
-  lie_http_request_headers headers;
   choice_poll choice_poll[LIE_CORE_JOBS];
 };
 struct server {

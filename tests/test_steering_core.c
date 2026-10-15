@@ -31,7 +31,7 @@ static lie_core_options options(const char *store,bool mtp){
   o.cache_policy.boundary_align_tokens=0;o.cache_policy.capture_finish=false;
   if(!LIE_DS4_CACHE_POLICY)o.cache_policy.enabled=false;
   if(mtp)o.mtp_model_path=":fixture:";
-  if(store)o.ssd=(lie_store_options){.directory=store,.quota_bytes=1u<<20,.staging_bytes=1u<<16};
+  if(store)o.ssd=(lie_store_options){store,1u<<20,1u<<16};
   return o;
 }
 static void stop(lie_core *c){

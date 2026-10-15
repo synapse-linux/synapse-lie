@@ -100,7 +100,7 @@ static void literal_prefix_controls(void){
         unsigned frontier=mode==2?8:mode==3?1:mode==4?3:4;
         o.cache_policy=(lie_cache_policy){.enabled=true,.text_prefix=true,
             .min_tokens=1,.cold_max_tokens=frontier};
-        if(disk)o.ssd=(lie_store_options){.directory=path,.quota_bytes=1024u*1024u,.staging_bytes=1024u*1024u};
+        if(disk)o.ssd=(lie_store_options){path,1024u*1024u,1024u*1024u};
         lie_core *core=lie_core_create(&o);assert(core);wait_core(core,LIE_READY);
         for(unsigned step=0;step<2;++step){
             const char *text=mode==0?(step?"abcd<ctl>x":"abcd"):
@@ -176,12 +176,10 @@ int main(void){
     lie_model_options mo={LIE_EXECUTOR_ABI,sizeof(mo),128,4,LIE_ROPE_NATIVE};lie_model *m=NULL;lie_error error={0};
     assert(lie_backend_open(":fixture:",&mo,&m,&error)==LIE_OK);
     lie_state *p=state(m,10);uint64_t domain=lie_state_description(p)->domain;lie_state_identity id={{4}};
-    lie_store_options options={.directory=path,.quota_bytes=1024u*1024u,.staging_bytes=1024u*1024u};lie_store *store=NULL;
+    lie_store_options options={path,1024u*1024u,1024u*1024u};lie_store *store=NULL;
     assert(lie_store_open(&options,&id,domain,&store,&error)==LIE_OK);
     const unsigned char trailer[]={0,1,0,255};
     lie_cache_metadata metadata={.reason=LIE_CACHE_COLD,.flags=LIE_CACHE_TOOL_MAP,.text="abcd",.text_bytes=4,.trailer=trailer,.trailer_bytes=sizeof(trailer)};
-    metadata.retention=LIE_CACHE_RETENTION_FOREGROUND;
-    memcpy(metadata.session_sha,"a9993e364706816aba3e25717850c26c9cd0d89d",41);
     /* Immutable metadata is digest-bound; advisory hit updates remain readable. */
     char file[2300];snprintf(file,sizeof(file),"%s/metadata",base);
     int fd=open(file,O_RDWR|O_CREAT|O_EXCL,0600);assert(fd>=0);
@@ -189,14 +187,13 @@ int main(void){
     assert(lie_state_file_touch(fd,&id,42,1234));
     lie_state *copy=lie_state_file_read(fd,&id,domain,1024u*1024u,NULL);assert(copy);lie_state_destroy(&copy);
     lie_cache_metadata got={0};assert(lie_state_file_metadata(fd,&id,1024,&got));
-    assert(got.hits==42&&got.last_used==1234&&got.retention==metadata.retention&&!strcmp(got.session_sha,metadata.session_sha));lie_cache_metadata_clear(&got);
+    assert(got.hits==42&&got.last_used==1234);lie_cache_metadata_clear(&got);
     off_t last=(off_t)lie_state_file_bytes_ex(p,&metadata)-1;unsigned char flipped=1;
     assert(pwrite(fd,&flipped,1,last)==1&&!lie_state_file_read(fd,&id,domain,1024u*1024u,NULL));
     assert(!close(fd)&&!unlink(file));
     assert(lie_store_write_ex(store,p,&metadata));lie_state_destroy(&p);lie_store_result r=wait_store(store);lie_store_result_release(store,&r);
     for(unsigned i=0;i<8;++i){assert(lie_store_read_text(store,"abcdef",6,4));r=wait_store(store);
         assert(r.state&&r.metadata.hits==i+1&&r.metadata.reason==LIE_CACHE_COLD&&r.metadata.created_at&&r.metadata.last_used);
-        assert(r.metadata.retention==metadata.retention&&!strcmp(r.metadata.session_sha,metadata.session_sha));
         assert(r.metadata.text_bytes==4&&r.metadata.trailer_bytes==sizeof(trailer)&&!memcmp(r.metadata.trailer,trailer,sizeof(trailer)));
         lie_store_result_release(store,&r);}
     assert(lie_store_read_text_key(store,"abcdef",6,4,LIE_CACHE_RESPONSES_VISIBLE));r=wait_store(store);
@@ -217,7 +214,7 @@ int main(void){
         lie_core_options o;lie_core_options_init(&o);o.model_path=":fixture:";o.context=128;o.chunk=4;
         o.cache_policy=(lie_cache_policy){.enabled=true,.capture_finish=true,.min_tokens=4,.cold_max_tokens=8,
             .continued_interval_tokens=4,.boundary_align_tokens=4};
-        o.ssd=(lie_store_options){.directory=path,.quota_bytes=1024u*1024u,.staging_bytes=1024u*1024u};
+        o.ssd=(lie_store_options){path,1024u*1024u,1024u*1024u};
         lie_core *core=lie_core_create(&o);assert(core);wait_core(core,LIE_READY);
         int32_t tokens[]={0,10,10,10,10,10,10,10,10,10,10,10};
         lie_core_request request;lie_core_request_init(&request);request.kind=LIE_INPUT_TOKENS;
@@ -237,7 +234,7 @@ int main(void){
         lie_job_release(job);lie_core_destroy(core);
         assert(lie_backend_open(":fixture:",&mo,&m,&error)==LIE_OK);
         assert(lie_model_state_identity(m,&id,&domain,&error)==LIE_OK);
-        options=(lie_store_options){.directory=path,.quota_bytes=1024u*1024u,.staging_bytes=1024u*1024u};
+        options=(lie_store_options){path,1024u*1024u,1024u*1024u};
         assert(lie_store_open(&options,&id,domain,&store,&error)==LIE_OK);
         assert(lie_store_read(store,tokens,12,4));r=wait_store(store);
         assert(r.state&&lie_state_description(r.state)->token_count==4&&r.metadata.reason==LIE_CACHE_SHUTDOWN);
@@ -253,17 +250,12 @@ int main(void){
                 lie_core_request_init(&request);request.kind=LIE_INPUT_TEXT;request.text=request_index?"abcdx":"abcd";
                 request.text_bytes=strlen(request.text);request.max_tokens=4;
                 request.cache=(lie_cache_metadata){.flags=LIE_CACHE_TOOL_MAP,.trailer=trailer,.trailer_bytes=sizeof(trailer)};
-                request.cache.retention=LIE_CACHE_RETENTION_FOREGROUND;
-                memset(request.cache.session_sha,request_index?'f':'d',40);
-                job=NULL;assert(!lie_core_submit(core,&request,&job));
-                memset(request.cache.session_sha,'e',40); /* Borrower may mutate after submit. */
-                drain(job);
+                job=NULL;assert(!lie_core_submit(core,&request,&job));drain(job);
                 lie_job_info ji;lie_job_snapshot(job,&ji);
                 if(request_index){assert(ji.cached_tokens==(process?5u:4u)&&ji.prefill_tokens==(process?0u:1u)&&ji.prompt_tokens==5);
                     const int32_t physical[]={225,226,227,228,248};assert_prompt(job,physical,5);
                     assert(ji.ssd_cached_tokens==(process?5u:0u));
                     lie_cache_metadata got={0};assert(lie_job_cache_metadata(job,&got));
-                    assert(got.retention==LIE_CACHE_RETENTION_FOREGROUND&&got.session_sha[0]==(process?'f':'d'));
                     assert(got.flags==LIE_CACHE_TOOL_MAP&&got.trailer_bytes==sizeof(trailer)&&!memcmp(got.trailer,trailer,sizeof(trailer)));
                     lie_cache_metadata_clear(&got);
                 }

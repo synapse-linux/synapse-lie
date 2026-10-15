@@ -6,17 +6,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Admission configures one provider sequence before publishing it to the
- * owner slot. Keep the caller's prompt handle synchronized with retirement. */
-lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
-                                     lie_sequence *sequence,
-                                     lie_vision_prompt **vision,
-                                     const lie_chat_tool *tools,
-                                     size_t tool_count,
-                                     const lie_core_owner_view *wi,
-                                     lie_error *error) {
-  lie_core_request *r = &j->request;
-  lie_status rc = *vision ? lie_vision_prompt_cache_scope(*vision, j->semantic_scope, error)
+/* Identity is computed before selecting a resident slot. */
+lie_status lie_core_prepare_scope(lie_job *j, lie_vision_prompt *vision,
+                                  lie_error *error) {
+  lie_status rc = vision ? lie_vision_prompt_cache_scope(vision, j->semantic_scope, error)
               : LIE_OK;
   if (rc == LIE_OK && j->prefill.chunk_tokens != j->prefill.capacity_tokens) {
     /* Chunk boundaries may change provider rounding. Keep the existing scope
@@ -33,6 +26,20 @@ lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
     } else memcpy(j->semantic_scope,scope,32);
   }
   memcpy(j->cache_scope,j->semantic_scope,32);
+  return rc;
+}
+
+/* Admission configures one provider sequence before publishing it to the
+ * owner slot. Keep the caller's prompt handle synchronized with retirement. */
+lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
+                                     lie_sequence *sequence,
+                                     lie_vision_prompt **vision,
+                                     const lie_chat_tool *tools,
+                                     size_t tool_count,
+                                     const lie_core_owner_view *wi,
+                                     lie_error *error) {
+  lie_core_request *r = &j->request;
+  lie_status rc = LIE_OK;
   if (rc == LIE_OK && *vision)
     rc = lie_sequence_attach_vision(sequence, *vision, error);
   if (lie_core_close_vision_prompt(vision, error) != LIE_OK)

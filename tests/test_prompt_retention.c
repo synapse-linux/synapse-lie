@@ -35,7 +35,7 @@ static lie_core *start(uint64_t bytes,const char *path){
     o.cache_policy=(lie_cache_policy){.enabled=true,.capture_finish=true,.min_tokens=4,
         .cold_max_tokens=8,.continued_interval_tokens=4,.boundary_align_tokens=4};
     /* Bounded opaque client trailers make two tiny files exceed this quota. */
-    if(path)o.ssd=(lie_store_options){.directory=path,.quota_bytes=65536,.staging_bytes=1024u*1024u};
+    if(path)o.ssd=(lie_store_options){path,65536,1024u*1024u};
     lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);return c;
 }
 static lie_core_info stop(lie_core *c){

@@ -57,13 +57,14 @@ decoration now share a dedicated OpenAI wire module; libuv transport stays in
 the server.
 The optional OpenAI steering extension has a separate request and record
 module, including plan validation and the retained-choice control endpoint.
-HTTP admission supports the owner-maintained antirez/DS4 fork headers
-`X-DS4-Message-Origin`,
-`X-DS4-Session-ID` and `X-Session-Affinity` headers through a bounded C17 header
-owner. Session provenance reaches the common core and RAM/SSD cache; optional
-`--kv-cache-priority multiagent` preserves that fork's retention contract without
-changing numerical cache compatibility. This is an owner extension, not an
-official antirez upstream feature. See the [header contract](docs/reference/HTTP.md#request-headers-and-session-provenance).
+The shared core retains compatible inactive GPU sessions, including a single
+resident slot. It matches physical history before RAM/SSD lookup and feeds only
+the new suffix. Live residency is separate from optional host/disk checkpoints;
+zero RAM cache does not mean zero resident device state. The current provider
+binding supports plain Qwen AR; unqualified feature/provider combinations keep
+the fresh-sequence path. See the [session contract](docs/reference/STATE.md#resident-gpu-sessions).
+The owner-fork session/origin headers and `--kv-cache-priority` extension have
+been withdrawn at the owner's request. No application header assigns a slot.
 
 The [HTTP event ownership contract](docs/development/HTTP-REQUEST-LIFECYCLE.md)
 keeps one event-loan and cancellation transition for Chat and Responses while

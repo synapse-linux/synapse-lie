@@ -47,15 +47,22 @@ and route-mask bits are monotonic. Read failure or drift is a backend error
 before the request terminal. A validated host launcher return still does not
 prove GPU execution; device traces remain the numerical-path witness.
 
-Core request ABI12 extends `lie_cache_metadata` with retention and fixed-size
-session provenance. Retention values are legacy0/background1/foreground2/stable3;
-a session digest is empty or exactly40 lower-case SHA-1 hex bytes plus NUL.
-The complete fixed metadata is copied at submit; text/trailer retain the existing
-owned arena semantics. `lie_cache_policy` and `lie_store_options` also carry the
-optional pressure-priority setting. Rebuild all callers/providers together.
-No executor arithmetic ABI, tensor layout, sampling policy or state ABI changes.
+Core request ABI13 withdraws the owner-fork session digest, retention class and
+priority fields introduced by ABI12. It deliberately does not reuse ABI11's
+tag. Rebuild all callers/providers; old requests are refused. Existing text
+and trailer spans retain their copied ownership. No numerical state layout or
+executor arithmetic ABI changes.
 
-The current source uses executor ABI 6, core request ABI 12 and Qwen chat
+`lie/live_session.h` adds optional owner-only complete-frontier validation and
+request rebinding. Unsupported providers keep create/close semantics. The ELF
+weak defaults never perform inference; the strong implementation is in the
+same selected provider object as model open. The shared core owns slot choice,
+lifetime, compatibility and accounting. `lie_job_info.live_cached_tokens` is a
+subset of `cached_tokens`, distinct from SSD reads/restores; rebuild consumers
+of this unversioned observation structure. HTTP debug witnesses and the direct
+core bench expose it. Request-local policies cannot survive rebind.
+
+The current source uses executor ABI 6, core request ABI 13 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names
 and string values; zero requests bounded legacy C-string input. Non-string

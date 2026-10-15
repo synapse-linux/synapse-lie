@@ -24,56 +24,23 @@ Native JSON/SSE fixtures validate combined transport, output budgets and cache
 reuse; original-weight correctness remains open. Backend metadata reports both
 capabilities and advertises prefix state only when all admitted features support it.
 
-## Request headers and session provenance
+## Request headers and resident sessions
 
-The C17 transport has one bounded header owner in `src/http/request_headers.*`.
-It assembles fragmented fields/values, skips unknown fields and hands typed,
-connection-owned metadata to the shared Chat/Responses admission bridge.
-llhttp remains responsible for HTTP syntax and message framing. The existing
-16 KiB aggregate field/value limit returns 431; HTTP trailers cannot change
-admission provenance. No second HTTP parser or model-specific HTTP path exists.
+llhttp owns HTTP syntax and framing. The C17 transport retains the existing
+16 KiB aggregate field/value bound and ignores unknown application headers.
+`X-DS4-Message-Origin`, `X-DS4-Session-ID` and `X-Session-Affinity` have no LIE
+session, scheduling or KV effect. Their owner-fork implementation and optional
+priority policy were withdrawn on October15 at the owner's request. The prior
+[qualification receipt](../development/validation/refactor-http-headers-2026-10-15.json)
+is historical evidence, not the current product contract.
 
-| Header | Behavior |
-|---|---|
-| `X-DS4-Message-Origin` | First occurrence; `subagent` selects background retention. `main`, an unknown value or an absent header selects foreground. Names and origin values are case-insensitive. |
-| `X-DS4-Session-ID` | Optional session identifier; the explicit alias of `X-Session-Affinity`. |
-| `X-Session-Affinity` | Optional session identifier; identical simultaneous aliases are accepted. |
-
-Session values have 1–256 printable ASCII bytes after trimming surrounding
-spaces/tabs. Internal whitespace, control/non-ASCII bytes, empty/oversized
-values, duplicate occurrences of either alias or conflicting aliases disable
-session provenance for that request. They do not invalidate an otherwise valid
-HTTP request. Identifier comparison is byte-exact and case-sensitive. Only the
-lower-case SHA-1 hexadecimal digest is copied into the core and cache; the raw
-identifier is not a filename, a cache key, a log field or an authentication
-credential. The transient accumulator dies with its connection.
-
-This interoperates with the repository owner's antirez/DS4 fork inspected at
-`d28c368009ee0057b8dbd6afde5e8d5706e10e5a`. In particular,
-`--kv-cache-priority multiagent` is the owner's extension, not an official
-antirez upstream feature. LIE implements this fork contract independently; no
-DS4 implementation was imported or modified.
-
-All three application headers above are extensions supported by that owner
-fork. A read-only comparison with official `antirez/ds4` at
-[`fc80bd695da76ee14bcb86820bf900a5cdfda806`](https://github.com/antirez/ds4/blob/fc80bd695da76ee14bcb86820bf900a5cdfda806/ds4_server.c)
-found none of their names in the server implementation, kvstore header or server
-documentation. The same comparison found no `--kv-cache-priority` option.
-The pinned source hashes and owner-fork matches are retained in
-`evidence/header-origin-audit-20261015/audit.json`. This attribution is specific
-to the compared commits; it makes no claim about future upstream versions.
-
-Session affinity here is provenance and optional retention under pressure. It
-does not pin a GPU slot, change request scheduling, share mutable live sequence
-state, or prevent reuse of an otherwise compatible immutable prefix from another
-session. Model, arithmetic, media and steering compatibility checks remain
-mandatory. See the [shared cache contract](STATE.md#session-provenance-and-retention).
-
-Chat, Responses (including stored/background and multi-choice admission) and
-direct native clients use the same `lie_core_request.cache` metadata contract.
-The core copies it at submission, before the connection/body can be released.
-This does not implement authorization, distributed load balancing or a session
-lookup endpoint.
+No custom header is needed to reuse a compatible resident context. Both HTTP
+and direct clients submit to the same C17 core, which selects an idle slot by
+compatible history. The client still sends the complete conversation. A single
+slot supports sequential continuation; different conversations use cold
+prefill or an admitted RAM/SSD checkpoint after reassignment. An active slot
+cannot be reassigned. This is not authentication or distributed load balancing.
+See the [resident-session contract](STATE.md#resident-gpu-sessions).
 
 ## Management listener
 

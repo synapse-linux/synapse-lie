@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic transport/lifetime fixture. No weights, neural computation or GPU. */
 #include "lie/executor.h"
+#include "lie/live_session.h"
 #include "lie/preparation.h"
 lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_error *e) {
     (void)m; (void)out; (void)e;
@@ -34,7 +35,7 @@ struct lie_sequence {
   lie_model *model;
   unsigned position, step, prefill_chunk;
   int mode;
-  bool terminal_selected;
+  bool terminal_selected, live_configuring;
   unsigned predictor_position;
   int32_t *prompt;
   unsigned char scope[32];
@@ -63,6 +64,8 @@ static atomic_uint_fast64_t domain_counter=1;
 static atomic_uint state_padding;
 static atomic_uint steering_fault;
 static atomic_bool close_fault;
+static atomic_bool live_sessions;
+void fake_live_sessions(bool enabled) {atomic_store(&live_sessions,enabled);}
 void fake_close_fault(bool enabled){atomic_store(&close_fault,enabled);}
 static atomic_bool model_close_fault;
 void fake_model_close_fault(bool enabled){atomic_store(&model_close_fault,enabled);}
@@ -367,7 +370,7 @@ static lie_status fixture_prefill(lie_sequence *s, const int32_t *tokens, size_t
     owner(s->model); assert(!s->model->failed && count>s->position && count-s->position<=s->model->chunk);
     atomic_fetch_add(&prefill_calls,1); barrier(FAKE_PREFILL);
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
-    s->mode=tokens[0];
+    s->live_configuring=false;s->mode=tokens[0];
     /* Deliberate malformed-output fixtures also bypass a configured grammar,
      * so the core's final required-tool/schema checks are exercised. */
     if (s->mode == 112 || s->mode == 113 || s->mode == 121)
@@ -482,7 +485,7 @@ static lie_status fixture_forward_finish(lie_sequence *s,lie_steering_update **u
 }
 lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t chunk,const unsigned char scope[32],lie_error *e){
     unsigned char zero[32]={0};
-    if(!s||!scope||!chunk||chunk>s->model->chunk||s->position||s->prefill_chunk||!memcmp(scope,zero,32))return error(e,LIE_INVALID,"invalid fixture prefill configuration");
+    if(!s||!scope||!chunk||chunk>s->model->chunk||(s->position&&!s->live_configuring)||s->prefill_chunk||!memcmp(scope,zero,32))return error(e,LIE_INVALID,"invalid fixture prefill configuration");
     owner(s->model);s->prefill_chunk=chunk;memcpy(s->scope,scope,32);return LIE_OK;
 }
 lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *tokens,size_t count,lie_error *e){
@@ -493,7 +496,7 @@ lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *tokens,size_t cou
     return fixture_forward_finish(s,&u,rc,e);
 }
 lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *out,lie_error *e){
-    s->terminal_selected=false;
+    s->terminal_selected=false;s->live_configuring=false;
     if(!s->steering_policy){
       lie_status rc=fixture_decode(s,out,e);
       s->terminal_selected=rc==LIE_OK&&out->stop==1;return rc;
@@ -514,15 +517,30 @@ lie_status lie_sequence_logits(lie_sequence *s, float *out, size_t capacity, siz
 }
 void lie_sequence_cancel(lie_sequence *s) { atomic_store(&s->cancelled,true); }
 
+lie_status lie_sequence_live_check(lie_sequence *s,const int32_t *tokens,size_t n,lie_error *e) {
+    if(!atomic_load(&live_sessions))return LIE_UNSUPPORTED;
+    owner(s->model);
+    if(atomic_load(&s->cancelled))return LIE_CANCELLED;
+    if(s->position!=n || (n&&(!tokens||memcmp(tokens,s->prompt,n*sizeof(*tokens)))))
+        return error(e,LIE_BACKEND_FAILED,"synthetic_live_frontier_mismatch");
+    return LIE_OK;
+}
+lie_status lie_sequence_live_begin(lie_sequence *s,const int32_t *tokens,size_t n,lie_error *e) {
+    lie_status rc=lie_sequence_live_check(s,tokens,n,e);if(rc!=LIE_OK)return rc;
+    s->step=0;s->terminal_selected=false;s->eos_policy=LIE_EOS_STOP;
+    s->constrained_output=NULL;s->forced=false;s->forced_token=-1;
+    s->prefill_chunk=0;memset(s->scope,0,sizeof(s->scope));
+    memset(s->bias,0,sizeof(s->bias));s->live_configuring=true;return LIE_OK;
+}
 lie_status lie_sequence_set_eos_policy(lie_sequence *s,lie_eos_policy p,lie_error *e) {
     if(!s)return error(e,LIE_INVALID,"invalid sequence");
     owner(s->model);
-    if(s->position||s->step||(p!=LIE_EOS_STOP&&p!=LIE_EOS_IGNORE))
+    if((s->position&&!s->live_configuring)||s->step||(p!=LIE_EOS_STOP&&p!=LIE_EOS_IGNORE))
         return error(e,LIE_INVALID,"invalid EOS policy or started sequence");
     s->eos_policy=p;return LIE_OK;
 }
 lie_status lie_sequence_configure(lie_sequence *s,const lie_generation_options *o,lie_error *e) {
-    (void)e; owner(s->model); assert(!s->position);
+    (void)e; owner(s->model); assert(!s->position||s->live_configuring);
     /* Internal synthetic submissions historically use an all-zero request. */
     assert(!o->abi_version || (o->abi_version==LIE_GENERATION_ABI && o->struct_bytes==sizeof(*o)));
     assert(lie_penalty_options_valid(&o->penalties));
@@ -540,7 +558,7 @@ lie_status lie_sequence_constrain(lie_sequence *s,
                                   lie_error *e) {
   (void)e;
   owner(s->model);
-  assert(!s->position);
+  assert(!s->position||s->live_configuring);
   pthread_mutex_lock(&gate);
   ++last_constraints.calls;last_constraints.required=o->required;
   last_constraints.parallel=o->parallel;last_constraints.tools=o->tool_count;

@@ -91,7 +91,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
           "[--kv-cache-ram-mb 4096] "
-          "[--kv-cache-policy ds4|legacy] [--kv-cache-priority none|multiagent]\n  [--kv-cache-min-tokens 512] "
+          "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
           "[--kv-cache-cold-max-tokens 30000] "
           "[--kv-cache-continued-interval-tokens 10000]\n  "
           "[--kv-cache-boundary-trim-tokens 32] "

@@ -21,8 +21,6 @@ typedef struct {
   const char *instance;
   lie_worker *worker;
   uint64_t *request_counter;
-  lie_cache_metadata cache_context; /* Connection-owned fixed provenance snapshot. */
-  bool headers_valid;
 } lie_http_admission_view;
 
 lie_http_admission_view lie_http_openai_admission_borrow(struct connection *c);
