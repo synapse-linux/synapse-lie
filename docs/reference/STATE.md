@@ -53,6 +53,22 @@ normal full-history/cached preparation; do not claim complete upstream session
 feature parity. The standard upstream single-slot lifetime is the reference:
 [`antirez/ds4@fc80bd69` server documentation](https://github.com/antirez/ds4/blob/fc80bd695da76ee14bcb86820bf900a5cdfda806/docs/SERVER.md).
 
+### Stable prefixes and retention utility
+
+The existing C17 cache policy selects a stable chat anchor before the first
+assistant turn and stores completed prefixes as cold checkpoints. This lets
+independent conversations with the same static system/tool scaffolding reuse
+work. Under storage pressure, utility combines decayed hits, token count and
+bytes; cold/evict/shutdown reasons receive a factor2. Superseded continued
+prefixes receive a penalty. This is cache retention policy, not agent execution
+priority. Source reference: [official pinned kvstore](https://github.com/antirez/ds4/blob/fc80bd695da76ee14bcb86820bf900a5cdfda806/ds4_kvstore.c).
+
+Presence is not full policy parity: current LIE also trims/aligns an already
+selected anchor and caps the cold checkpoint for overlong prompts. The pinned
+upstream keeps the anchor itself and gates cold capture by full prompt length.
+That existing difference remains an explicit5.1 acceptance condition. No new
+cache-selection algorithm is introduced by the resident-lifetime correction.
+
 The former owner-fork header/provenance extension was withdrawn on October15.
 Its prior LIECACH2/session-section files and qualification receipts are
 historical, not this reader's metadata contract. Ordinary LIECACH1/KVC state,

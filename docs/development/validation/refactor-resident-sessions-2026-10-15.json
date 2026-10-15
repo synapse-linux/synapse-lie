@@ -1,0 +1,233 @@
+{
+  "schema": "synapse-lie.resident-c1-delivery.v1",
+  "source_implementation": "aaca12b4d029b317f54b753e61d68baf5bd150a7",
+  "source_probe": "380bf402982fbcb356d5265719cfe095a95a4ac1",
+  "custom_headers_removed": true,
+  "request_abi": 13,
+  "initial_provider": "Qwen plain AR",
+  "shared_core_for_http_and_native": true,
+  "functional_plan": "c8766e1eeac6317d66ea033b8a16502ff0501088d76e9b7c50c9274821884875",
+  "native_hot": {
+    "prompt_tokens": 385,
+    "prefill_tokens": 4,
+    "live_cached_tokens": 381,
+    "output_tokens": 16,
+    "cache_restore_ns": 0
+  },
+  "http_hot": {
+    "prompt_tokens": 41,
+    "prefill_tokens": 20,
+    "live_cached_tokens": 21,
+    "output_tokens": 1,
+    "cache_restore_ns": 0
+  },
+  "original_artifacts_verified": 49,
+  "strong_sha256": "3703effff0b584ce2ce337b6cb3294124be991d2b1e57860820586aff38a0c95",
+  "release_sha256": "b6b40247ea809a8344677c9f18812bebc9aef87b62b87febfb97609ff6ef0355",
+  "quality_evaluated": false,
+  "speedup_claim": false,
+  "performance_guard_pending": false,
+  "future_grant": false,
+  "historical_guard": {
+    "plan_sha256": "8ff63996210feafb39a071efdbcaabb3db70d7b9d44c8dbe9387ab3aa114003c",
+    "actual_exit_code": 0,
+    "pp_tps": [
+      1590.7144548025926,
+      1510.0420812729965,
+      1389.6571119196271,
+      1482.8017173624096
+    ],
+    "tg_tps": [
+      27.985975907860272,
+      27.96730378564166,
+      28.01179098982643,
+      27.96958610960943
+    ],
+    "source_behavior_comparisons": 64,
+    "strong_sha256": "3c54acba16163834809c70291be0dbbad54b3fd04f2fb2cc684084eb8a986554",
+    "release_sha256": "414552781ce0a08cf900a529d915b28ce9f50ec83854c373fd38092707831d1c",
+    "limits": "6K below earlier result; not proof of zero regression. Authoritative historical reference/protocol unchanged."
+  },
+  "matched_before_after": {
+    "plan_sha256": "6506f4a4142e5397bd0bac7dc9b1ba60ad2373c72ce73b4fa73cb025c46f8b77",
+    "actual_exit_code": 0,
+    "review": {
+      "passed": true,
+      "matched_comparisons": [
+        {
+          "prompt_tokens": 2048,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 2048,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 2048,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 2048,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 4096,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 4096,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 4096,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 4096,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 6144,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 6144,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 6144,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 6144,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 8192,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 8192,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 8192,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        },
+        {
+          "prompt_tokens": 8192,
+          "ids_equal": true,
+          "prefill_logits_equal": true,
+          "decode_logits_equal": true
+        }
+      ],
+      "points": [
+        {
+          "tokens": 2048,
+          "old_pp": [
+            1591.6973955066399,
+            1588.3440427184821
+          ],
+          "new_pp": [
+            1591.966715812861,
+            1593.3212144709744
+          ],
+          "old_pp_mean": 1590.020719112561,
+          "new_pp_mean": 1592.6439651419178,
+          "delta_percent": 0.16498187714313328
+        },
+        {
+          "tokens": 4096,
+          "old_pp": [
+            1512.5036311903584,
+            1506.9099624895455
+          ],
+          "new_pp": [
+            1510.615739625403,
+            1511.6252194408544
+          ],
+          "old_pp_mean": 1509.706796839952,
+          "new_pp_mean": 1511.1204795331287,
+          "delta_percent": 0.09363955280163871
+        },
+        {
+          "tokens": 6144,
+          "old_pp": [
+            1398.049650561927,
+            1494.2103387680465
+          ],
+          "new_pp": [
+            1447.126822612247,
+            1448.495306717838
+          ],
+          "old_pp_mean": 1446.1299946649867,
+          "new_pp_mean": 1447.8110646650425,
+          "delta_percent": 0.11624611938467755
+        },
+        {
+          "tokens": 8192,
+          "old_pp": [
+            1486.4064878798122,
+            1484.3963574502156
+          ],
+          "new_pp": [
+            1487.1987785711954,
+            1482.623963150586
+          ],
+          "old_pp_mean": 1485.4014226650138,
+          "new_pp_mean": 1484.9113708608907,
+          "delta_percent": -0.032991203363996746
+        }
+      ],
+      "limits": "Two samples per arm; 6K old source varies 1398.05..1494.21. Same current binary previously varied 1370.98..1448.50. Paired 6K delta is within control spread; no causal regression or speedup demonstrated. Absolute 6K variability cause remains open."
+    },
+    "strong_sha256": "6a034d5ce644e39cc4458c332d54d1cee58925a660bbfd5e98ce90db5beb5923",
+    "release_sha256": "7d1814f28e99b698d35e30655936be016f0ae7b3e3154b5605ad7b06e22d3d18",
+    "limits": "Diagnostic comparison with previous LIE build, separate from authoritative historical guard. No causal performance gain or regression demonstrated; absolute 6K variation remains unexplained."
+  },
+  "host_checks": {
+    "distinct_normal_tests": 11,
+    "distinct_asan_ubsan_tests": 11,
+    "leak_detection": "disabled under ptrace",
+    "unrelated_oracle_failure_preserved": "cache-policy-original-cpu miswired to DS4 fixture, expects TensorFold trace; not counted as passed"
+  },
+  "remaining_upstream_parity": [
+    "hidden/visible transcript and tool-ID live mappings",
+    "memory rewind where supported",
+    "MTP/vision/steering and native GLM live binding",
+    "cold checkpoint boundary/cold_max semantics: LIE currently trims/alines the selected anchor and caps overlong prompts; pinned upstream retains the anchor itself and gates cold capture on full prompt length. Investigate and qualify separately, preserving current algorithms for this delivery."
+  ],
+  "merge_status": "ready for local integration; no push",
+  "passed_scope": "header withdrawal and plain Qwen AR resident-prefix lifetime, including C1",
+  "source_protected_paths": 68
+}

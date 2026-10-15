@@ -91,7 +91,7 @@ is delivered only after its local develop integration and acceptance checks.
 
 ## Resident-session correction (3.1 / 5.1 / 7.2)
 
-**In progress, not yet merged.** The owner withdrew the custom fork headers and
+**Plain-AR C1 slice qualified; local integration pending. Full upstream parity remains open.** The owner withdrew the custom fork headers and
 priority policy on October15. Their former delivery `16d986bf` and
 [receipt](validation/refactor-http-headers-2026-10-15.json) remain historical.
 The replacement is common-core resident KV reuse, including C1, following the
@@ -105,12 +105,22 @@ The initial strong binding is Qwen plain AR; unsupported feature/provider
 combinations keep their prior lifecycle. Normal and sanitizer fixture evidence
 lives under `evidence/refactor-resident-sessions-20261015/`.
 
-Remaining for this correction: original Qwen cold/hot C1 and HTTP checks,
-focused final regressions, one unchanged historical 2/4/6/8K delivery-end guard,
-and local develop integration. Broader upstream live visible-transcript/tool-ID
-mapping, memory rewind, vision/MTP/steering residency and native GLM binding
-remain explicit follow-up acceptance conditions of 5.1; they are not closed by
-plain-prefix fixtures. The nine existing architectural items remain unchanged.
+Original Qwen C1 native/HTTP checks pass without custom headers or host/disk
+cache (plan c8766e1e;49 verified artifacts). Native hot history381+4 new tokens;
+HTTP21+20. Eleven distinct normal and sanitizer tests pass. The unchanged
+historical2/4/6/8K guard passes saved behavior checks; PP1590.714/1510.042/
+1389.657/1482.802. Lower6K triggered one paired old/current diagnostic:6K
+1446.130/1447.811, within old-arm spread1398.050..1494.210. No causal regression
+or speedup is established; absolute6K variability remains open. Evidence and
+limits: [receipt](validation/refactor-resident-sessions-2026-10-15.json).
+
+Detailed remaining5.1 acceptance conditions: live visible-transcript/tool-ID
+mapping; supported memory rewind; vision/MTP/steering residency; native GLM
+binding; exact cold-anchor/cold_max policy alignment (current LIE additionally
+trims/aligns a selected anchor and caps overlong prompts, while pinned upstream
+keeps the anchor and gates capture by full length). These are not closed by
+plain-prefix fixtures. Preserve existing algorithms until that policy change
+has its own qualification. The nine existing architectural items remain.
 
 ## Current delivery: shared clients and HTTP (3/1/2)
 
