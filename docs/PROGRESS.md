@@ -3,7 +3,20 @@
 # Development progress
 
 
-## October 15 — shared client delivery accepted, local merge pending
+## October 15 — shared-client delivery merged locally
+
+Local develop integration `842c75be83660ac24f8dd5b1ea986a5c597a6274` has parents`6c887bcd`/`dd3ac4a2`;
+its tree exactly matches the accepted feature tree. The feature branch was
+fast-forwarded to the same merge before continuing. No push/publication.
+The [delivery receipt](development/validation/refactor-client-delivery-2026-10-15.json)
+records acceptance, rates, preserved fixes/IDs/logits and limitations. Stable
+items1.1/2.1/2.2/3.1/3.2/3.3/5.1/5.2/5.3/5a.1 are delivered within that scope.
+Nine items remain:0.1,0a.1,0b.1,5a.2,6.1,6.2,6.3,7.1,7.2, plus deferredN1/N2/N3.
+Next: actual Qwen launcher bindings and the protected C17 tokenizer boundary;
+Gufo Model/Session/numerical/vision retirement remains open.
+
+
+## October 15 — shared client delivery acceptance checkpoint
 
 HTTP/core lifecycle, matched bench/server normalization, family state boundary,
 concurrency/MTP/vision ownership and the GLM session split have completed their
@@ -19,7 +32,7 @@ external retirement checks pass. No product algorithm or fix was removed.
 
 Strong `396c89afc3bde8199c978f1fd777a666390a157cc80a22edcf1270d6ddc26cd1`;
 release `815331dbe033a1468e5a2f7fe56cdfa96930e48ad3da44196963737232360a37`.
-Next action is the authorized local develop merge, then0b/5a.2/6/7 work;
+The local merge is now `842c75be`; next work is0b/5a.2/6/7;
 Gufo retirement and the full roadmap remain open. No push/publication.
 
 

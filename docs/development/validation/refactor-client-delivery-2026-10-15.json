@@ -2,7 +2,7 @@
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.refactor-client-delivery.v1",
   "source_commit": "1139435f",
-  "status": "accepted-awaiting-local-develop-integration",
+  "status": "merged-and-accepted-with-recorded-limits",
   "items": [
     "1.1",
     "2.1",
@@ -210,5 +210,12 @@
     "This Q2 guard does not measure GLM-specific speed or serving overhead. GLM MTP output preservation versus pre-split control is separately verified.",
     "Executable-bound SSD identities intentionally do not enable cross-binary cache sharing; engine/build identity boundary remains6.2/7.1.",
     "Gufo Qwen model/session/numerical/vision ownership remains open5a.2/6, as do kernel selection observations0b and final build retirement7."
-  ]
+  ],
+  "merge_commit": "842c75be83660ac24f8dd5b1ea986a5c597a6274",
+  "merge_parents": [
+    "6c887bcdf53519711a0fbb63a1d9ea5806b57a5c",
+    "dd3ac4a2ed3918baec3c8470c3f299edcc596575"
+  ],
+  "merged_tree_matches_accepted_feature": true,
+  "push_or_publication": false
 }

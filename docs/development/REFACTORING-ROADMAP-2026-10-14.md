@@ -4,7 +4,8 @@
 
 This is the single current work queue for the refactoring. Active work continues
 on `feature/core-owner-phase4-integration` in `worktrees/refactor-core-integration`.
-The accepted owner slice is integrated locally into `develop` as `5a26a8de`.
+The owner slice is integrated in `5a26a8de`; the accepted shared-client/state/
+GLM-session delivery is integrated locally into `develop` as `842c75be`.
 The original `feature/http-private-transport-header` worktree retains 68
 protected unfinished paths, each mapped to the ledger below. Scope is both
 Qwen on Strix Halo and GLM through the shared C17 core. Merge each completed
@@ -66,10 +67,9 @@ and [GLM E receipt](validation/glm53-phase-e-integrated-2026-10-14.json)
 retain their limits. D's saved-binary throughput check predates its source
 changes and is not causal performance evidence for D.
 
-The eleven architectural gates below are broader than those packages. **Gate 4
-is merged and accepted; gates1/2/3/5 and the GLM session split now have accepted
-delivery evidence and await the local merge below.** Nine detailed later work
-items remain after that merge, plus three
+The eleven architectural gates below are broader than those packages. **Gates1/2/3/4/5
+are merged and accepted within their recorded scope; four gates remain partial
+and two are open.** Nine detailed later work items remain, plus three
 explicitly deferred findings. Those are items, not nineteen new phases. A phase
 is delivered only after its local develop integration and acceptance checks.
 
@@ -80,34 +80,34 @@ is delivered only after its local develop integration and acceptance checks.
 | 0 — inventory and invariants | Partial. Source audit, HTTP ownership table and client feature matrix exist. | Reconcile the inventory with the current split sources: one owner and acquire/retire transition per mutable state; retain raw-ID/Chat distinctions and recorded build-cost baseline. |
 | 0a — integrate completed slices | Partial. GLM and packages A–D are retained; failed variants are unselected. | Pin source identities/dependency order for the selected slices and report unresolved integration dependencies. Merge each accepted refactoring phase locally into develop; do not import another owner's unfinished work. |
 | 0b — engine/kernel selection | Partial. GLM has a typed catalog and core snapshot. Qwen has typed output binding and C1 applicability checks. | Reconcile actual tensor types, policy, compiled support, selected variant and reached launcher for both clients. Qwen has no complete launcher witness yet. |
-| 1 — HTTP protocol separation | Partial. OpenAI, Actuator, transport and wire projection have distinct owners and borrowed views. | Finish the remaining broad private request interfaces; preserve status/headers/JSON/SSE, query decoding, metric metadata and port/shutdown behavior. |
-| 2 — one reactive request lifecycle | Partial. Admission, event loans, output credit, retained records and final release have common C17 owners. | Complete exactly-once terminal, cancellation and pending-write acceptance across Chat/Responses, single/multiple choices and replay, without a second event loop. |
-| 3 — bench/server parity | Partial. Both link the same core and resolve the same profile; bounded original Qwen C1/n=2 and GLM C1 physical/output IDs and retirement match. | Close the [feature matrix](BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md), including broader request/state parity, explicit unsupported modes, and model-specific feature evidence. |
+| 1 — HTTP protocol separation | Merged and accepted in `842c75be`. OpenAI, Actuator, transport and telemetry have private owners. | None within the recorded delivery; preserve protocol/lifetime boundaries. |
+| 2 — one reactive request lifecycle | Merged and accepted in `842c75be`. Core loans/credit/retirement and observer replay are shared. | None within the recorded delivery; no second lifecycle loop. |
+| 3 — bench/server parity | Merged and accepted in `842c75be`. Supported current feature paths match at the recorded original-model geometries. | Broader quality/all-geometry claims are not inferred; use the feature matrix. |
 | 4 — reactive core owner | Merged and accepted in `5a26a8de`; one owner thread and explicit lifecycle modules. | None within the recorded owner slice. Full client/features and Gufo retirement remain their own gates. The [delivery record](REFACTORING-PHASE4-2026-10-15.md) retains checks, preserved IDs/logits, historical rates and limits. |
-| 5 — shared state/features | Partial. Core policy/lifecycle is shared; model codecs and numerical work remain family-specific. | Qwen and GLM reuse KV/cache, concurrency, MTP and vision lifecycle without copied managers; preserve state identity and explicitly reject unsupported capabilities. Qualify supported model paths. |
+| 5 — shared state/features | Merged and accepted in `842c75be`. Family codec and core policy/lifecycle are separated; supported feature witnesses pass. | Qwen private numerical/model ownership remains5a/6. |
 | 5a — owned numerical dispatch | Partial. Owned GLM operators and Qwen binding work exist. | Migrate remaining projection, attention, indexer, recurrent and expert launchers into owned HIP/CUDA modules, preserving the existing algorithms, selection rules and arithmetic order, with actual-path qualification. New Gufo edit recipes do not satisfy this gate. |
 | 6 — retire Gufo | Open. Product execution still depends on Gufo. | Replace remaining reader/model/session/forward/sampling/template/state/vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
 | 7 — build/public contracts | Open. Obsolete dependencies/options cannot yet all be removed. | One source owner per target/feature, no stale product Gufo link, generic core headers free of family/upstream types; README, ABI, state, metrics and provenance match the delivered product. |
 
 ## Current delivery: shared clients and HTTP (3/1/2)
 
-**Acceptance complete; local merge pending.** The [delivery checkpoint](validation/refactor-client-delivery-2026-10-15.json)
+**Merged and accepted in `842c75be`.** The [delivery checkpoint](validation/refactor-client-delivery-2026-10-15.json)
 binds all functional/source/sanitizer receipts, the final unchanged historical
 Q2 guard and preserved IDs/logits. PP means are1590.408/1511.840/1496.309/
 1483.793t/s; TG27.645/27.447/27.883/27.873t/s. Compared with saved phase4, PP
 is within−0.116%..+0.223%; TG means are0.336%..1.853% lower with a slower first
 candidate. Keep this variation and the anomalously slow first historical arm
 visible; neither a causal speedup nor proven zero TG regression is claimed.
-No algorithm, sampling policy or kernel selection changed. The recorded
+No algorithm, sampling policy or kernel selection changed. The merge tree is identical to the accepted feature tree. The recorded
 functional scope closes this client delivery; broad quality and future engine
 ownership are not inferred from it.
 
 
-Gate 4 and item 4.6 are delivered locally in `5a26a8de`. The next delivery is
-shared client/HTTP lifecycle acceptance (3/1/2). First reconcile 1.1 private
-request interfaces and the protected changes mapped to it; then finish 2.1
-lifecycle cases and 3.1–3.3 matched-client acceptance. Do not insert numerical
-experiments into this sequence.
+Gate4/item4.6 remain delivered in `5a26a8de`. The shared-client/HTTP
+lifecycle and shared-feature/session slice is now delivered in `842c75be`.
+Items1.1/2.1/2.2/3.1/3.2/3.3/5.1/5.2/5.3/5a.1 have accepted source, focused
+checks, bounded original-model evidence and local integration. The next work
+is0b/5a.2/6.1, followed by6.2/6.3/7; algorithms remain unchanged.
 A completed functional subgate is reused; it is not rerun merely to record more
 activity. Source changes after a witness require the affected checks, not a new
 unrelated suite.
@@ -169,7 +169,7 @@ Qwen MTP cases also pass original held-loan peer/cancellation witnesses.
 All150 hashes and external retirement checks pass; exact geometries and limits
 remain in the receipt. This is functional evidence, not a new throughput run.
 
-The remaining functional scope for this delivery is now precise:
+The final functional acceptance for this delivery is recorded explicitly:
 
 - Qwen durable state with RAM disabled: same-executable cold/write and independent
   restart through each client, identical physical/output IDs and finish, explicit
@@ -204,8 +204,8 @@ Evidence: `evidence/refactor-feature-qualification-20261015/ssd-joint-r1/`
 and `ssd-joint-r2/`. The failed original r1 assertion is retained, not relabeled
 as a passing suite. No product code or numerical policy changed for the retry.
 
-The unchanged historical Q2 corpus-walk-v2 2/4/6/8K guard has now completed
-once at whole-delivery end; the accepted delivery is ready for local merge. Do not repeat the
+The unchanged historical Q2 corpus-walk-v2 2/4/6/8K guard completed once
+at whole-delivery end; local integration is `842c75be`. Do not repeat the
 completed five feature cases unchanged. Preserve the same selected algorithms
 and numerical profiles, the historical reference, and N1/N2. Broader Qwen
 numerical/model/session ownership retirement remains5a.2/6; it is not closed
@@ -348,189 +348,88 @@ focused checks, original-model qualification and merge status remain distinct.
 
 ### 1 / 2 / 3 — shared clients and HTTP
 
-- **1.1 — source verified / integration pending:** finish the private HTTP
-  interfaces around `request_lifecycle.c`, `stored_lifecycle.h`, transport and
-  `telemetry*.c`. Separate OpenAI wire projection, Actuator and socket ownership.
-  Exit: narrow dependencies and unchanged status, headers, JSON, SSE and query
-  decoding; no second parser or lifecycle manager.
-  Implemented locally: connection transport extraction, one response/error
-  declaration owner, stored transport/header split and detailed telemetry
-  extraction. Focused normal and ASan/UBSan HTTP checks each pass 11/11.
-  The include audit is complete: only five transport/bootstrap/diagnostic
-  sources see the connection layout; route/lifecycle/pump contracts expose no
-  libuv types, except the explicitly transport-facing stored handle view.
-  OpenAI routes use llhttp method constants but own no parser. The choice poll
-  callback is private to its registering transport module. Byte-preserved
-  parser/transport and telemetry helpers plus HTTP protocol/lifetime checks
-  retain status/header/JSON/SSE/query, metrics and shutdown compatibility.
-  Remaining: whole 1/2/3 model acceptance, delivery-end guard and integration;
-  do not repeat the completed source/interface audit without a relevant change.
-- **2.1 — source verified / integration pending:** complete the pending-write,
-  replay, cancellation and terminal matrix for Chat/Responses, single and
-  multiple choices. Reuse core event loans and output credit. Exit: one release
-  per loan, one semantic terminal after retirement, no hidden close errors.
-  Implemented locally: replay options are observer-owned. The new transport
-  fixture observes actual uv_write callbacks and loan retention/release, plus
-  synchronous refusal and duplicate-close handling; its sanitizer check passes.
-  The [HTTP lifecycle contract](HTTP-REQUEST-LIFECYCLE.md) now maps those cases
-  to their actual tests and shared source. The missing two-observer replay case
-  passes in normal and ASan/UBSan builds: independent cursors, one disconnect,
-  one final terminal for the survivor and unchanged retained metadata/output.
-  Existing streaming/buffered choice, invalid-output, cancellation and shutdown
-  cases are reused. Responses has no multi-choice mode. TURN_END waits for
-  retired metadata in the shared semantic stream.
-  Remaining: whole 1/2/3 model acceptance and integration. Pending-write evidence
-  remains the actual libuv callback fixture, not TCP queue-byte observation.
-- **2.2 — source verified / integration pending:** the protected source worktree's
-  `output_json.c` and `test_core_events.c` contain an uncommitted decoded-NUL
-  behavior change. It was intentionally excluded from the owner commit. The
-  integration review found that `output_json.h` describes embedded NUL bytes,
-  while `string()` still calls `lie_utf8_valid(..., false)` and rejects them.
-  A temporary assertion expecting acceptance failed and was withdrawn; the
-  original parser and schema rejection assertions are retained. Preserve the
-  actual existing behavior for gate 4. Reconcile this documented contract and
-  the separate `schema_text_policy.h` admission guard under 2.2; do not silently
-  widen protocol acceptance during extraction.
-  The internal header now matches the parser, schema guard and public ABI.
-  Both original parser sources and NUL/schema rejection assertions are unchanged;
-  `core-semantic-events` passes normal and sanitizer checks. The protected
-  acceptance-changing patch remains excluded. Remaining: whole delivery
-  integration. Embedded-NUL acceptance needs a separate semantic decision.
-- **3.1 — local code / qualification pending:** finish the [client feature matrix](BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md).
-  `--suite core` uses the common core; the current corpus walk still calls the
-  executor directly. Keep the historical performance protocol authoritative
-  while making product features available through one core. Exit: explicit
-  path identity, matching physical/output IDs and state for matched requests.
-  Synthetic matched Chat now compares complete physical/output IDs, finish,
-  prefill/cache counts and retired metadata using the existing debug witness,
-  including both choices. No new product instrumentation was needed.
-  The bounded original C1/n=2 text witness is now accepted on source `fbc363b3`
-  with complete physical/output IDs and retired metadata. Remaining: broader
-  requests and serialized state under 3.3/5.1–5.3. Name raw-ID executor walk
-  versus common-core Chat paths in every result.
-  Keep corpus-walk-v2
-  and its saved historical binary as the performance reference; replacing that
-  protocol is not part of unifying product feature ownership.
-- **3.2 — source verified / integration pending:** shared profile/CLI changes and
-  `tools/core-bench.c` must preserve zero-valued cache thresholds, request TG
-  versus generation-policy limits, tools, reasoning and image inputs. Exit:
-  bench/server normalize identical requests identically, with explicit refusals
-  for unsupported capabilities.
-  Selected normalization changes pass matched frontend checks: zero-valued
-  YAML/CLI thresholds and flags, explicit output ceiling override, request
-  over-budget refusal, Unicode/spaced tool-result history, active reasoning
-  and decoded-image physical mapping. The existing YAML upper bounds and CLI
-  ranges are preserved. Bench help now describes the already implemented image
-  path. Request/default policy divergence and YAML-only positive rejection are
-  recorded corrections; parser, sampling and numerical algorithms are unchanged.
-  The unrelated protected probe rewrites remain excluded.
-  Remaining: shared delivery original-model acceptance and integration; do not
-  generalize synthetic image mapping to original vision qualification.
-- **3.3 — open:** close model evidence separately for text, multiple choices
-  versus independent users, cache/SSD restore, MTP and vision. Existing CPU
-  fixtures and a bounded Qwen Chat counts/text witness do not establish all
-  these paths. Record each feature's supported model and exact covered scope;
-  do not rerun unrelated completed fixtures to inflate coverage.
-  Remaining: fill each feature-matrix row with the exact provider, client path,
-  supported/refused status and evidence where original-model receipts are
-  missing. The matrix now records actual source support: GLM admits C1 greedy
-  text, refuses serialized state/vision/tools and gates MTP on its embedded
-  predictor/build; Qwen's optional predictor/projector paths remain separate.
-  Bounded original Qwen C1/n=2 and GLM C1 text now match physical/output IDs,
-  finish, counters and retired metadata. GLM's supported Low/default template
-  is explicit; thinking OFF and tool/assistant history remain refused.
-  Keep model results separate; choices do not establish independent users.
-  Reuse these witnesses where source and scope match. The
-  5.1–5.3 ownership checks are now source/host verified at their recorded
-  scope; the explicit current-delivery witness list above is the next action.
-  Never substitute bounded text or CPU fixtures for original cache/MTP/vision/
-  state acceptance, and do not repeat completed text/choice checks unchanged.
-
+- **1.1 — merged and accepted:** OpenAI wire projection, Actuator, connection
+  transport, stored handles and detailed telemetry now have separate private
+  owners. Only five transport/bootstrap/diagnostic files see the connection
+  layout; no second parser or event loop was introduced. Eleven normal and
+  eleven ASan/UBSan HTTP cases preserve status/header/JSON/SSE/query, metrics
+  and shutdown. [Source/lifetime receipt](validation/refactor-http-lifecycle-2026-10-15.json).
+  Delivered in `842c75be`; future HTTP work uses these boundaries.
+- **2.1 — merged and accepted:** one core event-loan/credit/retirement path
+  serves Chat/Responses, streamed/buffered choices and replay. The actual libuv
+  write fixture covers retained loans, callbacks, synchronous refusal and
+  duplicate close; two simultaneous observers retain independent cursors/options
+  when one disconnects. Normal and ASan/UBSan checks pass; existing cancellation,
+  invalid-output and shutdown cases are reused. [Lifecycle map](HTTP-REQUEST-LIFECYCLE.md).
+  Delivered in `842c75be`; Responses still has no multi-choice mode.
+- **2.2 — merged and accepted:** the internal output header now matches
+  existing parser/schema/ABI embedded-NUL refusal. Parser sources and rejection
+  assertions are unchanged; semantic event checks pass normal and ASan/UBSan.
+  The protected acceptance-changing patch remains excluded. Delivered in
+  `842c75be`; accepting embedded NUL requires a separate semantic decision.
+- **3.1 — merged and accepted:** product bench `--suite core` and HTTP use
+  the same core; the [feature matrix](BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md)
+  names each supported/refused path. Matched synthetic and bounded original
+  Qwen/GLM requests preserve physical/output IDs, finish, counters and retirement.
+  Delivered in `842c75be`. The historical `corpus-walk-v2` remains an executor
+  diagnostic and the authoritative unchanged performance reference; it is not
+  relabeled as the product core or replaced by a new benchmark.
+- **3.2 — merged and accepted:** bench/server resolve the same profile and
+  normalize zero cache thresholds, explicit TG overrides, tools, reasoning and
+  image inputs through shared request/core policy. Existing upper bounds and
+  parser/sampling/numerical algorithms are preserved. Seven focused normal and
+  seven sanitizer cases pass. [Client receipt](validation/refactor-client-parity-2026-10-15.json).
+  Original feature witnesses below cover the supported current compositions;
+  unsupported GLM modes remain explicit. Delivered in `842c75be`.
+- **3.3 — merged and accepted within recorded feature scope:** source-bound
+  original Qwen C1/n=2 text, independent C2, RAM1140 cold/hot, same-executable
+  SSD1140 restart, MTP, image86 and joint image/MTP99 witnesses pass through
+  both clients. Qwen held-loan peer completion/cancellation passes for AR/MTP.
+  GLM C1 text and embedded MTP match clients; MTP27/23 rejection preserves the
+  pre-split control's IDs. [Five-case receipt](validation/refactor-original-features-2026-10-15.json),
+  [SSD/joint receipt](validation/refactor-ssd-joint-2026-10-15.json).
+  Final Q2 corpus IDs/full logits match both accepted phase4 arms at all four
+  frontiers; rates and variation are recorded in the delivery checkpoint.
+  Delivered in `842c75be`. These bounded witnesses are not exhaustive quality,
+  stochastic RNG or all-geometry acceptance. GLM unsupported C2/state/vision/
+  tools remain refused; executable-bound SSD namespaces do not imply portability.
 ### 5 / 5a — shared features and owned execution
 
-- **5.1 — local code / qualification pending:** separate generic KV/state
-  contracts from `kvc_qwen_state.h` and its codec. Reuse one core cache/storage
-  lifecycle for Qwen and GLM; retain format identity, cache keys, invalidation,
-  cancellation and restoration behavior. Exit: supported cold/hot and RAM/SSD
-  sequences preserve IDs/state; unsupported providers refuse explicitly.
-  The generic/family boundary is now source verified: `lie_kvc` contains only
-  envelope framing, and `lie_qwen_kvc` owns Qwen plan/decode/map/state. Current
-  C consumers use `lie/kvc_qwen_state.h`; the old name forwards for source
-  compatibility and the transitional adapter remains byte-preserved. One core
-  state/cache/store owner serves both providers. All codec/capture/restore
-  function bodies and cache policies remain unchanged. Fourteen focused normal
-  and ASan/UBSan checks pass, including GLM RAM/SSD refusal before session/store
-  creation, Qwen wire bytes, independent clones, domains, cancellation,
-  auxiliary MTP/vision framing and mutating restore failure. The
-  [checkpoint](validation/refactor-state-boundary-2026-10-15.json) retains source
-  proof, symbol ownership and actual command failures/exits.
-  Current original RAM cold/hot1140-token bench/HTTP IDs, full-prefix state
-  and retirement now match. Same-executable SSD restart with RAM off now also
-  passes through both clients at1140 tokens, with zero prefill and exact IDs.
-  The executable-bound identity intentionally prevents cross-binary reuse; its
-  future ownership boundary remains6.2/7.1. Remaining: the whole delivery's
-  performance guard and integration.
-  This source split does not qualify original MTP/vision or retire Gufo. Reuse
-  the completed host contracts unless their code changes.
-- **5.2 — local code / qualification pending:** concurrency and MTP share the
-  existing C17 admission, budget, reservation, validation/publication and
-  retirement owners. The [MTP ownership map](MTP.md#ownership-after-the-core-refactoring--october-15-2026)
-  names each transition and the remaining provider-private checkpoint/rollback.
-  Two identical failed-cohort clearing blocks now use one private helper;
-  statement tokens/error order and all other inference tokens are preserved.
-  Four distinct normal and ASan/UBSan checks pass. The new independent-C2
-  core case cancels an in-flight burst while a peer retains a 13-token loan;
-  initial confirmed IDs remain, late results/counters are suppressed, the peer
-  completes, and both sequences retire once with no reservation left. Existing
-  direct dispatch/frontier/error and joint synthetic MTP/vision cases are reused.
-  The [checkpoint](validation/refactor-mtp-ownership-2026-10-15.json) retains the
-  two failed test setups that overlooked automatic initial demand.
-  Current original Qwen/GLM MTP and independent Qwen C2 now match clients;
-  GLM27/23 drafts exercise rejection with preserved pre-split IDs. Original
-  Qwen held-loan peer/cancellation also passes. Joint MTP+vision now passes
-  cold/hot/scoped state and client parity at99 physical tokens,25 drafted/
-  23 accepted tokens. Remaining: phase-end guard and integration under3.3; distinguish supported
-  providers from explicit GLM C2/state/vision refusals. Preserve each model's
-  predictor, sampling and acceptance algorithms. No new lifecycle manager is
-  needed; Qwen private predictor ownership remains 6.2/6.3, not closed here.
-- **5.3 — local code / qualification pending:** the [vision owner map](VISION.md#ownership-after-the-core-refactoring--october-15-2026)
-  traces parser spans, one copied job arena, prepared layout, physical positions,
-  scope/attachment and common retirement. No image-specific lifecycle manager
-  is needed. A remaining truncation-retry close failure lost the initiating
-  context/provider diagnostic; a failing regression reproduced it, and the
-  corrected branch now retains both errors before any retry or prefill.
-  Two focused normal and ASan/UBSan checks pass, covering rejection, post-attach
-  close and truncation close failures, plus actual GLM vision/MTP+vision refusal
-  before model/session creation. Bench/server for Qwen and GLM link. The
-  [checkpoint](validation/refactor-vision-ownership-2026-10-15.json) retains the
-  failure and source-preservation proof; image/position/numerical algorithms
-  are unchanged. The ABI note now uses the existing flow operation's actual
-  name, `lie_flow_return_empty`, and the vision note points to the current
-  request ABI instead of its historical version.
-  Current original image86-token and joint MTP+vision99-token physical mapping,
-  scoped cold/hot state and matched-client retirement now pass. The final Q2
-  guard also passes with saved-phase4 IDs/logits preserved; local integration
-  is the only remaining action for this recorded feature slice.
-  Text-only Terminal Bench and historical image builds do not qualify this
-  current encoder path. Qwen vision delegation remains6.3; N2's historical
-  causal question remains separate and open.
-- **5a.1 — source verified / integration pending:** GLM session operations now
-  have separate C17 owners in `session_prefill.c`, `session_decode.c`,
-  `session_matrix.c`, `session_mtp.c` and private `session_ops.h`.
-  All 57 function bodies/signatures preserve tokens modulo private operation
-  names and linkage; seven public/state/catalog contracts remain byte-identical.
-  The root and standalone builds share one six-source session list; numerical
-  profile and compile guards are unchanged. Two lifetime/batch-graph tests pass
-  in normal, ASan/UBSan and standalone sanitizer compositions, and both product
-  clients link the same executor. The archive has one definition per operation.
-  All 68 protected pending-source paths remain unchanged. The
-  [checkpoint](validation/refactor-glm-session-split-2026-10-15.json) retains
-  source proofs, actual exits and the standalone LeakSanitizer setup failure.
-  Current original GLM MTP preserves all32 output IDs, physical IDs, finish
-  and counts against the retained pre-split selected control. Remaining: the
-  phase-end performance guard and integration. Reuse the focused
-  checks unless affected source changes. No algorithm/tuning option was changed;
-  a source split is not new numerical qualification or Qwen Gufo retirement.
+- **5.1 — merged and accepted:** generic `lie_kvc` owns envelope framing;
+  `lie_qwen_kvc` and `kvc_qwen_state.h` own the unchanged family codec/map/state.
+  One core cache/store lifecycle serves both providers; GLM refuses unsupported
+  RAM/SSD before session/store creation. Fourteen normal and fourteen sanitizer
+  checks pass, with original Qwen RAM and same-executable SSD1140 restart/client
+  parity. [Boundary receipt](validation/refactor-state-boundary-2026-10-15.json).
+  Delivered in `842c75be`. The adapter compatibility include remains unchanged;
+  cross-binary SSD identity/engine retirement remain6.2/7.1.
+- **5.2 — merged and accepted:** C17 core admission, reservations, burst
+  validation/publication and retirement are shared; identical failed-cohort
+  clearing loops use one helper without changing statement/error order.
+  Four normal and four sanitizer cases pass, including cancellation during a
+  burst while an independent peer retains a13-token loan. Original Qwen/GLM
+  MTP, Qwen independent C2/held-loan progress and joint image/MTP pass at the
+  recorded geometries. [Ownership receipt](validation/refactor-mtp-ownership-2026-10-15.json).
+  Delivered in `842c75be`; private Qwen predictor/controller ownership remains6.2/6.3.
+- **5.3 — merged and accepted:** parser/image arena, prepared positions,
+  semantic scope/attachment and retirement use the shared core ownership map.
+  Truncation-retry close failure now preserves the initiating error and close
+  error before any retry/prefill. Two normal and two sanitizer checks pass,
+  including actual GLM vision/joint refusal before session creation. Original
+  Qwen image86 and joint image/MTP99 match client IDs, scoped cold/hot state,
+  changed-image misses and retirement. [Ownership receipt](validation/refactor-vision-ownership-2026-10-15.json).
+  Delivered in `842c75be`. Encoder quality is not inferred; Qwen vision
+  delegation remains6.3, and N2 historical causality remains deferred.
+- **5a.1 — merged and accepted:** GLM session operations have C17 owners in
+  `session_prefill.c`, `session_decode.c`, `session_matrix.c`, `session_mtp.c`
+  and private `session_ops.h`. All57 bodies/signatures preserve tokens modulo
+  private names/linkage; seven public/state/catalog contracts are unchanged.
+  Root/standalone builds share one six-source list and numerical profile.
+  Two normal, two sanitizer and two standalone sanitizer checks pass. Original
+  GLM MTP preserves all32 IDs against the saved pre-split selected control.
+  [Session receipt](validation/refactor-glm-session-split-2026-10-15.json).
+  Delivered in `842c75be`; the Q2 phase-end guard does not measure GLM-specific
+  speed. Its algorithms/selection are unchanged; Qwen Gufo retirement remains5a.2/6.
 - **5a.2 — open:** transfer remaining Qwen projection, attention, indexer,
   recurrent and expert calls to owned HIP/CUDA interfaces, preserving the
   selected algorithms and reduction order. Model C code owns topology and
@@ -627,9 +526,8 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 
 1. Gate 4 is delivered in `5a26a8de`; reuse its acceptance and preserve its
    core owners and typed boundaries. Do not reopen it to repeat passing checks.
-2. Integrate the accepted matched client/HTTP/shared-feature delivery locally.
-   Its checkpoint supersedes the earlier pending actions in the historical
-   item descriptions below; reuse its completed evidence without replay.
+2. Shared client/HTTP/features are delivered in `842c75be`; reuse the accepted
+   source/lifetime/original-model evidence. Do not repeat these unchanged cases.
 3. Complete shared feature and numerical ownership for Qwen Halo and GLM (5/5a,
    remaining 0b). Preserve functional behavior before removing a dependency.
 4. Retire remaining Gufo responsibilities and obsolete build contracts (6/7).
