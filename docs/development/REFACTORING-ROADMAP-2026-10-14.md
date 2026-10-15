@@ -89,6 +89,29 @@ is delivered only after its local develop integration and acceptance checks.
 | 6 — retire Gufo | Open. Product execution still depends on Gufo. | Replace remaining reader/model/session/forward/sampling/template/state/vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
 | 7 — build/public contracts | Open. Obsolete dependencies/options cannot yet all be removed. | One source owner per target/feature, no stale product Gufo link, generic core headers free of family/upstream types; README, ABI, state, metrics and provenance match the delivered product. |
 
+## Requested header/cache extension (1.1 / 3.1 / 5.1 / 7.2)
+
+The owner requested the DS4 session/origin headers and refactoring of touched
+sections. This is an explicit feature extension of the delivered HTTP/cache
+contracts, not a numerical algorithm change or a replacement roadmap.
+One C17 fragmented-header owner feeds both Chat and Responses; fixed metadata
+is copied into the shared core, RAM and SSD. One pressure selector owns optional
+session-window/retention-class behavior for both cache tiers; legacy defaults,
+cache compatibility and immutable sequence ownership are preserved.
+
+Implementation,13 normal and13 ASan/UBSan contracts pass. The single
+end-of-delivery unchanged historical Q2 guard and64 accepted-source ID/full-logit
+comparisons pass (plan7a7aa0d6). PP means2/4/6/8K are1591.035/1510.386/1476.143/
+1482.985, TG27.964/27.959/28.000/27.967; a slower6K sample remains recorded.
+Both8K candidates return to the prior accepted range. No header-caused speedup
+or proven zero regression is claimed; earlier decreases are not erased.
+This functional header/native-text slice is accepted for local develop integration
+with those timing limits; it does not close the remaining engine roadmap.
+The [receipt](validation/refactor-http-headers-2026-10-15.json) binds checks and limits. Full Gufo/model/vision retirement and the nine remaining
+stable IDs below are still open. No completed numerical/quality gate is inferred
+from header tests. See [HTTP](../reference/HTTP.md#request-headers-and-session-provenance)
+and [state](../reference/STATE.md#session-provenance-and-retention) contracts.
+
 ## Current delivery: shared clients and HTTP (3/1/2)
 
 **Merged and accepted in `842c75be`.** The [delivery checkpoint](validation/refactor-client-delivery-2026-10-15.json)
@@ -443,15 +466,35 @@ focused checks, original-model qualification and merge status remain distinct.
 
 ### 6 / 7 — Gufo retirement and build contracts
 
-- **6.1 — local code / qualification pending:** C17 tokenizer, byte-BPE,
-  Qwen split/token-text and adapter selection remain uncommitted and opt-in.
+- **6.1 — original text path qualified / full retirement partial:**
+  C17 owns copied Qwen vocabulary/merges, NFC and byte-preserving splitting,
+  raw/literal prompt encoding, stop/control metadata and token text. Qwen and
+  GLM share one ranked byte-BPE implementation and build target. The optional
+  native product selection routes text/reasoning/DRY callers through C17;
+  default is ON in new ICU/native-chat configurations; diagnostic OFF remains. Final normal and sanitizer
+  checks pass, including the pristine oracle on all248,320 original vocabulary
+  entries, Unicode/tool history, malformed byte tails, literal markers and
+  DRY breakers. See the [checkpoint](validation/refactor-tokenizer-owner-2026-10-15.json).
+  Original r1 failed before forward on the catalog's duplicate restricted
+  geometry table; catalog extents now reuse the general GGUF format registry,
+  preserving the separate model binding gate. Five affected normal/sanitizer
+  cases pass; the original failure and17 verified artifacts remain retained.
   Preserve tokenizer IDs, special markers, tool history, Unicode and image
   boundaries. Exit: full supported request paths use the owned tokenizer and
   sampler with matching history/RNG/output decisions; remove delegation only
   for qualified paths. Existing bounded oracles are retained, not generalized.
-  Remaining: review the protected byte-BPE, splitter, token-text and adapter
-  selection hunks; compare supported tokenizer/history/control-marker cases.
-  Cover Unicode, tool history and image boundaries, plus sampling state/RNG.
+  Original saved-OFF/native-ON bench/server comparisons pass for tool/literal
+  history (365 IDs), forced reasoning close (70 IDs,3 forced tokens), and MTP
+  (30 IDs,23 drafted/23 accepted). All69 hashes and external closure verify.
+  The historical Q2 guard and a separate adjacent-binary diagnostic preserve
+  all IDs/logits but expose lower8K PP (−3.259% in the adjacent comparison).
+  Local integration is held. One immutable vocabulary buffer replaces one
+  allocation per spelling; normal/sanitizer and full vocabulary oracles pass,
+  without a performance claim. Remaining: resolve the8K observation before
+  accepting the final delivery guard/local integration.
+  Vision Prepare still uses the upstream tokenizer;
+  private Model/Session internals remain under6.2. Image boundaries and
+  remaining sampling state/RNG delegation are not qualified by the text oracle.
   Enable owned paths only with their exact oracle coverage and explicit refusal
   behavior. CPU tokenizer parity is not original-model quality evidence.
 - **6.2 — open:** replace remaining Gufo reader/model/session ownership and

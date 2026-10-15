@@ -1,5 +1,16 @@
 # Experimental transitional execution ABI 6
 
+The optional `LIE_C17_QWEN_TOKENIZER` composition preserves this executor ABI.
+`lie/qwen_tokenizer.h` owns copied GGUF vocabulary/merges and stop/control/raw
+byte views until tokenizer close. Encoding uses the shared C17 ranked BPE;
+prompt encoding consumes the existing literal/framing segment plan without
+adding BOS/EOS. Refusal or insufficient output capacity publishes no partial
+output. The native text selection also supplies reasoning/DRY token views;
+vision Prepare and private Gufo Model/Session uses remain transitional.
+With ICU and the native chat renderer enabled, new configurations select it
+by default after the recorded original text/reasoning/MTP comparison. The OFF
+override retains the diagnostic reference. Vision tokenization is not retired.
+
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass
 before a stored-list walk. Record layouts and existing executor/request ABI
@@ -36,7 +47,15 @@ and route-mask bits are monotonic. Read failure or drift is a backend error
 before the request terminal. A validated host launcher return still does not
 prove GPU execution; device traces remain the numerical-path witness.
 
-The current source uses executor ABI 6, core request ABI 11 and Qwen chat
+Core request ABI12 extends `lie_cache_metadata` with retention and fixed-size
+session provenance. Retention values are legacy0/background1/foreground2/stable3;
+a session digest is empty or exactly40 lower-case SHA-1 hex bytes plus NUL.
+The complete fixed metadata is copied at submit; text/trailer retain the existing
+owned arena semantics. `lie_cache_policy` and `lie_store_options` also carry the
+optional pressure-priority setting. Rebuild all callers/providers together.
+No executor arithmetic ABI, tensor layout, sampling policy or state ABI changes.
+
+The current source uses executor ABI 6, core request ABI 12 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names
 and string values; zero requests bounded legacy C-string input. Non-string

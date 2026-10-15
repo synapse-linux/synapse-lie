@@ -164,6 +164,8 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
         if(!w->ssd_path)goto fail;
     }
     lie_prefix_cache_init(&w->cache,o->prefix_cache_bytes);w->info.cache=w->cache.info;w->info.cache_policy=o->cache_policy;
+    w->cache.prioritize_retention=o->cache_policy.prioritize_retention;
+    w->options.ssd.prioritize_retention=o->cache_policy.prioritize_retention;
     atomic_init(&w->stop,false);
     if (!w->path) goto fail;
     w->wake=eventfd(0,EFD_NONBLOCK|EFD_CLOEXEC); w->notice=eventfd(0,EFD_NONBLOCK|EFD_CLOEXEC);

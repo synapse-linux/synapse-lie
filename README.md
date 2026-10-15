@@ -9,6 +9,12 @@ HTTP witness passed; broader model quality and performance qualification
 remain open.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)
 tracks the remaining common engine, HTTP, state and numerical-selection work.
+The C17 Qwen text tokenizer owns vocabulary, byte-BPE, literal prompt segments,
+token text and stop/control metadata. It shares ranked BPE with GLM and is
+selected by default in new ICU/native-chat configurations. The original-model
+text/tool-history, reasoning-close and MTP comparison preserves bench/server
+IDs and finish behavior. Vision preparation and private Gufo Model/Session
+ownership remain transitional; this is not complete Gufo retirement.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path
@@ -51,6 +57,12 @@ decoration now share a dedicated OpenAI wire module; libuv transport stays in
 the server.
 The optional OpenAI steering extension has a separate request and record
 module, including plan validation and the retained-choice control endpoint.
+HTTP admission supports the DS4-compatible `X-DS4-Message-Origin`,
+`X-DS4-Session-ID` and `X-Session-Affinity` headers through a bounded C17 header
+owner. Session provenance reaches the common core and RAM/SSD cache; optional
+`--kv-cache-priority multiagent` governs retention under pressure without changing
+numerical cache compatibility. See the [header contract](docs/reference/HTTP.md#request-headers-and-session-provenance).
+
 The [HTTP event ownership contract](docs/development/HTTP-REQUEST-LIFECYCLE.md)
 keeps one event-loan and cancellation transition for Chat and Responses while
 the core retains output-credit policy.

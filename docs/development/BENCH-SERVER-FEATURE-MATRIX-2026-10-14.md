@@ -2,6 +2,13 @@
 
 # Bench and server feature paths
 
+The native C17 Qwen text tokenizer now has original-model saved-OFF/native-ON
+bench/server witnesses for literal/tool history, forced reasoning close and
+MTP. Physical/output IDs, finish/counters and retirement match. New ICU/native
+chat builds select it by default; the diagnostic OFF control is retained.
+This text qualification does not migrate vision Prepare or private Model/Session
+tokenization. See the [checkpoint](validation/refactor-tokenizer-owner-2026-10-15.json).
+
 This matrix records source reachability on the current shared C17 core. A
 synthetic check proves a contract, not original-weight parity or task quality.
 For a model comparison, use the same physical input IDs, core options, build,

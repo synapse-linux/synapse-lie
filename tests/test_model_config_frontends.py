@@ -124,6 +124,11 @@ def main(bench, server):
         assert initial_bench["model_path"] == str(root / "model.gguf")
         assert initial_bench["context"] == 4096
         assert initial_bench["prefill_capacity_tokens"] == 2048
+        assert initial_bench["cache_priority"] == "none"
+        priority_bench = resolved(bench, ["--suite", "core", *common, "--kv-cache-priority", "multiagent"])
+        priority_server = resolved(server, [*common, "--kv-cache-priority", "multiagent"])
+        assert priority_bench == priority_server and priority_server["cache_priority"] == "multiagent"
+
 
         # YAML and both CLIs must preserve the zero thresholds already accepted
         # by the core, including disabled alignment and continued capture.

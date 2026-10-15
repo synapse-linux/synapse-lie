@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/glm53_tokenizer.h"
+#include "../byte_bpe.h"
 #define PCRE2_CODE_UNIT_WIDTH 8
 #include <pcre2.h>
 #include <stdio.h>
@@ -8,12 +9,11 @@
 
 #define INPUT_LIMIT (8u * 1024u * 1024u)
 typedef struct { unsigned char *data; size_t size; uint32_t type; } token;
-typedef struct { uint64_t key; uint32_t rank, result; } merge;
 struct lie_glm53_tokenizer {
     token *tokens;
     uint32_t count, byte_ids[256], *index, *special_ids, special_count;
     size_t index_cap, merge_cap;
-    merge *merges;
+    lie_byte_bpe_merge *merges;
     pcre2_code *pattern;
 };
 static lie_status fail(lie_error *e, lie_status s, const char *msg) {
@@ -29,11 +29,6 @@ static uint64_t hash(const unsigned char *p, size_t n) {
     uint64_t h = UINT64_C(14695981039346656037);
     for (size_t i=0; i<n; ++i) h = (h ^ p[i]) * UINT64_C(1099511628211);
     return h;
-}
-static uint64_t pair_hash(uint64_t x) {
-    x = (x ^ (x >> 30)) * UINT64_C(0xbf58476d1ce4e5b9);
-    x = (x ^ (x >> 27)) * UINT64_C(0x94d049bb133111eb);
-    return x ^ (x >> 31);
 }
 /* GPT-2 byte alphabet is entirely within U+0021..U+0143. */
 static unsigned char *unmap(const unsigned char *p, size_t n, size_t *bytes) {
@@ -68,15 +63,6 @@ static uint32_t lookup(const lie_glm53_tokenizer *t, const unsigned char *p, siz
         slot=(slot+1)&(t->index_cap-1);
     }
     return UINT32_MAX;
-}
-static const merge *find_merge(const lie_glm53_tokenizer *t, uint32_t a, uint32_t b) {
-    uint64_t key=((uint64_t)a<<32)|b;
-    size_t slot=(size_t)pair_hash(key)&(t->merge_cap-1);
-    while (t->merges[slot].rank) {
-        if (t->merges[slot].key==key) return &t->merges[slot];
-        slot=(slot+1)&(t->merge_cap-1);
-    }
-    return NULL;
 }
 void lie_glm53_tokenizer_close(lie_glm53_tokenizer **ptr) {
     if (!ptr || !*ptr) return;
@@ -150,12 +136,12 @@ lie_status lie_glm53_tokenizer_open(const lie_gguf_catalog *c, lie_glm53_tokeniz
         if (ia==UINT32_MAX || ib==UINT32_MAX || target==UINT32_MAX ||
             t->tokens[ia].type!=1 || t->tokens[ib].type!=1 || t->tokens[target].type!=1) goto error;
         uint64_t key=((uint64_t)ia<<32)|ib;
-        size_t slot=(size_t)pair_hash(key)&(t->merge_cap-1);
+        size_t slot=lie_byte_bpe_pair_slot(key,t->merge_cap);
         while (t->merges[slot].rank) {
             if (t->merges[slot].key==key) goto error;
             slot=(slot+1)&(t->merge_cap-1);
         }
-        t->merges[slot]=(merge){key,i+1,target};
+        t->merges[slot]=(lie_byte_bpe_merge){key,i+1,target};
     }
     if (off!=merges.bytes) goto error;
     /* glm4/ChatGLM4 split, evaluated with Unicode properties rather than
@@ -171,58 +157,14 @@ error:
     lie_glm53_tokenizer_close(&t); return fail(e,status,why);
 }
 
-typedef struct { uint32_t id, prev, next, version; } node;
-typedef struct { uint32_t rank, left, right, lv, rv, result; } candidate;
-static int before(candidate a, candidate b) { return a.rank<b.rank || (a.rank==b.rank && a.left<b.left); }
-static void push(candidate *heap, size_t *count, candidate c) {
-    size_t i=(*count)++;
-    while (i && before(c,heap[(i-1)/2])) { heap[i]=heap[(i-1)/2]; i=(i-1)/2; }
-    heap[i]=c;
-}
-static candidate pop(candidate *heap, size_t *count) {
-    candidate out=heap[0], last=heap[--*count]; size_t i=0;
-    while (2*i+1<*count) {
-        size_t child=2*i+1;
-        if (child+1<*count && before(heap[child+1],heap[child])) ++child;
-        if (!before(heap[child],last)) break;
-        heap[i]=heap[child]; i=child;
-    }
-    if (*count) heap[i]=last;
-    return out;
-}
-static void enqueue(const lie_glm53_tokenizer *t, node *nodes, candidate *heap, size_t *n, uint32_t a) {
-    if (a==UINT32_MAX) return;
-    uint32_t b=nodes[a].next;
-    if (b==UINT32_MAX) return;
-    const merge *m=find_merge(t,nodes[a].id,nodes[b].id);
-    if (m) push(heap,n,(candidate){m->rank,a,b,nodes[a].version,nodes[b].version,m->result});
-}
-static lie_status piece(const lie_glm53_tokenizer *t, const unsigned char *p, size_t n, int32_t *out, size_t *used) {
-    if (!n) return LIE_OK;
-    node *nodes=malloc(n*sizeof(*nodes));
-    /* At most n-1 initial candidates plus two per successful merge. */
-    candidate *heap=malloc(3*n*sizeof(*heap)); size_t count=0;
-    if (!nodes || !heap) { free(nodes); free(heap); return LIE_RESOURCE_LIMIT; }
-    for (uint32_t i=0; i<n; ++i) nodes[i]=(node){t->byte_ids[p[i]],i?i-1:UINT32_MAX,i+1<n?i+1:UINT32_MAX,0};
-    for (uint32_t i=0; i<n; ++i) enqueue(t,nodes,heap,&count,i);
-    while (count) {
-        candidate c=pop(heap,&count);
-        node *a=&nodes[c.left], *b=&nodes[c.right];
-        if (a->version!=c.lv || b->version!=c.rv || a->next!=c.right) continue;
-        a->id=c.result; a->next=b->next; ++a->version; ++b->version;
-        if (b->next!=UINT32_MAX) nodes[b->next].prev=c.left;
-        enqueue(t,nodes,heap,&count,a->prev); enqueue(t,nodes,heap,&count,c.left);
-    }
-    for (uint32_t i=0; i!=UINT32_MAX; i=nodes[i].next) out[(*used)++]=(int32_t)nodes[i].id;
-    free(nodes); free(heap); return LIE_OK;
-}
 static lie_status ordinary(const lie_glm53_tokenizer *t, pcre2_match_data *match, const char *text, size_t n, int32_t *out, size_t *used) {
     for (size_t pos=0; pos<n;) {
         int rc=pcre2_match(t->pattern,(PCRE2_SPTR)text,n,pos,PCRE2_ANCHORED|(pos?PCRE2_NO_UTF_CHECK:0),match,NULL);
         if (rc<0) return LIE_INVALID;
         PCRE2_SIZE *range=pcre2_get_ovector_pointer(match);
         if (range[0]!=pos || range[1]<=pos) return LIE_INVALID;
-        lie_status s=piece(t,(const unsigned char *)text+pos,range[1]-pos,out,used);
+        lie_status s=lie_byte_bpe_piece(t->byte_ids,t->merges,t->merge_cap,
+            (const unsigned char *)text+pos,range[1]-pos,out,used);
         if (s!=LIE_OK) return s;
         pos=range[1];
     }

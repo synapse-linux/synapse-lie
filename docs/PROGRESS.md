@@ -2,6 +2,112 @@
 
 # Development progress
 
+## October 15 — DS4-compatible header and shared KV provenance extension
+
+The explicitly requested extension adds one bounded C17 HTTP header owner for
+`X-DS4-Message-Origin`, `X-DS4-Session-ID` and `X-Session-Affinity`. Chat and
+Responses hand fixed provenance to the same core; the core owns its submission
+copy. RAM/native/KVC persistence keeps the digest, origin class and opaque client
+trailers separately. A shared pressure selector centralizes retention classes,
+oldest-over-context session preference and protected-entry refusal accounting.
+Defaults preserve ordinary retention; both clients use the same priority option.
+Thirteen normal and thirteen ASan/UBSan contracts pass, including real private-loopback HTTP-to-SSD
+propagation, core copies, restart/touch and pressure cases. The
+end-of-delivery historical-reference guard is complete. No DS4 source,
+service, model or cache was changed. Numerical algorithms and reactive ownership
+are preserved.
+
+The final unchanged historical-reference Q2 guard (plan7a7aa0d6, source547c81f8)
+passes execution/review/collection/closure and64 accepted-source ID/full-logit
+comparisons. Candidate PP means at2/4/6/8K are1591.035/1510.386/1476.143/1482.985;
+TG27.964/27.959/28.000/27.967. Both8K samples return to the earlier accepted range
+(1483.456/1482.515). One6K sample is slower (1497.288/1454.998), alongside varying
+historical controls; no header-caused speedup or proven zero regression is
+claimed. Earlier8K decreases remain recorded. Strong0f52b24a; releasec65110a9;
+external scans clean. The owner waived original locks; none are claimed held.
+The header/native-text functional slice is accepted for local integration with
+these limits; the full Gufo retirement and nine remaining stable roadmap IDs stay
+open. [Delivery receipt](development/validation/refactor-http-headers-2026-10-15.json).
+
+## October 15 — tokenizer8K diagnosis narrows the attribution
+
+The pooled candidate still measured1426.514 PP at8K. Two saved rocprof traces
+show identical kernel names, counts and resource/launch signatures at every
+frontier. At8K, accepted/native elapsed times are1396.355/1396.789ms, kernel
+sums1366.275/1367.178ms, with the same1715 launches,48 event synchronizations
+and1 stream synchronization. The lower non-profiled throughput was not reproduced
+under tracing; there is no observed new kernel or synchronization cause.
+
+A same-source native-OFF diagnostic also varies at8K: accepted controls measure
+1382.542/1482.270, current-OFF1452.499/1411.851t/s. Their means are both about1432.
+This weakens attribution to native tokenization but does not establish the root
+cause or erase the earlier decreases. The unchanged historical guard remains the
+performance reference. Receipts are in `evidence/refactor-tokenizer-owner-20261015/profile-r1/`
+and `evidence/refactor-tokenizer-native-off-diagnostic-20261015-r1/`.
+
+## October 15 — tokenizer delivery held for8K prefill investigation
+
+The phase-end historical guard passes execution/closure and32 full ID/logit
+preservation comparisons, but native8K PP averages1451.680 versus1483.793 in
+the preceding delivery. A fresh adjacent-binary ABBA diagnostic keeps the
+historical guard unchanged and measures−3.259% at8K versus the accepted
+shared-client build; TG is stable. This observed decrease is not dismissed as
+noise or attributed to a kernel without evidence. That window held develop integration; the subsequent header-delivery guard
+returns both8K samples to the accepted range and permits the combined functional
+slice to integrate with the remaining timing variation explicitly retained.
+
+The tokenizer is outside the timed prefill interval. An allocation-ownership
+candidate replaces248,320 separately owned spellings with one copied immutable
+vocabulary buffer. BPE/splitting/bytes and numerical archives remain unchanged.
+Five normal/five sanitizer cases and both original-vocabulary oracle runs pass.
+This simplifies acquisition/retirement; it is an unmeasured performance
+hypothesis. The [checkpoint](development/validation/refactor-tokenizer-owner-2026-10-15.json)
+retains both windows, the regression, source identities and merge hold.
+
+## October 15 — original C17 text tokenizer comparison passes
+
+Frozen plan206096b0 on2581c041 passes saved-OFF/native-ON bench and native-ON
+HTTP comparisons for literal/tool history (365 physical IDs), forced reasoning
+close (70 IDs,3 forced tokens), and MTP (30 IDs,23 drafted/23 accepted). Complete
+prompt/output IDs, finish, counters and retirement match. Independent review,
+69 collected hashes and external closure pass. Strong9b47995a; releasebfd6893c.
+The first external bind failure remains as TIME_WAIT evidence; only the
+unchanged verifier was retried. No task-quality or performance claim follows.
+
+New ICU/native-chat configurations now select the C17 text tokenizer by default;
+the existing OFF override remains diagnostic. The whole text delivery has run its historical-reference Q2 guard; develop
+integration of the combined header/text slice follows the subsequent completed
+guard. Earlier performance diagnostics remain preserved.
+Full6.1, Gufo Model/Session/vision retirement and the nine remaining stable
+roadmap items remain open. No mathematical kernel or sampling policy changed.
+
+## October 15 — C17 tokenizer text ownership, qualification in progress
+
+Qwen vocabulary/merges, byte/NFC splitting, raw/literal prompt encoding,
+stop/control metadata and token text now have a C17 owner. Qwen and GLM use
+one ranked byte-BPE library. The diagnostic product selects this native text
+path; the default remains OFF until original-model and delivery acceptance.
+Four focused normal and four ASan/UBSan checks pass, as does standalone GLM
+tokenization. Final pristine oracle runs on the exact original248,320-token
+metadata pass normally and under sanitizers, including malformed raw byte
+suffixes, literal markers, tool history, reasoning and DRY breakers.
+Earlier compile failures and the malformed-byte mismatch are retained.
+
+The [checkpoint](development/validation/refactor-tokenizer-owner-2026-10-15.json)
+records scope and source checks. Numerical archives, kernel selection,
+sampler/RNG algorithms and the public executor ABI are unchanged. The bounded
+original-model text/reasoning/MTP comparison is next; no performance or task
+quality claim follows from the CPU oracle. Vision Prepare and private Gufo
+Model/Session remain delegated. Item6.1 and the whole roadmap stay open.
+
+The first original-model comparison retained exit1 during native startup:
+the older catalog geometry subset refused an expert tail before forward.
+External closure passed and17 hashes verify. Catalog extents now reuse the
+existing general GGUF format registry; Q5/Q6 bounds/alignment tests and the
+affected five normal/five sanitizer checks pass. This changes metadata
+admission only, with model/kernel binding support unchanged. A fresh bounded
+plan is required for the corrected product; the r1 failure remains preserved.
+
 
 ## October 15 — shared-client delivery merged locally
 

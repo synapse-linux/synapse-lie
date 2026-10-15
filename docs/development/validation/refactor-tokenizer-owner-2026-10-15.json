@@ -1,0 +1,300 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.tokenizer-text-owner.v1",
+  "status": "functional-path-qualified-final-header-delivery-guard-complete-local-integration-accepted-with-timing-variation",
+  "base_commit": "0c2cd282d7302ad8994c28ca84c922a4a856033b",
+  "source_files": {
+    "CMakeLists.txt": "8b328929c1233ff3cf467988665a4d5a8347979d2ba9bb04bad7224d25f03365",
+    "adapters/gufo.cpp": "4ad62dad97423339289d7a4f8822261871b7e526bd2a6798bb6ae291931242ce",
+    "cmake/glm53/CMakeLists.txt": "41d99a299bab2cb01c5fcfadda2a982f48459f72f246d23ba70108adabe89dfb",
+    "docs/PROGRESS.md": "9e8b62982eb3aac6826dc3259309eb51a6355993336195718a6be4f4e8215c3e",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "7b229789377711c9730b0c5aee0294f423faeed6d70e0b86a93742e0189e26b8",
+    "docs/reference/ABI.md": "d66eddea35b2b48dd6c80e833cb04f0e3626b3393b767db7c1f50b82a474d1cd",
+    "src/models/glm53/tokenizer.c": "d2a6b916f64c209b31dfcacf8724c30be029e28bb9b1a53ac48a3ec8568db615",
+    "tests/glm53_tokenizer_test.py": "207c248a922f3fba9c0dbf847fe02f79407402215647de697234092d751a62b2",
+    "third_party/gufo-NOTICE": "e37170ea41265c6a380568f6f1c914698cd0830c25feca608850c8ca4574aba2",
+    "cmake/byte-bpe.cmake": "9c7a7bde4a49b04daab9f13977ecf3617558da800c911a25b5bfd263d3b66a7d",
+    "include/lie/qwen_tokenizer.h": "26266ffe9031186e6c137aeb5921dd4292bf48a0de7be95621a6e2c7594599e8",
+    "src/models/byte_bpe.c": "81616dc2252cdceb154357e155ec9fea7afd4c8534f8f94039833506512495cf",
+    "src/models/byte_bpe.h": "0179f1fdd0316c4d8e1f55887b0d257804e796a392665f481d5c2b35630d2b56",
+    "src/models/qwen35_split.c": "6b584bbc8ce95a4a8f58b47beacf56ef0349af8028f765a962be6756d94fe146",
+    "src/models/qwen35_split.h": "d4f806d1bd91121d3a955a50a7707dab7aa8b94be46c4cf6dded01d4307131e0",
+    "src/models/qwen_tokenizer.c": "65f7515b04e37a69c817a0ed1233c82a5275b2fe0d5db60e78f2a9742290cc14",
+    "tests/qwen_tokenizer_test.py": "5d16e0ea15e6d84871c9f523a7cb8dcbd7106a5ccb36f4f90d722d323285af1a",
+    "tests/test_qwen35_split.c": "0a0837a036d5b4e9576c08d129e37c5a32c7d033e97e3529d973ef3f81922900",
+    "tests/test_qwen_tokenizer.c": "77be975a8621ff1a8c3d7d5d837dcb6af696abf7cf6a993a39ddd0ec7cba3c8c",
+    "tests/test_qwen_tokenizer_oracle.cpp": "2c4077904cacbe665492089d2349e16791f21f3d58881bf3d25c28ba8b1ad149",
+    "src/gguf.c": "081b641c4d590ba52892b863bbd99472a7cfa46d44417938dad9f6fa9bd64219",
+    "tests/gguf.c": "7d9243707d519ca93599d77f504bd2c679e6b380155f95e83306c4b36504e5a3"
+  },
+  "checks": [
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-native-final/result.json",
+      "sha256": "6e8a38a00dfae05e796d252fbf4fdd62f62dda8e3cee3387974b22bd6976c612",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-asan-native-final/result.json",
+      "sha256": "aa6c165b5d35994b008ad349e8d57a93279783c10df21f2d562a1e52d59128c9",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-glm-standalone/result.json",
+      "sha256": "17e8e517b8933436264790bff738164c34f00c4a91a136304a20b24d5277b617",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-original-final/result.json",
+      "sha256": "fba43c96ec7a585b71bf2bf599545f98158b134cca090f8cbf4e409f2a218cde",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-original-final-asan/result.json",
+      "sha256": "32e87e7608fe0c200b5c4358235cbfd1070f73b8d47e799c7605ce6a1b2eea97",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-product-final/result.json",
+      "sha256": "07035607f877217474fc33d0e73c121625c5a05ac048dedf1241656285c88243",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/check-model-driver/result.json",
+      "sha256": "f47ea2337c8e1ef0e346159ee78f99abb5fdf6b799f9faf19a05943c4456314e",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-catalog-normal/result.json",
+      "sha256": "73fc03a77cfcbe929be0c72fdb13f270b8b9ca0d0b79b1f2da76a6a20a9525dc",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-catalog-asan/result.json",
+      "sha256": "e3044a2a538dcfe5761549c971e1f7a56314a0d92371c1424db0ada47ca6124d",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-product-catalog/result.json",
+      "sha256": "9ca0e3fbdde06270890ebd45161bbc6c010940084900a9824c5b425012e4f130",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/configure-default-selection/result.json",
+      "sha256": "e38c7abe3e5a93805e453c9061dda529e1d77bde68ac888286e3b9af8956edfc",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-product-default/result.json",
+      "sha256": "3da58f290dc0f815f878690f57b01dd792ab01b29f894a97b7f4cc8a77aa6fd8",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-pool-normal/result.json",
+      "sha256": "ae20c14da2739b6ae7cab4873e9661530f6a4feef42f47af038a00895264bb33",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-pool-asan/result.json",
+      "sha256": "7c6dc24a8cd17e557ec66174aa40699e2e75e0a20b3c95967a6d773f5f1e5158",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-pool-original/result.json",
+      "sha256": "362e79b31fd1f23aeffeeab3dde366c5b139fda721e209c6a6fbd8eb28a176e4",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-pool-original-asan/result.json",
+      "sha256": "ff631ccf90b63887eb62301bec0b921cc93924e4d119c1fac18980f71ccc3acd",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-pool-product/result.json",
+      "sha256": "55426be97ec117f75e7dd9905e6583b91013ad3578b38baa1a3b38e013412ba1",
+      "exit_code": 0
+    }
+  ],
+  "source_review": {
+    "SPDX-License-Identifier": "MIT",
+    "passed": true,
+    "unchanged_glm_functions": [
+      "fail",
+      "le",
+      "hash",
+      "unmap",
+      "next_string",
+      "lookup",
+      "lie_glm53_tokenizer_close",
+      "lie_glm53_tokenize",
+      "lie_glm53_token_bytes",
+      "lie_glm53_token_is_control"
+    ],
+    "bpe_boundary": "Rank/leftmost heap, node versions, neighbor offer and decoded-byte IDs preserved; GLM admissions make new missing-byte/result guards unreachable. Shared implementation also preserves the pinned Qwen missing-result break.",
+    "protected_paths_unchanged": 68,
+    "product_existing_option_changes": {
+      "LIE_BUILD_ID": {
+        "before": "refactor-core-owner-20261015",
+        "after": "refactor-tokenizer-owner-20261015"
+      }
+    },
+    "new_selection": {
+      "LIE_C17_QWEN_TOKENIZER": "ON"
+    },
+    "public_abi_changed": false,
+    "numerical_kernels_changed": false,
+    "limits": "Text/literal/reasoning/control/DRY native ABI callers are selected. Vision Prepare and Gufo Model/Session private internals remain delegated and are not claimed retired."
+  },
+  "protected_pending_paths_reverified": 68,
+  "original_metadata": {
+    "vocabulary_tokens": 248320,
+    "merges": 247587,
+    "path": "../glm53-matrix-selection-plan/evidence/refactor-qwen-long-tokenizer-q2-20261015-r1/vocab.gguf",
+    "sha256": "03d96b462e30fcc2b453d0ec86ad18580d3b48ec7160a5fb415b30e369cdb57f"
+  },
+  "default_native_tokenizer": "ON in new ICU/native-chat configurations; explicit OFF retained for diagnosis",
+  "selected_diagnostic_product_native_tokenizer": true,
+  "remaining": [
+    "Delivery-end unchanged historical Q2 corpus guard and accepted local merge",
+    "Vision Prepare tokenization, private Gufo Model/Session, remaining sampling ownership (6.1/6.2/6.3)"
+  ],
+  "performance_claim": false,
+  "task_quality_claim": false,
+  "preserved_failures": [
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-normal/result.json",
+      "exit_code": 1
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-normal-r2/result.json",
+      "exit_code": 1
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-oracle-history/result.json",
+      "exit_code": 1
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-normal/result.json",
+      "exit_code": 8
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-raw-and-dry/result.json",
+      "exit_code": 1
+    }
+  ],
+  "original_model_r1": {
+    "plan_sha256": "1401ef8152ef4a66b70128433565f7151c9b251df5d6cc596c7123d02a06869f",
+    "runner_exit_code": 1,
+    "stage": "Native startup catalog admission, before model forward",
+    "error": "Unsupported format/shape: blk.48.ffn_down_exps.weight",
+    "collection_verified_artifacts": 17,
+    "external_closure_passed": true,
+    "strong_sha256": "2ab0e3ab9a380580d30a7bb380490eb3539da86533f833ecbaa7c3090ca3aec1",
+    "release_sha256": "9774fe20676c23efea4e4b6154151b3cbe164cae5e8ddf06164b0cf37a628b67"
+  },
+  "catalog_reconciliation": "Catalog byte extents now reuse the existing general file-reader format geometry. This removes a duplicate six-format subset that refused the original mixed Q2 model. Numerical binder support and selection are unchanged.",
+  "original_model_r2": {
+    "plan_sha256": "206096b05d79bc5c6c4af5a6eddd93d15412fc9661f797a65c62bcc900544284",
+    "source_commit": "2581c0415cf524cb47f47c5b047d0a0868357a39",
+    "runner_exit_code": 0,
+    "independent_review_exit_code": 0,
+    "collection_verified_artifacts": 69,
+    "external_closure_passed": true,
+    "strong_sha256": "9b47995a1f3243ad539277e032d6cbfe3efc5ca16fde544dc5e901354d1e4581",
+    "release_sha256": "bfd6893c7b23aaaa93d1a9e712361ebed32e36ca534ebfe51b00b34867bd80e7",
+    "cases": [
+      {
+        "case": "qwen-literal-tools",
+        "prompt_tokens": 365,
+        "output_tokens": [
+          1
+        ],
+        "tokenizer_off_control_ids_finish_counts_preserved": true,
+        "ids_finish_counts_retirement_match": true
+      },
+      {
+        "case": "qwen-reasoning-close",
+        "prompt_tokens": 70,
+        "output_tokens": [
+          32
+        ],
+        "tokenizer_off_control_ids_finish_counts_preserved": true,
+        "requested_reasoning_budget": 8,
+        "ids_finish_counts_retirement_match": true
+      },
+      {
+        "case": "qwen-native-mtp",
+        "prompt_tokens": 30,
+        "output_tokens": [
+          32
+        ],
+        "tokenizer_off_control_ids_finish_counts_preserved": true,
+        "ids_finish_counts_retirement_match": true
+      }
+    ],
+    "forced_reasoning_tokens_observed": 3,
+    "mtp_drafted_tokens": 23,
+    "mtp_accepted_tokens": 23,
+    "task_quality_assessed": false,
+    "performance_assessed": false,
+    "external_attempt1": "Preserved exit1 on TIME_WAIT; unchanged checker later passed without inference replay."
+  },
+  "original_receipts": [
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/window-plan.json",
+      "sha256": "206096b05d79bc5c6c4af5a6eddd93d15412fc9661f797a65c62bcc900544284"
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/external-check.json",
+      "sha256": "46bfc9bc8f90d3540f0e2ae127da05f474c96685eba7d44c0678cd2f2b75c59d"
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/external-check-attempt1.json",
+      "sha256": "1c858e8a89aa2adb0b0683bd95a04e8048e244f14724b3f0a9513264bcd5478c"
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/collection.json",
+      "sha256": "08e8d7dc86cdef407b382f5bc3fed87ffa6eab2afd01884f16f4d9b64bfd774d"
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/collected/independent-review.json",
+      "sha256": "dc454517c039070d3803f06192effa5dba88fd7903d86861962b677b604b7364"
+    }
+  ],
+  "new_configuration_default_verified": true,
+  "default_selection_changes_qualified_binary": false,
+  "performance_investigation": {
+    "historical_guard_plan": "e48025e76c8d16046f2e017faa4eb305f77f5da9f2c0cd2d7ca58807a9377aad",
+    "adjacent_diagnostic_plan": "f19848812a0a13a685f10955e07c4cc959c42f4568348e06f20927788ef29b75",
+    "adjacent_pp_delta_percent": [
+      -1.449,
+      -0.137,
+      -0.113,
+      -3.259
+    ],
+    "adjacent_tg_delta_percent": [
+      0.001,
+      0.032,
+      0.041,
+      0.031
+    ],
+    "numerical_preservation_comparisons": 32,
+    "develop_merge_held": true,
+    "cause_established": false,
+    "candidate": "Consolidate248,320 token spelling allocations into one immutable encoded vocabulary buffer. No BPE/split/numerical/selection changes. Pool hypothesis does not establish that allocation caused prefill decrease."
+  },
+  "pooled_storage_source_sha256": "3ed208afb87fa379a96bdb8d8935f725315eb4c525e3b2bfaada6855243cc04a",
+  "later_diagnostics": {
+    "profile": "evidence/refactor-tokenizer-owner-20261015/profile-r1/trace-analysis.json",
+    "native_off": "evidence/refactor-tokenizer-native-off-diagnostic-20261015-r1/remote-stage/review.json",
+    "finding": "Identical traced kernels/resources/synchronizations; non-profiled8K variation also occurs in accepted and native-OFF binaries. Root cause is not established; original historical guard remains authoritative."
+  },
+  "subsequent_delivery": {
+    "receipt": "docs/development/validation/refactor-http-headers-2026-10-15.json",
+    "plan_sha256": "7a7aa0d6477aa6c4d302ae6dd2bbd9fe9c7fc5ddf1884aec41c138ec60d18919",
+    "8k_candidate_pp_samples": [
+      1483.4560092901895,
+      1482.5148610442186
+    ],
+    "finding": "Both8K candidates return to prior accepted throughput in the final delivery; previous lower samples and unestablished variation root cause are retained. One6K candidate still varies. No causal speedup attributed to tokenizer or headers."
+  }
+}

@@ -146,6 +146,17 @@ static int on_header(llhttp_t *p, const char *data, size_t n) {
     (void)data; connection *c = p->data; c->headers_size += n;
     if (c->headers_size > MAX_HEADERS) { lie_http_error_response(c, 431, "headers_too_large"); return HPE_USER; } return 0;
 }
+static int on_header_field(llhttp_t *p,const char *data,size_t n){
+    int rc=on_header(p,data,n);if(!rc&&!(p->flags&F_TRAILING))lie_http_headers_field(&((connection *)p->data)->headers,data,n);return rc;
+}
+static int on_header_value(llhttp_t *p,const char *data,size_t n){
+    int rc=on_header(p,data,n);if(!rc&&!(p->flags&F_TRAILING))lie_http_headers_value(&((connection *)p->data)->headers,data,n);return rc;
+}
+static int on_header_value_complete(llhttp_t *p){
+    /* HTTP trailers cannot override admission provenance. */
+    if(!(p->flags&F_TRAILING))lie_http_headers_complete_value(&((connection *)p->data)->headers);
+    return 0;
+}
 static int on_headers(llhttp_t *p) {
     connection *c = p->data;
     if (p->upgrade) { lie_http_error_response(c, 400, "upgrade_unsupported"); return HPE_USER; }
@@ -244,8 +255,9 @@ static void accepted(uv_stream_t *stream, int status) {
 void lie_http_transport_init(server *s) {
   llhttp_settings_init(&s->settings);
   s->settings.on_url = on_url;
-  s->settings.on_header_field = on_header;
-  s->settings.on_header_value = on_header;
+  s->settings.on_header_field = on_header_field;
+  s->settings.on_header_value = on_header_value;
+  s->settings.on_header_value_complete = on_header_value_complete;
   s->settings.on_headers_complete = on_headers;
   s->settings.on_body = on_body;
   s->settings.on_message_complete = complete;

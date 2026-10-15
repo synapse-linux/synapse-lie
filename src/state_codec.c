@@ -2,6 +2,7 @@
 #include "state_codec.h"
 #include "state_internal.h"
 #include "state_kvc.h"
+#include "cache_session.h"
 #include <errno.h>
 #include <float.h>
 #include <openssl/evp.h>
@@ -77,11 +78,18 @@ static bool read_header(int fd,const lie_state_identity *id,unsigned char *h,uin
  * a hit never rehashes multi-GiB tensors. Text, extensions and reason ARE hashed. */
 static bool metadata_header(int fd,const unsigned char *h,unsigned char b[64],uint64_t *offset){
     *offset=payload_end(h);
-    if(u32(h+8)!=3||!transfer(fd,b,64,*offset,false,NULL,NULL)||memcmp(b,"LIECACH1",8))return false;
-    uint64_t tail=64ull+u32(b+40)+u32(b+44);
+    if(u32(h+8)!=3||!transfer(fd,b,64,*offset,false,NULL,NULL)||(memcmp(b,"LIECACH1",8)&&memcmp(b,"LIECACH2",8)))return false;
+    bool extended=!memcmp(b,"LIECACH2",8);
+    if(extended){
+        if(u32(b+48)>LIE_CACHE_RETENTION_STABLE_PREFIX||(u32(b+52)!=0&&u32(b+52)!=LIE_CACHE_SESSION_SECTION_BYTES))return false;
+        for(unsigned i=56;i<64;++i)if(b[i])return false;
+        if(u32(b+52)){unsigned char section[LIE_CACHE_SESSION_SECTION_BYTES];char sha[41];
+            if(!transfer(fd,section,sizeof(section),*offset+64,false,NULL,NULL)||!lie_cache_session_decode(section,sha))return false;
+        }
+    }else for(unsigned i=48;i<64;++i)if(b[i])return false;
+    uint64_t tail=64ull+u32(b+40)+u32(b+44)+(extended?u32(b+52):0);
     if(tail!=u64(h+48)-*offset||u32(b+12)||u32(b+32)>LIE_CACHE_AGENT_SESSION||
        (u32(b+36)&~15u)||u32(b+40)>LIE_CACHE_TEXT_MAX||u32(b+44)>LIE_CACHE_TRAILER_MAX)return false;
-    for(unsigned i=48;i<64;++i)if(b[i])return false;
     return true;
 }
 bool lie_state_file_metadata(int fd,const lie_state_identity *id,uint64_t budget,lie_cache_metadata *m){
@@ -91,14 +99,19 @@ bool lie_state_file_metadata(int fd,const lie_state_identity *id,uint64_t budget
     if(!read_header(fd,id,h,&size))return false;
     if(u32(h+8)!=3)return true;
     if(!metadata_header(fd,h,b,&offset))return false;
+    uint64_t extra=!memcmp(b,"LIECACH2",8)?u32(b+52):0;
+    if(!memcmp(b,"LIECACH2",8))m->retention=u32(b+48);
+    if(extra){unsigned char section[LIE_CACHE_SESSION_SECTION_BYTES];
+        if(!transfer(fd,section,sizeof(section),offset+64,false,NULL,NULL)||!lie_cache_session_decode(section,m->session_sha))return false;
+    }
     m->hits=u32(b+8);m->last_used=u64(b+16);m->created_at=u64(b+24);
     m->reason=u32(b+32);m->flags=u32(b+36);m->text_bytes=u32(b+40);m->trailer_bytes=u32(b+44);
     if(m->text_bytes+m->trailer_bytes+1>budget){memset(m,0,sizeof(*m));return false;}
     char *text=m->text_bytes?malloc(m->text_bytes+1):NULL;
     void *trailer=m->trailer_bytes?malloc(m->trailer_bytes):NULL;
     m->text=text;m->trailer=trailer;
-    bool ok=(!m->text_bytes||(text&&transfer(fd,text,m->text_bytes,offset+64,false,NULL,NULL)))&&
-        (!m->trailer_bytes||(trailer&&transfer(fd,trailer,m->trailer_bytes,offset+64+m->text_bytes,false,NULL,NULL)));
+    bool ok=(!m->text_bytes||(text&&transfer(fd,text,m->text_bytes,offset+64+extra,false,NULL,NULL)))&&
+        (!m->trailer_bytes||(trailer&&transfer(fd,trailer,m->trailer_bytes,offset+64+extra+m->text_bytes,false,NULL,NULL)));
     if(ok&&text)text[m->text_bytes]=0;
     if(!ok)lie_cache_metadata_clear(m);
     return ok;
@@ -116,18 +129,24 @@ uint64_t lie_state_file_bytes_ex(const lie_state *s,const lie_cache_metadata *m)
     if(s&&s->layout.format!=LIE_STATE_ALIGNED)return lie_state_kvc_bytes(s,m);
     uint64_t n=lie_state_file_bytes(s);
     if(!m)return n;
-    uint64_t extra=64ull+m->text_bytes+m->trailer_bytes;
+    uint64_t extra=64ull+m->text_bytes+m->trailer_bytes+(m->session_sha[0]?LIE_CACHE_SESSION_SECTION_BYTES:0);
     return !lie_cache_metadata_valid(m)||n>UINT64_MAX-extra?UINT64_MAX:n+extra;
 }
 static bool metadata_write(int fd,const lie_cache_metadata *m,uint64_t at,const atomic_bool *cancel,EVP_MD_CTX *hash){
-    unsigned char b[64]={0};memcpy(b,"LIECACH1",8);
+    unsigned char b[64]={0};bool extended=m->retention||m->session_sha[0];
+    memcpy(b,extended?"LIECACH2":"LIECACH1",8);
+    size_t extra=m->session_sha[0]?LIE_CACHE_SESSION_SECTION_BYTES:0;
+    if(extended){put32(b+48,m->retention);put32(b+52,(uint32_t)extra);}
     put64(b+24,m->created_at);put32(b+32,m->reason);put32(b+36,m->flags);
     put32(b+40,(uint32_t)m->text_bytes);put32(b+44,(uint32_t)m->trailer_bytes);
     if(EVP_DigestUpdate(hash,b,sizeof(b))!=1)return false;
     put32(b+8,m->hits);put64(b+16,m->last_used);
-    return transfer(fd,b,sizeof(b),at,true,cancel,NULL)&&
-        transfer(fd,(void *)m->text,m->text_bytes,at+64,true,cancel,hash)&&
-        transfer(fd,(void *)m->trailer,m->trailer_bytes,at+64+m->text_bytes,true,cancel,hash);
+    if(!transfer(fd,b,sizeof(b),at,true,cancel,NULL))return false;
+    if(extra){unsigned char section[LIE_CACHE_SESSION_SECTION_BYTES];lie_cache_session_encode(section,m->session_sha);
+        if(!transfer(fd,section,sizeof(section),at+64,true,cancel,hash))return false;}
+    return
+        transfer(fd,(void *)m->text,m->text_bytes,at+64+extra,true,cancel,hash)&&
+        transfer(fd,(void *)m->trailer,m->trailer_bytes,at+64+extra+m->text_bytes,true,cancel,hash);
 }
 static bool metadata_hash(int fd,const unsigned char *h,const atomic_bool *cancel,EVP_MD_CTX *hash){
     unsigned char b[64],buf[4096];uint64_t at;

@@ -1,0 +1,201 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.http-cache-headers.v1",
+  "status": "implemented-host-and-sanitizer-qualified-delivery-guard-complete",
+  "base_commit": "a359454ee91e48172e15d3b78e3aaaab60c51d56",
+  "roadmap_items": [
+    "1.1",
+    "3.1",
+    "5.1",
+    "7.2"
+  ],
+  "request_abi": 12,
+  "executor_abi": 6,
+  "state_abi": 2,
+  "checks": [
+    {
+      "path": "evidence/refactor-http-headers-20261015/host-final-v2-tests/result.json",
+      "sha256": "d2fab8ce19e33cc05afe3034d93f4cbd0defec50dbfa81ce1ffcf6bdb8147fd1",
+      "actual_exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-http-headers-20261015/asan-final-v2-tests/result.json",
+      "sha256": "c789f5622c46687b50704e0a36ed2cdd2cf0b177acc577dbddf3ba31197df835",
+      "actual_exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-http-headers-20261015/product-build/result.json",
+      "sha256": "01fc22fe2e9ab125adb9820215d9c897adf44399dc3da472440da12108f6354c",
+      "actual_exit_code": 0
+    }
+  ],
+  "normal_cases": 13,
+  "asan_ubsan_cases": 13,
+  "leak_sanitizer": "disabled under ptrace; ASan/UBSan enabled",
+  "source_files": {
+    "CMakeLists.txt": "94947a6b4a44d754ee4fe056d2cd0de1d1047e2a99bac0e1235fabc14f3cfa3f",
+    "include/lie/cache_policy.h": "7c5e7c54a6d28d7d1ddceebe8cd80b5d730f5bd5d9f009073cb3776716438734",
+    "include/lie/core.h": "e102a4aa09d9f5a8399e4c1e3a19bdc569496c90a0766f4f019c3654dc90e243",
+    "include/lie/store.h": "77dd0903705579d5276b814db895943c7c5071bb5ca71b8d1382cfe63835af11",
+    "src/cache_policy.c": "3e661260f635c048bb63931aa6983ccf8459318ab45e4e7be53b88adc004ba63",
+    "src/config/cli.c": "9ef1dbb094019345753cea586179d8ecac9976fb0b1be34a16fa5455fa545939",
+    "src/config/profile.c": "c356fd634225fb345c67ad4a8098b37682051ebbe8dec239ba6af49e27ebc86c",
+    "src/core_cache.c": "08048d0dac4899d3a98389d846c27798c1ef8df09bc6c27f66554dae37fddd1a",
+    "src/http/connection_transport.c": "1db46023a47aef1ec37243dd505c7bad88a3245b4ca2ad46cb0db429af29798e",
+    "src/http/openai_admission.h": "e7291abcccfdce34749baa299a3889c9a04897d1889be79968951ec210fb891a",
+    "src/http/openai_admission_bridge.c": "4f6a227583fdb72fa3b205ab3ccafdc5ac7abfcb1632a49707d7464fed3cf7bc",
+    "src/http/server_internal.h": "a010b93a63cea1fd8d3f45f21741aec3af3b67013a261e29259fa01e0732cf6a",
+    "src/http/server_options.c": "4d419257aaad2500e20dc3faf710b39f806fabc001865a52d5abdc4b7590b04d",
+    "src/http/server_views.c": "ac68daf577c4878a1e96f6ac7e005ed855bb531ee10e68ecd36f36056f43da11",
+    "src/http/telemetry.c": "3775921ceca087be047f5bea639ab513659590872f8d91b4a795cd5e34356693",
+    "src/prefix_cache.c": "c684383544210bd13c299315ac3880144ab300cb51027fce1577ae48d2edc841",
+    "src/prefix_cache.h": "2446b4c9ef59bfdab160a6e9534e3502bfd287405f4e1c39600c273bd4c2d308",
+    "src/retention.c": "09d2462880131ce335529a6f82c479593d669382afb7c2d07853fb4164b106e5",
+    "src/retention.h": "101e403b95f5db28a32a6909de52773c6f26251b5076b24330c62ae2542cb690",
+    "src/state_codec.c": "331f5e6df9a611a69bdd922c108b92fb1d832cc61b40d1355794da0dffe344a3",
+    "src/state_kvc.c": "d559b650f559978e930b898a841cc06c5fc644ee85fd2c5694ac29240a2cb8e6",
+    "src/store.c": "32b02d42ef58d651841d29933cda384282903f91c37dae67a18f0b3377d86969",
+    "src/worker.c": "436e0a90089d2c50051d8644be3b0a1c6e040eb6abaf7e1e45a6d79cefcdd434",
+    "tests/glm53_core_contract.c": "13ca86305a9989612afa8840b94902744f7ab82a1496caba665a18c9cc0d35bc",
+    "tests/test_cache_policy.c": "808ed4ce99ea4db492abd853ff0926f2574dc460f331e3a6fde91dd6f1a912e9",
+    "tests/test_core_prefill.c": "a13448e7ea229f0694cb4bfe73cbe839dc80cf1d18af4cd5cb12175226ba0229",
+    "tests/test_core_ssd.c": "f4b26a7e3775e13c72494a21eb9cc6efaf3e651135aa8d678fd761b5390e7641",
+    "tests/test_model_config.c": "05d955ac97c921d774c838ed3e963d5e2aed417dc821fbd7f0c32db2d9132cee",
+    "tests/test_model_config_frontends.py": "e42da4418f812cced4948b4148db0f8e4a39c004cb6498a14b27087189ef44df",
+    "tests/test_prompt_retention.c": "11efdf837c28c4c7f829bca2e762d3499d2dc70cb0a59042d363702e61e4e3ab",
+    "tests/test_steering_core.c": "ce169271bee27a96baa11fec779edc9afc3a869f52262a1ca52c70bec5bfebdf",
+    "tests/test_store.c": "beaecacfa384b2e7b0d820aade5503703a404f48708ca42fea6e951a9c381155",
+    "tests/test_vision_cache.c": "4625859df60b5d32f6ee9c77095c8deb091e4a5f8bc4aef37a2b37d9f00d292a",
+    "tools/core-bench.c": "e96d2fd0fb4a666307d97cfaaf3920a02d535880ee8c47b351de83015b4d174c",
+    "src/cache_session.h": "f3ed28d35f86bfed1c5433c6498a52d16d4a45e41f140da6dcdf5fe4f11cd0a1",
+    "src/http/request_headers.c": "72e9ba9b6516ce1cc223d4abd4afe9f61c7f75b716c10ad407c38d0a681c0906",
+    "src/http/request_headers.h": "5109c2e9974355d022e8a7d2a16c9d34d2b3f2e86e5ae51384e798e1ef0c280d",
+    "tests/test_cache_session.c": "cf36412526e39f941d99b3d655824a7b64e83d581ffcd87683b07c75902d351f",
+    "tests/test_headers_cache_http.py": "848010c6d87af222e24d9a1c5a574023bd5eb7b47b18c9c996e36f008145c49b",
+    "tests/test_request_headers.c": "2c772bb30097f6db3226555c5ed4bc7b5253c397566d5b49d9d7820ff98058ec"
+  },
+  "contract_reference": {
+    "mode": "read-only behavior audit, independent implementation, no DS4 code/artifacts imported or modified",
+    "commit": "d28c368009ee0057b8dbd6afde5e8d5706e10e5a",
+    "files": {
+      "ds4_server.c": "bb09e4941196a7bac7ef2697ea03d98469d4fef00045957e0d2ccbb2cce408a1",
+      "ds4_kvstore.c": "f11670a2bb43a54800782216a72cf3557507ed9b15c77c77d95388c8afa5613d",
+      "ds4_kvstore.h": "8e7a35831808c3cecadcc07c876d7fd132ab54f702de5228c65a6a3bd8f36770"
+    }
+  },
+  "headers": [
+    "X-DS4-Message-Origin",
+    "X-DS4-Session-ID",
+    "X-Session-Affinity"
+  ],
+  "preserved": [
+    "numerical kernels/selection/reductions/precision",
+    "sampling and RNG policy",
+    "reactive device/flow/retirement ownership",
+    "numerical/media/steering cache scope",
+    "compatible cross-session immutable prefix reuse",
+    "legacy checkpoint readability"
+  ],
+  "limitations": [
+    "synthetic HTTP/cache tests are not original-weight restore or quality qualification",
+    "no hard resident GPU slot affinity or distributed routing",
+    "new native metadata tag requires rebuilt consumers",
+    "optional prioritized session-window selection is quadratic in bounded cache entries, only under admission pressure"
+  ],
+  "retained_failures": [
+    "build-initial: missing positional option initializers corrected to designated initializers",
+    "build-r2: misleading fixture indentation corrected",
+    "host-tests-r1: fixture unlinked checkpoint before owned-file validation; corrected; sandbox socket restrictions and missing fixture executable also retained"
+  ],
+  "product_identity": "run/refactor-http-headers-20261015/identity.json",
+  "performance": {
+    "status": "completed",
+    "scope": "one unchanged historical corpus-walk-v2 ABBA, cache0/C1/AR/noMTP/chunk2048/TG128",
+    "plan_sha256": "7a7aa0d6477aa6c4d302ae6dd2bbd9fe9c7fc5ddf1884aec41c138ec60d18919",
+    "source_commit": "547c81f8a9b5db8fb55418bfdcb6b97df9e97e02",
+    "review_exit_code": 0,
+    "collection_hashes": 26,
+    "preservation_comparisons": 64,
+    "preserved_source_files": 17842,
+    "samples": [
+      {
+        "physical_context_tokens": 2048,
+        "prefill_new_tokens": 2048,
+        "output_tokens": 128,
+        "pp_tps": 1591.0354425403643,
+        "tg_tps": 27.96384261690368,
+        "candidate_pp_samples": [
+          1591.5109737187802,
+          1590.5599113619483
+        ],
+        "historical_pp_samples": [
+          1556.2962705100072,
+          1554.4093498542102
+        ],
+        "same_window_historical_pp_delta_percent": 2.294182524033106
+      },
+      {
+        "physical_context_tokens": 4096,
+        "prefill_new_tokens": 2048,
+        "output_tokens": 128,
+        "pp_tps": 1510.3857559856851,
+        "tg_tps": 27.95939811721395,
+        "candidate_pp_samples": [
+          1511.1933932301329,
+          1509.5781187412374
+        ],
+        "historical_pp_samples": [
+          1425.0668010326526,
+          1421.2401837471746
+        ],
+        "same_window_historical_pp_delta_percent": 6.1295049383100375
+      },
+      {
+        "physical_context_tokens": 6144,
+        "prefill_new_tokens": 2048,
+        "output_tokens": 128,
+        "pp_tps": 1476.1433628318696,
+        "tg_tps": 28.00007198257282,
+        "candidate_pp_samples": [
+          1497.288307789802,
+          1454.9984178739371
+        ],
+        "historical_pp_samples": [
+          1425.1859875368543,
+          1367.3106806125866
+        ],
+        "same_window_historical_pp_delta_percent": 5.722121689054327
+      },
+      {
+        "physical_context_tokens": 8192,
+        "prefill_new_tokens": 2048,
+        "output_tokens": 128,
+        "pp_tps": 1482.985435167204,
+        "tg_tps": 27.967397881535124,
+        "candidate_pp_samples": [
+          1483.4560092901895,
+          1482.5148610442186
+        ],
+        "historical_pp_samples": [
+          1418.2781885478678,
+          1412.3020059906694
+        ],
+        "same_window_historical_pp_delta_percent": 4.783142200213941
+      }
+    ],
+    "strong_closure_sha256": "0f52b24a0d32478991c1aec2c151045bd930d492d9e2c8926cfe698e537f097f",
+    "release_sha256": "c65110a935c64e9f38f30cf7aa22a6f2f5d94883340186c232b5199d97bc9b49",
+    "external_exit_code": 0,
+    "owner_waived_original_locks": true,
+    "future_grant": false,
+    "limits": "No acceleration is attributed to HTTP headers or retention. Historical reference has pre-existing different outputs; current IDs and full PP/TG logit hashes match accepted current-source arms. One6K candidate and the6K historical controls vary; this is not proof of zero regression. Both8K candidates return to the preceding accepted range; root cause of earlier throughput variation remains unestablished. Cache-off throughput does not qualify original-weight cache restore or model quality."
+  },
+  "future_grant": false,
+  "source_commit": "547c81f8a9b5db8fb55418bfdcb6b97df9e97e02",
+  "protected_pending_check": {
+    "path": "evidence/refactor-http-headers-20261015/protected-pending-check.json",
+    "sha256": "0cd19d8a443702412d34939bae9aa904973d2a3bccb85924c0542168d65c61b9",
+    "unchanged_paths": 68
+  },
+  "merge": "pending local develop integration of this accepted functional slice; no publication"
+}

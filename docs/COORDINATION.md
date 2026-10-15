@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## Native text tokenizer window closed — October15,2026
+
+`lie-refactor-client-parity-tokenizer-20261015-r2`, frozen plan
+`206096b05d79bc5c6c4af5a6eddd93d15412fc9661f797a65c62bcc900544284`,
+passed all three original Qwen text/reasoning/MTP comparisons and independent
+review;69 collected artifact hashes verify. Strong
+`9b47995a1f3243ad539277e032d6cbfe3efc5ca16fde544dc5e901354d1e4581`;
+release `bfd6893c7b23aaaa93d1a9e712361ebed32e36ca534ebfe51b00b34867bd80e7`.
+Two external scans show owned groups/KFD empty, ports free and model metadata
+unchanged. First TIME_WAIT bind refusal retained; unchanged verifier retry
+passed without inference replay. Five locks remain owner-waived. No owned job,
+lease, waiter, reservation or future grant remains. Earlier r1 catalog admission
+failure is preserved with its successful retirement/release/external check.
+
 
 ## Shared-client phase-end guard closed — October15,2026
 
