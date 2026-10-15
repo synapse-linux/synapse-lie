@@ -147,15 +147,41 @@ a GLM-only Low-mode retry passed. Both windows strongly closed, with 51 and 27
 verified artifacts respectively. This is no long-context/state/quality or
 throughput acceptance.
 
-**Next concrete action:** finish the remaining 3.3 feature evidence by following
-the existing 5.1–5.3 dependencies: shared state/codec ownership and supported
-cache, independent concurrency, MTP and vision paths. Preserve explicit GLM
-refusals and qualify supported Qwen paths; do not repeat the completed bounded
-text/choice witness without a relevant change. Reuse CPU acceptance. Benchmark only at
-this whole delivery's end using the unchanged historical reference, then merge
-the completed delivery locally. The earlier CPU checkpoint stays distinct from
-these original-weight functional runs; neither is a performance result or a
-develop merge.
+**Next concrete action:** host ownership work in 5.1/5.2/5.3 is now verified
+at its recorded scope, and the preserved GLM session split in5a.1 links both
+clients. Prepare the remaining original-model functional qualification as one
+bounded delivery check, using these exact remaining witnesses:
+
+- Qwen RAM cold/hot requests through bench and HTTP: identical physical IDs,
+  output IDs, finish, full-prefix hits and retired metadata. Retain the existing
+  state format, codec and cache policy; do not infer a hit from text alone.
+- Independent Qwen C2 users: distinguish them from `n=2` choices, preserve each
+  job's IDs/state and prove cancellation/held-loan peer progress. HTTP Chat and
+  direct physical-token inputs must represent the same normalized prompts.
+- Supported Qwen and GLM MTP: pin the actual predictor/build and compare target-
+  verified IDs, accepted/rejected drafts, rollback/frontiers and retirement.
+  Do not apply a Qwen predictor to GLM's embedded-predictor contract or turn
+  GLM's unsupported C2/prefix-state/vision modes into implicit fallbacks.
+- Qwen vision: pin original projector, encoded images/order/placement and the
+  expanded physical positions; compare current clients and semantic state.
+  Reuse the verified GLM refusal and host close/error cases. Historical image
+  results are reference evidence, not current-build qualification.
+- Durable state: reuse unchanged source-bound CPU/phase4 evidence where it
+  actually applies; fill the missing matched HTTP/bench cold/restart witness.
+  Any heavyweight SSD identity/hash work needs its own explicit frozen scope.
+- Selected GLM session split: qualify reached prefill/decode/MTP paths against
+  the retained pre-split control. Do not substitute archive linkage or mock
+  session results for original-weight preservation.
+
+A read-only preparation at `evidence/refactor-feature-qualification-20261015/read-only-preparation.json`
+finds the registry still at the last GLM-client release, empty KFD, and existing
+Qwen Q2/GLM Q2/projector/predictor files. Only stat metadata was read; no model
+hash, GPU context, stage or admission occurred. This is not a reserved window.
+A frozen functional plan still needs fresh live checks before stage. Source is
+`29bf8b82`; no new original-model acceptance is claimed. After these remaining
+functional gates, run the unchanged historical Q2 corpus-walk-v2 2/4/6/8K guard
+once at whole-delivery end, then merge the accepted delivery locally. Keep the
+broader Gufo numerical/model/session retirement in5a.2/6 and preserve N1/N2.
 
 Acceptance correction: making an attention algorithm repair a prerequisite
 for the owner split mixed two scopes. Matching current-source IDs and logit
@@ -386,9 +412,11 @@ focused checks, original-model qualification and merge status remain distinct.
   finish, counters and retired metadata. GLM's supported Low/default template
   is explicit; thinking OFF and tool/assistant history remain refused.
   Keep model results separate; choices do not establish independent users.
-  Reuse these witnesses where source and scope match. Follow the existing
-  5.1–5.3 implementation dependencies for missing cache/MTP/vision/state
-  acceptance; never substitute bounded text or CPU fixtures for those features.
+  Reuse these witnesses where source and scope match. The
+  5.1–5.3 ownership checks are now source/host verified at their recorded
+  scope; the explicit current-delivery witness list above is the next action.
+  Never substitute bounded text or CPU fixtures for original cache/MTP/vision/
+  state acceptance, and do not repeat completed text/choice checks unchanged.
 
 ### 5 / 5a — shared features and owned execution
 
