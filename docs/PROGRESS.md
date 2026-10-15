@@ -2,6 +2,36 @@
 
 # Development progress
 
+## HTTP lifecycle and matched client normalization — October 15, 2026
+
+The current refactoring branch has verified the HTTP interface/lifecycle
+subitems 1.1/2.1, reconciled 2.2's NUL-free internal comment and aligned frontend
+normalization under 3.2. The choice poll callback stays private to transport;
+no parser, event loop or job owner was added. YAML now accepts zero cache
+thresholds already supported by core/CLI, and the bench changes the shared
+generation ceiling only for explicit `--tg`. Resolved configuration reports
+the cache thresholds and flags. These two frontend behavior corrections are
+separate from the mechanical HTTP extraction.
+
+Matched CPU-only bench/server cases compare complete physical prompt IDs,
+output IDs, finish, retired metadata and prefill/cache counts for text, two
+choices, Unicode/spaced tool-result history, active reasoning and PNG image
+mapping. A live background Responses fixture now opens two replay observers
+with different cursors, drops one and verifies one terminal for the other,
+preserved metadata/output and a consistent later replay. Seven distinct
+updated checks pass in normal and ASan/UBSan builds; the existing 11 HTTP
+checks are reused for the remaining ownership matrix. LeakSanitizer stays
+disabled under ptrace. The pre-change zero-threshold test failure (exit8) and
+preliminary run are retained with their actual scope.
+
+The [checkpoint](development/validation/refactor-client-parity-2026-10-15.json)
+binds source hashes and command exits. All 68 protected pending paths remain
+unchanged; the parser, NUL/schema rejection tests, semantic retirement and
+historical corpus-walk implementation are preserved. Original-weight matched
+Qwen/GLM clients remain 3.1/3.3, with supported cache/MTP/vision evidence under
+5.1–5.3. No original-model run, performance result or develop merge is claimed
+for this checkpoint. The whole 1/2/3 delivery remains open.
+
 ## Owner turns read a compact internal core view — October 15, 2026
 
 The C17 prefill owner and decode planner previously copied the full public

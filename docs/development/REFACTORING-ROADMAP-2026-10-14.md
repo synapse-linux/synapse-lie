@@ -127,12 +127,24 @@ the [HTTP checkpoint](validation/refactor-http-lifecycle-2026-10-15.json)
 binds the source and actual command exits. ASan/UBSan remains enabled with
 LeakSanitizer disabled under ptrace. No GPU or benchmark was run.
 
-**Next concrete action:** finish the 1.1 dependency/HTTP contract review and
-record the exact 2.1 lifecycle coverage before marking either item accepted.
-Then reconcile 2.2 without widening decoded-NUL acceptance, and complete
-3.1–3.3 normalization and matched-client coverage. Reuse completed core
-acceptance. Benchmark only at this whole delivery's end using the unchanged
-historical reference. No numerical change or GPU run belongs to this checkpoint.
+The subsequent [client checkpoint](validation/refactor-client-parity-2026-10-15.json)
+finishes the 1.1 include/owner review, records the concrete 2.1 lifecycle cases
+in the HTTP contract and reconciles 2.2's NUL-free comment without parser changes.
+The choice poll callback is transport-private. Shared profile resolution now
+accepts the core's zero cache thresholds and reports them; only explicit bench
+`--tg` overrides the shared generation ceiling. These are frontend normalization
+corrections, not numerical changes. Synthetic matched-client checks compare
+physical/output IDs, finish and retired metadata for text, two choices, Unicode
+tool history, active reasoning and image mapping. Simultaneous live replay
+observers retain distinct cursors/options and survive one observer's disconnect.
+
+**Next concrete action:** qualify matched original-weight bench/server requests
+for Qwen Halo and GLM under 3.1/3.3, preserving supported/refused capabilities in
+the feature matrix. Missing cache/MTP/vision model evidence belongs to5.1–5.3
+and stays explicitly open. Reuse completed CPU acceptance. Benchmark only at
+this whole delivery's end using the unchanged historical reference, then merge
+the completed delivery locally. No original-model run, performance claim or
+develop merge belongs to the client checkpoint itself.
 
 Acceptance correction: making an attention algorithm repair a prerequisite
 for the owner split mixed two scopes. Matching current-source IDs and logit
@@ -271,7 +283,7 @@ focused checks, original-model qualification and merge status remain distinct.
 
 ### 1 / 2 / 3 — shared clients and HTTP
 
-- **1.1 — local code / qualification pending:** finish the private HTTP
+- **1.1 — source verified / integration pending:** finish the private HTTP
   interfaces around `request_lifecycle.c`, `stored_lifecycle.h`, transport and
   `telemetry*.c`. Separate OpenAI wire projection, Actuator and socket ownership.
   Exit: narrow dependencies and unchanged status, headers, JSON, SSE and query
@@ -279,23 +291,32 @@ focused checks, original-model qualification and merge status remain distinct.
   Implemented locally: connection transport extraction, one response/error
   declaration owner, stored transport/header split and detailed telemetry
   extraction. Focused normal and ASan/UBSan HTTP checks each pass 11/11.
-  Remaining: audit the new includes and borrowed views against the lifecycle
-  document; verify response/metric ordering and startup/shutdown compatibility;
-  use the retained normal-build and source-preservation receipts. Broader
-  1/2/3 delivery acceptance and integration are still pending.
-- **2.1 — local code / qualification pending:** complete the pending-write,
+  The include audit is complete: only five transport/bootstrap/diagnostic
+  sources see the connection layout; route/lifecycle/pump contracts expose no
+  libuv types, except the explicitly transport-facing stored handle view.
+  OpenAI routes use llhttp method constants but own no parser. The choice poll
+  callback is private to its registering transport module. Byte-preserved
+  parser/transport and telemetry helpers plus HTTP protocol/lifetime checks
+  retain status/header/JSON/SSE/query, metrics and shutdown compatibility.
+  Remaining: whole 1/2/3 model acceptance, delivery-end guard and integration;
+  do not repeat the completed source/interface audit without a relevant change.
+- **2.1 — source verified / integration pending:** complete the pending-write,
   replay, cancellation and terminal matrix for Chat/Responses, single and
   multiple choices. Reuse core event loans and output credit. Exit: one release
   per loan, one semantic terminal after retirement, no hidden close errors.
   Implemented locally: replay options are observer-owned. The new transport
   fixture observes actual uv_write callbacks and loan retention/release, plus
   synchronous refusal and duplicate-close handling; its sanitizer check passes.
-  Remaining: map existing cases to Chat/Responses, streaming/buffered output,
-  one/multiple choices, replay, foreground/background cancellation and shutdown.
-  Add only missing cases, especially simultaneous replay observers and
-  exactly-once terminal after retirement. Do not mistake TCP queue bytes for
-  evidence that a libuv callback is still pending.
-- **2.2 — local code / scope review pending:** the protected source worktree's
+  The [HTTP lifecycle contract](HTTP-REQUEST-LIFECYCLE.md) now maps those cases
+  to their actual tests and shared source. The missing two-observer replay case
+  passes in normal and ASan/UBSan builds: independent cursors, one disconnect,
+  one final terminal for the survivor and unchanged retained metadata/output.
+  Existing streaming/buffered choice, invalid-output, cancellation and shutdown
+  cases are reused. Responses has no multi-choice mode. TURN_END waits for
+  retired metadata in the shared semantic stream.
+  Remaining: whole 1/2/3 model acceptance and integration. Pending-write evidence
+  remains the actual libuv callback fixture, not TCP queue-byte observation.
+- **2.2 — source verified / integration pending:** the protected source worktree's
   `output_json.c` and `test_core_events.c` contain an uncommitted decoded-NUL
   behavior change. It was intentionally excluded from the owner commit. The
   integration review found that `output_json.h` describes embedded NUL bytes,
@@ -305,39 +326,52 @@ focused checks, original-model qualification and merge status remain distinct.
   actual existing behavior for gate 4. Reconcile this documented contract and
   the separate `schema_text_policy.h` admission guard under 2.2; do not silently
   widen protocol acceptance during extraction.
-  Remaining: align the internal header comment with the parser, schema guard
-  and public ABI; preserve the current NUL-free contract and rejection tests.
-  Record the protected acceptance-changing patch as excluded. A future decision
-  to accept embedded NUL needs a separate semantic change, not a source move.
-- **3.1 — open:** finish the [client feature matrix](BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md).
+  The internal header now matches the parser, schema guard and public ABI.
+  Both original parser sources and NUL/schema rejection assertions are unchanged;
+  `core-semantic-events` passes normal and sanitizer checks. The protected
+  acceptance-changing patch remains excluded. Remaining: whole delivery
+  integration. Embedded-NUL acceptance needs a separate semantic decision.
+- **3.1 — local code / qualification pending:** finish the [client feature matrix](BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md).
   `--suite core` uses the common core; the current corpus walk still calls the
   executor directly. Keep the historical performance protocol authoritative
   while making product features available through one core. Exit: explicit
   path identity, matching physical/output IDs and state for matched requests.
-  Remaining: name raw-ID executor walk versus common-core Chat paths in every
-  result; use the existing debug witness to compare normalized physical IDs,
-  output IDs, finish reason and state under matched inputs. Keep corpus-walk-v2
+  Synthetic matched Chat now compares complete physical/output IDs, finish,
+  prefill/cache counts and retired metadata using the existing debug witness,
+  including both choices. No new product instrumentation was needed.
+  Remaining: original-weight matched requests and state evidence for Qwen/GLM;
+  name raw-ID executor walk versus common-core Chat paths in every result.
+  Keep corpus-walk-v2
   and its saved historical binary as the performance reference; replacing that
   protocol is not part of unifying product feature ownership.
-- **3.2 — local code / qualification pending:** shared profile/CLI changes and
+- **3.2 — source verified / integration pending:** shared profile/CLI changes and
   `tools/core-bench.c` must preserve zero-valued cache thresholds, request TG
   versus generation-policy limits, tools, reasoning and image inputs. Exit:
   bench/server normalize identical requests identically, with explicit refusals
   for unsupported capabilities.
-  Remaining: review only the profile/CLI normalization hunks and the explicit
-  TG override in core-bench; do not import its unrelated probe rewrites. Check
-  zero-valued cache thresholds, request token budget versus generation-policy
-  cap, tool/reasoning history and image inputs through both frontends. Document
-  any observable correction separately from mechanical extraction.
+  Selected normalization changes pass matched frontend checks: zero-valued
+  YAML/CLI thresholds and flags, explicit output ceiling override, request
+  over-budget refusal, Unicode/spaced tool-result history, active reasoning
+  and decoded-image physical mapping. The existing YAML upper bounds and CLI
+  ranges are preserved. Bench help now describes the already implemented image
+  path. Request/default policy divergence and YAML-only positive rejection are
+  recorded corrections; parser, sampling and numerical algorithms are unchanged.
+  The unrelated protected probe rewrites remain excluded.
+  Remaining: shared delivery original-model acceptance and integration; do not
+  generalize synthetic image mapping to original vision qualification.
 - **3.3 — open:** close model evidence separately for text, multiple choices
   versus independent users, cache/SSD restore, MTP and vision. Existing CPU
   fixtures and a bounded Qwen Chat counts/text witness do not establish all
   these paths. Record each feature's supported model and exact covered scope;
   do not rerun unrelated completed fixtures to inflate coverage.
   Remaining: fill each feature-matrix row with the exact provider, client path,
-  supported/refused status and evidence. Keep Qwen and GLM results separate;
-  multiple choices do not establish independent-user concurrency. Reuse retained
-  model witnesses where source and scope still match. Attach missing cache/MTP/
+  supported/refused status and evidence where original-model receipts are
+  missing. The matrix now records actual source support: GLM admits C1 greedy
+  text, refuses serialized state/vision/tools and gates MTP on its embedded
+  predictor/build; Qwen's optional predictor/projector paths remain separate.
+  Keep model results separate; multiple choices do not establish independent
+  users. Reuse retained witnesses only where source and scope match. Qualify
+  matched Qwen/GLM text first, then attach the missing supported cache/MTP/
   vision evidence to 5.1–5.3; never substitute text-only or CPU fixtures.
 
 ### 5 / 5a — shared features and owned execution

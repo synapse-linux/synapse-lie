@@ -1,0 +1,432 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-client-checkpoint.v1",
+  "source_base": "44012e0692c76a0ca36f1139c11e64f479f8d702",
+  "branch": "feature/core-owner-phase4-integration",
+  "items": [
+    "1.1",
+    "2.1",
+    "2.2",
+    "3.1",
+    "3.2",
+    "3.3"
+  ],
+  "status": "HTTP interfaces/lifecycle and frontend normalization verified; original-model client qualification and whole-delivery integration pending",
+  "source_files": [
+    {
+      "path": "src/config/cli.c",
+      "sha256": "46603f77428297a484a82791e290a05249eec4999ae5ef127f2b54b9c5a7fc2d"
+    },
+    {
+      "path": "src/config/profile.c",
+      "sha256": "710724efb1e418c7a8fcf955c6508c8b9046d0d2921677d6eb48bfeb18967342"
+    },
+    {
+      "path": "src/core_events.c",
+      "sha256": "6287b308cb65fce7ddf583ed49a0f7d4f6bf08f74f82db86549a0f653b72fbf1"
+    },
+    {
+      "path": "src/core_retire.c",
+      "sha256": "c24870765176019d8f6dd4bf739194efce7a0819bee45a848237dd15b5bf40b3"
+    },
+    {
+      "path": "src/http/connection_transport.c",
+      "sha256": "cf3f34cb445b7e847b4902155a13c1a75b5b4bf5f79ee6b9c4f78c92984416d5"
+    },
+    {
+      "path": "src/http/debug_witness.c",
+      "sha256": "2046c4caaf772d647229fd5b4d86ce62a1bbd8c05702fa218417495c46103666"
+    },
+    {
+      "path": "src/http/event_delivery.c",
+      "sha256": "ff4b86b7a9fc48b33e0dde8cc0cdf28379188d7c4c4def92c78d76acd3159087"
+    },
+    {
+      "path": "src/http/openai_choices.h",
+      "sha256": "835cb14832cb2a159064070956160da3f06b96ae3be1cfa6daecdfcd85a5e19f"
+    },
+    {
+      "path": "src/http/request_lifecycle.c",
+      "sha256": "fbe51434d209289ddef8f1d2a250600c0b08bde243a56a7d1706063cb3f9dfcd"
+    },
+    {
+      "path": "src/http/request_transport.c",
+      "sha256": "13d0ca0449f0a05c6802831a31755a95d78236257b33463b5ab5b31f358581b5"
+    },
+    {
+      "path": "src/http/server_views.c",
+      "sha256": "aa3e78ce4ab7d91560ae40c7d59d8fbf6ddefa646f931f84c33bdc4a809a276d"
+    },
+    {
+      "path": "src/http/stored_lifecycle.c",
+      "sha256": "4e5884328cc54ac99fc76672af732e8f03529fe813f104b4ec4b1e570bf3210e"
+    },
+    {
+      "path": "src/output_json.c",
+      "sha256": "345a73897b6605625e11e45deea043b224bed69e3888e82ffb905a978cdef914"
+    },
+    {
+      "path": "src/output_json.h",
+      "sha256": "69277f9e40b54e11679f2470145c2542c8b031e3847ad6f41734bb925cfe93d4"
+    },
+    {
+      "path": "src/schema_text_policy.h",
+      "sha256": "c62145b3059fd15b7cccc87584f6b74c602e5a9147b1f402486b53148c696972"
+    },
+    {
+      "path": "src/server.c",
+      "sha256": "b7b29d3e8b084d3c5f8212a685385d21a12029e3b010c3a9126a9a5b6d1eaa61"
+    },
+    {
+      "path": "tests/test_core_events.c",
+      "sha256": "92df434429019d313b9648424008b263604276a2d1bca4e697b9296da70fd58b"
+    },
+    {
+      "path": "tests/test_event_http.c",
+      "sha256": "62421f5676cf0d63a518c1cac8a5f3ecc62efccb5db55f7049b54366fc6a70d4"
+    },
+    {
+      "path": "tests/test_http_write_lifetime.c",
+      "sha256": "fa58e3d013e7346105768016563471ec57c019289786e86fd593f2edd862f73e"
+    },
+    {
+      "path": "tests/test_model_config_frontends.py",
+      "sha256": "ef844732f51934598f7aaaa76fd51341f059b7f0b4a3f3d85a81e99ff7ab37fe"
+    },
+    {
+      "path": "tests/test_openai_http.c",
+      "sha256": "3aa2d1ac42f8ccce7ba43e4e73d6f407de2c8e726af3ea226509e251eefed397"
+    },
+    {
+      "path": "tests/test_responses_http.py",
+      "sha256": "37d8ada4da2a70b3bdb450885741018e89f42f9e5bd88b2f1579fef6e3e9c2be"
+    },
+    {
+      "path": "tools/core-bench.c",
+      "sha256": "b837d979f8fe35eea642f5f509b645052b59f3b6d59c0c42152fe70ed766959e"
+    },
+    {
+      "path": "tools/state-bench.c",
+      "sha256": "10b929bdaa2125c42e18009bd2a9d53241373dc0cc199e080257eaab306c3e75"
+    },
+    {
+      "path": "tools/walk-bench.inc",
+      "sha256": "dc254a7fcc9acbe897b922239ee88379cf79bce8c43c24060ce61ccbae9bee5f"
+    }
+  ],
+  "commands": [
+    {
+      "name": "build-asan",
+      "receipt": "evidence/refactor-client-parity-20261015/build-asan/result.json",
+      "sha256": "483cb437df2e743f762f1ba171a14c7c78bd39932fb63236fb727464c241e099",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-synthetic-server",
+        "test-steered-lie-bench",
+        "test-model-config",
+        "test-core-events",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "build-asan-final",
+      "receipt": "evidence/refactor-client-parity-20261015/build-asan-final/result.json",
+      "sha256": "6b6fb986542c29dd3ef60da96462c0148176d55915452dc954556898b9b1dcd1",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-synthetic-server",
+        "test-steered-lie-bench",
+        "test-synthetic-lie-bench",
+        "test-openai-http",
+        "test-event-http",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "build-asan-r2",
+      "receipt": "evidence/refactor-client-parity-20261015/build-asan-r2/result.json",
+      "sha256": "b394a5eebb07e275356ee858fabb8b6caa6ebe9f547515383f5c24bcb104056c",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-synthetic-server",
+        "test-steered-lie-bench",
+        "test-model-config",
+        "test-core-events",
+        "test-synthetic-lie-bench",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "build-normal",
+      "receipt": "evidence/refactor-client-parity-20261015/build-normal/result.json",
+      "sha256": "cbda576533e8bac3137f79338c11a9c88aa1b21de2fc6ac8d42694e1727a27af",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-synthetic-server",
+        "test-steered-lie-bench",
+        "test-model-config",
+        "test-core-events",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "build-normal-final",
+      "receipt": "evidence/refactor-client-parity-20261015/build-normal-final/result.json",
+      "sha256": "e52161fb9ed28f04cc3146c0273ecc70150f0e1be5aed9e72f413a60cb6d7340",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-synthetic-server",
+        "test-steered-lie-bench",
+        "test-synthetic-lie-bench",
+        "test-openai-http",
+        "test-event-http",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "build-normal-r2",
+      "receipt": "evidence/refactor-client-parity-20261015/build-normal-r2/result.json",
+      "sha256": "b7474ecf36c0cc796b58f8f4fff9bea77d157e127b111ce92473d4d86fabda22",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-synthetic-server",
+        "test-steered-lie-bench",
+        "test-model-config",
+        "test-core-events",
+        "test-synthetic-lie-bench",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "config-before",
+      "receipt": "evidence/refactor-client-parity-20261015/config-before/result.json",
+      "sha256": "563ea2abcc8dc75f627353e0b2de44ce9d36fee30e339d89a6592a006bd6ef7b",
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^model-config-frontend-parity$"
+      ]
+    },
+    {
+      "name": "ctest-asan-choice-lifecycle",
+      "receipt": "evidence/refactor-client-parity-20261015/ctest-asan-choice-lifecycle/result.json",
+      "sha256": "bf0bebc9255087747dfe13c2d3bca560479b20556a9df05a46fb9cd27a5c8554",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(openai-generation-state-http|semantic-http-contract)$"
+      ]
+    },
+    {
+      "name": "ctest-asan-features",
+      "receipt": "evidence/refactor-client-parity-20261015/ctest-asan-features/result.json",
+      "sha256": "7e9c72e86c3da2440cb1c3ad0e771cb8f1039a6e160280c4cbe81ae3da1312bf",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^model-config-frontend-parity$"
+      ]
+    },
+    {
+      "name": "ctest-asan-final",
+      "receipt": "evidence/refactor-client-parity-20261015/ctest-asan-final/result.json",
+      "sha256": "032c81e170677b475181484be33cd29265372c8270ec516a06537de6d23862d3",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(model-config-frontend-parity|yaml-model-profile-resolution|core-semantic-events|http-responses-synthetic|native-benchmark-contract)$"
+      ]
+    },
+    {
+      "name": "ctest-normal",
+      "receipt": "evidence/refactor-client-parity-20261015/ctest-normal/result.json",
+      "sha256": "e1a6ea68cc75ee6443e6ffdd09218a6b224bad6701f4aee456c45a20dc5344e0",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(model-config-frontend-parity|yaml-model-profile-resolution|core-semantic-events|http-responses-synthetic)$"
+      ]
+    },
+    {
+      "name": "ctest-normal-choice-lifecycle",
+      "receipt": "evidence/refactor-client-parity-20261015/ctest-normal-choice-lifecycle/result.json",
+      "sha256": "da40e9ac3ce5c22047156f6ef44e4d01e773a2ad95330cf6a0979649acde39e6",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(openai-generation-state-http|semantic-http-contract)$"
+      ]
+    },
+    {
+      "name": "ctest-normal-features",
+      "receipt": "evidence/refactor-client-parity-20261015/ctest-normal-features/result.json",
+      "sha256": "05f5ce627dfcbb63d8fab711bbaeef620372e85b65300157108e14376b8b0b90",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^model-config-frontend-parity$"
+      ]
+    },
+    {
+      "name": "ctest-normal-final",
+      "receipt": "evidence/refactor-client-parity-20261015/ctest-normal-final/result.json",
+      "sha256": "778a25c50567d603df90fd687d40b5ba7791be377b480a1399809b187cdd5f15",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(model-config-frontend-parity|yaml-model-profile-resolution|core-semantic-events|http-responses-synthetic|native-benchmark-contract)$"
+      ]
+    }
+  ],
+  "reused_http_checkpoint": {
+    "path": "docs/development/validation/refactor-http-lifecycle-2026-10-15.json",
+    "sha256": "357ea40a03b8a5e40afd772cfd3854e7bc045fa1a68a715d81cd8aa830e6e6d5",
+    "normal_passed": 11,
+    "asan_ubsan_passed": 11
+  },
+  "source_review": {
+    "path": "evidence/refactor-client-parity-20261015/source-review.json",
+    "sha256": "931e2e71ae69af3e49e53f38b3f81da66e5b87e87ab55e266f13393514ddeed2"
+  },
+  "matched_synthetic_cases": [
+    "text C1",
+    "text n=2 choices",
+    "Unicode/spaced tool-result history",
+    "active reasoning",
+    "PNG image mapping with admitted synthetic projector"
+  ],
+  "matched_fields": [
+    "physical prompt IDs",
+    "output IDs",
+    "finish",
+    "retired metadata",
+    "prompt_tokens",
+    "output_tokens",
+    "cached_tokens",
+    "prefill_tokens",
+    "prefill_calls"
+  ],
+  "new_lifecycle_case": "Two simultaneous replay observers of one live background response: independent cursors, one disconnect, one survivor terminal and preserved stored metadata/output/final sequence.",
+  "verification": {
+    "distinct_updated_checks": 7,
+    "normal_passed": 7,
+    "asan_ubsan_passed": 7,
+    "leak_sanitizer": false,
+    "cpu_synthetic_only": true,
+    "original_model_run": false,
+    "performance_benchmark": false,
+    "numerical_source_changed": false,
+    "develop_merge": false
+  },
+  "retained_failures": [
+    {
+      "receipt": "evidence/refactor-client-parity-20261015/config-before/result.json",
+      "exit_code": 8,
+      "cause": "New zero-threshold parity assertion against pre-change binaries: YAML-only positive threshold rule."
+    }
+  ],
+  "superseded_checks": [
+    {
+      "receipt": "evidence/refactor-client-parity-20261015/ctest-normal/result.json",
+      "reason": "Preliminary run began before complete physical-ID and replay cases; superseded by final and feature checks."
+    }
+  ],
+  "observable_corrections": [
+    "YAML accepts the zero cache thresholds already valid in core/CLI; prior upper bounds unchanged.",
+    "Only explicit --tg replaces shared generation ceiling; default request TG does not replace model policy.",
+    "Resolved configuration includes cache thresholds and text-prefix/finish-capture flags."
+  ],
+  "limits": [
+    "No original-model numerical, feature, quality or throughput claim.",
+    "Original-weight matched Qwen/GLM client witnesses remain under3.1/3.3; supported cache/MTP/vision evidence remains5.1-5.3.",
+    "No full phase closure or develop merge.",
+    "Embedded-NUL acceptance-changing protected patch and unrelated probe rewrites remain excluded.",
+    "Historical corpus-walk-v2 and reference binary are preserved; performance check occurs at the completed delivery boundary."
+  ],
+  "remaining_ledger": "docs/development/REFACTORING-ROADMAP-2026-10-14.md",
+  "audit_setup_failure": {
+    "receipt": "evidence/refactor-client-parity-20261015/source-review-first-attempt.json",
+    "sha256": "4bc28abb456db403e8cdb86f9af4cd204c5249bef86955119de224fab3f8ab9b",
+    "exit_code": 1
+  }
+}

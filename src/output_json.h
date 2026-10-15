@@ -14,7 +14,9 @@ typedef enum {
 typedef struct oj_node {
   oj_type type;
   char *string;
-  /* Decoded UTF-8, including embedded NUL; trailing NUL is convenience only. */
+  /* Decoded NUL-free UTF-8. string_bytes excludes the trailing NUL.
+   * oj_parse rejects U+0000 in values and object keys, matching semantic
+   * output/history and the schema_text_policy.h admission guard. */
   size_t string_bytes;
   double number;
   bool boolean;

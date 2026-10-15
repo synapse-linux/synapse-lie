@@ -172,5 +172,26 @@ and JSON field order. `telemetry.c` still owns metric registration and the
 overall Actuator projection; no second metric state or collection loop exists.
 The `http-write-lifetime` CPU fixture uses real private-loopback libuv writes
 and core event loans to observe pending callbacks, close, write refusal and
-replay-options isolation. These are focused lifetime checks; the broader
-Chat/Responses/client matrix remains tracked in the canonical roadmap.
+replay-options isolation. The choice poll callback is private to
+`request_transport.c`; the OpenAI choice header exposes no libuv type. OpenAI
+routes still use llhttp's method constants, without owning a parser.
+
+The current acceptance mapping reuses the retained HTTP checkpoint and adds
+the missing simultaneous-observer check. It does not require a new lifecycle
+manager or a Cartesian repetition of every feature in every transport mode.
+
+| Lifecycle boundary | Existing or added acceptance |
+| --- | --- |
+| Pending write, credit and final free | `http-write-lifetime`: real uv_write callback outstanding, loan retained across close, duplicate close, synchronous failure and rejected second write. |
+| Chat/Responses buffered and streamed output | `semantic-http-contract`: valid/invalid tool output, one semantic terminal, Chat DONE order and no later data; `http-responses-synthetic`: contiguous Responses sequence and retained replay. |
+| Multiple choices | `openai-generation-state-http`: three buffered choices, stored choices, three streamed finishes plus one usage/DONE; `semantic-http-contract`: streamed multi-choice tool failure; `stored-admission-http`: record/choices attachment and rollback. Responses exposes one choice; it has no `n`-choice mode. |
+| Foreground and background disconnect | `openai-generation-state-http`: foreground disconnect cancels and retires once, then a fresh request succeeds; abandoned background stream continues under the retained consumer's credit. |
+| Replay observers | `http-responses-synthetic`: two observers of one live background response use distinct cursors, one disconnects, the other reaches one terminal, metadata/output remain intact, later replay has the same final sequence. `http-write-lifetime` also checks nested option-copy isolation. |
+| Cancellation and shutdown | `openai-generation-state-http`: idempotent background cancellation and foreground-cancel refusal without record loss; `http-synthetic`: slow/drop/deadline cases and shutdown with live work. `http-protocol-routes` preserves model-close failure as process exit1. |
+| Terminal after owner retirement | `core-semantic-events` and shared source: `core_retire.c` publishes retired metadata after resource cleanup; `core_events.c` waits for that metadata before its single TURN_END. Matched-client witnesses also require retired metadata and complete physical IDs. |
+
+The [client checkpoint](validation/refactor-client-parity-2026-10-15.json)
+records source hashes, actual normal/sanitizer exits and reused evidence.
+These are CPU synthetic lifecycle and normalization results. Original-model
+client/feature qualification, delivery-end performance and develop integration
+remain in the canonical roadmap.

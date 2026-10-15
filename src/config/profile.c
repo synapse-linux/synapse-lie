@@ -36,12 +36,8 @@ static int parse_cache_policy(yaml_document_t *document, yaml_node_t *node,
         if (present < 0) return -1;
         if (present) *fields[i].value = (uint32_t)value;
     }
-    if (!policy.min_tokens || !policy.cold_max_tokens ||
-        !policy.continued_interval_tokens || !policy.boundary_align_tokens) {
-        lie_config_set_error(error, error_capacity,
-                  "kv_cache.policy token thresholds must be positive (except boundary_trim_tokens)");
-        return -1;
-    }
+    /* Zero is part of the core policy, including disabled alignment and
+     * continued capture. Do not impose a YAML-only positive-value rule. */
     profile->cache_policy = policy;
     profile->cache_policy_set = true;
     return 0;

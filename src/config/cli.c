@@ -81,12 +81,21 @@ int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
     NUMBER("rope_profile", core->rope_profile);
     NUMBER("mtp_draft_tokens", core->mtp_draft_tokens);
     NUMBER("prefix_cache_bytes", core->prefix_cache_bytes);
+    NUMBER("cache_min_tokens", core->cache_policy.min_tokens);
+    NUMBER("cache_cold_max_tokens", core->cache_policy.cold_max_tokens);
+    NUMBER("cache_continued_interval_tokens", core->cache_policy.continued_interval_tokens);
+    NUMBER("cache_boundary_trim_tokens", core->cache_policy.boundary_trim_tokens);
+    NUMBER("cache_boundary_align_tokens", core->cache_policy.boundary_align_tokens);
     NUMBER("prefill_capacity_tokens", prefill->capacity_tokens);
     NUMBER("max_output_tokens", generation->max_output_tokens);
     NUMBER("thinking_mode", generation->reasoning.mode);
     NUMBER("reasoning_budget", generation->reasoning.budget_tokens);
     json_object_object_add(root, "cache_enabled",
                            json_object_new_boolean(core->cache_policy.enabled));
+    json_object_object_add(root, "cache_text_prefix",
+                           json_object_new_boolean(core->cache_policy.text_prefix));
+    json_object_object_add(root, "cache_capture_finish",
+                           json_object_new_boolean(core->cache_policy.capture_finish));
 #undef STRING
 #undef NUMBER
     const char *json = json_object_to_json_string_ext(root, JSON_C_TO_STRING_PLAIN);

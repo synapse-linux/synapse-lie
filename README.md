@@ -25,12 +25,17 @@ The server and canonical core bench now share an explicit
 default.
 Both clients also treat a provider model-close error reported by the stopped
 core as a failed process exit; the native core bench records a failed terminal.
-The direct core bench accepts `--chat-file` for text-only OpenAI Chat requests.
+The direct core bench accepts `--chat-file` for OpenAI text/tool Chat requests
+and data-URL images with an admitted vision model.
 It uses the server's C parser, Chat-to-core conversion and multi-choice
 admission for `n=2..8`, with a reproducible seed required for sampling.
 Reports identify this single-request cohort
 separately from independent `--users` and from raw text or physical tokens.
 Chat `max_tokens` must fit the configured generation ceiling, as on the server.
+Only an explicit `--tg` overrides that shared ceiling. The synthetic
+bench/server contract compares physical prompt IDs, output IDs, finish and
+retirement for text, choices, tool history, reasoning and image mapping;
+original-model feature parity remains separately tracked in the roadmap.
 OpenAI model list and detail responses share one protocol projection.
 Stored-response objects, tool-call JSON, request options and live JSON/SSE
 decoration now share a dedicated OpenAI wire module; libuv transport stays in
