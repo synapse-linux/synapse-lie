@@ -11,8 +11,14 @@ math(EXPR length "${end}-${begin}")
 string(SUBSTRING "${recipe}" ${begin} ${length} declarations)
 file(MAKE_DIRECTORY "${OUTPUT}")
 file(WRITE "${OUTPUT}/source-list.cmake" "${declarations}")
-set(LIE_ROOT "${SOURCE}")
-set(GUFO_SOURCE "${SOURCE}/.deps/gufo-f783fedb")
+# Source properties are configure-time commands. Evaluate the declarations in
+# a language-free project, so existing properties are accepted without probing
+# a compiler or GPU and without weakening the source-path assertions.
+file(WRITE "${OUTPUT}/CMakeLists.txt" [=[
+cmake_minimum_required(VERSION 3.21)
+project(lie_provider_source_paths LANGUAGES NONE)
+set(GUFO_SOURCE "${LIE_ROOT}/.deps/gufo-f783fedb")
+set(OUTPUT "${CMAKE_CURRENT_SOURCE_DIR}")
 include("${OUTPUT}/source-list.cmake")
 set(checked 0)
 foreach(path IN LISTS CORE)
@@ -27,3 +33,10 @@ foreach(path IN LISTS CORE)
   math(EXPR checked "${checked}+1")
 endforeach()
 message(STATUS "Validated ${checked} provider source paths; HOST-NO-GPU-BUILD")
+]=])
+execute_process(COMMAND "${CMAKE_COMMAND}" -S "${OUTPUT}" -B "${OUTPUT}/build"
+  "-DLIE_ROOT=${SOURCE}" RESULT_VARIABLE code OUTPUT_VARIABLE output ERROR_VARIABLE errors)
+if(NOT code EQUAL 0)
+  message(FATAL_ERROR "Provider source-path configuration failed (${code}):\n${output}${errors}")
+endif()
+message(STATUS "${output}")

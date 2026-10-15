@@ -43,6 +43,14 @@ def validate_plan(plan):
                 if separator + 1 >= len(argv) or argv[separator + 1] not in staged:
                     raise ValueError(f"{tag}: profiler target must be a staged executable")
                 executable = argv[separator + 1]
+            if (group == "commands" and
+                    plan.get("schema") == "synapse-lie.glm53-phase-e-integrated.v1" and
+                    executable == "python3"):
+                probe = plan.get("inputs", {}).get("http_probe", {}).get("staged_path")
+                if argv[:3] != ["python3", "-B", "candidate/http-probe.py"] or probe != argv[2]:
+                    raise ValueError(f"{tag}: HTTP probe must be the declared staged script")
+                executable = argv[2]
+                staged.add(probe)
             if executable not in staged:
                 raise ValueError(
                     f"{tag}: executable {executable!r} is not any declared staged_path "

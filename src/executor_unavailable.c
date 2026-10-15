@@ -2,11 +2,6 @@
 /* Link-time unavailable implementation. Never supplies model output. */
 #include "lie/executor.h"
 #include "lie/preparation.h"
-lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_error *e) {
-    (void)m; (void)out; (void)e;
-    /* Synchronous provider until the prepared-row binding is qualified. */
-    return LIE_UNSUPPORTED;
-}
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/activation_observer.h"
@@ -20,6 +15,7 @@ static lie_status unavailable(lie_error *e) {
     if (e) snprintf(e->message,sizeof(e->message),"This binary was built without the Gufo HIP adapter");
     return LIE_UNSUPPORTED;
 }
+lie_status lie_model_preparation(lie_model *m UNUSED,lie_preparation_api *out UNUSED,lie_error *e){return unavailable(e);}
 lie_status lie_sequence_terminal_token(lie_sequence *s UNUSED,int32_t *t UNUSED,lie_error *e) { return unavailable(e); }
 lie_status lie_model_get_reasoning_format(lie_model *m UNUSED,
     lie_reasoning_format *f UNUSED, lie_error *e) { return unavailable(e); }

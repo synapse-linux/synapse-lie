@@ -159,10 +159,132 @@ static void penalty_policy_snapshot(void) {
     assert(lie_core_submit(c,&r,&job)==3 && !job);
     stopped(c);
 }
+static void invalid_model_capabilities(void) {
+    const char *paths[]={":fixture-bad-info-abi:",":fixture-bad-info-context:",
+                         ":fixture-bad-info-vocab:",":fixture-bad-info-width:",
+                         ":fixture-bad-info-speculation:"};
+    lie_core_options options={.context=128,.chunk=4,.max_active=1};
+    fake_calls before=fake_calls_snapshot();
+    for(size_t i=0;i<sizeof(paths)/sizeof(paths[0]);++i){
+        options.model_path=paths[i];
+        lie_core *core=lie_core_create(&options);assert(core);
+        lie_core_info info=wait_state(core,LIE_FAILED);
+        assert(!strcmp(info.error,"invalid admitted model capabilities"));
+        lie_core_request request;lie_core_request_init(&request);
+        int32_t prompt[]={0,10,10,10};request.kind=LIE_INPUT_TOKENS;
+        request.tokens=prompt;request.token_count=4;request.max_tokens=1;
+        lie_job *job=NULL;
+        assert(lie_core_submit(core,&request,&job)!=LIE_OK && !job);
+        stopped(core);
+    }
+    assert(fake_calls_snapshot().create==before.create);
+}
+static void sequence_close_failure(void) {
+    lie_core_options options={.model_path=":fixture:",.context=128,
+                              .chunk=4,.max_active=1};
+    fake_close_fault(true);
+    lie_core *core=lie_core_create(&options);assert(core);
+    wait_state(core,LIE_READY);
+    lie_core_request request;lie_core_request_init(&request);
+    int32_t prompt[]={1,10,10,10};request.kind=LIE_INPUT_TOKENS;
+    request.tokens=prompt;request.token_count=4;request.max_tokens=1;
+    lie_job *job=NULL;
+    fake_barrier_arm_phase(FAKE_CLOSE);
+    assert(!lie_core_submit(core,&request,&job));
+    fake_barrier_wait();
+    lie_flow_event event=next(job);
+    assert(event.end==LIE_FLOW_ACTIVE&&event.tokens==1);
+    assert(lie_flow_release(lie_job_flow(job),event.ticket)==LIE_FLOW_OK);
+    assert(lie_flow_next(lie_job_flow(job),&event)==LIE_FLOW_WOULD_BLOCK);
+    fake_barrier_release();
+    event=next(job);
+    assert(event.end==LIE_FLOW_ERROR&&event.error_code==LIE_FINISH_BACKEND);
+    lie_job_info info;lie_job_snapshot(job,&info);
+    assert(info.retired&&info.finish==LIE_FINISH_BACKEND&&
+           !strcmp(info.error,"synthetic_sequence_close_failure"));
+    lie_core_info core_info=wait_state(core,LIE_FAILED);
+    assert(!strcmp(core_info.error,"synthetic_sequence_close_failure"));
+    lie_job_release(job);
+    fake_model_close_fault(true);
+    lie_core_stop(core);
+    core_info=wait_state(core,LIE_STOPPED);
+    assert(strstr(core_info.error,"synthetic_sequence_close_failure")&&
+           strstr(core_info.error,"synthetic_model_close_failure"));
+    lie_core_destroy(core);
+}
+static void model_close_failure(void) {
+    lie_core_options options={.model_path=":fixture:",.context=128,
+                              .chunk=4,.max_active=1};
+    lie_core *core=lie_core_create(&options);assert(core);
+    wait_state(core,LIE_READY);
+    fake_model_close_fault(true);
+    lie_core_stop(core);
+    lie_core_info info=wait_state(core,LIE_STOPPED);
+    assert(!strcmp(info.error,"synthetic_model_close_failure"));
+    lie_core_destroy(core);
+}
+static void kernel_plan_retirement(void) {
+    lie_core_options options={.model_path=":fixture:",.context=128,
+                              .chunk=4,.max_active=1};
+    const unsigned modes[]={1,2,3,4,8};
+    for(size_t k=0;k<sizeof(modes)/sizeof(modes[0]);++k){
+        const unsigned mode=modes[k];
+        fake_kernel_plan_fault(mode);
+        lie_core *core=lie_core_create(&options);assert(core);
+        wait_state(core,LIE_READY);
+        lie_kernel_plan_info plan;lie_kernel_plan_info_init(&plan);
+        assert(lie_core_kernel_plan_snapshot(core,&plan,NULL)==LIE_OK&&
+               plan.supported&&plan.count==1&&!plan.entries[0].dispatch_count);
+        lie_core_request request;lie_core_request_init(&request);
+        int32_t prompt[]={1,10,10,10};request.kind=LIE_INPUT_TOKENS;
+        request.tokens=prompt;request.token_count=4;request.max_tokens=1;
+        fake_barrier_arm_phase(FAKE_CLOSE);
+        lie_job *job=NULL;assert(!lie_core_submit(core,&request,&job));
+        fake_barrier_wait();
+        lie_flow_event event=next(job);
+        assert(event.end==LIE_FLOW_ACTIVE&&event.tokens==1);
+        assert(lie_flow_release(lie_job_flow(job),event.ticket)==LIE_FLOW_OK);
+        fake_barrier_release();
+        event=next(job);
+        assert(event.end==(mode==4?LIE_FLOW_COMPLETE:LIE_FLOW_ERROR));
+        lie_job_info info;lie_job_snapshot(job,&info);
+        assert(info.retired&&info.finish==(mode==4?LIE_FINISH_LENGTH:LIE_FINISH_BACKEND));
+        lie_core_info core_info;lie_core_snapshot(core,&core_info);
+        assert(core_info.state==(mode==4?LIE_READY:LIE_FAILED));
+        lie_kernel_plan_info_init(&plan);
+        assert(lie_core_kernel_plan_snapshot(core,&plan,NULL)==LIE_OK&&
+               plan.entries[0].dispatch_count==(mode==4?1u:0u));
+        lie_job_release(job);stopped(core);
+    }
+    fake_kernel_plan_fault(0);
+}
+static void kernel_plan_requires_identity(void) {
+    lie_core_options options={.model_path=":fixture:",.context=128,
+                              .chunk=4,.max_active=1};
+    const unsigned modes[]={5,6,7,9};
+    for(size_t k=0;k<sizeof(modes)/sizeof(modes[0]);++k){
+        const unsigned mode=modes[k];
+        fake_kernel_plan_fault(mode);
+        fake_calls before=fake_calls_snapshot();
+        lie_core *core=lie_core_create(&options);assert(core);
+        lie_core_info info=wait_state(core,LIE_FAILED);
+        const char *expected=mode>=7?"invalid admitted kernel launcher observation":
+                                       "invalid admitted kernel selection";
+        assert(!strncmp(info.error,expected,strlen(expected)));
+        assert(fake_calls_snapshot().create==before.create);
+        stopped(core);
+    }
+    fake_kernel_plan_fault(0);
+}
 int main(void) {
     penalty_policy_snapshot();
     eos_sequence_contract();
     automatic_output_budget();
+    invalid_model_capabilities();
+    sequence_close_failure();
+    model_close_failure();
+    kernel_plan_retirement();
+    kernel_plan_requires_identity();
     lie_core_options options={.model_path=":fixture:",.context=1024,.chunk=2,.max_active=2};
     lie_core *c=lie_core_create(&options);assert(c);wait_state(c,LIE_READY);
     lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;

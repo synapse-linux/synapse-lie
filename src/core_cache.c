@@ -202,11 +202,11 @@ static bool rebuild_prompt(lie_core *w, lie_job *j, const lie_state *state,
     return ok;
 }
 size_t lie_core_cache_steering_restore_limit(const lie_job *j){
-    uint64_t boundary=lie_worker_steering_boundary(j);
+    uint64_t boundary=lie_core_steering_boundary(j);
     return boundary<j->tokens?(size_t)boundary:j->tokens;
 }
 lie_status lie_core_cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_reason reason,lie_error *error) {
-    if(!restore){lie_status checked=lie_worker_steering_refresh(j,error);if(checked!=LIE_OK)return checked;}
+    if(!restore){lie_status checked=lie_core_steering_refresh(j,error);if(checked!=LIE_OK)return checked;}
     size_t frontier=restore?j->tokens:j->position;
     int32_t *owned=NULL;const int32_t *tokens=j->prompt;
     if(!restore&&frontier>j->tokens){
@@ -265,7 +265,7 @@ lie_status lie_core_cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_rea
     }
     pthread_mutex_unlock(&j->gate);
     bool restored=restore&&rc==LIE_OK;
-    if(restored)rc=lie_worker_steering_refresh(j,error);
+    if(restored)rc=lie_core_steering_refresh(j,error);
     pthread_mutex_lock(&w->gate);
     w->info.cache=w->cache.info;w->info.executor_phase=LIE_EXECUTOR_IDLE;
     if(restored)lie_throughput_cache(&w->throughput,reused);
@@ -319,7 +319,7 @@ bool lie_core_ssd_collect(lie_core *w){
                 if(j->fed>=j->checkpoint)j->capture_checked=true;}
             pthread_mutex_unlock(&j->gate);
             bool restored=rc==LIE_OK;
-            if(restored)rc=lie_worker_steering_refresh(j,&error);
+            if(restored)rc=lie_core_steering_refresh(j,&error);
             pthread_mutex_lock(&w->gate);
             if(restored)lie_throughput_cache(&w->throughput,layout->token_count);
             if(w->diagnostics.enabled){bool valid=a&&b&&end>=start;

@@ -20,6 +20,10 @@ lie_status lie_glm53_tokenize(const lie_glm53_tokenizer *, const char *, size_t,
  * No terminator is added. Special markers have their literal spelling. */
 lie_status lie_glm53_token_bytes(const lie_glm53_tokenizer *, int32_t,
                                void *, size_t, size_t *, lie_error *);
+/* Vocabulary metadata, using the same special-token set as tokenize().
+ * Unused tokens refuse; errors leave the destination unchanged. */
+lie_status lie_glm53_token_is_control(const lie_glm53_tokenizer *, int32_t,
+                                    uint32_t *, lie_error *);
 #ifdef __cplusplus
 }
 #endif

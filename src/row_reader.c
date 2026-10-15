@@ -11,7 +11,12 @@
 #include <string.h>
 #include <sys/eventfd.h>
 #include <sys/stat.h>
+#include <time.h>
 #include <unistd.h>
+
+#ifndef LIE_ROW_RANDOM_ACCESS
+#define LIE_ROW_RANDOM_ACCESS 0
+#endif
 
 _Static_assert(sizeof(off_t) >= 8, "64-bit file offsets are required");
 
@@ -39,6 +44,7 @@ typedef struct {
     size_t output_bytes;
     bool cancelled;
     int io_errno;
+    uint64_t submitted_ns, ready_ns;
 } request;
 typedef struct {
     struct lie_row_reader *reader;
@@ -86,6 +92,14 @@ static bool sum(size_t *n, size_t extra) {
     return true;
 }
 static size_t minimum(size_t a, size_t b) { return a < b ? a : b; }
+static uint64_t monotonic_ns(void) {
+    struct timespec t;
+    if (clock_gettime(CLOCK_MONOTONIC, &t) || t.tv_sec < 0 || t.tv_nsec < 0 ||
+        t.tv_nsec >= 1000000000 || (uint64_t)t.tv_sec >
+            (UINT64_MAX - (uint64_t)t.tv_nsec) / 1000000000)
+        return 0;
+    return (uint64_t)t.tv_sec * 1000000000 + (uint64_t)t.tv_nsec;
+}
 void lie_row_reader_options_init(lie_row_reader_options *o) {
     if (o)
         *o = (lie_row_reader_options){.abi_version = LIE_ROW_READER_ABI,
@@ -178,6 +192,7 @@ static void finish(lie_row_reader *r, request *q) {
                    r->options.elements * sizeof(float));
         }
     pthread_mutex_lock(&r->mutex);
+    q->ready_ns = monotonic_ns();
     q->state = READY;
     ++r->info.ready;
     ++r->info.completed;
@@ -335,6 +350,14 @@ lie_row_status lie_row_reader_create(const lie_row_reader_options *o, lie_row_re
         lie_row_reader_destroy(r);
         return LIE_ROW_IO;
     }
+#if LIE_ROW_RANDOM_ACCESS
+    /* Hashed rows are scattered even when each gather is sorted. Advise only
+     * our reopened descriptor: model upload and other readers keep their own
+     * access policies. Filesystems can use buffered I/O for compressed extents
+     * even after an O_DIRECT open. This optional hint neither preloads nor
+     * discards pages; unsupported advice must not break otherwise valid I/O. */
+    (void)posix_fadvise(r->fd, 0, 0, POSIX_FADV_RANDOM);
+#endif
     r->wake_fd = eventfd(0, EFD_CLOEXEC | EFD_NONBLOCK);
     if (r->wake_fd < 0)
         goto limit;
@@ -476,6 +499,7 @@ lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, si
         q->job_count = left;
     }
     q->pending = q->job_count;
+    q->submitted_ns = monotonic_ns();
     *ticket = (lie_row_ticket){r->instance, q->generation, slot};
     if (!q->pending)
         finish(r, q);
@@ -503,11 +527,13 @@ static lie_row_status collect(lie_row_reader *r, lie_row_ticket t, lie_row_compl
         pthread_cond_wait(&r->done, &r->mutex);
     lie_row_status rc = LIE_ROW_STALE;
     if (q && q->state == READY) {
-        *out = (lie_row_completion){q->tag, q->count, q->count * r->options.elements,
-                                    q->io_errno    ? LIE_ROW_IO
-                                    : q->cancelled ? LIE_ROW_CANCELLED
-                                                   : LIE_ROW_OK,
-                                    q->io_errno};
+        *out = (lie_row_completion){.tag = q->tag, .rows = q->count,
+                                    .elements = q->count * r->options.elements,
+                                    .status = q->io_errno ? LIE_ROW_IO
+                                            : q->cancelled ? LIE_ROW_CANCELLED : LIE_ROW_OK,
+                                    .io_errno = q->io_errno,
+                                    .submitted_ns = q->submitted_ns,
+                                    .ready_ns = q->ready_ns};
         release_request(q);
         q->state = FREE;
         --r->info.active;

@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_ROW_STAGE_ABI 1u
+#define LIE_ROW_STAGE_ABI 2u
 #define LIE_ROW_STAGE_MAX_SLOTS 4u
 typedef struct lie_row_stage lie_row_stage;
 /* Keys are copied data, never object pointers. Callers supply nonzero identities
@@ -30,6 +30,11 @@ typedef struct {
     size_t owned_bytes,
         peak_owned_bytes; /* Reserved bytes, not RSS; peak includes allocation attempts. */
     uint64_t submitted, consumed, discarded, io_failures;
+    /* Sum over completed stage reads, including cancelled/error outcomes.
+     * reader_active_ns includes queue dispatch and row preparation. The owner
+     * lag ends when it collects the completion; neither is GPU time. */
+    uint64_t reader_active_ns, owner_resume_ns, timed_reads;
+    bool timing_valid;
 } lie_row_stage_info;
 void lie_row_stage_options_init(lie_row_stage_options *);
 /* Single-owner C17 staging; the reader alone uses I/O threads. No model forward
@@ -49,6 +54,16 @@ lie_row_status lie_row_stage_poll(lie_row_stage *, lie_row_ticket, int *io_errno
  * must retire all consumers, including GPU use, before release or destroy. */
 lie_row_status lie_row_stage_claim(lie_row_stage *, lie_row_ticket, const lie_row_stage_key *,
                                    const uint32_t *, size_t count, lie_row_stage_view *);
+/* Owner-only deferred copy into a numerical consumer's retained buffer. start
+ * checks exact keys/rows before borrowing output, even when I/O is pending.
+ * finish(false) never waits. A successful finish returns the I/O outcome in
+ * completion, copies only successful data, detaches output and retires the
+ * ticket. A pending/refused finish retains the borrow. No worker writes output.
+ * finish(true) is for the legacy synchronous consumer only. */
+lie_row_status lie_row_stage_copy_start(lie_row_stage *, lie_row_ticket,
+    const lie_row_stage_key *, const uint32_t *, size_t count, float *, size_t elements);
+lie_row_status lie_row_stage_copy_finish(lie_row_stage *, lie_row_ticket,
+                                        bool wait, lie_row_completion *);
 /* READY/CLAIMED retires immediately. PENDING latches cancellation and returns
  * PENDING; the pool owns storage until reap observes the actual completion.
  * No borrowed sequence/session object is needed for draining a discarded plan. */

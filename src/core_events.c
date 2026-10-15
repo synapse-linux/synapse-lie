@@ -192,6 +192,59 @@ lie_flow_status lie_event_stream_release(lie_event_stream *s,
     notify(s);
   return LIE_FLOW_OK;
 }
+/* Derived output must be drained before borrowing another raw flow event.
+ * The borrowed event's backing storage remains owned by this stream until
+ * its ticket is released. */
+static bool emit_pending_event(lie_event_stream *s, lie_event *e) {
+  if (s->thought_bytes) {
+    e->kind = LIE_EVENT_REASONING;
+    e->text = s->thought;
+    e->bytes = s->thought_bytes;
+    s->thought_bytes = 0;
+    loan(s, e);
+    return true;
+  }
+  if (s->answer_bytes) {
+    e->kind = LIE_EVENT_TEXT;
+    e->text = s->scratch;
+    e->bytes = s->answer_bytes;
+    s->answer_bytes = 0;
+    loan(s, e);
+    return true;
+  }
+  if (s->preview.count && s->sent_text < s->preview.bytes) {
+    e->kind = LIE_EVENT_TEXT;
+    e->text = s->preview.text + s->sent_text;
+    e->bytes = s->preview.bytes - s->sent_text;
+    s->sent_text = s->preview.bytes;
+    loan(s, e);
+    return true;
+  }
+  for (size_t i = 0; i < s->preview.count; ++i) {
+    lie_output_call *call = &s->preview.calls[i];
+    if (!s->sent_start[i]) {
+      s->sent_start[i] = true;
+      s->fragment = *call;
+      s->fragment.arguments_json = "";
+      s->fragment.arguments_bytes = 0;
+      e->kind = LIE_EVENT_TOOL_START;
+      e->call = &s->fragment;
+      loan(s, e);
+      return true;
+    }
+    if (s->sent_bytes[i] < call->arguments_bytes) {
+      s->fragment = *call;
+      s->fragment.arguments_json += s->sent_bytes[i];
+      s->fragment.arguments_bytes -= s->sent_bytes[i];
+      s->sent_bytes[i] = call->arguments_bytes;
+      e->kind = LIE_EVENT_TOOL_ARGUMENT_DELTA;
+      e->call = &s->fragment;
+      loan(s, e);
+      return true;
+    }
+  }
+  return false;
+}
 lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
   if (!s || !e)
     return LIE_FLOW_INVALID;
@@ -213,53 +266,8 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
       s->raw_loan = false;
     }
   }
-  if (s->thought_bytes) {
-    e->kind = LIE_EVENT_REASONING;
-    e->text = s->thought;
-    e->bytes = s->thought_bytes;
-    s->thought_bytes = 0;
-    loan(s, e);
+  if (emit_pending_event(s, e))
     return LIE_FLOW_OK;
-  }
-  if (s->answer_bytes) {
-    e->kind = LIE_EVENT_TEXT;
-    e->text = s->scratch;
-    e->bytes = s->answer_bytes;
-    s->answer_bytes = 0;
-    loan(s, e);
-    return LIE_FLOW_OK;
-  }
-  if (s->preview.count && s->sent_text < s->preview.bytes) {
-    e->kind = LIE_EVENT_TEXT;
-    e->text = s->preview.text + s->sent_text;
-    e->bytes = s->preview.bytes - s->sent_text;
-    s->sent_text = s->preview.bytes;
-    loan(s, e);
-    return LIE_FLOW_OK;
-  }
-  for (size_t i = 0; i < s->preview.count; ++i) {
-    lie_output_call *call = &s->preview.calls[i];
-    if (!s->sent_start[i]) {
-      s->sent_start[i] = true;
-      s->fragment = *call;
-      s->fragment.arguments_json = "";
-      s->fragment.arguments_bytes = 0;
-      e->kind = LIE_EVENT_TOOL_START;
-      e->call = &s->fragment;
-      loan(s, e);
-      return LIE_FLOW_OK;
-    }
-    if (s->sent_bytes[i] < call->arguments_bytes) {
-      s->fragment = *call;
-      s->fragment.arguments_json += s->sent_bytes[i];
-      s->fragment.arguments_bytes -= s->sent_bytes[i];
-      s->sent_bytes[i] = call->arguments_bytes;
-      e->kind = LIE_EVENT_TOOL_ARGUMENT_DELTA;
-      e->call = &s->fragment;
-      loan(s, e);
-      return LIE_FLOW_OK;
-    }
-  }
   if (!s->terminal) {
     lie_flow_status rc = lie_flow_next(s->flow, &s->raw);
     if (rc != LIE_FLOW_OK)

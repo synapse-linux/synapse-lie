@@ -100,6 +100,12 @@ lie_status lie_glm53_tokenize(const lie_glm53_tokenizer *t,const char *p,size_t 
 lie_status lie_glm53_token_bytes(const lie_glm53_tokenizer *t,int32_t token,void *out,size_t c,size_t *n,lie_error *e){
     (void)e;CHECK(t==&tokenizer && token>=0 && token<8);*n=1;if(!c)return LIE_BUFFER_SMALL;*(char *)out='x';return LIE_OK;
 }
+lie_status lie_glm53_token_is_control(const lie_glm53_tokenizer *t,int32_t token,
+    uint32_t *out,lie_error *e){
+    (void)e;CHECK(t==&tokenizer);
+    if(!out || token<0 || token>=8)return LIE_INVALID;
+    *out=token==4 || token==7;return LIE_OK;
+}
 lie_status lie_glm53_session_open(const lie_glm53_model *m,uint32_t context,lie_glm53_session **out,lie_error *e){
     (void)e;CHECK(m==&weights && context>0);++opens;*out=NULL;
     if(failure==4 || failure==5){
@@ -334,6 +340,11 @@ static void mtp_contract_tests(lie_error *e){
 static void *other_thread(void *arg){
     lie_model *m=arg;lie_error e={{0}};lie_model_info i;lie_model *copy=m;lie_sequence *s=shared;
     CHECK(lie_model_get_info(m,&i,&e)==LIE_WRONG_OWNER);
+    uint32_t control=99;size_t required=99;
+    lie_reasoning_format format={.abi_version=LIE_REASONING_FORMAT_ABI,.struct_bytes=sizeof(format)};
+    CHECK(lie_model_get_reasoning_format(m,&format,&e)==LIE_WRONG_OWNER && !format.supported);
+    CHECK(lie_model_token_is_control(m,4,&control,&e)==LIE_WRONG_OWNER && control==99);
+    CHECK(lie_model_tokenize_literal(m,"<think>",7,NULL,0,&required,&e)==LIE_WRONG_OWNER && required==99);
     CHECK(lie_model_close(&copy,&e)==LIE_WRONG_OWNER && copy==m);
     CHECK(lie_sequence_close(&s,&e)==LIE_WRONG_OWNER && s==shared);
     lie_sequence_cancel(shared);return NULL;
@@ -361,6 +372,20 @@ static void canonical_policy_contract(void) {
     CHECK(lie_model_token_is_stop(m,-1,&is_stop,&e)==LIE_INVALID && is_stop==99);
     CHECK(lie_model_token_is_stop(m,7,&is_stop,&e)==LIE_OK && is_stop==1);
     CHECK(lie_model_token_is_stop(m,2,&is_stop,&e)==LIE_OK && is_stop==0);
+    uint32_t control=99;int32_t literal=-1;size_t literal_count=0;
+    CHECK(lie_model_token_is_control(m,-1,&control,&e)==LIE_INVALID && control==99);
+    CHECK(lie_model_token_is_control(m,4,&control,&e)==LIE_OK && control==1);
+    CHECK(lie_model_token_is_control(m,2,&control,&e)==LIE_OK && control==0);
+    CHECK(lie_model_tokenize_literal(m,"<think>",7,&literal,1,&literal_count,&e)==LIE_OK);
+    CHECK(literal_count==1 && literal==2); /* mock ordinary ID, not framing ID4 */
+    lie_reasoning_format format={.abi_version=LIE_REASONING_FORMAT_ABI,.struct_bytes=sizeof(format)};
+    CHECK(lie_model_get_reasoning_format(m,&format,&e)==LIE_OK && format.supported==1);
+    CHECK(!strcmp(format.open_text,"<think>") && !strcmp(format.close_marker,"</think>"));
+    CHECK(!format.close_text[0]); /* existing natural-only reasoning */
+    format.abi_version++;lie_reasoning_format saved_format=format;
+    CHECK(lie_model_get_reasoning_format(m,&format,&e)==LIE_INVALID);
+    CHECK(!memcmp(&format,&saved_format,sizeof(format)));
+    CHECK(lie_model_reasoning_close_tokens(m,NULL,0,&literal_count,&e)==LIE_UNSUPPORTED);
     lie_generation_options g={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(g),.top_p=1,.top_k=2};
     CHECK(lie_sequence_configure(s,&g,&e)==LIE_UNSUPPORTED);
     g.top_k=0;g.min_p=0.1;CHECK(lie_sequence_configure(s,&g,&e)==LIE_UNSUPPORTED);
@@ -526,6 +551,11 @@ int main(void){
     CHECK(lie_sequence_prefill(s,input,3,&e)==LIE_BACKEND_FAILED && steps==fail_on_step);before=steps;
     CHECK(lie_sequence_prefill(s,input,1,&e)==LIE_BACKEND_FAILED && steps==before);
     CHECK(lie_model_get_info(m,&mi,&e)==LIE_BACKEND_FAILED);
+    uint32_t poisoned_control=99;size_t poisoned_count=99;
+    lie_reasoning_format poisoned_format={.abi_version=LIE_REASONING_FORMAT_ABI,.struct_bytes=sizeof(poisoned_format)};
+    CHECK(lie_model_get_reasoning_format(m,&poisoned_format,&e)==LIE_BACKEND_FAILED && !poisoned_format.supported);
+    CHECK(lie_model_token_is_control(m,4,&poisoned_control,&e)==LIE_BACKEND_FAILED && poisoned_control==99);
+    CHECK(lie_model_tokenize_literal(m,"x",1,NULL,0,&poisoned_count,&e)==LIE_BACKEND_FAILED && poisoned_count==99);
     CHECK(lie_sequence_close(&s,&e)==LIE_OK);CHECK(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED && !s);
     CHECK(lie_model_close(&m,&e)==LIE_OK);failure=0;fail_on_step=0;
     m=model(&e,8,3);lie_chat_message message={LIE_CHAT_USER,"<|assistant|>",13};int32_t rendered[4]={-99,-99,-99,-99};

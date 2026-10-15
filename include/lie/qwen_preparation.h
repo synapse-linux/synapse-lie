@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_QWEN_PREPARATION_ABI 1u
+#define LIE_QWEN_PREPARATION_ABI 2u
 #define LIE_QWEN_PREPARATION_MAX_SEQUENCES 64u
 typedef struct lie_qwen_preparation lie_qwen_preparation;
 /* Owned by the inference owner, never a model/session address. Copies are
@@ -31,6 +31,7 @@ typedef struct {
     /* Submit to first observation of actual completion, summed per request;
      * includes dispatch delay. It is NOT the core phase union or GPU time. */
     uint64_t observed_wait_ns;
+    uint64_t reader_active_ns, owner_resume_ns, timed_reads;
     bool timing_valid;
     uint64_t reader_owned_bytes, reader_output_bytes, read_calls, read_bytes, cache_hits;
 } lie_qwen_preparation_info;
@@ -55,7 +56,7 @@ lie_status lie_qwen_preparation_sequence_close(lie_qwen_preparation *,
 lie_status lie_qwen_preparation_submit(lie_qwen_preparation *,
     const lie_qwen_preparation_sequence *, uint32_t begin, const int32_t *history,
     size_t history_count, const int32_t *tokens, size_t count, uint64_t *, lie_error *);
-/* One optional next chunk, using the ready parent's expected tail/revision.
+/* One optional next chunk, using the parent's expected tail/revision.
  * prefix is the FULL physical prefix through the next chunk. Validate its
  * historical prefix in the executor first; this checks the parent's exact IDs.
  * No public ticket until submit promotes the exact frontier/history/IDs after
@@ -71,6 +72,22 @@ lie_status lie_qwen_preparation_ready(lie_qwen_preparation *, uint64_t, bool *, 
 lie_status lie_qwen_preparation_select(lie_qwen_preparation *,
     const lie_qwen_preparation_sequence *, uint32_t begin, const int32_t *history,
     size_t history_count, uint64_t, lie_row_stage_key *, lie_row_ticket *, lie_error *);
+/* Internal-input continuation only: selects without imposing an I/O barrier.
+ * The consumer must use the deferred stage-copy contract and wait at its first
+ * data dependency. Neither selection nor lookahead commits the live history. */
+lie_status lie_qwen_preparation_select_async(lie_qwen_preparation *,
+    const lie_qwen_preparation_sequence *, uint32_t begin, const int32_t *history,
+    size_t history_count, uint64_t, lie_row_stage_key *, lie_row_ticket *, lie_error *);
+/* The borrowed numerical row table is bound only after select succeeds.
+ * Its host binding identity lives here, not in the adapter. Mark after the
+ * numerical BindPrepared call, then unbind the numerical table before clear.
+ * sequence == 0 queries the bound ticket regardless of its sequence. */
+lie_status lie_qwen_preparation_mark_bound(lie_qwen_preparation *,
+    const lie_qwen_preparation_sequence *, uint64_t ticket, lie_error *);
+uint64_t lie_qwen_preparation_bound_ticket(const lie_qwen_preparation *, uint64_t sequence);
+bool lie_qwen_preparation_clear_bound(lie_qwen_preparation *, uint64_t ticket);
+bool lie_qwen_preparation_has_lookahead(const lie_qwen_preparation *,
+                                       const lie_qwen_preparation_sequence *);
 lie_status lie_qwen_preparation_match(lie_qwen_preparation *,
     const lie_qwen_preparation_sequence *, uint32_t begin, const int32_t *history,
     size_t history_count, const int32_t *, size_t count, lie_error *);

@@ -2,6 +2,427 @@
 
 # Development progress
 
+## Owner turns read a compact internal core view — October 15, 2026
+
+The C17 prefill owner and decode planner previously copied the full public
+`lie_core_info` on each turn. They now read only the state, admission count,
+error presence and model/MTP/vision limits they use, under the same core lock.
+The public snapshot, scheduler choice, request state and numerical dispatch
+remain unchanged. Both product binaries build; seven focused scheduler,
+prefill, decode, vision and worker contracts pass in normal and ASan/UBSan
+builds. The sanitizer run disables LeakSanitizer because it cannot initialize
+under the current ptrace environment. This is a source-level host-work
+reduction; its PP/TG effect is unmeasured until the phase benchmark.
+
+## Core close diagnostics have one formatter — October 15, 2026
+
+Vision-prompt and sequence-close failures now use one C17 diagnostic formatter.
+The existing backend-failure and owner-retirement decisions are unchanged.
+The focused synthetic vision, worker and MTP/vision contracts pass 3/3 in the
+normal build and 3/3 with ASan/UBSan. LeakSanitizer could not initialize under
+the current ptrace environment, so the sanitizer rerun used
+`ASAN_OPTIONS=detect_leaks=0`. This refactor does not qualify original-model
+vision or measure performance.
+
+## Stored replay borrows wire context without mutating live request — October 15, 2026
+
+The stored Responses replay path used to assign the record's job and logprob
+flag temporarily into the connection's live request before formatting each
+event. It now borrows one stack wire view and overrides those two fields there.
+Request/job ownership and replay cursor remain unchanged. The synthetic
+OpenAI HTTP contract, including stored replay and live streaming, passes in
+normal and ASan/UBSan builds. This removes a cross-lifecycle mutation; it is
+not an original-model parity or throughput result.
+
+## Foreground stream disconnect retires once — October 15, 2026
+
+The synthetic OpenAI HTTP contract now throttles a foreground Responses stream
+reader, disconnects after its first text delta, then checks exactly one core
+cancellation, zero active jobs and a successful fresh request. The focused
+private-loopback test passes in normal and ASan/UBSan builds. This covers the
+foreground request/credit retirement path; it does not force a kernel stall,
+prove a pending TCP write, or qualify an original-model slow client.
+
+## Decode setup failures do not count as executor calls — October 15, 2026
+
+A logits-read failure before `lie_inference_run` previously incremented the
+global dispatch and per-job decode-call counters and recorded a zero-work
+duration. The owner now returns that failure before publishing an executor
+start. The existing validation/retirement path still fails the job and core.
+A synthetic pre-dispatch fault checks zero decode calls and a backend-error
+terminal in normal and ASan/UBSan builds. This corrects core accounting; it
+does not change a successful decode or establish a performance result.
+
+## Pending HTTP writes retain their event loan — October 14, 2026
+
+If a new response is rejected while an earlier libuv write is pending, the
+connection closes but leaves that write's event loan with its completion
+callback. Releasing it immediately could grant output credit before the
+pending write finished. The synthetic OpenAI HTTP route checks pass in normal
+and ASan/UBSan builds. This is shared HTTP lifecycle behavior; it does not
+establish original-model vision correctness or complete the slow-client gate.
+
+The vision prompt-close fault test below uses a synthetic provider. Original
+image inference, visual parity and performance remain unqualified here.
+
+## Bench and HTTP share the event release-to-credit operation — October 14, 2026
+
+The shared C17 event contract now provides `lie_job_event_ack`: it releases a
+nonterminal loan before requesting replacement output credit. Bench and HTTP
+still decide independently whether to grant credit; reactive probes retain
+their explicit status checks. The headless event contract, synthetic HTTP
+Chat/Responses contract and 25 bench contracts pass; event and HTTP checks
+also pass with ASan/UBSan. This is a lifecycle rule consolidation, not a new
+scheduler or an original-model throughput result.
+
+## Kernel selection requires a named provider and entry — October 14, 2026
+
+The shared C17 admission rejects a supported kernel plan whose provider or
+entry name is empty, before READY or sequence creation. Retirement applies
+the same identity rule when reconciling launcher observations. The headless
+core lifecycle fixture passes in normal and ASan/UBSan builds. This makes a
+plan identifiable; device launch and original-model parity still require
+their separate witnesses.
+
+## Core owner and queue timing share one clock — October 14, 2026
+
+The worker's completed-call, trace and host-control timing now use the same
+checked C17 monotonic conversion as queue timing. The queue entry remains a
+separate fault-injection seam, so an invalid queue clock does not invalidate
+unrelated worker durations. The focused worker timing fixture passes in the
+normal and ASan/UBSan builds. This source consolidation is not a host-cost or
+model-throughput improvement claim.
+
+## Bench Chat vision uses the shared request mapping — October 14, 2026
+
+The native core bench previously refused images in `--chat-file` although HTTP
+Chat already decoded them through the shared parser and mapped them to the
+core. Bench now accepts those decoded PNG/JPEG data-URL images with an admitted
+vision model, submits the same `lie_chat_core_request`, and records each image
+hash, format, message index and text offset in run identity. Raw prompt plus
+`--image-file` retains its separate input kind. The report reader rejects
+malformed image identity and comparisons between different image inputs.
+Synthetic fixtures verify
+admission and image identity; original-model visual parity and performance are
+not claimed.
+
+## Vision prompt close errors reach the shared core — October 14, 2026
+
+Prompt refusal and sequence admission previously discarded failures from
+`lie_vision_prompt_close`. The shared C17 core now reports a failed close as a
+backend failure, preserves the earlier refusal cause in the diagnostic and
+stops admission. Partial sequence configuration also reports a failed sequence
+close in the job and core error. The Gufo adapter may refuse prompt close
+before deleting its opaque handle; this change reports that failure but does
+not claim the resource was freed. The discarded result dates to the initial
+vision implementation; the available history does not identify it as a loop
+or malformed-output fix.
+
+Six focused vision, worker and GLM core tests pass in normal and ASan/UBSan
+builds, including a synthetic vision-close fault. An initial sandboxed ASan
+run stopped in LeakSanitizer initialization; the same tests passed with the
+required runtime access. No original-model vision or performance test ran.
+
+## Bench and server propagate model-close failures — October 14, 2026
+
+The core already retained a provider `lie_model_close` failure after STOPPED,
+but both product clients discarded that final snapshot: the native core bench
+could write `complete` with exit code 0, and the server could exit 0. Both now
+read the stopped core before destroying it. The bench writes a failed terminal
+and exits 1, preserving an earlier run error if one exists; the server reports
+the shutdown error on stderr and exits 1. Synthetic fixtures exercise both
+clients after successful startup, so the failure cannot be mistaken for a
+model-load refusal. Normal and ASan/UBSan bench and HTTP route checks pass.
+The first sandboxed HTTP test exited before startup because local socket
+creation was denied; the same test passed with loopback permission. No model
+inference or performance benchmark was run.
+
+## Kernel selection witness is checked at retirement — October 14, 2026
+
+The shared core previously ignored a failed or changed provider kernel-plan
+snapshot after a job. A provider could publish an admitted plan at load, change
+its static selection later, and still leave a successful request with stale
+dispatch observations. For providers that support the typed plan, retirement
+now validates the ABI, provider, count, fingerprint, each static entry and
+monotonic dispatch observations before copying counters. A mismatch makes the
+job and core fail before a successful terminal is published. An existing
+backend failure keeps its original cause. Providers without a typed plan keep
+the previous unsupported behavior.
+
+The synthetic fixture tests read failure, fingerprint drift, entry drift and
+a valid counter update. Core lifecycle and GLM canonical-core tests pass in
+normal and ASan/UBSan builds. An initial ASan test assumed that an unconsumed
+queued token survives backend failure; the flow correctly discards that queue.
+The final test consumes the token while sequence close is held, then checks
+the terminal. No original-model GPU run or launch-proof trace was performed.
+
+## Model shutdown reports provider close failures — October 14, 2026
+
+The shared worker previously discarded the result of `lie_model_close` and
+reported STOPPED without its error. STOPPED still means the owner thread has
+ended; a close failure is now retained in the core error field after any
+earlier failure, preserving both causes. A synthetic
+provider closes its fixture model and then returns a failure to verify that
+both bench and server can observe the shutdown error through their common
+core. The focused lifecycle test passes in normal and ASan/UBSan builds. This
+does not assert that a provider which retains its opaque handle on failure
+has released that handle; the provider must meet its own close contract.
+
+## Decode terminal follows sequence retirement — October 14, 2026
+
+The shared core previously allowed the raw output flow to report COMPLETE
+before `lie_sequence_close` returned. That hid a provider close failure after
+the final token. The decode path now commits confirmed bytes without ending
+the flow; `core_retire.c` publishes the terminal after sequence and pending
+cache retirement. A zero-token stop releases its running reservation through
+the additive `lie_flow_commit_empty` operation. If close fails, the job and
+core report backend failure, and pending output receives an error terminal.
+The test fixture forces a close failure after its final token is consumed and
+checks that no terminal is visible while close is blocked.
+
+Normal and ASan/UBSan bench/server builds pass. Six focused flow, core,
+scheduler, prefill, semantic and worker tests pass in each build. SSD/KV/MTP
+tests pass 3/3 in each build. Three synthetic HTTP loopback tests pass in each
+build when socket creation is permitted. The canonical GLM core contract also
+passes in both builds. The first attempted implementation
+failed the core tests because zero-token stop still required an in-flight
+reservation; that failure is retained in local evidence. No original-model
+benchmark ran while the shared-core phase remains open.
+
+## Shared model metadata is checked before READY — October 14, 2026
+
+The owner now rejects an executor that reports the wrong ABI, less context
+than requested, an empty vocabulary, zero native batch capacity or a
+non-Boolean speculative capability. These values feed shared prompt bounds,
+sampling storage and batch admission, so accepting them would allow an
+invalid provider to become READY in both bench and server. The normal Qwen
+and GLM metadata contracts remain unchanged; a synthetic provider exercises
+each refusal before any sequence is created.
+
+Normal and ASan/UBSan bench/server builds pass. Four focused core tests and
+the three previously reported parser/steering tests pass in each build. Those
+three historical failures were already resolved on this branch; they are no
+longer excluded from this focused selection. No original-model benchmark ran
+because the shared-core phase remains open.
+
+## Model capability admission is explicit — October 14, 2026
+
+`core_model_admission.c` now names each step of the one owner-side admission:
+provider composition, kernel-plan validation, steering, MTP, vision and
+prefix-state capability checks. It retains the prior check order, diagnostics,
+SSD identity/open path and publication under the core gate. The frontend ABI,
+model executor and numerical dispatch are unchanged. This makes each model
+family's admitted capability record visible in the shared core path used by
+bench and server; it does not by itself qualify either provider.
+
+Normal and ASan/UBSan bench/server builds pass. Nine focused steering, MTP,
+vision, core lifecycle and dispatch CTests pass in each build, with
+LeakSanitizer disabled under ptrace. No original-model performance run occurred
+because the core phase remains open.
+
+## Core job teardown uses one destructor — October 14, 2026
+
+`core_submit.c` now initializes the private job gate and its first reference
+before copying the request. If unpublished preparation fails, it cancels any
+created flow and calls `lie_core_job_drop()`; `core_retire.c` owns all resource
+destruction for both unpublished and retired jobs. A flow that was not created
+is skipped. This removes the second field-by-field free list, so later job
+resources have one teardown owner. Two zero-to-zero steering schedule writes
+were removed from the copy path.
+
+The normal and ASan/UBSan bench/server builds pass. Ten focused core, worker,
+steering, prefill and vision CTests pass in each build. LeakSanitizer remains
+disabled under ptrace. No original-model inference or performance benchmark
+was run; the core phase remains open.
+
+## Core prompt preparation has one owner — October 14, 2026
+
+`src/core_prompt.c` now owns the model-neutral admission work before sequence
+creation: prompt allocation, image budgets, named-tool selection, tokenization,
+oldest-turn truncation, context and reasoning budgets, and token validation.
+It transfers the optional vision prompt and selected tool view to
+`src/core_admission.c`, which configures and publishes the one provider
+sequence. The two files remain in the shared C17 `lie_core` linked by bench and
+server; no numerical path or request order changed.
+
+The normal bench/server build and 21/21 core/worker CTests pass. The ASan/UBSan
+bench/server build and 10/10 focused admission, steering, prefill and worker
+CTests pass with LeakSanitizer disabled under ptrace. This is a source-ownership
+slice of the open core phase, not an original-model benchmark or a phase gate.
+
+## Resolved core parser and steering test failures — October 14, 2026
+
+The earlier `core-semantic-events` failure was a real parser defect:
+`output_json.c` accepted a decoded `\\u0000` inside a JSON string, while
+its object keys and tool fields are also consumed as NUL-terminated C strings.
+The parser now refuses that value, for keys and values; the existing negative
+cases and semantic-event lifecycle pass. Literal escaped backslash text is
+still accepted.
+
+The two steering-core tests assumed that two submitted peers must share one
+decode batch. Their MTP fixture can finish the first burst before the second
+peer completes prefill, so that assertion did not express the steering
+contract. The tests now require decode work for both peers, whether batched or
+individual. A separate synchronized core test retains the batch-path check.
+All eight focused parser, steering, lifecycle and worker CTests now pass 8/8
+in both normal and ASan/UBSan builds. The broader normal core/worker selection
+passes 21/21. These are host fixtures, not model or performance evidence.
+
+## Core steering and cancellation ownership — October 14, 2026
+
+The shared C17 `lie_core` now keeps steering requests, policy refresh and
+schedule boundaries in `core_steering.c`. Job retain and cancellation moved
+from `worker.c` to `core_retire.c`, alongside release and terminal retirement.
+The internal steering hooks use `lie_core_steering_*` names. Their bodies and
+the once-only cancellation/accounting order are unchanged; bench and server
+link the same core library. No provider or kernel source changed.
+
+Normal and ASan/UBSan bench/server and focused test builds exit 0. Five
+lifecycle/worker CTests pass 5/5 in each build. The two steering-core CTests
+failed on the earlier unconditional batching assertion; the resolution is
+recorded above. The core phase and matched original-model performance gate
+remain open.
+
+## Core-first refactoring checkpoint — October 14, 2026
+
+The active worktree is `feature/http-private-transport-header`. Further GLM
+provider cleanup is deferred while the shared C17 core admission, owner,
+event and state contracts are consolidated for Qwen Strix Halo and GLM.
+`core_steering.c` now owns live and scheduled steering transitions, and
+`core_admission.c` has one private sequence-configuration operation for the
+existing cache-scope, vision, generation, constraint and logprob order. Both
+bench and server link the same `lie_core`; no model dispatch was changed.
+
+Normal and ASan/UBSan builds pass. Five focused core, prefill, output-schema
+and vision CTests pass 5/5 in each build. The independent
+`core-semantic-events` parser failure observed at this checkpoint has since
+been fixed, as recorded above. No original-model benchmark was run because
+the core phase remains open. The roadmap now states
+the active core-first order separately from historical package A–F status.
+
+## Bench/server feature reachability audit — October 14, 2026
+
+The [source-backed feature matrix](development/BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md)
+records the shared C17 owner, both client entries, synthetic evidence and
+missing original-weight witness for prefill/decode, choices/concurrency,
+KV/SSD, MTP, vision, loop/reasoning and state restore. It distinguishes the
+bench's direct provider state suite from its shared-core suite and distinguishes
+raw physical IDs from HTTP Chat input. This is an inventory required by phase
+3; it does not close bench/server parity or justify a performance claim.
+
+## OpenAI multiple-choice terminal ownership — October 14, 2026
+
+The multiple-choice event pump now delegates completed-choice JSON/SSE
+projection, retained-record completion and final aggregate publication to a
+once-per-choice helper. The pump still owns event loans, credit timing and
+choice order. No per-token callback or allocation was introduced by this
+source split. Normal and ASan/UBSan server builds pass with `-Werror`; five
+focused tool, generation, semantic, stored and multi-choice CTests pass 5/5
+in each build. These are synthetic/no-model checks. Phase 2 and the
+phase-completion model benchmark remain open.
+
+## OpenAI one-choice terminal ownership — October 14, 2026
+
+The one-choice pump now delegates completion-only Chat/Responses JSON and SSE
+projection to a local terminal helper. One publication helper owns the final
+stream write or JSON response and frees the latter's buffer. Event acquisition,
+credit release and the libuv connection remain in their existing owners. No
+new allocation or dispatch was added to the token event path.
+
+The server builds with `-Werror` in normal and ASan/UBSan configurations.
+Eight focused HTTP, multi-choice, tool and loop-stop CTests pass 8/8 in each
+configuration. The first normal CTest invocation exited 8 because the sandbox
+denied loopback socket creation; the permitted-loopback runs exited 0. These
+are synthetic/no-model checks. The wider HTTP lifecycle and original-weight
+performance qualification remain open; the matched benchmark is due at the
+end of the applicable roadmap phase.
+
+## HTTP private-header dependency cleanup — October 14, 2026
+
+`server_internal.h` now includes only the request event state, telemetry state
+and transport layout types it defines. The two adapter modules and `server.c`
+include their wire, replay and lifecycle contracts directly. No request-state
+field, allocation, callback or numerical dispatch changed. The server and
+synthetic server build with `-Werror`; four focused HTTP CTests pass 4/4 in
+the normal build and 4/4 under ASan/UBSan. The initial sandboxed CTest calls
+exited 8 because private loopback sockets were denied; the permitted loopback
+runs exited 0. The full transport layout remains shared by three transport
+files, so phase 1/2 opacity and lifecycle qualification are still open.
+
+## Phase E integrated GLM functional qualification — October 14, 2026
+
+Work resumed from the phase-D merge on
+`feature/glm53-end-to-end-qualification`. Ten GLM host contracts pass in the
+normal build and with ASan/UBSan. The first sanitizer run exited nonzero for
+all ten because LeakSanitizer cannot run under this environment's ptrace;
+the documented `ASAN_OPTIONS=detect_leaks=0` rerun passed 10/10.
+
+The Qwen quant source was recovered without changing its numerical contract.
+Official Gufo `f783fedb9bea2ec7de941f6da4e02f4a4596b29e` differs from the
+retained LIE-Q2 source in two places: fractional IQ2 vector arithmetic and
+IQ2/Q2 vector dispatch. Both exact variants were found in the October 9
+first-party integration evidence, compared against official Gufo, and saved as
+small hash-bound patches. The preparer now reproduces and verifies all 15
+files from independently fetched Gufo plus those patches. Its `--verify`
+check passes; `vecdotq.hpp` retains the required SHA256
+`3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe`.
+
+The default integrated HIP build produces `synapse-lie-bench` and
+`synapse-lie-server` with GPU visibility masked. Their build-info reports the
+same `glm53-shared-core-cfgb565df49cfa3` identity. The first build failed on
+three unused parameters in the MMQ-disabled wrappers; those scoped compiler
+errors were fixed and the subsequent build exited 0. A search of 5,202 local
+source archives did not find the pinned owned Qwen `kernels.hip.cpp` SHA256
+`c814538cb15699f3c0ace8d4abc4773efc6d9bbf78c0e2a663fc4554f0d0b331`.
+An exact first-party copy and its companion source and MIT license were then
+recovered read-only from an earlier LIE source archive on `.157`, copied to
+ignored local `.deps`, and independently hashed. No sibling workspace source
+was imported. The routed, dense and MHA preparers now verify their selected
+packages. The KDA package verifies against independently fetched upstream
+Kyojin `9b43d671640f227277dad68002679f9857aba336`.
+
+The saved `KyojinCandidate` composition also compiles locally with GPU
+visibility masked. Both selected bench and server report
+`glm53-shared-core-cfg6cf90bec4ae8`; their executable SHA256 values are
+`1ce946f767b2d3ca860fbbac945a3358fadf928939155045239656e5f0c53f6b`
+and `3c33dc4c18f25168cb37d248010ab64bb1272bbabe9ac29b812e5aeca8a157cb`.
+All six numerical-source preparation checks pass. The local build receipt is
+`evidence/glm53-phase-e-source-recovery-20261014/result.json`. The default
+build has `LIE_GLM53_QWEN_MMQ=OFF`; its success is not a substitute for the
+selected original-weight path.
+
+The functional window
+`glm53-phase-e-integrated-c1-http-157-20261014-r1` (plan SHA256
+`23d6b6567388e5e3c26c99b29ba9316a0215e676b5fc7def00cc15f70fb86e4b`)
+was admitted on `.157` at 19:00:46 UTC after five original FDs and fresh
+registry/KFD/model checks. The owner confirmed Point uses `.161`, Qwen DGX
+Spark uses `.158`, and the GLM peer agent is off under the standing exception.
+This plan-specific basis is recorded in its coordination file; no future
+window follows from it. The plan validator passes 7/7 focused cases. The
+private fake-server probe passed on permitted loopback after a sandbox-denied
+first attempt.
+
+Both GPU-masked build-info checks, one original-weight C1 run with the exact
+16,384 physical IDs and one loopback Chat request exited 0. Bench and server
+reported `glm53-shared-core-cfg6cf90bec4ae8`. The core produced 16 output
+IDs; the HTTP response was 200, assistant `READY`, finish `stop`. The
+independent CPU review exited 0 and all 39 collected artifacts rehashed
+locally. Strong closure SHA256 is
+`c52becb3c1b3982fc801873a8dfb336a8136d4e4d0612a62e97744cc9e5c7e46`;
+five-FD release SHA256 is
+`0c200832d16d6ccd3b6b703c19454c661b3037a3241e975eba8d46ce992271fc`.
+Two external scans found no owned PID/group or KFD client, ports free and
+model metadata unchanged; all five original locks were reacquired and
+released. The [portable receipt](development/validation/glm53-phase-e-integrated-2026-10-14.json)
+records the exact source, plan, exits and limits; raw evidence is local under
+`evidence/glm53-phase-e-integrated-c1-http-157-20261014-r1/`.
+
+This closes the GLM functional acceptance slice of phase E. Core and HTTP
+used different input forms, so output-ID parity was not assessed. Task
+quality, broader Chat/tool/cache behavior, CUDA integration and performance
+qualification remain open. No intermediate performance benchmark was run;
+the agreed Q2 corpus-walk reference is due only after the whole phase closes.
+
 ## Delivery D accepted — October 14, 2026
 
 The bounded HTTP/reactive/typed-plan delivery is complete. OpenAI and
@@ -574,6 +995,98 @@ Commands and actual exits are retained in local
 `evidence/stored-lifecycle-owner-20261014/validation.json`. This is the first
 completed roadmap task since the matched Q2 corpus checkpoint.
 
+## Decode owner row collection — October 14, 2026
+
+The phase-4 refactoring branch separates decode-ready row collection and the
+per-row steering/MTP/reasoning-close budget from batch dispatch in
+`src/core_decode.c`. It preserves the existing slot order and the single
+owner. Both normal and ASan/UBSan builds pass; 12 focused decode/core tests
+pass in each build with leak detection disabled for the sanitizer run because
+LeakSanitizer cannot run under this environment's ptrace. A broader 13-test
+selection retains the independent JSON parser assertion in
+`core-semantic-events` before any core job runs. The local
+`evidence/core-decode-row-owner-20261014/result.json` records command exits.
+No original-model PP/TG measurement or phase-4 completion is claimed.
+
+The decode owner now calls separate dispatch, whole-batch validation and
+publication operations. The validation boundary precedes any output-credit
+commit; cancellation and failed rows still retire through the publication
+owner. The final slice passes 18 focused core contracts and three HTTP
+contracts in both normal and ASan/UBSan builds. Local command exits are in
+`evidence/core-decode-phase-boundaries-20261014/result.json`. This remains a
+source-ownership change; the phase-4 host-control and original-model
+performance gates have not run.
+
+The same phase-4 owner now names queue-start, pending-capture and RAM/SSD
+restore transitions before steering and prefill. Both builds pass. Fourteen of
+sixteen focused cache/worker/steering tests pass in each build. The two
+`steering-core-*` tests fail on their required two-row decode-batch assertion;
+three runs with the prior owner source and one with the earlier decode source
+reproduce the same failures. The local
+`evidence/core-owner-cache-transitions-20261014/result.json` preserves exits.
+Those failures remain separate work; no model or performance result is inferred.
+
+Sequence preparation and steering application now also have explicit owner-step
+boundaries, preserving the existing order, CPU timing buckets and wait/progress
+results. Both builds pass, and 20 focused core contracts pass in each normal
+and ASan/UBSan run. Local exits are in
+`evidence/core-owner-step-boundaries-20261014/result.json`. This completes the
+source boundary for this owner step; phase 4 still needs its host-control and
+original-model performance measurements.
+
+The final owner-step gate now groups shutdown capture, cancellation and backend
+failure before sequence preparation, preserving their original precedence.
+Both builds, the same 20 focused core contracts and three HTTP lifecycle
+contracts pass again in normal and ASan/UBSan runs. A direct host diagnostic
+attempt with the host-only bench build exited 1 because that binary lacks the
+Gufo HIP adapter; it is retained as a failed diagnostic, not a timing result.
+This branch and the Q2 recovery worktree have different numerical sources, so
+the phase-4 measurement gate needs the integrated Q2 source, a GPU-capable
+local binary and a coordinated original-Q2 window.
+
+Prefill frontier selection now calls distinct numerical dispatch/timing and
+completion/cache-capture operations. Dispatch still records the executor call
+before publishing attention diagnostics; completion still refreshes steering
+before checking cold, continued and prompt capture frontiers. Both builds pass.
+Twenty focused core contracts pass in normal and ASan/UBSan builds; after a
+format-only cleanup, five direct prefill/cache contracts pass again in each.
+Three HTTP state/stop/stored-request contracts also pass in both builds.
+Local exits are in `evidence/core-prefill-boundaries-20261014/result.json`.
+The original-Q2 phase gate remains outstanding.
+
+The worker loop now calls distinct sweep and reactive slot-selection
+operations. Sweep still decodes after its full slot scan; reactive still
+decodes first and admits the oldest queued job before rotating active slots.
+No ticket, cursor, timer or lock order changes. Both builds pass 20 focused
+core contracts, including both scheduler modes, and three HTTP lifecycle
+contracts in normal and ASan/UBSan runs. Local exits are in
+`evidence/core-worker-slot-boundaries-20261014/result.json`. This is a source
+boundary only; the original-Q2 phase benchmark remains due.
+
+A read-only debugger snapshot of the already passing synthetic scheduler test
+confirms the phase-4 host CPU buckets are populated: 12 owner turns, 65,562 ns
+total owner-thread CPU, including 3,616 ns snapshot, 2,885 ns preparation,
+3,736 ns steering, 1,805 ns slot scan and 1,263 ns store. This is one
+NOT-INFERENCE sample with a fake executor; it cannot establish Q2 overhead or
+justify removing a check. The actual model-context host profile and matched
+`corpus-walk-v2` PP/TG gate remain due after integration. Local command and
+values are in `evidence/core-phase4-synthetic-host-20261014/result.json`.
+
+The phase-4 final performance contract calls for two fresh binaries from one
+integrated Q2 numerical source. A read-only comparison found that the Q2
+recovery worktree still uses monolithic `lie_owner_step()` with asynchronous
+preparation, execution frames and `prefill_next`, whereas this branch uses the
+split `lie_core_owner_step()` without those execution paths. The selected Q2
+owner is the functional base: the phase-4 source boundaries must be reapplied
+there without dropping its preparation, completion or lookahead behavior.
+The four-file phase-4 diff against `a82d61c8` is valid only within this
+branch; the actual merged source must first prove one owner before deriving a
+causal control/candidate
+pair. Earlier saved-bin corpus checkpoints remain noncausal references. The
+original-Q2 `corpus-walk-v2` and separate host-CPU diagnostic remain due;
+no candidate PP/TG result is claimed here. Read-only source evidence is in
+`evidence/phase4-owner-divergence-20261014/result.json`.
+
 ## Q2 refactoring performance investigation — October 14, 2026
 
 The original-weight checkpoint now uses the historical `corpus-walk-v2`
@@ -773,8 +1286,9 @@ The full host build passes. Four focused core tests and three semantic/OpenAI
 HTTP tests pass in the normal build. The two semantic HTTP tests also pass under
 ASan/UBSan; the worker and executor tests pass there. HTTP tests needed private
 loopback access because the default sandbox blocks socket creation. The
-pre-existing `core-semantic-events` parser failure remains open. No model/GPU
-inference or timing measurement was performed.
+`core-semantic-events` parser failure remained open at this point; the
+[later parser and steering resolution](#resolved-core-parser-and-steering-test-failures--october-14-2026)
+closed it. No model/GPU inference or timing measurement was performed.
 
 ## Core observation APIs have one source owner — October 14, 2026
 
@@ -16598,3 +17112,163 @@ The external checker passed two empty owned-process/KFD scans, unchanged
 model metadata, free ports and reacquisition/release of all five original
 locks. Evidence is in `evidence/http-telemetry-registration-20261014/`.
 No branch was merged, rebased, pushed or published.
+
+
+## GLM session source ownership — October 14, 2026
+
+The GLM session's opening, matrix-catalog binding, weight views, buffer
+allocation and close are now owned by `src/models/glm53/session_open.c`.
+`session.c` retains token execution and MTP transitions. The private
+`session_state.h` gives both files the same conditional layout; public ABI and
+numerical launch decisions are unchanged. The selected GLM executor archive
+builds. Focused `glm53_session_lifetime` and `glm53_batch_graph` pass in normal
+and ASan/UBSan builds (`LSAN_OPTIONS=detect_leaks=0` under ptrace). No model
+benchmark or phase-5 completion is claimed from this source split.
+
+## Core-first steering ownership — October 14, 2026
+
+The shared C17 core now owns live and scheduled steering transitions in
+`src/core_steering.c`. Both transitions use one change, refresh and applied-scale
+confirmation rule. `src/core_admission.c` retains request preparation. Bench
+and server link the same `lie_core` archive; this change adds no per-token
+dispatch or provider-specific steering path. The core phase remains open, so
+no model performance comparison or phase completion is claimed.
+
+Normal and ASan/UBSan builds passed `core-token-loop-lifecycle` and
+`worker-synthetic`; LeakSanitizer was disabled under ptrace. Both steering-core
+admission variants failed their `decode_batch_rows >= 2` assertion at this
+point. The same failure was reproduced from the unchanged branch source before
+the new module was linked. The
+[later parser and steering resolution](#resolved-core-parser-and-steering-test-failures--october-14-2026)
+corrected the fixture expectation; both tests now pass.
+
+
+### 2026-10-15: gate 4 owner boundary, preserved algorithms
+
+The reactive C17 owner split is accepted within the boundary recorded in
+[its delivery report](development/REFACTORING-PHASE4-2026-10-15.md).
+Admission, preparation, cache progression, scheduling/waiting, prefill and
+decode dispatch/validation/publication have explicit source owners. Retirement
+preserves initiating and close/release errors; one owner loop remains.
+
+Focused lifecycle checks passed 11/11 normally and with ASan/UBSan. The final
+original-Q2 corpus outputs and prefill/decode logit hashes match the saved
+reader OFF/ON checkpoint at all four matched frontiers. Historical output
+parity remains false. The preserved historical rate guard and separate core
+CPU observation are reported with their different execution-path limits.
+No numerical repair, precision change or experimental kernel is promoted.
+
+Both .157 windows have complete owned closure and external verification.
+Unfinished tokenizer, client parity, HTTP and provider work stays separate.
+The next delivery is shared client/lifecycle acceptance (3/1/2). Local develop
+integration is authorized at each completed phase; no push is authorized.
+
+
+### 2026-10-15: phase 4 integration and remaining-work checkpoint
+
+Source-verified core commit: `0ddfbcd8f18f04571cdf49f51036233d887d9074`.
+The attempted local merge into develop encountered 43 conflicts involving
+concurrent core/preparation accounting, reasoning metadata, model-specific
+n-gram contracts and extended weight codecs. The attempt was aborted after
+retaining its inventory and patch; develop is clean at its original
+`d00352805684c8ba0b4bf16acce43b6a34768482`. No phase merge is claimed.
+
+The roadmap now separates source verification from completed integration and
+records item 4.6a–e as the immediate remaining work. Existing algorithm,
+precision, reduction and selection behavior must be preserved. The same
+roadmap expands all remaining gate IDs with concrete sources, missing work and
+exit conditions. Its versioned pending-source snapshot retains 68 deliberately
+uncommitted paths and their hashes; unfinished work was not discarded or
+smuggled into the phase commit. See the roadmap's detailed ledger and
+`validation/refactor-phase4-integration-2026-10-15.json`.
+
+
+### 2026-10-15: gate 4.6 reconciliation checkpoint and detailed remaining ledger
+
+The active merge is now in `worktrees/refactor-core-integration` on
+`feature/core-owner-phase4-integration`, base `d0035280`, incoming `0ec4b3ab`.
+Its 43 original conflict paths are resolved in the index; no merge commit or
+change to develop is claimed. The original abort record is historical. Do not
+abort or restart this reconciliation.
+
+Current prepared-phase work-clock accounting, model reasoning metadata,
+separate 448/64-head n-gram contracts, extended weight codecs, backend failure
+poisoning and completed-frontier checks were retained with the split owners.
+An early cancellation/release path initially lost the initiating error; both
+causes now survive and the original assertion passes. The deterministic
+wall-clock test now delegates independent thread-CPU reads to the real clock.
+Merge-brace/indentation errors and two incorrect build target invocations are
+also retained as failed command receipts, not erased.
+
+CPU-only Debug ASan/UBSan checks pass: row/ngram 3/3 and focused
+core/flow/codec/reasoning/preparation/SSD/steering 18/18. LeakSanitizer is disabled
+under ptrace. No GPU/model run or throughput result comes from this checkpoint.
+The adapter configurations, full client integration, remaining automatic-merge
+review and phase-end same-reference Q2 guard are still pending before delivery.
+The roadmap's 4.6a–e ledger names their exact files and exit criteria.
+
+`development/validation/refactor-phase4-reconciliation-2026-10-15.json`
+retains source identities and hashes, actual checks/exits, resolved failures,
+remaining work and the historical Q2 reference. All 68 protected pending-source
+entries in the original worktree match the retained snapshot, including its
+intended deletions. They were not copied into this delivery. The canonical
+roadmap retains all later gates and deferred numerical debt with stable IDs;
+status is updated per completed item/blocker and before a handoff.
+
+### 2026-10-15: detailed ledger refreshed with integration build findings
+
+The canonical refactoring roadmap now links each remaining stable ID to its
+source boundary, dependency and exit condition. Its immediate 4.6a–e sequence
+also names the next commands/corrections in order. Implementation, focused
+verification, original-model qualification and local develop integration stay
+separate; gate 4.6 is still open.
+
+Current ASan/UBSan evidence covers 35 distinct focused CPU checks: row/ngram
+3/3, core 18/18 and clients 15/15 across the final affected runs (one test is
+shared by the last two groups). The HTTP fixture retains healthy shutdown
+exit0 and explicitly expects nonzero exit after deliberate worker poisoning.
+The selected WMMA provider builds locally with GPU visibility masked; reader
+ON/OFF syntax checks pass and 147 numerical kernel files match the retained
+same-profile source. This is not inference or throughput qualification.
+
+Shared GGUF/weight/row CMake targets fix the GLM composition's missing storage
+link. The subsequent link exposes three still-missing GLM executor APIs:
+reasoning format, literal tokenization and control-token metadata. This blocker
+is retained under 4.6d, with normal/sanitizer GLM checks still pending. The
+optional Python report's three existing state-event failures are tracked under
+7.1; the native benchmark contract passes. No parser acceptance change was
+retained after the temporary decoded-NUL assertion failed.
+
+The refreshed reconciliation checkpoint pins 92 changed source paths and 36
+command receipts, including failed builds and checks. All 68 protected future
+source entries were rehashed and remain unchanged. There is no completed merge
+or model benchmark for this reconciled executable. The phase-end benchmark
+must retain the historical Q2 reference and corpus-walk-v2 2/4/6/8K geometry.
+
+
+### 2026-10-15: gate 4.6 integrated acceptance and phase-end guard
+
+The GLM/core ABI blocker is resolved using the existing literal tokenizer,
+vocabulary-type metadata and Low reasoning markers. Unsupported forced closing
+remains explicit. Both Qwen and selected GLM bench/server link; shared C17
+storage composition works in root and standalone GLM builds. Forty distinct
+focused ASan/UBSan CPU checks pass across final affected runs; the separate
+standalone GLM configuration passes 3/3. Normal checks pass 46 across final
+affected runs: 45/46 initially, followed by the corrected source-path fixture
+1/1. Original failed commands remain in evidence and the reconciliation receipt.
+
+Phase-end Q2 `lie-refactor-phase4-q2-corpus-20261015-r4` completes the same
+historical-reference corpus-walk-v2 ABBA 2/4/6/8K protocol. Mean integrated PP
+1587.583/1508.476/1496.270/1485.510 and TG27.962/27.965/28.010/27.967 tok/s
+show no observed decrease against that reference. Both candidate arms match
+both pre-integration arms' 128 output IDs and prefill/decode logit hashes at
+all frontiers. Historical output parity remains false; client paths differ,
+so no causal speedup or task-quality claim follows. No numerical algorithm,
+precision, reduction or selection was changed by this reconciliation.
+
+Review, 27-file collection and external retirement pass. Release SHA256
+ab3a6014f6c2474cd3e589d88ed7317bdeb875dcd1db19601e59df83ca7ccbd6;
+no job or future grant remains. All 8,780 frozen source paths and 68 protected
+future entries remain unchanged. The canonical roadmap keeps the nineteen
+later stable IDs and deferred findings, with files, dependencies, exit criteria
+and explicit limits; 4.6 now needs only its accepted local commit/develop merge.

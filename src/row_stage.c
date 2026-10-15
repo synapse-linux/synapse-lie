@@ -1,8 +1,10 @@
 /* SPDX-License-Identifier: MIT */
+#define _POSIX_C_SOURCE 200809L
 #include "lie/row_stage.h"
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 typedef enum { EMPTY, READING, READY, CLAIMED, DRAINING } stage_phase;
 typedef struct {
@@ -11,9 +13,11 @@ typedef struct {
     lie_row_stage_key key;
     uint32_t *rows;
     float *values;
+    float *copy_output;
     size_t count, bytes;
     lie_row_status status;
     int io_errno;
+    uint64_t submitted_ns, ready_ns;
 } stage_slot;
 struct lie_row_stage {
     lie_row_stage_options options;
@@ -21,6 +25,28 @@ struct lie_row_stage {
     uint32_t elements;
     stage_slot slots[LIE_ROW_STAGE_MAX_SLOTS];
 };
+static uint64_t monotonic_ns(void) {
+    struct timespec t;
+    if (clock_gettime(CLOCK_MONOTONIC, &t) || t.tv_sec < 0 || t.tv_nsec < 0 ||
+        t.tv_nsec >= 1000000000 || (uint64_t)t.tv_sec >
+            (UINT64_MAX - (uint64_t)t.tv_nsec) / 1000000000)
+        return 0;
+    return (uint64_t)t.tv_sec * 1000000000 + (uint64_t)t.tv_nsec;
+}
+static void record_timing(lie_row_stage *p, const lie_row_completion *c) {
+    uint64_t observed = monotonic_ns();
+    if (!c->submitted_ns || !c->ready_ns || !observed ||
+        c->ready_ns < c->submitted_ns || observed < c->ready_ns ||
+        c->ready_ns - c->submitted_ns > UINT64_MAX - p->info.reader_active_ns ||
+        observed - c->ready_ns > UINT64_MAX - p->info.owner_resume_ns ||
+        p->info.timed_reads == UINT64_MAX) {
+        p->info.timing_valid = false;
+        return;
+    }
+    p->info.reader_active_ns += c->ready_ns - c->submitted_ns;
+    p->info.owner_resume_ns += observed - c->ready_ns;
+    ++p->info.timed_reads;
+}
 void lie_row_stage_options_init(lie_row_stage_options *o) {
     if (o)
         *o = (lie_row_stage_options){.abi_version = LIE_ROW_STAGE_ABI,
@@ -70,6 +96,7 @@ lie_row_status lie_row_stage_create(const lie_row_stage_options *o, lie_row_stag
         return LIE_ROW_LIMIT;
     p->options = *o;
     p->elements = elements;
+    p->info.timing_valid = true;
     p->info.owned_bytes = p->info.peak_owned_bytes = sizeof(*p);
     *out = p;
     return LIE_ROW_OK;
@@ -137,9 +164,12 @@ static lie_row_status collect(lie_row_stage *p, stage_slot *s, bool wait) {
                              : lie_row_reader_collect(p->options.reader, s->ticket, &c);
     if (rc != LIE_ROW_OK)
         return rc;
+    record_timing(p, &c);
     --p->info.pending;
     s->status = c.status;
     s->io_errno = c.io_errno;
+    s->submitted_ns = c.submitted_ns;
+    s->ready_ns = c.ready_ns;
     if (c.rows != s->count || c.elements != s->count * p->elements || c.tag != s->key.sequence) {
         s->status = LIE_ROW_IO;
         s->io_errno = EPROTO;
@@ -169,7 +199,7 @@ lie_row_status lie_row_stage_claim(lie_row_stage *p, lie_row_ticket ticket,
     if (!p || !key_valid(key) || !rows || !view)
         return LIE_ROW_INVALID;
     stage_slot *s = lookup(p, ticket);
-    if (!s || s->phase == DRAINING || s->phase == CLAIMED || !key_equal(key, &s->key) ||
+    if (!s || s->phase == DRAINING || s->phase == CLAIMED || s->copy_output || !key_equal(key, &s->key) ||
         s->count != count || memcmp(rows, s->rows, count * sizeof(*rows)))
         return LIE_ROW_STALE;
     lie_row_status rc = collect(p, s, false);
@@ -182,6 +212,36 @@ lie_row_status lie_row_stage_claim(lie_row_stage *p, lie_row_ticket ticket,
     *view = (lie_row_stage_view){s->values, s->rows, s->count, s->count * p->elements};
     return LIE_ROW_OK;
 }
+lie_row_status lie_row_stage_copy_start(lie_row_stage *p, lie_row_ticket ticket,
+    const lie_row_stage_key *key, const uint32_t *rows, size_t count,
+    float *output, size_t elements) {
+    if (!p || !key_valid(key) || !rows || !output || count > elements / p->elements)
+        return LIE_ROW_INVALID;
+    stage_slot *s = lookup(p, ticket);
+    if (!s || (s->phase != READING && s->phase != READY) || s->copy_output ||
+        !key_equal(key, &s->key) || s->count != count ||
+        memcmp(rows, s->rows, count * sizeof(*rows))) return LIE_ROW_STALE;
+    s->copy_output = output;
+    return LIE_ROW_OK;
+}
+lie_row_status lie_row_stage_copy_finish(lie_row_stage *p, lie_row_ticket ticket,
+                                        bool wait, lie_row_completion *out) {
+    if (!p || !out) return LIE_ROW_INVALID;
+    stage_slot *s = lookup(p, ticket);
+    if (!s || !s->copy_output || (s->phase != READING && s->phase != READY))
+        return LIE_ROW_STALE;
+    lie_row_status rc = collect(p, s, wait);
+    if (rc == LIE_ROW_PENDING || s->phase != READY) return rc;
+    if (rc == LIE_ROW_OK) {
+        memcpy(s->copy_output, s->values, s->count * p->elements * sizeof(float));
+        ++p->info.consumed;
+    }
+    *out = (lie_row_completion){.status = rc, .io_errno = s->io_errno,
+        .rows = s->count, .elements = s->count * p->elements, .tag = s->key.sequence,
+        .submitted_ns = s->submitted_ns, .ready_ns = s->ready_ns};
+    retire(p, s);
+    return LIE_ROW_OK;
+}
 lie_row_status lie_row_stage_release(lie_row_stage *p, lie_row_ticket ticket) {
     if (!p)
         return LIE_ROW_INVALID;
@@ -190,6 +250,7 @@ lie_row_status lie_row_stage_release(lie_row_stage *p, lie_row_ticket ticket) {
         return LIE_ROW_STALE;
     if (s->phase == DRAINING)
         return LIE_ROW_PENDING;
+    s->copy_output = NULL; /* Cancellation detaches the consumer; I/O owns its own buffer. */
     if (s->phase == CLAIMED) {
         retire(p, s);
         return LIE_ROW_OK;

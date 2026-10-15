@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic provider contract failures through the real worker. NOT-INFERENCE. */
 #include "lie/worker.h"
+#include "lie/events.h"
 #include "fake_executor.h"
 #include <assert.h>
 #include <stdio.h>
@@ -80,6 +81,49 @@ static void cancellation(fake_phase phase) {
     a=submit(w,"EMPTY",1); ji=terminal(a,LIE_FLOW_COMPLETE);
     assert(ji.finish==LIE_FINISH_STOP && !ji.output_tokens); lie_job_release(a); stop(w);
 }
+static void predispatch_logits_failure(bool close_fails) {
+    lie_worker *w=start();
+    lie_chat_request request={.count=1,.max_tokens=1};
+    request.messages[0]=(lie_chat_message){LIE_CHAT_USER,strdup("normal"),6};
+    lie_core_request defaults; lie_core_request_init(&defaults);
+    request.generation=defaults.generation;
+    request.generation.logprobs=true;
+    fake_sampling_logits_fault(true);
+    if (close_fails) fake_close_fault(true);
+    fake_barrier_arm_phase(FAKE_CLOSE);
+    lie_job *job=NULL;
+    assert(request.messages[0].content && !lie_worker_submit(w,&request,&job));
+    fake_barrier_wait();
+    /* The legacy raw abort can precede sequence retirement. The semantic
+     * terminal used by both clients must wait for all final error metadata. */
+    lie_event event;
+    assert(lie_job_event_next(job,&event)==LIE_FLOW_WOULD_BLOCK);
+    lie_job_info result; lie_job_snapshot(job,&result); assert(!result.retired);
+    fake_barrier_release();
+    lie_flow_status status=LIE_FLOW_WOULD_BLOCK;
+    for (unsigned n=0;n<3000 && status==LIE_FLOW_WOULD_BLOCK;++n) {
+        status=lie_job_event_next(job,&event);
+        if (status==LIE_FLOW_WOULD_BLOCK) pause_short();
+    }
+    assert(status==LIE_FLOW_OK && event.kind==LIE_EVENT_TURN_END &&
+           event.reason==LIE_TURN_ERROR && event.end==LIE_FLOW_ERROR &&
+           event.info.retired);
+    result=event.info;
+    assert(lie_job_event_next(job,&event)==LIE_FLOW_CLOSED);
+    lie_worker_info state=wait_state(w,LIE_FAILED);
+    assert(result.finish==LIE_FINISH_BACKEND && !result.decode_calls &&
+           !result.decode_ns && !result.output_tokens);
+    assert(strstr(result.error,"synthetic_sampling_logits_failure"));
+    if (close_fails) {
+      assert(strstr(result.error,"synthetic_sequence_close_failure"));
+      assert(strstr(state.error,"synthetic_sampling_logits_failure"));
+      assert(strstr(state.error,"synthetic_sequence_close_failure"));
+    }
+    assert(!state.decode_started && !state.decode_returned &&
+           !state.decode_single_calls && !state.decode_batches &&
+           !fake_calls_snapshot().decode && fake_calls_snapshot().close==1);
+    lie_job_release(job); stop(w);
+}
 int main(void) {
     const char *cases[]={"BAD-POSITION","BAD-EMITTED","BAD-STOP","NO-PROGRESS","BAD-EOS-POSITION",
         "NEGATIVE-TOKEN","LARGE-TOKEN","DECODE-REFUSAL","PREFILL-REFUSAL","TEXT-REFUSAL","TEXT-SIZE",
@@ -116,6 +160,8 @@ int main(void) {
     lie_worker_info info=idle(w);assert(info.state==LIE_FAILED&&info.decode_batches==1&&info.decode_batch_rows==2);
     assert(!fake_calls_snapshot().text);lie_job_release(a);lie_job_release(b);stop(w);
     cancellation(FAKE_PREFILL); cancellation(FAKE_DECODE);
+    predispatch_logits_failure(false);
+    predispatch_logits_failure(true);
     puts("executor frontier/byte guards, fail-closed peers, prefill/decode cancellation and retirement: PASS (NOT-INFERENCE)");
     return 0;
 }

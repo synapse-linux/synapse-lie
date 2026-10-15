@@ -36,6 +36,7 @@
 #include <array>
 #include <memory>
 #include <cmath>
+#include <stdexcept>
 #include <thread>
 #include <vector>
 #include <fcntl.h>
@@ -60,6 +61,7 @@ static bool same_file_snapshot(const struct stat& a,const struct stat& b) noexce
 struct Runtime {
     lie_attention_dispatch_counter attention_dispatch{};
     std::shared_ptr<qfn::Model> model;
+    lie_qwen_preparation *preparation{};
     std::thread::id owner{std::this_thread::get_id()};
     std::uint32_t chunk{}, width{1}, drafts{};
     uint8_t state_quant{};
@@ -73,8 +75,6 @@ struct Runtime {
     std::vector<StateFile> state_files;
     std::shared_ptr<const gufo::sampling::ConstraintVocabulary> vocabulary;
     std::unique_ptr<lie_gufo::PromptVocabulary> prompt_vocabulary;
-    lie_qwen_preparation *preparation{};
-    uint64_t selected_preparation{}, selected_preparation_sequence{};
 #if defined(LIE_GUFO_STATE_ACCESS) && LIE_C17_SAMPLING
     lie_penalty_options dry_breaker_key{};
     std::shared_ptr<const std::vector<lie_dry_breaker>> dry_breakers;
@@ -91,6 +91,9 @@ struct Runtime {
     ~Runtime(){lie_qwen_preparation_destroy(preparation);for(auto& f:state_files)::close(f.fd);if(steering_bank)lie_steering_bank_release(&steering_bank);}
 };
 struct lie_model { std::shared_ptr<Runtime> runtime; };
+static uint32_t vocab_size(const Runtime& runtime) noexcept {
+    return runtime.model->VocabSize();
+}
 struct lie_vision_prompt { std::shared_ptr<Runtime> runtime;std::shared_ptr<const gufo::models::qwen::vision::Prompt> prompt; };
 struct lie_sequence {
     std::shared_ptr<Runtime> runtime;
@@ -147,7 +150,7 @@ lie_status failed(const std::shared_ptr<Runtime> &r, lie_error *e, const std::st
  * not transfer Gufo Session storage or numerical forward ownership. */
 static lie_sequence_frontier frontier(lie_sequence *s) noexcept {
     return {s,s->runtime.get(),static_cast<uint32_t>(s->session->Position()),
-        static_cast<uint32_t>(s->session->ContextSize()),s->runtime->model->VocabSize(),
+        static_cast<uint32_t>(s->session->ContextSize()),vocab_size(*s->runtime),
         s->session->IsValid(),s->stopped,s->cancelled.load(),s->forced_token};
 }
 static lie_status plan_decode(lie_sequence *const *rows,const uint32_t *limits,
@@ -456,7 +459,7 @@ extern "C" lie_status lie_model_get_info(lie_model *m, lie_model_info *info, lie
     if (!m || !info) return error(e, LIE_INVALID, "invalid model/info");
     return guarded(m->runtime, e, [&] {
         const auto &model = m->runtime->model;
-        *info = {LIE_EXECUTOR_ABI, model->MaxContext(), model->VocabSize(), model->PrefillCapacity(), m->runtime->width, model->HasMtp()?1u:0u,
+        *info = {LIE_EXECUTOR_ABI, model->MaxContext(), vocab_size(*m->runtime), model->PrefillCapacity(), m->runtime->width, model->HasMtp()?1u:0u,
                  model->ResidentBytes(), model->SessionBytes(model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive, model->MaxContext()),
                  model->DeferredScratchBytes()};
         return LIE_OK;
@@ -519,7 +522,7 @@ extern "C" lie_status lie_model_token_text(lie_model *m, int32_t token, char *ou
     if (!m || !required || (!out && capacity) || token < 0)
         return error(e, LIE_INVALID, "invalid token/output");
     return guarded(m->runtime, e, [&] {
-        if (static_cast<uint32_t>(token) >= m->runtime->model->VocabSize()) return error(e, LIE_INVALID, "token out of vocabulary");
+        if (static_cast<uint32_t>(token) >= vocab_size(*m->runtime)) return error(e, LIE_INVALID, "token out of vocabulary");
         auto text = m->runtime->model->TokenText(token); *required = text.size();
         if (text.size() > capacity) return error(e, LIE_BUFFER_SMALL, "text buffer too small");
         if (!text.empty()) std::memcpy(out, text.data(), text.size());
@@ -543,7 +546,7 @@ extern "C" lie_status lie_model_token_is_stop(lie_model *m, int32_t token,
     if (!m || !out || token < 0)
         return error(e, LIE_INVALID, "invalid token/stop destination");
     return guarded(m->runtime, e, [&] {
-        if (static_cast<uint32_t>(token) >= m->runtime->model->VocabSize())
+        if (static_cast<uint32_t>(token) >= vocab_size(*m->runtime))
             return error(e, LIE_INVALID, "token out of vocabulary");
         *out = m->runtime->model->IsStopToken(token) ? 1u : 0u;
         return LIE_OK;
@@ -778,7 +781,7 @@ extern "C" lie_status lie_sequence_configure(lie_sequence *s,const lie_generatio
         if (o->logit_bias_count) {
           if (!o->logit_bias || o->logit_bias_count > LIE_LOGIT_BIAS_MAX)
             return error(e, LIE_INVALID, "invalid logit bias");
-          c.logit_bias.resize(s->runtime->model->VocabSize());
+          c.logit_bias.resize(vocab_size(*s->runtime));
           for (size_t i = 0; i < o->logit_bias_count; ++i) {
             const auto b = o->logit_bias[i];
             if (b.token < 0 ||
@@ -818,7 +821,8 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
       auto model = s->runtime->model;
       s->runtime->vocabulary =
           std::make_shared<gufo::sampling::ConstraintVocabulary>(
-              model->VocabSize(), [model](uint32_t t) {
+              vocab_size(*s->runtime), [model
+                                  ](uint32_t t) {
                 return gufo::sampling::ConstraintVocabulary::Piece{
                     model->TokenText(static_cast<int32_t>(t)),
                     model->IsStopToken(static_cast<int32_t>(t))};
@@ -851,7 +855,7 @@ extern "C" lie_status lie_sequence_sampling_logits(lie_sequence *s, float *out,
       s->sampling_started = true;
     }
     if (s->forced_token >= 0) {
-      *required = s->runtime->model->VocabSize();
+      *required = vocab_size(*s->runtime);
       if (*required > capacity)
         return error(e, LIE_BUFFER_SMALL, "reporting destination too small");
       std::fill_n(out, *required, -std::numeric_limits<float>::infinity());
@@ -906,8 +910,9 @@ extern "C" lie_status lie_sequence_force_next_token(lie_sequence *s,
     int32_t token, lie_error *e) {
   if (!s || token < 0) return error(e, LIE_INVALID, "invalid forced token");
   return guarded(s->runtime, e, [&] {
-    if (static_cast<uint32_t>(token) >= s->runtime->model->VocabSize() ||
-        s->runtime->model->IsStopToken(token) || s->forced_token >= 0 ||
+    if (static_cast<uint32_t>(token) >= vocab_size(*s->runtime) ||
+        s->runtime->model->IsStopToken(token) ||
+        s->forced_token >= 0 ||
         s->stopped || !s->session->IsValid() || !s->session->Position() ||
         s->session->Position() >= s->session->ContextSize())
       return error(e, LIE_INVALID, "forced token frontier unavailable");
@@ -1030,7 +1035,8 @@ extern "C" lie_status lie_model_kernel_plan_snapshot(lie_model *m,
     if(!m||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out))
         return error(e,LIE_INVALID,"invalid kernel plan snapshot");
     auto rc=owner(m->runtime,e,true);if(rc!=LIE_OK)return rc;
-    lie_kernel_plan_info_init(out);return LIE_OK;
+    lie_kernel_plan_info_init(out);
+    return LIE_OK;
 }
 extern "C" lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,lie_error *e) {
     if(!s||!out)return error(e,LIE_INVALID,"invalid terminal token destination");
@@ -1251,6 +1257,7 @@ static lie_status state_copy(lie_sequence *s,const lie_state_layout *layout,void
     if(!lie_state_layout_equal(layout,&expected))return error(e,LIE_INVALID,"state transfer layout mismatch");
     return guarded(s->runtime,e,[&]{
 #ifdef LIE_GUFO_STATE_ACCESS
+        if(restore){auto prepared=invalidate_preparation(s,true,e);if(prepared!=LIE_OK)return prepared;}
         std::string message;
         SteeringStep policy;
         lie_steering_state_view view;view.abi_version=LIE_STEERING_STATE_BINDING_ABI;view.struct_bytes=sizeof(view);
@@ -1386,7 +1393,13 @@ extern "C" lie_status lie_sequence_attach_vision(lie_sequence *s,const lie_visio
 }
 extern "C" lie_status lie_vision_prompt_close(lie_vision_prompt **p,lie_error *e){
     if(!p||!*p)return error(e,LIE_INVALID,"invalid vision prompt handle");
-    auto rc=owner((*p)->runtime,e,true);if(rc!=LIE_OK)return rc;delete *p;*p=nullptr;return LIE_OK;
+    /* Prompt holds host pixels/tokens only. A diagnostic observer may release
+     * its prompt on the model owner thread; refusing that cleanup would orphan
+     * the opaque handle after the core has retired the request. Keep the ABI's
+     * owner-thread rule, but do not treat destruction as executor reentry. */
+    if((*p)->runtime->owner!=std::this_thread::get_id())
+        return error(e,LIE_WRONG_OWNER,"device worker ownership violation");
+    delete *p;*p=nullptr;return LIE_OK;
 }
 
 extern "C" lie_status lie_vision_prompt_cache_scope(const lie_vision_prompt *p,unsigned char out[32],lie_error *e){

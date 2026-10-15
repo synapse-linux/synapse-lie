@@ -38,8 +38,8 @@ def fixture(tokens,types,merges):
 def main():
     cli, unit, directory=map(Path,sys.argv[1:])
     directory.mkdir(parents=True,exist_ok=True)
-    abc=alphabet(); tokens=[abc[b] for b in range(256)]+['ab','abc','<stop>']
-    types=[1]*258+[3]; merges=['a b','ab c']; path=directory/'tokenizer.gguf'
+    abc=alphabet(); tokens=[abc[b] for b in range(256)]+['ab','abc','<stop>','<frame>','<unused>']
+    types=[1]*258+[3,4,5]; merges=['a b','ab c']; path=directory/'tokenizer.gguf'
     path.write_bytes(fixture(tokens,types,merges))
     subprocess.run([str(unit.resolve()),str(path.resolve())],check=True)
     journal=[]

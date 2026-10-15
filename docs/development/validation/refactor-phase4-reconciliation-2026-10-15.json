@@ -1,0 +1,1971 @@
+{
+  "schema": "synapse-lie.refactor-reconciliation.v1",
+  "recorded_at_utc": "2026-10-15T12:04:05.461670+00:00",
+  "scope": "Gate 4.6 behavior-preserving integration; CPU validation and one completed original-Q2 phase-end historical corpus guard.",
+  "worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+  "branch": "feature/core-owner-phase4-integration",
+  "base": "d00352805684c8ba0b4bf16acce43b6a34768482",
+  "merge_head": "0ec4b3ab2876c54b36031d08dc41d23794fed646",
+  "source_verified_commit": "0ddfbcd8f18f04571cdf49f51036233d887d9074",
+  "merge_in_progress": true,
+  "merge_commit": null,
+  "develop_merge": null,
+  "develop_ref": "d00352805684c8ba0b4bf16acce43b6a34768482",
+  "original_conflict_count": 43,
+  "original_conflict_paths": [
+    "CMakeLists.txt",
+    "adapters/gufo-state/ngram-reader-edits.json",
+    "adapters/gufo.cpp",
+    "adapters/gufo_ngram.hpp",
+    "adapters/gufo_preparation.hpp",
+    "cmake/gufo-runtime/CMakeLists.txt",
+    "cmake/provider/Build.cmake",
+    "cmake/provider/Source.cmake",
+    "cmake/provider/Verify.cmake",
+    "docs/COORDINATION.md",
+    "docs/PROGRESS.md",
+    "include/lie/flow.h",
+    "include/lie/preparation.h",
+    "include/lie/qwen_ngram.h",
+    "include/lie/qwen_preparation.h",
+    "include/lie/row_reader.h",
+    "include/lie/row_stage.h",
+    "include/lie/weight_decode.h",
+    "src/core_admission.c",
+    "src/core_decode.c",
+    "src/core_model_admission.c",
+    "src/core_owner_step.c",
+    "src/core_prefill.c",
+    "src/core_retire.c",
+    "src/executor_unavailable.c",
+    "src/flow.c",
+    "src/http/request_transport.c",
+    "src/models/qwen_ngram.c",
+    "src/models/qwen_preparation.c",
+    "src/row_reader.c",
+    "src/row_stage.c",
+    "src/server.c",
+    "src/weight_decode.c",
+    "src/worker.c",
+    "tests/bench_executor.c",
+    "tests/fake_executor.c",
+    "tests/preparation_executor.c",
+    "tests/preparation_fixture.h",
+    "tests/test_core.c",
+    "tests/test_row_reader.c",
+    "tests/test_steering_core.c",
+    "tests/test_weight_decode.c",
+    "tools/core-bench.c"
+  ],
+  "unmerged_index_paths": [],
+  "conflict_resolution": "43 original conflicts resolved. Final automatic-merge review preserves prepared-phase accounting, model metadata, signed zero, codecs and initiating/retirement errors. Source/build/checks accepted; local commits remain.",
+  "protected_source_worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan",
+  "protected_pending_paths_checked": 68,
+  "protected_pending_path_mismatches": [],
+  "verification": {
+    "kind": "CPU validation plus separate original-Q2 corpus preservation/performance guard",
+    "configuration": "Debug; LIE_GUFO_RUNTIME=OFF; LIE_GUFO_STATE_ACCESS=ON; LIE_SANITIZERS=ON; LIE_SYSTEM_LIBUV=ON",
+    "leak_sanitizer": "disabled under ptrace: ASAN_OPTIONS=detect_leaks=0",
+    "row_ngram_tests": {
+      "passed": 3,
+      "total": 3
+    },
+    "core_tests_final": {
+      "passed": 18,
+      "total": 18
+    },
+    "gpu_run": true,
+    "throughput_benchmark": true,
+    "adapter_object_compiled": true,
+    "client_integration_verified": true,
+    "client_fixture_tests_final": {
+      "passed": 15,
+      "total": 15,
+      "scope": "CPU ASan/UBSan, across final affected runs; not full model parity",
+      "receipts": [
+        "client-ctest-asan-r2.json",
+        "http-synthetic-asan-r3.json"
+      ]
+    },
+    "distinct_focused_cpu_tests_passed": 40,
+    "normal_build_focused_tests": {
+      "distinct_passed": 46,
+      "initial_passed": 45,
+      "initial_total": 46,
+      "initial_exit": 8,
+      "affected_rerun_passed": 1,
+      "affected_rerun_exit": 0,
+      "receipts": [
+        "normal-focused-ctest.json",
+        "provider-source-paths-r2.json"
+      ],
+      "limit": "Passing across final affected runs; original failed run is retained."
+    },
+    "optional_python_bench_oracle": {
+      "passed": 22,
+      "total": 25,
+      "exit_code": 1,
+      "open_item": "7.1",
+      "cause": "Existing first_frontier state diagnostics rejected by unchanged legacy state-report reader."
+    },
+    "provider_compile": {
+      "exit_code": 0,
+      "label": "refactor-phase4-provider-r2-20261015",
+      "gpu_visibility": "masked",
+      "f32_prefill_attention": false,
+      "numerical_kernel_files_compared": 147,
+      "numerical_kernel_file_differences": 0
+    },
+    "adapter_reader_syntax": {
+      "on_exit": 0,
+      "off_exit": 0,
+      "limit": "Compilation only; reader OFF runtime not qualified."
+    },
+    "product_link": {
+      "qwen_bench_and_server": "built",
+      "glm_bench_and_server": "built",
+      "combined_target_list_exit_code": 0,
+      "qwen_receipt": "evidence/refactor-phase4-product-r4-thermal-20261015/result.json",
+      "glm_receipt": "evidence/refactor-phase4-glm-product-thermal-20261015/result.json",
+      "identity_receipt": "evidence/refactor-phase4-reconciliation-20261015/product-identities.json",
+      "limit": "GLM compile/link and host contracts; no new GLM original-model qualification."
+    },
+    "glm_host_sanitizer_build": {
+      "exit_code": 0,
+      "receipt": "glm-host-build-asan-r3.json",
+      "ctest_executed": true,
+      "ctest_exit": 0,
+      "tests_passed": 5,
+      "tests_total": 5,
+      "test_receipt": "glm-host-ctest-asan.json"
+    },
+    "glm_standalone": {
+      "configure_exit": 0,
+      "build_exit": 0,
+      "ctest_exit": 0,
+      "passed": 3,
+      "total": 3,
+      "scope": "GPU-masked ASan/UBSan GGUF/parser/tokenizer/executor fixtures; no model inference"
+    },
+    "phase_end_q2": {
+      "plan_sha256": "75ab085affa294a8e25a882e9896dcab258720cfa3d65e6eb50f46aeeaae634c",
+      "candidate_sha256": "5101583668fc8926ccc84b9aa7d969eb25bb45218db5a8239bf09f9543a66285",
+      "actual_launch_exit": 0,
+      "review_passed": true,
+      "external_check_exit": 0,
+      "collected_artifacts": 26,
+      "strong_sha256": "aebcb2092ae3b13126fa5e91965730526f45944e18301c7b4ac7933d7d14d260",
+      "release_sha256": "ab3a6014f6c2474cd3e589d88ed7317bdeb875dcd1db19601e59df83ca7ccbd6",
+      "historical_output_parity": false,
+      "same_source_preservation": true,
+      "comparisons": [
+        {
+          "prompt_tokens": 2048,
+          "control_pp_tps": [
+            1561.7311995934765,
+            1553.3706645419063
+          ],
+          "candidate_pp_tps": [
+            1590.9416666190796,
+            1584.2246069710284
+          ],
+          "control_tg_tps": [
+            27.52474456311833,
+            27.81127779571353
+          ],
+          "candidate_tg_tps": [
+            27.944076262440504,
+            27.980688722832348
+          ],
+          "pp_delta_percent": 1.9281683898127122,
+          "tg_delta_percent": 1.0639409942103217
+        },
+        {
+          "prompt_tokens": 4096,
+          "control_pp_tps": [
+            1422.3118812074338,
+            1419.788303782151
+          ],
+          "candidate_pp_tps": [
+            1508.0475965917776,
+            1508.905362733209
+          ],
+          "control_tg_tps": [
+            27.76957674319469,
+            27.79015691161725
+          ],
+          "candidate_tg_tps": [
+            27.946883087655344,
+            27.983424239895445
+          ],
+          "pp_delta_percent": 6.152238237725682,
+          "tg_delta_percent": 0.6669824499901278
+        },
+        {
+          "prompt_tokens": 6144,
+          "control_pp_tps": [
+            1421.0440572915534,
+            1416.4144204679087
+          ],
+          "candidate_pp_tps": [
+            1495.8384106474982,
+            1496.7017768323888
+          ],
+          "control_tg_tps": [
+            27.769217446448053,
+            27.803810972316498
+          ],
+          "candidate_tg_tps": [
+            27.991435303962955,
+            28.028835070496882
+          ],
+          "pp_delta_percent": 5.46551468280454,
+          "tg_delta_percent": 0.8047824068991627
+        },
+        {
+          "prompt_tokens": 8192,
+          "control_pp_tps": [
+            1414.6465160410598,
+            1413.5355563988164
+          ],
+          "candidate_pp_tps": [
+            1487.7630454326475,
+            1483.25773304585
+          ],
+          "control_tg_tps": [
+            27.554349134111284,
+            27.776770906000106
+          ],
+          "candidate_tg_tps": [
+            27.963917268819795,
+            27.970140164825164
+          ],
+          "pp_delta_percent": 5.050548457631443,
+          "tg_delta_percent": 1.0896894787173705
+        }
+      ],
+      "limits": "Same corpus-walk-v2 and physical IDs, earlier prefix cached; 2048 new PP tokens per frontier. Historical client paths/outputs differ; no causal speedup or full bench/server/vision/quality claim."
+    }
+  },
+  "retained_failures": [
+    {
+      "item": "4.6b",
+      "receipt": "core-build.json",
+      "cause": "Extra merge brace and reasoning-query indentation.",
+      "resolution": "corrected; final build and core tests pass"
+    },
+    {
+      "item": "4.6a",
+      "receipt": "core-build-r2.json",
+      "cause": "Incomplete preparation-retirement conflict hunk.",
+      "resolution": "restored exactly-once release and both error causes; final checks pass"
+    },
+    {
+      "item": "4.6e",
+      "receipts": [
+        "core-build-r3.json",
+        "core-build-r4.json"
+      ],
+      "cause": "Incorrect generic/raw steering build target names.",
+      "resolution": "existing aligned/kvc targets built; failed commands retained"
+    },
+    {
+      "item": "4.6b",
+      "receipt": "core-ctest.json",
+      "cause": "Early preparation release lost cancellation cause when release failed too.",
+      "resolution": "both causes retained; unchanged assertion passes"
+    },
+    {
+      "item": "4.6a",
+      "receipt": "core-ctest.json",
+      "cause": "Monotonic fixture rejected independent optional thread-CPU clock.",
+      "resolution": "thread CPU delegates to real clock; existing wall-time oracle assertions unchanged and passing"
+    },
+    {
+      "item": "4.6d",
+      "receipt": "client-ctest-asan.json",
+      "cause": "Loopback socket EPERM in sandbox and temporary decoded-NUL acceptance assertion contradicted actual parser behavior.",
+      "resolution": "Owned loopback checks rerun outside sandbox; temporary assertion withdrawn, original rejection preserved. Separate documented contract debt is 2.2."
+    },
+    {
+      "item": "4.6d",
+      "receipt": "client-ctest-asan-r2.json",
+      "cause": "HTTP fixture expected exit0 after deliberately poisoning the worker; source-verified client now preserves nonzero shutdown errors.",
+      "resolution": "Fixture expects exit1 only after poison and still checks healthy shutdown exit0; http-synthetic-asan-r3.json passes."
+    },
+    {
+      "item": "4.6c",
+      "receipt": "evidence/refactor-phase4-product-thermal-20261015/result.json",
+      "cause": "Merged adapter repeated preparation member and RowTable/RowHistory definitions.",
+      "resolution": "Duplicate declarations removed; reader ON/OFF syntax and current adapter object compile pass."
+    },
+    {
+      "item": "4.6e",
+      "receipts": [
+        "glm-host-build-asan.json",
+        "evidence/refactor-phase4-product-r2-thermal-20261015/result.json"
+      ],
+      "cause": "GLM copied gguf.c without linking its current weight/row owner.",
+      "resolution": "Shared storage CMake owner reused by root and standalone GLM; root products and 3/3 standalone sanitizer checks now pass."
+    },
+    {
+      "item": "4.6d",
+      "receipts": [
+        "glm-host-build-asan-r2.json",
+        "evidence/refactor-phase4-product-r3-thermal-20261015/result.json"
+      ],
+      "cause": "GLM provider lacks lie_model_get_reasoning_format, lie_model_tokenize_literal and lie_model_token_is_control required by current common core.",
+      "resolution": "Real existing literal tokenizer and vocabulary-type metadata bound; existing Low think markers described, forced-close remains unsupported. Five GLM sanitizer checks and both product links pass."
+    },
+    {
+      "item": "7.1",
+      "receipt": "core-bench-python-asan.json",
+      "cause": "Legacy Python state report requires obsolete exact event sequence; current unchanged producer emits first_frontier diagnostics.",
+      "resolution": "OPEN: reconcile duplicate reporting with native contract, preserving authoritative protocol and diagnostics; diagnosis receipt retained."
+    },
+    {
+      "item": "4.6e",
+      "receipt": "normal-focused-ctest.json",
+      "cause": "Source-path fixture ran configure-only CMake properties in script mode.",
+      "resolution": "Same source/path assertions moved to language-free CMake configuration; affected source-path test passes."
+    },
+    {
+      "item": "4.6e",
+      "receipt": "glm-product-configure.json",
+      "cause": "Qwen-only C17 row-reader default left enabled in a GLM composition.",
+      "resolution": "GLM product uses explicit existing row-reader OFF profile. Second configure and both product links pass; guard unchanged."
+    }
+  ],
+  "remaining_before_gate4_delivery": [
+    {
+      "id": "4.6",
+      "state": "source/build/checks/phase-end guard accepted; integration pending",
+      "next": "Commit the existing feature merge, fast-forward clean develop locally, record exact commits. No source edits or repeat benchmark needed."
+    }
+  ],
+  "unchanged_reference": {
+    "sha256": "f5005d005359efaa46ed782039998d3575f29a3ef1fd95422466215698a01441",
+    "host": ".157",
+    "path": "run/halo-q2-attention-compact-corpus8k-20261012-r2/candidate",
+    "protocol": "corpus-walk-v2; 2K/4K/6K/8K; chunk2048; TG128; C1 AR; ABBA"
+  },
+  "historical_evidence_worktree": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan",
+  "source_files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "c02065077bd49db14ce43e2471fe8872e9d6b315a7f98d5229cfc257c009b66b"
+    },
+    {
+      "path": "adapters/gufo-state/access.hpp",
+      "sha256": "ec5e3208bd556c5839f9aa46b345419a1b9ef1428eedec50faea1e3caabb6af9"
+    },
+    {
+      "path": "adapters/gufo-state/ngram-reader-edits.json",
+      "sha256": "1f5cacbf2f543fcc852d5959acae5c13134f8b1289b98e202dd8ade42283ca87"
+    },
+    {
+      "path": "adapters/gufo-state/vision-weight-edits.json",
+      "sha256": "5f3a443e1a021f2309290b4a8bc83e6635cf58d91a0e21d1a9190ee8c3dcaf1d"
+    },
+    {
+      "path": "adapters/gufo.cpp",
+      "sha256": "e57a22d8197b7a971207288b17e2881fe0f7b3f8dc6e60e424af246df0cf3a3d"
+    },
+    {
+      "path": "adapters/gufo_ngram.hpp",
+      "sha256": "b5e3f71692682949b0cae1826c6f27f985995e9d4b33602c3f97a59365902b38"
+    },
+    {
+      "path": "adapters/gufo_preparation.hpp",
+      "sha256": "1d2c65e56f131a3b255d21f74521672f49adf3b0ae81ea6754fc7c9525643108"
+    },
+    {
+      "path": "cmake/glm53/CMakeLists.txt",
+      "sha256": "9e8d285355912aa0829ae3e0e83b5afd2a88c86d579c108b322c8921ab8e909b"
+    },
+    {
+      "path": "cmake/model-storage.cmake",
+      "sha256": "3bcad61a15eefbdacc30569e5cc3f652745c0569b655d6f65b552191adac140e"
+    },
+    {
+      "path": "experiments/glm53-qwen-mmvq.hip.cpp.patch",
+      "sha256": "74d053263226abe6a9a36b72ae972b6b84b4ca000d958c5a6f8169d4bbad90ea"
+    },
+    {
+      "path": "experiments/glm53-qwen-vecdotq.hpp.patch",
+      "sha256": "0742b3322fb7fc25fb53062cdbccce2b3740c1964aba350014f946629f18d97f"
+    },
+    {
+      "path": "include/lie/core.h",
+      "sha256": "59b4da1bb8d0d22ed04e21d06f92c78d1b7d2b91e35896205acf68eb53ebb7cf"
+    },
+    {
+      "path": "include/lie/events.h",
+      "sha256": "5278ce6995bb86bddab8de7fd1e375a453c45b0ea8eddad7249b66321b5e928c"
+    },
+    {
+      "path": "include/lie/flow.h",
+      "sha256": "c6f5ac18c9fdc716704d3ce705fbd5ce19dd1c216e98b3fcca6ddbba6c2984b2"
+    },
+    {
+      "path": "include/lie/glm53_tokenizer.h",
+      "sha256": "951f00fbe6c3f27c268246b57f8fffe3b57e5f7ea3db5d62cb58e7b1b21914e0"
+    },
+    {
+      "path": "include/lie/preparation.h",
+      "sha256": "4b2d7f95c3fadaffc694c8a3c5b4a5e86a99d105aa71efddc5039c03abcca944"
+    },
+    {
+      "path": "include/lie/qwen_preparation.h",
+      "sha256": "d1b08e52a2126ea2ddb5074ac58c31729a6aacccc2797d146b0dbd0006f38b16"
+    },
+    {
+      "path": "include/lie/row_reader.h",
+      "sha256": "f999937efdd0aaa0d21f227eadfdf6a71531ab9a0fe56ec9f49b71426571a104"
+    },
+    {
+      "path": "include/lie/row_stage.h",
+      "sha256": "877f70bce4223dbc28e417e9c7793abebed683b2221ba65b204787c22b6d1187"
+    },
+    {
+      "path": "src/core_admission.c",
+      "sha256": "707eef52d8e7b89cf4a529679ae0f5bcead3ab8c50aff2fb61f82648c733f8d5"
+    },
+    {
+      "path": "src/core_cache.c",
+      "sha256": "60a3f2ff52326ea2195529c09c636eb57c5ba537d4ef35a68dba6d157c919167"
+    },
+    {
+      "path": "src/core_clock.c",
+      "sha256": "7d03267be3a4fb593e0f1ada3491a17d1698f292eab7ea3e61648f885fc7f91f"
+    },
+    {
+      "path": "src/core_clock.h",
+      "sha256": "fb4b726087a4a161429776c8ea2fbe550a8e54ff49274df43b967614ef28efd5"
+    },
+    {
+      "path": "src/core_decode.c",
+      "sha256": "0b1e845124815abc1a4d231d820784d9a592eed2a16b872e5384e88d533aeea2"
+    },
+    {
+      "path": "src/core_decode_dispatch.c",
+      "sha256": "55a776ed951e9aae7f57141052fbb979c45c077914217421d2c01c5d3b611eb3"
+    },
+    {
+      "path": "src/core_decode_internal.h",
+      "sha256": "cae6ad6cb2e56a072de3775de95b85071dac5216a4c5d45a7eea9e668ce648cc"
+    },
+    {
+      "path": "src/core_decode_publish.c",
+      "sha256": "3ae800b77620ddb3255b74e5c8bf80fdf0fff24b5da40966501ce04b21584588"
+    },
+    {
+      "path": "src/core_decode_validate.c",
+      "sha256": "ce31081e7896900e20382eeeab9a9ab4ad95df798f74e332ef6c75f58c2d0977"
+    },
+    {
+      "path": "src/core_events.c",
+      "sha256": "6287b308cb65fce7ddf583ed49a0f7d4f6bf08f74f82db86549a0f653b72fbf1"
+    },
+    {
+      "path": "src/core_kernel_plan.c",
+      "sha256": "161e97c07559c3153a30f4b925e0667cb8b8fd6d0e4544a3bdf1395a9c21a2b1"
+    },
+    {
+      "path": "src/core_model_admission.c",
+      "sha256": "5ae027e2db27519ae02cb59a664d14a3bc673a902793decb499a0ac56bcda00f"
+    },
+    {
+      "path": "src/core_owner_cache.c",
+      "sha256": "c0216f241e634f690aacb0d8dc46425eb0afc18620e91a01cb22e70924c7bfe4"
+    },
+    {
+      "path": "src/core_owner_schedule.c",
+      "sha256": "d5281a3b0a47b74382e3983fe170b04cb3e43a1902c0bbb6230d62a8c347b909"
+    },
+    {
+      "path": "src/core_owner_step.c",
+      "sha256": "02fd42186f94f50a84f4f8117af94cfbc872e00a054714cf173e1ca48c41657e"
+    },
+    {
+      "path": "src/core_owner_wait.c",
+      "sha256": "721bb20d1b127375774db273b681a260d9cf33fb89a0f9bf8d1b1c1e0c7ce194"
+    },
+    {
+      "path": "src/core_prefill.c",
+      "sha256": null
+    },
+    {
+      "path": "src/core_prefill_execute.c",
+      "sha256": "5aacd60a9a7cbba5897eec223cd0b482243e0257abd2732480b277c7e45ffd4e"
+    },
+    {
+      "path": "src/core_preparation.c",
+      "sha256": "75efb36559403fbb98d5b98a684f925e9483563e2b8b820a9d8ff088fe8b67e3"
+    },
+    {
+      "path": "src/core_prompt.c",
+      "sha256": "4ae130ffb405aa870d58bda7ef98a4a79ba097d06bc85216a9c56c4d127c3604"
+    },
+    {
+      "path": "src/core_retire.c",
+      "sha256": "c24870765176019d8f6dd4bf739194efce7a0819bee45a848237dd15b5bf40b3"
+    },
+    {
+      "path": "src/core_sequence_configure.c",
+      "sha256": "065c7957c2d93d4556ed942536a442e4276927065773e9cadd24ad1a62e2ce7b"
+    },
+    {
+      "path": "src/core_steering.c",
+      "sha256": "6f35ca3a95997a20339742da081d028adb8aafa6530c0a69e161bf79a2eaf4e3"
+    },
+    {
+      "path": "src/core_submit.c",
+      "sha256": "69011e8296cf2f03160d0e3ecb45c1cacc19f036d024afd1a869ecf64e55b3e3"
+    },
+    {
+      "path": "src/executor_unavailable.c",
+      "sha256": "c3035f7f8a2f949fa80f945dad54a9657695b0ac54562076465763a2b16d483e"
+    },
+    {
+      "path": "src/http/event_delivery.c",
+      "sha256": "ff4b86b7a9fc48b33e0dde8cc0cdf28379188d7c4c4def92c78d76acd3159087"
+    },
+    {
+      "path": "src/http/openai_choices.c",
+      "sha256": "f292e160bfe56779f98ff606b7cefc3bc07239053a07360ba259d33b5ca998b6"
+    },
+    {
+      "path": "src/http/openai_single.c",
+      "sha256": "54f3f5b28710943f6bf82815587cdbaa8627bb69a76fcef3eebd3b3fe5f4778a"
+    },
+    {
+      "path": "src/http/openai_wire.h",
+      "sha256": "ad204244fe6d0ec6e8d0c358f0a49d96f096cd0337dcae164d2be380b7e0091e"
+    },
+    {
+      "path": "src/http/request_transport.c",
+      "sha256": "920bbd06bfe05374bc4cdd83a688ae65b1fb0dfbb5f52fde2135433e9f8ee106"
+    },
+    {
+      "path": "src/http/server_internal.h",
+      "sha256": "90448f347c79263edcc77f9547563876af3c6793d822398bdb1ff96057b28bcc"
+    },
+    {
+      "path": "src/http/server_views.c",
+      "sha256": "873313b96352f41410cca61b15b4f58bec34cd04be325f9aaec37e4fd2b4ab34"
+    },
+    {
+      "path": "src/models/glm53/capabilities.c",
+      "sha256": "49732b62e131a2426e7428841d4d840c35f21b9527522c239894ee7fdf74442b"
+    },
+    {
+      "path": "src/models/glm53/executor.c",
+      "sha256": "164df674ec850dd4877db09a21b6629953757116e673bf36003040901db20eb6"
+    },
+    {
+      "path": "src/models/glm53/kda_chunk_wrapper.hip.inc",
+      "sha256": "0c1ef0e715e598e4a42e4c160e5b518f20817fc1918feca5710a65b8bcb9b616"
+    },
+    {
+      "path": "src/models/glm53/qwen_dense_wrapper.hip.inc",
+      "sha256": "34a0f5fdbea023bb5492ffa2cb9c98fdf9c9df7857e62e9ca67b4c0c7853b7f3"
+    },
+    {
+      "path": "src/models/glm53/qwen_mmq_wrapper.hip.inc",
+      "sha256": "6a033f560b03c4297c6117cfcbee2998de7939c8b0c907803beffb843cb18f3f"
+    },
+    {
+      "path": "src/models/glm53/session.c",
+      "sha256": "03ab6d9ee65f2e49fefbf391d9a52578de55230dd13cab52b612e3fd86b2cf22"
+    },
+    {
+      "path": "src/models/glm53/session_open.c",
+      "sha256": "70838496035efaff34d890ed37c054d870b248006969f3ac40273e5a53b66586"
+    },
+    {
+      "path": "src/models/glm53/session_state.h",
+      "sha256": "9f1905b63b59eea813c5192f23bc94ddcc6aac63a990d6f4e805b3afa2744815"
+    },
+    {
+      "path": "src/models/glm53/tokenizer.c",
+      "sha256": "e80b8288608021a9a7861607630c6f59228c67228a4e9e1b06458f088d71bad5"
+    },
+    {
+      "path": "src/models/qwen_preparation.c",
+      "sha256": "0e033585dd98c3e4c820928a554324d3d3db3278f5489bdb1ab1a7118f53e73d"
+    },
+    {
+      "path": "src/row_reader.c",
+      "sha256": "7da80ee332a45e969453e36d30a02b8ab241574f26c61315dc2f658ab3a99ac6"
+    },
+    {
+      "path": "src/row_stage.c",
+      "sha256": "1eb5f20c76d29d4db1fe76ed5ed260eb635b1aaf840244c1feae1bf530df3963"
+    },
+    {
+      "path": "src/server.c",
+      "sha256": "dcdb6d7fb0348d468678ac4aa9f4123a78bf3a7e3e11b05973f6cb6cf558e413"
+    },
+    {
+      "path": "src/worker.c",
+      "sha256": "ed7c1e6adb071bb65b3d2e9b51e8488924b56d020681b800a637de87da6cc127"
+    },
+    {
+      "path": "src/worker_internal.h",
+      "sha256": "f90bc5e16c1bcda64d74bc1cac96f9ca3781155789ab9c44636ecc5e95cc4035"
+    },
+    {
+      "path": "tests/bench_executor.c",
+      "sha256": "21e6eade378bd30fac1cfabe3ad1a70bf2d51334d17e0ac5f7857337d956d18b"
+    },
+    {
+      "path": "tests/fake_executor.c",
+      "sha256": "ddbbf263a0792899108d3b977b0e6af402d877f2b81e68c55a4131733ade4ae6"
+    },
+    {
+      "path": "tests/fake_executor.h",
+      "sha256": "b74499cbd1b570cacbe77c82a7fe704b183887456fdab38da253365a6e9d9393"
+    },
+    {
+      "path": "tests/glm53_executor_contract.c",
+      "sha256": "27cd175d3a0bcc85f1bac5cee4e75356c1c58e4a87061e438ff7ce81e76c9695"
+    },
+    {
+      "path": "tests/glm53_tokenizer.c",
+      "sha256": "5e605727bf86138657fd431938dc56af9ca2da691a835716c2bae5d747c1cfff"
+    },
+    {
+      "path": "tests/glm53_tokenizer_test.py",
+      "sha256": "d4135fdfcf97800ea961df943338b9894f2609e8ddecb7a10a93e97e4d9a77a4"
+    },
+    {
+      "path": "tests/glm53_window_plan_validate_test.py",
+      "sha256": "d13c7e97a8fabb12fb937528dbc6a6ad7e76fef18c364823bbb323128937e395"
+    },
+    {
+      "path": "tests/preparation_executor.c",
+      "sha256": "756d0abfc3e529a857112a05eae5b8779d32d770dcf80e109860eae65b15d149"
+    },
+    {
+      "path": "tests/preparation_fixture.h",
+      "sha256": "2cbf2eb83b76d8a38ec26acc3e3f9212e8b6091866bd901c7af39e39ca68e3de"
+    },
+    {
+      "path": "tests/provider_sources.cmake",
+      "sha256": "acd4c0bbcbcff2af11ad4869f2ddef93f2f1614e75c143d5802cedebc4679303"
+    },
+    {
+      "path": "tests/test_core.c",
+      "sha256": "7cdf65cc9495b745bc11d8a4e92d5e32fbecfab4e53b119834e74af338f7c9f1"
+    },
+    {
+      "path": "tests/test_core_bench.py",
+      "sha256": "d87c8d5ce8c21dafd136d16fe2cd77a2efc31bf23fd1f52b865dcfd9369cff96"
+    },
+    {
+      "path": "tests/test_core_preparation.c",
+      "sha256": "ce128929d58ef139c44bbf7000ee1901d6eecfcb94933bc7ed697feae94b9a6d"
+    },
+    {
+      "path": "tests/test_core_preparation_owner.c",
+      "sha256": "bd065d9955522eddd6f5450daff99e76005a0e0a42190153b173b28d70ec5f2e"
+    },
+    {
+      "path": "tests/test_flow.c",
+      "sha256": "7e7b47a2aa7639291c33582da297c02a7ff62957cb06bb2bd5d1710eafb34c37"
+    },
+    {
+      "path": "tests/test_http_routes.py",
+      "sha256": "98ab4d6179103334ccf33a0679fab7e972b62702ab9171a6b9866e16996c2a08"
+    },
+    {
+      "path": "tests/test_openai_http.c",
+      "sha256": "3aa2d1ac42f8ccce7ba43e4e73d6f407de2c8e726af3ea226509e251eefed397"
+    },
+    {
+      "path": "tests/test_qwen_ngram_chunks.c",
+      "sha256": "7d8ee4426c27ab8c4a7f49b482195ea997deae06e64cd028b640b827610dd4e8"
+    },
+    {
+      "path": "tests/test_row_reader.c",
+      "sha256": "2cdb4bd3ea8f38a388e45c809786f365f9d38e3e5c41814b0e9771ba62dfd31d"
+    },
+    {
+      "path": "tests/test_serving.py",
+      "sha256": "de17008caa61121760d27c927ed64691202c634d43e88e1a60663d14257b8112"
+    },
+    {
+      "path": "tests/test_vision.c",
+      "sha256": "21787805f597d5d029973782e7c71753ebaaaf9cd57cf121806fa68bd60bb708"
+    },
+    {
+      "path": "tests/test_weight_decode.c",
+      "sha256": "75cfa3fcb67e0ff425efb94704a94b7e115d28193db6f405203a654cb6d373a1"
+    },
+    {
+      "path": "tests/test_worker_contract.c",
+      "sha256": "5e5bb9e18daa670f36327f2d9198ee917c5e442be3e798e7fbfc7ef81a0efab1"
+    },
+    {
+      "path": "tools/bench-report.py",
+      "sha256": "c81c05fdb44d12e6d0dd08d0a17edd1509450cf6a2c882f404a7d3d43498275e"
+    },
+    {
+      "path": "tools/core-bench.c",
+      "sha256": "b7aac726659143a491a7800531d39562f5313f6a85fa311372d62810a4a3a91d"
+    },
+    {
+      "path": "tools/glm53-incremental-core16k-window.py",
+      "sha256": "a3a57a71868a6351daaf77f0bb58d7301114545c98875d1155a69fa9847e1456"
+    },
+    {
+      "path": "tools/glm53-phase-e-http-probe.py",
+      "sha256": "1f627333a63d20e95ad7fd008c491d0b6aab37afcff2c38044b93ca43401abb2"
+    },
+    {
+      "path": "tools/glm53-window-plan-validate.py",
+      "sha256": "1c4c645c1c7f486f22940adac74dae36d512358aed6e75ee0148a69887b053f5"
+    },
+    {
+      "path": "tools/native/report.c",
+      "sha256": "b9fe54ecb2962614dcc99aa4c5417323611d40f74bf3c560fb2fae6d3ab7e7db"
+    },
+    {
+      "path": "tools/prepare-glm53-qwen-kernels.py",
+      "sha256": "505e3939158e13c1a10298b19f366bb9e0e10b79272bf79100155c6897c9354c"
+    },
+    {
+      "path": "tools/prepare-glm53-qwen-mha.py",
+      "sha256": "2e9b0614fe5ebe075c0f4cecb3cfdb43120e6c9c918a0160e1bc39abc2b9abc0"
+    },
+    {
+      "path": "tools/prepare-glm53-qwen-routed.py",
+      "sha256": "45a6d02f1203f4c0989e84b97546aa7c4ed3b4788f90f300d199409a8efd3594"
+    },
+    {
+      "path": "tools/review-glm53-phase-e.py",
+      "sha256": "9aa23252661fdcd09d407838e5b81191380e3a4dd6d7fa06a8b355b09561a078"
+    }
+  ],
+  "command_receipts": [
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/adapter-reader-0.json",
+      "sha256": "eb61bf30ec3da50cde35eec4086a30ce51f3fb2205d20314a9ed6b08ab74f510",
+      "argv": [
+        "/usr/bin/c++",
+        "-fsyntax-only",
+        "-DHIPBLASLT_USE_ROCROLLER",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-DLIE_BUILD_ID=\"unrecorded\"",
+        "-DLIE_C17_CHAT_TEMPLATE=1",
+        "-DLIE_C17_ROW_READER=0",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_CACHE_UTILITY=1",
+        "-DLIE_CHECKPOINT_COMPRESSION=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_HIP_ARCHITECTURE=\"gfx1151\"",
+        "-DLIE_LONG_CONTEXT_WMMA=1",
+        "-DLIE_MTP=1",
+        "-DLIE_PROVIDER_NUMERICAL_ID=\"q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe\"",
+        "-DLIE_ROW_RANDOM_ACCESS=0",
+        "-DLIE_VISION=1",
+        "-DUSE_PROF_API=1",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/.deps/gufo-state-access-refactor-phase4-provider-20261015",
+        "-isystem",
+        "/opt/rocm/include",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fno-common",
+        "-DWITH_GZFILEOP",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters/gufo.cpp"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/refactor-phase4-product-20261015",
+      "exit_code": 0,
+      "elapsed_seconds": 1.1087783081457019,
+      "scope": "Adapter syntax only, not linked runtime or inference"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/adapter-reader-1.json",
+      "sha256": "3f1c530fce7774d541f725ce6ee63f7eff7b7db8d5a5a9e18a6a2e14ce57bc46",
+      "argv": [
+        "/usr/bin/c++",
+        "-fsyntax-only",
+        "-DHIPBLASLT_USE_ROCROLLER",
+        "-DLIE_ATTENTION_DISPATCH_STATS=1",
+        "-DLIE_BUILD_ID=\"unrecorded\"",
+        "-DLIE_C17_CHAT_TEMPLATE=1",
+        "-DLIE_C17_ROW_READER=1",
+        "-DLIE_C17_SAMPLING=1",
+        "-DLIE_CACHE_UTILITY=1",
+        "-DLIE_CHECKPOINT_COMPRESSION=1",
+        "-DLIE_DIRECTIONAL_STEERING=1",
+        "-DLIE_DS4_RUNTIME_CACHE=1",
+        "-DLIE_GUFO_ADAPTER_OPT_IN=1",
+        "-DLIE_GUFO_STATE_ACCESS=1",
+        "-DLIE_HIP_ARCHITECTURE=\"gfx1151\"",
+        "-DLIE_LONG_CONTEXT_WMMA=1",
+        "-DLIE_MTP=1",
+        "-DLIE_PROVIDER_NUMERICAL_ID=\"q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe\"",
+        "-DLIE_ROW_RANDOM_ACCESS=0",
+        "-DLIE_VISION=1",
+        "-DUSE_PROF_API=1",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/.deps/gufo-state-access-refactor-phase4-provider-20261015",
+        "-isystem",
+        "/opt/rocm/include",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fno-common",
+        "-DWITH_GZFILEOP",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/adapters/gufo.cpp"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/refactor-phase4-product-20261015",
+      "exit_code": 0,
+      "elapsed_seconds": 1.1372200408950448,
+      "scope": "Adapter syntax only, not linked runtime or inference"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/asan-host-configure.json",
+      "sha256": "b96adb703ece599da5e0434a8c75b12366d9aa1fce83ec736070b0d6069a5db3",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "-DLIE_GLM53_HOST_TESTS=ON"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.9369019223377109,
+      "scope": "CPU-only GLM host fixtures, no provider selection change"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/client-build-asan.json",
+      "sha256": "5403388e89a3af3824a4780da517536fa50b6811a1b1e8aa883185dd3a531e7b",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-steered-lie-bench",
+        "synapse-lie-bench-report",
+        "test-openai-http",
+        "test-event-http",
+        "test-worker-contract",
+        "test-vision",
+        "test-openai-core",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.145066499710083
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/client-ctest-asan-r2.json",
+      "sha256": "19836cdbaa7ed5c6b8aba5856675dad0470c941182b578a9b682395b4c9b04fd",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(vision-model-neutral-contract|worker-executor-contract|http-protocol-routes|model-config-frontend-parity|openai-headless-controls-state|openai-generation-state-http|token-loop-stop-http|semantic-http-contract|http-synthetic|http-context-limits|http-responses-synthetic|http-prefix-cache|http-tools-synthetic|core-semantic-events|native-benchmark-contract)$"
+      ],
+      "exit_code": 8,
+      "elapsed_seconds": 46.868196530267596,
+      "scope": "CPU-only fixtures with owned ephemeral loopback ports; no model/GPU inference",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/client-ctest-asan.json",
+      "sha256": "6fab29f35a741e34a08c3e497275684f69154fa64da79f60cebd9931fd4c5c75",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(vision-model-neutral-contract|worker-executor-contract|http-protocol-routes|model-config-frontend-parity|openai-headless-controls-state|openai-generation-state-http|token-loop-stop-http|semantic-http-contract|http-synthetic|http-context-limits|http-responses-synthetic|http-prefix-cache|http-tools-synthetic|core-semantic-events|native-benchmark-contract)$"
+      ],
+      "exit_code": 8,
+      "elapsed_seconds": 6.185658638365567,
+      "scope": "CPU-only integration fixtures; no model/GPU inference",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/client-relink-asan.json",
+      "sha256": "9d4145aee43285e818654cabf3e24e03c9176e1b27bdff548ede746349e1d03a",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-steered-lie-bench",
+        "synapse-lie-bench-report",
+        "test-openai-http",
+        "test-event-http",
+        "test-worker-contract",
+        "test-vision",
+        "test-openai-core",
+        "test-core-events",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.06584504339844,
+      "scope": "CPU-only integration fixtures; no model/GPU inference",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/configure.json",
+      "sha256": "fc827ffdda872a6c5d4df5e2e77391678e5d67cb70c7b50cd070b5a887b87280",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GUFO_STATE_ACCESS=ON",
+        "-DLIE_SANITIZERS=ON",
+        "-DLIE_SYSTEM_LIBUV=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0600353386253119,
+      "scope": "CPU-only integration checks, not inference"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-bench-python-asan.json",
+      "sha256": "e552ba939f8ef641fcbaff4517400534457dcc66f815bc47cf6b88a392f4ff6a",
+      "argv": [
+        "python3",
+        "tests/test_core_bench.py",
+        "evidence/refactor-phase4-reconciliation-20261015/build/test-synthetic-lie-bench",
+        "--native-report",
+        "evidence/refactor-phase4-reconciliation-20261015/build/synapse-lie-bench-report"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 2.041526587679982,
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "scope": "CPU fixtures only; private ephemeral loopback ports and owned children"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-build-final.json",
+      "sha256": "5ae3f7693d8f75c71c46469b38fa97737517e3fd7bb1f193a8492bf8b18eac92",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-core",
+        "test-core-preparation",
+        "test-core-preparation-owner",
+        "test-core-token-loop",
+        "test-core-events",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-work-clock",
+        "test-flow",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-core-dispatch",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-scheduler",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.9064455032348633,
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-build-r2.json",
+      "sha256": "a335ded7a7ddbee5f43d4492295ad27548ce9b254c860c3f71b8acfbe3fe1192",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-core",
+        "test-core-preparation",
+        "test-core-preparation-owner",
+        "test-core-token-loop",
+        "test-core-events",
+        "test-steering-core",
+        "test-work-clock",
+        "test-flow",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 0.35665202140808105
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-build-r3.json",
+      "sha256": "25c851e4b94e76d97220028a559e6ee694733c46bdb8d838b2930dc5cb0a0abd",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-core",
+        "test-core-preparation",
+        "test-core-preparation-owner",
+        "test-core-token-loop",
+        "test-core-events",
+        "test-steering-core",
+        "test-work-clock",
+        "test-flow",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 3.3861539363861084
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-build-r4.json",
+      "sha256": "249a9e58a0600884eb2f36c2b45267174ca4e35c0915757288b9f6c93a362a37",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-steering-core-raw",
+        "test-steering-core-kvc",
+        "test-work-clock",
+        "test-flow",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-core-dispatch",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-scheduler",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 0.05888032913208008
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-build-r5.json",
+      "sha256": "f2a2e29bc7630adf82cf2efc66783b3b1cd60d6cc359ffc90bf10c3b3736502a",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-work-clock",
+        "test-flow",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-core-dispatch",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-scheduler",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.642437696456909
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-build-r6.json",
+      "sha256": "a0f90144f4cb6567cf8822248c7e453e75b827e1c166ed117b4559662fdb6140",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-core-preparation-owner",
+        "test-core-preparation",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.7106404304504395,
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-build.json",
+      "sha256": "d16433908d68dc96e2ad1a625c3d90c669ac7a639694bb7908402a7d36581709",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-core",
+        "test-core-preparation",
+        "test-core-preparation-owner",
+        "test-core-token-loop",
+        "test-core-events",
+        "test-steering-core",
+        "test-work-clock",
+        "test-flow",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 2,
+      "seconds": 2.2285043094307184,
+      "scope": "CPU-only owner integration checks"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-ctest-asan-reconciled.json",
+      "sha256": "b25e212739ceeefd5b07b6d087c34f5dd279d101d83953c4f1523243215b6ca2",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(core-preparation-owner-retirement|core-token-loop-lifecycle|core-reasoning-channel-history|core-model-reasoning-format|core-semantic-events|core-ssd-reactive|core-kvc-ssd-reactive|core-headless-lifecycle|core-scheduler-mixed-arrival|core-prefill-runtime|core-prefill-kvc-runtime|core-preparation-reactive|core-overlapping-work-clock|core-attention-dispatch-publication|reactive-flow|steering-core-aligned-admission-text-ram-ssd|steering-core-kvc-admission-text-ram-ssd|c17-weight-decode-contract)$"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 21.106021624058485,
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "scope": "CPU fixtures only; final merged core_submit/parser contracts"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-ctest-final.json",
+      "sha256": "836eb93a5eae3786ca5a0f3d12c0c3c606b155b2236085ed94e97f0612400a8c",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(core-preparation-owner-retirement|core-token-loop-lifecycle|core-reasoning-channel-history|core-model-reasoning-format|core-semantic-events|core-ssd-reactive|core-kvc-ssd-reactive|core-headless-lifecycle|core-scheduler-mixed-arrival|core-prefill-runtime|core-prefill-kvc-runtime|core-preparation-reactive|core-overlapping-work-clock|core-attention-dispatch-publication|reactive-flow|steering-core-aligned-admission-text-ram-ssd|steering-core-kvc-admission-text-ram-ssd|c17-weight-decode-contract)$"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 20.997442722320557,
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-ctest.json",
+      "sha256": "947c64e815e149b16baeab1972f31dfacffc92a9b97ccff16c42bfbbd22e981c",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(core-preparation-owner-retirement|core-token-loop-lifecycle|core-reasoning-channel-history|core-model-reasoning-format|core-semantic-events|core-ssd-reactive|core-kvc-ssd-reactive|core-headless-lifecycle|core-scheduler-mixed-arrival|core-prefill-runtime|core-prefill-kvc-runtime|core-preparation-reactive|core-overlapping-work-clock|core-attention-dispatch-publication|reactive-flow|steering-core-aligned-admission-text-ram-ssd|steering-core-kvc-admission-text-ram-ssd|c17-weight-decode-contract)$"
+      ],
+      "env": {
+        "ASAN_OPTIONS": "detect_leaks=0"
+      },
+      "exit_code": 8,
+      "elapsed_seconds": 20.725992441177368
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-relink-asan.json",
+      "sha256": "2296bb7cac6b8151bd798e41eebbd3b1c8b364841ac37b1ced441c2f74385305",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-core",
+        "test-core-preparation",
+        "test-core-preparation-owner",
+        "test-core-token-loop",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-core-dispatch",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-scheduler",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.188310017809272,
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "scope": "CPU fixtures only; final merged core_submit/parser contracts"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/events-rebuild-asan.json",
+      "sha256": "2aa4f7809b2865c0c8e8052a23c4e2859a4ffccff001502b20f086bb59eebbd1",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-core-events",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.44872009940445423,
+      "scope": "CPU-only fixtures with owned ephemeral loopback ports; no model/GPU inference",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/glm-host-build-asan-r2.json",
+      "sha256": "3c78d3f89e2bdf3613246c389ab45c5ed6a50a219005e5be1809633a4bbbeb31",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "test_glm53_core_contract",
+        "test_glm53_batch_graph",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 2.4007112570106983,
+      "scope": "CPU-only GLM fixtures; not model inference",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/glm-host-build-asan-r3.json",
+      "sha256": "4f0a7df1cfd22ac1e146072b3f4e944bb6a6c91daa182e9b8842b83c30fcf1a2",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "test_glm53_core_contract",
+        "test_glm53_batch_graph",
+        "test_glm53_tokenizer",
+        "synapse-lie-glm53-tokenize",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.9516152562573552,
+      "scope": "CPU-only GLM integration fixtures; no model inference",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/glm-host-build-asan.json",
+      "sha256": "8ada19dbccd3a9a114bd8388fc6b124bc0ed0746a2bd40c5bf48c6dca55b1b7b",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "test_glm53_core_contract",
+        "test_glm53_batch_graph",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 2,
+      "elapsed_seconds": 0.6518402528017759,
+      "scope": "CPU-only GLM fixtures; not model inference",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/glm-host-ctest-asan.json",
+      "sha256": "ffe72e2a760243dfd8dd4f1079e26394736043a91a7302b38520344ecca66b5d",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(session_lifetime|executor_contract|canonical_core_contract|batch_graph|tokenizer)$"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.9567347951233387,
+      "scope": "CPU fixtures only; not inference",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/glm-product-configure-r2.json",
+      "sha256": "6ed864908d747fb7a1f1783056a6515395b657ffbf50667b7312e678837bd9bc",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/refactor-phase4-glm-product-20261015",
+        "-G",
+        "Ninja",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-DLIE_GLM53_RUNTIME=ON",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GLM53_PORT_ROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan/.deps",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF",
+        "-DLIE_C17_ROW_READER=OFF"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.5507371230050921,
+      "scope": "GPU-masked selected GLM product build; no model inference"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/glm-product-configure.json",
+      "sha256": "b201bcfea5088c9a566674c4502302fa8ffd89dba8667ffd6c4f58e87d90b02b",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/refactor-phase4-glm-product-20261015",
+        "-G",
+        "Ninja",
+        "-C",
+        "cmake/glm53/KyojinCandidate.cmake",
+        "-DLIE_GLM53_RUNTIME=ON",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GLM53_PORT_ROOT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan/.deps",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=OFF"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.19578720722347498,
+      "scope": "GPU-masked selected GLM product build; no model inference"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/glm-standalone-build.json",
+      "sha256": "9dd1ff4e836fa33b13221e9a8b97f09824e2e9e9d8d3481422b496c24850e38f",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/glm-standalone",
+        "--target",
+        "test_gguf",
+        "test_glm53_tokenizer",
+        "synapse-lie-glm53-tokenize",
+        "test_glm53_executor_contract",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.9667995357885957,
+      "scope": "Standalone GLM shared storage/ABI CPU check; no model/GPU",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/glm-standalone-configure.json",
+      "sha256": "021be1e7686094fca35ca28a0d5f2d7734c9c19f8dc2f9c0245ba571db28e65c",
+      "argv": [
+        "cmake",
+        "-S",
+        "cmake/glm53",
+        "-B",
+        "evidence/refactor-phase4-reconciliation-20261015/glm-standalone",
+        "-G",
+        "Ninja",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_GLM53_HIP=OFF",
+        "-DLIE_GLM53_BENCH=OFF",
+        "-DLIE_SANITIZERS=ON",
+        "-DCMAKE_BUILD_TYPE=Debug"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.34846019372344017,
+      "scope": "Standalone GLM shared storage/ABI CPU check; no model/GPU",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/glm-standalone-ctest.json",
+      "sha256": "f27ba5910d1775865a8aa8cf2ba81171ce85b85036cfeb75be03bb68edac9052",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/glm-standalone",
+        "--output-on-failure",
+        "-R",
+        "^glm53_(gguf_parser|tokenizer|executor_contract)$"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.5910957604646683,
+      "scope": "Standalone GLM shared storage/ABI CPU check; no model/GPU",
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/http-synthetic-asan-r3.json",
+      "sha256": "03491f066abc422ee215edbe997703230de54ed9ea84c1545985adb069d63bf4",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^http-synthetic$"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.958344026468694,
+      "ASAN_OPTIONS": "detect_leaks=0",
+      "scope": "CPU fixtures only; private ephemeral loopback ports and owned children"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/normal-focused-ctest.json",
+      "sha256": "ad0a77eff7dfed26ad032e7b34cf1a07689a500f8203613c8c114d5481ab95ef",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(c17-weight-decode-contract|core-attention-dispatch-publication|core-headless-lifecycle|core-kvc-ssd-reactive|core-model-reasoning-format|core-overlapping-work-clock|core-prefill-kvc-runtime|core-prefill-runtime|core-preparation-owner-retirement|core-preparation-reactive|core-reasoning-channel-history|core-row-reader-reactive|core-scheduler-mixed-arrival|core-semantic-events|core-ssd-reactive|core-token-loop-lifecycle|glm53_batch_graph|glm53_canonical_core_contract|glm53_executor_contract|glm53_session_lifetime|glm53_tokenizer|hip-provider-target-verification|http-context-limits|http-prefix-cache|http-protocol-routes|http-responses-synthetic|http-synthetic|http-tools-synthetic|model-config-frontend-parity|native-benchmark-contract|native-provider-source-paths|native-provider-verification|openai-generation-state-http|openai-headless-controls-state|qwen-f32-prefill-source-contract|qwen-ngram-cpu|qwen-physical-index-chunk-invariance|qwen-q2-format-source-contract|qwen-q2-optimized-source-contract|reactive-flow|semantic-http-contract|steering-core-aligned-admission-text-ram-ssd|steering-core-kvc-admission-text-ram-ssd|token-loop-stop-http|vision-model-neutral-contract|worker-executor-contract)$"
+      ],
+      "exit_code": 8,
+      "elapsed_seconds": 111.25543635804206,
+      "scope": "CPU fixtures/source checks only; no GPU/model work"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/preparation-ctest-r2.json",
+      "sha256": "011761a56038f63a8f305debe1dc53e109301c3bc7efa990c0d100cfb53bd542",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(core-preparation-owner-retirement|core-preparation-reactive)$"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.38081955909729004,
+      "ASAN_OPTIONS": "detect_leaks=0"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/product-configure-r2.json",
+      "sha256": "6b7798cd86f792a8ee05c47df19039fce2b4df65c5700712d4712e5f78776c32",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/refactor-phase4-product-20261015",
+        "-DLIE_BUILD_ID=refactor-core-owner-20261015",
+        "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/.deps/gufo-state-access-refactor-phase4-provider-r2-20261015",
+        "-DGUFO_BUILD=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/refactor-phase4-provider-r2-20261015"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.140562023036182,
+      "scope": "Local GPU-masked build only"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/product-configure.json",
+      "sha256": "9936f9895e47e4f67af80a88b309a7f7b7195bf830111e6ecf52bfe7e9bfdb4f",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/refactor-phase4-product-20261015",
+        "-G",
+        "Ninja",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DLIE_GUFO_RUNTIME=ON",
+        "-DLIE_GUFO_REFERENCE_BENCH=OFF",
+        "-DLIE_GUFO_STATE_ACCESS=ON",
+        "-DLIE_DS4_RUNTIME_CACHE=ON",
+        "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+        "-DLIE_HIP_ARCHITECTURE=gfx1151",
+        "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/.deps/gufo-state-access-refactor-phase4-provider-20261015",
+        "-DGUFO_BUILD=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/refactor-phase4-provider-20261015"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.443826155737042,
+      "scope": "Local GPU-masked build only"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/product-host-configure.json",
+      "sha256": "90005ab8c183710740ba98fd7beacc6032623fd1605279bbcd976077f3c15207",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/refactor-phase4-product-20261015",
+        "-DLIE_GLM53_HOST_TESTS=ON"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.170347831211984,
+      "scope": "CPU-only GLM host fixtures, no provider selection change"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/provider-source-paths-r2.json",
+      "sha256": "97f09bda6b502d5df09a85b777c5dcab00ae7235fd40074c7a8882008ab90980",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^native-provider-source-paths$"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.024057919159531593,
+      "scope": "Language-free source path configuration, no compiler/GPU/model"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/row-build.json",
+      "sha256": "ea13dbb1685be7846be6f7fe03c60fd266806dbc912adc4ea44c15204a6f97ef",
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-row-reader",
+        "test-weight-decode",
+        "test-qwen-ngram",
+        "test-qwen-ngram-chunks",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "seconds": 1.7717174524441361,
+      "scope": "CPU-only row, codec and profile integration checks"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/row-ctest.json",
+      "sha256": "1894f96ec96714622802cb21f9c298118b8198c457df19403d937d7cc65128d6",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(core-row-reader-reactive|qwen-physical-index-chunk-invariance|qwen-ngram-cpu|weight-decode-cpu)$"
+      ],
+      "exit_code": 0,
+      "seconds": 0.061944748274981976,
+      "sanitizers": [
+        "address",
+        "undefined"
+      ],
+      "scope": "CPU-only, not inference"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/state-fixture-command.json",
+      "sha256": "17aa70fd24fc29c283aa7fc73c8969023c9c623b719c0f72134a889d61f4bce9",
+      "argv": [
+        "evidence/refactor-phase4-reconciliation-20261015/build/test-synthetic-lie-bench",
+        "--suite",
+        "state",
+        "--model",
+        ":fixture:",
+        "--output",
+        "evidence/refactor-phase4-reconciliation-20261015/state-fixture-raw.jsonl",
+        "--tokens-file",
+        "evidence/refactor-phase4-reconciliation-20261015/state-fixture-input.json",
+        "--pp",
+        "8",
+        "--chunk",
+        "4",
+        "--context",
+        "128"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "scope": "CPU-only fixture; not inference"
+    },
+    {
+      "path": "evidence/refactor-phase4-glm-product-thermal-20261015/result.json",
+      "sha256": "96878914f4d18b39f314841fb97c236259237cc0c2066ebe03650fd7ab12cfd3",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-glm-product-20261015",
+        "--target",
+        "synapse-lie-bench",
+        "synapse-lie-server",
+        "--parallel",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 29.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 29.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 80.25
+      },
+      "elapsed_s": 29.087119257077575
+    },
+    {
+      "path": "evidence/refactor-phase4-product-r2-thermal-20261015/result.json",
+      "sha256": "451c048bded17ec7a813f8719d863fb9a5173e35569ff47fd0f1daef4d5e7b05",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "lie-hip-probe",
+        "test-core",
+        "test-core-preparation",
+        "test-core-preparation-owner",
+        "test-core-token-loop",
+        "test-core-events",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-work-clock",
+        "test-flow",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-core-dispatch",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-scheduler",
+        "test-row-reader",
+        "test-weight-decode",
+        "test-qwen-ngram",
+        "test-qwen-ngram-chunks",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-steered-lie-bench",
+        "synapse-lie-bench-report",
+        "test-openai-http",
+        "test-event-http",
+        "test-worker-contract",
+        "test-vision",
+        "test-openai-core",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "test_glm53_core_contract",
+        "test_glm53_batch_graph",
+        "--parallel",
+        "2"
+      ],
+      "child_exit_code": 1,
+      "exit_code": 1,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 29.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 29.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 69.5
+      },
+      "elapsed_s": 8.390340018086135
+    },
+    {
+      "path": "evidence/refactor-phase4-product-r3-thermal-20261015/result.json",
+      "sha256": "1105a3bf7dd915b54cd0443ac1064fe1281b58f541975ea9aafbd108f5c41a3b",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "lie-hip-probe",
+        "test-core",
+        "test-core-preparation",
+        "test-core-preparation-owner",
+        "test-core-token-loop",
+        "test-core-events",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-work-clock",
+        "test-flow",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-core-dispatch",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-scheduler",
+        "test-row-reader",
+        "test-weight-decode",
+        "test-qwen-ngram",
+        "test-qwen-ngram-chunks",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-steered-lie-bench",
+        "synapse-lie-bench-report",
+        "test-openai-http",
+        "test-event-http",
+        "test-worker-contract",
+        "test-vision",
+        "test-openai-core",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "test_glm53_core_contract",
+        "test_glm53_batch_graph",
+        "--parallel",
+        "2"
+      ],
+      "child_exit_code": 1,
+      "exit_code": 1,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 75.125
+      },
+      "elapsed_s": 7.295951385982335
+    },
+    {
+      "path": "evidence/refactor-phase4-product-r4-thermal-20261015/result.json",
+      "sha256": "ebbaf03b9e472c943eac16e97dfccebe0e0a9a755d4cbd7075211decf0e1a526",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "lie-hip-probe",
+        "test-core",
+        "test-core-preparation",
+        "test-core-preparation-owner",
+        "test-core-token-loop",
+        "test-core-events",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-work-clock",
+        "test-flow",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-core-dispatch",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-scheduler",
+        "test-row-reader",
+        "test-weight-decode",
+        "test-qwen-ngram",
+        "test-qwen-ngram-chunks",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-steered-lie-bench",
+        "synapse-lie-bench-report",
+        "test-openai-http",
+        "test-event-http",
+        "test-worker-contract",
+        "test-vision",
+        "test-openai-core",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "test_glm53_session_lifetime",
+        "test_glm53_executor_contract",
+        "test_glm53_core_contract",
+        "test_glm53_batch_graph",
+        "test_glm53_tokenizer",
+        "synapse-lie-glm53-tokenize",
+        "--parallel",
+        "2"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 29.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 29.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 42.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 58.375
+      },
+      "elapsed_s": 1.0826660906895995
+    },
+    {
+      "path": "evidence/refactor-phase4-product-thermal-20261015/result.json",
+      "sha256": "f4b8ccd2b78f44495203a32be1160f54d5d736b54afc7492f25db2683b4a259e",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "synapse-lie-server",
+        "synapse-lie-bench",
+        "lie-hip-probe",
+        "test-core",
+        "test-core-preparation",
+        "test-core-preparation-owner",
+        "test-core-token-loop",
+        "test-core-events",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-work-clock",
+        "test-flow",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-core-dispatch",
+        "test-core-prefill",
+        "test-core-prefill-kvc",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-scheduler",
+        "test-row-reader",
+        "test-weight-decode",
+        "test-qwen-ngram",
+        "test-qwen-ngram-chunks",
+        "test-synthetic-server",
+        "test-synthetic-lie-bench",
+        "test-steered-lie-bench",
+        "synapse-lie-bench-report",
+        "test-openai-http",
+        "test-event-http",
+        "test-worker-contract",
+        "test-vision",
+        "test-openai-core",
+        "test-native-bench",
+        "test-ssd-http-server",
+        "--parallel",
+        "2"
+      ],
+      "child_exit_code": 1,
+      "exit_code": 1,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 29.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 29.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 65.875
+      },
+      "elapsed_s": 4.22355308290571
+    },
+    {
+      "path": "evidence/refactor-phase4-provider-r2-thermal-20261015/result.json",
+      "sha256": "6fa0aeb79fb45c318d30062a58918e60af69be0de170ef4175e31a30eb81237e",
+      "argv": [
+        "cmake",
+        "-DLABEL=refactor-phase4-provider-r2-20261015",
+        "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+        "-P",
+        "cmake/provider/Build.cmake"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 79.125
+      },
+      "elapsed_s": 196.62100207339972
+    },
+    {
+      "path": "evidence/refactor-phase4-provider-thermal-20261015/result.json",
+      "sha256": "589cf5d613cdb2d56189404a096b1d0507170dea02fed50ba5480313087246a1",
+      "argv": [
+        "cmake",
+        "-DLABEL=refactor-phase4-provider-20261015",
+        "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+        "-P",
+        "cmake/provider/Build.cmake"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 84.0
+      },
+      "elapsed_s": 194.61257018521428
+    }
+  ],
+  "remaining_order": [
+    "3/1/2 shared clients and HTTP lifecycle",
+    "5/5a and remaining 0b shared feature state and owned dispatch",
+    "6/7 retire Gufo delegation and stale build contracts"
+  ],
+  "deferred_outside_refactor": [
+    "N1 chunk-dependent attention numerical repair",
+    "N2 historical suppressed-close/loop causality",
+    "N3 new numerical tuning/algorithm experiments"
+  ],
+  "diagnostic_receipts": [
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/variant-comparison.json",
+      "sha256": "457babf46e6ee3ade819ce4274de92b457bff0987a7d0dc68ae34902ff7ba989"
+    },
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/legacy-state-report-diagnosis.json",
+      "sha256": "8bd2a617e8d3d11d01fbabe48ef1a3d7d6e71bcc9de7d3fda8d8ca680f4ebd59"
+    }
+  ],
+  "checkpoint_limits": "Accepted integrated CPU/lifecycle/provider contracts and bounded Qwen corpus preservation. Full shared-client, GLM model, vision and Gufo-retirement acceptance remain open in their stable ledger items. Historical parity and cross-chunk numerical debt remain failures. Local merge still pending at this precommit checkpoint.",
+  "integration_delivery_evidence": [
+    {
+      "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/collection.json",
+      "sha256": "024b05641e25bc1912bd32b38a76eb0fe1cf0a6ea014a145a4b517d46535304c"
+    },
+    {
+      "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/external-check.json",
+      "sha256": "b7c8172ea4f20271600bfcc14366396f16698e7cc4593b30e39cbaea32f39390"
+    },
+    {
+      "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/lie-refactor-phase4-q2-corpus-20261015-r4-launch.json",
+      "sha256": "cba36dfb3138d320335098e04e57245a810f513d0b936aae96add5a51646ba0e"
+    },
+    {
+      "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/post-run-source-check.json",
+      "sha256": "d9a8b0f1616440fcc6fdd8b9c4b9962d822512574a963c8d7d223e0cd85c289b"
+    },
+    {
+      "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/preflight-command.json",
+      "sha256": "a5c312079e48bbc8d11bfc3cae67e84f2003a81caec5b258b7108cc78d0658f9"
+    },
+    {
+      "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/preflight.json",
+      "sha256": "fecf976c63413da1061e12256f1c1f8b673a95764aafb25c029e414a006f0d22"
+    },
+    {
+      "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/preservation-review.json",
+      "sha256": "99d3ae84f7cd2fbc37160e531a0b556460522fefcb0b6ef50078e5c817ce6f60"
+    },
+    {
+      "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/source-manifest.json",
+      "sha256": "bd76a31368f155020d55f8d287790f755e61d4715463edc1e9212d1aaa9d439d"
+    },
+    {
+      "path": "evidence/refactor-phase4-integrated-delivery-20261015-r1/window-plan.json",
+      "sha256": "75ab085affa294a8e25a882e9896dcab258720cfa3d65e6eb50f46aeeaae634c"
+    }
+  ]
+}

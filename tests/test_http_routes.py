@@ -74,6 +74,34 @@ def main(server):
             process.terminate()
         assert process.wait(timeout=5) == 0
 
+    api, management = port(), port()
+    while api == management:
+        management = port()
+    process = subprocess.Popen(
+        [server, "--port", str(api), "--management-port", str(management),
+         "--model", ":fixture-model-close-failure:"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+    )
+    try:
+        deadline = time.monotonic() + 5
+        while True:
+            if process.poll() is not None:
+                raise AssertionError("model server exited during startup")
+            try:
+                if get(management, "/actuator/health/readiness")[0] == 200:
+                    break
+            except OSError:
+                pass
+            if time.monotonic() >= deadline:
+                raise AssertionError("model server readiness timed out")
+            time.sleep(0.02)
+    finally:
+        if process.poll() is None:
+            process.terminate()
+        _, stderr = process.communicate(timeout=5)
+        assert process.returncode == 1, stderr
+        assert "Worker failed: synthetic_model_close_failure" in stderr
+
 
 if __name__ == "__main__":
     main(sys.argv[1])

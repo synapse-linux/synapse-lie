@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_ROW_READER_ABI 1u
+#define LIE_ROW_READER_ABI 2u
 #define LIE_ROW_READER_MAX_REQUESTS 8u
 typedef struct lie_row_reader lie_row_reader;
 typedef enum {
@@ -39,6 +39,10 @@ typedef struct {
     size_t rows, elements;
     lie_row_status status;
     int io_errno;
+    /* CLOCK_MONOTONIC timestamps. Zero means unavailable. submitted_ns is
+     * after ID planning; ready_ns is before READY is published to the owner.
+     * Neither timestamp measures host-to-device upload or GPU execution. */
+    uint64_t submitted_ns, ready_ns;
 } lie_row_completion;
 typedef struct {
     uint32_t readers, active, ready;
@@ -53,7 +57,9 @@ void lie_row_reader_options_init(lie_row_reader_options *);
  * two tickets, 64MiB owned allocations, 128MiB borrowed output. Thread stacks
  * and caller allocations are excluded from owned_bytes. No per-request thread
  * or model forward. The caller keeps the backing bytes immutable for the
- * reader's lifetime. BF16/IQ4_NL conversion is byte preparation only. */
+ * reader's lifetime. BF16/IQ4_NL conversion is byte preparation only.
+ * Experimental LIE_ROW_RANDOM_ACCESS advises scattered access on this reader's
+ * reopened descriptor only. Unsupported advice does not change I/O outcomes. */
 lie_row_status lie_row_reader_create(const lie_row_reader_options *, lie_row_reader **);
 /* Copies IDs; borrows disjoint output storage until collect or destroy returns.
  * Tokens/history/frontier identity belong to the caller's tag/retained plan;

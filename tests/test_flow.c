@@ -159,6 +159,17 @@ static void cancellation_and_error(void) {
     f = create(1); CHECK(lie_flow_request(f, 1) == LIE_FLOW_OK); a = reserve(f, 1);
     publish(f, a, "", 0, 1); terminal(f, LIE_FLOW_COMPLETE, 0);
     CHECK(lie_flow_destroy(&f) == LIE_FLOW_OK);
+
+    f = create(1); CHECK(lie_flow_request(f, 1) == LIE_FLOW_OK); a = reserve(f, 1);
+    CHECK(lie_flow_return_empty(f, a.ticket) == LIE_FLOW_INVALID);
+    CHECK(lie_flow_begin(f, a.ticket) == LIE_FLOW_OK);
+    CHECK(lie_flow_return_empty(f, a.ticket) == LIE_FLOW_OK);
+    CHECK(state(f).end == LIE_FLOW_ACTIVE && !state(f).in_flight &&
+          state(f).demand == 1);
+    CHECK(lie_flow_next(f, &(lie_flow_event){0}) == LIE_FLOW_WOULD_BLOCK);
+    CHECK(lie_flow_fail(f, 42) == LIE_FLOW_OK);
+    terminal(f, LIE_FLOW_ERROR, 42);
+    CHECK(lie_flow_destroy(&f) == LIE_FLOW_OK);
 }
 static void arithmetic_and_fd_lifetime(void) {
     lie_flow *f = create(1); CHECK(lie_flow_request(f, UINT64_MAX) == LIE_FLOW_OK);

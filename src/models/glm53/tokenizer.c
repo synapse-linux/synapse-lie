@@ -268,3 +268,12 @@ lie_status lie_glm53_token_bytes(const lie_glm53_tokenizer *t, int32_t id, void 
     if (tok->size>capacity) return fail(e,LIE_BUFFER_SMALL,"Token byte buffer is too small");
     memcpy(out,tok->data,tok->size); return LIE_OK;
 }
+lie_status lie_glm53_token_is_control(const lie_glm53_tokenizer *t, int32_t id,
+                                    uint32_t *out, lie_error *e) {
+    if (!t || !out || id<0 || (uint32_t)id>=t->count)
+        return fail(e,LIE_INVALID,"Invalid GLM control-token query");
+    const uint32_t type=t->tokens[id].type;
+    if (type==5) return fail(e,LIE_UNSUPPORTED,"Unused vocabulary token");
+    *out=(type==3 || type==4)?1u:0u;
+    return LIE_OK;
+}

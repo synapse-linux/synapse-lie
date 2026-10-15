@@ -65,7 +65,7 @@ std::unique_ptr<NgramTable> NgramTable::Open(int fd, std::uint64_t offset, std::
     o.offset = offset;
     o.rows = rows;
     o.elements = dim;
-    o.encoding = type == core::GgmlType::kBF16 ? LIE_WEIGHT_BF16 : LIE_WEIGHT_IQ4_NL;
+    o.encoding = type == core::GgmlType::kBF16 ? LIE_WEIGHT_ENCODING_BF16 : LIE_WEIGHT_ENCODING_IQ4_NL;
     std::unique_ptr<NgramTable> table(new NgramTable());
     auto rc = lie_row_reader_create(&o, &table->reader_);
     if (rc != LIE_ROW_OK) {
@@ -90,7 +90,7 @@ lie_row_status NgramTable::BindPrepared(lie_row_ticket ticket, const lie_row_sta
     if (active_ || selected_)
         return LIE_ROW_INVALID;
     auto rc = lie_row_stage_poll(stage_, ticket, nullptr);
-    if (rc != LIE_ROW_OK)
+    if (rc != LIE_ROW_OK && rc != LIE_ROW_PENDING)
         return rc;
     prepared_ticket_ = ticket;
     prepared_key_ = key;
@@ -114,14 +114,12 @@ bool NgramTable::StartRead(std::span<const std::uint32_t> rows, std::span<float>
         selected_ = false;
         if (rows.size() > out.size() / row_dim_)
             return false;
-        lie_row_stage_view view{};
-        auto rc = lie_row_stage_claim(stage_, prepared_ticket_, &prepared_key_, rows.data(),
-                                      rows.size(), &view);
+        auto rc = lie_row_stage_copy_start(stage_, prepared_ticket_, &prepared_key_, rows.data(),
+                                           rows.size(), out.data(), out.size());
         if (rc != LIE_ROW_OK)
             return false; // No fallback after explicit selection.
-        // Preserve the pinned/graph-visible upstream address. No GPU retains
-        // this CPU staging view after this copy; WaitRead releases the claim.
-        std::copy_n(view.values, view.elements, out.data());
+        // The C owner retains this output borrow. Only collection at the PLE
+        // dependency copies ready rows into the pinned/graph-visible buffer.
         active_ = prepared_active_ = true;
         return true;
     }
@@ -134,14 +132,38 @@ bool NgramTable::WaitRead() {
     if (!active_)
         return false;
     if (prepared_active_) {
-        auto rc = lie_row_stage_release(stage_, prepared_ticket_);
+        lie_row_completion completion{};
+        const auto rc = lie_row_stage_copy_finish(stage_, prepared_ticket_, true, &completion);
+        if (rc != LIE_ROW_OK) return false;
         active_ = prepared_active_ = false;
-        return rc == LIE_ROW_OK;
+        return completion.status == LIE_ROW_OK;
     }
     lie_row_completion completion{};
     auto rc = lie_row_reader_wait(reader_, ticket_, &completion);
     active_ = false;
     return rc == LIE_ROW_OK && completion.status == LIE_ROW_OK;
+}
+lie_row_status NgramTable::CollectRead(lie_row_completion *out) {
+    // Existing inference owner only. Never wait for the I/O pool. Its eventfd
+    // is a readiness hint, while collect is the authoritative retirement.
+    // Do not consume/drain notifications here: preparation shares that fd.
+    std::lock_guard<std::mutex> lock(binding_mutex_);
+    if (!active_ || !out)
+        return LIE_ROW_INVALID;
+    if (prepared_active_) {
+        const auto rc = lie_row_stage_copy_finish(stage_, prepared_ticket_, false, out);
+        if (rc != LIE_ROW_OK)
+            return rc; // Retain the active claim on a malformed retirement.
+        active_ = prepared_active_ = false;
+        return LIE_ROW_OK;
+    }
+    lie_row_completion completion{};
+    const auto rc = lie_row_reader_collect(reader_, ticket_, &completion);
+    if (rc != LIE_ROW_OK)
+        return rc; // Pending/stale preserve both the borrow and *out.
+    active_ = false;
+    *out = completion; // I/O failure is a completed outcome, never a retry.
+    return LIE_ROW_OK;
 }
 } // namespace gufo::models::qwen38_flash_next
 #endif

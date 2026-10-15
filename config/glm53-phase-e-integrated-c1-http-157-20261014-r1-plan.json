@@ -1,0 +1,159 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "admission": "NO_STAGE_OR_GPU_UNTIL_COORDINATION_FILE_AND_FIVE_ORIGINAL_FDS_LIVE_GATE",
+  "binaries": {
+    "bench": {
+      "bytes": 4191888,
+      "path": "build/glm53-e-selected/synapse-lie-bench",
+      "sha256": "1ce946f767b2d3ca860fbbac945a3358fadf928939155045239656e5f0c53f6b",
+      "staged_path": "candidate/synapse-lie-bench"
+    },
+    "server": {
+      "bytes": 4278360,
+      "path": "build/glm53-e-selected/synapse-lie-server",
+      "sha256": "3c33dc4c18f25168cb37d248010ab64bb1272bbabe9ac29b812e5aeca8a157cb",
+      "staged_path": "candidate/synapse-lie-server"
+    }
+  },
+  "boot": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "build_id": "glm53-shared-core-cfg6cf90bec4ae8",
+  "build_profile_sha256": "6cf90bec4ae8fc87dcaae0e06207dd7579ce36915a85df8a22d8652a25f7bfda",
+  "command_timeout_seconds_each": 900,
+  "commands": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--suite",
+        "core",
+        "--model",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "--tokens-file",
+        "physical-ids.json",
+        "--context",
+        "16512",
+        "--prefill-chunk",
+        "2048",
+        "--prefill-capacity",
+        "2048",
+        "--users",
+        "1",
+        "--tg",
+        "16",
+        "--warmups",
+        "0",
+        "--repetitions",
+        "1",
+        "--timeout-ms",
+        "600000",
+        "--kv-cache-ram-mb",
+        "0",
+        "--output",
+        "evidence/core-c1.jsonl"
+      ],
+      "tag": "core-c1"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "candidate/http-probe.py",
+        "candidate/synapse-lie-server",
+        "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+        "chat-request.json",
+        "evidence/http-response.json",
+        "evidence/server.log"
+      ],
+      "tag": "http-c1"
+    }
+  ],
+  "coordination_file": "config/glm53-phase-e-integrated-c1-http-157-20261014-r1-coordination.json",
+  "cpu_limit_celsius": 98,
+  "epoch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78",
+  "future_grant": false,
+  "host": "192.168.5.157",
+  "input_preflights": [
+    {
+      "argv": [
+        "candidate/synapse-lie-bench",
+        "--build-info"
+      ],
+      "tag": "preflight-bench"
+    },
+    {
+      "argv": [
+        "candidate/synapse-lie-server",
+        "--build-info"
+      ],
+      "tag": "preflight-server"
+    }
+  ],
+  "inputs": {
+    "chat": {
+      "bytes": 158,
+      "path": "config/glm53-phase-e-chat-request.json",
+      "sha256": "277db31add642b7f6194bd1b12596c4cc9a6b52c2ef54bfc3d09361da09bd5ef",
+      "staged_path": "chat-request.json"
+    },
+    "core16k": {
+      "bytes": 78084,
+      "path": "evidence/glm53-existing-bench-input-16384-r1/physical-ids.json",
+      "sha256": "86372469f5557622ac28e60b924a28611bdf40eddabae1b5a99b5a99de48a5cd",
+      "staged_path": "physical-ids.json"
+    },
+    "http_probe": {
+      "bytes": 3366,
+      "path": "tools/glm53-phase-e-http-probe.py",
+      "sha256": "1f627333a63d20e95ad7fd008c491d0b6aab37afcff2c38044b93ca43401abb2",
+      "staged_path": "candidate/http-probe.py"
+    }
+  },
+  "lease": {
+    "device": 53,
+    "inode": 5078770
+  },
+  "minimum_available_memory_bytes": 17179869184,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/GLM-5.3-Flash-Q2.gguf",
+  "model_stat": [
+    53,
+    786094,
+    96505816384,
+    1787989371366313995,
+    1787989421761133727,
+    1787939182094821252
+  ],
+  "no_performance_gate": true,
+  "physical_ids_sha256": "5fea86e26f8ab3090a397a44fb84a689e08ceb10aee851ad6b0aaa714c7830e5",
+  "predecessor": {
+    "label": "lie-refactor-q2-phase-d-completion-20261014-r1",
+    "release_sha256": "8a6e0b80a2d07c1220c4b39177bba1d8567d135aa317801cd7928bac83ffa28b",
+    "retired_groups": [],
+    "retired_identities": [],
+    "strong_closure_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-refactor-q2-phase-d-completion-20261014-r1/strong-closure.json",
+    "strong_closure_sha256": "45fd3630f37d3567bcd6bd99e254106d8f692aae4f9ab16ab11187b4eb80e7cf"
+  },
+  "previous_registry_sha256": "f785ce8aa223d14ea142de11f68ecd69fa81b11fbf1898e295e6b9b02dc6c0b9",
+  "prohibited": [
+    "remote build",
+    "install",
+    "model hash",
+    "conversion",
+    "tuning",
+    "foreign cleanup",
+    "Terminal Bench",
+    "MTP"
+  ],
+  "quality_assessed": false,
+  "reviewer": "tools/review-glm53-phase-e.py",
+  "reviewer_sha256": "9aa23252661fdcd09d407838e5b81191380e3a4dd6d7fa06a8b355b09561a078",
+  "run_id": "glm53-phase-e-integrated-c1-http-157-20261014-r1",
+  "runner_sha256": "a3a57a71868a6351daaf77f0bb58d7301114545c98875d1155a69fa9847e1456",
+  "schema": "synapse-lie.glm53-phase-e-integrated.v1",
+  "scope": "One original-weight GLM C1 core request with fixed physical IDs and one bounded loopback OpenAI Chat request against the same selected shared-core profile; functional qualification, no performance or task-quality gate",
+  "source_commit": "62a86d14",
+  "source_pins": {
+    "cmake/glm53/KyojinCandidate.cmake": "8af88ea2836e701521e664b37d9da70500136d55635fb6bb6067321647475498"
+  },
+  "state": "PREPARATION_ONLY_NOT_ADMITTED",
+  "user_authorization_basis": "Owner requested phase E continuation after phase D merge; no peer declaration bypass is inferred by this preparation plan.",
+  "window_timeout_seconds": 2400
+}

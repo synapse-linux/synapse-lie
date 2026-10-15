@@ -32,7 +32,7 @@ static pthread_cond_t prep_changed=PTHREAD_COND_INITIALIZER;
 static unsigned capacity, submitted[16], hints[16], hint_attempts[16], promotions[16], poll_count;
 static uint64_t next_ticket;
 static int ready_fd=-1;
-static bool bad_bind, lookahead, ahead_ready, hold_forward, forward_waiting;
+static bool bad_bind, fail_release, lookahead, ahead_ready, hold_forward, forward_waiting;
 static unsigned outstanding(void) {
     unsigned count=0;
     for(unsigned i=0;i<4;++i)count+=requests[i].ticket!=0;
@@ -43,8 +43,11 @@ void preparation_fixture_reset(unsigned slots, bool stale) {
     memset(submitted,0,sizeof(submitted));poll_count=0;capacity=slots;bad_bind=stale;
     memset(hints,0,sizeof(hints));memset(promotions,0,sizeof(promotions));
     memset(hint_attempts,0,sizeof(hint_attempts));
-    lookahead=ahead_ready=hold_forward=forward_waiting=false;
+    fail_release=lookahead=ahead_ready=hold_forward=forward_waiting=false;
     fake_calls_reset();fake_decode_delay_ns(0);
+}
+void preparation_fixture_fail_release(bool enabled) {
+    assert(ready_fd==-1);fail_release=enabled;
 }
 void preparation_fixture_lookahead(bool ready_immediately) {
     assert(ready_fd==-1);lookahead=true;ahead_ready=ready_immediately;
@@ -75,6 +78,15 @@ unsigned preparation_fixture_submitted(unsigned tag) {
 }
 unsigned preparation_fixture_outstanding(void) {
     pthread_mutex_lock(&prep_gate);unsigned n=outstanding();pthread_mutex_unlock(&prep_gate);return n;
+}
+bool preparation_fixture_released(unsigned tag) {
+    pthread_mutex_lock(&prep_gate);
+    bool released=false;
+    for(unsigned i=0;i<capacity;++i)
+        if(requests[i].ticket&&requests[i].tag==tag&&requests[i].released)
+            released=true;
+    pthread_mutex_unlock(&prep_gate);
+    return released;
 }
 unsigned preparation_fixture_polls(void) {
     pthread_mutex_lock(&prep_gate);unsigned n=poll_count;pthread_mutex_unlock(&prep_gate);return n;
@@ -147,7 +159,7 @@ static lie_status prepare_bind(lie_sequence *s,uint64_t ticket,lie_error *e) {
     return bad_bind?error(e,LIE_INVALID,"stale prepared input fixture"):LIE_OK;
 }
 static lie_status prepare_release(lie_model *m,uint64_t ticket,lie_error *e) {
-    (void)e;pthread_mutex_lock(&prep_gate);unsigned i=lookup(m,ticket);
+    pthread_mutex_lock(&prep_gate);unsigned i=lookup(m,ticket);
     for(unsigned n=0;n<capacity;++n)if(requests[n].ticket&&requests[n].parent==ticket) {
         if(requests[i].consumed)requests[n].parent=0;
         else {
@@ -157,7 +169,9 @@ static lie_status prepare_release(lie_model *m,uint64_t ticket,lie_error *e) {
     }
     assert(!requests[i].released);requests[i].released=true;requests[i].sequence=NULL;
     if(requests[i].done&&!requests[i].failed)memset(&requests[i],0,sizeof(requests[i]));
-    pthread_mutex_unlock(&prep_gate);return LIE_OK;
+    pthread_mutex_unlock(&prep_gate);
+    return fail_release?error(e,LIE_BACKEND_FAILED,
+                              "synthetic_preparation_release_failure"):LIE_OK;
 }
 static lie_status prepare_progress(lie_model *m,uint32_t *remaining,lie_error *e) {
     owner(m);uint64_t signal;ssize_t n;

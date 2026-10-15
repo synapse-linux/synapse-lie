@@ -298,6 +298,19 @@ def remote():
                     ".*glm53_counter_" + arm + ".*", "--output-format",
                     "csv", "json", "-d", "evidence/rocprof-" + tag,
                     "-o", "probe", "--", "candidate/glm53-counter-probe", arm]
+        elif plan["schema"] == "synapse-lie.glm53-phase-e-integrated.v1":
+            assert set(plan["binaries"]) == {"bench", "server"}
+            assert set(plan["inputs"]) == {"core16k", "chat", "http_probe"}
+            assert [row["tag"] for row in plan["input_preflights"]] == [
+                "preflight-bench", "preflight-server"]
+            assert [row["argv"] for row in plan["input_preflights"]] == [
+                ["candidate/synapse-lie-bench", "--build-info"],
+                ["candidate/synapse-lie-server", "--build-info"]]
+            assert [row["tag"] for row in plan["commands"]] == ["core-c1", "http-c1"]
+            assert plan["commands"][0]["argv"][0] == "candidate/synapse-lie-bench"
+            assert plan["commands"][1]["argv"][:3] == [
+                "python3", "-B", "candidate/http-probe.py"]
+            assert plan["no_performance_gate"] is True
         else:
             raise ValueError("unsupported frozen GLM window schema")
         assert sha(registry.read_bytes()) == plan["previous_registry_sha256"]

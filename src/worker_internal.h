@@ -7,6 +7,7 @@
 #include "core_input.h"
 #include "generation.h"
 #include "lie/core.h"
+#include "lie/preparation.h"
 #include "lie/reasoning.h"
 #include "prefix_cache.h"
 #include "scheduler.h"
@@ -103,6 +104,7 @@ struct lie_core {
   unsigned preparing; /* Bounded admission copies, protected by gate. */
   int wake, notice;
   lie_model *model;
+  bool preparation_progress_needed; /* Owner-only ticket or FD transition. */
   lie_prefix_cache cache;
   lie_store *store;
   char *ssd_path;
@@ -117,15 +119,56 @@ struct lie_core {
   lie_work_clock prefill_clock; /* Owner only; public counters use the gate. */
   lie_work_clock_info prefill_published;
 };
+/* Owner-only admission data. Keep the public aggregate snapshot out of the
+ * prefill/decode turn while reading every decision field under one core gate. */
+typedef struct {
+  lie_core_state state;
+  unsigned active;
+  bool has_error;
+  uint32_t vocab_tokens, native_batch_capacity, speculative_supported;
+  uint32_t mtp_max_output_tokens;
+  uint32_t vision_format_mask, vision_max_pixels, vision_max_encoded_bytes;
+} lie_core_owner_view;
+static inline lie_core_owner_view lie_core_owner_snapshot(lie_core *w) {
+  pthread_mutex_lock(&w->gate);
+  lie_core_owner_view view = {
+      .state = w->info.state,
+      .active = w->info.active,
+      .has_error = w->info.error[0] != 0,
+      .vocab_tokens = w->info.model.vocab_tokens,
+      .native_batch_capacity = w->info.model.native_batch_capacity,
+      .speculative_supported = w->info.model.speculative_supported,
+      .mtp_max_output_tokens = w->info.mtp.max_output_tokens,
+      .vision_format_mask = w->info.vision.format_mask,
+      .vision_max_pixels = w->info.vision.max_pixels,
+      .vision_max_encoded_bytes = w->info.vision.max_encoded_bytes,
+  };
+  pthread_mutex_unlock(&w->gate);
+  return view;
+}
 typedef enum {
   LIE_PREP_WAIT,
   LIE_PREP_READY,
   LIE_PREP_FINISHED
 } lie_prepare_result;
+typedef enum {
+  OWNER_CONTINUE,
+  OWNER_WAIT,
+  OWNER_PROGRESS,
+} lie_owner_transition;
+typedef struct {
+  lie_vision_prompt *vision; /* Transferred to admission, then closed. */
+  const lie_chat_tool *tools; /* Borrowed from the job's owned request. */
+  size_t tool_count;
+} lie_core_prompt_preparation;
 
 void lie_worker_signal_fd(int fd);
+bool lie_core_owner_wait(lie_core *w, bool profile, uint64_t profile_revision);
 /* The sole owner thread opens, validates and publishes model readiness once. */
 void lie_core_model_admit(lie_core *w, lie_error *error_out);
+lie_status lie_core_validate_kernel_plan(const lie_kernel_plan_info *plan,
+                                         lie_error *error);
+lie_status lie_core_publish_kernel_dispatch(lie_core *w, lie_error *error);
 
 /* One owner-side retirement path; FINISH may release the worker's last ref. */
 void lie_core_set_output_blocked(lie_core *w, lie_job *j, bool value);
@@ -146,17 +189,45 @@ void lie_worker_trace_job_locked(lie_core *w, lie_job *j,
                                  uint64_t duration, bool valid);
 void lie_worker_poison(lie_core *w, const lie_error *error);
 void lie_worker_publish_attention_dispatch(lie_core *w);
-lie_status lie_worker_steering_refresh(lie_job *j, lie_error *error);
-uint64_t lie_worker_steering_boundary(const lie_job *j);
+lie_status lie_core_steering_refresh(lie_job *j, lie_error *error);
+uint64_t lie_core_steering_boundary(const lie_job *j);
 bool lie_core_steering_settings_valid(const lie_steering_settings *settings);
 lie_status lie_core_steering_apply(lie_job *j, lie_error *error);
 lie_status lie_core_steering_schedule_apply(lie_job *j, lie_error *error);
 lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
-                                        const lie_core_info *info);
+                                        const lie_core_owner_view *info);
+lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
+                                       lie_sequence *sequence,
+                                       lie_vision_prompt **vision,
+                                       const lie_chat_tool *tools,
+                                       size_t tool_count,
+                                       const lie_core_owner_view *info,
+                                       lie_error *error);
+lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
+                                           const lie_core_owner_view *info,
+                                           lie_core_prompt_preparation *out);
+lie_status lie_core_close_vision_prompt(lie_vision_prompt **vision,
+                                        lie_error *error);
+void lie_core_append_lifecycle_error(lie_error *error,
+                                     const lie_error *secondary,
+                                     const char *phase,
+                                     const char *fallback);
 bool lie_core_decode_ready(lie_core *w);
 bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host);
+lie_owner_transition lie_core_owner_finish_capture(
+    lie_core *w, lie_job *j, size_t index, const lie_core_owner_view *wi,
+    lie_host_cpu_probe *host, lie_error *error);
+lie_owner_transition lie_core_owner_restore_cache(
+    lie_core *w, lie_job *j, size_t index, lie_host_cpu_probe *host,
+    lie_error *error, bool *changed);
+void lie_core_schedule_owner_turn(lie_core *w, lie_schedule_mode mode,
+                                  lie_host_cpu_probe *host, bool *progress,
+                                  size_t *present);
 bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
                            lie_error *error);
+void lie_core_prefill_execute(lie_core *w, lie_job *j, size_t index,
+                              size_t add, lie_error *error);
+void lie_core_preparation_collect(lie_core *w);
 
 bool lie_core_cache_append_text(lie_job *j, const char *text, size_t bytes);
 bool lie_core_cache_render_prompt(lie_core *w, lie_job *j);

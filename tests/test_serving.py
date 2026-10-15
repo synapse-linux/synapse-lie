@@ -77,7 +77,7 @@ def main():
     a,m=port(),port()
     while a==m: m=port()
     with tempfile.TemporaryDirectory(prefix='lie-synthetic-serving-') as directory:
-        log_path=Path(directory)/'server.log'; clients=[]
+        log_path=Path(directory)/'server.log'; clients=[]; poisoned=False
         with log_path.open('wb') as log:
             proc=subprocess.Popen([BINARY,'--port',str(a),'--management-port',str(m),'--model',':fixture:','--prefix-cache-mib','0',
                                    '--max-active','2','--request-timeout-ms','2000'],stdout=log,stderr=log)
@@ -163,6 +163,7 @@ def main():
                 eventually(lambda:len(list(Path(f'/proc/{proc.pid}/fd').iterdir()))<=baseline_fds+2)
                 # Poison is terminal for this runtime, not a fallback/retry.
                 status,_,body=chat(a,payload('FAULT')); assert status==503,body
+                poisoned=True
                 assert json.loads(body)['error']['code']=='inference_failed' and 'lie_timings' not in body,body
                 assert request(m,'/actuator/health/readiness')[0]==503
                 assert json.loads(request(a,'/v1/models')[2])['data']==[]
@@ -173,7 +174,10 @@ def main():
                 try: proc.wait(timeout=6)
                 except subprocess.TimeoutExpired: proc.kill(); proc.wait(); raise
                 print(log_path.read_text())
-                assert proc.returncode==0,proc.returncode
+                # A poisoned worker must not become a successful process exit.
+                # Ordinary shutdown below still requires exit 0.
+                assert proc.returncode==(1 if poisoned else 0),proc.returncode
+                if poisoned: assert 'Worker failed: synthetic_mutating_failure' in log_path.read_text()
         # Shutdown with live work/writes, using a fresh owned child.
         with log_path.open('ab') as log:
             proc=subprocess.Popen([BINARY,'--port',str(a),'--management-port',str(m),'--model',':fixture:','--prefix-cache-mib','0'],stdout=log,stderr=log)
@@ -187,6 +191,7 @@ def main():
                 print(log_path.read_text())
         # Backend and successful-but-malformed returns must both fail closed.
         for fault in ('FAULT','BAD-POSITION','TEXT-SIZE'):
+          poisoned=False
           with log_path.open('ab') as log:
             proc=subprocess.Popen([BINARY,'--port',str(a),'--management-port',str(m),'--model',':fixture:','--prefix-cache-mib','0'],stdout=log,stderr=log)
             try:
@@ -198,6 +203,7 @@ def main():
                     assert 'lie_timings' not in body and '"usage"' not in body
                 else: assert status==503 and json.loads(body)['error']['code']=='inference_failed',body
                 eventually(lambda:request(m,'/actuator/health/readiness')[0]==503)
+                poisoned=True
                 assert chat(a,payload())[0]==503
                 eventually(lambda:state()['failed']==1)
                 s=state(); assert s['generated_tokens']==0 and s['failed']==1
@@ -205,7 +211,7 @@ def main():
                 if proc.poll() is None: proc.terminate()
                 try: proc.wait(timeout=6)
                 except subprocess.TimeoutExpired: proc.kill(); proc.wait(); raise
-                assert proc.returncode==0
+                assert proc.returncode==(1 if poisoned else 0),proc.returncode
                 print(log_path.read_text())
         assert 'AddressSanitizer' not in log_path.read_text() and 'runtime error:' not in log_path.read_text()
     print('HTTP/SSE real transport with synthetic CPU fixture: PASS; NOT MODEL INFERENCE')

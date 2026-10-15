@@ -6,6 +6,36 @@ before a stored-list walk. Record layouts and existing executor/request ABI
 versions are unchanged; callers must keep a record reference while reading
 visibility and must not use these calls from another thread.
 
+At model admission, the shared owner requires `lie_model_get_info` to report
+executor ABI 6, at least the requested context, a nonzero vocabulary and
+native batch capacity, and `speculative_supported` as zero or one. A provider
+that violates these conditions enters FAILED before accepting a job. The
+`lie_model_info` layout and ABI version are unchanged; both product clients
+use the same check.
+
+`lie_flow_commit_empty` is an additive flow operation for a completed running
+reservation with no emitted token or bytes. It frees the reservation while
+leaving the flow active. The core uses it for a zero-token stop, then publishes
+COMPLETE or ERROR only after the provider sequence and pending cache work
+retire. `lie_flow_commit` retains its existing validation and `finish` option
+for other producers. No executor or request structure changes.
+
+`LIE_STOPPED` records that the core owner thread has ended. A nonempty
+`lie_core_info.error` remains available after STOPPED if the provider model
+close failed; an earlier core failure remains before the close error. The
+status does not claim that a provider which retained its
+opaque handle on failure released that handle.
+The native core bench and server read this stopped snapshot before core
+destruction. A nonempty error makes their process exit nonzero; the bench
+records a failed terminal event and preserves an earlier run error.
+
+For a provider whose admitted `lie_kernel_plan_info.supported` is true, the
+owner validates each retirement snapshot against the admitted static
+selection, including every entry identity, and checks that dispatch counters
+and route-mask bits are monotonic. Read failure or drift is a backend error
+before the request terminal. A validated host launcher return still does not
+prove GPU execution; device traces remain the numerical-path witness.
+
 The current source uses executor ABI 6, core request ABI 11 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names
@@ -243,6 +273,13 @@ their own immutable description. An empty forced suffix allows natural framing
 but does not authorize budget-forced closure. An unsupported description has
 all three strings empty. Marker/opening bounds are 64 bytes; the full suffix is
 bounded at 256 bytes. An enabled full suffix must contain the channel marker.
+
+The GLM53 provider describes its existing Low template with `<think>` and
+`</think>`, without an advertised forced suffix. Its literal-token API reuses
+ordinary tokenization (special matching disabled, no added BOS/EOS); control
+classification reads the tokenizer's existing type-3/type-4 special set.
+Unused vocabulary entries refuse. These owner-thread queries preserve output
+on refusal and do not execute model arithmetic or enable prefix-state support.
 
 The additive owner-only `lie_model_get_reasoning_format` query runs once during
 model loading, without forward computation. The core validates and publishes
@@ -843,6 +880,9 @@ selected variant and fallback reason. The synthetic `kda.qkv.group` entry has
 role `UINT32_MAX` and no single storage type; its three constituent entries
 carry the actual Q/K/V types. Numeric role, variant and reason IDs are scoped
 to `provider`. The fingerprint hashes these selections, not model bytes or counters.
+At admission every supported entry has zero `dispatch_count` and zero
+`observed_route_mask`; no request has run on the newly opened model. The core
+refuses stale or incomplete launcher observations.
 `compiled` means the selected implementation is present; the generic fallback
 is present even when the specialized route was not requested. `dispatch_count`
 counts successful host launcher returns for a role and phase, and
@@ -1470,6 +1510,23 @@ synthetic tensors; actual GPU continuation remains pending.
 encoded bytes are borrowed, lengths are exact, and BF16 output is caller-owned.
 There is no allocation or device dependency; overlap and nonfinite input are
 rejected before output mutation. Existing inference/state contracts are unchanged.
+The same ABI now also exposes exact BF16/IQ4_NL row-byte sizing and expansion
+to caller-owned F32 for physical row preparation. `lie/row_reader.h` and
+`lie/row_stage.h` define separate C17 ABI 1 contracts: copied row IDs, bounded
+asynchronous file I/O, generation-bound tickets, exact staging keys and a
+borrowed output lifetime that lasts through consumer release. These host
+components do not perform model forward or GPU work. The selected Qwen
+adapter has an opt-in binding to the original-model session, but its local
+build/link check does not establish numerical or performance qualification.
+`lie/preparation.h` ABI 3 is an
+optional model capability. The shared owner validates the table at admission,
+then owns the single ticket's submit, readiness, bind, prefill and release;
+cancelled reads remain accounted until provider progress retires them. The
+Qwen Gufo adapter reports the capability only with `LIE_C17_ROW_READER=ON` and
+an admitted n-gram table; its default build and GLM report unsupported.
+`lie/qwen_ngram.h` and `lie/qwen_preparation.h` hold Qwen-specific physical
+row planning and ticket identity above those generic components. They do not
+change the generic core or the GLM provider contract.
 See [vision upload and resource limits](../development/VISION.md#core-and-reactive-behavior).
 
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,
@@ -1711,7 +1768,12 @@ and seed bind a per-sequence sampler. Its penalty history is initialized from
 the entire completed prompt immediately before first decode, not the first
 prefill chunk. Ordinary benchmark callers may retain the default greedy sampler
 without calling the additive entry point. Invalid configuration closes only the
-new sequence; backend/close failure still poisons the runtime.
+new sequence; backend/close failure still poisons the runtime. Prepared vision
+prompts are closed by the shared core on prompt refusal and after sequence
+attachment. A failed close changes that request to a backend failure and stops
+further admission; an earlier refusal reason remains in the error text. A
+provider that returns a close failure remains responsible for its opaque
+resource.
 
 Both HTTP parsers normalize `seed` and frequency/presence penalties into this
 existing configuration. A supplied seed must be an integer in 0..INT64_MAX;

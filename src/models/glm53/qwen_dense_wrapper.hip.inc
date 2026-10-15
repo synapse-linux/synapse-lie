@@ -5,7 +5,7 @@ static lie_status qwen_dense_checked(lie_glm53_gpu *g,
     uint32_t count,bool half,lie_error *e) {
     lie_status s=owned(g,e);if(s!=LIE_OK)return s;
 #if !LIE_GLM53_QWEN_MMQ
-    (void)plan;(void)scratch;(void)input;(void)group;(void)count;
+    (void)plan;(void)scratch;(void)input;(void)group;(void)count;(void)half;
     return fail(e,LIE_UNSUPPORTED,"GLM Q8 dense candidate is not compiled");
 #else
     lie_glm53_dense_plan p;

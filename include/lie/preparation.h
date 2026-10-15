@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 #define LIE_PREPARATION_ABI 3u
-#define LIE_PREPARATION_INFO_ABI 1u
+#define LIE_PREPARATION_INFO_ABI 2u
 typedef struct {
     uint32_t abi_version, struct_bytes;
     bool available, timing_valid;
@@ -17,6 +17,7 @@ typedef struct {
     uint64_t reader_owned_bytes, reader_output_bytes;
     uint64_t submitted, bound, consumed, discarded, io_failures;
     uint64_t prepared_bytes, consumed_bytes, discarded_bytes, observed_wait_ns;
+    uint64_t reader_active_ns, owner_resume_ns, timed_reads;
     uint64_t read_calls, read_bytes, cache_hits;
 } lie_preparation_info;
 static inline void lie_preparation_info_init(lie_preparation_info *i) {

@@ -11,8 +11,12 @@
 #include <time.h>
 #include <unistd.h>
 static atomic_uint_fast64_t now_ns;
+int __real_clock_gettime(clockid_t clock,struct timespec *out);
 int __wrap_clock_gettime(clockid_t clock,struct timespec *out);
 int __wrap_clock_gettime(clockid_t clock,struct timespec *out) {
+    /* Keep the deterministic prepared-phase wall-clock oracle independent
+     * from the optional owner-thread CPU diagnostic. */
+    if (clock==CLOCK_THREAD_CPUTIME_ID) return __real_clock_gettime(clock,out);
     assert(clock==CLOCK_MONOTONIC);
     uint64_t n=atomic_load(&now_ns);
     out->tv_sec=(time_t)(n/1000000000);out->tv_nsec=(long)(n%1000000000);return 0;

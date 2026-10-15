@@ -3,7 +3,9 @@
 
 The optional [GLM53 integration](docs/GLM53-CORE-INTEGRATION.md) builds both
 `synapse-lie-bench` and `synapse-lie-server` against the current C17 core.
-Its numerical profile remains opt-in and requires fresh model qualification.
+Its numerical profile remains opt-in. A bounded original-weight C1 and Chat
+HTTP witness passed; broader model quality and performance qualification
+remain open.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)
 tracks the remaining common engine, HTTP, state and numerical-selection work.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
@@ -21,6 +23,8 @@ includes it in `core_ready`; the management listener exposes it at
 The server and canonical core bench now share an explicit
 [model-profile loader](docs/guides/MODEL-CONFIG.md); no profile is loaded by
 default.
+Both clients also treat a provider model-close error reported by the stopped
+core as a failed process exit; the native core bench records a failed terminal.
 The direct core bench accepts `--chat-file` for text-only OpenAI Chat requests.
 It uses the server's C parser, Chat-to-core conversion and multi-choice
 admission for `n=2..8`, with a reproducible seed required for sampling.
@@ -192,6 +196,8 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   with explicit model configuration and semantic RAM/SSD cache binding.
   F16/Q8_0 projector weights are decoded once in C for the BF16 GPU encoder.
   MTP and vision can run together through the same core and cache.
+  Native core bench accepts Chat image data URLs through the shared HTTP Chat
+  parser and records decoded image identity and placement.
   Original-weight image/cache and combined checkpoint checks pass; quality and
   performance qualification remain open. Strix Point direct-core AR and MTP
   vision gates also pass with the copied Q8 projector and exact output IDs.

@@ -11,7 +11,10 @@
 #include "http/server_internal.h"
 #include "http/event_delivery.h"
 #include "http/debug_witness.h"
+#include "http/http_transport.h"
+#include "http/openai_wire.h"
 #include "http/openai_route_api.h"
+#include "http/request_transport.h"
 #include "http/response.h"
 #include "http/server_options.h"
 #include "http/stored_lifecycle.h"
@@ -63,7 +66,10 @@ void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind) {
   if (!owned || c->closing || c->writing || bytes > MAX_RESPONSE) {
     free(owned);
     lie_http_close_connection(c);
-    lie_http_event_release(c);
+    /* A pending uv_write still owns the event loan. Its callback releases
+     * the ticket after the borrowed write has completed or failed. */
+    if (!c->writing)
+      lie_http_event_release(c);
     return;
   }
   c->response = owned;
@@ -463,8 +469,15 @@ int main(int argc, char **argv) {
   uv_run(&s.loop, UV_RUN_DEFAULT);
   rc = uv_loop_close(&s.loop);
   lie_records_destroy(s.records);
-  if (s.worker)
+  if (s.worker) {
+    lie_worker_info info;
+    lie_worker_snapshot(s.worker, &info);
+    if (info.error[0]) {
+      fprintf(stderr, "Worker failed: %s\n", info.error);
+      rc = -1;
+    }
     lie_worker_destroy(s.worker);
+  }
   lie_metrics_destroy(s.metrics);
   if(s.debug_request_fd>=0)close(s.debug_request_fd);
   return rc ? 1 : 0;

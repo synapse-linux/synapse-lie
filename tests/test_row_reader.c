@@ -14,10 +14,26 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
 enum { BASE = 13, DIM = 32, ROWS = 4096 };
 static atomic_int fault, attempts, created, joined;
+static int advice_error, advice_source = -1;
+static unsigned advice_calls;
+int __real_posix_fadvise(int, off_t, off_t, int);
+int __wrap_posix_fadvise(int fd, off_t offset, off_t length, int advice) {
+    assert(LIE_ROW_RANDOM_ACCESS);
+    assert(offset == 0 && length == 0 && advice == POSIX_FADV_RANDOM);
+    assert(fd >= 0 && fd != advice_source);
+    if (advice_source >= 0) {
+        struct stat caller, owned;
+        assert(!fstat(advice_source, &caller) && !fstat(fd, &owned));
+        assert(caller.st_dev == owned.st_dev && caller.st_ino == owned.st_ino);
+    }
+    ++advice_calls;
+    return advice_error ? advice_error : __real_posix_fadvise(fd, offset, length, advice);
+}
 static bool fail(void) {
     return atomic_load(&fault) > 0 && atomic_fetch_add(&attempts, 1) + 1 == atomic_load(&fault);
 }
@@ -173,6 +189,7 @@ static void gathers(int fd) {
     assert(lie_row_reader_submit(r, ids, n, out, n * DIM, LIE_ROW_DEMAND, 99, &t) == LIE_ROW_OK);
     lie_row_completion c = wait_for(r, t);
     assert(c.status == LIE_ROW_OK && c.rows == n && c.tag == 99);
+    assert(c.submitted_ns && c.ready_ns >= c.submitted_ns);
     exact(ids, n, out);
     assert(lie_row_reader_collect(r, t, &c) == LIE_ROW_STALE);
     lie_row_reader_info before, after;
@@ -428,6 +445,40 @@ static void *destroy_stage_pending(void *stage) {
     atomic_store(&destroy_done, true);
     return NULL;
 }
+static void stage_owner_resume_timing(int fd) {
+    lie_row_reader_options ro = options(fd);
+    ro.cache_bytes = 0;
+    ro.requests = 3;
+    lie_row_reader *reader = open_reader(ro);
+    lie_row_stage_options so;
+    lie_row_stage_options_init(&so);
+    so.reader = reader;
+    lie_row_stage *stage = NULL;
+    assert(lie_row_stage_create(&so, &stage) == LIE_ROW_OK);
+    lie_row_stage_key key = {1, 17, 1, 1, 0, 1};
+    uint32_t id = 7;
+    float output[DIM] = {0};
+    lie_row_ticket ticket;
+    assert(lie_row_stage_submit(stage, &key, &id, 1, &ticket) == LIE_ROW_OK);
+    assert(lie_row_stage_copy_start(stage, ticket, &key, &id, 1, output, DIM) == LIE_ROW_OK);
+    struct pollfd ready = {lie_row_reader_fd(reader), POLLIN, 0};
+    assert(poll(&ready, 1, 5000) > 0);
+    /* The worker has signalled READY. Delay the owner deliberately to prove
+     * that this interval is excluded from the reader-active measurement. */
+    struct timespec delay = {.tv_nsec = 20000000};
+    assert(nanosleep(&delay, NULL) == 0);
+    lie_row_completion c = {0};
+    assert(lie_row_stage_copy_finish(stage, ticket, false, &c) == LIE_ROW_OK);
+    assert(c.status == LIE_ROW_OK && c.submitted_ns && c.ready_ns >= c.submitted_ns);
+    lie_row_stage_info info;
+    assert(lie_row_stage_describe(stage, &info) == LIE_ROW_OK);
+    assert(info.timing_valid && info.timed_reads == 1 &&
+           info.reader_active_ns == c.ready_ns - c.submitted_ns &&
+           info.owner_resume_ns >= 10000000);
+    exact(&id, 1, output);
+    lie_row_stage_destroy(stage);
+    lie_row_reader_destroy(reader);
+}
 static void staging(int fd) {
     lie_row_reader_options ro = options(fd);
     ro.cache_bytes = 0;
@@ -637,6 +688,16 @@ static void preparation(int fd) {
     int32_t wrong_history = 42;
     assert(lie_qwen_preparation_select(p, &b, 0, &wrong_history, 1, t[1], &key, &row, NULL) == LIE_INVALID);
     assert(lie_qwen_preparation_select(p, &b, 0, &h, 1, t[1], &key, &row, NULL) == LIE_OK);
+    assert(lie_qwen_preparation_mark_bound(p, &stale, t[1], NULL) == LIE_INVALID);
+    assert(!lie_qwen_preparation_bound_ticket(p, 0));
+    assert(lie_qwen_preparation_mark_bound(p, &b, t[1], NULL) == LIE_OK);
+    assert(lie_qwen_preparation_bound_ticket(p, b.sequence) == t[1]);
+    assert(!lie_qwen_preparation_bound_ticket(p, a.sequence));
+    assert(!lie_qwen_preparation_clear_bound(p, t[0]));
+    assert(lie_qwen_preparation_release(p, t[1], NULL) == LIE_INVALID);
+    assert(lie_qwen_preparation_invalidate(p, &b, false, NULL) == LIE_INVALID);
+    assert(lie_qwen_preparation_sequence_close(p, &b, NULL) == LIE_INVALID);
+    assert(lie_qwen_preparation_bound_ticket(p, b.sequence) == t[1] && b.revision == 1);
     /* 11 and139 hash to the same physical row. Exact token identity is still
      * required, even after caller storage changes or a copied epoch is stale. */
     ids[1] = 139;
@@ -648,10 +709,14 @@ static void preparation(int fd) {
     exact(&physical, 1, view.values);
     assert(lie_row_stage_release(stage, row) == LIE_ROW_OK);
     assert(lie_qwen_preparation_confirm(p, &b, 1, ids + 1, 1, NULL) == LIE_OK && b.revision == 2);
+    assert(lie_qwen_preparation_bound_ticket(p, b.sequence) == t[1]);
+    assert(lie_qwen_preparation_clear_bound(p, t[1]));
+    assert(!lie_qwen_preparation_bound_ticket(p, 0));
     assert(lie_qwen_preparation_release(p, t[1], NULL) == LIE_OK);
     lie_qwen_preparation_info info;
     assert(lie_qwen_preparation_describe(p, &info) == LIE_OK && info.consumed == 1 &&
-           info.consumed_bytes == DIM * sizeof(float) && info.timing_valid);
+           info.consumed_bytes == DIM * sizeof(float) && info.timing_valid &&
+           info.timed_reads == 1 && info.reader_active_ns > 0);
     uint64_t completed_wait = info.observed_wait_ns;
     /* Restore/cancel changes identity and drops token borrows immediately;
      * the issued read remains charged until its actual completion. */
@@ -802,17 +867,169 @@ static void preparation_lookahead(int fd, unsigned mode) {
     assert(lie_qwen_preparation_sequence_close(p, &peer, NULL) == LIE_OK);
     lie_qwen_preparation_destroy(p); lie_row_stage_destroy(stage); lie_row_reader_destroy(r);
 }
+static void preparation_changed_chunk(int fd) {
+    lie_row_reader_options ro = options(fd); ro.cache_bytes = 0; ro.requests = 3;
+    lie_row_reader *r = open_reader(ro);
+    lie_row_stage_options so; lie_row_stage_options_init(&so); so.reader = r;
+    lie_row_stage *stage = NULL; assert(lie_row_stage_create(&so, &stage) == LIE_ROW_OK);
+    lie_qwen_preparation_options o; lie_qwen_preparation_options_init(&o);
+    o.reader = r; o.stage = stage; o.model = 92; o.context = 128;
+    o.vocabulary = 512; o.max_chunk = 8;
+    o.ngram.order = 2; o.ngram.heads_per_order = 1; o.ngram.eos_token = 99;
+    o.ngram.multipliers[0] = 1; o.ngram.vocab[0] = 128;
+    lie_qwen_preparation *p = NULL;
+    assert(lie_qwen_preparation_create(&o, &p, NULL) == LIE_OK);
+    lie_qwen_preparation_sequence seq = {0};
+    assert(lie_qwen_preparation_sequence_open(p, &seq, NULL) == LIE_OK);
+    lie_qwen_preparation_info info;
+    assert(lie_qwen_preparation_describe(p, &info) == LIE_OK);
+    size_t baseline_bytes = info.owned_bytes;
+    int32_t h = -1, prefix[] = {7, 11, 12};
+    uint64_t parent = 0, next = 0;
+    assert(lie_qwen_preparation_submit(p, &seq, 0, &h, 1, prefix, 1,
+                                       &parent, NULL) == LIE_OK);
+    prepared(p, r, parent);
+    assert(lie_qwen_preparation_lookahead(p, &seq, parent, prefix, 3, NULL) == LIE_OK);
+    consume_prepared(p, stage, &seq, parent, 0, h, prefix[0]);
+    assert(lie_qwen_preparation_release(p, parent, NULL) == LIE_OK);
+    /* A shorter next chunk cannot inherit a two-token speculative row. The
+     * owner invalidates that plan before submitting the changed frontier. */
+    assert(lie_qwen_preparation_submit(p, &seq, 1, prefix, 1, prefix + 1, 1,
+                                       &next, NULL) == LIE_INVALID && !next);
+    assert(lie_qwen_preparation_invalidate(p, &seq, false, NULL) == LIE_OK);
+    assert(lie_qwen_preparation_submit(p, &seq, 1, prefix, 1, prefix + 1, 1,
+                                       &next, NULL) == LIE_OK);
+    prepared(p, r, next);
+    consume_prepared(p, stage, &seq, next, 1, prefix[0], prefix[1]);
+    assert(lie_qwen_preparation_release(p, next, NULL) == LIE_OK);
+    uint32_t outstanding = 0;
+    assert(lie_qwen_preparation_progress(p, &outstanding, NULL) == LIE_OK && !outstanding);
+    assert(lie_qwen_preparation_describe(p, &info) == LIE_OK);
+    /* The discarded speculative plan can be cancelled before or after its
+     * physical read. Its read-call count is not a deterministic oracle. */
+    assert(info.submitted == 3 && info.consumed == 2 && info.discarded == 1 &&
+           info.read_calls >= 2 && info.read_calls <= 4 &&
+           !info.tickets && !info.io_outstanding &&
+           info.owned_bytes == baseline_bytes);
+    assert(lie_qwen_preparation_sequence_close(p, &seq, NULL) == LIE_OK);
+    lie_qwen_preparation_destroy(p); lie_row_stage_destroy(stage); lie_row_reader_destroy(r);
+}
+static void preparation_async(int fd, unsigned mode) {
+    lie_row_reader_options ro = options(fd); ro.cache_bytes = 0; ro.requests = 3;
+    lie_row_reader *r = open_reader(ro);
+    lie_row_stage_options so; lie_row_stage_options_init(&so); so.reader = r;
+    lie_row_stage *stage = NULL; assert(lie_row_stage_create(&so, &stage) == LIE_ROW_OK);
+    lie_qwen_preparation_options o; lie_qwen_preparation_options_init(&o);
+    o.reader = r; o.stage = stage; o.model = 92; o.context = 128; o.vocabulary = 512; o.max_chunk = 8;
+    o.ngram.order = 2; o.ngram.heads_per_order = 1; o.ngram.eos_token = 99;
+    o.ngram.multipliers[0] = 1; o.ngram.vocab[0] = 128;
+    lie_qwen_preparation *p = NULL;
+    assert(lie_qwen_preparation_create(&o, &p, NULL) == LIE_OK);
+    lie_qwen_preparation_sequence seq = {0};
+    assert(lie_qwen_preparation_sequence_open(p, &seq, NULL) == LIE_OK);
+    int32_t h = -1, prefix[] = {7, 11}; uint64_t parent = 0, child = 0;
+    uint32_t row_id = 7, bad_row = 8, outstanding = 0;
+    lie_row_stage_key key; lie_row_ticket row;
+    float *output = malloc(DIM * sizeof(float)); assert(output);
+    for (unsigned i = 0; i < DIM; ++i) output[i] = -123;
+    arm(BASE + 7 * DIM * 2);
+    assert(lie_qwen_preparation_submit(p, &seq, 0, &h, 1, prefix, 1, &parent, NULL) == LIE_OK);
+    reached();
+    assert(lie_qwen_preparation_select(p, &seq, 0, &h, 1, parent, &key, &row, NULL) == LIE_INVALID);
+    assert(lie_qwen_preparation_select_async(p, &seq, 0, &h, 1, parent, &key, &row, NULL) == LIE_OK);
+    assert(lie_qwen_preparation_mark_bound(p, &seq, parent, NULL) == LIE_OK);
+    assert(lie_qwen_preparation_bound_ticket(p, seq.sequence) == parent);
+    assert(lie_qwen_preparation_match(p, &seq, 0, &h, 1, prefix, 1, NULL) == LIE_OK);
+    assert(lie_row_stage_copy_start(stage, row, &key, &bad_row, 1, output, DIM) == LIE_ROW_STALE);
+    assert(lie_row_stage_copy_start(stage, row, &key, &row_id, 1, output, DIM) == LIE_ROW_OK);
+    assert(lie_row_stage_copy_start(stage, row, &key, &row_id, 1, output, DIM) == LIE_ROW_STALE);
+    lie_row_completion c = {.tag = 777};
+    assert(lie_row_stage_copy_finish(stage, row, false, &c) == LIE_ROW_PENDING && c.tag == 777);
+    assert(lie_qwen_preparation_lookahead(p, &seq, parent, prefix, 2, NULL) == LIE_OK);
+    assert(seq.revision == 1 && !lie_qwen_preparation_has_lookahead(p, &seq));
+    for (unsigned i = 0; i < DIM; ++i) assert(output[i] == -123);
+    if (mode >= 2) {
+        assert(lie_qwen_preparation_clear_bound(p, parent));
+        assert(lie_qwen_preparation_invalidate(p, &seq, mode == 3, NULL) == LIE_OK);
+        free(output); output = NULL; // Pending reader must never write a retired consumer.
+    }
+    if (mode == 1) atomic_store(&read_fault, 1);
+    release();
+    if (mode < 2) {
+        assert(lie_row_stage_copy_finish(stage, row, true, &c) == LIE_ROW_OK);
+        assert(c.status == (mode ? LIE_ROW_IO : LIE_ROW_OK));
+        assert(c.rows == 1 && c.elements == DIM);
+        assert(c.submitted_ns && c.ready_ns >= c.submitted_ns);
+        if (!mode) {
+            exact(&row_id, 1, output);
+            assert(lie_qwen_preparation_confirm(p, &seq, 1, prefix, 1, NULL) == LIE_OK);
+            assert(lie_qwen_preparation_bound_ticket(p, seq.sequence) == parent);
+            assert(lie_qwen_preparation_clear_bound(p, parent));
+            assert(lie_qwen_preparation_release(p, parent, NULL) == LIE_OK);
+            assert(lie_qwen_preparation_has_lookahead(p, &seq));
+            assert(lie_qwen_preparation_submit(p, &seq, 1, prefix, 1, prefix + 1, 1, &child, NULL) == LIE_OK);
+            prepared(p, r, child);
+            consume_prepared(p, stage, &seq, child, 1, prefix[0], prefix[1]);
+            assert(lie_qwen_preparation_release(p, child, NULL) == LIE_OK);
+            lie_qwen_preparation_info info;
+            assert(lie_qwen_preparation_describe(p, &info) == LIE_OK &&
+                info.submitted == 2 && info.consumed == 2 && info.read_calls == 2 &&
+                info.timed_reads == 2 && info.timing_valid && !info.tickets);
+        } else {
+            for (unsigned i = 0; i < DIM; ++i) assert(output[i] == -123);
+            assert(lie_qwen_preparation_clear_bound(p, parent));
+            (void)lie_qwen_preparation_invalidate(p, &seq, false, NULL);
+        }
+        assert(lie_row_stage_copy_finish(stage, row, false, &c) == LIE_ROW_STALE);
+    }
+    do {
+        (void)lie_qwen_preparation_progress(p, &outstanding, NULL);
+        if (outstanding) { struct pollfd f = {lie_row_reader_fd(r), POLLIN, 0}; assert(poll(&f, 1, 1000) > 0); }
+    } while (outstanding);
+    atomic_store(&read_fault, 0);
+    free(output);
+    assert(lie_qwen_preparation_sequence_close(p, &seq, NULL) == LIE_OK);
+    lie_qwen_preparation_destroy(p); lie_row_stage_destroy(stage); lie_row_reader_destroy(r);
+}
+static void random_access_advice(int fd) {
+    const int errors[] = {0, ENOSYS, EINVAL};
+    advice_source = fd;
+    for (unsigned i = 0; i < sizeof(errors) / sizeof(*errors); ++i) {
+        advice_error = errors[i];
+        unsigned before = advice_calls;
+        int flags = fcntl(fd, F_GETFL);
+        off_t position = lseek(fd, 0, SEEK_CUR);
+        lie_row_reader *r = open_reader(options(fd));
+        assert(advice_calls - before == (unsigned)LIE_ROW_RANDOM_ACCESS);
+        assert(fcntl(fd, F_GETFL) == flags && lseek(fd, 0, SEEK_CUR) == position);
+        uint32_t ids[] = {31, 1, 31, 4031};
+        float output[4 * DIM];
+        lie_row_ticket ticket;
+        assert(lie_row_reader_submit(r, ids, 4, output, 4 * DIM, LIE_ROW_DEMAND,
+                                     17, &ticket) == LIE_ROW_OK);
+        lie_row_completion completion = wait_for(r, ticket);
+        assert(completion.status == LIE_ROW_OK && completion.tag == 17);
+        exact(ids, 4, output);
+        lie_row_reader_destroy(r);
+    }
+    advice_source = -1;
+    advice_error = 0;
+}
 int main(void) {
     int fd = file();
+    random_access_advice(fd);
     gathers(fd);
     pending_cancel(fd);
     priority_and_failures(fd);
     allocation_failures(fd);
     close_pending(fd);
     direct_tail(fd);
+    stage_owner_resume_timing(fd);
     staging(fd);
     preparation(fd);
     for (unsigned mode = 0; mode < 4; ++mode) preparation_lookahead(fd, mode);
+    preparation_changed_chunk(fd);
+    for (unsigned mode = 0; mode < 4; ++mode) preparation_async(fd, mode);
     close(fd);
     assert(atomic_load(&created) == atomic_load(&joined));
     puts("C17 row reader: bounded async tickets, priority, cancellation, faults, stale generations "

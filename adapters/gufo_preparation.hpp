@@ -14,23 +14,21 @@ static lie_status preparation_sequence(lie_sequence *s, lie_error *e) noexcept {
         lie_qwen_preparation_sequence_open(s->runtime->preparation, &s->preparation, e));
 }
 static void unbind_preparation(Runtime &r, uint64_t ticket) noexcept {
-    if (ticket && r.selected_preparation == ticket) {
+    if (ticket && lie_qwen_preparation_bound_ticket(r.preparation, 0) == ticket) {
         qfn::LieStateAccess::RowTable(*r.model)->UnbindPrepared();
-        r.selected_preparation = r.selected_preparation_sequence = 0;
+        (void)lie_qwen_preparation_clear_bound(r.preparation, ticket);
     }
 }
 static lie_status invalidate_preparation(lie_sequence *s, bool restore, lie_error *e) noexcept {
     Runtime &r = *s->runtime;
     if (!r.preparation || !s->preparation.sequence) return LIE_OK;
-    if (r.selected_preparation_sequence == s->preparation.sequence)
-        unbind_preparation(r, r.selected_preparation);
+    unbind_preparation(r, lie_qwen_preparation_bound_ticket(r.preparation, s->preparation.sequence));
     return preparation_status(r, lie_qwen_preparation_invalidate(r.preparation, &s->preparation, restore, e));
 }
 static lie_status close_preparation(lie_sequence *s, lie_error *e) noexcept {
     Runtime &r = *s->runtime;
     if (!r.preparation || !s->preparation.sequence) return LIE_OK;
-    if (r.selected_preparation_sequence == s->preparation.sequence)
-        unbind_preparation(r, r.selected_preparation);
+    unbind_preparation(r, lie_qwen_preparation_bound_ticket(r.preparation, s->preparation.sequence));
     return preparation_status(r, lie_qwen_preparation_sequence_close(r.preparation, &s->preparation, e));
 }
 static lie_status match_preparation(lie_sequence *s, const int32_t *prefix, size_t n, lie_error *e) noexcept {
@@ -49,7 +47,7 @@ static lie_status confirm_preparation(lie_sequence *s, lie_error *e) noexcept {
 }
 static lie_status submit_preparation(lie_sequence *s, const int32_t *prefix, size_t n,
                                      uint64_t *out, lie_error *e) noexcept {
-    if (!s || !out || !s->runtime->preparation) return error(e, LIE_INVALID, "invalid prepared prefill");
+    if (!s || !prefix || !out || !s->runtime->preparation) return error(e, LIE_INVALID, "invalid prepared prefill");
     auto rc = owner(s->runtime, e); if (rc != LIE_OK) return rc;
     auto prior = s->session->Tokens();
     auto view = frontier(s);
@@ -70,7 +68,7 @@ static lie_status ready_preparation(lie_model *m, uint64_t t, bool *ready, lie_e
 }
 static lie_status lookahead_preparation(lie_sequence *s, uint64_t parent,
                                         const int32_t *prefix, size_t n, lie_error *e) noexcept {
-    if (!s || !s->runtime->preparation || !prefix)
+    if (!s || !s->runtime->preparation || !s->preparation.sequence || !prefix)
         return error(e, LIE_INVALID, "invalid preparation lookahead");
     auto rc = owner(s->runtime, e); if (rc != LIE_OK) return rc;
     if (s->cancelled.load()) return error(e, LIE_CANCELLED, "cancelled before lookahead");
@@ -81,7 +79,8 @@ static lie_status lookahead_preparation(lie_sequence *s, uint64_t parent,
         s->runtime->preparation, &s->preparation, parent, prefix, n, e));
 }
 static lie_status bind_preparation(lie_sequence *s, uint64_t t, lie_error *e) noexcept {
-    if (!s || !s->runtime->preparation) return error(e, LIE_INVALID, "invalid preparation sequence");
+    if (!s || !s->runtime->preparation || !s->preparation.sequence)
+        return error(e, LIE_INVALID, "invalid preparation sequence");
     auto rc = owner(s->runtime, e); if (rc != LIE_OK) return rc;
     if (s->cancelled.load()) return error(e, LIE_CANCELLED, "cancelled before preparation binding");
     auto h = qfn::LieStateAccess::RowHistory(*s->session);
@@ -89,10 +88,14 @@ static lie_status bind_preparation(lie_sequence *s, uint64_t t, lie_error *e) no
     rc = lie_qwen_preparation_select(s->runtime->preparation, &s->preparation,
         s->session->Position(), h.data(), h.size(), t, &key, &row, e);
     if (rc != LIE_OK) return preparation_status(*s->runtime, rc);
-    if (qfn::LieStateAccess::RowTable(*s->runtime->model)->BindPrepared(row, key) != LIE_ROW_OK)
+    auto *table = qfn::LieStateAccess::RowTable(*s->runtime->model);
+    if (!table || table->BindPrepared(row, key) != LIE_ROW_OK)
         return error(e, preparation_status(*s->runtime, LIE_BACKEND_FAILED), "prepared row binding refused");
-    s->runtime->selected_preparation = t;
-    s->runtime->selected_preparation_sequence = s->preparation.sequence;
+    rc = lie_qwen_preparation_mark_bound(s->runtime->preparation, &s->preparation, t, e);
+    if (rc != LIE_OK) {
+        table->UnbindPrepared();
+        return error(e, preparation_status(*s->runtime, LIE_BACKEND_FAILED), "prepared binding identity lost");
+    }
     return LIE_OK;
 }
 static lie_status release_preparation(lie_model *m, uint64_t t, lie_error *e) noexcept {
@@ -120,6 +123,7 @@ static lie_status snapshot_preparation(lie_model *m, lie_preparation_info *out, 
     COPY(staged_bytes); COPY(peak_staged_bytes); COPY(reader_owned_bytes); COPY(reader_output_bytes);
     COPY(submitted); COPY(bound); COPY(consumed); COPY(discarded); COPY(io_failures);
     COPY(prepared_bytes); COPY(consumed_bytes); COPY(discarded_bytes); COPY(observed_wait_ns);
+    COPY(reader_active_ns); COPY(owner_resume_ns); COPY(timed_reads);
     COPY(read_calls); COPY(read_bytes); COPY(cache_hits);
 #undef COPY
     *out = info; return LIE_OK;

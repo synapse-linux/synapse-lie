@@ -36,6 +36,8 @@
 #endif
 #define GLM53_VOCAB 154880u
 #define GLM53_HIDDEN 4096u
+#define GLM53_REASONING_OPEN "<think>"
+#define GLM53_REASONING_CLOSE "</think>"
 #ifndef LIE_GLM53_GREEDY_DECODE
 #define LIE_GLM53_GREEDY_DECODE 0
 #endif
@@ -370,6 +372,29 @@ lie_status lie_model_tokenize(lie_model *m, const char *text, size_t bytes,
     lie_status status = ready(m, e); if (status != LIE_OK) return status;
     return lie_glm53_tokenize(m->tokenizer, text, bytes, 0, out, capacity, required, e);
 }
+lie_status lie_model_tokenize_literal(lie_model *m, const char *text, size_t bytes,
+    int32_t *out, size_t capacity, size_t *required, lie_error *e) {
+    /* Ordinary GLM input already disables special matching and BOS/EOS. */
+    return lie_model_tokenize(m,text,bytes,out,capacity,required,e);
+}
+lie_status lie_model_token_is_control(lie_model *m, int32_t token, uint32_t *out,
+                                     lie_error *e) {
+    lie_status status=ready(m,e); if(status!=LIE_OK)return status;
+    return lie_glm53_token_is_control(m->tokenizer,token,out,e);
+}
+lie_status lie_model_get_reasoning_format(lie_model *m,
+    lie_reasoning_format *out, lie_error *e) {
+    lie_status status=ready(m,e); if(status!=LIE_OK)return status;
+    if(!out || out->abi_version!=LIE_REASONING_FORMAT_ABI ||
+       out->struct_bytes!=sizeof(*out))
+        return fail(e,LIE_INVALID,"Invalid GLM reasoning format output");
+    /* Describe the existing Low template and natural close marker. Forced
+     * closing remains unsupported; no forced suffix is advertised. */
+    *out=(lie_reasoning_format){.abi_version=LIE_REASONING_FORMAT_ABI,
+        .struct_bytes=sizeof(*out),.supported=1,
+        .open_text=GLM53_REASONING_OPEN,.close_marker=GLM53_REASONING_CLOSE};
+    return LIE_OK;
+}
 lie_status lie_model_token_text(lie_model *m, int32_t token, char *out,
     size_t capacity, size_t *required, lie_error *e) {
     lie_status status = ready(m, e); if (status != LIE_OK) return status;
@@ -393,7 +418,7 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     if (!messages[0].content || messages[0].bytes > LIE_CHAT_BODY_BYTES)
         return fail(e, LIE_INVALID, "Invalid GLM user text");
     const char *parts[] = {"[gMASK]<sop><|system|>Reasoning Effort: Low<|user|>",
-        messages[0].content, "<|assistant|><think>"};
+        messages[0].content, "<|assistant|>" GLM53_REASONING_OPEN};
     size_t bytes[] = {strlen(parts[0]), messages[0].bytes, strlen(parts[2])};
     size_t lengths[3] = {0}; *required = 0;
     for (unsigned i=0; i<3; ++i) {

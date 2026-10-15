@@ -264,8 +264,7 @@ static bool sample(lie_core *c,const lie_core_request *r,unsigned users,bool cha
                 if(!rows[i].first && e.tokens)rows[i].first=seen;
                 bool ordered=e.token_offset==rows[i].tokens;
                 rows[i].tokens+=e.tokens;rows[i].bytes+=e.bytes;
-                if(lie_job_event_release(rows[i].job,e.ticket)!=LIE_FLOW_OK||!ordered){snprintf(error,256,"core token order failure");goto done;}
-                if(e.tokens)(void)lie_job_event_request(rows[i].job,e.tokens);
+                if(lie_job_event_ack(rows[i].job,&e,ordered)!=LIE_FLOW_OK||!ordered){snprintf(error,256,"core token order failure");goto done;}
             }
             if(!rows[i].terminal)fds[count++]=(struct pollfd){lie_job_event_fd(rows[i].job),POLLIN,0};
         }
@@ -849,7 +848,8 @@ int lie_core_bench_main(int argc,char **argv) {
            users!=(live?2u:1u)||(live&&(cache_mib||ssd.directory))||
            (!live&&(disk?(cache_mib||!ssd.directory):(!cache_mib||ssd.directory))))goto usage;
     }
-    if((encoder||image_path)&&(!encoder||!image_path||!*image_path||!prompt_path))goto usage;
+    if(image_path&&(!encoder||!*image_path||!prompt_path))goto usage;
+    if(encoder&&!image_path&&!chat_path)goto usage;
     lie_core_options options;lie_core_options_init(&options);
     options.model_path=model;options.context=context;options.vision_model_path=encoder;
     options.mtp_model_path=mtp;options.mtp_draft_tokens=mtp_drafts;
@@ -879,7 +879,7 @@ int lie_core_bench_main(int argc,char **argv) {
         const uint64_t generation_flags=2097152u|4194304u|268435456u|536870912u|
             8388608u|16777216u|33554432u;
         if((seen&generation_flags)||request.eos_policy==LIE_EOS_IGNORE||
-           image_path||encoder||probe||prefill_probe)goto usage;
+           image_path||probe||prefill_probe)goto usage;
         if(!model_id||!*model_id||strlen(model_id)>128||
            !lie_utf8_valid(model_id,strlen(model_id),false))goto usage;
         size_t chat_bytes=0;char *body=read_input(chat_path,&chat_bytes);
@@ -892,10 +892,11 @@ int lie_core_bench_main(int argc,char **argv) {
         if(chat.max_tokens&&!(seen&256u))tg=chat.max_tokens;
         json_object *steering_field=NULL;
         if(!chat.choices||chat.choices>LIE_CORE_JOBS||
-           ((seen&128u)&&users!=chat.choices)||chat.stream||chat.background||chat.store||chat.image_count||
+           ((seen&128u)&&users!=chat.choices)||chat.stream||chat.background||chat.store||
            (chat.max_tokens&&chat.max_tokens!=tg)||tg>=context||
            json_object_object_get_ex(chat.json_owner,"dir_steering_plan",&steering_field)||
-           (chat.generation.temperature>0&&chat.generation.seed<0))goto usage;
+           (chat.generation.temperature>0&&chat.generation.seed<0)||
+           (chat.image_count&&!encoder))goto usage;
         users=chat.choices;
         if(!model_config)options.max_active=users;
         lie_chat_core_request(&chat,&request);
@@ -975,8 +976,26 @@ int lie_core_bench_main(int argc,char **argv) {
         request.kind=LIE_INPUT_TOKENS;request.tokens=ids;request.token_count=n;
         if(prefill_probe&&n<=chunk){free(ids);free(data);json_object_put(identity);goto usage;}
     }
-    text(identity,"input_kind",chat_owned?"chat-messages":image_path?"messages-with-image":prompt_path?"raw-text":"physical-tokens");
+    text(identity,"input_kind",chat_owned?(chat.image_count?"chat-messages-with-image":"chat-messages"):
+        image_path?"messages-with-image":prompt_path?"raw-text":"physical-tokens");
     if(chat_owned)text(identity,"model_id",model_id);
+    if(chat_owned&&chat.image_count){
+        json_object *images=json_object_new_array();
+        if(!images){json_object_put(identity);goto usage;}
+        for(size_t i=0;i<chat.image_count;++i){
+            char digest[65];
+            if(!nb_hash(chat.images[i].data,chat.images[i].bytes,digest)){
+                json_object_put(images);json_object_put(identity);goto usage;
+            }
+            json_object *item=json_object_new_object();
+            text(item,"sha256",digest);number(item,"bytes",chat.images[i].bytes);
+            number(item,"format",chat.images[i].format);
+            number(item,"message_index",chat.images[i].message_index);
+            number(item,"text_offset",chat.images[i].text_offset);
+            json_object_array_add(images,item);
+        }
+        json_object_object_add(identity,"image_inputs",images);
+    }
     json_object_object_add(identity,"reactive_probe",json_object_new_boolean(probe));
     if(prefill_probe){text(identity,"prefill_probe",prefill_probe);text(identity,"scope","functional prefill qualification; timings are observations only, not a performance benchmark");}
     struct sigaction sa={0};sa.sa_handler=stop_signal;sigemptyset(&sa.sa_mask);
@@ -1064,7 +1083,12 @@ int lie_core_bench_main(int argc,char **argv) {
     code=0;
 done:
     if(core){lie_core_stop(core);if(!wait_core(core,LIE_STOPPED,0))code=1;else {
-        if(ssd.directory){lie_core_info info;lie_core_snapshot(core,&info);json_object *store=event("ssd_drained");
+        lie_core_info info;lie_core_snapshot(core,&info);
+        if(info.error[0]){
+            if(!code)snprintf(error,sizeof(error),"core shutdown failed: %.230s",info.error);
+            code=1;
+        }
+        if(ssd.directory){json_object *store=event("ssd_drained");
             number(store,"writes",info.ssd.writes);number(store,"errors",info.ssd.errors);number(store,"disk_bytes",info.ssd.disk_bytes);
             number(store,"evictions",info.ssd.evictions);number(store,"skipped",info.ssd.skipped);
             number(store,"allocated_bytes",info.ssd.allocated_bytes);number(store,"entries",info.ssd.entries);

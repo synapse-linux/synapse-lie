@@ -103,6 +103,23 @@ int main(void) {
     assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F32,f32,sizeof(f32),4,out,3)==LIE_WEIGHT_BUFFER_SMALL);
     assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_F32,f32,sizeof(f32),SIZE_MAX,out,258)==LIE_WEIGHT_INVALID);
     assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_BF16,bf16,7,4,out,4)==LIE_WEIGHT_INVALID);
+    size_t row_bytes = 0;
+    assert(lie_weight_row_bytes(LIE_WEIGHT_ENCODING_BF16, 4, &row_bytes) == LIE_WEIGHT_OK && row_bytes == 8);
+    assert(lie_weight_row_bytes(LIE_WEIGHT_ENCODING_IQ4_NL, 32, &row_bytes) == LIE_WEIGHT_OK && row_bytes == 18);
+    assert(lie_weight_row_bytes(LIE_WEIGHT_ENCODING_IQ4_NL, 31, &row_bytes) == LIE_WEIGHT_INVALID);
+    const unsigned char bf16_row[8] = {0x80, 0x3f, 0x00, 0x80, 0xc0, 0x7f, 0x80, 0x7f};
+    float expanded_row[32] = {0};
+    assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_BF16, bf16_row, 8, 4, expanded_row, 32) == LIE_WEIGHT_OK);
+    assert(expanded_row[0] == 1.0f && expanded_row[1] == 0.0f && signbit(expanded_row[1]));
+    assert(isnan(expanded_row[2]) && isinf(expanded_row[3]));
+    unsigned char iq4_row[18] = {0};
+    half_bytes(iq4_row, 0x3800); /* F16 scale 0.5. */
+    iq4_row[2] = 0xf0; /* Low nibble -127, high nibble 113. */
+    assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_IQ4_NL, iq4_row, 18, 32, expanded_row, 32) == LIE_WEIGHT_OK);
+    assert(expanded_row[0] == -63.5f && expanded_row[16] == 56.5f);
+    assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_IQ4_NL, iq4_row, 18, 32, expanded_row, 31) == LIE_WEIGHT_BUFFER_SMALL);
+    assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_IQ4_NL, iq4_row, 18, 32,
+                                  (float *)iq4_row, 32) == LIE_WEIGHT_INVALID);
     printf("Weight decode: %zu finite F16 values, %zu Q8 values, F32/BF16 casts, atomic refusals PASS (NOT-INFERENCE)\n", checked, quantized);
     return 0;
 }

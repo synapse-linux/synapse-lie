@@ -16,6 +16,11 @@ void fake_calls_reset(void);
  * large token-budget accounting checks. The normal fixture default is 1 ms. */
 void fake_decode_delay_ns(unsigned);
 void fake_state_fault(unsigned); /* 1 invalid layout, 2 read fault, 3 mutating write fault. */
+void fake_close_fault(bool); /* One close fails after retiring its fixture sequence. */
+void fake_model_close_fault(bool); /* One model close fails after freeing the fixture. */
+void fake_vision_close_fault(bool); /* One vision close fails after freeing the fixture. */
+void fake_sampling_logits_fault(bool); /* One pre-dispatch logits read fails. */
+void fake_kernel_plan_fault(unsigned); /* 0 unsupported; 1 fingerprint, 2 read, 3 drift, 4 valid, 5 blank provider, 6 blank entry, 7 missing admitted route, 8 missing observed route. */
 void fake_steering_fault(unsigned); /* 1 pure refusal; 2 mutating backend failure. */
 void fake_state_padding(unsigned); /* Extra deterministic bytes; set between requests only. */
 fake_calls fake_calls_snapshot(void);

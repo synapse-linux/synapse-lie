@@ -83,7 +83,8 @@ lie_flow_status lie_flow_return_empty(lie_flow *, lie_flow_ticket);
 /* Retire failed work ONLY after it completed or was never dispatched.
  * This does not interrupt/wait for a kernel. Never use it as async GPU abort. */
 lie_flow_status lie_flow_abort(lie_flow *, lie_flow_ticket, int error_code);
-/* Finishes an empty/idle producer; an in-flight step must commit(finish=1). */
+/* Finishes an idle producer; an in-flight step must first commit or
+ * commit_empty. */
 lie_flow_status lie_flow_finish(lie_flow *);
 lie_flow_status lie_flow_cancel(lie_flow *);
 lie_flow_status lie_flow_fail(lie_flow *, int error_code);

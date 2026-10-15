@@ -12,7 +12,7 @@ typedef struct {
     uint64_t ticket, submitted_ns, parent;
     lie_row_stage_key key;
     lie_row_ticket row_ticket;
-    int32_t history[LIE_QWEN_NGRAM_ORDER - 1], tail[LIE_QWEN_NGRAM_ORDER - 1];
+    int32_t history[LIE_QWEN4EXP_NGRAM_ORDER - 1], tail[LIE_QWEN4EXP_NGRAM_ORDER - 1];
     int32_t *tokens;
     size_t history_count, count, bytes;
     bool ready, timed, lookahead;
@@ -21,6 +21,7 @@ struct lie_qwen_preparation {
     lie_qwen_preparation_options options;
     lie_qwen_preparation_info info;
     uint64_t next_sequence, next_ticket;
+    uint64_t bound_ticket, bound_sequence;
     bool failed;
     lie_qwen_preparation_sequence sequences[LIE_QWEN_PREPARATION_MAX_SEQUENCES];
     plan slots[LIE_ROW_STAGE_MAX_SLOTS];
@@ -79,14 +80,14 @@ void lie_qwen_preparation_options_init(lie_qwen_preparation_options *o) {
 }
 lie_status lie_qwen_preparation_create(const lie_qwen_preparation_options *o,
                                       lie_qwen_preparation **out, lie_error *e) {
-    int32_t history[LIE_QWEN_NGRAM_ORDER - 1], tail[LIE_QWEN_NGRAM_ORDER - 1];
-    for (size_t i = 0; i < LIE_QWEN_NGRAM_ORDER - 1; ++i) history[i] = -1;
+    int32_t history[LIE_QWEN4EXP_NGRAM_ORDER - 1], tail[LIE_QWEN4EXP_NGRAM_ORDER - 1];
+    for (size_t i = 0; i < LIE_QWEN4EXP_NGRAM_ORDER - 1; ++i) history[i] = -1;
     if (!o || !out || *out || o->abi_version != LIE_QWEN_PREPARATION_ABI ||
         o->struct_bytes != sizeof(*o) || !o->model || !o->context || !o->vocabulary ||
         !o->max_chunk || o->max_chunk > o->context ||
         !lie_row_stage_uses_reader(o->stage, o->reader) ||
-        !lie_qwen_ngram_plan(&o->ngram, history, LIE_QWEN_NGRAM_ORDER - 1,
-                            NULL, 0, NULL, 0, tail, LIE_QWEN_NGRAM_ORDER - 1))
+        !lie_qwen_ngram_plan(&o->ngram, history, LIE_QWEN4EXP_NGRAM_ORDER - 1,
+                            NULL, 0, NULL, 0, tail, LIE_QWEN4EXP_NGRAM_ORDER - 1))
         return fail(e, LIE_INVALID, "invalid physical row preparation options");
     size_t heads = (o->ngram.order - 1) * o->ngram.heads_per_order;
     if (o->max_owned_bytes < sizeof(lie_qwen_preparation) ||
@@ -142,7 +143,7 @@ static lie_status create_plan(lie_qwen_preparation *p,
     const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
     size_t history_count, const int32_t *tokens, size_t count, uint64_t *out, lie_error *e) {
     if (!out || !history || history_count < p->options.ngram.order - 1 ||
-        history_count >= LIE_QWEN_NGRAM_ORDER || !tokens || !count || count > p->options.max_chunk ||
+        history_count >= LIE_QWEN4EXP_NGRAM_ORDER || !tokens || !count || count > p->options.max_chunk ||
         begin > p->options.context || count > p->options.context - begin || by_sequence(p, s))
         return fail(e, LIE_INVALID, "invalid preparation frontier or retained plan");
     if (p->failed) return fail(e, LIE_BACKEND_FAILED, "row preparation owner failed");
@@ -174,7 +175,7 @@ static lie_status create_plan(lie_qwen_preparation *p,
         .bytes = count * heads * lie_row_reader_elements(p->options.reader) * sizeof(float)};
     memcpy(next.history, history, history_count * sizeof(*history));
     bool valid = lie_qwen_ngram_plan(&p->options.ngram, next.history, history_count, copy,
-        count, rows, count * heads, next.tail, LIE_QWEN_NGRAM_ORDER - 1);
+        count, rows, count * heads, next.tail, LIE_QWEN4EXP_NGRAM_ORDER - 1);
     lie_row_status status = valid ? lie_row_stage_submit(p->options.stage, &next.key, rows,
         count * heads, &next.row_ticket) : LIE_ROW_INVALID;
     free(rows); p->info.owned_bytes -= row_bytes;
@@ -230,8 +231,9 @@ lie_status lie_qwen_preparation_lookahead(lie_qwen_preparation *p,
     const lie_qwen_preparation_sequence *s, uint64_t parent,
     const int32_t *prefix, size_t count, lie_error *e) {
     plan *q = by_ticket(p, parent);
-    if (!sequence_valid(p, s) || !q || q->lookahead || q->phase != READING ||
-        !q->ready || !key_matches(q, s) || !prefix || count <= q->key.end ||
+    if (!sequence_valid(p, s) || !q || q->lookahead ||
+        (q->phase != READING && q->phase != SELECTED) ||
+        !key_matches(q, s) || !prefix || count <= q->key.end ||
         count > p->options.context || count - q->key.end > p->options.max_chunk ||
         memcmp(prefix + q->key.begin, q->tokens, q->count * sizeof(*prefix)))
         return fail(e, LIE_INVALID, "invalid lookahead parent or physical prefix");
@@ -262,9 +264,9 @@ lie_status lie_qwen_preparation_ready(lie_qwen_preparation *p, uint64_t t, bool 
     if (rc == LIE_OK) *ready = q->ready;
     return rc;
 }
-lie_status lie_qwen_preparation_select(lie_qwen_preparation *p,
+static lie_status select_plan(lie_qwen_preparation *p,
     const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
-    size_t count, uint64_t t, lie_row_stage_key *key, lie_row_ticket *row, lie_error *e) {
+    size_t count, uint64_t t, lie_row_stage_key *key, lie_row_ticket *row, bool pending, lie_error *e) {
     plan *q = by_ticket(p, t);
     if (!sequence_valid(p, s) || !q || q->lookahead || !key || !row || q->phase != READING ||
         !frontier_matches(q, s, begin, history, count))
@@ -274,10 +276,46 @@ lie_status lie_qwen_preparation_select(lie_qwen_preparation *p,
         if (p->slots[i].phase == SELECTED) return fail(e, LIE_INVALID, "prepared consumer already selected");
     lie_status rc = poll_plan(p, q, e);
     if (rc != LIE_OK) return rc;
-    if (!q->ready) return fail(e, LIE_INVALID, "prepared rows are not ready");
+    if (!q->ready && !pending) return fail(e, LIE_INVALID, "prepared rows are not ready");
     q->phase = SELECTED; add(p, &p->info.bound, 1);
     *key = q->key; *row = q->row_ticket;
     return LIE_OK;
+}
+lie_status lie_qwen_preparation_select(lie_qwen_preparation *p,
+    const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
+    size_t count, uint64_t t, lie_row_stage_key *key, lie_row_ticket *row, lie_error *e) {
+    return select_plan(p, s, begin, history, count, t, key, row, false, e);
+}
+lie_status lie_qwen_preparation_select_async(lie_qwen_preparation *p,
+    const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
+    size_t count, uint64_t t, lie_row_stage_key *key, lie_row_ticket *row, lie_error *e) {
+    return select_plan(p, s, begin, history, count, t, key, row, true, e);
+}
+lie_status lie_qwen_preparation_mark_bound(lie_qwen_preparation *p,
+    const lie_qwen_preparation_sequence *s, uint64_t t, lie_error *e) {
+    plan *q = by_ticket(p, t);
+    if (!sequence_valid(p, s) || !q || q->phase != SELECTED || !key_matches(q, s))
+        return fail(e, LIE_INVALID, "stale preparation binding");
+    p->bound_ticket = t;
+    p->bound_sequence = s->sequence;
+    return LIE_OK;
+}
+uint64_t lie_qwen_preparation_bound_ticket(const lie_qwen_preparation *p, uint64_t sequence) {
+    return p && (!sequence || sequence == p->bound_sequence) ? p->bound_ticket : 0;
+}
+bool lie_qwen_preparation_clear_bound(lie_qwen_preparation *p, uint64_t ticket) {
+    if (!p || !ticket || p->bound_ticket != ticket) return false;
+    p->bound_ticket = p->bound_sequence = 0;
+    return true;
+}
+bool lie_qwen_preparation_has_lookahead(const lie_qwen_preparation *p,
+                                      const lie_qwen_preparation_sequence *s) {
+    if (!sequence_valid(p, s)) return false;
+    for (size_t i = 0; i < LIE_ROW_STAGE_MAX_SLOTS; ++i) {
+        const plan *q = p->slots + i;
+        if (q->phase == READING && q->lookahead && !q->parent && key_matches(q, s)) return true;
+    }
+    return false;
 }
 lie_status lie_qwen_preparation_match(lie_qwen_preparation *p,
     const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
@@ -304,6 +342,7 @@ lie_status lie_qwen_preparation_confirm(lie_qwen_preparation *p,
             lie_row_stage_poll(p->options.stage, q->row_ticket, NULL) != LIE_ROW_STALE)
             return io_failure(p, e);
         q->phase = CONSUMED;
+        observe(p, q, true);
         add(p, &p->info.consumed, 1); add(p, &p->info.consumed_bytes, q->bytes);
     }
     ++s->revision;
@@ -313,6 +352,8 @@ lie_status lie_qwen_preparation_confirm(lie_qwen_preparation *p,
 lie_status lie_qwen_preparation_release(lie_qwen_preparation *p, uint64_t t, lie_error *e) {
     plan *q = by_ticket(p, t);
     if (!q) return fail(e, LIE_INVALID, "stale preparation release");
+    if (p->bound_ticket == t)
+        return fail(e, LIE_INVALID, "bound preparation must be unbound before release");
     lie_status result = LIE_OK;
     for (size_t i = 0; i < LIE_ROW_STAGE_MAX_SLOTS; ++i) {
         plan *hint = p->slots + i;
@@ -336,6 +377,8 @@ lie_status lie_qwen_preparation_release(lie_qwen_preparation *p, uint64_t t, lie
 lie_status lie_qwen_preparation_invalidate(lie_qwen_preparation *p,
     lie_qwen_preparation_sequence *s, bool restore, lie_error *e) {
     if (!sequence_valid(p, s)) return fail(e, LIE_INVALID, "invalid preparation invalidation");
+    if (p->bound_sequence == s->sequence)
+        return fail(e, LIE_INVALID, "bound preparation must be unbound before invalidation");
     lie_status result = LIE_OK;
     for (size_t i = 0; i < LIE_ROW_STAGE_MAX_SLOTS; ++i)
         if (p->slots[i].phase != VACANT && p->slots[i].phase != DISCARDED && p->slots[i].key.sequence == s->sequence) {
@@ -356,6 +399,8 @@ lie_status lie_qwen_preparation_invalidate(lie_qwen_preparation *p,
 lie_status lie_qwen_preparation_sequence_close(lie_qwen_preparation *p,
     lie_qwen_preparation_sequence *s, lie_error *e) {
     if (!sequence_valid(p, s)) return fail(e, LIE_INVALID, "stale preparation sequence close");
+    if (p->bound_sequence == s->sequence)
+        return fail(e, LIE_INVALID, "bound preparation must be unbound before close");
     uint64_t id = s->sequence;
     lie_status rc = lie_qwen_preparation_invalidate(p, s, false, e);
     *s = (lie_qwen_preparation_sequence){0};
@@ -396,12 +441,17 @@ lie_status lie_qwen_preparation_describe(lie_qwen_preparation *p, lie_qwen_prepa
     *out = p->info;
     out->io_outstanding = state.pending; out->io_failures = state.io_failures;
     out->staged_bytes = state.owned_bytes; out->peak_staged_bytes = state.peak_owned_bytes;
+    out->reader_active_ns = state.reader_active_ns;
+    out->owner_resume_ns = state.owner_resume_ns;
+    out->timed_reads = state.timed_reads;
+    out->timing_valid = out->timing_valid && state.timing_valid;
     out->reader_owned_bytes = reader.owned_bytes; out->reader_output_bytes = reader.output_bytes;
     out->read_calls = reader.read_calls; out->read_bytes = reader.read_bytes; out->cache_hits = reader.cache_hits;
     return LIE_OK;
 }
 void lie_qwen_preparation_destroy(lie_qwen_preparation *p) {
     if (!p) return;
+    p->bound_ticket = p->bound_sequence = 0;
     for (size_t i = 0; i < LIE_ROW_STAGE_MAX_SLOTS; ++i)
         if (p->slots[i].phase != VACANT && p->slots[i].phase != DISCARDED)
             (void)lie_qwen_preparation_release(p, p->slots[i].ticket, NULL);

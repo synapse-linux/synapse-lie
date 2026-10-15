@@ -862,6 +862,8 @@ capacity. `decode_started/returned` count dispatch calls, including a shared
 batch once. `decode_batches` counts calls with more than one selected row,
 `decode_batch_rows` sums those selected rows, and `decode_single_calls` counts
 scalar calls. These are dispatch observations, not successful-token counts;
+setup failures before the numerical call do not increment them or per-job
+`decode_calls`/`decode_ns`.
 `generated_tokens` retains validated completed output accounting. Cancellation
 during dispatch counts each affected request once, and cannot prove kernel
 preemption.
