@@ -81,7 +81,7 @@ is delivered only after its local develop integration and acceptance checks.
 | 0b — engine/kernel selection | Partial. GLM has a typed catalog and core snapshot. Qwen has typed output binding and C1 applicability checks. | Reconcile actual tensor types, policy, compiled support, selected variant and reached launcher for both clients. Qwen has no complete launcher witness yet. |
 | 1 — HTTP protocol separation | Partial. OpenAI, Actuator, transport and wire projection have distinct owners and borrowed views. | Finish the remaining broad private request interfaces; preserve status/headers/JSON/SSE, query decoding, metric metadata and port/shutdown behavior. |
 | 2 — one reactive request lifecycle | Partial. Admission, event loans, output credit, retained records and final release have common C17 owners. | Complete exactly-once terminal, cancellation and pending-write acceptance across Chat/Responses, single/multiple choices and replay, without a second event loop. |
-| 3 — bench/server parity | Partial. Both link the same core and resolve the same profile; matched Chat counts/finish and synthetic feature paths exist. | Close the [feature matrix](BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md), including physical/output ID and state parity for matched inputs, explicit unsupported modes, and model-specific feature evidence. |
+| 3 — bench/server parity | Partial. Both link the same core and resolve the same profile; bounded original Qwen C1/n=2 and GLM C1 physical/output IDs and retirement match. | Close the [feature matrix](BENCH-SERVER-FEATURE-MATRIX-2026-10-14.md), including broader request/state parity, explicit unsupported modes, and model-specific feature evidence. |
 | 4 — reactive core owner | Merged and accepted in `5a26a8de`; one owner thread and explicit lifecycle modules. | None within the recorded owner slice. Full client/features and Gufo retirement remain their own gates. The [delivery record](REFACTORING-PHASE4-2026-10-15.md) retains checks, preserved IDs/logits, historical rates and limits. |
 | 5 — shared state/features | Partial. Core policy/lifecycle is shared; model codecs and numerical work remain family-specific. | Qwen and GLM reuse KV/cache, concurrency, MTP and vision lifecycle without copied managers; preserve state identity and explicitly reject unsupported capabilities. Qualify supported model paths. |
 | 5a — owned numerical dispatch | Partial. Owned GLM operators and Qwen binding work exist. | Migrate remaining projection, attention, indexer, recurrent and expert launchers into owned HIP/CUDA modules, preserving the existing algorithms, selection rules and arithmetic order, with actual-path qualification. New Gufo edit recipes do not satisfy this gate. |
@@ -138,13 +138,24 @@ physical/output IDs, finish and retired metadata for text, two choices, Unicode
 tool history, active reasoning and image mapping. Simultaneous live replay
 observers retain distinct cursors/options and survive one observer's disconnect.
 
-**Next concrete action:** qualify matched original-weight bench/server requests
-for Qwen Halo and GLM under 3.1/3.3, preserving supported/refused capabilities in
-the feature matrix. Missing cache/MTP/vision model evidence belongs to5.1–5.3
-and stays explicitly open. Reuse completed CPU acceptance. Benchmark only at
+The [original-client receipt](validation/refactor-original-client-parity-2026-10-15.json)
+now verifies bounded Qwen C1/n=2 and GLM C1 physical/output IDs, finish, counters
+and retired metadata on source `fbc363b3`. All prompts have 18 physical tokens;
+actual output is 1 per Qwen choice and 2 for GLM (including 1 reasoning token).
+The first combined runner's incorrect GLM thinking-OFF request remains failed;
+a GLM-only Low-mode retry passed. Both windows strongly closed, with 51 and 27
+verified artifacts respectively. This is no long-context/state/quality or
+throughput acceptance.
+
+**Next concrete action:** finish the remaining 3.3 feature evidence by following
+the existing 5.1–5.3 dependencies: shared state/codec ownership and supported
+cache, independent concurrency, MTP and vision paths. Preserve explicit GLM
+refusals and qualify supported Qwen paths; do not repeat the completed bounded
+text/choice witness without a relevant change. Reuse CPU acceptance. Benchmark only at
 this whole delivery's end using the unchanged historical reference, then merge
-the completed delivery locally. No original-model run, performance claim or
-develop merge belongs to the client checkpoint itself.
+the completed delivery locally. The earlier CPU checkpoint stays distinct from
+these original-weight functional runs; neither is a performance result or a
+develop merge.
 
 Acceptance correction: making an attention algorithm repair a prerequisite
 for the owner split mixed two scopes. Matching current-source IDs and logit
@@ -339,8 +350,10 @@ focused checks, original-model qualification and merge status remain distinct.
   Synthetic matched Chat now compares complete physical/output IDs, finish,
   prefill/cache counts and retired metadata using the existing debug witness,
   including both choices. No new product instrumentation was needed.
-  Remaining: original-weight matched requests and state evidence for Qwen/GLM;
-  name raw-ID executor walk versus common-core Chat paths in every result.
+  The bounded original C1/n=2 text witness is now accepted on source `fbc363b3`
+  with complete physical/output IDs and retired metadata. Remaining: broader
+  requests and serialized state under 3.3/5.1–5.3. Name raw-ID executor walk
+  versus common-core Chat paths in every result.
   Keep corpus-walk-v2
   and its saved historical binary as the performance reference; replacing that
   protocol is not part of unifying product feature ownership.
@@ -369,10 +382,13 @@ focused checks, original-model qualification and merge status remain distinct.
   missing. The matrix now records actual source support: GLM admits C1 greedy
   text, refuses serialized state/vision/tools and gates MTP on its embedded
   predictor/build; Qwen's optional predictor/projector paths remain separate.
-  Keep model results separate; multiple choices do not establish independent
-  users. Reuse retained witnesses only where source and scope match. Qualify
-  matched Qwen/GLM text first, then attach the missing supported cache/MTP/
-  vision evidence to 5.1–5.3; never substitute text-only or CPU fixtures.
+  Bounded original Qwen C1/n=2 and GLM C1 text now match physical/output IDs,
+  finish, counters and retired metadata. GLM's supported Low/default template
+  is explicit; thinking OFF and tool/assistant history remain refused.
+  Keep model results separate; choices do not establish independent users.
+  Reuse these witnesses where source and scope match. Follow the existing
+  5.1–5.3 implementation dependencies for missing cache/MTP/vision/state
+  acceptance; never substitute bounded text or CPU fixtures for those features.
 
 ### 5 / 5a — shared features and owned execution
 

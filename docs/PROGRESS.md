@@ -2,6 +2,33 @@
 
 # Development progress
 
+## Original Qwen/GLM clients match bounded physical requests — October 15, 2026
+
+Current source `fbc363b3` passes matched original-weight bench/HTTP text
+requests for Qwen C1, Qwen n=2 choices and GLM C1. Each prompt has 18 physical
+tokens; Qwen produces one READY token per choice and GLM produces two tokens
+(one reasoning token) with READY as its answer. Complete prompt/output IDs,
+finish, prefill/cache counts and retired HTTP metadata match. All requests
+use context 4096, chunk 2048, budget 16, AR and cache 0; these are functional
+witnesses, not throughput measurements or broad task-quality evidence.
+
+The first combined window retains runner exit 1: its GLM test incorrectly
+requested thinking OFF, which the existing Low-only GLM template refuses
+before model forward. The successful Qwen subcases were independently
+reviewed from the same 51 hash-verified artifacts. A separately frozen GLM-only
+window corrected the request to Low, then passed runner/review and 27 hashes;
+Qwen was not rerun. The first GLM external check also retains its temporary
+port-bind refusal; later TCP inventory was empty and an unchanged-check retry
+passed without inference replay. Both windows strongly closed and released;
+external scans confirm owned identities absent, empty KFD, free private ports
+and unchanged model metadata.
+
+The [model-client receipt](development/validation/refactor-original-client-parity-2026-10-15.json)
+pins the two plans, binaries, actual exits and acceptance bounds. This closes
+the missing bounded text/choice witness in 3.1, with broader request/state and
+model-feature evidence still open in 3.3/5.1–5.3. No numerical source change,
+delivery-end benchmark or develop merge was made for this qualification.
+
 ## HTTP lifecycle and matched client normalization — October 15, 2026
 
 The current refactoring branch has verified the HTTP interface/lifecycle

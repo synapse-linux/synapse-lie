@@ -36,6 +36,9 @@ Only an explicit `--tg` overrides that shared ceiling. The synthetic
 bench/server contract compares physical prompt IDs, output IDs, finish and
 retirement for text, choices, tool history, reasoning and image mapping;
 original-model feature parity remains separately tracked in the roadmap.
+Bounded [original-weight client checks](docs/development/validation/refactor-original-client-parity-2026-10-15.json)
+now match physical/output IDs and retirement for Qwen C1/n=2 and GLM C1;
+cache/state, MTP, vision and broader request qualification remain open.
 OpenAI model list and detail responses share one protocol projection.
 Stored-response objects, tool-call JSON, request options and live JSON/SSE
 decoration now share a dedicated OpenAI wire module; libuv transport stays in

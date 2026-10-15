@@ -1,5 +1,34 @@
 # DS4 / synapse-lie coordination
 
+## Matched original Qwen/GLM client windows closed — October 15, 2026
+
+`lie-refactor-client-parity-20261015-r1`, plan
+`0fdc39fc1d52877b5b219fa888dcc6efbf09ca33fa406981818194c5b1e11d69`,
+completed matched original Qwen C1 and n=2 bench/HTTP cases. The combined
+runner exited 1 when its GLM request incorrectly imposed thinking OFF; the
+existing GLM Low-only template refused before model forward. The two Qwen
+subcases passed a separate offline review of 51 hash-verified saved artifacts.
+Strong closure `51f1c830ca3f7c219795c1d8d6d52d637983887551536e62beb11ff34acd9ca7`
+and release `107944175f0e3ec2f82e52d65e549a0f832c51d63352e1bbebbd1955bcf9ccd8`
+passed external retirement checks. The full r1 failure remains preserved.
+
+`lie-refactor-client-parity-glm-20261015-r2`, plan
+`be656d4aed20058c08b07f20e8254c024d90e35ad09a7e47865cdf6f8312aa17`,
+then completed only the corrected Low-mode original GLM C1 pair, runner and
+independent review exit 0, with 27 hash-verified artifacts. No Qwen inference
+was repeated. Strong closure
+`d91f2d1d2f761f0c305ebde8ab7e03113f7d68691deb0caf2b62832d5a42da70`;
+release `5f5cd37deb51683a1fffb370d9ed37f392350b5d7b915e2dfe3145a7e2372470`.
+The first external checker retained exit 1 on a temporary port-bind refusal;
+later TCP inventory was empty and the unchanged checker passed on retry.
+Two external scans confirm owned groups absent, KFD empty, private ports
+19891/19892 free, model metadata unchanged and the matching registry release.
+Five original locks were omitted under the owner waiver. No owned job,
+waiter, reservation or future grant remains. These are bounded 18-token prompt
+functional checks, without a throughput or task-quality gate. The
+[receipt](development/validation/refactor-original-client-parity-2026-10-15.json)
+retains the exact scope and failures.
+
 ## Integrated core-owner Q2 phase-end window closed — October 15, 2026
 
 `lie-refactor-phase4-q2-corpus-20261015-r4`, frozen plan
