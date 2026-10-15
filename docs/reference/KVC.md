@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 # DS4 KVC interchange
 
 The shared C17 `lie_kvc` library reads/writes KVC v1, payload ABI 2, in owned
@@ -143,7 +144,7 @@ active KV allocation or per-token inference work is introduced by building it.
 
 ## Runtime payload and SSD binding
 
-`lie/kvc_state.h` and `src/models/kvc_qwen_state.c` build a live-domain component
+`lie/kvc_qwen_state.h` and `src/models/kvc_qwen_state.c` build a live-domain component
 layout around the exact DS4 Qwen payload. Capture writes directly to those offsets:
 F16 K/V, F32 recurrent/conv/PLE/index/pool state and logits retain their bits.
 Tokens supply all eight n-gram slots and canonical text positions. Restore
@@ -151,6 +152,14 @@ validates geometry, frontier, positions and EOS history before device mutation.
 MTP uses the typed auxiliary continuation extension. Vision validates positions
 and image scope from the independently prepared prompt; joint state retains both
 that scope and the MTP predictor/controller. The original DS4 tensor payload is unchanged.
+
+Generic envelope framing is built in `lie_kvc`; Qwen plan/decode, mapping and
+live-state interpretation belong to `lie_qwen_kvc`. The inspection tool links
+the latter explicitly because its optional geometry check interprets Qwen
+payloads. The common state allocator, RAM cache, SSD worker and persistence
+envelope do not include a family contract. `lie/kvc_state.h` remains a legacy
+forwarding include for source compatibility; it is not the generic state API.
+Other providers use `lie/state.h` and supply their own component descriptors.
 
 The independently materialized Gufo `lie-ds4-state-v1` variant retains every raw
 index row (`bit_ceil(context)` capacity), included in `SessionBytes`, and pools

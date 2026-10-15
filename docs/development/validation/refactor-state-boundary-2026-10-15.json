@@ -1,0 +1,312 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-state-boundary.v1",
+  "source_base": "7931dbebaf77fafc74d9068b8b333091599b3f8b",
+  "branch": "feature/core-owner-phase4-integration",
+  "item": "5.1",
+  "status": "Generic/family source boundary and focused contracts verified; original matched-client cache qualification and phase integration pending",
+  "source_files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "ddf252bd163918ba777e7ffd69ff5d55c73747fa0c26483c44a05790e5b40f33"
+    },
+    {
+      "path": "adapters/gufo-state/access.hpp",
+      "sha256": "ec5e3208bd556c5839f9aa46b345419a1b9ef1428eedec50faea1e3caabb6af9"
+    },
+    {
+      "path": "include/lie/kvc_qwen_state.h",
+      "sha256": "74a407ee709b92016fb063932a83f7886db124a275ddb2df5d8148043faf3c42"
+    },
+    {
+      "path": "include/lie/kvc_state.h",
+      "sha256": "46b25b9b2c2997937026b1442be827a898d3f6d05cf39d9c0cdfd1c83e804e3d"
+    },
+    {
+      "path": "src/core_cache.c",
+      "sha256": "60a3f2ff52326ea2195529c09c636eb57c5ba537d4ef35a68dba6d157c919167"
+    },
+    {
+      "path": "src/core_model_admission.c",
+      "sha256": "5ae027e2db27519ae02cb59a664d14a3bc673a902793decb499a0ac56bcda00f"
+    },
+    {
+      "path": "src/core_owner_cache.c",
+      "sha256": "c0216f241e634f690aacb0d8dc46425eb0afc18620e91a01cb22e70924c7bfe4"
+    },
+    {
+      "path": "src/models/kvc_qwen.c",
+      "sha256": "e49a54a76789622df1d89b4a164cd328a46c9dfc5d460942211df92352902dd2"
+    },
+    {
+      "path": "src/models/kvc_qwen_map.c",
+      "sha256": "c39509aae5422124e9d4bc30dc731f4706e9caeed75ba4e8fd37456cb4af8310"
+    },
+    {
+      "path": "src/models/kvc_qwen_state.c",
+      "sha256": "fd36c2e4e0172300fa6f7ab0278c0ad80be7bd70572394cc1a0892e2d83ec66b"
+    },
+    {
+      "path": "src/prefix_cache.c",
+      "sha256": "1235393923a2ef47be879988a12ea87a865f8ce65481b4467c4d2ba61a257f9f"
+    },
+    {
+      "path": "src/state.c",
+      "sha256": "e6e2029dc8ca0041af22786a7a9151b4e20f2c8f8c95837758043f7e42719d10"
+    },
+    {
+      "path": "src/state_codec.c",
+      "sha256": "c095a436a0e3fe06e30fc27606161a7400a72dfd927c404f4724ec355ea67025"
+    },
+    {
+      "path": "src/state_kvc.c",
+      "sha256": "1c08676efef6b5337b7a83aa6e6e83ecac5a146bcd0ed1a03593b8784a2a5a2a"
+    },
+    {
+      "path": "src/state_layout.c",
+      "sha256": "751f90b93e467ec138bf7bdf1e7419c1446c63f7b6115459168895d0232977f7"
+    },
+    {
+      "path": "src/store.c",
+      "sha256": "c2fc446e18216f5e5d336157296c5879028609dd3d3eb75e93562e691496347b"
+    },
+    {
+      "path": "tests/glm53_core_contract.c",
+      "sha256": "658f75c7b78378a9038bfb8e4957e3031afb0d88ee00b2193ffb4f2a7257ad97"
+    },
+    {
+      "path": "tests/test_kvc_state.c",
+      "sha256": "2731988eb84ac5f080b750a3ed62f87dd72bb3a65010d7f96251f166a2fd7f59"
+    },
+    {
+      "path": "tests/test_state_aux.c",
+      "sha256": "3c0afd3b17e219a68ba1419120e775923300c52e5f355b6354b1a1b93bf1a001"
+    },
+    {
+      "path": "tests/test_steering_binding.c",
+      "sha256": "5dcbf584b42ea9799a6d8f1542a146ca9f980f7db785b7138b7faf802991fbcb"
+    }
+  ],
+  "commands": [
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-asan/result.json",
+      "sha256": "7cd6ec5a968b6c3cc44fbc869f6fdf51a049a04b7f32dd5c2fd4979d9d4ef421",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-kvc-fixtures",
+        "test-kvc",
+        "test-kvc-map",
+        "synapse-lie-kvc",
+        "test-kvc-state",
+        "test-state-aux",
+        "test-steering-binding",
+        "test-steering-state",
+        "test-state",
+        "test-store",
+        "test-prefix-cache",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-prefill-kvc",
+        "test-cache-policy",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-glm-asan/result.json",
+      "sha256": "abed66b4f1c60931bf87dfd3596ca8a8ff8c08b10b2fb083146edd0cf8ac2c69",
+      "exit_code": 2,
+      "child_exit_code": 2,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test_glm53_core_contract",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-glm-asan-r2/result.json",
+      "sha256": "97cb863813b4dd9114ca7aa803bab87c40946103770f06a1b0df82709ad3ad07",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test_glm53_core_contract",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-glm-normal/result.json",
+      "sha256": "847bfd2b321b3d262a92c3dd9c56650d6d900d29ceee7fd31a00d0147178e0fb",
+      "exit_code": 1,
+      "child_exit_code": 1,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test_glm53_core_contract",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-glm-normal-r2/result.json",
+      "sha256": "83ebf925ac574c7674a8ae08f8c14b840c1ecf89c0bd072bf0d4d909a87d56d6",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test_glm53_core_contract",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-normal/result.json",
+      "sha256": "98bcfa3124a5ac721d50ce518021fc2694e6f1f74e3705277590ce75b840eb06",
+      "exit_code": 1,
+      "child_exit_code": 1,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-kvc-fixtures",
+        "test-kvc",
+        "test-kvc-map",
+        "synapse-lie-kvc",
+        "test-kvc-state",
+        "test-state-aux",
+        "test-steering-binding",
+        "test-steering-state",
+        "test-state",
+        "test-store",
+        "test-prefix-cache",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-prefill-kvc",
+        "test-cache-policy",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-normal-r2/result.json",
+      "sha256": "5e48422760b0e139af81548ce036b37591ab48e0ece33c260f67ef8fc5c1c05f",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-kvc-fixtures",
+        "test-kvc",
+        "test-kvc-map",
+        "synapse-lie-kvc",
+        "test-kvc-state",
+        "test-state-aux",
+        "test-steering-binding",
+        "test-steering-state",
+        "test-state",
+        "test-store",
+        "test-prefix-cache",
+        "test-core-ssd",
+        "test-core-ssd-kvc",
+        "test-core-prefill-kvc",
+        "test-cache-policy",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/ctest-asan/result.json",
+      "sha256": "210c89d5eda914302bc6352551f0834dbee96157a1aaa5c2c676cbc27fdd634c",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(kvc-wire-interchange|kvc-qwen-native-map|kvc-runtime-state|state-kvc-auxiliary|state-components|state-ssd-store|core-ssd-reactive|core-kvc-ssd-reactive|core-prefill-kvc-runtime|core-prefix-cache|cache-ds4-policy|steering-state-ram-ssd-restore|steering-model-prefix-ram-ssd-binding|glm53_canonical_core_contract)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/ctest-normal/result.json",
+      "sha256": "a273c3eda2dc97b4cbd2b0bb4eb2de1e6bd4f66a4a4efc3ef742a3d44c15474a",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(kvc-wire-interchange|kvc-qwen-native-map|kvc-runtime-state|state-kvc-auxiliary|state-components|state-ssd-store|core-ssd-reactive|core-kvc-ssd-reactive|core-prefill-kvc-runtime|core-prefix-cache|cache-ds4-policy|steering-state-ram-ssd-restore|steering-model-prefix-ram-ssd-binding|glm53_canonical_core_contract)$"
+      ]
+    }
+  ],
+  "source_review": {
+    "path": "evidence/refactor-state-boundary-20261015/source-review.json",
+    "sha256": "c4098b1a926e16bbf2895d023290448ad387ddca0421b008dc8c6d51e61f7db3"
+  },
+  "verification": {
+    "normal_passed": 14,
+    "asan_ubsan_passed": 14,
+    "leak_sanitizer": false,
+    "cpu_synthetic_only": true,
+    "numerical_source_changed": false,
+    "serialization_bodies_changed": false,
+    "original_model_run": false,
+    "performance_benchmark": false,
+    "develop_merge": false
+  },
+  "retained_failures": [
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-normal/result.json",
+      "exit_code": 1,
+      "cause": "Changing the transitional adapter include invalidated its existing source/archive receipt. Its old compatibility include was retained byte-for-byte; the adapter and numerical archive are unchanged."
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-glm-asan/result.json",
+      "exit_code": 2,
+      "cause": "New test referred to nonexistent store counter reads; corrected to enabled/pending/lookups/writes."
+    },
+    {
+      "receipt": "evidence/refactor-state-boundary-20261015/build-glm-normal/result.json",
+      "exit_code": 1,
+      "cause": "Same test compilation failure in the Ninja configuration."
+    }
+  ],
+  "boundary": [
+    "lie_kvc owns only generic KVC envelope framing.",
+    "lie_qwen_kvc owns Qwen payload plan/decode/map and live-state codec.",
+    "Current C consumers use lie/kvc_qwen_state.h; lie/kvc_state.h remains an explicit legacy include for the transitional adapter/source compatibility.",
+    "Core state/cache/store lifecycle is unchanged and model-neutral.",
+    "GLM RAM/SSD state requests fail before numerical session creation or store opening; no fallback is introduced."
+  ],
+  "limits": [
+    "No change to Qwen DS4 payload, auxiliary continuation, positions, identity, scope or cache policy algorithms.",
+    "Missing original Qwen cold/hot RAM/SSD bench/HTTP parity remains under3.3/5.1.",
+    "MTP/vision qualification and Gufo retirement remain5.2/5.3/6; compatibility include is not engine retirement."
+  ],
+  "remaining_ledger": "docs/development/REFACTORING-ROADMAP-2026-10-14.md"
+}

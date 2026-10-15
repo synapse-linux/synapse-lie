@@ -1,4 +1,20 @@
+<!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state, RAM cache and optional SSD
+
+The shared C17 state/cache/store owner accepts model-supplied component
+descriptors through `lie/state.h`. It owns immutable host state, capture/restore
+admission, identity/scope keys and the bounded SSD worker. Family codecs own
+payload layout and interpretation: Qwen's live KVC contract is
+`lie/kvc_qwen_state.h`, built in `lie_qwen_kvc`; `lie_kvc` contains only the
+generic interchange envelope. The old `lie/kvc_state.h` is a compatibility
+include for existing Qwen consumers. It adds no second state manager.
+
+The GLM provider currently declares no prefix-state support. Shared core
+admission refuses requested RAM/SSD cache before opening the store or creating
+a numerical session; it does not select a Qwen codec or continue as a cache miss.
+The [state-boundary checkpoint](../development/validation/refactor-state-boundary-2026-10-15.json)
+verifies those refusals and 14 normal/sanitizer state contracts. These CPU
+fixtures do not establish original-model restore or vision correctness.
 
 ## Matched capture and restore checks
 

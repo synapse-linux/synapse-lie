@@ -397,11 +397,21 @@ focused checks, original-model qualification and merge status remain distinct.
   lifecycle for Qwen and GLM; retain format identity, cache keys, invalidation,
   cancellation and restoration behavior. Exit: supported cold/hot and RAM/SSD
   sequences preserve IDs/state; unsupported providers refuse explicitly.
-  Remaining: review the pending generic/family header and codec split, then
-  update Qwen and GLM consumers without duplicating the store manager. Check
-  cache-key/layout identity, invalidation, cold/hot paths, RAM/SSD restore,
-  cancellation and release failures. Preserve model-specific serialization
-  bytes; a shared lifecycle does not imply interchangeable state formats.
+  The generic/family boundary is now source verified: `lie_kvc` contains only
+  envelope framing, and `lie_qwen_kvc` owns Qwen plan/decode/map/state. Current
+  C consumers use `lie/kvc_qwen_state.h`; the old name forwards for source
+  compatibility and the transitional adapter remains byte-preserved. One core
+  state/cache/store owner serves both providers. All codec/capture/restore
+  function bodies and cache policies remain unchanged. Fourteen focused normal
+  and ASan/UBSan checks pass, including GLM RAM/SSD refusal before session/store
+  creation, Qwen wire bytes, independent clones, domains, cancellation,
+  auxiliary MTP/vision framing and mutating restore failure. The
+  [checkpoint](validation/refactor-state-boundary-2026-10-15.json) retains source
+  proof, symbol ownership and actual command failures/exits.
+  Remaining: original Qwen cold/hot RAM/SSD bench/HTTP ID and state witnesses
+  under 3.3/5.1, then the whole delivery's performance guard and integration.
+  This source split does not qualify original MTP/vision or retire Gufo. Reuse
+  the completed host contracts unless their code changes.
 - **5.2 — open:** reconcile concurrency and MTP state/credit/rollback ownership
   in the common core. Keep each model's existing predictor and verification
   algorithm. Exit: independent C2 jobs, choices, MTP cancellation and bursts
@@ -485,6 +495,12 @@ focused checks, original-model qualification and merge status remain distinct.
   the authoritative measurement protocol or silently discarding diagnostics.
   Remaining: after dependency retirement, remove only unreachable product
   sources/flags/links and duplicate build declarations; keep numerical licenses.
+  The current provider receipt also includes the transitional adapter's broad
+  `access.hpp` in its row-reader inventory. A family-header include-only edit
+  triggered source/archive drift in 5.1; retaining its compatibility include
+  avoided a numerical rebuild without weakening the verifier. Remove that
+  build coupling with the actual adapter/provider retirement, rather than
+  regenerating unchanged numerical archives for unrelated host boundaries.
   Reconcile the three retained Python report errors against the native state
   contract, preserving first_frontier diagnostics and the failed receipt. Check
   root/standalone compositions and client build identities without changing the

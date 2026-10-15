@@ -2,6 +2,33 @@
 
 # Development progress
 
+## Generic KVC storage and Qwen codec have separate owners — October 15, 2026
+
+The generic `lie_kvc` archive now contains only envelope framing. Qwen payload
+plan/decode/map/live-state functions belong to `lie_qwen_kvc`; the inspection
+tool and mixed wire/codec fixture link that family explicitly. Current C
+consumers include `lie/kvc_qwen_state.h`, while the old header forwards for
+source compatibility. The transitional adapter and its provider archive are
+unchanged. An include-only adapter edit initially triggered its recorded
+source/archive drift; the compatibility include retained the same inputs
+without weakening provenance or rebuilding numerical kernels.
+
+Fourteen focused checks pass in normal and ASan/UBSan builds. They cover
+canonical Qwen wire bytes, component/domain validation, independent clones,
+RAM/SSD restore, metadata/scope binding, cancellation, reactive SSD progress
+and auxiliary MTP/vision framing. A new GLM core case verifies requested RAM
+and SSD caching fail before numerical session creation or store opening.
+Its initial test-counter typo and both compiler exits remain recorded.
+LeakSanitizer stays disabled under ptrace.
+
+The [checkpoint](development/validation/refactor-state-boundary-2026-10-15.json)
+proves unchanged codec and shared-cache function bodies plus one definition per
+KVC symbol; generic envelope/store archives define no Qwen symbols. No format,
+cache policy, numerical algorithm or Gufo ownership promotion is claimed.
+Original Qwen matched-client cold/hot RAM/SSD qualification remains in 3.3/5.1;
+MTP/vision and final delivery integration remain open. No GPU or performance
+run occurred for this source checkpoint.
+
 ## Original Qwen/GLM clients match bounded physical requests — October 15, 2026
 
 Current source `fbc363b3` passes matched original-weight bench/HTTP text
