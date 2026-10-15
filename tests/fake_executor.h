@@ -28,6 +28,7 @@ lie_generation_options fake_generation_snapshot(void);
 typedef struct { unsigned calls, required, parallel; size_t tools; char first_name[129]; } fake_constraints;
 fake_constraints fake_constraints_snapshot(void);
 void fake_live_sessions(bool); /* Optional synthetic resident capability. */
+void fake_chat_anchor(size_t); /* Explicit synthetic anchor position. */
 void fake_tokenizer_merge(bool);
 void fake_tokenizer_controls(bool);
 #endif

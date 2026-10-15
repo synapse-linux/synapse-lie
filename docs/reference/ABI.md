@@ -2926,3 +2926,8 @@ owner, while graph totals restart with each runtime. Absent runtime means zero
 graph counters and `live_runtime=0`. The operation does not advance inference,
 consume logits, reset counters or wait for CUDA. Benchmark clients share the
 formatter and identify this scope explicitly in each diagnostic event.
+
+`lie_cache_cold_checkpoint` is an additive policy helper: it returns an exact
+eligible chat anchor or the trimmed full-prompt fallback, and zero when cold
+capture is disabled/ineligible. No request, state or persisted metadata layout
+changes accompany the centralized retention rules (request ABI remains13).

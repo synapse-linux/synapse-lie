@@ -37,13 +37,13 @@ void lie_core_cache_checkpoint_targets(lie_core *w,lie_job *j){
     const lie_cache_policy *p=&w->options.cache_policy;
     if(!w->options.prefix_cache_bytes&&!w->store){j->checkpoint=j->next_continued=0;return;}
     if(!p->enabled){j->checkpoint=j->tokens>=j->prefill.chunk_tokens?j->tokens-j->tokens%j->prefill.chunk_tokens:j->tokens;return;}
+    size_t anchor=0;
     uint32_t n=(uint32_t)j->tokens;
-    if(p->cold_max_tokens&&n>p->cold_max_tokens)n=p->cold_max_tokens;
-    if(j->request.kind==LIE_INPUT_MESSAGES){size_t anchor=0;lie_error error={0};
-        if(lie_model_chat_anchor(w->model,j->prompt,j->tokens,&anchor,&error)==LIE_OK&&anchor>=p->min_tokens&&anchor<n)n=(uint32_t)anchor;
+    if(!j->fed&&!j->request.image_count&&lie_cache_cold_checkpoint(p,n,0)&&
+       j->request.kind==LIE_INPUT_MESSAGES){lie_error error={0};
+        if(lie_model_chat_anchor(w->model,j->prompt,j->tokens,&anchor,&error)!=LIE_OK)anchor=0;
     }
-    n=lie_cache_store_len(p,n);
-    j->checkpoint=n>=p->min_tokens?n:0;
+    j->checkpoint=!j->fed&&!j->request.image_count?lie_cache_cold_checkpoint(p,n,anchor):0;
     uint32_t interval=lie_cache_continued_step(p);
     j->next_continued=interval?((j->position/interval)+1)*(size_t)interval:0;
 }

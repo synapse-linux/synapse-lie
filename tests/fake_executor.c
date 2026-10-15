@@ -76,6 +76,8 @@ void fake_sampling_logits_fault(bool enabled){atomic_store(&sampling_logits_faul
 static atomic_uint kernel_plan_fault;
 void fake_kernel_plan_fault(unsigned value){atomic_store(&kernel_plan_fault,value);}
 void fake_steering_fault(unsigned value){atomic_store(&steering_fault,value);}
+static atomic_size_t chat_anchor;
+void fake_chat_anchor(size_t position){atomic_store(&chat_anchor,position);}
 static atomic_bool merge_tokenizer;
 void fake_tokenizer_merge(bool enabled){atomic_store(&merge_tokenizer,enabled);}
 static atomic_bool control_tokenizer;
@@ -764,7 +766,7 @@ lie_status lie_sequence_state_write(lie_sequence *s,const lie_state_layout *l,co
 }
 
 lie_status lie_model_chat_anchor(lie_model *m,const int32_t *t,size_t n,size_t *out,lie_error *e){
-    (void)m;(void)t;(void)n;(void)e;*out=0;return LIE_OK;
+    (void)m;(void)t;(void)n;(void)e;*out=atomic_load(&chat_anchor);return LIE_OK;
 }
 
 lie_status lie_backend_open_mtp(const char *p,const lie_model_options *o,uint32_t width,const char *predictor,uint32_t drafts,lie_model **m,lie_error *e){

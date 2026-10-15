@@ -6842,3 +6842,27 @@ notifies Point after local collection verification. The
 [GPU receipt](development/validation/vision-mtp-gpu-2026-10-03.json) binds the
 commands and scope. This handover is not a standing lease; later GPU work needs
 fresh admission.
+
+
+### 2026-10-15 — shared KV retention delivery
+
+The owner-authorized C17 policy segment uses the standing .157 lock/GLM peer
+waivers, with fresh registry/KFD/model/thermal gates and bounded owned closure.
+Original Qwen functional r1 (plan `fffe33b0`) and r2 above-chunk anchor
+(plan `58985c34`) pass. Final r2 strong
+`ce39303acce12a50e223bab5b7fbacd0ba7331645fde6a27e5c6f82f1f9c867e`, release
+`5bfb7c294877c67196563ac730fb959adba35527327ed0641b406a8e69bcb401`.
+External two scans show owned identities/groups and KFD empty, private
+ports19893/19894 free and model metadata unchanged. Each scope has30 verified
+artifacts. The malformed r2 source inventory is retained; corrected offline
+source verification uses the independently retained identical-source r1
+manifest, not the malformed inventory.
+
+The same binary's delivery-end historical Q2 ABBA guard (plan `f7576b6a`)
+passes with26 verified artifacts and64 saved-source behavior comparisons;
+strong `2b999438d3af2ae289f4698cb99a3f8d8332c2d6816d3e1b2a0fed9e5f5fc731`,
+release `6bb0b8a3d99354dffa4cfba7bd226bdbd2b903727d457499e00064091eea3c01`.
+It precedes final functional r2, whose release is the current predecessor.
+No active LIE job/FD/lease/waiter/reservation or future grant remains. Evidence:
+`evidence/refactor-kv-policy-20261015/` and
+`evidence/refactor-kv-policy-delivery-20261015-r1/`.

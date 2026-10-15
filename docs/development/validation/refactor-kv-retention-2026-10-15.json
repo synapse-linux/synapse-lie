@@ -1,0 +1,148 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_commit": "5f5103472b6dfe5eccc1729222489fe46931a384",
+  "binaries": {
+    "synapse-lie-bench": "f9d5cb42f2fe1ae74898553aee83254f377927b056eefcaccc8600645e499927",
+    "synapse-lie-server": "f53f62509b8c03d05b6141bee4cb4e3fd18833a6e8c288a1b44241cd5182e962"
+  },
+  "cpu_receipts": {
+    "host-tests-r3": {
+      "path": "evidence/refactor-kv-policy-20261015/host-tests-r3/result.json",
+      "sha256": "ef412c08d698db730179fc75011ce6abaf38b76710098172c675a27d8b0eaed6",
+      "exit_code": 0
+    },
+    "host-feature-tests": {
+      "path": "evidence/refactor-kv-policy-20261015/host-feature-tests/result.json",
+      "sha256": "bfb9ebc4e5d49e0541a88feba84c53a40e0d1d1c6239138a8380dd8c38f1a677",
+      "exit_code": 0
+    },
+    "asan-tests": {
+      "path": "evidence/refactor-kv-policy-20261015/asan-tests/result.json",
+      "sha256": "118128ad6a82a28ec210ad7c72372fd5ceb784019490acc2946c6f8fafca7f32",
+      "exit_code": 0
+    },
+    "asan-feature-tests": {
+      "path": "evidence/refactor-kv-policy-20261015/asan-feature-tests/result.json",
+      "sha256": "47be5c09e8cf35fef8186ca6d8e363fb78de044be9deeeafaa4c532b49c050b4",
+      "exit_code": 0
+    },
+    "product-build": {
+      "path": "evidence/refactor-kv-policy-20261015/product-build/result.json",
+      "sha256": "41562a43ec62d3082c07a20b5e41048325f9dcefc95b8fd47bedc17d76087d01",
+      "exit_code": 0
+    }
+  },
+  "normal_tests": 10,
+  "asan_ubsan_tests": 10,
+  "lsan": false,
+  "original_qwen": {
+    "plan_sha256": "fffe33b097fa3a65368ecffc18b267d7ea00b92271a375e8a06ec00d87517b46",
+    "anchor": 1426,
+    "cached_tokens": 1426,
+    "new_prefill_tokens": 19,
+    "verified_artifacts": 30,
+    "strong": "bf4f616db8e3a99516cefea0b92d429567c84cb0729be852e743ab2a7fb70b42",
+    "release": "3d7dd8190f4032e71485ea4d7dd12cc14c15a0ef7cfc52eb34ddb246a5f56237",
+    "quality_evaluated": false,
+    "throughput_claim": false
+  },
+  "pending": [],
+  "preserved_failures": [
+    "host-build unknown target",
+    "host-build-r2 missed victim call",
+    "host-tests and host-tests-r2 stale executables excluded",
+    "model-r1 first external bind failure; root cause unproven; later read-only verification passes",
+    "model-r1 first collector depended on failed external receipt; archive reused for successful offline verification",
+    "model-r2 malformed copied source manifest (tool filenames renamed by textual replacement); frozen inventory retained. Corrected offline audit of identical source/binary against the r1 manifest passes17843 files. No inference replay."
+  ],
+  "future_grant": false,
+  "historical_guard": {
+    "plan_sha256": "f7576b6aa373974f814cf46ea88fe5d7086fc978821edc778ff490a5b6f1c462",
+    "passed": true,
+    "candidate_pp_tps": [
+      1590.8045140992808,
+      1512.10443486974,
+      1429.9898527352468,
+      1486.0267059716336
+    ],
+    "candidate_tg_tps": [
+      27.984059663342926,
+      27.97440970123482,
+      28.018729873508136,
+      27.979501278438686
+    ],
+    "candidate_pp_samples": [
+      [
+        1590.0680597421676,
+        1591.540968456394
+      ],
+      [
+        1512.7914606408558,
+        1511.4174090986246
+      ],
+      [
+        1498.0945437050093,
+        1361.8851617654843
+      ],
+      [
+        1485.9879053441782,
+        1486.065506599089
+      ]
+    ],
+    "verified_artifacts": 26,
+    "source_behavior_comparisons": 64,
+    "source_files_unchanged": 17843,
+    "strong_sha256": "2b999438d3af2ae289f4698cb99a3f8d8332c2d6816d3e1b2a0fed9e5f5fc731",
+    "release_sha256": "6bb0b8a3d99354dffa4cfba7bd226bdbd2b903727d457499e00064091eea3c01",
+    "reference_binary_sha256": "f5005d005359efaa46ed782039998d3575f29a3ef1fd95422466215698a01441",
+    "limits": "6K variability remains1361.885..1498.095 PP t/s. No zero-regression or causal speedup claim. Historical-control output differences predate this policy;64 saved-source comparisons pass."
+  },
+  "schema": "synapse-lie.kv-retention-delivery.v1",
+  "accepted_segment": "5.1 shared retention policy, not full resident-session parity",
+  "qualified": true,
+  "merge_status": "qualified for local integration; merge identity recorded in evidence/refactor-kv-policy-20261015/integration.json; no push",
+  "original_qwen_above_chunk": {
+    "plan_sha256": "58985c345842b4f32e0f69a647d5bdff0a884829a9854aa527933c3ae30d02ed",
+    "anchor": 2834,
+    "cold_prompt_tokens": 2853,
+    "cold_prefill_calls": 3,
+    "hot_cached_tokens": 2834,
+    "hot_prefill_tokens": 19,
+    "hot_prefill_calls": 1,
+    "live_cached_tokens": 0,
+    "verified_artifacts": 30,
+    "strong_sha256": "ce39303acce12a50e223bab5b7fbacd0ba7331645fde6a27e5c6f82f1f9c867e",
+    "release_sha256": "5bfb7c294877c67196563ac730fb959adba35527327ed0641b406a8e69bcb401",
+    "external_passed": true,
+    "quality_evaluated": false,
+    "throughput_claim": false,
+    "source_preservation": "evidence/refactor-kv-policy-20261015/model-r2/source-preservation-corrected.json"
+  },
+  "behavior_changes": [
+    "Preserve exact eligible chat anchor; trim/alignment only fallback prompt",
+    "Gate cold capture by entire prompt length; zero disables cold waypoint",
+    "One context/visibility/scope dominance relation and protected-victim comparator shared by RAM and SSD"
+  ],
+  "unchanged": [
+    "numerical algorithms and dispatch",
+    "request ABI13 and persisted state layout",
+    "authoritative historical benchmark reference and protocol",
+    "reactive ownership/lifetimes/flow",
+    "no client identity or fork headers"
+  ],
+  "remaining_5_1": [
+    "visible transcript/tool-ID live mapping",
+    "supported memory rewind",
+    "vision/MTP/steering residency",
+    "native GLM live binding",
+    "full upstream session/checkpoint scheduling parity; LIE retains its separate progressive complete-prompt/continued/finish captures"
+  ],
+  "evidence": {
+    "evidence/refactor-kv-policy-20261015/model-r1/collection.json": "672a968e769b5a9ae37d4cdd35511b3e029d1451a5802991c261e746580b8897",
+    "evidence/refactor-kv-policy-20261015/model-r1/external-check-r2.json": "bebc7a6d87fc2884b87c9850896a4879facb73a1b2fe50e491b20d3cee99d7bc",
+    "evidence/refactor-kv-policy-20261015/model-r1/source-preservation.json": "fed27b9bf497bd37f11d012fc7a466446685fa69cf13795211f48d64b12c15f8",
+    "evidence/refactor-kv-policy-20261015/model-r2/collection.json": "4cb9323bd1532b76d47dc7be3e81a96ed9a2923065fc2eb0c2df5ba21d8fdb53",
+    "evidence/refactor-kv-policy-20261015/model-r2/external-check.json": "5d3d4bc7b62792333ae46b4522e8a7f16588d367c07da6b3bf82ca6ed346dcb2",
+    "evidence/refactor-kv-policy-20261015/model-r2/source-preservation-corrected.json": "961f4d3320b542cfca08685241a034868cbfa8a3b63ba29ad0fe9def4b5cb426"
+  }
+}
