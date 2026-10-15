@@ -2,6 +2,23 @@
 
 # Development progress
 
+## October 15 — tokenizer delivery held for8K prefill investigation
+
+The phase-end historical guard passes execution/closure and32 full ID/logit
+preservation comparisons, but native8K PP averages1451.680 versus1483.793 in
+the preceding delivery. A fresh adjacent-binary ABBA diagnostic keeps the
+historical guard unchanged and measures−3.259% at8K versus the accepted
+shared-client build; TG is stable. This observed decrease is not dismissed as
+noise or attributed to a kernel without evidence. Develop integration is held.
+
+The tokenizer is outside the timed prefill interval. An allocation-ownership
+candidate replaces248,320 separately owned spellings with one copied immutable
+vocabulary buffer. BPE/splitting/bytes and numerical archives remain unchanged.
+Five normal/five sanitizer cases and both original-vocabulary oracle runs pass.
+This simplifies acquisition/retirement; it is an unmeasured performance
+hypothesis. The [checkpoint](development/validation/refactor-tokenizer-owner-2026-10-15.json)
+retains both windows, the regression, source identities and merge hold.
+
 ## October 15 — original C17 text tokenizer comparison passes
 
 Frozen plan206096b0 on2581c041 passes saved-OFF/native-ON bench and native-ON

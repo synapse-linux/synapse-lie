@@ -463,7 +463,13 @@ focused checks, original-model qualification and merge status remain distinct.
   Original saved-OFF/native-ON bench/server comparisons pass for tool/literal
   history (365 IDs), forced reasoning close (70 IDs,3 forced tokens), and MTP
   (30 IDs,23 drafted/23 accepted). All69 hashes and external closure verify.
-  Remaining: the delivery-end historical Q2 guard and local integration. Vision Prepare still uses the upstream tokenizer;
+  The historical Q2 guard and a separate adjacent-binary diagnostic preserve
+  all IDs/logits but expose lower8K PP (−3.259% in the adjacent comparison).
+  Local integration is held. One immutable vocabulary buffer replaces one
+  allocation per spelling; normal/sanitizer and full vocabulary oracles pass,
+  without a performance claim. Remaining: resolve the8K observation before
+  accepting the final delivery guard/local integration.
+  Vision Prepare still uses the upstream tokenizer;
   private Model/Session internals remain under6.2. Image boundaries and
   remaining sampling state/RNG delegation are not qualified by the text oracle.
   Enable owned paths only with their exact oracle coverage and explicit refusal

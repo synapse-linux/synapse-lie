@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.tokenizer-text-owner.v1",
-  "status": "original-text-path-qualified-delivery-guard-pending",
+  "status": "functional-path-qualified-develop-integration-held-for-8k-prefill-investigation",
   "base_commit": "0c2cd282d7302ad8994c28ca84c922a4a856033b",
   "source_files": {
     "CMakeLists.txt": "8b328929c1233ff3cf467988665a4d5a8347979d2ba9bb04bad7224d25f03365",
@@ -86,6 +86,31 @@
     {
       "path": "evidence/refactor-tokenizer-owner-20261015/build-product-default/result.json",
       "sha256": "3da58f290dc0f815f878690f57b01dd792ab01b29f894a97b7f4cc8a77aa6fd8",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-pool-normal/result.json",
+      "sha256": "ae20c14da2739b6ae7cab4873e9661530f6a4feef42f47af038a00895264bb33",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-pool-asan/result.json",
+      "sha256": "7c6dc24a8cd17e557ec66174aa40699e2e75e0a20b3c95967a6d773f5f1e5158",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-pool-original/result.json",
+      "sha256": "362e79b31fd1f23aeffeeab3dde366c5b139fda721e209c6a6fbd8eb28a176e4",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/oracle-pool-original-asan/result.json",
+      "sha256": "ff631ccf90b63887eb62301bec0b921cc93924e4d119c1fac18980f71ccc3acd",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-pool-product/result.json",
+      "sha256": "55426be97ec117f75e7dd9905e6583b91013ad3578b38baa1a3b38e013412ba1",
       "exit_code": 0
     }
   ],
@@ -236,5 +261,26 @@
     }
   ],
   "new_configuration_default_verified": true,
-  "default_selection_changes_qualified_binary": false
+  "default_selection_changes_qualified_binary": false,
+  "performance_investigation": {
+    "historical_guard_plan": "e48025e76c8d16046f2e017faa4eb305f77f5da9f2c0cd2d7ca58807a9377aad",
+    "adjacent_diagnostic_plan": "f19848812a0a13a685f10955e07c4cc959c42f4568348e06f20927788ef29b75",
+    "adjacent_pp_delta_percent": [
+      -1.449,
+      -0.137,
+      -0.113,
+      -3.259
+    ],
+    "adjacent_tg_delta_percent": [
+      0.001,
+      0.032,
+      0.041,
+      0.031
+    ],
+    "numerical_preservation_comparisons": 32,
+    "develop_merge_held": true,
+    "cause_established": false,
+    "candidate": "Consolidate248,320 token spelling allocations into one immutable encoded vocabulary buffer. No BPE/split/numerical/selection changes. Pool hypothesis does not establish that allocation caused prefill decrease."
+  },
+  "pooled_storage_source_sha256": "3ed208afb87fa379a96bdb8d8935f725315eb4c525e3b2bfaada6855243cc04a"
 }

@@ -8,9 +8,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-typedef struct { unsigned char *name; size_t bytes; } token;
+typedef struct { const unsigned char *name; size_t bytes; } token;
 struct lie_qwen_tokenizer {
     token *tokens;
+    unsigned char *token_data;
     uint32_t count, byte_ids[256], *index, *special_ids, special_count;
     uint32_t eos_id, endoftext_id;
     size_t index_cap, merge_cap;
@@ -76,8 +77,8 @@ static int special_name(const unsigned char *p, size_t n) {
 void lie_qwen_tokenizer_close(lie_qwen_tokenizer **ptr) {
     if (!ptr || !*ptr) return;
     lie_qwen_tokenizer *t=*ptr; *ptr=NULL;
-    if (t->tokens) for (uint32_t i=0;i<t->count;++i) free(t->tokens[i].name);
-    free(t->tokens); free(t->index); free(t->special_ids); free(t->merges); free(t->specials); free(t);
+    free(t->token_data); free(t->tokens); free(t->index); free(t->special_ids);
+    free(t->merges); free(t->specials); free(t);
 }
 uint32_t lie_qwen_tokenizer_vocab_size(const lie_qwen_tokenizer *t) {
     return t ? t->count : 0;
@@ -108,20 +109,23 @@ lie_status lie_qwen_tokenizer_open(const lie_gguf_catalog *c, lie_qwen_tokenizer
     t->index_cap=512; while (t->index_cap<2*v.count) t->index_cap*=2;
     t->merge_cap=2; while (t->merge_cap<2*merges.count) t->merge_cap*=2;
     t->tokens=calloc(t->count,sizeof(*t->tokens));
+    /* One immutable owner for all spellings. Individual views stay valid until
+     * close, without one heap allocation/retirement per vocabulary entry. */
+    t->token_data=malloc(v.bytes);
     t->index=calloc(t->index_cap,sizeof(*t->index));
     t->special_ids=calloc(t->count,sizeof(*t->special_ids));
     t->merges=calloc(t->merge_cap,sizeof(*t->merges));
     lie_status status=LIE_INVALID;
     const char *why="Malformed qwen35 vocabulary";
-    if (!t->tokens || !t->index || !t->special_ids || !t->merges) goto memory;
+    if (!t->tokens || !t->token_data || !t->index || !t->special_ids || !t->merges) goto memory;
+    memcpy(t->token_data,v.data,v.bytes);
+    v.data=t->token_data;
     size_t at=0;
     for (uint32_t i=0;i<t->count;++i) {
         const unsigned char *p; size_t n;
         if (!next_string(&v,&at,&p,&n) || !n || n>65536) goto invalid;
         token *tok=&t->tokens[i];
-        tok->name=malloc(n); tok->bytes=n;
-        if (!tok->name) goto memory;
-        memcpy(tok->name,p,n);
+        tok->name=p; tok->bytes=n;
         if (special_name(p,n)) t->special_ids[t->special_count++]=i;
         size_t slot=(size_t)hash(p,n)&(t->index_cap-1);
         while (t->index[slot]) {
