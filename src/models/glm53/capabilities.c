@@ -2,6 +2,7 @@
 /* Explicit unsupported state/vision entry points for the owned GLM provider.
  * MTP is wired in executor.c; vision remains an explicit no-fallback refusal. */
 #include "lie/executor.h"
+#include "lie/preparation.h"
 #include "lie/mtp.h"
 #include "lie/vision.h"
 #include "lie/state.h"
@@ -15,6 +16,7 @@ static lie_status unavailable(lie_error *e) {
     if(e)snprintf(e->message,sizeof(e->message),"GLM initial provider does not implement this capability");
     return LIE_UNSUPPORTED;
 }
+lie_status lie_model_preparation(lie_model *m UNUSED,lie_preparation_api *out UNUSED,lie_error *e){return unavailable(e);}
 int lie_backend_prefix_state_supported(void) { return 0; }
 const char *lie_backend_state_format(void) { return "none"; }
 lie_status lie_model_state_identity(lie_model *m UNUSED,lie_state_identity *id UNUSED,uint64_t *d UNUSED,lie_error *e){return unavailable(e);}

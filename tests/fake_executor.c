@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic transport/lifetime fixture. No weights, neural computation or GPU. */
 #include "lie/executor.h"
+#include "lie/preparation.h"
 #include "lie/mtp.h"
 #include "lie/vision.h"
 #include "lie/state.h"
@@ -16,6 +17,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+lie_status lie_model_preparation(lie_model *m,lie_preparation_api *out,lie_error *e){
+  (void)m;(void)out;(void)e;return LIE_UNSUPPORTED;
+}
 struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp, close_fault; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state; unsigned info_fault, kernel_plan_fault, kernel_plan_reads;
   lie_steering_bank *steering_bank;
   lie_steering_settings steering_defaults;
@@ -175,6 +179,8 @@ lie_status lie_model_kernel_plan_snapshot(lie_model *m,
     snprintf(entry->name,sizeof(entry->name),"fixture.projection");
     if(m->kernel_plan_fault==5)out->provider[0]=0;
     if(m->kernel_plan_fault==6)entry->name[0]=0;
+    if(m->kernel_plan_fault==7)entry->dispatch_count=1;
+    if(m->kernel_plan_fault==9){entry->dispatch_count=1;entry->observed_route_mask=1;}
     if(++m->kernel_plan_reads>1){
         if(m->kernel_plan_fault==1)++out->fingerprint;
         if(m->kernel_plan_fault==2)
@@ -183,6 +189,7 @@ lie_status lie_model_kernel_plan_snapshot(lie_model *m,
             snprintf(entry->name,sizeof(entry->name),"fixture.other");
         entry->dispatch_count=1;
         entry->observed_route_mask=1;
+        if(m->kernel_plan_fault==8)entry->observed_route_mask=0;
     }
     return LIE_OK;
 }

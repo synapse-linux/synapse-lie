@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Link-time unavailable implementation. Never supplies model output. */
 #include "lie/executor.h"
+#include "lie/preparation.h"
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/activation_observer.h"
@@ -14,6 +15,7 @@ static lie_status unavailable(lie_error *e) {
     if (e) snprintf(e->message,sizeof(e->message),"This binary was built without the Gufo HIP adapter");
     return LIE_UNSUPPORTED;
 }
+lie_status lie_model_preparation(lie_model *m UNUSED,lie_preparation_api *out UNUSED,lie_error *e){return unavailable(e);}
 lie_status lie_sequence_terminal_token(lie_sequence *s UNUSED,int32_t *t UNUSED,lie_error *e) { return unavailable(e); }
 lie_status lie_model_reasoning_close_tokens(lie_model *m UNUSED, int32_t *p UNUSED,
     size_t c UNUSED, size_t *n UNUSED, lie_error *e) { return unavailable(e); }

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Deterministic ABI fixture for benchmark accounting, never neural computation. */
 #include "lie/executor.h"
+#include "lie/preparation.h"
 #include "lie/mtp.h"
 #include "lie/vision.h"
 #include "lie/state.h"
@@ -13,6 +14,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+lie_status lie_model_preparation(lie_model *m,lie_preparation_api *out,lie_error *e){
+  (void)m;(void)out;(void)e;return LIE_UNSUPPORTED;
+}
 struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision, close_fault; };
 struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk,serial; int64_t configured_seed; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; };
 static atomic_uint_fast64_t domain_counter=1;

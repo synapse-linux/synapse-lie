@@ -199,7 +199,9 @@ static void model_close_failure(void) {
 static void kernel_plan_retirement(void) {
     lie_core_options options={.model_path=":fixture:",.context=128,
                               .chunk=4,.max_active=1};
-    for(unsigned mode=1;mode<=4;++mode){
+    const unsigned modes[]={1,2,3,4,8};
+    for(size_t k=0;k<sizeof(modes)/sizeof(modes[0]);++k){
+        const unsigned mode=modes[k];
         fake_kernel_plan_fault(mode);
         lie_core *core=lie_core_create(&options);assert(core);
         wait_state(core,LIE_READY);
@@ -232,12 +234,16 @@ static void kernel_plan_retirement(void) {
 static void kernel_plan_requires_identity(void) {
     lie_core_options options={.model_path=":fixture:",.context=128,
                               .chunk=4,.max_active=1};
-    for(unsigned mode=5;mode<=6;++mode){
+    const unsigned modes[]={5,6,7,9};
+    for(size_t k=0;k<sizeof(modes)/sizeof(modes[0]);++k){
+        const unsigned mode=modes[k];
         fake_kernel_plan_fault(mode);
         fake_calls before=fake_calls_snapshot();
         lie_core *core=lie_core_create(&options);assert(core);
         lie_core_info info=wait_state(core,LIE_FAILED);
-        assert(!strncmp(info.error,"invalid admitted kernel selection",33));
+        const char *expected=mode>=7?"invalid admitted kernel launcher observation":
+                                       "invalid admitted kernel selection";
+        assert(!strncmp(info.error,expected,strlen(expected)));
         assert(fake_calls_snapshot().create==before.create);
         stopped(core);
     }

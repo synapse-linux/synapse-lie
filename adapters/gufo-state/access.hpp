@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <span>
 #ifndef LIE_GUFO_DIRECTIONAL_STEERING
 #error "State binding requires the verified directional-steering provider variant"
 #endif
@@ -27,6 +28,15 @@
 namespace gufo::models::qwen38_flash_next {
 class LieStateAccess {
 public:
+#if LIE_C17_ROW_READER
+  // Borrow only the row table and committed n-gram history. The C17
+  // preparation owner retains plans and storage; the provider keeps the
+  // numerical consumer and its actual session frontier.
+  static NgramTable* RowTable(Model& m) noexcept { return m.ngram_.get(); }
+  static std::span<const std::int32_t> RowHistory(Session& s) noexcept {
+    return s.session_->ngram_.prev;
+  }
+#endif
 #ifdef LIE_DS4_RUNTIME_CACHE
   // Borrow only the actual readers retained by the admitted model. Reopening
   // the pathname would let a rename during load bind SSD to different weights.

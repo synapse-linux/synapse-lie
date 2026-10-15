@@ -1,5 +1,47 @@
 # DS4 / synapse-lie coordination
 
+## Original-Q2 long tokenizer product gate closed — October 15, 2026
+
+`refactor-qwen-long-product-20261015-r1` ran the frozen C1 ON/OFF functional
+comparison under plan SHA256
+`86cbcf3695d62d356e043909e90ea7a907b9d8536dd0317b2e9d1883d3a8c5eb`.
+The owner-waived five-FD locks were not acquired. Fresh boot, registry, KFD and
+model checks passed before stage and admission; both model requests exited 0.
+Strong closure SHA256 is
+`8f37c00ac6264df3302bd4354efb21eb827690d048479b765ce60bd68cef350f`;
+release SHA256 is
+`e6c43a56821ca11e76b34f75024ce8cdae636ce5800193469085e6df6be45325`.
+External checks found both owned groups absent, KFD empty, ports free, model
+unchanged and registry tail at this release. No job or future grant remains.
+See `evidence/refactor-qwen-long-product-20261015-r1/`.
+
+## Current-source Q2 client gate closed — October 15, 2026
+
+`refactor-phase3-model-parity-20261015-r1` ran one bounded original-Q2 C1
+Chat request through the current bench and one through the current server,
+under frozen plan SHA256
+`4da1c8acf6a5d0d19c2d234441238926355eb12426b36978e1682e8dc759765c`.
+Admission checked the live registry/KFD/model state without the retired five
+FD locks. Both requests exited 0; independent review verified 12 collected
+hashes. Strong closure SHA256
+`ef81e6ccce27c4beb055f79c2570ef0250fe00ee42f7bd5c64cc0c3e59d68090`
+and registry release SHA256
+`b2237adb7a5002d42cc9593f1ec677ba9fc1970d30746c0d3e6c9226bb188c10`
+passed an external check of owned groups, KFD, private ports and model metadata.
+No job or future grant remains from this window. Counts and finish matched;
+HTTP token-ID parity remains unproven. Local evidence is under
+`evidence/refactor-phase3-model-parity-20261015-r1/`.
+
+## Owner update for `.157` — October 15, 2026
+
+The owner states that the five original lock files are no longer required on
+`.157` and that the machine is free. This supersedes the five-FD requirement
+below for newly frozen LIE windows. A window still needs a frozen scope, a
+fresh registry/KFD/model/ownership check before model work, bounded owned
+process retirement, an explicit release receipt and an external post-release
+check. Earlier five-FD receipts remain historical evidence and are not
+rewritten. The GLM-off exception remains as previously recorded.
+
 ## Current owner hosts for phase E — October 14, 2026
 
 The owner confirms that Strix Point uses `.161` and the Qwen DGX Spark owner
@@ -8,9 +50,10 @@ phase-E functional window. The earlier references to a separate "Qwen
 compatibility" owner are historical; this host clarification does not establish
 its current state or grant any future `.157` window. The GLM agent is currently
 off, and the owner's exception to its separate EXACT NON USE declaration lasts
-until further notice. Every new `.157` job still needs its own frozen scope,
-all five original FDs before stage, and fresh registry, KFD, model and
-ownership checks. The completed phase-E witness and its release are recorded
+until further notice. Every new `.157` job still needs its own frozen scope
+and fresh registry, KFD, model and ownership checks before stage. The original
+five-FD requirement was retired by the October 15 owner update above. The
+completed phase-E witness and its release are recorded
 in [the validation receipt](development/validation/glm53-phase-e-integrated-2026-10-14.json).
 
 ## Root windows closed after owner stop and prefill recheck — October 9, 2026

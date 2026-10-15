@@ -7,6 +7,8 @@
 #error "Gufo adapter requires explicit opt-in; see docs/BACKEND.md"
 #endif
 #include "lie/executor.h"
+#include "lie/preparation.h"
+#include "lie/qwen_preparation.h"
 #include "lie/sequence_policy.h"
 #include "lie/prefill.h"
 #include "lie/qwen_chat.h"
@@ -32,6 +34,7 @@
 #include <array>
 #include <memory>
 #include <cmath>
+#include <stdexcept>
 #include <thread>
 #include <vector>
 #include <fcntl.h>
@@ -56,6 +59,7 @@ static bool same_file_snapshot(const struct stat& a,const struct stat& b) noexce
 struct Runtime {
     lie_attention_dispatch_counter attention_dispatch{};
     std::shared_ptr<qfn::Model> model;
+    lie_qwen_preparation *preparation{};
     std::thread::id owner{std::this_thread::get_id()};
     std::uint32_t chunk{}, width{1}, drafts{};
     uint8_t state_quant{};
@@ -77,13 +81,23 @@ struct Runtime {
 #endif
                                     state_domain);
     }
-    ~Runtime(){for(auto& f:state_files)::close(f.fd);if(steering_bank)lie_steering_bank_release(&steering_bank);}
+    ~Runtime(){
+#if LIE_C17_ROW_READER
+        if(preparation)lie_qwen_preparation_destroy(preparation);
+#endif
+        for(auto& f:state_files)::close(f.fd);
+        if(steering_bank)lie_steering_bank_release(&steering_bank);
+    }
 };
 struct lie_model { std::shared_ptr<Runtime> runtime; };
+static uint32_t vocab_size(const Runtime& runtime) noexcept {
+    return runtime.model->VocabSize();
+}
 struct lie_vision_prompt { std::shared_ptr<Runtime> runtime;std::shared_ptr<const gufo::models::qwen::vision::Prompt> prompt; };
 struct lie_sequence {
     std::shared_ptr<Runtime> runtime;
     std::unique_ptr<qfn::Session> session;
+    lie_qwen_preparation_sequence preparation{};
     gufo::sampling::SamplerState sampler;
     std::atomic<bool> cancelled{false};
     bool stopped{false}, sampling_started{false};
@@ -135,7 +149,7 @@ lie_status failed(const std::shared_ptr<Runtime> &r, lie_error *e, const std::st
  * not transfer Gufo Session storage or numerical forward ownership. */
 static lie_sequence_frontier frontier(lie_sequence *s) noexcept {
     return {s,s->runtime.get(),static_cast<uint32_t>(s->session->Position()),
-        static_cast<uint32_t>(s->session->ContextSize()),s->runtime->model->VocabSize(),
+        static_cast<uint32_t>(s->session->ContextSize()),vocab_size(*s->runtime),
         s->session->IsValid(),s->stopped,s->cancelled.load(),s->forced_token};
 }
 static lie_status plan_decode(lie_sequence *const *rows,const uint32_t *limits,
@@ -180,6 +194,7 @@ struct AttentionDispatchStep {
     void complete(){if(active){(void)lie_attention_dispatch_finish(counter,true);active=false;}}
 };
 }
+#include "gufo_preparation.hpp"
 extern "C" const char *lie_backend_name(void) { return "gufo-embedded-f783fedb"; }
 extern "C" int lie_backend_is_synthetic(void) { return 0; }
 extern "C" const char *lie_backend_state_format(void) {
@@ -443,7 +458,7 @@ extern "C" lie_status lie_model_get_info(lie_model *m, lie_model_info *info, lie
     if (!m || !info) return error(e, LIE_INVALID, "invalid model/info");
     return guarded(m->runtime, e, [&] {
         const auto &model = m->runtime->model;
-        *info = {LIE_EXECUTOR_ABI, model->MaxContext(), model->VocabSize(), model->PrefillCapacity(), m->runtime->width, model->HasMtp()?1u:0u,
+        *info = {LIE_EXECUTOR_ABI, model->MaxContext(), vocab_size(*m->runtime), model->PrefillCapacity(), m->runtime->width, model->HasMtp()?1u:0u,
                  model->ResidentBytes(), model->SessionBytes(model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive, model->MaxContext()),
                  model->DeferredScratchBytes()};
         return LIE_OK;
@@ -484,7 +499,7 @@ extern "C" lie_status lie_model_token_text(lie_model *m, int32_t token, char *ou
     if (!m || !required || (!out && capacity) || token < 0)
         return error(e, LIE_INVALID, "invalid token/output");
     return guarded(m->runtime, e, [&] {
-        if (static_cast<uint32_t>(token) >= m->runtime->model->VocabSize()) return error(e, LIE_INVALID, "token out of vocabulary");
+        if (static_cast<uint32_t>(token) >= vocab_size(*m->runtime)) return error(e, LIE_INVALID, "token out of vocabulary");
         auto text = m->runtime->model->TokenText(token); *required = text.size();
         if (text.size() > capacity) return error(e, LIE_BUFFER_SMALL, "text buffer too small");
         if (!text.empty()) std::memcpy(out, text.data(), text.size());
@@ -508,7 +523,7 @@ extern "C" lie_status lie_model_token_is_stop(lie_model *m, int32_t token,
     if (!m || !out || token < 0)
         return error(e, LIE_INVALID, "invalid token/stop destination");
     return guarded(m->runtime, e, [&] {
-        if (static_cast<uint32_t>(token) >= m->runtime->model->VocabSize())
+        if (static_cast<uint32_t>(token) >= vocab_size(*m->runtime))
             return error(e, LIE_INVALID, "token out of vocabulary");
         *out = m->runtime->model->IsStopToken(token) ? 1u : 0u;
         return LIE_OK;
@@ -584,6 +599,7 @@ extern "C" lie_status lie_sequence_configure_steering(lie_sequence *s,const lie_
         SteeringStep plan;
         auto rc=lie_steering_policy_prepare_change(s->steering,settings,&plan.update,e);
         if(rc!=LIE_OK)return rc;
+        rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
 #ifdef LIE_GUFO_STATE_ACCESS
         const auto *next=lie_steering_update_settings(plan.update);
         std::string message;
@@ -611,6 +627,7 @@ extern "C" lie_status lie_sequence_change_steering(lie_sequence *s,const lie_ste
         if(rc!=LIE_OK)return rc;
         const auto *next=lie_steering_update_settings(plan.update);
         if(next->ffn==current.settings.ffn&&next->attention==current.settings.attention)return LIE_OK;
+        rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
 #ifdef LIE_GUFO_STATE_ACCESS
         std::string message;
         if(!s->session->LieChangeSteering(next->ffn,next->attention,&message))
@@ -647,6 +664,7 @@ extern "C" lie_status lie_sequence_set_eos_policy(lie_sequence *s,lie_eos_policy
         (p==LIE_EOS_IGNORE && s->sampler.config().constraint) || s->session->Position() ||
         s->sampling_started || s->stopped)
         return error(e,LIE_INVALID,"invalid EOS policy or started sequence");
+    rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
     s->stop_at_eos=p==LIE_EOS_STOP;
     return LIE_OK;
 }
@@ -670,7 +688,7 @@ extern "C" lie_status lie_sequence_configure(lie_sequence *s,const lie_generatio
         if (o->logit_bias_count) {
           if (!o->logit_bias || o->logit_bias_count > LIE_LOGIT_BIAS_MAX)
             return error(e, LIE_INVALID, "invalid logit bias");
-          c.logit_bias.resize(s->runtime->model->VocabSize());
+          c.logit_bias.resize(vocab_size(*s->runtime));
           for (size_t i = 0; i < o->logit_bias_count; ++i) {
             const auto b = o->logit_bias[i];
             if (b.token < 0 ||
@@ -686,6 +704,7 @@ extern "C" lie_status lie_sequence_configure(lie_sequence *s,const lie_generatio
           return error(e, LIE_UNSUPPORTED,
                        "logit bias requires verified sampling variant");
 #endif
+        auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
         s->sampler = gufo::sampling::SamplerState(c);
         return LIE_OK;
     } catch (const std::exception &ex) { return error(e,LIE_INVALID,ex.what()); }
@@ -733,7 +752,8 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
       auto model = s->runtime->model;
       s->runtime->vocabulary =
           std::make_shared<gufo::sampling::ConstraintVocabulary>(
-              model->VocabSize(), [model](uint32_t t) {
+              vocab_size(*s->runtime), [model
+                                  ](uint32_t t) {
                 return gufo::sampling::ConstraintVocabulary::Piece{
                     model->TokenText(static_cast<int32_t>(t)),
                     model->IsStopToken(static_cast<int32_t>(t))};
@@ -744,6 +764,7 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
     constraint->vocabulary = s->runtime->vocabulary;
     auto config = s->sampler.config();
     config.constraint = std::move(constraint);
+    rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
     s->sampler = gufo::sampling::SamplerState(std::move(config));
     return LIE_OK;
   } catch (const std::exception &ex) {
@@ -765,7 +786,7 @@ extern "C" lie_status lie_sequence_sampling_logits(lie_sequence *s, float *out,
       s->sampling_started = true;
     }
     if (s->forced_token >= 0) {
-      *required = s->runtime->model->VocabSize();
+      *required = vocab_size(*s->runtime);
       if (*required > capacity)
         return error(e, LIE_BUFFER_SMALL, "reporting destination too small");
       std::fill_n(out, *required, -std::numeric_limits<float>::infinity());
@@ -809,11 +830,13 @@ extern "C" lie_status lie_sequence_force_next_token(lie_sequence *s,
     int32_t token, lie_error *e) {
   if (!s || token < 0) return error(e, LIE_INVALID, "invalid forced token");
   return guarded(s->runtime, e, [&] {
-    if (static_cast<uint32_t>(token) >= s->runtime->model->VocabSize() ||
-        s->runtime->model->IsStopToken(token) || s->forced_token >= 0 ||
+    if (static_cast<uint32_t>(token) >= vocab_size(*s->runtime) ||
+        s->runtime->model->IsStopToken(token) ||
+        s->forced_token >= 0 ||
         s->stopped || !s->session->IsValid() || !s->session->Position() ||
         s->session->Position() >= s->session->ContextSize())
       return error(e, LIE_INVALID, "forced token frontier unavailable");
+    auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
     // Cancellation is consumed by decode; queueing this owner-only control
     // performs no numerical work and must not poison a cancelled row's peers.
     if (!s->sampling_started) {
@@ -834,7 +857,8 @@ extern "C" lie_status lie_sequence_force_next_token(lie_sequence *s,
 extern "C" lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
     if (!s || !*s) return error(e, LIE_INVALID, "invalid sequence handle");
     auto status = owner((*s)->runtime, e, true); if (status != LIE_OK) return status;
-    delete *s; *s = nullptr; return LIE_OK;
+    status=close_preparation(*s,e);
+    delete *s; *s = nullptr; return status;
 }
 extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t chunk,
     const unsigned char scope[32],lie_error *e) {
@@ -844,6 +868,7 @@ extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t ch
     return guarded(s->runtime,e,[&] {
         if(s->session->Position()||s->sampling_started||s->stopped||s->prefill_chunk)
             return error(e,LIE_INVALID,"prefill configuration must precede inference");
+        auto rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
         std::copy_n(scope,s->prefill_scope.size(),s->prefill_scope.begin());
         s->prefill_chunk=chunk;return LIE_OK;
     });
@@ -856,10 +881,12 @@ extern "C" lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *prefi
         auto admission=lie_sequence_check_prefill(&view,prior.data(),prior.size(),prefix,n,
             s->prefill_chunk?s->prefill_chunk:s->runtime->chunk,e);
         if(admission!=LIE_OK)return admission;
+        auto prepared=match_preparation(s,prefix,n,e);if(prepared!=LIE_OK)return prepared;
         std::string message;
         SteeringStep steering;auto rc=steering.prepare(s,n,e);if(rc!=LIE_OK)return rc;
         AttentionDispatchStep dispatch(&s->runtime->attention_dispatch,n>prior.size());
         if (!s->session->Sync({prefix, n}, &message)) return failed(s->runtime, e, message);
+        prepared=confirm_preparation(s,e);if(prepared!=LIE_OK)return prepared;
         dispatch.complete(); /* Numerical completion precedes policy/output publication. */
         rc=steering.complete(s,e);if(rc!=LIE_OK)return rc;
         return s->cancelled.load() ? error(e, LIE_CANCELLED, "cancelled after completed step") : LIE_OK;
@@ -924,7 +951,8 @@ extern "C" lie_status lie_model_kernel_plan_snapshot(lie_model *m,
     if(!m||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out))
         return error(e,LIE_INVALID,"invalid kernel plan snapshot");
     auto rc=owner(m->runtime,e,true);if(rc!=LIE_OK)return rc;
-    lie_kernel_plan_info_init(out);return LIE_OK;
+    lie_kernel_plan_info_init(out);
+    return LIE_OK;
 }
 extern "C" lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,lie_error *e) {
     if(!s||!out)return error(e,LIE_INVALID,"invalid terminal token destination");
@@ -944,6 +972,7 @@ extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *ou
         lie_sequence_decode_plan plan{};
         auto admission=lie_sequence_plan_decode(&view,&limit,1,1,1,&plan,e);
         if(admission!=LIE_OK)return admission;
+        auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
         if (!s->sampling_started) { const auto tokens=s->session->Tokens();
             std::vector<gufo::sampling::TokenId> history(tokens.begin(),tokens.end());
             s->sampler.ResetHistory(history); s->sampling_started=true; }
@@ -983,6 +1012,7 @@ extern "C" lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,li
         for(size_t a=0;a<plan.active;++a){
             size_t i=plan.indices[a];auto s=rows[i];
             if(s->cancelled.load())continue;
+            auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
             auto rc=steering[active].prepare(s,static_cast<uint64_t>(s->session->Position())+1,e);if(rc!=LIE_OK)return rc;
             if(!s->sampling_started){auto ids=s->session->Tokens();
                 std::vector<gufo::sampling::TokenId> history(ids.begin(),ids.end());
@@ -1033,6 +1063,7 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
         for(size_t a=0;a<plan.active;++a){
             size_t i=plan.indices[a];auto s=rows[i];
             if(s->cancelled.load())continue;
+            auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
             const uint64_t maximum=plan.maximum[i];
             auto rc=steering[active].prepare(s,maximum,e);if(rc!=LIE_OK)return rc;
             if(!s->sampling_started){auto ids=s->session->Tokens();
@@ -1142,6 +1173,7 @@ static lie_status state_copy(lie_sequence *s,const lie_state_layout *layout,void
     if(!lie_state_layout_equal(layout,&expected))return error(e,LIE_INVALID,"state transfer layout mismatch");
     return guarded(s->runtime,e,[&]{
 #ifdef LIE_GUFO_STATE_ACCESS
+        if(restore){auto prepared=invalidate_preparation(s,true,e);if(prepared!=LIE_OK)return prepared;}
         std::string message;
         SteeringStep policy;
         lie_steering_state_view view;view.abi_version=LIE_STEERING_STATE_BINDING_ABI;view.struct_bytes=sizeof(view);
@@ -1265,12 +1297,19 @@ extern "C" lie_status lie_sequence_attach_vision(lie_sequence *s,const lie_visio
     return guarded(s->runtime,e,[&]{
         if(s->session->Position()||s->sampling_started||s->stopped)return error(e,LIE_INVALID,"vision attachment must precede prefill");
         if(s->cancelled.load())return error(e,LIE_CANCELLED,"cancelled before vision attachment");
+        auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
         s->session->ConfigureVision(p->prompt);return LIE_OK;
     });
 }
 extern "C" lie_status lie_vision_prompt_close(lie_vision_prompt **p,lie_error *e){
     if(!p||!*p)return error(e,LIE_INVALID,"invalid vision prompt handle");
-    auto rc=owner((*p)->runtime,e,true);if(rc!=LIE_OK)return rc;delete *p;*p=nullptr;return LIE_OK;
+    /* Prompt holds host pixels/tokens only. A diagnostic observer may release
+     * its prompt on the model owner thread; refusing that cleanup would orphan
+     * the opaque handle after the core has retired the request. Keep the ABI's
+     * owner-thread rule, but do not treat destruction as executor reentry. */
+    if((*p)->runtime->owner!=std::this_thread::get_id())
+        return error(e,LIE_WRONG_OWNER,"device worker ownership violation");
+    delete *p;*p=nullptr;return LIE_OK;
 }
 
 extern "C" lie_status lie_vision_prompt_cache_scope(const lie_vision_prompt *p,unsigned char out[32],lie_error *e){
@@ -1279,4 +1318,35 @@ extern "C" lie_status lie_vision_prompt_cache_scope(const lie_vision_prompt *p,u
         if(p->prompt->cache_identity.size()!=32)return error(e,LIE_INVALID,"incomplete prepared vision scope");
         std::copy(p->prompt->cache_identity.begin(),p->prompt->cache_identity.end(),out);return LIE_OK;
     });
+}
+
+extern "C" lie_status lie_model_preparation(lie_model *m,lie_preparation_api *out,lie_error *e){
+    if(!m||!out||out->abi_version!=LIE_PREPARATION_ABI||out->struct_bytes!=sizeof(*out))
+        return error(e,LIE_INVALID,"invalid preparation capability destination");
+    auto rc=owner(m->runtime,e);if(rc!=LIE_OK)return rc;
+#if defined(LIE_GUFO_STATE_ACCESS) && LIE_C17_ROW_READER
+    Runtime &r=*m->runtime;
+    auto *table=qfn::LieStateAccess::RowTable(*r.model);
+    if(!table)return LIE_UNSUPPORTED;
+    if(!r.preparation){
+        const auto &c=r.model->config();
+        lie_qwen_preparation_options o;lie_qwen_preparation_options_init(&o);
+        o.model=r.state_domain;o.context=r.model->MaxContext();
+        o.vocabulary=vocab_size(r);o.max_chunk=std::min(r.chunk,o.context);
+        o.reader=table->RowReader();o.stage=table->RowStage();
+        o.ngram.order=c.ple_ngram_size;o.ngram.heads_per_order=c.ple_heads_per_ngram;
+        o.ngram.eos_token=c.ple_eos_token;
+        std::copy(c.ple_multipliers.begin(),c.ple_multipliers.end(),o.ngram.multipliers);
+        std::copy(c.ple_head_vocab.begin(),c.ple_head_vocab.end(),o.ngram.vocab);
+        std::copy(c.ple_head_offsets.begin(),c.ple_head_offsets.end(),o.ngram.offsets);
+        rc=lie_qwen_preparation_create(&o,&r.preparation,e);
+        if(rc!=LIE_OK)return rc;
+    }
+    *out={LIE_PREPARATION_ABI,sizeof(*out),table->RowReadyFd(),submit_preparation,
+          ready_preparation,bind_preparation,release_preparation,progress_preparation,
+          snapshot_preparation,lookahead_preparation};
+    return LIE_OK;
+#else
+    return LIE_UNSUPPORTED;
+#endif
 }

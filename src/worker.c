@@ -10,13 +10,11 @@
 #include "scheduler.h"
 #include "throughput.h"
 #include "diagnostics.h"
-_Static_assert(LIE_CORE_JOBS==LIE_SCHEDULER_ROWS,"scheduler row capacity must match the core");
 #include "lie/reasoning.h"
 #include <errno.h>
 #include <math.h>
 #include <openssl/evp.h>
 #include <openssl/rand.h>
-#include <poll.h>
 #include <pthread.h>
 #include <stdatomic.h>
 #include <stdio.h>
@@ -47,11 +45,6 @@ void lie_worker_signal_fd(int fd) {
     do { n=write(fd,&one,sizeof(one)); } while (n<0 && errno==EINTR);
     if (n!=(ssize_t)sizeof(one) && !(n<0 && errno==EAGAIN)) abort();
 }
-static void drain_fd(int fd) {
-    uint64_t value; ssize_t n;
-    do { n=read(fd,&value,sizeof(value)); } while (n<0 && errno==EINTR);
-    if (n!=(ssize_t)sizeof(value) && !(n<0 && errno==EAGAIN)) abort();
-}
 void lie_worker_publish_attention_dispatch(lie_core *w) {
     lie_attention_dispatch_info info;lie_attention_dispatch_info_init(&info);
     lie_error error={0};
@@ -65,69 +58,6 @@ void lie_worker_poison(lie_core *w, const lie_error *error) {
     snprintf(w->info.error,sizeof(w->info.error),"%s",error->message);
     pthread_mutex_unlock(&w->gate); lie_worker_signal_fd(w->notice);
 }
-static void sweep_owner_slots(lie_core *w, lie_host_cpu_probe *host,
-                              bool *progress, size_t *present) {
-    /* Preserve the original live slot sweep for a matched control. */
-    for (size_t i=0;i<LIE_CORE_JOBS;++i) {
-        uint64_t cpu_started=lie_host_cpu_mark(host);
-        pthread_mutex_lock(&w->gate);
-        bool has=w->jobs[i]!=NULL;
-        pthread_mutex_unlock(&w->gate);
-        lie_host_cpu_add(host,cpu_started,&host->slot_scan_ns);
-        if (!has) continue;
-        ++*present;
-        if (!lie_core_owner_step(w,i,host)) continue;
-        *progress=true;
-        pthread_mutex_lock(&w->gate);
-        lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
-        pthread_mutex_unlock(&w->gate);
-    }
-    *progress=lie_core_decode_ready(w)||*progress;
-}
-
-static void reactive_owner_slots(lie_core *w, lie_host_cpu_probe *host,
-                                 bool *progress, size_t *present) {
-    *progress=lie_core_decode_ready(w)||*progress;
-    uint32_t candidates=0,queued=0;
-    unsigned oldest=LIE_CORE_JOBS;
-    uint64_t oldest_id=UINT64_MAX;
-    uint64_t cpu_started=lie_host_cpu_mark(host);
-    pthread_mutex_lock(&w->gate);
-    for (size_t i=0;i<LIE_CORE_JOBS;++i) if (w->jobs[i]) {
-        ++*present;
-        if (w->jobs[i]->sequence) candidates|=UINT32_C(1)<<i;
-        else {
-            queued|=UINT32_C(1)<<i;
-            if (w->jobs[i]->trace_id<oldest_id) {
-                oldest_id=w->jobs[i]->trace_id;
-                oldest=(unsigned)i;
-            }
-        }
-    }
-    bool retire=atomic_load(&w->stop)||w->info.state==LIE_FAILED;
-    bool admit=w->info.active<w->options.max_active;
-    pthread_mutex_unlock(&w->gate);
-    lie_host_cpu_add(host,cpu_started,&host->slot_scan_ns);
-    if (retire) { candidates|=queued; oldest=LIE_CORE_JOBS; }
-    else if (admit&&oldest<LIE_CORE_JOBS) candidates|=UINT32_C(1)<<oldest;
-    else oldest=LIE_CORE_JOBS;
-    while (candidates) {
-        /* Admission stays FIFO; rotate already active work. This prevents
-         * slot reuse/cursor state from reversing C1 queues. */
-        unsigned index=oldest<LIE_CORE_JOBS
-            ? oldest : lie_scheduler_pick(candidates,w->scheduler.cursor);
-        oldest=LIE_CORE_JOBS;
-        candidates&=~(UINT32_C(1)<<index);
-        if (!lie_core_owner_step(w,index,host)) continue;
-        *progress=true;
-        pthread_mutex_lock(&w->gate);
-        lie_scheduler_count(&w->scheduler,&w->scheduler.info.owner_actions);
-        w->scheduler.cursor=(index+1)%LIE_CORE_JOBS;
-        pthread_mutex_unlock(&w->gate);
-        break;
-    }
-}
-
 static void *work(void *arg) {
     lie_core *w=arg; lie_error error={0};
     lie_core_model_admit(w,&error);
@@ -144,12 +74,17 @@ static void *work(void *arg) {
         lie_scheduler_count(&w->scheduler,&w->scheduler.info.turns);
         pthread_mutex_unlock(&w->gate);
         uint64_t cpu_started=lie_host_cpu_mark(&host);
-        bool progress=lie_core_ssd_collect(w); size_t present=0;
+        bool progress=false;
+        /* Every admitted ticket or hint increments this count; progress
+         * replaces it with the provider's authoritative retained-I/O count.
+         * With zero retained work there is nothing to drain or poll. */
+        if (w->preparation_progress_needed)
+            lie_core_preparation_collect(w);
+        lie_host_cpu_add(&host,cpu_started,&host.prepare_ns);
+        cpu_started=lie_host_cpu_mark(&host);
+        progress=lie_core_ssd_collect(w); size_t present=0;
         lie_host_cpu_add(&host,cpu_started,&host.store_ns);
-        if (mode==LIE_SCHEDULE_SWEEP)
-            sweep_owner_slots(w,&host,&progress,&present);
-        else
-            reactive_owner_slots(w,&host,&progress,&present);
+        lie_core_schedule_owner_turn(w,mode,&host,&progress,&present);
         lie_store_info store;
         cpu_started=lie_host_cpu_mark(&host);
         lie_store_snapshot(w->store,&store);
@@ -164,29 +99,11 @@ static void *work(void *arg) {
             }
             pthread_mutex_unlock(&w->gate);
         }
-        if (atomic_load(&w->stop) && !present && !store.pending) break;
+        if (atomic_load(&w->stop) && !present && !store.pending &&
+            !w->preparation_outstanding) break;
         if (progress) continue;
-        struct pollfd fds[LIE_CORE_JOBS+2]; size_t count=1;
-        fds[0]=(struct pollfd){w->wake,POLLIN,0};
-        if(w->store)fds[count++]=(struct pollfd){lie_store_fd(w->store),POLLIN,0};
-        pthread_mutex_lock(&w->gate);
-        bool poll_active=w->info.active||w->info.queued;
-        for (size_t i=0;i<LIE_CORE_JOBS;++i) if (w->jobs[i]) {
-            fds[count++]=(struct pollfd){lie_flow_fd(w->jobs[i]->flow,LIE_FLOW_WORK_READY),POLLIN,0};
-        }
-        pthread_mutex_unlock(&w->gate);
-        uint64_t poll_start=0,poll_end=0;bool poll_clock=profile&&lie_worker_clock_ns(&poll_start);
-        int result; do { result=poll(fds,count,-1); } while (result<0 && errno==EINTR);
-        if(profile){bool valid=lie_worker_clock_ns(&poll_end)&&poll_clock&&poll_end>=poll_start;
-            pthread_mutex_lock(&w->gate);
-            if(w->diagnostics.enabled&&profile_revision==w->diagnostics_revision){
-                if(valid)lie_diagnostics_add(&w->diagnostics,poll_active?&w->diagnostics.poll_active_ns:&w->diagnostics.poll_idle_ns,poll_end-poll_start);
-                else w->diagnostics.valid=false;
-            }
-            pthread_mutex_unlock(&w->gate);
-        }
-        if (result<0) abort();
-        for (size_t i=0;i<count;++i) if ((fds[i].revents&POLLIN)&&fds[i].fd!=lie_store_fd(w->store)) drain_fd(fds[i].fd);
+        if (lie_core_owner_wait(w,profile,profile_revision))
+            w->preparation_progress_needed=true;
     }
     /* Drain the bounded independent writer before reporting STOPPED. */
     lie_store_close(&w->store);
@@ -226,6 +143,7 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
     lie_kernel_plan_info_init(&w->kernel_plan);
     w->info.rope_profile=o->rope_profile;
     w->wake=w->notice=-1; w->options=*o; w->path=strdup(o->model_path);
+    w->options.model_path=w->path;
     lie_prefill_info_init(&w->prefill);w->prefill.capacity_tokens=capacity;
     w->prefill.chunk_tokens=o->chunk;w->prefill.revision=1;
     unsigned char output_nonce[16];
@@ -269,4 +187,3 @@ void lie_core_destroy(lie_core *w) {
     pthread_mutex_destroy(&w->gate);free(w->steering_path);free(w->vision_path);free(w->mtp_path);free(w->ssd_path); free(w->path); free(w);
 }
 int lie_core_fd(lie_core *w) { return w->notice; }
-void lie_core_drain(lie_core *w) { drain_fd(w->notice); }

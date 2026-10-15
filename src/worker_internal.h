@@ -7,6 +7,7 @@
 #include "core_input.h"
 #include "generation.h"
 #include "lie/core.h"
+#include "lie/preparation.h"
 #include "lie/reasoning.h"
 #include "prefix_cache.h"
 #include "scheduler.h"
@@ -67,6 +68,8 @@ struct lie_job {
   bool cache_checked, capture_checked;
   bool ssd_checked;
   uint64_t ssd_ticket;
+  uint64_t preparation_ticket; /* Owner-only; released before sequence close. */
+  size_t preparation_count;
   uint32_t position;   /* Last validated completed frontier; worker only. */
   uint64_t trace_id;   /* Immutable admission identity, independent of slot reuse. */
   bool executing;      /* Protected by owner gate; cancellation observation. */
@@ -96,6 +99,9 @@ struct lie_core {
   unsigned preparing; /* Bounded admission copies, protected by gate. */
   int wake, notice;
   lie_model *model;
+  lie_preparation_api preparation; /* Optional immutable model capability. */
+  uint32_t preparation_outstanding; /* Provider-reported retained work. */
+  bool preparation_progress_needed; /* Owner-only ticket or FD transition. */
   lie_prefix_cache cache;
   lie_store *store;
   char *ssd_path;
@@ -137,6 +143,11 @@ typedef enum {
   LIE_PREP_READY,
   LIE_PREP_FINISHED
 } lie_prepare_result;
+typedef enum {
+  OWNER_CONTINUE,
+  OWNER_WAIT,
+  OWNER_PROGRESS,
+} lie_owner_transition;
 typedef struct {
   lie_vision_prompt *vision; /* Transferred to admission, then closed. */
   const lie_chat_tool *tools; /* Borrowed from the job's owned request. */
@@ -144,8 +155,12 @@ typedef struct {
 } lie_core_prompt_preparation;
 
 void lie_worker_signal_fd(int fd);
+bool lie_core_owner_wait(lie_core *w, bool profile, uint64_t profile_revision);
 /* The sole owner thread opens, validates and publishes model readiness once. */
 void lie_core_model_admit(lie_core *w, lie_error *error_out);
+lie_status lie_core_validate_kernel_plan(const lie_kernel_plan_info *plan,
+                                         lie_error *error);
+lie_status lie_core_publish_kernel_dispatch(lie_core *w, lie_error *error);
 
 /* One owner-side retirement path; FINISH may release the worker's last ref. */
 void lie_core_set_output_blocked(lie_core *w, lie_job *j, bool value);
@@ -170,17 +185,39 @@ lie_status lie_core_steering_apply(lie_job *j, lie_error *error);
 lie_status lie_core_steering_schedule_apply(lie_job *j, lie_error *error);
 lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
                                         const lie_core_owner_view *info);
+lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
+                                       lie_sequence *sequence,
+                                       lie_vision_prompt **vision,
+                                       const lie_chat_tool *tools,
+                                       size_t tool_count,
+                                       const lie_core_owner_view *info,
+                                       lie_error *error);
 lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
                                            const lie_core_owner_view *info,
                                            lie_core_prompt_preparation *out);
 lie_status lie_core_close_vision_prompt(lie_vision_prompt **vision,
                                         lie_error *error);
-void lie_core_append_close_error(lie_error *error, const lie_error *closed,
-                                 const char *fallback);
+void lie_core_append_lifecycle_error(lie_error *error,
+                                     const lie_error *secondary,
+                                     const char *phase,
+                                     const char *fallback);
 bool lie_core_decode_ready(lie_core *w);
 bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host);
+lie_owner_transition lie_core_owner_finish_capture(
+    lie_core *w, lie_job *j, size_t index, const lie_core_owner_view *wi,
+    lie_host_cpu_probe *host, lie_error *error);
+lie_owner_transition lie_core_owner_restore_cache(
+    lie_core *w, lie_job *j, size_t index, lie_host_cpu_probe *host,
+    lie_error *error, bool *changed);
+void lie_core_schedule_owner_turn(lie_core *w, lie_schedule_mode mode,
+                                  lie_host_cpu_probe *host, bool *progress,
+                                  size_t *present);
 bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
                            lie_error *error);
+void lie_core_prefill_execute(lie_core *w, lie_job *j, size_t index,
+                              size_t add, lie_error *error);
+lie_status lie_core_preparation_release(lie_job *j, lie_error *error);
+void lie_core_preparation_collect(lie_core *w);
 
 bool lie_core_cache_append_text(lie_job *j, const char *text, size_t bytes);
 bool lie_core_cache_render_prompt(lie_core *w, lie_job *j);

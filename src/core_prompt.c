@@ -4,17 +4,19 @@
 #include <stdlib.h>
 #include <string.h>
 
-void lie_core_append_close_error(lie_error *error, const lie_error *closed,
-                                 const char *fallback) {
-  const char *message = closed->message[0] ? closed->message : fallback;
+void lie_core_append_lifecycle_error(lie_error *error,
+                                     const lie_error *secondary,
+                                     const char *phase,
+                                     const char *fallback) {
+  const char *message = secondary->message[0] ? secondary->message : fallback;
   if (!error->message[0]) {
     snprintf(error->message, sizeof(error->message), "%s", message);
     return;
   }
   char earlier[sizeof(error->message)];
   snprintf(earlier, sizeof(earlier), "%s", error->message);
-  snprintf(error->message, sizeof(error->message), "%.110s; close: %.110s",
-           earlier, message);
+  snprintf(error->message, sizeof(error->message), "%.110s; %s: %.110s",
+           earlier, phase, message);
 }
 
 /* Prompt preparation owns the close policy, including admission's hand-off.
@@ -26,7 +28,8 @@ lie_status lie_core_close_vision_prompt(lie_vision_prompt **vision,
   lie_error closed = {0};
   if (lie_vision_prompt_close(vision, &closed) == LIE_OK)
     return LIE_OK;
-  lie_core_append_close_error(error, &closed, "vision_prompt_close_failed");
+  lie_core_append_lifecycle_error(error, &closed, "close",
+                                  "vision_prompt_close_failed");
   return LIE_BACKEND_FAILED;
 }
 

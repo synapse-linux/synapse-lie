@@ -28,31 +28,6 @@ static lie_status open_model(lie_core *w, const lie_model_options *options,
                                 &w->model, error);
 }
 
-static lie_status validate_kernel_plan(const lie_kernel_plan_info *plan,
-                                       lie_error *error) {
-  if (plan->abi_version != LIE_KERNEL_PLAN_ABI ||
-      plan->struct_bytes != sizeof(*plan) ||
-      plan->count > LIE_KERNEL_PLAN_MAX_ENTRIES ||
-      (plan->supported &&
-       (!plan->count || !plan->fingerprint || !plan->provider[0] ||
-        !memchr(plan->provider, 0, sizeof(plan->provider)))) ||
-      (!plan->supported && (plan->count || plan->fingerprint))) {
-    snprintf(error->message, sizeof(error->message),
-             "invalid admitted kernel selection plan");
-    return LIE_BACKEND_FAILED;
-  }
-  if (plan->supported)
-    for (uint32_t i = 0; i < plan->count; ++i)
-      if (!plan->entries[i].name[0] ||
-          !memchr(plan->entries[i].name, 0,
-                  sizeof(plan->entries[i].name))) {
-        snprintf(error->message, sizeof(error->message),
-                 "invalid admitted kernel selection name");
-        return LIE_BACKEND_FAILED;
-      }
-  return LIE_OK;
-}
-
 static lie_status validate_model_info(const lie_core *w,
                                       const lie_model_info *model,
                                       lie_error *error) {
@@ -140,10 +115,11 @@ static lie_status admit_vision(lie_core *w, lie_vision_info *vision,
 }
 
 static lie_status admit_prefix_state(lie_core *w, const lie_mtp_info *mtp,
-                                     bool cache_requested, lie_error *error) {
+                                     bool cache_requested, bool provider_support,
+                                     lie_error *error) {
   if (!cache_requested)
     return LIE_OK;
-  if (!lie_backend_prefix_state_supported()) {
+  if (!provider_support) {
     snprintf(error->message, sizeof(error->message),
              "provider has no component-state support; rebuild with state access or explicitly disable prefix caches");
     return LIE_UNSUPPORTED;
@@ -175,7 +151,8 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
   steering.bank.abi_version = LIE_STEERING_ABI;
   steering.bank.struct_bytes = sizeof(steering.bank);
   lie_steering_settings_init(&steering.defaults, false);
-  steering.prefix_state_supported = lie_backend_prefix_state_supported() != 0;
+  bool provider_prefix_state = lie_backend_prefix_state_supported() != 0;
+  steering.prefix_state_supported = provider_prefix_state;
   bool cache_requested =
       w->options.prefix_cache_bytes || w->options.ssd.directory;
 
@@ -184,10 +161,29 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
     rc = lie_model_get_info(w->model, &model, &error);
   if (rc == LIE_OK)
     rc = validate_model_info(w, &model, &error);
+  if (rc == LIE_OK) {
+    lie_preparation_api api = {.abi_version = LIE_PREPARATION_ABI,
+                               .struct_bytes = sizeof(api), .ready_fd = -1};
+    lie_status available = lie_model_preparation(w->model, &api, &error);
+    if (available == LIE_OK) {
+      if (api.abi_version != LIE_PREPARATION_ABI ||
+          api.struct_bytes != sizeof(api) || api.ready_fd < 0 ||
+          !api.submit || !api.ready || !api.bind || !api.release ||
+          !api.progress) {
+        rc = LIE_BACKEND_FAILED;
+        snprintf(error.message, sizeof(error.message),
+                 "invalid preparation capability");
+      } else {
+        w->preparation = api;
+      }
+    } else if (available != LIE_UNSUPPORTED) {
+      rc = available;
+    }
+  }
   if (rc == LIE_OK)
     rc = lie_model_kernel_plan_snapshot(w->model, &kernel_plan, &error);
   if (rc == LIE_OK)
-    rc = validate_kernel_plan(&kernel_plan, &error);
+    rc = lie_core_validate_kernel_plan(&kernel_plan, &error);
   if (rc == LIE_OK &&
       model.prefill_capacity <
           (w->prefill.capacity_tokens < model.context_tokens
@@ -206,7 +202,8 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
   if (rc == LIE_OK)
     rc = admit_vision(w, &vision, cache_requested, &error);
   if (rc == LIE_OK)
-    rc = admit_prefix_state(w, &mtp, cache_requested, &error);
+    rc = admit_prefix_state(w, &mtp, cache_requested, provider_prefix_state,
+                            &error);
   if (rc == LIE_OK && w->options.ssd.directory) {
     lie_state_identity identity;
     uint64_t domain = 0;

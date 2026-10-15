@@ -451,6 +451,9 @@ selected variant and fallback reason. The synthetic `kda.qkv.group` entry has
 role `UINT32_MAX` and no single storage type; its three constituent entries
 carry the actual Q/K/V types. Numeric role, variant and reason IDs are scoped
 to `provider`. The fingerprint hashes these selections, not model bytes or counters.
+At admission every supported entry has zero `dispatch_count` and zero
+`observed_route_mask`; no request has run on the newly opened model. The core
+refuses stale or incomplete launcher observations.
 `compiled` means the selected implementation is present; the generic fallback
 is present even when the specialized route was not requested. `dispatch_count`
 counts successful host launcher returns for a role and phase, and
@@ -1007,6 +1010,23 @@ synthetic tensors; actual GPU continuation remains pending.
 encoded bytes are borrowed, lengths are exact, and BF16 output is caller-owned.
 There is no allocation or device dependency; overlap and nonfinite input are
 rejected before output mutation. Existing inference/state contracts are unchanged.
+The same ABI now also exposes exact BF16/IQ4_NL row-byte sizing and expansion
+to caller-owned F32 for physical row preparation. `lie/row_reader.h` and
+`lie/row_stage.h` define separate C17 ABI 1 contracts: copied row IDs, bounded
+asynchronous file I/O, generation-bound tickets, exact staging keys and a
+borrowed output lifetime that lasts through consumer release. These host
+components do not perform model forward or GPU work. The selected Qwen
+adapter has an opt-in binding to the original-model session, but its local
+build/link check does not establish numerical or performance qualification.
+`lie/preparation.h` ABI 3 is an
+optional model capability. The shared owner validates the table at admission,
+then owns the single ticket's submit, readiness, bind, prefill and release;
+cancelled reads remain accounted until provider progress retires them. The
+Qwen Gufo adapter reports the capability only with `LIE_C17_ROW_READER=ON` and
+an admitted n-gram table; its default build and GLM report unsupported.
+`lie/qwen_ngram.h` and `lie/qwen_preparation.h` hold Qwen-specific physical
+row planning and ticket identity above those generic components. They do not
+change the generic core or the GLM provider contract.
 See [vision upload and resource limits](../development/VISION.md#core-and-reactive-behavior).
 
 The adapter delegates to Gufo Model/Session. **This is permitted for bootstrap,

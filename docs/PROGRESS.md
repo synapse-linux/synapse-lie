@@ -10920,3 +10920,24 @@ point. The same failure was reproduced from the unchanged branch source before
 the new module was linked. The
 [later parser and steering resolution](#resolved-core-parser-and-steering-test-failures--october-14-2026)
 corrected the fixture expectation; both tests now pass.
+
+
+### 2026-10-15: gate 4 owner boundary, preserved algorithms
+
+The reactive C17 owner split is accepted within the boundary recorded in
+[its delivery report](development/REFACTORING-PHASE4-2026-10-15.md).
+Admission, preparation, cache progression, scheduling/waiting, prefill and
+decode dispatch/validation/publication have explicit source owners. Retirement
+preserves initiating and close/release errors; one owner loop remains.
+
+Focused lifecycle checks passed 11/11 normally and with ASan/UBSan. The final
+original-Q2 corpus outputs and prefill/decode logit hashes match the saved
+reader OFF/ON checkpoint at all four matched frontiers. Historical output
+parity remains false. The preserved historical rate guard and separate core
+CPU observation are reported with their different execution-path limits.
+No numerical repair, precision change or experimental kernel is promoted.
+
+Both .157 windows have complete owned closure and external verification.
+Unfinished tokenizer, client parity, HTTP and provider work stays separate.
+The next delivery is shared client/lifecycle acceptance (3/1/2). Local develop
+integration is authorized at each completed phase; no push is authorized.

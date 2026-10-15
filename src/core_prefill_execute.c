@@ -5,38 +5,36 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static void begin_call(lie_core *w, lie_job *j, bool prefill) {
+static void begin_prefill_call(lie_core *w, lie_job *j) {
     pthread_mutex_lock(&w->gate);
     if (w->dispatch) abort();
     w->dispatch=j; j->executing=true;
-    w->info.executor_phase=prefill?LIE_EXECUTOR_PREFILL:LIE_EXECUTOR_DECODE;
-    if (prefill) ++w->info.prefill_started;
-    else ++w->info.decode_started;
+    w->info.executor_phase=LIE_EXECUTOR_PREFILL;
+    ++w->info.prefill_started;
     pthread_mutex_unlock(&w->gate);
 }
-static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t started,
+static void record_prefill_call(lie_job *j, bool started_ok, uint64_t started,
                         unsigned requested_input,unsigned completed_input,lie_status status) {
     /* Read before taking the metadata gate: gate, token rendering, flow credit
      * stalls and other sessions are not part of these executor-call durations. */
     uint64_t ended=0; bool ended_ok=lie_worker_clock_ns(&ended);
     pthread_mutex_lock(&j->gate);
-    uint64_t *total=prefill?&j->info.prefill_ns:&j->info.decode_ns;
+    uint64_t *total=&j->info.prefill_ns;
     if (!started_ok || !ended_ok || ended<started || ended-started>UINT64_MAX-*total)
         j->info.timing_valid=false;
     else *total+=ended-started;
-    if (prefill) { ++j->info.prefill_calls; j->info.prefill_tokens+=completed_input; }
-    else ++j->info.decode_calls;
+    ++j->info.prefill_calls;
+    j->info.prefill_tokens+=completed_input;
     pthread_mutex_unlock(&j->gate);
     lie_core *w=j->owner;
     pthread_mutex_lock(&w->gate);
     if (w->dispatch!=j) abort();
-    if (prefill) ++w->info.prefill_returned;
-    else ++w->info.decode_returned;
-    lie_throughput_record(prefill?&w->throughput.prefill:&w->throughput.decode,
+    ++w->info.prefill_returned;
+    lie_throughput_record(&w->throughput.prefill,
                           completed_input,
                           started_ok&&ended_ok&&ended>=started?ended-started:0,
                           started_ok&&ended_ok&&ended>=started,status!=LIE_OK);
-    if (w->diagnostics.enabled && prefill) {
+    if (w->diagnostics.enabled) {
         lie_diagnostics_info *d=&w->diagnostics;
         bool valid=started_ok&&ended_ok&&ended>=started;
         uint64_t duration=valid?ended-started:0;
@@ -53,7 +51,7 @@ static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t star
         d->last_prefill_cached=j->info.cached_tokens;d->last_prefill_chunk=j->prefill.chunk_tokens;
         if(!valid)d->valid=false;
     }
-    lie_worker_trace_job_locked(w,j,prefill?LIE_TRACE_PREFILL_END:LIE_TRACE_DECODE_END,status,
+    lie_worker_trace_job_locked(w,j,LIE_TRACE_PREFILL_END,status,
                       j->position+completed_input,completed_input,
                       started_ok&&ended_ok&&ended>=started?ended-started:0,
                       started_ok&&ended_ok&&ended>=started);
@@ -62,7 +60,7 @@ static void record_call(lie_job *j, bool prefill, bool started_ok, uint64_t star
 }
 static lie_status dispatch_prefill_call(lie_core *w, lie_job *j, size_t add,
                                        lie_error *error) {
-  begin_call(w, j, true);
+  begin_prefill_call(w, j);
   pthread_mutex_lock(&w->gate);
   lie_worker_trace_job_locked(w, j, LIE_TRACE_PREFILL_BEGIN, LIE_OK,
                               j->position, (uint32_t)add, 0, true);
@@ -72,8 +70,17 @@ static lie_status dispatch_prefill_call(lie_core *w, lie_job *j, size_t add,
   bool started_ok = lie_worker_clock_ns(&started);
   lie_status rc =
       lie_sequence_prefill(j->sequence, j->prompt, j->fed + add, error);
-  record_call(j, true, started_ok, started, (unsigned)add,
+  record_prefill_call(j, started_ok, started, (unsigned)add,
               rc == LIE_OK ? (unsigned)add : 0, rc);
+  lie_error release_error = {0};
+  if (lie_core_preparation_release(j, &release_error) != LIE_OK) {
+    if (rc == LIE_CANCELLED && !error->message[0])
+      snprintf(error->message, sizeof(error->message), "cancelled");
+    lie_core_append_lifecycle_error(error, &release_error,
+                                    "preparation release",
+                                    "prefill_preparation_release_failed");
+    rc = LIE_BACKEND_FAILED;
+  }
   lie_worker_publish_attention_dispatch(w);
   return rc;
 }
@@ -135,22 +142,8 @@ static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
   }
 }
 
-/* Called only for a prepared job with remaining input, by the worker owner. */
-bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
-                           lie_error *error) {
-  size_t add = j->tokens - j->fed;
-  if (add > j->prefill.chunk_tokens)
-    add = j->prefill.chunk_tokens;
-  uint64_t boundary = lie_core_steering_boundary(j);
-  if (boundary - j->fed < add)
-    add = (size_t)(boundary - j->fed);
-  if (w->options.cache_policy.enabled) {
-    if (j->checkpoint > j->fed && j->checkpoint - j->fed < add)
-      add = j->checkpoint - j->fed;
-    if (j->next_continued > j->fed && j->next_continued - j->fed < add)
-      add = j->next_continued - j->fed;
-  }
+void lie_core_prefill_execute(lie_core *w, lie_job *j, size_t index,
+                              size_t add, lie_error *error) {
   lie_status rc = dispatch_prefill_call(w, j, add, error);
   complete_prefill_call(w, j, index, add, rc, error);
-  return true;
 }
