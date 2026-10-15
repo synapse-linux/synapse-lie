@@ -2,6 +2,26 @@
 
 # Development progress
 
+## GLM session responsibilities separated without arithmetic changes — October 15, 2026
+
+Matrix selection, single-token decode, batched prefill and speculative
+checkpoint/predict/verify now have private C17 translation units. One session
+source list serves the product executor and both host fixtures in root and
+standalone builds. All 57 function bodies preserve tokens except private
+symbol names/linkage; seven state/public/catalog contracts remain unchanged.
+The selected numerical profile stays `6cf90bec4ae8`; no tuning, policy or
+precision changes were imported from protected work.
+
+Two lifetime/batch-graph checks pass normally, with ASan/UBSan and in the
+standalone sanitizer composition. The first standalone invocation omitted the
+established LeakSanitizer ptrace exclusion and failed exit8; its receipt remains,
+and the same checks passed with `detect_leaks=0`. Bench and server both link;
+30 executor archive symbols have one definition each. All 68 protected pending
+paths remain unchanged. The [checkpoint](development/validation/refactor-glm-session-split-2026-10-15.json)
+records source and command identities. Original-model preservation and the
+performance guard remain at whole-delivery acceptance. This is 5a.1 source
+verification, not a completed phase, develop merge or Gufo retirement.
+
 ## Generic KVC storage and Qwen codec have separate owners — October 15, 2026
 
 The generic `lie_kvc` archive now contains only envelope framing. Qwen payload

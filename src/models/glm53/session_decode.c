@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MIT */
-/* Included in the C17 session. Shapes/ownership remain LIE's contracts. */
-static lie_status decode_heads(lie_glm53_session *s,unsigned layer,
+#include "session_ops.h"
+
+#if LIE_GLM53_BATCH_PREFILL
+lie_status lie_glm53_session_decode_heads(lie_glm53_session *s,unsigned layer,
     lie_glm53_role role,buffer *out,const buffer *input,lie_error *e) {
     unsigned k=role==LIE_GLM53_ATTN_K_B?256:512,m=role==LIE_GLM53_ATTN_K_B?512:256;
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
@@ -20,7 +22,7 @@ static lie_status decode_heads(lie_glm53_session *s,unsigned layer,
 #endif
 }
 #if LIE_GLM53_FUSED_DECODE && LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE
-static lie_status decode_experts(lie_glm53_session *s,unsigned layer,lie_error *e) {
+lie_status lie_glm53_session_decode_experts(lie_glm53_session *s,unsigned layer,lie_error *e) {
     const lie_glm53_role roles[]={LIE_GLM53_FFN_GATE_EXPS,
         LIE_GLM53_FFN_UP_EXPS,LIE_GLM53_FFN_DOWN_EXPS};
     const buffer *weights[3];
@@ -38,4 +40,5 @@ static lie_status decode_experts(lie_glm53_session *s,unsigned layer,lie_error *
         observed_matrix(s,roles[i],GLM53_LAUNCH_DECODE_EXPERTS,launched);
     return launched;
 }
+#endif
 #endif

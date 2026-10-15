@@ -3,7 +3,8 @@
 
 The optional [GLM53 integration](docs/GLM53-CORE-INTEGRATION.md) builds both
 `synapse-lie-bench` and `synapse-lie-server` against the current C17 core.
-Its numerical profile remains opt-in. A bounded original-weight C1 and Chat
+Its C17 session separates matrix routing, prefill, decode and MTP; both
+clients link the same executor. Its numerical profile remains opt-in. A bounded original-weight C1 and Chat
 HTTP witness passed; broader model quality and performance qualification
 remain open.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)

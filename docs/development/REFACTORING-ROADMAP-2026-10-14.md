@@ -432,16 +432,22 @@ focused checks, original-model qualification and merge status remain distinct.
   path before claiming vision completion; its model/fixture is not established
   by the existing Terminal Bench runs. Keep N2's historical causal question
   separate from this required resource/error handling.
-- **5a.1 — local code / qualification pending:** GLM `session.c` has pending
-  extraction into `session_prefill.c`, `session_decode.c`, `session_matrix.c`,
-  `session_mtp.c` and `session_ops.h`. Preserve dispatch, math, accumulation and
-  error order. Exit: one definition per operation, unchanged selected paths,
-  successful focused checks and original-model phase-end guard.
-  Remaining: compare the pending session split with the integrated selected GLM
-  source, preserve existing prefill/decode/MTP calls and error order, and update
-  root plus standalone source lists together. Check one definition per operation
-  and both clients' linkage. Retain original-model validation at the completed
-  delivery boundary; do not promote any previously rejected tuning option.
+- **5a.1 — source verified / integration pending:** GLM session operations now
+  have separate C17 owners in `session_prefill.c`, `session_decode.c`,
+  `session_matrix.c`, `session_mtp.c` and private `session_ops.h`.
+  All 57 function bodies/signatures preserve tokens modulo private operation
+  names and linkage; seven public/state/catalog contracts remain byte-identical.
+  The root and standalone builds share one six-source session list; numerical
+  profile and compile guards are unchanged. Two lifetime/batch-graph tests pass
+  in normal, ASan/UBSan and standalone sanitizer compositions, and both product
+  clients link the same executor. The archive has one definition per operation.
+  All 68 protected pending-source paths remain unchanged. The
+  [checkpoint](validation/refactor-glm-session-split-2026-10-15.json) retains
+  source proofs, actual exits and the standalone LeakSanitizer setup failure.
+  Remaining: original GLM selected-path preservation and phase-end performance
+  guard at the completed delivery boundary, then integration. Reuse the focused
+  checks unless affected source changes. No algorithm/tuning option was changed;
+  a source split is not new numerical qualification or Qwen Gufo retirement.
 - **5a.2 — open:** transfer remaining Qwen projection, attention, indexer,
   recurrent and expert calls to owned HIP/CUDA interfaces, preserving the
   selected algorithms and reduction order. Model C code owns topology and

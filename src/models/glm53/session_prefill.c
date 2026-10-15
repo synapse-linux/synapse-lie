@@ -1,7 +1,13 @@
 /* SPDX-License-Identifier: MIT */
-/* Included in the C17 session translation unit. A block is evaluated layer by
- * layer over every token, with a single persistent frontier per KDA/DSA layer.
- * No GPU work, weights, profiles or admission is performed by host planning. */
+/* Batched numerical prefill for the C17 GLM session. A block is evaluated
+ * layer by layer over every token, with one persistent KDA/DSA frontier. */
+#include "session_ops.h"
+#include "phase_policy.h"
+#include <math.h>
+#include <stdatomic.h>
+#include <stdio.h>
+#include <string.h>
+#if LIE_GLM53_BATCH_PREFILL
 static lie_status batch_matrix(lie_glm53_session *s,unsigned layer,
     lie_glm53_role role,buffer *out,const buffer *x,uint32_t tokens,
     int routed,int unique,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
@@ -145,7 +151,7 @@ static lie_status batch_heads(lie_glm53_session *s,unsigned layer,lie_glm53_role
 }
 #define BD(call) do {lie_status bs=(call);if(bs!=LIE_OK)return bs;} while(0)
 #define BM(role,out,x) batch_matrix(s,layer,(role),b[(out)],b[(x)],n,0,0,NULL,e)
-static lie_status mtp_prime_batch(lie_glm53_session *s,uint32_t position,
+lie_status lie_glm53_session_mtp_prime_batch(lie_glm53_session *s,uint32_t position,
     uint32_t n,lie_error *e) {
     buffer **b=s->batch;
     lie_status status=lie_glm53_gpu_embedding_batch(s->gpu,b[GB_COLLAPSED],
@@ -427,7 +433,7 @@ static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_e
 }
 #undef BM
 #undef BD
-static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
+lie_status lie_glm53_session_prefill_batch(lie_glm53_session *s,const int32_t *tokens,
     size_t count,float *logits,float *mtp_position_logits,
     int32_t *mtp_position_ids,float *mtp_target_hidden,
     int prime_predictor,lie_error *e) {
@@ -462,7 +468,7 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
                 s->mtp_pending_hidden,4096*sizeof(float),e);
             if(status==LIE_OK)status=lie_glm53_gpu_scope_begin(s->gpu,e);
             int pending_scope=status==LIE_OK;
-            if(status==LIE_OK)status=mtp_prime_batch(s,s->mtp_position,1,e);
+            if(status==LIE_OK)status=lie_glm53_session_mtp_prime_batch(s,s->mtp_position,1,e);
             if(pending_scope) {
                 lie_status drained=lie_glm53_gpu_scope_end(s->gpu,
                     status==LIE_OK?e:NULL);
@@ -529,7 +535,7 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
             status=lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
                 s->global[LIE_GLM53_OUTPUT_NORM],4096,1e-5f,e);
         if(status==LIE_OK && last && !capture_mtp)
-            status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
+            status=lie_glm53_session_matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
                 s->logits,s->norm,0,e);
         if(status==LIE_OK && prime_predictor)
             status=lie_glm53_gpu_hc_batch(s->gpu,GLM_HC_MEAN_BATCH,
@@ -544,7 +550,7 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
                 s->mtp_carry,s->mtp_pending_hidden,4096,n,e);
         const uint32_t prime_count=last && n?n-1:n;
         if(status==LIE_OK && prime_predictor && prime_count)
-            status=mtp_prime_batch(s,s->mtp_position,prime_count,e);
+            status=lie_glm53_session_mtp_prime_batch(s,s->mtp_position,prime_count,e);
         if(status==LIE_OK && prime_predictor) {
             s->mtp_position+=prime_count;
             s->mtp_pending_valid=last;
@@ -575,7 +581,7 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
             else
 #endif
             for(uint32_t i=0;status==LIE_OK && i<n;++i)
-                status=matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
+                status=lie_glm53_session_matrix(s,LIE_GLM53_GLOBAL_LAYER,LIE_GLM53_OUTPUT,
                     s->mtp_logits_rows[i],s->mtp_hidden_rows[i],0,e);
         }
         if(status==LIE_OK && last && mtp_position_ids)
@@ -641,3 +647,4 @@ static lie_status prefill_batch(lie_glm53_session *s,const int32_t *tokens,
     s->position=position;
     return LIE_OK;
 }
+#endif /* LIE_GLM53_BATCH_PREFILL */
