@@ -9,6 +9,12 @@ HTTP witness passed; broader model quality and performance qualification
 remain open.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)
 tracks the remaining common engine, HTTP, state and numerical-selection work.
+The C17 Qwen text tokenizer owns vocabulary, byte-BPE, literal prompt segments,
+token text and stop/control metadata. It shares ranked BPE with GLM and is
+selected by default in new ICU/native-chat configurations. The original-model
+text/tool-history, reasoning-close and MTP comparison preserves bench/server
+IDs and finish behavior. Vision preparation and private Gufo Model/Session
+ownership remain transitional; this is not complete Gufo retirement.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

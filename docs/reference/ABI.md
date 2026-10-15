@@ -7,7 +7,9 @@ prompt encoding consumes the existing literal/framing segment plan without
 adding BOS/EOS. Refusal or insufficient output capacity publishes no partial
 output. The native text selection also supplies reasoning/DRY token views;
 vision Prepare and private Gufo Model/Session uses remain transitional.
-It is diagnostic and default OFF pending original-model delivery acceptance.
+With ICU and the native chat renderer enabled, new configurations select it
+by default after the recorded original text/reasoning/MTP comparison. The OFF
+override retains the diagnostic reference. Vision tokenization is not retired.
 
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass

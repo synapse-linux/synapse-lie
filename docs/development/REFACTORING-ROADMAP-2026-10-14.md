@@ -443,12 +443,12 @@ focused checks, original-model qualification and merge status remain distinct.
 
 ### 6 / 7 — Gufo retirement and build contracts
 
-- **6.1 — text path implemented / original-model qualification pending:**
+- **6.1 — original text path qualified / full retirement partial:**
   C17 owns copied Qwen vocabulary/merges, NFC and byte-preserving splitting,
   raw/literal prompt encoding, stop/control metadata and token text. Qwen and
   GLM share one ranked byte-BPE implementation and build target. The optional
   native product selection routes text/reasoning/DRY callers through C17;
-  default remains OFF pending delivery acceptance. Final normal and sanitizer
+  default is ON in new ICU/native-chat configurations; diagnostic OFF remains. Final normal and sanitizer
   checks pass, including the pristine oracle on all248,320 original vocabulary
   entries, Unicode/tool history, malformed byte tails, literal markers and
   DRY breakers. See the [checkpoint](validation/refactor-tokenizer-owner-2026-10-15.json).
@@ -460,9 +460,10 @@ focused checks, original-model qualification and merge status remain distinct.
   boundaries. Exit: full supported request paths use the owned tokenizer and
   sampler with matching history/RNG/output decisions; remove delegation only
   for qualified paths. Existing bounded oracles are retained, not generalized.
-  Remaining: run the bounded saved-OFF/native-ON original-model text/reasoning/
-  MTP client comparison, then the delivery-end historical Q2 guard before
-  promotion/local merge. Vision Prepare still uses the upstream tokenizer;
+  Original saved-OFF/native-ON bench/server comparisons pass for tool/literal
+  history (365 IDs), forced reasoning close (70 IDs,3 forced tokens), and MTP
+  (30 IDs,23 drafted/23 accepted). All69 hashes and external closure verify.
+  Remaining: the delivery-end historical Q2 guard and local integration. Vision Prepare still uses the upstream tokenizer;
   private Model/Session internals remain under6.2. Image boundaries and
   remaining sampling state/RNG delegation are not qualified by the text oracle.
   Enable owned paths only with their exact oracle coverage and explicit refusal

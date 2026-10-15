@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.tokenizer-text-owner.v1",
-  "status": "host-qualified-original-model-pending",
+  "status": "original-text-path-qualified-delivery-guard-pending",
   "base_commit": "0c2cd282d7302ad8994c28ca84c922a4a856033b",
   "source_files": {
     "CMakeLists.txt": "8b328929c1233ff3cf467988665a4d5a8347979d2ba9bb04bad7224d25f03365",
@@ -77,6 +77,16 @@
       "path": "evidence/refactor-tokenizer-owner-20261015/build-product-catalog/result.json",
       "sha256": "9ca0e3fbdde06270890ebd45161bbc6c010940084900a9824c5b425012e4f130",
       "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/configure-default-selection/result.json",
+      "sha256": "e38c7abe3e5a93805e453c9061dda529e1d77bde68ac888286e3b9af8956edfc",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-product-default/result.json",
+      "sha256": "3da58f290dc0f815f878690f57b01dd792ab01b29f894a97b7f4cc8a77aa6fd8",
+      "exit_code": 0
     }
   ],
   "source_review": {
@@ -116,12 +126,11 @@
     "path": "../glm53-matrix-selection-plan/evidence/refactor-qwen-long-tokenizer-q2-20261015-r1/vocab.gguf",
     "sha256": "03d96b462e30fcc2b453d0ec86ad18580d3b48ec7160a5fb415b30e369cdb57f"
   },
-  "default_native_tokenizer": false,
+  "default_native_tokenizer": "ON in new ICU/native-chat configurations; explicit OFF retained for diagnosis",
   "selected_diagnostic_product_native_tokenizer": true,
   "remaining": [
-    "Original-model OFF/native-ON bench/HTTP text/reasoning/MTP qualification",
     "Delivery-end unchanged historical Q2 corpus guard and accepted local merge",
-    "Vision Prepare tokenization and private Gufo Model/Session ownership"
+    "Vision Prepare tokenization, private Gufo Model/Session, remaining sampling ownership (6.1/6.2/6.3)"
   ],
   "performance_claim": false,
   "task_quality_claim": false,
@@ -157,5 +166,75 @@
     "strong_sha256": "2ab0e3ab9a380580d30a7bb380490eb3539da86533f833ecbaa7c3090ca3aec1",
     "release_sha256": "9774fe20676c23efea4e4b6154151b3cbe164cae5e8ddf06164b0cf37a628b67"
   },
-  "catalog_reconciliation": "Catalog byte extents now reuse the existing general file-reader format geometry. This removes a duplicate six-format subset that refused the original mixed Q2 model. Numerical binder support and selection are unchanged."
+  "catalog_reconciliation": "Catalog byte extents now reuse the existing general file-reader format geometry. This removes a duplicate six-format subset that refused the original mixed Q2 model. Numerical binder support and selection are unchanged.",
+  "original_model_r2": {
+    "plan_sha256": "206096b05d79bc5c6c4af5a6eddd93d15412fc9661f797a65c62bcc900544284",
+    "source_commit": "2581c0415cf524cb47f47c5b047d0a0868357a39",
+    "runner_exit_code": 0,
+    "independent_review_exit_code": 0,
+    "collection_verified_artifacts": 69,
+    "external_closure_passed": true,
+    "strong_sha256": "9b47995a1f3243ad539277e032d6cbfe3efc5ca16fde544dc5e901354d1e4581",
+    "release_sha256": "bfd6893c7b23aaaa93d1a9e712361ebed32e36ca534ebfe51b00b34867bd80e7",
+    "cases": [
+      {
+        "case": "qwen-literal-tools",
+        "prompt_tokens": 365,
+        "output_tokens": [
+          1
+        ],
+        "tokenizer_off_control_ids_finish_counts_preserved": true,
+        "ids_finish_counts_retirement_match": true
+      },
+      {
+        "case": "qwen-reasoning-close",
+        "prompt_tokens": 70,
+        "output_tokens": [
+          32
+        ],
+        "tokenizer_off_control_ids_finish_counts_preserved": true,
+        "requested_reasoning_budget": 8,
+        "ids_finish_counts_retirement_match": true
+      },
+      {
+        "case": "qwen-native-mtp",
+        "prompt_tokens": 30,
+        "output_tokens": [
+          32
+        ],
+        "tokenizer_off_control_ids_finish_counts_preserved": true,
+        "ids_finish_counts_retirement_match": true
+      }
+    ],
+    "forced_reasoning_tokens_observed": 3,
+    "mtp_drafted_tokens": 23,
+    "mtp_accepted_tokens": 23,
+    "task_quality_assessed": false,
+    "performance_assessed": false,
+    "external_attempt1": "Preserved exit1 on TIME_WAIT; unchanged checker later passed without inference replay."
+  },
+  "original_receipts": [
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/window-plan.json",
+      "sha256": "206096b05d79bc5c6c4af5a6eddd93d15412fc9661f797a65c62bcc900544284"
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/external-check.json",
+      "sha256": "46bfc9bc8f90d3540f0e2ae127da05f474c96685eba7d44c0678cd2f2b75c59d"
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/external-check-attempt1.json",
+      "sha256": "1c858e8a89aa2adb0b0683bd95a04e8048e244f14724b3f0a9513264bcd5478c"
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/collection.json",
+      "sha256": "08e8d7dc86cdef407b382f5bc3fed87ffa6eab2afd01884f16f4d9b64bfd774d"
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/model-r2/collected/independent-review.json",
+      "sha256": "dc454517c039070d3803f06192effa5dba88fd7903d86861962b677b604b7364"
+    }
+  ],
+  "new_configuration_default_verified": true,
+  "default_selection_changes_qualified_binary": false
 }

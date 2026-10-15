@@ -2,6 +2,22 @@
 
 # Development progress
 
+## October 15 — original C17 text tokenizer comparison passes
+
+Frozen plan206096b0 on2581c041 passes saved-OFF/native-ON bench and native-ON
+HTTP comparisons for literal/tool history (365 physical IDs), forced reasoning
+close (70 IDs,3 forced tokens), and MTP (30 IDs,23 drafted/23 accepted). Complete
+prompt/output IDs, finish, counters and retirement match. Independent review,
+69 collected hashes and external closure pass. Strong9b47995a; releasebfd6893c.
+The first external bind failure remains as TIME_WAIT evidence; only the
+unchanged verifier was retried. No task-quality or performance claim follows.
+
+New ICU/native-chat configurations now select the C17 text tokenizer by default;
+the existing OFF override remains diagnostic. The whole text delivery still
+needs its single historical-reference Q2 guard and local develop integration.
+Full6.1, Gufo Model/Session/vision retirement and the nine remaining stable
+roadmap items remain open. No mathematical kernel or sampling policy changed.
+
 ## October 15 — C17 tokenizer text ownership, qualification in progress
 
 Qwen vocabulary/merges, byte/NFC splitting, raw/literal prompt encoding,
