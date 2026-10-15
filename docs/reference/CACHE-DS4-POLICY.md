@@ -1,6 +1,6 @@
 # DS4 cache policy in the shared core
 
-Implementation checkpoint, 2026-10-02. This is C17 policy shared by HTTP,
+Implementation checkpoint, 2026-10-15. This is C17 policy shared by HTTP,
 `--suite core` and future clients. The numerical executor remains the explicit
 Gufo adapter. The historical native files described here are not DS4 KVC.
 The default runtime now selects the [DS4 payload binding](KVC.md#runtime-payload-and-ssd-binding),
@@ -22,14 +22,14 @@ GPU reports qualify their recorded builds, not this new policy automatically.
 | Reactive operation | One device owner and one SSD worker; a row awaiting checkpoint I/O yields while eligible peers continue |
 
 The policy defaults follow the reviewed official
-[ds4_kvstore.c](https://github.com/antirez/ds4/blob/main/ds4_kvstore.c)
+[ds4_kvstore.c](https://github.com/antirez/ds4/blob/fc80bd695da76ee14bcb86820bf900a5cdfda806/ds4_kvstore.c)
 contract: minimum 512 tokens, cold maximum 30000, continued interval 10000,
 boundary trim 32 and alignment 2048. The aligned continued interval is 10240.
 Utility is `(1 + decayed_hits) * tokens / stored_bytes`, with factor 2 for
 cold/evict/shutdown anchors. A superseded continued checkpoint has factor
 `0.05 + 0.45 * h / (h + 1)`, where `h` is the decayed hit count. Text keys and
 visible-key kind must match; a larger-context incoming checkpoint does not
-supersede a smaller, more widely reusable SSD checkpoint. Logical file bytes
+supersede a smaller, more widely reusable checkpoint in either tier. Logical file bytes
 score SSD entries, while both logical and allocated bytes enforce disk quota.
 
 LIE uses bounded recoverable allocation failures and its existing asynchronous
@@ -74,8 +74,12 @@ Both the server and `synapse-lie-bench --suite core` accept:
 --cache-align-tokens 2048
 ```
 
-Zero continued interval disables periodic captures; zero cold maximum leaves
-the cold length uncapped. Zero trim/alignment disables that boundary adjustment.
+Zero continued interval disables periodic captures; zero cold maximum disables
+the cold waypoint. Cold eligibility uses the entire prompt length; an overlong
+prompt is not capped to create a cold checkpoint. A valid stable chat anchor
+is exact, without additional trim/alignment. Those adjustments apply only to
+the full-prompt fallback. These changes replace the former uncapped-zero and
+trimmed-anchor behavior. Zero trim/alignment disables that boundary adjustment.
 Policy selection does not enable a zero-budget RAM pool or an unconfigured SSD
 store. With both tiers disabled, the core skips prompt rendering and checkpoint
 splits entirely. Text keys are bounded to 8 MiB and extension trailers to 1 MiB, with
@@ -179,3 +183,19 @@ qualification; emitting LIE tensors under a KVC header would be incompatible.
 Neither this policy nor DS4's store adds a high-ratio active Qwen KV codec.
 The existing lossless packing benefit gate and F16/F32 model representation
 remain described in [STATE.md](STATE.md).
+
+## Policy ownership and evolution
+
+The common C17 core selects capture frontiers in `src/cache_policy.c`, using
+the model provider only to locate a chat anchor in physical token history.
+`src/retention.c` supplies the versioned, immutable default utility rules,
+superseded-prefix relation and victim comparator to both `src/prefix_cache.c`
+and `src/store.c`. A pinned/protected entry never becomes a victim because of
+its score. Allocation, storage accounting and durable I/O stay with each tier.
+
+This is retention priority for reusable work, not an agent identity or queue
+priority. Stable context may include system/tool scaffolding and static user
+turns preceding the first assistant; it is not an arbitrary higher weight for
+every system token. Future weighting belongs in the typed retention rules,
+with separate policy qualification, without new branches in HTTP or kernels.
+No model mathematics, kernel selection or persistent record layout changes.

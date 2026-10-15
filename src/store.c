@@ -151,21 +151,27 @@ static bool reserve_disk(lie_store *s,uint64_t bytes,unsigned *slot,bool *contin
     uint64_t allocated=((bytes+s->block_bytes-1)/s->block_bytes)*s->block_bytes;
     if(bytes>s->info.quota_bytes||allocated>s->info.quota_bytes)return false;
     const lie_state_layout *layout=s->state?lie_state_description(s->state):NULL;
-    for(;;){uint64_t used=0,blocks=0;unsigned free_slot=s->capacity,oldest=s->capacity;double score=0;
+    for(;;){uint64_t used=0,blocks=0;unsigned free_slot=s->capacity,oldest=s->capacity;lie_retention_rank selected={0};
+        const uint64_t now=lie_cache_now();
         for(unsigned i=0;i<s->capacity;++i){entry *e=&s->entries[i];if(!e->name[0]){free_slot=i;continue;}
             used+=e->bytes;blocks+=e->allocated;
-            uint64_t cost=e->bytes;
             bool superseded=false;
-            if(layout&&!memcmp(e->scope,s->scope,32)&&layout->context_tokens<=e->context&&(e->metadata.flags&6u)==(s->metadata.flags&6u)){
-                if(s->metadata.text_bytes&&e->metadata.text_bytes)
-                    superseded=e->metadata.text_bytes<s->metadata.text_bytes&&!memcmp(e->metadata.text,s->metadata.text,e->metadata.text_bytes);
-                else if(!s->metadata.text_bytes&&!e->metadata.text_bytes&&e->tokens<layout->token_count){char key[69]={0};if(lie_state_scoped_prefix_key(&s->identity,lie_state_tokens(s->state),e->tokens,s->scope,key)){
-                    superseded=!strcmp(key,e->token_key);}}
+            if(layout){
+                bool physical_prefix=false;
+                bool same_scope=!memcmp(e->scope,s->scope,32);
+                if(same_scope&&!s->metadata.text_bytes&&!e->metadata.text_bytes&&e->tokens<layout->token_count){
+                    char key[65]={0};
+                    physical_prefix=lie_state_scoped_prefix_key(&s->identity,lie_state_tokens(s->state),e->tokens,s->scope,key)&&
+                                    !strcmp(key,e->token_key);
+                }
+                superseded=lie_retention_supersedes(same_scope,e->context,layout->context_tokens,
+                    &e->metadata,&s->metadata,physical_prefix);
             }
             if(superseded&&continued)*continued=true;
-            double value=lie_retention_score(&e->utility,lie_cache_now(),e->tokens,cost,superseded);
-            if(i!=protected_slot&&i!=prompt_slot&&(oldest==s->capacity||(LIE_CACHE_UTILITY?(value<score||(value==score&&e->age<s->entries[oldest].age)):
-                                                                      e->age<s->entries[oldest].age))){oldest=i;score=value;}}
+            lie_retention_rank candidate=lie_retention_rank_entry(&e->utility,now,e->tokens,e->bytes,
+                superseded,e->age,i==protected_slot||i==prompt_slot);
+            if(lie_retention_precedes(candidate,selected)){oldest=i;selected=candidate;}
+        }
         if(free_slot==s->capacity&&grow(s))free_slot=s->capacity/2;
         if(free_slot<s->capacity&&used<=s->info.quota_bytes-bytes&&blocks<=s->info.quota_bytes-allocated){*slot=free_slot;return true;}
         if(oldest==s->capacity||!remove_entry(s,oldest))return false;

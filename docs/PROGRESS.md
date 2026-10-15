@@ -17732,3 +17732,19 @@ accepted gate-4 merge `5a26a8de`. No develop merge, GPU job, benchmark or push
 occurred for this partial 1/2/3 checkpoint. Next is the remaining HTTP contract
 and lifecycle coverage review, then NUL-contract reconciliation and matched
 bench/server normalization/parity, with no numerical algorithm changes.
+
+### Shared KV retention policy, October15 — implementation awaiting GPU checks
+
+The owner requested stable-context retention priority following official
+antirez, excluding the personal fork. The prior resident C1 segment is merged
+locally as `9a313ab3`. New5.1 work centralizes cold-checkpoint selection and
+immutable versioned utility rules, prefix dominance and protected-victim
+ranking in C17. RAM/SSD share those decisions; slot/queue priority is separate.
+Exact anchors, full-prompt cold eligibility and zero disabling cold capture
+replace the documented policy gaps. No numerical/kernel or persisted layout
+changes. Six focused normal and ASan/UBSan tests pass, including both native
+and synthetic-KVC pressure/restart fixtures (`detect_leaks=0`; no LSan claim).
+Evidence: `evidence/refactor-kv-policy-20261015/`. Two early failed build attempts
+and stale-executable test runs are retained and explicitly excluded from
+qualification. Original Qwen stable-prefix and end-of-segment historical
+2/4/6/8K qualification remain pending; no speedup or full upstream parity claim.

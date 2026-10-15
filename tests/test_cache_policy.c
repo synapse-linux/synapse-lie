@@ -2,6 +2,7 @@
 /* Policy/serialization/reactive fixtures only. NOT-INFERENCE. */
 #include "lie/core.h"
 #include "../src/retention.h"
+#include "../src/worker_internal.h"
 #include "../src/state_codec.h"
 #include "fake_executor.h"
 #include <assert.h>
@@ -138,6 +139,75 @@ static void literal_prefix_controls(void){
     fake_tokenizer_controls(false);fake_tokenizer_merge(false);
     puts("Literal suffix, bidirectional control mismatch and partial BPE RAM/SSD rebasing PASS (NOT-INFERENCE)");
 }
+static void checkpoint_policy(void){
+    lie_cache_policy p;lie_cache_policy_init(&p);
+    assert(lie_cache_cold_checkpoint(&p,8192,3001)==3001); /* Exact, unaligned anchor. */
+    assert(lie_cache_cold_checkpoint(&p,8192,0)==6144); /* Only fallback is trimmed. */
+    assert(lie_cache_cold_checkpoint(&p,8192,511)==6144);
+    assert(lie_cache_cold_checkpoint(&p,8192,8192)==6144);
+    assert(lie_cache_cold_checkpoint(&p,8192,SIZE_MAX)==6144);
+    assert(!lie_cache_cold_checkpoint(&p,511,0));
+    assert(lie_cache_cold_checkpoint(&p,30000,3001)==3001);
+    assert(!lie_cache_cold_checkpoint(&p,30001,3001)); /* Full prompt gate. */
+    p.cold_max_tokens=0;assert(!lie_cache_cold_checkpoint(&p,8192,3001));
+    assert(lie_cache_continued_step(&p)==10240); /* Independent capture classes. */
+    p.enabled=false;assert(!lie_cache_cold_checkpoint(&p,8192,3001));
+    /* The shared core calls this policy; warm reuse, images and no storage
+     * never request another cold waypoint. No model inference in this fixture. */
+    lie_core w={0};lie_core_options_init(&w.options);w.options.prefix_cache_bytes=1024;
+    w.options.cache_policy=(lie_cache_policy){.enabled=true,.min_tokens=4,.cold_max_tokens=12,
+        .boundary_trim_tokens=2,.boundary_align_tokens=4,.continued_interval_tokens=4};
+    lie_job j={0};j.tokens=12;j.prefill.chunk_tokens=4;j.request.kind=LIE_INPUT_MESSAGES;
+    fake_chat_anchor(5);lie_core_cache_checkpoint_targets(&w,&j);
+    assert(j.checkpoint==5&&j.next_continued==4);
+    j.fed=4;j.position=4;lie_core_cache_checkpoint_targets(&w,&j);
+    assert(!j.checkpoint&&j.next_continued==8);
+    j.fed=j.position=0;j.request.image_count=1;lie_core_cache_checkpoint_targets(&w,&j);
+    assert(!j.checkpoint);
+    j.request.image_count=0;w.options.cache_policy.cold_max_tokens=0;
+    lie_core_cache_checkpoint_targets(&w,&j);assert(!j.checkpoint&&j.next_continued==4);
+    w.options.prefix_cache_bytes=0;lie_core_cache_checkpoint_targets(&w,&j);
+    assert(!j.checkpoint&&!j.next_continued);fake_chat_anchor(0);
+}
+static void retention_policy(void){
+    lie_retention p={.created=100,.touched=100,.hits=10,.reason=LIE_CACHE_COLD};
+    const lie_retention_rules *rules=lie_retention_default_rules();
+    assert(rules->version==1&&rules->half_life_seconds==21600);
+    if(LIE_CACHE_UTILITY){
+        assert(fabs(lie_retention_score(&p,100,100,100,false)-22)<1e-12);
+        assert(fabs(lie_retention_score(&p,21700,100,100,false)-12)<1e-12);
+        assert(fabs(lie_retention_score(&p,50,100,100,false)-22)<1e-12);
+        p.reason=LIE_CACHE_CONTINUED;
+        assert(fabs(lie_retention_score(&p,100,100,100,true)-5.05)<1e-12);
+        /* Future policy changes are confined to a typed rule set; the current
+         * default remains immutable and RAM/SSD continue to use that default. */
+        lie_retention_rules future=*rules;future.anchor_factor=3;
+        p.reason=LIE_CACHE_COLD;
+        assert(lie_retention_score_with_rules(&future,&p,100,100,100,false)==33);
+        assert(lie_retention_score(&p,100,100,100,false)==22);
+        assert(lie_retention_score(&p,100+21600*20,100,100,false)==2);
+        p.touched=p.created=0;assert(lie_retention_score(&p,100,100,100,false)==2);
+    }
+    p.hits=UINT32_MAX;lie_retention_hit(&p,100);assert(p.hits==UINT32_MAX);
+    assert(!lie_retention_score(&p,100,100,0,false));
+    lie_cache_metadata old={.text="stable",.text_bytes=6},new={.text="stable-task",.text_bytes=11};
+    assert(lie_retention_supersedes(true,8192,4096,&old,&new,false));
+    assert(!lie_retention_supersedes(true,4096,8192,&old,&new,false));
+    assert(!lie_retention_supersedes(false,8192,4096,&old,&new,true));
+    new.flags=LIE_CACHE_THINKING_VISIBLE;
+    assert(!lie_retention_supersedes(true,8192,4096,&old,&new,true));
+    new.flags=0;new.text="different";new.text_bytes=9;
+    assert(!lie_retention_supersedes(true,8192,4096,&old,&new,true));
+    assert(!lie_retention_supersedes(true,8192,4096,&old,NULL,true));
+    assert(lie_retention_supersedes(true,8192,4096,NULL,NULL,true));
+    assert(!lie_retention_supersedes(true,8192,4096,NULL,NULL,false));
+    lie_retention_rank pinned=lie_retention_rank_entry(&p,100,1,100,false,1,true);
+    lie_retention_rank a=lie_retention_rank_entry(&p,100,1,100,false,2,false);
+    lie_retention_rank b=a;b.age=3;
+    assert(!lie_retention_precedes(pinned,a));
+    assert(lie_retention_precedes(a,pinned)&&lie_retention_precedes(a,b));
+    assert(!lie_retention_precedes(b,a)&&!lie_retention_precedes(a,a));
+}
 int main(void){
     lie_cache_policy policy;lie_cache_policy_init(&policy);
     assert(policy.min_tokens==512&&lie_cache_continued_step(&policy)==10240);
@@ -163,14 +233,7 @@ int main(void){
     assert(!strcmp(lie_cache_option_name("--prefix-ssd-quota-mib"),"--kv-disk-space-mb"));
     assert(!strcmp(lie_cache_option_name("--prefix-ssd-staging-mib"),"--kv-disk-staging-mb"));
     assert(!strcmp(lie_cache_option_name("--model-disk-dir"),"--model-disk-dir"));
-    if(LIE_CACHE_UTILITY){
-        lie_retention p={.created=100,.touched=100,.hits=10,.reason=LIE_CACHE_COLD};
-        assert(fabs(lie_retention_score(&p,100,100,100,false)-22)<1e-12);
-        assert(fabs(lie_retention_score(&p,21700,100,100,false)-12)<1e-12);
-        assert(fabs(lie_retention_score(&p,50,100,100,false)-22)<1e-12);
-        p.reason=LIE_CACHE_CONTINUED;
-        assert(fabs(lie_retention_score(&p,100,100,100,true)-5.05)<1e-12);
-    }
+    checkpoint_policy();retention_policy();
     char cwd[2048],base[2200],path[2300];assert(getcwd(cwd,sizeof(cwd)));
     snprintf(base,sizeof(base),"%s/ds4-policy-XXXXXX",cwd);assert(mkdtemp(base));snprintf(path,sizeof(path),"%s/store",base);
     lie_model_options mo={LIE_EXECUTOR_ABI,sizeof(mo),128,4,LIE_ROPE_NATIVE};lie_model *m=NULL;lie_error error={0};

@@ -91,7 +91,7 @@ is delivered only after its local develop integration and acceptance checks.
 
 ## Resident-session correction (3.1 / 5.1 / 7.2)
 
-**Plain-AR C1 slice qualified; local integration pending. Full upstream parity remains open.** The owner withdrew the custom fork headers and
+**Plain-AR C1 slice qualified and merged locally in `9a313ab3`. Full upstream parity remains open.** The owner withdrew the custom fork headers and
 priority policy on October15. Their former delivery `16d986bf` and
 [receipt](validation/refactor-http-headers-2026-10-15.json) remain historical.
 The replacement is common-core resident KV reuse, including C1, following the
@@ -116,11 +116,15 @@ limits: [receipt](validation/refactor-resident-sessions-2026-10-15.json).
 
 Detailed remaining5.1 acceptance conditions: live visible-transcript/tool-ID
 mapping; supported memory rewind; vision/MTP/steering residency; native GLM
-binding; exact cold-anchor/cold_max policy alignment (current LIE additionally
-trims/aligns a selected anchor and caps overlong prompts, while pinned upstream
-keeps the anchor and gates capture by full length). These are not closed by
-plain-prefix fixtures. Preserve existing algorithms until that policy change
-has its own qualification. The nine existing architectural items remain.
+binding. These are not closed by plain-prefix fixtures. The nine existing
+architectural items remain.
+
+The owner-authorized5.1 retention extension now centralizes cold-frontier
+classification and versioned utility/superseded/victim rules for RAM/SSD. Exact
+chat anchors, full-prompt cold limits and disabled-zero behavior are implemented;
+GPU resident-slot and execution priority stay separate. Normal CPU checks pass;
+sanitizer, original-model stable-prefix qualification and delivery-end Q2 guard
+are pending. This segment is not yet accepted or merged.
 
 ## Current delivery: shared clients and HTTP (3/1/2)
 

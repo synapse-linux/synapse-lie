@@ -227,7 +227,8 @@
     "MTP/vision/steering and native GLM live binding",
     "cold checkpoint boundary/cold_max semantics: LIE currently trims/alines the selected anchor and caps overlong prompts; pinned upstream retains the anchor itself and gates cold capture on full prompt length. Investigate and qualify separately, preserving current algorithms for this delivery."
   ],
-  "merge_status": "ready for local integration; no push",
+  "merge_status": "merged locally; no push",
   "passed_scope": "header withdrawal and plain Qwen AR resident-prefix lifetime, including C1",
-  "source_protected_paths": 68
+  "source_protected_paths": 68,
+  "merge_commit": "9a313ab32c7a16dd0911cfb3a1dd727c12ac9085"
 }

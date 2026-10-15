@@ -63,11 +63,20 @@ bytes; cold/evict/shutdown reasons receive a factor2. Superseded continued
 prefixes receive a penalty. This is cache retention policy, not agent execution
 priority. Source reference: [official pinned kvstore](https://github.com/antirez/ds4/blob/fc80bd695da76ee14bcb86820bf900a5cdfda806/ds4_kvstore.c).
 
-Presence is not full policy parity: current LIE also trims/aligns an already
-selected anchor and caps the cold checkpoint for overlong prompts. The pinned
-upstream keeps the anchor itself and gates cold capture by full prompt length.
-That existing difference remains an explicit5.1 acceptance condition. No new
-cache-selection algorithm is introduced by the resident-lifetime correction.
+Cold capture now follows the full-prompt eligibility rule: prompts above
+`cold_max_tokens` get no cold waypoint, and zero disables that waypoint. An
+admitted chat anchor is preserved exactly; only the full-prompt fallback is
+trimmed/aligned. Warm resident histories and image requests do not get a new
+cold anchor. Periodic, complete-prompt and finish checkpoints remain separate.
+
+`cache_policy.c` owns capture-frontier classification. `retention.c` owns the
+immutable versioned utility rules, the shared superseded-prefix relation and
+victim ranking. RAM and SSD supply their actual byte costs and compatibility
+facts; protected entries are ineligible regardless of score. Scope, visibility
+and context dominance are checked before a continued prefix is discounted.
+To evolve utility, change the typed rules in this owner and qualify the result;
+there is no per-client priority header or new persistent field. GPU resident
+slot selection and execution scheduling remain separate policies.
 
 The former owner-fork header/provenance extension was withdrawn on October15.
 Its prior LIECACH2/session-section files and qualification receipts are

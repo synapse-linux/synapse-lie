@@ -736,3 +736,9 @@ CUDA qualification remains pending. See [development progress](docs/PROGRESS.md)
 The DS4 HC F16-to-Q8 derived-weight path is now connected to startup ownership
 and phase-specific HC consumers as an internal, disabled diagnostic. CUDA
 numerical and model acceptance remain pending; it does not modify the GGUF.
+
+The shared KV policy preserves an eligible stable chat anchor exactly and
+uses the full prompt length for the cold-capture limit (`0` disables the cold
+waypoint). RAM/SSD retention utility and protected-victim selection have one
+C17 owner; retention priority is separate from GPU slot/queue selection. See
+[cache policy](docs/reference/CACHE-DS4-POLICY.md).

@@ -17,6 +17,11 @@ uint32_t lie_cache_store_len(const lie_cache_policy *p,uint32_t n){
     }
     return n;
 }
+uint32_t lie_cache_cold_checkpoint(const lie_cache_policy *p,uint32_t n,size_t anchor){
+    if(!p||!p->enabled||!p->cold_max_tokens||n<p->min_tokens||n>p->cold_max_tokens)return 0;
+    if(anchor&&anchor>=p->min_tokens&&anchor<n)return (uint32_t)anchor;
+    return lie_cache_store_len(p,n);
+}
 uint32_t lie_cache_continued_step(const lie_cache_policy *p){
     uint64_t step=p->enabled?p->continued_interval_tokens:0;
     if(step&&p->boundary_align_tokens)step=((step+p->boundary_align_tokens-1)/p->boundary_align_tokens)*p->boundary_align_tokens;

@@ -30,17 +30,20 @@ static bool extends(const lie_state *old,const int32_t *tokens,size_t n,const un
     const lie_state_layout *l=lie_state_description(old);
     return l&&lie_state_scope_equal(old,scope)&&tokens&&l->token_count<n&&!memcmp(lie_state_tokens(old),tokens,l->token_count*sizeof(*tokens));
 }
-static unsigned victim(lie_prefix_cache *c,const int32_t *tokens,size_t n,const lie_cache_metadata *m,unsigned protected_slot,const unsigned char *scope){
-    unsigned best=c->capacity;double score=0;
+static unsigned victim(lie_prefix_cache *c,const int32_t *tokens,size_t n,
+                       uint32_t context,const lie_cache_metadata *m,
+                       unsigned protected_slot,const unsigned char *scope){
+    unsigned best=c->capacity;
+    lie_retention_rank selected={0};
+    const uint64_t now=lie_cache_now();
     for(unsigned i=0;i<c->capacity;++i){lie_prefix_entry *e=&c->entries[i];
-        if(!e->state||i==protected_slot)continue;
-        bool superseded=extends(e->state,tokens,n,scope);
-        if(m&&(m->text_bytes||e->metadata.text_bytes))superseded=lie_state_scope_equal(e->state,scope)&&(m->flags&6u)==(e->metadata.flags&6u)&&
-            e->metadata.text_bytes&&e->metadata.text_bytes<m->text_bytes&&!memcmp(e->metadata.text,m->text,e->metadata.text_bytes);
-        double value=lie_retention_score(&e->utility,lie_cache_now(),lie_state_description(e->state)->token_count,
-                                         lie_state_bytes(e->state)+metadata_bytes(&e->metadata),superseded);
-        if(best==c->capacity||(LIE_CACHE_UTILITY?(value<score||(value==score&&e->age<c->entries[best].age)):
-                                                              e->age<c->entries[best].age)){best=i;score=value;}
+        if(!e->state)continue;
+        const lie_state_layout *layout=lie_state_description(e->state);
+        bool superseded=lie_retention_supersedes(lie_state_scope_equal(e->state,scope),
+            layout->context_tokens,context,&e->metadata,m,extends(e->state,tokens,n,scope));
+        lie_retention_rank candidate=lie_retention_rank_entry(&e->utility,now,layout->token_count,
+            lie_state_bytes(e->state)+metadata_bytes(&e->metadata),superseded,e->age,i==protected_slot);
+        if(lie_retention_precedes(candidate,selected)){best=i;selected=candidate;}
     }
     return best;
 }
@@ -108,7 +111,7 @@ void lie_prefix_cache_insert(lie_prefix_cache *c,lie_state *state){
     if(full)(void)grow(c);
     if(!c->capacity){++c->info.skipped;return;}
     unsigned slot=c->capacity;
-    for(;;){unsigned oldest=victim(c,lie_state_tokens(state),l->token_count,NULL,c->capacity,scope);
+    for(;;){unsigned oldest=victim(c,lie_state_tokens(state),l->token_count,l->context_tokens,NULL,c->capacity,scope);
         for(unsigned i=0;i<c->capacity;++i){if(!c->entries[i].state)slot=i;
         }
         if(slot<c->capacity&&bytes<=c->info.budget_bytes-c->info.retained_bytes)break;
@@ -132,7 +135,7 @@ lie_status lie_prefix_cache_restore_scope(lie_prefix_cache *c,lie_sequence *s,co
      * Keep the selected checkpoint pinned while evicting only other entries. */
     uint64_t workspace=lie_state_restore_workspace(c->entries[best].state);
     while(workspace>c->info.budget_bytes-c->info.retained_bytes){
-        unsigned evict=victim(c,NULL,0,NULL,best,NULL);
+        unsigned evict=victim(c,NULL,0,0,NULL,best,NULL);
         if(evict==c->capacity){++c->info.misses;return LIE_OK;}
         remove_entry(c,evict);++c->info.evictions;
     }
@@ -185,7 +188,7 @@ lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *c,lie_sequence *s,co
     if(!c->capacity){++c->info.skipped;return LIE_OK;}
     unsigned slot=c->capacity;
     for(;;){
-        unsigned oldest=victim(c,tokens,n,metadata,keep,scope);
+        unsigned oldest=victim(c,tokens,n,layout.context_tokens,metadata,keep,scope);
         for(unsigned i=0;i<c->capacity;++i){
             if(!c->entries[i].state)slot=i;
         }

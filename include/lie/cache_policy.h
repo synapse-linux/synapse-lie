@@ -36,6 +36,11 @@ const char *lie_cache_option_name(const char *);
 void lie_cache_policy_init(lie_cache_policy *);
 uint64_t lie_cache_now(void);
 uint32_t lie_cache_store_len(const lie_cache_policy *,uint32_t);
+/* Cold capture eligibility uses the entire prompt length. A selected stable
+ * chat anchor is exact; trim/alignment applies only to the fallback prompt.
+ * Zero cold_max_tokens disables cold capture, not continued/finish capture. */
+uint32_t lie_cache_cold_checkpoint(const lie_cache_policy *,uint32_t prompt_tokens,
+                                   size_t chat_anchor);
 uint32_t lie_cache_continued_step(const lie_cache_policy *);
 bool lie_cache_metadata_valid(const lie_cache_metadata *);
 bool lie_cache_metadata_copy(lie_cache_metadata *,const lie_cache_metadata *);
