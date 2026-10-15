@@ -2,9 +2,11 @@
 
 # Development progress
 
-## October 15 — DS4-compatible header and shared KV provenance extension
+## October 15 — owner-fork header and shared KV provenance extension
 
-The explicitly requested extension adds one bounded C17 HTTP header owner for
+The priority option and reference behavior belong to the repository owner's
+antirez/DS4 fork, not official antirez upstream. The explicitly requested
+compatibility extension adds one bounded C17 HTTP header owner for
 `X-DS4-Message-Origin`, `X-DS4-Session-ID` and `X-Session-Affinity`. Chat and
 Responses hand fixed provenance to the same core; the core owns its submission
 copy. RAM/native/KVC persistence keeps the digest, origin class and opaque client

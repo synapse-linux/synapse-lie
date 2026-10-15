@@ -57,11 +57,13 @@ decoration now share a dedicated OpenAI wire module; libuv transport stays in
 the server.
 The optional OpenAI steering extension has a separate request and record
 module, including plan validation and the retained-choice control endpoint.
-HTTP admission supports the DS4-compatible `X-DS4-Message-Origin`,
+HTTP admission supports the owner-maintained antirez/DS4 fork headers
+`X-DS4-Message-Origin`,
 `X-DS4-Session-ID` and `X-Session-Affinity` headers through a bounded C17 header
 owner. Session provenance reaches the common core and RAM/SSD cache; optional
-`--kv-cache-priority multiagent` governs retention under pressure without changing
-numerical cache compatibility. See the [header contract](docs/reference/HTTP.md#request-headers-and-session-provenance).
+`--kv-cache-priority multiagent` preserves that fork's retention contract without
+changing numerical cache compatibility. This is an owner extension, not an
+official antirez upstream feature. See the [header contract](docs/reference/HTTP.md#request-headers-and-session-provenance).
 
 The [HTTP event ownership contract](docs/development/HTTP-REQUEST-LIFECYCLE.md)
 keeps one event-loan and cancellation transition for Chat and Responses while

@@ -81,7 +81,10 @@
       "ds4_server.c": "bb09e4941196a7bac7ef2697ea03d98469d4fef00045957e0d2ccbb2cce408a1",
       "ds4_kvstore.c": "f11670a2bb43a54800782216a72cf3557507ed9b15c77c77d95388c8afa5613d",
       "ds4_kvstore.h": "8e7a35831808c3cecadcc07c876d7fd132ab54f702de5228c65a6a3bd8f36770"
-    }
+    },
+    "origin": "repository owner-maintained antirez/DS4 fork",
+    "official_upstream_feature": false,
+    "owner_clarification": "kv-cache-priority multiagent is the owner's fork extension, not an official antirez modification"
   },
   "headers": [
     "X-DS4-Message-Origin",

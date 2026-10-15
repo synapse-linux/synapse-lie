@@ -48,10 +48,11 @@ lower-case SHA-1 hexadecimal digest is copied into the core and cache; the raw
 identifier is not a filename, a cache key, a log field or an authentication
 credential. The transient accumulator dies with its connection.
 
-This interoperates with the DS4 server fork inspected at
-`d28c368009ee0057b8dbd6afde5e8d5706e10e5a`; it is not a claim about upstream
-main. LIE implements the contract independently; no DS4 implementation was
-imported or modified.
+This interoperates with the repository owner's antirez/DS4 fork inspected at
+`d28c368009ee0057b8dbd6afde5e8d5706e10e5a`. In particular,
+`--kv-cache-priority multiagent` is the owner's extension, not an official
+antirez upstream feature. LIE implements this fork contract independently; no
+DS4 implementation was imported or modified.
 
 Session affinity here is provenance and optional retention under pressure. It
 does not pin a GPU slot, change request scheduling, share mutable live sequence

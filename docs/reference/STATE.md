@@ -25,6 +25,10 @@ same contract. Identity is advisory provenance, separate from tokens and the
 model/numerical/media/steering scope. An independent live sequence restores
 immutable bytes; a shared session identifier never aliases mutable GPU state.
 
+`--kv-cache-priority multiagent` originates in the repository owner's
+antirez/DS4 fork; it is not an official antirez upstream feature. LIE independently
+implements compatibility with that extension.
+
 Both server and core bench accept `--kv-cache-priority none|multiagent` through
 one C17 policy parser. The default is `none`, preserving ordinary utility/LRU
 selection. YAML uses `kv_cache.policy.prioritize_retention: true|false`.
@@ -46,7 +50,7 @@ Totals are recomputed after each eviction and do not include the incoming
 checkpoint. This is a pressure-only preference, not an eager per-session quota:
 entries remain available while the byte budget has room. Existing pinned restore
 and prompt-protection rules still exclude their records from victim selection.
-RAM and SSD call the same C17 selector; the RAM preference extends the DS4 disk
+RAM and SSD call the same C17 selector; the RAM preference extends the owner fork's disk
 policy consistently to LIE's host checkpoints. A protected optional write counts
 as skipped, while actual filesystem failures remain errors.
 
