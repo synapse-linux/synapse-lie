@@ -67,8 +67,9 @@ retain their limits. D's saved-binary throughput check predates its source
 changes and is not causal performance evidence for D.
 
 The eleven architectural gates below are broader than those packages. **Gate 4
-is merged and accepted within its recorded scope; eight gates remain partial
-and two are open.** Nineteen detailed later work items remain, plus three
+is merged and accepted; gates1/2/3/5 and the GLM session split now have accepted
+delivery evidence and await the local merge below.** Nine detailed later work
+items remain after that merge, plus three
 explicitly deferred findings. Those are items, not nineteen new phases. A phase
 is delivered only after its local develop integration and acceptance checks.
 
@@ -89,6 +90,18 @@ is delivered only after its local develop integration and acceptance checks.
 | 7 — build/public contracts | Open. Obsolete dependencies/options cannot yet all be removed. | One source owner per target/feature, no stale product Gufo link, generic core headers free of family/upstream types; README, ABI, state, metrics and provenance match the delivered product. |
 
 ## Current delivery: shared clients and HTTP (3/1/2)
+
+**Acceptance complete; local merge pending.** The [delivery checkpoint](validation/refactor-client-delivery-2026-10-15.json)
+binds all functional/source/sanitizer receipts, the final unchanged historical
+Q2 guard and preserved IDs/logits. PP means are1590.408/1511.840/1496.309/
+1483.793t/s; TG27.645/27.447/27.883/27.873t/s. Compared with saved phase4, PP
+is within−0.116%..+0.223%; TG means are0.336%..1.853% lower with a slower first
+candidate. Keep this variation and the anomalously slow first historical arm
+visible; neither a causal speedup nor proven zero TG regression is claimed.
+No algorithm, sampling policy or kernel selection changed. The recorded
+functional scope closes this client delivery; broad quality and future engine
+ownership are not inferred from it.
+
 
 Gate 4 and item 4.6 are delivered locally in `5a26a8de`. The next delivery is
 shared client/HTTP lifecycle acceptance (3/1/2). First reconcile 1.1 private
@@ -191,8 +204,8 @@ Evidence: `evidence/refactor-feature-qualification-20261015/ssd-joint-r1/`
 and `ssd-joint-r2/`. The failed original r1 assertion is retained, not relabeled
 as a passing suite. No product code or numerical policy changed for the retry.
 
-Then run the unchanged historical Q2 corpus-walk-v2 2/4/6/8K guard once at
-whole-delivery end and merge the accepted delivery locally. Do not repeat the
+The unchanged historical Q2 corpus-walk-v2 2/4/6/8K guard has now completed
+once at whole-delivery end; the accepted delivery is ready for local merge. Do not repeat the
 completed five feature cases unchanged. Preserve the same selected algorithms
 and numerical profiles, the historical reference, and N1/N2. Broader Qwen
 numerical/model/session ownership retirement remains5a.2/6; it is not closed
@@ -494,9 +507,10 @@ focused checks, original-model qualification and merge status remain distinct.
   are unchanged. The ABI note now uses the existing flow operation's actual
   name, `lie_flow_return_empty`, and the vision note points to the current
   request ABI instead of its historical version.
-  Current original image86-token physical mapping, scoped cold/hot state and
-  matched-client retirement now pass. Remaining: joint MTP+vision state under
-  3.3/5.3, phase-end guard and delivery integration.
+  Current original image86-token and joint MTP+vision99-token physical mapping,
+  scoped cold/hot state and matched-client retirement now pass. The final Q2
+  guard also passes with saved-phase4 IDs/logits preserved; local integration
+  is the only remaining action for this recorded feature slice.
   Text-only Terminal Bench and historical image builds do not qualify this
   current encoder path. Qwen vision delegation remains6.3; N2's historical
   causal question remains separate and open.
@@ -613,8 +627,9 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 
 1. Gate 4 is delivered in `5a26a8de`; reuse its acceptance and preserve its
    core owners and typed boundaries. Do not reopen it to repeat passing checks.
-2. Complete matched client parity (3) and the remaining HTTP lifecycle/interface
-   acceptance (1/2) on that core. Reuse existing evidence where applicable.
+2. Integrate the accepted matched client/HTTP/shared-feature delivery locally.
+   Its checkpoint supersedes the earlier pending actions in the historical
+   item descriptions below; reuse its completed evidence without replay.
 3. Complete shared feature and numerical ownership for Qwen Halo and GLM (5/5a,
    remaining 0b). Preserve functional behavior before removing a dependency.
 4. Retire remaining Gufo responsibilities and obsolete build contracts (6/7).

@@ -3,6 +3,26 @@
 # Development progress
 
 
+## October 15 — shared client delivery accepted, local merge pending
+
+HTTP/core lifecycle, matched bench/server normalization, family state boundary,
+concurrency/MTP/vision ownership and the GLM session split have completed their
+recorded functional/source/sanitizer acceptance. The [delivery checkpoint](development/validation/refactor-client-delivery-2026-10-15.json)
+binds all receipts and limits. One final historical-reference ABBA Q2 guard
+completed: PP1590.408/1511.840/1496.309/1483.793 and TG27.645/27.447/27.883/
+27.873t/s at2/4/6/8K. All128 IDs plus full prefill/decode logit hashes match
+both accepted phase4 arms;2810 source files remain frozen. PP differs from
+saved phase4 by−0.116%..+0.223%; TG means are0.336%..1.853% lower, with a slower
+first candidate. The first historical control is anomalously slow; no causal
+speedup or proven zero TG regression is claimed. All27 collection hashes and
+external retirement checks pass. No product algorithm or fix was removed.
+
+Strong `396c89afc3bde8199c978f1fd777a666390a157cc80a22edcf1270d6ddc26cd1`;
+release `815331dbe033a1468e5a2f7fe56cdfa96930e48ad3da44196963737232360a37`.
+Next action is the authorized local develop merge, then0b/5a.2/6/7 work;
+Gufo retirement and the full roadmap remain open. No push/publication.
+
+
 ## October 15 — remaining client state witnesses
 
 Original SSD/joint r1 exited1 on a test assumption: bench restart restored all

@@ -1,6 +1,19 @@
 # DS4 / synapse-lie coordination
 
 
+## Shared-client phase-end guard closed — October15,2026
+
+`lie-refactor-clients-q2-corpus-20261015-r1`, plan
+`28ccbddd25f7fc4de5db98a2ecfb85c71cb59c42ec8b5a2d40c6c54b4ba51cf1`,
+completed four unchanged historical-reference Q2 ABBA walks, review and external
+keeper exit0;27 collected hashes verify. Strong
+`396c89afc3bde8199c978f1fd777a666390a157cc80a22edcf1270d6ddc26cd1`;
+release `815331dbe033a1468e5a2f7fe56cdfa96930e48ad3da44196963737232360a37`.
+Two external scans show owned groups absent, KFD empty, ports8000/19880 free,
+model metadata unchanged and matching registry tail. Original five locks were
+owner-waived. No owned job, lease, waiter, reservation or future grant remains.
+
+
 ## SSD/joint r1 closed; bounded functional r2 — October 15, 2026
 
 `lie-refactor-client-parity-ssd-joint-20261015-r1` failed its cross-executable

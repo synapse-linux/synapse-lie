@@ -141,6 +141,12 @@ can be configured together. Recorded original-weight functional checkpoints
 cover HTTP, RAM/SSD checkpoints and reactive cancellation. The integrated
 sampler/vision runtime passes the recorded GPU functional checks; quality and
 performance gates remain open.
+The [current refactoring delivery](docs/development/validation/refactor-client-delivery-2026-10-15.json)
+adds matched Qwen RAM/SSD restart, C2, MTP, image and joint image/MTP client
+witnesses, plus original GLM MTP preservation. Its unchanged-reference Q2
+phase-end guard retains IDs/logits and records both rates and variation. These
+bounded checks do not retire the Gufo model/session dependency or establish
+broad model quality.
 
 The [original-weight OpenAI control gates](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#original-weight-http-ar-and-mtp-gates)
 pass 37 checks in both AR and MTP on Strix Point, including tools, automatic
