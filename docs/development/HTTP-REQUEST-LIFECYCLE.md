@@ -41,6 +41,13 @@ stack-only `lie_http_admission_view` in `server_views.c`; the bridge reads
 body, model, worker, counter and request state from that borrowed view. It
 uses opaque server and connection handles for retained-record and HTTP error
 operations and does not include the private connection layout.
+`src/http/request_headers.*` owns bounded, fragmented DS4 origin/session header
+assembly on each connection. `server_views.c` exposes only the validated fixed
+cache context and digest status to the admission bridge. The bridge applies
+that context once to the shared core input before stored/background/multi-choice
+submission; the core owns its complete copy. No raw session identifier enters
+protocol history or the numerical provider. HTTP trailers cannot replace it.
+
 `src/http/request_admission.c` prepares the request-owned state and core input,
 checks the generation policy, and submits one job or several choices through
 the shared core. It needs only the request state and core worker, not a socket

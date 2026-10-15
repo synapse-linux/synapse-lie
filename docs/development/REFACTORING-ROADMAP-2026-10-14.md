@@ -100,8 +100,14 @@ session-window/retention-class behavior for both cache tiers; legacy defaults,
 cache compatibility and immutable sequence ownership are preserved.
 
 Implementation,13 normal and13 ASan/UBSan contracts pass. The single
-end-of-delivery unchanged historical Q2 guard is pending here until its
-receipt is recorded. Full Gufo/model/vision retirement and the nine remaining
+end-of-delivery unchanged historical Q2 guard and64 accepted-source ID/full-logit
+comparisons pass (plan7a7aa0d6). PP means2/4/6/8K are1591.035/1510.386/1476.143/
+1482.985, TG27.964/27.959/28.000/27.967; a slower6K sample remains recorded.
+Both8K candidates return to the prior accepted range. No header-caused speedup
+or proven zero regression is claimed; earlier decreases are not erased.
+This functional header/native-text slice is accepted for local develop integration
+with those timing limits; it does not close the remaining engine roadmap.
+The [receipt](validation/refactor-http-headers-2026-10-15.json) binds checks and limits. Full Gufo/model/vision retirement and the nine remaining
 stable IDs below are still open. No completed numerical/quality gate is inferred
 from header tests. See [HTTP](../reference/HTTP.md#request-headers-and-session-provenance)
 and [state](../reference/STATE.md#session-provenance-and-retention) contracts.

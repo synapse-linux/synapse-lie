@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.tokenizer-text-owner.v1",
-  "status": "functional-path-qualified-develop-integration-held-for-8k-prefill-investigation",
+  "status": "functional-path-qualified-final-header-delivery-guard-complete-local-integration-accepted-with-timing-variation",
   "base_commit": "0c2cd282d7302ad8994c28ca84c922a4a856033b",
   "source_files": {
     "CMakeLists.txt": "8b328929c1233ff3cf467988665a4d5a8347979d2ba9bb04bad7224d25f03365",
@@ -287,5 +287,14 @@
     "profile": "evidence/refactor-tokenizer-owner-20261015/profile-r1/trace-analysis.json",
     "native_off": "evidence/refactor-tokenizer-native-off-diagnostic-20261015-r1/remote-stage/review.json",
     "finding": "Identical traced kernels/resources/synchronizations; non-profiled8K variation also occurs in accepted and native-OFF binaries. Root cause is not established; original historical guard remains authoritative."
+  },
+  "subsequent_delivery": {
+    "receipt": "docs/development/validation/refactor-http-headers-2026-10-15.json",
+    "plan_sha256": "7a7aa0d6477aa6c4d302ae6dd2bbd9fe9c7fc5ddf1884aec41c138ec60d18919",
+    "8k_candidate_pp_samples": [
+      1483.4560092901895,
+      1482.5148610442186
+    ],
+    "finding": "Both8K candidates return to prior accepted throughput in the final delivery; previous lower samples and unestablished variation root cause are retained. One6K candidate still varies. No causal speedup attributed to tokenizer or headers."
   }
 }

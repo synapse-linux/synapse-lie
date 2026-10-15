@@ -12,10 +12,22 @@ trailers separately. A shared pressure selector centralizes retention classes,
 oldest-over-context session preference and protected-entry refusal accounting.
 Defaults preserve ordinary retention; both clients use the same priority option.
 Thirteen normal and thirteen ASan/UBSan contracts pass, including real private-loopback HTTP-to-SSD
-propagation, core copies, restart/touch and pressure cases. One
-end-of-delivery historical-reference guard remains to be recorded. No DS4 source,
+propagation, core copies, restart/touch and pressure cases. The
+end-of-delivery historical-reference guard is complete. No DS4 source,
 service, model or cache was changed. Numerical algorithms and reactive ownership
 are preserved.
+
+The final unchanged historical-reference Q2 guard (plan7a7aa0d6, source547c81f8)
+passes execution/review/collection/closure and64 accepted-source ID/full-logit
+comparisons. Candidate PP means at2/4/6/8K are1591.035/1510.386/1476.143/1482.985;
+TG27.964/27.959/28.000/27.967. Both8K samples return to the earlier accepted range
+(1483.456/1482.515). One6K sample is slower (1497.288/1454.998), alongside varying
+historical controls; no header-caused speedup or proven zero regression is
+claimed. Earlier8K decreases remain recorded. Strong0f52b24a; releasec65110a9;
+external scans clean. The owner waived original locks; none are claimed held.
+The header/native-text functional slice is accepted for local integration with
+these limits; the full Gufo retirement and nine remaining stable roadmap IDs stay
+open. [Delivery receipt](development/validation/refactor-http-headers-2026-10-15.json).
 
 ## October 15 — tokenizer8K diagnosis narrows the attribution
 
@@ -40,7 +52,9 @@ preservation comparisons, but native8K PP averages1451.680 versus1483.793 in
 the preceding delivery. A fresh adjacent-binary ABBA diagnostic keeps the
 historical guard unchanged and measures−3.259% at8K versus the accepted
 shared-client build; TG is stable. This observed decrease is not dismissed as
-noise or attributed to a kernel without evidence. Develop integration is held.
+noise or attributed to a kernel without evidence. That window held develop integration; the subsequent header-delivery guard
+returns both8K samples to the accepted range and permits the combined functional
+slice to integrate with the remaining timing variation explicitly retained.
 
 The tokenizer is outside the timed prefill interval. An allocation-ownership
 candidate replaces248,320 separately owned spellings with one copied immutable
@@ -62,7 +76,8 @@ unchanged verifier was retried. No task-quality or performance claim follows.
 
 New ICU/native-chat configurations now select the C17 text tokenizer by default;
 the existing OFF override remains diagnostic. The whole text delivery has run its historical-reference Q2 guard; develop
-integration remains held for the observed8K throughput investigation.
+integration of the combined header/text slice follows the subsequent completed
+guard. Earlier performance diagnostics remain preserved.
 Full6.1, Gufo Model/Session/vision retirement and the nine remaining stable
 roadmap items remain open. No mathematical kernel or sampling policy changed.
 

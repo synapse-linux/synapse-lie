@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.http-cache-headers.v1",
-  "status": "implemented-host-qualified-performance-guard-pending",
+  "status": "implemented-host-and-sanitizer-qualified-delivery-guard-complete",
   "base_commit": "a359454ee91e48172e15d3b78e3aaaab60c51d56",
   "roadmap_items": [
     "1.1",
@@ -109,8 +109,93 @@
   ],
   "product_identity": "run/refactor-http-headers-20261015/identity.json",
   "performance": {
-    "status": "pending single unchanged historical-reference Q2 corpus-walk-v2 end-of-delivery guard",
-    "reference_sha256": "f5005d005359efaa46ed782039998d3575f29a3ef1fd95422466215698a01441"
+    "status": "completed",
+    "scope": "one unchanged historical corpus-walk-v2 ABBA, cache0/C1/AR/noMTP/chunk2048/TG128",
+    "plan_sha256": "7a7aa0d6477aa6c4d302ae6dd2bbd9fe9c7fc5ddf1884aec41c138ec60d18919",
+    "source_commit": "547c81f8a9b5db8fb55418bfdcb6b97df9e97e02",
+    "review_exit_code": 0,
+    "collection_hashes": 26,
+    "preservation_comparisons": 64,
+    "preserved_source_files": 17842,
+    "samples": [
+      {
+        "physical_context_tokens": 2048,
+        "prefill_new_tokens": 2048,
+        "output_tokens": 128,
+        "pp_tps": 1591.0354425403643,
+        "tg_tps": 27.96384261690368,
+        "candidate_pp_samples": [
+          1591.5109737187802,
+          1590.5599113619483
+        ],
+        "historical_pp_samples": [
+          1556.2962705100072,
+          1554.4093498542102
+        ],
+        "same_window_historical_pp_delta_percent": 2.294182524033106
+      },
+      {
+        "physical_context_tokens": 4096,
+        "prefill_new_tokens": 2048,
+        "output_tokens": 128,
+        "pp_tps": 1510.3857559856851,
+        "tg_tps": 27.95939811721395,
+        "candidate_pp_samples": [
+          1511.1933932301329,
+          1509.5781187412374
+        ],
+        "historical_pp_samples": [
+          1425.0668010326526,
+          1421.2401837471746
+        ],
+        "same_window_historical_pp_delta_percent": 6.1295049383100375
+      },
+      {
+        "physical_context_tokens": 6144,
+        "prefill_new_tokens": 2048,
+        "output_tokens": 128,
+        "pp_tps": 1476.1433628318696,
+        "tg_tps": 28.00007198257282,
+        "candidate_pp_samples": [
+          1497.288307789802,
+          1454.9984178739371
+        ],
+        "historical_pp_samples": [
+          1425.1859875368543,
+          1367.3106806125866
+        ],
+        "same_window_historical_pp_delta_percent": 5.722121689054327
+      },
+      {
+        "physical_context_tokens": 8192,
+        "prefill_new_tokens": 2048,
+        "output_tokens": 128,
+        "pp_tps": 1482.985435167204,
+        "tg_tps": 27.967397881535124,
+        "candidate_pp_samples": [
+          1483.4560092901895,
+          1482.5148610442186
+        ],
+        "historical_pp_samples": [
+          1418.2781885478678,
+          1412.3020059906694
+        ],
+        "same_window_historical_pp_delta_percent": 4.783142200213941
+      }
+    ],
+    "strong_closure_sha256": "0f52b24a0d32478991c1aec2c151045bd930d492d9e2c8926cfe698e537f097f",
+    "release_sha256": "c65110a935c64e9f38f30cf7aa22a6f2f5d94883340186c232b5199d97bc9b49",
+    "external_exit_code": 0,
+    "owner_waived_original_locks": true,
+    "future_grant": false,
+    "limits": "No acceleration is attributed to HTTP headers or retention. Historical reference has pre-existing different outputs; current IDs and full PP/TG logit hashes match accepted current-source arms. One6K candidate and the6K historical controls vary; this is not proof of zero regression. Both8K candidates return to the preceding accepted range; root cause of earlier throughput variation remains unestablished. Cache-off throughput does not qualify original-weight cache restore or model quality."
   },
-  "future_grant": false
+  "future_grant": false,
+  "source_commit": "547c81f8a9b5db8fb55418bfdcb6b97df9e97e02",
+  "protected_pending_check": {
+    "path": "evidence/refactor-http-headers-20261015/protected-pending-check.json",
+    "sha256": "0cd19d8a443702412d34939bae9aa904973d2a3bccb85924c0542168d65c61b9",
+    "unchanged_paths": 68
+  },
+  "merge": "pending local develop integration of this accepted functional slice; no publication"
 }
