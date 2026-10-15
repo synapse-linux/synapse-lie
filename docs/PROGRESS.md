@@ -2,6 +2,29 @@
 
 # Development progress
 
+## Shared MTP failure/retirement ownership verified — October 15, 2026
+
+Two identical failed-cohort output clearing blocks now share one private
+operation in `inference.c`; the initiating diagnostic, selected-row order and
+all other inference statement tokens are preserved. AR and MTP keep the same
+reservation and core publication/retirement owners. The [ownership map](development/MTP.md#ownership-after-the-core-refactoring--october-15-2026)
+names the model-private predictor/checkpoint/rollback boundary explicitly.
+
+A new independent-C2 core fixture holds a 13-token output loan while the peer
+cancels in-flight speculative work. Initial confirmed IDs/counters remain;
+late output is suppressed, the numerical reservation retires after return,
+the surviving job completes its six-token tail, and both sequences close once.
+Four distinct normal and ASan/UBSan checks pass, including existing malformed
+frontier and original-error preservation tests. The two preliminary test setups
+incorrectly overlooked the core's automatic initial demand; their exit8
+receipts remain. The corrected test reads that demand and grants only its delta.
+
+The [checkpoint](development/validation/refactor-mtp-ownership-2026-10-15.json)
+updates existing 5.2 without adding a roadmap phase. No original-model,
+performance, numerical algorithm or develop-merge claim is made. Current
+model/client MTP and independent C2 qualification remain 3.3/5.2; vision and
+Gufo dependency removal remain their recorded items.
+
 ## GLM session responsibilities separated without arithmetic changes — October 15, 2026
 
 Matrix selection, single-token decode, batched prefill and speculative

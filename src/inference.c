@@ -7,6 +7,17 @@ static lie_status failure(lie_error *e,const char *text) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",text);
     return LIE_BACKEND_FAILED;
 }
+/* Both executor failure and invalid completed frontiers invalidate the whole
+ * selected batch. Preserve the initiating diagnostic and unselected rows;
+ * reservation retirement remains with the core owner. */
+static lie_status fail_selected_rows(lie_inference_batch *batch,lie_error *e) {
+    if(e&&!e->message[0])failure(e,"executor_batch_failed");
+    for(size_t i=0;i<batch->count;++i)if(batch->rows[i].selected) {
+        batch->rows[i].outcome=(lie_decode_outcome){.status=LIE_BACKEND_FAILED};
+        batch->rows[i].burst=(lie_mtp_outcome){.status=LIE_BACKEND_FAILED};
+    }
+    return LIE_BACKEND_FAILED;
+}
 lie_status lie_inference_prepare(lie_inference_row *rows,size_t n,unsigned width,
                                  lie_inference_batch *batch,lie_error *e) {
     if(!rows||!batch||n>LIE_DECODE_MAX_ROWS||!width||width>LIE_DECODE_MAX_ROWS)return LIE_INVALID;
@@ -56,14 +67,7 @@ lie_status lie_inference_run(lie_inference_batch *batch,lie_error *e) {
     }
     /* A failed executor call need not initialize any row. Do not validate
      * zero-filled outputs and overwrite the original backend error. */
-    if(rc!=LIE_OK) {
-        if(e&&!e->message[0])failure(e,"executor_batch_failed");
-        for(size_t i=0;i<batch->count;++i)if(batch->rows[i].selected) {
-            batch->rows[i].outcome=(lie_decode_outcome){.status=LIE_BACKEND_FAILED};
-            batch->rows[i].burst=(lie_mtp_outcome){.status=LIE_BACKEND_FAILED};
-        }
-        return LIE_BACKEND_FAILED;
-    }
+    if(rc!=LIE_OK)return fail_selected_rows(batch,e);
     size_t k=0;
     for(size_t i=0;i<batch->count;++i)if(batch->rows[i].selected){
         lie_inference_row *r=&batch->rows[i];r->burst=bursts[k++];
@@ -84,12 +88,6 @@ lie_status lie_inference_run(lie_inference_batch *batch,lie_error *e) {
         }else if(d->status!=LIE_CANCELLED)rc=LIE_BACKEND_FAILED;
         r->outcome=(lie_decode_outcome){d->status,{d->emitted?d->tokens[0]:-1,d->emitted,d->stop,d->position}};
     }
-    if(rc!=LIE_OK){
-        if(e&&!e->message[0])failure(e,"executor_batch_failed");
-        for(size_t i=0;i<batch->count;++i)if(batch->rows[i].selected){
-            batch->rows[i].outcome=(lie_decode_outcome){.status=LIE_BACKEND_FAILED};
-            batch->rows[i].burst=(lie_mtp_outcome){.status=LIE_BACKEND_FAILED};}
-        return LIE_BACKEND_FAILED;
-    }
+    if(rc!=LIE_OK)return fail_selected_rows(batch,e);
     return LIE_OK;
 }

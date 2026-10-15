@@ -412,15 +412,24 @@ focused checks, original-model qualification and merge status remain distinct.
   under 3.3/5.1, then the whole delivery's performance guard and integration.
   This source split does not qualify original MTP/vision or retire Gufo. Reuse
   the completed host contracts unless their code changes.
-- **5.2 — open:** reconcile concurrency and MTP state/credit/rollback ownership
-  in the common core. Keep each model's existing predictor and verification
-  algorithm. Exit: independent C2 jobs, choices, MTP cancellation and bursts
-  cannot duplicate output or retire another request's state.
-  Remaining: map sequence, predictor/verifier state, output credit and rollback
-  to the existing owner. Remove repeated lifecycle plumbing only; preserve MTP
-  prediction and acceptance algorithms. Verify independent C2 users separately
-  from choices, including cancellation during a speculative burst, peer progress
-  and final retirement. Record unsupported provider modes explicitly.
+- **5.2 — local code / qualification pending:** concurrency and MTP share the
+  existing C17 admission, budget, reservation, validation/publication and
+  retirement owners. The [MTP ownership map](MTP.md#ownership-after-the-core-refactoring--october-15-2026)
+  names each transition and the remaining provider-private checkpoint/rollback.
+  Two identical failed-cohort clearing blocks now use one private helper;
+  statement tokens/error order and all other inference tokens are preserved.
+  Four distinct normal and ASan/UBSan checks pass. The new independent-C2
+  core case cancels an in-flight burst while a peer retains a 13-token loan;
+  initial confirmed IDs remain, late results/counters are suppressed, the peer
+  completes, and both sequences retire once with no reservation left. Existing
+  direct dispatch/frontier/error and joint synthetic MTP/vision cases are reused.
+  The [checkpoint](validation/refactor-mtp-ownership-2026-10-15.json) retains the
+  two failed test setups that overlooked automatic initial demand.
+  Remaining: current original Qwen/GLM predictor/verification/rollback and
+  matched-client independent C2 evidence under 3.3; distinguish supported
+  providers from explicit GLM C2/state/vision refusals. Preserve each model's
+  predictor, sampling and acceptance algorithms. No new lifecycle manager is
+  needed; Qwen private predictor ownership remains 6.2/6.3, not closed here.
 - **5.3 — open:** finish vision ownership and image identity through the same
   admission/retirement path. The close-error source correction and synthetic
   checks exist; original-model vision has never been qualified by text-only

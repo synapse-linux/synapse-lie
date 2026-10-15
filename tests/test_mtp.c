@@ -287,6 +287,118 @@ static void invalid_burst(void) {
   }
   assert(lie_model_close(&m, NULL) == LIE_OK);
 }
+/* Independent core jobs, not choices: a retained consumer loan must survive
+ * another job's in-flight speculative cancellation and exactly-once retire. */
+static void core_cancelled_burst(void) {
+  fake_calls_reset();
+  lie_core_options o;
+  lie_core_options_init(&o);
+  o.model_path = ":fixture:";
+  o.mtp_model_path = ":wide-fixture:";
+  o.context = 128;
+  o.chunk = 4;
+  o.max_active = 2;
+  o.prefix_cache_bytes = 0;
+  lie_core *c = lie_core_create(&o);
+  assert(c);
+  ready(c, LIE_READY);
+  int32_t tokens[] = {1, 10, 10, 10};
+  lie_core_request r;
+  lie_core_request_init(&r);
+  r.kind = LIE_INPUT_TOKENS;
+  r.tokens = tokens;
+  r.token_count = 4;
+  r.max_tokens = 19;
+  lie_job *a = NULL, *b = NULL;
+  fake_barrier_arm_phase(FAKE_PREFILL);
+  assert(lie_core_submit(c, &r, &a) == LIE_OK);
+  fake_barrier_wait();
+  assert(lie_core_submit(c, &r, &b) == LIE_OK);
+  lie_flow_state flow = {0};
+  assert(lie_flow_snapshot(lie_job_flow(a), &flow) == LIE_FLOW_OK &&
+         flow.demand > 0 && flow.demand < 13);
+  assert(lie_flow_request(lie_job_flow(a), 13 - flow.demand) == LIE_FLOW_OK);
+  assert(lie_flow_snapshot(lie_job_flow(b), &flow) == LIE_FLOW_OK &&
+         flow.demand > 0 && flow.demand < 13);
+  unsigned initial = (unsigned)flow.demand;
+  fake_barrier_release();
+  lie_flow_event held = next(a);
+  assert(held.end == LIE_FLOW_ACTIVE && held.tokens == 13 &&
+         held.bytes == 13 * 256 && held.token_offset == 0);
+  unsigned char saved[13 * 256];
+  memcpy(saved, held.data, sizeof(saved));
+  lie_flow_event prior = next(b);
+  assert(prior.end == LIE_FLOW_ACTIVE && prior.tokens == initial &&
+         prior.token_offset == 0 && prior.bytes == initial * 256);
+  assert(lie_flow_release(lie_job_flow(b), prior.ticket) == LIE_FLOW_OK);
+  lie_core_info ci = {0};
+  assert(lie_flow_snapshot(lie_job_flow(a), &flow) == LIE_FLOW_OK &&
+         flow.borrowed == 1 && !flow.demand && !flow.in_flight);
+  /* Initial credits are consumed. Only the new speculative call is cancelled;
+   * already confirmed IDs and counters must remain available after retirement. */
+  fake_barrier_arm();
+  assert(lie_flow_request(lie_job_flow(b), 13) == LIE_FLOW_OK);
+  fake_barrier_wait();
+  lie_core_snapshot(c, &ci);
+  assert(ci.active == 2 && ci.executor_phase == LIE_EXECUTOR_DECODE);
+  lie_job_cancel(b);
+  assert(lie_flow_snapshot(lie_job_flow(b), &flow) == LIE_FLOW_OK &&
+         flow.in_flight == 1 && flow.dispatch_started == 1 &&
+         flow.published_tokens == initial);
+  /* Cancellation cannot release numerical work before the executor returns. */
+  lie_job_info info = {0};
+  lie_job_snapshot(b, &info);
+  assert(!info.retired);
+  assert(!memcmp(saved, held.data, sizeof(saved)));
+  fake_barrier_release();
+  lie_flow_event cancelled = next(b);
+  assert(cancelled.end == LIE_FLOW_CANCELLED && !cancelled.tokens);
+  for (unsigned n = 0; n < 5000; ++n) {
+    lie_job_snapshot(b, &info);
+    if (info.retired) break;
+    pause_short();
+  }
+  assert(info.retired && info.finish == LIE_FINISH_CANCEL &&
+         info.output_tokens == initial && info.mtp_drafted == initial - 1 &&
+         info.mtp_accepted == initial - 1 && info.decode_calls == 2);
+  size_t count = 1;
+  int32_t output[19];
+  assert(lie_job_output_tokens(b, output, 19, &count) == LIE_OK && count == initial);
+  for (size_t i = 0; i < count; ++i) assert(output[i] == 1000);
+  assert(lie_flow_snapshot(lie_job_flow(b), &flow) == LIE_FLOW_OK &&
+         !flow.in_flight && !flow.borrowed && !flow.queued &&
+         !flow.dispatch_started && flow.published_tokens == initial);
+  assert(lie_flow_next(lie_job_flow(b), &cancelled) == LIE_FLOW_CLOSED);
+  assert(!memcmp(saved, held.data, sizeof(saved)));
+  assert(lie_flow_release(lie_job_flow(a), held.ticket) == LIE_FLOW_OK);
+  assert(lie_flow_request(lie_job_flow(a), 6) == LIE_FLOW_OK);
+  lie_flow_event tail = next(a);
+  assert(tail.end == LIE_FLOW_ACTIVE && tail.tokens == 6 &&
+         tail.bytes == 6 * 256 && tail.token_offset == 13);
+  assert(lie_flow_release(lie_job_flow(a), tail.ticket) == LIE_FLOW_OK);
+  assert(next(a).end == LIE_FLOW_COMPLETE);
+  lie_job_snapshot(a, &info);
+  assert(info.retired && info.output_tokens == 19 && info.decode_calls == 2 &&
+         info.mtp_accepted == 17 && info.mtp_drafted == 17);
+  assert(lie_job_output_tokens(a, output, 19, &count) == LIE_OK && count == 19);
+  for (size_t i = 0; i < count; ++i) assert(output[i] == 1000);
+  for (unsigned n = 0; n < 5000; ++n) {
+    lie_core_snapshot(c, &ci);
+    if (ci.completed_requests == 1 && ci.cancelled_requests == 1) break;
+    pause_short();
+  }
+  assert(ci.state == LIE_READY && !ci.active && !ci.queued &&
+         !ci.output_blocked && ci.completed_requests == 1 &&
+         ci.cancelled_requests == 1 && !ci.failed_requests &&
+         ci.generated_tokens == 19 + initial && ci.cancel_during_decode == 1);
+  fake_calls calls = fake_calls_snapshot();
+  assert(calls.create == 2 && calls.close == 2);
+  lie_job_release(a);
+  lie_job_release(b);
+  lie_core_stop(c);
+  ready(c, LIE_STOPPED);
+  lie_core_destroy(c);
+}
 int main(void) {
   family(":fixture:", 8);
   family(":wide-fixture:", 13);
@@ -295,6 +407,7 @@ int main(void) {
   cache_identity();
   dispatch();
   invalid_burst();
+  core_cancelled_burst();
   puts("Model-neutral MTP bursts, credits, cancellation and output bounds: "
        "PASS (NOT-INFERENCE)");
 }

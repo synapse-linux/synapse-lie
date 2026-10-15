@@ -1,0 +1,251 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-mtp-ownership.v1",
+  "source_base": "dd1efab172afd15244c5f3e01877fe2bf83f1f3e",
+  "roadmap_items": [
+    "5.2",
+    "3.3",
+    "0.1"
+  ],
+  "source_files": [
+    {
+      "path": "src/inference.c",
+      "sha256": "3820dabd2065e2d3835b0ca6daf7ff381e8ba68dbb2df5e4d575bb02ffa26faf"
+    },
+    {
+      "path": "tests/test_mtp.c",
+      "sha256": "0021e65185d1c0aae45f41e6561dd370065c312bd8ad7f57b8a845ca691a418e"
+    }
+  ],
+  "source_review": {
+    "path": "evidence/refactor-mtp-ownership-20261015/source-review.json",
+    "sha256": "f03703bb8ac8d00af0fd3615c34a6f2364c29495a5f661fbc2ba77720008f95c"
+  },
+  "commands": [
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/build-asan/result.json",
+      "sha256": "ee7dff3aff03161f0e43dceeba04001ae6f57164b93c8ccc7f1d587e2aad5345",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-mtp",
+        "test-mtp-vision-reactive",
+        "test-core",
+        "test-inference",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/build-asan-r2/result.json",
+      "sha256": "f4621a1b4d15a34277057034870181389b8913fda0a9d5aee0513f97e8bb2bcc",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-mtp",
+        "test-mtp-vision-reactive",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/build-asan-r3/result.json",
+      "sha256": "dd519ba447cc89b25183b6cf4d69f78384b527b190335e6c945dba246dfb492d",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-mtp",
+        "test-mtp-vision-reactive",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/build-normal/result.json",
+      "sha256": "a415bc7e3500f8c63a2ec2e63c2465dc4c72aef1db68b55fa20e9373eb2a7db7",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-mtp",
+        "test-mtp-vision-reactive",
+        "test-core",
+        "test-inference",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/build-normal-r2/result.json",
+      "sha256": "94187618367d216c6032550bc1e71e03c0d2bd94db78c2ab8d524b58cb635118",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-mtp",
+        "test-mtp-vision-reactive",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/build-normal-r3/result.json",
+      "sha256": "0deaeb1a2657d507312566bc15967aea67fb73c4f33f28e9dcd3f763e7d63126",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-mtp",
+        "test-mtp-vision-reactive",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/test-asan/result.json",
+      "sha256": "b86a86a7f82dffd14a52e7f5b2444ae506a989a53156e428848db42272e00630",
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(mtp-model-neutral-reactive|mtp-vision-reactive|inference-reactive-contract|core-headless-lifecycle)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/test-asan-r2/result.json",
+      "sha256": "b603f2f7f09361cc20f1e907b6675a3b0c7676024eab0efd3708107d94877ae9",
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(mtp-model-neutral-reactive|mtp-vision-reactive)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/test-asan-r3/result.json",
+      "sha256": "11cc5ca6e8ff73159da09bff13689cb81f04436d9146a7a1b9aacbf44d1e77ac",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(mtp-model-neutral-reactive|mtp-vision-reactive)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/test-normal/result.json",
+      "sha256": "db63af2c53817a3198a239e5798be104d23e03222289155316b10c3db092737e",
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(mtp-model-neutral-reactive|mtp-vision-reactive|inference-reactive-contract|core-headless-lifecycle)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/test-normal-r2/result.json",
+      "sha256": "cd547e062d5b1ad066d8867b349956bc2ddbd2e252b0cb4b26c0ec82acb6fa98",
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(mtp-model-neutral-reactive|mtp-vision-reactive)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-mtp-ownership-20261015/test-normal-r3/result.json",
+      "sha256": "ba2851dd3b90a3a00cdb61fc5d1518790f946436b744215c31201573628c0ab4",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(mtp-model-neutral-reactive|mtp-vision-reactive)$"
+      ]
+    }
+  ],
+  "verification": {
+    "normal_distinct_checks_passed": 4,
+    "asan_ubsan_distinct_checks_passed": 4,
+    "synthetic_only": true,
+    "original_model_run": false,
+    "performance_benchmark": false,
+    "develop_merge": false,
+    "algorithms_changed": false
+  },
+  "accepted_scope": [
+    "Independent C2 core jobs with provider MTP, not an n-choice request.",
+    "One peer retains all bytes of a 13-token loan while the other cancels an in-flight speculative dispatch.",
+    "The cancelled peer retains its 8 already confirmed IDs/draft counters; the late burst publishes no IDs, bytes or extra draft counters.",
+    "The numerical reservation remains pinned until the barrier returns; terminal observed once, no retained reservation or queued chunk afterward.",
+    "Surviving job completes its 6-token tail at offset13, all19 IDs unchanged; exactly2 creates/closes, no failed/active/queued job or leaked blocked count.",
+    "Existing inference fixtures retain original cohort failure message and invalid-frontier message while suppressing all failed selected rows."
+  ],
+  "retained_failures": [
+    {
+      "receipts": [
+        "evidence/refactor-mtp-ownership-20261015/test-normal/result.json",
+        "evidence/refactor-mtp-ownership-20261015/test-asan/result.json"
+      ],
+      "exit_code": 8,
+      "cause": "New test assumed both jobs reached output_blocked==2 without accounting for the automatic initial output credits."
+    },
+    {
+      "receipts": [
+        "evidence/refactor-mtp-ownership-20261015/test-normal-r2/result.json",
+        "evidence/refactor-mtp-ownership-20261015/test-asan-r2/result.json"
+      ],
+      "exit_code": 8,
+      "cause": "Partial test correction still assumed explicit13 credits replaced the automatic initial credits; corrected test reads initial demand, grants only the delta, and consumes the peer initial confirmed chunk."
+    }
+  ],
+  "limits": [
+    "Synthetic fixtures are not actual predictor/target numerical or rollback qualification.",
+    "Current original Qwen/GLM supported MTP and independent-client C2 preservation remain3.3/5.2; historical provider evidence is scope-limited.",
+    "Qwen predictor/controller/rollback storage is still upstream private; GLM session owns its existing checkpoint/predict/verify implementation. Gate6 remains open."
+  ],
+  "remaining_ledger": "docs/development/REFACTORING-ROADMAP-2026-10-14.md"
+}
