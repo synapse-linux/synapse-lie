@@ -4,6 +4,7 @@
 
 #include "json_text.h"
 #include "url.h"
+#include "http_transport.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -27,11 +28,6 @@ lie_openai_route_view lie_http_openai_route_view(struct connection *c);
 bool lie_http_openai_model_view(struct connection *c,
                                 lie_openai_model_view *out);
 void lie_http_openai_submit(struct connection *c, bool responses);
-void lie_http_respond(struct connection *c, int code, const char *type,
-                      const char *body);
-void lie_http_error_response(struct connection *c, int code, const char *key);
-void lie_http_error_detail(struct connection *c, int code, const char *key,
-                           const char *message);
 void lie_http_route_openai(struct connection *c, char *query);
 
 #endif

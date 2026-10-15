@@ -6,6 +6,7 @@
 #undef main
 #include "lie/core.h"
 #include <assert.h>
+#include <errno.h>
 #include <poll.h>
 
 static void wait_core(lie_core *core,lie_core_state wanted) {
@@ -48,6 +49,44 @@ static void request(lie_core *core,lie_input_kind kind) {
     assert(state.output_tokens==3 && state.finish==LIE_FINISH_LENGTH && state.timing_valid);
     lie_job_release(job);
 }
+static void unsupported_prefix_cache(void) {
+    char directory[]="/tmp/lie-glm-prefix-refusal-XXXXXX",store[512];
+    assert(mkdtemp(directory));
+    assert(snprintf(store,sizeof(store),"%s/store",directory)<(int)sizeof(store));
+    for(unsigned disk=0;disk<2;++disk){
+        lie_core_options options={.model_path="literal-mock-only",.context=128,.chunk=2,.max_active=1};
+        if(disk)options.ssd=(lie_store_options){store,1024*1024,65536};
+        else options.prefix_cache_bytes=65536;
+        unsigned before_opens=opens,before_steps=steps;
+        lie_core *core=lie_core_create(&options);assert(core);wait_core(core,LIE_FAILED);
+        lie_core_info state;lie_core_snapshot(core,&state);
+        assert(strstr(state.error,"provider has no component-state support"));
+        assert(!state.ssd.enabled&&!state.ssd.pending&&!state.ssd.lookups&&!state.ssd.writes);
+        /* Unsupported state cannot fall back to another codec, open a store
+         * or create a numerical session. The common owner reports refusal. */
+        assert(access(store,F_OK)==-1&&errno==ENOENT);
+        lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
+        assert(opens==before_opens&&steps==before_steps&&!live_sessions);
+    }
+    assert(!rmdir(directory));
+}
+static void unsupported_vision(void) {
+    for(unsigned joint=0;joint<2;++joint){
+        lie_core_options options={.model_path="literal-mock-only",.context=128,
+            .chunk=2,.max_active=1,.vision_model_path="literal-projector-only"};
+        if(joint)options.mtp_model_path="literal-mock-only";
+        unsigned before_models=model_admissions,before_opens=opens,before_steps=steps;
+        lie_core *core=lie_core_create(&options);assert(core);wait_core(core,LIE_FAILED);
+        lie_core_info state;lie_core_snapshot(core,&state);
+        assert(strstr(state.error,"does not implement this capability"));
+        assert(!state.active&&!state.queued&&!state.vision.max_images);
+        lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
+        /* Actual GLM capability refusal: no target admission, numerical
+         * session or plaintext fallback, including the combined mode. */
+        assert(model_admissions==before_models&&opens==before_opens&&
+               steps==before_steps&&!live_sessions);
+    }
+}
 int main(void) {
     lie_core_options options={.model_path="literal-mock-only",.context=128,.chunk=2,.max_active=1};
     lie_core *core=lie_core_create(&options);assert(core);wait_core(core,LIE_READY);
@@ -55,6 +94,8 @@ int main(void) {
     request(core,LIE_INPUT_MESSAGES);
     lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
     assert(live_sessions==0);
+    unsupported_prefix_cache();
+    unsupported_vision();
     puts("GLM canonical core contract passed; mock device only, not inference");
     return 0;
 }

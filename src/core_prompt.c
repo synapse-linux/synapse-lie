@@ -212,7 +212,13 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
       if (!overflow || !r->truncate_oldest)
         break;
       if (vision) {
-        lie_error close_error = {0};
+        /* A failed close must not hide the overflow that required this retry.
+         * Keep a provider diagnostic, or the shared context-budget refusal
+         * when preparation succeeded but its physical prompt did not fit. */
+        lie_error close_error = error;
+        if (!close_error.message[0])
+          snprintf(close_error.message, sizeof(close_error.message),
+                   "context_budget_exceeded");
         if (lie_core_close_vision_prompt(&vision, &close_error) != LIE_OK) {
           lie_worker_poison(w, &close_error);
           lie_core_finish_job(w, index, LIE_FINISH_BACKEND,

@@ -1,5 +1,93 @@
 # DS4 / synapse-lie coordination
 
+
+## Shared-client phase-end guard closed — October15,2026
+
+`lie-refactor-clients-q2-corpus-20261015-r1`, plan
+`28ccbddd25f7fc4de5db98a2ecfb85c71cb59c42ec8b5a2d40c6c54b4ba51cf1`,
+completed four unchanged historical-reference Q2 ABBA walks, review and external
+keeper exit0;27 collected hashes verify. Strong
+`396c89afc3bde8199c978f1fd777a666390a157cc80a22edcf1270d6ddc26cd1`;
+release `815331dbe033a1468e5a2f7fe56cdfa96930e48ad3da44196963737232360a37`.
+Two external scans show owned groups absent, KFD empty, ports8000/19880 free,
+model metadata unchanged and matching registry tail. Original five locks were
+owner-waived. No owned job, lease, waiter, reservation or future grant remains.
+
+
+## SSD/joint r1 closed; bounded functional r2 — October 15, 2026
+
+`lie-refactor-client-parity-ssd-joint-20261015-r1` failed its cross-executable
+SSD assertion; own retirement/release and two external scans passed. Strong
+`ed97921e2027538df14be0c56d991d4799fe184169ad750d72c81934d648c224`;
+release `2da7d7c0d1160a393fa4fc2f04e6f01cb8367a42f2fe32abb08a0c2545852f4d`;
+registry `2599d81c45347eda2db3d530cf221d35dfd33bedbe179fc5ca29ee48937e3545`.
+All29 hashes verified, model metadata unchanged, KFD/groups empty, ports free.
+No r1 job or future grant remains. The failed assertion is preserved.
+
+Next single frozen scope is `lie-refactor-client-parity-ssd-joint-20261015-r2`,
+plan `f2f899e10ea33d07e5074099a23d7de34a071d8b34d785c065a9687369cd875a`:
+reuse sealed bench restart rows, privately copy/hash-verify own retained SSD
+payloads (at most1GiB, producer unchanged), independently restart the identical
+HTTP executable, then joint MTP+vision. Full Qwen weight identity read is
+explicitly scoped to that one SSD HTTP process. No sidecar/GLM heavyweight hash,
+remote build/install/tuning/cleanup. Owner-waived five locks/GLM peer declaration;
+fresh live admission and owned closure/release/external verification required.
+Original r2 runner/review exit0; all71 hashes verify. Strong closure
+`686f9757deb6a867490dd94102709e996fde85ac3ca615d645d61ef4c96a1c26`;
+release `8bd973e4470036db6a833682a0c6fe4f33e20b58f8716343a295f8d5a75dd46b`.
+External checks passed two empty owned/KFD scans, unchanged model metadata and
+free private ports; first temporary bind refusal retained. Registry
+`1060b205f7d674e70c1a97ec02b8e3638c41ea11444689aa4c803e1762bcb234`.
+No owned job, waiter, reservation or future grant remains.
+
+## Current-client feature window closed — October 15, 2026
+
+`lie-refactor-client-parity-features-20261015-r2`, plan
+`65d3f2cf8d7f9b88a37fbfa46426904ffbd94b280b60a1b964e82cf091acf53a`,
+passed five original Qwen/GLM functional cases and independent review. Collection
+verified150 hashes. Strong closure
+`33081527bb69fa84f548840cfc901e32d115c32e7bb6fcbb942b7c742b93f474`;
+release `87bc02c3ddf2ba59a9eb23a6275db668a2ea5676c21b25eaa13e5d05707ca051`.
+External verification passed two empty owned PID/group/KFD scans, free ports
+19891/19892, unchanged Qwen/GLM/predictor/projector metadata and the retained
+pre-split GLM binary hash. Registry SHA
+`ef0f447965adfcf1d086c71a57cb9cb04d050aa4e99765f0474c0aac17369b0b`.
+No owned job, waiter, reservation or future grant remains. Five locks remained
+waived by the owner; fresh live checks were enforced. r1 failed locally before
+SSH/stage on its copied launcher root and is retained. Scope covered current
+RAM/C2/MTP/image clients, not throughput, SSD, joint image+MTP or broad quality.
+See `evidence/refactor-feature-qualification-20261015/r2/` and the
+[checkpoint](development/validation/refactor-original-features-2026-10-15.json).
+
+## Matched original Qwen/GLM client windows closed — October 15, 2026
+
+`lie-refactor-client-parity-20261015-r1`, plan
+`0fdc39fc1d52877b5b219fa888dcc6efbf09ca33fa406981818194c5b1e11d69`,
+completed matched original Qwen C1 and n=2 bench/HTTP cases. The combined
+runner exited 1 when its GLM request incorrectly imposed thinking OFF; the
+existing GLM Low-only template refused before model forward. The two Qwen
+subcases passed a separate offline review of 51 hash-verified saved artifacts.
+Strong closure `51f1c830ca3f7c219795c1d8d6d52d637983887551536e62beb11ff34acd9ca7`
+and release `107944175f0e3ec2f82e52d65e549a0f832c51d63352e1bbebbd1955bcf9ccd8`
+passed external retirement checks. The full r1 failure remains preserved.
+
+`lie-refactor-client-parity-glm-20261015-r2`, plan
+`be656d4aed20058c08b07f20e8254c024d90e35ad09a7e47865cdf6f8312aa17`,
+then completed only the corrected Low-mode original GLM C1 pair, runner and
+independent review exit 0, with 27 hash-verified artifacts. No Qwen inference
+was repeated. Strong closure
+`d91f2d1d2f761f0c305ebde8ab7e03113f7d68691deb0caf2b62832d5a42da70`;
+release `5f5cd37deb51683a1fffb370d9ed37f392350b5d7b915e2dfe3145a7e2372470`.
+The first external checker retained exit 1 on a temporary port-bind refusal;
+later TCP inventory was empty and the unchanged checker passed on retry.
+Two external scans confirm owned groups absent, KFD empty, private ports
+19891/19892 free, model metadata unchanged and the matching registry release.
+Five original locks were omitted under the owner waiver. No owned job,
+waiter, reservation or future grant remains. These are bounded 18-token prompt
+functional checks, without a throughput or task-quality gate. The
+[receipt](development/validation/refactor-original-client-parity-2026-10-15.json)
+retains the exact scope and failures.
+
 ## Integrated core-owner Q2 phase-end window closed — October 15, 2026
 
 `lie-refactor-phase4-q2-corpus-20261015-r4`, frozen plan

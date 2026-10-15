@@ -1,0 +1,238 @@
+{
+  "schema": "synapse-lie.refactor-glm-session-split.v1",
+  "source_base": "6fc3af52146c3a1a7bf5ad1fb1575f17bb5a3fd2",
+  "branch": "feature/core-owner-phase4-integration",
+  "roadmap_items": [
+    "5a.1",
+    "0a.1",
+    "7.1"
+  ],
+  "source_files": [
+    {
+      "path": "cmake/glm53/CMakeLists.txt",
+      "sha256": "05cbab4fcbd68ceb013e3285cef80a70f0220d987566a0b42ae11c60bf8fc080"
+    },
+    {
+      "path": "src/models/glm53/session.c",
+      "sha256": "5fc84c8b67f4eac73160477dd28b1a8ad92ae71a25230f7ad1587a065cc1f67c"
+    },
+    {
+      "path": "src/models/glm53/session_decode.c",
+      "sha256": "2b3e7875bbca4c6f4d108dbb3ee3f6165e9f485740ff84c3c15e79b6e8ad3985"
+    },
+    {
+      "path": "src/models/glm53/session_internal.h",
+      "sha256": "2dbcdab8eae693bf443a800c1f028ea476eeb7bd106b37f4a7ad254b13d9e32f"
+    },
+    {
+      "path": "src/models/glm53/session_matrix.c",
+      "sha256": "aa60fb937b20a68abcbd84f987ea2aca8f02622f4a68772048f2503c53c2eb19"
+    },
+    {
+      "path": "src/models/glm53/session_mtp.c",
+      "sha256": "4035ca54a46b2c6c0bed99c62bcd585894380e304f144124c0b356257680362c"
+    },
+    {
+      "path": "src/models/glm53/session_open.c",
+      "sha256": "70838496035efaff34d890ed37c054d870b248006969f3ac40273e5a53b66586"
+    },
+    {
+      "path": "src/models/glm53/session_ops.h",
+      "sha256": "8db0c0ada68cdef9e9e9fd0fe3d90d4d58d7f6d7708582d92261ae4bf1c180fa"
+    },
+    {
+      "path": "src/models/glm53/session_prefill.c",
+      "sha256": "b4a178bb7f6946811a17ef775e5c79e6b43e8371340c5d16147557cf7cbb9169"
+    },
+    {
+      "path": "src/models/glm53/session_state.h",
+      "sha256": "9f1905b63b59eea813c5192f23bc94ddcc6aac63a990d6f4e805b3afa2744815"
+    }
+  ],
+  "deleted_sources": [
+    "src/models/glm53/prefill.inc",
+    "src/models/glm53/decode.inc"
+  ],
+  "commands": [
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/build-asan/result.json",
+      "sha256": "8d693cba6d4f39c79b1cd9daf315f977940a1fa844a4b82318619ebdac106a04",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test_glm53_session_lifetime",
+        "test_glm53_batch_graph",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/build-normal/result.json",
+      "sha256": "e52f4157fd7732cbf22d9dafa4eac0476ff6cb1981cbe54297e4ac867818fc69",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test_glm53_session_lifetime",
+        "test_glm53_batch_graph",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/build-product-glm/result.json",
+      "sha256": "4dfba98b44aea2ee346539da9130c1607075672cd7a5c44c61f0d3a00925c173",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-glm-product-20261015",
+        "--target",
+        "synapse-lie-bench",
+        "synapse-lie-server",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/build-standalone/result.json",
+      "sha256": "33f835e2c93153e7f6d4f91717b05f57ac39e353b8455500d919945c8f588474",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/glm-standalone",
+        "--target",
+        "test_glm53_session_lifetime",
+        "test_glm53_batch_graph",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/test-asan/result.json",
+      "sha256": "c69736798cae925f2dadc48de201ffef733f73f943709a7014c65a9ae3a26999",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(glm53_session_lifetime|glm53_batch_graph)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/test-normal/result.json",
+      "sha256": "c298adae47e9e56bbdcd83990b336ba962919484cd3f6ca583f9f64d9f495e6c",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(glm53_session_lifetime|glm53_batch_graph)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/test-standalone/result.json",
+      "sha256": "d00bc0932b9b584dc1a6d1cbb13c00e911e3d91253b2c989c4e058844fa4b289",
+      "exit_code": 8,
+      "child_exit_code": 8,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/glm-standalone",
+        "--output-on-failure",
+        "-R",
+        "^(glm53_session_lifetime|glm53_batch_graph)$"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/test-standalone-r2/result.json",
+      "sha256": "63777e8613358bf608eb1d3a65efe04cfbf8ede84a6ac462bfc32a1bd36cb4bf",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/glm-standalone",
+        "--output-on-failure",
+        "-R",
+        "^(glm53_session_lifetime|glm53_batch_graph)$"
+      ]
+    }
+  ],
+  "audits": [
+    {
+      "path": "evidence/refactor-glm-session-split-20261015/function-review.json",
+      "sha256": "67191f9b376afe835fc2ef0c0ad30533cb79a2de0696e7fa9d5ab116fb4eb301"
+    },
+    {
+      "path": "evidence/refactor-glm-session-split-20261015/function-review.py",
+      "sha256": "e3aa303d74ebc609c93cc4ca03371bdaa5a188a4a36bab82af2fa6d2b2005051"
+    },
+    {
+      "path": "evidence/refactor-glm-session-split-20261015/pending-function-review.json",
+      "sha256": "6b783f9e8861e76ac55dd01277ad400f87c151ce3728d1ff6639208888e57d64"
+    },
+    {
+      "path": "evidence/refactor-glm-session-split-20261015/protected-source-review.json",
+      "sha256": "507ad593aa0381a11f8897a758ae48ddfffd39bf966cfc923520481927acfb8c"
+    },
+    {
+      "path": "evidence/refactor-glm-session-split-20261015/symbol-review.json",
+      "sha256": "10e7648a97416420cdc1b89aa3178cef4bf21ed4ff313ad7e111cbd9b95ab4df"
+    }
+  ],
+  "verification": {
+    "functions_preserved": 57,
+    "contracts_byte_preserved": 7,
+    "normal_host_checks": 2,
+    "asan_ubsan_host_checks": 2,
+    "standalone_asan_ubsan_host_checks": 2,
+    "protected_paths_unchanged": 68,
+    "product_bench_server_linked": true,
+    "numerical_profile": "6cf90bec4ae8fc87dcaae0e06207dd7579ce36915a85df8a22d8652a25f7bfda",
+    "numerical_source_changed": false,
+    "original_model_run": false,
+    "performance_benchmark": false,
+    "develop_merge": false
+  },
+  "boundaries": [
+    "One C17 session source list shared by executor product and lifetime/batch graph fixtures, root and standalone.",
+    "Matrix routing, single-token decode, batched prefill and speculative checkpoint/predict/verify have separate private translation units.",
+    "57 bodies/signatures retain exact tokens modulo private names and static/inline linkage; existing compile guards and target definitions preserved.",
+    "Public session/state/matrix contracts unchanged; 30 exported archive definitions are unique.",
+    "No lifecycle manager, thread, allocation or per-token logging added."
+  ],
+  "retained_failures": [
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/test-standalone/result.json",
+      "exit_code": 8,
+      "cause": "Standalone sanitizer composition was first run without ASAN_OPTIONS=detect_leaks=0; LeakSanitizer refused ptrace. Same checks passed with the established sanitizer environment; no source change."
+    },
+    {
+      "receipt": "evidence/refactor-glm-session-split-20261015/audit-setup-failure.json",
+      "cause": "Audit initially keyed two file-local fail helpers as one global name; corrected audit keys, no product change."
+    }
+  ],
+  "limits": [
+    "Original GLM selected-path preservation remains at whole-delivery acceptance, not established by mock graph checks or linking.",
+    "Cross-translation-unit code generation and performance remain unmeasured until the phase-end guard.",
+    "Gufo Qwen model/session retirement remains 5a.2/6; this extraction does not replace those owners."
+  ],
+  "remaining_ledger": "docs/development/REFACTORING-ROADMAP-2026-10-14.md"
+}

@@ -1,0 +1,214 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-client-delivery.v1",
+  "source_commit": "1139435f",
+  "status": "accepted-awaiting-local-develop-integration",
+  "items": [
+    "1.1",
+    "2.1",
+    "2.2",
+    "3.1",
+    "3.2",
+    "3.3",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5a.1"
+  ],
+  "receipts": [
+    {
+      "path": "docs/development/validation/refactor-http-lifecycle-2026-10-15.json",
+      "sha256": "357ea40a03b8a5e40afd772cfd3854e7bc045fa1a68a715d81cd8aa830e6e6d5"
+    },
+    {
+      "path": "docs/development/validation/refactor-client-parity-2026-10-15.json",
+      "sha256": "f9426f39af0a7480dd04c2d332d769861e5fc21c7f1def512d74d47b7ce055fe"
+    },
+    {
+      "path": "docs/development/validation/refactor-original-client-parity-2026-10-15.json",
+      "sha256": "3569c46aea147e7da2f2a838aa9bfbce86e219effabdb81ec00f479a9b4e1196"
+    },
+    {
+      "path": "docs/development/validation/refactor-state-boundary-2026-10-15.json",
+      "sha256": "4781c659c60c7c2a6b5a326984f65a32e7890d2ca17679bfe83d3d4098d03688"
+    },
+    {
+      "path": "docs/development/validation/refactor-mtp-ownership-2026-10-15.json",
+      "sha256": "92d593f92f76e770ebabb10f25d0fdf90aa242fea8dc9b70f76acef9d4c20aa7"
+    },
+    {
+      "path": "docs/development/validation/refactor-vision-ownership-2026-10-15.json",
+      "sha256": "41f5e65581385607b916e138040a34a931731234153d5646e6855aa8f64f2d06"
+    },
+    {
+      "path": "docs/development/validation/refactor-glm-session-split-2026-10-15.json",
+      "sha256": "3865daecaec91813ae824cc09fb5967322bb48942ef7dd88c3962375fdf71b6a"
+    },
+    {
+      "path": "docs/development/validation/refactor-state-report-2026-10-15.json",
+      "sha256": "8147d2dfb8c82398139fcbb026799bde779d91e1c7cf20358fb67c467d70e060"
+    },
+    {
+      "path": "docs/development/validation/refactor-original-features-2026-10-15.json",
+      "sha256": "ceb77cd43d9df019e608b8a2d626e27a0a3971d883a6faf503eb6dbd5adf5872"
+    },
+    {
+      "path": "docs/development/validation/refactor-ssd-joint-2026-10-15.json",
+      "sha256": "c770322da3ca95e858be1623ee30f72919d5dc7abb0405ae4f9dfa9859131986"
+    },
+    {
+      "path": "evidence/refactor-client-delivery-20261015-r1/source-manifest.json",
+      "sha256": "a79e09ad1a9ba257020125edca4d272fdc8769df9745110c89da6ac90956514f"
+    },
+    {
+      "path": "evidence/refactor-client-delivery-20261015-r1/window-plan.json",
+      "sha256": "28ccbddd25f7fc4de5db98a2ecfb85c71cb59c42ec8b5a2d40c6c54b4ba51cf1"
+    },
+    {
+      "path": "evidence/refactor-client-delivery-20261015-r1/external-check.json",
+      "sha256": "f5c902806ef0082bd0a5afe41840bce8f2f9a6b30ffa5597adefbf8804d085e3"
+    },
+    {
+      "path": "evidence/refactor-client-delivery-20261015-r1/collection.json",
+      "sha256": "44cbafe9a911778b1468bcdb2bbfd1cebec936df888fafc17ceb0359d76eac89"
+    },
+    {
+      "path": "evidence/refactor-client-delivery-20261015-r1/preservation-review.json",
+      "sha256": "ef5e98f3de756be3d2582e5c075dd0f4fd9fba3be1d619d6357e8522518be8ee"
+    },
+    {
+      "path": "evidence/refactor-client-delivery-20261015-r1/pending-source-check.json",
+      "sha256": "e5873fc05a0814bcf37b9fbfa2366554604d35920815836857187ff92b42eb36"
+    },
+    {
+      "path": "evidence/refactor-client-delivery-20261015-r1/remote-stage/independent-review.json",
+      "sha256": "ab40deea85a58c66c12278484ac19631819e2d9b040218dc01284114854af685"
+    },
+    {
+      "path": "evidence/refactor-client-delivery-20261015-r1/remote-stage/strong-closure.json",
+      "sha256": "396c89afc3bde8199c978f1fd777a666390a157cc80a22edcf1270d6ddc26cd1"
+    },
+    {
+      "path": "evidence/refactor-client-delivery-20261015-r1/remote-stage/release.json",
+      "sha256": "815331dbe033a1468e5a2f7fe56cdfa96930e48ad3da44196963737232360a37"
+    }
+  ],
+  "benchmark_plan_sha256": "28ccbddd25f7fc4de5db98a2ecfb85c71cb59c42ec8b5a2d40c6c54b4ba51cf1",
+  "benchmark_actual_exit_code": 0,
+  "review_actual_exit_code": 0,
+  "external_keeper_actual_exit_code": 0,
+  "collected_hashes": 26,
+  "preservation_comparisons": 16,
+  "source_files_unchanged": 2810,
+  "rates": [
+    {
+      "context_tokens": 2048,
+      "pp_tps": 1590.4080066575634,
+      "tg_tps": 27.645253654724264,
+      "pp_samples": [
+        1587.3650110375195,
+        1593.4510022776071
+      ],
+      "tg_samples": [
+        27.42707464886754,
+        27.86343266058099
+      ],
+      "pp_delta_vs_saved_phase4_percent": 0.17793523986480153,
+      "tg_delta_vs_saved_phase4_percent": -1.1341266717729614,
+      "historical_control_pp_samples": [
+        926.8321395870388,
+        1549.9940800897486
+      ],
+      "historical_control_tg_samples": [
+        22.545311519535446,
+        27.826886289879738
+      ]
+    },
+    {
+      "context_tokens": 4096,
+      "pp_tps": 1511.8398865486752,
+      "tg_tps": 27.44684033018085,
+      "pp_samples": [
+        1515.7883777293243,
+        1507.891395368026
+      ],
+      "tg_samples": [
+        26.968337813929878,
+        27.925342846431825
+      ],
+      "pp_delta_vs_saved_phase4_percent": 0.22296714145217944,
+      "tg_delta_vs_saved_phase4_percent": -1.8534256590405973,
+      "historical_control_pp_samples": [
+        918.2018805586907,
+        1328.476004721959
+      ],
+      "historical_control_tg_samples": [
+        22.211797651008588,
+        27.803221448186644
+      ]
+    },
+    {
+      "context_tokens": 6144,
+      "pp_tps": 1496.3086143099117,
+      "tg_tps": 27.88329321491008,
+      "pp_samples": [
+        1498.9292346315679,
+        1493.6879939882558
+      ],
+      "tg_samples": [
+        27.796960618347455,
+        27.969625811472703
+      ],
+      "pp_delta_vs_saved_phase4_percent": 0.0025744396101590183,
+      "tg_delta_vs_saved_phase4_percent": -0.4528431279320233,
+      "historical_control_pp_samples": [
+        909.5086051973165,
+        1419.4080633820593
+      ],
+      "historical_control_tg_samples": [
+        23.473109298504692,
+        27.778387353027508
+      ]
+    },
+    {
+      "context_tokens": 8192,
+      "pp_tps": 1483.7929937154995,
+      "tg_tps": 27.873163898818692,
+      "pp_samples": [
+        1485.738410060081,
+        1481.8475773709179
+      ],
+      "tg_samples": [
+        27.79021798321971,
+        27.956109814417676
+      ],
+      "pp_delta_vs_saved_phase4_percent": -0.11560979554163797,
+      "tg_delta_vs_saved_phase4_percent": -0.3356267087011866,
+      "historical_control_pp_samples": [
+        942.095309218352,
+        1414.159677580653
+      ],
+      "historical_control_tg_samples": [
+        26.22049830694386,
+        27.773313199599357
+      ]
+    }
+  ],
+  "strong_closure_sha256": "396c89afc3bde8199c978f1fd777a666390a157cc80a22edcf1270d6ddc26cd1",
+  "release_sha256": "815331dbe033a1468e5a2f7fe56cdfa96930e48ad3da44196963737232360a37",
+  "numerical_algorithm_changed": false,
+  "sampling_policy_changed": false,
+  "kernel_selection_changed": false,
+  "reactive_owner_preserved": true,
+  "protected_pending_paths_unchanged": 68,
+  "future_grant": false,
+  "limits": [
+    "Recorded bounded client feature cases and unchanged selected algorithms, not exhaustive quality or all possible request geometries.",
+    "All128 output IDs and full prefill/decode logit hashes preserved against both accepted phase4 arms at2/4/6/8K. Historical output equality remains false; N1/N2 remain deferred.",
+    "PP means versus saved phase4 range from -0.116% to +0.223%. TG means are 0.336-1.853% lower, with a slower first candidate; record this variation, do not assert a causal speedup or proven zero regression. The second candidate reaches27.86-27.97t/s.",
+    "Historical control-a is anomalously slower than control-b; no causal speedup is inferred from aggregate current-v-historical deltas.",
+    "This Q2 guard does not measure GLM-specific speed or serving overhead. GLM MTP output preservation versus pre-split control is separately verified.",
+    "Executable-bound SSD identities intentionally do not enable cross-binary cache sharing; engine/build identity boundary remains6.2/7.1.",
+    "Gufo Qwen model/session/numerical/vision ownership remains open5a.2/6, as do kernel selection observations0b and final build retirement7."
+  ]
+}

@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Responses protocol through the real reactive C pipeline; synthetic tokens only."""
 import json
+import http.client
 import subprocess
 import sys
 import tempfile
@@ -10,17 +11,69 @@ from pathlib import Path
 from test_tools_http import exchange, port, TOOLS
 
 
-def events(body):
+def events(body, after=-1):
     result=[]
     for frame in body.strip().split('\n\n'):
         lines=frame.splitlines()
         assert len(lines)==2 and lines[0].startswith('event: ') and lines[1].startswith('data: '), frame
         item=json.loads(lines[1][6:])
         assert item['type']==lines[0][7:]
-        assert item['sequence_number']==len(result)
+        assert item['sequence_number']==after+1+len(result)
         result.append(item)
     assert '[DONE]' not in body
     return result
+
+
+def concurrent_replays(api, base):
+    # Two observers of the same live background record have independent
+    # cursors/options. Dropping one must not cancel the original consumer.
+    code, body = exchange(api, '/v1/responses', dict(
+        base, input='SLOW-DECODE', max_output_tokens=32, store=True,
+        background=True, metadata={'source': 'replay-fixture'}))
+    assert code == 200, body
+    saved = json.loads(body)
+    path = '/v1/responses/' + saved['id']
+    observers = []
+    try:
+        for after in (-1, 1):
+            connection = http.client.HTTPConnection('127.0.0.1', api, timeout=10)
+            observers.append(connection)
+            query = '?stream=true' + ('' if after < 0 else '&starting_after=' + str(after))
+            connection.request('GET', path + query)
+            response = connection.getresponse()
+            assert response.status == 200
+            first = response.readline() + response.readline() + response.readline()
+            assert len(events(first.decode(), after)) == 1
+            if after < 0:
+                abandoned = response
+            else:
+                survivor = response
+                survivor_first = first
+        code, body = exchange(api, path)
+        assert code == 200 and json.loads(body)['status'] == 'in_progress', body
+        abandoned.close()
+        observers[0].close()
+        frames = events((survivor_first + survivor.read()).decode(), 1)
+        terminals = [event for event in frames if event['type'] in (
+            'response.completed', 'response.incomplete', 'response.failed')]
+        assert len(terminals) == 1 and frames[-1] == terminals[0], frames
+        assert terminals[0]['type'] == 'response.incomplete', terminals
+        final = terminals[0]['response']
+        assert final['usage']['output_tokens'] == 32, final
+        code, body = exchange(api, path)
+        assert code == 200
+        retained = json.loads(body)
+        assert retained['status'] == final['status']
+        assert retained['output'] == final['output']
+        assert retained['metadata'] == saved['metadata'] == {'source': 'replay-fixture'}
+        code, body = exchange(api, path + '?stream=true')
+        assert code == 200
+        replay = events(body)
+        assert replay[-1]['response']['output'] == final['output']
+        assert replay[-1]['sequence_number'] == frames[-1]['sequence_number']
+    finally:
+        for connection in observers:
+            connection.close()
 
 
 def main():
@@ -98,6 +151,9 @@ def main():
                 assert code==200 and json.loads(body)['data'],body
                 code,body=exchange(a,'/v1/responses/'+stored['id']+'?stream=true')
                 assert code==200 and events(body)[-1]['type']=='response.completed',body
+                code,body=exchange(a,'/v1/responses/'+stored['id'])
+                assert code==200 and json.loads(body)==stored,body
+                concurrent_replays(a, base)
                 code,body=exchange(a,'/v1/responses',dict(base,previous_response_id=stored['id']))
                 assert code==200,body
                 code,body=exchange(a,'/v1/responses',dict(base,background=True))

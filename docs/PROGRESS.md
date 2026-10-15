@@ -2,6 +2,241 @@
 
 # Development progress
 
+
+## October 15 — shared client delivery accepted, local merge pending
+
+HTTP/core lifecycle, matched bench/server normalization, family state boundary,
+concurrency/MTP/vision ownership and the GLM session split have completed their
+recorded functional/source/sanitizer acceptance. The [delivery checkpoint](development/validation/refactor-client-delivery-2026-10-15.json)
+binds all receipts and limits. One final historical-reference ABBA Q2 guard
+completed: PP1590.408/1511.840/1496.309/1483.793 and TG27.645/27.447/27.883/
+27.873t/s at2/4/6/8K. All128 IDs plus full prefill/decode logit hashes match
+both accepted phase4 arms;2810 source files remain frozen. PP differs from
+saved phase4 by−0.116%..+0.223%; TG means are0.336%..1.853% lower, with a slower
+first candidate. The first historical control is anomalously slow; no causal
+speedup or proven zero TG regression is claimed. All27 collection hashes and
+external retirement checks pass. No product algorithm or fix was removed.
+
+Strong `396c89afc3bde8199c978f1fd777a666390a157cc80a22edcf1270d6ddc26cd1`;
+release `815331dbe033a1468e5a2f7fe56cdfa96930e48ad3da44196963737232360a37`.
+Next action is the authorized local develop merge, then0b/5a.2/6/7 work;
+Gufo retirement and the full roadmap remain open. No push/publication.
+
+
+## October 15 — remaining client state witnesses
+
+Original SSD/joint r1 exited1 on a test assumption: bench restart restored all
+1140 tokens, while HTTP correctly missed the executable-bound SSD namespace.
+The existing contract hashes full executable/loaded libraries; no cross-client
+binary portability was promised. Actual HTTP output IDs still matched the
+cold bench; MTP+vision was not reached. External closure passed, all29 hashes
+verified. Strong `ed97921e2027538df14be0c56d991d4799fe184169ad750d72c81934d648c224`;
+release `2da7d7c0d1160a393fa4fc2f04e6f01cb8367a42f2fe32abb08a0c2545852f4d`.
+
+The bounded r2 functional plan `f2f899e1…cd875a` reuses the passing bench rows,
+hash-verifies/copies the sealed producer state into a fresh owned directory,
+then restarts the identical HTTP executable and runs joint MTP+vision. Its
+synthetic driver/reviewer and both original cases pass. The original HTTP
+restart restores1140 SSD tokens with zero prefill; joint image/MTP matches
+99 physical IDs and32 output IDs, including25 drafted/23 accepted tokens.
+Independent review/collection pass (71 hashes); external retirement passed
+after a retained first bind failure. See the [checkpoint](development/validation/refactor-ssd-joint-2026-10-15.json). No algorithms,
+identity validation, kernels or numerical profiles changed. Follow the single
+[roadmap](development/REFACTORING-ROADMAP-2026-10-14.md): finish these witnesses,
+run one unchanged historical Q2 phase-end guard, then merge locally.
+
+## Current original-model client features pass — October 15, 2026
+
+One frozen suite on source `2d98828b` passed all five current Qwen/GLM feature
+cases, independent review and external retirement; 150 artifacts hash-verify.
+Qwen RAM cold/hot matches all1140 physical IDs and32 output IDs with full-prefix
+restore. Independent C2 jobs really batch through native and simultaneous HTTP
+clients, with matching30-token inputs/32 outputs and a separate held-loan peer
+completion/cancellation witness. Qwen MTP matches both clients, with23/23 drafts
+accepted. GLM embedded MTP matches clients and the retained pre-split control,
+with27 drafts/23 accepted and preserved32 output IDs. Both MTP runs match their
+greedy AR controls as diagnostics at these exact inputs.
+
+Original Qwen vision now runs through both clients and cache: the224 red/blue
+PNGs expand to the same86 physical IDs, yet blue misses red's cache, repeated
+red restores its full prefix, and all matched outputs/finish/retirement agree.
+The single answer token is not broad vision quality evidence. Numerical
+algorithms, profiles and sampling policy were unchanged.
+
+The [checkpoint](development/validation/refactor-original-features-2026-10-15.json)
+records exact bounds and receipts. Strong closure `33081527bb69fa84f548840cfc901e32d115c32e7bb6fcbb942b7c742b93f474`
+and release `87bc02c3ddf2ba59a9eb23a6275db668a2ea5676c21b25eaa13e5d05707ca051`
+passed two external empty-group/KFD scans, private ports and all model stats.
+The first invocation's local-only path error remains; r2 made no code changes.
+Current SSD restart and combined MTP+vision state are next. No throughput or
+quality gate, phase completion, develop merge or Gufo retirement is claimed.
+
+## Optional state reader matches the native diagnostics — October 15, 2026
+
+The three recorded optional Python state-report errors are resolved. The
+reader retains and validates native first-frontier/EOS diagnostics separately
+from pair/timing records, accepts completed partial chunks already supported
+by native state admission, and still refuses malformed, failed or incomplete
+records. Historical files without diagnostics remain readable. Native state,
+numerical and benchmark sources, measurement definitions and the historical
+performance reference are unchanged.
+
+Four affected Python cases pass with normal and ASan/UBSan synthetic producers:
+RAM clone/suffix, generated frontier, SSD restart/corruption and the new EOS
+case with all nine arm frontiers/stops. The latter also rejects malformed or
+duplicate diagnostics and failed/incomplete terminals. The former 22/25 run
+and the first new EOS-case failure on the stale modulo rule remain retained.
+This is not a new full-suite or GPU result. The [checkpoint](development/validation/refactor-state-report-2026-10-15.json)
+closes the named7.1 report subtask; provider/build retirement remains open.
+
+## Vision truncation close failures retain their cause — October 15, 2026
+
+The current vision ownership review found a missed branch: closing a prepared
+image prompt before a context-truncation retry reported only the close failure.
+A regression failed exit8 on this branch. The correction retains the initiating
+provider/context-budget error and appends the close failure, then retires before
+another preparation or prefill. Image parsing, physical positions, scope,
+numerical algorithms and ordinary successful paths are unchanged.
+
+Two focused normal and ASan/UBSan checks pass. They verify three close-failure
+locations with no forward work, including exactly-once sequence close after
+attachment, and actual GLM vision/MTP+vision refusal before model admission.
+Both Qwen and GLM bench/server link. The [checkpoint](development/validation/refactor-vision-ownership-2026-10-15.json)
+and [vision owner map](development/VISION.md#ownership-after-the-core-refactoring--october-15-2026)
+record current source boundaries. The ABI note now names the existing
+`lie_flow_return_empty` operation; no ABI was changed.
+
+Current original-image/model-state/client qualification remains3.3/5.3;
+Qwen private encoder removal remains6.3. N2 historical loop/close causality
+stays deferred. No GPU, performance test or develop merge occurred here.
+
+## Shared MTP failure/retirement ownership verified — October 15, 2026
+
+Two identical failed-cohort output clearing blocks now share one private
+operation in `inference.c`; the initiating diagnostic, selected-row order and
+all other inference statement tokens are preserved. AR and MTP keep the same
+reservation and core publication/retirement owners. The [ownership map](development/MTP.md#ownership-after-the-core-refactoring--october-15-2026)
+names the model-private predictor/checkpoint/rollback boundary explicitly.
+
+A new independent-C2 core fixture holds a 13-token output loan while the peer
+cancels in-flight speculative work. Initial confirmed IDs/counters remain;
+late output is suppressed, the numerical reservation retires after return,
+the surviving job completes its six-token tail, and both sequences close once.
+Four distinct normal and ASan/UBSan checks pass, including existing malformed
+frontier and original-error preservation tests. The two preliminary test setups
+incorrectly overlooked the core's automatic initial demand; their exit8
+receipts remain. The corrected test reads that demand and grants only its delta.
+
+The [checkpoint](development/validation/refactor-mtp-ownership-2026-10-15.json)
+updates existing 5.2 without adding a roadmap phase. No original-model,
+performance, numerical algorithm or develop-merge claim is made. Current
+model/client MTP and independent C2 qualification remain 3.3/5.2; vision and
+Gufo dependency removal remain their recorded items.
+
+## GLM session responsibilities separated without arithmetic changes — October 15, 2026
+
+Matrix selection, single-token decode, batched prefill and speculative
+checkpoint/predict/verify now have private C17 translation units. One session
+source list serves the product executor and both host fixtures in root and
+standalone builds. All 57 function bodies preserve tokens except private
+symbol names/linkage; seven state/public/catalog contracts remain unchanged.
+The selected numerical profile stays `6cf90bec4ae8`; no tuning, policy or
+precision changes were imported from protected work.
+
+Two lifetime/batch-graph checks pass normally, with ASan/UBSan and in the
+standalone sanitizer composition. The first standalone invocation omitted the
+established LeakSanitizer ptrace exclusion and failed exit8; its receipt remains,
+and the same checks passed with `detect_leaks=0`. Bench and server both link;
+30 executor archive symbols have one definition each. All 68 protected pending
+paths remain unchanged. The [checkpoint](development/validation/refactor-glm-session-split-2026-10-15.json)
+records source and command identities. Original-model preservation and the
+performance guard remain at whole-delivery acceptance. This is 5a.1 source
+verification, not a completed phase, develop merge or Gufo retirement.
+
+## Generic KVC storage and Qwen codec have separate owners — October 15, 2026
+
+The generic `lie_kvc` archive now contains only envelope framing. Qwen payload
+plan/decode/map/live-state functions belong to `lie_qwen_kvc`; the inspection
+tool and mixed wire/codec fixture link that family explicitly. Current C
+consumers include `lie/kvc_qwen_state.h`, while the old header forwards for
+source compatibility. The transitional adapter and its provider archive are
+unchanged. An include-only adapter edit initially triggered its recorded
+source/archive drift; the compatibility include retained the same inputs
+without weakening provenance or rebuilding numerical kernels.
+
+Fourteen focused checks pass in normal and ASan/UBSan builds. They cover
+canonical Qwen wire bytes, component/domain validation, independent clones,
+RAM/SSD restore, metadata/scope binding, cancellation, reactive SSD progress
+and auxiliary MTP/vision framing. A new GLM core case verifies requested RAM
+and SSD caching fail before numerical session creation or store opening.
+Its initial test-counter typo and both compiler exits remain recorded.
+LeakSanitizer stays disabled under ptrace.
+
+The [checkpoint](development/validation/refactor-state-boundary-2026-10-15.json)
+proves unchanged codec and shared-cache function bodies plus one definition per
+KVC symbol; generic envelope/store archives define no Qwen symbols. No format,
+cache policy, numerical algorithm or Gufo ownership promotion is claimed.
+Original Qwen matched-client cold/hot RAM/SSD qualification remains in 3.3/5.1;
+MTP/vision and final delivery integration remain open. No GPU or performance
+run occurred for this source checkpoint.
+
+## Original Qwen/GLM clients match bounded physical requests — October 15, 2026
+
+Current source `fbc363b3` passes matched original-weight bench/HTTP text
+requests for Qwen C1, Qwen n=2 choices and GLM C1. Each prompt has 18 physical
+tokens; Qwen produces one READY token per choice and GLM produces two tokens
+(one reasoning token) with READY as its answer. Complete prompt/output IDs,
+finish, prefill/cache counts and retired HTTP metadata match. All requests
+use context 4096, chunk 2048, budget 16, AR and cache 0; these are functional
+witnesses, not throughput measurements or broad task-quality evidence.
+
+The first combined window retains runner exit 1: its GLM test incorrectly
+requested thinking OFF, which the existing Low-only GLM template refuses
+before model forward. The successful Qwen subcases were independently
+reviewed from the same 51 hash-verified artifacts. A separately frozen GLM-only
+window corrected the request to Low, then passed runner/review and 27 hashes;
+Qwen was not rerun. The first GLM external check also retains its temporary
+port-bind refusal; later TCP inventory was empty and an unchanged-check retry
+passed without inference replay. Both windows strongly closed and released;
+external scans confirm owned identities absent, empty KFD, free private ports
+and unchanged model metadata.
+
+The [model-client receipt](development/validation/refactor-original-client-parity-2026-10-15.json)
+pins the two plans, binaries, actual exits and acceptance bounds. This closes
+the missing bounded text/choice witness in 3.1, with broader request/state and
+model-feature evidence still open in 3.3/5.1–5.3. No numerical source change,
+delivery-end benchmark or develop merge was made for this qualification.
+
+## HTTP lifecycle and matched client normalization — October 15, 2026
+
+The current refactoring branch has verified the HTTP interface/lifecycle
+subitems 1.1/2.1, reconciled 2.2's NUL-free internal comment and aligned frontend
+normalization under 3.2. The choice poll callback stays private to transport;
+no parser, event loop or job owner was added. YAML now accepts zero cache
+thresholds already supported by core/CLI, and the bench changes the shared
+generation ceiling only for explicit `--tg`. Resolved configuration reports
+the cache thresholds and flags. These two frontend behavior corrections are
+separate from the mechanical HTTP extraction.
+
+Matched CPU-only bench/server cases compare complete physical prompt IDs,
+output IDs, finish, retired metadata and prefill/cache counts for text, two
+choices, Unicode/spaced tool-result history, active reasoning and PNG image
+mapping. A live background Responses fixture now opens two replay observers
+with different cursors, drops one and verifies one terminal for the other,
+preserved metadata/output and a consistent later replay. Seven distinct
+updated checks pass in normal and ASan/UBSan builds; the existing 11 HTTP
+checks are reused for the remaining ownership matrix. LeakSanitizer stays
+disabled under ptrace. The pre-change zero-threshold test failure (exit8) and
+preliminary run are retained with their actual scope.
+
+The [checkpoint](development/validation/refactor-client-parity-2026-10-15.json)
+binds source hashes and command exits. All 68 protected pending paths remain
+unchanged; the parser, NUL/schema rejection tests, semantic retirement and
+historical corpus-walk implementation are preserved. Original-weight matched
+Qwen/GLM clients remain 3.1/3.3, with supported cache/MTP/vision evidence under
+5.1–5.3. No original-model run, performance result or develop merge is claimed
+for this checkpoint. The whole 1/2/3 delivery remains open.
+
 ## Owner turns read a compact internal core view — October 15, 2026
 
 The C17 prefill owner and decode planner previously copied the full public
@@ -17285,3 +17520,34 @@ run, numerical change or protected future-work import occurred. Gate 4 and
 remain partial and two open. Next is 1.1 private HTTP interfaces, then lifecycle
 and matched-client acceptance (2.1, 3.1–3.3) within one delivery. Historical Q2
 reference, phase-end-only benchmarks and explicit qualification limits remain.
+
+### 2026-10-15: HTTP transport checkpoint and detailed remaining actions
+
+Local work on `feature/core-owner-phase4-integration`, based on `6c887bcd`,
+extracts the existing connection parsing/write/close callbacks from server.c
+into connection_transport.c. The copied callback block is byte-identical.
+Stored-route interfaces no longer expose libuv; stored_transport.h retains
+the loop-facing view. Response/error declarations have one transport owner.
+Detailed telemetry helpers move without changing their bodies or publication
+order. Replay observers copy wire options, avoiding mutation of the stored
+owner's JSON; failed copying releases the new observer reference.
+
+The focused normal and ASan/UBSan suites each pass the same eleven HTTP checks.
+The new real-libuv fixture covers pending-write loan lifetime, repeated close,
+synchronous write refusal, rejection of a second write, and independent replay
+options. LeakSanitizer is disabled under ptrace; ASan/UBSan stays enabled.
+Both build failures remain: exit2 on the newly generated make target, then
+exit2 on the fixture's missing metrics library. The corrected build exits0.
+The checkpoint at `development/validation/refactor-http-lifecycle-2026-10-15.json`
+pins source hashes and command receipts. This is CPU functional evidence, not
+model inference, numerical qualification, a performance result or phase closure.
+
+The canonical roadmap now expands every one of its 19 residual stable IDs with
+concrete next actions and verification gaps. Files/dependencies, implementation,
+focused checks, original-model coverage and integration remain distinct. All
+68 protected pending-source entries rehash unchanged. The new HTTP changes stay
+on the feature branch; develop remains clean at `6c887bcd`, containing the
+accepted gate-4 merge `5a26a8de`. No develop merge, GPU job, benchmark or push
+occurred for this partial 1/2/3 checkpoint. Next is the remaining HTTP contract
+and lifecycle coverage review, then NUL-contract reconciliation and matched
+bench/server normalization/parity, with no numerical algorithm changes.

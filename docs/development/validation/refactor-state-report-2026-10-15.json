@@ -1,0 +1,108 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-state-report.v1",
+  "source_base": "04416d68ebced9a8e4337386fc446100b217739e",
+  "roadmap_items": [
+    "7.1",
+    "7.2",
+    "5.1"
+  ],
+  "source_files": [
+    {
+      "path": "tools/bench-report.py",
+      "sha256": "ead293ab53fb749f01afae6e67acf7b41fb174f2700833b5a05bed87c73abc2c"
+    },
+    {
+      "path": "tests/test_core_bench.py",
+      "sha256": "c38e349a8b0b1ebd1175f47041e4e4e896c075247b1c14e83caa3a97ca6b7a4a"
+    }
+  ],
+  "commands": [
+    {
+      "receipt": "evidence/refactor-state-report-20261015/test-python-asan/result.json",
+      "sha256": "83f94e402831178639ec5be08ecac107d56ecc1f99d8ce5e764fb108fcd13073",
+      "exit_code": 1,
+      "child_exit_code": 1,
+      "argv": [
+        "python3",
+        "tests/test_core_bench.py",
+        "evidence/refactor-phase4-reconciliation-20261015/build/test-synthetic-lie-bench",
+        "CoreBench.test_state_ssd_cross_process_exact_pairs_and_corruption",
+        "CoreBench.test_typed_state_clone_and_suffix",
+        "CoreBench.test_state_capture_after_generated_frontier",
+        "CoreBench.test_state_report_retains_native_frontier_and_stop_diagnostics"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-report-20261015/test-python-asan-r2/result.json",
+      "sha256": "cd96bd988de52f3b648ee31015d8ab970b6c798ff823a8cdfa34e7aba7e74ffa",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "python3",
+        "tests/test_core_bench.py",
+        "evidence/refactor-phase4-reconciliation-20261015/build/test-synthetic-lie-bench",
+        "CoreBench.test_state_ssd_cross_process_exact_pairs_and_corruption",
+        "CoreBench.test_typed_state_clone_and_suffix",
+        "CoreBench.test_state_capture_after_generated_frontier",
+        "CoreBench.test_state_report_retains_native_frontier_and_stop_diagnostics"
+      ]
+    },
+    {
+      "receipt": "evidence/refactor-state-report-20261015/test-python-normal/result.json",
+      "sha256": "036485419312f790f1454edc7f2b8bad80b6c077bbd8951799f257f1bc0239bd",
+      "exit_code": 0,
+      "child_exit_code": 0,
+      "argv": [
+        "python3",
+        "tests/test_core_bench.py",
+        "build/refactor-phase4-product-20261015/test-synthetic-lie-bench",
+        "CoreBench.test_state_ssd_cross_process_exact_pairs_and_corruption",
+        "CoreBench.test_typed_state_clone_and_suffix",
+        "CoreBench.test_state_capture_after_generated_frontier",
+        "CoreBench.test_state_report_retains_native_frontier_and_stop_diagnostics"
+      ]
+    }
+  ],
+  "source_review": {
+    "path": "evidence/refactor-state-report-20261015/source-review.json",
+    "sha256": "f874709f26d7bed8fc26808d06af4791d498b761a9a0471dc1d96687fe6101b8"
+  },
+  "verification": {
+    "focused_python_cases_normal": 4,
+    "focused_python_cases_asan_ubsan_producer": 4,
+    "leak_sanitizer": false,
+    "native_benchmark_source_changed": false,
+    "performance_reference_changed": false,
+    "original_model_run": false,
+    "performance_benchmark": false,
+    "develop_merge": false
+  },
+  "accepted_scope": [
+    "Three previously failing state report tests now pass: RAM clone/suffix, generated frontier, durable SSD restart/corruption.",
+    "Current native first_frontier and decode_stop events are retained verbatim in diagnostics; pair/timing rows keep their old validation and meaning.",
+    "Nine fresh/restore/capture-only frontiers plus nine observed EOS diagnostics survive the new EOS fixture; stop identity is not inferred from empty output.",
+    "Malformed identities/hash/stop metadata, duplicate diagnostic, failed terminal and incomplete evidence are refused.",
+    "Historical files without optional diagnostics stay readable and preserve identical pairs.",
+    "Native state capture accepts completed partial chunks; the optional reader no longer imposes an obsolete modulo rule. Provider capability checks remain in the native writer."
+  ],
+  "retained_failures": [
+    {
+      "path": "evidence/refactor-phase4-reconciliation-20261015/core-bench-python-asan.log",
+      "sha256": "2998b18eb92f7996657e32c26f3119704d356b78cdc0fbb4bd59a5d563567b28",
+      "cause": "Prior integration optional Python suite passed22/25 and failed3 on current native diagnostic event sequence; native state control remained passing."
+    },
+    {
+      "receipt": "evidence/refactor-state-report-20261015/test-python-asan/result.json",
+      "exit_code": 1,
+      "cause": "The new EOS diagnostic case at native-valid checkpoint5 exposed a second stale report constraint requiring checkpoint alignment to chunk4. Corrected only the optional reader; native/state/numerical code unchanged."
+    }
+  ],
+  "limits": [
+    "Only four affected optional-Python cases rerun, not a new full-suite26/26 claim.",
+    "ASan/UBSan applies to the native synthetic producer; Python itself is not sanitizer-instrumented.",
+    "Report source tested directly; generated build-copy refresh occurs on normal configure, no installation/deployment.",
+    "Gufo source/link retirement and the provider broad receipt coupling remain7.1; this repair closes only the identified optional state-reader drift."
+  ],
+  "remaining_ledger": "docs/development/REFACTORING-ROADMAP-2026-10-14.md"
+}

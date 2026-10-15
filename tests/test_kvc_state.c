@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic completed transfer provider. No model forward or device calls. */
-#include "lie/kvc_state.h"
+#include "lie/kvc_qwen_state.h"
 #include "../src/state_codec.h"
 #include "../src/state_internal.h"
 #include <assert.h>

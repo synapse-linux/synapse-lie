@@ -44,9 +44,19 @@ without opening the model or using the GPU. This check still verifies that
 profile-owned artifact paths refer to regular files. The server and core bench
 print the same fields, including paths, context, chunk, active jobs, cache,
 prefill capacity and generation policy. For a core benchmark, `--tg` overrides
-the profile's output-token default; on the server use `--max-output-tokens`.
+the profile's output-token default only when supplied explicitly; the bench's
+default request budget does not replace the shared generation ceiling. On the
+server use `--max-output-tokens` to override that ceiling.
 For physical input IDs, the bench remains a raw-token client; HTTP chat adds
 its own template and wire semantics.
+
+`kv_cache.policy` accepts zero for `min_tokens`, `cold_max_tokens`,
+`continued_interval_tokens`, `boundary_trim_tokens` and
+`boundary_align_tokens`, following the existing core policy. In particular,
+zero disables continued capture and boundary alignment respectively. The
+profile retains its existing upper bound of 1,048,576 for these thresholds;
+CLI bounds are unchanged. `--config-check` prints each threshold and the
+`text_prefix`/`capture_finish` flags so frontend overrides are inspectable.
 
 Profile loading and a successful check establish configuration parity only.
 Original-weight correctness, model-family capability and performance still

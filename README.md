@@ -3,7 +3,8 @@
 
 The optional [GLM53 integration](docs/GLM53-CORE-INTEGRATION.md) builds both
 `synapse-lie-bench` and `synapse-lie-server` against the current C17 core.
-Its numerical profile remains opt-in. A bounded original-weight C1 and Chat
+Its C17 session separates matrix routing, prefill, decode and MTP; both
+clients link the same executor. Its numerical profile remains opt-in. A bounded original-weight C1 and Chat
 HTTP witness passed; broader model quality and performance qualification
 remain open.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)
@@ -25,12 +26,25 @@ The server and canonical core bench now share an explicit
 default.
 Both clients also treat a provider model-close error reported by the stopped
 core as a failed process exit; the native core bench records a failed terminal.
-The direct core bench accepts `--chat-file` for text-only OpenAI Chat requests.
+The direct core bench accepts `--chat-file` for OpenAI text/tool Chat requests
+and data-URL images with an admitted vision model.
 It uses the server's C parser, Chat-to-core conversion and multi-choice
 admission for `n=2..8`, with a reproducible seed required for sampling.
 Reports identify this single-request cohort
 separately from independent `--users` and from raw text or physical tokens.
 Chat `max_tokens` must fit the configured generation ceiling, as on the server.
+Only an explicit `--tg` overrides that shared ceiling. The synthetic
+bench/server contract compares physical prompt IDs, output IDs, finish and
+retirement for text, choices, tool history, reasoning and image mapping;
+original-model feature parity remains separately tracked in the roadmap.
+Bounded [original-weight client checks](docs/development/validation/refactor-original-client-parity-2026-10-15.json)
+now match physical/output IDs and retirement for Qwen C1/n=2 and GLM C1.
+The [current feature suite](docs/development/validation/refactor-original-features-2026-10-15.json)
+also matches bounded Qwen RAM/C2/MTP/image and GLM embedded-MTP client paths;
+durable restart, combined MTP/vision and broader qualification remain open.
+The shared [state/cache contract](docs/reference/STATE.md) keeps generic
+storage independent from Qwen payload interpretation; the GLM provider
+explicitly refuses unsupported prefix-state caching.
 OpenAI model list and detail responses share one protocol projection.
 Stored-response objects, tool-call JSON, request options and live JSON/SSE
 decoration now share a dedicated OpenAI wire module; libuv transport stays in
@@ -127,6 +141,12 @@ can be configured together. Recorded original-weight functional checkpoints
 cover HTTP, RAM/SSD checkpoints and reactive cancellation. The integrated
 sampler/vision runtime passes the recorded GPU functional checks; quality and
 performance gates remain open.
+The [current refactoring delivery](docs/development/validation/refactor-client-delivery-2026-10-15.json)
+adds matched Qwen RAM/SSD restart, C2, MTP, image and joint image/MTP client
+witnesses, plus original GLM MTP preservation. Its unchanged-reference Q2
+phase-end guard retains IDs/logits and records both rates and variation. These
+bounded checks do not retire the Gufo model/session dependency or establish
+broad model quality.
 
 The [original-weight OpenAI control gates](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#original-weight-http-ar-and-mtp-gates)
 pass 37 checks in both AR and MTP on Strix Point, including tools, automatic

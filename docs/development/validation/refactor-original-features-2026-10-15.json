@@ -1,0 +1,141 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-original-features.v1",
+  "source_commit": "2d98828b7e92772eda83cf554428be86ed25cabc",
+  "items": [
+    "3.3",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5a.1"
+  ],
+  "plan_sha256": "65d3f2cf8d7f9b88a37fbfa46426904ffbd94b280b60a1b964e82cf091acf53a",
+  "cases": [
+    {
+      "case": "qwen-ram",
+      "prompt_tokens": 1140,
+      "output_tokens": [
+        32,
+        32
+      ],
+      "full_prefix_cold_hot_match": true,
+      "ids_finish_counts_retirement_match": true
+    },
+    {
+      "case": "qwen-mtp",
+      "prompt_tokens": 30,
+      "output_tokens": [
+        32
+      ],
+      "greedy_ar_ids_equal_diagnostic": true,
+      "mtp_drafted": 23,
+      "mtp_accepted": 23,
+      "held_loan_peer_completion_cancel": true,
+      "ids_finish_counts_retirement_match": true
+    },
+    {
+      "case": "qwen-c2",
+      "prompt_tokens": 30,
+      "output_tokens": [
+        32
+      ],
+      "c1_c2_ids_equal_diagnostic": true,
+      "held_loan_peer_completion_cancel": true,
+      "independent_http_c2_batch": true,
+      "ids_finish_counts_retirement_match": true
+    },
+    {
+      "case": "qwen-vision",
+      "prompt_tokens": 86,
+      "output_tokens": [
+        1,
+        1
+      ],
+      "full_prefix_cold_hot_match": true,
+      "same_image_hot_changed_image_miss_red_restore": true,
+      "ids_finish_counts_retirement_match": true
+    },
+    {
+      "case": "glm-mtp",
+      "prompt_tokens": 28,
+      "output_tokens": [
+        32
+      ],
+      "greedy_ar_ids_equal_diagnostic": true,
+      "mtp_drafted": 27,
+      "mtp_accepted": 23,
+      "pre_split_glm_mtp_ids_preserved": true,
+      "ids_finish_counts_retirement_match": true
+    }
+  ],
+  "receipts": [
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/r2/window-plan.json",
+      "sha256": "65d3f2cf8d7f9b88a37fbfa46426904ffbd94b280b60a1b964e82cf091acf53a"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/r2/source-manifest.json",
+      "sha256": "17cbd1d82492b7ce0e4a9f7d4fd8d9fb0829231a36d1586162d28d5ba93d33d0"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/r2/lie-refactor-client-parity-features-20261015-r2-launch.json",
+      "sha256": "9650d089855847b08dc7e353c8a4a22f2158b7ae90efdccac6dcd46bcdbdf567"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/r2/collected/independent-review.json",
+      "sha256": "66e0426ddad6a62a20713a4fdc925ea27db55bde9008281b7ebb4f9ad737338b"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/r2/collected/strong-closure.json",
+      "sha256": "33081527bb69fa84f548840cfc901e32d115c32e7bb6fcbb942b7c742b93f474"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/r2/collected/release.json",
+      "sha256": "87bc02c3ddf2ba59a9eb23a6275db668a2ea5676c21b25eaa13e5d05707ca051"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/r2/collection.json",
+      "sha256": "bc63662313e25eb71e2b2cee65035957b61d429fcb9546f467675c7c9bcc9ce6"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/r2/external-check.json",
+      "sha256": "a95c95bb2a9cf6e686012528a68cc5e9021dd7e3c83abcfb5105ec49fa84ad74"
+    },
+    {
+      "path": "evidence/refactor-feature-qualification-20261015/r1/local-pre-stage-failure.json",
+      "sha256": "8e044d88c8861b9805c38ae668926f28944ecb662de30eb0a454a4936e1266a4"
+    }
+  ],
+  "actual_exit_codes": {
+    "runner": 0,
+    "review": 0,
+    "external_keeper": 0,
+    "local_r1_pre_stage_failure": 1
+  },
+  "collected_hashes_verified": 150,
+  "strong_closure_sha256": "33081527bb69fa84f548840cfc901e32d115c32e7bb6fcbb942b7c742b93f474",
+  "release_sha256": "87bc02c3ddf2ba59a9eb23a6275db668a2ea5676c21b25eaa13e5d05707ca051",
+  "registry_sha256": "ef0f447965adfcf1d086c71a57cb9cb04d050aa4e99765f0474c0aac17369b0b",
+  "model_metadata_unchanged": true,
+  "retained_pre_split_glm_binary_verified": true,
+  "original_weight_inference": true,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "develop_merge": false,
+  "lease_policy": "Owner-waived five FDs; fresh registry/KFD/model/thermal checks and strong owned closure retained.",
+  "accepted_scope": [
+    "Qwen RAM1140 physical tokens, cold and full-prefix hot,32 output IDs through both clients.",
+    "Independent Qwen C2,30 physical tokens,32 output IDs; native and simultaneous independent HTTP requests actually batch. Direct held-loan peer completion/cancellation passes.",
+    "Qwen MTP30 physical tokens,32 output IDs,23 drafted/23 accepted; matched clients, greedy AR equality diagnostic and original held-loan peer/cancel pass.",
+    "Qwen image86 physical tokens, one answer token, cold/hot matched clients; different224 RGB PNGs have identical physical IDs but distinct scopes, blue misses and red restores.",
+    "GLM embedded MTP28 physical tokens,32 output IDs,27 drafts/23 accepted; target AR diagnostic matches and saved pre-split MTP control retains IDs/finish/counts."
+  ],
+  "limits": [
+    "No current SSD restart or joint MTP+vision cache qualification yet; these are the next bounded functional scope.",
+    "No independent FP64, vision quality, large-context feature, stochastic RNG or corruption/fault numerical claim.",
+    "AR/MTP and C1/C2 equality are diagnostics at the exact frozen inputs, not all-input equivalence or performance claims.",
+    "The r1 launch failed locally before SSH because the new evidence directory nesting invalidated the copied launcher root; r2 fixed only launcher/collector path resolution.",
+    "Final delivery-end historical Q2 2/4/6/8K benchmark and integration remain pending; all broader Gufo retirement items remain."
+  ],
+  "remaining_ledger": "docs/development/REFACTORING-ROADMAP-2026-10-14.md"
+}

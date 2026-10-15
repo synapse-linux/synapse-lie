@@ -672,19 +672,22 @@ if(BUILD_TESTING)
   endforeach()
 endif()
 if(LIE_KVC_INTERCHANGE)
-  add_library(lie_kvc STATIC src/kvc.c src/models/kvc_qwen.c)
+  # Envelope framing is model-neutral; family payload interpretation belongs
+  # to the Qwen codec and is linked only by explicit Qwen consumers.
+  add_library(lie_kvc STATIC src/kvc.c)
   target_include_directories(lie_kvc PUBLIC include)
   target_link_libraries(lie_kvc PUBLIC OpenSSL::Crypto)
-  add_library(lie_qwen_kvc STATIC src/models/kvc_qwen_map.c src/models/kvc_qwen_state.c)
+  add_library(lie_qwen_kvc STATIC src/models/kvc_qwen.c
+    src/models/kvc_qwen_map.c src/models/kvc_qwen_state.c)
   target_include_directories(lie_qwen_kvc PUBLIC include)
   target_link_libraries(lie_qwen_kvc PUBLIC lie_kvc lie_qwen_state)
   add_executable(synapse-lie-kvc tools/lie-kvc.c)
-  target_link_libraries(synapse-lie-kvc PRIVATE lie_kvc)
+  target_link_libraries(synapse-lie-kvc PRIVATE lie_qwen_kvc)
   if(BUILD_TESTING)
     add_executable(test-kvc-fixtures tests/kvc_fixtures.c)
     target_compile_options(test-kvc-fixtures PRIVATE -UNDEBUG)
     add_executable(test-kvc tests/test_kvc.c)
-    target_link_libraries(test-kvc PRIVATE lie_kvc)
+    target_link_libraries(test-kvc PRIVATE lie_qwen_kvc)
     target_link_options(test-kvc PRIVATE -Wl,--wrap=pread -Wl,--wrap=pwrite)
     lie_python_test(kvc-wire-interchange-python ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_kvc_fixture.py $<TARGET_FILE:test-kvc> $<TARGET_FILE:synapse-lie-kvc>)
     add_executable(test-kvc-map tests/test_kvc_map.c)
@@ -3329,6 +3332,7 @@ target_link_libraries(synapse-lie-bench-report PRIVATE lie_bench_native)
 set(LIE_SERVER_HTTP_SOURCES
   src/server.c
   src/http/server_options.c
+  src/http/connection_transport.c
   src/http/debug_witness.c
   src/http/response.c
   src/http/event_delivery.c
@@ -3357,6 +3361,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/openai_single.c
   src/http/actuator.c
   src/http/telemetry.c
+  src/http/telemetry_detail.c
   src/http/telemetry_registration.c
   src/http/telemetry_bridge.c
   src/http/url.c)
@@ -3581,6 +3586,14 @@ if(BUILD_TESTING)
   # The fixture is a different binary. It cannot be selected in the server.
   add_executable(test-synthetic-server ${LIE_SERVER_HTTP_SOURCES} tests/fake_executor.c)
   target_link_libraries(test-synthetic-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP)
+  add_executable(test-http-write-lifetime tests/test_http_write_lifetime.c
+    tests/fake_executor.c src/http/connection_transport.c
+    src/http/request_lifecycle.c src/http/event_delivery.c src/http/response.c)
+  target_compile_options(test-http-write-lifetime PRIVATE -UNDEBUG)
+  target_link_options(test-http-write-lifetime PRIVATE -Wl,--wrap=uv_write)
+  target_link_libraries(test-http-write-lifetime PRIVATE lie_runtime lie_metrics lie_uv PkgConfig::HTTP)
+  add_test(NAME http-write-lifetime COMMAND test-http-write-lifetime)
+  set_tests_properties(http-write-lifetime PROPERTIES TIMEOUT 30)
   find_package(Python3 QUIET COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
     add_test(NAME http-protocol-routes COMMAND ${Python3_EXECUTABLE} -B

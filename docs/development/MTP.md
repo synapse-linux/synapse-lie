@@ -80,6 +80,36 @@ job records include admitted bound and draft/acceptance counts. The actuator
 executor snapshot includes aggregate completed, non-cancelled draft/acceptance
 counts. Proposals and rejected tokens are never counted as generated output.
 
+## Ownership after the core refactoring — October 15, 2026
+
+Bench and HTTP submit to the same owner below. AR and MTP use the same output
+reservation, result validation and retirement path; predictor mathematics and
+rollback remain model-specific. No additional scheduler or per-job thread is
+introduced.
+
+| Resource or transition | Current source owner | Release/publication rule |
+| --- | --- | --- |
+| Admitted predictor and burst bounds | `core_model_admission.c:admit_mtp`, provider `lie_backend_open_mtp*` | Capability/version checks precede jobs; model closes on the one worker owner. |
+| Job sequence and initial demand | `core_submit.c:lie_core_submit`, owner admission | Each flow receives `LIE_OUTPUT_SLOTS` initial credits. Additional consumer demand adds credits; it does not replace them. |
+| Per-row generation/context/steering budget | `core_decode.c:decode_step_budget`, `collect_decode_rows` | Existing slot order and provider maximum are preserved; unsupported burst controls keep scalar behavior. |
+| Output reservation | `inference.c:lie_inference_prepare`, `flow.c` | Reserve/begin before numerical dispatch; blocked rows do not steal another row's credits. |
+| Target/predictor checkpoint and rollback | Qwen private `Session::DecodeStep/DecodeBatch`; GLM `executor.c:sequence_decode_mtp_burst` plus `session_mtp.c` | Provider retains speculative state until target verification/reconciliation; this refactoring does not change either algorithm or claim Qwen ownership retirement. |
+| Failed selected cohort | `inference.c:fail_selected_rows` | One shared clearing operation preserves the initiating diagnostic, suppresses selected outputs and leaves unselected rows alone. It does not free running reservations. |
+| Confirmed bytes/IDs and draft counters | `core_decode_validate.c`, `core_decode_publish.c` | Validate the whole completed call before publication. Cancelled late bursts add no output or draft/acceptance counters. Previously confirmed output remains. |
+| Cancellation and final sequence close | `core_retire.c:lie_job_cancel`, `lie_core_finish_job` | Cancellation latches only. Numerical completion precedes reservation abort and sequence destruction; detach under the job gate, close once on the owner, then expose retired metadata. |
+
+The [refactoring checkpoint](validation/refactor-mtp-ownership-2026-10-15.json)
+adds an independent-C2 core witness: one consumer holds a complete 13-token
+loan while its peer is cancelled during the next speculative call. The peer's
+initial eight confirmed tokens survive; no late token escapes. The survivor
+then completes its six-token tail, and both sequences close exactly once.
+The reservation remains pinned until the mock numerical barrier returns.
+Four distinct inference/core/MTP checks pass normally and with ASan/UBSan;
+these are synthetic ownership checks, not original predictor or rollback
+numerical qualification. Two initial test assumptions about automatic demand
+failed and remain in the receipts. Original-current-provider feature and
+client acceptance remains in roadmap 3.3/5.2.
+
 ## Cache and remaining gates
 
 The C state codec now describes DS4 predictor K/V, raw index and pooled keys,

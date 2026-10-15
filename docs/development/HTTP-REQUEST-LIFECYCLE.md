@@ -29,7 +29,7 @@ assembly. Both pumps receive a stack-only `lie_http_pump_view` from
 `request_transport.c`: it borrows request state, model ID and live pointers to
 the transport flags. `request_event.h` provides one inline event-loan rule for
 the pumps and transport. Neither pump includes the private connection layout;
-`server.c` keeps connection writes and closure. Their terminal failures use
+`connection_transport.c` keeps connection writes and closure. Their terminal failures use
 one request-state decision for foreground cancellation; the transport handles
 tool-validation accounting and the pre-header HTTP error. Each pump retains its own Chat or
 Responses SSE terminal formatting after headers have been sent.
@@ -60,9 +60,9 @@ admitted work before stored admission rolls back the record.
 `src/http/stored_record_prepare.c` owns record insertion, options construction
 and memory charging from borrowed request data. It returns the record and
 options to stored admission or releases them before reporting failure.
-`server.c` owns connection libuv handles, response buffers and the timing of
+`src/http/connection_transport.c` owns connection libuv handles, response buffers and the timing of
 writes. `src/http/response.c` owns shared status/header/error projection and
-final response assembly from data-only arguments. `server.c` performs the
+final response assembly from data-only arguments. `connection_transport.c` performs the
 transport handoff, optional live-wire decoration and write.
 It also owns the first SSE write and its HTTP 200 publication for one-choice
 Chat/Responses, multiple-choice Chat and retained replay. Their event payloads
@@ -77,6 +77,10 @@ or cancellation. It acquires that reference before requesting cancellation
 and releases it when a foreground record refuses cancellation; the transport
 then starts the wait pump. The stored route selects the endpoint and maps HTTP
 errors.
+Replay also deep-copies the stored wire options before adding observer fields;
+neither a second observer nor the stored owner shares mutable decoration.
+Copy failure releases the acquired record reference before returning without
+changing request state.
 For live JSON/SSE output, `server_views.c` borrows the connection, job
 and retained record fields into a stack-only wire view. `src/http/openai_wire.c` formats
 that view without owning transport state or including the connection layout.
@@ -85,7 +89,8 @@ lookup, background timeout, expiry and shutdown retirement on the same libuv
 loop. `server.c` supplies the timer's monotonic timestamp and initiates
 shutdown; it does not decide when to cancel or dispose a retained record.
 The lifecycle borrows the record store, retained-list head, loop, model ID and
-timeout from the transport for one operation. It no longer includes the
+timeout from the transport for one operation through `stored_transport.h`.
+The route-facing `stored_lifecycle.h` exposes no libuv type. The lifecycle no longer includes the
 private server/connection layout. The transport scans its connection list and
 pumps replay observers when the lifecycle reports a record event; this creates
 no additional record or job reference.
@@ -135,12 +140,15 @@ original job's event ticket or returns its output credit.
 | Background timeout and expiry | Stored lifecycle | On the server timer, cancel an unowned unfinished job after the configured inference timeout. Dispose a completed record only after the record store no longer returns it. Shutdown retires records with no foreground connection. |
 | Foreground detach | Stored lifecycle | Clear the retained record's foreground pointer after the connection handles close. Continue an unfinished record via its event poll; cancel if polling cannot start. During shutdown, dispose it instead. |
 | Stored replay or cancel wait | Request lifecycle, OpenAI replay projector and HTTP transport | The lifecycle acquires the observer connection's record reference before enabling replay or cancellation polling. A refused cancellation releases this reference and leaves the foreground record readable. The projector advances only its journal cursor and sequence. The transport writes each chunk or closes the observer; the original consumer retains output credit. |
-| Final retirement | HTTP request lifecycle and transport | After all libuv handles close and no write or ticket loan remains, `request_lifecycle.c` detaches the foreground stored request and releases its record/job/choices references, wire options and request/choice output. `server.c` then removes and frees the connection and its HTTP body. |
+| Final retirement | HTTP request lifecycle and transport | After all libuv handles close and no write or ticket loan remains, `request_lifecycle.c` detaches the foreground stored request and releases its record/job/choices references, wire options and request/choice output. `connection_transport.c` then removes and frees the connection and its HTTP body. |
 
 The HTTP protocol modules use borrowed views without a new job scheduler,
 per-token callback layer or per-request heap object. Only `server.c`,
-`server_views.c` and `request_transport.c` include the private server layout;
-they own transport writes, view construction and libuv polling. The shared
+`connection_transport.c`, `server_views.c`, `request_transport.c` and the
+diagnostic-only `debug_witness.c` include the
+private server layout. They own bootstrap/shutdown, connection parsing and
+writes, view construction, libuv polling and opt-in witness capture respectively.
+The shared
 request state owns admission, event credit, cancellation and final retirement.
 This closes delivery D's HTTP ownership boundary. Further reduction of the
 transport layout is phase 1/2 work, and CPU fixtures establish protocol and
@@ -157,3 +165,33 @@ from `server_views.c`; both live output pumps borrow their view from the
 transport. History resolution, stored-record linkage and HTTP error projection
 still use opaque server/connection operations. Replay, retained-record
 lifecycle and transport remain the broader phase 1/2 work.
+
+The local 1/2 checkpoint extracts detailed preparation, completion, loop and
+diagnostic projection into `telemetry_detail.c`, retaining snapshot, publication
+and JSON field order. `telemetry.c` still owns metric registration and the
+overall Actuator projection; no second metric state or collection loop exists.
+The `http-write-lifetime` CPU fixture uses real private-loopback libuv writes
+and core event loans to observe pending callbacks, close, write refusal and
+replay-options isolation. The choice poll callback is private to
+`request_transport.c`; the OpenAI choice header exposes no libuv type. OpenAI
+routes still use llhttp's method constants, without owning a parser.
+
+The current acceptance mapping reuses the retained HTTP checkpoint and adds
+the missing simultaneous-observer check. It does not require a new lifecycle
+manager or a Cartesian repetition of every feature in every transport mode.
+
+| Lifecycle boundary | Existing or added acceptance |
+| --- | --- |
+| Pending write, credit and final free | `http-write-lifetime`: real uv_write callback outstanding, loan retained across close, duplicate close, synchronous failure and rejected second write. |
+| Chat/Responses buffered and streamed output | `semantic-http-contract`: valid/invalid tool output, one semantic terminal, Chat DONE order and no later data; `http-responses-synthetic`: contiguous Responses sequence and retained replay. |
+| Multiple choices | `openai-generation-state-http`: three buffered choices, stored choices, three streamed finishes plus one usage/DONE; `semantic-http-contract`: streamed multi-choice tool failure; `stored-admission-http`: record/choices attachment and rollback. Responses exposes one choice; it has no `n`-choice mode. |
+| Foreground and background disconnect | `openai-generation-state-http`: foreground disconnect cancels and retires once, then a fresh request succeeds; abandoned background stream continues under the retained consumer's credit. |
+| Replay observers | `http-responses-synthetic`: two observers of one live background response use distinct cursors, one disconnects, the other reaches one terminal, metadata/output remain intact, later replay has the same final sequence. `http-write-lifetime` also checks nested option-copy isolation. |
+| Cancellation and shutdown | `openai-generation-state-http`: idempotent background cancellation and foreground-cancel refusal without record loss; `http-synthetic`: slow/drop/deadline cases and shutdown with live work. `http-protocol-routes` preserves model-close failure as process exit1. |
+| Terminal after owner retirement | `core-semantic-events` and shared source: `core_retire.c` publishes retired metadata after resource cleanup; `core_events.c` waits for that metadata before its single TURN_END. Matched-client witnesses also require retired metadata and complete physical IDs. |
+
+The [client checkpoint](validation/refactor-client-parity-2026-10-15.json)
+records source hashes, actual normal/sanitizer exits and reused evidence.
+These are CPU synthetic lifecycle and normalization results. Original-model
+client/feature qualification, delivery-end performance and develop integration
+remain in the canonical roadmap.

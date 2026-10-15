@@ -13,7 +13,7 @@ that violates these conditions enters FAILED before accepting a job. The
 `lie_model_info` layout and ABI version are unchanged; both product clients
 use the same check.
 
-`lie_flow_commit_empty` is an additive flow operation for a completed running
+`lie_flow_return_empty` is the flow operation for a completed running
 reservation with no emitted token or bytes. It frees the reservation while
 leaving the flow active. The core uses it for a zero-token stop, then publishes
 COMPLETE or ERROR only after the provider sequence and pending cache work

@@ -25,6 +25,14 @@ No Gufo executor is linked; selected Gufo/Kyojin numerical code retains the
 MIT licenses, source pins and file checks in [THIRD_PARTY_GLM](../THIRD_PARTY_GLM.md).
 This merge does not remove the separate transitional Qwen adapter.
 
+The October 15 behavior-preserving session split gives matrix routing,
+single-token decode, batched prefill and MTP their own private C17 modules.
+The shared executor source list is used by both product clients and by the
+root/standalone host fixtures. Public contracts and the selected numerical
+profile are unchanged. The [source checkpoint](development/validation/refactor-glm-session-split-2026-10-15.json)
+records preserved function bodies and focused lifetime/graph checks;
+original-model and delivery-end performance acceptance remain pending.
+
 ## Build and identity
 
 Use prepared numerical source packages under `.deps`, or select their

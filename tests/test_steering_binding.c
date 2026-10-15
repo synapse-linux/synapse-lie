@@ -2,7 +2,7 @@
 /* Synthetic model transfer; actual shared RAM/SSD codecs, no GPU/inference. */
 #include "lie/steering_state.h"
 #include "lie/kvc.h"
-#include "lie/kvc_state.h"
+#include "lie/kvc_qwen_state.h"
 #include "lie/store.h"
 #include "../src/state_internal.h"
 #include "../src/state_codec.h"

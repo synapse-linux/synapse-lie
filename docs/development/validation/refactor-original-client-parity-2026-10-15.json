@@ -1,0 +1,250 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-original-client-parity.v1",
+  "source_commit": "fbc363b3b73d6d9a255e03886aab471425406341",
+  "branch": "feature/core-owner-phase4-integration",
+  "items": [
+    "3.1",
+    "3.3"
+  ],
+  "status": "Bounded original-weight text and Qwen choices matched; broader features and phase integration pending",
+  "accepted_scope": [
+    {
+      "case": "qwen-c1",
+      "choices": 1,
+      "prompt_tokens": 18,
+      "output_tokens": [
+        1
+      ],
+      "ids_finish_counts_retirement_match": true
+    },
+    {
+      "case": "qwen-n2",
+      "choices": 2,
+      "prompt_tokens": 18,
+      "output_tokens": [
+        1,
+        1
+      ],
+      "ids_finish_counts_retirement_match": true
+    },
+    {
+      "case": "glm-c1",
+      "choices": 1,
+      "prompt_tokens": 18,
+      "output_tokens": [
+        2
+      ],
+      "ids_finish_counts_retirement_match": true
+    }
+  ],
+  "geometry": {
+    "context": 4096,
+    "chunk": 2048,
+    "output_budget": 16,
+    "ar": true,
+    "mtp": false,
+    "cache_bytes": 0,
+    "qwen_reasoning": "off",
+    "glm_reasoning": "low"
+  },
+  "observed": {
+    "all_answer_text": "READY",
+    "original_weight_inference": true,
+    "complete_physical_and_output_ids_match": true,
+    "finish_and_counts_match": true,
+    "http_retired_witnesses": true,
+    "all_prompts_physical_tokens": 18,
+    "qwen_output_tokens_per_choice": 1,
+    "glm_output_tokens": 2,
+    "glm_reasoning_tokens": 1
+  },
+  "commands": {
+    "r1_runner_actual_exit_code": 1,
+    "qwen_partial_cpu_review_actual_exit_code": 0,
+    "r2_runner_actual_exit_code": 0,
+    "r2_independent_review_actual_exit_code": 0,
+    "r1_external_check_actual_exit_code": 0,
+    "r2_first_external_check_actual_exit_code": 1,
+    "r2_final_external_check_actual_exit_code": 0
+  },
+  "failures_retained": [
+    {
+      "scope": "Original combined r1",
+      "cause": "Qualification request imposed thinking=OFF on GLM, which explicitly supports only Low/default reasoning without forced budget. GLM refused before model forward; Qwen subcases passed and were independently reviewed from saved raw evidence.",
+      "receipt": "evidence/refactor-client-model-parity-20261015-r1/collected/glm-c1/bench.jsonl"
+    },
+    {
+      "scope": "GLM r2 first external check",
+      "cause": "Port bind temporarily returned EADDRINUSE after release. Subsequent TCP inventory was empty and connect_ex returned111; an unchanged-check replay passed. Exact transient TCP state was not captured; no inference replay or product change.",
+      "receipt": "evidence/refactor-client-model-parity-glm-20261015-r2/external-check.json"
+    }
+  ],
+  "collection": {
+    "r1_verified_artifacts": 51,
+    "r2_verified_artifacts": 27,
+    "binary_duplicates_omitted": true,
+    "binary_hashes_verified_against_retained_local_inputs": true
+  },
+  "closure": {
+    "r1_strong_sha256": "51f1c830ca3f7c219795c1d8d6d52d637983887551536e62beb11ff34acd9ca7",
+    "r1_release_sha256": "107944175f0e3ec2f82e52d65e549a0f832c51d63352e1bbebbd1955bcf9ccd8",
+    "latest_strong_sha256": "d91f2d1d2f761f0c305ebde8ab7e03113f7d68691deb0caf2b62832d5a42da70",
+    "latest_release_sha256": "5f5cd37deb51683a1fffb370d9ed37f392350b5d7b915e2dfe3145a7e2372470",
+    "registry_sha256": "9ced87bf368770d2f0c129ba605914e515aa1aea653a5daebff778ccaa25bba6",
+    "two_external_scans_clean": true,
+    "kfd_empty": true,
+    "ports_free": [
+      19891,
+      19892
+    ],
+    "model_metadata_unchanged": true,
+    "original_locks": "owner-waived",
+    "future_grant": false
+  },
+  "artifacts": [
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/window-plan.json",
+      "sha256": "0fdc39fc1d52877b5b219fa888dcc6efbf09ca33fa406981818194c5b1e11d69"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/source-manifest.json",
+      "sha256": "960110cf9f6c744dad0e3485ce8fbfae53016c48d9c73803537a6ab269865f7e"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/collection.json",
+      "sha256": "dca4baed9fe17424ca10260a76287c76c5db1a11975c84fdb994375d24e35b49"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/external-check.json",
+      "sha256": "78311ddfd2d872eda0a417b91c73605a84ce58245763215e4f38d944a6f7d639"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/collected/strong-closure.json",
+      "sha256": "51f1c830ca3f7c219795c1d8d6d52d637983887551536e62beb11ff34acd9ca7"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/collected/release.json",
+      "sha256": "107944175f0e3ec2f82e52d65e549a0f832c51d63352e1bbebbd1955bcf9ccd8"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/collected/qwen-partial-review.json",
+      "sha256": "c29fabd7c594d3c00569a94d72d2cd9444547ab51b4d1b5c2fbb6c1e68bf8dd8"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/qwen-partial-review.py",
+      "sha256": "b38d93b882068694f98831b7641191f5a87acdb8a5a3e6c5a1a48c2da5f173aa"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/lie-refactor-client-parity-20261015-r1-launch.json",
+      "sha256": "b4fd44d649a43620acb59fe3014049af033b4e0b595ee25324689e6e37d1c642"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/window-plan.json",
+      "sha256": "be656d4aed20058c08b07f20e8254c024d90e35ad09a7e47865cdf6f8312aa17"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/source-manifest.json",
+      "sha256": "960110cf9f6c744dad0e3485ce8fbfae53016c48d9c73803537a6ab269865f7e"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/collection.json",
+      "sha256": "bf524e025795c3e35c89f988f988820f2bbd209c280cd335fe36a58056e6cc77"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/external-check.json",
+      "sha256": "eb5c479e26c3a8eff25bf666e7da677a9babe4f6963bd379a1fa4a73b18d6ad1"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/external-check-r2.json",
+      "sha256": "c0bbe84c0ddfa0335afb6f207c824a7b4a3d4e4bab382c70084e515c72382cd8"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/port-diagnosis.json",
+      "sha256": "dd22e76d8d429b0e0ccff871b233a885f536898a9a0c0736b7cb163f6ba0acd9"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/collected/strong-closure.json",
+      "sha256": "d91f2d1d2f761f0c305ebde8ab7e03113f7d68691deb0caf2b62832d5a42da70"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/collected/release.json",
+      "sha256": "5f5cd37deb51683a1fffb370d9ed37f392350b5d7b915e2dfe3145a7e2372470"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/collected/independent-review.json",
+      "sha256": "f365bd8eb3840e44d1c4a963fcec37990031829ff668085603a73dca4eba423f"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/lie-refactor-client-parity-glm-20261015-r2-launch.json",
+      "sha256": "6d3990ce1979b0bfa8c5a0ce7586976a4918f7ca50ef1540d1233e30ebfd8da8"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/model-parity.py",
+      "sha256": "a98ebe14529483cb378abd48419b1b2e7a4d8e492dd82d200e8e1d5211c3c3e0"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/review.py",
+      "sha256": "d5b004abbd7ae577fc2ec324d0b226f475d7341e2fa5c3e1d7226e2791ec4620"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/window-runner.py",
+      "sha256": "398bdbb6a11bd11d06987baecb9885b7402f19ffeece1e2b8558891a407083b6"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/launch-window.py",
+      "sha256": "53feca3113c24771c812564ef5cc2b543b67e9e27eeb7f0c5db07be94724f727"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/external-check.py",
+      "sha256": "9f900418bb9907051bfa184c9ad0e2a08b6d1632eef425ff4d9c25d4ad40ba61"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-20261015-r1/collect-window.py",
+      "sha256": "1dee4bab41864cc5e1902a7bf719c93094c95976ad80718f8923e75ed90e42d5"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/model-parity.py",
+      "sha256": "a98ebe14529483cb378abd48419b1b2e7a4d8e492dd82d200e8e1d5211c3c3e0"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/review.py",
+      "sha256": "306da7fa741599a75be61484af1edbc4e13ec173c8255d631a4245ad3dc456d6"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/window-runner.py",
+      "sha256": "9fc33056fc50282068908b8b5635d360268046a7b8529a4b5655e2df64c1415f"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/launch-window.py",
+      "sha256": "53feca3113c24771c812564ef5cc2b543b67e9e27eeb7f0c5db07be94724f727"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/external-check.py",
+      "sha256": "9f900418bb9907051bfa184c9ad0e2a08b6d1632eef425ff4d9c25d4ad40ba61"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/collect-window.py",
+      "sha256": "96c3589d55d1cb654aebe9e817cf7cd81efa0d2ecd727dcb5fe140a034ac0b56"
+    },
+    {
+      "path": "evidence/refactor-client-parity-20261015/product-build/result.json",
+      "sha256": "77e7aff340e6ea0d10036b6a3cdb69637b97aafd6b1780bfa3051c63d410a713"
+    },
+    {
+      "path": "evidence/refactor-client-parity-20261015/glm-product-build/result.json",
+      "sha256": "cf994a9428836aab60b50b16f1023c4670b7c720db95f4bf11a7fd79f525e25d"
+    },
+    {
+      "path": "evidence/refactor-client-model-parity-glm-20261015-r2/external-check-r2.py",
+      "sha256": "c23e0078acd76477e4aac7ea2651036e5b09f1eaf890e82a837f9df31829e7ad"
+    }
+  ],
+  "limits": [
+    "Bounded18-token prompts only; no long-context, full serialized-state or task-quality qualification.",
+    "Qwen n=2 choices does not qualify independent C2 users.",
+    "No original MTP or vision run; missing supported feature witnesses remain under5.1-5.3.",
+    "No performance benchmark, no phase closure, no develop merge; whole1/2/3 delivery stays open.",
+    "No numerical algorithm, kernel dispatch or sampling policy changed for these runs."
+  ]
+}

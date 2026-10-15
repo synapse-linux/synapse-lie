@@ -94,7 +94,7 @@ one dense tensor. GPU resource and performance qualification must measure these
 costs separately from prompt preparation, image encoding and decode throughput.
 
 `include/lie/vision.h` defines encoded PNG/JPEG spans, message placement and
-versioned provider capabilities. `lie_core_request` ABI 6 includes images and
+versioned provider capabilities. `lie_core_request` (current ABI in `lie/core.h`) includes images and
 `lie_core_options.vision_model_path` configures admission. Submission deep-copies
 encoded bytes and text. `text_offset` is a UTF-8 byte boundary; equal offsets
 preserve image order. Input images belong to user messages.
@@ -114,6 +114,27 @@ preparation and synchronous encoder calls are bounded but cannot be preempted.
 Prefill time includes encoder work performed during prefill; CPU preparation is
 included in client latency, not in executor-only prefill time. No speedup is
 claimed from adding this input path.
+
+## Ownership after the core refactoring — October 15, 2026
+
+| Data or transition | Current owner | Release or refusal boundary |
+| --- | --- | --- |
+| HTTP Chat/Responses image decoding | C protocol parser, then `lie_chat_core_request` | Parsed spans are borrowed only until core submission copies them. The bench Chat path uses this same converter. |
+| Encoded bytes, placements and text | `core_input.c:layout`, job `request_storage` | Validate format/order/UTF-8 offsets and copy once into the job arena; `core_retire.c:lie_core_job_drop` frees it after the last consumer reference. |
+| Prepared image layout and physical prompt | `core_prompt.c:lie_core_prepare_prompt`, provider `lie_model_prepare_vision` | Preparation runs on the owner. Context checks include expanded image tokens before sequence creation; successful preparation transfers one prompt handle to admission. |
+| Sequence image attachment and semantic scope | `core_sequence_configure.c:lie_core_configure_sequence` | Bind expected positions/scope, attach, close the preparation handle once; failed close preserves the earlier error and prevents prefill. Qwen private encoder/layout objects are still a gate6 dependency. |
+| Truncation retry | `core_prompt.c`, same close helper | Retire the previous image preparation before rebuilding the trimmed request. A failed close now retains the initiating overflow/provider diagnostic; it cannot proceed to another preparation. |
+| Sequence retirement and output buffers | Common `core_retire.c` / flow owners | Cancellation cannot destroy running numerical work or a borrowed output buffer. Image requests use the same exactly-once retirement path as text/MTP. |
+| Unsupported GLM capability | `models/glm53/capabilities.c`, common startup owner | Vision and MTP+vision fail before target admission or numerical session creation; there is no text-only fallback. |
+
+The [current checkpoint](validation/refactor-vision-ownership-2026-10-15.json)
+retains a failing regression for the truncation close-error branch and its
+correction. Both the context-budget failure and the later close failure now
+remain in core and retired job metadata. Normal and ASan/UBSan checks cover
+that branch, ordinary rejection and post-attach failure, plus GLM's actual
+unsupported-capability path. Both model products link. These are host ownership
+checks; current original encoder/position/state/client acceptance remains
+roadmap3.3/5.3, and historical loop/close causality remainsN2.
 
 ## Cache and remaining gates
 

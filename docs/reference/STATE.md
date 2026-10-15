@@ -1,4 +1,20 @@
+<!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state, RAM cache and optional SSD
+
+The shared C17 state/cache/store owner accepts model-supplied component
+descriptors through `lie/state.h`. It owns immutable host state, capture/restore
+admission, identity/scope keys and the bounded SSD worker. Family codecs own
+payload layout and interpretation: Qwen's live KVC contract is
+`lie/kvc_qwen_state.h`, built in `lie_qwen_kvc`; `lie_kvc` contains only the
+generic interchange envelope. The old `lie/kvc_state.h` is a compatibility
+include for existing Qwen consumers. It adds no second state manager.
+
+The GLM provider currently declares no prefix-state support. Shared core
+admission refuses requested RAM/SSD cache before opening the store or creating
+a numerical session; it does not select a Qwen codec or continue as a cache miss.
+The [state-boundary checkpoint](../development/validation/refactor-state-boundary-2026-10-15.json)
+verifies those refusals and 14 normal/sanitizer state contracts. These CPU
+fixtures do not establish original-model restore or vision correctness.
 
 ## Matched capture and restore checks
 
@@ -771,3 +787,18 @@ borrow it, and retired before the raw bundle parent. A retirement failure
 retains the sidecar and owner for checked retry. The two joined projections
 borrow that sidecar only for decode; original F32 rates and prefill retain
 their own typed views. No State or reactive ownership changes.
+
+## Native state diagnostics and optional reports — October 15, 2026
+
+The native state qualification records bounded `first_frontier` top-logit
+observations and `decode_stop` records with the provider-observed terminal ID.
+These are diagnostics, not extra timing samples or inferred EOS outcomes.
+`tools/bench-report.py` now validates and retains them in `diagnostics`, while
+keeping the same pair accounting and failed/incomplete-run refusal. Older
+files without diagnostic events remain readable. Completed partial final
+chunks are supported by the native writer's provider/state admission; the
+optional report no longer applies a separate modulo rule. The
+[checkpoint](../development/validation/refactor-state-report-2026-10-15.json)
+records the three resolved report failures, new EOS/invalid-record checks and
+unchanged native measurement/state code. No original-model or performance
+qualification is implied.

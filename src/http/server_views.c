@@ -8,6 +8,7 @@
 #include "openai_admission.h"
 #include "stored_admission.h"
 #include "stored_lifecycle.h"
+#include "stored_transport.h"
 #include "lie/model_config.h"
 
 lie_actuator_view lie_http_actuator_view(connection *c) {

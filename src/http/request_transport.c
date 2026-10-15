@@ -149,7 +149,7 @@ void lie_http_pump_job(connection *c) {
   }
   lie_http_pump_single(c, lie_http_pump_borrow(c));
 }
-void lie_http_choice_event(uv_poll_t *poll, int status, int events) {
+static void choice_event(uv_poll_t *poll, int status, int events) {
   choice_poll *row = poll->data;
   if (status < 0 || !(events & UV_READABLE)) {
     lie_http_close_connection(row->parent);
@@ -180,7 +180,7 @@ void lie_http_submit_chat(connection *c) {
       row->initialized = true;
       row->poll.data = row;
       ++c->handles;
-      if (uv_poll_start(&row->poll, UV_READABLE, lie_http_choice_event)) {
+      if (uv_poll_start(&row->poll, UV_READABLE, choice_event)) {
         lie_http_close_connection(c);
         return;
       }

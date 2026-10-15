@@ -150,6 +150,43 @@ def cache_codec(identity):
 
 
 def read_state_result(path,rows):
+    # Native state qualification retains bounded frontier/EOS observations.
+    # Keep them in the report without confusing them with pair/timing records;
+    # failed or incomplete native runs still fail the structural checks below.
+    diagnostics=[];records=[];seen=set()
+    for row in rows:
+        kind=row.get('event')
+        if kind not in ('first_frontier','decode_stop'):
+            records.append(row);continue
+        pair,arm=row.get('pair'),row.get('arm')
+        key=(kind,pair,arm)
+        if type(pair) is not int or not 0<=pair<3 or arm not in ('fresh','restore','capture_only') or key in seen:
+            raise ValueError('invalid state diagnostic identity')
+        seen.add(key)
+        if kind=='first_frontier':
+            vocab,values,digest=row.get('vocab'),row.get('top_logits'),row.get('full_logits_sha256')
+            if (type(vocab) is not int or vocab<=0 or not isinstance(values,list) or len(values)!=min(8,vocab) or
+                not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest)):
+                raise ValueError('invalid state frontier diagnostic')
+            tokens=set();previous=math.inf
+            for value in values:
+                if not isinstance(value,dict):raise ValueError('invalid state top logit')
+                token,logit,stop=value.get('token'),value.get('logit'),value.get('is_stop')
+                if (type(token) is not int or not 0<=token<vocab or token in tokens or
+                    type(logit) not in (int,float) or not math.isfinite(logit) or logit>previous or
+                    stop is not None and type(stop) is not bool):
+                    raise ValueError('invalid state top logit')
+                tokens.add(token);previous=logit
+        else:
+            token,terminal=row.get('result_token'),row.get('terminal_token')
+            if (type(row.get('step')) is not int or not 0<=row['step']<16 or
+                type(row.get('position')) is not int or row['position']<0 or
+                type(row.get('emitted')) is not int or row['emitted'] not in (0,1) or
+                type(token) is not int or token < -1 or
+                terminal is not None and (type(terminal) is not int or terminal<0)):
+                raise ValueError('invalid state stop diagnostic')
+        diagnostics.append(row)
+    rows=records
     events=[r.get('event') for r in rows]
     ram=events==['identity','input','capture','pair','pair','pair','complete']
     prepared=events==['identity','input','ssd_identity','capture','ssd_prepare','ssd_write','complete']
@@ -178,8 +215,8 @@ def read_state_result(path,rows):
     expanded=capture.get('expanded_bytes',capture['retained_bytes'])
     if type(expanded) is not int or expanded<capture['retained_bytes'] or (expanded>capture['retained_bytes'])!=capture.get('compressed',False):
         raise ValueError('invalid expanded state accounting')
-    if p['checkpoint_tokens']!=p['prompt_tokens'] and p['checkpoint_tokens']%p['chunk']:
-        raise ValueError('state chunk alignment')
+    # The native writer can capture a completed partial final chunk. Provider
+    # state admission, not report-side modulo arithmetic, decides support.
     budget=4*1024**3 if ram else rows[2]['staging_bytes']
     if type(budget) is not int or not 0<capture['retained_bytes']<=budget or not 0<capture['sections']<=256 or capture['read_ns' if read else 'capture_ns']<=0:
         raise ValueError('state capture accounting')
@@ -214,7 +251,8 @@ def read_state_result(path,rows):
         for key in ('output_ids','full_logits_sha256'):
             if pairs[0][key]!=pairs[2][key]:raise ValueError('independent clone drift')
     return {'identity':identity,'source':str(Path(path).resolve()),'source_sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest(),'input':p,'capture':capture,'pairs':pairs,
-            'ssd':disk,'ssd_prepare':rows[4] if prepared else None,'ssd_transfer':None if ram else transfer,'scope':'durable checkpoint write only' if write else 'three exact fresh/restored pairs'}
+            'ssd':disk,'ssd_prepare':rows[4] if prepared else None,'ssd_transfer':None if ram else transfer,
+            'diagnostics':diagnostics,'scope':'durable checkpoint write only' if write else 'three exact fresh/restored pairs'}
 
 
 def read_core_result(path,rows):
