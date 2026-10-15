@@ -182,16 +182,10 @@ static int compare_offset(const void *a, const void *b) {
     return (x->offset > y->offset) - (x->offset < y->offset);
 }
 static int tensor_size(lie_gguf_tensor *t) {
-    uint64_t block = 1, width;
-    switch (t->type) {
-    case 0: width = 4; break;
-    case 1: case 30: width = 2; break;
-    case 8: block = 32; width = 34; break;
-    case 10: block = 256; width = 84; break;
-    case 12: block = 256; width = 144; break;
-    case 16: block = 256; width = 66; break;
-    default: return 0;
-    }
+    /* Catalog byte extents use the same format registry as the file reader.
+     * Executable support remains the model binder's separate responsibility. */
+    uint32_t block, width;
+    if (lie_gguf_type_geometry(t->type,&block,&width,NULL)!=LIE_OK) return 0;
     if (t->ne[0] % block) return 0;
     uint64_t bytes = width;
     for (uint32_t i = 0; i < t->rank; ++i) {

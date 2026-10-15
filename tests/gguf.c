@@ -57,6 +57,19 @@ int main(void) {
         CHECK(lie_gguf_catalog_parse(b.bytes,n,file,&c,&e)!=LIE_OK); CHECK(!c);
     }
     refused(&b,file-1);
+    /* Mixed original models contain higher-bit expert tails. Metadata admission
+     * must validate their extents without claiming an executable kernel. */
+    buffer mixed=base(2,0);
+    tensor(&mixed,"q5",256,LIE_GGUF_Q5_K,0);
+    tensor(&mixed,"q6",512,LIE_GGUF_Q6_K,192);
+    uint64_t mixed_size=(mixed.len+31)/32*32+192+420;
+    CHECK(parse(&mixed,mixed_size,&c)==LIE_OK);
+    CHECK(lie_gguf_tensor_find(c,"q5")->bytes==176);
+    CHECK(lie_gguf_tensor_find(c,"q6")->bytes==420);
+    lie_gguf_catalog_close(&c);
+    refused(&mixed,mixed_size-1);
+    mixed=base(1,0); tensor(&mixed,"q6",255,LIE_GGUF_Q6_K,0);
+    refused(&mixed,1024);
     buffer x=base(UINT64_MAX,0); refused(&x,file);
     x=base(1,0); put(&x,UINT64_MAX,8); refused(&x,UINT64_MAX);
     x=base(1,0); tensor(&x,"weight",UINT64_MAX,0,0); refused(&x,UINT64_MAX);

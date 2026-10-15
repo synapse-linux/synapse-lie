@@ -452,6 +452,10 @@ focused checks, original-model qualification and merge status remain distinct.
   checks pass, including the pristine oracle on all248,320 original vocabulary
   entries, Unicode/tool history, malformed byte tails, literal markers and
   DRY breakers. See the [checkpoint](validation/refactor-tokenizer-owner-2026-10-15.json).
+  Original r1 failed before forward on the catalog's duplicate restricted
+  geometry table; catalog extents now reuse the general GGUF format registry,
+  preserving the separate model binding gate. Five affected normal/sanitizer
+  cases pass; the original failure and17 verified artifacts remain retained.
   Preserve tokenizer IDs, special markers, tool history, Unicode and image
   boundaries. Exit: full supported request paths use the owned tokenizer and
   sampler with matching history/RNG/output decisions; remove delegation only

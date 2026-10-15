@@ -23,7 +23,9 @@
     "tests/qwen_tokenizer_test.py": "5d16e0ea15e6d84871c9f523a7cb8dcbd7106a5ccb36f4f90d722d323285af1a",
     "tests/test_qwen35_split.c": "0a0837a036d5b4e9576c08d129e37c5a32c7d033e97e3529d973ef3f81922900",
     "tests/test_qwen_tokenizer.c": "77be975a8621ff1a8c3d7d5d837dcb6af696abf7cf6a993a39ddd0ec7cba3c8c",
-    "tests/test_qwen_tokenizer_oracle.cpp": "2c4077904cacbe665492089d2349e16791f21f3d58881bf3d25c28ba8b1ad149"
+    "tests/test_qwen_tokenizer_oracle.cpp": "2c4077904cacbe665492089d2349e16791f21f3d58881bf3d25c28ba8b1ad149",
+    "src/gguf.c": "081b641c4d590ba52892b863bbd99472a7cfa46d44417938dad9f6fa9bd64219",
+    "tests/gguf.c": "7d9243707d519ca93599d77f504bd2c679e6b380155f95e83306c4b36504e5a3"
   },
   "checks": [
     {
@@ -59,6 +61,21 @@
     {
       "path": "evidence/refactor-tokenizer-owner-20261015/check-model-driver/result.json",
       "sha256": "f47ea2337c8e1ef0e346159ee78f99abb5fdf6b799f9faf19a05943c4456314e",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-catalog-normal/result.json",
+      "sha256": "73fc03a77cfcbe929be0c72fdb13f270b8b9ca0d0b79b1f2da76a6a20a9525dc",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/ctest-catalog-asan/result.json",
+      "sha256": "e3044a2a538dcfe5761549c971e1f7a56314a0d92371c1424db0ada47ca6124d",
+      "exit_code": 0
+    },
+    {
+      "path": "evidence/refactor-tokenizer-owner-20261015/build-product-catalog/result.json",
+      "sha256": "9ca0e3fbdde06270890ebd45161bbc6c010940084900a9824c5b425012e4f130",
       "exit_code": 0
     }
   ],
@@ -129,5 +146,16 @@
       "path": "evidence/refactor-tokenizer-owner-20261015/oracle-raw-and-dry/result.json",
       "exit_code": 1
     }
-  ]
+  ],
+  "original_model_r1": {
+    "plan_sha256": "1401ef8152ef4a66b70128433565f7151c9b251df5d6cc596c7123d02a06869f",
+    "runner_exit_code": 1,
+    "stage": "Native startup catalog admission, before model forward",
+    "error": "Unsupported format/shape: blk.48.ffn_down_exps.weight",
+    "collection_verified_artifacts": 17,
+    "external_closure_passed": true,
+    "strong_sha256": "2ab0e3ab9a380580d30a7bb380490eb3539da86533f833ecbaa7c3090ca3aec1",
+    "release_sha256": "9774fe20676c23efea4e4b6154151b3cbe164cae5e8ddf06164b0cf37a628b67"
+  },
+  "catalog_reconciliation": "Catalog byte extents now reuse the existing general file-reader format geometry. This removes a duplicate six-format subset that refused the original mixed Q2 model. Numerical binder support and selection are unchanged."
 }

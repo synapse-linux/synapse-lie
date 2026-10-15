@@ -21,6 +21,14 @@ original-model text/reasoning/MTP comparison is next; no performance or task
 quality claim follows from the CPU oracle. Vision Prepare and private Gufo
 Model/Session remain delegated. Item6.1 and the whole roadmap stay open.
 
+The first original-model comparison retained exit1 during native startup:
+the older catalog geometry subset refused an expert tail before forward.
+External closure passed and17 hashes verify. Catalog extents now reuse the
+existing general GGUF format registry; Q5/Q6 bounds/alignment tests and the
+affected five normal/five sanitizer checks pass. This changes metadata
+admission only, with model/kernel binding support unchanged. A fresh bounded
+plan is required for the corrected product; the r1 failure remains preserved.
+
 
 ## October 15 — shared-client delivery merged locally
 
