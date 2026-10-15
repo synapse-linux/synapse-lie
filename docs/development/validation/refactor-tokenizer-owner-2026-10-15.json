@@ -282,5 +282,10 @@
     "cause_established": false,
     "candidate": "Consolidate248,320 token spelling allocations into one immutable encoded vocabulary buffer. No BPE/split/numerical/selection changes. Pool hypothesis does not establish that allocation caused prefill decrease."
   },
-  "pooled_storage_source_sha256": "3ed208afb87fa379a96bdb8d8935f725315eb4c525e3b2bfaada6855243cc04a"
+  "pooled_storage_source_sha256": "3ed208afb87fa379a96bdb8d8935f725315eb4c525e3b2bfaada6855243cc04a",
+  "later_diagnostics": {
+    "profile": "evidence/refactor-tokenizer-owner-20261015/profile-r1/trace-analysis.json",
+    "native_off": "evidence/refactor-tokenizer-native-off-diagnostic-20261015-r1/remote-stage/review.json",
+    "finding": "Identical traced kernels/resources/synchronizations; non-profiled8K variation also occurs in accepted and native-OFF binaries. Root cause is not established; original historical guard remains authoritative."
+  }
 }

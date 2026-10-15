@@ -22,7 +22,7 @@ lie_actuator_view lie_http_actuator_view(connection *c) {
 
 lie_http_admission_view lie_http_openai_admission_borrow(connection *c) {
   server *s = c->owner;
-  return (lie_http_admission_view){
+  lie_http_admission_view view = {
       .owner = s,
       .request = &c->request,
       .body = c->body,
@@ -32,6 +32,8 @@ lie_http_admission_view lie_http_openai_admission_borrow(connection *c) {
       .worker = s->worker,
       .request_counter = &s->request_counter,
   };
+  view.headers_valid=lie_http_headers_cache(&c->headers,&view.cache_context);
+  return view;
 }
 
 lie_http_stored_admission_view lie_http_stored_admission_borrow(connection *c) {

@@ -1369,6 +1369,13 @@ if(BUILD_TESTING)
   add_test(NAME cache-ds4-policy COMMAND test-cache-policy)
   set_tests_properties(cache-ds4-policy PROPERTIES TIMEOUT 60)
   foreach(format IN ITEMS native kvc)
+    add_executable(test-cache-session-${format} tests/test_cache_session.c tests/fake_executor.c)
+    target_link_libraries(test-cache-session-${format} PRIVATE lie_core)
+    target_compile_options(test-cache-session-${format} PRIVATE -UNDEBUG)
+    if(format STREQUAL "kvc")
+      target_compile_definitions(test-cache-session-${format} PRIVATE LIE_TEST_KVC_STATE=1)
+    endif()
+    add_test(NAME cache-session-${format} COMMAND test-cache-session-${format})
     add_executable(test-prompt-retention-${format} tests/test_prompt_retention.c tests/fake_executor.c)
     target_link_libraries(test-prompt-retention-${format} PRIVATE lie_core)
     if(format STREQUAL "kvc")
@@ -3385,6 +3392,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/server.c
   src/http/server_options.c
   src/http/connection_transport.c
+  src/http/request_headers.c
   src/http/debug_witness.c
   src/http/response.c
   src/http/event_delivery.c
@@ -3642,8 +3650,12 @@ if(BUILD_TESTING)
   # The fixture is a different binary. It cannot be selected in the server.
   add_executable(test-synthetic-server ${LIE_SERVER_HTTP_SOURCES} tests/fake_executor.c)
   target_link_libraries(test-synthetic-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP)
+  add_executable(test-request-headers tests/test_request_headers.c src/http/request_headers.c)
+  target_compile_options(test-request-headers PRIVATE -UNDEBUG)
+  target_link_libraries(test-request-headers PRIVATE lie_retention PkgConfig::HTTP OpenSSL::Crypto)
+  add_test(NAME http-request-headers COMMAND test-request-headers)
   add_executable(test-http-write-lifetime tests/test_http_write_lifetime.c
-    tests/fake_executor.c src/http/connection_transport.c
+    tests/fake_executor.c src/http/connection_transport.c src/http/request_headers.c
     src/http/request_lifecycle.c src/http/event_delivery.c src/http/response.c)
   target_compile_options(test-http-write-lifetime PRIVATE -UNDEBUG)
   target_link_options(test-http-write-lifetime PRIVATE -Wl,--wrap=uv_write)
@@ -3652,6 +3664,9 @@ if(BUILD_TESTING)
   set_tests_properties(http-write-lifetime PROPERTIES TIMEOUT 30)
   find_package(Python3 QUIET COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
+    add_test(NAME http-headers-cache COMMAND ${Python3_EXECUTABLE} -B
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_headers_cache_http.py $<TARGET_FILE:test-synthetic-server>)
+    set_tests_properties(http-headers-cache PROPERTIES TIMEOUT 30)
     add_test(NAME http-protocol-routes COMMAND ${Python3_EXECUTABLE} -B
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_http_routes.py $<TARGET_FILE:test-synthetic-server>)
     set_tests_properties(http-protocol-routes PROPERTIES TIMEOUT 15)

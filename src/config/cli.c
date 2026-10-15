@@ -86,6 +86,7 @@ int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
     NUMBER("cache_continued_interval_tokens", core->cache_policy.continued_interval_tokens);
     NUMBER("cache_boundary_trim_tokens", core->cache_policy.boundary_trim_tokens);
     NUMBER("cache_boundary_align_tokens", core->cache_policy.boundary_align_tokens);
+    json_object_object_add(root,"cache_priority",json_object_new_string(core->cache_policy.prioritize_retention?"multiagent":"none"));
     NUMBER("prefill_capacity_tokens", prefill->capacity_tokens);
     NUMBER("max_output_tokens", generation->max_output_tokens);
     NUMBER("thinking_mode", generation->reasoning.mode);

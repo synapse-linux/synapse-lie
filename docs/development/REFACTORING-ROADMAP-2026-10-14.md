@@ -89,6 +89,23 @@ is delivered only after its local develop integration and acceptance checks.
 | 6 — retire Gufo | Open. Product execution still depends on Gufo. | Replace remaining reader/model/session/forward/sampling/template/state/vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
 | 7 — build/public contracts | Open. Obsolete dependencies/options cannot yet all be removed. | One source owner per target/feature, no stale product Gufo link, generic core headers free of family/upstream types; README, ABI, state, metrics and provenance match the delivered product. |
 
+## Requested header/cache extension (1.1 / 3.1 / 5.1 / 7.2)
+
+The owner requested the DS4 session/origin headers and refactoring of touched
+sections. This is an explicit feature extension of the delivered HTTP/cache
+contracts, not a numerical algorithm change or a replacement roadmap.
+One C17 fragmented-header owner feeds both Chat and Responses; fixed metadata
+is copied into the shared core, RAM and SSD. One pressure selector owns optional
+session-window/retention-class behavior for both cache tiers; legacy defaults,
+cache compatibility and immutable sequence ownership are preserved.
+
+Implementation,13 normal and13 ASan/UBSan contracts pass. The single
+end-of-delivery unchanged historical Q2 guard is pending here until its
+receipt is recorded. Full Gufo/model/vision retirement and the nine remaining
+stable IDs below are still open. No completed numerical/quality gate is inferred
+from header tests. See [HTTP](../reference/HTTP.md#request-headers-and-session-provenance)
+and [state](../reference/STATE.md#session-provenance-and-retention) contracts.
+
 ## Current delivery: shared clients and HTTP (3/1/2)
 
 **Merged and accepted in `842c75be`.** The [delivery checkpoint](validation/refactor-client-delivery-2026-10-15.json)

@@ -24,6 +24,47 @@ Native JSON/SSE fixtures validate combined transport, output budgets and cache
 reuse; original-weight correctness remains open. Backend metadata reports both
 capabilities and advertises prefix state only when all admitted features support it.
 
+## Request headers and session provenance
+
+The C17 transport has one bounded header owner in `src/http/request_headers.*`.
+It assembles fragmented fields/values, skips unknown fields and hands typed,
+connection-owned metadata to the shared Chat/Responses admission bridge.
+llhttp remains responsible for HTTP syntax and message framing. The existing
+16 KiB aggregate field/value limit returns 431; HTTP trailers cannot change
+admission provenance. No second HTTP parser or model-specific HTTP path exists.
+
+| Header | Behavior |
+|---|---|
+| `X-DS4-Message-Origin` | First occurrence; `subagent` selects background retention. `main`, an unknown value or an absent header selects foreground. Names and origin values are case-insensitive. |
+| `X-DS4-Session-ID` | Optional session identifier; the explicit alias of `X-Session-Affinity`. |
+| `X-Session-Affinity` | Optional session identifier; identical simultaneous aliases are accepted. |
+
+Session values have 1–256 printable ASCII bytes after trimming surrounding
+spaces/tabs. Internal whitespace, control/non-ASCII bytes, empty/oversized
+values, duplicate occurrences of either alias or conflicting aliases disable
+session provenance for that request. They do not invalidate an otherwise valid
+HTTP request. Identifier comparison is byte-exact and case-sensitive. Only the
+lower-case SHA-1 hexadecimal digest is copied into the core and cache; the raw
+identifier is not a filename, a cache key, a log field or an authentication
+credential. The transient accumulator dies with its connection.
+
+This interoperates with the DS4 server fork inspected at
+`d28c368009ee0057b8dbd6afde5e8d5706e10e5a`; it is not a claim about upstream
+main. LIE implements the contract independently; no DS4 implementation was
+imported or modified.
+
+Session affinity here is provenance and optional retention under pressure. It
+does not pin a GPU slot, change request scheduling, share mutable live sequence
+state, or prevent reuse of an otherwise compatible immutable prefix from another
+session. Model, arithmetic, media and steering compatibility checks remain
+mandatory. See the [shared cache contract](STATE.md#session-provenance-and-retention).
+
+Chat, Responses (including stored/background and multi-choice admission) and
+direct native clients use the same `lie_core_request.cache` metadata contract.
+The core copies it at submission, before the connection/body can be released.
+This does not implement authorization, distributed load balancing or a session
+lookup endpoint.
+
 ## Management listener
 
 | Route | Behavior |

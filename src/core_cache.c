@@ -215,6 +215,8 @@ lie_status lie_core_cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_rea
         memcpy(owned,j->prompt,j->tokens*sizeof(*owned));memcpy(owned+j->tokens,j->output_ids,(frontier-j->tokens)*sizeof(*owned));tokens=owned;
     }
     lie_cache_metadata metadata={.reason=reason,.flags=j->request.cache.flags&~6u,.trailer=j->request.cache.trailer,.trailer_bytes=j->request.cache.trailer_bytes};
+    metadata.retention=j->request.cache.retention;
+    memcpy(metadata.session_sha,j->request.cache.session_sha,sizeof(metadata.session_sha));
     if(j->text_complete&&j->text_offsets&&frontier<=w->options.context){metadata.text=j->rendered;metadata.text_bytes=j->text_offsets[frontier];}
     if(frontier==j->tokens&&j->request.cache.text_bytes){metadata.text=j->request.cache.text;metadata.text_bytes=j->request.cache.text_bytes;metadata.flags=j->request.cache.flags;}
     if(restore&&j->text_lookup){const lie_cache_metadata *m=NULL;
@@ -327,8 +329,7 @@ bool lie_core_ssd_collect(lie_core *w){
                     valid?end-start:0,valid,rc!=LIE_OK);
                 if(!valid)w->diagnostics.valid=false;}
             w->dispatch=NULL;j->executing=false;w->info.executor_phase=LIE_EXECUTOR_IDLE;pthread_mutex_unlock(&w->gate);
-            if(rc==LIE_OK){lie_prefix_cache_insert(&w->cache,result.state);
-                (void)lie_prefix_cache_metadata(&w->cache,result.state,&result.metadata);}
+            if(rc==LIE_OK)lie_prefix_cache_insert_ex(&w->cache,result.state,&result.metadata);
             else if(rc!=LIE_CANCELLED)lie_worker_poison(w,&error);
         }else if(rc!=LIE_OK&&rc!=LIE_INVALID&&rc!=LIE_UNSUPPORTED&&rc!=LIE_CANCELLED)lie_worker_poison(w,&error);
     }

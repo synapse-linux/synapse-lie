@@ -2,6 +2,37 @@
 
 # Development progress
 
+## October 15 — DS4-compatible header and shared KV provenance extension
+
+The explicitly requested extension adds one bounded C17 HTTP header owner for
+`X-DS4-Message-Origin`, `X-DS4-Session-ID` and `X-Session-Affinity`. Chat and
+Responses hand fixed provenance to the same core; the core owns its submission
+copy. RAM/native/KVC persistence keeps the digest, origin class and opaque client
+trailers separately. A shared pressure selector centralizes retention classes,
+oldest-over-context session preference and protected-entry refusal accounting.
+Defaults preserve ordinary retention; both clients use the same priority option.
+Thirteen normal and thirteen ASan/UBSan contracts pass, including real private-loopback HTTP-to-SSD
+propagation, core copies, restart/touch and pressure cases. One
+end-of-delivery historical-reference guard remains to be recorded. No DS4 source,
+service, model or cache was changed. Numerical algorithms and reactive ownership
+are preserved.
+
+## October 15 — tokenizer8K diagnosis narrows the attribution
+
+The pooled candidate still measured1426.514 PP at8K. Two saved rocprof traces
+show identical kernel names, counts and resource/launch signatures at every
+frontier. At8K, accepted/native elapsed times are1396.355/1396.789ms, kernel
+sums1366.275/1367.178ms, with the same1715 launches,48 event synchronizations
+and1 stream synchronization. The lower non-profiled throughput was not reproduced
+under tracing; there is no observed new kernel or synchronization cause.
+
+A same-source native-OFF diagnostic also varies at8K: accepted controls measure
+1382.542/1482.270, current-OFF1452.499/1411.851t/s. Their means are both about1432.
+This weakens attribution to native tokenization but does not establish the root
+cause or erase the earlier decreases. The unchanged historical guard remains the
+performance reference. Receipts are in `evidence/refactor-tokenizer-owner-20261015/profile-r1/`
+and `evidence/refactor-tokenizer-native-off-diagnostic-20261015-r1/`.
+
 ## October 15 — tokenizer delivery held for8K prefill investigation
 
 The phase-end historical guard passes execution/closure and32 full ID/logit
@@ -30,8 +61,8 @@ The first external bind failure remains as TIME_WAIT evidence; only the
 unchanged verifier was retried. No task-quality or performance claim follows.
 
 New ICU/native-chat configurations now select the C17 text tokenizer by default;
-the existing OFF override remains diagnostic. The whole text delivery still
-needs its single historical-reference Q2 guard and local develop integration.
+the existing OFF override remains diagnostic. The whole text delivery has run its historical-reference Q2 guard; develop
+integration remains held for the observed8K throughput investigation.
 Full6.1, Gufo Model/Session/vision retirement and the nine remaining stable
 roadmap items remain open. No mathematical kernel or sampling policy changed.
 

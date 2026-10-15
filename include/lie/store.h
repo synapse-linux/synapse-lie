@@ -14,6 +14,7 @@ extern "C" {
 typedef struct {
     const char *directory;
     uint64_t quota_bytes, staging_bytes;
+    bool prioritize_retention;
 } lie_store_options;
 typedef struct {
     bool enabled;

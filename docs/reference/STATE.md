@@ -16,6 +16,62 @@ The [state-boundary checkpoint](../development/validation/refactor-state-boundar
 verifies those refusals and 14 normal/sanitizer state contracts. These CPU
 fixtures do not establish original-model restore or vision correctness.
 
+## Session provenance and retention
+
+`lie_cache_metadata` owns a fixed retention class and an optional 40-character
+lower-case SHA-1 session digest. Core submission, RAM checkpoint capture,
+asynchronous SSD admission, restored metadata and stored request copies use the
+same contract. Identity is advisory provenance, separate from tokens and the
+model/numerical/media/steering scope. An independent live sequence restores
+immutable bytes; a shared session identifier never aliases mutable GPU state.
+
+Both server and core bench accept `--kv-cache-priority none|multiagent` through
+one C17 policy parser. The default is `none`, preserving ordinary utility/LRU
+selection. YAML uses `kv_cache.policy.prioritize_retention: true|false`.
+Resolved configuration, bench identity and Actuator cache telemetry report the
+selected priority. Metadata is retained even when the pressure preference is off.
+
+With `multiagent`, selection under pressure prefers background, legacy,
+foreground and stable-prefix entries in that order, subject to the incoming
+class. Background admission may fall back to oldest foreground checkpoints, but
+cannot displace legacy or stable prefixes merely because its class is drained.
+A deduplicated checkpoint can be promoted to a more durable class, not demoted.
+The current capture's session digest becomes its provenance; it is not a list of
+all historical consumers of a shared checkpoint.
+
+Before ordinary class selection, existing foreground/background checkpoints of
+a session whose cumulative token count exceeds the incoming context capacity
+prefer their globally oldest eligible checkpoint. Stable prefixes do not count.
+Totals are recomputed after each eviction and do not include the incoming
+checkpoint. This is a pressure-only preference, not an eager per-session quota:
+entries remain available while the byte budget has room. Existing pinned restore
+and prompt-protection rules still exclude their records from victim selection.
+RAM and SSD call the same C17 selector; the RAM preference extends the DS4 disk
+policy consistently to LIE's host checkpoints. A protected optional write counts
+as skipped, while actual filesystem failures remain errors.
+
+Native aligned checkpoints retain legacy `LIECACH1` metadata readability.
+Records with provenance/retention use `LIECACH2`: the same 64-byte metadata
+header, retention at byte48, optional extension length at byte52, followed by a
+44-byte `KSI` version1 section before text/trailer bytes. The digest authenticates
+these immutable fields. Old binaries cannot consume the new metadata tag;
+rebuild consumers together. Model tensor descriptors/payload and public state
+ABI2 are unchanged.
+
+KVC records store the retention byte at envelope offset21 and use extension
+flag bit4 for the same 44-byte session section immediately after the model
+payload and before protocol trailers. The client-facing trailer remains separate
+and byte-exact. LIE's footer, scope and auxiliary component binding still apply;
+touching hits/time preserves provenance and does not rehash tensors. Existing
+files without the section read with empty session provenance and legacy retention.
+The session digest is not part of a numerical compatibility key.
+
+Host fixtures cover fragmented headers, owned core copies across session
+changes, Chat/Responses-to-SSD propagation, RAM/native/KVC metadata, authenticated
+round trips, touch/restart, pressure-only session selection, stable-prefix
+protection and refusal accounting. These checks are synthetic, not
+original-weight cache-restore or numerical qualification.
+
 ## Matched capture and restore checks
 
 `synapse-lie-bench --suite state --verify-capture` adds a third RAM arm to each

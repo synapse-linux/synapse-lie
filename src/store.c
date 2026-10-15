@@ -28,7 +28,7 @@ struct lie_store {
     pthread_mutex_t gate;
     pthread_cond_t ready;
     int directory,lock,notice;
-    bool stop,busy,done,read,taken;
+    bool stop,busy,done,read,taken,prioritize_retention;
     atomic_bool cancel;
     uint64_t domain,ticket,clock,block_bytes;
     lie_state_identity identity;
@@ -146,29 +146,42 @@ static bool scan(lie_store *s){
     if(ok)account(s);
     return ok;
 }
-static bool reserve_disk(lie_store *s,uint64_t bytes,unsigned *slot,bool *continued,unsigned protected_slot,unsigned prompt_slot){
-    if(bytes>UINT64_MAX-(s->block_bytes-1))return false;
+typedef struct {lie_store *store;unsigned protected_slot,prompt_slot;bool *continued;} disk_victims;
+static lie_retention_candidate disk_candidate(const void *data,size_t i,bool score){
+    const disk_victims *v=data;lie_store *s=v->store;entry *e=&s->entries[i];
+    lie_retention_candidate c={.metadata=&e->metadata,.tokens=e->tokens,.age=e->age,.key=e->name,
+        .present=e->name[0]!=0,.eligible=e->name[0]&&i!=v->protected_slot&&i!=v->prompt_slot};
+    if(!c.present||!score)return c;
+    const lie_state_layout *l=s->state?lie_state_description(s->state):NULL;
+    bool superseded=false;
+    if(l&&!memcmp(e->scope,s->scope,32)&&l->context_tokens<=e->context&&(e->metadata.flags&6u)==(s->metadata.flags&6u)){
+        if(s->metadata.text_bytes&&e->metadata.text_bytes)
+            superseded=e->metadata.text_bytes<s->metadata.text_bytes&&!memcmp(e->metadata.text,s->metadata.text,e->metadata.text_bytes);
+        else if(!s->metadata.text_bytes&&!e->metadata.text_bytes&&e->tokens<l->token_count){char key[65];
+            if(lie_state_scoped_prefix_key(&s->identity,lie_state_tokens(s->state),e->tokens,s->scope,key))superseded=!strcmp(key,e->token_key);
+        }
+    }
+    if(superseded&&v->continued)*v->continued=true;
+    c.score=lie_retention_score(&e->utility,lie_cache_now(),e->tokens,e->bytes,superseded);
+    return c;
+}
+typedef enum { DISK_ERROR=-1, DISK_REFUSED=0, DISK_RESERVED=1 } disk_reservation;
+static disk_reservation reserve_disk(lie_store *s,uint64_t bytes,unsigned *slot,bool *continued,unsigned protected_slot,unsigned prompt_slot){
+    if(bytes>UINT64_MAX-(s->block_bytes-1))return DISK_REFUSED;
     uint64_t allocated=((bytes+s->block_bytes-1)/s->block_bytes)*s->block_bytes;
-    if(bytes>s->info.quota_bytes||allocated>s->info.quota_bytes)return false;
+    if(bytes>s->info.quota_bytes||allocated>s->info.quota_bytes)return DISK_REFUSED;
     const lie_state_layout *layout=s->state?lie_state_description(s->state):NULL;
-    for(;;){uint64_t used=0,blocks=0;unsigned free_slot=s->capacity,oldest=s->capacity;double score=0;
-        for(unsigned i=0;i<s->capacity;++i){entry *e=&s->entries[i];if(!e->name[0]){free_slot=i;continue;}
-            used+=e->bytes;blocks+=e->allocated;
-            uint64_t cost=e->bytes;
-            bool superseded=false;
-            if(layout&&!memcmp(e->scope,s->scope,32)&&layout->context_tokens<=e->context&&(e->metadata.flags&6u)==(s->metadata.flags&6u)){
-                if(s->metadata.text_bytes&&e->metadata.text_bytes)
-                    superseded=e->metadata.text_bytes<s->metadata.text_bytes&&!memcmp(e->metadata.text,s->metadata.text,e->metadata.text_bytes);
-                else if(!s->metadata.text_bytes&&!e->metadata.text_bytes&&e->tokens<layout->token_count){char key[69]={0};if(lie_state_scoped_prefix_key(&s->identity,lie_state_tokens(s->state),e->tokens,s->scope,key)){
-                    superseded=!strcmp(key,e->token_key);}}
-            }
-            if(superseded&&continued)*continued=true;
-            double value=lie_retention_score(&e->utility,lie_cache_now(),e->tokens,cost,superseded);
-            if(i!=protected_slot&&i!=prompt_slot&&(oldest==s->capacity||(LIE_CACHE_UTILITY?(value<score||(value==score&&e->age<s->entries[oldest].age)):
-                                                                      e->age<s->entries[oldest].age))){oldest=i;score=value;}}
+    disk_victims v={s,protected_slot,prompt_slot,continued};
+    for(;;){uint64_t used=0,blocks=0;unsigned free_slot=s->capacity;
+        for(unsigned i=0;i<s->capacity;++i){entry *e=&s->entries[i];
+            if(!e->name[0]){free_slot=i;continue;}used+=e->bytes;blocks+=e->allocated;
+        }
         if(free_slot==s->capacity&&grow(s))free_slot=s->capacity/2;
-        if(free_slot<s->capacity&&used<=s->info.quota_bytes-bytes&&blocks<=s->info.quota_bytes-allocated){*slot=free_slot;return true;}
-        if(oldest==s->capacity||!remove_entry(s,oldest))return false;
+        if(free_slot<s->capacity&&used<=s->info.quota_bytes-bytes&&blocks<=s->info.quota_bytes-allocated){*slot=free_slot;return DISK_RESERVED;}
+        size_t oldest=lie_retention_victim(&v,s->capacity,disk_candidate,s->prioritize_retention,
+            layout?layout->context_tokens:0,layout?&s->metadata:NULL);
+        if(oldest==SIZE_MAX)return DISK_REFUSED;
+        if(!remove_entry(s,(unsigned)oldest))return DISK_ERROR;
     }
 }
 /* Run on the existing I/O worker, with its immutable retained state. Text is
@@ -197,8 +210,10 @@ static bool write_state(lie_store *s){
         /* Immutable tensor payload is deduplicated. Extension changes require
          * replacing the record so its digest still binds the new metadata. */
         entry *e=&s->entries[i];
+        s->metadata.retention=lie_retention_promote(e->metadata.retention,s->metadata.retention);
         if(!strcmp(e->token_key,key)&&e->metadata.flags==s->metadata.flags&&e->metadata.text_bytes==s->metadata.text_bytes&&
-           e->metadata.trailer_bytes==s->metadata.trailer_bytes&&
+           e->metadata.trailer_bytes==s->metadata.trailer_bytes&&e->metadata.retention==s->metadata.retention&&
+           !strcmp(e->metadata.session_sha,s->metadata.session_sha)&&
            (!s->metadata.text_bytes||!memcmp(e->metadata.text,s->metadata.text,s->metadata.text_bytes))&&
            (!s->metadata.trailer_bytes||!memcmp(e->metadata.trailer,s->metadata.trailer,s->metadata.trailer_bytes))){e->age=++s->clock;return true;}
         replacement=i;s->metadata.created_at=e->metadata.created_at;
@@ -221,7 +236,9 @@ static bool write_state(lie_store *s){
             pthread_mutex_lock(&s->gate);++s->info.skipped;pthread_mutex_unlock(&s->gate);return true;
         }
     }
-    bool continued=false;if(!reserve_disk(s,bytes,&slot,&continued,replacement,keep))return false;
+    bool continued=false;disk_reservation reservation=reserve_disk(s,bytes,&slot,&continued,replacement,keep);
+    if(reservation==DISK_ERROR)return false;
+    if(reservation==DISK_REFUSED){pthread_mutex_lock(&s->gate);++s->info.skipped;pthread_mutex_unlock(&s->gate);return true;}
     if(replacement<s->capacity&&s->entries[replacement].name[0])slot=replacement;
     snprintf(temporary,sizeof(temporary),".pending-%s",name);
     int fd=openat(s->directory,temporary,O_RDWR|O_CREAT|O_EXCL|O_NOFOLLOW|O_CLOEXEC,0600);if(fd<0)return false;
@@ -312,6 +329,7 @@ lie_status lie_store_open(const lie_store_options *o,const lie_state_identity *i
     if(!id||!domain||o->quota_bytes<4096||o->quota_bytes>INT64_MAX||o->staging_bytes<32768||o->staging_bytes>SIZE_MAX)
         return fail(e,"invalid SSD quota/staging/identity");
     lie_store *s=calloc(1,sizeof(*s));if(!s)return LIE_RESOURCE_LIMIT;
+    s->prioritize_retention=o->prioritize_retention;
     s->directory=s->lock=s->notice=-1;s->identity=*id;s->domain=domain;atomic_init(&s->cancel,false);
     s->info=(lie_store_info){.enabled=true,.quota_bytes=o->quota_bytes,.staging_budget_bytes=o->staging_bytes,
         .index_budget_bytes=o->staging_bytes,.utility_policy=LIE_CACHE_UTILITY!=0,.compression_enabled=lie_state_compression_enabled()};
@@ -326,7 +344,7 @@ lie_status lie_store_open(const lie_store_options *o,const lie_state_identity *i
     if(!scan(s))goto bad;
     /* Opening an explicitly enabled owned store enforces its current quota. */
     if(s->info.disk_bytes>o->quota_bytes||s->info.allocated_bytes>o->quota_bytes){
-        unsigned slot;bool continued=false;if(!reserve_disk(s,0,&slot,&continued,UINT32_MAX,UINT32_MAX))goto bad;
+        unsigned slot;bool continued=false;if(reserve_disk(s,0,&slot,&continued,UINT32_MAX,UINT32_MAX)!=DISK_RESERVED)goto bad;
     }
     s->notice=eventfd(0,EFD_CLOEXEC|EFD_NONBLOCK);
     if(s->notice<0||pthread_create(&s->thread,NULL,io_worker,s))goto bad;

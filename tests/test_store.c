@@ -108,7 +108,7 @@ int main(void){
 
     lie_store *s=NULL,*other=NULL;lie_store_options off={0};
     assert(lie_store_open(&off,NULL,0,&s,&e)==LIE_OK&&!s&&access(path,F_OK));
-    lie_store_options options={path,4096,32768};
+    lie_store_options options={.directory=path,.quota_bytes=4096,.staging_bytes=32768};
     assert(lie_store_open(&options,&id,domain,&s,&e)==LIE_OK&&s);
     assert(lie_store_open(&options,&id,domain,&other,&e)!=LIE_OK&&!other); /* Exclusive process lock. */
     for(unsigned fault=0;fault<3;++fault){

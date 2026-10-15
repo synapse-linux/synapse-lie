@@ -47,7 +47,15 @@ and route-mask bits are monotonic. Read failure or drift is a backend error
 before the request terminal. A validated host launcher return still does not
 prove GPU execution; device traces remain the numerical-path witness.
 
-The current source uses executor ABI 6, core request ABI 11 and Qwen chat
+Core request ABI12 extends `lie_cache_metadata` with retention and fixed-size
+session provenance. Retention values are legacy0/background1/foreground2/stable3;
+a session digest is empty or exactly40 lower-case SHA-1 hex bytes plus NUL.
+The complete fixed metadata is copied at submit; text/trailer retain the existing
+owned arena semantics. `lie_cache_policy` and `lie_store_options` also carry the
+optional pressure-priority setting. Rebuild all callers/providers together.
+No executor arithmetic ABI, tensor layout, sampling policy or state ABI changes.
+
+The current source uses executor ABI 6, core request ABI 12 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names
 and string values; zero requests bounded legacy C-string input. Non-string

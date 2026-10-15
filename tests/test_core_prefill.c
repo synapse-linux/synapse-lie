@@ -28,7 +28,7 @@ static lie_core *start_full(unsigned chunk,unsigned capacity,unsigned context,bo
     lie_core_options o; lie_core_options_init(&o);
     o.model_path=":fixture:"; o.context=context; o.chunk=chunk; o.max_active=1;
     o.cache_policy.enabled=false; o.prefix_cache_bytes=cache?1024u*1024u:0;
-    if(disk)o.ssd=(lie_store_options){disk,1024u*1024u,65536};
+    if(disk)o.ssd=(lie_store_options){.directory=disk,.quota_bytes=1024u*1024u,.staging_bytes=65536};
     lie_prefill_options p; lie_prefill_options_init(&p); p.capacity_tokens=capacity;
     lie_core *c=lie_core_create_prefill(&o,&p,NULL); assert(c);
     lie_core_info i=state(c,LIE_READY);
