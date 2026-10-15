@@ -119,12 +119,27 @@ mapping; supported memory rewind; vision/MTP/steering residency; native GLM
 binding. These are not closed by plain-prefix fixtures. The nine existing
 architectural items remain.
 
-The owner-authorized5.1 retention extension now centralizes cold-frontier
-classification and versioned utility/superseded/victim rules for RAM/SSD. Exact
-chat anchors, full-prompt cold limits and disabled-zero behavior are implemented;
-GPU resident-slot and execution priority stay separate. Normal CPU checks pass;
-sanitizer, original-model stable-prefix qualification and delivery-end Q2 guard
-are pending. This segment is not yet accepted or merged.
+**5.1 retention-policy segment qualified for local integration.** One C17
+owner now supplies cold-frontier classification, versioned utility rules,
+prefix dominance and protected-victim ranking to RAM/SSD. Exact anchors,
+full-prompt cold eligibility and disabled-zero behavior replace the previously
+recorded policy gaps. GPU resident-slot and execution priority stay separate.
+Ten normal and ten ASan/UBSan tests pass. Original Qwen C1 distinct-task cases
+reuse exact stable anchors1426 and2834, each leaving19 new prefill tokens; the
+larger case would previously have been shortened to2048. Both functional
+windows have30 hash-verified artifacts and external closure passes. The same
+binary's unchanged historical guard gives PP1590.805/1512.104/1429.990/1486.027
+and TG27.984/27.974/28.019/27.980t/s.64 saved-source ID/logit comparisons pass.
+6K varies1361.885..1498.095; no causal speedup/zero-regression claim. Preserved
+harness/inventory failures and corrected read-only checks are detailed in the
+[retention receipt](validation/refactor-kv-retention-2026-10-15.json).
+
+This closes the bounded retention-policy extension, not full5.1 or phase E.
+The resident capabilities listed above and full upstream session/checkpoint
+scheduling parity remain open. LIE retains its existing progressive complete-
+prompt/continued/finish captures; this is not a claim of identical upstream
+capture scheduling. Local merge identity is retained with the delivery evidence;
+no push or deployment is implied.
 
 ## Current delivery: shared clients and HTTP (3/1/2)
 

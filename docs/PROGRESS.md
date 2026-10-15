@@ -17733,18 +17733,39 @@ occurred for this partial 1/2/3 checkpoint. Next is the remaining HTTP contract
 and lifecycle coverage review, then NUL-contract reconciliation and matched
 bench/server normalization/parity, with no numerical algorithm changes.
 
-### Shared KV retention policy, October15 — implementation awaiting GPU checks
+### Shared KV retention policy, October15 — qualified delivery
 
-The owner requested stable-context retention priority following official
-antirez, excluding the personal fork. The prior resident C1 segment is merged
-locally as `9a313ab3`. New5.1 work centralizes cold-checkpoint selection and
-immutable versioned utility rules, prefix dominance and protected-victim
-ranking in C17. RAM/SSD share those decisions; slot/queue priority is separate.
-Exact anchors, full-prompt cold eligibility and zero disabling cold capture
-replace the documented policy gaps. No numerical/kernel or persisted layout
-changes. Six focused normal and ASan/UBSan tests pass, including both native
-and synthetic-KVC pressure/restart fixtures (`detect_leaks=0`; no LSan claim).
-Evidence: `evidence/refactor-kv-policy-20261015/`. Two early failed build attempts
-and stale-executable test runs are retained and explicitly excluded from
-qualification. Original Qwen stable-prefix and end-of-segment historical
-2/4/6/8K qualification remain pending; no speedup or full upstream parity claim.
+The owner-authorized5.1 extension centralizes cold-frontier selection,
+immutable versioned utility rules, scope/visibility/context dominance and
+protected-victim ranking in C17. RAM/SSD share policy; GPU resident slots and
+execution priority stay separate. Exact anchors, full-prompt cold eligibility
+and zero disabling the cold waypoint replace the recorded policy gaps. No
+numerical/kernel or persisted-layout changes. The prior C1 slice is merged
+locally as `9a313ab3`.
+
+Ten focused normal and ten ASan/UBSan tests pass (`detect_leaks=0`; no LSan
+claim). Original Qwen C1 requests with different tasks reuse stable prefixes
+of1426 and2834 physical tokens, each leaving19 new prefill tokens; the larger
+anchor crosses the chunk boundary and would have been shortened previously.
+Both functional scopes pass independent review,30 artifact hashes and external
+owned closure checks. These are functional checks, not model-quality gates or
+controlled serving-throughput claims.
+
+The unchanged delivery-end historical2/4/6/8K ABBA guard passes: candidate PP
+1590.805/1512.104/1429.990/1486.027 and TG27.984/27.974/28.019/27.980t/s.
+64 saved-source complete-ID/logit comparisons and17843 source hashes match.
+6K varies1361.885..1498.095; causality is unresolved. Do not attribute a
+speedup or guarantee zero regression. Guard strong `2b999438`, release
+`6bb0b8a3`; final functional strong `ce39303a`, release `5bfb7c29`. No current
+owned .157 workload/lease/reservation/future grant remains.
+
+Preserved failures: two build errors and stale-executable tests excluded from
+acceptance; first functional external bind failure (cause unproven), followed
+by a successful read-only check; dependent collector failure, recovered from
+the same archive; second functional manifest's accidental tool-path rename,
+recovered by checking the identical source/binary against the retained correct
+first manifest. No inference replay was used for these corrections. Full
+limits, hashes and remaining5.1 work are in the
+[delivery receipt](development/validation/refactor-kv-retention-2026-10-15.json).
+Local merge identity is recorded in
+`evidence/refactor-kv-policy-20261015/integration.json`; no push.
