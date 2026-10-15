@@ -147,41 +147,33 @@ a GLM-only Low-mode retry passed. Both windows strongly closed, with 51 and 27
 verified artifacts respectively. This is no long-context/state/quality or
 throughput acceptance.
 
-**Next concrete action:** host ownership work in 5.1/5.2/5.3 is now verified
-at its recorded scope, and the preserved GLM session split in5a.1 links both
-clients. Prepare the remaining original-model functional qualification as one
-bounded delivery check, using these exact remaining witnesses:
+**Next concrete action:** the [current original-feature suite](validation/refactor-original-features-2026-10-15.json)
+now passes Qwen RAM1140 cold/hot, independent C2, Qwen MTP, image-scoped state
+and GLM embedded MTP/pre-split preservation. Both clients match complete physical
+and output IDs, finish and retired metadata. The image case proves distinct
+PNG hashes with identical physical IDs cannot alias cache scopes. The C2 and
+Qwen MTP cases also pass original held-loan peer/cancellation witnesses.
+All150 hashes and external retirement checks pass; exact geometries and limits
+remain in the receipt. This is functional evidence, not a new throughput run.
 
-- Qwen RAM cold/hot requests through bench and HTTP: identical physical IDs,
-  output IDs, finish, full-prefix hits and retired metadata. Retain the existing
-  state format, codec and cache policy; do not infer a hit from text alone.
-- Independent Qwen C2 users: distinguish them from `n=2` choices, preserve each
-  job's IDs/state and prove cancellation/held-loan peer progress. HTTP Chat and
-  direct physical-token inputs must represent the same normalized prompts.
-- Supported Qwen and GLM MTP: pin the actual predictor/build and compare target-
-  verified IDs, accepted/rejected drafts, rollback/frontiers and retirement.
-  Do not apply a Qwen predictor to GLM's embedded-predictor contract or turn
-  GLM's unsupported C2/prefix-state/vision modes into implicit fallbacks.
-- Qwen vision: pin original projector, encoded images/order/placement and the
-  expanded physical positions; compare current clients and semantic state.
-  Reuse the verified GLM refusal and host close/error cases. Historical image
-  results are reference evidence, not current-build qualification.
-- Durable state: reuse unchanged source-bound CPU/phase4 evidence where it
-  actually applies; fill the missing matched HTTP/bench cold/restart witness.
-  Any heavyweight SSD identity/hash work needs its own explicit frozen scope.
-- Selected GLM session split: qualify reached prefill/decode/MTP paths against
-  the retained pre-split control. Do not substitute archive linkage or mock
-  session results for original-weight preservation.
+The remaining functional scope for this delivery is now precise:
 
-A read-only preparation at `evidence/refactor-feature-qualification-20261015/read-only-preparation.json`
-finds the registry still at the last GLM-client release, empty KFD, and existing
-Qwen Q2/GLM Q2/projector/predictor files. Only stat metadata was read; no model
-hash, GPU context, stage or admission occurred. This is not a reserved window.
-A frozen functional plan still needs fresh live checks before stage. Source is
-`29bf8b82`; no new original-model acceptance is claimed. After these remaining
-functional gates, run the unchanged historical Q2 corpus-walk-v2 2/4/6/8K guard
-once at whole-delivery end, then merge the accepted delivery locally. Keep the
-broader Gufo numerical/model/session retirement in5a.2/6 and preserve N1/N2.
+- Qwen durable state with RAM disabled: cold bench write, independently restarted
+  bench and HTTP full-prefix restore, identical physical/output IDs and finish,
+  explicit SSD counters, drained writes, bounded store/staging and no fallback.
+  Its heavyweight SSD model-identity read must be declared in the next frozen
+  scope; previous RAM-only plans do not grant it.
+- Joint Qwen MTP+vision: explicitly admit this target/predictor/projector trio,
+  preserve image-scoped cold/hot state and verified output through both clients,
+  and record real accepted drafts. Separate image and MTP receipts do not alone
+  establish the combination. Reuse the verified GLM unsupported-mode checks.
+
+Then run the unchanged historical Q2 corpus-walk-v2 2/4/6/8K guard once at
+whole-delivery end and merge the accepted delivery locally. Do not repeat the
+completed five feature cases unchanged. Preserve the same selected algorithms
+and numerical profiles, the historical reference, and N1/N2. Broader Qwen
+numerical/model/session ownership retirement remains5a.2/6; it is not closed
+by these client witnesses.
 
 Acceptance correction: making an attention algorithm repair a prerequisite
 for the owner split mixed two scopes. Matching current-source IDs and logit
@@ -436,8 +428,9 @@ focused checks, original-model qualification and merge status remain distinct.
   auxiliary MTP/vision framing and mutating restore failure. The
   [checkpoint](validation/refactor-state-boundary-2026-10-15.json) retains source
   proof, symbol ownership and actual command failures/exits.
-  Remaining: original Qwen cold/hot RAM/SSD bench/HTTP ID and state witnesses
-  under 3.3/5.1, then the whole delivery's performance guard and integration.
+  Current original RAM cold/hot1140-token bench/HTTP IDs, full-prefix state
+  and retirement now match. Remaining: durable restart with RAM off under
+  3.3/5.1, then the whole delivery's performance guard and integration.
   This source split does not qualify original MTP/vision or retire Gufo. Reuse
   the completed host contracts unless their code changes.
 - **5.2 — local code / qualification pending:** concurrency and MTP share the
@@ -453,8 +446,10 @@ focused checks, original-model qualification and merge status remain distinct.
   direct dispatch/frontier/error and joint synthetic MTP/vision cases are reused.
   The [checkpoint](validation/refactor-mtp-ownership-2026-10-15.json) retains the
   two failed test setups that overlooked automatic initial demand.
-  Remaining: current original Qwen/GLM predictor/verification/rollback and
-  matched-client independent C2 evidence under 3.3; distinguish supported
+  Current original Qwen/GLM MTP and independent Qwen C2 now match clients;
+  GLM27/23 drafts exercise rejection with preserved pre-split IDs. Original
+  Qwen held-loan peer/cancellation also passes. Remaining: joint MTP+vision
+  state, phase-end guard and integration under3.3; distinguish supported
   providers from explicit GLM C2/state/vision refusals. Preserve each model's
   predictor, sampling and acceptance algorithms. No new lifecycle manager is
   needed; Qwen private predictor ownership remains 6.2/6.3, not closed here.
@@ -472,8 +467,9 @@ focused checks, original-model qualification and merge status remain distinct.
   are unchanged. The ABI note now uses the existing flow operation's actual
   name, `lie_flow_return_empty`, and the vision note points to the current
   request ABI instead of its historical version.
-  Remaining: current original Qwen image positions, semantic state and matched
-  client retirement qualification under3.3/5.3, then delivery integration.
+  Current original image86-token physical mapping, scoped cold/hot state and
+  matched-client retirement now pass. Remaining: joint MTP+vision state under
+  3.3/5.3, phase-end guard and delivery integration.
   Text-only Terminal Bench and historical image builds do not qualify this
   current encoder path. Qwen vision delegation remains6.3; N2's historical
   causal question remains separate and open.
@@ -489,8 +485,9 @@ focused checks, original-model qualification and merge status remain distinct.
   All 68 protected pending-source paths remain unchanged. The
   [checkpoint](validation/refactor-glm-session-split-2026-10-15.json) retains
   source proofs, actual exits and the standalone LeakSanitizer setup failure.
-  Remaining: original GLM selected-path preservation and phase-end performance
-  guard at the completed delivery boundary, then integration. Reuse the focused
+  Current original GLM MTP preserves all32 output IDs, physical IDs, finish
+  and counts against the retained pre-split selected control. Remaining: the
+  phase-end performance guard and integration. Reuse the focused
   checks unless affected source changes. No algorithm/tuning option was changed;
   a source split is not new numerical qualification or Qwen Gufo retirement.
 - **5a.2 — open:** transfer remaining Qwen projection, attention, indexer,

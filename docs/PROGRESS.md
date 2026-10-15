@@ -2,6 +2,32 @@
 
 # Development progress
 
+## Current original-model client features pass — October 15, 2026
+
+One frozen suite on source `2d98828b` passed all five current Qwen/GLM feature
+cases, independent review and external retirement; 150 artifacts hash-verify.
+Qwen RAM cold/hot matches all1140 physical IDs and32 output IDs with full-prefix
+restore. Independent C2 jobs really batch through native and simultaneous HTTP
+clients, with matching30-token inputs/32 outputs and a separate held-loan peer
+completion/cancellation witness. Qwen MTP matches both clients, with23/23 drafts
+accepted. GLM embedded MTP matches clients and the retained pre-split control,
+with27 drafts/23 accepted and preserved32 output IDs. Both MTP runs match their
+greedy AR controls as diagnostics at these exact inputs.
+
+Original Qwen vision now runs through both clients and cache: the224 red/blue
+PNGs expand to the same86 physical IDs, yet blue misses red's cache, repeated
+red restores its full prefix, and all matched outputs/finish/retirement agree.
+The single answer token is not broad vision quality evidence. Numerical
+algorithms, profiles and sampling policy were unchanged.
+
+The [checkpoint](development/validation/refactor-original-features-2026-10-15.json)
+records exact bounds and receipts. Strong closure `33081527bb69fa84f548840cfc901e32d115c32e7bb6fcbb942b7c742b93f474`
+and release `87bc02c3ddf2ba59a9eb23a6275db668a2ea5676c21b25eaa13e5d05707ca051`
+passed two external empty-group/KFD scans, private ports and all model stats.
+The first invocation's local-only path error remains; r2 made no code changes.
+Current SSD restart and combined MTP+vision state are next. No throughput or
+quality gate, phase completion, develop merge or Gufo retirement is claimed.
+
 ## Optional state reader matches the native diagnostics — October 15, 2026
 
 The three recorded optional Python state-report errors are resolved. The

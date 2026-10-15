@@ -38,8 +38,10 @@ bench/server contract compares physical prompt IDs, output IDs, finish and
 retirement for text, choices, tool history, reasoning and image mapping;
 original-model feature parity remains separately tracked in the roadmap.
 Bounded [original-weight client checks](docs/development/validation/refactor-original-client-parity-2026-10-15.json)
-now match physical/output IDs and retirement for Qwen C1/n=2 and GLM C1;
-cache/state, MTP, vision and broader request qualification remain open.
+now match physical/output IDs and retirement for Qwen C1/n=2 and GLM C1.
+The [current feature suite](docs/development/validation/refactor-original-features-2026-10-15.json)
+also matches bounded Qwen RAM/C2/MTP/image and GLM embedded-MTP client paths;
+durable restart, combined MTP/vision and broader qualification remain open.
 The shared [state/cache contract](docs/reference/STATE.md) keeps generic
 storage independent from Qwen payload interpretation; the GLM provider
 explicitly refuses unsupported prefix-state caching.

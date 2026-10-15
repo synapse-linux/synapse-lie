@@ -51,3 +51,18 @@ capabilities alone do not establish broader original-model qualification:
 | MTP | Explicit compatible predictor, build support and shared credit/rollback path. | Optional `LIE_GLM53_MTP` plus batched target, embedded same-file predictor and C1 only; prefix state unsupported. | Qualify each selected predictor/build under 5.2; an AR receipt does not cover MTP. |
 | Vision | Explicit compatible projector and build support; common image admission. | Explicit `LIE_UNSUPPORTED`, including MTP+vision, with no fallback. | Qwen original-image positions/state/retirement in 5.3; current synthetic mapping is insufficient. |
 | Tools and reasoning | Shared parsing, tool constraints and model-declared reasoning/forced-close entry points. | One user message and Low/default reasoning only, no forced budget or assistant/tool history. Plain text constraints only; tools/constrained generation and forced-close explicitly unsupported. | Preserve refusal and metadata through both clients; qualify broader supported original-model paths without importing Qwen-only behavior into GLM. The Low-mode C1 witness does not qualify tools or forced-close. |
+
+## Current original feature witnesses — October 15, 2026
+
+The [source-bound current suite](validation/refactor-original-features-2026-10-15.json)
+qualifies Qwen RAM1140-token cold/hot requests, independent C2 (not choices),
+Qwen MTP and image-scoped state through both clients. GLM embedded MTP also
+matches both clients and the saved pre-split control, including a27-draft/
+23-acceptance rejection case. Complete physical/output IDs, finish, counters
+and retired witnesses agree at the recorded geometries. Separate original
+held-loan peer completion/cancellation checks pass for Qwen AR and MTP.
+Different224 red/blue images expand to the same86 IDs, but only the same image
+restores its cached state. These are functional same-provider witnesses;
+current SSD and joint MTP+vision still need their next frozen scope. Large-
+context, stochastic RNG, independent numerical/vision quality and throughput
+claims are not inferred. GLM's unsupported C2/state/vision cases stay refused.

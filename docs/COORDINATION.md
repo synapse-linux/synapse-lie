@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## Current-client feature window closed — October 15, 2026
+
+`lie-refactor-client-parity-features-20261015-r2`, plan
+`65d3f2cf8d7f9b88a37fbfa46426904ffbd94b280b60a1b964e82cf091acf53a`,
+passed five original Qwen/GLM functional cases and independent review. Collection
+verified150 hashes. Strong closure
+`33081527bb69fa84f548840cfc901e32d115c32e7bb6fcbb942b7c742b93f474`;
+release `87bc02c3ddf2ba59a9eb23a6275db668a2ea5676c21b25eaa13e5d05707ca051`.
+External verification passed two empty owned PID/group/KFD scans, free ports
+19891/19892, unchanged Qwen/GLM/predictor/projector metadata and the retained
+pre-split GLM binary hash. Registry SHA
+`ef0f447965adfcf1d086c71a57cb9cb04d050aa4e99765f0474c0aac17369b0b`.
+No owned job, waiter, reservation or future grant remains. Five locks remained
+waived by the owner; fresh live checks were enforced. r1 failed locally before
+SSH/stage on its copied launcher root and is retained. Scope covered current
+RAM/C2/MTP/image clients, not throughput, SSD, joint image+MTP or broad quality.
+See `evidence/refactor-feature-qualification-20261015/r2/` and the
+[checkpoint](development/validation/refactor-original-features-2026-10-15.json).
+
 ## Matched original Qwen/GLM client windows closed — October 15, 2026
 
 `lie-refactor-client-parity-20261015-r1`, plan
