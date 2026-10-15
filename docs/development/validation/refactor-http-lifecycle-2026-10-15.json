@@ -1,0 +1,216 @@
+{
+  "schema": "synapse-lie.refactor-http-checkpoint.v1",
+  "source_base": "6c887bcdf53519711a0fbb63a1d9ea5806b57a5c",
+  "branch": "feature/core-owner-phase4-integration",
+  "items": [
+    "1.1",
+    "2.1"
+  ],
+  "status": "focused verification passed; full shared-client delivery and develop integration pending",
+  "source_files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "9b80e33f74e56c53b46e45e023e6d805dbdd34a8ff5c4fe87de802ff738d673d"
+    },
+    {
+      "path": "src/http/actuator_api.h",
+      "sha256": "7cce00efefcd1301a142d1ea7e138fea1c301fb45184ab2901020f42a343b816"
+    },
+    {
+      "path": "src/http/connection_transport.c",
+      "sha256": "cf3f34cb445b7e847b4902155a13c1a75b5b4bf5f79ee6b9c4f78c92984416d5"
+    },
+    {
+      "path": "src/http/connection_transport.h",
+      "sha256": "7614046ee8f5c1447bedccd36794bf404954d15409873a746aac97a080667622"
+    },
+    {
+      "path": "src/http/http_transport.h",
+      "sha256": "99ac5bfd9494621898c64cf379edc2cf4599c0cbb5b22c34d125ca0688bbfae3"
+    },
+    {
+      "path": "src/http/openai_admission.h",
+      "sha256": "18ac9d4894cd67a9e26cc88152312a17e3a5f7b280e8a968ac48282d619466c5"
+    },
+    {
+      "path": "src/http/openai_route_api.h",
+      "sha256": "ec6042f9691d97488d35a5b0c5ee57724b5bb75d0eea018921e006bdf033ca08"
+    },
+    {
+      "path": "src/http/request_lifecycle.c",
+      "sha256": "fbe51434d209289ddef8f1d2a250600c0b08bde243a56a7d1706063cb3f9dfcd"
+    },
+    {
+      "path": "src/http/server_views.c",
+      "sha256": "aa3e78ce4ab7d91560ae40c7d59d8fbf6ddefa646f931f84c33bdc4a809a276d"
+    },
+    {
+      "path": "src/http/stored_lifecycle.c",
+      "sha256": "4e5884328cc54ac99fc76672af732e8f03529fe813f104b4ec4b1e570bf3210e"
+    },
+    {
+      "path": "src/http/stored_lifecycle.h",
+      "sha256": "5ec6f87881537f120ddc880deb37ca57cf36b890024448174f7bf620c73d6076"
+    },
+    {
+      "path": "src/http/stored_transport.h",
+      "sha256": "f6dcfb1d4f54ec9c2c42c3bd8c8d6954837a4136c0b8830277177283dd11a5ee"
+    },
+    {
+      "path": "src/http/telemetry.c",
+      "sha256": "0f29bedde3c4ec9e98f49534e0bec942feb37a84abe7480c72465bd72209eb61"
+    },
+    {
+      "path": "src/http/telemetry_detail.c",
+      "sha256": "e279a78ca1e64589df52a63221e8d4c61b50e6231813d9ce9d4d73b70b95f0d3"
+    },
+    {
+      "path": "src/http/telemetry_detail.h",
+      "sha256": "d93e1468edc6f06d33fd875dba419b59f6bc91fa64460057b7982e2f8435a005"
+    },
+    {
+      "path": "src/server.c",
+      "sha256": "b7b29d3e8b084d3c5f8212a685385d21a12029e3b010c3a9126a9a5b6d1eaa61"
+    },
+    {
+      "path": "tests/test_http_write_lifetime.c",
+      "sha256": "fa58e3d013e7346105768016563471ec57c019289786e86fd593f2edd862f73e"
+    }
+  ],
+  "commands": [
+    {
+      "name": "build-asan",
+      "receipt": "evidence/refactor-http-lifecycle-20261015/build-asan/result.json",
+      "sha256": "8dd74f3262715104cbf7e78645e43db7aaaea30b7d942fa2a7ea3cc6f494d314",
+      "exit_code": 2,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-synthetic-server",
+        "test-http-write-lifetime",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "build-asan-r2",
+      "receipt": "evidence/refactor-http-lifecycle-20261015/build-asan-r2/result.json",
+      "sha256": "f35bfb31ba774d4a13d842f19cc233f31c80bf827ed35afc327e7ce534709e47",
+      "exit_code": 2,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-synthetic-server",
+        "test-http-write-lifetime",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "build-asan-r3",
+      "receipt": "evidence/refactor-http-lifecycle-20261015/build-asan-r3/result.json",
+      "sha256": "833fa44e5b34960e63efce67376f1432157fee5b316fcf874e2ad9e200201765",
+      "exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--target",
+        "test-synthetic-server",
+        "test-http-write-lifetime",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "ctest-asan",
+      "receipt": "evidence/refactor-http-lifecycle-20261015/ctest-asan/result.json",
+      "sha256": "6ad6c0b20dc337236882f14460a9a9326192bab2c043ee7076c649a843aade40",
+      "exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "evidence/refactor-phase4-reconciliation-20261015/build",
+        "--output-on-failure",
+        "-R",
+        "^(http-write-lifetime|http-protocol-routes|http-synthetic|http-context-limits|http-responses-synthetic|http-prefix-cache|http-tools-synthetic|openai-generation-state-http|token-loop-stop-http|semantic-http-contract|stored-admission-http)$"
+      ]
+    },
+    {
+      "name": "build-normal",
+      "receipt": "evidence/refactor-http-lifecycle-20261015/build-normal/result.json",
+      "sha256": "1687bf54605cc4fdd907b3a16529d92b9a42f68cb2c3225244e142804400bc94",
+      "exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-synthetic-server",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "build-normal-fixture",
+      "receipt": "evidence/refactor-http-lifecycle-20261015/build-normal-fixture/result.json",
+      "sha256": "2186e2d70bc0afa631c14d45846d8fd6489be766fa41baa51202220a90b2298e",
+      "exit_code": 0,
+      "argv": [
+        "cmake",
+        "--build",
+        "build/refactor-phase4-product-20261015",
+        "--target",
+        "test-http-write-lifetime",
+        "--parallel",
+        "2"
+      ]
+    },
+    {
+      "name": "ctest-normal",
+      "receipt": "evidence/refactor-http-lifecycle-20261015/ctest-normal/result.json",
+      "sha256": "4ed43e8457197923fbe334527a4efbff783bb70c240fc908a535c5b6b4a015e7",
+      "exit_code": 0,
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/refactor-phase4-product-20261015",
+        "--output-on-failure",
+        "-R",
+        "^(http-write-lifetime|http-protocol-routes|http-synthetic|http-context-limits|http-responses-synthetic|http-prefix-cache|http-tools-synthetic|openai-generation-state-http|token-loop-stop-http|semantic-http-contract|stored-admission-http)$"
+      ]
+    }
+  ],
+  "source_review": {
+    "path": "evidence/refactor-http-lifecycle-20261015/source-review.json",
+    "sha256": "db4a612c8fa88bb4fc40c3af8ccd86e778e9760e96a4f6f732031558988798b2",
+    "checks": {
+      "preparation_helpers_byte_preserved": true,
+      "detail_helpers_byte_preserved": true,
+      "connection_block_byte_preserved": true,
+      "all_19_stable_items_retained": true,
+      "protected_68_paths_unchanged": true
+    }
+  },
+  "verification": {
+    "distinct_http_cases": 11,
+    "normal_passed": 11,
+    "asan_ubsan_passed": 11,
+    "leak_sanitizer": false,
+    "cpu_synthetic_only": true,
+    "original_model_run": false,
+    "performance_benchmark": false,
+    "numerical_source_changed": false
+  },
+  "limits": [
+    "No claim of complete Chat/Responses lifecycle matrix or matched client/model feature parity.",
+    "No phase closure or develop merge for these HTTP changes.",
+    "Replay wire-option copying is an ownership correction; the numerical/sampling/dispatch algorithms remain unchanged."
+  ],
+  "remaining_ledger": "docs/development/REFACTORING-ROADMAP-2026-10-14.md",
+  "develop_checked": "6c887bcdf53519711a0fbb63a1d9ea5806b57a5c"
+}

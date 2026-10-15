@@ -15,6 +15,9 @@ void lie_http_record_response(connection *c, int code);
 void lie_http_queue_write(connection *c, char *owned, size_t bytes, int kind);
 void lie_http_begin_stream(connection *c, char *first, int kind, bool nosniff);
 char *lie_http_wire_join(char *a, char *b);
+/* Default status reason when message is NULL. */
+void lie_http_error_parameter(connection *c, int code, const char *key,
+                              const char *message, const char *parameter);
 void lie_http_error_detail(connection *c, int code, const char *key,
                            const char *message);
 void lie_http_error_response(connection *c, int code, const char *key);

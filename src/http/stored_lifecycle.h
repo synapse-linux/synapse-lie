@@ -7,24 +7,11 @@
 #include <json-c/json.h>
 #include <stdbool.h>
 #include <stdint.h>
-#include <uv.h>
 typedef struct server server;
 typedef struct stored_request stored_request;
-/* Transport lends these fields during one stored-lifecycle operation. It
- * retains ownership of the loop, record store, list and model identity. */
-typedef struct {
-  struct stored_request **head;
-  lie_records *records;
-  uv_loop_t *loop;
-  const char *model_id;
-  uint64_t inference_timeout_ns;
-} lie_http_stored_owner_view;
-lie_http_stored_owner_view lie_http_stored_owner_borrow(struct server *s);
-/* Connection iteration belongs to transport; the stored owner only names the
- * record whose replay observers need another pump. */
-void lie_http_stored_notify_replays(struct server *s, lie_record *record);
 /* Borrowed only during one stored-route call on the server's libuv thread.
- * The lifecycle retains the record, options and steering jobs. */
+ * The lifecycle retains the record, options and steering jobs. Replay takes
+ * its own record reference and copies options before adding wire fields. */
 typedef struct lie_http_stored_route_view {
   struct stored_request *next;
   lie_record *record;
@@ -57,9 +44,6 @@ bool lie_http_stored_start(struct stored_request *r);
 /* The stored owner releases its foreground reference before beginning a
  * background pump. The caller still owns its connection and response. */
 bool lie_http_stored_begin_background(struct stored_request *r);
-/* During server shutdown, protect stored poll handles from generic uv_walk
- * closure; the stored owner closes them with their record-aware callback. */
-bool lie_http_stored_owns_handle(struct server *s, const uv_handle_t *handle);
 void lie_http_stored_dispose(struct stored_request *r);
 /* Drop the foreground reference after its connection handles have closed. */
 void lie_http_stored_detach(struct stored_request *r, bool stopping);

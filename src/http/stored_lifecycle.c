@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "stored_lifecycle.h"
+#include "stored_transport.h"
 #include "openai_stored_wire.h"
 #include "stored_request_internal.h"
 #include <stdlib.h>

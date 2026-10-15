@@ -17285,3 +17285,34 @@ run, numerical change or protected future-work import occurred. Gate 4 and
 remain partial and two open. Next is 1.1 private HTTP interfaces, then lifecycle
 and matched-client acceptance (2.1, 3.1–3.3) within one delivery. Historical Q2
 reference, phase-end-only benchmarks and explicit qualification limits remain.
+
+### 2026-10-15: HTTP transport checkpoint and detailed remaining actions
+
+Local work on `feature/core-owner-phase4-integration`, based on `6c887bcd`,
+extracts the existing connection parsing/write/close callbacks from server.c
+into connection_transport.c. The copied callback block is byte-identical.
+Stored-route interfaces no longer expose libuv; stored_transport.h retains
+the loop-facing view. Response/error declarations have one transport owner.
+Detailed telemetry helpers move without changing their bodies or publication
+order. Replay observers copy wire options, avoiding mutation of the stored
+owner's JSON; failed copying releases the new observer reference.
+
+The focused normal and ASan/UBSan suites each pass the same eleven HTTP checks.
+The new real-libuv fixture covers pending-write loan lifetime, repeated close,
+synchronous write refusal, rejection of a second write, and independent replay
+options. LeakSanitizer is disabled under ptrace; ASan/UBSan stays enabled.
+Both build failures remain: exit2 on the newly generated make target, then
+exit2 on the fixture's missing metrics library. The corrected build exits0.
+The checkpoint at `development/validation/refactor-http-lifecycle-2026-10-15.json`
+pins source hashes and command receipts. This is CPU functional evidence, not
+model inference, numerical qualification, a performance result or phase closure.
+
+The canonical roadmap now expands every one of its 19 residual stable IDs with
+concrete next actions and verification gaps. Files/dependencies, implementation,
+focused checks, original-model coverage and integration remain distinct. All
+68 protected pending-source entries rehash unchanged. The new HTTP changes stay
+on the feature branch; develop remains clean at `6c887bcd`, containing the
+accepted gate-4 merge `5a26a8de`. No develop merge, GPU job, benchmark or push
+occurred for this partial 1/2/3 checkpoint. Next is the remaining HTTP contract
+and lifecycle coverage review, then NUL-contract reconciliation and matched
+bench/server normalization/parity, with no numerical algorithm changes.

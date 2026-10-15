@@ -25,6 +25,18 @@ bool lie_http_request_begin_replay(lie_http_request_state *request,
   lie_record *record = lie_records_get(records, id, (int64_t)time(NULL));
   if (!record)
     return false;
+  /* Wire decoration belongs to this observer, never to the stored owner. */
+  json_object *options = NULL;
+  if (!stored->options ||
+      json_object_deep_copy(stored->options, &options, NULL) || !options) {
+    json_object_put(options);
+    lie_record_release(record);
+    return false;
+  }
+  json_object_object_add(options, "store",
+                         json_object_new_boolean(stored->store));
+  json_object_object_add(options, "background",
+                         json_object_new_boolean(stored->background));
   request->record = record;
   request->replay = true;
   request->replay_state.event = &request->delivery.event;
@@ -39,11 +51,7 @@ bool lie_http_request_begin_replay(lie_http_request_state *request,
   request->buffer_tool_turn = input->chat.tool_count ||
                               input->tool_choice != LIE_TOOLS_AUTO ||
                               (input->stop_count && input->generation.logprobs);
-  request->wire_options = json_object_get(stored->options);
-  json_object_object_add(request->wire_options, "store",
-                         json_object_new_boolean(stored->store));
-  json_object_object_add(request->wire_options, "background",
-                         json_object_new_boolean(stored->background));
+  request->wire_options = options;
   return true;
 }
 
