@@ -44,15 +44,21 @@ static bool request(lie_core *c,FILE *f,const char *stage,const int32_t *input,
     if(rc==LIE_FLOW_WOULD_BLOCK){tick();continue;}
     if(rc!=LIE_FLOW_OK){ok=false;break;}
     if(event.end!=LIE_FLOW_ACTIVE){ok=event.end==LIE_FLOW_COMPLETE;retired=true;}
-    else ok=lie_flow_release(lie_job_flow(j),event.ticket)==LIE_FLOW_OK&&
-            lie_flow_request(lie_job_flow(j),event.tokens)==LIE_FLOW_OK;
+    else {
+      ok=lie_flow_release(lie_job_flow(j),event.ticket)==LIE_FLOW_OK;
+      lie_flow_status credit=lie_flow_request(lie_job_flow(j),event.tokens);
+      /* The producer may retire before its last borrowed chunk is released.
+       * CLOSED refuses more credit; the terminal still needs to be consumed. */
+      ok=ok&&(credit==LIE_FLOW_OK||credit==LIE_FLOW_CLOSED);
+    }
   }
   if(j) {
     lie_job_info i;lie_job_snapshot(j,&i);size_t needed=0;
+    lie_status copied=lie_job_output_tokens(j,output,16,&needed);
     ok=ok&&retired&&i.retired&&i.output_tokens==16&&
        i.live_cached_tokens==expected_live&&i.cached_tokens==expected_live&&
        i.prefill_tokens+expected_live==count&&i.cache_restore_ns==0&&
-       lie_job_output_tokens(j,output,16,&needed)==LIE_OK&&needed==16;
+       copied==LIE_OK&&needed==16;
     json_object *row=json_object_new_object();
     json_object_object_add(row,"stage",json_object_new_string(stage));
     json_object_object_add(row,"passed",json_object_new_boolean(ok));

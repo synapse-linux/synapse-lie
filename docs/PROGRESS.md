@@ -23,6 +23,15 @@ a passed oracle. This delivery does not modify the Spark owner's trace work.
 An invalid new-test submit pointer and a mistyped optional build target were
 corrected; first failed commands remain under evidence.
 
+The r1 original-model harness stopped before admission because its retained
+stage inventory rejected the new probe inputs; no GPU work started. r2 executed
+one cold Qwen request but the probe incorrectly treated CLOSED returned by a
+post-retirement credit request as a task failure. Its failed result, 14 verified
+artifacts and successful independent retirement/release are retained. The probe
+now drains the terminal after CLOSED, with a zero-delay synthetic producer
+fixture passing normally and under ASan/UBSan. No engine algorithm or sampler
+fix was needed for this harness defect.
+
 Original-model resident/HTTP qualification and the single delivery-end Q2
 historical guard remain pending. No speedup, full upstream session parity or
 completed integration is claimed. Visible-history/tool-ID mappings, rewind and
