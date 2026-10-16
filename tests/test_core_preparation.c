@@ -277,14 +277,17 @@ static void lookahead_boundaries(void) {
     for(unsigned chunk=1;chunk<=2;++chunk) {
         atomic_store(&now_ns,100+chunk*100);preparation_fixture_complete(12,false);
         wait_submitted(12,chunk+1);
-        assert(!preparation_fixture_hints(12));
+        /* cold_max_tokens=2 is a prompt-size eligibility ceiling, not a
+         * checkpoint at token2 in this eight-token request. Lookahead from2
+         * to4 is permitted; crossing the continued capture at4 is refused. */
+        assert(preparation_fixture_hints(12)==1);
     }
-    assert(fake_calls_snapshot().capture==2); /* Cold2 and continued4. */
+    assert(fake_calls_snapshot().capture==1); /* Continued4; no cold capture. */
     preparation_fixture_hold_forward(true);preparation_fixture_complete(12,false);wait_forward();
-    assert(preparation_fixture_hints(12)==1&&preparation_fixture_submitted(12)==4);
+    assert(preparation_fixture_hints(12)==2&&preparation_fixture_submitted(12)==4);
     preparation_fixture_hold_forward(false);
-    for(unsigned n=0;n<3000&&!preparation_fixture_promotions(12);++n)tick();
-    assert(preparation_fixture_promotions(12)==1);
+    for(unsigned n=0;n<3000&&preparation_fixture_promotions(12)!=2;++n)tick();
+    assert(preparation_fixture_promotions(12)==2);
     preparation_fixture_complete(12,false);
     lie_job_info i=retired(a,LIE_FINISH_LENGTH);
     assert(i.prefill_calls==4&&i.prefill_tokens==8);

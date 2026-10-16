@@ -145,6 +145,11 @@ static json_object *schedule_result(lie_job *job,bool *complete){
 }
 static bool wait_core(lie_core *c,lie_core_state wanted,uint64_t deadline) {
     for(;;){lie_core_info info;lie_core_snapshot(c,&info);if(info.state==wanted)return true;
+        if(wanted==LIE_STOPPED && info.state==LIE_FAILED){
+            lie_core_retirement_info retirement;lie_core_retirement_info_init(&retirement);
+            if(lie_core_retirement_snapshot(c,&retirement,NULL)==LIE_OK && retirement.blocked)
+                return false;
+        }
         if(wanted!=LIE_STOPPED && (interrupted||info.state==LIE_FAILED||!now()||now()>=deadline))return false;
         struct pollfd fd={lie_core_fd(c),POLLIN,0};
         int rc=poll(&fd,1,100);if(rc<0&&errno!=EINTR)return false;
@@ -1082,7 +1087,11 @@ int lie_core_bench_main(int argc,char **argv) {
     }
     code=0;
 done:
-    if(core){lie_core_stop(core);if(!wait_core(core,LIE_STOPPED,0))code=1;else {
+    if(core){lie_core_stop(core);if(!wait_core(core,LIE_STOPPED,0)){
+        lie_core_info info;lie_core_snapshot(core,&info);
+        if(!code)snprintf(error,sizeof(error),"core shutdown retained resources: %.210s",info.error);
+        code=1; /* Failed owner remains alive until this process exits. */
+    }else {
         lie_core_info info;lie_core_snapshot(core,&info);
         if(info.error[0]){
             if(!code)snprintf(error,sizeof(error),"core shutdown failed: %.230s",info.error);

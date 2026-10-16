@@ -933,6 +933,21 @@ focused checks, original-model qualification and merge status remain distinct.
   DeviceInput/encoder/vision Prepare and remaining sampling/RNG/vocabulary stay
   open. Destructor fail-fast is still transitional. These are progress within
   the same nine items, not a completed E phase or additional roadmap phases.
+  The common-core failure-retention boundary is now implemented: job/admission/
+  resident close moves retained handles and host storage into preallocated C17
+  ownership. Model close waits for all sequence handles. A blocked release
+  keeps the original owner alive and exposes tagged snapshots/explicit retry;
+  bench and server report nonzero rather than wait forever or destroy a live
+  root. Original destructive-error providers remain supported, with errors
+  preserved after STOPPED. Normal and ASan/UBSan CPU lifetime/reactive/client
+  checks cover partial admission, configuration refusal, eviction, shutdown,
+  false-success handles, repeated faults and the full eight-session reservation.
+  The pre-existing preparation fixture's cold-limit/checkpoint assumption was
+  reproduced against the preceding core and corrected without changing cache
+  or lookahead policy. Actual GPU faults, Qwen checked-root recovery and GLM's
+  destructive GPU/session close still require integration/qualification. This
+  resolves the common core's pointer-loss subtask, not full6.2 or N2 causality.
+  [Core retirement receipt](validation/refactor-core-retirement-preparation-2026-10-16.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

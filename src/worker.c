@@ -109,25 +109,8 @@ static void *work(void *arg) {
         if (lie_core_owner_wait(w,profile,profile_revision))
             w->preparation_progress_needed=true;
     }
-    /* Idle GPU slots have the same owner and must retire before the model. */
-    lie_error resident_error={0};
-    if(lie_core_resident_close(w,&resident_error)!=LIE_OK)
-        lie_worker_poison(w,&resident_error);
-    /* Drain the bounded independent writer before reporting STOPPED. */
-    lie_store_close(&w->store);
-    lie_prefix_cache_clear(&w->cache);
-    lie_status closed=w->model?lie_model_close(&w->model,&error):LIE_OK;
-    pthread_mutex_lock(&w->gate);
-    w->info.cache=w->cache.info;
-    if(closed!=LIE_OK){
-        const char *message=error.message[0]?error.message:"model_close_failed";
-        size_t used=strlen(w->info.error);
-        snprintf(w->info.error+used,sizeof(w->info.error)-used,
-                 used?"; model close: %s":"%s",message);
-    }
-    w->info.state=LIE_STOPPED;
-    pthread_mutex_unlock(&w->gate);
-    lie_worker_signal_fd(w->notice); return NULL;
+    lie_core_retire_owner(w);
+    return NULL;
 }
 lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_options *prefill,
                                   const lie_steering_model_options *steering) {
@@ -150,6 +133,7 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
     lie_completion_info_init(&w->completions);
     lie_attention_dispatch_info_init(&w->attention_dispatch);
     lie_kernel_plan_info_init(&w->kernel_plan);
+    lie_core_retirement_info_init(&w->retirement);
     w->info.rope_profile=o->rope_profile;
     w->wake=w->notice=-1; w->options=*o; w->path=strdup(o->model_path);
     w->options.model_path=w->path;
@@ -187,7 +171,8 @@ lie_core *lie_core_create(const lie_core_options *o){return lie_core_create_pref
 void lie_core_stop(lie_core *w) {
     atomic_store(&w->stop,true);
     pthread_mutex_lock(&w->gate);
-    if (w->info.state!=LIE_STOPPED) w->info.state=LIE_STOPPING;
+    if (w->info.state!=LIE_STOPPED && !w->retirement_started)
+        w->info.state=LIE_STOPPING;
     pthread_mutex_unlock(&w->gate); lie_worker_signal_fd(w->wake);
 }
 void lie_core_destroy(lie_core *w) {

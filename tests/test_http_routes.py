@@ -4,6 +4,7 @@
 
 import http.client
 import json
+import os
 import socket
 import subprocess
 import sys
@@ -74,33 +75,51 @@ def main(server):
             process.terminate()
         assert process.wait(timeout=5) == 0
 
+    for model, failure in [(":fixture-model-close-failure:", "synthetic_model_close_failure"),
+                           (":fixture-model-retained-close-failure:", "synthetic_retained_model_close_failure")]:
+        api, management = port(), port()
+        while api == management:
+            management = port()
+        process = subprocess.Popen(
+            [server, "--port", str(api), "--management-port", str(management),
+             "--model", model],
+            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+        )
+        try:
+            deadline = time.monotonic() + 5
+            while True:
+                if process.poll() is not None:
+                    raise AssertionError("model server exited during startup")
+                try:
+                    if get(management, "/actuator/health/readiness")[0] == 200:
+                        break
+                except OSError:
+                    pass
+                if time.monotonic() >= deadline:
+                    raise AssertionError("model server readiness timed out")
+                time.sleep(0.02)
+        finally:
+            if process.poll() is None:
+                process.terminate()
+            _, stderr = process.communicate(timeout=5)
+            assert process.returncode == 1, stderr
+            assert "Worker failed: "+failure in stderr
+
+    # The test-only link wrapper fails worker poll startup after core creation.
+    # A listener bind failure would occur before any model/core exists.
     api, management = port(), port()
-    while api == management:
+    while management == api:
         management = port()
-    process = subprocess.Popen(
+    result = subprocess.run(
         [server, "--port", str(api), "--management-port", str(management),
-         "--model", ":fixture-model-close-failure:"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+         "--model", ":fixture-model-retained-close-failure:"],
+        env=dict(os.environ, LIE_TEST_WORKER_POLL_START_FAILURE="1"),
+        capture_output=True, text=True, timeout=5,
     )
-    try:
-        deadline = time.monotonic() + 5
-        while True:
-            if process.poll() is not None:
-                raise AssertionError("model server exited during startup")
-            try:
-                if get(management, "/actuator/health/readiness")[0] == 200:
-                    break
-            except OSError:
-                pass
-            if time.monotonic() >= deadline:
-                raise AssertionError("model server readiness timed out")
-            time.sleep(0.02)
-    finally:
-        if process.poll() is None:
-            process.terminate()
-        _, stderr = process.communicate(timeout=5)
-        assert process.returncode == 1, stderr
-        assert "Worker failed: synthetic_model_close_failure" in stderr
+    assert result.returncode == 1, result.stderr
+    assert "Worker startup failed:" in result.stderr, result.stderr
+    assert "Worker failed: synthetic_retained_model_close_failure" in result.stderr, result.stderr
+
 
 
 if __name__ == "__main__":

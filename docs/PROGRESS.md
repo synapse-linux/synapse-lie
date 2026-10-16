@@ -18970,3 +18970,42 @@ core close; sampling/RNG/vocabulary; feature witnesses and obsolete build/source
 removal. Final GPU/model/vision/reactive/fault and authoritative Q2 phase-end
 guards stay deferred until implementation completion. No develop merge.
 [Receipt](development/validation/refactor-vision-matrix-preparation-2026-10-16.json).
+
+## October 16 — common C17 retained-resource retirement
+
+The common owner now retains sequence handles after failed job, admission and
+resident closure instead of dropping their pointers. Its fixed device-session
+reservation requires no failure-path allocation. A retained job pins its host
+storage independently of consumer release; idle token/text storage moves with
+its retained handle. Provider success with a live handle is rejected. Released
+handles are cleared individually; the model is not closed while any sequence
+remains. Existing destructive-error close providers retain their old behavior,
+including visible errors after successful ownership retirement.
+
+After jobs/preparation drain, the original owner performs one shutdown attempt,
+retiring idle slots, draining the independent writer/cache and closing the model
+in order. Remaining resources keep the owner alive in FAILED. The additive
+retirement ABI exposes tagged counts/attempts and blocked state; an explicit
+retry wakes the same owner for one release attempt. It never retries inference,
+changes scheduling/credit, clears error history or reports STOPPED with a live
+handle. Bench and server detect blocked release and exit nonzero rather than
+wait forever or destroy the retained owner. CPU fixtures cover both clients,
+partial admission, configuration refusal, eviction, repeated shutdown faults,
+false-success handles, owner affinity and all eight occupied device slots.
+
+A preparation regression fixture also failed on the preceding commit's core,
+recompiled using the exact host compiler commands. It incorrectly treated
+cold_max_tokens=2 as a token2 checkpoint in an eight-token request. That field
+is a prompt-size eligibility ceiling. The fixture now expects the permitted
+lookahead before the continued4 capture, refusal across that capture, and the
+subsequent lookahead. Cache/lookahead implementation and numerical algorithms
+are unchanged. Both original failure exits and the baseline reproduction remain
+in local evidence; fixture context/output-budget mistakes and a denied sandbox
+socket attempt are retained separately from product defects.
+
+This closes the common-core pointer-loss subtask within existing0.1/6.2. Qwen
+transitional destructors, GLM destructive GPU/session close and final model/
+reader/session/forward/vision/sampling ownership remain open. Historical N2
+close-error causality stays deferred. E is not complete; no GPU/model run,
+performance comparison or develop merge is claimed.
+[Receipt](development/validation/refactor-core-retirement-preparation-2026-10-16.json).

@@ -2,19 +2,28 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "5f5acf8352eecfdac5fd664ece6f8917ad3e8217",
+  "source_baseline": "0abf02b75530cef0f8cbc2979560293ca8b90711",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
       "role": "common request/core",
       "path": "src/worker_internal.h",
-      "sha256": "5bd39a75bcdab1bb6d5c9b60f1c687b07cb048839056364c3b007aca724d6d40",
+      "sha256": "a7cb1e9d2162aec6afcfadc9c20375334605a9ab53c02fcd3d3bfed803c097f6",
       "current_owner": "C17 core",
       "roadmap_items": [
         "0.1",
-        "0b.1"
+        "0b.1",
+        "6.2"
       ],
-      "remaining": "Request/cohort/credit/output/completion owners stay common to bench and HTTP; verify final feature coverage rather than replacing them."
+      "remaining": "Common C17 retirement retains failed sequence/model handles and host storage; final Qwen/GLM checked roots and GPU fault qualification remain. Request/cohort/credit/output/completion stay common to bench and HTTP.",
+      "retirement_contract": {
+        "path": "include/lie/core.h",
+        "sha256": "e2c7d1ad4ad670cc19fb5141fe065e7aa8d1c52ec1367baa42c26a7da260bf90",
+        "implementation_path": "src/core_retirement.c",
+        "implementation_sha256": "3a5e66e134b44d072c42e463e2b0560e0b0489d3047187b993a88d4477766723",
+        "preparation_receipt": "docs/development/validation/refactor-core-retirement-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      }
     },
     {
       "role": "Qwen loaded model and weights",

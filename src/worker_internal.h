@@ -58,6 +58,7 @@ struct lie_job {
   lie_work_ticket preparation_clock;
   bool preparation_timed;
   lie_sequence *sequence; /* worker only */
+  bool retirement_retained; /* Owner-only: pin host storage after close failure. */
   unsigned char cache_scope[32];
   unsigned char semantic_scope[32]; /* Image/chunk identity before steering composition. */
   lie_job_steering_info steering; /* Copied requests/snapshots under job gate. */
@@ -90,6 +91,12 @@ typedef struct {
   uint32_t flags;
   uint64_t used;
 } lie_resident_slot;
+typedef struct {
+  lie_sequence *sequence;
+  lie_job *job;
+  int32_t *tokens;
+  char *text;
+} lie_retiring_sequence;
 struct lie_core {
   pthread_t thread;
   pthread_mutex_t gate;
@@ -114,6 +121,9 @@ struct lie_core {
   unsigned preparing; /* Bounded admission copies, protected by gate. */
   int wake, notice;
   lie_model *model;
+  lie_retiring_sequence retiring_sequences[LIE_DECODE_MAX_ROWS]; /* Owner-only. */
+  lie_core_retirement_info retirement; /* Published under core gate. */
+  bool retirement_started, retirement_retry_requested; /* Core gate. */
   lie_resident_slot resident[LIE_DECODE_MAX_ROWS]; /* Idle slots, owner only. */
   bool live_supported;
   bool preparation_progress_needed; /* Owner-only ticket or FD transition. */
@@ -192,6 +202,9 @@ void lie_core_preparation_end(lie_job *, lie_status, uint64_t, uint64_t, bool);
 lie_status lie_core_preparation_release(lie_job *, lie_status, lie_error *);
 void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
                          const char *message);
+lie_status lie_core_sequence_retire(lie_core *, lie_sequence **, lie_job *,
+                                    int32_t **, char **, lie_error *);
+void lie_core_retire_owner(lie_core *);
 
 /* Direct owner hooks used by the cache module; no second scheduler. */
 bool lie_worker_clock_ns(uint64_t *out);

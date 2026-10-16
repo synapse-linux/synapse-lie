@@ -105,7 +105,7 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
       lie_sequence_cancel(sequence);
     lie_status retained = lie_core_resident_retain(w, j, &sequence, finish, &error);
     lie_error close_error = {0};
-    lie_status closed = sequence ? lie_sequence_close(&sequence, &close_error) : LIE_OK;
+    lie_status closed = lie_core_sequence_retire(w, &sequence, j, NULL, NULL, &close_error);
     if (closed != LIE_OK)
       lie_core_append_lifecycle_error(&error, &close_error, "close", "sequence_close_failed");
     if (retained != LIE_OK) closed = retained;
@@ -140,13 +140,15 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
    * reference; protocol/parser storage never belonged to this job. */
   /* Input policy remains immutable until the last consumer releases the job:
    * semantic events can be validated after the device owner retires. */
-  free(j->rendered);
-  j->rendered = NULL;
-  j->rendered_bytes = j->rendered_capacity = 0;
-  free(j->text_offsets);
-  j->text_offsets = NULL;
-  free(j->reporting_logits);
-  j->reporting_logits = NULL;
+  if (!j->retirement_retained) {
+    free(j->rendered);
+    j->rendered = NULL;
+    j->rendered_bytes = j->rendered_capacity = 0;
+    free(j->text_offsets);
+    j->text_offsets = NULL;
+    free(j->reporting_logits);
+    j->reporting_logits = NULL;
+  }
   pthread_mutex_lock(&j->gate);
   j->info.finish = finish;
   j->info.retired = true;

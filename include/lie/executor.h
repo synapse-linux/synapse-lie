@@ -202,6 +202,9 @@ lie_status lie_model_attention_dispatch_snapshot(lie_model *,
 /* Owner-only, static admission selection. No device call or synchronization;
  * providers without a typed plan return supported=false. */
 lie_status lie_model_kernel_plan_snapshot(lie_model *,lie_kernel_plan_info *,lie_error *);
+/* Owner-only close: success must clear the handle. Failure may either clear
+ * an already released handle or retain it for owner-side release retry. A
+ * retained handle is closing, never reusable for inference. */
 lie_status lie_model_close(lie_model **, lie_error *);
 lie_status lie_model_tokenize(lie_model *, const char *utf8, size_t bytes,
                               int32_t *out, size_t capacity, size_t *required, lie_error *);
@@ -230,6 +233,8 @@ lie_status lie_model_chat_tokens_ex(lie_model *, const lie_chat_template *,
  * assistant. No state/GPU work; zero means no stable chat anchor. */
 lie_status lie_model_chat_anchor(lie_model *,const int32_t *,size_t,size_t *,lie_error *);
 lie_status lie_sequence_create(lie_model *, lie_sequence **out, lie_error *);
+/* Same close/retained-handle rules as lie_model_close; retire every retained
+ * sequence before releasing its model. */
 lie_status lie_sequence_close(lie_sequence **, lie_error *);
 /* Append-only cumulative physical token prefix. Delta <= configured chunk.
  * Prefix mismatch/refusal occurs before GPU submission; no arbitrary truncate. */

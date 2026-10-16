@@ -854,3 +854,9 @@ GPU qualification remain pending; text-only tests do not establish vision suppor
 Selected vision projection/attention calls also use C17 matrix policy and plan
 lifetime. The former owning Gufo Lt planner is no longer linked into this Qwen
 product; remaining encoder resources and complete engine retirement are pending.
+
+The shared C17 core also retains failed sequence/model releases and their host
+storage. It exposes owner-side release retry and keeps errors visible; bench
+and server exit nonzero on blocked shutdown. CPU lifetime/reactive fixtures
+cover this contract. Final provider integration and GPU fault qualification
+remain part of phase E.

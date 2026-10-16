@@ -72,8 +72,9 @@ void lie_core_request_init(lie_core_request *);
 typedef struct lie_core lie_core;
 typedef struct lie_job lie_job;
 typedef enum { LIE_LOADING, LIE_READY, LIE_FAILED, LIE_STOPPING, LIE_STOPPED } lie_core_state;
-/* STOPPED means the owner thread has ended. A provider close failure remains
- * visible in lie_core_info.error after shutdown. */
+/* STOPPED means the owner has released all model/sequence handles and ended.
+ * A close error remains visible even if the handle was released or a later
+ * explicit retirement retry succeeds. Retained failures stay FAILED. */
 typedef enum { LIE_EXECUTOR_IDLE, LIE_EXECUTOR_PREFILL, LIE_EXECUTOR_DECODE,
                LIE_EXECUTOR_CAPTURE, LIE_EXECUTOR_RESTORE } lie_executor_phase;
 typedef enum { LIE_FINISH_NONE, LIE_FINISH_STOP, LIE_FINISH_LENGTH, LIE_FINISH_CANCEL,
@@ -332,6 +333,22 @@ int lie_core_submit_steering(lie_core *, const lie_core_request *,
 lie_status lie_job_steering_schedule_snapshot(lie_job *,
                                              lie_steering_schedule_info *, lie_error *);
 void lie_core_stop(lie_core *);
+/* Additive, thread-safe retirement observation and retry. A blocked owner has
+ * stopped inference but retains failed sequence/model handles on its original
+ * thread. Retry only schedules one owner-side release attempt; it does not
+ * replay inference or clear the original error. STOPPED is still required for
+ * destruction. Clients may exit nonzero on blocked rather than wait forever. */
+#define LIE_CORE_RETIREMENT_ABI 1u
+typedef struct {
+    uint32_t abi_version, struct_bytes;
+    uint32_t retained_sequences;
+    bool model_retained, blocked;
+    uint64_t attempts;
+} lie_core_retirement_info;
+void lie_core_retirement_info_init(lie_core_retirement_info *);
+/* Tagged output required; unchanged on refusal. */
+lie_status lie_core_retirement_snapshot(lie_core *, lie_core_retirement_info *, lie_error *);
+lie_status lie_core_retirement_retry(lie_core *, lie_error *);
 /* STOPPED and all consumer job references released are required. */
 void lie_core_destroy(lie_core *);
 void lie_core_snapshot(lie_core *, lie_core_info *);

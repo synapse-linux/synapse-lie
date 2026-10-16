@@ -31,14 +31,42 @@ COMPLETE or ERROR only after the provider sequence and pending cache work
 retire. `lie_flow_commit` retains its existing validation and `finish` option
 for other producers. No executor or request structure changes.
 
-`LIE_STOPPED` records that the core owner thread has ended. A nonempty
-`lie_core_info.error` remains available after STOPPED if the provider model
-close failed; an earlier core failure remains before the close error. The
-status does not claim that a provider which retained its
-opaque handle on failure released that handle.
+`LIE_STOPPED` records that every provider sequence/model handle has cleared and
+the core owner thread is ending. A nonempty `lie_core_info.error` remains after
+STOPPED if release returned an error or succeeded only on a later attempt.
+An earlier core failure remains before the close error.
+Close success with a nonnull handle is a provider contract failure. Close
+failure may clear an already released handle or retain it, exclusively for
+owner-side release; it never permits inference reuse.
+
+The additive retirement ABI1 (`lie_core_retirement_info`) exposes tagged
+snapshots of retained sequence count, retained model, blocked state and shutdown
+attempt count. The core uses its preallocated device-session reservation to
+own failed job/admission/resident handles. Failed job closure pins the job's
+host storage independently of consumer release; failed resident closure moves
+its owned token/text buffers with the handle. These resources are released
+only after that handle clears. An error terminal can retire the job from the
+scheduler while its resources remain owned by this failure path.
+
+After stop drains jobs/preparation, one shutdown attempt retries retained
+sequences, retires idle slots and drains the independent writer/cache before
+model close. A retained sequence prevents model close. Remaining handles keep
+the original owner thread alive in FAILED with `blocked=true`, waiting on its
+existing wake FD. `lie_core_retirement_retry` schedules one further owner-side
+release attempt; it refuses while an attempt is pending/running, during normal
+inference and after STOPPED. It never replays inference or clears error history.
+`lie_core_stop` does not retry a blocked release. Destruction still requires
+STOPPED and released consumer references. Snapshot/refusal and retry are
+thread-safe CPU metadata operations, never cross-thread provider calls.
 The native core bench and server read this stopped snapshot before core
 destruction. A nonempty error makes their process exit nonzero; the bench
-records a failed terminal event and preserves an earlier run error.
+records a failed terminal event and preserves an earlier run error. A blocked
+release makes both clients exit nonzero without destroying the retained core
+or waiting forever. The process exit is not reported as successful SDK release.
+CPU fault fixtures establish this core contract, not real GPU fault recovery.
+Qwen's transitional destructor aborts and GLM's destructive close still require
+their final checked-root integration; historical close-error causality remains
+the separately deferred N2 investigation.
 
 For a provider whose admitted `lie_kernel_plan_info.supported` is true, the
 owner validates each retirement snapshot against the admitted static

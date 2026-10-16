@@ -104,6 +104,16 @@ class CoreBench(unittest.TestCase):
             self.assertEqual(rows[-1],{
                 'event':'failed','exit_code':1,
                 'error':'core shutdown failed: synthetic_model_close_failure'})
+    def test_retained_close_failure_exits_without_false_complete(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-retained-close-') as tmp:
+            p,path=self.run_case(tmp,model=':model-retained-close-failure:')
+            self.assertEqual(p.returncode,1,p.stderr)
+            rows=[json.loads(line) for line in path.read_text().splitlines()]
+            self.assertTrue(any(row['event']=='sample' for row in rows))
+            self.assertEqual(rows[-1],{
+                'event':'failed','exit_code':1,
+                'error':'core shutdown retained resources: synthetic_retained_model_close_failure'})
+
     def test_state_ssd_cross_process_exact_pairs_and_corruption(self):
         with tempfile.TemporaryDirectory(prefix='lie-state-ssd-') as tmp:
             root=Path(tmp);source=root/'tokens.json';source.write_text(json.dumps(list(range(12))))
