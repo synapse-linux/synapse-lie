@@ -1,0 +1,228 @@
+{
+  "schema": "synapse-lie.refactor-route-preparation.v1",
+  "status": "C17 per-executor route state and explicit MMQ call limits integrated; host/sanitizer/compiler/products pass; final E GPU/model acceptance deferred",
+  "phase_complete": false,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "optimized_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "f32_prefill_attention": false,
+  "gpu_run": false,
+  "performance_measured": false,
+  "original_route_cases": 2868,
+  "map_coverage": {
+    "mixed": 252,
+    "wide": 834,
+    "mixed_tail": 76,
+    "empty": 636
+  },
+  "typed_mmq_wrappers": 7,
+  "adapter_edits": 37,
+  "normal_tests": 11,
+  "asan_ubsan_tests": 11,
+  "lsan_assessed": false,
+  "checks": {
+    "host-build": {
+      "path": "evidence/refactor-phase-e-route-20261016/host-build/result.json",
+      "sha256": "4c9423d18791795f25dd97641c3f0180beff45d1d331d087b8bc42ddc2a83e80",
+      "exit_code": 0,
+      "elapsed_s": 2.026294682174921,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 62.625
+      }
+    },
+    "host-test": {
+      "path": "evidence/refactor-phase-e-route-20261016/host-test/result.json",
+      "sha256": "ce6331da3c5aee6dc0be979d08fe90fea8154c30b3a4ce9993f94477b9d1e107",
+      "exit_code": 0,
+      "elapsed_s": 1.0273975497111678,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.0
+      }
+    },
+    "asan-build": {
+      "path": "evidence/refactor-phase-e-route-20261016/asan-build/result.json",
+      "sha256": "cf95dcb0ba7cf8b9204a156604f4c4f68d4851c0eec904e5da6044276ea1f6aa",
+      "exit_code": 0,
+      "elapsed_s": 2.0559723172336817,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 61.75
+      }
+    },
+    "asan-test": {
+      "path": "evidence/refactor-phase-e-route-20261016/asan-test/result.json",
+      "sha256": "a7a3d67de324398acad98b7d673ee67005d86f815f28f6af77898e07b488223b",
+      "exit_code": 0,
+      "elapsed_s": 1.0420240899547935,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 75.375
+      }
+    },
+    "source-audit": {
+      "path": "evidence/refactor-phase-e-route-20261016/source-audit/result.json",
+      "sha256": "4998ca7a0a584cfe2d546adbb668d7a534a502c079bd597c143dd70142a78fb5",
+      "exit_code": 0,
+      "elapsed_s": 1.0281009394675493,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 57.75
+      }
+    },
+    "focused-host": {
+      "path": "evidence/refactor-phase-e-route-20261016/focused-host/result.json",
+      "sha256": "b0a8a5d5c2fe4a2e78e5de32ef16ea13484b2bedc4209d4199189b7bc6ceffaa",
+      "exit_code": 0,
+      "elapsed_s": 1.026351840235293,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 77.625
+      }
+    },
+    "focused-asan": {
+      "path": "evidence/refactor-phase-e-route-20261016/focused-asan/result.json",
+      "sha256": "24f2fbb640996561b1fdce99ef0f727abe8820a600817b8a6d792fed9c0447a7",
+      "exit_code": 0,
+      "elapsed_s": 1.0303628984838724,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 74.75
+      }
+    },
+    "provider-r22": {
+      "path": "evidence/refactor-phase-e-route-20261016/provider-r22/result.json",
+      "sha256": "a4e24b97aef14d4dca6690acf69e2cf280bb2470ff678cbe85223459f78f9423",
+      "exit_code": 0,
+      "elapsed_s": 236.30299368314445,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 86.125
+      }
+    },
+    "product-configure": {
+      "path": "evidence/refactor-phase-e-route-20261016/product-configure/result.json",
+      "sha256": "42022c3e60587c987f32d4b38a4430d76a10d7f5a13c6482ff28f5ea6c3f8d50",
+      "exit_code": 0,
+      "elapsed_s": 12.213397491723299,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 78.125
+      }
+    },
+    "product-build": {
+      "path": "evidence/refactor-phase-e-route-20261016/product-build/result.json",
+      "sha256": "d1d09ce9b5c12ecab69bcea31ba9e357bd3606573917c116832fb629c754ae2e",
+      "exit_code": 0,
+      "elapsed_s": 10.16273903194815,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 67.75
+      }
+    }
+  },
+  "source_audit": {
+    "passed": true,
+    "reference_functions": 6,
+    "adapter_edits": 37,
+    "typed_mmq_wrappers": 7,
+    "process_global_route_hints": false,
+    "original_event_and_upload_order_preserved": true,
+    "mmq_numerical_body_and_original_launch_order_unchanged": true,
+    "legacy_context_pool_retired": false,
+    "gpu_execution": false,
+    "numerical_parity_assessed": false,
+    "performance_assessed": false
+  },
+  "provider_receipt": {
+    "path": "build/refactor-e-provider-r22-20261016/BUILD-RECEIPT.json",
+    "sha256": "a39b5f7d7180a972f394ce3448ba827e1727641a4e10ee557195172a4fafc541",
+    "owned_dispatch_files_verified": 138
+  },
+  "products": {
+    "synapse-lie-bench": {
+      "path": "build/refactor-e-route-product-20261016/synapse-lie-bench",
+      "sha256": "7f0cd8cb1d9408a2b74abc5b7f292c8b47a2b013fa0359c27ba8c4b479d155d2",
+      "owned_route_symbols": [
+        "lie_qwen_route_capacity",
+        "lie_qwen_route_limits_make",
+        "lie_qwen_route_mixed_tiles",
+        "lie_qwen_route_prepare",
+        "lie_qwen_route_reset",
+        "lie_qwen_route_tile_cols",
+        "lie_qwen_route_tile_rows"
+      ],
+      "legacy_route_globals_or_setters": false
+    },
+    "synapse-lie-server": {
+      "path": "build/refactor-e-route-product-20261016/synapse-lie-server",
+      "sha256": "a5e0fa3aaf0b99957d12a2238bd4ef4cbb0578666f8eb6a7350469e6348efd15",
+      "owned_route_symbols": [
+        "lie_qwen_route_capacity",
+        "lie_qwen_route_limits_make",
+        "lie_qwen_route_mixed_tiles",
+        "lie_qwen_route_prepare",
+        "lie_qwen_route_reset",
+        "lie_qwen_route_tile_cols",
+        "lie_qwen_route_tile_rows"
+      ],
+      "legacy_route_globals_or_setters": false
+    }
+  },
+  "protected_pending_paths_unchanged": 68,
+  "historical_bench_sha256": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+  "peak_cpu_c": 86.125,
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "remaining_implementation": [
+    "Matrix MMQ numerical and host dispatch ownership",
+    "C17 pool/context, model/session/graph/root ownership and checked close",
+    "Vision preparation, remaining sampler/RNG/vocabulary and old provider retirement",
+    "Complete compiled/resolved/reached feature coverage for Qwen and GLM through the same core"
+  ],
+  "remaining_acceptance": [
+    "Original/owned sparse/mixed/tail routing arithmetic and changed-input graph replay",
+    "Final original Qwen/GLM bench/server C1/C2/MTP/cache/vision/reactive and independent retirement witnesses",
+    "Unchanged authoritative Q2 2K/4K/6K/8K delivery performance guard"
+  ],
+  "preserved_failures": [
+    {
+      "path": "evidence/refactor-e-provider-r21-20261016/result.json",
+      "exit_code": 1,
+      "reason": "Thermal output directory collided with reserved immutable provider evidence label; refused before source/build."
+    },
+    {
+      "path": "evidence/refactor-phase-e-route-20261016/source-audit-failure-r1.json",
+      "reason": "Audit function parser initially treated the {} default-argument initializer as a body; corrected parameter parsing."
+    }
+  ]
+}

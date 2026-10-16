@@ -75,6 +75,10 @@ fixed-Q2 down and wave64 grouped kernels, with C17 launch/scratch contracts.
 13,736 host dispatch/scratch comparisons and ten normal/sanitizer checks pass;
 both products build. GPU arithmetic/graph/model acceptance is deferred; matrix
 MMQ, temporary pool/context and final Model/Session ownership remain open.
+Expert route maps and their per-executor state now also belong to C17. Typed
+MMQ calls carry their own row/column limits, replacing two process-global hints.
+Original map/host-call comparisons and sanitizer checks pass; final E GPU/model
+qualification remains pending.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

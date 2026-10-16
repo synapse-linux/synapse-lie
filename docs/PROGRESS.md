@@ -18373,3 +18373,47 @@ Foreign worktrees are untouched. The
 retains the inventory hash, exact exits and restoration instructions. This is
 storage maintenance; phase E stays open and no GPU/performance run or merge
 occurred.
+
+## E expert routing metadata and explicit MMQ limits — October 16, 2026
+
+`lie/qwen_route.h` and `src/models/qwen_route.c` transfer ten per-executor
+metadata fields, original down/64/128/mixed map construction, capacity, fallback
+width and count-distribution cost selection into C17. The original expert-major
+map order, IQ2 wide-before-tail spans, strict cost tie, empty-map behavior and
+early-return reset are retained. Bounds are checked before publication; no
+allocation or device access enters the C17 owner. Pinned buffers and queued
+consumers remain with the transitional executor, whose count-ready event and
+single ordered upload stay at the same boundaries.
+
+Two process-global route hints and their setters are removed from the selected
+private adapter. Seven MMQ wrappers now carry an explicit by-value row/column
+pair; another executor cannot overwrite a prepared call's limits. The MMQ
+numerical body, quantizer, kernels, allocation and error-query sequence remain
+unchanged. The old mixed-map C function is a compatibility wrapper around the
+owned helper, with no second algorithm. Unused old tile selectors/constants
+are removed. This is metadata/ownership refactoring, not tuning or a precision
+change; the selected optimized identity and F32-OFF setting are unchanged.
+
+2,868 original/actual-adapter cases cover narrow/wide, empty, sparse and mixed
+maps,64/128 offsets, tail descriptors, exact upload sizes, short-map atomic
+refusal, failed-event resets, fallback width and independent call limits.
+The tests compile the original host functions and actual typed wrappers with
+HIP operations recorded, including all seven MMQ calls. Eleven focused normal
+and eleven ASan/UBSan tests pass (LSan disabled). The source audit proves the
+original count-ready/upload order and unchanged MMQ body; generated r22 source
+matches all37 recipe edits, and all138 bound dispatch files verify. The audit's
+first parser mistook a default-argument aggregate for a function body; its
+failure is retained and corrected parameter parsing passes. The first provider
+invocation r21 collided with its supervisor's evidence directory and refused
+before source preparation/build; that exact exit1 is preserved.
+
+Fresh provider r22 and both products build successfully. Bench/server contain
+the same seven C17 route symbols; old hint globals/setters are absent. Peak CPU
+is86.125 C below95 C. All68 protected pending paths and the ~1570 historical
+product hash remain unchanged. The
+[preparation receipt](development/validation/refactor-qwen-route-preparation-2026-10-16.json)
+records exact commands, failures and acceptance limits. No GPU/model/performance
+run or stage occurred. Matrix MMQ, pool/context, model/session/graph/root,
+vision and remaining sampling/RNG retirement still prevent E closure; the
+final feature/numerical/graph/model and unchanged historical guard remain due.
+No develop merge for this partial phase.

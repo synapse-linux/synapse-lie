@@ -692,8 +692,17 @@ focused checks, original-model qualification and merge status remain distinct.
   Final E original bits/NaN/tails/IDs,
   grouped and changed-input graph replay, original C1/C2/MTP/cache/vision/reactive
   witnesses and unchanged historical-reference performance guard remain pending.
-  The old pool/context, tile-hint globals and matrix MMQ are still implementation
-  work; moving their vector numerical consumers does not retire their ownership.
+  The route metadata source increment also removes the two process-global
+  tile hints: one C17 state prepares original down/64/128/mixed maps and seven
+  typed MMQ calls carry explicit per-call limits.2,868 original map/adapter
+  cases and eleven normal/ASan/UBSan checks pass; original event/upload order,
+  MMQ body and launch order remain unchanged. Provider r22 and both products
+  build with the same seven route symbols, no legacy hint globals/setters,
+  unchanged68 protected paths and historical product (peak86.125 C).
+  [Route preparation receipt](validation/refactor-qwen-route-preparation-2026-10-16.json).
+  Final GPU/model qualification
+  stays pending. The old pool/context and matrix MMQ remain implementation
+  work; moving their numerical consumers does not retire their ownership.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -701,8 +710,9 @@ focused checks, original-model qualification and merge status remain distinct.
   orchestration. Do not change precision, reduction order or dispatch policy.
   The remaining MMQ audit in
   `evidence/refactor-phase-e-token-ops-20261016/mmq-next-boundaries.json`
-  pins actual vector/gated/tiled and fixed-Q2 down callers, two process-global
-  hints, ten per-executor hint fields and the legacy context/pool. Preserve
+  pins actual vector/gated/tiled and fixed-Q2 down callers and the original two
+  process-global hints/ten metadata fields, now transferred to the C17 route
+  contract. The legacy context/pool remains. Preserve
   their numerical and queued/graph lifetimes while transferring ownership;
   owned F16 prefill does not prove those fallbacks unreachable.
   Next boundaries remain attached to this same item:

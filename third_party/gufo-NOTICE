@@ -522,3 +522,10 @@ transitional C++/HIP path pending separate qualification and replacement.
   C-compatible device RoPE view preserves the selected layout/defaults. The
   provenance receipt records source blocks; accepted GPU/model evidence is
   separate, and full vision/model/provider retirement remains open.
+
+- The C17 expert route preparation and cost/tile selection in
+  src/models/qwen_route.c derive from the selected Gufo executor and LIE's
+  retained Q2 IQ2 mixed-map helper. MIT provenance, exact reference file hashes
+  and adapter replacements are recorded in third_party/gufo/qwen-route-port.json.
+  Explicit per-call metadata replaces the private process-global hints without
+  changing the numerical MMQ body. GPU/model qualification remains separate.

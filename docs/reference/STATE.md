@@ -1003,3 +1003,19 @@ strides. Group kernels still produce their device lists and atomic append order;
 no CPU compaction or new synchronization occurs. Numerical graph/model/rollback
 qualification is deferred to final E acceptance; no KV codec, reactor policy,
 output-loan or persistent checkpoint change is claimed by this extraction.
+
+## Expert route metadata owner — October 16, 2026
+
+`lie_qwen_route_state` belongs to one executor. It borrows the original pinned
+counts/map storage, and records map spans, maximum bucket size and tile policy.
+The adapter retains its original count-ready event synchronization before C17
+preparation and the single ordered upload afterward. The no-matrix and failed-
+event paths retain the original subset of state resets. No asynchronous reader
+or reactive lifecycle is added. Per-call MMQ limits are copied values; another
+executor cannot overwrite the state of an already prepared launch.
+
+Host count/map storage and queued device consumers still belong to the
+transitional executor. Its full graph, scratch, stream, model/session and
+checked-close transfer remains open, together with matrix MMQ retirement.
+Final E GPU/model qualification must cover changed-input capture/replay,
+mixed/sparse routes and distinct sessions; CPU map equality alone is insufficient.

@@ -3189,3 +3189,25 @@ slots, nonfinite treatment, half scale products and original ordered sums remain
 in exact-source bodies. No upstream tensor/backend/context type enters owned
 numerical source. Source/host/compiler/link checks pass; final E GPU arithmetic,
 graph, original-model and performance acceptance remains pending.
+
+## Expert route preparation candidate contract — October 16, 2026
+
+`lie/qwen_route.h` owns ten route-map fields as one per-executor C17 state.
+It preserves16/48 down tiles, appended64/128 maps, IQ2 wide-before-tail spans,
+the original cost comparison and strict tie rule. The caller supplies already
+read-back counts and its existing host map reservation; no device observation,
+allocation, new wait or kernel is introduced. Map preparation validates extents
+before publication; refusal leaves the supplied map/state/count unchanged.
+Expert/tile indices retain their original16-bit encoding. Current admitted
+model shapes stay within those bounds; invalid external metadata cannot wrap
+an index or capacity. An entirely empty nonmixed map retains max_rows1 and no
+upload; mixed maps retain the original total-count requirement.
+
+`lie_qwen_route_limits` is a by-value max-row/column pair carried explicitly
+through all seven private typed MMQ wrappers. No process-global hint or setter
+remains in that selected adapter. The original MMQ implementation still applies
+the same limits to its grid and column request; kernels, allocation sequence,
+quantization, reductions and error-query boundaries are unchanged. Host tests
+compile the actual typed wrappers against a recorder and the original map
+functions against recorded HIP boundaries. These checks do not establish GPU
+numerical, graph or original-model qualification.

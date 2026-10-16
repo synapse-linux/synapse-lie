@@ -66,12 +66,19 @@
       "role": "Qwen host numerical selection",
       "path": "src/models/qwen_dense.c",
       "sha256": "0964adcac0a85dcdc4ed58a27c118078a15b0e7ac5995daa4cf02a3f070f3653",
-      "current_owner": "C17 Dense selector; wider path coverage incomplete",
+      "current_owner": "C17 dense/launch selectors and per-executor route-map metadata; wider path coverage incomplete",
       "roadmap_items": [
         "0b.1",
         "5a.2"
       ],
-      "remaining": "Extend requested/compiled/resolved/reached witnesses beyond ordinary Dense40 to fused/routed/recurrent/attention and model features."
+      "remaining": "Extend requested/compiled/resolved/reached witnesses beyond ordinary Dense40 to fused/routed/recurrent/attention and model features.",
+      "route_contract": {
+        "path": "include/lie/qwen_route.h",
+        "sha256": "6a058eb2d1add49dc3a5c38bf9e45a38ac099d13650a1750db54effa8a7bce68",
+        "owner": "One C17 state per executor; explicit by-value limits for seven MMQ wrappers",
+        "preparation_receipt": "docs/development/validation/refactor-qwen-route-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      }
     },
     {
       "role": "Qwen HC deferred state",
