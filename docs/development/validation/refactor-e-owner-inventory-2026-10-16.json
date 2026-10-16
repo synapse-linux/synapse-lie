@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "6ffdb69142a835d44b1de03e530297caaf79bb96",
+  "source_baseline": "8b7ad1dc8813438164ddf191226808e736ff6175",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -25,19 +25,27 @@
         "0.1",
         "6.2"
       ],
-      "remaining": "Replace Model::Load/CreateSession and shared_ptr model root with checked C17 model/weight ownership after preserving actual bindings and failure cleanup."
+      "remaining": "Resident device weights use C17 storage registration/checked retirement. Replace outer Model::Load/CreateSession/shared_ptr, weight-reader and WeightUpload staging roots; final close must retain failures before destructor.",
+      "resource_contract": {
+        "path": "include/lie/gpu_resources.h",
+        "sha256": "75f151d8b97cbdafae74e47c6c737829d59b046728db68be965b392e3005dba7",
+        "implementation_path": "src/gpu_resources.c",
+        "implementation_sha256": "841fa947075f2d4e32e47b996a0501b00bc1063bb3b0381ef01b37281ed202f4",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-resources-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      }
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
-      "sha256": "24383e820bcf87e92e41acd199bac9003f4d203925648de4c1a9ab12dd54b800",
-      "current_owner": "Transitional Session/Executor with C17 graph and scratch owners",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r38-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "sha256": "2456dff54463f5846bc14232cb6caa1eaa3a444e1799628ee496ba89757abf3d",
+      "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
         "0.1",
         "6.2",
         "6.3"
       ],
-      "remaining": "Transfer recurrent/KV/indexer/PLE banks, device/pinned/vision allocations and Control, preserving physical/MTP frontier. Final model/session root must coordinate checked graph/matrix/scratch/stream retirement and return retained close failures instead of destructor abort.",
+      "remaining": "Final C17 model/session root and forward/topology ownership must expose checked retained graph/resource close before destruction; DeviceInput/encoder/vision resources and frontier validity remain.",
       "graph_contract": {
         "path": "include/lie/gpu_graphs.h",
         "sha256": "59ca1d8c94ded4491d466434cbf40998ef71a136f0ea2b51f051dfc924faf2c5",
@@ -46,19 +54,35 @@
         "preparation_receipt": "docs/development/validation/refactor-gpu-graphs-preparation-2026-10-16.json",
         "GPU_qualified": false,
         "owner": "Creator-thread C17 graph/warmup/capture/retirement owner; same numerical enqueue and original default HIP flags"
+      },
+      "resource_contract": {
+        "path": "include/lie/gpu_resources.h",
+        "sha256": "75f151d8b97cbdafae74e47c6c737829d59b046728db68be965b392e3005dba7",
+        "implementation_path": "src/gpu_resources.c",
+        "implementation_sha256": "841fa947075f2d4e32e47b996a0501b00bc1063bb3b0381ef01b37281ed202f4",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-resources-preparation-2026-10-16.json",
+        "GPU_qualified": false
       }
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "sha256": "bc9c286e6e1c6c29f85330b9562e90adf60f4219afae46c7f84b4def15dd07f0",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r38-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "sha256": "5d78bf9a949da699abd5a7e500565c01384db74805f3869d43d2cb5cc3978f97",
       "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [
         "0b.1",
         "5a.2",
         "6.2"
       ],
-      "remaining": "Compose owned numerical contracts and model/session state from C17 in the original layer/forward order. No CPU model forward, precision or algorithm rewrite."
+      "remaining": "Layer/forward orchestration and final recoverable root remain transitional. Actual storage and matrix/scratch retirement use C17 checked contracts; no release_legacy caller remains in selected Executor.",
+      "resource_contract": {
+        "path": "include/lie/gpu_resources.h",
+        "sha256": "75f151d8b97cbdafae74e47c6c737829d59b046728db68be965b392e3005dba7",
+        "implementation_path": "src/gpu_resources.c",
+        "implementation_sha256": "841fa947075f2d4e32e47b996a0501b00bc1063bb3b0381ef01b37281ed202f4",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-resources-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      }
     },
     {
       "role": "Matrix resources",

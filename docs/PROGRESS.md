@@ -18837,3 +18837,47 @@ pinned in evidence/refactor-phase-e-gpu-graphs-20261016/remaining-root-boundary.
 Final GPU/graph/model/vision/reactive/fault/retirement and unchanged authoritative
 Q2 phase-end guards stay deferred until E implementation is complete. No develop merge.
 [Receipt](development/validation/refactor-gpu-graphs-preparation-2026-10-16.json).
+
+## October 16 — C17 device/pinned allocation and checked child retirement
+
+Selected Qwen Executor, Session, batch and resident-weight callers now register
+device buffers, pinned buffers, streams and events through one C17 resource
+contract. Typed pointers are borrowed; metadata/admission is reserved before
+backend allocation and partial returned resources stay owned. Constructor
+pinned buffers no longer depend on late field assignment for cleanup. Original
+allocation counts/sizes, synchronous/asynchronous zero APIs, mapped flags,
+weight tail margin, conversions and numerical enqueue bodies are preserved.
+
+The C17 execution-resource composer freezes/drains, closes matrix/scratch
+children and then frees registered allocations/events/stream. Selected Executor
+no longer calls matrix release_legacy. Pending PLE reads retire first and their
+failure is returned before releasing pinned staging. Checked row frees keep
+exact identities after failure; the actual rollback caller safely retries after
+an earlier row has already closed. Reset reports failed zero operations rather
+than continuing with partially reset storage.
+
+1,088 exact original/selected typed-allocation comparisons pass. Four normal
+and four ASan/UBSan resource tests pass, including original graph/scratch/matrix
+controls, wrong owner/reentry, byte/metadata refusal, failed/partial allocation,
+failed zero/drain/free, explicit FIFO order, partial close and composed close
+retry. The actual selected TrimRollback body is exercised with graph refusal
+and a second-row free fault. No LSan or GPU lifetime claim.
+
+Provider r38 and four Qwen/GLM bench/server products build. Five actual syntax
+consumers, five compiler dependency graphs and linked Qwen resource symbols
+pass; 194 provider-bound source identities verify. All79 GLM source files,
+the selected profile,68 protected pending paths and the historical approximately
+1570PP binary remain unchanged. Strict C17/C++20 HIP boundary checks pass.
+Peak CPU86.875C. No GPU, model inference, performance benchmark or new t/s.
+Initial strict indentation, source-transform parser and consumer include/
+obsolete reserve failures are preserved with their actual nonzero exits.
+
+This closes the resource preparation segment within E, not phase E. Final
+recoverable C17 model/session/reader/forward roots, WeightUpload staging,
+DeviceInput/encoder/Vision Prepare, sampling/RNG/vocabulary, complete reached
+feature coverage and obsolete-provider/build removal remain. The same nine
+roadmap IDs stay open. Transitional destructor abort is explicitly unfinished.
+Final GPU/model/vision/reactive/fault/retirement and unchanged historical Q2
+2K/4K/6K/8K guards remain deferred until E implementation is complete. No
+develop merge or publication.
+[Receipt](development/validation/refactor-gpu-resources-preparation-2026-10-16.json).

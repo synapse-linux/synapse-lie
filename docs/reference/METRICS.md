@@ -1216,3 +1216,12 @@ records `q8_packed_k32` for N16384/N13952 with the same direct/captured counts
 as raw joined K32, unchanged generated IDs and 10.309→11.441 tok/s median
 decode. Synthetic all-column equality and boundary oracles provide the
 separate operator-level numerical check.
+
+The phase-E C17 GPU resource inspection reports registered resource count,
+metadata bytes, device/pinned bytes, refused creation requests and failed/
+closing/drained state. These are owner accounting fields, not GPU utilization,
+model residency, completed inference or exported throughput. Successful release
+decrements the owned counts; a failed release retains them. No per-token JSON,
+new public metric series or timing-definition change is introduced. Existing
+session byte estimates retain their role; during a partial rollback trim they
+remain conservative until the checked trim completes.

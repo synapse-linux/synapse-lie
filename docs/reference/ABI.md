@@ -3411,3 +3411,35 @@ state, HTTP feature, sampler/RNG or public metrics changes are made here.
 Final recoverable model/session/allocation/vision root close remains open;
 transitional destructor fail-fast does not satisfy that contract. CPU event,
 layout, failure and sanitizer oracles are not GPU or performance evidence.
+
+## C17 allocation and execution-resource contracts — October 16, 2026
+
+`lie/gpu_resources.h` ABI1 owns registration, admission and checked retirement
+of device storage, pinned storage, streams and events. Callbacks receive narrow
+resource kinds and LIE flags; HIP translates them to its unchanged default or
+mapped/disable-timing flags. C17 never dereferences device addresses. The small
+C++ typed bridge borrows this owner and publishes pointers only on success.
+
+Metadata and optional byte budgets are admitted before backend allocation.
+Unbounded zero budgets preserve the existing policy. Typed arrays retain
+`max(1,count)*element_bytes` with checked overflow, then the original zero.
+Returned partial allocations and failed-zero storage stay registered; failed
+public outputs and byte counts remain untouched. Any refused allocation counts
+as a failed creation request; a backend fault additionally refuses new
+allocation/zero operations. Inspect, release and close still allow recovery.
+
+Explicit release order preserves the caller's FIFO ordering within each group.
+Checked close freezes admission, drains queued users and drops only resources
+successfully released. Failed drain/free retains the exact root/address for
+retry. Asynchronous zero is bound to the owner's queue, including the default
+queue; synchronous initialization retains its original API. A release without
+drain requires the caller to have retired all consumers first.
+
+`gpu_execution_resources.h` composes checked allocation, matrix and scratch
+close: validate creator ownership, freeze/drain allocations, close the numerical
+children, then allocations/events/stream. Graphs, other queues and row readers
+retire before this call. Actual Qwen Executor/Session/batch/resident-weight
+consumers use these contracts. GLM retains its existing C17 session workspaces
+and numerical profile. Final model/session roots, upload staging and vision
+allocation ownership remain incomplete; transitional destructors still abort
+visibly on unrecoverable close. This is not final GPU fault qualification.

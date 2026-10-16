@@ -1083,3 +1083,25 @@ and final model/session close remain separate E work. A checked graph close
 must finish before freeing any borrowed session/model/stream storage. The
 transitional destructor still fails visibly if it cannot retire that owner;
 it is not a recoverable final root. No GPU lifetime qualification is implied.
+
+## Checked device and pinned storage — October 16, 2026
+
+Selected Qwen executor scratch buffers, session recurrent/KV/indexer/PLE/Control
+storage, rollback rows, batch staging and resident device weights are registered
+with C17 owners. Typed pointers remain borrowed views. No numerical layout,
+conversion, KV precision, physical frontier or serialized checkpoint changes.
+Temporary pinned constructor allocations are registered immediately, before
+later constructor steps can fail. Weight staging/conversion scheduling remains
+unchanged; its separate upstream staging owner has not yet been retired.
+
+Rollback trim first retires graphs with the original predicate. Each row's
+borrowed pointers are cleared only after successful release; a partially
+completed trim retains later rows and its conservative depth/byte bookkeeping.
+A retry skips the already-cleared addresses and completes bookkeeping without
+double-free. Reset preserves its zero sizes/order and propagates zero failures.
+
+Executor close retires pending row reads, then uses the C17 checked numerical/
+allocation close composer instead of dropping failed matrix resources. Final
+recoverable model/session ownership, DeviceInput/encoder resources, vision
+Prepare and sampler/RNG state remain E work. Neither source extraction nor
+CPU fake-address tests establish device lifetime or model numerical acceptance.

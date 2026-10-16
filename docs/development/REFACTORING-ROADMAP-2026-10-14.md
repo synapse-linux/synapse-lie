@@ -916,6 +916,23 @@ focused checks, original-model qualification and merge status remain distinct.
   device-input/encoder ownership, and session validity before mutable restore,
   remain under6.3. Exact next boundaries:
   `evidence/refactor-phase-e-gpu-graphs-20261016/remaining-root-boundary.json`.
+  The next resource segment is now prepared: C17 registers device/pinned
+  storage, events and streams before publishing their pointers. Actual
+  Executor, Session, batch and resident-weight callers use it. Original typed
+  allocation sizes/zero order, mapped flags, numerical bodies, conversions and
+  tail margins are preserved; checked partial release retains exact addresses.
+  The selected rollback method retains the failed row and safely retries after
+  earlier rows have already closed. Executor uses checked matrix/scratch close
+  rather than release_legacy. Four normal and four ASan/UBSan resource tests,
+  1,088 original typed-allocation comparisons, five syntax consumers, provider
+  r38 and four Qwen/GLM products pass (peak86.875 C). No GPU/performance claim.
+  [Resource preparation receipt](validation/refactor-gpu-resources-preparation-2026-10-16.json).
+  The preceding graph receipt is historical for r37; current remaining roots
+  are pinned in `evidence/refactor-phase-e-gpu-resources-20261016/remaining-root-boundary.json`.
+  Final recoverable C17 model/session/reader/forward roots, WeightUpload staging,
+  DeviceInput/encoder/vision Prepare and remaining sampling/RNG/vocabulary stay
+  open. Destructor fail-fast is still transitional. These are progress within
+  the same nine items, not a completed E phase or additional roadmap phases.
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

@@ -840,3 +840,9 @@ uses the full prompt length for the cold-capture limit (`0` disables the cold
 waypoint). RAM/SSD retention utility and protected-victim selection have one
 C17 owner; retention priority is separate from GPU slot/queue selection. See
 [cache policy](docs/reference/CACHE-DS4-POLICY.md).
+
+Phase-E engine refactoring now places selected Qwen graph, scratch and
+device/pinned-resource lifetime behind C17 contracts shared by bench/server.
+The final model/session and vision ownership migration remains in progress.
+Compiler and CPU sanitizer checks do not qualify the new path on the GPU;
+see the [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md).

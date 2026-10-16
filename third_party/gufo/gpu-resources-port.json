@@ -1,0 +1,20 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-r37-20261016",
+  "reference_files": {
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "bc9c286e6e1c6c29f85330b9562e90adf60f4219afae46c7f84b4def15dd07f0",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "24383e820bcf87e92e41acd199bac9003f4d203925648de4c1a9ab12dd54b800",
+    "src/models/qwen38_flash_next/kernels/rocm/batch.cpp": "68003528d49dd66e2b9f5128c8e7d90171f740971b7a1aff7f8c42af19077205",
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "68b6a50869ac8a63c433aa02ad42facda50df56e9b03d7365667a0fd30c42312",
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp": "554ab323d7cbb5a323db038f5f726485aaa9055e327d3b92855e2b9557284ee8"
+  },
+  "scope": "C17 device/pinned/stream/event ownership in actual Executor/Session/batch/resident-weight callers",
+  "preserved": "Original allocation counts/bytes/mapped flags; zero sync/async APIs; numerical bodies, conversions, tail margins and launch order",
+  "remaining": [
+    "Final recoverable C17 model/session/forward roots, staging and vision ownership",
+    "GPU numerical/model qualification after E implementation"
+  ],
+  "gpu_qualified": false,
+  "performance_measured": false
+}
