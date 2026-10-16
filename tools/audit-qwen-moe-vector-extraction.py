@@ -48,12 +48,13 @@ def main():
     table=table.replace('GGML_TABLE_BEGIN(uint64_t, iq2xxs_grid, 256)','static const __device__ uint64_t iq2xxs_grid[256] = {').replace('GGML_TABLE_END()','};')
     assert table in (ROOT/'kernels/hip/qwen_flash/iq2_magnitudes.hpp').read_text()
     target=(ROOT/'kernels/hip/qwen_flash/moe_dot.hpp').read_text()
+    packed=(ROOT/'kernels/hip/packed_dot.hpp').read_text()
     for n,h in p['exact_dot_functions'].items():
-        part=function(dot,n);assert hashlib.sha256(part.encode()).hexdigest()==h,n;assert part in target,n
+        part=function(dot,n);assert hashlib.sha256(part.encode()).hexdigest()==h,n;assert part in (packed if '_impl' in n else target),n
     shared=(ROOT/'kernels/hip/qwen_flash/vector_math.hpp').read_text()
-    for n in ['get_int_b2','get_int_b4','vec_dot_q8_0_q8_1_impl','vec_dot_q8_0_q8_1']:assert function(dot,n) in shared,n
+    for n in ['get_int_b2','get_int_b4','vec_dot_q8_0_q8_1_impl','vec_dot_q8_0_q8_1']:assert function(dot,n) in (shared if n=='vec_dot_q8_0_q8_1' else packed),n
     assert '#define FAST_FP16_AVAILABLE' in (ref/'mmq/common.hpp').read_text()
-    assert '#define FAST_FP16_AVAILABLE' in target
+    assert '#define FAST_FP16_AVAILABLE' in packed
     original=function(wave,'mul_mat_vec_moe_batch_wave64')+'\n'+src[src.index('template<ggml_type type, int tokens = 2>'):src.index('}  // namespace qfn_mmq',src.index('template<ggml_type type, int tokens = 2>'))]
     converted,count=recording(original)
     assert count==11 and converted in (ROOT/'tests/reference/qwen_moe_vector_launch.hpp').read_text()

@@ -5,6 +5,7 @@
 #include "qwen_mmq_internal.h"
 #include "lie/quantized_matrix.h"
 #include "matrix_fragments.hpp"
+#include "packed_dot.hpp"
 #include "qfn_mmq_prelude.h"
 namespace glm53_qwen_mmq {
 #include "mmq_kernel.inc"

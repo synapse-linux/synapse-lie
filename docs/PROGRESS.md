@@ -18508,3 +18508,28 @@ for this partial phase.
 ## Refactoring build cleanup follow-up — October 16, 2026
 
 Owner-requested pruning removes 1614 regenerable object/dependency files from nine stopped superseded build directories, reclaiming 297684992 allocated bytes. All executables, static libraries, source overlays, receipts and evidence remain. The historical approximately1570 PP benchmark, last GPU-qualified benchmark and current Qwen/GLM products retain their exact hashes; active host/sanitizer builds remain untouched. No GPU or performance test ran. Phase E remains open. [Receipt](development/validation/refactor-build-cleanup-followup-2026-10-16.json).
+
+## Phase E shared packed-dot preparation — October 16, 2026
+
+Qwen and GLM MMQ now consume one owned HIP module for22 byte-identical raw
+packed-word unpack/dot helpers. Existing owned vector/math ports import the
+same implementations. The selected signed-byte dot instruction, packed
+saturating subtraction, original half-products, masks, loop/reduction order
+and constants are retained. GLM's base and ordered IQ2 wrappers are kept
+separate; checked overlays replace only the identical helper definitions and
+round-trip to each complete original file. No model/context types enter this
+module. Upstream MIT attribution and source hashes remain recorded.
+
+The source/macro audits, strict gfx1151 compiler-only instantiation and all
+four Qwen/GLM bench/server products pass. Three real compiler dependency graphs
+confirm the shared header and aliases in Qwen MMQ, GLM MMQ and GLM vector
+consumers. Selected GLM profile bytes,68 protected pending paths and historical
+benchmark hashes remain unchanged. Bound C17 host sources match the previous
+checkpoint, so its twelve normal and twelve ASan/UBSan checks are reused for
+that unchanged host scope only. Peak CPU83 C; no GPU/model/performance test ran.
+
+This advances existing0b.1/5a.2/7.1 without closing E. Remaining encoded
+layouts/type traits, format wrappers, MMQ/quantizer bodies, pool/context,
+model/session/graph/root retirement, sampling/vision and final numerical,
+feature and authoritative Q2 performance gates stay in the same roadmap.
+[Receipt](development/validation/refactor-packed-dot-preparation-2026-10-16.json).

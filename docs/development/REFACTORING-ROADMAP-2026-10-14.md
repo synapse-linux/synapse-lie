@@ -719,6 +719,16 @@ focused checks, original-model qualification and merge status remain distinct.
   GLM profile and C17 source hashes remain unchanged, protected68 paths and
   historical product are preserved (peak89.625 C). No GPU execution claim.
   [Fragment preparation receipt](validation/refactor-matrix-fragments-preparation-2026-10-16.json).
+  Twenty-two byte-identical packed-word unpack/dot helpers now have one owned
+  HIP module shared by Qwen/GLM MMQ and the existing owned vector ports.
+  GLM base/ordered IQ2 wrappers and every other source byte outside those
+  definitions are preserved. Source/macro audits, strict gfx1151 template
+  compilation, all four products and the three actual compiler dependency
+  graphs pass; profile options, protected68 paths and historical benchmark
+  remain unchanged (peak83 C). Existing twelve normal/sanitizer host-contract
+  checks are reused only after verifying unchanged bound C17 source hashes.
+  No GPU arithmetic or performance qualification is inferred.
+  [Packed-dot preparation receipt](validation/refactor-packed-dot-preparation-2026-10-16.json).
   The old pool/context and MMQ numerical templates
   remain implementation work; moving their host policy does not retire them.
   Remaining: enumerate each reached Qwen operator and its upstream type/state

@@ -86,6 +86,9 @@ transitional; host equality and compilation do not qualify GPU execution.
 The identical Qwen/GLM MMQ matrix-fragment implementation also has one owned
 HIP header. Private adapter aliases preserve the numerical consumers; final
 GPU arithmetic and graph qualification remains part of E.
+Twenty-two identical packed-word unpack/dot helpers now also share one HIP
+module across Qwen/GLM MMQ and the owned vector ports. Both GLM IQ2 rounding
+variants are preserved; compiler/source checks do not qualify GPU arithmetic.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

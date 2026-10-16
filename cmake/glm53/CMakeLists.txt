@@ -530,6 +530,8 @@ if(LIE_GLM53_HIP)
   endforeach()
   set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp" PROPERTIES LANGUAGE HIP)
   add_library(lie_glm53_qwen_quant STATIC "${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp")
+  set(glm_packed_dot_source "${glm_qwen_port}/vecdotq.hpp")
+  set(glm_packed_dot_variant base)
   if(LIE_GLM53_IQ2_ORDERED_DECODE)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     set(glm_iq2_ordered_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/glm53-iq2-ordered")
@@ -543,7 +545,23 @@ if(LIE_GLM53_HIP)
       message(FATAL_ERROR "Original-IQ2 ordered vector overlay failed: ${glm_iq2_ordered_error}")
     endif()
     target_include_directories(lie_glm53_qwen_quant SYSTEM BEFORE PRIVATE "${glm_iq2_ordered_overlay}")
+    set(glm_packed_dot_source "${glm_iq2_ordered_overlay}/vecdotq.hpp")
+    set(glm_packed_dot_variant ordered)
   endif()
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  set(glm_packed_dot_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/packed-dot")
+  execute_process(COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tools/prepare-glm53-packed-dot-aliases.py"
+    --source "${glm_packed_dot_source}"
+    --variant "${glm_packed_dot_variant}"
+    --manifest "${LIE_ROOT}/third_party/gufo/packed-dot-port.json"
+    --output "${glm_packed_dot_overlay}/vecdotq.hpp"
+    RESULT_VARIABLE glm_packed_dot_result ERROR_VARIABLE glm_packed_dot_error)
+  if(NOT glm_packed_dot_result EQUAL 0)
+    message(FATAL_ERROR "Shared packed-dot overlay failed: ${glm_packed_dot_error}")
+  endif()
+  target_include_directories(lie_glm53_qwen_quant SYSTEM BEFORE PRIVATE "${glm_packed_dot_overlay}")
+  target_include_directories(lie_glm53_qwen_quant PRIVATE "${LIE_ROOT}/kernels/hip")
   target_compile_definitions(lie_glm53_qwen_quant PRIVATE
     LIE_GLM53_Q8_DECODE_ROWS2=$<BOOL:${LIE_GLM53_Q8_DECODE_ROWS2}>
     LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS=$<BOOL:${LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS}>
@@ -641,6 +659,7 @@ if(LIE_GLM53_HIP)
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_fragment_overlay}")
     target_include_directories(lie_glm53_qwen_mmq PRIVATE "${LIE_ROOT}/kernels/hip")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_half_overlay}")
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_packed_dot_overlay}")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM PRIVATE "${glm_mmq_port}" "${glm_qwen_port}")
     target_compile_options(lie_glm53_qwen_mmq PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_mmq PRIVATE lie_glm53)

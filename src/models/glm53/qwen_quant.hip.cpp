@@ -2,6 +2,7 @@
 /* Exact selected Qwen numerical bodies. Provenance and hashes are in
  * config/glm53-qwen-quant-port.json; no Gufo executor or allocator is linked. */
 #include "qwen_quant_internal.h"
+#include "packed_dot.hpp"
 #include "qfn_mmq_prelude.h"
 namespace glm53_qwen {
 #include "mmvq.hpp"

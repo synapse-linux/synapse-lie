@@ -27,16 +27,14 @@ SOFTWARE.
 #ifndef LIE_HIP_QWEN_VECTOR_MATH_HPP
 #define LIE_HIP_QWEN_VECTOR_MATH_HPP
 #include "q8_math.hpp"
+#include "../packed_dot.hpp"
 #include <hip/hip_runtime.h>
 namespace lie::qwen_hip::vector_math {
 using block_q8_0=q8_math::Q8_0Block;
 struct block_q8_1 {__half2 ds;std::int8_t qs[32];};
 static_assert(sizeof(block_q8_1)==36 && alignof(block_q8_1)==4);
 constexpr int QK8_0=32,QK8_1=32,QI8_0=8,VDR_Q8_0_Q8_1_MMVQ=2;
-static __device__ __forceinline__ int ggml_hip_dp4a(const int a,const int b,int c) {
-  // The exact original RDNA3/RDNA4 branch selected for gfx1151.
-  c=__builtin_amdgcn_sudot4(true,a,true,b,c,false);return c;
-}
+using ::lie::hip_quantized::ggml_hip_dp4a;
 template<int width = 32>
 static __device__ __forceinline__ float warp_reduce_sum(float x) {
 #pragma unroll
@@ -64,32 +62,11 @@ static __device__ __forceinline__ uint32_t fastdiv(uint32_t n, const uint3 fastd
     return (hi + n) >> fastdiv_values.y;
 }
 
-static __device__ __forceinline__ int get_int_b2(const void * x, const int & i32) {
-    const uint16_t * x16 = (const uint16_t *) x; // assume at least 2 byte alignment
+using ::lie::hip_quantized::get_int_b2;
 
-    int x32  = x16[2*i32 + 0] <<  0;
-    x32     |= x16[2*i32 + 1] << 16;
+using ::lie::hip_quantized::get_int_b4;
 
-    return x32;
-}
-
-static __device__ __forceinline__ int get_int_b4(const void * x, const int & i32) {
-    return ((const int *) x)[i32]; // assume at least 4 byte alignment
-}
-
-template <typename T, int vdr> static __device__ __forceinline__ T vec_dot_q8_0_q8_1_impl(
-    const int * v, const int * u, const T & d8_0, const T & d8_1) {
-
-    int sumi = 0;
-
-#pragma unroll
-    for (int i = 0; i < vdr; ++i) {
-        // SIMD dot product of quantized values
-        sumi = ggml_hip_dp4a(v[i], u[i], sumi);
-    }
-
-    return d8_0*d8_1 * ((T) sumi);
-}
+using ::lie::hip_quantized::vec_dot_q8_0_q8_1_impl;
 
 static __device__ __forceinline__ float vec_dot_q8_0_q8_1(
     const void * __restrict__ vbq, const block_q8_1 * __restrict__ bq8_1, const int & kbx, const int & iqs) {
