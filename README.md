@@ -895,3 +895,6 @@ one opaque pointer. Original Qwen GGUF configuration validation and the
 receives borrowed views. Final model/session ownership and vision construction
 remain open. CPU temporary-file and sanitizer checks are not
 GPU/model qualification.
+GLM buffer descriptors, registration/view bookkeeping and retained LIFO list
+retirement are also C17-owned. HIP keeps the existing SDK operations and
+numerical kernels; no device algorithm or default is changed by this extraction.

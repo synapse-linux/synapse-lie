@@ -614,9 +614,10 @@ if(LIE_GLM53_HIP)
   endif()
   set_source_files_properties("${LIE_ROOT}/src/models/glm53/gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
   add_library(lie_glm53_gpu STATIC "${LIE_ROOT}/src/models/glm53/gpu.hip.cpp")
+  include("${LIE_ROOT}/cmake/glm53-buffer-registry.cmake")
   target_include_directories(lie_glm53_gpu PRIVATE "${LIE_ROOT}/include")
   find_package(Threads REQUIRED)
-  target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
+  target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53 lie_glm53_buffer_registry)
   target_compile_definitions(lie_glm53_gpu PRIVATE
     LIE_GLM53_Q8_RECON_HGEMM=$<BOOL:${LIE_GLM53_Q8_RECON_HGEMM}>
     LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE=$<BOOL:${LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE}>

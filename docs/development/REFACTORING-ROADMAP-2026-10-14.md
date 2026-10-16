@@ -1081,6 +1081,16 @@ focused checks, original-model qualification and merge status remain distinct.
   Algorithms, numerical dispatch and reactive policy are unchanged. E remains
   open, F deferred; no E merge or performance claim.
   [Catalogue preparation receipt](validation/refactor-qwen-catalog-preparation-2026-10-17.json).
+  October17 GLM registry continuation: `gpu_buffer_registry.c` owns allocation
+  of host descriptors, publication and retained LIFO list retirement for device
+  buffers, mapped registrations and borrowed views. HIP keeps the original SDK
+  leaves, error messages, parent drain/BLAS/stream order and every numerical
+  body. The descriptor layout, allocation/zero/register/view order and poisoned
+  parent behavior are preserved. This closes the previously listed GLM buffer
+  list/registration host-metadata debt, not outer Model/Session ownership or E.
+  C17 metadata and the actual host SDK paths have CPU fault/retirement fixtures;
+  the final hardware failure and authoritative Q2 gates remain open.
+  [GLM registry preparation receipt](validation/refactor-glm-buffer-registry-preparation-2026-10-17.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

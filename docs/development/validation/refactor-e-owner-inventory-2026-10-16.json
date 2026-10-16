@@ -331,13 +331,21 @@
         "0b.1",
         "6.2"
       ],
-      "remaining": "Session/model admission and checked retirement now retain catalog/payload parents through shared C17 mapped-file close, after GPU consumers retire. Remaining GPU buffer-list/registration host metadata is C++; final common model/session ownership and actual hardware fault qualification stay open.",
+      "remaining": "Session/model admission and checked retirement retain catalog/payload parents through shared C17 mapped-file close after GPU consumers retire. GPU buffer-list/registration host metadata and retained LIFO descriptor retirement are now C17-owned; native SDK context/handles remain HIP leaves. Final common model/session ownership and actual hardware failure qualification stay open.",
       "checked_release_contract": {
         "path": "include/lie/release_plan.h",
         "sha256": "ab85d627ac776d22c193b0d8b973a4b1da8397baefb8b7302cbc0ea17e46009d",
         "GPU_context": "src/models/glm53/gpu.hip.cpp",
         "GPU_context_sha256": "0ed97ac86e707f6d4d65e7cc8acd6813007b22a66afc35bec75c2538276f5089",
         "preparation_receipt": "docs/development/validation/refactor-checked-roots-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      },
+      "GPU_buffer_registry_contract": {
+        "path": "src/models/glm53/gpu_buffer_registry.h",
+        "sha256": "04e032793ffdf7b6f2c126be271f9c7a41d511d71ff10401ede40afbacddeaa2",
+        "implementation_path": "src/models/glm53/gpu_buffer_registry.c",
+        "implementation_sha256": "ac385180d082cd9533af0528983ed346272a4fa487b02b3cd604c973d80fc01c",
+        "preparation_receipt": "docs/development/validation/refactor-glm-buffer-registry-preparation-2026-10-17.json",
         "GPU_qualified": false
       }
     },

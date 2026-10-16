@@ -19390,3 +19390,37 @@ GLM registration metadata, secondary close propagation and legacy dependency
 retirement still require work. Projection/whole-model cost is unmeasured;
 final hardware/client/Q2 reference qualification follows complete E implementation.
 No algorithm change, GPU run, throughput claim or E merge; F remains deferred.
+
+### Phase E: C17 GLM GPU buffer registry (October17)
+
+`gpu_buffer_registry.c` owns host descriptor allocation, linked publication and
+retained LIFO retirement for GLM device buffers, registered mappings and borrowed
+views. The descriptor fields/layout and parent drain/buffer/BLAS/stream order
+are preserved. HIP retains the SDK calls; a failed zero or device-pointer binding
+keeps the published allocation/registration until parent close, while failed
+metadata creation reaches no SDK. Views never release their borrowed allocation.
+
+Twenty-six focused CPU and26 ASan/UBSan tests pass, LSan disabled under ptrace.
+The actual selected host source is exercised with recording SDK operations:
+five close-failure stages, four partial constructors, four allocation cases,
+three registration cases, view/readonly guards and all three metadata refusal
+paths. The independent C17 fixture verifies allocation refusal, exact host bytes,
+LIFO order and failed-node retry. These fixtures execute no numerical kernels,
+original weights or GPU operations.
+
+Fresh GLM bench/server builds pass and link one C17 registry each. The actual
+HIP object calls it, its numerical compilation command/profile matches the
+previous product, and143 other HIP/GLM files remain byte-identical. An inverse
+source audit proves only descriptor allocation/publication/retirement moved;
+SDK operations, diagnostics and all numerical bodies remain unchanged. Previous
+Qwen/GLM products, both protected historical binaries and68 other-owner paths
+verify unchanged. PeakCPU89.75 C stayed below95 C. An initial verifier selector
+matched CMake's regeneration target as an object; that verifier failure is
+retained and its corrected object-only check passes.
+
+The [GLM registry preparation receipt](development/validation/refactor-glm-buffer-registry-preparation-2026-10-17.json)
+closes the listed GLM buffer-list/registration host-metadata debt. Outer common
+Model/Session/layer-forward ownership, vision/text/state/sampling consumers,
+secondary close propagation, legacy dependency retirement and complete phase-E
+hardware/client/Q2 reference qualification still remain. SDK context/handles
+are transitional HIP leaves. E remains open; no GPU/performance run or merge.

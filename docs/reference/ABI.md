@@ -3750,3 +3750,21 @@ opaque catalogue owner. Tensor/layer projection remains transitional C++;
 its cost is unmeasured and final layer-forward takeover remains open. The
 cold loader grows context only after predictor compatibility/binding, as before.
 This does not change public model/session ABI or qualify hardware inference.
+
+### GLM GPU buffer registry
+
+The private C17 `gpu_buffer_registry.h` owns host buffer descriptors and the
+linked registry of device allocations, registered mappings and borrowed views.
+Descriptor fields and order match the previous numerical leaf layout. New
+pending descriptors remain caller-owned until link/discard; publication uses
+the original LIFO order. Borrowed views never own device allocations. Recorded
+addresses and byte counts retain the original format and SDK binding semantics.
+
+The registry invokes one existing HIP release leaf per node and unlinks/frees
+only after success. A failed node and the remaining suffix stay retained;
+successful nodes are never released twice. Parent release still drains first,
+closes buffers before BLAS/stream and preserves creator-thread/poison checks.
+No payload access, extra device synchronization, SDK allocation or kernel call
+occurs in the C17 module. Caller serialization and nonreentrant callbacks are
+required. Owned bytes count linked descriptors only, excluding pending nodes,
+payloads and the embedded registry body. Public model/session ABI is unchanged.

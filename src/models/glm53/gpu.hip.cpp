@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "gpu_internal.h"
 #include "lie/release_plan.h"
+#include "gpu_buffer_registry.h"
 #include "qwen_quant_internal.h"
 #include "index_plan.h"
 #include <hipcub/hipcub.hpp>
@@ -16,15 +17,6 @@
 #include <hipblas/hipblas.h>
 #endif
 
-struct lie_glm53_gpu_buffer {
-    lie_glm53_gpu *owner;
-    lie_glm53_gpu_buffer *next;
-    float *data;
-    size_t bytes;
-    unsigned kind; /* 0=allocation, 1=registered host, 2=view */
-    const void *host;
-    bool readonly;
-};
 struct lie_glm53_gpu {
     lie_release_plan retirement;
     hipStream_t stream;
@@ -32,7 +24,7 @@ struct lie_glm53_gpu {
     hipblasHandle_t q8_hgemm;
 #endif
     pthread_t owner;
-    lie_glm53_gpu_buffer *buffers;
+    lie_glm53_gpu_buffer_registry buffer_registry;
     bool failed;
     bool submission_scope;
     uint64_t routes_epoch;
@@ -92,14 +84,13 @@ static lie_status release_drain(void *object,lie_error *e) {
 }
 static lie_status release_buffers(void *object,lie_error *e) {
     auto *g=static_cast<lie_glm53_gpu*>(object);
-    while(g->buffers) {
-        auto *b=g->buffers;
-        auto rc=b->kind==1?hipHostUnregister(const_cast<void*>(b->host)):
-            b->kind==2?hipSuccess:hipFree(b->data);
-        auto status=checked(g,rc,e);if(status!=LIE_OK)return status;
-        g->buffers=b->next;std::free(b);
-    }
-    return LIE_OK;
+    return lie_glm53_gpu_buffer_registry_retire(&g->buffer_registry,
+        +[](void *context,const lie_glm53_gpu_buffer *b,lie_error *error)->lie_status {
+            auto *owner=static_cast<lie_glm53_gpu*>(context);
+            auto rc=b->kind==1?hipHostUnregister(const_cast<void*>(b->host)):
+                b->kind==2?hipSuccess:hipFree(b->data);
+            return checked(owner,rc,error);
+        },g,e);
 }
 static lie_status release_blas(void *object,lie_error *e) {
 #if LIE_GLM53_Q8_RECON_HGEMM
@@ -161,11 +152,11 @@ extern "C" lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *g, size_t bytes, lie_gl
     if (!out) return fail(e,LIE_INVALID,"Missing GPU buffer output");
     *out=nullptr; lie_status s=owned(g,e); if (s!=LIE_OK) return s;
     if (!bytes || bytes>UINT64_C(2147483648)) return fail(e,LIE_RESOURCE_LIMIT,"GPU operator buffer size exceeds limit");
-    auto *b=static_cast<lie_glm53_gpu_buffer *>(std::calloc(1,sizeof(lie_glm53_gpu_buffer)));
+    auto *b=lie_glm53_gpu_buffer_new(g);
     if (!b) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GPU buffer handle");
     hipError_t rc=hipMalloc(reinterpret_cast<void **>(&b->data),bytes);
-    if (rc!=hipSuccess) { std::free(b); return checked(g,rc,e); }
-    b->owner=g; b->bytes=bytes; b->next=g->buffers; g->buffers=b;
+    if (rc!=hipSuccess) { lie_glm53_gpu_buffer_discard(b); return checked(g,rc,e); }
+    b->bytes=bytes; lie_glm53_gpu_buffer_link(&g->buffer_registry,b);
     rc=hipMemsetAsync(b->data,0,bytes,g->stream);
     if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
     s=checked(g,rc,e); if (s==LIE_OK) *out=b; return s;
