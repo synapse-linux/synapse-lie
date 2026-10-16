@@ -65,6 +65,11 @@ compaction also have owned HIP with C17 format/launch policy.10,863 host-only
 original/actual-dispatch comparisons and eight normal/sanitizer tests pass;
 both products build. Arithmetic/route/tail/graph/model GPU qualification remains
 pending at the final E gate, alongside the remaining model/root dependencies.
+Embedding/grouped RMS, router/MoE epilogues and MTP hidden operations also use
+owned HIP/C17 launch contracts. Generic argmax/gather/top-64 selection now has
+a model-neutral C17 candidate layout and pass planner. Local original-dispatch,
+sanitizer and product-build checks establish source integration only; final E
+GPU/model qualification and Model/Session/MMQ retirement remain open.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

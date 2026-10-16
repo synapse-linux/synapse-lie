@@ -1,0 +1,40 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r16-20261016/src/models/qwen38_flash_next/kernels/rocm",
+  "reference_files": {
+    "kernels.hip.cpp": "f866b865fe5fce234bb679a5dc237a7c11eb13c7eed93843521e5c9a3df01d66",
+    "kernels.hpp": "b33400f54acd7b6e113eb76734a8e039b157e97ff05edc2aeb5fd8cc4e385a96",
+    "executor.hpp": "466d71048583da4411ceb89b75dbb168f3ec862d46f560360244526b6a57ae91",
+    "../../mtp_sampling.hpp": "99504e29afecb4fd568219a8833645e731e76ef8471a0a8bf90f68842c51781c"
+  },
+  "exact_sections": {
+    "embedding_norm": "42e7f4867eacc7891e50dbb903f961ba3688459a4fa5636def4164ac75638a26",
+    "router_moe": "386f3e9a59ef553033d4c462645040f88c1d7be61861fc3a0b3eb47c8e645636",
+    "mtp_hidden": "ba0605dfb0cfb1be0c2274cc3f743577fde1219fc74ddc4a1b95478cfc0301c6",
+    "selection": "68e1e5ffe720514a85ca7697e651ef296378123c27f6dd8d82b5adafbb29f560",
+    "expert_counts": "068163668a154bbfb73433f0cdac978fa41d90c63f6e18442bbb5a424adcf7fe"
+  },
+  "arithmetic_changed": false,
+  "gpu_qualified": false,
+  "performance_measured": false,
+  "original_launchers": [
+    "EmbedTokens",
+    "RmsNormRows",
+    "RouterTopK",
+    "ExpertCounts",
+    "MoeEpilogue",
+    "MoeEpilogueVec4",
+    "MoeEpilogueVec4F16",
+    "MtpHidden",
+    "MtpAddEmbedding",
+    "Argmax",
+    "GatherArgmaxCandidates",
+    "MtpTopCandidates",
+    "HcInjectParts",
+    "HcInjectPartsVec4",
+    "MtpCandidateWorkspaceSize",
+    "SelectMtpCandidates"
+  ],
+  "source_notice": "third_party/gufo-NOTICE"
+}

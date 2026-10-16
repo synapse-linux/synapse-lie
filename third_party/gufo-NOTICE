@@ -7,6 +7,13 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- Functional embedding/grouped-RMS, router/MoE epilogue and MTP-hidden HIP
+  modules, plus kernels/hip/selection.hpp, preserve the selected Gufo f783fedb
+  numerical source. Generic candidate layout and launch/pass policy live in
+  C17 gpu_selection.c; Qwen token geometry lives in qwen_token_ops.c. Original
+  NaN/zero/tie rules, rounding, softmax, reductions and radix-sort order remain.
+  Model/session/sampler state retirement and GPU numerical acceptance are not
+  established by local source/build checks. See qwen-token-ops-port.json.
 - The owned routed IQ2/Q2/Q4/Q5/Q8 numerical bodies in
   kernels/hip/qwen_flash/routed.hpp preserve independently pinned Gufo f783fedb
   and the selected LIE numerical recipe. The used IQ2 sign table is copied

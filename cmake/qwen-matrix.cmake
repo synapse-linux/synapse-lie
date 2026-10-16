@@ -2,8 +2,8 @@
 include_guard(GLOBAL)
 # One feature source owner shared by the product and transitional provider.
 set(LIE_QWEN_MATRIX_BINDING_SOURCES src/models/qwen_matrix.c)
-set(LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_dense.c src/models/qwen_kernel_plan.c src/models/qwen_stage.c src/models/qwen_gemm.c src/models/qwen_f16_projection.c src/models/qwen_blas.c src/matrix_runtime.c src/models/qwen_vector.c src/models/qwen_hc.c src/models/qwen_hc_state.c src/models/qwen_attention.c src/models/qwen_indexer.c src/models/qwen_recurrent.c src/models/qwen_routed.c)
-set(LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_matrix.h include/lie/qwen_stage.h include/lie/qwen_gemm.h include/lie/qwen_f16_projection.h include/lie/qwen_device_rope.h include/lie/qwen_blas.h include/lie/matrix_runtime.h include/lie/status.h include/lie/qwen_vector.h include/lie/qwen_hc.h include/lie/qwen_hc_state.h include/lie/qwen_attention.h include/lie/qwen_indexer.h include/lie/qwen_launch.h include/lie/qwen_recurrent.h include/lie/qwen_routed.h
+set(LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_dense.c src/models/qwen_kernel_plan.c src/models/qwen_stage.c src/models/qwen_gemm.c src/models/qwen_f16_projection.c src/models/qwen_blas.c src/matrix_runtime.c src/models/qwen_vector.c src/models/qwen_hc.c src/models/qwen_hc_state.c src/models/qwen_attention.c src/models/qwen_indexer.c src/models/qwen_recurrent.c src/models/qwen_routed.c src/models/qwen_token_ops.c src/models/qwen_launch.c src/gpu_selection.c)
+set(LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_matrix.h include/lie/qwen_stage.h include/lie/qwen_gemm.h include/lie/qwen_f16_projection.h include/lie/qwen_device_rope.h include/lie/qwen_blas.h include/lie/matrix_runtime.h include/lie/status.h include/lie/qwen_vector.h include/lie/qwen_hc.h include/lie/qwen_hc_state.h include/lie/qwen_attention.h include/lie/qwen_indexer.h include/lie/qwen_launch.h include/lie/qwen_recurrent.h include/lie/qwen_routed.h include/lie/qwen_token_ops.h include/lie/gpu_selection.h include/lie/gpu_launch.h
   adapters/gufo_matrix_observer.hpp adapters/gufo_matrix_plan.hpp)
 set(LIE_QWEN_DISPATCH_RECEIPT_FILES src/dispatch.c include/lie/dispatch.h
   ${LIE_QWEN_MATRIX_BINDING_SOURCES} ${LIE_QWEN_DENSE_POLICY_SOURCES}
@@ -11,14 +11,14 @@ set(LIE_QWEN_DISPATCH_RECEIPT_FILES src/dispatch.c include/lie/dispatch.h
   cmake/qwen-matrix.cmake adapters/gufo-state/matrix-plan-edits.json)
 set(LIE_QWEN_NUMERICAL_SOURCES kernels/hip/qwen_flash/small.hip kernels/hip/qwen_flash/activations.hip
   kernels/hip/qwen_flash/q8_stage.hip kernels/hip/qwen_flash/q8_gemm.hip
-  kernels/hip/qwen_flash/q8_wave64.hip kernels/hip/qwen_flash/f16_projection.hip kernels/hip/qwen_flash/hc_down_f16.hip kernels/hip/qwen_flash/vector.hip kernels/hip/qwen_flash/hc.hip kernels/hip/qwen_flash/attention_prepare.hip kernels/hip/qwen_flash/indexer.hip kernels/hip/qwen_flash/attention.hip kernels/hip/qwen_flash/recurrent.hip kernels/hip/qwen_flash/routed.hip)
+  kernels/hip/qwen_flash/q8_wave64.hip kernels/hip/qwen_flash/f16_projection.hip kernels/hip/qwen_flash/hc_down_f16.hip kernels/hip/qwen_flash/vector.hip kernels/hip/qwen_flash/hc.hip kernels/hip/qwen_flash/attention_prepare.hip kernels/hip/qwen_flash/indexer.hip kernels/hip/qwen_flash/attention.hip kernels/hip/qwen_flash/recurrent.hip kernels/hip/qwen_flash/routed.hip kernels/hip/qwen_flash/embedding_norm.hip kernels/hip/qwen_flash/router_moe.hip kernels/hip/qwen_flash/mtp_hidden.hip kernels/hip/selection.hip)
 set(LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/scalar.hpp
   include/lie/hip_qwen_small.h include/lie/hip_qwen_activations.h
   include/lie/hip_qwen_q8_stage.h kernels/hip/qwen_flash/q8_layout.hpp
   include/lie/hip_qwen_q8_gemm.h kernels/hip/qwen_flash/q8_math.hpp kernels/hip/qwen_flash/q8_wave64.hpp
   include/lie/hip_qwen_f16_projection.h kernels/hip/qwen_flash/f16_math.hpp
   kernels/hip/qwen_flash/hc_mix_epilogue.hpp kernels/hip/qwen_flash/rope.hpp include/lie/hip_qwen_matrix.h include/lie/hip_qwen_vector.h kernels/hip/qwen_flash/vector_math.hpp
-  kernels/hip/qwen_flash/matrix_runtime.cpp include/lie/hip_qwen_hc.h kernels/hip/qwen_flash/hc_combine.hpp kernels/hip/qwen_flash/hc_deferred.hpp kernels/hip/qwen_flash/reductions.hpp include/lie/hip_qwen_attention.h kernels/hip/qwen_flash/attention_prepare.hpp kernels/hip/qwen_flash/indexer.hpp kernels/hip/qwen_flash/attention.hpp include/lie/hip_qwen_recurrent.h kernels/hip/qwen_flash/recurrent.hpp include/lie/hip_qwen_routed.h kernels/hip/qwen_flash/routed.hpp kernels/hip/qwen_flash/iq2_signs.hpp)
+  kernels/hip/qwen_flash/matrix_runtime.cpp include/lie/hip_qwen_hc.h kernels/hip/qwen_flash/hc_combine.hpp kernels/hip/qwen_flash/hc_deferred.hpp kernels/hip/qwen_flash/reductions.hpp include/lie/hip_qwen_attention.h kernels/hip/qwen_flash/attention_prepare.hpp kernels/hip/qwen_flash/indexer.hpp kernels/hip/qwen_flash/attention.hpp include/lie/hip_qwen_recurrent.h kernels/hip/qwen_flash/recurrent.hpp include/lie/hip_qwen_routed.h kernels/hip/qwen_flash/routed.hpp kernels/hip/qwen_flash/iq2_signs.hpp include/lie/hip_qwen_token_ops.h include/lie/hip_gpu_selection.h kernels/hip/qwen_flash/embedding_norm.hpp kernels/hip/qwen_flash/router_moe.hpp kernels/hip/qwen_flash/mtp_hidden.hpp kernels/hip/selection.hpp)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
   ${LIE_QWEN_NUMERICAL_CONTRACT_FILES} adapters/gufo-state/small-gemm-owned-edits.json
   third_party/gufo/qwen-small-port.json adapters/gufo-state/activations-owned-edits.json
@@ -27,7 +27,7 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
   third_party/gufo/qwen-q8-gemm-port.json adapters/gufo-state/f16-projection-owned-edits.json
   third_party/gufo/qwen-f16-projection-port.json adapters/gufo-state/matrix-runtime-owned-edits.json
   third_party/gufo/qwen-matrix-runtime-port.json adapters/gufo-state/vector-owned-edits.json
-  third_party/gufo/qwen-vector-port.json adapters/gufo-state/hc-owned-edits.json third_party/gufo/qwen-hc-port.json adapters/gufo-state/attention-owned-edits.json third_party/gufo/qwen-attention-port.json adapters/gufo-state/recurrent-owned-edits.json third_party/gufo/qwen-recurrent-port.json adapters/gufo-state/routed-owned-edits.json third_party/gufo/qwen-routed-port.json)
+  third_party/gufo/qwen-vector-port.json adapters/gufo-state/hc-owned-edits.json third_party/gufo/qwen-hc-port.json adapters/gufo-state/attention-owned-edits.json third_party/gufo/qwen-attention-port.json adapters/gufo-state/recurrent-owned-edits.json third_party/gufo/qwen-recurrent-port.json adapters/gufo-state/routed-owned-edits.json third_party/gufo/qwen-routed-port.json adapters/gufo-state/token-ops-owned-edits.json third_party/gufo/qwen-token-ops-port.json)
 
 set(LIE_QWEN_WAVE64_NUMERICAL_SOURCES kernels/hip/qwen_flash/q8_wave64.hip)
 

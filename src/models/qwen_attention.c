@@ -49,8 +49,3 @@ bool lie_qwen_attention_wmma_plan(uint32_t rows,uint32_t start,
     p.launch=(lie_qwen_launch_grid){(uint32_t)(((uint64_t)rows+query_rows-1)/query_rows-p.first_query_group),sparse?2:12,1,256};
     *out=p;return true;
 }
-
-bool lie_qwen_rows_launch_plan(uint32_t rows,uint32_t width,uint32_t copies,lie_qwen_launch_grid *out) {
-    if(!out||!rows||!width||!copies||!span(rows,(uint64_t)width*copies,4))return false;
-    *out=(lie_qwen_launch_grid){rows,1,1,256};return true;
-}

@@ -1,11 +1,10 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_QWEN_LAUNCH_H
 #define LIE_QWEN_LAUNCH_H
-#include <stdint.h>
-#include <stdbool.h>
+#include "lie/gpu_launch.h"
 /* Device-free launch dimensions. A zero grid denotes an explicitly documented
  * no-op only; consumers must never submit it to the device runtime. */
-typedef struct { uint32_t x,y,z,threads; } lie_qwen_launch_grid;
+typedef lie_gpu_launch_grid lie_qwen_launch_grid;
 #ifdef __cplusplus
 extern "C" {
 #endif

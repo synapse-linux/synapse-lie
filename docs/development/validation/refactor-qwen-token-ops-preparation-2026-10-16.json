@@ -1,0 +1,25 @@
+{
+  "schema": "synapse-lie.refactor-token-ops-preparation.v1",
+  "status": "Owned token/route/MTP numerical modules and model-neutral C17 GPU selection integrated; local source/host/sanitizer/product checks pass; final E GPU/model acceptance deferred",
+  "phase_complete": false,
+  "gpu_run": false,
+  "remaining_acceptance": [
+    "Final E original/owned embedding/grouped-RMS, router probabilities/rank/ties and MoE scalar/vector/tail arithmetic",
+    "Final E original/owned argmax NaNs/infinities/signed-zero/ties and MTP top-64 scores/IDs/pass boundaries",
+    "Final E changed-input graph replay, MTP physical prefixes/rollback and original bench/server/cache/vision/reactive witnesses",
+    "Final E unchanged authoritative Q2 2K/4K/6K/8K guard and independent owned retirement"
+  ],
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "evidence": "evidence/refactor-phase-e-token-ops-20261016/checkpoint-preparation.json",
+  "checkpoint_sha256": "fd6941c7ad720dfc7913cd0d8c80dae3676999564b4d413d616d4d4bc87a5e0e"
+}

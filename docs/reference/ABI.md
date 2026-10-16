@@ -3137,3 +3137,31 @@ scaled F32 and scaled-half Q2 retain one last-error query; remaining calls are
 enqueue-only. There is no allocation/completion wait, route sorting, extra
 conversion or precision/default change. Host actual-dispatch recording and
 source/link checks pass; final E GPU/numerical/model qualification is pending.
+
+
+## Token/route/MTP extraction candidate contract — October 16, 2026
+
+`lie/qwen_token_ops.h` owns original embedding/grouped-RMS/router/counts/MoE/
+MTP-hidden geometry. The scalar versus vec4 MoE fallback,512/1024 router
+specialization, group dimension and original injection partitions are unchanged.
+Invalid zero/overflow/unsupported formats or unsafe half-vector tails refuse
+before publication; refused plans remain unchanged. Supported original model
+bindings retain the same launches. `lie/gpu_launch.h` names the common device-
+free value layout; the old Qwen name is an ABI-identical alias. The row helper
+has one C17 implementation in qwen_launch.c, independent of attention ownership.
+
+`lie/gpu_selection.h` owns the F32/signed-I32 candidate layout and fixed original
+64-part argmax and1024-item/top-64 pass plans. The top selection plan records
+source/destination buffer indices, sizes and final score publication, ending in
+the caller's ID buffer. It does not contain RNG, vocabulary objects or CPU
+sampling. Invalid zero or out-of-signed-ID vocabularies refuse; workspace counts
+are overflow-checked. The private provider aliases the C17 candidate rather than
+redeclaring a runtime type. Host ABI offsets/size/alignment are compared.
+
+Both HIP ABIs borrow operands and the existing ordered stream. All calls are
+enqueue-only: no allocation, wait or HIP last-error query. Expert counts retain
+one ignored-status ordered zeroing memset before the count kernel. MTP's device
+row selects base versus carried hidden data during execution, preserving graph
+replay; the host neither reads nor freezes it. Candidate selection retains
+original NaN/zero/tie behavior and sort/reduction order. Source/host/build checks
+are separate from pending final E GPU arithmetic/graph/model qualification.

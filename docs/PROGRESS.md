@@ -18255,3 +18255,46 @@ is90.5 C, below95 C. All68 protected pending paths are unchanged. The
 records actual exits. Final E original-weight, numerical, graph, feature and
 historical performance gates remain pending; phase E and its nine ledger IDs
 remain open. No new GPU scope, stage, admission or reservation exists.
+
+
+## Token/route/MTP numerical ownership — October 16, 2026
+
+The next E increment separates Qwen embedding/grouped RMS, router/MoE epilogue
+and MTP hidden/embedding transfer into functional owned HIP modules. Generic
+F32 argmax/gather/top-64 selection uses a model-neutral C17 candidate/launch
+contract and separate HIP module. C17 retains exact pass counts, ping-pong ID
+buffer parity,64 argmax parts,1024-item selection tiles and fixed64 candidates.
+Original numerical source preserves NaN/signed-zero/tie rules, softmax,
+rounding and reduction/sort order. No sampling RNG/history policy changes.
+
+The common device-free launch layout now has a model-neutral name; Qwen retains
+an ABI-identical alias. Its existing row helper moves from attention to its own
+shared C17 module. The previous combined numerical translation unit retains
+only typed adapter calls: no numerical body, launch expression, memset or
+private sampling include remains.34 unused numerical include/alias statements
+are removed. The old ArgmaxCandidate is an alias of the matching C17 layout;
+its redundant executor forward declaration is removed. Model/Session and MMQ
+remain transitional, so this is not full Gufo retirement.
+
+Five exact numerical sections,16 original host functions and60 recipe edits
+are source-audited.2,654 host-only actual-dispatch/original comparisons cover
+arguments, grids, template variants, memsets and top-64 alternating buffers,
+including INT32_MAX vocabulary metadata without allocation/forward. Candidate
+size/alignment/offsets match. Nine normal and nine ASan/UBSan tests pass (LSan
+disabled). Initial HIP syntax failure from a missing runtime include in the
+new MTP module is corrected and preserved. The first integrated provider build
+exposed an implicit C17 staging-header dependency formerly supplied by a numerical
+include. The bridge now includes qwen_stage.h explicitly; the first failed
+provider, a missing-path syntax-harness failure and the passing corrected bridge
+check are retained. Fresh provider r18 and both products build. Bench/server
+resolve the same17 common C ABI/plan/helper symbols, and old selected numerical
+definitions are absent. Protected68 pending paths are unchanged. The successful
+provider peaked88.625 C; all local attempts, including the failed provider,
+peaked90.75 C, below95 C. The
+[preparation receipt](development/validation/refactor-qwen-token-ops-preparation-2026-10-16.json)
+records exact exits and retained final E acceptance. GPU arithmetic, graph,
+model/features and historical-reference performance gates remain pending.
+There is no GPU scope or new admission. Remaining MMQ analysis records actual
+vector/tiled/fixed-Q2 callers, their process globals and temporary pool/context;
+these remain implementation work, along with Model/Session/vision/sampling/root
+retirement. E is not closed and no develop merge is due for this partial phase.

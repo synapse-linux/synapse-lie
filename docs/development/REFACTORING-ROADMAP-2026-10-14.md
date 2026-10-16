@@ -667,11 +667,29 @@ focused checks, original-model qualification and merge status remain distinct.
   Final E GPU bits/tails/routes/graphs,
   original bench/server/feature witnesses and unchanged performance guard remain
   pending. This does not close actual-path catalog or model/root retirement.
+  Token/route/MTP source increment is implemented: functional owned
+  embedding/RMS, router/MoE, MTP hidden and generic GPU selection modules use
+  C17 plans.2,654 host-only original/actual-dispatch comparisons and nine normal/
+  sanitizer tests pass. Generic candidate/launch layouts are upstream-free;
+  the old combined translation unit has no numerical bodies/launches/memsets.
+  Provider r18 and both products build; the same17 common symbols resolve,
+  old selected definitions are absent and all68 protected paths are unchanged.
+  All local attempts stayed below95 C (peak90.75 C).
+  [Token/selection preparation receipt](validation/refactor-qwen-token-ops-preparation-2026-10-16.json).
+  Final E bits/NaN/ties/routing/MTP graphs,
+  model/features, retirement and unchanged historical performance guard remain
+  pending. Sampling RNG/history and Model/Session retirement are still6.1/6.2.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
   symbol, caller and qualified shape. Keep C++20 for required GPU code, C17 for
   orchestration. Do not change precision, reduction order or dispatch policy.
+  The remaining MMQ audit in
+  `evidence/refactor-phase-e-token-ops-20261016/mmq-next-boundaries.json`
+  pins actual vector/gated/tiled and fixed-Q2 down callers, two process-global
+  hints, ten per-executor hint fields and the legacy context/pool. Preserve
+  their numerical and queued/graph lifetimes while transferring ownership;
+  owned F16 prefill does not prove those fallbacks unreachable.
   Next boundaries remain attached to this same item:
 
   | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |

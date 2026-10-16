@@ -967,3 +967,19 @@ codebooks retain original bits; no weight file, persistent codec or cache
 identity changes. Output consumers/graphs retain all views until completion.
 Scratch/route/model-root allocation and reactive cancellation/output ownership
 remain with existing owners pending final C17 root transfer and qualification.
+
+
+## Token/selection extraction candidate views — October 16, 2026
+
+Embedding, normalization, router/MoE and MTP-hidden contracts borrow existing
+model rows, device token/row indices, route outputs, residual and hidden banks.
+Their C17 plans carry immutable geometry only, and transfer no model/session/
+checkpoint ownership. MTP hidden input follows the device row at replay time;
+callers retain the selected branch's source span and output through completion.
+The generic candidate layout is the original8-byte F32/I32 pair. Two caller-
+owned ID workspaces alternate according to the original pass parity; all
+original logit and score spans remain borrowed. No buffer is allocated, freed
+or committed by selection planning/enqueue. Queued/graph consumers retain their
+loans until completion. Sampling RNG/history, Model/Session and broader graph/
+root ownership remain transitional and require their own final E transfer and
+qualification; these source changes do not alter KV formats or reactive policy.
