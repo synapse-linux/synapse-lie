@@ -812,8 +812,8 @@ focused checks, original-model qualification and merge status remain distinct.
   `evidence/refactor-phase-e-token-ops-20261016/mmq-next-boundaries.json`
   pins actual vector/gated/tiled and fixed-Q2 down callers and the original two
   process-global hints/ten metadata fields, now transferred to the C17 route
-  contract. The legacy context/pool remains. Preserve
-  their numerical and queued/graph lifetimes while transferring ownership;
+  contract. Selected context/pool metadata now has the C17 owner below. Preserve
+  numerical and queued/graph lifetimes while completing root ownership;
   owned F16 prefill does not prove those fallbacks unreachable.
   The current pool boundary is pinned in
   `evidence/refactor-phase-e-mmq-quantizer-20261016/remaining-pool-boundary.json`:
@@ -822,6 +822,29 @@ focused checks, original-model qualification and merge status remain distinct.
   growth synchronization protect queued/graph consumers. Final C17 model/root
   ownership must retain these invariants and failed-close resources; a CPU
   LIFO release is not proof that GPU consumers have retired.
+  The scratch implementation now uses `lie/gpu_scratch.h` ABI1 and
+  `src/gpu_scratch.c`: one explicit creator-thread/device/stream root per
+  Executor, no static device-context registry. Ten stateful private symbols
+  carry that root; both Executor and batch callers are mapped. HIP glue owns
+  no policy. Borrowed C++ context/pool views retain no streams/handles/arena.
+  GLM's generated numerical common header drops unused owning context fields;
+  its fixed C17 workspaces and numerical profile remain separate and unchanged.
+  The CPU oracle compares 1,090 original allocation offsets/capacities and
+  select/drain/free/allocate sequences; focused normal and ASan/UBSan checks
+  cover failures, owner/binding, reentry, live loans and retry. These checks
+  do not qualify GPU or model execution. The first complete provider build
+  exposed two missing batch callers, now corrected; original failure retained.
+  Final session/graph/root retirement remains open: the transitional scratch
+  destructor aborts visibly on close failure; matrix `release_legacy` and
+  unchecked graph/vision invalidation are not fixed by arena ownership.
+  Provider r36 and four Qwen/GLM bench/server products compile. Five actual
+  compiler dependency graphs and linked Qwen symbols bind the C17 contract;
+  the fixed-Q2 path also passes its explicit root after a saved linkage failure.
+  The GLM profile,68 protected pending paths and historical approximately1570
+  PP build hash remain unchanged (peak87 C). No GPU or performance claim.
+  [Scratch preparation receipt](validation/refactor-gpu-scratch-preparation-2026-10-16.json).
+  Exact next boundaries are pinned in
+  `evidence/refactor-phase-e-gpu-scratch-20261016/next-root-boundary.json`.
   Next boundaries remain attached to this same item:
 
   | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |
@@ -909,11 +932,10 @@ focused checks, original-model qualification and merge status remain distinct.
   changes. Check root/standalone compositions and client build identities at
   delivery boundaries without changing the benchmark reference or accepting
   failed/incomplete records merely to make a test pass.
-  Formatting follow-up for the next bound-source batch: the r33 private MMQ
-  compatibility include retains one extra EOF blank line and git diff --check
-  reports it. Normalize it with the next provider-source change; preserve the
-  current hashed receipt/archive instead of relabeling it or rebuilding solely
-  for whitespace. This is tracked cleanup, not an arithmetic or GPU result.
+  The r33 private MMQ compatibility include's extra EOF blank line is normalized
+  in the scratch-owner bound-source batch, with new recipes/hashes. Its prior
+  receipt/archive remains historical. This closes formatting cleanup only,
+  not arithmetic/GPU acceptance or Gufo product-dependency retirement.
 - **7.2 — open:** reconcile README, ABI/state/metrics/provenance and feature
   matrix with actual defaults and supported paths. Record final phase commits
   and local merges. No push or publication is implied.

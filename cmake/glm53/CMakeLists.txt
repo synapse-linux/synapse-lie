@@ -536,6 +536,7 @@ if(LIE_GLM53_HIP)
     --manifest "${LIE_ROOT}/config/glm53-qwen-quant-port.json"
     --recipe "${LIE_ROOT}/adapters/gufo-state/quantized-support-owned-edits.json"
     --support-manifest "${LIE_ROOT}/third_party/gufo/quantized-support-port.json"
+    --context-recipe "${LIE_ROOT}/adapters/gufo-state/gpu-scratch-owned-edits.json"
     --output "${glm_quant_support_overlay}"
     RESULT_VARIABLE glm_quant_support_result ERROR_VARIABLE glm_quant_support_error)
   if(NOT glm_quant_support_result EQUAL 0)
@@ -565,6 +566,11 @@ if(LIE_GLM53_HIP)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
   # Reconfigure generated aliases when their exact recipes or bound bodies change.
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${LIE_ROOT}/tools/prepare-glm53-quant-support.py"
+    "${LIE_ROOT}/config/glm53-qwen-quant-port.json"
+    "${LIE_ROOT}/adapters/gufo-state/quantized-support-owned-edits.json"
+    "${LIE_ROOT}/third_party/gufo/quantized-support-port.json"
+    "${LIE_ROOT}/adapters/gufo-state/gpu-scratch-owned-edits.json"
     "${LIE_ROOT}/tools/prepare-glm53-packed-dot-aliases.py"
     "${LIE_ROOT}/tools/prepare-glm53-quantized-dot-aliases.py"
     "${LIE_ROOT}/third_party/gufo/packed-dot-port.json"

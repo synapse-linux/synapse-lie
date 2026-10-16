@@ -18,8 +18,8 @@
   },
   "shared_body_sha256": "ca85c3e06b20ce006ef2ce10b0298ea149bde51a00e648462fbde8f9060dd0e0",
   "shared_body_bytes": 166443,
-  "private_compat_sha256": "6ef412ed9f99d9425be57c8b3826b5f79925d690d506c0e7fe1c8eba96858fc0",
-  "compat_include_sha256": "1b10e3f568806d199932fbf542fbbca05320e22d66e4dbda69fab6547cfe4ec7",
+  "private_compat_sha256": "ef7c9347d5acbff7aa3e333fe8f8fbcaf217db628e6deca878ab9637e0914239",
+  "compat_include_sha256": "bb2df08164ee270fb0f9da8a14b714061f8385e7a32f594c7b798e7d10646744",
   "host_functions": {
     "mmq_get_q8_1_ds_layout": "06109f0a51ce85312f0294c2c3b3f2309eb81840ad67c13856f817b267065f82",
     "get_mmq_x_max_host": "e7a698938cbe3a0f876859cc232ce8fcfb220d2db51d9c9bc27c8b3ccab48fd0",
@@ -370,7 +370,6 @@
     "MMQ_TILE_Y_K",
     "MMQ_TILE_Y_FP4_K"
   ],
-  "qwen_float_output_default": false,
   "glm_retained_half_output_parameter": "kHalfOutput=false default; existing GLM Q4_K selected caller passes its original explicit boolean",
   "host_pool_tail_sha256": "afd03e59d26187d9e5a37923e28dd434166aed1ede6a9a34caf15d0aee0813db",
   "arithmetic_changed": false,
@@ -429,5 +428,6 @@
   "transitive_mmq_consumers": [
     "qfn_mmq.hip.cpp",
     "quantize.hip.cpp"
-  ]
+  ],
+  "qwen_half_output_default": false
 }

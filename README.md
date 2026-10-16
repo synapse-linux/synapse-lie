@@ -73,16 +73,21 @@ GPU/model qualification and Model/Session/MMQ retirement remain open.
 The routed vector decoder also uses owned six-format HIP dots/grouping,
 fixed-Q2 down and wave64 grouped kernels, with C17 launch/scratch contracts.
 13,736 host dispatch/scratch comparisons and ten normal/sanitizer checks pass;
-both products build. GPU arithmetic/graph/model acceptance is deferred; matrix
-MMQ, temporary pool/context and final Model/Session ownership remain open.
+both products build. GPU arithmetic/graph/model acceptance is deferred; final
+Model/Session ownership remains open. Shared MMQ and arena preparation follows
+below; neither source extraction alone completes GPU qualification.
 Expert route maps and their per-executor state now also belong to C17. Typed
 MMQ calls carry their own row/column limits, replacing two process-global hints.
 Original map/host-call comparisons and sanitizer checks pass; final E GPU/model
 qualification remains pending.
 MMQ shared-memory layout now has one C17 implementation consumed by Qwen and
 GLM. Qwen's original tile-width and tiled/stream-K grid policy also uses C17
-plans. MMQ numerical bodies now share an owned HIP module; temporary pool/model
-ownership remains transitional. Compilation does not qualify GPU execution.
+plans. MMQ numerical bodies now share an owned HIP module. Temporary arena and
+LIFO metadata use one explicit C17 owner per Qwen Executor, replacing the global
+context registry. HIP glue retains the original allocation/drain sequence;
+GLM retains its existing C17 fixed workspaces. Source/allocation/sanitizer checks
+are preparation only. Final model/session/graph ownership and checked retirement
+remain open; compilation does not qualify GPU execution.
 The identical Qwen/GLM MMQ matrix-fragment implementation also has one owned
 HIP header. Private adapter aliases preserve the numerical consumers; final
 GPU arithmetic and graph qualification remains part of E.

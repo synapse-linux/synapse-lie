@@ -19,7 +19,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def prepare(source, manifest, recipe, support):
+def prepare(source, manifest, recipe, support, context_recipe=None):
     if manifest["revision"] != support["source_pin"]:
         raise ValueError("GLM and shared support pins differ")
     files = {}
@@ -45,6 +45,12 @@ def prepare(source, manifest, recipe, support):
         text = text.replace(edit["old"], edit["new"])
     files["common.hpp"] = text.encode("utf-8")
     files["qfn_mmq_prelude.h"] += PRELUDE_APPEND.encode("utf-8")
+    if context_recipe is not None:
+        edits = [edit for edit in context_recipe["edits"] if edit["path"].endswith("/common.hpp")]
+        if len(edits) != 1 or files["common.hpp"].decode("utf-8") != edits[0]["old"]:
+            raise ValueError("selected GLM common context input differs")
+        files["common.hpp"] = edits[0]["new"].encode("utf-8")
+        files["qfn_mmq_prelude.h"] += b'\n#include "lie/gpu_scratch.h"\n'
     # All format-specific kernels and selected IQ2 base source remain exact.
     for name, expected in manifest["files"].items():
         if name not in ("common.hpp", "qfn_mmq_prelude.h"):
@@ -59,6 +65,7 @@ def main():
     parser.add_argument("--recipe", type=Path, required=True)
     parser.add_argument("--support-manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--context-recipe", type=Path)
     args = parser.parse_args()
     source = args.source.resolve()
     output = args.output.resolve()
@@ -69,7 +76,8 @@ def main():
         raise ValueError("source and generated numerical copy overlap")
     files = prepare(source, json.loads(args.manifest.read_text()),
                     json.loads(args.recipe.read_text()),
-                    json.loads(args.support_manifest.read_text()))
+                    json.loads(args.support_manifest.read_text()),
+                    json.loads(args.context_recipe.read_text()) if args.context_recipe else None)
     for name, data in files.items():
         path = output / name
         path.parent.mkdir(parents=True, exist_ok=True)

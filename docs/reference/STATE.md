@@ -1042,3 +1042,20 @@ copies or dependence on an upstream model enum. Every pushed architecture or
 diagnostic macro is restored. No queued lifetime, cache, reactive transition or
 retirement policy changes in this extraction; MMQ decoders/quantizers and the
 remaining model/resource owners are still separate unfinished work.
+
+
+## Explicit temporary GPU arena lifetime — October 16, 2026
+
+The selected Qwen Executor holds one explicit C17 `lie_gpu_scratch` root bound
+to its device, stream and creator thread. Temporary C++ tickets borrow aligned
+LIFO loans; their release does not wait for or certify GPU completion. The
+arena is not serialized session/KV state and is not shared through a global
+device registry. GLM's existing fixed session workspaces are unchanged.
+
+Growth retains the original drain/free/allocate sequence and refuses live
+loans. Failed close retains the root for retry, forbids new allocations and
+still allows outstanding loans to release. Graphs and future submissions must
+retire before final close; the C17 arena owner cannot infer graph reachability.
+Final model/session root ownership and checked graph/matrix/stream retirement
+remain open. The transitional destructor's visible abort is not a completed
+failure-recovery contract. CPU fake-address tests are not GPU lifetime evidence.

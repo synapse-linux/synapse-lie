@@ -3335,3 +3335,40 @@ context/model/session/root ownership or checked retirement. No serialized state,
 public metrics, reactive lifecycle or model selection changes in this slice.
 Original/compiler/source comparisons and no-launch device objects are
 preparation only; final E numerical/graph/model/fault/performance gates remain.
+
+
+## Explicit GPU scratch owner — October 16, 2026
+
+`lie/gpu_scratch.h` ABI1 owns arena and LIFO loan metadata in C17. One root
+binds a creator thread, device and borrowed stream; no process-global context
+registry remains in the selected Qwen adapter. Open copies operations/options
+and allocates host metadata only. Device addresses are opaque, never host
+payloads. HIP glue supplies select/drain/allocate/release callbacks without
+model, route, precision or scheduling decisions.
+
+Allocation preserves 256-byte alignment, an initial 256-MiB arena and power-of-two
+growth only when no loans remain. Backend order remains device selection,
+drain on growth, release of the old arena, then allocation of the new one.
+Metadata allocation happens before backend mutation. Release validates the
+top loan and changes CPU metadata only; it is not GPU completion. Bind rejects
+another device/stream; all calls reject another owner thread and callback
+reentry. Public output destinations change only on successful calls.
+
+Close starts retirement and refuses live loans. Release/inspect/retry-close
+remain valid while new work is refused. Drain or backend release failure keeps
+the root and its resource for retry. Callers must retire graphs and future
+consumers before close; queued work is drained before arena release. Final
+model/session/graph root integration remains separate unfinished E work.
+
+Ten stateful private Qwen enqueue symbols are renamed `lie_qwen_mmq_*` and take
+the explicit root first; old C symbol signatures are not silently changed.
+Stateless quantization, bytes, prequantized vector and ID-map entries retain
+their signatures. The tiny C++ pool/context view borrows the C root only.
+GLM keeps its existing fixed C17 workspaces; its generated numerical common
+header only loses unused owning context declarations. No serialized state,
+public metrics, dispatch default or numerical expression changes.
+
+The transitional Executor destructor aborts visibly on scratch-close failure;
+that is not recoverable checked model-root retirement. Its existing matrix
+`release_legacy` debt also remains. CPU allocation/source/sanitizer checks do
+not qualify GPU arithmetic, graph lifetimes, model quality or throughput.

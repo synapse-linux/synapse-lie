@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "lie/qwen_route.h"
+#include "lie/gpu_scratch.h"
 #include "reference/qwen_route_original.hpp"
 #include "reference/qwen_route_adapter.hpp"
 #include "reference/qwen_route_mmq_adapter.hpp"
@@ -23,26 +24,27 @@ static void wrappers(){
  namespace mmq=lie::route_mmq_adapter;
  const float x=1;float out=0,other=0;const int32_t id=0;
  const lie_qwen_route_limits limits{91,48};
- for(auto fn:{mmq::qfn_mmq_q8_0_moe_raw,mmq::qfn_mmq_q4_K_moe_raw,
-               mmq::qfn_mmq_q5_1_moe_raw,mmq::qfn_mmq_q5_K_moe_raw}){
-  require(fn(&x,&x,&id,&out,320,2560,2048,512,10,nullptr,limits)==37,"raw wrapper status");
-  require(mmq::call.limits.max_rows==91 && mmq::call.limits.tile_cols==48 &&
+ auto *scratch=reinterpret_cast<lie_gpu_scratch*>(&out);
+ for(auto fn:{mmq::lie_qwen_mmq_q8_0_moe_raw,mmq::lie_qwen_mmq_q4_K_moe_raw,
+               mmq::lie_qwen_mmq_q5_1_moe_raw,mmq::lie_qwen_mmq_q5_K_moe_raw}){
+  require(fn(scratch,&x,&x,&id,&out,320,2560,2048,512,10,nullptr,limits)==37,"raw wrapper status");
+  require(mmq::call.arena_owner==scratch && mmq::call.limits.max_rows==91 && mmq::call.limits.tile_cols==48 &&
    mmq::call.input_k==0 && !mmq::call.pair && !mmq::call.pair_out &&
    mmq::call.tokens==2048 && mmq::call.experts==512 && mmq::call.used==10,
    "raw wrapper lost per-call limits or original operands");
  }
- require(mmq::qfn_mmq_q2_K_moe_raw(&x,&x,&id,&out,2560,768,2048,512,1,nullptr,640,limits)==37,
+ require(mmq::lie_qwen_mmq_q2_K_moe_raw(scratch,&x,&x,&id,&out,2560,768,2048,512,1,nullptr,640,limits)==37,
   "Q2 wrapper status");
- require(mmq::call.input_k==640 && mmq::call.limits.max_rows==91,"logical Q2 width/limits");
- require(mmq::qfn_mmq_iq2_xxs_moe_raw(&x,&x,&id,&out,640,2560,2048,512,10,nullptr,&x,&other,limits)==37,
+ require(mmq::call.arena_owner==scratch && mmq::call.input_k==640 && mmq::call.limits.max_rows==91,"logical Q2 width/limits/root");
+ require(mmq::lie_qwen_mmq_iq2_xxs_moe_raw(scratch,&x,&x,&id,&out,640,2560,2048,512,10,nullptr,&x,&other,limits)==37,
   "IQ2 pair wrapper status");
- require(mmq::call.pair==&x && mmq::call.pair_out==&other && mmq::call.limits.tile_cols==48,
+ require(mmq::call.arena_owner==scratch && mmq::call.pair==&x && mmq::call.pair_out==&other && mmq::call.limits.tile_cols==48,
   "IQ2 pair lost limits or second output");
- require(mmq::qfn_mmq_q4_K_moe_pair_unique(&x,&x,&x,&id,&out,&other,640,2560,2048,512,10,nullptr,limits)==37,
+ require(mmq::lie_qwen_mmq_q4_K_moe_pair_unique(scratch,&x,&x,&x,&id,&out,&other,640,2560,2048,512,10,nullptr,limits)==37,
   "Q4 pair wrapper status");
- require(mmq::call.pair==&x && mmq::call.pair_out==&other && mmq::call.limits.tile_cols==48,
+ require(mmq::call.arena_owner==scratch && mmq::call.pair==&x && mmq::call.pair_out==&other && mmq::call.limits.tile_cols==48,
   "Q4 pair lost limits or second output");
- require(mmq::qfn_mmq_q4_K_moe_pair_unique(&x,nullptr,&x,&id,&out,&other,640,2560,2048,512,10,nullptr,limits)==-1,
+ require(mmq::lie_qwen_mmq_q4_K_moe_pair_unique(scratch,&x,nullptr,&x,&id,&out,&other,640,2560,2048,512,10,nullptr,limits)==-1,
   "Q4 null-pair refusal changed");
 }
 int main(){try{

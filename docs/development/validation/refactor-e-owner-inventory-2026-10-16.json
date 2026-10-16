@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "19aa136a",
+  "source_baseline": "2f037acf244f3735d40bed430a4ba99f4341895d",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -29,20 +29,20 @@
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
-      "sha256": "ee551c0eb7b672a2fffb73845003f2ce5bf7684a8c7971fdd6d73d27e43935bb",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "sha256": "00ee1d19280f47186c3aafbe9d1601be14f777c65a9a083b4b786588604d6aa5",
       "current_owner": "Transitional Session/Executor",
       "roadmap_items": [
         "0.1",
         "6.2",
         "6.3"
       ],
-      "remaining": "Transfer recurrent/KV/indexer/PLE banks, device Control, graph consumers and stream/scratch lifetimes; retain physical positions and MTP prefix rollback."
+      "remaining": "Explicit C17 scratch root is integrated; transfer recurrent/KV/indexer/PLE banks, device Control, graph consumers and checked stream/model lifetime, retaining physical positions and MTP prefix rollback."
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "sha256": "e7cd72ab1a5dc6b22a44b7846858343f78825e9f8375bee760083cc1c6f1da73",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "sha256": "bd69e45da6d4d299af50c40955b2303521bbdeb0f1486664b373396b67aa3126",
       "current_owner": "Transitional forward orchestration",
       "roadmap_items": [
         "0b.1",
@@ -55,12 +55,21 @@
       "role": "Matrix resources",
       "path": "src/matrix_runtime.c",
       "sha256": "5572c2d698dfb4f91ff181d27887800ee69dd2a72eb621b83d7b0aaf68cda8b7",
-      "current_owner": "C17 checked resource and exact-shape cache owner",
+      "current_owner": "C17 checked matrix resource/cache and explicit GPU scratch arena owners",
       "roadmap_items": [
         "0.1",
         "6.2"
       ],
-      "remaining": "Remove release_legacy only after final model-root close can retain/retry failed resources; graphs must retire before handles."
+      "remaining": "Remove release_legacy only after final model-root close can retain/retry failed resources; graphs must retire before handles.",
+      "scratch_contract": {
+        "path": "include/lie/gpu_scratch.h",
+        "sha256": "959e1a685d0e1c0213c7176c56908b4f592c81451b8d072b8fc2a36d3c464bb0",
+        "implementation_path": "src/gpu_scratch.c",
+        "implementation_sha256": "044d6bdb701649c144e75d9fc6146b6d0e944df8069eeefc5f730e444dbc57cb",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-scratch-preparation-2026-10-16.json",
+        "owner": "One explicit creator-thread/device/stream arena root per selected Qwen Executor; generic backend callbacks, no global registry",
+        "gpu_qualified": false
+      }
     },
     {
       "role": "Qwen host numerical selection",
@@ -87,7 +96,7 @@
       },
       "shared_fragment_contract": {
         "path": "kernels/hip/matrix_fragments.hpp",
-        "sha256": "59a72b1fdf415f0bc7147d283948d9ad796c148b5635aede3d73e8d8eb38d384",
+        "sha256": "dec46470b93a7f2a8b0237d045858ab65a93adea59e41f84ea6b0b8132c8126c",
         "preparation_receipt": "docs/development/validation/refactor-matrix-fragments-preparation-2026-10-16.json",
         "gpu_qualified": false
       },
@@ -134,28 +143,29 @@
         "sha256": "3de28c1f906773b6b8cdcda40ddc118898086e4f77815f6f9eb24b4b31fc3430",
         "preparation_receipt": "docs/development/validation/refactor-mmq-matrix-preparation-2026-10-16.json",
         "scope": "54 numerical functions; shared tiled/stream-K/format loaders/dots/writeback/fixup; Qwen false output default and selected GLM half-output behavior preserved",
-        "remaining": "Five legacy host helpers and host/pool/model roots remain; final GPU qualification deferred",
+        "remaining": "Five legacy host compatibility helpers and model/session/graph roots remain; arena and loan metadata now use C17, final GPU qualification deferred",
         "gpu_qualified": false,
         "remaining_resource_owner": {
           "paths": {
-            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/common.hpp": "0fce41f52d8c53d5e5077389f810e5ac84edf780890e938dc43d64929f386788",
-            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_ggml_stubs.hip.cpp": "ca4efcaa2b6286068f364f759a1a1dac14e007eda478d8cffb2c8e808c189e78",
-            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp": "42ab713abf3ef013e78d23e55f8c3c91479ecea9c1d42e24b8368d7cbd28810f",
-            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "e7cd72ab1a5dc6b22a44b7846858343f78825e9f8375bee760083cc1c6f1da73",
-            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "ee551c0eb7b672a2fffb73845003f2ce5bf7684a8c7971fdd6d73d27e43935bb"
+            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/common.hpp": "740a1c2163a338237657da0e07ff38e4563959cfea4053e4a89f000dbc2d14c6",
+            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_ggml_stubs.hip.cpp": "866b8bd165828d2a5d96e13b1861349f8126a0e0ac316786a062560073a85803",
+            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp": "db51487e7be1d24bd1e7bb8c4e0ba818f44d2d6c281dda65ce4f1a073af3c9bb",
+            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "bd69e45da6d4d299af50c40955b2303521bbdeb0f1486664b373396b67aa3126",
+            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "00ee1d19280f47186c3aafbe9d1601be14f777c65a9a083b4b786588604d6aa5"
           },
           "chain": [
-            "Executor::Experts/GatedExperts -> qfn_mmq_* -> get_ctx_for_device",
-            "static unique_ptr device contexts -> lazy per-device/stream qfn_stack_pool",
-            "256-byte aligned LIFO arena: initial256MiB, power-of-two growth only at top0 after original device drain"
+            "Executor::Experts/GatedExperts/MoeBatch and fixed Q2 down -> explicit root parameters",
+            "Borrowed C++ context/pool views -> C17 lie_gpu_scratch metadata and HIP backend callbacks",
+            "256-byte aligned LIFO arena: initial256MiB, power-of-two growth only with no live loans and original device drain/free/allocate order"
           ],
-          "remaining": "Transfer pool/registry/context metadata to C17 and make model/root ownership explicit; retire graph/queued users before checked final close. CPU LIFO release is not GPU retirement.",
+          "remaining": "Final model/session/graph root must retain failures and retire captured/queued consumers before scratch/matrix/stream close. CPU LIFO release is not GPU retirement; transitional destructor abort and matrix release_legacy are not recoverable retirement.",
           "roadmap_items": [
             "0.1",
             "5a.2",
             "6.2",
             "6.3"
-          ]
+          ],
+          "preparation_receipt": "docs/development/validation/refactor-gpu-scratch-preparation-2026-10-16.json"
         }
       }
     },
@@ -211,7 +221,7 @@
       },
       "shared_fragment_contract": {
         "path": "kernels/hip/matrix_fragments.hpp",
-        "sha256": "59a72b1fdf415f0bc7147d283948d9ad796c148b5635aede3d73e8d8eb38d384",
+        "sha256": "dec46470b93a7f2a8b0237d045858ab65a93adea59e41f84ea6b0b8132c8126c",
         "preparation_receipt": "docs/development/validation/refactor-matrix-fragments-preparation-2026-10-16.json",
         "gpu_qualified": false
       },

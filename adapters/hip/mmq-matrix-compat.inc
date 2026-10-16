@@ -177,4 +177,3 @@ static int mmq_get_nwarps_host(const int cc, const int warp_size) {
         (amd_wmma_available(cc) ? (QFN_WMMA_MMQ_Y/16)*QFN_WMMA_MMQ_NCW
                                 : 256/warp_size);
 }
-

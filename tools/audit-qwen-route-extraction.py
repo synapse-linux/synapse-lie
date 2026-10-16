@@ -61,7 +61,7 @@ def main():
         b = original['mmq/qfn_mmq.hip.cpp'].index('{', at); i=b+1; d=1
         while d: d+=(original['mmq/qfn_mmq.hip.cpp'][i]=='{')-(original['mmq/qfn_mmq.hip.cpp'][i]=='}'); i+=1
         assert original['mmq/qfn_mmq.hip.cpp'][at:i] in texts['mmq/qfn_mmq.hip.cpp'], name
-    wrappers = (ROOT/'tests/reference/qwen_route_mmq_adapter.hpp').read_text()
+    wrappers = (ROOT/'tests/reference/qwen_route_mmq_adapter_legacy.hpp').read_text()
     names = ['qfn_mmq_q8_0_moe_raw','qfn_mmq_q4_K_moe_raw','qfn_mmq_q5_1_moe_raw',
              'qfn_mmq_q5_K_moe_raw','qfn_mmq_q4_K_moe_pair_unique',
              'qfn_mmq_q2_K_moe_raw','qfn_mmq_iq2_xxs_moe_raw']

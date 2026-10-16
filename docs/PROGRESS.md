@@ -18758,3 +18758,43 @@ oracle and active host/sanitizer builds retain their compiled hashes. Live
 process/descriptor checks passed before deletion; peak CPU58.125 C.
 No GPU or benchmark ran. E remains open.
 [Cleanup receipt](development/validation/refactor-build-products-cleanup-2026-10-16.json).
+
+## October 16 — explicit C17 GPU scratch/context ownership
+
+The selected Qwen adapter now holds one C17 arena root per Executor. The static
+device-context registry and owning C++ context/stack pool are removed. Ten
+private stateful enqueue symbols and fixed Q2 decode-down carry the explicit
+root through normal and batched callers. Tiny C++ compatibility views borrow
+it; HIP glue supplies only device select/drain/allocate/release operations.
+GLM's generated numerical common header drops unused owning context fields;
+its existing fixed C17 workspaces and selected numerical profile stay unchanged.
+
+The original allocation oracle compares 1,090 offsets, aligned sizes, arena
+capacities and select/drain/free/allocate sequences. Two focused normal and
+two ASan/UBSan tests pass, including 2,868 original route cases and seven exact
+wrapper bodies with root forwarding. Invalid bindings/threads, reentry,
+non-LIFO/live-loan refusal, host/device failures and retained-close retry pass.
+No payload pages or CPU model forward are used; LSan is not assessed.
+
+Source audits preserve numerical bodies and launch order. Six actual consumer
+syntax checks pass. Provider r36 and four Qwen/GLM bench/server products compile;
+five actual compiler dependency graphs and linked Qwen symbols resolve the new
+root. All 68 protected pending paths and the approximately1570 PP historical
+binary hash remain unchanged. Peak CPU87 C; no GPU/model or throughput claim.
+The compatibility include EOF is normalized with the new bound provider, while
+its old receipt/archive is retained.
+
+Preserved failures: the source-audit brace parser, a root-variable collision,
+two missed batch callers found by complete provider compilation, and the fixed
+Q2 helper's old external context getter found by product linkage. Corrections
+extend the audit to every selected Qwen source caller and fixed-Q2 context path.
+Old failures and compiled variants remain evidence; they are not relabeled.
+
+E remains open under its existing nine IDs. Next: checked C17 model/session/
+graph/root and forward ownership, vision Prepare and invalidation, sampling/
+RNG/vocabulary, feature reachability and obsolete-provider retirement. Scratch
+close retains failures, but its transitional destructor abort and matrix
+`release_legacy` are not recoverable root retirement. Final GPU/model/reactive/
+fault/retirement and authoritative Q2 phase-end guards remain deferred until E
+implementation is complete. No develop merge.
+[Receipt](development/validation/refactor-gpu-scratch-preparation-2026-10-16.json).
