@@ -200,7 +200,7 @@ public:
       s.valid_=false; // No usable frontier until every component is committed.
       // A prefix destination has no useful speculative scratch. This releases
       // existing rollback rows only; the next decode admits what it needs.
-      d.TrimRollback(0);
+      if(!d.TrimRollback(0,&error))return LIE_BACKEND_FAILED;
     }
     auto transfer=[&](void* bound,unsigned char* host,size_t size,bool device){
       if(!bound){error="missing bound state component";return false;}

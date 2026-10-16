@@ -88,6 +88,11 @@ context registry. HIP glue retains the original allocation/drain sequence;
 GLM retains its existing C17 fixed workspaces. Source/allocation/sanitizer checks
 are preparation only. Final model/session/graph ownership and checked retirement
 remain open; compilation does not qualify GPU execution.
+Shape warmup, captured/executable graph handles and retirement now also have
+a model-neutral C17 owner. Qwen keeps the original eager/capture/replay order;
+checked rollback and vision invalidation retain failed handles. CPU event and
+sanitizer checks and both client builds pass; final model/session/allocation
+roots and GPU/vision qualification remain open.
 The identical Qwen/GLM MMQ matrix-fragment implementation also has one owned
 HIP header. Private adapter aliases preserve the numerical consumers; final
 GPU arithmetic and graph qualification remains part of E.

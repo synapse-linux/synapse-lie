@@ -2,6 +2,7 @@
 #ifndef LIE_MATRIX_RUNTIME_H
 #define LIE_MATRIX_RUNTIME_H
 #include "lie/status.h"
+#include "lie/host_allocator.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -13,11 +14,7 @@ extern "C" {
  * implementation ID. No provider/library types, bucket, live tuning or eviction. */
 typedef struct {uint32_t variant,storage,m,n,k;bool cached;} lie_matrix_plan;
 typedef struct lie_matrix_runtime lie_matrix_runtime;
-typedef struct {
-    void *context;
-    void *(*allocate)(void *,size_t);
-    void (*release)(void *,void *);
-} lie_matrix_allocator;
+typedef lie_host_allocator lie_matrix_allocator;
 typedef struct {
     size_t context_bytes,plan_bytes,context_alignment,plan_alignment;
     lie_status (*open)(void *context,void *stream,lie_error *);

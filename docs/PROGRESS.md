@@ -18798,3 +18798,42 @@ close retains failures, but its transitional destructor abort and matrix
 fault/retirement and authoritative Q2 phase-end guards remain deferred until E
 implementation is complete. No develop merge.
 [Receipt](development/validation/refactor-gpu-scratch-preparation-2026-10-16.json).
+
+## October 16 — C17 graph state and checked retirement
+
+The selected session now uses one C17 graph owner instead of C++ warmup and
+executable maps. First-shape eager execution, enabled capture, replay and
+optional stream drain retain the original ordering and default HIP flags.
+C++ keeps a borrowed body bridge; C17 owns lookup/reservation, warmup,
+partial handles, capture status, invalidation and close. Shared host metadata
+allocator hooks now have one declaration, with existing matrix/scratch ABI
+layouts preserved.
+
+5,120 original/selected CPU event sequences pass. Three normal and three
+ASan/UBSan resource tests pass, including exact scratch/matrix controls,
+metadata growth/refusal, wrong owner/reentry, independent sessions, partial/
+ambiguous capture and instantiation, exception cleanup and close retry.
+The exact selected rollback method also refuses row release after injected
+graph destruction failure, then preserves its original bookkeeping on retry.
+Vision descriptor identity invalidation now propagates failure and retains
+handles; it is not Vision Prepare or numerical vision qualification.
+
+Provider r37 and four Qwen/GLM bench/server products build. Actual Executor,
+engine and adapter compiler dependencies and linked symbols resolve the C17
+controller. Four syntax consumers and strict C17/HIP boundary checks pass.
+All 79 GLM implementation files, selected profile,68 protected pending paths
+and the historical approximately1570 PP binary remain unchanged. Peak CPU
+80.625 C. No GPU execution, original-model quality or performance claim.
+Fixture failures (missing cstdint, aggregate initialization warnings) and a
+syntax-audit target selector mistake remain recorded with actual exit codes;
+no production failure is reclassified as a passed command.
+
+E remains open under its existing nine IDs. Device/pinned/vision allocations,
+model/session/reader roots, layer/forward orchestration, sampling/RNG/vocabulary,
+feature witnesses and obsolete-provider retirement remain. Graph close is
+checked, but transitional destructor fail-fast and matrix release_legacy are
+not final recoverable root retirement. The next concrete boundaries are
+pinned in evidence/refactor-phase-e-gpu-graphs-20261016/remaining-root-boundary.json.
+Final GPU/graph/model/vision/reactive/fault/retirement and unchanged authoritative
+Q2 phase-end guards stay deferred until E implementation is complete. No develop merge.
+[Receipt](development/validation/refactor-gpu-graphs-preparation-2026-10-16.json).

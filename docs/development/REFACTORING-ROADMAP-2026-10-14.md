@@ -735,7 +735,7 @@ focused checks, original-model qualification and merge status remain distinct.
   preserved; the selected GLM Q4_K half-output body is retained outside the
   layout aliases. Nine original/owned ABI assertions, three compiler-only
   layout instantiations, strict standalone compilation, source audits, both
-  actual quantizer dependency graphs and four products pass (peak80.625 C).
+  actual quantizer dependency graphs and four products pass (peak 80.625 C).
   C17 source hashes, GLM profile, protected68 paths and historical benchmark
   remain unchanged. No GPU numerical/graph/model/performance check ran.
   [MMQ quantizer preparation receipt](validation/refactor-mmq-quantizer-preparation-2026-10-16.json).
@@ -898,6 +898,24 @@ focused checks, original-model qualification and merge status remain distinct.
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload
   and retained resource cleanup before deleting each bridge. Do not call an
   in-process adapter a completed autonomous backend.
+  C17 graph/warmup/capture/retirement ownership is now prepared through actual
+  Executor, PLE, steering, rollback and vision-invalidation callers. The
+  original eager/capture/replay/drain sequence matches 5,120 CPU event walks;
+  the exact selected rollback method refuses row release after graph destroy
+  failure. Partial/ambiguous handles, body exceptions and failed closes remain
+  owned for retry; new runs are refused. Three normal and three ASan/UBSan
+  resource tests pass. Shared allocator aliases preserve matrix/scratch layouts.
+  Provider r37, four Qwen/GLM bench/server products, four syntax consumers and
+  three actual compiler dependency graphs pass (peak 80.625 C); GLM source/profile,
+  protected pending work and the historical approximately1570 PP build remain
+  unchanged. No GPU or performance claim.
+  [Graph preparation receipt](validation/refactor-gpu-graphs-preparation-2026-10-16.json).
+  Remaining under this same item: checked device/pinned/vision allocations and
+  final model/session/reader/forward roots. Transitional destructor abort and
+  matrix release_legacy are still incomplete retirement. Vision Prepare and
+  device-input/encoder ownership, and session validity before mutable restore,
+  remain under6.3. Exact next boundaries:
+  `evidence/refactor-phase-e-gpu-graphs-20261016/remaining-root-boundary.json`.
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

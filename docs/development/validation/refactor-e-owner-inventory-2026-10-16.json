@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "2f037acf244f3735d40bed430a4ba99f4341895d",
+  "source_baseline": "6ffdb69142a835d44b1de03e530297caaf79bb96",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -29,33 +29,42 @@
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
-      "sha256": "00ee1d19280f47186c3aafbe9d1601be14f777c65a9a083b4b786588604d6aa5",
-      "current_owner": "Transitional Session/Executor",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "sha256": "24383e820bcf87e92e41acd199bac9003f4d203925648de4c1a9ab12dd54b800",
+      "current_owner": "Transitional Session/Executor with C17 graph and scratch owners",
       "roadmap_items": [
         "0.1",
         "6.2",
         "6.3"
       ],
-      "remaining": "Explicit C17 scratch root is integrated; transfer recurrent/KV/indexer/PLE banks, device Control, graph consumers and checked stream/model lifetime, retaining physical positions and MTP prefix rollback."
+      "remaining": "Transfer recurrent/KV/indexer/PLE banks, device/pinned/vision allocations and Control, preserving physical/MTP frontier. Final model/session root must coordinate checked graph/matrix/scratch/stream retirement and return retained close failures instead of destructor abort.",
+      "graph_contract": {
+        "path": "include/lie/gpu_graphs.h",
+        "sha256": "59ca1d8c94ded4491d466434cbf40998ef71a136f0ea2b51f051dfc924faf2c5",
+        "implementation_path": "src/gpu_graphs.c",
+        "implementation_sha256": "7ed98ea27fa95df37c265cd3245a1e7fca5974137691eca145759d7f645a2295",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-graphs-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "owner": "Creator-thread C17 graph/warmup/capture/retirement owner; same numerical enqueue and original default HIP flags"
+      }
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "sha256": "bd69e45da6d4d299af50c40955b2303521bbdeb0f1486664b373396b67aa3126",
-      "current_owner": "Transitional forward orchestration",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "sha256": "bc9c286e6e1c6c29f85330b9562e90adf60f4219afae46c7f84b4def15dd07f0",
+      "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [
         "0b.1",
         "5a.2",
         "6.2"
       ],
-      "remaining": "Compose owned contracts from C17 in the original numerical order; no model forward on CPU and no algorithm rewrite."
+      "remaining": "Compose owned numerical contracts and model/session state from C17 in the original layer/forward order. No CPU model forward, precision or algorithm rewrite."
     },
     {
       "role": "Matrix resources",
       "path": "src/matrix_runtime.c",
       "sha256": "5572c2d698dfb4f91ff181d27887800ee69dd2a72eb621b83d7b0aaf68cda8b7",
-      "current_owner": "C17 checked matrix resource/cache and explicit GPU scratch arena owners",
+      "current_owner": "C17 checked matrix/cache, GPU scratch arena and graph owners",
       "roadmap_items": [
         "0.1",
         "6.2"
@@ -63,12 +72,21 @@
       "remaining": "Remove release_legacy only after final model-root close can retain/retry failed resources; graphs must retire before handles.",
       "scratch_contract": {
         "path": "include/lie/gpu_scratch.h",
-        "sha256": "959e1a685d0e1c0213c7176c56908b4f592c81451b8d072b8fc2a36d3c464bb0",
+        "sha256": "e92a4aa0be785f78fa377b2dd77076c6a97de1793f12f677ef49860570b6e930",
         "implementation_path": "src/gpu_scratch.c",
         "implementation_sha256": "044d6bdb701649c144e75d9fc6146b6d0e944df8069eeefc5f730e444dbc57cb",
         "preparation_receipt": "docs/development/validation/refactor-gpu-scratch-preparation-2026-10-16.json",
         "owner": "One explicit creator-thread/device/stream arena root per selected Qwen Executor; generic backend callbacks, no global registry",
         "gpu_qualified": false
+      },
+      "graph_contract": {
+        "path": "include/lie/gpu_graphs.h",
+        "sha256": "59ca1d8c94ded4491d466434cbf40998ef71a136f0ea2b51f051dfc924faf2c5",
+        "implementation_path": "src/gpu_graphs.c",
+        "implementation_sha256": "7ed98ea27fa95df37c265cd3245a1e7fca5974137691eca145759d7f645a2295",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-graphs-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "owner": "Creator-thread C17 graph/warmup/capture/retirement owner; same numerical enqueue and original default HIP flags"
       }
     },
     {
@@ -147,11 +165,11 @@
         "gpu_qualified": false,
         "remaining_resource_owner": {
           "paths": {
-            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/common.hpp": "740a1c2163a338237657da0e07ff38e4563959cfea4053e4a89f000dbc2d14c6",
-            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_ggml_stubs.hip.cpp": "866b8bd165828d2a5d96e13b1861349f8126a0e0ac316786a062560073a85803",
-            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp": "db51487e7be1d24bd1e7bb8c4e0ba818f44d2d6c281dda65ce4f1a073af3c9bb",
-            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "bd69e45da6d4d299af50c40955b2303521bbdeb0f1486664b373396b67aa3126",
-            ".deps/gufo-state-access-refactor-e-provider-r36-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "00ee1d19280f47186c3aafbe9d1601be14f777c65a9a083b4b786588604d6aa5"
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/common.hpp": "740a1c2163a338237657da0e07ff38e4563959cfea4053e4a89f000dbc2d14c6",
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_ggml_stubs.hip.cpp": "866b8bd165828d2a5d96e13b1861349f8126a0e0ac316786a062560073a85803",
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp": "db51487e7be1d24bd1e7bb8c4e0ba818f44d2d6c281dda65ce4f1a073af3c9bb",
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "bc9c286e6e1c6c29f85330b9562e90adf60f4219afae46c7f84b4def15dd07f0",
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "24383e820bcf87e92e41acd199bac9003f4d203925648de4c1a9ab12dd54b800"
           },
           "chain": [
             "Executor::Experts/GatedExperts/MoeBatch and fixed Q2 down -> explicit root parameters",

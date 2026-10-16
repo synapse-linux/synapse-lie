@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-r36-20261016",
+  "reference_files": {
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "bd69e45da6d4d299af50c40955b2303521bbdeb0f1486664b373396b67aa3126",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "00ee1d19280f47186c3aafbe9d1601be14f777c65a9a083b4b786588604d6aa5"
+  },
+  "source_run_sha256": "0106edc53f951c0ea15ad86a661ffddcfc0ef9cdac7562b91b8564d5abf8d76c",
+  "successful_sequence": "first shape eager; later begin/body/end/instantiate/graph-destroy/launch; replay skips body; optional original stream drain",
+  "corrected_failure_paths": [
+    "Capture body exception ends capture before propagation",
+    "Failed graph/exec destruction retains handles and forbids new runs",
+    "Rollback does not free referenced rows after graph invalidation failure",
+    "Vision descriptor identity invalidation propagates failure with retained handles"
+  ],
+  "remaining": [
+    "Final C17 model/session/allocation/vision owners and recoverable root close; transitional destructor fail-fast is not checked root retirement",
+    "GPU numerical/changed-input graph/model qualification after E implementation"
+  ],
+  "gpu_qualified": false,
+  "performance_measured": false
+}

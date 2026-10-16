@@ -1059,3 +1059,27 @@ retire before final close; the C17 arena owner cannot infer graph reachability.
 Final model/session root ownership and checked graph/matrix/stream retirement
 remain open. The transitional destructor's visible abort is not a completed
 failure-recovery contract. CPU fake-address tests are not GPU lifetime evidence.
+
+
+## C17 graph resource lifetime — October 16, 2026
+
+The selected session stores an opaque C17 graph owner instead of C++ warmup and
+executable containers. Executables retain their original shape keys and stable
+operand addresses; replacing host metadata does not change device Control,
+MTP frontier, KV/recurrent state, masks or numerical reductions. Prefix/suffix
+PLE execution keeps the original optional synchronization boundary.
+
+Partial capture/instantiation/destruction failures keep exact handles. A failed
+owner refuses new runs; its retirement may be retried. A failed rollback graph
+invalidation returns before any captured row is freed or its pointer cleared.
+The original warm shape remains after selective trim, so a later admitted grow
+captures new addresses without another eager warmup. Complete invalidation
+clears both handles and warmup metadata only after their successful destruction.
+
+Vision still owns its existing stable DeviceRope descriptor and transfer order.
+If descriptor identity changes, checked graph invalidation propagates failure
+instead of dropping failed handles. Vision Prepare, device allocation ownership
+and final model/session close remain separate E work. A checked graph close
+must finish before freeing any borrowed session/model/stream storage. The
+transitional destructor still fails visibly if it cannot retire that owner;
+it is not a recoverable final root. No GPU lifetime qualification is implied.

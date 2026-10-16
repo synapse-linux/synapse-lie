@@ -3372,3 +3372,42 @@ The transitional Executor destructor aborts visibly on scratch-close failure;
 that is not recoverable checked model-root retirement. Its existing matrix
 `release_legacy` debt also remains. CPU allocation/source/sanitizer checks do
 not qualify GPU arithmetic, graph lifetimes, model quality or throughput.
+
+
+## Owned graph execution and retirement — October 16, 2026
+
+`lie/gpu_graphs.h` ABI1 owns shape warmup, executable/captured graph handles,
+lookup, capture state and retirement in C17. One creator-thread root borrows
+its device/stream and synchronous backend operations. It is model-neutral;
+Qwen binds the original HIP operations. GLM keeps its existing C17 session
+workspaces and does not acquire an unqualified graph-capture implementation.
+
+The original successful sequence is preserved: the first shape runs eagerly,
+including a graph-disabled call; a later enabled call uses begin/body/end/
+instantiate/captured-graph-destroy/launch. Replay skips the body. The optional
+stream synchronization stays at the original Run boundary. No device-wide
+barrier, alternate stream or instantiation flag is introduced. Lookup uses
+owned hashed metadata, reserved before any body/capture mutation.
+
+Callbacks retain every partial handle. An ambiguous end keeps both the handle
+and capture state until a checked status/retry proves retirement. The HIP
+bridge queries capture state only on failures/retirement retries. Failed
+body/backend/destruction prevents new runs and presence lookups; inspect,
+invalidation and close still permit cleanup. Close drains queued users and
+retains failed resources and the root for retry. Callbacks cannot throw or
+reenter; the C++ body bridge catches exceptions and completes capture cleanup.
+
+Selective rollback invalidation preserves the original key predicate and warm
+shape metadata, then permits the unchanged row-release body. It refuses row
+release if graph retirement fails. Vision descriptor identity invalidation
+uses the original completed DeviceInput transfer/drain, propagates failures
+and retains handles; it does not implement Vision Prepare or numerical vision
+qualification. Steering uses the same original stream drain before invalidation.
+
+`host_allocator.h` centralizes the identical metadata-hook layout for matrix,
+scratch and graph owners. Existing matrix/scratch aliases, option ABI values,
+field sizes and calling representations remain. No serialized model/session
+state, HTTP feature, sampler/RNG or public metrics changes are made here.
+Final recoverable model/session/allocation/vision root close remains open;
+transitional destructor fail-fast does not satisfy that contract. CPU event,
+layout, failure and sanitizer oracles are not GPU or performance evidence.

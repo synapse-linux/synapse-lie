@@ -2,6 +2,7 @@
 #ifndef LIE_GPU_SCRATCH_H
 #define LIE_GPU_SCRATCH_H
 #include "lie/status.h"
+#include "lie/host_allocator.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -12,11 +13,7 @@ extern "C" {
 #define LIE_GPU_SCRATCH_ALIGNMENT 256u
 #define LIE_GPU_SCRATCH_INITIAL_BYTES ((size_t)256u << 20)
 typedef struct lie_gpu_scratch lie_gpu_scratch;
-typedef struct {
-    void *context;
-    void *(*allocate)(void *, size_t);
-    void (*release)(void *, void *);
-} lie_gpu_scratch_allocator;
+typedef lie_host_allocator lie_gpu_scratch_allocator;
 typedef struct {
     void *context;
     lie_status (*select_device)(void *, uint32_t, lie_error *);
