@@ -18224,3 +18224,34 @@ All nine open E ledger IDs remain; routed/miscellaneous operations, actual-path
 coverage, model/session/root ownership, vision/sampling and provider retirement
 still prevent phase closure. F stays deferred; no develop merge for this partial
 phase.
+
+
+## Routed expert source ownership — October 16, 2026
+
+The next E increment transfers the original routed IQ2 paired, Q2 residual/
+packed/scaled/half-output and Q4_K/Q5_K/Q5_1/Q8_0 half-input numerical bodies
+into owned HIP. C17 resolves exact format/tile/grid eligibility, the retained
+IQ2 fixed640x2560 branch, scaled-pack geometry and compact-row bounds. The
+used128-entry IQ2 sign table retains its embedded ggml MIT notice; unused ggml
+runtime headers are no longer needed by this translation unit. No encoded
+weight, activation packing, half rounding, barrier, LDS layout, tile order,
+WMMA accumulation or dispatch default changes.
+
+The host-only oracle compiles the actual C ABI dispatcher with launch tags in
+place of device submission, and compares it against19 original host functions.
+10,863 cases preserve template instantiations, grid/thread dimensions, distinct
+operand addresses, output representation and last-error query counts. Five
+source sections and five adapter edits are exact-audited. Eight normal and eight
+ASan/UBSan checks pass; LSan is disabled. This is host/source evidence, not GPU
+arithmetic or actual device launch counts. Initial compiler failures and the
+first eligibility-oracle failure remain preserved. The oracle caught an
+incorrectly broadened gated-F16 fallback: the original accepts only64/128; the
+C17 planner is corrected before any model/GPU run. The first provider attempt refused a recipe without its mandatory source-pin
+metadata before source/build creation; the corrected recipe is retained in a
+fresh r16 build. Provider r16 and both products pass, with eight common owned
+symbols per product and old selected numerical definitions absent. The peak
+is90.5 C, below95 C. All68 protected pending paths are unchanged. The
+[preparation receipt](development/validation/refactor-qwen-routed-preparation-2026-10-16.json)
+records actual exits. Final E original-weight, numerical, graph, feature and
+historical performance gates remain pending; phase E and its nine ledger IDs
+remain open. No new GPU scope, stage, admission or reservation exists.

@@ -3117,3 +3117,23 @@ calls remain enqueue-only. Output selection remains Q8 before F16 before F32.
 The private C++ adapter aliases the exact batch/rollback layouts to the C17
 contract; no upstream runtime type enters owned kernels. Numerical/state/graph
 GPU qualification is pending at final E acceptance.
+
+
+## Routed extraction candidate contract — October 16, 2026
+
+`lie/qwen_routed.h` owns canonical GGUF format/tile eligibility, exact grids,
+original fixed IQ2 geometry, scaled-pack and compact-row capacity. Operations
+explicitly distinguish IQ2 paired packed/unpacked output, Q2 residual/packed
+input, scaled half input with F32/F16 output, and routed half-input single/pair
+projections. This is original representation selection, not requantization.
+Gated F16 admits only64/128 tiles; Q4_K/Q5_K single admits16/48; IQ2 paired
+admits16/48/64/128; Q2 down admits16/48/64. Refusal leaves plans unchanged.
+
+`lie/hip_qwen_routed.h` borrows route/bounds/row views, operands and ordered
+stream. Invalid descriptor pointers refuse before enqueue; valid bindings use
+the original numerical templates/arguments. Compact retains two ignored-status
+ordered memset submissions followed by bounds/scatter kernels. Scaled pack,
+scaled F32 and scaled-half Q2 retain one last-error query; remaining calls are
+enqueue-only. There is no allocation/completion wait, route sorting, extra
+conversion or precision/default change. Host actual-dispatch recording and
+source/link checks pass; final E GPU/numerical/model qualification is pending.

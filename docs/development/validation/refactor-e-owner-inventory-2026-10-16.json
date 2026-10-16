@@ -1,0 +1,149 @@
+{
+  "schema": "synapse-lie.refactor-owner-inventory.v1",
+  "phase": "E",
+  "phase_complete": false,
+  "source_baseline": "5f670ee9",
+  "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
+  "entries": [
+    {
+      "role": "common request/core",
+      "path": "src/worker_internal.h",
+      "sha256": "5bd39a75bcdab1bb6d5c9b60f1c687b07cb048839056364c3b007aca724d6d40",
+      "current_owner": "C17 core",
+      "roadmap_items": [
+        "0.1",
+        "0b.1"
+      ],
+      "remaining": "Request/cohort/credit/output/completion owners stay common to bench and HTTP; verify final feature coverage rather than replacing them."
+    },
+    {
+      "role": "Qwen loaded model and weights",
+      "path": "adapters/gufo.cpp",
+      "sha256": "acbf5da21abf79828a26c780918a247de516dc2bc0648a608da34cd42157b8a0",
+      "current_owner": "Transitional shared Runtime and qfn::Model",
+      "roadmap_items": [
+        "0.1",
+        "6.2"
+      ],
+      "remaining": "Replace Model::Load/CreateSession and shared_ptr model root with checked C17 model/weight ownership after preserving actual bindings and failure cleanup."
+    },
+    {
+      "role": "Qwen session and graphs",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r14-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "sha256": "466d71048583da4411ceb89b75dbb168f3ec862d46f560360244526b6a57ae91",
+      "current_owner": "Transitional Session/Executor",
+      "roadmap_items": [
+        "0.1",
+        "6.2",
+        "6.3"
+      ],
+      "remaining": "Transfer recurrent/KV/indexer/PLE banks, device Control, graph consumers and stream/scratch lifetimes; retain physical positions and MTP prefix rollback."
+    },
+    {
+      "role": "Qwen numerical queue/topology",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r14-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "sha256": "c4882dcf08dbe9e1da615d3d8981666c43e323fb6fadc3798468bbee80364455",
+      "current_owner": "Transitional forward orchestration",
+      "roadmap_items": [
+        "0b.1",
+        "5a.2",
+        "6.2"
+      ],
+      "remaining": "Compose owned contracts from C17 in the original numerical order; no model forward on CPU and no algorithm rewrite."
+    },
+    {
+      "role": "Matrix resources",
+      "path": "src/matrix_runtime.c",
+      "sha256": "5572c2d698dfb4f91ff181d27887800ee69dd2a72eb621b83d7b0aaf68cda8b7",
+      "current_owner": "C17 checked resource and exact-shape cache owner",
+      "roadmap_items": [
+        "0.1",
+        "6.2"
+      ],
+      "remaining": "Remove release_legacy only after final model-root close can retain/retry failed resources; graphs must retire before handles."
+    },
+    {
+      "role": "Qwen host numerical selection",
+      "path": "src/models/qwen_dense.c",
+      "sha256": "0964adcac0a85dcdc4ed58a27c118078a15b0e7ac5995daa4cf02a3f070f3653",
+      "current_owner": "C17 Dense selector; wider path coverage incomplete",
+      "roadmap_items": [
+        "0b.1",
+        "5a.2"
+      ],
+      "remaining": "Extend requested/compiled/resolved/reached witnesses beyond ordinary Dense40 to fused/routed/recurrent/attention and model features."
+    },
+    {
+      "role": "Qwen HC deferred state",
+      "path": "src/models/qwen_hc_state.c",
+      "sha256": "a62b0ce76264467e5f7c8a8073b47ef71a8b935ecd991310888ca64adadd5a70",
+      "current_owner": "C17 borrowed pending identities",
+      "roadmap_items": [
+        "0.1",
+        "5a.2"
+      ],
+      "remaining": "Final numerical/graph/model qualification deferred; no scratch/root allocation ownership claim."
+    },
+    {
+      "role": "Qwen recurrent and rollback views",
+      "path": "include/lie/qwen_recurrent.h",
+      "sha256": "6d7f4fafcfa6500686139be7f16e9ed97fcee1a1d3acf3d012d0d850767bddc5",
+      "current_owner": "C17 descriptors and ordered launch plans",
+      "roadmap_items": [
+        "0.1",
+        "5a.2"
+      ],
+      "remaining": "Keep1..7 snapshots and batch views remain borrowed; qualify arithmetic/state/graphs at final E gate."
+    },
+    {
+      "role": "GLM session resources",
+      "path": "src/models/glm53/session_state.h",
+      "sha256": "9f1905b63b59eea813c5192f23bc94ddcc6aac63a990d6f4e805b3afa2744815",
+      "current_owner": "C17 session with private GPU buffers",
+      "roadmap_items": [
+        "0.1",
+        "0b.1",
+        "6.2"
+      ],
+      "remaining": "Preserve shared session-open/prefill/decode/MTP/matrix owners and checked close; verify selected alternatives and future model binding/refusal."
+    },
+    {
+      "role": "GLM private numerical dependency",
+      "path": "src/models/glm53/qwen_mmq_wrapper.hip.inc",
+      "sha256": "6a033f560b03c4297c6117cfcbee2998de7939c8b0c907803beffb843cb18f3f",
+      "current_owner": "Transitional private upstream MMQ adapter",
+      "roadmap_items": [
+        "5a.2",
+        "7.1"
+      ],
+      "remaining": "Retire old type/header/link dependencies only after equivalent owned MMQ and original-format callers are qualified."
+    },
+    {
+      "role": "Qwen text tokenizer",
+      "path": "src/models/qwen_tokenizer.c",
+      "sha256": "3ed208afb87fa379a96bdb8d8935f725315eb4c525e3b2bfaada6855243cc04a",
+      "current_owner": "Owned C17 vocabulary/BPE owner",
+      "roadmap_items": [
+        "6.1",
+        "6.3"
+      ],
+      "remaining": "Text paths retain accepted qualification; vision preparation and private Model/Session consumers remain delegated."
+    },
+    {
+      "role": "Qwen sampling/vision bridge",
+      "path": "adapters/gufo.cpp",
+      "sha256": "acbf5da21abf79828a26c780918a247de516dc2bc0648a608da34cd42157b8a0",
+      "current_owner": "C17 sampling operations with transitional SamplerState/vision objects",
+      "roadmap_items": [
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "remaining": "Retire remaining state/RNG/vocabulary/vision delegation with exact history/IDs/finish/rollback and image-boundary coverage."
+    }
+  ],
+  "protected_pending_inventory": "docs/development/validation/refactor-pending-source-2026-10-15.json",
+  "protected_pending_path_count": 68,
+  "gpu_run": false,
+  "performance_assessed": false
+}

@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_ROUTED_H
+#define LIE_QWEN_ROUTED_H
+#include "lie/qwen_launch.h"
+#include <stddef.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Operations describe original operand/storage representations, not new
+ * quantization or tuning. Source storage IDs are canonical GGUF IDs. */
+typedef enum {
+    LIE_QWEN_ROUTED_IQ2_PAIR,
+    LIE_QWEN_ROUTED_Q2,
+    LIE_QWEN_ROUTED_Q2_SCALED,
+    LIE_QWEN_ROUTED_Q2_SCALED_HALF,
+    LIE_QWEN_ROUTED_F16,
+    LIE_QWEN_ROUTED_F16_PAIR
+} lie_qwen_routed_operation;
+typedef struct {
+    lie_qwen_routed_operation operation;
+    uint32_t storage_type, tile_rows, tiles;
+    size_t m, k;
+    bool packed;
+} lie_qwen_routed_request;
+typedef struct {
+    lie_qwen_launch_grid grid;
+    uint32_t tile_rows;
+    bool fixed_iq2_bounds, last_error_query;
+} lie_qwen_routed_plan;
+typedef struct {
+    const void *weights, *up, *input;
+    const float *inverse, *swiglu_gate;
+    const int32_t *tiles, *bounds, *rows_in, *rows_out;
+    void *output;
+    void *output_half;
+} lie_qwen_routed_bindings;
+typedef struct {
+    lie_qwen_launch_grid bounds_grid, scatter_grid;
+    size_t slots, rows, bytes;
+} lie_qwen_routed_compact_plan;
+/* Refusal leaves output unchanged. No device data access or allocation.
+ * Gated F16 retains the original64/128-only tile selection. */
+bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *, lie_qwen_routed_plan *);
+bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *,
+                                    const lie_qwen_routed_bindings *);
+size_t lie_qwen_routed_compact_rows(size_t slots, size_t experts);
+bool lie_qwen_routed_compact_plan_make(uint32_t rows, uint32_t used, uint32_t experts,
+                                       lie_qwen_routed_compact_plan *);
+bool lie_qwen_routed_scaled_pack_plan(uint32_t rows, uint32_t cols, lie_qwen_launch_grid *);
+#ifdef __cplusplus
+}
+#endif
+#endif

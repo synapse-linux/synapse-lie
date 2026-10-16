@@ -1,0 +1,25 @@
+{
+  "schema": "synapse-lie.refactor-routed-preparation.v1",
+  "status": "Original routed IQ2/Q2/Q4/Q5/Q8 source and C17 launch/compaction contracts integrated; local checks pass; GPU acceptance deferred until final E gate",
+  "phase_complete": false,
+  "gpu_run": false,
+  "remaining_routed_acceptance": [
+    "Final E original/owned arithmetic including IQ2 codebook/signs, Q2 residual/packed/scaled/half output and all reached formats",
+    "Final E route compaction, empty experts, bucket padding, partial rows, tail guards and changed-input graph replay",
+    "Final E original model bench/server C1/C2, MTP/cache/vision/reactive witnesses and independent retirement",
+    "Final E unchanged authoritative Q2 2K/4K/6K/8K delivery guard"
+  ],
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "evidence": "evidence/refactor-phase-e-routed-20261016/checkpoint-preparation.json",
+  "checkpoint_sha256": "ecad6f7f35aa3b6f755809e46fb3ad1ac97bfff8faaf1b3acfd8e424d747b167"
+}

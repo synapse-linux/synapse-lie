@@ -60,6 +60,11 @@ and C17 launch/rollback descriptors.2,620 host comparisons preserve original
 launch order, batched layouts and snapshot rules; local builds and seven
 normal/sanitizer checks pass. GPU/state/graph/model acceptance remains deferred
 to final E qualification. Model/session/root allocation remains transitional.
+Routed IQ2/Q2/Q4/Q5/Q8 expert kernels, scaled/packed activation paths and
+compaction also have owned HIP with C17 format/launch policy.10,863 host-only
+original/actual-dispatch comparisons and eight normal/sanitizer tests pass;
+both products build. Arithmetic/route/tail/graph/model GPU qualification remains
+pending at the final E gate, alongside the remaining model/root dependencies.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

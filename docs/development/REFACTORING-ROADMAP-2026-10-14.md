@@ -370,6 +370,11 @@ focused checks, original-model qualification and merge status remain distinct.
 ### 0 / 0a / 0b — inventory and binding
 
 - **0.1 — open:** refresh the historical source audit against the actual branch.
+  The [October16 owner inventory](validation/refactor-e-owner-inventory-2026-10-16.json)
+  now binds common core, Qwen/GLM roots, graphs, matrix resources, numerical
+  state and tokenizer/sampling/vision bridges to current source hashes and
+  these same ledger IDs. It explicitly records remaining transitional owners;
+  inventory completion does not establish their retirement.
   Record each mutable state and its acquire/release owner in the current core,
   HTTP and provider files. Include prepared row tickets, output loans and
   RAM/SSD state. Exit: no owner or retained resource left implicit.
@@ -652,6 +657,16 @@ focused checks, original-model qualification and merge status remain distinct.
   Final E acceptance still needs original/owned PLE/GDN bits/state/scratch/tails,
   enabled rollback keep1..7 and single/batch graph replay, then original Qwen
   bench/server/cache/MTP/vision/reactive and independent retirement witnesses.
+  Routed source increment is implemented: IQ2 paired/fixed geometry,
+  Q2 residual/packed/scaled/half-storage and routed Q4_K/Q5_K/Q5_1/Q8_0 bodies
+  use owned HIP, with C17 format/tile/grid/compaction policy.10,863 host-only
+  actual-dispatch/original comparisons and eight normal/sanitizer checks pass;
+  provider r16 and both products build, eight common symbols resolve and
+  selected old numerical definitions are absent (peak90.5 C). All68 protected
+  paths are unchanged. [Routed preparation receipt](validation/refactor-qwen-routed-preparation-2026-10-16.json).
+  Final E GPU bits/tails/routes/graphs,
+  original bench/server/feature witnesses and unchanged performance guard remain
+  pending. This does not close actual-path catalog or model/root retirement.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -663,7 +678,7 @@ focused checks, original-model qualification and merge status remain distinct.
   | --- | --- | --- |
   | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Scratch arena/container lifetime and final model-root matrix retirement | SmallGemm, activation/Q8 staging, selected Q8/F16 projections, Q8 vector/Q8_1 quantization and matrix resource/cache are owned; preserve remaining piece/tail launches and replace legacy destructor release with checked root retirement. |
   | `GatedDense`, `HcMix`, `Combine` | Remaining fused gate/up and HC norm/inject/writeback launch/state paths | Selected Q8 pair/down and F16 HC mix/inject numerical bodies are owned; preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
-  | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
+  | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | Owned routed IQ2/Q2/Q4/Q5/Q8 kernels and C17 launch/compaction contracts prepared; remaining MMQ/route hints, final GPU/model qualification and root ownership | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
   | `Attention` | Owned prep/indexer/scalar/WMMA source and C17 launch plans prepared; final arithmetic/graph/model qualification and root scratch ownership remain | Preserve mask order, positions, tail/split, selected WMMA and KV precision; no algorithm change. |
   | `LinearAttention`, `PleFetch`, `Ple`, `WaitPle` | Owned recurrent/PLE numerical source and C17 plans prepared; final GPU/state/graph/model qualification and root ownership remain | Preserve recurrent state, row loans, cancellation, event/wait and rollback order. |
   | `ForwardBody`, `MtpBody`, `MtpHead`, snapshot/rollback methods | Model topology, graph/session/state ownership | C17 owns scheduling/bindings; preserve graph validity and MTP/vision/state behavior under6.2/6.3. |

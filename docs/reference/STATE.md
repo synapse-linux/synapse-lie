@@ -953,3 +953,17 @@ allocation, cancellation and reactive output loans remain with their current
 owners. No KV codec, scheduling, cache retention or snapshot policy changes.
 CPU/source/link checks pass; numerical rollback/graph and original-model feature
 acceptance waits for final E qualification.
+
+
+## Routed extraction candidate views — October 16, 2026
+
+Routed bindings borrow compact expert buckets, token/slot maps, input/scale
+planes and original output storage. C17 launch plans contain no device pointer,
+mutable route count, state checkpoint or owning allocation. Compaction retains
+16-row padding, original atomic assignment order and -1 padding initialization.
+Actual IDs/counts remain device data governed by the model binding contract;
+no host readback or synchronization is added. The owned IQ2 magnitude/sign
+codebooks retain original bits; no weight file, persistent codec or cache
+identity changes. Output consumers/graphs retain all views until completion.
+Scratch/route/model-root allocation and reactive cancellation/output ownership
+remain with existing owners pending final C17 root transfer and qualification.

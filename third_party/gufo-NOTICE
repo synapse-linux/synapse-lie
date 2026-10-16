@@ -7,6 +7,15 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- The owned routed IQ2/Q2/Q4/Q5/Q8 numerical bodies in
+  kernels/hip/qwen_flash/routed.hpp preserve independently pinned Gufo f783fedb
+  and the selected LIE numerical recipe. The used IQ2 sign table is copied
+  exactly from that pin's ggml-common.h, with the full ggml MIT notice embedded
+  in iq2_signs.hpp. The existing lossless half-byte codebook is unchanged.
+  C17 qwen_routed.c owns original format/tile/grid/compaction selection; no
+  original encoding, reduction, rounding, LDS layout or algorithm is changed.
+  Source/provenance/qualification status is in qwen-routed-port.json. Local
+  CPU/source/build checks are not GPU numerical or model qualification.
 - The selected Q8 vector/matrix/HC bodies and shared Q8_1 row quantizer in
   kernels/hip/qwen_flash/vector.hip and vector_math.hpp follow the retained
   Gufo f783fedb HIP adaptation of ggml-org/llama.cpp
