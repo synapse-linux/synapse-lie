@@ -3255,3 +3255,36 @@ A compiler-only witness compares45 original/owned fragment size/alignment
 pairs and instantiates both integer MMA paths. Standalone strict compilation
 checks macro restoration. Source/compile checks do not establish execution,
 numerical parity, GPU fault handling or performance.
+
+## Shared quantized numerical support — October 16, 2026
+
+The private C++20/HIP numerical layer shares encoded layouts/codebooks,
+packed-word dots, MMQ activation quantization, reductions/scalar helpers and
+compiled format traits. Upstream model/context objects do not enter these
+owned headers or the C17 contracts. Private aliases retain the existing
+numerical callers. Layout-only users include `quantized_formats.hpp`; codebook
+users include `quantized_codebooks.hpp`. The27 declarations and11 tables
+retain their original representation/bytes; this is not format admission.
+`mmq_quantizer.hpp` retains the144-byte activation block, four-byte alignment
+and16-byte values offset, including D4, DS4 and D2S6 union representations.
+The original quantizer loads, padding, IDs, wave reductions and rounding remain.
+
+`lie/quantized_geometry.h` provides the23 compiled trait geometries as a C17
+value contract: storage ID, values per block, decoded ratio and packed words.
+F16 uses words0; its private C++ trait retains the original absence of `qi`.
+Geometry availability does not alter tensor-role, format, phase or shape
+admission. `lie/fast_division.h` provides an inline host metadata operation over
+three uint32 fields: multiplier, shift and divisor. Zero or oversized divisors
+and null output refuse without changing output. The original calculation is
+retained, including shift32 for large divisors. This does not qualify device
+division across the full uint32 domain; kernel callers keep their original
+admission. HIP uint3 construction stays inside the adapter. No allocation,
+GPU call, wait, global mutable state, serialized state or metric is introduced.
+
+Common HIP helpers preserve original arithmetic, reductions, half products and
+barriers. The half2 block-max overload is forward-declared before its policy,
+fixing a pre-existing C++ lookup failure without changing the reduction body.
+Architecture definitions share one include body; each owner preserves/restores
+its macro scope. Original-source/compiler comparisons and focused C17/C++
+metadata/sanitizer checks establish only their recorded scope. Final E GPU
+arithmetic, graph, model-feature, fault/lifetime and performance gates remain.

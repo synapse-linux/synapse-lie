@@ -95,6 +95,10 @@ Final numerical and graph acceptance remains pending.
 Encoded HIP weight layouts and codebooks now also have shared owners. Qwen and
 GLM use the same declarations and table bytes through private aliases; no
 additional model format is admitted by this refactoring.
+Common HIP reductions/scalar helpers and23 compiled format geometries now also
+have shared owners. C17 prepares constant-division metadata; HIP types remain
+inside the adapter. Source/compiler/host checks pass; final E GPU/model and
+performance acceptance remains pending.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

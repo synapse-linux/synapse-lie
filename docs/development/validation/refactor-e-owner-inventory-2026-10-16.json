@@ -111,6 +111,16 @@
         "preparation_receipt": "docs/development/validation/refactor-quantized-formats-preparation-2026-10-16.json",
         "scope": "Qwen/GLM MMQ private bindings and existing owned Q8/MMVQ layout/table imports; no new format admission",
         "gpu_qualified": false
+      },
+      "shared_quantized_support_contract": {
+        "support_path": "kernels/hip/quantized_support.hpp",
+        "support_sha256": "c25504feb66fb783e642ff06796a6a3690c8104008c9977e42eed3c1633d75cf",
+        "geometry_path": "include/lie/quantized_geometry.h",
+        "geometry_sha256": "ab9cdf148bf0d11c834df8aa57b024d6604ef2a3d4cd33ffb93bf7be0886fc36",
+        "host_division_path": "include/lie/fast_division.h",
+        "host_division_sha256": "ca564db4f72e1f8f3cbe9eea40bdf5da8680f7991f852c8138cd162ed8100874",
+        "preparation_receipt": "docs/development/validation/refactor-quantized-support-preparation-2026-10-16.json",
+        "gpu_qualified": false
       }
     },
     {
@@ -188,6 +198,16 @@
         "codebooks_sha256": "478f2e93a84a6cb220a46c77c109923cf16089943af3c5ce41702b90ac00dc98",
         "preparation_receipt": "docs/development/validation/refactor-quantized-formats-preparation-2026-10-16.json",
         "scope": "Qwen/GLM MMQ private bindings and existing owned Q8/MMVQ layout/table imports; no new format admission",
+        "gpu_qualified": false
+      },
+      "shared_quantized_support_contract": {
+        "support_path": "kernels/hip/quantized_support.hpp",
+        "support_sha256": "c25504feb66fb783e642ff06796a6a3690c8104008c9977e42eed3c1633d75cf",
+        "geometry_path": "include/lie/quantized_geometry.h",
+        "geometry_sha256": "ab9cdf148bf0d11c834df8aa57b024d6604ef2a3d4cd33ffb93bf7be0886fc36",
+        "host_division_path": "include/lie/fast_division.h",
+        "host_division_sha256": "ca564db4f72e1f8f3cbe9eea40bdf5da8680f7991f852c8138cd162ed8100874",
+        "preparation_receipt": "docs/development/validation/refactor-quantized-support-preparation-2026-10-16.json",
         "gpu_qualified": false
       }
     },

@@ -751,6 +751,21 @@ focused checks, original-model qualification and merge status remain distinct.
   emitted. The initial offline instruction-parser failure is preserved.
   GPU arithmetic/graph/model/performance acceptance remains pending.
   [Encoded-format preparation receipt](validation/refactor-quantized-formats-preparation-2026-10-16.json).
+  Common HIP reduction/scalar/division/alibi support and23 compiled format
+  geometries now have shared owners. Existing matrix copy/physical-warp/error
+  helpers and packed dots are reused. C17 owns the host reciprocal metadata
+  calculation; the thin adapter keeps HIP uint3 and original rejection checks.
+  69 compiler trait checks and131,167 original/C17/C++ metadata cases pass,
+  with one new normal and ASan/UBSan test. A pre-existing half2 block-max lookup
+  failure is preserved in both original and copied-source diagnostics; a
+  forward declaration fixes visibility without changing the reduction body.
+  The original also fails in Release; the owned strict compile passes.
+  A missing GLM C17 include path was corrected after a retained build failure;
+  Qwen/GLM bench/server, three actual compiler dependency graphs, unchanged
+  numerical profile/protected68 paths/historical build and source audits pass
+  (peak87.125 C). The pinned GLM15-file source cache remains unchanged; only
+  a generated common/prelude copy differs. No GPU/model/performance run.
+  [Shared-support preparation receipt](validation/refactor-quantized-support-preparation-2026-10-16.json).
   The old pool/context and MMQ numerical templates
   remain implementation work; moving their host policy does not retire them.
   Remaining: enumerate each reached Qwen operator and its upstream type/state

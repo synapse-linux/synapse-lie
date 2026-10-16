@@ -33,7 +33,10 @@ def main():
         if name=='no_device_code':part='[[noreturn]]\n'+part
         assert hashlib.sha256(part.encode()).hexdigest()==digest and part in owned,name
     vendor=(ref/'vendors/hip.h').read_text();part=vendor[vendor.index('#if defined(__gfx900__)'):vendor.index('#ifndef __has_builtin')]
-    assert hashlib.sha256(part.encode()).hexdigest()==p['architecture_block_sha256'] and part in owned
+    assert hashlib.sha256(part.encode()).hexdigest()==p['architecture_block_sha256']
+    architecture=(ROOT/p['architecture_owner']['path']).read_text()
+    assert hashlib.sha256(architecture.encode()).hexdigest()==p['architecture_owner']['sha256'] and part in architecture
+    assert '#include "architecture.inc"' in owned
     pushes=re.findall(r'#pragma push_macro\("(\w+)"\)',owned)
     pops=re.findall(r'#pragma pop_macro\("(\w+)"\)',owned)
     assert pushes==list(reversed(pops)) and len(pushes)==len(set(pushes))

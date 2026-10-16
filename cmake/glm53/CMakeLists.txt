@@ -528,6 +528,20 @@ if(LIE_GLM53_HIP)
       message(FATAL_ERROR "Selected Qwen numerical source differs: ${name}")
     endif()
   endforeach()
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  set(glm_quant_support_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/glm53-quant-support")
+  execute_process(COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tools/prepare-glm53-quant-support.py"
+    --source "${glm_qwen_port}"
+    --manifest "${LIE_ROOT}/config/glm53-qwen-quant-port.json"
+    --recipe "${LIE_ROOT}/adapters/gufo-state/quantized-support-owned-edits.json"
+    --support-manifest "${LIE_ROOT}/third_party/gufo/quantized-support-port.json"
+    --output "${glm_quant_support_overlay}"
+    RESULT_VARIABLE glm_quant_support_result ERROR_VARIABLE glm_quant_support_error)
+  if(NOT glm_quant_support_result EQUAL 0)
+    message(FATAL_ERROR "Shared GLM quantized support failed: ${glm_quant_support_error}")
+  endif()
+  set(glm_qwen_port "${glm_quant_support_overlay}")
   set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp" PROPERTIES LANGUAGE HIP)
   add_library(lie_glm53_qwen_quant STATIC "${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp")
   set(glm_packed_dot_source "${glm_qwen_port}/vecdotq.hpp")
@@ -561,12 +575,12 @@ if(LIE_GLM53_HIP)
     message(FATAL_ERROR "Shared packed-dot overlay failed: ${glm_packed_dot_error}")
   endif()
   target_include_directories(lie_glm53_qwen_quant SYSTEM BEFORE PRIVATE "${glm_packed_dot_overlay}")
-  target_include_directories(lie_glm53_qwen_quant PRIVATE "${LIE_ROOT}/kernels/hip" "${LIE_ROOT}/adapters/hip")
+  target_include_directories(lie_glm53_qwen_quant PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/kernels/hip" "${LIE_ROOT}/adapters/hip")
   target_compile_definitions(lie_glm53_qwen_quant PRIVATE
     LIE_GLM53_Q8_DECODE_ROWS2=$<BOOL:${LIE_GLM53_Q8_DECODE_ROWS2}>
     LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS=$<BOOL:${LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS}>
     LIE_GLM53_Q8_DECODE_TRIPLE_LONG=$<BOOL:${LIE_GLM53_Q8_DECODE_TRIPLE_LONG}>)
-  target_include_directories(lie_glm53_qwen_quant SYSTEM PRIVATE "${glm_qwen_port}")
+  target_include_directories(lie_glm53_qwen_quant SYSTEM PRIVATE "${glm_qwen_port}" "${LIE_ROOT}/kernels/hip")
   target_compile_options(lie_glm53_qwen_quant PRIVATE -Wno-unused-function)
   if(LIE_GLM53_Q8_PLACEMENT_FIXTURE)
     set_source_files_properties("${LIE_ROOT}/tests/glm53_q8_placement_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
@@ -674,7 +688,7 @@ if(LIE_GLM53_HIP)
     configure_file("${LIE_ROOT}/adapters/hip/mmq-quantizer-compat.inc"
       "${glm_mmq_quantizer_overlay}/quantize_mmq.inc" COPYONLY)
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_quantizer_overlay}")
-    target_include_directories(lie_glm53_qwen_mmq SYSTEM PRIVATE "${glm_mmq_port}" "${glm_qwen_port}")
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM PRIVATE "${glm_mmq_port}" "${glm_qwen_port}" "${LIE_ROOT}/kernels/hip")
     target_compile_options(lie_glm53_qwen_mmq PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_mmq PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_mmq)
@@ -692,7 +706,7 @@ if(LIE_GLM53_HIP)
     endforeach()
     set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_routed.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_library(lie_glm53_qwen_routed STATIC "${LIE_ROOT}/src/models/glm53/qwen_routed.hip.cpp")
-    target_include_directories(lie_glm53_qwen_routed SYSTEM PRIVATE "${glm_routed_port}" "${glm_qwen_port}")
+    target_include_directories(lie_glm53_qwen_routed SYSTEM PRIVATE "${glm_routed_port}" "${glm_qwen_port}" "${LIE_ROOT}/kernels/hip")
     target_compile_options(lie_glm53_qwen_routed PRIVATE -Wno-unused-function)
     target_compile_definitions(lie_glm53_qwen_routed PRIVATE
       LIE_GLM53_IQ2_LIVE_TILES_ENABLED=$<BOOL:${LIE_GLM53_IQ2_LIVE_TILES}>
@@ -728,7 +742,7 @@ if(LIE_GLM53_HIP)
       add_library(lie_glm53_qwen_routed_live STATIC
         "${LIE_ROOT}/src/models/glm53/qwen_routed_live.hip.cpp")
       target_include_directories(lie_glm53_qwen_routed_live SYSTEM PRIVATE
-        "${glm_routed_port}" "${glm_qwen_port}")
+        "${glm_routed_port}" "${glm_qwen_port}" "${LIE_ROOT}/kernels/hip")
       target_compile_options(lie_glm53_qwen_routed_live PRIVATE -Wno-unused-function)
       get_target_property(_glm53_routed_defs lie_glm53_qwen_routed COMPILE_DEFINITIONS)
       target_compile_definitions(lie_glm53_qwen_routed_live PRIVATE ${_glm53_routed_defs})

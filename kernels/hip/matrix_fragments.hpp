@@ -69,67 +69,7 @@ SOFTWARE.
 #pragma push_macro("GGML_UNUSED_VARS_10")
 #pragma push_macro("GGML_UNUSED_VARS_11")
 #pragma push_macro("GGML_UNUSED_VARS_12")
-#if defined(__gfx900__) || defined(__gfx906__)
-#define GCN5
-#endif
-
-#if defined(__gfx803__)
-#define GCN4
-#endif
-
-#if defined(GCN5) || defined(GCN4)
-#define GCN
-#endif
-
-#if defined(__gfx950__)
-#define CDNA4
-#endif
-
-#if defined(__gfx942__)
-#define CDNA3
-#endif
-
-#if defined(__gfx90a__)
-#define CDNA2
-#endif
-
-#if defined(__gfx908__)
-#define CDNA1
-#endif
-
-#if defined(CDNA4) || defined(CDNA3) || defined(CDNA2) || defined(CDNA1)
-#define CDNA
-#endif
-
-#if defined(__GFX12__)
-#define RDNA4
-#endif
-
-#if defined(__GFX11__)
-#define RDNA3
-#endif
-
-#if defined(__gfx1150__) || defined(__gfx1151__)
-#define RDNA3_5
-#endif
-
-#if defined(RDNA3) && !defined(RDNA3_5)
-#define RDNA3_0
-#endif
-
-#if defined(__gfx1030__) || defined(__gfx1031__) || defined(__gfx1032__) || defined(__gfx1033__) || \
-    defined(__gfx1034__) || defined(__gfx1035__) || defined(__gfx1036__) || defined(__gfx1037__)
-#define RDNA2
-#endif
-
-#if defined(__gfx1010__) || defined(__gfx1012__)
-#define RDNA1
-#endif
-
-#if defined(RDNA4) || defined(RDNA3) || defined(RDNA2) || defined(RDNA1)
-#define RDNA
-#endif
-
+#include "architecture.inc"
 
 #if defined(CDNA) && !defined(GGML_HIP_NO_MMQ_MFMA)
 #define AMD_MFMA_AVAILABLE

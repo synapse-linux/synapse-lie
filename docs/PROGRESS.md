@@ -18595,3 +18595,47 @@ No GPU/model/performance command ran. E remains open for remaining MMQ
 type-traits/helpers/wrappers/matrix templates, pool/context/model/session/graph
 root ownership, sampling/vision, obsolete-provider retirement and final gates.
 [Receipt](development/validation/refactor-quantized-formats-preparation-2026-10-16.json).
+
+## Phase E common numerical support preparation — October 16, 2026
+
+Qwen and GLM now share one HIP reduction/scalar/division/alibi module and one
+C17 compiled-format geometry contract feeding23 private GPU traits. Existing
+matrix copy/physical-warp/error helpers and signed packed dots are reused.
+The architecture macro block has one source owner, with each including header
+retaining its save/restore scope. Original half products, dot instructions,
+reductions, barriers and format/phase selection remain. Attention BlockSum and
+BlockMax keep their separate original implementation. C17 now prepares the
+host division multiplier/shift/divisor; HIP uint3 and existing rejection checks
+stay in the adapter. No model or context ownership is transferred by this slice.
+
+Source/macro/provenance audits and69 compiler-only original/owned trait checks
+pass. One focused normal and ASan/UBSan test compares131,167 original host
+metadata results with both C17 and C++ consumers, including boundary values and
+atomic refusal. This qualifies host metadata only; it does not prove device
+division over the entire uint32 range. LeakSanitizer is disabled under ptrace.
+Previous twelve normal/sanitizer host checks are reused only after confirming
+their unchanged bound C17 source hashes.
+
+An existing half2 block-max template fails lookup because its warp overload is
+declared after the policy. Original Debug and Release failures and the copied
+source failure are retained. A forward declaration, with the default argument
+removed from the later definition, fixes compilation and preserves the exact
+half2 reduction body/order; owned strict compilation passes with assertions
+enabled. The unused inactive FP4 scale parameter is only annotated. No GPU
+execution or fault qualification is inferred from these compiler checks.
+
+Provider r29 and all four Qwen/GLM bench/server products build. GLM's first
+product build failed because its quant decoder lacked the C17 include path;
+that exit1 and generated tree are retained. The corrected r2 product builds
+with unchanged profile bytes. A hash-verified15-file GLM numerical copy changes
+only common support and its global prelude; the pinned cache is untouched.
+Three real compiler dependency graphs resolve to the same owned support and
+common aliases. Protected68 pending paths and the historical approximately1570
+PP product retain their hashes. Peak CPU87.125 C; no GPU/model/performance run.
+
+E stays open for remaining format wrappers/MMQ matrix bodies, C17 pool/context
+and model/session/graph/root ownership, sampling/vision delegation, obsolete
+provider retirement and final numerical/feature/authoritative Q2 gates. The two
+initial local extraction failures are also preserved: enum IDs live behind a
+redirect header, and the actual trait count is23. Neither started a provider
+build or GPU workload. [Receipt](development/validation/refactor-quantized-support-preparation-2026-10-16.json).

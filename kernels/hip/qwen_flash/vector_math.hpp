@@ -28,6 +28,7 @@ SOFTWARE.
 #define LIE_HIP_QWEN_VECTOR_MATH_HPP
 #include "q8_math.hpp"
 #include "../packed_dot.hpp"
+#include "../quantized_support.hpp"
 #include <hip/hip_runtime.h>
 namespace lie::qwen_hip::vector_math {
 using block_q8_0=q8_math::Q8_0Block;
@@ -37,30 +38,15 @@ constexpr int QK8_0=32,QK8_1=32,QI8_0=8,VDR_Q8_0_Q8_1_MMVQ=2;
 using ::lie::hip_quantized::ggml_hip_dp4a;
 template<int width = 32>
 static __device__ __forceinline__ float warp_reduce_sum(float x) {
-#pragma unroll
-    for (int offset = width/2; offset > 0; offset >>= 1) {
-        x += __shfl_xor(x, offset, width);
-    }
-    return x;
+    return ::lie::hip_support::warp_reduce_sum<width>(x);
 }
 
 template<int width = 32>
 static __device__ __forceinline__ float warp_reduce_max(float x) {
-#pragma unroll
-    for (int offset = width/2; offset > 0; offset >>= 1) {
-        x = fmaxf(x, __shfl_xor(x, offset, width));
-    }
-    return x;
+    return ::lie::hip_support::warp_reduce_max<width>(x);
 }
 
-static __device__ __forceinline__ uint32_t fastdiv(uint32_t n, const uint3 fastdiv_values) {
-    // expects fastdiv_values to contain <mp, L, divisor> in <x, y, z>
-    // fastdiv_values.z is unused and optimized away by the compiler.
-    // Compute high 32 bits of n * mp
-    const uint32_t hi = __umulhi(n, fastdiv_values.x);
-    // add n, apply bit shift
-    return (hi + n) >> fastdiv_values.y;
-}
+using ::lie::hip_support::fastdiv;
 
 using ::lie::hip_quantized::get_int_b2;
 

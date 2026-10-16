@@ -25,5 +25,9 @@
   "declaration_changes": [
     "Unused arithmetic-free mma_block_scaled_fp4 accepts auto template tag instead of upstream model enum; body unchanged. No FP4 support claim.",
     "Mark the single WMMA get_i lane argument [[maybe_unused]]; its original body ignores that argument. No arithmetic or warning suppression change."
-  ]
+  ],
+  "architecture_owner": {
+    "path": "kernels/hip/architecture.inc",
+    "sha256": "bc95a7df1031e40ddc568cd632c8d7c7440c7ca8d93d27822cd10c0099687aba"
+  }
 }
