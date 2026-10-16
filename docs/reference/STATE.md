@@ -876,3 +876,18 @@ optional report no longer applies a separate modulo rule. The
 records the three resolved report failures, new EOS/invalid-record checks and
 unchanged native measurement/state code. No original-model or performance
 qualification is implied.
+
+## Matrix resource ownership — October 16, 2026
+
+The selected Qwen BLAS/Lt context and exact-shape plan cache now live in the
+C17 matrix runtime. Plans belong to the execution owner, not a request, KV
+checkpoint or persistent codec. Graphs borrow the plan's resources; the caller
+must retire those consumers before checked close. Failures retain unfinished
+resource storage for retry, with submissions disabled. Host metadata has
+explicit accounting; vendor-internal allocation bytes are not inferred.
+
+The current model adapter still uses explicit legacy destructor release after
+its existing device frees and before stream destruction. This preserves its
+old failure policy and does not close the final Model/Session lifetime debt.
+No new queue drain, persistent state format, KV policy, reactive loan or
+scheduling rule is introduced by the matrix ownership transfer.

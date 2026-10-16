@@ -3014,3 +3014,28 @@ uses `lie_qwen_device_rope_default`. The transitional DeviceRope is an alias of
 this view, with the same field layout. Device position/frequency/scale helpers
 have one owned definition with unchanged arithmetic. This does not retire
 vision preparation, persistent state codecs, or Gufo Model/Session lifetime.
+
+`lie/matrix_runtime.h` is the C17 owner for exact-shape matrix plans and their
+vendor resource storage. ABI1 options specify the allocator pair and optional
+host metadata budget; zero preserves the existing unbounded cache. The budget
+counts owner/context/node/plan storage, not opaque library allocations. Keys
+contain variant, canonical storage and exact m/n/k. There is no bucket,
+eviction, timing search, new GPU synchronization or worker. Calls and vendor
+callbacks belong to the creator thread; callback reentry and another owner are
+refused. A failed vendor open publishes a closable partial owner; an earlier
+allocation failure leaves the output unchanged.
+
+`lie/qwen_blas.h` retains the selected F32 hipBLAS, F16/BF16 zero-workspace Lt,
+raw-half router/HC and HC BK256 predicates. Library plans retain T/N operands,
+F32 computation/output and the first usable of16 heuristic candidates. The
+HC shape bypasses Lt exactly as before. `lie/hip_qwen_matrix.h` keeps all vendor
+types private to the C++20 bridge; the fixed HC body is owned HIP. Callers
+supply borrowed operands/stream and retire graphs/queued users before close.
+
+Checked close clears only released resources and retains failed storage for
+retry; further execution is refused once closing starts. The explicitly named
+`release_legacy` bridge preserves the transitional Executor destructor's old
+failure policy, returning the failure while dropping host storage. It is not
+checked retirement or fault qualification and must disappear with final C17
+model-root ownership. Shared `lie/status.h` extracts the existing status/error
+layout without changing codes or ABI. Bench and server use this same owner.

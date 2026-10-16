@@ -1,0 +1,72 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "C17 exact-shape matrix resource/cache ownership, private vendor bridge and preserved HC BK256 numerical body",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "#include \"lie/hip_qwen_f16_projection.h\"",
+      "new": "#include \"lie/hip_qwen_f16_projection.h\"\n#include \"lie/hip_qwen_matrix.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "#include \"q2_hc_down_bk256.inc\"",
+      "new": "bool HcDownBk256F16Gemm(const void* w, const __half* x, float* out,\n                        std::size_t batch, std::size_t m, std::size_t k,\n                        hipStream_t stream) {\n  return lie_hip_qwen_hc_down_bk256_f16(w,x,out,batch,m,k,stream);\n}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#include <hipblas/hipblas.h>",
+      "new": "#include \"lie/hip_qwen_matrix.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#include \"src/models/qwen38_flash_next/kernels/rocm/blaslt.hpp\"",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  hipblasHandle_t blas_{nullptr};\n  std::unique_ptr<BlasLt> blaslt_;",
+      "new": "  lie_matrix_runtime* matrix_{nullptr};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (blas_ != nullptr) {\n    (void)hipblasDestroy(blas_);\n  }",
+      "new": "  if (matrix_ != nullptr) {\n    // Preserve the old destructor failure policy until the final model root\n    // has checked C17 retirement. The normal C17 close API retains failures.\n    (void)lie_matrix_runtime_release_legacy(&matrix_, nullptr);\n  }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (hipblasCreate(&e->blas_) != HIPBLAS_STATUS_SUCCESS ||\n      hipblasSetStream(e->blas_, e->stream_) != HIPBLAS_STATUS_SUCCESS) {\n    AssignError(error_msg, \"hipblasCreate failed\");\n    return nullptr;\n  }\n  const Config& c = model.config();\n  const std::size_t T = e->options_.max_batch;\n  e->blaslt_ = BlasLt::Create(e->stream_, error_msg);\n  if (e->blaslt_ == nullptr) {\n    return nullptr;\n  }\n",
+      "new": "  const lie_matrix_runtime_options matrix_options{LIE_MATRIX_RUNTIME_ABI,sizeof(lie_matrix_runtime_options),0,{}};\n  lie_error matrix_error{};\n  if (lie_hip_qwen_matrix_open(e->stream_, &matrix_options, &e->matrix_, &matrix_error) != LIE_OK) {\n    AssignError(error_msg, matrix_error.message);\n    return nullptr;\n  }\n  const Config& c = model.config();\n  const std::size_t T = e->options_.max_batch;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (route == LIE_QWEN_DENSE_F32_BLAS) {\n    const float alpha = 1.0F;\n    const float beta = 0.0F;\n    if (hipblasSgemm(blas_, HIPBLAS_OP_T, HIPBLAS_OP_N, m, n, k, &alpha,\n                     static_cast<const float*>(w.data), k, x, k, &beta, out,\n                     m) != HIPBLAS_STATUS_SUCCESS) {\n      AssignError(error_msg, \"hipBLAS GEMM failed\");\n      return false;\n    }\n    observed(route);\n    return true;\n  }\n",
+      "new": "  if (route == LIE_QWEN_DENSE_F32_BLAS) {\n    lie_matrix_plan plan{};lie_error detail{};\n    if (lie_qwen_blas_plan_make(0,m,n,k,&plan,&detail)!=LIE_OK ||\n        lie_matrix_runtime_execute(matrix_,&plan,w.data,x,out,&detail)!=LIE_OK) {\n      AssignError(error_msg,detail.message);return false;\n    }\n    observed(route);return true;\n  }\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const hipDataType type = bf16 ? HIP_R_16BF : HIP_R_16F;",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool ok = blaslt_->Gemm(w.data, s_.x_half, out, type, m, n, k, error_msg);",
+      "new": "  lie_matrix_plan plan{};lie_error detail{};\n  const bool ok = lie_qwen_blas_plan_make(bf16?30u:1u,m,n,k,&plan,&detail)==LIE_OK &&\n      lie_matrix_runtime_execute(matrix_,&plan,w.data,s_.x_half,out,&detail)==LIE_OK;\n  if (!ok) AssignError(error_msg,detail.message);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/CMakeLists.txt",
+      "old": "    ${QFN_ROCM_DIR}/blaslt.cpp\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/blaslt.hpp",
+      "old": "#ifndef GUFO_MODELS_QWEN38_FLASH_NEXT_KERNELS_ROCM_BLASLT_HPP_\n#define GUFO_MODELS_QWEN38_FLASH_NEXT_KERNELS_ROCM_BLASLT_HPP_\n\n#include <hip/hip_runtime.h>\n#include <hipblaslt/hipblaslt.h>\n\n#include <array>\n#include <cstddef>\n#include <cstdint>\n#include <map>\n#include <memory>\n#include <string>\n\nnamespace gufo::models::qwen38_flash_next::rocm {\n\n/// Dense 16-bit projections with F32 accumulation and output. Plans depend\n/// only on tensor geometry and the pinned HIP library, never runtime timing.\nclass BlasLt {\npublic:\n  ~BlasLt();\n  BlasLt(const BlasLt&) = delete;\n  BlasLt& operator=(const BlasLt&) = delete;\n\n  [[nodiscard]] static std::unique_ptr<BlasLt> Create(hipStream_t stream,\n                                                      std::string* error_msg);\n\n  /// Row-major out[n][m] = input[n][k] * weights[m][k]^T.\n  [[nodiscard]] bool Gemm(const void* weights, const void* input, float* out,\n                          hipDataType type, int m, int n, int k,\n                          std::string* error_msg);\n\nprivate:\n  BlasLt() = default;\n\n  struct Plan;\n  std::unique_ptr<Plan> MakePlan(hipDataType type, int m, int n, int k,\n                                 std::string* error_msg) const;\n\n  hipblasLtHandle_t handle_{nullptr};\n  hipStream_t stream_{nullptr};\n  std::map<std::array<int, 4>, std::unique_ptr<Plan>> plans_;\n};\n\n}  // namespace gufo::models::qwen38_flash_next::rocm\n\n#endif  // GUFO_MODELS_QWEN38_FLASH_NEXT_KERNELS_ROCM_BLASLT_HPP_\n",
+      "new": "// SPDX-License-Identifier: MIT\n// Selected matrix resource/cache ownership is in LIE C17 matrix_runtime.\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/blaslt.cpp",
+      "old": "#include \"src/models/qwen38_flash_next/kernels/rocm/blaslt.hpp\"\n\n#include <array>\n#include <hipblaslt/hipblaslt-ext.hpp>\n\n#include \"src/models/qwen38_flash_next/kernels/rocm/kernels.hpp\"\n\nnamespace gufo::models::qwen38_flash_next::rocm {\nnamespace {\n\nvoid AssignError(std::string* error, const char* message) {\n  if (error != nullptr) {\n    *error = message;\n  }\n}\n\n}  // namespace\n\nstruct BlasLt::Plan {\n  hipblasLtMatmulDesc_t operation{nullptr};\n  hipblasLtMatrixLayout_t weights{nullptr};\n  hipblasLtMatrixLayout_t input{nullptr};\n  hipblasLtMatrixLayout_t output{nullptr};\n  hipblasLtMatmulAlgo_t algorithm{};\n\n  ~Plan() {\n    if (output != nullptr)\n      (void)hipblasLtMatrixLayoutDestroy(output);\n    if (input != nullptr)\n      (void)hipblasLtMatrixLayoutDestroy(input);\n    if (weights != nullptr)\n      (void)hipblasLtMatrixLayoutDestroy(weights);\n    if (operation != nullptr)\n      (void)hipblasLtMatmulDescDestroy(operation);\n  }\n};\n\nBlasLt::~BlasLt() {\n  plans_.clear();\n  if (handle_ != nullptr) {\n    (void)hipblasLtDestroy(handle_);\n  }\n}\n\nstd::unique_ptr<BlasLt> BlasLt::Create(hipStream_t stream, std::string* error) {\n  std::unique_ptr<BlasLt> blas(new BlasLt());\n  blas->stream_ = stream;\n  if (hipblasLtCreate(&blas->handle_) != HIPBLAS_STATUS_SUCCESS) {\n    AssignError(error, \"hipblasLtCreate failed\");\n    return nullptr;\n  }\n  return blas;\n}\n\nstd::unique_ptr<BlasLt::Plan> BlasLt::MakePlan(hipDataType type, int m, int n,\n                                               int k,\n                                               std::string* error) const {\n  auto p = std::make_unique<Plan>();\n  const hipblasOperation_t transpose = HIPBLAS_OP_T;\n  const hipblasOperation_t normal = HIPBLAS_OP_N;\n  if (hipblasLtMatmulDescCreate(&p->operation, HIPBLAS_COMPUTE_32F,\n                                HIP_R_32F) != HIPBLAS_STATUS_SUCCESS ||\n      hipblasLtMatmulDescSetAttribute(\n          p->operation, HIPBLASLT_MATMUL_DESC_TRANSA, &transpose,\n          sizeof(transpose)) != HIPBLAS_STATUS_SUCCESS ||\n      hipblasLtMatmulDescSetAttribute(\n          p->operation, HIPBLASLT_MATMUL_DESC_TRANSB, &normal,\n          sizeof(normal)) != HIPBLAS_STATUS_SUCCESS ||\n      hipblasLtMatrixLayoutCreate(&p->weights, type, k, m, k) !=\n          HIPBLAS_STATUS_SUCCESS ||\n      hipblasLtMatrixLayoutCreate(&p->input, type, k, n, k) !=\n          HIPBLAS_STATUS_SUCCESS ||\n      hipblasLtMatrixLayoutCreate(&p->output, HIP_R_32F, m, n, m) !=\n          HIPBLAS_STATUS_SUCCESS) {\n    AssignError(error, \"hipBLASLt descriptor creation failed\");\n    return nullptr;\n  }\n\n  const float one = 1.0F;\n  const float zero = 0.0F;\n  // Isolated performance exploration from the synthetic .157 sweep.\n  // The unchanged F16 values use a different accumulation order; numerical\n  // failures are retained. No live search, workspace or global tuning cache.\n  const int preferred =\n      type == HIP_R_16F && m == 320 && n >= 96 && n <= 2048 && k == 10240 ? 7526\n                                                                          : -1;\n  const auto usable = [&](hipblasLtMatmulAlgo_t& algorithm) {\n    std::size_t workspace = 0;\n    return hipblaslt_ext::matmulIsAlgoSupported(\n               handle_, p->operation, &one, p->weights, p->input, &zero,\n               p->output, p->output, algorithm,\n               workspace) == HIPBLAS_STATUS_SUCCESS &&\n           workspace == 0;\n  };\n\n  // Initialize the solution library and keep a deterministic fallback for\n  // other tensor geometries. No trial GEMMs run on model activations.\n  hipblasLtMatmulPreference_t preference = nullptr;\n  if (hipblasLtMatmulPreferenceCreate(&preference) != HIPBLAS_STATUS_SUCCESS) {\n    AssignError(error, \"hipBLASLt preference creation failed\");\n    return nullptr;\n  }\n  constexpr std::size_t workspace = 0;\n  (void)hipblasLtMatmulPreferenceSetAttribute(\n      preference, HIPBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES, &workspace,\n      sizeof(workspace));\n  std::array<hipblasLtMatmulHeuristicResult_t, 16> candidates{};\n  int count = 0;\n  const auto status = hipblasLtMatmulAlgoGetHeuristic(\n      handle_, p->operation, p->weights, p->input, p->output, p->output,\n      preference, candidates.size(), candidates.data(), &count);\n  (void)hipblasLtMatmulPreferenceDestroy(preference);\n\n  if (status == HIPBLAS_STATUS_SUCCESS) {\n    for (int i = 0; i < count; ++i) {\n      if (candidates[i].state == HIPBLAS_STATUS_SUCCESS &&\n          candidates[i].workspaceSize == 0 && usable(candidates[i].algo)) {\n        if (preferred >= 0 &&\n            hipblaslt_ext::getIndexFromAlgo(candidates[i].algo) != preferred)\n          continue;\n        p->algorithm = candidates[i].algo;\n        return p;\n      }\n    }\n  }\n  AssignError(error, \"no workspace-free hipBLASLt kernel for the GEMM shape\");\n  return nullptr;\n}\n\nbool BlasLt::Gemm(const void* weights, const void* input, float* out,\n                  hipDataType type, int m, int n, int k, std::string* error) {\n  if (m <= 0 || n <= 0 || k <= 0) {\n    AssignError(error, \"hipBLASLt dimensions must be positive\");\n    return false;\n  }\n  // Isolated candidate replaces only original-F16 HC down; all other plans\n  // stay.\n  if (type == HIP_R_16F && m == 320 && n >= 96 && n <= 2048 && k == 10240)\n    return HcDownBk256F16Gemm(weights, static_cast<const __half*>(input), out,\n                              n, m, k, stream_);\n  // Library edge tiles change the accumulation order when the same token\n  // moves within a batch. Router and recurrent-gate errors then amplify across\n  // layers. Keep one K reduction for every row and prefill chunk size.\n  const bool hc_library_down =\n      type == HIP_R_16F && m == 320 && n >= 96 && n <= 2048 && k == 10240;\n  const bool hc_half = !hc_library_down && n >= 96 &&\n                       ((m == 320 && k == 10240) || (m == 10240 && k == 320));\n  if (type == HIP_R_16F && ((k == 2560 && (m == 96 || m == 513)) || hc_half)) {\n    return UnquantizedF16Gemm(weights, static_cast<const __half*>(input), out,\n                              n, m, k, stream_);\n  }\n  // Exact dimensions prevent the first ragged request from determining\n  // which kernel later requests in the same size bucket receive.\n  const std::array<int, 4> key{static_cast<int>(type), m, n, k};\n  auto& p = plans_[key];\n  if (!p) {\n    p = MakePlan(type, m, n, k, error);\n    if (!p) {\n      return false;\n    }\n  }\n  const float one = 1.0F;\n  const float zero = 0.0F;\n  if (hipblasLtMatmul(handle_, p->operation, &one, weights, p->weights, input,\n                      p->input, &zero, out, p->output, out, p->output,\n                      &p->algorithm, nullptr, 0,\n                      stream_) != HIPBLAS_STATUS_SUCCESS) {\n    AssignError(error, \"hipBLASLt GEMM failed\");\n    return false;\n  }\n  return true;\n}\n\n}  // namespace gufo::models::qwen38_flash_next::rocm\n",
+      "new": "// SPDX-License-Identifier: MIT\n// Selected matrix resource/cache ownership is in LIE C17 matrix_runtime.\n"
+    }
+  ]
+}

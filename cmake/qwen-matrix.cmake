@@ -2,8 +2,8 @@
 include_guard(GLOBAL)
 # One feature source owner shared by the product and transitional provider.
 set(LIE_QWEN_MATRIX_BINDING_SOURCES src/models/qwen_matrix.c)
-set(LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_dense.c src/models/qwen_kernel_plan.c src/models/qwen_stage.c src/models/qwen_gemm.c src/models/qwen_f16_projection.c)
-set(LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_matrix.h include/lie/qwen_stage.h include/lie/qwen_gemm.h include/lie/qwen_f16_projection.h include/lie/qwen_device_rope.h
+set(LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_dense.c src/models/qwen_kernel_plan.c src/models/qwen_stage.c src/models/qwen_gemm.c src/models/qwen_f16_projection.c src/models/qwen_blas.c src/matrix_runtime.c)
+set(LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_matrix.h include/lie/qwen_stage.h include/lie/qwen_gemm.h include/lie/qwen_f16_projection.h include/lie/qwen_device_rope.h include/lie/qwen_blas.h include/lie/matrix_runtime.h include/lie/status.h
   adapters/gufo_matrix_observer.hpp adapters/gufo_matrix_plan.hpp)
 set(LIE_QWEN_DISPATCH_RECEIPT_FILES src/dispatch.c include/lie/dispatch.h
   ${LIE_QWEN_MATRIX_BINDING_SOURCES} ${LIE_QWEN_DENSE_POLICY_SOURCES}
@@ -11,19 +11,23 @@ set(LIE_QWEN_DISPATCH_RECEIPT_FILES src/dispatch.c include/lie/dispatch.h
   cmake/qwen-matrix.cmake adapters/gufo-state/matrix-plan-edits.json)
 set(LIE_QWEN_NUMERICAL_SOURCES kernels/hip/qwen_flash/small.hip kernels/hip/qwen_flash/activations.hip
   kernels/hip/qwen_flash/q8_stage.hip kernels/hip/qwen_flash/q8_gemm.hip
-  kernels/hip/qwen_flash/q8_wave64.hip kernels/hip/qwen_flash/f16_projection.hip)
+  kernels/hip/qwen_flash/q8_wave64.hip kernels/hip/qwen_flash/f16_projection.hip kernels/hip/qwen_flash/hc_down_f16.hip)
 set(LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/scalar.hpp
   include/lie/hip_qwen_small.h include/lie/hip_qwen_activations.h
   include/lie/hip_qwen_q8_stage.h kernels/hip/qwen_flash/q8_layout.hpp
   include/lie/hip_qwen_q8_gemm.h kernels/hip/qwen_flash/q8_math.hpp kernels/hip/qwen_flash/q8_wave64.hpp
   include/lie/hip_qwen_f16_projection.h kernels/hip/qwen_flash/f16_math.hpp
-  kernels/hip/qwen_flash/hc_mix_epilogue.hpp kernels/hip/qwen_flash/rope.hpp)
+  kernels/hip/qwen_flash/hc_mix_epilogue.hpp kernels/hip/qwen_flash/rope.hpp include/lie/hip_qwen_matrix.h
+  kernels/hip/qwen_flash/matrix_runtime.cpp)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
   ${LIE_QWEN_NUMERICAL_CONTRACT_FILES} adapters/gufo-state/small-gemm-owned-edits.json
   third_party/gufo/qwen-small-port.json adapters/gufo-state/activations-owned-edits.json
   third_party/gufo/qwen-activations-port.json adapters/gufo-state/q8-stage-owned-edits.json
   third_party/gufo/qwen-q8-stage-port.json adapters/gufo-state/q8-gemm-owned-edits.json
   third_party/gufo/qwen-q8-gemm-port.json adapters/gufo-state/f16-projection-owned-edits.json
-  third_party/gufo/qwen-f16-projection-port.json)
+  third_party/gufo/qwen-f16-projection-port.json adapters/gufo-state/matrix-runtime-owned-edits.json
+  third_party/gufo/qwen-matrix-runtime-port.json)
 
 set(LIE_QWEN_WAVE64_NUMERICAL_SOURCES kernels/hip/qwen_flash/q8_wave64.hip)
+
+set(LIE_QWEN_VENDOR_SOURCES kernels/hip/qwen_flash/matrix_runtime.cpp)

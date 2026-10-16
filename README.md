@@ -32,14 +32,17 @@ model executor still have transitional ownership.
 The selected dense Q8 WMMA, HC down and shared gate/up kernels also use owned
 HIP source and a C17 launch plan.114 GPU cases with171 exact-bit reports and
 an original bench/HTTP C1/C2/reactive witness pass, including a1025-token C1
-comparison. F16/BLAS and the remaining operator/model owners stay in phase E;
+comparison. The remaining operator/model owners stay in phase E;
 these functional checks establish no throughput or broad quality result.
 The shared F16 ordinary/fused projection template and its HC/SSM/RoPE
 helpers now use owned HIP and a C17 geometry/device-view contract.150-case
 GPU qualification and original bench/server C1/C2/reactive witnesses pass.
 The preserved failed first fixture led to distinct HC projection/inject thread
-counts. BLAS/Lt handles/cache, fixed HC BK256 and full model ownership remain
-open; numerical RoPE checks do not qualify the complete vision pipeline.
+counts. BLAS/Lt handles and the exact-shape plan cache now use a common C17
+resource owner and a private ROCm bridge; the fixed HC BK256 body is owned HIP.
+Checked close retains failed resources for retry. Final model-root ownership
+and its legacy destructor failure policy remain open; numerical RoPE checks
+do not qualify the complete vision pipeline.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

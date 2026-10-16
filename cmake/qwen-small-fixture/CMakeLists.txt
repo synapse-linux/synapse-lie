@@ -85,3 +85,7 @@ set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/q8_wave64.hip" P
   LANGUAGE HIP COMPILE_OPTIONS "-mwavefrontsize64")
 lie_qwen_extraction_fixture(qwen-f16-projection-fixture tests/hip/qwen_f16_projection_fixture.cpp kernels/hip/qwen_flash/f16_projection.hip)
 target_sources(qwen-f16-projection-fixture PRIVATE "${LIE_ROOT}/src/models/qwen_f16_projection.c" "${LIE_ROOT}/src/models/qwen_stage.c")
+lie_qwen_extraction_fixture(qwen-matrix-runtime-fixture tests/hip/qwen_matrix_runtime_fixture.cpp kernels/hip/qwen_flash/hc_down_f16.hip)
+target_sources(qwen-matrix-runtime-fixture PRIVATE "${LIE_ROOT}/src/matrix_runtime.c"
+  "${LIE_ROOT}/src/models/qwen_blas.c" "${LIE_ROOT}/kernels/hip/qwen_flash/matrix_runtime.cpp"
+  "${LIE_ROOT}/src/models/qwen_f16_projection.c" "${LIE_ROOT}/kernels/hip/qwen_flash/f16_projection.hip")

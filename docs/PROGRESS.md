@@ -18010,3 +18010,49 @@ branch and ignored destructor results; no historical causal claim. Q8 vector,
 remaining fused/routed/recurrent/attention, Model/Session/vision and provider
 retirement remain open under the same nine ledger IDs. F stays deferred. No
 phase closure, develop merge or intermediate throughput benchmark.
+
+### Phase E C17 matrix resource/cache ownership — October16,2026
+
+The model-neutral C17 matrix runtime now owns context/plan storage, exact-shape
+AVL cache, host metadata accounting, creator-thread/reentry checks and checked
+partial close/retry. Qwen's C17 policy preserves F32 hipBLAS, F16/BF16 Lt,
+raw-half router/HC and fixed HC BK256 routes. The private C++20 bridge contains
+vendor types and library calls only. Owned HIP contains the unchanged HC body
+and selected launch. The old BlasLt class/translation unit is removed from the
+selected provider target; bench/server link the same seven owned symbols.
+Status/error declarations have one shared C header with unchanged values/layout.
+No precision, K ordering, heuristic/workspace/default, cache bucket/eviction,
+GPU synchronization, reactive scheduling or persistent state format changes.
+
+Six focused CTests pass normally and under ASan/UBSan (detect_leaks=0, no LSan
+claim). CPU fake resources cover1024 ascending cache entries/reverse hits,
+257 descending/shuffled entries, allocator/open/plan/close failures, failed-child
+ancestry/retry, bounded metadata, wrong-thread and reentry refusal. These are
+lifetime tests, not GPU fault qualification. The source audit binds the exact
+HC body and launch, six generated provider edits and unchanged status ABI;
+all68 protected pending paths remain unchanged. Full provider r8 and both
+products build. Initial Werror indentation failure and an audit-only Python
+syntax error remain preserved with actual exit1; corrected checks pass.
+
+Synthetic plan15beed6b passes all80 cases,120 exact-bit reports,40 graphs and
+155871096 compared bytes. F32/F16/BF16, Lt/raw-half/HC, changed replay operands
+and tails pass with zero library refusals. Strong9eebdbc8/releaseaf1cfff0,
+11-artifact collection, independent replay and two external scans pass.
+Original plan3aa0f311 passes saved/current bench/HTTP C1 physical31/output7,
+saved/current1025-token C1, native C2 physical30/full32 and reactive borrowed
+output/peer completion/cancel retirement. Eight model processes/eleven jobs
+include one deliberate cancellation; catalog remains40 entries/fingerprint
+13f672fdcf0eb62d. Independent review/replay,48 collected hashes and external
+closure pass: strong17a410fb/release58a7086a. Own groups/KFD empty, private
+ports free and model metadata unchanged. No MTP/vision/task-quality/throughput
+claim or extra inference replay.
+
+[Matrix runtime receipt](development/validation/refactor-qwen-matrix-runtime-2026-10-16.json)
+records all boundaries. Final model-root teardown still invokes explicitly
+named legacy release, preserving its old failure policy; checked C17 close
+retains failures but is not yet the model's final root-close path. This remains
+6.2/0.1 debt, with no claim about historical close-error causality. Q8 vector,
+remaining fused/routed/recurrent/attention, tokenizer vision/sampling and full
+Model/Session/provider retirement remain open under the same nine E ledger
+IDs. F stays deferred. No phase completion/develop merge/intermediate throughput
+benchmark is claimed.

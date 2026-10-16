@@ -1,0 +1,30 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "control_variant_directory": ".deps/gufo-state-access-refactor-e-provider-r7-20261016",
+  "references": {
+    "src/models/qwen38_flash_next/kernels/rocm/q2_hc_down_bk256.inc": "0debfd173b0a0c81c346390171da2cac7951c6b46834ce4648745360a98323c3",
+    "src/models/qwen38_flash_next/kernels/rocm/blaslt.cpp": "919e43004787e6dd02e24a40cbae894af80ca215956acbc9750eaea0ab737625",
+    "src/models/qwen38_flash_next/kernels/rocm/blaslt.hpp": "9a5a14688189f938092b43bdc4aa03f1532307daa5add9d60c2063ebab09c657"
+  },
+  "hc_numerical_body_sha256": "05d3d251b14d794edafa55bc7bc92442b0aec2ff29de3c5548783256af93dcba",
+  "hc_source_notice": "Embedded MIT ggml/Aristo94 GSQHalo pin5fc881b114c1ea130f5df6a30a98be2f8d397de6 retained verbatim from the selected first-party recipe",
+  "library_policy": {
+    "compute": "F32",
+    "output": "F32",
+    "transpose": [
+      "T",
+      "N"
+    ],
+    "workspace": 0,
+    "candidates": 16,
+    "timing_search": false,
+    "exact_shape_cache": true
+  },
+  "status_at_import": {
+    "built": false,
+    "gpu_qualified": false,
+    "measured": false
+  },
+  "legacy_destructor_failure_policy_retirement": "Still open with final shared model-root ownership; checked C17 close is separate"
+}

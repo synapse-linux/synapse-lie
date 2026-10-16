@@ -377,6 +377,14 @@ focused checks, original-model qualification and merge status remain distinct.
   state handles and backend scratch to the function that acquires and retires
   each one. Replace stale owner names after extraction. Reuse the gate-4 audit
   and HTTP lifecycle table; record gaps rather than create a parallel inventory.
+  Matrix-owner mapping added in the current E slice: C17 `runtime_open`
+  acquires owner/context storage; `runtime_execute` acquires exact-shape nodes
+  and plan storage; private ROCm callbacks acquire descriptors/handles in that
+  storage. `runtime_close` releases successful children before context and
+  retains failed nodes/ancestry for retry. Streams and GPU operands stay borrowed
+  from Executor, which still supplies final graph/device retirement. Its
+  `release_legacy` destructor bridge remains an explicit6.2/0.1 debt; no new
+  global owner or silent failure quarantine is introduced.
 - **0a.1 — integration pending:** retain the selected GLM source identity and
   packages A–D without reapplying changes already on develop. List uncommitted
   work by file, dependency and gate; do not merge it just because it builds.
@@ -570,11 +578,26 @@ focused checks, original-model qualification and merge status remain distinct.
   after verified handover, a distinct read-only check confirms our historical
   release and empty KFD/owned scans, with no workload replay. Both refusals and
   the initial read-query error remain preserved. [F16 projection receipt](validation/refactor-qwen-f16-projection-2026-10-16.json).
-  BLAS/Lt resource/cache and fixed HC BK256 ownership are still open. The
-  retained resource audit records exact type/m/n/k keys, zero-workspace policy,
-  the bypassed preferred7526 branch and existing ignored destructor statuses;
-  it makes no historical close-error causal claim. Numerical RoPE qualification
-  does not close vision preparation or model-quality requirements.
+  BLAS/Lt resource/cache and fixed HC BK256 now use C17/owned HIP, preserving
+  exact type/m/n/k keys, zero workspace and the
+  bypassed preferred7526 branch. A private C++20 bridge holds vendor types;
+  no Gufo types enter the common owner. Checked close retains failed resources
+  for retry. Final model-root destructor integration remains open under6.2/0.1;
+  its explicit legacy release preserves the old failure policy and makes no
+  historical close-error causal claim. Numerical RoPE qualification does not
+  close vision preparation or model-quality requirements.
+  The matrix runtime passes six focused normal/ASan/UBSan contracts, including
+  allocator/open/plan/close failure injection, failed-child retry, creator-owner
+  and reentry refusal, and exact-shape cache reuse.80 GPU cases pass120 bit
+  reports/40 graphs with zero library refusals and155871096 compared bytes.
+  Saved/current bench/HTTP C1,1025-token C1, full32 C2 and reactive loan/cancel
+  witnesses pass. Both bounded windows have independent review/replay, hash
+  collections (11/48 artifacts) and external closure. The old `BlasLt` object
+  is absent from the target; both products link the same owned symbols.
+  [Matrix runtime receipt](validation/refactor-qwen-matrix-runtime-2026-10-16.json).
+  This does not establish GPU fault behavior, complete model ownership, quality
+  or throughput. The initial C indentation build error and audit-only syntax
+  error are retained; no failed GPU/model scope occurred in this slice.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -584,7 +607,7 @@ focused checks, original-model qualification and merge status remain distinct.
 
   | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |
   | --- | --- | --- |
-  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector GEMV, fixed F16 HC BK256, BLAS/Lt cache/handles and scratch arena/container lifetime | SmallGemm, activation/Q8 staging and selected Q8/F16 ordinary/fused projections are owned; preserve remaining plans, piece/tail launches and error propagation. |
+  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector GEMV, scratch arena/container lifetime and final model-root matrix retirement | SmallGemm, activation/Q8 staging, selected Q8/F16 projections and matrix resource/cache are owned; preserve remaining piece/tail launches and replace legacy destructor release with checked root retirement. |
   | `GatedDense`, `HcMix`, `Combine` | Remaining fused gate/up and HC norm/inject/writeback launch/state paths | Selected Q8 pair/down and F16 HC mix/inject numerical bodies are owned; preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
   | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
   | `Attention` | Indexer, sparse mask/list, KV/attention and split combine | Preserve mask order, positions, tail/split, selected residual WMMA and KV precision. |

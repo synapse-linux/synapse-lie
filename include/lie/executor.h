@@ -4,6 +4,7 @@
  * Evolve behind LIE-owned contracts: see docs/BACKEND.md and docs/reference/ABI.md. */
 #ifndef LIE_EXECUTOR_H
 #define LIE_EXECUTOR_H
+#include "lie/status.h"
 #include "lie/penalties.h"
 #include "lie/reasoning_format.h"
 #include <stddef.h>
@@ -17,12 +18,6 @@ extern "C" {
 #define LIE_EXECUTOR_ABI 6u
 typedef struct lie_model lie_model;
 typedef struct lie_sequence lie_sequence;
-typedef enum {
-    LIE_OK = 0, LIE_INVALID = 1, LIE_UNSUPPORTED = 2, LIE_BUFFER_SMALL = 3,
-    LIE_CANCELLED = 4, LIE_BACKEND_FAILED = 5, LIE_WRONG_OWNER = 6,
-    LIE_RESOURCE_LIMIT = 7 /* Refused before mutation; optional retention may skip. */
-} lie_status;
-typedef struct { char message[256]; } lie_error;
 typedef struct {
     uint32_t abi_version;
     uint32_t struct_bytes;
