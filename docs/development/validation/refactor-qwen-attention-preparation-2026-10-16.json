@@ -1,0 +1,25 @@
+{
+  "schema": "synapse-lie.refactor-attention-preparation.v1",
+  "status": "Attention preparation/indexer/scalar-WMMA ownership implemented; local checks pass; GPU/model qualification deferred by owner to final E gate",
+  "phase_complete": false,
+  "gpu_run": false,
+  "evidence": "evidence/refactor-phase-e-attention-20261016/checkpoint-preparation.json",
+  "checkpoint_sha256": "062f71e3cd3a0e3931a2a0189393392568fb3f45758e81377915fea274f0390e",
+  "remaining_attention_acceptance": [
+    "Final E original/owned preparation, physical/image RoPE and F16 KV/cache/tail comparisons",
+    "Final E F32-query/F16-key indexer scores/rank/masks including ties, sparse/dense masks and prefix/tail cases",
+    "Final E scalar split/merge and WMMA short/long/last-only/late-V numerical and graph replay checks",
+    "Final E original model bench/server C1/C2, cache/MTP/vision/reactive witnesses and independent closure"
+  ],
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ]
+}

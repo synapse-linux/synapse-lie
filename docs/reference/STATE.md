@@ -919,3 +919,18 @@ original three resets, without adding other clears or stream waits. This is
 borrowed host policy, not final model/scratch/graph allocation ownership or a
 persistent codec change. CPU/sanitizer checks pass; numerical/model GPU checks
 remain pending. Reactive cancellation/output loans retain their current owner.
+
+## Attention/indexer extraction candidate views — October 16, 2026
+
+The attention/indexer C ABI carries borrowed device positions, masks, cache
+views and scalar split scratch; it does not assume ownership of KV, model,
+session, graph or reactive output loans. Original physical positions continue
+to address KV/ring/masks, and the owned DeviceRope view retains image-axis and
+frequency metadata. Graph-replayed positions are not read or frozen on the
+host. Scalar split partials remain `(max, sum, unnormalized accumulator)` with
+the original merge order; no online-softmax or mask compaction rewrite occurs.
+
+The C17 launch plans are ephemeral value objects and contain no device pointer,
+checkpoint payload or shared mutable counter. Both clients link the same owners.
+Final numerical/graph/model/MTP/vision qualification is deferred by owner direction
+to the end of phase E implementation; current checks are CPU/source/link only.

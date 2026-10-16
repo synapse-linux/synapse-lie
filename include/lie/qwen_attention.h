@@ -1,0 +1,33 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_ATTENTION_H
+#define LIE_QWEN_ATTENTION_H
+#include "lie/qwen_launch.h"
+#include "lie/dispatch.h"
+#include <stdbool.h>
+#include <stddef.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+typedef struct {
+    lie_qwen_launch_grid launch,merge;
+    uint32_t heads_per_block,first_query_group,mask_capacity;
+    bool sparse,late_v,noop;
+} lie_qwen_attention_plan;
+/* Pure existing launch rules. No pointer/device access or numerical policy.
+ * Failure leaves the plan unchanged. Prepare retains valid rows==0 no-op. */
+bool lie_qwen_attention_prepare_plan(uint32_t rows,uint32_t stride,
+    uint32_t heads,uint32_t kv_heads,uint32_t dim,uint32_t rotary,
+    bool prefill,lie_qwen_attention_plan *out);
+bool lie_qwen_attention_scalar_plan(uint32_t rows,uint32_t heads,
+    uint32_t kv_heads,uint32_t dim,uint32_t ratio,uint32_t splits,
+    bool has_partials,lie_qwen_attention_plan *out);
+/* Refusal is NONE/GEOMETRY/MASK_PITCH exactly as in the existing selector.
+ * Long workspace support is supplied by the compiled device target. */
+bool lie_qwen_attention_wmma_plan(uint32_t rows,uint32_t start,
+    uint32_t heads,uint32_t kv_heads,uint32_t dim,uint32_t ratio,
+    uint32_t mask_words,bool sparse,bool last_only,bool long_workspace,
+    lie_qwen_attention_plan *out,lie_attention_refusal *refusal);
+#ifdef __cplusplus
+}
+#endif
+#endif

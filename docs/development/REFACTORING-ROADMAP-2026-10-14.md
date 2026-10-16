@@ -629,6 +629,19 @@ focused checks, original-model qualification and merge status remain distinct.
   both product common-symbol checks; saved/current original C1/HTTP/C2/reactive
   witnesses plus a full2048-row deferred model witness; independent collection,
   review and strong/external closure. Scratch/model-root ownership stays open.
+  Attention/indexer preparation is implemented in three owned HIP modules
+  and C17 launch plans. Seven original numerical sections and nine public
+  entry points are source-audited; the original F32-refusal recipe/identity is
+  preserved. Two host-only original-launch recording oracles pass2299 cases
+  each (short-only/long workspace), with six normal/sanitizer checks. Provider
+  r13 and both products build; the same15 owned C ABI/plan symbols resolve,
+  with old numerical definitions absent and peak82.25 C under the95 C limit.
+  Initial local syntax/test build failures remain preserved. No GPU work or
+  performance run occurred. [Attention preparation receipt](validation/refactor-qwen-attention-preparation-2026-10-16.json).
+  At final E qualification, verify prep/physical-image RoPE/F16 KV tails,
+  F32-query/F16-key indexer scores/rank/masks/ties, scalar splits/merge and
+  short/long/late-V/last-only WMMA arithmetic/graphs, then original model
+  bench/server/cache/MTP/vision/reactive witnesses and independent retirement.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -641,7 +654,7 @@ focused checks, original-model qualification and merge status remain distinct.
   | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Scratch arena/container lifetime and final model-root matrix retirement | SmallGemm, activation/Q8 staging, selected Q8/F16 projections, Q8 vector/Q8_1 quantization and matrix resource/cache are owned; preserve remaining piece/tail launches and replace legacy destructor release with checked root retirement. |
   | `GatedDense`, `HcMix`, `Combine` | Remaining fused gate/up and HC norm/inject/writeback launch/state paths | Selected Q8 pair/down and F16 HC mix/inject numerical bodies are owned; preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
   | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
-  | `Attention` | Indexer, sparse mask/list, KV/attention and split combine | Preserve mask order, positions, tail/split, selected residual WMMA and KV precision. |
+  | `Attention` | Owned prep/indexer/scalar/WMMA source and C17 launch plans prepared; final arithmetic/graph/model qualification and root scratch ownership remain | Preserve mask order, positions, tail/split, selected WMMA and KV precision; no algorithm change. |
   | `LinearAttention`, `PleFetch`, `Ple`, `WaitPle` | Recurrent convolution/GDN and PLE row preparation | Preserve recurrent state, row loans, cancellation, event/wait and rollback order. |
   | `ForwardBody`, `MtpBody`, `MtpHead`, snapshot/rollback methods | Model topology, graph/session/state ownership | C17 owns scheduling/bindings; preserve graph validity and MTP/vision/state behavior under6.2/6.3. |
 

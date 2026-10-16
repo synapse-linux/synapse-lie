@@ -18145,3 +18145,47 @@ the final E gate, retaining their numerical and feature acceptance requirements.
 Local focused checks/builds continue with a95 C thermal ceiling. Provider r12
 peaked at86.375 C and the product build at77.25 C. No HC plan was frozen or
 admitted, and no new GPU workload is pending from this thread.
+
+## Attention/indexer source ownership — October 16, 2026
+
+The next E increment separates `attention_prepare`, `indexer` and `attention`
+into owned HIP modules with nine C-compatible entry points. Q/K/V unpacking,
+normalization/RoPE, F16 KV stores, F32 ring stores/pooling/scoring/selection,
+scalar attention/split merge and short/long sparse/dense WMMA retain their
+original numerical bodies. Indexer queries/scores remain F32 and pooled keys
+remain F16; this is unrelated to model weight quantization. Scalar `p[]`,
+barriers, mask scans, online softmax, rounding and WMMA operands are unchanged.
+Owned DeviceRope and the already-owned RoPE helpers replace only namespace/type
+bindings. Device positions remain device views so graph replay is not frozen.
+
+C17 owns prepare/head grouping, indexer grids, scalar split/merge and WMMA
+shape/mask workspace/last-group/late-V selection. The existing F32-prefill
+option still refuses WMMA before reaching this owner; its original numerical
+recipe and cache identity are unchanged. Host bounds refuse invalid extents,
+with output plans unchanged. Legacy void selectors preserve their no-launch
+unsupported-shape behavior; public C entry points expose refusal to new callers.
+All device entry points retain enqueue-only status and no HIP last-error query.
+
+An exact-source audit verifies seven numerical sections and all nine original
+launcher bodies in a host-only recording oracle. Two configurations (short-only
+and long workspace enabled) compare2299 original/planned geometries each, including
+zero-row prepare, partial groups, split/no-split, short/long masks, deep late-V,
+last-only and capacity/refusal edges. Six focused normal and ASan/UBSan checks
+pass; LSan is disabled under ptrace. This is source/host evidence, not numerical
+GPU parity or device launch counts. The first syntax check caught StoreRowsKernel
+in the wrong functional module; the corrected module compiles. Initial host
+builds caught unused stream parameters/indentation and a test-only macro name
+collision; the missing-executable CTest failure is preserved. A local checkpoint
+script assertion and the subsequent passing independent checks are also retained.
+No failed GPU workload exists.
+
+Provider r13 and both products build. Bench and server resolve the same15 owned
+attention/indexer C ABI/plan symbols, with old numerical definitions absent.
+The maximum observed temperature is82.25 C, below the95 C ceiling; GPU visibility
+was masked. All68 protected pending paths remain unchanged. The
+[preparation receipt](development/validation/refactor-qwen-attention-preparation-2026-10-16.json)
+retains actual exits and deferred final-E numerical/model/graph/vision/MTP/reactive
+requirements. No GPU scope is frozen/admitted, no benchmark or phase closure is
+claimed. Remaining routed/recurrent/miscellaneous operators, model/session/root
+ownership, vision preparation and sampling delegation stay in the same nine
+open E items. F remains deferred; no develop merge is due for this partial phase.

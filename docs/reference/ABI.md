@@ -3076,3 +3076,25 @@ first query plus the original final query whether or not inject is present.
 False means invalid eligibility/binding, or the original queried enqueue error
 where applicable. Shared reductions retain their original order/barriers.
 This candidate builds but its GPU/model acceptance is pending; see PROGRESS.
+
+## Attention/indexer extraction candidate contract — October 16, 2026
+
+`lie/qwen_launch.h` supplies device-free grid dimensions. `lie/qwen_attention.h`
+resolves existing preparation head grouping, scalar split/merge and sparse/dense
+WMMA geometry; `lie/qwen_indexer.h` resolves pool/score/mark grids. These plans
+perform no device read/allocation or numeric calculation. Refusal leaves plan
+storage unchanged. Valid zero-row preparation and zero-grid pooling retain
+explicit no-op status. The source selector's short/long mask capacities2048/8192,
+deep-window65536 late-V threshold, four-query sparse and16-query dense groups,
+last-only group and refusal reasons are preserved. Compiled long support is an
+explicit input rather than an implicit capability assumption.
+
+`lie/hip_qwen_attention.h` borrows the existing ordered stream, original F32
+query/score/output spans, F16 pooled keys/KV and owned-layout DeviceRope. Its nine
+entry points allocate/synchronize/query HIP errors nowhere. True means enqueue
+or the documented no-op; false means invalid/unsupported binding. Transitional
+void selectors retain silent no-launch behavior for their old unsupported shapes.
+The existing opt-in F32-prefill policy remains outside WMMA admission and still
+refuses it before any matrix launch. No data representation, mask/rank ordering,
+softmax/reduction, split assignment or precision policy changes in this transfer.
+Source/host/compiler/link checks pass; final E GPU/model acceptance is pending.
