@@ -18504,3 +18504,7 @@ No GPU/model/performance execution occurred. MMQ decoders/layout/quantizer
 bodies, pool/context, Model/Session/graph/root, vision and sampling/RNG/provider
 retirement and the final full E acceptance gates remain open. No develop merge
 for this partial phase.
+
+## Refactoring build cleanup follow-up — October 16, 2026
+
+Owner-requested pruning removes 1614 regenerable object/dependency files from nine stopped superseded build directories, reclaiming 297684992 allocated bytes. All executables, static libraries, source overlays, receipts and evidence remain. The historical approximately1570 PP benchmark, last GPU-qualified benchmark and current Qwen/GLM products retain their exact hashes; active host/sanitizer builds remain untouched. No GPU or performance test ran. Phase E remains open. [Receipt](development/validation/refactor-build-cleanup-followup-2026-10-16.json).
