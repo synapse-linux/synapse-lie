@@ -1233,3 +1233,11 @@ new throughput measurement. Device bytes stay accounted on failed close and
 drop only after successful release. Input bytes preserve their existing device
 meaning; retained host staging is a separate observation. No per-token metric
 callback, HTTP series or PP/TG timing change is introduced.
+
+Vision matrix plans reuse C17 matrix-runtime cache/submission/close observations.
+These counts describe metadata ownership and accepted SDK submissions, not GPU
+completion, numerical equality or throughput. The optional legacy vision Lt
+trace keeps signed algorithm IDs, selected shape, workspace0, solution/kernel
+names and first-plan/cache-hit identity. Names are callback-borrowed, and enabled
+trace may query vendor names at execution. Such diagnostics must remain separate
+from matched performance benchmarks. No public metric series is added.

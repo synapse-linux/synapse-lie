@@ -1044,6 +1044,16 @@ preprocessing/Prepare are unchanged and retain their original attribution.
 Their upstream lifetime/selection dependencies and GPU vision qualification
 remain explicit unfinished work.
 
+`gufo/vision-matrix-port.json` pins independently fetched MIT Gufo
+f783fedb/r39 encoder and Lt planner sources. The selected vision preferred-rank/
+first-usable algorithm, workspace0 fallback and strided QK/PV calls move behind
+C17 policy/cache ownership and an SDK-only C++ bridge. Exact original heuristic
+methods are retained as CPU reference fixtures. Unreached persisted/tuned-plan
+machinery is excluded because the encoder used empty/default options with
+ignore_environment=true. Compatibility telemetry stays in the transitional
+adapter; model numerical kernels are unchanged. CPU fake SDK headers belong
+only to tests, are never product includes and provide no GPU evidence.
+
 ## Integrated GLM53 provider
 
 

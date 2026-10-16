@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "9e31389a0347815a5957b300b224759676b32ff3",
+  "source_baseline": "5f5acf8352eecfdac5fd664ece6f8917ad3e8217",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r39-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r40-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "sha256": "2456dff54463f5846bc14232cb6caa1eaa3a444e1799628ee496ba89757abf3d",
       "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
@@ -77,7 +77,7 @@
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r39-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r40-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "sha256": "c9f546600bdf8a0d225a397889ab4e302549a8ab4044440327cc700ed0de8b2d",
       "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [
@@ -331,7 +331,7 @@
         "6.2",
         "6.3"
       ],
-      "remaining": "Canonical integer image placement and descriptor/position/host-transfer-source lifetime are C17 owned. Retire remaining sampling/RNG/vocabulary, Vision Prepare and Encoder/Embedding/BLAS/stream with image-boundary coverage; qualify final model/vision paths.",
+      "remaining": "Vision integer placement/input transfer lifetime and selected matrix cache/policy are C17 owned. Encoder/Embedding allocation, BLAS/nonblocking stream, upload staging, numerical vision ports and Prepare remain; sampling/RNG/vocabulary and final model/session roots still transitional.",
       "vision_input_contract": {
         "path": "include/lie/qwen_vision_input.h",
         "sha256": "c3734399c68a66e306daabda683d15eab8f349dc678a2774be10e56ee0067773",
@@ -342,6 +342,17 @@
         "preparation_receipt": "docs/development/validation/refactor-vision-storage-preparation-2026-10-16.json",
         "GPU_qualified": false,
         "encoder_ownership_retired": false
+      },
+      "vision_matrix_contract": {
+        "path": "include/lie/qwen_vision_matrix.h",
+        "sha256": "866f2bffebe820c09b76e5a223393b710cb6b3d9005e2aed9a08049798f64cd2",
+        "implementation_path": "src/models/qwen_vision_matrix.c",
+        "implementation_sha256": "101d6136d376c0dc36dd6b9200dedfecc6b26e1f258d2f89387bbb369df10ac9",
+        "SDK_bridge": "kernels/hip/qwen_flash/vision_matrix.cpp",
+        "SDK_bridge_sha256": "765e0b94d899bfa651a231472a1d6ed5d80b93d561348c7f3bce189341192f95",
+        "preparation_receipt": "docs/development/validation/refactor-vision-matrix-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "allocation_BLAS_stream_ownership_retired": false
       }
     }
   ],

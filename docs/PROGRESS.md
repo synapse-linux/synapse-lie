@@ -18924,3 +18924,49 @@ remaining sampling/RNG/vocabulary, feature witnesses and obsolete-provider
 removal. The final GPU/model/vision/reactive/fault/retirement and unchanged
 authoritative Q2 2K/4K/6K/8K phase-end guards follow completed implementation.
 [Receipt](development/validation/refactor-vision-storage-preparation-2026-10-16.json).
+
+## October 16 — C17 vision matrix selection, cache and checked vendor lifetime
+
+Actual Encoder projection/QK/PV consumers now enter C17 matrix policy and the
+SDK-only bridge. The owning Gufo HipblasLtGemm instance is removed from this
+path. Original preferred-rank/first-usable selection, at most16 candidates,
+workspace0, BF16/F32 compute/output, transposes, leading dimensions, strides,
+16 heads/72 dimensions and alpha1/beta0 remain. Unsupported/unavailable/failed
+Lt execution keeps original hipBLAS fallback; metadata/refusal/retirement faults
+are reported instead. Vision variant IDs are separate from text variants.
+
+C17 owns exact-shape cache and partial SDK descriptor/preference/handle storage.
+Failed vendor destruction retains remaining resources. The actual encoder now
+checks queue retirement and matrix close before releasing other resources;
+destructor abort remains transitional. Environment/persisted/tuned machinery
+was never reached by this vision caller's default ignore_environment options
+and is not imported. Compatibility telemetry keeps its existing values;
+trace-time names are callback-borrowed, with no owning C++ strings in plans.
+
+26,880 exact original heuristic comparisons pass, including negative algorithm
+indices. Two normal/two ASan/UBSan tests exercise the actual owned SDK bridge
+with fake CPU vendor handles: cache reuse, original fallback, dtype/scalar/
+shape/stride binding, partial creation and failed/retried preference/layout/
+operation/handle close. Numeric kernel bodies, launches, weight conversions and
+scratch/allocation expressions remain source-identical. No GPU arithmetic or
+original-model inference is represented by these fixtures.
+
+Strict C17/HIP checks, six real consumer syntax checks, provider r40 and Qwen
+bench/server builds pass. Actual encoder object references the owned C17 calls,
+and its former14 HipblasLtGemm symbols are absent from the linked bench.
+The bench file shrinks52636856→51682096 bytes; this is static-link evidence,
+not speed or full Gufo retirement. GLM's79 source files/profile,68 protected
+pending paths and historical approximately1570PP binary remain unchanged.
+GLM was not rebuilt for this Qwen-only boundary. One strict command failed on
+SDK header ignored-qualifier warnings; using system SDK includes preserves
+project Werror and passes. The actual failed exit remains saved. Peak CPU87.75C.
+
+The next numerical-port boundary records actual flags: vision kernels use-O2,
+while text numerical sources append-O3/-ffast-math/-fno-finite-math-only. Do not
+silently move vision kernels under text flags. E remains open under the same
+nine items: Encoder/Embedding allocation, BLAS/stream and upload staging;
+numerical vision ports/Prepare; final model/session/reader/forward and retained
+core close; sampling/RNG/vocabulary; feature witnesses and obsolete build/source
+removal. Final GPU/model/vision/reactive/fault and authoritative Q2 phase-end
+guards stay deferred until implementation completion. No develop merge.
+[Receipt](development/validation/refactor-vision-matrix-preparation-2026-10-16.json).

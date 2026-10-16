@@ -953,6 +953,23 @@ focused checks, original-model qualification and merge status remain distinct.
   final model/session roots remain open. Original growth already checked its
   free; its destructor ignored free failures. Historical ignored-close causality
   remains deferred as N2. Keep these boundaries within the same nine items.
+  Prepared matrix segment: actual Encoder projection/QK/PV consumers now use
+  C17 selection/cache/lifetime and the SDK-only vision bridge. The original
+ 16-candidate preferred-rank/first-usable workspace0 policy, BF16/F32 calls,
+  transposes, strides, alpha/beta and fallback are preserved.26,880 exact
+  original heuristic comparisons, actual fake-SDK partial-lifetime/fallback/
+  QK/PV fixtures, two normal/two sanitizer tests, six syntax consumers, provider
+  r40 and Qwen bench/server builds pass. Original encoder numerical bodies,
+  launches, upload conversions and allocation expressions remain unchanged.
+  Actual encoder-object references use C17 APIs, and the prior14 owning
+  HipblasLtGemm symbols are absent from the linked bench. This is not full
+  provider retirement or a performance claim.
+  [Vision matrix receipt](validation/refactor-vision-matrix-preparation-2026-10-16.json).
+  Encoder/Embedding allocations, BLAS/nonblocking stream, upload staging,
+  numerical vision ports and final root/core retirement remain open. The actual
+  vision kernel command is-O2 while text numerical commands append-O3/fast-math;
+  preserve this compiler boundary during the next port rather than inheriting
+  guessed flags. Its exact commands are retained with the receipt.
 - **7.1 — open:** remove obsolete provider sources, product links, flags and
   duplicate recipes only after 5a/6 acceptance. Keep MIT provenance for copied
   numerical code. Exit: each feature has one build/source owner and no stale

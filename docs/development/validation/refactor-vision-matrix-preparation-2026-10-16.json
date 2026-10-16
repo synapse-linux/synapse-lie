@@ -1,0 +1,395 @@
+{
+  "schema": "synapse-lie.refactor-vision-matrix-preparation.v1",
+  "source_base": "5f5acf8352eecfdac5fd664ece6f8917ad3e8217",
+  "phase_complete": false,
+  "status": "C17 vision matrix policy/cache/vendor lifetime through actual Encoder projection/QK/PV; allocation/stream/root and GPU acceptance pending",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "qwen_f32_prefill_attention": false,
+  "GPU_run": false,
+  "performance_assessed": false,
+  "normal_tests": 2,
+  "asan_ubsan_tests": 2,
+  "original_heuristic_comparisons": 26880,
+  "negative_algorithm_indices_covered": true,
+  "leak_sanitizer_assessed": false,
+  "source_audit": {
+    "passed": true,
+    "original_heuristic_fixture_exact": true,
+    "actual_Encoder_projection_QK_PV_use_C17_matrix": true,
+    "kernel_bodies_launches_upload_conversion_and_scratch_geometry_unchanged": true,
+    "borrowed_BLAS_stream_and_original_workspace_zero_policy": true,
+    "unreached_database_tuning_removed": true,
+    "checked_partial_vendor_retirement": true,
+    "unchanged_HIP_files": {
+      "kernels/hip/architecture.inc": "8d672c271bdd28164453b0443a23c8b5d76d0b1f1cc33f031404c11e671e57be",
+      "kernels/hip/gpu_graphs.cpp": "73ad198b1f42accee42274bf8308c1184a4b29bb0121a850632214b4a5e0e82e",
+      "kernels/hip/gpu_resources.cpp": "94bacfc23a03b7ca94977684d1786611aba01affd3d22b652fda5bef86cab611",
+      "kernels/hip/gpu_scratch.cpp": "beafc07eb33901a782523673f34f14952625f3d13f83681c2e54ce52e4ce3d38",
+      "kernels/hip/matrix_fragments.hpp": "dec46470b93a7f2a8b0237d045858ab65a93adea59e41f84ea6b0b8132c8126c",
+      "kernels/hip/mmq_matrix.hpp": "3de28c1f906773b6b8cdcda40ddc118898086e4f77815f6f9eb24b4b31fc3430",
+      "kernels/hip/mmq_quantizer.hpp": "569bcd8690facaf3e0755a0aee0a345cde6b0b95f3ee10ffe29d0471e67bfe90",
+      "kernels/hip/packed_dot.hpp": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
+      "kernels/hip/quantized_codebooks.hpp": "478f2e93a84a6cb220a46c77c109923cf16089943af3c5ce41702b90ac00dc98",
+      "kernels/hip/quantized_dot.hpp": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+      "kernels/hip/quantized_formats.hpp": "08e901a8861381becf577a4f447b24bcf20ed7732dcfd619b93a5861e703e1fb",
+      "kernels/hip/quantized_support.hpp": "c25504feb66fb783e642ff06796a6a3690c8104008c9977e42eed3c1633d75cf",
+      "kernels/hip/quantized_traits.hpp": "77873cefc82589f17e2ec4d7ef4a3afe2b61145276fdc980161a7abe80c4fd29",
+      "kernels/hip/qwen_flash/activations.hip": "150f4249cd57f300eef7efa7293a2ef6041e278f79e9989c9a1c720fd11c9565",
+      "kernels/hip/qwen_flash/attention.hip": "812060933a254ed4d45e048ffdb7aeeae7670bf82bfaff9251a98f3fca9c0019",
+      "kernels/hip/qwen_flash/attention.hpp": "a8af4d09b6c3769fffd05b22b5fa7c87eee3cddcae83bef0fe3718c318213059",
+      "kernels/hip/qwen_flash/attention_prepare.hip": "650d5b51ca76948ef5af76968652cd1ee4bbd786a35341fb13afbb0f9fd0e5e2",
+      "kernels/hip/qwen_flash/attention_prepare.hpp": "4908ae935f670dcaa09a7efec5d4f078399b1338541e416f9d3bf9fca22506eb",
+      "kernels/hip/qwen_flash/embedding_norm.hip": "402d9dbb8d0300d4df3b898e044fb6e05e42b2fc01d4d6f3c5ff30f13184d609",
+      "kernels/hip/qwen_flash/embedding_norm.hpp": "e4b772e3773ff41fbb13ba05789f3a026c99c97c89f2b9cd896ace848d996c05",
+      "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+      "kernels/hip/qwen_flash/f16_projection.hip": "c1b37c2e9852eff3d509f2ee961d8dcedf2267b9c128a9115416a55083005ef7",
+      "kernels/hip/qwen_flash/hc.hip": "c837fc5d110a606a9d4ed072705ce1bb35d2e82db52040899ced3493a8568939",
+      "kernels/hip/qwen_flash/hc_combine.hpp": "db90ddef1fcd4cd006fbefd3087025627ab753c20c07de2cdc3d580005e86099",
+      "kernels/hip/qwen_flash/hc_deferred.hpp": "9c31d82f0a2e52be1a75941f75cd38a2bf9fd0f8e7ba15206f0d8f31e9c4e6aa",
+      "kernels/hip/qwen_flash/hc_down_f16.hip": "22eb86296b45be0883d25d0c4ce95758a553e077e2a7f25cfd078997fb7606e2",
+      "kernels/hip/qwen_flash/hc_mix_epilogue.hpp": "8e07431d70a2e41448697655b18bc1a8b32a84fb67e99e5991bb486ef11b7875",
+      "kernels/hip/qwen_flash/indexer.hip": "2f76b02845c9ad6a462ae6fe8fe3682dede85dfccfb06f96bea8896bfdcc9d34",
+      "kernels/hip/qwen_flash/indexer.hpp": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+      "kernels/hip/qwen_flash/iq2_magnitudes.hpp": "e25c13df8c2172e3deb05022084396ad21c64fbb2c40b542d5678d1b96d2932f",
+      "kernels/hip/qwen_flash/iq2_signs.hpp": "a09682a9303cf859251f397c09e0997ca083dda47a01601e0bba185d2257a4ee",
+      "kernels/hip/qwen_flash/matrix_runtime.cpp": "29b2e00162fe5a0dd8e55ed769eb559bf90a986672c21b205d1bbf45e0aff6c2",
+      "kernels/hip/qwen_flash/moe_batch_wave64.hip": "b85d871a8183c403d3e9d18a8de3a2012ddc0aacec94a5715c7864faaaf07660",
+      "kernels/hip/qwen_flash/moe_batch_wave64.hpp": "1ac33937aaa7f2641d0e96df2d32d9ffda7023dfcb39fe5ff4ebd0afc3f90a9b",
+      "kernels/hip/qwen_flash/moe_dot.hpp": "0207ea4b4259560a97e6148ac72634e3787f587f85450a3757db85bfc1e4724d",
+      "kernels/hip/qwen_flash/moe_layout.hpp": "5831660f46a0d2ad4d3515f778cccf97c5065d9e3518f1e9b5f09b79ced7431b",
+      "kernels/hip/qwen_flash/moe_vector.hip": "5e2091e2cf1df45af6ccaf2354ba12b82580f9b25cca3630ed0563d4c9f77c72",
+      "kernels/hip/qwen_flash/moe_vector.hpp": "21e523e933239b750e2ab68a0c330bc833787bca64ef4ea3d230eaaf576fd2e0",
+      "kernels/hip/qwen_flash/mtp_hidden.hip": "26852200fec44e4c3feaf1499b3926e4e5051f5d20977a955577dfc3e10196fb",
+      "kernels/hip/qwen_flash/mtp_hidden.hpp": "056c80302db85f003815f1f2a1d8c00cdc8cd6e905af7ebba252ef6aefff3af5",
+      "kernels/hip/qwen_flash/q8_gemm.hip": "6666d8839f69d5ba024662b7c000c708b953faf63f5b9f17857fb26247e706a2",
+      "kernels/hip/qwen_flash/q8_layout.hpp": "dc92f2595b83f0bbadabb1ad07764e2a3ea9b118bad936e7b0a19b256f64b8c3",
+      "kernels/hip/qwen_flash/q8_math.hpp": "c43d15a2ecfdc37bed4c6ab27d781d05aa0c3208b4af36fd480a32afd214eca1",
+      "kernels/hip/qwen_flash/q8_stage.hip": "a22b7c86c2d133f62ccea3d41137931669cc50dad68041cb14ba09c457b80aed",
+      "kernels/hip/qwen_flash/q8_wave64.hip": "d1fdbb15dbe7b124b8807af3196d1fb89df006664fbc733226fc3f00659b3720",
+      "kernels/hip/qwen_flash/q8_wave64.hpp": "4992a34e34de49978d1eecaea8c98dd5e09126c874fef1dfa6c6f957a5df4a9b",
+      "kernels/hip/qwen_flash/recurrent.hip": "d85a14915dbebb84b3bfd999d0bae7470db157620a1a812e90fcfa576652a5c9",
+      "kernels/hip/qwen_flash/recurrent.hpp": "32b34895a29f62c539e5ea9c9fa316ab00ab27eeb4823b18f26bdf8f3df1e8e9",
+      "kernels/hip/qwen_flash/reductions.hpp": "3582a1569f60fcade7785eb9f7ecf267ef96defab4327067507a8805599081d3",
+      "kernels/hip/qwen_flash/rope.hpp": "9bf385a9db433eca3521082a0ad631521c4e1ef9ed6e1ca87b3ead8d79afc2ee",
+      "kernels/hip/qwen_flash/routed.hip": "3ced9f9a0e9590c31d1d7b2832f4f85c0b5c38b03a452a433e6fd747678ddb38",
+      "kernels/hip/qwen_flash/routed.hpp": "c6e3ec40931fb76822cb100e5adf5a2081b0d6895e2e5e2130bfc01f0f490077",
+      "kernels/hip/qwen_flash/router_moe.hip": "5bc994f87173a984c2a3d2432501e778ee90a6b022e5ffd70255e57f13609cac",
+      "kernels/hip/qwen_flash/router_moe.hpp": "39397efa77dbfd72fe5601f4bdf5da6a378ecc361f7a16cd50509865ef9a1776",
+      "kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51",
+      "kernels/hip/qwen_flash/small.hip": "753fd29f2e9c112a20bacbd4e96eeeb211bb9b66ea26f51490797cf08d1f23d7",
+      "kernels/hip/qwen_flash/vector.hip": "d1b2b3d7a1cf44969a03cccf4005f7c2e2a663e8717d3041cda9cba9b2eb7a9d",
+      "kernels/hip/qwen_flash/vector_math.hpp": "3a6f675334cb1b97f480f10b6edb7dac180646007a0fb9644546c808f7d38914",
+      "kernels/hip/qwen_flash/vision_input.cpp": "8dff81ac8fea711930cf192580c62e72c9445e59bdcc2108528ea95cba76d440",
+      "kernels/hip/selection.hip": "96fbece8766b51ffa87f2cc921188078f04e7888d2b2fc7a59f84f47f5733962",
+      "kernels/hip/selection.hpp": "99d79fdb7cd435417fcab2105bb671ed65ee761e3b90d75a15ce6b7f327656e0"
+    },
+    "encoder_allocation_stream_BLAS_handle_ownership_retired": false,
+    "GPU_execution": false,
+    "performance_assessed": false,
+    "phase_complete": false
+  },
+  "product_review": {
+    "passed": true,
+    "products": [
+      {
+        "path": "build/refactor-e-vision-matrix-product-20261016/synapse-lie-bench",
+        "sha256": "d50d60155fefd5c4f6d2be7bf56653a5ab82f5feb68f293f711cf29fb45d4677",
+        "bytes": 51682096,
+        "GPU_qualified": false
+      },
+      {
+        "path": "build/refactor-e-vision-matrix-product-20261016/synapse-lie-server",
+        "sha256": "ea830a57be24e1bc5dc826925b073a3ccc084ea61a31e2b7f0d79cba67836c74",
+        "bytes": 51791936,
+        "GPU_qualified": false
+      }
+    ],
+    "provider_receipt_sha256": "d1a8b9cb445d0c27196d5d25810a6e8f2a5371ca4b1eb9ef7b5bc6045903ed91",
+    "bound_dispatch_files": 208,
+    "compiler_dependencies": [
+      {
+        "family": "encoder",
+        "path": "evidence/refactor-phase-e-vision-matrix-20261016/encoder-actual-dependencies.txt",
+        "sha256": "271282990eaa28ebf899dcfdb8a59aeb260050337c4da185474e891de22c83a5"
+      },
+      {
+        "family": "owned-matrix",
+        "path": "evidence/refactor-phase-e-vision-matrix-20261016/owned-matrix-actual-dependencies.txt",
+        "sha256": "6f8f8fa322296eab4d6578beac0b5b0039058b21391570202961bd40fe887a0e"
+      }
+    ],
+    "unchanged_GLM_profile_sha256": "6cf90bec4ae8fc87dcaae0e06207dd7579ce36915a85df8a22d8652a25f7bfda",
+    "unchanged_GLM_sources": {
+      "src/models/glm53/batch.hip.inc": "8655e37b03e041ca8bfeafde47bbad8579bb71235bf78120e5aac7a364cbac7e",
+      "src/models/glm53/batch_internal.h": "9b64a566927d5027b16797f586963f8bd5440e19099249f2271ec6df21e51303",
+      "src/models/glm53/batch_layout.c": "0b725ff44774be086fb4e6f23fc8b86506dbff966c211579a8f6f9338ab75ebb",
+      "src/models/glm53/bf16_matrix.hip.cpp": "5e59026fb38b3027c4f2aa597a47da703e667efbc8d94274dc95051134a78c47",
+      "src/models/glm53/capabilities.c": "49732b62e131a2426e7428841d4d840c35f21b9527522c239894ee7fdf74442b",
+      "src/models/glm53/decode_experts.hip.inc": "dbbf550b49394736d22282b5e0e5fe584b50dfe79fd120327002c42aff1d7c29",
+      "src/models/glm53/decode_heads.hip.inc": "b6e6056ea30bfd353e47003b974cdbd76c9a38ade49b028eebc2b6d0475f8bfe",
+      "src/models/glm53/direct_batch.hip.inc": "8946f0f524c0d51424583c6643328497426314d5c97e83ce547d9533965baa0c",
+      "src/models/glm53/dsa.hip.inc": "165cd620ad6edcd3c098ad69f16b585f188ba955650e6180d0f788cf1e8c75ee",
+      "src/models/glm53/dsa_attention_batch.hip.inc": "2c0c139e6799e33d2bd16a0578c4e5dd035dce6eea971f8408f6f2963572bee9",
+      "src/models/glm53/dsa_batch.hip.inc": "37486cb9027b23c3d51769786c2db5bcc637a4fce1cf5e02324a3c2a5505d8f2",
+      "src/models/glm53/executor.c": "164df674ec850dd4877db09a21b6629953757116e673bf36003040901db20eb6",
+      "src/models/glm53/gpu.hip.cpp": "4be3f9ceee3131c8d3f05571b2823afdb0820d686f51fa1564fb5ba1be1bdac7",
+      "src/models/glm53/gpu_buffer_checks.hip.inc": "af8d4733d8598e4663af3294f26b117fc6a9ab55f783f6c3c458776f492ace2a",
+      "src/models/glm53/gpu_internal.h": "01c9112fc41a464055ca4c69eefdf101ab5474c1c4d6ef76d25271523354d5f1",
+      "src/models/glm53/hc_batch.hip.inc": "a7588be40981f23e4ae5b72b6f031e7124f3cc81f1cf89baf0a578ab7855a356",
+      "src/models/glm53/hc_decode.hip.inc": "52bb95217d0c7e8fa4afda1e8c4e0cf95ed7bdaf083dd9d90a14205fc231a4ef",
+      "src/models/glm53/hc_split_body.hip.inc": "f28f736d1c392496c1c9c4c83788f42ae48dd28b77875aa6cf930fb3d6cd52c8",
+      "src/models/glm53/index_plan.c": "4a4bda4fb2ca0ae5807a517e745dc6e3f227f3be6afa82509df4317fe578e1f5",
+      "src/models/glm53/index_plan.h": "3448daf8a3250536917dd5192367368976e971ac1f5f3874aa468ae8c4fa77da",
+      "src/models/glm53/index_scores_prefill.hip.inc": "3e9942fe00866258a9c888631a4c68fb715b18387a863f494c8ebd0056d2bad6",
+      "src/models/glm53/index_scores_wmma.hip.inc": "88fabf37bce300872e382f1b1c9a06bd0dabc384d819a989c10138ad8a56e5a2",
+      "src/models/glm53/index_select_batch.hip.inc": "818f9918d2409e37fdc9a285cc4b3f36ac05332a0b1f43a83f61563af5358887",
+      "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+      "src/models/glm53/iq2_half_high.inc": "5501711b36619a39e93e02d3f6f4b961e9f827bef400c613ad78f21371ecd559",
+      "src/models/glm53/kda-fused-prep.inc": "93362cee25eb36b0fef5812360b6c282746d87d8cff92f32a8d8de1bf86769c0",
+      "src/models/glm53/kda_chunk.hip.cpp": "8a41e7aa03ee2fa46eb7e64be4f56c28487eed2c5d1a5a090c4807b1b94cf283",
+      "src/models/glm53/kda_chunk_internal.h": "fc77677b69bcbd2c1616af20315753eb92ae7b651ea3b9e93149113a82422f07",
+      "src/models/glm53/kda_chunk_layout.c": "3eba811609d57c37ba83bec192b95a6cd7b7b3f086423750178bb268a5b071e9",
+      "src/models/glm53/kda_chunk_wrapper.hip.inc": "0c1ef0e715e598e4a42e4c160e5b518f20817fc1918feca5710a65b8bcb9b616",
+      "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+      "src/models/glm53/kda_prefill_kernel.hip.inc": "5d9b154f947cf2a5baa9f6178e22ad3641eed3f664739686b6072f1b2964d0c8",
+      "src/models/glm53/latent_prefill_internal.h": "32f611827404ed4587a5bd70725cc7d52efa05ae55fd7e541734e91bf6cb37b3",
+      "src/models/glm53/latent_prefill_layout.c": "f097d27579b74a6eb7dc9ee946fcced15a2cdf5eba451a9dab2be096f46efaf1",
+      "src/models/glm53/matrix_plan.c": "e666b02775dda1af75a1ec6c99d7251b7df33d1a62cd09c0396c1a7cc1e13579",
+      "src/models/glm53/matrix_plan.h": "436f855e62383f16b9d8fbaf0b517aa0401c83b7596d073efd891216a825eff1",
+      "src/models/glm53/mha_internal.h": "3f97cf2df2eb4471c7948fe342c793e9621c1c4df36e6509d7ae63a43c1ca2a4",
+      "src/models/glm53/mha_layout.c": "af361a671dcba297abf309fad925bb3891b3d52244d5eb701a2bc1998e80cfff",
+      "src/models/glm53/numeric.hip.inc": "a332aaa47777469f6d535f5fadc437f80ccdfd8f42b6795143081ac89618896e",
+      "src/models/glm53/phase_policy.h": "41a2608bf74d46b41967cd8120f357b41ad25675a67e5d288dbd0069add00c89",
+      "src/models/glm53/q8_decode_pipeline.hip.inc": "9c4539bb9bf4a3246b11b8c76db512fce7b00c034755cd429f8367ff2fb791e8",
+      "src/models/glm53/q8_recon_hgemm.hip.cpp": "badf97918a8cc809b16e333f0d0f40f32851fd2032eaaa7bb9e79635166301ee",
+      "src/models/glm53/q8_recon_wrapper.hip.inc": "1916ef620128449306a6bb5d8875f28927c051b25047dde93ca2fe1c42cb45c3",
+      "src/models/glm53/q8_short_rows.hip.inc": "b94aad30eb41614c65f6ebd71bf1c24e7c5b1f3f296ca7f5a73e4eb9c99be724",
+      "src/models/glm53/qwen_dense.hip.cpp": "dc51738e908c11bfa42c7f9d29d8ca994fde9594b1c8920d784b17255c5b2884",
+      "src/models/glm53/qwen_dense_body.hip.inc": "7ad731ab98c5599dabb3b00fda4cba297ca012d6d6e4c20e52b2e01265c9a101",
+      "src/models/glm53/qwen_dense_internal.h": "7ff9c76942e54f8aca56eae7c164a8f656dd6da81add9d2a9c3c448abbcfee36",
+      "src/models/glm53/qwen_dense_layout.c": "fcfbf08f229b32df47ce790ee039205875d6f1238a65d93162f4947cadc381c6",
+      "src/models/glm53/qwen_dense_wrapper.hip.inc": "34a0f5fdbea023bb5492ffa2cb9c98fdf9c9df7857e62e9ca67b4c0c7853b7f3",
+      "src/models/glm53/qwen_latent_prefill.hip.cpp": "d0f06454be4a9ccce9a2b39e8ef5f3706345c0afe4e1adffbcdf69c338baaa23",
+      "src/models/glm53/qwen_mha.hip.cpp": "45221d5abd55ec3d7341c9264718a02e3feb9286b40734e259447952b305748a",
+      "src/models/glm53/qwen_mha_attention.hip.inc": "bf212a96f03d2194397bb86ff8f59a615a39f7016e0579f0e7ac8c9fb93b3fc2",
+      "src/models/glm53/qwen_mha_projection.hip.inc": "e32ce2dabcf7230cf0550297d6cb84a443ab2d6a130c0d57fbc6cfb38df8b95c",
+      "src/models/glm53/qwen_mmq.hip.cpp": "5c7136c847e32c3c94717a1331be03e13f29d68fc31cd6e6a666f026337c4e1c",
+      "src/models/glm53/qwen_mmq_internal.h": "ba9b3c10ca32734d0e9eb6c02c6b56b20ffd1281513eaf3641a97dab16341df4",
+      "src/models/glm53/qwen_mmq_layout.c": "d8a9b282b441467b5dbf0bed673dd1cc0e6580d6925b197e09e5c0984d018d7d",
+      "src/models/glm53/qwen_mmq_wrapper.hip.inc": "6a033f560b03c4297c6117cfcbee2998de7939c8b0c907803beffb843cb18f3f",
+      "src/models/glm53/qwen_quant.hip.cpp": "4dab08b4ff4fa82107848e8b785843f1d45e617cf262ddec6728b82495ddeb40",
+      "src/models/glm53/qwen_quant_internal.h": "f8cdd72c7f0da423b9f25986fae202995d0468db132835ef7dc54ca5b8d56436",
+      "src/models/glm53/qwen_quant_wrapper.hip.inc": "d5aacb50b37340094c02194766456bc128dc0fac673cb30731843d593fa0db48",
+      "src/models/glm53/qwen_routed.hip.cpp": "0e3639a5fd1b6afff4eb044194bbef3c519cb54398c78684ed9a56a5f4f36300",
+      "src/models/glm53/qwen_routed_body.hip.inc": "998dabd3a61f79882b89700ce47cc7d0d17c0ceb4abdae2bf24ac05216efa480",
+      "src/models/glm53/qwen_routed_internal.h": "eda778c40cf530f920023d1101f91071e322476ef886624794ec2a158f9be059",
+      "src/models/glm53/qwen_routed_layout.c": "795bbcdc7cdb60033cf8e636ad07fa7d586d1ffc66c5568fdf6b6ac8cfb6b65b",
+      "src/models/glm53/qwen_routed_live.hip.cpp": "b073778786b532ee5e89c97df893bf9be1ae4c995d640123a64c845d949d048c",
+      "src/models/glm53/qwen_routed_wrapper.hip.inc": "5c788fc7fce5e210b69e6b5850f6d31d515a4acc25a7ce593f58788f3f8c2183",
+      "src/models/glm53/router_matrix.hip.cpp": "60eeb935eaf9a9e10d8e34f2ab0b4e0ac3fa4f497cb3bb681a4c95bd1cdcb2fa",
+      "src/models/glm53/session.c": "5fc84c8b67f4eac73160477dd28b1a8ad92ae71a25230f7ad1587a065cc1f67c",
+      "src/models/glm53/session_decode.c": "2b3e7875bbca4c6f4d108dbb3ee3f6165e9f485740ff84c3c15e79b6e8ad3985",
+      "src/models/glm53/session_internal.h": "2dbcdab8eae693bf443a800c1f028ea476eeb7bd106b37f4a7ad254b13d9e32f",
+      "src/models/glm53/session_matrix.c": "aa60fb937b20a68abcbd84f987ea2aca8f02622f4a68772048f2503c53c2eb19",
+      "src/models/glm53/session_mtp.c": "4035ca54a46b2c6c0bed99c62bcd585894380e304f144124c0b356257680362c",
+      "src/models/glm53/session_open.c": "70838496035efaff34d890ed37c054d870b248006969f3ac40273e5a53b66586",
+      "src/models/glm53/session_ops.h": "8db0c0ada68cdef9e9e9fd0fe3d90d4d58d7f6d7708582d92261ae4bf1c180fa",
+      "src/models/glm53/session_prefill.c": "b4a178bb7f6946811a17ef775e5c79e6b43e8371340c5d16147557cf7cbb9169",
+      "src/models/glm53/session_state.h": "9f1905b63b59eea813c5192f23bc94ddcc6aac63a990d6f4e805b3afa2744815",
+      "src/models/glm53/thread_stack.h": "4a34862e7ffb39f86db86aa2f595840bc5000eaf250897ef3482c2515c773b10",
+      "src/models/glm53/tokenizer.c": "d2a6b916f64c209b31dfcacf8724c30be029e28bb9b1a53ac48a3ec8568db615",
+      "src/models/glm53/w8a8_port.hip.inc": "1fbac2ba023c780ad151e26edeade2178fde138a6af22fd55b7255fceb9e4af6"
+    },
+    "protected_pending_paths": 68,
+    "historical_bench_sha256": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+    "GPU_execution": false,
+    "performance_assessed": false,
+    "GLM_rebuilt": false
+  },
+  "checks": {
+    "normal-r2": {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/normal-r2/result.json",
+      "sha256": "7405d1f3ea971ee4c0da14313fec114eada9d14162ab41a60525f53fc901038f",
+      "exit_code": 0,
+      "elapsed_s": 2.1668321127071977,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 70.375
+      }
+    },
+    "sanitizer-r1": {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/sanitizer-r1/result.json",
+      "sha256": "6d617b0ea981a6b98117ee9d0de8b506ed19e83197cd17d62e5648d8984cc535",
+      "exit_code": 0,
+      "elapsed_s": 2.165379407815635,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 73.125
+      }
+    },
+    "strict-c17-r2": {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/strict-c17-r2/result.json",
+      "sha256": "1e5d03192c982b9aec202ff9a355832cf3390a18e7445d5d1a1b6bb2657bbad3",
+      "exit_code": 0,
+      "elapsed_s": 1.1268229074776173,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 74.875
+      }
+    },
+    "strict-hip-r2": {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/strict-hip-r2/result.json",
+      "sha256": "7b0a9dcdeaf590620dfea7fcd2fcdf5c6ddd44a6db06d13336d4a0fef4f34d76",
+      "exit_code": 0,
+      "elapsed_s": 1.0587313855066895,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 87.75
+      }
+    },
+    "consumer-syntax-r1": {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/consumer-syntax-r1/result.json",
+      "sha256": "4ebcfa7b66288c6162daaa5d4bfbb1f270045fcd7fc3c2fc492dc3e0d918effb",
+      "exit_code": 0,
+      "elapsed_s": 8.345292611978948,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 73.0
+      }
+    },
+    "source-audit-r1": {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/source-audit-r1/result.json",
+      "sha256": "8c8e363a9835928c00dc22c2a3032a13c11d9f07d9bdea98a5d84f9bdcbc99c8",
+      "exit_code": 0,
+      "elapsed_s": 1.0608712630346417,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 79.25
+      }
+    },
+    "provider-build": {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/provider-build/result.json",
+      "sha256": "a720c25cd4c5a205483d28b5028b58de31e7cca5c998a5df0f728c9c7b20841d",
+      "exit_code": 0,
+      "elapsed_s": 246.69765767920762,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 87.25
+      }
+    },
+    "product-build": {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/product-build/result.json",
+      "sha256": "bc9143956e6e6cb03bc7294fa04aadbbe1f50c0ab364201f7bebe8bb342ffffa",
+      "exit_code": 0,
+      "elapsed_s": 23.904034288600087,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 82.5
+      }
+    },
+    "product-check": {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/product-check/result.json",
+      "sha256": "ed75790d1bf5e91e2cfd4eecaf54f3a370250b8c575d92fd0d18b28657c49df2",
+      "exit_code": 0,
+      "elapsed_s": 1.1255430625751615,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 52.0
+      }
+    }
+  },
+  "source_hashes": {
+    "CMakeLists.txt": "4c08cb8bf28ec8b0d058c71d0512d4edde74c59aeb302d6954bca06635209921",
+    "cmake/provider/Source.cmake": "6008c1fa3f44f8c99bbd5471e6f3af6ecb4bb4afb8f26e4930b4e00fb70278d1",
+    "cmake/qwen-matrix.cmake": "c66eb859b42b7e45f273a155608663c259519fc2f1559bfd31579a4900a3c1be",
+    "include/lie/qwen_vision_matrix.h": "866f2bffebe820c09b76e5a223393b710cb6b3d9005e2aed9a08049798f64cd2",
+    "include/lie/hip_qwen_vision_matrix.h": "d4fb6624467035303f3618bdbb5913dff4945675829104564f2a8a52a4c1030b",
+    "src/models/qwen_vision_matrix.c": "101d6136d376c0dc36dd6b9200dedfecc6b26e1f258d2f89387bbb369df10ac9",
+    "kernels/hip/qwen_flash/vision_matrix.cpp": "765e0b94d899bfa651a231472a1d6ed5d80b93d561348c7f3bce189341192f95",
+    "adapters/gufo-state/vision-matrix-owned-edits.json": "2bc53947144daa8fd375db30ffe21fe246d892053a2443be2aa15e66a94fa074",
+    "third_party/gufo/vision-matrix-port.json": "e93fce6ac26793f33300d4c51b2b618e71301f5ff6d5631fe0fcec73fac068c4",
+    "tests/test_qwen_vision_matrix.cpp": "67f82cb76633ee08f431d7821799265335bc19d8196da04efe79dd9457aeadb0",
+    "tests/reference/vision_matrix_heuristic_original.inc": "f909f72bac41ff142aabb4c7fe85238b0418ab0c90211dedaa5603470b269a82",
+    "tools/audit-vision-matrix-extraction.py": "4ba7d10cd95308fa84d16e140399661523e6ccec603d80b2b94bdae7a2995729",
+    "tests/fake_vision_sdk/hip/hip_runtime.h": "72d6d99cb76c8923c0504d0fc3e71d71ddfa2193eadc69008b16693c77e6ec4e",
+    "tests/fake_vision_sdk/hipblas/hipblas.h": "733d4f10f0fbfc4d920b10c95d3c996c957848220360f86b8c90819ddc5170e4",
+    "tests/fake_vision_sdk/hipblaslt/hipblaslt-ext.hpp": "5f1bc6d7c58f0af9da4f0d440d57adc26f5f3b7a3ae54ba4882aa702ec3d0923",
+    "tests/fake_vision_sdk/hipblaslt/hipblaslt.h": "603f75e65a0f0eea24d648765479133483aa54800a3f79a6acfa821798edc2be"
+  },
+  "unchanged_prior_C17_source_hashes": {
+    "src/models/qwen_vision_layout.c": "447c7063dc949a37f875a6525e51abec33cd00db1caadf07f1f7fe485fba5355",
+    "src/models/qwen_vision_input.c": "a2460bffaa87b2e3998ccb6af6107e31a83c2b16d53adde5ebe49a73ae63c996",
+    "src/gpu_resources.c": "841fa947075f2d4e32e47b996a0501b00bc1063bb3b0381ef01b37281ed202f4",
+    "src/gpu_execution_resources.c": "3a3124f6f755c605b4663358b492516f81ac29b089b337b44ece31958e78632e",
+    "src/gpu_graphs.c": "7ed98ea27fa95df37c265cd3245a1e7fca5974137691eca145759d7f645a2295",
+    "src/gpu_scratch.c": "044d6bdb701649c144e75d9fc6146b6d0e944df8069eeefc5f730e444dbc57cb",
+    "src/matrix_runtime.c": "5572c2d698dfb4f91ff181d27887800ee69dd2a72eb621b83d7b0aaf68cda8b7"
+  },
+  "preserved_failures": [
+    {
+      "path": "evidence/refactor-phase-e-vision-matrix-20261016/strict-hip-r1/result.json",
+      "sha256": "792c15c4888c5f784188e671ec53de0bd669dac09bb0c9102f2be6a382308b33",
+      "exit_code": 1,
+      "cause": "SDK ignored-qualifier warnings; corrected include search uses system SDK headers while project Werror stays enabled"
+    }
+  ],
+  "old_link_retirement": {
+    "path": "evidence/refactor-phase-e-vision-matrix-20261016/old-vision-matrix-link-retirement.json",
+    "sha256": "2b7185b537dc5022b2c121e68d10927aaa910fe18e76f29980dec571628e54c1",
+    "old_symbols": 14,
+    "new_symbols": 0,
+    "not_a_performance_claim": true,
+    "clients_verified": [
+      "bench",
+      "server"
+    ]
+  },
+  "peak_CPU_c": 87.75,
+  "next_root_boundary": {
+    "path": "evidence/refactor-phase-e-vision-matrix-20261016/remaining-root-boundary.json",
+    "sha256": "e78d5b775ddb195c87921db5621596223d0abf80ae966f5a9dce4851361a2153"
+  },
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "remaining_implementation": [
+    "Final C17 loaded model/session/weight-reader roots, Model::Load/CreateSession and layer/forward orchestration",
+    "Expose retained recoverable close before transitional destructors; C17 now owns graph/memory/scratch/matrix, DeviceInput transfer lifetime and selected vision matrix policy/cache/vendor plans",
+    "Encoder/Embedding allocation, BLAS handle/nonblocking stream and upload staging; selected Lt planner is retired but these resource owners remain",
+    "Numerical vision kernel ports preserving the recorded original vision compiler flags, and Vision Prepare tokenizer/pixel/request ownership",
+    "Final C17 validity/frontier admission before mutable restore; remaining sampling/RNG/vocabulary, reached-feature witnesses and obsolete-provider/build removal",
+    "Common core retirement must retain failed provider pointers: core_retire.c/core_resident.c currently assume destructive close; GLM checked-root reconciliation remains"
+  ],
+  "remaining_acceptance": [
+    "GPU vision/operator/model numerical and lifetime/fault qualification",
+    "Qwen/GLM bench/server C1/C2/MTP/cache/vision/reactive gates",
+    "Unchanged authoritative Q2 physical 2K/4K/6K/8K phase-end guard"
+  ],
+  "develop_merge": false
+}

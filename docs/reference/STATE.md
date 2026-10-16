@@ -1128,3 +1128,14 @@ sources, releases device storage and keeps retired metadata until final close.
 Encoder/Embedding storage and the final model/session close pipeline remain
 separate E work. CPU fake delayed-copy fixtures prove the ownership contract,
 not the failure behavior of a particular HIP driver or complete vision serving.
+
+Selected encoder projections and strided attention now enter C17 matrix policy
+and cache/lifetime ownership instead of an owning HipblasLtGemm object. Each
+encoder still borrows its existing BLAS handle and queue; plan keys retain exact
+rows/m/k and canonical BF16 storage. Failed Lt support is retried according to
+the existing runtime cache behavior and can use the original BLAS fallback;
+retirement failures retain resources and refuse execution. Plan descriptors
+retire before the Lt handle, after queue completion. No KV, image placement,
+weight conversion, encoder kernel arithmetic or serialized state changes.
+Encoder/Embedding allocations, BLAS/stream owners and final recoverable
+model/session close remain separate unfinished work.

@@ -3473,3 +3473,36 @@ Vision Encoder/Embedding, BLAS plans, preprocessing/Prepare delegation and final
 model/session roots remain transitional. The adapter still projects committed
 layout metadata for the existing codec. No vision GPU/model/fault qualification
 or performance improvement follows from these CPU/compiler checks.
+
+## C17 vision matrix policy and numerical plans — October 16, 2026
+
+`qwen_vision_matrix.h` owns the selected vision BF16 projection policy and
+strided QK/PV shape binding in C17. Vision variant IDs start at0x5601 and cannot
+be confused with the text-matrix variants. Cached Lt plans use the existing
+C17 matrix-runtime owner; BLAS fallback and strided attention remain uncached.
+Canonical input storage isBF16(30), output/computeF32, with alpha1/beta0.
+
+The preferred candidate rank remains the original vision rule: for rows>=256,
+rank4 except the original tall branch(rank5); below256, the original128-row
+threshold/tall rule selects rank5 or the last result. If that rank is missing
+or unusable, select the first usable result in original order. At most16
+candidates and workspace0 are reached. Algorithm indices are opaque signed
+metadata; negative indices are not rejected. A shape without a usable Lt plan
+or a failed Lt matmul retains the original BLAS fallback. Metadata/admission,
+invalid binding and failed resource retirement do not become silent fallback.
+
+QK/PV retain the original transposes,16 heads,72 dimensions, leading dimensions
+and strides. Empty or oversized tiles refuse before SDK execution. The HIP
+bridge owns only Lt vendor resources constructed in C17-managed raw storage;
+the existing encoder BLAS handle/queue are borrowed until checked matrix close.
+Partial descriptor/preference/handle closes retain exact handles. Queue users
+retire before close. Encoder allocation/BLAS/stream and final root retirement
+remain transitional; a destructor abort is not completed recovery.
+
+The selected caller had empty database/default workspace options and explicitly
+ignored environment tuning. Those unreached machinery paths are not imported.
+Optional compatibility telemetry preserves its existing values and hit identity;
+names are borrowed during the callback, with enabled trace-time metadata lookups
+rather than C++ string ownership in cached numerical plans. Default execution
+adds no observer. CPU fake-SDK selection/lifetime tests do not qualify actual
+library numerical results, GPU failures or performance.
