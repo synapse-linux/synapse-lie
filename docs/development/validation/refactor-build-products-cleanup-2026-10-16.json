@@ -1,0 +1,59 @@
+{
+  "schema": "synapse-lie.refactor-build-cleanup.v1",
+  "scope": "Compiled artifacts in stopped superseded owned refactor build directories only",
+  "result": {
+    "completed": true,
+    "build_directories_pruned": 54,
+    "removed_files": 2758,
+    "removed_allocated_bytes": 4092366848,
+    "protected_compiled_hashes_unchanged": true,
+    "retained_metadata_unchanged": true,
+    "disk_free_after": 68798709760,
+    "historical_bench_sha256_after": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+    "gpu_execution": false
+  },
+  "supervisor": {
+    "argv": [
+      "python3",
+      "/tmp/lie-refactor-obsolete-products-cleanup-20261016.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 58.125
+    },
+    "elapsed_s": 10.229242966510355
+  },
+  "protected_builds": [
+    "refactor-e-fragments-glm-20261016",
+    "refactor-e-mmq-matrix-glm-20261016",
+    "refactor-e-mmq-matrix-product-20261016",
+    "refactor-e-provider-r10-20261016",
+    "refactor-e-provider-r11-20261016",
+    "refactor-e-provider-r17-20261016",
+    "refactor-e-provider-r29-20261016",
+    "refactor-e-provider-r30-20261016",
+    "refactor-e-provider-r31-20261016",
+    "refactor-e-provider-r32-20261016",
+    "refactor-e-provider-r33-20261016",
+    "refactor-e-provider-r4-20261016",
+    "refactor-e-q8-vector-product-20261016",
+    "refactor-e-support-glm-20261016",
+    "refactor-phase4-product-20261015",
+    "refactor-phase4-provider-r2-20261015",
+    "refactor-qwen-small-fixture-20261015",
+    "refactor-tokenizer-asan-20261015",
+    "refactor-tokenizer-host-20261015"
+  ],
+  "inventory_path": "evidence/refactor-build-products-cleanup-20261016/inventory.json",
+  "inventory_sha256": "3378f68a27d8221adbe823d5115d58ca77262809fa4373cb2e223dde30e7cc3c",
+  "script_path": "evidence/refactor-build-products-cleanup-20261016/cleanup.py",
+  "script_sha256": "121ef84cf2b8d4f61c4fd901cb151c83640077c19833db879f90c5a07f8d021c",
+  "preserved": "Historical 1570 PP build; latest Qwen/GLM bench/server; GPU checkpoint; original oracle; active host/sanitizer builds; source overlays, receipts, configuration and failure evidence; other worktrees",
+  "restore": "Obsolete compiled outputs must be rebuilt before rerunning those historical build directories. Their cache/build metadata remain.",
+  "phase_e_status": "Open; this cleanup does not change source algorithms or qualify implementation/performance."
+}

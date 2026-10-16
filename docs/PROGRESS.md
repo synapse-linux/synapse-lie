@@ -18742,3 +18742,19 @@ graph/root ownership, checked close, vision Prepare, sampling/RNG/vocabulary,
 full reached-feature coverage, obsolete-provider retirement and final GPU/
 model/authoritative Q2 gates. No develop merge.
 [Receipt](development/validation/refactor-mmq-matrix-preparation-2026-10-16.json).
+
+## October 16 — remove superseded compiled build outputs
+
+Removed 2,758 compiled artifacts from54 stopped superseded owned refactor
+build directories, reclaiming4,092,366,848 allocated bytes (3.81 GiB). The owned
+build tree fell from5.8 to2.0 GiB. Source overlays, configuration, receipts and
+failure evidence remain; removed historical outputs require rebuilding before
+reuse. No other worktree or temporary source snapshot was changed.
+
+The approximately1570 PP reference binary retains SHA256
+`ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e`.
+Current Qwen/GLM products, latest provider, GPU-qualified checkpoint, original
+oracle and active host/sanitizer builds retain their compiled hashes. Live
+process/descriptor checks passed before deletion; peak CPU58.125 C.
+No GPU or benchmark ran. E remains open.
+[Cleanup receipt](development/validation/refactor-build-products-cleanup-2026-10-16.json).
