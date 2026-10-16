@@ -18352,3 +18352,24 @@ remain. No GPU/model/performance run occurred; final E numerical/graph/model/
 feature and historical guard requirements stay open. Matrix MMQ, hint globals,
 context/pool and full model/session/vision/sampling retirement still prevent
 phase closure; no develop merge for this partial phase.
+
+## Refactoring workspace cleanup — October 16, 2026
+
+Owner-requested cleanup removes4,752 regenerable object/dependency files from
+stopped superseded local builds (1,086,853,120 allocated bytes), and2,751 large
+temporary snapshot payloads (33,737,797,632 allocated bytes). Each temporary
+payload matches the Git blob at its recorded path in8085f91a; its exact bytes
+remain recoverable from that commit. Temporary source code and nonmatching
+files are retained. This removes duplicate copies, not canonical evidence.
+
+All binaries, static libraries, source trees, receipts and failure logs remain.
+The original numerical control, latest GPU-qualified checkpoint, current r20
+provider/product, active CPU/sanitizer builds and protected ~1570 PP product are
+excluded from cleanup. The historical benchmark still hashes to
+ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e.
+The bounded cleanup and post-removal verification pass, peak CPU74.5 C below95 C.
+Foreign worktrees are untouched. The
+[cleanup receipt](development/validation/refactor-build-cleanup-2026-10-16.json)
+retains the inventory hash, exact exits and restoration instructions. This is
+storage maintenance; phase E stays open and no GPU/performance run or merge
+occurred.
