@@ -301,7 +301,7 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
             if(r->steering_defaults.attention==0)r->steering_defaults.attention=0;
         }
 #ifdef LIE_DS4_RUNTIME_CACHE
-        const auto* expert=metadata->FindTensor("blk.0.ffn_gate_exps.weight");
+        const auto expert=metadata->FindTensor("blk.0.ffn_gate_exps.weight");
         if(!expert)return error(e,LIE_UNSUPPORTED,"KVC requires an identified routed-expert quantization");
         const auto precheck_quant=expert->type;
         using Q=gufo::core::GgmlType;
@@ -415,7 +415,7 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
                 return error(e,LIE_INVALID,"admitted model steering geometry/allocation changed during load");
         }
         // The metadata precheck may have observed an earlier pathname target.
-        const auto* admitted_expert=readers[0]->FindTensor("blk.0.ffn_gate_exps.weight");
+        const auto admitted_expert=readers[0]->FindTensor("blk.0.ffn_gate_exps.weight");
         if(!admitted_expert||admitted_expert->type!=precheck_quant)
             return error(e,LIE_INVALID,"model quantization changed during load");
         for(const auto* reader:readers)if(reader){auto pinned=pin_files(*reader);if(pinned!=LIE_OK)return pinned;}

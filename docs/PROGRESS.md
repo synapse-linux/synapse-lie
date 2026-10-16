@@ -19297,3 +19297,33 @@ This advances6.2, not completion of E. C17 tensor/model/session/forward roots,
 remaining vision/state/template/sampling delegation, secondary file cleanup,
 obsolete-provider removal and final hardware/client qualification remain. F
 and historical N2 analysis remain deferred. No GPU/performance claim or E merge.
+
+
+### Phase E: C17 tensor descriptor and split-index ownership (October16)
+
+Qwen tensor parsing, records, dimensions and lookup now belong to a C17 store.
+The private reader has no tensor/dimension vectors or tensor map; it projects
+borrowed optional views and a forward range to existing weight/vision consumers.
+Split assembly copies descriptors in the original shard order without copying
+payloads and retains partial owners on duplicate/allocation failure. The common
+core's existing encoded-block geometry is separated from the GLM parser and
+reused; Qwen's accepted-type subset remains explicit. Shared bounded decoding
+and key lookup primitives replace repetition between metadata/tensor parsers.
+
+Twenty-one focused CPU checks and twenty-one ASan/UBSan checks pass (LSan off
+under ptrace). Independent reference/candidate oracles cover857 tensor cases
+and2,086 metadata cases each, allocator failure and single/split retirement.
+Generic Qwen, MTP and DFlash private consumers compile as non-executed object
+fixtures. No CPU model forward or original-weight inference is performed.
+Provider r50 and four Qwen/GLM bench/server products pass,264 bound hashes
+verify, and both Qwen clients link the canonical C17 metadata/tensor owner.
+The GLM profile,68 protected paths and both protected historical binaries remain
+unchanged. Peak CPU83.5 C stayed below95 C. Actual generated-source and product
+evidence is recorded in the
+[tensor preparation receipt](development/validation/refactor-gguf-tensor-preparation-2026-10-16.json).
+
+Final C17 reader/model/session roots, split/file orchestration, remaining
+state/template/sampling/vision delegation, secondary file close propagation,
+obsolete-provider retirement and phase-end hardware/client/authoritative Q2
+qualification remain. E is open, F and historical N2 analysis are deferred.
+No GPU/performance claim or phase-E merge.

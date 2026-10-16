@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "repository": "https://github.com/gufo-org/gufo",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "first_party_baseline": "b4cdf0d9",
+  "reference": "Selected r49 src/core/gguf_reader.cpp tensor parsing, split descriptor assembly, getters and GgufTensorInfo lifetime",
+  "owned": ["include/lie/gguf_tensor_store.h", "src/gguf_tensor_store.c", "src/gguf_geometry.c", "src/gguf_decode_internal.h"],
+  "scope": "C17 tensor descriptor/index/dimension ownership and split aggregation; shared preexisting C17 encoded block geometry and bounded metadata/tensor decoding primitives",
+  "preserved": ["Selected Qwen storage-format whitelist and rank1..8", "Original dimensions, overflow/alignment/extent rules and accepted overlapping tensor extents", "Source-borrowed names/payloads, shard order and duplicate-name refusal", "Metadata descriptor charge budget; all numerical model code and inference dispatch"],
+  "private_projection": "GgufTensorInfo becomes a non-owning value projection; FindTensor returns an optional view and GetTensors a non-owning forward range. No C++ descriptor/dimension/map storage remains.",
+  "qualification": "CPU compatibility/allocation-failure/retirement fixtures and product compilation are separate from final phase-E model/GPU/performance qualification."
+}

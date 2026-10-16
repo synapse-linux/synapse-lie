@@ -129,7 +129,7 @@ static void qwen_reader(const std::string& path,unsigned count) {
     if(count>1)assert(r->GetMetadataUint32("split.count")==count);
     const float expected[]{1,2,3,4};
     for(unsigned i=0;i<count;++i) {
-        auto *t=r->FindTensor("tensor_"+std::to_string(i));
+        auto t=r->FindTensor("tensor_"+std::to_string(i));
         assert(t&&t->size_bytes==16&&!std::memcmp(t->data,expected,16));
     }
     unmap_failure=1;auto saved=r;

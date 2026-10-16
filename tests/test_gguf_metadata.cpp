@@ -204,8 +204,8 @@ static void check(Bytes b, const std::vector<std::string> &keys,
 int main() {
 #ifndef LIE_METADATA_CANDIDATE
   static_assert(sizeof(gufo::core::GgufMetadataValue) == 40);
-#endif
   static_assert(sizeof(gufo::core::GgufTensorInfo) == 72);
+#endif
   static_assert(sizeof(std::string_view) == 16);
   for (unsigned version : {2u, 3u}) {
     for (unsigned type = 0; type <= 12; ++type) {

@@ -1029,6 +1029,24 @@ focused checks, original-model qualification and merge status remain distinct.
   Full C17 tensor/model/session/forward ownership, secondary file cleanup,
   vision construction and hardware qualification remain open. This does not
   close6.2 or E. [Metadata preparation receipt](validation/refactor-gguf-metadata-preparation-2026-10-16.json).
+  October16 tensor-owner continuation: `gguf_tensor_store.c` owns tensor
+  parsing, inline dimensions, lookup records and split aggregation in C17.
+  The private Qwen reader returns optional/non-owning views and a forward
+  range; its descriptor vector/map and per-tensor dimension vectors are gone.
+  Shared bounded decoding/index primitives serve metadata and tensors. The
+  existing C17 block-geometry implementation is separated and reused by both
+  Qwen and GLM without extending Qwen's accepted types. Rank1..8, row alignment,
+  extents, duplicate keys, shard order and accepted overlaps are preserved.
+  Twenty-one CPU/twenty-one ASan/UBSan checks pass, including857-case tensor
+  and2,086-case metadata reference/candidate oracles and allocation failure.
+  Qwen/MTP/DFlash descriptor consumers also compile as non-executed CPU object
+  fixtures. Provider r50 and four Qwen/GLM bench/server products pass,264 bound
+  hashes and protected sources/binaries verify, with peakCPU83.5 C below95 C.
+  Model arithmetic and dispatch are unchanged. Final C17 reader
+  split/mapping/model/session/forward ownership, vision/state/text consumers,
+  secondary file retirement and phase-end hardware/build retirement gates
+  remain open. This closes tensor descriptor ownership, not6.2 or E.
+  [Tensor preparation receipt](validation/refactor-gguf-tensor-preparation-2026-10-16.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

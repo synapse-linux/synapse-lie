@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+include_guard(GLOBAL)
+include("${CMAKE_CURRENT_LIST_DIR}/gguf-metadata.cmake")
+get_filename_component(lie_tensor_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+add_library(lie_gguf_geometry STATIC "${lie_tensor_root}/src/gguf_geometry.c")
+add_library(lie_gguf_tensors STATIC "${lie_tensor_root}/src/gguf_tensor_store.c")
+foreach(target IN ITEMS lie_gguf_geometry lie_gguf_tensors)
+  target_include_directories(${target} PUBLIC "${lie_tensor_root}/include")
+  target_compile_features(${target} PUBLIC c_std_17)
+endforeach()
+target_link_libraries(lie_gguf_tensors PUBLIC lie_gguf_geometry lie_gguf_metadata)
+unset(lie_tensor_root)

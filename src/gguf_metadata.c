@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 gufo contributors; C17 decoding/storage adaptation. */
 #include "lie/gguf_metadata.h"
+#include "gguf_decode_internal.h"
 #include <limits.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -26,27 +27,13 @@ typedef struct {
   bool allocation_failed;
 } cursor;
 static lie_status fail(lie_error *e, lie_status s, const char *message) {
-  if (e)
-    snprintf(e->message, sizeof(e->message), "%s", message);
-  return s;
+  return lie_gguf_decode_error(e, s, message);
 }
-static bool number(cursor *c, unsigned bytes, uint64_t *out) {
-  if (c->at > c->bytes || bytes > c->bytes - c->at)
-    return false;
-  uint64_t n = 0;
-  for (unsigned i = 0; i < bytes; ++i)
-    n |= (uint64_t)c->data[c->at + i] << (8 * i);
-  c->at += bytes;
-  *out = n;
-  return true;
+static bool number(cursor *c, unsigned width, uint64_t *out) {
+  return lie_gguf_decode_number(c->data, c->bytes, &c->at, width, out);
 }
 static bool string(cursor *c, lie_gguf_string *out) {
-  uint64_t n;
-  if (!number(c, 8, &n) || n > c->bytes - c->at)
-    return false;
-  *out = (lie_gguf_string){(const char *)c->data + c->at, (size_t)n};
-  c->at += (size_t)n;
-  return true;
+  return lie_gguf_decode_string(c->data, c->bytes, &c->at, out);
 }
 static bool charge(cursor *c, uint64_t count, size_t width) {
   if (count > c->budget / width)
@@ -54,22 +41,10 @@ static bool charge(cursor *c, uint64_t count, size_t width) {
   c->budget -= (size_t)count * width;
   return true;
 }
-static uint64_t hash(const char *p, size_t bytes) {
-  uint64_t h = UINT64_C(14695981039346656037);
-  for (size_t i = 0; i < bytes; ++i)
-    h = (h ^ (unsigned char)p[i]) * UINT64_C(1099511628211);
-  return h;
-}
 static size_t slot(const lie_gguf_metadata_store *s, const char *key,
                    size_t bytes) {
-  size_t i = (size_t)hash(key, bytes) & (s->capacity - 1);
-  while (s->index[i]) {
-    const entry *e = s->entries + s->index[i] - 1;
-    if (e->key.bytes == bytes && !memcmp(e->key.data, key, bytes))
-      break;
-    i = (i + 1) & (s->capacity - 1);
-  }
-  return i;
+  return lie_gguf_decode_slot(s->index, s->capacity, s->entries,
+                              sizeof(*s->entries), key, bytes);
 }
 static bool scalar(cursor *c, uint32_t type, lie_gguf_meta_value *v) {
   static const unsigned widths[] = {1, 1, 2, 2, 4, 4, 4, 1, 0, 0, 8, 8, 8};

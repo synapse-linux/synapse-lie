@@ -3687,3 +3687,21 @@ GLM encoded-value catalog API is unchanged; `lie_gguf_string` has the same layou
 and now has a shared declaration. Tensor descriptors/geometry and execution
 precision/dispatch remain unchanged. Full tensor/model/session ownership and
 final GPU qualification are still pending.
+
+
+`lie/gguf_tensor_store.h` owns parsed tensor records, inline rank1..8 dimensions
+and exact-length name lookup in C17. It borrows names/payloads from immutable
+mapped sources. Parsing receives the metadata prefix's reserved descriptor
+budget, retains partial construction on failure, and exposes records only after
+successful construction. Close frees storage without reading borrowed sources.
+Split assembly reserves once and appends records in shard order; duplicate
+names retain a failed destination for checked parent retirement. Source mappings
+must outlive all record consumers. No payload data is read/copied/converted.
+
+The private C++ reader now returns optional value projections and a non-owning
+forward range. These types are not public executor ABI. Their dimensions borrow
+C17 records; moves preserve the backing allocations. Shared C17 encoded block
+geometry keeps the existing GLM API/table, while Qwen retains its original
+storage-format acceptance subset and allows the same overlapping tensor extents.
+Numerical execution, kernel launch/selection and public model/session ABI are
+unchanged. The C++ reader root and split/file orchestration remain transitional.
