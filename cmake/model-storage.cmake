@@ -4,6 +4,7 @@ include_guard(GLOBAL)
 get_filename_component(lie_storage_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 find_package(Threads REQUIRED)
 include("${CMAKE_CURRENT_LIST_DIR}/file-mapping.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/gguf-metadata.cmake")
 add_library(lie_row_gather STATIC
   "${lie_storage_root}/src/row_gather.c"
   "${lie_storage_root}/src/row_read.c")

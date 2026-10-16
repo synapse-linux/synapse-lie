@@ -19266,3 +19266,34 @@ direct OS open/mmap/madvise/munmap/close call, and the engine calls retained
 reader open/close. Final accepted build peak CPU84.875 C below95 C; preserved
 earlier attempts also stayed below95 C. This does not close E.
 [Preparation receipt](development/validation/refactor-file-mapping-preparation-2026-10-16.json).
+
+
+### Phase E: C17 decoded GGUF metadata ownership (October16)
+
+The selected Qwen reader now delegates metadata decoding, normalized array
+storage and lookup to `gguf_metadata.c`. Its metadata map/variant ownership is
+removed; config, DFlash and vision use borrowed typed spans. Split parents keep
+the first shard's metadata alive through the existing checked reader tree.
+Tensor parsing/geometry and all model numerical/dispatch code remain unchanged.
+The v2/v3 acceptance rules,128MiB budget and legacy skipped8/16-bit-array behavior
+are preserved against the retained r48 parser, including truncation, duplicate
+keys, embedded NUL, scalar/array conversions and allocator failure. Partial
+stores remain closable without reading the borrowed source.
+
+The first broader CPU run exposed an existing asynchronous test assumption:
+a discarded speculative read may still own storage after logical invalidation.
+The changed-chunk fixture now polls that completion before asserting its final
+empty state; production reactive code is unchanged. The original failure and
+the initial API-name collision are retained. Nineteen focused CPU checks and nineteen ASan/UBSan checks pass (LSan disabled
+under ptrace), with2,086 acceptance/value comparisons per retained/candidate
+metadata oracle and four allocation-failure points. Final single/split move
+checks pass in both modes; the corrected reactive fixture passes20 consecutive
+runs. Provider r49 and four Qwen/GLM bench/server products pass,257 bound hashes
+verify, and the Qwen clients each link one C17 metadata implementation. Maximum
+CPU temperature was83.875 C below95 C. Final accepted build/test evidence
+is recorded in the [metadata preparation receipt](development/validation/refactor-gguf-metadata-preparation-2026-10-16.json).
+
+This advances6.2, not completion of E. C17 tensor/model/session/forward roots,
+remaining vision/state/template/sampling delegation, secondary file cleanup,
+obsolete-provider removal and final hardware/client qualification remain. F
+and historical N2 analysis remain deferred. No GPU/performance claim or E merge.

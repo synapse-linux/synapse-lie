@@ -2,6 +2,7 @@
 #ifndef LIE_GGUF_H
 #define LIE_GGUF_H
 #include "lie/executor.h"
+#include "lie/gguf_string.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -150,7 +151,6 @@ lie_status lie_gguf_metadata_array_string(const lie_gguf_file *, const char *,
 
 /* One linear pass over an immutable string array. Views borrow the GGUF
  * header until close; no tensor payload or per-element prefix rescanning. */
-typedef struct { const char *data;size_t bytes; } lie_gguf_string;
 lie_status lie_gguf_metadata_array_strings(const lie_gguf_file *,const char *,
     lie_gguf_string *,size_t,size_t *,lie_error *);
 #ifdef __cplusplus

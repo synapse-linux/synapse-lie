@@ -118,7 +118,15 @@ static void c17_payload(const std::string& path) {
 static void qwen_reader(const std::string& path,unsigned count) {
     std::shared_ptr<gufo::core::GgufReader> r;std::string e;
     assert(gufo::core::GgufReader::LieOpenFile(path,&r,&e)&&r);
+    // Move both single-file owners and split parents whose metadata borrows
+    // the first shard. The parent must continue to pin that shard after moves.
+    auto moved=std::make_shared<gufo::core::GgufReader>(std::move(*r));
+    assert(!r->GetMetadataCount());r=moved;
+    std::shared_ptr<gufo::core::GgufReader> replacement;
+    assert(gufo::core::GgufReader::LieOpenFile(path,&replacement,&e));
+    *replacement=std::move(*r);r=replacement;
     assert(r->GetMappedRegions().size()==count&&r->GetTensorCount()==count);
+    if(count>1)assert(r->GetMetadataUint32("split.count")==count);
     const float expected[]{1,2,3,4};
     for(unsigned i=0;i<count;++i) {
         auto *t=r->FindTensor("tensor_"+std::to_string(i));

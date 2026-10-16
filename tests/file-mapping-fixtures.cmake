@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-  adapters/gufo-state/file-mapping-owned-edits.json tools/prepare-file-mapping-fixtures.py)
+  adapters/gufo-state/file-mapping-owned-edits.json adapters/gufo-state/gguf-metadata-owned-edits.json tools/prepare-file-mapping-fixtures.py)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/third_party/gufo-source.json" lie_mapping_pristine)
 foreach(name IN ITEMS src/core/quant/ggml_dequant.cpp src/core/quant/ggml_dequant.hpp src/core/model_config.hpp)
@@ -24,7 +24,7 @@ target_compile_features(test-file-mapping PRIVATE cxx_std_20)
 target_compile_options(test-file-mapping PRIVATE -UNDEBUG -fno-fast-math -ffp-contract=off)
 target_include_directories(test-file-mapping BEFORE PRIVATE
   "${lie_mapping_fixture_root}" "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
-target_link_libraries(test-file-mapping PRIVATE lie_gguf lie_file_mapping)
+target_link_libraries(test-file-mapping PRIVATE lie_gguf lie_file_mapping lie_gguf_metadata)
 target_link_options(test-file-mapping PRIVATE -Wl,--wrap=mmap,--wrap=munmap,--wrap=close,--wrap=madvise)
 add_test(NAME shared-C17-Qwen-GLM-file-mapping-retirement COMMAND test-file-mapping)
 set_tests_properties(shared-C17-Qwen-GLM-file-mapping-retirement PROPERTIES TIMEOUT 60)

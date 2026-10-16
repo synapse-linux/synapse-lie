@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT
+include(cmake/gguf-metadata.cmake)
+set(lie_metadata_reference_root "${CMAKE_CURRENT_BINARY_DIR}/generated-test/metadata-reference")
+execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare-file-mapping-fixtures.py"
+  --reference --output "${lie_metadata_reference_root}" RESULT_VARIABLE lie_metadata_reference_result)
+if(NOT lie_metadata_reference_result EQUAL 0)
+  message(FATAL_ERROR "Cannot extract retained GGUF metadata oracle")
+endif()
+foreach(flavor IN ITEMS reference candidate)
+  if(flavor STREQUAL "reference")
+    set(lie_metadata_test_root "${lie_metadata_reference_root}")
+  else()
+    set(lie_metadata_test_root "${CMAKE_CURRENT_BINARY_DIR}/generated-test/file-mapping")
+  endif()
+  add_executable(test-gguf-metadata-${flavor} tests/test_gguf_metadata.cpp
+    "${lie_metadata_test_root}/src/core/gguf_reader.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb/src/core/quant/ggml_dequant.cpp")
+  target_compile_features(test-gguf-metadata-${flavor} PRIVATE cxx_std_20)
+  target_compile_options(test-gguf-metadata-${flavor} PRIVATE -UNDEBUG -fno-fast-math -ffp-contract=off)
+  if(flavor STREQUAL "candidate")
+    target_compile_definitions(test-gguf-metadata-${flavor} PRIVATE LIE_METADATA_CANDIDATE=1)
+  endif()
+  target_include_directories(test-gguf-metadata-${flavor} BEFORE PRIVATE
+    "${lie_metadata_test_root}" "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
+  target_link_libraries(test-gguf-metadata-${flavor} PRIVATE lie_gguf_metadata lie_file_mapping)
+  target_link_options(test-gguf-metadata-${flavor} PRIVATE -Wl,--wrap=calloc)
+  add_test(NAME C17-metadata-${flavor}-Qwen-reader-compatibility COMMAND test-gguf-metadata-${flavor})
+  set_tests_properties(C17-metadata-${flavor}-Qwen-reader-compatibility PROPERTIES TIMEOUT 60)
+endforeach()
+unset(lie_metadata_reference_root)
+unset(lie_metadata_reference_result)
+unset(lie_metadata_test_root)

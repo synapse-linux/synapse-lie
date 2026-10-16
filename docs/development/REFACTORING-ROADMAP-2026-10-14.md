@@ -1012,6 +1012,23 @@ focused checks, original-model qualification and merge status remain distinct.
   [Shared mapping preparation receipt](validation/refactor-file-mapping-preparation-2026-10-16.json).
   [Reader retirement preparation receipt](validation/refactor-reader-retirement-preparation-2026-10-16.json).
   [Weight-upload preparation receipt](validation/refactor-weight-upload-preparation-2026-10-16.json).
+  October16 metadata-owner continuation: `gguf_metadata.c` now owns decoded
+  metadata, normalized numeric arrays, string views and key lookup in C17.
+  The selected Qwen reader delegates its metadata prefix/getters; config,
+  DFlash and vision borrow typed spans. Split parents borrow the first shard's
+  store and retain that shard. The qualified v2/v3 rules,128MiB charge budget
+  and skipped8/16-bit-array quirk are preserved. Tensor parsing/geometry,
+  numerical code and forward orchestration are unchanged. CPU oracles compare
+  acceptance and values against the retained r48 reader; allocation failures,
+  truncated input and checked mapping retirement are separate fixtures.
+  Nineteen CPU/nineteen ASan/UBSan checks, retained/candidate2,086-case metadata
+  oracles, single/split move tests and four r49 bench/server builds pass.
+  All257 bound source hashes, protected binaries/paths and the GLM profile
+  verify; the actual Qwen reader reaches the C17 metadata owner. No GPU or
+  performance test was run (peakCPU83.875 C).
+  Full C17 tensor/model/session/forward ownership, secondary file cleanup,
+  vision construction and hardware qualification remain open. This does not
+  close6.2 or E. [Metadata preparation receipt](validation/refactor-gguf-metadata-preparation-2026-10-16.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

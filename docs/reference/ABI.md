@@ -3670,3 +3670,20 @@ partial output and preserves both errors. Callers must close any non-null failed
 output. Legacy void destroys/convenience/move operations are fail-fast wrappers;
 they are not the selected retained-construction contract. No executor ABI,
 metadata/tensor layout, numerical identity or GPU dispatch option changes.
+
+
+`lie/gguf_metadata.h` owns decoded Qwen-compatible GGUF metadata in C17.
+Strings borrow immutable source bytes; arrays and lookup descriptors belong to
+an opaque store. Parse can return a partial owner on failure; every non-null
+output must be closed. Close frees descriptors without dereferencing the input.
+Queries return borrowed immutable values; no concurrent close/query is allowed.
+The private Qwen wrapper keeps the file/shard source alive for all consumers.
+Split parents borrow their owned first shard's store, including across moves.
+Numeric spans are private adapter projections, not new executor ABI types.
+
+The normalized kinds preserve the selected reader's v2/v3 rules, bounds,
+scalar/array conversions and legacy skipped small-integer arrays. The existing
+GLM encoded-value catalog API is unchanged; `lie_gguf_string` has the same layout
+and now has a shared declaration. Tensor descriptors/geometry and execution
+precision/dispatch remain unchanged. Full tensor/model/session ownership and
+final GPU qualification are still pending.
