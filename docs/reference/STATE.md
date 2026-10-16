@@ -17,6 +17,12 @@ allocated before device mutation and moved without copying at the existing
 commit point. This storage extraction leaves outer session/forward orchestration
 and image/controller state transitional; CPU container checks are not model
 restore qualification.
+Reset/Sync/Evaluate prefix/restart and publication decisions now run in the
+C17 session controller. Divergent recurrent histories still restart; exact
+prefixes remain unchanged and extensions feed only their tail. Failed forward
+or post-forward host allocation keeps the frontier invalid until successful
+Sync recovery. Snapshot/state bytes and the other session operations retain
+their existing contracts; full hardware state qualification remains pending.
 
 The GLM provider currently declares no prefix-state support. Shared core
 admission refuses requested RAM/SSD cache before opening the store or creating

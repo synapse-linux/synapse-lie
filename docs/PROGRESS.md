@@ -19461,3 +19461,41 @@ consumers, secondary close propagation, legacy dependencies and all final
 hardware/model/client/authoritative Q2 gates remain. Field decisions still run
 in the transitional caller. Private view overhead and throughput are unmeasured.
 E remains open, F deferred; no GPU/performance run or phase-E merge.
+
+### Phase E: C17 Qwen Reset/Sync/Evaluate/feed orchestration (October17)
+
+`qwen_session_control.c` now owns validation, common-prefix/restart decisions,
+chunking, MTP catch-up-before-forward order and host token/validity publication
+for Reset/Sync/Evaluate. Device reset, history clear/hidden-base reset, policy
+reset and rewind retain their original order. The private C++ bridge binds
+immutable facts and original leaves, captures exceptions without unwinding C
+frames, and rethrows their exact identity after return. A host append failure
+after forward is an invalid backend failure, with separate storage detail;
+it must never be treated as a pre-mutation resource refusal or safe cache miss.
+
+Twenty-eight focused CPU and28 ASan/UBSan tests pass (LSan disabled under ptrace).
+The exact retained control bodies and native controller agree on44,484 traces
+and states covering prefixes, chunk sizes, MTP, resets, booleans, long messages,
+typed/unknown exceptions, allocation refusal and recovery. A direct native test
+also verifies post-forward mutation, invalidity and backend/storage distinction.
+These are recording leaves and sentinel writes, not CPU model forward or GPU.
+
+Provider r55 and four Qwen/GLM bench/server builds pass; actual engine objects
+call the native controller and the Qwen products link it once. All289 bound
+hashes, original engine compilation context, GLM profile,68 protected paths and
+prior/protected binaries verify. Source audit restores the exact prior engine
+by reversing only the four control methods/private binding, preserving540
+other provider files,147 HIP/GLM files and state access. Kernel, sampling,
+snapshot, batch and model-lifecycle bodies remain unchanged. The initial local
+manifest-generator syntax error occurred before execution and is retained.
+
+The [control preparation receipt](development/validation/refactor-qwen-session-control-preparation-2026-10-17.json)
+closes these control methods only. Decode/batch, outer Model/Session/layer-forward,
+controller/image/snapshot objects, secondary close propagation and dependency
+retirement remain, followed by all final hardware/client/Q2 gates. Source
+derivation additionally exposed ownership/numerical-profile coupling: the
+Q2-format-only generated Session lacks the C17 host fields required by the
+current state bridge. Its full build is unassessed; resolve and verify that
+composition before6.2/7.1/E closes. The optimized builds above are unaffected.
+E remains open; no GPU/performance run or merge. F and historical N2 remain
+deferred.

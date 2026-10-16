@@ -3794,3 +3794,26 @@ device state, image attachments and controller policy remain transitional;
 moving their fields into C17 is not a claim that orchestration has been ported.
 Public C ABI, snapshot format/version, numerical dispatch and state publication
 order are unchanged. No GPU or performance qualification follows from this port.
+
+### Qwen Reset/Sync/Evaluate control
+
+`qwen_session_control.h` owns validation, common-prefix/restart choice, feed
+chunking, catch-up-before-forward order and token/validity publication for these
+operations. Immutable execution facts and selected nonthrowing leaves borrow
+the current model/session. Reset still performs device reset, host history
+clear/hidden-base reset, controller reset and rewind in that order; logits,
+verification, draft token and statistics are preserved. No kernel/wait/retry
+is added by the C17 controller. Callers serialize and retain all borrowers.
+
+Forward failure retains its exact partial device state and leaves the session
+invalid. Host append refusal happens after forward/hidden-base update, so the
+operation returns `LIE_BACKEND_FAILED`, not a pre-mutation resource refusal.
+The optional result reports the storage status. The private C++ binding
+captures leaf exceptions and rethrows their original identity only after C
+returns; storage refusal also preserves the original exception projection.
+Full leaf messages are retained without a fixed-buffer round trip. Existing
+public C ABI and successful/failed state publication behavior are unchanged.
+
+Decode/batch, outer model/session lifecycle and controller/image/snapshot
+objects remain transitional. CPU recording-leaf oracles are not GPU/model,
+cancellation/graph or performance qualification.

@@ -1,0 +1,99 @@
+/* SPDX-License-Identifier: MIT */
+/* Original selected Qwen Reset/Sync/Evaluate/Feed sequencing, MIT provenance. */
+#include "lie/qwen_session_control.h"
+#include <stdio.h>
+static lie_status fail(lie_error *error, const char *message) {
+    if (error) snprintf(error->message, sizeof(error->message), "%s", message);
+    return LIE_INVALID;
+}
+static bool reset_operations(const lie_qwen_session_control_operations *ops) {
+    return ops && ops->reset_device && ops->reset_policy && ops->rewind;
+}
+lie_status lie_qwen_session_reset(lie_qwen_session_host *host,
+    const lie_qwen_session_control_operations *ops, void *context,
+    lie_error *error) {
+    if (!host || !reset_operations(ops)) return fail(error, "Invalid Qwen session reset binding");
+    host->valid = false;
+    lie_status status = ops->reset_device(context, error);
+    if (status != LIE_OK) return status;
+    lie_session_buffer_clear(&host->tokens);
+    host->hidden_base = 0;
+    status = ops->reset_policy(context, error);
+    if (status != LIE_OK) return status;
+    status = ops->rewind(context, error);
+    if (status != LIE_OK) return status;
+    host->valid = true;
+    return LIE_OK;
+}
+static lie_status feed(lie_qwen_session_host *host,
+    const lie_qwen_session_execution *execution, const int32_t *tokens,
+    size_t count, bool prefill, lie_error *error) {
+    const lie_qwen_session_control_operations *ops = execution->operations;
+    for (size_t off = 0; off < count; off += execution->chunk_tokens) {
+        size_t n = count - off;
+        if (n > execution->chunk_tokens) n = execution->chunk_tokens;
+        const int32_t *chunk = tokens + off;
+        if (execution->mtp && host->tokens.count) {
+            lie_status status = ops->catch_up(execution->context, chunk[0], error);
+            if (status != LIE_OK) return status;
+        }
+        lie_status status = ops->forward(execution->context, chunk, n, prefill,
+            host->logits.data, error);
+        if (status != LIE_OK) return status;
+        size_t kept = n < execution->kept_hidden_rows ? n : execution->kept_hidden_rows;
+        host->hidden_base = (uint32_t)(host->tokens.count + n - kept);
+        status = lie_session_buffer_append(&host->tokens, chunk, n);
+        if (status != LIE_OK) {
+            if (execution->result) execution->result->host_storage_status = status;
+            if (error) snprintf(error->message, sizeof(error->message), "%s",
+                "Cannot append Qwen session host history after forward");
+            return LIE_BACKEND_FAILED;
+        }
+    }
+    return LIE_OK;
+}
+static bool bound(const lie_qwen_session_host *host,
+    const lie_qwen_session_execution *execution) {
+    return host && execution && reset_operations(execution->operations) &&
+        execution->operations->forward && (!execution->mtp || execution->operations->catch_up) &&
+        execution->context_tokens && execution->chunk_tokens &&
+        host->tokens.type == LIE_SESSION_STORAGE_I32 && host->logits.type == LIE_SESSION_STORAGE_F32;
+}
+lie_status lie_qwen_session_sync(lie_qwen_session_host *host,
+    const lie_qwen_session_execution *execution, const int32_t *prompt,
+    size_t count, lie_error *error) {
+    if (execution && execution->result) execution->result->host_storage_status = LIE_OK;
+    if (!count) return fail(error, "prompt is empty");
+    if (!bound(host, execution) || !prompt) return fail(error, "Invalid Qwen session execution binding");
+    if (count > execution->context_tokens) return fail(error, "prompt exceeds the session context");
+    if (!host->valid) {
+        lie_status status = lie_qwen_session_reset(host, execution->operations, execution->context, error);
+        if (status != LIE_OK) return status;
+    }
+    size_t common = 0;
+    const int32_t *history = host->tokens.data;
+    while (common < host->tokens.count && common < count && history[common] == prompt[common])
+        ++common;
+    if (common == count && common == host->tokens.count) return LIE_OK;
+    if (common != host->tokens.count) {
+        lie_status status = lie_qwen_session_reset(host, execution->operations, execution->context, error);
+        if (status != LIE_OK) return status;
+        common = 0;
+    }
+    host->valid = false;
+    lie_status status = feed(host, execution, prompt + common, count - common, true, error);
+    host->valid = status == LIE_OK;
+    return status;
+}
+lie_status lie_qwen_session_evaluate(lie_qwen_session_host *host,
+    const lie_qwen_session_execution *execution, int32_t token, lie_error *error) {
+    if (execution && execution->result) execution->result->host_storage_status = LIE_OK;
+    if (!host) return fail(error, "Invalid Qwen session execution binding");
+    if (!host->valid) return fail(error, "session needs a successful Sync after a failed operation");
+    if (!bound(host, execution)) return fail(error, "Invalid Qwen session execution binding");
+    if (host->tokens.count >= execution->context_tokens) return fail(error, "session context is full");
+    host->valid = false;
+    lie_status status = feed(host, execution, &token, 1, false, error);
+    host->valid = status == LIE_OK;
+    return status;
+}
