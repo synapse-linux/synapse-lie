@@ -934,3 +934,22 @@ The C17 launch plans are ephemeral value objects and contain no device pointer,
 checkpoint payload or shared mutable counter. Both clients link the same owners.
 Final numerical/graph/model/MTP/vision qualification is deferred by owner direction
 to the end of phase E implementation; current checks are CPU/source/link only.
+
+
+## Recurrent extraction candidate state — October 16, 2026
+
+PLE/GDN bindings borrow existing convolution histories, recurrence banks,
+prepared Q/K, output and speculative rollback slots. C17 plans transfer no
+ownership and contain no persistent state or mutable device counter. Scratch
+history remains after `rows * channels` convolution elements; saved-history
+convolution and row-split selection retain the original order. GDN rollback
+row0 stores the full matrix bank; later rows store the original K/value/rate
+payload. Keep1..7 restores retain their original arithmetic and address layout.
+
+Batched descriptors preserve size/alignment/member offsets and seven null
+rollback slots on default initialization. Requests retain disjoint state/scratch;
+queued operations and graphs borrow them until completion. Model/session/root
+allocation, cancellation and reactive output loans remain with their current
+owners. No KV codec, scheduling, cache retention or snapshot policy changes.
+CPU/source/link checks pass; numerical rollback/graph and original-model feature
+acceptance waits for final E qualification.

@@ -1,0 +1,24 @@
+{
+  "schema": "synapse-lie.refactor-recurrent-preparation.v1",
+  "status": "PLE/GDN original numerical source and C17 launch/rollback contracts integrated; CPU/build checks pass; GPU qualification deferred to final E gate",
+  "phase_complete": false,
+  "gpu_run": false,
+  "remaining_recurrent_acceptance": [
+    "Final E original/owned PLE and GDN arithmetic, state/scratch/tail/output priority comparisons",
+    "Final E single/batch and enabled rollback snapshots, keep1..7 restoration and changed-input graph replay",
+    "Final E original Qwen bench/server C1/C2, cache/MTP/vision/reactive ownership and closure"
+  ],
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "evidence": "evidence/refactor-phase-e-recurrent-20261016/checkpoint-preparation.json",
+  "checkpoint_sha256": "4edf0626a3f431a4b4fe5c05b048626345b2fa5fce76426e55050640b9240c9a"
+}

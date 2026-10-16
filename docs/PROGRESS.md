@@ -18189,3 +18189,38 @@ requirements. No GPU scope is frozen/admitted, no benchmark or phase closure is
 claimed. Remaining routed/recurrent/miscellaneous operators, model/session/root
 ownership, vision preparation and sampling delegation stay in the same nine
 open E items. F remains deferred; no develop merge is due for this partial phase.
+
+
+## PLE/GDN source ownership — October 16, 2026
+
+The recurrent increment transfers unchanged PLE gate/convolution/injection,
+GDN convolution/preparation/recurrence/epilogue, batched recurrence and rollback
+kernels into owned HIP. C17 owns their ordered launch plans, borrowed binding
+validation and typed rollback/batch layouts. The original Q8 > F16 > F32 output
+precedence, snapshot prefix slots, scratch history offset and row-split predicate
+remain. Batch retains exactly one HIP last-error query; other calls remain
+enqueue-only. No allocation, stream wait, numerical algorithm or persistent
+format changes. The current admitted Qwen model requires convolution4 and
+head dimension128; the invalid original kernel1 zero-history launch is refused,
+without removing a supported current model shape.
+
+A source audit verifies three numerical sections, six original launcher bodies
+and14 adapter edits.2,620 host-only comparisons cover original launch order,
+all grid/thread dimensions, rollback modes, keep1..7 restoration, batched1..8,
+partial/large rows, actual PLE dilation3 and strided bindings, ABI offsets and
+refusals. Seven focused normal and seven ASan/UBSan checks pass (LSan disabled).
+Initial local reference-struct extraction and missing test-header build failures
+remain recorded. A checkpoint audit initially tried to read a deliberately
+deleted protected path; its corrected deletion-aware check confirms all68
+protected pending paths unchanged.
+
+Provider r14 and both products build. Bench/server resolve the same16 recurrent
+C ABI/policy symbols; original numerical definitions are absent and the selected
+Q2 numerical identity is unchanged. Peak85.25 C is below95 C. No GPU workload,
+frozen GPU plan or performance comparison was run. The
+[preparation receipt](development/validation/refactor-qwen-recurrent-preparation-2026-10-16.json)
+keeps exact exits and final E numerical/state/graph/model acceptance pending.
+All nine open E ledger IDs remain; routed/miscellaneous operations, actual-path
+coverage, model/session/root ownership, vision/sampling and provider retirement
+still prevent phase closure. F stays deferred; no develop merge for this partial
+phase.

@@ -1,0 +1,93 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_RECURRENT_H
+#define LIE_QWEN_RECURRENT_H
+#include "lie/qwen_launch.h"
+#include <stddef.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Borrowed stable per-prefix GPU addresses. C++ default initialization is
+ * retained for the transitional caller; C initializes with {0}. */
+typedef struct lie_qwen_rollback_rows {
+#ifdef __cplusplus
+    float *rows[7]{};
+#else
+    float *rows[7];
+#endif
+} lie_qwen_rollback_rows;
+/* Device-accessible per-request views, matching the original batched layout.
+ * Buffers/history/rollback are disjoint across requests; no ownership transfer. */
+typedef struct lie_qwen_gdn_batch_item {
+    const float *qkv, *z, *alpha_beta;
+    float *conv_state, *conv_scratch, *qn, *kn, *raw, *state, *out;
+    lie_qwen_rollback_rows state_snapshots, conv_snapshots;
+    uint32_t n_tokens;
+} lie_qwen_gdn_batch_item;
+typedef struct {
+    const float *qkv, *z, *alpha_beta, *conv_w, *a, *dt, *norm_w;
+    float *conv_state, *conv_scratch, *qn, *kn, *raw, *state, *out;
+    void *out_q8, *out_half;
+    lie_qwen_rollback_rows state_snapshots, conv_snapshots;
+    uint32_t qkv_stride, z_stride;
+    float eps;
+} lie_qwen_gdn_bindings;
+typedef struct {
+    const float *conv_w, *a, *dt, *norm_w;
+    uint32_t qkv_stride, z_stride, k_heads, v_heads;
+    float eps;
+} lie_qwen_gdn_batch_parameters;
+typedef enum {
+    LIE_QWEN_RECURRENT_PLE_GATE,
+    LIE_QWEN_RECURRENT_PLE_CONV,
+    LIE_QWEN_RECURRENT_PLE_INJECT,
+    LIE_QWEN_RECURRENT_SNAPSHOT,
+    LIE_QWEN_RECURRENT_HISTORY_SHIFT,
+    LIE_QWEN_RECURRENT_COPY,
+    LIE_QWEN_RECURRENT_CONV4_SAVED,
+    LIE_QWEN_RECURRENT_CONV4,
+    LIE_QWEN_RECURRENT_CONV,
+    LIE_QWEN_RECURRENT_PREP_KQ,
+    LIE_QWEN_RECURRENT_PREP_AB,
+    LIE_QWEN_RECURRENT_ROW_SPLIT,
+    LIE_QWEN_RECURRENT_PREP,
+    LIE_QWEN_RECURRENT_GDN,
+    LIE_QWEN_RECURRENT_EPILOGUE,
+    LIE_QWEN_RECURRENT_RESTORE
+} lie_qwen_recurrent_operation;
+typedef struct {
+    lie_qwen_recurrent_operation operation;
+    lie_qwen_launch_grid grid;
+} lie_qwen_recurrent_step;
+enum { LIE_QWEN_RECURRENT_MAX_STEPS = 8 };
+typedef struct {
+    lie_qwen_recurrent_step steps[LIE_QWEN_RECURRENT_MAX_STEPS];
+    uint32_t step_count, channels, history;
+    size_t elements, history_elements;
+    bool batch;
+} lie_qwen_recurrent_plan;
+/* Existing fixed128-wide GDN and PLE launch sequencing only. Invalid extents,
+ * incomplete snapshot capacity or unsupported shapes leave out unchanged.
+ * No allocation, device access, arithmetic/reduction policy or stream drain. */
+bool lie_qwen_ple_gate_plan(uint32_t rows, uint32_t hidden, uint32_t streams,
+                            lie_qwen_recurrent_plan *out);
+bool lie_qwen_ple_conv_plan(uint32_t rows, uint32_t channels, uint32_t kernel, uint32_t dilation,
+                            bool snapshots, lie_qwen_recurrent_plan *out);
+bool lie_qwen_ple_inject_plan(size_t count, lie_qwen_recurrent_plan *out);
+bool lie_qwen_gdn_plan(uint32_t rows, uint32_t k_heads, uint32_t v_heads, uint32_t dim,
+                       uint32_t kernel, bool row_split, bool convolved, bool state_snapshots,
+                       bool conv_snapshots, lie_qwen_recurrent_plan *out);
+bool lie_qwen_gdn_batch_plan(uint32_t count, uint32_t max_tokens, uint32_t k_heads,
+                             uint32_t v_heads, lie_qwen_recurrent_plan *out);
+bool lie_qwen_gdn_restore_plan(uint32_t keep, uint32_t k_heads, uint32_t v_heads,
+                               lie_qwen_recurrent_plan *out);
+/* Host validation examines only descriptor pointers/strides, never GPU data. */
+bool lie_qwen_rollback_rows_valid(lie_qwen_rollback_rows snapshots, uint32_t rows);
+bool lie_qwen_gdn_bindings_valid(const lie_qwen_gdn_bindings *bindings, uint32_t rows,
+                                 uint32_t channels, uint32_t v_heads);
+bool lie_qwen_gdn_batch_parameters_valid(const lie_qwen_gdn_batch_parameters *parameters,
+                                         uint32_t count, uint32_t active, uint32_t channels);
+size_t lie_qwen_gdn_rollback_floats(uint32_t row, uint32_t k_heads, uint32_t v_heads, uint32_t dim);
+#ifdef __cplusplus
+}
+#endif
+#endif

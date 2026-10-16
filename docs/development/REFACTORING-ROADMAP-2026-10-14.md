@@ -642,6 +642,16 @@ focused checks, original-model qualification and merge status remain distinct.
   F32-query/F16-key indexer scores/rank/masks/ties, scalar splits/merge and
   short/long/late-V/last-only WMMA arithmetic/graphs, then original model
   bench/server/cache/MTP/vision/reactive witnesses and independent retirement.
+  PLE/GDN preparation is implemented in owned recurrent HIP and C17 ordered
+  launch/binding/rollback contracts. Three numerical sections and six original
+  launchers are audited;2,620 host comparisons and seven normal/sanitizer tests
+  pass. Provider r14 and both products link the same16 owned symbols, with
+  original numerical definitions absent, unchanged numerical identity and
+  peak85.25 C. Protected68 paths are unchanged. No GPU or performance work.
+  [Recurrent preparation receipt](validation/refactor-qwen-recurrent-preparation-2026-10-16.json).
+  Final E acceptance still needs original/owned PLE/GDN bits/state/scratch/tails,
+  enabled rollback keep1..7 and single/batch graph replay, then original Qwen
+  bench/server/cache/MTP/vision/reactive and independent retirement witnesses.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -655,7 +665,7 @@ focused checks, original-model qualification and merge status remain distinct.
   | `GatedDense`, `HcMix`, `Combine` | Remaining fused gate/up and HC norm/inject/writeback launch/state paths | Selected Q8 pair/down and F16 HC mix/inject numerical bodies are owned; preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
   | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
   | `Attention` | Owned prep/indexer/scalar/WMMA source and C17 launch plans prepared; final arithmetic/graph/model qualification and root scratch ownership remain | Preserve mask order, positions, tail/split, selected WMMA and KV precision; no algorithm change. |
-  | `LinearAttention`, `PleFetch`, `Ple`, `WaitPle` | Recurrent convolution/GDN and PLE row preparation | Preserve recurrent state, row loans, cancellation, event/wait and rollback order. |
+  | `LinearAttention`, `PleFetch`, `Ple`, `WaitPle` | Owned recurrent/PLE numerical source and C17 plans prepared; final GPU/state/graph/model qualification and root ownership remain | Preserve recurrent state, row loans, cancellation, event/wait and rollback order. |
   | `ForwardBody`, `MtpBody`, `MtpHead`, snapshot/rollback methods | Model topology, graph/session/state ownership | C17 owns scheduling/bindings; preserve graph validity and MTP/vision/state behavior under6.2/6.3. |
 
 ### 6 / 7 — Gufo retirement and build contracts

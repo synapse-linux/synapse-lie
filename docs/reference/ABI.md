@@ -3098,3 +3098,22 @@ The existing opt-in F32-prefill policy remains outside WMMA admission and still
 refuses it before any matrix launch. No data representation, mask/rank ordering,
 softmax/reduction, split assignment or precision policy changes in this transfer.
 Source/host/compiler/link checks pass; final E GPU/model acceptance is pending.
+
+
+## Recurrent extraction candidate contract — October 16, 2026
+
+`lie/qwen_recurrent.h` owns fixed128-wide GDN and PLE launch sequencing,
+borrowed rollback/batch layouts and host-only pointer/stride validation. A
+refused plan leaves output unchanged. Inactive higher batch bits and disabled
+snapshot prefixes retain original semantics; enabled prefixes require every
+used snapshot slot. C17 checks index/byte extents before publishing geometry.
+The current model admission remains convolution4/head dimension128/PLE kernel4.
+
+`lie/hip_qwen_recurrent.h` borrows operands, stable device descriptor storage
+and the existing ordered stream. Stack binding/plan values are consumed during
+enqueue; device buffers must survive queued users and graph replay. There is
+no allocation/completion wait. Batch preserves one HIP last-error query; other
+calls remain enqueue-only. Output selection remains Q8 before F16 before F32.
+The private C++ adapter aliases the exact batch/rollback layouts to the C17
+contract; no upstream runtime type enters owned kernels. Numerical/state/graph
+GPU qualification is pending at final E acceptance.

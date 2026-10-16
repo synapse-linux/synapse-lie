@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Gufo contributors; Synapse adaptations.
+#include "lie/hip_qwen_recurrent.h"
+#include "recurrent.hpp"
+using namespace lie::qwen_hip::recurrent;
+namespace {
+static dim3 grid(const lie_qwen_recurrent_step &s) { return dim3(s.grid.x, s.grid.y, s.grid.z); }
+
+} // namespace
+extern "C" bool lie_hip_qwen_ple_gate(const float *key, const float *query, const float *value,
+                                      float *gated, uint32_t rows, uint32_t hidden,
+                                      uint32_t streams, void *queue) {
+    lie_qwen_recurrent_plan p{};
+    if (!key || !query || !value || !gated || !lie_qwen_ple_gate_plan(rows, hidden, streams, &p))
+        return false;
+    const auto &s = p.steps[0];
+    hipLaunchKernelGGL(PleGateKernel, grid(s), dim3(s.grid.threads), 0,
+                       static_cast<hipStream_t>(queue), key, query, value, gated, hidden, streams);
+    return true;
+}
+extern "C" bool lie_hip_qwen_ple_conv(const float *input, const float *weights, float *history,
+                                      float *scratch, float *output,
+                                      lie_qwen_rollback_rows snapshots, uint32_t rows,
+                                      uint32_t channels, uint32_t kernel, uint32_t dilation,
+                                      void *queue) {
+    lie_qwen_recurrent_plan p{};
+    if (!input || !weights || !history || !scratch || !output ||
+        !lie_qwen_rollback_rows_valid(snapshots, rows) ||
+        !lie_qwen_ple_conv_plan(rows, channels, kernel, dilation, snapshots.rows[0] != nullptr, &p))
+        return false;
+    auto stream = static_cast<hipStream_t>(queue);
+    for (uint32_t i = 0; i < p.step_count; ++i) {
+        const auto &s = p.steps[i];
+        switch (s.operation) {
+        case LIE_QWEN_RECURRENT_PLE_CONV:
+            hipLaunchKernelGGL(PleConvKernel, grid(s), dim3(s.grid.threads), 0, stream, input,
+                               weights, history, output, rows, channels, kernel, dilation,
+                               p.history);
+            break;
+        case LIE_QWEN_RECURRENT_SNAPSHOT:
+            hipLaunchKernelGGL(RollingSnapshotKernel, grid(s), dim3(s.grid.threads), 0, stream,
+                               input, channels, history, snapshots, rows - 1, channels, p.history);
+            break;
+        case LIE_QWEN_RECURRENT_HISTORY_SHIFT:
+            hipLaunchKernelGGL(HistoryShiftKernel, grid(s), dim3(s.grid.threads), 0, stream, input,
+                               channels, history, scratch, rows, channels, p.history);
+            break;
+        case LIE_QWEN_RECURRENT_COPY:
+            hipLaunchKernelGGL(CopyKernel, grid(s), dim3(s.grid.threads), 0, stream, scratch,
+                               history, p.history_elements);
+            break;
+        default:
+            return false;
+        }
+    }
+    return true;
+}
+extern "C" bool lie_hip_qwen_ple_inject(float *residual, const float *gated, const float *conv,
+                                        size_t count, void *queue) {
+    lie_qwen_recurrent_plan p{};
+    if (!residual || !gated || !conv || !lie_qwen_ple_inject_plan(count, &p))
+        return false;
+    const auto &s = p.steps[0];
+    hipLaunchKernelGGL(PleInjectKernel, grid(s), dim3(s.grid.threads), 0,
+                       static_cast<hipStream_t>(queue), residual, gated, conv, count);
+    return true;
+}
+extern "C" bool lie_hip_qwen_gdn_restore(float *state, lie_qwen_rollback_rows snapshots,
+                                         uint32_t keep, uint32_t kh, uint32_t vh, void *queue) {
+    lie_qwen_recurrent_plan p{};
+    if (!state || !snapshots.rows[0] || !lie_qwen_gdn_restore_plan(keep, kh, vh, &p))
+        return false;
+    for (uint32_t i = 0; i < keep; ++i)
+        if (!snapshots.rows[i])
+            return false;
+    const auto &s = p.steps[0];
+    hipLaunchKernelGGL(RestoreGdnStateKernel, grid(s), dim3(s.grid.threads), 0,
+                       static_cast<hipStream_t>(queue), state, snapshots, keep, kh, vh);
+    return true;
+}
+extern "C" bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *b, uint32_t rows, uint32_t kh,
+                                 uint32_t vh, uint32_t dim, uint32_t kernel, bool row_split,
+                                 bool convolved, void *queue) {
+    lie_qwen_recurrent_plan p{};
+    if (!b || !lie_qwen_gdn_plan(rows, kh, vh, dim, kernel, row_split, convolved,
+                                 b->state_snapshots.rows[0] != nullptr,
+                                 b->conv_snapshots.rows[0] != nullptr, &p))
+        return false;
+    if ((!convolved && !b->conv_w) || !lie_qwen_gdn_bindings_valid(b, rows, p.channels, vh))
+        return false;
+    auto stream = static_cast<hipStream_t>(queue);
+    for (uint32_t i = 0; i < p.step_count; ++i) {
+        const auto &s = p.steps[i];
+        switch (s.operation) {
+        case LIE_QWEN_RECURRENT_CONV4_SAVED:
+            hipLaunchKernelGGL((SsmConv4Kernel<true, false>), grid(s), dim3(s.grid.threads), 0,
+                               stream, b->qkv, b->qkv_stride, b->conv_w, b->conv_state,
+                               b->conv_scratch, rows, p.channels, b->conv_snapshots, nullptr, 0);
+            break;
+        case LIE_QWEN_RECURRENT_CONV4:
+            hipLaunchKernelGGL((SsmConv4Kernel<false, false>), grid(s), dim3(s.grid.threads), 0,
+                               stream, b->qkv, b->qkv_stride, b->conv_w, b->conv_state,
+                               b->conv_scratch, rows, p.channels, RollbackRows{}, nullptr, 0);
+            break;
+        case LIE_QWEN_RECURRENT_CONV:
+            hipLaunchKernelGGL(SsmConvKernel, grid(s), dim3(s.grid.threads), 0, stream, b->qkv,
+                               b->qkv_stride, b->conv_w, b->conv_state, b->conv_scratch, rows,
+                               p.channels, kernel);
+            break;
+        case LIE_QWEN_RECURRENT_SNAPSHOT:
+            hipLaunchKernelGGL(RollingSnapshotKernel, grid(s), dim3(s.grid.threads), 0, stream,
+                               b->qkv, b->qkv_stride, b->conv_state, b->conv_snapshots, rows - 1,
+                               p.channels, p.history);
+            break;
+        case LIE_QWEN_RECURRENT_HISTORY_SHIFT:
+            hipLaunchKernelGGL(HistoryShiftKernel, grid(s), dim3(s.grid.threads), 0, stream, b->qkv,
+                               b->qkv_stride, b->conv_state, b->conv_scratch + p.elements, rows,
+                               p.channels, p.history);
+            break;
+        case LIE_QWEN_RECURRENT_COPY:
+            hipLaunchKernelGGL(CopyKernel, grid(s), dim3(s.grid.threads), 0, stream,
+                               b->conv_scratch + p.elements, b->conv_state, p.history_elements);
+            break;
+        case LIE_QWEN_RECURRENT_PREP_KQ:
+            hipLaunchKernelGGL(GdnPrepKqKernel, grid(s), dim3(s.grid.threads), 0, stream,
+                               b->conv_scratch, b->qn, rows, kh, p.channels, b->eps);
+            break;
+        case LIE_QWEN_RECURRENT_PREP_AB:
+            hipLaunchKernelGGL(GdnPrepAbKernel, grid(s), dim3(s.grid.threads), 0, stream,
+                               b->alpha_beta, b->a, b->dt, b->kn, static_cast<size_t>(rows) * vh,
+                               vh);
+            break;
+        case LIE_QWEN_RECURRENT_ROW_SPLIT:
+            hipLaunchKernelGGL(GdnRowSplitKernel, grid(s), dim3(s.grid.threads), 0, stream,
+                               b->conv_scratch, b->qn, b->kn, b->state, b->raw, rows, kh, vh);
+            break;
+        case LIE_QWEN_RECURRENT_PREP:
+            hipLaunchKernelGGL(GdnPrepKernel<false>, grid(s), dim3(s.grid.threads), 0, stream,
+                               b->conv_scratch, b->qn, b->kn, rows * kh, kh, p.channels, b->eps,
+                               nullptr, 0);
+            break;
+        case LIE_QWEN_RECURRENT_GDN:
+            hipLaunchKernelGGL(GdnKernel<false>, grid(s), dim3(s.grid.threads), 0, stream,
+                               b->conv_scratch, b->qn, b->kn, b->alpha_beta, b->a, b->dt, b->state,
+                               b->raw, b->state_snapshots, rows, kh, vh, nullptr, 0);
+            break;
+        case LIE_QWEN_RECURRENT_EPILOGUE:
+            hipLaunchKernelGGL(GdnEpilogueKernel<false>, grid(s), dim3(s.grid.threads), 0, stream,
+                               b->raw, b->z, b->z_stride, b->norm_w, b->out, b->out_q8,
+                               static_cast<__half *>(b->out_half), rows * vh, vh, b->eps, nullptr,
+                               0);
+            break;
+        default:
+            return false;
+        }
+    }
+    return true;
+}
+extern "C" bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
+                                       uint32_t max_tokens, uint32_t active,
+                                       const lie_qwen_gdn_batch_parameters *b, void *queue) {
+    lie_qwen_recurrent_plan p{};
+    if (!items || !b || !lie_qwen_gdn_batch_plan(count, max_tokens, b->k_heads, b->v_heads, &p))
+        return false;
+    if (!lie_qwen_gdn_batch_parameters_valid(b, count, active, p.channels))
+        return false;
+    auto stream = static_cast<hipStream_t>(queue);
+    for (uint32_t i = 0; i < p.step_count; ++i) {
+        const auto &s = p.steps[i];
+        switch (s.operation) {
+        case LIE_QWEN_RECURRENT_CONV4_SAVED:
+            hipLaunchKernelGGL((SsmConv4Kernel<true, true>), grid(s), dim3(s.grid.threads), 0,
+                               stream, nullptr, b->qkv_stride, b->conv_w, nullptr, nullptr,
+                               max_tokens, p.channels, RollbackRows{}, items, active);
+            break;
+        case LIE_QWEN_RECURRENT_PREP:
+            hipLaunchKernelGGL(GdnPrepKernel<true>, grid(s), dim3(s.grid.threads), 0, stream,
+                               nullptr, nullptr, nullptr, max_tokens * b->k_heads, b->k_heads,
+                               p.channels, b->eps, items, active);
+            break;
+        case LIE_QWEN_RECURRENT_GDN:
+            hipLaunchKernelGGL(GdnKernel<true>, grid(s), dim3(s.grid.threads), 0, stream, nullptr,
+                               nullptr, nullptr, nullptr, b->a, b->dt, nullptr, nullptr,
+                               RollbackRows{}, max_tokens, b->k_heads, b->v_heads, items, active);
+            break;
+        case LIE_QWEN_RECURRENT_EPILOGUE:
+            hipLaunchKernelGGL(GdnEpilogueKernel<true>, grid(s), dim3(s.grid.threads), 0, stream,
+                               nullptr, nullptr, b->z_stride, b->norm_w, nullptr, nullptr, nullptr,
+                               max_tokens * b->v_heads, b->v_heads, b->eps, items, active);
+            break;
+        default:
+            return false;
+        }
+    }
+    return hipGetLastError() == hipSuccess;
+}

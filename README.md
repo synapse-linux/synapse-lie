@@ -55,6 +55,11 @@ Attention preparation, F32-query/F16-key indexer and scalar/WMMA attention
 also have owned HIP modules and C17 launch policy. Local source/geometry,
 sanitizer and common bench/server link checks pass; GPU/model qualification
 is deferred until the phase E implementation is complete.
+PLE convolution/injection and GDN recurrent kernels now also use owned HIP
+and C17 launch/rollback descriptors.2,620 host comparisons preserve original
+launch order, batched layouts and snapshot rules; local builds and seven
+normal/sanitizer checks pass. GPU/state/graph/model acceptance remains deferred
+to final E qualification. Model/session/root allocation remains transitional.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

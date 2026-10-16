@@ -1,0 +1,29 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r13-20261016/src/models/qwen38_flash_next/kernels/rocm",
+  "reference_files": {
+    "kernels.hip.cpp": "82314dff3862fe46c84e72470ddb790e467119ff76fd4f0ef4e08388adf97069",
+    "kernels.hpp": "5848ca4f76af608b1abd40cd03361ffa162c37de2692ce4cf138d7714a0b20ca"
+  },
+  "exact_sections": {
+    "recurrent": "f5008e7cc4cb9f28f210c1b76566c86167f043e3c3075184b4b041a839ea4960",
+    "copy": "5a6c83658f22a6c513526c2caaefdffaa8cd31976c85381ce9cbfeab2c7bb9cb",
+    "softplus": "94eaa94791068cbd98ca662f8057fcee4187ad2bbafe0d33d962d17b24cf3f86"
+  },
+  "arithmetic_changed": false,
+  "rollback_format_changed": false,
+  "kernel_launch_order_changed": false,
+  "gpu_qualified": false,
+  "performance_measured": false,
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "compiled_admission": {
+    "ssm_conv_kernel": 4,
+    "ssm_head_dim": 128,
+    "ple_conv_kernel": 4
+  },
+  "admission_reference": {
+    "path": ".deps/gufo-state-access-refactor-e-provider-r13-20261016/src/models/qwen38_flash_next/config.cpp",
+    "sha256": "37c5d04eef38a1f70622c97e67e5e68f11e6e1e6fc3adfdaa5e79a92b1b5ba29"
+  }
+}
