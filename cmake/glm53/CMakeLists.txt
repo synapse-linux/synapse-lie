@@ -561,7 +561,7 @@ if(LIE_GLM53_HIP)
     message(FATAL_ERROR "Shared packed-dot overlay failed: ${glm_packed_dot_error}")
   endif()
   target_include_directories(lie_glm53_qwen_quant SYSTEM BEFORE PRIVATE "${glm_packed_dot_overlay}")
-  target_include_directories(lie_glm53_qwen_quant PRIVATE "${LIE_ROOT}/kernels/hip")
+  target_include_directories(lie_glm53_qwen_quant PRIVATE "${LIE_ROOT}/kernels/hip" "${LIE_ROOT}/adapters/hip")
   target_compile_definitions(lie_glm53_qwen_quant PRIVATE
     LIE_GLM53_Q8_DECODE_ROWS2=$<BOOL:${LIE_GLM53_Q8_DECODE_ROWS2}>
     LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS=$<BOOL:${LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS}>
@@ -657,7 +657,7 @@ if(LIE_GLM53_HIP)
     configure_file("${LIE_ROOT}/adapters/hip/matrix-fragments-compat.hpp"
       "${glm_fragment_overlay}/mma.hpp" COPYONLY)
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_fragment_overlay}")
-    target_include_directories(lie_glm53_qwen_mmq PRIVATE "${LIE_ROOT}/kernels/hip")
+    target_include_directories(lie_glm53_qwen_mmq PRIVATE "${LIE_ROOT}/kernels/hip" "${LIE_ROOT}/adapters/hip")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_half_overlay}")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_packed_dot_overlay}")
     set(glm_mmq_quantizer_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/mmq-quantizer")

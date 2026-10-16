@@ -92,6 +92,9 @@ variants are preserved; compiler/source checks do not qualify GPU arithmetic.
 The MMQ activation quantizer and its D4/DS4/D2S6 packed layouts also share one
 owned HIP implementation, with original launch geometry and rounding preserved.
 Final numerical and graph acceptance remains pending.
+Encoded HIP weight layouts and codebooks now also have shared owners. Qwen and
+GLM use the same declarations and table bytes through private aliases; no
+additional model format is admitted by this refactoring.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

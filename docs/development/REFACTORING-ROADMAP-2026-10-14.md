@@ -739,6 +739,18 @@ focused checks, original-model qualification and merge status remain distinct.
   C17 source hashes, GLM profile, protected68 paths and historical benchmark
   remain unchanged. No GPU numerical/graph/model/performance check ran.
   [MMQ quantizer preparation receipt](validation/refactor-mmq-quantizer-preparation-2026-10-16.json).
+  Encoded weight layouts and codebooks now have separate owned HIP headers:
+  27 declarations and11 tables retain the identical pinned Qwen/GLM bytes.
+  Private aliases preserve constants/guards; existing owned Q8/MMVQ ports use
+  the same layouts and IQ2 table. No format admission/dispatch change is made.
+  Source audits,138 compiler-only ABI/alias/array checks, strict macro-state
+  compilation, three actual dependency graphs and four products pass
+  (peak82.25 C). Q8 GEMM device text/data are byte-identical. Across50 MoE
+  functions only codebook PC-relative addends change; they resolve to the same
+  2048-byte IQ2 data, with every other text byte identical and no extra table
+  emitted. The initial offline instruction-parser failure is preserved.
+  GPU arithmetic/graph/model/performance acceptance remains pending.
+  [Encoded-format preparation receipt](validation/refactor-quantized-formats-preparation-2026-10-16.json).
   The old pool/context and MMQ numerical templates
   remain implementation work; moving their host policy does not retire them.
   Remaining: enumerate each reached Qwen operator and its upstream type/state

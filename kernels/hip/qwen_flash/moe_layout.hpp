@@ -32,11 +32,11 @@ SOFTWARE.
 namespace lie::qwen_hip::moe_vector {
 using vector_math::block_q8_0;using vector_math::block_q8_1;
 using MoeBatchGroup=lie_qwen_moe_batch_group;
-struct block_q5_1 {half2 dm;uint8_t qh[4],qs[16];};
-struct block_q2_K {uint8_t scales[16],qs[64];half2 dm;};
-struct block_q4_K {half2 dm;uint8_t scales[12],qs[128];};
-struct block_q5_K {half2 dm;uint8_t scales[12],qh[32],qs[128];};
-struct block_iq2_xxs {half d;uint16_t qs[32];};
+using block_q5_1=::lie::hip_formats::block_q5_1;
+using block_q2_K=::lie::hip_formats::block_q2_K;
+using block_q4_K=::lie::hip_formats::block_q4_K;
+using block_q5_K=::lie::hip_formats::block_q5_K;
+using block_iq2_xxs=::lie::hip_formats::block_iq2_xxs;
 static_assert(sizeof(block_q5_1)==24 && alignof(block_q5_1)==4);
 static_assert(sizeof(block_q2_K)==84 && alignof(block_q2_K)==4 && offsetof(block_q2_K,dm)==80);
 static_assert(sizeof(block_q4_K)==144 && alignof(block_q4_K)==4 && offsetof(block_q4_K,qs)==16);

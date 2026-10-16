@@ -18563,3 +18563,35 @@ encoded weight layouts/type traits, matrix templates, typed helpers,
 model/session/graph/root, sampling/vision and final acceptance stay in the
 existing E roadmap; no phase or ownership-retirement claim is added.
 [Receipt](development/validation/refactor-mmq-quantizer-preparation-2026-10-16.json).
+
+## Phase E shared encoded-format preparation — October 16, 2026
+
+Separate owned HIP headers now contain the27 encoded layout declarations and
+11 codebooks whose pinned Qwen and GLM source was identical. Declarations,
+table bytes and private macro contracts are preserved. Qwen's existing owned
+Q8/MMVQ modules import those types and its IQ2 table; GLM installs private
+aliases before the original guarded common include. Layout-only consumers
+do not include the codebook header. This changes no format admission, selected
+variant, scale equation, rounding, launch geometry or core/reactive lifecycle.
+
+Source/guard/macro audits,138 compiler-only size/alignment/offset/alias/array
+checks, strict standalone compilation and all four Qwen/GLM products pass.
+Three real compiler dependency graphs confirm the actual bindings. Q8 GEMM
+device text/rodata are byte-identical to r27. Across50 MoE functions the only
+changed text words are IQ2 table PC-relative addends: both versions resolve to
+the identical2048-byte table. After adjusting only those verified relocation
+words, every text byte matches, including disassembly-elided padding. MoE
+rodata size/table count stay unchanged. These are compiler-artifact checks,
+not GPU numerical or performance qualification. The first offline parser
+failed on a tabbed elision marker; that exit1 is preserved and the corrected
+parser passes with the stronger raw-text comparison.
+
+Peak CPU82.25 C. Selected GLM profile bytes,68 protected pending paths and the
+historical approximately1570 PP product remain unchanged. Bound C17 sources
+still match the prior checkpoint; its twelve normal and twelve ASan/UBSan
+checks are reused only for that unchanged host scope. Four temporary identical
+object copies were removed after extraction; original objects are retained.
+No GPU/model/performance command ran. E remains open for remaining MMQ
+type-traits/helpers/wrappers/matrix templates, pool/context/model/session/graph
+root ownership, sampling/vision, obsolete-provider retirement and final gates.
+[Receipt](development/validation/refactor-quantized-formats-preparation-2026-10-16.json).

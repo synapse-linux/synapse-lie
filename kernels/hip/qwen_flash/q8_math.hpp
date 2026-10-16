@@ -4,11 +4,9 @@
 #define LIE_HIP_QWEN_Q8_MATH_HPP
 #include <hip/hip_fp16.h>
 #include <cstdint>
+#include "../quantized_formats.hpp"
 namespace lie::qwen_hip::q8_math {
-struct Q8_0Block {
-  __half d;
-  std::int8_t qs[32];
-};
+using Q8_0Block=::lie::hip_formats::block_q8_0;
 static_assert(sizeof(Q8_0Block) == 34, "block_q8_0 must be 34 bytes");
 
 using int32x4_t = __attribute__((__vector_size__(4 * sizeof(int)))) int;

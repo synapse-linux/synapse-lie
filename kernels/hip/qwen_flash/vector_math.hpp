@@ -31,7 +31,7 @@ SOFTWARE.
 #include <hip/hip_runtime.h>
 namespace lie::qwen_hip::vector_math {
 using block_q8_0=q8_math::Q8_0Block;
-struct block_q8_1 {__half2 ds;std::int8_t qs[32];};
+using block_q8_1=::lie::hip_formats::block_q8_1;
 static_assert(sizeof(block_q8_1)==36 && alignof(block_q8_1)==4);
 constexpr int QK8_0=32,QK8_1=32,QI8_0=8,VDR_Q8_0_Q8_1_MMVQ=2;
 using ::lie::hip_quantized::ggml_hip_dp4a;

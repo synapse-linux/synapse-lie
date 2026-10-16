@@ -45,8 +45,8 @@ def main():
         assert part in (ROOT/'kernels/hip/qwen_flash'/target).read_text(),n
     a=gg.index('GGML_TABLE_BEGIN(uint64_t, iq2xxs_grid, 256)');b=gg.index('GGML_TABLE_END()',a)+len('GGML_TABLE_END()');table=gg[a:b]
     assert hashlib.sha256(table.encode()).hexdigest()==p['exact_sections']['iq2_codebook']
-    table=table.replace('GGML_TABLE_BEGIN(uint64_t, iq2xxs_grid, 256)','static const __device__ uint64_t iq2xxs_grid[256] = {').replace('GGML_TABLE_END()','};')
-    assert table in (ROOT/'kernels/hip/qwen_flash/iq2_magnitudes.hpp').read_text()
+    assert table in (ROOT/'kernels/hip/quantized_codebooks.hpp').read_text()
+    assert 'using ::lie::hip_formats::iq2xxs_grid;' in (ROOT/'kernels/hip/qwen_flash/iq2_magnitudes.hpp').read_text()
     target=(ROOT/'kernels/hip/qwen_flash/moe_dot.hpp').read_text()
     packed=(ROOT/'kernels/hip/packed_dot.hpp').read_text()
     for n,h in p['exact_dot_functions'].items():
