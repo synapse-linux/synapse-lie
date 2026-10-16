@@ -229,12 +229,15 @@ lie_status lie_gguf_metadata_parse(const void *data, size_t bytes,
   while (s->capacity < (size_t)metadata * 2)
     s->capacity *= 2;
   s->entries = metadata ? calloc((size_t)metadata, sizeof(entry)) : NULL;
+  if (s->entries)
+    s->info.owned_bytes += (size_t)metadata * sizeof(entry);
   s->index = calloc(s->capacity, sizeof(size_t));
+  if (s->index)
+    s->info.owned_bytes += s->capacity * sizeof(size_t);
   if ((metadata && !s->entries) || !s->index)
     return fail(error, LIE_RESOURCE_LIMIT,
                 "Cannot allocate GGUF metadata index");
-  s->info.owned_bytes +=
-      (size_t)metadata * sizeof(entry) + s->capacity * sizeof(size_t);
+
   for (size_t i = 0; i < (size_t)metadata; ++i) {
     entry *e = s->entries + i;
     s->initialized = i + 1;
@@ -280,4 +283,25 @@ lie_gguf_metadata_store_find(const lie_gguf_metadata_store *s, const char *key,
     return NULL;
   size_t i = slot(s, key, bytes), index = s->index[i];
   return index ? &s->entries[index - 1].value : NULL;
+}
+
+bool lie_gguf_metadata_as_u64(const lie_gguf_meta_value *v, uint64_t *out) {
+  if (!v || !out)
+    return false;
+  if (v->kind == LIE_GGUF_META_U64) {
+    *out = v->value.u64;
+    return true;
+  }
+  if (v->kind == LIE_GGUF_META_I64 && v->value.i64 >= 0) {
+    *out = (uint64_t)v->value.i64;
+    return true;
+  }
+  return false;
+}
+bool lie_gguf_metadata_as_u32(const lie_gguf_meta_value *v, uint32_t *out) {
+  uint64_t n;
+  if (!out || !lie_gguf_metadata_as_u64(v, &n) || n > UINT32_MAX)
+    return false;
+  *out = (uint32_t)n;
+  return true;
 }

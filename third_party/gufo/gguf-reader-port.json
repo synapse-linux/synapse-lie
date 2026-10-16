@@ -1,0 +1,11 @@
+{
+ "SPDX-License-Identifier":"MIT",
+ "repository":"https://github.com/gufo-org/gufo",
+ "source_pin":"f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+ "first_party_baseline":"4eff4a46",
+ "reference":"Selected r50 src/core/gguf_reader.cpp source ownership, single-file/memory admission, split validation/path formatting and checked retirement",
+ "owned":["include/lie/gguf_reader.h","include/lie/gguf_split_path.h","src/gguf_reader.c","src/gguf_split_path.c"],
+ "preserved":["Qwen O_RDONLY full PROT_READ/MAP_PRIVATE mapping and sequential advice","Memory parsing does not admit/open a split file set","Split metadata validation/count bounds/version/architecture/order and numeric filename-field widths","v2/v3 metadata, original tensor formats/layout/geometry and payload views","Ordered checked close, retained partial roots, no reopen/remap or foreign FD close"],
+ "changes":["C17 owns the entire source/shard/region tree; C++ reader is a one-pointer non-owning projection facade around that owner","C17 filename grammar/formatting preserves the selected regex/native POSIX behavior, checked against the retained C++ reader","Scalar unsigned metadata projections are shared in C17","Exact host bookkeeping includes retained partial allocations; metadata partial index/entry allocations are now counted individually","Source-root mutation and close reject reentry; legacy convenience/destructor/move wrappers remain fail-fast on checked-close failure"],
+ "qualification":"CPU synthetic files/allocator/map/FD/reentry fixtures and compilation only until final phase-E hardware/model/client qualification; no throughput or model quality claim."
+}

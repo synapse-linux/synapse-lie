@@ -18,6 +18,8 @@ typedef struct lie_file_mapping lie_file_mapping;
 lie_status lie_file_mapping_open(const char *,int flags,lie_file_mapping **,lie_error *);
 lie_status lie_file_mapping_duplicate(int descriptor,lie_file_mapping **,lie_error *);
 lie_status lie_file_mapping_map(lie_file_mapping *,size_t bytes,bool sequential,lie_error *);
+/* Actual host object only, not mapped bytes or OS page tables. */
+size_t lie_file_mapping_owned_bytes(const lie_file_mapping *);
 int lie_file_mapping_descriptor(const lie_file_mapping *);
 const void *lie_file_mapping_data(const lie_file_mapping *,size_t *bytes);
 /* Unmap before descriptor close. Failed munmap keeps the address and descriptor;

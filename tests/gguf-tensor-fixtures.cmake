@@ -13,7 +13,7 @@ foreach(flavor IN ITEMS reference candidate)
   target_compile_options(test-gguf-tensors-${flavor} PRIVATE -UNDEBUG -fno-fast-math -ffp-contract=off)
   target_include_directories(test-gguf-tensors-${flavor} BEFORE PRIVATE
     "${lie_tensor_test_root}" "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
-  target_link_libraries(test-gguf-tensors-${flavor} PRIVATE lie_gguf_tensors lie_file_mapping)
+  target_link_libraries(test-gguf-tensors-${flavor} PRIVATE lie_gguf_reader)
   target_link_options(test-gguf-tensors-${flavor} PRIVATE -Wl,--wrap=calloc)
   add_test(NAME C17-tensors-${flavor}-Qwen-reader-compatibility COMMAND test-gguf-tensors-${flavor})
   set_tests_properties(C17-tensors-${flavor}-Qwen-reader-compatibility PROPERTIES TIMEOUT 60)
@@ -35,6 +35,6 @@ add_library(test-gguf-tensor-consumers OBJECT
 target_compile_features(test-gguf-tensor-consumers PRIVATE cxx_std_20)
 target_include_directories(test-gguf-tensor-consumers BEFORE PRIVATE
   "${lie_tensor_consumer_root}" "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
-target_link_libraries(test-gguf-tensor-consumers PRIVATE lie_gguf_tensors)
+target_link_libraries(test-gguf-tensor-consumers PRIVATE lie_gguf_reader)
 unset(lie_tensor_consumer_root)
 unset(lie_tensor_consumer_result)

@@ -22,7 +22,7 @@ foreach(flavor IN ITEMS reference candidate)
   endif()
   target_include_directories(test-gguf-metadata-${flavor} BEFORE PRIVATE
     "${lie_metadata_test_root}" "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
-  target_link_libraries(test-gguf-metadata-${flavor} PRIVATE lie_gguf_tensors lie_file_mapping)
+  target_link_libraries(test-gguf-metadata-${flavor} PRIVATE lie_gguf_reader)
   target_link_options(test-gguf-metadata-${flavor} PRIVATE -Wl,--wrap=calloc)
   add_test(NAME C17-metadata-${flavor}-Qwen-reader-compatibility COMMAND test-gguf-metadata-${flavor})
   set_tests_properties(C17-metadata-${flavor}-Qwen-reader-compatibility PROPERTIES TIMEOUT 60)

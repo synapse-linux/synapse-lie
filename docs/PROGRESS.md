@@ -19327,3 +19327,34 @@ state/template/sampling/vision delegation, secondary file close propagation,
 obsolete-provider retirement and phase-end hardware/client/authoritative Q2
 qualification remain. E is open, F and historical N2 analysis are deferred.
 No GPU/performance claim or phase-E merge.
+
+
+### Phase E: C17 mapped reader/shard root (October16/17)
+
+`gguf_reader.c` now owns single-file/memory admission, the shard/region tree,
+provisional first-shard retention, metadata/tensor parents and ordered checked
+retirement. The private C++ reader has one opaque pointer; no mapping, shard
+vector or descriptor ownership remains there. C17 path parsing/formatting keeps
+the selected grammar, minimum widths and metadata identities, including the
+intentional distinction between file and memory admission. Root mutation/close
+refuses reentry, retains partial resources on OS failure and resumes retirement.
+
+Twenty-three focused CPU and twenty-three ASan/UBSan checks pass (LSan disabled
+under ptrace). Root oracles cover15 file cases,270 filename grammar/format cases,
+25 allocation-failure points, exact host bookkeeping and mmap/FD/reentry faults.
+The857-case tensor and2,086-case metadata oracles, private Qwen/MTP/DFlash object
+consumers and existing reactive/retirement contracts remain green. A partial
+metadata accounting omission was corrected: an allocated entry/index is counted
+even when its peer allocation fails. Numerical/model algorithms are unchanged.
+Initial indentation and signed-size fixture compiler failures are retained.
+
+Provider r51 and four Qwen/GLM bench/server products pass,271 bound source
+hashes verify, and actual reader-object symbols reach C17 root open/close/query
+without direct OS/parser-retirement calls. The GLM profile,68 protected paths
+and both protected historical binaries remain unchanged. Peak CPU86.75 C stayed
+below95 C. The [reader-root preparation receipt](development/validation/refactor-gguf-reader-root-preparation-2026-10-17.json)
+records generated-source and actual product linkage checks. C17 outer model/
+session/forward ownership, remaining vision/state/template/sampling consumers,
+secondary file close propagation, legacy wrapper/dependency retirement and final
+phase-E hardware/client/authoritative Q2 qualification remain. E is open; F and
+historical N2 analysis remain deferred. No GPU/performance claim or E merge.

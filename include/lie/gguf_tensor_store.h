@@ -35,6 +35,8 @@ lie_status lie_gguf_tensor_store_append(lie_gguf_tensor_store *,
                                         const lie_gguf_tensor_store *,
                                         lie_error *);
 void lie_gguf_tensor_store_close(lie_gguf_tensor_store **);
+/* Includes actually allocated partial records/index; no borrowed payload. */
+size_t lie_gguf_tensor_store_owned_bytes(const lie_gguf_tensor_store *);
 size_t lie_gguf_tensor_store_count(const lie_gguf_tensor_store *);
 const lie_gguf_tensor_record *
 lie_gguf_tensor_store_records(const lie_gguf_tensor_store *, size_t *);

@@ -69,3 +69,5 @@ lie_status lie_file_mapping_close(lie_file_mapping **out,lie_error *e) {
     }
     free(p);*out=NULL;return LIE_OK;
 }
+
+size_t lie_file_mapping_owned_bytes(const lie_file_mapping *p){return p?sizeof(*p):0;}

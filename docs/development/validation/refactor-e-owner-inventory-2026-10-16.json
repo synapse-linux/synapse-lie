@@ -29,12 +29,12 @@
       "role": "Qwen loaded model and weights",
       "path": "adapters/gufo.cpp",
       "sha256": "cecf47e2bd48d3a4bc0ab7ede1327252c771f3e06577bea0c2a75abb7a0479d1",
-      "current_owner": "Transitional Runtime/qfn::Model and reader/shard root; C17 decoded metadata, tensor records/lookup, mappings, upload and read staging",
+      "current_owner": "Transitional Runtime/qfn::Model; C17 reader/shard/mapping/metadata/tensor/upload/read-staging owners",
       "roadmap_items": [
         "0.1",
         "6.2"
       ],
-      "remaining": "Selected single/split mapped-reader and model/device/executor/native-session construction retain partial roots. Shared C17 owns FD/map and checked close. Replace outer Runtime/Model, C++ reader/shard root and split orchestration and forward orchestration; secondary C17 GGUF file/weight-source cleanup and vision Impl construction remain. Retire legacy convenience/move wrappers and qualify hardware failure paths.",
+      "remaining": "Replace outer Runtime/Model and session/layer-forward orchestration; secondary C17 GGUF/weight-source cleanup and vision Impl/Prepare construction remain. Retire legacy convenience/destroy/move wrappers and qualify hardware failure paths.",
       "resource_contract": {
         "path": "include/lie/gpu_resources.h",
         "sha256": "f70bf755ddcacbbeb02e5d99fc387a5546bf87ea418d38311b2e673b657b2879",
@@ -78,23 +78,32 @@
         "path": "include/lie/gguf_metadata.h",
         "sha256": "4b0dab68a37311a991d14be17ab50c95f6242b014d843c100815f95da9f9c47b",
         "implementation_path": "src/gguf_metadata.c",
-        "implementation_sha256": "83f7d8c72f57fe97d8d7a43b9a2681b4f35b88cdc7320d00f890d2f5915c8856",
+        "implementation_sha256": "6ce06509d099e845fd8a5aad1cae5046b1a348187b088526adf86ad1063f2d31",
         "preparation_receipt": "docs/development/validation/refactor-gguf-metadata-preparation-2026-10-16.json",
         "GPU_qualified": false,
-        "additive_contract_receipt": "docs/development/validation/refactor-gguf-tensor-preparation-2026-10-16.json"
+        "additive_contract_receipt": "docs/development/validation/refactor-gguf-reader-root-preparation-2026-10-17.json"
       },
       "tensor_contract": {
         "path": "include/lie/gguf_tensor_store.h",
         "sha256": "4b32332dfaf98dd8bc7d54bbd2d7f03b5cedd915a24ac2ce8294b83cff3cb82b",
         "implementation_path": "src/gguf_tensor_store.c",
-        "implementation_sha256": "2bc551f67fc372a3e5d7efe4f0420d46078654153c21e20eac53f7ff75519f54",
+        "implementation_sha256": "ea52897c520e984fb6fcffd62b8b6b422a445a94517e2273e66ad6567eda854a",
         "preparation_receipt": "docs/development/validation/refactor-gguf-tensor-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "additive_contract_receipt": "docs/development/validation/refactor-gguf-reader-root-preparation-2026-10-17.json"
+      },
+      "reader_contract": {
+        "path": "include/lie/gguf_reader.h",
+        "sha256": "ea8a63162a352545c5878f95f58afa9109bfdde23dff1d542381c4a55c50b16b",
+        "implementation_path": "src/gguf_reader.c",
+        "implementation_sha256": "44922e165ad36b8c20b3e28e8aa60f4b38a93d289d8438ded28a6ce8ccb90ff4",
+        "preparation_receipt": "docs/development/validation/refactor-gguf-reader-root-preparation-2026-10-17.json",
         "GPU_qualified": false
       }
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r50-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r51-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "sha256": "791ec01fdbb8dc05491524b0d7a59d895bd9d2c0af8b2c659bee1b8f7790b146",
       "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
@@ -135,7 +144,7 @@
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r50-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r51-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "sha256": "567e41519216e83156108200aebe2557d8a5197303c7f02f4793364e4f318e59",
       "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [
@@ -398,7 +407,7 @@
         "6.2",
         "6.3"
       ],
-      "remaining": "Published Encoder/Embedding/parent close is checked and retained. Final model/reader-root/weight-binding metadata, Vision Prepare and unpublished Qwen creation failure ownership remain; sampling/RNG/vocabulary and final GPU qualification stay open.",
+      "remaining": "Published Encoder/Embedding/parent close is checked and retained. Final model/weight-binding metadata, Vision Prepare and unpublished Qwen creation failure ownership remain; sampling/RNG/vocabulary and final GPU qualification stay open.",
       "vision_input_contract": {
         "path": "include/lie/qwen_vision_input.h",
         "sha256": "c3734399c68a66e306daabda683d15eab8f349dc678a2774be10e56ee0067773",

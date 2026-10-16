@@ -5,6 +5,10 @@ import argparse,json
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--reference',action='store_true');p.add_argument('--all',action='store_true');a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
-for e in json.loads((root/('adapters/gufo-state/file-mapping-owned-edits.json' if a.reference else 'adapters/gufo-state/gguf-tensors-owned-edits.json')).read_text())['edits']:
+manifests=['file-mapping-owned-edits.json'] if a.reference else ['gguf-tensors-owned-edits.json','gguf-reader-owned-edits.json']
+selected={}
+for manifest in manifests:
+ for e in json.loads((root/'adapters/gufo-state'/manifest).read_text())['edits']:selected[e['path']]=e
+for e in selected.values():
  if a.all or e['path'] in ['src/core/gguf_reader.hpp','src/core/gguf_reader.cpp']:
   path=a.output/e['path'];path.parent.mkdir(parents=True,exist_ok=True);path.write_text(e['new'])

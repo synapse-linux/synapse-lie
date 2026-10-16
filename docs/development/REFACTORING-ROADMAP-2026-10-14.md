@@ -1047,6 +1047,26 @@ focused checks, original-model qualification and merge status remain distinct.
   secondary file retirement and phase-end hardware/build retirement gates
   remain open. This closes tensor descriptor ownership, not6.2 or E.
   [Tensor preparation receipt](validation/refactor-gguf-tensor-preparation-2026-10-16.json).
+  October16/17 reader-root continuation: `gguf_reader.c` owns the complete
+  single/memory/split source tree, mapped regions, provisional first shard,
+  metadata/tensor parents and ordered checked retirement. The private C++
+  reader now contains one opaque C17 pointer. Source mutations reject reentry;
+  failed child unmap/FD close retains the tree and refuses new views until retry.
+  C17 path parsing/formatting preserves the selected filename grammar, minimum
+  widths and metadata-based identity. Memory input never opens split files.
+  Scalar unsigned metadata projections are shared in C17; actual host accounting
+  includes partial allocations and mapper objects, with payloads excluded.
+  Twenty-three CPU/twenty-three ASan/UBSan checks pass, including15 file cases,
+  270 filename cases and25 allocation-failure points per root oracle. Existing
+  857 tensor/2,086 metadata oracles and reactive/retirement checks remain green.
+  Provider r51 and four bench/server products pass;271 bound hashes, protected
+  sources/binaries and the GLM profile verify, with peakCPU86.75 C below95 C.
+  The actual C++ object reaches C17 reader-root functions; it owns no OS/parser
+  retirement calls. No GPU/performance run was made.
+  This closes mapped-reader ownership, not outer Model/Session/forward, legacy
+  fail-fast wrappers or6.2/E. Vision construction/Prepare, text/state/sampling
+  consumers, secondary file cleanup and final dependency/hardware gates remain.
+  [Reader-root preparation receipt](validation/refactor-gguf-reader-root-preparation-2026-10-17.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

@@ -3705,3 +3705,27 @@ geometry keeps the existing GLM API/table, while Qwen retains its original
 storage-format acceptance subset and allows the same overlapping tensor extents.
 Numerical execution, kernel launch/selection and public model/session ABI are
 unchanged. The C++ reader root and split/file orchestration remain transitional.
+
+
+`lie/gguf_reader.h` owns the complete mapped/borrowed GGUF source root and split
+shard tree in C17. Both factories publish before acquisition and preserve any
+partial output for checked close. Memory admission parses one image and does
+not interpret split metadata as permission to open files. File admission uses
+the original O_RDONLY mapping/sequential advice, bounded split count, metadata
+identity/version/architecture checks, source order and filename decimal widths.
+The filename grammar is a C17 port, independently compared with the selected
+C++ regex/native path formatter. Numeric filename fields supply widths, not IDs.
+
+Successful views borrow the retained root. Mutations and close require exclusive
+access and refuse reentry. Retirement closes children, then mappings, then host
+parents. Failure keeps *owner and all remaining resources, denies new views and
+resumes without reopening/remapping. The legacy private C++ convenience/destroy/
+move wrappers remain fail-fast on retirement failure; selected retained model
+construction uses the checked path. Public model/session ABI is unchanged.
+
+Owned-byte queries count actual root/tree/region/metadata/tensor/mapper host
+storage, including partial construction and partial retirement. Mapped/borrowed
+payload bytes, allocator overhead and OS page tables are excluded. Query outside
+mutation. Metadata partial index/entry allocations are counted individually;
+shared unsigned scalar projections preserve prior conversions and leave output
+untouched on refusal. No kernel, dtype, execution algorithm or GPU dispatch change.

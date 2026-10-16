@@ -889,6 +889,7 @@ partial parents; failed unmap/close stays visible and checked retirement can
 resume. Open flags, parser/tensor views and numerical dispatch are preserved.
 Decoded Qwen metadata and tensor descriptors now belong to C17, with borrowed
 views retained by the single/split reader. The core shares encoded block
-geometry between Qwen and GLM. Final reader/model/session ownership and vision
-construction remain open. CPU temporary-file and sanitizer checks are not
+geometry between Qwen and GLM. The mapped reader/shard tree is also C17-owned; its private C++ facade holds
+one opaque pointer. Final model/session ownership and vision construction
+remain open. CPU temporary-file and sanitizer checks are not
 GPU/model qualification.

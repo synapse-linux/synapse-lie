@@ -3,6 +3,7 @@
 #define LIE_GGUF_METADATA_H
 #include "lie/gguf_string.h"
 #include "lie/status.h"
+#include <stdbool.h>
 #include <stdint.h>
 #ifdef __cplusplus
 extern "C" {
@@ -50,6 +51,9 @@ typedef struct {
  * uint8/int8/uint16/int16 arrays are skipped and retain the legacy scalar-U64
  * zero alternative. This quirk is preserved, not generalized into new policy.
  * A failed parse may return a partial owner; close every non-null output. */
+/* Scalar compatibility projections; output is untouched on refusal. */
+bool lie_gguf_metadata_as_u64(const lie_gguf_meta_value *, uint64_t *);
+bool lie_gguf_metadata_as_u32(const lie_gguf_meta_value *, uint32_t *);
 lie_status lie_gguf_metadata_parse(const void *, size_t,
                                    lie_gguf_metadata_store **, lie_error *);
 void lie_gguf_metadata_close(lie_gguf_metadata_store **);

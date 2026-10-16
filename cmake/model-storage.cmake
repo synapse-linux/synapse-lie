@@ -6,6 +6,7 @@ find_package(Threads REQUIRED)
 include("${CMAKE_CURRENT_LIST_DIR}/file-mapping.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/gguf-metadata.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/gguf-tensors.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/gguf-reader.cmake")
 add_library(lie_row_gather STATIC
   "${lie_storage_root}/src/row_gather.c"
   "${lie_storage_root}/src/row_read.c")

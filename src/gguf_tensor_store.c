@@ -197,3 +197,10 @@ lie_gguf_tensor_store_find(const lie_gguf_tensor_store *s, const char *name,
   size_t index = s->index[slot(s, name, bytes)];
   return index ? s->records + index - 1 : NULL;
 }
+
+size_t lie_gguf_tensor_store_owned_bytes(const lie_gguf_tensor_store *s) {
+  if (!s)
+    return 0;
+  return sizeof(*s) + (s->records ? s->reserved * sizeof(*s->records) : 0) +
+         (s->index ? s->capacity * sizeof(*s->index) : 0);
+}

@@ -54,3 +54,5 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/file_mapping.h src/file_
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/gguf_string.h include/lie/gguf_metadata.h src/gguf_metadata.c cmake/gguf-metadata.cmake adapters/gufo-state/gguf-metadata-owned-edits.json third_party/gufo/gguf-metadata-port.json)
 
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/gguf_tensor_store.h src/gguf_tensor_store.c src/gguf_geometry.c src/gguf_decode_internal.h cmake/gguf-tensors.cmake adapters/gufo-state/gguf-tensors-owned-edits.json third_party/gufo/gguf-tensors-port.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/gguf_reader.h include/lie/gguf_split_path.h src/gguf_reader.c src/gguf_split_path.c cmake/gguf-reader.cmake adapters/gufo-state/gguf-reader-owned-edits.json third_party/gufo/gguf-reader-port.json)
