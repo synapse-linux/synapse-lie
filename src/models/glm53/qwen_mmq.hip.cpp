@@ -6,6 +6,7 @@
 #include "lie/quantized_matrix.h"
 #include "matrix_fragments.hpp"
 #include "packed_dot.hpp"
+#include "quantized_dot.hpp"
 #include "quantized_formats.hpp"
 #include "quantized_codebooks.hpp"
 #include "mmq_quantizer.hpp"

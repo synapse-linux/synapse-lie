@@ -99,6 +99,9 @@ Common HIP reductions/scalar helpers and23 compiled format geometries now also
 have shared owners. C17 prepares constant-division metadata; HIP types remain
 inside the adapter. Source/compiler/host checks pass; final E GPU/model and
 performance acceptance remains pending.
+The22 encoded-format dot wrappers and Q4 fragment now share one owned HIP
+module, also reused by existing Qwen vector ports. Base and ordered IQ2 keep
+separate arithmetic paths; full MMQ bodies and runtime retirement remain open.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

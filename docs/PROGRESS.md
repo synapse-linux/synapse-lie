@@ -18651,3 +18651,47 @@ source overlays, receipts, failures and canonical evidence remain; current
 provider r29, host/sanitizer builds and other worktrees are untouched. No GPU
 work or benchmark ran. E remains open.
 [Receipt](development/validation/refactor-build-cleanup-unused-2026-10-16.json).
+
+
+## 2026-10-16: shared encoded-format dot owner (E partial)
+
+The22 encoded-format dot wrappers and Q4 expert fragment now have one owned
+HIP implementation. The21 identical Qwen/GLM wrappers retain exact original
+bodies; IQ2 base and ordered rounding remain separate. The ordered Qwen/GLM
+bodies differ only in comments. Six existing owned vector/MoE wrappers and
+their Q4 fragment now import the canonical symbols rather than duplicating
+them. The original byte inequality and signed-byte subtract behavior, source
+formats, geometry, reductions and selected defaults are preserved. There is
+no model/context/allocator or public ABI change in this module.
+
+A hash-checked GLM overlay replaces only the wrappers after the existing
+packed-helper overlay. Both variants round-trip exactly outside the replaced
+definitions; selected ordered dispatch and the complete numerical profile are
+unchanged. CMake tracks both overlay tools and manifests to regenerate aliases
+when their bound sources change. Qwen's exact recipe is separately verified.
+The shared architecture include now ends with a comment after the unchanged
+original fragment, resolving its trailing-blank-line lint.
+
+Source/macro audits,47 original compiler signature/constant/layout assertions,
+strict standalone compilation and an optimized no-launch device object pass.
+Provider r30, Qwen/GLM bench/server and three actual compiler dependency graphs
+pass. Historical approximately1570 PP binary and68 protected pending paths
+retain their hashes. Existing13 normal/ASan/UBSan host-contract results are
+reused only after verifying63 bound C17 source/header hashes are unchanged;
+this slice changes no C17 runtime behavior. Peak CPU85.875 C; no GPU/model or
+performance test ran. LeakSanitizer and GPU numerical parity are not claimed.
+
+Initial standalone failure exposed two missing original byte helpers and an
+IQ1 scale-type import; those exact definitions/imports now compile. Two audit
+failures came from bounding the IQ2 namespace incorrectly and are retained.
+An optimized strict compile using fast-math plus Werror rejected the original
+INFINITY expressions in shared reduction support; ordinary floating-point
+strict object compilation passes. Product arithmetic flags were not changed
+or warnings hidden. All failures and command exits remain in local evidence.
+
+E remains open under the same nine roadmap items for full MMQ numerical bodies,
+C17 pool/context/model/session/graph/root ownership and checked final close,
+vision Prepare, sampling/RNG/vocabulary delegation, broader reached-feature
+coverage, obsolete-provider retirement and final arithmetic/model/performance
+gates. No develop merge or performance gain is claimed.
+[Receipt](development/validation/refactor-quantized-dot-preparation-2026-10-16.json).

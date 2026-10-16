@@ -563,16 +563,32 @@ if(LIE_GLM53_HIP)
     set(glm_packed_dot_variant ordered)
   endif()
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  # Reconfigure generated aliases when their exact recipes or bound bodies change.
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${LIE_ROOT}/tools/prepare-glm53-packed-dot-aliases.py"
+    "${LIE_ROOT}/tools/prepare-glm53-quantized-dot-aliases.py"
+    "${LIE_ROOT}/third_party/gufo/packed-dot-port.json"
+    "${LIE_ROOT}/third_party/gufo/quantized-dot-port.json")
   set(glm_packed_dot_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/packed-dot")
   execute_process(COMMAND "${Python3_EXECUTABLE}"
     "${LIE_ROOT}/tools/prepare-glm53-packed-dot-aliases.py"
     --source "${glm_packed_dot_source}"
     --variant "${glm_packed_dot_variant}"
     --manifest "${LIE_ROOT}/third_party/gufo/packed-dot-port.json"
-    --output "${glm_packed_dot_overlay}/vecdotq.hpp"
+    --output "${glm_packed_dot_overlay}/packed-only-vecdotq.hpp"
     RESULT_VARIABLE glm_packed_dot_result ERROR_VARIABLE glm_packed_dot_error)
   if(NOT glm_packed_dot_result EQUAL 0)
     message(FATAL_ERROR "Shared packed-dot overlay failed: ${glm_packed_dot_error}")
+  endif()
+  execute_process(COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tools/prepare-glm53-quantized-dot-aliases.py"
+    --source "${glm_packed_dot_overlay}/packed-only-vecdotq.hpp"
+    --variant "${glm_packed_dot_variant}"
+    --manifest "${LIE_ROOT}/third_party/gufo/quantized-dot-port.json"
+    --output "${glm_packed_dot_overlay}/vecdotq.hpp"
+    RESULT_VARIABLE glm_quantized_dot_result ERROR_VARIABLE glm_quantized_dot_error)
+  if(NOT glm_quantized_dot_result EQUAL 0)
+    message(FATAL_ERROR "Shared quantized-dot overlay failed: ${glm_quantized_dot_error}")
   endif()
   target_include_directories(lie_glm53_qwen_quant SYSTEM BEFORE PRIVATE "${glm_packed_dot_overlay}")
   target_include_directories(lie_glm53_qwen_quant PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/kernels/hip" "${LIE_ROOT}/adapters/hip")

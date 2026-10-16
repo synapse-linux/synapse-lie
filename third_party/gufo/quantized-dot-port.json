@@ -1,0 +1,102 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r29-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq",
+  "reference_files": {
+    "vecdotq.hpp": "2758f8726a759724f090a8cc9ecf83cb790bef280d07e6254ee4c6750496c76c",
+    "ggml-common.h": "3055151a2039386edde3d16037950262ca9e2488c2f667e85409935087c01aaa",
+    "qfn_mmq_prelude.h": "e30967d0eace67ac1bb71ba92c755472c06be7f73a6e1a7643201e12c7164ea9",
+    "vendors/hip.h": "de177755573ad337b7712278de4ca788c9ed1a546d167805be8d75ea99a42200"
+  },
+  "functions": {
+    "vec_dot_mxfp4_q8_1": "1422124c9f891320371a4ccacab4873677f3b99fb018dde596db90c401a11347",
+    "vec_dot_nvfp4_q8_1": "16223a51a9cf501a907657640c02df2383c60fecb31f5a750845042795e3b1bf",
+    "vec_dot_q1_0_q8_1": "4e9363afbde6a84838997190e26dfb2218dce981af3e467dd6d34c864217eb5f",
+    "vec_dot_q4_0_q8_1": "5abb81a4b1d768b607221ae00fc7035678baf0802dadee78f5adfeaf839a01fe",
+    "vec_dot_q4_1_q8_1": "2dd0a47356ef1718a14f2dfb982538f2deedb6fe93e2b3cd90f8ff88cf95a34c",
+    "vec_dot_q5_0_q8_1": "3a3a1d7ca8cb2e619ae5a3e20ad1b39ada529ce497442a17f18053f1cca5a29e",
+    "vec_dot_q5_1_q8_1": "46427e9d56c6111f87fdbc1324d3e2a0bf4ee7b67a943803d27fe7a2d897e43c",
+    "vec_dot_q8_0_q8_1": "94fd59f6443f41b7d2b1cf7917937f40c7aff15fdf11c6110db1cedf912ed18e",
+    "vec_dot_q2_K_q8_1": "f91f57ad8dd16d2a7d8fa291ed3265346cdd8f7284346595f6758eecad7b4b58",
+    "vec_dot_q3_K_q8_1": "843f2832b96842d9a7a7758a30b8f7832e02499ff58613b56e3200e8cd34e80c",
+    "vec_dot_q4_K_q8_1": "b4ab16dd6e1ed2309d8b30fe7dd393389a340d47502b674454079776f9c97475",
+    "vec_dot_q5_K_q8_1": "0a79200886f0f93c284c4f7e23f68652ee9dd90b50b87d014efd79de7ad92e5a",
+    "vec_dot_q6_K_q8_1": "b91cea2851b9e2379dc6a6f91752da18ab3f05adcd71acfa206202a1d94d733c",
+    "vec_dot_iq2_xxs_q8_1": "9d488bbf7559407860fb1b55b53c63ddd6ff28f929b2366e696eb4180e3e1a76",
+    "vec_dot_iq2_xs_q8_1": "4c02a4c30fb70e05630c2dd22227c2554e4a5a73b1d6da68117202b14618bd6c",
+    "vec_dot_iq2_s_q8_1": "06b69461cde237427e78f6019cc66149d0a894d67e9fa98cb5792623e6239e2a",
+    "vec_dot_iq3_xxs_q8_1": "713623490b35ac5aac1ff2657c84c47904426efaa897291714c64ba57c6f0efa",
+    "vec_dot_iq3_s_q8_1": "eebdf84957343e87e7a39b98e1ad1835ea45bf7dd097e737906c646fe7a6e5a1",
+    "vec_dot_iq1_s_q8_1": "835b2599ce59f548de90bc1cc96fe963fff216fe5cdb85e12e7ca34567798a0c",
+    "vec_dot_iq1_m_q8_1": "859dfef3d9a828cab2df66e12c51236a76edf9d7fdb21dc0fb63f3a3b4bc9c77",
+    "vec_dot_iq4_nl_q8_1": "8fcbaaf11b0844bc67feebbed566dc5617c436ed51e1e784ace5231121a5a422",
+    "vec_dot_iq4_xs_q8_1": "01646f28bc8d6476a70c242555decd502c865b33222a476b4a70802040288241"
+  },
+  "Q4MoeFragment_sha256": "3f45aef92f647a3b80b884d58c4cb029d26b80f8be97169028c042f366c8946f",
+  "constants": {
+    "IQ1M_DELTA": 0.125,
+    "IQ1S_DELTA": 0.125,
+    "QI3_K": 16,
+    "QI4_0": 4,
+    "QI4_1": 4,
+    "QI5_0": 4,
+    "QI5_1": 4,
+    "QI6_K": 32,
+    "QI8_1": 8,
+    "QK_K": 256,
+    "QR2_K": 4,
+    "QR3_K": 4,
+    "QR4_K": 2,
+    "QR5_K": 2,
+    "QR6_K": 2,
+    "VDR_MXFP4_Q8_1_MMVQ": 2,
+    "VDR_NVFP4_Q8_1_MMVQ": 4,
+    "VDR_Q4_0_Q8_1_MMVQ": 2,
+    "VDR_Q4_1_Q8_1_MMVQ": 2,
+    "VDR_Q5_0_Q8_1_MMVQ": 2,
+    "VDR_Q5_1_Q8_1_MMVQ": 2,
+    "VDR_Q8_0_Q8_1_MMVQ": 2
+  },
+  "glm_inputs": {
+    "base": {
+      "original_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan/.deps/glm53-qwen-quant-kernels-v2/vecdotq.hpp",
+      "original_sha256": "3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe",
+      "packed_alias_sha256": "c73bf321e5d6be43c53859ad8940e5898ffb028363d4192140c7c8247c1bab37"
+    },
+    "ordered": {
+      "original_path": "build/refactor-e-fragments-glm-r2-20261016/cmake/glm53/generated/glm53-iq2-ordered/vecdotq.hpp",
+      "original_sha256": "2aca740189fb80663bd9a07549e38ad3b28f90a9a2dca8103a257b3751f1eb31",
+      "packed_alias_sha256": "b6209220f24d1c389f0beaa840d12e8ac50a7a2b4ea323a669660cfcfd7f5ab9"
+    }
+  },
+  "glm_iq2_base_sha256": "28bae5ccdb8a76352483fccb986369510444948d6ce8940e580462cf0dd3ce03",
+  "glm_iq2_ordered_sha256": "466bfc78bccab5fa66406690ab96c5c9a210b49b1ee24203ae4ba007e335a237",
+  "ordered_difference": "Comments only between Qwen and selected GLM ordered body; token stream checked. Base retains separate arithmetic.",
+  "owned_reuse": {
+    "kernels/hip/qwen_flash/vector_math.hpp": {
+      "names": [
+        "vec_dot_q8_0_q8_1"
+      ],
+      "before_sha256": "97489c54f077d91ad044f2010e5bcc5f6359cd6f03c323e0821162e7f4efe016"
+    },
+    "kernels/hip/qwen_flash/moe_dot.hpp": {
+      "names": [
+        "vec_dot_q5_1_q8_1",
+        "vec_dot_q2_K_q8_1",
+        "vec_dot_q4_K_q8_1",
+        "vec_dot_q5_K_q8_1",
+        "vec_dot_iq2_xxs_q8_1",
+        "Q4MoeFragment"
+      ],
+      "before_sha256": "65ad2818c19bd85c8dfcb738ab18570a7c10f63982d840d3c0761412deaedb5b"
+    }
+  },
+  "arithmetic_changed": false,
+  "gpu_qualified": false,
+  "performance_measured": false,
+  "byte_helpers": {
+    "__vsub4": "b31ca02e3a54b93892a9705ab50f9e23d65ac08e20b158ac11bfbf671b4531f3",
+    "__vcmpne4": "ac40c833d761fa415b8a710279366072f682cbe53693c24d4b2fca9e5adb3ca8"
+  }
+}

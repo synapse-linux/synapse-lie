@@ -121,6 +121,13 @@
         "host_division_sha256": "ca564db4f72e1f8f3cbe9eea40bdf5da8680f7991f852c8138cd162ed8100874",
         "preparation_receipt": "docs/development/validation/refactor-quantized-support-preparation-2026-10-16.json",
         "gpu_qualified": false
+      },
+      "shared_quantized_dot_contract": {
+        "path": "kernels/hip/quantized_dot.hpp",
+        "sha256": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+        "preparation_receipt": "docs/development/validation/refactor-quantized-dot-preparation-2026-10-16.json",
+        "scope": "22 wrappers and Q4 fragment; 21 identical shared wrappers and separate original base/ordered IQ2 arithmetic; existing owned vector imports",
+        "gpu_qualified": false
       }
     },
     {

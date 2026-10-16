@@ -3288,3 +3288,22 @@ Architecture definitions share one include body; each owner preserves/restores
 its macro scope. Original-source/compiler comparisons and focused C17/C++
 metadata/sanitizer checks establish only their recorded scope. Final E GPU
 arithmetic, graph, model-feature, fault/lifetime and performance gates remain.
+
+
+The private `quantized_dot.hpp` module owns22 encoded-format dot wrappers and
+the Q4 expert fragment. Existing Qwen and GLM callers import the same symbols
+and canonical encoded types; Qwen's vector/MoE ports reuse them as well. The
+21 common wrappers and fragment retain exact original source bodies. IQ2_XXS
+keeps separate `iq2_base` and `iq2_ordered` namespaces: the base fractional
+eighths expression is preserved, while the ordered path retains Q8/8 followed
+by its explicit weight-scale rounding boundary. The GLM option selects that
+same distinction; no new public switch, tensor admission or default changes.
+Original signed-byte subtraction and byte inequality helpers are retained.
+All22 private geometry/iteration macro states are restored after inclusion.
+These are numerical implementation contracts, not new public runtime ABI.
+
+The extracted module contains no model/context/allocator or launch policy.
+Its aliases leave mask/tail/split behavior and caller geometry unchanged.
+Source hashes, inverse overlays, original compiler signatures/constants/layout
+and no-launch device object compilation are preparation checks only. Final E
+GPU numerical, graph, model-feature and performance qualification is pending.

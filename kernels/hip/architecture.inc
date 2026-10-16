@@ -87,3 +87,4 @@ SOFTWARE.
 #define RDNA
 #endif
 
+// End shared architecture definitions.

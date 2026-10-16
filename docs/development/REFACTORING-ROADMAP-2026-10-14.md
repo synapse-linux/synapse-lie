@@ -766,6 +766,22 @@ focused checks, original-model qualification and merge status remain distinct.
   (peak87.125 C). The pinned GLM15-file source cache remains unchanged; only
   a generated common/prelude copy differs. No GPU/model/performance run.
   [Shared-support preparation receipt](validation/refactor-quantized-support-preparation-2026-10-16.json).
+  The22 encoded-format dot wrappers and Q4 expert fragment now share an owned
+  HIP module, reused by the existing Qwen vector/MoE ports and both private
+  Qwen/GLM numerical callers. The21 common wrappers retain exact bodies; IQ2
+  base and ordered paths remain distinct, preserving fractional eighths and
+  the selected explicit rounding boundary. No dispatch/default changes.
+  Source/inverse-overlay/macro checks,47 original compiler contracts, strict
+  compilation, a no-launch optimized device object, provider r30, Qwen/GLM
+  bench/server and three actual dependency graphs pass (peak85.875 C).
+  The GLM profile,63 bound C17 source/header hashes,68 protected paths and
+  historical product are unchanged. Existing13 normal/sanitizer host results
+  are reused for those unchanged contracts only. Missing byte imports and two
+  audit namespace-parser failures are preserved; the final checks pass.
+  Product arithmetic flags are unchanged after a separate strict fast-math
+  compile diagnosed original INFINITY support expressions. No GPU numerical,
+  graph, model-feature or performance check ran; those E gates stay open.
+  [Encoded-dot preparation receipt](validation/refactor-quantized-dot-preparation-2026-10-16.json).
   The old pool/context and MMQ numerical templates
   remain implementation work; moving their host policy does not retire them.
   Remaining: enumerate each reached Qwen operator and its upstream type/state

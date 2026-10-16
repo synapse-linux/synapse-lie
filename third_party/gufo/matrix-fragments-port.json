@@ -28,6 +28,6 @@
   ],
   "architecture_owner": {
     "path": "kernels/hip/architecture.inc",
-    "sha256": "bc95a7df1031e40ddc568cd632c8d7c7440c7ca8d93d27822cd10c0099687aba"
+    "sha256": "8d672c271bdd28164453b0443a23c8b5d76d0b1f1cc33f031404c11e671e57be"
   }
 }
