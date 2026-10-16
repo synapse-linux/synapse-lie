@@ -18458,3 +18458,49 @@ MMQ numerical/quantizer/type helpers, pool/context, Model/Session/graph/root,
 vision and remaining sampling/RNG/provider retirement still prevent E closure.
 Final numerical/graph/model/features and the unchanged historical performance
 guard remain due. No develop merge for this partial phase.
+
+## E shared HIP matrix-fragment source — October 16, 2026
+
+The selected Qwen and GLM MMQ packages contain a byte-identical WMMA/MFMA
+fragment implementation. Its45,352-byte numerical body now lives once in
+`kernels/hip/matrix_fragments.hpp`, with the original physical-warp/copy and
+unsupported-device helpers. The model/core contract remains C17; these are
+internal C++20 GPU representation and instruction helpers. Private adapter
+aliases replace Qwen's old fragment body and GLM's pinned include through a
+generated compatibility header. The pinned GLM package itself remains read-only.
+
+All original fragment coordinates, alignment, loads/transposes, conversions,
+instructions and four helper bodies remain unchanged. Only an arithmetic-free
+FP4 stub's template tag becomes generic, removing a model-enum dependency, and
+one unused WMMA lane parameter gains an annotation.35 pushed macro states are
+restored. There is no model/session allocation, host arithmetic forward, queue,
+event, synchronization, reactive callback or algorithm selection in this header.
+
+Source audits and standalone HIP/C++20 strict compilation pass. A compiler-only
+fixture compares45 original/owned size/alignment pairs across five layout IDs
+and instantiates both integer MMA paths, without launching them. The first
+isolated compiler invocation had an incorrect path; its spawn exit125 is saved.
+Fresh r24 builds successfully, but the first GLM product build retains exit1:
+the moved upstream header exposes an unused parameter formerly hidden by system
+header treatment. The targeted annotation resolves it while preserving-Werror
+and the numerical body; r24 archives and the original header are retained.
+Fresh r25 and all four Qwen/GLM bench/server products build successfully.
+
+The compiler's actual Ninja-derived dependencies prove both consumers select
+the same owned header and their thin alias headers. GLM no longer includes its
+pinned duplicate fragment body. The first two dependency probes are retained:
+the provider had no compilation database, and GLM's database omitted its HIP
+entry. Corrected read-only Ninja command extraction passes for both. The GLM
+numerical profile remains byte-identical to the prior accepted profile. All
+bound C17 host-source hashes remain unchanged, so the prior twelve normal/
+sanitizer contract checks are reused only for those unchanged host contracts;
+no new CPU runtime test or GPU numerical acceptance is implied.
+
+All68 protected pending paths and the ~1570 historical product hash are intact.
+Peak CPU89.625 C is below95 C. The
+[preparation receipt](development/validation/refactor-matrix-fragments-preparation-2026-10-16.json)
+records exact exits, source and dependency hashes and the retained failures.
+No GPU/model/performance execution occurred. MMQ decoders/layout/quantizer
+bodies, pool/context, Model/Session/graph/root, vision and sampling/RNG/provider
+retirement and the final full E acceptance gates remain open. No develop merge
+for this partial phase.

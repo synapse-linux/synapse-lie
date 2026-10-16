@@ -121,7 +121,7 @@ target_link_libraries(gufo_core PUBLIC ICU::uc ICU::i18n OpenSSL::Crypto PNG::PN
 # Retain the upstream model target, file dialects, wave sizes and numerical flags.
 set(PROJECT_SOURCE_DIR "${GUFO_SOURCE}")
 add_subdirectory("${GUFO_SOURCE}/src/models/qwen38_flash_next" src/models/qwen38_flash_next)
-target_include_directories(gufo_qwen38_flash_next_mmq PRIVATE "${LIE_ROOT}/include")
+target_include_directories(gufo_qwen38_flash_next_mmq PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/kernels/hip")
 target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/adapters")
 target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/kernels/hip")
 # Owned numerical ports inherit the exact original target's HIP dialect, wave

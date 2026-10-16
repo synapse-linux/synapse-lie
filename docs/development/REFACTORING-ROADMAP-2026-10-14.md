@@ -710,6 +710,15 @@ focused checks, original-model qualification and merge status remain distinct.
   build with the common three C17 symbols; the original GLM numerical options,
   protected68 paths and historical product are preserved (peak84 C).
   [MMQ policy preparation receipt](validation/refactor-mmq-policy-preparation-2026-10-16.json).
+  The identical Qwen/GLM WMMA/MFMA fragment body now has one owned HIP header,
+  with four original device helpers and private aliases in both consumers.
+  Source/macro audits,45 compiler-only original/owned fragment ABI pairs,
+  strict standalone compilation and both real compiler dependency graphs pass.
+  Provider r24 is preserved; r25 adds only an unused-parameter annotation after
+  a retained strict GLM build failure. Four current products build, original
+  GLM profile and C17 source hashes remain unchanged, protected68 paths and
+  historical product are preserved (peak89.625 C). No GPU execution claim.
+  [Fragment preparation receipt](validation/refactor-matrix-fragments-preparation-2026-10-16.json).
   The old pool/context and MMQ numerical templates
   remain implementation work; moving their host policy does not retire them.
   Remaining: enumerate each reached Qwen operator and its upstream type/state

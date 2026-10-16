@@ -83,6 +83,9 @@ MMQ shared-memory layout now has one C17 implementation consumed by Qwen and
 GLM. Qwen's original tile-width and tiled/stream-K grid policy also uses C17
 plans. Numerical MMQ bodies and temporary pool/model ownership remain
 transitional; host equality and compilation do not qualify GPU execution.
+The identical Qwen/GLM MMQ matrix-fragment implementation also has one owned
+HIP header. Private adapter aliases preserve the numerical consumers; final
+GPU arithmetic and graph qualification remains part of E.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

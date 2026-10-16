@@ -536,3 +536,10 @@ transitional C++/HIP path pending separate qualification and replacement.
   shared-memory calculator; numerical kernels, format encoding and selected
   algorithm variants retain their upstream notices. Host policy transfer is
   not retirement of the remaining private numerical/context/model dependency.
+
+- kernels/hip/matrix_fragments.hpp contains the identical selected Gufo /
+  llama.cpp WMMA/MFMA fragment body shared by Qwen and GLM, with its original
+  MIT notice. The exact source, helper and architecture-block hashes are in
+  third_party/gufo/matrix-fragments-port.json. Private adapters import aliases
+  instead of another numerical implementation. The unused tag/parameter
+  declaration adjustments do not change arithmetic or add FP4 support.

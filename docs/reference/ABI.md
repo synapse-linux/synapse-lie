@@ -3235,3 +3235,23 @@ for its existing matrix/head templates and keeps its current dispatch policy.
 CPU original-policy comparisons and sanitized checks establish metadata
 preservation. Final E original/owned arithmetic, changed-input graph replay,
 real model feature and unchanged historical throughput acceptance remain open.
+
+## Shared HIP matrix-fragment candidate — October 16, 2026
+
+`kernels/hip/matrix_fragments.hpp` supplies the single original WMMA/MFMA
+fragment representation and operations to Qwen and GLM MMQ. These C++20
+device-only types remain internal numerical implementation; the model/core
+contracts stay C17. Original data-layout IDs0/10/20/30/40, coordinates,
+alignment, loads, transposes, conversions and MMA instructions are retained.
+The original physical-warp/copy helpers and unsupported-device diagnostic
+also reside in that owned namespace.35 temporary macro definitions are restored
+after inclusion, preserving the caller's compilation context.
+
+Private aliases bind existing numerical templates to those canonical types.
+The arithmetic-free FP4 stub accepts a generic compile-time tag instead of an
+upstream model enum; this adds no FP4 support. The sole unused WMMA lane
+parameter is annotated without changing its body or suppressing diagnostics.
+A compiler-only witness compares45 original/owned fragment size/alignment
+pairs and instantiates both integer MMA paths. Standalone strict compilation
+checks macro restoration. Source/compile checks do not establish execution,
+numerical parity, GPU fault handling or performance.

@@ -1030,3 +1030,15 @@ old pool, with unchanged allocation, zeroing, main-launch, last-error and
 fixup-launch order. This source increment does not retire that pool/context or
 make its final close checked. GLM's existing checked buffer/submission lifetime
 and route tickets are unchanged; only duplicate LDS arithmetic is centralized.
+
+## Shared matrix-fragment numerical lifetime — October 16, 2026
+
+The owned fragment header creates no host model/session state, handle,
+allocator, scratch loan, event, stream or callback. Fragment values retain
+their original per-thread register/shared-memory interpretation and copy
+alignment rules. The same header is parsed at global scope before each private
+numerical namespace imports aliases, preventing accidental namespace-owned
+copies or dependence on an upstream model enum. Every pushed architecture or
+diagnostic macro is restored. No queued lifetime, cache, reactive transition or
+retirement policy changes in this extraction; MMQ decoders/quantizers and the
+remaining model/resource owners are still separate unfinished work.

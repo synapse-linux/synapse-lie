@@ -84,6 +84,12 @@
         "sha256": "0ac262b33b53c60e3f69cd4fd1ea7f91a35ddfe37420211e5d98a51046b0b86e",
         "preparation_receipt": "docs/development/validation/refactor-mmq-policy-preparation-2026-10-16.json",
         "gpu_qualified": false
+      },
+      "shared_fragment_contract": {
+        "path": "kernels/hip/matrix_fragments.hpp",
+        "sha256": "59a72b1fdf415f0bc7147d283948d9ad796c148b5635aede3d73e8d8eb38d384",
+        "preparation_receipt": "docs/development/validation/refactor-matrix-fragments-preparation-2026-10-16.json",
+        "gpu_qualified": false
       }
     },
     {
@@ -134,6 +140,12 @@
         "path": "include/lie/quantized_matrix.h",
         "sha256": "0ac262b33b53c60e3f69cd4fd1ea7f91a35ddfe37420211e5d98a51046b0b86e",
         "preparation_receipt": "docs/development/validation/refactor-mmq-policy-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_fragment_contract": {
+        "path": "kernels/hip/matrix_fragments.hpp",
+        "sha256": "59a72b1fdf415f0bc7147d283948d9ad796c148b5635aede3d73e8d8eb38d384",
+        "preparation_receipt": "docs/development/validation/refactor-matrix-fragments-preparation-2026-10-16.json",
         "gpu_qualified": false
       }
     },

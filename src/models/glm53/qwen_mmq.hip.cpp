@@ -4,6 +4,7 @@
  * allocator, global scratch or model executor is compiled into this unit. */
 #include "qwen_mmq_internal.h"
 #include "lie/quantized_matrix.h"
+#include "matrix_fragments.hpp"
 #include "qfn_mmq_prelude.h"
 namespace glm53_qwen_mmq {
 #include "mmq_kernel.inc"
