@@ -1,0 +1,90 @@
+/* SPDX-License-Identifier: MIT */
+/* Integer placement from independently pinned MIT Gufo f783fedb. */
+#include "lie/qwen_vision_layout.h"
+#include <limits.h>
+#include <stdio.h>
+static lie_status fail(lie_error *e,const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return LIE_INVALID;
+}
+static lie_status view(const lie_qwen_image_grid *grids,size_t n,lie_error *e) {
+    if(n>LIE_QWEN_VISION_MAX_GRIDS)return fail(e,"too many image grids");
+    if(n&&!grids)return fail(e,"missing image position layout");
+    return LIE_OK;
+}
+lie_status lie_qwen_vision_layout_validate(const lie_qwen_image_grid *grids,size_t n,
+    uint32_t max_context,lie_error *e) {
+    lie_status rc=view(grids,n,e);if(rc)return rc;
+    uint64_t previous_end=0;
+    for(size_t i=0;i<n;++i) {
+        const lie_qwen_image_grid image=grids[i];
+        const uint64_t count=(uint64_t)image.height*image.width;
+        if(!image.height||!image.width||image.offset<previous_end||
+           (uint64_t)image.offset+count>max_context||max_context>INT32_MAX)
+            return fail(e,"invalid image position layout");
+        previous_end=image.offset+count;
+    }
+    return LIE_OK;
+}
+static lie_status position(const lie_qwen_image_grid *grids,size_t n,uint32_t physical,
+    int32_t out[3],lie_error *e) {
+    int64_t delta=0;
+    for(size_t i=0;i<n;++i) {
+        const lie_qwen_image_grid image=grids[i];
+        if(physical<image.offset)break;
+        const uint64_t count=(uint64_t)image.height*image.width;
+        /* Admitted layouts are int32 bounded. Check this arithmetic precondition
+         * without revalidating/traversing the entire layout per physical token. */
+        if(!image.height||!image.width||(uint64_t)image.offset+count>INT32_MAX)
+            return fail(e,"invalid image position layout");
+        if(physical-image.offset<count) {
+            const int64_t start_value=(int64_t)image.offset+delta;
+            const uint32_t index=physical-image.offset;
+            if(start_value<INT32_MIN||start_value+(int64_t)(index/image.width)>INT32_MAX||
+               start_value+(int64_t)(index%image.width)>INT32_MAX)
+                return fail(e,"invalid image position layout");
+            const int32_t start=(int32_t)start_value;
+            out[0]=start;out[1]=start+(int32_t)(index/image.width);
+            out[2]=start+(int32_t)(index%image.width);return LIE_OK;
+        }
+        const uint32_t maximum=image.height>image.width?image.height:image.width;
+        delta+=(int64_t)maximum-(int64_t)count;
+    }
+    const int64_t value=(int64_t)physical+delta;
+    if(value<INT32_MIN||value>INT32_MAX)return fail(e,"invalid image position layout");
+    out[0]=out[1]=out[2]=(int32_t)value;return LIE_OK;
+}
+lie_status lie_qwen_vision_layout_position(const lie_qwen_image_grid *grids,size_t n,
+    uint32_t physical,int32_t out[3],lie_error *e) {
+    lie_status rc=view(grids,n,e);if(rc)return rc;
+    if(!out)return fail(e,"missing image position output");
+    return position(grids,n,physical,out,e);
+}
+lie_status lie_qwen_vision_layout_prefix(const lie_qwen_image_grid *grids,size_t n,
+    uint32_t *out,lie_error *e) {
+    lie_status rc=view(grids,n,e);if(rc)return rc;
+    if(!out)return fail(e,"missing image prefix output");
+    if(!n){*out=0;return LIE_OK;}
+    const lie_qwen_image_grid last=grids[n-1];
+    const uint64_t end=(uint64_t)last.offset+(uint64_t)last.height*last.width;
+    if(end>INT32_MAX)return fail(e,"invalid image position layout");
+    *out=(uint32_t)end;return LIE_OK;
+}
+lie_status lie_qwen_vision_layout_delta(const lie_qwen_image_grid *grids,size_t n,
+    int32_t *out,lie_error *e) {
+    if(!out)return fail(e,"missing image delta output");
+    uint32_t end=0;int32_t p[3];
+    lie_status rc=lie_qwen_vision_layout_prefix(grids,n,&end,e);if(rc)return rc;
+    rc=position(grids,n,end,p,e);if(rc)return rc;
+    const int64_t delta=(int64_t)p[0]-end;
+    if(delta<INT32_MIN||delta>INT32_MAX)return fail(e,"invalid image position layout");
+    *out=(int32_t)delta;return LIE_OK;
+}
+lie_status lie_qwen_vision_layout_kept(const lie_qwen_image_grid *grids,size_t n,
+    uint32_t token_count,size_t *out,lie_error *e) {
+    lie_status rc=view(grids,n,e);if(rc)return rc;
+    if(!out)return fail(e,"missing image retained-grid output");
+    size_t kept=0;
+    while(kept<n&&grids[kept].offset<token_count)++kept;
+    *out=kept;return LIE_OK;
+}

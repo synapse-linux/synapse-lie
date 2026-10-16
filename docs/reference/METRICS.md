@@ -1225,3 +1225,11 @@ decrements the owned counts; a failed release retains them. No per-token JSON,
 new public metric series or timing-definition change is introduced. Existing
 session byte estimates retain their role; during a partial rollback trim they
 remain conservative until the checked trim completes.
+
+Vision input inspection separates device bytes/capacity, retained host staging,
+committed prefix/delta and failed/closing/pending/retired state. Pending records
+borrowed transfer sources, including an uncertain failed enqueue; it is not a
+new throughput measurement. Device bytes stay accounted on failed close and
+drop only after successful release. Input bytes preserve their existing device
+meaning; retained host staging is a separate observation. No per-token metric
+callback, HTTP series or PP/TG timing change is introduced.

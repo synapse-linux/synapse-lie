@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "8b7ad1dc8813438164ddf191226808e736ff6175",
+  "source_baseline": "9e31389a0347815a5957b300b224759676b32ff3",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r38-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r39-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "sha256": "2456dff54463f5846bc14232cb6caa1eaa3a444e1799628ee496ba89757abf3d",
       "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
@@ -45,7 +45,7 @@
         "6.2",
         "6.3"
       ],
-      "remaining": "Final C17 model/session root and forward/topology ownership must expose checked retained graph/resource close before destruction; DeviceInput/encoder/vision resources and frontier validity remain.",
+      "remaining": "Final recoverable C17 model/session/forward root must call checked graph, vision-input and storage retirement before destruction. Encoder/Embedding/BLAS/stream ownership and session validity before mutable restore remain.",
       "graph_contract": {
         "path": "include/lie/gpu_graphs.h",
         "sha256": "59ca1d8c94ded4491d466434cbf40998ef71a136f0ea2b51f051dfc924faf2c5",
@@ -62,12 +62,23 @@
         "implementation_sha256": "841fa947075f2d4e32e47b996a0501b00bc1063bb3b0381ef01b37281ed202f4",
         "preparation_receipt": "docs/development/validation/refactor-gpu-resources-preparation-2026-10-16.json",
         "GPU_qualified": false
+      },
+      "vision_input_contract": {
+        "path": "include/lie/qwen_vision_input.h",
+        "sha256": "c3734399c68a66e306daabda683d15eab8f349dc678a2774be10e56ee0067773",
+        "implementation_path": "src/models/qwen_vision_input.c",
+        "implementation_sha256": "a2460bffaa87b2e3998ccb6af6107e31a83c2b16d53adde5ebe49a73ae63c996",
+        "layout_contract": "include/lie/qwen_vision_layout.h",
+        "layout_sha256": "077149850a2964d04b9044195cbd4d7b8717e031c43b88ccd1a8cccac3588ce4",
+        "preparation_receipt": "docs/development/validation/refactor-vision-storage-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "encoder_ownership_retired": false
       }
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r38-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "sha256": "5d78bf9a949da699abd5a7e500565c01384db74805f3869d43d2cb5cc3978f97",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r39-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "sha256": "c9f546600bdf8a0d225a397889ab4e302549a8ab4044440327cc700ed0de8b2d",
       "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [
         "0b.1",
@@ -320,7 +331,18 @@
         "6.2",
         "6.3"
       ],
-      "remaining": "Retire remaining state/RNG/vocabulary/vision delegation with exact history/IDs/finish/rollback and image-boundary coverage."
+      "remaining": "Canonical integer image placement and descriptor/position/host-transfer-source lifetime are C17 owned. Retire remaining sampling/RNG/vocabulary, Vision Prepare and Encoder/Embedding/BLAS/stream with image-boundary coverage; qualify final model/vision paths.",
+      "vision_input_contract": {
+        "path": "include/lie/qwen_vision_input.h",
+        "sha256": "c3734399c68a66e306daabda683d15eab8f349dc678a2774be10e56ee0067773",
+        "implementation_path": "src/models/qwen_vision_input.c",
+        "implementation_sha256": "a2460bffaa87b2e3998ccb6af6107e31a83c2b16d53adde5ebe49a73ae63c996",
+        "layout_contract": "include/lie/qwen_vision_layout.h",
+        "layout_sha256": "077149850a2964d04b9044195cbd4d7b8717e031c43b88ccd1a8cccac3588ce4",
+        "preparation_receipt": "docs/development/validation/refactor-vision-storage-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "encoder_ownership_retired": false
+      }
     }
   ],
   "protected_pending_inventory": "docs/development/validation/refactor-pending-source-2026-10-15.json",

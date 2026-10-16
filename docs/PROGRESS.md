@@ -18881,3 +18881,46 @@ Final GPU/model/vision/reactive/fault/retirement and unchanged historical Q2
 2K/4K/6K/8K guards remain deferred until E implementation is complete. No
 develop merge or publication.
 [Receipt](development/validation/refactor-gpu-resources-preparation-2026-10-16.json).
+
+## October 16 — C17 vision placement and retained transfer-source lifetime
+
+The selected DeviceInput now borrows a stable descriptor and position storage
+from one C17 owner. Image-grid ABI/defaults and admitted integer validation,
+physical-axis positions, prefix/delta and whole-grid prefix retention move to
+C17. Existing adapter methods call this owner; InjectRows, encoder numerical
+bodies, preprocessing/Prepare and image identity/reuse rules stay unchanged.
+Normal GPU allocation/free/copy/drain order and descriptor fields are preserved.
+Empty text layout stays lazy and allocates no device storage.
+
+C17 also owns the host position array and persistent host descriptor used by
+asynchronous copies. Failed/partial enqueue or completion retains those sources
+until a successful drain. Checked retirement retains failed device resources
+and an inspectable closing root; successful retirement keeps a tombstone until
+final close. Session graphs retire before vision storage, then ordinary session
+storage. The original growth path already retained its pointer on checked free
+failure; the destructor ignored release errors. No contrary historical bug or
+benchmark causality is claimed.
+
+15,364 original/selected integer-layout comparisons and160 successful transfer
+walks pass. Two normal/two ASan/UBSan tests cover exact original and selected
+method bodies, descriptor payloads/stability, position growth/empty restore,
+same-identity embedding reuse, changed encoder, wrong owner/queue/reentry,
+metadata/partial allocation failure, partial-copy source retention, failed
+drain/free and retirement retry. Deferred fake copies assert their host source
+is still owned when completion occurs. No LSan or actual HIP fault claim.
+
+Strict C17 and HIP/C++20 boundaries, six actual syntax consumers, provider r39
+and Qwen bench/server build. Five actual compiler dependency graphs and linked
+symbols resolve the owned placement/input modules. The selected GLM source and
+profile,68 protected pending paths and historical approximately1570PP binary
+are preserved. GLM was not rebuilt for this Qwen-only boundary. Peak CPU85C.
+Compiler type-range and indentation failures remain recorded with actual exits.
+No GPU run, model inference, new performance result, develop merge or publication.
+
+E remains open under its existing nine IDs: final recoverable model/session/
+reader/forward roots; upload staging; Encoder/Embedding, its nonblocking stream
+and exact BLAS/Lt policy/lifetime; numerical vision ports and Vision Prepare;
+remaining sampling/RNG/vocabulary, feature witnesses and obsolete-provider
+removal. The final GPU/model/vision/reactive/fault/retirement and unchanged
+authoritative Q2 2K/4K/6K/8K phase-end guards follow completed implementation.
+[Receipt](development/validation/refactor-vision-storage-preparation-2026-10-16.json).

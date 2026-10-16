@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_VISION_LAYOUT_H
+#define LIE_QWEN_VISION_LAYOUT_H
+#include "lie/status.h"
+#include <stddef.h>
+#include <stdint.h>
+#ifdef __cplusplus
+#define LIE_GRID_DEFAULT = 0
+extern "C" {
+#else
+#define LIE_GRID_DEFAULT
+#endif
+#define LIE_QWEN_VISION_MAX_GRIDS 256u
+/* Canonical integer placement, independent of pixels, tokenizer and HIP. */
+typedef struct lie_qwen_image_grid {
+    uint32_t offset LIE_GRID_DEFAULT;
+    uint32_t height LIE_GRID_DEFAULT;
+    uint32_t width LIE_GRID_DEFAULT;
+#ifdef __cplusplus
+    bool operator==(const lie_qwen_image_grid&) const = default;
+#endif
+} lie_qwen_image_grid;
+lie_status lie_qwen_vision_layout_validate(const lie_qwen_image_grid *,size_t,
+    uint32_t max_context,lie_error *);
+/* Exact selected placement/order. Callers validate the complete layout before
+ * use. Outputs are unchanged on refusal; no device allocation or execution. */
+lie_status lie_qwen_vision_layout_position(const lie_qwen_image_grid *,size_t,
+    uint32_t physical,int32_t out[3],lie_error *);
+lie_status lie_qwen_vision_layout_prefix(const lie_qwen_image_grid *,size_t,
+    uint32_t *out,lie_error *);
+lie_status lie_qwen_vision_layout_delta(const lie_qwen_image_grid *,size_t,
+    int32_t *out,lie_error *);
+/* Number of complete grid records retained by the original Prefix method:
+ * includes a grid once offset < token_count; never truncates its dimensions. */
+lie_status lie_qwen_vision_layout_kept(const lie_qwen_image_grid *,size_t,
+    uint32_t token_count,size_t *out,lie_error *);
+#ifdef __cplusplus
+}
+#endif
+#undef LIE_GRID_DEFAULT
+#endif

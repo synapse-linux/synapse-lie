@@ -1105,3 +1105,26 @@ allocation close composer instead of dropping failed matrix resources. Final
 recoverable model/session ownership, DeviceInput/encoder resources, vision
 Prepare and sampler/RNG state remain E work. Neither source extraction nor
 CPU fake-address tests establish device lifetime or model numerical acceptance.
+
+## Vision descriptor and asynchronous source retirement — October 16, 2026
+
+The selected DeviceInput now borrows descriptor/position views from C17 instead
+of owning raw HIP allocations. The device descriptor remains stable across
+position-buffer growth. Admitted image grids, integer positions/delta, transfer
+order and successful device allocation/free order are preserved. Text-only
+empty layout remains lazy and adds no device allocation. Existing embedding
+reuse still requires the same nonempty prompt identity and encoder.
+
+C17 owns the temporary host position array and persistent host descriptor.
+Their storage remains alive when a copy partially enqueues then fails, or its
+completion fails. Failed growth release retains the old allocation/capacity;
+the original growth path already checked that free, while its destructor had
+ignored release failures. This change centralizes retention rather than claiming
+that original checked growth discarded its pointer on failure.
+
+The committed layout projection is updated only after successful completion.
+After graph retirement, checked input retirement drains outstanding borrowed
+sources, releases device storage and keeps retired metadata until final close.
+Encoder/Embedding storage and the final model/session close pipeline remain
+separate E work. CPU fake delayed-copy fixtures prove the ownership contract,
+not the failure behavior of a particular HIP driver or complete vision serving.

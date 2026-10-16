@@ -846,3 +846,7 @@ device/pinned-resource lifetime behind C17 contracts shared by bench/server.
 The final model/session and vision ownership migration remains in progress.
 Compiler and CPU sanitizer checks do not qualify the new path on the GPU;
 see the [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md).
+
+The vision input migration also places integer image positioning and
+descriptor/position transfer-source lifetime in C17. Encoder and complete vision
+GPU qualification remain pending; text-only tests do not establish vision support.

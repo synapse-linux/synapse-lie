@@ -940,6 +940,19 @@ focused checks, original-model qualification and merge status remain distinct.
   header names. Reconcile family codecs with 5.1, image ownership with 5.3 and
   token/template coverage with 6.1. Remove a fallback only after the replacement
   covers its supported cases; otherwise keep the unsupported scope explicit.
+  Prepared segment: canonical C17 image-grid validation/position/prefix/delta
+  and DeviceInput descriptor/positions/transfer-source lifetime. Original valid
+  integer results match15,364 CPU cases and successful backend order matches160
+  walks. Actual selected bridge methods run against deferred fake copies,
+  including partial enqueue, failed completion/free and checked retirement.
+  Two normal/two ASan/UBSan tests, six syntax consumers, strict C17/HIP checks,
+  provider r39 and both Qwen clients pass; no GPU/model/vision/performance claim.
+  [Vision storage receipt](validation/refactor-vision-storage-preparation-2026-10-16.json).
+  Encoder/Embedding storage, its nonblocking stream and exact BLAS/Lt plan
+  ownership/selection, numerical vision ports, Vision Prepare/tokenizer and
+  final model/session roots remain open. Original growth already checked its
+  free; its destructor ignored free failures. Historical ignored-close causality
+  remains deferred as N2. Keep these boundaries within the same nine items.
 - **7.1 — open:** remove obsolete provider sources, product links, flags and
   duplicate recipes only after 5a/6 acceptance. Keep MIT provenance for copied
   numerical code. Exit: each feature has one build/source owner and no stale

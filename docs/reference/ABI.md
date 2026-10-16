@@ -3443,3 +3443,33 @@ consumers use these contracts. GLM retains its existing C17 session workspaces
 and numerical profile. Final model/session roots, upload staging and vision
 allocation ownership remain incomplete; transitional destructors still abort
 visibly on unrecoverable close. This is not final GPU fault qualification.
+
+## C17 vision input and integer layout — October 16, 2026
+
+`qwen_vision_layout.h` defines the canonical three-uint32 image grid and owns
+admitted validation, physical-axis placement, prefix length/delta and retained
+grid count. Its C++ alias preserves the previous field layout/defaults/equality.
+The selected adapter's methods call these C17 operations. Prefix keeps a full
+grid once its offset precedes the requested frontier; it does not trim grid
+dimensions. Refusal leaves outputs unchanged. These are integer position
+metadata, not CPU model or image-encoder execution.
+
+`qwen_vision_input.h` ABI1 owns descriptor/position device storage, capacity and
+host sources of asynchronous transfers. Open transfers an existing resource
+owner only on success and issues no backend call. Each root binds one creator
+and borrowed queue. Position staging and the host descriptor stay owned after
+failed/partial copies or failed completion; only successful retirement proves
+their sources can be released. New work is refused after backend failure.
+
+Retire drains pending host-source users and checks device-resource close.
+Failed retirement retains remaining resources and metadata. Successful retire
+keeps an inspectable tombstone that refuses mutation; final close drops only
+that metadata. Session graph retirement precedes input storage retirement, and
+executor storage/stream outlives both. A closing root exposes no new descriptor
+view. The HIP bridge uses the same host-to-device copies and stream completion
+API as the original caller, with no alternate stream or device-wide barrier.
+
+Vision Encoder/Embedding, BLAS plans, preprocessing/Prepare delegation and final
+model/session roots remain transitional. The adapter still projects committed
+layout metadata for the existing codec. No vision GPU/model/fault qualification
+or performance improvement follows from these CPU/compiler checks.

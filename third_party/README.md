@@ -1034,6 +1034,16 @@ are first-party MIT. Original numerical bodies, weight conversions, tail margin
 and dispatch are preserved. The remaining adapter/staging/vision dependency is
 not described as completed autonomous execution; no GPU acceptance is implied.
 
+`gufo/vision-storage-port.json` pins the original MIT Gufo f783fedb/r38 vision
+placement and DeviceInput caller files. The canonical C17 image-grid layout
+and integer position/prefix/delta formulas preserve the admitted algorithm;
+original method bodies remain CPU reference fixtures. New descriptor/position
+ownership, retained asynchronous host sources, checked retirement and HIP
+transfer glue are first-party MIT. InjectRows, encoder numerical bodies and
+preprocessing/Prepare are unchanged and retain their original attribution.
+Their upstream lifetime/selection dependencies and GPU vision qualification
+remain explicit unfinished work.
+
 ## Integrated GLM53 provider
 
 
