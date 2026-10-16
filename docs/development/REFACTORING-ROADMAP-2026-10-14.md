@@ -1091,6 +1091,18 @@ focused checks, original-model qualification and merge status remain distinct.
   C17 metadata and the actual host SDK paths have CPU fault/retirement fixtures;
   the final hardware failure and authoritative Q2 gates remain open.
   [GLM registry preparation receipt](validation/refactor-glm-buffer-registry-preparation-2026-10-17.json).
+  October17 session-host continuation: `session_storage.c` owns persistent
+  Qwen token/logit/MTP-verification buffers and validity/frontier/stat fields.
+  Private C++ views/guards replace vector ownership; temporary restore buffers
+  retain allocation-before-device-mutation and O(1) move at the original commit
+  point. Twenty-thousand CPU container-oracle operations preserve live bits,
+  count/capacity, zero growth, alias handling and move/retirement behavior.
+  Actual parent construction covers host-allocation refusal before any native
+  session resource exists. This closes host storage ownership only: the outer
+  Model/Session, snapshot/image/controller objects and layer-forward control
+  remain transitional. Sampling/MTP/state/batch algorithms and GPU kernels are
+  unchanged. Final hardware/client/performance gates and E merge remain open.
+  [Session-host preparation receipt](validation/refactor-qwen-session-host-preparation-2026-10-17.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

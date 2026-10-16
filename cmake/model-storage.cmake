@@ -8,6 +8,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/gguf-metadata.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/gguf-tensors.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/gguf-reader.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/qwen-gguf-catalog.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/session-storage.cmake")
 add_library(lie_row_gather STATIC
   "${lie_storage_root}/src/row_gather.c"
   "${lie_storage_root}/src/row_read.c")

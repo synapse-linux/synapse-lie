@@ -898,3 +898,6 @@ GPU/model qualification.
 GLM buffer descriptors, registration/view bookkeeping and retained LIFO list
 retirement are also C17-owned. HIP keeps the existing SDK operations and
 numerical kernels; no device algorithm or default is changed by this extraction.
+Persistent Qwen token/logit/MTP-verification storage and frontier/stat fields
+now have a C17 host owner. Borrowed C++ views preserve the existing callers;
+the outer session/forward control remains transitional until phase E closes.

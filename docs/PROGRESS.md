@@ -19424,3 +19424,40 @@ Model/Session/layer-forward ownership, vision/text/state/sampling consumers,
 secondary close propagation, legacy dependency retirement and complete phase-E
 hardware/client/Q2 reference qualification still remain. SDK context/handles
 are transitional HIP leaves. E remains open; no GPU/performance run or merge.
+
+### Phase E: C17 Qwen persistent session host root (October17)
+
+`session_storage.c` owns token/logit/MTP-verification buffers and the host
+validity/frontier/stat record. Private C++ views replace persistent vector
+ownership; allocation, growth, zeroing, move and destruction are C17. The
+selected GNU vector count/capacity behavior is retained. Restore temporaries
+still allocate/copy before device mutation, then transfer exact allocations at
+the original publication point. Statistics preserve default zero fields;
+the state bridge changes only field location. Original snapshot bytes/version,
+sampling/MTP/batch algorithms, validity decisions and GPU dispatch are unchanged.
+
+Twenty-seven focused CPU and27 ASan/UBSan tests pass (LSan disabled under ptrace).
+The independent host oracle compares20,000 integer/F32 vector operations,
+including raw floating bits, capacity/zero growth, alias handling, allocation
+refusal for reserve/append/assign/resize, O(1) move and reverse field retirement.
+The actual parent-construction fixture also refuses host allocation before a
+native session resource exists, preserving the retained C handle and cleanup.
+No original model payload or numerical forward runs in these fixtures.
+
+Provider r54 and four fresh Qwen/GLM bench/server builds pass. Actual engine
+symbols call the C17 host-storage functions; each Qwen product links one owner.
+All284 bound source hashes, original engine compilation context, GLM profile,
+68 protected other-owner paths and prior/protected binaries verify. The inverse
+source audit preserves540 other provider files and147 HIP/GLM files and recovers
+the exact previous engine/state-control source when ownership projections are
+reversed. PeakCPU91.875 C stayed below95 C. Initial compiler failures for an
+anonymous C++ statistics tag and explicit self-move fixture are preserved;
+named structure tags and a native self-move check resolve them.
+
+The [session-host preparation receipt](development/validation/refactor-qwen-session-host-preparation-2026-10-17.json)
+closes persistent host-storage ownership. Outer Model/Session/layer-forward
+orchestration, snapshot/image/controller objects, remaining text/sampling
+consumers, secondary close propagation, legacy dependencies and all final
+hardware/model/client/authoritative Q2 gates remain. Field decisions still run
+in the transitional caller. Private view overhead and throughput are unmeasured.
+E remains open, F deferred; no GPU/performance run or phase-E merge.

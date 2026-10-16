@@ -3,6 +3,7 @@
 // No original weights, GPU operations or numerical model forward.
 #include "lie/executor.h"
 #include "lie/checked_release.hpp"
+#include "lie/session_storage.hpp"
 #include "lie/steering.h"
 #include "lie/qwen_matrix.h"
 #include <algorithm>
@@ -18,6 +19,11 @@
 #include <vector>
 #include <iostream>
 static std::string fault,close_fault;
+static bool host_allocation_fault;
+extern "C" void *__real_malloc(std::size_t);
+extern "C" void *__wrap_malloc(std::size_t bytes) {
+    return host_allocation_fault?nullptr:__real_malloc(bytes);
+}
 static unsigned live_resources=0,scope_depth=0;
 struct Resource {
     std::string name;bool live=true;
@@ -156,7 +162,7 @@ public:
 class Session {
 public:
     lie_release_plan lie_release_{};std::shared_ptr<Model> model_;std::unique_ptr<rocm::Session> session_;
-    struct Policy {Policy(unsigned,unsigned){}} draft_length_;std::vector<float> logits_;bool valid_=true;
+    struct Policy {Policy(unsigned,unsigned){}} draft_length_;lie::session_storage::QwenHost lie_host_;lie::session_storage::View<float> logits_{&lie_host_.logits};
     Session(std::shared_ptr<Model>,std::unique_ptr<rocm::Session>);
     bool LieClose(std::string*);
     bool LieConfigureSteering(float,float,std::string*){return true;}
@@ -229,5 +235,16 @@ int main() {
     }
     auto *empty=new lie_model{std::make_shared<Runtime>()};
     assert(lie_model_close(&empty,&e)==LIE_OK&&!empty);
+    {
+        fault.clear();lie_model *m=nullptr;assert(open(&m,&e)==LIE_OK&&m);
+        const auto before=live_resources;
+        host_allocation_fault=true;lie_sequence *s=nullptr;
+        assert(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED&&s&&!s->session);
+        host_allocation_fault=false;
+        assert(std::string(e.message)=="std::bad_alloc"&&m->runtime->failed);
+        assert(live_resources==before&&!scope_depth);
+        assert(lie_model_close(&m,&e)==LIE_OK&&!m&&live_resources);
+        assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&!live_resources);
+    }
     std::puts("CPU actual Qwen construction handoff: partial model/native session, throws and retained cleanup pass; no GPU/model forward");
 }

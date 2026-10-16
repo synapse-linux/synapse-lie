@@ -9,6 +9,15 @@ payload layout and interpretation: Qwen's live KVC contract is
 generic interchange envelope. The old `lie/kvc_state.h` is a compatibility
 include for existing Qwen consumers. It adds no second state manager.
 
+Persistent Qwen token/logit/verification buffers and frontier/stat fields now
+belong to the C17 `session_storage.h` host root. The existing state binding reads
+and writes borrowed views of that root. Snapshot bytes, layout/version, validity
+checks and restore publication order are preserved. Restore temporaries are
+allocated before device mutation and moved without copying at the existing
+commit point. This storage extraction leaves outer session/forward orchestration
+and image/controller state transitional; CPU container checks are not model
+restore qualification.
+
 The GLM provider currently declares no prefix-state support. Shared core
 admission refuses requested RAM/SSD cache before opening the store or creating
 a numerical session; it does not select a Qwen codec or continue as a cache miss.

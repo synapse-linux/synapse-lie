@@ -62,3 +62,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   src/models/qwen_gguf_config.c src/models/qwen_gguf_catalog.c
   cmake/qwen-gguf-catalog.cmake adapters/gufo-state/qwen-catalog-owned-edits.json
   third_party/gufo/qwen-catalog-port.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/session_storage.h include/lie/session_storage.hpp src/session_storage.c
+  cmake/session-storage.cmake adapters/gufo-state/qwen-session-host-owned-edits.json
+  third_party/gufo/qwen-session-host-port.json)

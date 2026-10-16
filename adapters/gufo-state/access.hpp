@@ -60,14 +60,14 @@ public:
                        const lie_state_layout* source,lie_state_layout& out,uint8_t quant=0,uint32_t drafts=0,
                        bool owned_steering=false,bool owned_semantic=false) {
     auto& d=*s.session_;const auto& c=s.model_->config();
-    if(!s.valid_||(!owned_steering&&s.LieSteeringActive())||d.spec_tokens_||
+    if(!s.lie_host_.valid||(!owned_steering&&s.LieSteeringActive())||d.spec_tokens_||
        (source?s.Position()!=0:s.tokens_.empty()||s.tokens_.size()!=s.Position()||s.logits_.size()!=s.model_->VocabSize()))return false;
 #ifdef LIE_DS4_RUNTIME_CACHE
     const bool mtp=s.MtpEnabled(),vision=bool(s.image_prompt_),scoped=vision||owned_semantic;
     if(mtp?(!drafts||drafts>LIE_KVC_QWEN_MTP_DEPTHS):drafts!=0)return false;
     if(d.index_capacity_<s.ContextSize()||c.compress_ratio!=4||c.ple_layer<0||
        (!source&&(d.blocks_!=s.Position()/4||
-         (mtp&&(s.hidden_base_>s.Position()||d.mtp_.position<s.hidden_base_||
+         (mtp&&(s.lie_host_.hidden_base>s.Position()||d.mtp_.position<s.lie_host_.hidden_base||
                 d.mtp_.position>s.Position()||d.mtp_.blocks!=d.mtp_.position/4)))))return false;
     if(source&&(source->domain!=domain||source->context_tokens>s.ContextSize()||
        source->prefill_chunk!=chunk||source->format!=((mtp||scoped)?LIE_STATE_KVC_AUX:LIE_STATE_KVC)||
@@ -197,7 +197,7 @@ public:
       if(vision)d.RestoreVisionLayout(s.image_prompt_->rope,stream);
 #endif
       s.tokens_.resize(layout.token_count);s.logits_.resize(s.model_->VocabSize());
-      s.valid_=false; // No usable frontier until every component is committed.
+      s.lie_host_.valid=false; // No usable frontier until every component is committed.
       // A prefix destination has no useful speculative scratch. This releases
       // existing rollback rows only; the next decode admits what it needs.
       if(!d.TrimRollback(0,&error))return LIE_BACKEND_FAILED;
@@ -282,12 +282,12 @@ public:
       d.spec_base_=layout.token_count;d.spec_tokens_=0;
 #ifdef LIE_DS4_RUNTIME_CACHE
       d.mtp_.position=layout.model_data[1];d.mtp_.blocks=d.mtp_.position/4;
-      s.hidden_base_=layout.token_count-layout.model_data[3];
+      s.lie_host_.hidden_base=layout.token_count-layout.model_data[3];
       if(mtp)s.draft_length_=controller;else s.draft_length_.Reset();
 #else
-      d.mtp_.position=0;d.mtp_.blocks=0;s.hidden_base_=layout.token_count;s.draft_length_.Reset();
+      d.mtp_.position=0;d.mtp_.blocks=0;s.lie_host_.hidden_base=layout.token_count;s.draft_length_.Reset();
 #endif
-      s.draft_token_=0;s.stats_={};s.valid_=true;
+      s.lie_host_.draft_token=0;s.lie_host_.statistics={};s.lie_host_.valid=true;
     }
     return LIE_OK;
   }

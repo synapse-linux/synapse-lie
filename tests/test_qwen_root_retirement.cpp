@@ -2,6 +2,7 @@
 // Actual selected engine/adapter host release bindings with recording children.
 #include "lie/executor.h"
 #include "lie/checked_release.hpp"
+#include "lie/session_storage.hpp"
 #include <cassert>
 #include <cstdio>
 #include <memory>
@@ -42,8 +43,8 @@ public:
     std::shared_ptr<Model> model_;
     std::unique_ptr<rocm::Session> session_;
     struct Policy {Policy(unsigned,unsigned){}} draft_length_;
-    std::vector<float> logits_;
-    bool valid_=true;
+    lie::session_storage::QwenHost lie_host_;
+    lie::session_storage::View<float> logits_{&lie_host_.logits};
     Session(std::shared_ptr<Model>,std::unique_ptr<rocm::Session>);
     bool LieClose(std::string*);
 };

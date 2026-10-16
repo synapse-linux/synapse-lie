@@ -3768,3 +3768,29 @@ No payload access, extra device synchronization, SDK allocation or kernel call
 occurs in the C17 module. Caller serialization and nonreentrant callbacks are
 required. Owned bytes count linked descriptors only, excluding pending nodes,
 payloads and the embedded registry body. Public model/session ABI is unchanged.
+
+### Qwen session host storage
+
+`session_storage.h` owns the persistent token, F32 logit and MTP-verification
+buffers plus validity/frontier/stat metadata. Initialized native buffer records
+are move-only and caller-serialized. Buffer count/capacity/allocation metadata
+is mutated through C17 operations;
+live values may be written by admitted callers. Growth/resize/append preserve the
+selected GNU vector count/capacity policy and zero-initialize newly live values.
+Clear and shrink retain capacity. Allocation refusal leaves the record and live
+contents unchanged. Live self-source ranges are rebased across growth.
+
+Same-type move frees the old destination, transfers its allocation without a
+copy and empties the source. The restore temporaries still allocate/copy before
+device-state mutation and move at the original publication point. Host close
+releases verification, logits and tokens in their previous order. Owned-byte
+queries count actual capacities only, excluding owner/view bodies and allocator
+overhead. Retirement requires that every borrower has finished.
+
+The complete Qwen host root is nonmovable because its private C++ views borrow
+buffer records. The views/lifetime guard contain no second allocation policy.
+The private statistics alias preserves default zero fields. Session control,
+device state, image attachments and controller policy remain transitional;
+moving their fields into C17 is not a claim that orchestration has been ported.
+Public C ABI, snapshot format/version, numerical dispatch and state publication
+order are unchanged. No GPU or performance qualification follows from this port.

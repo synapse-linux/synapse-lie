@@ -114,7 +114,7 @@
       "role": "Qwen session and graphs",
       "path": ".deps/gufo-state-access-refactor-e-provider-r51-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "sha256": "791ec01fdbb8dc05491524b0d7a59d895bd9d2c0af8b2c659bee1b8f7790b146",
-      "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
+      "current_owner": "Transitional Session/Executor with C17 persistent host-storage/frontier/stat and graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
         "0.1",
         "6.2",
@@ -149,6 +149,15 @@
         "preparation_receipt": "docs/development/validation/refactor-vision-storage-preparation-2026-10-16.json",
         "GPU_qualified": false,
         "encoder_ownership_retired": false
+      },
+      "session_host_storage_contract": {
+        "path": "include/lie/session_storage.h",
+        "sha256": "45dffd18e24da22665b0a200b2c0a2bcdca2abdb7373c787aab0092e77537f1c",
+        "implementation_path": "src/session_storage.c",
+        "implementation_sha256": "921569d655b4c876702a45a41d3ab21cbef802beaeac40158748bd0fde51cb7d",
+        "preparation_receipt": "docs/development/validation/refactor-qwen-session-host-preparation-2026-10-17.json",
+        "GPU_qualified": false,
+        "remaining": "Outer Session/Model/layer-forward control, snapshot and image/controller objects, private projection retirement and final hardware/model/client/performance gates remain."
       }
     },
     {
