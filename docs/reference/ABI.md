@@ -3057,3 +3057,22 @@ not consume HIP last-error state. Its existing caller retains that query.
 The public contiguous quantizer and vector calls retain one last-error query
 and existing status codes. Their C++/HIP implementations contain no Gufo or
 GGML runtime types; the private Q8_0 layout reuses the owned definition.
+
+
+## HC extraction candidate contract — October 16, 2026
+
+`lie/qwen_hc.h` is a device-free C17 geometry/eligibility contract. A refused
+shape leaves the output unchanged. It retains scalar versus vec4 selection,
+decode versus prefill F32 selection, one-token F16 vector combine, the512-thread
+deferred WMMA up and its distinct256-thread inject. F16 MoE accepts zero experts,
+zero gate stride and zero inject parts; it does not inherit the F32 producer's
+1..32 expert restriction. Invalid byte/index overflow is refused before launch.
+
+`lie/hip_qwen_hc.h` borrows operands and an opaque existing ordered HIP stream.
+Half pointers are opaque at the C ABI. There is no allocation or completion wait.
+Ordinary mix/combine/MoE calls are enqueue-only; deferred producers and
+reconstruction retain one HIP last-error query, and deferred mix retains its
+first query plus the original final query whether or not inject is present.
+False means invalid eligibility/binding, or the original queried enqueue error
+where applicable. Shared reductions retain their original order/barriers.
+This candidate builds but its GPU/model acceptance is pending; see PROGRESS.

@@ -617,6 +617,18 @@ focused checks, original-model qualification and merge status remain distinct.
   dense-dispatch declaration remain under5a.2/6.2/7.1; they are not retired by
   the selected Q8 numerical port. Duplicate contiguous descriptor validation
   can be consolidated with the next launch-owner cleanup under7.1.
+  HC source increment is prepared, not GPU-qualified: C17 launch predicates,
+  deferred pointer identities/pending flags and selected single/batched callers
+  are connected;13 original HC numerical entry points use owned HIP bodies.
+  Four normal/sanitizer tests and corrected provider r12 build pass. The first
+  local build's missing batch.cpp field mapping is fixed and preserved. The
+  240-case/360-report fixture builds. An admitted independent Q2 window caused
+  the read-only .157 preflight refusal; no HC stage or GPU work occurred.
+  At the final E qualification, HC acceptance still requires:
+  exact-bit/tail/changed-operand graph fixture;
+  both product common-symbol checks; saved/current original C1/HTTP/C2/reactive
+  witnesses plus a full2048-row deferred model witness; independent collection,
+  review and strong/external closure. Scratch/model-root ownership stays open.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -735,6 +747,14 @@ checkpoint. It is a snapshot to prevent lost work, not acceptance of those
 changes. Refresh it at delivery boundaries; use this ledger for live status.
 
 ## Current execution order
+
+Owner update, October16: finish the phase E implementation before further
+GPU qualification. Run focused local CPU/build/sanitizer checks while refactoring,
+with a95 C ceiling; only small optional localhost GPU checks may precede the
+final GPU gate and must enforce the same ceiling. Do not launch intermediate
+.157 fixtures/model windows or performance benchmarks. Keep all deferred GPU
+and original-model acceptance requirements attached to their existing items;
+implementation complete does not by itself mean phase accepted/merged.
 
 Owner direction: complete phase E before phase F. The first0b.1/5a.2 boundary
 now has C17 row/format policy, actual Dense observations, owned SmallGemm and

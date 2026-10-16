@@ -18108,3 +18108,40 @@ retirement remain under the same nine open E IDs. The orphan private MMQ
 header declaration and duplicate contiguous descriptor validation are retained
 cleanup entries under7.1; neither is presented as final retirement. F stays
 deferred. No phase closure, develop merge or intermediate throughput benchmark.
+
+## HC launch/state extraction in preparation — October 16, 2026
+
+The next phase E source increment introduces `lie/qwen_hc.h` and
+`lie/qwen_hc_state.h`: C17 owns the existing HC launch/eligibility predicates,
+pending epilogue transitions and deferred normalization pointer identities.
+The selected executor and batched/MTP scratch callers use the same state.
+This is borrowed-state policy ownership; upstream model/scratch allocation,
+graph/session root ownership and final teardown remain open.
+
+Owned HIP now contains the original scalar mix, F32/F16 combine, normal/half
+expert combine, deferred producer/reconstruct/up/inject bodies. Four numerical
+sections match the immutable control archive's sources exactly. BlockSum and
+BlockMax keep their original bodies; only inline linkage changes for the shared
+header. Thirteen C-compatible entry points preserve the original query/no-query
+boundaries, including both deferred-mix HIP error queries. One-token F16 tails
+keep their vector combine, and F16 MoE keeps zero expert/stride/inject and more
+than32-expert eligibility. Deferred up uses512 threads; its inject uses256.
+
+Four focused normal and ASan/UBSan tests pass (LSan disabled under ptrace).
+The first local provider build failed because batch.cpp retained old HC field
+names; its failure and exact exit are preserved. The corrected provider r12
+build succeeds, and the240-case/360-report synthetic fixture builds locally.
+The first read-only GPU preflight refused an already admitted independent Q2
+window `q2-dense-controls-157-aa100-r2`. No HC remote stage, GPU command or
+model inference has started. Bench/server also build and both define the same23 owned HC C ABI/policy
+symbols; old HC numerical definitions are absent. GPU numerical parity and
+original-model C1/C2/HTTP/reactive acceptance are still pending; no throughput claim,
+phase E closure or develop merge is implied. Evidence is retained under
+`evidence/refactor-phase-e-hc-20261016/`.
+
+The owner subsequently directed completion of all phase E implementation before
+further GPU testing. Intermediate .157 fixtures/model windows are deferred to
+the final E gate, retaining their numerical and feature acceptance requirements.
+Local focused checks/builds continue with a95 C thermal ceiling. Provider r12
+peaked at86.375 C and the product build at77.25 C. No HC plan was frozen or
+admitted, and no new GPU workload is pending from this thread.

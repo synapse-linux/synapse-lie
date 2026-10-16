@@ -899,3 +899,23 @@ and graph completion lifetime remain with their current owners. No persistent
 codec, KV state, scheduler, slot alternation or reactive loan rule changes.
 The generic quantizer preserves its enqueue-only error contract; the caller's
 HIP error query still occurs at the original point.
+
+
+## HC extraction candidate state — October 16, 2026
+
+`lie/qwen_hc_state.h` centralizes the existing HC epilogue flags, normalization
+representation, inject partial count and borrowed deferred normalization
+identity. Eligible deferred rows remain2048/4096/8192. Publication clears the
+previous identity before rejecting invalid pointers/rows. Matching requires
+identical residual/gamma pointers and row count, and an available scale buffer.
+Consumers keep a local snapshot through both ordered down and up/inject enqueue
+steps; clearing the published identity does not free or modify GPU storage.
+
+The selected executor's Combine and batched/MTP scratch paths reference this
+same state. Taking a pending half-output epilogue clears both pending flags
+before trying its fused/fallback kernel; F32/shared-expert ready flags retain
+their original consumption points. Batched scratch switching retains its
+original three resets, without adding other clears or stream waits. This is
+borrowed host policy, not final model/scratch/graph allocation ownership or a
+persistent codec change. CPU/sanitizer checks pass; numerical/model GPU checks
+remain pending. Reactive cancellation/output loans retain their current owner.

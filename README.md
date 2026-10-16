@@ -48,6 +48,9 @@ and C17 layout/launch policy.252 component cases cover gated, token-wave,
 integer-WMMA, HC, padding and strided routed inputs with exact bit parity.
 This preserves the selected algorithms; scratch/graph/model owners remain
 transitional and these checks establish no throughput result.
+The next HC launch/state extraction builds locally and passes focused CPU/
+sanitizer checks. Its GPU and original-model acceptance are pending; the
+accepted Q8 vector products above remain the qualified checkpoint.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

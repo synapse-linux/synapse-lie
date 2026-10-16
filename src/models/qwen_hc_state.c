@@ -1,0 +1,50 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/qwen_hc_state.h"
+bool lie_qwen_hc_norm_rows(uint32_t rows) {
+    return rows==2048||rows==4096||rows==8192;
+}
+void lie_qwen_hc_norm_clear(lie_qwen_hc_norm_state *s) {
+    s->residual=NULL;s->gamma=NULL;s->scales=NULL;s->rows=0;
+}
+bool lie_qwen_hc_norm_publish(lie_qwen_hc_norm_state *s,
+        const float *residual,const float *gamma,float *scales,uint32_t rows) {
+    lie_qwen_hc_norm_clear(s);
+    if(!residual||!gamma||!scales||!lie_qwen_hc_norm_rows(rows))return false;
+    s->residual=residual;s->gamma=gamma;s->scales=scales;s->rows=rows;
+    return true;
+}
+bool lie_qwen_hc_norm_matches(const lie_qwen_hc_norm_state *s,
+        const float *residual,const float *gamma,uint32_t rows) {
+    return lie_qwen_hc_norm_rows(s->rows)&&s->scales&&
+        s->residual==residual&&s->gamma==gamma&&s->rows==rows;
+}
+bool lie_qwen_hc_combine_begin(lie_qwen_hc_state *s,bool wide_mixer,
+        bool matrix_rows,bool has_gamma,uint32_t rows,uint32_t max_batch,
+        uint32_t hidden,uint32_t streams,size_t max_half_cols) {
+    lie_qwen_hc_norm_clear(&s->deferred);
+    s->xn_half=wide_mixer&&matrix_rows&&has_gamma;
+    return !wide_mixer&&lie_qwen_hc_norm_rows(rows)&&rows<=max_batch&&
+        has_gamma&&streams==4&&hidden==2560&&
+        (uint64_t)hidden*streams<=max_half_cols;
+}
+bool lie_qwen_hc_take_f32(lie_qwen_hc_state *s) {
+    bool pending=s->moe_f32_pending;
+    if(pending)s->moe_f32_pending=false;
+    return pending;
+}
+bool lie_qwen_hc_take_moe(lie_qwen_hc_state *s,bool *q2_half) {
+    if(!s->moe_pending)return false;
+    s->moe_pending=false;
+    *q2_half=s->moe_q2_half_pending;
+    s->moe_q2_half_pending=false;
+    return true;
+}
+void lie_qwen_hc_publish_moe(lie_qwen_hc_state *s,bool is_block_output,bool compact_down) {
+    s->moe_pending=is_block_output;
+    s->moe_q2_half_pending=compact_down&&s->moe_pending;
+}
+bool lie_qwen_hc_take_shared_half(lie_qwen_hc_state *s) {
+    bool ready=s->shared_half_ready;
+    if(ready)s->shared_half_ready=false;
+    return ready;
+}

@@ -1,0 +1,83 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/qwen_hc.h"
+#include "lie/qwen_hc_state.h"
+#include <limits.h>
+#include <stdio.h>
+#include <string.h>
+#define CHECK(x) do { if(!(x)) { fprintf(stderr,"HC contract failed at %d: %s\n",__LINE__,#x);return 1; } } while(0)
+int main(void) {
+    lie_qwen_hc_plan p;
+    lie_qwen_hc_shape s={1,2560,4,10,8,257,320,false};
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32,&s,&p)&&p.grid_y==4&&p.threads==256);
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F16,&s,&p)&&p.route==LIE_QWEN_HC_COMBINE_F16_VEC4&&p.grid_y==1);
+    s.rows=16;
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32,&s,&p)&&p.route==LIE_QWEN_HC_COMBINE_F32_VEC4);
+    s.decode=true;
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32,&s,&p)&&p.route==LIE_QWEN_HC_COMBINE_F32&&p.grid_y==4);
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F16,&s,&p)&&p.route==LIE_QWEN_HC_COMBINE_F16_VEC4);
+    s.hidden=2561;
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_VEC4,&s,&p)&&p.route==LIE_QWEN_HC_MIX_SCALAR&&p.grid_y==11);
+    s.hidden=2564;
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_F16,&s,&p)&&p.route==LIE_QWEN_HC_MIX_F16_FALLBACK&&p.grid_x==16&&p.grid_y==3);
+    s.hidden=2560;
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_F16,&s,&p)&&p.route==LIE_QWEN_HC_MIX_F16&&p.grid_x==3&&p.grid_y==16);
+    s.rows=96;
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_DEFERRED,&s,&p)&&p.grid_x==1&&p.grid_y==40&&p.threads==512&&p.inject_grid_x==96&&p.inject_grid_y==3&&p.inject_threads==256);
+    s.rows=129;
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_DEFERRED,&s,&p)&&p.grid_x==2);
+    s.rows=95;CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_DEFERRED,&s,&p));
+    s.rows=1;s.hidden=3072;s.used=0;s.gate_stride=0;s.inject_parts=0;
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_MOE_F16,&s,&p)&&p.threads==256);
+    s.used=33;CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_MOE_F16,&s,&p));
+    s.rows=16;s.hidden=2560;s.gate_stride=257;s.inject_parts=10;
+    CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_MOE_F32,&s,&p));
+    s.used=32;
+    for(int op=LIE_QWEN_HC_MOE_F32;op<=LIE_QWEN_HC_DEFERRED_HALF;++op)
+        CHECK(lie_qwen_hc_plan_make((lie_qwen_hc_operation)op,&s,&p));
+    s.used=0;CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_DEFERRED_F32,&s,&p));
+    s.used=32;s.rows=INT_MAX;CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_DEFERRED_HALF,&s,&p));
+    s=(lie_qwen_hc_shape){8192,2560,4,10,8,257,320,false};
+    CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_RECONSTRUCT,&s,&p)&&p.elements==83886080&&p.grid_x==81920);
+    s.rows=0;memset(&p,0xa5,sizeof(p));lie_qwen_hc_plan original=p;
+    CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_SCALAR,&s,&p)&&!memcmp(&p,&original,sizeof(p)));
+    s.rows=INT_MAX;s.hidden=INT_MAX;s.streams=INT_MAX;
+    CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32,&s,&p)&&!memcmp(&p,&original,sizeof(p)));
+    s=(lie_qwen_hc_shape){1,128,9,0,0,0,0,false};
+    CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_SCALAR,&s,&p));
+    CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_F16_FALLBACK,&s,&p));
+    float a[4]={0};lie_qwen_hc_state h=LIE_QWEN_HC_STATE_INITIALIZER;
+    CHECK(h.inject_parts==1&&!h.xn_half&&!h.moe_pending);
+    const uint32_t rows[]={1,1025,2048,4096,8192,8193};
+    for(size_t i=0;i<sizeof(rows)/sizeof(*rows);++i) {
+        bool eligible=i>=2&&i<=4;
+        CHECK(lie_qwen_hc_norm_publish(&h.deferred,a,a+1,a+2,rows[i])==eligible);
+        CHECK(lie_qwen_hc_norm_matches(&h.deferred,a,a+1,rows[i])==eligible);
+        CHECK(!lie_qwen_hc_norm_matches(&h.deferred,a+1,a+1,rows[i]));
+        CHECK(!lie_qwen_hc_norm_matches(&h.deferred,a,a+2,rows[i]));
+        CHECK(!lie_qwen_hc_norm_matches(&h.deferred,a,a+1,rows[i]+1));
+    }
+    CHECK(lie_qwen_hc_norm_publish(&h.deferred,a,a+1,a+2,2048));
+    lie_qwen_hc_norm_state snapshot=h.deferred;
+    lie_qwen_hc_norm_clear(&h.deferred);
+    CHECK(lie_qwen_hc_norm_matches(&snapshot,a,a+1,2048)&&!lie_qwen_hc_norm_matches(&h.deferred,a,a+1,2048));
+    CHECK(!lie_qwen_hc_norm_publish(&snapshot,NULL,a+1,a+2,2048)&&!snapshot.residual&&!snapshot.gamma&&!snapshot.scales&&!snapshot.rows);
+    CHECK(lie_qwen_hc_combine_begin(&h,false,true,true,2048,2048,2560,4,10240)&&!h.xn_half);
+    CHECK(!lie_qwen_hc_combine_begin(&h,false,true,true,2048,2047,2560,4,10240));
+    CHECK(!lie_qwen_hc_combine_begin(&h,false,true,true,2048,2048,2560,4,10239));
+    CHECK(!lie_qwen_hc_combine_begin(&h,false,true,true,1025,2048,2560,4,10240));
+    CHECK(!lie_qwen_hc_combine_begin(&h,true,true,true,2048,2048,2560,4,10240)&&h.xn_half);
+    CHECK(!lie_qwen_hc_combine_begin(&h,true,false,true,2048,2048,2560,4,10240)&&!h.xn_half);
+    CHECK(!lie_qwen_hc_combine_begin(&h,true,true,false,2048,2048,2560,4,10240)&&!h.xn_half);
+    bool half=true;
+    CHECK(!lie_qwen_hc_take_moe(&h,&half)&&half);
+    lie_qwen_hc_publish_moe(&h,true,true);
+    CHECK(lie_qwen_hc_take_moe(&h,&half)&&half&&!h.moe_pending&&!h.moe_q2_half_pending);
+    lie_qwen_hc_publish_moe(&h,true,false);
+    CHECK(lie_qwen_hc_take_moe(&h,&half)&&!half);
+    lie_qwen_hc_publish_moe(&h,false,true);
+    CHECK(!h.moe_pending&&!h.moe_q2_half_pending);
+    h.moe_f32_pending=true;h.shared_half_ready=true;
+    CHECK(lie_qwen_hc_take_f32(&h)&&!lie_qwen_hc_take_f32(&h)&&h.shared_half_ready);
+    CHECK(lie_qwen_hc_take_shared_half(&h)&&!lie_qwen_hc_take_shared_half(&h));
+    puts("Qwen HC launch and state contract passed");return 0;
+}
