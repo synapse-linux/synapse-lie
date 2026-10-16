@@ -7,6 +7,15 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- Routed MMVQ/vector grouped, wave64 and fixed-Q2 down bodies in
+  kernels/hip/qwen_flash/moe_vector.hpp and moe_batch_wave64.hpp preserve the
+  selected Gufo f783fedb adaptation of llama.cpp5c0e9468 (MIT). The used six-
+  format dots, Q4 fragment and original IQ2 magnitude table retain full ggml
+  notices; shared owned Q8 helpers are reused. Canonical layouts/launch/scratch
+  policy are C17, while the numerical implementation remains GPU HIP/C++20.
+  This preserves rounding, packed-half scale and reduction order; old pool/
+  context/model ownership remains transitional. Provenance/qualification is in
+  qwen-moe-vector-port.json; local source/build checks are not GPU bit parity.
 - Functional embedding/grouped-RMS, router/MoE epilogue and MTP-hidden HIP
   modules, plus kernels/hip/selection.hpp, preserve the selected Gufo f783fedb
   numerical source. Generic candidate layout and launch/pass policy live in

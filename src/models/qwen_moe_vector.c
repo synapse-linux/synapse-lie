@@ -1,0 +1,143 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/qwen_moe_vector.h"
+#include "lie/gguf.h"
+#include <limits.h>
+static uint32_t block(uint32_t t) {
+    switch (t) {
+    case LIE_GGUF_Q5_1:
+    case LIE_GGUF_Q8_0:
+        return 32;
+    case LIE_GGUF_Q4_K:
+    case LIE_GGUF_Q5_K:
+    case LIE_GGUF_Q2_K:
+    case LIE_GGUF_IQ2_XXS:
+        return 256;
+    default:
+        return 0;
+    }
+}
+static bool gated_type(uint32_t t) {
+    return t == LIE_GGUF_Q4_K || t == LIE_GGUF_Q5_K || t == LIE_GGUF_Q8_0 || t == LIE_GGUF_IQ2_XXS;
+}
+static bool groups(uint32_t tokens, uint32_t used, bool gated, size_t *bytes) {
+    if (!gated || tokens <= 1) {
+        *bytes = 0;
+        return true;
+    }
+    if ((uint64_t)tokens * used > SIZE_MAX)
+        return false;
+    size_t slots = (size_t)tokens * used;
+    size_t each = tokens > 8 ? sizeof(lie_qwen_moe_batch_group) : (tokens + 1u) * sizeof(int32_t);
+    size_t extra = tokens > 8 ? sizeof(int32_t) : 0;
+    if (slots > (SIZE_MAX - extra) / each)
+        return false;
+    *bytes = slots * each + extra;
+    return true;
+}
+static void step(lie_qwen_moe_vector_plan *p, lie_qwen_moe_vector_operation op, uint32_t x,
+                 uint32_t y, uint32_t z, uint32_t bx, uint32_t by) {
+    p->steps[p->count++] = (lie_qwen_moe_vector_step){op, {x, y, z, bx * by}, bx, by};
+}
+bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *s,
+                                   lie_qwen_moe_vector_plan *out) {
+    if (!s || !out)
+        return false;
+    uint32_t qk = block(s->storage_type);
+    if (!qk || !s->k || s->k > INT32_MAX || s->k % qk || !s->m || s->m > INT32_MAX - 7u ||
+        !s->tokens || !s->used || s->input_stride < s->k / 32 || s->input_stride > INT32_MAX ||
+        (uint64_t)s->tokens * s->used > INT32_MAX / s->m ||
+        (uint64_t)s->m * (s->k / qk) > INT32_MAX)
+        return false;
+    lie_qwen_moe_vector_plan p = {0};
+    p.row_group = 2;
+    p.row_stride = s->k / qk;
+    p.output_stride = s->m * s->used;
+    p.expert_stride = s->m * p.row_stride;
+    if (!groups(s->tokens, s->used, s->gated, &p.group_bytes))
+        return false;
+    if (s->fixed_q2_down) {
+        if (s->gated || s->storage_type != LIE_GGUF_Q2_K || s->k != 768 || s->m != 2560 ||
+            s->tokens != 10 || s->used != 1 || s->input_stride != 32)
+            return false;
+        p.row_group = 4;
+        step(&p, LIE_QWEN_MOE_FIXED_Q2_DOWN, 640, 1, 2, 32, 8);
+        *out = p;
+        return true;
+    }
+    if (!s->gated) {
+        if (s->k == 640 && s->used == 1 && s->tokens > 1) {
+            if (s->storage_type == LIE_GGUF_Q5_1)
+                p.row_group = s->tokens > 20 ? 8 : 4;
+            else if (s->storage_type == LIE_GGUF_Q8_0)
+                p.row_group = 4;
+        }
+        uint32_t max = s->storage_type == LIE_GGUF_Q4_K || s->storage_type == LIE_GGUF_Q5_K ? 4 : 8;
+        uint32_t bt = s->tokens < max ? s->tokens : max;
+        step(&p, LIE_QWEN_MOE_VECTOR, (s->m + p.row_group - 1) / p.row_group, s->used,
+             (s->tokens + bt - 1) / bt, 32, bt);
+    } else {
+        if (!gated_type(s->storage_type) || s->used > 32 ||
+            s->tokens > (s->storage_type == LIE_GGUF_Q4_K ? 64u : 8u))
+            return false;
+        if (s->tokens == 1)
+            step(&p, LIE_QWEN_MOE_VECTOR, (s->m + 1) / 2, s->used, 1, 32, 2);
+        else if (s->tokens <= 8) {
+            step(&p, LIE_QWEN_MOE_GROUP_SLOTS, (s->tokens * s->used + 127) / 128, 1, 1, 128, 1);
+            step(&p, LIE_QWEN_MOE_GROUPED, (s->m + 1) / 2, s->tokens * s->used, 1, 64, 1);
+            if (s->storage_type == LIE_GGUF_Q4_K && s->tokens >= 3)
+                step(&p, LIE_QWEN_MOE_GROUPED_SINGLE, (s->m + 1) / 2, s->tokens * s->used, 1, 64,
+                     1);
+        } else {
+            p.wave64 = true;
+            step(&p, LIE_QWEN_MOE_GROUP_BATCH, (s->tokens * s->used + 127) / 128, 1, 1, 128, 1);
+            step(&p, LIE_QWEN_MOE_BATCH_WAVE64, (s->m + 1) / 2, 32, 1, 64, 1);
+            step(&p, LIE_QWEN_MOE_BATCH_SINGLE_WAVE64, (s->m + 1) / 2, 32, 1, 64, 1);
+        }
+    }
+    *out = p;
+    return true;
+}
+bool lie_qwen_moe_scratch_plan_make(uint32_t storage, uint32_t k, uint32_t input_k, uint32_t tokens,
+                                    uint32_t experts, uint32_t used, bool gated,
+                                    lie_qwen_moe_scratch_plan *out) {
+    uint32_t qk = block(storage);
+    if (!out || !qk || !k || k % qk || k > INT32_MAX - 511u || !tokens || !experts || !used ||
+        used > experts)
+        return false;
+    if (!input_k)
+        input_k = k;
+    if (input_k > k || input_k % 32)
+        return false;
+    if (gated &&
+        (!gated_type(storage) || used > 32 || tokens > (storage == LIE_GGUF_Q4_K ? 64u : 8u)))
+        return false;
+    lie_qwen_moe_scratch_plan p = {0};
+    p.padded_k = (k + 511) / 512 * 512;
+    if ((uint64_t)tokens * (p.padded_k / 32) > SIZE_MAX / 36 ||
+        !groups(tokens, used, gated, &p.group_bytes))
+        return false;
+    p.q8_bytes = (size_t)tokens * (p.padded_k / 32) * 36;
+    if (p.group_bytes > SIZE_MAX - p.q8_bytes)
+        return false;
+    p.total_bytes = p.q8_bytes + p.group_bytes;
+    *out = p;
+    return true;
+}
+
+bool lie_qwen_moe_batch_wave64_plan_make(uint32_t k, uint32_t rows, uint32_t used,
+                                         uint32_t input_stride, lie_qwen_moe_vector_plan *out) {
+    if (!out || !k || k > INT32_MAX || k % 256 || !rows || rows > INT32_MAX - 1u || !used ||
+        used > 32 || input_stride < k / 32 || input_stride > INT32_MAX ||
+        (uint64_t)rows * used > INT32_MAX || (uint64_t)rows * (k / 256) > INT32_MAX)
+        return false;
+    lie_qwen_moe_vector_plan p = {0};
+    p.row_group = 2;
+    p.row_stride = k / 256;
+    p.output_stride = rows * used;
+    p.expert_stride = rows * p.row_stride;
+    p.wave64 = true;
+    step(&p, LIE_QWEN_MOE_BATCH_WAVE64, (rows + 1) / 2, 32, 1, 64, 1);
+    step(&p, LIE_QWEN_MOE_BATCH_SINGLE_WAVE64, (rows + 1) / 2, 32, 1, 64, 1);
+    *out = p;
+    return true;
+}

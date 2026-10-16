@@ -3165,3 +3165,27 @@ row selects base versus carried hidden data during execution, preserving graph
 replay; the host neither reads nor freezes it. Candidate selection retains
 original NaN/zero/tie behavior and sort/reduction order. Source/host/build checks
 are separate from pending final E GPU arithmetic/graph/model qualification.
+
+
+## Routed vector decoder extraction candidate contract — October 16, 2026
+
+`lie/qwen_moe_vector.h` owns original six-format MMVQ eligibility, row groups,
+split/grouped and wave64 sequence, grid/block dimensions and scratch bytes.
+The canonical grouped descriptor is72 bytes/alignment4, containing expert,
+anchor, eight token rows and eight unsigned slot masks. Original limits remain:
+Q4 gated up to64 rows, other admitted gated formats up to8, and32 gated slots.
+Non-gated Q5_1/Q8 short-down row grouping and all per-format wave counts retain
+the original predicates. Signed legacy dimensions/stride products and byte
+extents are checked before publishing a plan; refusal leaves output unchanged.
+Device IDs and exact operand extents remain the admitted caller contract.
+
+`lie/hip_qwen_moe_vector.h` accepts borrowed original Q8_1 packed input, weights,
+ID/slot maps, group scratch, output and ordered stream. It performs no allocation,
+quantization, wait or last-error query. The adapter retains those original query
+boundaries and temporary pool lifetime. Fixed Q2 down preserves logical640,
+physical768, padded1024 and ten input planes. Wave64 remains a separately
+compiled numerical module with32-lane dot reductions. Negative IDs, repeated
+slots, nonfinite treatment, half scale products and original ordered sums remain
+in exact-source bodies. No upstream tensor/backend/context type enters owned
+numerical source. Source/host/compiler/link checks pass; final E GPU arithmetic,
+graph, original-model and performance acceptance remains pending.

@@ -679,6 +679,21 @@ focused checks, original-model qualification and merge status remain distinct.
   Final E bits/NaN/ties/routing/MTP graphs,
   model/features, retirement and unchanged historical performance guard remain
   pending. Sampling RNG/history and Model/Session retirement are still6.1/6.2.
+  Routed MMVQ source increment is implemented: owned six-format vector/
+  grouped/fixed-Q2/wave64 bodies use C17 launch/scratch plans and grouped ABI.
+  13,736 host original/actual-dispatch and scratch cases, ten normal/sanitizer
+  tests, exact dot/source audits and both HIP wave-mode syntax checks pass.
+  Provider r19 builds, then r20 tightens raw signed dimensions and canonical
+  C17 type import; both current products build with five common symbols,
+  old selected definitions absent, verified wave64 compile flag, unchanged68
+  protected paths and historical build (peak87.375 C). Redundant unqualified
+  intermediate objects are reclaimed with archive/evidence inventory preserved.
+  [MMVQ preparation receipt](validation/refactor-qwen-moe-vector-preparation-2026-10-16.json).
+  Final E original bits/NaN/tails/IDs,
+  grouped and changed-input graph replay, original C1/C2/MTP/cache/vision/reactive
+  witnesses and unchanged historical-reference performance guard remain pending.
+  The old pool/context, tile-hint globals and matrix MMQ are still implementation
+  work; moving their vector numerical consumers does not retire their ownership.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement

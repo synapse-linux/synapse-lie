@@ -1,0 +1,48 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r18-20261016/src/models/qwen38_flash_next/kernels/rocm",
+  "reference_files": {
+    "mmq/mmvq.hip.cpp": "996755eee9ec6dc859707eb6c412a2e159a1d6994be5177e98623922f3382bb0",
+    "mmq/moe_wave64.hip.cpp": "98e35595732b45ba4b96b10d9769dc11bc2e9be3d44d5a6607f2dfa35e703510",
+    "mmq/vecdotq.hpp": "afae2dcc0f6a4ece74842d9cb39d1fd6e5d947a1eb01c5015eb9c5d7028f1dd0",
+    "mmq/mmvq.hpp": "151ba7c862bd5732d205938f6a6b4c9311361461f9c63ed5dc5b79bd47b4497a",
+    "mmq/common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",
+    "mmq/ggml-common.h": "3a6ac624e0c93e18168e31fd6c2b0f418dc6528723e2f489d6b272393bd6555b",
+    "mmq/qfn_mmq.hip.cpp": "4bffa271b51546b56e744039128d8a68130b4266409a7c54972f6f6eed491148",
+    "q2_decode_down_rows.hip": "edff269ef57ac3e0616be202eda47e0d490d49f5549108f5b3a858236c550c8a",
+    "q2_decode_down_rows.inc": "5721e2818fae494367a080f35ec4c238191eaae9d6c18013d6720357ddb7cb1f"
+  },
+  "exact_sections": {
+    "vector": "06bd06f91bd6f61d029f9e65f7993ae5f3f4d1f5fd23229db9520a6622aeef1b",
+    "wave64": "777c65560a49050c8b10d6ce4108e39b8cdb2f353be651166958630706ca2a99",
+    "fixed_q2": "c176c244104c1d0f0b3cd4213e2751240fd9f6ff2e19fdac8455e50351269156",
+    "iq2_codebook": "6e107689954dfc5ed04a0bb4a3b0887d11ba14a81adc30ea210135b56c946770",
+    "q4_fragment": "379f59feda2ba181455420c0464c4cde0bb70a06e5902f03290e03e097fb4209"
+  },
+  "exact_dot_functions": {
+    "vec_dot_q5_1_q8_1_impl": "086c538b316db0adeeb1e57bbfb0ddf04c1b1a37376e78446f9ca43d100d3f62",
+    "vec_dot_q2_K_q8_1_impl_mmvq": "d6bdd2cde5cc501f9ac1c3dbccf52afd104c435a7190fc9261e736c1b3a2c2b8",
+    "vec_dot_q4_K_q8_1_impl_vmmq": "cba3d45f8ab32fa0ce13d4a738031ce7c42f155d6b44b91805c6a16ee0fb62b7",
+    "vec_dot_q5_K_q8_1_impl_vmmq": "e13c7cb0b150b5d3e07897aae72c918c3cda2db2b4700fd1106e791bfe8e48c0",
+    "vec_dot_q5_1_q8_1": "46427e9d56c6111f87fdbc1324d3e2a0bf4ee7b67a943803d27fe7a2d897e43c",
+    "vec_dot_q2_K_q8_1": "f91f57ad8dd16d2a7d8fa291ed3265346cdd8f7284346595f6758eecad7b4b58",
+    "vec_dot_q4_K_q8_1": "b4ab16dd6e1ed2309d8b30fe7dd393389a340d47502b674454079776f9c97475",
+    "vec_dot_q5_K_q8_1": "0a79200886f0f93c284c4f7e23f68652ee9dd90b50b87d014efd79de7ad92e5a",
+    "vec_dot_iq2_xxs_q8_1": "9d488bbf7559407860fb1b55b53c63ddd6ff28f929b2366e696eb4180e3e1a76"
+  },
+  "shared_owned_helpers": "vector_math.hpp original Q8 dot, DP4A, loads and 32-lane reduction",
+  "fast_fp16_policy": "Original common.hpp unconditionally defines FAST_FP16_AVAILABLE; preserve its Q5_1 packed-half scale product",
+  "arithmetic_changed": false,
+  "formats": [
+    "Q5_1",
+    "Q8_0",
+    "Q4_K",
+    "Q5_K",
+    "IQ2_XXS",
+    "Q2_K"
+  ],
+  "gpu_qualified": false,
+  "performance_measured": false
+}

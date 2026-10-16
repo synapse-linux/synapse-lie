@@ -983,3 +983,23 @@ or committed by selection planning/enqueue. Queued/graph consumers retain their
 loans until completion. Sampling RNG/history, Model/Session and broader graph/
 root ownership remain transitional and require their own final E transfer and
 qualification; these source changes do not alter KV formats or reactive policy.
+
+
+## Routed vector decoder extraction candidate scratch — October 16, 2026
+
+The decoder borrows original36-byte Q8_1 blocks, token/expert IDs and outputs.
+C17 plans describe scratch bytes and ordered kernels only; they own no queued
+buffer or persistent model/session state. Gated1-row needs no group scratch;
+rows2..8 retain token-slot masks per anchor, and larger Q4 batches retain the
+leading device group count followed by72-byte records. The old temporary pool
+still loans packed input plus group storage in the same allocation/order and
+must retain queued/graph users under its existing lifetime. That pool/context,
+process-global hints and final C17 model/root retirement remain open.
+
+The private typed adapter aliases the globally defined C17 group record, with
+compile-time type identity and host size/alignment/offset checks. Fixed Q2's
+quantizer view remains one row/ten planes with the original logical/physical
+strides. Group kernels still produce their device lists and atomic append order;
+no CPU compaction or new synchronization occurs. Numerical graph/model/rollback
+qualification is deferred to final E acceptance; no KV codec, reactor policy,
+output-loan or persistent checkpoint change is claimed by this extraction.

@@ -70,6 +70,11 @@ owned HIP/C17 launch contracts. Generic argmax/gather/top-64 selection now has
 a model-neutral C17 candidate layout and pass planner. Local original-dispatch,
 sanitizer and product-build checks establish source integration only; final E
 GPU/model qualification and Model/Session/MMQ retirement remain open.
+The routed vector decoder also uses owned six-format HIP dots/grouping,
+fixed-Q2 down and wave64 grouped kernels, with C17 launch/scratch contracts.
+13,736 host dispatch/scratch comparisons and ten normal/sanitizer checks pass;
+both products build. GPU arithmetic/graph/model acceptance is deferred; matrix
+MMQ, temporary pool/context and final Model/Session ownership remain open.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

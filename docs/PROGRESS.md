@@ -18298,3 +18298,57 @@ There is no GPU scope or new admission. Remaining MMQ analysis records actual
 vector/tiled/fixed-Q2 callers, their process globals and temporary pool/context;
 these remain implementation work, along with Model/Session/vision/sampling/root
 retirement. E is not closed and no develop merge is due for this partial phase.
+
+
+## Routed MMVQ decoder ownership — October 16, 2026
+
+The next E increment transfers six-format Q5_1/Q8_0/Q4_K/Q5_K/IQ2_XXS/Q2_K
+vector/grouped decoder bodies, the original wave64 grouped path and fixed-Q2
+down into owned HIP. C17 owns format/batch/row-group/split/grid and scratch
+geometry; the72-byte grouped descriptor is its canonical type. Owned Q8 loads,
+dot product and32-lane reduction are reused. Five source sections, nine dot
+functions and four existing shared helpers are exact-audited, with no GGML
+backend/tensor type in the numerical modules. Original Q5_1 packed-half scale
+products, IQ2 explicit F32 multiplication, negative-ID zeroing, repeated-expert
+slots, dot/reduction order and nonfinite treatment remain unchanged.
+
+The existing non-gated Q5_1/Q8 short-down row groups, gated single/grouped
+branches, Q4 tokens3..8 split and Q4 tokens9..64 wave64 path retain their
+original template arguments and launch order. Fixed Q2 retains logicalK640,
+physicalK768, paddedK1024,10 slots and four output rows per block. Its Q8_1
+view remains one row across ten planes, preserving the original quantizer grid
+rather than substituting a merely byte-compatible contiguous view.
+
+The old numerical translation units become typed adapter calls; the orphan
+private dense-vector declaration is removed. Scratch bytes now come from C17,
+but the old context and temporary pool remain explicitly transitional. The
+pool allocation order and last-error query boundaries stay in the adapter;
+no new synchronization, allocation or error query enters the owned enqueue.
+The two process-global tile hints and remaining MMQ matrix path still require
+transfer, as do Model/Session/graph/root and vision/sampling ownership.
+
+13,736 host-only original/actual-dispatch and scratch comparisons pass,
+including all six formats, ragged rows, row groups, mixed batches, raw wave64
+geometry, exact operands, fixed-Q2 strides and grouped descriptor ABI. Ten
+normal and ten ASan/UBSan tests pass (LSan disabled). The initial oracle
+transform incorrectly consumed a template declaration; its failed build and
+broken generated reference remain saved. The source-audit extractor initially
+omitted return type T; its failed audit is preserved and the corrected audit
+passes. Both HIP wave modes compile. Provider r19 builds successfully, then
+is superseded before product/GPU qualification by signed-K/stride validation
+and explicit global C17 type import/assertion in the qfn adapter. Fresh r20
+integration and both products pass. Bench/server resolve the same five owned
+symbols; old selected vector/grouped/fixed-Q2 numerical definitions are absent.
+The actual wave64 compile command has its required flag. All68 protected
+pending paths and the ~1570 historical product hash are unchanged. Peak across
+local attempts is87.375 C, below95 C. A checkpoint command selector initially
+required a trailing space at end of the source filename; its failure and the
+passing corrected wave64 command inspection remain saved. The
+[preparation receipt](development/validation/refactor-qwen-moe-vector-preparation-2026-10-16.json)
+keeps exact exits and final acceptance requirements.305 redundant intermediate
+objects from stopped failed/superseded r11/r17/r19 builds were removed (177.9 MB),
+with an inventory; archives, binaries, source, receipts/logs and qualified controls
+remain. No GPU/model/performance run occurred; final E numerical/graph/model/
+feature and historical guard requirements stay open. Matrix MMQ, hint globals,
+context/pool and full model/session/vision/sampling retirement still prevent
+phase closure; no develop merge for this partial phase.
