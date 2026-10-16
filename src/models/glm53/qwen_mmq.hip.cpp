@@ -10,6 +10,7 @@
 #include "quantized_formats.hpp"
 #include "quantized_codebooks.hpp"
 #include "mmq_quantizer.hpp"
+#include "mmq_matrix.hpp"
 #include "qfn_mmq_prelude.h"
 namespace glm53_qwen_mmq {
 #include "quantized-formats-compat.hpp"

@@ -3307,3 +3307,31 @@ Its aliases leave mask/tail/split behavior and caller geometry unchanged.
 Source hashes, inverse overlays, original compiler signatures/constants/layout
 and no-launch device object compilation are preparation checks only. Final E
 GPU numerical, graph, model-feature and performance qualification is pending.
+
+
+## Shared MMQ numerical templates — October 16, 2026
+
+`mmq_matrix.hpp` owns the common tiled/stream-K body, format loaders, integer
+and matrix-fragment dots, write-back and fixup. Its storage tags are scalar
+uint32 metadata bound to the original compiled geometries. Private names used
+by the retained template text are local aliases, not upstream runtime enums,
+contexts or allocators. Existing external C enqueue signatures are unchanged.
+The module preserves source formats, weights, masks, tails, shared-memory
+layout, tile order, split/fixup behavior, barriers and numerical expressions.
+
+The shared definition retains the previously selected GLM Q4_K half-output
+parameter. Its default remains false; ordinary Qwen callers keep float output.
+The original explicit GLM specialization and its caller restrictions remain.
+This refactoring admits no additional half-output or stream-K combinations.
+A signed/unsigned loop-bound warning is resolved only by casting sizeof(int)
+to its representable int constant; the original byte-loop iterations and body
+are unchanged. The private gfx1151 sign-helper import uses the original device
+condition. The Qwen MMQ HIP target now uses C++20, matching the owned numerical
+contract and GLM; original floating-point flags remain unchanged.
+
+Five original host compatibility helpers and the Qwen host/pool tail remain
+transitional outside the numerical owner. Their presence does not close C17
+context/model/session/root ownership or checked retirement. No serialized state,
+public metrics, reactive lifecycle or model selection changes in this slice.
+Original/compiler/source comparisons and no-launch device objects are
+preparation only; final E numerical/graph/model/fault/performance gates remain.

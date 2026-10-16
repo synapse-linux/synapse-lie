@@ -782,8 +782,27 @@ focused checks, original-model qualification and merge status remain distinct.
   compile diagnosed original INFINITY support expressions. No GPU numerical,
   graph, model-feature or performance check ran; those E gates stay open.
   [Encoded-dot preparation receipt](validation/refactor-quantized-dot-preparation-2026-10-16.json).
-  The old pool/context and MMQ numerical templates
-  remain implementation work; moving their host policy does not retire them.
+  MMQ numerical templates now have one owned HIP body shared by Qwen and GLM,
+  including tiled/stream-K processing, format loaders, integer/MMA dots,
+  write-back and fixup. The retained GLM half-output parameter defaults false
+  for Qwen. Original host/pool code is kept separately; no root ownership or
+  algorithm/selection change is claimed. The private storage tag is uint32;
+  no upstream model/context/pool enters the numerical module.
+  Source/half-extension/inverse-overlay checks,124 original compiler contracts,
+  129 macro-state checks, strict optimized no-launch instantiations, provider
+  r33 and four bench/server products pass (peak87.125 C). Three real compiler
+  graphs include both direct and transitive Qwen consumers. Qwen MMQ uses
+  C++20; existing GLM gnu++20 and all floating-point/profile flags are retained.
+  Failed r31/r32 variants and original signed-bound/GNU-macro diagnostics are
+  preserved. Only the same constant byte-loop bound is explicitly cast; its
+  iterations/body do not change. Existing13 host/sanitizer results are reused
+  after63 C17 hashes are verified unchanged; protected68 paths and historical
+  build retain their hashes. Current root/graph/topology references and the
+  remaining pool chain are refreshed in the existing owner inventory.
+  No GPU/model/performance acceptance is inferred; final E gates remain open.
+  [MMQ matrix preparation receipt](validation/refactor-mmq-matrix-preparation-2026-10-16.json).
+  Old pool/context and model/session/root ownership remain implementation work;
+  moving numerical bodies does not retire those resources or their consumers.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -890,6 +909,11 @@ focused checks, original-model qualification and merge status remain distinct.
   changes. Check root/standalone compositions and client build identities at
   delivery boundaries without changing the benchmark reference or accepting
   failed/incomplete records merely to make a test pass.
+  Formatting follow-up for the next bound-source batch: the r33 private MMQ
+  compatibility include retains one extra EOF blank line and git diff --check
+  reports it. Normalize it with the next provider-source change; preserve the
+  current hashed receipt/archive instead of relabeling it or rebuilding solely
+  for whitespace. This is tracked cleanup, not an arithmetic or GPU result.
 - **7.2 — open:** reconcile README, ABI/state/metrics/provenance and feature
   matrix with actual defaults and supported paths. Record final phase commits
   and local merges. No push or publication is implied.

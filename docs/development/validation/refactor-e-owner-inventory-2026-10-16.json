@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "5f670ee9",
+  "source_baseline": "19aa136a",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -29,8 +29,8 @@
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r14-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
-      "sha256": "466d71048583da4411ceb89b75dbb168f3ec862d46f560360244526b6a57ae91",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "sha256": "ee551c0eb7b672a2fffb73845003f2ce5bf7684a8c7971fdd6d73d27e43935bb",
       "current_owner": "Transitional Session/Executor",
       "roadmap_items": [
         "0.1",
@@ -41,8 +41,8 @@
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r14-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "sha256": "c4882dcf08dbe9e1da615d3d8981666c43e323fb6fadc3798468bbee80364455",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "sha256": "e7cd72ab1a5dc6b22a44b7846858343f78825e9f8375bee760083cc1c6f1da73",
       "current_owner": "Transitional forward orchestration",
       "roadmap_items": [
         "0b.1",
@@ -128,6 +128,35 @@
         "preparation_receipt": "docs/development/validation/refactor-quantized-dot-preparation-2026-10-16.json",
         "scope": "22 wrappers and Q4 fragment; 21 identical shared wrappers and separate original base/ordered IQ2 arithmetic; existing owned vector imports",
         "gpu_qualified": false
+      },
+      "shared_mmq_matrix_contract": {
+        "path": "kernels/hip/mmq_matrix.hpp",
+        "sha256": "3de28c1f906773b6b8cdcda40ddc118898086e4f77815f6f9eb24b4b31fc3430",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-matrix-preparation-2026-10-16.json",
+        "scope": "54 numerical functions; shared tiled/stream-K/format loaders/dots/writeback/fixup; Qwen false output default and selected GLM half-output behavior preserved",
+        "remaining": "Five legacy host helpers and host/pool/model roots remain; final GPU qualification deferred",
+        "gpu_qualified": false,
+        "remaining_resource_owner": {
+          "paths": {
+            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/common.hpp": "0fce41f52d8c53d5e5077389f810e5ac84edf780890e938dc43d64929f386788",
+            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_ggml_stubs.hip.cpp": "ca4efcaa2b6286068f364f759a1a1dac14e007eda478d8cffb2c8e808c189e78",
+            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp": "42ab713abf3ef013e78d23e55f8c3c91479ecea9c1d42e24b8368d7cbd28810f",
+            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "e7cd72ab1a5dc6b22a44b7846858343f78825e9f8375bee760083cc1c6f1da73",
+            ".deps/gufo-state-access-refactor-e-provider-r33-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "ee551c0eb7b672a2fffb73845003f2ce5bf7684a8c7971fdd6d73d27e43935bb"
+          },
+          "chain": [
+            "Executor::Experts/GatedExperts -> qfn_mmq_* -> get_ctx_for_device",
+            "static unique_ptr device contexts -> lazy per-device/stream qfn_stack_pool",
+            "256-byte aligned LIFO arena: initial256MiB, power-of-two growth only at top0 after original device drain"
+          ],
+          "remaining": "Transfer pool/registry/context metadata to C17 and make model/root ownership explicit; retire graph/queued users before checked final close. CPU LIFO release is not GPU retirement.",
+          "roadmap_items": [
+            "0.1",
+            "5a.2",
+            "6.2",
+            "6.3"
+          ]
+        }
       }
     },
     {

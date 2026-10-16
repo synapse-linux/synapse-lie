@@ -703,7 +703,23 @@ if(LIE_GLM53_HIP)
     endif()
     configure_file("${LIE_ROOT}/adapters/hip/mmq-quantizer-compat.inc"
       "${glm_mmq_quantizer_overlay}/quantize_mmq.inc" COPYONLY)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+      "${LIE_ROOT}/tools/prepare-glm53-mmq-matrix-aliases.py"
+      "${LIE_ROOT}/third_party/gufo/mmq-matrix-port.json"
+      "${LIE_ROOT}/adapters/hip/mmq-matrix-compat.inc")
+    set(glm_mmq_matrix_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/mmq-matrix")
+    execute_process(COMMAND "${Python3_EXECUTABLE}"
+      "${LIE_ROOT}/tools/prepare-glm53-mmq-matrix-aliases.py"
+      --source "${glm_mmq_quantizer_overlay}/mmq_kernel.inc"
+      --manifest "${LIE_ROOT}/third_party/gufo/mmq-matrix-port.json"
+      --compat "${LIE_ROOT}/adapters/hip/mmq-matrix-compat.inc"
+      --output "${glm_mmq_matrix_overlay}/mmq_kernel.inc"
+      RESULT_VARIABLE glm_mmq_matrix_result ERROR_VARIABLE glm_mmq_matrix_error)
+    if(NOT glm_mmq_matrix_result EQUAL 0)
+      message(FATAL_ERROR "Shared MMQ matrix overlay failed: ${glm_mmq_matrix_error}")
+    endif()
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_quantizer_overlay}")
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_matrix_overlay}")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM PRIVATE "${glm_mmq_port}" "${glm_qwen_port}" "${LIE_ROOT}/kernels/hip")
     target_compile_options(lie_glm53_qwen_mmq PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_mmq PRIVATE lie_glm53)

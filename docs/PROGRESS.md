@@ -18695,3 +18695,50 @@ vision Prepare, sampling/RNG/vocabulary delegation, broader reached-feature
 coverage, obsolete-provider retirement and final arithmetic/model/performance
 gates. No develop merge or performance gain is claimed.
 [Receipt](development/validation/refactor-quantized-dot-preparation-2026-10-16.json).
+
+
+## 2026-10-16: shared MMQ numerical body (E partial)
+
+Qwen and GLM now consume one owned HIP MMQ module containing54 numerical
+functions: format loaders, integer/MMA dots, tiled/stream-K processing,
+write-back and fixup. The canonical body is the previously selected GLM body,
+with its retained Q4_K F16 store parameter; the default is false for ordinary
+Qwen float output. The old float body differs only by that already retained
+conditional extension. No new half/split combination, tensor admission,
+selection/default, mathematical expression, barrier or kernel launch geometry
+is introduced. Source formats and exact original host/pool tail are retained.
+Five host compatibility helpers stay outside the numerical owner.
+
+Source/inverse-overlay audits,124 original compiler value/layout/signature
+assertions and129 macro-state checks pass. A strict optimized no-launch
+device object instantiates eight main and seven distinct fixup specializations
+(eight fixup address witnesses), including Q2/IQ2/Q8/Q4/Q5, raw stride and
+float/half/sanitize paths. These are compiler checks, not GPU execution.
+Provider r33 and four Qwen/GLM bench/server products build. Three real compiler
+dependency graphs, including the indirect quantizer consumer, resolve to the
+owned body. Qwen MMQ now uses C++20; GLM's existing gnu++20 dialect is retained.
+Floating-point flags and GLM numerical profile bytes remain unchanged.
+
+The first provider failed on an unguarded alias to a gfx1151-only helper; its
+original condition now guards the alias. The next failed because quantize.hpp
+includes MMQ transitively; its global owner include is now explicit. The source
+audit discovers both consumers through their local include closure. Both failed
+variants and exit codes are preserved. Original and copied strict compilation
+also exposed a signed/unsigned byte-loop bound; casting sizeof(int) to its same
+representable int value removes the warning without changing iterations. The
+original GNU abort-macro diagnostic remains recorded. Offline audit failures
+(interface return shape and C++20 versus gnu++20 spelling) are retained too.
+
+All63 bound C17 source/header hashes,68 protected pending paths and the historic
+approximately1570 PP binary are unchanged; prior13 normal/sanitizer host results
+apply only to those unchanged contracts. No LSan, GPU parity, original-model
+quality or performance claim. Peak CPU87.125 C. Current model/session/topology
+source identities and the remaining MMQ pool/context chain are recorded in the
+existing owner inventory, including alignment, arena growth and graph/queued
+consumer retirement constraints.
+
+E remains open under the existing nine IDs for C17 pool/context/model/session/
+graph/root ownership, checked close, vision Prepare, sampling/RNG/vocabulary,
+full reached-feature coverage, obsolete-provider retirement and final GPU/
+model/authoritative Q2 gates. No develop merge.
+[Receipt](development/validation/refactor-mmq-matrix-preparation-2026-10-16.json).
