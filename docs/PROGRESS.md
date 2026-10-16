@@ -18533,3 +18533,33 @@ layouts/type traits, format wrappers, MMQ/quantizer bodies, pool/context,
 model/session/graph/root retirement, sampling/vision and final numerical,
 feature and authoritative Q2 performance gates stay in the same roadmap.
 [Receipt](development/validation/refactor-packed-dot-preparation-2026-10-16.json).
+
+## Phase E shared MMQ activation quantizer preparation — October 16, 2026
+
+Qwen and GLM now consume one owned HIP activation quantizer and its original
+144-byte D4/DS4/D2S6 packing layout. The3013-byte kernel and1338-byte layout
+section are identical to both pinned consumers. Only private type/kernel
+aliases and global owned-header includes replace their duplicated definitions;
+original host calls, vector loads, padding, IDs, warp reductions, scales and
+rounding remain unchanged. GLM's selected Q4_K half-output numerical body is
+preserved outside the activation-layout aliases. Source hashes and upstream
+MIT notices remain recorded.
+
+Source/macro audits, nine original/owned ABI assertions and three compiler-only
+layout instantiations pass. Both real quantizer compiler dependency graphs and
+all four Qwen/GLM bench/server builds pass; peak CPU80.625 C. The original GLM
+profile bytes,68 protected pending paths and historical benchmark are unchanged.
+Bound C17 host contracts are unchanged, so existing twelve normal and twelve
+ASan/UBSan checks are reused only for that host scope. No GPU, model, numerical
+parity or performance test ran. Final E qualification remains pending.
+
+The next resource-owner boundary is documented from actual callers: static
+device contexts contain lazy stack arenas with256-byte alignment,256MiB
+initial capacity and power-of-two growth only without live borrows. Original
+growth synchronization and LIFO order protect queued/graph consumers from
+premature reuse. Moving this metadata to C17 must preserve those invariants
+and retain failed-close resources under the final model/root owner. Remaining
+encoded weight layouts/type traits, matrix templates, typed helpers,
+model/session/graph/root, sampling/vision and final acceptance stay in the
+existing E roadmap; no phase or ownership-retirement claim is added.
+[Receipt](development/validation/refactor-mmq-quantizer-preparation-2026-10-16.json).

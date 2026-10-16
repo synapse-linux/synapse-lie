@@ -729,6 +729,16 @@ focused checks, original-model qualification and merge status remain distinct.
   checks are reused only after verifying unchanged bound C17 source hashes.
   No GPU arithmetic or performance qualification is inferred.
   [Packed-dot preparation receipt](validation/refactor-packed-dot-preparation-2026-10-16.json).
+  The identical MMQ activation quantizer and its144-byte D4/DS4/D2S6 layout
+  now also have one owned HIP implementation consumed by Qwen and GLM. The
+  kernel body, layout declarations and original host launch expressions are
+  preserved; the selected GLM Q4_K half-output body is retained outside the
+  layout aliases. Nine original/owned ABI assertions, three compiler-only
+  layout instantiations, strict standalone compilation, source audits, both
+  actual quantizer dependency graphs and four products pass (peak80.625 C).
+  C17 source hashes, GLM profile, protected68 paths and historical benchmark
+  remain unchanged. No GPU numerical/graph/model/performance check ran.
+  [MMQ quantizer preparation receipt](validation/refactor-mmq-quantizer-preparation-2026-10-16.json).
   The old pool/context and MMQ numerical templates
   remain implementation work; moving their host policy does not retire them.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
@@ -743,6 +753,13 @@ focused checks, original-model qualification and merge status remain distinct.
   contract. The legacy context/pool remains. Preserve
   their numerical and queued/graph lifetimes while transferring ownership;
   owned F16 prefill does not prove those fallbacks unreachable.
+  The current pool boundary is pinned in
+  `evidence/refactor-phase-e-mmq-quantizer-20261016/remaining-pool-boundary.json`:
+  static device contexts own lazy stack arenas;256-byte alignment,256MiB
+  initial capacity, power-of-two growth only with no live borrows and original
+  growth synchronization protect queued/graph consumers. Final C17 model/root
+  ownership must retain these invariants and failed-close resources; a CPU
+  LIFO release is not proof that GPU consumers have retired.
   Next boundaries remain attached to this same item:
 
   | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |

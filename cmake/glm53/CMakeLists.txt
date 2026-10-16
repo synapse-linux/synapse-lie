@@ -660,6 +660,20 @@ if(LIE_GLM53_HIP)
     target_include_directories(lie_glm53_qwen_mmq PRIVATE "${LIE_ROOT}/kernels/hip")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_half_overlay}")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_packed_dot_overlay}")
+    set(glm_mmq_quantizer_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/mmq-quantizer")
+    execute_process(COMMAND "${Python3_EXECUTABLE}"
+      "${LIE_ROOT}/tools/prepare-glm53-mmq-quantizer-aliases.py"
+      --source "${glm_mmq_half_overlay}/mmq_kernel.inc" --variant q4k_half
+      --manifest "${LIE_ROOT}/third_party/gufo/mmq-quantizer-port.json"
+      --recipe "${LIE_ROOT}/adapters/gufo-state/mmq-quantizer-owned-edits.json"
+      --output "${glm_mmq_quantizer_overlay}/mmq_kernel.inc"
+      RESULT_VARIABLE glm_mmq_quantizer_result ERROR_VARIABLE glm_mmq_quantizer_error)
+    if(NOT glm_mmq_quantizer_result EQUAL 0)
+      message(FATAL_ERROR "Shared MMQ quantizer overlay failed: ${glm_mmq_quantizer_error}")
+    endif()
+    configure_file("${LIE_ROOT}/adapters/hip/mmq-quantizer-compat.inc"
+      "${glm_mmq_quantizer_overlay}/quantize_mmq.inc" COPYONLY)
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_quantizer_overlay}")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM PRIVATE "${glm_mmq_port}" "${glm_qwen_port}")
     target_compile_options(lie_glm53_qwen_mmq PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_mmq PRIVATE lie_glm53)

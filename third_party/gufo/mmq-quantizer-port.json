@@ -1,0 +1,41 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r26-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq",
+  "reference_files": {
+    "mmq.hpp": "79bbb142ac774b2732f978a9ee3118ae431c12e21dc632b40e6f30d1400cad11",
+    "quantize.hip.cpp": "6f380ed75d4fa0f7ed0323932656644c333f0234be71d52b3eb7be9c194364d0",
+    "qfn_mmq_prelude.h": "5aae28c616bee9855664ecea340d2036d30d0e0fd613b4a0830004ef7923150d",
+    "common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",
+    "ggml-common.h": "3a6ac624e0c93e18168e31fd6c2b0f418dc6528723e2f489d6b272393bd6555b"
+  },
+  "glm_inputs": {
+    "base": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan/.deps/glm53-qwen-mmq-kernels-v1/mmq_kernel.inc",
+      "sha256": "b5f3a1ce3479304e07fe26ed02cc2cc14fa658b02930b404c9f9b4b6ce7c5f40"
+    },
+    "q4k_half": {
+      "path": "build/refactor-e-packed-dot-glm-20261016/cmake/glm53/generated/glm53-q4k-half/mmq_kernel.inc",
+      "sha256": "819129d72cf227e4baa39e7bdc845ddc4a30e5b849cd1fe2805f4e1c08713acb"
+    }
+  },
+  "glm_quantizer": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan/.deps/glm53-qwen-mmq-kernels-v1/quantize_mmq.inc",
+    "sha256": "69e9fe05ffd67f029c0c7b0091339d0537c58ff833e81d7f20a223f5abec1280"
+  },
+  "layout_sha256": "cd44b4444c67c002886803223e9f67c34c4ae7067a52a8d8260d693dc1eb868b",
+  "kernel_sha256": "16add740293e2607b4aafc932052211a4240e7b11391262099f7fb7e60f623f8",
+  "wave_size": 32,
+  "packed_block_bytes": 144,
+  "packed_values_offset": 16,
+  "layouts": [
+    "D4",
+    "DS4",
+    "D2S6"
+  ],
+  "host_launches_changed": false,
+  "arithmetic_changed": false,
+  "gpu_qualified": false,
+  "performance_measured": false
+}

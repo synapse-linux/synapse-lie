@@ -96,6 +96,12 @@
         "sha256": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
         "preparation_receipt": "docs/development/validation/refactor-packed-dot-preparation-2026-10-16.json",
         "gpu_qualified": false
+      },
+      "shared_mmq_quantizer_contract": {
+        "path": "kernels/hip/mmq_quantizer.hpp",
+        "sha256": "569bcd8690facaf3e0755a0aee0a345cde6b0b95f3ee10ffe29d0471e67bfe90",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-quantizer-preparation-2026-10-16.json",
+        "gpu_qualified": false
       }
     },
     {
@@ -158,6 +164,12 @@
         "path": "kernels/hip/packed_dot.hpp",
         "sha256": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
         "preparation_receipt": "docs/development/validation/refactor-packed-dot-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_mmq_quantizer_contract": {
+        "path": "kernels/hip/mmq_quantizer.hpp",
+        "sha256": "569bcd8690facaf3e0755a0aee0a345cde6b0b95f3ee10ffe29d0471e67bfe90",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-quantizer-preparation-2026-10-16.json",
         "gpu_qualified": false
       }
     },
