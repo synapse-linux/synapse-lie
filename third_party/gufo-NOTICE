@@ -478,3 +478,11 @@ transitional C++/HIP path pending separate qualification and replacement.
   C17 owns the unchanged launcher selection. Provenance and component/model
   qualification are recorded separately; source copying is not retirement of
   Gufo Model/Session or an automatic performance claim.
+
+- The shared dense/fused F16 projection template, HC epilogues, SSM boundary
+  convolution, WMMA/half decoding helpers and device RoPE helpers in the owned
+  qwen_flash modules retain the same selected MIT source and numerical order.
+  The C17 geometry contract distinguishes projection/inject launches; the
+  C-compatible device RoPE view preserves the selected layout/defaults. The
+  provenance receipt records source blocks; accepted GPU/model evidence is
+  separate, and full vision/model/provider retirement remains open.

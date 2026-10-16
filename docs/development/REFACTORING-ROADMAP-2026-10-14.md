@@ -553,6 +553,28 @@ focused checks, original-model qualification and merge status remain distinct.
   hash collections and external closure. [Q8 GEMM receipt](validation/refactor-qwen-q8-gemm-2026-10-16.json).
   This is numerical-boundary ownership, not full Model/Session retirement,
   device-trace coverage, model-quality assessment or a throughput claim.
+  The shared dense/fused F16 projection template now lives in owned HIP,
+  including stacked QKV/RoPE, HC F16/F32/Q8-side outputs and SSM projection/
+  convolution boundaries. One C17 plan owns primary/secondary launch geometry;
+  the borrowed device RoPE POD preserves layout and C++ defaults with an
+  explicit C initializer. Common WMMA/half-decoder/Load4/HC epilogues/RoPE
+  helpers have one owned definition. GPU r1 catches a real integration error:
+  the512-thread raw HC projection size was incorrectly reused for256-thread
+  inject. The failed case117 and4373 differing bytes are retained; separate
+  inject_threads restores the original geometry. Full r2 and r3 each pass150
+  cases/225 bit reports/75 graph captures and replays; r3 explicitly verifies
+  nonzero native QKV in addition to image-axis/frequency-table RoPE. Each full
+  fixture compares5032142964 bytes. Original saved/new/HTTP C1,1025-token C1,
+  native C2 and reactive loan/cancel checks pass with identical IDs and Dense
+  catalog. The r3 first external read sees a later owner already admitted;
+  after verified handover, a distinct read-only check confirms our historical
+  release and empty KFD/owned scans, with no workload replay. Both refusals and
+  the initial read-query error remain preserved. [F16 projection receipt](validation/refactor-qwen-f16-projection-2026-10-16.json).
+  BLAS/Lt resource/cache and fixed HC BK256 ownership are still open. The
+  retained resource audit records exact type/m/n/k keys, zero-workspace policy,
+  the bypassed preferred7526 branch and existing ignored destructor statuses;
+  it makes no historical close-error causal claim. Numerical RoPE qualification
+  does not close vision preparation or model-quality requirements.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -562,8 +584,8 @@ focused checks, original-model qualification and merge status remain distinct.
 
   | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |
   | --- | --- | --- |
-  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector GEMV, F16 projections, BLAS/Lt and scratch arena/container lifetime | SmallGemm, activation/Q8 staging and selected Q8 WMMA/HC/shared-pair ports are accepted; preserve remaining plans, piece/tail launches and error propagation. |
-  | `GatedDense`, `HcMix`, `Combine` | Remaining fused gate/up and HC norm/inject/writeback paths | Selected shared Q8 pair and Q8 HC-down are owned; preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
+  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector GEMV, fixed F16 HC BK256, BLAS/Lt cache/handles and scratch arena/container lifetime | SmallGemm, activation/Q8 staging and selected Q8/F16 ordinary/fused projections are owned; preserve remaining plans, piece/tail launches and error propagation. |
+  | `GatedDense`, `HcMix`, `Combine` | Remaining fused gate/up and HC norm/inject/writeback launch/state paths | Selected Q8 pair/down and F16 HC mix/inject numerical bodies are owned; preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
   | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
   | `Attention` | Indexer, sparse mask/list, KV/attention and split combine | Preserve mask order, positions, tail/split, selected residual WMMA and KV precision. |
   | `LinearAttention`, `PleFetch`, `Ple`, `WaitPle` | Recurrent convolution/GDN and PLE row preparation | Preserve recurrent state, row loans, cancellation, event/wait and rollback order. |
@@ -674,8 +696,8 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 
 Owner direction: complete phase E before phase F. The first0b.1/5a.2 boundary
 now has C17 row/format policy, actual Dense observations, owned SmallGemm and
-activation/Q8-stage/selected Q8-GEMM ports with qualified original Qwen
-C1/C2/reactive witnesses.
+activation/Q8-stage/selected Q8/F16 projection ports with qualified original
+Qwen C1/C2/reactive witnesses.
 Continue with remaining dense GPU projections and the bypassing
 fused/recurrent/routed/attention boundaries above, then remaining Model/Session
 ownership. The ordinary-Dense snapshot is supported; it is not full graph

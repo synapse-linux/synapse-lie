@@ -83,3 +83,5 @@ target_sources(qwen-q8-gemm-fixture PRIVATE "${LIE_ROOT}/src/models/qwen_gemm.c"
   "${LIE_ROOT}/src/models/qwen_stage.c" "${LIE_ROOT}/kernels/hip/qwen_flash/q8_wave64.hip")
 set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/q8_wave64.hip" PROPERTIES
   LANGUAGE HIP COMPILE_OPTIONS "-mwavefrontsize64")
+lie_qwen_extraction_fixture(qwen-f16-projection-fixture tests/hip/qwen_f16_projection_fixture.cpp kernels/hip/qwen_flash/f16_projection.hip)
+target_sources(qwen-f16-projection-fixture PRIVATE "${LIE_ROOT}/src/models/qwen_f16_projection.c" "${LIE_ROOT}/src/models/qwen_stage.c")

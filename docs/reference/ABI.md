@@ -2990,3 +2990,27 @@ retains device-buffer capacity, alignment, lifetime and completion ownership.
 The shared pair retains its immediate HIP last-error check; ordinary/HC launches
 retain their prior enqueue-only status. Separate wave64 compilation is internal,
 not a precision switch. No core/state ABI layouts or numerical defaults change.
+
+`lie/qwen_f16_projection.h` owns the selected ordinary/fused F16 launch plan.
+It retains the96/1024 row thresholds, dense Q8_0 and raw-F16 template variants,
+HC row grouping,512-thread raw HC projections and the separate256-thread inject
+reductions. QKV and SSM have their original fixed model dimensions. The planner
+checks positive/signed-index/output geometry before publishing a result; refusal
+leaves the destination unchanged. Secondary SSM tile-boundary and HC inject
+geometries have distinct fields, rather than inheriting the projection shape.
+
+`lie/hip_qwen_f16_projection.h` borrows weights, F16 activations, optional HC
+side outputs, convolution/history, QKV/KV outputs and the existing stream.
+Ordinary results are F32; HC side views are F16/tiled-Q8; KV remains F16. Required
+weights/storage are explicit per operation. The device owner retains capacity,
+alignment, retirement and completion/error handling. Launches do not allocate,
+synchronize, perform CPU forward or choose a new numerical algorithm. The raw
+Q8-side-output HC specialization retains its original HIP last-error queries.
+
+`lie/qwen_device_rope.h` is the owned C17-compatible borrowed device view for
+physical image-axis positions, prefix/delta and optional frequency/attention
+scaling. C++ aggregate defaults preserve attention1 and null/zero fields; C17
+uses `lie_qwen_device_rope_default`. The transitional DeviceRope is an alias of
+this view, with the same field layout. Device position/frequency/scale helpers
+have one owned definition with unchanged arithmetic. This does not retire
+vision preparation, persistent state codecs, or Gufo Model/Session lifetime.

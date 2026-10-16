@@ -17953,3 +17953,60 @@ remain unchanged. The nine remaining E ledger IDs remain open; next numerical
 boundaries are Q8 vector/F16/BLAS, remaining fused/routed/recurrent/attention,
 then full Model/Session/build retirement. F stays deferred. This intermediate
 checkpoint does not merge develop or run the phase-end throughput benchmark.
+
+### Phase E shared dense/fused F16 ownership — October16,2026
+
+Owned HIP now contains the unchanged shared F16 WMMA projection template,
+stacked QKV norm/RoPE/KV epilogue, HC F16/F32 mixed outputs and optional
+F16/tiled-Q8 side views, SSM tile convolution and history-boundary kernel.
+Shared WMMA/half decoding/Load4/HC epilogues/RoPE helpers have single definitions.
+C17 owns the selected primary and secondary launch geometry. The borrowed
+DeviceRope view is C-compatible and preserves the old layout/C++ aggregate
+attention1 default; C callers use the explicit initializer. Legacy launchers
+are narrow enqueue bridges. No precision, K accumulation, RoPE formula,
+quantization or completion scheduling changes. No persistent codec source is
+changed; full codec retirement remains open.
+
+Five focused CTests pass normally and under ASan/UBSan, including17 selected
+geometry boundaries, refusal/output preservation and C/C++ RoPE layout/defaults.
+The source audit proves exact numerical bodies/helpers and all seven launch
+specialization/error-query sequences. Provider/product builds pass; bench and
+server link the same six owned policy/enqueue symbols. All68 protected pending
+paths remain unchanged.
+
+First GPU scope ca2080c0 fails at case117 with4373 differing bytes: the raw HC
+projection's512-thread plan was also applied to its256-thread inject reduction.
+The bad r6 build was never run on model weights. Distinct C17 inject_threads
+and a stronger launch-thread audit fix the binding. Full r2 plan711d8295 and r3
+plan2ca8b39b each pass150 cases/225 exact-bit reports,75 graph captures/replays
+and5032142964 compared bytes. r3 closes a coverage gap with nonzero native QKV,
+while retaining image-axis/delta and frequency-table/attention-scaling checks.
+Finite zero/random/extreme operands and tail guards pass. These are component
+checks, not throughput, device trace counts or complete vision qualification.
+
+r1 is independently closed despite its numerical failure. r2 strongab4951ae/
+releasedec4aa93 and r3 strong9ad20068/releasebbbb6184 have verified11-artifact
+collections. The first r3 external checker refuses because a later Q2 owner
+admitted after our release; the model preflight also refuses before stage.
+After verifying that supervisor's actual PID/start retirement and hashed
+strong/release, a distinct read-only r3 verifier confirms the historical owned
+release plus current closed handover and two empty owned/global-KFD scans.
+The first refusals and a read-query quoting error are preserved. No inference
+replay or foreign process intervention.
+
+Original Qwen plan c786d690 then passes saved/new/HTTP C1 physical31/seven output
+IDs and identical40-entry Dense catalogs, saved/new1025-token C1, both native
+C2 full32-token streams and the reactive output-loan/peer/cancel witness. Eight
+model processes/eleven jobs include one deliberate cancellation. Independent
+review/replay,48 collected hashes and external closure pass first try:
+strong916409fd/release3458a01e, private ports19901/19902 free, owned groups/KFD
+empty and model metadata unchanged. No MTP/vision/task-quality/performance gate.
+
+[F16 projection receipt](development/validation/refactor-qwen-f16-projection-2026-10-16.json)
+records accepted evidence and all failures. The next E boundary is C17 BLAS/Lt
+exact-shape plan/cache and handle lifetime. Its retained read-only audit records
+the current keys, zero workspace, fixed HC BK256 route, unreachable preferred
+branch and ignored destructor results; no historical causal claim. Q8 vector,
+remaining fused/routed/recurrent/attention, Model/Session/vision and provider
+retirement remain open under the same nine ledger IDs. F stays deferred. No
+phase closure, develop merge or intermediate throughput benchmark.

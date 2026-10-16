@@ -1,0 +1,36 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "control_variant_directory": ".deps/gufo-state-access-refactor-e-provider-r5-20261016",
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "reference_files": {
+    "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp": "d42f07c2427863d5bc0bf3006845c19ad8be9d087f727147a6d1c77d883db9de",
+    "src/models/qwen/vision/rope.hpp": "14438447fad24b1133d0c352179ce7f21e1b98b7ffb349c9226735eee721aea9"
+  },
+  "exact_blocks": {
+    "Load4": "e32ce6d794b786a8188263463a5d58607ded9f5e795d05c676287cbe7fa128a2",
+    "WMMA": "4a9e9e97e96f43d8f5948dd93a821922a832ea18dc806b832052bb94b5acdb2b",
+    "CodesToHalves": "c484a73b3a6d5dd2589ad6fbc6408a3c6b138ff2ec8d5e6444783bd9c9aa16a4",
+    "HcMixEpilogueVec4Kernel": "054f1eb2ce6121571a61a45be041a0ec979a449c5846f8b5ab2550b98b02dc9a",
+    "HcMixEpilogueF16Kernel": "148459e4d0fb8cab4fbd2f87a2364b397944ee7acdd045b410db41b9a1d79cb4",
+    "Dense_fused_section_before_owned_type_substitution": "eefd5b7ce5ad79822d15516bb1873a440ea6478e82dcf694490c1d8032c9927a",
+    "RoPE_helpers": "4a157c0f9cba7ee3a44d13b2a24db423550b43c0584c3b6ea59ba852c0488b18"
+  },
+  "original_launchers": {
+    "AttentionF16Gemm": "21851e87af743ee03f47f687b0f0a1aea52c430af67731908ad5c225ef07c864",
+    "HcMixF16Gemm": "3433a29cc8c63bec0c089db6f79a0078efa079833d1be07a57473042a0997efb",
+    "HcMixRawF16Gemm": "9532a4fc315db6ee49721fd35e289529b09e5f3df18d993bf44deb88a19cb447",
+    "HcMixRawQ8F16Gemm": "7652587dbe5301dd1a2f25193137eaff8d42492ea5fd9924ab5b760edd889bc6",
+    "UnquantizedF16Gemm": "523a933a51ec4311f6d74e56ad2602087d040830afd38b3230c8f8419b63692b",
+    "DenseF16Gemm": "a14b59be40ebda545a4349400a600c5659171dd38b7e36d7c1206f28f5883b23",
+    "DenseF16SsmGemm": "2bb43ab67382ada513ec55a729c7639d7053c7f3a28f965ea8e89e8687511e91"
+  },
+  "arithmetic_changed": false,
+  "launch_geometry_changed": false,
+  "status_at_import": {
+    "built": false,
+    "gpu_qualified": false,
+    "measured": false
+  },
+  "source_notice": "third_party/gufo/LICENSE; third_party/gufo-NOTICE"
+}
