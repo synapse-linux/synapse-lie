@@ -8,6 +8,9 @@ enum hipDataType {HIP_R_16BF=30,HIP_R_32F=0};
 enum hipblasComputeType_t {HIPBLAS_COMPUTE_32F=0};
 enum hipblasGemmAlgo_t {HIPBLAS_GEMM_DEFAULT=0};
 struct FakeBlas;using hipblasHandle_t=FakeBlas*;
+hipblasStatus_t hipblasCreate(hipblasHandle_t *);
+hipblasStatus_t hipblasDestroy(hipblasHandle_t);
+hipblasStatus_t hipblasSetStream(hipblasHandle_t,void *);
 hipblasStatus_t hipblasGemmEx(hipblasHandle_t,hipblasOperation_t,hipblasOperation_t,
  int,int,int,const void*,const void*,hipDataType,int,const void*,hipDataType,int,
  const void*,void*,hipDataType,int,hipblasComputeType_t,hipblasGemmAlgo_t);

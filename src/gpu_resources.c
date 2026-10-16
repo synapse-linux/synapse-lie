@@ -22,6 +22,7 @@ struct lie_gpu_resources {
     pthread_t creator;
     resource_group *groups;
     bool busy;
+    uint32_t scopes;
 };
 static lie_status fail(lie_error *e,lie_status status,const char *s) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",s);
@@ -70,13 +71,14 @@ lie_status lie_gpu_resources_bind_stream(lie_gpu_resources *r,void *stream,lie_e
     r->busy=false;return rc;
 }
 static bool request_valid(const lie_gpu_resource_request *q) {
-    if(!q||q->kind<LIE_GPU_DEVICE||q->kind>LIE_GPU_EVENT)return false;
+    if(!q||q->kind<LIE_GPU_DEVICE||q->kind>LIE_GPU_BLAS)return false;
     if(q->kind==LIE_GPU_DEVICE||q->kind==LIE_GPU_PINNED) {
         if(!q->bytes)return false;
         return q->kind==LIE_GPU_DEVICE?q->flags==0:(q->flags&~LIE_GPU_RESOURCE_MAPPED)==0;
     }
     if(q->bytes||q->zero)return false;
-    return q->kind==LIE_GPU_STREAM?q->flags==0:(q->flags&~LIE_GPU_RESOURCE_DISABLE_TIMING)==0;
+    if(q->kind==LIE_GPU_STREAM)return (q->flags&~LIE_GPU_RESOURCE_NONBLOCKING)==0;
+    return q->kind==LIE_GPU_BLAS?q->flags==0:(q->flags&~LIE_GPU_RESOURCE_DISABLE_TIMING)==0;
 }
 static void account(lie_gpu_resources *r,const resource_node *n,bool add) {
     uint64_t *bytes=n->kind==LIE_GPU_DEVICE?&r->info.device_bytes:
@@ -163,6 +165,36 @@ static lie_status drain(lie_gpu_resources *r,lie_error *e) {
     if(rc)r->info.failed=true;
     return rc;
 }
+lie_status lie_gpu_resources_synchronize(lie_gpu_resources *r,lie_error *e) {
+    lie_status rc=enter(r,e);if(rc)return rc;
+    rc=active(r,e);if(!rc)rc=drain(r,e);
+    r->busy=false;return rc;
+}
+lie_status lie_gpu_resources_begin_scope(lie_gpu_resources *r,lie_error *e) {
+    lie_status rc=enter(r,e);if(rc)return rc;rc=active(r,e);
+    if(!rc&&r->scopes==UINT32_MAX)rc=fail(e,LIE_RESOURCE_LIMIT,"GPU resource scope count overflow");
+    if(!rc)++r->scopes;
+    r->busy=false;return rc;
+}
+lie_status lie_gpu_resources_end_scope(lie_gpu_resources *r,lie_error *e) {
+    lie_status rc=enter(r,e);if(rc)return rc;
+    if(!r->scopes)rc=fail(e,LIE_INVALID,"GPU resource scope is not active");
+    else --r->scopes;
+    r->busy=false;return rc;
+}
+lie_status lie_gpu_resources_bind_blas(lie_gpu_resources *r,void *handle,
+    lie_gpu_blas_binding binding,void *context,lie_error *e) {
+    lie_status rc=enter(r,e);if(rc)return rc;
+    rc=active(r,e);if(rc)goto done;
+    bool found=false;
+    for(resource_group *g=r->groups;g&&!found;g=g->next)
+        for(resource_node *n=g->head;n;n=n->next)
+            if(n->kind==LIE_GPU_BLAS&&n->address==handle){found=true;break;}
+    if(!found||!binding)rc=fail(e,LIE_INVALID,"BLAS binding handle is not owned");
+    else {rc=binding(context,handle,r->info.stream,e);if(rc)r->info.failed=true;}
+done:
+    r->busy=false;return rc;
+}
 static lie_status release(lie_gpu_resources *r,resource_group *group,
     resource_node *previous,resource_node *n,lie_error *e) {
     lie_status rc=r->ops.release(r->ops.context,n->kind,n->address,e);
@@ -175,6 +207,7 @@ static lie_status release(lie_gpu_resources *r,resource_group *group,
 lie_status lie_gpu_resources_release(lie_gpu_resources *r,void *address,bool synchronize,lie_error *e) {
     lie_status rc=enter(r,e);if(rc)return rc;
     if(!address)goto done;
+    if(r->scopes){rc=fail(e,LIE_INVALID,"GPU resources are still borrowed by a scope");goto done;}
     resource_group *group=r->groups;resource_node *n=NULL,*previous=NULL;
     for(;group;group=group->next) {
         previous=NULL;
@@ -193,6 +226,7 @@ lie_status lie_gpu_resources_inspect(lie_gpu_resources *r,lie_gpu_resource_info 
     r->busy=false;return rc;
 }
 static lie_status prepare_close(lie_gpu_resources *r,lie_error *e) {
+    if(r->scopes)return fail(e,LIE_INVALID,"GPU resources are still borrowed by a scope");
     r->info.closing=true;
     if(r->info.drained||!r->info.resources)return LIE_OK;
     lie_status rc=drain(r,e);if(!rc)r->info.drained=true;return rc;

@@ -19009,3 +19009,48 @@ reader/session/forward/vision/sampling ownership remain open. Historical N2
 close-error causality stays deferred. E is not complete; no GPU/model run,
 performance comparison or develop merge is claimed.
 [Receipt](development/validation/refactor-core-retirement-preparation-2026-10-16.json).
+
+## October 16 — C17 vision encoder resource/staging preparation
+
+Actual Encoder Upload/Encode and Embedding lifetime now call the shared C17
+resource owner: registered nonblocking stream and BLAS handles, device weights,
+independent frame scratch and embedding allocations. BLAS stream binding checks
+creator, active state and registered identity before the SDK leaf. Default text
+stream/event/device/pinned behavior is unchanged. Lazy vision open records the
+current device once; no device is guessed or changed.
+
+The common transfer owner retains aligned host staging across partial copy or
+drain failure. Weight decode/patch buffers and observer readback no longer die
+with an unwound local vector. Pixels receive an owned staging copy before upload
+so their caller can eventually retire independently of a failed queue. Raw GGUF
+sources remain borrowed from the retained encoder reader. New work after an old
+drain obtains a new completion proof; the normal final encoding synchronization
+also prepares frame retirement without another explicit queue drain. Independent
+completed embeddings keep their original free and can outlive the encoder queue.
+
+All12 kernel/numerical function bodies,17 launch expressions, nine scratch byte
+expressions/allocation order, reverse scratch release, embedding extent, weight
+decode association and patch conversion loop match the prior source. Weight
+views release through C17 in their original map traversal before BLAS/stream.
+Six actual consumers compile with the candidate header/encoder source. The
+numerical vision kernels remain in their original O2 compilation context.
+
+Four normal/four ASan/UBSan tests pass, including64 deferred-copy walks, partial
+SDK create/copy/bind/drain/free, staging budgets/spans, wrong owner/reentry and
+embedding release after parent stream destruction. The fake-SDK binary links no
+HIP/BLAS/GPU driver. Provider r42 and four Qwen/GLM bench/server products compile
+locally with GPU visibility masked. This is not GPU fault recovery, memory fit,
+model/vision quality or performance evidence. Encoder/Embedding expose checked
+close, but final parent C17 roots must call it before transitional destructors;
+abort remains visible if a destructor encounters an unhandled release failure.
+The first r41 preparation was superseded during review: C17 now pins the parent
+encoder with a balanced scope through the Encode callback interval. Reentrant
+checked close refuses before child frame storage or SDK retirement changes;
+pure metadata refusal leaves the transfer/resource owners active. Nested scopes,
+wrong-owner return and deferred-copy preservation pass normal/sanitizer checks.
+
+The same nine E items remain. Next: outer model/session/reader/weight metadata,
+Vision Prepare and numerical vision ports, sampling/RNG/state delegation, then
+final qualification and dependency retirement. F and historical N2 causality
+remain deferred. No GPU/model/performance run or develop merge.
+[Receipt](development/validation/refactor-vision-resources-preparation-2026-10-16.json).

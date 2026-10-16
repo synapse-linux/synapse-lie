@@ -980,7 +980,26 @@ focused checks, original-model qualification and merge status remain distinct.
   HipblasLtGemm symbols are absent from the linked bench. This is not full
   provider retirement or a performance claim.
   [Vision matrix receipt](validation/refactor-vision-matrix-preparation-2026-10-16.json).
-  Encoder/Embedding allocations, BLAS/nonblocking stream, upload staging,
+  Encoder/Embedding allocations, BLAS/nonblocking stream and host staging now
+  enter the common C17 resource/transfer owners. Actual Upload and Encode use
+  registered weights, frame and independent embedding storage. Nonblocking
+  flags, BLAS binding, nine scratch byte expressions/order, reverse scratch
+  release, weight conversion,17 numerical launches and original normal queue
+  drains are preserved. Partial copies/drains retain host buffers; a later
+  transfer cannot reuse an earlier drain proof. Embeddings can retire after the
+  encoder's stream is destroyed. A bounded pixel staging copy is added to keep
+  the source alive on failure, and lazy open records the current device once.
+  Four normal/four ASan/UBSan fake-SDK/original resource tests, six syntax
+  consumers, provider r42 and Qwen/GLM bench/server compilation pass. A balanced
+  C17 scope also pins the encoder through callbacks: reentrant close refuses
+  before touching frame storage or issuing SDK drain/free, without poisoning
+  the still-active owner. The first r41 preparation is superseded by this guard.
+  Parent
+  checked-close integration remains incomplete: exposed Encoder/Embedding
+  LieClose must be called before transitional destructor abort. This does not
+  close vision quality/memory fit, full6.3 or historical N2 causality.
+  [Vision resource receipt](validation/refactor-vision-resources-preparation-2026-10-16.json).
+  Outer reader/weight metadata, Vision Prepare/tokenizer/pixel ownership,
   numerical vision ports and final root/core retirement remain open. The actual
   vision kernel command is-O2 while text numerical commands append-O3/fast-math;
   preserve this compiler boundary during the next port rather than inheriting

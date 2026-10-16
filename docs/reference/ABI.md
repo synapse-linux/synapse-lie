@@ -68,6 +68,30 @@ Qwen's transitional destructor aborts and GLM's destructive close still require
 their final checked-root integration; historical close-error causality remains
 the separately deferred N2 investigation.
 
+The shared GPU resource owner accepts additive nonblocking-stream flags and an
+opaque BLAS resource kind. Existing device/pinned/event/default-stream values
+and allocation/zero behavior are unchanged. C17 checks registered BLAS identity,
+creator and active state before the vendor stream-binding leaf. A partial SDK
+handle or failed destroy remains registered for checked retirement.
+Balanced owner-side resource scopes pin a root through numerical/client
+callbacks. Close and individual release refuse before any SDK drain/free while
+scopes remain, without poisoning or closing an otherwise active owner. The
+actual vision frame scope borrows the encoder root; checked encoder close
+tests that root before touching child frame storage. This prevents an observer
+from closing its active encoder. Scope return remains possible after poison.
+
+The transfer ABI1 owns aligned host staging on the creator thread. Uploads may
+borrow mapped weight sources whose caller retains their mapping; readbacks must
+target owned staging. Bounds/budget refusals occur before SDK copy. Pending is
+set before enqueue, so a failed partial copy cannot release its sources. A
+successful drain permits individual staging release. Joint transfer/resource
+retirement uses the resource owner's concrete drain; new pending work after an
+older drain still requires completion. Close failure retains the owner and all
+queued host storage. Vision uses this contract for decoded weights, patches,
+pixels and observer readback; its final normal drain also prepares frame release.
+An independent completed embedding keeps its original free operation and can
+outlive the encoder stream. Parent callers must first retire later consumers.
+
 For a provider whose admitted `lie_kernel_plan_info.supported` is true, the
 owner validates each retirement snapshot against the admitted static
 selection, including every entry identity, and checks that dispatch counters

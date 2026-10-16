@@ -11,9 +11,10 @@ extern "C" {
 #define LIE_GPU_RESOURCES_ABI 1u
 typedef struct lie_gpu_resources lie_gpu_resources;
 typedef enum {
-    LIE_GPU_DEVICE, LIE_GPU_PINNED, LIE_GPU_STREAM, LIE_GPU_EVENT
+    LIE_GPU_DEVICE, LIE_GPU_PINNED, LIE_GPU_STREAM, LIE_GPU_EVENT, LIE_GPU_BLAS
 } lie_gpu_resource_kind;
-enum {LIE_GPU_RESOURCE_MAPPED=1u, LIE_GPU_RESOURCE_DISABLE_TIMING=1u};
+enum {LIE_GPU_RESOURCE_MAPPED=1u, LIE_GPU_RESOURCE_DISABLE_TIMING=1u,
+      LIE_GPU_RESOURCE_NONBLOCKING=1u};
 typedef struct {
     lie_gpu_resource_kind kind;
     size_t bytes;
@@ -48,6 +49,18 @@ typedef struct {
 lie_status lie_gpu_resources_open(uint32_t, void *, const lie_gpu_resource_operations *,
     const lie_gpu_resource_options *, lie_gpu_resources **, lie_error *);
 lie_status lie_gpu_resources_bind_stream(lie_gpu_resources *, void *, lie_error *);
+/* Optional vendor binding leaf; C17 validates the registered BLAS handle and
+ * creator/active state before passing this owner's bound queue to the leaf. */
+typedef lie_status (*lie_gpu_blas_binding)(void *, void *, void *, lie_error *);
+lie_status lie_gpu_resources_bind_blas(lie_gpu_resources *, void *,
+    lie_gpu_blas_binding, void *, lie_error *);
+/* Explicit queue synchronization without closing the resource owner. */
+lie_status lie_gpu_resources_synchronize(lie_gpu_resources *, lie_error *);
+/* An owner-side scope borrows this root across numerical/client callbacks.
+ * Retirement and individual release refuse while scopes remain. No SDK call,
+ * allocation or cross-thread ownership transfer; end is allowed after poison. */
+lie_status lie_gpu_resources_begin_scope(lie_gpu_resources *, lie_error *);
+lie_status lie_gpu_resources_end_scope(lie_gpu_resources *, lie_error *);
 /* Reserve metadata/admission first, then backend allocation and optional zero.
  * Failure preserves public output; a partial/failed-zero allocation stays owned.
  * Equal release_order values close in original acquisition order. */
