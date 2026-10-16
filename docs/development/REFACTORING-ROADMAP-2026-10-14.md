@@ -999,11 +999,22 @@ focused checks, original-model qualification and merge status remain distinct.
   LieClose must be called before transitional destructor abort. This does not
   close vision quality/memory fit, full6.3 or historical N2 causality.
   [Vision resource receipt](validation/refactor-vision-resources-preparation-2026-10-16.json).
-  Outer reader/weight metadata, Vision Prepare/tokenizer/pixel ownership,
-  numerical vision ports and final root/core retirement remain open. The actual
-  vision kernel command is-O2 while text numerical commands append-O3/fast-math;
-  preserve this compiler boundary during the next port rather than inheriting
-  guessed flags. Its exact commands are retained with the receipt.
+  The nine vision kernel families now have an owned HIP numerical module and
+  C17 launch geometry. Round and all nine bodies are copied unchanged; actual
+  Encoder calls use typed borrowed enqueue leaves. The five original Softmax
+  branches retain their exact thresholds and become one C17 selection call.
+  All17 original launch sites are accounted for; source audit confirms no other
+  Encoder change. The owned TU inherits the old encoder's complete O2 option
+  set, separately from the text O3/fast-math target. CPU fixtures compile the
+  actual enqueue code with a recording SDK and verify201 launches/arguments,
+  grid tails, Softmax boundaries and refusal without enqueue. Three normal and
+  three ASan/UBSan checks, six consumer syntax checks, provider r43 and four
+  Qwen/GLM bench/server builds pass. This is numerical ownership preparation,
+  not GPU/numerical/vision qualification or a performance result.
+  [Vision kernel receipt](validation/refactor-vision-kernels-preparation-2026-10-16.json).
+  Outer reader/weight metadata, Vision Prepare/tokenizer/pixel ownership and
+  final root/core retirement remain open, with the existing final GPU/model/
+  vision/reactive/fault and authoritative Q2 phase-end gates.
 - **7.1 — open:** remove obsolete provider sources, product links, flags and
   duplicate recipes only after 5a/6 acceptance. Keep MIT provenance for copied
   numerical code. Exit: each feature has one build/source owner and no stale

@@ -854,10 +854,11 @@ GPU qualification remain pending; text-only tests do not establish vision suppor
 Selected vision projection/attention calls also use C17 matrix policy and plan
 lifetime. The former owning Gufo Lt planner is no longer linked into this Qwen
 product. Encoder/frame/embedding allocations, its nonblocking stream and BLAS
-handle, and queued host staging now use C17 resource owners. Original numerical
-vision kernels remain; outer reader/weight metadata, parent checked closure and
-complete engine retirement are pending. These are CPU/build preparations,
-not vision GPU qualification.
+handle, and queued host staging now use C17 resource owners. The nine vision
+kernel families now live in LIE HIP modules, with C17 launch geometry and the
+original encoder `-O2` options. Outer reader/weight metadata, parent checked
+closure and complete engine retirement are pending. These are CPU/build
+preparations, not vision GPU qualification.
 
 The shared C17 core also retains failed sequence/model releases and their host
 storage. It exposes owner-side release retry and keeps errors visible; bench

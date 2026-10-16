@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "3c774b59bb8e751da64a8b23979e8575c15bf68d",
+  "source_baseline": "646d9512927206ee6a8d3ec07a361d6d6a3ab8da",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -47,7 +47,7 @@
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r42-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r43-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "sha256": "2456dff54463f5846bc14232cb6caa1eaa3a444e1799628ee496ba89757abf3d",
       "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
@@ -88,7 +88,7 @@
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r42-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r43-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "sha256": "c9f546600bdf8a0d225a397889ab4e302549a8ab4044440327cc700ed0de8b2d",
       "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [
@@ -343,7 +343,7 @@
         "6.2",
         "6.3"
       ],
-      "remaining": "Final model/reader/weight metadata and vision Prepare ownership, numerical vision ports under original O2, and parent checked-close integration before transitional destructor abort. Sampling/RNG/vocabulary remain separate open ownership.",
+      "remaining": "Final model/reader/weight metadata and Vision Prepare ownership, parent checked-close integration before transitional destructor abort, and final GPU qualification. Sampling/RNG/vocabulary remain separate open ownership.",
       "vision_input_contract": {
         "path": "include/lie/qwen_vision_input.h",
         "sha256": "c3734399c68a66e306daabda683d15eab8f349dc678a2774be10e56ee0067773",
@@ -375,7 +375,20 @@
         "bridge_sha256": "d9267ba00de18aa5727e5f65abb520534a2f10873456bdc04d756950cf5732a2",
         "preparation_receipt": "docs/development/validation/refactor-vision-resources-preparation-2026-10-16.json",
         "GPU_qualified": false,
-        "owner": "C17 registered Encoder/frame/Embedding allocations, nonblocking stream/BLAS and deferred host staging; original numerical bodies remain in encoder.hip"
+        "owner": "C17 registered Encoder/frame/Embedding allocations, nonblocking stream/BLAS and deferred host staging; numerical leaves are owned HIP"
+      },
+      "vision_numerical_contract": {
+        "path": "include/lie/hip_qwen_vision_kernels.h",
+        "sha256": "cdf9613a1ea07b01c60020a28297ece1cc854e0ce63d783195f6cbeab77c498a",
+        "geometry_path": "src/models/qwen_vision_launch.c",
+        "geometry_sha256": "3cbb8af2bcd8df92c022d67f1797eaf75f6d3667c4fb04cdf0d0dea580d6051b",
+        "numerical_path": "kernels/hip/qwen_vision/kernels.hpp",
+        "numerical_sha256": "2bd60dbe997a58754068e3725f4029e38a94df340629dbd091d6047723d20f84",
+        "launch_path": "kernels/hip/qwen_vision/launch.hip",
+        "launch_sha256": "3d641548cf1a1b1b2c679d96a5b218df2db343a1cea90b7f952ab574af613950",
+        "original_compiler_context": "O2, same options as encoder, separate from text fast-math",
+        "preparation_receipt": "docs/development/validation/refactor-vision-kernels-preparation-2026-10-16.json",
+        "GPU_qualified": false
       }
     }
   ],

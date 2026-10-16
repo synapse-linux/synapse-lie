@@ -19054,3 +19054,43 @@ Vision Prepare and numerical vision ports, sampling/RNG/state delegation, then
 final qualification and dependency retirement. F and historical N2 causality
 remain deferred. No GPU/model/performance run or develop merge.
 [Receipt](development/validation/refactor-vision-resources-preparation-2026-10-16.json).
+
+## October 16 — owned HIP vision kernels and C17 launch geometry
+
+Nine vision kernel families now live in LIE HIP modules. Original Round and all
+nine bodies, constants, BF16 conversions and arithmetic order are unchanged.
+The actual Encoder uses typed borrowed C ABI enqueue leaves; C17 owns image
+geometry, integer grids and the original five Softmax specialization cutoffs.
+All17 prior launch sites are accounted for, becoming13 typed callsites after
+centralizing the five Softmax branches. No allocation, last-error query, drain
+or CPU numerical path is added to enqueue leaves. Existing encoder completion
+and retained resource ownership are unchanged.
+
+The new numerical TU is compiled in gufo_core beside the encoder, under exactly
+the original encoder options including O2. It is separate from the text target's
+O3/fast-math options. Actual compiler commands and object symbols verify this:
+encoder no longer defines GPU kernel stubs; the owned object defines all nine
+families and five Softmax specializations. Both Qwen clients link all nine C ABI
+leaves. Gufo remains for outer model/session/reader/forward and Vision Prepare;
+this does not claim autonomous execution or complete E retirement.
+
+Three focused normal tests and three ASan/UBSan tests pass. The CPU fixture
+compiles the actual launch source with a test-private recording SDK and checks
+201 enqueue bindings, all nine families, partial tiles, Softmax boundaries,
+null/default stream and invalid/overflow refusal without enqueue. Integer grid
+checks cover all1..65536 patch counts against original host expressions.
+The fixture links no HIP/BLAS/GPU runtime and executes no numerical kernels.
+LeakSanitizer remains disabled under ptrace. Six actual consumer syntax checks,
+strict C17, provider r43 and all four Qwen/GLM bench/server builds pass. All223
+bound dispatch hashes,79 GLM source hashes, the selected GLM profile,68 protected
+pending paths and the saved approximately1570 PP/last GPU-qualified binaries
+verify unchanged. Peak CPU82.125 C, below95 C.
+
+Three source-auditor attempts failed on audit slicing/expression assumptions;
+their exits and causes remain recorded. The corrected auditor confirms exact
+body bytes and accounts for the complete encoder diff; numerical source did not
+change to satisfy those checks. No GPU/model/performance run or develop merge.
+Remaining E work stays on the same nine IDs: final C17 roots and checked parent
+close, Vision Prepare and sampling/RNG/state delegation, obsolete dependency
+removal and final GPU/model/vision/reactive/fault/Q2 acceptance. F stays deferred.
+[Receipt](development/validation/refactor-vision-kernels-preparation-2026-10-16.json).

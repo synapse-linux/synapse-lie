@@ -100,6 +100,12 @@ include("${LIE_ROOT}/cmake/qwen-matrix.cmake")
 foreach(file IN LISTS LIE_QWEN_DENSE_POLICY_SOURCES)
   list(APPEND CORE "${LIE_ROOT}/${file}")
 endforeach()
+# Compile owned vision kernels beside the original encoder, preserving O2 and
+# the same HIP definitions. Do not inherit the text target's fast-math options.
+foreach(file IN LISTS LIE_QWEN_VISION_NUMERICAL_SOURCES)
+  list(APPEND CORE "${LIE_ROOT}/${file}")
+  set_source_files_properties("${LIE_ROOT}/${file}" PROPERTIES LANGUAGE HIP)
+endforeach()
 add_library(gufo_core STATIC ${CORE})
 target_include_directories(gufo_core PUBLIC "${GUFO_SOURCE}")
 target_include_directories(gufo_core PUBLIC "${LIE_ROOT}/include")

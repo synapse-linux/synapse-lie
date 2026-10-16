@@ -3548,8 +3548,8 @@ and strides. Empty or oversized tiles refuse before SDK execution. The HIP
 bridge owns only Lt vendor resources constructed in C17-managed raw storage;
 the existing encoder BLAS handle/queue are borrowed until checked matrix close.
 Partial descriptor/preference/handle closes retain exact handles. Queue users
-retire before close. Encoder allocation/BLAS/stream and final root retirement
-remain transitional; a destructor abort is not completed recovery.
+retire before close. Encoder allocation/BLAS/stream use the C17 resource owner. Final parent-root
+retirement remains transitional; a destructor abort is not completed recovery.
 
 The selected caller had empty database/default workspace options and explicitly
 ignored environment tuning. Those unreached machinery paths are not imported.
@@ -3558,3 +3558,29 @@ names are borrowed during the callback, with enabled trace-time metadata lookups
 rather than C++ string ownership in cached numerical plans. Default execution
 adds no observer. CPU fake-SDK selection/lifetime tests do not qualify actual
 library numerical results, GPU failures or performance.
+
+
+## C17 vision launch geometry and borrowed HIP leaves — October 16, 2026
+
+`qwen_vision_launch.h` owns integer flat/norm grids and Softmax specialization
+selection. Flat launches preserve256 threads; norm launches preserve one block
+per row; Softmax preserves16 heads per tile row and Values4/8/16/32 at lengths
+up to1024/2048/4096/8192, then Values0 streaming. Zero/unsigned-overflow inputs
+refuse without changing the output plan. Existing bounded RGB patch geometry
+remains even in both dimensions with at most65536 patches.
+
+`hip_qwen_vision_kernels.h` borrows device spans and stream through nine C ABI
+enqueue leaves. BF16 spans use opaque pointers at the C boundary and the
+original HIP BF16 type inside kernels. Callers retain all extents and resource
+lifetimes until completion. A true return means binding accepted and enqueued;
+it does not mean queue completion or successful device execution. A null stream
+retains HIP default-stream meaning. Leaves do not allocate, drain, query the
+last error or execute a CPU numerical fallback. Encoder's existing final error
+query and C17 resource completion remain the completion boundary.
+
+Original Round and nine GPU kernel bodies live under `kernels/hip/qwen_vision`.
+They compile beside the original encoder under the same O2 options, not under
+the text target's O3/fast-math options. The C++ error projection owns no policy
+or storage. CPU enqueue fixtures shadow only GPU definitions and record actual
+leaf arguments; they are not numerical or vision-quality evidence. Final
+original-model/GPU qualification remains an E acceptance gate.
