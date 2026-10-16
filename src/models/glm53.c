@@ -166,12 +166,15 @@ lie_status lie_glm53_model_admit(lie_gguf_catalog **catalog, lie_glm53_model **o
     *out = m;
     return LIE_OK;
 }
-void lie_glm53_model_close(lie_glm53_model **p) {
-    if (!p || !*p) return;
+lie_status lie_glm53_model_close_checked(lie_glm53_model **p,lie_error *error) {
+    if (!p || !*p) return LIE_OK;
     lie_glm53_model *m = *p;
-    *p = NULL;
-    lie_gguf_catalog_close(&m->catalog);
-    free(m);
+    lie_status status=lie_gguf_catalog_close_checked(&m->catalog,error);
+    if(status!=LIE_OK)return status;
+    free(m);*p=NULL;return LIE_OK;
+}
+void lie_glm53_model_close(lie_glm53_model **p) {
+    if(lie_glm53_model_close_checked(p,NULL)!=LIE_OK)abort();
 }
 const lie_glm53_info *lie_glm53_model_info(const lie_glm53_model *m) { return m ? &m->info : NULL; }
 const lie_gguf_catalog *lie_glm53_model_catalog(const lie_glm53_model *m) { return m ? m->catalog : NULL; }

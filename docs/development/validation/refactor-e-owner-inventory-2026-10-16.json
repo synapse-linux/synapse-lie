@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "c9ee4ef5f9418f9a93d230b6b8382f6335ea3211",
+  "source_baseline": "cc8f9f905a4fac33dc880e150f03ec5b9433f3d8",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -29,12 +29,12 @@
       "role": "Qwen loaded model and weights",
       "path": "adapters/gufo.cpp",
       "sha256": "34cdceb82af712e7d9cff17d5bbfc755f3df63b291a857ceca51efbe1e5c8426",
-      "current_owner": "Transitional shared Runtime and qfn::Model",
+      "current_owner": "Transitional shared Runtime/qfn::Model and C++ parser/metadata; C17 mapped-file/upload/read-staging owners",
       "roadmap_items": [
         "0.1",
         "6.2"
       ],
-      "remaining": "Selected construction retains partial n-gram/model/device/executor/native-session roots; C17 owns WeightUpload and checked row-reader/stage retirement. Replace outer shared Runtime/Model, mapped GgufReader/parser/weight metadata and forward orchestration. GgufReader destructor/move still ignore munmap/close and single/split creation still uses local roots; retire legacy convenience constructors and qualify hardware failure paths.",
+      "remaining": "Selected single/split mapped-reader and model/device/executor/native-session construction retain partial roots. Shared C17 owns FD/map and checked close. Replace outer Runtime/Model, C++ GGUF parser/metadata and forward orchestration; secondary C17 GGUF file/weight-source cleanup and vision Impl construction remain. Retire legacy convenience/move wrappers and qualify hardware failure paths.",
       "resource_contract": {
         "path": "include/lie/gpu_resources.h",
         "sha256": "f70bf755ddcacbbeb02e5d99fc387a5546bf87ea418d38311b2e673b657b2879",
@@ -65,11 +65,19 @@
         "implementation_sha256": "293060e6d5e74625c01a54fc114bf8152fc07fc1a740d982c85a629e32e77eec",
         "preparation_receipt": "docs/development/validation/refactor-reader-retirement-preparation-2026-10-16.json",
         "GPU_qualified": false
+      },
+      "mapping_contract": {
+        "path": "include/lie/file_mapping.h",
+        "sha256": "12cfd10b705470d14f9e0a2c893a502a9f778852d93cd1d02ef2adc12b01e5e2",
+        "implementation_path": "src/file_mapping.c",
+        "implementation_sha256": "1e7375012747f25208677df31d660b11e7cf11659bfffe994e27fb7bdb5d0e3a",
+        "preparation_receipt": "docs/development/validation/refactor-file-mapping-preparation-2026-10-16.json",
+        "GPU_qualified": false
       }
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r46-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r48-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "sha256": "791ec01fdbb8dc05491524b0d7a59d895bd9d2c0af8b2c659bee1b8f7790b146",
       "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
@@ -110,7 +118,7 @@
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r46-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r48-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "sha256": "567e41519216e83156108200aebe2557d8a5197303c7f02f4793364e4f318e59",
       "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [
@@ -288,7 +296,7 @@
         "0b.1",
         "6.2"
       ],
-      "remaining": "Checked C17 release cursor retains failed GPU/context/session/admission and caller-stack roots. Move remaining GPU resource-list/registration host records out of C++ and qualify actual GPU failures/selected alternatives; preserve shared prefill/decode/MTP/matrix owners.",
+      "remaining": "Session/model admission and checked retirement now retain catalog/payload parents through shared C17 mapped-file close, after GPU consumers retire. Remaining GPU buffer-list/registration host metadata is C++; final common model/session ownership and actual hardware fault qualification stay open.",
       "checked_release_contract": {
         "path": "include/lie/release_plan.h",
         "sha256": "ab85d627ac776d22c193b0d8b973a4b1da8397baefb8b7302cbc0ea17e46009d",

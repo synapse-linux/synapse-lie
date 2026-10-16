@@ -48,3 +48,5 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   include/lie/row_reader.h include/lie/row_stage.h src/row_reader.c src/row_stage.c
   adapters/gufo_ngram.hpp adapters/gufo-state/reader-retirement-owned-edits.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/file_mapping.h src/file_mapping.c cmake/file-mapping.cmake adapters/gufo-state/file-mapping-owned-edits.json third_party/gufo/file-mapping-port.json src/gguf.c cmake/model-storage.cmake)

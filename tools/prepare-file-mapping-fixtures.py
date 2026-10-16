@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Extract selected reader sources for CPU temporary-file ownership fixtures."""
+import argparse,json
+from pathlib import Path
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+root=Path(__file__).resolve().parents[1]
+for e in json.loads((root/'adapters/gufo-state/file-mapping-owned-edits.json').read_text())['edits']:
+ if e['path'] in ['src/core/gguf_reader.hpp','src/core/gguf_reader.cpp']:
+  path=a.output/e['path'];path.parent.mkdir(parents=True,exist_ok=True);path.write_text(e['new'])

@@ -51,7 +51,8 @@ lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
     if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
     lie_status status=lie_glm53_gpu_close(&s->gpu,e);
     if(status!=LIE_OK){s->failed=1;return status;}
-    lie_gguf_payload_close(&s->payload);
+    status=lie_gguf_payload_close_checked(&s->payload,e);
+    if(status!=LIE_OK){s->failed=1;return status;}
     free(s->mtp_step_hidden);
 #if LIE_GLM53_BATCH_PREFILL
     free(s->pending_logits);

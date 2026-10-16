@@ -31,6 +31,9 @@ typedef struct {
  * leaves the input catalog owned by caller and sets *out=NULL. No payload access. */
 lie_status lie_glm53_model_admit(lie_gguf_catalog **catalog, lie_glm53_model **out, lie_error *);
 void lie_glm53_model_close(lie_glm53_model **);
+/* Sessions must retire before the borrowed catalog. Failure retains *model;
+ * after close begins only explicit retirement retry is permitted. */
+lie_status lie_glm53_model_close_checked(lie_glm53_model **,lie_error *);
 const lie_glm53_info *lie_glm53_model_info(const lie_glm53_model *);
 const lie_gguf_catalog *lie_glm53_model_catalog(const lie_glm53_model *);
 const lie_gguf_tensor *lie_glm53_weight(const lie_glm53_model *, uint32_t layer, lie_glm53_role);

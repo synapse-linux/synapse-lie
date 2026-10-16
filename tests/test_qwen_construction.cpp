@@ -33,7 +33,13 @@ struct Resource {
 namespace gufo::core {
 enum class SessionMode {kAutoregressive,kSpeculative};
 struct Region {int file_descriptor=4;};
-struct GgufReader {
+struct GgufReader:Resource {
+    GgufReader():Resource("mapped-reader"){}
+    static bool LieOpenFile(const std::string&,std::shared_ptr<GgufReader>* out,std::string* e) {
+        *out=std::make_shared<GgufReader>();
+        if(fault=="reader"){if(e)*e=fault;return false;}
+        return true;
+    }
     std::vector<Region> regions{{}};
     static std::shared_ptr<GgufReader> OpenFile(const std::string&,std::string *e) {
         if(fault=="reader"){if(e)*e=fault;return nullptr;}
@@ -204,6 +210,10 @@ int main() {
         }
         if(fault=="ngram") {
             close_fault="ngram";assert(lie_model_close(&m,&e)==LIE_BACKEND_FAILED&&m);
+            close_fault.clear();
+        }
+        if(fault=="reader") {
+            close_fault="mapped-reader";assert(lie_model_close(&m,&e)==LIE_BACKEND_FAILED&&m);
             close_fault.clear();
         }
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources&&!scope_depth);

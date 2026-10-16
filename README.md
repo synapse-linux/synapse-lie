@@ -882,3 +882,10 @@ row-reader/stage close. Failed joins or releases retain storage for explicit
 retry, including partial admission; legacy void destroys remain fail-fast.
 Synthetic BF16/IQ4_NL byte-oracle and lifetime tests cover this boundary.
 Mapped GGUF/model/session ownership and phase-end GPU qualification remain open.
+
+Qwen mapped readers and GLM catalog/payload resources now share a C17 read-only
+file-mapping owner. Selected Qwen single/split creation and GLM admission retain
+partial parents; failed unmap/close stays visible and checked retirement can
+resume. Open flags, parser/tensor views and numerical dispatch are preserved.
+Final C17 metadata/parser/model/session ownership and vision construction remain
+open. CPU temporary-file and sanitizer checks are not GPU/model qualification.

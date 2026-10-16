@@ -19222,3 +19222,47 @@ have unchecked close paths, alongside final model/session/forward ownership,
 delegation/build retirement and phase-end hardware qualification. No GPU run,
 performance claim or develop merge.
 [Preparation receipt](development/validation/refactor-reader-retirement-preparation-2026-10-16.json).
+
+## Phase E — shared read-only mapping ownership, 2026-10-16
+
+Qwen mapped GGUF readers and GLM catalog/payload resources now share one C17
+file-mapping owner. It preserves Qwen O_RDONLY/sequential advice and GLM
+NOATIME/NOFOLLOW/NONBLOCK and duplicate-descriptor semantics. Failed munmap
+retains the address and FD; failed Linux descriptor close cannot retry a reused
+number. No payload read, prefault, conversion or arithmetic was added. Selected
+Qwen single/split creation pins partial readers before allocation/parse failures;
+model release closes mapped readers after GPU and PLE consumers. Normal vision
+encoder close also checks its mapped reader. GLM admission retains its temporary
+catalog in the model, and model/session close propagates catalog/payload failures
+before releasing host parents. The existing failed latch prevents new inference.
+
+The existing GGUF parser test exposed a real NULL-on-refusal regression in the
+first draft. Factories now perform checked cleanup once: a normal refusal still
+returns NULL, while blocked cleanup returns a partial owner with both errors.
+The failed test and earlier successful-but-superseded r47 builds are preserved;
+current-source validation uses fresh r48 artifacts. This was not fixed by
+weakening the old test. Initial fixture compilation errors remain recorded.
+
+Seventeen focused CPU checks and seventeen ASan/UBSan checks pass, LSan disabled
+under ptrace. Cases cover actual selected single/split readers (starting at
+both shards), incomplete/malformed input, real temporary-file mmap/FD faults,
+FD-number reuse, callback reentry, actual GLM session/model retirement and
+recording-child MTP/graph cleanup. Existing GGUF truncated-prefix/identity tests
+and BF16/IQ4_NL row byte oracles remain green. No original weights, numerical
+model forward or GPU access are involved. Source audit proves unchanged Qwen
+parse/getters/split validation and forward/control, vision numerical/allocation
+code, GLM binder/session-open/executor hot paths, and the secondary C17 GGUF file
+implementation. All143 unaffected existing HIP/GLM paths remain byte-identical.
+
+Final C17 metadata/parser/model/session/forward ownership, secondary GGUF
+file/weight-source cleanup and vision Impl/Prepare construction are still open,
+with GLM C++ resource-list metadata, delegation/build retirement and hardware
+qualification. No new performance claim, GPU window or develop merge. F and
+historical N2 causality stay deferred. Provider r48 and four Qwen/GLM bench/server
+products pass, with251 bound hashes, the selected GLM profile,68 protected
+pending paths and both protected historical binaries verified. All four clients
+link one C17 mapping implementation; the actual Qwen reader object contains no
+direct OS open/mmap/madvise/munmap/close call, and the engine calls retained
+reader open/close. Final accepted build peak CPU84.875 C below95 C; preserved
+earlier attempts also stayed below95 C. This does not close E.
+[Preparation receipt](development/validation/refactor-file-mapping-preparation-2026-10-16.json).

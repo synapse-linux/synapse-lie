@@ -1020,6 +1020,7 @@ if(BUILD_TESTING)
   set_source_files_properties("${LIE_ROOT}/tests/glm53_session_lifetime.c"
     PROPERTIES COMPILE_OPTIONS "-Wno-unused-parameter")
   target_link_libraries(test_glm53_session_lifetime PRIVATE lie_glm53 Threads::Threads m)
+  target_link_options(test_glm53_session_lifetime PRIVATE -Wl,--wrap=munmap,--wrap=close)
   target_compile_definitions(test_glm53_session_lifetime PRIVATE
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
@@ -1072,6 +1073,20 @@ if(BUILD_TESTING)
     LIE_GLM53_MTP_PRIME_NORMS=$<BOOL:${LIE_GLM53_MTP_PRIME_NORMS}>
     LIE_GLM53_MTP_VERIFY_BATCH_HEAD=$<BOOL:${LIE_GLM53_MTP_VERIFY_BATCH_HEAD}>)
   add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)
+  # Exercise the same retained-admission/retirement code with MTP enabled on
+  # CPU recording children; no model arithmetic or HIP target is involved.
+  get_target_property(glm_mapping_mtp_sources test_glm53_executor_contract SOURCES)
+  get_target_property(glm_mapping_mtp_defines test_glm53_executor_contract COMPILE_DEFINITIONS)
+  list(FILTER glm_mapping_mtp_defines EXCLUDE REGEX "^LIE_GLM53_(MTP|BATCH_PREFILL)=")
+  add_executable(test_glm53_mapping_mtp_contract ${glm_mapping_mtp_sources})
+  target_include_directories(test_glm53_mapping_mtp_contract PRIVATE "${LIE_ROOT}/include")
+  target_compile_definitions(test_glm53_mapping_mtp_contract PRIVATE
+    ${glm_mapping_mtp_defines} LIE_GLM53_MTP=1 LIE_GLM53_BATCH_PREFILL=1)
+  target_link_libraries(test_glm53_mapping_mtp_contract PRIVATE Threads::Threads m)
+  target_link_options(test_glm53_mapping_mtp_contract PRIVATE -Wl,--wrap=sigaltstack)
+  add_test(NAME glm53_mapping_mtp_retirement_contract COMMAND test_glm53_mapping_mtp_contract)
+  unset(glm_mapping_mtp_sources)
+  unset(glm_mapping_mtp_defines)
   if(TARGET lie_core)
     get_target_property(glm_contract_sources test_glm53_executor_contract SOURCES)
     list(REMOVE_ITEM glm_contract_sources "${LIE_ROOT}/tests/glm53_executor_contract.c")

@@ -987,13 +987,29 @@ focused checks, original-model qualification and merge status remain distinct.
   checked n-gram hooks and both clients link one canonical C17 reader/stage
   close. Hardware qualification is separate. Legacy convenience construction/void destroys
   remain transitional until their remaining callers/dependencies are removed.
-  Mapped `GgufReader` is still C++: its destructor and move assignment ignore
-  munmap/close errors, and single/split-file construction uses local owning
-  roots. These mapped-reader/parser/metadata lifetimes and final C17 model/
-  session/forward ownership remain open under this same6.2 item.
-  C17 GGUF catalog/payload/file void close in `src/gguf.c` also retains unchecked
-  munmap/close paths; GLM session close reaches payload_close. Consolidate checked
-  mapped GGUF ownership for both models before claiming final reader retirement.
+  Mapped OS resources now use one shared C17 file-mapping owner. Selected Qwen
+  single/split creation pins partial reader trees before mapping or throwing
+  metadata work; model close retires them after GPU/PLE consumers. GLM admission
+  pins its temporary catalog, and model/session close propagates catalog/payload
+  failure before destroying host parents. Failed unmap retains address/FD;
+  Linux descriptor close relinquishes its number once, so retry cannot close a
+  reused number. Open flags, parsers/tensor views, split validation and hot
+  numerical/dispatch code are preserved. Seventeen normal/seventeen ASan/UBSan
+  CPU checks pass. The existing GGUF symlink-refusal test caught a real draft
+  regression: checked cleanup now preserves NULL-on-refusal unless cleanup
+  itself blocks, in which case the partial owner and both errors survive.
+  Failed checks and superseded r47 artifacts remain retained; current build
+  validation uses r48. Provider r48 and four Qwen/GLM bench/server products pass;
+  all four clients link one canonical C17 mapping owner. Actual engine/reader
+  symbols prove that the selected retained path reaches it. No GPU/performance
+  qualification is inferred.
+  `GgufReader` metadata/parser remains C++, with fail-fast legacy convenience/
+  move wrappers; final C17 parser/model/session/forward ownership is still open.
+  The secondary C17 GGUF file and weight-source void cleanup remains unchecked.
+  Vision Impl construction still uses a legacy convenience reader factory;
+  normal encoder close is checked, but failed construction/Prepare ownership
+  and session validity before mutable restore remain under6.3.
+  [Shared mapping preparation receipt](validation/refactor-file-mapping-preparation-2026-10-16.json).
   [Reader retirement preparation receipt](validation/refactor-reader-retirement-preparation-2026-10-16.json).
   [Weight-upload preparation receipt](validation/refactor-weight-upload-preparation-2026-10-16.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation

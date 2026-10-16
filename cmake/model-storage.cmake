@@ -3,6 +3,7 @@
 include_guard(GLOBAL)
 get_filename_component(lie_storage_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 find_package(Threads REQUIRED)
+include("${CMAKE_CURRENT_LIST_DIR}/file-mapping.cmake")
 add_library(lie_row_gather STATIC
   "${lie_storage_root}/src/row_gather.c"
   "${lie_storage_root}/src/row_read.c")
@@ -19,5 +20,5 @@ foreach(target IN ITEMS lie_row_gather lie_weights lie_gguf)
   target_compile_features(${target} PUBLIC c_std_17)
 endforeach()
 target_link_libraries(lie_weights PUBLIC lie_row_gather Threads::Threads)
-target_link_libraries(lie_gguf PUBLIC lie_weights)
+target_link_libraries(lie_gguf PUBLIC lie_weights lie_file_mapping)
 unset(lie_storage_root)

@@ -3648,3 +3648,25 @@ it after Executor retires PLE consumers. Legacy void destroys and convenience
 Open cannot return a retained root and therefore fail fast on retirement error.
 Final C17 mapped-model/session ownership and hardware fault qualification remain
 open; CPU temporary-file tests are not original-weight inference.
+
+`lie/file_mapping.h` owns a read-only descriptor and optional MAP_PRIVATE view
+for both model compositions. It preserves caller open flags, duplicates with
+F_DUPFD_CLOEXEC, and applies sequential advice only when explicitly requested.
+It performs no payload read, prefault, conversion or model checksum. Mutations
+and close require exclusive access, preserving cross-thread compatibility;
+borrowed immutable views must stop before retirement begins. A failed unmap
+keeps its address/FD; a failed Linux close relinquishes its numeric FD once.
+Retry never reopens/remaps. View access is refused once close begins.
+
+Selected Qwen single/split factories publish their reader tree before mapping
+or throwing descriptor construction; model close retires these readers after
+all GPU/PLE consumers. Its C++ metadata/parser wrapper remains transitional.
+GLM model admission retains its temporary catalog in the model. Checked model/
+session close propagates catalog/payload failure before destroying host parents;
+failed model close uses the existing failed latch to refuse new inference.
+C17 catalog/payload open performs one checked cleanup on refusal: normal failure
+keeps the previous NULL-output behavior. If cleanup blocks, it returns the
+partial output and preserves both errors. Callers must close any non-null failed
+output. Legacy void destroys/convenience/move operations are fail-fast wrappers;
+they are not the selected retained-construction contract. No executor ABI,
+metadata/tensor layout, numerical identity or GPU dispatch option changes.
