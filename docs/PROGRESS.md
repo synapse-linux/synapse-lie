@@ -19358,3 +19358,35 @@ session/forward ownership, remaining vision/state/template/sampling consumers,
 secondary file close propagation, legacy wrapper/dependency retirement and final
 phase-E hardware/client/authoritative Q2 qualification remain. E is open; F and
 historical N2 analysis remain deferred. No GPU/performance claim or E merge.
+
+### Phase E: C17 original Qwen configuration and layer catalogue (October17)
+
+`qwen_gguf_config.c` now owns original GGUF inference-configuration parsing;
+`qwen_gguf_catalog.c` owns tensor-role validation and the allocated48-layer
+trunk/one-block MTP catalogue. All41 configuration fields, accepted formats,
+padded expert geometry, PLE binding, optional embedding/output alias and the
+predictor-before-context-growth order retain the selected original behavior.
+The private model receives borrowed views. Failed binding exposes no usable
+catalogue and keeps any allocated parent closable; close never reads payloads.
+
+Twenty-five focused CPU and25 ASan/UBSan checks pass, including independent
+reference/candidate oracles on129 metadata cases, three complete48-layer sparse
+catalogues plus MTP, missing/invalid tensor bindings, both allocation failures
+and move transfers. Sparse files have no original weights or payload reads;
+these are loader/ownership checks, not inference. LSan is disabled under ptrace.
+Initial fixture compilation and preparation/audit failures remain in evidence.
+
+Provider r52 and all four Qwen/GLM bench/server builds pass. Actual config and
+weights objects reference the C17 catalogue; each Qwen product links one copy.
+All278 dispatch-file hashes, the GLM profile,68 protected other-owner paths and
+both historical protected binaries verify. The source audit preserves536 other
+provider files and145 HIP/GLM files. Peak observed CPU87.625 C stayed below95 C.
+The [catalogue preparation receipt](development/validation/refactor-qwen-catalog-preparation-2026-10-17.json)
+records this accepted implementation increment.
+
+E remains open. Outer Runtime/Model/Session and layer-forward orchestration,
+private C++ view projections, remaining vision/state/text/sampling consumers,
+GLM registration metadata, secondary close propagation and legacy dependency
+retirement still require work. Projection/whole-model cost is unmeasured;
+final hardware/client/Q2 reference qualification follows complete E implementation.
+No algorithm change, GPU run, throughput claim or E merge; F remains deferred.

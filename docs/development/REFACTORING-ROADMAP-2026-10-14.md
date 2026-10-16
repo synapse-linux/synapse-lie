@@ -1067,6 +1067,20 @@ focused checks, original-model qualification and merge status remain distinct.
   fail-fast wrappers or6.2/E. Vision construction/Prepare, text/state/sampling
   consumers, secondary file cleanup and final dependency/hardware gates remain.
   [Reader-root preparation receipt](validation/refactor-gguf-reader-root-preparation-2026-10-17.json).
+  October17 catalogue continuation: original Qwen GGUF configuration parsing
+  and tensor-role binding now belong to C17, including the48-layer trunk,
+  PLE and MTP sidecar. All41 configuration fields retain the selected behavior;
+  the loader still binds the predictor before growing trunk context. Catalogue
+  partial roots are retained and closable; private C++ consumers project borrowed
+  views. Independent CPU oracles compare the retained parser/binder against C17
+  on129 metadata cases and three full sparse-file catalogues plus MTP, invalid
+  required tensor names/shapes/types, allocation failures and move transfer.
+  No original payload or CPU/GPU model forward is used. This closes catalogue
+  planning ownership only: outer Model/Session/layer-forward, transitional view
+  projection cost, vision/state/text/sampling and final qualification remain.
+  Algorithms, numerical dispatch and reactive policy are unchanged. E remains
+  open, F deferred; no E merge or performance claim.
+  [Catalogue preparation receipt](validation/refactor-qwen-catalog-preparation-2026-10-17.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

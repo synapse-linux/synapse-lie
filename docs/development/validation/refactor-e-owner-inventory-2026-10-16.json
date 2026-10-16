@@ -29,7 +29,7 @@
       "role": "Qwen loaded model and weights",
       "path": "adapters/gufo.cpp",
       "sha256": "cecf47e2bd48d3a4bc0ab7ede1327252c771f3e06577bea0c2a75abb7a0479d1",
-      "current_owner": "Transitional Runtime/qfn::Model; C17 reader/shard/mapping/metadata/tensor/upload/read-staging owners",
+      "current_owner": "Transitional Runtime/qfn::Model; C17 GGUF configuration/layer catalogue and reader/shard/mapping/metadata/tensor/upload/read-staging owners",
       "roadmap_items": [
         "0.1",
         "6.2"
@@ -99,6 +99,15 @@
         "implementation_sha256": "44922e165ad36b8c20b3e28e8aa60f4b38a93d289d8438ded28a6ce8ccb90ff4",
         "preparation_receipt": "docs/development/validation/refactor-gguf-reader-root-preparation-2026-10-17.json",
         "GPU_qualified": false
+      },
+      "catalogue_contract": {
+        "path": "include/lie/qwen_gguf_catalog.h",
+        "sha256": "548c46853511d6f5faab8350549ee30308a10a9e02cafd6694c24b89406c7f6f",
+        "implementation_path": "src/models/qwen_gguf_catalog.c",
+        "implementation_sha256": "04940b22e7834e01c66b5a49eed82546b671c186923b3712c35320eb201e6601",
+        "preparation_receipt": "docs/development/validation/refactor-qwen-catalog-preparation-2026-10-17.json",
+        "GPU_qualified": false,
+        "remaining": "Private C++ tensor/layer projections are transitional; outer Model/Session/layer-forward takeover and final performance qualification remain open."
       }
     },
     {

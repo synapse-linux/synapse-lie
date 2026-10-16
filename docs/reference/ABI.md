@@ -3729,3 +3729,24 @@ payload bytes, allocator overhead and OS page tables are excluded. Query outside
 mutation. Metadata partial index/entry allocations are counted individually;
 shared unsigned scalar projections preserve prior conversions and leave output
 untouched on refusal. No kernel, dtype, execution algorithm or GPU dispatch change.
+
+### Original Qwen GGUF configuration and catalogue
+
+`qwen_gguf_config.h` and `qwen_gguf_catalog.h` are internal C17 loader contracts.
+Configuration parsing preserves the selected original 41 fields, metadata
+defaults/guards and MTP compatibility rules. Failed parsing leaves the caller's
+configuration unchanged. The catalogue owns host descriptors only; tensor data
+and names borrow a ready GGUF reader. That reader must outlive all view use.
+No tensor payload is decoded or copied by binding.
+
+Bind requires an empty output handle. After root allocation, even failed
+construction publishes a closable partial handle. Partial catalogues expose no
+info/layer views. Close frees host bookkeeping without inspecting mappings and
+nulls the handle. Allocation failure before root creation leaves it null.
+Owned bytes exclude borrowed payloads. Mutations require exclusive access.
+
+The private C++ bridge is move-only and transfers its borrowed range with its
+opaque catalogue owner. Tensor/layer projection remains transitional C++;
+its cost is unmeasured and final layer-forward takeover remains open. The
+cold loader grows context only after predictor compatibility/binding, as before.
+This does not change public model/session ABI or qualify hardware inference.

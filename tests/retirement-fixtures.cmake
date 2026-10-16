@@ -26,7 +26,7 @@ unset(lie_gpu_prefix)
 unset(lie_gpu_cut)
 
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-  adapters/gufo.cpp adapters/gufo-state/checked-roots-owned-edits.json adapters/gufo-state/reader-retirement-owned-edits.json adapters/gufo-state/file-mapping-owned-edits.json)
+  adapters/gufo.cpp adapters/gufo-state/checked-roots-owned-edits.json adapters/gufo-state/reader-retirement-owned-edits.json adapters/gufo-state/file-mapping-owned-edits.json adapters/gufo-state/qwen-catalog-owned-edits.json)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare-release-fixtures.py"
   --output "${CMAKE_CURRENT_BINARY_DIR}/generated-test" RESULT_VARIABLE lie_release_fixture_result)
@@ -42,7 +42,7 @@ target_link_libraries(test-qwen-root-retirement PRIVATE lie_release_plan)
 add_test(NAME qwen-actual-published-root-retirement COMMAND test-qwen-root-retirement)
 unset(lie_release_fixture_result)
 
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS adapters/gufo-state/construction-owned-edits.json adapters/gufo-state/reader-retirement-owned-edits.json adapters/gufo-state/file-mapping-owned-edits.json)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS adapters/gufo-state/construction-owned-edits.json adapters/gufo-state/reader-retirement-owned-edits.json adapters/gufo-state/file-mapping-owned-edits.json adapters/gufo-state/qwen-catalog-owned-edits.json)
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare-construction-fixtures.py"
   --output "${CMAKE_CURRENT_BINARY_DIR}/generated-test" RESULT_VARIABLE lie_construction_fixture_result)
 if(NOT lie_construction_fixture_result EQUAL 0)

@@ -890,6 +890,8 @@ resume. Open flags, parser/tensor views and numerical dispatch are preserved.
 Decoded Qwen metadata and tensor descriptors now belong to C17, with borrowed
 views retained by the single/split reader. The core shares encoded block
 geometry between Qwen and GLM. The mapped reader/shard tree is also C17-owned; its private C++ facade holds
-one opaque pointer. Final model/session ownership and vision construction
+one opaque pointer. Original Qwen GGUF configuration validation and the
+48-layer/MTP tensor-role catalogue are owned by C17; the private C++ model
+receives borrowed views. Final model/session ownership and vision construction
 remain open. CPU temporary-file and sanitizer checks are not
 GPU/model qualification.

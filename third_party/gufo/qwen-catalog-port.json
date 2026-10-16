@@ -1,0 +1,11 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "repository": "https://github.com/gufo-org/gufo",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "first_party_baseline": "360ae461",
+  "reference": "Selected r51 original qwen4exp config.cpp and weights.cpp including original Q2 padding, PLE and MTP sidecar bindings",
+  "owned": ["include/lie/qwen_gguf_config.h", "include/lie/qwen_gguf_catalog.h", "src/models/qwen_gguf_config.c", "src/models/qwen_gguf_catalog.c"],
+  "preserved": ["All 41 inference configuration fields and legacy rope metadata guards", "Original accepted tensor types, logical/physical shapes and optional output embedding alias", "48-layer topology, PLE table binding and one-block MTP sidecar matching", "Cold-loader context growth occurs after predictor binding", "Model arithmetic, kernels, numerical dispatch and reactive policy"],
+  "changes": ["C17 owns configuration parsing, tensor-role validation and allocated layer catalogue", "Private C++ facade projects borrowed tensor views without decoding payloads", "Partial catalogue roots remain closable on allocation or binding failure"],
+  "qualification": "Synthetic sparse-file CPU compatibility and sanitizer fixtures only until final phase-E hardware/client acceptance. No original-weight CPU forward, GPU qualification, quality or throughput claim."
+}

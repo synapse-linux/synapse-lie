@@ -62,6 +62,7 @@ struct ModelOptions {
 };
 struct ModelWeights {
     Config config;
+    void LieGrowContext(unsigned requested){config.context_length=std::max(config.context_length,requested);}
     struct {unsigned shard=0,file_offset=0,rows=1,type=0;} ple_table;
     static std::optional<ModelWeights> Bind(const GgufReader&,std::string *e) {
         if(fault=="bind"){if(e)*e=fault;return {};}
