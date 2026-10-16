@@ -18639,3 +18639,15 @@ provider retirement and final numerical/feature/authoritative Q2 gates. The two
 initial local extraction failures are also preserved: enum IDs live behind a
 redirect header, and the actual trait count is23. Neither started a provider
 build or GPU workload. [Receipt](development/validation/refactor-quantized-support-preparation-2026-10-16.json).
+
+
+## 2026-10-16: further superseded build cleanup
+
+Removed2648 regenerable object/dependency files from thirteen stopped
+superseded owned build directories, reclaiming310.05 MiB
+of allocated storage. The historical approximately1570 PP benchmark and current
+Qwen/GLM bench/server hashes are unchanged. All executables, static libraries,
+source overlays, receipts, failures and canonical evidence remain; current
+provider r29, host/sanitizer builds and other worktrees are untouched. No GPU
+work or benchmark ran. E remains open.
+[Receipt](development/validation/refactor-build-cleanup-unused-2026-10-16.json).

@@ -1,0 +1,33 @@
+{
+  "schema": "synapse-lie.refactor-build-cleanup.v1",
+  "scope": "Regenerable objects from thirteen stopped superseded owned builds; historical and current builds protected",
+  "result": {
+    "completed": true,
+    "removed_files": 2648,
+    "allocated_bytes_reclaimed": 325111808,
+    "protected_binary_hashes_unchanged": true,
+    "other_build_files_unchanged": true,
+    "preserved": "All executables, static libraries, source overlays, receipts and evidence; active host/sanitizer/latest builds untouched",
+    "disk_free_after": 68766912512,
+    "gpu_execution": false
+  },
+  "supervisor": {
+    "argv": [
+      "python3",
+      "/tmp/lie-build-cleanup-unused-20261016.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 43.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 49.875
+    },
+    "elapsed_s": 2.125450291670859
+  },
+  "inventory_path": "evidence/refactor-build-cleanup-unused-20261016/inventory.json",
+  "inventory_sha256": "1febf24c61279645179bb2bad13d8d6bd471718e5044d2c790aeffd17497ee2f",
+  "phase_e_status": "Open; cleanup does not close implementation or GPU qualification"
+}
