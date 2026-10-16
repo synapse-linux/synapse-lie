@@ -57,7 +57,8 @@ struct lie_row_reader {
     uint64_t instance, generation;
     int fd, wake_fd;
     size_t scratch_bytes, cache_count, base_owned_bytes;
-    unsigned started;
+    unsigned started, joined;
+    bool close_busy;
     bool closing, mutex_ready, wake_ready, done_ready;
     pthread_mutex_t mutex;
     pthread_cond_t wake, done;
@@ -263,9 +264,28 @@ static void release_request(request *q) {
     q->jobs = NULL;
     q->copies = NULL;
 }
-void lie_row_reader_destroy(lie_row_reader *r) {
-    if (!r)
-        return;
+static lie_row_status close_error(lie_row_reader *r, int code, int *out) {
+    r->close_busy = false;
+    if (out)
+        *out = code;
+    return LIE_ROW_IO;
+}
+static int close_descriptor(int *fd) {
+    if (*fd < 0)
+        return 0;
+    int owned = *fd;
+    *fd = -1; /* Linux close relinquishes its number even when it reports error. */
+    return close(owned) ? errno : 0;
+}
+lie_row_status lie_row_reader_close(lie_row_reader **owner, int *io_errno) {
+    if (io_errno)
+        *io_errno = 0;
+    if (!owner || !*owner)
+        return LIE_ROW_OK;
+    lie_row_reader *r = *owner;
+    if (r->close_busy)
+        return LIE_ROW_INVALID;
+    r->close_busy = true;
     if (r->mutex_ready) {
         pthread_mutex_lock(&r->mutex);
         r->closing = true;
@@ -280,9 +300,38 @@ void lie_row_reader_destroy(lie_row_reader *r) {
         if (r->wake_ready)
             pthread_cond_broadcast(&r->wake);
         pthread_mutex_unlock(&r->mutex);
+    } else
+        r->closing = true; /* Partial create may fail before mutex initialization. */
+    while (r->joined < r->started) {
+        int code = pthread_join(r->workers[r->joined].thread, NULL);
+        if (code)
+            return close_error(r, code, io_errno);
+        ++r->joined;
     }
-    for (unsigned i = 0; i < r->started; ++i)
-        pthread_join(r->workers[i].thread, NULL);
+    int code = close_descriptor(&r->fd);
+    if (code)
+        return close_error(r, code, io_errno);
+    code = close_descriptor(&r->wake_fd);
+    if (code)
+        return close_error(r, code, io_errno);
+    if (r->done_ready) {
+        code = pthread_cond_destroy(&r->done);
+        if (code)
+            return close_error(r, code, io_errno);
+        r->done_ready = false;
+    }
+    if (r->wake_ready) {
+        code = pthread_cond_destroy(&r->wake);
+        if (code)
+            return close_error(r, code, io_errno);
+        r->wake_ready = false;
+    }
+    if (r->mutex_ready) {
+        code = pthread_mutex_destroy(&r->mutex);
+        if (code)
+            return close_error(r, code, io_errno);
+        r->mutex_ready = false;
+    }
     if (r->workers)
         for (unsigned i = 0; i < r->info.readers; ++i)
             free(r->workers[i].scratch);
@@ -291,17 +340,19 @@ void lie_row_reader_destroy(lie_row_reader *r) {
     free(r->workers);
     free(r->cache);
     free(r->entries);
-    if (r->fd >= 0)
-        close(r->fd);
-    if (r->wake_fd >= 0)
-        close(r->wake_fd);
-    if (r->done_ready)
-        pthread_cond_destroy(&r->done);
-    if (r->wake_ready)
-        pthread_cond_destroy(&r->wake);
-    if (r->mutex_ready)
-        pthread_mutex_destroy(&r->mutex);
     free(r);
+    *owner = NULL;
+    return LIE_ROW_OK;
+}
+void lie_row_reader_destroy(lie_row_reader *r) {
+    if (lie_row_reader_close(&r, NULL) != LIE_ROW_OK)
+        abort();
+}
+static lie_row_status failed_creation(lie_row_reader *r, lie_row_reader **out,
+                                      lie_row_status cause) {
+    if (lie_row_reader_close(&r, NULL) != LIE_ROW_OK)
+        *out = r;
+    return cause;
 }
 lie_row_status lie_row_reader_create(const lie_row_reader_options *o, lie_row_reader **out) {
     size_t row_bytes;
@@ -347,8 +398,7 @@ lie_row_status lie_row_reader_create(const lie_row_reader_options *o, lie_row_re
     if (r->fd < 0 && o->io != LIE_ROW_DIRECT_REQUIRED)
         r->fd = open(path, O_RDONLY | O_CLOEXEC);
     if (r->fd < 0) {
-        lie_row_reader_destroy(r);
-        return LIE_ROW_IO;
+        return failed_creation(r, out, LIE_ROW_IO);
     }
 #if LIE_ROW_RANDOM_ACCESS
     /* Hashed rows are scattered even when each gather is sorted. Advise only
@@ -394,8 +444,7 @@ lie_row_status lie_row_reader_create(const lie_row_reader_options *o, lie_row_re
     *out = r;
     return LIE_ROW_OK;
 limit:
-    lie_row_reader_destroy(r);
-    return LIE_ROW_LIMIT;
+    return failed_creation(r, out, LIE_ROW_LIMIT);
 }
 static int compare_jobs(const void *a, const void *b) {
     uint32_t x = ((const row_job *)a)->row, y = ((const row_job *)b)->row;
@@ -404,6 +453,8 @@ static int compare_jobs(const void *a, const void *b) {
 lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, size_t n, float *out,
                                      size_t capacity, lie_row_priority priority, uint64_t tag,
                                      lie_row_ticket *ticket) {
+    if (r && r->closing)
+        return LIE_ROW_CLOSED;
     if (!r || !ticket || (unsigned)priority > LIE_ROW_PREFETCH || n > r->options.max_rows ||
         (n && (!rows || !out)) || n > SIZE_MAX / r->options.elements ||
         n * r->options.elements > capacity || n * r->options.elements > SIZE_MAX / sizeof(float))
@@ -519,6 +570,8 @@ refuse:
 }
 static lie_row_status collect(lie_row_reader *r, lie_row_ticket t, lie_row_completion *out,
                               bool wait) {
+    if (r && r->closing)
+        return LIE_ROW_CLOSED;
     if (!r || !out)
         return LIE_ROW_INVALID;
     pthread_mutex_lock(&r->mutex);
@@ -555,6 +608,8 @@ lie_row_status lie_row_reader_wait(lie_row_reader *r, lie_row_ticket t, lie_row_
     return collect(r, t, out, true);
 }
 lie_row_status lie_row_reader_cancel(lie_row_reader *r, lie_row_ticket t) {
+    if (r && r->closing)
+        return LIE_ROW_CLOSED;
     if (!r)
         return LIE_ROW_INVALID;
     pthread_mutex_lock(&r->mutex);
@@ -577,6 +632,8 @@ lie_row_status lie_row_reader_cancel(lie_row_reader *r, lie_row_ticket t) {
 }
 int lie_row_reader_fd(const lie_row_reader *r) { return r ? r->wake_fd : -1; }
 lie_row_status lie_row_reader_drain(lie_row_reader *r) {
+    if (r && r->closing)
+        return LIE_ROW_CLOSED;
     if (!r)
         return LIE_ROW_INVALID;
     uint64_t value;
@@ -591,6 +648,8 @@ lie_row_status lie_row_reader_drain(lie_row_reader *r) {
     }
 }
 lie_row_status lie_row_reader_describe(lie_row_reader *r, lie_row_reader_info *out) {
+    if (r && r->closing)
+        return LIE_ROW_CLOSED;
     if (!r || !out)
         return LIE_ROW_INVALID;
     pthread_mutex_lock(&r->mutex);

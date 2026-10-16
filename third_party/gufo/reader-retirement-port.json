@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "first_party_baseline": "c9ee4ef5",
+  "reference_files": {
+    ".deps/gufo-state-access-refactor-e-provider-r45-20261016/src/models/qwen38_flash_next/ngram.hpp": "0d12c694f0b0f03bdd802d2f83a8561282b1391eb501ab029d38b55c9982fa79",
+    ".deps/gufo-state-access-refactor-e-provider-r45-20261016/src/models/qwen38_flash_next/engine.cpp": "b5c47ae447aec8267525b3719065b35d3c87346caef80b6d7132214cca989a1b"
+  },
+  "scope": "C17 checked row-reader/stage retirement and selected Qwen parent-retained n-gram creation/close",
+  "preserved": [
+    "row hashing and BF16/IQ4_NL decoding",
+    "reader dispatch/cache/dedup/priority and byte-copy semantics",
+    "exclusive cross-thread compatibility retirement",
+    "LIE executor waits PLE before releasing GPU resources; model then closes n-gram reader"
+  ],
+  "remaining": [
+    "legacy convenience Open/destroy abort on failed retirement instead of losing ownership",
+    "final C17 loaded model/session/mapped-reader/metadata/forward ownership and hardware qualification"
+  ],
+  "GPU_qualified": false,
+  "performance_assessed": false
+}

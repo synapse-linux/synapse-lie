@@ -975,12 +975,26 @@ focused checks, original-model qualification and merge status remain distinct.
   and all four Qwen/GLM bench/server products pass. The Qwen products contain
   one C17 upload implementation and no legacy uploader symbols. These are host/lifetime
   checks, not GPU or model qualification.
-  Reader retirement is a separate remaining boundary: `lie_row_reader_destroy`
-  in `src/row_reader.c` still ignores join, descriptor-close and synchronization
-  destruction results. The selected `adapters/gufo_ngram.hpp` path reaches this
-  C17 reader; ownership must survive failed retirement before the reader/model
-  root can be declared complete. Legacy convenience construction wrappers also
+  The C17 row reader now has checked retained close for join, descriptor and
+  synchronization destruction failures. Stage close retains buffers on
+  cancellation/wait refusal. The selected `adapters/gufo_ngram.hpp` path retains
+  partial creation and closes through the model's ordered parent plan after
+  PLE consumers. Thirteen normal/thirteen ASan/UBSan CPU checks, including the
+  actual binding and synthetic BF16/IQ4_NL byte oracle, pass. A stale staging
+  claim assertion was reproduced against c9ee4ef5 and corrected to check deferred
+  copies; production scheduling/algorithms were unchanged. Provider r46 and
+  four Qwen/GLM bench/server products pass; actual Qwen engine references the
+  checked n-gram hooks and both clients link one canonical C17 reader/stage
+  close. Hardware qualification is separate. Legacy convenience construction/void destroys
   remain transitional until their remaining callers/dependencies are removed.
+  Mapped `GgufReader` is still C++: its destructor and move assignment ignore
+  munmap/close errors, and single/split-file construction uses local owning
+  roots. These mapped-reader/parser/metadata lifetimes and final C17 model/
+  session/forward ownership remain open under this same6.2 item.
+  C17 GGUF catalog/payload/file void close in `src/gguf.c` also retains unchecked
+  munmap/close paths; GLM session close reaches payload_close. Consolidate checked
+  mapped GGUF ownership for both models before claiming final reader retirement.
+  [Reader retirement preparation receipt](validation/refactor-reader-retirement-preparation-2026-10-16.json).
   [Weight-upload preparation receipt](validation/refactor-weight-upload-preparation-2026-10-16.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C

@@ -3632,3 +3632,19 @@ pinned storage, descriptor and synchronization resources. It stops at the
 first retirement failure and retains the exact owner; explicit retry never
 replays a read or device copy. A failed work operation and a failed retirement
 are distinct. Normal completed transfers require no additional SDK drain.
+
+`lie_row_reader_close` and `lie_row_stage_close` add checked retirement without
+changing row option/ticket layouts or executor ABI. These calls require exclusive
+access, preserving the existing cross-thread destroy contract. Reader close
+cancels queued work and joins issued reads before storage release. Failed join,
+FD close or synchronization destruction retains the reader; retry skips completed
+joins and releases. On Linux a failed close must not retry the numeric FD, which
+may already refer to an unrelated resource. A failed create can return a partial
+reader if its cleanup failed; the caller must check/close non-null output.
+Stage close retains its slots on cancellation/wait protocol refusal. Recorded
+IO/CANCELLED completion releases its borrow normally; retirement never rereads a
+row. Selected Qwen construction retains the n-gram parent, and model close closes
+it after Executor retires PLE consumers. Legacy void destroys and convenience
+Open cannot return a retained root and therefore fail fast on retirement error.
+Final C17 mapped-model/session ownership and hardware fault qualification remain
+open; CPU temporary-file tests are not original-weight inference.

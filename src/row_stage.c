@@ -314,22 +314,31 @@ bool lie_row_stage_retained(const lie_row_stage *p, lie_row_ticket t) {
         if (p->slots[i].phase != EMPTY && same(p->slots[i].ticket, t)) return true;
     return false;
 }
-void lie_row_stage_destroy(lie_row_stage *p) {
-    if (!p)
-        return;
+lie_row_status lie_row_stage_close(lie_row_stage **owner) {
+    if (!owner || !*owner)
+        return LIE_ROW_OK;
+    lie_row_stage *p = *owner;
     for (unsigned i = 0; i < p->options.slots; ++i) {
         stage_slot *s = p->slots + i;
         if (s->phase == EMPTY)
             continue;
         if (s->phase == READING || s->phase == DRAINING) {
-            (void)lie_row_reader_cancel(p->options.reader, s->ticket);
+            lie_row_status rc = lie_row_reader_cancel(p->options.reader, s->ticket);
+            if (rc != LIE_ROW_OK)
+                return rc;
             /* With the documented exclusive ticket ownership, wait is final
              * and may only report the recorded completion. Never free live I/O. */
-            lie_row_status rc = collect(p, s, true);
+            rc = collect(p, s, true);
             if (rc != LIE_ROW_OK && rc != LIE_ROW_CANCELLED && rc != LIE_ROW_IO)
-                abort();
+                return rc;
         }
         retire(p, s);
     }
     free(p);
+    *owner = NULL;
+    return LIE_ROW_OK;
+}
+void lie_row_stage_destroy(lie_row_stage *p) {
+    if (lie_row_stage_close(&p) != LIE_ROW_OK)
+        abort();
 }

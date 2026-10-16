@@ -19189,3 +19189,36 @@ qualification. The selected C17 row reader's void destroy still ignores join,
 FD close and synchronization destruction errors; this remains explicit work.
 Legacy convenience constructors also remain transitional. No new GPU inference,
 performance claim or develop merge; F and historical N2 causality stay deferred.
+
+## Phase E — checked row-reader retirement, 2026-10-16
+
+C17 reader close now retains failed joins, descriptor retirement and condition/
+mutex destruction. Retry skips completed steps and cannot close a reused Linux
+FD number. Partial reader creation returns its root when cleanup itself fails.
+The existing exclusive cross-thread retirement contract is preserved. Stage
+close retains storage when cancellation/wait refuses; IO/CANCELLED completions
+still retire their borrow without rereading. Selected Qwen n-gram construction
+publishes its parent first; model close retires it after PLE/GPU consumers.
+Legacy void/convenience wrappers remain explicit transitional fail-fast paths.
+
+Thirteen normal and thirteen ASan/UBSan CPU checks pass, including actual n-gram
+binding with synthetic BF16/IQ4_NL rows, failed partial creation/close, shared
+model close, staged cancellation/wait refusal, existing reactive/ticket/priority
+and cross-thread pending retirement. LSan remains disabled under ptrace. The
+previous row oracle still expected a claimed buffer immediately after StartRead;
+that exact assertion was reproduced against c9ee4ef5 reader/stage/adapter/test.
+The corrected fixture checks deferred destination writes and exact bytes after
+WaitRead; no production scheduling/algorithm change was made to satisfy it.
+Initial configure and oracle failures are preserved. Provider r46 and four
+Qwen/GLM bench/server products pass, with 244 dispatch hashes verified. Actual
+Qwen engine symbols call checked n-gram construction/close; both clients link
+one canonical C17 reader/stage close. All145 existing HIP/GLM files remain
+byte-identical, including the SDK-only upload leaf; original numerical options,
+selected GLM profile, 68 protected pending paths and both protected historical
+binaries match. Peak CPU90.75 C below95 C. The product audit's obsolete
+pre-upload baseline failure is retained and corrected to c9ee4ef5.
+E remains open: mapped Gufo reader and C17 GGUF catalog/payload/file APIs still
+have unchecked close paths, alongside final model/session/forward ownership,
+delegation/build retirement and phase-end hardware qualification. No GPU run,
+performance claim or develop merge.
+[Preparation receipt](development/validation/refactor-reader-retirement-preparation-2026-10-16.json).

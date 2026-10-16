@@ -59,13 +59,22 @@ struct ModelWeights {
     struct {unsigned shard=0,file_offset=0,rows=1,type=0;} ple_table;
     static std::optional<ModelWeights> Bind(const GgufReader&,std::string *e) {
         if(fault=="bind"){if(e)*e=fault;return {};}
-        return ModelWeights{};
+        ModelWeights result;
+        if(fault=="ngram"||fault=="ngram_throw")result.config.ple_layer=0;
+        return result;
     }
 };
 struct MtpWeights {
     static std::optional<MtpWeights> Bind(const GgufReader&,const Config&,std::string*){return MtpWeights{};}
 };
-struct NgramTable {
+struct NgramTable:Resource {
+    NgramTable():Resource("ngram"){}
+    static bool LieOpen(int,unsigned,unsigned,unsigned,unsigned,std::unique_ptr<NgramTable>* out,std::string* e){
+        *out=std::make_unique<NgramTable>();
+        if(fault=="ngram_throw")throw std::runtime_error(fault);
+        if(fault=="ngram"){if(e)*e=fault;return false;}
+        return true;
+    }
     static std::unique_ptr<NgramTable> Open(int,unsigned,unsigned,unsigned,unsigned,std::string*){return std::make_unique<NgramTable>();}
 };
 namespace tokenization {
@@ -186,11 +195,15 @@ static lie_status open(lie_model **out,lie_error *e) {
 }
 int main() {
     lie_error e{};
-    for(const char *stage:{"reader","bind","vision","tokenizer","device","device_throw","executor","executor_throw"}) {
+    for(const char *stage:{"reader","bind","vision","tokenizer","ngram","ngram_throw","device","device_throw","executor","executor_throw"}) {
         fault=stage;lie_model *m=nullptr;
         assert(open(&m,&e)==LIE_BACKEND_FAILED&&m&&m->runtime->failed);
         if(fault=="executor") {
             close_fault="device";assert(lie_model_close(&m,&e)==LIE_BACKEND_FAILED&&m);
+            close_fault.clear();
+        }
+        if(fault=="ngram") {
+            close_fault="ngram";assert(lie_model_close(&m,&e)==LIE_BACKEND_FAILED&&m);
             close_fault.clear();
         }
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources&&!scope_depth);

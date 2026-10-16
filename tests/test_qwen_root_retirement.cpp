@@ -29,7 +29,7 @@ class Model:public std::enable_shared_from_this<Model> {
 public:
     lie_release_plan lie_release_{};
     std::shared_ptr<Resource> vision_;
-    std::unique_ptr<Resource> executor_,device_;
+    std::unique_ptr<Resource> executor_,device_,ngram_;
     struct {unsigned max_draft_tokens=7;} options_;
     unsigned DecodeConcurrency()const{return 1;}
     unsigned VocabSize()const{return 1;}
@@ -75,11 +75,12 @@ static lie_model* create() {
     auto &model=*m->runtime->model;
     model.vision_=std::make_shared<Resource>("vision");
     model.executor_=std::make_unique<Resource>("executor");
-    model.device_=std::make_unique<Resource>("weights");return m;
+    model.device_=std::make_unique<Resource>("weights");
+    model.ngram_=std::make_unique<Resource>("reader");return m;
 }
 int main() {
     lie_error e{};
-    for(const char* failure:{"sequence","vision","executor","weights"}) {
+    for(const char* failure:{"sequence","vision","executor","weights","reader"}) {
         auto *m=create();auto *s=new lie_sequence;
         s->runtime=m->runtime;
         s->session=std::make_unique<qfn::Session>(m->runtime->model,std::make_unique<Resource>("sequence"));
@@ -89,7 +90,7 @@ int main() {
         assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s==before&&s->runtime->failed);
         assert(!weak.expired()&&events.back()==failure);
         fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&weak.expired());
-        std::vector<std::string> expected={"sequence","vision","executor","weights"};
+        std::vector<std::string> expected={"sequence","vision","executor","weights","reader"};
         std::vector<std::string> collapsed;
         for(const auto& event:events)if(collapsed.empty()||collapsed.back()!=event)collapsed.push_back(event);
         assert(collapsed==expected);

@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "bdddf4008f21cb69eca7b10d8d07099cde90a127",
+  "source_baseline": "c9ee4ef5f9418f9a93d230b6b8382f6335ea3211",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -34,7 +34,7 @@
         "0.1",
         "6.2"
       ],
-      "remaining": "Selected LIE construction now retains partial model/device/executor/native-session roots before GPU calls; C17 owns WeightUpload staging. Replace remaining outer shared Runtime/Model, reader/weight metadata and forward orchestration; retire legacy convenience constructors and qualify real GPU failure paths.",
+      "remaining": "Selected construction retains partial n-gram/model/device/executor/native-session roots; C17 owns WeightUpload and checked row-reader/stage retirement. Replace outer shared Runtime/Model, mapped GgufReader/parser/weight metadata and forward orchestration. GgufReader destructor/move still ignore munmap/close and single/split creation still uses local roots; retire legacy convenience constructors and qualify hardware failure paths.",
       "resource_contract": {
         "path": "include/lie/gpu_resources.h",
         "sha256": "f70bf755ddcacbbeb02e5d99fc387a5546bf87ea418d38311b2e673b657b2879",
@@ -57,11 +57,19 @@
         "sha256": "03546ab333a265bc5a4b672e929e8e52fa383e1a9a27a1f65f6100ddcdaf9a67",
         "preparation_receipt": "docs/development/validation/refactor-weight-upload-preparation-2026-10-16.json",
         "GPU_qualified": false
+      },
+      "row_reader_contract": {
+        "path": "include/lie/row_reader.h",
+        "sha256": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1",
+        "implementation_path": "src/row_reader.c",
+        "implementation_sha256": "293060e6d5e74625c01a54fc114bf8152fc07fc1a740d982c85a629e32e77eec",
+        "preparation_receipt": "docs/development/validation/refactor-reader-retirement-preparation-2026-10-16.json",
+        "GPU_qualified": false
       }
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r45-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r46-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "sha256": "791ec01fdbb8dc05491524b0d7a59d895bd9d2c0af8b2c659bee1b8f7790b146",
       "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
@@ -102,7 +110,7 @@
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r45-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r46-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "sha256": "567e41519216e83156108200aebe2557d8a5197303c7f02f4793364e4f318e59",
       "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [

@@ -45,3 +45,6 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   include/lie/weight_upload.h include/lie/hip_weight_upload.h include/lie/hip_weight_upload.hpp
   src/weight_upload.c kernels/hip/weight_upload.cpp cmake/weight-upload.cmake cmake/provider/Link.cmake
   adapters/gufo-state/construction-owned-edits.json third_party/gufo/weight-upload-port.json)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/row_reader.h include/lie/row_stage.h src/row_reader.c src/row_stage.c
+  adapters/gufo_ngram.hpp adapters/gufo-state/reader-retirement-owned-edits.json)

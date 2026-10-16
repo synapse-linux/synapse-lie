@@ -876,3 +876,9 @@ perform SDK operations only. The original sixteen readers, FIFO32, 16MiB
 chunks and direct-I/O rules remain unchanged. CPU fault/byte-copy fixtures
 cover this boundary; they are not original-weight or GPU qualification.
 Legacy convenience constructors and final reader/model ownership remain open.
+
+Selected Qwen n-gram construction and model retirement now use checked C17
+row-reader/stage close. Failed joins or releases retain storage for explicit
+retry, including partial admission; legacy void destroys remain fail-fast.
+Synthetic BF16/IQ4_NL byte-oracle and lifetime tests cover this boundary.
+Mapped GGUF/model/session ownership and phase-end GPU qualification remain open.

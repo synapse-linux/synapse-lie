@@ -8,6 +8,7 @@
 #include "src/models/qwen38_flash_next/ngram.hpp"
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <bit>
 #include <cassert>
 #include <cerrno>
@@ -20,6 +21,28 @@
 #include <unistd.h>
 #include <vector>
 namespace qwen = gufo::models::qwen38_flash_next;
+#if LIE_C17_ROW_READER
+static std::atomic<int> join_failure{0},create_countdown{0};
+extern "C" int __real_pthread_join(pthread_t,void **);
+extern "C" int __wrap_pthread_join(pthread_t thread,void **out) {
+    return join_failure.exchange(0)?EBUSY:__real_pthread_join(thread,out);
+}
+extern "C" int __real_pthread_create(pthread_t*,const pthread_attr_t*,void*(*)(void*),void*);
+extern "C" int __wrap_pthread_create(pthread_t *thread,const pthread_attr_t *attr,
+                                    void*(*fn)(void*),void *context) {
+    if(create_countdown.load()>0&&create_countdown.fetch_sub(1)==1)return EAGAIN;
+    return __real_pthread_create(thread,attr,fn,context);
+}
+static void partial_binding_retirement() {
+    char name[]="/tmp/lie-ngram-partial-XXXXXX";int fd=mkstemp(name);
+    assert(fd>=0&&!unlink(name)&&!ftruncate(fd,128));
+    std::unique_ptr<qwen::NgramTable> table;std::string error;
+    create_countdown=2;join_failure=1;
+    assert(!qwen::NgramTable::LieOpen(fd,0,2,32,gufo::core::GgmlType::kBF16,&table,&error)&&table);
+    create_countdown=0;
+    assert(table->LieClose(&error));table.reset();assert(!close(fd));
+}
+#endif
 
 static void planner() {
     std::mt19937_64 rng(0xDABBAD00);
@@ -162,12 +185,17 @@ static void prepared_binding(qwen::NgramTable &table, size_t dim) {
     assert(!memcmp(expected.data(), actual.data(), actual.size() * sizeof(float)));
     assert(table.BindPrepared(first, a) == LIE_ROW_OK);
     assert(table.BindPrepared(second, b) == LIE_ROW_INVALID);
+    std::fill(actual.begin(),actual.end(),91.0f);
     assert(table.StartRead(ids, actual));
     assert(!table.StartRead(ids, actual));
     lie_row_stage_info info;
     lie_row_stage_describe(pool, &info);
-    assert(info.claimed == 1 && info.active == 2 && info.consumed == 1);
+    // Start borrows the destination; owner-side WaitRead performs the copy.
+    assert(!info.claimed && info.ready == 2 && info.active == 2 && !info.consumed);
+    assert(std::all_of(actual.begin(),actual.end(),[](float x){return x==91.0f;}));
     assert(table.WaitRead());
+    lie_row_stage_describe(pool,&info);
+    assert(!info.claimed && info.ready == 1 && info.active == 1 && info.consumed == 1);
     assert(!memcmp(expected.data(), actual.data(), actual.size() * sizeof(float)));
     assert(lie_row_stage_poll(pool, first, nullptr) == LIE_ROW_STALE);
     auto wrong = b;
@@ -317,11 +345,20 @@ static void tables(lie_weight_encoding encoding, gufo::core::GgmlType type) {
     assert(!table->StartRead(std::span(&invalid, 1), out));
     assert(!table->WaitRead());
     lie_row_reader_destroy(reader);
+#if LIE_C17_ROW_READER
+    auto *saved_reader=table->RowReader();join_failure=1;
+    assert(!table->LieClose(&error)&&table->RowReader()==saved_reader);
+    assert(!table->StartRead(std::span(&invalid,1),out));
+    assert(table->LieClose(&error)&&!table->RowReader()&&!table->RowStage());
+#endif
     std::printf("%s: bound reopen, empty/cached/deduplicated large gathers, direct tail and "
                 "rejection pass\n",
                 encoding == LIE_WEIGHT_ENCODING_BF16 ? "BF16" : "IQ4_NL");
 }
 int main() {
+#if LIE_C17_ROW_READER
+    partial_binding_retirement();
+#endif
     planner();
     codec();
     tables(LIE_WEIGHT_ENCODING_BF16, gufo::core::GgmlType::kBF16);
