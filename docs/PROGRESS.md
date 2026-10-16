@@ -18056,3 +18056,55 @@ remaining fused/routed/recurrent/attention, tokenizer vision/sampling and full
 Model/Session/provider retirement remain open under the same nine E ledger
 IDs. F stays deferred. No phase completion/develop merge/intermediate throughput
 benchmark is claimed.
+
+### Phase E Q8 vector and shared Q8_1 ownership — October16,2026
+
+C17 now owns the selected Q8 vector route/launch plan and Q8_1 bytes, padding,
+strides and integer fast-division preparation. Owned HIP contains the original
+single/gated vector, adjacent token-wave, small-batch integer-WMMA and fixed/
+grouped HC numerical bodies. Q8_0 reuses the owned34-byte weight layout; Q8_1
+retains its separate36-byte F16 scale/sum/code blocks and512-element padding.
+The generic row quantizer is shared with routed plane/stride callers. It remains
+enqueue-only: the original caller still consumes HIP last-error. Public
+contiguous quantizer/vector calls each retain one query and their status codes.
+The single-token HC multiply/add and batched input-scale FMA remain distinct.
+No precision, reduction order, selected valid geometry, slot alternation, GPU
+synchronization, resource allocation, persistent codec or reactive rule changes.
+
+Four focused CTests pass normally and with ASan/UBSan (detect_leaks=0, no LSan
+claim). They cover all eligibility boundaries, generic fastdiv, overflow/output
+preservation and existing matrix/stage contracts. An initial local provenance
+script expected a nonexistent vendor LICENSE path and exits1; the retained
+ggml notice is verified and full MIT text embedded, with no remote work from
+that error. First provider r9 and fixture pass. Before model admission, explicit
+signed flattened-output/weight-block capacity checks and portable host stride
+multiplication are added. This affects invalid oversized descriptors only;
+normal/sanitizer and the final full fixture pass. No model inference used r9.
+The final provider r10 and both products build, with the same six owned symbols
+linked by bench/server and the old dense dispatch implementation absent.
+Unchanged enum switch warnings remain visible; full vision is still unqualified.
+
+Initial GPU plan d1f8c0ce and final71498ceb each pass252 cases/378 exact-bit
+reports,126 graphs and57139128 compared bytes, with padding/tail guards.
+The fixtures cover dense/gated1..8, ragged token waves, matrix row/token tails,
+HC/grouped8, zero/random/tie values and generic row/plane/group strides with
+changed replay operands. Independent reviews/replays and11-artifact collections
+pass. Final strong53f51361/release3cf82044 and both external scans pass.
+
+Original model plan397e863e passes saved/current bench/HTTP C1 physical31/seven
+output IDs and identical40-entry Dense catalogs, saved/current1025-token C1,
+both native C2 full32-token streams and reactive output-loan/peer/cancel checks.
+Eight model processes/eleven jobs include one deliberate cancellation. Review,
+local replay,48 collected hashes and independent external closure pass:
+stronga52f68e4/releasee82fbac0, owned groups/KFD empty, private ports free and
+model metadata unchanged. These are functional/numerical checks, with no
+MTP/vision/task-quality/throughput claim or performance comparison.
+
+[Q8 vector receipt](development/validation/refactor-qwen-vector-2026-10-16.json)
+records acceptance, guard hardening and the local preparation error. All68
+protected pending paths remain unchanged. Scratch/graphs, remaining HC/fused/
+routed/recurrent/attention, private Model/Session, vision/sampling and provider
+retirement remain under the same nine open E IDs. The orphan private MMQ
+header declaration and duplicate contiguous descriptor validation are retained
+cleanup entries under7.1; neither is presented as final retirement. F stays
+deferred. No phase closure, develop merge or intermediate throughput benchmark.

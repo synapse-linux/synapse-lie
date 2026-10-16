@@ -7,6 +7,17 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- The selected Q8 vector/matrix/HC bodies and shared Q8_1 row quantizer in
+  kernels/hip/qwen_flash/vector.hip and vector_math.hpp follow the retained
+  Gufo f783fedb HIP adaptation of ggml-org/llama.cpp
+  5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a (MIT). The full ggml MIT notice
+  remains embedded in vector_math.hpp. C17 qwen_vector.c owns existing shape,
+  padding and integer fast-division preparation. The original reductions,
+  rounding, gate formula and selected native instructions are preserved.
+  Q8_0 uses the existing owned private layout; Q8_1 has a separate36-byte view.
+  Generic quantization is shared with routed callers; no old engine is invoked
+  for these claimed numerical paths. Model/state and remaining MMQ ownership
+  are still transitional; source/qualification pins are in qwen-vector-port.json.
 - The C17 Qwen tokenizer/splitter in src/models/qwen_tokenizer.c and
   qwen35_split.c preserves the byte alphabet, ranked leftmost BPE, cached
   special-marker scan and NFC/byte-preserving split behavior of independently

@@ -598,6 +598,25 @@ focused checks, original-model qualification and merge status remain distinct.
   This does not establish GPU fault behavior, complete model ownership, quality
   or throughput. The initial C indentation build error and audit-only syntax
   error are retained; no failed GPU/model scope occurred in this slice.
+  Q8 vector projection and shared Q8_1 row quantization now use owned HIP
+  and pure C17 layout/dispatch policy. This preserves padded36-byte Q8_1
+  blocks, single/gated1..8 widths, token-wave/ragged batches, integer-WMMA
+  small batches and fixed/grouped HC paths. The generic quantizer also serves
+  routed plane/stride callers and retains enqueue-only error semantics.
+  Four focused normal/ASan/UBSan tests pass, including signed input/output/
+  weight-index capacity refusal. Initial and final fixtures each pass252
+  cases/378 bit reports/126 graphs and57139128 compared bytes. The second
+  fixture follows guard-only hardening; no numerical body or valid launch
+  changed. Both independent reviews/replays,11-artifact collections and
+  external closure checks pass. Final provider/product and common-symbol
+  checks pass. Saved/current bench/HTTP C1,1025-token C1, native C2 full32
+  output streams and reactive loan/cancel checks pass;48 model artifacts and
+  independent external closure verify. No quality/throughput claim.
+  [Q8 vector receipt](validation/refactor-qwen-vector-2026-10-16.json).
+  Remaining MMQ routed operations, allocation pools and the orphan private
+  dense-dispatch declaration remain under5a.2/6.2/7.1; they are not retired by
+  the selected Q8 numerical port. Duplicate contiguous descriptor validation
+  can be consolidated with the next launch-owner cleanup under7.1.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
@@ -607,7 +626,7 @@ focused checks, original-model qualification and merge status remain distinct.
 
   | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |
   | --- | --- | --- |
-  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Q8 vector GEMV, scratch arena/container lifetime and final model-root matrix retirement | SmallGemm, activation/Q8 staging, selected Q8/F16 projections and matrix resource/cache are owned; preserve remaining piece/tail launches and replace legacy destructor release with checked root retirement. |
+  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Scratch arena/container lifetime and final model-root matrix retirement | SmallGemm, activation/Q8 staging, selected Q8/F16 projections, Q8 vector/Q8_1 quantization and matrix resource/cache are owned; preserve remaining piece/tail launches and replace legacy destructor release with checked root retirement. |
   | `GatedDense`, `HcMix`, `Combine` | Remaining fused gate/up and HC norm/inject/writeback launch/state paths | Selected Q8 pair/down and F16 HC mix/inject numerical bodies are owned; preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
   | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | IQ2/Q2 routed layouts, route hints and split/reduce | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
   | `Attention` | Indexer, sparse mask/list, KV/attention and split combine | Preserve mask order, positions, tail/split, selected residual WMMA and KV precision. |

@@ -3039,3 +3039,21 @@ failure policy, returning the failure while dropping host storage. It is not
 checked retirement or fault qualification and must disappear with final C17
 model-root ownership. Shared `lie/status.h` extracts the existing status/error
 layout without changing codes or ABI. Bench and server use this same owner.
+
+`lie/qwen_vector.h` owns the selected Q8_0 vector projection policy and Q8_1
+activation layout. Q8_1 blocks are36 bytes (F16 scale/sum plus32 signed codes)
+with512-element row padding, distinct from Q8_0 weight blocks and tiled WMMA
+activations. The generic view preserves row/plane/group strides; the C17 plan
+provides bytes, launch geometry and the original integer fast-division fields.
+Signed flattened output, input span and weight-block capacities are checked
+before publishing a plan. Refusal leaves the destination unchanged.
+
+The vector planner preserves single/gated widths1..8, adjacent token waves,
+small-batch integer WMMA and the HC/grouped-eight specializations. It retains
+ragged predicates and the different single-token versus batched HC arithmetic.
+`lie/hip_qwen_vector.h` borrows operands and stream; it allocates no memory and
+performs no completion wait. The generic quantizer is enqueue-only and does
+not consume HIP last-error state. Its existing caller retains that query.
+The public contiguous quantizer and vector calls retain one last-error query
+and existing status codes. Their C++/HIP implementations contain no Gufo or
+GGML runtime types; the private Q8_0 layout reuses the owned definition.

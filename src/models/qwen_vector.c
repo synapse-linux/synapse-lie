@@ -1,0 +1,52 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/qwen_vector.h"
+#include <limits.h>
+static bool multiply(size_t a,size_t b,size_t *out) {
+    if(b&&a>SIZE_MAX/b)return false;
+    *out=a*b;return true;
+}
+bool lie_qwen_q8_1_plan_make(const lie_qwen_q8_1_view *v,lie_qwen_q8_1_plan *out) {
+    if(!v||!out||!v->columns||v->columns>INT64_MAX||v->padded_columns<v->columns||
+       v->padded_columns>INT64_MAX||v->padded_columns%32||!v->rows||!v->planes||!v->groups||
+       v->stride_row>INT64_MAX||v->stride_plane>INT64_MAX||v->stride_group>INT64_MAX)return false;
+    uint64_t span=v->columns;
+    const uint64_t strides[]={v->stride_row,v->stride_plane,v->stride_group};
+    const uint32_t extents[]={v->rows,v->planes,v->groups};
+    for(unsigned i=0;i<3;++i){
+        uint64_t count=extents[i]-1;
+        if(count&&strides[i]>(INT64_MAX-span)/count)return false;
+        span+=count*strides[i];
+    }
+    if(v->planes>INT_MAX)return false; /* Original reached plane counts are signed token counts. */
+    const uint64_t gx=(v->padded_columns+255)/256,gz=(uint64_t)v->planes*v->groups;
+    if(gx>UINT32_MAX||gz>UINT32_MAX)return false;
+    size_t elements,bytes;
+    if(v->padded_columns>SIZE_MAX||!multiply((size_t)v->padded_columns,v->rows,&elements)||
+       !multiply(elements,v->planes,&elements)||!multiply(elements,v->groups,&elements)||
+       elements>INT64_MAX||!multiply(elements/32,36,&bytes))return false;
+    /* Same exact integer fast-division preparation as the original host helper. */
+    uint32_t d=v->planes,L=0;
+    while(L<32&&(UINT32_C(1)<<L)<d)++L;
+    uint32_t mp=(uint32_t)((UINT64_C(1)<<32)*((UINT64_C(1)<<L)-d)/d+1);
+    lie_qwen_q8_1_plan p={.view=*v,.bytes=bytes,.grid_x=(uint32_t)gx,.grid_y=v->rows,
+      .grid_z=(uint32_t)gz,.threads=256,.fastdiv={mp,L,d}};
+    *out=p;return true;
+}
+bool lie_qwen_q8_1_contiguous(size_t rows,size_t k,lie_qwen_q8_1_plan *out) {
+    if(!rows||rows>INT_MAX||!k||k>INT_MAX||k%32)return false;
+    lie_qwen_q8_1_view v={.columns=k,.padded_columns=(k+511)/512*512,
+      .stride_row=k,.stride_plane=(uint64_t)k*rows,.stride_group=(uint64_t)k*rows,.rows=(uint32_t)rows,.planes=1,.groups=1};
+    return lie_qwen_q8_1_plan_make(&v,out);
+}
+bool lie_qwen_vector_plan_make(size_t n,size_t m,size_t k,bool gated,lie_qwen_vector_plan *out) {
+    const bool wide=k==2560&&m>=8192&&n<=48;
+    if(!out||!n||!m||!k||n>INT_MAX||m>INT_MAX||k>INT_MAX||k%32||
+      n>INT_MAX/m||m>INT_MAX/(k/32)||(n>32&&!wide&&(m!=320||k!=10240||n%8))||(n>8&&gated))return false;
+    lie_qwen_vector_plan p={.route=LIE_QWEN_VECTOR_SINGLE,.specialization=(uint32_t)n,
+      .grid_x=(uint32_t)m,.grid_y=1,.threads=32,.input_stride=(uint32_t)(((k+511)/512*512)/32),.gated=gated};
+    if(n<=8&&m==320&&k==10240&&!gated)p.route=LIE_QWEN_VECTOR_HC;
+    else if(n>8&&n%8==0&&m==320&&k==10240){p.route=LIE_QWEN_VECTOR_HC_GROUPED;p.specialization=8;p.grid_y=(uint32_t)(n/8);}
+    else if(!gated&&k==2560&&m>=2560&&n>=9&&n<=48){p.route=LIE_QWEN_VECTOR_MATRIX;p.specialization=(uint32_t)((n+15)/16);p.ragged=n%16!=0;p.grid_x=(uint32_t)((m+15)/16);p.threads=256;}
+    else if(n>8){p.route=LIE_QWEN_VECTOR_BATCH;p.specialization=(uint32_t)((n+7)/8);p.ragged=n%8!=0;p.threads=32*p.specialization;}
+    *out=p;return true;
+}

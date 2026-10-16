@@ -43,6 +43,11 @@ resource owner and a private ROCm bridge; the fixed HC BK256 body is owned HIP.
 Checked close retains failed resources for retry. Final model-root ownership
 and its legacy destructor failure policy remain open; numerical RoPE checks
 do not qualify the complete vision pipeline.
+Q8 vector projections and shared Q8_1 row quantization also use owned HIP
+and C17 layout/launch policy.252 component cases cover gated, token-wave,
+integer-WMMA, HC, padding and strided routed inputs with exact bit parity.
+This preserves the selected algorithms; scratch/graph/model owners remain
+transitional and these checks establish no throughput result.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

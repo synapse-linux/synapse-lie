@@ -891,3 +891,11 @@ its existing device frees and before stream destruction. This preserves its
 old failure policy and does not close the final Model/Session lifetime debt.
 No new queue drain, persistent state format, KV policy, reactive loan or
 scheduling rule is introduced by the matrix ownership transfer.
+
+Q8_1 vector staging now shares one owned quantizer for dense and routed-vector
+callers, including routed plane strides. This transfers numerical/layout/launch
+ownership only. The existing two input slots, scratch arena, route-group storage
+and graph completion lifetime remain with their current owners. No persistent
+codec, KV state, scheduler, slot alternation or reactive loan rule changes.
+The generic quantizer preserves its enqueue-only error contract; the caller's
+HIP error query still occurs at the original point.

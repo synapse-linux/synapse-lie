@@ -89,3 +89,6 @@ lie_qwen_extraction_fixture(qwen-matrix-runtime-fixture tests/hip/qwen_matrix_ru
 target_sources(qwen-matrix-runtime-fixture PRIVATE "${LIE_ROOT}/src/matrix_runtime.c"
   "${LIE_ROOT}/src/models/qwen_blas.c" "${LIE_ROOT}/kernels/hip/qwen_flash/matrix_runtime.cpp"
   "${LIE_ROOT}/src/models/qwen_f16_projection.c" "${LIE_ROOT}/kernels/hip/qwen_flash/f16_projection.hip")
+lie_qwen_extraction_fixture(qwen-vector-fixture tests/hip/qwen_vector_fixture.cpp kernels/hip/qwen_flash/vector.hip)
+target_sources(qwen-vector-fixture PRIVATE "${LIE_ROOT}/src/models/qwen_vector.c" "${LIE_ROOT}/tests/hip/qwen_vector_reference.hip")
+set_source_files_properties("${LIE_ROOT}/tests/hip/qwen_vector_reference.hip" PROPERTIES LANGUAGE HIP)
