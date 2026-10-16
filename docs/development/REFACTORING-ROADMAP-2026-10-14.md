@@ -944,10 +944,31 @@ focused checks, original-model qualification and merge status remain distinct.
   false-success handles, repeated faults and the full eight-session reservation.
   The pre-existing preparation fixture's cold-limit/checkpoint assumption was
   reproduced against the preceding core and corrected without changing cache
-  or lookahead policy. Actual GPU faults, Qwen checked-root recovery and GLM's
-  destructive GPU/session close still require integration/qualification. This
+  or lookahead policy. Actual GPU faults and final model/session ownership still
+  need qualification; published Qwen/GLM checked-root integration follows below. This
   resolves the common core's pointer-loss subtask, not full6.2 or N2 causality.
   [Core retirement receipt](validation/refactor-core-retirement-preparation-2026-10-16.json).
+  Published provider roots now use one shared C17 ordered release plan. It binds
+  creator and static callbacks once, stops at the first failed stage and keeps
+  its cursor/first error; explicit close resumes without repeating completed
+  stages. Qwen model/session callbacks close children before C++ destruction;
+  the last external Runtime handle performs model retirement, preserving the
+  existing pinning by sequences/prompts. Preparation failure retains sequence.
+  DeviceInput closes descriptor storage and each independent embedding after
+  graphs, before ordinary session allocations. GLM retains failed GPU buffer
+  nodes, registration/BLAS/stream handles, payload/session/admission buffers and
+  caller signal-stack state. Partial GPU open returns an owner for checked
+  cleanup. Its existing inference guard is byte-identical; freeze uses the old
+  failed latch on the cold close path. Numerical bodies and successful normal
+  inference/allocations are unchanged. Seven normal/seven ASan/UBSan CPU tests,
+  eight syntax consumers, provider r44 and four Qwen/GLM products pass; no GPU
+  or performance evidence is inferred. Initial fixture compilation failures
+  remain recorded. This closes published-parent integration, not all6.2.
+  [Checked-root receipt](validation/refactor-checked-roots-preparation-2026-10-16.json).
+  Remaining: final C17 reader/weight/model/session/forward roots; unpublished
+  Qwen load/create failures before destructors; GLM C++ GPU resource-list host
+  metadata; sampling/vision/state delegation, obsolete build dependencies and
+  final qualification. Historical ignored-close causality N2 stays deferred.
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.
@@ -995,8 +1016,9 @@ focused checks, original-model qualification and merge status remain distinct.
   before touching frame storage or issuing SDK drain/free, without poisoning
   the still-active owner. The first r41 preparation is superseded by this guard.
   Parent
-  checked-close integration remains incomplete: exposed Encoder/Embedding
-  LieClose must be called before transitional destructor abort. This does not
+  checked-close integration was pending at r42; published parent roots now
+  call Encoder/Embedding LieClose through the checked6.2 binding above.
+  Unpublished load/create failure roots remain incomplete. This does not
   close vision quality/memory fit, full6.3 or historical N2 causality.
   [Vision resource receipt](validation/refactor-vision-resources-preparation-2026-10-16.json).
   The nine vision kernel families now have an owned HIP numerical module and

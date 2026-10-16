@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-r43-20261016",
+  "reference_files": {
+    "src/models/qwen38_flash_next/engine.hpp": "d6d52964f70e5bcf8ce4f924deadb64f1981837607771324ee030b356fb4084c",
+    "src/models/qwen38_flash_next/engine.cpp": "7a10b0209c6a8368f43f26166c96096e099d0274878653a235c7838957d4acee",
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp": "c627f07bb830d3361797365c11e2fb0830666093616f7aa6c54ecfb1375b9c66",
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "394adb3cb0a8053091ad366a92da181eb3cec1951fa87ac2e914063dc6d2295a",
+    "src/models/qwen/vision/device_input.hip": "cba3964884bfe1ea4b0ee4dca5e384d8b66a618cf5dd418a8698e00bdbfb0651"
+  },
+  "scope": "C17 ordered checked retirement of published Qwen model/session roots, retained independent vision embeddings; shared with GLM GPU lifetime stages",
+  "preserved": [
+    "All numerical bodies, launch expressions, dtype/layout/dispatch and inference control",
+    "Original model/session metadata and inference control; successful model child order vision/executor/device",
+    "Shared Runtime pinning while sequence/prompt handles remain",
+    "Embedding release now explicitly precedes ordinary session allocation release after graphs/vision storage retire; no arithmetic or launch change"
+  ],
+  "remaining": [
+    "C17 final model/reader/weights/forward ownership and unpublished load/create failure retention",
+    "Vision Prepare, sampling/RNG/state and obsolete dependency retirement",
+    "Final GPU/model/reactive/fault qualification after E implementation"
+  ],
+  "GPU_qualified": false,
+  "performance_assessed": false
+}

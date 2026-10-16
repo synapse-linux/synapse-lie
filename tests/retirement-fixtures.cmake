@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# Compile the exact host/lifetime prefix; numerical kernel source is excluded.
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS src/models/glm53/gpu.hip.cpp)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/src/models/glm53/gpu.hip.cpp" lie_gpu_source)
+string(FIND "${lie_gpu_source}" "extern \"C\" lie_status lie_glm53_gpu_alloc(" lie_gpu_cut)
+if(lie_gpu_cut LESS 0)
+  message(FATAL_ERROR "GLM retirement fixture source boundary is missing")
+endif()
+string(SUBSTRING "${lie_gpu_source}" 0 ${lie_gpu_cut} lie_gpu_prefix)
+file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/generated-test/glm_gpu_retirement_prefix.inc" CONTENT "${lie_gpu_prefix}")
+add_executable(test-release-plan tests/test_release_plan.c)
+target_compile_options(test-release-plan PRIVATE -UNDEBUG)
+target_link_libraries(test-release-plan PRIVATE lie_release_plan)
+add_test(NAME release-plan-retained-ordered-owner-close COMMAND test-release-plan)
+add_executable(test-glm-gpu-retirement tests/test_glm_gpu_retirement.cpp)
+target_compile_features(test-glm-gpu-retirement PRIVATE cxx_std_20)
+target_compile_definitions(test-glm-gpu-retirement PRIVATE LIE_GLM53_Q8_RECON_HGEMM=1)
+# Unused numerical helpers/forward declarations are expected in this exact
+# host-only prefix; keep product warnings and all other fixture warnings.
+target_compile_options(test-glm-gpu-retirement PRIVATE -UNDEBUG -Wno-unused-function)
+target_include_directories(test-glm-gpu-retirement BEFORE PRIVATE tests/fake_retirement_sdk src/models/glm53 "${CMAKE_CURRENT_BINARY_DIR}/generated-test")
+target_link_libraries(test-glm-gpu-retirement PRIVATE lie_release_plan)
+add_test(NAME glm-actual-gpu-retirement-retains-failed-handles COMMAND test-glm-gpu-retirement)
+unset(lie_gpu_source)
+unset(lie_gpu_prefix)
+unset(lie_gpu_cut)
+
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+  adapters/gufo.cpp adapters/gufo-state/checked-roots-owned-edits.json)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare-release-fixtures.py"
+  --output "${CMAKE_CURRENT_BINARY_DIR}/generated-test" RESULT_VARIABLE lie_release_fixture_result)
+if(NOT lie_release_fixture_result EQUAL 0)
+  message(FATAL_ERROR "Cannot extract actual Qwen release fixtures")
+endif()
+add_executable(test-qwen-root-retirement tests/test_qwen_root_retirement.cpp)
+target_compile_features(test-qwen-root-retirement PRIVATE cxx_std_20)
+target_compile_options(test-qwen-root-retirement PRIVATE -UNDEBUG)
+target_include_directories(test-qwen-root-retirement PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated-test")
+target_link_libraries(test-qwen-root-retirement PRIVATE lie_release_plan)
+add_test(NAME qwen-actual-published-root-retirement COMMAND test-qwen-root-retirement)
+unset(lie_release_fixture_result)

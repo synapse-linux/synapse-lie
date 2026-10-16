@@ -29,6 +29,9 @@ lie_status lie_glm53_session_open_mtp(const lie_glm53_model *, uint32_t context_
 lie_status lie_glm53_session_open_mtp_with_prefill_chunk(
     const lie_glm53_model *,uint32_t context_tokens,uint32_t prefill_chunk_tokens,
     lie_glm53_session **,lie_error *);
+/* Failed open can return a retained partial session when cleanup failed.
+ * Close it on the creator thread; keep the borrowed model and mapping alive.
+ * Failed close preserves the exact handle and all still-owned host storage. */
 lie_status lie_glm53_session_close(lie_glm53_session **, lie_error *);
 /* One completed causal token, including all45 trunk layers. No automatic BOS,
  * chat rendering, sampling, MTP or CPU model forward. Full output capacity is

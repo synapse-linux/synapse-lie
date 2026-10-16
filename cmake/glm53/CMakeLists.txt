@@ -467,6 +467,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(PCRE2 REQUIRED IMPORTED_TARGET libpcre2-8)
 include("${LIE_ROOT}/cmake/model-storage.cmake")
 include("${LIE_ROOT}/cmake/byte-bpe.cmake")
+include("${LIE_ROOT}/cmake/release-plan.cmake")
 add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/quantized_matrix.c"
   "${LIE_ROOT}/src/models/glm53/tokenizer.c"
@@ -480,6 +481,7 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53/index_plan.c"
   "${LIE_ROOT}/src/models/glm53/matrix_plan.c"
   "${LIE_ROOT}/src/models/glm53/batch_layout.c")
+target_link_libraries(lie_glm53 PUBLIC lie_release_plan)
 if(TARGET lie_state)
   target_link_libraries(lie_glm53 PUBLIC lie_state)
 else()
@@ -1051,6 +1053,7 @@ if(BUILD_TESTING)
     "${LIE_ROOT}/tests/glm53_executor_contract.c")
   target_include_directories(test_glm53_executor_contract PRIVATE "${LIE_ROOT}/include")
   target_link_libraries(test_glm53_executor_contract PRIVATE Threads::Threads m)
+  target_link_options(test_glm53_executor_contract PRIVATE -Wl,--wrap=sigaltstack)
   target_compile_definitions(test_glm53_executor_contract PRIVATE
     LIE_GLM53_MTP=$<BOOL:${LIE_GLM53_MTP}>
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
@@ -1078,6 +1081,7 @@ if(BUILD_TESTING)
     target_compile_definitions(test_glm53_core_contract PRIVATE ${glm_contract_defines})
     target_compile_options(test_glm53_core_contract PRIVATE -UNDEBUG)
     target_link_libraries(test_glm53_core_contract PRIVATE lie_core)
+    target_link_options(test_glm53_core_contract PRIVATE -Wl,--wrap=sigaltstack)
     add_test(NAME glm53_canonical_core_contract COMMAND test_glm53_core_contract)
     set_tests_properties(glm53_canonical_core_contract PROPERTIES TIMEOUT 30)
   endif()

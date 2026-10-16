@@ -579,15 +579,17 @@ add_library(lie_prompt STATIC src/prompt.c)
 target_include_directories(lie_prompt PUBLIC include)
 add_library(lie_qwen_chat STATIC src/models/qwen_chat.c)
 include(cmake/qwen-matrix.cmake)
+include(cmake/release-plan.cmake)
 add_library(lie_qwen_matrix STATIC ${LIE_QWEN_MATRIX_BINDING_SOURCES} ${LIE_QWEN_DENSE_POLICY_SOURCES})
 target_include_directories(lie_qwen_matrix PUBLIC include)
-target_link_libraries(lie_qwen_matrix PUBLIC lie_gguf lie_dispatch Threads::Threads)
+target_link_libraries(lie_qwen_matrix PUBLIC lie_gguf lie_dispatch Threads::Threads lie_release_plan)
 target_include_directories(lie_qwen_chat PUBLIC include)
 target_link_libraries(lie_qwen_chat PUBLIC lie_chat_history lie_sampling lie_tool_arguments lie_prompt)
 add_library(lie_reasoning STATIC src/reasoning.c src/reasoning_format.c)
 target_include_directories(lie_reasoning PUBLIC include)
 target_link_libraries(lie_reasoning PUBLIC lie_text)
 if(BUILD_TESTING)
+  include(tests/retirement-fixtures.cmake)
   add_executable(test-qwen-vision-launch tests/test_qwen_vision_launch.cpp tests/vision_launch_fixture.cpp)
   target_compile_features(test-qwen-vision-launch PRIVATE cxx_std_20)
   target_include_directories(test-qwen-vision-launch BEFORE PRIVATE tests/fake_vision_launch)
@@ -3598,7 +3600,10 @@ if(LIE_GUFO_RUNTIME)
     "-Wl,--start-group"
     "${GUFO_BUILD}/src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a"
     "${GUFO_BUILD}/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a"
-    "${GUFO_BUILD}/libgufo_core.a" "-Wl,--end-group"
+    "${GUFO_BUILD}/libgufo_core.a"
+    # Engine-only C17 dependencies must be rescanned with the provider archives.
+    # Use the canonical product target, not a second provider-owned core copy.
+    "$<TARGET_FILE:lie_release_plan>" "-Wl,--end-group"
     hip::host roc::hipblas roc::hipblaslt roc::rocblas ICU::uc ICU::i18n
     OpenSSL::Crypto PNG::PNG JPEG::JPEG PkgConfig::CURL Threads::Threads)
   target_link_libraries(synapse-lie-server PRIVATE lie_gufo)

@@ -1,0 +1,111 @@
+// SPDX-License-Identifier: MIT
+// Actual selected engine/adapter host release bindings with recording children.
+#include "lie/executor.h"
+#include "lie/checked_release.hpp"
+#include <cassert>
+#include <cstdio>
+#include <memory>
+#include <thread>
+#include <string>
+#include <vector>
+#include <iostream>
+static std::string fault;
+static std::vector<std::string> events;
+struct Resource {
+    std::string name;bool live=true;
+    explicit Resource(const char *label):name(label){}
+    bool LieClose(std::string *error) {
+        if(!live)return true;
+        events.push_back(name);
+        if(fault==name){if(error)*error="fault-"+name;return false;}
+        live=false;return true;
+    }
+    bool LieCloseResources(std::string *e){return LieClose(e);}
+    ~Resource(){assert(!live);}
+};
+namespace qfn {
+namespace rocm {using Session=Resource;}
+class Model:public std::enable_shared_from_this<Model> {
+public:
+    lie_release_plan lie_release_{};
+    std::shared_ptr<Resource> vision_;
+    std::unique_ptr<Resource> executor_,device_;
+    struct {unsigned max_draft_tokens=7;} options_;
+    unsigned DecodeConcurrency()const{return 1;}
+    unsigned VocabSize()const{return 1;}
+    Model();bool LieClose(std::string*);
+};
+class Session {
+public:
+    lie_release_plan lie_release_{};
+    std::shared_ptr<Model> model_;
+    std::unique_ptr<rocm::Session> session_;
+    struct Policy {Policy(unsigned,unsigned){}} draft_length_;
+    std::vector<float> logits_;
+    bool valid_=true;
+    Session(std::shared_ptr<Model>,std::unique_ptr<rocm::Session>);
+    bool LieClose(std::string*);
+};
+#include "qwen_engine_release.inc"
+}
+struct Runtime {
+    std::shared_ptr<qfn::Model> model;
+    std::thread::id owner=std::this_thread::get_id();bool failed=false;
+};
+struct lie_model {std::shared_ptr<Runtime> runtime;};
+struct lie_sequence {std::shared_ptr<Runtime> runtime;std::unique_ptr<qfn::Session> session;};
+struct lie_vision_prompt {std::shared_ptr<Runtime> runtime;};
+static lie_status error(lie_error *e,lie_status s,const char *text) {
+    if(e)std::snprintf(e->message,sizeof(e->message),"%s",text);
+    return s;
+}
+static lie_status owner(const std::shared_ptr<Runtime>&r,lie_error *e,bool closing=false) {
+    if(r->owner!=std::this_thread::get_id())return error(e,LIE_WRONG_OWNER,"Wrong test owner");
+    return r->failed&&!closing?error(e,LIE_BACKEND_FAILED,"Poisoned test runtime"):LIE_OK;
+}
+static bool preparation_fault=false;
+static lie_status close_preparation(lie_sequence*,lie_error *e) {
+    return preparation_fault?error(e,LIE_BACKEND_FAILED,"Preparation close fault"):LIE_OK;
+}
+#define LIE_GUFO_CHECKED_ROOTS 1
+#include "qwen_adapter_release.inc"
+static lie_model* create() {
+    auto *m=new lie_model;
+    m->runtime=std::make_shared<Runtime>();m->runtime->model=std::make_shared<qfn::Model>();
+    auto &model=*m->runtime->model;
+    model.vision_=std::make_shared<Resource>("vision");
+    model.executor_=std::make_unique<Resource>("executor");
+    model.device_=std::make_unique<Resource>("weights");return m;
+}
+int main() {
+    lie_error e{};
+    for(const char* failure:{"sequence","vision","executor","weights"}) {
+        auto *m=create();auto *s=new lie_sequence;
+        s->runtime=m->runtime;
+        s->session=std::make_unique<qfn::Session>(m->runtime->model,std::make_unique<Resource>("sequence"));
+        const std::weak_ptr<Runtime> weak=m->runtime;
+        auto *before=s;events.clear();fault=failure;
+        assert(lie_model_close(&m,&e)==LIE_OK&&!m&&events.empty()&&!weak.expired());
+        assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s==before&&s->runtime->failed);
+        assert(!weak.expired()&&events.back()==failure);
+        fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&weak.expired());
+        std::vector<std::string> expected={"sequence","vision","executor","weights"};
+        std::vector<std::string> collapsed;
+        for(const auto& event:events)if(collapsed.empty()||collapsed.back()!=event)collapsed.push_back(event);
+        assert(collapsed==expected);
+    }
+    auto *m=create();auto *prompt=new lie_vision_prompt{m->runtime};
+    const std::weak_ptr<Runtime> weak=m->runtime;events.clear();fault="vision";
+    assert(lie_model_close(&m,&e)==LIE_OK&&!m&&events.empty());
+    assert(lie_vision_prompt_close(&prompt,&e)==LIE_BACKEND_FAILED&&prompt&&!weak.expired());
+    fault.clear();assert(lie_vision_prompt_close(&prompt,&e)==LIE_OK&&!prompt&&weak.expired());
+    m=create();events.clear();auto *saved=m;
+    std::thread wrong([&]{assert(lie_model_close(&m,&e)==LIE_WRONG_OWNER&&m==saved);});wrong.join();
+    assert(events.empty());assert(lie_model_close(&m,&e)==LIE_OK&&!m);
+    m=create();auto *s=new lie_sequence{m->runtime,std::make_unique<qfn::Session>(m->runtime->model,std::make_unique<Resource>("sequence"))};
+    preparation_fault=true;events.clear();
+    assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s&&events.empty());
+    preparation_fault=false;assert(lie_sequence_close(&s,&e)==LIE_OK&&!s);
+    assert(lie_model_close(&m,&e)==LIE_OK&&!m);
+    std::cout<<"CPU actual Qwen published-root retirement: faults/shared lifetime/owner/preparation pass; no GPU\n";
+}

@@ -3584,3 +3584,35 @@ the text target's O3/fast-math options. The C++ error projection owns no policy
 or storage. CPU enqueue fixtures shadow only GPU definitions and record actual
 leaf arguments; they are not numerical or vision-quality evidence. Final
 original-model/GPU qualification remains an E acceptance gate.
+
+
+## Shared C17 ordered provider retirement — October 16, 2026
+
+`release_plan.h` is an embedded, zero-initialized creator-thread owner with
+immutable lifetime-long callbacks and context. Init allocates nothing. Run
+freezes retirement, advances only after a successful callback and returns at
+the first failure. The exact failed step remains pending; successful steps do
+not repeat on explicit owner-side close. Complete plans are idempotent. The
+first status/error stay recorded after eventual successful cleanup. Wrong-owner
+and callback reentry refuse before executing another step. Callbacks must not
+throw or destroy their containing plan, and must retain failed child handles.
+This is cleanup progress, never inference retry or recovery of poisoned state.
+
+Qwen's published model/session closes use this plan before C++ destruction.
+Closing a model handle while sequence/prompt handles remain still drops only
+that handle; the last external Runtime handle performs checked model close.
+Preparation failure retains sequence. DeviceInput closes descriptor storage
+and each independent embedding after graphs retire, before ordinary session
+allocations. The retained handle is closing and cannot resume inference.
+Unpublished Qwen load/create failure ownership remains a separate open gate.
+
+GLM GPU close uses drain, buffer/registration, optional BLAS and stream stages.
+Failed release keeps the exact buffer node/handle linked; a failed drain frees
+nothing. Partial GPU open can return an owner even with failure. Session-open
+cleanup failure returns a retained partial session; executor-create failure
+can likewise return a retained sequence. Callers must inspect/close non-null
+outputs even when admission failed, preserving the borrowed model. Close keeps
+payloads, model references and host buffers until all GPU and caller-stack
+retirement succeeds. The common C17 worker already handles these outputs.
+No automatic model replay, error clearing or new numerical dispatch is added.
+CPU recording fixtures and sanitizer passes do not qualify actual GPU faults.

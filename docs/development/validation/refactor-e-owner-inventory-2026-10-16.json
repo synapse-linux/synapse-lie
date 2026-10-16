@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "646d9512927206ee6a8d3ec07a361d6d6a3ab8da",
+  "source_baseline": "1e949412a3089c73e6d154e7611c9ec66e348def",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -15,7 +15,7 @@
         "0b.1",
         "6.2"
       ],
-      "remaining": "Common C17 retirement retains failed sequence/model handles and host storage; final Qwen/GLM checked roots and GPU fault qualification remain. Request/cohort/credit/output/completion stay common to bench and HTTP.",
+      "remaining": "Published Qwen/GLM checked close now returns retained handles to the common C17 retirement owner. Final loaded-model/session/reader/forward retirement and actual GPU fault qualification remain; request/cohort/credit/output/completion stay common to bench and HTTP.",
       "retirement_contract": {
         "path": "include/lie/core.h",
         "sha256": "e2c7d1ad4ad670cc19fb5141fe065e7aa8d1c52ec1367baa42c26a7da260bf90",
@@ -28,13 +28,13 @@
     {
       "role": "Qwen loaded model and weights",
       "path": "adapters/gufo.cpp",
-      "sha256": "acbf5da21abf79828a26c780918a247de516dc2bc0648a608da34cd42157b8a0",
+      "sha256": "af7861b49e1a8733c340827d7917891ce373a005ee23825d984eda090cdb3c3f",
       "current_owner": "Transitional shared Runtime and qfn::Model",
       "roadmap_items": [
         "0.1",
         "6.2"
       ],
-      "remaining": "Resident device weights use C17 storage registration/checked retirement. Replace outer Model::Load/CreateSession/shared_ptr, weight-reader and WeightUpload staging roots; final close must retain failures before destructor.",
+      "remaining": "Published model child close uses a C17 ordered release cursor. Replace outer Model::Load/CreateSession/shared_ptr, reader/weight metadata and WeightUpload staging; preserve roots on unpublished Qwen load/create failure before any destructor.",
       "resource_contract": {
         "path": "include/lie/gpu_resources.h",
         "sha256": "f70bf755ddcacbbeb02e5d99fc387a5546bf87ea418d38311b2e673b657b2879",
@@ -43,11 +43,19 @@
         "preparation_receipt": "docs/development/validation/refactor-gpu-resources-preparation-2026-10-16.json",
         "GPU_qualified": false,
         "additive_contract_receipt": "docs/development/validation/refactor-vision-resources-preparation-2026-10-16.json"
+      },
+      "checked_release_contract": {
+        "path": "include/lie/release_plan.h",
+        "sha256": "ab85d627ac776d22c193b0d8b973a4b1da8397baefb8b7302cbc0ea17e46009d",
+        "implementation_path": "src/release_plan.c",
+        "implementation_sha256": "2e856a5d2973aabf707386725e6205217a262c76bdec0c55374bb44525eb2b82",
+        "preparation_receipt": "docs/development/validation/refactor-checked-roots-preparation-2026-10-16.json",
+        "GPU_qualified": false
       }
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r43-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r44-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "sha256": "2456dff54463f5846bc14232cb6caa1eaa3a444e1799628ee496ba89757abf3d",
       "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
@@ -55,7 +63,7 @@
         "6.2",
         "6.3"
       ],
-      "remaining": "Final recoverable C17 model/session/forward root must call checked graph, vision-input and storage retirement before destruction. Encoder/Embedding/BLAS/stream ownership and session validity before mutable restore remain.",
+      "remaining": "Published session close now retires graphs, vision descriptor storage, independent embeddings and ordinary allocations before destruction. Final C17 session/forward and unpublished-create ownership, validity before mutable restore and actual GPU qualification remain.",
       "graph_contract": {
         "path": "include/lie/gpu_graphs.h",
         "sha256": "59ca1d8c94ded4491d466434cbf40998ef71a136f0ea2b51f051dfc924faf2c5",
@@ -88,7 +96,7 @@
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r43-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r44-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "sha256": "c9f546600bdf8a0d225a397889ab4e302549a8ab4044440327cc700ed0de8b2d",
       "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [
@@ -266,7 +274,15 @@
         "0b.1",
         "6.2"
       ],
-      "remaining": "Preserve shared session-open/prefill/decode/MTP/matrix owners and checked close; verify selected alternatives and future model binding/refusal."
+      "remaining": "Checked C17 release cursor retains failed GPU/context/session/admission and caller-stack roots. Move remaining GPU resource-list/registration host records out of C++ and qualify actual GPU failures/selected alternatives; preserve shared prefill/decode/MTP/matrix owners.",
+      "checked_release_contract": {
+        "path": "include/lie/release_plan.h",
+        "sha256": "ab85d627ac776d22c193b0d8b973a4b1da8397baefb8b7302cbc0ea17e46009d",
+        "GPU_context": "src/models/glm53/gpu.hip.cpp",
+        "GPU_context_sha256": "0ed97ac86e707f6d4d65e7cc8acd6813007b22a66afc35bec75c2538276f5089",
+        "preparation_receipt": "docs/development/validation/refactor-checked-roots-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      }
     },
     {
       "role": "GLM private numerical dependency",
@@ -336,14 +352,14 @@
     {
       "role": "Qwen sampling/vision bridge",
       "path": "adapters/gufo.cpp",
-      "sha256": "acbf5da21abf79828a26c780918a247de516dc2bc0648a608da34cd42157b8a0",
+      "sha256": "af7861b49e1a8733c340827d7917891ce373a005ee23825d984eda090cdb3c3f",
       "current_owner": "C17 sampling operations with transitional SamplerState/vision objects",
       "roadmap_items": [
         "6.1",
         "6.2",
         "6.3"
       ],
-      "remaining": "Final model/reader/weight metadata and Vision Prepare ownership, parent checked-close integration before transitional destructor abort, and final GPU qualification. Sampling/RNG/vocabulary remain separate open ownership.",
+      "remaining": "Published Encoder/Embedding/parent close is checked and retained. Final model/reader/weight metadata, Vision Prepare and unpublished Qwen creation failure ownership remain; sampling/RNG/vocabulary and final GPU qualification stay open.",
       "vision_input_contract": {
         "path": "include/lie/qwen_vision_input.h",
         "sha256": "c3734399c68a66e306daabda683d15eab8f349dc678a2774be10e56ee0067773",

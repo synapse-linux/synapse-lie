@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+include_guard(GLOBAL)
+if(NOT TARGET lie_release_plan)
+  get_filename_component(lie_release_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+  find_package(Threads REQUIRED)
+  add_library(lie_release_plan STATIC "${lie_release_root}/src/release_plan.c")
+  target_include_directories(lie_release_plan PUBLIC "${lie_release_root}/include")
+  target_link_libraries(lie_release_plan PUBLIC Threads::Threads)
+  unset(lie_release_root)
+endif()

@@ -19094,3 +19094,54 @@ Remaining E work stays on the same nine IDs: final C17 roots and checked parent
 close, Vision Prepare and sampling/RNG/state delegation, obsolete dependency
 removal and final GPU/model/vision/reactive/fault/Q2 acceptance. F stays deferred.
 [Receipt](development/validation/refactor-vision-kernels-preparation-2026-10-16.json).
+
+## October 16 — shared C17 checked published-root retirement
+
+One embedded C17 release plan now controls ordered provider teardown for Qwen
+published model/session roots and the GLM GPU context. Creator, static callbacks
+and context bind once without allocation. Close stops at the first failed step,
+retains its cursor and first error, and resumes only on another owner-side close.
+Completed steps never repeat; wrong-owner and callback reentry execute no step.
+No inference retry, error clearing, new thread or per-token callback is added.
+
+Qwen closes published model/session children before C++ destruction. Existing
+shared Runtime pinning remains: closing the model handle while sequences/prompts
+exist only drops that handle, and the last external handle performs checked
+model close. Preparation failure keeps sequence. Session close retires graphs,
+vision descriptor storage and independent embeddings before ordinary allocations;
+failed embeddings stay referenced. Unhandled unpublished Qwen load/create
+failures and final C17 model/reader/weights/forward ownership remain open.
+
+GLM now keeps failed buffer/registration nodes, BLAS/stream handles and all
+parent session/mapping/host storage. Partial GPU open hands back an owner for
+checked cleanup. Failed session-open cleanup and executor-create can return a
+retained partial handle; the model live-sequence count pins its weights. Caller
+signal-stack failure likewise keeps sequence after GPU close. The existing
+inference guard is byte-identical: close uses its old failed latch on the cold
+path. Remaining GPU resource-list host metadata still resides in C++; this is
+not final allocation-owner retirement or hardware fault qualification.
+
+Seven focused normal and seven ASan/UBSan CPU tests pass. Fixtures compile the
+actual selected Qwen model/session and published-handle release bindings with
+recording children; actual GLM GPU host code with a recording SDK; actual GLM
+session/executor with failure mocks; and the common C17 worker. Cases cover
+ordered drain/free/unregister/BLAS/stream faults, partial SDK open, failed
+admission cleanup, shared-last-handle release, preparation failure, wrong owner,
+callback reentry, signal-stack restore and repeated close. No numerical forward,
+original weights or GPU is used; LeakSanitizer remains disabled under ptrace.
+Eight real consumer syntax checks, strict C17, provider r44 and four Qwen/GLM
+bench/server builds pass. All four products contain one canonical C17 release
+implementation. All229 dispatch hashes,75 unaffected GLM source hashes, the
+selected GLM profile,68 protected pending paths and historical/last-qualified
+binaries verify. All tracked owned HIP numerical files remain byte-identical.
+Source audit also confirms unchanged Qwen forward/control/upload and unchanged
+GLM numerical/allocation/transfer suffix and session allocation plans.
+
+Two fixture compile failures and one product static-link failure remain saved.
+The latter exposed the engine-only C17 archive dependency; the canonical release
+archive now rescans inside the shared provider link group for every client,
+rather than adding a bench-only workaround. No numerical code changed for these
+failures. Peak CPU85.5 C below95 C. No GPU/model/performance run or develop merge.
+The same nine E IDs remain open, with exact remaining root work retained in the
+new receipt. F and historical ignored-close causality N2 stay deferred.
+[Receipt](development/validation/refactor-checked-roots-preparation-2026-10-16.json).

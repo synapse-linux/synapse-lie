@@ -856,12 +856,15 @@ lifetime. The former owning Gufo Lt planner is no longer linked into this Qwen
 product. Encoder/frame/embedding allocations, its nonblocking stream and BLAS
 handle, and queued host staging now use C17 resource owners. The nine vision
 kernel families now live in LIE HIP modules, with C17 launch geometry and the
-original encoder `-O2` options. Outer reader/weight metadata, parent checked
-closure and complete engine retirement are pending. These are CPU/build
+original encoder `-O2` options. Published parent close is checked; outer
+reader/weight metadata, unpublished creation cleanup and complete engine
+retirement are pending. These are CPU/build
 preparations, not vision GPU qualification.
 
 The shared C17 core also retains failed sequence/model releases and their host
 storage. It exposes owner-side release retry and keeps errors visible; bench
 and server exit nonzero on blocked shutdown. CPU lifetime/reactive fixtures
-cover this contract. Final provider integration and GPU fault qualification
-remain part of phase E.
+cover this contract. Published Qwen/GLM roots now use the shared C17 ordered
+release plan before destroying their children. Failed GPU/session/mapping or
+caller-stack release retains the owner for checked close. Final C17 model/
+session/reader ownership and actual GPU fault qualification remain part of E.

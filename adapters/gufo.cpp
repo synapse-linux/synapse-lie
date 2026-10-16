@@ -524,9 +524,31 @@ extern "C" lie_status lie_model_get_info(lie_model *m, lie_model_info *info, lie
         return LIE_OK;
     });
 }
+/* Preserve the ABI's shared Runtime lifetime: closing a model handle while
+ * sequences/prompts remain drops that handle only. The last external handle
+ * must perform checked child retirement before releasing the Runtime. */
+static lie_status close_last_runtime(const std::shared_ptr<Runtime>& runtime,lie_error *e) noexcept {
+#ifdef LIE_GUFO_CHECKED_ROOTS
+    if(runtime.use_count()!=1)return LIE_OK;
+    try {
+        std::string detail;
+        if(!runtime->model->LieClose(&detail)) {
+            runtime->failed=true;return error(e,LIE_BACKEND_FAILED,detail.c_str());
+        }
+        return LIE_OK;
+    } catch(const std::exception& ex) {
+        runtime->failed=true;return error(e,LIE_BACKEND_FAILED,ex.what());
+    } catch(...) {
+        runtime->failed=true;return error(e,LIE_BACKEND_FAILED,"Unknown model close exception");
+    }
+#else
+    (void)runtime;(void)e;return LIE_OK;
+#endif
+}
 extern "C" lie_status lie_model_close(lie_model **m, lie_error *e) {
     if (!m || !*m) return error(e, LIE_INVALID, "invalid model handle");
     auto status = owner((*m)->runtime, e, true); if (status != LIE_OK) return status;
+    status=close_last_runtime((*m)->runtime,e);if(status!=LIE_OK)return status;
     delete *m; *m = nullptr; return LIE_OK; // Sequences pin Runtime independently.
 }
 extern "C" lie_status lie_model_tokenize(lie_model *m, const char *text, size_t bytes,
@@ -1106,7 +1128,22 @@ extern "C" lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
     if (!s || !*s) return error(e, LIE_INVALID, "invalid sequence handle");
     auto status = owner((*s)->runtime, e, true); if (status != LIE_OK) return status;
     status=close_preparation(*s,e);
-    delete *s; *s = nullptr; return status;
+    if(status!=LIE_OK){(*s)->runtime->failed=true;return status;}
+#ifdef LIE_GUFO_CHECKED_ROOTS
+    try {
+        std::string detail;
+        if((*s)->session&&!(*s)->session->LieClose(&detail)) {
+            (*s)->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,detail.c_str());
+        }
+        (*s)->session.reset();
+    } catch(const std::exception& ex) {
+        (*s)->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,ex.what());
+    } catch(...) {
+        (*s)->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,"Unknown sequence close exception");
+    }
+#endif
+    status=close_last_runtime((*s)->runtime,e);if(status!=LIE_OK)return status;
+    delete *s; *s = nullptr; return LIE_OK;
 }
 extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t chunk,
     const unsigned char scope[32],lie_error *e) {
@@ -1568,6 +1605,7 @@ extern "C" lie_status lie_vision_prompt_close(lie_vision_prompt **p,lie_error *e
      * owner-thread rule, but do not treat destruction as executor reentry. */
     if((*p)->runtime->owner!=std::this_thread::get_id())
         return error(e,LIE_WRONG_OWNER,"device worker ownership violation");
+    auto status=close_last_runtime((*p)->runtime,e);if(status!=LIE_OK)return status;
     delete *p;*p=nullptr;return LIE_OK;
 }
 
