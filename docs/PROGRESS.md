@@ -19145,3 +19145,47 @@ failures. Peak CPU85.5 C below95 C. No GPU/model/performance run or develop merg
 The same nine E IDs remain open, with exact remaining root work retained in the
 new receipt. F and historical ignored-close causality N2 stay deferred.
 [Receipt](development/validation/refactor-checked-roots-preparation-2026-10-16.json).
+
+## Phase E — retained construction and C17 weight upload, 2026-10-16
+
+The selected LIE Qwen factories now publish model/device/executor/native-session
+roots before GPU creation. Common-core admission preserves a non-null failed
+model for checked retirement; session creation retains its parent and steering
+storage on status failure or exception. The high session/logits host wrapper
+is allocated before native GPU resources, and the RoPE copy borrows the retained
+executor's copied frequency storage rather than a temporary Options vector.
+No weight values, numerical reductions, precision or dispatch policy changed.
+
+Weight-upload scheduling and resource ownership now reside in C17: sixteen
+readers, sixteen queues/streams, FIFO32, 16MiB chunks and 4096-byte direct-I/O
+alignment preserve the original transfer structure. Six HIP leaves perform SDK
+operations only. Read/copy failures and retirement failures are separate;
+checked close joins readers before releasing staging or caller destinations,
+retains uncertain SDK resources and never replays a copy. Linux descriptor
+retirement records an error without retrying a reused descriptor number.
+Imported provider targets expose their C17 archive dependencies to both clients.
+
+Nine focused CPU tests and nine ASan/UBSan tests pass, with LeakSanitizer disabled
+under ptrace. Actual construction/release bindings are compiled with recording
+children; actual SDK leaves are compiled with a private fake SDK. Cases include
+partial admission and child creation, exceptions, wrong owner/reentry,
+uncertain copies, failed stream/pinned release, partial worker creation,
+descriptor-number reuse, chunk boundaries, direct-I/O fallback, EINTR, short
+reads and EOF. These tests use synthetic temporary files, no original weights,
+GPU operations or model forward. Eight actual-consumer syntax checks and strict
+C17 compilation pass. Provider r45 compiles with the original SDK-leaf O2;
+Qwen bench/server contain one C17 upload implementation and no legacy uploader
+symbols. All four Qwen/GLM bench/server products build and verify; 238 dispatch
+hashes, 65 unchanged HIP numerical files, 79 unchanged GLM files, the selected
+GLM profile, 68 protected pending paths and both protected historical binaries
+match. Peak CPU88.25 C remains below95 C. Initial fixture/syntax failures remain
+preserved beside the successful reruns.
+[Preparation receipt](development/validation/refactor-weight-upload-preparation-2026-10-16.json).
+
+The nine E items remain open. Final C17 model/session/reader/forward ownership,
+remaining sampling/vision/state delegation, GLM resource-list metadata and
+provider/build retirement still need implementation and phase-end hardware
+qualification. The selected C17 row reader's void destroy still ignores join,
+FD close and synchronization destruction errors; this remains explicit work.
+Legacy convenience constructors also remain transitional. No new GPU inference,
+performance claim or develop merge; F and historical N2 causality stay deferred.

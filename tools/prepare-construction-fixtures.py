@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Extract actual retained-construction host bindings; no numerical bodies."""
+import argparse,json
+from pathlib import Path
+
+def function(source,signature):
+ a=source.index(signature);at=source.index('{',a)+1;depth=1
+ while depth:depth+=(source[at]=='{')-(source[at]=='}');at+=1
+ return source[a:at]+'\n'
+p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);args=p.parse_args();args.output.mkdir(parents=True,exist_ok=True)
+root=Path(__file__).resolve().parents[1]
+edits=json.loads((root/'adapters/gufo-state/construction-owned-edits.json').read_text())['edits']
+engine=next(e['new'] for e in edits if e['path'].endswith('engine.cpp'))
+parts=[function(engine,s) for s in ['Model::Model()','bool Model::LieClose(','Session::Session(','bool Session::LieClose(','bool Model::LieLoad(','bool Model::LieCreateSession(']]
+(args.output/'qwen_construction_engine.inc').write_text('// SPDX-License-Identifier: MIT\n'+''.join(parts))
+adapter=(root/'adapters/gufo.cpp').read_text()
+parts=[function(adapter,s) for s in ['static lie_status close_last_runtime(','extern "C" lie_status lie_model_close(','extern "C" lie_status lie_sequence_create(','extern "C" lie_status lie_sequence_close(']]
+(args.output/'qwen_construction_adapter.inc').write_text('// SPDX-License-Identifier: MIT\n'+''.join(parts))
+a=adapter.index('        std::string message;\n#ifdef LIE_GUFO_CONSTRUCTION_OWNERS')
+b=adapter.index('#ifdef LIE_GUFO_QWEN_MATRIX_PLAN',a)
+(args.output/'qwen_model_publication.inc').write_text('// SPDX-License-Identifier: MIT\n'+adapter[a:b])

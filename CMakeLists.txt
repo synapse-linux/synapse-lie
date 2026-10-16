@@ -583,12 +583,21 @@ include(cmake/release-plan.cmake)
 add_library(lie_qwen_matrix STATIC ${LIE_QWEN_MATRIX_BINDING_SOURCES} ${LIE_QWEN_DENSE_POLICY_SOURCES})
 target_include_directories(lie_qwen_matrix PUBLIC include)
 target_link_libraries(lie_qwen_matrix PUBLIC lie_gguf lie_dispatch Threads::Threads lie_release_plan)
+include(cmake/weight-upload.cmake)
 target_include_directories(lie_qwen_chat PUBLIC include)
 target_link_libraries(lie_qwen_chat PUBLIC lie_chat_history lie_sampling lie_tool_arguments lie_prompt)
 add_library(lie_reasoning STATIC src/reasoning.c src/reasoning_format.c)
 target_include_directories(lie_reasoning PUBLIC include)
 target_link_libraries(lie_reasoning PUBLIC lie_text)
 if(BUILD_TESTING)
+  add_executable(test-weight-upload tests/test_weight_upload.cpp kernels/hip/weight_upload.cpp)
+  target_compile_features(test-weight-upload PRIVATE cxx_std_20)
+  target_compile_options(test-weight-upload PRIVATE -UNDEBUG)
+  target_include_directories(test-weight-upload BEFORE PRIVATE tests/fake_weight_sdk)
+  target_link_libraries(test-weight-upload PRIVATE lie_weight_upload)
+  target_link_options(test-weight-upload PRIVATE -Wl,--wrap=close,--wrap=pread,--wrap=pthread_create)
+  add_test(NAME weight-upload-original-pipeline-and-retained-creation COMMAND test-weight-upload)
+  set_tests_properties(weight-upload-original-pipeline-and-retained-creation PROPERTIES TIMEOUT 90)
   include(tests/retirement-fixtures.cmake)
   add_executable(test-qwen-vision-launch tests/test_qwen_vision_launch.cpp tests/vision_launch_fixture.cpp)
   target_compile_features(test-qwen-vision-launch PRIVATE cxx_std_20)
@@ -3595,15 +3604,10 @@ if(LIE_GUFO_RUNTIME)
   target_compile_features(lie_gufo PRIVATE cxx_std_20)
   # State-access headers also expose the private C17 sampling bridge headers.
   target_include_directories(lie_gufo PRIVATE include adapters "${GUFO_SOURCE}")
+  include(cmake/provider/Link.cmake)
+  lie_link_gufo_provider(lie_gufo "${GUFO_BUILD}")
   target_link_libraries(lie_gufo PUBLIC lie_qwen_matrix lie_sequence_policy lie_chat_history lie_qwen_chat lie_rope lie_vision lie_steering_state lie_dispatch
     lie_qwen_state lie_qwen_ngram lie_store
-    "-Wl,--start-group"
-    "${GUFO_BUILD}/src/models/qwen38_flash_next/libgufo_qwen38_flash_next.a"
-    "${GUFO_BUILD}/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a"
-    "${GUFO_BUILD}/libgufo_core.a"
-    # Engine-only C17 dependencies must be rescanned with the provider archives.
-    # Use the canonical product target, not a second provider-owned core copy.
-    "$<TARGET_FILE:lie_release_plan>" "-Wl,--end-group"
     hip::host roc::hipblas roc::hipblaslt roc::rocblas ICU::uc ICU::i18n
     OpenSSL::Crypto PNG::PNG JPEG::JPEG PkgConfig::CURL Threads::Threads)
   target_link_libraries(synapse-lie-server PRIVATE lie_gufo)

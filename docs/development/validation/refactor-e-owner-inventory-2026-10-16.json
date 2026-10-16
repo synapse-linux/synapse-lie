@@ -2,7 +2,7 @@
   "schema": "synapse-lie.refactor-owner-inventory.v1",
   "phase": "E",
   "phase_complete": false,
-  "source_baseline": "1e949412a3089c73e6d154e7611c9ec66e348def",
+  "source_baseline": "bdddf4008f21cb69eca7b10d8d07099cde90a127",
   "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
   "entries": [
     {
@@ -28,13 +28,13 @@
     {
       "role": "Qwen loaded model and weights",
       "path": "adapters/gufo.cpp",
-      "sha256": "af7861b49e1a8733c340827d7917891ce373a005ee23825d984eda090cdb3c3f",
+      "sha256": "34cdceb82af712e7d9cff17d5bbfc755f3df63b291a857ceca51efbe1e5c8426",
       "current_owner": "Transitional shared Runtime and qfn::Model",
       "roadmap_items": [
         "0.1",
         "6.2"
       ],
-      "remaining": "Published model child close uses a C17 ordered release cursor. Replace outer Model::Load/CreateSession/shared_ptr, reader/weight metadata and WeightUpload staging; preserve roots on unpublished Qwen load/create failure before any destructor.",
+      "remaining": "Selected LIE construction now retains partial model/device/executor/native-session roots before GPU calls; C17 owns WeightUpload staging. Replace remaining outer shared Runtime/Model, reader/weight metadata and forward orchestration; retire legacy convenience constructors and qualify real GPU failure paths.",
       "resource_contract": {
         "path": "include/lie/gpu_resources.h",
         "sha256": "f70bf755ddcacbbeb02e5d99fc387a5546bf87ea418d38311b2e673b657b2879",
@@ -51,12 +51,18 @@
         "implementation_sha256": "2e856a5d2973aabf707386725e6205217a262c76bdec0c55374bb44525eb2b82",
         "preparation_receipt": "docs/development/validation/refactor-checked-roots-preparation-2026-10-16.json",
         "GPU_qualified": false
+      },
+      "weight_upload_contract": {
+        "path": "include/lie/weight_upload.h",
+        "sha256": "03546ab333a265bc5a4b672e929e8e52fa383e1a9a27a1f65f6100ddcdaf9a67",
+        "preparation_receipt": "docs/development/validation/refactor-weight-upload-preparation-2026-10-16.json",
+        "GPU_qualified": false
       }
     },
     {
       "role": "Qwen session and graphs",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r44-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
-      "sha256": "2456dff54463f5846bc14232cb6caa1eaa3a444e1799628ee496ba89757abf3d",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r45-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "sha256": "791ec01fdbb8dc05491524b0d7a59d895bd9d2c0af8b2c659bee1b8f7790b146",
       "current_owner": "Transitional Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
       "roadmap_items": [
         "0.1",
@@ -96,8 +102,8 @@
     },
     {
       "role": "Qwen numerical queue/topology",
-      "path": ".deps/gufo-state-access-refactor-e-provider-r44-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "sha256": "c9f546600bdf8a0d225a397889ab4e302549a8ab4044440327cc700ed0de8b2d",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r45-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "sha256": "567e41519216e83156108200aebe2557d8a5197303c7f02f4793364e4f318e59",
       "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
       "roadmap_items": [
         "0b.1",
@@ -352,7 +358,7 @@
     {
       "role": "Qwen sampling/vision bridge",
       "path": "adapters/gufo.cpp",
-      "sha256": "af7861b49e1a8733c340827d7917891ce373a005ee23825d984eda090cdb3c3f",
+      "sha256": "34cdceb82af712e7d9cff17d5bbfc755f3df63b291a857ceca51efbe1e5c8426",
       "current_owner": "C17 sampling operations with transitional SamplerState/vision objects",
       "roadmap_items": [
         "6.1",

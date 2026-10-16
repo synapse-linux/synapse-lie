@@ -3604,7 +3604,11 @@ that handle; the last external Runtime handle performs checked model close.
 Preparation failure retains sequence. DeviceInput closes descriptor storage
 and each independent embedding after graphs retire, before ordinary session
 allocations. The retained handle is closing and cannot resume inference.
-Unpublished Qwen load/create failure ownership remains a separate open gate.
+The selected LIE construction hooks also publish partial Qwen model/session
+handles before GPU creation. Failed admission can return a non-null failed
+handle: callers must close it, even when the operation returned failure.
+Legacy convenience constructors remain transitional; full C17 model/reader
+ownership is still open.
 
 GLM GPU close uses drain, buffer/registration, optional BLAS and stream stages.
 Failed release keeps the exact buffer node/handle linked; a failed drain frees
@@ -3616,3 +3620,15 @@ payloads, model references and host buffers until all GPU and caller-stack
 retirement succeeds. The common C17 worker already handles these outputs.
 No automatic model replay, error clearing or new numerical dispatch is added.
 CPU recording fixtures and sanitizer passes do not qualify actual GPU faults.
+
+`lie/weight_upload.h` is an internal C17 upload-owner contract, not a new
+executor ABI version. Region descriptors are borrowed only during open and
+duplicated by the owner. Open can return a partial owner on failure. Allocation,
+finish, enqueue and close are creator-bound; reader threads invoke only their
+borrowed SDK copy/drain callbacks. Callback context and device destinations
+must outlive checked close. Callbacks must not throw or reenter the owner.
+Close joins readers before draining uncertain transfers and releasing stream,
+pinned storage, descriptor and synchronization resources. It stops at the
+first retirement failure and retains the exact owner; explicit retry never
+replays a read or device copy. A failed work operation and a failed retirement
+are distinct. Normal completed transfers require no additional SDK drain.

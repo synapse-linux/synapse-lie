@@ -969,6 +969,19 @@ focused checks, original-model qualification and merge status remain distinct.
   Qwen load/create failures before destructors; GLM C++ GPU resource-list host
   metadata; sampling/vision/state delegation, obsolete build dependencies and
   final qualification. Historical ignored-close causality N2 stays deferred.
+  Selected construction ownership is now prepared: the C17 weight
+  uploader and parent-retained Qwen factories pass nine focused CPU tests and
+  nine ASan/UBSan tests, plus eight actual-consumer syntax checks. Provider r45
+  and all four Qwen/GLM bench/server products pass. The Qwen products contain
+  one C17 upload implementation and no legacy uploader symbols. These are host/lifetime
+  checks, not GPU or model qualification.
+  Reader retirement is a separate remaining boundary: `lie_row_reader_destroy`
+  in `src/row_reader.c` still ignores join, descriptor-close and synchronization
+  destruction results. The selected `adapters/gufo_ngram.hpp` path reaches this
+  C17 reader; ownership must survive failed retirement before the reader/model
+  root can be declared complete. Legacy convenience construction wrappers also
+  remain transitional until their remaining callers/dependencies are removed.
+  [Weight-upload preparation receipt](validation/refactor-weight-upload-preparation-2026-10-16.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.

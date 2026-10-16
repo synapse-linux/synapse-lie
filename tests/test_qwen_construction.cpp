@@ -1,0 +1,209 @@
+// SPDX-License-Identifier: MIT
+// Actual selected host factories and C API handoff, recording children only.
+// No original weights, GPU operations or numerical model forward.
+#include "lie/executor.h"
+#include "lie/checked_release.hpp"
+#include "lie/steering.h"
+#include "lie/qwen_matrix.h"
+#include <algorithm>
+#include <cassert>
+#include <cmath>
+#include <cstdio>
+#include <memory>
+#include <optional>
+#include <ranges>
+#include <span>
+#include <string>
+#include <thread>
+#include <vector>
+#include <iostream>
+static std::string fault,close_fault;
+static unsigned live_resources=0,scope_depth=0;
+struct Resource {
+    std::string name;bool live=true;
+    explicit Resource(const char *n):name(n){++live_resources;}
+    bool LieClose(std::string *e) {
+        if(!live)return true;
+        if(close_fault==name){if(e)*e="close-"+name;return false;}
+        live=false;--live_resources;return true;
+    }
+    bool LieCloseResources(std::string *e){return LieClose(e);}
+    ~Resource(){assert(!live);}
+};
+namespace gufo::core {
+enum class SessionMode {kAutoregressive,kSpeculative};
+struct Region {int file_descriptor=4;};
+struct GgufReader {
+    std::vector<Region> regions{{}};
+    static std::shared_ptr<GgufReader> OpenFile(const std::string&,std::string *e) {
+        if(fault=="reader"){if(e)*e=fault;return nullptr;}
+        return std::make_shared<GgufReader>();
+    }
+    const auto& GetMappedRegions()const{return regions;}
+};
+}
+namespace qfn {
+namespace core = gufo::core;
+constexpr unsigned kMaxMtpDraftTokens=7;
+using gufo::core::GgufReader;
+struct Config {unsigned num_layers=1,hidden_size=4,context_length=128,ple_head_dim=4;int ple_layer=-1;};
+struct ModelOptions {
+    unsigned decode_concurrency=1,max_draft_tokens=1,max_context=16,lie_context_limit=0;
+    float lie_rope_attention=1;
+    std::vector<float> lie_rope_inv_frequency;
+    std::span<const float> lie_steering_values{};
+    std::string mtp_model_path,vision_model_path;
+};
+struct ModelWeights {
+    Config config;
+    struct {unsigned shard=0,file_offset=0,rows=1,type=0;} ple_table;
+    static std::optional<ModelWeights> Bind(const GgufReader&,std::string *e) {
+        if(fault=="bind"){if(e)*e=fault;return {};}
+        return ModelWeights{};
+    }
+};
+struct MtpWeights {
+    static std::optional<MtpWeights> Bind(const GgufReader&,const Config&,std::string*){return MtpWeights{};}
+};
+struct NgramTable {
+    static std::unique_ptr<NgramTable> Open(int,unsigned,unsigned,unsigned,unsigned,std::string*){return std::make_unique<NgramTable>();}
+};
+namespace tokenization {
+struct QwenTokenizer {
+    static std::unique_ptr<QwenTokenizer> CreateFromGguf(const GgufReader&,std::string *e) {
+        if(fault=="tokenizer"){if(e)*e=fault;return nullptr;}
+        return std::make_unique<QwenTokenizer>();
+    }
+};
+}
+namespace qwen::vision {
+struct Encoder:Resource {
+    Encoder():Resource("vision"){}
+    static std::shared_ptr<Encoder> Open(const std::string&,const std::string&,unsigned) {
+        if(fault=="vision")throw std::runtime_error(fault);
+        return std::make_shared<Encoder>();
+    }
+};
+}
+static void AssignError(std::string *e,const std::string& message){if(e)*e=message;}
+namespace rocm {
+struct Session:Resource {Session():Resource("native"){};};
+struct DeviceModel:Resource {
+    DeviceModel():Resource("device"){}
+    static bool LieUpload(const ModelWeights&,const GgufReader&,const MtpWeights*,const GgufReader*,
+        std::unique_ptr<DeviceModel> *out,std::string *e) {
+        *out=std::make_unique<DeviceModel>();
+        if(fault=="device_throw")throw std::runtime_error(fault);
+        if(fault=="device"){if(e)*e=fault;return false;}
+        return true;
+    }
+};
+struct Executor:Resource {
+    struct Options {
+        unsigned max_batch=0,max_logit_rows=0,max_speculative=0;
+        float lie_rope_attention=1;std::vector<float> lie_rope_inv_frequency;
+        std::span<const float> lie_steering_values;
+    };
+    Executor():Resource("executor"){}
+    static bool LieCreate(const DeviceModel&,NgramTable*,Options,std::unique_ptr<Executor>* out,std::string *e) {
+        *out=std::make_unique<Executor>();
+        if(fault=="executor_throw")throw std::runtime_error(fault);
+        if(fault=="executor"){if(e)*e=fault;return false;}
+        return true;
+    }
+    bool LieCreateSession(gufo::core::SessionMode,unsigned,std::unique_ptr<Session> *out,std::string *e) {
+        *out=std::make_unique<Session>();
+        if(fault=="native_throw")throw std::runtime_error(fault);
+        if(fault=="native"){if(e)*e=fault;return false;}
+        return true;
+    }
+};
+}
+class Session;
+class Model:public std::enable_shared_from_this<Model> {
+public:
+    lie_release_plan lie_release_{};ModelOptions options_;
+    std::shared_ptr<GgufReader> reader_,mtp_reader_;
+    std::unique_ptr<ModelWeights> weights_;std::unique_ptr<MtpWeights> mtp_weights_;
+    std::unique_ptr<tokenization::QwenTokenizer> tokenizer_;std::unique_ptr<NgramTable> ngram_;
+    std::shared_ptr<qwen::vision::Encoder> vision_;
+    std::unique_ptr<rocm::Executor> executor_;std::unique_ptr<rocm::DeviceModel> device_;
+    Model();bool LieClose(std::string*);
+    static bool LieLoad(const std::string&,const ModelOptions&,std::shared_ptr<Model>*,std::string*);
+    bool LieCreateSession(gufo::core::SessionMode,unsigned,std::unique_ptr<Session>*,std::string*);
+    unsigned PrefillCapacity()const{return 4;}
+    unsigned DecodeConcurrency()const{return options_.decode_concurrency;}
+    unsigned VocabSize()const{return 8;}
+    unsigned MaxContext()const{return options_.max_context;}
+    bool HasMtp()const{return bool(mtp_weights_);}
+};
+class Session {
+public:
+    lie_release_plan lie_release_{};std::shared_ptr<Model> model_;std::unique_ptr<rocm::Session> session_;
+    struct Policy {Policy(unsigned,unsigned){}} draft_length_;std::vector<float> logits_;bool valid_=true;
+    Session(std::shared_ptr<Model>,std::unique_ptr<rocm::Session>);
+    bool LieClose(std::string*);
+    bool LieConfigureSteering(float,float,std::string*){return true;}
+};
+#include "qwen_construction_engine.inc"
+}
+struct Runtime {
+    std::shared_ptr<qfn::Model> model;bool failed=false;
+    std::thread::id owner=std::this_thread::get_id();
+    lie_steering_bank *steering_bank=nullptr;lie_steering_settings steering_defaults{};
+    lie_qwen_matrix_observer matrix_observer{};
+};
+struct lie_model {std::shared_ptr<Runtime> runtime;};
+struct lie_sequence {
+    std::shared_ptr<Runtime> runtime;std::unique_ptr<qfn::Session> session;lie_steering_policy *steering=nullptr;
+    ~lie_sequence(){if(steering)lie_steering_policy_release(&steering);}
+};
+namespace lie_gufo {
+struct MatrixObservationScope {
+    explicit MatrixObservationScope(lie_qwen_matrix_observer*){++scope_depth;}
+    ~MatrixObservationScope(){--scope_depth;}
+};
+}
+static lie_status error(lie_error *e,lie_status s,const char *message) {
+    if(e)std::snprintf(e->message,sizeof(e->message),"%s",message);
+    return s;
+}
+static lie_status owner(const std::shared_ptr<Runtime>& r,lie_error *e,bool closing=false) {
+    if(r->owner!=std::this_thread::get_id())return error(e,LIE_WRONG_OWNER,"wrong fixture owner");
+    return r->failed&&!closing?error(e,LIE_BACKEND_FAILED,"failed fixture runtime"):LIE_OK;
+}
+static lie_status close_preparation(lie_sequence*,lie_error*){return LIE_OK;}
+#define LIE_GUFO_CONSTRUCTION_OWNERS 1
+#define LIE_GUFO_CHECKED_ROOTS 1
+#define LIE_GUFO_STATE_ACCESS 1
+#include "qwen_construction_adapter.inc"
+static lie_status open(lie_model **out,lie_error *e) {
+    try {
+        auto r=std::make_shared<Runtime>();qfn::ModelOptions options;const std::string path="fixture";
+#include "qwen_model_publication.inc"
+        r->failed=false;return LIE_OK;
+    } catch(const std::exception& ex){return error(e,LIE_BACKEND_FAILED,ex.what());}
+}
+int main() {
+    lie_error e{};
+    for(const char *stage:{"reader","bind","vision","tokenizer","device","device_throw","executor","executor_throw"}) {
+        fault=stage;lie_model *m=nullptr;
+        assert(open(&m,&e)==LIE_BACKEND_FAILED&&m&&m->runtime->failed);
+        if(fault=="executor") {
+            close_fault="device";assert(lie_model_close(&m,&e)==LIE_BACKEND_FAILED&&m);
+            close_fault.clear();
+        }
+        assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources&&!scope_depth);
+    }
+    for(const char *stage:{"native","native_throw"}) {
+        fault.clear();lie_model *m=nullptr;assert(open(&m,&e)==LIE_OK&&m);
+        fault=stage;lie_sequence *s=nullptr;
+        assert(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED&&s&&s->session&&m->runtime->failed&&!scope_depth);
+        assert(lie_model_close(&m,&e)==LIE_OK&&!m&&live_resources);
+        close_fault="native";assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s);
+        close_fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&!live_resources);
+    }
+    auto *empty=new lie_model{std::make_shared<Runtime>()};
+    assert(lie_model_close(&empty,&e)==LIE_OK&&!empty);
+    std::puts("CPU actual Qwen construction handoff: partial model/native session, throws and retained cleanup pass; no GPU/model forward");
+}

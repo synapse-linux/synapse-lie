@@ -383,8 +383,18 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         options.decode_concurrency = width;
         options.max_draft_tokens = mtp_path?drafts:1;
         if(mtp_path)options.mtp_model_path=mtp_path;
-        std::string message; r->model = qfn::Model::Load(path, options, &message);
-        if (!r->model) return error(e, LIE_BACKEND_FAILED, message.c_str());
+        std::string message;
+#ifdef LIE_GUFO_CONSTRUCTION_OWNERS
+        // Publish a closing parent before GPU construction. Every early return
+        // or exception now leaves an opaque owner for the C17 admission cleanup.
+        auto result=std::make_unique<lie_model>();result->runtime=r;
+        r->failed=true;*out=result.release();
+        if(!qfn::Model::LieLoad(path,options,&r->model,&message))
+            return error(e,LIE_BACKEND_FAILED,message.c_str());
+#else
+        r->model=qfn::Model::Load(path,options,&message);
+        if(!r->model)return error(e,LIE_BACKEND_FAILED,message.c_str());
+#endif
 #ifdef LIE_GUFO_QWEN_MATRIX_PLAN
         const auto matrix_status=lie_gufo::bind_model_matrices(*r->model,r->output_binding,r->matrix_observer,e);
         if(matrix_status!=LIE_OK)return matrix_status;
@@ -411,8 +421,14 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         for(const auto* reader:readers)if(reader){auto pinned=pin_files(*reader);if(pinned!=LIE_OK)return pinned;}
         if(r->state_files.size()!=witnesses.size())return error(e,LIE_INVALID,"admitted model file set changed during load");
 #endif
-        auto result = std::make_unique<lie_model>(); result->runtime = std::move(r);
-        *out = result.release(); if (e) e->message[0] = 0; return LIE_OK;
+#ifdef LIE_GUFO_CONSTRUCTION_OWNERS
+        r->failed=false;
+#else
+        auto result=std::make_unique<lie_model>();result->runtime=std::move(r);
+        *out=result.release();
+#endif
+        if(e)e->message[0]=0;
+        return LIE_OK;
     } catch (const std::exception &ex) { return error(e, LIE_BACKEND_FAILED, ex.what()); }
       catch (...) { return error(e, LIE_BACKEND_FAILED, "unknown model load exception"); }
 }
@@ -529,7 +545,7 @@ extern "C" lie_status lie_model_get_info(lie_model *m, lie_model_info *info, lie
  * must perform checked child retirement before releasing the Runtime. */
 static lie_status close_last_runtime(const std::shared_ptr<Runtime>& runtime,lie_error *e) noexcept {
 #ifdef LIE_GUFO_CHECKED_ROOTS
-    if(runtime.use_count()!=1)return LIE_OK;
+    if(runtime.use_count()!=1||!runtime->model)return LIE_OK;
     try {
         std::string detail;
         if(!runtime->model->LieClose(&detail)) {
@@ -723,8 +739,15 @@ extern "C" lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_temp
 }
 extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
     if (!m || !out || *out) return error(e, LIE_INVALID, "invalid sequence output");
-    return guarded(m->runtime, e, [&] {
-        auto result = std::make_unique<lie_sequence>(); result->runtime = m->runtime;
+#ifdef LIE_GUFO_CONSTRUCTION_OWNERS
+    auto status=owner(m->runtime,e);if(status!=LIE_OK)return status;
+    if(e)e->message[0]=0;
+    try {
+        lie_gufo::MatrixObservationScope matrices(&m->runtime->matrix_observer);
+#else
+    return guarded(m->runtime,e,[&] {
+#endif
+        auto result=std::make_unique<lie_sequence>();result->runtime=m->runtime;
         if(m->runtime->steering_bank){
             lie_steering_policy_options options{LIE_STEERING_POLICY_ABI,sizeof(options),m->runtime->model->MaxContext(),
                 m->runtime->steering_bank,m->runtime->steering_defaults};
@@ -732,15 +755,40 @@ extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_
             if(rc!=LIE_OK)return rc;
         }
         std::string message;
-        result->session = m->runtime->model->CreateSession(m->runtime->model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive,
-                                                         m->runtime->model->MaxContext(), &message);
-        if (!result->session) return failed(m->runtime, e, message);
+#ifdef LIE_GUFO_CONSTRUCTION_OWNERS
+        auto* retained=result.release();*out=retained;
+        if(!m->runtime->model->LieCreateSession(
+            m->runtime->model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive,
+            m->runtime->model->MaxContext(),&retained->session,&message)) {
+            m->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,message.c_str());
+        }
+#else
+        result->session=m->runtime->model->CreateSession(m->runtime->model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive,
+            m->runtime->model->MaxContext(),&message);
+        if(!result->session)return failed(m->runtime,e,message);
+#endif
 #ifdef LIE_GUFO_STATE_ACCESS
+#ifdef LIE_GUFO_CONSTRUCTION_OWNERS
+        if(retained->steering&&!retained->session->LieConfigureSteering(m->runtime->steering_defaults.ffn,
+                m->runtime->steering_defaults.attention,&message)) {
+            m->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,message.c_str());
+        }
+#else
         if(result->steering&&!result->session->LieConfigureSteering(m->runtime->steering_defaults.ffn,
                 m->runtime->steering_defaults.attention,&message))return failed(m->runtime,e,message);
 #endif
-        *out = result.release(); return LIE_OK;
+#endif
+#ifdef LIE_GUFO_CONSTRUCTION_OWNERS
+        return LIE_OK;
+    } catch(const std::exception& ex) {
+        m->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,ex.what());
+    } catch(...) {
+        m->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,"unknown session creation exception");
+    }
+#else
+        *out=result.release();return LIE_OK;
     });
+#endif
 }
 extern "C" lie_status lie_sequence_configure_steering(lie_sequence *s,const lie_steering_settings *settings,lie_error *e) {
     if(!s||!settings)return error(e,LIE_INVALID,"invalid sequence steering controls");

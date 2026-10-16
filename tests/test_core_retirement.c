@@ -141,6 +141,20 @@ static void model_failure(bool false_success) {
   finish(core,false_success?"model close succeeded with a retained handle":
               "synthetic_retained_model_close_failure");
 }
+static void partial_model_admission(void) {
+  fake_calls_reset();fake_retained_model_close(1,false);
+  lie_core_options options;lie_core_options_init(&options);
+  options.model_path=":fixture-model-partial-open:";options.context=128;
+  options.chunk=4;options.max_active=1;
+  lie_core *core=lie_core_create(&options);assert(core);
+  wait_state(core,LIE_FAILED);lie_core_stop(core);
+  lie_core_retirement_info out=blocked(core,1);
+  assert(out.model_retained&&!out.retained_sequences);
+  fake_calls calls=fake_calls_snapshot();assert(!calls.create&&!calls.prefill&&!calls.decode);
+  assert(lie_core_retirement_retry(core,NULL)==LIE_OK);
+  finish(core,"synthetic_partial_model_open");
+  assert(fake_calls_snapshot().model_close==2);
+}
 static void full_reservation(void) {
   lie_core *core=start(LIE_DECODE_MAX_ROWS,false);
   lie_job *jobs[LIE_DECODE_MAX_ROWS];
@@ -183,6 +197,6 @@ int main(void) {
   snapshot_contract();job_failure(false,false,false);
   job_failure(true,false,false);job_failure(false,true,false);
   job_failure(false,false,true);resident_failure(false);resident_failure(true);
-  model_failure(false);model_failure(true);full_reservation();
+  model_failure(false);model_failure(true);partial_model_admission();full_reservation();
   puts("core retained retirement: PASS (synthetic, no inference)");return 0;
 }

@@ -40,3 +40,17 @@ target_include_directories(test-qwen-root-retirement PRIVATE "${CMAKE_CURRENT_BI
 target_link_libraries(test-qwen-root-retirement PRIVATE lie_release_plan)
 add_test(NAME qwen-actual-published-root-retirement COMMAND test-qwen-root-retirement)
 unset(lie_release_fixture_result)
+
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS adapters/gufo-state/construction-owned-edits.json)
+execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare-construction-fixtures.py"
+  --output "${CMAKE_CURRENT_BINARY_DIR}/generated-test" RESULT_VARIABLE lie_construction_fixture_result)
+if(NOT lie_construction_fixture_result EQUAL 0)
+  message(FATAL_ERROR "Cannot extract Qwen retained construction fixtures")
+endif()
+add_executable(test-qwen-construction tests/test_qwen_construction.cpp)
+target_compile_features(test-qwen-construction PRIVATE cxx_std_20)
+target_compile_options(test-qwen-construction PRIVATE -UNDEBUG)
+target_include_directories(test-qwen-construction PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated-test")
+target_link_libraries(test-qwen-construction PRIVATE lie_release_plan lie_steering_state)
+add_test(NAME qwen-actual-parent-retained-construction COMMAND test-qwen-construction)
+unset(lie_construction_fixture_result)

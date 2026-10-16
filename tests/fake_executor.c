@@ -184,7 +184,7 @@ lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model
     else if(!strcmp(path,":fixture-bad-info-speculation:"))info_fault=5;
     if ((!info_fault&&strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-reasoning-suffix:")&&
          strcmp(path,":fixture-reasoning-alt:")&&strcmp(path,":fixture-reasoning-none:")&&
-         strcmp(path,":fixture-reasoning-invalid:")&&strcmp(path,":fixture-reasoning-mismatch:")&&strcmp(path,":fixture-model-close-failure:")&&strcmp(path,":fixture-model-retained-close-failure:")) ||
+         strcmp(path,":fixture-reasoning-invalid:")&&strcmp(path,":fixture-reasoning-mismatch:")&&strcmp(path,":fixture-model-close-failure:")&&strcmp(path,":fixture-model-retained-close-failure:")&&strcmp(path,":fixture-model-partial-open:")) ||
         o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
     lie_model *m=calloc(1,sizeof(*m)); assert(m);
     m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;m->info_fault=info_fault;m->kernel_plan_fault=atomic_load(&kernel_plan_fault);
@@ -202,7 +202,9 @@ lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model
         m->reasoning_suffix ? "\n</think>\n\n" : "</think>");
     if(!strcmp(path, ":fixture-reasoning-none:"))lie_reasoning_format_init(&m->reasoning_format);
     if(!strcmp(path, ":fixture-reasoning-invalid:"))m->reasoning_format.supported = 2;
-    *out=m; return LIE_OK;
+    *out=m;
+    if(!strcmp(path,":fixture-model-partial-open:")){m->failed=true;return error(e,LIE_BACKEND_FAILED,"synthetic_partial_model_open");}
+    return LIE_OK;
 }
 lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
     (void)e; owner(m); *out=(lie_model_info){.abi_version=LIE_EXECUTOR_ABI,.context_tokens=m->context,.vocab_tokens=2048,.prefill_capacity=m->chunk,.native_batch_capacity=m->width,.speculative_supported=m->mtp};

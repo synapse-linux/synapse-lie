@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+include_guard(GLOBAL)
+if(NOT TARGET lie_weight_upload)
+  get_filename_component(lie_upload_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+  include("${lie_upload_root}/cmake/release-plan.cmake")
+  add_library(lie_weight_upload STATIC "${lie_upload_root}/src/weight_upload.c")
+  target_include_directories(lie_weight_upload PUBLIC "${lie_upload_root}/include")
+  target_link_libraries(lie_weight_upload PUBLIC lie_release_plan Threads::Threads)
+  if(TARGET lie_qwen_matrix)
+    target_link_libraries(lie_weight_upload PUBLIC lie_qwen_matrix)
+  endif()
+  unset(lie_upload_root)
+endif()

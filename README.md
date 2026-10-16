@@ -868,3 +868,11 @@ cover this contract. Published Qwen/GLM roots now use the shared C17 ordered
 release plan before destroying their children. Failed GPU/session/mapping or
 caller-stack release retains the owner for checked close. Final C17 model/
 session/reader ownership and actual GPU fault qualification remain part of E.
+
+The selected Qwen construction path now publishes partial model/session owners
+before GPU creation. Its bounded weight-upload queue, readers, duplicated
+descriptors and pinned/stream lifetimes are implemented in C17; HIP leaves
+perform SDK operations only. The original sixteen readers, FIFO32, 16MiB
+chunks and direct-I/O rules remain unchanged. CPU fault/byte-copy fixtures
+cover this boundary; they are not original-weight or GPU qualification.
+Legacy convenience constructors and final reader/model ownership remain open.
