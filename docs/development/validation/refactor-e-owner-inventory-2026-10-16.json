@@ -66,7 +66,7 @@
       "role": "Qwen host numerical selection",
       "path": "src/models/qwen_dense.c",
       "sha256": "0964adcac0a85dcdc4ed58a27c118078a15b0e7ac5995daa4cf02a3f070f3653",
-      "current_owner": "C17 dense/launch selectors and per-executor route-map metadata; wider path coverage incomplete",
+      "current_owner": "C17 dense/launch selectors, route-map state and MMQ tile/grid policy; full reached coverage incomplete",
       "roadmap_items": [
         "0b.1",
         "5a.2"
@@ -77,6 +77,12 @@
         "sha256": "6a058eb2d1add49dc3a5c38bf9e45a38ac099d13650a1750db54effa8a7bce68",
         "owner": "One C17 state per executor; explicit by-value limits for seven MMQ wrappers",
         "preparation_receipt": "docs/development/validation/refactor-qwen-route-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_mmq_contract": {
+        "path": "include/lie/quantized_matrix.h",
+        "sha256": "0ac262b33b53c60e3f69cd4fd1ea7f91a35ddfe37420211e5d98a51046b0b86e",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-policy-preparation-2026-10-16.json",
         "gpu_qualified": false
       }
     },
@@ -118,12 +124,18 @@
       "role": "GLM private numerical dependency",
       "path": "src/models/glm53/qwen_mmq_wrapper.hip.inc",
       "sha256": "6a033f560b03c4297c6117cfcbee2998de7939c8b0c907803beffb843cb18f3f",
-      "current_owner": "Transitional private upstream MMQ adapter",
+      "current_owner": "Transitional private MMQ numerical adapter; shared C17 LDS footprint owner",
       "roadmap_items": [
         "5a.2",
         "7.1"
       ],
-      "remaining": "Retire old type/header/link dependencies only after equivalent owned MMQ and original-format callers are qualified."
+      "remaining": "Retire old type/header/link dependencies only after equivalent owned MMQ and original-format callers are qualified.",
+      "shared_mmq_contract": {
+        "path": "include/lie/quantized_matrix.h",
+        "sha256": "0ac262b33b53c60e3f69cd4fd1ea7f91a35ddfe37420211e5d98a51046b0b86e",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-policy-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      }
     },
     {
       "role": "Qwen text tokenizer",

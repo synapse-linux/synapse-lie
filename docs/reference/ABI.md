@@ -3211,3 +3211,27 @@ quantization, reductions and error-query boundaries are unchanged. Host tests
 compile the actual typed wrappers against a recorder and the original map
 functions against recorded HIP boundaries. These checks do not establish GPU
 numerical, graph or original-model qualification.
+
+## Shared quantized-matrix policy candidate — October 16, 2026
+
+`lie/quantized_matrix.h` provides device-free C17 MMQ LDS footprints, tile-width
+selection and tiled/stream-K launch geometry. Device capabilities and compiled
+WMMA row/column-wave constants are explicit values supplied by the backend;
+they do not add a tuning interface. Encoded storage IDs retain the pinned GGUF
+values. The21 footprint cases are representation metadata, not admission or
+compiled support for21 model formats.
+
+Qwen preserves the original usable-width predicate, caller-request fallback,
+smallest-width strict tile-count improvement and early stop at one tile.
+The exact DP4A/MMA footprint and warp-aligned144-byte activation blocks select
+the same LDS bytes. Grid plans retain the separate logical column bound and
+routed grid bound, row-tail flag, channel/sample ratios, stream-K units and
+optional fixup bytes/grid. The original signed kbc extent is checked before
+publication. Refusal leaves output unchanged; no HIP call, allocation or wait
+occurs in the policy. Qwen wrappers retain their original kernel/template/
+operand sequence and temporary pool scope. GLM consumes the same LDS calculator
+for its existing matrix/head templates and keeps its current dispatch policy.
+
+CPU original-policy comparisons and sanitized checks establish metadata
+preservation. Final E original/owned arithmetic, changed-input graph replay,
+real model feature and unchanged historical throughput acceptance remain open.

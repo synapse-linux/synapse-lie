@@ -701,8 +701,17 @@ focused checks, original-model qualification and merge status remain distinct.
   unchanged68 protected paths and historical product (peak86.125 C).
   [Route preparation receipt](validation/refactor-qwen-route-preparation-2026-10-16.json).
   Final GPU/model qualification
-  stays pending. The old pool/context and matrix MMQ remain implementation
-  work; moving their numerical consumers does not retire their ownership.
+  stays pending. Shared MMQ LDS footprint now belongs to one C17 source used
+  by Qwen and GLM; Qwen's original usable-width selector and tiled/stream-K
+  grid/fixup geometry also consume explicit C17 plans.20,160 storage-layout,
+  11,700 successful original/actual-selector and245,760 original-grid cases
+  pass, together with twelve normal/ASan/UBSan checks. Kernel operands and
+  templates are unchanged. Provider r23 and Qwen/GLM bench/server products
+  build with the common three C17 symbols; the original GLM numerical options,
+  protected68 paths and historical product are preserved (peak84 C).
+  [MMQ policy preparation receipt](validation/refactor-mmq-policy-preparation-2026-10-16.json).
+  The old pool/context and MMQ numerical templates
+  remain implementation work; moving their host policy does not retire them.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement

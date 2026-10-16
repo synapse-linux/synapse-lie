@@ -529,3 +529,10 @@ transitional C++/HIP path pending separate qualification and replacement.
   and adapter replacements are recorded in third_party/gufo/qwen-route-port.json.
   Explicit per-call metadata replaces the private process-global hints without
   changing the numerical MMQ body. GPU/model qualification remains separate.
+
+- src/quantized_matrix.c retains the selected Gufo/llama.cpp MMQ host layout,
+  usable-width selection and tiled/stream-K geometry under MIT. Provenance is
+  in third_party/gufo/mmq-policy-port.json. Qwen and GLM consume the same C17
+  shared-memory calculator; numerical kernels, format encoding and selected
+  algorithm variants retain their upstream notices. Host policy transfer is
+  not retirement of the remaining private numerical/context/model dependency.

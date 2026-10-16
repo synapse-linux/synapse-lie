@@ -18417,3 +18417,44 @@ run or stage occurred. Matrix MMQ, pool/context, model/session/graph/root,
 vision and remaining sampling/RNG retirement still prevent E closure; the
 final feature/numerical/graph/model and unchanged historical guard remain due.
 No develop merge for this partial phase.
+
+## E common MMQ host policy for Qwen and GLM — October 16, 2026
+
+`lie/quantized_matrix.h` and `src/quantized_matrix.c` centralize the original
+encoded-format LDS footprint. Both Qwen and GLM consume that same C17 source;
+GLM's matrix/head specialization and dispatch remain unchanged. Qwen's usable-
+width selector, caller-request fallback, strict tile-count tie behavior, row/
+column/channel/sample grid and stream-K fixup geometry also move to C17.
+Device capabilities and compiled WMMA constants are supplied values, with no
+device access, allocation, tuning or new synchronization in the policy.
+
+The original numerical prefix and seven Qwen/fifteen GLM kernel call expressions
+are unchanged. Qwen retains its device-query, pool loan, optional fixup
+allocation/zeroing, main launch, last-error and fixup-launch order. The C17
+contract checks extents before publishing values; its21 storage footprint
+cases do not advertise21 admitted or compiled model formats. GLM retains all
+numerical profile options from the prior accepted phase4 product; only its
+build identity and source change. The original pinned GLM layout helper matches
+the Qwen helper used by the independent CPU reference.
+
+20,160 layout comparisons,11,700 successful original/actual selector comparisons
+plus original refusal comparisons, and245,760 original grid/fixup cases pass.
+These cover DP4A/MMA footprints, tails, sparse grid bounds, channel/sample
+broadcast ratios,512/288 expert banks, requested widths, shared-memory limits,
+stream-K fixup and atomic overflow refusal. Twelve focused normal and twelve
+ASan/UBSan checks pass; LSan remains disabled. The initial reference generator
+omitted a typed return; its failure is preserved. The initial host build also
+retains its constexpr/unused-recorder errors; corrected host-only scaffolding
+passes without changing numerical source.
+
+Fresh provider r23, GLM's MMQ numerical library, and both bench/server products
+for each model family build successfully. All four products export the same
+three C17 policy symbols; the numerical archives resolve their policy calls to
+that owner. All68 protected pending paths and the protected ~1570 product hash
+are unchanged. Peak CPU84 C is below95 C. The
+[preparation receipt](development/validation/refactor-mmq-policy-preparation-2026-10-16.json)
+retains exact build/test/source results. No GPU/model/performance test occurred.
+MMQ numerical/quantizer/type helpers, pool/context, Model/Session/graph/root,
+vision and remaining sampling/RNG/provider retirement still prevent E closure.
+Final numerical/graph/model/features and the unchanged historical performance
+guard remain due. No develop merge for this partial phase.

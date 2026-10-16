@@ -1,0 +1,24 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r22-20261016/src/models/qwen38_flash_next/kernels/rocm",
+  "reference_files": {
+    "mmq/mmq.hpp": "71dbb504c71310dfb2b155bb95ca1dab47a6afdb0a6bc507411247618d673d97",
+    "mmq/qfn_mmq_prelude.h": "8d94863a4b812eca0df782181433280db4b578c2071ca9ccdcff0ec64335ba63",
+    "mmq/ggml-common.h": "3a6ac624e0c93e18168e31fd6c2b0f418dc6528723e2f489d6b272393bd6555b",
+    "mmq/qfn_ggml_stubs.h": "bd37707e73fc009e5b3b9aeef1d6a4fe7e5b1ef2db6e9d0f8457612d0c1c13f0"
+  },
+  "numerical_prefix_sha256": "8154978e0c8ed7c790182e9e7b099a8c4e70bd2d71bc7000a210336cc22ab9d4",
+  "arithmetic_changed": false,
+  "gpu_qualified": false,
+  "performance_measured": false,
+  "glm_reference": {
+    "source_commit": "5f20dab3dc9be4c76dff3545cbe1fd120cb7a6c0",
+    "path": "src/models/glm53/qwen_mmq.hip.cpp",
+    "sha256": "3cccf5ec276ac3aad88cb9a05153197ac5544e905f08bafe87c9443ebcc71224",
+    "port_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan/.deps/glm53-qwen-mmq-kernels-v1",
+    "port_manifest": "config/glm53-qwen-mmq-port.json",
+    "original_storage_helpers_match_qwen_reference": true
+  }
+}

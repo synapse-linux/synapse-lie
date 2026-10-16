@@ -79,6 +79,10 @@ Expert route maps and their per-executor state now also belong to C17. Typed
 MMQ calls carry their own row/column limits, replacing two process-global hints.
 Original map/host-call comparisons and sanitizer checks pass; final E GPU/model
 qualification remains pending.
+MMQ shared-memory layout now has one C17 implementation consumed by Qwen and
+GLM. Qwen's original tile-width and tiled/stream-K grid policy also uses C17
+plans. Numerical MMQ bodies and temporary pool/model ownership remain
+transitional; host equality and compilation do not qualify GPU execution.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path

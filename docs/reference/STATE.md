@@ -1019,3 +1019,14 @@ transitional executor. Its full graph, scratch, stream, model/session and
 checked-close transfer remains open, together with matrix MMQ retirement.
 Final E GPU/model qualification must cover changed-input capture/replay,
 mixed/sparse routes and distinct sessions; CPU map equality alone is insufficient.
+
+## Shared MMQ policy value lifetime — October 16, 2026
+
+MMQ device/tile/grid descriptors are per-call C17 values. They borrow no model,
+device buffer or asynchronous observation. Qwen still queries the same device
+at its original wrapper boundaries, then consumes explicit plans in its
+existing numerical enqueue. Stream-K fixup storage remains borrowed from the
+old pool, with unchanged allocation, zeroing, main-launch, last-error and
+fixup-launch order. This source increment does not retire that pool/context or
+make its final close checked. GLM's existing checked buffer/submission lifetime
+and route tickets are unchanged; only duplicate LDS arithmetic is centralized.

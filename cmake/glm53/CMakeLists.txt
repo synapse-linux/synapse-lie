@@ -468,6 +468,7 @@ pkg_check_modules(PCRE2 REQUIRED IMPORTED_TARGET libpcre2-8)
 include("${LIE_ROOT}/cmake/model-storage.cmake")
 include("${LIE_ROOT}/cmake/byte-bpe.cmake")
 add_library(lie_glm53 STATIC
+  "${LIE_ROOT}/src/quantized_matrix.c"
   "${LIE_ROOT}/src/models/glm53/tokenizer.c"
   "${LIE_ROOT}/src/models/glm53.c"
   "${LIE_ROOT}/src/models/glm53/qwen_mmq_layout.c"
