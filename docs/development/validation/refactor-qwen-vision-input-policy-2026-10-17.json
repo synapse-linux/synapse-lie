@@ -14,18 +14,19 @@
   },
   "implementation": "C17 decides encoder embedding reuse from existing cache identity and encoder address and plans sparse image/chunk injection slices. Transitional C++ retains prompt/encoder and launches the original HIP InjectRows kernel without numerical edits.",
   "optimized": {
-    "bench": "build/ref-e-vision-input-product-r95-20261017/synapse-lie-bench",
-    "bench_sha256": "88ba695c2e14cefb9c057ce59250c4376396fb452e44d26e8e6610c9faace505",
+    "adapter_stack": "fixed bounded arrays; no per-injection zero initialization of unused slots",
+    "bench": "build/ref-e-vision-input-product-r96-20261017/synapse-lie-bench",
+    "bench_sha256": "193fc04db6ab8ea13f011c9c8ea384263f90b02f867332e6eddbfd3c96aaa506",
     "focused_ctest": "3/3 exit0: input policy, snapshot v14, malformed Vision sidecar",
     "generated_source_delta": [
       "src/models/qwen/vision/device_input.hip"
     ],
     "gpu_masked_build_info": "bench/server exit0",
-    "provider_receipt": "build/ref-e-vision-input-r95-20261017/BUILD-RECEIPT.json",
-    "provider_receipt_sha256": "63b5debf807d834a94ef83c5d40a9f38aec73365ede9a77ce6caac20f39a085d",
+    "provider_receipt": "build/ref-e-vision-input-r96-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "097a779aa04a699660a1f2efae2ac020cbcc77049a31409b2c7e4e57fd1a69ab",
     "runtime_symbols": "lie_qwen_vision_input_reuse and lie_qwen_vision_input_slices linked in bench and server",
-    "server": "build/ref-e-vision-input-product-r95-20261017/synapse-lie-server",
-    "server_sha256": "8ab6fe06b73ba5809b7a6c2d351d04be6c509da5524ca1c18f5db2ba392ab1c0"
+    "server": "build/ref-e-vision-input-product-r96-20261017/synapse-lie-server",
+    "server_sha256": "0bad39d3ab2328ec09ae426920e14ad3439ea12e76e3e3151df98d6bc438059b"
   },
   "preserved_failures": [
     {
@@ -48,6 +49,11 @@
       "cause": "snapshot test executable was not built; built it and repeated all three tests successfully",
       "exit_code": 8,
       "stage": "first focused product CTest"
+    },
+    {
+      "cause": "correct but zero-initialized two full bounded adapter arrays per injection; superseded by r96 with only those initializers removed",
+      "exit_code": 0,
+      "stage": "first provider iteration r95"
     }
   ],
   "schema": "synapse-lie.validation.v1",
@@ -55,7 +61,7 @@
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "source_sha256": {
     "CMakeLists.txt": "54577aa56da998fb1e74897425542b2036c9f439e71d176848e960e84b4c0ebe",
-    "adapters/gufo-state/qwen-vision-input-policy-owned-edits.json": "7badd0787128b5d8aebd4038394ee0c302976df7202304069eb65886099bbaa3",
+    "adapters/gufo-state/qwen-vision-input-policy-owned-edits.json": "9af6bb9d514ec67373408416d5a8308c95442213453d1ea06b93da1ca554125c",
     "cmake/provider/Source.cmake": "7502e31776340e538ae6af5aa5fe7dca85419d02f78d17e7864009aa2458f651",
     "cmake/qwen-matrix.cmake": "96249b60f2ffa5dc70159c94c8f93ba461030bf1cbb33a27568addd27a447db9",
     "docs/PROGRESS.md": "cd3c9e336dd5e81c715b56394c440043f117b8893d792d1984e7d4f8ef0b909b",
