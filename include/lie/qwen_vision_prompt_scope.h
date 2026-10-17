@@ -8,8 +8,7 @@
 extern "C" {
 #endif
 
-/* Request-owned image identities. RGB buffers remain borrowed by the
- * numerical encoder; this owner retains only immutable placement and hashes. */
+/* Request-owned physical tokens, image identities and RGB8 buffers. */
 typedef struct lie_qwen_vision_prompt_scope lie_qwen_vision_prompt_scope;
 /* Temporary decode/orientation/resize buffers. A successful append transfers
  * exactly the selected slot to the request scope without copying RGB8. */
@@ -21,6 +20,14 @@ uint8_t *lie_qwen_vision_rgb_allocate(void *, unsigned slot, size_t bytes);
 void lie_qwen_vision_rgb_staging_close(lie_qwen_vision_rgb_staging *);
 lie_status lie_qwen_vision_prompt_scope_open(lie_qwen_vision_prompt_scope **,
                                              lie_error *);
+/* Append physical token IDs in rendered order. The view is invalidated by the
+ * next append and remains borrowed from the scope after completion. */
+lie_status lie_qwen_vision_prompt_scope_add_tokens(lie_qwen_vision_prompt_scope *,
+    const uint32_t *tokens, size_t count, lie_error *);
+lie_status lie_qwen_vision_prompt_scope_repeat_token(lie_qwen_vision_prompt_scope *,
+    uint32_t token, size_t count, lie_error *);
+lie_status lie_qwen_vision_prompt_scope_tokens(const lie_qwen_vision_prompt_scope *,
+    const uint32_t **tokens, size_t *count, lie_error *);
 lie_status lie_qwen_vision_prompt_scope_append(lie_qwen_vision_prompt_scope *,
     lie_qwen_image_grid, const uint8_t prefix_identity[32], lie_error *);
 lie_status lie_qwen_vision_prompt_scope_append_rgb(lie_qwen_vision_prompt_scope *,

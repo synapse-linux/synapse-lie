@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_vision_prompt_scope.h"
 #include <stdbool.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,6 +14,8 @@ typedef struct {
     uint32_t width, height;
 } image_scope;
 struct lie_qwen_vision_prompt_scope {
+    uint32_t *tokens;
+    size_t token_count, token_capacity;
     image_scope *images;
     size_t count, capacity;
     uint8_t full[32];
@@ -45,6 +48,53 @@ lie_status lie_qwen_vision_prompt_scope_open(lie_qwen_vision_prompt_scope **out,
     *out = calloc(1, sizeof(**out));
     return *out ? LIE_OK : fail(error, LIE_RESOURCE_LIMIT, "Qwen vision scope allocation failed");
 }
+static lie_status reserve_tokens(lie_qwen_vision_prompt_scope *scope,
+                                 size_t count, lie_error *error) {
+    const size_t max_tokens = SIZE_MAX / sizeof(uint32_t);
+    if (count > max_tokens - scope->token_count)
+        return fail(error, LIE_RESOURCE_LIMIT, "Qwen vision token capacity overflow");
+    const size_t needed = scope->token_count + count;
+    if (needed <= scope->token_capacity) return LIE_OK;
+    size_t next = scope->token_capacity ? scope->token_capacity : 64;
+    while (next < needed) {
+        if (next > max_tokens / 2) { next = needed; break; }
+        next *= 2;
+    }
+    uint32_t *grown = realloc(scope->tokens, next * sizeof(*grown));
+    if (!grown)
+        return fail(error, LIE_RESOURCE_LIMIT, "Qwen vision token allocation failed");
+    scope->tokens = grown;
+    scope->token_capacity = next;
+    return LIE_OK;
+}
+lie_status lie_qwen_vision_prompt_scope_add_tokens(lie_qwen_vision_prompt_scope *scope,
+    const uint32_t *tokens, size_t count, lie_error *error) {
+    if (!scope || scope->complete || (count && !tokens))
+        return fail(error, LIE_INVALID, "invalid Qwen vision token append");
+    lie_status status = reserve_tokens(scope, count, error);
+    if (status != LIE_OK) return status;
+    if (count) memcpy(scope->tokens + scope->token_count, tokens, count * sizeof(*tokens));
+    scope->token_count += count;
+    return LIE_OK;
+}
+lie_status lie_qwen_vision_prompt_scope_repeat_token(lie_qwen_vision_prompt_scope *scope,
+    uint32_t token, size_t count, lie_error *error) {
+    if (!scope || scope->complete)
+        return fail(error, LIE_INVALID, "invalid Qwen vision token repeat");
+    lie_status status = reserve_tokens(scope, count, error);
+    if (status != LIE_OK) return status;
+    for (size_t i = 0; i < count; ++i) scope->tokens[scope->token_count + i] = token;
+    scope->token_count += count;
+    return LIE_OK;
+}
+lie_status lie_qwen_vision_prompt_scope_tokens(const lie_qwen_vision_prompt_scope *scope,
+    const uint32_t **tokens, size_t *count, lie_error *error) {
+    if (!scope || !tokens || !count)
+        return fail(error, LIE_INVALID, "invalid Qwen vision token view");
+    *tokens = scope->tokens;
+    *count = scope->token_count;
+    return LIE_OK;
+}
 lie_status lie_qwen_vision_prompt_scope_append(lie_qwen_vision_prompt_scope *scope,
     lie_qwen_image_grid grid, const uint8_t prefix_identity[32], lie_error *error) {
     if (!scope || !prefix_identity || scope->complete ||
@@ -71,8 +121,9 @@ lie_status lie_qwen_vision_prompt_scope_append_rgb(lie_qwen_vision_prompt_scope 
     lie_qwen_image_grid grid, const uint8_t prefix_identity[32],
     lie_qwen_vision_rgb_staging *staging, unsigned slot, uint32_t width,
     uint32_t height, lie_error *error) {
-    if (!staging || slot > 1 || !width || !height ||
-        (uint64_t)width * height * 3 != staging->bytes[slot] ||
+    const uint64_t area = (uint64_t)width * height;
+    if (!staging || slot > 1 || !width || !height || area > SIZE_MAX / 3 ||
+        area * 3 != staging->bytes[slot] ||
         !staging->slots[slot])
         return fail(error, LIE_INVALID, "invalid Qwen vision RGB scope");
     lie_status status = lie_qwen_vision_prompt_scope_append(scope, grid,
@@ -102,9 +153,10 @@ lie_status lie_qwen_vision_prompt_scope_rgb(const lie_qwen_vision_prompt_scope *
 }
 lie_status lie_qwen_vision_prompt_scope_complete(lie_qwen_vision_prompt_scope *scope,
     const uint8_t full_identity[32], lie_error *error) {
-    if (!scope || !scope->count || !full_identity || scope->complete)
+    if (!scope || (scope->count && !full_identity) ||
+        (!scope->count && full_identity) || scope->complete)
         return fail(error, LIE_INVALID, "invalid Qwen vision full scope");
-    memcpy(scope->full, full_identity, 32);
+    if (full_identity) memcpy(scope->full, full_identity, 32);
     scope->complete = true;
     return LIE_OK;
 }
@@ -128,14 +180,15 @@ lie_status lie_qwen_vision_prompt_scope_full(
     size_t *bytes, lie_error *error) {
     if (!scope || !identity || !bytes || !scope->complete)
         return fail(error, LIE_INVALID, "invalid Qwen vision full scope request");
-    *identity = scope->full;
-    *bytes = 32;
+    *identity = scope->count ? scope->full : NULL;
+    *bytes = scope->count ? 32 : 0;
     return LIE_OK;
 }
 void lie_qwen_vision_prompt_scope_close(lie_qwen_vision_prompt_scope **scope) {
     if (!scope || !*scope) return;
     for (size_t i = 0; i < (*scope)->count; ++i)
         free((*scope)->images[i].pixels);
+    free((*scope)->tokens);
     free((*scope)->images);
     free(*scope);
     *scope = NULL;

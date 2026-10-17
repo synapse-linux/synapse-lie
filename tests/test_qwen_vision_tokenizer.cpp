@@ -17,16 +17,23 @@
 #include <vector>
 
 namespace {
+template<class Prompt>
+std::span<const std::uint8_t> cache_identity(const Prompt& prompt) {
+  if constexpr (requires { prompt.CacheIdentity(); })
+    return prompt.CacheIdentity();
+  else
+    return prompt.cache_identity;
+}
 void compare(const gufo::models::qwen::vision::Prompt& a,
              const gufo::models::qwen::vision::Prompt& b) {
-  if (a.tokens != b.tokens ||
+  if (!std::ranges::equal(a.tokens, b.tokens) ||
       a.stable_prefix_tokens != b.stable_prefix_tokens ||
-      a.CacheIdentity().size() != b.CacheIdentity().size() ||
+      cache_identity(a).size() != cache_identity(b).size() ||
       a.images.size() != b.images.size() ||
       a.rope.images.size() != b.rope.images.size())
     throw std::runtime_error("vision prompt token, rope or identity mismatch");
-  if (!std::equal(a.CacheIdentity().begin(), a.CacheIdentity().end(),
-                  b.CacheIdentity().begin()))
+  if (!std::equal(cache_identity(a).begin(), cache_identity(a).end(),
+                  cache_identity(b).begin()))
     throw std::runtime_error("vision cache identity mismatch");
   for (std::size_t i = 0; i < a.rope.images.size(); ++i) {
     const auto& x = a.rope.images[i];
@@ -85,6 +92,16 @@ int main(int argc, char** argv) {
       compare(expected, actual);
       auto relocated = std::move(actual);
       compare(expected, relocated);
+#ifdef LIE_VISION_PROMPT_C17_TOKENS
+      if (relocated.scope) {
+        const std::uint32_t* owned = nullptr;
+        std::size_t count = 0;
+        if (lie_qwen_vision_prompt_scope_tokens(relocated.scope.get(),
+                &owned, &count, &error) != LIE_OK ||
+            owned != relocated.tokens.data() || count != relocated.tokens.size())
+          throw std::runtime_error("vision token view lost C17 owner after move");
+      }
+#endif
       if (relocated.tokens.empty()) throw std::runtime_error("empty vision prompt");
       if (label == "two-images") {
         if (relocated.images.size() != 2)
@@ -92,10 +109,10 @@ int main(int argc, char** argv) {
         const auto first = relocated.IdentityForPrefix(relocated.images[0].grid.offset + 1);
         const auto second = relocated.IdentityForPrefix(relocated.images[1].grid.offset + 1);
         if (first.size() != 32 || second.size() != 32 ||
-            relocated.CacheIdentity().size() != 32 ||
+            cache_identity(relocated).size() != 32 ||
             std::equal(first.begin(), first.end(), second.begin()) ||
             !std::equal(second.begin(), second.end(),
-                        relocated.CacheIdentity().begin()))
+                        cache_identity(relocated).begin()))
           throw std::runtime_error("two-image prefix identity order mismatch");
       }
       if (label == "image") {

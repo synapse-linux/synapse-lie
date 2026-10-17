@@ -3790,6 +3790,9 @@ if(BUILD_TESTING)
       target_compile_features(test-qwen-vision-tokenizer PRIVATE cxx_std_20)
       target_compile_options(test-qwen-vision-tokenizer PRIVATE -UNDEBUG)
       target_include_directories(test-qwen-vision-tokenizer PRIVATE include adapters "${GUFO_SOURCE}")
+      if(LIE_QWEN_Q2_OPTIMIZED)
+        target_compile_definitions(test-qwen-vision-tokenizer PRIVATE LIE_VISION_PROMPT_C17_TOKENS=1)
+      endif()
       target_link_libraries(test-qwen-vision-tokenizer PRIVATE lie_gufo lie_qwen_tokenizer PkgConfig::JSON OpenSSL::Crypto m)
       add_test(NAME qwen-vision-owned-tokenizer-parity COMMAND test-qwen-vision-tokenizer
         "${CMAKE_CURRENT_BINARY_DIR}/qwen-tokenizer-fixtures/qwen35.gguf"

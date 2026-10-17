@@ -1286,23 +1286,25 @@ focused checks, original-model qualification and merge status remain distinct.
   still owns `Prompt` storage and device consumption, so this advances 6.3
   without closing it or qualifying image inference. The selected prompt path
   now also delegates marker ordering, image-grid/token placement, context
-  bounds and the stable-prefix token boundary to a C17 plan. The bridge keeps
-  decoded pixel vectors for HIP. The selected path also delegates PNG/JPEG
+  bounds and the stable-prefix token boundary to a C17 plan. The selected path also delegates PNG/JPEG
   format selection, pixel decode, EXIF orientation and RGB8 resize sequencing
-  to C17 using two borrowed vector buffers; the final buffer moves into the
-  provider's `Prompt` without a new pixel copy. Full Vision Prepare storage,
+  to C17 using two staging allocations; the selected allocation moves into
+  the C17 request scope without a new pixel copy. Full Vision Prepare storage,
   device consumption and source retirement remain open.
   The selected image-prefix and full-request cache identities now live in one
   C17 request owner. The provider `Prompt` borrows the selected digest through
   a span. The same C17 scope now accepts the final RGB8 allocation from its
   two staging slots without a copy; the HIP encoder receives an immutable
-  image view. The provider still keeps token/grid vectors needed by its
-  current bridge. The adapter, session snapshot bridge and device
+  image view. C17 also owns the physical token stream, including repeated
+  image IDs; optimized `Prompt` lends a span to the adapter and the provider
+  CLI makes its required compatibility copy. The provider still keeps grid
+  vectors needed by its current bridge. The adapter, session snapshot bridge and device
   input read the same owner; no second RGB copy or hash vector is retained.
   Text, one-image and two-image prompt parity, lifetime sanitizer and linked
   clients are recorded in the [prompt scope receipt](validation/refactor-vision-prompt-scope-2026-10-17.json).
-  This removes identity and final RGB8 storage from Gufo, not its remaining
-  `Prompt` token/grid storage, original-image qualification or 6.3.
+  This removes identity, final RGB8 and physical token storage from the
+  optimized Gufo `Prompt`, not its remaining grid storage, original-image
+  qualification or 6.3.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-input
   ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.

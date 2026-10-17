@@ -19799,6 +19799,18 @@ The format-only provider keeps its previous image representation. Token/grid
 storage, original-model Vision qualification and final provider retirement
 remain open. Host and provider results are in the [RGB owner receipt](development/validation/refactor-vision-rgb-ownership-2026-10-17.json).
 
+### Phase E: Vision physical token ownership (October17)
+
+The optimized Qwen Vision request now appends encoded text IDs and repeated
+image IDs to its C17 scope. Its `Prompt` exposes a borrowed immutable span;
+the adapter copies that span into the existing C ABI output, and the provider
+CLI makes an explicit copy for its vector contract. The scope also handles
+text-only prompts with an empty image identity. The format-only provider
+retains its prior token representation. Grid/RoPE storage, the provider
+Model/Session and original-model Vision qualification remain open. The
+[token owner receipt](development/validation/refactor-vision-token-ownership-2026-10-17.json)
+records the focused host and product checks.
+
 ### Phase E: model-file identity ownership (October17)
 
 The selected Qwen adapter now calls the C17 `lie_model_files` owner for GGUF
