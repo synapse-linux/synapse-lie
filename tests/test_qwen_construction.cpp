@@ -303,7 +303,14 @@ static lie_status close_preparation(lie_sequence*,lie_error*){return LIE_OK;}
 static lie_status open(lie_model **out,lie_error *e) {
     try {
         auto r=std::make_shared<Runtime>();qfn::ModelOptions options;const std::string path="fixture";
+        std::string message;
+        struct LoadGuard {
+            lie_model_root *root{};
+            ~LoadGuard() { if(root)assert(lie_model_root_abort_load(root,nullptr)==LIE_OK); }
+        } load_guard;
 #include "qwen_model_publication.inc"
+        assert(lie_model_root_complete_load(&r->root,e)==LIE_OK);
+        load_guard.root=nullptr;
         set_root_failed(r.get(),false);return LIE_OK;
     } catch(const std::exception& ex){return error(e,LIE_BACKEND_FAILED,ex.what());}
 }

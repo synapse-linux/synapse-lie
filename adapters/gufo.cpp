@@ -9,6 +9,7 @@
 #include "lie/executor.h"
 #include "lie/live_session.h"
 #include "lie/model_root.h"
+#include "lie/model_open.h"
 #include "lie/resource_slot.h"
 #include "lie/model_files.h"
 #include "lie/qwen_matrix.h"
@@ -48,6 +49,7 @@
 #include <limits>
 #include <array>
 #include <memory>
+#include <optional>
 #include <cmath>
 #include <stdexcept>
 #include <thread>
@@ -487,14 +489,33 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         }
     } load_guard;
 #endif
-    try {
-        std::string template_error;
-        auto metadata = gufo::core::GgufReader::OpenFile(path, &template_error);
+    std::string template_error, message;
+    std::unique_ptr<gufo::core::GgufReader> metadata;
+    std::shared_ptr<Runtime> r;
+    std::optional<qfn::Config> config;
+    lie_rope_plan rope{};
+    std::optional<qfn::ModelOptions> options;
+#ifdef LIE_DS4_RUNTIME_CACHE
+    gufo::core::GgmlType precheck_quant{};
+#endif
+    auto pin_files=[&](const gufo::core::GgufReader& reader){
+        for(const auto& region:reader.GetMappedRegions()){
+            const auto rc=lie_model_files_pin(r->state_files,
+                region.file_descriptor,e);
+            if(rc!=LIE_OK)return rc;
+        }
+        return LIE_OK;
+    };
+    // The C17 coordinator owns the reached outer order. Every C++ exception
+    // is translated here; none may unwind through its C callback boundary.
+    auto stage=[&](lie_model_open_stage phase)->lie_status {
+      try {
+      if(phase==LIE_MODEL_OPEN_METADATA) {
+        metadata = gufo::core::GgufReader::OpenFile(path, &template_error);
         if (!metadata || !gufo::tokenization::QwenChatTemplate::ValidateGgufTemplate(*metadata, &template_error))
             return error(e, LIE_INVALID, template_error.c_str());
-        auto r = std::make_shared<Runtime>(); r->chunk = o->prefill_chunk_tokens; r->width=width;r->drafts=mtp_path?drafts:0;r->vision_admitted=vision!=nullptr;
-        const auto config=qfn::Config::FromGguf(*metadata,true,&template_error);
-        lie_rope_plan rope{};
+        r = std::make_shared<Runtime>(); r->chunk = o->prefill_chunk_tokens; r->width=width;r->drafts=mtp_path?drafts:0;r->vision_admitted=vision!=nullptr;
+        config=qfn::Config::FromGguf(*metadata,true,&template_error);
         if(!config || !lie_rope_plan_build(o->rope_profile,config->context_length,
                 config->rotary_dim,config->rope_theta,&rope) ||
            o->context_tokens>rope.context_limit)
@@ -518,7 +539,7 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
 #ifdef LIE_DS4_RUNTIME_CACHE
         const auto expert=metadata->FindTensor("blk.0.ffn_gate_exps.weight");
         if(!expert)return error(e,LIE_UNSUPPORTED,"KVC requires an identified routed-expert quantization");
-        const auto precheck_quant=expert->type;
+        precheck_quant=expert->type;
         using Q=gufo::core::GgmlType;
         switch(expert->type){
           case Q::kQ2_K:case Q::kIQ2_XXS:r->state_quant=2;break;
@@ -529,6 +550,9 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
           default:return error(e,LIE_UNSUPPORTED,"routed-expert quantization has no supported KVC tag");
         }
 #endif
+        return LIE_OK;
+      }
+      if(phase==LIE_MODEL_OPEN_FILE_WITNESS) {
         // Retain only descriptors/stat witnesses, not a second mapped payload.
         // No weight hashing unless the shared core explicitly admits SSD.
 #ifdef LIE_DS4_RUNTIME_CACHE
@@ -547,17 +571,12 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
             witnessed=witness_files(*predictor);if(witnessed!=LIE_OK)return witnessed;
         }
 #endif
-        auto pin_files=[&](const gufo::core::GgufReader& reader){
-            for(const auto& region:reader.GetMappedRegions()){
-                const auto rc=lie_model_files_pin(r->state_files,
-                    region.file_descriptor,e);
-                if(rc!=LIE_OK)return rc;
-            }
-            return LIE_OK;
-        };
 #ifndef LIE_DS4_RUNTIME_CACHE
         auto pinned=pin_files(*metadata);if(pinned!=LIE_OK)return pinned;
 #endif
+        return LIE_OK;
+      }
+      if(phase==LIE_MODEL_OPEN_CATALOG) {
         lie_gguf_catalog *native_catalog=nullptr;
         auto native_status=lie_gguf_catalog_open(path,&native_catalog,e);
         if(native_status!=LIE_OK)return native_status;
@@ -568,37 +587,42 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         lie_gguf_catalog_close(&native_catalog);
         if(native_status!=LIE_OK)return native_status;
         metadata.reset(); // Validation before GPU admission; no model forward on CPU.
+        return LIE_OK;
+      }
+      if(phase==LIE_MODEL_OPEN_DEVICE) {
         const auto device_status = lie_gufo_device_validate(e);
         if (device_status != LIE_OK) return device_status;
-        qfn::ModelOptions options;
+        options.emplace();
 #if LIE_C17_QWEN_TOKENIZER
-        options.lie_tokenizer_context=r->tokenizer;
-        options.lie_tokenize=qwen_model_tokenize;
-        options.lie_token_text=qwen_model_token_text;
-        options.lie_eos_token=qwen_model_eos_token;
-        options.lie_is_stop_token=qwen_is_stop_token;
+        options->lie_tokenizer_context=r->tokenizer;
+        options->lie_tokenize=qwen_model_tokenize;
+        options->lie_token_text=qwen_model_token_text;
+        options->lie_eos_token=qwen_model_eos_token;
+        options->lie_is_stop_token=qwen_is_stop_token;
 #endif
 #ifdef LIE_GUFO_STATE_ACCESS
-        if(r->steering_bank)options.lie_steering_values={lie_steering_bank_values(r->steering_bank),
+        if(r->steering_bank)options->lie_steering_values={lie_steering_bank_values(r->steering_bank),
                 static_cast<size_t>(r->steering_bank_info.bytes/sizeof(float))};
 #endif
-        if(vision)options.vision_model_path=vision;
-        options.max_context = o->context_tokens;
+        if(vision)options->vision_model_path=vision;
+        options->max_context = o->context_tokens;
 #ifdef LIE_GUFO_STATE_ACCESS
-        options.lie_prefill_capacity = o->prefill_chunk_tokens;
+        options->lie_prefill_capacity = o->prefill_chunk_tokens;
 #endif
 #ifdef LIE_GUFO_STATE_ACCESS
         if(o->rope_profile!=LIE_ROPE_NATIVE) {
-            options.lie_context_limit=rope.context_limit;
-            options.lie_rope_inv_frequency.assign(rope.inv_frequency,
+            options->lie_context_limit=rope.context_limit;
+            options->lie_rope_inv_frequency.assign(rope.inv_frequency,
                                                   rope.inv_frequency+rope.rotary_dim/2);
-            options.lie_rope_attention=rope.attention_factor;
+            options->lie_rope_attention=rope.attention_factor;
         }
 #endif
-        options.decode_concurrency = width;
-        options.max_draft_tokens = mtp_path?drafts:1;
-        if(mtp_path)options.mtp_model_path=mtp_path;
-        std::string message;
+        options->decode_concurrency = width;
+        options->max_draft_tokens = mtp_path?drafts:1;
+        if(mtp_path)options->mtp_model_path=mtp_path;
+        return LIE_OK;
+      }
+      if(phase==LIE_MODEL_OPEN_PUBLISH) {
 #ifdef LIE_GUFO_CONSTRUCTION_OWNERS
         // Publish a closing parent before GPU construction. Every early return
         // or exception now leaves an opaque owner for the C17 admission cleanup.
@@ -607,20 +631,28 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         if(root_status!=LIE_OK)return root_status;
         load_guard.root=&r->root;
         *out=result.release();
+#endif
+        return LIE_OK;
+      }
+      if(phase==LIE_MODEL_OPEN_CONSTRUCT) {
+#ifdef LIE_GUFO_CONSTRUCTION_OWNERS
 #if LIE_QWEN_Q2_OPTIMIZED
         const auto model_holder_status=r->PrepareModelHolder(e);
         if(model_holder_status!=LIE_OK)return model_holder_status;
-        const bool loaded=qfn::Model::LieLoad(path,options,r->model_holder,&message);
+        const bool loaded=qfn::Model::LieLoad(path,*options,r->model_holder,&message);
         r->model=r->model_holder->get();
         if(!loaded)
 #else
-        if(!qfn::Model::LieLoad(path,options,&r->model,&message))
+        if(!qfn::Model::LieLoad(path,*options,&r->model,&message))
 #endif
             return error(e,LIE_BACKEND_FAILED,message.c_str());
 #else
-        r->model=qfn::Model::Load(path,options,&message);
+        r->model=qfn::Model::Load(path,*options,&message);
         if(!r->model)return error(e,LIE_BACKEND_FAILED,message.c_str());
 #endif
+        return LIE_OK;
+      }
+      if(phase==LIE_MODEL_OPEN_BIND) {
 #ifdef LIE_GUFO_QWEN_MATRIX_PLAN
         const auto matrix_status=lie_gufo::bind_model_matrices(*r->model,r->output_binding,r->matrix_observer,e);
         if(matrix_status!=LIE_OK)return matrix_status;
@@ -646,6 +678,9 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
             return error(e,LIE_INVALID,"model quantization changed during load");
         for(const auto* reader:readers)if(reader){auto pinned=pin_files(*reader);if(pinned!=LIE_OK)return pinned;}
 #endif
+        return LIE_OK;
+      }
+      if(phase==LIE_MODEL_OPEN_SEAL) {
         auto sealed=lie_model_files_seal(r->state_files,e);
         if(sealed!=LIE_OK)return sealed;
 #ifdef LIE_GUFO_CONSTRUCTION_OWNERS
@@ -660,8 +695,15 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
 #endif
         if(e)e->message[0]=0;
         return LIE_OK;
-    } catch (const std::exception &ex) { return error(e, LIE_BACKEND_FAILED, ex.what()); }
-      catch (...) { return error(e, LIE_BACKEND_FAILED, "unknown model load exception"); }
+      }
+      return error(e,LIE_BACKEND_FAILED,"invalid model load stage");
+      } catch (const std::exception &ex) { return error(e, LIE_BACKEND_FAILED, ex.what()); }
+        catch (...) { return error(e, LIE_BACKEND_FAILED, "unknown model load exception"); }
+    };
+    auto bridge=[](void *context,lie_model_open_stage phase)->lie_status {
+        return (*static_cast<decltype(stage)*>(context))(phase);
+    };
+    return lie_model_open_run(bridge,&stage,nullptr);
 }
 extern "C" lie_status lie_gufo_open_batch(const char *p,const lie_model_options *o,uint32_t width,lie_model **m,lie_error *e) {
     return open_model(p,o,width,nullptr,0,nullptr,m,e);

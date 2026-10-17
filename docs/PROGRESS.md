@@ -2,13 +2,27 @@
 
 # Development progress
 
+## October 18 — E08.1b2 C17 model-open order
+
+The [E08.1b2 receipt](development/validation/refactor-e08-1b2-model-open-2026-10-18.json)
+records the C17 metadata-to-seal stage order used by both selected and
+format-only Qwen adapter profiles. First-failure status/message and borrowed
+Gufo numerical construction remain in the adapter; exceptions are translated
+before crossing the C callback. Three focused tests pass in each normal
+profile; the stage-order and retained-construction tests also pass under
+ASan/UBSan. Both bench/server pairs link and report matching profile IDs.
+The fixture extractor needed an update for the new source structure; its
+initial failure and the first C test warning are retained under local
+`evidence/refactor-e08-1b2-model-open-20261018/`. E08.1c and the E08 parent
+gate remain open. No GPU, original-model or throughput run occurred.
+
 ## October 18 — Phase E serial-block checklist
 
 The [phase E execution checklist](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
-now has a handoff table for every block and explicit acceptance steps for the
-active E08.1b2. E08.1b1 remains the last closed block; the C17 stage
-coordinator currently in the worktree is not integrated or qualified and does
-not change that status. E08.1c, E08.2, E08.V and E09–E13 stay open. No GPU,
+now has a handoff table for every block and explicit acceptance steps for
+E08.1b2. At the time of that update, E08.1b1 was the last closed block and
+the C17 coordinator was not yet integrated; the later E08.1b2 entry above
+records its completion. E08.1c, E08.2, E08.V and E09–E13 stay open. No GPU,
 original-model or performance run was made for this checklist update.
 
 ## October 18 — E08.1b1 C17 model publication transaction

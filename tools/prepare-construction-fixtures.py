@@ -71,6 +71,12 @@ parts.append(session.replace(constructor['old'],constructor['new']))
 adapter=(root/'adapters/gufo.cpp').read_text()
 parts=[function(adapter,s) for s in ['static lie_status close_selected_model(void *object,','static void destroy_selected_model(void *object,','static lie_status close_selected_session(void *object,','static void destroy_selected_session(void *object,','static void set_root_failed(Runtime *runtime,','static lie_status close_runtime_model(void *context,','extern "C" lie_status lie_model_close(','extern "C" lie_status lie_sequence_create(','extern "C" lie_status lie_sequence_close(']]
 (args.output/'qwen_construction_adapter.inc').write_text('// SPDX-License-Identifier: MIT\n'+''.join(parts))
-a=adapter.index('        std::string message;\n#ifdef LIE_GUFO_CONSTRUCTION_OWNERS')
-b=adapter.index('#ifdef LIE_GUFO_QWEN_MATRIX_PLAN',a)
-(args.output/'qwen_model_publication.inc').write_text('// SPDX-License-Identifier: MIT\n'+adapter[a:b])
+def open_stage_body(name,next_name):
+ a=adapter.index(f'      if(phase==LIE_MODEL_OPEN_{name}) {{')
+ b=adapter.index(f'      if(phase==LIE_MODEL_OPEN_{next_name}) {{',a)
+ body=adapter[a:b].split('\n',1)[1]
+ assert body.endswith('        return LIE_OK;\n      }\n')
+ return body[:-len('        return LIE_OK;\n      }\n')]
+publication=open_stage_body('PUBLISH','CONSTRUCT')+open_stage_body('CONSTRUCT','BIND')
+publication=publication.replace('path,*options,','path,options,')
+(args.output/'qwen_model_publication.inc').write_text('// SPDX-License-Identifier: MIT\n'+publication)

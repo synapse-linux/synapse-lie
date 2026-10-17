@@ -1,0 +1,28 @@
+{
+  "spdx": "MIT",
+  "block": "E08.1b2",
+  "date": "2026-10-18",
+  "scope": "C17 ordered Qwen model admission through file seal and public-root completion; borrowed Gufo metadata and numerical leaves unchanged",
+  "source_sha256": {
+    "CMakeLists.txt": "cd1f5ea481d4c1bbb0ae579afdeb64507652b9e7c45288cd209aa4fa2778a267",
+    "adapters/gufo.cpp": "411f52feaed72807fb6c5d559d34d6f9e8563f0171e3fcd0f62c50558312485e",
+    "include/lie/model_open.h": "023904f7eef2456cdb5f251532ff8a1da5d63027ec6c533e0270527dad25a542",
+    "src/model_open.c": "3dccdf270589f868ff21646b5c4702219184904a4ab820e08d3b5e83d9655f6d",
+    "tests/test_model_open.c": "98770076df8a4b34fea00f0f768240a6498c43089dedf1844c45b998a4e468ce",
+    "tests/test_qwen_construction.cpp": "53c7e1bc14910a7bc9faca6593030145a2a1c9a58d6abf4b61ddeb7f14362d77",
+    "tools/prepare-construction-fixtures.py": "068bb1856ce3fdce3491e52a89da0685a060809b36217eefc94cfb7e03d5b613"
+  },
+  "linked_binary_sha256": {
+    "selected_bench": "d9f7674e39332b1fed5f9d61aeb564a1ba081022642b7149cb95c38471d31cdc",
+    "selected_server": "5268680c26a43ad4e11145bb453e4560e589d56948a5cdc152f14e24f4c153d9",
+    "format_bench": "2cf3c875e8a88dec3cc1d07c247c2860d055762717965424d90ea1364f76cd52",
+    "format_server": "f4c336286e8db5b27ae744fa0cb394da7a8d2dfedb77f811727fdcd29e8a0e2a"
+  },
+  "checks": "local evidence/refactor-e08-1b2-model-open-20261018/checks.json: three focused normal checks passed in each Qwen product profile; two focused ASan/UBSan checks passed; four GPU-masked build-info calls exited 0 and matched within their bench/server pairs",
+  "initial_failures": "The first CMake regeneration exited 1 because the retained-construction fixture extractor expected a contiguous source interval; after updating it, the first C test compile exited 1 on -Werror=sign-compare. Both fixes and successful reruns are retained in local evidence.",
+  "behavior": "C17 calls host metadata, file witness, native catalog, device validation, public-root begin, provider construction, binding and file seal in fixed order; callback returns the original status/message on first failure and catches C++ exceptions before crossing the C ABI",
+  "original_model_or_gpu_executed": false,
+  "performance_measured": false,
+  "parent_gate_complete": false,
+  "next_block": "E08.1c"
+}
