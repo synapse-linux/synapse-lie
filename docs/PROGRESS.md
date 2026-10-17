@@ -2,6 +2,17 @@
 
 # Development progress
 
+## October 18 — E09.1 optimized cache-OFF source and product
+
+The [E09.1f receipt](development/validation/refactor-e09-1f-optimized-cache-off-2026-10-18.json)
+records the previously disabled optimized cache-OFF source contract enabled
+and passing. The provider and both bench/server products link with GPU
+visibility masked. All 74 composed selected cache-ON files match the previous
+selected source byte for byte; DS4 payload retention stays conditional on the
+runtime cache. The C++ bridge still needs one shared C17 sequence/decode/KV
+transition owner, so E09.1 and phase E remain open. No model inference or
+PP/TG benchmark was run.
+
 ## October 18 — E09.1 format-only cache-OFF product
 
 The [E09.1e receipt](development/validation/refactor-e09-1e-format-cache-off-2026-10-18.json)

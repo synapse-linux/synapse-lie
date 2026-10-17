@@ -35,8 +35,8 @@
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
-      "old": "#define LIE_GUFO_DS4_MTP_STATE 1\n\n#include \"lie_q2_deferred_norm_state.h\"\n\n#include <hip/hip_fp16.h>\n#include <hip/hip_runtime.h>\n",
-      "new": "#define LIE_GUFO_DS4_MTP_STATE 1\n\n#include \"lie_q2_deferred_norm_state.h\"\n#include \"lie/qwen_stage.h\"\n\n#include <hip/hip_fp16.h>\n#include <hip/hip_runtime.h>\n"
+      "old": "#include \"lie_q2_deferred_norm_state.h\"\n\n#include <hip/hip_fp16.h>\n#include <hip/hip_runtime.h>\n",
+      "new": "#include \"lie_q2_deferred_norm_state.h\"\n#include \"lie/qwen_stage.h\"\n\n#include <hip/hip_fp16.h>\n#include <hip/hip_runtime.h>\n"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",

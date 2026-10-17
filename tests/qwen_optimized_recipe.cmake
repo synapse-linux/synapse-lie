@@ -58,9 +58,8 @@ if(selected_kernel STREQUAL format_kernel)
   message(FATAL_ERROR "Current optimized numerical kernel aliases format-only source")
 endif()
 # The cache-OFF selected variant has a separate source-composition contract.
-# It currently fails on source edits that assume kvc-edits.json; keep its
-# explicit test and E09 acceptance gate instead of conflating that failure
-# with the historical numerical capsule identity checked here.
+# Keep its explicit test and E09 acceptance gate distinct from the historical
+# numerical capsule identity checked here.
 set(LIE_QWEN_Q2_FORMATS OFF)
 lie_variant_files(ON OFF formats_off formats_off_changed)
 set(LIE_QWEN_Q2_OPTIMIZED OFF)

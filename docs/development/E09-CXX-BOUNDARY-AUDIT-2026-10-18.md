@@ -22,8 +22,11 @@ These are host checks only. They do not qualify model inference or performance.
 
 The [format-only cache-OFF product receipt](validation/refactor-e09-1e-format-cache-off-2026-10-18.json)
 closes that product's missing `Model::device_` friend-access defect. The
-optimized cache-OFF source/product path and all original-model checks remain
-open. Extract host control decisions from `gufo.cpp` before considering
+[optimized cache-OFF receipt](validation/refactor-e09-1f-optimized-cache-off-2026-10-18.json)
+closes the source-composition and bench/server link gate; the selected cache-ON
+source identity remains unchanged. Shared sequence/decode/KV ownership and
+all original-model checks remain open. Extract host control decisions from
+`gufo.cpp` before considering
 provider-object retirement; retain HIP numerical code and the required Gufo
 type bridge until their own qualification gates.
 
@@ -40,8 +43,8 @@ kernel task, not a C17 control refactor.
 
 Next serial boundaries:
 
-1. Prove one C17 sequence/decode/KV transition owner and repair both E09.1
-   cache-OFF source/product gates.
+1. Prove one C17 sequence/decode/KV transition owner. Both E09.1 cache-OFF
+   source/product gates are checked independently.
 2. Complete the E09.2 MTP session integration without changing proposal,
    commit or rollback algorithms. Use E09.V and E11 for linked/model acceptance
    before provider retirement.
