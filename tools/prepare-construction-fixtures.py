@@ -27,10 +27,15 @@ for edit in reader:
  if edit['path'].endswith('engine.cpp'):
   assert engine.count(edit['old'])==1
   engine=engine.replace(edit['old'],edit['new'])
+ngram=json.loads((root/'adapters/gufo-state/qwen-model-ngram-resource-owned-edits.json').read_text())['edits']
+for edit in ngram:
+ if edit['path'].endswith('engine.cpp'):
+  assert engine.count(edit['old'])==1
+  engine=engine.replace(edit['old'],edit['new'])
 parts=[engine[engine.index('static lie_status CloseDeviceModel'):engine.index('Model::Model()')]]
 parts.extend(function(engine,s) for s in ['Model::Model()','bool Model::LieClose(',
     'Model::~Model()','bool Model::LieAdoptDevice(',
-    'bool Model::LieAdoptExecutor(','bool Model::LieLoad('])
+    'bool Model::LieAdoptExecutor(','bool Model::LieAdoptNgram(','bool Model::LieLoad('])
 resource=json.loads((root/'adapters/gufo-state/qwen-session-resource-owned-edits.json').read_text())['edits']
 construction=function(engine,'bool Model::LieCreateSession(')
 replacement=next(e for e in resource if e['path'].endswith('engine.cpp') and e['old'].startswith('  if(!executor_->LieCreateSession('))

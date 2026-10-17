@@ -20089,3 +20089,18 @@ and masked build-info pass. The outer C++ `Model`, its other resources,
 original-weight behavior and phase-end performance gates remain open. The
 [reader ownership receipt](development/validation/refactor-qwen-model-reader-owner-2026-10-17.json)
 records the exact build and limits.
+
+### Phase E: selected Qwen n-gram table lifetime (October17)
+
+The selected Qwen `Model` now adopts the partially opened n-gram table into
+`lie_resource_slot`. The C++ Executor borrows its unchanged row-gather leaf;
+the model release plan closes Executor, then the n-gram slot, then GGUF
+readers. A failed row close retains the table and permits an explicit retry.
+The existing non-C17 row-reader variant retains its destructor behavior.
+Extracted construction and published-root tests pass normally and under
+ASan/UBSan. The first linked build exposed a bridge that still called
+`ngram_.get()`; it now borrows either the selected raw view or the legacy
+`unique_ptr`. The corrected HIP provider and bench/server build, six focused
+CTest cases and masked build-info pass. No original-model inference or
+performance test ran. Phase E remains open; see the
+[n-gram ownership receipt](development/validation/refactor-qwen-ngram-owner-2026-10-17.json).

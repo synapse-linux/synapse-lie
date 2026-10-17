@@ -953,6 +953,10 @@ neither path has vision model-quality or GPU-fault qualification yet.
 Qwen Reset/Sync/Evaluate and their prefix/chunk/host-publication sequence now
 run in C17 with the original selected reset/MTP/forward leaves. Decode/batch and
 the complete model/session lifecycle remain transitional; this is no GPU gate.
+The selected Qwen n-gram table's close/destroy lifetime is also held by a C17
+resource slot. The row reader and Executor keep their existing work and borrow
+the same table; failed row close remains retryable. This does not retire the
+outer Model or qualify original-model inference.
 The Q2 format-only provider now also compiles with the C17 row reader and state
 bridge selected. This is a source/build compatibility repair, not a model or
 throughput qualification.

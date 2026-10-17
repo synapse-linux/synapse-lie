@@ -28,10 +28,15 @@ for edit in reader:
     if edit['path'].endswith('engine.cpp'):
         assert engine.count(edit['old'])==1
         engine=engine.replace(edit['old'],edit['new'])
+ngram=json.loads((root/'adapters/gufo-state/qwen-model-ngram-resource-owned-edits.json').read_text())['edits']
+for edit in ngram:
+    if edit['path'].endswith('engine.cpp'):
+        assert engine.count(edit['old'])==1
+        engine=engine.replace(edit['old'],edit['new'])
 parts=[engine[engine.index('static lie_status CloseDeviceModel'):engine.index('Model::Model()')]]
 parts.extend(function(engine,s) for s in ['Model::Model()','bool Model::LieClose(',
     'Model::~Model()','bool Model::LieAdoptDevice(',
-    'bool Model::LieAdoptExecutor('])
+    'bool Model::LieAdoptExecutor(','bool Model::LieAdoptNgram('])
 resource=json.loads((root/'adapters/gufo-state/qwen-session-resource-owned-edits.json').read_text())['edits']
 parts.append(next(e['new'] for e in resource if e['path'].endswith('engine.cpp') and e['old'].startswith('Session::Session(')))
 (args.output/'qwen_engine_release.inc').write_text('// SPDX-License-Identifier: MIT\n// Exact host bindings from the selected engine variant; no forward bodies.\n'+''.join(parts))

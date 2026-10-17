@@ -42,6 +42,7 @@ extern "C" lie_status lie_gguf_reader_close(lie_gguf_reader** out,lie_error* e) 
 }
 namespace qfn {
 static void AssignError(std::string *error,const std::string& message){if(error)*error=message;}
+using NgramTable=Resource;
 namespace rocm {using Session=Resource;using DeviceModel=Resource;using Executor=Resource;}
 struct BorrowedDeviceModel {
     rocm::DeviceModel *value{};
@@ -65,7 +66,7 @@ public:
     std::shared_ptr<Resource> vision_;
     lie_gguf_reader* reader_owned_{};lie_gguf_reader* mtp_reader_owned_{};
     std::unique_ptr<Resource> reader_,mtp_reader_;
-    std::unique_ptr<Resource> ngram_;
+    lie_resource_slot ngram_owner_{};NgramTable* ngram_{};
     lie_resource_slot executor_owner_{};BorrowedExecutor executor_{};
     lie_resource_slot device_owner_{};BorrowedDeviceModel device_{};
     struct {unsigned max_draft_tokens=7;} options_;
@@ -74,6 +75,7 @@ public:
     Model();~Model();bool LieClose(std::string*);
     bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>,std::string*);
     bool LieAdoptExecutor(std::unique_ptr<rocm::Executor>,std::string*);
+    bool LieAdoptNgram(std::unique_ptr<NgramTable>,std::string*);
 };
 struct BorrowedDeviceSession {
     qfn::rocm::Session *value{};
@@ -129,7 +131,7 @@ static lie_model* create() {
     model.vision_=std::make_shared<Resource>("vision");
     assert(model.LieAdoptExecutor(std::make_unique<Resource>("executor"),nullptr));
     assert(model.LieAdoptDevice(std::make_unique<Resource>("weights"),nullptr));
-    model.ngram_=std::make_unique<Resource>("reader");
+    assert(model.LieAdoptNgram(std::make_unique<Resource>("reader"),nullptr));
     model.reader_owned_=new lie_gguf_reader();
     assert(lie_model_root_acquire(&m->runtime->root,nullptr)==LIE_OK);return m;
 }

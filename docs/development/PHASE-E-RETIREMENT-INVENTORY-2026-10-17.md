@@ -10,7 +10,7 @@ remove the provider object that calls them.
 | Live owner / entry | Selected callers and retained state | Required LIE owner and retirement gate |
 | --- | --- | --- |
 | `gufo.cpp` model root | `qfn::Model::LieLoad`, `LieCreateSession`, model close, GGUF metadata and predictor reader; adapter retains `shared_ptr<Model>`. C17 now owns published-handle loans, last-close retry and the inference-failure latch. | C17 model root must still own reader, tokenizer, weights, executor and checked partial construction/close. Remove the adapter's upstream model pointer only after load failure, cancellation and close-retry parity. |
-| `engine.hpp` `Model` | C17 GGUF and MTP reader handles with borrowed C++ views, weights, tokenizer, n-gram, borrowed device-model and executor views, vision encoder and C17 physical MTP batch controller. Separate C17 resource slots own native executor and device-model close/destroy lifetimes. | Transfer remaining weight, tokenizer, n-gram and vision owners to C17. The physical batch width/cost state has a C17 implementation, while Gufo `Model` still stores the C value. Keep numerical HIP leaves behind narrow borrowed interfaces. Verify original tensor routes, MTP and vision before unlinking `Model`. |
+| `engine.hpp` `Model` | C17 GGUF and MTP reader handles with borrowed C++ views, weights, tokenizer, borrowed n-gram/device-model/executor views, vision encoder and C17 physical MTP batch controller. C17 resource slots own native n-gram, executor and device-model close/destroy lifetimes. | Transfer remaining weight, tokenizer and vision owners to C17. The physical batch width/cost state has a C17 implementation, while Gufo `Model` still stores the C value. Keep numerical HIP leaves behind narrow borrowed interfaces. Verify original tensor routes, MTP and vision before unlinking `Model`. |
 | `engine.hpp` `Session` | Upstream model pin and a borrowed device-session view, C17-owned native-session resource slot, C17 token/logit storage, C17 draft-length/acceptance state and image prompt; `Sync`, `Evaluate`, `DecodeStep`, `DecodeBatch`, `EvaluateBatch`, snapshot and restore | C17 session root must still own validity, cancellation and remaining sampling/draft history. `Sync`/`Evaluate` control, single-request decode-cycle sequencing, host storage, batch admission/ordered results, MTP round order and per-session draft policy are C17. The immutable snapshot bytes and the native `rocm::Session` close/destroy lifetime are C17-owned; the numerical device operations and snapshot payload producer are still C++. Sampling/verification leaves, active-request/forward orchestration and outer provider `Session` have not moved. Preserve completed-peer outcomes and partial-mutation invalidation. |
 | `kernels/rocm/executor.cpp` `Executor`, `Session`, `DeviceModel` | Graphs, scratch, device buffers, stream, vision injection, forward/rollback and snapshot paths | Bind existing C17 graph, scratch, resource, transfer and launch owners to the final model/session roots. Retire a device handle only after queued work and dependent embeddings/graphs complete; preserve failed close for retry. |
 | `kernels/rocm/batch.cpp` | `ForwardBatch`, `MtpForwardBatch`, row scratch, route and head selection | C17 decides isolated batch admission, retry/invalidation, common MTP width and per-session acceptance history. The selected decode batch's MTP head/body round order and post-head cancellation check now also belong to C17; proposal sampling and device work remain C++ leaves. Active-request/forward orchestration and loan lifetime remain to transfer. Compare isolated and batched output/state, cancellation, rollback and per-peer errors. |
@@ -48,7 +48,14 @@ step. The private `GgufReader` facades borrow metadata and tensor views; they
 do not own the mapping. A failed open can leave a partial C17 handle for
 retryable close. The provider still stores and runs the outer C++ `Model`, and
 its other standalone readers retain their existing ownership rules. The
-model loan, weights, tokenizer, n-gram, Vision and original-model checks remain.
+model loan, weights, tokenizer, Vision and original-model checks remain.
+
+The n-gram table now has a C17 resource-slot owner. The table's existing C17
+row reader and the Executor borrow the same table pointer. The slot adopts a
+partially opened table even when `LieOpen` fails or throws, and the checked
+release plan closes Executor before the n-gram slot and reader mappings. A
+failed row close retains the table for retry. This does not move the n-gram
+algorithm, the outer Model or the session lifetime into C17.
 
 The current prompt-storage consumers make this a single ownership migration,
 not a field rename:

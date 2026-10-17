@@ -94,7 +94,11 @@ public:
   // Borrow only the row table and committed n-gram history. The C17
   // preparation owner retains plans and storage; the provider keeps the
   // numerical consumer and its actual session frontier.
-  static NgramTable* RowTable(Model& m) noexcept { return m.ngram_.get(); }
+  template<class Holder> static NgramTable* RowTableBorrow(Holder& holder) noexcept {
+    if constexpr(requires { holder.get(); }) return holder.get();
+    else return holder;
+  }
+  static NgramTable* RowTable(Model& m) noexcept { return RowTableBorrow(m.ngram_); }
   static std::span<const std::int32_t> RowHistory(Session& s) noexcept {
     return s.session_->ngram_.prev;
   }

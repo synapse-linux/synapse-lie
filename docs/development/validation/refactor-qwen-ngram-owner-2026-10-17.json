@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected Qwen Model n-gram table close and destroy lifetime",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": {
+    "path": "adapters/gufo-state/qwen-model-ngram-resource-owned-edits.json",
+    "sha256": "b95db813cab5ef199444a4d256fc38247002326f5ea2b50121db8c0de89fc3f2"
+  },
+  "provider": {
+    "label": "ref-e-model-ngram-r140-20261017",
+    "evidence": "evidence/ref-e-model-ngram-r140-20261017/result.json",
+    "result": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "selected_engine_sha256": "8f90b15276fcb0e309b4efdb74b8409a38ac968346fa9e9f52113535a15ad2b1"
+  },
+  "linked_product": {
+    "build": "build/ref-e-model-ngram-product-r120-20261017",
+    "bench_sha256": "0c73c4d4c319280b105fb013d58c8bb72e80e5f9ee89bcc142ab350e94050c27",
+    "server_sha256": "529b2125f4e169f16806e71f33169759220c73a4047e637c898fb5349738d7ef"
+  },
+  "checks": [
+    "Host extracted construction and published-root fixtures passed, including partial n-gram open, thrown open and failed-close retry.",
+    "ASan/UBSan host fixtures passed with leak detection disabled because LeakSanitizer cannot run under ptrace here.",
+    "Six focused linked-product CTest cases passed after building the named test executables.",
+    "GPU-masked bench and server --build-info exited 0."
+  ],
+  "failures_preserved": [
+    "The first linked build failed because the state-access bridge still called .get() on the selected raw borrowed pointer; the bridge was corrected and the build passed.",
+    "The first focused CTest invocation included an unbuilt row-retirement test and exited 8; its target was built, then all six tests passed."
+  ],
+  "limits": [
+    "No GPU inference, original-model numerical test or performance benchmark ran.",
+    "The C++ Model/Session and other numerical resources remain; Phase E is open."
+  ]
+}

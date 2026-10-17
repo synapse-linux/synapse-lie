@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "selected Qwen n-gram table close/destroy lifetime belongs to C17 resource slot; original row reader and numerical consumers borrow the same object",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  bool LieAdoptExecutor(std::unique_ptr<rocm::Executor>, std::string* error_msg);",
+      "new": "  bool LieAdoptExecutor(std::unique_ptr<rocm::Executor>, std::string* error_msg);\n  bool LieAdoptNgram(std::unique_ptr<NgramTable>, std::string* error_msg);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  std::unique_ptr<NgramTable> ngram_;",
+      "new": "  lie_resource_slot ngram_owner_{};\n  NgramTable* ngram_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Model::Model() {",
+      "new": "static lie_status CloseNgram(void* object,void*,lie_error* error) {\n#if LIE_C17_ROW_READER\n  return lie::release::Step([&](std::string* detail) {\n    return static_cast<NgramTable*>(object)->LieClose(detail);\n  },error);\n#else\n  (void)object;(void)error;return LIE_OK;\n#endif\n}\nstatic void DestroyNgram(void* object,void*) {\n  delete static_cast<NgramTable*>(object);\n}\n\nModel::Model() {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      return lie::release::Step([&](std::string* detail) {\n#if LIE_C17_ROW_READER\n        if(m->ngram_&&!m->ngram_->LieClose(detail))return false;\n#endif\n        m->ngram_.reset();return true;\n      },error);",
+      "new": "      const auto status=lie_resource_slot_release(&m->ngram_owner_,error);\n      if(status==LIE_OK)m->ngram_=nullptr;\n      return status;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if(lie_resource_slot_init(&executor_owner_,CloseExecutor,\n          DestroyExecutor,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);",
+      "new": "  if(lie_resource_slot_init(&executor_owner_,CloseExecutor,\n          DestroyExecutor,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);\n  if(lie_resource_slot_init(&ngram_owner_,CloseNgram,\n          DestroyNgram,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "void Model::LieBindAttentionDispatch(lie_attention_dispatch_counter* observer) noexcept {",
+      "new": "bool Model::LieAdoptNgram(std::unique_ptr<NgramTable> native,\n                           std::string* error_msg) {\n  if(!native)return true;\n  lie_error resource_error{};\n  if(lie_resource_slot_adopt(&ngram_owner_,native.get(),&resource_error)!=LIE_OK) {\n    AssignError(error_msg,resource_error.message);\n    std::abort();\n  }\n  ngram_=native.release();\n  return true;\n}\n\nvoid Model::LieBindAttentionDispatch(lie_attention_dispatch_counter* observer) noexcept {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "#if LIE_C17_ROW_READER\n        return NgramTable::LieOpen(\n            m->reader_->GetMappedRegions()[t.shard].file_descriptor,\n            t.file_offset,t.rows,c.ple_head_dim,t.type,&m->ngram_,error_msg)\n            ? LIE_OK:LIE_BACKEND_FAILED;\n#else\n        m->ngram_=NgramTable::Open(\n            m->reader_->GetMappedRegions()[t.shard].file_descriptor,\n            t.file_offset,t.rows,c.ple_head_dim,t.type,error_msg);\n        return m->ngram_?LIE_OK:LIE_BACKEND_FAILED;\n#endif",
+      "new": "        std::unique_ptr<NgramTable> native;\n#if LIE_C17_ROW_READER\n        bool opened=false;\n        try {\n          opened=NgramTable::LieOpen(\n              m->reader_->GetMappedRegions()[t.shard].file_descriptor,\n              t.file_offset,t.rows,c.ple_head_dim,t.type,&native,error_msg);\n        } catch(...) {\n          m->LieAdoptNgram(std::move(native),error_msg);\n          throw;\n        }\n        m->LieAdoptNgram(std::move(native),error_msg);\n        return opened?LIE_OK:LIE_BACKEND_FAILED;\n#else\n        native=NgramTable::Open(\n            m->reader_->GetMappedRegions()[t.shard].file_descriptor,\n            t.file_offset,t.rows,c.ple_head_dim,t.type,error_msg);\n        const bool opened=static_cast<bool>(native);\n        m->LieAdoptNgram(std::move(native),error_msg);\n        return opened?LIE_OK:LIE_BACKEND_FAILED;\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "rocm::Executor::LieCreate(*m->device_,m->ngram_.get(),exec,",
+      "new": "rocm::Executor::LieCreate(*m->device_,m->ngram_,exec,"
+    }
+  ]
+}

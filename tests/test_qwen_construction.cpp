@@ -186,13 +186,15 @@ public:
     lie_gguf_reader* reader_owned_{};lie_gguf_reader* mtp_reader_owned_{};
     std::unique_ptr<GgufReader> reader_,mtp_reader_;
     std::unique_ptr<ModelWeights> weights_;std::unique_ptr<MtpWeights> mtp_weights_;
-    std::unique_ptr<tokenization::QwenTokenizer> tokenizer_;std::unique_ptr<NgramTable> ngram_;
+    std::unique_ptr<tokenization::QwenTokenizer> tokenizer_;
+    lie_resource_slot ngram_owner_{};NgramTable* ngram_{};
     std::shared_ptr<qwen::vision::Encoder> vision_;
     lie_resource_slot executor_owner_{};BorrowedExecutor executor_{};
     lie_resource_slot device_owner_{};BorrowedDeviceModel device_{};
     Model();~Model();bool LieClose(std::string*);
     bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>,std::string*);
     bool LieAdoptExecutor(std::unique_ptr<rocm::Executor>,std::string*);
+    bool LieAdoptNgram(std::unique_ptr<NgramTable>,std::string*);
     static bool LieLoad(const std::string&,const ModelOptions&,std::shared_ptr<Model>*,std::string*);
     bool LieCreateSession(gufo::core::SessionMode,unsigned,std::unique_ptr<Session>*,std::string*);
     unsigned PrefillCapacity()const{return 4;}
