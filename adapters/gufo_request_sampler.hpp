@@ -40,6 +40,10 @@ inline void request_sampler_check(lie_request_sampler_result result) {
     throw std::invalid_argument("JSON constraint vocabulary differs from logits");
   case LIE_REQUEST_SAMPLER_MASK_LEAF:
     throw std::logic_error("sampling mask callback failed without an exception");
+  case LIE_REQUEST_SAMPLER_COMPACT_SIZE:
+    throw std::invalid_argument("compact logits and token IDs differ in size");
+  case LIE_REQUEST_SAMPLER_COMPACT_LEAF:
+    throw std::logic_error("compact rank callback failed without an exception");
   case LIE_REQUEST_SAMPLER_INVALID:
     throw std::invalid_argument("invalid C17 request sampler state");
   }
@@ -124,6 +128,13 @@ public:
     auto workspace = entries.workspace();
     return lie_request_sampler_sample_cycle(state_, logits.data(), logits.size(),
         bias.data(), bias.size(), mask, mask_context, &workspace, token);
+  }
+  lie_request_sampler_result compactCycle(std::span<const float> logits,
+      std::span<const uint32_t> ids,
+      lie_request_sampler_compact_mask_leaf mask,
+      lie_request_sampler_compact_rank_leaf rank, void *context) const {
+    return lie_request_sampler_compact_cycle(state_, logits.data(), logits.size(),
+        ids.data(), ids.size(), mask, rank, context);
   }
   std::pair<uint32_t, bool> verifyProposal(
       std::span<const lie_sampling_probability> target, size_t vocabulary,

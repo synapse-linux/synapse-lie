@@ -14,7 +14,7 @@ The audit distinguishes a C17 policy call from retirement of its C++ caller.
 | Gate | Already owned by C17 | Still executed or owned by C++ | Exit evidence needed |
 | --- | --- | --- | --- |
 | 5a.2 numerical leaves | Selected launch plans, several owned HIP bodies, resource and graph contracts | Remaining reached routes and deferred original-versus-owned bit/tail/graph checks described in the roadmap | Exact operator and model witnesses for each reached route; no algorithm or precision change |
-| 6.1 sampling | Dense distribution, scalar request policy, one selected C17 request owner for history/DRY/grammar/draw, reporting-logit adjustment and the full-row `Sample` decision order | `SamplingConfig` still holds immutable provider constraint, DRY and bias loans. Provider `SamplerState` still lends mask lookup/report buffer, exposes compact/ranked distribution and residual APIs and is called directly by `Session::PrepareDecode`/`FinishDecode`. | Full supported sampling, grammar, tool, RNG/history and MTP residual parity before retiring the facade; keep unsupported modes explicit |
+| 6.1 sampling | Dense distribution, scalar request policy, one selected C17 request owner for history/DRY/grammar/draw, reporting-logit adjustment, full-row `Sample` and compact-distribution decision order | `SamplingConfig` still holds immutable provider constraint, DRY and bias loans. Provider `SamplerState` still lends mask lookup/report buffer and the ranked numerical leaf, exposes residual APIs and is called directly by `Session::PrepareDecode`/`FinishDecode`. | Full supported sampling, grammar, tool, RNG/history and MTP residual parity before retiring the facade; keep unsupported modes explicit |
 | 6.2 model construction and lifetime | Model-root loans, close/retry policy, reader/catalog and several resource slots | `Model::LieLoad`, `Model::LieCreateSession` and `LieClose` still execute; device model, executor and their dependent graphs remain C++ objects. The slot owns their lifetime but does not retire their methods. | Partial-load, failed-close retry, device fault and original-model load/unload parity, then removal of selected `Model` object |
 | 6.2 session and decode | Host token/logit storage; Reset/Sync/Evaluate sequencing; decode valid/invalid transition; batch admission/result policy; MTP length, batch width and head/body round order; selected `PrepareDecode` and `FinishDecode` decision/rollback/commit order; MTP replay, pending-chain and proposal-record storage, and batch-Evaluate host publication | `Session::PrepareDecode` and `FinishDecode` still provide borrowed numerical/sampler/device leaves. `DraftCatchUp`, `DecodeBatchImpl`, `EvaluateBatchImpl` and the `PendingDecode` C++ sampler/candidate-logit sidecar still select the live forward cycle. `Executor::Forward`, rollback, MTP head/body and snapshot device work remain numerical leaves. | Move the remaining isolated/batched decode control to a C17 owner with borrowed numerical/sampler callbacks; verify cancellation, partial mutation, EOS, all output IDs, sampled residual RNG and MTP graphs before retiring `Session` |
 | 6.3 Vision and state | Selected rendered Vision preparation, prompt tokens/grids/RGB8/identities, session layout, host snapshot header and immutable blob | Provider `Prompt` wrapper and device injection remain; standalone/format-only preparation is separate. GPU snapshot payload producer and restore order remain C++. | Original-image and snapshot restore/rebind/fault parity; remove the selected wrapper only after the encoder has a narrow borrowed C interface |
@@ -121,6 +121,15 @@ checks mask size and executes the existing numerical path. Focused host and
 ASan/UBSan checks, the source-bound HIP build and linked bench/server pass.
 Compact/ranked distributions, residual sampling and the Session commit/rollback
 cycle remain outside this block. No original-model or PP/TG claim is made.
+
+The next bounded block transfers the selected compact-token distribution order
+to the same C17 request owner. With a constraint it first requests the original
+masked row, then checks the compact ID count and invokes the unchanged ranked
+numerical leaf; without a constraint it checks ID count before ranking. The
+provider still owns the mask loan and its existing request-state copy, so this
+is not numerical or Session retirement. Host and sanitizer callback/error/RNG
+checks pass; source-bound and linked-client checks are in the validation
+receipt. Original-model parity remains open.
 
 The reached MTP proposal-verification draw next uses the same request owner's
 RNG. The existing C17 verifier still decides acceptance and residual correction;

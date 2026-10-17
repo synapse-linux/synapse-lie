@@ -1,0 +1,60 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.1",
+  "scope": "Selected compact-token Qwen distribution decision order in the C17 request owner; immutable mask and numerical ranked leaf remain provider loans",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-compact-cycle-owned-edits.json",
+  "source_recipe_sha256": "cf627afc1674a073733873cf596119044f084f83dbce3fda4d3baf71760c5b2d",
+  "selected_engine_sha256": "681e03b12ecfd24f64fa759846f8d62612dffdb59a510b06ae0768b1f8cf1fcc",
+  "provider_build_receipt": "evidence/ref-e-compact-cycle-r189-20261017/result.json",
+  "provider_build_receipt_sha256": "05a9a9e7eee626b6851564ef250f114c6bf2e3fd12642ae4f04776bf15743b75",
+  "focused_checks": "evidence/ref-e-compact-cycle-r189-20261017/focused-checks.json",
+  "focused_checks_sha256": "d22bc8c3342ae9b21a3f8ecd4da4264c09e341855898b7955470f17aa05691be",
+  "checks": [
+    {
+      "name": "normal C17 compact controller",
+      "exit_code": 0
+    },
+    {
+      "name": "ASan/UBSan C17 compact controller",
+      "exit_code": 0
+    },
+    {
+      "name": "linked provider and C17 sampling",
+      "exit_code": 0
+    },
+    {
+      "name": "GPU-masked bench identity",
+      "exit_code": 0
+    },
+    {
+      "name": "diff whitespace",
+      "exit_code": 0
+    },
+    {
+      "name": "pinned source-bound HIP provider compilation",
+      "exit_code": 0
+    },
+    {
+      "name": "linked bench/server and focused targets build",
+      "exit_code": 0
+    }
+  ],
+  "invariants": [
+    "Constrained compact rows ask the original provider mask before checking compact ID count",
+    "Plain compact rows check ID count before the original ranked numerical leaf",
+    "Constraint-mask, size and rank failures preserve request RNG and project the original provider exception where one exists",
+    "The provider keeps the original constrained request-state copy and both ON/OFF numerical implementations",
+    "No accepted token, history, RNG or device path is modified by distribution preparation"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "compact/residual numerical owner and full supported-path qualification",
+    "Session commit and rollback",
+    "original-model IDs/logits and RNG parity",
+    "phase E retirement"
+  ]
+}

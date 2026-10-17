@@ -288,6 +288,20 @@ lie_request_sampler_result lie_request_sampler_sample_cycle(
   return lie_request_sampler_sample(s, logits, count, bias, bias_count,
       allowed, allowed_count, workspace, token);
 }
+lie_request_sampler_result lie_request_sampler_compact_cycle(
+    const lie_request_sampler *s, const float *logits, size_t count,
+    const uint32_t *ids, size_t id_count,
+    lie_request_sampler_compact_mask_leaf mask,
+    lie_request_sampler_compact_rank_leaf rank, void *context) {
+  if (!s || !rank) return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  const float *prepared = logits;
+  if (mask && !mask(context, logits, count, ids, id_count, &prepared))
+    return fail(LIE_REQUEST_SAMPLER_MASK_LEAF, 0);
+  if (count != id_count) return fail(LIE_REQUEST_SAMPLER_COMPACT_SIZE, 0);
+  if (!rank(context, prepared, count, ids, id_count))
+    return fail(LIE_REQUEST_SAMPLER_COMPACT_LEAF, 0);
+  return ok();
+}
 lie_request_sampler_result lie_request_sampler_verify_proposal(
     lie_request_sampler *s, const lie_sampling_probability *target,
     size_t target_count, size_t vocabulary,

@@ -73,6 +73,57 @@ and [GLM E receipt](validation/glm53-phase-e-integrated-2026-10-14.json)
 retain their limits. D's saved-binary throughput check predates its source
 changes and is not causal performance evidence for D.
 
+### Phase E execution checklist
+
+This is the status index for phase E. A checked source block means its stated
+host/source boundary is closed; it does not imply original-model qualification
+or closure of the wider gate. Work one unchecked block at a time and update its
+receipt before starting the next. Detailed acceptance conditions remain in the
+gate table and sections below.
+
+- [x] **E01 — Shared C17 core and client boundary:** bench/server use the same
+  request/session lifecycle; the accepted Qwen and GLM client slice is recorded
+  in [client delivery](validation/refactor-client-delivery-2026-10-15.json).
+- [x] **E02 — Selected Qwen tokenizer and immutable prompt inputs:** C17 owns
+  vocabulary, text encoding and the reached prompt preparation; preserve the
+  original-model and Vision limits in [tokenizer ownership](validation/refactor-tokenizer-owner-2026-10-15.json).
+- [x] **E03 — Selected request sampling state:** C17 owns policy, history,
+  DRY, grammar snapshot, RNG and deferred draw; see
+  [request state](validation/refactor-qwen-request-sampler-2026-10-17.json).
+- [x] **E04 — Selected full-row sampling decisions:** C17 orders validation,
+  mask request and draw; see
+  [sample cycle](validation/refactor-qwen-sample-cycle-2026-10-17.json).
+- [x] **E05 — Selected compact distribution decisions:** source-bound HIP,
+  linked bench/server and focused normal/sanitizer checks pass. The provider
+  still lends the mask and numerical rank; see the
+  [compact receipt](validation/refactor-qwen-compact-cycle-2026-10-17.json).
+- [ ] **E06 — Remaining sampling and residual ownership:** retire the reached
+  provider decision facade, preserve grammar/tool history, ranked/compact
+  probabilities, residual RNG, exact errors and original output IDs. E05 is a
+  prerequisite, not completion of this gate.
+- [ ] **E07 — Engine selection and numerical leaves:** reconcile tensor type,
+  selected variant and reached launcher for Qwen and GLM; own the remaining
+  5a.2 HIP/CUDA dispatches without changing algorithms, precision or reduction.
+- [ ] **E08 — Model lifetime:** finish C17 load/close and failure retry for
+  the reached model graph; prove partial load, device fault and unload before
+  removing the provider `Model` object (6.2).
+- [ ] **E09 — Session and decode:** finish isolated/batched forward decisions,
+  sampler commit/rollback, MTP head/body/correction and snapshot publication;
+  prove cancellation and partial mutation before removing provider `Session`
+  (6.2). The shared `lie_sequence` stays the only outer lifecycle.
+- [ ] **E10 — Vision and state:** qualify original-image preparation, encoder
+  injection, snapshot restore/rebind and fault paths before retiring the
+  provider wrapper (6.3).
+- [ ] **E11 — Original-model acceptance:** prove supported Qwen and GLM paths,
+  including grammar/tool, long context, MTP, cancellation and failure recovery.
+  Host fixtures and compilation cannot check this item.
+- [ ] **E12 — Product and build retirement:** remove stale Gufo links only after
+  E06–E11, then reconcile ABI/state/metrics, README and MIT provenance (7).
+- [ ] **E13 — Phase-end delivery check:** run the same historical Q2 2/4/6/8K
+  `synapse-lie-bench` reference and feature checks after implementation is
+  complete; record PP/TG and any regression. The user owns the merge to
+  `develop` after acceptance.
+
 The eleven architectural gates below are broader than those packages. **Gates1/2/3/4/5
 are merged and accepted within their recorded scope; four gates remain partial
 and two are open.** Nine detailed later work items remain, plus three
@@ -940,6 +991,15 @@ focused checks, original-model qualification and merge status remain distinct.
   ranked distributions, residual paths, Session commit/rollback and
   original-model qualification still block full 6.1 retirement. See the
   [sample-cycle receipt](validation/refactor-qwen-sample-cycle-2026-10-17.json).
+  The following selected compact-token block gives the C17 request owner the
+  mask-then-size-then-rank order for constrained rows, and size-then-rank for
+  plain rows. The provider lends the immutable mask and unchanged ranked
+  numerical leaf, including its existing constrained request-state copy.
+  Focused normal/sanitizer tests cover ordering, exact errors and unchanged
+  RNG; source-bound and linked checks are retained in the
+  [compact-cycle receipt](validation/refactor-qwen-compact-cycle-2026-10-17.json).
+  Residual decisions, Session commit/rollback and original-model qualification
+  still block full 6.1 retirement.
   The reached MTP proposal verifier now borrows the same C17 request RNG instead
   of asking the provider for its mutable RNG pointer. The target distribution,
   existing C17 acceptance/residual arithmetic and error order are unchanged;

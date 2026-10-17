@@ -19,6 +19,30 @@ static bool sample_mask(void *context, bool pending, uint32_t token,
   *mask = f->mask; *count = f->count;
   return true;
 }
+typedef struct {
+  const float *prepared;
+  size_t mask_calls, rank_calls;
+  bool fail_mask, fail_rank;
+  float seen_first;
+} compact_fixture;
+static bool compact_mask(void *context, const float *row, size_t count,
+                         const uint32_t *ids, size_t id_count,
+                         const float **prepared) {
+  compact_fixture *f = context;
+  ++f->mask_calls;
+  (void)row; (void)count; (void)ids; (void)id_count;
+  if (f->fail_mask) return false;
+  *prepared = f->prepared;
+  return true;
+}
+static bool compact_rank(void *context, const float *row, size_t count,
+                         const uint32_t *ids, size_t id_count) {
+  compact_fixture *f = context;
+  ++f->rank_calls;
+  assert(count == id_count && ids);
+  f->seen_first = row[0];
+  return !f->fail_rank;
+}
 static void sample_cycle_cases(void) {
   lie_sampling_policy policy;
   lie_sampling_policy_init(&policy);
@@ -67,6 +91,32 @@ static void sample_cycle_cases(void) {
   assert(lie_request_sampler_sample_cycle(state, logits, 3, NULL, 0,
       sample_mask, &f, &workspace, &token).domain == LIE_REQUEST_SAMPLER_OK);
   assert(token == 0 && lie_request_sampler_draw(state)->rng == rng);
+  const uint32_t compact_ids[] = {0, 2};
+  const float compact_masked[] = {12, -INFINITY};
+  compact_fixture c = {.prepared = compact_masked};
+  assert(lie_request_sampler_compact_cycle(state, logits, 3,
+      compact_ids, 2, NULL, compact_rank, &c).domain ==
+      LIE_REQUEST_SAMPLER_COMPACT_SIZE);
+  assert(!c.mask_calls && !c.rank_calls);
+  assert(lie_request_sampler_compact_cycle(state, logits, 3,
+      compact_ids, 2, compact_mask, compact_rank, &c).domain ==
+      LIE_REQUEST_SAMPLER_COMPACT_SIZE);
+  assert(c.mask_calls == 1 && !c.rank_calls);
+  c.fail_mask = true;
+  assert(lie_request_sampler_compact_cycle(state, logits, 2,
+      compact_ids, 2, compact_mask, compact_rank, &c).domain ==
+      LIE_REQUEST_SAMPLER_MASK_LEAF);
+  assert(c.mask_calls == 2 && !c.rank_calls);
+  c.fail_mask = false; c.fail_rank = true;
+  assert(lie_request_sampler_compact_cycle(state, logits, 2,
+      compact_ids, 2, compact_mask, compact_rank, &c).domain ==
+      LIE_REQUEST_SAMPLER_COMPACT_LEAF);
+  assert(c.rank_calls == 1 && c.seen_first == 12);
+  c.fail_rank = false;
+  assert(lie_request_sampler_compact_cycle(state, logits, 2,
+      compact_ids, 2, compact_mask, compact_rank, &c).domain ==
+      LIE_REQUEST_SAMPLER_OK);
+  assert(c.rank_calls == 2 && lie_request_sampler_draw(state)->rng == rng);
   lie_request_sampler_destroy(state);
 }
 

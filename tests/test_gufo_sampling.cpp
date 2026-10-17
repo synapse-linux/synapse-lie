@@ -123,6 +123,32 @@ int main() {
         "JSON constraint vocabulary differs from logits";
   }
   assert(mask_size_mismatch && constrained.rng_state() == after_draw);
+  const TokenId compact_ids[] = {0, 5};
+  const float compact_logits[] = {4, 9};
+  const auto compact = constrained.Distribution(compact_logits, compact_ids);
+  assert(compact.probability(0) == 1 && compact.probability(1) == 0);
+  bool compact_mask_error = false;
+  try { (void)constrained.Distribution(compact_logits,
+                                      std::span(compact_ids).first(1)); }
+  catch (const std::invalid_argument& e) {
+    compact_mask_error = std::string(e.what()) == "invalid C17 JSON grammar input";
+  }
+  assert(compact_mask_error && constrained.rng_state() == after_draw);
+  const TokenId invalid_compact_ids[] = {0, 8};
+  bool invalid_compact = false;
+  try { (void)constrained.Distribution(compact_logits, invalid_compact_ids); }
+  catch (const std::invalid_argument& e) {
+    invalid_compact = std::string(e.what()) == "invalid C17 JSON grammar input";
+  }
+  assert(invalid_compact && constrained.rng_state() == after_draw);
+  bool plain_compact_size = false;
+  try { (void)random.Distribution(compact_logits,
+                                  std::span(compact_ids).first(1)); }
+  catch (const std::invalid_argument& e) {
+    plain_compact_size = std::string(e.what()) ==
+        "compact logits and token IDs differ in size";
+  }
+  assert(plain_compact_size);
   auto blocked_draw = constrained;
   blocked_draw.DeferSample(5);
   const auto blocked_rng = blocked_draw.rng_state();

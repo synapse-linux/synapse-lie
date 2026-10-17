@@ -2,6 +2,18 @@
 
 # Development progress
 
+## October 17 — selected Qwen compact distribution order in C17
+
+The selected compact-token distribution now asks the C17 request owner to
+sequence the optional grammar-masked row, ID-count check and ranked numerical
+leaf. The provider still lends the constraint mask and invokes the unchanged
+ranked distribution calculation; the constrained path retains its original
+request-state copy. Focused normal and ASan/UBSan checks cover callback order,
+errors and unchanged RNG. Source-bound and linked-product verification is
+recorded in the [validation receipt](development/validation/refactor-qwen-compact-cycle-2026-10-17.json).
+No model inference or performance comparison is claimed. Compact preparation
+is one 6.1 block; residual decisions and Session commit/rollback remain open.
+
 ## October 17 — selected Qwen full-row sampling decision cycle in C17
 
 The selected `SamplerState::Sample` now delegates the full-row decision order
