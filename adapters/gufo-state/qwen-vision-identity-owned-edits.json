@@ -1,0 +1,35 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "#include \"src/core/crypto/sha256.hpp\"\n",
+      "new": "#include \"lie/qwen_vision_identity.h\"\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "void HashU32(crypto::Sha256Hasher& hash, std::uint32_t value) {\n  const std::array<std::uint8_t, 4> bytes{\n      static_cast<std::uint8_t>(value), static_cast<std::uint8_t>(value >> 8),\n      static_cast<std::uint8_t>(value >> 16),\n      static_cast<std::uint8_t>(value >> 24)};\n  hash.Update(bytes);\n}\n",
+      "new": "struct IdentityCloser {\n  void operator()(lie_qwen_vision_identity* identity) const {\n    lie_qwen_vision_identity_close(&identity);\n  }\n};\n\nvoid CheckIdentity(lie_status status, const lie_error& error) {\n  if (status != LIE_OK) throw std::runtime_error(error.message);\n}\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  crypto::Sha256Hasher identity;\n  constexpr std::string_view version = \"qwen38-image-bicubic-rgb8-bf16-v1\";\n  identity.Update(\n      {reinterpret_cast<const std::uint8_t*>(version.data()), version.size()});\n  identity.Update(\n      {reinterpret_cast<const std::uint8_t*>(encoder_identity.data()),\n       encoder_identity.size()});\n",
+      "new": "  lie_error identity_error{};\n  lie_qwen_vision_identity* identity_raw = nullptr;\n  CheckIdentity(lie_qwen_vision_identity_open(encoder_identity.data(),\n      encoder_identity.size(), &identity_raw, &identity_error), identity_error);\n  std::unique_ptr<lie_qwen_vision_identity, IdentityCloser> identity(identity_raw);\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      HashU32(identity, grid.offset);\n      HashU32(identity, grid.height);\n      HashU32(identity, grid.width);\n      identity.Update(pixels.pixels);\n",
+      "new": "      std::array<std::uint8_t, 32> prefix_identity{};\n      CheckIdentity(lie_qwen_vision_identity_append(identity.get(),\n          lie_qwen_image_grid{grid.offset, grid.height, grid.width},\n          pixels.pixels.data(), pixels.pixels.size(), prefix_identity.data(),\n          &identity_error), identity_error);\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      prompt.images.push_back({std::move(pixels), grid, identity.Digest()});\n",
+      "new": "      prompt.images.push_back({std::move(pixels), grid, prefix_identity});\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "    const auto digest = identity.Finish();\n    prompt.cache_identity.assign(digest.begin(), digest.end());\n",
+      "new": "    std::array<std::uint8_t, 32> digest{};\n    CheckIdentity(lie_qwen_vision_identity_digest(identity.get(),\n        digest.data(), &identity_error), identity_error);\n    prompt.cache_identity.assign(digest.begin(), digest.end());\n"
+    }
+  ]
+}

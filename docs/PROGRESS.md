@@ -19559,3 +19559,13 @@ sequences, matrix scratch and vision prompt ownership to their actual
 acquire/release functions. It also marks the old 68-path protected hash list
 as historical on this branch. It leaves the remaining provider Model/Session
 and original-model qualification gates explicitly open.
+
+The cumulative Vision image-prefix and final cache identity now use a C17
+SHA-256 owner without changing the domain or byte order. A direct comparison
+with the selected C++ hasher passes for 40 consecutive images, including every
+intermediate prefix. CTest and ASan/UBSan checks pass. Both optimized and
+format-only provider recipes and their bench/server products build; each
+provider source map changes only `src/models/qwen/vision/prompt.cpp` against
+its preceding resize recipe. The format-only bench reports the expected build
+ID. [Identity preparation receipt](development/validation/refactor-vision-identity-preparation-2026-10-17.json).
+The provider still owns Vision Prepare, image decode and tokenizer calls.

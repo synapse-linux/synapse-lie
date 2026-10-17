@@ -1198,6 +1198,16 @@ focused checks, original-model qualification and merge status remain distinct.
   and under ASan/UBSan. This retires only the resize body; image decoding,
   template/tokenizer integration, full vision Prepare and original-model
   image qualification remain open.
+  The image-prefix/final cache SHA-256 stream now has a C17 owner:
+  its domain, encoder bytes, little-endian grid fields and RGB8 bytes agree
+  with the selected C++ hasher on 40 consecutive images. Normal and sanitizer
+  tests, both provider recipes and both bench/server products pass. The source
+  maps differ only at the image prompt bridge. One image-prompt source edit
+  still rebuilds all 167-168 provider objects in the isolated recipes; build
+  granularity remains an explicit 7.1 cost to resolve after provider retirement.
+  [Identity receipt](validation/refactor-vision-identity-preparation-2026-10-17.json).
+  This does not yet
+  retire the C++ Vision Prepare object or its tokenizer/decode calls.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-decode
   ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.
