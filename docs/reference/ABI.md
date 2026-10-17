@@ -16,6 +16,10 @@ With ICU and the native chat renderer enabled, new configurations select it
 by default after the recorded original text/reasoning/MTP comparison. The OFF
 override retains the diagnostic reference.
 Vision image/template assembly and the outer Model/Session remain transitional.
+The selected optimized Qwen weight-binding wrappers are destroyed by C17
+resource slots after their GPU consumers and before their GGUF readers. This
+does not change the public executor ABI, tensor descriptors or numerical
+dispatch; the format-only provider variant is unchanged.
 
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass

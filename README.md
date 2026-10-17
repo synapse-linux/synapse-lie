@@ -26,6 +26,9 @@ also run in C17. C17 orders selected batched MTP head/body rounds and checks
 post-head cancellation. C17 resource slots now own the selected Qwen native
 session, executor and device-model close/destruction lifetimes, including
 failed-close retry; C++ borrows typed views for unchanged numerical calls.
+The optimized Qwen model also borrows trunk and MTP weight-binding wrappers
+from C17 resource slots. GGUF catalog and tensor metadata were already C17;
+the weight-wrapper change affects their retirement order, not tensor values.
 Proposal sampling, GPU forward/MTP work, the outer provider session and model
 pin remain transitional.
 The selected vision image path uses C17 for PNG/JPEG RGB8 decoding, EXIF

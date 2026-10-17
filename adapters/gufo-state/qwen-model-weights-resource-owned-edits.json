@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Selected optimized Qwen Model weight wrapper close/destroy lifetimes move into C17 resource slots; GGUF catalog and tensor binding remain unchanged.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  bool LieAdoptNgram(std::unique_ptr<NgramTable>, std::string* error_msg);\n",
+      "new": "  bool LieAdoptNgram(std::unique_ptr<NgramTable>, std::string* error_msg);\n  bool LieAdoptWeights(std::unique_ptr<ModelWeights>, std::string* error_msg);\n  bool LieAdoptMtpWeights(std::unique_ptr<MtpWeights>, std::string* error_msg);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  std::unique_ptr<ModelWeights> weights_;\n  std::unique_ptr<MtpWeights> mtp_weights_;\n",
+      "new": "  lie_resource_slot weights_owner_{};\n  ModelWeights* weights_{};\n  lie_resource_slot mtp_weights_owner_{};\n  MtpWeights* mtp_weights_{};\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Model::Model() {",
+      "new": "static lie_status CloseWeights(void* object,void*,lie_error* error) {\n  (void)object;(void)error;return LIE_OK;\n}\nstatic void DestroyWeights(void* object,void*) {\n  delete static_cast<ModelWeights*>(object);\n}\nstatic void DestroyMtpWeights(void* object,void*) {\n  delete static_cast<MtpWeights*>(object);\n}\n\nModel::Model() {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    +[](void* object,lie_error* error)->lie_status {\n      auto* m=static_cast<Model*>(object);\n      return lie::release::Step([&](std::string* detail) {\n        lie_error native_error{};\n        if(lie_gguf_reader_close(&m->mtp_reader_owned_,&native_error)!=LIE_OK) {",
+      "new": "    +[](void* object,lie_error* error)->lie_status {\n      auto* m=static_cast<Model*>(object);\n      const auto status=lie_resource_slot_release(&m->mtp_weights_owner_,error);\n      if(status==LIE_OK)m->mtp_weights_=nullptr;\n      return status;\n    },\n    +[](void* object,lie_error* error)->lie_status {\n      auto* m=static_cast<Model*>(object);\n      const auto status=lie_resource_slot_release(&m->weights_owner_,error);\n      if(status==LIE_OK)m->weights_=nullptr;\n      return status;\n    },\n    +[](void* object,lie_error* error)->lie_status {\n      auto* m=static_cast<Model*>(object);\n      return lie::release::Step([&](std::string* detail) {\n        lie_error native_error{};\n        if(lie_gguf_reader_close(&m->mtp_reader_owned_,&native_error)!=LIE_OK) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if(lie_resource_slot_init(&ngram_owner_,CloseNgram,\n          DestroyNgram,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);\n",
+      "new": "  if(lie_resource_slot_init(&ngram_owner_,CloseNgram,\n          DestroyNgram,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);\n  if(lie_resource_slot_init(&weights_owner_,CloseWeights,\n          DestroyWeights,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);\n  if(lie_resource_slot_init(&mtp_weights_owner_,CloseWeights,\n          DestroyMtpWeights,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "void Model::LieBindAttentionDispatch(lie_attention_dispatch_counter* observer) noexcept {",
+      "new": "bool Model::LieAdoptWeights(std::unique_ptr<ModelWeights> native,\n                            std::string* error_msg) {\n  if(!native)return true;\n  lie_error resource_error{};\n  if(lie_resource_slot_adopt(&weights_owner_,native.get(),&resource_error)!=LIE_OK) {\n    AssignError(error_msg,resource_error.message);\n    std::abort();\n  }\n  weights_=native.release();\n  return true;\n}\n\nbool Model::LieAdoptMtpWeights(std::unique_ptr<MtpWeights> native,\n                               std::string* error_msg) {\n  if(!native)return true;\n  lie_error resource_error{};\n  if(lie_resource_slot_adopt(&mtp_weights_owner_,native.get(),&resource_error)!=LIE_OK) {\n    AssignError(error_msg,resource_error.message);\n    std::abort();\n  }\n  mtp_weights_=native.release();\n  return true;\n}\n\nvoid Model::LieBindAttentionDispatch(lie_attention_dispatch_counter* observer) noexcept {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        m->weights_=std::make_unique<ModelWeights>(std::move(*weights));\n        return LIE_OK;",
+      "new": "        m->LieAdoptWeights(std::make_unique<ModelWeights>(std::move(*weights)),error_msg);\n        return LIE_OK;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        m->mtp_weights_=std::make_unique<MtpWeights>(std::move(*mtp));\n        return LIE_OK;",
+      "new": "        m->LieAdoptMtpWeights(std::make_unique<MtpWeights>(std::move(*mtp)),error_msg);\n        return LIE_OK;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              m->mtp_weights_.get(),m->mtp_reader_.get(),&native,error_msg);",
+      "new": "              m->mtp_weights_,m->mtp_reader_.get(),&native,error_msg);"
+    }
+  ]
+}

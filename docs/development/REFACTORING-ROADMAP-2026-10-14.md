@@ -934,6 +934,14 @@ focused checks, original-model qualification and merge status remain distinct.
   source fixtures and the pinned bench/server link pass. This transfers the
   construction policy, not Model/Session/forward ownership or phase E closure.
   [Construction validation](validation/refactor-qwen-model-construction-2026-10-17.json).
+  The selected optimized Model now borrows the trunk/MTP weight-binding
+  wrappers from C17 resource slots and retires them after GPU consumers but
+  before the C17 GGUF reader mappings. Catalog parsing and tensor metadata
+  were already C17; no weight data or numerical route was transferred again.
+  The provider and linked product build, seven focused CTest cases, masked
+  build-info, and the existing normal/ASan resource-slot fixtures pass. This
+  does not retire the outer `Model` or qualify original-model behavior.
+  [Weight-wrapper receipt](validation/refactor-qwen-weight-wrapper-owner-2026-10-17.json).
   Selected Qwen isolated-batch admission now delegates the 1..8 peer
   independence/model rule and the unmutated-peer retry versus mutated-peer
   invalidation rule to C17. The existing C++ path still builds active requests

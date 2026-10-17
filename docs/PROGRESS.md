@@ -20130,3 +20130,16 @@ ASan/UBSan. The first linked build exposed a bridge that still called
 CTest cases and masked build-info pass. No original-model inference or
 performance test ran. Phase E remains open; see the
 [n-gram ownership receipt](development/validation/refactor-qwen-ngram-owner-2026-10-17.json).
+
+### Phase E: selected Qwen weight-wrapper lifetime (October17)
+
+The selected optimized `Model` now borrows `ModelWeights` and `MtpWeights`
+from two C17 resource slots. The slots destroy the wrappers after Executor,
+DeviceModel and n-gram retirement but before the GGUF reader mappings close.
+The C17 catalogs, metadata and mapped readers were already present; this is
+an ownership correction, not a change to weights, upload or HIP dispatch.
+The pinned provider and linked bench/server build with masked GPU visibility;
+seven focused CTest cases plus normal and ASan/UBSan resource-slot/root tests
+pass. No original-model inference, performance test or Vision qualification
+ran. The outer Model/Session and Vision owner remain phase-E work. See the
+[weight-wrapper receipt](development/validation/refactor-qwen-weight-wrapper-owner-2026-10-17.json).

@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected optimized Qwen ModelWeights and MtpWeights wrapper close/destroy lifetime",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": {
+    "path": "adapters/gufo-state/qwen-model-weights-resource-owned-edits.json",
+    "sha256": "0abf8712bf729da6e44cc65c3bd7363f17be1ff906fd382de0d51e358537f474"
+  },
+  "provider": {
+    "label": "ref-e-model-weights-r144-20261017",
+    "evidence": "evidence/ref-e-model-weights-r144-20261017/result.json",
+    "result": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "engine_header_sha256": "98929471dcf3f49ba1ebe6594836e6eae37e32bb2f9467f2cd1ad0bf4b0eb113",
+    "engine_source_sha256": "31b7b823b80552e5b97de25913405b6e1691f2600046899a52fe922e6da8a4aa"
+  },
+  "linked_product": {
+    "build": "build/ref-e-model-weights-product-r144-20261017",
+    "bench_sha256": "76df5a3fb3a5327a4eeb03828b355c2573c2f5df75f3205934e4b62522a5ac4a",
+    "server_sha256": "560c6c9589424740800dd5943aa6c162148fc6da70f061e64c9c32cf13282d0a"
+  },
+  "checks": [
+    {
+      "name": "pinned provider build",
+      "exit_code": 0
+    },
+    {
+      "name": "linked optimized bench and server build",
+      "exit_code": 0
+    },
+    {
+      "name": "focused product CTest: root loans, resource slot, construction order, tokenizer and three weight catalogues (7/7)",
+      "exit_code": 0
+    },
+    {
+      "name": "normal host CTest: model root and resource slot (2/2)",
+      "exit_code": 0
+    },
+    {
+      "name": "ASan/UBSan host CTest: model root and resource slot (2/2), ASAN_OPTIONS=detect_leaks=0",
+      "exit_code": 0
+    },
+    {
+      "name": "GPU-masked bench --build-info",
+      "exit_code": 0
+    },
+    {
+      "name": "GPU-masked server --build-info",
+      "exit_code": 0
+    }
+  ],
+  "ownership": "C17 resource slots destroy selected C++ binding wrappers after GPU consumers and before C17 GGUF reader mappings; C17 catalog implementation was already present.",
+  "limits": [
+    "No original-weight inference, numerical parity, GPU fault, Vision or performance qualification ran.",
+    "The outer Gufo Model/Session and selected Vision encoder remain; phase E is open.",
+    "The format-only provider variant retains its original wrapper ownership."
+  ]
+}
