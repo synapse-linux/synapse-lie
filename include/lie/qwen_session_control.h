@@ -110,6 +110,38 @@ typedef lie_status (*lie_qwen_decode_prepare_leaf)(void *,
 lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *,
     lie_qwen_decode_prepare_state *, lie_qwen_decode_prepare_leaf,
     void *, lie_error *);
+/* Verify a prepared speculative chain before device rollback. C17 owns the
+ * accept/stop/reject order and correction publication. The provider lends its
+ * unchanged greedy predictions, sampled residual and deterministic verifier;
+ * callbacks must not unwind across C. CHECK_STOP also records the existing
+ * terminal observation. Deterministic VERIFY performs its own stop and sampler
+ * acceptance, exactly once, before returning a decision. */
+typedef enum {
+    LIE_QWEN_VERIFY_ACCEPT_ANCHOR = 1,
+    LIE_QWEN_VERIFY_GREEDY_BATCH = 2,
+    LIE_QWEN_VERIFY_GREEDY_ITEM = 3,
+    LIE_QWEN_VERIFY_SAMPLED_ITEM = 4,
+    LIE_QWEN_VERIFY_DETERMINISTIC_ITEM = 5,
+    LIE_QWEN_VERIFY_CHECK_STOP = 6,
+    LIE_QWEN_VERIFY_ACCEPT_TOKEN = 7
+} lie_qwen_decode_verify_action;
+typedef enum {
+    LIE_QWEN_VERIFY_REJECT = 0,
+    LIE_QWEN_VERIFY_ACCEPT = 1,
+    LIE_QWEN_VERIFY_STOP = 2
+} lie_qwen_decode_verify_decision;
+typedef struct {
+    const int32_t *chain;
+    size_t chain_count, keep;
+    int32_t token, correction;
+    float value;
+    bool gpu_greedy, sampled, accepted, stop, has_correction;
+    lie_qwen_decode_verify_decision decision;
+} lie_qwen_decode_verify_state;
+typedef lie_status (*lie_qwen_decode_verify_leaf)(void *,
+    lie_qwen_decode_verify_action, lie_qwen_decode_verify_state *, lie_error *);
+lie_status lie_qwen_decode_verify(lie_qwen_decode_verify_state *,
+    lie_qwen_decode_verify_leaf, void *, lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

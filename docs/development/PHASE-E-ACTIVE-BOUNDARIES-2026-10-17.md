@@ -90,6 +90,17 @@ contract while keeping their own numerical and speculative details private.
 This selected preparation transfer is host/source-bound only; original-model
 parity and the rest of gate 6.2 remain open.
 
+The selected speculative `FinishDecode` path now asks a C17 controller to
+choose the accept, stop and correction branches in the same order as the
+pinned implementation. The provider still computes argmax or sampled
+verification, performs the deterministic sampler check, observes terminal
+tokens and rolls back device state before the existing C17 host commit. This
+shares the outer session lifetime with bench and server without making
+model-specific MTP state part of the common `lie_sequence` contract. The
+source-bound provider and both linked clients build, and focused normal and
+ASan/UBSan host checks pass. Original-model parity and provider retirement
+remain open under 6.2.
+
 GPU work remains deferred until the phase-E implementation boundary is
 complete, as directed by the owner. The local GPU ceiling is 100 C for any
 later admitted check. The user handles merges; no merge or publication is

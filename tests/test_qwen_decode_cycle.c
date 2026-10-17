@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_session_control.h"
 #include <assert.h>
+#include <math.h>
 #include <string.h>
 
 typedef struct {
@@ -210,6 +211,79 @@ static void prepare_cases(void) {
     assert(f.count == 0 && !strcmp(error.message,
         "decode needs an output, a positive budget and a synced prompt"));
 }
+typedef struct {
+    lie_qwen_decode_verify_action events[12];
+    size_t count;
+    lie_qwen_decode_verify_action fail_at;
+    int32_t token;
+    float value;
+    bool accepted, stop, match_chain;
+    lie_qwen_decode_verify_decision decision;
+} verify_fixture;
+static lie_status verify_leaf(void *context, lie_qwen_decode_verify_action action,
+    lie_qwen_decode_verify_state *state, lie_error *error) {
+    (void)error;
+    verify_fixture *f = context;
+    assert(f->count < 12);
+    f->events[f->count++] = action;
+    if (action == f->fail_at) return LIE_BACKEND_FAILED;
+    if (action == LIE_QWEN_VERIFY_GREEDY_ITEM ||
+        action == LIE_QWEN_VERIFY_SAMPLED_ITEM) {
+        state->token = f->match_chain ? state->chain[state->keep] : f->token;
+        state->value = f->value;
+        state->accepted = f->accepted;
+    }
+    if (action == LIE_QWEN_VERIFY_CHECK_STOP) state->stop = f->stop;
+    if (action == LIE_QWEN_VERIFY_DETERMINISTIC_ITEM)
+        state->decision = f->decision;
+    return LIE_OK;
+}
+static void verify_cases(void) {
+    const int32_t chain[] = {10, 20, 30};
+    lie_qwen_decode_verify_state state = {
+        .chain = chain, .chain_count = 3, .gpu_greedy = true
+    };
+    verify_fixture f = {.value = 1.0f, .match_chain = true};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, NULL) == LIE_OK);
+    assert(state.keep == 3 && !state.stop && !state.has_correction);
+    assert(f.count == 8 && f.events[0] == LIE_QWEN_VERIFY_ACCEPT_ANCHOR &&
+        f.events[1] == LIE_QWEN_VERIFY_GREEDY_BATCH &&
+        f.events[4] == LIE_QWEN_VERIFY_ACCEPT_TOKEN);
+    f = (verify_fixture){.token = 25, .value = 1.0f};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, NULL) == LIE_OK);
+    assert(state.keep == 1 && f.count == 4);
+    f = (verify_fixture){.token = 20, .value = 1.0f, .stop = true};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, NULL) == LIE_OK);
+    assert(state.keep == 1 && state.stop && f.count == 4);
+    f = (verify_fixture){.token = 20, .value = NAN};
+    lie_error error = {0};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, &error) == LIE_INVALID);
+    assert(f.count == 3 && !strcmp(error.message,
+        "logit distribution contains no finite values"));
+    state.gpu_greedy = false;
+    state.sampled = true;
+    f = (verify_fixture){.token = 42, .accepted = false};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, NULL) == LIE_OK);
+    assert(state.keep == 1 && state.has_correction && state.correction == 42 &&
+        f.count == 3);
+    f = (verify_fixture){.token = 20, .accepted = true, .stop = true};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, NULL) == LIE_OK);
+    assert(state.keep == 1 && state.stop && !state.has_correction);
+    state.sampled = false;
+    f = (verify_fixture){.decision = LIE_QWEN_VERIFY_REJECT};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, NULL) == LIE_OK);
+    assert(state.keep == 1 && !state.stop && f.count == 2);
+    f = (verify_fixture){.decision = LIE_QWEN_VERIFY_STOP};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, NULL) == LIE_OK);
+    assert(state.keep == 1 && state.stop);
+    f = (verify_fixture){.decision = LIE_QWEN_VERIFY_ACCEPT};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, NULL) == LIE_OK);
+    assert(state.keep == 3 && f.count == 3);
+    f = (verify_fixture){.fail_at = LIE_QWEN_VERIFY_DETERMINISTIC_ITEM};
+    assert(lie_qwen_decode_verify(&state, verify_leaf, &f, NULL) ==
+        LIE_BACKEND_FAILED);
+    assert(state.keep == 1 && f.count == 2);
+}
 int main(void) {
     const lie_qwen_session_decode_operations ops = {prepare, forward, finish};
     for (unsigned failure = 0; failure <= 3; ++failure) {
@@ -243,5 +317,6 @@ int main(void) {
     lie_qwen_session_host_release(&host);
     commit_cases();
     prepare_cases();
+    verify_cases();
     return 0;
 }

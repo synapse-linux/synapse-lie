@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Original selected Qwen Reset/Sync/Evaluate/Feed sequencing, MIT provenance. */
 #include "lie/qwen_session_control.h"
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -213,6 +214,61 @@ lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *length,
             status = leaf(context, LIE_QWEN_PREPARE_MTP_FORWARD, state, error);
             if (status != LIE_OK) return status;
         }
+    }
+    return LIE_OK;
+}
+lie_status lie_qwen_decode_verify(lie_qwen_decode_verify_state *state,
+    lie_qwen_decode_verify_leaf leaf, void *context, lie_error *error) {
+    if (!state || !leaf || !state->chain || !state->chain_count)
+        return fail(error, "Invalid Qwen decode verification binding");
+    state->keep = 1;
+    state->stop = false;
+    state->has_correction = false;
+    state->token = state->chain[0];
+    lie_status status = leaf(context, LIE_QWEN_VERIFY_ACCEPT_ANCHOR,
+        state, error);
+    if (status != LIE_OK) return status;
+    if (state->gpu_greedy) {
+        status = leaf(context, LIE_QWEN_VERIFY_GREEDY_BATCH, state, error);
+        if (status != LIE_OK) return status;
+    }
+    while (state->keep < state->chain_count) {
+        if (state->gpu_greedy) {
+            status = leaf(context, LIE_QWEN_VERIFY_GREEDY_ITEM, state, error);
+            if (status != LIE_OK) return status;
+            if (!isfinite(state->value))
+                return fail(error, "logit distribution contains no finite values");
+            status = leaf(context, LIE_QWEN_VERIFY_CHECK_STOP, state, error);
+            if (status != LIE_OK || state->stop) return status;
+            if (state->token != state->chain[state->keep]) break;
+            status = leaf(context, LIE_QWEN_VERIFY_ACCEPT_TOKEN, state, error);
+            if (status != LIE_OK) return status;
+            ++state->keep;
+            continue;
+        }
+        if (state->sampled) {
+            status = leaf(context, LIE_QWEN_VERIFY_SAMPLED_ITEM, state, error);
+            if (status != LIE_OK) return status;
+            status = leaf(context, LIE_QWEN_VERIFY_CHECK_STOP, state, error);
+            if (status != LIE_OK || state->stop) return status;
+            if (!state->accepted) {
+                state->correction = state->token;
+                state->has_correction = true;
+                break;
+            }
+            status = leaf(context, LIE_QWEN_VERIFY_ACCEPT_TOKEN, state, error);
+            if (status != LIE_OK) return status;
+            ++state->keep;
+            continue;
+        }
+        status = leaf(context, LIE_QWEN_VERIFY_DETERMINISTIC_ITEM,
+            state, error);
+        if (status != LIE_OK) return status;
+        if (state->decision != LIE_QWEN_VERIFY_ACCEPT) {
+            state->stop = state->decision == LIE_QWEN_VERIFY_STOP;
+            break;
+        }
+        ++state->keep;
     }
     return LIE_OK;
 }

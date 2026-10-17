@@ -1037,6 +1037,15 @@ focused checks, original-model qualification and merge status remain distinct.
   boundary but does not transfer `PrepareDecode`, proposal verification,
   rollback, active forward execution or the outer `Session`; gate 6.2 remains
   open. See the [decode-commit receipt](validation/refactor-qwen-decode-commit-2026-10-17.json).
+  The next selected slice also routes speculative `FinishDecode` branch order
+  through C17: anchor acceptance, greedy/sampled/deterministic verification,
+  stop observation, accepted length and sampled correction. The provider
+  retains the numerical and sampler leaves and the device rollback; C17 still
+  commits host state only after rollback. The shared `lie_sequence`/resident
+  lifecycle remains the sole outer session layer for bench and server. Host
+  tests, source-bound provider and linked clients pass, but this is not
+  original-model qualification or Session retirement. See the
+  [decode-verification receipt](validation/refactor-qwen-decode-verify-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload

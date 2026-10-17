@@ -20341,3 +20341,21 @@ host test. Proposal preparation/verification, device forward and the outer
 `Session` remain transitional; this is not original-model or performance
 qualification. The source-bound build and sanitizer evidence is recorded in
 the phase-E decode-commit validation receipt.
+
+### Phase E: shared session boundary and speculative verification (October17)
+
+Bench and server continue to use the same C17 `lie_sequence`/resident-KV/flow
+lifecycle. The selected Qwen speculative decode now delegates its reached
+accept, stop, mismatch and correction branch order to `lie_qwen_decode_verify`
+in C17. Provider callbacks retain the pinned numerical verification, sampler
+acceptance, terminal observation and device rollback; the existing C17 host
+commit still runs only after rollback. This keeps Qwen MTP details behind the
+common session contract instead of adding a second client-specific registry.
+
+The selected provider libraries and linked bench/server built successfully.
+Focused C17 normal and ASan/UBSan tests pass; two linked-product tests pass,
+and the masked bench identity reports the pinned provider. No GPU inference,
+original-model parity or performance test ran. The outer provider Session,
+forward executor and numerical leaves still block gate 6.2 and Phase E
+closure. See the
+[verification receipt](development/validation/refactor-qwen-decode-verify-2026-10-17.json).
