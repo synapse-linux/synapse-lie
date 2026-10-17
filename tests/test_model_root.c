@@ -30,6 +30,9 @@ static void *wrong_owner(void *raw) {
     assert(lie_model_root_acquire(root,&error)==LIE_WRONG_OWNER);
     assert(lie_model_root_release(root,&error)==LIE_WRONG_OWNER);
     assert(lie_model_root_set_failed(root,true,&error)==LIE_WRONG_OWNER);
+    assert(lie_model_root_begin_load(root,&error)==LIE_WRONG_OWNER);
+    assert(lie_model_root_complete_load(root,&error)==LIE_WRONG_OWNER);
+    assert(lie_model_root_abort_load(root,&error)==LIE_WRONG_OWNER);
     return NULL;
 }
 int main(void) {
@@ -69,5 +72,32 @@ int main(void) {
     assert(lie_model_root_loans(&automatic)==1);
     automatic_fixture.fail=false;
     assert(lie_model_root_release(&automatic,&error)==LIE_OK);
+    lie_model_root partial={0};
+    fixture partial_fixture={.root=&partial,.fail=true};
+    assert(lie_model_root_init(&partial,close_model,&partial_fixture,&error)==LIE_OK);
+    assert(lie_model_root_complete_load(&partial,&error)==LIE_INVALID);
+    assert(lie_model_root_abort_load(&partial,&error)==LIE_INVALID);
+    assert(lie_model_root_begin_load(&partial,&error)==LIE_OK);
+    assert(partial.loading&&lie_model_root_failed(&partial)&&lie_model_root_loans(&partial)==1);
+    assert(lie_model_root_begin_load(&partial,&error)==LIE_INVALID);
+    assert(lie_model_root_acquire(&partial,&error)==LIE_INVALID);
+    assert(lie_model_root_release(&partial,&error)==LIE_INVALID);
+    assert(lie_model_root_set_failed(&partial,false,&error)==LIE_INVALID);
+    assert(lie_model_root_abort_load(&partial,&error)==LIE_OK);
+    assert(!partial.loading&&lie_model_root_failed(&partial));
+    assert(lie_model_root_complete_load(&partial,&error)==LIE_INVALID);
+    assert(lie_model_root_release(&partial,&error)==LIE_BACKEND_FAILED);
+    assert(lie_model_root_loans(&partial)==1&&lie_model_root_failed(&partial));
+    partial_fixture.fail=false;
+    assert(lie_model_root_release(&partial,&error)==LIE_OK);
+    lie_model_root admitted={0};fixture admitted_fixture={.root=&admitted};
+    assert(lie_model_root_init(&admitted,close_model,&admitted_fixture,&error)==LIE_OK);
+    assert(lie_model_root_begin_load(&admitted,&error)==LIE_OK);
+    assert(lie_model_root_complete_load(&admitted,&error)==LIE_OK);
+    assert(!admitted.loading&&!lie_model_root_failed(&admitted));
+    assert(lie_model_root_abort_load(&admitted,&error)==LIE_INVALID);
+    assert(lie_model_root_acquire(&admitted,&error)==LIE_OK);
+    assert(lie_model_root_release(&admitted,&error)==LIE_OK);
+    assert(lie_model_root_release(&admitted,&error)==LIE_OK);
     return 0;
 }

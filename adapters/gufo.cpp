@@ -477,6 +477,16 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
 #if !LIE_DIRECTIONAL_STEERING || !defined(LIE_GUFO_STATE_ACCESS) || !defined(LIE_DS4_RUNTIME_CACHE)
     if(steering)return error(e,LIE_UNSUPPORTED,"steering requires the enabled verified DS4 state provider");
 #endif
+#ifdef LIE_GUFO_CONSTRUCTION_OWNERS
+    struct LoadGuard {
+        lie_model_root *root{};
+        ~LoadGuard() {
+            if(!root)return;
+            lie_error cleanup{};
+            if(lie_model_root_abort_load(root,&cleanup)!=LIE_OK)std::abort();
+        }
+    } load_guard;
+#endif
     try {
         std::string template_error;
         auto metadata = gufo::core::GgufReader::OpenFile(path, &template_error);
@@ -593,9 +603,10 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         // Publish a closing parent before GPU construction. Every early return
         // or exception now leaves an opaque owner for the C17 admission cleanup.
         auto result=std::make_unique<lie_model>();result->runtime=r;
-        auto root_status=lie_model_root_acquire(&r->root,e);
+        auto root_status=lie_model_root_begin_load(&r->root,e);
         if(root_status!=LIE_OK)return root_status;
-        set_root_failed(r.get(),true);*out=result.release();
+        load_guard.root=&r->root;
+        *out=result.release();
 #if LIE_QWEN_Q2_OPTIMIZED
         const auto model_holder_status=r->PrepareModelHolder(e);
         if(model_holder_status!=LIE_OK)return model_holder_status;
@@ -638,7 +649,9 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         auto sealed=lie_model_files_seal(r->state_files,e);
         if(sealed!=LIE_OK)return sealed;
 #ifdef LIE_GUFO_CONSTRUCTION_OWNERS
-        set_root_failed(r.get(),false);
+        auto ready_status=lie_model_root_complete_load(&r->root,e);
+        if(ready_status!=LIE_OK)return ready_status;
+        load_guard.root=nullptr;
 #else
         auto result=std::make_unique<lie_model>();result->runtime=std::move(r);
         auto root_status=lie_model_root_acquire(&result->runtime->root,e);

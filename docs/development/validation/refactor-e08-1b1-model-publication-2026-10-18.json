@@ -1,0 +1,32 @@
+{
+  "spdx": "MIT",
+  "block": "E08.1b1",
+  "date": "2026-10-18",
+  "scope": "C17 Qwen public-model publication transaction; numerical load unchanged",
+  "source_sha256": {
+    "adapters/gufo.cpp": "099e306baf144d1e3c01a88dd0d194bf92de71ef2a9a74eeeec44d7b5c521adb",
+    "include/lie/model_root.h": "1afc8b4f1215685bd7ef10a79b245db0f6ed3a00bccc60f0a6e93f954edfaeb5",
+    "src/model_root.c": "d259e5c23a23aa844482455dd21a6635cb7709be48fe0444966f4383fdfcaffc",
+    "tests/test_model_root.c": "489c93bd954ffa5d58777e2e4549e05fac176fb52be1900553fdf89f187923db"
+  },
+  "checks": [
+    {"command": "cmake --build build/ref-e07-v3-qwen-selected-product-20261017 --target test-model-root", "exit_code": 0},
+    {"command": "ctest --test-dir build/ref-e07-v3-qwen-selected-product-20261017 -R '^core-model-root-loans$' --output-on-failure", "exit_code": 0, "passed": 1},
+    {"command": "cmake --build build/ref-e07-qwen-host-asan-20261017 --target test-model-root", "exit_code": 0},
+    {"command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R '^core-model-root-loans$' --output-on-failure", "exit_code": 0, "passed": 1},
+    {"command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-v3-qwen-selected-product-20261017 --target synapse-lie-bench synapse-lie-server -j 2", "exit_code": 0},
+    {"command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-v3-qwen-format-product-20261017 --target synapse-lie-bench synapse-lie-server -j 2", "exit_code": 0},
+    {"command": "GPU-masked selected/format-only bench/server --build-info", "exit_code": 0, "results": 4, "paired_build_ids": ["qwen-e07-v3-selected", "qwen-e07-v3-format"]}
+  ],
+  "linked_binary_sha256": {
+    "selected_bench": "c35c9f55485d7df5e97e39e1e40e644478b782873ebbca621170e48c12353533",
+    "selected_server": "571c7e28f60bfb8bd947d058855401a7f8844a8eec33fecaae01bb7a5fe2a69c",
+    "format_bench": "6de2a70249696643a4730376fa1d65f6daa9a53a62a88782d32c8ee1a99d836b",
+    "format_server": "320d3075f3e8eb11896730cc1a14cf17c0382526473225b4c0a455528e9088de"
+  },
+  "behavior": "begin atomically reserves the public loan and poisons the root; complete clears poison only after file seal; an early return or exception aborts the construction phase while retaining poison and the public loan for checked close",
+  "original_model_or_gpu_executed": false,
+  "performance_measured": false,
+  "parent_gate_complete": false,
+  "next_block": "E08.1b2"
+}

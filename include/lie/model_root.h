@@ -19,7 +19,7 @@ typedef struct {
     lie_model_root_close close;
     void *context;
     size_t loans;
-    bool initialized, closing, complete, failed;
+    bool initialized, closing, complete, failed, loading;
 } lie_model_root;
 
 lie_status lie_model_root_init(lie_model_root *, lie_model_root_close, void *,
@@ -27,6 +27,13 @@ lie_status lie_model_root_init(lie_model_root *, lie_model_root_close, void *,
 lie_status lie_model_root_acquire(lie_model_root *, lie_error *);
 lie_status lie_model_root_release(lie_model_root *, lie_error *);
 size_t lie_model_root_loans(const lie_model_root *);
+/* Atomically reserve the public model loan and poison it before a model
+ * constructor can publish partial resources. Complete only after all admitted
+ * files and resources are sealed. On any early exit, abort retains the loan
+ * and poison for the caller's checked close/retry. */
+lie_status lie_model_root_begin_load(lie_model_root *, lie_error *);
+lie_status lie_model_root_complete_load(lie_model_root *, lie_error *);
+lie_status lie_model_root_abort_load(lie_model_root *, lie_error *);
 /* Owner-only inference poison latch. A close callback may set failed while
  * closing; explicit last-close retry remains possible and does not clear it.
  * Construction may clear its provisional failed state only after publication. */

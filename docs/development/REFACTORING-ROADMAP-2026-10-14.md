@@ -96,9 +96,18 @@ changes and is not causal performance evidence for D.
     [source map](E08-MODEL-LOAD-OWNERSHIP-MAP-2026-10-18.md) and
     [receipt](validation/refactor-e08-1a-model-load-map-2026-10-18.json)
     verify eight source identities; this is not a lifecycle qualification.
-  - [ ] **E08.1b — next:** move the remaining reached load/transfer decisions
+  - [ ] **E08.1b — active:** move the remaining reached load/transfer decisions
     behind the C17 model lifecycle, preserving device calls, error order and
     algorithms.
+    - [x] E08.1b1: the C17 model root now atomically reserves/poisons the
+      published model loan, commits only after file seal, and retains a
+      poisoned loan on early return or exception. Focused normal/ASan/UBSan
+      root checks and selected/format-only linked bench/server identities pass;
+      see the [publication receipt](validation/refactor-e08-1b1-model-publication-2026-10-18.json).
+    - [ ] **E08.1b2 — next:** give C17 the remaining outer Qwen admission
+      order and ownership-transfer decisions while retaining borrowed Gufo
+      metadata, device construction and numerical leaves. GLM's existing C17
+      catalog transfer must keep its original errors and retry behavior.
   - [ ] E08.1c: pass focused normal and ASan/UBSan lifetime checks, link both
     clients and record the source/product receipt.
 - [ ] E08.2: repeated close, failed close, device-fault and retry decisions,
@@ -127,8 +136,8 @@ changes and is not causal performance evidence for D.
 
 **Completion accounting:** E01–E05 are checked; E06 and E07 have completed
 source/host blocks but their parent acceptance remains open in E11. E08–E13
-have no completed parent gate. E08.1a is a checked source map; the next
-unchecked deliverable is E08.1b, then E08.1c. Do not count a mapped or
+have no completed parent gate. E08.1a and E08.1b1 are checked; the next
+unchecked deliverable is E08.1b2, then E08.1c. Do not count a mapped or
 compiled path as a closed model gate. Each checkbox needs its own receipt or an explicit pointer to the
 receipt that proves it; a failed check stays unchecked with its exit retained.
 
@@ -507,7 +516,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E08.1b model load and ownership transfer.** G0–G4 and
+**Next serial block: E08.1b2 outer Qwen admission and transfer.** G0–G4 and
 V1–V4 have separate receipts for the combined source and product composition.
 E06 and E07 parents remain open for original-model acceptance in
 E11. E08–E13 remain open.

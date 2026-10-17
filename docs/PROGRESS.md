@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 18 — E08.1b1 C17 model publication transaction
+
+The [publication receipt](development/validation/refactor-e08-1b1-model-publication-2026-10-18.json)
+records the new C17 begin/complete/abort load state and its selected and
+format-only Qwen adapter use. Both linked bench/server pairs build and report
+matching IDs; the focused root test passes normally and with ASan/UBSan.
+Failed construction leaves a poisoned public loan for checked close/retry.
+E08.1b remains open for the outer admission order; E08.1b2 is next. No GPU,
+original-model or throughput test ran.
+
 ## October 18 — E08.1a reached model-load ownership map
 
 The [source map](development/E08-MODEL-LOAD-OWNERSHIP-MAP-2026-10-18.md)
