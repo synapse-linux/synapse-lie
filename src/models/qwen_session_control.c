@@ -159,6 +159,30 @@ bool lie_qwen_batch_admit(const lie_qwen_batch_peer *peers, size_t count,
     }
     return true;
 }
+bool lie_qwen_batch_collect(lie_qwen_batch_peer *peers, size_t count,
+    lie_qwen_batch_kind kind, const lie_qwen_batch_collect_operations *ops,
+    void *context, size_t *selected) {
+    if (!peers || !count || count > 8 ||
+        (kind != LIE_QWEN_BATCH_DECODE && kind != LIE_QWEN_BATCH_EVALUATE) ||
+        !ops || !ops->read || !ops->reject || !ops->check_cancellation ||
+        !ops->accept || !selected) return false;
+    const void *model = NULL;
+    *selected = 0;
+    for (size_t i = 0; i < count; ++i) {
+        if (!ops->read(context, i, &peers[i])) return false;
+        if (!lie_qwen_batch_admit(peers, count, i, kind, model)) {
+            if (!ops->reject(context, i)) return false;
+            continue;
+        }
+        bool accepted = false;
+        if (!ops->check_cancellation(context, i, &accepted)) return false;
+        if (!accepted) continue;
+        model = peers[i].model;
+        if (!ops->accept(context, i)) return false;
+        ++*selected;
+    }
+    return true;
+}
 lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
     bool has_error, bool cancelled, bool same_mutation_epoch) {
     if(completed)return LIE_QWEN_BATCH_DONE;

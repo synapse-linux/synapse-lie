@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 17 — C17 selected Qwen active batch peer order
+
+The optimized Qwen isolated-batch path now asks C17 to visit the 1..8 peers in
+request order. Provider callbacks expose live eligibility, cancellation and
+the unchanged selected request; C17 fixes the common model only after a peer
+passes cancellation. This retires the provider's admission loop without
+moving sampling or numerical forward. The source-bound HIP provider, linked
+bench/server, four focused CTest cases, two actual-source retirement fixtures,
+and the batch policy case under ASan/UBSan pass with GPU visibility masked.
+No original-weight or performance run occurred. Outer `Model`/`Session`,
+batch forward construction and other phase E gates remain open.
+[Validation receipt](development/validation/refactor-qwen-batch-collection-2026-10-17.json).
+
 ## October 17 — selected Qwen tokenizer duplication retired
 
 The selected Qwen Model now borrows complete encode, token-text, EOS and stop

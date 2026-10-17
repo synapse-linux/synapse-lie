@@ -964,8 +964,10 @@ focused checks, original-model qualification and merge status remain distinct.
   Session methods or finish active-request/forward orchestration.
   Selected Qwen isolated-batch admission now delegates the 1..8 peer
   independence/model rule and the unmutated-peer retry versus mutated-peer
-  invalidation rule to C17. The existing C++ path still builds active requests
-  and runs the MTP/forward numerical leaves; ordered completion and result
+  invalidation rule to C17. C17 now also selects active peers in request order
+  and fixes the common model only after live cancellation passes. The existing
+  C++ path supplies live facts, stores selected request copies and runs the
+  MTP/forward numerical leaves; ordered completion and result
   publication now use the C17 controller described below. Strict C17,
   ASan/UBSan, session oracle and linked bench/server checks pass; see the
   [batch-policy receipt](validation/refactor-qwen-batch-policy-2026-10-17.json).

@@ -84,6 +84,20 @@ typedef enum {
 } lie_qwen_batch_finish;
 bool lie_qwen_batch_admit(const lie_qwen_batch_peer *, size_t count,
     size_t index, lie_qwen_batch_kind, const void *accepted_model);
+/* Visit each peer in request order. The caller prebinds immutable session,
+ * sampler and result identities for duplicate checks. read obtains current
+ * model/eligibility facts; cancellation is checked only after admission.
+ * The common model anchor advances only for a selected peer. Callbacks must
+ * not unwind through C; false stops without publishing later peers. */
+typedef struct {
+    bool (*read)(void *, size_t, lie_qwen_batch_peer *);
+    bool (*reject)(void *, size_t);
+    bool (*check_cancellation)(void *, size_t, bool *accepted);
+    bool (*accept)(void *, size_t);
+} lie_qwen_batch_collect_operations;
+bool lie_qwen_batch_collect(lie_qwen_batch_peer *, size_t count,
+    lie_qwen_batch_kind, const lie_qwen_batch_collect_operations *,
+    void *context, size_t *selected);
 lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
     bool has_error, bool cancelled, bool same_mutation_epoch);
 bool lie_qwen_batch_invalidate_failed(bool completed, bool same_mutation_epoch);

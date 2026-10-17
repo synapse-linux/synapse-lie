@@ -21,7 +21,10 @@ Model skips its duplicate C++ tokenizer when all C17 text methods are supplied;
 standalone callers still construct the original tokenizer. Model/Session and
 numerical forward ownership remain transitional.
 The selected Qwen isolated-batch admission and failure decisions now use C17;
-its physical MTP batch-width and per-session draft-length/acceptance controllers
+the C17 controller also walks active peers in request order and fixes the
+common model only after a peer passes its live cancellation check. Provider
+callbacks still read session facts and perform unchanged numerical work.
+The physical MTP batch-width and per-session draft-length/acceptance controllers
 also run in C17. C17 orders selected batched MTP head/body rounds and checks
 post-head cancellation. C17 resource slots now own the selected Qwen native
 session, executor and device-model close/destruction lifetimes, including

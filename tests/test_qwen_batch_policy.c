@@ -33,6 +33,36 @@ static bool publish_final(void *opaque, size_t i, bool completed) {
     fixture->published[fixture->published_count++]=i;
     return true;
 }
+typedef struct {
+    const void *models[4];
+    bool cancelled[4];
+    size_t selected[4], rejected[4], selected_count, rejected_count;
+    size_t reads, cancellation_checks;
+} collect_fixture;
+static bool read_peer(void *opaque, size_t i, lie_qwen_batch_peer *peer) {
+    collect_fixture *fixture=opaque;
+    assert(i==fixture->reads++);
+    peer->model=fixture->models[i];
+    peer->host_valid=true;
+    peer->token_eligible=true;
+    return true;
+}
+static bool reject_peer(void *opaque, size_t i) {
+    collect_fixture *fixture=opaque;
+    fixture->rejected[fixture->rejected_count++]=i;
+    return true;
+}
+static bool check_peer(void *opaque, size_t i, bool *accepted) {
+    collect_fixture *fixture=opaque;
+    ++fixture->cancellation_checks;
+    *accepted=!fixture->cancelled[i];
+    return true;
+}
+static bool accept_peer(void *opaque, size_t i) {
+    collect_fixture *fixture=opaque;
+    fixture->selected[fixture->selected_count++]=i;
+    return true;
+}
 
 int main(void) {
     int sessions[8]={0},models[2]={0},samplers[8]={0},results[8]={0};
@@ -72,6 +102,26 @@ int main(void) {
     assert(!lie_qwen_batch_admit(peers,8,8,LIE_QWEN_BATCH_DECODE,NULL));
     assert(!lie_qwen_batch_admit(peers,8,0,0,NULL));
     assert(!lie_qwen_batch_admit(NULL,8,0,LIE_QWEN_BATCH_DECODE,NULL));
+    lie_qwen_batch_peer collect_peers[4]={0};
+    for(size_t i=0;i<4;++i) {
+        collect_peers[i].session=&sessions[i];
+        collect_peers[i].sampler=&samplers[i];
+        collect_peers[i].result=&results[i];
+    }
+    collect_fixture collecting={.models={&models[1],&models[0],
+        &models[1],&models[0]},.cancelled={true,false,false,false}};
+    lie_qwen_batch_collect_operations collect_ops={
+        read_peer,reject_peer,check_peer,accept_peer};
+    size_t selected=0;
+    assert(lie_qwen_batch_collect(collect_peers,4,LIE_QWEN_BATCH_DECODE,
+        &collect_ops,&collecting,&selected));
+    assert(selected==2 && collecting.reads==4);
+    assert(collecting.cancellation_checks==3);
+    assert(collecting.selected_count==2 && collecting.selected[0]==1 &&
+        collecting.selected[1]==3);
+    assert(collecting.rejected_count==1 && collecting.rejected[0]==2);
+    assert(!lie_qwen_batch_collect(collect_peers,0,LIE_QWEN_BATCH_DECODE,
+        &collect_ops,&collecting,&selected));
     assert(lie_qwen_batch_finish_peer(true,false,true,false)==LIE_QWEN_BATCH_DONE);
     assert(lie_qwen_batch_finish_peer(false,true,true,true)==LIE_QWEN_BATCH_FAILED);
     assert(lie_qwen_batch_finish_peer(false,false,true,true)==LIE_QWEN_BATCH_CANCEL);

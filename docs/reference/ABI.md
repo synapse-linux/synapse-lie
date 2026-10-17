@@ -42,6 +42,10 @@ live; checked slot close precedes release of the sequence's model-root loan.
 A partially published session and a failed close retain the same holder for
 retry. This does not change the public executor ABI or numerical session
 methods; the format-only composition keeps its prior holder.
+For optimized Qwen isolated batches, the internal C17 controller visits up to
+eight peers in caller order. A provider leaf reads each peer's live eligibility,
+and the model anchor advances only after that peer passes the live cancellation
+check. The public execution ABI and numerical forward are unchanged.
 
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass
