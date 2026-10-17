@@ -825,8 +825,11 @@ if(BUILD_TESTING)
       "$<TARGET_FILE:test-qwen-tokenizer>"
       "${CMAKE_CURRENT_BINARY_DIR}/qwen-tokenizer-fixtures")
     if(LIE_QWEN_TOKENIZER_ORACLE)
-      file(SHA256 "${GUFO_SOURCE}/src/models/qwen/tokenizer.cpp" lie_qwen_tokenizer_cpp_hash)
-      file(SHA256 "${GUFO_SOURCE}/src/models/qwen/tokenizer.hpp" lie_qwen_tokenizer_hpp_hash)
+      # The oracle must remain pristine even when the selected product points
+      # GUFO_SOURCE at a generated state-access variant.
+      set(lie_qwen_oracle_source "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
+      file(SHA256 "${lie_qwen_oracle_source}/src/models/qwen/tokenizer.cpp" lie_qwen_tokenizer_cpp_hash)
+      file(SHA256 "${lie_qwen_oracle_source}/src/models/qwen/tokenizer.hpp" lie_qwen_tokenizer_hpp_hash)
       if(NOT lie_qwen_tokenizer_cpp_hash STREQUAL "af5493bae7c6f01bb15a42a779812ea28f61806149e7b916bc4cf9ac1dab4481" OR
          NOT lie_qwen_tokenizer_hpp_hash STREQUAL "d3d67627e0f6b4c2fda60062d633453adfe6a4c0505c37d544796e195a0bc643")
         message(FATAL_ERROR "Qwen tokenizer oracle requires the independently pinned Gufo source")
@@ -834,13 +837,13 @@ if(BUILD_TESTING)
       enable_language(CXX)
       find_package(ICU REQUIRED COMPONENTS uc i18n)
       add_executable(test-qwen-tokenizer-oracle tests/test_qwen_tokenizer_oracle.cpp
-        "${GUFO_SOURCE}/src/models/qwen/tokenizer.cpp"
-        "${GUFO_SOURCE}/src/core/gguf_reader.cpp"
-        "${GUFO_SOURCE}/src/core/quant/ggml_dequant.cpp")
+        "${lie_qwen_oracle_source}/src/models/qwen/tokenizer.cpp"
+        "${lie_qwen_oracle_source}/src/core/gguf_reader.cpp"
+        "${lie_qwen_oracle_source}/src/core/quant/ggml_dequant.cpp")
       target_compile_features(test-qwen-tokenizer-oracle PRIVATE cxx_std_20)
       target_compile_options(test-qwen-tokenizer-oracle PRIVATE -ffunction-sections -fdata-sections -UNDEBUG)
       target_link_options(test-qwen-tokenizer-oracle PRIVATE -Wl,--gc-sections)
-      target_include_directories(test-qwen-tokenizer-oracle PRIVATE adapters "${GUFO_SOURCE}")
+      target_include_directories(test-qwen-tokenizer-oracle PRIVATE adapters "${lie_qwen_oracle_source}")
       target_link_libraries(test-qwen-tokenizer-oracle PRIVATE lie_qwen_tokenizer lie_qwen_chat lie_sampling ICU::uc ICU::i18n)
       add_test(NAME c17-qwen-tokenizer-pristine-oracle COMMAND test-qwen-tokenizer-oracle
         "${CMAKE_CURRENT_BINARY_DIR}/qwen-tokenizer-fixtures/qwen35.gguf")

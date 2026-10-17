@@ -135,6 +135,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-format-only-row-retirement-edits.json)
       list(APPEND manifests qwen-snapshot-host-format-only-owned-edits.json)
     endif()
+    # Session stop decisions borrow the selected C17 tokenizer in either Qwen
+    # source variant; standalone provider callers keep the native fallback.
+    list(APPEND manifests qwen-model-stop-token-owned-edits.json)
     # Image preparation is common to optimized and format-only Qwen sources.
     list(APPEND manifests qwen-vision-resize-owned-edits.json qwen-vision-identity-owned-edits.json qwen-vision-tokenizer-owned-edits.json qwen-vision-render-owned-edits.json qwen-vision-prompt-plan-owned-edits.json qwen-vision-pixels-owned-edits.json vision-image-orientation-owned-edits.json vision-image-decode-owned-edits.json)
     # This scope recipe consumes the optimized Vision layout owner. The

@@ -62,6 +62,12 @@ extern "C" lie_status lie_gufo_device_validate(lie_error *) noexcept;
 namespace qfn = gufo::models::qwen38_flash_next;
 static std::atomic<uint64_t> next_state_domain{1};
 static lie_status close_runtime_model(void *,lie_error *) noexcept;
+#if LIE_C17_QWEN_TOKENIZER
+static bool qwen_is_stop_token(const void *context,int32_t token) noexcept {
+    return lie_qwen_token_is_stop(
+        static_cast<const lie_qwen_tokenizer *>(context),token);
+}
+#endif
 struct Runtime {
     lie_model_root root{};
     lie_attention_dispatch_counter attention_dispatch{};
@@ -393,6 +399,10 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         const auto device_status = lie_gufo_device_validate(e);
         if (device_status != LIE_OK) return device_status;
         qfn::ModelOptions options;
+#if LIE_C17_QWEN_TOKENIZER
+        options.lie_stop_context=r->tokenizer;
+        options.lie_is_stop_token=qwen_is_stop_token;
+#endif
 #ifdef LIE_GUFO_STATE_ACCESS
         if(r->steering_bank)options.lie_steering_values={lie_steering_bank_values(r->steering_bank),
                 static_cast<size_t>(r->steering_bank_info.bytes/sizeof(float))};

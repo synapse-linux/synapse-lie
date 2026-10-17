@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 17 — selected Qwen session stop-token boundary
+
+The adapter's already-owned C17 tokenizer now supplies the selected Qwen
+Model's internal stop-token decision in `PrepareDecode` and `FinishDecode`.
+The callback is borrowed through the model root; standalone provider callers
+continue to use Gufo's native tokenizer. This aligns internal and public stop
+policy without changing token IDs, arithmetic or decode order. The C++
+tokenizer is still constructed for other transitional provider methods.
+The source-bound HIP provider and selected bench/server products compile and
+link; C17/pristine tokenizer oracles and normal/ASan root-loan tests pass.
+No original-model request or GPU performance measurement ran. Phase E remains
+open. [Validation receipt](development/validation/refactor-qwen-stop-token-boundary-2026-10-17.json).
+
 ## October 17 — C17 Qwen executor resource ownership
 
 The selected optimized Qwen `Model` now retains its native ROCm Executor in

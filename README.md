@@ -15,6 +15,9 @@ selected by default in new ICU/native-chat configurations. The original-model
 text/tool-history, reasoning-close and MTP comparison preserves bench/server
 IDs and finish behavior. Vision preparation and private Gufo Model/Session
 ownership remain transitional; this is not complete Gufo retirement.
+Selected Qwen sessions now borrow that same C17 stop-token decision during
+decode; the standalone provider retains its native fallback. The transitional
+Model still constructs its private C++ tokenizer for other provider methods.
 The selected Qwen isolated-batch admission and failure decisions now use C17;
 its physical MTP batch-width and per-session draft-length/acceptance controllers
 also run in C17. C17 orders selected batched MTP head/body rounds and checks
