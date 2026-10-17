@@ -49,3 +49,11 @@ construction to a C17 owner, bridge that state to the existing numerical
 consumer without another image-pixel copy, and qualify original-model image
 behavior. Only then can the provider Vision Prepare owner be retired. This
 source transfer changes no numerical algorithm or qualification status.
+
+October 17 selected Vision encoder lifetime: the optimized model adopts an
+empty encoder holder into a C17 resource slot before the optional sidecar open.
+The provider borrows the holder during load and requests. On model retirement,
+the slot calls the encoder's checked close and destroys its holder only after
+success. A partial open remains retained if close fails; an absent optional
+sidecar remains an empty holder. This does not retire Vision Prepare, the outer
+Model object or the numerical encoder.

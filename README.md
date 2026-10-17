@@ -961,6 +961,10 @@ partial owner for checked close. The optimized sidecar metadata, 334 tensor
 descriptor shapes/types and mapping bounds are now checked by the C17 core;
 its HIP path only opens the retained reader and consumes accepted weights. Format-only keeps its legacy reader path;
 neither path has vision model-quality or GPU-fault qualification yet.
+The selected optimized sidecar encoder now also uses a C17 resource slot for
+checked close and holder destruction. The slot is established before opening
+the optional sidecar, so a partial encoder remains available for retryable
+close. Its HIP algorithm and the format-only path are unchanged.
 Qwen Reset/Sync/Evaluate and their prefix/chunk/host-publication sequence now
 run in C17 with the original selected reset/MTP/forward leaves. Decode/batch and
 the complete model/session lifecycle remain transitional; this is no GPU gate.

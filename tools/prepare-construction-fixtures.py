@@ -37,6 +37,13 @@ for edit in weights:
  if edit['path'].endswith('engine.cpp'):
   assert engine.count(edit['old'])==1
   engine=engine.replace(edit['old'],edit['new'])
+vision=json.loads((root/'adapters/gufo-state/qwen-model-vision-resource-owned-edits.json').read_text())['edits']
+for edit in vision:
+ if edit['path'].endswith('engine.cpp'):
+  if edit['old']=='owner->model_->vision_,':
+   continue  # Request dispatch is outside the construction fixture.
+  assert engine.count(edit['old'])==1
+  engine=engine.replace(edit['old'],edit['new'])
 loan=json.loads((root/'adapters/gufo-state/qwen-session-model-loan-owned-edits.json').read_text())['edits']
 for edit in loan:
  if edit['path'].endswith('engine.cpp') and (
@@ -49,6 +56,7 @@ parts.extend(function(engine,s) for s in ['Model::Model()','bool Model::LieClose
     'Model::~Model()','bool Model::LieAdoptDevice(',
     'bool Model::LieAdoptExecutor(','bool Model::LieAdoptNgram(',
     'bool Model::LieAdoptWeights(','bool Model::LieAdoptMtpWeights(',
+    'bool Model::LiePrepareVisionSlot(',
     'bool Model::LieLoad('])
 resource=json.loads((root/'adapters/gufo-state/qwen-session-resource-owned-edits.json').read_text())['edits']
 construction=function(engine,'bool Model::LieCreateSession(')

@@ -42,6 +42,7 @@ extern "C" lie_status lie_gguf_reader_close(lie_gguf_reader** out,lie_error* e) 
 }
 namespace qfn {
 static void AssignError(std::string *error,const std::string& message){if(error)*error=message;}
+namespace qwen::vision {using Encoder=::Resource;}
 using NgramTable=Resource;
 struct ModelWeights {~ModelWeights(){events.push_back("trunk-wrapper");}};
 struct MtpWeights {~MtpWeights(){events.push_back("mtp-wrapper");}};
@@ -65,7 +66,8 @@ struct BorrowedExecutor {
 class Model:public std::enable_shared_from_this<Model> {
 public:
     lie_release_plan lie_release_{};
-    std::shared_ptr<Resource> vision_;
+    lie_resource_slot vision_owner_{};
+    std::shared_ptr<qwen::vision::Encoder>* vision_{};
     lie_gguf_reader* reader_owned_{};lie_gguf_reader* mtp_reader_owned_{};
     std::unique_ptr<Resource> reader_,mtp_reader_;
     lie_resource_slot ngram_owner_{};NgramTable* ngram_{};
@@ -82,6 +84,7 @@ public:
     bool LieAdoptNgram(std::unique_ptr<NgramTable>,std::string*);
     bool LieAdoptWeights(std::unique_ptr<ModelWeights>,std::string*);
     bool LieAdoptMtpWeights(std::unique_ptr<MtpWeights>,std::string*);
+    bool LiePrepareVisionSlot(std::string*);
 };
 struct BorrowedDeviceSession {
     qfn::rocm::Session *value{};
@@ -134,7 +137,8 @@ static lie_model* create() {
     auto *m=new lie_model;
     m->runtime=std::make_shared<Runtime>();m->runtime->model=std::make_shared<qfn::Model>();
     auto &model=*m->runtime->model;
-    model.vision_=std::make_shared<Resource>("vision");
+    assert(model.LiePrepareVisionSlot(nullptr));
+    *model.vision_=std::make_shared<Resource>("vision");
     assert(model.LieAdoptExecutor(std::make_unique<Resource>("executor"),nullptr));
     assert(model.LieAdoptDevice(std::make_unique<Resource>("weights"),nullptr));
     assert(model.LieAdoptNgram(std::make_unique<Resource>("reader"),nullptr));

@@ -54,7 +54,11 @@ weight catalogs and tensor metadata are implemented in C17 too. Two
 C17 catalogs. The `Model` keeps borrowed typed pointers and releases both
 slots after GPU consumers and before the mapped GGUF readers. The format-only
 provider variant retains its original wrapper ownership. The model
-loan, outer Model retirement, Vision and original-model checks remain.
+loan, outer Model retirement, Vision preparation and original-model checks
+remain. The selected optimized Vision encoder holder is now adopted by its
+own C17 resource slot before sidecar open. That slot performs checked close
+and holder destruction, including for a partially published encoder. The
+Vision numerical implementation remains in the provider.
 
 The n-gram table now has a C17 resource-slot owner. The table's existing C17
 row reader and the Executor borrow the same table pointer. The slot adopts a

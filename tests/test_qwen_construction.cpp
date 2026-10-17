@@ -123,7 +123,9 @@ struct Encoder:Resource {
     }
     static bool LieOpen(const std::string&,const std::string&,unsigned,
                         std::shared_ptr<Encoder>* out,std::string* e) {
+        if(fault=="vision_absent")return true;
         *out=std::make_shared<Encoder>();
+        if(fault=="vision_throw")throw std::runtime_error(fault);
         if(fault=="vision") {if(e)*e=fault;return false;}
         return true;
     }
@@ -189,7 +191,8 @@ public:
     lie_resource_slot mtp_weights_owner_{};MtpWeights* mtp_weights_{};
     std::unique_ptr<tokenization::QwenTokenizer> tokenizer_;
     lie_resource_slot ngram_owner_{};NgramTable* ngram_{};
-    std::shared_ptr<qwen::vision::Encoder> vision_;
+    lie_resource_slot vision_owner_{};
+    std::shared_ptr<qwen::vision::Encoder>* vision_{};
     lie_resource_slot executor_owner_{};BorrowedExecutor executor_{};
     lie_resource_slot device_owner_{};BorrowedDeviceModel device_{};
     Model();~Model();bool LieClose(std::string*);
@@ -198,6 +201,7 @@ public:
     bool LieAdoptNgram(std::unique_ptr<NgramTable>,std::string*);
     bool LieAdoptWeights(std::unique_ptr<ModelWeights>,std::string*);
     bool LieAdoptMtpWeights(std::unique_ptr<MtpWeights>,std::string*);
+    bool LiePrepareVisionSlot(std::string*);
     static bool LieLoad(const std::string&,const ModelOptions&,std::shared_ptr<Model>*,std::string*);
     bool LieCreateSession(gufo::core::SessionMode,unsigned,std::unique_ptr<Session>*,std::string*,bool=false);
     unsigned PrefillCapacity()const{return 4;}
@@ -269,7 +273,7 @@ static lie_status open(lie_model **out,lie_error *e) {
 }
 int main() {
     lie_error e{};
-    for(const char *stage:{"reader","bind","vision","tokenizer","ngram","ngram_throw","device","device_throw","executor","executor_throw"}) {
+    for(const char *stage:{"reader","bind","vision","vision_throw","tokenizer","ngram","ngram_throw","device","device_throw","executor","executor_throw"}) {
         fault=stage;lie_model *m=nullptr;
         assert(open(&m,&e)==LIE_BACKEND_FAILED&&m&&lie_model_root_failed(&m->runtime->root));
         if(fault=="executor") {
@@ -288,6 +292,12 @@ int main() {
             close_fault="vision";assert(lie_model_close(&m,&e)==LIE_BACKEND_FAILED&&m);
             close_fault.clear();
         }
+        assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources&&!scope_depth);
+    }
+    {
+        fault="vision_absent";lie_model *m=nullptr;
+        assert(open(&m,&e)==LIE_OK&&m);
+        assert(m->runtime->model->vision_ && !*m->runtime->model->vision_);
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources&&!scope_depth);
     }
     {

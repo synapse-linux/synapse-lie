@@ -16,6 +16,10 @@ With ICU and the native chat renderer enabled, new configurations select it
 by default after the recorded original text/reasoning/MTP comparison. The OFF
 override retains the diagnostic reference.
 Vision image/template assembly and the outer Model/Session remain transitional.
+The selected optimized Vision encoder holder is closed and destroyed through a
+C17 resource slot, including a partially opened sidecar. The provider still
+implements Vision encoding and owns the outer Model object. An absent optional
+sidecar leaves an empty holder. This changes no public ABI or image algorithm.
 The selected optimized Qwen weight-binding wrappers are destroyed by C17
 resource slots after their GPU consumers and before their GGUF readers. This
 does not change the public executor ABI, tensor descriptors or numerical

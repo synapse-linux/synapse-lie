@@ -106,7 +106,8 @@ public:
   // Borrow only the actual readers retained by the admitted model. Reopening
   // the pathname would let a rename during load bind SSD to different weights.
   static auto ModelReaders(Model& m) {
-    return std::array<const core::GgufReader*,3>{m.reader_.get(),m.mtp_reader_.get(),m.vision_?&m.vision_->LieReader():nullptr};
+    const auto& encoder=m.VisionEncoder();
+    return std::array<const core::GgufReader*,3>{m.reader_.get(),m.mtp_reader_.get(),encoder?&encoder->LieReader():nullptr};
   }
   static lie_kvc_qwen_geometry Geometry(Session& s) {
     const auto& c=s.model_->config();

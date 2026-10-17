@@ -20157,3 +20157,14 @@ source construction/retirement fixtures pass normally and under ASan/UBSan;
 the format-only product also links. This does not retire the outer Model or
 Session classes or qualify original-model inference. See the
 [session-loan receipt](development/validation/refactor-qwen-session-model-loan-2026-10-17.json).
+
+### Phase E: selected Qwen Vision encoder lifetime (October17)
+
+The optimized model now adopts its optional Vision encoder holder into a C17
+resource slot before sidecar opening. The slot runs checked close and holder
+destruction, including when opening publishes only a partial encoder. The
+provider still implements the Vision algorithm and the outer Model/Session;
+the format-only source remains unchanged. Actual-source construction and
+retirement tests pass normally and under ASan/UBSan. No original-image model
+inference or performance qualification ran. See the
+[Vision owner receipt](development/validation/refactor-qwen-vision-resource-owner-2026-10-17.json).
