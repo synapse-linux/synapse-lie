@@ -919,6 +919,9 @@ focused checks, original-model qualification and merge status remain distinct.
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload
   and retained resource cleanup before deleting each bridge. Do not call an
   in-process adapter a completed autonomous backend.
+  The [selected-provider retirement inventory](PHASE-E-RETIREMENT-INVENTORY-2026-10-17.md)
+  now maps the live adapter, Model/Session, HIP resource/batch and Vision Prompt
+  owners to their replacement gates. This source audit does not close 6.2.
   The adapter's target/predictor/projector identity witnesses, ordered pinning,
   descriptor retention and post-load rechecks now have one C17 owner. The
   selected optimized and format-only Qwen bench/server products link; host
