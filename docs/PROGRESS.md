@@ -20247,3 +20247,9 @@ masked. The standalone/format-only provider preparation remains unchanged.
 Original-image inference, the outer `Prompt`/`Model`/`Session` retirement and
 phase-end performance checks remain open.
 See the [preparation receipt](development/validation/refactor-qwen-vision-preparation-2026-10-17.json).
+
+The follow-up [phase-E active-boundary audit](development/PHASE-E-ACTIVE-BOUNDARIES-2026-10-17.md)
+checks the r155 selected source and linked Model/Session symbols. It confirms
+that sampling state, the complete decode cycle, outer Model/Session methods,
+device execution and final product dependency still require transfer or
+qualification. This is a source audit and changes no inference algorithm.

@@ -1005,6 +1005,9 @@ focused checks, original-model qualification and merge status remain distinct.
   The [selected-provider retirement inventory](PHASE-E-RETIREMENT-INVENTORY-2026-10-17.md)
   now maps the live adapter, Model/Session, HIP resource/batch and Vision Prompt
   owners to their replacement gates. This source audit does not close 6.2.
+  The r155 [active-boundary audit](PHASE-E-ACTIVE-BOUNDARIES-2026-10-17.md)
+  identifies the still-linked Model/Session decode, sampler, device and Vision
+  methods and fixes their retirement order after selected Vision preparation.
   October17 source recheck: prompt bytes/grids/identities, session host buffers,
   root loans/failure and much of session policy were already C17. The selected
   provider's native `rocm::Session` close/destroy lifetime has since moved to

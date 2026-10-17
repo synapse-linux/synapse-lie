@@ -93,3 +93,6 @@ Phase E remains open until the selected paths no longer retain upstream
 for those paths, and the phase-end original-model, failure and historical
 performance checks pass. Intermediate build measurements are not comparison
 baselines; the recorded historical build is the performance reference.
+The [r155 active-boundary audit](PHASE-E-ACTIVE-BOUNDARIES-2026-10-17.md)
+maps the remaining methods and their concrete retirement order after the
+selected Vision preparation transfer.
