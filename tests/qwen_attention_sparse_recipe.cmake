@@ -16,7 +16,7 @@ string(REGEX MATCHALL "lie_qwen_attention_sparse_admit\\(" executor_calls "${exe
 string(REGEX MATCHALL "lie_qwen_attention_sparse_admit\\(" batch_calls "${batch_code}")
 list(LENGTH executor_calls executor_count)
 list(LENGTH batch_calls batch_count)
-if(NOT executor_count EQUAL 3 OR NOT batch_count EQUAL 1)
+if(NOT executor_count EQUAL 3 OR NOT batch_count EQUAL 2)
   message(FATAL_ERROR "Selected sparse admission is missing an original caller")
 endif()
 foreach(fragment IN ITEMS
@@ -31,7 +31,9 @@ foreach(fragment IN ITEMS
 endforeach()
 string(FIND "${batch_code}" "const auto end = item.session->position_ + item.tokens.size();" end_index)
 string(FIND "${batch_code}" "end, c.compress_ratio, c.indexer_top_k, LIE_QWEN_ATTENTION_TRUNK" batch_index)
-if(end_index LESS 0 OR batch_index LESS 0 OR NOT end_index LESS batch_index)
+string(FIND "${batch_code}" "session.mtp_.position + n, c.compress_ratio, c.indexer_top_k," draft_index)
+if(end_index LESS 0 OR batch_index LESS 0 OR draft_index LESS 0 OR
+   NOT end_index LESS batch_index)
   message(FATAL_ERROR "Selected batch sparse admission lost caller arithmetic")
 endif()
 set(LIE_QWEN_Q2_OPTIMIZED OFF)

@@ -25,6 +25,11 @@
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "      const bool sparse = session.mtp_.position + n > c.indexer_top_k;",
+      "new": "      const bool sparse = lie_qwen_attention_sparse_admit(\n          session.mtp_.position + n, c.compress_ratio, c.indexer_top_k,\n          LIE_QWEN_ATTENTION_DRAFT);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
       "old": "    sparse[i] = c.compress_ratio > 0 && end > c.indexer_top_k;",
       "new": "    sparse[i] = lie_qwen_attention_sparse_admit(\n        end, c.compress_ratio, c.indexer_top_k, LIE_QWEN_ATTENTION_TRUNK);"
     }

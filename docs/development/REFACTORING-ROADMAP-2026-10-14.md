@@ -129,7 +129,7 @@ itself.
 | E07 Qwen expert host | [x] Experts and GatedExperts branch selection | [Expert host receipt](validation/refactor-e07-qwen-expert-host-2026-10-17.json): 1,560 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
 | E07 Qwen `MoeExperts` host | [x] Route, tile and epilogue choices | [MoeExperts receipt](validation/refactor-e07-qwen-moe-host-2026-10-17.json): 22,176 original-predicate host cases, normal/ASan/UBSan and selected/format-only linked products; no model run. |
 | E07 Qwen attention mask/dispatch host | [x] Bounded selected decision | [Attention host receipt](validation/refactor-e07-qwen-attention-host-2026-10-17.json): sparse-mask bounds and WMMA/scalar selection, 1,120 original-predicate cases per launch variant, normal/sanitizer and selected/format-only links; no model run. |
-| E07 Qwen sparse admission | [x] AR, MTP and batch predicate | [Sparse admission receipt](validation/refactor-e07-qwen-sparse-admission-2026-10-17.json): exact caller arithmetic and ratio guards, 1,440 differential assertions, normal/ASan/UBSan, selected/format-only provider and bench/server links; no model run. |
+| E07 Qwen sparse admission | [x] AR, isolated MTP, batch MTP and decode-batch predicate | [Sparse admission receipt](validation/refactor-e07-qwen-sparse-admission-2026-10-17.json): exact caller arithmetic and ratio guards, 1,920 differential assertions, normal/ASan/UBSan, selected/format-only provider and bench/server links; no model run. |
 | E07 Qwen remaining attention/indexer host | [ ] Next audit | Audit the other reached indexer/attention choices. Move only duplicated host policy; if a decision belongs to session/KV ownership, record it under E09 rather than changing its algorithm here. Receipt each moved boundary. |
 | E07 Qwen HC/recurrent host | [ ] Open | Audit remaining HC and recurrent branch choices and state lifetimes; transfer only shared host policy with focused checks and a receipt. |
 | E07 GLM remaining host dispatch | [ ] Open | Audit session-local KDA, HC, DSA and routed special cases against the existing C17 planners; transfer only duplicated reached policy, preserving fallback and errors. |
@@ -286,7 +286,8 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       the C17 attention planner. The [host/product receipt](validation/refactor-e07-qwen-attention-host-2026-10-17.json)
       covers original-predicate host cases, normal/sanitizer tests, source
       binding and selected/format-only links. No original-model run occurred.
-    - [x] Move the reached AR, MTP and batch sparse-admission predicates into
+    - [x] Move the reached AR, isolated MTP, batch MTP and decode-batch
+      sparse-admission predicates into
       one C17 host policy, preserving their existing ratio guards and caller
       arithmetic widths. Normal and ASan/UBSan predicate comparisons,
       selected/format-only source checks and linked bench/server products are

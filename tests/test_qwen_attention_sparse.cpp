@@ -32,6 +32,12 @@ int main() {
           CHECK(lie_qwen_attention_sparse_admit(
                     direct_end, ratio, budget, LIE_QWEN_ATTENTION_DRAFT) ==
                 (direct_end > budget));
+          // The batch draft branch also adds two uint32_t values before
+          // passing its result to the same unguarded draft admission.
+          const std::uint32_t batch_draft_end = pos + rows;
+          CHECK(lie_qwen_attention_sparse_admit(
+                    batch_draft_end, ratio, budget, LIE_QWEN_ATTENTION_DRAFT) ==
+                (batch_draft_end > budget));
           ++cases;
         }
   std::printf("Sparse trunk/batch/draft admission matched %u original cases; no GPU execution\n",

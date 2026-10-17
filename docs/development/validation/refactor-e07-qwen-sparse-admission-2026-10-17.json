@@ -3,28 +3,28 @@
   "date": "2026-10-17",
   "gate": "E07.QA1 selected Qwen sparse attention admission",
   "source_snapshot_commit": "5130a602",
-  "scope": "Selected AR, MTP and batch sparse-attention admission uses C17. Callers retain their original uint32_t or size_t end-position arithmetic, distinct draft ratio guard, mask and HIP call order; format-only source stays unchanged. No model inference or GPU execution.",
+  "scope": "Selected AR, isolated MTP, batch MTP and decode-batch sparse-attention admission use C17. Callers retain their original uint32_t or size_t end-position arithmetic, distinct draft ratio guard, mask and HIP call order; format-only source stays unchanged. No model inference or GPU execution.",
   "source_sha256": {
     "CMakeLists.txt": "6b679313a1ec3d35df4181a8e577f1fdaa03d4aeda8fa0327da193b4ca8e0d98",
     "cmake/provider/Source.cmake": "cbea374d0515804ba20739d46cea9566596dc6209ff178c31ae2eecda7ddc21b",
     "include/lie/qwen_attention.h": "ec396610c59b8e4c69feb08075e00319c5c7c7e3624cbdce873748f039bf2740",
     "src/models/qwen_attention.c": "67fd462275df7b8598853c5fe0408387455f73a0eb6b86805daf11580c2cc5f6",
-    "adapters/gufo-state/qwen-attention-sparse-admission-owned-edits.json": "1095acb76d87eb91f1278111767805cad9116907ec3a8fef4a2e7353ff1788df",
-    "tests/test_qwen_attention_sparse.cpp": "448e4fbbca0214e966236c65561f058d748cfd0aedac7325afe34dd9c44f3dea",
-    "tests/qwen_attention_sparse_recipe.cmake": "abc763562d56f3ce2b2917779f242adc43cc8e5bda7c618b11460fb616ebba65"
+    "adapters/gufo-state/qwen-attention-sparse-admission-owned-edits.json": "2381a800ce71ef573be179362a4dda990bdb0a7e9d0a6ee4915a04db239c4299",
+    "tests/test_qwen_attention_sparse.cpp": "d2cb35f134765b00b9219139a5e7899883ae7fb148e0781edbc859702c63544a",
+    "tests/qwen_attention_sparse_recipe.cmake": "ad4501e06d34dcc919a74e98961b3e302f41f1c01fc75de38a8ffd9935ad6edb"
   },
   "selected": {
-    "provider_build": "build/ref-e07-qwen-sparse-host-r1-20261017",
-    "provider_receipt_sha256": "d6aa538bc9755e1c5c4846d595eacd305286954f993b20b5fa889bddc3d58fe3",
+    "provider_build": "build/ref-e07-qwen-sparse-host-r2-20261017",
+    "provider_receipt_sha256": "5fd7dd40f3a48e0ca2c36a44159c3644e5a3b9a615dfc7037173a94d95c19dbe",
     "provider_library_hashes_verified": 3,
     "executor_cpp_sha256": "76e63254a0c027e4c5ab74a059715798700c26bbf9fead33d14eae0f3d35655a",
-    "batch_cpp_sha256": "4007f6e810f065fcc8f9baeb7f7da2166933724e6b714fac875bd79db73cdd57",
-    "sparse_admission_calls": 4,
-    "product_build": "build/ref-e07-qwen-sparse-product-r1-20261017",
-    "cmake_cache_sha256": "f9b51b945e8e86e838400ec2aa41c4fbec3751b972c13ca2f1c97a835d605c7a",
-    "bench_sha256": "25e047fde6cec876573c7dc9366e1f81708610961c478c8c22232cc3ae3fdeb5",
-    "server_sha256": "03e352ff74c0769f4db875dba4900a40c13dac0b598d4dc017c20e8ed973a74d",
-    "build_id": "qwen-e07-sparse-host-r1"
+    "batch_cpp_sha256": "4e4b2c0fcbbf9b908066aae77c877f4c8f4b7d52246ab6893dcb94ec8743f61c",
+    "sparse_admission_calls": 5,
+    "product_build": "build/ref-e07-qwen-sparse-product-r2-20261017",
+    "cmake_cache_sha256": "dd92ee7853151edb762715e1fa441753f5eafe583a3d75c284d0109c08757644",
+    "bench_sha256": "8e8494dfdf08f445358513d9b82b58d1b617dfa5b17bef5fa0dff2a666e3c768",
+    "server_sha256": "fec88213c02c201093fdba5203b43529cf6061366148cede627c4cffa5abadfa",
+    "build_id": "qwen-e07-sparse-host-r2"
   },
   "format_only": {
     "provider_build": "build/ref-e07-qwen-sparse-format-r1-20261017",
@@ -37,7 +37,8 @@
     "cmake_cache_sha256": "ece5d601c9acdfbfabeee1a4c442a2ca51c65816628dc598c10cd612ff491c86",
     "bench_sha256": "520a9706ff63be85e9de6eec99ec6806186d1655ea364142c9bccec6367ab9f6",
     "server_sha256": "95375d31e9c5684905d7be6ded56d2efb8da66dce680596410c4dfcc78934173",
-    "build_id": "qwen-e07-sparse-format-r1"
+    "build_id": "qwen-e07-sparse-format-r1",
+    "reuse_proof": "Current format-only composition matches the retained executor.cpp and batch.cpp byte-for-byte; see evidence/ref-e07-qwen-sparse-qa1-20261017/format-source-identity.log. Product reconfigured and updated host test rebuilt."
   },
   "checks": [
     {
@@ -49,13 +50,14 @@
       "command": "normal and ASan/UBSan qwen-attention-original-sparse-admission",
       "exit_code": 0,
       "original_input_combinations": 480,
-      "differential_assertions_per_run": 1440,
+      "differential_assertions_per_run": 1920,
       "sanitizer_environment": "ASAN_OPTIONS=detect_leaks=0 because LeakSanitizer fails under ptrace in this environment"
     },
     {
-      "command": "GPU-masked canonical selected and format-only provider builds",
+      "command": "GPU-masked selected provider rebuild; byte-identical retained format-only provider archive",
       "exit_code": 0,
-      "libraries_hash_verified_each": 3
+      "libraries_hash_verified_each": 3,
+      "format_only_identity_log": "evidence/ref-e07-qwen-sparse-qa1-20261017/format-source-identity.log"
     },
     {
       "command": "GPU-masked selected and format-only bench/server product builds",
@@ -99,5 +101,13 @@
     "E07 consolidated source/OFF check",
     "E11 original-model dispatch and parity",
     "E13 historical Q2 curve"
+  ],
+  "amended_after_audit": "The first QA1 receipt in commit baca2ab7 missed the batch MTP caller. This revision covers all five reached admission sites; the format-only generated executor and batch remain byte-identical to the previously built variant.",
+  "corrections": [
+    {
+      "prior_commit": "baca2ab7",
+      "finding": "MTP batch sparse admission was omitted from the first selected-source edit and source contract",
+      "resolution": "added the fifth caller, extended differential and source checks, rebuilt selected provider and product, reverified byte-identical format-only source and product tests"
+    }
   ]
 }
