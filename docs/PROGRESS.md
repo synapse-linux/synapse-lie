@@ -2,6 +2,33 @@
 
 # Development progress
 
+## October 17 — E07 GLM paired prefill route in C17
+
+The GLM paired prefill path now asks the C17 matrix planner to select the
+existing Q8 dense pair or MMQ pair. The Q8 pair still wins for
+two equal direct Q8_0 matrices even when a single matrix might select
+reconstruction; the MMQ planner and launcher remain unchanged. Binding
+checks stay in their original per-member order, including the same error text
+for invalid rank or routed bank. Focused host
+and ASan/UBSan route checks pass; the batch caller passes a C17 syntax check
+with the prefill feature enabled. The first sanitizer run failed in
+LeakSanitizer under the traced container, before the fixture ran; its exit 8
+is retained, and the successful rerun disabled only leak detection. No GPU,
+model or performance test ran. [Bounded receipt](development/validation/refactor-e07-glm-pair-route-2026-10-17.json).
+E07's other host selection and numerical acceptance work remains open.
+
+## October 17 — E07 reached-dispatch source inventory
+
+The [E07 inventory](development/E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md)
+maps selected Qwen and GLM tensor types, C17 route plans, transitional host
+branches and actual HIP launch callers. Bench and server enter through the
+same C model/sequence ABI. Qwen still has host-side fused HC, attention and
+routed expert selection; GLM has a C17 matrix catalog with additional paired,
+batch and fallback guards in its session. This is a read-only source audit,
+not numerical or original-model verification. E07 now continues with the
+shared selection contracts and focused dispatch/OFF-path checks; E11 and E13
+remain the model and historical performance gates.
+
 ## October 17 — E06c selected Qwen sampler source boundary
 
 The selected Qwen sequence, decode/batch and MTP paths now pass one LIE-owned

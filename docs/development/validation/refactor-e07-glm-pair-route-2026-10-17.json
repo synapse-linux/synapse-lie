@@ -1,0 +1,40 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 bounded GLM paired prefill host selection",
+  "scope": "The C17 matrix planner selects the existing equal-shape direct Q8_0 dense pair or the MMQ pair; the caller retains original per-member binding validation, MMQ planning and launch order",
+  "inventory": "docs/development/E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md",
+  "inventory_sha256": "602039ee77ad2f016155ea87f4c1557e6f75f9805eff13c491d2492bea8474ca",
+  "source_sha256": {
+    "src/models/glm53/matrix_plan.h": "7e24d9727be608e8e369eb7fe1a8f09214409a0c307ded06046cb47e2e544158",
+    "src/models/glm53/matrix_plan.c": "4df2b0d4ce19aca24b7bb408654841f2cf68012907b928e9869bfc6854358d8e",
+    "src/models/glm53/session_prefill.c": "eef4ce4c9b257a115b7be449e14c2301e93c4e1d89bba9f5b3529ac0efea7d62",
+    "tests/glm53_matrix_plan.c": "3d7b1fb874b16d9d1f4cf942265c17e1bf0284424e97a78073c638f39613cf8a"
+  },
+  "checks": [
+    {"command": "cmake -S cmake/glm53 -B build/ref-e07-glm-pair-host-20261017 -G Ninja -DBUILD_TESTING=ON -DLIE_GLM53_HIP=OFF -DLIE_GLM53_BENCH=OFF", "exit_code": 0},
+    {"command": "cmake --build build/ref-e07-glm-pair-host-20261017 --target test_glm53_matrix_plan -j4", "exit_code": 0},
+    {"command": "ctest --test-dir build/ref-e07-glm-pair-host-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 0, "tests_passed": "1/1"},
+    {"command": "cmake -S cmake/glm53 -B build/ref-e07-glm-pair-asan-20261017 -G Ninja -DBUILD_TESTING=ON -DLIE_GLM53_HIP=OFF -DLIE_GLM53_BENCH=OFF -DLIE_SANITIZERS=ON", "exit_code": 0},
+    {"command": "cmake --build build/ref-e07-glm-pair-asan-20261017 --target test_glm53_matrix_plan -j4", "exit_code": 0},
+    {"command": "ASAN_OPTIONS=detect_leaks=1 ctest --test-dir build/ref-e07-glm-pair-asan-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 8, "evidence": "evidence/ref-e07-glm-pair-route-20261017/asan-leak-enabled.txt", "reason": "LeakSanitizer fatal under ptrace before fixture execution"},
+    {"command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build/ref-e07-glm-pair-asan-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 0, "tests_passed": "1/1", "evidence": "evidence/ref-e07-glm-pair-route-20261017/asan-leak-disabled.txt"},
+    {"command": "cc -std=c17 -Wall -Wextra -Werror -DLIE_GLM53_BATCH_PREFILL=1 -Iinclude -Isrc/models/glm53 -fsyntax-only src/models/glm53/session_prefill.c", "exit_code": 0},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "retained_failure_sha256": "8c391854056b27c796f8b854a1a39cbbcb26657ba9eb591f4e1cbd2644a3fc99",
+  "invariants": [
+    "Equal-shape rank-2 direct Q8_0 pair retains priority over single-matrix reconstruction",
+    "Mixed type, unequal shape and routed pairs retain the original MMQ path",
+    "Binding checks and errors retain the original per-member order after the route decision",
+    "No numerical kernel, precision, scratch lifetime, launcher or fallback is changed"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E07 remaining Qwen and GLM host selection/dispatch contracts and OFF/fallback verification",
+    "E11 original-model qualification",
+    "E13 historical Q2 2/4/6/8K performance comparison"
+  ]
+}

@@ -199,3 +199,11 @@ lie_glm53_batch_matrix_route lie_glm53_batch_matrix_route_make(
             GLM53_BATCH_ROUTER_MATRIX:GLM53_BATCH_ROUTER_DIRECT;
     return GLM53_BATCH_UNSUPPORTED;
 }
+lie_glm53_batch_matrix_pair_route lie_glm53_batch_matrix_pair_route_make(
+    const lie_gguf_tensor *a,const lie_gguf_tensor *b,bool routed) {
+    if(!routed && a && b && a->type==GLM53_GGUF_Q8_0 &&
+       b->type==GLM53_GGUF_Q8_0 && a->rank==2 && b->rank==2 &&
+       a->ne[0]==b->ne[0] && a->ne[1]==b->ne[1])
+        return GLM53_BATCH_PAIR_Q8_DENSE;
+    return GLM53_BATCH_PAIR_QWEN_MMQ;
+}

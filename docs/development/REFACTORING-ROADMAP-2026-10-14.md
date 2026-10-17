@@ -94,8 +94,9 @@ An open parent remains open while any child or acceptance gate is open.
 **Current checkpoint:** E01–E05, E06a, E06b1 and E06b2 are closed with the
 receipts linked below. E06c's selected source/host boundary is implemented
 and checked by its linked receipt; original-model parity is deferred to E11,
-so E06 and E06c parents remain open. E07 is the next serial implementation
-block; E08–E13 have not started as delivery blocks. Phase E and its phase-end
+so E06 and E06c parents remain open. E07's reached-dispatch source inventory
+is complete; shared selection ownership and dispatch verification are next.
+E08–E13 have not started as delivery blocks. Phase E and its phase-end
 benchmark remain open. The user handles integration into `develop`; this
 branch does not merge itself.
 
@@ -105,7 +106,8 @@ branch does not merge itself.
 | E06a, E06b1, E06b2 | [x] Source/host blocks closed | Distribution, draft-cycle and MTP-entry receipts below. |
 | E06c implementation | [x] Source/host boundary verified | [Selected-sampler receipt](validation/refactor-qwen-selected-sampler-2026-10-17.json): nine focused normal and sanitizer checks, selected/OFF linked builds; no model run. |
 | E06c acceptance / E06 parent | [ ] Open | Compare original-model grammar/tool/AR/MTP errors, history, RNG and output IDs in E11. |
-| E07 | [ ] Next serial block | Inventory reached Qwen/GLM tensor and launcher selection, centralize only shared contracts, then record dispatch and fallback checks. |
+| E07 inventory + GLM paired route | [x] Bounded source/host blocks closed | [Reached-dispatch inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md) and [GLM pair receipt](validation/refactor-e07-glm-pair-route-2026-10-17.json). |
+| E07 remaining selection / acceptance | [ ] In progress | Centralize the other reached host selections; verify source binding, dispatch and OFF/fallback before closing E07. |
 | E08 | [ ] Not started | Model load, ownership transfer, retry and close; lifecycle receipt. |
 | E09 | [ ] Not started | Shared session/decode, KV, commit/rollback and cancellation; lifecycle receipt. |
 | E10 | [ ] Not started | Vision image preparation, encoder/state and restore/fault evidence. |
@@ -185,11 +187,18 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       record the E06c acceptance receipt before checking this parent.
 - [ ] **E07 — Engine selection and numerical leaves:** reconcile tensor type,
   selected variant and reached launcher for Qwen and GLM; own the remaining
-  5a.2 HIP/CUDA dispatches without changing algorithms, precision or reduction.
-  - [ ] Inventory the reached tensor/variant/launcher decisions for each
-    supported model family and their bench/server call sites.
+  5a.2 HIP dispatches in this branch without changing algorithms, precision or
+  reduction. Separately owned CUDA work is not merged here.
+  - [x] Inventory the reached tensor/variant/launcher decisions for Qwen and
+    GLM and their shared bench/server call sites in the
+    [E07 source inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md).
   - [ ] Move shared selection contracts into the owned core/executor boundary;
     keep numerical kernels and their order unchanged.
+    - [x] Move GLM's paired prefill Q8/MMQ route from the session into
+      its C17 matrix planner without changing priority or fallback. Keep
+      binding checks in their original per-member order. The
+      [host receipt](validation/refactor-e07-glm-pair-route-2026-10-17.json)
+      covers the bounded route; the broader selection item remains open.
   - [ ] Verify source binding, focused dispatch cases and OFF/fallback behavior;
     record a linked E07 receipt before closing the block.
 - [ ] **E08 — Model lifetime:** finish C17 load/close and failure retry for
@@ -247,7 +256,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07 engine selection and numerical leaves.** E06 and E06c
+**Next serial block: E07 shared selection contracts.** E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and
 phase-end checks in E11/E13. Do not start phase F or the phase-end GPU

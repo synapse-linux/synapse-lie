@@ -82,6 +82,10 @@ typedef struct {
     bool routed, unique;
     bool q8_recon_enabled, bf16_matrix_enabled, router_matrix_enabled;
 } lie_glm53_batch_matrix_request;
+typedef enum {
+    GLM53_BATCH_PAIR_Q8_DENSE,
+    GLM53_BATCH_PAIR_QWEN_MMQ
+} lie_glm53_batch_matrix_pair_route;
 
 /* Pure C17 planning: no allocation, payload read, GPU access or launch.
  * A valid but unsupported fast path resolves to the existing generic kernel.
@@ -113,6 +117,11 @@ lie_status lie_glm53_matrix_catalog_from_model(const lie_glm53_model *,
     const lie_glm53_matrix_profile *,lie_glm53_matrix_catalog *,lie_error *);
 lie_glm53_batch_matrix_route lie_glm53_batch_matrix_route_make(
     const lie_glm53_batch_matrix_request *);
+/* Preserve the paired prefill priority: identical direct Q8 matrices use the
+ * dense pair even when a single projection would select Q8 reconstruction.
+ * All other pairs reach the original per-member binding and MMQ checks. */
+lie_glm53_batch_matrix_pair_route lie_glm53_batch_matrix_pair_route_make(
+    const lie_gguf_tensor *,const lie_gguf_tensor *,bool routed);
 #ifdef __cplusplus
 }
 #endif

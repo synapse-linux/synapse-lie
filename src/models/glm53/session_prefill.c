@@ -96,9 +96,9 @@ static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
     uint32_t tokens,int routed,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
     const lie_gguf_tensor *t[2]={lie_glm53_weight(s->model,layer,a),lie_glm53_weight(s->model,layer,b)};
     buffer *out[2]={out_a,out_b};const lie_glm53_role role[2]={a,b};
-    if(!routed && t[0] && t[1] && t[0]->type==8 && t[1]->type==8 &&
-       t[0]->rank==2 && t[1]->rank==2 && t[0]->ne[0]==t[1]->ne[0] &&
-       t[0]->ne[1]==t[1]->ne[1]) {
+    const lie_glm53_batch_matrix_pair_route pair_route=
+        lie_glm53_batch_matrix_pair_route_make(t[0],t[1],routed!=0);
+    if(pair_route==GLM53_BATCH_PAIR_Q8_DENSE) {
         lie_glm53_dense_plan p;
         lie_status status=lie_glm53_dense_plan_make((uint32_t)t[0]->ne[0],
             (uint32_t)t[0]->ne[1],tokens,&p,e);
