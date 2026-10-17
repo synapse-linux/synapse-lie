@@ -2,13 +2,25 @@
 
 # Development progress
 
+## October 18 — E08.V linked model lifecycle host acceptance
+
+The [E08.V receipt](development/validation/refactor-e08-v-linked-lifecycle-2026-10-18.json)
+records four linked Qwen/GLM bench/server pairs. Each bench rejects a missing
+model before device admission with exit 1; each server exposes worker `FAILED`
+and exits 1 after its own stop. The shared synthetic bench opens and closes;
+six focused normal lifecycle/server tests and five ASan/UBSan host tests pass.
+The first restricted-sandbox socket and LeakSanitizer failures remain in the
+receipt with their successful permitted reruns. No original model or GPU ran.
+E08.V closes in host scope; E08 parent and provider `Model` retirement stay
+open for E11/E12. E09.1 is now active; the phase-end benchmark remains E13.
+
 ## October 18 — Phase E checklist reconciled
 
 The [phase E checklist](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
-now identifies E08.V as the sole active block, with separate open checks for
+identified E08.V as the sole active block at that handoff, with open checks for
 linked lifecycle coverage, focused normal/sanitizer tests and its receipt.
 E08.1a–c and E08.2 stay checked only within their recorded host scope;
-E06/E07 original-model acceptance, the E08 parent and E09–E13 remain open.
+E06/E07 original-model acceptance, the E08 parent and E09–E13 remained open.
 The stale current-position text was corrected. This documentation update ran
 no GPU workload or performance benchmark and closes no additional block.
 
