@@ -218,8 +218,11 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       separately to the generic OFF provider, with GPU visibility masked.
       Record the [source/product link receipt](validation/refactor-e07-glm-linked-products-2026-10-17.json).
     - [ ] Rebuild and link current selected Qwen bench/server from a refreshed
-      provider archive receipt; the older r185 build fails archive drift after
-      the adapter header changed. Then check the selected QKV call site and
+      provider archive receipt. The older r185 build fails archive drift after
+      the adapter header changed; `tools/build-gufo.py` also stops before
+      compilation because it materializes only base state-access edits while
+      the selected target requires the composed row-reader recipe. Repair the
+      local source builder, then check the selected QKV call site and
       format-only fallback in both linked products.
     - [ ] Qualify the reached selected and OFF launch behavior with exact
       original-model inputs in E11; host links alone do not prove dispatch.

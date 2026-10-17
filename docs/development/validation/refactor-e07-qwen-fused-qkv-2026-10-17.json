@@ -19,11 +19,19 @@
     {"command": "GPU-masked configure/build of ASan/UBSan host test-qwen-attention-plan-0 and -1", "exit_code": 0},
     {"command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build/ref-e07-qwen-host-asan-20261017 --output-on-failure -R '^qwen-attention-original-launches-[01]$'", "exit_code": 0, "passed": 2}
   ],
-  "retained_failure": {
-    "command": "GPU-masked cmake --build build/ref-e-batch-completion-product-r185-20261017 --target test-qwen-attention-plan-0 test-qwen-attention-plan-1 -j2",
-    "exit_code": 1,
-    "reason": "Existing selected-product build receipt rejects source/archive drift in adapters/gufo_request_sampler.hpp before compilation; a new provider archive and linked product check are pending"
-  },
+  "retained_failures": [
+    {
+      "command": "GPU-masked cmake --build build/ref-e-batch-completion-product-r185-20261017 --target test-qwen-attention-plan-0 test-qwen-attention-plan-1 -j2",
+      "exit_code": 1,
+      "reason": "Existing selected-product build receipt rejects source/archive drift in adapters/gufo_request_sampler.hpp before compilation"
+    },
+    {
+      "command": "GPU-masked python3 tools/build-gufo.py ref-e07-qwen-route-20261017 --qwen-only --state-access --ds4-state --hip-arch gfx1151",
+      "exit_code": 1,
+      "reason": "The legacy local builder materializes only base state-access edits; the selected target requires the composed C17 row-reader binding and stops at CMake configure before compilation",
+      "evidence": "evidence/ref-e07-qwen-route-20261017/result.json"
+    }
+  ],
   "gpu_execution": false,
   "model_inference": false,
   "performance_claim": false,
