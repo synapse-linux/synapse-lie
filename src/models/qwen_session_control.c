@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Original selected Qwen Reset/Sync/Evaluate/Feed sequencing, MIT provenance. */
 #include "lie/qwen_session_control.h"
+#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 static lie_status fail(lie_error *error, const char *message) {
@@ -181,6 +182,26 @@ bool lie_qwen_batch_collect(lie_qwen_batch_peer *peers, size_t count,
         if (!ops->accept(context, i)) return false;
         ++*selected;
     }
+    return true;
+}
+bool lie_qwen_batch_forward_plan(const lie_qwen_batch_forward_row *rows,
+    size_t count, lie_qwen_batch_forward_position *positions,
+    uint32_t *total_rows, size_t *included_count) {
+    if (!rows || !positions || !total_rows || !included_count ||
+        !count || count > 8) return false;
+    uint32_t offset = 0;
+    size_t selected = 0;
+    for (size_t i = 0; i < count; ++i) {
+        const bool included = rows[i].ready && rows[i].tokens != 0;
+        if (included && rows[i].tokens > UINT32_MAX - offset) return false;
+        positions[i] = (lie_qwen_batch_forward_position){included, offset};
+        if (included) {
+            offset += (uint32_t)rows[i].tokens;
+            ++selected;
+        }
+    }
+    *total_rows = offset;
+    *included_count = selected;
     return true;
 }
 lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,

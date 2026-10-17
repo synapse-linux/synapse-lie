@@ -46,6 +46,10 @@ For optimized Qwen isolated batches, the internal C17 controller visits up to
 eight peers in caller order. A provider leaf reads each peer's live eligibility,
 and the model anchor advances only after that peer passes the live cancellation
 check. The public execution ABI and numerical forward are unchanged.
+The internal decode-batch forward plan records each included peer and its
+prefix offset before device execution. Excluded peers retain the same prefix
+offset for ordered result handling; cancellation is checked again after the
+forward. This adds no public ABI field or new numerical route.
 
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass

@@ -122,6 +122,22 @@ int main(void) {
     assert(collecting.rejected_count==1 && collecting.rejected[0]==2);
     assert(!lie_qwen_batch_collect(collect_peers,0,LIE_QWEN_BATCH_DECODE,
         &collect_ops,&collecting,&selected));
+    const lie_qwen_batch_forward_row forward_rows[4]={
+        {true,2},{false,3},{true,0},{true,5}};
+    lie_qwen_batch_forward_position positions[4]={0};
+    uint32_t total_rows=0;
+    size_t included_count=0;
+    assert(lie_qwen_batch_forward_plan(forward_rows,4,positions,
+        &total_rows,&included_count));
+    assert(total_rows==7 && included_count==2);
+    assert(positions[0].included && positions[0].offset==0);
+    assert(!positions[1].included && positions[1].offset==2);
+    assert(!positions[2].included && positions[2].offset==2);
+    assert(positions[3].included && positions[3].offset==2);
+    const lie_qwen_batch_forward_row overflowing[2]={
+        {true,UINT32_MAX},{true,1}};
+    assert(!lie_qwen_batch_forward_plan(overflowing,2,positions,
+        &total_rows,&included_count));
     assert(lie_qwen_batch_finish_peer(true,false,true,false)==LIE_QWEN_BATCH_DONE);
     assert(lie_qwen_batch_finish_peer(false,true,true,true)==LIE_QWEN_BATCH_FAILED);
     assert(lie_qwen_batch_finish_peer(false,false,true,true)==LIE_QWEN_BATCH_CANCEL);

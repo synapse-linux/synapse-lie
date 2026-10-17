@@ -972,6 +972,11 @@ focused checks, original-model qualification and merge status remain distinct.
   ASan/UBSan, session oracle and linked bench/server checks pass; see the
   [batch-policy receipt](validation/refactor-qwen-batch-policy-2026-10-17.json).
   This does not retire `Session` or close 6.2.
+  The selected decode batch now also freezes forward inclusion and logit row
+  offsets in a C17 plan before the provider binds device items. This removes
+  the repeated C++ search of forwarded sessions during completion while
+  preserving the pre-forward and post-forward cancellation checks. The
+  numerical forward and outer Session remain provider work under 6.2.
   The physical Qwen MTP batch cost/width controller now runs in C17 with the
   same pinned cost table, context/occupancy bins, headless probes and warmed
   timing update. The per-session acceptance estimator and draft-length policy

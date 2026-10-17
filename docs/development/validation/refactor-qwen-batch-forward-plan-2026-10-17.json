@@ -1,0 +1,33 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected Qwen decode-batch forward row inclusion and logit offsets in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "recipe": {
+    "path": "adapters/gufo-state/qwen-batch-forward-plan-owned-edits.json",
+    "sha256": "6369a668cf0ede6cf007c3f0b4a536ef3ed2e239141f62fb9e56f0e19fb1e2ae"
+  },
+  "provider": {
+    "label": "ref-e-batch-forward-r152-20261017",
+    "result": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "evidence": "evidence/ref-e-batch-forward-r152-20261017/result.json",
+    "result_sha256": "0a0107f612fed8f75cc9f4a8deb84d9ab11fa4356d2036da1528824886d74247"
+  },
+  "linked_product": {
+    "build": "build/ref-e-batch-forward-product-r152-20261017",
+    "bench_sha256": "76d159ec0f961ed4adc647c57b2da341dfd9f3338f1de09d43673718d79be2e7",
+    "server_sha256": "7a13e51c6068c020197162dc09f1a9fef00855c180019c7cac6cd9366095fd84"
+  },
+  "checks": [
+    {"name": "exact-recipe HIP provider libraries, GPU masked", "exit_code": 0},
+    {"name": "linked bench/server and actual-source Qwen fixtures", "exit_code": 0},
+    {"name": "focused CTest batch, MTP, original session oracle and source retirement", "passed": 5, "exit_code": 0},
+    {"name": "batch policy and forward plan under ASan/UBSan, detect_leaks=0", "exit_code": 0},
+    {"name": "GPU-masked bench and server --build-info", "exit_code": 0}
+  ],
+  "ownership": "C17 freezes selected rows and prefix logit offsets from the same live pre-forward cancellation facts. The provider binds unchanged device items, runs ForwardBatch and rechecks cancellation before completing each peer.",
+  "limits": [
+    "No original-weight inference, GPU fault or performance qualification ran.",
+    "The provider Model/Session classes and numerical batch forward remain; phase E is open."
+  ]
+}

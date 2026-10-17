@@ -98,6 +98,22 @@ typedef struct {
 bool lie_qwen_batch_collect(lie_qwen_batch_peer *, size_t count,
     lie_qwen_batch_kind, const lie_qwen_batch_collect_operations *,
     void *context, size_t *selected);
+/* Freeze the physical rows submitted to one batch forward. ready is the
+ * provider's live cancellation result immediately before the forward;
+ * tokens is the prepared chain length. Offsets are prefix counts in request
+ * order, including for peers excluded from this forward. The provider owns
+ * token/device pointers and rechecks cancellation after the forward. */
+typedef struct {
+    bool ready;
+    size_t tokens;
+} lie_qwen_batch_forward_row;
+typedef struct {
+    bool included;
+    uint32_t offset;
+} lie_qwen_batch_forward_position;
+bool lie_qwen_batch_forward_plan(const lie_qwen_batch_forward_row *,
+    size_t count, lie_qwen_batch_forward_position *, uint32_t *total_rows,
+    size_t *included_count);
 lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
     bool has_error, bool cancelled, bool same_mutation_epoch);
 bool lie_qwen_batch_invalidate_failed(bool completed, bool same_mutation_epoch);

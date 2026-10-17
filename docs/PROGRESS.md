@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 17 — C17 Qwen decode-batch forward row plan
+
+The selected Qwen decode batch now freezes forward inclusion and cumulative
+logit row offsets in C17 from the original pre-forward cancellation result
+and prepared chain lengths. The provider still binds device pointers and
+runs the same numerical forward, then rechecks cancellation after it. This
+removes the repeated search through forwarded items for each result. The
+source-bound HIP provider, linked bench/server, five focused CTest cases and
+the batch plan under ASan/UBSan pass with GPU visibility masked. No model
+inference or performance run occurred. Outer `Model`/`Session` and device
+forward ownership still keep phase E open.
+[Validation receipt](development/validation/refactor-qwen-batch-forward-plan-2026-10-17.json).
+
 ## October 17 — C17 selected Qwen active batch peer order
 
 The optimized Qwen isolated-batch path now asks C17 to visit the 1..8 peers in

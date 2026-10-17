@@ -24,6 +24,8 @@ The selected Qwen isolated-batch admission and failure decisions now use C17;
 the C17 controller also walks active peers in request order and fixes the
 common model only after a peer passes its live cancellation check. Provider
 callbacks still read session facts and perform unchanged numerical work.
+For decode batches, C17 freezes included rows and logit offsets before the
+forward; the provider borrows that plan for the same HIP call and results.
 The physical MTP batch-width and per-session draft-length/acceptance controllers
 also run in C17. C17 orders selected batched MTP head/body rounds and checks
 post-head cancellation. C17 resource slots now own the selected Qwen native
