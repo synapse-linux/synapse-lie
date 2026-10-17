@@ -91,7 +91,7 @@ qualification is explicitly deferred to E11, keep the parent unchecked but
 allow the next implementation block after its source/host receipt is checked.
 An open parent remains open while any child or acceptance gate is open.
 
-**Active block:** E07.G0, GLM remaining-dispatch audit. Complete and receipt each
+**Active block:** E07.G1, GLM KDA host route. Complete and receipt each
 G subblock before starting the next. The E07 parent remains open through its GLM,
 consolidated-source and original-model gates. E06c implementation is complete,
 but E06c acceptance remains open in E11. E08–E13 have no completed delivery
@@ -126,8 +126,8 @@ merge into `develop`; this branch does not merge itself.
 | E07.QR2b — HC epilogue/deferred norm | [x] Closed | [Receipt](validation/refactor-e07-qwen-hc-epilogue-2026-10-17.json): 36,864 original-predicate cases plus selected/format-only product links; no model acceptance. |
 | E07.QR2c — next norm/steering | [x] Closed | [Receipt](validation/refactor-e07-qwen-hc-next-norm-2026-10-17.json): single/batch C17 host policy, focused normal/ASan/UBSan and selected/format-only source/product checks; no model run. PLE pointer selection and state lifetime remain in their owners. |
 | E07.QR2d — GDN output | [x] Closed | [Receipt](validation/refactor-e07-qwen-gdn-output-2026-10-17.json): 10,368 original-predicate host cases per normal/ASan/UBSan run, selected/format-only source and linked product checks; no model run. F16 probe, numerical calls and state lifetime remain with the executor. |
-| E07.G0 — GLM remaining-dispatch audit | [ ] **Active** | Map reached KDA, HC, DSA and routed session-local predicates against the existing C17 planners. Identify exact duplicated policy, source variant, fallback, errors and ownership before a move. Record a source-map receipt; no numerical or lifecycle transfer. |
-| E07.G1 — GLM KDA host route | [ ] Pending G0 | Move only duplicated reached decode/prefill KDA selection and binding policy into C17; preserve Q4_K Q/K, Q8_0 V, half/chunk/packed eligibility, history, errors and fallback. Focused normal/sanitizer, selected/OFF links and receipt. |
+| E07.G0 — GLM remaining-dispatch audit | [x] Closed | [Source map](E07-GLM-REMAINING-DISPATCH-MAP-2026-10-17.md): reached KDA, HC, DSA and routed predicates, existing C17 owners, source/host boundaries and preserved errors/fallback; no source or numerical change. |
+| E07.G1 — GLM KDA host route | [ ] **Active** | Move only duplicated reached decode/prefill KDA selection and binding policy into C17; preserve Q4_K Q/K, Q8_0 V, half/chunk/packed eligibility, history, errors and fallback. Focused normal/sanitizer, selected/OFF links and receipt. |
 | E07.G2 — GLM HC host route | [ ] Pending G1 | Move only duplicated reached HC fused/split/regular host selection into C17; retain HIP numerical calls, residual and scratch lifetime, call order, errors and fallback. Focused normal/sanitizer, selected/OFF links and receipt. |
 | E07.G3 — GLM DSA/indexer host route | [ ] Pending G2 | Reconcile the 2048-position predicate and MHA/sparse/verify/decode-split selection with C17 index and layout plans; preserve masks, tail, history, precision, errors and fallback. Move only duplicate reached policy; receipt the audit or transfer. |
 | E07.G4 — GLM routed FFN host route | [ ] Pending G3 | Reconcile dense/shared-expert selection and decode/prefill expert paths with C17 binding and routed plans; retain expert IDs, weights, ticket lifetime, errors and fallback. Move only duplicate reached policy; receipt the audit or transfer. |
@@ -288,9 +288,10 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       precision, reduction, recurrent launch order and fallback. The [QR2d receipt](validation/refactor-e07-qwen-gdn-output-2026-10-17.json)
       records focused normal/sanitizer and selected/format-only source/product
       checks, not original-model inference.
-    - [ ] **G0:** map reached GLM KDA, HC, DSA and routed session-local
-      predicates against existing C17 planners; record an exact source-map
-      receipt before moving policy.
+    - [x] **G0:** map reached GLM KDA, HC, DSA and routed session-local
+      predicates against existing C17 planners. The [source map](E07-GLM-REMAINING-DISPATCH-MAP-2026-10-17.md)
+      records exact host boundaries, preserved behavior and E08/E09 ownership;
+      no source, numerical or lifecycle behavior changed.
     - [ ] **G1 KDA:** move only duplicated reached host selection and binding
       policy. Preserve Q4_K Q/K and Q8_0 V, half/chunk/packed eligibility,
       history, tensor checks, caller errors, launch order and OFF fallback;
@@ -379,7 +380,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.G0 GLM remaining-dispatch audit.** Receipt each
+**Next serial block: E07.G1 GLM KDA host route.** Receipt each
 bounded G subblock before starting the next. E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and
