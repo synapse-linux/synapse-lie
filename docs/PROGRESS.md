@@ -19667,3 +19667,28 @@ exact artifacts and hashes are in the
 This is an ownership and source-composition increment;
 full PNG/JPEG pixel decode, Vision Prepare, model/session retirement and GPU
 image qualification remain open under phase E.
+
+### Phase E: C17 PNG/JPEG RGB8 pixel decode (October17)
+
+The selected Qwen image path now decodes PNG/JPEG pixels through a C17 owner
+using the same libpng/libjpeg color conversion as pinned Gufo. The decoder
+writes directly into the current caller-owned `Image` pixel vector through a
+nonthrowing allocation callback. Gufo's `DecodeImage` function is a thin
+format/orientation/error bridge; the original C++ PNG/JPEG decode bodies are
+absent from both generated recipes. Both source maps change only
+`src/core/image.cpp` against their preceding optimized/format-only variants.
+
+A pristine Gufo oracle checks dimensions, all RGB8 bytes and acceptance of
+every truncated prefix for 11 PNG/JPEG fixtures: RGB, RGBA, gray1/8/16,
+gray-alpha, palette, RGB16 and interlaced PNG, plus RGB and CMYK JPEG. The
+selected wrapper has the same checks. Both Qwen bench/server variants build
+and seven focused CTests pass in each; four selected/pristine decode and
+orientation tests pass under ASan/UBSan with LeakSanitizer disabled for this
+environment. One initial filtered CTest run omitted the tokenizer fixture
+producer and failed its dependent vision-tokenizer test; the corrected
+selection includes the producer and passes. The exact failure and hashes are
+in the [decode preparation receipt](development/validation/refactor-vision-decode-preparation-2026-10-17.json).
+
+URL/file image retrieval, Vision Prepare state, original-model image quality,
+device fault behavior and phase-E model/session ownership remain open. This
+CPU/source/link check is not a GPU or throughput result.

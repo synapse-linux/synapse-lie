@@ -1226,15 +1226,20 @@ focused checks, original-model qualification and merge status remain distinct.
   Shared C17 vision admission now checks image placement, UTF-8 boundaries,
   order and aggregate budgets before the adapter copies bytes. Focused CTest,
   ASan/UBSan and both Qwen bench/server product links pass. Vision Prepare,
-  image decode and final template binding remain open under6.3. The selected
+  image decode and final template binding remained open under6.3. The selected
   vision token call uses the one-pass C17 tokenizer with text/image prompt
   parity against the pinned provider; full image inference remains unqualified.
   The selected PNG/JPEG decoder also delegates bounded EXIF orientation reads
   and packed RGB8 orientation to C17. Eight transforms and both metadata
-  carriers agree with the pristine pinned decoder in CPU tests. Gufo still
-  owns PNG/JPEG pixel decode and the remaining Vision Prepare algorithm; this
-  is a 6.3 increment, not closure or a performance result.
-  Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-decode
+  carriers agree with the pristine pinned decoder in CPU tests. The selected
+  PNG/JPEG RGB8 decoder now writes into a caller-owned buffer from C17 using
+  the same libpng/libjpeg transforms. A pristine oracle covers RGB, RGBA,
+  palette, grayscale1/8/16, gray-alpha, RGB16, interlaced PNG and RGB/CMYK
+  JPEG, including truncated prefixes. Gufo's `Image` is now the thin output
+  bridge for this decode; URL/file retrieval and the remaining Vision Prepare
+  algorithm still need ownership transfer. This is a 6.3 increment, not closure
+  or a performance result.
+  Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-input
   ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.
 - **7.1 — open:** remove obsolete provider sources, product links, flags and

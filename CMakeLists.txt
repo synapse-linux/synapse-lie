@@ -3617,6 +3617,9 @@ if(LIE_GUFO_RUNTIME)
   find_package(OpenSSL REQUIRED COMPONENTS Crypto)
   find_package(PNG REQUIRED)
   find_package(JPEG REQUIRED)
+  add_library(lie_vision_image_decode STATIC src/vision_image_decode.c)
+  target_include_directories(lie_vision_image_decode PUBLIC include)
+  target_link_libraries(lie_vision_image_decode PUBLIC PNG::PNG JPEG::JPEG)
   # Explicit --run only; never register this actual-device probe in CTest.
   add_executable(lie-hip-probe tools/hip-probe.c adapters/gufo_device.cpp)
   target_compile_definitions(lie-hip-probe PRIVATE LIE_HIP_ARCHITECTURE="${LIE_HIP_ARCHITECTURE}")
@@ -3644,7 +3647,7 @@ if(LIE_GUFO_RUNTIME)
   target_include_directories(lie_gufo PRIVATE include adapters "${GUFO_SOURCE}")
   include(cmake/provider/Link.cmake)
   lie_link_gufo_provider(lie_gufo "${GUFO_BUILD}")
-  target_link_libraries(lie_gufo PUBLIC lie_qwen_matrix lie_sequence_policy lie_chat_history lie_qwen_chat lie_rope lie_vision lie_model_root lie_qwen_model_construction lie_steering_state lie_dispatch
+  target_link_libraries(lie_gufo PUBLIC lie_vision_image_decode lie_qwen_matrix lie_sequence_policy lie_chat_history lie_qwen_chat lie_rope lie_vision lie_model_root lie_qwen_model_construction lie_steering_state lie_dispatch
     lie_qwen_state lie_qwen_ngram lie_store
     hip::host roc::hipblas roc::hipblaslt roc::rocblas ICU::uc ICU::i18n
     OpenSSL::Crypto PNG::PNG JPEG::JPEG PkgConfig::CURL Threads::Threads)
@@ -3778,6 +3781,36 @@ if(BUILD_TESTING)
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/qwen-vision-orientation-base.png"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/qwen-vision-orientation-base.jpg")
       set_tests_properties(vision-image-selected-orientation PROPERTIES TIMEOUT 60)
+      set(lie_decode_fixtures
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-rgb.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-rgb.jpg"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-rgba.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-gray.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-gray1.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-gray16.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-grayalpha.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-palette.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-rgb16.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-interlaced.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/vision-decode-cmyk.jpg")
+      add_executable(test-vision-decode-oracle tests/test_vision_image_decode.cpp
+        src/vision_image_decode.c "${lie_pristine_image}")
+      target_compile_features(test-vision-decode-oracle PRIVATE cxx_std_20)
+      target_include_directories(test-vision-decode-oracle PRIVATE include
+        "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
+      target_link_libraries(test-vision-decode-oracle PRIVATE
+        PNG::PNG JPEG::JPEG ZLIB::ZLIB PkgConfig::CURL)
+      add_test(NAME vision-image-pristine-decode-oracle COMMAND
+        test-vision-decode-oracle ${lie_decode_fixtures})
+      set_tests_properties(vision-image-pristine-decode-oracle PROPERTIES TIMEOUT 60)
+      add_executable(test-vision-decode-selected tests/test_vision_image_decode.cpp)
+      target_compile_features(test-vision-decode-selected PRIVATE cxx_std_20)
+      target_include_directories(test-vision-decode-selected PRIVATE include "${GUFO_SOURCE}")
+      target_link_libraries(test-vision-decode-selected PRIVATE
+        lie_gufo ZLIB::ZLIB PkgConfig::JSON OpenSSL::Crypto m)
+      add_test(NAME vision-image-selected-decode COMMAND
+        test-vision-decode-selected ${lie_decode_fixtures})
+      set_tests_properties(vision-image-selected-decode PROPERTIES TIMEOUT 60)
     endif()
   endif()
   enable_language(CXX)

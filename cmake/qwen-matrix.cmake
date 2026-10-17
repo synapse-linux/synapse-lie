@@ -83,6 +83,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-vision-identity-owned-edits.json
   third_party/gufo/qwen-vision-identity-port.json
   adapters/gufo-state/qwen-vision-tokenizer-owned-edits.json
-  adapters/gufo-state/vision-image-orientation-owned-edits.json)
+  adapters/gufo-state/vision-image-orientation-owned-edits.json
+  adapters/gufo-state/vision-image-decode-owned-edits.json
+  include/lie/vision_image_decode.h src/vision_image_decode.c)
 
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES adapters/gufo_vision_tokenizer.hpp)

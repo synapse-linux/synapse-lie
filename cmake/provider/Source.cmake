@@ -130,7 +130,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-format-only-row-retirement-edits.json)
     endif()
     # Image preparation is common to optimized and format-only Qwen sources.
-    list(APPEND manifests qwen-vision-resize-owned-edits.json qwen-vision-identity-owned-edits.json qwen-vision-tokenizer-owned-edits.json vision-image-orientation-owned-edits.json)
+    list(APPEND manifests qwen-vision-resize-owned-edits.json qwen-vision-identity-owned-edits.json qwen-vision-tokenizer-owned-edits.json vision-image-orientation-owned-edits.json vision-image-decode-owned-edits.json)
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)
         # Regenerate exact variants when a recipe changes in an existing build.

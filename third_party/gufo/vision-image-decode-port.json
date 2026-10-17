@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-f783fedb",
+  "reference_file": "src/core/image.cpp",
+  "reference_sha256": "48a5ae73cc67e949a801b130db3dcf85968df79480814a400df2119260fde7d7",
+  "scope": "C17 owner for selected PNG/JPEG RGB8 pixel decode through libpng and libjpeg",
+  "preserved": "20 MiB encoded and 32 Mi pixel limits, RGB/CMYK JPEG conversion, PNG palette/grayscale/alpha/16-bit/interlace transforms, warning refusal and bounded read behavior",
+  "adapter": "Provider Image object and exception mapping remain a thin transitional bridge",
+  "GPU_qualified": false,
+  "original_model_vision_qualified": false
+}

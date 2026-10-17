@@ -1653,8 +1653,10 @@ validation and provider linking, not original-weight qualification.
 The additive `lie/vision_image_orientation.h` functions read bounded EXIF
 orientation metadata and transform packed RGB8 into a distinct caller buffer.
 They introduce no request, capability or executor ABI version change. The
-selected Qwen image path calls them through the pinned provider bridge; the
-PNG/JPEG pixel decoder remains transitional.
+selected Qwen image path calls them through the pinned provider bridge.
+`lie/vision_image_decode.h` adds a caller-supplied RGB8 buffer callback for
+bounded PNG/JPEG pixel decode. It changes no request, capability or executor
+ABI version. The buffer callback must not throw across the C boundary.
 
 
 ## Additive state components
