@@ -812,7 +812,11 @@ extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_
         auto* retained=result.release();*out=retained;
         if(!m->runtime->model->LieCreateSession(
             m->runtime->model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive,
-            m->runtime->model->MaxContext(),&retained->session,&message)) {
+            m->runtime->model->MaxContext(),&retained->session,&message
+#if LIE_QWEN_Q2_OPTIMIZED
+            ,true // This sequence already holds the C17 model-root loan.
+#endif
+            )) {
             set_root_failed(m->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,message.c_str());
         }
 #else

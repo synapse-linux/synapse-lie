@@ -29,8 +29,11 @@ failed-close retry; C++ borrows typed views for unchanged numerical calls.
 The optimized Qwen model also borrows trunk and MTP weight-binding wrappers
 from C17 resource slots. GGUF catalog and tensor metadata were already C17;
 the weight-wrapper change affects their retirement order, not tensor values.
-Proposal sampling, GPU forward/MTP work, the outer provider session and model
-pin remain transitional.
+Proposal sampling, GPU forward/MTP work and the outer provider Model/Session
+objects remain transitional.
+The selected LIE adapter's Qwen session now borrows its model under the C17
+model-root loan; standalone Gufo sessions keep their own `shared_ptr` pin.
+This does not retire the provider Model or Session classes.
 The selected vision image path uses C17 for PNG/JPEG RGB8 decoding, EXIF
 orientation, and image-aware Qwen prompt rendering with image offsets and a
 stable-prefix boundary. The C17 request scope owns physical token IDs,

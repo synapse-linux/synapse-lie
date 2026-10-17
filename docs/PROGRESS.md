@@ -20143,3 +20143,17 @@ seven focused CTest cases plus normal and ASan/UBSan resource-slot/root tests
 pass. No original-model inference, performance test or Vision qualification
 ran. The outer Model/Session and Vision owner remain phase-E work. See the
 [weight-wrapper receipt](development/validation/refactor-qwen-weight-wrapper-owner-2026-10-17.json).
+
+### Phase E: selected Qwen session model loan (October17)
+
+The LIE adapter already acquired one C17 model-root loan for each published
+sequence. The optimized provider Session now borrows the Model under that loan
+instead of adding a `shared_ptr<Model>` owner. Sequence close retires the
+Session before returning the loan; a failed close retains both for retry.
+Standalone Gufo sessions still pin their Model. The first local provider build
+exposed two stale `.get()` calls in isolated-batch handling; the failure log
+is preserved and the corrected provider and bench/server builds pass. Actual
+source construction/retirement fixtures pass normally and under ASan/UBSan;
+the format-only product also links. This does not retire the outer Model or
+Session classes or qualify original-model inference. See the
+[session-loan receipt](development/validation/refactor-qwen-session-model-loan-2026-10-17.json).

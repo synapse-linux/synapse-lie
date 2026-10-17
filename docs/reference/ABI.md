@@ -20,6 +20,12 @@ The selected optimized Qwen weight-binding wrappers are destroyed by C17
 resource slots after their GPU consumers and before their GGUF readers. This
 does not change the public executor ABI, tensor descriptors or numerical
 dispatch; the format-only provider variant is unchanged.
+For selected LIE Qwen sessions, the adapter acquires a C17 model-root loan
+before native construction and closes/destroys the Session before releasing
+that loan. The Session borrows the provider `Model*` for this interval rather
+than taking an additional `shared_ptr` pin. Standalone Gufo callers retain
+their shared ownership pin. The public C executor ABI and close-retry behavior
+remain unchanged; a failed close keeps the root loan and its model alive.
 
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass

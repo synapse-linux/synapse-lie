@@ -33,12 +33,22 @@ for edit in ngram:
     if edit['path'].endswith('engine.cpp'):
         assert engine.count(edit['old'])==1
         engine=engine.replace(edit['old'],edit['new'])
+weights=json.loads((root/'adapters/gufo-state/qwen-model-weights-resource-owned-edits.json').read_text())['edits']
+for edit in weights:
+    if edit['path'].endswith('engine.cpp'):
+        assert engine.count(edit['old'])==1
+        engine=engine.replace(edit['old'],edit['new'])
 parts=[engine[engine.index('static lie_status CloseDeviceModel'):engine.index('Model::Model()')]]
 parts.extend(function(engine,s) for s in ['Model::Model()','bool Model::LieClose(',
     'Model::~Model()','bool Model::LieAdoptDevice(',
-    'bool Model::LieAdoptExecutor(','bool Model::LieAdoptNgram('])
+    'bool Model::LieAdoptExecutor(','bool Model::LieAdoptNgram(',
+    'bool Model::LieAdoptWeights(','bool Model::LieAdoptMtpWeights('])
 resource=json.loads((root/'adapters/gufo-state/qwen-session-resource-owned-edits.json').read_text())['edits']
-parts.append(next(e['new'] for e in resource if e['path'].endswith('engine.cpp') and e['old'].startswith('Session::Session(')))
+session=next(e['new'] for e in resource if e['path'].endswith('engine.cpp') and e['old'].startswith('Session::Session('))
+loan=json.loads((root/'adapters/gufo-state/qwen-session-model-loan-owned-edits.json').read_text())['edits']
+constructor=next(e for e in loan if e['path'].endswith('engine.cpp') and e['old'].startswith('Session::Session('))
+assert session.count(constructor['old'])==1
+parts.append(session.replace(constructor['old'],constructor['new']))
 (args.output/'qwen_engine_release.inc').write_text('// SPDX-License-Identifier: MIT\n// Exact host bindings from the selected engine variant; no forward bodies.\n'+''.join(parts))
 adapter=(root/'adapters/gufo.cpp').read_text()
 parts=[function(adapter,s) for s in ['static void set_root_failed(Runtime *runtime,','static lie_status close_runtime_model(void *context,','extern "C" lie_status lie_model_close(','extern "C" lie_status lie_sequence_close(','extern "C" lie_status lie_vision_prompt_close(']]

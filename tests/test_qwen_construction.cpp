@@ -185,7 +185,8 @@ public:
     lie_release_plan lie_release_{};ModelOptions options_;
     lie_gguf_reader* reader_owned_{};lie_gguf_reader* mtp_reader_owned_{};
     std::unique_ptr<GgufReader> reader_,mtp_reader_;
-    std::unique_ptr<ModelWeights> weights_;std::unique_ptr<MtpWeights> mtp_weights_;
+    lie_resource_slot weights_owner_{};ModelWeights* weights_{};
+    lie_resource_slot mtp_weights_owner_{};MtpWeights* mtp_weights_{};
     std::unique_ptr<tokenization::QwenTokenizer> tokenizer_;
     lie_resource_slot ngram_owner_{};NgramTable* ngram_{};
     std::shared_ptr<qwen::vision::Encoder> vision_;
@@ -195,8 +196,10 @@ public:
     bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>,std::string*);
     bool LieAdoptExecutor(std::unique_ptr<rocm::Executor>,std::string*);
     bool LieAdoptNgram(std::unique_ptr<NgramTable>,std::string*);
+    bool LieAdoptWeights(std::unique_ptr<ModelWeights>,std::string*);
+    bool LieAdoptMtpWeights(std::unique_ptr<MtpWeights>,std::string*);
     static bool LieLoad(const std::string&,const ModelOptions&,std::shared_ptr<Model>*,std::string*);
-    bool LieCreateSession(gufo::core::SessionMode,unsigned,std::unique_ptr<Session>*,std::string*);
+    bool LieCreateSession(gufo::core::SessionMode,unsigned,std::unique_ptr<Session>*,std::string*,bool=false);
     unsigned PrefillCapacity()const{return 4;}
     unsigned DecodeConcurrency()const{return options_.decode_concurrency;}
     unsigned VocabSize()const{return 8;}
@@ -213,9 +216,10 @@ struct BorrowedDeviceSession {
 };
 class Session {
 public:
-    lie_release_plan lie_release_{};std::shared_ptr<Model> model_;lie_resource_slot native_session_owner_{};BorrowedDeviceSession session_{};
+    lie_release_plan lie_release_{};Model* model_{};std::shared_ptr<Model> standalone_pin_;
+    lie_resource_slot native_session_owner_{};BorrowedDeviceSession session_{};
     lie_qwen_mtp_length draft_length_{};lie::session_storage::QwenHost lie_host_;lie::session_storage::View<float> logits_{&lie_host_.logits};
-    Session(std::shared_ptr<Model>,std::unique_ptr<rocm::Session>);
+    Session(Model*,std::shared_ptr<Model>,std::unique_ptr<rocm::Session>);
     ~Session();bool LieAdoptNative(std::unique_ptr<rocm::Session>,std::string*);
     bool LieClose(std::string*);
     bool LieConfigureSteering(float,float,std::string*){return true;}
@@ -254,6 +258,7 @@ static lie_status close_preparation(lie_sequence*,lie_error*){return LIE_OK;}
 #define LIE_GUFO_CONSTRUCTION_OWNERS 1
 #define LIE_GUFO_CHECKED_ROOTS 1
 #define LIE_GUFO_STATE_ACCESS 1
+#define LIE_QWEN_Q2_OPTIMIZED 1
 #include "qwen_construction_adapter.inc"
 static lie_status open(lie_model **out,lie_error *e) {
     try {
@@ -300,9 +305,19 @@ int main() {
         fault.clear();lie_model *m=nullptr;assert(open(&m,&e)==LIE_OK&&m);
         fault=stage;lie_sequence *s=nullptr;
         assert(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED&&s&&s->session&&lie_model_root_failed(&m->runtime->root)&&!scope_depth);
+        assert(s->session->model_==m->runtime->model.get()&&!s->session->standalone_pin_);
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&live_resources);
         close_fault="native";assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s);
         close_fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&!live_resources);
+    }
+    {
+        fault.clear();lie_model *m=nullptr;assert(open(&m,&e)==LIE_OK&&m);
+        std::unique_ptr<qfn::Session> standalone;std::string detail;
+        assert(m->runtime->model->LieCreateSession(gufo::core::SessionMode::kAutoregressive,
+            m->runtime->model->MaxContext(),&standalone,&detail));
+        assert(standalone->standalone_pin_==m->runtime->model);
+        assert(standalone->LieClose(&detail));standalone.reset();
+        assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources);
     }
     auto *empty=new lie_model{std::make_shared<Runtime>()};
     assert(lie_model_root_acquire(&empty->runtime->root,nullptr)==LIE_OK);

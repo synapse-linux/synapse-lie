@@ -942,6 +942,15 @@ focused checks, original-model qualification and merge status remain distinct.
   build-info, and the existing normal/ASan resource-slot fixtures pass. This
   does not retire the outer `Model` or qualify original-model behavior.
   [Weight-wrapper receipt](validation/refactor-qwen-weight-wrapper-owner-2026-10-17.json).
+  The selected LIE Qwen Session now borrows its provider Model under the C17
+  model-root loan already held by the published sequence. The adapter closes
+  the Session before releasing that loan, while standalone Gufo sessions keep
+  their shared pin. Actual-source construction and retirement fixtures pass
+  under normal and ASan/UBSan builds, including failed-close retry; optimized
+  and format-only bench/server links pass with GPU-masked build-info. The
+  first source-bound build failed on two stale batch `.get()` calls and its
+  failure log is retained. This removes a duplicate selected-session owner,
+  not the outer Model/Session or numerical forward. [Session-loan receipt](validation/refactor-qwen-session-model-loan-2026-10-17.json).
   Selected Qwen isolated-batch admission now delegates the 1..8 peer
   independence/model rule and the unmutated-peer retry versus mutated-peer
   invalidation rule to C17. The existing C++ path still builds active requests
@@ -981,8 +990,9 @@ focused checks, original-model qualification and merge status remain distinct.
   provider's native `rocm::Session` close/destroy lifetime has since moved to
   a C17 resource slot with a typed C++ borrow. Source-bound provider and
   bench/server builds plus focused normal and ASan/UBSan lifetime tests pass;
-  no GPU inference/performance qualification ran. The outer `Session`, its
-  `shared_ptr<Model>` pin and numerical forward remain transitional. See the
+  no GPU inference/performance qualification ran. At this earlier checkpoint,
+  the outer `Session`, its `shared_ptr<Model>` pin and numerical forward remained
+  transitional; the selected LIE pin is removed in the loan slice above. See the
   [resource receipt](validation/refactor-qwen-native-session-resource-2026-10-17.json)
   and the updated inventory for the remaining borrow and root dependencies.
   The next bounded transfer moves the selected `rocm::DeviceModel` close/destroy

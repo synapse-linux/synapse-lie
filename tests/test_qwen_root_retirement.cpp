@@ -43,6 +43,8 @@ extern "C" lie_status lie_gguf_reader_close(lie_gguf_reader** out,lie_error* e) 
 namespace qfn {
 static void AssignError(std::string *error,const std::string& message){if(error)*error=message;}
 using NgramTable=Resource;
+struct ModelWeights {~ModelWeights(){events.push_back("trunk-wrapper");}};
+struct MtpWeights {~MtpWeights(){events.push_back("mtp-wrapper");}};
 namespace rocm {using Session=Resource;using DeviceModel=Resource;using Executor=Resource;}
 struct BorrowedDeviceModel {
     rocm::DeviceModel *value{};
@@ -67,6 +69,8 @@ public:
     lie_gguf_reader* reader_owned_{};lie_gguf_reader* mtp_reader_owned_{};
     std::unique_ptr<Resource> reader_,mtp_reader_;
     lie_resource_slot ngram_owner_{};NgramTable* ngram_{};
+    lie_resource_slot weights_owner_{};ModelWeights* weights_{};
+    lie_resource_slot mtp_weights_owner_{};MtpWeights* mtp_weights_{};
     lie_resource_slot executor_owner_{};BorrowedExecutor executor_{};
     lie_resource_slot device_owner_{};BorrowedDeviceModel device_{};
     struct {unsigned max_draft_tokens=7;} options_;
@@ -76,6 +80,8 @@ public:
     bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>,std::string*);
     bool LieAdoptExecutor(std::unique_ptr<rocm::Executor>,std::string*);
     bool LieAdoptNgram(std::unique_ptr<NgramTable>,std::string*);
+    bool LieAdoptWeights(std::unique_ptr<ModelWeights>,std::string*);
+    bool LieAdoptMtpWeights(std::unique_ptr<MtpWeights>,std::string*);
 };
 struct BorrowedDeviceSession {
     qfn::rocm::Session *value{};
@@ -88,13 +94,13 @@ struct BorrowedDeviceSession {
 class Session {
 public:
     lie_release_plan lie_release_{};
-    std::shared_ptr<Model> model_;
+    Model* model_{};std::shared_ptr<Model> standalone_pin_;
     lie_resource_slot native_session_owner_{};
     BorrowedDeviceSession session_{};
     lie_qwen_mtp_length draft_length_{};
     lie::session_storage::QwenHost lie_host_;
     lie::session_storage::View<float> logits_{&lie_host_.logits};
-    Session(std::shared_ptr<Model>,std::unique_ptr<rocm::Session>);
+    Session(Model*,std::shared_ptr<Model>,std::unique_ptr<rocm::Session>);
     ~Session();bool LieAdoptNative(std::unique_ptr<rocm::Session>,std::string*);
     bool LieClose(std::string*);
 };
@@ -132,6 +138,8 @@ static lie_model* create() {
     assert(model.LieAdoptExecutor(std::make_unique<Resource>("executor"),nullptr));
     assert(model.LieAdoptDevice(std::make_unique<Resource>("weights"),nullptr));
     assert(model.LieAdoptNgram(std::make_unique<Resource>("reader"),nullptr));
+    assert(model.LieAdoptWeights(std::make_unique<qfn::ModelWeights>(),nullptr));
+    assert(model.LieAdoptMtpWeights(std::make_unique<qfn::MtpWeights>(),nullptr));
     model.reader_owned_=new lie_gguf_reader();
     assert(lie_model_root_acquire(&m->runtime->root,nullptr)==LIE_OK);return m;
 }
@@ -140,7 +148,8 @@ int main() {
     for(const char* failure:{"sequence","vision","executor","weights","reader","reader-map"}) {
         auto *m=create();auto *s=new lie_sequence;
         s->runtime=m->runtime;
-        s->session=std::make_unique<qfn::Session>(m->runtime->model,std::make_unique<Resource>("sequence"));
+        s->session=std::make_unique<qfn::Session>(m->runtime->model.get(),
+            std::shared_ptr<qfn::Model>{},std::make_unique<Resource>("sequence"));
         assert(lie_model_root_acquire(&s->runtime->root,nullptr)==LIE_OK);
         const std::weak_ptr<Runtime> weak=m->runtime;
         auto *before=s;events.clear();fault=failure;
@@ -148,7 +157,8 @@ int main() {
         assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s==before&&lie_model_root_failed(&s->runtime->root));
         assert(!weak.expired()&&events.back()==failure);
         fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&weak.expired());
-        std::vector<std::string> expected={"sequence","vision","executor","weights","reader","reader-map"};
+        std::vector<std::string> expected={"sequence","vision","executor","weights","reader",
+            "mtp-wrapper","trunk-wrapper","reader-map"};
         std::vector<std::string> collapsed;
         for(const auto& event:events)if(collapsed.empty()||collapsed.back()!=event)collapsed.push_back(event);
         assert(collapsed==expected);
@@ -162,7 +172,9 @@ int main() {
     m=create();events.clear();auto *saved=m;
     std::thread wrong([&]{assert(lie_model_close(&m,&e)==LIE_WRONG_OWNER&&m==saved);});wrong.join();
     assert(events.empty());assert(lie_model_close(&m,&e)==LIE_OK&&!m);
-    m=create();auto *s=new lie_sequence{m->runtime,std::make_unique<qfn::Session>(m->runtime->model,std::make_unique<Resource>("sequence"))};
+    m=create();auto *s=new lie_sequence{m->runtime,
+        std::make_unique<qfn::Session>(m->runtime->model.get(),
+            std::shared_ptr<qfn::Model>{},std::make_unique<Resource>("sequence"))};
     assert(lie_model_root_acquire(&s->runtime->root,nullptr)==LIE_OK);
     preparation_fault=true;events.clear();
     assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s&&events.empty());
