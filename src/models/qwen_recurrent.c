@@ -1,6 +1,21 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_recurrent.h"
+#include "lie/gguf.h"
 #include <limits.h>
+lie_qwen_gdn_host_route lie_qwen_gdn_host_route_make(
+        lie_qwen_gdn_host_request r) {
+    lie_qwen_gdn_host_route p = {0};
+    p.probe_convolved_f16 = r.has_ssm_in && !r.projections_ready &&
+        !r.speculative && r.rows >= 1024 && r.rows <= r.max_batch;
+    p.tiled = r.matrix_rows && r.output_storage_type == LIE_GGUF_Q8_0 &&
+        r.rows <= r.max_batch;
+    p.half_output = p.tiled && r.output_rows == 2560 && r.output_cols == 6144;
+    p.row_split = r.matrix_rows && !r.speculative;
+    p.output = !r.project_output ? LIE_QWEN_GDN_OUTPUT_SKIP :
+        p.half_output ? LIE_QWEN_GDN_OUTPUT_HALF :
+        p.tiled ? LIE_QWEN_GDN_OUTPUT_Q8 : LIE_QWEN_GDN_OUTPUT_DENSE;
+    return p;
+}
 static bool multiply(size_t a, size_t b, size_t *out) {
     if (b && a > SIZE_MAX / b)
         return false;

@@ -2,6 +2,20 @@
 
 # Development progress
 
+## October 17 — E07.QR2d selected Qwen GDN output host route
+
+The selected `LinearAttention` now asks one C17 host route whether to probe
+the existing F16 convolved projection, emit the tiled Q8 or F16 GDN output,
+use the existing row split and defer output projection. The executor retains
+the F16 dense-route probe, GDN/Ple numerical calls, short-tail precision,
+snapshot lifetime, errors and the `project_output == false` behavior. The
+batch-wide GDN remains on its original F32 path. The [QR2d receipt](development/validation/refactor-e07-qwen-gdn-output-2026-10-17.json)
+records 10,368 original-predicate cases per normal and ASan/UBSan run, fresh
+GPU-masked selected/format-only provider archives, linked bench/server
+products and recurrent-launch checks. No model inference, GPU execution or
+performance measurement ran. E07.G GLM remaining host dispatch is next;
+E07 and phase E remain open.
+
 ## October 17 — E07.QR2c selected Qwen next-norm/steering transition
 
 The selected single and batched HC paths now share one C17 decision for the
@@ -19,7 +33,7 @@ selection is the next block; phase E remains open.
 
 The [refactoring roadmap](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
 now shows the completed and open phase E blocks in one operational table.
-QR2a, QR2b and QR2c have separate checked receipts; QR2d is active,
+QR2a, QR2b, QR2c and QR2d have separate checked receipts; E07.G is active,
 and the remaining GLM, consolidated-source and original-model gates stay open.
 The duplicate serial task list was removed. No implementation, model run or
 performance measurement changed with this documentation update.

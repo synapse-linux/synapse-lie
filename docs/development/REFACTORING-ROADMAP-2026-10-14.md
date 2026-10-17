@@ -91,7 +91,7 @@ qualification is explicitly deferred to E11, keep the parent unchecked but
 allow the next implementation block after its source/host receipt is checked.
 An open parent remains open while any child or acceptance gate is open.
 
-**Active block:** E07.QR2d, GDN output selection. Complete and receipt each block
+**Active block:** E07.G, remaining GLM host dispatch. Complete and receipt each block
 before starting the next. The E07 parent remains open through its GLM,
 consolidated-source and original-model gates. E06c implementation is complete,
 but E06c acceptance remains open in E11. E08–E13 have no completed delivery
@@ -125,8 +125,8 @@ merge into `develop`; this branch does not merge itself.
 | E07.QR2a — HC/recurrent source map | [x] Closed | [Reached-source map](E07-QWEN-HC-RECURRENT-REMAINDER-2026-10-17.md) assigns host selection to E07 and session/state lifetime to E09. |
 | E07.QR2b — HC epilogue/deferred norm | [x] Closed | [Receipt](validation/refactor-e07-qwen-hc-epilogue-2026-10-17.json): 36,864 original-predicate cases plus selected/format-only product links; no model acceptance. |
 | E07.QR2c — next norm/steering | [x] Closed | [Receipt](validation/refactor-e07-qwen-hc-next-norm-2026-10-17.json): single/batch C17 host policy, focused normal/ASan/UBSan and selected/format-only source/product checks; no model run. PLE pointer selection and state lifetime remain in their owners. |
-| E07.QR2d — GDN output | [ ] **Active** | Transfer reached host selection without changing precision, recurrent launch order, snapshot lifetime, fallback or errors; record bounded receipt. |
-| E07.G — GLM remaining host dispatch | [ ] Open | Audit session-local KDA, HC, DSA and routed special cases against the existing C17 planners; transfer only duplicated reached policy, preserving fallback and errors. |
+| E07.QR2d — GDN output | [x] Closed | [Receipt](validation/refactor-e07-qwen-gdn-output-2026-10-17.json): 10,368 original-predicate host cases per normal/ASan/UBSan run, selected/format-only source and linked product checks; no model run. F16 probe, numerical calls and state lifetime remain with the executor. |
+| E07.G — GLM remaining host dispatch | [ ] **Active** | Audit session-local KDA, HC, DSA and routed special cases against the existing C17 planners; transfer only duplicated reached policy, preserving fallback and errors. |
 | E07.V — consolidated source/OFF check | [ ] Open | Verify all reached source bindings, focused dispatch cases, selected and format-only/OFF bench/server links; record a consolidated receipt. Existing bounded link receipts do not close this row. |
 | E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
 | E08 | [ ] Not started | Model load, ownership transfer, retry and close; lifecycle receipt. |
@@ -280,8 +280,10 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       retain state/scratch lifetime under E09. The [QR2c receipt](validation/refactor-e07-qwen-hc-next-norm-2026-10-17.json)
       covers normal/sanitizer tests and selected/format-only product links,
       not original-model inference.
-    - [ ] Transfer and receipt reached GDN output selection; preserve
-      precision, reduction, recurrent launch order and fallback.
+    - [x] Transfer and receipt reached GDN output selection; preserve
+      precision, reduction, recurrent launch order and fallback. The [QR2d receipt](validation/refactor-e07-qwen-gdn-output-2026-10-17.json)
+      records focused normal/sanitizer and selected/format-only source/product
+      checks, not original-model inference.
     - [ ] Audit remaining reached GLM KDA, HC, DSA and routed session-local
       dispatch against the existing C17 planners. Move only duplicated host
       policy, preserving tensor checks, caller errors, launch order and OFF
@@ -359,7 +361,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.QR2d GDN output selection.** Receipt each
+**Next serial block: E07.G remaining GLM host dispatch.** Receipt each
 bounded source/host move before starting remaining GLM dispatch. E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and

@@ -774,6 +774,10 @@ if(BUILD_TESTING)
   target_compile_features(test-qwen-recurrent-plan PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-recurrent-plan PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-recurrent-original-launches COMMAND test-qwen-recurrent-plan)
+  add_executable(test-qwen-gdn-host-route tests/test_qwen_gdn_host_route.cpp)
+  target_compile_features(test-qwen-gdn-host-route PRIVATE cxx_std_20)
+  target_link_libraries(test-qwen-gdn-host-route PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-gdn-original-host-route COMMAND test-qwen-gdn-host-route)
   foreach(long_workspace IN ITEMS 0 1)
     add_executable(test-qwen-attention-plan-${long_workspace} tests/test_qwen_attention_plan.cpp)
     target_compile_features(test-qwen-attention-plan-${long_workspace} PRIVATE cxx_std_20)
@@ -1616,6 +1620,10 @@ if(BUILD_TESTING)
   add_test(NAME qwen-hc-next-norm-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_next_norm_recipe.cmake)
   set_tests_properties(qwen-hc-next-norm-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-gdn-host-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_gdn_host_recipe.cmake)
+  set_tests_properties(qwen-gdn-host-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-q2-optimized-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}

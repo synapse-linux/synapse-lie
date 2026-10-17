@@ -36,6 +36,26 @@ typedef struct {
     uint32_t qkv_stride, z_stride, k_heads, v_heads;
     float eps;
 } lie_qwen_gdn_batch_parameters;
+/* Host-only GDN choices. matrix_rows is the existing prefill-phase predicate;
+ * the caller still probes its established F16 dense route and owns all HIP
+ * calls, borrowed buffers, snapshots, errors and fallback. */
+typedef struct {
+    bool has_ssm_in, projections_ready, speculative, matrix_rows;
+    uint32_t rows, max_batch, output_storage_type, output_rows, output_cols;
+    bool project_output;
+} lie_qwen_gdn_host_request;
+typedef enum {
+    LIE_QWEN_GDN_OUTPUT_SKIP,
+    LIE_QWEN_GDN_OUTPUT_HALF,
+    LIE_QWEN_GDN_OUTPUT_Q8,
+    LIE_QWEN_GDN_OUTPUT_DENSE
+} lie_qwen_gdn_output_kind;
+typedef struct {
+    bool probe_convolved_f16, tiled, half_output, row_split;
+    lie_qwen_gdn_output_kind output;
+} lie_qwen_gdn_host_route;
+lie_qwen_gdn_host_route lie_qwen_gdn_host_route_make(
+    lie_qwen_gdn_host_request request);
 typedef enum {
     LIE_QWEN_RECURRENT_PLE_GATE,
     LIE_QWEN_RECURRENT_PLE_CONV,
