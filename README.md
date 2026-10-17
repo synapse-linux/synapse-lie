@@ -930,7 +930,9 @@ the executor payload stay with the transitional engine; this host extraction
 does not qualify model restore or change the persisted format.
 The selected optimized Qwen Vision sidecar path now publishes its encoder
 before opening and validating the GGUF reader, so a failed load retains the
-partial owner for checked close. Format-only keeps its legacy reader path;
+partial owner for checked close. The optimized sidecar metadata, 334 tensor
+descriptor shapes/types and mapping bounds are now checked by the C17 core;
+its HIP path only opens the retained reader and consumes accepted weights. Format-only keeps its legacy reader path;
 neither path has vision model-quality or GPU-fault qualification yet.
 Qwen Reset/Sync/Evaluate and their prefix/chunk/host-publication sequence now
 run in C17 with the original selected reset/MTP/forward leaves. Decode/batch and

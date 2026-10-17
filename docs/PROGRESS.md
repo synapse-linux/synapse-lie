@@ -19790,3 +19790,17 @@ and the failed first compile and format-only selection are preserved in the
 [Vision construction receipt](development/validation/refactor-qwen-vision-retained-construction-2026-10-17.json).
 No original Vision inference, quality, GPU fault or performance gate ran;
 phase E remains open.
+
+### Phase E: C17 Qwen Vision sidecar catalog validation (October17)
+
+The optimized Vision encoder now calls the core C17 sidecar validator using
+the already opened, retained GGUF reader. The metadata acceptance order, 334
+required tensor names, shapes and GGML storage types, optional F16/Q8 weight
+decode allowance, mapping bounds and existing errors are preserved. A synthetic
+334-descriptor fixture checks accepted widths and representative failures; the
+existing retained-sidecar test checks the actual GGUF failure path. The
+format-only provider keeps its legacy validator. No numerical kernel, upload,
+sidecar search order or Vision inference behavior is intentionally changed.
+This advances 6.3; Vision Prepare, original-model qualification, provider
+retirement and phase E closure remain open. Validation is recorded in
+[the sidecar receipt](development/validation/refactor-qwen-vision-sidecar-2026-10-17.json).

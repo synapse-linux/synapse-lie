@@ -1164,6 +1164,11 @@ focused checks, original-model qualification and merge status remain distinct.
   test cover this host boundary. Format-only still uses its legacy reader;
   vision inference, GPU failure and source retirement remain open. See the
   [Vision construction receipt](validation/refactor-qwen-vision-retained-construction-2026-10-17.json).
+  The optimized Vision sidecar catalog contract now has a C17 validator over
+  the retained GGUF reader, preserving its 334 tensor rules and failure order.
+  Format-only continues the legacy path; Vision Prepare, original-model and
+  GPU qualification remain open. See the
+  [sidecar receipt](validation/refactor-qwen-vision-sidecar-2026-10-17.json).
   Remaining: follow actual state/template/sampling/vision callers, not just
   header names. Reconcile family codecs with 5.1, image ownership with 5.3 and
   token/template coverage with 6.1. Remove a fallback only after the replacement
