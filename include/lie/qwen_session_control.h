@@ -45,6 +45,16 @@ lie_status lie_qwen_session_sync(lie_qwen_session_host *,
     const lie_qwen_session_execution *, const int32_t *, size_t, lie_error *);
 lie_status lie_qwen_session_evaluate(lie_qwen_session_host *,
     const lie_qwen_session_execution *, int32_t, lie_error *);
+/* One decode cycle. Prepare decides whether the request has work after the
+ * anchor/stop checks. Forward and finish remain nonthrowing provider leaves;
+ * a leaf failure leaves the host invalid for explicit Sync recovery. */
+typedef struct {
+    lie_status (*prepare)(void *, bool *has_work, lie_error *);
+    lie_status (*forward)(void *, lie_error *);
+    lie_status (*finish)(void *, lie_error *);
+} lie_qwen_session_decode_operations;
+lie_status lie_qwen_session_decode(lie_qwen_session_host *,
+    const lie_qwen_session_decode_operations *, void *, lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

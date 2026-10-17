@@ -18,5 +18,8 @@ target_link_libraries(test-qwen-session-control PRIVATE lie_qwen_session_control
 target_link_options(test-qwen-session-control PRIVATE -Wl,--wrap=malloc)
 add_test(NAME C17-qwen-session-control-original-oracle COMMAND test-qwen-session-control)
 set_tests_properties(C17-qwen-session-control-original-oracle PROPERTIES TIMEOUT 90)
+add_executable(test-qwen-decode-cycle tests/test_qwen_decode_cycle.c)
+target_link_libraries(test-qwen-decode-cycle PRIVATE lie_qwen_session_control)
+add_test(NAME C17-qwen-decode-cycle-validity COMMAND test-qwen-decode-cycle)
 unset(lie_session_control_fixture)
 unset(lie_session_control_result)

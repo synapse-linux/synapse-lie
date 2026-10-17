@@ -98,6 +98,27 @@ lie_status lie_qwen_session_evaluate(lie_qwen_session_host *host,
     host->valid = status == LIE_OK;
     return status;
 }
+lie_status lie_qwen_session_decode(lie_qwen_session_host *host,
+    const lie_qwen_session_decode_operations *ops, void *context,
+    lie_error *error) {
+    if (!host || !host->valid)
+        return fail(error, "session needs a successful Sync after a failed operation");
+    if (!ops || !ops->prepare || !ops->forward || !ops->finish)
+        return fail(error, "Invalid Qwen decode binding");
+    host->valid = false;
+    bool has_work = false;
+    lie_status status = ops->prepare(context, &has_work, error);
+    if (status != LIE_OK) return status;
+    if (!has_work) {
+        host->valid = true;
+        return LIE_OK;
+    }
+    status = ops->forward(context, error);
+    if (status != LIE_OK) return status;
+    status = ops->finish(context, error);
+    host->valid = status == LIE_OK;
+    return status;
+}
 lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
     const lie_qwen_session_control_operations *ops, void *reset_context,
     const uint8_t *incoming, size_t incoming_bytes,

@@ -19964,6 +19964,18 @@ Original-image inference, device failure recovery and the final Model/Session
 ownership transfer remain open under phase E. The validation and limitations
 are in the [binding receipt](development/validation/refactor-qwen-vision-binding-2026-10-17.json).
 
+### Phase E: C17 Qwen single-request decode cycle (October17)
+
+The selected `DecodeStep` now calls the same C17 session controller used by
+Sync/Evaluate for prepare, forward and finish ordering and for publishing host
+validity. Its existing sampling, MTP verification, rollback and HIP forward
+implementations remain provider leaves. Host-only tests cover no-work and each
+failure boundary, including ASan/UBSan; the existing Sync/Evaluate oracle stays
+green. This moves one live control path toward the owned session root without
+changing numerical algorithms. Original-model output, GPU faults, historical
+performance and full Model/Session ownership remain phase-E gates. See the
+[decode-cycle receipt](development/validation/refactor-qwen-decode-cycle-2026-10-17.json).
+
 ### Phase E: C17 Qwen Vision sidecar catalog validation (October17)
 
 The optimized Vision encoder now calls the core C17 sidecar validator using

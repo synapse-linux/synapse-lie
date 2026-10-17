@@ -1166,7 +1166,14 @@ focused checks, original-model qualification and merge status remain distinct.
   allocation/recovery comparisons;28 focused CPU/28 sanitizer tests and four
   Qwen/GLM products pass. Source audit preserves every other engine body,
   540 provider files and147 HIP/GLM files. This closes these control methods,
-  not Decode/batch, complete lifecycle/forward ownership or E.
+  not complete Decode/batch, lifecycle/forward ownership or E. The selected
+  single-request `DecodeStep` now also delegates prepare/forward/finish order
+  and host validity publication to this C17 controller. Sampling, MTP
+  verification, rollback and HIP forward remain the existing C++ leaves;
+  batched decode has its separate C17 round controller. The decode-cycle
+  [receipt](validation/refactor-qwen-decode-cycle-2026-10-17.json) records
+  host failure-path tests and selected product checks; it does not qualify
+  original-model output or close 6.2.
   Source-composition continuation: the format-only Session's legacy fields now
   bind through the state bridge's compile-time projection, and a separate
   manifest supplies its missing C17 n-gram retirement declarations. The
