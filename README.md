@@ -15,6 +15,8 @@ selected by default in new ICU/native-chat configurations. The original-model
 text/tool-history, reasoning-close and MTP comparison preserves bench/server
 IDs and finish behavior. Vision preparation and private Gufo Model/Session
 ownership remain transitional; this is not complete Gufo retirement.
+The selected vision image path uses C17 for EXIF orientation parsing and RGB8
+orientation while the pinned provider still decodes PNG/JPEG pixels.
 The selected Qwen model's load-stage order and first-error stop now belong to
 C17; the reader, vision, tokenizer and GPU operations still use provider leaves.
 Phase E is transferring Qwen numerical boundaries without changing their

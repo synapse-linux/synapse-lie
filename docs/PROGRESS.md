@@ -19649,3 +19649,21 @@ Both failures and corrected hashes are in the
 These are CPU and build checks, not original-weight image inference or a
 performance claim.
 Phase E and its GPU, model-quality and provider-retirement gates remain open.
+
+### Phase E: C17 EXIF and RGB8 image orientation (October17)
+
+The selected Qwen PNG/JPEG image path now calls a C17 owner for bounded EXIF
+orientation parsing and all eight RGB8 transforms. The wrapper keeps the
+pinned provider's pixel decoders; source comparisons against the preceding
+optimized and format-only recipes change only `src/core/image.cpp`. CPU tests
+exercise both metadata carriers, both TIFF byte orders, malformed lengths,
+overlap/refusal behavior, and selected-versus-pristine Gufo decoding for all
+eight orientations on real PNG/JPEG images. The optimized bench/server product
+and five focused CTests pass; the format-only provider and bench/server product
+also build with the same five focused tests passing. The three affected CTests
+pass under ASan/UBSan with leak detection disabled for this environment. The
+exact artifacts and hashes are in the
+[orientation preparation receipt](development/validation/refactor-vision-orientation-preparation-2026-10-17.json).
+This is an ownership and source-composition increment;
+full PNG/JPEG pixel decode, Vision Prepare, model/session retirement and GPU
+image qualification remain open under phase E.

@@ -1229,6 +1229,11 @@ focused checks, original-model qualification and merge status remain distinct.
   image decode and final template binding remain open under6.3. The selected
   vision token call uses the one-pass C17 tokenizer with text/image prompt
   parity against the pinned provider; full image inference remains unqualified.
+  The selected PNG/JPEG decoder also delegates bounded EXIF orientation reads
+  and packed RGB8 orientation to C17. Eight transforms and both metadata
+  carriers agree with the pristine pinned decoder in CPU tests. Gufo still
+  owns PNG/JPEG pixel decode and the remaining Vision Prepare algorithm; this
+  is a 6.3 increment, not closure or a performance result.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-decode
   ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.

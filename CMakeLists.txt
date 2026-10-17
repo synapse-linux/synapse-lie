@@ -655,6 +655,9 @@ if(BUILD_TESTING)
   add_executable(test-qwen-vision-identity tests/test_qwen_vision_identity.c)
   target_link_libraries(test-qwen-vision-identity PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-vision-original-prefix-identity COMMAND test-qwen-vision-identity)
+  add_executable(test-vision-image-orientation tests/test_vision_image_orientation.c)
+  target_link_libraries(test-vision-image-orientation PRIVATE lie_qwen_matrix)
+  add_test(NAME vision-image-original-exif-orientation COMMAND test-vision-image-orientation)
   add_executable(test-mmq-policy tests/test_mmq_policy.cpp)
   target_compile_features(test-mmq-policy PRIVATE cxx_std_20)
   target_link_libraries(test-mmq-policy PRIVATE lie_qwen_matrix)
@@ -3745,6 +3748,36 @@ if(BUILD_TESTING)
         "${CMAKE_CURRENT_BINARY_DIR}/qwen-tokenizer-fixtures/qwen35.gguf"
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/qwen-vision-32px.png")
       set_tests_properties(qwen-vision-owned-tokenizer-parity PROPERTIES DEPENDS c17-qwen-tokenizer TIMEOUT 60)
+    endif()
+    if(LIE_GUFO_STATE_ACCESS AND LIE_VISION)
+      set(lie_pristine_image "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb/src/core/image.cpp")
+      file(SHA256 "${lie_pristine_image}" lie_pristine_image_hash)
+      if(NOT lie_pristine_image_hash STREQUAL "48a5ae73cc67e949a801b130db3dcf85968df79480814a400df2119260fde7d7")
+        message(FATAL_ERROR "Vision orientation oracle requires the pinned original Gufo image decoder")
+      endif()
+      find_package(ZLIB REQUIRED)
+      add_executable(test-vision-orientation-oracle
+        tests/test_vision_orientation_oracle.cpp "${lie_pristine_image}")
+      target_compile_features(test-vision-orientation-oracle PRIVATE cxx_std_20)
+      target_compile_options(test-vision-orientation-oracle PRIVATE -UNDEBUG)
+      target_include_directories(test-vision-orientation-oracle PRIVATE include
+        "${CMAKE_CURRENT_SOURCE_DIR}/.deps/gufo-f783fedb")
+      target_link_libraries(test-vision-orientation-oracle PRIVATE
+        lie_qwen_matrix PNG::PNG JPEG::JPEG ZLIB::ZLIB PkgConfig::CURL)
+      add_test(NAME vision-image-pristine-orientation-oracle COMMAND test-vision-orientation-oracle
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/qwen-vision-orientation-base.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/qwen-vision-orientation-base.jpg")
+      set_tests_properties(vision-image-pristine-orientation-oracle PROPERTIES TIMEOUT 60)
+      add_executable(test-vision-orientation-selected tests/test_vision_orientation_oracle.cpp)
+      target_compile_features(test-vision-orientation-selected PRIVATE cxx_std_20)
+      target_compile_options(test-vision-orientation-selected PRIVATE -UNDEBUG)
+      target_include_directories(test-vision-orientation-selected PRIVATE include "${GUFO_SOURCE}")
+      target_link_libraries(test-vision-orientation-selected PRIVATE
+        lie_gufo ZLIB::ZLIB PkgConfig::JSON OpenSSL::Crypto m)
+      add_test(NAME vision-image-selected-orientation COMMAND test-vision-orientation-selected
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/qwen-vision-orientation-base.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures/qwen-vision-orientation-base.jpg")
+      set_tests_properties(vision-image-selected-orientation PROPERTIES TIMEOUT 60)
     endif()
   endif()
   enable_language(CXX)

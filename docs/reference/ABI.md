@@ -1650,6 +1650,11 @@ earlier callers must rebuild.
 New capability structures have ABI 1 and an exact struct size;
 upstream model types stay inside the provider adapter. This is CPU-contract
 validation and provider linking, not original-weight qualification.
+The additive `lie/vision_image_orientation.h` functions read bounded EXIF
+orientation metadata and transform packed RGB8 into a distinct caller buffer.
+They introduce no request, capability or executor ABI version change. The
+selected Qwen image path calls them through the pinned provider bridge; the
+PNG/JPEG pixel decoder remains transitional.
 
 
 ## Additive state components
