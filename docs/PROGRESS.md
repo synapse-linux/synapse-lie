@@ -2,6 +2,24 @@
 
 # Development progress
 
+## October 18 — E07.V3 selected/OFF linked products
+
+The [E07.V3 receipt](development/validation/refactor-e07-v3-linked-products-2026-10-18.json)
+records four GPU-masked product profiles: Qwen selected and format-only,
+GLM selected and OFF. Bench and server compile and link in each profile;
+eight `--build-info` calls exit 0, and each pair reports one matching build ID.
+The rebuilt Qwen provider archives and source identities are hash-verified.
+No original-weight request, GPU execution, numerical parity or PP/TG claim
+follows from these checks.
+
+A one-line C17 Vision fix initializes the empty native-layout staging array;
+the focused layout test passes normally and under ASan/UBSan. Product
+provenance correctly rejected earlier provider receipts after that source
+change, so the selected and format-only providers were rebuilt. The cache-OFF
+comparison remains open in E09.1: selected optimized source composition fails
+an exact-edit dependency, while format-only cache-OFF source composes but its
+product fails private provider access. E07.V4 is next; phase E remains open.
+
 ## October 17 — E07.V2 dispatch and source contracts
 
 The [E07.V2 receipt](development/validation/refactor-e07-v2-dispatch-errors-2026-10-17.json)
