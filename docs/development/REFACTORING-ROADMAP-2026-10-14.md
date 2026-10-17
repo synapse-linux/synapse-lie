@@ -137,6 +137,19 @@ or its original-model acceptance gate is open.
   - [ ] **E06c — Facade retirement and parity:** remove the selected provider
     decision facade only after full supported grammar/tool/MTP paths have
     matching errors, history, RNG and output IDs in original-model evidence.
+    The [source call-chain audit](E06C-SAMPLER-FACADE-AUDIT-2026-10-17.md)
+    identifies the complete selected boundary and the generic residual caller
+    that must remain available.
+    - [x] Trace the selected sequence, Qwen decode/batch, MTP and observer
+      dependencies; distinguish generic Gufo speculative callers.
+    - [ ] Replace the selected provider sampler type with a LIE-owned request
+      adapter over the C17 state, keeping only immutable and numerical loans.
+    - [ ] Rebind Qwen decode/MTP signatures, batch draw snapshots, bench/server
+      sequence ownership and observer without changing the OFF path.
+    - [ ] Pass focused grammar/tool/AR/MTP host, lifetime and sanitizer checks,
+      pinned source-bound HIP and linked bench/server checks.
+    - [ ] Prove original-model error/history/RNG/output-ID parity in E11 and
+      record the E06c acceptance receipt before checking this parent.
 - [ ] **E07 — Engine selection and numerical leaves:** reconcile tensor type,
   selected variant and reached launcher for Qwen and GLM; own the remaining
   5a.2 HIP/CUDA dispatches without changing algorithms, precision or reduction.
@@ -160,7 +173,7 @@ or its original-model acceptance gate is open.
   complete; record PP/TG and any regression. The user owns the merge to
   `develop` after acceptance.
 
-**Next serial block: E06c.** E01–E05, E06a and E06b are closed only within
+**Next serial block: E06c selected sampler replacement.** E01–E05, E06a and E06b are closed only within
 the bounded source/host claims above. E06 as a whole and E07–E13 remain open. A
 checked block needs its linked receipt; a successful build or CPU fixture does
 not substitute for the original-model and phase-end checks in E11/E13. Do not

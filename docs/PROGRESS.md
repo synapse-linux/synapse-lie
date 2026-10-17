@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 17 — E06c sampler facade boundary pinned
+
+The selected sampler's C17 state is still exposed through a provider C++ type
+held by `lie_sequence` and passed through Qwen decode, MTP and batch APIs.
+The [E06c call-chain audit](development/E06C-SAMPLER-FACADE-AUDIT-2026-10-17.md)
+records every selected replacement boundary and the separate generic Gufo
+speculative residual caller that must remain intact. The roadmap now requires
+the selected type replacement, host parity and original-model parity as
+separate unchecked steps. This audit does not close E06c or claim a test run.
+
 ## October 17 — selected Qwen MTP proposal entry checks in C17
 
 The reached Qwen MTP entry now asks C17 to validate candidate count before
