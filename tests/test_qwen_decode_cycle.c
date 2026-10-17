@@ -168,6 +168,28 @@ static void pending_chain_cases(void) {
     assert(chain.count == 1 && ((int32_t *)chain.data)[0] == 13);
     lie_session_buffer_release(&chain);
 }
+static void pending_state_cases(void) {
+    lie_qwen_pending_decode_state pending = {0};
+    lie_qwen_pending_begin_plain(&pending, 9);
+    assert(pending.base == 9 && !pending.speculative &&
+        !lie_qwen_pending_more(&pending, 0));
+    lie_qwen_pending_capture_rng(&pending, UINT64_C(0x12345678));
+    assert(pending.draft_rng == UINT64_C(0x12345678));
+    lie_qwen_pending_begin_speculative(&pending, 12, 4, 17, true, false);
+    assert(pending.base == 12 && pending.width == 4 &&
+        pending.speculative && pending.sampled &&
+        !pending.gpu_greedy && !pending.gpu_verification &&
+        pending.draft == 17 &&
+        pending.draft_rng == UINT64_C(0x12345678));
+    assert(lie_qwen_pending_more(&pending, 1));
+    assert(!lie_qwen_pending_more(&pending, 4));
+    lie_qwen_pending_set_draft(&pending, 19);
+    assert(pending.draft == 19);
+    lie_qwen_pending_decode_state greedy = {0};
+    lie_qwen_pending_begin_speculative(&greedy, 0, 2, 3, false, true);
+    assert(greedy.gpu_greedy && greedy.gpu_verification &&
+        !greedy.sampled && greedy.draft_rng == 0);
+}
 static void batch_evaluate_publish_cases(void) {
     lie_qwen_session_host host;
     lie_qwen_session_host_init(&host);
@@ -484,6 +506,7 @@ int main(void) {
     commit_cases();
     draft_replay_cases();
     pending_chain_cases();
+    pending_state_cases();
     batch_evaluate_publish_cases();
     snapshot_restore_commit_cases();
     prepare_cases();

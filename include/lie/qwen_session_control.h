@@ -185,6 +185,27 @@ lie_status lie_qwen_pending_chain_begin(lie_session_buffer *, int32_t anchor,
     lie_error *);
 lie_status lie_qwen_pending_chain_append(lie_session_buffer *, int32_t draft,
     lie_error *);
+/* Per-request scalar pending state accompanies the C17-owned token chain.
+ * Capture the one proposal RNG word at its original point before the provider
+ * constructs its borrowed draft sampler. BEGIN follows the unchanged chain
+ * allocation and publishes the same fields in their original order. The
+ * provider still owns proposal sampling and device-forward leaves. */
+typedef struct {
+    uint32_t base;
+    bool speculative, sampled, gpu_greedy, gpu_verification;
+    size_t width;
+    uint64_t draft_rng;
+    int32_t draft;
+} lie_qwen_pending_decode_state;
+void lie_qwen_pending_capture_rng(lie_qwen_pending_decode_state *, uint64_t);
+void lie_qwen_pending_begin_plain(lie_qwen_pending_decode_state *,
+    uint32_t base);
+void lie_qwen_pending_begin_speculative(lie_qwen_pending_decode_state *,
+    uint32_t base, size_t width, int32_t draft, bool sampled,
+    bool gpu_greedy);
+void lie_qwen_pending_set_draft(lie_qwen_pending_decode_state *, int32_t);
+bool lie_qwen_pending_more(const lie_qwen_pending_decode_state *,
+    size_t chain_count);
 /* Publish one selected batch-Evaluate token after its forward/logit selection.
  * The original batch path keeps the immediately previous position as its
  * hidden base. The outer batch finalizer owns validity and retry; allocation

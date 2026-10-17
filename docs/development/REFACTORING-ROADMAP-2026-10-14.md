@@ -954,6 +954,12 @@ focused checks, original-model qualification and merge status remain distinct.
   and sampled leaves. Normal/sanitizer and linked-client checks pass, while
   original-model batch parity and active forward ownership remain open. See the
   [completion receipt](validation/refactor-qwen-batch-completion-2026-10-17.json).
+  The selected pending decode now groups its scalar base, width, mode, draft
+  token and proposal RNG in C17 beside the owned chain. C17 checks remaining
+  speculative rounds; proposal vectors, draft sampler and numerical leaves
+  remain borrowed C++ work. Normal/sanitizer and linked-client checks pass,
+  while original-model speculative parity and Session retirement remain open.
+  See the [pending-state receipt](validation/refactor-qwen-pending-state-2026-10-17.json).
   The October17 C17 `lie_model_root` now owns the count of published Qwen
   model/sequence/vision-prompt loans and the last-close/retry decision. Normal
   and ASan/UBSan construction/retirement fixtures pass; selected optimized and

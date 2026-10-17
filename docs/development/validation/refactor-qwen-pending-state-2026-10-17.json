@@ -1,0 +1,30 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.2",
+  "scope": "Selected Qwen per-request pending decode scalar state and round-width decision",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-pending-state-owned-edits.json",
+  "source_recipe_sha256": "f5b6d384cec8259c7f81274620b70b38172ccd5500f3edcd6ae4f1036fe04842",
+  "selected_engine_sha256": "bef9ea3ff27e5c74ba35e030dd1ce32ae2dd0ebe0a46a9cdb839022952129fbe",
+  "provider_build_receipt": "evidence/ref-e-pending-state-r186-20261017/result.json",
+  "provider_build_receipt_sha256": "51377d02bf180e45f7176578532a3b3fa35f718ff487c272968e57ab2126739d",
+  "checks": [
+    {"name": "focused C17 host build and decode-cycle test", "result": "pass", "exit_code": 0},
+    {"name": "focused ASan/UBSan host build and decode-cycle test with LSAN disabled for ptrace", "result": "pass", "exit_code": 0},
+    {"name": "pinned provider source-bound build", "result": "pass", "exit_code": 0},
+    {"name": "linked bench/server and focused tests build", "result": "pass", "exit_code": 0},
+    {"name": "linked batch-policy, session-control and decode-cycle tests", "result": "3/3 pass", "exit_code": 0},
+    {"name": "GPU-masked bench build-info", "result": "pass; reports delegated pinned engine", "exit_code": 0},
+    {"name": "git diff --check", "result": "pass", "exit_code": 0}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "C++ proposal vector, draft sampler and candidate-logit sidecar",
+    "isolated and batched numerical forward ownership",
+    "outer provider Model and Session retirement",
+    "original-model speculative decode and cancellation parity"
+  ]
+}

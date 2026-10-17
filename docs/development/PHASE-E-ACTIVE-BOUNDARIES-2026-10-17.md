@@ -49,6 +49,13 @@ empty decode chain, logit selection and finish. The provider lends numerical
 selection, sampled finish and the existing per-row error strings. Source-bound
 and linked-client checks pass; original-model batch parity and the numerical
 forward remain open.
+The selected r186 pending-decode slice groups base, width, mode flags, draft
+token and proposal RNG in one C17 value alongside the already C17-owned chain.
+The RNG word is captured at its original point before borrowed sampler setup;
+C17 now decides whether another speculative head/body round is needed. The
+provider still owns the proposal vector, draft sampler, candidate logits and
+numerical forward. Host/sanitizer and linked-client checks pass; original-model
+speculative parity and outer Session retirement remain open.
 
 The remaining sampling boundary is the **selected sampling decision cycle**.
 The mutable request state, reporting-logit adjustment and full-row sample

@@ -354,6 +354,34 @@ lie_status lie_qwen_pending_chain_append(lie_session_buffer *chain,
         return fail(error, "Invalid Qwen pending chain binding");
     return lie_session_buffer_append(chain, &draft, 1);
 }
+void lie_qwen_pending_capture_rng(lie_qwen_pending_decode_state *state,
+    uint64_t word) {
+    if (state) state->draft_rng = word;
+}
+void lie_qwen_pending_begin_plain(lie_qwen_pending_decode_state *state,
+    uint32_t base) {
+    if (state) state->base = base;
+}
+void lie_qwen_pending_begin_speculative(lie_qwen_pending_decode_state *state,
+    uint32_t base, size_t width, int32_t draft, bool sampled,
+    bool gpu_greedy) {
+    if (!state) return;
+    state->draft = draft;
+    state->width = width;
+    state->base = base;
+    state->speculative = true;
+    state->sampled = sampled;
+    state->gpu_greedy = gpu_greedy;
+    state->gpu_verification = gpu_greedy;
+}
+void lie_qwen_pending_set_draft(lie_qwen_pending_decode_state *state,
+    int32_t draft) {
+    if (state) state->draft = draft;
+}
+bool lie_qwen_pending_more(const lie_qwen_pending_decode_state *state,
+    size_t chain_count) {
+    return state && state->speculative && chain_count < state->width;
+}
 lie_status lie_qwen_batch_evaluate_publish(lie_qwen_session_host *host,
     int32_t token, lie_error *error) {
     if (!host || host->tokens.type != LIE_SESSION_STORAGE_I32 ||

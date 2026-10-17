@@ -20433,3 +20433,15 @@ product tests pass. No GPU inference or performance run was made. The active
 forward, pending proposal sidecar and outer Model/Session remain open under
 6.2. The [completion receipt](development/validation/refactor-qwen-batch-completion-2026-10-17.json)
 records the source and verification scope.
+
+### Phase E: C17 Qwen pending decode state (October17)
+
+The selected Qwen pending decode now stores base, width, mode flags, draft
+token and proposal RNG in one C17 value beside its C17 token chain. The
+provider continues to lend proposals, sampler and numerical device operations;
+RNG consumption and the draft/body order stay unchanged. Focused normal and
+ASan/UBSan host tests, source-bound provider compilation, linked bench/server
+and product tests pass. No GPU inference or performance run was made. Original
+speculative parity and the outer Model/Session remain open under 6.2. The
+[pending-state receipt](development/validation/refactor-qwen-pending-state-2026-10-17.json)
+records source hashes, checks and limits.
