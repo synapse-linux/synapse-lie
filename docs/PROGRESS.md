@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 18 — Phase E checklist reconciled
+
+The [phase E checklist](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
+now identifies E08.V as the sole active block, with separate open checks for
+linked lifecycle coverage, focused normal/sanitizer tests and its receipt.
+E08.1a–c and E08.2 stay checked only within their recorded host scope;
+E06/E07 original-model acceptance, the E08 parent and E09–E13 remain open.
+The stale current-position text was corrected. This documentation update ran
+no GPU workload or performance benchmark and closes no additional block.
+
 ## October 18 — E08.2 model fault and close retry policy
 
 The [E08.2 receipt](development/validation/refactor-e08-2-model-fault-retry-2026-10-18.json)
