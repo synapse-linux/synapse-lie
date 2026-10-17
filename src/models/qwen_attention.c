@@ -24,6 +24,10 @@ lie_qwen_attention_host_route lie_qwen_attention_host_route_make(
     }
     return route;
 }
+bool lie_qwen_attention_sparse_admit(uint64_t end,uint32_t ratio,
+        uint32_t token_budget,lie_qwen_attention_sparse_mode mode) {
+    return (mode==LIE_QWEN_ATTENTION_DRAFT||ratio>0)&&end>token_budget;
+}
 static bool span(uint64_t rows,uint64_t columns,size_t bytes) {
     return !columns||rows<=SIZE_MAX/bytes/columns;
 }

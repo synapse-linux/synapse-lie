@@ -781,6 +781,10 @@ if(BUILD_TESTING)
     target_link_libraries(test-qwen-attention-plan-${long_workspace} PRIVATE lie_qwen_matrix)
     add_test(NAME qwen-attention-original-launches-${long_workspace} COMMAND test-qwen-attention-plan-${long_workspace})
   endforeach()
+  add_executable(test-qwen-attention-sparse tests/test_qwen_attention_sparse.cpp)
+  target_compile_features(test-qwen-attention-sparse PRIVATE cxx_std_20)
+  target_link_libraries(test-qwen-attention-sparse PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-attention-original-sparse-admission COMMAND test-qwen-attention-sparse)
   add_executable(test-qwen-gated-dense-route tests/test_qwen_gated_dense_route.cpp)
   target_compile_features(test-qwen-gated-dense-route PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-gated-dense-route PRIVATE lie_qwen_matrix)
@@ -1588,6 +1592,10 @@ if(BUILD_TESTING)
   add_test(NAME qwen-attention-host-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_host_recipe.cmake)
   set_tests_properties(qwen-attention-host-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-attention-sparse-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_sparse_recipe.cmake)
+  set_tests_properties(qwen-attention-sparse-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-q2-optimized-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}

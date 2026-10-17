@@ -1,0 +1,32 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Centralize selected trunk/batch/draft sparse attention admission in C17 while retaining each caller end-position arithmetic and the original mask/kernel order.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool sparse = c.compress_ratio > 0 && start_pos + n > c.indexer_top_k;",
+      "new": "  const bool sparse = lie_qwen_attention_sparse_admit(\n      start_pos + n, c.compress_ratio, c.indexer_top_k,\n      LIE_QWEN_ATTENTION_TRUNK);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool sparse = pos + n > c.indexer_top_k;",
+      "new": "  const bool sparse = lie_qwen_attention_sparse_admit(\n      pos + n, c.compress_ratio, c.indexer_top_k,\n      LIE_QWEN_ATTENTION_DRAFT);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                 pos + n > c.indexer_top_k, error_msg, last_only, false,",
+      "new": "                 lie_qwen_attention_sparse_admit(\n                     pos + n, c.compress_ratio, c.indexer_top_k,\n                     LIE_QWEN_ATTENTION_DRAFT),\n                 error_msg, last_only, false,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "#include \"lie/hip_gpu_resources.hpp\"",
+      "new": "#include \"lie/hip_gpu_resources.hpp\"\n#include \"lie/qwen_attention.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    sparse[i] = c.compress_ratio > 0 && end > c.indexer_top_k;",
+      "new": "    sparse[i] = lie_qwen_attention_sparse_admit(\n        end, c.compress_ratio, c.indexer_top_k, LIE_QWEN_ATTENTION_TRUNK);"
+    }
+  ]
+}

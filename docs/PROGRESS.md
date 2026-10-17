@@ -2,6 +2,21 @@
 
 # Development progress
 
+## October 17 — E07 selected Qwen sparse-admission host policy
+
+The selected AR, MTP and decode-batch attention callers now use one C17
+sparse-admission predicate. Callers retain their original end-position
+arithmetic, ratio guards and surrounding mask/kernel order; the format-only
+source is unchanged. The [receipt](development/validation/refactor-e07-qwen-sparse-admission-2026-10-17.json)
+records 1,440 differential assertions in normal and ASan/UBSan builds, exact
+selected/format-only source contracts, fresh GPU-masked provider archives,
+linked bench/server products and matching build IDs. An initial product CTest
+ran before two existing test executables were built; its failure was retained,
+the targets were built, and the three focused tests passed in both products.
+No model inference, GPU execution or throughput measurement ran. E07 remains
+open for other attention/indexer choices, HC/recurrent and GLM dispatch,
+consolidated source/OFF verification and E11 original-model acceptance.
+
 ## October 17 — E07 selected Qwen attention mask and host dispatch
 
 The selected attention caller now gets its sparse-mask bounds and WMMA/scalar

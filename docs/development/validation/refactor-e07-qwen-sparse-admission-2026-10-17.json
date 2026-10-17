@@ -1,0 +1,103 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07.QA1 selected Qwen sparse attention admission",
+  "source_snapshot_commit": "5130a602",
+  "scope": "Selected AR, MTP and batch sparse-attention admission uses C17. Callers retain their original uint32_t or size_t end-position arithmetic, distinct draft ratio guard, mask and HIP call order; format-only source stays unchanged. No model inference or GPU execution.",
+  "source_sha256": {
+    "CMakeLists.txt": "6b679313a1ec3d35df4181a8e577f1fdaa03d4aeda8fa0327da193b4ca8e0d98",
+    "cmake/provider/Source.cmake": "cbea374d0515804ba20739d46cea9566596dc6209ff178c31ae2eecda7ddc21b",
+    "include/lie/qwen_attention.h": "ec396610c59b8e4c69feb08075e00319c5c7c7e3624cbdce873748f039bf2740",
+    "src/models/qwen_attention.c": "67fd462275df7b8598853c5fe0408387455f73a0eb6b86805daf11580c2cc5f6",
+    "adapters/gufo-state/qwen-attention-sparse-admission-owned-edits.json": "1095acb76d87eb91f1278111767805cad9116907ec3a8fef4a2e7353ff1788df",
+    "tests/test_qwen_attention_sparse.cpp": "448e4fbbca0214e966236c65561f058d748cfd0aedac7325afe34dd9c44f3dea",
+    "tests/qwen_attention_sparse_recipe.cmake": "abc763562d56f3ce2b2917779f242adc43cc8e5bda7c618b11460fb616ebba65"
+  },
+  "selected": {
+    "provider_build": "build/ref-e07-qwen-sparse-host-r1-20261017",
+    "provider_receipt_sha256": "d6aa538bc9755e1c5c4846d595eacd305286954f993b20b5fa889bddc3d58fe3",
+    "provider_library_hashes_verified": 3,
+    "executor_cpp_sha256": "76e63254a0c027e4c5ab74a059715798700c26bbf9fead33d14eae0f3d35655a",
+    "batch_cpp_sha256": "4007f6e810f065fcc8f9baeb7f7da2166933724e6b714fac875bd79db73cdd57",
+    "sparse_admission_calls": 4,
+    "product_build": "build/ref-e07-qwen-sparse-product-r1-20261017",
+    "cmake_cache_sha256": "f9b51b945e8e86e838400ec2aa41c4fbec3751b972c13ca2f1c97a835d605c7a",
+    "bench_sha256": "25e047fde6cec876573c7dc9366e1f81708610961c478c8c22232cc3ae3fdeb5",
+    "server_sha256": "03e352ff74c0769f4db875dba4900a40c13dac0b598d4dc017c20e8ed973a74d",
+    "build_id": "qwen-e07-sparse-host-r1"
+  },
+  "format_only": {
+    "provider_build": "build/ref-e07-qwen-sparse-format-r1-20261017",
+    "provider_receipt_sha256": "12073a33448254a37bf92a6e9babfa6d824fa0770014834d03bd8986f3ff273d",
+    "provider_library_hashes_verified": 3,
+    "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+    "batch_cpp_sha256": "5e447c87ea79c3a652c2ac854dc6bbd6dc66da453120a63c30aebf62ccc7d5b5",
+    "sparse_admission_calls": 0,
+    "product_build": "build/ref-e07-qwen-sparse-format-product-r1-20261017",
+    "cmake_cache_sha256": "ece5d601c9acdfbfabeee1a4c442a2ca51c65816628dc598c10cd612ff491c86",
+    "bench_sha256": "520a9706ff63be85e9de6eec99ec6806186d1655ea364142c9bccec6367ab9f6",
+    "server_sha256": "95375d31e9c5684905d7be6ded56d2efb8da66dce680596410c4dfcc78934173",
+    "build_id": "qwen-e07-sparse-format-r1"
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_attention_sparse_recipe.cmake",
+      "exit_code": 0,
+      "finding": "3 selected executor and 1 selected batch calls; format-only 0"
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-attention-original-sparse-admission",
+      "exit_code": 0,
+      "original_input_combinations": 480,
+      "differential_assertions_per_run": 1440,
+      "sanitizer_environment": "ASAN_OPTIONS=detect_leaks=0 because LeakSanitizer fails under ptrace in this environment"
+    },
+    {
+      "command": "GPU-masked canonical selected and format-only provider builds",
+      "exit_code": 0,
+      "libraries_hash_verified_each": 3
+    },
+    {
+      "command": "GPU-masked selected and format-only bench/server product builds",
+      "exit_code": 0
+    },
+    {
+      "command": "selected and format-only linked-product sparse and attention plan CTests",
+      "exit_code": 0,
+      "passed": 6
+    },
+    {
+      "command": "four bench/server --build-info calls",
+      "exit_code": 0,
+      "matching_build_id_within_each_pair": true
+    },
+    {
+      "command": "previous qwen_attention_recipe.cmake, qwen_attention_host_recipe.cmake and qwen_expert_host_recipe.cmake source contracts",
+      "exit_code": 0,
+      "passed": 3
+    }
+  ],
+  "retained_failures": [
+    {
+      "command": "initial linked-product CTest for sparse and attention plans",
+      "exit_code": 8,
+      "cause": "two existing attention-plan test executables were not included in the first build target list",
+      "resolution": "built test-qwen-attention-plan-0/1 in both products and reran all three focused tests with exit 0",
+      "logs": [
+        "evidence/ref-e07-qwen-sparse-qa1-20261017/selected-initial-ctest-failure.log",
+        "evidence/ref-e07-qwen-sparse-qa1-20261017/format-initial-ctest-failure.log"
+      ]
+    }
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E07.QA2 remaining Qwen attention/indexer host audit",
+    "E07 Qwen HC/recurrent host choices",
+    "E07 GLM remaining host dispatch",
+    "E07 consolidated source/OFF check",
+    "E11 original-model dispatch and parity",
+    "E13 historical Q2 curve"
+  ]
+}

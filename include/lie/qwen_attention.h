@@ -32,6 +32,15 @@ typedef struct {
 lie_qwen_attention_host_route lie_qwen_attention_host_route_make(
     uint32_t rows, uint32_t max_context, uint32_t ratio,
     bool prefill, bool sparse, bool last_only);
+/* The caller computes its existing end position before entering this shared
+ * decision: AR/MTP use uint32_t arithmetic, while batch uses size_t. Draft
+ * admission intentionally has no ratio guard, matching the original path. */
+typedef enum {
+    LIE_QWEN_ATTENTION_TRUNK = 0,
+    LIE_QWEN_ATTENTION_DRAFT
+} lie_qwen_attention_sparse_mode;
+bool lie_qwen_attention_sparse_admit(uint64_t end, uint32_t ratio,
+    uint32_t token_budget, lie_qwen_attention_sparse_mode mode);
 /* Pure existing launch rules. No pointer/device access or numerical policy.
  * Failure leaves the plan unchanged. Prepare retains valid rows==0 no-op. */
 bool lie_qwen_attention_prepare_plan(uint32_t rows,uint32_t stride,
