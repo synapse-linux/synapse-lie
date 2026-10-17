@@ -911,8 +911,8 @@ focused checks, original-model qualification and merge status remain distinct.
   `Runtime` into `lie_model_root`. C17 now poisons a failed last close even when
   the callback does not; construction and published-handle fixtures use the
   same state. Three focused host tests pass normally and under ASan/UBSan.
-  The existing provider receipt must be refreshed after this source change
-  before the next configured product build. This closes the duplicate-latch
+  The source-bound provider receipt was refreshed and the selected bench/server
+  product and three focused fixtures pass. This closes the duplicate-latch
   subtask only; Model/Session numerical ownership, fault qualification and
   phase E remain open. [Root-health receipt](validation/refactor-qwen-model-root-health-2026-10-17.json).
   The subsequent optimized Qwen construction slice gives C17 the fixed order

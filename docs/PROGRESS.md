@@ -11,10 +11,9 @@ failure keep the root poisoned for new work while explicit close can retry.
 The C17 root also marks a failed last-close callback without relying on the
 provider callback to do so. The published-root and construction source fixtures
 now read the same C17 state. Three focused host tests pass normally and under
-ASan/UBSan. The selected bench/server product linked and masked build-info
-passed before a later provider-receipt refresh was requested; that receipt is
-source-hash bound to the changed preparation header and must be regenerated at
-the next product build. No GPU inference or performance test ran. Gufo
+ASan/UBSan. A refreshed source-bound provider receipt and the selected
+bench/server product build now pass, as do their three focused root fixtures
+and GPU-masked build-info. No GPU inference or performance test ran. Gufo
 Model/Session numerical ownership and phase E remain open.
 [Validation receipt](development/validation/refactor-qwen-model-root-health-2026-10-17.json).
 

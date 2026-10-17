@@ -3,6 +3,11 @@
   "date": "2026-10-17",
   "scope": "Phase E selected Qwen model-root failure-state ownership in C17",
   "implementation": "The C17 root owns the inference poison latch, marks failed last-close callbacks, retains the last loan on close failure and allows an explicit close retry. The selected adapter uses that state for model load, session construction, guarded inference and preparation failures.",
+  "provider_receipt": "build/ref-e-root-health-r133-20261017/BUILD-RECEIPT.json",
+  "provider_receipt_sha256": "795281d6171aa6fb7a33c499287a91808a83a63d004d74aa15bb2057e4a05fb4",
+  "product_dir": "build/ref-e-model-root-health-product-r113-20261017",
+  "bench_sha256": "363b516ff51ee68a496f3b4daf502294f458b84c42f76b30d256b192bfb4e387",
+  "server_sha256": "3543b64f73084477c7b695562c945eb28c9373b65f794bad63de762a0a377d07",
   "source_files": [
     "include/lie/model_root.h",
     "src/model_root.c",
@@ -18,9 +23,10 @@
     "host_build": "exit0, core-model-root-loans and two extracted Qwen fixture targets",
     "host_ctest": "3/3 exit0; evidence/ref-e-model-root-health-host-ctest.log",
     "host_asan_ubsan": "3/3 exit0 with ASAN_OPTIONS=detect_leaks=0; evidence/ref-e-model-root-health-host-asan-ctest.log",
-    "selected_product_compile": "bench/server targets exit0 after preparation-header correction; evidence/ref-e-model-root-health-product-build-retry.log",
-    "selected_product_tests": "core-model-root-loans and C17-qwen-session-control-original-oracle 2/2 exit0 before fixture-source update",
-    "gpu_masked_build_info": "exit0; evidence/ref-e-model-root-health-build-info.json",
+    "selected_provider_build": "exit0 local gfx1151 build with GPU masked; evidence/ref-e-root-health-r133-20261017/result.json",
+    "selected_product_compile": "bench/server and three focused root fixtures exit0; evidence/ref-e-model-root-health-product-r113-build.log",
+    "selected_product_tests": "3/3 exit0; evidence/ref-e-model-root-health-product-r113-ctest.log",
+    "gpu_masked_build_info": "exit0; evidence/ref-e-model-root-health-product-r113-build-info.json",
     "git_diff_check": "exit0"
   },
   "preserved_failures": [
@@ -42,7 +48,7 @@
       "stage": "product CMake reconfigure after header change",
       "exit_code": 1,
       "cause": "the pinned provider receipt contains the previous preparation-header SHA256",
-      "resolution": "refresh the provider receipt and product build at the next delivery boundary; host-only checks run independently"
+      "resolution": "generated fresh local provider receipt and configured a new product build; verification passed"
     },
     {
       "stage": "first ASan/UBSan CTest",
