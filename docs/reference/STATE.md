@@ -336,7 +336,11 @@ copy owns independent mutable history, grammar, DRY and deferred draw; failed
 accept/reset leaves the logical state in place. Reporting-logit adjustment also
 uses this owner, after the provider supplies its immutable grammar mask and
 output row. The provider still selects distribution, mask lookup and the outer
-decode cycle. None of this request state
+decode cycle. The full-row `Sample` decision also uses the request owner:
+deferred tokens are checked and consumed first, while a failed check preserves
+the deferred token and RNG. Random draws advance the owned RNG only after a
+valid distribution. Compact/residual sampling remains a separate provider
+call. None of this request state
 is persisted in DS4 model-prefix snapshots or alters KV cache identity.
 
 The owned C17 compact/speculative probability component uses borrowed rows and

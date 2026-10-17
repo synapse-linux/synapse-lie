@@ -16,7 +16,10 @@ typedef enum {
   LIE_REQUEST_SAMPLER_HISTORY,
   LIE_REQUEST_SAMPLER_DRY,
   LIE_REQUEST_SAMPLER_GRAMMAR,
-  LIE_REQUEST_SAMPLER_RESOURCE
+  LIE_REQUEST_SAMPLER_RESOURCE,
+  LIE_REQUEST_SAMPLER_SAMPLE,
+  LIE_REQUEST_SAMPLER_PENDING_RANGE,
+  LIE_REQUEST_SAMPLER_PENDING_CONSTRAINT
 } lie_request_sampler_domain;
 typedef struct {
   lie_request_sampler_domain domain;
@@ -59,6 +62,16 @@ void lie_request_sampler_prepare_report(lie_request_sampler *);
 lie_request_sampler_result lie_request_sampler_report(
     const lie_request_sampler *, float *row, size_t count,
     const float *bias, size_t bias_count);
+/* Select one token from a borrowed full-vocabulary row. The caller supplies
+ * immutable bias/mask loans and a temporary workspace; none are retained.
+ * The pending token is checked and consumed before numerical work. Failure
+ * leaves the RNG and pending token unchanged; workspace and DRY caches may be
+ * modified while building a distribution. A singleton consumes no RNG draw. */
+lie_request_sampler_result lie_request_sampler_sample(
+    lie_request_sampler *, const float *logits, size_t count,
+    const float *bias, size_t bias_count,
+    const uint8_t *allowed, size_t allowed_count,
+    lie_sampling_workspace *, uint32_t *token);
 #ifdef __cplusplus
 }
 #endif

@@ -6,7 +6,9 @@
 #include "gufo_sampling_storage.hpp"
 #include "gufo_dry.hpp"
 #include "gufo_grammar_vocabulary.hpp"
+#include <new>
 #include <span>
+#include <stdexcept>
 #include <utility>
 namespace lie_gufo {
 inline void request_sampler_check(lie_request_sampler_result result) {
@@ -19,6 +21,17 @@ inline void request_sampler_check(lie_request_sampler_result result) {
   case LIE_REQUEST_SAMPLER_GRAMMAR:
     vocabulary_check(static_cast<lie_grammar_status>(result.detail)); return;
   case LIE_REQUEST_SAMPLER_RESOURCE: throw std::bad_alloc();
+  case LIE_REQUEST_SAMPLER_SAMPLE:
+    if (result.detail == LIE_SAMPLING_INVALID)
+      throw std::invalid_argument("invalid C17 sampling row/options");
+    if (result.detail == LIE_SAMPLING_RESOURCE) throw std::bad_alloc();
+    if (result.detail == LIE_SAMPLING_NO_FINITE)
+      throw std::runtime_error("logit distribution contains no finite values");
+    throw std::runtime_error("sampling penalties or normalization produced a non-finite value");
+  case LIE_REQUEST_SAMPLER_PENDING_RANGE:
+    throw std::invalid_argument("pending sample exceeds vocabulary");
+  case LIE_REQUEST_SAMPLER_PENDING_CONSTRAINT:
+    throw std::runtime_error("pending sample violates JSON constraint");
   case LIE_REQUEST_SAMPLER_INVALID:
     throw std::invalid_argument("invalid C17 request sampler state");
   }
@@ -84,6 +97,17 @@ public:
   void report(std::span<float> row, std::span<const float> bias) const {
     request_sampler_check(lie_request_sampler_report(state_, row.data(), row.size(),
                                                      bias.data(), bias.size()));
+  }
+  uint32_t sample(std::span<const float> logits, std::span<const float> bias,
+                  std::span<const uint8_t> allowed) {
+    ProbabilityStorage entries;
+    auto workspace = entries.workspace();
+    uint32_t token = 0;
+    request_sampler_check(lie_request_sampler_sample(
+        state_, logits.data(), logits.size(), bias.data(), bias.size(),
+        allowed.empty() ? nullptr : allowed.data(), allowed.size(),
+        &workspace, &token));
+    return token;
   }
   RequestGrammarState grammar() const noexcept {
     return RequestGrammarState::borrow(lie_request_sampler_grammar(state_));

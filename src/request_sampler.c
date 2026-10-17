@@ -216,3 +216,51 @@ lie_request_sampler_result lie_request_sampler_report(
   }
   return ok();
 }
+lie_request_sampler_result lie_request_sampler_sample(
+    lie_request_sampler *s, const float *logits, size_t count,
+    const float *bias, size_t bias_count,
+    const uint8_t *allowed, size_t allowed_count,
+    lie_sampling_workspace *workspace, uint32_t *token) {
+  if (!s || !logits || !count || count > UINT32_MAX || !token ||
+      (bias_count && !bias) || (allowed_count && !allowed))
+    return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  uint32_t pending = 0;
+  if (lie_sampling_draw_peek(&s->draw, &pending)) {
+    if (pending >= count) return fail(LIE_REQUEST_SAMPLER_PENDING_RANGE, 0);
+    if (allowed) {
+      if (pending >= allowed_count)
+        return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+      if (!allowed[pending])
+        return fail(LIE_REQUEST_SAMPLER_PENDING_CONSTRAINT, 0);
+    }
+    lie_sampling_draw_clear_pending(&s->draw);
+    *token = pending;
+    return ok();
+  }
+  if ((allowed && allowed_count != count) || (!allowed && allowed_count))
+    return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  lie_sampling_options options;
+  lie_sampling_options_init(&options);
+  options.temperature = s->policy.temperature;
+  options.top_k = s->policy.top_k;
+  options.top_p = s->policy.top_p;
+  options.min_p = s->policy.min_p;
+  options.min_keep = s->policy.min_keep;
+  options.repeat_penalty = s->policy.repeat_penalty;
+  options.frequency_penalty = s->policy.frequency_penalty;
+  options.presence_penalty = s->policy.presence_penalty;
+  const lie_sampling_history *history = &s->history.state;
+  const lie_sampling_row row = {
+      logits, count, history->penalties, history->penalty_count,
+      bias, bias_count, allowed, allowed_count, s->dry};
+  if (options.temperature == 0) {
+    const lie_sampling_status rc = lie_sampling_greedy(&row, &options, token);
+    return rc == LIE_SAMPLING_OK ? ok() : fail(LIE_REQUEST_SAMPLER_SAMPLE, rc);
+  }
+  if (!workspace) return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  size_t length = 0;
+  lie_sampling_status rc = lie_sampling_build(&row, &options, workspace, &length);
+  if (rc != LIE_SAMPLING_OK) return fail(LIE_REQUEST_SAMPLER_SAMPLE, rc);
+  rc = lie_sampling_draw(workspace->entries, length, &s->draw.rng, token);
+  return rc == LIE_SAMPLING_OK ? ok() : fail(LIE_REQUEST_SAMPLER_SAMPLE, rc);
+}

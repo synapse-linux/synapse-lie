@@ -920,6 +920,12 @@ focused checks, original-model qualification and merge status remain distinct.
   Session decode cycle remain under6.1/6.2; host checks alone do not qualify
   original-model output or performance. See the
   [reporting-owner receipt](validation/refactor-qwen-request-report-2026-10-17.json).
+  Full-vocabulary `Sample` dispatch next moves into that C17 owner, using the
+  already-owned greedy, distribution and draw primitives. The provider still
+  owns immutable mask lookup and the temporary probability workspace; compact
+  and residual methods and Session commit/rollback remain open. The OFF path
+  remains an oracle. This source transfer does not by itself qualify output
+  parity or performance.
   Text/image prompt parity passes in both numerical build profiles and under
   ASan/UBSan; see the [preparation receipt](validation/refactor-vision-tokenizer-preparation-2026-10-17.json).
   Private Model/Session internals remain under6.2. Image boundaries and

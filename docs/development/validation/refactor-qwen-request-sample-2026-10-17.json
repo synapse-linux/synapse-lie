@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen full-vocabulary Sample decision ownership",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "The selected C17 request owner consumes valid deferred tokens and routes greedy or existing C17 distribution/draw; the provider lends immutable constraint mask and bias, checks legacy error precedence and allocates temporary workspace. Diagnostic OFF retains upstream behavior.",
+  "source_sha256": {
+    "include/lie/request_sampler.h": "da758089f94a242cb22860bb6e965d7f85f3c12500f58d3be55561ef50d90386",
+    "src/request_sampler.c": "ab68103ce94c791bf04e764e74bc2ee302dc5fedc197fa1268bfff8d69b6c3f9",
+    "adapters/gufo_request_sampler.hpp": "657a1cc490285a74bc5a9ce8a9c3ec1e52473da0cfe65168d45ce18fca2a0d37",
+    "adapters/gufo-state/request-sampler-edits.json": "90979a5748b081b30a681f63adda9e7e419e44f5b0235e56b42f2070cf379502",
+    "tests/test_request_sampler.c": "c4bd583b6f19ab5ee06a15a02cd0fa95a4a15a957f998578d3c1eb9f18aa37d5",
+    "tests/test_gufo_sampling.cpp": "13fe7dfa81084d66c6503a9df94a87e92dcf16e84fda0888b205c8ac2928d3de",
+    "tests/sampling/dry.cpp": "3b4119b7138e7c073b1a2f705edc969cafb75e3df005d98f09b7ca9670dea170",
+    "tests/sampling/CMakeLists.txt": "b397bcfdb8145940efa712182c5fa796f5f8b1b990567c58a6b26f06ff8d8537"
+  },
+  "provider": {
+    "selected_receipt": "build/ref-e-sampler-sample-r166-20261017/BUILD-RECEIPT.json",
+    "selected_receipt_sha256": "5d5084532e1362595935d1902076516938295aa71fbc382f14c1ffafa48f36c7",
+    "off_receipt": "build/ref-e-sampler-sample-off-r167-20261017/BUILD-RECEIPT.json",
+    "off_receipt_sha256": "324d1de57800ebd4373c0ee8d0c67271d3debedc9b277ee09272587fc7c08541",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "product": {
+    "build": "build/ref-e-sampler-sample-product-r166-20261017",
+    "bench_sha256": "7b630feb3bc388fad6eb49ad4a9629645fcdca2b62eb594e69d2346765f62014",
+    "server_sha256": "c2863e6eeef13c66a61eba36055d37773d353273f87e17f42db02c5b0e974ac0",
+    "gpu_masked_build_info": "bench exit0; server exit0"
+  },
+  "validation": {
+    "normal_focused_ctest": "2/2 exit0",
+    "asan_ubsan_ctest": "2/2 exit0; leak detection disabled under ptrace",
+    "off_ctest": "1/1 exit0",
+    "host_dry_asan_ubsan_ctest": "2/2 exit0",
+    "initial_host_dry_build": "exit1: host fixture omitted new C17 request_sampler.c; fixture source corrected and rebuilt exit0",
+    "standalone_c17_test": "exit0",
+    "strict_c17_compile": "exit0",
+    "source_recipe_json_parse": "exit0",
+    "command_results": "evidence/ref-e-sampler-sample-r166-20261017/command-results.json",
+    "command_results_sha256": "bc0340adcd6843ed2b049dabd68df0a9f6e8d18cc0c341886f5e9ca44f9dce4a",
+    "bench_build_info_sha256": "a322304eca1320e918c1bb97a55d8441e47a844cbeffadd1820f0083bf85c7ed",
+    "server_build_info_sha256": "310f35a4134380e152974c5d28d716cf6c7babff5b2ba160faf5dd114d0ecec2"
+  },
+  "limits": [
+    "Host tests and linked products do not prove original-weight inference, output parity, performance or phase-E completion",
+    "Compact/residual sampling and Session commit/rollback remain provider decisions"
+  ]
+}

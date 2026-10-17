@@ -1433,6 +1433,12 @@ For reporting, `prepare_report` prepares DRY before the provider's immutable
 mask lookup; `report` adjusts the caller-owned masked row in place with the
 same penalty, bias and temperature order. Neither function owns the mask or
 row storage.
+`lie_request_sampler_sample` takes borrowed full-row logits, bias and optional
+mask plus a caller-owned probability workspace. It consumes a valid deferred
+token before numerical work; otherwise it chooses the existing C17 greedy or
+distribution/draw route. A rejected pending token or distribution leaves the
+RNG and deferred token unchanged. The provider retains constraint-mask lookup
+and exception translation; no workspace or input loan is retained.
 No public executor, HTTP, metrics or checkpoint layout changes.
 
 `lie/sampling_distribution.h` adds separate distribution ABI 1 for tagged ranked

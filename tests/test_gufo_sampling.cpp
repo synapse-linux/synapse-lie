@@ -57,8 +57,12 @@ int main() {
   const auto reporting = sampler.ReportingLogits(logits);
   assert(reporting[0] == 10 && reporting[1] == -7 && reporting[2] == 0);
   config.temperature = 1;
+  config.seed = 13;
   SamplerState random(config);
   assert(random.Distribution(logits).probability(0) > .999);
+  auto random_rng = random.rng_state();
+  const auto random_expected = random.Distribution(logits).Sample(&random_rng);
+  assert(random.Sample(logits) == random_expected && random.rng_state() == random_rng);
   config.top_p=0;config.logit_bias.clear();config.min_keep=1;
   SamplerState zero(config);
   assert(zero.Distribution(logits).probability(1)==1 && zero.Sample(logits)==1);
@@ -90,6 +94,8 @@ int main() {
   writable_constraint->grammar = grammar;
   writable_constraint->vocabulary = vocabulary;
   constrained_config.constraint = writable_constraint;
+  constrained_config.seed = 7;
+  constrained_config.temperature = 1.0F;
   constrained_config.repeat_penalty = 1.2F;
   constrained_config.frequency_penalty = 0.25F;
   SamplerState constrained(constrained_config, std::span<const TokenId>(tokens, 2));
@@ -99,6 +105,18 @@ int main() {
   const auto constrained_report = constrained.ReportingLogits(report_row);
   assert(constrained_report[0] == static_cast<float>(4.0 / 1.2F));
   assert(std::isinf(constrained_report[5]) && constrained_report[5] < 0);
+  auto constrained_rng = constrained.rng_state();
+  const auto constrained_expected = constrained.Distribution(report_row).Sample(&constrained_rng);
+  assert(constrained.Sample(report_row) == constrained_expected &&
+         constrained.rng_state() == constrained_rng);
+  auto blocked_draw = constrained;
+  blocked_draw.DeferSample(5);
+  const auto blocked_rng = blocked_draw.rng_state();
+  bool blocked_by_mask = false;
+  try { (void)blocked_draw.Sample(report_row); }
+  catch (const std::runtime_error&) { blocked_by_mask = true; }
+  assert(blocked_by_mask && blocked_draw.SaveDrawState().pending == 5 &&
+         blocked_draw.rng_state() == blocked_rng);
   auto speculative = constrained;
   bool bad_token = false;
   try { speculative.Accept(5); } catch (const std::runtime_error&) { bad_token = true; }

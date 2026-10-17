@@ -106,6 +106,43 @@ int main(void) {
   assert(row[0] == (float)((0.25 + 4.0 / (double)policy.repeat_penalty) / 2.0));
   assert(isinf(row[1]) && row[1] < 0);
   assert(row[2] == -1.0f);
+  lie_sampling_probability entries[3];
+  lie_sampling_workspace workspace = {entries, 3, NULL, NULL};
+  uint8_t allowed[] = {1, 0, 0};
+  uint32_t chosen = UINT32_MAX;
+  assert(lie_sampling_draw_defer(lie_request_sampler_draw(report_state), 3));
+  rc = lie_request_sampler_sample(report_state, row, 3, bias, 2,
+                                  allowed, 3, &workspace, &chosen);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_PENDING_RANGE);
+  assert(lie_request_sampler_draw(report_state)->has_pending);
+  lie_sampling_draw_clear_pending(lie_request_sampler_draw(report_state));
+  assert(lie_sampling_draw_defer(lie_request_sampler_draw(report_state), 2));
+  rc = lie_request_sampler_sample(report_state, row, 3, bias, 2,
+                                  allowed, 3, &workspace, &chosen);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_PENDING_CONSTRAINT);
+  assert(lie_request_sampler_draw(report_state)->has_pending);
+  allowed[2] = 1;
+  rc = lie_request_sampler_sample(report_state, row, 3, bias, 2,
+                                  allowed, 3, &workspace, &chosen);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK && chosen == 2);
+  assert(!lie_request_sampler_draw(report_state)->has_pending);
+  assert(lie_request_sampler_draw(report_state)->rng == 123);
+  allowed[0] = allowed[2] = 0;
+  rc = lie_request_sampler_sample(report_state, row, 3, bias, 2,
+                                  allowed, 3, &workspace, &chosen);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_SAMPLE &&
+         rc.detail == LIE_SAMPLING_NO_FINITE);
+  assert(lie_request_sampler_draw(report_state)->rng == 123);
+  allowed[0] = 1;
+  rc = lie_request_sampler_sample(report_state, row, 3, bias, 2,
+                                  allowed, 3, &workspace, &chosen);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK && chosen == 0);
+  assert(lie_request_sampler_draw(report_state)->rng == 123);
+  allowed[2] = 1;
+  rc = lie_request_sampler_sample(report_state, row, 3, bias, 2,
+                                  allowed, 3, &workspace, &chosen);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK && (chosen == 0 || chosen == 2));
+  assert(lie_request_sampler_draw(report_state)->rng != 123);
   lie_request_sampler_destroy(report_state);
   lie_vocabulary_release(vocabulary);
   lie_grammar_program_release(program);

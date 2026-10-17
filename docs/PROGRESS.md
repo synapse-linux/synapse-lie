@@ -20298,3 +20298,14 @@ retains penalty, bias and temperature order. This does not transfer the final
 sample decision, decode cycle or numerical forward; host-only validation does
 not establish original-model behavior or performance. See the
 [reporting-owner receipt](development/validation/refactor-qwen-request-report-2026-10-17.json).
+
+The selected full-vocabulary `Sample` route now asks the same C17 request owner
+to consume a valid deferred token, choose greedy or build/draw the existing
+C17 distribution. The adapter lends bias and the immutable grammar mask and
+supplies temporary probability storage; the diagnostic OFF route remains
+unchanged. This is a host-side dispatch transfer, not compact/residual sampling,
+Session decode ownership, original-model parity or performance qualification.
+Selected ON/OFF product checks, focused ASan/UBSan tests and the separate DRY
+host oracle pass; the first DRY harness build failed because it omitted the new
+C17 source, and the corrected build passes. The retained command exits and
+source hashes are in the [sample-owner receipt](development/validation/refactor-qwen-request-sample-2026-10-17.json).
