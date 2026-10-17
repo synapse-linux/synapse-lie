@@ -336,6 +336,7 @@ int main() {
             close_fault.clear();
         }
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources&&!scope_depth);
+        assert(lie_model_close(&m,&e)==LIE_INVALID&&!m);
     }
     {
         fault="vision_absent";lie_model *m=nullptr;

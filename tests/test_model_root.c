@@ -99,5 +99,6 @@ int main(void) {
     assert(lie_model_root_acquire(&admitted,&error)==LIE_OK);
     assert(lie_model_root_release(&admitted,&error)==LIE_OK);
     assert(lie_model_root_release(&admitted,&error)==LIE_OK);
+    assert(lie_model_root_release(&admitted,&error)==LIE_INVALID);
     return 0;
 }

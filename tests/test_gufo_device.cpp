@@ -4,15 +4,19 @@
 #include "lie/executor.h"
 #include <cstdlib>
 #include <cstring>
+#include <sys/wait.h>
+#include <unistd.h>
 #define CHECK(x) do { if (!(x)) std::abort(); } while (0)
 extern "C" lie_status lie_gufo_device_validate(lie_error *) noexcept;
+extern "C" void lie_gufo_quiesce_or_exit(void) noexcept;
 static int calls = 0, failure = 0;
+static int sync_calls = 0, sync_failure = 0;
 static hipDeviceProp_t reported{};
 hipError_t hipGetDevice(int *device) { ++calls; *device = 0; return failure; }
 hipError_t hipGetDeviceProperties(hipDeviceProp_t *properties, int) { ++calls; *properties = reported; return failure; }
 hipError_t hipDriverGetVersion(int *version) { *version = 70200; return 0; }
 hipError_t hipRuntimeGetVersion(int *version) { *version = 70200; return 0; }
-hipError_t hipDeviceSynchronize(void) { std::abort(); }
+hipError_t hipDeviceSynchronize(void) { ++sync_calls; return sync_failure; }
 int main() {
     lie_error error{};
     CHECK(!unsetenv("HSA_OVERRIDE_GFX_VERSION"));
@@ -36,5 +40,17 @@ int main() {
     CHECK(lie_gufo_device_validate(&error) == LIE_UNSUPPORTED);
     CHECK(calls == 0);
     CHECK(!unsetenv("HSA_OVERRIDE_GFX_VERSION"));
+    lie_gufo_quiesce_or_exit();
+    CHECK(sync_calls == 1);
+    const pid_t child=fork();
+    CHECK(child>=0);
+    if(child==0) {
+        sync_failure=1;
+        lie_gufo_quiesce_or_exit();
+        _Exit(91); // A failed drain must terminate without a retry path.
+    }
+    int child_status=0;
+    CHECK(waitpid(child,&child_status,0)==child);
+    CHECK(WIFEXITED(child_status)&&WEXITSTATUS(child_status)==70);
     return 0;
 }

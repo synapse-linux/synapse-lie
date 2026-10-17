@@ -75,8 +75,8 @@ changes and is not causal performance evidence for D.
 
 ### Phase E execution checklist
 
-**Current handoff (2026-10-18):** The last closed delivery block is E08.1c
-([receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json)). E08.2
+**Current handoff (2026-10-18):** The last closed delivery block is E08.2
+([receipt](validation/refactor-e08-2-model-fault-retry-2026-10-18.json)). E08.V
 is next. The E08 parent gate remains open.
 Keep parent gates open until their own acceptance evidence exists; a checked
 source/host slice is not original-model acceptance.
@@ -90,7 +90,8 @@ source/host slice is not original-model acceptance.
 | E08.1b1 | Closed | C17 publication transaction, focused normal/sanitizer checks, linked product IDs. |
 | E08.1b2 | Closed | C17 outer admission order, focused normal/sanitizer checks and linked Qwen product pairs. |
 | E08.1c | Closed | Host lifecycle tests in both Qwen profiles and under ASan/UBSan. |
-| E08.2, E08.V | Open | Device fault/retry policy and model retirement acceptance. |
+| E08.2 | Closed in host scope | Close retry and synthetic device-drain failure policy. |
+| E08.V | Open | Linked lifecycle acceptance before provider Model retirement. |
 | E09–E12 | Open | Separate session, Vision, model acceptance and retirement gates below. |
 | E13 | Open | Historical matched Q2 2/4/6/8K PP/TG only after implementation gates close. |
 | F | Deferred | Owner deferred it until E is complete. |
@@ -138,9 +139,10 @@ source/host slice is not original-model acceptance.
         [E08.1b2 receipt](validation/refactor-e08-1b2-model-open-2026-10-18.json).
   - [x] **E08.1c:** pass focused normal and ASan/UBSan lifetime checks, link both
     clients and record the [source/product receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json).
-- [ ] **E08.2 — next:** repeated close, failed close, device-fault and retry decisions,
-  with their focused normal and sanitizer checks.
-- [ ] E08.V: linked bench/server lifecycle acceptance and an E08 receipt;
+- [x] **E08.2:** repeated close, failed close, synthetic device-fault and retry
+  decisions, with focused normal and sanitizer checks in the
+  [E08.2 receipt](validation/refactor-e08-2-model-fault-retry-2026-10-18.json).
+- [ ] **E08.V — next:** linked bench/server lifecycle acceptance and an E08 receipt;
   retire the provider `Model` object only after its reached behavior is proved.
 - [ ] E09.1: repair and prove both cache-OFF comparison paths: selected
   optimized exact-edit composition and format-only product access to
@@ -164,8 +166,8 @@ source/host slice is not original-model acceptance.
 
 **Completion accounting:** E01–E05 are checked; E06 and E07 have completed
 source/host blocks but their parent acceptance remains open in E11. E08–E13
-have no completed parent gate. E08.1a–c are checked within their host scope;
-the next unchecked deliverable is E08.2. Do not count a mapped or
+have no completed parent gate. E08.1a–c and E08.2 are checked within their
+host scope; the next unchecked deliverable is E08.V. Do not count a mapped or
 compiled path as a closed model gate. Each checkbox needs its own receipt or an explicit pointer to the
 receipt that proves it; a failed check stays unchecked with its exit retained.
 
@@ -257,9 +259,9 @@ E06–E12 gates, before phase E handoff.
 | E07.V3 — linked products | [x] Closed | [Receipt](validation/refactor-e07-v3-linked-products-2026-10-18.json): GPU-masked Qwen selected/format-only and GLM selected/OFF bench/server rebuilds; eight build-info exits 0, matching build IDs within each pair and verified provider hashes. Qwen products use cache ON; cache-OFF remains E09.1. |
 | E07.V4 — consolidated receipt | [x] Closed | [Receipt](validation/refactor-e07-v4-consolidated-source-host-2026-10-18.json): 22 bounded receipts, 17 current host source hashes and four selected/OFF linked profiles rehashed. The E07 source/host boundary is closed; original-model acceptance remains E11. |
 | E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
-| E08.1 — model load/ownership | [ ] **Active** | Centralize reached load and ownership transfer without changing the provider's live numerical behavior. |
-| E08.2 — model retry/close | [ ] Pending E08.1 | Exercise partial construction, repeated close, device failure and retry with focused normal/sanitizer tests. |
-| E08.V — model lifecycle acceptance | [ ] Pending E08.2 | Linked bench/server lifecycle evidence and receipt; retire the reached provider `Model` only after qualification. |
+| E08.1 — model load/ownership | [x] Closed in host scope | [Receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json): ordered open, ownership, partial lifetime and linked Qwen host products; original-model acceptance remains E11. |
+| E08.2 — model retry/close | [x] Closed in host scope | [Receipt](validation/refactor-e08-2-model-fault-retry-2026-10-18.json): partial construction, repeated/failed close, close-only retry and synthetic failed HIP drain pass normal and ASan/UBSan checks. Real-device fault evidence remains outside this host receipt. |
+| E08.V — model lifecycle acceptance | [ ] **Active** | Linked bench/server lifecycle evidence and receipt; retire the reached provider `Model` only after qualification. |
 | E09.1 — shared session/decode | [ ] Pending E08.V | One sequence owner for bench/server; isolate batch/decode admission and KV use. Repair selected optimized + cache-OFF source composition and the format-only + cache-OFF product's private `Model::device_` access; re-enable the explicit cache-OFF CTest and link both products before claiming the documented old ring/native comparison. |
 | E09.2 — commit/rollback/cancel | [ ] Pending E09.1 | Preserve sampler/MTP token choice and order; close partial mutation, cancellation and output publication. |
 | E09.V — session lifecycle acceptance | [ ] Pending E09.2 | Normal/sanitizer linked evidence and receipt before retiring the reached provider `Session`. |
@@ -544,7 +546,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E08.2 fault and retry policy.** G0–G4 and
+**Next serial block: E08.V linked model lifecycle acceptance.** G0–G4 and
 V1–V4 have separate receipts for the combined source and product composition.
 E06 and E07 parents remain open for original-model acceptance in
 E11. E08–E13 remain open.

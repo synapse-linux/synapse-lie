@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 18 — E08.2 model fault and close retry policy
+
+The [E08.2 receipt](development/validation/refactor-e08-2-model-fault-retry-2026-10-18.json)
+records repeated-close refusal, retained-handle close retry after selected
+provider failures, and a synthetic HIP child-process check: a failed device
+drain exits 70 without resuming the caller. Four focused tests pass in each
+normal Qwen profile and under ASan/UBSan. This proves host policy only;
+real-device fault evidence, original-model behavior and provider `Model`
+retirement are outside E08.2. E08.V is next. No GPU or PP/TG run occurred.
+
 ## October 18 — E08.1c host model-lifetime acceptance
 
 The [E08.1c receipt](development/validation/refactor-e08-1c-model-lifetime-2026-10-18.json)
