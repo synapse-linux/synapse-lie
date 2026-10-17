@@ -1302,7 +1302,10 @@ focused checks, original-model qualification and merge status remain distinct.
   device injection uses that view. The C17 Vision input owner retains the
   committed session grid layout and preserves it on failed restoration; the
   selected device/session adapter borrows that view for snapshot checks. The
-  compact snapshot decoder still has a temporary C++ value. No second RGB
+  Flash-Next native snapshot grid decoder now uses a C17 checked byte-to-grid
+  transfer and a stack view; it preserves the native bytes and prefix check.
+  The ordinary Qwen compact snapshot decoder still has a temporary C++ value.
+  No second RGB
   copy or hash vector is retained.
   Text, one-image and two-image prompt parity, lifetime sanitizer and linked
   clients are recorded in the [prompt scope receipt](validation/refactor-vision-prompt-scope-2026-10-17.json).

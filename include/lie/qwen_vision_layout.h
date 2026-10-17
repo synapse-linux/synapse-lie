@@ -34,6 +34,12 @@ lie_status lie_qwen_vision_layout_delta(const lie_qwen_image_grid *,size_t,
  * includes a grid once offset < token_count; never truncates its dimensions. */
 lie_status lie_qwen_vision_layout_kept(const lie_qwen_image_grid *,size_t,
     uint32_t token_count,size_t *out,lie_error *);
+/* The Flash-Next executor snapshot stores native ImageGrid records at the
+ * payload tail. Decode with memcpy so an unaligned byte buffer is valid.
+ * The caller owns the output; it is unchanged when decoding is refused. */
+lie_status lie_qwen_vision_layout_decode_native(const uint8_t *bytes,
+    size_t byte_count,size_t grid_count,uint32_t max_context,
+    lie_qwen_image_grid *out,size_t capacity,lie_error *);
 #ifdef __cplusplus
 }
 #endif

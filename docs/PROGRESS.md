@@ -19833,6 +19833,18 @@ inference and the rest of Model/Session retirement remain open. The focused
 checks and their limits are recorded in the
 [session grid receipt](development/validation/refactor-vision-session-grids-2026-10-17.json).
 
+### Phase E: Flash-Next snapshot Vision grid decoding (October17)
+
+Flash-Next snapshot restore now decodes its native tail grid bytes into a
+bounded stack view through C17, validates the complete layout before device
+mutation, and compares the retained prompt prefix without allocating a C++
+`RopeLayout`. The native snapshot bytes, prefix rule and numerical work remain
+unchanged. Eight focused CTests and the ASan/UBSan CPU fixture pass; the selected
+bench/server products link and pass GPU-masked build-info. This is a 6.3
+increment, not complete snapshot, `Model`/`Session` or Vision retirement. The
+[snapshot-grid receipt](development/validation/refactor-vision-snapshot-grids-2026-10-17.json)
+records the checks and limits.
+
 ### Phase E: model-file identity ownership (October17)
 
 The selected Qwen adapter now calls the C17 `lie_model_files` owner for GGUF

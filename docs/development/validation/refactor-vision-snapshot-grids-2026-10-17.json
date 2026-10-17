@@ -1,0 +1,57 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E Flash-Next native snapshot Vision grid decode in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "invariant": "The native snapshot tail bytes and kept-grid prefix match remain unchanged; malformed grids are rejected before device mutation and do not mutate the decoder output.",
+  "source_owner": "src/models/qwen_vision_layout.c",
+  "implementation": "The selected Flash-Next executor decodes at most 256 native grid records with memcpy through C17, validates the full layout, compares the same retained prefix using borrowed spans, and passes a stack view to session restore. The ordinary compact snapshot decoder and outer Model/Session remain transitional.",
+  "source_sha256": {
+    "include/lie/qwen_vision_layout.h": "eb74160cd421742499b270de1fe6bd718dcb822eb310b430c7079725a2171369",
+    "src/models/qwen_vision_layout.c": "c2eb07087b9a3f46d973852e5dd83cf73fdd5dad63412249acf4cc374d02c8e7",
+    "tests/test_qwen_vision_storage.cpp": "83ff7d29dc7e82f3b4876d44f85dd0ea15dfcb9b1c881e7aa3490f3270c33d16",
+    "adapters/gufo-state/qwen-vision-snapshot-grids-owned-edits.json": "e829693ee946d1f009bf0827c64d57582c151ff6995c3255097bb654aa7656a0",
+    "cmake/provider/Source.cmake": "2491f655b84177900752f7e9a89859be113ae52e3dba7c662d40f5344b6810ed"
+  },
+  "provider": {
+    "label": "ref-e-snapshot-grids-r121-20261017",
+    "receipt": "build/ref-e-snapshot-grids-r121-20261017/BUILD-RECEIPT.json",
+    "receipt_sha256": "3f4258a51741277cbe05dd84c83669e884c099f109b417584b50b1e05382c08e",
+    "build_state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "product": {
+    "dir": "build/ref-e-snapshot-grids-product-r99-20261017",
+    "bench_sha256": "c6846fb43518432d797d9e8ef8b6a77b8412e3cfabd4a23593a53c2a2ef537e2",
+    "server_sha256": "28af8b25cc6ae8f1989ea8a15a50f856b4aac790c8536c92e7d5b5392b3fe7b4"
+  },
+  "checks": {
+    "exact_recipe": "3/3 unique edits, composed against selected r119 source",
+    "asan_ubsan": "exit0: 128 unaligned native snapshot grid cases, 15,364 layout comparisons, 160 transfer walks; ASAN_OPTIONS=detect_leaks=0 because leak sanitizer is unavailable here",
+    "focused_ctest": "8/8 exit0",
+    "gpu_masked_build_info": "bench and server exit0",
+    "git_diff_check": "exit0",
+    "logs": "evidence/ref-e-snapshot-grids-host-20261017/checks.json"
+  },
+  "preserved_failures": [
+    {
+      "stage": "reuse prior immutable product build",
+      "exit_code": 1,
+      "cause": "provider receipt source/archive drift after changing the C17 layout header; new exclusive provider and product labels were used"
+    },
+    {
+      "stage": "first new product configure",
+      "exit_code": 1,
+      "cause": "LIE_GUFO_REFERENCE_BENCH default requested a separately verified OFF provider; explicitly disabled the optional reference bench to match prior product selection"
+    },
+    {
+      "stage": "first focused CTest invocation",
+      "exit_code": 8,
+      "cause": "vision tokenizer fixture was not generated because its prerequisite CTest was not run; built its test target, ran prerequisite and repeated focused selection, now 8/8 pass"
+    }
+  ],
+  "evidence_limits": [
+    "No original-model Vision inference, GPU fault, memory fit, or performance measurement",
+    "Ordinary compact snapshot layout decoder and upstream Model/Session still live",
+    "Historical approximately 1570 PP build is the sole phase-end performance reference; intermediate products are validation artifacts"
+  ]
+}

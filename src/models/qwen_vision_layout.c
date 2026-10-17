@@ -3,6 +3,7 @@
 #include "lie/qwen_vision_layout.h"
 #include <limits.h>
 #include <stdio.h>
+#include <string.h>
 static lie_status fail(lie_error *e,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return LIE_INVALID;
@@ -87,4 +88,19 @@ lie_status lie_qwen_vision_layout_kept(const lie_qwen_image_grid *grids,size_t n
     size_t kept=0;
     while(kept<n&&grids[kept].offset<token_count)++kept;
     *out=kept;return LIE_OK;
+}
+lie_status lie_qwen_vision_layout_decode_native(const uint8_t *bytes,
+    size_t byte_count,size_t grid_count,uint32_t max_context,
+    lie_qwen_image_grid *out,size_t capacity,lie_error *e) {
+    if(grid_count>LIE_QWEN_VISION_MAX_GRIDS ||
+       grid_count>SIZE_MAX/sizeof(lie_qwen_image_grid) ||
+       byte_count!=grid_count*sizeof(lie_qwen_image_grid) ||
+       grid_count>capacity || (grid_count&&(!bytes||!out)))
+        return fail(e,"invalid image snapshot layout bytes");
+    lie_qwen_image_grid staged[LIE_QWEN_VISION_MAX_GRIDS];
+    if(byte_count)memcpy(staged,bytes,byte_count);
+    lie_status rc=lie_qwen_vision_layout_validate(staged,grid_count,max_context,e);
+    if(rc!=LIE_OK)return rc;
+    if(byte_count)memcpy(out,staged,byte_count);
+    return LIE_OK;
 }

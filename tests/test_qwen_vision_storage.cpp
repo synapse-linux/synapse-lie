@@ -143,6 +143,40 @@ static size_t layout_oracle(){
  int32_t out[3]={7,8,9};lie_qwen_image_grid invalid{UINT32_MAX,UINT32_MAX,UINT32_MAX};
  require(lie_qwen_vision_layout_position(&invalid,1,UINT32_MAX,out,nullptr)==LIE_INVALID&&out[0]==7&&out[1]==8&&out[2]==9,"invalid output mutation");return cases;
 }
+static size_t snapshot_grid_oracle(){
+ size_t cases=0;
+ for(unsigned round=0;round<128;++round){
+  original::RopeLayout old;uint32_t end=0;
+  for(unsigned i=0;i<round%9;++i){const uint32_t h=1+(round+i)%7,w=1+(round*3+i)%9,offset=end+(round+i)%11;old.images.push_back({offset,h,w});end=offset+h*w;}
+  const size_t bytes=old.images.size()*sizeof(OriginalGrid);
+  std::vector<uint8_t> unaligned(bytes+1);
+  if(bytes)std::memcpy(unaligned.data()+1,old.images.data(),bytes);
+  old.Validate(8192);
+  std::array<lie_qwen_image_grid,LIE_QWEN_VISION_MAX_GRIDS> decoded{};
+  require(lie_qwen_vision_layout_decode_native(unaligned.data()+1,bytes,
+          old.images.size(),8192,decoded.data(),decoded.size(),nullptr)==LIE_OK,
+          "native snapshot grids rejected");
+  for(size_t i=0;i<old.images.size();++i)
+   require(decoded[i].offset==old.images[i].offset&&decoded[i].height==old.images[i].height&&decoded[i].width==old.images[i].width,"native snapshot grid changed");
+  if(bytes){
+   const auto previous=decoded;
+   require(lie_qwen_vision_layout_decode_native(unaligned.data()+1,bytes-1,
+           old.images.size(),8192,decoded.data(),decoded.size(),nullptr)==LIE_INVALID&&
+           decoded==previous,"truncated snapshot changed output");
+  }
+  ++cases;
+ }
+ const lie_qwen_image_grid bad{1,0,2},sentinel{77,88,99};
+ lie_qwen_image_grid output=sentinel;
+ require(lie_qwen_vision_layout_decode_native(reinterpret_cast<const uint8_t*>(&bad),
+         sizeof(bad),1,8192,&output,1,nullptr)==LIE_INVALID&&output==sentinel,
+         "invalid snapshot changed output");
+ require(lie_qwen_vision_layout_decode_native(nullptr,0,0,8192,nullptr,0,nullptr)==LIE_OK,
+         "empty snapshot grid rejected");
+ require(lie_qwen_vision_layout_decode_native(nullptr,0,257,8192,&output,1,nullptr)==LIE_INVALID&&
+         output==sentinel,"oversized snapshot grid accepted");
+ return cases;
+}
 static void same_descriptor(const DeviceRope *a,const DeviceRope *b,Backend &old,Backend &now){
  require(a&&b,"missing descriptor");DeviceRope x,y;std::memcpy(&x,a,sizeof(x));std::memcpy(&y,b,sizeof(y));
  require(x.prefix_length==y.prefix_length&&x.delta==y.delta&&x.lie_frequencies==y.lie_frequencies&&x.lie_attention==y.lie_attention&&x.lie_rotary_dim==y.lie_rotary_dim,"descriptor fields changed");
@@ -224,4 +258,4 @@ static void faults(){
  require(lie_qwen_vision_input_bind(r,nullptr,nullptr)==LIE_INVALID,"wrong bound queue accepted");b.reenter=true;require(lie_qwen_vision_input_restore(r,&grid,1,nullptr)==LIE_OK,"reentry fixture failed");b.reenter=false;close(r);
  for(size_t failed_at=1;failed_at<=7;++failed_at){Backend a;a.fail_host=failed_at;lie_qwen_vision_input *p=nullptr;auto status=open(a,&a,&p,nullptr);if(status==LIE_OK){status=lie_qwen_vision_input_restore(p,&grid,1,nullptr);require(status==LIE_OK||status==LIE_RESOURCE_LIMIT,"host failure status");if(status==LIE_RESOURCE_LIMIT)check_layout(p,nullptr,0);a.fail_host=0;if(status==LIE_RESOURCE_LIMIT&&!info(p).failed)require(lie_qwen_vision_input_restore(p,&grid,1,nullptr)==LIE_OK,"host-only staging refusal blocks retry");close(p);}else require(status==LIE_RESOURCE_LIMIT&&!p,"open metadata failure transfer");}
 }
-int main(){try{auto layouts=layout_oracle(),transfers=storage_oracle();faults();std::cout<<"Original layout comparisons: "<<layouts<<"; original transfer walks: "<<transfers<<"; retained-source/fault fixtures passed. CPU only.\n";return 0;}catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}
+int main(){try{auto layouts=layout_oracle(),snapshots=snapshot_grid_oracle(),transfers=storage_oracle();faults();std::cout<<"Original layout comparisons: "<<layouts<<"; native snapshot grids: "<<snapshots<<"; original transfer walks: "<<transfers<<"; retained-source/fault fixtures passed. CPU only.\n";return 0;}catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}
