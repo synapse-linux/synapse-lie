@@ -117,6 +117,7 @@ handles integration into `develop`; this branch does not merge itself.
 | E07 Qwen fused QKV host | [x] One bounded delivery | [Host/source receipt](validation/refactor-e07-qwen-fused-qkv-2026-10-17.json). |
 | E07 Qwen product link | [x] Selected/format-only bench and server | [Linked products](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json). |
 | E07 Qwen GatedDense host | [x] Pre-projection and activation selection | [GatedDense receipt](validation/refactor-e07-qwen-gated-dense-2026-10-17.json): 6,144 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
+| E07 Qwen expert host | [x] Experts and GatedExperts branch selection | [Expert host receipt](validation/refactor-e07-qwen-expert-host-2026-10-17.json): 1,560 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
 | E07 remaining selections; E07 parent | [ ] In progress | Centralize other reached host selections, check source binding and OFF/fallback, then qualify original-model dispatch in E11. |
 | E08 | [ ] Not started | Model load, ownership transfer, retry and close; lifecycle receipt. |
 | E09 | [ ] Not started | Shared session/decode, KV, commit/rollback and cancellation; lifecycle receipt. |
@@ -228,6 +229,12 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       fallback in the executor. The [host/product receipt](validation/refactor-e07-qwen-gated-dense-2026-10-17.json)
       covers normal/sanitizer cases and selected/format-only links, without
       original-model inference.
+    - [x] Move selected Qwen Experts vector/fixed/tiled and GatedExperts
+      vector/pair/fallback branch choices into the C17 expert planner.
+      Retain route-hint timing, HIP calls and caller errors. The [host/product
+      receipt](validation/refactor-e07-qwen-expert-host-2026-10-17.json)
+      covers normal/sanitizer cases and selected/format-only links. Broader
+      `MoeExperts` selection and original-model dispatch remain open.
   - [ ] Verify source binding, focused dispatch cases and OFF/fallback behavior;
     record a linked E07 receipt before closing the block.
     - [x] Link both bench and server to the same selected GLM provider, and

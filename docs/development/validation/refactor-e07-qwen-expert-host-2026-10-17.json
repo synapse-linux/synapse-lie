@@ -1,0 +1,86 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 selected Qwen Experts and GatedExperts host routes",
+  "source_snapshot_commit": "bdea33c5",
+  "scope": "Exact selected Qwen expert vector/fixed/tiled and gated-expert vector/pair/fallback route decisions come from C17. Original HIP calls, route-hint timing, errors and generic fallback remain in the executor. Format-only source keeps provider predicates.",
+  "source_sha256": {
+    "CMakeLists.txt": "95ef67fbbee1c5da1d5ede42c42304a7d7e7e68bba162e52ca55b5a5b3832fd6",
+    "cmake/provider/Source.cmake": "9589e47a81eaded976beebc37f8728d1df493f76d3c00f4dde3c71f595be0580",
+    "include/lie/qwen_moe_vector.h": "0bdef5f27d08e3a700f065867173b93d60b85716ff32707994637256835a56ae",
+    "src/models/qwen_moe_vector.c": "db6fd60b2d75d224e2194491d5c3410656caa5e680639e97eebfe29ec5e4728f",
+    "adapters/gufo-state/qwen-expert-host-route-owned-edits.json": "fa1542edcb3b3177e51b0b5bdf369bf31ff5159db31ce66e2d3a1b9e03264f23",
+    "tests/qwen_expert_host_recipe.cmake": "c9ccbfe68a0d313cba52613606ab875685bb76fc3632268b978202937f796d4c",
+    "tests/test_qwen_expert_host_route.cpp": "45ab374df8443953282e2f4a89183cae2ffca7697efd05ac7d19a42c6ed696eb"
+  },
+  "selected": {
+    "provider_build": "build/ref-e07-qwen-expert-host-r1-20261017",
+    "provider_receipt_sha256": "6a554aad36abda1c1d6c12b94e85812556fee54c10986d6e979683e96f3e865f",
+    "executor_cpp_sha256": "d1f5bc5d2c01796e580abd53040e955215a6b1cd403e08c6b606898ca2416676",
+    "product_build": "build/ref-e07-qwen-expert-product-r1-20261017",
+    "cmake_cache_sha256": "c97e6853072b0ed0dc1c0b076b723530022943e1da7986ae052c7773e27098f9",
+    "bench_sha256": "967476856047438fdf87fad5f5416994c509ef5d17524426b6ae922a83e8a048",
+    "server_sha256": "d1287bdff630a93e89c8655b28301749a7574e9c04dcbac4bff4e5804ac95303",
+    "build_id": "qwen-e07-expert-host-r1",
+    "experts_selector_calls": 1,
+    "gated_experts_selector_calls": 1
+  },
+  "format_only": {
+    "provider_build": "build/ref-e07-qwen-expert-format-r1-20261017",
+    "provider_receipt_sha256": "716d751d9edcef0aaa4f711563ffae5404fe8f708aa82a03e6ac6951d18eb807",
+    "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+    "product_build": "build/ref-e07-qwen-expert-format-product-r1-20261017",
+    "cmake_cache_sha256": "501c4c290e4d13eb1e1d99c5038112407df2529667c8d66a2d70368e7b973281",
+    "bench_sha256": "83c7afeb001a1d459fcfc5f13902c6f934bfe7dbed01ce54d72ac4f104b70bf9",
+    "server_sha256": "86bd192075e71c00993f99b47b7f2ffd86a073568de9a8b7f3d73fdd72369698",
+    "build_id": "qwen-e07-expert-format-r1",
+    "experts_selector_calls": 0,
+    "gated_experts_selector_calls": 0
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_expert_host_recipe.cmake",
+      "exit_code": 0,
+      "finding": "selected executor calls both selectors once; format-only calls neither"
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-expert-original-host-route",
+      "exit_code": 0,
+      "passed": 2,
+      "cases_per_run": 1560
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-moe-vector-original-dispatch",
+      "exit_code": 0,
+      "passed": 2
+    },
+    {
+      "command": "GPU-masked canonical selected and format-only provider builds",
+      "exit_code": 0,
+      "libraries_hash_verified_each": 3
+    },
+    {
+      "command": "GPU-masked selected and format-only bench/server product builds",
+      "exit_code": 0
+    },
+    {
+      "command": "selected and format-only linked-product expert host CTest",
+      "exit_code": 0,
+      "passed": 2
+    },
+    {
+      "command": "four bench/server --build-info calls",
+      "exit_code": 0,
+      "matching_build_id_within_each_pair": true
+    }
+  ],
+  "retained_failures": [],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "Other reached E07 MoeExperts and attention/recurrent host selections",
+    "Original-model dispatch and parity in E11",
+    "Historical Q2 curve in E13"
+  ]
+}

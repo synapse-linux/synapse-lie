@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 17 — E07 selected Qwen expert host routes
+
+The selected Qwen `Experts` and `GatedExperts` callers now use C17 to choose
+their existing vector, fixed Q2 decode, tiled and gated pair branches. The
+executor keeps the same HIP calls, route-hint timing, error text and fallback;
+the independent format-only source keeps its old predicates. The [receipt](development/validation/refactor-e07-qwen-expert-host-2026-10-17.json)
+records 1,560 host cases, normal/ASan+UBSan tests, fresh GPU-masked selected
+and format-only archives, and linked bench/server build IDs. No model or GPU
+run occurred. `MoeExperts` and the rest of E07 remain open.
+
 ## October 17 — E07 selected Qwen GatedDense host route
 
 The selected Qwen executor now asks the C17 matrix planner for its vector

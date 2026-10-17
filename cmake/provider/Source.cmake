@@ -180,6 +180,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # final host predicate binds to the C17 attention planner exactly once.
       list(APPEND manifests qwen-attention-route-owned-edits.json)
       list(APPEND manifests qwen-gated-dense-route-owned-edits.json)
+      list(APPEND manifests qwen-expert-host-route-owned-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

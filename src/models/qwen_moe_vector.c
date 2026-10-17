@@ -1,7 +1,41 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_moe_vector.h"
 #include "lie/gguf.h"
+#include "lie/qwen_matrix.h"
 #include <limits.h>
+static bool gated_type(uint32_t t);
+lie_qwen_experts_route lie_qwen_experts_route_select(
+    const lie_qwen_experts_request *r) {
+    if (!r) return LIE_QWEN_EXPERTS_VECTOR;
+    const bool tiled=lie_qwen_expert_matrix_rows(r->prefill,r->rows) &&
+        lie_qwen_matrix_rows(r->prefill,r->tokens);
+    if (tiled) return LIE_QWEN_EXPERTS_TILED;
+    const lie_qwen_expert_binding *w=&r->weight;
+    if (!r->prefill && r->tokens==1 && r->rows==10 && r->used==1 &&
+        w->storage_type==LIE_GGUF_Q2_K && w->m==2560 && w->k==768 &&
+        r->expert_ff==640 && w->experts==512)
+        return LIE_QWEN_EXPERTS_FIXED_Q2_DOWN;
+    return LIE_QWEN_EXPERTS_VECTOR;
+}
+
+lie_qwen_gated_experts_route lie_qwen_gated_experts_route_select(
+    const lie_qwen_gated_experts_request *r) {
+    if (!r) return LIE_QWEN_GATED_EXPERTS_GENERIC;
+    const bool same=r->gate.storage_type==r->up.storage_type &&
+        r->gate.m==r->up.m && r->gate.k==r->up.k &&
+        r->gate.experts==r->up.experts;
+    const uint32_t type=r->gate.storage_type;
+    if (!lie_qwen_matrix_rows(r->prefill,r->tokens) && r->used<=32 &&
+        same && gated_type(type))
+        return LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR;
+    if (!lie_qwen_expert_matrix_rows(r->prefill,r->tokens) && same)
+        return LIE_QWEN_GATED_EXPERTS_VECTOR_PAIR;
+    if (same && type==LIE_GGUF_IQ2_XXS)
+        return LIE_QWEN_GATED_EXPERTS_IQ2_PAIR;
+    if (same && type==LIE_GGUF_Q4_K)
+        return LIE_QWEN_GATED_EXPERTS_Q4_PAIR;
+    return LIE_QWEN_GATED_EXPERTS_GENERIC;
+}
 static uint32_t block(uint32_t t) {
     switch (t) {
     case LIE_GGUF_Q5_1:

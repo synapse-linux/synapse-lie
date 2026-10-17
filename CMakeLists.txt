@@ -758,6 +758,10 @@ if(BUILD_TESTING)
   target_compile_features(test-qwen-moe-vector PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-moe-vector PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-moe-vector-original-dispatch COMMAND test-qwen-moe-vector)
+  add_executable(test-qwen-expert-host-route tests/test_qwen_expert_host_route.cpp)
+  target_compile_features(test-qwen-expert-host-route PRIVATE cxx_std_20)
+  target_link_libraries(test-qwen-expert-host-route PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-expert-original-host-route COMMAND test-qwen-expert-host-route)
   add_executable(test-qwen-token-ops tests/test_qwen_token_ops.cpp)
   target_compile_features(test-qwen-token-ops PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-token-ops PRIVATE lie_qwen_matrix)
@@ -1576,6 +1580,10 @@ if(BUILD_TESTING)
   add_test(NAME qwen-f32-prefill-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_recipe.cmake)
   set_tests_properties(qwen-f32-prefill-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-expert-selected-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_expert_host_recipe.cmake)
+  set_tests_properties(qwen-expert-selected-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-q2-optimized-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}

@@ -15,6 +15,37 @@ typedef struct {
     uint32_t storage_type, k, m, tokens, used, input_stride;
     bool gated, fixed_q2_down;
 } lie_qwen_moe_vector_shape;
+/* Exact selected host routes for the existing expert launchers. A route does
+ * not allocate scratch, access expert IDs or perform numerical work. */
+typedef struct {
+    uint32_t storage_type, k, m, experts;
+} lie_qwen_expert_binding;
+typedef struct {
+    lie_qwen_expert_binding weight;
+    uint32_t rows, used, tokens, expert_ff;
+    bool prefill;
+} lie_qwen_experts_request;
+typedef enum {
+    LIE_QWEN_EXPERTS_VECTOR = 0,
+    LIE_QWEN_EXPERTS_FIXED_Q2_DOWN,
+    LIE_QWEN_EXPERTS_TILED
+} lie_qwen_experts_route;
+lie_qwen_experts_route lie_qwen_experts_route_select(
+    const lie_qwen_experts_request *);
+typedef struct {
+    lie_qwen_expert_binding gate, up;
+    uint32_t tokens, used;
+    bool prefill;
+} lie_qwen_gated_experts_request;
+typedef enum {
+    LIE_QWEN_GATED_EXPERTS_GENERIC = 0,
+    LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR,
+    LIE_QWEN_GATED_EXPERTS_VECTOR_PAIR,
+    LIE_QWEN_GATED_EXPERTS_IQ2_PAIR,
+    LIE_QWEN_GATED_EXPERTS_Q4_PAIR
+} lie_qwen_gated_experts_route;
+lie_qwen_gated_experts_route lie_qwen_gated_experts_route_select(
+    const lie_qwen_gated_experts_request *);
 typedef enum {
     LIE_QWEN_MOE_VECTOR,
     LIE_QWEN_MOE_GROUP_SLOTS,
