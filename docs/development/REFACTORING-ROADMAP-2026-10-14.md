@@ -98,7 +98,8 @@ boundary complete. Phase F remains deferred by the owner.
 is the only active block. E08's original-model/device acceptance and the E08
 parent remain open. The first E09.1 C17 live-frontier, pre-inference setup and
 shared generation-range extractions have host receipts; the selected cache-OFF
-source contract is still disabled and failing.
+source contract is still disabled and failing. The [C++ boundary audit](E09-CXX-BOUNDARY-AUDIT-2026-10-18.md)
+tracks which host decisions are next and which provider/HIP sources remain C++.
 No phase-end benchmark has started.
 Keep parent gates open until their own acceptance evidence exists; a checked
 source/host slice is not original-model acceptance.
@@ -189,6 +190,9 @@ source/host slice is not original-model acceptance.
       request input and the transitional Qwen C++ adapter, retaining the
       provider's penalty, grammar and sampler checks; see the
       [host receipt](validation/refactor-e09-1c-generation-range-2026-10-18.json).
+    - [ ] Extract the remaining Qwen C++ host admission decisions for
+      constraints, forced-token frontier and source-state eligibility, without
+      moving provider numerical/sampler/state-copy work.
   - [ ] Repair selected optimized exact-edit composition; re-enable and pass
     the disabled `qwen-q2-optimized-cache-off-source-contract`.
   - [ ] Repair format-only product access to `Model::device_`; link both
