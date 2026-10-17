@@ -16,36 +16,40 @@
 #include <time.h>
 #define DO(call) do {lie_status result=(call);if(result!=LIE_OK)return result;} while(0)
 static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,int ffn,lie_error *e) {
+    const lie_glm53_hc_plan plan=lie_glm53_hc_plan_make(
+        (lie_glm53_hc_request){.decode=s->phase==LIE_GLM53_DECODE,
+            .ffn=ffn!=0,.tokens=1,
+            .fused_decode=LIE_GLM53_HC_FUSED_DECODE,
+            .split_collapse_decode=LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE});
 #if LIE_GLM53_HC_FUSED_DECODE
-    if(s->phase==LIE_GLM53_DECODE) {
-        const lie_glm53_role fn_role=ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN;
-        if(!s->matrix_catalog.valid[fn_role] ||
-           s->matrix_catalog.plans[1][fn_role].variant!=GLM53_MATRIX_HC_DECODE)
+    if(plan.mode==GLM53_HC_FUSED_DECODE) {
+        if(!s->matrix_catalog.valid[plan.fn] ||
+           s->matrix_catalog.plans[1][plan.fn].variant!=GLM53_MATRIX_HC_DECODE)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash fused mHC decode binding");
         lie_status launched=lie_glm53_gpu_hc_fused_decode(s->gpu,s->collapsed,s->split,
             s->qwen_scratch,residual,
-            s->weights[layer][fn_role],
-            s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
-            s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e);
-        DO(observed_matrix(s,fn_role,GLM53_MATRIX_HC_DECODE,launched));
+            s->weights[layer][plan.fn],
+            s->weights[layer][plan.scale],
+            s->weights[layer][plan.base],e);
+        DO(observed_matrix(s,plan.fn,GLM53_MATRIX_HC_DECODE,launched));
         return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
-            s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
+            s->weights[layer][plan.norm],4096,1e-5f,e);
     }
 #endif
     DO(lie_glm53_gpu_rms(s->gpu,s->flat,residual,NULL,16384,1e-5f,e));
-    DO(lie_glm53_session_matrix(s,layer,ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,s->mix,s->flat,0,e));
+    DO(lie_glm53_session_matrix(s,layer,plan.fn,s->mix,s->flat,0,e));
 #if LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE
-    if(s->phase==LIE_GLM53_DECODE) {
+    if(plan.mode==GLM53_HC_SPLIT_COLLAPSE_DECODE) {
         DO(lie_glm53_gpu_hc_split_collapse_decode(s->gpu,s->collapsed,s->split,
-            residual,s->mix,s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
-            s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e));
+            residual,s->mix,s->weights[layer][plan.scale],
+            s->weights[layer][plan.base],e));
         return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
-            s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
+            s->weights[layer][plan.norm],4096,1e-5f,e);
     }
 #endif
-    DO(lie_glm53_gpu_hc_split(s->gpu,s->split,s->mix,s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e));
+    DO(lie_glm53_gpu_hc_split(s->gpu,s->split,s->mix,s->weights[layer][plan.scale],s->weights[layer][plan.base],e));
     DO(lie_glm53_gpu_hc_collapse(s->gpu,s->collapsed,residual,s->split,4096,0,e));
-    return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
+    return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->weights[layer][plan.norm],4096,1e-5f,e);
 }
 static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
 #if LIE_GLM53_KDA_QKV_DECODE_GROUP && LIE_GLM53_QWEN_PROJECTIONS_DECODE

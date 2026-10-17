@@ -91,7 +91,7 @@ qualification is explicitly deferred to E11, keep the parent unchecked but
 allow the next implementation block after its source/host receipt is checked.
 An open parent remains open while any child or acceptance gate is open.
 
-**Active block:** E07.G2, GLM HC host route. Complete and receipt each
+**Active block:** E07.G3, GLM DSA/indexer host route. Complete and receipt each
 G subblock before starting the next. The E07 parent remains open through its GLM,
 consolidated-source and original-model gates. E06c implementation is complete,
 but E06c acceptance remains open in E11. E08–E13 have no completed delivery
@@ -128,17 +128,27 @@ merge into `develop`; this branch does not merge itself.
 | E07.QR2d — GDN output | [x] Closed | [Receipt](validation/refactor-e07-qwen-gdn-output-2026-10-17.json): 10,368 original-predicate host cases per normal/ASan/UBSan run, selected/format-only source and linked product checks; no model run. F16 probe, numerical calls and state lifetime remain with the executor. |
 | E07.G0 — GLM remaining-dispatch audit | [x] Closed | [Source map](E07-GLM-REMAINING-DISPATCH-MAP-2026-10-17.md): reached KDA, HC, DSA and routed predicates, existing C17 owners, source/host boundaries and preserved errors/fallback; no source or numerical change. |
 | E07.G1 — GLM KDA host route | [x] Closed | [Receipt](validation/refactor-e07-glm-kda-host-2026-10-17.json): C17 owns the repeated 512-token admission and original Q4_K/Q8_0 binding; decode grouping was already catalog-owned. Focused normal/ASan/UBSan, chunk/packed recording graph and GPU-masked selected/OFF product links pass. No model run. |
-| E07.G2 — GLM HC host route | [ ] **Active** | Move only duplicated reached HC fused/split/regular host selection into C17; retain HIP numerical calls, residual and scratch lifetime, call order, errors and fallback. Focused normal/sanitizer, selected/OFF links and receipt. |
-| E07.G3 — GLM DSA/indexer host route | [ ] Pending G2 | Reconcile the 2048-position predicate and MHA/sparse/verify/decode-split selection with C17 index and layout plans; preserve masks, tail, history, precision, errors and fallback. Move only duplicate reached policy; receipt the audit or transfer. |
+| E07.G2 — GLM HC host route | [x] Closed | [Receipt](validation/refactor-e07-glm-hc-host-2026-10-17.json): C17 selects fused/split/regular HC and tensor roles; focused normal/ASan/UBSan, HC-on recording graph, and GPU-masked HC-on/selected/OFF bench/server links pass. Numerical calls and lifetimes remain in the executor; no model run. |
+| E07.G3 — GLM DSA/indexer host route | [ ] **Active** | Reconcile the 2048-position predicate and MHA/sparse/verify/decode-split selection with C17 index and layout plans; preserve masks, tail, history, precision, errors and fallback. Move only duplicate reached policy; receipt the audit or transfer. |
 | E07.G4 — GLM routed FFN host route | [ ] Pending G3 | Reconcile dense/shared-expert selection and decode/prefill expert paths with C17 binding and routed plans; retain expert IDs, weights, ticket lifetime, errors and fallback. Move only duplicate reached policy; receipt the audit or transfer. |
 | E07.V — consolidated source/OFF check | [ ] Open | Verify all reached source bindings, focused dispatch cases, selected and format-only/OFF bench/server links; record a consolidated receipt. Existing bounded link receipts do not close this row. |
 | E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
-| E08 | [ ] Not started | Model load, ownership transfer, retry and close; lifecycle receipt. |
-| E09 | [ ] Not started | Shared session/decode, KV, commit/rollback and cancellation; lifecycle receipt. |
-| E10 | [ ] Not started | Vision image preparation, encoder/state and restore/fault evidence. |
-| E11 | [ ] Not started | Coordinated original-model acceptance and deferred E06c/E07 acceptance. |
-| E12 | [ ] Not started | Retire only qualified provider dependencies; product and ABI receipt. |
-| E13 | [ ] Not started | Historical 2/4/6/8K Q2 PP/TG comparison after E06–E12, then hand branch to user for integration. |
+| E08.1 — model load/ownership | [ ] Pending E07.V | Centralize reached load and ownership transfer without changing the provider's live numerical behavior. |
+| E08.2 — model retry/close | [ ] Pending E08.1 | Exercise partial construction, repeated close, device failure and retry with focused normal/sanitizer tests. |
+| E08.V — model lifecycle acceptance | [ ] Pending E08.2 | Linked bench/server lifecycle evidence and receipt; retire the reached provider `Model` only after qualification. |
+| E09.1 — shared session/decode | [ ] Pending E08.V | One sequence owner for bench/server; isolate batch/decode admission and KV use. |
+| E09.2 — commit/rollback/cancel | [ ] Pending E09.1 | Preserve sampler/MTP token choice and order; close partial mutation, cancellation and output publication. |
+| E09.V — session lifecycle acceptance | [ ] Pending E09.2 | Normal/sanitizer linked evidence and receipt before retiring the reached provider `Session`. |
+| E10.1 — vision preparation/ownership | [ ] Pending E09.V | Trace original-image preparation, encoder and state across shared request/model boundaries. |
+| E10.2 — restore/rebind/fault | [ ] Pending E10.1 | Check snapshot restore, cancellation, failure cleanup and original-image evidence. |
+| E10.V — vision/state acceptance | [ ] Pending E10.2 | Record original-image and fault receipt before retiring the provider wrapper. |
+| E11.1 — original-model test scope | [ ] Pending E06c–E10 | Freeze coordinated Qwen/GLM inputs, reference, GPU ownership and lease conditions. |
+| E11.2 — behavior/numerics | [ ] Pending E11.1 | Compare grammar/tool, long context, MTP, cancellation, errors, history, RNG and output IDs. |
+| E11.V — acceptance | [ ] Pending E11.2 | Per-family receipts; close deferred E06c/E07 model gates only on matching evidence. |
+| E12.1 — qualified dependency retirement | [ ] Pending E11.V | Remove only provider code/links proved unused; retain required numerical and compatibility leaves. |
+| E12.V — product/contracts | [ ] Pending E12.1 | Build matrix, installed product, ABI/state/metrics, README and MIT provenance receipt. |
+| E13.1 — historical Q2 performance | [ ] Pending E12.V | Same reference and geometry for 2/4/6/8K PP/TG; record numerical behavior and regressions. |
+| E13.V — phase handoff | [ ] Pending E13.1 | Phase-end receipt and clean branch; user handles the merge into `develop`. |
 
 Update this table and the matching detailed item when each block receives its
 receipt. A checked source/host boundary is not a checked model-acceptance gate.
@@ -298,9 +308,12 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       records focused normal/ASan/UBSan, chunk/packed recording-graph and
       selected/OFF linked checks. Scratch, history, caller errors, launch
       order and fallback remain unchanged; no original-model run occurred.
-    - [ ] **G2 HC:** move only duplicated fused/split/regular host selection;
-      preserve residual/scratch lifetime, numerical calls, caller errors,
-      launch order and fallback; record focused and linked evidence.
+    - [x] **G2 HC:** the [G2 receipt](validation/refactor-e07-glm-hc-host-2026-10-17.json)
+      records the C17 fused/split/regular route, role mapping and fused-apply
+      threshold with focused normal/ASan/UBSan, HC-on recording graph and
+      GPU-masked HC-on/selected/OFF links. Residual/scratch lifetime,
+      numerical calls, caller errors, launch order and fallback remain with
+      the executor; no original-model run occurred.
     - [ ] **G3 DSA/indexer:** reconcile the position threshold and MHA,
       sparse, verify and decode-split choices with the C17 plans. Preserve
       masks, tail, history and precision; receipt either a bounded move or an
@@ -382,7 +395,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.G2 GLM HC host route.** Receipt each
+**Next serial block: E07.G3 GLM DSA/indexer host route.** Receipt each
 bounded G subblock before starting the next. E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and

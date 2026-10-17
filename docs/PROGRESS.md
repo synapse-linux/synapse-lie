@@ -2,6 +2,26 @@
 
 # Development progress
 
+## October 17 — Phase E checklist and E07.G2 GLM HC host route
+
+The [phase E checklist](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
+now separates the remaining model, session, Vision, acceptance, retirement and
+historical-performance work into visible unchecked blocks. E01–E05, the E06
+source blocks and the E07 host blocks through G2 have receipts; E06c/E07
+original-model acceptance remains open. E07.G3 DSA/indexer is the next serial
+block. E08–E13 have no completed delivery block, and the user owns the later
+merge into `develop`.
+
+For G2, a C17 HC plan now selects reached fused decode, split/collapse decode,
+regular HC and fused prefill, plus attention/FFN tensor roles and the existing
+257-token fused-apply threshold. The GLM session retains HIP numerical calls,
+scratch and residual lifetime, matrix observation, launch order, errors and
+fallback. Focused normal and ASan/UBSan tests, the HC-on recording graph and
+GPU-masked HC-on/selected/OFF bench/server links pass. The
+[G2 receipt](development/validation/refactor-e07-glm-hc-host-2026-10-17.json)
+records exact checks and source hashes. No GPU execution, original-model
+inference or performance measurement occurred.
+
 ## October 17 — E07.QR2d selected Qwen GDN output host route
 
 The selected `LinearAttention` now asks one C17 host route whether to probe
