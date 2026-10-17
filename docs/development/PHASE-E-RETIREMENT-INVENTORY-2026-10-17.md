@@ -11,26 +11,24 @@ remove the provider object that calls them.
 | --- | --- | --- |
 | `gufo.cpp` model root | `qfn::Model::LieLoad`, `LieCreateSession`, model close, GGUF metadata and predictor reader; adapter retains `shared_ptr<Model>`. C17 now owns published-handle loans, last-close retry and the inference-failure latch. | C17 model root must still own reader, tokenizer, weights, executor and checked partial construction/close. Remove the adapter's upstream model pointer only after load failure, cancellation and close-retry parity. |
 | `engine.hpp` `Model` | GGUF and MTP readers, weights, tokenizer, n-gram, device model, executor, vision encoder and C17 physical MTP batch controller | Transfer each remaining live resource to the existing C17 catalog/resource owners. The physical batch width/cost state now has a C17 implementation, while the Gufo `Model` still stores the C value. Keep numerical HIP leaves behind a narrow borrowed interface. Verify original tensor routes, MTP and vision before unlinking `Model`. |
-| `engine.hpp` `Session` | Upstream model and device-session pointers, C17 token/logit storage, C17 draft-length/acceptance state and image prompt; `Sync`, `Evaluate`, `DecodeStep`, `DecodeBatch`, `EvaluateBatch`, snapshot and restore | C17 session root must own validity, cancellation, sampling/draft history and resource retirement. `Sync`/`Evaluate` control, single-request decode-cycle sequencing and host storage have moved. Isolated batch admission, model/peer independence, retry/invalidation, MTP round order, ordered result publication and per-session draft policy are C17. The immutable snapshot byte allocation/copy/retirement is C17 while its device payload producer is still C++; sampling/verification leaves, active-request/forward orchestration and final device session have not moved. Preserve completed-peer outcomes and partial-mutation invalidation. |
+| `engine.hpp` `Session` | Upstream model pin and a borrowed device-session view, C17-owned native-session resource slot, C17 token/logit storage, C17 draft-length/acceptance state and image prompt; `Sync`, `Evaluate`, `DecodeStep`, `DecodeBatch`, `EvaluateBatch`, snapshot and restore | C17 session root must still own validity, cancellation and remaining sampling/draft history. `Sync`/`Evaluate` control, single-request decode-cycle sequencing, host storage, batch admission/ordered results, MTP round order and per-session draft policy are C17. The immutable snapshot bytes and the native `rocm::Session` close/destroy lifetime are C17-owned; the numerical device operations and snapshot payload producer are still C++. Sampling/verification leaves, active-request/forward orchestration and outer provider `Session` have not moved. Preserve completed-peer outcomes and partial-mutation invalidation. |
 | `kernels/rocm/executor.cpp` `Executor`, `Session`, `DeviceModel` | Graphs, scratch, device buffers, stream, vision injection, forward/rollback and snapshot paths | Bind existing C17 graph, scratch, resource, transfer and launch owners to the final model/session roots. Retire a device handle only after queued work and dependent embeddings/graphs complete; preserve failed close for retry. |
 | `kernels/rocm/batch.cpp` | `ForwardBatch`, `MtpForwardBatch`, row scratch, route and head selection | C17 decides isolated batch admission, retry/invalidation, common MTP width and per-session acceptance history. The selected decode batch's MTP head/body round order and post-head cancellation check now also belong to C17; proposal sampling and device work remain C++ leaves. Active-request/forward orchestration and loan lifetime remain to transfer. Compare isolated and batched output/state, cancellation, rollback and per-peer errors. |
 | `vision/prompt.hpp` `Prompt` | C17 request scope owns physical tokens, ordered image grids, resized RGB8 and cache identities. Optimized `Prompt` borrows token, grid and image views. The C17 Vision input owner retains the committed session grid layout. Native and compact snapshot grid decoding use C17; the compact GPU snapshot still owns device payload and restore order in C++. | Transfer device session root and encoder ownership to C17 before retiring the provider. Keep the numerical HIP leaf until image inference is qualified. |
 | `gufo.cpp` request and sampling bridge | Provider methods still supply some token text, tokenizer access, model metadata, decode and batch result types | Replace upstream types at the C ABI boundary after exact text/tool/special-token and sampling/RNG/history parity. Keep unsupported modes explicit. |
 
-The prompt storage transfer described below is already present in the selected
-variant. The next ownership boundary is the outer provider `Session`, not a
-repeat of prompt storage. In the selected `engine.hpp`, `Session` still holds
-`std::shared_ptr<Model> model_` and `std::unique_ptr<rocm::Session> session_`.
-Its constructor accepts both, and its checked release callback calls
-`session_->LieCloseResources`, then resets the pointer. The C17 release plan
-owns the *order and retry cursor* but does not yet own that device-session
-object. Direct `session_` borrows remain throughout forward, batch, snapshot,
-rollback and Vision operations. Transfer the device-session lifetime to a C17
-resource owner with a borrowed typed HIP view; preserve partial-construction
-cleanup, failed-close retry, model pinning and every numerical call site.
-Do not remove the `Model` pin until the C17 model loan covers all provider and
-standalone uses. The exact current source is the generated selected provider
-from the source-bound build receipt, not an unselected pristine Gufo class.
+The prompt storage transfer described below was already present in the selected
+variant. The native device-session lifetime is now held in `lie_resource_slot`:
+the selected `Session` has only a typed borrowed `rocm::Session` view for its
+unchanged numerical calls. The C17 slot runs checked close before destruction,
+retains the object on close failure for retry, rejects wrong-thread/reentrant
+release and receives a partially published device session if construction
+throws. This does not retire the outer provider `Session` or its
+`std::shared_ptr<Model>` pin. Direct device-session borrows remain in forward,
+batch, snapshot, rollback and Vision operations. Do not remove the `Model` pin
+until the C17 model loan covers all provider and standalone uses. The exact
+current source is the generated selected provider from its source-bound build
+receipt, not an unselected pristine Gufo class.
 
 The current prompt-storage consumers make this a single ownership migration,
 not a field rename:

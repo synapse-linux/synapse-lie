@@ -5,6 +5,8 @@
 #include "lie/checked_release.hpp"
 #include "lie/session_storage.hpp"
 #include "lie/model_root.h"
+#include "lie/resource_slot.h"
+#include "lie/qwen_mtp_length.h"
 #include "lie/qwen_model_construction.h"
 #include "lie/steering.h"
 #include "lie/qwen_matrix.h"
@@ -167,11 +169,20 @@ public:
     unsigned MaxContext()const{return options_.max_context;}
     bool HasMtp()const{return bool(mtp_weights_);}
 };
+struct BorrowedDeviceSession {
+    rocm::Session *value{};
+    explicit operator bool()const noexcept{return value!=nullptr;}
+    rocm::Session *get()const noexcept{return value;}
+    rocm::Session *operator->()const noexcept{return value;}
+    rocm::Session &operator*()const noexcept{return *value;}
+    void reset()noexcept{value=nullptr;}
+};
 class Session {
 public:
-    lie_release_plan lie_release_{};std::shared_ptr<Model> model_;std::unique_ptr<rocm::Session> session_;
-    struct Policy {Policy(unsigned,unsigned){}} draft_length_;lie::session_storage::QwenHost lie_host_;lie::session_storage::View<float> logits_{&lie_host_.logits};
+    lie_release_plan lie_release_{};std::shared_ptr<Model> model_;lie_resource_slot native_session_owner_{};BorrowedDeviceSession session_{};
+    lie_qwen_mtp_length draft_length_{};lie::session_storage::QwenHost lie_host_;lie::session_storage::View<float> logits_{&lie_host_.logits};
     Session(std::shared_ptr<Model>,std::unique_ptr<rocm::Session>);
+    ~Session();bool LieAdoptNative(std::unique_ptr<rocm::Session>,std::string*);
     bool LieClose(std::string*);
     bool LieConfigureSteering(float,float,std::string*){return true;}
 };

@@ -1,0 +1,37 @@
+{
+  "schema": "synapse-lie.phase-e.validation.v1",
+  "date": "2026-10-17",
+  "branch": "feature/core-owner-phase4-integration",
+  "scope": "selected optimized Qwen native rocm::Session close/destroy lifetime only",
+  "source": {
+    "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "recipe": "adapters/gufo-state/qwen-session-resource-owned-edits.json",
+    "recipe_sha256": "24da11e7e885a4c54b8bed4c4b2234ac2d2f6718436d519dba9c06f6d0de36de",
+    "c17_header_sha256": "f2c9bb98b4911e1f9e1e2df96a042658933e97240aed4fbc531a5d26cf7708a3",
+    "c17_source_sha256": "60d7e42a65a725478970e7d6515714b59d40b7dfd7767cc562532e1d670ddb8",
+    "provider_receipt": "evidence/ref-e-session-resource-r135-20261017/result.json",
+    "provider_receipt_sha256": "b6300ef6bb175cc74a82ff49e965194b12ae759dd3aed57b236a2f167cf0063d"
+  },
+  "checks": {
+    "provider_build_and_source_verification_exit": 0,
+    "host_focused_ctest": "3/3 passed",
+    "host_asan_ubsan_focused_ctest": "3/3 passed; ASAN_OPTIONS=detect_leaks=0 because LSan cannot initialize under ptrace",
+    "selected_product_build_exit": 0,
+    "selected_product_focused_ctest": "3/3 passed",
+    "bench_build_info_masked_exit": 0,
+    "server_build_info_masked_exit": 0,
+    "bench_sha256": "29bba5cc7489c5128ea5f4f69152c4ee76d78b49e0457192a613813db4217459",
+    "server_sha256": "d6a4ad3e00eaa2a51f47ea6c1c7f302ab23a5b1dab86ccdc0e9bcf305aa9b88c"
+  },
+  "failure_evidence": [
+    "evidence/ref-e-session-resource-host-build.log",
+    "evidence/ref-e-session-resource-host-build-r4.log",
+    "evidence/ref-e-session-resource-product-build-retry.log"
+  ],
+  "limits": [
+    "No original-model inference or GPU performance measurement in this increment",
+    "Outer provider Session and shared_ptr<Model> remain transitional",
+    "Forward, sampler, batch numerical and Vision device operations remain C++/HIP",
+    "Phase E is not complete"
+  ]
+}

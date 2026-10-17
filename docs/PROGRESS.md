@@ -2,6 +2,21 @@
 
 # Development progress
 
+## October 17 — C17 Qwen native-session resource ownership
+
+The selected optimized Qwen provider now gives its native `rocm::Session` to
+an owner-thread C17 resource slot. C++ keeps a typed borrowed view for the
+unchanged forward, batch, snapshot and Vision calls. The slot runs checked
+close before destruction, retains a failed close for retry and rejects
+wrong-thread or reentrant release. A partially published GPU session is adopted
+before construction failure propagates. The outer provider `Session` and its
+`shared_ptr<Model>` pin remain; this is one ownership boundary, not complete
+Gufo retirement. Focused host and linked-product lifecycle tests pass, as do
+ASan/UBSan checks. The source-bound provider and bench/server products compile
+and masked build-info succeeds. No GPU inference or performance test ran, so
+phase E and its phase-end qualification remain open.
+[Validation receipt](development/validation/refactor-qwen-native-session-resource-2026-10-17.json).
+
 ## October 17 — C17 Qwen model-root failure state
 
 The selected Qwen adapter now stores its inference-failure latch in the C17
