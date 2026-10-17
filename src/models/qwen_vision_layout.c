@@ -97,7 +97,7 @@ lie_status lie_qwen_vision_layout_decode_native(const uint8_t *bytes,
        byte_count!=grid_count*sizeof(lie_qwen_image_grid) ||
        grid_count>capacity || (grid_count&&(!bytes||!out)))
         return fail(e,"invalid image snapshot layout bytes");
-    lie_qwen_image_grid staged[LIE_QWEN_VISION_MAX_GRIDS];
+    lie_qwen_image_grid staged[LIE_QWEN_VISION_MAX_GRIDS]={0};
     if(byte_count)memcpy(staged,bytes,byte_count);
     lie_status rc=lie_qwen_vision_layout_validate(staged,grid_count,max_context,e);
     if(rc!=LIE_OK)return rc;
