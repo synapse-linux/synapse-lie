@@ -185,6 +185,13 @@ lie_status lie_qwen_pending_chain_begin(lie_session_buffer *, int32_t anchor,
     lie_error *);
 lie_status lie_qwen_pending_chain_append(lie_session_buffer *, int32_t draft,
     lie_error *);
+/* Publish one selected batch-Evaluate token after its forward/logit selection.
+ * The original batch path keeps the immediately previous position as its
+ * hidden base. The outer batch finalizer owns validity and retry; allocation
+ * failure leaves hidden_base advanced but the history unappended, matching the
+ * selected provider's partial state before exception projection. */
+lie_status lie_qwen_batch_evaluate_publish(lie_qwen_session_host *,
+    int32_t token, lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

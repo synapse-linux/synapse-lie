@@ -168,6 +168,23 @@ static void pending_chain_cases(void) {
     assert(chain.count == 1 && ((int32_t *)chain.data)[0] == 13);
     lie_session_buffer_release(&chain);
 }
+static void batch_evaluate_publish_cases(void) {
+    lie_qwen_session_host host;
+    lie_qwen_session_host_init(&host);
+    const int32_t prompt[] = {3, 5, 7};
+    assert(lie_session_buffer_append(&host.tokens, prompt, 3) == LIE_OK);
+    host.hidden_base = 1;
+    assert(lie_qwen_batch_evaluate_publish(&host, 11, NULL) == LIE_OK);
+    assert(host.hidden_base == 3 && host.tokens.count == 4 &&
+        ((int32_t *)host.tokens.data)[3] == 11);
+    assert(lie_qwen_batch_evaluate_publish(&host, 13, NULL) == LIE_OK);
+    assert(host.hidden_base == 4 && host.tokens.count == 5 &&
+        ((int32_t *)host.tokens.data)[4] == 13);
+    lie_error error = {0};
+    assert(lie_qwen_batch_evaluate_publish(NULL, 17, &error) == LIE_INVALID);
+    assert(!strcmp(error.message, "Invalid Qwen batch evaluate binding"));
+    lie_qwen_session_host_release(&host);
+}
 typedef struct {
     lie_qwen_decode_prepare_action events[16];
     size_t count;
@@ -431,6 +448,7 @@ int main(void) {
     commit_cases();
     draft_replay_cases();
     pending_chain_cases();
+    batch_evaluate_publish_cases();
     prepare_cases();
     verify_cases();
     finish_cases();

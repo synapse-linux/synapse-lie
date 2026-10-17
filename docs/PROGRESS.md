@@ -20397,3 +20397,15 @@ measurement. The C++ pending sidecar, active forward and outer Model/Session
 still block gate 6.2. The
 [pending-chain receipt](development/validation/refactor-qwen-pending-chain-2026-10-17.json)
 records the source and verification scope.
+
+### Phase E: C17 Qwen batch-Evaluate publication (October17)
+
+The selected batch-Evaluate path now publishes its hidden base and physical
+token through C17 after the unchanged numerical forward and logit selection.
+The existing batch finalizer keeps validity/retry ownership, and the provider
+keeps device and cancellation leaves. Normal/ASan/UBSan host tests, pinned
+provider compilation, linked bench/server and product tests pass. No GPU
+inference or performance run was made. Active batch forward and the outer
+Model/Session remain open under 6.2. The
+[batch-Evaluate receipt](development/validation/refactor-qwen-batch-evaluate-publish-2026-10-17.json)
+records the evidence and limits.

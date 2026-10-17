@@ -1068,6 +1068,14 @@ focused checks, original-model qualification and merge status remain distinct.
   pinned provider compilation and linked bench/server pass; no original-model
   or GPU qualification ran. See the
   [pending-chain receipt](validation/refactor-qwen-pending-chain-2026-10-17.json).
+  The selected batch-Evaluate path now calls C17 to publish the previous
+  hidden position and appended physical token after the unchanged batch
+  forward/logit selection. This removes another direct C++ host-history
+  mutation without changing the selected partial state on allocation failure.
+  The common finalizer still owns validity and retry. Focused normal and
+  sanitizer tests, pinned provider and linked bench/server pass; model/GPU
+  parity remains untested. See the
+  [batch-Evaluate receipt](validation/refactor-qwen-batch-evaluate-publish-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload
