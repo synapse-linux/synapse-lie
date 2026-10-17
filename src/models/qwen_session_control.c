@@ -120,6 +120,38 @@ lie_status lie_qwen_session_decode(lie_qwen_session_host *host,
     host->valid = status == LIE_OK;
     return status;
 }
+lie_status lie_qwen_decode_commit(lie_qwen_session_host *host,
+    lie_qwen_mtp_length *length, const lie_qwen_decode_commit_plan *plan,
+    lie_qwen_decode_commit_leaf leaf, void *context, lie_error *error) {
+    if (!host || !length || !plan || !leaf || !plan->chain ||
+        !plan->chain_count || !plan->keep || plan->keep > plan->chain_count ||
+        (!plan->speculative && (plan->chain_count != 1 || plan->keep != 1)))
+        return fail(error, "Invalid Qwen decode commit binding");
+    if (!plan->speculative) lie_qwen_mtp_length_observe_ar_token(length);
+    host->hidden_base = plan->base;
+    lie_status status = lie_session_buffer_append(&host->tokens,
+        plan->chain, plan->keep);
+    if (status != LIE_OK) return status;
+    if (!plan->speculative) {
+        status = leaf(context, LIE_QWEN_DECODE_ACCEPT, plan->chain, 1, error);
+        if (status != LIE_OK) return status;
+    }
+    status = leaf(context, LIE_QWEN_DECODE_RESULT,
+        plan->chain, plan->keep, error);
+    if (status != LIE_OK) return status;
+    if (!plan->speculative) return LIE_OK;
+    host->statistics.cycles += 1;
+    host->statistics.drafted += plan->chain_count - 1;
+    host->statistics.accepted += plan->keep - 1;
+    lie_qwen_mtp_length_observe(length, plan->keep - 1,
+        plan->stop ? plan->keep - 1 : plan->chain_count - 1, plan->base);
+    status = leaf(context, LIE_QWEN_DECODE_REWIND, NULL, 0, error);
+    if (status != LIE_OK) return status;
+    if (plan->has_correction)
+        return leaf(context, LIE_QWEN_DECODE_DEFER,
+            &plan->correction, 1, error);
+    return LIE_OK;
+}
 lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
     const lie_qwen_session_control_operations *ops, void *reset_context,
     const uint8_t *incoming, size_t incoming_bytes,

@@ -345,6 +345,14 @@ while the provider still prepares its target distribution and controls
 stop/rollback. None of this request state
 is persisted in DS4 model-prefix snapshots or alters KV cache identity.
 
+After the selected Qwen decode forward and optional rollback, the C17 session
+owner publishes the accepted host token chain, hidden base, draft statistics
+and adaptive MTP length state. Borrowed provider callbacks still accept the
+ordinary token into the sampler, fill the caller's result, rewind the device
+and defer a sampled correction in their original order. The provider still
+prepares and verifies proposals and owns device execution; this publication
+boundary does not qualify original-model output or retire `Session`.
+
 The owned C17 compact/speculative probability component uses borrowed rows and
 caller-owned scratch only. It retains no proposal, model state or pointers, and
 changes no DS4 RAM/SSD format, cache identity or predictor/controller checkpoint.

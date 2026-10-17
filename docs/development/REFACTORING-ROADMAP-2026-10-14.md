@@ -1023,6 +1023,14 @@ focused checks, original-model qualification and merge status remain distinct.
   checks pass. Active forward execution and session/device ownership still
   remain in the provider; see the
   [round-order receipt](validation/refactor-qwen-mtp-rounds-2026-10-17.json).
+  The selected post-forward decode commit now runs in C17: it appends accepted
+  host tokens, publishes the hidden base and updates draft statistics/length
+  after the existing device rollback. Provider leaves still accept into the
+  sampler, populate the caller result, rewind the device and defer a sampled
+  correction in the original sequence. This removes one reached C++ mutation
+  boundary but does not transfer `PrepareDecode`, proposal verification,
+  rollback, active forward execution or the outer `Session`; gate 6.2 remains
+  open. See the [decode-commit receipt](validation/refactor-qwen-decode-commit-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload

@@ -20318,3 +20318,13 @@ reference/candidate/fallback comparison passes 1,728 compact profiles and
 original-model, device or Session stop/rollback qualification. The selected
 ON/OFF product and focused sanitizer checks pass; see the
 [MTP request-draw receipt](development/validation/refactor-qwen-mtp-request-draw-2026-10-17.json).
+
+The selected Qwen decode now commits accepted host tokens, hidden base, draft
+statistics and adaptive MTP length in the C17 session owner after device
+forward/rollback. Borrowed callbacks preserve sampler acceptance, result
+publication, device rewind and residual deferral order. Ordinary, speculative,
+stop, correction and partial-publication failure are covered by the focused
+host test. Proposal preparation/verification, device forward and the outer
+`Session` remain transitional; this is not original-model or performance
+qualification. The source-bound build and sanitizer evidence is recorded in
+the phase-E decode-commit validation receipt.

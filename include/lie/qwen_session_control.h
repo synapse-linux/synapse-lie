@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_SESSION_CONTROL_H
 #define LIE_QWEN_SESSION_CONTROL_H
 #include "lie/session_storage.h"
+#include "lie/qwen_mtp_length.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -55,6 +56,30 @@ typedef struct {
 } lie_qwen_session_decode_operations;
 lie_status lie_qwen_session_decode(lie_qwen_session_host *,
     const lie_qwen_session_decode_operations *, void *, lie_error *);
+/* Publish one verified decode cycle after its device forward/rollback. C17
+ * owns host history, hidden base, draft statistics and length policy. The
+ * borrowed callback preserves the existing sampler/result/device order and
+ * must not unwind across this C boundary. A failed append leaves the host
+ * invalid, with the same partial hidden-base/length state as the old path.
+ * chain is disjoint from host storage and remains readable through callbacks. */
+typedef enum {
+    LIE_QWEN_DECODE_ACCEPT = 1,
+    LIE_QWEN_DECODE_RESULT = 2,
+    LIE_QWEN_DECODE_REWIND = 3,
+    LIE_QWEN_DECODE_DEFER = 4
+} lie_qwen_decode_commit_action;
+typedef struct {
+    const int32_t *chain;
+    size_t chain_count, keep;
+    uint32_t base;
+    bool speculative, stop, has_correction;
+    int32_t correction;
+} lie_qwen_decode_commit_plan;
+typedef lie_status (*lie_qwen_decode_commit_leaf)(void *,
+    lie_qwen_decode_commit_action, const int32_t *, size_t, lie_error *);
+lie_status lie_qwen_decode_commit(lie_qwen_session_host *,
+    lie_qwen_mtp_length *, const lie_qwen_decode_commit_plan *,
+    lie_qwen_decode_commit_leaf, void *, lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

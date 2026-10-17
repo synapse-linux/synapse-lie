@@ -1,0 +1,49 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E reached Qwen post-forward decode commit owner",
+  "implementation": "After the unchanged provider verification and device rollback, C17 appends accepted host tokens, publishes hidden base/statistics and updates the MTP draft-length state. Borrowed leaves retain sampler accept, result publication, device rewind and correction deferral order.",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "include/lie/qwen_session_control.h": "f97c57bb249017fb0373a8db00132ad4fa7cf0bec98502032fc8e2e1dea0d632",
+    "src/models/qwen_session_control.c": "3efb1053ac6f576c24888e3a4117da83e62ff9395f46e1edcf09b6a70cd02ea7",
+    "tests/test_qwen_decode_cycle.c": "2b85b9d8a4db5ad133afec48c6eb7bc661b2ca206ae83eae76ad7382273fe541",
+    "cmake/qwen-session-control.cmake": "e7d78f1054804b1bbdee72e6813096c4093faeb1b95aeb2515dacb61a23fca57",
+    "cmake/provider/Source.cmake": "db21344f76f0eda4cb06e0bea1dec3c001c8f8a4e3d156cb9a0f1aba6595bfee",
+    "adapters/gufo-state/qwen-decode-commit-owned-edits.json": "ec83f375d75d66915ced243f00dc0d5d87568d145d8611f16f771820b4230809",
+    "README.md": "6fadbacbdfb7c9504d53adbf7f749d1e766bab6d6a35c66eef1b261d0687be91",
+    "docs/reference/STATE.md": "99c9741fd7fffa5f51d5d975605cdb99c22cd37beb01dbaacb0e882cbd53bca6",
+    "docs/PROGRESS.md": "93b83e288f60d82404bfddfbb28d2c5677bd4f280d3512e7507a123d8828ca55",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "45e8671bc650c6bea6877fc95e220e7d6cf14ce286019de910c5a6de2ece9591",
+    "docs/development/PHASE-E-ACTIVE-BOUNDARIES-2026-10-17.md": "3fae8adebe0bb45e5a0cacd91df621d8764ea1a69b399f064da3d943ab1bdbed",
+    "docs/development/PHASE-E-RETIREMENT-INVENTORY-2026-10-17.md": "48a41498feebe3b5b397907e4d70cfb8a0d1a6b4b2901137cc8bb828ddd48571"
+  },
+  "provider": {
+    "receipt": "evidence/ref-e-decode-commit-r176-20261017/result.json",
+    "receipt_sha256": "c2c88ed5e78aa2b388707e8ab0c21dc044bbb56596269b6c716a0b567576220e",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "product": {
+    "build": "build/ref-e-decode-commit-product-r176-20261017",
+    "bench_sha256": "d8dfcba9917e5aa0c2247e56f856dd474324b83bf03fbe0f12c3b2e5538df16c",
+    "server_sha256": "28a476eda7f86aec20b5b8c811b099a676c50e4b45f61aaba571fd6bd7a273d2",
+    "reached_symbol_evidence": "evidence/ref-e-decode-commit-r176-20261017/decode-symbols.txt",
+    "reached_symbol_sha256": "1699ba89a20554e4458d9c6f248d077bcf8cc5e31713dfa24d35e39a3276dd92"
+  },
+  "validation": {
+    "strict_c17_host_test": "exit0",
+    "focused_ctest": "3/3 exit0",
+    "related_ctest": "6/6 exit0",
+    "asan_ubsan_ctest": "2/2 exit0; leak detection disabled under ptrace",
+    "asan_ubsan_related_ctest": "5/5 exit0; leak detection disabled under ptrace",
+    "masked_build_info": "bench exit0; server exit0",
+    "source_recipe_exact_match": "provider generation/build exit0",
+    "command_results": "evidence/ref-e-decode-commit-r176-20261017/command-results.json",
+    "command_results_sha256": "ce608d813bca8db9f5573750c8f5df7da09072d1bd66ba8ce69afd9292511334"
+  },
+  "limits": [
+    "No original-model inference, device performance, output-ID or phase-end benchmark was run",
+    "Provider still owns PrepareDecode, proposal verification, rollback, forward and the outer Model/Session",
+    "Initial product and sanitizer configure failed because their default options required a separate reference/provider variant; corrected commands passed without changing the implementation"
+  ]
+}

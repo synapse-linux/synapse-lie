@@ -70,6 +70,9 @@ reached MTP proposal-verification RNG under one C17 owner; Gufo still supplies
 immutable loans and the
 transitional numerical sampling/Session calls. This host-checked transfer is
 not an original-model or performance qualification.
+The selected post-forward Qwen decode commit now publishes host tokens,
+statistics and draft length through C17; proposal verification, rollback and
+device execution still run through the transitional Session/provider path.
 The next owned HIP boundary covers activation narrowing/widening, SiLU,
 SwiGLU and sigmoid multiplication.252 original-kernel bit/tail checks and a
 separate original Qwen bench/HTTP C1 comparison pass; fused and recurrent

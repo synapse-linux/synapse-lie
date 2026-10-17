@@ -13,4 +13,5 @@ target_include_directories(lie_qwen_mtp_batch PUBLIC "${lie_session_control_root
 target_compile_features(lie_qwen_mtp_batch PUBLIC c_std_17)
 target_compile_options(lie_qwen_mtp_batch PRIVATE -ffp-contract=off)
 target_link_libraries(lie_qwen_mtp_batch PUBLIC m)
+target_link_libraries(lie_qwen_session_control PUBLIC lie_qwen_mtp_batch)
 unset(lie_session_control_root)
