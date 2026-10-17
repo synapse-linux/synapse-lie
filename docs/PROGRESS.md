@@ -19692,3 +19692,30 @@ in the [decode preparation receipt](development/validation/refactor-vision-decod
 URL/file image retrieval, Vision Prepare state, original-model image quality,
 device fault behavior and phase-E model/session ownership remain open. This
 CPU/source/link check is not a GPU or throughput result.
+
+### Phase E: C17 Qwen Vision template rendering (October17)
+
+The selected image route now renders Qwen chat text and image markers in C17.
+`lie_qwen_chat_render_vision` returns ordered `<|image_pad|>` byte offsets and
+the stable-prefix boundary; it admits the same bounded image batch as bench
+and server. The selected adapter passes those bytes and offsets to a shared
+`PrepareRenderedEncoded` image/token path. The pinned provider's original
+template call remains in the retained fallback and CPU comparison path.
+Text output remains byte-equivalent on the oracle cases; numerical kernels
+are unchanged by the source recipe.
+
+The pristine-template CPU oracle passes 11,828 cases, including 32 image cases
+with equal-offset and multi-message placement, optional picture labels, tool
+guidance and mutable assistant history. A synthetic PNG prompt matches the
+provider on physical tokens, stable-prefix length, RoPE grid, resized RGB
+pixels, image-prefix identity and cache scope. Optimized and format-only
+provider source maps change only `prompt.cpp` and `prompt.hpp`; both product
+bench/server builds and their three focused tests pass. The two focused C17
+render tests pass under ASan/UBSan. Initial fixture and build-selection
+failures, actual exit codes and artifact hashes are retained in the
+[Vision render receipt](development/validation/refactor-vision-render-preparation-2026-10-17.json).
+
+The provider still owns image/token interleaving, prepared `Prompt` storage,
+executor/device consumption and model/session resources. Original-model
+vision quality, GPU fault and performance gates were not run. Phase E remains
+open; no `develop` merge occurred.

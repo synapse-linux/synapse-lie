@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Vision rendered bytes and image offsets supplied by C17 while selected provider retains numerical prompt view",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "[[nodiscard]] Prompt PrepareEncoded(\n",
+      "new": "[[nodiscard]] Prompt PrepareRenderedEncoded(\n    VisionEncode encode, const void* encoder_context,\n    std::span<const tokenization::ChatMessage> messages,\n    std::string_view rendered, std::span<const std::size_t> image_offsets,\n    std::size_t stable_prefix_bytes, std::string_view encoder_identity,\n    std::uint32_t max_context);\n[[nodiscard]] Prompt PrepareEncoded(\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  if (!rendered)\n    throw std::invalid_argument(error);\n  Prompt prompt;\n",
+      "new": "  if (!rendered)\n    throw std::invalid_argument(error);\n  return PrepareRenderedEncoded(encode, encoder_context, messages, *rendered,\n      std::span<const std::size_t>(offsets), stable_prefix_bytes,\n      encoder_identity, max_context);\n}\n\nPrompt PrepareRenderedEncoded(VisionEncode encode, const void* encoder_context,\n    std::span<const tokenization::ChatMessage> messages,\n    std::string_view rendered, std::span<const std::size_t> offsets,\n    std::size_t stable_prefix_bytes, std::string_view encoder_identity,\n    std::uint32_t max_context) {\n  if (!encode || stable_prefix_bytes > rendered.size())\n    throw std::invalid_argument(\"invalid rendered vision prompt\");\n  Prompt prompt;\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      if (index >= offsets.size())\n        throw std::logic_error(\"image rendering lost a part\");\n",
+      "new": "      if (index >= offsets.size() || offsets[index] < cursor ||\n          offsets[index] > rendered.size() ||\n          rendered.substr(offsets[index], std::string_view(\"<|image_pad|>\").size()) !=\n              \"<|image_pad|>\")\n        throw std::logic_error(\"image rendering lost a part\");\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "          std::string_view(*rendered).substr(cursor, offsets[index] - cursor));",
+      "new": "          rendered.substr(cursor, offsets[index] - cursor));"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  append(std::string_view(*rendered).substr(cursor));",
+      "new": "  append(rendered.substr(cursor));"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      encoder_context, std::string_view(*rendered).substr(stable_prefix_bytes));",
+      "new": "      encoder_context, rendered.substr(stable_prefix_bytes));"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  append(rendered.substr(cursor));\n",
+      "new": "  if (index != offsets.size())\n    throw std::logic_error(\"image rendering has extra parts\");\n  append(rendered.substr(cursor));\n"
+    }
+  ]
+}

@@ -1640,8 +1640,24 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
             opts.require_tool_call = input->require_tool_call != 0;
             opts.max_output_bytes=gufo::tokenization::RenderedPromptBoundBytes(m->runtime->model->MaxContext());
 #if LIE_C17_QWEN_TOKENIZER
-            auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>(gufo::models::qwen::vision::PrepareEncoded(
-                lie_gufo::encode_vision_tokens,m->runtime->tokenizer,chat->messages,chat->tools,opts,
+            lie_qwen_chat_options native;lie_qwen_chat_options_init(&native);
+            native.context_tokens=m->runtime->model->MaxContext();
+            native.tool_format=format.format;
+            size_t rendered_bytes=0,offset_count=0,stable_prefix_bytes=0;
+            auto render_status=lie_qwen_chat_render_vision(input,&native,images,n,
+                opts.add_vision_id,nullptr,0,&rendered_bytes,nullptr,0,&offset_count,
+                &stable_prefix_bytes,e);
+            if(render_status!=LIE_BUFFER_SMALL)return render_status;
+            if(offset_count!=n)return error(e,LIE_INVALID,"vision image count changed during rendering");
+            std::string rendered(rendered_bytes,char{});
+            std::vector<size_t> offsets(offset_count);
+            render_status=lie_qwen_chat_render_vision(input,&native,images,n,
+                opts.add_vision_id,rendered.data(),rendered.size()+1,&rendered_bytes,
+                offsets.data(),offsets.size(),&offset_count,&stable_prefix_bytes,e);
+            if(render_status!=LIE_OK)return render_status;
+            auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>(gufo::models::qwen::vision::PrepareRenderedEncoded(
+                lie_gufo::encode_vision_tokens,m->runtime->tokenizer,chat->messages,
+                std::string_view(rendered.data(),rendered_bytes),offsets,stable_prefix_bytes,
                 encoder->identity(),m->runtime->model->MaxContext()));
 #else
             auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>(gufo::models::qwen::vision::Prepare(

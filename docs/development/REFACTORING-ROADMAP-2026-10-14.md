@@ -1239,6 +1239,14 @@ focused checks, original-model qualification and merge status remain distinct.
   bridge for this decode; URL/file retrieval and the remaining Vision Prepare
   algorithm still need ownership transfer. This is a 6.3 increment, not closure
   or a performance result.
+  Image-aware Qwen template rendering now belongs to C17 in the selected
+  route. It supplies exact image marker offsets and the mutable assistant
+  boundary to the shared provider image/token path. The pristine template
+  oracle covers multi-image/tool cases and the synthetic prompt matches token,
+  grid, pixel and identity outputs. Both provider variants and bench/server
+  products build; focused normal and sanitizer checks pass. The provider
+  still owns image/token interleaving, `Prompt` storage and device consumption,
+  so this advances 6.3 without closing it or qualifying image inference.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-input
   ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.

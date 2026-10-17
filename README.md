@@ -16,8 +16,9 @@ text/tool-history, reasoning-close and MTP comparison preserves bench/server
 IDs and finish behavior. Vision preparation and private Gufo Model/Session
 ownership remain transitional; this is not complete Gufo retirement.
 The selected vision image path uses C17 for PNG/JPEG RGB8 decoding, EXIF
-orientation parsing and pixel orientation, with the pinned provider retaining
-the image object and remaining prompt preparation.
+orientation, and image-aware Qwen prompt rendering with image offsets and a
+stable-prefix boundary. The pinned provider still owns image/token
+interleaving, the prepared prompt object and the numerical consumer.
 The selected Qwen model's load-stage order and first-error stop now belong to
 C17; the reader, vision, tokenizer and GPU operations still use provider leaves.
 Phase E is transferring Qwen numerical boundaries without changing their

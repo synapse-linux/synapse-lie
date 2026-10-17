@@ -101,5 +101,31 @@ static void span_buffers(void){
     assert(lie_qwen_chat_render_spans(&chat,&o,out,sizeof(out),&bytes,spans,2,&count,NULL)==LIE_OK);
     assert(count==1&&spans[0].bytes==m.bytes&&!memcmp(out+spans[0].offset,m.content,m.bytes));
 }
-int main(void){simple();tools();late_system_and_bound();span_buffers();
+static void vision_offsets(void){
+    const unsigned char png[33]={0x89,'P','N','G','\r','\n',0x1a,'\n',0,0,0,13,
+        'I','H','D','R',0,0,0,1,0,0,0,1};
+    lie_chat_message m={LIE_CHAT_USER,"  a b  ",7};
+    lie_chat_template chat={&m,NULL,1,NULL,0,0,{0}};
+    lie_image_input image={png,sizeof(png),LIE_IMAGE_PNG,0,4};
+    lie_qwen_chat_options o;lie_qwen_chat_options_init(&o);
+    char out[256],saved[256];memset(out,0x47,sizeof(out));memcpy(saved,out,sizeof(out));
+    size_t bytes=99,count=99,stable=99,offset=99;
+    assert(lie_qwen_chat_render_vision(&chat,&o,&image,1,false,out,0,&bytes,
+        &offset,1,&count,&stable,NULL)==LIE_BUFFER_SMALL);
+    assert(count==1&&stable==99&&!memcmp(out,saved,sizeof(out))&&offset==99);
+    assert(lie_qwen_chat_render_vision(&chat,&o,&image,1,false,out,sizeof(out),
+        &bytes,&offset,0,&count,&stable,NULL)==LIE_BUFFER_SMALL);
+    assert(stable==99&&!memcmp(out,saved,sizeof(out))&&offset==99);
+    assert(lie_qwen_chat_render_vision(&chat,&o,&image,1,false,out,sizeof(out),
+        &bytes,&offset,1,&count,&stable,NULL)==LIE_OK);
+    assert(!strcmp(out,"<|im_start|>user\na <|vision_start|><|image_pad|><|vision_end|>b<|im_end|>\n"
+        "<|im_start|>assistant\n<think>\n\n</think>\n\n"));
+    assert(!strncmp(out+offset,"<|image_pad|>",13)&&stable<bytes);
+    memcpy(saved,out,sizeof(out));size_t required=bytes;
+    image.text_offset=8;
+    assert(lie_qwen_chat_render_vision(&chat,&o,&image,1,false,out,sizeof(out),
+        &bytes,&offset,1,&count,&stable,NULL)==LIE_INVALID);
+    assert(bytes==required&&!memcmp(out,saved,sizeof(out)));
+}
+int main(void){simple();tools();late_system_and_bound();span_buffers();vision_offsets();
     puts("C17 Qwen text, strict guidance, tool correlation and refusal bounds: PASS (NOT-INFERENCE)");}

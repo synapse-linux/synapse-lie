@@ -5,6 +5,8 @@
 #include "lie/prompt.h"
 #include "lie/tool_syntax.h"
 #include "lie/tool_format.h"
+#include "lie/vision.h"
+#include <stdbool.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -30,7 +32,7 @@ const lie_tool_syntax *lie_qwen_tool_syntax(void);
  * Success writes exact bytes and a trailing NUL, excluded from required.
  * BUFFER_SMALL updates required only. Other refusals preserve output/required.
  * Inputs must remain immutable throughout both bounded formatting passes.
- * Images use their separate provider path for now. */
+ * Images use the separate image-aware render entry point below. */
 lie_status lie_qwen_chat_render(const lie_chat_template *,
     const lie_qwen_chat_options *, char *output, size_t capacity,
     size_t *required, lie_error *);
@@ -45,6 +47,16 @@ lie_status lie_qwen_chat_render_spans(const lie_chat_template *,
     const lie_qwen_chat_options *, char *output, size_t capacity,
     size_t *required, lie_prompt_span *, size_t span_capacity,
     size_t *span_required, lie_error *);
+/* Image-aware rendering for the same Qwen template. Image offsets point at
+ * the first byte of each <|image_pad|> marker, in image-input order. The
+ * stable boundary precedes the mutable assistant suffix. BUFFER_SMALL
+ * publishes required byte/offset counts only; other refusals preserve all
+ * output buffers and counts. This is formatting, not image decode or forward. */
+lie_status lie_qwen_chat_render_vision(const lie_chat_template *,
+    const lie_qwen_chat_options *, const lie_image_input *, size_t image_count,
+    bool add_vision_id, char *output, size_t capacity, size_t *required,
+    size_t *image_offsets, size_t offset_capacity, size_t *offset_required,
+    size_t *stable_prefix_bytes, lie_error *);
 #ifdef __cplusplus
 }
 #endif

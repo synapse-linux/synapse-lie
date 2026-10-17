@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* CPU parity of the selected C17 tokenizer and pinned vision prompt path. */
 #include "lie/qwen_tokenizer.h"
+#include "lie/qwen_chat.h"
 #include "gufo_vision_tokenizer.hpp"
 #include "src/core/gguf_reader.hpp"
 #include "src/models/qwen/vision/prompt.hpp"
@@ -71,8 +72,35 @@ int main(int argc, char** argv) {
           "synthetic-mmproj", 4096);
       compare(expected, actual);
       if (actual.tokens.empty()) throw std::runtime_error("empty vision prompt");
-      if (label == "image" && actual.images.size() != 1)
-        throw std::runtime_error("image was not prepared");
+      if (label == "image") {
+        if (actual.images.size() != 1)
+          throw std::runtime_error("image was not prepared");
+        lie_chat_message native_messages[] = {
+            {LIE_CHAT_SYSTEM, "Inspect the input.", 18},
+            {LIE_CHAT_USER, "Describe this image.", 20}};
+        lie_chat_template native_chat{native_messages, nullptr, 2, nullptr, 0, 0, {}};
+        native_chat.reasoning = {LIE_THINKING_ON, LIE_REASONING_XHIGH, 0, 0, 0};
+        lie_image_input input{image_bytes->data(), image_bytes->size(),
+                              LIE_IMAGE_PNG, 1, 9};
+        lie_qwen_chat_options native_options;
+        lie_qwen_chat_options_init(&native_options);
+        std::size_t rendered_bytes = 0, offset_count = 0, stable_bytes = 0;
+        if (lie_qwen_chat_render_vision(&native_chat, &native_options, &input, 1,
+              false, nullptr, 0, &rendered_bytes, nullptr, 0, &offset_count,
+              &stable_bytes, &error) != LIE_BUFFER_SMALL || offset_count != 1)
+          throw std::runtime_error("cannot size C17 vision rendering");
+        std::string rendered(rendered_bytes, char{});
+        std::size_t offset = 0;
+        if (lie_qwen_chat_render_vision(&native_chat, &native_options, &input, 1,
+              false, rendered.data(), rendered.size() + 1, &rendered_bytes,
+              &offset, 1, &offset_count, &stable_bytes, &error) != LIE_OK)
+          throw std::runtime_error(error.message);
+        const auto owned = gufo::models::qwen::vision::PrepareRenderedEncoded(
+            lie_gufo::encode_vision_tokens, native, messages, rendered,
+            std::span<const std::size_t>(&offset, 1), stable_bytes,
+            "synthetic-mmproj", 4096);
+        compare(expected, owned);
+      }
     };
     verify("text");
     messages[1].images.push_back({9, image_bytes});
