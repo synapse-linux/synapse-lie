@@ -86,6 +86,9 @@ typedef enum {
     GLM53_BATCH_PAIR_Q8_DENSE,
     GLM53_BATCH_PAIR_QWEN_MMQ
 } lie_glm53_batch_matrix_pair_route;
+typedef struct {
+    uint32_t k, m;
+} lie_glm53_heads_binding;
 
 /* Pure C17 planning: no allocation, payload read, GPU access or launch.
  * A valid but unsupported fast path resolves to the existing generic kernel.
@@ -122,6 +125,10 @@ lie_glm53_batch_matrix_route lie_glm53_batch_matrix_route_make(
  * All other pairs reach the original per-member binding and MMQ checks. */
 lie_glm53_batch_matrix_pair_route lie_glm53_batch_matrix_pair_route_make(
     const lie_gguf_tensor *,const lie_gguf_tensor *,bool routed);
+/* Same exact Q8_0 per-head binding for batch prefill and decode. Invalid
+ * input leaves the output untouched; callers preserve their phase errors. */
+bool lie_glm53_heads_binding_make(lie_glm53_role,const lie_gguf_tensor *,
+    lie_glm53_heads_binding *);
 #ifdef __cplusplus
 }
 #endif

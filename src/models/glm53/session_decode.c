@@ -4,21 +4,20 @@
 #if LIE_GLM53_BATCH_PREFILL
 lie_status lie_glm53_session_decode_heads(lie_glm53_session *s,unsigned layer,
     lie_glm53_role role,buffer *out,const buffer *input,lie_error *e) {
-    unsigned k=role==LIE_GLM53_ATTN_K_B?256:512,m=role==LIE_GLM53_ATTN_K_B?512:256;
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
-    if((role!=LIE_GLM53_ATTN_K_B && role!=LIE_GLM53_ATTN_V_B) || !t ||
-       t->rank!=3 || t->type!=8 || t->ne[0]!=k || t->ne[1]!=m || t->ne[2]!=64)
+    lie_glm53_heads_binding binding;
+    if(!lie_glm53_heads_binding_make(role,t,&binding))
         return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode head binding");
 #if LIE_GLM53_FUSED_DECODE && LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE
     return observed_matrix(s,role,GLM53_LAUNCH_DECODE_HEADS,
         lie_glm53_gpu_qwen_decode_heads(s->gpu,out,s->batch[GB_SCRATCH],
-            s->weights[layer][role],input,k,m,e));
+            s->weights[layer][role],input,binding.k,binding.m,e));
 #else
     /* The fused Qwen head kernel requires an active submission scope. The
      * generic path also permits a matched measurement with fusion disabled. */
     return observed_matrix(s,role,GLM53_MATRIX_GENERIC,
         lie_glm53_gpu_matvec(s->gpu,out,s->weights[layer][role],t->type,
-            k,m,64,0,input,0,e));
+            binding.k,binding.m,64,0,input,0,e));
 #endif
 }
 #if LIE_GLM53_FUSED_DECODE && LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE

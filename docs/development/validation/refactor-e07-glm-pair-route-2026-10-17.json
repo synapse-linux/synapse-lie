@@ -2,6 +2,7 @@
   "schema": "lie.refactor.validation.v1",
   "date": "2026-10-17",
   "gate": "E07 bounded GLM paired prefill host selection",
+  "source_snapshot_commit": "a5605c73",
   "scope": "The C17 matrix planner selects the existing equal-shape direct Q8_0 dense pair or the MMQ pair; the caller retains original per-member binding validation, MMQ planning and launch order",
   "inventory": "docs/development/E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md",
   "inventory_sha256": "602039ee77ad2f016155ea87f4c1557e6f75f9805eff13c491d2492bea8474ca",

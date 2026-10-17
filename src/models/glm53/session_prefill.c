@@ -135,13 +135,11 @@ static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
 static lie_status batch_heads(lie_glm53_session *s,unsigned layer,lie_glm53_role role,
     buffer *out,const buffer *x,uint32_t n,lie_error *e) {
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
-    uint32_t k=role==LIE_GLM53_ATTN_K_B?256:512;
-    uint32_t m=role==LIE_GLM53_ATTN_K_B?512:256;
-    if((role!=LIE_GLM53_ATTN_K_B && role!=LIE_GLM53_ATTN_V_B) ||
-       !t || t->type!=8 || t->rank!=3 || t->ne[0]!=k || t->ne[1]!=m || t->ne[2]!=64)
+    lie_glm53_heads_binding binding;
+    if(!lie_glm53_heads_binding_make(role,t,&binding))
         return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash per-head matrix binding");
     lie_glm53_mmq_heads_plan p;
-    lie_status status=lie_glm53_mmq_heads_make(t->type,k,m,64,n,0,&p,e);
+    lie_status status=lie_glm53_mmq_heads_make(t->type,binding.k,binding.m,64,n,0,&p,e);
     if(status!=LIE_OK)return status;
     if(p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
         return fail(e,LIE_RESOURCE_LIMIT,"Flash per-head matrix scratch exceeds plan");

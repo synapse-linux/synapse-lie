@@ -277,11 +277,33 @@ static void batched_prefill_pair_routes(void) {
     CHECK(lie_glm53_batch_matrix_pair_route_make(NULL,&b,true)==
         GLM53_BATCH_PAIR_QWEN_MMQ);
 }
+static void per_head_bindings(void) {
+    lie_gguf_tensor t=tensor(GLM53_GGUF_Q8_0,3,256,512,64);
+    lie_glm53_heads_binding binding={17,19};
+    CHECK(lie_glm53_heads_binding_make(LIE_GLM53_ATTN_K_B,&t,&binding));
+    CHECK(binding.k==256 && binding.m==512);
+    t.ne[0]=512;t.ne[1]=256;
+    CHECK(lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    CHECK(binding.k==512 && binding.m==256);
+    t.type=GLM53_GGUF_Q4_K;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    CHECK(binding.k==512 && binding.m==256);
+    t.type=GLM53_GGUF_Q8_0;t.rank=2;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    t.rank=3;t.ne[2]=63;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    t.ne[2]=64;t.ne[1]=257;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    t.ne[1]=256;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_FFN_GATE,&t,&binding));
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,NULL,&binding));
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,NULL));
+}
 int main(void) {
     single_paths();paired_paths();kda_actual_types();
     kda_lowrank_group_actual_types();specialized_decode();
     catalog_roles_and_phases();
-    batched_prefill_routes();batched_prefill_pair_routes();
+    batched_prefill_routes();batched_prefill_pair_routes();per_head_bindings();
     printf("GLM matrix selection fixture: %u checks pass; no GPU or model forward\n",checks);
     return 0;
 }

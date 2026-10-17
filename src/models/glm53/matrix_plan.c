@@ -207,3 +207,15 @@ lie_glm53_batch_matrix_pair_route lie_glm53_batch_matrix_pair_route_make(
         return GLM53_BATCH_PAIR_Q8_DENSE;
     return GLM53_BATCH_PAIR_QWEN_MMQ;
 }
+bool lie_glm53_heads_binding_make(lie_glm53_role role,
+    const lie_gguf_tensor *tensor,lie_glm53_heads_binding *out) {
+    if((role!=LIE_GLM53_ATTN_K_B && role!=LIE_GLM53_ATTN_V_B) ||
+       !tensor || !out)return false;
+    const uint32_t k=role==LIE_GLM53_ATTN_K_B?256:512;
+    const uint32_t m=role==LIE_GLM53_ATTN_K_B?512:256;
+    if(tensor->type!=GLM53_GGUF_Q8_0 || tensor->rank!=3 ||
+       tensor->ne[0]!=k || tensor->ne[1]!=m || tensor->ne[2]!=64)
+        return false;
+    *out=(lie_glm53_heads_binding){k,m};
+    return true;
+}

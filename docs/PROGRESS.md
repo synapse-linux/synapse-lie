@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 17 — E07 shared GLM per-head binding
+
+The C17 matrix planner now validates the same Q8_0 K_B/V_B per-head tensor
+geometry for batch prefill and decode. Each caller still returns its original
+phase-specific error text and invokes its original numerical path. Focused
+host and ASan/UBSan matrix-plan tests pass, and prefill plus both decode
+compile branches pass C17 syntax checks. No GPU or original-model test ran.
+[Bounded receipt](development/validation/refactor-e07-glm-head-binding-2026-10-17.json).
+The rest of E07 remains open.
+
 ## October 17 — E07 GLM paired prefill route in C17
 
 The GLM paired prefill path now asks the C17 matrix planner to select the
