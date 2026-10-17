@@ -893,17 +893,20 @@ focused checks, original-model qualification and merge status remain distinct.
   Selected Vision Prepare now receives tokens from the owned C17 tokenizer;
   its image/template/prefix assembly remains in the transitional provider.
   The tokenizer algorithm and selected adapter text path are already in C17;
-  do not port them again. The transitional `Model` still constructs a separate
-  C++ tokenizer and `Session` calls it for internal stop-token decisions.
-  Retire that duplicate only after the selected model/session borrow and stop
-  paths are proven equivalent; standalone provider fallback remains separate.
+  do not port them again. The remaining boundary at that checkpoint was the
+  transitional `Model`'s duplicate C++ tokenizer and the `Session` stop-token
+  call. Its removal must preserve the standalone provider fallback.
   The selected `Session` stop decision now borrows the same C17 tokenizer as
-  the adapter's public token API. Its native C++ tokenizer remains allocated
-  for other provider methods; original-model stop/finish qualification and
-  full duplicate retirement remain open.
+  the adapter's public token API. At that checkpoint the native C++ tokenizer
+  remained allocated for other provider methods.
+  The following selected Model slice borrows all C17 encode/token-text/EOS/stop
+  methods and skips the duplicate C++ tokenizer allocation. Separate optimized
+  and format-only constructor recipes preserve the native standalone fallback.
+  Original-model finish/quality and sampler/RNG qualification remain open;
+  this does not retire the outer Model or Session.
   Text/image prompt parity passes in both numerical build profiles and under
   ASan/UBSan; see the [preparation receipt](validation/refactor-vision-tokenizer-preparation-2026-10-17.json).
-  private Model/Session internals remain under6.2. Image boundaries and
+  Private Model/Session internals remain under6.2. Image boundaries and
   remaining sampling state/RNG delegation are not qualified by the text oracle.
   Enable owned paths only with their exact oracle coverage and explicit refusal
   behavior. CPU tokenizer parity is not original-model quality evidence.

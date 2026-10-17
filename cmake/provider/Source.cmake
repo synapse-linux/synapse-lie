@@ -134,16 +134,18 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # retirement declarations must also exist in the format-only variant.
       list(APPEND manifests qwen-format-only-row-retirement-edits.json)
       list(APPEND manifests qwen-snapshot-host-format-only-owned-edits.json)
+      list(APPEND manifests qwen-model-tokenizer-retire-format-only-edits.json)
     endif()
     # Session stop decisions borrow the selected C17 tokenizer in either Qwen
     # source variant; standalone provider callers keep the native fallback.
-    list(APPEND manifests qwen-model-stop-token-owned-edits.json)
+    list(APPEND manifests qwen-model-stop-token-owned-edits.json qwen-model-tokenizer-retire-edits.json)
     # Image preparation is common to optimized and format-only Qwen sources.
     list(APPEND manifests qwen-vision-resize-owned-edits.json qwen-vision-identity-owned-edits.json qwen-vision-tokenizer-owned-edits.json qwen-vision-render-owned-edits.json qwen-vision-prompt-plan-owned-edits.json qwen-vision-pixels-owned-edits.json vision-image-orientation-owned-edits.json vision-image-decode-owned-edits.json)
     # This scope recipe consumes the optimized Vision layout owner. The
     # format-only source keeps its original prompt representation.
     if(q2_optimized)
       list(APPEND manifests qwen-vision-prompt-scope-owned-edits.json qwen-vision-prompt-rgb-owned-edits.json qwen-vision-prompt-tokens-owned-edits.json qwen-vision-prompt-grids-owned-edits.json qwen-vision-session-grids-owned-edits.json qwen-vision-snapshot-grids-owned-edits.json qwen-vision-binding-transaction-owned-edits.json qwen-batch-policy-owned-edits.json qwen-mtp-batch-owned-edits.json qwen-mtp-length-owned-edits.json qwen-mtp-rounds-owned-edits.json qwen-decode-cycle-owned-edits.json qwen-batch-finalization-owned-edits.json qwen-snapshot-blob-owned-edits.json qwen-session-resource-owned-edits.json qwen-model-device-resource-owned-edits.json qwen-model-executor-resource-owned-edits.json qwen-model-reader-owned-edits.json qwen-model-ngram-resource-owned-edits.json)
+      list(APPEND manifests qwen-model-tokenizer-retire-optimized-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

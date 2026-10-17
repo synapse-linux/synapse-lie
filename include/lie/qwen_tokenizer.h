@@ -14,6 +14,9 @@ lie_status lie_qwen_tokenizer_open(const lie_gguf_catalog *, lie_qwen_tokenizer 
 void lie_qwen_tokenizer_close(lie_qwen_tokenizer **);
 /* Number of physical vocabulary IDs copied from the admitted GGUF catalog. */
 uint32_t lie_qwen_tokenizer_vocab_size(const lie_qwen_tokenizer *);
+/* EOS metadata ID. -1 means absent, invalid or outside the physical int32 ID
+ * range used by the executor. The stop predicate can also accept endoftext. */
+int32_t lie_qwen_tokenizer_eos_id(const lie_qwen_tokenizer *);
 /* Caller decides whether an already-rendered span may recognize model special
  * markers. No automatic BOS/EOS. Small buffers receive only the required
  * count and no partial output. Input is bounded at 32 MiB. The adapter also

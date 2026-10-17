@@ -83,6 +83,9 @@ void lie_qwen_tokenizer_close(lie_qwen_tokenizer **ptr) {
 uint32_t lie_qwen_tokenizer_vocab_size(const lie_qwen_tokenizer *t) {
     return t ? t->count : 0;
 }
+int32_t lie_qwen_tokenizer_eos_id(const lie_qwen_tokenizer *t) {
+    return t && t->eos_id<=INT32_MAX ? (int32_t)t->eos_id : -1;
+}
 lie_status lie_qwen_tokenizer_open(const lie_gguf_catalog *c, lie_qwen_tokenizer **out,
                                   lie_error *e) {
     if (!out) return fail(e,LIE_INVALID,"Missing Qwen tokenizer output");

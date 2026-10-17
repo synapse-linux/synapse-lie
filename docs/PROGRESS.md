@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 17 — selected Qwen tokenizer duplication retired
+
+The selected Qwen Model now borrows complete encode, token-text, EOS and stop
+methods from the adapter's already-owned C17 tokenizer. It skips construction
+of its duplicate Gufo tokenizer only when all methods are present; a partial
+method table refuses model load. Standalone Gufo callers retain the original
+tokenizer and `Model::tokenizer()` reports an explicit error if called on a
+C17-selected model. The product still uses the transitional Gufo Model and
+Session for numerical forward. C17/pristine tokenizer tests pass normally and
+under ASan/UBSan, and both selected bench/server products link with GPU
+visibility masked. No original-weight or throughput test ran. Phase E remains
+open. [Validation receipt](development/validation/refactor-qwen-tokenizer-retirement-2026-10-17.json).
+
 ## October 17 — selected Qwen session stop-token boundary
 
 The adapter's already-owned C17 tokenizer now supplies the selected Qwen

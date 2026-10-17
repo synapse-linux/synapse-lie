@@ -70,6 +70,11 @@ int main(int argc, char **argv) {
         std::fputs("Vocabulary size mismatch\n",stderr);
         return 1;
     }
+    if (lie_qwen_tokenizer_eos_id(native)!=
+        static_cast<int32_t>(oracle->GetEosTokenId())) {
+        std::fputs("EOS ID mismatch\n",stderr);
+        return 1;
+    }
     gufo::tokenization::TokenizerOptions default_options;
     if (!default_options.parse_special_tokens) {
         std::fputs("Gufo default special-token policy changed\n",stderr);

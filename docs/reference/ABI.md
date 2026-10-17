@@ -5,11 +5,17 @@ The optional `LIE_C17_QWEN_TOKENIZER` composition preserves this executor ABI.
 byte views until tokenizer close. Encoding uses the shared C17 ranked BPE;
 prompt encoding consumes the existing literal/framing segment plan without
 adding BOS/EOS. Refusal or insufficient output capacity publishes no partial
-output. The native text selection also supplies reasoning/DRY token views;
+output.
+Its additive EOS-ID getter returns -1 for a missing or unrepresentable ID.
+The selected transitional Qwen Model borrows encode/text/EOS/stop methods for
+its full lifetime and skips a duplicate C++ tokenizer; a partial method table
+refuses load. Standalone provider callers retain the native tokenizer.
+The native text selection also supplies reasoning/DRY token views;
 vision Prepare and private Gufo Model/Session uses remain transitional.
 With ICU and the native chat renderer enabled, new configurations select it
 by default after the recorded original text/reasoning/MTP comparison. The OFF
-override retains the diagnostic reference. Vision tokenization is not retired.
+override retains the diagnostic reference.
+Vision image/template assembly and the outer Model/Session remain transitional.
 
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass

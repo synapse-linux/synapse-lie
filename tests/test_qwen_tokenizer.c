@@ -63,6 +63,8 @@ int main(int argc, char **argv) {
     CHECK(n==9 && !memcmp(text,"plain🙂",9));
     CHECK(lie_qwen_token_text(t,-1,text,sizeof(text),&n,&e)==LIE_INVALID && n==0);
     CHECK(lie_qwen_token_is_stop(t,259)); /* Metadata EOS overrides im_end. */
+    CHECK(lie_qwen_tokenizer_eos_id(t)==259);
+    CHECK(lie_qwen_tokenizer_eos_id(NULL)==-1);
     CHECK(lie_qwen_token_is_stop(t,264)); /* endoftext remains a stop token. */
     CHECK(!lie_qwen_token_is_stop(t,263));
     CHECK(!lie_qwen_token_is_stop(t,-1));

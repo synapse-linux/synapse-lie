@@ -180,6 +180,29 @@ static std::string qwen_piece(const lie_qwen_tokenizer *tokenizer,int32_t token)
         throw std::runtime_error(e.message);
     return piece;
 }
+static std::vector<int32_t> qwen_model_tokenize(const void *context,
+                                                 std::string_view text) {
+    const auto *tokenizer=static_cast<const lie_qwen_tokenizer *>(context);
+    lie_error e{};int32_t *data=nullptr;size_t count=0;
+    if(lie_qwen_tokenize_alloc(tokenizer,text.data(),text.size(),1,
+                              &data,&count,&e)!=LIE_OK)
+        throw std::runtime_error(e.message);
+    std::vector<int32_t> result;
+    try { if(count)result.assign(data,data+count); }
+    catch(...) { lie_qwen_token_ids_free(&data);throw; }
+    lie_qwen_token_ids_free(&data);
+    return result;
+}
+static std::string qwen_model_token_text(const void *context,int32_t token) {
+    const auto *tokenizer=static_cast<const lie_qwen_tokenizer *>(context);
+    if(token<0 || static_cast<uint32_t>(token)>=lie_qwen_tokenizer_vocab_size(tokenizer))
+        return {};
+    return qwen_piece(tokenizer,token);
+}
+static int32_t qwen_model_eos_token(const void *context) noexcept {
+    return lie_qwen_tokenizer_eos_id(
+        static_cast<const lie_qwen_tokenizer *>(context));
+}
 #endif
 struct lie_vision_prompt { std::shared_ptr<Runtime> runtime;std::shared_ptr<const gufo::models::qwen::vision::Prompt> prompt; };
 struct lie_sequence {
@@ -400,7 +423,10 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         if (device_status != LIE_OK) return device_status;
         qfn::ModelOptions options;
 #if LIE_C17_QWEN_TOKENIZER
-        options.lie_stop_context=r->tokenizer;
+        options.lie_tokenizer_context=r->tokenizer;
+        options.lie_tokenize=qwen_model_tokenize;
+        options.lie_token_text=qwen_model_token_text;
+        options.lie_eos_token=qwen_model_eos_token;
         options.lie_is_stop_token=qwen_is_stop_token;
 #endif
 #ifdef LIE_GUFO_STATE_ACCESS
