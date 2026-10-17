@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 18 — Phase E delivery checklist refreshed
+
+The [phase E roadmap](development/REFACTORING-ROADMAP-2026-10-14.md)
+now tracks E08 load inventory, transfer, verification and lifecycle acceptance
+as separate unchecked deliverables. E09's two cache-OFF defects, E10 Vision,
+E11 original-model acceptance, E12 retirement and E13 historical Q2 benchmark
+remain visible as distinct open blocks. E01–E05 and the E06/E07 source-host
+receipts remain checked within their stated limits; E08.1a is the next block.
+This documentation update ran no GPU or model workload.
+
 ## October 18 — E07.V4 consolidated source/host boundary
 
 The [E07.V4 receipt](development/validation/refactor-e07-v4-consolidated-source-host-2026-10-18.json)

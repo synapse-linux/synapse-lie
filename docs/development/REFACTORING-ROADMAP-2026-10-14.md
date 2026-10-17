@@ -53,7 +53,7 @@ model executor. Qwen on Strix Halo and GLM must then consume the same core
 contracts; provider-only cleanup does not complete a core phase. The user
 integrates this feature branch into `develop` only at a completed phase boundary.
 
-## Delivery status — October 17, 2026
+## Delivery status — October 18, 2026
 
 There are two existing classifications. Do not add their counts or reset a
 completed package when an architectural acceptance gate remains open.
@@ -75,7 +75,7 @@ changes and is not causal performance evidence for D.
 
 ### Phase E execution checklist
 
-**Progress at a glance (2026-10-17):**
+**Progress at a glance (2026-10-18):**
 
 - [x] E01–E05: shared client/core, tokenizer inputs and selected sampling
   decisions. Each block has a receipt in the table below.
@@ -91,13 +91,42 @@ changes and is not causal performance evidence for D.
 - [x] E07.V4: one consolidated E07 source/host receipt. E07 original-model
   acceptance remains open in E11.
 - [ ] **E08.1 — current active block:** model load and ownership transfer.
-- [ ] E08.2/E08.V: model retry, close and linked lifecycle acceptance.
-- [ ] E09: shared session/decode, KV state, commit, rollback and cancellation.
-- [ ] E10: Vision preparation, state restore and fault behavior.
-- [ ] E11: coordinated original-model behavior and numerical acceptance; close
-  the deferred E06/E07 gates only on matching evidence.
-- [ ] E12: qualified provider-dependency retirement and product/contracts.
-- [ ] E13: historical Q2 2/4/6/8K PP/TG comparison and phase handoff.
+  - [ ] E08.1a: map the reached Qwen and GLM load paths, current C17 roots,
+    provider objects, ownership transfers and every partial-construction exit.
+  - [ ] E08.1b: move the remaining reached load/transfer decisions behind the
+    C17 model lifecycle, preserving device calls, error order and algorithms.
+  - [ ] E08.1c: pass focused normal and ASan/UBSan lifetime checks, link both
+    clients and record the source/product receipt.
+- [ ] E08.2: repeated close, failed close, device-fault and retry decisions,
+  with their focused normal and sanitizer checks.
+- [ ] E08.V: linked bench/server lifecycle acceptance and an E08 receipt;
+  retire the provider `Model` object only after its reached behavior is proved.
+- [ ] E09.1: repair and prove both cache-OFF comparison paths: selected
+  optimized exact-edit composition and format-only product access to
+  `Model::device_`; re-enable the disabled source contract.
+- [ ] E09.2: one shared outer sequence and C17 isolated/batched decode, KV,
+  sampler/MTP commit, rollback, cancellation and partial-mutation decisions.
+- [ ] E09.V: normal/sanitizer and linked lifecycle checks, then E09 receipt;
+  retire provider `Session` only after the reached path is proved.
+- [ ] E10.1: original-image preparation and encoder ownership through the
+  common request/model boundary.
+- [ ] E10.2: snapshot restore/rebind, cancellation and fault cleanup.
+- [ ] E10.V: original-image and state evidence, linked checks and E10 receipt
+  before provider Vision-wrapper retirement.
+- [ ] E11: coordinated original-model Qwen/GLM behavior and numerical
+  acceptance, including the deferred E06c/E07 gates; host fixtures do not
+  close this item.
+- [ ] E12: qualified provider-dependency retirement, build/products,
+  ABI/state/metrics, README and provenance receipt.
+- [ ] E13: historical Q2 2/4/6/8K PP/TG comparison, feature checks and phase
+  handoff; the user performs the later merge to `develop`.
+
+**Completion accounting:** E01–E05 are checked; E06 and E07 have completed
+source/host blocks but their parent acceptance remains open in E11. E08–E13
+have no completed parent gate. The next unchecked deliverable is E08.1a, then
+E08.1b and E08.1c in order. Do not count a mapped or compiled path as a closed
+model gate. Each checkbox needs its own receipt or an explicit pointer to the
+receipt that proves it; a failed check stays unchecked with its exit retained.
 
 **E07.V2 work checklist:**
 
