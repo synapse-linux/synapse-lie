@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_session_control.h"
+#include "lie/qwen_pending_values.h"
 #include <assert.h>
 #include <math.h>
 #include <string.h>
@@ -189,6 +190,40 @@ static void pending_state_cases(void) {
     lie_qwen_pending_begin_speculative(&greedy, 0, 2, 3, false, true);
     assert(greedy.gpu_greedy && greedy.gpu_verification &&
         !greedy.sampled && greedy.draft_rng == 0);
+}
+static void pending_proposal_storage_cases(void) {
+    typedef struct {
+        uint32_t ids[64];
+        float masses[64];
+        size_t count;
+        uint32_t selected;
+        float probability;
+    } proposal;
+    lie_qwen_pending_values values = {0};
+    proposal first = {.count = 1, .selected = 17, .probability = 1};
+    first.ids[0] = 17;
+    first.masses[0] = 1;
+    assert(lie_qwen_pending_values_append(&values, &first, sizeof(first)) == LIE_OK);
+    assert(values.count == 1 && values.capacity == 1);
+    /* Growth must preserve a source borrowed from the previous allocation. */
+    const void *borrowed = lie_qwen_pending_values_at(&values, 0);
+    assert(lie_qwen_pending_values_append(&values, borrowed,
+        sizeof(first)) == LIE_OK);
+    assert(values.count == 2 && values.capacity == 2);
+    const proposal *second = lie_qwen_pending_values_at(&values, 1);
+    assert(second && second->selected == 17 && second->ids[0] == 17 &&
+        second->masses[0] == 1);
+    assert(lie_qwen_pending_values_at(&values, 2) == NULL);
+    assert(lie_qwen_pending_values_append(&values, &first,
+        sizeof(first) - 1) == LIE_INVALID);
+    assert(values.count == 2 && values.capacity == 2);
+    for (size_t i = 0; i < 3; ++i)
+        assert(lie_qwen_pending_values_append(&values, &first,
+            sizeof(first)) == LIE_OK);
+    assert(values.count == 5 && values.capacity == 8);
+    lie_qwen_pending_values_release(&values);
+    assert(!values.data && !values.count && !values.capacity &&
+        !values.element_size);
 }
 static void batch_evaluate_publish_cases(void) {
     lie_qwen_session_host host;
@@ -507,6 +542,7 @@ int main(void) {
     draft_replay_cases();
     pending_chain_cases();
     pending_state_cases();
+    pending_proposal_storage_cases();
     batch_evaluate_publish_cases();
     snapshot_restore_commit_cases();
     prepare_cases();

@@ -3,6 +3,7 @@
 // fake Forward writes sentinels; no weights, CPU model arithmetic or GPU.
 #include "lie/session_storage.hpp"
 #include "lie/qwen_session_control.h"
+#include "lie/qwen_pending_values.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -153,6 +154,32 @@ template<class... Args> static Result compare(Args&&... args) {
     ++comparisons;return old;
 }
 int main() {
+    struct ProposalRecord {
+        std::array<std::uint32_t,64> ids{};
+        std::array<float,64> probabilities{};
+        std::size_t count{};
+        std::uint32_t token{};
+        float probability{};
+    };
+    lie::qwen::PendingValues<ProposalRecord> proposals;
+    ProposalRecord first{};
+    first.ids[0]=17;first.probabilities[0]=1;first.count=1;
+    first.token=17;first.probability=1;
+    proposals.push_back(first);
+    proposals.push_back(first);
+    allocation_fault=true;
+    bool refused=false;
+    try { proposals.push_back(first); }
+    catch (const std::bad_alloc&) { refused=true; }
+    allocation_fault=false;
+    assert(refused&&proposals.size()==2&&proposals[0].token==17);
+    proposals.push_back(first);
+    auto moved=std::move(proposals);
+    assert(!proposals.size()&&moved.size()==3&&moved.back().token==17);
+    proposals=std::move(moved);
+    assert(proposals.size()==3&&!moved.size()&&proposals[0].ids[0]==17);
+    proposals={};
+    assert(!proposals.size());
     for(std::uint32_t context:{1u,7u,16u})for(std::uint32_t chunk:{1u,3u,8u})
     for(std::uint32_t kept:{0u,1u,4u})for(bool mtp:{false,true})for(bool valid:{false,true})
     for(std::size_t history:{std::size_t(0),std::size_t(context/2),std::size_t(context)}) {

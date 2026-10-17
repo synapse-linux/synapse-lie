@@ -70,6 +70,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   include/lie/qwen_session_control.h src/models/qwen_session_control.c
+  include/lie/qwen_pending_values.h include/lie/qwen_pending_values.hpp
+  src/models/qwen_pending_values.c adapters/gufo-state/qwen-pending-values-owned-edits.json
   cmake/qwen-session-control.cmake adapters/gufo-state/qwen-session-control-owned-edits.json
   third_party/gufo/qwen-session-control-port.json)
 

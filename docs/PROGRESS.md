@@ -2,6 +2,17 @@
 
 # Development progress
 
+## October 17 — C17 Qwen pending MTP proposal storage
+
+The selected Qwen pending decode now allocates, grows and releases the bounded
+numerical proposal records through one C17 request-local owner. The provider
+borrows typed records and keeps the original sampling, residual verification,
+candidate logits and device calls. Normal and ASan/UBSan lifetime tests, the
+pinned HIP source build, linked bench/server and three focused product tests
+pass with GPU visibility masked. No model inference or PP/TG comparison ran;
+the active forward and outer provider `Model`/`Session` still keep phase E open.
+[Validation receipt](development/validation/refactor-qwen-pending-proposals-2026-10-17.json).
+
 ## October 17 — shared session boundary and selected Qwen decode preparation
 
 The shared C17 `lie_sequence`/`lie_core` path remains the sole bench/server

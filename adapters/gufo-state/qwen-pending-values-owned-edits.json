@@ -1,0 +1,18 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Move reached Qwen pending MTP proposal allocation and retirement to C17; preserve the provider numerical record and sampler as borrowed leaves.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "#include \"lie/qwen_session_control.h\"\n",
+      "new": "#include \"lie/qwen_session_control.h\"\n#include \"lie/qwen_pending_values.hpp\"\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::vector<MtpProposal> proposals;\n",
+      "new": "  lie::qwen::PendingValues<MtpProposal> proposals;\n"
+    }
+  ]
+}
