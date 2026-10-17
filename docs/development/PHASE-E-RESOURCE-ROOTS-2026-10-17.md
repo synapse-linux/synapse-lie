@@ -57,3 +57,12 @@ the slot calls the encoder's checked close and destroys its holder only after
 success. A partial open remains retained if close fails; an absent optional
 sidecar remains an empty holder. This does not retire Vision Prepare, the outer
 Model object or the numerical encoder.
+
+October 17 selected outer-model holder: the adapter establishes a C17 resource
+slot before `LieLoad` and passes the slot-owned empty `shared_ptr<Model>` holder
+to the provider constructor. The adapter thereafter borrows a `Model*`. The
+last C17 model-root loan first retires the reactive preparation owner, which
+borrows model reader/staging resources, then asks the slot to close and destroy
+the model. A failed close keeps the same holder attached for retry. The
+format-only composition retains its existing ownership. This is a lifetime
+transfer; the upstream `Model` methods and numerical forward still exist.

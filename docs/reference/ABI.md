@@ -18,7 +18,7 @@ override retains the diagnostic reference.
 Vision image/template assembly and the outer Model/Session remain transitional.
 The selected optimized Vision encoder holder is closed and destroyed through a
 C17 resource slot, including a partially opened sidecar. The provider still
-implements Vision encoding and owns the outer Model object. An absent optional
+implements Vision encoding and still defines the outer Model object. An absent optional
 sidecar leaves an empty holder. This changes no public ABI or image algorithm.
 The selected optimized Qwen weight-binding wrappers are destroyed by C17
 resource slots after their GPU consumers and before their GGUF readers. This
@@ -30,6 +30,12 @@ that loan. The Session borrows the provider `Model*` for this interval rather
 than taking an additional `shared_ptr` pin. Standalone Gufo callers retain
 their shared ownership pin. The public C executor ABI and close-retry behavior
 remain unchanged; a failed close keeps the root loan and its model alive.
+For the selected optimized adapter, a C17 resource slot also owns the outer
+provider `Model` holder before load starts. The adapter borrows its typed
+pointer. Last-loan close retires the preparation owner before the slot closes
+and destroys the model; a failed close retains the holder for retry. This does
+not move numerical forward or the `Model` type into C17, and the format-only
+composition retains its prior holder.
 
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass

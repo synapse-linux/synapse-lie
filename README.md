@@ -33,6 +33,9 @@ Proposal sampling, GPU forward/MTP work and the outer provider Model/Session
 objects remain transitional.
 The selected LIE adapter's Qwen session now borrows its model under the C17
 model-root loan; standalone Gufo sessions keep their own `shared_ptr` pin.
+The selected adapter's outer-model holder is also owned by a C17 resource
+slot before load; the adapter borrows `Model*`, retires reactive preparation
+before model close and retains failed closes for retry.
 This does not retire the provider Model or Session classes.
 The selected vision image path uses C17 for PNG/JPEG RGB8 decoding, EXIF
 orientation, and image-aware Qwen prompt rendering with image offsets and a

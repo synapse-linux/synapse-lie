@@ -1,0 +1,39 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected adapter outer Qwen Model holder owned by a C17 resource slot",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "adapter": {
+    "path": "adapters/gufo.cpp",
+    "sha256": "d4f5214b888ab9e1613e91024ce2466dcd88dc5421615841522100dcb0e174a6"
+  },
+  "provider": {
+    "label": "ref-e-runtime-model-slot-r149-20261017",
+    "evidence": "evidence/ref-e-runtime-model-slot-r149-20261017/result.json",
+    "result": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "gpu_execution": false
+  },
+  "linked_product": {
+    "build": "build/ref-e-runtime-model-slot-product-r149-20261017",
+    "bench_sha256": "b4f1845580c8b697d878331069e88e98166143343d490c8dc6a1aa9076aca98a",
+    "server_sha256": "4b99225c902d4149b8b3bbcb36ccc4dc0869aebec07859062350735b9900a6b7"
+  },
+  "checks": [
+    {"name": "pinned provider HIP libraries with GPU masked", "exit_code": 0},
+    {"name": "linked optimized bench/server and actual-source fixtures", "exit_code": 0},
+    {"name": "linked-product actual-source construction and retirement CTest (2/2)", "exit_code": 0},
+    {"name": "normal host model-root, resource-slot and actual-source CTest (4/4)", "exit_code": 0},
+    {"name": "same host tests under ASan/UBSan with ASAN_OPTIONS=detect_leaks=0 (4/4)", "exit_code": 0},
+    {"name": "GPU-masked bench and server --build-info", "exit_code": 0},
+    {"name": "git diff --check", "exit_code": 0}
+  ],
+  "failure_preserved": {
+    "path": "evidence/ref-e-runtime-model-slot-preflight-20261017/failures.json",
+    "source_drift_log": "evidence/ref-e-runtime-model-slot-source-drift-20261017/stale-source-build-failure.log"
+  },
+  "ownership": "The selected adapter adopts an empty shared_ptr<Model> holder into a C17 resource slot before LieLoad. The adapter borrows Model*. The last model-root loan retires reactive preparation before slot close; a failed close retains the same Model for retry. Format-only remains on its existing holder.",
+  "limits": [
+    "The provider Model class and numerical forward orchestration remain; this is holder-lifetime transfer, not full 6.2 or phase E closure.",
+    "No original-weight inference, GPU fault or performance qualification ran."
+  ]
+}

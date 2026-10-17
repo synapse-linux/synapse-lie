@@ -231,13 +231,31 @@ public:
 #include "qwen_construction_engine.inc"
 }
 static lie_status close_runtime_model(void *,lie_error *) noexcept;
+struct lie_qwen_preparation {};
+static void lie_qwen_preparation_destroy(lie_qwen_preparation *) {}
+static lie_status close_selected_model(void *,void *,lie_error *) noexcept;
+static void destroy_selected_model(void *,void *) noexcept;
 struct Runtime {
     lie_model_root root{};
-    std::shared_ptr<qfn::Model> model;
+    lie_qwen_preparation *preparation{};
+    lie_resource_slot model_owner{};
+    std::shared_ptr<qfn::Model> *model_holder{};
+    qfn::Model *model{};
     std::thread::id owner=std::this_thread::get_id();
     lie_steering_bank *steering_bank=nullptr;lie_steering_settings steering_defaults{};
     lie_qwen_matrix_observer matrix_observer{};
-    Runtime(){assert(lie_model_root_init(&root,close_runtime_model,this,nullptr)==LIE_OK);}
+    Runtime(){
+        assert(lie_resource_slot_init(&model_owner,close_selected_model,
+            destroy_selected_model,nullptr,nullptr)==LIE_OK);
+        assert(lie_model_root_init(&root,close_runtime_model,this,nullptr)==LIE_OK);
+    }
+    lie_status PrepareModelHolder(lie_error *e) {
+        if(model_holder)return LIE_OK;
+        auto holder=std::make_unique<std::shared_ptr<qfn::Model>>();
+        const auto status=lie_resource_slot_adopt(&model_owner,holder.get(),e);
+        if(status==LIE_OK)model_holder=holder.release();
+        return status;
+    }
 };
 struct lie_model {std::shared_ptr<Runtime> runtime;};
 struct lie_sequence {
@@ -315,7 +333,7 @@ int main() {
         fault.clear();lie_model *m=nullptr;assert(open(&m,&e)==LIE_OK&&m);
         fault=stage;lie_sequence *s=nullptr;
         assert(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED&&s&&s->session&&lie_model_root_failed(&m->runtime->root)&&!scope_depth);
-        assert(s->session->model_==m->runtime->model.get()&&!s->session->standalone_pin_);
+        assert(s->session->model_==m->runtime->model&&!s->session->standalone_pin_);
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&live_resources);
         close_fault="native";assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s);
         close_fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&!live_resources);
@@ -325,7 +343,7 @@ int main() {
         std::unique_ptr<qfn::Session> standalone;std::string detail;
         assert(m->runtime->model->LieCreateSession(gufo::core::SessionMode::kAutoregressive,
             m->runtime->model->MaxContext(),&standalone,&detail));
-        assert(standalone->standalone_pin_==m->runtime->model);
+        assert(standalone->standalone_pin_==*m->runtime->model_holder);
         assert(standalone->LieClose(&detail));standalone.reset();
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources);
     }

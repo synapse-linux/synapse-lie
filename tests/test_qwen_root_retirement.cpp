@@ -110,11 +110,32 @@ public:
 #include "qwen_engine_release.inc"
 }
 static lie_status close_runtime_model(void *,lie_error *) noexcept;
+struct lie_qwen_preparation {};
+static void lie_qwen_preparation_destroy(lie_qwen_preparation *p) {
+    if(p)events.push_back("preparation");
+    delete p;
+}
+static lie_status close_selected_model(void *,void *,lie_error *) noexcept;
+static void destroy_selected_model(void *,void *) noexcept;
 struct Runtime {
     lie_model_root root{};
-    std::shared_ptr<qfn::Model> model;
+    lie_qwen_preparation *preparation{};
+    lie_resource_slot model_owner{};
+    std::shared_ptr<qfn::Model> *model_holder{};
+    qfn::Model *model{};
     std::thread::id owner=std::this_thread::get_id();
-    Runtime(){assert(lie_model_root_init(&root,close_runtime_model,this,nullptr)==LIE_OK);}
+    Runtime(){
+        assert(lie_resource_slot_init(&model_owner,close_selected_model,
+            destroy_selected_model,nullptr,nullptr)==LIE_OK);
+        assert(lie_model_root_init(&root,close_runtime_model,this,nullptr)==LIE_OK);
+    }
+    lie_status PrepareModelHolder(lie_error *e) {
+        if(model_holder)return LIE_OK;
+        auto holder=std::make_unique<std::shared_ptr<qfn::Model>>();
+        const auto status=lie_resource_slot_adopt(&model_owner,holder.get(),e);
+        if(status==LIE_OK)model_holder=holder.release();
+        return status;
+    }
 };
 struct lie_model {std::shared_ptr<Runtime> runtime;};
 struct lie_sequence {std::shared_ptr<Runtime> runtime;std::unique_ptr<qfn::Session> session;};
@@ -132,10 +153,16 @@ static lie_status close_preparation(lie_sequence*,lie_error *e) {
     return preparation_fault?error(e,LIE_BACKEND_FAILED,"Preparation close fault"):LIE_OK;
 }
 #define LIE_GUFO_CHECKED_ROOTS 1
+#define LIE_GUFO_CONSTRUCTION_OWNERS 1
+#define LIE_QWEN_Q2_OPTIMIZED 1
 #include "qwen_adapter_release.inc"
 static lie_model* create() {
     auto *m=new lie_model;
-    m->runtime=std::make_shared<Runtime>();m->runtime->model=std::make_shared<qfn::Model>();
+    m->runtime=std::make_shared<Runtime>();
+    assert(m->runtime->PrepareModelHolder(nullptr)==LIE_OK);
+    *m->runtime->model_holder=std::make_shared<qfn::Model>();
+    m->runtime->model=m->runtime->model_holder->get();
+    m->runtime->preparation=new lie_qwen_preparation;
     auto &model=*m->runtime->model;
     assert(model.LiePrepareVisionSlot(nullptr));
     *model.vision_=std::make_shared<Resource>("vision");
@@ -152,16 +179,17 @@ int main() {
     for(const char* failure:{"sequence","vision","executor","weights","reader","reader-map"}) {
         auto *m=create();auto *s=new lie_sequence;
         s->runtime=m->runtime;
-        s->session=std::make_unique<qfn::Session>(m->runtime->model.get(),
+        s->session=std::make_unique<qfn::Session>(m->runtime->model,
             std::shared_ptr<qfn::Model>{},std::make_unique<Resource>("sequence"));
         assert(lie_model_root_acquire(&s->runtime->root,nullptr)==LIE_OK);
         const std::weak_ptr<Runtime> weak=m->runtime;
+        const std::weak_ptr<qfn::Model> model_weak=*m->runtime->model_holder;
         auto *before=s;events.clear();fault=failure;
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&events.empty()&&!weak.expired());
         assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s==before&&lie_model_root_failed(&s->runtime->root));
-        assert(!weak.expired()&&events.back()==failure);
-        fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&weak.expired());
-        std::vector<std::string> expected={"sequence","vision","executor","weights","reader",
+        assert(!weak.expired()&&!model_weak.expired()&&events.back()==failure);
+        fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&weak.expired()&&model_weak.expired());
+        std::vector<std::string> expected={"sequence","preparation","vision","executor","weights","reader",
             "mtp-wrapper","trunk-wrapper","reader-map"};
         std::vector<std::string> collapsed;
         for(const auto& event:events)if(collapsed.empty()||collapsed.back()!=event)collapsed.push_back(event);
@@ -177,7 +205,7 @@ int main() {
     std::thread wrong([&]{assert(lie_model_close(&m,&e)==LIE_WRONG_OWNER&&m==saved);});wrong.join();
     assert(events.empty());assert(lie_model_close(&m,&e)==LIE_OK&&!m);
     m=create();auto *s=new lie_sequence{m->runtime,
-        std::make_unique<qfn::Session>(m->runtime->model.get(),
+        std::make_unique<qfn::Session>(m->runtime->model,
             std::shared_ptr<qfn::Model>{},std::make_unique<Resource>("sequence"))};
     assert(lie_model_root_acquire(&s->runtime->root,nullptr)==LIE_OK);
     preparation_fault=true;events.clear();

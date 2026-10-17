@@ -20168,3 +20168,18 @@ the format-only source remains unchanged. Actual-source construction and
 retirement tests pass normally and under ASan/UBSan. No original-image model
 inference or performance qualification ran. See the
 [Vision owner receipt](development/validation/refactor-qwen-vision-resource-owner-2026-10-17.json).
+
+### Phase E: selected Qwen outer-model holder (October17)
+
+The optimized adapter now establishes a C17 resource slot before provider
+load and lends its slot-owned `shared_ptr<Model>` holder to `LieLoad`, including
+partial publication on failure. Runtime callers borrow `Model*`. At last-root
+close, the adapter retires reactive preparation before the slot closes and
+destroys the model; failed close retains the exact holder for retry. Format-only
+ownership is unchanged. This transfers the holder lifetime, not the provider
+`Model` type or numerical forward. Host construction/retirement checks cover
+failed close and preparation order; original-model, GPU fault and phase-end
+performance qualification remain pending. The pinned HIP provider and linked
+bench/server build with masked GPU visibility; four focused C17/actual-source
+tests pass normally and under ASan/UBSan. See the
+[outer-model holder receipt](development/validation/refactor-qwen-outer-model-holder-2026-10-17.json).

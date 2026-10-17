@@ -9,6 +9,7 @@
 #include "lie/executor.h"
 #include "lie/live_session.h"
 #include "lie/model_root.h"
+#include "lie/resource_slot.h"
 #include "lie/model_files.h"
 #include "lie/qwen_matrix.h"
 #include "gufo_matrix_observer.hpp"
@@ -62,6 +63,25 @@ extern "C" lie_status lie_gufo_device_validate(lie_error *) noexcept;
 namespace qfn = gufo::models::qwen38_flash_next;
 static std::atomic<uint64_t> next_state_domain{1};
 static lie_status close_runtime_model(void *,lie_error *) noexcept;
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+static lie_status close_selected_model(void *object,void *,lie_error *e) noexcept {
+    auto *holder=static_cast<std::shared_ptr<qfn::Model> *>(object);
+    if(!*holder)return LIE_OK;
+    try {
+        std::string detail;
+        if((*holder)->LieClose(&detail))return LIE_OK;
+        if(e)std::snprintf(e->message,sizeof(e->message),"%s",detail.c_str());
+    } catch(const std::exception& ex) {
+        if(e)std::snprintf(e->message,sizeof(e->message),"%s",ex.what());
+    } catch(...) {
+        if(e)std::snprintf(e->message,sizeof(e->message),"Unknown model close exception");
+    }
+    return LIE_BACKEND_FAILED;
+}
+static void destroy_selected_model(void *object,void *) noexcept {
+    delete static_cast<std::shared_ptr<qfn::Model> *>(object);
+}
+#endif
 #if LIE_C17_QWEN_TOKENIZER
 static bool qwen_is_stop_token(const void *context,int32_t token) noexcept {
     return lie_qwen_token_is_stop(
@@ -73,7 +93,13 @@ struct Runtime {
     lie_attention_dispatch_counter attention_dispatch{};
     lie_qwen_matrix_observer matrix_observer{};
     lie_qwen_output_binding output_binding{};
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+    lie_resource_slot model_owner{};
+    std::shared_ptr<qfn::Model> *model_holder{};
+    qfn::Model *model{};
+#else
     std::shared_ptr<qfn::Model> model;
+#endif
     lie_qwen_preparation *preparation{};
 #if LIE_C17_QWEN_TOKENIZER
     lie_qwen_tokenizer *tokenizer{};
@@ -98,6 +124,11 @@ struct Runtime {
 #endif
     Runtime(){
         lie_error root_error{};
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+        if(lie_resource_slot_init(&model_owner,close_selected_model,
+                destroy_selected_model,nullptr,&root_error)!=LIE_OK)
+            throw std::logic_error(root_error.message);
+#endif
         if(lie_model_root_init(&root,close_runtime_model,this,&root_error)!=LIE_OK)
             throw std::logic_error(root_error.message);
         if(lie_model_files_open(&state_files,&root_error)!=LIE_OK)
@@ -111,6 +142,14 @@ struct Runtime {
                                     state_domain);
     }
     ~Runtime(){
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+        lie_qwen_preparation_destroy(preparation);
+        preparation=nullptr;
+        lie_error model_error{};
+        if(lie_resource_slot_release(&model_owner,&model_error)!=LIE_OK){
+            std::fprintf(stderr,"%s\n",model_error.message);std::abort();
+        }
+#endif
 #if LIE_C17_QWEN_TOKENIZER
         lie_qwen_tokenizer_close(&tokenizer);
 #endif
@@ -121,6 +160,16 @@ struct Runtime {
         }
         if(steering_bank)lie_steering_bank_release(&steering_bank);
     }
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+    lie_status PrepareModelHolder(lie_error *e) {
+        if(model_holder)return LIE_OK;
+        auto holder=std::make_unique<std::shared_ptr<qfn::Model>>();
+        const auto status=lie_resource_slot_adopt(&model_owner,holder.get(),e);
+        if(status!=LIE_OK)return status;
+        model_holder=holder.release();
+        return LIE_OK;
+    }
+#endif
 };
 static void set_root_failed(Runtime *runtime, bool failed) noexcept {
     lie_error root_error{};
@@ -130,6 +179,16 @@ static void set_root_failed(Runtime *runtime, bool failed) noexcept {
 static lie_status close_runtime_model(void *context,lie_error *e) noexcept {
     auto *runtime=static_cast<Runtime *>(context);
 #ifdef LIE_GUFO_CHECKED_ROOTS
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+    // Preparation borrows the admitted row reader and stage. Retire it before
+    // the slot closes the model that owns those numerical leaves.
+    lie_qwen_preparation_destroy(runtime->preparation);
+    runtime->preparation=nullptr;
+    const auto status=lie_resource_slot_release(&runtime->model_owner,e);
+    if(status!=LIE_OK)set_root_failed(runtime,true);
+    else {runtime->model_holder=nullptr;runtime->model=nullptr;}
+    return status;
+#else
     if(!runtime->model)return LIE_OK;
     try {
         std::string detail;
@@ -148,6 +207,7 @@ static lie_status close_runtime_model(void *context,lie_error *e) noexcept {
         if(e)std::snprintf(e->message,sizeof(e->message),"Unknown model close exception");
         return LIE_BACKEND_FAILED;
     }
+#endif
 #else
     (void)runtime;(void)e;return LIE_OK;
 #endif
@@ -457,7 +517,15 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         auto root_status=lie_model_root_acquire(&r->root,e);
         if(root_status!=LIE_OK)return root_status;
         set_root_failed(r.get(),true);*out=result.release();
+#if LIE_QWEN_Q2_OPTIMIZED
+        const auto model_holder_status=r->PrepareModelHolder(e);
+        if(model_holder_status!=LIE_OK)return model_holder_status;
+        const bool loaded=qfn::Model::LieLoad(path,options,r->model_holder,&message);
+        r->model=r->model_holder->get();
+        if(!loaded)
+#else
         if(!qfn::Model::LieLoad(path,options,&r->model,&message))
+#endif
             return error(e,LIE_BACKEND_FAILED,message.c_str());
 #else
         r->model=qfn::Model::Load(path,options,&message);

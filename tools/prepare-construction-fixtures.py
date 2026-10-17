@@ -69,7 +69,7 @@ assert session.count(constructor['old'])==1
 parts.append(session.replace(constructor['old'],constructor['new']))
 (args.output/'qwen_construction_engine.inc').write_text('// SPDX-License-Identifier: MIT\n'+''.join(parts))
 adapter=(root/'adapters/gufo.cpp').read_text()
-parts=[function(adapter,s) for s in ['static void set_root_failed(Runtime *runtime,','static lie_status close_runtime_model(void *context,','extern "C" lie_status lie_model_close(','extern "C" lie_status lie_sequence_create(','extern "C" lie_status lie_sequence_close(']]
+parts=[function(adapter,s) for s in ['static lie_status close_selected_model(void *object,','static void destroy_selected_model(void *object,','static void set_root_failed(Runtime *runtime,','static lie_status close_runtime_model(void *context,','extern "C" lie_status lie_model_close(','extern "C" lie_status lie_sequence_create(','extern "C" lie_status lie_sequence_close(']]
 (args.output/'qwen_construction_adapter.inc').write_text('// SPDX-License-Identifier: MIT\n'+''.join(parts))
 a=adapter.index('        std::string message;\n#ifdef LIE_GUFO_CONSTRUCTION_OWNERS')
 b=adapter.index('#ifdef LIE_GUFO_QWEN_MATRIX_PLAN',a)

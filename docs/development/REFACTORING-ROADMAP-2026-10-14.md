@@ -951,6 +951,12 @@ focused checks, original-model qualification and merge status remain distinct.
   first source-bound build failed on two stale batch `.get()` calls and its
   failure log is retained. This removes a duplicate selected-session owner,
   not the outer Model/Session or numerical forward. [Session-loan receipt](validation/refactor-qwen-session-model-loan-2026-10-17.json).
+  The selected adapter has now moved its outer-model holder into a C17
+  resource slot before provider load; it borrows `Model*` thereafter. Last-root
+  close retires the preparation owner before the slot closes/destroys Model,
+  and a failed close retains the same holder. This removes adapter ownership
+  of the holder, not the provider `Model` implementation or forward methods.
+  Original-model and GPU fault evidence remain required for 6.2.
   Selected Qwen isolated-batch admission now delegates the 1..8 peer
   independence/model rule and the unmutated-peer retry versus mutated-peer
   invalidation rule to C17. The existing C++ path still builds active requests
