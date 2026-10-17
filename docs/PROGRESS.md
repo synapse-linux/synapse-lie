@@ -19773,3 +19773,20 @@ executor payload. CPU parity checks compare the full byte stream with the
 previous layout and reject truncated/mismatched inputs. This is a 6.3 state
 codec increment, not final Session ownership or original-model restore proof.
 Provider and product results are in the [snapshot receipt](development/validation/refactor-qwen-snapshot-host-2026-10-17.json).
+
+### Phase E: retained Qwen Vision sidecar construction (October17)
+
+The optimized Qwen model loader now publishes the Vision encoder before
+opening and validating its sidecar GGUF. The reader's retained C17 root and
+the existing model release plan can close or retry a partial load; the prior
+convenience constructor could discard that partial owner during an exception.
+The metadata and tensor acceptance rules, sidecar search order, GPU upload and
+numerical path are unchanged. An actual malformed GGUF sidecar is rejected
+without GPU access, and the extracted model-construction fixture exercises
+failure and failed-close retry under normal and ASan/UBSan builds. The
+format-only legacy reader has no retained-open API, so its Vision path is
+explicitly outside this selected-path correction. Provider/product receipts
+and the failed first compile and format-only selection are preserved in the
+[Vision construction receipt](development/validation/refactor-qwen-vision-retained-construction-2026-10-17.json).
+No original Vision inference, quality, GPU fault or performance gate ran;
+phase E remains open.

@@ -928,6 +928,10 @@ The version-14 Qwen session snapshot host envelope is prepared and validated
 in C17, preserving its native binary layout. MTP policy interpretation and
 the executor payload stay with the transitional engine; this host extraction
 does not qualify model restore or change the persisted format.
+The selected optimized Qwen Vision sidecar path now publishes its encoder
+before opening and validating the GGUF reader, so a failed load retains the
+partial owner for checked close. Format-only keeps its legacy reader path;
+neither path has vision model-quality or GPU-fault qualification yet.
 Qwen Reset/Sync/Evaluate and their prefix/chunk/host-publication sequence now
 run in C17 with the original selected reset/MTP/forward leaves. Decode/batch and
 the complete model/session lifecycle remain transitional; this is no GPU gate.

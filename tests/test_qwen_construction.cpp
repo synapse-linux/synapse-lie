@@ -107,6 +107,12 @@ struct Encoder:Resource {
         if(fault=="vision")throw std::runtime_error(fault);
         return std::make_shared<Encoder>();
     }
+    static bool LieOpen(const std::string&,const std::string&,unsigned,
+                        std::shared_ptr<Encoder>* out,std::string* e) {
+        *out=std::make_shared<Encoder>();
+        if(fault=="vision") {if(e)*e=fault;return false;}
+        return true;
+    }
 };
 }
 static void AssignError(std::string *e,const std::string& message){if(e)*e=message;}
@@ -226,6 +232,10 @@ int main() {
         }
         if(fault=="reader") {
             close_fault="mapped-reader";assert(lie_model_close(&m,&e)==LIE_BACKEND_FAILED&&m);
+            close_fault.clear();
+        }
+        if(fault=="vision") {
+            close_fault="vision";assert(lie_model_close(&m,&e)==LIE_BACKEND_FAILED&&m);
             close_fault.clear();
         }
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources&&!scope_depth);

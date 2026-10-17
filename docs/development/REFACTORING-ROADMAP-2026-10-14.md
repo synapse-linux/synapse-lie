@@ -1158,6 +1158,12 @@ focused checks, original-model qualification and merge status remain distinct.
   executor snapshot data remain in the transitional engine; original-model
   restore and other family codecs remain open. See the
   [snapshot receipt](validation/refactor-qwen-snapshot-host-2026-10-17.json).
+  The optimized Vision sidecar loader now retains the partial encoder/reader
+  before validation, so model retirement can check and retry a failed close.
+  A real malformed sidecar fixture and extracted parent-construction fault
+  test cover this host boundary. Format-only still uses its legacy reader;
+  vision inference, GPU failure and source retirement remain open. See the
+  [Vision construction receipt](validation/refactor-qwen-vision-retained-construction-2026-10-17.json).
   Remaining: follow actual state/template/sampling/vision callers, not just
   header names. Reconcile family codecs with 5.1, image ownership with 5.3 and
   token/template coverage with 6.1. Remove a fallback only after the replacement

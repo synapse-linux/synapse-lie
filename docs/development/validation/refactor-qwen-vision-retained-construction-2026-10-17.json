@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "Only optimized Qwen selected path uses retained Vision sidecar construction",
+    "Format-only Vision reader/source remains unchanged",
+    "No original Vision inference, image quality, GPU fault or throughput claim",
+    "No phase E closure or develop merge"
+  ],
+  "host_checks": {
+    "actual_sidecar": "valid GGUF container with incompatible Vision metadata and truncated GGUF both refuse with retained encoder; checked close succeeds; absent optional sidecar succeeds with null encoder",
+    "git_diff_check": "exit0",
+    "leak_detection_claim": false,
+    "parent_asan_ubsan_ctest": "1/1 exit0 with detect_leaks=0",
+    "parent_close_retry": "extracted selected model construction retains failing Vision owner, first simulated close refusal retains parent, retry succeeds",
+    "parent_normal_ctest": "1/1 exit0"
+  },
+  "preserved_failures": [
+    {
+      "cause": "Validate extraction omitted the local width alias; corrected before r89",
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-retained-r88-20261017/build.log",
+      "stage": "optimized provider r88"
+    },
+    {
+      "cause": "format-only legacy reader has no retained-open API; limited new Vision path to the selected optimized variant",
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-retained-fmt-r90-20261017/build.log",
+      "stage": "format-only provider r90"
+    },
+    {
+      "cause": "C17 row-reader option requires state-access provider; disabled for standalone extracted construction fixture",
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-retained-host-r89-20261017-configure.log",
+      "stage": "first host-only configure"
+    },
+    {
+      "cause": "snapshot executable had not been selected for build; built target then reran 3/3 exit0",
+      "exit_code": 8,
+      "log": "evidence/ref-e-vision-retained-product-r89-20261017-ctest-all.log",
+      "stage": "first optimized three-test CTest selection"
+    }
+  ],
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected optimized Qwen Vision sidecar retained construction",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "CMakeLists.txt": "d9a13f6e7c9b992d65e5d9e3cef77644624440fb6767ec47f8d1b0e56ecd4d38",
+    "README.md": "49989a97114b5d7e11b52b5b82807cf52c42786fb635a4b142988db1a78493dd",
+    "adapters/gufo-state/qwen-model-construction-owned-edits.json": "a3537cc2bddedbf3206c5d8a65551bb16a60bcb092968601670d03da5011f55d",
+    "adapters/gufo-state/qwen-vision-retained-construction-owned-edits.json": "eb5826ad33f57c5737a4c32a87007e42f58b8b000831fba1f4e215887b2f5977",
+    "cmake/provider/Source.cmake": "8540881cebfb6220200f1324ea4cdc658b67cb65b963029bb3b69ee3182f30ae",
+    "cmake/qwen-matrix.cmake": "d0e49ff333ff11c26a02c87e92d1ed9f84ada7d69387838fd5a930d02f137a4e",
+    "tests/test_qwen_construction.cpp": "af102c603b2f4d0fccd0cf7cb0650390e83c3130eef9f59f029fadd73d175dfe",
+    "tests/test_qwen_vision_retained.cpp": "0e488e2a240417eb49ccdc55c44650174ac47d5de1c2357246682a5bff42efb1"
+  },
+  "variants": {
+    "format_only": {
+      "bench": "build/ref-e-vision-retained-fmt-product-r91-20261017/synapse-lie-bench",
+      "bench_sha256": "ea20baab35824f01ced024a85f020b526bfc6b440546f691bae35ca6f092e49c",
+      "focused_ctest": "snapshot v14 host parity 1/1 exit0",
+      "generated_source_delta": [],
+      "gpu_masked_build_info": "exit0",
+      "provider_receipt": "build/ref-e-vision-retained-fmt-r91-20261017/BUILD-RECEIPT.json",
+      "provider_receipt_sha256": "88375175d3681eab356b66d5197bd42973f1090312e9224d8af62f5098dfa174",
+      "server": "build/ref-e-vision-retained-fmt-product-r91-20261017/synapse-lie-server",
+      "server_sha256": "eb96ad4113cf51d3827b30ea5e4761d229e83711bbbf934dd524732edaf6612c"
+    },
+    "optimized": {
+      "bench": "build/ref-e-vision-retained-product-r89-20261017/synapse-lie-bench",
+      "bench_sha256": "55fa8bf4a7631218f48526d54e88568d18796edb97f3bddd1881375f3cd8bfda",
+      "focused_ctest": "snapshot parity, retained parent construction and actual sidecar failure 3/3 exit0",
+      "generated_source_delta": [
+        "src/models/qwen/vision/encoder.hip",
+        "src/models/qwen/vision/encoder.hpp",
+        "src/models/qwen38_flash_next/engine.cpp"
+      ],
+      "gpu_masked_build_info": "exit0",
+      "provider_receipt": "build/ref-e-vision-retained-r89-20261017/BUILD-RECEIPT.json",
+      "provider_receipt_sha256": "1809241ec931626326c90424170735025e90a0ed83f11d4c6ac9d32e4372accd",
+      "server": "build/ref-e-vision-retained-product-r89-20261017/synapse-lie-server",
+      "server_sha256": "42c7638114c8cd0bbcaa0e0443a727395244f1c8736849a7021bdc48781bb330"
+    }
+  }
+}
