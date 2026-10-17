@@ -75,9 +75,9 @@ changes and is not causal performance evidence for D.
 
 ### Phase E execution checklist
 
-**Current handoff (2026-10-18):** The last closed delivery block is E08.1b2
-([receipt](validation/refactor-e08-1b2-model-open-2026-10-18.json)). E08.1c is
-next. The E08 parent gate remains open.
+**Current handoff (2026-10-18):** The last closed delivery block is E08.1c
+([receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json)). E08.2
+is next. The E08 parent gate remains open.
 Keep parent gates open until their own acceptance evidence exists; a checked
 source/host slice is not original-model acceptance.
 
@@ -89,7 +89,8 @@ source/host slice is not original-model acceptance.
 | E08.1a | Closed | Reached-load map and source-hash receipt. |
 | E08.1b1 | Closed | C17 publication transaction, focused normal/sanitizer checks, linked product IDs. |
 | E08.1b2 | Closed | C17 outer admission order, focused normal/sanitizer checks and linked Qwen product pairs. |
-| E08.1c, E08.2, E08.V | Open | Lifetime, fault/retry and linked acceptance receipts. |
+| E08.1c | Closed | Host lifecycle tests in both Qwen profiles and under ASan/UBSan. |
+| E08.2, E08.V | Open | Device fault/retry policy and model retirement acceptance. |
 | E09–E12 | Open | Separate session, Vision, model acceptance and retirement gates below. |
 | E13 | Open | Historical matched Q2 2/4/6/8K PP/TG only after implementation gates close. |
 | F | Deferred | Owner deferred it until E is complete. |
@@ -109,7 +110,7 @@ source/host slice is not original-model acceptance.
   with matching build IDs within each pair; see the receipt below.
 - [x] E07.V4: one consolidated E07 source/host receipt. E07 original-model
   acceptance remains open in E11.
-- [ ] **E08.1 — current active block:** model load and ownership transfer.
+- [x] **E08.1:** model load and ownership transfer within its host scope.
   - [x] E08.1a: map the reached Qwen and GLM load paths, current C17 roots,
     provider objects, ownership transfers and partial-construction exits. The
     [source map](E08-MODEL-LOAD-OWNERSHIP-MAP-2026-10-18.md) and
@@ -135,9 +136,9 @@ source/host slice is not original-model acceptance.
       - [x] Link bench and server in both Qwen profiles, capture matching
         build IDs and source hashes, and write the
         [E08.1b2 receipt](validation/refactor-e08-1b2-model-open-2026-10-18.json).
-  - [ ] **E08.1c — next:** pass focused normal and ASan/UBSan lifetime checks, link both
-    clients and record the source/product receipt.
-- [ ] E08.2: repeated close, failed close, device-fault and retry decisions,
+  - [x] **E08.1c:** pass focused normal and ASan/UBSan lifetime checks, link both
+    clients and record the [source/product receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json).
+- [ ] **E08.2 — next:** repeated close, failed close, device-fault and retry decisions,
   with their focused normal and sanitizer checks.
 - [ ] E08.V: linked bench/server lifecycle acceptance and an E08 receipt;
   retire the provider `Model` object only after its reached behavior is proved.
@@ -163,8 +164,8 @@ source/host slice is not original-model acceptance.
 
 **Completion accounting:** E01–E05 are checked; E06 and E07 have completed
 source/host blocks but their parent acceptance remains open in E11. E08–E13
-have no completed parent gate. E08.1a, E08.1b1 and E08.1b2 are checked; the
-next unchecked deliverable is E08.1c. Do not count a mapped or
+have no completed parent gate. E08.1a–c are checked within their host scope;
+the next unchecked deliverable is E08.2. Do not count a mapped or
 compiled path as a closed model gate. Each checkbox needs its own receipt or an explicit pointer to the
 receipt that proves it; a failed check stays unchecked with its exit retained.
 
@@ -543,7 +544,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E08.1c lifetime acceptance.** G0–G4 and
+**Next serial block: E08.2 fault and retry policy.** G0–G4 and
 V1–V4 have separate receipts for the combined source and product composition.
 E06 and E07 parents remain open for original-model acceptance in
 E11. E08–E13 remain open.

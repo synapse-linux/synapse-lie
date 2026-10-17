@@ -2,6 +2,17 @@
 
 # Development progress
 
+## October 18 — E08.1c host model-lifetime acceptance
+
+The [E08.1c receipt](development/validation/refactor-e08-1c-model-lifetime-2026-10-18.json)
+records a C17 host fixture that injects one failure at each model-open stage
+and checks first failure, public-loan ownership, abort, file close and successful
+seal/complete. Six focused tests pass in both Qwen product profiles and with
+ASan/UBSan; both GPU-masked bench/server pairs report matching build IDs.
+This closes E08.1 within its host scope. Repeated/failed close, device-fault
+and retry policy remain E08.2; linked model retirement remains E08.V. No GPU,
+original-model inference or PP/TG benchmark ran.
+
 ## October 18 — E08.1b2 C17 model-open order
 
 The [E08.1b2 receipt](development/validation/refactor-e08-1b2-model-open-2026-10-18.json)
