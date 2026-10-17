@@ -2,6 +2,18 @@
 
 # Development progress
 
+## October 17 — E07 shared GLM compact-expert binding
+
+The C17 matrix planner now checks the same original IQ2_XXS gate/up and Q2_K
+down expert tensor shapes for batched prefill and fused decode. Dense MHA also
+reuses the previously centralized K_B/V_B Q8_0 head binder. The prefill and
+decode loops keep their member order, error text and GPU calls. The focused
+matrix-plan fixture passes normally and with ASan/UBSan; both changed callers
+pass C17 syntax checks with their feature paths enabled. No GPU, original
+model or performance run was made.
+[Bounded receipt](development/validation/refactor-e07-glm-expert-binding-2026-10-17.json).
+E07 selection/dispatch acceptance remains open.
+
 ## October 17 — E07 shared GLM per-head binding
 
 The C17 matrix planner now validates the same Q8_0 K_B/V_B per-head tensor

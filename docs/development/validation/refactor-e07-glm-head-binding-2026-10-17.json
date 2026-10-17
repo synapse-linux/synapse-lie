@@ -2,6 +2,7 @@
   "schema": "lie.refactor.validation.v1",
   "date": "2026-10-17",
   "gate": "E07 bounded GLM per-head binding ownership",
+  "source_snapshot_commit": "5f909ed8",
   "scope": "A pure C17 planner validates the identical Q8_0 K_B/V_B tensor geometry used by batch prefill and decode; each caller retains its original error and selected numerical launcher",
   "source_sha256": {
     "src/models/glm53/matrix_plan.h": "8cbf4fb01dab8b14b06f02e9339a28944971c72a7bc138edb5c6d1a99246d234",

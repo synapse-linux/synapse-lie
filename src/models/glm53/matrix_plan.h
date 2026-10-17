@@ -129,6 +129,9 @@ lie_glm53_batch_matrix_pair_route lie_glm53_batch_matrix_pair_route_make(
  * input leaves the output untouched; callers preserve their phase errors. */
 bool lie_glm53_heads_binding_make(lie_glm53_role,const lie_gguf_tensor *,
     lie_glm53_heads_binding *);
+/* Original compact-expert prefill and fused-decode tensor contract. */
+bool lie_glm53_compact_expert_binding_matches(lie_glm53_role,
+    const lie_gguf_tensor *);
 #ifdef __cplusplus
 }
 #endif

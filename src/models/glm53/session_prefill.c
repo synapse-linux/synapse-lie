@@ -335,8 +335,8 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
         const lie_glm53_role roles[]={LIE_GLM53_ATTN_K_B,LIE_GLM53_ATTN_V_B};
         for(unsigned i=0;i<2;++i) {
             const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
-            if(!t || t->type!=8 || t->rank!=3 || t->ne[2]!=64 ||
-               t->ne[0]!=(i?512u:256u) || t->ne[1]!=(i?256u:512u))
+            lie_glm53_heads_binding binding;
+            if(!lie_glm53_heads_binding_make(roles[i],t,&binding))
                 return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash dense attention Q8 binding");
         }
         BD(lie_glm53_gpu_dsa_mha_batch(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
@@ -412,8 +412,7 @@ static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_e
         LIE_GLM53_FFN_DOWN_EXPS};
     for(unsigned i=0;i<3;++i) {
         const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
-        if(!t || t->type!=(i==2?10u:16u) || t->rank!=3 || t->ne[2]!=288 ||
-           t->ne[0]!=(i==2?2048u:4096u) || t->ne[1]!=(i==2?4096u:2048u))
+        if(!lie_glm53_compact_expert_binding_matches(roles[i],t))
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash compact expert binding");
     }
     lie_glm53_routed_plan p;

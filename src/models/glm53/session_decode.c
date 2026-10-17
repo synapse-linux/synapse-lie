@@ -27,9 +27,7 @@ lie_status lie_glm53_session_decode_experts(lie_glm53_session *s,unsigned layer,
     const buffer *weights[3];
     for(unsigned i=0;i<3;++i) {
         const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
-        if(!t || t->rank!=3 || t->type!=(i==2?10u:16u) ||
-           t->ne[0]!=(i==2?2048u:4096u) || t->ne[1]!=(i==2?4096u:2048u) ||
-           t->ne[2]!=288)
+        if(!lie_glm53_compact_expert_binding_matches(roles[i],t))
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash decode expert binding");
         weights[i]=s->weights[layer][roles[i]];
     }

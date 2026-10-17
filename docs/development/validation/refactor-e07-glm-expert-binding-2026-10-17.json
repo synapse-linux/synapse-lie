@@ -1,0 +1,34 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 bounded GLM compact-expert binding ownership",
+  "scope": "A pure C17 planner validates original IQ2_XXS gate/up and Q2_K down expert tensors for batch prefill and fused decode; dense MHA reuses the existing shared Q8_0 per-head binder",
+  "source_sha256": {
+    "src/models/glm53/matrix_plan.h": "408ac5c34cfbcd4e6e6d11fda6833fdd938ab01eb3ed25c4b700addbc9f217a7",
+    "src/models/glm53/matrix_plan.c": "ed47bf9d79e4ac026324293d40dccf070cde38ced834d22950ea21c16e155128",
+    "src/models/glm53/session_prefill.c": "d04b5c3f6190e0448fc934f9e67b88cff5788816cf2647d12cb2604f9fb38274",
+    "src/models/glm53/session_decode.c": "6f01160acc07cf434645a635456e19bc692c60ec069576a6861cd851173c4773",
+    "tests/glm53_matrix_plan.c": "47c3f937bcc718aaa23f28e5e5854f9f0f0e5b7abe41c311c5a9808e0e205922"
+  },
+  "checks": [
+    {"command": "cmake --build build/ref-e07-glm-pair-host-20261017 --target test_glm53_matrix_plan -j4", "exit_code": 0},
+    {"command": "ctest --test-dir build/ref-e07-glm-pair-host-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 0, "tests_passed": "1/1"},
+    {"command": "cmake --build build/ref-e07-glm-pair-asan-20261017 --target test_glm53_matrix_plan -j4", "exit_code": 0},
+    {"command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build/ref-e07-glm-pair-asan-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 0, "tests_passed": "1/1", "limitation": "LeakSanitizer disabled due documented ptrace environment failure; AddressSanitizer and UndefinedBehaviorSanitizer remain enabled"},
+    {"command": "cc -std=c17 -Wall -Wextra -Werror -DLIE_GLM53_BATCH_PREFILL=1 -Iinclude -Isrc/models/glm53 -fsyntax-only src/models/glm53/session_prefill.c", "exit_code": 0},
+    {"command": "cc -std=c17 -Wall -Wextra -Werror -DLIE_GLM53_BATCH_PREFILL=1 -DLIE_GLM53_FUSED_DECODE=1 -DLIE_GLM53_QWEN_PROJECTIONS_DECODE=1 -DLIE_GLM53_GPU_SCOPES_DECODE=1 -Iinclude -Isrc/models/glm53 -fsyntax-only src/models/glm53/session_decode.c", "exit_code": 0}
+  ],
+  "invariants": [
+    "The existing gate/up order and down role remain unchanged in both caller loops",
+    "Dense MHA continues to reject the same invalid per-head bindings before launch",
+    "Existing caller-specific error messages, kernel launch order, precision and scratch usage are unchanged"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E07 other host selection contracts and source-binding/dispatch/OFF verification",
+    "E11 original-model qualification",
+    "E13 historical Q2 2/4/6/8K performance comparison"
+  ]
+}

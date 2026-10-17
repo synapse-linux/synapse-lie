@@ -219,3 +219,14 @@ bool lie_glm53_heads_binding_make(lie_glm53_role role,
     *out=(lie_glm53_heads_binding){k,m};
     return true;
 }
+bool lie_glm53_compact_expert_binding_matches(lie_glm53_role role,
+    const lie_gguf_tensor *tensor) {
+    if(!tensor || tensor->rank!=3 || tensor->ne[2]!=288)return false;
+    if(role==LIE_GLM53_FFN_DOWN_EXPS)
+        return tensor->type==GLM53_GGUF_Q2_K &&
+            tensor->ne[0]==2048 && tensor->ne[1]==4096;
+    if(role==LIE_GLM53_FFN_GATE_EXPS || role==LIE_GLM53_FFN_UP_EXPS)
+        return tensor->type==GLM53_GGUF_IQ2_XXS &&
+            tensor->ne[0]==4096 && tensor->ne[1]==2048;
+    return false;
+}
