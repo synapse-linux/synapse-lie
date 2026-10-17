@@ -75,6 +75,44 @@ changes and is not causal performance evidence for D.
 
 ### Phase E execution checklist
 
+**Progress at a glance (2026-10-17):**
+
+- [x] E01–E05: shared client/core, tokenizer inputs and selected sampling
+  decisions. Each block has a receipt in the table below.
+- [x] E06 source implementation: dense, draft, proposal and selected sampler
+  boundaries. The E06 acceptance gate remains open for original-model parity.
+- [x] E07 source inventory and bounded Qwen/GLM host routes through G4.
+- [x] E07.V1: current reached-source and fallback map, with its own receipt.
+- [ ] **E07.V2 — current active block:** dispatch, unsupported-type fallback,
+  caller errors and the historical optimized-recipe check. Do not advance to
+  V3 until the focused checks and receipt pass.
+- [ ] E07.V3: current selected and format-only/OFF bench/server product links.
+- [ ] E07.V4: one consolidated E07 source/host receipt. E07 original-model
+  acceptance remains open in E11.
+- [ ] E08: model load, ownership, retry and close.
+- [ ] E09: shared session/decode, KV state, commit, rollback and cancellation.
+- [ ] E10: Vision preparation, state restore and fault behavior.
+- [ ] E11: coordinated original-model behavior and numerical acceptance; close
+  the deferred E06/E07 gates only on matching evidence.
+- [ ] E12: qualified provider-dependency retirement and product/contracts.
+- [ ] E13: historical Q2 2/4/6/8K PP/TG comparison and phase handoff.
+
+**E07.V2 work checklist:**
+
+- [x] Identify why the retained 21-file numerical-capsule hash check fails:
+  its hashes match at the original optimization-manifest checkpoint, while
+  later exact-edit manifests change the complete current source. This is a
+  source-identity finding, not numerical qualification.
+- [ ] Make the historical recipe check validate its original checkpoint and
+  current selected/format-only composition, then rerun it successfully.
+- [ ] Investigate the selected optimized + cache-OFF composition failure at
+  `q8-stage-owned-edits.json` and `hc-owned-edits.json`; preserve the documented
+  cache-OFF comparison path and do not hide or skip the failed variant.
+- [ ] Run focused selected/OFF Qwen and GLM dispatch, unsupported-type
+  fallback and original caller-error cases, including relevant sanitizers.
+- [ ] Record exact commands, exit codes, source hashes and limitations in the
+  E07.V2 validation receipt; only then check E07.V2 in both tables.
+
 This is the only execution checklist for phase E. A checked source block means
 its stated host/source boundary is closed; it does not imply original-model
 qualification or closure of the wider gate. Work one unchecked block at a time
