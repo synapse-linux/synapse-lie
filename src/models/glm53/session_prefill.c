@@ -213,12 +213,11 @@ static lie_status batch_kda_qkv_half(lie_glm53_session *s,unsigned layer,
     uint32_t n,lie_error *e) {
     const lie_glm53_role roles[3]={LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,
         LIE_GLM53_KDA_V};
-    for(unsigned i=0;i<3;++i) {
-        const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
-        if(!t || t->type!=(i==2?8u:12u) || t->rank!=2 || t->ne[0]!=4096 ||
-           t->ne[1]!=8192)
-            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash KDA QKV binding");
-    }
+    if(!lie_glm53_kda_qkv_half_binding_matches(
+        lie_glm53_weight(s->model,layer,roles[0]),
+        lie_glm53_weight(s->model,layer,roles[1]),
+        lie_glm53_weight(s->model,layer,roles[2])))
+        return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash KDA QKV binding");
     lie_glm53_mmq_projection qk[2];
     for(unsigned i=0;i<2;++i) {
         lie_status status=lie_glm53_mmq_plan_make(12,4096,8192,n,1,1,0,0,
@@ -250,9 +249,12 @@ static lie_status batch_kda_qkv_half(lie_glm53_session *s,unsigned layer,
 static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
     int capture_state_history,lie_error *e) {
     buffer **b=s->batch;
+#if LIE_GLM53_KDA_QKV_F16 || LIE_GLM53_KYOJIN_KDA
+    const lie_glm53_kda_prefill_route route=lie_glm53_kda_prefill_route_make(
+        n,LIE_GLM53_KDA_QKV_F16,LIE_GLM53_KYOJIN_KDA);
+#endif
 #if LIE_GLM53_KDA_QKV_F16
-    const int half_qkv=n>=512;
-    if(half_qkv) {
+    if(route.half_qkv) {
         BD(batch_kda_qkv_half(s,layer,n,e));
     } else
 #endif
@@ -270,7 +272,7 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
         s->weights[layer][LIE_GLM53_KDA_V_CONV],s->weights[layer][LIE_GLM53_KDA_A_LOG],
         s->weights[layer][LIE_GLM53_KDA_DT_BIAS],s->weights[layer][LIE_GLM53_KDA_O_NORM]};
 #if LIE_GLM53_KYOJIN_KDA
-    if(n>=512) {
+    if(route.chunk) {
         lie_glm53_kda_chunk_plan plan;
         BD(lie_glm53_kda_chunk_make(64,n,&plan,e));
         if(plan.workspace_bytes>s->batch_plan.bytes[GB_EXPERT])
@@ -280,8 +282,7 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
          * KDA state/history publication and the subsequent FFN reuse. */
 #if LIE_GLM53_KDA_PACK_OUTPUT
         const lie_gguf_tensor *output=lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_OUTPUT);
-        if(!output || output->type!=8 || output->rank!=2 ||
-           output->ne[0]!=8192 || output->ne[1]!=4096)
+        if(!lie_glm53_kda_packed_output_binding_matches(output))
             return fail(e,LIE_BACKEND_FAILED,"Unexpected packed Flash KDA output projection");
         lie_glm53_dense_plan dense;
         BD(lie_glm53_dense_plan_make(8192,4096,n,&dense,e));
@@ -289,7 +290,7 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
            dense.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
             return fail(e,LIE_RESOURCE_LIMIT,"Packed Flash KDA output exceeds plan");
 #if LIE_GLM53_KDA_QKV_F16
-        if(half_qkv)
+        if(route.half_qkv)
             BD(lie_glm53_gpu_kda_chunk_packed_half(s->gpu,inputs,b[GB_EXPERT],
                 b[GB_SCRATCH],64,n,e));
         else
@@ -302,7 +303,7 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
             &group,e);
 #else
 #if LIE_GLM53_KDA_QKV_F16
-        if(half_qkv)
+        if(route.half_qkv)
             BD(lie_glm53_gpu_kda_chunk_half(s->gpu,inputs,b[GB_EXPERT],64,n,e));
         else
 #endif

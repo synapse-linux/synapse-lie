@@ -104,16 +104,31 @@ lie_status lie_glm53_matrix_pair_plan_from_resolved(
     *out=plan;
     return LIE_OK;
 }
-lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
-    const lie_gguf_tensor *k,const lie_gguf_tensor *v,bool decode,
-    bool enabled,bool *grouped,lie_error *e) {
-    if(!grouped)return invalid(e);
-    *grouped=decode && enabled && q && k && v &&
+bool lie_glm53_kda_qkv_half_binding_matches(const lie_gguf_tensor *q,
+    const lie_gguf_tensor *k,const lie_gguf_tensor *v) {
+    return q && k && v &&
         q->rank==2 && k->rank==2 && v->rank==2 &&
         q->type==GLM53_GGUF_Q4_K && k->type==GLM53_GGUF_Q4_K &&
         v->type==GLM53_GGUF_Q8_0 &&
         q->ne[0]==4096 && k->ne[0]==4096 && v->ne[0]==4096 &&
         q->ne[1]==8192 && k->ne[1]==8192 && v->ne[1]==8192;
+}
+lie_glm53_kda_prefill_route lie_glm53_kda_prefill_route_make(uint32_t tokens,
+    bool half_qkv_enabled,bool chunk_enabled) {
+    return (lie_glm53_kda_prefill_route){
+        .half_qkv=half_qkv_enabled && tokens>=512,
+        .chunk=chunk_enabled && tokens>=512};
+}
+bool lie_glm53_kda_packed_output_binding_matches(const lie_gguf_tensor *output) {
+    return output && output->type==GLM53_GGUF_Q8_0 && output->rank==2 &&
+        output->ne[0]==8192 && output->ne[1]==4096;
+}
+lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
+    const lie_gguf_tensor *k,const lie_gguf_tensor *v,bool decode,
+    bool enabled,bool *grouped,lie_error *e) {
+    if(!grouped)return invalid(e);
+    *grouped=decode && enabled &&
+        lie_glm53_kda_qkv_half_binding_matches(q,k,v);
     return LIE_OK;
 }
 lie_status lie_glm53_kda_lowrank_group_plan_make(const lie_gguf_tensor *fa,

@@ -20787,3 +20787,16 @@ and product tests pass. No GPU inference or performance run was made. Original
 speculative parity and the outer Model/Session remain open under 6.2. The
 [pending-state receipt](development/validation/refactor-qwen-pending-state-2026-10-17.json)
 records source hashes, checks and limits.
+
+### Phase E: GLM KDA host route (October17)
+
+The GLM KDA prefill's repeated 512-token half-QKV/chunk admission and its
+original Q4_K Q/K, Q8_0 V and packed Q8_0 output binding checks now use a
+shared C17 planner. Decode QKV and low-rank grouping were already selected by
+the C17 matrix catalog. The caller still owns scratch checks, history/state
+publication, exact errors and the unchanged HIP launch sequence. Focused
+normal and ASan/UBSan tests, the chunk/packed recording graph, and GPU-masked
+selected/OFF bench/server builds and identity checks pass. There was no GPU
+inference or performance measurement. The [KDA host receipt](development/validation/refactor-e07-glm-kda-host-2026-10-17.json)
+records the evidence and the initial LeakSanitizer environment failure.
+E07.G2–G4 and original-model acceptance remain open.

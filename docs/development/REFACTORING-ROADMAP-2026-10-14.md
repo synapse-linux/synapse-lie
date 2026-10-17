@@ -91,7 +91,7 @@ qualification is explicitly deferred to E11, keep the parent unchecked but
 allow the next implementation block after its source/host receipt is checked.
 An open parent remains open while any child or acceptance gate is open.
 
-**Active block:** E07.G1, GLM KDA host route. Complete and receipt each
+**Active block:** E07.G2, GLM HC host route. Complete and receipt each
 G subblock before starting the next. The E07 parent remains open through its GLM,
 consolidated-source and original-model gates. E06c implementation is complete,
 but E06c acceptance remains open in E11. E08–E13 have no completed delivery
@@ -127,8 +127,8 @@ merge into `develop`; this branch does not merge itself.
 | E07.QR2c — next norm/steering | [x] Closed | [Receipt](validation/refactor-e07-qwen-hc-next-norm-2026-10-17.json): single/batch C17 host policy, focused normal/ASan/UBSan and selected/format-only source/product checks; no model run. PLE pointer selection and state lifetime remain in their owners. |
 | E07.QR2d — GDN output | [x] Closed | [Receipt](validation/refactor-e07-qwen-gdn-output-2026-10-17.json): 10,368 original-predicate host cases per normal/ASan/UBSan run, selected/format-only source and linked product checks; no model run. F16 probe, numerical calls and state lifetime remain with the executor. |
 | E07.G0 — GLM remaining-dispatch audit | [x] Closed | [Source map](E07-GLM-REMAINING-DISPATCH-MAP-2026-10-17.md): reached KDA, HC, DSA and routed predicates, existing C17 owners, source/host boundaries and preserved errors/fallback; no source or numerical change. |
-| E07.G1 — GLM KDA host route | [ ] **Active** | Move only duplicated reached decode/prefill KDA selection and binding policy into C17; preserve Q4_K Q/K, Q8_0 V, half/chunk/packed eligibility, history, errors and fallback. Focused normal/sanitizer, selected/OFF links and receipt. |
-| E07.G2 — GLM HC host route | [ ] Pending G1 | Move only duplicated reached HC fused/split/regular host selection into C17; retain HIP numerical calls, residual and scratch lifetime, call order, errors and fallback. Focused normal/sanitizer, selected/OFF links and receipt. |
+| E07.G1 — GLM KDA host route | [x] Closed | [Receipt](validation/refactor-e07-glm-kda-host-2026-10-17.json): C17 owns the repeated 512-token admission and original Q4_K/Q8_0 binding; decode grouping was already catalog-owned. Focused normal/ASan/UBSan, chunk/packed recording graph and GPU-masked selected/OFF product links pass. No model run. |
+| E07.G2 — GLM HC host route | [ ] **Active** | Move only duplicated reached HC fused/split/regular host selection into C17; retain HIP numerical calls, residual and scratch lifetime, call order, errors and fallback. Focused normal/sanitizer, selected/OFF links and receipt. |
 | E07.G3 — GLM DSA/indexer host route | [ ] Pending G2 | Reconcile the 2048-position predicate and MHA/sparse/verify/decode-split selection with C17 index and layout plans; preserve masks, tail, history, precision, errors and fallback. Move only duplicate reached policy; receipt the audit or transfer. |
 | E07.G4 — GLM routed FFN host route | [ ] Pending G3 | Reconcile dense/shared-expert selection and decode/prefill expert paths with C17 binding and routed plans; retain expert IDs, weights, ticket lifetime, errors and fallback. Move only duplicate reached policy; receipt the audit or transfer. |
 | E07.V — consolidated source/OFF check | [ ] Open | Verify all reached source bindings, focused dispatch cases, selected and format-only/OFF bench/server links; record a consolidated receipt. Existing bounded link receipts do not close this row. |
@@ -292,10 +292,12 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       predicates against existing C17 planners. The [source map](E07-GLM-REMAINING-DISPATCH-MAP-2026-10-17.md)
       records exact host boundaries, preserved behavior and E08/E09 ownership;
       no source, numerical or lifecycle behavior changed.
-    - [ ] **G1 KDA:** move only duplicated reached host selection and binding
-      policy. Preserve Q4_K Q/K and Q8_0 V, half/chunk/packed eligibility,
-      history, tensor checks, caller errors, launch order and OFF fallback;
-      record focused normal/sanitizer and linked selected/OFF evidence.
+    - [x] **G1 KDA:** moved the repeated reached 512-token prefill admission
+      and original Q4_K/Q8_0 QKV and packed-output binding to C17. Decode
+      grouping was already C17 catalog-owned. The [G1 receipt](validation/refactor-e07-glm-kda-host-2026-10-17.json)
+      records focused normal/ASan/UBSan, chunk/packed recording-graph and
+      selected/OFF linked checks. Scratch, history, caller errors, launch
+      order and fallback remain unchanged; no original-model run occurred.
     - [ ] **G2 HC:** move only duplicated fused/split/regular host selection;
       preserve residual/scratch lifetime, numerical calls, caller errors,
       launch order and fallback; record focused and linked evidence.
@@ -380,7 +382,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.G1 GLM KDA host route.** Receipt each
+**Next serial block: E07.G2 GLM HC host route.** Receipt each
 bounded G subblock before starting the next. E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and

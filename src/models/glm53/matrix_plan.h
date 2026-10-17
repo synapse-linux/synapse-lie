@@ -89,6 +89,9 @@ typedef enum {
 typedef struct {
     uint32_t k, m;
 } lie_glm53_heads_binding;
+typedef struct {
+    bool half_qkv, chunk;
+} lie_glm53_kda_prefill_route;
 
 /* Pure C17 planning: no allocation, payload read, GPU access or launch.
  * A valid but unsupported fast path resolves to the existing generic kernel.
@@ -111,6 +114,15 @@ lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
 lie_status lie_glm53_kda_lowrank_group_plan_make(const lie_gguf_tensor *fa,
     const lie_gguf_tensor *beta,const lie_gguf_tensor *ga,bool decode,
     bool enabled,bool *grouped,lie_error *);
+/* Only the reached multi-token host admission. Callers retain ordered
+ * scratch checks, state/history publication and numerical launches. */
+lie_glm53_kda_prefill_route lie_glm53_kda_prefill_route_make(uint32_t tokens,
+    bool half_qkv_enabled,bool chunk_enabled);
+/* Decode grouping falls back on a mismatch; half prefill reports its existing
+ * binding error instead. Both use the same original Q4_K/Q8_0 contract. */
+bool lie_glm53_kda_qkv_half_binding_matches(const lie_gguf_tensor *q,
+    const lie_gguf_tensor *k,const lie_gguf_tensor *v);
+bool lie_glm53_kda_packed_output_binding_matches(const lie_gguf_tensor *output);
 /* Immutable role/phase catalog. Unbound or nonmatrix roles remain invalid;
  * all other plans derive from actual admitted GGUF tensors. No GPU work. */
 lie_status lie_glm53_matrix_catalog_make(
