@@ -17,8 +17,11 @@ IDs and finish behavior. Vision preparation and private Gufo Model/Session
 ownership remain transitional; this is not complete Gufo retirement.
 The selected vision image path uses C17 for PNG/JPEG RGB8 decoding, EXIF
 orientation, and image-aware Qwen prompt rendering with image offsets and a
-stable-prefix boundary. The pinned provider still owns image/token
-interleaving, the prepared prompt object and the numerical consumer.
+stable-prefix boundary. The C17 request scope owns physical token IDs,
+ordered image grids, resized RGB8 and cache identities. The optimized
+provider borrows request views; its prepared prompt and numerical consumer
+remain transitional. The device session retains a grid value for restoration
+and snapshots.
 The selected Qwen model's load-stage order and first-error stop now belong to
 C17; the reader, vision, tokenizer and GPU operations still use provider leaves.
 Phase E is transferring Qwen numerical boundaries without changing their

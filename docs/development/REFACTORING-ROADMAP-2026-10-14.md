@@ -1297,13 +1297,15 @@ focused checks, original-model qualification and merge status remain distinct.
   two staging slots without a copy; the HIP encoder receives an immutable
   image view. C17 also owns the physical token stream, including repeated
   image IDs; optimized `Prompt` lends a span to the adapter and the provider
-  CLI makes its required compatibility copy. The provider still keeps grid
-  vectors needed by its current bridge. The adapter, session snapshot bridge and device
+  CLI makes its required compatibility copy. The C17 request scope also owns
+  the ordered image grids. Optimized `Prompt` borrows a RoPE grid view and
+  device injection uses that view; the device session retains one explicit
+  value copy for restoration and snapshots. The adapter, session snapshot bridge and device
   input read the same owner; no second RGB copy or hash vector is retained.
   Text, one-image and two-image prompt parity, lifetime sanitizer and linked
   clients are recorded in the [prompt scope receipt](validation/refactor-vision-prompt-scope-2026-10-17.json).
   This removes identity, final RGB8 and physical token storage from the
-  optimized Gufo `Prompt`, not its remaining grid storage, original-image
+  optimized Gufo `Prompt`, not persistent session layout, original-image
   qualification or 6.3.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-input
   ownership and final root/core retirement remain open, with the final GPU/model/

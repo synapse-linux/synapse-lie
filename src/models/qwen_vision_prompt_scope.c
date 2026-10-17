@@ -7,7 +7,6 @@
 #include <string.h>
 
 typedef struct {
-    lie_qwen_image_grid grid;
     uint8_t identity[32];
     uint8_t *pixels;
     size_t pixel_bytes;
@@ -17,6 +16,7 @@ struct lie_qwen_vision_prompt_scope {
     uint32_t *tokens;
     size_t token_count, token_capacity;
     image_scope *images;
+    lie_qwen_image_grid *grids;
     size_t count, capacity;
     uint8_t full[32];
     bool complete;
@@ -95,6 +95,14 @@ lie_status lie_qwen_vision_prompt_scope_tokens(const lie_qwen_vision_prompt_scop
     *count = scope->token_count;
     return LIE_OK;
 }
+lie_status lie_qwen_vision_prompt_scope_grids(const lie_qwen_vision_prompt_scope *scope,
+    const lie_qwen_image_grid **grids, size_t *count, lie_error *error) {
+    if (!scope || !grids || !count)
+        return fail(error, LIE_INVALID, "invalid Qwen vision grid view");
+    *grids = scope->grids;
+    *count = scope->count;
+    return LIE_OK;
+}
 lie_status lie_qwen_vision_prompt_scope_append(lie_qwen_vision_prompt_scope *scope,
     lie_qwen_image_grid grid, const uint8_t prefix_identity[32], lie_error *error) {
     if (!scope || !prefix_identity || scope->complete ||
@@ -106,9 +114,14 @@ lie_status lie_qwen_vision_prompt_scope_append(lie_qwen_vision_prompt_scope *sco
         image_scope *grown = realloc(scope->images, next * sizeof(*grown));
         if (!grown) return fail(error, LIE_RESOURCE_LIMIT, "Qwen vision scope allocation failed");
         scope->images = grown;
+        lie_qwen_image_grid *grown_grids = realloc(scope->grids,
+            next * sizeof(*grown_grids));
+        if (!grown_grids)
+            return fail(error, LIE_RESOURCE_LIMIT, "Qwen vision grid allocation failed");
+        scope->grids = grown_grids;
         scope->capacity = next;
     }
-    scope->images[scope->count].grid = grid;
+    scope->grids[scope->count] = grid;
     memcpy(scope->images[scope->count].identity, prefix_identity, 32);
     scope->images[scope->count].pixels = NULL;
     scope->images[scope->count].pixel_bytes = 0;
@@ -167,7 +180,7 @@ lie_status lie_qwen_vision_prompt_scope_prefix(
         return fail(error, LIE_INVALID, "invalid Qwen vision prefix request");
     const uint8_t *selected = NULL;
     for (size_t i = scope->count; i > 0; --i)
-        if (scope->images[i - 1].grid.offset < token_count) {
+        if (scope->grids[i - 1].offset < token_count) {
             selected = scope->images[i - 1].identity;
             break;
         }
@@ -190,6 +203,7 @@ void lie_qwen_vision_prompt_scope_close(lie_qwen_vision_prompt_scope **scope) {
         free((*scope)->images[i].pixels);
     free((*scope)->tokens);
     free((*scope)->images);
+    free((*scope)->grids);
     free(*scope);
     *scope = NULL;
 }

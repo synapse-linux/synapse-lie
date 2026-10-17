@@ -19811,6 +19811,17 @@ Model/Session and original-model Vision qualification remain open. The
 [token owner receipt](development/validation/refactor-vision-token-ownership-2026-10-17.json)
 records the focused host and product checks.
 
+### Phase E: Vision request grid ownership (October17)
+
+The optimized Qwen Vision request now stores ordered image grids in its C17
+scope. `Prompt` borrows one immutable RoPE grid view, and device injection
+passes that view to the existing slice policy. The separate per-image grid
+field is gone. When a session must retain the layout beyond prompt retirement,
+it makes one explicit value copy; compact snapshot bytes and the C17 position
+algorithm are unchanged. The format-only provider retains its previous
+representation. Host ownership/parity, linked clients and remaining limits are
+recorded in the [grid owner receipt](development/validation/refactor-vision-grid-ownership-2026-10-17.json).
+
 ### Phase E: model-file identity ownership (October17)
 
 The selected Qwen adapter now calls the C17 `lie_model_files` owner for GGUF

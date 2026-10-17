@@ -140,7 +140,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
     # This scope recipe consumes the optimized Vision layout owner. The
     # format-only source keeps its original prompt representation.
     if(q2_optimized)
-      list(APPEND manifests qwen-vision-prompt-scope-owned-edits.json qwen-vision-prompt-rgb-owned-edits.json qwen-vision-prompt-tokens-owned-edits.json)
+      list(APPEND manifests qwen-vision-prompt-scope-owned-edits.json qwen-vision-prompt-rgb-owned-edits.json qwen-vision-prompt-tokens-owned-edits.json qwen-vision-prompt-grids-owned-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

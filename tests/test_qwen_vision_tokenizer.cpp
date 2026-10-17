@@ -42,8 +42,8 @@ void compare(const gufo::models::qwen::vision::Prompt& a,
       throw std::runtime_error("vision RoPE grid mismatch");
   }
   for (std::size_t i = 0; i < a.images.size(); ++i) {
-    const auto a_prefix = a.IdentityForPrefix(a.images[i].grid.offset + 1);
-    const auto b_prefix = b.IdentityForPrefix(b.images[i].grid.offset + 1);
+    const auto a_prefix = a.IdentityForPrefix(a.rope.images[i].offset + 1);
+    const auto b_prefix = b.IdentityForPrefix(b.rope.images[i].offset + 1);
     if (a_prefix.size() != b_prefix.size() ||
         !std::equal(a_prefix.begin(), a_prefix.end(), b_prefix.begin(),
                     b_prefix.end()) ||
@@ -96,18 +96,24 @@ int main(int argc, char** argv) {
       if (relocated.scope) {
         const std::uint32_t* owned = nullptr;
         std::size_t count = 0;
+        const lie_qwen_image_grid* owned_grids = nullptr;
+        std::size_t grid_count = 0;
         if (lie_qwen_vision_prompt_scope_tokens(relocated.scope.get(),
                 &owned, &count, &error) != LIE_OK ||
-            owned != relocated.tokens.data() || count != relocated.tokens.size())
-          throw std::runtime_error("vision token view lost C17 owner after move");
+            owned != relocated.tokens.data() || count != relocated.tokens.size() ||
+            lie_qwen_vision_prompt_scope_grids(relocated.scope.get(),
+                &owned_grids, &grid_count, &error) != LIE_OK ||
+            owned_grids != relocated.rope.images.data() ||
+            grid_count != relocated.rope.images.size())
+          throw std::runtime_error("vision token or grid view lost C17 owner after move");
       }
 #endif
       if (relocated.tokens.empty()) throw std::runtime_error("empty vision prompt");
       if (label == "two-images") {
         if (relocated.images.size() != 2)
           throw std::runtime_error("two-image prompt lost an image");
-        const auto first = relocated.IdentityForPrefix(relocated.images[0].grid.offset + 1);
-        const auto second = relocated.IdentityForPrefix(relocated.images[1].grid.offset + 1);
+        const auto first = relocated.IdentityForPrefix(relocated.rope.images[0].offset + 1);
+        const auto second = relocated.IdentityForPrefix(relocated.rope.images[1].offset + 1);
         if (first.size() != 32 || second.size() != 32 ||
             cache_identity(relocated).size() != 32 ||
             std::equal(first.begin(), first.end(), second.begin()) ||

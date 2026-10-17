@@ -14,6 +14,8 @@ int main(void) {
     const uint32_t ending[] = {9, 10};
     const uint32_t *tokens = NULL;
     size_t token_count = 0;
+    const lie_qwen_image_grid *grids = NULL;
+    size_t grid_count = 0;
     assert(lie_qwen_vision_prompt_scope_add_tokens(scope, beginning, 3,
         &error) == LIE_OK);
     assert(lie_qwen_vision_prompt_scope_repeat_token(scope, 248056, 4,
@@ -35,6 +37,10 @@ int main(void) {
         (lie_qwen_image_grid){5, 1, 2}, first, &error) == LIE_OK);
     assert(lie_qwen_vision_prompt_scope_append(scope,
         (lie_qwen_image_grid){20, 2, 2}, second, &error) == LIE_OK);
+    assert(lie_qwen_vision_prompt_scope_grids(scope, &grids, &grid_count,
+        &error) == LIE_OK && grid_count == 2 &&
+        grids[0].offset == 5 && grids[0].height == 1 &&
+        grids[1].offset == 20 && grids[1].width == 2);
     assert(lie_qwen_vision_prompt_scope_prefix(scope, 21, &view, &bytes,
         &error) == LIE_INVALID);
     assert(lie_qwen_vision_prompt_scope_complete(scope, full, &error) == LIE_OK);
@@ -55,6 +61,8 @@ int main(void) {
     assert(lie_qwen_vision_prompt_scope_complete(scope, full, &error) == LIE_INVALID);
     lie_qwen_vision_prompt_scope_close(&scope);
     assert(lie_qwen_vision_prompt_scope_open(&scope, &error) == LIE_OK);
+    assert(lie_qwen_vision_prompt_scope_grids(scope, &grids, &grid_count,
+        &error) == LIE_OK && !grids && !grid_count);
     assert(lie_qwen_vision_prompt_scope_add_tokens(scope, beginning, 3,
         &error) == LIE_OK);
     assert(lie_qwen_vision_prompt_scope_complete(scope, NULL, &error) == LIE_OK);
