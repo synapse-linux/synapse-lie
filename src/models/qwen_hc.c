@@ -1,6 +1,28 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_hc.h"
+#include "lie/gguf.h"
 #include <limits.h>
+bool lie_qwen_hc_projection_route_make(const lie_qwen_hc_projection_request *r,
+                                      lie_qwen_hc_projection_route *out) {
+ if(!r||!out)return false;
+ const bool extras=r->rows<=r->max_batch&&r->hidden<=r->max_half_cols;
+ const bool common=r->streams==4&&r->hidden==2560&&r->rank==320;
+ const bool f16_pair=r->down.storage_type==LIE_GGUF_F16&&
+   r->down.rows==r->rank&&r->down.cols==r->hc_dim&&
+   r->up.storage_type==LIE_GGUF_F16&&r->up.rows==r->hc_dim&&
+   r->up.cols==r->rank&&
+   (!r->inject_output||!r->has_inject||r->inject.storage_type==LIE_GGUF_F32);
+ lie_qwen_hc_projection_route route={0};
+ route.extras=extras;
+ route.fused_projection=r->xn_half&&r->rows>=96&&extras&&common&&
+   r->up.storage_type==LIE_GGUF_Q8_0&&r->up.rows==r->hc_dim&&
+   r->up.cols==r->rank;
+ route.fused_raw_projection=!r->xn_half&&r->rows>=96&&extras&&common&&f16_pair;
+ route.fused_scalar_projection=!r->xn_half&&r->rows==1&&!r->matrix_rows&&
+   common&&f16_pair;
+ *out=route;
+ return true;
+}
 static bool multiply(size_t a,size_t b,size_t *out) {
  if(b&&a>SIZE_MAX/b)return false;
  *out=a*b;return true;

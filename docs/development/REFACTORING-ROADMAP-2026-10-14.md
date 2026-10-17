@@ -91,7 +91,8 @@ qualification is explicitly deferred to E11, keep the parent unchecked but
 allow the next implementation block after its source/host receipt is checked.
 An open parent remains open while any child or acceptance gate is open.
 
-**Active block:** E07.QR, Qwen HC/recurrent host choices. E07.QA2 closed with
+**Active block:** E07.QR, remaining Qwen HC epilogue and recurrent host choices.
+The HC F16 projection-admission slice is closed with a bounded receipt. E07.QA2 closed with
 the [attention/indexer remainder audit](E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md):
 the remaining allocation and graph/session decisions belong to E08/E09. The
 E07 parent remains open. Complete QR before starting remaining GLM dispatch.
@@ -131,7 +132,8 @@ itself.
 | E07 Qwen attention mask/dispatch host | [x] Bounded selected decision | [Attention host receipt](validation/refactor-e07-qwen-attention-host-2026-10-17.json): sparse-mask bounds and WMMA/scalar selection, 1,120 original-predicate cases per launch variant, normal/sanitizer and selected/format-only links; no model run. |
 | E07 Qwen sparse admission | [x] AR, isolated MTP, batch MTP and decode-batch predicate | [Sparse admission receipt](validation/refactor-e07-qwen-sparse-admission-2026-10-17.json): exact caller arithmetic and ratio guards, 1,920 differential assertions, normal/ASan/UBSan, selected/format-only provider and bench/server links; no model run. |
 | E07 Qwen remaining attention/indexer host | [x] Reached-source audit | [Remainder audit](E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md): no further duplicated reached E07 host choice; resource and graph/session decisions assigned to E08/E09. E11 original-model qualification stays open. |
-| E07 Qwen HC/recurrent host | [ ] Open | Audit remaining HC and recurrent branch choices and state lifetimes; transfer only shared host policy with focused checks and a receipt. |
+| E07 Qwen HC projection host | [x] F16 projection admission | [HC projection receipt](validation/refactor-e07-qwen-hc-projection-2026-10-17.json): 12,672 original-predicate cases, normal/ASan/UBSan, selected/format-only provider and bench/server links; no model run. |
+| E07 Qwen HC/recurrent remainder | [ ] Open | Audit epilogue/deferred-norm and recurrent branch choices and state lifetimes; transfer only shared host policy with focused checks and a receipt. |
 | E07 GLM remaining host dispatch | [ ] Open | Audit session-local KDA, HC, DSA and routed special cases against the existing C17 planners; transfer only duplicated reached policy, preserving fallback and errors. |
 | E07 consolidated source/OFF check | [ ] Open | Verify all reached source bindings, focused dispatch cases, selected and format-only/OFF bench/server links; record a consolidated receipt. Existing bounded link receipts do not close this row. |
 | E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
@@ -153,7 +155,10 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
 - [x] E07.QA2: [audit](E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md)
   the remaining Qwen attention/indexer choices; resource and graph/session
   decisions are tracked in E08/E09. No mask, tail, split or launch-order change.
-- [ ] E07.QR: audit and receipt reached Qwen HC/recurrent host choices.
+- [x] E07.QR1: move the selected HC F16 projection-admission predicates to
+  C17 and record the [bounded receipt](validation/refactor-e07-qwen-hc-projection-2026-10-17.json).
+- [ ] E07.QR2: audit and receipt remaining HC epilogue/deferred-norm and
+  recurrent host choices; keep state/scratch lifetimes and error order.
 - [ ] E07.G: audit and receipt remaining GLM KDA/HC/DSA/routed host choices.
 - [ ] E07.V: run one consolidated selected/OFF source, dispatch and linked
   bench/server check; retain exact caller errors and fallback evidence.
@@ -297,10 +302,14 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       finds no additional duplicated E07 host choice; capacity/allocation
       and graph/session decisions stay open in E08/E09. Masks, tail, split,
       numerical precision, launch order and fallback are unchanged.
-    - [ ] Audit reached Qwen HC and recurrent branch choices still private
-      to the selected executor. Preserve state/scratch lifetime, numerical
-      precision, reduction, launch order and fallback; record a bounded
-      source/host receipt for each move.
+    - [x] Move selected HC F16 projection admission into a C17 host route.
+      Preserve the three original projections, error order and stage
+      publication; the [QR1 receipt](validation/refactor-e07-qwen-hc-projection-2026-10-17.json)
+      covers normal/sanitizer predicates and selected/format-only links.
+    - [ ] Audit reached HC epilogue/deferred-norm and recurrent branch choices
+      still private to the selected executor. Preserve state/scratch lifetime,
+      numerical precision, reduction, launch order and fallback; record a
+      bounded source/host receipt for each move.
     - [ ] Audit remaining reached GLM KDA, HC, DSA and routed session-local
       dispatch against the existing C17 planners. Move only duplicated host
       policy, preserving tensor checks, caller errors, launch order and OFF
@@ -378,7 +387,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.QR Qwen HC/recurrent host choices.** Receipt each
+**Next serial block: E07.QR2 Qwen HC/recurrent remainder.** Receipt each
 bounded source/host move before starting remaining GLM dispatch. E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and

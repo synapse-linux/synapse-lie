@@ -1,0 +1,17 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Move selected HC F16 projection admission to the C17 host contract while retaining numerical calls, fallbacks, error order and stage lifetimes.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_attention.h\"",
+      "new": "#include \"lie/qwen_attention.h\"\n#include \"lie/qwen_hc.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool extras = n_tokens <= options_.max_batch &&\n                      c.hidden_size <= model_->max_half_cols();\n  const bool fused_projection =\n      hc_state_.xn_half && n_tokens >= 96 && extras && c.hc_count == 4 &&\n      c.hidden_size == 2560 && c.hc_low_rank == 320 &&\n      m.up.type == GgmlType::kQ8_0 && m.up.rows == c.HcDim() &&\n      m.up.cols == c.hc_low_rank;\n  const bool fused_raw_projection =\n      !hc_state_.xn_half && n_tokens >= 96 && extras && c.hc_count == 4 &&\n      c.hidden_size == 2560 && c.hc_low_rank == 320 &&\n      m.down.type == GgmlType::kF16 && m.down.rows == c.hc_low_rank &&\n      m.down.cols == c.HcDim() && m.up.type == GgmlType::kF16 &&\n      m.up.rows == c.HcDim() && m.up.cols == c.hc_low_rank &&\n      (inject == nullptr || m.inject.empty() ||\n       m.inject.type == GgmlType::kF32);\n  const bool fused_scalar_projection =\n      !hc_state_.xn_half && n_tokens == 1 && !MatrixRows(n_tokens) && c.hc_count == 4 &&\n      c.hidden_size == 2560 && c.hc_low_rank == 320 &&\n      m.down.type == GgmlType::kF16 && m.down.rows == c.hc_low_rank &&\n      m.down.cols == c.HcDim() && m.up.type == GgmlType::kF16 &&\n      m.up.rows == c.HcDim() && m.up.cols == c.hc_low_rank &&\n      (inject == nullptr || m.inject.empty() ||\n       m.inject.type == GgmlType::kF32);\n",
+      "new": "  const bool has_inject = !m.inject.empty();\n  const lie_qwen_hc_binding inject_binding = has_inject\n      ? lie_qwen_hc_binding{static_cast<std::uint32_t>(m.inject.type),\n                            m.inject.rows, m.inject.cols}\n      : lie_qwen_hc_binding{};\n  const lie_qwen_hc_projection_request projection_request{\n      n_tokens, static_cast<std::uint32_t>(options_.max_batch),\n      model_->max_half_cols(), c.hidden_size, c.hc_count, c.hc_low_rank,\n      c.HcDim(),\n      {static_cast<std::uint32_t>(m.down.type), m.down.rows, m.down.cols},\n      {static_cast<std::uint32_t>(m.up.type), m.up.rows, m.up.cols},\n      inject_binding,\n      hc_state_.xn_half, MatrixRows(n_tokens), inject != nullptr,\n      has_inject};\n  lie_qwen_hc_projection_route projection_route{};\n  (void)lie_qwen_hc_projection_route_make(&projection_request,\n                                          &projection_route);\n  const bool extras = projection_route.extras;\n  const bool fused_projection = projection_route.fused_projection;\n  const bool fused_raw_projection = projection_route.fused_raw_projection;\n  const bool fused_scalar_projection = projection_route.fused_scalar_projection;\n"
+    }
+  ]
+}

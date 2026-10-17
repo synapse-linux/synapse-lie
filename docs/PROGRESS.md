@@ -2,6 +2,22 @@
 
 # Development progress
 
+## October 17 — E07 selected Qwen HC F16 projection admission
+
+The selected HC mixer now asks a C17 host planner whether to use its existing
+half-input, raw F16 or one-row scalar F16 projection. The executor retains the
+same HIP calls, error order, deferred norm handling, stage publication and
+fallback. The format-only source keeps the original predicates. The
+[receipt](development/validation/refactor-e07-qwen-hc-projection-2026-10-17.json)
+records 12,672 original-predicate cases in normal and ASan/UBSan runs, exact
+source composition, fresh GPU-masked selected/format-only provider archives,
+linked bench/server products and matching build IDs. A stale format-only
+provider was rejected because the owned HC header had changed; fresh archives
+passed. Two host CTests initially lacked a pre-existing executable; after
+building it, both tests passed in normal and sanitizer builds. No original
+model, GPU kernel or performance test ran. HC epilogue/deferred-norm and
+recurrent host choices remain open under E07.QR2.
+
 ## October 17 — E07 Qwen attention/indexer remainder audit
 
 The [reached-source audit](development/E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md)

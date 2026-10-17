@@ -25,6 +25,21 @@ typedef struct {
  uint32_t inject_grid_x,inject_grid_y,inject_threads;
  size_t elements;
 } lie_qwen_hc_plan;
+/* Selected HC host admission only. Tensor types are GGUF storage IDs;
+ * numerical calls, stage publication and fallback remain with the caller. */
+typedef struct {
+ uint32_t storage_type,rows,cols;
+} lie_qwen_hc_binding;
+typedef struct {
+ uint32_t rows,max_batch,max_half_cols,hidden,streams,rank,hc_dim;
+ lie_qwen_hc_binding down,up,inject;
+ bool xn_half,matrix_rows,inject_output,has_inject;
+} lie_qwen_hc_projection_request;
+typedef struct {
+ bool extras,fused_projection,fused_raw_projection,fused_scalar_projection;
+} lie_qwen_hc_projection_route;
+bool lie_qwen_hc_projection_route_make(const lie_qwen_hc_projection_request *,
+                                      lie_qwen_hc_projection_route *);
 /* Existing geometry/eligibility only. No allocation, device access, scheduling
  * or precision change. Invalid/index-overflow leaves output unchanged. */
 bool lie_qwen_hc_plan_make(lie_qwen_hc_operation,const lie_qwen_hc_shape *,lie_qwen_hc_plan *);
