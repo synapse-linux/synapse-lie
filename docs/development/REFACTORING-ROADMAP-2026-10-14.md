@@ -196,6 +196,13 @@ source/host slice is not original-model acceptance.
       constraints, forced-token frontier and source-state eligibility, without
       moving provider numerical/sampler/state-copy work; see the
       [host receipt](validation/refactor-e09-1d-host-admission-2026-10-18.json).
+    - [x] Move the Qwen adapter's sequence-control flags and their live,
+      prefill, sampling, forced-token and completed-decode transitions to C17,
+      retaining sampler/steering/cancellation call order; see the
+      [host/product receipt](validation/refactor-e09-1g-sequence-control-2026-10-18.json).
+    - [ ] Consolidate the remaining provider-borrowed session/KV transition
+      facts with the common outer sequence owner; prove bench/server use one
+      C17 admission and publication path before closing E09.1.
   - [x] Repair selected optimized exact-edit composition; re-enable and pass
     `qwen-q2-optimized-cache-off-source-contract`, and link cache-OFF
     bench/server products. See the [source/product receipt](validation/refactor-e09-1f-optimized-cache-off-2026-10-18.json).
