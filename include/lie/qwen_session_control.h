@@ -142,6 +142,33 @@ typedef lie_status (*lie_qwen_decode_verify_leaf)(void *,
     lie_qwen_decode_verify_action, lie_qwen_decode_verify_state *, lie_error *);
 lie_status lie_qwen_decode_verify(lie_qwen_decode_verify_state *,
     lie_qwen_decode_verify_leaf, void *, lie_error *);
+/* Finish one prepared decode after numerical forward. For speculative work,
+ * C17 verifies, publishes the stop decision, rolls back device rows, copies
+ * logits only on the non-GPU-verification route, then commits host state.
+ * The provider lends these exact device/sampler operations without a new
+ * allocation or synchronization. commit_attempted distinguishes a failed
+ * host commit from a failed verification/device leaf for exception projection. */
+typedef enum {
+    LIE_QWEN_FINISH_SET_STOP = 1,
+    LIE_QWEN_FINISH_ROLLBACK = 2,
+    LIE_QWEN_FINISH_COPY_LOGITS = 3
+} lie_qwen_decode_finish_action;
+typedef struct {
+    const int32_t *chain;
+    size_t chain_count, keep;
+    uint32_t base;
+    int32_t correction;
+    bool speculative, sampled, gpu_greedy, gpu_verification;
+    bool stop, has_correction, commit_attempted;
+} lie_qwen_decode_finish_state;
+typedef lie_status (*lie_qwen_decode_finish_leaf)(void *,
+    lie_qwen_decode_finish_action, const lie_qwen_decode_finish_state *,
+    lie_error *);
+lie_status lie_qwen_decode_finish(lie_qwen_session_host *,
+    lie_qwen_mtp_length *, lie_qwen_decode_finish_state *,
+    lie_qwen_decode_verify_leaf, void *,
+    lie_qwen_decode_finish_leaf, void *,
+    lie_qwen_decode_commit_leaf, void *, lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

@@ -284,6 +284,75 @@ static void verify_cases(void) {
         LIE_BACKEND_FAILED);
     assert(state.keep == 1 && f.count == 2);
 }
+typedef struct {
+    lie_qwen_decode_finish_action events[3];
+    size_t count;
+    lie_qwen_decode_finish_action fail_at;
+    bool stop;
+} finish_fixture;
+static lie_status finish_leaf(void *context,
+    lie_qwen_decode_finish_action action,
+    const lie_qwen_decode_finish_state *state, lie_error *error) {
+    (void)error;
+    finish_fixture *f = context;
+    assert(f->count < 3);
+    f->events[f->count++] = action;
+    if (action == LIE_QWEN_FINISH_SET_STOP) f->stop = state->stop;
+    return action == f->fail_at ? LIE_BACKEND_FAILED : LIE_OK;
+}
+static void finish_cases(void) {
+    lie_qwen_session_host host;
+    lie_qwen_session_host_init(&host);
+    lie_qwen_mtp_length length;
+    lie_qwen_mtp_length_init(&length, 7, 1);
+    const int32_t prompt = 5;
+    assert(lie_session_buffer_append(&host.tokens, &prompt, 1) == LIE_OK);
+    const int32_t chain[] = {10, 20, 30};
+    lie_qwen_decode_finish_state state = {
+        .chain = chain, .chain_count = 3, .base = 1,
+        .speculative = true, .gpu_greedy = true
+    };
+    verify_fixture v = {.match_chain = true, .value = 1.0f};
+    finish_fixture f = {0};
+    commit_fixture c = {.host = &host};
+    assert(lie_qwen_decode_finish(&host, &length, &state,
+        verify_leaf, &v, finish_leaf, &f, commit_leaf, &c, NULL) == LIE_OK);
+    assert(state.keep == 3 && state.commit_attempted && !state.stop &&
+        f.count == 3 && f.events[0] == LIE_QWEN_FINISH_SET_STOP &&
+        f.events[1] == LIE_QWEN_FINISH_ROLLBACK &&
+        f.events[2] == LIE_QWEN_FINISH_COPY_LOGITS &&
+        host.tokens.count == 4 && c.result_count == 3);
+    state.base = 4;
+    v = (verify_fixture){.token = 42, .accepted = false};
+    f = (finish_fixture){.fail_at = LIE_QWEN_FINISH_ROLLBACK};
+    c = (commit_fixture){.host = &host};
+    state.gpu_greedy = false;
+    state.sampled = true;
+    assert(lie_qwen_decode_finish(&host, &length, &state,
+        verify_leaf, &v, finish_leaf, &f, commit_leaf, &c, NULL) ==
+        LIE_BACKEND_FAILED);
+    assert(state.keep == 1 && state.has_correction &&
+        !state.commit_attempted && f.count == 2 && c.count == 0 &&
+        host.tokens.count == 4);
+    f = (finish_fixture){0};
+    v = (verify_fixture){.token = 42, .accepted = false};
+    assert(lie_qwen_decode_finish(&host, &length, &state,
+        verify_leaf, &v, finish_leaf, &f, commit_leaf, &c, NULL) == LIE_OK);
+    assert(state.commit_attempted && state.has_correction &&
+        state.correction == 42 && host.tokens.count == 5 &&
+        c.count == 3 && c.events[2] == LIE_QWEN_DECODE_DEFER);
+    const int32_t one[] = {50};
+    state = (lie_qwen_decode_finish_state){
+        .chain = one, .chain_count = 1, .base = 5
+    };
+    f = (finish_fixture){0};
+    c = (commit_fixture){.host = &host};
+    assert(lie_qwen_decode_finish(&host, &length, &state,
+        NULL, NULL, NULL, NULL, commit_leaf, &c, NULL) == LIE_OK);
+    assert(state.commit_attempted && f.count == 0 &&
+        c.count == 2 && host.tokens.count == 6);
+    lie_qwen_session_host_release(&host);
+}
 int main(void) {
     const lie_qwen_session_decode_operations ops = {prepare, forward, finish};
     for (unsigned failure = 0; failure <= 3; ++failure) {
@@ -318,5 +387,6 @@ int main(void) {
     commit_cases();
     prepare_cases();
     verify_cases();
+    finish_cases();
     return 0;
 }

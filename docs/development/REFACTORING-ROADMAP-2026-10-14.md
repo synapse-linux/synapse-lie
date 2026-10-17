@@ -1046,6 +1046,14 @@ focused checks, original-model qualification and merge status remain distinct.
   tests, source-bound provider and linked clients pass, but this is not
   original-model qualification or Session retirement. See the
   [decode-verification receipt](validation/refactor-qwen-decode-verify-2026-10-17.json).
+  The selected finish cycle now also orders stop publication, device rollback,
+  conditional logit copy and the existing C17 host commit in one C17 function.
+  Borrowed provider leaves retain numerical work and exact sampler behavior;
+  the caller still projects allocation errors and exceptions after returning
+  from C. Focused normal and ASan/UBSan tests, source-bound provider and linked
+  bench/server pass. The outer provider Session, forward execution and
+  original-model parity still block 6.2. See the
+  [finish-cycle receipt](validation/refactor-qwen-decode-finish-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload

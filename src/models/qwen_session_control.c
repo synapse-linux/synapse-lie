@@ -272,6 +272,54 @@ lie_status lie_qwen_decode_verify(lie_qwen_decode_verify_state *state,
     }
     return LIE_OK;
 }
+lie_status lie_qwen_decode_finish(lie_qwen_session_host *host,
+    lie_qwen_mtp_length *length, lie_qwen_decode_finish_state *state,
+    lie_qwen_decode_verify_leaf verify, void *verify_context,
+    lie_qwen_decode_finish_leaf finish, void *finish_context,
+    lie_qwen_decode_commit_leaf commit, void *commit_context,
+    lie_error *error) {
+    if (!host || !length || !state || !state->chain || !state->chain_count ||
+        !commit || (state->speculative && (!verify || !finish)))
+        return fail(error, "Invalid Qwen decode finish binding");
+    state->keep = 1;
+    state->stop = false;
+    state->has_correction = false;
+    state->commit_attempted = false;
+    if (state->speculative) {
+        lie_qwen_decode_verify_state verification = {
+            .chain = state->chain,
+            .chain_count = state->chain_count,
+            .gpu_greedy = state->gpu_greedy,
+            .sampled = state->sampled
+        };
+        lie_status status = lie_qwen_decode_verify(&verification, verify,
+            verify_context, error);
+        if (status != LIE_OK) return status;
+        state->keep = verification.keep;
+        state->stop = verification.stop;
+        state->has_correction = verification.has_correction;
+        state->correction = verification.correction;
+        status = finish(finish_context, LIE_QWEN_FINISH_SET_STOP,
+            state, error);
+        if (status != LIE_OK) return status;
+        status = finish(finish_context, LIE_QWEN_FINISH_ROLLBACK,
+            state, error);
+        if (status != LIE_OK) return status;
+        if (!state->gpu_verification) {
+            status = finish(finish_context, LIE_QWEN_FINISH_COPY_LOGITS,
+                state, error);
+            if (status != LIE_OK) return status;
+        }
+    }
+    const lie_qwen_decode_commit_plan plan = {
+        state->chain, state->chain_count, state->keep, state->base,
+        state->speculative, state->stop, state->has_correction,
+        state->correction
+    };
+    state->commit_attempted = true;
+    return lie_qwen_decode_commit(host, length, &plan, commit,
+        commit_context, error);
+}
 lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
     const lie_qwen_session_control_operations *ops, void *reset_context,
     const uint8_t *incoming, size_t incoming_bytes,

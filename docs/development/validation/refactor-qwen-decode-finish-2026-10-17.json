@@ -1,0 +1,40 @@
+{
+  "schema": "synapse-lie.phase-e.decode-finish.v1",
+  "date": "2026-10-17",
+  "branch": "feature/core-owner-phase4-integration",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Selected Qwen speculative verify, stop, rollback, conditional logit copy and host commit order in C17; numerical and sampler leaves remain provider work behind the shared session lifecycle.",
+  "sources": {
+    "adapters/gufo-state/qwen-decode-finish-owned-edits.json": "e6904b85f3d6fd0a8ce4275d9995be2819ab590dab6124bbd47e590f90a08ee8",
+    "cmake/provider/Source.cmake": "fb69bb1b1cf666221772547605b5d5a2f2a9b35cb340a47976685b63912401cc",
+    "include/lie/qwen_session_control.h": "e9b31c6e99530683ceda795eb6a5ddecb8a562f3e91a771c9d6d301570e4e67c",
+    "src/models/qwen_session_control.c": "3dd3e3a86d6fe03b43497f1a391fc2bfaaf3fa6c782aecf49d7926cdf98e54b7",
+    "tests/test_qwen_decode_cycle.c": "7ea2bec1462b2dd8ffbe24f6025292591f14523b6301dd981de6f5adab7da72f"
+  },
+  "selected_provider": {
+    "receipt": "evidence/ref-e-decode-finish-r179-20261017/result.json",
+    "configure_exit": 0,
+    "build_exit": 0,
+    "archive_sha256": "93e8dd3a0f84be98cc1c42c80afa0ccaac29bd1f71f8ab87867b0d6f721f1280",
+    "gpu_execution": false
+  },
+  "linked_products": {
+    "configure_exit": 0,
+    "build_exit": 0,
+    "bench_sha256": "2deb1d2bf5c3ad17e09d21dcd006d34931762491a78b78ba2e6b765491532af6",
+    "server_sha256": "9107b4843f4483b408c3e725d8e3eab8c1ef0632bb11dac60246728341255833",
+    "reached_symbol": "lie_qwen_decode_finish linked with Session::FinishDecode callback"
+  },
+  "checks": {
+    "normal_host_ctest": "2/2 passed",
+    "asan_ubsan_ctest": "2/2 passed with LSAN_OPTIONS=detect_leaks=0",
+    "linked_product_ctest": "2/2 passed",
+    "gpu_masked_build_info_exit": 0,
+    "original_model_parity": false,
+    "performance": false
+  },
+  "open_gates": [
+    "Original-model cancellation, EOS, output-ID/logit, MTP residual RNG and rollback parity await the Phase E implementation boundary.",
+    "PendingDecode and DraftReplay/CatchUp, active batch/forward orchestration, outer Gufo Model/Session, and source/link retirement remain open."
+  ]
+}

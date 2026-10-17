@@ -20359,3 +20359,17 @@ original-model parity or performance test ran. The outer provider Session,
 forward executor and numerical leaves still block gate 6.2 and Phase E
 closure. See the
 [verification receipt](development/validation/refactor-qwen-decode-verify-2026-10-17.json).
+
+### Phase E: C17 Qwen decode finish cycle (October17)
+
+The selected Qwen `FinishDecode` now asks C17 to sequence speculative
+verification, stop publication, device rollback, conditional logit copy and
+the already-owned host commit. The provider lends the original sampler,
+verification and device operations. Failure before rollback completion leaves
+host history unpublished; allocation/leaf exceptions remain projected after
+the C17 call. Both source-bound products link, and the focused normal,
+ASan/UBSan and product tests pass. This is host/source-bound refactoring only:
+no model inference or PP/TG comparison ran. Remaining work under 6.2 includes
+the pending chain, batched/isolated forward and the outer provider Session.
+The [finish-cycle receipt](development/validation/refactor-qwen-decode-finish-2026-10-17.json)
+records the exact sources and checks.

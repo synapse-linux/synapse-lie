@@ -16,7 +16,7 @@ The audit distinguishes a C17 policy call from retirement of its C++ caller.
 | 5a.2 numerical leaves | Selected launch plans, several owned HIP bodies, resource and graph contracts | Remaining reached routes and deferred original-versus-owned bit/tail/graph checks described in the roadmap | Exact operator and model witnesses for each reached route; no algorithm or precision change |
 | 6.1 sampling | Dense distribution, scalar request policy, one selected C17 request owner for history/DRY/grammar/draw, reporting-logit adjustment and full-row `Sample` dispatch | `SamplingConfig` still holds immutable provider constraint, DRY and bias loans. Provider `SamplerState` still owns mask lookup/report buffer, exposes distribution/residual APIs and is called directly by `Session::PrepareDecode`/`FinishDecode`. | Full supported sampling, grammar, tool, RNG/history and MTP residual parity before retiring the facade; keep unsupported modes explicit |
 | 6.2 model construction and lifetime | Model-root loans, close/retry policy, reader/catalog and several resource slots | `Model::LieLoad`, `Model::LieCreateSession` and `LieClose` still execute; device model, executor and their dependent graphs remain C++ objects. The slot owns their lifetime but does not retire their methods. | Partial-load, failed-close retry, device fault and original-model load/unload parity, then removal of selected `Model` object |
-| 6.2 session and decode | Host token/logit storage; Reset/Sync/Evaluate sequencing; decode valid/invalid transition; batch admission/result policy; MTP length, batch width and head/body round order; selected post-forward host commit | `Session::PrepareDecode`, `FinishDecode` verification, `DraftReplay`, `DraftCatchUp`, `DecodeBatchImpl`, `EvaluateBatchImpl` and their `PendingDecode` C++ state still select the live forward cycle. `Executor::Forward`, rollback, MTP head/body and snapshot device work remain numerical leaves. | Move one complete isolated/batched decode cycle to a C17 owner with borrowed numerical/sampler callbacks; verify cancellation, partial mutation, EOS, all output IDs, sampled residual RNG and MTP graphs before retiring `Session` |
+| 6.2 session and decode | Host token/logit storage; Reset/Sync/Evaluate sequencing; decode valid/invalid transition; batch admission/result policy; MTP length, batch width and head/body round order; selected `PrepareDecode` and `FinishDecode` decision/rollback/commit order | `Session::PrepareDecode` and `FinishDecode` still provide borrowed numerical/sampler/device leaves. `DraftReplay`, `DraftCatchUp`, `DecodeBatchImpl`, `EvaluateBatchImpl` and their `PendingDecode` C++ state still select the live forward cycle. `Executor::Forward`, rollback, MTP head/body and snapshot device work remain numerical leaves. | Move the remaining isolated/batched decode and pending state to a C17 owner with borrowed numerical/sampler callbacks; verify cancellation, partial mutation, EOS, all output IDs, sampled residual RNG and MTP graphs before retiring `Session` |
 | 6.3 Vision and state | Selected rendered Vision preparation, prompt tokens/grids/RGB8/identities, session layout, host snapshot header and immutable blob | Provider `Prompt` wrapper and device injection remain; standalone/format-only preparation is separate. GPU snapshot payload producer and restore order remain C++. | Original-image and snapshot restore/rebind/fault parity; remove the selected wrapper only after the encoder has a narrow borrowed C interface |
 | 7.1/7.2 product contracts | Source-bound C17 modules and current feature/ABI ledger | Selected bench/server still link the pinned Gufo provider and expose delegated ownership in build-info | Remove obsolete selected provider links and sources only after gates 5a/6, then reconcile README/ABI/state/metrics/provenance and run the authoritative phase-end 2/4/6/8K and feature checks |
 
@@ -100,6 +100,15 @@ model-specific MTP state part of the common `lie_sequence` contract. The
 source-bound provider and both linked clients build, and focused normal and
 ASan/UBSan host checks pass. Original-model parity and provider retirement
 remain open under 6.2.
+
+The following finish-cycle increment also gives C17 the order between the
+verification decision, stop publication, device rollback, optional host logit
+copy and host commit. A failed rollback does not commit the physical history;
+the former allocation exception projection remains after a C17 commit attempt.
+The provider still executes the numerical and sampler leaves. Both products
+link the reached controller; normal and ASan/UBSan host tests cover ordinary,
+speculative, correction and failed rollback paths. This is still not a
+qualified original-model decode or retirement of `Session`.
 
 GPU work remains deferred until the phase-E implementation boundary is
 complete, as directed by the owner. The local GPU ceiling is 100 C for any
