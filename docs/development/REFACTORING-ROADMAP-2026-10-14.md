@@ -1111,12 +1111,15 @@ focused checks, original-model qualification and merge status remain distinct.
   Qwen/GLM products pass. Source audit preserves every other engine body,
   540 provider files and147 HIP/GLM files. This closes these control methods,
   not Decode/batch, complete lifecycle/forward ownership or E.
-  Additional source-composition work before6.2/7.1 closure: ownership recipes
-  remain coupled to `Q2_OPTIMIZED`. The format-only generated Session retains
-  legacy fields while the current state bridge directly requires C17 host
-  fields. Resolve this shape mismatch and verify the supported variant; its
-  full build was not assessed by the optimized qualification. Keep numerical
-  selection independent of ownership and preserve its algorithms.
+  Source-composition continuation: the format-only Session's legacy fields now
+  bind through the state bridge's compile-time projection, and a separate
+  manifest supplies its missing C17 n-gram retirement declarations. The
+  format-only/C17-row provider and bench/server compile; the optimized variant
+  retains the exact r55 source hash map. The initial row-reader build failure,
+  CPU/sanitizer checks and product receipts are retained. This closes the
+  observed build mismatch, while broader ownership/numerical-recipe separation
+  and model/performance qualification remain open under6.2/7.1.
+  [Composition receipt](validation/refactor-qwen-source-composition-2026-10-17.json).
   [Control preparation receipt](validation/refactor-qwen-session-control-preparation-2026-10-17.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C

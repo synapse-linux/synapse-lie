@@ -19499,3 +19499,29 @@ current state bridge. Its full build is unassessed; resolve and verify that
 composition before6.2/7.1/E closes. The optimized builds above are unaffected.
 E remains open; no GPU/performance run or merge. F and historical N2 remain
 deferred.
+
+### Phase E: Qwen format-only source composition (October17)
+
+The state bridge now projects validity, hidden frontier, draft token and
+statistics onto either the C17 host record or the retained format-only Session
+fields at compile time. It preserves the two original rollback APIs: the
+optimized path returns a checked status, while the format-only path returns
+void. A separate source manifest supplies the three missing C17 n-gram reader
+retirement declarations to the format-only variant. It changes no numerical
+kernel, algorithm or Q2 selection.
+
+The initial format-only/C17-row provider build failed at `ngram.cpp` because
+`LieOpen`, `LieClose` and `lie_closing_` were absent. The same source compiled
+with the row reader disabled; after the manifest repair, the supported
+format-only/C17-row provider build and its bench/server products pass. Both
+actual state-bridge source profiles pass syntax checks. The optimized source
+selection retains the exact1,032-file hash map from r55. Two focused C17 tests
+pass normally and under ASan/UBSan. A broader first CTest command selected an
+unbuilt KVC fixture and exited8 (`Not Run`); the focused rerun exits0. All
+failure logs and actual exit codes are retained in the
+[composition receipt](development/validation/refactor-qwen-source-composition-2026-10-17.json).
+
+This closes the observed source-shape mismatch only. It does not qualify the
+format-only binary on model weights or close the wider separation of ownership
+from numerical recipes. Phase E, its final GPU/model/client and historical Q2
+throughput gates, and the develop merge remain open.

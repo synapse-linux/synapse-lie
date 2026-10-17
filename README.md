@@ -904,3 +904,6 @@ the outer session/forward control remains transitional until phase E closes.
 Qwen Reset/Sync/Evaluate and their prefix/chunk/host-publication sequence now
 run in C17 with the original selected reset/MTP/forward leaves. Decode/batch and
 the complete model/session lifecycle remain transitional; this is no GPU gate.
+The Q2 format-only provider now also compiles with the C17 row reader and state
+bridge selected. This is a source/build compatibility repair, not a model or
+throughput qualification.
