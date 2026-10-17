@@ -77,6 +77,20 @@ bool lie_qwen_batch_admit(const lie_qwen_batch_peer *, size_t count,
 lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
     bool has_error, bool cancelled, bool same_mutation_epoch);
 bool lie_qwen_batch_invalidate_failed(bool completed, bool same_mutation_epoch);
+
+/* Drive the original batched MTP head/body rounds. The borrowed row indices
+ * remain stable for each callback. Ready is checked again after heads, so a
+ * cancelled peer never appends a draft or enters the next body batch. Device
+ * operations and proposal sampling remain leaves supplied by the provider.
+ * Callbacks return false on failure and retain their own error/exception. */
+typedef struct {
+    bool (*ready)(void *, size_t row, bool *is_ready);
+    bool (*heads)(void *, const size_t *rows, size_t count);
+    bool (*append)(void *, size_t row, bool *needs_body);
+    bool (*bodies)(void *, const size_t *rows, size_t count);
+} lie_qwen_mtp_round_operations;
+bool lie_qwen_mtp_run_rounds(size_t rows,
+    const lie_qwen_mtp_round_operations *, void *context);
 #ifdef __cplusplus
 }
 #endif

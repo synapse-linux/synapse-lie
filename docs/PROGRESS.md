@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 17 — C17 Qwen batched MTP round order
+
+The selected optimized Qwen batch path now lets C17 drive each MTP head/body
+round. It checks peer cancellation again after the head pass and stops at the
+first failed leaf. The provider still samples proposals and runs unchanged HIP
+head/body kernels. The CPU fixture covers cancellation after head, body
+omission at final depth and head/body/append failure boundaries; ordinary and
+ASan/UBSan checks pass. The pinned optimized provider and linked bench/server
+compile, and the C17 orchestration symbol is present. This does not retire
+the upstream Session, forward, sampling or device owners. No original-model
+inference or performance comparison ran for this intermediate increment.
+[Validation receipt](development/validation/refactor-qwen-mtp-rounds-2026-10-17.json).
+
 ## October 17 — C17 Qwen per-session MTP draft policy
 
 The selected optimized Qwen session now stores its draft-length and acceptance

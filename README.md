@@ -17,7 +17,9 @@ IDs and finish behavior. Vision preparation and private Gufo Model/Session
 ownership remain transitional; this is not complete Gufo retirement.
 The selected Qwen isolated-batch admission and failure decisions now use C17;
 its physical MTP batch-width and per-session draft-length/acceptance controllers
-also run in C17. Batch forward/MTP work and session lifetime remain transitional.
+also run in C17. C17 orders selected batched MTP head/body rounds and checks
+post-head cancellation. Proposal sampling, GPU forward/MTP work and session
+lifetime remain transitional.
 The selected vision image path uses C17 for PNG/JPEG RGB8 decoding, EXIF
 orientation, and image-aware Qwen prompt rendering with image offsets and a
 stable-prefix boundary. The C17 request scope owns physical token IDs,

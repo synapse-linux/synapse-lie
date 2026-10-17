@@ -932,6 +932,13 @@ focused checks, original-model qualification and merge status remain distinct.
   The per-session policy comparison exercises 74,800 original/C17 choices,
   exact floating-point expectations and snapshot-state bytes, with sanitizer
   coverage. See the [MTP length receipt](validation/refactor-qwen-mtp-length-2026-10-17.json).
+  The selected batch MTP loop now runs its head/body round order in C17 and
+  rechecks cancellation between the two device leaves. The same C++ proposal
+  sampler and HIP leaves execute in the same row order. A CPU fixture covers
+  cancellation and first-failure boundaries, both products link, and sanitizer
+  checks pass. Active forward execution and session/device ownership still
+  remain in the provider; see the
+  [round-order receipt](validation/refactor-qwen-mtp-rounds-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload

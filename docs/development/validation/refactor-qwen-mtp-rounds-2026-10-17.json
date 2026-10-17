@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen batched MTP round sequencing in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "C17 owns the repeated head pass, post-head cancellation recheck, draft append and conditional body pass for selected Qwen MTP batches. The provider borrows stable row indices and retains the same proposal sampler and numerical HIP leaves. C++ exceptions are captured at the leaf boundary and rethrown after the C17 call, preserving the existing outer error projection.",
+  "source_sha256": {
+    "CMakeLists.txt": "48607c4ac73b8929bca2c80a06c4cfc3d5dfcd773b918a459b890fee7fc40916",
+    "cmake/provider/Source.cmake": "e6ac323b05ba39ae6cfba164389e11222bfe0a4b972d25b4bba48888deb17ab2",
+    "include/lie/qwen_session_control.h": "7fd13246ec4ea5d44b53beb3fa6fe96abdd707038f5bdb93464d3eaf57ca7d35",
+    "src/models/qwen_session_control.c": "29d028d5d30fe21e7aefcf2731adee8b05bba7a3d7126dbab67f361218d8f343",
+    "adapters/gufo-state/qwen-mtp-rounds-owned-edits.json": "47b9d481a4ed3cbc16e9786a4ee66dfe63c90161a036e27c15fcc699e9b93859",
+    "tests/test_qwen_mtp_rounds.c": "feaedb09f077815aee360d4e45410f9ced307463923b4156f7281ab1fd787777"
+  },
+  "validation": {
+    "source_recipe": "1/1 exact source replacement applied; selected and format-only pinned providers built",
+    "strict_c17": "exit0: -std=c17 -Wall -Wextra -Werror -Wpedantic",
+    "asan_ubsan": "exit0: cancellation and first-failure fixture; ASAN_OPTIONS=detect_leaks=0",
+    "selected_ctest": "3/3 exit0: MTP rounds, isolated batch policy, per-session MTP length oracle",
+    "format_ctest": "1/1 exit0: MTP round cancellation fixture",
+    "selected_product": "bench and server link exit0, GPU-masked bench build-info exit0, lie_qwen_mtp_run_rounds symbol present",
+    "format_only_product": "bench and server link exit0, GPU-masked bench build-info exit0",
+    "git_diff_check": "exit0",
+    "preserved_failure": "evidence/ref-e-mtp-rounds-r127-20261017/format-rebuild-failure.json"
+  },
+  "build": {
+    "selected_provider_receipt": "build/ref-e-mtp-rounds-r127-20261017/BUILD-RECEIPT.json",
+    "selected_provider_receipt_sha256": "e1401df0a8b4bad1c69f467038437bf78a32928c247c41f8b3bb9a0b349f869a",
+    "selected_product_dir": "build/ref-e-mtp-rounds-product-r105-20261017",
+    "selected_bench_sha256": "af0fe0853867172b52294a460d7bfa4c398a31ca30410365d92f564e5552256a",
+    "selected_server_sha256": "6e478b7fe93a668981e51a5b8ade05c4a69a57b5b80ecf4bf9695adfdb9bc422",
+    "format_provider_receipt": "build/ref-e-mtp-rounds-format-r128-20261017/BUILD-RECEIPT.json",
+    "format_provider_receipt_sha256": "2650bb4e62ab1c58c95e2ee15938680039a69a5e28e5f3162dee038ae256b3c0",
+    "format_product_dir": "build/ref-e-mtp-rounds-format-product-r106-20261017",
+    "format_bench_sha256": "5c02b450dc1aa9858480d7a1e7483fbc6fab52a8a6c33edc5f7f715e771a81ef",
+    "format_server_sha256": "701974adc3ab223a139f48becc1e58781340cdac17712fd3b04c767b1933ed7a"
+  },
+  "evidence_limits": [
+    "The CPU fixture checks control-flow and failure boundaries, not numerical MTP outputs or original-model behavior",
+    "The upstream Session, GPU forward, proposal sampling, rollback and device resources remain transitional",
+    "No GPU inference or throughput measurement ran; historical approximately 1570 PP comparison remains at the completed phase-E gate"
+  ]
+}

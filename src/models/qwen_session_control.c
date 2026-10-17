@@ -148,3 +148,27 @@ lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
 bool lie_qwen_batch_invalidate_failed(bool completed, bool same_mutation_epoch) {
     return !completed && !same_mutation_epoch;
 }
+bool lie_qwen_mtp_run_rounds(size_t rows,
+    const lie_qwen_mtp_round_operations *ops, void *context) {
+    if (!rows || rows > 8 || !ops || !ops->ready || !ops->heads ||
+        !ops->append || !ops->bodies) return false;
+    for (;;) {
+        size_t heads[8], bodies[8], head_count = 0, body_count = 0;
+        for (size_t i = 0; i < rows; ++i) {
+            bool ready = false;
+            if (!ops->ready(context, i, &ready)) return false;
+            if (ready) heads[head_count++] = i;
+        }
+        if (!head_count) return true;
+        if (!ops->heads(context, heads, head_count)) return false;
+        for (size_t i = 0; i < rows; ++i) {
+            bool ready = false, needs_body = false;
+            if (!ops->ready(context, i, &ready)) return false;
+            if (!ready) continue;
+            if (!ops->append(context, i, &needs_body)) return false;
+            if (needs_body) bodies[body_count++] = i;
+        }
+        if (body_count && !ops->bodies(context, bodies, body_count))
+            return false;
+    }
+}
