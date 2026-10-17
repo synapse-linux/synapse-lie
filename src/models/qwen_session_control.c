@@ -362,6 +362,30 @@ lie_status lie_qwen_batch_evaluate_publish(lie_qwen_session_host *host,
     host->hidden_base = (uint32_t)host->tokens.count;
     return lie_session_buffer_append(&host->tokens, &token, 1);
 }
+lie_status lie_qwen_snapshot_restore_commit(lie_qwen_session_host *host,
+    lie_qwen_mtp_length *policy, const lie_qwen_mtp_length *restored_policy,
+    lie_session_buffer *staged_tokens, lie_session_buffer *staged_logits,
+    uint32_t position, uint32_t hidden_rows, lie_error *error) {
+    if (!host || !policy || !restored_policy || !staged_tokens ||
+        !staged_logits || staged_tokens == &host->tokens ||
+        staged_logits == &host->logits ||
+        host->tokens.type != LIE_SESSION_STORAGE_I32 ||
+        host->logits.type != LIE_SESSION_STORAGE_F32 ||
+        staged_tokens->type != LIE_SESSION_STORAGE_I32 ||
+        staged_logits->type != LIE_SESSION_STORAGE_F32 ||
+        staged_tokens->count != position || hidden_rows > position)
+        return fail(error, "Invalid Qwen snapshot restore binding");
+    lie_status status = lie_session_buffer_move(&host->tokens, staged_tokens);
+    if (status != LIE_OK) return status;
+    status = lie_session_buffer_move(&host->logits, staged_logits);
+    if (status != LIE_OK) return status;
+    host->hidden_base = position - hidden_rows;
+    host->draft_token = 0;
+    *policy = *restored_policy;
+    host->statistics = (lie_qwen_session_stats){0};
+    host->valid = true;
+    return LIE_OK;
+}
 lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
     const lie_qwen_session_control_operations *ops, void *reset_context,
     const uint8_t *incoming, size_t incoming_bytes,

@@ -185,6 +185,42 @@ static void batch_evaluate_publish_cases(void) {
     assert(!strcmp(error.message, "Invalid Qwen batch evaluate binding"));
     lie_qwen_session_host_release(&host);
 }
+static void snapshot_restore_commit_cases(void) {
+    lie_qwen_session_host host;
+    lie_qwen_session_host_init(&host);
+    const int32_t prior[] = {2};
+    assert(lie_session_buffer_append(&host.tokens, prior, 1) == LIE_OK);
+    host.hidden_base = 1;
+    host.draft_token = 17;
+    host.statistics.cycles = 3;
+    host.valid = false;
+    lie_qwen_mtp_length policy, restored;
+    lie_qwen_mtp_length_init(&policy, 7, 1);
+    lie_qwen_mtp_length_init(&restored, 7, 1);
+    restored.state.retry_tokens = 4;
+    lie_session_buffer tokens = {.type = LIE_SESSION_STORAGE_I32};
+    lie_session_buffer logits = {.type = LIE_SESSION_STORAGE_F32};
+    const int32_t history[] = {3, 5, 7};
+    const float scores[] = {0.5f, -1.0f};
+    assert(lie_session_buffer_append(&tokens, history, 3) == LIE_OK);
+    assert(lie_session_buffer_append(&logits, scores, 2) == LIE_OK);
+    lie_error error = {0};
+    assert(lie_qwen_snapshot_restore_commit(&host, &policy, &restored,
+        &tokens, &logits, 2, 1, &error) == LIE_INVALID);
+    assert(!strcmp(error.message, "Invalid Qwen snapshot restore binding"));
+    assert(host.tokens.count == 1 && tokens.count == 3 && !host.valid);
+    assert(lie_qwen_snapshot_restore_commit(&host, &policy, &restored,
+        &tokens, &logits, 3, 1, &error) == LIE_OK);
+    assert(host.valid && host.hidden_base == 2 && host.draft_token == 0 &&
+        host.statistics.cycles == 0 && policy.state.retry_tokens == 4);
+    assert(host.tokens.count == 3 && host.logits.count == 2 &&
+        tokens.count == 0 && logits.count == 0);
+    assert(((int32_t *)host.tokens.data)[2] == 7 &&
+        ((float *)host.logits.data)[1] == -1.0f);
+    lie_session_buffer_release(&tokens);
+    lie_session_buffer_release(&logits);
+    lie_qwen_session_host_release(&host);
+}
 typedef struct {
     lie_qwen_decode_prepare_action events[16];
     size_t count;
@@ -449,6 +485,7 @@ int main(void) {
     draft_replay_cases();
     pending_chain_cases();
     batch_evaluate_publish_cases();
+    snapshot_restore_commit_cases();
     prepare_cases();
     verify_cases();
     finish_cases();

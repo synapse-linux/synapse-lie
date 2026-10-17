@@ -20409,3 +20409,15 @@ inference or performance run was made. Active batch forward and the outer
 Model/Session remain open under 6.2. The
 [batch-Evaluate receipt](development/validation/refactor-qwen-batch-evaluate-publish-2026-10-17.json)
 records the evidence and limits.
+
+### Phase E: C17 Qwen snapshot restore host commit (October17)
+
+After the unchanged device restore and position check, the selected Qwen
+snapshot path now moves validated token/logit buffers and publishes hidden
+base, draft policy, statistics and validity through C17. The provider still
+owns GPU payload restoration, pre-restore invalidation and mismatch reset.
+Focused normal/ASan/UBSan tests, pinned provider compilation and linked
+bench/server tests pass. No GPU inference or performance run was made.
+Original-model snapshot/Vision fault parity and the outer Model/Session remain
+open. The [restore receipt](development/validation/refactor-qwen-snapshot-restore-commit-2026-10-17.json)
+records the exact checks and limits.

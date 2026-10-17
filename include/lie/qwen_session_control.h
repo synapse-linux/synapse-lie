@@ -192,6 +192,16 @@ lie_status lie_qwen_pending_chain_append(lie_session_buffer *, int32_t draft,
  * selected provider's partial state before exception projection. */
 lie_status lie_qwen_batch_evaluate_publish(lie_qwen_session_host *,
     int32_t token, lie_error *);
+/* Commit validated snapshot host buffers after the borrowed device restore
+ * has succeeded and its position/hidden-row counts match the parsed header.
+ * The caller keeps the original mismatch/reset path outside this function.
+ * Both staged buffers are move-only and distinct from host storage. The
+ * commit preserves token move, logit move, hidden base, draft token, policy,
+ * statistics and validity publication order. */
+lie_status lie_qwen_snapshot_restore_commit(lie_qwen_session_host *,
+    lie_qwen_mtp_length *policy, const lie_qwen_mtp_length *restored_policy,
+    lie_session_buffer *staged_tokens, lie_session_buffer *staged_logits,
+    uint32_t position, uint32_t hidden_rows, lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

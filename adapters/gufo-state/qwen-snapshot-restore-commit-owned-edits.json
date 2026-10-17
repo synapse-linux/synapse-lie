@@ -1,0 +1,13 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Move selected Qwen snapshot host-state commit after unchanged device restoration into C17 while retaining existing position mismatch reset.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  tokens_ = std::move(tokens);\n  logits_ = std::move(logits);\n  lie_host_.hidden_base = info.position - info.hidden_rows;\n  lie_host_.draft_token = 0;\n  draft_length_ = restored_policy;\n  lie_host_.statistics = {};\n  lie_host_.valid = true;\n  return true;",
+      "new": "  lie::session_storage::Check(lie_qwen_snapshot_restore_commit(\n      &lie_host_, &draft_length_, &restored_policy, tokens.native(),\n      logits.native(), info.position, info.hidden_rows, nullptr));\n  return true;"
+    }
+  ]
+}

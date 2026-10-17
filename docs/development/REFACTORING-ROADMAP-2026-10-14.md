@@ -8,8 +8,8 @@ The owner slice is integrated in `5a26a8de`; the accepted shared-client/state/
 GLM-session delivery is integrated locally into `develop` as `842c75be`.
 The original `feature/http-private-transport-header` worktree retains 68
 protected unfinished paths, each mapped to the ledger below. Scope is both
-Qwen on Strix Halo and GLM through the shared C17 core. Merge each completed
-phase locally into develop after its acceptance checks and delivery-end
+Qwen on Strix Halo and GLM through the shared C17 core. The user handles each
+completed phase's merge into develop after acceptance checks and delivery-end
 benchmark. Partial phases stay on the feature branch. DGX Spark and other
 owners' projects remain outside this work.
 
@@ -50,8 +50,8 @@ performance experiments are separate work, even when discovered by these checks.
 The implementation order is core first: settle job admission, owner
 transitions, event publication and shared feature state before changing either
 model executor. Qwen on Strix Halo and GLM must then consume the same core
-contracts; provider-only cleanup does not complete a core phase. Work on this
-feature branch is integrated into `develop` only at a completed phase boundary.
+contracts; provider-only cleanup does not complete a core phase. The user
+integrates this feature branch into `develop` only at a completed phase boundary.
 
 ## Delivery status — October 15, 2026
 
@@ -84,7 +84,7 @@ is delivered only after its local develop integration and acceptance checks.
 | ID | Current state and implemented scope | Exact remaining exit condition |
 | --- | --- | --- |
 | 0 — inventory and invariants | Partial. Source audit, HTTP ownership table and client feature matrix exist. | Reconcile the inventory with the current split sources: one owner and acquire/retire transition per mutable state; retain raw-ID/Chat distinctions and recorded build-cost baseline. |
-| 0a — integrate completed slices | Partial. GLM and packages A–D are retained; failed variants are unselected. | Pin source identities/dependency order for the selected slices and report unresolved integration dependencies. Merge each accepted refactoring phase locally into develop; do not import another owner's unfinished work. |
+| 0a — integrate completed slices | Partial. GLM and packages A–D are retained; failed variants are unselected. | Pin source identities/dependency order for the selected slices and report unresolved integration dependencies. The user merges each accepted refactoring phase into develop; do not import another owner's unfinished work. |
 | 0b — engine/kernel selection | Partial. GLM has a typed catalog and core snapshot. Qwen has typed output binding and C1 applicability checks. | Reconcile actual tensor types, policy, compiled support, selected variant and reached launcher for both clients. Qwen has no complete launcher witness yet. |
 | 1 — HTTP protocol separation | Merged and accepted in `842c75be`. OpenAI, Actuator, transport and telemetry have private owners. | None within the recorded delivery; preserve protocol/lifetime boundaries. |
 | 2 — one reactive request lifecycle | Merged and accepted in `842c75be`. Core loans/credit/retirement and observer replay are shared. | None within the recorded delivery; no second lifecycle loop. |
@@ -1354,6 +1354,11 @@ focused checks, original-model qualification and merge status remain distinct.
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.
+  The selected snapshot restore now commits validated host token/logit buffers,
+  hidden base, draft policy, statistics and validity in C17 after the unchanged
+  device restore and position check. GPU payload restore, pre-restore
+  invalidation, mismatch reset and original-model snapshot/Vision fault parity
+  remain open. See the [host-commit receipt](validation/refactor-qwen-snapshot-restore-commit-2026-10-17.json).
   The selected Qwen v14 session snapshot host header, byte layout and parser
   now have one C17 owner. A frozen C++ v14 layout oracle compares packed bytes
   and rejects truncated or mismatched payloads. MTP policy interpretation and
@@ -1576,11 +1581,11 @@ focused checks, original-model qualification and merge status remain distinct.
   not arithmetic/GPU acceptance or Gufo product-dependency retirement.
 - **7.2 — open:** reconcile README, ABI/state/metrics/provenance and feature
   matrix with actual defaults and supported paths. Record final phase commits
-  and local merges. No push or publication is implied.
+  and user-managed local merges. No push or publication is implied.
   Remaining: at each phase closure, update the actual defaults, supported
   features and C ABI/state/metrics/provenance contracts, including limitations.
-  Record source commit, focused checks, phase-end Q2 2/4/6/8K receipt and local
-  develop merge. Preserve the historical ~1570 reference build. The final
+  Record source commit, focused checks, phase-end Q2 2/4/6/8K receipt and the
+  user's develop merge. Preserve the historical ~1570 reference build. The final
   reconciliation must account for all stable IDs and protected pending hunks;
   do not mark the whole roadmap complete while Gufo ownership remains.
 
@@ -1628,6 +1633,8 @@ completed delivery boundaries.
 3. Complete shared feature and numerical ownership for Qwen Halo and GLM (5/5a,
    remaining 0b). Preserve functional behavior before removing a dependency.
 4. Retire remaining Gufo responsibilities and obsolete build contracts (6/7).
+   The user handles the phase-end merge; this feature branch remains the work
+   surface until those acceptance gates are met.
 
 New failures attach to an existing gate with a cause, evidence and next action.
 They do not silently expand scope. Update this ledger after each completed
@@ -1734,6 +1741,6 @@ The earlier A–F package sequence and its receipts remain in the
 A–D closure is preserved. GLM E's bounded functional receipt remains valid for
 that scope, not as proof of every feature or benchmark/server ID parity. No
 work on another owner's branch is part of the current delivery. The latest
-owner instruction adds a local `develop` merge after each accepted phase, with
-the source commit, merge commit and verification receipt recorded here. It does
-not authorize a push or release publication.
+owner instruction adds a user-managed local `develop` merge after each accepted
+phase, with the source commit, merge commit and verification receipt recorded
+here. This agent stays on the feature branch; no push or publication is implied.
