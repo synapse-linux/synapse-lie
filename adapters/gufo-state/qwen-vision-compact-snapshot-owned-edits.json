@@ -1,0 +1,78 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Selected compact Qwen snapshot grid storage and LE codec in C17; bytes and GPU restore order unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen/hip/executor.hpp",
+      "old": "return payload_bytes_ + vision_layout_.images.size() *\n                                sizeof(models::qwen::vision::ImageGrid);",
+      "new": "return payload_bytes_ + vision_layout_.count *\n                                sizeof(models::qwen::vision::ImageGrid);"
+    },
+    {
+      "path": "src/models/qwen/hip/executor.hpp",
+      "old": "[[nodiscard]] static models::qwen::vision::RopeLayout ReadRopeLayout(",
+      "new": "[[nodiscard]] static lie_qwen_vision_snapshot_grids ReadGridLayout("
+    },
+    {
+      "path": "src/models/qwen/hip/executor.hpp",
+      "old": "  models::qwen::vision::RopeLayout vision_layout_;",
+      "new": "  lie_qwen_vision_snapshot_grids vision_layout_{};"
+    },
+    {
+      "path": "src/models/qwen/hip/arena.cpp",
+      "old": "  models::qwen::vision::RopeLayout rope;",
+      "new": "  lie_qwen_vision_snapshot_grids rope{};"
+    },
+    {
+      "path": "src/models/qwen/hip/arena.cpp",
+      "old": "  for (std::size_t i = 0; i < image_count; ++i) {\n    const auto offset = layout.rope_offset + i * 12;\n    layout.rope.images.push_back(\n        {GetLittleEndian<std::uint32_t>(payload, offset),\n         GetLittleEndian<std::uint32_t>(payload, offset + 4),\n         GetLittleEndian<std::uint32_t>(payload, offset + 8)});\n  }\n  layout.rope.Validate(layout.max_context);\n",
+      "new": "  lie_error grid_error{};\n  if (lie_qwen_vision_snapshot_decode_le(\n          payload.data() + layout.rope_offset, image_count * 12,\n          image_count, layout.max_context, &layout.rope,\n          &grid_error) != LIE_OK)\n    throw std::invalid_argument(grid_error.message);\n"
+    },
+    {
+      "path": "src/models/qwen/hip/arena.cpp",
+      "old": "models::qwen::vision::RopeLayout QwenGpuSnapshot::ReadRopeLayout(",
+      "new": "lie_qwen_vision_snapshot_grids QwenGpuSnapshot::ReadGridLayout("
+    },
+    {
+      "path": "src/models/qwen/hip/arena.cpp",
+      "old": "             vision_layout_.images.size())\n      .total_bytes;",
+      "new": "             vision_layout_.count)\n      .total_bytes;"
+    },
+    {
+      "path": "src/models/qwen/hip/arena.cpp",
+      "old": "      vision_layout_.images.size());\n  if (destination.size()",
+      "new": "      vision_layout_.count);\n  if (destination.size()"
+    },
+    {
+      "path": "src/models/qwen/hip/arena.cpp",
+      "old": "vision_layout_.images.empty() ? 1U : 2U",
+      "new": "vision_layout_.count == 0 ? 1U : 2U"
+    },
+    {
+      "path": "src/models/qwen/hip/arena.cpp",
+      "old": "PutLittleEndian<std::uint32_t>(destination, 72, vision_layout_.images.size());",
+      "new": "PutLittleEndian<std::uint32_t>(destination, 72, vision_layout_.count);"
+    },
+    {
+      "path": "src/models/qwen/hip/arena.cpp",
+      "old": "  vision_layout_.Validate(max_context_);\n  for (std::size_t i = 0; i < vision_layout_.images.size(); ++i) {\n    const auto& grid = vision_layout_.images[i];\n    const auto offset = layout.rope_offset + i * 12;\n    PutLittleEndian<std::uint32_t>(destination, offset, grid.offset);\n    PutLittleEndian<std::uint32_t>(destination, offset + 4, grid.height);\n    PutLittleEndian<std::uint32_t>(destination, offset + 8, grid.width);\n  }\n",
+      "new": "  lie_error grid_error{};\n  if (lie_qwen_vision_snapshot_encode_le(\n          &vision_layout_, max_context_, destination.data() + layout.rope_offset,\n          vision_layout_.count * 12, &grid_error) != LIE_OK)\n    throw std::invalid_argument(grid_error.message);\n"
+    },
+    {
+      "path": "src/models/qwen/hip/executor.cpp",
+      "old": "  snapshot->vision_layout_ = vision_input_.layout().Prefix(valid_context);",
+      "new": "  const auto grids = vision_input_.layout().images;\n  lie_error grid_error{};\n  if (lie_qwen_vision_snapshot_capture(\n          grids.data(), grids.size(), valid_context,\n          &snapshot->vision_layout_, &grid_error) != LIE_OK)\n    throw std::invalid_argument(grid_error.message);"
+    },
+    {
+      "path": "src/models/qwen/hip/executor.cpp",
+      "old": "  vision_input_.RestoreLayout(snapshot.vision_layout_.images, arena_.stream);",
+      "new": "  vision_input_.RestoreLayout(\n      {snapshot.vision_layout_.grids, snapshot.vision_layout_.count},\n      arena_.stream);"
+    },
+    {
+      "path": "src/models/qwen/hip/executor.cpp",
+      "old": "  auto restored_layout = QwenGpuSnapshot::ReadRopeLayout(payload);\n  vision_input_.RestoreLayout(restored_layout.images, arena_.stream);",
+      "new": "  const auto restored_layout = QwenGpuSnapshot::ReadGridLayout(payload);\n  vision_input_.RestoreLayout({restored_layout.grids, restored_layout.count},\n                              arena_.stream);"
+    }
+  ]
+}

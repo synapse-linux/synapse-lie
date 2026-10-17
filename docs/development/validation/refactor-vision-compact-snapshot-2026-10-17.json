@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen compact GPU snapshot grid ownership and codec in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "A fixed C17 snapshot grid value replaces the selected persistent C++ RopeLayout. C17 captures the token prefix and encodes/decodes the same little-endian grid bytes. The C++ GPU snapshot still owns device payloads, restoration sequence and lifetime; format-only remains unchanged.",
+  "source_sha256": {
+    "include/lie/qwen_vision_layout.h": "bc9142f8485d59ec369d804485885459c66898ac621f62b2027a5b077971bf7e",
+    "src/models/qwen_vision_layout.c": "dc6ea82bfd28abff44169922e77670f79874ca187091dc0fe66fbb9e87905a60",
+    "tests/test_qwen_vision_storage.cpp": "37146d8ac838d84c383ddeda1d182726a934465cc6c533c5b902a8863f736d7d",
+    "adapters/gufo-state/qwen-vision-compact-snapshot-owned-edits.json": "7bb28c51b7d57f302e994b97a12e6263a8746311ae1f1a6ba0715cde1356fde5",
+    "cmake/provider/Source.cmake": "6fade0da12c4a2fd0df9d3f64fc350b1482002e4dcb328cff6bb759634e46b85"
+  },
+  "validation": {
+    "recipe": "14/14 selected source edits matched uniquely and compiled",
+    "strict_c17_syntax": "exit0: -std=c17 -Wall -Wextra -Werror -Wpedantic",
+    "asan_ubsan": "exit0: 15364 original-layout comparisons, 128 native snapshot cases, 128 compact snapshot cases and 160 transfer walks; ASAN_OPTIONS=detect_leaks=0 because leak sanitizer is unavailable",
+    "focused_ctest": "8/8 exit0: tokenizer prerequisite, Vision tokenizer, input policy, snapshot host, layout/transfer, prefix identity, placement and prompt identity",
+    "gpu_masked_build_info": "optimized bench/server exit0",
+    "git_diff_check": "exit0"
+  },
+  "build": {
+    "provider_receipt": "build/ref-e-compact-grids-r122-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "5f5a1164ef36391d9c9504df82c1a0723187ce7f7b7b1d8c10ccba50c580fda9",
+    "product_dir": "build/ref-e-compact-grids-product-r100-20261017",
+    "bench_sha256": "53b5e8d62e86077d38c8193845a39d4d34e3a2c1732930cd9c6c00bafb288c95",
+    "server_sha256": "78feeb926fa6f29b71b7a243d04ed6b3c519fac64316632203b85f37e47abe80"
+  },
+  "evidence_limits": [
+    "No original-model Vision inference, GPU fault, memory-fit or performance result",
+    "The compact GPU snapshot device payload and restore order remain in C++; final Model/Session retirement and phase E remain open",
+    "The fixed grid array increases each host snapshot's metadata size but does not enter the ordinary token hot path",
+    "Historical approximately 1570 PP comparison remains deferred until E implementation is complete"
+  ]
+}

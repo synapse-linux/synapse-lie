@@ -40,6 +40,22 @@ lie_status lie_qwen_vision_layout_kept(const lie_qwen_image_grid *,size_t,
 lie_status lie_qwen_vision_layout_decode_native(const uint8_t *bytes,
     size_t byte_count,size_t grid_count,uint32_t max_context,
     lie_qwen_image_grid *out,size_t capacity,lie_error *);
+/* Snapshot-owned grid records. The enclosing snapshot owns this C17 value;
+ * consumers borrow its first count records until that snapshot retires. */
+typedef struct {
+    lie_qwen_image_grid grids[LIE_QWEN_VISION_MAX_GRIDS];
+    size_t count;
+} lie_qwen_vision_snapshot_grids;
+lie_status lie_qwen_vision_snapshot_capture(const lie_qwen_image_grid *grids,
+    size_t count,uint32_t token_count,lie_qwen_vision_snapshot_grids *out,
+    lie_error *);
+/* Compact Qwen snapshots store three little-endian u32 values per grid. */
+lie_status lie_qwen_vision_snapshot_decode_le(const uint8_t *bytes,
+    size_t byte_count,size_t grid_count,uint32_t max_context,
+    lie_qwen_vision_snapshot_grids *out,lie_error *);
+lie_status lie_qwen_vision_snapshot_encode_le(
+    const lie_qwen_vision_snapshot_grids *grids,uint32_t max_context,
+    uint8_t *bytes,size_t byte_count,lie_error *);
 #ifdef __cplusplus
 }
 #endif

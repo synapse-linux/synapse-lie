@@ -19845,6 +19845,18 @@ increment, not complete snapshot, `Model`/`Session` or Vision retirement. The
 [snapshot-grid receipt](development/validation/refactor-vision-snapshot-grids-2026-10-17.json)
 records the checks and limits.
 
+### Phase E: compact snapshot Vision grid ownership (October17)
+
+The optimized Qwen compact GPU snapshot now stores its bounded image-grid
+records as a C17 value. C17 captures the token-prefix grids and encodes or
+decodes the unchanged little-endian compact bytes. The C++ GPU snapshot still
+owns its device payload, restore sequence and lifetime. The original-layout
+oracle, 128 compact snapshot cases, ASan/UBSan fixture, eight focused CTests
+and linked bench/server build pass without model inference. This is a host
+ownership increment; original-image inference and phase E retirement remain
+open. The [compact-grid receipt](development/validation/refactor-vision-compact-snapshot-2026-10-17.json)
+records the exact evidence and limits.
+
 ### Phase E: model-file identity ownership (October17)
 
 The selected Qwen adapter now calls the C17 `lie_model_files` owner for GGUF

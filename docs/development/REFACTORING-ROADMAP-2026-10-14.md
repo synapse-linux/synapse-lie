@@ -1304,7 +1304,9 @@ focused checks, original-model qualification and merge status remain distinct.
   selected device/session adapter borrows that view for snapshot checks. The
   Flash-Next native snapshot grid decoder now uses a C17 checked byte-to-grid
   transfer and a stack view; it preserves the native bytes and prefix check.
-  The ordinary Qwen compact snapshot decoder still has a temporary C++ value.
+  The ordinary Qwen compact snapshot now embeds a bounded C17 grid value and
+  delegates prefix capture and little-endian grid encoding/decoding to C17.
+  Its outer GPU snapshot, payload lifetime and restore order remain C++.
   No second RGB
   copy or hash vector is retained.
   Text, one-image and two-image prompt parity, lifetime sanitizer and linked

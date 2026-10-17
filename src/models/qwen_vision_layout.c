@@ -104,3 +104,56 @@ lie_status lie_qwen_vision_layout_decode_native(const uint8_t *bytes,
     if(byte_count)memcpy(out,staged,byte_count);
     return LIE_OK;
 }
+lie_status lie_qwen_vision_snapshot_capture(const lie_qwen_image_grid *grids,
+    size_t count,uint32_t token_count,lie_qwen_vision_snapshot_grids *out,
+    lie_error *e) {
+    if(!out)return fail(e,"missing image snapshot output");
+    size_t kept=0;
+    lie_status rc=lie_qwen_vision_layout_kept(grids,count,token_count,&kept,e);
+    if(rc!=LIE_OK)return rc;
+    lie_qwen_vision_snapshot_grids staged={0};
+    if(kept)memcpy(staged.grids,grids,kept*sizeof(*grids));
+    staged.count=kept;
+    *out=staged;
+    return LIE_OK;
+}
+static uint32_t get_le32(const uint8_t *p) {
+    return (uint32_t)p[0]|((uint32_t)p[1]<<8)|
+           ((uint32_t)p[2]<<16)|((uint32_t)p[3]<<24);
+}
+static void put_le32(uint8_t *p,uint32_t value) {
+    for(size_t i=0;i<4;++i)p[i]=(uint8_t)(value>>(i*8));
+}
+lie_status lie_qwen_vision_snapshot_decode_le(const uint8_t *bytes,
+    size_t byte_count,size_t grid_count,uint32_t max_context,
+    lie_qwen_vision_snapshot_grids *out,lie_error *e) {
+    if(!out||grid_count>LIE_QWEN_VISION_MAX_GRIDS||
+       byte_count!=grid_count*12u||(byte_count&&!bytes))
+        return fail(e,"invalid compact image snapshot bytes");
+    lie_qwen_vision_snapshot_grids staged={0};
+    for(size_t i=0;i<grid_count;++i) {
+        const uint8_t *p=bytes+i*12u;
+        staged.grids[i]=(lie_qwen_image_grid){get_le32(p),get_le32(p+4),get_le32(p+8)};
+    }
+    lie_status rc=lie_qwen_vision_layout_validate(staged.grids,grid_count,max_context,e);
+    if(rc!=LIE_OK)return rc;
+    staged.count=grid_count;
+    *out=staged;
+    return LIE_OK;
+}
+lie_status lie_qwen_vision_snapshot_encode_le(
+    const lie_qwen_vision_snapshot_grids *grids,uint32_t max_context,
+    uint8_t *bytes,size_t byte_count,lie_error *e) {
+    if(!grids||grids->count>LIE_QWEN_VISION_MAX_GRIDS||
+       byte_count!=grids->count*12u||(byte_count&&!bytes))
+        return fail(e,"invalid compact image snapshot output");
+    lie_status rc=lie_qwen_vision_layout_validate(grids->grids,grids->count,max_context,e);
+    if(rc!=LIE_OK)return rc;
+    for(size_t i=0;i<grids->count;++i) {
+        uint8_t *p=bytes+i*12u;
+        put_le32(p,grids->grids[i].offset);
+        put_le32(p+4,grids->grids[i].height);
+        put_le32(p+8,grids->grids[i].width);
+    }
+    return LIE_OK;
+}

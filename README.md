@@ -22,8 +22,9 @@ ordered image grids, resized RGB8 and cache identities. The optimized
 provider borrows request views; its prepared prompt and numerical consumer
 remain transitional. The C17 Vision input owner retains the committed grid
 layout for restoration and snapshots; snapshot bytes stay unchanged.
-Flash-Next native snapshot grids are decoded by C17 without a temporary
-provider layout allocation; the compact snapshot decoder remains transitional.
+Flash-Next native and compact snapshot grids are decoded by C17 without a
+temporary provider layout allocation. Compact GPU payload lifetime and restore
+remain transitional.
 The selected Qwen model's load-stage order and first-error stop now belong to
 C17; the reader, vision, tokenizer and GPU operations still use provider leaves.
 Phase E is transferring Qwen numerical boundaries without changing their

@@ -177,6 +177,57 @@ static size_t snapshot_grid_oracle(){
          output==sentinel,"oversized snapshot grid accepted");
  return cases;
 }
+static size_t compact_snapshot_oracle(){
+ size_t cases=0;
+ for(unsigned round=0;round<128;++round){
+  original::RopeLayout old;uint32_t end=0;
+  for(unsigned i=0;i<round%9;++i){const uint32_t h=1+(round+i)%7,w=1+(round*3+i)%9,offset=end+(round+i)%11;old.images.push_back({offset,h,w});end=offset+h*w;}
+  const uint32_t frontier=round%2?end+1:end/2;
+  const auto prefix=old.Prefix(frontier);
+  std::vector<lie_qwen_image_grid> source;
+  for(const auto& grid:old.images)
+   source.push_back({grid.offset,grid.height,grid.width});
+  lie_qwen_vision_snapshot_grids retained{};
+  require(lie_qwen_vision_snapshot_capture(source.data(),source.size(),
+          frontier,&retained,nullptr)==LIE_OK&&
+          retained.count==prefix.images.size(),"compact snapshot prefix changed");
+  std::vector<uint8_t> reference(retained.count*12),encoded(reference.size());
+  for(size_t i=0;i<prefix.images.size();++i){
+   const uint32_t values[]={prefix.images[i].offset,prefix.images[i].height,prefix.images[i].width};
+   for(size_t field=0;field<3;++field)for(size_t byte=0;byte<4;++byte)
+    reference[i*12+field*4+byte]=static_cast<uint8_t>(values[field]>>(8*byte));
+  }
+  require(lie_qwen_vision_snapshot_encode_le(&retained,8192,encoded.data(),
+          encoded.size(),nullptr)==LIE_OK&&encoded==reference,
+          "compact snapshot bytes changed");
+  lie_qwen_vision_snapshot_grids decoded{};
+  require(lie_qwen_vision_snapshot_decode_le(encoded.data(),encoded.size(),
+          retained.count,8192,&decoded,nullptr)==LIE_OK&&
+          decoded.count==retained.count,"compact snapshot decode failed");
+  for(size_t i=0;i<decoded.count;++i)
+   require(decoded.grids[i].offset==prefix.images[i].offset&&
+           decoded.grids[i].height==prefix.images[i].height&&
+           decoded.grids[i].width==prefix.images[i].width,
+           "compact snapshot decoded grid changed");
+  if(!encoded.empty()){
+   const auto before=decoded;
+   require(lie_qwen_vision_snapshot_decode_le(encoded.data(),encoded.size()-1,
+           retained.count,8192,&decoded,nullptr)==LIE_INVALID&&
+           !std::memcmp(&decoded,&before,sizeof(decoded)),
+           "truncated compact snapshot changed output");
+  }
+  ++cases;
+ }
+ lie_qwen_vision_snapshot_grids invalid{};invalid.count=1;
+ invalid.grids[0]={1,0,2};
+ uint8_t destination[12];std::memset(destination,0x5a,sizeof(destination));
+ require(lie_qwen_vision_snapshot_encode_le(&invalid,8192,destination,
+         sizeof(destination),nullptr)==LIE_INVALID&&
+         std::all_of(std::begin(destination),std::end(destination),
+                     [](uint8_t byte){return byte==0x5a;}),
+         "invalid compact layout changed output");
+ return cases;
+}
 static void same_descriptor(const DeviceRope *a,const DeviceRope *b,Backend &old,Backend &now){
  require(a&&b,"missing descriptor");DeviceRope x,y;std::memcpy(&x,a,sizeof(x));std::memcpy(&y,b,sizeof(y));
  require(x.prefix_length==y.prefix_length&&x.delta==y.delta&&x.lie_frequencies==y.lie_frequencies&&x.lie_attention==y.lie_attention&&x.lie_rotary_dim==y.lie_rotary_dim,"descriptor fields changed");
@@ -258,4 +309,4 @@ static void faults(){
  require(lie_qwen_vision_input_bind(r,nullptr,nullptr)==LIE_INVALID,"wrong bound queue accepted");b.reenter=true;require(lie_qwen_vision_input_restore(r,&grid,1,nullptr)==LIE_OK,"reentry fixture failed");b.reenter=false;close(r);
  for(size_t failed_at=1;failed_at<=7;++failed_at){Backend a;a.fail_host=failed_at;lie_qwen_vision_input *p=nullptr;auto status=open(a,&a,&p,nullptr);if(status==LIE_OK){status=lie_qwen_vision_input_restore(p,&grid,1,nullptr);require(status==LIE_OK||status==LIE_RESOURCE_LIMIT,"host failure status");if(status==LIE_RESOURCE_LIMIT)check_layout(p,nullptr,0);a.fail_host=0;if(status==LIE_RESOURCE_LIMIT&&!info(p).failed)require(lie_qwen_vision_input_restore(p,&grid,1,nullptr)==LIE_OK,"host-only staging refusal blocks retry");close(p);}else require(status==LIE_RESOURCE_LIMIT&&!p,"open metadata failure transfer");}
 }
-int main(){try{auto layouts=layout_oracle(),snapshots=snapshot_grid_oracle(),transfers=storage_oracle();faults();std::cout<<"Original layout comparisons: "<<layouts<<"; native snapshot grids: "<<snapshots<<"; original transfer walks: "<<transfers<<"; retained-source/fault fixtures passed. CPU only.\n";return 0;}catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}
+int main(){try{auto layouts=layout_oracle(),snapshots=snapshot_grid_oracle(),compact=compact_snapshot_oracle(),transfers=storage_oracle();faults();std::cout<<"Original layout comparisons: "<<layouts<<"; native snapshot grids: "<<snapshots<<"; compact snapshot grids: "<<compact<<"; original transfer walks: "<<transfers<<"; retained-source/fault fixtures passed. CPU only.\n";return 0;}catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}
