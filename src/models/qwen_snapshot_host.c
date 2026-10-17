@@ -1,8 +1,14 @@
 /* SPDX-License-Identifier: MIT */
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
 #include "lie/qwen_snapshot_host.h"
 #include <limits.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
 
 static const uint8_t magic[8] = {'Q', 'F', 'N', 'S', 'E', 'S', 'S', '1'};
 _Static_assert(sizeof(lie_qwen_snapshot_header) == 120,
@@ -10,6 +16,41 @@ _Static_assert(sizeof(lie_qwen_snapshot_header) == 120,
 static lie_status fail(lie_error *error, const char *message) {
     if (error) snprintf(error->message, sizeof(error->message), "%s", message);
     return LIE_INVALID;
+}
+lie_status lie_qwen_snapshot_blob_open(lie_qwen_snapshot_blob *blob,
+    uint64_t bytes, lie_error *error) {
+    if (!blob || blob->data || blob->bytes || !bytes || bytes > SIZE_MAX)
+        return fail(error, "invalid Qwen snapshot allocation");
+    uint8_t *data = malloc((size_t)bytes);
+    if (!data) {
+        if (error) snprintf(error->message, sizeof(error->message), "%s",
+            "cannot allocate Qwen snapshot payload");
+        return LIE_RESOURCE_LIMIT;
+    }
+    blob->data = data;
+    blob->bytes = (size_t)bytes;
+    const long page = sysconf(_SC_PAGESIZE);
+    if (page > 0) {
+        const size_t size = (size_t)page;
+        const size_t skip = (size - (uintptr_t)data % size) % size;
+        if (blob->bytes > skip) {
+            const size_t length = (blob->bytes - skip) / size * size;
+            if (length) (void)madvise(data + skip, length, MADV_HUGEPAGE);
+        }
+    }
+    return LIE_OK;
+}
+void lie_qwen_snapshot_blob_close(lie_qwen_snapshot_blob *blob) {
+    if (!blob) return;
+    free(blob->data);
+    *blob = (lie_qwen_snapshot_blob){0};
+}
+bool lie_qwen_snapshot_blob_copy(const lie_qwen_snapshot_blob *blob,
+    uint8_t *destination, size_t bytes) {
+    if (!blob || !blob->data || bytes != blob->bytes || !destination)
+        return false;
+    memcpy(destination, blob->data, bytes);
+    return true;
 }
 lie_status lie_qwen_snapshot_host_size(uint32_t token_count,
     uint32_t vocab_size, size_t image_identity_bytes, size_t *out,

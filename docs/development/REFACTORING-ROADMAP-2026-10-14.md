@@ -1200,6 +1200,11 @@ focused checks, original-model qualification and merge status remain distinct.
   executor snapshot data remain in the transitional engine; original-model
   restore and other family codecs remain open. See the
   [snapshot receipt](validation/refactor-qwen-snapshot-host-2026-10-17.json).
+  The selected immutable snapshot payload's allocation, huge-page hint,
+  exact-size copy and retirement now also belong to C17. The v14 bytes and
+  device snapshot operations are unchanged; the latter and outer Session
+  root remain open. See the
+  [snapshot-buffer receipt](validation/refactor-qwen-snapshot-blob-2026-10-17.json).
   The optimized Vision sidecar loader now retains the partial encoder/reader
   before validation, so model retirement can check and retry a failed close.
   A real malformed sidecar fixture and extracted parent-construction fault

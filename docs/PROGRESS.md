@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 17 — C17 Qwen snapshot byte ownership
+
+The selected Qwen snapshot now stores its immutable payload in a C17-owned
+buffer. C17 allocates, gives the same optional huge-page hint, copies at exact
+size and retires the bytes; the provider still produces and restores device
+snapshot data. The existing v14 byte-layout oracle and ordinary/sanitized
+buffer checks pass. This transfers storage ownership without changing the
+serialized format, and does not close outer Session or phase E.
+[Validation receipt](development/validation/refactor-qwen-snapshot-blob-2026-10-17.json).
+
 ## October 17 — C17 Qwen isolated-batch completion
 
 The selected Qwen batch path now delegates ordered peer completion, the

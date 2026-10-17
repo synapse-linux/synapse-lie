@@ -74,6 +74,23 @@ int main() {
   std::memcpy(new_bytes.data() + offset, executor.data(), executor.size());
   if (new_bytes != old_bytes)
     throw std::runtime_error("snapshot version 14 bytes changed");
+  lie_qwen_snapshot_blob blob{};
+  if (lie_qwen_snapshot_blob_open(&blob, new_bytes.size(), &error) != LIE_OK ||
+      blob.bytes != new_bytes.size() || !blob.data)
+    throw std::runtime_error("C17 snapshot payload allocation failed");
+  if (lie_qwen_snapshot_blob_open(&blob, new_bytes.size(), &error) != LIE_INVALID)
+    throw std::runtime_error("live snapshot payload was replaced");
+  std::memcpy(blob.data, new_bytes.data(), new_bytes.size());
+  std::vector<std::uint8_t> copy(new_bytes.size());
+  if (!lie_qwen_snapshot_blob_copy(&blob, copy.data(), copy.size()) ||
+      copy != old_bytes ||
+      lie_qwen_snapshot_blob_copy(&blob, copy.data(), copy.size() - 1))
+    throw std::runtime_error("C17 snapshot payload copy changed bytes");
+  lie_qwen_snapshot_blob_close(&blob);
+  lie_qwen_snapshot_blob_close(&blob);
+  if (blob.data || blob.bytes ||
+      lie_qwen_snapshot_blob_copy(&blob, copy.data(), copy.size()))
+    throw std::runtime_error("C17 snapshot payload survived close");
   std::size_t refused_offset = 99;
   if (lie_qwen_snapshot_host_pack(new_bytes.data(), new_bytes.size() - 1,
           &header, image.data(), tokens.data(), logits.data(),

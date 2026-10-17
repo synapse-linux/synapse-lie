@@ -1,0 +1,36 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen immutable snapshot payload ownership in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "The C17 snapshot owner allocates, copies at exact length, gives the prior optional Linux huge-page hint, and releases immutable payload bytes. The selected provider borrows the bytes for its unchanged host pack and device snapshot leaves.",
+  "adapter_recipe": "adapters/gufo-state/qwen-snapshot-blob-owned-edits.json",
+  "adapter_recipe_sha256": "c62deb72d34c001bad803c06689632ccc9b2f3bef2200f3033812838de4b0f1a",
+  "provider_receipt": "build/ref-e-snapshot-blob-r132-20261017/BUILD-RECEIPT.json",
+  "provider_receipt_sha256": "aaa01d564b250e21aaa414812f6e1b761e723ed221068f6648a123e36aa5451f",
+  "selected_source_delta": ["src/models/qwen38_flash_next/engine.cpp", "src/models/qwen38_flash_next/engine.hpp"],
+  "product_dir": "build/ref-e-snapshot-blob-product-r110-20261017",
+  "bench_sha256": "4ad22d9e9bcb21e9457588241547574b4cfb33e9609948cde99e97fbdc595ee5",
+  "server_sha256": "623fc17897f991a02832bc17ea20d6ab1471e258d2e598fabd2d541f9013db39",
+  "checks": {
+    "host_ctest": "v14 byte-layout oracle and blob lifetime/copy checks exit0",
+    "host_asan_ubsan": "same focused test exit0, ASAN_OPTIONS=detect_leaks=0",
+    "provider_build": "exit0 local gfx1151 compilation, no GPU execution",
+    "product_build": "bench/server and four focused test targets exit0",
+    "product_ctest": "4/4 exit0: snapshot, batch policy, Sync/Evaluate oracle, decode cycle",
+    "gpu_masked_build_info": "exit0",
+    "git_diff_check": "exit0"
+  },
+  "preserved_failures": [{
+    "stage": "first strict-C17 host build",
+    "exit_code": 1,
+    "cause": "MADV_HUGEPAGE was hidden without a Linux feature macro",
+    "log": "evidence/ref-e-snapshot-blob-host-build.log",
+    "resolution": "Enable _GNU_SOURCE before system headers; retry and sanitizer checks passed"
+  }],
+  "limits": [
+    "v14 byte-layout and storage checks are CPU evidence, not original-model restore parity",
+    "Device snapshot producer/restore and outer Model/Session roots remain provider-owned",
+    "No GPU inference, performance comparison or phase-E completion claim"
+  ]
+}

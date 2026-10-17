@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 owns selected Qwen immutable snapshot payload allocation, huge-page hint, copy and retirement; serialized bytes and device snapshot leaves unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include \"lie/session_storage.hpp\"",
+      "new": "#include \"lie/session_storage.hpp\"\n#include \"lie/qwen_snapshot_host.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  ~SessionSnapshot() = default;\n  SessionSnapshot(const SessionSnapshot&) = delete;\n  SessionSnapshot& operator=(const SessionSnapshot&) = delete;\n  SessionSnapshot(SessionSnapshot&&) = delete;\n  SessionSnapshot& operator=(SessionSnapshot&&) = delete;\n\n  [[nodiscard]] std::uint64_t SizeBytes() const noexcept { return size_; }\n  [[nodiscard]] std::span<const std::uint8_t> bytes() const noexcept {\n    return {data_.get(), size_};\n  }\n  [[nodiscard]] bool CopyTo(std::span<std::uint8_t> destination) const noexcept;\n\nprivate:\n  explicit SessionSnapshot(std::uint64_t size);\n\n  std::unique_ptr<std::uint8_t[]> data_;\n  std::uint64_t size_{0};",
+      "new": "  ~SessionSnapshot();\n  SessionSnapshot(const SessionSnapshot&) = delete;\n  SessionSnapshot& operator=(const SessionSnapshot&) = delete;\n  SessionSnapshot(SessionSnapshot&&) = delete;\n  SessionSnapshot& operator=(SessionSnapshot&&) = delete;\n\n  [[nodiscard]] std::uint64_t SizeBytes() const noexcept { return blob_.bytes; }\n  [[nodiscard]] std::span<const std::uint8_t> bytes() const noexcept {\n    return {blob_.data, blob_.bytes};\n  }\n  [[nodiscard]] bool CopyTo(std::span<std::uint8_t> destination) const noexcept;\n\nprivate:\n  explicit SessionSnapshot(std::uint64_t size);\n\n  lie_qwen_snapshot_blob blob_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "#include <sys/mman.h>\n#include <unistd.h>\n\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "lie_qwen_snapshot_host_pack(snapshot->data_.get(),",
+      "new": "lie_qwen_snapshot_host_pack(snapshot->blob_.data,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "std::uint8_t* out = snapshot->data_.get() + executor_offset;",
+      "new": "std::uint8_t* out = snapshot->blob_.data + executor_offset;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "SessionSnapshot::SessionSnapshot(std::uint64_t size)\n    : data_(new std::uint8_t[size]), size_(size) {\n  // Snapshot copies first-touch hundreds of MiB. Let Linux back the interior\n  // with transparent huge pages instead of faulting one 4 KiB page at a time.\n  // Advise only complete pages belonging to this allocation; this is optional\n  // and does not pin memory or change the serialized payload.\n  const long page = sysconf(_SC_PAGESIZE);\n  if (page > 0) {\n    const auto address = reinterpret_cast<std::uintptr_t>(data_.get());\n    const auto skip = (page - address % page) % page;\n    if (size > skip) {\n      const auto length = (size - skip) / page * page;\n      if (length != 0)\n        (void)madvise(data_.get() + skip, length, MADV_HUGEPAGE);\n    }\n  }\n}\n\nbool SessionSnapshot::CopyTo(\n    std::span<std::uint8_t> destination) const noexcept {\n  if (destination.size() != size_) {\n    return false;\n  }\n  std::memcpy(destination.data(), data_.get(), size_);\n  return true;\n}",
+      "new": "SessionSnapshot::SessionSnapshot(std::uint64_t size) {\n  lie_error error{};\n  if (lie_qwen_snapshot_blob_open(&blob_, size, &error) != LIE_OK)\n    throw std::bad_alloc();\n}\n\nSessionSnapshot::~SessionSnapshot() {\n  lie_qwen_snapshot_blob_close(&blob_);\n}\n\nbool SessionSnapshot::CopyTo(\n    std::span<std::uint8_t> destination) const noexcept {\n  return lie_qwen_snapshot_blob_copy(&blob_, destination.data(),\n                                     destination.size());\n}"
+    }
+  ]
+}
