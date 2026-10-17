@@ -4,6 +4,7 @@
 #include "lie/checked_release.hpp"
 #include "lie/session_storage.hpp"
 #include "lie/model_root.h"
+#include "lie/gguf_reader.h"
 #include "lie/resource_slot.h"
 #include "lie/qwen_mtp_length.h"
 #include <cassert>
@@ -27,6 +28,18 @@ struct Resource {
     bool LieCloseResources(std::string *e){return LieClose(e);}
     ~Resource(){assert(!live);}
 };
+struct lie_gguf_reader:Resource {
+    lie_gguf_reader():Resource("reader-map"){}
+};
+extern "C" lie_status lie_gguf_reader_close(lie_gguf_reader** out,lie_error* e) {
+    if(!out||!*out)return LIE_OK;
+    std::string detail;
+    if(!(*out)->LieClose(&detail)) {
+        if(e)std::snprintf(e->message,sizeof(e->message),"%s",detail.c_str());
+        return LIE_BACKEND_FAILED;
+    }
+    delete *out;*out=nullptr;return LIE_OK;
+}
 namespace qfn {
 static void AssignError(std::string *error,const std::string& message){if(error)*error=message;}
 namespace rocm {using Session=Resource;using DeviceModel=Resource;using Executor=Resource;}
@@ -50,7 +63,8 @@ class Model:public std::enable_shared_from_this<Model> {
 public:
     lie_release_plan lie_release_{};
     std::shared_ptr<Resource> vision_;
-    std::shared_ptr<Resource> reader_,mtp_reader_;
+    lie_gguf_reader* reader_owned_{};lie_gguf_reader* mtp_reader_owned_{};
+    std::unique_ptr<Resource> reader_,mtp_reader_;
     std::unique_ptr<Resource> ngram_;
     lie_resource_slot executor_owner_{};BorrowedExecutor executor_{};
     lie_resource_slot device_owner_{};BorrowedDeviceModel device_{};
@@ -116,7 +130,7 @@ static lie_model* create() {
     assert(model.LieAdoptExecutor(std::make_unique<Resource>("executor"),nullptr));
     assert(model.LieAdoptDevice(std::make_unique<Resource>("weights"),nullptr));
     model.ngram_=std::make_unique<Resource>("reader");
-    model.reader_=std::make_shared<Resource>("reader-map");
+    model.reader_owned_=new lie_gguf_reader();
     assert(lie_model_root_acquire(&m->runtime->root,nullptr)==LIE_OK);return m;
 }
 int main() {

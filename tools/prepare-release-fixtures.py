@@ -23,6 +23,11 @@ for edit in executor:
     if edit['path'].endswith('engine.cpp'):
         assert engine.count(edit['old'])==1
         engine=engine.replace(edit['old'],edit['new'])
+reader=json.loads((root/'adapters/gufo-state/qwen-model-reader-owned-edits.json').read_text())['edits']
+for edit in reader:
+    if edit['path'].endswith('engine.cpp'):
+        assert engine.count(edit['old'])==1
+        engine=engine.replace(edit['old'],edit['new'])
 parts=[engine[engine.index('static lie_status CloseDeviceModel'):engine.index('Model::Model()')]]
 parts.extend(function(engine,s) for s in ['Model::Model()','bool Model::LieClose(',
     'Model::~Model()','bool Model::LieAdoptDevice(',

@@ -20072,3 +20072,20 @@ sidecar search order or Vision inference behavior is intentionally changed.
 This advances 6.3; Vision Prepare, original-model qualification, provider
 retirement and phase E closure remain open. Validation is recorded in
 [the sidecar receipt](development/validation/refactor-qwen-vision-sidecar-2026-10-17.json).
+
+### Phase E: selected Qwen Model reader ownership (October17)
+
+The GGUF parser, metadata, tensor catalogue and mapped-reader root were already
+C17. The selected Qwen `Model` still held the trunk and predictor readers in
+C++ `shared_ptr` fields and performed their checked close there. It now opens
+both into C17 `lie_gguf_reader` handles and retains C++ facades only as
+borrowed views for the existing tensor and HIP consumers. The model release
+plan closes predictor before trunk; a partial open or failed close retains
+the C17 handle for retry. Other provider and standalone reader owners are
+unchanged. The extracted construction and published-root fixtures pass under
+normal and ASan/UBSan builds, including optional predictor and failed-close
+retry. The selected HIP provider and linked bench/server build; focused CTest
+and masked build-info pass. The outer C++ `Model`, its other resources,
+original-weight behavior and phase-end performance gates remain open. The
+[reader ownership receipt](development/validation/refactor-qwen-model-reader-owner-2026-10-17.json)
+records the exact build and limits.

@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "selected Qwen Model owns trunk/predictor GGUF readers as C17 handles; C++ GgufReader views borrow parsed metadata/tensors without owning mappings",
+  "edits": [
+    {
+      "path": "src/core/gguf_reader.hpp",
+      "old": "  bool LieClose(std::string*);\n  const lie_gguf_reader* LieNative() const noexcept {return lie_reader_;}",
+      "new": "  bool LieClose(std::string*);\n  static std::unique_ptr<GgufReader> LieBorrow(lie_gguf_reader*);\n  const lie_gguf_reader* LieNative() const noexcept {return lie_reader_;}"
+    },
+    {
+      "path": "src/core/gguf_reader.hpp",
+      "old": "  lie_gguf_reader* lie_reader_{nullptr};",
+      "new": "  lie_gguf_reader* lie_reader_{nullptr};\n  bool lie_borrowed_{false};"
+    },
+    {
+      "path": "src/core/gguf_reader.cpp",
+      "old": "bool GgufReader::LieClose(std::string* error) {\n  lie_error detail{};\n  if(lie_gguf_reader_close(&lie_reader_,&detail)==LIE_OK)return true;",
+      "new": "bool GgufReader::LieClose(std::string* error) {\n  if(lie_borrowed_){lie_reader_=nullptr;return true;}\n  lie_error detail{};\n  if(lie_gguf_reader_close(&lie_reader_,&detail)==LIE_OK)return true;"
+    },
+    {
+      "path": "src/core/gguf_reader.cpp",
+      "old": "GgufReader::GgufReader(GgufReader&& other) noexcept\n  :lie_reader_(std::exchange(other.lie_reader_,nullptr)){}",
+      "new": "GgufReader::GgufReader(GgufReader&& other) noexcept\n  :lie_reader_(std::exchange(other.lie_reader_,nullptr)),\n   lie_borrowed_(std::exchange(other.lie_borrowed_,false)){}"
+    },
+    {
+      "path": "src/core/gguf_reader.cpp",
+      "old": "    lie_reader_=std::exchange(other.lie_reader_,nullptr);",
+      "new": "    lie_reader_=std::exchange(other.lie_reader_,nullptr);\n    lie_borrowed_=std::exchange(other.lie_borrowed_,false);"
+    },
+    {
+      "path": "src/core/gguf_reader.cpp",
+      "old": "std::unique_ptr<GgufReader> GgufReader::OpenFile(",
+      "new": "std::unique_ptr<GgufReader> GgufReader::LieBorrow(lie_gguf_reader* reader) {\n  if(!reader)return nullptr;\n  std::unique_ptr<GgufReader> view(new GgufReader());\n  view->lie_reader_=reader;\n  view->lie_borrowed_=true;\n  return view;\n}\nstd::unique_ptr<GgufReader> GgufReader::OpenFile("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include \"lie/resource_slot.h\"",
+      "new": "#include \"lie/resource_slot.h\"\n#include \"lie/gguf_reader.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  std::shared_ptr<core::GgufReader> reader_;\n  std::shared_ptr<core::GgufReader> mtp_reader_;",
+      "new": "  lie_gguf_reader* reader_owned_{};\n  lie_gguf_reader* mtp_reader_owned_{};\n  std::unique_ptr<core::GgufReader> reader_;\n  std::unique_ptr<core::GgufReader> mtp_reader_;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      return lie::release::Step([&](std::string* detail) {\n        for(auto* slot:{&m->mtp_reader_,&m->reader_}) {\n          if(*slot && slot->use_count()>1){if(detail)*detail=\"GGUF reader has live borrowers\";return false;}\n          if(*slot && !(*slot)->LieClose(detail))return false;\n          slot->reset();\n        }\n        return true;\n      },error);",
+      "new": "      return lie::release::Step([&](std::string* detail) {\n        lie_error native_error{};\n        if(lie_gguf_reader_close(&m->mtp_reader_owned_,&native_error)!=LIE_OK) {\n          if(detail)*detail=native_error.message;\n          return false;\n        }\n        m->mtp_reader_.reset();\n        if(lie_gguf_reader_close(&m->reader_owned_,&native_error)!=LIE_OK) {\n          if(detail)*detail=native_error.message;\n          return false;\n        }\n        m->reader_.reset();\n        return true;\n      },error);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      case LIE_QWEN_BUILD_READER:\n        return core::GgufReader::LieOpenFile(ctx.path,&m->reader_,error_msg)\n            ? LIE_OK : LIE_BACKEND_FAILED;",
+      "new": "      case LIE_QWEN_BUILD_READER: {\n        lie_error native_error{};\n        const auto status=lie_gguf_reader_open(ctx.path.c_str(),\n            &m->reader_owned_,&native_error);\n        if(status!=LIE_OK){AssignError(error_msg,native_error.message);return LIE_BACKEND_FAILED;}\n        m->reader_=core::GgufReader::LieBorrow(m->reader_owned_);\n        return LIE_OK;\n      }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        if(!core::GgufReader::LieOpenFile(\n              options.mtp_model_path,&m->mtp_reader_,error_msg))\n          return LIE_BACKEND_FAILED;",
+      "new": "        lie_error native_error{};\n        if(lie_gguf_reader_open(options.mtp_model_path.c_str(),\n              &m->mtp_reader_owned_,&native_error)!=LIE_OK) {\n          AssignError(error_msg,native_error.message);\n          return LIE_BACKEND_FAILED;\n        }\n        m->mtp_reader_=core::GgufReader::LieBorrow(m->mtp_reader_owned_);"
+    }
+  ]
+}

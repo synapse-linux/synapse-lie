@@ -921,8 +921,10 @@ partial parents; failed unmap/close stays visible and checked retirement can
 resume. Open flags, parser/tensor views and numerical dispatch are preserved.
 Decoded Qwen metadata and tensor descriptors now belong to C17, with borrowed
 views retained by the single/split reader. The core shares encoded block
-geometry between Qwen and GLM. The mapped reader/shard tree is also C17-owned; its private C++ facade holds
-one opaque pointer. Original Qwen GGUF configuration validation and the
+geometry between Qwen and GLM. The mapped reader/shard tree is also C17-owned;
+its private C++ facade holds one opaque pointer. The selected Qwen `Model`
+retains trunk and predictor reader handles in C17 and lends nonowning facades
+to unchanged tensor consumers. Original Qwen GGUF configuration validation and the
 48-layer/MTP tensor-role catalogue are owned by C17; the private C++ model
 receives borrowed views. Final model/session ownership and vision construction
 remain open. CPU temporary-file and sanitizer checks are not
@@ -930,8 +932,8 @@ GPU/model qualification.
 The selected Qwen adapter now keeps its target/predictor/projector file
 witnesses and duplicated identity descriptors in one C17 owner. It verifies
 the ordered file set after load and checks size, timestamps, device and inode
-before SSD identity and Vision preparation. The provider still owns its model,
-session and mapped reader lifetimes; this file policy does not qualify inference.
+before SSD identity and Vision preparation. The provider still owns its outer
+model and session lifetimes; this file policy does not qualify inference.
 GLM buffer descriptors, registration/view bookkeeping and retained LIFO list
 retirement are also C17-owned. HIP keeps the existing SDK operations and
 numerical kernels; no device algorithm or default is changed by this extraction.

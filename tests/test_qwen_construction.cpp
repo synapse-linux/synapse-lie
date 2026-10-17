@@ -5,6 +5,7 @@
 #include "lie/checked_release.hpp"
 #include "lie/session_storage.hpp"
 #include "lie/model_root.h"
+#include "lie/gguf_reader.h"
 #include "lie/resource_slot.h"
 #include "lie/qwen_mtp_length.h"
 #include "lie/qwen_model_construction.h"
@@ -40,21 +41,32 @@ struct Resource {
     bool LieCloseResources(std::string *e){return LieClose(e);}
     ~Resource(){assert(!live);}
 };
+struct lie_gguf_reader:Resource {
+    lie_gguf_reader():Resource("mapped-reader"){}
+};
+extern "C" lie_status lie_gguf_reader_open(const char*,lie_gguf_reader** out,lie_error* e) {
+    assert(out&&!*out);*out=new lie_gguf_reader();
+    if(fault=="reader") {if(e)std::snprintf(e->message,sizeof(e->message),"reader");return LIE_BACKEND_FAILED;}
+    return LIE_OK;
+}
+extern "C" lie_status lie_gguf_reader_close(lie_gguf_reader** out,lie_error* e) {
+    if(!out||!*out)return LIE_OK;
+    std::string detail;
+    if(!(*out)->LieClose(&detail)) {
+        if(e)std::snprintf(e->message,sizeof(e->message),"%s",detail.c_str());
+        return LIE_BACKEND_FAILED;
+    }
+    delete *out;*out=nullptr;return LIE_OK;
+}
 namespace gufo::core {
 enum class SessionMode {kAutoregressive,kSpeculative};
 struct Region {int file_descriptor=4;};
-struct GgufReader:Resource {
-    GgufReader():Resource("mapped-reader"){}
-    static bool LieOpenFile(const std::string&,std::shared_ptr<GgufReader>* out,std::string* e) {
-        *out=std::make_shared<GgufReader>();
-        if(fault=="reader"){if(e)*e=fault;return false;}
-        return true;
+struct GgufReader {
+    lie_gguf_reader* source{};
+    static std::unique_ptr<GgufReader> LieBorrow(lie_gguf_reader* source) {
+        auto view=std::make_unique<GgufReader>();view->source=source;return view;
     }
     std::vector<Region> regions{{}};
-    static std::shared_ptr<GgufReader> OpenFile(const std::string&,std::string *e) {
-        if(fault=="reader"){if(e)*e=fault;return nullptr;}
-        return std::make_shared<GgufReader>();
-    }
     const auto& GetMappedRegions()const{return regions;}
 };
 }
@@ -171,7 +183,8 @@ class Session;
 class Model:public std::enable_shared_from_this<Model> {
 public:
     lie_release_plan lie_release_{};ModelOptions options_;
-    std::shared_ptr<GgufReader> reader_,mtp_reader_;
+    lie_gguf_reader* reader_owned_{};lie_gguf_reader* mtp_reader_owned_{};
+    std::unique_ptr<GgufReader> reader_,mtp_reader_;
     std::unique_ptr<ModelWeights> weights_;std::unique_ptr<MtpWeights> mtp_weights_;
     std::unique_ptr<tokenization::QwenTokenizer> tokenizer_;std::unique_ptr<NgramTable> ngram_;
     std::shared_ptr<qwen::vision::Encoder> vision_;
@@ -269,6 +282,17 @@ int main() {
             close_fault.clear();
         }
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&!live_resources&&!scope_depth);
+    }
+    {
+        fault.clear();qfn::ModelOptions options;options.mtp_model_path="fixture-mtp";
+        std::shared_ptr<qfn::Model> model;std::string detail;
+        assert(qfn::Model::LieLoad("fixture",options,&model,&detail));
+        assert(model&&model->reader_owned_&&model->mtp_reader_owned_);
+        assert(model->reader_&&model->mtp_reader_);
+        close_fault="mapped-reader";
+        assert(!model->LieClose(&detail)&&model->reader_owned_);
+        close_fault.clear();assert(model->LieClose(&detail));model.reset();
+        assert(!live_resources&&!scope_depth);
     }
     for(const char *stage:{"native","native_throw"}) {
         fault.clear();lie_model *m=nullptr;assert(open(&m,&e)==LIE_OK&&m);
