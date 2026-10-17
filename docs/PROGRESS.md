@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 17 — E07 selected Qwen fused QKV host route
+
+The selected Qwen attention caller now asks the C17 planner whether the
+existing F16 QKV projection is eligible. The original row threshold, dense
+F16 route, exact tensor/model geometry and projection-readiness rule are
+preserved. The selected source recipe binds that caller after the other source
+rewrites; the format-only source keeps its prior code. Focused normal and
+ASan/UBSan host tests pass in both short and long mask profiles, and the exact
+source recipe passes. An older selected-product build cannot be reused because
+its provider archive receipt detects drift in an adapter header; a fresh
+selected bench/server link is still open. No GPU or model run or performance
+claim follows. [Bounded receipt](development/validation/refactor-e07-qwen-fused-qkv-2026-10-17.json).
+
 ## October 17 — E07 GLM selected and OFF product linkage
 
 The current C17 GLM selection source compiles with gfx1151 HIP numerical

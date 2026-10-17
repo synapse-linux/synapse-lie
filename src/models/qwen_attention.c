@@ -1,6 +1,16 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_attention.h"
 #include <limits.h>
+bool lie_qwen_attention_fused_qkv_select(const lie_qwen_fused_qkv_request *r) {
+    if(!r || r->projections_ready || r->matrix.rows<1024 ||
+       r->matrix.rows>r->max_batch)return false;
+    lie_qwen_dense_route route;
+    if(lie_qwen_dense_route_make(&r->matrix,&route,NULL)!=LIE_OK ||
+       route!=LIE_QWEN_DENSE_Q8_F16)return false;
+    return r->matrix.m==13312 && r->matrix.k==2560 &&
+        r->heads==24 && r->kv_heads==2 && r->head_dim==256 &&
+        r->rotary_dim==64;
+}
 static bool span(uint64_t rows,uint64_t columns,size_t bytes) {
     return !columns||rows<=SIZE_MAX/bytes/columns;
 }

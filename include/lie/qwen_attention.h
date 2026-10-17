@@ -3,6 +3,7 @@
 #define LIE_QWEN_ATTENTION_H
 #include "lie/qwen_launch.h"
 #include "lie/dispatch.h"
+#include "lie/qwen_matrix.h"
 #include <stdbool.h>
 #include <stddef.h>
 #ifdef __cplusplus
@@ -13,6 +14,14 @@ typedef struct {
     uint32_t heads_per_block,first_query_group,mask_capacity;
     bool sparse,late_v,noop;
 } lie_qwen_attention_plan;
+/* Exact host admission for the existing fused F16 QKV projection. This
+ * selects a caller path only; the projection kernel and fallback are unchanged. */
+typedef struct {
+    lie_qwen_dense_request matrix;
+    uint32_t max_batch, heads, kv_heads, head_dim, rotary_dim;
+    bool projections_ready;
+} lie_qwen_fused_qkv_request;
+bool lie_qwen_attention_fused_qkv_select(const lie_qwen_fused_qkv_request *);
 /* Pure existing launch rules. No pointer/device access or numerical policy.
  * Failure leaves the plan unchanged. Prepare retains valid rows==0 no-op. */
 bool lie_qwen_attention_prepare_plan(uint32_t rows,uint32_t stride,

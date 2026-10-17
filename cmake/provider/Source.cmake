@@ -176,6 +176,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # have produced their final signatures. Format-only callers retain the
       # pinned provider type until their independent boundary is qualified.
       list(APPEND manifests qwen-selected-sampler-owned-edits.json)
+      # Apply after all provider source rewrites so the selected executor's
+      # final host predicate binds to the C17 attention planner exactly once.
+      list(APPEND manifests qwen-attention-route-owned-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

@@ -1,0 +1,31 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 selected Qwen fused F16 QKV host route",
+  "source_snapshot_commit": "ccc65296",
+  "scope": "The reached selected Qwen attention caller uses the C17 fused QKV admission while retaining its F16 projection kernel, branch order and generic fallback; format-only Gufo source remains unchanged",
+  "source_sha256": {
+    "adapters/gufo-state/qwen-attention-route-owned-edits.json": "c4803852bda6c9d040a64aec4ce670288cbe1d7d32c2843eb673aeddd28c25f8",
+    "cmake/provider/Source.cmake": "08dac8c121c9b1cde49a21acbae17d72bf0786002fc2016e6bf8862a008f622f",
+    "include/lie/qwen_attention.h": "73d7967f2e6a0791a257b12bb883709d67130542473ff90ee29c499725c9fd81",
+    "src/models/qwen_attention.c": "fafdfa982721f080adb71709e6bca588277f5b39e0f5ffad5991f3fff24620eb",
+    "tests/test_qwen_attention_plan.cpp": "1ae04a610a0151d658a3043e339ac877884dc53d42ec1669e3c88069e6203bdb",
+    "tests/qwen_attention_recipe.cmake": "6f107097a0a0af3cc7388ad1ae2e42f4280217fcc2d8e101c53f2e9ee5ac67d1"
+  },
+  "checks": [
+    {"command": "cmake -DREPOSITORY=$PWD -P tests/qwen_attention_recipe.cmake", "exit_code": 0, "finding": "exact selected source binds C17 fused QKV once; format-only does not"},
+    {"command": "GPU-masked configure/build of normal host test-qwen-attention-plan-0 and -1", "exit_code": 0},
+    {"command": "ctest --test-dir build/ref-e07-qwen-host-20261017 --output-on-failure -R '^qwen-attention-original-launches-[01]$'", "exit_code": 0, "passed": 2},
+    {"command": "GPU-masked configure/build of ASan/UBSan host test-qwen-attention-plan-0 and -1", "exit_code": 0},
+    {"command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build/ref-e07-qwen-host-asan-20261017 --output-on-failure -R '^qwen-attention-original-launches-[01]$'", "exit_code": 0, "passed": 2}
+  ],
+  "retained_failure": {
+    "command": "GPU-masked cmake --build build/ref-e-batch-completion-product-r185-20261017 --target test-qwen-attention-plan-0 test-qwen-attention-plan-1 -j2",
+    "exit_code": 1,
+    "reason": "Existing selected-product build receipt rejects source/archive drift in adapters/gufo_request_sampler.hpp before compilation; a new provider archive and linked product check are pending"
+  },
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": ["Refresh selected Qwen provider archive and link bench/server", "Audit other reached Qwen/GLM host selections", "Qualify original-model launch/parity in E11", "Run historical Q2 curve only at E13"]
+}

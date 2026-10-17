@@ -14,6 +14,28 @@ static bool grid(const lie_qwen_launch_grid& actual,const ref::Launch& old) {
 int main() {
  lie_qwen_attention_plan plan;lie_qwen_indexer_plan index;
  unsigned comparisons=0;
+ for(unsigned rows:{1u,1023u,1024u,2048u})
+  for(unsigned max_batch:{1023u,1024u,2048u})
+   for(unsigned k:{2560u,2561u})for(unsigned m:{13312u,13311u})
+    for(unsigned heads:{24u,23u})for(unsigned kv:{2u,1u})
+     for(bool ready:{false,true})for(bool prefill:{false,true}) {
+      lie_qwen_fused_qkv_request r{{LIE_GGUF_Q8_0,k,m,rows,prefill,2560},
+          max_batch,heads,kv,256,64,ready};
+      lie_qwen_dense_route route{};
+      const bool f16=lie_qwen_dense_route_make(&r.matrix,&route,nullptr)==LIE_OK &&
+          route==LIE_QWEN_DENSE_Q8_F16;
+      const bool original=!ready && rows>=1024 && rows<=max_batch && f16 &&
+          m==13312 && k==2560 && heads==24 && kv==2;
+      CHECK(lie_qwen_attention_fused_qkv_select(&r)==original);
+      ++comparisons;
+     }
+ CHECK(!lie_qwen_attention_fused_qkv_select(nullptr));
+ lie_qwen_fused_qkv_request other{{LIE_GGUF_Q8_0,2560,13312,1024,true,2560},
+     1024,24,2,256,64,false};
+ CHECK(lie_qwen_attention_fused_qkv_select(&other));
+ other.rotary_dim=63;CHECK(!lie_qwen_attention_fused_qkv_select(&other));
+ other.rotary_dim=64;other.matrix.max_half_cols=2559;
+ CHECK(!lie_qwen_attention_fused_qkv_select(&other));
  for(unsigned n:{0u,1u,15u,16u,31u,32u,33u,1024u,2048u,8192u})
   for(unsigned heads:{1u,4u,24u})for(unsigned kv:{1u,2u})for(unsigned d:{64u,128u,256u})
    for(bool prefill:{false,true}) {
