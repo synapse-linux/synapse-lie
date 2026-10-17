@@ -92,26 +92,35 @@ allow the next implementation block after its source/host receipt is checked.
 An open parent remains open while any child or acceptance gate is open.
 
 **Current checkpoint:** E01–E05, E06a, E06b1 and E06b2 are closed with the
-receipts linked below. E06c's selected source/host boundary is implemented
-and checked by its linked receipt; original-model parity is deferred to E11,
-so E06 and E06c parents remain open. E07's reached-dispatch source inventory
-is complete; shared selection ownership and dispatch verification are next.
-E08–E13 have not started as delivery blocks. Phase E and its phase-end
-benchmark remain open. The user handles integration into `develop`; this
-branch does not merge itself.
+receipts linked below. E06c implementation is checked, while its
+original-model acceptance and the E06 parent remain open. E07 has a checked
+inventory and bounded host/link deliveries, but its remaining selections and
+original-model dispatch acceptance remain open. E08–E13 have no completed
+delivery block. Phase E and its phase-end benchmark remain open. The user
+handles integration into `develop`; this branch does not merge itself.
 
 | Block | Checklist | Evidence or next closure condition |
 | --- | --- | --- |
-| E01–E05 | [x] Source/host blocks closed | Linked receipts in the detailed checklist below; original-model acceptance remains in E11. |
-| E06a, E06b1, E06b2 | [x] Source/host blocks closed | Distribution, draft-cycle and MTP-entry receipts below. |
-| E06c implementation | [x] Source/host boundary verified | [Selected-sampler receipt](validation/refactor-qwen-selected-sampler-2026-10-17.json): nine focused normal and sanitizer checks, selected/OFF linked builds; no model run. |
-| E06c acceptance / E06 parent | [ ] Open | Compare original-model grammar/tool/AR/MTP errors, history, RNG and output IDs in E11. |
-| E07 inventory + bounded GLM/Qwen host blocks | [x] Source/host blocks closed | [Reached-dispatch inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md), [GLM pair](validation/refactor-e07-glm-pair-route-2026-10-17.json), [GLM heads](validation/refactor-e07-glm-head-binding-2026-10-17.json), [GLM expert](validation/refactor-e07-glm-expert-binding-2026-10-17.json), [GLM selected/OFF link](validation/refactor-e07-glm-linked-products-2026-10-17.json), [Qwen fused QKV host](validation/refactor-e07-qwen-fused-qkv-2026-10-17.json) and [selected/format-only product link](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json). |
-| E07 remaining selection / acceptance | [ ] In progress | Centralize the other reached host selections; verify source binding, dispatch and OFF/fallback before closing E07. |
+| E01 | [x] Shared C17 core/client | [Client delivery](validation/refactor-client-delivery-2026-10-15.json). |
+| E02 | [x] Selected tokenizer/prompt inputs | [Tokenizer ownership](validation/refactor-tokenizer-owner-2026-10-15.json). |
+| E03 | [x] Request sampling state | [Request state](validation/refactor-qwen-request-sampler-2026-10-17.json). |
+| E04 | [x] Full-row sampling decisions | [Sample cycle](validation/refactor-qwen-sample-cycle-2026-10-17.json). |
+| E05 | [x] Compact distribution decisions | [Compact receipt](validation/refactor-qwen-compact-cycle-2026-10-17.json). |
+| E06a | [x] Dense distribution order | [Distribution-cycle receipt](validation/refactor-qwen-distribution-cycle-2026-10-17.json). |
+| E06b1 | [x] MTP draft cycle | [Draft-cycle receipt](validation/refactor-qwen-draft-cycle-2026-10-17.json). |
+| E06b2 | [x] MTP proposal entry | [MTP entry receipt](validation/refactor-qwen-mtp-entry-2026-10-17.json). |
+| E06c implementation | [x] Selected sampler source/host boundary | [Selected-sampler receipt](validation/refactor-qwen-selected-sampler-2026-10-17.json): focused normal/sanitizer and selected/OFF linked checks; no model run. |
+| E06c acceptance; E06 parent | [ ] Open | In E11, compare original-model grammar/tool/AR/MTP errors, history, RNG and output IDs; then record acceptance. |
+| E07 inventory | [x] Reached tensor/variant/launcher map | [Source inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md). |
+| E07 GLM host selections | [x] Three bounded deliveries | [Pair route](validation/refactor-e07-glm-pair-route-2026-10-17.json), [head binding](validation/refactor-e07-glm-head-binding-2026-10-17.json), [expert binding](validation/refactor-e07-glm-expert-binding-2026-10-17.json). |
+| E07 GLM product link | [x] Selected/OFF bench and server | [Linked products](validation/refactor-e07-glm-linked-products-2026-10-17.json). |
+| E07 Qwen fused QKV host | [x] One bounded delivery | [Host/source receipt](validation/refactor-e07-qwen-fused-qkv-2026-10-17.json). |
+| E07 Qwen product link | [x] Selected/format-only bench and server | [Linked products](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json). |
+| E07 remaining selections; E07 parent | [ ] In progress | Centralize other reached host selections, check source binding and OFF/fallback, then qualify original-model dispatch in E11. |
 | E08 | [ ] Not started | Model load, ownership transfer, retry and close; lifecycle receipt. |
 | E09 | [ ] Not started | Shared session/decode, KV, commit/rollback and cancellation; lifecycle receipt. |
 | E10 | [ ] Not started | Vision image preparation, encoder/state and restore/fault evidence. |
-| E11 | [ ] Not started | Coordinated original-model acceptance and deferred E06c parity. |
+| E11 | [ ] Not started | Coordinated original-model acceptance and deferred E06c/E07 acceptance. |
 | E12 | [ ] Not started | Retire only qualified provider dependencies; product and ABI receipt. |
 | E13 | [ ] Not started | Historical 2/4/6/8K Q2 PP/TG comparison after E06–E12, then hand branch to user for integration. |
 
