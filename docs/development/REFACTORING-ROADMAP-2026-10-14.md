@@ -957,6 +957,11 @@ focused checks, original-model qualification and merge status remain distinct.
   and a failed close retains the same holder. This removes adapter ownership
   of the holder, not the provider `Model` implementation or forward methods.
   Original-model and GPU fault evidence remain required for 6.2.
+  The selected published sequence now also places its provider Session holder
+  in a C17 slot before construction. It borrows `Session*` during use and
+  closes the slot before returning the model-root loan; partial construction
+  and failed close retain the same holder. This does not retire the upstream
+  Session methods or finish active-request/forward orchestration.
   Selected Qwen isolated-batch admission now delegates the 1..8 peer
   independence/model rule and the unmutated-peer retry versus mutated-peer
   invalidation rule to C17. The existing C++ path still builds active requests

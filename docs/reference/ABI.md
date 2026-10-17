@@ -36,6 +36,12 @@ pointer. Last-loan close retires the preparation owner before the slot closes
 and destroys the model; a failed close retains the holder for retry. This does
 not move numerical forward or the `Model` type into C17, and the format-only
 composition retains its prior holder.
+The selected published sequence likewise owns its provider Session holder in
+a C17 resource slot before session construction. It borrows `Session*` while
+live; checked slot close precedes release of the sequence's model-root loan.
+A partially published session and a failed close retain the same holder for
+retry. This does not change the public executor ABI or numerical session
+methods; the format-only composition keeps its prior holder.
 
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass

@@ -265,9 +265,34 @@ static int32_t qwen_model_eos_token(const void *context) noexcept {
 }
 #endif
 struct lie_vision_prompt { std::shared_ptr<Runtime> runtime;std::shared_ptr<const gufo::models::qwen::vision::Prompt> prompt; };
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+static lie_status close_selected_session(void *object,void *,lie_error *e) noexcept {
+    auto *holder=static_cast<std::unique_ptr<qfn::Session> *>(object);
+    if(!*holder)return LIE_OK;
+    try {
+        std::string detail;
+        if((*holder)->LieClose(&detail))return LIE_OK;
+        if(e)std::snprintf(e->message,sizeof(e->message),"%s",detail.c_str());
+    } catch(const std::exception& ex) {
+        if(e)std::snprintf(e->message,sizeof(e->message),"%s",ex.what());
+    } catch(...) {
+        if(e)std::snprintf(e->message,sizeof(e->message),"Unknown sequence close exception");
+    }
+    return LIE_BACKEND_FAILED;
+}
+static void destroy_selected_session(void *object,void *) noexcept {
+    delete static_cast<std::unique_ptr<qfn::Session> *>(object);
+}
+#endif
 struct lie_sequence {
     std::shared_ptr<Runtime> runtime;
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+    lie_resource_slot session_owner{};
+    std::unique_ptr<qfn::Session> *session_holder{};
+    qfn::Session *session{};
+#else
     std::unique_ptr<qfn::Session> session;
+#endif
     gufo::sampling::SamplerState sampler;
     std::atomic<bool> cancelled{false};
     bool stopped{false}, sampling_started{false}, live_configuring{false};
@@ -278,14 +303,44 @@ struct lie_sequence {
     std::array<unsigned char,32> prefill_scope{};
     lie_steering_policy *steering{};
     lie_qwen_preparation_sequence preparation{};
-    ~lie_sequence(){if(steering)lie_steering_policy_release(&steering);}
+    lie_sequence(){
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+        lie_error slot_error{};
+        if(lie_resource_slot_init(&session_owner,close_selected_session,
+                destroy_selected_session,nullptr,&slot_error)!=LIE_OK)
+            throw std::logic_error(slot_error.message);
+#endif
+    }
+    ~lie_sequence(){
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+        lie_error slot_error{};
+        if(lie_resource_slot_release(&session_owner,&slot_error)!=LIE_OK){
+            std::fprintf(stderr,"%s\n",slot_error.message);std::abort();
+        }
+#endif
+        if(steering)lie_steering_policy_release(&steering);
+    }
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+    lie_status PrepareSessionHolder(lie_error *e) {
+        if(session_holder)return LIE_OK;
+        auto holder=std::make_unique<std::unique_ptr<qfn::Session>>();
+        const auto status=lie_resource_slot_adopt(&session_owner,holder.get(),e);
+        if(status!=LIE_OK)return status;
+        session_holder=holder.release();
+        return LIE_OK;
+    }
+#endif
 };
 namespace {
 class SequenceTerminalScope {
     std::array<lie_gufo::TerminalSlot,LIE_DECODE_MAX_ROWS> slots_{};
     static const lie_gufo::TerminalSlot *prepare(decltype(slots_)& slots,
         lie_sequence *const *rows,size_t n) noexcept {
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+        for(size_t i=0;i<n;++i)slots[i]={rows[i]->session,&rows[i]->terminal_token};
+#else
         for(size_t i=0;i<n;++i)slots[i]={rows[i]->session.get(),&rows[i]->terminal_token};
+#endif
         return slots.data();
     }
     lie_gufo::TerminalScope scope_;
@@ -878,15 +933,32 @@ extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_
         auto root_status=lie_model_root_acquire(&m->runtime->root,e);
         if(root_status!=LIE_OK)return root_status;
         auto* retained=result.release();*out=retained;
+#if LIE_QWEN_Q2_OPTIMIZED
+        const auto session_holder_status=retained->PrepareSessionHolder(e);
+        if(session_holder_status!=LIE_OK){
+            set_root_failed(m->runtime.get(),true);return session_holder_status;
+        }
+#endif
         if(!m->runtime->model->LieCreateSession(
             m->runtime->model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive,
-            m->runtime->model->MaxContext(),&retained->session,&message
+            m->runtime->model->MaxContext(),
+#if LIE_QWEN_Q2_OPTIMIZED
+            retained->session_holder,&message
+#else
+            &retained->session,&message
+#endif
 #if LIE_QWEN_Q2_OPTIMIZED
             ,true // This sequence already holds the C17 model-root loan.
 #endif
             )) {
+#if LIE_QWEN_Q2_OPTIMIZED
+            retained->session=retained->session_holder->get();
+#endif
             set_root_failed(m->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,message.c_str());
         }
+#if LIE_QWEN_Q2_OPTIMIZED
+        retained->session=retained->session_holder->get();
+#endif
 #else
         result->session=m->runtime->model->CreateSession(m->runtime->model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive,
             m->runtime->model->MaxContext(),&message);
@@ -906,8 +978,16 @@ extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_
 #ifdef LIE_GUFO_CONSTRUCTION_OWNERS
         return LIE_OK;
     } catch(const std::exception& ex) {
+#if LIE_QWEN_Q2_OPTIMIZED
+        if(*out&&(*out)->session_holder)
+            (*out)->session=(*out)->session_holder->get();
+#endif
         set_root_failed(m->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,ex.what());
     } catch(...) {
+#if LIE_QWEN_Q2_OPTIMIZED
+        if(*out&&(*out)->session_holder)
+            (*out)->session=(*out)->session_holder->get();
+#endif
         set_root_failed(m->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,"unknown session creation exception");
     }
 #else
@@ -1305,6 +1385,11 @@ extern "C" lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
     status=close_preparation(*s,e);
     if(status!=LIE_OK){set_root_failed((*s)->runtime.get(),true);return status;}
 #ifdef LIE_GUFO_CHECKED_ROOTS
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+    status=lie_resource_slot_release(&(*s)->session_owner,e);
+    if(status!=LIE_OK){set_root_failed((*s)->runtime.get(),true);return status;}
+    (*s)->session_holder=nullptr;(*s)->session=nullptr;
+#else
     try {
         std::string detail;
         if((*s)->session&&!(*s)->session->LieClose(&detail)) {
@@ -1316,6 +1401,7 @@ extern "C" lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
     } catch(...) {
         set_root_failed((*s)->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,"Unknown sequence close exception");
     }
+#endif
 #endif
     status=lie_model_root_release(&(*s)->runtime->root,e);if(status!=LIE_OK)return status;
     delete *s; *s = nullptr; return LIE_OK;
@@ -1482,7 +1568,11 @@ extern "C" lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,li
             if(!s->sampling_started){auto ids=s->session->Tokens();
                 std::vector<gufo::sampling::TokenId> history(ids.begin(),ids.end());
                 s->sampler.ResetHistory(history);s->sampling_started=true;s->live_configuring=false;}
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+            map[active]=i;requests[active]={s->session,1,&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
+#else
             map[active]=i;requests[active]={s->session.get(),1,&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
+#endif
         }
         std::string message;
         if(active==1){auto &q=requests[0];
@@ -1535,7 +1625,11 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
                 std::vector<gufo::sampling::TokenId> history(ids.begin(),ids.end());
                 s->sampler.ResetHistory(history);s->sampling_started=true;s->live_configuring=false;}
             before[active]=s->session->Statistics();
+#if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
+            map[active]=i;requests[active]={s->session,limits[i],&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
+#else
             map[active]=i;requests[active]={s->session.get(),limits[i],&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
+#endif
         }
         std::string message;
         if(active==1){auto &q=requests[0];

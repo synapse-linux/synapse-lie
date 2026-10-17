@@ -235,6 +235,8 @@ struct lie_qwen_preparation {};
 static void lie_qwen_preparation_destroy(lie_qwen_preparation *) {}
 static lie_status close_selected_model(void *,void *,lie_error *) noexcept;
 static void destroy_selected_model(void *,void *) noexcept;
+static lie_status close_selected_session(void *,void *,lie_error *) noexcept;
+static void destroy_selected_session(void *,void *) noexcept;
 struct Runtime {
     lie_model_root root{};
     lie_qwen_preparation *preparation{};
@@ -259,8 +261,24 @@ struct Runtime {
 };
 struct lie_model {std::shared_ptr<Runtime> runtime;};
 struct lie_sequence {
-    std::shared_ptr<Runtime> runtime;std::unique_ptr<qfn::Session> session;lie_steering_policy *steering=nullptr;
-    ~lie_sequence(){if(steering)lie_steering_policy_release(&steering);}
+    std::shared_ptr<Runtime> runtime;
+    lie_resource_slot session_owner{};
+    std::unique_ptr<qfn::Session> *session_holder{};
+    qfn::Session *session{};
+    lie_steering_policy *steering=nullptr;
+    lie_sequence(){assert(lie_resource_slot_init(&session_owner,close_selected_session,
+        destroy_selected_session,nullptr,nullptr)==LIE_OK);}
+    lie_status PrepareSessionHolder(lie_error *e){
+        if(session_holder)return LIE_OK;
+        auto holder=std::make_unique<std::unique_ptr<qfn::Session>>();
+        const auto status=lie_resource_slot_adopt(&session_owner,holder.get(),e);
+        if(status==LIE_OK)session_holder=holder.release();
+        return status;
+    }
+    ~lie_sequence(){
+        assert(lie_resource_slot_release(&session_owner,nullptr)==LIE_OK);
+        if(steering)lie_steering_policy_release(&steering);
+    }
 };
 namespace lie_gufo {
 struct MatrixObservationScope {

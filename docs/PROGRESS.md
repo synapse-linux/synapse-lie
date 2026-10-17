@@ -20183,3 +20183,16 @@ performance qualification remain pending. The pinned HIP provider and linked
 bench/server build with masked GPU visibility; four focused C17/actual-source
 tests pass normally and under ASan/UBSan. See the
 [outer-model holder receipt](development/validation/refactor-qwen-outer-model-holder-2026-10-17.json).
+
+### Phase E: selected Qwen published-session holder (October17)
+
+The optimized adapter now gives each published sequence a C17 resource slot
+before provider Session construction. A partially published native Session
+stays in that slot after a failed create; live adapter calls borrow `Session*`.
+Sequence retirement closes preparation and the Session slot before releasing
+the C17 model-root loan. A failed Session close retains its holder and loan for
+retry. The numerical Session methods and the format-only holder are unchanged.
+Actual-source construction and retirement fixtures pass normally and under
+ASan/UBSan; the pinned HIP provider and linked bench/server also pass with GPU
+masked. Original-model and GPU fault qualification remain pending. See the
+[session-holder receipt](development/validation/refactor-qwen-adapter-session-holder-2026-10-17.json).

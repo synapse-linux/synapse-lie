@@ -66,3 +66,11 @@ borrows model reader/staging resources, then asks the slot to close and destroy
 the model. A failed close keeps the same holder attached for retry. The
 format-only composition retains its existing ownership. This is a lifetime
 transfer; the upstream `Model` methods and numerical forward still exist.
+
+October 17 selected sequence holder: before `LieCreateSession`, the published
+sequence adopts an empty `unique_ptr<Session>` holder into a C17 resource slot.
+The adapter borrows `Session*` for its unchanged methods. Checked slot close
+and destruction happen after preparation close but before returning the
+sequence's C17 model-root loan. A partial construction or failed close keeps
+the holder attached for retry. This transfers holder lifetime, not provider
+Session methods, sampling or numerical forward.

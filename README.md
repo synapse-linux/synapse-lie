@@ -36,6 +36,9 @@ model-root loan; standalone Gufo sessions keep their own `shared_ptr` pin.
 The selected adapter's outer-model holder is also owned by a C17 resource
 slot before load; the adapter borrows `Model*`, retires reactive preparation
 before model close and retains failed closes for retry.
+Its published sequence now similarly lends a slot-owned session holder to
+construction and borrows `Session*` until checked close, before returning the
+model-root loan. A partial session stays attached when construction fails.
 This does not retire the provider Model or Session classes.
 The selected vision image path uses C17 for PNG/JPEG RGB8 decoding, EXIF
 orientation, and image-aware Qwen prompt rendering with image offsets and a
