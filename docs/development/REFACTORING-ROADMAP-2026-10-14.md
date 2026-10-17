@@ -91,10 +91,10 @@ qualification is explicitly deferred to E11, keep the parent unchecked but
 allow the next implementation block after its source/host receipt is checked.
 An open parent remains open while any child or acceptance gate is open.
 
-**Active block:** E07.QA2, remaining Qwen attention/indexer host choices. The
-bounded E07.QA1 sparse-admission predicate is closed with its source/host
-receipt; other reached admission or indexer decisions still need an audit.
-The E07 parent remains open. Complete QA2 before starting HC/recurrent.
+**Active block:** E07.QR, Qwen HC/recurrent host choices. E07.QA2 closed with
+the [attention/indexer remainder audit](E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md):
+the remaining allocation and graph/session decisions belong to E08/E09. The
+E07 parent remains open. Complete QR before starting remaining GLM dispatch.
 The user handles the merge into `develop`; no merge is part of this checklist.
 
 **Current checkpoint:** E01–E05, E06a, E06b1 and E06b2 are closed with the
@@ -130,7 +130,7 @@ itself.
 | E07 Qwen `MoeExperts` host | [x] Route, tile and epilogue choices | [MoeExperts receipt](validation/refactor-e07-qwen-moe-host-2026-10-17.json): 22,176 original-predicate host cases, normal/ASan/UBSan and selected/format-only linked products; no model run. |
 | E07 Qwen attention mask/dispatch host | [x] Bounded selected decision | [Attention host receipt](validation/refactor-e07-qwen-attention-host-2026-10-17.json): sparse-mask bounds and WMMA/scalar selection, 1,120 original-predicate cases per launch variant, normal/sanitizer and selected/format-only links; no model run. |
 | E07 Qwen sparse admission | [x] AR, isolated MTP, batch MTP and decode-batch predicate | [Sparse admission receipt](validation/refactor-e07-qwen-sparse-admission-2026-10-17.json): exact caller arithmetic and ratio guards, 1,920 differential assertions, normal/ASan/UBSan, selected/format-only provider and bench/server links; no model run. |
-| E07 Qwen remaining attention/indexer host | [ ] Next audit | Audit the other reached indexer/attention choices. Move only duplicated host policy; if a decision belongs to session/KV ownership, record it under E09 rather than changing its algorithm here. Receipt each moved boundary. |
+| E07 Qwen remaining attention/indexer host | [x] Reached-source audit | [Remainder audit](E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md): no further duplicated reached E07 host choice; resource and graph/session decisions assigned to E08/E09. E11 original-model qualification stays open. |
 | E07 Qwen HC/recurrent host | [ ] Open | Audit remaining HC and recurrent branch choices and state lifetimes; transfer only shared host policy with focused checks and a receipt. |
 | E07 GLM remaining host dispatch | [ ] Open | Audit session-local KDA, HC, DSA and routed special cases against the existing C17 planners; transfer only duplicated reached policy, preserving fallback and errors. |
 | E07 consolidated source/OFF check | [ ] Open | Verify all reached source bindings, focused dispatch cases, selected and format-only/OFF bench/server links; record a consolidated receipt. Existing bounded link receipts do not close this row. |
@@ -150,9 +150,9 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
 - [x] E07.QA1: sparse-admission host/source slice, normal and sanitizer tests,
   selected/format-only bench/server links and the
   [receipt](validation/refactor-e07-qwen-sparse-admission-2026-10-17.json).
-- [ ] E07.QA2: audit the remaining Qwen attention/indexer choices; receipt
-  each actual move, or record why a decision stays in E09 or the numerical
-  leaf. Do not change masks, tail, split or launch order.
+- [x] E07.QA2: [audit](E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md)
+  the remaining Qwen attention/indexer choices; resource and graph/session
+  decisions are tracked in E08/E09. No mask, tail, split or launch-order change.
 - [ ] E07.QR: audit and receipt reached Qwen HC/recurrent host choices.
 - [ ] E07.G: audit and receipt remaining GLM KDA/HC/DSA/routed host choices.
 - [ ] E07.V: run one consolidated selected/OFF source, dispatch and linked
@@ -292,10 +292,11 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       arithmetic widths. Normal and ASan/UBSan predicate comparisons,
       selected/format-only source checks and linked bench/server products are
       recorded in the [QA1 receipt](validation/refactor-e07-qwen-sparse-admission-2026-10-17.json).
-    - [ ] Audit other reached Qwen attention and indexer admission choices
-      still private to the selected executor; centralize one bounded host
-      decision at a time. Preserve masks, tail, split, numerical precision,
-      launch order and fallback; record a source/host receipt for each move.
+    - [x] Audit other reached Qwen attention and indexer admission choices.
+      The [remainder audit](E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md)
+      finds no additional duplicated E07 host choice; capacity/allocation
+      and graph/session decisions stay open in E08/E09. Masks, tail, split,
+      numerical precision, launch order and fallback are unchanged.
     - [ ] Audit reached Qwen HC and recurrent branch choices still private
       to the selected executor. Preserve state/scratch lifetime, numerical
       precision, reduction, launch order and fallback; record a bounded
@@ -377,8 +378,8 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.QA2 remaining Qwen attention/indexer host audit.**
-Receipt any further moved boundary before starting HC/recurrent. E06 and E06c
+**Next serial block: E07.QR Qwen HC/recurrent host choices.** Receipt each
+bounded source/host move before starting remaining GLM dispatch. E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and
 phase-end checks in E11/E13. Do not start phase F or the phase-end GPU

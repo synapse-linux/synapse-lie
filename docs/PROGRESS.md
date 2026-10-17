@@ -2,6 +2,17 @@
 
 # Development progress
 
+## October 17 — E07 Qwen attention/indexer remainder audit
+
+The [reached-source audit](development/E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md)
+found no additional duplicated attention/indexer host selection within E07
+after the sparse-admission correction. C17 already owns the reached mask,
+attention and indexer launch plans. Remaining raw-row capacity, scratch and
+graph/pooling decisions depend on model resources or live session state; they
+are tracked under E08/E09. No code or numerical order changed for this audit.
+E07 remains open for HC/recurrent and GLM dispatch, consolidated checks and
+E11 original-model acceptance.
+
 ## October 17 — E07 selected Qwen sparse-admission host policy
 
 The selected AR, isolated MTP, batch MTP and decode-batch attention callers now use one C17
