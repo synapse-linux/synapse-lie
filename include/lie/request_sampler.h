@@ -26,7 +26,8 @@ typedef enum {
   LIE_REQUEST_SAMPLER_MASK_VOCAB,
   LIE_REQUEST_SAMPLER_MASK_LEAF,
   LIE_REQUEST_SAMPLER_COMPACT_SIZE,
-  LIE_REQUEST_SAMPLER_COMPACT_LEAF
+  LIE_REQUEST_SAMPLER_COMPACT_LEAF,
+  LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF
 } lie_request_sampler_domain;
 typedef struct {
   lie_request_sampler_domain domain;
@@ -106,6 +107,23 @@ lie_request_sampler_result lie_request_sampler_compact_cycle(
     const uint32_t *ids, size_t id_count,
     lie_request_sampler_compact_mask_leaf,
     lie_request_sampler_compact_rank_leaf, void *context);
+/* Selected dense Distribution order, including the constrained greedy
+ * singleton. Leaves preserve provider validation/mask/numerical behavior and
+ * may report exceptions without crossing the C ABI. The C17 request policy
+ * selects their sequence; no draw or request state mutation occurs here. */
+typedef bool (*lie_request_sampler_distribution_validate_leaf)(void *);
+typedef bool (*lie_request_sampler_distribution_mask_leaf)(void *,
+    const float *logits, size_t count, const float **prepared);
+typedef bool (*lie_request_sampler_distribution_greedy_leaf)(void *,
+    const float *logits, size_t count);
+typedef bool (*lie_request_sampler_distribution_rank_leaf)(void *,
+    const float *prepared, size_t count, bool was_masked);
+lie_request_sampler_result lie_request_sampler_distribution_cycle(
+    const lie_request_sampler *, const float *logits, size_t count,
+    lie_request_sampler_distribution_validate_leaf,
+    lie_request_sampler_distribution_mask_leaf,
+    lie_request_sampler_distribution_greedy_leaf,
+    lie_request_sampler_distribution_rank_leaf, void *context);
 /* Verify a prevalidated MTP proposal against a borrowed target distribution.
  * The request owner supplies its RNG to the existing C17 numerical verifier.
  * On refusal the underlying verifier preserves RNG, token and acceptance. */

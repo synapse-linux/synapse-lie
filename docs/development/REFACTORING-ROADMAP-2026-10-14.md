@@ -53,19 +53,19 @@ model executor. Qwen on Strix Halo and GLM must then consume the same core
 contracts; provider-only cleanup does not complete a core phase. The user
 integrates this feature branch into `develop` only at a completed phase boundary.
 
-## Delivery status — October 15, 2026
+## Delivery status — October 17, 2026
 
 There are two existing classifications. Do not add their counts or reset a
 completed package when an architectural acceptance gate remains open.
 
 | Original package | Recorded status | Boundary |
 | --- | --- | --- |
-| A — Actuator discovery | Complete | Discovery correction and API/management separation. |
-| B — shared configuration | Complete | C17 profile loader and normalized startup settings in bench/server. |
-| C — tool history and queue timing | Complete | Exact argument spans and the shared core queue metric. |
-| D — HTTP/core boundary slice | Complete within its recorded scope | Shared request state, event-loan policy, borrowed HTTP views and resolved GLM matrix catalog; 20/20 normal and sanitizer checks. This did not close every architectural gate below. |
-| E — model integration | Partial | GLM original-weight C1 and HTTP functional witness passed. Broader parity and model feature gates remain; the CUDA merge belongs to the user. |
-| F — optional switching, compaction, NPU | Deferred by owner until E is complete | These future features do not authorize interrupting the core refactoring or changing another owner's source. |
+| A — Actuator discovery | [x] Complete | Discovery correction and API/management separation. |
+| B — shared configuration | [x] Complete | C17 profile loader and normalized startup settings in bench/server. |
+| C — tool history and queue timing | [x] Complete | Exact argument spans and the shared core queue metric. |
+| D — HTTP/core boundary slice | [x] Complete within its recorded scope | Shared request state, event-loan policy, borrowed HTTP views and resolved GLM matrix catalog; 20/20 normal and sanitizer checks. This did not close every architectural gate below. |
+| E — model integration | [ ] Partial | GLM original-weight C1 and HTTP functional witness passed. Broader parity and model feature gates remain; the CUDA merge belongs to the user. |
+| F — optional switching, compaction, NPU | [ ] Deferred by owner until E is complete | These future features do not authorize interrupting the core refactoring or changing another owner's source. |
 
 Thus **A–D remain complete; E is partial; F is open**. The
 [phase-D checkpoint](../../evidence/phase-d-completion-20261014/checkpoint-review.json)
@@ -101,6 +101,16 @@ gate table and sections below.
   provider decision facade, preserve grammar/tool history, ranked/compact
   probabilities, residual RNG, exact errors and original output IDs. E05 is a
   prerequisite, not completion of this gate.
+  - [x] **E06a — Reached dense distribution order:** C17 routes validation,
+    constraint mask, constrained greedy singleton and ranked numerical leaf.
+    Host/sanitizer, source-bound HIP and linked bench/server checks pass; see
+    the [distribution-cycle receipt](validation/refactor-qwen-distribution-cycle-2026-10-17.json).
+  - [ ] **E06b — Residual and other reached sampling decisions:** move the
+    remaining request-local decisions without changing target/q arithmetic,
+    RNG draw count, stop, correction or rollback order.
+  - [ ] **E06c — Facade retirement and parity:** remove the selected provider
+    decision facade only after full supported grammar/tool/MTP paths have
+    matching errors, history, RNG and output IDs in original-model evidence.
 - [ ] **E07 — Engine selection and numerical leaves:** reconcile tensor type,
   selected variant and reached launcher for Qwen and GLM; own the remaining
   5a.2 HIP/CUDA dispatches without changing algorithms, precision or reduction.
@@ -123,6 +133,12 @@ gate table and sections below.
   `synapse-lie-bench` reference and feature checks after implementation is
   complete; record PP/TG and any regression. The user owns the merge to
   `develop` after acceptance.
+
+**Next serial block: E06b.** E01–E05 and E06a are closed only within the
+bounded source/host claims above. E06 as a whole and E07–E13 remain open. A
+checked block needs its linked receipt; a successful build or CPU fixture does
+not substitute for the original-model and phase-end checks in E11/E13. Do not
+start phase F or the phase-end GPU benchmark while E is incomplete.
 
 The eleven architectural gates below are broader than those packages. **Gates1/2/3/4/5
 are merged and accepted within their recorded scope; four gates remain partial

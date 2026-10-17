@@ -43,6 +43,95 @@ static bool compact_rank(void *context, const float *row, size_t count,
   f->seen_first = row[0];
   return !f->fail_rank;
 }
+typedef struct {
+  char events[5];
+  size_t length;
+  const float *masked;
+  char fail_event;
+  bool was_masked;
+  float seen_first;
+} distribution_fixture;
+static void distribution_event(distribution_fixture *f, char event) {
+  assert(f->length < sizeof(f->events) - 1);
+  f->events[f->length++] = event;
+  f->events[f->length] = '\0';
+}
+static bool distribution_validate(void *context) {
+  distribution_fixture *f = context;
+  distribution_event(f, 'V');
+  return f->fail_event != 'V';
+}
+static bool distribution_mask(void *context, const float *row, size_t count,
+                              const float **prepared) {
+  distribution_fixture *f = context;
+  distribution_event(f, 'M');
+  assert(row && count == 2);
+  *prepared = f->masked;
+  return f->fail_event != 'M';
+}
+static bool distribution_greedy(void *context, const float *row, size_t count) {
+  distribution_fixture *f = context;
+  distribution_event(f, 'G');
+  assert(row && count == 2);
+  return f->fail_event != 'G';
+}
+static bool distribution_rank(void *context, const float *row, size_t count,
+                              bool was_masked) {
+  distribution_fixture *f = context;
+  distribution_event(f, 'R');
+  assert(row && count == 2);
+  f->was_masked = was_masked;
+  f->seen_first = row[0];
+  return f->fail_event != 'R';
+}
+static void distribution_cycle_cases(void) {
+  lie_sampling_policy policy;
+  lie_sampling_policy_init(&policy);
+  policy.temperature = 0;
+  lie_request_sampler *state = NULL;
+  assert(lie_request_sampler_create(&policy, NULL, 0, NULL, 0,
+      NULL, NULL, NULL, 0, 93, &state).domain == LIE_REQUEST_SAMPLER_OK);
+  const float row[] = {3, 1}, masked[] = {8, -INFINITY};
+  distribution_fixture f = {.masked = masked};
+  assert(lie_request_sampler_distribution_cycle(state, row, 2,
+      distribution_validate, distribution_mask, distribution_greedy,
+      distribution_rank, &f).domain == LIE_REQUEST_SAMPLER_OK);
+  assert(f.length == 2 && f.events[0] == 'V' && f.events[1] == 'G');
+  f.length = 0; f.fail_event = 'V';
+  assert(lie_request_sampler_distribution_cycle(state, row, 2,
+      distribution_validate, distribution_mask, distribution_greedy,
+      distribution_rank, &f).domain == LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF);
+  assert(f.length == 1 && f.events[0] == 'V');
+  lie_request_sampler_destroy(state);
+  policy.temperature = 1;
+  assert(lie_request_sampler_create(&policy, NULL, 0, NULL, 0,
+      NULL, NULL, NULL, 0, 93, &state).domain == LIE_REQUEST_SAMPLER_OK);
+  f.length = 0; f.fail_event = 0;
+  assert(lie_request_sampler_distribution_cycle(state, row, 2,
+      distribution_validate, distribution_mask, distribution_greedy,
+      distribution_rank, &f).domain == LIE_REQUEST_SAMPLER_OK);
+  assert(f.length == 2 && f.events[0] == 'M' && f.events[1] == 'R' &&
+      f.was_masked && f.seen_first == 8);
+  f.length = 0; f.fail_event = 'M';
+  assert(lie_request_sampler_distribution_cycle(state, row, 2,
+      distribution_validate, distribution_mask, distribution_greedy,
+      distribution_rank, &f).domain == LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF);
+  assert(f.length == 1 && f.events[0] == 'M');
+  f.length = 0; f.fail_event = 'R';
+  assert(lie_request_sampler_distribution_cycle(state, row, 2,
+      distribution_validate, distribution_mask, distribution_greedy,
+      distribution_rank, &f).domain == LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF);
+  assert(f.length == 2 && f.events[0] == 'M' && f.events[1] == 'R');
+  f.length = 0;
+  f.fail_event = 0;
+  assert(lie_request_sampler_distribution_cycle(state, row, 2,
+      distribution_validate, NULL, NULL,
+      distribution_rank, &f).domain == LIE_REQUEST_SAMPLER_OK);
+  assert(f.length == 2 && f.events[0] == 'V' && f.events[1] == 'R' &&
+      !f.was_masked && f.seen_first == 3 &&
+      lie_request_sampler_draw(state)->rng == 93);
+  lie_request_sampler_destroy(state);
+}
 static void sample_cycle_cases(void) {
   lie_sampling_policy policy;
   lie_sampling_policy_init(&policy);
@@ -144,6 +233,7 @@ static void grammar_fixture(lie_grammar_program **program,
 }
 int main(void) {
   sample_cycle_cases();
+  distribution_cycle_cases();
   lie_sampling_policy policy;
   lie_sampling_policy_init(&policy);
   policy.repeat_last_n = 4;

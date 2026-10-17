@@ -2,6 +2,18 @@
 
 # Development progress
 
+## October 17 — selected Qwen dense distribution order in C17
+
+The reached `SamplerState::Distribution` path now asks its C17 request owner
+to order configuration validation, grammar masking, the constrained greedy
+singleton and the unchanged dense numerical leaf. The provider continues to
+lend its mask, state copy and numerical implementation; C17 consumes no RNG
+in this operation. Host and ASan/UBSan controller tests pass. Source-bound HIP
+and linked-product results are retained in the
+[validation receipt](development/validation/refactor-qwen-distribution-cycle-2026-10-17.json).
+This is E06a only: residual decisions, provider facade retirement,
+original-model output and performance qualification remain open.
+
 ## October 17 — selected Qwen compact distribution order in C17
 
 The selected compact-token distribution now asks the C17 request owner to

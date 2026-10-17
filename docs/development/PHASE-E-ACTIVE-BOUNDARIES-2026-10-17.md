@@ -131,6 +131,15 @@ is not numerical or Session retirement. Host and sanitizer callback/error/RNG
 checks pass; source-bound and linked-client checks are in the validation
 receipt. Original-model parity remains open.
 
+The following dense-distribution block moves the order used by reached
+speculative verification to the C17 request owner. In the constrained greedy
+case C17 validates before borrowing the original singleton leaf; in the
+constrained random case it borrows the masked row before the unchanged
+unconstrained distribution; in the plain case it validates before ranking.
+The provider still holds mask and numerical implementations, and the C17
+controller draws no RNG. E06 residual/facade retirement and model parity are
+separate checklist items.
+
 The reached MTP proposal-verification draw next uses the same request owner's
 RNG. The existing C17 verifier still decides acceptance and residual correction;
 the provider retains proposal validation order and target-distribution creation.

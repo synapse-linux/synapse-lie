@@ -115,7 +115,21 @@ int main() {
   const auto constrained_expected = constrained.Distribution(report_row).Sample(&constrained_rng);
   assert(constrained.Sample(report_row) == constrained_expected &&
          constrained.rng_state() == constrained_rng);
+  auto greedy_constraint_config = constrained_config;
+  greedy_constraint_config.temperature = 0;
+  SamplerState greedy_constraint(greedy_constraint_config,
+                                 std::span<const TokenId>(tokens, 2));
+  const auto greedy_rng = greedy_constraint.rng_state();
+  assert(greedy_constraint.Distribution(report_row).best_token() ==
+         greedy_constraint.Sample(report_row));
+  assert(greedy_constraint.rng_state() == greedy_rng);
   const auto after_draw = constrained.rng_state();
+  bool dense_mask_error = false;
+  try { (void)constrained.Distribution(std::span(report_row).first(7)); }
+  catch (const std::invalid_argument& e) {
+    dense_mask_error = std::string(e.what()) == "invalid C17 JSON grammar input";
+  }
+  assert(dense_mask_error && constrained.rng_state() == after_draw);
   bool mask_size_mismatch = false;
   try { (void)constrained.Sample(std::span(report_row).first(7)); }
   catch (const std::invalid_argument& e) {

@@ -302,6 +302,30 @@ lie_request_sampler_result lie_request_sampler_compact_cycle(
     return fail(LIE_REQUEST_SAMPLER_COMPACT_LEAF, 0);
   return ok();
 }
+lie_request_sampler_result lie_request_sampler_distribution_cycle(
+    const lie_request_sampler *s, const float *logits, size_t count,
+    lie_request_sampler_distribution_validate_leaf validate,
+    lie_request_sampler_distribution_mask_leaf mask,
+    lie_request_sampler_distribution_greedy_leaf greedy,
+    lie_request_sampler_distribution_rank_leaf rank, void *context) {
+  if (!s || !validate || !rank || (mask && !greedy))
+    return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  if (mask && s->policy.temperature == 0) {
+    if (!validate(context) || !greedy(context, logits, count))
+      return fail(LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF, 0);
+    return ok();
+  }
+  const float *prepared = logits;
+  if (mask) {
+    if (!mask(context, logits, count, &prepared))
+      return fail(LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF, 0);
+  } else if (!validate(context)) {
+    return fail(LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF, 0);
+  }
+  if (!rank(context, prepared, count, mask != NULL))
+    return fail(LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF, 0);
+  return ok();
+}
 lie_request_sampler_result lie_request_sampler_verify_proposal(
     lie_request_sampler *s, const lie_sampling_probability *target,
     size_t target_count, size_t vocabulary,

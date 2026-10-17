@@ -1,0 +1,59 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.1 / E06a",
+  "scope": "Selected reached Qwen dense Distribution control order in the C17 request owner; provider mask and numerical leaves remain unchanged",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-distribution-cycle-owned-edits.json",
+  "source_recipe_sha256": "8edd0114c1c9f314f733b2b4f1300272944db5e9b4813a763aa06cd0a45f0fca",
+  "selected_engine_sha256": "2306984129bff5740b5c199bec67b5179403f44b6ab59bb70b6fe583a3086cc3",
+  "provider_build_receipt": "evidence/ref-e-distribution-cycle-r190-20261017/result.json",
+  "provider_build_receipt_sha256": "e41aba6cf13059b95f8b514e7c0f9d2f3ac0ae9b2e7c8e9cbf23be664f93dcc3",
+  "focused_checks": "evidence/ref-e-distribution-cycle-r190-20261017/focused-checks.json",
+  "focused_checks_sha256": "dd5c73e854e4a32c19a4861552fbc9361caeb32c6c1f256f10bd743b9bbd2f83",
+  "checks": [
+    {
+      "name": "normal C17 dense distribution controller",
+      "exit_code": 0
+    },
+    {
+      "name": "ASan/UBSan C17 dense distribution controller",
+      "exit_code": 0
+    },
+    {
+      "name": "linked Gufo and C17 sampler",
+      "exit_code": 0
+    },
+    {
+      "name": "GPU-masked bench identity",
+      "exit_code": 0
+    },
+    {
+      "name": "diff whitespace",
+      "exit_code": 0
+    },
+    {
+      "name": "pinned source-bound HIP provider compilation",
+      "exit_code": 0
+    },
+    {
+      "name": "linked bench/server and focused targets build",
+      "exit_code": 0
+    }
+  ],
+  "invariants": [
+    "Constrained greedy validates configuration before the original singleton leaf",
+    "Constrained random asks for the original masked row before the unchanged unconstrained Distribution on a copied request state",
+    "Plain distribution validates configuration before the unchanged dense numerical leaf",
+    "No RNG word is read or advanced by this distribution controller",
+    "Source OFF branch retains the original provider decision order and numerical implementation"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E06b residual and reached sampling decisions",
+    "E06c provider sampling facade retirement and original-model parity",
+    "E07 through E13"
+  ]
+}

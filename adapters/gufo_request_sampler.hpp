@@ -44,6 +44,8 @@ inline void request_sampler_check(lie_request_sampler_result result) {
     throw std::invalid_argument("compact logits and token IDs differ in size");
   case LIE_REQUEST_SAMPLER_COMPACT_LEAF:
     throw std::logic_error("compact rank callback failed without an exception");
+  case LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF:
+    throw std::logic_error("dense distribution callback failed without an exception");
   case LIE_REQUEST_SAMPLER_INVALID:
     throw std::invalid_argument("invalid C17 request sampler state");
   }
@@ -135,6 +137,14 @@ public:
       lie_request_sampler_compact_rank_leaf rank, void *context) const {
     return lie_request_sampler_compact_cycle(state_, logits.data(), logits.size(),
         ids.data(), ids.size(), mask, rank, context);
+  }
+  lie_request_sampler_result distributionCycle(std::span<const float> logits,
+      lie_request_sampler_distribution_validate_leaf validate,
+      lie_request_sampler_distribution_mask_leaf mask,
+      lie_request_sampler_distribution_greedy_leaf greedy,
+      lie_request_sampler_distribution_rank_leaf rank, void *context) const {
+    return lie_request_sampler_distribution_cycle(state_, logits.data(),
+        logits.size(), validate, mask, greedy, rank, context);
   }
   std::pair<uint32_t, bool> verifyProposal(
       std::span<const lie_sampling_probability> target, size_t vocabulary,
