@@ -1,0 +1,29 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07.G3 GLM DSA/indexer host route",
+  "scope": "One C17 host route now owns the repeated 2048-position index-projection admission and the reached dense-MHA, verify, sparse, ordinary and split-decode attention choices. It calls the existing C17 MHA/sparse eligibility predicates. The session retains GPU numerical calls, index score/ID types, mask and tail handling, history/state publication, head binding, diagnostic reads, first-error order and generic fallback.",
+  "source_sha256": {
+    "src/models/glm53/dsa_route.c": "b0f47a2e7a105b749c976df8ddb6f7c7b96b9303eeeaa2699e90073c367f17bb",
+    "src/models/glm53/dsa_route.h": "0ac654987253943927c0458f05f301db2f4ca69cc433a47136eba36a6e9657e3",
+    "src/models/glm53/session.c": "ab3873e7fa161d776a9a1adacc226dfb46ee866739ef129172cc85198ec2b001",
+    "src/models/glm53/session_prefill.c": "034cd4b46b5669acd21285598b2defd7abb889c24df69bb3ea1f3edfa8777554",
+    "tests/glm53_dsa_route.c": "83b8b9058e5f25dee7f44e81dd6dbc484078cda16bc45b95c222107edaf0ca66"
+  },
+  "checks": [
+    {"command": "cmake --build build/ref-e07-glm-pair-host-20261017 --target test_glm53_dsa_route -j2 && ctest --test-dir build/ref-e07-glm-pair-host-20261017 -R '^glm53_dsa_route$' --output-on-failure", "exit_code": 0, "result": "1/1 pass; dense/sparse/verify and 2048/2049 boundaries, split decode, optimized heads and diagnostic precedence"},
+    {"command": "cmake --build build/ref-e07-glm-pair-asan-20261017 --target test_glm53_dsa_route -j2 && ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-glm-pair-asan-20261017 -R '^glm53_dsa_route$' --output-on-failure", "exit_code": 0, "result": "1/1 pass with ASan/UBSan active; leak detection unavailable under ptrace"},
+    {"command": "cmake --build build/refactor-e-qwen-session-r54-glm-20261017 --target test_glm53_batch_graph -j2 && ctest --test-dir build/refactor-e-qwen-session-r54-glm-20261017 -R '^glm53_batch_graph$' --output-on-failure", "exit_code": 0, "result": "1/1 pass with DSA split decode and verify split compiled; recording graph covers MHA, sparse and dense/sparse frontier"},
+    {"command": "cmake --build build/refactor-e-qwen-session-r54-glm-20261017 --target test_glm53_session_lifetime -j2 && ctest --test-dir build/refactor-e-qwen-session-r54-glm-20261017 -R '^glm53_session_lifetime$' --output-on-failure", "exit_code": 0, "result": "1/1 pass; owned session retirement remains intact"},
+    {"command": "cc -std=c17 -Wall -Wextra -Werror -fsyntax-only -Iinclude -Isrc/models/glm53 -DLIE_GLM53_BATCH_PREFILL=1 -DLIE_GLM53_INDEX_CANDIDATE_DIAG=1 src/models/glm53/session_prefill.c", "exit_code": 0, "result": "Opt-in diagnostic branch still compiles"},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/refactor-e-qwen-session-r54-glm-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0, "result": "Experimental split/verify profile linked"},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-off-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "six GPU-masked bench/server --build-info calls", "exit_code": 0, "result": "Each pair shares its build ID: split/verify cfg6cf90bec4ae8, selected cfg2c6b6622a28e, OFF cfgb565df49cfa3"},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": ["E07.G4 routed FFN host route", "E07.V consolidated selected/OFF source check", "E11 original-model DSA/indexer acceptance", "E13 historical 2/4/6/8K performance comparison"]
+}

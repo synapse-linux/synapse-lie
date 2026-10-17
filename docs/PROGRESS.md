@@ -2,13 +2,28 @@
 
 # Development progress
 
+## October 17 — E07.G3 GLM DSA/indexer host route
+
+The one-token and batched GLM DSA paths now share a C17 decision for the
+2048-position index projection and the reached dense-MHA, verify, sparse,
+ordinary and split-decode routes. The plan uses the existing C17 MHA/sparse
+eligibility functions. Session code keeps the GPU numerical calls, index
+precision and IDs, masks and tail, state/history publication, diagnostic
+reads, first-error order and fallback. Focused normal/ASan/UBSan, split/verify
+recording-graph and lifetime tests, diagnostic source compilation, and
+GPU-masked experimental/selected/OFF bench/server links pass. The
+[G3 receipt](development/validation/refactor-e07-glm-dsa-host-2026-10-17.json)
+records exact source hashes and checks. No GPU execution, original-model
+inference or performance measurement occurred. E07.G4 routed FFN is next;
+E07 model acceptance remains in E11.
+
 ## October 17 — Phase E checklist and E07.G2 GLM HC host route
 
 The [phase E checklist](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
 now separates the remaining model, session, Vision, acceptance, retirement and
 historical-performance work into visible unchecked blocks. E01–E05, the E06
 source blocks and the E07 host blocks through G2 have receipts; E06c/E07
-original-model acceptance remains open. E07.G3 DSA/indexer is the next serial
+original-model acceptance remains open. E07.G3 DSA/indexer was the next serial
 block. E08–E13 have no completed delivery block, and the user owns the later
 merge into `develop`.
 

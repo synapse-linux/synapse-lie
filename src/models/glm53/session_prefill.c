@@ -319,6 +319,9 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
 static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
     uint32_t position,uint32_t n,int capture_state_history,lie_error *e) {
     buffer **b=s->batch;
+    const lie_glm53_dsa_route route=lie_glm53_dsa_route_make(
+        (lie_glm53_dsa_request){.position=position,.tokens=n,
+            .capture_state_history=capture_state_history!=0});
     BD(BM(LIE_GLM53_ATTN_Q_A,GB_Q_RANK,GB_NORM));
     BD(lie_glm53_gpu_rms_batch(s->gpu,b[GB_Q_NORM],b[GB_Q_RANK],
         s->weights[layer][LIE_GLM53_ATTN_Q_A_NORM],1536,n,e));
@@ -328,11 +331,11 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
         s->weights[layer][LIE_GLM53_ATTN_KV_A_NORM],512,n,e));
     BD(BM(LIE_GLM53_INDEXER_ATTN_K,GB_INDEX_RAW,GB_NORM));
     BD(BM(LIE_GLM53_INDEXER_POOL_GATE,GB_INDEX_GATE,GB_NORM));
-    if(position+n>2048) {
+    if(route.project_index) {
         BD(BM(LIE_GLM53_INDEXER_ATTN_Q_B,GB_INDEX_Q,GB_Q_NORM));
         BD(BM(LIE_GLM53_INDEXER_PROJ,GB_INDEX_WEIGHTS,GB_NORM));
     }
-    if(lie_glm53_mha_eligible(position,n)) {
+    if(route.attention==GLM53_DSA_DENSE_MHA) {
         const lie_glm53_role roles[]={LIE_GLM53_ATTN_K_B,LIE_GLM53_ATTN_V_B};
         for(unsigned i=0;i<2;++i) {
             const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
@@ -347,7 +350,7 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
             s->weights[layer][roles[1]],position,n,s->context,e));
     } else {
         BD(batch_heads(s,layer,LIE_GLM53_ATTN_K_B,b[GB_Q_LOW],b[GB_DSA_Q],n,e));
-        if(capture_state_history && n>=2 && position+n>2048) {
+        if(route.attention==GLM53_DSA_VERIFY) {
             BD(lie_glm53_gpu_dsa_verify_batch(s->gpu,b,s->latent[layer],s->pool[layer],
                 s->tail[layer],s->mtp_history_tail_store[layer],
                 s->weights[layer][LIE_GLM53_INDEXER_K_NORM],
@@ -359,7 +362,7 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
             lie_glm53_gpu_buffer *,
             const lie_glm53_gpu_buffer *,const lie_glm53_gpu_buffer *,
             const lie_glm53_gpu_buffer *,uint32_t,uint32_t,uint32_t,lie_error *)=
-            lie_glm53_latent_prefill_eligible(position,n)?
+            route.attention==GLM53_DSA_SPARSE?
                 lie_glm53_gpu_dsa_sparse_batch:lie_glm53_gpu_dsa_batch;
         BD(attention(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
             capture_state_history?s->mtp_history_tail_store[layer]:NULL,
@@ -367,7 +370,7 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
             s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],position,n,s->context,e));
         }
 #if LIE_GLM53_INDEX_CANDIDATE_DIAG
-        if(lie_glm53_latent_prefill_eligible(position,n)) {
+        if(route.diagnostic_sparse) {
             uint32_t counts[4096];uint64_t passing=0,live=0;
             uint32_t low=UINT32_MAX,high=0,neg_inf_cut=0,all_passing=0;
             BD(lie_glm53_gpu_read(s->gpu,b[GB_HEADS],counts,(size_t)n*sizeof(*counts),e));

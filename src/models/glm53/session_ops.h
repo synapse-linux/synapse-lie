@@ -3,6 +3,7 @@
 #define LIE_GLM53_SESSION_OPS_H
 #include "session_state.h"
 #include "hc_plan.h"
+#include "dsa_route.h"
 #include <stdio.h>
 
 /* Private session operations shared by the one-token and batched prefill
