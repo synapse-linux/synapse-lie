@@ -2,6 +2,15 @@
 
 # Development progress
 
+## October 17 — phase E execution checklist
+
+The [refactoring roadmap](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
+now shows the completed and open phase E blocks in one operational table.
+QR2a and QR2b have separate checked receipts; QR2c is active, QR2d follows,
+and the remaining GLM, consolidated-source and original-model gates stay open.
+The duplicate serial task list was removed. No implementation, model run or
+performance measurement changed with this documentation update.
+
 ## October 17 — E07.QR2b selected Qwen HC epilogue host route
 
 The selected single and batched HC mixers now use one C17 route for deferred
