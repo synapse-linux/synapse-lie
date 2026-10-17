@@ -12,8 +12,11 @@ rewrites; the format-only source keeps its prior code. Focused normal and
 ASan/UBSan host tests pass in both short and long mask profiles, and the exact
 source recipe passes. An older selected-product build cannot be reused because
 its provider archive receipt detects drift in an adapter header. The legacy
-local builder also stops before compilation because it does not compose the
-selected row-reader recipe; a fresh selected bench/server link is still open.
+local helper also stops before compilation because it does not compose the
+selected row-reader recipe. The canonical `cmake/provider/Build.cmake` does
+compose it. Selected and format-only bench/server products now link with
+separate, matching build IDs, and their focused host tests pass; see the
+[linked product receipt](development/validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json).
 No GPU or model run or performance
 claim follows. [Bounded receipt](development/validation/refactor-e07-qwen-fused-qkv-2026-10-17.json).
 

@@ -106,7 +106,7 @@ branch does not merge itself.
 | E06a, E06b1, E06b2 | [x] Source/host blocks closed | Distribution, draft-cycle and MTP-entry receipts below. |
 | E06c implementation | [x] Source/host boundary verified | [Selected-sampler receipt](validation/refactor-qwen-selected-sampler-2026-10-17.json): nine focused normal and sanitizer checks, selected/OFF linked builds; no model run. |
 | E06c acceptance / E06 parent | [ ] Open | Compare original-model grammar/tool/AR/MTP errors, history, RNG and output IDs in E11. |
-| E07 inventory + bounded GLM/Qwen host blocks | [x] Source/host blocks closed | [Reached-dispatch inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md), [GLM pair](validation/refactor-e07-glm-pair-route-2026-10-17.json), [GLM heads](validation/refactor-e07-glm-head-binding-2026-10-17.json), [GLM expert](validation/refactor-e07-glm-expert-binding-2026-10-17.json), [GLM selected/OFF link](validation/refactor-e07-glm-linked-products-2026-10-17.json), [Qwen fused QKV host](validation/refactor-e07-qwen-fused-qkv-2026-10-17.json). |
+| E07 inventory + bounded GLM/Qwen host blocks | [x] Source/host blocks closed | [Reached-dispatch inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md), [GLM pair](validation/refactor-e07-glm-pair-route-2026-10-17.json), [GLM heads](validation/refactor-e07-glm-head-binding-2026-10-17.json), [GLM expert](validation/refactor-e07-glm-expert-binding-2026-10-17.json), [GLM selected/OFF link](validation/refactor-e07-glm-linked-products-2026-10-17.json), [Qwen fused QKV host](validation/refactor-e07-qwen-fused-qkv-2026-10-17.json) and [selected/format-only product link](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json). |
 | E07 remaining selection / acceptance | [ ] In progress | Centralize the other reached host selections; verify source binding, dispatch and OFF/fallback before closing E07. |
 | E08 | [ ] Not started | Model load, ownership transfer, retry and close; lifecycle receipt. |
 | E09 | [ ] Not started | Shared session/decode, KV, commit/rollback and cancellation; lifecycle receipt. |
@@ -217,13 +217,12 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
     - [x] Link both bench and server to the same selected GLM provider, and
       separately to the generic OFF provider, with GPU visibility masked.
       Record the [source/product link receipt](validation/refactor-e07-glm-linked-products-2026-10-17.json).
-    - [ ] Rebuild and link current selected Qwen bench/server from a refreshed
-      provider archive receipt. The older r185 build fails archive drift after
-      the adapter header changed; `tools/build-gufo.py` also stops before
-      compilation because it materializes only base state-access edits while
-      the selected target requires the composed row-reader recipe. Repair the
-      local source builder, then check the selected QKV call site and
-      format-only fallback in both linked products.
+    - [x] Rebuild and link selected and format-only Qwen bench/server with the
+      canonical `cmake/provider/Build.cmake`. Both pairs share their own build
+      ID; the selected executor calls the C17 selector once, while the
+      format-only executor retains the original predicate. Focused host tests
+      pass for both pairs; see the [linked receipt](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json).
+      The legacy helper failure remains recorded but does not block this gate.
     - [ ] Qualify the reached selected and OFF launch behavior with exact
       original-model inputs in E11; host links alone do not prove dispatch.
 - [ ] **E08 — Model lifetime:** finish C17 load/close and failure retry for

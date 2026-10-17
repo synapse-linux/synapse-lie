@@ -1,0 +1,44 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 selected and format-only Qwen fused QKV product linkage",
+  "source_snapshot_commit": "c7884309",
+  "scope": "The canonical provider builder composes pinned selected and format-only Qwen sources; both separately link bench and server through the common C core ABI without GPU/model execution",
+  "selected": {
+    "provider_build": "build/ref-e07-qwen-fused-route-r1-20261017",
+    "provider_receipt_sha256": "174a531e8a48f4022ce220a43f7fc8a2b8e7d2ba95cacc0c3807c2349de012c0",
+    "product_build": "build/ref-e07-qwen-product-r1-20261017",
+    "cmake_cache_sha256": "31470d93ff7ae3bab74915ecd995c51ac0655ce184a03d35609ef2c534011a2e",
+    "executor_cpp_sha256": "ed818a2e3bbc34fda2c2b8028b0f0d855c8fb869823c1d8366d17c2faadb9a0f",
+    "build_id": "qwen-e07-fused-qkv-r1",
+    "bench_sha256": "d2e51cfff19eaf289155cf578315e801725369f426ce9ede105a2ab37b06c3c4",
+    "server_sha256": "89be7275e721766e58c43a8a094e9a65c633236ee50c5b79c3ed8994663b948d",
+    "fused_qkv_selector_calls": 1,
+    "prior_qkv_predicate_calls": 0
+  },
+  "format_only": {
+    "provider_build": "build/ref-e07-qwen-format-only-r1-20261017",
+    "provider_receipt_sha256": "f8a760097b075abac8f84334d9db3ec74b6b9bf8f8f010598677cde369cd7392",
+    "product_build": "build/ref-e07-qwen-format-product-r1-20261017",
+    "cmake_cache_sha256": "4f303ea161178b5dc07dc24d239bf3cc400d23c662e99206b2029b65321d14f9",
+    "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+    "build_id": "qwen-e07-format-only-r1",
+    "bench_sha256": "f26c524d363307ed167192aa5b0ff84ce852305d23429ead612bbcf4804ee8c0",
+    "server_sha256": "695508c53ca270c6b9a8eb19461019112b203fdb214e5bf2f6b749be73f345bb",
+    "fused_qkv_selector_calls": 0,
+    "prior_qkv_predicate_calls": 1
+  },
+  "checks": [
+    {"command": "cmake/provider/Build.cmake selected gfx1151 with GPU visibility masked", "exit_code": 0, "libraries_hash_verified": 3},
+    {"command": "cmake/provider/Build.cmake format-only gfx1151 with GPU visibility masked", "exit_code": 0, "libraries_hash_verified": 3},
+    {"command": "configure/build selected synapse-lie-bench and synapse-lie-server", "exit_code": 0},
+    {"command": "configure/build format-only synapse-lie-bench and synapse-lie-server", "exit_code": 0},
+    {"command": "four GPU-masked --build-info calls", "exit_code": 0, "matching_build_id_within_each_pair": true},
+    {"command": "ctest selected qwen-attention-original-launches-[01]", "exit_code": 0, "passed": 2},
+    {"command": "ctest format-only qwen-attention-original-launches-[01]", "exit_code": 0, "passed": 2}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": ["Other E07 selected host and launcher decisions", "Original-model dispatch and parity in E11", "Historical Q2 curve in E13"]
+}
