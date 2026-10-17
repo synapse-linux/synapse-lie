@@ -81,6 +81,12 @@ or closure of the wider gate. Work one unchecked block at a time and update its
 receipt before starting the next. Detailed acceptance conditions remain in the
 gate table and sections below.
 
+**Checklist rule:** mark a block complete only after its implementation,
+focused verification and linked validation receipt are all recorded. Keep a
+failed check visible until it is fixed and rerun. The next block starts only
+after the current block is checked. An open parent remains open when any child
+or its original-model acceptance gate is open.
+
 - [x] **E01 — Shared C17 core and client boundary:** bench/server use the same
   request/session lifecycle; the accepted Qwen and GLM client slice is recorded
   in [client delivery](validation/refactor-client-delivery-2026-10-15.json).
@@ -105,18 +111,29 @@ gate table and sections below.
     constraint mask, constrained greedy singleton and ranked numerical leaf.
     Host/sanitizer, source-bound HIP and linked bench/server checks pass; see
     the [distribution-cycle receipt](validation/refactor-qwen-distribution-cycle-2026-10-17.json).
-  - [ ] **E06b — Residual and other reached sampling decisions:** move the
-    remaining request-local decisions without changing target/q arithmetic,
-    RNG draw count, stop, correction or rollback order.
+  - [x] **E06b — Selected residual and other reached sampling decisions:**
+    transfer the reached request-local decision order without changing
+    target/q arithmetic, RNG draw count, stop, correction or rollback order.
+    The generic residual facade is still open in E06c.
     - [x] **E06b1 — Deterministic MTP draft cycle:** C17 orders sample, stop,
       mismatch-only original RNG/deferred-token reset and accepted-token
       commit. The reached sampled proposal residual already uses the C17
       verifier; the provider retains borrowed sampling/EOS leaves. See the
       [draft-cycle receipt](validation/refactor-qwen-draft-cycle-2026-10-17.json).
-    - [ ] **E06b2 — Proposal entry and remaining reached decisions:** audit and
+    - [x] **E06b2 — Proposal entry and remaining reached decisions:** audit and
       transfer the selected candidate/proposal validation and error order;
       distinguish the unreached generic `SamplerState::SampleResidual` facade
-      from the live C17 sampled-proposal residual path.
+      from the live C17 sampled-proposal residual path. See the
+      [MTP entry receipt](validation/refactor-qwen-mtp-entry-2026-10-17.json).
+      - [x] Audit the selected Qwen calls, original errors and RNG mutation
+        points; retain Qwen's capacity of 64 as a model argument to C17.
+      - [x] Implement the C17 candidate/proposal entry guards and keep the
+        original provider path when `LIE_C17_SAMPLING` is disabled.
+      - [x] Pass focused C17 host and ASan/UBSan checks for invalid entries.
+      - [x] Pass pinned source-bound HIP and linked bench/server sampling checks.
+      - [x] Record exact check exits and hashes in a validation receipt. The
+        generic residual facade remains outside this selected path and stays
+        listed under E06c.
   - [ ] **E06c — Facade retirement and parity:** remove the selected provider
     decision facade only after full supported grammar/tool/MTP paths have
     matching errors, history, RNG and output IDs in original-model evidence.
@@ -143,7 +160,7 @@ gate table and sections below.
   complete; record PP/TG and any regression. The user owns the merge to
   `develop` after acceptance.
 
-**Next serial block: E06b2.** E01–E05, E06a and E06b1 are closed only within
+**Next serial block: E06c.** E01–E05, E06a and E06b are closed only within
 the bounded source/host claims above. E06 as a whole and E07–E13 remain open. A
 checked block needs its linked receipt; a successful build or CPU fixture does
 not substitute for the original-model and phase-end checks in E11/E13. Do not

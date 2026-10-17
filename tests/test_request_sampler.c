@@ -213,6 +213,29 @@ static void draft_cycle_cases(void) {
       LIE_REQUEST_SAMPLER_DRAFT_LEAF);
   assert(rng == 128 && f.length == 3 && f.events[2] == 'A');
 }
+static void mtp_entry_cases(void) {
+  assert(lie_request_sampler_mtp_candidates(0, 64).domain ==
+      LIE_REQUEST_SAMPLER_MTP_CANDIDATES);
+  assert(lie_request_sampler_mtp_candidates(65, 64).domain ==
+      LIE_REQUEST_SAMPLER_MTP_CANDIDATES);
+  assert(lie_request_sampler_mtp_candidates(1, 64).domain ==
+      LIE_REQUEST_SAMPLER_OK);
+  assert(lie_request_sampler_mtp_candidates(64, 64).domain ==
+      LIE_REQUEST_SAMPLER_OK);
+  assert(lie_request_sampler_mtp_envelope(0, 64, 0, 8, 0.5f).domain ==
+      LIE_REQUEST_SAMPLER_MTP_ENVELOPE);
+  assert(lie_request_sampler_mtp_envelope(65, 64, 0, 8, 0.5f).domain ==
+      LIE_REQUEST_SAMPLER_MTP_ENVELOPE);
+  assert(lie_request_sampler_mtp_envelope(1, 64, 8, 8, 0.5f).domain ==
+      LIE_REQUEST_SAMPLER_MTP_ENVELOPE);
+  for (size_t i = 0; i < 5; ++i) {
+    const float bad[] = {NAN, INFINITY, -INFINITY, 0.0f, 1.01f};
+    assert(lie_request_sampler_mtp_envelope(1, 64, 0, 8,
+        bad[i]).domain == LIE_REQUEST_SAMPLER_MTP_ENVELOPE);
+  }
+  assert(lie_request_sampler_mtp_envelope(1, 64, 7, 8, 1.0f).domain ==
+      LIE_REQUEST_SAMPLER_OK);
+}
 static void sample_cycle_cases(void) {
   lie_sampling_policy policy;
   lie_sampling_policy_init(&policy);
@@ -316,6 +339,7 @@ int main(void) {
   sample_cycle_cases();
   distribution_cycle_cases();
   draft_cycle_cases();
+  mtp_entry_cases();
   lie_sampling_policy policy;
   lie_sampling_policy_init(&policy);
   policy.repeat_last_n = 4;

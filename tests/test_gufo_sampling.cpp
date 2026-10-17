@@ -117,6 +117,43 @@ int main() {
   assert(original_stop_error &&
          draft_stop_error.rng_state() == draft_expected.rng_state() &&
          draft_stop_error.history().empty());
+  namespace qfn = gufo::models::qwen38_flash_next;
+  qfn::MtpCandidateLogits candidates;
+  auto proposal_rng = random.rng_state();
+  bool candidate_error = false;
+  try { (void)qfn::SampleMtpProposal(candidates, random, &proposal_rng); }
+  catch (const std::invalid_argument& e) {
+    candidate_error = std::string(e.what()) == "invalid MTP candidate count";
+  }
+  assert(candidate_error && proposal_rng == random.rng_state());
+  candidates.size = qfn::kMtpCandidates + 1;
+  candidate_error = false;
+  try { (void)qfn::SampleMtpProposal(candidates, random, &proposal_rng); }
+  catch (const std::invalid_argument& e) {
+    candidate_error = std::string(e.what()) == "invalid MTP candidate count";
+  }
+  assert(candidate_error && proposal_rng == random.rng_state());
+  qfn::MtpProposal proposal;
+  const auto verify_rng = random.rng_state();
+  const auto verify_error = [&](const char* expected) {
+    bool matched = false;
+    try { (void)qfn::VerifyMtpProposal(logits, proposal, random); }
+    catch (const std::invalid_argument& e) {
+      matched = std::string(e.what()) == expected;
+    }
+    assert(matched && random.rng_state() == verify_rng);
+  };
+  verify_error("invalid MTP proposal");
+  proposal.size = qfn::kMtpCandidates + 1;
+  proposal.token = 0; proposal.probability = 1;
+  verify_error("invalid MTP proposal");
+  proposal.size = 1; proposal.token = 3;
+  verify_error("invalid MTP proposal");
+  proposal.token = 0; proposal.probability = NAN;
+  verify_error("invalid MTP proposal");
+  proposal.probability = 0.5F;
+  proposal.ids[0] = 0; proposal.probabilities[0] = 0.5F;
+  verify_error("invalid C17 sampling row/options");
   config.top_p=0;config.logit_bias.clear();config.min_keep=1;
   SamplerState zero(config);
   assert(zero.Distribution(logits).probability(1)==1 && zero.Sample(logits)==1);

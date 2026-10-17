@@ -365,3 +365,16 @@ lie_request_sampler_result lie_request_sampler_draft_cycle(
   *decision = LIE_REQUEST_DRAFT_ACCEPT;
   return ok();
 }
+lie_request_sampler_result lie_request_sampler_mtp_candidates(
+    size_t count, size_t capacity) {
+  return count && count <= capacity ? ok()
+      : fail(LIE_REQUEST_SAMPLER_MTP_CANDIDATES, 0);
+}
+lie_request_sampler_result lie_request_sampler_mtp_envelope(
+    size_t count, size_t capacity, uint32_t token, size_t vocabulary,
+    float probability) {
+  if (!count || count > capacity || token >= vocabulary ||
+      !isfinite(probability) || probability <= 0 || probability > 1)
+    return fail(LIE_REQUEST_SAMPLER_MTP_ENVELOPE, 0);
+  return ok();
+}

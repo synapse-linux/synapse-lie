@@ -190,6 +190,15 @@ link the reached controller; normal and ASan/UBSan host tests cover ordinary,
 speculative, correction and failed rollback paths. This is still not a
 qualified original-model decode or retirement of `Session`.
 
+The selected MTP entry slice now lets C17 check candidate count before a
+compact distribution and proposal envelope before borrowed spans or the target
+distribution. Qwen supplies its capacity; the core preserves the original
+error order without embedding that model-specific limit. The existing C17
+exact-mass and sampled-residual verification remain unchanged. Focused normal,
+sanitized, source-bound HIP and linked-product checks pass. The provider's
+generic `SampleResidual` API and selected decision facade remain for E06c;
+no original-model parity or performance result was obtained in this slice.
+
 GPU work remains deferred until the phase-E implementation boundary is
 complete, as directed by the owner. The local GPU ceiling is 100 C for any
 later admitted check. The user handles merges; no merge or publication is

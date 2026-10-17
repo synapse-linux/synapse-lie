@@ -28,7 +28,9 @@ typedef enum {
   LIE_REQUEST_SAMPLER_COMPACT_SIZE,
   LIE_REQUEST_SAMPLER_COMPACT_LEAF,
   LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF,
-  LIE_REQUEST_SAMPLER_DRAFT_LEAF
+  LIE_REQUEST_SAMPLER_DRAFT_LEAF,
+  LIE_REQUEST_SAMPLER_MTP_CANDIDATES,
+  LIE_REQUEST_SAMPLER_MTP_ENVELOPE
 } lie_request_sampler_domain;
 typedef struct {
   lie_request_sampler_domain domain;
@@ -152,6 +154,15 @@ lie_request_sampler_result lie_request_sampler_draft_cycle(
     lie_request_draft_stop_leaf, lie_request_draft_accept_leaf,
     lie_request_draft_restore_leaf,
     void *context, lie_request_draft_decision *decision);
+/* Validate reached MTP entry guards before a provider creates spans or
+ * distributions. Capacity is supplied by the model; no model-specific limit
+ * is stored in the common request owner. The deeper exact-mass check remains
+ * lie_sampling_proposal_validate and precedes target distribution creation. */
+lie_request_sampler_result lie_request_sampler_mtp_candidates(
+    size_t count, size_t capacity);
+lie_request_sampler_result lie_request_sampler_mtp_envelope(
+    size_t count, size_t capacity, uint32_t token, size_t vocabulary,
+    float probability);
 #ifdef __cplusplus
 }
 #endif

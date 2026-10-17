@@ -1,0 +1,29 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.1 / E06b2",
+  "scope": "Selected reached Qwen MTP candidate-count and proposal-envelope checks in C17 before provider spans or distributions; unchanged exact-mass validation and numerical leaves",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-mtp-entry-owned-edits.json",
+  "source_recipe_sha256": "19b818bdb98020d9e94957873bb4a2c1105df12847cb9aee540b0b84b22ef940",
+  "generated_mtp_source_sha256": "42171050d07a535633518af8d0c9d991115d66bcfb3299e7435c69e58b2c4a58",
+  "provider_build_receipt": "evidence/ref-e-mtp-entry-r193-20261017/result.json",
+  "provider_build_receipt_sha256": "3c1e003d675ef2e8786fc92a2373b5d4e7612e874d61231dd97e7a9baa99365b",
+  "focused_checks": "evidence/ref-e-mtp-entry-r193-20261017/focused-checks.json",
+  "focused_checks_sha256": "7613aa3945bf085ed56c3228dee840355c73705cd0345b4ac43a1fa54c755528",
+  "invariants": [
+    "Qwen supplies the capacity of 64; the common C17 request owner has no model-specific constant",
+    "The candidate count is checked before creating a compact distribution or consuming RNG",
+    "The proposal count, token range and finite positive probability are checked before creating borrowed spans or the target distribution",
+    "Existing C17 exact-mass validation remains after the envelope check and before target distribution creation",
+    "The selected sampled-proposal residual remains in the existing C17 verifier; generic SamplerState::SampleResidual is not reached by this path and is not retired",
+    "The source OFF branch retains the original provider checks and their error strings"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E06c provider facade retirement and original-model parity",
+    "E07 through E13"
+  ]
+}

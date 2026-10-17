@@ -2,6 +2,22 @@
 
 # Development progress
 
+## October 17 — selected Qwen MTP proposal entry checks in C17
+
+The reached Qwen MTP entry now asks C17 to validate candidate count before
+building the compact distribution, and proposal size/token/probability before
+creating borrowed spans or the target distribution. Qwen passes its capacity
+of 64; the common core does not own that model constant. The existing C17
+exact-mass validation and acceptance/residual verifier remain in their prior
+order. The provider retains the numerical leaves and its generic, unreached
+`SamplerState::SampleResidual` facade. Normal and ASan/UBSan C17 checks, the
+pinned source-bound HIP build and focused linked bench/server checks pass with
+GPU visibility masked. No original-model or performance claim follows from
+these checks. [Validation receipt](development/validation/refactor-qwen-mtp-entry-2026-10-17.json).
+This closes E06b2 and its selected E06b parent. E06c facade retirement and
+original-model parity remain open; the phase E checklist names E06c as the
+next serial block.
+
 ## October 17 — selected Qwen deterministic draft cycle in C17
 
 The reached MTP `VerifyDraft` path now asks C17 to order the sample, stop

@@ -1,0 +1,18 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Move reached Qwen MTP candidate-count and proposal-envelope validation/error decisions to common C17 without moving the model-specific capacity or changing exact mass validation and the OFF path",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/mtp_sampling.hpp",
+      "old": "  if (candidates.size == 0 || candidates.size > kMtpCandidates) {\n    throw std::invalid_argument(\"invalid MTP candidate count\");\n  }\n",
+      "new": "#if LIE_C17_SAMPLING\n  lie_gufo::request_sampler_check(lie_request_sampler_mtp_candidates(\n      candidates.size, kMtpCandidates));\n#else\n  if (candidates.size == 0 || candidates.size > kMtpCandidates) {\n    throw std::invalid_argument(\"invalid MTP candidate count\");\n  }\n#endif\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/mtp_sampling.hpp",
+      "old": "  if (proposal.size == 0 || proposal.size > kMtpCandidates ||\n      proposal.token >= logits.size() || !std::isfinite(proposal.probability) ||\n      proposal.probability <= 0 || proposal.probability > 1)\n    throw std::invalid_argument(\"invalid MTP proposal\");\n",
+      "new": "#if LIE_C17_SAMPLING\n  lie_gufo::request_sampler_check(lie_request_sampler_mtp_envelope(\n      proposal.size, kMtpCandidates, proposal.token, logits.size(),\n      proposal.probability));\n#else\n  if (proposal.size == 0 || proposal.size > kMtpCandidates ||\n      proposal.token >= logits.size() || !std::isfinite(proposal.probability) ||\n      proposal.probability <= 0 || proposal.probability > 1)\n    throw std::invalid_argument(\"invalid MTP proposal\");\n#endif\n"
+    }
+  ]
+}

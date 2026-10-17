@@ -48,6 +48,10 @@ inline void request_sampler_check(lie_request_sampler_result result) {
     throw std::logic_error("dense distribution callback failed without an exception");
   case LIE_REQUEST_SAMPLER_DRAFT_LEAF:
     throw std::logic_error("draft verification callback failed without an exception");
+  case LIE_REQUEST_SAMPLER_MTP_CANDIDATES:
+    throw std::invalid_argument("invalid MTP candidate count");
+  case LIE_REQUEST_SAMPLER_MTP_ENVELOPE:
+    throw std::invalid_argument("invalid MTP proposal");
   case LIE_REQUEST_SAMPLER_INVALID:
     throw std::invalid_argument("invalid C17 request sampler state");
   }
