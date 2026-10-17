@@ -106,7 +106,7 @@ branch does not merge itself.
 | E06a, E06b1, E06b2 | [x] Source/host blocks closed | Distribution, draft-cycle and MTP-entry receipts below. |
 | E06c implementation | [x] Source/host boundary verified | [Selected-sampler receipt](validation/refactor-qwen-selected-sampler-2026-10-17.json): nine focused normal and sanitizer checks, selected/OFF linked builds; no model run. |
 | E06c acceptance / E06 parent | [ ] Open | Compare original-model grammar/tool/AR/MTP errors, history, RNG and output IDs in E11. |
-| E07 inventory + GLM pair/heads/experts | [x] Bounded source/host blocks closed | [Reached-dispatch inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md), [GLM pair receipt](validation/refactor-e07-glm-pair-route-2026-10-17.json), [GLM heads receipt](validation/refactor-e07-glm-head-binding-2026-10-17.json), [GLM expert receipt](validation/refactor-e07-glm-expert-binding-2026-10-17.json). |
+| E07 inventory + GLM pair/heads/experts/link | [x] Bounded source/host blocks closed | [Reached-dispatch inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md), [GLM pair receipt](validation/refactor-e07-glm-pair-route-2026-10-17.json), [GLM heads receipt](validation/refactor-e07-glm-head-binding-2026-10-17.json), [GLM expert receipt](validation/refactor-e07-glm-expert-binding-2026-10-17.json), [selected/OFF product link](validation/refactor-e07-glm-linked-products-2026-10-17.json). |
 | E07 remaining selection / acceptance | [ ] In progress | Centralize the other reached host selections; verify source binding, dispatch and OFF/fallback before closing E07. |
 | E08 | [ ] Not started | Model load, ownership transfer, retry and close; lifecycle receipt. |
 | E09 | [ ] Not started | Shared session/decode, KV, commit/rollback and cancellation; lifecycle receipt. |
@@ -209,6 +209,11 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       [host receipt](validation/refactor-e07-glm-expert-binding-2026-10-17.json).
   - [ ] Verify source binding, focused dispatch cases and OFF/fallback behavior;
     record a linked E07 receipt before closing the block.
+    - [x] Link both bench and server to the same selected GLM provider, and
+      separately to the generic OFF provider, with GPU visibility masked.
+      Record the [source/product link receipt](validation/refactor-e07-glm-linked-products-2026-10-17.json).
+    - [ ] Qualify the reached selected and OFF launch behavior with exact
+      original-model inputs in E11; host links alone do not prove dispatch.
 - [ ] **E08 — Model lifetime:** finish C17 load/close and failure retry for
   the reached model graph; prove partial load, device fault and unload before
   removing the provider `Model` object (6.2).

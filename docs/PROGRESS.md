@@ -2,6 +2,17 @@
 
 # Development progress
 
+## October 17 — E07 GLM selected and OFF product linkage
+
+The current C17 GLM selection source compiles with gfx1151 HIP numerical
+ports and links into both `synapse-lie-bench` and `synapse-lie-server`.
+Selected batch/fused-decode and generic OFF profiles have separate build IDs;
+bench and server agree within each profile. Four GPU-masked `--build-info`
+checks exit 0. The numerical package is read-only and hash-verified by CMake.
+Three initial configure failures are retained with their corrections. No GPU
+kernel or original model ran, so runtime dispatch and numerical parity remain
+open. [Link receipt](development/validation/refactor-e07-glm-linked-products-2026-10-17.json).
+
 ## October 17 — E07 shared GLM compact-expert binding
 
 The C17 matrix planner now checks the same original IQ2_XXS gate/up and Q2_K
