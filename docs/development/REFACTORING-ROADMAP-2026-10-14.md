@@ -93,8 +93,8 @@ An open parent remains open while any child or acceptance gate is open.
 
 **Current position:** E01–E05 are closed. E06 source implementation is closed,
 but its original-model acceptance is open in E11. E07 inventory and every
-bounded Qwen/GLM host delivery through G4 are closed; E07.V is the next serial
-block. E07 original-model acceptance is also open in E11. No E08–E13 delivery
+bounded Qwen/GLM host delivery through G4 and E07.V1 are closed; E07.V2 is the
+next serial block. E07 original-model acceptance is also open in E11. No E08–E13 delivery
 block is closed. Phase E and its phase-end benchmark remain open. The user
 handles the merge into `develop`; this branch does not merge itself.
 
@@ -139,8 +139,8 @@ E06–E12 gates, before phase E handoff.
 | E07.G2 — GLM HC host route | [x] Closed | [Receipt](validation/refactor-e07-glm-hc-host-2026-10-17.json): C17 selects fused/split/regular HC and tensor roles; focused normal/ASan/UBSan, HC-on recording graph, and GPU-masked HC-on/selected/OFF bench/server links pass. Numerical calls and lifetimes remain in the executor; no model run. |
 | E07.G3 — GLM DSA/indexer host route | [x] Closed | [Receipt](validation/refactor-e07-glm-dsa-host-2026-10-17.json): C17 owns the repeated 2048 projection gate and reached MHA/verify/sparse/decode-split choice, using the existing MHA/sparse eligibility functions. Focused normal/ASan/UBSan, recording graph/lifetime and GPU-masked experimental/selected/OFF links pass; no model run. |
 | E07.G4 — GLM routed FFN host route | [x] Closed | [Receipt](validation/refactor-e07-glm-ffn-host-2026-10-17.json): C17 owns layer 0–2 dense versus routed scalar/fused-decode/batch selection; existing C17 compact binding and routed geometry remain authoritative. Focused normal/ASan/UBSan, recording graph/lifetime and GPU-masked selected/OFF links pass; no model run. |
-| E07.V1 — reached source map | [ ] **Active** | Reconcile the full current Qwen/GLM dispatch inventory after G4: selected, format-only/OFF and unsupported-type branches. Update the source map with exact current paths. |
-| E07.V2 — dispatch and errors | [ ] Pending V1 | Run focused selected/OFF host cases, unsupported-type fallbacks and original caller-error checks; preserve actual exits. |
+| E07.V1 — reached source map | [x] Closed | [Current map](E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md) and [receipt](validation/refactor-e07-v1-current-source-map-2026-10-17.json): selected/format-only source identities and Qwen/GLM fallback locations recorded. A stale optimized-capsule check failed and remains visible in V2. |
+| E07.V2 — dispatch and errors | [ ] **Active** | Run focused selected/OFF host cases, unsupported-type fallbacks and original caller-error checks; investigate and rerun the failed historical `qwen_optimized_recipe.cmake` check without weakening numerical coverage. Preserve actual exits. |
 | E07.V3 — linked products | [ ] Pending V2 | Rebuild current selected and format-only/OFF bench/server products with GPU visibility masked; verify source binding and matching build IDs. |
 | E07.V4 — consolidated receipt | [ ] Pending V3 | Record source hashes, commands, exits and limitations in one linked E07 receipt; only then close the E07 source/host boundary. |
 | E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
@@ -350,10 +350,15 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       format-only executor retains the original predicate. Focused host tests
       pass for both pairs; see the [linked receipt](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json).
       The legacy helper failure remains recorded but does not block this gate.
-    - [ ] **E07.V1:** reconcile the complete reached Qwen/GLM source map after
+    - [x] **E07.V1:** reconcile the complete reached Qwen/GLM source map after
       G4, including selected, format-only/OFF and unsupported-type branches.
+      The [current map](E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md) and
+      [receipt](validation/refactor-e07-v1-current-source-map-2026-10-17.json)
+      record exact source identities and the still-open legacy check failure.
     - [ ] **E07.V2:** run focused dispatch, fallback and original caller-error
-      checks against those current source paths; retain actual exits.
+      checks against those current source paths; retain actual exits. Resolve
+      and rerun the old complete-capsule identity check, which now fails on
+      later exact-edit integrations, without treating that failure as parity.
     - [ ] **E07.V3:** rebuild and verify selected and format-only/OFF bench/server
       products against the current source with GPU visibility masked.
     - [ ] **E07.V4:** record the combined source hashes, commands, exits and
@@ -416,8 +421,8 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.V1 reached-source map.** G0–G4 have separate
-receipts; V1–V4 must verify their combined source and product composition
+**Next serial block: E07.V2 dispatch, fallbacks and caller errors.** G0–G4 and
+V1 have separate receipts; V2–V4 must verify their combined source and product composition
 before E08. E06 and E07 parents remain open for original-model acceptance in
 E11. E08–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and

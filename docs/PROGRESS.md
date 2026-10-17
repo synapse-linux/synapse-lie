@@ -2,6 +2,18 @@
 
 # Development progress
 
+## October 17 — E07.V1 current Qwen/GLM dispatch source map
+
+The [current source map](development/E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md)
+reconciles the reached Qwen and GLM host dispatch after G4, including
+selected versus format-only/OFF paths and unsupported/fallback locations. The
+[receipt](development/validation/refactor-e07-v1-current-source-map-2026-10-17.json)
+records materialized Qwen recipe hashes, nine passing source recipes and a
+failed historical optimized-capsule identity check. That failure compares a
+retained older full-source hash with later exact-edit integrations and remains
+open in E07.V2; numerical parity is not inferred from it. No GPU/model or
+performance check ran. E07.V2 dispatch, fallback and caller errors are next.
+
 ## October 17 — phase E checklist tracking
 
 The [phase E roadmap](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)

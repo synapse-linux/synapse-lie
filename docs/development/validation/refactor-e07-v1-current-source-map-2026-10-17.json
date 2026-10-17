@@ -1,0 +1,28 @@
+{
+  "schema": "synapse-lie-refactor-validation-v1",
+  "gate": "E07.V1 current reached-source map",
+  "branch": "feature/core-owner-phase4-integration",
+  "scope": "Current Qwen selected/format-only and GLM selected/OFF source routes, including unsupported/fallback dispositions. Source-only; no GPU or original-model inference.",
+  "map": "docs/development/E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md",
+  "map_sha256": "c1a43caf36e437c47f24121ce53ca67110d3f1f8b7bddad0c4d4f5a4d384771e",
+  "local_evidence": {
+    "source_checks": "evidence/ref-e07-v1-current-source-20261017/source-checks.json",
+    "source_checks_sha256": "2a226b2e404209b12f4cc00a6b0cc68673bba22388aabbcca423b71079d2564b",
+    "source_map_snapshot": "evidence/ref-e07-v1-current-source-20261017/source-map-snapshot.json",
+    "source_map_snapshot_sha256": "5eaeed711603f1b04d7455166e0e2da6e6b563d78c7c6ef69b8ee84675a2268a",
+    "failed_legacy_recipe": "evidence/ref-e07-v1-current-source-20261017/qwen_optimized_recipe.cmake.log",
+    "failed_legacy_recipe_sha256": "8e96fa2cbbde8779a63bb4014f04c92a27b9237785238808a2921c24b80fd6bc",
+    "legacy_hash_diff": "evidence/ref-e07-v1-current-source-20261017/legacy-capsule-hash-diff.log",
+    "legacy_hash_diff_sha256": "3c79c1d46be48d346a3bb422e069b66bf0c58d6423eaba47e4c838b874dd2fbc"
+  },
+  "checks": {
+    "selected_and_format_only_composed_source_hashes_match_materialized_files": true,
+    "selected_reached_E07_host_selectors_present": true,
+    "format_only_reached_E07_host_selectors_absent": true,
+    "selected_sparse_admission_calls": 5,
+    "current_source_recipes_exit_zero": 9,
+    "legacy_optimized_recipe_exit_code": 1,
+    "legacy_optimized_recipe_failure": "Historical complete-capsule identity rejects current qwen38_flash_next/CMakeLists.txt; 12 historical file hashes differ after subsequent exact-edit integration. Retain as open E07.V2 check."
+  },
+  "limits": "This map does not prove caller error parity, unsupported-format runtime behavior, linked current products, numerical equivalence, original-model output or performance. E07.V2, V3, V4 and E11 remain open."
+}
