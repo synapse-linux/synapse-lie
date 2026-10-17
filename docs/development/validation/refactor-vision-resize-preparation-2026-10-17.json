@@ -1,0 +1,49 @@
+{
+  "schema": "lie.refactor-vision-resize-preparation.v1",
+  "date": "2026-10-17",
+  "phase": "E",
+  "status": "C17-resize-owner-built-not-original-model-qualified",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_manifest_sha256": "2ef44a2b3291c609e6774de8308bee652e4f7410dcd5b97e6fcc73a5b22816bb",
+  "provenance_sha256": "14216e5ff852c5811b5d64539586f5538dcdd0d261c04fd3d1c56e11069a2e50",
+  "C17_source_sha256": "cd8fa36b5a604f71785512492fd1adfeda57055395d66cc1fdc98358f733d2f7",
+  "verification": {
+    "original_CPP_oracle_shapes": 16,
+    "original_CPP_pixel_comparison_exit_code": 0,
+    "normal_CTest_exit_code": 0,
+    "ASan_UBSan_CTest_exit_code": 0,
+    "optimized_provider_build_exit_code": 0,
+    "format_only_provider_build_exit_code": 0,
+    "optimized_bench_server_build_exit_code": 0,
+    "format_only_bench_server_build_exit_code": 0,
+    "format_only_bench_build_id": "refactor-e-qwen-vision-format-r60-20261017",
+    "optimized_provider_receipt_sha256": "a3f88536398635719c88aac780a202bef31a7a52ebe50b0343eaa7ad4f985641",
+    "format_only_provider_receipt_sha256": "11fee9cd562730f918715e985cf366e35b6e4d2c2017008e00ce4a4288e8e0ab"
+  },
+  "preserved_failures": [
+    {
+      "step": "first optimized product configure",
+      "exit_code": 1,
+      "cause": "duplicated C17 source/header in the receipt inventory",
+      "record": "evidence/refactor-e-vision-resize-20261017/initial-product-configure-failure.json"
+    },
+    {
+      "step": "first host fixture configure",
+      "exit_code": 1,
+      "cause": "missing already-required LIE_GUFO_STATE_ACCESS option",
+      "record": "evidence/refactor-e-vision-resize-20261017/initial-host-configure-failure.json"
+    }
+  ],
+  "algorithm_changed": false,
+  "GPU_execution": false,
+  "original_model_vision_qualified": false,
+  "performance_assessed": false,
+  "phase_E_complete": false,
+  "develop_merge": false,
+  "remaining": [
+    "Vision Prepare and image decode/tokenizer/template ownership",
+    "Qwen/GLM Model/Session and layer-forward root retirement",
+    "Provider dependency/build retirement",
+    "Final GPU/model/vision/client and authoritative Q2 throughput gates"
+  ]
+}

@@ -19527,3 +19527,28 @@ This closes the observed source-shape mismatch only. It does not qualify the
 format-only binary on model weights or close the wider separation of ownership
 from numerical recipes. Phase E, its final GPU/model/client and historical Q2
 throughput gates, and the develop merge remain open.
+
+### Phase E: C17 Qwen vision resize owner (October17)
+
+The original Qwen uint8 bicubic resize now runs through one C17 owner in both
+optimized and format-only provider recipes. The dimension rounding, cubic
+weights, integer precision, two-pass accumulation and pixel clamping retain
+the pinned MIT source behavior. The C++ image boundary retains its existing
+allocation and error translation. This change does not alter model kernels or
+the supported inference algorithm.
+
+An independent frozen C++ oracle agrees on all pixels in 16 shape/input
+cases, including no-op, small, aspect-ratio and downscale paths. Ten pinned
+pixel hashes and invalid-shape checks pass in focused CTest, both normally and
+with ASan/UBSan. The optimized and format-only providers and both bench/server
+products compile with the new source. The optimized source map differs from
+its previous selection only in `prompt.cpp`. The initial product configure
+failed on a duplicated source/header receipt entry; its correction passed.
+An initial host configure lacked the already-required state-access flag;
+the corrected configure and tests passed. Actual failures and exits remain in
+local evidence, with the [vision resize preparation receipt](development/validation/refactor-vision-resize-preparation-2026-10-17.json).
+
+This closes the resize body only. Image decode, Vision Prepare, tokenizer and
+template integration, Model/Session retirement, GLM common ownership and all
+GPU/model/vision/quality/performance gates remain. No GPU inference or phase-E
+merge occurred.

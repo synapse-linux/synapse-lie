@@ -1186,8 +1186,14 @@ focused checks, original-model qualification and merge status remain distinct.
   Qwen/GLM bench/server builds pass. This is numerical ownership preparation,
   not GPU/numerical/vision qualification or a performance result.
   [Vision kernel receipt](validation/refactor-vision-kernels-preparation-2026-10-16.json).
-  Outer reader/weight metadata, Vision Prepare/tokenizer/pixel ownership and
-  final root/core retirement remain open, with the existing final GPU/model/
+  The original Qwen uint8 bicubic resize coefficients, dimension rounding and
+  pixel accumulation now have one C17 owner, shared by optimized and
+  format-only source recipes. Frozen original C++ pixel hashes pass normally
+  and under ASan/UBSan. This retires only the resize body; image decoding,
+  template/tokenizer integration, full vision Prepare and original-model
+  image qualification remain open.
+  Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-decode
+  ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.
 - **7.1 — open:** remove obsolete provider sources, product links, flags and
   duplicate recipes only after 5a/6 acceptance. Keep MIT provenance for copied

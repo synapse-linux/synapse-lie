@@ -850,6 +850,10 @@ see the [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md
 The vision input migration also places integer image positioning and
 descriptor/position transfer-source lifetime in C17. Encoder and complete vision
 GPU qualification remain pending; text-only tests do not establish vision support.
+The selected Qwen image resize now uses a C17 owner for the original uint8
+bicubic coefficients and pixels. The C++ image decoder, chat rendering and
+tokenizer still belong to the transitional vision preparation path; pixel
+parity tests do not qualify image inference.
 
 Selected vision projection/attention calls also use C17 matrix policy and plan
 lifetime. The former owning Gufo Lt planner is no longer linked into this Qwen

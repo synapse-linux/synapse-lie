@@ -129,6 +129,8 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # retirement declarations must also exist in the format-only variant.
       list(APPEND manifests qwen-format-only-row-retirement-edits.json)
     endif()
+    # Image preparation is common to optimized and format-only Qwen sources.
+    list(APPEND manifests qwen-vision-resize-owned-edits.json)
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)
         # Regenerate exact variants when a recipe changes in an existing build.
