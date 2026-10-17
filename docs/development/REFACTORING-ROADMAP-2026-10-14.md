@@ -899,6 +899,11 @@ focused checks, original-model qualification and merge status remain distinct.
   forward orchestration with C17 owners. Exit: selected paths no longer retain
   upstream Model/Session objects, and error/unload/resource behavior is equal.
   Moving C++ into additional files is not retirement.
+  The October17 C17 `lie_model_root` now owns the count of published Qwen
+  model/sequence/vision-prompt loans and the last-close/retry decision. Normal
+  and ASan/UBSan construction/retirement fixtures pass; selected optimized and
+  format-only products link. Gufo `Model`/`Session` and numerical forward stay
+  live, so this closes only the shared-pointer-count subtask, not 6.2.
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload
@@ -1274,9 +1279,10 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 ## Current execution order
 
 Owner update, October16: finish the phase E implementation before further
-GPU qualification. Run focused local CPU/build/sanitizer checks while refactoring,
-with a95 C ceiling; only small optional localhost GPU checks may precede the
-final GPU gate and must enforce the same ceiling. Do not launch intermediate
+GPU qualification. Run focused local CPU/build/sanitizer checks while refactoring.
+The owner subsequently corrected the GPU temperature ceiling to 100 C; only
+small optional localhost GPU checks may precede the final GPU gate and must
+enforce that ceiling. Do not launch intermediate
 .157 fixtures/model windows or performance benchmarks. Keep all deferred GPU
 and original-model acceptance requirements attached to their existing items;
 implementation complete does not by itself mean phase accepted/merged.

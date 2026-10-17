@@ -2,6 +2,20 @@
 
 # Development progress
 
+## October 17 — explicit C17 Qwen model-root loans
+
+The adapter now gives each published model, sequence and vision prompt a C17
+root loan. The last release invokes checked model close; a failed close retains
+the handle and loan for retry. This removes the model-close decision based on
+`shared_ptr<Runtime>::use_count()` without changing the forward, sampling or
+vision algorithms. Exact source construction/retirement fixtures and the new
+owner/reentry test pass normally and under ASan/UBSan (`detect_leaks=0` because
+LSan cannot initialize under this environment's ptrace restrictions). Both
+optimized and format-only bench/server products link. No GPU or original-model
+test was run for this intermediate phase-E source slice. Gufo `Model` and
+`Session` still own numerical state and forward; phase E remains open.
+
+
 ## October15 — withdraw fork headers; restore ordinary resident C1 ownership
 
 The latest owner instruction withdraws the three fork headers, session

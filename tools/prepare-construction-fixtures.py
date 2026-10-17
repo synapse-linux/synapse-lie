@@ -15,7 +15,7 @@ engine=next(e['new'] for e in edits if e['path'].endswith('engine.cpp'))
 parts=[function(engine,s) for s in ['Model::Model()','bool Model::LieClose(','Session::Session(','bool Session::LieClose(','bool Model::LieLoad(','bool Model::LieCreateSession(']]
 (args.output/'qwen_construction_engine.inc').write_text('// SPDX-License-Identifier: MIT\n'+''.join(parts))
 adapter=(root/'adapters/gufo.cpp').read_text()
-parts=[function(adapter,s) for s in ['static lie_status close_last_runtime(','extern "C" lie_status lie_model_close(','extern "C" lie_status lie_sequence_create(','extern "C" lie_status lie_sequence_close(']]
+parts=[function(adapter,s) for s in ['static lie_status close_runtime_model(void *context,','extern "C" lie_status lie_model_close(','extern "C" lie_status lie_sequence_create(','extern "C" lie_status lie_sequence_close(']]
 (args.output/'qwen_construction_adapter.inc').write_text('// SPDX-License-Identifier: MIT\n'+''.join(parts))
 a=adapter.index('        std::string message;\n#ifdef LIE_GUFO_CONSTRUCTION_OWNERS')
 b=adapter.index('#ifdef LIE_GUFO_QWEN_MATRIX_PLAN',a)

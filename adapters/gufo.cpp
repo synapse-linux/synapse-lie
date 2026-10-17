@@ -8,6 +8,7 @@
 #endif
 #include "lie/executor.h"
 #include "lie/live_session.h"
+#include "lie/model_root.h"
 #include "lie/qwen_matrix.h"
 #include "gufo_matrix_observer.hpp"
 #include "lie/preparation.h"
@@ -60,12 +61,14 @@ extern "C" int lie_gufo_device_identity(char *,size_t) noexcept;
 extern "C" lie_status lie_gufo_device_validate(lie_error *) noexcept;
 namespace qfn = gufo::models::qwen38_flash_next;
 static std::atomic<uint64_t> next_state_domain{1};
+static lie_status close_runtime_model(void *,lie_error *) noexcept;
 static bool same_file_snapshot(const struct stat& a,const struct stat& b) noexcept {
     return b.st_nlink&&a.st_dev==b.st_dev&&a.st_ino==b.st_ino&&a.st_size==b.st_size&&
         a.st_mtim.tv_sec==b.st_mtim.tv_sec&&a.st_mtim.tv_nsec==b.st_mtim.tv_nsec&&
         a.st_ctim.tv_sec==b.st_ctim.tv_sec&&a.st_ctim.tv_nsec==b.st_ctim.tv_nsec;
 }
 struct Runtime {
+    lie_model_root root{};
     lie_attention_dispatch_counter attention_dispatch{};
     lie_qwen_matrix_observer matrix_observer{};
     lie_qwen_output_binding output_binding{};
@@ -94,6 +97,9 @@ struct Runtime {
     std::shared_ptr<const std::vector<lie_dry_breaker>> dry_breakers;
 #endif
     Runtime(){
+        lie_error root_error{};
+        if(lie_model_root_init(&root,close_runtime_model,this,&root_error)!=LIE_OK)
+            throw std::logic_error(root_error.message);
         lie_attention_dispatch_init(&attention_dispatch,
 #if defined(LIE_GUFO_STATE_ACCESS) && LIE_ATTENTION_DISPATCH_STATS
                                     true,
@@ -109,6 +115,31 @@ struct Runtime {
         lie_qwen_preparation_destroy(preparation);for(auto& f:state_files)::close(f.fd);if(steering_bank)lie_steering_bank_release(&steering_bank);
     }
 };
+static lie_status close_runtime_model(void *context,lie_error *e) noexcept {
+    auto *runtime=static_cast<Runtime *>(context);
+#ifdef LIE_GUFO_CHECKED_ROOTS
+    if(!runtime->model)return LIE_OK;
+    try {
+        std::string detail;
+        if(!runtime->model->LieClose(&detail)) {
+            runtime->failed=true;
+            if(e)std::snprintf(e->message,sizeof(e->message),"%s",detail.c_str());
+            return LIE_BACKEND_FAILED;
+        }
+        return LIE_OK;
+    } catch(const std::exception& ex) {
+        runtime->failed=true;
+        if(e)std::snprintf(e->message,sizeof(e->message),"%s",ex.what());
+        return LIE_BACKEND_FAILED;
+    } catch(...) {
+        runtime->failed=true;
+        if(e)std::snprintf(e->message,sizeof(e->message),"Unknown model close exception");
+        return LIE_BACKEND_FAILED;
+    }
+#else
+    (void)runtime;(void)e;return LIE_OK;
+#endif
+}
 struct lie_model { std::shared_ptr<Runtime> runtime; };
 static uint32_t vocab_size(const Runtime& runtime) noexcept {
 #if LIE_C17_QWEN_TOKENIZER
@@ -388,6 +419,8 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         // Publish a closing parent before GPU construction. Every early return
         // or exception now leaves an opaque owner for the C17 admission cleanup.
         auto result=std::make_unique<lie_model>();result->runtime=r;
+        auto root_status=lie_model_root_acquire(&r->root,e);
+        if(root_status!=LIE_OK)return root_status;
         r->failed=true;*out=result.release();
         if(!qfn::Model::LieLoad(path,options,&r->model,&message))
             return error(e,LIE_BACKEND_FAILED,message.c_str());
@@ -425,6 +458,8 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         r->failed=false;
 #else
         auto result=std::make_unique<lie_model>();result->runtime=std::move(r);
+        auto root_status=lie_model_root_acquire(&result->runtime->root,e);
+        if(root_status!=LIE_OK)return root_status;
         *out=result.release();
 #endif
         if(e)e->message[0]=0;
@@ -540,31 +575,10 @@ extern "C" lie_status lie_model_get_info(lie_model *m, lie_model_info *info, lie
         return LIE_OK;
     });
 }
-/* Preserve the ABI's shared Runtime lifetime: closing a model handle while
- * sequences/prompts remain drops that handle only. The last external handle
- * must perform checked child retirement before releasing the Runtime. */
-static lie_status close_last_runtime(const std::shared_ptr<Runtime>& runtime,lie_error *e) noexcept {
-#ifdef LIE_GUFO_CHECKED_ROOTS
-    if(runtime.use_count()!=1||!runtime->model)return LIE_OK;
-    try {
-        std::string detail;
-        if(!runtime->model->LieClose(&detail)) {
-            runtime->failed=true;return error(e,LIE_BACKEND_FAILED,detail.c_str());
-        }
-        return LIE_OK;
-    } catch(const std::exception& ex) {
-        runtime->failed=true;return error(e,LIE_BACKEND_FAILED,ex.what());
-    } catch(...) {
-        runtime->failed=true;return error(e,LIE_BACKEND_FAILED,"Unknown model close exception");
-    }
-#else
-    (void)runtime;(void)e;return LIE_OK;
-#endif
-}
 extern "C" lie_status lie_model_close(lie_model **m, lie_error *e) {
     if (!m || !*m) return error(e, LIE_INVALID, "invalid model handle");
     auto status = owner((*m)->runtime, e, true); if (status != LIE_OK) return status;
-    status=close_last_runtime((*m)->runtime,e);if(status!=LIE_OK)return status;
+    status=lie_model_root_release(&(*m)->runtime->root,e);if(status!=LIE_OK)return status;
     delete *m; *m = nullptr; return LIE_OK; // Sequences pin Runtime independently.
 }
 extern "C" lie_status lie_model_tokenize(lie_model *m, const char *text, size_t bytes,
@@ -756,6 +770,8 @@ extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_
         }
         std::string message;
 #ifdef LIE_GUFO_CONSTRUCTION_OWNERS
+        auto root_status=lie_model_root_acquire(&m->runtime->root,e);
+        if(root_status!=LIE_OK)return root_status;
         auto* retained=result.release();*out=retained;
         if(!m->runtime->model->LieCreateSession(
             m->runtime->model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive,
@@ -786,6 +802,8 @@ extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_
         m->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,"unknown session creation exception");
     }
 #else
+        auto root_status=lie_model_root_acquire(&m->runtime->root,e);
+        if(root_status!=LIE_OK)return root_status;
         *out=result.release();return LIE_OK;
     });
 #endif
@@ -1190,7 +1208,7 @@ extern "C" lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
         (*s)->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,"Unknown sequence close exception");
     }
 #endif
-    status=close_last_runtime((*s)->runtime,e);if(status!=LIE_OK)return status;
+    status=lie_model_root_release(&(*s)->runtime->root,e);if(status!=LIE_OK)return status;
     delete *s; *s = nullptr; return LIE_OK;
 }
 extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t chunk,
@@ -1625,6 +1643,8 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
             if(!unchanged())return error(e,LIE_INVALID,"loaded model/projector files changed during image preparation");
             *required=prompt->tokens.size();if(*required>capacity)return error(e,LIE_BUFFER_SMALL,"vision physical token budget exceeded");
             auto result=std::make_unique<lie_vision_prompt>();result->runtime=m->runtime;result->prompt=std::move(prompt);
+            auto root_status=lie_model_root_acquire(&m->runtime->root,e);
+            if(root_status!=LIE_OK)return root_status;
             std::copy(result->prompt->tokens.begin(),result->prompt->tokens.end(),tokens);*out=result.release();return LIE_OK;
         }catch(const std::bad_alloc&){return error(e,LIE_RESOURCE_LIMIT,"vision preparation allocation failed");}
         catch(const std::exception& ex){return error(e,LIE_INVALID,ex.what());}
@@ -1647,7 +1667,7 @@ extern "C" lie_status lie_vision_prompt_close(lie_vision_prompt **p,lie_error *e
      * owner-thread rule, but do not treat destruction as executor reentry. */
     if((*p)->runtime->owner!=std::this_thread::get_id())
         return error(e,LIE_WRONG_OWNER,"device worker ownership violation");
-    auto status=close_last_runtime((*p)->runtime,e);if(status!=LIE_OK)return status;
+    auto status=lie_model_root_release(&(*p)->runtime->root,e);if(status!=LIE_OK)return status;
     delete *p;*p=nullptr;return LIE_OK;
 }
 

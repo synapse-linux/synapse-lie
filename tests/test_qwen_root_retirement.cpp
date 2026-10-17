@@ -3,6 +3,7 @@
 #include "lie/executor.h"
 #include "lie/checked_release.hpp"
 #include "lie/session_storage.hpp"
+#include "lie/model_root.h"
 #include <cassert>
 #include <cstdio>
 #include <memory>
@@ -50,9 +51,12 @@ public:
 };
 #include "qwen_engine_release.inc"
 }
+static lie_status close_runtime_model(void *,lie_error *) noexcept;
 struct Runtime {
+    lie_model_root root{};
     std::shared_ptr<qfn::Model> model;
     std::thread::id owner=std::this_thread::get_id();bool failed=false;
+    Runtime(){assert(lie_model_root_init(&root,close_runtime_model,this,nullptr)==LIE_OK);}
 };
 struct lie_model {std::shared_ptr<Runtime> runtime;};
 struct lie_sequence {std::shared_ptr<Runtime> runtime;std::unique_ptr<qfn::Session> session;};
@@ -79,7 +83,8 @@ static lie_model* create() {
     model.executor_=std::make_unique<Resource>("executor");
     model.device_=std::make_unique<Resource>("weights");
     model.ngram_=std::make_unique<Resource>("reader");
-    model.reader_=std::make_shared<Resource>("reader-map");return m;
+    model.reader_=std::make_shared<Resource>("reader-map");
+    assert(lie_model_root_acquire(&m->runtime->root,nullptr)==LIE_OK);return m;
 }
 int main() {
     lie_error e{};
@@ -87,6 +92,7 @@ int main() {
         auto *m=create();auto *s=new lie_sequence;
         s->runtime=m->runtime;
         s->session=std::make_unique<qfn::Session>(m->runtime->model,std::make_unique<Resource>("sequence"));
+        assert(lie_model_root_acquire(&s->runtime->root,nullptr)==LIE_OK);
         const std::weak_ptr<Runtime> weak=m->runtime;
         auto *before=s;events.clear();fault=failure;
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&events.empty()&&!weak.expired());
@@ -99,6 +105,7 @@ int main() {
         assert(collapsed==expected);
     }
     auto *m=create();auto *prompt=new lie_vision_prompt{m->runtime};
+    assert(lie_model_root_acquire(&prompt->runtime->root,nullptr)==LIE_OK);
     const std::weak_ptr<Runtime> weak=m->runtime;events.clear();fault="vision";
     assert(lie_model_close(&m,&e)==LIE_OK&&!m&&events.empty());
     assert(lie_vision_prompt_close(&prompt,&e)==LIE_BACKEND_FAILED&&prompt&&!weak.expired());
@@ -107,6 +114,7 @@ int main() {
     std::thread wrong([&]{assert(lie_model_close(&m,&e)==LIE_WRONG_OWNER&&m==saved);});wrong.join();
     assert(events.empty());assert(lie_model_close(&m,&e)==LIE_OK&&!m);
     m=create();auto *s=new lie_sequence{m->runtime,std::make_unique<qfn::Session>(m->runtime->model,std::make_unique<Resource>("sequence"))};
+    assert(lie_model_root_acquire(&s->runtime->root,nullptr)==LIE_OK);
     preparation_fault=true;events.clear();
     assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s&&events.empty());
     preparation_fault=false;assert(lie_sequence_close(&s,&e)==LIE_OK&&!s);

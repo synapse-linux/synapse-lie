@@ -16,5 +16,5 @@ engine=next(e['new'] for e in edits if e['path'].endswith('engine.cpp'))
 parts=[function(engine,s) for s in ['Model::Model()','bool Model::LieClose(','Session::Session(','bool Session::LieClose(']]
 (args.output/'qwen_engine_release.inc').write_text('// SPDX-License-Identifier: MIT\n// Exact host bindings from the selected engine variant; no forward bodies.\n'+''.join(parts))
 adapter=(root/'adapters/gufo.cpp').read_text()
-parts=[function(adapter,s) for s in ['static lie_status close_last_runtime(','extern "C" lie_status lie_model_close(','extern "C" lie_status lie_sequence_close(','extern "C" lie_status lie_vision_prompt_close(']]
+parts=[function(adapter,s) for s in ['static lie_status close_runtime_model(void *context,','extern "C" lie_status lie_model_close(','extern "C" lie_status lie_sequence_close(','extern "C" lie_status lie_vision_prompt_close(']]
 (args.output/'qwen_adapter_release.inc').write_text('// SPDX-License-Identifier: MIT\n// Exact published-handle release functions; recording types supplied by test.\n'+''.join(parts))

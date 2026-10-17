@@ -4,6 +4,7 @@
 #include "lie/executor.h"
 #include "lie/checked_release.hpp"
 #include "lie/session_storage.hpp"
+#include "lie/model_root.h"
 #include "lie/steering.h"
 #include "lie/qwen_matrix.h"
 #include <algorithm>
@@ -169,11 +170,14 @@ public:
 };
 #include "qwen_construction_engine.inc"
 }
+static lie_status close_runtime_model(void *,lie_error *) noexcept;
 struct Runtime {
+    lie_model_root root{};
     std::shared_ptr<qfn::Model> model;bool failed=false;
     std::thread::id owner=std::this_thread::get_id();
     lie_steering_bank *steering_bank=nullptr;lie_steering_settings steering_defaults{};
     lie_qwen_matrix_observer matrix_observer{};
+    Runtime(){assert(lie_model_root_init(&root,close_runtime_model,this,nullptr)==LIE_OK);}
 };
 struct lie_model {std::shared_ptr<Runtime> runtime;};
 struct lie_sequence {
@@ -234,6 +238,7 @@ int main() {
         close_fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&!live_resources);
     }
     auto *empty=new lie_model{std::make_shared<Runtime>()};
+    assert(lie_model_root_acquire(&empty->runtime->root,nullptr)==LIE_OK);
     assert(lie_model_close(&empty,&e)==LIE_OK&&!empty);
     {
         fault.clear();lie_model *m=nullptr;assert(open(&m,&e)==LIE_OK&&m);
