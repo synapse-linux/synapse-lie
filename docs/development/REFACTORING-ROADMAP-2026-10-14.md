@@ -75,10 +75,30 @@ changes and is not causal performance evidence for D.
 
 ### Phase E execution checklist
 
+**Parent-block status (the merge boundary):**
+
+| Phase E block | Complete? | Current boundary |
+| --- | --- | --- |
+| E01–E05 | **Yes** | Accepted blocks with receipts below. |
+| E06 | **No** | Source/host work is recorded; original-model acceptance waits for E11. |
+| E07 | **No** | Source/host V1–V4 are recorded; model dispatch and numerical acceptance wait for E11. |
+| E08 | **No** | E08.1/E08.2/E08.V host checks are recorded; original-model/device acceptance waits for E11. |
+| E09 | **No — E09.1 active** | Sequence/decode/KV ownership and both cache-OFF product paths remain; E09.2 checks MTP session integration, not its E06 algorithm. |
+| E10 | **No** | Vision preparation, restore and fault acceptance remain. |
+| E11 | **No** | Coordinated original-model acceptance remains. |
+| E12 | **No** | Qualified provider retirement and product/contracts receipt remain. |
+| E13 | **No** | Historical matched Q2 benchmark and handoff remain. |
+
+The `[x]` marks below for E06–E08 refer only to their named source/host
+subchecks. They do **not** mark those parent blocks, phase E, or its merge
+boundary complete. Phase F remains deferred by the owner.
+
 **Current handoff (2026-10-18):** E08.V is closed within its linked host scope
 ([receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json)). E09.1
 is the only active block. E08's original-model/device acceptance and the E08
-parent remain open. No E09 implementation or phase-end benchmark has started.
+parent remain open. The first E09.1 C17 live-frontier extraction has a host
+receipt; the selected cache-OFF source contract is still disabled and failing.
+No phase-end benchmark has started.
 Keep parent gates open until their own acceptance evidence exists; a checked
 source/host slice is not original-model acceptance.
 
@@ -158,12 +178,16 @@ source/host slice is not original-model acceptance.
 - [ ] **E09.1 — active:** repair and prove both cache-OFF comparison paths.
   - [ ] Verify one shared outer sequence owner across bench/server and the
     C17 isolated/batched decode admission and KV-use boundary.
+    - [x] Move plain-AR live-reuse admission and physical-frontier comparison
+      from the Qwen C++ adapter to C17 policy, preserving the adapter's
+      device-failure handling; see the [host receipt](validation/refactor-e09-1a-live-frontier-2026-10-18.json).
   - [ ] Repair selected optimized exact-edit composition; re-enable and pass
     the disabled `qwen-q2-optimized-cache-off-source-contract`.
   - [ ] Repair format-only product access to `Model::device_`; link both
     cache-OFF bench/server products and record the comparison-path receipt.
 - [ ] E09.2: one shared outer sequence and C17 isolated/batched decode, KV,
-  sampler/MTP commit, rollback, cancellation and partial-mutation decisions.
+  sampler and **MTP session integration** (commit, rollback, cancellation and
+  partial mutation). The E06 draft/proposal algorithm stays unchanged.
 - [ ] E09.V: normal/sanitizer and linked lifecycle checks, then E09 receipt;
   retire provider `Session` only after the reached path is proved.
 - [ ] E10.1: original-image preparation and encoder ownership through the
@@ -277,7 +301,7 @@ E06–E12 gates, before phase E handoff.
 | E08.1 — model load/ownership | [x] Closed in host scope | [Receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json): ordered open, ownership, partial lifetime and linked Qwen host products; original-model acceptance remains E11. |
 | E08.2 — model retry/close | [x] Closed in host scope | [Receipt](validation/refactor-e08-2-model-fault-retry-2026-10-18.json): partial construction, repeated/failed close, close-only retry and synthetic failed HIP drain pass normal and ASan/UBSan checks. Real-device fault evidence remains outside this host receipt. |
 | E08.V — model lifecycle acceptance | [x] Closed in host scope | [Receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json): four actual linked bench/server pairs reject a missing model before device admission; synthetic shared-core success/close and actual-source host lifetime tests pass. Original-model and real-device fault acceptance remain E11; provider `Model` stays. |
-| E09.1 — shared session/decode | [ ] **Active** | Complete the three E09.1 checks above: one sequence owner and C17 decode/KV boundary, selected optimized + cache-OFF source composition, format-only + cache-OFF product access to `Model::device_`; re-enable the explicit cache-OFF CTest and link both products before claiming the documented old ring/native comparison. |
+| E09.1 — shared session/decode | [ ] **Active** | C17 live-frontier subcheck has a [host receipt](validation/refactor-e09-1a-live-frontier-2026-10-18.json). Complete the remaining shared sequence/decode/KV boundary, selected optimized + cache-OFF source composition, and format-only + cache-OFF product access to `Model::device_`; re-enable the explicit cache-OFF CTest and link both products before claiming the documented old ring/native comparison. |
 | E09.2 — commit/rollback/cancel | [ ] Pending E09.1 | Preserve sampler/MTP token choice and order; close partial mutation, cancellation and output publication. |
 | E09.V — session lifecycle acceptance | [ ] Pending E09.2 | Normal/sanitizer linked evidence and receipt before retiring the reached provider `Session`. |
 | E10.1 — vision preparation/ownership | [ ] Pending E09.V | Trace original-image preparation, encoder and state across shared request/model boundaries. |

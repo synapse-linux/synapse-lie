@@ -1,0 +1,56 @@
+{
+  "schema": "lie.refactor.e09.host.v1",
+  "date": "2026-10-18",
+  "block": "E09.1a",
+  "scope": "Move plain-AR resident admission and physical-history comparison from the transitional Qwen C++ adapter into model-neutral C17 sequence policy; preserve the existing error order and adapter-owned device failure handling.",
+  "source_sha256": {
+    "adapters/gufo.cpp": "20673caaffaeabe1ad0a141795a62db136a3b741ee20cca4864df48990669738",
+    "include/lie/sequence_policy.h": "1ef31b35181057c5e9cd49851799cd5e2837c0ea7e941fac27f14534c271a07f",
+    "src/sequence_policy.c": "6256cadffe9e42b5a537a8d529491563f3cc599a0166a753d2f0a3312843c4e5",
+    "tests/test_sequence_policy.c": "bbf2b6afe9f2dd3fcceaa5628fb63e815f55586483cc11f5297e0da3f7a01cd9"
+  },
+  "linked_products_sha256": {
+    "selected_bench": "d7969f5e8d434064a1f3325a500d5d4fee55128375f2391f2bf79a0aaa66f9b9",
+    "selected_server": "1db39974a8c63868fb10d3b79c2fae921141c153a37a86a3cdcabd53392b58bc",
+    "format_only_bench": "c2563dac0c5d589de42a7ef1abce65dcb41a64ea0f48a7dd607708aa1ef006eb",
+    "format_only_server": "afabc22f1c668580804149bb23055d6f1caef2138e23839ccc89913bbb599052"
+  },
+  "checks": [
+    {
+      "command": "cmake --build build/ref-e07-v3-qwen-selected-product-20261017 --target test-sequence-policy synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake --build build/ref-e07-v3-qwen-format-product-20261017 --target synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-v3-qwen-selected-product-20261017 -R '^(core-resident-sessions|sequence-policy-frontiers)$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "2/2"
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R '^sequence-policy-frontiers$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "1/1",
+      "environment": "ASan/UBSan host build with LeakSanitizer-capable execution"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "retained_failure": {
+    "command": "ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R '^sequence-policy-frontiers$' --output-on-failure",
+    "exit_code": 8,
+    "reason": "LeakSanitizer stopped under restricted ptrace before test assertions",
+    "resolution": "The same test passed 1/1 with LeakSanitizer-capable execution"
+  },
+  "verdict": {
+    "c17_live_policy_and_normal_host_test": "passed",
+    "selected_and_format_only_link": "passed",
+    "original_model_or_gpu_run": "not run",
+    "full_e09_1_acceptance": "open",
+    "phase_e_complete": false
+  }
+}

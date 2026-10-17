@@ -110,8 +110,24 @@ static void completed_prefill(void) {
     before.position=UINT32_MAX-1;before.context=UINT32_MAX;after=before;after.position++;
     assert(lie_sequence_check_prefill_complete(&before,&after,UINT32_MAX,UINT32_MAX,&e)==LIE_OK);
 }
+static void live_frontiers(void) {
+    lie_error e={0};
+    const int32_t physical[]={3,4,5,6}, changed[]={3,4,6,5};
+    assert(lie_sequence_check_live_admission(true,false,&e)==LIE_OK);
+    assert(lie_sequence_check_live_admission(false,true,&e)==LIE_UNSUPPORTED);
+    assert(!strcmp(e.message,"live reuse requires plain AR state"));
+    assert(lie_sequence_check_live_admission(true,true,&e)==LIE_CANCELLED);
+    assert(!strcmp(e.message,"cancelled live state"));
+    assert(lie_sequence_check_live(true,4,physical,4,physical,4,&e)==LIE_OK);
+    assert(lie_sequence_check_live(true,4,physical,4,changed,4,&e)==LIE_BACKEND_FAILED);
+    assert(!strcmp(e.message,"resident physical frontier mismatch"));
+    assert(lie_sequence_check_live(true,4,physical,3,physical,4,&e)==LIE_BACKEND_FAILED);
+    assert(lie_sequence_check_live(false,4,physical,4,physical,4,&e)==LIE_BACKEND_FAILED);
+    assert(lie_sequence_check_live(true,0,NULL,0,NULL,0,&e)==LIE_OK);
+    assert(lie_sequence_check_live(true,0,NULL,1,NULL,0,&e)==LIE_INVALID);
+}
 int main(void) {
-    batch_admission();prefix_frontiers();completed_frontiers();completed_prefill();
+    batch_admission();prefix_frontiers();completed_frontiers();completed_prefill();live_frontiers();
     puts("C17 sequence policy: CPU admission/frontier controls passed; no inference");
     return 0;
 }

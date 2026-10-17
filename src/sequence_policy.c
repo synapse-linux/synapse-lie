@@ -74,3 +74,26 @@ lie_status lie_sequence_check_decode(const lie_sequence_frontier *s,
         return refuse(e,LIE_BACKEND_FAILED,"invalid_decode_frontier");
     return LIE_OK;
 }
+
+lie_status lie_sequence_check_live_admission(bool plain_ar, bool cancelled,
+    lie_error *e) {
+    if (!plain_ar)
+        return refuse(e, LIE_UNSUPPORTED, "live reuse requires plain AR state");
+    if (cancelled)
+        return refuse(e, LIE_CANCELLED, "cancelled live state");
+    return LIE_OK;
+}
+
+lie_status lie_sequence_check_live(bool valid, size_t position,
+    const int32_t *physical, size_t physical_count,
+    const int32_t *expected, size_t expected_count, lie_error *e) {
+    if ((!physical && physical_count) || (!expected && expected_count))
+        return refuse(e, LIE_INVALID, "invalid live history");
+    if (!valid || position != expected_count ||
+        physical_count != expected_count ||
+        (expected_count && memcmp(physical, expected,
+                                   expected_count * sizeof(*expected))))
+        return refuse(e, LIE_BACKEND_FAILED,
+                      "resident physical frontier mismatch");
+    return LIE_OK;
+}

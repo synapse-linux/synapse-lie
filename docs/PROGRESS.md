@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 18 — E09.1 C17 live-frontier policy
+
+The [E09.1a host receipt](development/validation/refactor-e09-1a-live-frontier-2026-10-18.json)
+records the first extraction from the transitional Qwen C++ adapter: plain-AR
+live-reuse admission and exact physical-history comparison now use the C17
+sequence policy. The adapter still borrows Gufo's token view and owns poisoning
+on a divergent device frontier. Qwen selected and format-only bench/server
+products link; focused normal tests pass 2/2 and ASan/UBSan host policy passes
+1/1. The earlier attempt to duplicate cache-OFF deltas across whole-file
+manifests was withdrawn before acceptance. E09.1 remains open: shared
+decode/KV ownership, both cache-OFF product paths and original-model behavior
+are unproven. No model/GPU run or PP/TG benchmark occurred.
+
 ## October 18 — E08.V linked model lifecycle host acceptance
 
 The [E08.V receipt](development/validation/refactor-e08-v-linked-lifecycle-2026-10-18.json)

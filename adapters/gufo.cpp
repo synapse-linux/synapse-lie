@@ -1147,16 +1147,15 @@ extern "C" lie_status lie_sequence_live_check(lie_sequence *s,
     const int32_t *tokens,size_t count,lie_error *e) {
     if(!s||(!tokens&&count))return error(e,LIE_INVALID,"invalid live history");
     return guarded(s->runtime,e,[&] {
-        /* MTP and directional steering retain additional policy state. They
-         * keep the qualified fresh-sequence path until separately admitted. */
-        if(s->runtime->drafts || s->steering)
-            return error(e,LIE_UNSUPPORTED,"live reuse requires plain AR state");
-        if(s->cancelled.load())return error(e,LIE_CANCELLED,"cancelled live state");
+        const auto admission=lie_sequence_check_live_admission(
+            !(s->runtime->drafts || s->steering),s->cancelled.load(),e);
+        if(admission!=LIE_OK)return admission;
         const auto ids=s->session->Tokens();
-        if(!s->session->IsValid()||s->session->Position()!=count||ids.size()!=count||
-           (count&&std::memcmp(ids.data(),tokens,count*sizeof(*tokens))))
-            return failed(s->runtime,e,"resident physical frontier mismatch");
-        return LIE_OK;
+        const auto status=lie_sequence_check_live(s->session->IsValid(),
+            s->session->Position(),ids.data(),ids.size(),
+            tokens,count,e);
+        return status==LIE_BACKEND_FAILED ?
+            failed(s->runtime,e,"resident physical frontier mismatch") : status;
     });
 }
 extern "C" lie_status lie_sequence_live_begin(lie_sequence *s,
