@@ -9,6 +9,7 @@
 #include "lie/executor.h"
 #include "lie/live_session.h"
 #include "lie/model_root.h"
+#include "lie/model_files.h"
 #include "lie/qwen_matrix.h"
 #include "gufo_matrix_observer.hpp"
 #include "lie/preparation.h"
@@ -38,6 +39,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <exception>
 #include <limits>
@@ -47,9 +49,6 @@
 #include <stdexcept>
 #include <thread>
 #include <vector>
-#include <fcntl.h>
-#include <sys/stat.h>
-#include <unistd.h>
 #ifdef LIE_GUFO_STATE_ACCESS
 #include "gufo-state/access.hpp"
 #include "gufo_matrix_plan.hpp"
@@ -63,11 +62,6 @@ extern "C" lie_status lie_gufo_device_validate(lie_error *) noexcept;
 namespace qfn = gufo::models::qwen38_flash_next;
 static std::atomic<uint64_t> next_state_domain{1};
 static lie_status close_runtime_model(void *,lie_error *) noexcept;
-static bool same_file_snapshot(const struct stat& a,const struct stat& b) noexcept {
-    return b.st_nlink&&a.st_dev==b.st_dev&&a.st_ino==b.st_ino&&a.st_size==b.st_size&&
-        a.st_mtim.tv_sec==b.st_mtim.tv_sec&&a.st_mtim.tv_nsec==b.st_mtim.tv_nsec&&
-        a.st_ctim.tv_sec==b.st_ctim.tv_sec&&a.st_ctim.tv_nsec==b.st_ctim.tv_nsec;
-}
 struct Runtime {
     lie_model_root root{};
     lie_attention_dispatch_counter attention_dispatch{};
@@ -87,8 +81,7 @@ struct Runtime {
     lie_steering_bank *steering_bank{};
     lie_steering_info steering_bank_info{};
     lie_steering_settings steering_defaults{};
-    struct StateFile { int fd;struct stat stat; };
-    std::vector<StateFile> state_files;
+    lie_model_files *state_files{};
     std::shared_ptr<const gufo::sampling::ConstraintVocabulary> vocabulary;
 #if !LIE_C17_QWEN_TOKENIZER
     std::unique_ptr<lie_gufo::PromptVocabulary> prompt_vocabulary;
@@ -101,6 +94,8 @@ struct Runtime {
         lie_error root_error{};
         if(lie_model_root_init(&root,close_runtime_model,this,&root_error)!=LIE_OK)
             throw std::logic_error(root_error.message);
+        if(lie_model_files_open(&state_files,&root_error)!=LIE_OK)
+            throw std::bad_alloc();
         lie_attention_dispatch_init(&attention_dispatch,
 #if defined(LIE_GUFO_STATE_ACCESS) && LIE_ATTENTION_DISPATCH_STATS
                                     true,
@@ -113,7 +108,12 @@ struct Runtime {
 #if LIE_C17_QWEN_TOKENIZER
         lie_qwen_tokenizer_close(&tokenizer);
 #endif
-        lie_qwen_preparation_destroy(preparation);for(auto& f:state_files)::close(f.fd);if(steering_bank)lie_steering_bank_release(&steering_bank);
+        lie_qwen_preparation_destroy(preparation);
+        lie_error close_error{};
+        if(lie_model_files_close(&state_files,&close_error)!=LIE_OK){
+            std::fprintf(stderr,"%s\n",close_error.message);std::abort();
+        }
+        if(steering_bank)lie_steering_bank_release(&steering_bank);
     }
 };
 static lie_status close_runtime_model(void *context,lie_error *e) noexcept {
@@ -349,12 +349,11 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         // Retain only descriptors/stat witnesses, not a second mapped payload.
         // No weight hashing unless the shared core explicitly admits SSD.
 #ifdef LIE_DS4_RUNTIME_CACHE
-        std::vector<struct stat> witnesses;
         auto witness_files=[&](const gufo::core::GgufReader& reader){
             for(const auto& region:reader.GetMappedRegions()){
-                struct stat st{};if(::fstat(region.file_descriptor,&st)||!st.st_nlink)
-                    return error(e,LIE_INVALID,"cannot witness model file before load");
-                witnesses.push_back(st);
+                const auto rc=lie_model_files_witness(r->state_files,
+                    region.file_descriptor,e);
+                if(rc!=LIE_OK)return rc;
             }
             return LIE_OK;
         };
@@ -367,15 +366,9 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
 #endif
         auto pin_files=[&](const gufo::core::GgufReader& reader){
             for(const auto& region:reader.GetMappedRegions()){
-                int fd=::fcntl(region.file_descriptor,F_DUPFD_CLOEXEC,0);struct stat st{};
-                if(fd<0)return error(e,LIE_RESOURCE_LIMIT,"cannot pin model identity file");
-                if(::fstat(fd,&st)){::close(fd);return error(e,LIE_INVALID,"cannot inspect model identity file");}
-#ifdef LIE_DS4_RUNTIME_CACHE
-                if(r->state_files.size()>=witnesses.size()||!same_file_snapshot(witnesses[r->state_files.size()],st)){
-                    ::close(fd);return error(e,LIE_INVALID,"target, predictor or projector files changed during load");
-                }
-#endif
-                try{r->state_files.push_back({fd,st});}catch(...){::close(fd);throw;}
+                const auto rc=lie_model_files_pin(r->state_files,
+                    region.file_descriptor,e);
+                if(rc!=LIE_OK)return rc;
             }
             return LIE_OK;
         };
@@ -453,8 +446,9 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         if(!admitted_expert||admitted_expert->type!=precheck_quant)
             return error(e,LIE_INVALID,"model quantization changed during load");
         for(const auto* reader:readers)if(reader){auto pinned=pin_files(*reader);if(pinned!=LIE_OK)return pinned;}
-        if(r->state_files.size()!=witnesses.size())return error(e,LIE_INVALID,"admitted model file set changed during load");
 #endif
+        auto sealed=lie_model_files_seal(r->state_files,e);
+        if(sealed!=LIE_OK)return sealed;
 #ifdef LIE_GUFO_CONSTRUCTION_OWNERS
         r->failed=false;
 #else
@@ -525,11 +519,12 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
         if(m->runtime->drafts)return error(e,LIE_UNSUPPORTED,"complete predictor state required for MTP SSD identity");
 #endif
         std::vector<int> fds;
-        for(const auto& f:m->runtime->state_files){struct stat st{};
-            if(::fstat(f.fd,&st)||!same_file_snapshot(f.stat,st))
-                return error(e,LIE_INVALID,"model files changed after load; SSD identity refused");
-            fds.push_back(f.fd);
-        }
+        if(lie_model_files_validate(m->runtime->state_files,e)!=LIE_OK)
+            return error(e,LIE_INVALID,"model files changed after load; SSD identity refused");
+        const auto file_count=lie_model_files_count(m->runtime->state_files);
+        fds.reserve(file_count);
+        for(size_t i=0;i<file_count;++i)
+            fds.push_back(lie_model_files_descriptor(m->runtime->state_files,i));
         char device[1024],policy[2048],mtp_policy[128]={};if(!lie_gufo_device_identity(device,sizeof(device)))return error(e,LIE_INVALID,"SSD device identity unavailable");
 #ifdef LIE_DS4_RUNTIME_CACHE
         const char *format="ds4-qwen-payload-v2/full-index/eager-pool";
@@ -1613,11 +1608,8 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
     return guarded(m->runtime,e,[&]{
         auto encoder=m->runtime->model->VisionEncoder();
         if(!m->runtime->vision_admitted||!encoder)return error(e,LIE_UNSUPPORTED,"vision encoder not admitted");
-        auto unchanged=[&]{for(const auto& f:m->runtime->state_files){struct stat st{};
-            if(::fstat(f.fd,&st)||!st.st_nlink||st.st_dev!=f.stat.st_dev||st.st_ino!=f.stat.st_ino||st.st_size!=f.stat.st_size||
-               st.st_mtim.tv_sec!=f.stat.st_mtim.tv_sec||st.st_mtim.tv_nsec!=f.stat.st_mtim.tv_nsec||
-               st.st_ctim.tv_sec!=f.stat.st_ctim.tv_sec||st.st_ctim.tv_nsec!=f.stat.st_ctim.tv_nsec)return false;}return true;};
-        if(!unchanged())return error(e,LIE_INVALID,"loaded model/projector files changed before image preparation");
+        if(lie_model_files_validate(m->runtime->state_files,e)!=LIE_OK)
+            return error(e,LIE_INVALID,"loaded model/projector files changed before image preparation");
         try{
             auto chat=lie_gufo::translate_chat(*input);if(!chat)return error(e,LIE_INVALID,"invalid vision chat template");
             auto validation=lie_vision_batch_validate(input,images,n,e);
@@ -1663,7 +1655,8 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
             auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>(gufo::models::qwen::vision::Prepare(
                 m->runtime->model->tokenizer(),chat->messages,chat->tools,opts,encoder->identity(),m->runtime->model->MaxContext()));
 #endif
-            if(!unchanged())return error(e,LIE_INVALID,"loaded model/projector files changed during image preparation");
+            if(lie_model_files_validate(m->runtime->state_files,e)!=LIE_OK)
+                return error(e,LIE_INVALID,"loaded model/projector files changed during image preparation");
             *required=prompt->tokens.size();if(*required>capacity)return error(e,LIE_BUFFER_SMALL,"vision physical token budget exceeded");
             auto result=std::make_unique<lie_vision_prompt>();result->runtime=m->runtime;result->prompt=std::move(prompt);
             auto root_status=lie_model_root_acquire(&m->runtime->root,e);

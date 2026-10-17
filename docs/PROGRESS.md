@@ -19747,3 +19747,18 @@ orientations; the C path passes ASan/UBSan. Both source variants and client
 builds are recorded in the [pixel preparation receipt](development/validation/refactor-vision-pixels-preparation-2026-10-17.json).
 The provider still stores the prepared prompt and handles the HIP encoder.
 No GPU inference, vision quality or performance gate ran; phase E is open.
+
+### Phase E: model-file identity ownership (October17)
+
+The selected Qwen adapter now calls the C17 `lie_model_files` owner for GGUF
+file witnesses, duplicated descriptors and identity checks. The previous C++
+file list and separate pre-Vision stat loop are gone. Target, predictor and
+projector retain their observed order, and SSD identity still hashes the same
+descriptors. Strict C17, focused CTest, ASan/UBSan and optimized/format-only
+bench/server builds pass. The first product build exposed one remaining call
+to the removed C++ check; the corrected build passes. An initial receipt-list
+edit also forced provider inventory verification and was removed because this
+component belongs to the product adapter, not the provider archive. Both
+failures are retained in the [file identity receipt](development/validation/refactor-model-file-identity-2026-10-17.json).
+No model/GPU inference or performance test ran. Gufo Model/Session and reader
+ownership, original-model fault checks and phase E remain open.

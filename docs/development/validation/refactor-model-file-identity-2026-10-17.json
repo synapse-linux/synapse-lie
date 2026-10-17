@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No GPU/model execution or throughput claim",
+    "Private Gufo Model/Session and mapped-reader lifetimes remain",
+    "No phase-E closure or develop merge"
+  ],
+  "host_checks": {
+    "asan_ubsan": "exit0 with detect_leaks=0",
+    "leak_detection_claim": false,
+    "ordered_file_identity": "single/multiple witnesses, reordered pins, missing pins, changed size, source-FD close, checked owner close",
+    "sanitizer_log": "evidence/ref-e-model-files-r82-20261017/sanitizer.log",
+    "strict_c17": "exit0",
+    "strict_log": "evidence/ref-e-model-files-r82-20261017/strict-c17.log"
+  },
+  "preserved_failures": [
+    {
+      "cause": "one Vision post-prepare call still used the removed C++ unchanged lambda; migrated to the C17 check",
+      "exit_code": 1,
+      "log": "evidence/ref-e-model-files-r82-20261017/build.log",
+      "stage": "first optimized product compile"
+    },
+    {
+      "cause": "new adapter-only files had been added to the provider-owned inventory, invalidating the pinned provider receipt; removed that inventory edit",
+      "exit_code": 1,
+      "log": "evidence/ref-e-model-files-r82-20261017/build-retry.log",
+      "stage": "first optimized product rebuild"
+    }
+  ],
+  "products": {
+    "format_only": {
+      "bench": "build/ref-e-model-files-fmt-product-r83-20261017/synapse-lie-bench",
+      "bench_sha256": "37a5b70274ff4c37edb70f4f49bc7662ed3fbd75baae2a3e2c6558a42ffbff3b",
+      "focused_ctest": "2/2 exit0",
+      "gpu_masked_build_info": "exit0",
+      "server": "build/ref-e-model-files-fmt-product-r83-20261017/synapse-lie-server",
+      "server_sha256": "0f375f6e4681197b91461b186e633281d67df9e76121345c6bd4f2bdc91a25fa"
+    },
+    "optimized": {
+      "bench": "build/ref-e-model-files-product-r82-20261017/synapse-lie-bench",
+      "bench_sha256": "a0e597f6249ee838f5609258af4948bc3e30dbcd975e1a9078f57ebe8e3aaefe",
+      "focused_ctest": "2/2 exit0",
+      "gpu_masked_build_info": "exit0",
+      "server": "build/ref-e-model-files-product-r82-20261017/synapse-lie-server",
+      "server_sha256": "a6a5308ab63f22d601caeed3eae62b4375e0b96f740a0e3212657d52f92ca8fb"
+    }
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected Qwen model-file identity owner",
+  "source_sha256": {
+    "CMakeLists.txt": "66c91c6d78e9734d89afe44733823a925765f67003783f2b6fc6eb95b7b7ae09",
+    "adapters/gufo.cpp": "a9b41c617c38947fa7eaac13a6be9eef5e108453781824fabf80274bcb1a43a4",
+    "include/lie/model_files.h": "9ac05487771ae2b53e9e6b0993967cc1b3e387d804f177f6694adffbc83c93bd",
+    "src/model_files.c": "bb76fbc4d215a83078601e2b9c1916216e226906847b8b4af559978075baeb0a",
+    "tests/test_model_files.c": "6b017032595460874385eba11567c93040ef7411abb02b580bcf0382cb020c99"
+  }
+}

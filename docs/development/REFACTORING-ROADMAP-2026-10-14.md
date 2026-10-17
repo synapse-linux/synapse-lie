@@ -919,6 +919,13 @@ focused checks, original-model qualification and merge status remain distinct.
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload
   and retained resource cleanup before deleting each bridge. Do not call an
   in-process adapter a completed autonomous backend.
+  The adapter's target/predictor/projector identity witnesses, ordered pinning,
+  descriptor retention and post-load rechecks now have one C17 owner. The
+  selected optimized and format-only Qwen bench/server products link; host
+  checks cover reordered and changed files, missing pins, retained descriptors
+  and close failure. This removes the duplicate C++ stat policy but leaves
+  Gufo Model/Session and mapped-reader ownership open. See the
+  [model-file receipt](validation/refactor-model-file-identity-2026-10-17.json).
   C17 graph/warmup/capture/retirement ownership is now prepared through actual
   Executor, PLE, steering, rollback and vision-invalidation callers. The
   original eager/capture/replay/drain sequence matches 5,120 CPU event walks;
