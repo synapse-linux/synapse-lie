@@ -12,6 +12,7 @@
 #include <array>
 #include <cstring>
 #include <span>
+#include <cstdint>
 #ifndef LIE_GUFO_DIRECTIONAL_STEERING
 #error "State binding requires the verified directional-steering provider variant"
 #endif
@@ -25,6 +26,17 @@
 #error "MTP state access requires the verified complete predictor-history variant"
 #endif
 #endif
+namespace lie_gufo {
+/* The format-only provider retains its original hash vector. The selected
+ * optimized Prompt lends the same bytes from its C17 request owner. */
+template<class Prompt>
+std::span<const std::uint8_t> VisionCacheIdentity(const Prompt& prompt) {
+  if constexpr (requires { prompt.CacheIdentity(); })
+    return prompt.CacheIdentity();
+  else
+    return prompt.cache_identity;
+}
+}
 namespace gufo::models::qwen38_flash_next {
 class LieStateAccess {
   // The format-only provider retains the original scalar Session fields.
@@ -139,7 +151,7 @@ public:
   static bool SemanticScope(const Session& s,std::array<unsigned char,32>& scope) {
     scope.fill(0);
     if(!s.image_prompt_)return true;
-    const auto identity=s.image_prompt_->CacheIdentity();
+    const auto identity=lie_gufo::VisionCacheIdentity(*s.image_prompt_);
     if(identity.size()!=scope.size())return false;
     std::copy(identity.begin(),identity.end(),scope.begin());
     return true;
@@ -162,7 +174,7 @@ public:
     lie_kvc_span positions{};std::array<unsigned char,32> scope{};
     if(scoped){
       if(vision){
-        const auto identity=s.image_prompt_->CacheIdentity();
+        const auto identity=lie_gufo::VisionCacheIdentity(*s.image_prompt_);
         if(identity.size()!=32){error="missing prepared vision scope";return LIE_INVALID;}
         std::copy(identity.begin(),identity.end(),scope.begin());
       }else if(!owned_scope){error="missing admitted semantic scope";return LIE_INVALID;}

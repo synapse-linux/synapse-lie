@@ -1294,13 +1294,15 @@ focused checks, original-model qualification and merge status remain distinct.
   device consumption and source retirement remain open.
   The selected image-prefix and full-request cache identities now live in one
   C17 request owner. The provider `Prompt` borrows the selected digest through
-  a span and keeps only the pixel payload and token/grid vectors needed by its
-  current numerical bridge. The adapter, session snapshot bridge and device
+  a span. The same C17 scope now accepts the final RGB8 allocation from its
+  two staging slots without a copy; the HIP encoder receives an immutable
+  image view. The provider still keeps token/grid vectors needed by its
+  current bridge. The adapter, session snapshot bridge and device
   input read the same owner; no second RGB copy or hash vector is retained.
   Text, one-image and two-image prompt parity, lifetime sanitizer and linked
   clients are recorded in the [prompt scope receipt](validation/refactor-vision-prompt-scope-2026-10-17.json).
-  This removes identity storage/selection from Gufo, not its remaining
-  `Prompt` pixel/token storage, original-image qualification or 6.3.
+  This removes identity and final RGB8 storage from Gufo, not its remaining
+  `Prompt` token/grid storage, original-image qualification or 6.3.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-input
   ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.

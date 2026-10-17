@@ -19785,8 +19785,19 @@ borrow the same immutable digest. Pixel buffers still move into the numerical
 encoder without another copy. Host parity covers text-only, one-image and
 two-image prompts; the C17 owner and its C++ move/destruction pass ASan/UBSan.
 The [prompt scope receipt](development/validation/refactor-vision-prompt-scope-2026-10-17.json)
-records provider and client checks. Gufo still holds token/grid/pixel payloads
+records provider and client checks. At this checkpoint Gufo still held token/grid/pixel payloads
 and the Model/Session; no original-image inference or performance claim follows.
+
+### Phase E: Vision RGB8 request ownership (October17)
+
+The selected optimized Qwen Vision path now decodes/orients/resizes through two
+C17-owned staging slots and transfers the final RGB8 allocation into the C17
+request scope. `Prompt` keeps a borrowed immutable image view; the HIP encoder
+uses that view without a second RGB8 copy. Invalid transfer leaves staging
+ownership intact, and prompt move/close preserves or releases the final buffer.
+The format-only provider keeps its previous image representation. Token/grid
+storage, original-model Vision qualification and final provider retirement
+remain open. Host and provider results are in the [RGB owner receipt](development/validation/refactor-vision-rgb-ownership-2026-10-17.json).
 
 ### Phase E: model-file identity ownership (October17)
 

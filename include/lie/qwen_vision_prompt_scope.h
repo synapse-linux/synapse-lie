@@ -11,10 +11,26 @@ extern "C" {
 /* Request-owned image identities. RGB buffers remain borrowed by the
  * numerical encoder; this owner retains only immutable placement and hashes. */
 typedef struct lie_qwen_vision_prompt_scope lie_qwen_vision_prompt_scope;
+/* Temporary decode/orientation/resize buffers. A successful append transfers
+ * exactly the selected slot to the request scope without copying RGB8. */
+typedef struct lie_qwen_vision_rgb_staging {
+    uint8_t *slots[2];
+    size_t bytes[2];
+} lie_qwen_vision_rgb_staging;
+uint8_t *lie_qwen_vision_rgb_allocate(void *, unsigned slot, size_t bytes);
+void lie_qwen_vision_rgb_staging_close(lie_qwen_vision_rgb_staging *);
 lie_status lie_qwen_vision_prompt_scope_open(lie_qwen_vision_prompt_scope **,
                                              lie_error *);
 lie_status lie_qwen_vision_prompt_scope_append(lie_qwen_vision_prompt_scope *,
     lie_qwen_image_grid, const uint8_t prefix_identity[32], lie_error *);
+lie_status lie_qwen_vision_prompt_scope_append_rgb(lie_qwen_vision_prompt_scope *,
+    lie_qwen_image_grid, const uint8_t prefix_identity[32],
+    lie_qwen_vision_rgb_staging *, unsigned slot, uint32_t width,
+    uint32_t height, lie_error *);
+/* Borrowed view remains valid until scope close. */
+lie_status lie_qwen_vision_prompt_scope_rgb(const lie_qwen_vision_prompt_scope *,
+    size_t index, const uint8_t **pixels, size_t *bytes,
+    uint32_t *width, uint32_t *height, lie_error *);
 lie_status lie_qwen_vision_prompt_scope_complete(lie_qwen_vision_prompt_scope *,
     const uint8_t full_identity[32], lie_error *);
 /* Empty prefix has no image identity. Returned bytes borrow the owner. */

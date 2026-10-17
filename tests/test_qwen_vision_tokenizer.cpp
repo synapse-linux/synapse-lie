@@ -13,6 +13,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace {
@@ -41,7 +42,10 @@ void compare(const gufo::models::qwen::vision::Prompt& a,
                     b_prefix.end()) ||
         a.images[i].pixels.width != b.images[i].pixels.width ||
         a.images[i].pixels.height != b.images[i].pixels.height ||
-        a.images[i].pixels.pixels != b.images[i].pixels.pixels)
+        a.images[i].pixels.pixels.size() != b.images[i].pixels.pixels.size() ||
+        !std::equal(a.images[i].pixels.pixels.begin(),
+                    a.images[i].pixels.pixels.end(),
+                    b.images[i].pixels.pixels.begin()))
       throw std::runtime_error("vision image or prefix mismatch");
   }
 }
@@ -75,25 +79,27 @@ int main(int argc, char** argv) {
     const auto verify = [&](std::string_view label) {
       const auto expected = gufo::models::qwen::vision::Prepare(
           *oracle, messages, {}, options, "synthetic-mmproj", 4096);
-      const auto actual = gufo::models::qwen::vision::PrepareEncoded(
+      auto actual = gufo::models::qwen::vision::PrepareEncoded(
           lie_gufo::encode_vision_tokens, native, messages, {}, options,
           "synthetic-mmproj", 4096);
       compare(expected, actual);
-      if (actual.tokens.empty()) throw std::runtime_error("empty vision prompt");
+      auto relocated = std::move(actual);
+      compare(expected, relocated);
+      if (relocated.tokens.empty()) throw std::runtime_error("empty vision prompt");
       if (label == "two-images") {
-        if (actual.images.size() != 2)
+        if (relocated.images.size() != 2)
           throw std::runtime_error("two-image prompt lost an image");
-        const auto first = actual.IdentityForPrefix(actual.images[0].grid.offset + 1);
-        const auto second = actual.IdentityForPrefix(actual.images[1].grid.offset + 1);
+        const auto first = relocated.IdentityForPrefix(relocated.images[0].grid.offset + 1);
+        const auto second = relocated.IdentityForPrefix(relocated.images[1].grid.offset + 1);
         if (first.size() != 32 || second.size() != 32 ||
-            actual.CacheIdentity().size() != 32 ||
+            relocated.CacheIdentity().size() != 32 ||
             std::equal(first.begin(), first.end(), second.begin()) ||
             !std::equal(second.begin(), second.end(),
-                        actual.CacheIdentity().begin()))
+                        relocated.CacheIdentity().begin()))
           throw std::runtime_error("two-image prefix identity order mismatch");
       }
       if (label == "image") {
-        if (actual.images.size() != 1)
+        if (relocated.images.size() != 1)
           throw std::runtime_error("image was not prepared");
         lie_chat_message native_messages[] = {
             {LIE_CHAT_SYSTEM, "Inspect the input.", 18},

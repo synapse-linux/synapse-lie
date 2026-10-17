@@ -8,6 +8,9 @@
 typedef struct {
     lie_qwen_image_grid grid;
     uint8_t identity[32];
+    uint8_t *pixels;
+    size_t pixel_bytes;
+    uint32_t width, height;
 } image_scope;
 struct lie_qwen_vision_prompt_scope {
     image_scope *images;
@@ -18,6 +21,23 @@ struct lie_qwen_vision_prompt_scope {
 static lie_status fail(lie_error *error, lie_status status, const char *message) {
     if (error) snprintf(error->message, sizeof(error->message), "%s", message);
     return status;
+}
+uint8_t *lie_qwen_vision_rgb_allocate(void *context, unsigned slot, size_t bytes) {
+    lie_qwen_vision_rgb_staging *staging = context;
+    if (!staging || slot > 1 || !bytes) return NULL;
+    uint8_t *grown = realloc(staging->slots[slot], bytes);
+    if (!grown) return NULL;
+    staging->slots[slot] = grown;
+    staging->bytes[slot] = bytes;
+    return grown;
+}
+void lie_qwen_vision_rgb_staging_close(lie_qwen_vision_rgb_staging *staging) {
+    if (!staging) return;
+    for (unsigned slot = 0; slot < 2; ++slot) {
+        free(staging->slots[slot]);
+        staging->slots[slot] = NULL;
+        staging->bytes[slot] = 0;
+    }
 }
 lie_status lie_qwen_vision_prompt_scope_open(lie_qwen_vision_prompt_scope **out,
                                              lie_error *error) {
@@ -40,7 +60,44 @@ lie_status lie_qwen_vision_prompt_scope_append(lie_qwen_vision_prompt_scope *sco
     }
     scope->images[scope->count].grid = grid;
     memcpy(scope->images[scope->count].identity, prefix_identity, 32);
+    scope->images[scope->count].pixels = NULL;
+    scope->images[scope->count].pixel_bytes = 0;
+    scope->images[scope->count].width = 0;
+    scope->images[scope->count].height = 0;
     ++scope->count;
+    return LIE_OK;
+}
+lie_status lie_qwen_vision_prompt_scope_append_rgb(lie_qwen_vision_prompt_scope *scope,
+    lie_qwen_image_grid grid, const uint8_t prefix_identity[32],
+    lie_qwen_vision_rgb_staging *staging, unsigned slot, uint32_t width,
+    uint32_t height, lie_error *error) {
+    if (!staging || slot > 1 || !width || !height ||
+        (uint64_t)width * height * 3 != staging->bytes[slot] ||
+        !staging->slots[slot])
+        return fail(error, LIE_INVALID, "invalid Qwen vision RGB scope");
+    lie_status status = lie_qwen_vision_prompt_scope_append(scope, grid,
+        prefix_identity, error);
+    if (status != LIE_OK) return status;
+    image_scope *image = &scope->images[scope->count - 1];
+    image->pixels = staging->slots[slot];
+    image->pixel_bytes = staging->bytes[slot];
+    image->width = width;
+    image->height = height;
+    staging->slots[slot] = NULL;
+    staging->bytes[slot] = 0;
+    return LIE_OK;
+}
+lie_status lie_qwen_vision_prompt_scope_rgb(const lie_qwen_vision_prompt_scope *scope,
+    size_t index, const uint8_t **pixels, size_t *bytes,
+    uint32_t *width, uint32_t *height, lie_error *error) {
+    if (!scope || index >= scope->count || !pixels || !bytes || !width || !height ||
+        !scope->images[index].pixels)
+        return fail(error, LIE_INVALID, "invalid Qwen vision RGB view");
+    const image_scope *image = &scope->images[index];
+    *pixels = image->pixels;
+    *bytes = image->pixel_bytes;
+    *width = image->width;
+    *height = image->height;
     return LIE_OK;
 }
 lie_status lie_qwen_vision_prompt_scope_complete(lie_qwen_vision_prompt_scope *scope,
@@ -77,6 +134,8 @@ lie_status lie_qwen_vision_prompt_scope_full(
 }
 void lie_qwen_vision_prompt_scope_close(lie_qwen_vision_prompt_scope **scope) {
     if (!scope || !*scope) return;
+    for (size_t i = 0; i < (*scope)->count; ++i)
+        free((*scope)->images[i].pixels);
     free((*scope)->images);
     free(*scope);
     *scope = NULL;
