@@ -19762,3 +19762,14 @@ component belongs to the product adapter, not the provider archive. Both
 failures are retained in the [file identity receipt](development/validation/refactor-model-file-identity-2026-10-17.json).
 No model/GPU inference or performance test ran. Gufo Model/Session and reader
 ownership, original-model fault checks and phase E remain open.
+
+### Phase E: Qwen session snapshot host codec (October17)
+
+The selected Qwen session v14 host envelope now packs and parses through C17.
+The format remains native-layout v14: magic, dimensions, executor length,
+opaque MTP-policy bytes, image identity, token IDs and logits keep their old
+positions. The C++ bridge still interprets MTP policy and saves/restores the
+executor payload. CPU parity checks compare the full byte stream with the
+previous layout and reject truncated/mismatched inputs. This is a 6.3 state
+codec increment, not final Session ownership or original-model restore proof.
+Provider and product results are in the [snapshot receipt](development/validation/refactor-qwen-snapshot-host-2026-10-17.json).

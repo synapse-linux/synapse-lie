@@ -1152,6 +1152,12 @@ focused checks, original-model qualification and merge status remain distinct.
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.
+  The selected Qwen v14 session snapshot host header, byte layout and parser
+  now have one C17 owner. A frozen C++ v14 layout oracle compares packed bytes
+  and rejects truncated or mismatched payloads. MTP policy interpretation and
+  executor snapshot data remain in the transitional engine; original-model
+  restore and other family codecs remain open. See the
+  [snapshot receipt](validation/refactor-qwen-snapshot-host-2026-10-17.json).
   Remaining: follow actual state/template/sampling/vision callers, not just
   header names. Reconcile family codecs with 5.1, image ownership with 5.3 and
   token/template coverage with 6.1. Remove a fallback only after the replacement

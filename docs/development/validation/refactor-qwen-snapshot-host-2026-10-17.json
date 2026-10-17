@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No GPU/model execution or throughput claim",
+    "No original-model snapshot restore or MTP correctness claim",
+    "MTP policy interpretation and executor snapshot remain C++/HIP transitional",
+    "No phase E closure or develop merge"
+  ],
+  "host_checks": {
+    "byte_parity": "frozen previous C++ native layout equals C17 packed bytes including image digest, policy, token IDs, logits and opaque executor bytes; rejects truncated and mismatched inputs",
+    "git_diff_check": "exit0",
+    "leak_detection_claim": false,
+    "sanitizer_log": "evidence/ref-e-snapshot-host-host-20261017/sanitizer.log",
+    "sanitizers": "ASan/UBSan exit0, detect_leaks=0",
+    "strict_c17": "exit0 with -Wall -Wextra -Werror -pedantic",
+    "strict_log": "evidence/ref-e-snapshot-host-host-20261017/strict.log"
+  },
+  "preserved_failures": [
+    {
+      "build": "build/ref-e-snapshot-host-r84-20261017",
+      "cause": "zero-token SnapshotBytes size query was rejected; corrected without allowing empty pack or restore",
+      "stage": "first optimized host-size version"
+    },
+    {
+      "cause": "optimized-only recipe selected for format-only source; replaced with variant-specific recipe",
+      "exit_code": 1,
+      "log": "evidence/ref-e-snapshot-host-fmt-r86-20261017-build.log",
+      "stage": "first format-only provider build"
+    },
+    {
+      "cause": "default Gufo reference benchmark requires a separate OFF provider; explicitly disabled for focused product verification",
+      "exit_code": 1,
+      "log": "evidence/ref-e-snapshot-host-fmt-r87-20261017-configure.log",
+      "stage": "first format-only product configure"
+    }
+  ],
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected C17 Qwen v14 session snapshot host codec",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "CMakeLists.txt": "b8109c7ef619c0cb5655c03c0ac057b35622f70a6c491a645ff2e1d6c3b658d3",
+    "README.md": "b23340ef9882877d8577ecff840bd281fcf03b98f4ac9739e7892d54b21e8ecf",
+    "adapters/gufo-state/qwen-snapshot-host-format-only-owned-edits.json": "c0262d105ae5971af1e36c2b99de3361b47a6ac8aa0b05359eeb75906abb58ea",
+    "adapters/gufo-state/qwen-snapshot-host-owned-edits.json": "1ed8c868b8cbead5e5e072096114df0a4eee71496abc9a29ee9b799983afc157",
+    "cmake/provider/Source.cmake": "3b5421483e9bd16a341ad255339fa1f2995dee3b58a4779fec76e4959a812076",
+    "cmake/qwen-matrix.cmake": "0e7d6859033cbd2710d61a44ef4cffb4d55f8b3a3a1df3d403712a053490d4ea",
+    "include/lie/qwen_snapshot_host.h": "49c456892612b9df52782a59fd0f32917d3c453c546e84bbffc65ed5875c4586",
+    "src/models/qwen_snapshot_host.c": "9bc87f6c1293463c9ec6a6958e40cb5e2a5b380740e76bd80f957e398977f8a8",
+    "tests/test_qwen_snapshot_host.cpp": "621049a72e361438b141447847bf12256dcb3d3d1dacfeb25fbff156d68e5d41"
+  },
+  "variants": {
+    "format_only": {
+      "bench": "build/ref-e-snapshot-host-fmt-product-r87-20261017/synapse-lie-bench",
+      "bench_sha256": "df61b9d6c2a5ce3ae09f125b5cfeabf0456898a52d447d32800df0c0064073f0",
+      "checks": "2/2 focused CTest exit0; test-model-files exit0; GPU-masked bench --build-info exit0",
+      "generated_source_delta": [
+        "Files .deps/gufo-state-access-ref-e-vis-pixels-fmt-r81-20261017/src/models/qwen38_flash_next/engine.cpp and .deps/gufo-state-access-ref-e-snapshot-host-fmt-r87-20261017/src/models/qwen38_flash_next/engine.cpp differ"
+      ],
+      "provider_receipt": "build/ref-e-snapshot-host-fmt-r87-20261017/BUILD-RECEIPT.json",
+      "provider_receipt_sha256": "7f95e26bbb374ce2f23dad5981b1c1da993ba901645fa0568edbf3967a85e457",
+      "server": "build/ref-e-snapshot-host-fmt-product-r87-20261017/synapse-lie-server",
+      "server_sha256": "59374f5140a1846e429feaa53f4b7191a2fefed4ca1c5fa0241d62d841f75769"
+    },
+    "optimized": {
+      "bench": "build/ref-e-snapshot-host-product-r85-20261017/synapse-lie-bench",
+      "bench_sha256": "fc531e834840f897d1a22d427fe845e08c8a96f524c7eddf49ae95012c570de6",
+      "checks": "2/2 focused CTest exit0; test-model-files exit0; GPU-masked bench --build-info exit0",
+      "generated_source_delta": [
+        "Files .deps/gufo-state-access-ref-e-vis-pixels-r80-20261017/src/models/qwen38_flash_next/engine.cpp and .deps/gufo-state-access-ref-e-snapshot-host-r85-20261017/src/models/qwen38_flash_next/engine.cpp differ"
+      ],
+      "provider_receipt": "build/ref-e-snapshot-host-r85-20261017/BUILD-RECEIPT.json",
+      "provider_receipt_sha256": "09fb2ce5c6acedee0f18b473b82963ff48121b5024c526aa4419fe5fc3d3d6fd",
+      "server": "build/ref-e-snapshot-host-product-r85-20261017/synapse-lie-server",
+      "server_sha256": "f2a6f407e7568a59920073b550035677fdb2c0912390acba857c767acc52ace9"
+    }
+  }
+}

@@ -924,6 +924,10 @@ numerical kernels; no device algorithm or default is changed by this extraction.
 Persistent Qwen token/logit/MTP-verification storage and frontier/stat fields
 now have a C17 host owner. Borrowed C++ views preserve the existing callers;
 the outer session/forward control remains transitional until phase E closes.
+The version-14 Qwen session snapshot host envelope is prepared and validated
+in C17, preserving its native binary layout. MTP policy interpretation and
+the executor payload stay with the transitional engine; this host extraction
+does not qualify model restore or change the persisted format.
 Qwen Reset/Sync/Evaluate and their prefix/chunk/host-publication sequence now
 run in C17 with the original selected reset/MTP/forward leaves. Decode/batch and
 the complete model/session lifecycle remain transitional; this is no GPU gate.

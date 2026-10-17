@@ -124,10 +124,12 @@ function(lie_variant_files state_access kvc out_files out_changed)
     endif()
     if(q2_optimized)
       list(APPEND manifests matrix-plan-edits.json small-gemm-owned-edits.json activations-owned-edits.json q8-stage-owned-edits.json q8-gemm-owned-edits.json f16-projection-owned-edits.json matrix-runtime-owned-edits.json vector-owned-edits.json hc-owned-edits.json attention-owned-edits.json recurrent-owned-edits.json routed-owned-edits.json token-ops-owned-edits.json moe-vector-owned-edits.json route-owned-edits.json mmq-policy-owned-edits.json matrix-fragments-owned-edits.json packed-dot-owned-edits.json mmq-quantizer-owned-edits.json quantized-formats-owned-edits.json quantized-support-owned-edits.json quantized-dot-owned-edits.json mmq-matrix-owned-edits.json gpu-scratch-owned-edits.json gpu-graphs-owned-edits.json gpu-resources-owned-edits.json vision-storage-owned-edits.json vision-matrix-owned-edits.json vision-resources-owned-edits.json vision-kernels-owned-edits.json checked-roots-owned-edits.json construction-owned-edits.json reader-retirement-owned-edits.json file-mapping-owned-edits.json gguf-metadata-owned-edits.json gguf-tensors-owned-edits.json gguf-reader-owned-edits.json qwen-catalog-owned-edits.json qwen-session-host-owned-edits.json qwen-session-control-owned-edits.json qwen-model-construction-owned-edits.json)
+      list(APPEND manifests qwen-snapshot-host-owned-edits.json)
     else()
       # The C17 row reader is independent of Q2 numerical selection. Its
       # retirement declarations must also exist in the format-only variant.
       list(APPEND manifests qwen-format-only-row-retirement-edits.json)
+      list(APPEND manifests qwen-snapshot-host-format-only-owned-edits.json)
     endif()
     # Image preparation is common to optimized and format-only Qwen sources.
     list(APPEND manifests qwen-vision-resize-owned-edits.json qwen-vision-identity-owned-edits.json qwen-vision-tokenizer-owned-edits.json qwen-vision-render-owned-edits.json qwen-vision-prompt-plan-owned-edits.json qwen-vision-pixels-owned-edits.json vision-image-orientation-owned-edits.json vision-image-decode-owned-edits.json)
