@@ -17,20 +17,20 @@ remove the provider object that calls them.
 | `vision/prompt.hpp` `Prompt` | C17 request scope owns physical tokens, ordered image grids, resized RGB8 and cache identities. Optimized `Prompt` borrows token, grid and image views. The C17 Vision input owner retains the committed session grid layout. Native and compact snapshot grid decoding use C17; the compact GPU snapshot still owns device payload and restore order in C++. | Transfer device session root and encoder ownership to C17 before retiring the provider. Keep the numerical HIP leaf until image inference is qualified. |
 | `gufo.cpp` request and sampling bridge | Provider methods still supply some token text, tokenizer access, model metadata, decode and batch result types | Replace upstream types at the C ABI boundary after exact text/tool/special-token and sampling/RNG/history parity. Keep unsupported modes explicit. |
 
-The next implementation continues at the `Prompt` storage boundary. The
-current C17 prompt plan counts and validates positions; the C17 scope owns
-image identities, the final RGB8 allocations and physical tokens. The C++
-bridge lends immutable views to numerical encoding without copying RGB8.
-The persistent session grid now belongs to the C17 Vision input owner. The
-selected device binding prepares host embeddings and restores the C17 layout
-before publishing a replacement prompt/encoder; rejected layouts retain the
-old binding. This corrects a failure path without transferring the device root.
-The Flash-Next native snapshot decoder uses a bounded C17 grid decoder and stack
-view. The compact snapshot stores a fixed C17 grid value and uses C17 to
-capture prefix grids and encode/decode the unchanged little-endian bytes.
-Qualify text-only, one/multiple images, stable prefix
-changes, malformed images and failed allocation/close before removing their
-old fields. Then use the same ownership pattern for `Model` and `Session`.
+The prompt storage transfer described below is already present in the selected
+variant. The next ownership boundary is the outer provider `Session`, not a
+repeat of prompt storage. In the selected `engine.hpp`, `Session` still holds
+`std::shared_ptr<Model> model_` and `std::unique_ptr<rocm::Session> session_`.
+Its constructor accepts both, and its checked release callback calls
+`session_->LieCloseResources`, then resets the pointer. The C17 release plan
+owns the *order and retry cursor* but does not yet own that device-session
+object. Direct `session_` borrows remain throughout forward, batch, snapshot,
+rollback and Vision operations. Transfer the device-session lifetime to a C17
+resource owner with a borrowed typed HIP view; preserve partial-construction
+cleanup, failed-close retry, model pinning and every numerical call site.
+Do not remove the `Model` pin until the C17 model loan covers all provider and
+standalone uses. The exact current source is the generated selected provider
+from the source-bound build receipt, not an unselected pristine Gufo class.
 
 The current prompt-storage consumers make this a single ownership migration,
 not a field rename:
