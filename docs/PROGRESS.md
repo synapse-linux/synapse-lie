@@ -20385,3 +20385,15 @@ inference or performance run was made. `PendingDecode`, forward scheduling,
 Model/Session lifetime and original-model parity remain open in 6.2. The
 [replay receipt](development/validation/refactor-qwen-draft-replay-2026-10-17.json)
 records the checks and their limits.
+
+### Phase E: C17 Qwen pending decode chain (October17)
+
+The selected isolated and batched decode paths now store their pending token
+chain in a C17 buffer. C17 replaces the anchor and appends each sampled draft;
+the provider keeps the unchanged proposal sampler and numerical forward.
+Focused normal/ASan/UBSan host checks, pinned provider compilation, linked
+bench/server and product tests pass. There was no GPU inference or PP/TG
+measurement. The C++ pending sidecar, active forward and outer Model/Session
+still block gate 6.2. The
+[pending-chain receipt](development/validation/refactor-qwen-pending-chain-2026-10-17.json)
+records the source and verification scope.

@@ -177,6 +177,14 @@ lie_status lie_qwen_decode_finish(lie_qwen_session_host *,
 lie_status lie_qwen_draft_replay(const lie_qwen_session_host *,
     uint32_t mtp_position, int32_t next_token, lie_session_buffer *scratch,
     int32_t *hidden_row, lie_error *);
+/* The per-request pending chain is separate from committed host history.
+ * BEGIN replaces it with the selected anchor; APPEND publishes one already
+ * sampled draft token. The C17 buffer owns allocation and retirement, while
+ * the provider still lends proposal sampling and numerical device work. */
+lie_status lie_qwen_pending_chain_begin(lie_session_buffer *, int32_t anchor,
+    lie_error *);
+lie_status lie_qwen_pending_chain_append(lie_session_buffer *, int32_t draft,
+    lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

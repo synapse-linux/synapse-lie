@@ -1061,6 +1061,13 @@ focused checks, original-model qualification and merge status remain distinct.
   source-bound provider and both linked clients pass. `PendingDecode`,
   active forward, Model/Session lifetime and original-model parity remain
   open. See the [replay receipt](validation/refactor-qwen-draft-replay-2026-10-17.json).
+  The next selected increment stores the pending decode chain in a C17 buffer
+  and routes anchor replacement and draft append through C17 for isolated and
+  batched decode. The provider still chooses proposal tokens, performs device
+  forward and retains its C++ pending sidecar. Focused host/sanitizer checks,
+  pinned provider compilation and linked bench/server pass; no original-model
+  or GPU qualification ran. See the
+  [pending-chain receipt](validation/refactor-qwen-pending-chain-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload

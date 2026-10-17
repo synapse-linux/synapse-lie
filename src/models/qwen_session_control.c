@@ -342,6 +342,18 @@ lie_status lie_qwen_draft_replay(const lie_qwen_session_host *host,
     *hidden_row = (int32_t)(mtp_position - host->hidden_base);
     return LIE_OK;
 }
+lie_status lie_qwen_pending_chain_begin(lie_session_buffer *chain,
+    int32_t anchor, lie_error *error) {
+    if (!chain || chain->type != LIE_SESSION_STORAGE_I32)
+        return fail(error, "Invalid Qwen pending chain binding");
+    return lie_session_buffer_assign(chain, &anchor, 1);
+}
+lie_status lie_qwen_pending_chain_append(lie_session_buffer *chain,
+    int32_t draft, lie_error *error) {
+    if (!chain || chain->type != LIE_SESSION_STORAGE_I32 || !chain->count)
+        return fail(error, "Invalid Qwen pending chain binding");
+    return lie_session_buffer_append(chain, &draft, 1);
+}
 lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
     const lie_qwen_session_control_operations *ops, void *reset_context,
     const uint8_t *incoming, size_t incoming_bytes,

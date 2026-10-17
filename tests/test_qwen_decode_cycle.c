@@ -153,6 +153,21 @@ static void draft_replay_cases(void) {
     lie_session_buffer_release(&replay);
     lie_qwen_session_host_release(&host);
 }
+static void pending_chain_cases(void) {
+    lie_session_buffer chain = {.type = LIE_SESSION_STORAGE_I32};
+    lie_error error = {0};
+    assert(lie_qwen_pending_chain_append(&chain, 7, &error) == LIE_INVALID);
+    assert(!strcmp(error.message, "Invalid Qwen pending chain binding"));
+    assert(lie_qwen_pending_chain_begin(&chain, 5, &error) == LIE_OK);
+    assert(lie_qwen_pending_chain_append(&chain, 7, &error) == LIE_OK);
+    assert(lie_qwen_pending_chain_append(&chain, 11, &error) == LIE_OK);
+    assert(chain.count == 3);
+    const int32_t *values = chain.data;
+    assert(values[0] == 5 && values[1] == 7 && values[2] == 11);
+    assert(lie_qwen_pending_chain_begin(&chain, 13, &error) == LIE_OK);
+    assert(chain.count == 1 && ((int32_t *)chain.data)[0] == 13);
+    lie_session_buffer_release(&chain);
+}
 typedef struct {
     lie_qwen_decode_prepare_action events[16];
     size_t count;
@@ -415,6 +430,7 @@ int main(void) {
     lie_qwen_session_host_release(&host);
     commit_cases();
     draft_replay_cases();
+    pending_chain_cases();
     prepare_cases();
     verify_cases();
     finish_cases();
