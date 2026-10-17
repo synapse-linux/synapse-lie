@@ -20421,3 +20421,15 @@ bench/server tests pass. No GPU inference or performance run was made.
 Original-model snapshot/Vision fault parity and the outer Model/Session remain
 open. The [restore receipt](development/validation/refactor-qwen-snapshot-restore-commit-2026-10-17.json)
 records the exact checks and limits.
+
+### Phase E: C17 Qwen batch row completion (October17)
+
+After the unchanged batch forward, one C17 controller now orders prior-error,
+live-cancellation, empty decode chain, logit selection and finish for both
+decode and Evaluate. The provider retains numerical selection, sampling,
+device operations and the original per-row error strings. Focused normal and
+ASan/UBSan host tests, pinned provider compilation, linked bench/server and
+product tests pass. No GPU inference or performance run was made. The active
+forward, pending proposal sidecar and outer Model/Session remain open under
+6.2. The [completion receipt](development/validation/refactor-qwen-batch-completion-2026-10-17.json)
+records the source and verification scope.

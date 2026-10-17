@@ -261,6 +261,27 @@ typedef struct {
 bool lie_qwen_batch_forward_plan(const lie_qwen_batch_forward_row *,
     size_t count, lie_qwen_batch_forward_position *, uint32_t *total_rows,
     size_t *included_count);
+/* Complete each selected batch row after ForwardBatch, in request order.
+ * The provider lends live error/cancellation facts, numerical logit selection
+ * and the existing decode or Evaluate host finish leaf. A failed selection
+ * leaves the outcome incomplete; a zero-token decode completes without a
+ * selection. Callbacks retain their original per-row errors and must not
+ * unwind through C. Evaluation always selects one forwarded row. */
+typedef struct {
+    size_t tokens;
+    uint32_t offset;
+} lie_qwen_batch_completion_row;
+typedef struct {
+    bool (*has_error)(void *, size_t, bool *);
+    bool (*cancelled)(void *, size_t, bool *);
+    bool (*mark_cancelled)(void *, size_t);
+    bool (*select_logits)(void *, size_t, uint32_t, bool *);
+    bool (*finish)(void *, size_t, bool *);
+    bool (*publish)(void *, size_t, bool);
+} lie_qwen_batch_completion_operations;
+bool lie_qwen_batch_complete(lie_qwen_batch_kind,
+    const lie_qwen_batch_completion_row *, size_t,
+    const lie_qwen_batch_completion_operations *, void *);
 lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
     bool has_error, bool cancelled, bool same_mutation_epoch);
 bool lie_qwen_batch_invalidate_failed(bool completed, bool same_mutation_epoch);

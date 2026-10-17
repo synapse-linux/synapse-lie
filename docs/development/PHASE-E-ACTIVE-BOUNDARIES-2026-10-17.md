@@ -43,6 +43,12 @@ unchanged provider device restore and position check. The provider still owns
 pre-restore invalidation, mismatch reset and the GPU snapshot payload. Host,
 sanitizer, source-bound provider and linked-client checks pass; original-model
 restore and Vision fault parity remain open.
+The selected r185 batch-completion slice gives C17 the per-row order after
+`ForwardBatch` for both decode and Evaluate: prior error, live cancellation,
+empty decode chain, logit selection and finish. The provider lends numerical
+selection, sampled finish and the existing per-row error strings. Source-bound
+and linked-client checks pass; original-model batch parity and the numerical
+forward remain open.
 
 The remaining sampling boundary is the **selected sampling decision cycle**.
 The mutable request state, reporting-logit adjustment and full-row sample

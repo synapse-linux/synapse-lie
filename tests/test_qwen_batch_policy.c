@@ -63,6 +63,49 @@ static bool accept_peer(void *opaque, size_t i) {
     fixture->selected[fixture->selected_count++]=i;
     return true;
 }
+typedef struct {
+    bool errors[6], cancelled[6], selected[6], finished[6], completed[6];
+    size_t inspected[6], cancel_checks[6], cancel_marks[6];
+    size_t selects[6], finishes[6], publishes[6];
+    uint32_t offsets[6];
+} completion_fixture;
+static bool completion_has_error(void *opaque, size_t i, bool *value) {
+    completion_fixture *f=opaque;
+    ++f->inspected[i];
+    *value=f->errors[i];
+    return true;
+}
+static bool completion_cancelled(void *opaque, size_t i, bool *value) {
+    completion_fixture *f=opaque;
+    ++f->cancel_checks[i];
+    *value=f->cancelled[i];
+    return true;
+}
+static bool completion_mark_cancelled(void *opaque, size_t i) {
+    completion_fixture *f=opaque;
+    ++f->cancel_marks[i];
+    return true;
+}
+static bool completion_select(void *opaque, size_t i, uint32_t offset,
+                              bool *selected) {
+    completion_fixture *f=opaque;
+    ++f->selects[i];
+    f->offsets[i]=offset;
+    *selected=f->selected[i];
+    return true;
+}
+static bool completion_finish(void *opaque, size_t i, bool *finished) {
+    completion_fixture *f=opaque;
+    ++f->finishes[i];
+    *finished=f->finished[i];
+    return true;
+}
+static bool completion_publish(void *opaque, size_t i, bool completed) {
+    completion_fixture *f=opaque;
+    ++f->publishes[i];
+    f->completed[i]=completed;
+    return true;
+}
 
 int main(void) {
     int sessions[8]={0},models[2]={0},samplers[8]={0},results[8]={0};
@@ -138,6 +181,37 @@ int main(void) {
         {true,UINT32_MAX},{true,1}};
     assert(!lie_qwen_batch_forward_plan(overflowing,2,positions,
         &total_rows,&included_count));
+    lie_qwen_batch_completion_operations complete_ops={
+        completion_has_error,completion_cancelled,completion_mark_cancelled,
+        completion_select,completion_finish,completion_publish};
+    completion_fixture completion={.errors={true},
+        .cancelled={false,true},
+        .selected={false,false,false,false,true,true},
+        .finished={false,false,false,false,false,true}};
+    const lie_qwen_batch_completion_row complete_rows[6]={
+        {1,0},{1,1},{0,2},{1,2},{1,3},{1,4}};
+    assert(lie_qwen_batch_complete(LIE_QWEN_BATCH_DECODE,complete_rows,6,
+        &complete_ops,&completion));
+    assert(completion.inspected[0]==1 && completion.cancel_checks[0]==0);
+    assert(completion.cancel_marks[1]==1 && completion.selects[1]==0);
+    assert(completion.publishes[2]==1 && completion.completed[2] &&
+           completion.selects[2]==0);
+    assert(completion.selects[3]==1 && completion.finishes[3]==0 &&
+           completion.publishes[3]==0);
+    assert(completion.offsets[4]==3 && completion.finishes[4]==1 &&
+           completion.publishes[4]==1 && !completion.completed[4]);
+    assert(completion.offsets[5]==4 && completion.finishes[5]==1 &&
+           completion.publishes[5]==1 && completion.completed[5]);
+    completion=(completion_fixture){0};
+    completion.selected[0]=completion.finished[0]=true;
+    assert(lie_qwen_batch_complete(LIE_QWEN_BATCH_EVALUATE,complete_rows+2,1,
+        &complete_ops,&completion));
+    assert(completion.selects[0]==1 && completion.offsets[0]==2 &&
+           completion.finishes[0]==1 && completion.completed[0]);
+    assert(!lie_qwen_batch_complete(LIE_QWEN_BATCH_DECODE,complete_rows,0,
+        &complete_ops,&completion));
+    assert(!lie_qwen_batch_complete(0,complete_rows,1,
+        &complete_ops,&completion));
     assert(lie_qwen_batch_finish_peer(true,false,true,false)==LIE_QWEN_BATCH_DONE);
     assert(lie_qwen_batch_finish_peer(false,true,true,true)==LIE_QWEN_BATCH_FAILED);
     assert(lie_qwen_batch_finish_peer(false,false,true,true)==LIE_QWEN_BATCH_CANCEL);

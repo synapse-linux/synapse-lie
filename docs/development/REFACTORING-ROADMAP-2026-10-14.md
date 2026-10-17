@@ -948,6 +948,12 @@ focused checks, original-model qualification and merge status remain distinct.
   forward orchestration with C17 owners. Exit: selected paths no longer retain
   upstream Model/Session objects, and error/unload/resource behavior is equal.
   Moving C++ into additional files is not retirement.
+  The selected post-forward batch completion order for decode and Evaluate is
+  now one C17 controller. Per-row prior error, cancellation, empty decode,
+  logit selection and finish order is preserved; the provider lends numerical
+  and sampled leaves. Normal/sanitizer and linked-client checks pass, while
+  original-model batch parity and active forward ownership remain open. See the
+  [completion receipt](validation/refactor-qwen-batch-completion-2026-10-17.json).
   The October17 C17 `lie_model_root` now owns the count of published Qwen
   model/sequence/vision-prompt loans and the last-close/retry decision. Normal
   and ASan/UBSan construction/retirement fixtures pass; selected optimized and

@@ -470,6 +470,34 @@ bool lie_qwen_batch_forward_plan(const lie_qwen_batch_forward_row *rows,
     *included_count = selected;
     return true;
 }
+bool lie_qwen_batch_complete(lie_qwen_batch_kind kind,
+    const lie_qwen_batch_completion_row *rows, size_t count,
+    const lie_qwen_batch_completion_operations *ops, void *context) {
+    if ((kind != LIE_QWEN_BATCH_DECODE && kind != LIE_QWEN_BATCH_EVALUATE) ||
+        !rows || !count || count > 8 || !ops || !ops->has_error ||
+        !ops->cancelled || !ops->mark_cancelled || !ops->select_logits ||
+        !ops->finish || !ops->publish) return false;
+    for (size_t i = 0; i < count; ++i) {
+        bool value = false;
+        if (!ops->has_error(context, i, &value)) return false;
+        if (value) continue;
+        if (!ops->cancelled(context, i, &value)) return false;
+        if (value) {
+            if (!ops->mark_cancelled(context, i)) return false;
+            continue;
+        }
+        if (kind == LIE_QWEN_BATCH_DECODE && !rows[i].tokens) {
+            if (!ops->publish(context, i, true)) return false;
+            continue;
+        }
+        if (!ops->select_logits(context, i, rows[i].offset, &value))
+            return false;
+        if (!value) continue;
+        if (!ops->finish(context, i, &value)) return false;
+        if (!ops->publish(context, i, value)) return false;
+    }
+    return true;
+}
 lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
     bool has_error, bool cancelled, bool same_mutation_epoch) {
     if(completed)return LIE_QWEN_BATCH_DONE;
