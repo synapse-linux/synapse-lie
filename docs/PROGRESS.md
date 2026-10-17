@@ -2,6 +2,20 @@
 
 # Development progress
 
+## October 17 — E07 selected Qwen attention mask and host dispatch
+
+The selected attention caller now gets its sparse-mask bounds and WMMA/scalar
+row decision from the owned C17 planner. The same caller still builds masks,
+performs the HIP calls, records dispatch and keeps its fallback. Normal and
+ASan/UBSan comparisons cover 1,120 new host cases for each of the two
+long-workspace variants. GPU-masked selected and format-only provider archives
+and bench/server products build and link; the selected source calls the new
+planner once and the format-only source does not. The prior F32 selection and
+expert source contracts still pass. The [receipt](development/validation/refactor-e07-qwen-attention-host-2026-10-17.json)
+records hashes and exact checks. No model inference or throughput test ran.
+Other attention/indexer choices, HC/recurrent and GLM dispatch, consolidated
+E07 checks and E11 original-model acceptance remain open.
+
 ## October 17 — E07 selected Qwen MoeExperts host route
 
 The selected `MoeExperts` path now asks the owned C17 planner for IQ2 admission

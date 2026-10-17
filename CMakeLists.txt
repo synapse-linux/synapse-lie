@@ -1585,6 +1585,10 @@ if(BUILD_TESTING)
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_expert_host_recipe.cmake)
   set_tests_properties(qwen-expert-selected-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-attention-host-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_attention_host_recipe.cmake)
+  set_tests_properties(qwen-attention-host-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-q2-optimized-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_optimized_recipe.cmake)

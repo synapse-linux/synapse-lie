@@ -11,6 +11,19 @@ bool lie_qwen_attention_fused_qkv_select(const lie_qwen_fused_qkv_request *r) {
         r->heads==24 && r->kv_heads==2 && r->head_dim==256 &&
         r->rotary_dim==64;
 }
+lie_qwen_attention_host_route lie_qwen_attention_host_route_make(
+        uint32_t rows,uint32_t max_context,uint32_t ratio,
+        bool prefill,bool sparse,bool last_only) {
+    lie_qwen_attention_host_route route={0};
+    route.prefer_wmma=lie_qwen_matrix_rows(prefill,rows);
+    route.split_scalar=!route.prefer_wmma;
+    if(sparse) {
+        const uint32_t blocks=(max_context+ratio-1)/ratio;
+        route.max_blocks=(blocks+31)/32*32;
+        route.first_query=last_only?(rows-1)/16*16:0;
+    }
+    return route;
+}
 static bool span(uint64_t rows,uint64_t columns,size_t bytes) {
     return !columns||rows<=SIZE_MAX/bytes/columns;
 }

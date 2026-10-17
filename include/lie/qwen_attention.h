@@ -22,6 +22,16 @@ typedef struct {
     bool projections_ready;
 } lie_qwen_fused_qkv_request;
 bool lie_qwen_attention_fused_qkv_select(const lie_qwen_fused_qkv_request *);
+/* Host dispatch and sparse-mask bounds for the selected attention caller.
+ * Sparse callers supply a nonzero compression ratio, as before. The function
+ * does not inspect device state, allocate scratch or launch a kernel. */
+typedef struct {
+    uint32_t max_blocks, first_query;
+    bool prefer_wmma, split_scalar;
+} lie_qwen_attention_host_route;
+lie_qwen_attention_host_route lie_qwen_attention_host_route_make(
+    uint32_t rows, uint32_t max_context, uint32_t ratio,
+    bool prefill, bool sparse, bool last_only);
 /* Pure existing launch rules. No pointer/device access or numerical policy.
  * Failure leaves the plan unchanged. Prepare retains valid rows==0 no-op. */
 bool lie_qwen_attention_prepare_plan(uint32_t rows,uint32_t stride,

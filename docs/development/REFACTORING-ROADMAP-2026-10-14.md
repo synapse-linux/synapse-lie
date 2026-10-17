@@ -94,8 +94,9 @@ An open parent remains open while any child or acceptance gate is open.
 **Current checkpoint:** E01–E05, E06a, E06b1 and E06b2 are closed with the
 receipts linked below. E06c implementation is checked, while its
 original-model acceptance and the E06 parent remain open. E07 inventory and
-the named GLM/Qwen host and product-link slices below, including `MoeExperts`,
-are checked. E07's remaining attention/recurrent and GLM selections,
+the named GLM/Qwen host and product-link slices below, including `MoeExperts`
+and the attention mask/dispatch slice, are checked. E07's remaining attention,
+HC/recurrent and GLM selections,
 consolidated source/fallback check and original-model dispatch acceptance are open. E08–E13
 have no completed delivery block. Phase E and its phase-end benchmark remain
 open. The user handles integration into `develop`; this branch does not merge
@@ -121,7 +122,8 @@ itself.
 | E07 Qwen GatedDense host | [x] Pre-projection and activation selection | [GatedDense receipt](validation/refactor-e07-qwen-gated-dense-2026-10-17.json): 6,144 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
 | E07 Qwen expert host | [x] Experts and GatedExperts branch selection | [Expert host receipt](validation/refactor-e07-qwen-expert-host-2026-10-17.json): 1,560 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
 | E07 Qwen `MoeExperts` host | [x] Route, tile and epilogue choices | [MoeExperts receipt](validation/refactor-e07-qwen-moe-host-2026-10-17.json): 22,176 original-predicate host cases, normal/ASan/UBSan and selected/format-only linked products; no model run. |
-| E07 Qwen attention host | [ ] Next implementation block | Audit reached sparse attention and indexer branch choices; transfer one bounded shared host policy with focused source/host checks and a receipt. |
+| E07 Qwen attention mask/dispatch host | [x] Bounded selected decision | [Attention host receipt](validation/refactor-e07-qwen-attention-host-2026-10-17.json): sparse-mask bounds and WMMA/scalar selection, 1,120 original-predicate cases per launch variant, normal/sanitizer and selected/format-only links; no model run. |
+| E07 Qwen remaining attention/indexer host | [ ] Next implementation block | Audit reached sparse admission and indexer branch choices outside the moved mask/dispatch slice; transfer one bounded policy with focused source/host checks and a receipt. |
 | E07 Qwen HC/recurrent host | [ ] Open | Audit remaining HC and recurrent branch choices and state lifetimes; transfer only shared host policy with focused checks and a receipt. |
 | E07 GLM remaining host dispatch | [ ] Open | Audit session-local KDA, HC, DSA and routed special cases against the existing C17 planners; transfer only duplicated reached policy, preserving fallback and errors. |
 | E07 consolidated source/OFF check | [ ] Open | Verify all reached source bindings, focused dispatch cases, selected and format-only/OFF bench/server links; record a consolidated receipt. Existing bounded link receipts do not close this row. |
@@ -248,10 +250,14 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       output identity checks, errors and generic fallback. Close this row
       only with focused normal/sanitizer cases, selected/format-only source
       and product links, and a [validation receipt](validation/refactor-e07-qwen-moe-host-2026-10-17.json).
-    - [ ] Audit reached Qwen sparse attention and indexer choices still
-      private to the selected executor; centralize one bounded host decision
-      at a time. Preserve masks, tail, split, numerical precision, launch
-      order and fallback; record a source/host receipt for each move.
+    - [x] Move selected sparse-mask bounds and WMMA/scalar row choice into
+      the C17 attention planner. The [host/product receipt](validation/refactor-e07-qwen-attention-host-2026-10-17.json)
+      covers original-predicate host cases, normal/sanitizer tests, source
+      binding and selected/format-only links. No original-model run occurred.
+    - [ ] Audit other reached Qwen attention and indexer admission choices
+      still private to the selected executor; centralize one bounded host
+      decision at a time. Preserve masks, tail, split, numerical precision,
+      launch order and fallback; record a source/host receipt for each move.
     - [ ] Audit reached Qwen HC and recurrent branch choices still private
       to the selected executor. Preserve state/scratch lifetime, numerical
       precision, reduction, launch order and fallback; record a bounded
@@ -333,7 +339,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07 Qwen attention host selection.** Close and
+**Next serial block: E07 Qwen remaining attention/indexer host selection.** Close and
 receipt one source/host boundary before starting the next E07 row. E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and

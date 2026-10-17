@@ -36,6 +36,23 @@ int main() {
  other.rotary_dim=63;CHECK(!lie_qwen_attention_fused_qkv_select(&other));
  other.rotary_dim=64;other.matrix.max_half_cols=2559;
  CHECK(!lie_qwen_attention_fused_qkv_select(&other));
+ for(unsigned n:{0u,1u,8u,9u,15u,16u,1024u,2048u})
+  for(unsigned context:{0u,1u,8192u,65536u,UINT32_MAX})
+   for(unsigned ratio:{0u,4u,32u,256u})
+    for(bool prefill:{false,true})for(bool sparse:{false,true})
+     for(bool last:{false,true}) {
+      if(sparse&&ratio==0)continue; // Existing sparse caller invariant.
+      const auto route=lie_qwen_attention_host_route_make(
+          n,context,ratio,prefill,sparse,last);
+      const bool matrix=prefill||n>8;
+      CHECK(route.prefer_wmma==matrix&&route.split_scalar==!matrix);
+      if(sparse) {
+       const unsigned blocks=(context+ratio-1)/ratio;
+       CHECK(route.max_blocks==(blocks+31)/32*32);
+       CHECK(route.first_query==(last?(n-1)/16*16:0u));
+      } else CHECK(route.max_blocks==0&&route.first_query==0);
+      ++comparisons;
+     }
  for(unsigned n:{0u,1u,15u,16u,31u,32u,33u,1024u,2048u,8192u})
   for(unsigned heads:{1u,4u,24u})for(unsigned kv:{1u,2u})for(unsigned d:{64u,128u,256u})
    for(bool prefill:{false,true}) {
