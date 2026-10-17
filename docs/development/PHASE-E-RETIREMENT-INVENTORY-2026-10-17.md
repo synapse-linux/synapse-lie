@@ -14,13 +14,14 @@ remove the provider object that calls them.
 | `engine.hpp` `Session` | Upstream model and device-session pointers, C17 token/logit storage, draft controller and image prompt; `Sync`, `Evaluate`, `DecodeStep`, `DecodeBatch`, `EvaluateBatch`, snapshot and restore | C17 session root must own validity, cancellation, sampling/draft history and resource retirement. `Sync`/`Evaluate` control and host storage have moved; decode/MTP/batch orchestration, snapshot device payload and final device session have not. Preserve completed-peer outcomes and partial-mutation invalidation in batches. |
 | `kernels/rocm/executor.cpp` `Executor`, `Session`, `DeviceModel` | Graphs, scratch, device buffers, stream, vision injection, forward/rollback and snapshot paths | Bind existing C17 graph, scratch, resource, transfer and launch owners to the final model/session roots. Retire a device handle only after queued work and dependent embeddings/graphs complete; preserve failed close for retry. |
 | `kernels/rocm/batch.cpp` | `ForwardBatch`, `MtpForwardBatch`, row scratch, route and head selection | Transfer batch policy and loan lifetime to C17 while retaining numerical HIP leaves. Compare isolated and batched output/state, cancellation, rollback and per-peer errors. |
-| `vision/prompt.hpp` `Prompt` | Upstream vectors own tokens, image grids, pixel payload, per-image prefix hash and cache hash. `prompt.cpp` already calls C17 template, tokenizer, decode, resize, placement and hash policies. `DeviceInput` and `engine.cpp` still consume the upstream object. | Give one C17 request owner token/grid/identity metadata and pixel lifetime, then change device and session consumers to borrowed views. Avoid copying large RGB buffers at the boundary. Keep the image encoder as a transitional HIP leaf until image inference is qualified. |
+| `vision/prompt.hpp` `Prompt` | Upstream vectors own tokens, image grids and pixel payload. Per-image prefix and full cache identities now have one C17 request owner; `DeviceInput` and `engine.cpp` borrow them through the transitional `Prompt`. | Transfer token/grid and pixel lifetime to a C17 request owner, then change device and session consumers to borrowed views. Avoid copying large RGB buffers at the boundary. Keep the image encoder as a transitional HIP leaf until image inference is qualified. |
 | `gufo.cpp` request and sampling bridge | Provider methods still supply some token text, tokenizer access, model metadata, decode and batch result types | Replace upstream types at the C ABI boundary after exact text/tool/special-token and sampling/RNG/history parity. Keep unsupported modes explicit. |
 
 The next implementation should start at the `Prompt` storage boundary. The
-current C17 prompt plan counts and validates positions but does not own the
-resulting token, grid, identity or pixel buffers. A C17 owner should make
-those four lifetimes explicit without an extra pixel copy. The C++ bridge
+current C17 prompt plan counts and validates positions, and the C17 scope
+owns image identities, but token, grid and pixel buffers remain upstream.
+A C17 owner should make those remaining lifetimes explicit without an extra
+pixel copy. The C++ bridge
 may borrow an immutable view for numerical encoding; it must not maintain a
 second authoritative copy. Qualify text-only, one/multiple images, stable
 prefix changes, malformed images and failed allocation/close before removing

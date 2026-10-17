@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 request ownership of Qwen image-prefix/full cache identities; provider retains numerical RGB payload",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "#include \"lie/qwen_vision_layout.h\"",
+      "new": "#include \"lie/qwen_vision_layout.h\"\n#include \"lie/qwen_vision_prompt_scope.h\""
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "  std::array<std::uint8_t, 32> prefix_identity{};\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "struct Prompt {\n",
+      "new": "struct PromptScopeCloser {\n  void operator()(lie_qwen_vision_prompt_scope* scope) const {\n    lie_qwen_vision_prompt_scope_close(&scope);\n  }\n};\n\nstruct Prompt {\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "  /// SHA-256 covers decoded pixels, grid placement, preprocessing version,\n  /// and the model-specific encoder identity. Tokens remain a separate key.\n  std::vector<std::uint8_t> cache_identity;\n  [[nodiscard]] std::span<const std::uint8_t> IdentityForPrefix(\n      std::size_t token_count) const;",
+      "new": "  /// C17 owns image-prefix and full-request hashes. Pixels remain with the\n  /// numerical encoder and are never copied merely to attach a request.\n  std::unique_ptr<lie_qwen_vision_prompt_scope, PromptScopeCloser> scope;\n  [[nodiscard]] std::span<const std::uint8_t> IdentityForPrefix(\n      std::size_t token_count) const;\n  [[nodiscard]] std::span<const std::uint8_t> CacheIdentity() const;"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "std::span<const std::uint8_t> Prompt::IdentityForPrefix(\n    std::size_t token_count) const {\n  for (auto image = images.rbegin(); image != images.rend(); ++image) {\n    if (image->grid.offset < token_count)\n      return image->prefix_identity;\n  }\n  return {};\n}\n",
+      "new": "std::span<const std::uint8_t> Prompt::IdentityForPrefix(\n    std::size_t token_count) const {\n  if (!scope) return {};\n  const std::uint8_t* identity = nullptr;\n  std::size_t bytes = 0;\n  lie_error error{};\n  if (lie_qwen_vision_prompt_scope_prefix(scope.get(), token_count,\n          &identity, &bytes, &error) != LIE_OK)\n    throw std::logic_error(error.message);\n  return {identity, bytes};\n}\n\nstd::span<const std::uint8_t> Prompt::CacheIdentity() const {\n  if (!scope) return {};\n  const std::uint8_t* identity = nullptr;\n  std::size_t bytes = 0;\n  lie_error error{};\n  if (lie_qwen_vision_prompt_scope_full(scope.get(), &identity, &bytes,\n          &error) != LIE_OK)\n    throw std::logic_error(error.message);\n  return {identity, bytes};\n}\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      prompt.tokens.insert(prompt.tokens.end(), count, kImageToken);\n      prompt.rope.images.push_back(grid);\n      prompt.images.push_back({std::move(pixels), grid, prefix_identity});",
+      "new": "      if (!prompt.scope) {\n        lie_qwen_vision_prompt_scope* opened = nullptr;\n        CheckIdentity(lie_qwen_vision_prompt_scope_open(&opened, &identity_error),\n                      identity_error);\n        prompt.scope.reset(opened);\n      }\n      CheckIdentity(lie_qwen_vision_prompt_scope_append(prompt.scope.get(),\n          grid, prefix_identity.data(), &identity_error), identity_error);\n      prompt.tokens.insert(prompt.tokens.end(), count, kImageToken);\n      prompt.rope.images.push_back(grid);\n      prompt.images.push_back({std::move(pixels), grid});"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "    prompt.cache_identity.assign(digest.begin(), digest.end());",
+      "new": "    CheckIdentity(lie_qwen_vision_prompt_scope_complete(prompt.scope.get(),\n        digest.data(), &identity_error), identity_error);"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "  const auto* old_identity = prompt_ ? &prompt_->cache_identity : nullptr;\n  const auto* new_identity = prompt ? &prompt->cache_identity : nullptr;",
+      "new": "  const auto old_identity = prompt_ ? prompt_->CacheIdentity()\n                                    : std::span<const std::uint8_t>{};\n  const auto new_identity = prompt ? prompt->CacheIdentity()\n                                   : std::span<const std::uint8_t>{};"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "old_identity ? old_identity->data() : nullptr,\n          old_identity ? old_identity->size() : 0,\n          new_identity ? new_identity->data() : nullptr,\n          new_identity ? new_identity->size() : 0,",
+      "new": "old_identity.data(), old_identity.size(),\n          new_identity.data(), new_identity.size(),"
+    },
+    {
+      "path": "src/cli/serve/inference_backend.cpp",
+      "old": "  context->cache_identity = prompt->cache_identity;",
+      "new": "  const auto identity = prompt->CacheIdentity();\n  context->cache_identity.assign(identity.begin(), identity.end());"
+    }
+  ]
+}

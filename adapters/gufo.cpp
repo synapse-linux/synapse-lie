@@ -1690,7 +1690,8 @@ extern "C" lie_status lie_vision_prompt_close(lie_vision_prompt **p,lie_error *e
 extern "C" lie_status lie_vision_prompt_cache_scope(const lie_vision_prompt *p,unsigned char out[32],lie_error *e){
     if(!p||!out)return error(e,LIE_INVALID,"invalid vision scope output");
     return guarded(p->runtime,e,[&]{
-        if(p->prompt->cache_identity.size()!=32)return error(e,LIE_INVALID,"incomplete prepared vision scope");
-        std::copy(p->prompt->cache_identity.begin(),p->prompt->cache_identity.end(),out);return LIE_OK;
+        const auto identity=p->prompt->CacheIdentity();
+        if(identity.size()!=32)return error(e,LIE_INVALID,"incomplete prepared vision scope");
+        std::copy(identity.begin(),identity.end(),out);return LIE_OK;
     });
 }

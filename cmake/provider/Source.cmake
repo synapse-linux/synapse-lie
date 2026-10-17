@@ -137,6 +137,11 @@ function(lie_variant_files state_access kvc out_files out_changed)
     endif()
     # Image preparation is common to optimized and format-only Qwen sources.
     list(APPEND manifests qwen-vision-resize-owned-edits.json qwen-vision-identity-owned-edits.json qwen-vision-tokenizer-owned-edits.json qwen-vision-render-owned-edits.json qwen-vision-prompt-plan-owned-edits.json qwen-vision-pixels-owned-edits.json vision-image-orientation-owned-edits.json vision-image-decode-owned-edits.json)
+    # This scope recipe consumes the optimized Vision layout owner. The
+    # format-only source keeps its original prompt representation.
+    if(q2_optimized)
+      list(APPEND manifests qwen-vision-prompt-scope-owned-edits.json)
+    endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)
         # Regenerate exact variants when a recipe changes in an existing build.

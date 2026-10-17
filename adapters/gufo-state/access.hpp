@@ -139,8 +139,9 @@ public:
   static bool SemanticScope(const Session& s,std::array<unsigned char,32>& scope) {
     scope.fill(0);
     if(!s.image_prompt_)return true;
-    if(s.image_prompt_->cache_identity.size()!=scope.size())return false;
-    std::copy(s.image_prompt_->cache_identity.begin(),s.image_prompt_->cache_identity.end(),scope.begin());
+    const auto identity=s.image_prompt_->CacheIdentity();
+    if(identity.size()!=scope.size())return false;
+    std::copy(identity.begin(),identity.end(),scope.begin());
     return true;
   }
   static lie_status Copy(Session& s,const lie_state_layout& layout,void* bytes,bool restore,
@@ -161,8 +162,9 @@ public:
     lie_kvc_span positions{};std::array<unsigned char,32> scope{};
     if(scoped){
       if(vision){
-        if(s.image_prompt_->cache_identity.size()!=32){error="missing prepared vision scope";return LIE_INVALID;}
-        std::copy(s.image_prompt_->cache_identity.begin(),s.image_prompt_->cache_identity.end(),scope.begin());
+        const auto identity=s.image_prompt_->CacheIdentity();
+        if(identity.size()!=32){error="missing prepared vision scope";return LIE_INVALID;}
+        std::copy(identity.begin(),identity.end(),scope.begin());
       }else if(!owned_scope){error="missing admitted semantic scope";return LIE_INVALID;}
       const lie_state_section *part=nullptr;
       for(unsigned i=0;i<layout.section_count;++i)if(layout.sections[i].role==LIE_KVC_QWEN_POSITIONS)part=&layout.sections[i];

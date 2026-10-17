@@ -6,6 +6,7 @@
 #include "src/core/gguf_reader.hpp"
 #include "src/models/qwen/vision/prompt.hpp"
 
+#include <algorithm>
 #include <cstdio>
 #include <fstream>
 #include <iterator>
@@ -19,10 +20,13 @@ void compare(const gufo::models::qwen::vision::Prompt& a,
              const gufo::models::qwen::vision::Prompt& b) {
   if (a.tokens != b.tokens ||
       a.stable_prefix_tokens != b.stable_prefix_tokens ||
-      a.cache_identity != b.cache_identity ||
+      a.CacheIdentity().size() != b.CacheIdentity().size() ||
       a.images.size() != b.images.size() ||
       a.rope.images.size() != b.rope.images.size())
     throw std::runtime_error("vision prompt token, rope or identity mismatch");
+  if (!std::equal(a.CacheIdentity().begin(), a.CacheIdentity().end(),
+                  b.CacheIdentity().begin()))
+    throw std::runtime_error("vision cache identity mismatch");
   for (std::size_t i = 0; i < a.rope.images.size(); ++i) {
     const auto& x = a.rope.images[i];
     const auto& y = b.rope.images[i];
@@ -30,7 +34,11 @@ void compare(const gufo::models::qwen::vision::Prompt& a,
       throw std::runtime_error("vision RoPE grid mismatch");
   }
   for (std::size_t i = 0; i < a.images.size(); ++i) {
-    if (a.images[i].prefix_identity != b.images[i].prefix_identity ||
+    const auto a_prefix = a.IdentityForPrefix(a.images[i].grid.offset + 1);
+    const auto b_prefix = b.IdentityForPrefix(b.images[i].grid.offset + 1);
+    if (a_prefix.size() != b_prefix.size() ||
+        !std::equal(a_prefix.begin(), a_prefix.end(), b_prefix.begin(),
+                    b_prefix.end()) ||
         a.images[i].pixels.width != b.images[i].pixels.width ||
         a.images[i].pixels.height != b.images[i].pixels.height ||
         a.images[i].pixels.pixels != b.images[i].pixels.pixels)
@@ -72,6 +80,18 @@ int main(int argc, char** argv) {
           "synthetic-mmproj", 4096);
       compare(expected, actual);
       if (actual.tokens.empty()) throw std::runtime_error("empty vision prompt");
+      if (label == "two-images") {
+        if (actual.images.size() != 2)
+          throw std::runtime_error("two-image prompt lost an image");
+        const auto first = actual.IdentityForPrefix(actual.images[0].grid.offset + 1);
+        const auto second = actual.IdentityForPrefix(actual.images[1].grid.offset + 1);
+        if (first.size() != 32 || second.size() != 32 ||
+            actual.CacheIdentity().size() != 32 ||
+            std::equal(first.begin(), first.end(), second.begin()) ||
+            !std::equal(second.begin(), second.end(),
+                        actual.CacheIdentity().begin()))
+          throw std::runtime_error("two-image prefix identity order mismatch");
+      }
       if (label == "image") {
         if (actual.images.size() != 1)
           throw std::runtime_error("image was not prepared");
@@ -105,6 +125,8 @@ int main(int argc, char** argv) {
     verify("text");
     messages[1].images.push_back({9, image_bytes});
     verify("image");
+    messages[1].images.push_back({20, image_bytes});
+    verify("two-images");
     lie_qwen_tokenizer_close(&native);
   } catch (const std::exception& ex) {
     std::fprintf(stderr, "vision tokenizer parity: %s\n", ex.what());

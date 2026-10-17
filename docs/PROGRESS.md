@@ -19776,6 +19776,18 @@ builds are recorded in the [pixel preparation receipt](development/validation/re
 The provider still stores the prepared prompt and handles the HIP encoder.
 No GPU inference, vision quality or performance gate ran; phase E is open.
 
+### Phase E: Vision prompt identity owner (October17)
+
+The selected Qwen request now retains cumulative image-prefix and final cache
+identities in a C17 owner. Gufo's `Prompt` no longer has independent per-image
+or final hash fields; the adapter, state bridge and device-input reuse policy
+borrow the same immutable digest. Pixel buffers still move into the numerical
+encoder without another copy. Host parity covers text-only, one-image and
+two-image prompts; the C17 owner and its C++ move/destruction pass ASan/UBSan.
+The [prompt scope receipt](development/validation/refactor-vision-prompt-scope-2026-10-17.json)
+records provider and client checks. Gufo still holds token/grid/pixel payloads
+and the Model/Session; no original-image inference or performance claim follows.
+
 ### Phase E: model-file identity ownership (October17)
 
 The selected Qwen adapter now calls the C17 `lie_model_files` owner for GGUF
