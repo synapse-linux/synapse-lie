@@ -2,6 +2,23 @@
 
 # Development progress
 
+## October 17 — selected Qwen deterministic draft cycle in C17
+
+The reached MTP `VerifyDraft` path now asks C17 to order the sample, stop
+observation, draft comparison, mismatch-only call to the original RNG reset
+(which also clears a deferred token) and accepted-token commit. The provider
+still lends the existing sample, EOS/terminal observation and accept operations;
+a callback exception leaves the draw state as that operation left it, matching
+the old path. The selected sampled-proposal
+acceptance and residual arithmetic already run in C17; the generic provider
+`SamplerState::SampleResidual` is not called by this selected Qwen path.
+Normal and ASan/UBSan C17 tests, source-bound HIP build and linked
+bench/server sampler tests pass. The first product build exited 1 on a test-only
+signedness warning; the diagnostic is preserved locally and the corrected
+build exited 0. [Validation receipt](development/validation/refactor-qwen-draft-cycle-2026-10-17.json).
+This closes E06b1 only. Proposal-entry checks, provider facade retirement,
+original-model parity and performance qualification remain open.
+
 ## October 17 — selected Qwen dense distribution order in C17
 
 The reached `SamplerState::Distribution` path now asks its C17 request owner

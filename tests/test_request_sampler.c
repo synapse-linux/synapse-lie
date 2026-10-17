@@ -132,6 +132,87 @@ static void distribution_cycle_cases(void) {
       lie_request_sampler_draw(state)->rng == 93);
   lie_request_sampler_destroy(state);
 }
+typedef struct {
+  uint64_t *rng;
+  uint32_t sampled;
+  bool stopped;
+  char fail_event;
+  char events[5];
+  size_t length;
+  uint32_t accepted;
+  bool pending, restored;
+} draft_fixture;
+static void draft_event(draft_fixture *f, char event) {
+  assert(f->length < sizeof(f->events) - 1);
+  f->events[f->length++] = event;
+  f->events[f->length] = '\0';
+}
+static bool draft_sample(void *context, uint32_t *token) {
+  draft_fixture *f = context;
+  draft_event(f, 'S');
+  *f->rng += 7;
+  *token = f->sampled;
+  return f->fail_event != 'S';
+}
+static bool draft_stop(void *context, uint32_t token, bool *stopped) {
+  draft_fixture *f = context;
+  draft_event(f, 'T');
+  assert(token == f->sampled);
+  *stopped = f->stopped;
+  return f->fail_event != 'T';
+}
+static bool draft_accept(void *context, uint32_t token) {
+  draft_fixture *f = context;
+  draft_event(f, 'A');
+  f->accepted = token;
+  return f->fail_event != 'A';
+}
+static void draft_restore(void *context, uint64_t rng) {
+  draft_fixture *f = context;
+  draft_event(f, 'R');
+  *f->rng = rng;
+  f->pending = false;
+  f->restored = true;
+}
+static void draft_cycle_cases(void) {
+  uint64_t rng = 93;
+  draft_fixture f = {.rng = &rng, .sampled = 2, .pending = true};
+  lie_request_draft_decision decision = LIE_REQUEST_DRAFT_STOP;
+  assert(lie_request_sampler_draft_cycle(&rng, 3, draft_sample,
+      draft_stop, draft_accept, draft_restore, &f, &decision).domain ==
+      LIE_REQUEST_SAMPLER_OK);
+  assert(decision == LIE_REQUEST_DRAFT_REJECT && rng == 93 &&
+      f.restored && !f.pending && f.length == 3 &&
+      f.events[0] == 'S' && f.events[1] == 'T' && f.events[2] == 'R');
+  f.length = 0; f.stopped = true; f.restored = false;
+  assert(lie_request_sampler_draft_cycle(&rng, 3, draft_sample,
+      draft_stop, draft_accept, draft_restore, &f, &decision).domain ==
+      LIE_REQUEST_SAMPLER_OK);
+  assert(decision == LIE_REQUEST_DRAFT_STOP && rng == 100 && !f.restored &&
+      f.length == 2 && f.events[0] == 'S' && f.events[1] == 'T');
+  f.length = 0; f.stopped = false;
+  assert(lie_request_sampler_draft_cycle(&rng, 2, draft_sample,
+      draft_stop, draft_accept, draft_restore, &f, &decision).domain ==
+      LIE_REQUEST_SAMPLER_OK);
+  assert(decision == LIE_REQUEST_DRAFT_ACCEPT && rng == 107 &&
+      f.accepted == 2 && f.length == 3 && f.events[0] == 'S' &&
+      f.events[1] == 'T' && f.events[2] == 'A');
+  f.length = 0; f.fail_event = 'S';
+  assert(lie_request_sampler_draft_cycle(&rng, 2, draft_sample,
+      draft_stop, draft_accept, draft_restore, &f, &decision).domain ==
+      LIE_REQUEST_SAMPLER_DRAFT_LEAF);
+  assert(rng == 114 && f.length == 1 && f.events[0] == 'S');
+  f.length = 0; f.fail_event = 'T';
+  assert(lie_request_sampler_draft_cycle(&rng, 2, draft_sample,
+      draft_stop, draft_accept, draft_restore, &f, &decision).domain ==
+      LIE_REQUEST_SAMPLER_DRAFT_LEAF);
+  assert(rng == 121 && f.length == 2 && f.events[1] == 'T');
+  f.length = 0; f.fail_event = 'A';
+  assert(lie_request_sampler_draft_cycle(&rng, 2, draft_sample,
+      draft_stop, draft_accept, draft_restore, &f, &decision).domain ==
+      LIE_REQUEST_SAMPLER_DRAFT_LEAF);
+  assert(rng == 128 && f.length == 3 && f.events[2] == 'A');
+}
 static void sample_cycle_cases(void) {
   lie_sampling_policy policy;
   lie_sampling_policy_init(&policy);
@@ -234,6 +315,7 @@ static void grammar_fixture(lie_grammar_program **program,
 int main(void) {
   sample_cycle_cases();
   distribution_cycle_cases();
+  draft_cycle_cases();
   lie_sampling_policy policy;
   lie_sampling_policy_init(&policy);
   policy.repeat_last_n = 4;

@@ -27,7 +27,8 @@ typedef enum {
   LIE_REQUEST_SAMPLER_MASK_LEAF,
   LIE_REQUEST_SAMPLER_COMPACT_SIZE,
   LIE_REQUEST_SAMPLER_COMPACT_LEAF,
-  LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF
+  LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF,
+  LIE_REQUEST_SAMPLER_DRAFT_LEAF
 } lie_request_sampler_domain;
 typedef struct {
   lie_request_sampler_domain domain;
@@ -132,6 +133,25 @@ lie_request_sampler_result lie_request_sampler_verify_proposal(
     size_t target_count, size_t vocabulary,
     const lie_sampling_proposal_view *, lie_sampling_workspace *draft,
     lie_sampling_workspace *residual, uint32_t *token, bool *accepted);
+/* Deterministic MTP draft verification. rng is the borrowed RNG word of the
+ * C17 request owner. The original order is sample, stop observation, draft
+ * comparison, then accept. Only a mismatch invokes the original restore
+ * leaf, which restores RNG and clears any deferred token. Callback failure
+ * and a stop retain the state left by the callback. */
+typedef enum {
+  LIE_REQUEST_DRAFT_ACCEPT,
+  LIE_REQUEST_DRAFT_REJECT,
+  LIE_REQUEST_DRAFT_STOP
+} lie_request_draft_decision;
+typedef bool (*lie_request_draft_sample_leaf)(void *, uint32_t *token);
+typedef bool (*lie_request_draft_stop_leaf)(void *, uint32_t token, bool *stop);
+typedef bool (*lie_request_draft_accept_leaf)(void *, uint32_t token);
+typedef void (*lie_request_draft_restore_leaf)(void *, uint64_t rng);
+lie_request_sampler_result lie_request_sampler_draft_cycle(
+    uint64_t *rng, uint32_t draft, lie_request_draft_sample_leaf,
+    lie_request_draft_stop_leaf, lie_request_draft_accept_leaf,
+    lie_request_draft_restore_leaf,
+    void *context, lie_request_draft_decision *decision);
 #ifdef __cplusplus
 }
 #endif

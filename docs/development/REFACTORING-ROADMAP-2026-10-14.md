@@ -108,6 +108,15 @@ gate table and sections below.
   - [ ] **E06b — Residual and other reached sampling decisions:** move the
     remaining request-local decisions without changing target/q arithmetic,
     RNG draw count, stop, correction or rollback order.
+    - [x] **E06b1 — Deterministic MTP draft cycle:** C17 orders sample, stop,
+      mismatch-only original RNG/deferred-token reset and accepted-token
+      commit. The reached sampled proposal residual already uses the C17
+      verifier; the provider retains borrowed sampling/EOS leaves. See the
+      [draft-cycle receipt](validation/refactor-qwen-draft-cycle-2026-10-17.json).
+    - [ ] **E06b2 — Proposal entry and remaining reached decisions:** audit and
+      transfer the selected candidate/proposal validation and error order;
+      distinguish the unreached generic `SamplerState::SampleResidual` facade
+      from the live C17 sampled-proposal residual path.
   - [ ] **E06c — Facade retirement and parity:** remove the selected provider
     decision facade only after full supported grammar/tool/MTP paths have
     matching errors, history, RNG and output IDs in original-model evidence.
@@ -134,8 +143,8 @@ gate table and sections below.
   complete; record PP/TG and any regression. The user owns the merge to
   `develop` after acceptance.
 
-**Next serial block: E06b.** E01–E05 and E06a are closed only within the
-bounded source/host claims above. E06 as a whole and E07–E13 remain open. A
+**Next serial block: E06b2.** E01–E05, E06a and E06b1 are closed only within
+the bounded source/host claims above. E06 as a whole and E07–E13 remain open. A
 checked block needs its linked receipt; a successful build or CPU fixture does
 not substitute for the original-model and phase-end checks in E11/E13. Do not
 start phase F or the phase-end GPU benchmark while E is incomplete.

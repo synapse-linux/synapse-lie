@@ -46,6 +46,8 @@ inline void request_sampler_check(lie_request_sampler_result result) {
     throw std::logic_error("compact rank callback failed without an exception");
   case LIE_REQUEST_SAMPLER_DISTRIBUTION_LEAF:
     throw std::logic_error("dense distribution callback failed without an exception");
+  case LIE_REQUEST_SAMPLER_DRAFT_LEAF:
+    throw std::logic_error("draft verification callback failed without an exception");
   case LIE_REQUEST_SAMPLER_INVALID:
     throw std::invalid_argument("invalid C17 request sampler state");
   }

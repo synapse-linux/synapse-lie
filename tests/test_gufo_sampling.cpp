@@ -2,6 +2,7 @@
 // Host-only sampler/grammar checks against the verified source variant.
 // No model forward, weights or GPU execution.
 #include "src/core/sampling.hpp"
+#include "src/models/qwen38_flash_next/mtp_sampling.hpp"
 #include <cassert>
 #include <cmath>
 #include <stdexcept>
@@ -69,6 +70,53 @@ int main() {
   auto random_rng = random.rng_state();
   const auto random_expected = random.Distribution(logits).Sample(&random_rng);
   assert(random.Sample(logits) == random_expected && random.rng_state() == random_rng);
+  using gufo::models::qwen38_flash_next::DraftDecision;
+  using gufo::models::qwen38_flash_next::VerifyDraft;
+  const auto draft_rng = random.rng_state();
+  auto draft_expected = random;
+  const auto draft_token = draft_expected.Sample(logits);
+  auto draft_reject = random;
+  unsigned stop_calls = 0;
+  assert(VerifyDraft(logits, static_cast<std::int32_t>((draft_token + 1) % 3),
+      draft_reject, [&](std::int32_t) { ++stop_calls; return false; }) ==
+      DraftDecision::kReject);
+  assert(stop_calls == 1 && draft_reject.rng_state() == draft_rng &&
+         draft_reject.history().empty());
+  auto deferred_draft = random;
+  deferred_draft.DeferSample(draft_token);
+  assert(VerifyDraft(logits, static_cast<std::int32_t>((draft_token + 1) % 3),
+      deferred_draft, [](std::int32_t) { return false; }) ==
+      DraftDecision::kReject);
+  assert(deferred_draft.rng_state() == draft_rng &&
+         !deferred_draft.SaveDrawState().pending);
+  auto draft_stop = random;
+  assert(VerifyDraft(logits, static_cast<std::int32_t>((draft_token + 1) % 3),
+      draft_stop, [&](std::int32_t token) {
+        return token == static_cast<std::int32_t>(draft_token);
+      }) ==
+      DraftDecision::kStop);
+  assert(draft_stop.rng_state() == draft_expected.rng_state() &&
+         draft_stop.history().empty());
+  auto draft_accept = random;
+  assert(VerifyDraft(logits, static_cast<std::int32_t>(draft_token),
+      draft_accept, [](std::int32_t) { return false; }) ==
+      DraftDecision::kAccept);
+  assert(draft_accept.rng_state() == draft_expected.rng_state() &&
+         draft_accept.history().size() == 1 &&
+         draft_accept.history().front() == draft_token);
+  auto draft_stop_error = random;
+  bool original_stop_error = false;
+  try {
+    (void)VerifyDraft(logits, static_cast<std::int32_t>(draft_token),
+        draft_stop_error, [](std::int32_t) -> bool {
+          throw std::runtime_error("draft stop failed");
+        });
+  } catch (const std::runtime_error& e) {
+    original_stop_error = std::string(e.what()) == "draft stop failed";
+  }
+  assert(original_stop_error &&
+         draft_stop_error.rng_state() == draft_expected.rng_state() &&
+         draft_stop_error.history().empty());
   config.top_p=0;config.logit_bias.clear();config.min_keep=1;
   SamplerState zero(config);
   assert(zero.Distribution(logits).probability(1)==1 && zero.Sample(logits)==1);

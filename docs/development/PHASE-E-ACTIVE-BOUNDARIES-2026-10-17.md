@@ -140,6 +140,14 @@ The provider still holds mask and numerical implementations, and the C17
 controller draws no RNG. E06 residual/facade retirement and model parity are
 separate checklist items.
 
+The next reached deterministic MTP draft block gives C17 the sample, stop,
+comparison, mismatch-only original RNG/deferred-token reset and accept order. The sampler and EOS
+observer remain borrowed provider leaves, including their exception behavior.
+The selected sampled-proposal residual was already in the C17 verifier; the
+generic provider `SampleResidual` facade remains for other or unqualified
+paths. The new source-bound and linked-host checks close E06b1 only; proposal
+entry guards, facade retirement and original-model parity remain open.
+
 The reached MTP proposal-verification draw next uses the same request owner's
 RNG. The existing C17 verifier still decides acceptance and residual correction;
 the provider retains proposal validation order and target-distribution creation.

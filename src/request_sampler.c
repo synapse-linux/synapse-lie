@@ -337,3 +337,31 @@ lie_request_sampler_result lie_request_sampler_verify_proposal(
       &s->draw.rng, token, accepted);
   return rc == LIE_SAMPLING_OK ? ok() : fail(LIE_REQUEST_SAMPLER_SAMPLE, rc);
 }
+lie_request_sampler_result lie_request_sampler_draft_cycle(
+    uint64_t *rng, uint32_t draft, lie_request_draft_sample_leaf sample,
+    lie_request_draft_stop_leaf stop, lie_request_draft_accept_leaf accept,
+    lie_request_draft_restore_leaf restore, void *context,
+    lie_request_draft_decision *decision) {
+  if (!rng || !sample || !stop || !accept || !restore || !decision)
+    return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  const uint64_t before = *rng;
+  uint32_t token = 0;
+  if (!sample(context, &token))
+    return fail(LIE_REQUEST_SAMPLER_DRAFT_LEAF, 0);
+  bool stopped = false;
+  if (!stop(context, token, &stopped))
+    return fail(LIE_REQUEST_SAMPLER_DRAFT_LEAF, 0);
+  if (stopped) {
+    *decision = LIE_REQUEST_DRAFT_STOP;
+    return ok();
+  }
+  if (token != draft) {
+    restore(context, before);
+    *decision = LIE_REQUEST_DRAFT_REJECT;
+    return ok();
+  }
+  if (!accept(context, token))
+    return fail(LIE_REQUEST_SAMPLER_DRAFT_LEAF, 0);
+  *decision = LIE_REQUEST_DRAFT_ACCEPT;
+  return ok();
+}
