@@ -16,7 +16,9 @@
     "cause": "C17 n-gram reader retirement declarations absent from format-only source",
     "log": "evidence/refactor-e-provider-legacy-r56-20261017/build.log",
     "initial_ctest_exit_code": 8,
-    "initial_ctest_reason": "kvc-runtime-state fixture executable was not built in focused test directory"
+    "initial_ctest_reason": "kvc-runtime-state fixture executable was not built in focused test directory",
+    "initial_fresh_product_kvc_test_exit_code": 8,
+    "initial_fresh_product_kvc_test_reason": "test-kvc-state child fixture had not been built; retained state-fixture-test.log"
   },
   "verification": {
     "row_reader_off_provider_target_exit_code": 0,
@@ -242,7 +244,12 @@
         ],
         "exit_code": 0
       }
-    ]
+    ],
+    "fresh_product_kvc_fixture_build_exit_code": 0,
+    "fresh_product_kvc_child_build_exit_code": 0,
+    "fresh_product_kvc_retest_exit_code": 0,
+    "kvc_state_asan_build_exit_code": 0,
+    "kvc_state_asan_test_exit_code": 0
   },
   "products": {
     "synapse-lie-bench": "75d3a2b775fc3ec4265c831370c4005f0c33e7516928a221e527b7c19280001a",

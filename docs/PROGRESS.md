@@ -19517,7 +19517,9 @@ format-only/C17-row provider build and its bench/server products pass. Both
 actual state-bridge source profiles pass syntax checks. The optimized source
 selection retains the exact1,032-file hash map from r55. Two focused C17 tests
 pass normally and under ASan/UBSan. A broader first CTest command selected an
-unbuilt KVC fixture and exited8 (`Not Run`); the focused rerun exits0. All
+unbuilt KVC fixture and exited8 (`Not Run`). The first fresh-product KVC attempt
+also exited8 because its child fixture had not been built; after building both
+fixture executables, that state test exits0 normally and under ASan/UBSan. All
 failure logs and actual exit codes are retained in the
 [composition receipt](development/validation/refactor-qwen-source-composition-2026-10-17.json).
 
