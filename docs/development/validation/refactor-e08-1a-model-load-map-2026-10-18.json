@@ -1,0 +1,28 @@
+{
+  "spdx": "MIT",
+  "block": "E08.1a",
+  "date": "2026-10-18",
+  "kind": "read-only reached-source ownership audit",
+  "result": "mapped",
+  "map": "docs/development/E08-MODEL-LOAD-OWNERSHIP-MAP-2026-10-18.md",
+  "source_sha256": {
+    "adapters/gufo.cpp": "26e33cba6233748de3e4e03f063375730e94f06a3f0c4b050c6e6ab5a25c3a24",
+    "src/model_root.c": "982c85df3094e70e5761233561c61a6d08e23a5e49cdbd2936e3d89305f33f5b",
+    "src/model_files.c": "bb76fbc4d215a83078601e2b9c1916216e226906847b8b4af559978075baeb0a",
+    "src/models/glm53/executor.c": "36ea57ede999619dc2c9edfc6c7e7935dd6ba953c3c4c30e59559f8e0cd83cca",
+    "src/models/glm53.c": "81107247c21596a5b6d51013fa5168cb35ae2c49e09901f6bbe7c112a4bafc16",
+    "src/gguf.c": "3d5d6443146672586f3622ba29218277cc83c07c751a120ffc28003c1756b7f3",
+    "src/models/qwen_model_construction.c": "8723d3753761f1f8fab9cda7523d6d281e9ed5ef2b96a054653cade92e96140c",
+    ".deps/gufo-state-access-ref-e07-v3-qwen-selected-20261017/src/models/qwen38_flash_next/engine.cpp": "f3511f0a658b640b0d59914cbba4a56679d0d2fe4c067ad93a4d31adf4111cb9"
+  },
+  "checks": [
+    {"command": "rg --files src adapters | rg '(model_root|model_files|gufo\\.cpp|glm53/(executor|session_open|.*model).*\\.(c|h)$)'", "exit_code": 0},
+    {"command": "rg -n 'open_model|close_model|lie_model_root|lie_model_files|model_holder|Model::LieLoad|LieClose' adapters/gufo.cpp", "exit_code": 0},
+    {"command": "rg -n 'lie_glm53_model_admit|lie_glm53_model_close_checked|lie_gguf_catalog_close_checked|lie_gguf_catalog_open' src --glob '*.[ch]'", "exit_code": 0},
+    {"command": "sha256sum adapters/gufo.cpp src/model_root.c src/model_files.c src/models/glm53/executor.c src/models/glm53.c src/gguf.c src/models/qwen_model_construction.c .deps/gufo-state-access-ref-e07-v3-qwen-selected-20261017/src/models/qwen38_flash_next/engine.cpp", "exit_code": 0}
+  ],
+  "gpu_or_original_model_run": false,
+  "implementation_changed": false,
+  "next_block": "E08.1b",
+  "acceptance_limit": "No lifecycle fault-injection, numerical parity, provider retirement or throughput claim."
+}

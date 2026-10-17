@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 18 — E08.1a reached model-load ownership map
+
+The [source map](development/E08-MODEL-LOAD-OWNERSHIP-MAP-2026-10-18.md)
+and [receipt](development/validation/refactor-e08-1a-model-load-map-2026-10-18.json)
+trace selected Qwen and GLM load, ownership transfer, partial-construction
+and close paths; all eight recorded source hashes verify. This checks E08.1a
+only. E08.1b is the next implementation block; retry/fault checks, linked
+lifecycle acceptance and original-model evidence remain open. No GPU or model
+workload ran.
+
 ## October 18 — Phase E delivery checklist refreshed
 
 The [phase E roadmap](development/REFACTORING-ROADMAP-2026-10-14.md)

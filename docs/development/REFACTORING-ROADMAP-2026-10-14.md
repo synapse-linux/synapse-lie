@@ -91,10 +91,14 @@ changes and is not causal performance evidence for D.
 - [x] E07.V4: one consolidated E07 source/host receipt. E07 original-model
   acceptance remains open in E11.
 - [ ] **E08.1 — current active block:** model load and ownership transfer.
-  - [ ] E08.1a: map the reached Qwen and GLM load paths, current C17 roots,
-    provider objects, ownership transfers and every partial-construction exit.
-  - [ ] E08.1b: move the remaining reached load/transfer decisions behind the
-    C17 model lifecycle, preserving device calls, error order and algorithms.
+  - [x] E08.1a: map the reached Qwen and GLM load paths, current C17 roots,
+    provider objects, ownership transfers and partial-construction exits. The
+    [source map](E08-MODEL-LOAD-OWNERSHIP-MAP-2026-10-18.md) and
+    [receipt](validation/refactor-e08-1a-model-load-map-2026-10-18.json)
+    verify eight source identities; this is not a lifecycle qualification.
+  - [ ] **E08.1b — next:** move the remaining reached load/transfer decisions
+    behind the C17 model lifecycle, preserving device calls, error order and
+    algorithms.
   - [ ] E08.1c: pass focused normal and ASan/UBSan lifetime checks, link both
     clients and record the source/product receipt.
 - [ ] E08.2: repeated close, failed close, device-fault and retry decisions,
@@ -123,9 +127,9 @@ changes and is not causal performance evidence for D.
 
 **Completion accounting:** E01–E05 are checked; E06 and E07 have completed
 source/host blocks but their parent acceptance remains open in E11. E08–E13
-have no completed parent gate. The next unchecked deliverable is E08.1a, then
-E08.1b and E08.1c in order. Do not count a mapped or compiled path as a closed
-model gate. Each checkbox needs its own receipt or an explicit pointer to the
+have no completed parent gate. E08.1a is a checked source map; the next
+unchecked deliverable is E08.1b, then E08.1c. Do not count a mapped or
+compiled path as a closed model gate. Each checkbox needs its own receipt or an explicit pointer to the
 receipt that proves it; a failed check stays unchecked with its exit retained.
 
 **E07.V2 work checklist:**
@@ -153,8 +157,10 @@ remain in the gate table and sections below. Keep implementation checks and
 original-model qualification checks separate so that a passing compile cannot
 silently close a model gate.
 
-**Checklist rule:** mark a block complete only after its implementation,
-focused verification and linked validation receipt are all recorded. Keep a
+**Checklist rule:** mark an implementation block complete only after its
+implementation, focused verification and linked validation receipt are all
+recorded. Mark a read-only inventory block complete after its source identities
+and mapped limits are recorded in a receipt. Keep a
 failed check visible until it is fixed and rerun. Finish and receipt one
 implementation boundary before starting the next. When original-model
 qualification is explicitly deferred to E11, keep the parent unchecked but
@@ -501,7 +507,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E08.1 model load and ownership transfer.** G0–G4 and
+**Next serial block: E08.1b model load and ownership transfer.** G0–G4 and
 V1–V4 have separate receipts for the combined source and product composition.
 E06 and E07 parents remain open for original-model acceptance in
 E11. E08–E13 remain open.
