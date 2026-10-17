@@ -45,6 +45,15 @@ lie_status lie_qwen_session_sync(lie_qwen_session_host *,
     const lie_qwen_session_execution *, const int32_t *, size_t, lie_error *);
 lie_status lie_qwen_session_evaluate(lie_qwen_session_host *,
     const lie_qwen_session_execution *, int32_t, lie_error *);
+/* Rebinding an image prompt invalidates an existing physical history only if
+ * its consumed-image identity changes. The caller borrows both identities;
+ * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.
+ * A failed attach leaves the host invalid for an explicit recovery/reset. */
+lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *,
+    const lie_qwen_session_control_operations *, void *reset_context,
+    const uint8_t *incoming, size_t incoming_bytes,
+    const uint8_t *current, size_t current_bytes,
+    lie_status (*attach)(void *, lie_error *), void *attach_context, lie_error *);
 #ifdef __cplusplus
 }
 #endif

@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No original-model Vision inference, numerical parity, GPU failure or performance benchmark",
+    "Format-only provider retains its previous Vision rebinding route",
+    "Gufo Prompt/Model/Session storage and forward remain; phase E is open"
+  ],
+  "host_checks": {
+    "asan_ubsan": "same test 1/1 exit0 with detect_leaks=0 (LSan unavailable under ptrace)",
+    "cases": "equal/different/empty identities; no-history; initially invalid; reset/attach failure; malformed borrowed identity; prior history and stats preserved",
+    "git_diff_check": "exit0",
+    "ordinary_ctest": "c17-qwen-session-vision-control 1/1 exit0"
+  },
+  "implementation": "C17 compares consumed-image identity, conditionally runs existing reset leaves, invalidates host during device attach, and republishes prior validity only after success. Provider keeps prompt/encoder and numerical attachment; captured C++ exceptions rethrow after C17 returns.",
+  "optimized": {
+    "bench": "build/ref-e-session-vision-product-r97-20261017/synapse-lie-bench",
+    "bench_sha256": "68049da9a08b7efa39a9b5f1d337d33db2baaa108c59b51285c31b828dd6013a",
+    "focused_ctest": "4/4 exit0: Vision binding, Sync/Evaluate original oracle, Vision input, malformed sidecar",
+    "generated_source_delta": [
+      "src/models/qwen38_flash_next/engine.cpp"
+    ],
+    "gpu_masked_build_info": "bench/server exit0",
+    "provider_receipt": "build/ref-e-session-vision-r97-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "2f953ca6c68ed8473c39e0ceb88da56489fbe21f20b76302d18aadad50bcc457",
+    "runtime_symbols": "lie_qwen_session_configure_vision linked in both bench and server",
+    "server": "build/ref-e-session-vision-product-r97-20261017/synapse-lie-server",
+    "server_sha256": "921543d1c5caf9bee310d73fda37f5eb31cde70811e317df81bd95d391c7f601"
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected Qwen Vision session rebinding policy in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "CMakeLists.txt": "48f0ff5acee818837975c4a982aaa646a455f6c2c1ff353bd731e5946045cb9c",
+    "adapters/gufo-state/qwen-session-vision-control-owned-edits.json": "611eea3ee796942943c42fcc8edac6f140e8fcd5f3b8d159746b338d9f880d7e",
+    "cmake/provider/Source.cmake": "9e283510f042646221ea747cbae06bb89b503f8f482f334f35ae9bff1bbeb7da",
+    "cmake/qwen-matrix.cmake": "c76201fa506a7310ec75502693454b09301b52aa820e0ea9947752623250a70e",
+    "docs/PROGRESS.md": "1d554af3cb901e92fdfe67c34e7e5f7e5bb3fe90d166b3938299e077f163d013",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "0fa1f43af4a87104fca7a1954bc6db843de73041364e197c78f289bb4f886577",
+    "include/lie/qwen_session_control.h": "f1aaea24653639dccc0e6c1881e1c041baecf4926c05d58ff260d0ec3782152b",
+    "src/models/qwen_session_control.c": "e81d6e3456b6fad7269dc19211865937c1fa5e4fec5f8f7d174a04e60941d316",
+    "tests/test_qwen_session_vision_control.c": "f8b1af978239f36311c9152cbdf5058a3b2b1b5907fe5e1fa545361d14ddccbe"
+  }
+}

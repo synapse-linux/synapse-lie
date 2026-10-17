@@ -2,6 +2,7 @@
 /* Original selected Qwen Reset/Sync/Evaluate/Feed sequencing, MIT provenance. */
 #include "lie/qwen_session_control.h"
 #include <stdio.h>
+#include <string.h>
 static lie_status fail(lie_error *error, const char *message) {
     if (error) snprintf(error->message, sizeof(error->message), "%s", message);
     return LIE_INVALID;
@@ -95,5 +96,25 @@ lie_status lie_qwen_session_evaluate(lie_qwen_session_host *host,
     host->valid = false;
     lie_status status = feed(host, execution, &token, 1, false, error);
     host->valid = status == LIE_OK;
+    return status;
+}
+lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
+    const lie_qwen_session_control_operations *ops, void *reset_context,
+    const uint8_t *incoming, size_t incoming_bytes,
+    const uint8_t *current, size_t current_bytes,
+    lie_status (*attach)(void *, lie_error *), void *attach_context, lie_error *error) {
+    if (!host || !reset_operations(ops) || !attach ||
+        (incoming_bytes && !incoming) || (current_bytes && !current))
+        return fail(error, "Invalid Qwen vision session binding");
+    const bool same = incoming_bytes == current_bytes &&
+        (!incoming_bytes || memcmp(incoming, current, incoming_bytes) == 0);
+    if (host->tokens.count && !same) {
+        lie_status status = lie_qwen_session_reset(host, ops, reset_context, error);
+        if (status != LIE_OK) return status;
+    }
+    const bool was_valid = host->valid;
+    host->valid = false;
+    lie_status status = attach(attach_context, error);
+    if (status == LIE_OK) host->valid = was_valid;
     return status;
 }

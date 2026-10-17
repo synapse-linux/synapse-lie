@@ -2,6 +2,20 @@
 
 # Development progress
 
+## October 17 — C17 Qwen Vision session rebinding
+
+The selected optimized Qwen session now delegates the consumed-image identity
+comparison, conditional reset, temporary invalidation and successful
+republication to its C17 session controller. The provider still attaches the
+Vision prompt and encoder to the numerical session. On reset or attach failure,
+the host remains invalid and the original C++ exception is projected after the
+C17 call. Focused ordinary and ASan/UBSan tests pass; the linked bench/server
+products and the original Sync/Evaluate oracle pass. No model inference or GPU
+performance test ran. Vision payload ownership, Model/Session forward and phase
+E remain open.
+[Validation receipt](development/validation/refactor-qwen-session-vision-control-2026-10-17.json).
+
+
 ## October 17 — C17 Qwen Vision input policy
 
 The selected optimized Qwen Vision path now asks the C17 core whether encoder

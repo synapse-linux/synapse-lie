@@ -1,0 +1,13 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 owns selected Qwen vision-session invalidation/reset/attach publication order; provider retains device attach leaf and prompt payload",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "void Session::ConfigureVision(\n    std::shared_ptr<const qwen::vision::Prompt> prompt) {\n  const auto identity = prompt ? prompt->IdentityForPrefix(tokens_.size())\n                               : std::span<const std::uint8_t>{};\n  if (!tokens_.empty() &&\n      !std::ranges::equal(identity, ImageIdentity(tokens_.size())))\n    Reset();\n  const bool was_valid = lie_host_.valid;\n  lie_host_.valid = false;\n  session_->ConfigureVision(prompt, model_->vision_,\n                            model_->executor_->stream());\n  image_prompt_ = std::move(prompt);\n  lie_host_.valid = was_valid;\n}\n",
+      "new": "void Session::ConfigureVision(\n    std::shared_ptr<const qwen::vision::Prompt> prompt) {\n  const auto incoming = prompt ? prompt->IdentityForPrefix(tokens_.size())\n                               : std::span<const std::uint8_t>{};\n  const auto current = ImageIdentity(tokens_.size());\n  LieControl control{this,nullptr,{},{}};\n  struct VisionBinding {\n    LieControl* control;\n    const std::shared_ptr<const qwen::vision::Prompt>* prompt;\n  } binding{&control,&prompt};\n  lie_error error{};\n  const auto status = lie_qwen_session_configure_vision(\n      &lie_host_,&LieControl::Operations(),&control,\n      incoming.data(),incoming.size(),current.data(),current.size(),\n      +[](void* context,lie_error*)->lie_status {\n        auto& request=*static_cast<VisionBinding*>(context);\n        return request.control->Step([&] {\n          auto* owner=request.control->owner;\n          owner->session_->ConfigureVision(*request.prompt,owner->model_->vision_,\n                                           owner->model_->executor_->stream());\n          return true;\n        });\n      },&binding,&error);\n  if(!control.Finish(status,error))throw std::logic_error(error.message);\n  image_prompt_=std::move(prompt);\n}\n"
+    }
+  ]
+}

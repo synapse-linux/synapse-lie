@@ -1169,6 +1169,12 @@ focused checks, original-model qualification and merge status remain distinct.
   Format-only continues the legacy path; Vision Prepare, original-model and
   GPU qualification remain open. See the
   [sidecar receipt](validation/refactor-qwen-vision-sidecar-2026-10-17.json).
+  Selected Qwen Vision session rebinding now uses the C17 session controller for
+  identity comparison, reset, invalidation and publication order. The private
+  device attach remains a provider leaf. CPU failure cases, sanitizer and
+  selected bench/server links pass; payload/session ownership and hardware
+  qualification remain open. See the
+  [session-Vision receipt](validation/refactor-qwen-session-vision-control-2026-10-17.json).
   The optimized Vision DeviceInput now delegates encoder-identity reuse and
   image/chunk injection slices to C17; the adapter retains the encoder and HIP
   launch. CPU oracle, sanitizer, selected provider and linked bench/server

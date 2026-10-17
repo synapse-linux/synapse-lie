@@ -128,6 +128,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-vision-retained-construction-owned-edits.json)
       list(APPEND manifests qwen-vision-sidecar-owned-edits.json)
       list(APPEND manifests qwen-vision-input-policy-owned-edits.json)
+      list(APPEND manifests qwen-session-vision-control-owned-edits.json)
     else()
       # The C17 row reader is independent of Q2 numerical selection. Its
       # retirement declarations must also exist in the format-only variant.
