@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 17 — E07.G4 GLM routed FFN host route
+
+The one-token and batched GLM FFN paths now share a C17 choice for dense
+layers 0–2 and routed layers 3+, including the scalar and fused-decode routes.
+The existing compact IQ2_XXS/Q2_K binding and routed geometry remain in C17.
+The session retains the eight-slot IDs and finite weights, shared/expert
+numerical calls, first-error order, route ticket, scratch and combine order.
+Focused normal/ASan/UBSan, recording-graph and lifetime tests, and GPU-masked
+selected/OFF bench/server links pass. The [G4 receipt](development/validation/refactor-e07-glm-ffn-host-2026-10-17.json)
+records source hashes and limits. No GPU execution, original-model inference
+or performance measurement occurred. E07.V consolidated source/OFF verification
+is next; E07 original-model acceptance remains in E11.
+
 ## October 17 — E07.G3 GLM DSA/indexer host route
 
 The one-token and batched GLM DSA paths now share a C17 decision for the

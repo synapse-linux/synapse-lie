@@ -171,7 +171,12 @@ static lie_status dsa(lie_glm53_session *s,unsigned layer,lie_error *e) {
         s->position,e);
 }
 lie_status lie_glm53_session_feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e) {
-    if(layer<3) {
+    const lie_glm53_ffn_mode mode=lie_glm53_ffn_route_make(
+        (lie_glm53_ffn_request){.layer=layer,
+            .decode=s->phase==LIE_GLM53_DECODE,
+            .fused_decode=LIE_GLM53_BATCH_PREFILL && LIE_GLM53_FUSED_DECODE &&
+                LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE});
+    if(mode==GLM53_FFN_DENSE) {
         DO(lie_glm53_session_matrix_pair(s,layer,LIE_GLM53_FFN_GATE,LIE_GLM53_FFN_UP,s->ff_gate,s->ff_up,s->norm,0,e));
         DO(lie_glm53_gpu_swiglu(s->gpu,s->ff_mid,s->ff_gate,s->ff_up,12288,10,e));
         return lie_glm53_session_matrix(s,layer,LIE_GLM53_FFN_DOWN,s->ffn,s->ff_mid,0,e);
@@ -182,7 +187,8 @@ lie_status lie_glm53_session_feed_forward(lie_glm53_session *s,unsigned layer,li
     DO(lie_glm53_gpu_route(s->gpu,s->route_ids,s->route_weights,s->route_logits,s->weights[layer][LIE_GLM53_EXP_PROBS_B_BIAS],e));
 #if LIE_GLM53_BATCH_PREFILL
 #if LIE_GLM53_FUSED_DECODE && LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE
-    if(s->phase==LIE_GLM53_DECODE)return lie_glm53_session_decode_experts(s,layer,e);
+    if(mode==GLM53_FFN_ROUTED_FUSED_DECODE)
+        return lie_glm53_session_decode_experts(s,layer,e);
 #endif
 #endif
     int32_t ids[8];float weights[8];

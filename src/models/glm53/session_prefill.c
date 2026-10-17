@@ -397,7 +397,9 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
 }
 static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_error *e) {
     buffer **b=s->batch;
-    if(layer<3) {
+    const lie_glm53_ffn_mode mode=lie_glm53_ffn_route_make(
+        (lie_glm53_ffn_request){.layer=layer,.batch=true});
+    if(mode==GLM53_FFN_DENSE) {
         BD(batch_matrix_pair(s,layer,LIE_GLM53_FFN_GATE,LIE_GLM53_FFN_UP,
             b[GB_FF_GATE],b[GB_FF_UP],b[GB_NORM],n,0,NULL,e));
         BD(lie_glm53_gpu_swiglu_batch(s->gpu,b[GB_FF_MID],b[GB_FF_GATE],b[GB_FF_UP],n*12288,e));

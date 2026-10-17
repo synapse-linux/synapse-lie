@@ -480,6 +480,7 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53/kda_chunk_layout.c"
   "${LIE_ROOT}/src/models/glm53/index_plan.c"
   "${LIE_ROOT}/src/models/glm53/dsa_route.c"
+  "${LIE_ROOT}/src/models/glm53/ffn_route.c"
   "${LIE_ROOT}/src/models/glm53/matrix_plan.c"
   "${LIE_ROOT}/src/models/glm53/hc_plan.c"
   "${LIE_ROOT}/src/models/glm53/batch_layout.c")
@@ -1002,6 +1003,9 @@ if(BUILD_TESTING)
   add_executable(test_glm53_dsa_route "${LIE_ROOT}/tests/glm53_dsa_route.c")
   target_link_libraries(test_glm53_dsa_route PRIVATE lie_glm53)
   add_test(NAME glm53_dsa_route COMMAND test_glm53_dsa_route)
+  add_executable(test_glm53_ffn_route "${LIE_ROOT}/tests/glm53_ffn_route.c")
+  target_link_libraries(test_glm53_ffn_route PRIVATE lie_glm53)
+  add_test(NAME glm53_ffn_route COMMAND test_glm53_ffn_route)
   add_executable(test_glm53_matrix_plan "${LIE_ROOT}/tests/glm53_matrix_plan.c")
   target_link_libraries(test_glm53_matrix_plan PRIVATE lie_glm53)
   add_test(NAME glm53_matrix_plan COMMAND test_glm53_matrix_plan)

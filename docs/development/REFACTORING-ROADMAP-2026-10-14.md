@@ -91,9 +91,10 @@ qualification is explicitly deferred to E11, keep the parent unchecked but
 allow the next implementation block after its source/host receipt is checked.
 An open parent remains open while any child or acceptance gate is open.
 
-**Active block:** E07.G4, GLM routed FFN host route. Complete and receipt each
-G subblock before starting the next. The E07 parent remains open through its GLM,
-consolidated-source and original-model gates. E06c implementation is complete,
+**Active block:** E07.V, consolidated reached-source and OFF check. G0–G4 have
+separate receipts; verify their combined selected/OFF source and product
+composition before starting E08. The E07 parent remains open through its
+original-model gate. E06c implementation is complete,
 but E06c acceptance remains open in E11. E08–E13 have no completed delivery
 block. Phase E and its phase-end benchmark remain open. The user handles the
 merge into `develop`; this branch does not merge itself.
@@ -130,8 +131,8 @@ merge into `develop`; this branch does not merge itself.
 | E07.G1 — GLM KDA host route | [x] Closed | [Receipt](validation/refactor-e07-glm-kda-host-2026-10-17.json): C17 owns the repeated 512-token admission and original Q4_K/Q8_0 binding; decode grouping was already catalog-owned. Focused normal/ASan/UBSan, chunk/packed recording graph and GPU-masked selected/OFF product links pass. No model run. |
 | E07.G2 — GLM HC host route | [x] Closed | [Receipt](validation/refactor-e07-glm-hc-host-2026-10-17.json): C17 selects fused/split/regular HC and tensor roles; focused normal/ASan/UBSan, HC-on recording graph, and GPU-masked HC-on/selected/OFF bench/server links pass. Numerical calls and lifetimes remain in the executor; no model run. |
 | E07.G3 — GLM DSA/indexer host route | [x] Closed | [Receipt](validation/refactor-e07-glm-dsa-host-2026-10-17.json): C17 owns the repeated 2048 projection gate and reached MHA/verify/sparse/decode-split choice, using the existing MHA/sparse eligibility functions. Focused normal/ASan/UBSan, recording graph/lifetime and GPU-masked experimental/selected/OFF links pass; no model run. |
-| E07.G4 — GLM routed FFN host route | [ ] **Active** | Reconcile dense/shared-expert selection and decode/prefill expert paths with C17 binding and routed plans; retain expert IDs, weights, ticket lifetime, errors and fallback. Move only duplicate reached policy; receipt the audit or transfer. |
-| E07.V — consolidated source/OFF check | [ ] Open | Verify all reached source bindings, focused dispatch cases, selected and format-only/OFF bench/server links; record a consolidated receipt. Existing bounded link receipts do not close this row. |
+| E07.G4 — GLM routed FFN host route | [x] Closed | [Receipt](validation/refactor-e07-glm-ffn-host-2026-10-17.json): C17 owns layer 0–2 dense versus routed scalar/fused-decode/batch selection; existing C17 compact binding and routed geometry remain authoritative. Focused normal/ASan/UBSan, recording graph/lifetime and GPU-masked selected/OFF links pass; no model run. |
+| E07.V — consolidated source/OFF check | [ ] **Active** | Verify all reached source bindings, focused dispatch cases, selected and format-only/OFF bench/server links; record a consolidated receipt. Existing bounded link receipts do not close this row. |
 | E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
 | E08.1 — model load/ownership | [ ] Pending E07.V | Centralize reached load and ownership transfer without changing the provider's live numerical behavior. |
 | E08.2 — model retry/close | [ ] Pending E08.1 | Exercise partial construction, repeated close, device failure and retry with focused normal/sanitizer tests. |
@@ -321,10 +322,13 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       frontier/recording graph, lifetime and GPU-masked linked checks pass.
       Masks, tail, history, precision, diagnostics, errors and numerical calls
       remain with the session and kernels; no original-model run occurred.
-    - [ ] **G4 routed FFN:** reconcile dense/shared-expert and decode/prefill
-      paths with the C17 binding and routed plans. Preserve expert selection,
-      route-ticket lifetime, errors and fallback; receipt either a bounded
-      move or an audit that demonstrates there is no duplicated reached policy.
+    - [x] **G4 routed FFN:** the [G4 receipt](validation/refactor-e07-glm-ffn-host-2026-10-17.json)
+      records one C17 choice for the dense layer boundary and scalar,
+      fused-decode and batched routed host paths. Existing C17 compact expert
+      binding and routed geometry remain authoritative. Normal/ASan/UBSan,
+      recording graph/lifetime and selected/OFF linked checks pass. Eight-slot
+      expert selection, route ticket, errors, scratch and fallback remain with
+      the session; no original-model run occurred.
   - [ ] Verify source binding, focused dispatch cases and OFF/fallback behavior;
     record a consolidated linked E07 receipt after the remaining host moves.
     - [x] Link both bench and server to the same selected GLM provider, and
@@ -398,8 +402,9 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.G4 GLM routed FFN host route.** Receipt each
-bounded G subblock before starting the next. E06 and E06c
+**Next serial block: E07.V consolidated reached-source and OFF check.**
+G0–G4 have separate receipts; verify their combined source and product
+composition before E08. E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and
 phase-end checks in E11/E13. Do not start phase F or the phase-end GPU

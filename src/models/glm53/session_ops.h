@@ -4,6 +4,7 @@
 #include "session_state.h"
 #include "hc_plan.h"
 #include "dsa_route.h"
+#include "ffn_route.h"
 #include <stdio.h>
 
 /* Private session operations shared by the one-token and batched prefill
