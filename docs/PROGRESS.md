@@ -2,6 +2,14 @@
 
 # Development progress
 
+## October 17 — E07.QR2 HC/recurrent remaining-source map
+
+The [reached-source map](development/E07-QWEN-HC-RECURRENT-REMAINDER-2026-10-17.md)
+separates HC epilogue/deferred-norm host selection, the next-layer norm and
+steering transition, GDN output selection, and session-owned recurrent state.
+The next bounded implementation block is E07.QR2b. This audit changed no
+engine code and did not run a model, GPU kernel or performance benchmark.
+
 ## October 17 — E07 selected Qwen HC F16 projection admission
 
 The selected HC mixer now asks a C17 host planner whether to use its existing
