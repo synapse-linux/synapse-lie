@@ -1,0 +1,62 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E Qwen Vision committed session-grid ownership in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "The C17 Vision input owner retains ordered grids only after successful restoration and preserves its previous committed view after failed restoration. Optimized DeviceInput and both Qwen executor variants borrow that view; their persistent C++ grid vector is removed. The snapshot decoder still uses a temporary C++ value, and snapshot bytes and numerical RoPE algorithms are unchanged. Format-only keeps its original provider representation.",
+  "source_sha256": {
+    "include/lie/qwen_vision_input.h": "36a4e4a51c1c32255d52de5c8e06f5899669893b5a38282babab2955afebd775",
+    "src/models/qwen_vision_input.c": "6268b7b2718dab6d1065ca3ea00f7f3ce79679ae712f36c1c0f6ae05004f8651",
+    "tests/test_qwen_vision_storage.cpp": "ffd194071bff0cfc32d21d7291808ffd9485f3ce7beb8fe663ea70432963ad86",
+    "tests/test_qwen_vision_tokenizer.cpp": "c8aa67ba39e56f69b8784792b46e77c84c2836a03e4d0641f88877dad6b24a0e",
+    "adapters/gufo-state/access.hpp": "7d863f2cfbf3fe203bb43c05ae6717bdd4edc62e4de42c99d07357cc46b36ff7",
+    "adapters/gufo-state/qwen-vision-session-grids-owned-edits.json": "eebbd350712c023e399e6da8f6c42f39eb6bb8c622ad2f89caac3265fe8fd661",
+    "cmake/provider/Source.cmake": "c6179b8e7013ef678b70229a4ec0d755d2ef5ce15a74af961976595c41f24b9f",
+    "cmake/qwen-matrix.cmake": "a1fef913d56f9c84e48b1d2a40b66672af8578d899f00e82ecb61ba65346d8ef"
+  },
+  "host_checks": {
+    "exact_recipe_edits": "13/13 unique matches before application",
+    "syntax": "DeviceInput gfx1151 HIP and both Qwen executor C++20 source syntax exit0; no GPU execution",
+    "asan_ubsan": "C17 input plus original layout/transfer/fault fixture exit0; 15364 layout comparisons and 160 transfer walks; ASAN_OPTIONS=detect_leaks=0 because leak sanitizer is unavailable here",
+    "focused_ctest_optimized": "7/7 exit0: storage/retained-transfer, bicubic, prefix identity, placement, request owner, C17 tokenizer, text/one/two-image tokenizer parity and RoPE prefix order",
+    "focused_ctest_format_only": "4/4 exit0: storage/retained-transfer, request owner, C17 tokenizer and tokenizer parity",
+    "gpu_masked_build_info": "optimized and format-only bench/server exit0",
+    "git_diff_check": "exit0"
+  },
+  "optimized": {
+    "provider_receipt": "build/ref-e-session-grids-r119-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "3611c65b85de1e3c2fa4ffb877b96eac7a66fe749e4b3a8cd6784f57d82b9e3f",
+    "product_dir": "build/ref-e-vision-scope-product-r98-20261017",
+    "bench_sha256": "2ebf7e5652cb77ce7cfc5acadda8e366f8422adc6262bab57d875a00d764fb0b",
+    "server_sha256": "14b757353d94d54c19c45d2b454b200604392b389cb9f4004ee09f90bfd09746"
+  },
+  "format_only": {
+    "provider_receipt": "build/ref-e-session-grids-format-r120-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "3e1b74bcd39e977c3987eacf3e3baf11849534e1b4e6de83b486fb3f77ee4d9e",
+    "product_dir": "build/ref-e-vision-sidecar-fmt-product-r94-20261017",
+    "bench_sha256": "fd338fc5b1e580129a2c92ed733da50803aa60cabfced15ec9708f92af645dd1",
+    "server_sha256": "5b086e878c79e128fad59a0079057c61d1c9b8e44ce39afca731315400aef649",
+    "prompt_cpp_identical_to_previous_format_only": true,
+    "prompt_cpp_sha256": "ce923f8c7311e514865402b6512eea9d863bd2c6323d5e4333c3249f7ad6d5dd"
+  },
+  "preserved_failures": [
+    {
+      "stage": "initial provider label setup",
+      "exit_code": 1,
+      "evidence": "evidence/ref-e-session-grids-r115-20261017/build.log and evidence/ref-e-session-grids-format-r116-20261017/build.log",
+      "cause": "Build.cmake refused a precreated evidence directory; new exclusive labels were used"
+    },
+    {
+      "stage": "first optimized provider build",
+      "exit_code": 1,
+      "evidence": "evidence/ref-e-session-grids-r117-20261017/build.log",
+      "cause": "QwenGpuExecutor VisionLayout still declared RopeLayout reference; corrected the second executor and snapshot readers in the exact recipe"
+    }
+  ],
+  "evidence_limits": [
+    "No original-model Vision inference, GPU fault, memory-fit or performance result",
+    "The snapshot decoder still constructs a temporary C++ RopeLayout; full Model/Session retirement and phase E remain open",
+    "Standalone provider CLI recipe was not linked because provider tools are disabled; LIE bench/server were linked",
+    "Historical approximately 1570 PP comparison remains deferred until E implementation is complete"
+  ]
+}

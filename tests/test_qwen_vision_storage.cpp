@@ -175,6 +175,11 @@ static size_t storage_oracle(){
  original::active=nullptr;return cases;
 }
 static lie_qwen_vision_input_info info(lie_qwen_vision_input *r){lie_qwen_vision_input_info i{};require(lie_qwen_vision_input_inspect(r,&i,nullptr)==LIE_OK,"inspect failed");return i;}
+static void check_layout(lie_qwen_vision_input *r,const lie_qwen_image_grid *expected,size_t count){
+ const lie_qwen_image_grid *actual=nullptr;size_t size=0;
+ require(lie_qwen_vision_input_layout(r,&actual,&size,nullptr)==LIE_OK&&size==count,"retained layout count changed");
+ for(size_t i=0;i<count;++i)require(actual[i]==expected[i],"retained layout changed");
+}
 static void close(lie_qwen_vision_input *&r){require(lie_qwen_vision_input_close(&r,nullptr)==LIE_OK&&!r,"close failed");}
 static void *foreign(void *p){lie_qwen_vision_input_info i{};return reinterpret_cast<void*>(uintptr_t(lie_qwen_vision_input_inspect(static_cast<lie_qwen_vision_input*>(p),&i,nullptr)));}
 static void faults(){
@@ -182,18 +187,28 @@ static void faults(){
  {
   Backend b;b.fail_drain=2;lie_qwen_vision_input *r=nullptr;require(open(b,&b,&r,nullptr)==LIE_OK,"completion failure setup");
   require(lie_qwen_vision_input_restore(r,&grid,1,nullptr)==LIE_BACKEND_FAILED&&info(r).pending&&info(r).staging_bytes>0&&!info(r).prefix_length&&b.queue.size()==2,"failed completion lost pending sources/committed frontier");
+  check_layout(r,nullptr,0);
   b.fail_drain=0;close(r);
  }
  {
-  Backend b;lie_qwen_vision_input *r=nullptr;static const float frequencies[4]={1,2,3,4};require(open(b,&b,&r,nullptr)==LIE_OK,"scale failure setup");b.failure='H';
+ Backend b;lie_qwen_vision_input *r=nullptr;static const float frequencies[4]={1,2,3,4};require(open(b,&b,&r,nullptr)==LIE_OK,"scale failure setup");b.failure='H';
   require(lie_qwen_vision_input_scale(r,frequencies,8,1.25F,nullptr)==LIE_BACKEND_FAILED&&info(r).pending&&b.queue.size()==1,"failed descriptor copy lost its persistent host source");
   b.failure='D';require(lie_qwen_vision_input_retire(r,nullptr)==LIE_BACKEND_FAILED&&r&&!b.host.empty(),"failed descriptor retirement freed host metadata");
   b.failure=0;close(r);
  }
+ {
+  Backend b;lie_qwen_vision_input *r=nullptr;
+  const lie_qwen_image_grid pair[]={{3,2,3},{20,1,2}};
+  require(open(b,&b,&r,nullptr)==LIE_OK,"retained layout setup");
+  require(lie_qwen_vision_input_restore(r,pair,2,nullptr)==LIE_OK,"retained layout restore");
+  check_layout(r,pair,2);
+  require(lie_qwen_vision_input_restore(r,nullptr,0,nullptr)==LIE_OK,"empty layout restore");
+  check_layout(r,nullptr,0);close(r);
+ }
  for(char fault:{'H','D','F'}){
   Backend b;lie_qwen_vision_input *r=nullptr;require(open(b,&b,&r,nullptr)==LIE_OK,"fault setup");
-  if(fault=='F'){require(lie_qwen_vision_input_restore(r,&grid,1,nullptr)==LIE_OK,"growth setup");b.failure='F';lie_qwen_image_grid larger{3,3,4};require(lie_qwen_vision_input_restore(r,&larger,1,nullptr)==LIE_BACKEND_FAILED&&info(r).capacity==9,"failed free lost original capacity");}
-  else {b.failure=fault;require(lie_qwen_vision_input_restore(r,&grid,1,nullptr)==LIE_BACKEND_FAILED,"injected transfer failure not returned");}
+  if(fault=='F'){require(lie_qwen_vision_input_restore(r,&grid,1,nullptr)==LIE_OK,"growth setup");check_layout(r,&grid,1);b.failure='F';lie_qwen_image_grid larger{3,3,4};require(lie_qwen_vision_input_restore(r,&larger,1,nullptr)==LIE_BACKEND_FAILED&&info(r).capacity==9,"failed free lost original capacity");check_layout(r,&grid,1);}
+  else {b.failure=fault;require(lie_qwen_vision_input_restore(r,&grid,1,nullptr)==LIE_BACKEND_FAILED,"injected transfer failure not returned");check_layout(r,nullptr,0);}
   require(info(r).failed&&info(r).staging_bytes>0,"failed transfer lost staging");size_t n=b.events.size();require(lie_qwen_vision_input_restore(r,&grid,1,nullptr)==LIE_BACKEND_FAILED&&b.events.size()==n,"failed owner accepts restore");
   b.failure='D';require(lie_qwen_vision_input_retire(r,nullptr)==LIE_BACKEND_FAILED&&r&&info(r).closing,"failed retirement discarded owner");
   require(!lie_qwen_vision_input_rope(r),"closing owner exposes descriptor");
@@ -207,6 +222,6 @@ static void faults(){
  }
  Backend b;lie_qwen_vision_input *r=nullptr;require(open(b,&b,&r,nullptr)==LIE_OK,"owner setup");pthread_t t;void *rc=nullptr;require(!pthread_create(&t,nullptr,foreign,r)&&!pthread_join(t,&rc)&&uintptr_t(rc)==LIE_WRONG_OWNER,"foreign owner accepted");
  require(lie_qwen_vision_input_bind(r,nullptr,nullptr)==LIE_INVALID,"wrong bound queue accepted");b.reenter=true;require(lie_qwen_vision_input_restore(r,&grid,1,nullptr)==LIE_OK,"reentry fixture failed");b.reenter=false;close(r);
- for(size_t failed_at=1;failed_at<=7;++failed_at){Backend a;a.fail_host=failed_at;lie_qwen_vision_input *p=nullptr;auto status=open(a,&a,&p,nullptr);if(status==LIE_OK){status=lie_qwen_vision_input_restore(p,&grid,1,nullptr);require(status==LIE_OK||status==LIE_RESOURCE_LIMIT,"host failure status");a.fail_host=0;if(status==LIE_RESOURCE_LIMIT&&!info(p).failed)require(lie_qwen_vision_input_restore(p,&grid,1,nullptr)==LIE_OK,"host-only staging refusal blocks retry");close(p);}else require(status==LIE_RESOURCE_LIMIT&&!p,"open metadata failure transfer");}
+ for(size_t failed_at=1;failed_at<=7;++failed_at){Backend a;a.fail_host=failed_at;lie_qwen_vision_input *p=nullptr;auto status=open(a,&a,&p,nullptr);if(status==LIE_OK){status=lie_qwen_vision_input_restore(p,&grid,1,nullptr);require(status==LIE_OK||status==LIE_RESOURCE_LIMIT,"host failure status");if(status==LIE_RESOURCE_LIMIT)check_layout(p,nullptr,0);a.fail_host=0;if(status==LIE_RESOURCE_LIMIT&&!info(p).failed)require(lie_qwen_vision_input_restore(p,&grid,1,nullptr)==LIE_OK,"host-only staging refusal blocks retry");close(p);}else require(status==LIE_RESOURCE_LIMIT&&!p,"open metadata failure transfer");}
 }
 int main(){try{auto layouts=layout_oracle(),transfers=storage_oracle();faults();std::cout<<"Original layout comparisons: "<<layouts<<"; original transfer walks: "<<transfers<<"; retained-source/fault fixtures passed. CPU only.\n";return 0;}catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}

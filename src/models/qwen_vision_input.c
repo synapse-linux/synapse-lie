@@ -13,6 +13,8 @@ struct lie_qwen_vision_input {
     void *stream;
     lie_qwen_device_rope *descriptor;
     int32_t *positions,*staging;
+    lie_qwen_image_grid *grids;
+    size_t grid_count;
     lie_qwen_device_rope host;
     lie_qwen_vision_input_info info;
     bool busy;
@@ -139,8 +141,17 @@ done:
 }
 lie_status lie_qwen_vision_input_restore(lie_qwen_vision_input *r,
     const lie_qwen_image_grid *grids,size_t n,lie_error *e) {
+    lie_qwen_image_grid *next_grids=NULL;
     lie_status rc=enter(r,e);if(rc)return rc;rc=active(r,e);if(rc)goto done;
     rc=lie_qwen_vision_layout_validate(grids,n,INT32_MAX,e);if(rc)goto done;
+    if(n==r->grid_count&&(!n||memcmp(grids,r->grids,n*sizeof(*grids))==0)&&
+       (r->descriptor||!n))goto done;
+    if(n>SIZE_MAX/sizeof(*grids)){rc=fail(e,LIE_RESOURCE_LIMIT,"Vision grid byte count overflow");goto done;}
+    if(n){
+        next_grids=allocate(&r->allocator,n*sizeof(*next_grids));
+        if(!next_grids){rc=fail(e,LIE_RESOURCE_LIMIT,"Vision grid allocation failed");goto done;}
+        memcpy(next_grids,grids,n*sizeof(*next_grids));
+    }
     uint32_t length=0;int32_t delta=0;
     rc=lie_qwen_vision_layout_prefix(grids,n,&length,e);if(rc)goto done;
     rc=lie_qwen_vision_layout_delta(grids,n,&delta,e);if(rc)goto done;
@@ -168,10 +179,18 @@ lie_status lie_qwen_vision_input_restore(lie_qwen_vision_input *r,
     rc=copy(r,r->descriptor,&r->host,sizeof(r->host),e);if(rc)goto done;
     rc=drain(r,e);if(rc)goto done;
     r->info.prefix_length=length;r->info.delta=delta;drop_staging(r);
+    drop(&r->allocator,r->grids);r->grids=next_grids;r->grid_count=n;next_grids=NULL;
 done:
     /* Even a failed/partial copy may borrow staging and the descriptor. They
      * remain C17 owned until an explicit successful retirement drain. */
-    r->busy=false;return rc;
+    drop(&r->allocator,next_grids);r->busy=false;return rc;
+}
+lie_status lie_qwen_vision_input_layout(const lie_qwen_vision_input *r,
+    const lie_qwen_image_grid **grids,size_t *count,lie_error *e) {
+    if(!r||!grids||!count)return fail(e,LIE_INVALID,"Invalid vision layout view");
+    if(!pthread_equal(r->creator,pthread_self()))
+        return fail(e,LIE_WRONG_OWNER,"Vision input belongs to another owner");
+    *grids=r->grids;*count=r->grid_count;return LIE_OK;
 }
 const lie_qwen_device_rope *lie_qwen_vision_input_rope(const lie_qwen_vision_input *r) {
     return r&&!r->info.closing?r->descriptor:NULL;
@@ -190,6 +209,7 @@ static lie_status retire(lie_qwen_vision_input *r,lie_error *e) {
     if(r->info.pending){lie_status rc=drain(r,e);if(rc)return rc;}
     drop_staging(r);
     if(r->memory){lie_status rc=lie_gpu_resources_close(&r->memory,e);if(rc)return rc;}
+    drop(&r->allocator,r->grids);r->grids=NULL;r->grid_count=0;
     r->descriptor=NULL;r->positions=NULL;r->info.capacity=0;r->info.device_bytes=0;
     r->info.retired=true;return LIE_OK;
 }

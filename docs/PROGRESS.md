@@ -19822,6 +19822,17 @@ algorithm are unchanged. The format-only provider retains its previous
 representation. Host ownership/parity, linked clients and remaining limits are
 recorded in the [grid owner receipt](development/validation/refactor-vision-grid-ownership-2026-10-17.json).
 
+### Phase E: Vision session grid ownership (October17)
+
+The C17 Vision input owner now retains the last successfully restored ordered
+grid layout. A failed restore leaves the committed layout intact. The selected
+device/session adapter borrows this view for position, snapshot and restore
+checks; the persistent C++ `DeviceInput` grid vector is removed. Snapshot
+wire bytes and numerical RoPE behavior remain unchanged. Original-model Vision
+inference and the rest of Model/Session retirement remain open. The focused
+checks and their limits are recorded in the
+[session grid receipt](development/validation/refactor-vision-session-grids-2026-10-17.json).
+
 ### Phase E: model-file identity ownership (October17)
 
 The selected Qwen adapter now calls the C17 `lie_model_files` owner for GGUF

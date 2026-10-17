@@ -109,9 +109,21 @@ int main(int argc, char** argv) {
       }
 #endif
       if (relocated.tokens.empty()) throw std::runtime_error("empty vision prompt");
+      if (relocated.rope.images.empty() &&
+          !relocated.rope.Prefix(0).images.empty())
+        throw std::runtime_error("empty vision layout gained a grid");
       if (label == "two-images") {
         if (relocated.images.size() != 2)
           throw std::runtime_error("two-image prompt lost an image");
+        const auto first_layout = relocated.rope.Prefix(
+            relocated.rope.images[0].offset + 1);
+        const auto second_layout = relocated.rope.Prefix(
+            relocated.rope.images[1].offset + 1);
+        if (first_layout.images.size() != 1 ||
+            second_layout.images.size() != 2 ||
+            first_layout.images[0] != relocated.rope.images[0] ||
+            second_layout.images[1] != relocated.rope.images[1])
+          throw std::runtime_error("two-image RoPE prefix order mismatch");
         const auto first = relocated.IdentityForPrefix(relocated.rope.images[0].offset + 1);
         const auto second = relocated.IdentityForPrefix(relocated.rope.images[1].offset + 1);
         if (first.size() != 32 || second.size() != 32 ||

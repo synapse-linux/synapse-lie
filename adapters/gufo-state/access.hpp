@@ -27,10 +27,12 @@
 #endif
 #endif
 namespace lie_gufo {
-template <class Rope>
-auto RetainedVisionRope(const Rope& rope) {
-  if constexpr (requires { rope.Retained(); }) return rope.Retained();
-  else return rope;
+template <class Device, class Rope, class Stream>
+void RestoreVisionRope(Device& device, const Rope& rope, Stream stream) {
+  if constexpr (requires { device.RestoreVisionLayout(rope.images, stream); })
+    device.RestoreVisionLayout(rope.images, stream);
+  else
+    device.RestoreVisionLayout(rope, stream);
 }
 /* The format-only provider retains its original hash vector. The selected
  * optimized Prompt lends the same bytes from its C17 request owner. */
@@ -237,7 +239,7 @@ public:
     if(!checked(hipStreamSynchronize(stream)))return LIE_BACKEND_FAILED;
     if(restore){
 #ifdef LIE_DS4_RUNTIME_CACHE
-      if(vision)d.RestoreVisionLayout(lie_gufo::RetainedVisionRope(s.image_prompt_->rope),stream);
+      if(vision)lie_gufo::RestoreVisionRope(d,s.image_prompt_->rope,stream);
 #endif
       s.tokens_.resize(layout.token_count);s.logits_.resize(s.model_->VocabSize());
       Valid(s)=false; // No usable frontier until every component is committed.

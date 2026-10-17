@@ -14,14 +14,15 @@ remove the provider object that calls them.
 | `engine.hpp` `Session` | Upstream model and device-session pointers, C17 token/logit storage, draft controller and image prompt; `Sync`, `Evaluate`, `DecodeStep`, `DecodeBatch`, `EvaluateBatch`, snapshot and restore | C17 session root must own validity, cancellation, sampling/draft history and resource retirement. `Sync`/`Evaluate` control and host storage have moved; decode/MTP/batch orchestration, snapshot device payload and final device session have not. Preserve completed-peer outcomes and partial-mutation invalidation in batches. |
 | `kernels/rocm/executor.cpp` `Executor`, `Session`, `DeviceModel` | Graphs, scratch, device buffers, stream, vision injection, forward/rollback and snapshot paths | Bind existing C17 graph, scratch, resource, transfer and launch owners to the final model/session roots. Retire a device handle only after queued work and dependent embeddings/graphs complete; preserve failed close for retry. |
 | `kernels/rocm/batch.cpp` | `ForwardBatch`, `MtpForwardBatch`, row scratch, route and head selection | Transfer batch policy and loan lifetime to C17 while retaining numerical HIP leaves. Compare isolated and batched output/state, cancellation, rollback and per-peer errors. |
-| `vision/prompt.hpp` `Prompt` | C17 request scope owns physical tokens, ordered image grids, resized RGB8 and cache identities. Optimized `Prompt` borrows token, grid and image views. `DeviceInput` makes one explicit retained grid value for session restoration. | Transfer persistent device/session layout, snapshot and encoder ownership to C17 before retiring the remaining provider. Keep the numerical HIP leaf until image inference is qualified. |
+| `vision/prompt.hpp` `Prompt` | C17 request scope owns physical tokens, ordered image grids, resized RGB8 and cache identities. Optimized `Prompt` borrows token, grid and image views. The C17 Vision input owner retains the committed session grid layout. | Transfer snapshot decoder, device session root and encoder ownership to C17 before retiring the remaining provider. Keep the numerical HIP leaf until image inference is qualified. |
 | `gufo.cpp` request and sampling bridge | Provider methods still supply some token text, tokenizer access, model metadata, decode and batch result types | Replace upstream types at the C ABI boundary after exact text/tool/special-token and sampling/RNG/history parity. Keep unsupported modes explicit. |
 
 The next implementation continues at the `Prompt` storage boundary. The
 current C17 prompt plan counts and validates positions; the C17 scope owns
 image identities, the final RGB8 allocations and physical tokens. The C++
 bridge lends immutable views to numerical encoding without copying RGB8.
-Persistent session and snapshot grid values remain upstream. Qualify text-only, one/multiple images, stable prefix
+The persistent session grid now belongs to the C17 Vision input owner; the
+snapshot decoder still constructs a temporary C++ value. Qualify text-only, one/multiple images, stable prefix
 changes, malformed images and failed allocation/close before removing their
 old fields. Then use the same ownership pattern for `Model` and `Session`.
 
@@ -31,13 +32,13 @@ not a field rename:
 | Stored value | Producer and live consumer | Required transfer |
 | --- | --- | --- |
 | Physical token vector | `PrepareRenderedEncoded` appends encoded text and image-pad IDs to the C17 scope. Optimized `Prompt` borrows a span; the adapter copies IDs into its C ABI output; the standalone provider CLI makes an explicit compatibility copy into `TextPreparedPrompt`. | Preserve exact IDs, context and stable-prefix behavior, including prompt move/close. Retire the CLI copy only with its own vector contract. Format-only retains the prior representation. |
-| Image grid and RoPE vector | C17 request scope owns the authoritative ordered grids. Optimized `Prompt` borrows a view; `DeviceInput::Inject` uses it directly. `DeviceInput::RestoreLayout` retains one value copy for independent session/snapshot lifetime; the compact snapshot decoder still uses a value vector. | Move persistent session/snapshot layout ownership to C17 with the device/session root. Preserve compact grid payload and exact prefix/tail semantics. |
+| Image grid and RoPE vector | C17 request scope owns the authoritative ordered grids. Optimized `Prompt` borrows a view; `DeviceInput::Inject` uses it directly. C17 Vision input retains the last successfully restored session layout. The compact snapshot decoder still uses a temporary value vector. | Move snapshot decode and final device/session root ownership to C17. Preserve compact grid payload and exact prefix/tail semantics. |
 | Resized RGB8 payload | C17 decoding writes into two C17 staging slots. The selected allocation transfers to the C17 request scope; `DeviceInput::Inject` lends its immutable view to `Encoder::Encode` on demand. | Preserve this no-copy lifetime through device encode and prompt move/close. Original-model Vision and failure-path qualification remain required before considering this route retired. |
 | Image cache identities | `lie_qwen_vision_prompt_scope` now owns the ordered prefix hashes and full hash; `Prompt`, device reuse, snapshot and adapter borrow them. | Keep this owner until its dependent device and session work has retired. Empty text-only requests retain the current empty identity. |
 
-The existing `PromptScope` is intentionally not presented as full Prompt
-retirement. The remaining persistent layout transfer must update device and
-session consumers together, with text-only, one/two-image, cancellation,
+The existing `PromptScope` and C17 Vision input layout are intentionally not
+presented as full Prompt/Session retirement. The remaining snapshot decoder
+and root transfer must preserve text-only, one/two-image, cancellation,
 allocation-failure and move/close evidence. A source edit recipe alone cannot
 prove original-image inference or performance.
 

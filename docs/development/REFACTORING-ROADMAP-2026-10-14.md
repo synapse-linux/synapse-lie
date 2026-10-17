@@ -1299,13 +1299,15 @@ focused checks, original-model qualification and merge status remain distinct.
   image IDs; optimized `Prompt` lends a span to the adapter and the provider
   CLI makes its required compatibility copy. The C17 request scope also owns
   the ordered image grids. Optimized `Prompt` borrows a RoPE grid view and
-  device injection uses that view; the device session retains one explicit
-  value copy for restoration and snapshots. The adapter, session snapshot bridge and device
-  input read the same owner; no second RGB copy or hash vector is retained.
+  device injection uses that view. The C17 Vision input owner retains the
+  committed session grid layout and preserves it on failed restoration; the
+  selected device/session adapter borrows that view for snapshot checks. The
+  compact snapshot decoder still has a temporary C++ value. No second RGB
+  copy or hash vector is retained.
   Text, one-image and two-image prompt parity, lifetime sanitizer and linked
   clients are recorded in the [prompt scope receipt](validation/refactor-vision-prompt-scope-2026-10-17.json).
   This removes identity, final RGB8 and physical token storage from the
-  optimized Gufo `Prompt`, not persistent session layout, original-image
+  optimized Gufo `Prompt`, not snapshot decoder state, original-image
   qualification or 6.3.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-input
   ownership and final root/core retirement remain open, with the final GPU/model/

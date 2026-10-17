@@ -91,6 +91,7 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-vision-prompt-rgb-owned-edits.json
   adapters/gufo-state/qwen-vision-prompt-tokens-owned-edits.json
   adapters/gufo-state/qwen-vision-prompt-grids-owned-edits.json
+  adapters/gufo-state/qwen-vision-session-grids-owned-edits.json
   adapters/gufo-state/vision-image-orientation-owned-edits.json
   adapters/gufo-state/vision-image-decode-owned-edits.json
   adapters/gufo-state/qwen-vision-retained-construction-owned-edits.json

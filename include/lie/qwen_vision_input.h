@@ -52,6 +52,11 @@ lie_status lie_qwen_vision_input_scale(lie_qwen_vision_input *,const float *freq
     uint32_t rotary_dim,float attention,lie_error *);
 lie_status lie_qwen_vision_input_restore(lie_qwen_vision_input *,
     const lie_qwen_image_grid *,size_t,lie_error *);
+/* The owner retains the last successfully restored grid layout. This view is
+ * stable until another successful restore or final close; failed restores
+ * preserve the committed layout. Call on the creator thread. */
+lie_status lie_qwen_vision_input_layout(const lie_qwen_vision_input *,
+    const lie_qwen_image_grid **,size_t *,lie_error *);
 /* Borrowed device descriptor, stable until retirement. Owner-thread view only;
  * failed owners cannot enqueue more work but retain exact cleanup addresses. */
 const lie_qwen_device_rope *lie_qwen_vision_input_rope(const lie_qwen_vision_input *);

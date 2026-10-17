@@ -20,8 +20,8 @@ orientation, and image-aware Qwen prompt rendering with image offsets and a
 stable-prefix boundary. The C17 request scope owns physical token IDs,
 ordered image grids, resized RGB8 and cache identities. The optimized
 provider borrows request views; its prepared prompt and numerical consumer
-remain transitional. The device session retains a grid value for restoration
-and snapshots.
+remain transitional. The C17 Vision input owner retains the committed grid
+layout for restoration and snapshots; snapshot bytes stay unchanged.
 The selected Qwen model's load-stage order and first-error stop now belong to
 C17; the reader, vision, tokenizer and GPU operations still use provider leaves.
 Phase E is transferring Qwen numerical boundaries without changing their
