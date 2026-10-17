@@ -921,6 +921,13 @@ focused checks, original-model qualification and merge status remain distinct.
   ASan/UBSan, session oracle and linked bench/server checks pass; see the
   [batch-policy receipt](validation/refactor-qwen-batch-policy-2026-10-17.json).
   This does not retire `Session` or close 6.2.
+  The physical Qwen MTP batch cost/width controller now runs in C17 with the
+  same pinned cost table, context/occupancy bins, headless probes and warmed
+  timing update. The per-session acceptance estimator remains C++; model
+  storage and GPU MTP rounds remain transitional. The original C++ controller
+  and C17 version matched 6,912 consecutive decisions under normal and
+  ASan/UBSan CPU tests. See the
+  [MTP batch receipt](validation/refactor-qwen-mtp-batch-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload

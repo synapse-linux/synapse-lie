@@ -19868,6 +19868,19 @@ original session oracle, linked bench/server and GPU-masked build-info pass.
 The [batch-policy receipt](development/validation/refactor-qwen-batch-policy-2026-10-17.json)
 records the checks and the remaining batch transfer.
 
+### Phase E: physical Qwen MTP batch controller (October17)
+
+The selected Qwen model now stores a C17 physical-batch MTP cost controller.
+It uses the same pinned 3-by-5-by-8 cost table and retains the original
+context/occupancy bins, headless exploration and warmed timing update.
+Per-session acceptance remains in the transitional C++ session; C17 calls it
+only through a borrowed estimator during width selection. The original C++
+controller and the C17 controller made the same 6,912 consecutive decisions
+under normal and ASan/UBSan CPU runs. The
+[MTP batch receipt](development/validation/refactor-qwen-mtp-batch-2026-10-17.json)
+records the linked-product checks and evidence limits. No GPU MTP workload or
+phase-end performance comparison has been run for this increment.
+
 ### Phase E: model-file identity ownership (October17)
 
 The selected Qwen adapter now calls the C17 `lie_model_files` owner for GGUF
