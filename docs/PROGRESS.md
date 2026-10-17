@@ -19719,3 +19719,17 @@ The provider still owns image/token interleaving, prepared `Prompt` storage,
 executor/device consumption and model/session resources. Original-model
 vision quality, GPU fault and performance gates were not run. Phase E remains
 open; no `develop` merge occurred.
+
+### Phase E: C17 Qwen Vision prompt placement (October17)
+
+The selected image route now passes the already rendered text and marker
+offsets to `lie_qwen_vision_prompt_plan`. C17 validates marker order, advances
+the text cursor, allocates physical image-token spans and checks the stable
+token-prefix boundary. The provider bridge still decodes and retains RGB
+vectors for its HIP encoder and materializes the transitional `Prompt` view.
+No pixel copy or numerical kernel was added by this step. Focused host and
+sanitizer checks cover two-image placement, malformed markers, context bounds
+and prefix mismatch. Provider and product validation is recorded in the
+[prompt placement receipt](development/validation/refactor-vision-prompt-placement-2026-10-17.json).
+Vision inference, model/session ownership and the phase-E GPU/quality gates
+remain open; no throughput conclusion follows from this CPU-only change.
