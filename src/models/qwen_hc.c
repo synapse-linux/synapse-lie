@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_hc.h"
 #include "lie/gguf.h"
+#include "lie/qwen_token_ops.h"
 #include <limits.h>
 bool lie_qwen_hc_projection_route_make(const lie_qwen_hc_projection_request *r,
                                       lie_qwen_hc_projection_route *out) {
@@ -20,6 +21,35 @@ bool lie_qwen_hc_projection_route_make(const lie_qwen_hc_projection_request *r,
  route.fused_raw_projection=!r->xn_half&&r->rows>=96&&extras&&common&&f16_pair;
  route.fused_scalar_projection=!r->xn_half&&r->rows==1&&!r->matrix_rows&&
    common&&f16_pair;
+ *out=route;
+ return true;
+}
+bool lie_qwen_hc_epilogue_route_make(const lie_qwen_hc_epilogue_request *r,
+                                   lie_qwen_hc_epilogue_route *out) {
+ if(!r||!out)return false;
+ lie_qwen_hc_epilogue_route route={0};
+ route.fused_inject=r->inject_output&&r->has_inject&&
+   r->inject_storage_type==LIE_GGUF_F32;
+ route.vectorized=!r->batch&&
+   (r->xn_half||(r->matrix_rows&&r->streams==4&&r->hidden%4==0));
+ route.consume_deferred=!r->batch&&r->has_deferred&&r->normed&&
+   !r->xn_half&&r->fused_raw_projection&&!r->produce_q8;
+ route.needs_inject_projection=r->inject_output&&r->has_inject&&
+   !route.fused_inject;
+ route.refresh_f32_for_inject=!r->batch&&route.needs_inject_projection&&
+   r->xn_half;
+ route.inject_parts=route.fused_inject?
+   lie_qwen_hc_inject_parts(r->hidden,route.vectorized):1;
+ if(r->batch)route.kind=LIE_QWEN_HC_EPILOGUE_SCALAR;
+ else if(r->fused_scalar_projection)route.kind=LIE_QWEN_HC_EPILOGUE_SCALAR_UP;
+ else if(r->xn_half)route.kind=r->fused_projection?
+   LIE_QWEN_HC_EPILOGUE_HALF_FUSED:LIE_QWEN_HC_EPILOGUE_HALF;
+ else if(route.consume_deferred)route.kind=LIE_QWEN_HC_EPILOGUE_DEFERRED;
+ else if(r->fused_raw_projection&&r->produce_q8)
+   route.kind=LIE_QWEN_HC_EPILOGUE_RAW_Q8;
+ else if(r->fused_raw_projection)route.kind=LIE_QWEN_HC_EPILOGUE_RAW_F16;
+ else route.kind=route.vectorized?
+   LIE_QWEN_HC_EPILOGUE_VEC4:LIE_QWEN_HC_EPILOGUE_SCALAR;
  *out=route;
  return true;
 }

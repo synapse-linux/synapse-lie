@@ -40,6 +40,33 @@ typedef struct {
 } lie_qwen_hc_projection_route;
 bool lie_qwen_hc_projection_route_make(const lie_qwen_hc_projection_request *,
                                       lie_qwen_hc_projection_route *);
+/* Host-only epilogue choice. The caller retains numerical launches, borrowed
+ * buffer lifetime, error order and stage publication. Batch keeps its scalar
+ * per-request arithmetic even when its concatenated row count is large. */
+typedef enum {
+ LIE_QWEN_HC_EPILOGUE_SCALAR_UP,
+ LIE_QWEN_HC_EPILOGUE_HALF_FUSED,
+ LIE_QWEN_HC_EPILOGUE_HALF,
+ LIE_QWEN_HC_EPILOGUE_DEFERRED,
+ LIE_QWEN_HC_EPILOGUE_RAW_Q8,
+ LIE_QWEN_HC_EPILOGUE_RAW_F16,
+ LIE_QWEN_HC_EPILOGUE_VEC4,
+ LIE_QWEN_HC_EPILOGUE_SCALAR
+} lie_qwen_hc_epilogue_kind;
+typedef struct {
+ uint32_t hidden,streams,inject_storage_type;
+ bool inject_output,has_inject,xn_half,matrix_rows,normed,produce_q8;
+ bool has_deferred,fused_projection,fused_raw_projection,fused_scalar_projection;
+ bool batch;
+} lie_qwen_hc_epilogue_request;
+typedef struct {
+ lie_qwen_hc_epilogue_kind kind;
+ bool consume_deferred,fused_inject,vectorized,needs_inject_projection;
+ bool refresh_f32_for_inject;
+ uint32_t inject_parts;
+} lie_qwen_hc_epilogue_route;
+bool lie_qwen_hc_epilogue_route_make(const lie_qwen_hc_epilogue_request *,
+                                   lie_qwen_hc_epilogue_route *);
 /* Existing geometry/eligibility only. No allocation, device access, scheduling
  * or precision change. Invalid/index-overflow leaves output unchanged. */
 bool lie_qwen_hc_plan_make(lie_qwen_hc_operation,const lie_qwen_hc_shape *,lie_qwen_hc_plan *);

@@ -2,6 +2,21 @@
 
 # Development progress
 
+## October 17 — E07.QR2b selected Qwen HC epilogue host route
+
+The selected single and batched HC mixers now use one C17 route for deferred
+norm consumption, F32 injection, epilogue choice and injection stride. The
+batched path remains scalar per request. HIP numerical calls, failure strings,
+stage invalidation/publication and borrowed deferred-state lifetime remain in
+their original order. The format-only source keeps its earlier decisions. The
+[receipt](development/validation/refactor-e07-qwen-hc-epilogue-2026-10-17.json)
+records 36,864 original-predicate cases per normal and ASan/UBSan run, source
+composition, GPU-masked selected/format-only provider and linked bench/server
+builds, and a compile-only HC HIP fixture. Initial source-contract, sanitizer
+invocation and selected-product configuration failures are retained with their
+corrections. No model inference, GPU execution or performance benchmark ran.
+QR2c next-layer norm/steering and QR2d GDN output selection remain open.
+
 ## October 17 — E07.QR2 HC/recurrent remaining-source map
 
 The [reached-source map](development/E07-QWEN-HC-RECURRENT-REMAINDER-2026-10-17.md)

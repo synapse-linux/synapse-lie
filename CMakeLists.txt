@@ -796,6 +796,10 @@ if(BUILD_TESTING)
   target_compile_features(test-qwen-hc-projection-route PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-hc-projection-route PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-hc-original-projection-route COMMAND test-qwen-hc-projection-route)
+  add_executable(test-qwen-hc-epilogue-route tests/test_qwen_hc_epilogue_route.cpp)
+  target_compile_features(test-qwen-hc-epilogue-route PRIVATE cxx_std_20)
+  target_link_libraries(test-qwen-hc-epilogue-route PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-hc-original-epilogue-route COMMAND test-qwen-hc-epilogue-route)
   add_executable(test-qwen-vector tests/test_qwen_vector.c)
   target_link_libraries(test-qwen-vector PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-q8-vector-policy COMMAND test-qwen-vector)
@@ -1604,6 +1608,10 @@ if(BUILD_TESTING)
   add_test(NAME qwen-hc-projection-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_projection_recipe.cmake)
   set_tests_properties(qwen-hc-projection-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-hc-epilogue-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_epilogue_recipe.cmake)
+  set_tests_properties(qwen-hc-epilogue-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-q2-optimized-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}

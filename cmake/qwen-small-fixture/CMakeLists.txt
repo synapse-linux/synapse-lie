@@ -95,5 +95,6 @@ set_source_files_properties("${LIE_ROOT}/tests/hip/qwen_vector_reference.hip" PR
 
 lie_qwen_extraction_fixture(qwen-hc-fixture tests/hip/qwen_hc_fixture.cpp kernels/hip/qwen_flash/hc.hip)
 target_sources(qwen-hc-fixture PRIVATE "${LIE_ROOT}/src/models/qwen_hc.c"
+  "${LIE_ROOT}/src/models/qwen_token_ops.c"
   "${LIE_ROOT}/src/models/qwen_stage.c" "${LIE_ROOT}/kernels/hip/qwen_flash/activations.hip"
   "${LIE_ROOT}/kernels/hip/qwen_flash/q8_stage.hip")
