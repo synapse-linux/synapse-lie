@@ -2,6 +2,23 @@
 
 # Development progress
 
+## October 17 — C17 Qwen model construction order
+
+The selected optimized Qwen model now executes its twelve construction stages
+in a fixed C17 order: options, reader, weights, geometry, vision, tokenizer,
+n-gram, predictor, context growth, device, executor and borrowed-span finish.
+The provider still implements each leaf operation and owns its Model, Session
+and forward state. C17 stops at the first failed stage; the already-published
+partial model remains available for checked close. The original option errors,
+predictor-before-growth rule, vision exception conversion and thrown exception
+identity are preserved. Source fixtures cover every C17 stop position and the
+actual selected partial-construction/retirement hooks. Three focused tests pass
+in ordinary, ASan/UBSan and linked-product builds. A new pinned provider and
+bench/server products compile. No GPU inference or performance comparison ran;
+phase E and the final autonomous model/session boundary remain open.
+[Validation receipt](development/validation/refactor-qwen-model-construction-2026-10-17.json).
+
+
 ## October 17 — explicit C17 Qwen model-root loans
 
 The adapter now gives each published model, sequence and vision prompt a C17

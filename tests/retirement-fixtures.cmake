@@ -56,7 +56,7 @@ unset(lie_gpu_prefix)
 unset(lie_gpu_cut)
 
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-  adapters/gufo.cpp adapters/gufo-state/checked-roots-owned-edits.json adapters/gufo-state/reader-retirement-owned-edits.json adapters/gufo-state/file-mapping-owned-edits.json adapters/gufo-state/qwen-catalog-owned-edits.json adapters/gufo-state/qwen-session-host-owned-edits.json adapters/gufo-state/qwen-session-control-owned-edits.json)
+  adapters/gufo.cpp adapters/gufo-state/checked-roots-owned-edits.json adapters/gufo-state/reader-retirement-owned-edits.json adapters/gufo-state/file-mapping-owned-edits.json adapters/gufo-state/qwen-catalog-owned-edits.json adapters/gufo-state/qwen-session-host-owned-edits.json adapters/gufo-state/qwen-session-control-owned-edits.json adapters/gufo-state/qwen-model-construction-owned-edits.json)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare-release-fixtures.py"
   --output "${CMAKE_CURRENT_BINARY_DIR}/generated-test" RESULT_VARIABLE lie_release_fixture_result)
@@ -72,7 +72,7 @@ target_link_libraries(test-qwen-root-retirement PRIVATE lie_release_plan lie_ses
 add_test(NAME qwen-actual-published-root-retirement COMMAND test-qwen-root-retirement)
 unset(lie_release_fixture_result)
 
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS adapters/gufo-state/construction-owned-edits.json adapters/gufo-state/reader-retirement-owned-edits.json adapters/gufo-state/file-mapping-owned-edits.json adapters/gufo-state/qwen-catalog-owned-edits.json adapters/gufo-state/qwen-session-host-owned-edits.json adapters/gufo-state/qwen-session-control-owned-edits.json)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS adapters/gufo-state/construction-owned-edits.json adapters/gufo-state/reader-retirement-owned-edits.json adapters/gufo-state/file-mapping-owned-edits.json adapters/gufo-state/qwen-catalog-owned-edits.json adapters/gufo-state/qwen-session-host-owned-edits.json adapters/gufo-state/qwen-session-control-owned-edits.json adapters/gufo-state/qwen-model-construction-owned-edits.json)
 execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/prepare-construction-fixtures.py"
   --output "${CMAKE_CURRENT_BINARY_DIR}/generated-test" RESULT_VARIABLE lie_construction_fixture_result)
 if(NOT lie_construction_fixture_result EQUAL 0)
@@ -83,7 +83,7 @@ target_compile_features(test-qwen-construction PRIVATE cxx_std_20)
 target_compile_options(test-qwen-construction PRIVATE -UNDEBUG)
 target_compile_definitions(test-qwen-construction PRIVATE LIE_C17_ROW_READER=1)
 target_include_directories(test-qwen-construction PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/generated-test")
-target_link_libraries(test-qwen-construction PRIVATE lie_release_plan lie_steering_state lie_session_storage lie_model_root)
+target_link_libraries(test-qwen-construction PRIVATE lie_release_plan lie_steering_state lie_session_storage lie_model_root lie_qwen_model_construction)
 target_link_options(test-qwen-construction PRIVATE -Wl,--wrap=malloc)
 add_test(NAME qwen-actual-parent-retained-construction COMMAND test-qwen-construction)
 unset(lie_construction_fixture_result)

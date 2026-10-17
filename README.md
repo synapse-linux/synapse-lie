@@ -15,6 +15,8 @@ selected by default in new ICU/native-chat configurations. The original-model
 text/tool-history, reasoning-close and MTP comparison preserves bench/server
 IDs and finish behavior. Vision preparation and private Gufo Model/Session
 ownership remain transitional; this is not complete Gufo retirement.
+The selected Qwen model's load-stage order and first-error stop now belong to
+C17; the reader, vision, tokenizer and GPU operations still use provider leaves.
 Phase E is transferring Qwen numerical boundaries without changing their
 algorithms. The owned SmallGemm/HC HIP extraction has passed130 original-kernel
 bit-parity cases, including graph replay. A separate original Qwen C1 witness

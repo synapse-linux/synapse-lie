@@ -5,6 +5,7 @@
 #include "lie/checked_release.hpp"
 #include "lie/session_storage.hpp"
 #include "lie/model_root.h"
+#include "lie/qwen_model_construction.h"
 #include "lie/steering.h"
 #include "lie/qwen_matrix.h"
 #include <algorithm>

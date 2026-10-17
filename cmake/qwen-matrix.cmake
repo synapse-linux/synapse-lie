@@ -74,6 +74,10 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   third_party/gufo/qwen-session-control-port.json)
 
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/qwen_model_construction.h src/models/qwen_model_construction.c
+  adapters/gufo-state/qwen-model-construction-owned-edits.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-vision-resize-owned-edits.json
   third_party/gufo/qwen-vision-resize-port.json
   adapters/gufo-state/qwen-vision-identity-owned-edits.json

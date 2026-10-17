@@ -904,6 +904,13 @@ focused checks, original-model qualification and merge status remain distinct.
   and ASan/UBSan construction/retirement fixtures pass; selected optimized and
   format-only products link. Gufo `Model`/`Session` and numerical forward stay
   live, so this closes only the shared-pointer-count subtask, not 6.2.
+  The subsequent optimized Qwen construction slice gives C17 the fixed order
+  and first-failure stop for all twelve model stages. Actual provider leaves
+  retain reader, weights, vision, tokenizer, n-gram, predictor and GPU work;
+  checked partial-model retirement remains in force. Normal and ASan/UBSan
+  source fixtures and the pinned bench/server link pass. This transfers the
+  construction policy, not Model/Session/forward ownership or phase E closure.
+  [Construction validation](validation/refactor-qwen-model-construction-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload

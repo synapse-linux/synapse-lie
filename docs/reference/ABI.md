@@ -3610,6 +3610,13 @@ handle: callers must close it, even when the operation returned failure.
 Legacy convenience constructors remain transitional; full C17 model/reader
 ownership is still open.
 
+The internal `lie_qwen_model_construct` contract now orders selected optimized
+Qwen model construction. A synchronous creator-thread callback receives one
+stage at a time and must not throw across C17. C17 stops on the first non-OK
+status and reports that stage. The caller keeps the published partial model
+for checked close and may rethrow a captured provider exception after C17
+returns. This changes neither the external model ABI nor numerical dispatch.
+
 GLM GPU close uses drain, buffer/registration, optional BLAS and stream stages.
 Failed release keeps the exact buffer node/handle linked; a failed drain frees
 nothing. Partial GPU open can return an owner even with failure. Session-open

@@ -11,7 +11,7 @@ def function(source,signature):
     return source[a:at]+'\n'
 parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
 root=Path(__file__).resolve().parents[1]
-edits=json.loads((root/'adapters/gufo-state/qwen-session-control-owned-edits.json').read_text())['edits']
+edits=json.loads((root/'adapters/gufo-state/qwen-model-construction-owned-edits.json').read_text())['edits']
 engine=next(e['new'] for e in edits if e['path'].endswith('engine.cpp'))
 parts=[function(engine,s) for s in ['Model::Model()','bool Model::LieClose(','Session::Session(','bool Session::LieClose(']]
 (args.output/'qwen_engine_release.inc').write_text('// SPDX-License-Identifier: MIT\n// Exact host bindings from the selected engine variant; no forward bodies.\n'+''.join(parts))
