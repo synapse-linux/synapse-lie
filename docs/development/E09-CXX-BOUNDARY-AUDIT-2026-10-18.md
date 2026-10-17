@@ -7,7 +7,7 @@ transitional Gufo boundary and inside HIP numerical code.
 
 | Source | Current role | Refactor decision |
 | --- | --- | --- |
-| `adapters/gufo.cpp` (2,005 lines) | Qwen/Gufo model and session bridge, provider calls, sampling/state/vision glue and remaining host decisions | Extract model-neutral admission, transition, ownership and output-publication decisions into C17 before retiring any reached provider path. Keep Gufo types and numerical calls inside the adapter until an owned executor passes its acceptance gates. |
+| `adapters/gufo.cpp` (2,009 lines) | Qwen/Gufo model and session bridge, provider calls, sampling/state/vision glue and remaining host decisions | Extract model-neutral admission, transition, ownership and output-publication decisions into C17 before retiring any reached provider path. Keep Gufo types and numerical calls inside the adapter until an owned executor passes its acceptance gates. |
 | `adapters/gufo_device.cpp` (46 lines) | Gufo device validation bridge | Keep as provider glue until the provider is retired. |
 | `adapters/gufo_reference_bench.cpp` (155 lines) | Optional reference benchmark bridge | Keep isolated from the production core. |
 | `src/grammar_xgrammar.cpp` (99 lines) | C ABI around the C++ grammar dependency | Keep the external C++ type behind this boundary; do not spread it into C17 core callers. |
