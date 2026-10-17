@@ -914,6 +914,13 @@ focused checks, original-model qualification and merge status remain distinct.
   source fixtures and the pinned bench/server link pass. This transfers the
   construction policy, not Model/Session/forward ownership or phase E closure.
   [Construction validation](validation/refactor-qwen-model-construction-2026-10-17.json).
+  Selected Qwen isolated-batch admission now delegates the 1..8 peer
+  independence/model rule and the unmutated-peer retry versus mutated-peer
+  invalidation rule to C17. The existing C++ path still builds active requests,
+  runs MTP/forward rounds and publishes per-peer results. Strict C17,
+  ASan/UBSan, session oracle and linked bench/server checks pass; see the
+  [batch-policy receipt](validation/refactor-qwen-batch-policy-2026-10-17.json).
+  This does not retire `Session` or close 6.2.
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload

@@ -118,3 +118,33 @@ lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
     if (status == LIE_OK) host->valid = was_valid;
     return status;
 }
+bool lie_qwen_batch_admit(const lie_qwen_batch_peer *peers, size_t count,
+    size_t index, lie_qwen_batch_kind kind, const void *accepted_model) {
+    if(!peers || !count || count>8 || index>=count ||
+       (kind!=LIE_QWEN_BATCH_DECODE && kind!=LIE_QWEN_BATCH_EVALUATE))
+        return false;
+    const lie_qwen_batch_peer *peer=&peers[index];
+    if(!peer->session || !peer->model || !peer->host_valid ||
+       !peer->token_eligible || (accepted_model && peer->model!=accepted_model))
+        return false;
+    if(kind==LIE_QWEN_BATCH_DECODE && (!peer->sampler || !peer->result))
+        return false;
+    for(size_t j=0;j<count;++j) {
+        if(j==index)continue;
+        if(peer->session==peers[j].session)return false;
+        if(kind==LIE_QWEN_BATCH_DECODE &&
+           (peer->sampler==peers[j].sampler || peer->result==peers[j].result))
+            return false;
+    }
+    return true;
+}
+lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
+    bool has_error, bool cancelled, bool same_mutation_epoch) {
+    if(completed)return LIE_QWEN_BATCH_DONE;
+    if(has_error)return LIE_QWEN_BATCH_FAILED;
+    if(cancelled)return LIE_QWEN_BATCH_CANCEL;
+    return same_mutation_epoch?LIE_QWEN_BATCH_RETRY:LIE_QWEN_BATCH_FAILED;
+}
+bool lie_qwen_batch_invalidate_failed(bool completed, bool same_mutation_epoch) {
+    return !completed && !same_mutation_epoch;
+}

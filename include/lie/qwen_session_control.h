@@ -54,6 +54,29 @@ lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *,
     const uint8_t *incoming, size_t incoming_bytes,
     const uint8_t *current, size_t current_bytes,
     lie_status (*attach)(void *, lie_error *), void *attach_context, lie_error *);
+/* Batch admission and failure policy. The caller owns peer lifetimes and
+ * evaluates mutable session facts just before each admission attempt. A model
+ * anchor is published only after that peer passes cancellation. */
+typedef enum {
+    LIE_QWEN_BATCH_DECODE = 1,
+    LIE_QWEN_BATCH_EVALUATE = 2
+} lie_qwen_batch_kind;
+typedef struct {
+    const void *session, *model, *sampler, *result;
+    bool host_valid;
+    bool token_eligible;
+} lie_qwen_batch_peer;
+typedef enum {
+    LIE_QWEN_BATCH_DONE = 0,
+    LIE_QWEN_BATCH_CANCEL = 1,
+    LIE_QWEN_BATCH_RETRY = 2,
+    LIE_QWEN_BATCH_FAILED = 3
+} lie_qwen_batch_finish;
+bool lie_qwen_batch_admit(const lie_qwen_batch_peer *, size_t count,
+    size_t index, lie_qwen_batch_kind, const void *accepted_model);
+lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
+    bool has_error, bool cancelled, bool same_mutation_epoch);
+bool lie_qwen_batch_invalidate_failed(bool completed, bool same_mutation_epoch);
 #ifdef __cplusplus
 }
 #endif

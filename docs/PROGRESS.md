@@ -19857,6 +19857,17 @@ ownership increment; original-image inference and phase E retirement remain
 open. The [compact-grid receipt](development/validation/refactor-vision-compact-snapshot-2026-10-17.json)
 records the exact evidence and limits.
 
+### Phase E: isolated Qwen batch admission policy (October17)
+
+The selected Qwen batch path now asks C17 to validate 1..8 independent peers,
+their shared model and per-request eligibility. C17 also selects the existing
+cancel/retry/fail decision and invalidation after a partial mutation. C++ still
+executes active requests, MTP rounds and device forwards, so this does not
+retire the provider session. A strict C17 compile, ASan/UBSan CPU fixture,
+original session oracle, linked bench/server and GPU-masked build-info pass.
+The [batch-policy receipt](development/validation/refactor-qwen-batch-policy-2026-10-17.json)
+records the checks and the remaining batch transfer.
+
 ### Phase E: model-file identity ownership (October17)
 
 The selected Qwen adapter now calls the C17 `lie_model_files` owner for GGUF
