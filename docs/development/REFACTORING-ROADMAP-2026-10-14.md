@@ -890,8 +890,10 @@ focused checks, original-model qualification and merge status remain distinct.
   allocation per spelling; normal/sanitizer and full vocabulary oracles pass,
   without a performance claim. Remaining: resolve the8K observation before
   accepting the final delivery guard/local integration.
-  Selected Vision Prepare now receives tokens from the owned C17 tokenizer;
-  its image/template/prefix assembly remains in the transitional provider.
+  Selected Vision Prepare receives tokens from the owned C17 tokenizer;
+  its rendered-text, image and prefix assembly has since moved into a C17
+  preparation function. The provider still retains the outer Prompt wrapper
+  for encoder injection and its standalone/format-only preparation path.
   The tokenizer algorithm and selected adapter text path are already in C17;
   do not port them again. The remaining boundary at that checkpoint was the
   transitional `Model`'s duplicate C++ tokenizer and the `Session` stop-token
@@ -1448,8 +1450,16 @@ focused checks, original-model qualification and merge status remain distinct.
   This removes identity, final RGB8 and physical token storage from the
   optimized Gufo `Prompt`, not snapshot decoder state, original-image
   qualification or 6.3.
-  Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-input
-  ownership and final root/core retirement remain open, with the final GPU/model/
+  The selected adapter now lends original encoded image bytes directly to
+  C17 preparation, without building a second C++ image-byte vector. Text,
+  one-image and two-image prompt parity and failure rollback pass in focused
+  host tests; no image inference or performance result is inferred. The
+  [preparation receipt](validation/refactor-qwen-vision-preparation-2026-10-17.json)
+  preserves the failed first build and sanitized fixture setup as well as the
+  successful reruns. The
+  provider Prompt wrapper, device consumption, standalone preparation,
+  original-model Vision qualification and final root/core retirement remain
+  open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.
 - **7.1 — open:** remove obsolete provider sources, product links, flags and
   duplicate recipes only after 5a/6 acceptance. Keep MIT provenance for copied

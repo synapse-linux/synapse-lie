@@ -18,6 +18,7 @@
 #include "lie/sequence_policy.h"
 #include "lie/prefill.h"
 #include "lie/qwen_chat.h"
+#include "lie/qwen_vision_prepare.h"
 #if LIE_C17_QWEN_TOKENIZER
 #include "lie/qwen_tokenizer.h"
 #include "gufo_vision_tokenizer.hpp"
@@ -239,6 +240,26 @@ static std::string qwen_piece(const lie_qwen_tokenizer *tokenizer,int32_t token)
     if(lie_qwen_token_text(tokenizer,token,piece.data(),piece.size(),&bytes,&e)!=LIE_OK)
         throw std::runtime_error(e.message);
     return piece;
+}
+static lie_status qwen_vision_encode_alloc(void *context,const char *text,
+                                           size_t bytes,uint32_t **out,
+                                           size_t *count,lie_error *e) noexcept {
+    if(!out||*out||!count){
+        if(e)std::snprintf(e->message,sizeof(e->message),"invalid vision token output");
+        return LIE_INVALID;
+    }
+    int32_t *ids=nullptr;
+    const auto rc=lie_qwen_tokenize_alloc(
+        static_cast<const lie_qwen_tokenizer *>(context),text,bytes,1,
+        &ids,count,e);
+    *out=reinterpret_cast<uint32_t *>(ids);
+    return rc;
+}
+static void qwen_vision_release_ids(void *,uint32_t **ids) noexcept {
+    if(!ids)return;
+    auto *owned=reinterpret_cast<int32_t *>(*ids);
+    lie_qwen_token_ids_free(&owned);
+    *ids=nullptr;
 }
 static std::vector<int32_t> qwen_model_tokenize(const void *context,
                                                  std::string_view text) {
@@ -1821,10 +1842,12 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
             auto chat=lie_gufo::translate_chat(*input);if(!chat)return error(e,LIE_INVALID,"invalid vision chat template");
             auto validation=lie_vision_batch_validate(input,images,n,e);
             if(validation!=LIE_OK)return validation;
+#if !(LIE_QWEN_Q2_OPTIMIZED && LIE_C17_QWEN_TOKENIZER)
             for(size_t i=0;i<n;++i){const auto &v=images[i];
                 auto owned=std::make_shared<const std::vector<uint8_t>>(v.data,v.data+v.bytes);
                 chat->messages[v.message_index].images.push_back({v.text_offset,std::move(owned)});
             }
+#endif
             if (!lie_gufo::order_tool_results(*chat,*input))
                 return error(e,LIE_INVALID,"invalid tool-result correlation");
             lie_tool_format_plan format; lie_tool_format_plan_init(&format);
@@ -1854,10 +1877,32 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
                 opts.add_vision_id,rendered.data(),rendered.size()+1,&rendered_bytes,
                 offsets.data(),offsets.size(),&offset_count,&stable_prefix_bytes,e);
             if(render_status!=LIE_OK)return render_status;
+#if LIE_QWEN_Q2_OPTIMIZED
+            const auto& encoder_identity=encoder->identity();
+            lie_qwen_vision_prepare_request request{
+                rendered.data(),rendered_bytes,offsets.data(),images,n,
+                stable_prefix_bytes,encoder_identity.data(),encoder_identity.size(),
+                m->runtime->model->MaxContext()};
+            lie_qwen_vision_token_callbacks callbacks{
+                m->runtime->tokenizer,qwen_vision_encode_alloc,
+                qwen_vision_release_ids};
+            lie_qwen_vision_prepared prepared{};
+            auto prepared_status=lie_qwen_vision_prepare_rendered(
+                &request,&callbacks,&prepared,e);
+            if(prepared_status!=LIE_OK)return prepared_status;
+            std::unique_ptr<lie_qwen_vision_prompt_scope,
+                gufo::models::qwen::vision::PromptScopeCloser> scope(prepared.scope);
+            auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>();
+            prompt->scope=std::move(scope);
+            prompt->tokens={prepared.tokens,prepared.token_count};
+            prompt->rope.images={prepared.grids,prepared.grid_count};
+            prompt->stable_prefix_tokens=prepared.stable_prefix_tokens;
+#else
             auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>(gufo::models::qwen::vision::PrepareRenderedEncoded(
                 lie_gufo::encode_vision_tokens,m->runtime->tokenizer,chat->messages,
                 std::string_view(rendered.data(),rendered_bytes),offsets,stable_prefix_bytes,
                 encoder->identity(),m->runtime->model->MaxContext()));
+#endif
 #else
             auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>(gufo::models::qwen::vision::Prepare(
                 m->runtime->model->tokenizer(),chat->messages,chat->tools,opts,encoder->identity(),m->runtime->model->MaxContext()));

@@ -720,6 +720,13 @@ if(BUILD_TESTING)
   add_executable(test-qwen-vision-prompt-scope tests/test_qwen_vision_prompt_scope.c)
   target_link_libraries(test-qwen-vision-prompt-scope PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-vision-prompt-identity-ownership COMMAND test-qwen-vision-prompt-scope)
+  find_package(PNG REQUIRED)
+  find_package(JPEG REQUIRED)
+  add_executable(test-qwen-vision-prepare tests/test_qwen_vision_prepare.c
+    src/vision_image_decode.c)
+  target_link_libraries(test-qwen-vision-prepare PRIVATE lie_qwen_matrix
+    PNG::PNG JPEG::JPEG)
+  add_test(NAME qwen-vision-preparation-rollback COMMAND test-qwen-vision-prepare)
   add_executable(test-vision-image-orientation tests/test_vision_image_orientation.c)
   target_link_libraries(test-vision-image-orientation PRIVATE lie_qwen_matrix)
   add_test(NAME vision-image-original-exif-orientation COMMAND test-vision-image-orientation)

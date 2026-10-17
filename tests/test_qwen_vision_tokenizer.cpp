@@ -2,6 +2,7 @@
 /* CPU parity of the selected C17 tokenizer and pinned vision prompt path. */
 #include "lie/qwen_tokenizer.h"
 #include "lie/qwen_chat.h"
+#include "lie/qwen_vision_prepare.h"
 #include "gufo_vision_tokenizer.hpp"
 #include "src/core/gguf_reader.hpp"
 #include "src/models/qwen/vision/prompt.hpp"
@@ -17,6 +18,66 @@
 #include <vector>
 
 namespace {
+#ifdef LIE_VISION_PROMPT_C17_TOKENS
+lie_status encode_owned(void* context, const char* text, std::size_t bytes,
+                        std::uint32_t** out, std::size_t* count,
+                        lie_error* error) {
+  std::int32_t* ids = nullptr;
+  const auto status = lie_qwen_tokenize_alloc(
+      static_cast<const lie_qwen_tokenizer*>(context), text, bytes, 1,
+      &ids, count, error);
+  *out = reinterpret_cast<std::uint32_t*>(ids);
+  return status;
+}
+void release_owned(void*, std::uint32_t** ids) {
+  auto* signed_ids = reinterpret_cast<std::int32_t*>(*ids);
+  lie_qwen_token_ids_free(&signed_ids);
+  *ids = nullptr;
+}
+gufo::models::qwen::vision::Prompt prepare_owned(
+    const lie_qwen_tokenizer* tokenizer,
+    const std::vector<gufo::tokenization::ChatMessage>& messages,
+    const gufo::tokenization::ChatTemplateOptions& options) {
+  std::vector<std::size_t> offsets;
+  std::size_t stable_bytes = 0;
+  std::string render_error;
+  const auto rendered = gufo::tokenization::QwenChatTemplate::Render(
+      messages, {}, options, &render_error, &offsets, &stable_bytes);
+  if (!rendered) throw std::runtime_error(render_error);
+  std::vector<lie_image_input> images;
+  for (std::size_t message = 0; message < messages.size(); ++message)
+    for (const auto& image : messages[message].images)
+      images.push_back({image.bytes->data(), image.bytes->size(),
+                        LIE_IMAGE_PNG, static_cast<std::uint32_t>(message),
+                        image.offset});
+  constexpr std::string_view identity = "synthetic-mmproj";
+  const lie_qwen_vision_prepare_request request{
+      rendered->data(), rendered->size(), offsets.data(), images.data(),
+      images.size(), stable_bytes, identity.data(), identity.size(), 4096};
+  const lie_qwen_vision_token_callbacks callbacks{
+      const_cast<lie_qwen_tokenizer*>(tokenizer), encode_owned, release_owned};
+  lie_qwen_vision_prepared prepared{};
+  lie_error error{};
+  if (lie_qwen_vision_prepare_rendered(&request, &callbacks, &prepared,
+                                      &error) != LIE_OK)
+    throw std::runtime_error(error.message);
+  gufo::models::qwen::vision::Prompt prompt;
+  prompt.scope.reset(prepared.scope);
+  prompt.tokens = {prepared.tokens, prepared.token_count};
+  prompt.rope.images = {prepared.grids, prepared.grid_count};
+  prompt.stable_prefix_tokens = prepared.stable_prefix_tokens;
+  if (!images.empty()) {
+    auto bad = request;
+    std::size_t missing_marker = rendered->size();
+    bad.image_offsets = &missing_marker;
+    lie_qwen_vision_prepared unchanged{};
+    if (lie_qwen_vision_prepare_rendered(&bad, &callbacks, &unchanged,
+                                        &error) == LIE_OK || unchanged.scope)
+      throw std::runtime_error("invalid marker published a Vision scope");
+  }
+  return prompt;
+}
+#endif
 template<class Prompt>
 std::span<const std::uint8_t> cache_identity(const Prompt& prompt) {
   if constexpr (requires { prompt.CacheIdentity(); })
@@ -107,6 +168,10 @@ int main(int argc, char** argv) {
           lie_gufo::encode_vision_tokens, native, messages, {}, options,
           "synthetic-mmproj", 4096);
       compare(expected, actual);
+#ifdef LIE_VISION_PROMPT_C17_TOKENS
+      auto owned = prepare_owned(native, messages, options);
+      compare(expected, owned);
+#endif
       auto relocated = std::move(actual);
       compare(expected, relocated);
 #ifdef LIE_VISION_PROMPT_C17_TOKENS

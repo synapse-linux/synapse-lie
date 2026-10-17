@@ -13,8 +13,9 @@ The C17 Qwen text tokenizer owns vocabulary, byte-BPE, literal prompt segments,
 token text and stop/control metadata. It shares ranked BPE with GLM and is
 selected by default in new ICU/native-chat configurations. The original-model
 text/tool-history, reasoning-close and MTP comparison preserves bench/server
-IDs and finish behavior. Vision preparation and private Gufo Model/Session
-ownership remain transitional; this is not complete Gufo retirement.
+IDs and finish behavior. Selected Vision prompt assembly is C17-owned, while
+the provider Prompt wrapper and private Gufo Model/Session ownership remain
+transitional; this is not complete Gufo retirement.
 Selected Qwen sessions now borrow that same C17 stop-token decision during
 decode; the standalone provider retains its native fallback. The transitional
 Model skips its duplicate C++ tokenizer when all C17 text methods are supplied;
@@ -978,7 +979,10 @@ the optional sidecar, so a partial encoder remains available for retryable
 close. Its HIP algorithm and the format-only path are unchanged.
 The optimized Vision prompt now obtains RGB8 image views directly from its
 C17 request scope when the encoder needs them; it no longer retains a second
-provider image-view vector. This does not qualify image inference.
+provider image-view vector. The selected LIE path also prepares rendered text,
+ordered images, grids, identities and stable-prefix tokens in C17 and borrows
+the original encoded image bytes, without a second C++ byte copy. Standalone
+provider preparation is unchanged. This does not qualify image inference.
 Qwen Reset/Sync/Evaluate and their prefix/chunk/host-publication sequence now
 run in C17 with the original selected reset/MTP/forward leaves. Decode/batch and
 the complete model/session lifecycle remain transitional; this is no GPU gate.

@@ -20234,3 +20234,16 @@ bench/server build-info pass with GPU visibility masked. Leak detection could
 not run under the sandbox's ptrace environment; original-model Vision and
 phase-end performance qualification remain open. See the
 [pixel-view receipt](development/validation/refactor-qwen-vision-pixel-view-2026-10-17.json).
+
+### Phase E: selected Qwen Vision preparation (October17)
+
+The selected LIE path now sequences rendered-text tokenization, image decode,
+grid placement, cache identities and stable-prefix calculation in one C17
+preparation function. The adapter lends original encoded image bytes directly
+and constructs only a borrowed provider `Prompt` wrapper for HIP injection.
+Text, one-image and two-image prompt parity, failure rollback, linked
+bench/server build-info and focused sanitizer checks pass with GPU visibility
+masked. The standalone/format-only provider preparation remains unchanged.
+Original-image inference, the outer `Prompt`/`Model`/`Session` retirement and
+phase-end performance checks remain open.
+See the [preparation receipt](development/validation/refactor-qwen-vision-preparation-2026-10-17.json).

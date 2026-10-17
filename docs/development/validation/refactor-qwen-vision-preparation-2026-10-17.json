@@ -1,0 +1,66 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen Vision rendered preparation ownership",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "Selected adapter sends C17-rendered text, image offsets and borrowed original encoded image inputs to lie_qwen_vision_prepare_rendered. C17 sequences tokenizer callbacks, pixel decode, grid and repeated-image-token placement, cache identities and stable prefix with rollback. The provider Prompt borrows the completed C17 scope for unchanged HIP injection. Standalone and format-only preparation remain unchanged.",
+  "source_sha256": {
+    "CMakeLists.txt": "0481cae6924b8b0093886b1f95209498c28bd0e79044aabd50578c0e08485b85",
+    "adapters/gufo.cpp": "9978acc0fcd2ebeb6e1dae2484b0bbc151eedb8136505f06ab2c257ba39f206f",
+    "cmake/qwen-matrix.cmake": "66d478d12ef766cd5677a1e1fecc0e01566e0e0d449c151e3aa1aaea1d3aea36",
+    "include/lie/qwen_vision_prepare.h": "8246e93613fdc5644dc8b7cee77d90a64308f12fd6f5c2cf409d9140253012ea",
+    "src/models/qwen_vision_prepare.c": "cd33e5cc3c3cd2573c3653c443eed851eb08bf3bd80223d4d4a956f55289493f",
+    "tests/test_qwen_vision_prepare.c": "4c6e25c771bd069b3f949aeac8ed0603b4afb3cc9a7bb23e1b39b9c4668e285a",
+    "tests/test_qwen_vision_tokenizer.cpp": "99d7dd40822abfd6fe986425016aab4a8da36fa1e48b2701fee6231d3bae0e79"
+  },
+  "provider": {
+    "label": "ref-e-vision-prepare-r155-20261017",
+    "receipt": "build/ref-e-vision-prepare-r155-20261017/BUILD-RECEIPT.json",
+    "receipt_sha256": "304e0ebf940613024f85afe6d5a4619b77d65ae577a593e65c6c99e84e87c817",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "product": {
+    "build": "build/ref-e-vision-prepare-product-r155-20261017",
+    "bench_sha256": "ccffa398a0c9e598a7a0667e41948b2373296e7a76757c7dc795dfc579e8923d",
+    "server_sha256": "754268ea4880bdf716d88ebf1b72439e970634294f916e892f9b84824dcec663",
+    "gpu_masked_build_info": "bench exit0; server exit0"
+  },
+  "validation": {
+    "strict_c17_compile": "exit0 with -Wall -Wextra -Werror -pedantic",
+    "focused_ctest": "7/7 exit0: C17 tokenizer, Vision input policy, prompt scope, preparation rollback, invalid rebinding, pixel-view lifetime and text/one/two-image tokenizer/prompt parity",
+    "asan_ubsan": "C17 preparation rollback exit0 and selected two-image prompt parity exit0; ASAN_OPTIONS=detect_leaks=0 and UBSAN_OPTIONS=halt_on_error=1",
+    "git_diff_check": "exit0",
+    "focused_ctest_log": "evidence/ref-e-vision-prepare-r155-20261017/focused-ctest.log",
+    "focused_ctest_log_sha256": "b7a4ff69cc3770eb4fbb5e6cb3b3edb7fb661768459c31e7216952710512f741",
+    "asan_ubsan_log": "evidence/ref-e-vision-prepare-r155-20261017/asan-ubsan-ctest.log",
+    "asan_ubsan_log_sha256": "54c1013cc248d17fb3d7547f005835a85956564b9d71693788e25aea0719bdf5",
+    "product_asan_log": "evidence/ref-e-vision-prepare-r155-20261017/product-asan-ctest-retry.log",
+    "product_asan_log_sha256": "ee252817ec0d6983fdf289a29378ffc9ea12eaf9a4c2ea406539e526440ab7a4"
+  },
+  "preserved_failures": [
+    {
+      "stage": "first sanitizer configure",
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-prepare-r155-20261017/asan-configure-first-failure.txt",
+      "reason": "initial test-only config omitted required verified state-access variant; corrected configure passed"
+    },
+    {
+      "stage": "first product build",
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-prepare-r155-20261017/product-build.log",
+      "reason": "new C fixture lacked its image-decoder link and C++ parity fixture used the wrong image offset member; both corrected before the passing retry"
+    },
+    {
+      "stage": "first sanitized C++ parity test",
+      "exit_code": 8,
+      "log": "evidence/ref-e-vision-prepare-r155-20261017/product-asan-ctest.log",
+      "reason": "the generated synthetic tokenizer GGUF fixture had not been created in the separate sanitized build; fixture and parity rerun passed"
+    }
+  ],
+  "evidence_limits": [
+    "No original-model or original-image inference",
+    "No GPU numerical execution, fault qualification, model memory fit or performance benchmark",
+    "Selected provider Prompt, Model and Session remain; phase E is open",
+    "Leak detection is not claimed under the sandbox ptrace environment"
+  ]
+}
