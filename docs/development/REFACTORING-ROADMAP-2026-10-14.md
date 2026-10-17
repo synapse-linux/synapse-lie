@@ -1054,6 +1054,13 @@ focused checks, original-model qualification and merge status remain distinct.
   bench/server pass. The outer provider Session, forward execution and
   original-model parity still block 6.2. See the
   [finish-cycle receipt](validation/refactor-qwen-decode-finish-2026-10-17.json).
+  The selected MTP catch-up replay now takes its suffix from the C17 physical
+  history and stores the temporary token list in a C17-owned buffer for both
+  single and batched paths. The provider lends the device MTP position and
+  performs the same numerical forward. Focused host/sanitizer tests,
+  source-bound provider and both linked clients pass. `PendingDecode`,
+  active forward, Model/Session lifetime and original-model parity remain
+  open. See the [replay receipt](validation/refactor-qwen-draft-replay-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload

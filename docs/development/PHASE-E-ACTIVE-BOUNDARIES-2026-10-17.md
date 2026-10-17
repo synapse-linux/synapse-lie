@@ -20,6 +20,13 @@ The audit distinguishes a C17 policy call from retirement of its C++ caller.
 | 6.3 Vision and state | Selected rendered Vision preparation, prompt tokens/grids/RGB8/identities, session layout, host snapshot header and immutable blob | Provider `Prompt` wrapper and device injection remain; standalone/format-only preparation is separate. GPU snapshot payload producer and restore order remain C++. | Original-image and snapshot restore/rebind/fault parity; remove the selected wrapper only after the encoder has a narrow borrowed C interface |
 | 7.1/7.2 product contracts | Source-bound C17 modules and current feature/ABI ledger | Selected bench/server still link the pinned Gufo provider and expose delegated ownership in build-info | Remove obsolete selected provider links and sources only after gates 5a/6, then reconcile README/ABI/state/metrics/provenance and run the authoritative phase-end 2/4/6/8K and feature checks |
 
+The next selected 6.2 increment moves the MTP catch-up replay token choice and
+temporary replay storage to C17 for both single and batched decode. The
+provider lends its current device MTP position and continues to execute the
+numerical forward. `PendingDecode` and its chain, the active forward cycle,
+model/session lifetime, and original-model parity remain open. This source
+boundary must be linked and verified before it counts as a delivered slice.
+
 The next implementation boundary is the **selected sampling decision cycle**.
 The mutable request state, reporting-logit adjustment and full-row sample
 dispatch are now grouped in C17, but the provider still selects the report

@@ -1,0 +1,38 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Move selected Qwen MTP replay selection and scratch storage to C17 while retaining the same borrowed numerical forward.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Session::DraftReplay(std::int32_t next_token,\n                          std::vector<std::int32_t>* replay,\n                          std::int32_t* hidden_row,\n                          std::string* error_msg) const {\n  // The draft block trails the trunk: MTP position i consumes token i+1 and\n  // the trunk's hidden of position i, so positions up to the current one are\n  // replayed once their successor token is known. The session keeps hidden\n  // rows of positions [lie_host_.hidden_base, tokens_.size()).\n  rocm::Executor& exec = *model_->executor_;\n  const auto size = static_cast<std::uint32_t>(tokens_.size());\n  const std::uint32_t mp = exec.MtpPosition(*session_);\n  if (mp >= size) {\n    return true;\n  }\n  if (mp < lie_host_.hidden_base) {\n    AssignError(error_msg, \"draft block fell behind the kept hidden rows\");\n    return false;\n  }\n  replay->assign(tokens_.begin() + mp + 1, tokens_.end());\n  replay->push_back(next_token);\n  *hidden_row = static_cast<std::int32_t>(mp - lie_host_.hidden_base);\n  return true;\n}\n\n",
+      "new": "bool Session::DraftReplay(std::int32_t next_token,\n                          lie::session_storage::Buffer<std::int32_t>* replay,\n                          std::int32_t* hidden_row,\n                          std::string* error_msg) const {\n  // C17 builds the replay from its physical history; the provider lends only\n  // the current device MTP position. The numerical forward remains borrowed.\n  const auto mp = model_->executor_->MtpPosition(*session_);\n  lie_error error{};\n  const auto status = lie_qwen_draft_replay(&lie_host_, mp, next_token,\n                                            replay->native(), hidden_row, &error);\n  if (status == LIE_RESOURCE_LIMIT) lie::session_storage::Check(status);\n  if (status != LIE_OK && error.message[0])\n    AssignError(error_msg, error.message);\n  return status == LIE_OK;\n}\n\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "bool DraftReplay(std::int32_t next_token, std::vector<std::int32_t>* replay,\n                   std::int32_t* hidden_row, std::string* error_msg) const;",
+      "new": "bool DraftReplay(std::int32_t next_token,\n                   lie::session_storage::Buffer<std::int32_t>* replay,\n                   std::int32_t* hidden_row, std::string* error_msg) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::vector<std::int32_t> replay;\n  std::int32_t hidden_row = 0;\n  if (!DraftReplay(",
+      "new": "  lie::session_storage::Buffer<std::int32_t> replay;\n  std::int32_t hidden_row = 0;\n  if (!DraftReplay("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          *session_, replay, hidden_row,\n",
+      "new": "          *session_, std::span<const std::int32_t>(replay.data(), replay.size()),\n          hidden_row,\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::vector<std::vector<std::int32_t>> replays(requests.size());",
+      "new": "  std::vector<lie::session_storage::Buffer<std::int32_t>> replays(requests.size());"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    items.push_back({session.session_.get(), replays[i], hidden_row});",
+      "new": "    items.push_back({session.session_.get(),\n        std::span<const std::int32_t>(replays[i].data(), replays[i].size()),\n        hidden_row});"
+    }
+  ]
+}

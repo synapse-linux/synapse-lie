@@ -1,0 +1,31 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.2",
+  "scope": "Selected Qwen MTP catch-up replay token selection and temporary storage for single and batched decode",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-draft-replay-owned-edits.json",
+  "source_recipe_sha256": "81789a7b0212eda083331d6db57aa04a563448d2d5ffcd9b9c9f6db14b8e2e16",
+  "selected_engine_sha256": "662e593850d204d798301d5ea72a9e47010e0422e0048817f28b8df6ffac9ba7",
+  "provider_build_receipt": "evidence/ref-e-draft-replay-r180-20261017/result.json",
+  "provider_build_receipt_sha256": "e1213b9d859a4b6179467f3da59eb87b5cce77905b04603c25ad104e2de0da69",
+  "checks": [
+    {"name": "focused C17 host build and test", "result": "pass", "exit_code": 0},
+    {"name": "focused ASan/UBSan host build and test with LSAN disabled", "result": "pass", "exit_code": 0},
+    {"name": "initial ASan/UBSan CTest with LSAN enabled", "result": "environment failure: LeakSanitizer does not work under ptrace", "exit_code": 8},
+    {"name": "pinned provider source-bound build", "result": "pass", "exit_code": 0},
+    {"name": "linked bench/server and focused tests build", "result": "pass", "exit_code": 0},
+    {"name": "linked C17 Qwen session-control and decode-cycle tests", "result": "2/2 pass", "exit_code": 0},
+    {"name": "GPU-masked bench build-info", "result": "pass; reports delegated pinned engine", "exit_code": 0},
+    {"name": "git diff --check", "result": "pass", "exit_code": 0}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "PendingDecode C++ chain and proposal state",
+    "isolated and batched active forward ownership",
+    "outer provider Model and Session retirement",
+    "original-model MTP, cancellation and failure parity"
+  ]
+}

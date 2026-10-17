@@ -124,6 +124,35 @@ static void commit_cases(void) {
         host.statistics.cycles == 2 && f.result_count == 0);
     lie_qwen_session_host_release(&host);
 }
+static void draft_replay_cases(void) {
+    lie_qwen_session_host host;
+    lie_qwen_session_host_init(&host);
+    const int32_t history[] = {3, 5, 7, 11};
+    assert(lie_session_buffer_append(&host.tokens, history, 4) == LIE_OK);
+    host.hidden_base = 1;
+    lie_session_buffer replay = {.type = LIE_SESSION_STORAGE_I32};
+    int32_t hidden_row = -1;
+    lie_error error = {0};
+    assert(lie_qwen_draft_replay(&host, 1, 13, &replay, &hidden_row,
+        &error) == LIE_OK);
+    assert(replay.count == 3 && hidden_row == 0);
+    const int32_t *values = replay.data;
+    assert(values[0] == 7 && values[1] == 11 && values[2] == 13);
+    assert(lie_qwen_draft_replay(&host, 3, 17, &replay, &hidden_row,
+        &error) == LIE_OK);
+    assert(replay.count == 1 && ((int32_t *)replay.data)[0] == 17 &&
+        hidden_row == 2);
+    assert(lie_qwen_draft_replay(&host, 4, 19, &replay, &hidden_row,
+        &error) == LIE_OK);
+    assert(replay.count == 1 && hidden_row == 2);
+    assert(lie_qwen_draft_replay(&host, 0, 19, &replay, &hidden_row,
+        &error) == LIE_INVALID);
+    assert(!strcmp(error.message,
+        "draft block fell behind the kept hidden rows"));
+    assert(replay.count == 1 && hidden_row == 2);
+    lie_session_buffer_release(&replay);
+    lie_qwen_session_host_release(&host);
+}
 typedef struct {
     lie_qwen_decode_prepare_action events[16];
     size_t count;
@@ -385,6 +414,7 @@ int main(void) {
         "session needs a successful Sync after a failed operation"));
     lie_qwen_session_host_release(&host);
     commit_cases();
+    draft_replay_cases();
     prepare_cases();
     verify_cases();
     finish_cases();

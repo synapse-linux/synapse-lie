@@ -20373,3 +20373,15 @@ no model inference or PP/TG comparison ran. Remaining work under 6.2 includes
 the pending chain, batched/isolated forward and the outer provider Session.
 The [finish-cycle receipt](development/validation/refactor-qwen-decode-finish-2026-10-17.json)
 records the exact sources and checks.
+
+### Phase E: C17 Qwen MTP replay (October17)
+
+The selected single and batched predictor catch-up paths now build replay
+tokens from the C17 physical history into a C17-owned temporary buffer. The
+provider lends its current device MTP position and runs the unchanged
+numerical `MtpForward`. Focused normal and ASan/UBSan host checks, the pinned
+source-bound provider, linked bench/server and product tests pass. No GPU
+inference or performance run was made. `PendingDecode`, forward scheduling,
+Model/Session lifetime and original-model parity remain open in 6.2. The
+[replay receipt](development/validation/refactor-qwen-draft-replay-2026-10-17.json)
+records the checks and their limits.

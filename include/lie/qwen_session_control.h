@@ -169,6 +169,14 @@ lie_status lie_qwen_decode_finish(lie_qwen_session_host *,
     lie_qwen_decode_verify_leaf, void *,
     lie_qwen_decode_finish_leaf, void *,
     lie_qwen_decode_commit_leaf, void *, lie_error *);
+/* Build the original predictor catch-up tokens from the C17 physical history.
+ * The caller lends the current device MTP position and a distinct I32 scratch
+ * buffer. An up-to-date predictor leaves scratch/hidden_row untouched. After
+ * an allocation failure, scratch retains its exact partial state for caller
+ * retirement; no device operation has happened yet. */
+lie_status lie_qwen_draft_replay(const lie_qwen_session_host *,
+    uint32_t mtp_position, int32_t next_token, lie_session_buffer *scratch,
+    int32_t *hidden_row, lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

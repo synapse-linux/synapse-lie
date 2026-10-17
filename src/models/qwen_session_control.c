@@ -320,6 +320,28 @@ lie_status lie_qwen_decode_finish(lie_qwen_session_host *host,
     return lie_qwen_decode_commit(host, length, &plan, commit,
         commit_context, error);
 }
+lie_status lie_qwen_draft_replay(const lie_qwen_session_host *host,
+    uint32_t mtp_position, int32_t next_token, lie_session_buffer *scratch,
+    int32_t *hidden_row, lie_error *error) {
+    if (!host || !scratch || !hidden_row ||
+        host->tokens.type != LIE_SESSION_STORAGE_I32 ||
+        scratch->type != LIE_SESSION_STORAGE_I32 ||
+        (host->tokens.count && !host->tokens.data))
+        return fail(error, "Invalid Qwen draft replay binding");
+    if (mtp_position >= host->tokens.count) return LIE_OK;
+    if (mtp_position < host->hidden_base)
+        return fail(error, "draft block fell behind the kept hidden rows");
+    const size_t begin = (size_t)mtp_position + 1;
+    const size_t count = host->tokens.count - begin;
+    const int32_t *history = host->tokens.data;
+    lie_status status = lie_session_buffer_assign(scratch,
+        count ? history + begin : NULL, count);
+    if (status != LIE_OK) return status;
+    status = lie_session_buffer_append(scratch, &next_token, 1);
+    if (status != LIE_OK) return status;
+    *hidden_row = (int32_t)(mtp_position - host->hidden_base);
+    return LIE_OK;
+}
 lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
     const lie_qwen_session_control_operations *ops, void *reset_context,
     const uint8_t *incoming, size_t incoming_bytes,
