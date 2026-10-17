@@ -20,6 +20,14 @@ uint32_t lie_qwen_tokenizer_vocab_size(const lie_qwen_tokenizer *);
  * applies this bound to rendered chat before allocating its output buffer. */
 lie_status lie_qwen_tokenize(const lie_qwen_tokenizer *, const char *, size_t,
                             int special, int32_t *, size_t, size_t *, lie_error *);
+/* One-pass owned result for consumers that need the complete token sequence.
+ * On success the caller owns *out and releases it with the matching function.
+ * An empty input returns NULL and zero; failure leaves both outputs unchanged
+ * except that count is reset to zero. The destination must initially be NULL. */
+lie_status lie_qwen_tokenize_alloc(const lie_qwen_tokenizer *, const char *, size_t,
+                                  int special, int32_t **out, size_t *count,
+                                  lie_error *);
+void lie_qwen_token_ids_free(int32_t **);
 /* Decode one vocabulary ID to its raw output bytes, including special tokens.
  * A short destination reports the required size without a partial write. */
 lie_status lie_qwen_token_text(const lie_qwen_tokenizer *, int32_t,

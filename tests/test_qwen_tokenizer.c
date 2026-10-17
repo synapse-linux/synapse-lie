@@ -25,6 +25,17 @@ int main(int argc, char **argv) {
     CHECK(n==3 && ids[0]==-99);
     CHECK(lie_qwen_tokenize(t,"abc<|im_start|>abc",18,1,ids,32,&n,&e)==LIE_OK);
     CHECK(n==3 && ids[0]==257 && ids[1]==258 && ids[2]==257);
+    int32_t *owned=NULL;size_t owned_count=99;
+    CHECK(lie_qwen_tokenize_alloc(t,"abc<|im_start|>abc",18,1,&owned,&owned_count,&e)==LIE_OK);
+    CHECK(owned && owned_count==3 && owned[0]==257 && owned[1]==258 && owned[2]==257);
+    CHECK(lie_qwen_tokenize_alloc(t,"abc",3,1,&owned,&owned_count,&e)==LIE_INVALID);
+    CHECK(owned && owned_count==0);
+    lie_qwen_token_ids_free(&owned);lie_qwen_token_ids_free(&owned);
+    CHECK(!owned);
+    CHECK(lie_qwen_tokenize_alloc(t,NULL,0,1,&owned,&owned_count,&e)==LIE_OK);
+    CHECK(!owned && owned_count==0);
+    CHECK(lie_qwen_tokenize_alloc(t,"",32*1024*1024+1,1,&owned,&owned_count,&e)==LIE_RESOURCE_LIMIT);
+    CHECK(!owned && owned_count==0);
     CHECK(lie_qwen_tokenize(t,"<think><|foo|>",14,1,ids,32,&n,&e)==LIE_OK);
     CHECK(n==2 && ids[0]==259 && ids[1]==260);
     CHECK(lie_qwen_tokenize(t,"abc<|im_start|>abc",18,0,ids,32,&n,&e)==LIE_OK);

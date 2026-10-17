@@ -1767,6 +1767,11 @@ guides representation without supplying function names, values or call counts.
 Images attach using original message indices before guidance can prepend a
 system message; their content, offsets and ownership are preserved. Exact
 rendered bytes remain the text-prefix cache key, including this guidance.
+With the selected native tokenizer, vision prompt preparation receives a
+single-pass C17-owned token array through an adapter callback. The array is
+released before the callback returns its provider token view. The existing
+upstream tokenizer entry remains available for the diagnostic OFF selection;
+neither entry changes the public ABI or the vision image/prefix algorithm.
 No public structure, scheduler thread or numerical algorithm changes. Raw
 tokenization remains distinct. Original-weight acceptance of the corrected
 prompt policy remains open; both providers and all six consumers now have a

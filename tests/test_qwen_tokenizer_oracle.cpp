@@ -139,6 +139,20 @@ int main(int argc, char **argv) {
                              sample.size(),parse_special,i,ids[i],expected[i]);
                 return 1;
             }
+            int32_t *owned=nullptr;size_t owned_count=0;
+            status=lie_qwen_tokenize_alloc(native,sample.data(),sample.size(),parse_special,
+                                           &owned,&owned_count,&error);
+            if(status!=LIE_OK || owned_count!=expected.size()) {
+                std::fprintf(stderr,"Owned token count mismatch, sample bytes=%zu special=%d: %s\n",
+                             sample.size(),parse_special,error.message);
+                lie_qwen_token_ids_free(&owned);return 1;
+            }
+            for(size_t i=0;i<owned_count;++i) if((uint32_t)owned[i]!=expected[i]) {
+                std::fprintf(stderr,"Owned token ID mismatch, sample bytes=%zu special=%d token=%zu\n",
+                             sample.size(),parse_special,i);
+                lie_qwen_token_ids_free(&owned);return 1;
+            }
+            lie_qwen_token_ids_free(&owned);
         }
         for (size_t case_id=0;case_id<generated.size();++case_id) {
             const auto& sample=generated[case_id];

@@ -81,4 +81,7 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-vision-resize-owned-edits.json
   third_party/gufo/qwen-vision-resize-port.json
   adapters/gufo-state/qwen-vision-identity-owned-edits.json
-  third_party/gufo/qwen-vision-identity-port.json)
+  third_party/gufo/qwen-vision-identity-port.json
+  adapters/gufo-state/qwen-vision-tokenizer-owned-edits.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES adapters/gufo_vision_tokenizer.hpp)

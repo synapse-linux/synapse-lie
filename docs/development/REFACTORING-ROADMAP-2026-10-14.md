@@ -890,7 +890,10 @@ focused checks, original-model qualification and merge status remain distinct.
   allocation per spelling; normal/sanitizer and full vocabulary oracles pass,
   without a performance claim. Remaining: resolve the8K observation before
   accepting the final delivery guard/local integration.
-  Vision Prepare still uses the upstream tokenizer;
+  Selected Vision Prepare now receives tokens from the owned C17 tokenizer;
+  its image/template/prefix assembly remains in the transitional provider.
+  Text/image prompt parity passes in both numerical build profiles and under
+  ASan/UBSan; see the [preparation receipt](validation/refactor-vision-tokenizer-preparation-2026-10-17.json).
   private Model/Session internals remain under6.2. Image boundaries and
   remaining sampling state/RNG delegation are not qualified by the text oracle.
   Enable owned paths only with their exact oracle coverage and explicit refusal
@@ -1223,7 +1226,9 @@ focused checks, original-model qualification and merge status remain distinct.
   Shared C17 vision admission now checks image placement, UTF-8 boundaries,
   order and aggregate budgets before the adapter copies bytes. Focused CTest,
   ASan/UBSan and both Qwen bench/server product links pass. Vision Prepare,
-  image decode and tokenizer/template binding remain open under6.3.
+  image decode and final template binding remain open under6.3. The selected
+  vision token call uses the one-pass C17 tokenizer with text/image prompt
+  parity against the pinned provider; full image inference remains unqualified.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-decode
   ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.

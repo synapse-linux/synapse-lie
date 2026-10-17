@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Vision prompt encoding uses one shared algorithm with selected C17 tokenizer and retained upstream fallback",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "[[nodiscard]] core::Image ResizeImage(const core::Image& image);\n[[nodiscard]] Prompt Prepare(",
+      "new": "[[nodiscard]] core::Image ResizeImage(const core::Image& image);\nusing VisionEncode = std::vector<tokenization::TokenId> (*)(const void*,\n                                                            std::string_view);\n/* Keep one image/prefix algorithm while selecting a tokenizer at the adapter. */\n[[nodiscard]] Prompt PrepareEncoded(\n    VisionEncode encode, const void* encoder_context,\n    std::span<const tokenization::ChatMessage> messages,\n    std::span<const tokenization::ChatTool> tools,\n    const tokenization::ChatTemplateOptions& options,\n    std::string_view encoder_identity, std::uint32_t max_context);\n[[nodiscard]] Prompt Prepare("
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "Prompt Prepare(const tokenization::QwenTokenizer& tokenizer,\n               std::span<const tokenization::ChatMessage> messages,\n               std::span<const tokenization::ChatTool> tools,\n               const tokenization::ChatTemplateOptions& options,\n               std::string_view encoder_identity, std::uint32_t max_context) {",
+      "new": "Prompt PrepareEncoded(VisionEncode encode, const void* encoder_context,\n                      std::span<const tokenization::ChatMessage> messages,\n                      std::span<const tokenization::ChatTool> tools,\n                      const tokenization::ChatTemplateOptions& options,\n                      std::string_view encoder_identity, std::uint32_t max_context) {\n  if (!encode) throw std::invalid_argument(\"missing vision token encoder\");"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  tokenization::TokenizerOptions tok_options;\n  tok_options.add_bos = false;\n  tok_options.add_eos = false;\n  tok_options.parse_special_tokens = true;\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "tokenizer.Encode(text, tok_options)",
+      "new": "encode(encoder_context, text)"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "const auto suffix = tokenizer.Encode(\n      std::string_view(*rendered).substr(stable_prefix_bytes), tok_options);",
+      "new": "const auto suffix = encode(\n      encoder_context, std::string_view(*rendered).substr(stable_prefix_bytes));"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  return prompt;\n}\n}  // namespace gufo::models::qwen::vision\n",
+      "new": "  return prompt;\n}\n\nPrompt Prepare(const tokenization::QwenTokenizer& tokenizer,\n               std::span<const tokenization::ChatMessage> messages,\n               std::span<const tokenization::ChatTool> tools,\n               const tokenization::ChatTemplateOptions& options,\n               std::string_view encoder_identity, std::uint32_t max_context) {\n  const auto original_encode=+[](const void* source,std::string_view text) {\n    tokenization::TokenizerOptions tok_options;\n    tok_options.add_bos=false;\n    tok_options.add_eos=false;\n    tok_options.parse_special_tokens=true;\n    return static_cast<const tokenization::QwenTokenizer*>(source)->Encode(text,tok_options);\n  };\n  return PrepareEncoded(original_encode,&tokenizer,messages,tools,options,\n                        encoder_identity,max_context);\n}\n}  // namespace gufo::models::qwen::vision\n"
+    }
+  ]
+}

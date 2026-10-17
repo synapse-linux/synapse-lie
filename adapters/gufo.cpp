@@ -18,6 +18,7 @@
 #include "lie/qwen_chat.h"
 #if LIE_C17_QWEN_TOKENIZER
 #include "lie/qwen_tokenizer.h"
+#include "gufo_vision_tokenizer.hpp"
 #endif
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
@@ -1638,8 +1639,14 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
             lie_gufo::reasoning_options(opts, *input);
             opts.require_tool_call = input->require_tool_call != 0;
             opts.max_output_bytes=gufo::tokenization::RenderedPromptBoundBytes(m->runtime->model->MaxContext());
+#if LIE_C17_QWEN_TOKENIZER
+            auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>(gufo::models::qwen::vision::PrepareEncoded(
+                lie_gufo::encode_vision_tokens,m->runtime->tokenizer,chat->messages,chat->tools,opts,
+                encoder->identity(),m->runtime->model->MaxContext()));
+#else
             auto prompt=std::make_shared<gufo::models::qwen::vision::Prompt>(gufo::models::qwen::vision::Prepare(
                 m->runtime->model->tokenizer(),chat->messages,chat->tools,opts,encoder->identity(),m->runtime->model->MaxContext()));
+#endif
             if(!unchanged())return error(e,LIE_INVALID,"loaded model/projector files changed during image preparation");
             *required=prompt->tokens.size();if(*required>capacity)return error(e,LIE_BUFFER_SMALL,"vision physical token budget exceeded");
             auto result=std::make_unique<lie_vision_prompt>();result->runtime=m->runtime;result->prompt=std::move(prompt);

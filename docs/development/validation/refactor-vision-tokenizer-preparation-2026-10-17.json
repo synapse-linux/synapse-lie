@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No GPU inference or original-model image request",
+    "No performance or quality claim",
+    "No full Vision Prepare, image decode, model/session or provider retirement",
+    "Phase E remains open"
+  ],
+  "license": "MIT",
+  "preserved_failures": [
+    {
+      "cause": "Label exceeded local build script 48-character limit; corrected to shorter exclusive label before stage.",
+      "exit_code": 1,
+      "stage": "format-only provider command"
+    },
+    {
+      "cause": "Bridge header formatting changed its hash after provider receipt was frozen; exact header bytes were restored and verified against receipt before successful configure.",
+      "exit_code": 1,
+      "stage": "ASan/UBSan configure first attempt"
+    }
+  ],
+  "products": {
+    "asan_ubsan": {
+      "asan_options": "detect_leaks=0",
+      "build": "build/refactor-e-vision-token-asan-20261017",
+      "ctest_exit_code": 0,
+      "ctest_passed": 2,
+      "ctest_total": 2,
+      "leak_detection_claim": false
+    },
+    "format_only": {
+      "bench_sha256": "402055347a4c24701b15dbebd6897a9101eac0b746453e6663739214a9a42a71",
+      "build": "build/refactor-e-qwen-vision-token-fmt-r70-20261017",
+      "build_exit_code": 0,
+      "ctest_passed": 2,
+      "ctest_total": 2,
+      "server_sha256": "e9bea83760ed34cdacce48a1488d9bd1b2d82441ff7ec60042b0675c3ebbef3e"
+    },
+    "optimized": {
+      "bench_sha256": "571e1dbff53e2ee86bad92e666fe52c559e7dc0e3be9fd38138d4d7a44eb5e1c",
+      "build": "build/refactor-e-qwen-vision-token-r69-20261017",
+      "build_exit_code": 0,
+      "ctest_passed": 8,
+      "ctest_total": 8,
+      "server_sha256": "4609c301b9285ca25f0f2e1a8293857b61b61e4b826f090b4db0bb0317840020"
+    }
+  },
+  "provider_builds": {
+    "format_only": {
+      "exit_code": 0,
+      "path": "build/refactor-e-vis-token-fmt-r70-20261017/BUILD-RECEIPT.json",
+      "sha256": "b887f50cf25c33ee5195ecc005ed4e94f8e21438b44dcea573f7e58ff435ad06"
+    },
+    "optimized": {
+      "exit_code": 0,
+      "path": "build/refactor-e-provider-vision-token-r69-20261017/BUILD-RECEIPT.json",
+      "sha256": "05884d5516f82848bdff5fea368ba0626eacde3efac86f71c0a01701302ded2d"
+    }
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected Qwen vision prompt tokenization through owned C17 tokenizer",
+  "source_map_changed": {
+    "format_only": [
+      "src/models/qwen/vision/prompt.cpp",
+      "src/models/qwen/vision/prompt.hpp"
+    ],
+    "optimized": [
+      "src/models/qwen/vision/prompt.cpp",
+      "src/models/qwen/vision/prompt.hpp"
+    ]
+  },
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "adapters/gufo-state/qwen-vision-tokenizer-owned-edits.json": "b4f5a2345a6bf735a0d229e3be799f2c990772cab3607e6ec82c768fa8b48449",
+    "adapters/gufo_vision_tokenizer.hpp": "f5b9e451a393ff6930d243f348b80d2f480785e38cc2b3ff18c4ba3639c30c07",
+    "include/lie/qwen_tokenizer.h": "c931a75a21fe4eb37f2b038f1884bb6f66530e8e7d2f05b08e94b7d7983b6779",
+    "src/models/qwen_tokenizer.c": "58f3a3ef720820624520b2e2e617b83782fdfa6dccbe70e80da5d2540df83e6d",
+    "tests/fixtures/qwen-vision-32px.png": "3e48191a69e2a482c24156269b48544336f9723a5829ee00978a8dc6a1ac0ede",
+    "tests/test_qwen_vision_tokenizer.cpp": "1fe4bec140b60717901feba97842d2ef6e5bf220f98d72ff6db14eb9ae902093"
+  }
+}

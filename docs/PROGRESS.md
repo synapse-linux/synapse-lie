@@ -19624,3 +19624,28 @@ only: control drift and the older binary's different source prevent a causal
 refactoring gain or phase-end quality claim. The 100 C thermal limit did not
 trip; both windows strongly closed and externally verified empty KFD and
 unchanged models. Local ignored evidence is in `evidence/refactor-e-quickbench-20261017/`.
+
+### Phase E: selected vision tokenizer call uses C17 (October17)
+
+The selected Qwen vision prompt now obtains token IDs from the owned C17
+tokenizer through one adapter callback and one allocation pass. The provider's
+single image, rendered-template and stable-prefix algorithm is shared by the
+selected call and the retained diagnostic fallback. The C17 result is copied
+into the provider's token view and freed before returning. No image decoding,
+template, numerical kernel or model-forward algorithm changed in this slice.
+
+CPU parity checks compare the selected call with the pinned Gufo tokenizer on
+both a text prompt and a synthetic 32-pixel PNG prompt. They cover token IDs,
+stable-prefix length, RoPE grid, resized RGB pixels, image-prefix identity and
+final cache identity. Normal and ASan/UBSan CTests pass with LeakSanitizer
+disabled under the current ptrace environment. Both optimized and format-only
+providers and bench/server products build. Their generated source maps change
+only `prompt.cpp` and `prompt.hpp` against the preceding recipes; eight
+optimized, two format-only and two sanitizer focused tests pass. The first
+format-only command failed on a too-long exclusive label; the first sanitizer
+configure failed when an adapter header changed after the provider receipt.
+Both failures and corrected hashes are in the
+[vision tokenizer preparation receipt](development/validation/refactor-vision-tokenizer-preparation-2026-10-17.json).
+These are CPU and build checks, not original-weight image inference or a
+performance claim.
+Phase E and its GPU, model-quality and provider-retirement gates remain open.

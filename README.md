@@ -854,9 +854,10 @@ descriptor/position transfer-source lifetime in C17. Encoder and complete vision
 GPU qualification remain pending; text-only tests do not establish vision support.
 The selected Qwen image resize now uses a C17 owner for the original uint8
 bicubic coefficients and pixels. C17 also owns the cumulative image-prefix
-SHA-256 byte stream used by the vision cache. The C++ image decoder, chat
-rendering and tokenizer still belong to the transitional vision preparation
-path; pixel and hash parity tests do not qualify image inference.
+SHA-256 byte stream used by the vision cache. The selected vision prompt now
+gets its token IDs from the owned C17 tokenizer in one pass; the transitional
+provider still owns image decoding, chat rendering and prompt assembly.
+CPU token/pixel/hash parity tests do not qualify image inference.
 Image batch placement, UTF-8 boundaries, ordering and aggregate budgets are
 validated in the shared C17 vision input layer before the Qwen adapter copies
 image bytes. The decoder and complete prepared-prompt owner remain open.

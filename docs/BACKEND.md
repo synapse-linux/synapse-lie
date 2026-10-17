@@ -1357,6 +1357,10 @@ The selected optimized Qwen load path now takes its fixed stage order and
 first-error stop from C17. Its reader, weights, vision, tokenizer, predictor,
 device and executor leaves still operate through the transitional provider;
 the Model/Session ownership and whole-path qualification gates remain open.
+For the selected Qwen vision prompt, token IDs now come from the owned C17
+tokenizer through a narrow adapter callback. Gufo still prepares image parts,
+renders the chat template and owns the prompt object; CPU parity does not close
+the image-inference gate.
 
 Exit criteria for the transitional whole-engine dependency: these responsibilities
 are implemented and qualified on the owned path; its build/request path does not
