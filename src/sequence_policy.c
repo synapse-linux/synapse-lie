@@ -97,3 +97,32 @@ lie_status lie_sequence_check_live(bool valid, size_t position,
                       "resident physical frontier mismatch");
     return LIE_OK;
 }
+
+lie_status lie_sequence_check_prefill_options(uint32_t chunk,
+    uint32_t reserved, const unsigned char scope[32], lie_error *e) {
+    static const unsigned char zero_scope[32]={0};
+    if (!scope || !chunk || chunk > reserved ||
+        !memcmp(scope, zero_scope, sizeof(zero_scope)))
+        return refuse(e, LIE_INVALID, "invalid sequence prefill configuration");
+    return LIE_OK;
+}
+
+lie_status lie_sequence_check_prefill_setup(const lie_sequence_setup_state *s,
+    lie_error *e) {
+    if (!s || (s->position && !s->live_configuring) ||
+        s->sampling_started || s->stopped || s->prefill_chunk)
+        return refuse(e, LIE_INVALID,
+                      "prefill configuration must precede inference");
+    return LIE_OK;
+}
+
+lie_status lie_sequence_check_eos_setup(lie_eos_policy policy,
+    const lie_sequence_setup_state *s, lie_error *e) {
+    if (!s || (policy != LIE_EOS_STOP && policy != LIE_EOS_IGNORE) ||
+        (policy == LIE_EOS_IGNORE && s->constrained) ||
+        (s->position && !s->live_configuring) ||
+        s->sampling_started || s->stopped)
+        return refuse(e, LIE_INVALID,
+                      "invalid EOS policy or started sequence");
+    return LIE_OK;
+}

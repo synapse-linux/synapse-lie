@@ -1,0 +1,51 @@
+{
+  "schema": "lie.refactor.e09.host.v1",
+  "date": "2026-10-18",
+  "block": "E09.1b",
+  "scope": "Move Qwen prefill chunk/scope and EOS setup admission from transitional C++ adapter into model-neutral C17 sequence policy; retain input-before-owner and state-after-owner error ordering, provider state mutation and numerical behavior.",
+  "predecessor_commit": "64f8a768",
+  "source_sha256": {
+    "adapters/gufo.cpp": "d80f5ae4e305ae640e8c412eb9219df5e7bcfe993243ae1e612608a4e4d825e8",
+    "include/lie/sequence_policy.h": "ad1e14a479f8de10d1d0482f2c082471b9b624682b9c166cbee934acd0ca848a",
+    "src/sequence_policy.c": "1a40b04573dd744c2d98fa3c9d64ef930ed579528079d51ede98c476ffa02eb5",
+    "tests/test_sequence_policy.c": "1aff4395515adcacfad72b0845bb5e3929d40ad935b7b64b9abd4eea4f988343"
+  },
+  "linked_products_sha256": {
+    "selected_bench": "eeeb36cca9fa908deb3fa4a00d2439fe0e98920ae9010a02bb8aca6d57ab6e8b",
+    "selected_server": "a82e9fa0f39bb704b188cea5882c7baad3436ee0acdc0e0f0cefbb84c48c5e1c",
+    "format_only_bench": "63185a6afaad09c073fa1d95e3df849a03544fc414996e5c60a925e2e402bda8",
+    "format_only_server": "636b1d0fef40142a285f99b1219b0bb4fc89e6f952d3b87f549a8078bfc72d3a"
+  },
+  "checks": [
+    {
+      "command": "cmake --build build/ref-e07-v3-qwen-selected-product-20261017 --target test-sequence-policy synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake --build build/ref-e07-v3-qwen-format-product-20261017 --target synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-v3-qwen-selected-product-20261017 -R '^(core-resident-sessions|sequence-policy-frontiers)$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "2/2"
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R '^sequence-policy-frontiers$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "1/1",
+      "environment": "ASan/UBSan host build with LeakSanitizer-capable execution"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "verdict": {
+    "c17_setup_policy_and_host_test": "passed",
+    "selected_and_format_only_link": "passed",
+    "original_model_or_gpu_run": "not run",
+    "full_e09_1_acceptance": "open",
+    "phase_e_complete": false
+  }
+}

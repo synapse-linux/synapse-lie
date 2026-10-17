@@ -126,8 +126,37 @@ static void live_frontiers(void) {
     assert(lie_sequence_check_live(true,0,NULL,0,NULL,0,&e)==LIE_OK);
     assert(lie_sequence_check_live(true,0,NULL,1,NULL,0,&e)==LIE_INVALID);
 }
+static void setup_admission(void) {
+    lie_error e={0};
+    unsigned char scope[32]={1};
+    lie_sequence_setup_state state={0};
+    assert(lie_sequence_check_prefill_options(4,4,scope,&e)==LIE_OK);
+    assert(lie_sequence_check_prefill_options(5,4,scope,&e)==LIE_INVALID);
+    memset(scope,0,sizeof(scope));
+    assert(lie_sequence_check_prefill_options(4,4,scope,&e)==LIE_INVALID);
+    assert(!strcmp(e.message,"invalid sequence prefill configuration"));
+    scope[31]=1;
+    assert(lie_sequence_check_prefill_options(4,4,scope,&e)==LIE_OK);
+    assert(lie_sequence_check_prefill_setup(&state,&e)==LIE_OK);
+    state.position=4;
+    assert(lie_sequence_check_prefill_setup(&state,&e)==LIE_INVALID);
+    assert(!strcmp(e.message,"prefill configuration must precede inference"));
+    state.live_configuring=true;
+    assert(lie_sequence_check_prefill_setup(&state,&e)==LIE_OK);
+    state.prefill_chunk=4;
+    assert(lie_sequence_check_prefill_setup(&state,&e)==LIE_INVALID);
+    state.prefill_chunk=0;
+    assert(lie_sequence_check_eos_setup(LIE_EOS_IGNORE,&state,&e)==LIE_OK);
+    state.constrained=true;
+    assert(lie_sequence_check_eos_setup(LIE_EOS_IGNORE,&state,&e)==LIE_INVALID);
+    assert(!strcmp(e.message,"invalid EOS policy or started sequence"));
+    assert(lie_sequence_check_eos_setup(LIE_EOS_STOP,&state,&e)==LIE_OK);
+    state.sampling_started=true;
+    assert(lie_sequence_check_eos_setup(LIE_EOS_STOP,&state,&e)==LIE_INVALID);
+}
 int main(void) {
-    batch_admission();prefix_frontiers();completed_frontiers();completed_prefill();live_frontiers();
+    batch_admission();prefix_frontiers();completed_frontiers();completed_prefill();
+    live_frontiers();setup_admission();
     puts("C17 sequence policy: CPU admission/frontier controls passed; no inference");
     return 0;
 }

@@ -54,6 +54,23 @@ lie_status lie_sequence_check_live_admission(bool plain_ar, bool cancelled,
 lie_status lie_sequence_check_live(bool valid, size_t position,
     const int32_t *physical, size_t physical_count,
     const int32_t *expected, size_t expected_count, lie_error *);
+
+/* Borrowed host facts for pre-inference configuration. Numerical/sampler
+ * mutation stays with the provider after these checks accept the request. */
+typedef struct {
+    size_t position;
+    bool live_configuring, sampling_started, stopped, constrained;
+    uint32_t prefill_chunk;
+} lie_sequence_setup_state;
+
+/* Prefill input validation precedes the owner check in the existing ABI;
+ * mutable state admission follows it. Keep that error precedence. */
+lie_status lie_sequence_check_prefill_options(uint32_t chunk,
+    uint32_t reserved, const unsigned char semantic_scope[32], lie_error *);
+lie_status lie_sequence_check_prefill_setup(const lie_sequence_setup_state *,
+    lie_error *);
+lie_status lie_sequence_check_eos_setup(lie_eos_policy,
+    const lie_sequence_setup_state *, lie_error *);
 #ifdef __cplusplus
 }
 #endif

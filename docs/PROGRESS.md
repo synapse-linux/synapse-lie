@@ -2,6 +2,18 @@
 
 # Development progress
 
+## October 18 — E09.1 C17 pre-inference setup policy
+
+The [E09.1b host receipt](development/validation/refactor-e09-1b-setup-policy-2026-10-18.json)
+records the next C++ adapter extraction. C17 now decides whether a Qwen
+sequence can bind a prefill chunk/scope or change EOS policy. The adapter still
+reads provider facts, preserves pre-owner input validation versus post-owner
+state admission, invalidates preparation and mutates provider/sampler state.
+Selected and format-only bench/server products link; focused normal tests pass
+2/2 and ASan/UBSan host policy passes 1/1. This is a host-policy step, not
+numerical qualification. E09.1 and phase E remain open; no model/GPU run or
+PP/TG benchmark occurred.
+
 ## October 18 — E09.1 C17 live-frontier policy
 
 The [E09.1a host receipt](development/validation/refactor-e09-1a-live-frontier-2026-10-18.json)

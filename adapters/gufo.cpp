@@ -404,6 +404,10 @@ static lie_sequence_frontier frontier(lie_sequence *s) noexcept {
         static_cast<uint32_t>(s->session->ContextSize()),vocab_size(*s->runtime),
         s->session->IsValid(),s->stopped,s->cancelled.load(),s->forced_token};
 }
+static lie_sequence_setup_state setup_state(lie_sequence *s) noexcept {
+    return {s->session->Position(),s->live_configuring,s->sampling_started,
+        s->stopped,false,s->prefill_chunk};
+}
 static lie_status plan_decode(lie_sequence *const *rows,const uint32_t *limits,
     size_t n,uint32_t capacity,uint32_t burst,lie_sequence_decode_plan *plan,lie_error *e) {
     std::array<lie_sequence_frontier,LIE_DECODE_MAX_ROWS> views{};
@@ -1174,10 +1178,9 @@ extern "C" lie_status lie_sequence_live_begin(lie_sequence *s,
 extern "C" lie_status lie_sequence_set_eos_policy(lie_sequence *s,lie_eos_policy p,lie_error *e) {
     if (!s) return error(e,LIE_INVALID,"invalid sequence");
     auto rc=owner(s->runtime,e); if (rc!=LIE_OK) return rc;
-    if ((p!=LIE_EOS_STOP && p!=LIE_EOS_IGNORE) ||
-        (p==LIE_EOS_IGNORE && s->sampler.config().constraint) || (s->session->Position() && !s->live_configuring) ||
-        s->sampling_started || s->stopped)
-        return error(e,LIE_INVALID,"invalid EOS policy or started sequence");
+    auto state=setup_state(s);
+    state.constrained=static_cast<bool>(s->sampler.config().constraint);
+    rc=lie_sequence_check_eos_setup(p,&state,e);if(rc!=LIE_OK)return rc;
     rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
     s->stop_at_eos=p==LIE_EOS_STOP;
     return LIE_OK;
@@ -1486,13 +1489,14 @@ extern "C" lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
 }
 extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t chunk,
     const unsigned char scope[32],lie_error *e) {
-    const unsigned char zero[32]={0};
-    if(!s||!scope||!chunk||chunk>s->runtime->chunk||!std::memcmp(scope,zero,32))
-        return error(e,LIE_INVALID,"invalid sequence prefill configuration");
+    if(!s)return error(e,LIE_INVALID,"invalid sequence prefill configuration");
+    auto rc=lie_sequence_check_prefill_options(chunk,s->runtime->chunk,scope,e);
+    if(rc!=LIE_OK)return rc;
     return guarded(s->runtime,e,[&] {
-        if((s->session->Position()&&!s->live_configuring)||s->sampling_started||s->stopped||s->prefill_chunk)
-            return error(e,LIE_INVALID,"prefill configuration must precede inference");
-        auto rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
+        const auto state=setup_state(s);
+        auto result=lie_sequence_check_prefill_setup(&state,e);
+        if(result!=LIE_OK)return result;
+        result=invalidate_preparation(s,false,e);if(result!=LIE_OK)return result;
         std::copy_n(scope,s->prefill_scope.size(),s->prefill_scope.begin());
         s->prefill_chunk=chunk;return LIE_OK;
     });
