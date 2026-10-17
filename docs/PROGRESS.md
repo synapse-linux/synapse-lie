@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 18 — E09.1 format-only cache-OFF product
+
+The [E09.1e receipt](development/validation/refactor-e09-1e-format-cache-off-2026-10-18.json)
+records a narrow Gufo access edit moved from the DS4 cache manifest into the
+base state-access manifest. The format-only Qwen provider and cache-OFF
+bench/server products build with GPU visibility masked; both `--build-info`
+commands exit 0 with matching build IDs. Selected optimized cache-OFF source
+composition and the shared sequence/decode/KV boundary remain open in E09.1.
+No model inference, GPU benchmark or PP/TG result was produced.
+
 ## October 18 — E09.1 C17 host admission boundaries
 
 The [E09.1d host receipt](development/validation/refactor-e09-1d-host-admission-2026-10-18.json)

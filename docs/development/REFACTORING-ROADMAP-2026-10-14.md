@@ -196,8 +196,9 @@ source/host slice is not original-model acceptance.
       [host receipt](validation/refactor-e09-1d-host-admission-2026-10-18.json).
   - [ ] Repair selected optimized exact-edit composition; re-enable and pass
     the disabled `qwen-q2-optimized-cache-off-source-contract`.
-  - [ ] Repair format-only product access to `Model::device_`; link both
-    cache-OFF bench/server products and record the comparison-path receipt.
+  - [x] Repair format-only product access to `Model::device_`; link both
+    cache-OFF bench/server products and record the
+    [GPU-masked product receipt](validation/refactor-e09-1e-format-cache-off-2026-10-18.json).
 - [ ] E09.2: one shared outer sequence and C17 isolated/batched decode, KV,
   sampler and **MTP session integration** (commit, rollback, cancellation and
   partial mutation). The E06 draft/proposal algorithm stays unchanged.
@@ -314,7 +315,7 @@ E06–E12 gates, before phase E handoff.
 | E08.1 — model load/ownership | [x] Closed in host scope | [Receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json): ordered open, ownership, partial lifetime and linked Qwen host products; original-model acceptance remains E11. |
 | E08.2 — model retry/close | [x] Closed in host scope | [Receipt](validation/refactor-e08-2-model-fault-retry-2026-10-18.json): partial construction, repeated/failed close, close-only retry and synthetic failed HIP drain pass normal and ASan/UBSan checks. Real-device fault evidence remains outside this host receipt. |
 | E08.V — model lifecycle acceptance | [x] Closed in host scope | [Receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json): four actual linked bench/server pairs reject a missing model before device admission; synthetic shared-core success/close and actual-source host lifetime tests pass. Original-model and real-device fault acceptance remain E11; provider `Model` stays. |
-| E09.1 — shared session/decode | [ ] **Active** | C17 [live-frontier](validation/refactor-e09-1a-live-frontier-2026-10-18.json), [setup-policy](validation/refactor-e09-1b-setup-policy-2026-10-18.json), [generation-range](validation/refactor-e09-1c-generation-range-2026-10-18.json) and [host-admission](validation/refactor-e09-1d-host-admission-2026-10-18.json) subchecks have host receipts. Complete the remaining shared sequence/decode/KV boundary, selected optimized + cache-OFF source composition, and format-only + cache-OFF product access to `Model::device_`; re-enable the explicit cache-OFF CTest and link both products before claiming the documented old ring/native comparison. |
+| E09.1 — shared session/decode | [ ] **Active** | C17 [live-frontier](validation/refactor-e09-1a-live-frontier-2026-10-18.json), [setup-policy](validation/refactor-e09-1b-setup-policy-2026-10-18.json), [generation-range](validation/refactor-e09-1c-generation-range-2026-10-18.json) and [host-admission](validation/refactor-e09-1d-host-admission-2026-10-18.json) subchecks have host receipts. [Format-only cache-OFF](validation/refactor-e09-1e-format-cache-off-2026-10-18.json) now links both bench/server products. Complete the shared sequence/decode/KV boundary and selected optimized cache-OFF composition; re-enable its explicit CTest and link both optimized products before claiming the documented old ring/native comparison. |
 | E09.2 — commit/rollback/cancel | [ ] Pending E09.1 | Preserve sampler/MTP token choice and order; close partial mutation, cancellation and output publication. |
 | E09.V — session lifecycle acceptance | [ ] Pending E09.2 | Normal/sanitizer linked evidence and receipt before retiring the reached provider `Session`. |
 | E10.1 — vision preparation/ownership | [ ] Pending E09.V | Trace original-image preparation, encoder and state across shared request/model boundaries. |

@@ -4,11 +4,6 @@
   "scope": "Complete AR/MTP/vision index retention and eager scalar/batch pooling; actual target/predictor/projector reader access. Shared C codecs and cache policy remain LIE-owned. Original-weight combined operation requires GPU qualification.",
   "edits": [
     {
-      "path": "src/models/qwen38_flash_next/engine.hpp",
-      "old": "private:\n  Model() = default;",
-      "new": "private:\n  friend class LieStateAccess;\n  Model() = default;"
-    },
-    {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "old": "#define GUFO_MODELS_QWEN38_FLASH_NEXT_KERNELS_ROCM_EXECUTOR_HPP_",
       "new": "#define GUFO_MODELS_QWEN38_FLASH_NEXT_KERNELS_ROCM_EXECUTOR_HPP_\n#define LIE_GUFO_DS4_STATE 1\n#define LIE_GUFO_DS4_MTP_STATE 1"

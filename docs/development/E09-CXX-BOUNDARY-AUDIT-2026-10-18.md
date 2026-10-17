@@ -18,8 +18,25 @@ Completed host-policy extractions: [live frontier](validation/refactor-e09-1a-li
 and [shared generation ranges](validation/refactor-e09-1c-generation-range-2026-10-18.json).
 The [remaining host-admission block](validation/refactor-e09-1d-host-admission-2026-10-18.json)
 now covers constraints, forced-token frontier and source-state eligibility.
-These are host checks only. They do not qualify model inference, cache-OFF
-products or performance.
+These are host checks only. They do not qualify model inference or performance.
+
+The [format-only cache-OFF product receipt](validation/refactor-e09-1e-format-cache-off-2026-10-18.json)
+closes that product's missing `Model::device_` friend-access defect. The
+optimized cache-OFF source/product path and all original-model checks remain
+open. Extract host control decisions from `gufo.cpp` before considering
+provider-object retirement; retain HIP numerical code and the required Gufo
+type bridge until their own qualification gates.
+
+The source tree still contains four non-HIP `.cpp` translation units:
+`gufo.cpp`, `gufo_device.cpp`, `gufo_reference_bench.cpp` and
+`grammar_xgrammar.cpp`. The other twelve `.cpp` translation units in `src`
+are GLM HIP kernel implementations. The `.hpp` files are chiefly adapter and
+HIP interfaces; their extension alone does not prove that they own host policy.
+The extraction order is host decisions in the production Gufo bridge first,
+then session/MTP and Vision ownership, and only then qualified provider
+retirement. The device, reference and grammar bridges stay narrow C++ leaves
+while their external types are required. Numerical HIP/C++ is a separate
+kernel task, not a C17 control refactor.
 
 Next serial boundaries:
 
