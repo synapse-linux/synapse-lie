@@ -19569,3 +19569,27 @@ provider source map changes only `src/models/qwen/vision/prompt.cpp` against
 its preceding resize recipe. The format-only bench reports the expected build
 ID. [Identity preparation receipt](development/validation/refactor-vision-identity-preparation-2026-10-17.json).
 The provider still owns Vision Prepare, image decode and tokenizer calls.
+
+The adapter's image-batch admission check has also moved to `src/vision.c`.
+It retains the user-message placement, UTF-8 boundary, image order and
+aggregate byte/pixel limits before the C++ bridge copies bytes. The focused
+vision CTest passes in the current optimized product and an ASan/UBSan host
+build. LeakSanitizer alone could not initialize under this test environment's
+ptrace restrictions; the recorded rerun disables leak detection while keeping
+address and undefined-behavior checks active. Both optimized and format-only
+bench/server products relink. This is an admission-owner change, not image
+inference or phase-E qualification. [Batch admission receipt](development/validation/refactor-vision-batch-admission-2026-10-17.json).
+
+The user-requested quick Q2 `corpus-walk-v2` ABBA screen on `.157` compared the
+saved historical `attention-compact-2e2d10900172` binary with the current
+phase-E bench, at physical 2K/4K/6K/8K, C1 AR, chunk 2048, TG128, zero warmups
+and one repetition per arm. The first historical control was anomalously slow
+above 2K; a fresh ABBA repetition gave prefill control/candidate means of
+1555.09/1587.91, 1375.51/1482.38, 1420.38/1493.75 and 1413.86/1481.17
+tokens/s. The two current-candidate samples at 8K were 1482.91 and 1479.43
+tokens/s. Both reviews completed, but output IDs differ from the historical
+binary at generated positions 6/4/30/22. This screen reports observed speed
+only: control drift and the older binary's different source prevent a causal
+refactoring gain or phase-end quality claim. The 100 C thermal limit did not
+trip; both windows strongly closed and externally verified empty KFD and
+unchanged models. Local ignored evidence is in `evidence/refactor-e-quickbench-20261017/`.

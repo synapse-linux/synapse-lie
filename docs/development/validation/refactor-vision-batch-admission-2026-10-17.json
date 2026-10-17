@@ -1,0 +1,47 @@
+{
+  "schema": "lie.refactor-vision-batch-admission.v1",
+  "date": "2026-10-17",
+  "phase": "E",
+  "status": "C17-batch-admission-built-not-original-model-qualified",
+  "source_sha256": {
+    "src/vision.c": "26fb8c28327f404fce141d2492f18fbabea45cb3450c8ee5a03512c5fbe5ceed",
+    "include/lie/vision.h": "4caa6db635b251c82175f97d39e0d3bba57174866c2f75c4ea9c5dccd6793285",
+    "adapters/gufo.cpp": "a75609a5947f374f2918b9e8a1f8dead323bc5b5cb493167c0eee9ce26ee24eb",
+    "tests/test_vision.c": "4199106164a75d96068d9aab0f1ed7207b5e2c26ef4eb4d95c4c604b1b3612f4"
+  },
+  "verification": {
+    "normal_vision_CTest_exit_code": 0,
+    "ASan_UBSan_vision_CTest_exit_code": 0,
+    "ASan_options": "detect_leaks=0:halt_on_error=1",
+    "UBSan_options": "halt_on_error=1",
+    "optimized_bench_server_build_exit_code": 0,
+    "format_only_bench_server_build_exit_code": 0,
+    "original_model_vision_tested": false,
+    "algorithm_changed": false
+  },
+  "preserved_failures": [
+    {
+      "step": "old product regeneration",
+      "exit_code": 1,
+      "cause": "its historical source/archive receipt refused current access.hpp",
+      "record": "evidence/refactor-e-vision-batch-20261017/old-build-drift.txt"
+    },
+    {
+      "step": "first fresh sanitizer configure",
+      "exit_code": 1,
+      "cause": "host-only fixture required LIE_C17_ROW_READER=OFF"
+    },
+    {
+      "step": "first ASan/UBSan CTest invocation",
+      "exit_code": 8,
+      "cause": "LeakSanitizer could not initialize under ptrace; address/undefined checks passed with leak detection disabled"
+    }
+  ],
+  "phase_E_complete": false,
+  "develop_merge": false,
+  "remaining": [
+    "C17 Vision Prepare, image decoder and tokenizer/template integration",
+    "Qwen/GLM Model/Session and layer-forward owner retirement",
+    "Original-model image/quality and final historical Q2 performance qualification"
+  ]
+}

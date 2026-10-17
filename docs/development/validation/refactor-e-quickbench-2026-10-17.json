@@ -1,0 +1,39 @@
+{
+  "schema": "lie.refactor-e-quickbench.v1",
+  "date": "2026-10-17",
+  "machine": ".157",
+  "measurement_contract": "corpus-walk-v2",
+  "geometry": "Qwen Q2, original saved corpus, C1 AR, 2K/4K/6K/8K physical prefixes, native context133760, chunk2048, TG128, direct corpus prefix reuse without HTTP/SSD cache, no MTP, zero warmups, one repetition per arm, ABBA",
+  "historical_reference_sha256": "f5005d005359efaa46ed782039998d3575f29a3ef1fd95422466215698a01441",
+  "current_binary_sha256": "b2b7dfe163479fa2efb219964fc964a40a4339cf2b5c25aa5483e16a6f424d75",
+  "corpus_sha256": "f53e0d80cb2d4492d24ebd63c7000c397b16ae70f9bf09b3763e5d8323ec209f",
+  "first_window": {
+    "plan_sha256": "411e820af6656c4240e984d6f9ac0f2beced0c45bed587a8dfd059cb48ef1c3a",
+    "review_sha256": "95e54c7b598915ad590b189afeefdec76157e69062894a2ccee6bf241fd17437",
+    "strong_sha256": "4f15f3427fea0be983277085766d9cc3b2f24e0d65e18fe822dd2d0a20eca238",
+    "release_sha256": "0632fa197aedd8fb9df4289786d144460e8b121e40f35e46a371473c47299795",
+    "finding": "The first historical control fell to 842/879/896 prefill tokens/s at 4K/6K/8K; excluded from the stable comparison as observed drift, not discarded from evidence."
+  },
+  "repeat_window": {
+    "plan_sha256": "4b18691f2429b65284759799e086849c16461465e33ca62d90dda054215ec24b",
+    "review_sha256": "96834e70b6b96908edd62e9fc3ea8af8e6bbd98e8472086707ecbe6e8d69ada1",
+    "strong_sha256": "fd322de039c6611714d83676fbfdf58b4a1a86432ca268022f536296659ac03f",
+    "release_sha256": "0a62d91a34d4a9172b5b3d4012c83065e4d5666140995b25516f932a448bcdce",
+    "prefill_tokens_per_second_mean": {
+      "physical_prefixes": [2048, 4096, 6144, 8192],
+      "control": [1555.09, 1375.51, 1420.38, 1413.86],
+      "current": [1587.91, 1482.38, 1493.75, 1481.17]
+    },
+    "decode_tokens_per_second_mean": {
+      "control": [27.80, 27.80, 27.78, 27.76],
+      "current": [27.97, 27.97, 28.00, 27.97]
+    },
+    "first_generated_output_difference": [6, 4, 30, 22],
+    "review_exit_code": 0,
+    "output_parity_passed": false
+  },
+  "closure": "Both windows released; two external owned-group/KFD scans empty, model metadata unchanged, no future grant.",
+  "interpretation": "The current binary is faster in this repeat, but the historical binary is a different source revision and output IDs differ. This is diagnostic speed evidence, not a causal refactoring gain or phase-E quality gate.",
+  "phase_E_complete": false,
+  "local_evidence": "evidence/refactor-e-quickbench-20261017/"
+}

@@ -68,6 +68,37 @@ static void parsers(void) {
   lie_image_dimensions d;
   assert(lie_image_inspect(&in, &d, NULL) == LIE_OK && d.width == 1 &&
          d.height == 1);
+  const lie_chat_message message = {LIE_CHAT_USER, "a\xc3\xa9", 3};
+  const lie_chat_template chat = {.messages = &message, .count = 1};
+  lie_image_input ordered[2] = {in, in};
+  ordered[0].text_offset = 1;
+  ordered[1].text_offset = 3;
+  assert(lie_vision_batch_validate(&chat, ordered, 2, NULL) == LIE_OK);
+  ordered[1].text_offset = 1; /* Equal positions retain input order. */
+  assert(lie_vision_batch_validate(&chat, ordered, 2, NULL) == LIE_OK);
+  ordered[1].text_offset = 0;
+  assert(lie_vision_batch_validate(&chat, ordered, 2, NULL) == LIE_INVALID);
+  ordered[1].text_offset = 2; /* Inside a UTF-8 code point. */
+  assert(lie_vision_batch_validate(&chat, ordered, 2, NULL) == LIE_INVALID);
+  ordered[1].text_offset = 3;
+  ordered[1].message_index = 1;
+  assert(lie_vision_batch_validate(&chat, ordered, 2, NULL) == LIE_INVALID);
+  ordered[1].message_index = 0;
+  lie_chat_message assistant = {LIE_CHAT_ASSISTANT, "a\xc3\xa9", 3};
+  lie_chat_template wrong_role = {.messages = &assistant, .count = 1};
+  assert(lie_vision_batch_validate(&wrong_role, ordered, 2, NULL) == LIE_INVALID);
+  assert(lie_vision_batch_validate(&chat, ordered, 2, NULL) == LIE_OK);
+  unsigned char *large = calloc(1, 4u * 1024u * 1024u + 1u);
+  assert(large);
+  memcpy(large, p, n);
+  lie_image_input large_images[2] = {in, in};
+  for (size_t i = 0; i < 2; ++i) {
+    large_images[i].data = large;
+    large_images[i].bytes = 4u * 1024u * 1024u + 1u;
+  }
+  assert(lie_vision_batch_validate(&chat, large_images, 2, NULL) ==
+         LIE_RESOURCE_LIMIT);
+  free(large);
   for (size_t k = 0; k < 33; ++k) {
     in.bytes = k;
     assert(lie_image_inspect(&in, &d, NULL) == LIE_INVALID);

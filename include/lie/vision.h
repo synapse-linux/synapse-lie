@@ -27,6 +27,12 @@ typedef struct {
  */
 lie_status lie_image_inspect(const lie_image_input *, lie_image_dimensions *,
                              lie_error *);
+/* Admission for one ordered image batch. The rendered/model path may borrow
+ * the inputs only after this check; no image bytes or message text are copied.
+ * The same placement and aggregate limits apply to bench and server. */
+lie_status lie_vision_batch_validate(const lie_chat_template *,
+                                     const lie_image_input *, size_t,
+                                     lie_error *);
 /* Host-only base64 data URL conversion, no network/filesystem authority.
  * Output is malloc-owned on success and unchanged on refusal. */
 lie_status lie_image_data_url(const char *, size_t, unsigned char **, size_t *,

@@ -1601,15 +1601,9 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
         if(!unchanged())return error(e,LIE_INVALID,"loaded model/projector files changed before image preparation");
         try{
             auto chat=lie_gufo::translate_chat(*input);if(!chat)return error(e,LIE_INVALID,"invalid vision chat template");
-            uint64_t pixels=0,bytes=0;
-            for(size_t i=0;i<n;++i){const auto &v=images[i];lie_image_dimensions dims{};
-                if(v.message_index>=input->count||input->messages[v.message_index].role!=LIE_CHAT_USER||
-                   v.text_offset>input->messages[v.message_index].bytes||
-                   (v.text_offset<input->messages[v.message_index].bytes&&(static_cast<unsigned char>(input->messages[v.message_index].content[v.text_offset])&0xc0)==0x80)||
-                   lie_image_inspect(&v,&dims,e)!=LIE_OK)return error(e,LIE_INVALID,"invalid image placement/header");
-                if(i&&(v.message_index<images[i-1].message_index||(v.message_index==images[i-1].message_index&&v.text_offset<images[i-1].text_offset)))return error(e,LIE_INVALID,"unordered image placement");
-                pixels+=static_cast<uint64_t>(dims.width)*dims.height;bytes+=v.bytes;
-                if(pixels>LIE_VISION_MAX_PIXELS||bytes>LIE_VISION_MAX_BYTES)return error(e,LIE_RESOURCE_LIMIT,"vision input budget exceeded");
+            auto validation=lie_vision_batch_validate(input,images,n,e);
+            if(validation!=LIE_OK)return validation;
+            for(size_t i=0;i<n;++i){const auto &v=images[i];
                 auto owned=std::make_shared<const std::vector<uint8_t>>(v.data,v.data+v.bytes);
                 chat->messages[v.message_index].images.push_back({v.text_offset,std::move(owned)});
             }

@@ -1208,6 +1208,10 @@ focused checks, original-model qualification and merge status remain distinct.
   [Identity receipt](validation/refactor-vision-identity-preparation-2026-10-17.json).
   This does not yet
   retire the C++ Vision Prepare object or its tokenizer/decode calls.
+  Shared C17 vision admission now checks image placement, UTF-8 boundaries,
+  order and aggregate budgets before the adapter copies bytes. Focused CTest,
+  ASan/UBSan and both Qwen bench/server product links pass. Vision Prepare,
+  image decode and tokenizer/template binding remain open under6.3.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-decode
   ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.

@@ -855,6 +855,9 @@ bicubic coefficients and pixels. C17 also owns the cumulative image-prefix
 SHA-256 byte stream used by the vision cache. The C++ image decoder, chat
 rendering and tokenizer still belong to the transitional vision preparation
 path; pixel and hash parity tests do not qualify image inference.
+Image batch placement, UTF-8 boundaries, ordering and aggregate budgets are
+validated in the shared C17 vision input layer before the Qwen adapter copies
+image bytes. The decoder and complete prepared-prompt owner remain open.
 
 Selected vision projection/attention calls also use C17 matrix policy and plan
 lifetime. The former owning Gufo Lt planner is no longer linked into this Qwen
