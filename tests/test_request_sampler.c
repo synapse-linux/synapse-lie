@@ -5,6 +5,71 @@
 #include <math.h>
 #include <stdio.h>
 
+typedef struct {
+  const uint8_t *mask;
+  size_t count, calls;
+  bool fail, pending;
+  uint32_t token;
+} sample_mask_fixture;
+static bool sample_mask(void *context, bool pending, uint32_t token,
+                        const uint8_t **mask, size_t *count) {
+  sample_mask_fixture *f = context;
+  ++f->calls; f->pending = pending; f->token = token;
+  if (f->fail) return false;
+  *mask = f->mask; *count = f->count;
+  return true;
+}
+static void sample_cycle_cases(void) {
+  lie_sampling_policy policy;
+  lie_sampling_policy_init(&policy);
+  lie_request_sampler *state = NULL;
+  assert(lie_request_sampler_create(&policy, NULL, 0, NULL, 0,
+      NULL, NULL, NULL, 0, 93, &state).domain == LIE_REQUEST_SAMPLER_OK);
+  const float logits[] = {3, 1, 2};
+  lie_sampling_probability entries[3];
+  lie_sampling_workspace workspace = {entries, 3, NULL, NULL};
+  const uint8_t mask[] = {1, 0, 1};
+  sample_mask_fixture f = {.mask = mask, .count = 3};
+  uint32_t token = UINT32_MAX;
+  assert(lie_request_sampler_sample_cycle(state, logits, 0, NULL, 0,
+      sample_mask, &f, &workspace, &token).domain == LIE_REQUEST_SAMPLER_EMPTY_ROW);
+  assert(!f.calls);
+  if (SIZE_MAX > UINT32_MAX)
+    assert(lie_request_sampler_sample_cycle(state, logits,
+        (size_t)UINT32_MAX + 1, NULL, 0, sample_mask, &f,
+        &workspace, &token).domain == LIE_REQUEST_SAMPLER_VOCAB_RANGE);
+  assert(!f.calls);
+  assert(lie_sampling_draw_defer(lie_request_sampler_draw(state), 3));
+  assert(lie_request_sampler_sample_cycle(state, logits, 3, NULL, 0,
+      sample_mask, &f, &workspace, &token).domain ==
+      LIE_REQUEST_SAMPLER_PENDING_RANGE);
+  assert(!f.calls && lie_request_sampler_draw(state)->has_pending);
+  lie_sampling_draw_clear_pending(lie_request_sampler_draw(state));
+  assert(lie_sampling_draw_defer(lie_request_sampler_draw(state), 2));
+  f.fail = true;
+  assert(lie_request_sampler_sample_cycle(state, logits, 3, NULL, 0,
+      sample_mask, &f, &workspace, &token).domain ==
+      LIE_REQUEST_SAMPLER_MASK_LEAF);
+  assert(f.calls == 1 && f.pending && f.token == 2 &&
+      lie_request_sampler_draw(state)->has_pending);
+  f.fail = false;
+  const uint64_t rng = lie_request_sampler_draw(state)->rng;
+  assert(lie_request_sampler_sample_cycle(state, logits, 3, NULL, 0,
+      sample_mask, &f, &workspace, &token).domain == LIE_REQUEST_SAMPLER_OK);
+  assert(token == 2 && !lie_request_sampler_draw(state)->has_pending &&
+      lie_request_sampler_draw(state)->rng == rng);
+  f.count = 2;
+  assert(lie_request_sampler_sample_cycle(state, logits, 3, NULL, 0,
+      sample_mask, &f, &workspace, &token).domain ==
+      LIE_REQUEST_SAMPLER_MASK_VOCAB);
+  assert(!f.pending && lie_request_sampler_draw(state)->rng == rng);
+  f.count = 3;
+  assert(lie_request_sampler_sample_cycle(state, logits, 3, NULL, 0,
+      sample_mask, &f, &workspace, &token).domain == LIE_REQUEST_SAMPLER_OK);
+  assert(token == 0 && lie_request_sampler_draw(state)->rng == rng);
+  lie_request_sampler_destroy(state);
+}
+
 static void grammar_fixture(lie_grammar_program **program,
                             lie_grammar_vocabulary **vocabulary) {
   const lie_grammar_range rules[] = {{0, 1}}, sequences[] = {{0, 1}};
@@ -28,6 +93,7 @@ static void grammar_fixture(lie_grammar_program **program,
   assert(lie_vocabulary_create(&vocab, vocabulary) == LIE_GRAMMAR_OK);
 }
 int main(void) {
+  sample_cycle_cases();
   lie_sampling_policy policy;
   lie_sampling_policy_init(&policy);
   policy.repeat_last_n = 4;

@@ -1,0 +1,18 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Move the reached full-row Qwen sampling decision order to C17, borrowing only the immutable provider grammar mask lookup and preserving the numerical draw.",
+  "edits": [
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "#include <cmath>\n",
+      "new": "#include <cmath>\n#include <exception>\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "TokenId SamplerState::Sample(std::span<const float> logits) {\n#if LIE_C17_SAMPLING\n  config_.Validate();\n  if (logits.empty())\n    throw std::invalid_argument(\"cannot sample an empty logit distribution\");\n  if (logits.size() >\n      static_cast<std::size_t>(std::numeric_limits<TokenId>::max()))\n    throw std::invalid_argument(\"logit distribution exceeds token ID range\");\n  TokenId pending_token{};\n  const bool has_pending = lie_sampling_draw_peek(state_.draw(), &pending_token);\n  if (has_pending && pending_token >= logits.size())\n    throw std::invalid_argument(\"pending sample exceeds vocabulary\");\n  std::shared_ptr<const std::vector<std::uint8_t>> mask;\n  if (config_.constraint) {\n    mask = config_.constraint->Allowed(state_.grammar());\n    if (has_pending) (void)mask->at(pending_token);\n    else if (mask->size() != logits.size())\n      throw std::invalid_argument(\"JSON constraint vocabulary differs from logits\");\n  }\n  return state_.sample(logits, std::span<const float>(config_.logit_bias),\n                       mask ? std::span<const std::uint8_t>(*mask)\n                            : std::span<const std::uint8_t>{});\n",
+      "new": "TokenId SamplerState::Sample(std::span<const float> logits) {\n#if LIE_C17_SAMPLING\n  config_.Validate();\n  struct MaskLoan {\n    const SamplerState* owner;\n    std::shared_ptr<const std::vector<std::uint8_t>> mask;\n    std::exception_ptr exception;\n  } loan{this, {}, {}};\n  lie_request_sampler_mask_leaf mask_leaf = nullptr;\n  if (config_.constraint) {\n    mask_leaf = +[](void* context, bool has_pending, std::uint32_t pending,\n                    const std::uint8_t** allowed, std::size_t* count) -> bool {\n      auto& loan = *static_cast<MaskLoan*>(context);\n      try {\n        loan.mask = loan.owner->SamplingObservationAllowed();\n        if (has_pending) (void)loan.mask->at(pending);\n        *allowed = loan.mask->data();\n        *count = loan.mask->size();\n        return true;\n      } catch (...) {\n        loan.exception = std::current_exception();\n        return false;\n      }\n    };\n  }\n  TokenId token{};\n  const auto result = state_.sampleCycle(logits,\n      std::span<const float>(config_.logit_bias), mask_leaf, &loan, &token);\n  if (loan.exception) std::rethrow_exception(loan.exception);\n  lie_gufo::request_sampler_check(result);\n  return token;\n"
+    }
+  ]
+}

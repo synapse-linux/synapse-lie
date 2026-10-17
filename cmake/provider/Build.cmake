@@ -203,7 +203,8 @@ foreach(name IN ITEMS src/dry.c include/lie/dry.h src/penalties.c include/lie/pe
   string(JSON owned_sampling SET "${owned_sampling}" "${name}" "\"${hash}\"")
 endforeach()
 foreach(name IN ITEMS src/request_sampler.c include/lie/request_sampler.h
-    adapters/gufo_request_sampler.hpp adapters/gufo-state/request-sampler-edits.json)
+    adapters/gufo_request_sampler.hpp adapters/gufo-state/request-sampler-edits.json
+    adapters/gufo-state/qwen-sample-cycle-owned-edits.json)
   file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
   string(JSON owned_sampling SET "${owned_sampling}" "${name}" "\"${hash}\"")
 endforeach()

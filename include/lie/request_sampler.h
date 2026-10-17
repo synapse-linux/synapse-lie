@@ -20,7 +20,11 @@ typedef enum {
   LIE_REQUEST_SAMPLER_RESOURCE,
   LIE_REQUEST_SAMPLER_SAMPLE,
   LIE_REQUEST_SAMPLER_PENDING_RANGE,
-  LIE_REQUEST_SAMPLER_PENDING_CONSTRAINT
+  LIE_REQUEST_SAMPLER_PENDING_CONSTRAINT,
+  LIE_REQUEST_SAMPLER_EMPTY_ROW,
+  LIE_REQUEST_SAMPLER_VOCAB_RANGE,
+  LIE_REQUEST_SAMPLER_MASK_VOCAB,
+  LIE_REQUEST_SAMPLER_MASK_LEAF
 } lie_request_sampler_domain;
 typedef struct {
   lie_request_sampler_domain domain;
@@ -72,6 +76,19 @@ lie_request_sampler_result lie_request_sampler_sample(
     lie_request_sampler *, const float *logits, size_t count,
     const float *bias, size_t bias_count,
     const uint8_t *allowed, size_t allowed_count,
+    lie_sampling_workspace *, uint32_t *token);
+/* Complete selected full-row decision order. The immutable grammar mask is
+ * borrowed from one nonthrowing provider callback only after row and pending
+ * range checks. For a pending token the callback also performs its original
+ * checked mask lookup before C17 consumes the deferred draw. The returned
+ * mask remains readable until this call returns. A failed callback preserves
+ * the draw state; the provider projects its retained exception afterward. */
+typedef bool (*lie_request_sampler_mask_leaf)(void *, bool has_pending,
+    uint32_t pending_token, const uint8_t **allowed, size_t *allowed_count);
+lie_request_sampler_result lie_request_sampler_sample_cycle(
+    lie_request_sampler *, const float *logits, size_t count,
+    const float *bias, size_t bias_count,
+    lie_request_sampler_mask_leaf, void *mask_context,
     lie_sampling_workspace *, uint32_t *token);
 /* Verify a prevalidated MTP proposal against a borrowed target distribution.
  * The request owner supplies its RNG to the existing C17 numerical verifier.

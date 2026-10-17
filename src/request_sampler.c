@@ -264,6 +264,30 @@ lie_request_sampler_result lie_request_sampler_sample(
   rc = lie_sampling_draw(workspace->entries, length, &s->draw.rng, token);
   return rc == LIE_SAMPLING_OK ? ok() : fail(LIE_REQUEST_SAMPLER_SAMPLE, rc);
 }
+lie_request_sampler_result lie_request_sampler_sample_cycle(
+    lie_request_sampler *s, const float *logits, size_t count,
+    const float *bias, size_t bias_count,
+    lie_request_sampler_mask_leaf mask, void *mask_context,
+    lie_sampling_workspace *workspace, uint32_t *token) {
+  if (!s || !token) return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  if (!count) return fail(LIE_REQUEST_SAMPLER_EMPTY_ROW, 0);
+  if (count > UINT32_MAX) return fail(LIE_REQUEST_SAMPLER_VOCAB_RANGE, 0);
+  if (!logits) return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  uint32_t pending = 0;
+  const bool has_pending = lie_sampling_draw_peek(&s->draw, &pending);
+  if (has_pending && pending >= count)
+    return fail(LIE_REQUEST_SAMPLER_PENDING_RANGE, 0);
+  const uint8_t *allowed = NULL;
+  size_t allowed_count = 0;
+  if (mask) {
+    if (!mask(mask_context, has_pending, pending, &allowed, &allowed_count))
+      return fail(LIE_REQUEST_SAMPLER_MASK_LEAF, 0);
+    if (!has_pending && allowed_count != count)
+      return fail(LIE_REQUEST_SAMPLER_MASK_VOCAB, 0);
+  }
+  return lie_request_sampler_sample(s, logits, count, bias, bias_count,
+      allowed, allowed_count, workspace, token);
+}
 lie_request_sampler_result lie_request_sampler_verify_proposal(
     lie_request_sampler *s, const lie_sampling_probability *target,
     size_t target_count, size_t vocabulary,

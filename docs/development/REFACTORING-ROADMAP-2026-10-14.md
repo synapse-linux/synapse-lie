@@ -932,6 +932,14 @@ focused checks, original-model qualification and merge status remain distinct.
   and residual methods and Session commit/rollback remain open. The OFF path
   remains an oracle. This source transfer does not by itself qualify output
   parity or performance.
+  The next bounded block closes the selected full-row decision order in C17:
+  empty/vocabulary and deferred-token checks precede the borrowed immutable
+  provider mask; mask-size validation precedes the unchanged draw. Provider
+  exceptions and deferred RNG state retain their original behavior. Normal,
+  ASan/UBSan, source-bound HIP and linked bench/server checks pass. Compact and
+  ranked distributions, residual paths, Session commit/rollback and
+  original-model qualification still block full 6.1 retirement. See the
+  [sample-cycle receipt](validation/refactor-qwen-sample-cycle-2026-10-17.json).
   The reached MTP proposal verifier now borrows the same C17 request RNG instead
   of asking the provider for its mutable RNG pointer. The target distribution,
   existing C17 acceptance/residual arithmetic and error order are unchanged;

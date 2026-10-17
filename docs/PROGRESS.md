@@ -2,6 +2,21 @@
 
 # Development progress
 
+## October 17 — selected Qwen full-row sampling decision cycle in C17
+
+The selected `SamplerState::Sample` now delegates the full-row decision order
+to its C17 request owner: empty/vocabulary checks, deferred-token range,
+constraint-mask request, vocabulary agreement and the existing numerical draw.
+The provider lends the immutable grammar mask for the duration of the call and
+projects the same exceptions. It keeps constraint lookup and temporary
+probability storage; compact/ranked and residual distribution operations and
+Session commit/rollback remain open. Focused C17 tests pass normally and under
+ASan/UBSan, the pinned HIP provider builds, and linked bench/server and the
+selected provider sampler tests pass with GPU visibility masked. The first
+product configure found a stale owned-file inventory count; the count was
+corrected and the successful configure rerun. No original-model inference or
+performance comparison ran. [Validation receipt](development/validation/refactor-qwen-sample-cycle-2026-10-17.json).
+
 ## October 17 — C17 Qwen pending MTP proposal storage
 
 The selected Qwen pending decode now allocates, grows and releases the bounded

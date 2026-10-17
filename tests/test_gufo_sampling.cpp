@@ -30,13 +30,19 @@ int main() {
   // A speculative residual draw must survive a failed vocabulary check and
   // remain independent across copied request states.
   SamplerState deferred;
+  bool empty_row = false;
+  try { (void)deferred.Sample({}); }
+  catch (const std::invalid_argument& e) {
+    empty_row = std::string(e.what()) == "cannot sample an empty logit distribution";
+  }
+  assert(empty_row);
   deferred.DeferSample(2);
   const float short_row[] = {0, 1};
   bool rejected = false;
   try {
     (void)deferred.Sample(short_row);
-  } catch (const std::invalid_argument&) {
-    rejected = true;
+  } catch (const std::invalid_argument& e) {
+    rejected = std::string(e.what()) == "pending sample exceeds vocabulary";
   }
   assert(rejected && deferred.SaveDrawState().pending == 2);
   SamplerState tentative = deferred;
@@ -109,12 +115,23 @@ int main() {
   const auto constrained_expected = constrained.Distribution(report_row).Sample(&constrained_rng);
   assert(constrained.Sample(report_row) == constrained_expected &&
          constrained.rng_state() == constrained_rng);
+  const auto after_draw = constrained.rng_state();
+  bool mask_size_mismatch = false;
+  try { (void)constrained.Sample(std::span(report_row).first(7)); }
+  catch (const std::invalid_argument& e) {
+    mask_size_mismatch = std::string(e.what()) ==
+        "JSON constraint vocabulary differs from logits";
+  }
+  assert(mask_size_mismatch && constrained.rng_state() == after_draw);
   auto blocked_draw = constrained;
   blocked_draw.DeferSample(5);
   const auto blocked_rng = blocked_draw.rng_state();
   bool blocked_by_mask = false;
   try { (void)blocked_draw.Sample(report_row); }
-  catch (const std::runtime_error&) { blocked_by_mask = true; }
+  catch (const std::runtime_error& e) {
+    blocked_by_mask = std::string(e.what()) ==
+        "pending sample violates JSON constraint";
+  }
   assert(blocked_by_mask && blocked_draw.SaveDrawState().pending == 5 &&
          blocked_draw.rng_state() == blocked_rng);
   auto speculative = constrained;

@@ -32,6 +32,14 @@ inline void request_sampler_check(lie_request_sampler_result result) {
     throw std::invalid_argument("pending sample exceeds vocabulary");
   case LIE_REQUEST_SAMPLER_PENDING_CONSTRAINT:
     throw std::runtime_error("pending sample violates JSON constraint");
+  case LIE_REQUEST_SAMPLER_EMPTY_ROW:
+    throw std::invalid_argument("cannot sample an empty logit distribution");
+  case LIE_REQUEST_SAMPLER_VOCAB_RANGE:
+    throw std::invalid_argument("logit distribution exceeds token ID range");
+  case LIE_REQUEST_SAMPLER_MASK_VOCAB:
+    throw std::invalid_argument("JSON constraint vocabulary differs from logits");
+  case LIE_REQUEST_SAMPLER_MASK_LEAF:
+    throw std::logic_error("sampling mask callback failed without an exception");
   case LIE_REQUEST_SAMPLER_INVALID:
     throw std::invalid_argument("invalid C17 request sampler state");
   }
@@ -108,6 +116,14 @@ public:
         allowed.empty() ? nullptr : allowed.data(), allowed.size(),
         &workspace, &token));
     return token;
+  }
+  lie_request_sampler_result sampleCycle(std::span<const float> logits,
+      std::span<const float> bias, lie_request_sampler_mask_leaf mask,
+      void *mask_context, uint32_t *token) {
+    ProbabilityStorage entries;
+    auto workspace = entries.workspace();
+    return lie_request_sampler_sample_cycle(state_, logits.data(), logits.size(),
+        bias.data(), bias.size(), mask, mask_context, &workspace, token);
   }
   std::pair<uint32_t, bool> verifyProposal(
       std::span<const lie_sampling_probability> target, size_t vocabulary,

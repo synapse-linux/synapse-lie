@@ -14,7 +14,7 @@ The audit distinguishes a C17 policy call from retirement of its C++ caller.
 | Gate | Already owned by C17 | Still executed or owned by C++ | Exit evidence needed |
 | --- | --- | --- | --- |
 | 5a.2 numerical leaves | Selected launch plans, several owned HIP bodies, resource and graph contracts | Remaining reached routes and deferred original-versus-owned bit/tail/graph checks described in the roadmap | Exact operator and model witnesses for each reached route; no algorithm or precision change |
-| 6.1 sampling | Dense distribution, scalar request policy, one selected C17 request owner for history/DRY/grammar/draw, reporting-logit adjustment and full-row `Sample` dispatch | `SamplingConfig` still holds immutable provider constraint, DRY and bias loans. Provider `SamplerState` still owns mask lookup/report buffer, exposes distribution/residual APIs and is called directly by `Session::PrepareDecode`/`FinishDecode`. | Full supported sampling, grammar, tool, RNG/history and MTP residual parity before retiring the facade; keep unsupported modes explicit |
+| 6.1 sampling | Dense distribution, scalar request policy, one selected C17 request owner for history/DRY/grammar/draw, reporting-logit adjustment and the full-row `Sample` decision order | `SamplingConfig` still holds immutable provider constraint, DRY and bias loans. Provider `SamplerState` still lends mask lookup/report buffer, exposes compact/ranked distribution and residual APIs and is called directly by `Session::PrepareDecode`/`FinishDecode`. | Full supported sampling, grammar, tool, RNG/history and MTP residual parity before retiring the facade; keep unsupported modes explicit |
 | 6.2 model construction and lifetime | Model-root loans, close/retry policy, reader/catalog and several resource slots | `Model::LieLoad`, `Model::LieCreateSession` and `LieClose` still execute; device model, executor and their dependent graphs remain C++ objects. The slot owns their lifetime but does not retire their methods. | Partial-load, failed-close retry, device fault and original-model load/unload parity, then removal of selected `Model` object |
 | 6.2 session and decode | Host token/logit storage; Reset/Sync/Evaluate sequencing; decode valid/invalid transition; batch admission/result policy; MTP length, batch width and head/body round order; selected `PrepareDecode` and `FinishDecode` decision/rollback/commit order; MTP replay, pending-chain and proposal-record storage, and batch-Evaluate host publication | `Session::PrepareDecode` and `FinishDecode` still provide borrowed numerical/sampler/device leaves. `DraftCatchUp`, `DecodeBatchImpl`, `EvaluateBatchImpl` and the `PendingDecode` C++ sampler/candidate-logit sidecar still select the live forward cycle. `Executor::Forward`, rollback, MTP head/body and snapshot device work remain numerical leaves. | Move the remaining isolated/batched decode control to a C17 owner with borrowed numerical/sampler callbacks; verify cancellation, partial mutation, EOS, all output IDs, sampled residual RNG and MTP graphs before retiring `Session` |
 | 6.3 Vision and state | Selected rendered Vision preparation, prompt tokens/grids/RGB8/identities, session layout, host snapshot header and immutable blob | Provider `Prompt` wrapper and device injection remain; standalone/format-only preparation is separate. GPU snapshot payload producer and restore order remain C++. | Original-image and snapshot restore/rebind/fault parity; remove the selected wrapper only after the encoder has a narrow borrowed C interface |
@@ -65,12 +65,12 @@ the pinned provider build and linked bench/server checks pass. The draft
 sampler, candidate logits, active forward and original-model parity remain
 outside this storage block.
 
-The remaining sampling boundary is the **selected sampling decision cycle**.
-The mutable request state, reporting-logit adjustment and full-row sample
-dispatch are now grouped in C17, but the provider still selects the report
-mask and calls the distribution and residual operations while Session chooses
-when to commit or roll back. Preserve mask lookup, draw order, errors and
-outputs while transferring those decisions. After that, transfer the entire
+The selected full-row `Sample` decision cycle is now grouped in C17: it
+orders row/range checks, deferred-token checks, mask request and vocabulary
+agreement before using the existing draw. The provider lends immutable mask
+data and still exposes compact/ranked distribution and residual operations;
+Session chooses when to commit or roll back. Preserve mask lookup, draw order,
+errors and outputs while transferring those remaining decisions. Then transfer the entire
 isolated and batched decode cycle; its numerical executor calls can remain
 borrowed HIP leaves while C17 owns decisions and error publication. The outer
 `Model`/`Session` source and product dependency can retire only after those
@@ -112,6 +112,15 @@ tokens are validated before numerical work, greedy uses the existing C17
 reduction, and random sampling uses the existing C17 distribution and draw.
 Compact/residual sampling and the Session commit/rollback cycle remain outside
 this slice; there is no original-model or GPU claim.
+
+The subsequent bounded block moves the reached full-row decision order into
+the same C17 request owner. It checks empty and oversized rows and a deferred
+token before asking the provider to lend an immutable constraint mask. A
+provider exception is preserved before any draw-state mutation; C17 then
+checks mask size and executes the existing numerical path. Focused host and
+ASan/UBSan checks, the source-bound HIP build and linked bench/server pass.
+Compact/ranked distributions, residual sampling and the Session commit/rollback
+cycle remain outside this block. No original-model or PP/TG claim is made.
 
 The reached MTP proposal-verification draw next uses the same request owner's
 RNG. The existing C17 verifier still decides acceptance and residual correction;
