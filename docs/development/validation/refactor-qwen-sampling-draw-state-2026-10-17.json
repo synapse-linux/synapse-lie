@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No original-weight or GPU inference",
+    "No numerical, fault or throughput qualification",
+    "SamplerState, Model and Session remain transitional; phase E open",
+    "Leak detection not claimed under sandbox ptrace"
+  ],
+  "implementation": "Selected SamplerState borrows C17 lie_sampling_draw_state for RNG and pending correction. Existing vocabulary/grammar validation order and OFF fallback are preserved; SamplingConfig, constraint and full sampler policy remain transitional.",
+  "preserved_failures": [
+    {
+      "exit_code": 1,
+      "log": "evidence/ref-e-sampling-draw-r156-20261017/product-configure.log",
+      "reason": "reference benchmark default ON required a separate OFF provider; reconfigure explicitly disabled this unused target and passed",
+      "stage": "first selected product configure"
+    }
+  ],
+  "product": {
+    "bench_sha256": "ee08f0f512fe3eb31490065cb6f1ca2e4748dde5a7a6b221973077e97515fe6e",
+    "build": "build/ref-e-sampling-draw-product-r156-20261017",
+    "gpu_masked_build_info": "bench exit0; server exit0",
+    "server_sha256": "58cd075358d73f59b3790df1b370ee71751403afc28248f19cee71c57b408018"
+  },
+  "provider": {
+    "off_label": "ref-e-sampling-draw-off-r157-20261017",
+    "off_receipt": "build/ref-e-sampling-draw-off-r157-20261017/BUILD-RECEIPT.json",
+    "off_receipt_sha256": "c7d927417d66163c6333b5cac437a5df374cf1441d3e63bc4a97e386af1574ea",
+    "selected_label": "ref-e-sampling-draw-r156-20261017",
+    "selected_receipt": "build/ref-e-sampling-draw-r156-20261017/BUILD-RECEIPT.json",
+    "selected_receipt_sha256": "2be0f131cc3446b1c1206d574eec4365b00f70111553d754c361f3c6c316cbcc",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected Qwen RNG and deferred residual draw state",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "adapters/gufo-state/sampling-draw-state-edits.json": "bf5e759cfdbcb84ec020cb570220a3599f0359ef131c615cca5f7ecb24ff59e4",
+    "cmake/provider/Source.cmake": "23b8c76485b3becefdbdf24d82846f62e7db6c6cab356b20c038a1e828b6870a",
+    "docs/development/PHASE-E-ACTIVE-BOUNDARIES-2026-10-17.md": "4083d99a188a457fe363e5f313ff4258651d60c3e9a14640113973dc9b73192f",
+    "docs/reference/ABI.md": "16d60fa8fabca1a776bf090a2f70fccdfaea37922e2a9c198c7b1f093d373221",
+    "docs/reference/STATE.md": "a193943f03ba907cfc4b9863609be8eb7814578172e8c627c6e0db5ae9d64f23",
+    "include/lie/sampling.h": "9bfe0565a733f1684e02d42012c004c47da01d82abcf45515e025a5bbbaabfea",
+    "src/sampling.c": "b44d4b39cd47da6f32a711319c0aa3cbf7d24dce505028320d4a8a101feadd6d",
+    "tests/test_gufo_sampling.cpp": "95632115a4fa40d704d898fa8ebb99c624e42d366066e4613bf38cf71cd07c62",
+    "tests/test_sampling.c": "647347f84e6ad78929a7f36e52b065faad26deaa604c44be5fa1b0664428a55b"
+  },
+  "validation": {
+    "asan_ubsan": "selected C++ integration 1/1 exit0; standalone C17 draw state 1/1 exit0; ASAN_OPTIONS=detect_leaks=0, UBSAN_OPTIONS=halt_on_error=1",
+    "evidence_sha256": {
+      "evidence/ref-e-sampling-draw-r156-20261017/asan-c-ctest.log": "8ece9f16cd51e04df5c316621bd17ccb834ab9d940aebc7f65bb9e8d211d6277",
+      "evidence/ref-e-sampling-draw-r156-20261017/asan-ctest.log": "97fa6d6666a5755ee1ac3e7a5497ffb3daf44cf18a51baa564b1c4fc86f1437c",
+      "evidence/ref-e-sampling-draw-r156-20261017/bench-build-info.json": "a322304eca1320e918c1bb97a55d8441e47a844cbeffadd1820f0083bf85c7ed",
+      "evidence/ref-e-sampling-draw-r156-20261017/focused-ctest.log": "9f46309c7fccac06b807a467c8f12c411e3c933a465a4f783afc972b6dad4efe",
+      "evidence/ref-e-sampling-draw-r156-20261017/gufo-test-rebuild.log": "82a62a2ceeaee1011ad501fb33998b9949660572444cff2aa7a5625965834d0b",
+      "evidence/ref-e-sampling-draw-r156-20261017/product-build.log": "314b6153638f918c119f01a8d6d180bd25855f236d358dfc7aa8e54cf7ec1783",
+      "evidence/ref-e-sampling-draw-r156-20261017/product-configure-retry.log": "67f8be08103431626d56fb4885e1ac77b93cb31a31041194206f5338d77d6418",
+      "evidence/ref-e-sampling-draw-r156-20261017/product-configure.log": "66c7588c41a1afed71b8da4662b7d243248d91161e7cc44d759a35b0ac355de2",
+      "evidence/ref-e-sampling-draw-r156-20261017/server-build-info.json": "310f35a4134380e152974c5d28d716cf6c7babff5b2ba160faf5dd114d0ecec2"
+    },
+    "focused_ctest": "2/2 exit0: C17 draw state and Gufo selected sampler integration",
+    "git_diff_check": "exit0",
+    "selected_and_off_provider": "both source-bound builds exit0; no inference execution"
+  }
+}

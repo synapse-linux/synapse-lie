@@ -467,6 +467,12 @@ providers together; old generation/request structures are refused before their
 new fields are accessed. The DS4KVC wire format and numerical KV identity are
 unchanged.
 
+The selected Qwen adapter now borrows `lie_sampling_draw_state` for its RNG word
+and deferred token. This adds C17 draw-state functions and storage without
+changing the existing dense sampler options layout, its ABI 2 version, the
+request ABI or a persisted KV format. The provider's `SamplerState` API and
+unsupported-mode behavior remain transitional.
+
 `lie/penalties.h` owns fixed-size options and inline breaker strings. `set` bits
 select overrides; an all-zero object inherits neutral defaults. Initialize a
 policy before setting it. Admission snapshots policy, resolves request overrides

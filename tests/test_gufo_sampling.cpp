@@ -4,8 +4,31 @@
 #include "src/core/sampling.hpp"
 #include <cassert>
 #include <cmath>
+#include <stdexcept>
 int main() {
   using namespace gufo::sampling;
+  // A speculative residual draw must survive a failed vocabulary check and
+  // remain independent across copied request states.
+  SamplerState deferred;
+  deferred.DeferSample(2);
+  const float short_row[] = {0, 1};
+  bool rejected = false;
+  try {
+    (void)deferred.Sample(short_row);
+  } catch (const std::invalid_argument&) {
+    rejected = true;
+  }
+  assert(rejected && deferred.SaveDrawState().pending == 2);
+  SamplerState tentative = deferred;
+  const float full_row[] = {0, 1, 2};
+  assert(tentative.Sample(full_row) == 2);
+  assert(!tentative.SaveDrawState().pending);
+  assert(deferred.SaveDrawState().pending == 2);
+  tentative.CopyDrawStateFrom(deferred);
+  assert(tentative.Sample(full_row) == 2);
+  deferred.ResetHistory({});
+  assert(!deferred.SaveDrawState().pending);
+
   SamplingConfig config;
   config.logit_bias = {10, -10, 0};
   SamplerState sampler(config);

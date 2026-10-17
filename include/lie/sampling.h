@@ -4,6 +4,7 @@
 #define LIE_SAMPLING_H
 #include "lie/dry.h"
 #include "lie/executor.h"
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #ifdef __cplusplus
@@ -45,6 +46,21 @@ typedef struct {
   double temperature, top_p;
   uint32_t top_k;
 } lie_sampling;
+/* Request-owned draw state. A deferred residual token is consumed only after
+ * vocabulary and grammar checks; failed checks leave it pending. Numerical
+ * distribution helpers may borrow &rng, but may not retain that pointer. */
+typedef struct {
+  uint64_t rng;
+  uint32_t pending;
+  bool has_pending;
+} lie_sampling_draw_state;
+void lie_sampling_draw_init(lie_sampling_draw_state *, uint64_t);
+void lie_sampling_draw_copy(lie_sampling_draw_state *,
+                            const lie_sampling_draw_state *);
+void lie_sampling_draw_set_rng(lie_sampling_draw_state *, uint64_t);
+void lie_sampling_draw_clear_pending(lie_sampling_draw_state *);
+bool lie_sampling_draw_defer(lie_sampling_draw_state *, uint32_t);
+bool lie_sampling_draw_peek(const lie_sampling_draw_state *, uint32_t *);
 /* Compatibility owner for original CUDA-client host comparison and fallback
  * sampling. This preserves TensorFold's keyed full-row contract; new core
  * clients should use the dense row API below or their selected device sampler. */

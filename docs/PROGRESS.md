@@ -2,6 +2,18 @@
 
 # Development progress
 
+## October 17 — selected Qwen sampling draw state in C17
+
+The selected Qwen sampler now stores its RNG word and deferred speculative
+token in `lie_sampling_draw_state`. Gufo's `SamplerState` borrows that state
+for the existing draw, copy, reset and residual path; its request controls,
+constraint state and sample policy remain transitional. A failed vocabulary
+check leaves the deferred token pending, while a successful draw consumes it.
+The source-bound provider and linked bench/server build with GPU visibility
+masked; focused normal and ASan/UBSan sampling tests pass. No model inference
+or performance run occurred. This is a 6.1 increment, not completion of 6.1
+or phase E. [Validation receipt](development/validation/refactor-qwen-sampling-draw-state-2026-10-17.json).
+
 ## October 17 — C17 Qwen decode-batch forward row plan
 
 The selected Qwen decode batch now freezes forward inclusion and cumulative

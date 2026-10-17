@@ -321,14 +321,18 @@ Request-local [C17 sampler history](../development/C17-SAMPLING.md#request-histo
 tracks prompt repetition and committed generated counts. It is rebuilt for each
 request and is not serialized into DS4 model-prefix payloads. Model RAM/SSD cache
 identity, predictor state and tensor framing remain unchanged. Copies retain
-independent history; RNG/deferred draws and grammar keep their existing owners.
+independent history. The selected Qwen request now stores its RNG word and
+deferred token in C17 `lie_sampling_draw_state`; Gufo still owns the surrounding
+sampling/grammar policy. Neither draw state nor grammar is serialized into a
+DS4 model-prefix payload.
 
 The owned C17 compact/speculative probability component uses borrowed rows and
 caller-owned scratch only. It retains no proposal, model state or pointers, and
 changes no DS4 RAM/SSD format, cache identity or predictor/controller checkpoint.
 Verification refusal does not publish its acceptance draw or a correction token.
-Rollback, pending/deferred corrections and confirmed model frontier remain with
-the existing inference owner; host probability checks do not qualify GPU restore.
+Rollback, pending/deferred correction policy and confirmed model frontier remain
+with the existing inference owner; selected deferred-token storage is C17.
+Host probability checks do not qualify GPU restore.
 
 Owned C17 byte-grammar snapshots are request-local and independently copied
 while sampling or verifying speculation. Programs/mask-cache predicates are not
