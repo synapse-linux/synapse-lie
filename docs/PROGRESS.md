@@ -19733,3 +19733,17 @@ and prefix mismatch. Provider and product validation is recorded in the
 [prompt placement receipt](development/validation/refactor-vision-prompt-placement-2026-10-17.json).
 Vision inference, model/session ownership and the phase-E GPU/quality gates
 remain open; no throughput conclusion follows from this CPU-only change.
+
+### Phase E: selected Vision pixel preparation (October17)
+
+The selected Qwen Vision prompt now calls `lie_qwen_vision_pixels_prepare` for
+PNG/JPEG selection, pixel decoding, EXIF orientation and the existing RGB8
+bicubic resize. C17 borrows two caller-owned output buffers. The provider
+bridge moves the final buffer into its transitional `Prompt` for HIP, without
+an additional pixel copy. Numerical coefficients, decoding transforms and
+the image grid are unchanged. Focused CPU parity covers the saved image
+fixtures, accepted/rejected truncations and all seven nontrivial JPEG EXIF
+orientations; the C path passes ASan/UBSan. Both source variants and client
+builds are recorded in the [pixel preparation receipt](development/validation/refactor-vision-pixels-preparation-2026-10-17.json).
+The provider still stores the prepared prompt and handles the HIP encoder.
+No GPU inference, vision quality or performance gate ran; phase E is open.

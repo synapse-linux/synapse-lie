@@ -861,8 +861,9 @@ bicubic coefficients and pixels. C17 also owns the cumulative image-prefix
 SHA-256 byte stream used by the vision cache. The selected vision prompt now
 gets its token IDs from the owned C17 tokenizer in one pass. C17 renders the
 image-aware chat template and owns marker placement, image-token budgets and
-the stable-prefix boundary. The transitional provider still stores the prepared
-prompt and supplies decoded pixels to its HIP encoder.
+the stable-prefix boundary. C17 also selects PNG/JPEG decode, EXIF orientation
+and RGB8 resize for the selected image path. The transitional provider still
+stores the prepared prompt and lends its final pixel vector to the HIP encoder.
 CPU token/pixel/hash parity tests do not qualify image inference.
 Image batch placement, UTF-8 boundaries, ordering and aggregate budgets are
 validated in the shared C17 vision input layer before the Qwen adapter copies

@@ -1249,7 +1249,11 @@ focused checks, original-model qualification and merge status remain distinct.
   without closing it or qualifying image inference. The selected prompt path
   now also delegates marker ordering, image-grid/token placement, context
   bounds and the stable-prefix token boundary to a C17 plan. The bridge keeps
-  decoded pixel vectors for HIP, so full Vision Prepare retirement remains open.
+  decoded pixel vectors for HIP. The selected path also delegates PNG/JPEG
+  format selection, pixel decode, EXIF orientation and RGB8 resize sequencing
+  to C17 using two borrowed vector buffers; the final buffer moves into the
+  provider's `Prompt` without a new pixel copy. Full Vision Prepare storage,
+  device consumption and source retirement remain open.
   Outer reader/weight metadata, remaining Vision Prepare/tokenizer/image-input
   ownership and final root/core retirement remain open, with the final GPU/model/
   vision/reactive/fault and authoritative Q2 phase-end gates.

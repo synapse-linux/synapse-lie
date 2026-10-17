@@ -3814,6 +3814,14 @@ if(BUILD_TESTING)
       add_test(NAME vision-image-selected-decode COMMAND
         test-vision-decode-selected ${lie_decode_fixtures})
       set_tests_properties(vision-image-selected-decode PROPERTIES TIMEOUT 60)
+      add_executable(test-qwen-vision-pixels tests/test_qwen_vision_pixels.cpp)
+      target_compile_features(test-qwen-vision-pixels PRIVATE cxx_std_20)
+      target_include_directories(test-qwen-vision-pixels PRIVATE include "${GUFO_SOURCE}")
+      target_link_libraries(test-qwen-vision-pixels PRIVATE
+        lie_gufo ZLIB::ZLIB PkgConfig::JSON OpenSSL::Crypto m)
+      add_test(NAME qwen-vision-prepared-rgb-parity COMMAND
+        test-qwen-vision-pixels ${lie_decode_fixtures})
+      set_tests_properties(qwen-vision-prepared-rgb-parity PROPERTIES TIMEOUT 60)
     endif()
   endif()
   enable_language(CXX)
