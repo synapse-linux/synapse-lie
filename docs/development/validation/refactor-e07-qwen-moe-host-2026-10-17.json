@@ -1,0 +1,83 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 selected Qwen MoeExperts host route",
+  "source_snapshot_commit": "7b85d041",
+  "scope": "Selected MoeExperts IQ2/F16/generic admission, post-RouteHints tile choices and epilogue route use C17. HIP calls, scratch/stage lifetimes, caller errors and format-only fallback retain their original order. No model inference or GPU execution.",
+  "source_sha256": {
+    "cmake/provider/Source.cmake": "47b0a850d455f670b22cedf36fdbdb440a2ac8192e0da9b3e49af26866308fcc",
+    "include/lie/qwen_moe_vector.h": "03a69a3744f14c6e59517205c902d96841fe257f3f8781c4e7589550449b87ed",
+    "src/models/qwen_moe_vector.c": "b4935a32d532edb2844cf8bd9ae9ecb77ebb6cd5bccb21c27be1e1eea46658a4",
+    "adapters/gufo-state/qwen-moe-host-route-owned-edits.json": "6ea47e46801e6dd2176f39e7031df8289e6a20e8a6bf1012be2edbb6ad1cc542",
+    "tests/qwen_expert_host_recipe.cmake": "90630525896f24bd70d903b5bfcd7c7edbb827d271f2a3e79ecfbb33b6122b5b",
+    "tests/test_qwen_expert_host_route.cpp": "661fd74f76d65e9f1029e87f8b657b46d56df2199c6862a1fb4572a044dbbb11"
+  },
+  "selected": {
+    "provider_build": "build/ref-e07-qwen-moe-host-r1-20261017",
+    "provider_receipt_sha256": "7b915988d082c71e5fea90f8e3edd92b6749c96e27a76dc327eee2631b1e1556",
+    "executor_cpp_sha256": "333ee9d75dd7422713a0e3d4883581b0db2bf55fc89f2305ebf27f00cbc7c0c1",
+    "product_build": "build/ref-e07-qwen-moe-product-r1-20261017",
+    "cmake_cache_sha256": "9bce6ffb211fd29185e2982ed1f378c231f36d2e6b004114e0d4b2195abfba1a",
+    "bench_sha256": "f7e94d89f11411c63ec557f8d1de8916827d8b208b9ad55b574159cf8ad1a955",
+    "server_sha256": "e86237fc1e55777a0aebb7cf7605373bddd8cc8d7d1408f3db363814ee123f00",
+    "build_id": "qwen-e07-moe-host-r1",
+    "moe_admission_calls": 1,
+    "moe_dispatch_calls": 1
+  },
+  "format_only": {
+    "provider_build": "build/ref-e07-qwen-moe-format-r1-20261017",
+    "provider_receipt_sha256": "761170e80fe83559b3bbacd0c964c7a48501a8eb81debdd0df85b727306ce333",
+    "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+    "product_build": "build/ref-e07-qwen-moe-format-product-r1-20261017",
+    "cmake_cache_sha256": "b2c8ce8a63841d64291d1306deaf96f6c5a90354737c33540444833a832e77bf",
+    "bench_sha256": "e4edcc7130024a48e1e3c3a0778d7e59d764155eda38508abd0f3f49d419928e",
+    "server_sha256": "ec4586fb9b960108ea25f04836e52107b9327a38f5387f985b1784c11ee4bbca",
+    "build_id": "qwen-e07-moe-format-r1",
+    "moe_admission_calls": 0,
+    "moe_dispatch_calls": 0
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_expert_host_recipe.cmake",
+      "exit_code": 0,
+      "finding": "selected admits before RouteHints and dispatches after; format-only has no selected host calls"
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-expert-original-host-route",
+      "exit_code": 0,
+      "passed": 2,
+      "moe_cases_per_run": 22176,
+      "expert_cases_per_run": 1560,
+      "sanitizer_environment": "ASAN_OPTIONS=detect_leaks=0 because LeakSanitizer fails under ptrace"
+    },
+    {
+      "command": "GPU-masked canonical selected and format-only provider builds",
+      "exit_code": 0,
+      "libraries_hash_verified_each": 3
+    },
+    {
+      "command": "GPU-masked selected and format-only bench/server product builds",
+      "exit_code": 0
+    },
+    {
+      "command": "selected and format-only linked-product host/source CTests",
+      "exit_code": 0,
+      "passed": 4
+    },
+    {
+      "command": "four bench/server --build-info calls",
+      "exit_code": 0,
+      "matching_build_id_within_each_pair": true
+    }
+  ],
+  "retained_failures": "evidence/refactor-e07-qwen-moe-host-20261017/local-failures.json",
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "Other reached E07 Qwen attention/recurrent and GLM host selections",
+    "Consolidated selected/OFF source contract",
+    "Original-model dispatch and parity in E11",
+    "Historical Q2 curve in E13"
+  ]
+}

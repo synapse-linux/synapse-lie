@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_moe_vector.h"
 #include "lie/gguf.h"
+#include "lie/qwen_hc_state.h"
 #include "lie/qwen_matrix.h"
 #include <limits.h>
 static bool gated_type(uint32_t t);
@@ -35,6 +36,51 @@ lie_qwen_gated_experts_route lie_qwen_gated_experts_route_select(
     if (same && type==LIE_GGUF_Q4_K)
         return LIE_QWEN_GATED_EXPERTS_Q4_PAIR;
     return LIE_QWEN_GATED_EXPERTS_GENERIC;
+}
+lie_qwen_moe_host_admission lie_qwen_moe_host_admit(
+    const lie_qwen_moe_host_request *r) {
+    lie_qwen_moe_host_admission a = {0};
+    if (!r) return a;
+    a.iq2_wmma = lie_qwen_expert_matrix_rows(r->prefill, r->tokens) &&
+        r->gate.storage_type == LIE_GGUF_IQ2_XXS &&
+        r->up.storage_type == LIE_GGUF_IQ2_XXS &&
+        r->down.storage_type == LIE_GGUF_Q2_K &&
+        r->hidden_size == 2560 && r->expert_ff == 640 &&
+        r->down.k == 768;
+    a.compact_down = a.iq2_wmma && !r->wide_mixer &&
+        lie_qwen_hc_norm_rows(r->tokens) && r->hc_count == 4 &&
+        r->hc_low_rank == 320 && r->used > 0 && r->used <= 32 &&
+        r->output_is_block;
+    return a;
+}
+lie_qwen_moe_host_dispatch lie_qwen_moe_host_dispatch_select(
+    const lie_qwen_moe_host_request *r, lie_qwen_moe_host_admission a,
+    uint32_t tile_rows, uint32_t tiles64, uint32_t down_tiles) {
+    lie_qwen_moe_host_dispatch d = {0};
+    if (!r) return d;
+    d.wmma_experts = lie_qwen_expert_matrix_rows(r->prefill, r->tokens) &&
+        (r->gate.storage_type == LIE_GGUF_Q4_K ||
+         r->gate.storage_type == LIE_GGUF_Q5_K) &&
+        r->up.storage_type == r->gate.storage_type &&
+        (r->down.storage_type == LIE_GGUF_Q5_1 ||
+         r->down.storage_type == LIE_GGUF_Q8_0) &&
+        r->hidden_size % 256 == 0 && r->expert_ff % 64 == 0;
+    d.pair_map = r->tokens >= 1024 && tile_rows == 48;
+    d.wide_down = (r->down.storage_type == LIE_GGUF_Q5_1 ||
+                   r->down.storage_type == LIE_GGUF_Q8_0) &&
+        tile_rows == 48 && tiles64 != 0 && tiles64 * 4 <= down_tiles * 3;
+    d.generic_q2_down = lie_qwen_expert_matrix_rows(r->prefill, r->tokens) &&
+        r->down.storage_type == LIE_GGUF_Q2_K && r->expert_ff == 640 &&
+        r->down.k == 768;
+    if (d.wmma_experts || a.compact_down)
+        d.epilogue = LIE_QWEN_MOE_EPILOGUE_F16;
+    else if (a.iq2_wmma && !r->wide_mixer && r->tokens >= 16 &&
+             r->hc_count == 4 && r->used > 0 && r->used <= 32 &&
+             r->output_is_block)
+        d.epilogue = LIE_QWEN_MOE_EPILOGUE_F32_PENDING;
+    else if (lie_qwen_matrix_rows(r->prefill, r->tokens))
+        d.epilogue = LIE_QWEN_MOE_EPILOGUE_VEC4;
+    return d;
 }
 static uint32_t block(uint32_t t) {
     switch (t) {

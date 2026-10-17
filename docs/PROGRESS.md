@@ -2,6 +2,21 @@
 
 # Development progress
 
+## October 17 — E07 selected Qwen MoeExperts host route
+
+The selected `MoeExperts` path now asks the owned C17 planner for IQ2 admission
+before `RouteHints`, then for F16/generic, tile and epilogue choices after the
+route map is available. Existing HIP calls, stage/scratch use, caller errors
+and format-only source remain in place. The frozen original predicates match
+22,176 host cases in normal and ASan/UBSan runs. The selected and format-only
+provider archives and bench/server products build and link with GPU visibility
+masked; source-binding and product host tests pass. An initial LeakSanitizer
+CTest failed under ptrace; the allocation-free planner passed ASan/UBSan with
+leak detection disabled. The [receipt](development/validation/refactor-e07-qwen-moe-host-2026-10-17.json)
+retains hashes and the local failure record. No model inference or throughput
+test ran. E07 remains open for attention/recurrent and GLM selections,
+consolidated source/OFF checks and E11 original-model dispatch acceptance.
+
 ## October 17 — E07 selected Qwen expert host routes
 
 The selected Qwen `Experts` and `GatedExperts` callers now use C17 to choose

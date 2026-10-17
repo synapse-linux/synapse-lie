@@ -46,6 +46,31 @@ typedef enum {
 } lie_qwen_gated_experts_route;
 lie_qwen_gated_experts_route lie_qwen_gated_experts_route_select(
     const lie_qwen_gated_experts_request *);
+/* MoeExperts selection is split at RouteHints: admission is read before its
+ * possible failure, while tile and epilogue choices use the resulting map. */
+typedef struct {
+    lie_qwen_expert_binding gate, up, down;
+    uint32_t tokens, used, hidden_size, expert_ff, hc_count, hc_low_rank;
+    bool prefill, wide_mixer, output_is_block;
+} lie_qwen_moe_host_request;
+typedef struct {
+    bool iq2_wmma, compact_down;
+} lie_qwen_moe_host_admission;
+typedef enum {
+    LIE_QWEN_MOE_EPILOGUE_SCALAR = 0,
+    LIE_QWEN_MOE_EPILOGUE_VEC4,
+    LIE_QWEN_MOE_EPILOGUE_F16,
+    LIE_QWEN_MOE_EPILOGUE_F32_PENDING
+} lie_qwen_moe_epilogue_route;
+typedef struct {
+    bool wmma_experts, pair_map, wide_down, generic_q2_down;
+    lie_qwen_moe_epilogue_route epilogue;
+} lie_qwen_moe_host_dispatch;
+lie_qwen_moe_host_admission lie_qwen_moe_host_admit(
+    const lie_qwen_moe_host_request *);
+lie_qwen_moe_host_dispatch lie_qwen_moe_host_dispatch_select(
+    const lie_qwen_moe_host_request *, lie_qwen_moe_host_admission,
+    uint32_t tile_rows, uint32_t tiles64, uint32_t down_tiles);
 typedef enum {
     LIE_QWEN_MOE_VECTOR,
     LIE_QWEN_MOE_GROUP_SLOTS,

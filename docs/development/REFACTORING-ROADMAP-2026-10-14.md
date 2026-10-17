@@ -94,9 +94,9 @@ An open parent remains open while any child or acceptance gate is open.
 **Current checkpoint:** E01–E05, E06a, E06b1 and E06b2 are closed with the
 receipts linked below. E06c implementation is checked, while its
 original-model acceptance and the E06 parent remain open. E07 inventory and
-the named GLM/Qwen host and product-link slices below are checked. E07's
-`MoeExperts`, remaining attention/recurrent and GLM selections, consolidated
-source/fallback check and original-model dispatch acceptance are open. E08–E13
+the named GLM/Qwen host and product-link slices below, including `MoeExperts`,
+are checked. E07's remaining attention/recurrent and GLM selections,
+consolidated source/fallback check and original-model dispatch acceptance are open. E08–E13
 have no completed delivery block. Phase E and its phase-end benchmark remain
 open. The user handles integration into `develop`; this branch does not merge
 itself.
@@ -120,8 +120,9 @@ itself.
 | E07 Qwen product link | [x] Selected/format-only bench and server | [Linked products](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json). |
 | E07 Qwen GatedDense host | [x] Pre-projection and activation selection | [GatedDense receipt](validation/refactor-e07-qwen-gated-dense-2026-10-17.json): 6,144 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
 | E07 Qwen expert host | [x] Experts and GatedExperts branch selection | [Expert host receipt](validation/refactor-e07-qwen-expert-host-2026-10-17.json): 1,560 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
-| E07 Qwen `MoeExperts` host | [ ] Next implementation block | Move its reached route, tile and epilogue choices into an owned C17 planner; preserve route-hint timing, scratch lifetime, HIP calls and error order. Host tests, selected/format-only links and a receipt close this row. |
-| E07 Qwen attention/recurrent host | [ ] Open | Audit the remaining reached sparse attention, HC and recurrent branch choices; transfer only shared host policy with focused source/host checks and a receipt. |
+| E07 Qwen `MoeExperts` host | [x] Route, tile and epilogue choices | [MoeExperts receipt](validation/refactor-e07-qwen-moe-host-2026-10-17.json): 22,176 original-predicate host cases, normal/ASan/UBSan and selected/format-only linked products; no model run. |
+| E07 Qwen attention host | [ ] Next implementation block | Audit reached sparse attention and indexer branch choices; transfer one bounded shared host policy with focused source/host checks and a receipt. |
+| E07 Qwen HC/recurrent host | [ ] Open | Audit remaining HC and recurrent branch choices and state lifetimes; transfer only shared host policy with focused checks and a receipt. |
 | E07 GLM remaining host dispatch | [ ] Open | Audit session-local KDA, HC, DSA and routed special cases against the existing C17 planners; transfer only duplicated reached policy, preserving fallback and errors. |
 | E07 consolidated source/OFF check | [ ] Open | Verify all reached source bindings, focused dispatch cases, selected and format-only/OFF bench/server links; record a consolidated receipt. Existing bounded link receipts do not close this row. |
 | E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
@@ -241,16 +242,20 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       receipt](validation/refactor-e07-qwen-expert-host-2026-10-17.json)
       covers normal/sanitizer cases and selected/format-only links. Broader
       `MoeExperts` selection and original-model dispatch remain open.
-    - [ ] Move reached Qwen `MoeExperts` IQ2/F16/generic selection, tile choices
+    - [x] Move reached Qwen `MoeExperts` IQ2/F16/generic selection, tile choices
       and epilogue policy into an owned C17 host planner. Preserve the exact
       `RouteHints` timing, scratch and stage-buffer lifetimes, HIP calls,
       output identity checks, errors and generic fallback. Close this row
       only with focused normal/sanitizer cases, selected/format-only source
-      and product links, and a validation receipt.
-    - [ ] Audit and centralize the other reached Qwen attention, HC and
-      recurrent host choices that are still duplicated or private to the
-      selected executor. Preserve numerical precision, reduction, launch
-      order and fallback. Record bounded receipts for each moved boundary.
+      and product links, and a [validation receipt](validation/refactor-e07-qwen-moe-host-2026-10-17.json).
+    - [ ] Audit reached Qwen sparse attention and indexer choices still
+      private to the selected executor; centralize one bounded host decision
+      at a time. Preserve masks, tail, split, numerical precision, launch
+      order and fallback; record a source/host receipt for each move.
+    - [ ] Audit reached Qwen HC and recurrent branch choices still private
+      to the selected executor. Preserve state/scratch lifetime, numerical
+      precision, reduction, launch order and fallback; record a bounded
+      source/host receipt for each move.
     - [ ] Audit remaining reached GLM KDA, HC, DSA and routed session-local
       dispatch against the existing C17 planners. Move only duplicated host
       policy, preserving tensor checks, caller errors, launch order and OFF
@@ -328,8 +333,8 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07 Qwen `MoeExperts` host selection.** Close and receipt
-that one source/host boundary before starting the next E07 row. E06 and E06c
+**Next serial block: E07 Qwen attention host selection.** Close and
+receipt one source/host boundary before starting the next E07 row. E06 and E06c
 parents remain open for original-model acceptance in E11. E07–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and
 phase-end checks in E11/E13. Do not start phase F or the phase-end GPU
