@@ -176,9 +176,34 @@ static void generation_setup(void) {
     options.abi_version++;
     assert(lie_sequence_check_generation_setup(&state,&options,&e)==LIE_INVALID);
 }
+static void remaining_host_admission(void) {
+    lie_error e={0};lie_sequence_setup_state state={.position=4};
+    assert(lie_sequence_check_constraint_setup(&state,true,&e)==LIE_INVALID);
+    assert(!strcmp(e.message,"generation already started"));
+    state.live_configuring=true;
+    assert(lie_sequence_check_constraint_setup(&state,false,&e)==LIE_INVALID);
+    assert(!strcmp(e.message,"fixed-budget decode cannot use constraints"));
+    assert(lie_sequence_check_constraint_setup(&state,true,&e)==LIE_OK);
+    assert(lie_sequence_check_forced_token_range(3,4,&e)==LIE_OK);
+    assert(lie_sequence_check_forced_token_range(4,4,&e)==LIE_INVALID);
+    assert(!strcmp(e.message,"forced token frontier unavailable"));
+    lie_sequence_frontier f=row(0);
+    assert(lie_sequence_check_forced_token_frontier(&f,false,&e)==LIE_OK);
+    assert(lie_sequence_check_forced_token_frontier(&f,true,&e)==LIE_INVALID);
+    f.forced_token=2;
+    assert(lie_sequence_check_forced_token_frontier(&f,false,&e)==LIE_INVALID);
+    f.forced_token=-1;f.position=0;
+    assert(lie_sequence_check_forced_token_frontier(&f,false,&e)==LIE_INVALID);
+    state.stopped=true;
+    assert(lie_sequence_check_source_state(&state,false,&e)==LIE_OK);
+    assert(lie_sequence_check_source_state(&state,true,&e)==LIE_INVALID);
+    assert(!strcmp(e.message,"non-prefix state destination"));
+    state.stopped=false;state.sampling_started=true;
+    assert(lie_sequence_check_source_state(&state,true,&e)==LIE_INVALID);
+}
 int main(void) {
     batch_admission();prefix_frontiers();completed_frontiers();completed_prefill();
-    live_frontiers();setup_admission();generation_setup();
+    live_frontiers();setup_admission();generation_setup();remaining_host_admission();
     puts("C17 sequence policy: CPU admission/frontier controls passed; no inference");
     return 0;
 }

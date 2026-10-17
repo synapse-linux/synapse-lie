@@ -76,6 +76,17 @@ lie_status lie_sequence_check_eos_setup(lie_eos_policy,
 bool lie_generation_numeric_valid(const lie_generation_options *);
 lie_status lie_sequence_check_generation_setup(const lie_sequence_setup_state *,
     const lie_generation_options *, lie_error *);
+
+/* Keep the provider calls for grammar, stop-token lookup and state copy in
+ * the adapter. These checks admit only the surrounding sequence frontiers. */
+lie_status lie_sequence_check_constraint_setup(const lie_sequence_setup_state *,
+    bool stop_at_eos, lie_error *);
+lie_status lie_sequence_check_forced_token_range(int32_t token,
+    uint32_t vocabulary, lie_error *);
+lie_status lie_sequence_check_forced_token_frontier(
+    const lie_sequence_frontier *, bool stop_token, lie_error *);
+lie_status lie_sequence_check_source_state(const lie_sequence_setup_state *,
+    bool has_source, lie_error *);
 #ifdef __cplusplus
 }
 #endif

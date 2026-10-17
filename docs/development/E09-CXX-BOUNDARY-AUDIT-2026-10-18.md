@@ -16,20 +16,19 @@ transitional Gufo boundary and inside HIP numerical code.
 Completed host-policy extractions: [live frontier](validation/refactor-e09-1a-live-frontier-2026-10-18.json),
 [prefill/EOS setup](validation/refactor-e09-1b-setup-policy-2026-10-18.json),
 and [shared generation ranges](validation/refactor-e09-1c-generation-range-2026-10-18.json).
+The [remaining host-admission block](validation/refactor-e09-1d-host-admission-2026-10-18.json)
+now covers constraints, forced-token frontier and source-state eligibility.
 These are host checks only. They do not qualify model inference, cache-OFF
 products or performance.
 
 Next serial boundaries:
 
-1. Finish the remaining Qwen C++ host admission decisions as one cohesive
-   E09.1 block: constraints, forced-token frontier and source-state eligibility.
-   Keep provider sampling, grammar construction and state copies unchanged.
-2. Prove one C17 sequence/decode/KV transition owner and repair both E09.1
+1. Prove one C17 sequence/decode/KV transition owner and repair both E09.1
    cache-OFF source/product gates.
-3. Complete the E09.2 MTP session integration without changing proposal,
+2. Complete the E09.2 MTP session integration without changing proposal,
    commit or rollback algorithms. Use E09.V and E11 for linked/model acceptance
    before provider retirement.
-4. Handle Vision host ownership in E10. HIP image/attention math remains a
+3. Handle Vision host ownership in E10. HIP image/attention math remains a
    numerical port, not part of the C17 host-policy extraction.
 
 Do not claim that all C++ can disappear before E12: the opt-in Gufo adapter

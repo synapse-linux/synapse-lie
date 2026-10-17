@@ -2,6 +2,17 @@
 
 # Development progress
 
+## October 18 — E09.1 C17 host admission boundaries
+
+The [E09.1d host receipt](development/validation/refactor-e09-1d-host-admission-2026-10-18.json)
+records C17 admission for generation constraints, forced-token frontier and
+source-state restore eligibility. The Qwen adapter still performs stop-token
+lookup, grammar/sampler operations, provider state inspection and state copy.
+Selected and format-only bench/server products link; three focused normal
+tests pass and the ASan/UBSan C17 policy test passes. This does not qualify a
+model run, numerical parity, cache-OFF composition or performance. The E09.1
+parent and phase E remain open.
+
 ## October 18 — E09.1 shared generation-range validation
 
 The [E09.1c host receipt](development/validation/refactor-e09-1c-generation-range-2026-10-18.json)

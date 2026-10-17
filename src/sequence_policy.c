@@ -149,3 +149,35 @@ lie_status lie_sequence_check_generation_setup(const lie_sequence_setup_state *s
                       "invalid generation controls or started sequence");
     return LIE_OK;
 }
+
+lie_status lie_sequence_check_constraint_setup(const lie_sequence_setup_state *s,
+    bool stop_at_eos, lie_error *e) {
+    if (!s || (s->position && !s->live_configuring))
+        return refuse(e, LIE_INVALID, "generation already started");
+    if (!stop_at_eos)
+        return refuse(e, LIE_INVALID,
+                      "fixed-budget decode cannot use constraints");
+    return LIE_OK;
+}
+
+lie_status lie_sequence_check_forced_token_range(int32_t token,
+    uint32_t vocabulary, lie_error *e) {
+    if (token < 0 || (uint32_t)token >= vocabulary)
+        return refuse(e, LIE_INVALID, "forced token frontier unavailable");
+    return LIE_OK;
+}
+
+lie_status lie_sequence_check_forced_token_frontier(
+    const lie_sequence_frontier *s, bool stop_token, lie_error *e) {
+    if (!s || stop_token || s->forced_token >= 0 || s->stopped ||
+        !s->valid || !s->position || s->position >= s->context)
+        return refuse(e, LIE_INVALID, "forced token frontier unavailable");
+    return LIE_OK;
+}
+
+lie_status lie_sequence_check_source_state(const lie_sequence_setup_state *s,
+    bool has_source, lie_error *e) {
+    if (!s || (has_source && (s->stopped || s->sampling_started)))
+        return refuse(e, LIE_INVALID, "non-prefix state destination");
+    return LIE_OK;
+}

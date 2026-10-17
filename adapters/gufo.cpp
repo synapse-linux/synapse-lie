@@ -1299,10 +1299,9 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
   auto rc = owner(s->runtime, e);
   if (rc != LIE_OK)
     return rc;
-  if (s->session->Position() && !s->live_configuring)
-    return error(e, LIE_INVALID, "generation already started");
-  if (!s->stop_at_eos)
-    return error(e, LIE_INVALID, "fixed-budget decode cannot use constraints");
+  const auto state=setup_state(s);
+  rc=lie_sequence_check_constraint_setup(&state,s->stop_at_eos,e);
+  if(rc!=LIE_OK)return rc;
   try {
     auto grammar = lie_gufo::generation_grammar(*o, lie_qwen_tool_syntax());
     if (!grammar) return LIE_OK;
@@ -1427,16 +1426,17 @@ extern "C" lie_status lie_sequence_force_next_token(lie_sequence *s,
     int32_t token, lie_error *e) {
   if (!s || token < 0) return error(e, LIE_INVALID, "invalid forced token");
   return guarded(s->runtime, e, [&] {
-    if (static_cast<uint32_t>(token) >= vocab_size(*s->runtime) ||
+    auto rc=lie_sequence_check_forced_token_range(
+        token,vocab_size(*s->runtime),e);
+    if(rc!=LIE_OK)return rc;
 #if LIE_C17_QWEN_TOKENIZER
-        lie_qwen_token_is_stop(s->runtime->tokenizer,token) ||
+    const bool stop_token=lie_qwen_token_is_stop(s->runtime->tokenizer,token);
 #else
-        s->runtime->model->IsStopToken(token) ||
+    const bool stop_token=s->runtime->model->IsStopToken(token);
 #endif
-        s->forced_token >= 0 ||
-        s->stopped || !s->session->IsValid() || !s->session->Position() ||
-        s->session->Position() >= s->session->ContextSize())
-      return error(e, LIE_INVALID, "forced token frontier unavailable");
+    const auto view=frontier(s);
+    rc=lie_sequence_check_forced_token_frontier(&view,stop_token,e);
+    if(rc!=LIE_OK)return rc;
     auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
     // Cancellation is consumed by decode; queueing this owner-only control
     // performs no numerical work and must not poison a cancelled row's peers.
@@ -1770,7 +1770,11 @@ extern "C" lie_status lie_sequence_state_describe(lie_sequence *s,const lie_stat
 #ifdef LIE_GUFO_STATE_ACCESS
         /* Captures own only the completed token frontier, never sampler/RNG
          * state. Restoring still requires a fresh unstarted destination. */
-        if(source&&(s->stopped||s->sampling_started))return error(e,LIE_INVALID,"non-prefix state destination");
+        lie_sequence_setup_state state{};
+        state.stopped=s->stopped;
+        state.sampling_started=s->sampling_started;
+        auto admission=lie_sequence_check_source_state(&state,source!=nullptr,e);
+        if(admission!=LIE_OK)return admission;
         if(s->steering){
             lie_steering_state_view view{};view.abi_version=LIE_STEERING_STATE_BINDING_ABI;view.struct_bytes=sizeof(view);
             lie_status rc=LIE_OK;
