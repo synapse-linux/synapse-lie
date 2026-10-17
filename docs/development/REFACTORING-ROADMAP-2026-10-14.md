@@ -75,17 +75,31 @@ changes and is not causal performance evidence for D.
 
 ### Phase E execution checklist
 
-This is the status index for phase E. A checked source block means its stated
-host/source boundary is closed; it does not imply original-model qualification
-or closure of the wider gate. Work one unchecked block at a time and update its
-receipt before starting the next. Detailed acceptance conditions remain in the
-gate table and sections below.
+This is the only execution checklist for phase E. A checked source block means
+its stated host/source boundary is closed; it does not imply original-model
+qualification or closure of the wider gate. Work one unchecked block at a time
+and update its receipt before starting the next. Detailed acceptance conditions
+remain in the gate table and sections below. Keep implementation checks and
+original-model qualification checks separate so that a passing compile cannot
+silently close a model gate.
 
 **Checklist rule:** mark a block complete only after its implementation,
 focused verification and linked validation receipt are all recorded. Keep a
-failed check visible until it is fixed and rerun. The next block starts only
-after the current block is checked. An open parent remains open when any child
-or its original-model acceptance gate is open.
+failed check visible until it is fixed and rerun. Finish and receipt one
+implementation boundary before starting the next. When original-model
+qualification is explicitly deferred to E11, keep the parent unchecked but
+allow the next implementation block after its source/host receipt is checked.
+An open parent remains open while any child or acceptance gate is open.
+
+**Current checkpoint:** E01–E05, E06a, E06b1 and E06b2 are closed with the
+receipts linked below. E06c is the sole active implementation block. Its
+selected adapter, Qwen signature rebinding and sequence/observer changes are
+uncommitted local work; the pinned source-bound HIP build and two focused host
+tests passed in both normal and ASan/UBSan builds. Remaining focused cases,
+OFF-path checks, the E06c implementation receipt and original-model parity
+are still open. E07–E13 have not started as
+delivery blocks. Phase E and its phase-end benchmark remain open. The user
+handles integration into `develop`; this branch does not merge itself.
 
 - [x] **E01 — Shared C17 core and client boundary:** bench/server use the same
   request/session lifecycle; the accepted Qwen and GLM client slice is recorded
@@ -144,40 +158,89 @@ or its original-model acceptance gate is open.
       dependencies; distinguish generic Gufo speculative callers.
     - [ ] Replace the selected provider sampler type with a LIE-owned request
       adapter over the C17 state, keeping only immutable and numerical loans.
+      Local adapter and pinned source-bound HIP build exist; commit and receipt
+      remain open.
     - [ ] Rebind Qwen decode/MTP signatures, batch draw snapshots, bench/server
-      sequence ownership and observer without changing the OFF path.
-    - [ ] Pass focused grammar/tool/AR/MTP host, lifetime and sanitizer checks,
-      pinned source-bound HIP and linked bench/server checks.
+      sequence ownership and observer without changing the OFF path. Local
+      source and linked bench/server compile; OFF-path verification remains.
+    - [ ] Pass focused grammar/tool/AR/MTP host and lifetime checks. The
+      selected request-state and constrained-sampler host tests pass; complete
+      the remaining focused cases and record their exact exits.
+    - [ ] Pass ASan/UBSan, pinned source-bound HIP and linked bench/server
+      checks with an E06c implementation receipt. The HIP and normal linked
+      builds and two focused sanitizer tests pass; remaining cases and receipt
+      are open. This is the E07 entry boundary.
     - [ ] Prove original-model error/history/RNG/output-ID parity in E11 and
       record the E06c acceptance receipt before checking this parent.
 - [ ] **E07 — Engine selection and numerical leaves:** reconcile tensor type,
   selected variant and reached launcher for Qwen and GLM; own the remaining
   5a.2 HIP/CUDA dispatches without changing algorithms, precision or reduction.
+  - [ ] Inventory the reached tensor/variant/launcher decisions for each
+    supported model family and their bench/server call sites.
+  - [ ] Move shared selection contracts into the owned core/executor boundary;
+    keep numerical kernels and their order unchanged.
+  - [ ] Verify source binding, focused dispatch cases and OFF/fallback behavior;
+    record a linked E07 receipt before closing the block.
 - [ ] **E08 — Model lifetime:** finish C17 load/close and failure retry for
   the reached model graph; prove partial load, device fault and unload before
   removing the provider `Model` object (6.2).
+  - [ ] Centralize load, ownership transfer, retry and close in the C17 model
+    lifecycle; preserve provider behavior until the owned path is qualified.
+  - [ ] Check partial construction, repeated close, device failure and retry
+    with focused normal and sanitizer tests.
+  - [ ] Record linked bench/server lifecycle evidence and an E08 receipt before
+    retiring the reached provider object.
 - [ ] **E09 — Session and decode:** finish isolated/batched forward decisions,
   sampler commit/rollback, MTP head/body/correction and snapshot publication;
   prove cancellation and partial mutation before removing provider `Session`
   (6.2). The shared `lie_sequence` stays the only outer lifecycle.
+  - [ ] Keep one sequence/session owner across bench and server; centralize
+    isolated and batched decode admission, KV use and output publication.
+  - [ ] Close sampler/MTP commit, rollback, cancellation and partial-mutation
+    paths without changing token choice or forward order.
+  - [ ] Verify normal/sanitizer lifecycle and linked paths; record an E09
+    receipt before retiring the reached provider session.
 - [ ] **E10 — Vision and state:** qualify original-image preparation, encoder
   injection, snapshot restore/rebind and fault paths before retiring the
   provider wrapper (6.3).
+  - [ ] Trace image preparation and encoder/state ownership across the common
+    request and model boundaries; preserve original preprocessing semantics.
+  - [ ] Verify snapshot restore/rebind, cancellation and failure cleanup,
+    including original-image evidence rather than CPU-only fixtures.
+  - [ ] Record the Vision/state receipt before retiring the provider wrapper.
 - [ ] **E11 — Original-model acceptance:** prove supported Qwen and GLM paths,
   including grammar/tool, long context, MTP, cancellation and failure recovery.
   Host fixtures and compilation cannot check this item.
+  - [ ] Freeze a coordinated original-weight test scope after E06c–E10 source
+    boundaries close; keep GPU ownership and lease checks in force.
+  - [ ] Compare supported Qwen and GLM outputs, exact errors, history, RNG and
+    IDs against their pinned reference for grammar/tool, long context, MTP,
+    cancellation and failure recovery.
+  - [ ] Record per-family evidence and the E11 receipt; close the deferred
+    original-model part of E06c only when its parity checks pass.
 - [ ] **E12 — Product and build retirement:** remove stale Gufo links only after
   E06–E11, then reconcile ABI/state/metrics, README and MIT provenance (7).
+  - [ ] Remove only provider dependencies proven unused by the qualified
+    owned paths; keep required numerical and compatibility leaves.
+  - [ ] Verify build matrix, installed product, bench/server ABI and
+    state/metrics contracts; update README and provenance.
+  - [ ] Record the E12 receipt and clean worktree status.
 - [ ] **E13 — Phase-end delivery check:** run the same historical Q2 2/4/6/8K
   `synapse-lie-bench` reference and feature checks after implementation is
   complete; record PP/TG and any regression. The user owns the merge to
   `develop` after acceptance.
+  - [ ] Use the historical binary/input/geometry reference and run the
+    matching 2/4/6/8K Q2 check only after E06–E12 close.
+  - [ ] Record PP and TG separately, numerical/behavioral qualification,
+    commands, artifacts and any regression in the phase-end receipt.
+  - [ ] Present the completed phase and clean branch to the user for their
+    `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E06c selected sampler replacement.** E01–E05, E06a and E06b are closed only within
-the bounded source/host claims above. E06 as a whole and E07–E13 remain open. A
-checked block needs its linked receipt; a successful build or CPU fixture does
-not substitute for the original-model and phase-end checks in E11/E13. Do not
-start phase F or the phase-end GPU benchmark while E is incomplete.
+**Next serial block: finish E06c implementation and its focused receipt.** E06
+as a whole and E07–E13 remain open. The E06c original-model acceptance item
+stays open until E11. A successful build or CPU fixture does not substitute
+for original-model and phase-end checks in E11/E13. Do not start phase F or the
+phase-end GPU benchmark while E is incomplete.
 
 The eleven architectural gates below are broader than those packages. **Gates1/2/3/4/5
 are merged and accepted within their recorded scope; four gates remain partial
