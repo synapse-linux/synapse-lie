@@ -75,7 +75,26 @@ changes and is not causal performance evidence for D.
 
 ### Phase E execution checklist
 
-**Progress at a glance (2026-10-18):**
+**Current handoff (2026-10-18):** The last closed delivery block is
+E08.1b1 (`97ad0af5`, [receipt](validation/refactor-e08-1b1-model-publication-2026-10-18.json)).
+E08.1b2 is in progress and has no acceptance receipt. E08.1c is next.
+Keep parent gates open until their own acceptance evidence exists; a checked
+source/host slice is not original-model acceptance.
+
+| Block | State | Next acceptance boundary |
+| --- | --- | --- |
+| E01–E05 | Closed | Receipts linked below. |
+| E06 | Source/host slice closed; parent open | Original-model parity in E11. |
+| E07 | Source/host V1–V4 closed; parent open | Original-model dispatch and numerical acceptance in E11. |
+| E08.1a | Closed | Reached-load map and source-hash receipt. |
+| E08.1b1 | Closed | C17 publication transaction, focused normal/sanitizer checks, linked product IDs. |
+| E08.1b2 | **In progress** | C17 outer admission order integrated and verified without changing errors or algorithms. |
+| E08.1c, E08.2, E08.V | Open | Lifetime, fault/retry and linked acceptance receipts. |
+| E09–E12 | Open | Separate session, Vision, model acceptance and retirement gates below. |
+| E13 | Open | Historical matched Q2 2/4/6/8K PP/TG only after implementation gates close. |
+| F | Deferred | Owner deferred it until E is complete. |
+
+**Progress at a glance:**
 
 - [x] E01–E05: shared client/core, tokenizer inputs and selected sampling
   decisions. Each block has a receipt in the table below.
@@ -104,10 +123,18 @@ changes and is not causal performance evidence for D.
       poisoned loan on early return or exception. Focused normal/ASan/UBSan
       root checks and selected/format-only linked bench/server identities pass;
       see the [publication receipt](validation/refactor-e08-1b1-model-publication-2026-10-18.json).
-    - [ ] **E08.1b2 — next:** give C17 the remaining outer Qwen admission
+    - [ ] **E08.1b2 — active:** give C17 the remaining outer Qwen admission
       order and ownership-transfer decisions while retaining borrowed Gufo
       metadata, device construction and numerical leaves. GLM's existing C17
       catalog transfer must keep its original errors and retry behavior.
+      - [ ] Connect the C17 stage coordinator to the selected and format-only
+        Qwen adapter. The coordinator skeleton in the worktree alone does not
+        close this step.
+      - [ ] Preserve the reached stage order, first failure/status/message,
+        published-loan cleanup and GLM catalog behavior; run focused normal
+        and ASan/UBSan checks.
+      - [ ] Link bench and server in both Qwen profiles, capture matching
+        build IDs and source hashes, and write the E08.1b2 receipt.
   - [ ] E08.1c: pass focused normal and ASan/UBSan lifetime checks, link both
     clients and record the source/product receipt.
 - [ ] E08.2: repeated close, failed close, device-fault and retry decisions,
@@ -136,7 +163,7 @@ changes and is not causal performance evidence for D.
 
 **Completion accounting:** E01–E05 are checked; E06 and E07 have completed
 source/host blocks but their parent acceptance remains open in E11. E08–E13
-have no completed parent gate. E08.1a and E08.1b1 are checked; the next
+have no completed parent gate. E08.1a and E08.1b1 are checked; the active
 unchecked deliverable is E08.1b2, then E08.1c. Do not count a mapped or
 compiled path as a closed model gate. Each checkbox needs its own receipt or an explicit pointer to the
 receipt that proves it; a failed check stays unchecked with its exit retained.

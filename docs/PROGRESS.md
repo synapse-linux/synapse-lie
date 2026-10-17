@@ -2,6 +2,15 @@
 
 # Development progress
 
+## October 18 — Phase E serial-block checklist
+
+The [phase E execution checklist](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
+now has a handoff table for every block and explicit acceptance steps for the
+active E08.1b2. E08.1b1 remains the last closed block; the C17 stage
+coordinator currently in the worktree is not integrated or qualified and does
+not change that status. E08.1c, E08.2, E08.V and E09–E13 stay open. No GPU,
+original-model or performance run was made for this checklist update.
+
 ## October 18 — E08.1b1 C17 model publication transaction
 
 The [publication receipt](development/validation/refactor-e08-1b1-model-publication-2026-10-18.json)
