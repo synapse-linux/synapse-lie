@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 17 — selected Qwen scalar sampling policy in C17
+
+The selected Qwen `SamplingConfig` now stores its scalar fields in a C17
+`lie_sampling_policy` base. C17 applies the unchanged default values,
+field validation and penalty/random/argmax dispatch decisions. The provider
+retains grammar, DRY and bias loans and projects the same validation messages;
+the C17-OFF source path keeps its previous fields and methods. The selected
+source-bound provider and linked bench/server build with GPU visibility
+masked, and focused sampler tests pass normally and under ASan/UBSan. No
+original-model or performance run occurred. `SamplerState` and the selected
+decode cycle remain, so phase E is open.
+[Validation receipt](development/validation/refactor-qwen-sampling-policy-2026-10-17.json).
+
 ## October 17 — selected Qwen sampling draw state in C17
 
 The selected Qwen sampler now stores its RNG word and deferred speculative

@@ -46,6 +46,38 @@ typedef struct {
   double temperature, top_p;
   uint32_t top_k;
 } lie_sampling;
+/* Scalar request controls for the selected model sampler. Constraint, DRY and
+ * bias storage remain separate immutable request loans. Existing dense-row
+ * options keep their ABI and projection unchanged. */
+typedef struct {
+  float temperature;
+  int32_t top_k;
+  float top_p, min_p;
+  size_t min_keep;
+  int64_t seed;
+  float repeat_penalty;
+  size_t repeat_last_n;
+  float frequency_penalty, presence_penalty;
+} lie_sampling_policy;
+typedef enum {
+  LIE_SAMPLING_POLICY_OK,
+  LIE_SAMPLING_POLICY_TEMPERATURE,
+  LIE_SAMPLING_POLICY_TOP_K,
+  LIE_SAMPLING_POLICY_TOP_P,
+  LIE_SAMPLING_POLICY_MIN_P,
+  LIE_SAMPLING_POLICY_SEED,
+  LIE_SAMPLING_POLICY_REPEAT,
+  LIE_SAMPLING_POLICY_FREQUENCY,
+  LIE_SAMPLING_POLICY_PRESENCE
+} lie_sampling_policy_status;
+void lie_sampling_policy_init(lie_sampling_policy *);
+lie_sampling_policy_status lie_sampling_policy_validate(const lie_sampling_policy *);
+bool lie_sampling_policy_penalties_enabled(const lie_sampling_policy *,
+                                           bool has_dry, bool has_bias);
+bool lie_sampling_policy_uses_random(const lie_sampling_policy *);
+bool lie_sampling_policy_unmodified_argmax(const lie_sampling_policy *,
+                                            bool has_constraint,
+                                            bool has_dry, bool has_bias);
 /* Request-owned draw state. A deferred residual token is consumed only after
  * vocabulary and grammar checks; failed checks leave it pending. Numerical
  * distribution helpers may borrow &rng, but may not retain that pointer. */

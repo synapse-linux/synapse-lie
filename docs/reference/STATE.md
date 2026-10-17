@@ -325,6 +325,10 @@ independent history. The selected Qwen request now stores its RNG word and
 deferred token in C17 `lie_sampling_draw_state`; Gufo still owns the surrounding
 sampling/grammar policy. Neither draw state nor grammar is serialized into a
 DS4 model-prefix payload.
+The selected scalar sampling controls and their validation now live in a C17
+policy record. Grammar, DRY and bias references remain immutable loans in the
+transitional provider facade; this transfer does not alter committed history,
+RNG transitions, checkpoint bytes or the numerical draw order.
 
 The owned C17 compact/speculative probability component uses borrowed rows and
 caller-owned scratch only. It retains no proposal, model state or pointers, and

@@ -5,8 +5,28 @@
 #include <cassert>
 #include <cmath>
 #include <stdexcept>
+#include <string>
 int main() {
   using namespace gufo::sampling;
+  SamplingConfig policy;
+  assert(policy.seed == -1 && policy.top_p == 1.0F &&
+         policy.repeat_last_n == 64);
+  assert(policy.can_use_unmodified_argmax());
+  policy.temperature = 0.8F;
+  policy.top_k = 1;
+  assert(!policy.uses_random_sampling());
+  policy.min_keep = 2;
+  assert(policy.uses_random_sampling());
+  policy.seed = -2;
+  bool invalid_seed = false;
+  try {
+    policy.Validate();
+  } catch (const std::invalid_argument& e) {
+    invalid_seed = std::string(e.what()) ==
+                   "sampling seed must be -1 or nonnegative";
+  }
+  assert(invalid_seed);
+
   // A speculative residual draw must survive a failed vocabulary check and
   // remain independent across copied request states.
   SamplerState deferred;

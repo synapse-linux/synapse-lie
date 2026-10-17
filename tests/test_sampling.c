@@ -69,8 +69,30 @@ static void draw_state(void) {
   lie_sampling_draw_copy(&state, &state);
   assert(state.rng == UINT64_C(0x12345678));
 }
+static void policy_controls(void) {
+  lie_sampling_policy p;
+  lie_sampling_policy_init(&p);
+  assert(p.seed == -1 && p.repeat_last_n == 64);
+  assert(lie_sampling_policy_validate(&p) == LIE_SAMPLING_POLICY_OK);
+  assert(lie_sampling_policy_unmodified_argmax(&p, false, false, false));
+  assert(!lie_sampling_policy_unmodified_argmax(&p, true, false, false));
+  p.temperature = 0.8f;
+  p.top_k = 1;
+  assert(!lie_sampling_policy_uses_random(&p));
+  p.min_keep = 2;
+  assert(lie_sampling_policy_uses_random(&p));
+  p.top_p = 0;
+  assert(lie_sampling_policy_validate(&p) == LIE_SAMPLING_POLICY_OK);
+  p.seed = -2;
+  assert(lie_sampling_policy_validate(&p) == LIE_SAMPLING_POLICY_SEED);
+  p.seed = 0;
+  p.repeat_penalty = 1.2f;
+  assert(lie_sampling_policy_penalties_enabled(&p, false, false));
+  assert(!lie_sampling_policy_unmodified_argmax(&p, false, false, false));
+}
 int main(void) {
   draw_state();
+  policy_controls();
   sparse_scan();
   lie_sampling_options o; lie_sampling_options_init(&o);
   float logits[] = {0, 1, 1, NAN, INFINITY, -INFINITY};

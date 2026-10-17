@@ -472,6 +472,11 @@ and deferred token. This adds C17 draw-state functions and storage without
 changing the existing dense sampler options layout, its ABI 2 version, the
 request ABI or a persisted KV format. The provider's `SamplerState` API and
 unsupported-mode behavior remain transitional.
+The selected `SamplingConfig` scalar fields now occupy the model-neutral C17
+`lie_sampling_policy` base. Source consumers of that private provider type
+must rebuild with it; the public generation/request structures, dense sampler
+options ABI and KV bytes are unchanged. C17 validates scalar controls before
+the provider projects its existing field-specific error text.
 
 `lie/penalties.h` owns fixed-size options and inline breaker strings. `set` bits
 select overrides; an all-zero object inherits neutral defaults. Initialize a
