@@ -1169,6 +1169,11 @@ focused checks, original-model qualification and merge status remain distinct.
   Format-only continues the legacy path; Vision Prepare, original-model and
   GPU qualification remain open. See the
   [sidecar receipt](validation/refactor-qwen-vision-sidecar-2026-10-17.json).
+  The optimized Vision DeviceInput now delegates encoder-identity reuse and
+  image/chunk injection slices to C17; the adapter retains the encoder and HIP
+  launch. CPU oracle, sanitizer, selected provider and linked bench/server
+  checks pass. Prompt storage and original-model Vision qualification remain
+  open. See the [input-policy receipt](validation/refactor-qwen-vision-input-policy-2026-10-17.json).
   Remaining: follow actual state/template/sampling/vision callers, not just
   header names. Reconcile family codecs with 5.1, image ownership with 5.3 and
   token/template coverage with 6.1. Remove a fallback only after the replacement

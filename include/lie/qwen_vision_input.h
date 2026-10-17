@@ -27,6 +27,21 @@ typedef struct {
     int32_t delta;
     bool failed,closing,pending,retired;
 } lie_qwen_vision_input_info;
+/* Host-only request policy. Encoder addresses are identity tokens; neither
+ * function owns them, pixels, or a GPU resource. */
+typedef struct {
+    size_t image_index;
+    uint32_t hidden_row,embedding_row,rows,image_rows;
+} lie_qwen_vision_inject_slice;
+lie_status lie_qwen_vision_input_reuse(bool previous_prompt,bool next_prompt,
+    size_t next_images,const uint8_t *previous_identity,size_t previous_bytes,
+    const uint8_t *next_identity,size_t next_bytes,
+    const void *previous_encoder,const void *next_encoder,bool *reuse,lie_error *);
+/* Layout must be the validated layout retained by the request. Output keeps
+ * image order; no image encoding or GPU work occurs here. */
+lie_status lie_qwen_vision_input_slices(const lie_qwen_image_grid *,size_t,
+    uint32_t position,uint32_t count,lie_qwen_vision_inject_slice *,size_t,
+    size_t *written,lie_error *);
 /* Creator-thread C17 owner. Transfer memory only on successful open; open
  * issues no backend operation. Stream is borrowed until retirement. */
 lie_status lie_qwen_vision_input_open(lie_gpu_resources **memory,void *stream,

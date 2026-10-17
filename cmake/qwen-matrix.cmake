@@ -91,6 +91,7 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/vision-image-decode-owned-edits.json
   adapters/gufo-state/qwen-vision-retained-construction-owned-edits.json
   adapters/gufo-state/qwen-vision-sidecar-owned-edits.json
+  adapters/gufo-state/qwen-vision-input-policy-owned-edits.json
   include/lie/vision_image_decode.h src/vision_image_decode.c)
 
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES adapters/gufo_vision_tokenizer.hpp)

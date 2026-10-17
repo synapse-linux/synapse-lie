@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Qwen Vision host reuse and injection slice policy in C17; unchanged HIP kernel and numerical path",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "#include <algorithm>",
+      "new": "#include <algorithm>\n#include <array>"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "  if (prompt && !prompt->images.empty() && !encoder) {\n    throw std::invalid_argument(\"image input has no vision encoder\");\n  }\n  const bool reuse = prompt_ && prompt && !prompt->cache_identity.empty() &&\n                     encoder_ == encoder &&\n                     prompt_->cache_identity == prompt->cache_identity;\n",
+      "new": "  lie_error policy_error{};\n  bool reuse = false;\n  const auto* old_identity = prompt_ ? &prompt_->cache_identity : nullptr;\n  const auto* new_identity = prompt ? &prompt->cache_identity : nullptr;\n  if (lie_qwen_vision_input_reuse(\n          static_cast<bool>(prompt_), static_cast<bool>(prompt),\n          prompt ? prompt->images.size() : 0, old_identity ? old_identity->data() : nullptr,\n          old_identity ? old_identity->size() : 0,\n          new_identity ? new_identity->data() : nullptr,\n          new_identity ? new_identity->size() : 0,\n          encoder_.get(), encoder.get(), &reuse, &policy_error) != LIE_OK)\n    throw std::invalid_argument(policy_error.message);\n"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "  for (std::size_t index = 0; index < prompt_->images.size(); ++index) {\n    const auto& image = prompt_->images[index];\n    const auto image_end =\n        image.grid.offset + image.grid.height * image.grid.width;\n    const auto begin = std::max(position, image.grid.offset);\n    const auto end = std::min(position + count, image_end);\n    if (begin >= end)\n      continue;\n    if (!embeddings_[index])\n      embeddings_[index] = encoder_->Encode(image.pixels, {}, is_cancelled_);\n    const auto& embedding = *embeddings_[index];\n    if (embedding.width() != width ||\n        embedding.rows() != image.grid.height * image.grid.width) {\n      throw std::logic_error(\"vision embedding does not match language input\");\n    }\n    const auto rows = end - begin;\n    InjectRows<<<(rows * width * hc + 255) / 256, 256, 0, stream>>>(\n        hidden + std::size_t{begin - position} * width * hc,\n        embedding.data() + std::size_t{begin - image.grid.offset} * width, rows,\n        width, hc);\n    Check(hipGetLastError());\n  }",
+      "new": "  if (prompt_->images.size() > LIE_QWEN_VISION_MAX_GRIDS)\n    throw std::invalid_argument(\"too many image grids\");\n  std::array<lie_qwen_image_grid, LIE_QWEN_VISION_MAX_GRIDS> grids{};\n  for (std::size_t i = 0; i < prompt_->images.size(); ++i)\n    grids[i] = prompt_->images[i].grid;\n  std::array<lie_qwen_vision_inject_slice, LIE_QWEN_VISION_MAX_GRIDS> slices{};\n  std::size_t slice_count = 0;\n  lie_error policy_error{};\n  if (lie_qwen_vision_input_slices(grids.data(), prompt_->images.size(),\n                                   position, count, slices.data(), slices.size(),\n                                   &slice_count, &policy_error) != LIE_OK)\n    throw std::invalid_argument(policy_error.message);\n  for (std::size_t i = 0; i < slice_count; ++i) {\n    const auto slice = slices[i];\n    const auto index = slice.image_index;\n    const auto& image = prompt_->images[index];\n    if (!embeddings_[index])\n      embeddings_[index] = encoder_->Encode(image.pixels, {}, is_cancelled_);\n    const auto& embedding = *embeddings_[index];\n    if (embedding.width() != width || embedding.rows() != slice.image_rows)\n      throw std::logic_error(\"vision embedding does not match language input\");\n    InjectRows<<<(slice.rows * width * hc + 255) / 256, 256, 0, stream>>>(\n        hidden + std::size_t{slice.hidden_row} * width * hc,\n        embedding.data() + std::size_t{slice.embedding_row} * width,\n        slice.rows, width, hc);\n    Check(hipGetLastError());\n  }"
+    }
+  ]
+}

@@ -2,6 +2,20 @@
 
 # Development progress
 
+## October 17 — C17 Qwen Vision input policy
+
+The selected optimized Qwen Vision path now asks the C17 core whether encoder
+embeddings can be reused and which image rows overlap each input chunk. The
+transitional adapter still owns the prompt, encoder and HIP `InjectRows` launch;
+the image encoding and numerical algorithm are unchanged. A 10,000-layout
+CPU oracle, focused linked tests and ASan/UBSan pass. The generated HIP provider
+and both runtime-enabled bench/server products compile and expose the same C17
+policy. This is a 6.3 increment. Full Vision prompt/storage ownership, model
+and session retirement, original-model correctness, and phase E completion remain
+open. No GPU inference or performance benchmark ran at this intermediate point.
+[Validation receipt](development/validation/refactor-qwen-vision-input-policy-2026-10-17.json).
+
+
 ## October 17 — C17 Qwen model construction order
 
 The selected optimized Qwen model now executes its twelve construction stages

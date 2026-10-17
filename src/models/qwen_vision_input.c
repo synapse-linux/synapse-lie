@@ -21,6 +21,44 @@ static lie_status fail(lie_error *e,lie_status rc,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return rc;
 }
+lie_status lie_qwen_vision_input_reuse(bool previous_prompt,bool next_prompt,
+    size_t next_images,const uint8_t *previous_identity,size_t previous_bytes,
+    const uint8_t *next_identity,size_t next_bytes,
+    const void *previous_encoder,const void *next_encoder,bool *reuse,lie_error *e) {
+    if(!reuse||(previous_bytes&&!previous_identity)||(next_bytes&&!next_identity))
+        return fail(e,LIE_INVALID,"Invalid vision input identity");
+    if(next_prompt&&next_images&&!next_encoder)
+        return fail(e,LIE_INVALID,"image input has no vision encoder");
+    *reuse=previous_prompt&&next_prompt&&next_bytes!=0&&
+        previous_encoder==next_encoder&&previous_bytes==next_bytes&&
+        memcmp(previous_identity,next_identity,next_bytes)==0;
+    return LIE_OK;
+}
+lie_status lie_qwen_vision_input_slices(const lie_qwen_image_grid *grids,size_t n,
+    uint32_t position,uint32_t count,lie_qwen_vision_inject_slice *out,size_t capacity,
+    size_t *written,lie_error *e) {
+    if(!written||(n&&!grids)||(capacity&&!out)||n>LIE_QWEN_VISION_MAX_GRIDS||
+       (uint64_t)position+count>UINT32_MAX)
+        return fail(e,LIE_INVALID,"Invalid vision injection request");
+    size_t used=0;
+    const uint32_t request_end=position+count;
+    for(size_t i=0;i<n;++i) {
+        const lie_qwen_image_grid grid=grids[i];
+        const uint64_t image_rows=(uint64_t)grid.height*grid.width;
+        const uint64_t image_end=(uint64_t)grid.offset+image_rows;
+        if(!grid.height||!grid.width||image_end>INT32_MAX)
+            return fail(e,LIE_INVALID,"Invalid vision injection layout");
+        const uint32_t begin=position>grid.offset?position:grid.offset;
+        const uint32_t end=request_end<image_end?request_end:(uint32_t)image_end;
+        if(begin>=end)continue;
+        if(used>=capacity)return fail(e,LIE_BUFFER_SMALL,"Vision injection slice capacity exceeded");
+        out[used++]=(lie_qwen_vision_inject_slice){
+            .image_index=i,.hidden_row=begin-position,.embedding_row=begin-grid.offset,
+            .rows=end-begin,.image_rows=(uint32_t)image_rows};
+    }
+    *written=used;
+    return LIE_OK;
+}
 static void *allocate(const lie_host_allocator *a,size_t n) {
     return a->allocate?a->allocate(a->context,n):malloc(n);
 }
