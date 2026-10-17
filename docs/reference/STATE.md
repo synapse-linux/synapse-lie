@@ -329,6 +329,13 @@ The selected scalar sampling controls and their validation now live in a C17
 policy record. Grammar, DRY and bias references remain immutable loans in the
 transitional provider facade; this transfer does not alter committed history,
 RNG transitions, checkpoint bytes or the numerical draw order.
+The subsequent selected request owner groups the C17 policy, history, DRY,
+grammar snapshot and draw state behind `lie_request_sampler`. The grammar
+program/vocabulary and bias remain immutable provider loans. A speculative
+copy owns independent mutable history, grammar, DRY and deferred draw; failed
+accept/reset leaves the logical state in place. The provider still selects
+distribution/reporting and the outer decode cycle. None of this request state
+is persisted in DS4 model-prefix snapshots or alters KV cache identity.
 
 The owned C17 compact/speculative probability component uses borrowed rows and
 caller-owned scratch only. It retains no proposal, model state or pointers, and

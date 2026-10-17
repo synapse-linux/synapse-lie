@@ -1,0 +1,58 @@
+/* SPDX-License-Identifier: MIT */
+/* Request-owned sampling state; numerical logits and immutable loans stay outside. */
+#ifndef LIE_REQUEST_SAMPLER_H
+#define LIE_REQUEST_SAMPLER_H
+#include "lie/sampling.h"
+#include "lie/sampling_storage.h"
+#include "lie/grammar_vocabulary.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+#define LIE_REQUEST_SAMPLER_ABI 1u
+typedef struct lie_request_sampler lie_request_sampler;
+typedef enum {
+  LIE_REQUEST_SAMPLER_OK,
+  LIE_REQUEST_SAMPLER_INVALID,
+  LIE_REQUEST_SAMPLER_HISTORY,
+  LIE_REQUEST_SAMPLER_DRY,
+  LIE_REQUEST_SAMPLER_GRAMMAR,
+  LIE_REQUEST_SAMPLER_RESOURCE
+} lie_request_sampler_domain;
+typedef struct {
+  lie_request_sampler_domain domain;
+  /* Native status of the failing subsystem, or zero for INVALID/RESOURCE. */
+  int detail;
+} lie_request_sampler_result;
+/* Program and vocabulary are borrowed immutable loans and must outlive every
+ * clone. They must be supplied together. Dry breakers are copied by dry_create.
+ * initial_rng is the caller's already-resolved seed, including random-seed
+ * handling. Body, history, grammar and DRY are owned by the returned state.
+ * No device, model, scheduler or global cache is accessed. Caller serializes. */
+lie_request_sampler_result lie_request_sampler_create(
+    const lie_sampling_policy *, const lie_dry_options *, uint32_t dry_vocabulary,
+    const lie_dry_breaker *, size_t breaker_count,
+    const lie_grammar_program *, const lie_grammar_vocabulary *,
+    const uint32_t *initial_history, size_t history_count,
+    uint64_t initial_rng, lie_request_sampler **);
+lie_request_sampler_result lie_request_sampler_clone(
+    const lie_request_sampler *, lie_request_sampler **);
+void lie_request_sampler_destroy(lie_request_sampler *);
+/* Reset and accept publish grammar/history/DRY together. Refusal preserves
+ * logical request state; history allocation diagnostics may grow on refusal.
+ * Reset clears a deferred token but preserves RNG. Accept changes neither. */
+lie_request_sampler_result lie_request_sampler_reset(
+    lie_request_sampler *, const uint32_t *, size_t);
+lie_request_sampler_result lie_request_sampler_accept(
+    lie_request_sampler *, const uint32_t *, size_t);
+/* For speculative draft q: clone, then remove its grammar loan and snapshot.
+ * Target p keeps its independent original state. */
+void lie_request_sampler_clear_constraint(lie_request_sampler *);
+const lie_sampling_policy *lie_request_sampler_policy(const lie_request_sampler *);
+const lie_sampling_history *lie_request_sampler_history(const lie_request_sampler *);
+const lie_grammar_state *lie_request_sampler_grammar(const lie_request_sampler *);
+lie_dry_state *lie_request_sampler_dry(const lie_request_sampler *);
+lie_sampling_draw_state *lie_request_sampler_draw(lie_request_sampler *);
+#ifdef __cplusplus
+}
+#endif
+#endif

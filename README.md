@@ -64,6 +64,10 @@ bit-parity cases, including graph replay. A separate original Qwen C1 witness
 preserves all IDs against the saved control and exposes the same40-entry Dense
 plan through bench and HTTP. Wider operator retirement remains under
 qualification; these checks establish no model quality or throughput result.
+The selected request sampler now stores its mutable history, DRY, grammar and
+draw state under one C17 owner; Gufo still supplies immutable loans and the
+transitional numerical sampling/Session calls. This host-checked transfer is
+not an original-model or performance qualification.
 The next owned HIP boundary covers activation narrowing/widening, SiLU,
 SwiGLU and sigmoid multiplication.252 original-kernel bit/tail checks and a
 separate original Qwen bench/HTTP C1 comparison pass; fused and recurrent

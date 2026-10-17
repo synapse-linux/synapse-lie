@@ -1,0 +1,163 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Selected SamplerState mutable request state is C17-owned; immutable provider constraint, dry configuration and bias remain loans. OFF remains unchanged.",
+  "edits": [
+    {
+      "path": "src/core/json_constraint.hpp",
+      "old": "struct TokenConstraint {\n  std::shared_ptr<const JsonConstraint> grammar;\n  std::shared_ptr<const ConstraintVocabulary> vocabulary;\n  [[nodiscard]] std::shared_ptr<const std::vector<std::uint8_t>> Allowed(\n      const JsonConstraint::State& state) const;\n",
+      "new": "struct TokenConstraint {\n  std::shared_ptr<const JsonConstraint> grammar;\n  std::shared_ptr<const ConstraintVocabulary> vocabulary;\n  [[nodiscard]] std::shared_ptr<const std::vector<std::uint8_t>> Allowed(\n      const JsonConstraint::State& state) const;\n#if LIE_C17_SAMPLING\n  [[nodiscard]] const lie_grammar_program* NativeProgram() const noexcept {\n    return grammar ? grammar->c17_program_.get() : nullptr;\n  }\n  [[nodiscard]] const lie_grammar_vocabulary* NativeVocabulary() const noexcept {\n    return vocabulary ? vocabulary->c17_vocabulary_.get() : nullptr;\n  }\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "#include \"src/core/json_constraint.hpp\"\n",
+      "new": "#include \"src/core/json_constraint.hpp\"\n#if LIE_C17_SAMPLING\n#include \"gufo_request_sampler.hpp\"\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "    return config_.constraint ? config_.constraint->Allowed(constraint_state_) : nullptr;\n",
+      "new": "#if LIE_C17_SAMPLING\n    return config_.constraint ? config_.constraint->Allowed(state_.grammar()) : nullptr;\n#else\n    return config_.constraint ? config_.constraint->Allowed(constraint_state_) : nullptr;\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "    return history_.penalties();\n",
+      "new": "    return state_.penalties();\n"
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "    return {draw_.rng, lie_sampling_draw_peek(&draw_, &token)\n",
+      "new": "    return {state_.draw()->rng, lie_sampling_draw_peek(state_.draw(), &token)\n"
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "    lie_sampling_draw_set_rng(&draw_, state.rng);\n    if (state.pending) (void)lie_sampling_draw_defer(&draw_, *state.pending);\n",
+      "new": "    lie_sampling_draw_set_rng(state_.draw(), state.rng);\n    if (state.pending) (void)lie_sampling_draw_defer(state_.draw(), *state.pending);\n"
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "  SamplingConfig config_;\n  JsonConstraint::State constraint_state_;\n#if LIE_C17_SAMPLING\n  lie_gufo::OwnedHistory history_;\n  lie_gufo::OwnedDry dry_;\n#else\n  std::vector<TokenId> history_;\n  std::vector<TokenPenalty> penalty_counts_;\n  std::vector<Probability> candidate_scratch_;\n#endif\n#if LIE_C17_SAMPLING\n  lie_sampling_draw_state draw_{};\n#else\n  std::uint64_t rng_state_{0};\n  std::optional<TokenId> pending_sample_;\n#endif\n",
+      "new": "  SamplingConfig config_;\n#if LIE_C17_SAMPLING\n  lie_gufo::OwnedRequestSampler state_;\n#else\n  JsonConstraint::State constraint_state_;\n  std::vector<TokenId> history_;\n  std::vector<TokenPenalty> penalty_counts_;\n  std::vector<Probability> candidate_scratch_;\n  std::uint64_t rng_state_{0};\n  std::optional<TokenId> pending_sample_;\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "SamplerState::SamplerState(SamplingConfig config,\n                           std::span<const TokenId> initial_history)\n    : config_(config)\n#if LIE_C17_SAMPLING\n      , dry_(config.dry) {\n  lie_sampling_draw_init(&draw_, InitialRngState(config.seed));\n#else\n      , rng_state_(InitialRngState(config.seed)) {\n#endif\n  config_.Validate();\n  if (config_.constraint)\n    constraint_state_ = config_.constraint->grammar->Start();\n#if LIE_C17_SAMPLING\n  dry_.check(initial_history);\n  lie_gufo::history_reset(config_, history_, initial_history);\n  dry_.reset(initial_history);\n#else\n  history_.assign(initial_history.begin(), initial_history.end());\n  TrimHistory();\n  RebuildPenaltyCounts();\n#endif\n}\n",
+      "new": "SamplerState::SamplerState(SamplingConfig config,\n                           std::span<const TokenId> initial_history)\n    : config_(config)\n#if !LIE_C17_SAMPLING\n      , rng_state_(InitialRngState(config.seed))\n#endif\n{\n  config_.Validate();\n#if LIE_C17_SAMPLING\n  state_ = lie_gufo::OwnedRequestSampler(config_, config_.dry, config_.constraint,\n                                          initial_history, InitialRngState(config.seed));\n#else\n  if (config_.constraint)\n    constraint_state_ = config_.constraint->grammar->Start();\n  history_.assign(initial_history.begin(), initial_history.end());\n  TrimHistory();\n  RebuildPenaltyCounts();\n#endif\n}\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "SamplerState::SamplerState(const SamplerState& other)\n    : config_(other.config_),\n      constraint_state_(other.constraint_state_),\n      history_(other.history_),\n#if LIE_C17_SAMPLING\n      dry_(other.dry_),\n      draw_(other.draw_) {}\n#else\n      penalty_counts_(other.penalty_counts_),\n      rng_state_(other.rng_state_),\n      pending_sample_(other.pending_sample_) {}\n#endif\n",
+      "new": "SamplerState::SamplerState(const SamplerState& other)\n    : config_(other.config_)\n#if LIE_C17_SAMPLING\n      , state_(other.state_) {}\n#else\n      , constraint_state_(other.constraint_state_), history_(other.history_),\n      penalty_counts_(other.penalty_counts_), rng_state_(other.rng_state_),\n      pending_sample_(other.pending_sample_) {}\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  config_ = other.config_;\n  constraint_state_ = other.constraint_state_;\n  history_ = other.history_;\n#if LIE_C17_SAMPLING\n  dry_ = other.dry_;\n  lie_sampling_draw_copy(&draw_, &other.draw_);\n#endif\n#if !LIE_C17_SAMPLING\n  penalty_counts_ = other.penalty_counts_;\n  candidate_scratch_.clear();\n#endif\n#if !LIE_C17_SAMPLING\n  rng_state_ = other.rng_state_;\n  pending_sample_ = other.pending_sample_;\n#endif\n",
+      "new": "#if LIE_C17_SAMPLING\n  auto next = other.state_;\n  config_ = other.config_;\n  state_ = std::move(next);\n#else\n  config_ = other.config_;\n  constraint_state_ = other.constraint_state_;\n  history_ = other.history_;\n  penalty_counts_ = other.penalty_counts_;\n  candidate_scratch_.clear();\n  rng_state_ = other.rng_state_;\n  pending_sample_ = other.pending_sample_;\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  copy.config_.constraint.reset();\n  copy.constraint_state_.clear();\n",
+      "new": "  copy.config_.constraint.reset();\n#if LIE_C17_SAMPLING\n  copy.state_.clearConstraint();\n#else\n  copy.constraint_state_.clear();\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "#if LIE_C17_SAMPLING\n  const auto mask = config_.constraint->Allowed(constraint_state_);\n  return lie_gufo::grammar_mask(logits, ids, *mask);\n",
+      "new": "#if LIE_C17_SAMPLING\n  const auto mask = config_.constraint->Allowed(state_.grammar());\n  return lie_gufo::grammar_mask(logits, ids, *mask);\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  return history_.tokens();\n",
+      "new": "  return state_.tokens();\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  return draw_.rng;\n",
+      "new": "  return state_.draw()->rng;\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  return &draw_.rng;\n",
+      "new": "  return &state_.draw()->rng;\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  lie_sampling_draw_set_rng(&draw_, state);\n",
+      "new": "  lie_sampling_draw_set_rng(state_.draw(), state);\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  lie_sampling_draw_copy(&draw_, &other.draw_);\n",
+      "new": "  lie_sampling_draw_copy(state_.draw(), other.state_.draw());\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "#if LIE_C17_SAMPLING\n  auto next = config_.constraint ? config_.constraint->grammar->Start()\n                                 : JsonConstraint::State{};\n  dry_.check(tokens);\n  lie_gufo::history_reset(config_, history_, tokens);\n  dry_.reset(tokens);\n  constraint_state_ = std::move(next);\n  lie_sampling_draw_clear_pending(&draw_);\n",
+      "new": "#if LIE_C17_SAMPLING\n  state_.reset(tokens);\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "#if LIE_C17_SAMPLING\n  dry_.check(tokens);\n  if (config_.constraint) {\n    auto next = constraint_state_;\n    for (const auto token : tokens)\n      next = config_.constraint->vocabulary->Accept(\n          *config_.constraint->grammar, next, token);\n    lie_gufo::history_accept(history_, tokens);\n    constraint_state_ = std::move(next);\n  } else {\n    lie_gufo::history_accept(history_, tokens);\n  }\n  dry_.accept(tokens);\n",
+      "new": "#if LIE_C17_SAMPLING\n  state_.accept(tokens);\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "history_.penalties(), dry_.get()",
+      "new": "state_.penalties(), state_.dry()"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "history_.penalties(), token_ids, dry_.get()",
+      "new": "state_.penalties(), token_ids, state_.dry()"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  if (!lie_sampling_draw_defer(&draw_, token)) {\n",
+      "new": "  if (!lie_sampling_draw_defer(state_.draw(), token)) {\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  const bool has_pending = lie_sampling_draw_peek(&draw_, &pending_token);\n",
+      "new": "  const bool has_pending = lie_sampling_draw_peek(state_.draw(), &pending_token);\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "    if (config_.constraint &&\n        !config_.constraint->Allowed(constraint_state_)->at(token))\n",
+      "new": "    if (config_.constraint &&\n#if LIE_C17_SAMPLING\n        !config_.constraint->Allowed(state_.grammar())->at(token))\n#else\n        !config_.constraint->Allowed(constraint_state_)->at(token))\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "    lie_sampling_draw_clear_pending(&draw_);\n",
+      "new": "    lie_sampling_draw_clear_pending(state_.draw());\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  const auto counts = history_.penalties();\n",
+      "new": "  const auto counts = state_.penalties();\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "  if (dry_.get()) value = lie_dry_adjust(dry_.get(),token,static_cast<float>(value));\n",
+      "new": "  if (state_.dry()) value = lie_dry_adjust(state_.dry(),token,static_cast<float>(value));\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "#if LIE_C17_SAMPLING\n  dry_.prepare();\n#endif\n",
+      "new": "#if LIE_C17_SAMPLING\n  lie_dry_prepare(state_.dry());\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "history_.penalties(), {}, dry_.get()",
+      "new": "state_.penalties(), {}, state_.dry()"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "#if LIE_C17_SAMPLING\n  const auto mask = config_.constraint->Allowed(constraint_state_);\n  if (logits.size() != mask->size())\n",
+      "new": "#if LIE_C17_SAMPLING\n  const auto mask = config_.constraint->Allowed(state_.grammar());\n  if (logits.size() != mask->size())\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "history_.penalties(), *mask, dry_.get()",
+      "new": "state_.penalties(), *mask, state_.dry()"
+    }
+  ]
+}

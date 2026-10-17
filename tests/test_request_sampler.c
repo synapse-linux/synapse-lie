@@ -1,0 +1,99 @@
+/* SPDX-License-Identifier: MIT */
+/* Synthetic host state transitions. No model inference or GPU evidence. */
+#include "lie/request_sampler.h"
+#include <assert.h>
+#include <stdio.h>
+
+static void grammar_fixture(lie_grammar_program **program,
+                            lie_grammar_vocabulary **vocabulary) {
+  const lie_grammar_range rules[] = {{0, 1}}, sequences[] = {{0, 1}};
+  const uint32_t symbols[] = {LIE_GRAMMAR_TERMINAL};
+  uint8_t classes[32] = {0};
+  classes['a' / 8] |= (uint8_t)(1u << ('a' % 8));
+  lie_grammar_description grammar;
+  lie_grammar_description_init(&grammar);
+  grammar.rules = rules; grammar.rule_count = 1;
+  grammar.sequences = sequences; grammar.sequence_count = 1;
+  grammar.symbols = symbols; grammar.symbol_count = 1;
+  grammar.classes = classes; grammar.class_count = 1;
+  assert(lie_grammar_program_create(&grammar, program) == LIE_GRAMMAR_OK);
+  const lie_token_piece pieces[] = {
+      {(const uint8_t *)"a", 1, false},
+      {(const uint8_t *)"b", 1, false},
+      {NULL, 0, true}};
+  lie_vocabulary_description vocab;
+  lie_vocabulary_description_init(&vocab);
+  vocab.pieces = pieces; vocab.count = 3;
+  assert(lie_vocabulary_create(&vocab, vocabulary) == LIE_GRAMMAR_OK);
+}
+int main(void) {
+  lie_sampling_policy policy;
+  lie_sampling_policy_init(&policy);
+  policy.repeat_last_n = 4;
+  policy.repeat_penalty = 1.1f;
+  policy.frequency_penalty = 0.5f;
+  lie_dry_options dry;
+  lie_dry_options_init(&dry);
+  dry.multiplier = 1.0f;
+  dry.penalty_last_n = 4;
+  lie_grammar_program *program = NULL;
+  lie_grammar_vocabulary *vocabulary = NULL;
+  grammar_fixture(&program, &vocabulary);
+  lie_request_sampler *state = NULL, *draft = NULL;
+  const uint32_t prompt[] = {1, 0};
+  lie_request_sampler_result rc = lie_request_sampler_create(
+      &policy, &dry, 3, NULL, 0, program, vocabulary, prompt, 2, 123, &state);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK && state);
+  assert(lie_request_sampler_history(state)->token_count == 2);
+  assert(lie_request_sampler_history(state)->penalty_count == 2);
+  assert(lie_request_sampler_grammar(state));
+  assert(lie_request_sampler_draw(state)->rng == 123);
+  assert(lie_sampling_draw_defer(lie_request_sampler_draw(state), 2));
+  rc = lie_request_sampler_clone(state, &draft);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK && draft);
+  assert(lie_request_sampler_history(draft)->tokens !=
+         lie_request_sampler_history(state)->tokens);
+  assert(lie_request_sampler_grammar(draft) != lie_request_sampler_grammar(state));
+  assert(lie_request_sampler_dry(draft) != lie_request_sampler_dry(state));
+  uint32_t pending = 0;
+  assert(lie_sampling_draw_peek(lie_request_sampler_draw(draft), &pending) && pending == 2);
+  const uint32_t invalid_grammar = 1;
+  rc = lie_request_sampler_accept(state, &invalid_grammar, 1);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_GRAMMAR && rc.detail == LIE_GRAMMAR_NO_TOKEN);
+  assert(lie_request_sampler_history(state)->token_count == 2);
+  assert(lie_sampling_draw_peek(lie_request_sampler_draw(state), &pending) && pending == 2);
+  const uint32_t invalid_dry = 3;
+  rc = lie_request_sampler_accept(state, &invalid_dry, 1);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_DRY && rc.detail == LIE_DRY_INVALID);
+  assert(lie_request_sampler_history(state)->token_count == 2);
+  rc = lie_request_sampler_reset(state, &invalid_dry, 1);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_DRY && rc.detail == LIE_DRY_INVALID);
+  assert(lie_request_sampler_history(state)->token_count == 2);
+  assert(lie_request_sampler_grammar(state));
+  assert(lie_sampling_draw_peek(lie_request_sampler_draw(state), &pending) && pending == 2);
+  const uint32_t accepted = 0;
+  rc = lie_request_sampler_accept(state, &accepted, 1);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK);
+  assert(lie_request_sampler_history(state)->token_count == 3);
+  assert(lie_request_sampler_history(state)->penalties[0].generated_count == 1);
+  assert(lie_grammar_complete(lie_request_sampler_grammar(state)));
+  assert(lie_request_sampler_history(draft)->token_count == 2);
+  lie_request_sampler_clear_constraint(draft);
+  assert(!lie_request_sampler_grammar(draft));
+  rc = lie_request_sampler_accept(draft, &invalid_grammar, 1);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK);
+  assert(lie_request_sampler_history(draft)->token_count == 3);
+  rc = lie_request_sampler_reset(state, prompt, 2);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK);
+  assert(!lie_grammar_complete(lie_request_sampler_grammar(state)));
+  assert(!lie_sampling_draw_peek(lie_request_sampler_draw(state), &pending));
+  assert(lie_request_sampler_draw(state)->rng == 123);
+  assert(lie_request_sampler_history(state)->penalty_count == 2);
+  assert(lie_request_sampler_history(state)->penalties[0].generated_count == 0);
+  lie_request_sampler_destroy(draft);
+  lie_request_sampler_destroy(state);
+  lie_vocabulary_release(vocabulary);
+  lie_grammar_program_release(program);
+  puts("request sampler state: OK (synthetic host)");
+  return 0;
+}

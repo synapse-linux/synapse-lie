@@ -1419,6 +1419,18 @@ consumer translation units require a matching complete rebuild. Public C engine/
 HTTP/cache/event/metric contracts are unchanged. Source/fixtures remain unverified
 until final qualification. See [native storage](../development/C17-SAMPLING.md#native-sampler-buffer-ownership).
 
+`lie/request_sampler.h` adds request-sampler ABI 1. One opaque C17 owner holds
+the policy copy, bounded history, DRY state, grammar snapshot and draw state.
+Immutable grammar program and vocabulary are borrowed together and must outlive
+all speculative clones. Create/clone produce independent mutable state; reset
+preserves RNG but clears a deferred token; accept changes neither. Grammar and
+DRY validation precede history publication, and a failed transition preserves
+the logical request state. Callers serialize transitions and release borrowed
+views before mutation. The selected Gufo sampler uses this owner through a
+private C++ exception/span facade; the format-only OFF sampler retains its
+previous layout. Numerical logits and bias loans remain outside this ABI.
+No public executor, HTTP, metrics or checkpoint layout changes.
+
 `lie/sampling_distribution.h` adds separate distribution ABI 1 for tagged ranked
 rows, mutable proposal output and immutable proposal views. Caller-owned storage
 and growth supply all workspace; borrowed sources stay disjoint. Builder refusal

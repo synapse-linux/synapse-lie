@@ -85,6 +85,30 @@ int main() {
     assert(!state.empty());
   }
   assert(grammar->Complete(state) && vocabulary->Allowed(*grammar, state)[6]);
+  SamplingConfig constrained_config;
+  auto writable_constraint = std::make_shared<TokenConstraint>();
+  writable_constraint->grammar = grammar;
+  writable_constraint->vocabulary = vocabulary;
+  constrained_config.constraint = writable_constraint;
+  constrained_config.repeat_penalty = 1.2F;
+  constrained_config.frequency_penalty = 0.25F;
+  SamplerState constrained(constrained_config, std::span<const TokenId>(tokens, 2));
+  const auto first_mask = constrained.SamplingObservationAllowed();
+  assert(first_mask && (*first_mask)[0] && !(*first_mask)[5]);
+  auto speculative = constrained;
+  bool bad_token = false;
+  try { speculative.Accept(5); } catch (const std::runtime_error&) { bad_token = true; }
+  assert(bad_token && speculative.history().size() == 2);
+  assert(speculative.SamplingObservationAllowed() == first_mask);
+  speculative.Accept(0);
+  assert(speculative.history().size() == 3 && constrained.history().size() == 2);
+  const auto second_mask = speculative.SamplingObservationAllowed();
+  assert(second_mask && (*second_mask)[2] && !(*second_mask)[5]);
+  auto unconstrained = speculative.WithoutConstraint();
+  assert(!unconstrained.SamplingObservationAllowed());
+  assert(unconstrained.history().size() == 3);
+  speculative.ResetHistory({});
+  assert(speculative.history().empty() && speculative.SamplingObservationAllowed() == first_mask);
   auto parameters = gufo::json::parse(
       R"({"type":"object","properties":{"path":{"type":"string","enum":["a"]}},"required":["path"],"additionalProperties":false})");
   auto tool = JsonConstraint::Compile(parameters, true);

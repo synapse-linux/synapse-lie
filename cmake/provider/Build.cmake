@@ -202,6 +202,11 @@ foreach(name IN ITEMS src/dry.c include/lie/dry.h src/penalties.c include/lie/pe
   file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
   string(JSON owned_sampling SET "${owned_sampling}" "${name}" "\"${hash}\"")
 endforeach()
+foreach(name IN ITEMS src/request_sampler.c include/lie/request_sampler.h
+    adapters/gufo_request_sampler.hpp adapters/gufo-state/request-sampler-edits.json)
+  file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+  string(JSON owned_sampling SET "${owned_sampling}" "${name}" "\"${hash}\"")
+endforeach()
 string(JSON receipt SET "${receipt}" owned_sampling_files "${owned_sampling}")
 if(LIE_VISION_WEIGHT_DECODE)
   string(JSON receipt SET "${receipt}" vision_weight_decode true)

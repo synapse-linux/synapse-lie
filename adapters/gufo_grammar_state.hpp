@@ -14,7 +14,9 @@
 namespace lie_gufo {
 class RequestGrammarState {
   lie_grammar_state *state_ = nullptr;
-  explicit RequestGrammarState(lie_grammar_state *state) noexcept : state_(state) {}
+  bool owned_ = true;
+  explicit RequestGrammarState(lie_grammar_state *state, bool owned = true) noexcept
+    : state_(state), owned_(owned) {}
   static lie_grammar_state *duplicate(const lie_grammar_state *state) {
     if (!state) return nullptr;
     lie_grammar_state *copy = nullptr;
@@ -45,19 +47,20 @@ public:
     bool operator==(const Iterator &) const = default;
   };
   RequestGrammarState() = default;
-  ~RequestGrammarState() { lie_grammar_state_release(state_); }
+  ~RequestGrammarState() { if (owned_) lie_grammar_state_release(state_); }
   RequestGrammarState(const RequestGrammarState &other)
     : state_(duplicate(other.state_)) {}
   RequestGrammarState(RequestGrammarState &&other) noexcept
-    : state_(std::exchange(other.state_, nullptr)) {}
+    : state_(std::exchange(other.state_, nullptr)), owned_(std::exchange(other.owned_, true)) {}
   RequestGrammarState &operator=(const RequestGrammarState &other) {
     if (this != &other) { RequestGrammarState staging(other); swap(staging); }
     return *this;
   }
   RequestGrammarState &operator=(RequestGrammarState &&other) noexcept {
     if (this != &other) {
-      lie_grammar_state_release(state_);
+      if (owned_) lie_grammar_state_release(state_);
       state_ = std::exchange(other.state_, nullptr);
+      owned_ = std::exchange(other.owned_, true);
     }
     return *this;
   }
@@ -65,11 +68,15 @@ public:
   static RequestGrammarState adopt(lie_grammar_state *state) noexcept {
     return RequestGrammarState(state);
   }
+  // A short-lived view for provider mask lookups. It cannot outlive its C17 owner.
+  static RequestGrammarState borrow(const lie_grammar_state *state) noexcept {
+    return RequestGrammarState(const_cast<lie_grammar_state *>(state), false);
+  }
   const lie_grammar_state *native() const noexcept { return state_; }
   size_t size() const noexcept { return lie_grammar_state_count(state_); }
   bool empty() const noexcept { return size() == 0; }
-  void clear() noexcept { lie_grammar_state_release(state_); state_ = nullptr; }
-  void swap(RequestGrammarState &other) noexcept { std::swap(state_, other.state_); }
+  void clear() noexcept { if (owned_) lie_grammar_state_release(state_); state_ = nullptr; owned_ = true; }
+  void swap(RequestGrammarState &other) noexcept { std::swap(state_, other.state_); std::swap(owned_, other.owned_); }
   Frame operator[](size_t index) const {
     lie_grammar_frame f{};
     if (lie_grammar_state_frame(state_, index, &f) != LIE_GRAMMAR_OK)

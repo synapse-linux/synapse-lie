@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: MIT
+// Transitional exception/span facade. Request state transitions belong to C17.
+#ifndef LIE_GUFO_REQUEST_SAMPLER_HPP
+#define LIE_GUFO_REQUEST_SAMPLER_HPP
+#include "lie/request_sampler.h"
+#include "gufo_sampling_storage.hpp"
+#include "gufo_dry.hpp"
+#include "gufo_grammar_vocabulary.hpp"
+#include <span>
+#include <utility>
+namespace lie_gufo {
+inline void request_sampler_check(lie_request_sampler_result result) {
+  switch (result.domain) {
+  case LIE_REQUEST_SAMPLER_OK: return;
+  case LIE_REQUEST_SAMPLER_HISTORY:
+    storage_history_check(static_cast<lie_sampling_history_status>(result.detail)); return;
+  case LIE_REQUEST_SAMPLER_DRY:
+    dry_check(static_cast<lie_dry_status>(result.detail)); return;
+  case LIE_REQUEST_SAMPLER_GRAMMAR:
+    vocabulary_check(static_cast<lie_grammar_status>(result.detail)); return;
+  case LIE_REQUEST_SAMPLER_RESOURCE: throw std::bad_alloc();
+  case LIE_REQUEST_SAMPLER_INVALID:
+    throw std::invalid_argument("invalid C17 request sampler state");
+  }
+  throw std::logic_error("unknown C17 request sampler status");
+}
+class OwnedRequestSampler {
+  lie_request_sampler *state_{};
+public:
+  OwnedRequestSampler() = default;
+  OwnedRequestSampler(const lie_sampling_policy &policy,
+                      const std::shared_ptr<const DryConfig> &dry_config,
+                      const std::shared_ptr<const gufo::sampling::TokenConstraint> &grammar_config,
+                      std::span<const uint32_t> initial, uint64_t rng) {
+    const auto *constraint = grammar_config.get();
+    const auto *dry = dry_config.get();
+    request_sampler_check(lie_request_sampler_create(
+      &policy,
+      dry ? &dry->options : nullptr, dry ? dry->vocabulary : 0,
+      dry && dry->breakers ? dry->breakers->data() : nullptr,
+      dry && dry->breakers ? dry->breakers->size() : 0,
+      constraint ? constraint->NativeProgram() : nullptr,
+      constraint ? constraint->NativeVocabulary() : nullptr,
+      initial.data(), initial.size(), rng, &state_));
+  }
+  ~OwnedRequestSampler() { lie_request_sampler_destroy(state_); }
+  OwnedRequestSampler(const OwnedRequestSampler &other) {
+    if (other.state_) request_sampler_check(lie_request_sampler_clone(other.state_, &state_));
+  }
+  OwnedRequestSampler &operator=(const OwnedRequestSampler &other) {
+    if (this != &other) { OwnedRequestSampler next(other); swap(next); }
+    return *this;
+  }
+  OwnedRequestSampler(OwnedRequestSampler &&other) noexcept
+    : state_(std::exchange(other.state_, nullptr)) {}
+  OwnedRequestSampler &operator=(OwnedRequestSampler &&other) noexcept {
+    if (this != &other) {
+      lie_request_sampler_destroy(state_);
+      state_ = std::exchange(other.state_, nullptr);
+    }
+    return *this;
+  }
+  void swap(OwnedRequestSampler &other) noexcept { std::swap(state_, other.state_); }
+  void reset(std::span<const uint32_t> ids) {
+    request_sampler_check(lie_request_sampler_reset(state_, ids.data(), ids.size()));
+  }
+  void accept(std::span<const uint32_t> ids) {
+    request_sampler_check(lie_request_sampler_accept(state_, ids.data(), ids.size()));
+  }
+  void clearConstraint() noexcept { lie_request_sampler_clear_constraint(state_); }
+  std::span<const uint32_t> tokens() const noexcept {
+    const auto *h = lie_request_sampler_history(state_);
+    return h ? std::span<const uint32_t>(h->tokens, h->token_count)
+             : std::span<const uint32_t>{};
+  }
+  std::span<const lie_sampling_penalty> penalties() const noexcept {
+    const auto *h = lie_request_sampler_history(state_);
+    return h ? std::span<const lie_sampling_penalty>(h->penalties, h->penalty_count)
+             : std::span<const lie_sampling_penalty>{};
+  }
+  lie_dry_state *dry() const noexcept { return lie_request_sampler_dry(state_); }
+  lie_sampling_draw_state *draw() const noexcept { return lie_request_sampler_draw(state_); }
+  RequestGrammarState grammar() const noexcept {
+    return RequestGrammarState::borrow(lie_request_sampler_grammar(state_));
+  }
+};
+} // namespace lie_gufo
+#endif

@@ -20278,3 +20278,15 @@ checks the r155 selected source and linked Model/Session symbols. It confirms
 that sampling state, the complete decode cycle, outer Model/Session methods,
 device execution and final product dependency still require transfer or
 qualification. This is a source audit and changes no inference algorithm.
+
+### Phase E: selected Qwen request sampler state (October17)
+
+The selected `SamplerState` now holds one C17 request owner for its policy copy,
+history, DRY, grammar snapshot and RNG/deferred token. Immutable constraint,
+vocabulary and bias configuration remain borrowed from the provider. A rejected
+grammar or DRY token leaves the committed state untouched; speculative copies
+own independent state. Source-bound ON and diagnostic OFF providers build; the
+selected bench/server link and report build identity with GPU visibility
+masked. Focused normal and ASan/UBSan host tests pass. Numerical sampling
+dispatch, session decode, original-model parity and phase-end performance
+qualification remain open under 6.1/6.2.

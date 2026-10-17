@@ -906,6 +906,13 @@ focused checks, original-model qualification and merge status remain distinct.
   and format-only constructor recipes preserve the native standalone fallback.
   Original-model finish/quality and sampler/RNG qualification remain open;
   this does not retire the outer Model or Session.
+  The selected request sampler now has one C17 mutable owner for policy copy,
+  history, DRY, grammar snapshot and RNG/deferred token. Its source-bound ON
+  and diagnostic OFF providers, linked product and focused host sanitizer
+  checks pass. Immutable constraint/vocabulary and bias loans remain in the
+  provider, as do distribution/reporting decisions and the outer decode
+  cycle. This is a 6.1 ownership increment; original-model parity and 6.1
+  retirement remain open. See the [request-state receipt](validation/refactor-qwen-request-sampler-2026-10-17.json).
   Text/image prompt parity passes in both numerical build profiles and under
   ASan/UBSan; see the [preparation receipt](validation/refactor-vision-tokenizer-preparation-2026-10-17.json).
   Private Model/Session internals remain under6.2. Image boundaries and
