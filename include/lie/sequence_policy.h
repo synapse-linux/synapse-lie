@@ -71,6 +71,11 @@ lie_status lie_sequence_check_prefill_setup(const lie_sequence_setup_state *,
     lie_error *);
 lie_status lie_sequence_check_eos_setup(lie_eos_policy,
     const lie_sequence_setup_state *, lie_error *);
+/* Shared finite/range checks for core request input and the transitional
+ * provider ABI. Provider-specific sampling support remains separate. */
+bool lie_generation_numeric_valid(const lie_generation_options *);
+lie_status lie_sequence_check_generation_setup(const lie_sequence_setup_state *,
+    const lie_generation_options *, lie_error *);
 #ifdef __cplusplus
 }
 #endif

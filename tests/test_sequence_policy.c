@@ -2,6 +2,7 @@
 /* CPU control fixtures only; no model forward or numerical parity claim. */
 #include "lie/sequence_policy.h"
 #include <assert.h>
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -154,9 +155,30 @@ static void setup_admission(void) {
     state.sampling_started=true;
     assert(lie_sequence_check_eos_setup(LIE_EOS_STOP,&state,&e)==LIE_INVALID);
 }
+static void generation_setup(void) {
+    lie_error e={0};lie_sequence_setup_state state={0};
+    lie_generation_options options={.abi_version=LIE_GENERATION_ABI,
+        .struct_bytes=sizeof(options),.top_p=1,.seed=-1};
+    assert(lie_generation_numeric_valid(&options));
+    assert(lie_sequence_check_generation_setup(&state,&options,&e)==LIE_OK);
+    options.frequency_penalty=-2;options.presence_penalty=2;
+    options.temperature=2;options.min_p=1;
+    assert(lie_generation_numeric_valid(&options));
+    options.temperature=NAN;
+    assert(!lie_generation_numeric_valid(&options));
+    assert(lie_sequence_check_generation_setup(&state,&options,&e)==LIE_INVALID);
+    assert(!strcmp(e.message,"invalid generation controls or started sequence"));
+    options.temperature=0;
+    state.position=4;
+    assert(lie_sequence_check_generation_setup(&state,&options,&e)==LIE_INVALID);
+    state.live_configuring=true;
+    assert(lie_sequence_check_generation_setup(&state,&options,&e)==LIE_OK);
+    options.abi_version++;
+    assert(lie_sequence_check_generation_setup(&state,&options,&e)==LIE_INVALID);
+}
 int main(void) {
     batch_admission();prefix_frontiers();completed_frontiers();completed_prefill();
-    live_frontiers();setup_admission();
+    live_frontiers();setup_admission();generation_setup();
     puts("C17 sequence policy: CPU admission/frontier controls passed; no inference");
     return 0;
 }

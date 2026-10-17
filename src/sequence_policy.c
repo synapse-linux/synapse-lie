@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/sequence_policy.h"
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -124,5 +125,27 @@ lie_status lie_sequence_check_eos_setup(lie_eos_policy policy,
         s->sampling_started || s->stopped)
         return refuse(e, LIE_INVALID,
                       "invalid EOS policy or started sequence");
+    return LIE_OK;
+}
+
+bool lie_generation_numeric_valid(const lie_generation_options *o) {
+    return o && isfinite(o->temperature) && o->temperature >= 0 &&
+        o->temperature <= 2 && isfinite(o->top_p) && o->top_p >= 0 &&
+        o->top_p <= 1 && o->top_k >= 0 && isfinite(o->min_p) &&
+        o->min_p >= 0 && o->min_p <= 1 &&
+        isfinite(o->frequency_penalty) && o->frequency_penalty >= -2 &&
+        o->frequency_penalty <= 2 && isfinite(o->presence_penalty) &&
+        o->presence_penalty >= -2 && o->presence_penalty <= 2 &&
+        o->seed >= -1;
+}
+
+lie_status lie_sequence_check_generation_setup(const lie_sequence_setup_state *s,
+    const lie_generation_options *o, lie_error *e) {
+    if (!s || !o || o->abi_version != LIE_GENERATION_ABI ||
+        o->struct_bytes != sizeof(*o) ||
+        (s->position && !s->live_configuring) ||
+        !lie_generation_numeric_valid(o))
+        return refuse(e, LIE_INVALID,
+                      "invalid generation controls or started sequence");
     return LIE_OK;
 }

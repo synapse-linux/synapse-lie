@@ -1252,13 +1252,8 @@ extern "C" lie_status lie_sequence_configure(lie_sequence *s,const lie_generatio
     lie_penalty_options penalties;
     if(!lie_penalty_options_resolve(nullptr,&o->penalties,&penalties))
         return error(e,LIE_INVALID,"invalid repetition or DRY controls");
-    if (o->abi_version!=LIE_GENERATION_ABI || o->struct_bytes!=sizeof(*o) || (s->session->Position() && !s->live_configuring) ||
-        !std::isfinite(o->temperature) || o->temperature<0 || o->temperature>2 ||
-        !std::isfinite(o->top_p) || o->top_p<0 || o->top_p>1 ||
-        o->top_k<0 || !std::isfinite(o->min_p) || o->min_p<0 || o->min_p>1 ||
-        !std::isfinite(o->frequency_penalty) || std::abs(o->frequency_penalty)>2 ||
-        !std::isfinite(o->presence_penalty) || std::abs(o->presence_penalty)>2 || o->seed < -1)
-        return error(e,LIE_INVALID,"invalid generation controls or started sequence");
+    const auto state=setup_state(s);
+    rc=lie_sequence_check_generation_setup(&state,o,e);if(rc!=LIE_OK)return rc;
     try {
         gufo::sampling::SamplingConfig c;
         c.temperature=static_cast<float>(o->temperature); c.top_p=static_cast<float>(o->top_p);

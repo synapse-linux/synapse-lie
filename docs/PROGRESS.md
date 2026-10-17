@@ -2,6 +2,17 @@
 
 # Development progress
 
+## October 18 — E09.1 shared generation-range validation
+
+The [E09.1c host receipt](development/validation/refactor-e09-1c-generation-range-2026-10-18.json)
+records one deduplication across the C17 request core and transitional Qwen
+C++ adapter. Both now use the same finite/range policy for temperature, top-p,
+min-p, frequency/presence penalties and seed. The adapter still applies its
+ABI/penalty ordering and owns provider sampler construction; the core keeps
+its other request-level checks. Selected and format-only bench/server products
+link, three focused normal tests pass and two ASan/UBSan host tests pass. No
+model/GPU run or PP/TG benchmark occurred. E09.1 and phase E remain open.
+
 ## October 18 — E09.1 C17 pre-inference setup policy
 
 The [E09.1b host receipt](development/validation/refactor-e09-1b-setup-policy-2026-10-18.json)

@@ -96,9 +96,9 @@ boundary complete. Phase F remains deferred by the owner.
 **Current handoff (2026-10-18):** E08.V is closed within its linked host scope
 ([receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json)). E09.1
 is the only active block. E08's original-model/device acceptance and the E08
-parent remain open. The first E09.1 C17 live-frontier and pre-inference setup
-extractions have host receipts; the selected cache-OFF source contract is still
-disabled and failing.
+parent remain open. The first E09.1 C17 live-frontier, pre-inference setup and
+shared generation-range extractions have host receipts; the selected cache-OFF
+source contract is still disabled and failing.
 No phase-end benchmark has started.
 Keep parent gates open until their own acceptance evidence exists; a checked
 source/host slice is not original-model acceptance.
@@ -185,6 +185,10 @@ source/host slice is not original-model acceptance.
     - [x] Move Qwen prefill and EOS configuration admission from C++ to C17,
       retaining owner/error order and provider mutation in the adapter; see
       the [host receipt](validation/refactor-e09-1b-setup-policy-2026-10-18.json).
+    - [x] Deduplicate generation numeric/range validation between C17 core
+      request input and the transitional Qwen C++ adapter, retaining the
+      provider's penalty, grammar and sampler checks; see the
+      [host receipt](validation/refactor-e09-1c-generation-range-2026-10-18.json).
   - [ ] Repair selected optimized exact-edit composition; re-enable and pass
     the disabled `qwen-q2-optimized-cache-off-source-contract`.
   - [ ] Repair format-only product access to `Model::device_`; link both
@@ -305,7 +309,7 @@ E06–E12 gates, before phase E handoff.
 | E08.1 — model load/ownership | [x] Closed in host scope | [Receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json): ordered open, ownership, partial lifetime and linked Qwen host products; original-model acceptance remains E11. |
 | E08.2 — model retry/close | [x] Closed in host scope | [Receipt](validation/refactor-e08-2-model-fault-retry-2026-10-18.json): partial construction, repeated/failed close, close-only retry and synthetic failed HIP drain pass normal and ASan/UBSan checks. Real-device fault evidence remains outside this host receipt. |
 | E08.V — model lifecycle acceptance | [x] Closed in host scope | [Receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json): four actual linked bench/server pairs reject a missing model before device admission; synthetic shared-core success/close and actual-source host lifetime tests pass. Original-model and real-device fault acceptance remain E11; provider `Model` stays. |
-| E09.1 — shared session/decode | [ ] **Active** | C17 live-frontier and setup-policy subchecks have [first](validation/refactor-e09-1a-live-frontier-2026-10-18.json) and [second](validation/refactor-e09-1b-setup-policy-2026-10-18.json) host receipts. Complete the remaining shared sequence/decode/KV boundary, selected optimized + cache-OFF source composition, and format-only + cache-OFF product access to `Model::device_`; re-enable the explicit cache-OFF CTest and link both products before claiming the documented old ring/native comparison. |
+| E09.1 — shared session/decode | [ ] **Active** | C17 [live-frontier](validation/refactor-e09-1a-live-frontier-2026-10-18.json), [setup-policy](validation/refactor-e09-1b-setup-policy-2026-10-18.json) and [generation-range](validation/refactor-e09-1c-generation-range-2026-10-18.json) subchecks have host receipts. Complete the remaining shared sequence/decode/KV boundary, selected optimized + cache-OFF source composition, and format-only + cache-OFF product access to `Model::device_`; re-enable the explicit cache-OFF CTest and link both products before claiming the documented old ring/native comparison. |
 | E09.2 — commit/rollback/cancel | [ ] Pending E09.1 | Preserve sampler/MTP token choice and order; close partial mutation, cancellation and output publication. |
 | E09.V — session lifecycle acceptance | [ ] Pending E09.2 | Normal/sanitizer linked evidence and receipt before retiring the reached provider `Session`. |
 | E10.1 — vision preparation/ownership | [ ] Pending E09.V | Trace original-image preparation, encoder and state across shared request/model boundaries. |
