@@ -19952,6 +19952,18 @@ and the failed first compile and format-only selection are preserved in the
 No original Vision inference, quality, GPU fault or performance gate ran;
 phase E remains open.
 
+### Phase E: Qwen Vision request binding failure path (October17)
+
+The optimized Vision device input now prepares the next host embedding vector
+and restores the candidate layout in its C17 owner before publishing the new
+prompt and encoder. A rejected layout leaves the prior request binding intact;
+the original HIP image encoder and injection kernel are unchanged. A host-only
+test rejects a malformed grid and then exercises the unbound injection path.
+The selected provider and bench/server build, and the focused tests pass.
+Original-image inference, device failure recovery and the final Model/Session
+ownership transfer remain open under phase E. The validation and limitations
+are in the [binding receipt](development/validation/refactor-qwen-vision-binding-2026-10-17.json).
+
 ### Phase E: C17 Qwen Vision sidecar catalog validation (October17)
 
 The optimized Vision encoder now calls the core C17 sidecar validator using

@@ -22,7 +22,10 @@ current C17 prompt plan counts and validates positions; the C17 scope owns
 image identities, the final RGB8 allocations and physical tokens. The C++
 bridge lends immutable views to numerical encoding without copying RGB8.
 The persistent session grid now belongs to the C17 Vision input owner. The
-Flash-Next native snapshot decoder uses a bounded C17 grid decoder and stack
+selected device binding prepares host embeddings and restores the C17 layout
+before publishing a replacement prompt/encoder; rejected layouts retain the
+old binding. This corrects a failure path without transferring the device root.
+The Flash-Next native snapshot decoder uses a bounded C17 grid decoder and stack
 view. The compact snapshot stores a fixed C17 grid value and uses C17 to
 capture prefix grids and encode/decode the unchanged little-endian bytes.
 Qualify text-only, one/multiple images, stable prefix

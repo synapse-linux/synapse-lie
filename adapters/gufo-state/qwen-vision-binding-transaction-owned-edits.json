@@ -1,0 +1,13 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Qwen Vision request host binding commits only after C17 layout restore and host allocation succeed",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "  prompt_ = std::move(prompt);\n  encoder_ = std::move(encoder);\n  if (!reuse)\n    embeddings_.clear();\n  if (prompt_)\n    embeddings_.resize(prompt_->images.size());\n  RestoreLayout(prompt_ ? prompt_->rope.images : std::span<const ImageGrid>{}, stream);",
+      "new": "  // Prepare host state before touching the committed binding. A malformed\n  // layout or an allocation failure must leave the previous request usable.\n  std::vector<std::shared_ptr<const Encoder::Embedding>> next_embeddings;\n  if (reuse)\n    next_embeddings = embeddings_;\n  next_embeddings.resize(prompt ? prompt->images.size() : 0);\n  RestoreLayout(prompt ? prompt->rope.images : std::span<const ImageGrid>{}, stream);\n  prompt_ = std::move(prompt);\n  encoder_ = std::move(encoder);\n  embeddings_ = std::move(next_embeddings);"
+    }
+  ]
+}

@@ -1208,6 +1208,12 @@ focused checks, original-model qualification and merge status remain distinct.
   launch. CPU oracle, sanitizer, selected provider and linked bench/server
   checks pass. Prompt storage and original-model Vision qualification remain
   open. See the [input-policy receipt](validation/refactor-qwen-vision-input-policy-2026-10-17.json).
+  Selected Vision request rebinding now prepares its embedding vector before
+  the C17 layout owner restores a candidate layout, then publishes the new
+  prompt and encoder only after that restore succeeds. A malformed grid can
+  no longer leave a rejected prompt installed in the device input. This is a
+  host lifetime correction, not Vision numerical qualification or phase E
+  closure. [Binding receipt](validation/refactor-qwen-vision-binding-2026-10-17.json).
   Remaining: follow actual state/template/sampling/vision callers, not just
   header names. Reconcile family codecs with 5.1, image ownership with 5.3 and
   token/template coverage with 6.1. Remove a fallback only after the replacement

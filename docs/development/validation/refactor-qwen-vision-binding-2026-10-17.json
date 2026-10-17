@@ -1,0 +1,62 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen Vision request binding failure path",
+  "implementation": "Prepare the next embedding vector, restore the candidate C17 layout, then publish prompt and encoder. Rejected layouts and host allocation failures retain the previous host request binding. The numerical encoder and HIP injection kernel are unchanged.",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "selected_source_delta": [
+    "src/models/qwen/vision/device_input.hip"
+  ],
+  "recipe_sha256": "fc3b83e1e4c193864225114bb140c497ef439e5652684ca92786c265d612be6c",
+  "provider_receipt": "build/ref-e-vision-binding-r129-20261017/BUILD-RECEIPT.json",
+  "provider_receipt_sha256": "f4afe084cde64aca0ca0a29294f83b7da62a3929997dc501bef61c247e0490b6",
+  "product_dir": "build/ref-e-vision-binding-product-r107-20261017",
+  "bench_sha256": "f7d210c48049fb95042e89b30bd1f79c129bb50cdbc6ef805e50d792cb0b446d",
+  "server_sha256": "c51d73db24bc27f5b4057231554a225a03ba00284e088dd131a26ebb7ce0a1f6",
+  "checks": {
+    "provider_build": "exit0; local gfx1151 compilation only",
+    "selected_source_comparison": "one changed provider file versus r127; no Q2 numerical source changes",
+    "bench_server_build": "exit0",
+    "focused_ctest": "6/6 exit0, including invalid binding, prompt scope, tokenizer parity and sidecar failure",
+    "asan_ubsan": "invalid-binding host fixture 1/1 exit0 with ASAN_OPTIONS=detect_leaks=0; provider static library was not sanitizer-instrumented",
+    "gpu_masked_build_info": "bench exit0",
+    "git_diff_check": "exit0"
+  },
+  "preserved_failures": [
+    {
+      "stage": "general numerical recipe check",
+      "exit_code": 1,
+      "cause": "Historical expected source identity for qwen38_flash_next/CMakeLists.txt differs from current recipe; selected source delta independently verified as Vision only",
+      "log": "evidence/ref-e-vision-binding-recipe.log"
+    },
+    {
+      "stage": "first product configure",
+      "exit_code": 1,
+      "cause": "default reference bench requested a separate OFF provider; disabled for selected-only product",
+      "log": "evidence/ref-e-vision-binding-product-configure.log"
+    },
+    {
+      "stage": "first host test build",
+      "exit_code": 1,
+      "cause": "GCC16 standard library format template parse requires preincluded chrono, as already used by provider",
+      "log": "evidence/ref-e-vision-binding-product-build.log"
+    },
+    {
+      "stage": "second host test build",
+      "exit_code": 1,
+      "cause": "warning suppression did not resolve GCC16 parser issue; replaced with -include chrono",
+      "log": "evidence/ref-e-vision-binding-product-build-retry.log"
+    },
+    {
+      "stage": "initial tokenizer parity test",
+      "exit_code": 8,
+      "cause": "dependent tokenizer fixture target had not been built; after building and running prerequisite, six focused checks passed"
+    }
+  ],
+  "limits": [
+    "No original-image/model inference, numerical Vision parity, device fault recovery, or performance benchmark",
+    "Host ASan/UBSan does not instrument the prebuilt provider library",
+    "Model/Session/device root ownership and phase E remain open",
+    "Historical ~1570 PP build is the performance baseline at phase E completion; deleted intermediate builds are not relevant"
+  ]
+}
