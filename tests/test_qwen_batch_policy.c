@@ -3,6 +3,37 @@
 #include <assert.h>
 #include <stdio.h>
 
+typedef struct {
+    lie_qwen_session_host hosts[3];
+    lie_qwen_batch_state states[3];
+    lie_qwen_batch_error_kind errors[3];
+    size_t published[3], published_count, retries;
+} final_fixture;
+static bool read_final(void *opaque, size_t i, lie_qwen_batch_state *out) {
+    final_fixture *fixture=opaque;
+    *out=fixture->states[i];
+    return true;
+}
+static bool retry_final(void *opaque, size_t i) {
+    final_fixture *fixture=opaque;
+    assert(i==1 && fixture->hosts[1].valid);
+    ++fixture->retries;
+    fixture->states[i].completed=true;
+    return true;
+}
+static bool error_final(void *opaque, size_t i, lie_qwen_batch_error_kind kind) {
+    final_fixture *fixture=opaque;
+    fixture->errors[i]=kind;
+    fixture->states[i].has_error=true;
+    return true;
+}
+static bool publish_final(void *opaque, size_t i, bool completed) {
+    final_fixture *fixture=opaque;
+    assert(completed==fixture->states[i].completed);
+    fixture->published[fixture->published_count++]=i;
+    return true;
+}
+
 int main(void) {
     int sessions[8]={0},models[2]={0},samplers[8]={0},results[8]={0};
     lie_qwen_batch_peer peers[8]={0};
@@ -49,6 +80,37 @@ int main(void) {
     assert(lie_qwen_batch_invalidate_failed(false,false));
     assert(!lie_qwen_batch_invalidate_failed(false,true));
     assert(!lie_qwen_batch_invalidate_failed(true,false));
+    final_fixture fixture={0};
+    for(size_t i=0;i<3;++i) fixture.states[i].host=&fixture.hosts[i];
+    fixture.states[0].cancelled=true;
+    fixture.states[0].same_mutation_epoch=false;
+    fixture.states[1].same_mutation_epoch=true;
+    fixture.states[2].has_error=true;
+    fixture.states[2].same_mutation_epoch=true;
+    lie_qwen_batch_final_operations final_ops={
+        read_final,retry_final,error_final,publish_final};
+    bool all_completed=true;
+    assert(lie_qwen_batch_finalize(3,&final_ops,&fixture,&all_completed));
+    assert(!all_completed && fixture.retries==1 && fixture.published_count==3);
+    assert(fixture.published[0]==0 && fixture.published[1]==1 &&
+           fixture.published[2]==2);
+    assert(fixture.errors[0]==LIE_QWEN_BATCH_ERROR_CANCELLED);
+    assert(!fixture.hosts[0].valid && fixture.hosts[1].valid);
+    assert(!fixture.hosts[2].valid);
+    assert(fixture.errors[2]==0);
+    fixture=(final_fixture){0};
+    fixture.states[0].host=&fixture.hosts[0];
+    fixture.states[0].completed=true;
+    fixture.states[0].same_mutation_epoch=false;
+    assert(lie_qwen_batch_finalize(1,&final_ops,&fixture,&all_completed));
+    assert(all_completed && fixture.hosts[0].valid && fixture.retries==0);
+    fixture=(final_fixture){0};
+    fixture.states[0].host=&fixture.hosts[0];
+    fixture.states[0].same_mutation_epoch=false;
+    assert(lie_qwen_batch_finalize(1,&final_ops,&fixture,&all_completed));
+    assert(!all_completed && fixture.retries==0 && !fixture.hosts[0].valid);
+    assert(fixture.errors[0]==LIE_QWEN_BATCH_ERROR_EXECUTION);
+    assert(!lie_qwen_batch_finalize(0,&final_ops,&fixture,&all_completed));
     puts("Qwen isolated batch admission, retry and mutation policy passed. CPU only.");
     return 0;
 }

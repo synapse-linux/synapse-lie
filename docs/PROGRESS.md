@@ -2,6 +2,18 @@
 
 # Development progress
 
+## October 17 — C17 Qwen isolated-batch completion
+
+The selected Qwen batch path now delegates ordered peer completion, the
+untouched-peer retry decision, host validity and outcome publication to C17.
+The provider retains its original batch forward, single-peer retry, sampler
+draw-state restoration and error text as leaves. The C17 fixture checks
+cancellation, independent retry, mutation-epoch invalidation and publication
+order under ordinary and ASan/UBSan builds. This is an intermediate host
+ownership step: original-model parity, GPU performance, outer Model/Session
+retirement and phase E completion remain open.
+[Validation receipt](development/validation/refactor-qwen-batch-finalization-2026-10-17.json).
+
 ## October 17 — C17 Qwen batched MTP round order
 
 The selected optimized Qwen batch path now lets C17 drive each MTP head/body

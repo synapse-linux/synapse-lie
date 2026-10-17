@@ -87,6 +87,27 @@ bool lie_qwen_batch_admit(const lie_qwen_batch_peer *, size_t count,
 lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
     bool has_error, bool cancelled, bool same_mutation_epoch);
 bool lie_qwen_batch_invalidate_failed(bool completed, bool same_mutation_epoch);
+/* Finalize peers in request order after the provider's batch forward. C17
+ * owns retry selection and host validity. Callbacks expose live facts, perform
+ * the existing single-peer numerical retry, retain error strings and publish
+ * outcomes. They must not unwind through C; a false return stops processing. */
+typedef enum {
+    LIE_QWEN_BATCH_ERROR_CANCELLED = 1,
+    LIE_QWEN_BATCH_ERROR_EXECUTION = 2,
+    LIE_QWEN_BATCH_ERROR_REQUEST = 3
+} lie_qwen_batch_error_kind;
+typedef struct {
+    lie_qwen_session_host *host; /* Null for a rejected request. */
+    bool completed, has_error, cancelled, same_mutation_epoch;
+} lie_qwen_batch_state;
+typedef struct {
+    bool (*read)(void *, size_t, lie_qwen_batch_state *);
+    bool (*retry)(void *, size_t);
+    bool (*set_error)(void *, size_t, lie_qwen_batch_error_kind);
+    bool (*publish)(void *, size_t, bool completed);
+} lie_qwen_batch_final_operations;
+bool lie_qwen_batch_finalize(size_t count,
+    const lie_qwen_batch_final_operations *, void *context, bool *all_completed);
 
 /* Drive the original batched MTP head/body rounds. The borrowed row indices
  * remain stable for each callback. Ready is checked again after heads, so a

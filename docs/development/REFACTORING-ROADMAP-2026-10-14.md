@@ -916,8 +916,9 @@ focused checks, original-model qualification and merge status remain distinct.
   [Construction validation](validation/refactor-qwen-model-construction-2026-10-17.json).
   Selected Qwen isolated-batch admission now delegates the 1..8 peer
   independence/model rule and the unmutated-peer retry versus mutated-peer
-  invalidation rule to C17. The existing C++ path still builds active requests,
-  runs MTP/forward rounds and publishes per-peer results. Strict C17,
+  invalidation rule to C17. The existing C++ path still builds active requests
+  and runs the MTP/forward numerical leaves; ordered completion and result
+  publication now use the C17 controller described below. Strict C17,
   ASan/UBSan, session oracle and linked bench/server checks pass; see the
   [batch-policy receipt](validation/refactor-qwen-batch-policy-2026-10-17.json).
   This does not retire `Session` or close 6.2.
@@ -1174,6 +1175,12 @@ focused checks, original-model qualification and merge status remain distinct.
   [receipt](validation/refactor-qwen-decode-cycle-2026-10-17.json) records
   host failure-path tests and selected product checks; it does not qualify
   original-model output or close 6.2.
+  The isolated batch's ordered completion, untouched-peer retry, host
+  validity and outcome publication now run through C17 as well; provider
+  callbacks retain the numerical retry and exact error text. This does not
+  replace batch forward, Model/Session or GPU resources. The
+  [batch-finalization receipt](validation/refactor-qwen-batch-finalization-2026-10-17.json)
+  records the focused host and selected-product checks.
   Source-composition continuation: the format-only Session's legacy fields now
   bind through the state bridge's compile-time projection, and a separate
   manifest supplies its missing C17 n-gram retirement declarations. The

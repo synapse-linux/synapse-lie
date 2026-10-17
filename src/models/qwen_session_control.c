@@ -169,6 +169,49 @@ lie_qwen_batch_finish lie_qwen_batch_finish_peer(bool completed,
 bool lie_qwen_batch_invalidate_failed(bool completed, bool same_mutation_epoch) {
     return !completed && !same_mutation_epoch;
 }
+bool lie_qwen_batch_finalize(size_t count,
+    const lie_qwen_batch_final_operations *ops, void *context,
+    bool *all_completed) {
+    if (!count || count > 8 || !ops || !ops->read || !ops->retry ||
+        !ops->set_error || !ops->publish || !all_completed) return false;
+    bool success = true;
+    for (size_t i = 0; i < count; ++i) {
+        lie_qwen_batch_state state = {0};
+        if (!ops->read(context, i, &state)) return false;
+        if (!state.completed && !state.has_error) {
+            const lie_qwen_batch_finish finish = lie_qwen_batch_finish_peer(
+                false, false, state.cancelled, state.same_mutation_epoch);
+            if (finish == LIE_QWEN_BATCH_RETRY) {
+                /* An untouched peer may retry from its original host frontier. */
+                if (!state.host) return false;
+                state.host->valid = true;
+                if (!ops->retry(context, i) ||
+                    !ops->read(context, i, &state)) return false;
+            } else {
+                const lie_qwen_batch_error_kind error =
+                    finish == LIE_QWEN_BATCH_CANCEL
+                        ? LIE_QWEN_BATCH_ERROR_CANCELLED
+                        : LIE_QWEN_BATCH_ERROR_EXECUTION;
+                if (!ops->set_error(context, i, error)) return false;
+                state.has_error = true;
+            }
+        }
+        if (!state.completed) {
+            if (!state.has_error &&
+                !ops->set_error(context, i, LIE_QWEN_BATCH_ERROR_REQUEST))
+                return false;
+            if (state.host && lie_qwen_batch_invalidate_failed(
+                    false, state.same_mutation_epoch)) state.host->valid = false;
+            success = false;
+        } else {
+            if (!state.host) return false;
+            state.host->valid = true;
+        }
+        if (!ops->publish(context, i, state.completed)) return false;
+    }
+    *all_completed = success;
+    return true;
+}
 bool lie_qwen_mtp_run_rounds(size_t rows,
     const lie_qwen_mtp_round_operations *ops, void *context) {
     if (!rows || rows > 8 || !ops || !ops->ready || !ops->heads ||
