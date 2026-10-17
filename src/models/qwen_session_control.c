@@ -152,6 +152,70 @@ lie_status lie_qwen_decode_commit(lie_qwen_session_host *host,
             &plan->correction, 1, error);
     return LIE_OK;
 }
+lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *length,
+    lie_qwen_decode_prepare_state *state, lie_qwen_decode_prepare_leaf leaf,
+    void *context, lie_error *error) {
+    if (!length || !state || !leaf)
+        return fail(error, "Invalid Qwen decode prepare binding");
+    if (!state->has_result || !state->max_tokens || !state->history_tokens)
+        return fail(error,
+            "decode needs an output, a positive budget and a synced prompt");
+    lie_status status = leaf(context, LIE_QWEN_PREPARE_RESET_RESULT,
+        state, error);
+    if (status != LIE_OK) return status;
+    status = leaf(context, LIE_QWEN_PREPARE_FACTS, state, error);
+    if (status != LIE_OK) return status;
+    size_t room = state->context_tokens - state->history_tokens;
+    size_t cap = state->max_tokens < room ? state->max_tokens : room;
+    if (cap > state->max_speculative) cap = state->max_speculative;
+    state->width = cap;
+    if (state->mtp_enabled && cap > 1) {
+        const uint32_t budget = (uint32_t)(cap - 1);
+        uint32_t drafts = state->has_batch_drafts
+            ? (state->batch_drafts < budget ? state->batch_drafts : budget)
+            : lie_qwen_mtp_length_choose(length, budget,
+                (uint32_t)state->history_tokens);
+        state->width = 1 + drafts;
+    }
+    if (!state->width)
+        return leaf(context, LIE_QWEN_PREPARE_MARK_STOP, state, error);
+    status = leaf(context, LIE_QWEN_PREPARE_DRAW_ANCHOR, state, error);
+    if (status != LIE_OK) return status;
+    if (state->stop_at_eos) {
+        status = leaf(context, LIE_QWEN_PREPARE_CHECK_STOP, state, error);
+        if (status != LIE_OK) return status;
+        if (state->stop)
+            return leaf(context, LIE_QWEN_PREPARE_MARK_STOP, state, error);
+    }
+    state->base = (uint32_t)state->history_tokens;
+    state->sampled = false;
+    state->gpu_greedy = false;
+    if (!state->mtp_enabled || state->width < 2) {
+        if (state->mtp_enabled && !state->defer_head) {
+            status = leaf(context, LIE_QWEN_PREPARE_CATCH_UP, state, error);
+            if (status != LIE_OK) return status;
+        }
+        return leaf(context, LIE_QWEN_PREPARE_INIT_PENDING, state, error);
+    }
+    status = leaf(context, LIE_QWEN_PREPARE_SAMPLE_MODE, state, error);
+    if (status != LIE_OK) return status;
+    if (!state->defer_head) {
+        status = leaf(context, LIE_QWEN_PREPARE_CATCH_UP, state, error);
+        if (status != LIE_OK) return status;
+    }
+    status = leaf(context, LIE_QWEN_PREPARE_INIT_PENDING, state, error);
+    if (status != LIE_OK || state->defer_head) return status;
+    for (size_t count = 1; count < state->width;) {
+        status = leaf(context, LIE_QWEN_PREPARE_APPEND_DRAFT, state, error);
+        if (status != LIE_OK) return status;
+        ++count;
+        if (count < state->width) {
+            status = leaf(context, LIE_QWEN_PREPARE_MTP_FORWARD, state, error);
+            if (status != LIE_OK) return status;
+        }
+    }
+    return LIE_OK;
+}
 lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
     const lie_qwen_session_control_operations *ops, void *reset_context,
     const uint8_t *incoming, size_t incoming_bytes,

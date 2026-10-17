@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 17 — shared session boundary and selected Qwen decode preparation
+
+The shared C17 `lie_sequence`/`lie_core` path remains the sole bench/server
+session lifecycle: attachment, resident KV-prefix reuse, cancellation, output
+credit and retirement stay in the core. The selected Qwen provider now borrows
+that path while C17 chooses the reached decode preparation order, MTP width and
+proposal loop. Qwen sampling and device operations remain borrowed leaves; GLM
+uses the same outer core contract without adopting Qwen's MTP policy. The
+source-bound HIP provider and both linked clients build with GPU visibility
+masked; focused normal, ASan/UBSan and linked-product tests each pass 2/2.
+No original-model run or speed claim was made. Phase E and its original-model
+parity gates remain open. [Validation receipt](development/validation/refactor-qwen-decode-prepare-2026-10-17.json).
+
 ## October 17 — selected Qwen scalar sampling policy in C17
 
 The selected Qwen `SamplingConfig` now stores its scalar fields in a C17

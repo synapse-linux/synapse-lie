@@ -79,6 +79,17 @@ committed there after the existing provider rollback. Sampler acceptance,
 result-vector publication, rewind and correction deferral remain borrowed
 leaves. `PrepareDecode`, verification and device execution still block 6.2.
 
+The session has two boundaries. The shared C17 `lie_sequence`/`lie_core`
+contract owns job attachment, resident KV reuse, cancellation, output credit
+and retirement for bench and server; `core_resident.c` retains only complete
+physical histories. The Qwen controller owns the model-specific MTP preparation
+and pending chain behind that contract. Moving its reached `PrepareDecode`
+decisions to C17 does not introduce another session registry or duplicate the
+shared core lifecycle. GLM and later models must consume the same outer
+contract while keeping their own numerical and speculative details private.
+This selected preparation transfer is host/source-bound only; original-model
+parity and the rest of gate 6.2 remain open.
+
 GPU work remains deferred until the phase-E implementation boundary is
 complete, as directed by the owner. The local GPU ceiling is 100 C for any
 later admitted check. The user handles merges; no merge or publication is

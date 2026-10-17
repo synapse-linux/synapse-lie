@@ -80,6 +80,36 @@ typedef lie_status (*lie_qwen_decode_commit_leaf)(void *,
 lie_status lie_qwen_decode_commit(lie_qwen_session_host *,
     lie_qwen_mtp_length *, const lie_qwen_decode_commit_plan *,
     lie_qwen_decode_commit_leaf, void *, lie_error *);
+/* Prepare the reached isolated/batched decode request. C17 owns validation,
+ * result/stop order, MTP width and the draft-advance loop. Numerical draw,
+ * stop observation, proposal sampling and device catch-up/forward remain
+ * borrowed leaves. The provider's pending chain is populated by INIT/APPEND;
+ * a failed leaf retains its exact partial state for outer invalidation. */
+typedef enum {
+    LIE_QWEN_PREPARE_RESET_RESULT = 1,
+    LIE_QWEN_PREPARE_FACTS = 2,
+    LIE_QWEN_PREPARE_MARK_STOP = 3,
+    LIE_QWEN_PREPARE_DRAW_ANCHOR = 4,
+    LIE_QWEN_PREPARE_CHECK_STOP = 5,
+    LIE_QWEN_PREPARE_SAMPLE_MODE = 6,
+    LIE_QWEN_PREPARE_CATCH_UP = 7,
+    LIE_QWEN_PREPARE_INIT_PENDING = 8,
+    LIE_QWEN_PREPARE_APPEND_DRAFT = 9,
+    LIE_QWEN_PREPARE_MTP_FORWARD = 10
+} lie_qwen_decode_prepare_action;
+typedef struct {
+    size_t max_tokens, history_tokens, context_tokens, max_speculative;
+    size_t width;
+    uint32_t base, batch_drafts;
+    int32_t anchor;
+    bool has_result, stop_at_eos, mtp_enabled, defer_head;
+    bool has_batch_drafts, sampled, gpu_greedy, stop;
+} lie_qwen_decode_prepare_state;
+typedef lie_status (*lie_qwen_decode_prepare_leaf)(void *,
+    lie_qwen_decode_prepare_action, lie_qwen_decode_prepare_state *, lie_error *);
+lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *,
+    lie_qwen_decode_prepare_state *, lie_qwen_decode_prepare_leaf,
+    void *, lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

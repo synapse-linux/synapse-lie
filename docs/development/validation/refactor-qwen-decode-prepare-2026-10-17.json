@@ -1,0 +1,72 @@
+{
+  "schema": "synapse-lie.phase-e.decode-prepare.v1",
+  "date": "2026-10-17",
+  "branch": "feature/core-owner-phase4-integration",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Selected Qwen PrepareDecode control order, MTP width and proposal loop move to C17; shared lie_sequence/core_resident/lie_flow remain the outer lifecycle.",
+  "sources": {
+    "adapters/gufo-state/qwen-decode-prepare-owned-edits.json": "ee10e7ac119f08b8777803ea5f22a98841605b09d001fcc2a19b3c6f6f7853a0",
+    "include/lie/qwen_session_control.h": "44a15ad1690dc0dfecfbbce55c49115001995b13aa59ef57673dbdf9126c77a1",
+    "src/models/qwen_session_control.c": "c1004e4efd757591a5d7ab32bc29466915dfe831906375a9b4fe38da6402e0f4",
+    "tests/test_qwen_decode_cycle.c": "f8544b481e261bf82c899a51b5cf5e239ec115a58e696084de7b6ce694d1ef8a",
+    "cmake/provider/Source.cmake": "b3c3ae779fab2e308421649ef33d97272a7c8dfac06ef55cd6c7ffce0f32c422"
+  },
+  "selected_provider": {
+    "receipt": "evidence/ref-e-decode-prepare-r177-20261017/result.json",
+    "result_state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "configure_exit": 0,
+    "build_exit": 0,
+    "archive_sha256": "44a20f2e7b4e9cb86f360e52097a6b81c250229dee170c41a391bcb4ca772352"
+  },
+  "linked_products": {
+    "build_exit": 0,
+    "bench_sha256": "6601c07cea7a40e7526aae503a233c2e69d9896ef4cc496c5d53992ba9d501bd",
+    "server_sha256": "3944e4876b78248b7a2081fdd6d5766b46a5cd1cb19326a8b523da601d63e597",
+    "reached_symbol": "lie_qwen_decode_prepare in linked bench and Session::PrepareDecode callback"
+  },
+  "checks": {
+    "normal_host_ctest": "2/2 passed",
+    "asan_ubsan_ctest": "2/2 passed with LSAN_OPTIONS=detect_leaks=0",
+    "linked_product_ctest": "2/2 passed",
+    "masked_build_info_exit": 0,
+    "gpu_inference": false,
+    "original_model_parity": false,
+    "performance": false
+  },
+  "retained_failures": [
+    {
+      "command": "cmake --build build/ref-e-decode-commit-r176-20261017 --target test-qwen-decode-cycle",
+      "exit_code": 1,
+      "reason": "Old provider-only build has no test target; corrected by host-test build."
+    },
+    {
+      "command": "ctest --test-dir build/ref-e-decode-commit-asan-r176-20261017 -R C17-qwen-decode-cycle-validity",
+      "exit_code": 8,
+      "reason": "LeakSanitizer is unavailable under ptrace; same test passed with detect_leaks=0, ASan/UBSan still enabled."
+    },
+    {
+      "command": "cmake --build build/ref-e-decode-commit-product-r176-20261017 --target test-qwen-decode-cycle",
+      "exit_code": 1,
+      "reason": "Expected source/archive drift after source change; rebuilt selected provider with new source-bound label."
+    },
+    {
+      "command": "cmake -S . -B build/ref-e-decode-prepare-product-r177-20261017 with GUFO_SOURCE only",
+      "exit_code": 1,
+      "reason": "Missing GUFO_BUILD argument; corrected with new verified provider archive."
+    },
+    {
+      "command": "cmake -S . -B build/ref-e-decode-prepare-product-r177-20261017 with GUFO_BUILD",
+      "exit_code": 1,
+      "reason": "Default reference-bench option required separate OFF provider; corrected by disabling reference bench for this linked-product check."
+    },
+    {
+      "command": "ctest product before building test-qwen-session-control",
+      "exit_code": 8,
+      "reason": "One test executable was not built; built target then 2/2 passed."
+    }
+  ],
+  "open_gates": [
+    "Selected original-model ID/logit/cancellation/MTP parity is deferred until Phase E implementation boundary.",
+    "Gufo Session, FinishDecode verification, numerical executor and provider build remain transitional; phase E is not complete."
+  ]
+}

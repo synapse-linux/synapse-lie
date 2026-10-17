@@ -123,6 +123,93 @@ static void commit_cases(void) {
         host.statistics.cycles == 2 && f.result_count == 0);
     lie_qwen_session_host_release(&host);
 }
+typedef struct {
+    lie_qwen_decode_prepare_action events[16];
+    size_t count;
+    lie_qwen_decode_prepare_action fail_at;
+    size_t speculative_limit;
+    bool stop;
+} prepare_fixture;
+static lie_status prepare_leaf(void *context,
+    lie_qwen_decode_prepare_action action, lie_qwen_decode_prepare_state *state,
+    lie_error *error) {
+    (void)error;
+    prepare_fixture *f = context;
+    assert(f->count < 16);
+    f->events[f->count++] = action;
+    if (action == LIE_QWEN_PREPARE_FACTS) {
+        state->context_tokens = 64;
+        state->max_speculative = f->speculative_limit;
+    }
+    if (action == LIE_QWEN_PREPARE_CHECK_STOP) state->stop = f->stop;
+    if (action == LIE_QWEN_PREPARE_SAMPLE_MODE) state->sampled = true;
+    return action == f->fail_at ? LIE_BACKEND_FAILED : LIE_OK;
+}
+static void prepare_cases(void) {
+    lie_qwen_mtp_length length;
+    lie_qwen_mtp_length_init(&length, 7, 1);
+    lie_qwen_decode_prepare_state state = {
+        .max_tokens = 4, .history_tokens = 8, .has_result = true,
+        .stop_at_eos = true, .mtp_enabled = true
+    };
+    prepare_fixture f = {.speculative_limit = 4};
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(state.width >= 2 && state.width <= 4 && state.base == 8);
+    assert(f.count >= 7 && f.events[0] == LIE_QWEN_PREPARE_RESET_RESULT &&
+        f.events[1] == LIE_QWEN_PREPARE_FACTS &&
+        f.events[2] == LIE_QWEN_PREPARE_DRAW_ANCHOR &&
+        f.events[3] == LIE_QWEN_PREPARE_CHECK_STOP &&
+        f.events[4] == LIE_QWEN_PREPARE_SAMPLE_MODE &&
+        f.events[5] == LIE_QWEN_PREPARE_CATCH_UP &&
+        f.events[6] == LIE_QWEN_PREPARE_INIT_PENDING);
+    size_t appended = 0, forwarded = 0;
+    for (size_t i = 7; i < f.count; ++i) {
+        if (f.events[i] == LIE_QWEN_PREPARE_APPEND_DRAFT) ++appended;
+        if (f.events[i] == LIE_QWEN_PREPARE_MTP_FORWARD) ++forwarded;
+    }
+    assert(appended == state.width - 1 && forwarded == state.width - 2);
+    f = (prepare_fixture){.speculative_limit = 4, .stop = true};
+    state.stop = false;
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(f.count == 5 && f.events[4] == LIE_QWEN_PREPARE_MARK_STOP);
+    f = (prepare_fixture){.speculative_limit = 4};
+    state.stop = false;
+    state.defer_head = true;
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(f.count == 6 && f.events[5] == LIE_QWEN_PREPARE_INIT_PENDING);
+    f = (prepare_fixture){.speculative_limit = 1};
+    state.defer_head = false;
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(state.width == 1 && f.count == 6 &&
+        f.events[4] == LIE_QWEN_PREPARE_CATCH_UP &&
+        f.events[5] == LIE_QWEN_PREPARE_INIT_PENDING);
+    f = (prepare_fixture){.speculative_limit = 4};
+    state.mtp_enabled = false;
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(state.width == 4 && f.count == 5 &&
+        f.events[4] == LIE_QWEN_PREPARE_INIT_PENDING);
+    f = (prepare_fixture){.speculative_limit = 4};
+    state.mtp_enabled = true;
+    state.history_tokens = 64;
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(state.width == 0 && f.count == 3 &&
+        f.events[2] == LIE_QWEN_PREPARE_MARK_STOP);
+    state.history_tokens = 8;
+    f = (prepare_fixture){.speculative_limit = 4,
+        .fail_at = LIE_QWEN_PREPARE_MTP_FORWARD};
+    state.has_batch_drafts = true;
+    state.batch_drafts = 3;
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) ==
+        LIE_BACKEND_FAILED);
+    assert(f.events[f.count - 1] == LIE_QWEN_PREPARE_MTP_FORWARD);
+    lie_error error = {0};
+    state.has_result = false;
+    f.count = 0;
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, &error) ==
+        LIE_INVALID);
+    assert(f.count == 0 && !strcmp(error.message,
+        "decode needs an output, a positive budget and a synced prompt"));
+}
 int main(void) {
     const lie_qwen_session_decode_operations ops = {prepare, forward, finish};
     for (unsigned failure = 0; failure <= 3; ++failure) {
@@ -155,5 +242,6 @@ int main(void) {
         "session needs a successful Sync after a failed operation"));
     lie_qwen_session_host_release(&host);
     commit_cases();
+    prepare_cases();
     return 0;
 }

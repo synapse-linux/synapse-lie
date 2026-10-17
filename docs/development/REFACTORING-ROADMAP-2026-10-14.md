@@ -36,6 +36,12 @@ inputs and records results. The model-family executor owns topology and tensor
 binding; device modules own numerical execution. These are boundaries, not
 independent engines or a general-purpose callback framework.
 
+Session identity and lifetime are shared core concerns. `lie_sequence` is the
+common provider ABI; `core_resident.c` and `lie_flow` own attachment, complete
+KV-prefix reuse, cancellation, publication and retirement across bench and
+server. Per-model decode preparation, speculative state and numerical leaves
+stay behind that ABI. Do not add a second session registry in Qwen or GLM.
+
 The owner requires a behavior-preserving refactor: do not change numerical
 algorithms, reduction order, precision, kernel selection or sampling policy.
 Split responsibilities and centralize shared mechanisms. Algorithm repairs and
