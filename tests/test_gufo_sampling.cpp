@@ -3,12 +3,22 @@
 // No model forward, weights or GPU execution.
 #include "src/core/sampling.hpp"
 #include "src/models/qwen38_flash_next/mtp_sampling.hpp"
+#include "gufo_selected_request_sampler.hpp"
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
+#include <utility>
 int main() {
   using namespace gufo::sampling;
+  namespace qfn = gufo::models::qwen38_flash_next;
+#if LIE_C17_SAMPLING && LIE_QWEN_Q2_OPTIMIZED
+  static_assert(!std::is_same_v<qfn::RequestSampler, SamplerState>);
+#else
+  static_assert(std::is_same_v<qfn::RequestSampler, SamplerState>);
+#endif
   SamplingConfig policy;
   assert(policy.seed == -1 && policy.top_p == 1.0F &&
          policy.repeat_last_n == 64);
@@ -30,7 +40,7 @@ int main() {
 
   // A speculative residual draw must survive a failed vocabulary check and
   // remain independent across copied request states.
-  SamplerState deferred;
+  qfn::RequestSampler deferred;
   bool empty_row = false;
   try { (void)deferred.Sample({}); }
   catch (const std::invalid_argument& e) {
@@ -46,7 +56,7 @@ int main() {
     rejected = std::string(e.what()) == "pending sample exceeds vocabulary";
   }
   assert(rejected && deferred.SaveDrawState().pending == 2);
-  SamplerState tentative = deferred;
+  qfn::RequestSampler tentative = deferred;
   const float full_row[] = {0, 1, 2};
   assert(tentative.Sample(full_row) == 2);
   assert(!tentative.SaveDrawState().pending);
@@ -58,14 +68,14 @@ int main() {
 
   SamplingConfig config;
   config.logit_bias = {10, -10, 0};
-  SamplerState sampler(config);
+  qfn::RequestSampler sampler(config);
   const float logits[] = {0, 3, 0};
   assert(sampler.Sample(logits) == 0);
   const auto reporting = sampler.ReportingLogits(logits);
   assert(reporting[0] == 10 && reporting[1] == -7 && reporting[2] == 0);
   config.temperature = 1;
   config.seed = 13;
-  SamplerState random(config);
+  qfn::RequestSampler random(config);
   assert(random.Distribution(logits).probability(0) > .999);
   auto random_rng = random.rng_state();
   const auto random_expected = random.Distribution(logits).Sample(&random_rng);
@@ -117,7 +127,6 @@ int main() {
   assert(original_stop_error &&
          draft_stop_error.rng_state() == draft_expected.rng_state() &&
          draft_stop_error.history().empty());
-  namespace qfn = gufo::models::qwen38_flash_next;
   qfn::MtpCandidateLogits candidates;
   auto proposal_rng = random.rng_state();
   bool candidate_error = false;
@@ -155,10 +164,10 @@ int main() {
   proposal.ids[0] = 0; proposal.probabilities[0] = 0.5F;
   verify_error("invalid C17 sampling row/options");
   config.top_p=0;config.logit_bias.clear();config.min_keep=1;
-  SamplerState zero(config);
+  qfn::RequestSampler zero(config);
   assert(zero.Distribution(logits).probability(1)==1 && zero.Sample(logits)==1);
   config.min_keep=2;
-  SamplerState zero_two(config);
+  qfn::RequestSampler zero_two(config);
   assert(zero_two.Distribution(logits).probability(1)>0 &&
          zero_two.Distribution(logits).probability(0)>0 &&
          zero_two.Distribution(logits).probability(2)==0);
@@ -189,7 +198,7 @@ int main() {
   constrained_config.temperature = 1.0F;
   constrained_config.repeat_penalty = 1.2F;
   constrained_config.frequency_penalty = 0.25F;
-  SamplerState constrained(constrained_config, std::span<const TokenId>(tokens, 2));
+  qfn::RequestSampler constrained(constrained_config, std::span<const TokenId>(tokens, 2));
   const auto first_mask = constrained.SamplingObservationAllowed();
   assert(first_mask && (*first_mask)[0] && !(*first_mask)[5]);
   const float report_row[] = {4, 3, 2, 1, 0, 9, 8, 7};
@@ -202,7 +211,7 @@ int main() {
          constrained.rng_state() == constrained_rng);
   auto greedy_constraint_config = constrained_config;
   greedy_constraint_config.temperature = 0;
-  SamplerState greedy_constraint(greedy_constraint_config,
+  qfn::RequestSampler greedy_constraint(greedy_constraint_config,
                                  std::span<const TokenId>(tokens, 2));
   const auto greedy_rng = greedy_constraint.rng_state();
   assert(greedy_constraint.Distribution(report_row).best_token() ==
@@ -273,6 +282,101 @@ int main() {
   assert(unconstrained.history().size() == 3);
   speculative.ResetHistory({});
   assert(speculative.history().empty() && speculative.SamplingObservationAllowed() == first_mask);
+  // The selected Qwen request loan and the former provider facade use the
+  // same C17 state and numerical leaves. Compare the reached host decisions.
+  gufo::models::qwen38_flash_next::RequestSampler selected(
+      constrained_config, std::span<const TokenId>(tokens, 2));
+  SamplerState reference(constrained_config, std::span<const TokenId>(tokens, 2));
+  assert(selected.ReportingLogits(report_row) == reference.ReportingLogits(report_row));
+  const auto selected_distribution = selected.Distribution(report_row);
+  const auto reference_distribution = reference.Distribution(report_row);
+  assert(selected_distribution.entries().size() == reference_distribution.entries().size());
+  for (std::size_t i = 0; i < selected_distribution.entries().size(); ++i) {
+    assert(selected_distribution.entries()[i].token ==
+           reference_distribution.entries()[i].token);
+    assert(selected_distribution.entries()[i].value ==
+           reference_distribution.entries()[i].value);
+  }
+  const auto selected_compact = selected.Distribution(compact_logits, compact_ids);
+  const auto reference_compact = reference.Distribution(compact_logits, compact_ids);
+  assert(selected_compact.entries().size() == reference_compact.entries().size());
+  for (std::size_t i = 0; i < selected_compact.entries().size(); ++i) {
+    assert(selected_compact.entries()[i].token == reference_compact.entries()[i].token);
+    assert(selected_compact.entries()[i].value == reference_compact.entries()[i].value);
+  }
+  const auto error_signature = [](auto&& call) -> std::pair<int, std::string> {
+    try { call(); }
+    catch (const std::invalid_argument& e) { return {1, e.what()}; }
+    catch (const std::logic_error& e) { return {2, e.what()}; }
+    catch (const std::runtime_error& e) { return {3, e.what()}; }
+    return {0, {}};
+  };
+  assert(error_signature([&] { (void)selected.Distribution(std::span(report_row).first(7)); }) ==
+         error_signature([&] { (void)reference.Distribution(std::span(report_row).first(7)); }));
+  assert(error_signature([&] { (void)selected.Distribution(compact_logits, invalid_compact_ids); }) ==
+         error_signature([&] { (void)reference.Distribution(compact_logits, invalid_compact_ids); }));
+  auto selected_blocked = selected;
+  auto reference_blocked = reference;
+  selected_blocked.DeferSample(5);
+  reference_blocked.DeferSample(5);
+  assert(error_signature([&] { (void)selected_blocked.Sample(report_row); }) ==
+         error_signature([&] { (void)reference_blocked.Sample(report_row); }));
+  assert(selected_blocked.SaveDrawState().rng == reference_blocked.SaveDrawState().rng &&
+         selected_blocked.SaveDrawState().pending == reference_blocked.SaveDrawState().pending);
+  assert(selected.Sample(report_row) == reference.Sample(report_row));
+  assert(selected.rng_state() == reference.rng_state());
+  selected.Accept(0); reference.Accept(0);
+  assert(std::ranges::equal(selected.history(), reference.history()));
+  assert(*selected.SamplingObservationAllowed() ==
+         *reference.SamplingObservationAllowed());
+  auto selected_copy = selected;
+  selected_copy.DeferSample(5);
+  const auto saved_draw = selected_copy.SaveDrawState();
+  selected_copy.SetRngState(99);
+  selected_copy.RestoreDrawState(saved_draw);
+  assert(selected_copy.SaveDrawState().rng == saved_draw.rng &&
+         selected_copy.SaveDrawState().pending == saved_draw.pending);
+  assert(selected_copy.history().size() == selected.history().size());
+  gufo::models::qwen38_flash_next::MtpCandidateLogits selected_candidates;
+  selected_candidates.size = 2;
+  selected_candidates.ids[0] = 0; selected_candidates.ids[1] = 1;
+  selected_candidates.logits[0] = 1; selected_candidates.logits[1] = 2;
+  SamplingConfig proposal_config;
+  proposal_config.seed = 19;
+  proposal_config.temperature = 1;
+  gufo::models::qwen38_flash_next::RequestSampler selected_target(proposal_config);
+  SamplerState reference_target(proposal_config);
+  std::uint64_t selected_rng = 17, reference_rng = 17;
+  const auto selected_proposal = gufo::models::qwen38_flash_next::SampleMtpProposal(
+      selected_candidates, selected_target, &selected_rng);
+  std::array<TokenId, gufo::models::qwen38_flash_next::kMtpCandidates> expected_ids{};
+  std::array<float, gufo::models::qwen38_flash_next::kMtpCandidates> expected_probabilities{};
+  std::size_t expected_count = 0;
+  TokenId expected_token = 0;
+  float expected_probability = 0;
+  lie_gufo::proposal_quantize(reference_target.Distribution(
+      std::span(selected_candidates.logits).first(selected_candidates.size),
+      std::span(selected_candidates.ids).first(selected_candidates.size)).entries(),
+      std::span(selected_candidates.ids).first(selected_candidates.size),
+      &reference_rng, expected_ids, expected_probabilities,
+      &expected_count, &expected_token, &expected_probability);
+  assert(selected_rng == reference_rng && selected_proposal.size == expected_count &&
+         selected_proposal.token == expected_token &&
+         selected_proposal.probability == expected_probability);
+  for (std::size_t i = 0; i < expected_count; ++i)
+    assert(selected_proposal.ids[i] == expected_ids[i] &&
+           selected_proposal.probabilities[i] == expected_probabilities[i]);
+  const float target_row[] = {1, 2, 3};
+  const auto selected_verification = gufo::models::qwen38_flash_next::VerifyMtpProposal(
+      target_row, selected_proposal, selected_target);
+  const auto view = lie_gufo::proposal_view(
+      std::span(selected_proposal.ids).first(selected_proposal.size),
+      std::span(selected_proposal.probabilities).first(selected_proposal.size),
+      selected_proposal.token, selected_proposal.probability);
+  const auto reference_verification = reference_target.VerifyProposal(target_row, &view);
+  assert(selected_verification.token == reference_verification.first &&
+         selected_verification.accepted == reference_verification.second &&
+         selected_target.rng_state() == reference_target.rng_state());
   auto parameters = gufo::json::parse(
       R"({"type":"object","properties":{"path":{"type":"string","enum":["a"]}},"required":["path"],"additionalProperties":false})");
   auto tool = JsonConstraint::Compile(parameters, true);

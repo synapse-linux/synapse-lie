@@ -2,6 +2,21 @@
 
 # Development progress
 
+## October 17 — E06c selected Qwen sampler source boundary
+
+The selected Qwen sequence, decode/batch and MTP paths now pass one LIE-owned
+request adapter over the C17 sampler state. Its configuration, grammar mask
+and numerical distribution leaves are borrowed from the pinned provider;
+generic Gufo speculative callers and the format-only path keep the provider
+sampler. Direct host comparisons cover distributions, masks, errors, history,
+RNG, deferred draws and proposal verification. Nine focused tests pass in both
+normal and ASan/UBSan builds. Source-bound HIP and linked bench/server builds
+pass for both optimized and format-only variants with GPU visibility masked.
+The [implementation receipt](development/validation/refactor-qwen-selected-sampler-2026-10-17.json)
+retains hashes, exact checks and the failed first attempts. No model inference
+or PP/TG measurement ran. E06c remains open until E11 proves original-model
+grammar/tool/AR/MTP error, history, RNG and output-ID parity.
+
 ## October 17 — E06c sampler facade boundary pinned
 
 The selected sampler's C17 state is still exposed through a provider C++ type

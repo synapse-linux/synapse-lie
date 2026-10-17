@@ -66,10 +66,12 @@ plan through bench and HTTP. Wider operator retirement remains under
 qualification; these checks establish no model quality or throughput result.
 The selected request sampler now stores its mutable history, DRY, grammar and
 draw state, adjusts reporting logits, routes full-row sampling and supplies the
-reached MTP proposal-verification RNG under one C17 owner; Gufo still supplies
-immutable loans and the
-transitional numerical sampling/Session calls. This host-checked transfer is
-not an original-model or performance qualification.
+reached MTP proposal-verification RNG under one C17 owner. Selected Qwen
+decode, batch and MTP calls use a LIE request adapter over that owner; Gufo
+still supplies immutable configuration, grammar masks and numerical sampling
+leaves. Generic Gufo callers and the format-only Qwen path retain the provider
+sampler. This host-checked transfer is not an original-model or performance
+qualification.
 The selected post-forward Qwen decode commit now publishes host tokens,
 statistics and draft length through C17; proposal verification, rollback and
 device execution still run through the transitional Session/provider path.

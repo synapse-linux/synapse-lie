@@ -92,14 +92,29 @@ allow the next implementation block after its source/host receipt is checked.
 An open parent remains open while any child or acceptance gate is open.
 
 **Current checkpoint:** E01–E05, E06a, E06b1 and E06b2 are closed with the
-receipts linked below. E06c is the sole active implementation block. Its
-selected adapter, Qwen signature rebinding and sequence/observer changes are
-uncommitted local work; the pinned source-bound HIP build and two focused host
-tests passed in both normal and ASan/UBSan builds. Remaining focused cases,
-OFF-path checks, the E06c implementation receipt and original-model parity
-are still open. E07–E13 have not started as
-delivery blocks. Phase E and its phase-end benchmark remain open. The user
-handles integration into `develop`; this branch does not merge itself.
+receipts linked below. E06c's selected source/host boundary is implemented
+and checked by its linked receipt; original-model parity is deferred to E11,
+so E06 and E06c parents remain open. E07 is the next serial implementation
+block; E08–E13 have not started as delivery blocks. Phase E and its phase-end
+benchmark remain open. The user handles integration into `develop`; this
+branch does not merge itself.
+
+| Block | Checklist | Evidence or next closure condition |
+| --- | --- | --- |
+| E01–E05 | [x] Source/host blocks closed | Linked receipts in the detailed checklist below; original-model acceptance remains in E11. |
+| E06a, E06b1, E06b2 | [x] Source/host blocks closed | Distribution, draft-cycle and MTP-entry receipts below. |
+| E06c implementation | [x] Source/host boundary verified | [Selected-sampler receipt](validation/refactor-qwen-selected-sampler-2026-10-17.json): nine focused normal and sanitizer checks, selected/OFF linked builds; no model run. |
+| E06c acceptance / E06 parent | [ ] Open | Compare original-model grammar/tool/AR/MTP errors, history, RNG and output IDs in E11. |
+| E07 | [ ] Next serial block | Inventory reached Qwen/GLM tensor and launcher selection, centralize only shared contracts, then record dispatch and fallback checks. |
+| E08 | [ ] Not started | Model load, ownership transfer, retry and close; lifecycle receipt. |
+| E09 | [ ] Not started | Shared session/decode, KV, commit/rollback and cancellation; lifecycle receipt. |
+| E10 | [ ] Not started | Vision image preparation, encoder/state and restore/fault evidence. |
+| E11 | [ ] Not started | Coordinated original-model acceptance and deferred E06c parity. |
+| E12 | [ ] Not started | Retire only qualified provider dependencies; product and ABI receipt. |
+| E13 | [ ] Not started | Historical 2/4/6/8K Q2 PP/TG comparison after E06–E12, then hand branch to user for integration. |
+
+Update this table and the matching detailed item when each block receives its
+receipt. A checked source/host boundary is not a checked model-acceptance gate.
 
 - [x] **E01 — Shared C17 core and client boundary:** bench/server use the same
   request/session lifecycle; the accepted Qwen and GLM client slice is recorded
@@ -156,20 +171,16 @@ handles integration into `develop`; this branch does not merge itself.
     that must remain available.
     - [x] Trace the selected sequence, Qwen decode/batch, MTP and observer
       dependencies; distinguish generic Gufo speculative callers.
-    - [ ] Replace the selected provider sampler type with a LIE-owned request
+    - [x] Replace the selected provider sampler type with a LIE-owned request
       adapter over the C17 state, keeping only immutable and numerical loans.
-      Local adapter and pinned source-bound HIP build exist; commit and receipt
-      remain open.
-    - [ ] Rebind Qwen decode/MTP signatures, batch draw snapshots, bench/server
-      sequence ownership and observer without changing the OFF path. Local
-      source and linked bench/server compile; OFF-path verification remains.
-    - [ ] Pass focused grammar/tool/AR/MTP host and lifetime checks. The
-      selected request-state and constrained-sampler host tests pass; complete
-      the remaining focused cases and record their exact exits.
-    - [ ] Pass ASan/UBSan, pinned source-bound HIP and linked bench/server
-      checks with an E06c implementation receipt. The HIP and normal linked
-      builds and two focused sanitizer tests pass; remaining cases and receipt
-      are open. This is the E07 entry boundary.
+      See the [implementation receipt](validation/refactor-qwen-selected-sampler-2026-10-17.json).
+    - [x] Rebind Qwen decode/MTP signatures, batch draw snapshots, bench/server
+      sequence ownership and observer; the format-only OFF path remains linked.
+    - [x] Pass focused grammar/tool/AR/MTP host and lifetime checks. Nine
+      focused tests pass in the normal and ASan/UBSan builds.
+    - [x] Pass ASan/UBSan, pinned source-bound HIP and linked bench/server
+      checks with an E06c implementation receipt. This closes the E07 entry
+      boundary, not E06c original-model acceptance.
     - [ ] Prove original-model error/history/RNG/output-ID parity in E11 and
       record the E06c acceptance receipt before checking this parent.
 - [ ] **E07 — Engine selection and numerical leaves:** reconcile tensor type,
@@ -236,11 +247,11 @@ handles integration into `develop`; this branch does not merge itself.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: finish E06c implementation and its focused receipt.** E06
-as a whole and E07–E13 remain open. The E06c original-model acceptance item
-stays open until E11. A successful build or CPU fixture does not substitute
-for original-model and phase-end checks in E11/E13. Do not start phase F or the
-phase-end GPU benchmark while E is incomplete.
+**Next serial block: E07 engine selection and numerical leaves.** E06 and E06c
+parents remain open for original-model acceptance in E11. E07–E13 remain open.
+A successful build or CPU fixture does not substitute for original-model and
+phase-end checks in E11/E13. Do not start phase F or the phase-end GPU
+benchmark while E is incomplete.
 
 The eleven architectural gates below are broader than those packages. **Gates1/2/3/4/5
 are merged and accepted within their recorded scope; four gates remain partial

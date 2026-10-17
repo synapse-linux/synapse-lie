@@ -36,6 +36,7 @@
 #include "gufo_tool_constraints.hpp"
 #include "gufo_prompt.hpp"
 #include "src/models/qwen38_flash_next/engine.hpp"
+#include "gufo_selected_request_sampler.hpp"
 #include "src/models/qwen/chat_template.hpp"
 #include "src/core/gguf_reader.hpp"
 #include <algorithm>
@@ -241,6 +242,7 @@ static std::string qwen_piece(const lie_qwen_tokenizer *tokenizer,int32_t token)
         throw std::runtime_error(e.message);
     return piece;
 }
+#if LIE_QWEN_Q2_OPTIMIZED
 static lie_status qwen_vision_encode_alloc(void *context,const char *text,
                                            size_t bytes,uint32_t **out,
                                            size_t *count,lie_error *e) noexcept {
@@ -261,6 +263,7 @@ static void qwen_vision_release_ids(void *,uint32_t **ids) noexcept {
     lie_qwen_token_ids_free(&owned);
     *ids=nullptr;
 }
+#endif
 static std::vector<int32_t> qwen_model_tokenize(const void *context,
                                                  std::string_view text) {
     const auto *tokenizer=static_cast<const lie_qwen_tokenizer *>(context);
@@ -314,7 +317,7 @@ struct lie_sequence {
 #else
     std::unique_ptr<qfn::Session> session;
 #endif
-    gufo::sampling::SamplerState sampler;
+    qfn::RequestSampler sampler;
     std::atomic<bool> cancelled{false};
     bool stopped{false}, sampling_started{false}, live_configuring{false};
     bool stop_at_eos{true};
@@ -1106,7 +1109,7 @@ extern "C" lie_status lie_sequence_live_begin(lie_sequence *s,
     auto rc=lie_sequence_live_check(s,tokens,count,e);if(rc!=LIE_OK)return rc;
     return guarded(s->runtime,e,[&] {
         auto status=invalidate_preparation(s,false,e);if(status!=LIE_OK)return status;
-        s->sampler=gufo::sampling::SamplerState(gufo::sampling::SamplingConfig{});
+        s->sampler=qfn::RequestSampler(gufo::sampling::SamplingConfig{});
         s->session->ResetDraftPolicy();
         s->sampling_started=false;s->stopped=false;s->stop_at_eos=true;
         s->forced_token=-1;s->terminal_token=-1;s->prefill_chunk=0;
@@ -1232,7 +1235,7 @@ extern "C" lie_status lie_sequence_configure(lie_sequence *s,const lie_generatio
                        "logit bias requires verified sampling variant");
 #endif
         rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
-        s->sampler = gufo::sampling::SamplerState(c);
+        s->sampler = qfn::RequestSampler(c);
         return LIE_OK;
     } catch (const std::exception &ex) { return error(e,LIE_INVALID,ex.what()); }
 }
@@ -1282,7 +1285,7 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
     auto config = s->sampler.config();
     config.constraint = std::move(constraint);
     rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
-    s->sampler = gufo::sampling::SamplerState(std::move(config));
+    s->sampler = qfn::RequestSampler(std::move(config));
     return LIE_OK;
   } catch (const std::exception &ex) {
     return error(e, LIE_INVALID, ex.what());

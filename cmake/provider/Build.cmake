@@ -208,7 +208,9 @@ foreach(name IN ITEMS src/request_sampler.c include/lie/request_sampler.h
     adapters/gufo-state/qwen-compact-cycle-owned-edits.json
     adapters/gufo-state/qwen-distribution-cycle-owned-edits.json
     adapters/gufo-state/qwen-draft-cycle-owned-edits.json
-    adapters/gufo-state/qwen-mtp-entry-owned-edits.json)
+    adapters/gufo-state/qwen-mtp-entry-owned-edits.json
+    adapters/gufo-state/qwen-selected-sampler-owned-edits.json
+    adapters/gufo_selected_request_sampler.hpp)
   file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
   string(JSON owned_sampling SET "${owned_sampling}" "${name}" "\"${hash}\"")
 endforeach()

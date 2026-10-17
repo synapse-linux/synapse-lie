@@ -5,6 +5,7 @@
 #include "lie/executor.h"
 #include "lie/prefill.h"
 #include "src/models/qwen38_flash_next/engine.hpp"
+#include "gufo_selected_request_sampler.hpp"
 #include "src/models/qwen/chat_template.hpp"
 #include <algorithm>
 #include <cmath>
@@ -24,7 +25,7 @@ struct lie_model { std::shared_ptr<qfn::Model> model; };
 struct lie_sequence {
     std::shared_ptr<qfn::Model> model;
     std::vector<std::unique_ptr<qfn::Session>> sessions;
-    std::vector<gufo::sampling::SamplerState> samplers;
+    std::vector<qfn::RequestSampler> samplers;
     bool started=false,stopped=false;
 };
 extern "C" void lie_gufo_quiesce_or_exit(void) noexcept;

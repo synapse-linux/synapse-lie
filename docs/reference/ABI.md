@@ -471,7 +471,12 @@ The selected Qwen adapter now borrows `lie_sampling_draw_state` for its RNG word
 and deferred token. This adds C17 draw-state functions and storage without
 changing the existing dense sampler options layout, its ABI 2 version, the
 request ABI or a persisted KV format. The provider's `SamplerState` API and
-unsupported-mode behavior remain transitional.
+unsupported-mode behavior remain transitional. The selected optimized Qwen
+decode/MTP C++ signatures now use a LIE-owned adapter over that C17 state;
+format-only and generic provider callers keep `SamplerState`. This private
+source change requires a matched rebuild but changes no public C ABI or KV
+bytes. Its [host/source receipt](../development/validation/refactor-qwen-selected-sampler-2026-10-17.json)
+does not establish original-model parity.
 The selected `SamplingConfig` scalar fields now occupy the model-neutral C17
 `lie_sampling_policy` base. Source consumers of that private provider type
 must rebuild with it; the public generation/request structures, dense sampler

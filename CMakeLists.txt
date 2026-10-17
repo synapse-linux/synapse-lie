@@ -3836,6 +3836,8 @@ if(BUILD_TESTING)
     if(LIE_GUFO_STATE_ACCESS)
       add_executable(test-gufo-sampling tests/test_gufo_sampling.cpp)
       target_compile_options(test-gufo-sampling PRIVATE -UNDEBUG)
+      target_compile_definitions(test-gufo-sampling PRIVATE
+        LIE_QWEN_Q2_OPTIMIZED=$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>)
       target_compile_features(test-gufo-sampling PRIVATE cxx_std_20)
       target_include_directories(test-gufo-sampling PRIVATE adapters "${GUFO_SOURCE}")
       target_link_libraries(test-gufo-sampling PRIVATE lie_gufo)
