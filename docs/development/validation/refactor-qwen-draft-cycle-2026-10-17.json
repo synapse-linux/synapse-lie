@@ -10,7 +10,7 @@
   "provider_build_receipt": "evidence/ref-e-draft-cycle-r192-20261017/result.json",
   "provider_build_receipt_sha256": "922025f1de54e8b60990fb6ec8a4ffd73196dc424428e8bae786721b50441a61",
   "focused_checks": "evidence/ref-e-draft-cycle-r192-20261017/focused-checks.json",
-  "focused_checks_sha256": "f7abcfd2d585ec4ed5b942654b2ed7774c2d330809d5632a9611f9cdfb1c291b",
+  "focused_checks_sha256": "b5f9346ae90dc68074ba4ad223783acad49877f692b6cb47155e885ccc82b3f2",
   "preserved_prior_test_compile_failure": "evidence/ref-e-draft-cycle-r191-20261017/product-build-first-failure.json",
   "preserved_prior_test_compile_failure_sha256": "feeae30ad9a1e0bb39a8b9fbe83c8377e883c040057a9eacefafbf0991ee91f0",
   "invariants": [
