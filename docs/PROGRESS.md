@@ -20222,3 +20222,15 @@ Actual-source construction and retirement fixtures pass normally and under
 ASan/UBSan; the pinned HIP provider and linked bench/server also pass with GPU
 masked. Original-model and GPU fault qualification remain pending. See the
 [session-holder receipt](development/validation/refactor-qwen-adapter-session-holder-2026-10-17.json).
+
+### Phase E: selected Qwen Vision pixel views (October17)
+
+The optimized `Prompt` no longer stores a second vector of per-image RGB8
+views. It borrows image count from the C17-owned grids and obtains a pixel
+view from the C17 request scope only when the encoder consumes that image.
+The same RGB8 allocation, image order and HIP numerical path remain in use.
+Six focused CTests, a moved two-image prompt under ASan/UBSan, and linked
+bench/server build-info pass with GPU visibility masked. Leak detection could
+not run under the sandbox's ptrace environment; original-model Vision and
+phase-end performance qualification remain open. See the
+[pixel-view receipt](development/validation/refactor-qwen-vision-pixel-view-2026-10-17.json).

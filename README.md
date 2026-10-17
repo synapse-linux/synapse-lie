@@ -976,6 +976,9 @@ The selected optimized sidecar encoder now also uses a C17 resource slot for
 checked close and holder destruction. The slot is established before opening
 the optional sidecar, so a partial encoder remains available for retryable
 close. Its HIP algorithm and the format-only path are unchanged.
+The optimized Vision prompt now obtains RGB8 image views directly from its
+C17 request scope when the encoder needs them; it no longer retains a second
+provider image-view vector. This does not qualify image inference.
 Qwen Reset/Sync/Evaluate and their prefix/chunk/host-publication sequence now
 run in C17 with the original selected reset/MTP/forward leaves. Decode/batch and
 the complete model/session lifecycle remain transitional; this is no GPU gate.

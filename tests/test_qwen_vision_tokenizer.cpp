@@ -24,12 +24,28 @@ std::span<const std::uint8_t> cache_identity(const Prompt& prompt) {
   else
     return prompt.cache_identity;
 }
+template<class Prompt>
+std::size_t image_count(const Prompt& prompt) {
+  if constexpr (requires { prompt.ImageCount(); })
+    return prompt.ImageCount();
+  else
+    return prompt.images.size();
+}
+template<class Prompt>
+auto image_pixels(const Prompt& prompt, std::size_t index) {
+  if constexpr (requires { prompt.ImagePixels(index); })
+    return prompt.ImagePixels(index);
+  else
+    return prompt.images[index].pixels;
+}
+template<class Prompt>
+concept HasImageVector = requires(const Prompt& prompt) { prompt.images; };
 void compare(const gufo::models::qwen::vision::Prompt& a,
              const gufo::models::qwen::vision::Prompt& b) {
   if (!std::ranges::equal(a.tokens, b.tokens) ||
       a.stable_prefix_tokens != b.stable_prefix_tokens ||
       cache_identity(a).size() != cache_identity(b).size() ||
-      a.images.size() != b.images.size() ||
+      image_count(a) != image_count(b) ||
       a.rope.images.size() != b.rope.images.size())
     throw std::runtime_error("vision prompt token, rope or identity mismatch");
   if (!std::equal(cache_identity(a).begin(), cache_identity(a).end(),
@@ -41,18 +57,19 @@ void compare(const gufo::models::qwen::vision::Prompt& a,
     if (x.offset != y.offset || x.height != y.height || x.width != y.width)
       throw std::runtime_error("vision RoPE grid mismatch");
   }
-  for (std::size_t i = 0; i < a.images.size(); ++i) {
+  for (std::size_t i = 0; i < image_count(a); ++i) {
     const auto a_prefix = a.IdentityForPrefix(a.rope.images[i].offset + 1);
     const auto b_prefix = b.IdentityForPrefix(b.rope.images[i].offset + 1);
+    const auto a_pixels = image_pixels(a, i);
+    const auto b_pixels = image_pixels(b, i);
     if (a_prefix.size() != b_prefix.size() ||
         !std::equal(a_prefix.begin(), a_prefix.end(), b_prefix.begin(),
                     b_prefix.end()) ||
-        a.images[i].pixels.width != b.images[i].pixels.width ||
-        a.images[i].pixels.height != b.images[i].pixels.height ||
-        a.images[i].pixels.pixels.size() != b.images[i].pixels.pixels.size() ||
-        !std::equal(a.images[i].pixels.pixels.begin(),
-                    a.images[i].pixels.pixels.end(),
-                    b.images[i].pixels.pixels.begin()))
+        a_pixels.width != b_pixels.width ||
+        a_pixels.height != b_pixels.height ||
+        a_pixels.pixels.size() != b_pixels.pixels.size() ||
+        !std::equal(a_pixels.pixels.begin(), a_pixels.pixels.end(),
+                    b_pixels.pixels.begin()))
       throw std::runtime_error("vision image or prefix mismatch");
   }
 }
@@ -93,6 +110,7 @@ int main(int argc, char** argv) {
       auto relocated = std::move(actual);
       compare(expected, relocated);
 #ifdef LIE_VISION_PROMPT_C17_TOKENS
+      static_assert(!HasImageVector<gufo::models::qwen::vision::Prompt>);
       if (relocated.scope) {
         const std::uint32_t* owned = nullptr;
         std::size_t count = 0;
@@ -106,6 +124,20 @@ int main(int argc, char** argv) {
             owned_grids != relocated.rope.images.data() ||
             grid_count != relocated.rope.images.size())
           throw std::runtime_error("vision token or grid view lost C17 owner after move");
+        for (std::size_t i = 0; i < image_count(relocated); ++i) {
+          const std::uint8_t* owned_rgb = nullptr;
+          std::size_t owned_bytes = 0;
+          std::uint32_t owned_width = 0, owned_height = 0;
+          if (lie_qwen_vision_prompt_scope_rgb(relocated.scope.get(), i,
+                  &owned_rgb, &owned_bytes, &owned_width, &owned_height,
+                  &error) != LIE_OK)
+            throw std::runtime_error("vision RGB8 lookup lost C17 owner after move");
+          const auto pixels = relocated.ImagePixels(i);
+          if (pixels.pixels.data() != owned_rgb ||
+              pixels.pixels.size() != owned_bytes ||
+              pixels.width != owned_width || pixels.height != owned_height)
+            throw std::runtime_error("vision pixel view differs from C17 owner");
+        }
       }
 #endif
       if (relocated.tokens.empty()) throw std::runtime_error("empty vision prompt");
@@ -113,7 +145,7 @@ int main(int argc, char** argv) {
           !relocated.rope.Prefix(0).images.empty())
         throw std::runtime_error("empty vision layout gained a grid");
       if (label == "two-images") {
-        if (relocated.images.size() != 2)
+        if (image_count(relocated) != 2)
           throw std::runtime_error("two-image prompt lost an image");
         const auto first_layout = relocated.rope.Prefix(
             relocated.rope.images[0].offset + 1);
@@ -134,7 +166,7 @@ int main(int argc, char** argv) {
           throw std::runtime_error("two-image prefix identity order mismatch");
       }
       if (label == "image") {
-        if (relocated.images.size() != 1)
+        if (image_count(relocated) != 1)
           throw std::runtime_error("image was not prepared");
         lie_chat_message native_messages[] = {
             {LIE_CHAT_SYSTEM, "Inspect the input.", 18},

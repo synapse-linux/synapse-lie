@@ -1,0 +1,59 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen Vision pixel view retirement",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "Optimized provider Prompt no longer stores PreparedImage or a parallel vector of image views. Its image count uses C17-owned grids; ImagePixels borrows width, height and RGB8 from lie_qwen_vision_prompt_scope_rgb at encoder injection. No image decode, ordering or numerical HIP kernel changed.",
+  "source_sha256": {
+    "CMakeLists.txt": "0af34f2aeafa371869c51c69e9538ea3c62aa8ff72af55518bc58a41ce230b1b",
+    "README.md": "63f09fd3c440b0133f2ab2fd41831972c54a814d0401ec7527a4510de7df34aa",
+    "cmake/provider/Source.cmake": "1b12d67898fc3a0c637ca3cb29a3d47e887f7ac603e504124faa09321d3d9dbe",
+    "adapters/gufo-state/qwen-vision-pixels-view-owned-edits.json": "4221ee5dce2e92a662260408c54d1cb52405d2ceb2e38b2ccfc043c1953a0b51",
+    "tests/test_qwen_vision_tokenizer.cpp": "f450f7fd3bc14782a3944069f15583b3f0894431bf71da208fc163117b8daf03",
+    "tests/test_qwen_vision_pixel_view.cpp": "c467627b61f770024746ac352f59772e3cbf0d64101758f73350f1ab97d3556a",
+    "docs/development/PHASE-E-RETIREMENT-INVENTORY-2026-10-17.md": "ba7b198b98bc73cc6a249bff6940450f25efe1ece75825e68b99fabe33047159",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "6c7ca97ee3531627278724bfa07e5355b25071a1bc724e04a9b8a36ca224f72f",
+    "docs/PROGRESS.md": "bcc44b47c1d6f5491af71182fbd7a69c1ef06dc78dd2c2c4bb3b0ea5e302a55a"
+  },
+  "provider": {
+    "label": "ref-e-vision-pixel-view-r154-20261017",
+    "receipt": "build/ref-e-vision-pixel-view-r154-20261017/BUILD-RECEIPT.json",
+    "receipt_sha256": "7e98a19b8fdf49990498def895be768433aedfaaf67b7c5e1148ec66de0654c4",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "product": {
+    "build": "build/ref-e-vision-pixel-view-product-r154-20261017",
+    "bench_sha256": "9ed6e0a1209a173a57a982242169ff66cad5502fc2078fa19b8dc139963542ca",
+    "server_sha256": "e9d1eb5bf2a303262a9f929c299076f3942fa59f1e748cca81b6e4fccbd77bfa",
+    "gpu_masked_build_info": "bench exit0; server exit0"
+  },
+  "validation": {
+    "focused_ctest": "6/6 exit0: C17 tokenizer, Vision input policy, prompt scope, invalid rebinding, C17 pixel-view move lifetime, text/one/two-image parity",
+    "asan_ubsan": "exit0 for C17 scope fixture and compiled selected Prompt::ImagePixels plus moved two-image C++ fixture; ASAN_OPTIONS=detect_leaks=0:halt_on_error=1, UBSAN_OPTIONS=halt_on_error=1",
+    "syntax": "selected two-image fixture and shared tokenizer parity fixture against unchanged format-only source both -fsyntax-only exit0",
+    "git_diff_check": "exit0",
+    "focused_ctest_log": "evidence/ref-e-vision-pixel-view-r154-20261017/focused-ctest.log",
+    "focused_ctest_log_sha256": "cb6ec408ea8648df0ab4d0f8164e354e0ff617fb16b658482d5c7870e7bd49a0"
+  },
+  "preserved_failures": [
+    {
+      "stage": "first provider build",
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-pixel-view-r153-20261017/build.log",
+      "reason": "encoder was passed RGB8 span instead of full ImageView; corrected in r154 recipe"
+    },
+    {
+      "stage": "LeakSanitizer under ptrace",
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-pixel-view-r154-20261017/asan-leak-diagnostic.txt",
+      "reason": "sandbox ptrace environment does not support LeakSanitizer; ASan/UBSan rerun without leak detection exited0"
+    }
+  ],
+  "evidence_limits": [
+    "No original-model or original-image inference",
+    "No GPU numerical execution, fault qualification, model memory fit or performance benchmark",
+    "Format-only provider behavior unchanged; the new recipe is optimized-only",
+    "Outer provider Prompt, Model and Session remain; phase E is open",
+    "Leak detection is not claimed"
+  ]
+}

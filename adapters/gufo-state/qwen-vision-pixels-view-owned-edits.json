@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Selected Qwen Vision pixel views borrowed on demand from the C17 request scope; remove the duplicate provider image-view vector without changing decode, ordering or numerical kernels",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "struct PreparedImage {\n  ImageView pixels;  ///< borrowed from C17 scope until encoder retirement\n};\n\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "  std::vector<PreparedImage> images;\n",
+      "new": "  [[nodiscard]] std::size_t ImageCount() const noexcept { return rope.images.size(); }\n  [[nodiscard]] ImageView ImagePixels(std::size_t index) const;\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "void RopeLayout::Validate(std::uint32_t max_context) const {\n",
+      "new": "ImageView Prompt::ImagePixels(std::size_t index) const {\n  if (!scope) throw std::logic_error(\"vision prompt has no image scope\");\n  const std::uint8_t* pixels = nullptr;\n  std::size_t bytes = 0;\n  std::uint32_t width = 0, height = 0;\n  lie_error error{};\n  if (lie_qwen_vision_prompt_scope_rgb(scope.get(), index, &pixels, &bytes,\n                                      &width, &height, &error) != LIE_OK)\n    throw std::logic_error(error.message);\n  return {width, height, {pixels, bytes}};\n}\n\nvoid RopeLayout::Validate(std::uint32_t max_context) const {\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      prompt.images.push_back({ImageView{owned_width, owned_height,\n          {owned_pixels, owned_bytes}}});\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  if (!prompt.images.empty())\n",
+      "new": "  if (index != 0)\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      prompt.images.empty() ? nullptr : digest.data(), &identity_error),\n",
+      "new": "      index == 0 ? nullptr : digest.data(), &identity_error),\n"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "          prompt ? prompt->images.size() : 0, old_identity.data(), old_identity.size(),\n",
+      "new": "          prompt ? prompt->ImageCount() : 0, old_identity.data(), old_identity.size(),\n"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "  next_embeddings.resize(prompt ? prompt->images.size() : 0);\n",
+      "new": "  next_embeddings.resize(prompt ? prompt->ImageCount() : 0);\n"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "    const auto& image = prompt_->images[index];\n",
+      "new": "    const auto image = prompt_->ImagePixels(index);\n"
+    },
+    {
+      "path": "src/cli/serve/inference_backend.cpp",
+      "old": "  if (prompt->images.empty())\n",
+      "new": "  if (prompt->ImageCount() == 0)\n"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "encoder_->Encode(image.pixels, {}, is_cancelled_)",
+      "new": "encoder_->Encode(image, {}, is_cancelled_)"
+    }
+  ]
+}

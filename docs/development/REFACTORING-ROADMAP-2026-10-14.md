@@ -1309,6 +1309,14 @@ focused checks, original-model qualification and merge status remain distinct.
   no longer leave a rejected prompt installed in the device input. This is a
   host lifetime correction, not Vision numerical qualification or phase E
   closure. [Binding receipt](validation/refactor-qwen-vision-binding-2026-10-17.json).
+  The selected `Prompt` now drops its parallel `PreparedImage` vector. Its
+  image count follows the C17-owned grid view, and the encoder borrows RGB8
+  directly from the C17 request scope at injection. Text, one-image and
+  two-image parity, moved-prompt lifetime, invalid-index refusal, focused
+  CTest and ASan/UBSan pass; the first compile failure is retained. This
+  removes a provider-owned view container, while Vision preparation, device
+  consumption, original-image inference and full 6.3 remain open. See the
+  [pixel-view receipt](validation/refactor-qwen-vision-pixel-view-2026-10-17.json).
   Remaining: follow actual state/template/sampling/vision callers, not just
   header names. Reconcile family codecs with 5.1, image ownership with 5.3 and
   token/template coverage with 6.1. Remove a fallback only after the replacement
