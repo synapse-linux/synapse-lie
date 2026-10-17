@@ -264,3 +264,14 @@ lie_request_sampler_result lie_request_sampler_sample(
   rc = lie_sampling_draw(workspace->entries, length, &s->draw.rng, token);
   return rc == LIE_SAMPLING_OK ? ok() : fail(LIE_REQUEST_SAMPLER_SAMPLE, rc);
 }
+lie_request_sampler_result lie_request_sampler_verify_proposal(
+    lie_request_sampler *s, const lie_sampling_probability *target,
+    size_t target_count, size_t vocabulary,
+    const lie_sampling_proposal_view *proposal, lie_sampling_workspace *draft,
+    lie_sampling_workspace *residual, uint32_t *token, bool *accepted) {
+  if (!s) return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  const lie_sampling_status rc = lie_sampling_proposal_verify(
+      target, target_count, vocabulary, proposal, draft, residual,
+      &s->draw.rng, token, accepted);
+  return rc == LIE_SAMPLING_OK ? ok() : fail(LIE_REQUEST_SAMPLER_SAMPLE, rc);
+}

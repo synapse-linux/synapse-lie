@@ -143,6 +143,36 @@ int main(void) {
                                   allowed, 3, &workspace, &chosen);
   assert(rc.domain == LIE_REQUEST_SAMPLER_OK && (chosen == 0 || chosen == 2));
   assert(lie_request_sampler_draw(report_state)->rng != 123);
+  const lie_sampling_probability target[] = {{2, 0.75}, {0, 0.25}};
+  const uint32_t proposal_ids[] = {0, 2};
+  const float proposal_mass[] = {0.75f, 0.25f};
+  lie_sampling_proposal_view proposal;
+  lie_sampling_proposal_view_init(&proposal);
+  proposal.ids = proposal_ids;
+  proposal.probabilities = proposal_mass;
+  proposal.count = 2;
+  proposal.token = 0;
+  proposal.probability = proposal_mass[0];
+  lie_sampling_probability draft_entries[2], residual_entries[2];
+  lie_sampling_workspace draft_workspace = {draft_entries, 2, NULL, NULL};
+  lie_sampling_workspace residual_workspace = {residual_entries, 2, NULL, NULL};
+  uint64_t expected_rng = lie_request_sampler_draw(report_state)->rng;
+  uint32_t expected = UINT32_MAX;
+  bool expected_accept = false, actual_accept = false;
+  assert(lie_sampling_proposal_verify(target, 2, 3, &proposal,
+      &draft_workspace, &residual_workspace, &expected_rng,
+      &expected, &expected_accept) == LIE_SAMPLING_OK);
+  rc = lie_request_sampler_verify_proposal(report_state, target, 2, 3, &proposal,
+      &draft_workspace, &residual_workspace, &chosen, &actual_accept);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK && chosen == expected &&
+         actual_accept == expected_accept);
+  assert(lie_request_sampler_draw(report_state)->rng == expected_rng);
+  proposal.probability = 0.5f;
+  expected_rng = lie_request_sampler_draw(report_state)->rng;
+  rc = lie_request_sampler_verify_proposal(report_state, target, 2, 3, &proposal,
+      &draft_workspace, &residual_workspace, &chosen, &actual_accept);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_SAMPLE && rc.detail == LIE_SAMPLING_INVALID);
+  assert(lie_request_sampler_draw(report_state)->rng == expected_rng);
   lie_request_sampler_destroy(report_state);
   lie_vocabulary_release(vocabulary);
   lie_grammar_program_release(program);

@@ -68,6 +68,11 @@ reduction, and random sampling uses the existing C17 distribution and draw.
 Compact/residual sampling and the Session commit/rollback cycle remain outside
 this slice; there is no original-model or GPU claim.
 
+The reached MTP proposal-verification draw next uses the same request owner's
+RNG. The existing C17 verifier still decides acceptance and residual correction;
+the provider retains proposal validation order and target-distribution creation.
+This moves the live RNG loan, not the MTP stop/rollback or Session cycle.
+
 GPU work remains deferred until the phase-E implementation boundary is
 complete, as directed by the owner. The local GPU ceiling is 100 C for any
 later admitted check. The user handles merges; no merge or publication is

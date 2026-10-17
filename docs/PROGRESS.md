@@ -20309,3 +20309,12 @@ Selected ON/OFF product checks, focused ASan/UBSan tests and the separate DRY
 host oracle pass; the first DRY harness build failed because it omitted the new
 C17 source, and the corrected build passes. The retained command exits and
 source hashes are in the [sample-owner receipt](development/validation/refactor-qwen-request-sample-2026-10-17.json).
+
+The reached MTP proposal-verification draw now takes the RNG from the same C17
+request owner. Proposal validation still precedes target-distribution creation;
+the existing C17 verifier retains acceptance and residual arithmetic. A host
+reference/candidate/fallback comparison passes 1,728 compact profiles and
+6,912 proposal decisions, including token and RNG output. This is not an
+original-model, device or Session stop/rollback qualification. The selected
+ON/OFF product and focused sanitizer checks pass; see the
+[MTP request-draw receipt](development/validation/refactor-qwen-mtp-request-draw-2026-10-17.json).

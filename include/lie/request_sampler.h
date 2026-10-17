@@ -3,6 +3,7 @@
 #ifndef LIE_REQUEST_SAMPLER_H
 #define LIE_REQUEST_SAMPLER_H
 #include "lie/sampling.h"
+#include "lie/sampling_distribution.h"
 #include "lie/sampling_storage.h"
 #include "lie/grammar_vocabulary.h"
 #ifdef __cplusplus
@@ -72,6 +73,14 @@ lie_request_sampler_result lie_request_sampler_sample(
     const float *bias, size_t bias_count,
     const uint8_t *allowed, size_t allowed_count,
     lie_sampling_workspace *, uint32_t *token);
+/* Verify a prevalidated MTP proposal against a borrowed target distribution.
+ * The request owner supplies its RNG to the existing C17 numerical verifier.
+ * On refusal the underlying verifier preserves RNG, token and acceptance. */
+lie_request_sampler_result lie_request_sampler_verify_proposal(
+    lie_request_sampler *, const lie_sampling_probability *target,
+    size_t target_count, size_t vocabulary,
+    const lie_sampling_proposal_view *, lie_sampling_workspace *draft,
+    lie_sampling_workspace *residual, uint32_t *token, bool *accepted);
 #ifdef __cplusplus
 }
 #endif

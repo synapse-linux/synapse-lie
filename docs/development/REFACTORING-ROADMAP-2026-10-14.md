@@ -926,6 +926,12 @@ focused checks, original-model qualification and merge status remain distinct.
   and residual methods and Session commit/rollback remain open. The OFF path
   remains an oracle. This source transfer does not by itself qualify output
   parity or performance.
+  The reached MTP proposal verifier now borrows the same C17 request RNG instead
+  of asking the provider for its mutable RNG pointer. The target distribution,
+  existing C17 acceptance/residual arithmetic and error order are unchanged;
+  compact target construction and Session stop/rollback remain open. The
+  [MTP request-draw receipt](validation/refactor-qwen-mtp-request-draw-2026-10-17.json)
+  retains exact host and product checks.
   Text/image prompt parity passes in both numerical build profiles and under
   ASan/UBSan; see the [preparation receipt](validation/refactor-vision-tokenizer-preparation-2026-10-17.json).
   Private Model/Session internals remain under6.2. Image boundaries and

@@ -109,6 +109,18 @@ public:
         &workspace, &token));
     return token;
   }
+  std::pair<uint32_t, bool> verifyProposal(
+      std::span<const lie_sampling_probability> target, size_t vocabulary,
+      const lie_sampling_proposal_view *proposal) {
+    ProbabilityStorage draft, residual;
+    auto d = draft.workspace(), r = residual.workspace();
+    uint32_t token = 0;
+    bool accepted = false;
+    request_sampler_check(lie_request_sampler_verify_proposal(
+        state_, target.data(), target.size(), vocabulary, proposal,
+        &d, &r, &token, &accepted));
+    return {token, accepted};
+  }
   RequestGrammarState grammar() const noexcept {
     return RequestGrammarState::borrow(lie_request_sampler_grammar(state_));
   }

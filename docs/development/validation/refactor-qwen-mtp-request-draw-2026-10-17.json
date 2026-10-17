@@ -1,0 +1,46 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E reached Qwen MTP proposal-verification RNG ownership",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "The selected VerifyMtpProposal path retains its proposal-validation order, target distribution and C17 numerical verifier, but obtains the verification draw from the opaque C17 request sampler. The provider still chooses target distribution and Session stop/rollback.",
+  "source_sha256": {
+    "include/lie/request_sampler.h": "cf699ca9a9099c12512e41805369cdf976762fecd2f82284ecc0a1d14443d0df",
+    "src/request_sampler.c": "375e4fef2cd1e0e60c0e1acb71ef46948d855ec3b93c67b600a8c8308d3055cb",
+    "adapters/gufo_request_sampler.hpp": "3d48bc71527439f8b79f3bec9b5c84455429ffc1e0aa5cbc411079a248e83316",
+    "adapters/gufo-state/request-sampler-edits.json": "e1befb1d9b4bc3c3f21689927deacd8bfee3f7c7589545f7679398379a7341b6",
+    "tests/test_request_sampler.c": "cfb95685ef5eda2e797949f1660cd262d7c19cded45fca278b46f8614a6364db"
+  },
+  "provider": {
+    "selected_receipt": "build/ref-e-sampler-proposal-r174-20261017/BUILD-RECEIPT.json",
+    "selected_receipt_sha256": "a855941f2382399b3a90f9a0e63d826d154100c31c4f8717ec099a8d9ec4e32e",
+    "off_receipt": "build/ref-e-sampler-proposal-off-r175-20261017/BUILD-RECEIPT.json",
+    "off_receipt_sha256": "f8d88c2642e5a31dfa3989b207afbdfc4ac731049398de68e7321fcc809e9909",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "product": {
+    "build": "build/ref-e-sampler-proposal-product-r174-20261017",
+    "bench_sha256": "d9f126c1ac21a58eb09af9bad23fd2db687394323e22af0a5532c9a2551e2a26",
+    "server_sha256": "526b9556a56e401a49593e48f428a0fab72ee5a34e81a129d2ccc299982797e2",
+    "gpu_masked_build_info": "bench exit0; server exit0"
+  },
+  "validation": {
+    "host_reference_candidate_fallback_parity": "1/1 exit0; 1728 compact profiles and 6912 MTP decisions; bitwise text output hashes match",
+    "host_output_sha256": "cd82ac249c21e1e4e4bedd971adc489d5aee956d889b2e4d0e4359acd06a3f04",
+    "normal_focused_ctest": "2/2 exit0",
+    "asan_ubsan_ctest": "2/2 exit0; leak detection disabled under ptrace",
+    "off_ctest": "1/1 exit0",
+    "standalone_c17_test": "exit0",
+    "strict_c17_compile": "exit0",
+    "source_recipe_json_parse": "exit0",
+    "old_product_pin_refusal": "exit1: prior r166 product correctly rejected changed recipe; fresh r174 product built and passed",
+    "command_results": "evidence/ref-e-sampler-proposal-r174-20261017/command-results.json",
+    "command_results_sha256": "975ee53df80ab259428db06c941c7872372693cf77273a1a9893558042a2a3aa",
+    "bench_build_info_sha256": "a322304eca1320e918c1bb97a55d8441e47a844cbeffadd1820f0083bf85c7ed",
+    "server_build_info_sha256": "310f35a4134380e152974c5d28d716cf6c7babff5b2ba160faf5dd114d0ecec2"
+  },
+  "limits": [
+    "Host parity and linked products do not prove original-weight inference, MTP output quality, device performance or phase-E completion",
+    "Compact distribution, provider target construction and Session stop/rollback remain open"
+  ]
+}

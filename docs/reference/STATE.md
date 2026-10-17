@@ -340,7 +340,9 @@ decode cycle. The full-row `Sample` decision also uses the request owner:
 deferred tokens are checked and consumed first, while a failed check preserves
 the deferred token and RNG. Random draws advance the owned RNG only after a
 valid distribution. Compact/residual sampling remains a separate provider
-call. None of this request state
+call; the reached MTP proposal verifier now draws through this same C17 owner,
+while the provider still prepares its target distribution and controls
+stop/rollback. None of this request state
 is persisted in DS4 model-prefix snapshots or alters KV cache identity.
 
 The owned C17 compact/speculative probability component uses borrowed rows and

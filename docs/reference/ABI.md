@@ -1439,6 +1439,10 @@ token before numerical work; otherwise it chooses the existing C17 greedy or
 distribution/draw route. A rejected pending token or distribution leaves the
 RNG and deferred token unchanged. The provider retains constraint-mask lookup
 and exception translation; no workspace or input loan is retained.
+`lie_request_sampler_verify_proposal` takes a borrowed target distribution and
+prevalidated MTP proposal view. The C17 request owner supplies its RNG to the
+existing proposal verifier; caller-owned draft/residual workspaces and outputs
+are not retained. A refused proposal leaves the RNG and outputs unchanged.
 No public executor, HTTP, metrics or checkpoint layout changes.
 
 `lie/sampling_distribution.h` adds separate distribution ABI 1 for tagged ranked
