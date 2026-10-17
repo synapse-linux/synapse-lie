@@ -35,3 +35,20 @@ published handle for retry. Exact construction/retirement fixtures and a
 standalone owner/reentry test pass normally and under ASan/UBSan, and both
 optimized and format-only bench/server products link. The provider `Model`,
 `Session`, snapshot and forward objects still exist, so 6.2 remains open.
+
+October 17 Vision Prepare boundary audit: the text route calls the C17
+`lie_qwen_chat_render_spans`, but the vision route still calls Gufo's
+`QwenChatTemplate::Render` inside `PrepareEncoded`. The C17 renderer currently
+emits message content without image markers, image-byte offsets or a stable
+prefix byte offset; passing an image-bearing request to it would change the
+physical token sequence. The selected `PrepareEncoded` also owns the image
+interleaving loop, expanded image tokens, RoPE grids and provider `Prompt`
+object. The executor and device input still borrow that provider object.
+Therefore the remaining 6.3 work is, in order: add an image-aware C17 render
+result with ordered marker offsets and stable-prefix boundary; move the bounded
+image/token interleaving and prompt-state construction to a C17 owner; bridge
+that state to the existing numerical consumer without an extra image-pixel
+copy; then compare complete tokens, grids, pixels, prefix identities and
+cache scope against the pinned provider on text and multi-image/tool cases.
+Only after those checks can the provider Vision Prepare owner be retired.
+This audit changes no algorithm or qualification status.
