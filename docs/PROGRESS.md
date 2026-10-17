@@ -2,6 +2,22 @@
 
 # Development progress
 
+## October 17 — E07.V2 dispatch and source contracts
+
+The [E07.V2 receipt](development/validation/refactor-e07-v2-dispatch-errors-2026-10-17.json)
+records the current selected and format-only Qwen source identities, the
+historical 21-file numerical capsule at its original exact-edit checkpoint,
+and focused Qwen/GLM dispatch, fallback and caller-error tests. Qwen host
+tests pass 7/7 and GLM host tests 4/4 in both normal and ASan/UBSan runs;
+the Qwen format and optimized source contracts pass. These are source and
+host checks, not original-model or performance evidence.
+
+The selected optimized variant with runtime cache OFF still fails source
+composition because later exact-edit manifests expect DS4 cache edits. Its
+failed exit is retained locally, and a named CTest is registered but disabled
+until E09.1 repairs the documented old ring/native comparison path. E07.V3
+selected/OFF bench/server links are next. Phase E remains open.
+
 ## October 17 — E07.V1 current Qwen/GLM dispatch source map
 
 The [current source map](development/E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md)

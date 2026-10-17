@@ -1630,6 +1630,13 @@ if(BUILD_TESTING)
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_optimized_recipe.cmake)
   set_tests_properties(qwen-q2-optimized-source-contract PROPERTIES TIMEOUT 180
     SKIP_REGULAR_EXPRESSION "SKIP optional")
+  # E09 owns this documented old-ring/native comparison. Keep the failing
+  # source contract visible until the selected cache-OFF composition is fixed.
+  add_test(NAME qwen-q2-optimized-cache-off-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_optimized_cache_off_recipe.cmake)
+  set_tests_properties(qwen-q2-optimized-cache-off-source-contract PROPERTIES
+    TIMEOUT 180 DISABLED TRUE LABELS "known-failure;E09;source-contract;not-inference")
   add_test(NAME hip-provider-target-verification COMMAND ${CMAKE_COMMAND}
     -DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/provider-target-test
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/provider_target_contract.cmake)

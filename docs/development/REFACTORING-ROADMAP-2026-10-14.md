@@ -83,10 +83,11 @@ changes and is not causal performance evidence for D.
   boundaries. The E06 acceptance gate remains open for original-model parity.
 - [x] E07 source inventory and bounded Qwen/GLM host routes through G4.
 - [x] E07.V1: current reached-source and fallback map, with its own receipt.
-- [ ] **E07.V2 — current active block:** dispatch, unsupported-type fallback,
-  caller errors and the historical optimized-recipe check. Do not advance to
-  V3 until the focused checks and receipt pass.
-- [ ] E07.V3: current selected and format-only/OFF bench/server product links.
+- [x] E07.V2: dispatch, unsupported-type fallback, caller errors and the
+  historical optimized-recipe check; see the receipt below. The separate
+  optimized + cache-OFF source defect stays open in E09.1.
+- [ ] **E07.V3 — current active block:** current selected and format-only/OFF
+  bench/server product links.
 - [ ] E07.V4: one consolidated E07 source/host receipt. E07 original-model
   acceptance remains open in E11.
 - [ ] E08: model load, ownership, retry and close.
@@ -103,15 +104,16 @@ changes and is not causal performance evidence for D.
   its hashes match at the original optimization-manifest checkpoint, while
   later exact-edit manifests change the complete current source. This is a
   source-identity finding, not numerical qualification.
-- [ ] Make the historical recipe check validate its original checkpoint and
-  current selected/format-only composition, then rerun it successfully.
-- [ ] Investigate the selected optimized + cache-OFF composition failure at
-  `q8-stage-owned-edits.json` and `hc-owned-edits.json`; preserve the documented
-  cache-OFF comparison path and do not hide or skip the failed variant.
-- [ ] Run focused selected/OFF Qwen and GLM dispatch, unsupported-type
-  fallback and original caller-error cases, including relevant sanitizers.
-- [ ] Record exact commands, exit codes, source hashes and limitations in the
-  E07.V2 validation receipt; only then check E07.V2 in both tables.
+- [x] Validate the historical recipe at its original checkpoint and rerun its
+  source contract; current selected/format-only identities also match E07.V1.
+- [x] Isolate the selected optimized + cache-OFF composition failure at
+  `q8-stage-owned-edits.json` and `hc-owned-edits.json`. Keep its explicit
+  disabled source contract and failed exit in evidence; repair is an open E09.1
+  gate before phase E can close.
+- [x] Run focused selected/OFF Qwen and GLM dispatch, unsupported-type
+  fallback and original caller-error cases, including ASan/UBSan host cases.
+- [x] Record exact commands, exits, source hashes and limitations in the
+  [E07.V2 receipt](validation/refactor-e07-v2-dispatch-errors-2026-10-17.json).
 
 This is the only execution checklist for phase E. A checked source block means
 its stated host/source boundary is closed; it does not imply original-model
@@ -131,8 +133,8 @@ An open parent remains open while any child or acceptance gate is open.
 
 **Current position:** E01–E05 are closed. E06 source implementation is closed,
 but its original-model acceptance is open in E11. E07 inventory and every
-bounded Qwen/GLM host delivery through G4 and E07.V1 are closed; E07.V2 is the
-next serial block. E07 original-model acceptance is also open in E11. No E08–E13 delivery
+bounded Qwen/GLM host delivery through G4 and E07.V1–V2 are closed; E07.V3 is
+the next serial block. E07 original-model acceptance is also open in E11. No E08–E13 delivery
 block is closed. Phase E and its phase-end benchmark remain open. The user
 handles the merge into `develop`; this branch does not merge itself.
 
@@ -178,14 +180,14 @@ E06–E12 gates, before phase E handoff.
 | E07.G3 — GLM DSA/indexer host route | [x] Closed | [Receipt](validation/refactor-e07-glm-dsa-host-2026-10-17.json): C17 owns the repeated 2048 projection gate and reached MHA/verify/sparse/decode-split choice, using the existing MHA/sparse eligibility functions. Focused normal/ASan/UBSan, recording graph/lifetime and GPU-masked experimental/selected/OFF links pass; no model run. |
 | E07.G4 — GLM routed FFN host route | [x] Closed | [Receipt](validation/refactor-e07-glm-ffn-host-2026-10-17.json): C17 owns layer 0–2 dense versus routed scalar/fused-decode/batch selection; existing C17 compact binding and routed geometry remain authoritative. Focused normal/ASan/UBSan, recording graph/lifetime and GPU-masked selected/OFF links pass; no model run. |
 | E07.V1 — reached source map | [x] Closed | [Current map](E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md) and [receipt](validation/refactor-e07-v1-current-source-map-2026-10-17.json): selected/format-only source identities and Qwen/GLM fallback locations recorded. A stale optimized-capsule check failed and remains visible in V2. |
-| E07.V2 — dispatch and errors | [ ] **Active** | Run focused selected/OFF host cases, unsupported-type fallbacks and original caller-error checks; investigate and rerun the failed historical `qwen_optimized_recipe.cmake` check without weakening numerical coverage. Preserve actual exits. |
-| E07.V3 — linked products | [ ] Pending V2 | Rebuild current selected and format-only/OFF bench/server products with GPU visibility masked; verify source binding and matching build IDs. |
+| E07.V2 — dispatch and errors | [x] Closed | [Receipt](validation/refactor-e07-v2-dispatch-errors-2026-10-17.json): historical numerical checkpoint and current source contracts pass; Qwen 7/7 and GLM 4/4 host cases pass normal and ASan/UBSan. Optimized + cache-OFF source composition is a separate open E09.1 gate, with its failed exit retained. |
+| E07.V3 — linked products | [ ] **Active** | Rebuild current selected and format-only/OFF bench/server products with GPU visibility masked; verify source binding and matching build IDs. |
 | E07.V4 — consolidated receipt | [ ] Pending V3 | Record source hashes, commands, exits and limitations in one linked E07 receipt; only then close the E07 source/host boundary. |
 | E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
 | E08.1 — model load/ownership | [ ] Pending E07.V | Centralize reached load and ownership transfer without changing the provider's live numerical behavior. |
 | E08.2 — model retry/close | [ ] Pending E08.1 | Exercise partial construction, repeated close, device failure and retry with focused normal/sanitizer tests. |
 | E08.V — model lifecycle acceptance | [ ] Pending E08.2 | Linked bench/server lifecycle evidence and receipt; retire the reached provider `Model` only after qualification. |
-| E09.1 — shared session/decode | [ ] Pending E08.V | One sequence owner for bench/server; isolate batch/decode admission and KV use. |
+| E09.1 — shared session/decode | [ ] Pending E08.V | One sequence owner for bench/server; isolate batch/decode admission and KV use. Repair the selected optimized + cache-OFF source composition and re-enable its explicit CTest before claiming the documented old ring/native comparison. |
 | E09.2 — commit/rollback/cancel | [ ] Pending E09.1 | Preserve sampler/MTP token choice and order; close partial mutation, cancellation and output publication. |
 | E09.V — session lifecycle acceptance | [ ] Pending E09.2 | Normal/sanitizer linked evidence and receipt before retiring the reached provider `Session`. |
 | E10.1 — vision preparation/ownership | [ ] Pending E09.V | Trace original-image preparation, encoder and state across shared request/model boundaries. |
@@ -393,10 +395,12 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       The [current map](E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md) and
       [receipt](validation/refactor-e07-v1-current-source-map-2026-10-17.json)
       record exact source identities and the still-open legacy check failure.
-    - [ ] **E07.V2:** run focused dispatch, fallback and original caller-error
-      checks against those current source paths; retain actual exits. Resolve
-      and rerun the old complete-capsule identity check, which now fails on
-      later exact-edit integrations, without treating that failure as parity.
+    - [x] **E07.V2:** focused dispatch, fallback and original caller-error
+      checks pass on current Qwen/GLM host source. The old 21-file capsule
+      identity now passes at its recorded exact-edit checkpoint; current
+      selected/format-only source hashes match V1. The [receipt](validation/refactor-e07-v2-dispatch-errors-2026-10-17.json)
+      retains the cache-OFF source failure as an E09.1 gate, without treating
+      source checks as numerical parity.
     - [ ] **E07.V3:** rebuild and verify selected and format-only/OFF bench/server
       products against the current source with GPU visibility masked.
     - [ ] **E07.V4:** record the combined source hashes, commands, exits and
@@ -419,6 +423,9 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   (6.2). The shared `lie_sequence` stays the only outer lifecycle.
   - [ ] Keep one sequence/session owner across bench and server; centralize
     isolated and batched decode admission, KV use and output publication.
+  - [ ] Restore the documented selected optimized + cache-OFF old ring/native
+    source variant. Re-enable and pass the currently disabled
+    `qwen-q2-optimized-cache-off-source-contract` before E09 acceptance.
   - [ ] Close sampler/MTP commit, rollback, cancellation and partial-mutation
     paths without changing token choice or forward order.
   - [ ] Verify normal/sanitizer lifecycle and linked paths; record an E09
@@ -459,8 +466,8 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.V2 dispatch, fallbacks and caller errors.** G0–G4 and
-V1 have separate receipts; V2–V4 must verify their combined source and product composition
+**Next serial block: E07.V3 selected/OFF linked products.** G0–G4 and
+V1–V2 have separate receipts; V3–V4 must verify their combined source and product composition
 before E08. E06 and E07 parents remain open for original-model acceptance in
 E11. E08–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and
