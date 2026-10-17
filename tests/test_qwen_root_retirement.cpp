@@ -29,7 +29,7 @@ struct Resource {
 };
 namespace qfn {
 static void AssignError(std::string *error,const std::string& message){if(error)*error=message;}
-namespace rocm {using Session=Resource;using DeviceModel=Resource;}
+namespace rocm {using Session=Resource;using DeviceModel=Resource;using Executor=Resource;}
 struct BorrowedDeviceModel {
     rocm::DeviceModel *value{};
     explicit operator bool()const noexcept{return value!=nullptr;}
@@ -38,18 +38,28 @@ struct BorrowedDeviceModel {
     rocm::DeviceModel &operator*()const noexcept{return *value;}
     void reset()noexcept{value=nullptr;}
 };
+struct BorrowedExecutor {
+    rocm::Executor *value{};
+    explicit operator bool()const noexcept{return value!=nullptr;}
+    rocm::Executor *get()const noexcept{return value;}
+    rocm::Executor *operator->()const noexcept{return value;}
+    rocm::Executor &operator*()const noexcept{return *value;}
+    void reset()noexcept{value=nullptr;}
+};
 class Model:public std::enable_shared_from_this<Model> {
 public:
     lie_release_plan lie_release_{};
     std::shared_ptr<Resource> vision_;
     std::shared_ptr<Resource> reader_,mtp_reader_;
-    std::unique_ptr<Resource> executor_,ngram_;
+    std::unique_ptr<Resource> ngram_;
+    lie_resource_slot executor_owner_{};BorrowedExecutor executor_{};
     lie_resource_slot device_owner_{};BorrowedDeviceModel device_{};
     struct {unsigned max_draft_tokens=7;} options_;
     unsigned DecodeConcurrency()const{return 1;}
     unsigned VocabSize()const{return 1;}
     Model();~Model();bool LieClose(std::string*);
     bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>,std::string*);
+    bool LieAdoptExecutor(std::unique_ptr<rocm::Executor>,std::string*);
 };
 struct BorrowedDeviceSession {
     qfn::rocm::Session *value{};
@@ -103,7 +113,7 @@ static lie_model* create() {
     m->runtime=std::make_shared<Runtime>();m->runtime->model=std::make_shared<qfn::Model>();
     auto &model=*m->runtime->model;
     model.vision_=std::make_shared<Resource>("vision");
-    model.executor_=std::make_unique<Resource>("executor");
+    assert(model.LieAdoptExecutor(std::make_unique<Resource>("executor"),nullptr));
     assert(model.LieAdoptDevice(std::make_unique<Resource>("weights"),nullptr));
     model.ngram_=std::make_unique<Resource>("reader");
     model.reader_=std::make_shared<Resource>("reader-map");

@@ -86,7 +86,7 @@ is delivered only after its local develop integration and acceptance checks.
 | 4 — reactive core owner | Merged and accepted in `5a26a8de`; one owner thread and explicit lifecycle modules. | None within the recorded owner slice. Full client/features and Gufo retirement remain their own gates. The [delivery record](REFACTORING-PHASE4-2026-10-15.md) retains checks, preserved IDs/logits, historical rates and limits. |
 | 5 — shared state/features | Merged and accepted in `842c75be`. Family codec and core policy/lifecycle are separated; supported feature witnesses pass. | Qwen private numerical/model ownership remains5a/6. |
 | 5a — owned numerical dispatch | Partial. Owned GLM operators and Qwen binding work exist. | Migrate remaining projection, attention, indexer, recurrent and expert launchers into owned HIP/CUDA modules, preserving the existing algorithms, selection rules and arithmetic order, with actual-path qualification. New Gufo edit recipes do not satisfy this gate. |
-| 6 — retire Gufo | Open. Product execution still depends on Gufo. The selected Qwen native session and device-model close/destroy lifetimes now belong to C17 resource slots; their C++ views are borrowed. | Replace remaining reader, outer model/session, executor, forward, sampling, template, state and vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
+| 6 — retire Gufo | Open. Product execution still depends on Gufo. The selected Qwen native session, executor and device-model close/destroy lifetimes now belong to C17 resource slots; their C++ views are borrowed. | Replace remaining reader, outer model/session, forward, sampling, template, state and vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
 | 7 — build/public contracts | Open. Obsolete dependencies/options cannot yet all be removed. | One source owner per target/feature, no stale product Gufo link, generic core headers free of family/upstream types; README, ABI, state, metrics and provenance match the delivered product. |
 
 ## Resident-session correction (3.1 / 5.1 / 7.2)
@@ -969,8 +969,13 @@ focused checks, original-model qualification and merge status remain distinct.
   lifetime into the same C17 slot contract. Partial upload, thrown upload,
   close failure and retry are covered by the actual-construction/retirement
   host fixtures; selected provider and product build verification is recorded
-  separately. `Model` still owns reader, weights, Executor, tokenizer, n-gram
+  separately. `Model` still owns reader, weights, tokenizer, n-gram
   and Vision references, and its public `shared_ptr` lifetime is unchanged.
+  The native Executor close/destroy lifetime now has a separate C17 slot too.
+  Its partial graph/stream construction, failed close and retry follow the
+  same retained-object rule; forward methods continue through a borrowed C++
+  view. This does not transfer numerical forward orchestration or the outer
+  `Model`/`Session` types. See the [executor resource receipt](validation/refactor-qwen-executor-resource-2026-10-17.json).
   The adapter's target/predictor/projector identity witnesses, ordered pinning,
   descriptor retention and post-load rechecks now have one C17 owner. The
   selected optimized and format-only Qwen bench/server products link; host

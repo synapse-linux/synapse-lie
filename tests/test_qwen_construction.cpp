@@ -159,6 +159,14 @@ struct BorrowedDeviceModel {
     rocm::DeviceModel &operator*()const noexcept{return *value;}
     void reset()noexcept{value=nullptr;}
 };
+struct BorrowedExecutor {
+    rocm::Executor *value{};
+    explicit operator bool()const noexcept{return value!=nullptr;}
+    rocm::Executor *get()const noexcept{return value;}
+    rocm::Executor *operator->()const noexcept{return value;}
+    rocm::Executor &operator*()const noexcept{return *value;}
+    void reset()noexcept{value=nullptr;}
+};
 class Session;
 class Model:public std::enable_shared_from_this<Model> {
 public:
@@ -167,9 +175,11 @@ public:
     std::unique_ptr<ModelWeights> weights_;std::unique_ptr<MtpWeights> mtp_weights_;
     std::unique_ptr<tokenization::QwenTokenizer> tokenizer_;std::unique_ptr<NgramTable> ngram_;
     std::shared_ptr<qwen::vision::Encoder> vision_;
-    std::unique_ptr<rocm::Executor> executor_;lie_resource_slot device_owner_{};BorrowedDeviceModel device_{};
+    lie_resource_slot executor_owner_{};BorrowedExecutor executor_{};
+    lie_resource_slot device_owner_{};BorrowedDeviceModel device_{};
     Model();~Model();bool LieClose(std::string*);
     bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>,std::string*);
+    bool LieAdoptExecutor(std::unique_ptr<rocm::Executor>,std::string*);
     static bool LieLoad(const std::string&,const ModelOptions&,std::shared_ptr<Model>*,std::string*);
     bool LieCreateSession(gufo::core::SessionMode,unsigned,std::unique_ptr<Session>*,std::string*);
     unsigned PrefillCapacity()const{return 4;}

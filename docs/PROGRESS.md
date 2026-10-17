@@ -2,6 +2,21 @@
 
 # Development progress
 
+## October 17 — C17 Qwen executor resource ownership
+
+The selected optimized Qwen `Model` now retains its native ROCm Executor in
+an owner-thread C17 resource slot. Its numerical methods use a typed borrowed
+view. A partially published Executor survives construction failure or
+exception, and failed PLE/graph/stream/scratch close retains the same object
+for retry. The release order remains Vision, Executor, device model, n-gram
+and readers. Actual selected construction and published-root retirement
+fixtures pass normally and under ASan/UBSan. The verified provider, linked
+bench/server products, focused product tests and GPU-masked build-info pass.
+No original-model inference or performance test ran. The outer `Model` and
+`Session`, reader, weights, tokenizer, n-gram, Vision and numerical forward
+remain transitional, so phase E is still open.
+[Validation receipt](development/validation/refactor-qwen-executor-resource-2026-10-17.json).
+
 ## October 17 — C17 Qwen device-model resource ownership
 
 The selected optimized Qwen `Model` now adopts its native ROCm device-model
