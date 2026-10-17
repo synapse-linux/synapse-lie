@@ -2,11 +2,24 @@
 
 # Development progress
 
+## October 17 — E07.QR2c selected Qwen next-norm/steering transition
+
+The selected single and batched HC paths now share one C17 decision for the
+next combine gamma, cache invalidation and `normed` flag. Each executor still
+chooses its PLE/head norm pointer, detects steering at its original request or
+cohort scope, applies steering and observation in the original order, and
+invalidates F16/Q8 stages only after success. Session and scratch lifetimes
+remain in E09. The [receipt](development/validation/refactor-e07-qwen-hc-next-norm-2026-10-17.json)
+records focused normal/ASan/UBSan tests, selected/format-only source contracts,
+fresh GPU-masked provider archives and linked bench/server products. No model
+inference, GPU execution or performance measurement ran. QR2d GDN output
+selection is the next block; phase E remains open.
+
 ## October 17 — phase E execution checklist
 
 The [refactoring roadmap](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
 now shows the completed and open phase E blocks in one operational table.
-QR2a and QR2b have separate checked receipts; QR2c is active, QR2d follows,
+QR2a, QR2b and QR2c have separate checked receipts; QR2d is active,
 and the remaining GLM, consolidated-source and original-model gates stay open.
 The duplicate serial task list was removed. No implementation, model run or
 performance measurement changed with this documentation update.
@@ -24,7 +37,8 @@ composition, GPU-masked selected/format-only provider and linked bench/server
 builds, and a compile-only HC HIP fixture. Initial source-contract, sanitizer
 invocation and selected-product configuration failures are retained with their
 corrections. No model inference, GPU execution or performance benchmark ran.
-QR2c next-layer norm/steering and QR2d GDN output selection remain open.
+At that checkpoint, QR2c next-layer norm/steering and QR2d GDN output
+selection remained open; the newer QR2c entry above records its closure.
 
 ## October 17 — E07.QR2 HC/recurrent remaining-source map
 

@@ -47,6 +47,15 @@ int main(void) {
     CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_F16_FALLBACK,&s,&p));
     float a[4]={0};lie_qwen_hc_state h=LIE_QWEN_HC_STATE_INITIALIZER;
     CHECK(h.inject_parts==1&&!h.xn_half&&!h.moe_pending);
+    for(int steering=0;steering<=1;++steering)
+        for(int has_norm=0;has_norm<=1;++has_norm) {
+            const float *next=has_norm?a:NULL;
+            lie_qwen_hc_next_norm_route route=
+                lie_qwen_hc_next_norm_route_make(next,steering!=0);
+            CHECK(route.combine_gamma==(steering?NULL:next));
+            CHECK(route.invalidate_stages==(steering!=0));
+            CHECK(route.normed==(!steering&&has_norm));
+        }
     const uint32_t rows[]={1,1025,2048,4096,8192,8193};
     for(size_t i=0;i<sizeof(rows)/sizeof(*rows);++i) {
         bool eligible=i>=2&&i<=4;

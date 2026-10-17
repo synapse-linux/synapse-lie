@@ -1,5 +1,13 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_hc_state.h"
+lie_qwen_hc_next_norm_route lie_qwen_hc_next_norm_route_make(
+        const float *next_norm,bool steering_ffn) {
+    lie_qwen_hc_next_norm_route route={
+        .combine_gamma=steering_ffn?NULL:next_norm,
+        .invalidate_stages=steering_ffn,
+        .normed=!steering_ffn&&next_norm!=NULL};
+    return route;
+}
 bool lie_qwen_hc_norm_rows(uint32_t rows) {
     return rows==2048||rows==4096||rows==8192;
 }

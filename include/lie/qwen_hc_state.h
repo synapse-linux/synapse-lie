@@ -26,6 +26,15 @@ typedef struct {
     uint32_t inject_parts;
 } lie_qwen_hc_state;
 #define LIE_QWEN_HC_STATE_INITIALIZER {false,false,false,false,false,{NULL,NULL,NULL,0},1}
+/* The caller chooses the next layer/head norm and owns its borrowed pointer.
+ * Apply invalidation only after steering and observation have succeeded. */
+typedef struct {
+    const float *combine_gamma;
+    bool invalidate_stages;
+    bool normed;
+} lie_qwen_hc_next_norm_route;
+lie_qwen_hc_next_norm_route lie_qwen_hc_next_norm_route_make(
+    const float *next_norm, bool steering_ffn);
 bool lie_qwen_hc_norm_rows(uint32_t rows);
 void lie_qwen_hc_norm_clear(lie_qwen_hc_norm_state *state);
 bool lie_qwen_hc_norm_publish(lie_qwen_hc_norm_state *state,
