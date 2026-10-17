@@ -321,15 +321,15 @@ struct lie_sequence {
 #endif
     qfn::RequestSampler sampler;
     std::atomic<bool> cancelled{false};
-    bool stopped{false}, sampling_started{false}, live_configuring{false};
+    lie_sequence_control control{};
     bool stop_at_eos{true};
-    int32_t forced_token{-1};
     int32_t terminal_token{-1};
     uint32_t prefill_chunk{}; /* Zero retains the immutable model reservation. */
     std::array<unsigned char,32> prefill_scope{};
     lie_steering_policy *steering{};
     lie_qwen_preparation_sequence preparation{};
     lie_sequence(){
+        lie_sequence_control_init(&control);
 #if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
         lie_error slot_error{};
         if(lie_resource_slot_init(&session_owner,close_selected_session,
@@ -402,11 +402,11 @@ lie_status failed(const std::shared_ptr<Runtime> &r, lie_error *e, const std::st
 static lie_sequence_frontier frontier(lie_sequence *s) noexcept {
     return {s,s->runtime.get(),static_cast<uint32_t>(s->session->Position()),
         static_cast<uint32_t>(s->session->ContextSize()),vocab_size(*s->runtime),
-        s->session->IsValid(),s->stopped,s->cancelled.load(),s->forced_token};
+        s->session->IsValid(),s->control.stopped,s->cancelled.load(),s->control.forced_token};
 }
 static lie_sequence_setup_state setup_state(lie_sequence *s) noexcept {
-    return {s->session->Position(),s->live_configuring,s->sampling_started,
-        s->stopped,false,s->prefill_chunk};
+    return {s->session->Position(),s->control.live_configuring,s->control.sampling_started,
+        s->control.stopped,false,s->prefill_chunk};
 }
 static lie_status plan_decode(lie_sequence *const *rows,const uint32_t *limits,
     size_t n,uint32_t capacity,uint32_t burst,lie_sequence_decode_plan *plan,lie_error *e) {
@@ -1084,7 +1084,7 @@ extern "C" lie_status lie_sequence_configure_steering(lie_sequence *s,const lie_
     if(!s||!settings)return error(e,LIE_INVALID,"invalid sequence steering controls");
     return guarded(s->runtime,e,[&]{
         if(!s->steering)return error(e,LIE_UNSUPPORTED,"direction bank is not admitted");
-        if(s->session->Position()||s->sampling_started||s->stopped)
+        if(s->session->Position()||s->control.sampling_started||s->control.stopped)
             return error(e,LIE_INVALID,"steering configuration requires an unstarted sequence");
         SteeringStep plan;
         auto rc=lie_steering_policy_prepare_change(s->steering,settings,&plan.update,e);
@@ -1105,7 +1105,7 @@ extern "C" lie_status lie_sequence_change_steering(lie_sequence *s,const lie_ste
     if(!s||!settings)return error(e,LIE_INVALID,"invalid live steering controls");
     return guarded(s->runtime,e,[&]{
         if(!s->steering)return error(e,LIE_UNSUPPORTED,"direction bank is not admitted");
-        if(s->stopped||s->cancelled.load())return error(e,LIE_CANCELLED,"sequence steering is stopped");
+        if(s->control.stopped||s->cancelled.load())return error(e,LIE_CANCELLED,"sequence steering is stopped");
         lie_steering_policy_info current{};
         current.abi_version=LIE_STEERING_POLICY_ABI;
         current.struct_bytes=sizeof(current);
@@ -1169,9 +1169,9 @@ extern "C" lie_status lie_sequence_live_begin(lie_sequence *s,
         auto status=invalidate_preparation(s,false,e);if(status!=LIE_OK)return status;
         s->sampler=qfn::RequestSampler(gufo::sampling::SamplingConfig{});
         s->session->ResetDraftPolicy();
-        s->sampling_started=false;s->stopped=false;s->stop_at_eos=true;
-        s->forced_token=-1;s->terminal_token=-1;s->prefill_chunk=0;
-        s->prefill_scope.fill(0);s->live_configuring=true;
+        lie_sequence_control_begin_live(&s->control);s->stop_at_eos=true;
+        s->terminal_token=-1;s->prefill_chunk=0;
+        s->prefill_scope.fill(0);
         return LIE_OK;
     });
 }
@@ -1350,18 +1350,18 @@ extern "C" lie_status lie_sequence_sampling_logits(lie_sequence *s, float *out,
     return error(e, LIE_INVALID, "invalid reporting destination");
 #ifdef LIE_GUFO_STATE_ACCESS
   return guarded(s->runtime, e, [&] {
-    if (!s->sampling_started) {
+    if (!s->control.sampling_started) {
       const auto tokens=s->session->Tokens();
       std::vector<gufo::sampling::TokenId> history(tokens.begin(),tokens.end());
       s->sampler.ResetHistory(history);
-      s->sampling_started = true; s->live_configuring=false;
+      lie_sequence_control_begin_sampling(&s->control);
     }
-    if (s->forced_token >= 0) {
+    if (s->control.forced_token >= 0) {
       *required = vocab_size(*s->runtime);
       if (*required > capacity)
         return error(e, LIE_BUFFER_SMALL, "reporting destination too small");
       std::fill_n(out, *required, -std::numeric_limits<float>::infinity());
-      out[s->forced_token] = 0;
+      out[s->control.forced_token] = 0;
       return LIE_OK;
     }
     const auto row = s->sampler.ReportingLogits(s->session->Logits());
@@ -1440,18 +1440,18 @@ extern "C" lie_status lie_sequence_force_next_token(lie_sequence *s,
     auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
     // Cancellation is consumed by decode; queueing this owner-only control
     // performs no numerical work and must not poison a cancelled row's peers.
-    if (!s->sampling_started) {
+    if (!s->control.sampling_started) {
       const auto ids = s->session->Tokens();
       std::vector<gufo::sampling::TokenId> history(ids.begin(), ids.end());
       s->sampler.ResetHistory(history);
-      s->sampling_started = true; s->live_configuring=false;
+      lie_sequence_control_begin_sampling(&s->control);
     }
     // Replace a speculative residual draw, preserving RNG and committed history.
     // Sample checks the active grammar; DecodeStep performs the real forward.
     auto draw = s->sampler.SaveDrawState();
     draw.pending = static_cast<gufo::sampling::TokenId>(token);
     s->sampler.RestoreDrawState(draw);
-    s->forced_token = token;
+    lie_sequence_control_force_token(&s->control,token);
     return LIE_OK;
   });
 }
@@ -1500,7 +1500,7 @@ extern "C" lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *prefi
     if (!s || !prefix || !n) return error(e, LIE_INVALID, "empty/invalid prefill");
     return guarded(s->runtime, e, [&] {
         lie_gufo::MatrixPrefillScope matrix_phase;
-        s->live_configuring=false;
+        lie_sequence_control_begin_prefill(&s->control);
         const auto prior = s->session->Tokens();
         const auto view = frontier(s);
         auto admission=lie_sequence_check_prefill(&view,prior.data(),prior.size(),prefix,n,
@@ -1586,7 +1586,7 @@ extern "C" lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,l
     if(!s||!out)return error(e,LIE_INVALID,"invalid terminal token destination");
     auto rc=owner(s->runtime,e);if(rc!=LIE_OK)return rc;
 #ifdef LIE_GUFO_STATE_ACCESS
-    *out=s->stopped?s->terminal_token:-1;return LIE_OK;
+    *out=s->control.stopped?s->terminal_token:-1;return LIE_OK;
 #else
     return error(e,LIE_UNSUPPORTED,"terminal observation requires verified source variant");
 #endif
@@ -1601,9 +1601,9 @@ extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *ou
         auto admission=lie_sequence_plan_decode(&view,&limit,1,1,1,&plan,e);
         if(admission!=LIE_OK)return admission;
         auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
-        if (!s->sampling_started) { const auto tokens=s->session->Tokens();
+        if (!s->control.sampling_started) { const auto tokens=s->session->Tokens();
             std::vector<gufo::sampling::TokenId> history(tokens.begin(),tokens.end());
-            s->sampler.ResetHistory(history); s->sampling_started=true;s->live_configuring=false; }
+            s->sampler.ResetHistory(history); lie_sequence_control_begin_sampling(&s->control); }
         SteeringStep steering;auto rc=steering.prepare(s,static_cast<uint64_t>(s->session->Position())+1,e);if(rc!=LIE_OK)return rc;
         SequenceTerminalScope terminal(&s,1);
         qfn::Session::DecodeResult result; std::string message;
@@ -1613,8 +1613,7 @@ extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *ou
         if(lie_sequence_check_decode(&view,1,result.tokens.data(),result.tokens.size(),
             result.stop?1u:0u,s->session->Position(),e)!=LIE_OK)
             return failed(s->runtime,e,"invalid_decode_frontier");
-        s->stopped = result.stop;
-        s->forced_token = -1;
+        lie_sequence_control_complete_decode(&s->control,result.stop);
         *out = {result.tokens.empty() ? -1 : result.tokens.front(), static_cast<uint32_t>(result.tokens.size()),
                 result.stop ? 1u : 0u, s->session->Position()};
         return LIE_OK;
@@ -1642,9 +1641,9 @@ extern "C" lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,li
             if(s->cancelled.load())continue;
             auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
             auto rc=steering[active].prepare(s,static_cast<uint64_t>(s->session->Position())+1,e);if(rc!=LIE_OK)return rc;
-            if(!s->sampling_started){auto ids=s->session->Tokens();
+            if(!s->control.sampling_started){auto ids=s->session->Tokens();
                 std::vector<gufo::sampling::TokenId> history(ids.begin(),ids.end());
-                s->sampler.ResetHistory(history);s->sampling_started=true;s->live_configuring=false;}
+                s->sampler.ResetHistory(history);lie_sequence_control_begin_sampling(&s->control);}
 #if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
             map[active]=i;requests[active]={s->session,1,&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
 #else
@@ -1662,8 +1661,7 @@ extern "C" lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,li
                  d.tokens.size(),d.stop?1u:0u,s->session->Position(),e)!=LIE_OK)
                 return failed(r,e,"unconfirmed batch outcome");
             auto rc=steering[k].complete(s,e);if(rc!=LIE_OK)return rc;
-            s->stopped=d.stop;
-            s->forced_token=-1;
+            lie_sequence_control_complete_decode(&s->control,d.stop);
             if(s->cancelled.load())continue;
             out[i]={LIE_OK,{d.tokens.empty()?-1:d.tokens.front(),static_cast<uint32_t>(d.tokens.size()),d.stop?1u:0u,s->session->Position()}};
         }
@@ -1698,9 +1696,9 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
             auto prepared=invalidate_preparation(s,false,e);if(prepared!=LIE_OK)return prepared;
             const uint64_t maximum=plan.maximum[i];
             auto rc=steering[active].prepare(s,maximum,e);if(rc!=LIE_OK)return rc;
-            if(!s->sampling_started){auto ids=s->session->Tokens();
+            if(!s->control.sampling_started){auto ids=s->session->Tokens();
                 std::vector<gufo::sampling::TokenId> history(ids.begin(),ids.end());
-                s->sampler.ResetHistory(history);s->sampling_started=true;s->live_configuring=false;}
+                s->sampler.ResetHistory(history);lie_sequence_control_begin_sampling(&s->control);}
             before[active]=s->session->Statistics();
 #if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
             map[active]=i;requests[active]={s->session,limits[i],&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
@@ -1719,8 +1717,7 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
                  d.tokens.size(),d.stop?1u:0u,s->session->Position(),e)!=LIE_OK)
                 return failed(r,e,"unconfirmed batch outcome");
             auto rc=steering[k].complete(s,e);if(rc!=LIE_OK)return rc;
-            s->stopped=d.stop;
-            s->forced_token=-1;
+            lie_sequence_control_complete_decode(&s->control,d.stop);
             if(s->cancelled.load())continue;
             auto after=s->session->Statistics();
             if(after.drafted<before[k].drafted||after.accepted<before[k].accepted)return failed(r,e,"MTP counters went backwards");
@@ -1771,8 +1768,8 @@ extern "C" lie_status lie_sequence_state_describe(lie_sequence *s,const lie_stat
         /* Captures own only the completed token frontier, never sampler/RNG
          * state. Restoring still requires a fresh unstarted destination. */
         lie_sequence_setup_state state{};
-        state.stopped=s->stopped;
-        state.sampling_started=s->sampling_started;
+        state.stopped=s->control.stopped;
+        state.sampling_started=s->control.sampling_started;
         auto admission=lie_sequence_check_source_state(&state,source!=nullptr,e);
         if(admission!=LIE_OK)return admission;
         if(s->steering){
@@ -1981,7 +1978,7 @@ extern "C" lie_status lie_model_prepare_vision(lie_model *m,const lie_chat_templ
 extern "C" lie_status lie_sequence_attach_vision(lie_sequence *s,const lie_vision_prompt *p,lie_error *e){
     if(!s||!p||s->runtime!=p->runtime)return error(e,LIE_INVALID,"foreign vision prompt");
     return guarded(s->runtime,e,[&]{
-        if(s->session->Position()||s->sampling_started||s->stopped)return error(e,LIE_INVALID,"vision attachment must precede prefill");
+        if(s->session->Position()||s->control.sampling_started||s->control.stopped)return error(e,LIE_INVALID,"vision attachment must precede prefill");
         if(s->cancelled.load())return error(e,LIE_CANCELLED,"cancelled before vision attachment");
         auto rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
         s->session->ConfigureVision(p->prompt);return LIE_OK;

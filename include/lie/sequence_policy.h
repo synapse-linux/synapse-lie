@@ -63,6 +63,23 @@ typedef struct {
     uint32_t prefill_chunk;
 } lie_sequence_setup_state;
 
+/* Model-neutral host sequence transitions used by the Qwen adapter entry
+ * points. The provider still owns sampler history, numerical work and
+ * stop-token lookup. */
+typedef struct {
+    bool stopped, sampling_started, live_configuring;
+    int32_t forced_token;
+} lie_sequence_control;
+
+void lie_sequence_control_init(lie_sequence_control *);
+void lie_sequence_control_begin_live(lie_sequence_control *);
+void lie_sequence_control_begin_prefill(lie_sequence_control *);
+void lie_sequence_control_begin_sampling(lie_sequence_control *);
+void lie_sequence_control_force_token(lie_sequence_control *, int32_t token);
+/* Apply only after completed-frontier validation and provider steering.
+ * Callers keep their existing cancellation and provider-call order. */
+void lie_sequence_control_complete_decode(lie_sequence_control *, bool stopped);
+
 /* Prefill input validation precedes the owner check in the existing ABI;
  * mutable state admission follows it. Keep that error precedence. */
 lie_status lie_sequence_check_prefill_options(uint32_t chunk,

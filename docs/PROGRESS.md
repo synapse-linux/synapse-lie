@@ -2,6 +2,20 @@
 
 # Development progress
 
+## October 18 — E09.1 C17 sequence-control transitions
+
+The Qwen adapter's stopped, sampling-started, live-configuration and forced-token
+flags now live in one C17 `lie_sequence_control`. Live reset, prefill start,
+sampler-history completion, forced-token publication and completed-decode
+transitions use C17 functions. Provider sampler, steering and numerical calls
+retain their order. Optimized and format-only cache-OFF bench/server pairs link;
+focused normal and ASan/UBSan host checks pass. The fresh format-only provider
+build was GPU-masked and used only for product compilation. The
+[receipt](development/validation/refactor-e09-1g-sequence-control-2026-10-18.json)
+preserves initial failed commands and the final checks. Shared KV/session
+ownership, model parity and phase E remain open; no GPU inference or benchmark
+was run for this slice.
+
 ## October 18 — E09.1 optimized cache-OFF source and product
 
 The [E09.1f receipt](development/validation/refactor-e09-1f-optimized-cache-off-2026-10-18.json)

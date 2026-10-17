@@ -30,6 +30,13 @@ all original-model checks remain open. Extract host control decisions from
 provider-object retirement; retain HIP numerical code and the required Gufo
 type bridge until their own qualification gates.
 
+The [E09.1g host slice](validation/refactor-e09-1g-sequence-control-2026-10-18.json)
+moves the four sequence-control flags and their
+live, prefill, sampling, forced-token and completed-decode transitions into
+`lie_sequence_control` in C17. The adapter still reads borrowed state and
+performs Gufo sampler/session operations in their original order. This does
+not retire the provider `Session`, centralize KV ownership, or close E09.1.
+
 The source tree still contains four non-HIP `.cpp` translation units:
 `gufo.cpp`, `gufo_device.cpp`, `gufo_reference_bench.cpp` and
 `grammar_xgrammar.cpp`. The other twelve `.cpp` translation units in `src`

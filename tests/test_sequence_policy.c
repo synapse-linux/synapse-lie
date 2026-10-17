@@ -201,9 +201,35 @@ static void remaining_host_admission(void) {
     state.stopped=false;state.sampling_started=true;
     assert(lie_sequence_check_source_state(&state,true,&e)==LIE_INVALID);
 }
+static void control_transitions(void) {
+    lie_sequence_control c;lie_error e={0};
+    lie_sequence_frontier f=row(0);
+    lie_sequence_control_init(&c);
+    assert(!c.stopped&&!c.sampling_started&&!c.live_configuring&&c.forced_token==-1);
+    lie_sequence_control_begin_live(&c);
+    assert(c.live_configuring&&!c.sampling_started);
+    lie_sequence_control_begin_prefill(&c);
+    assert(!c.live_configuring);
+    lie_sequence_control_begin_sampling(&c);
+    lie_sequence_control_force_token(&c,3);
+    f.stopped=c.stopped;f.forced_token=c.forced_token;
+    assert(lie_sequence_check_forced_token_frontier(&f,false,&e)==LIE_INVALID);
+    assert(lie_sequence_check_decode(&f,1,(int32_t[]){3},1,1,6,&e)==LIE_BACKEND_FAILED);
+    assert(c.forced_token==3&&!c.stopped); /* Refused completion cannot consume control. */
+    assert(lie_sequence_check_decode(&f,1,(int32_t[]){3},1,1,5,&e)==LIE_OK);
+    lie_sequence_control_complete_decode(&c,true);
+    f.stopped=c.stopped;f.forced_token=c.forced_token;
+    assert(lie_sequence_plan_decode(&f,(uint32_t[]){1},1,1,1,
+        &(lie_sequence_decode_plan){0},&e)==LIE_INVALID);
+    lie_sequence_control_begin_live(&c);
+    assert(!c.stopped&&!c.sampling_started&&c.live_configuring&&c.forced_token==-1);
+    f.stopped=c.stopped;f.forced_token=c.forced_token;
+    assert(lie_sequence_check_forced_token_frontier(&f,false,&e)==LIE_OK);
+}
 int main(void) {
     batch_admission();prefix_frontiers();completed_frontiers();completed_prefill();
     live_frontiers();setup_admission();generation_setup();remaining_host_admission();
+    control_transitions();
     puts("C17 sequence policy: CPU admission/frontier controls passed; no inference");
     return 0;
 }

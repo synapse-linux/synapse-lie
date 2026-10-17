@@ -8,6 +8,23 @@ static lie_status refuse(lie_error *e, lie_status rc, const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
     return rc;
 }
+void lie_sequence_control_init(lie_sequence_control *s) {
+    *s=(lie_sequence_control){.forced_token=-1};
+}
+void lie_sequence_control_begin_live(lie_sequence_control *s) {
+    lie_sequence_control_init(s);
+    s->live_configuring=true;
+}
+void lie_sequence_control_begin_prefill(lie_sequence_control *s) {
+    s->live_configuring=false;
+}
+void lie_sequence_control_begin_sampling(lie_sequence_control *s) {
+    s->sampling_started=true;
+    s->live_configuring=false;
+}
+void lie_sequence_control_force_token(lie_sequence_control *s,int32_t token) {
+    s->forced_token=token;
+}
 lie_status lie_sequence_plan_decode(const lie_sequence_frontier *rows,
     const uint32_t *limits,size_t count,uint32_t capacity,uint32_t maximum_burst,
     lie_sequence_decode_plan *out,lie_error *e) {
@@ -74,6 +91,10 @@ lie_status lie_sequence_check_decode(const lie_sequence_frontier *s,
     for(size_t i=0;i<emitted;++i)if(tokens[i]<0||(uint32_t)tokens[i]>=s->vocab)
         return refuse(e,LIE_BACKEND_FAILED,"invalid_decode_frontier");
     return LIE_OK;
+}
+void lie_sequence_control_complete_decode(lie_sequence_control *s,bool stopped) {
+    s->stopped=stopped;
+    s->forced_token=-1;
 }
 
 lie_status lie_sequence_check_live_admission(bool plain_ar, bool cancelled,
