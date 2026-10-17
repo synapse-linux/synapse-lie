@@ -1,0 +1,59 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen model-root failure-state ownership in C17",
+  "implementation": "The C17 root owns the inference poison latch, marks failed last-close callbacks, retains the last loan on close failure and allows an explicit close retry. The selected adapter uses that state for model load, session construction, guarded inference and preparation failures.",
+  "source_files": [
+    "include/lie/model_root.h",
+    "src/model_root.c",
+    "adapters/gufo.cpp",
+    "adapters/gufo_preparation.hpp",
+    "tests/test_model_root.c",
+    "tests/test_qwen_root_retirement.cpp",
+    "tests/test_qwen_construction.cpp",
+    "tools/prepare-release-fixtures.py",
+    "tools/prepare-construction-fixtures.py"
+  ],
+  "checks": {
+    "host_build": "exit0, core-model-root-loans and two extracted Qwen fixture targets",
+    "host_ctest": "3/3 exit0; evidence/ref-e-model-root-health-host-ctest.log",
+    "host_asan_ubsan": "3/3 exit0 with ASAN_OPTIONS=detect_leaks=0; evidence/ref-e-model-root-health-host-asan-ctest.log",
+    "selected_product_compile": "bench/server targets exit0 after preparation-header correction; evidence/ref-e-model-root-health-product-build-retry.log",
+    "selected_product_tests": "core-model-root-loans and C17-qwen-session-control-original-oracle 2/2 exit0 before fixture-source update",
+    "gpu_masked_build_info": "exit0; evidence/ref-e-model-root-health-build-info.json",
+    "git_diff_check": "exit0"
+  },
+  "preserved_failures": [
+    {
+      "stage": "initial selected product build",
+      "exit_code": 1,
+      "cause": "preparation header still referenced the removed C++ Runtime failure field",
+      "log": "evidence/ref-e-model-root-health-product-build.log",
+      "resolution": "route preparation failure through the C17 root; retry build passed"
+    },
+    {
+      "stage": "initial extracted-source fixture build",
+      "exit_code": 1,
+      "cause": "fixture extractors omitted the actual adapter failure setter and fixture assertions still used the removed field",
+      "log": "evidence/ref-e-model-root-health-fixtures-build.log",
+      "resolution": "extract the production setter and assert on the C17 root; normal and sanitized host tests passed"
+    },
+    {
+      "stage": "product CMake reconfigure after header change",
+      "exit_code": 1,
+      "cause": "the pinned provider receipt contains the previous preparation-header SHA256",
+      "resolution": "refresh the provider receipt and product build at the next delivery boundary; host-only checks run independently"
+    },
+    {
+      "stage": "first ASan/UBSan CTest",
+      "exit_code": 8,
+      "cause": "LeakSanitizer cannot initialize under this environment's ptrace restriction",
+      "resolution": "repeat with leak detection disabled; AddressSanitizer and UndefinedBehaviorSanitizer tests pass"
+    }
+  ],
+  "limits": [
+    "No GPU inference, model-quality or throughput comparison was run for this intermediate slice",
+    "Outer Gufo Model/Session, numerical forward and final phase-E gates remain open",
+    "The only performance baseline for phase-end comparison is the preserved historical approximately 1570 PP build"
+  ]
+}

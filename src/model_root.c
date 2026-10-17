@@ -35,10 +35,24 @@ lie_status lie_model_root_release(lie_model_root *root,lie_error *error) {
     root->closing=true;
     status=root->close(root->context,error);
     root->closing=false;
-    if(status!=LIE_OK)return status;
+    if(status!=LIE_OK){root->failed=true;return status;}
     root->loans=0;root->complete=true;
     return LIE_OK;
 }
 size_t lie_model_root_loans(const lie_model_root *root) {
     return root&&root->initialized?root->loans:0;
+}
+lie_status lie_model_root_set_failed(lie_model_root *root, bool failed,
+    lie_error *error) {
+    if (!root || !root->initialized)
+        return refuse(error, LIE_INVALID, "Missing model root");
+    if (!pthread_equal(root->owner, pthread_self()))
+        return refuse(error, LIE_WRONG_OWNER, "Model root belongs to another owner");
+    if (root->complete)
+        return refuse(error, LIE_INVALID, "Model root already closed");
+    root->failed = failed;
+    return LIE_OK;
+}
+bool lie_model_root_failed(const lie_model_root *root) {
+    return root && root->initialized && root->failed;
 }

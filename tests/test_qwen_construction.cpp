@@ -180,7 +180,7 @@ public:
 static lie_status close_runtime_model(void *,lie_error *) noexcept;
 struct Runtime {
     lie_model_root root{};
-    std::shared_ptr<qfn::Model> model;bool failed=false;
+    std::shared_ptr<qfn::Model> model;
     std::thread::id owner=std::this_thread::get_id();
     lie_steering_bank *steering_bank=nullptr;lie_steering_settings steering_defaults{};
     lie_qwen_matrix_observer matrix_observer{};
@@ -203,7 +203,7 @@ static lie_status error(lie_error *e,lie_status s,const char *message) {
 }
 static lie_status owner(const std::shared_ptr<Runtime>& r,lie_error *e,bool closing=false) {
     if(r->owner!=std::this_thread::get_id())return error(e,LIE_WRONG_OWNER,"wrong fixture owner");
-    return r->failed&&!closing?error(e,LIE_BACKEND_FAILED,"failed fixture runtime"):LIE_OK;
+    return lie_model_root_failed(&r->root)&&!closing?error(e,LIE_BACKEND_FAILED,"failed fixture runtime"):LIE_OK;
 }
 static lie_status close_preparation(lie_sequence*,lie_error*){return LIE_OK;}
 #define LIE_GUFO_CONSTRUCTION_OWNERS 1
@@ -214,14 +214,14 @@ static lie_status open(lie_model **out,lie_error *e) {
     try {
         auto r=std::make_shared<Runtime>();qfn::ModelOptions options;const std::string path="fixture";
 #include "qwen_model_publication.inc"
-        r->failed=false;return LIE_OK;
+        set_root_failed(r.get(),false);return LIE_OK;
     } catch(const std::exception& ex){return error(e,LIE_BACKEND_FAILED,ex.what());}
 }
 int main() {
     lie_error e{};
     for(const char *stage:{"reader","bind","vision","tokenizer","ngram","ngram_throw","device","device_throw","executor","executor_throw"}) {
         fault=stage;lie_model *m=nullptr;
-        assert(open(&m,&e)==LIE_BACKEND_FAILED&&m&&m->runtime->failed);
+        assert(open(&m,&e)==LIE_BACKEND_FAILED&&m&&lie_model_root_failed(&m->runtime->root));
         if(fault=="executor") {
             close_fault="device";assert(lie_model_close(&m,&e)==LIE_BACKEND_FAILED&&m);
             close_fault.clear();
@@ -243,7 +243,7 @@ int main() {
     for(const char *stage:{"native","native_throw"}) {
         fault.clear();lie_model *m=nullptr;assert(open(&m,&e)==LIE_OK&&m);
         fault=stage;lie_sequence *s=nullptr;
-        assert(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED&&s&&s->session&&m->runtime->failed&&!scope_depth);
+        assert(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED&&s&&s->session&&lie_model_root_failed(&m->runtime->root)&&!scope_depth);
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&live_resources);
         close_fault="native";assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s);
         close_fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&!live_resources);
@@ -257,7 +257,7 @@ int main() {
         host_allocation_fault=true;lie_sequence *s=nullptr;
         assert(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED&&s&&!s->session);
         host_allocation_fault=false;
-        assert(std::string(e.message)=="std::bad_alloc"&&m->runtime->failed);
+        assert(std::string(e.message)=="std::bad_alloc"&&lie_model_root_failed(&m->runtime->root));
         assert(live_resources==before&&!scope_depth);
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&live_resources);
         assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&!live_resources);

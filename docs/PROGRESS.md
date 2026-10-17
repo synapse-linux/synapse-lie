@@ -2,6 +2,22 @@
 
 # Development progress
 
+## October 17 — C17 Qwen model-root failure state
+
+The selected Qwen adapter now stores its inference-failure latch in the C17
+model root instead of a duplicate C++ Runtime field. Load and session-creation
+failure, guarded inference exceptions, preparation failure and checked-close
+failure keep the root poisoned for new work while explicit close can retry.
+The C17 root also marks a failed last-close callback without relying on the
+provider callback to do so. The published-root and construction source fixtures
+now read the same C17 state. Three focused host tests pass normally and under
+ASan/UBSan. The selected bench/server product linked and masked build-info
+passed before a later provider-receipt refresh was requested; that receipt is
+source-hash bound to the changed preparation header and must be regenerated at
+the next product build. No GPU inference or performance test ran. Gufo
+Model/Session numerical ownership and phase E remain open.
+[Validation receipt](development/validation/refactor-qwen-model-root-health-2026-10-17.json).
+
 ## October 17 — C17 Qwen snapshot byte ownership
 
 The selected Qwen snapshot now stores its immutable payload in a C17-owned

@@ -55,7 +55,7 @@ static lie_status close_runtime_model(void *,lie_error *) noexcept;
 struct Runtime {
     lie_model_root root{};
     std::shared_ptr<qfn::Model> model;
-    std::thread::id owner=std::this_thread::get_id();bool failed=false;
+    std::thread::id owner=std::this_thread::get_id();
     Runtime(){assert(lie_model_root_init(&root,close_runtime_model,this,nullptr)==LIE_OK);}
 };
 struct lie_model {std::shared_ptr<Runtime> runtime;};
@@ -67,7 +67,7 @@ static lie_status error(lie_error *e,lie_status s,const char *text) {
 }
 static lie_status owner(const std::shared_ptr<Runtime>&r,lie_error *e,bool closing=false) {
     if(r->owner!=std::this_thread::get_id())return error(e,LIE_WRONG_OWNER,"Wrong test owner");
-    return r->failed&&!closing?error(e,LIE_BACKEND_FAILED,"Poisoned test runtime"):LIE_OK;
+    return lie_model_root_failed(&r->root)&&!closing?error(e,LIE_BACKEND_FAILED,"Poisoned test runtime"):LIE_OK;
 }
 static bool preparation_fault=false;
 static lie_status close_preparation(lie_sequence*,lie_error *e) {
@@ -96,7 +96,7 @@ int main() {
         const std::weak_ptr<Runtime> weak=m->runtime;
         auto *before=s;events.clear();fault=failure;
         assert(lie_model_close(&m,&e)==LIE_OK&&!m&&events.empty()&&!weak.expired());
-        assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s==before&&s->runtime->failed);
+        assert(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED&&s==before&&lie_model_root_failed(&s->runtime->root));
         assert(!weak.expired()&&events.back()==failure);
         fault.clear();assert(lie_sequence_close(&s,&e)==LIE_OK&&!s&&weak.expired());
         std::vector<std::string> expected={"sequence","vision","executor","weights","reader","reader-map"};

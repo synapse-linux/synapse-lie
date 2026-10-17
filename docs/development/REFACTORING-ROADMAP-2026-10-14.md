@@ -907,6 +907,14 @@ focused checks, original-model qualification and merge status remain distinct.
   and ASan/UBSan construction/retirement fixtures pass; selected optimized and
   format-only products link. Gufo `Model`/`Session` and numerical forward stay
   live, so this closes only the shared-pointer-count subtask, not 6.2.
+  The subsequent root-health slice moves the selected Qwen failure latch from
+  `Runtime` into `lie_model_root`. C17 now poisons a failed last close even when
+  the callback does not; construction and published-handle fixtures use the
+  same state. Three focused host tests pass normally and under ASan/UBSan.
+  The existing provider receipt must be refreshed after this source change
+  before the next configured product build. This closes the duplicate-latch
+  subtask only; Model/Session numerical ownership, fault qualification and
+  phase E remain open. [Root-health receipt](validation/refactor-qwen-model-root-health-2026-10-17.json).
   The subsequent optimized Qwen construction slice gives C17 the fixed order
   and first-failure stop for all twelve model stages. Actual provider leaves
   retain reader, weights, vision, tokenizer, n-gram, predictor and GPU work;

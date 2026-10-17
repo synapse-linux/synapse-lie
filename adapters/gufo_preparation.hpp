@@ -5,7 +5,7 @@
 #define LIE_GUFO_PREPARATION_HPP
 #if defined(LIE_GUFO_STATE_ACCESS) && defined(LIE_DS4_RUNTIME_CACHE) && LIE_C17_ROW_READER
 static lie_status preparation_status(Runtime &r, lie_status rc) noexcept {
-    if (rc == LIE_BACKEND_FAILED) r.failed = true;
+    if (rc == LIE_BACKEND_FAILED) set_root_failed(&r, true);
     return rc;
 }
 static lie_status preparation_sequence(lie_sequence *s, lie_error *e) noexcept {

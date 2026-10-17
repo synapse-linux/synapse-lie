@@ -75,7 +75,7 @@ struct Runtime {
     std::thread::id owner{std::this_thread::get_id()};
     std::uint32_t chunk{}, width{1}, drafts{};
     uint8_t state_quant{};
-    bool failed{false}, vision_admitted{false};
+    bool vision_admitted{false};
     uint64_t state_domain{next_state_domain.fetch_add(1)};
     lie_rope_plan rope{};
     lie_steering_bank *steering_bank{};
@@ -116,6 +116,11 @@ struct Runtime {
         if(steering_bank)lie_steering_bank_release(&steering_bank);
     }
 };
+static void set_root_failed(Runtime *runtime, bool failed) noexcept {
+    lie_error root_error{};
+    if(lie_model_root_set_failed(&runtime->root,failed,&root_error)!=LIE_OK)
+        std::abort(); // Creator-thread/root invariant; never resume inference.
+}
 static lie_status close_runtime_model(void *context,lie_error *e) noexcept {
     auto *runtime=static_cast<Runtime *>(context);
 #ifdef LIE_GUFO_CHECKED_ROOTS
@@ -123,17 +128,17 @@ static lie_status close_runtime_model(void *context,lie_error *e) noexcept {
     try {
         std::string detail;
         if(!runtime->model->LieClose(&detail)) {
-            runtime->failed=true;
+            set_root_failed(runtime,true);
             if(e)std::snprintf(e->message,sizeof(e->message),"%s",detail.c_str());
             return LIE_BACKEND_FAILED;
         }
         return LIE_OK;
     } catch(const std::exception& ex) {
-        runtime->failed=true;
+        set_root_failed(runtime,true);
         if(e)std::snprintf(e->message,sizeof(e->message),"%s",ex.what());
         return LIE_BACKEND_FAILED;
     } catch(...) {
-        runtime->failed=true;
+        set_root_failed(runtime,true);
         if(e)std::snprintf(e->message,sizeof(e->message),"Unknown model close exception");
         return LIE_BACKEND_FAILED;
     }
@@ -209,18 +214,18 @@ lie_status owner(const std::shared_ptr<Runtime> &r, lie_error *e, bool closing =
         return error(e,LIE_INVALID,"executor reentry from diagnostic observer");
 #endif
     if (r->owner != std::this_thread::get_id()) return error(e, LIE_WRONG_OWNER, "device worker ownership violation");
-    if (r->failed && !closing) return error(e, LIE_BACKEND_FAILED, "model is poisoned; no retry permitted");
+    if (lie_model_root_failed(&r->root) && !closing) return error(e, LIE_BACKEND_FAILED, "model is poisoned; no retry permitted");
     return LIE_OK;
 }
 template<class F> lie_status guarded(const std::shared_ptr<Runtime> &r, lie_error *e, F f) noexcept {
     auto status = owner(r, e); if (status != LIE_OK) return status;
     if (e) e->message[0] = 0;
     try { lie_gufo::MatrixObservationScope matrices(&r->matrix_observer);return f(); }
-    catch (const std::exception &ex) { r->failed = true; lie_gufo_quiesce_or_exit(); return error(e, LIE_BACKEND_FAILED, ex.what()); }
-    catch (...) { r->failed = true; lie_gufo_quiesce_or_exit(); return error(e, LIE_BACKEND_FAILED, "unknown backend exception"); }
+    catch (const std::exception &ex) { set_root_failed(r.get(),true); lie_gufo_quiesce_or_exit(); return error(e, LIE_BACKEND_FAILED, ex.what()); }
+    catch (...) { set_root_failed(r.get(),true); lie_gufo_quiesce_or_exit(); return error(e, LIE_BACKEND_FAILED, "unknown backend exception"); }
 }
 lie_status failed(const std::shared_ptr<Runtime> &r, lie_error *e, const std::string &message) noexcept {
-    r->failed = true; lie_gufo_quiesce_or_exit(); return error(e, LIE_BACKEND_FAILED, message.c_str());
+    set_root_failed(r.get(),true); lie_gufo_quiesce_or_exit(); return error(e, LIE_BACKEND_FAILED, message.c_str());
 }
 /* C17 owns frontier admission and confirmation. These borrowed snapshots do
  * not transfer Gufo Session storage or numerical forward ownership. */
@@ -415,7 +420,7 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         auto result=std::make_unique<lie_model>();result->runtime=r;
         auto root_status=lie_model_root_acquire(&r->root,e);
         if(root_status!=LIE_OK)return root_status;
-        r->failed=true;*out=result.release();
+        set_root_failed(r.get(),true);*out=result.release();
         if(!qfn::Model::LieLoad(path,options,&r->model,&message))
             return error(e,LIE_BACKEND_FAILED,message.c_str());
 #else
@@ -450,7 +455,7 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         auto sealed=lie_model_files_seal(r->state_files,e);
         if(sealed!=LIE_OK)return sealed;
 #ifdef LIE_GUFO_CONSTRUCTION_OWNERS
-        r->failed=false;
+        set_root_failed(r.get(),false);
 #else
         auto result=std::make_unique<lie_model>();result->runtime=std::move(r);
         auto root_status=lie_model_root_acquire(&result->runtime->root,e);
@@ -772,7 +777,7 @@ extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_
         if(!m->runtime->model->LieCreateSession(
             m->runtime->model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive,
             m->runtime->model->MaxContext(),&retained->session,&message)) {
-            m->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,message.c_str());
+            set_root_failed(m->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,message.c_str());
         }
 #else
         result->session=m->runtime->model->CreateSession(m->runtime->model->HasMtp()?gufo::core::SessionMode::kSpeculative:gufo::core::SessionMode::kAutoregressive,
@@ -783,7 +788,7 @@ extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_
 #ifdef LIE_GUFO_CONSTRUCTION_OWNERS
         if(retained->steering&&!retained->session->LieConfigureSteering(m->runtime->steering_defaults.ffn,
                 m->runtime->steering_defaults.attention,&message)) {
-            m->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,message.c_str());
+            set_root_failed(m->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,message.c_str());
         }
 #else
         if(result->steering&&!result->session->LieConfigureSteering(m->runtime->steering_defaults.ffn,
@@ -793,9 +798,9 @@ extern "C" lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_
 #ifdef LIE_GUFO_CONSTRUCTION_OWNERS
         return LIE_OK;
     } catch(const std::exception& ex) {
-        m->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,ex.what());
+        set_root_failed(m->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,ex.what());
     } catch(...) {
-        m->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,"unknown session creation exception");
+        set_root_failed(m->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,"unknown session creation exception");
     }
 #else
         auto root_status=lie_model_root_acquire(&m->runtime->root,e);
@@ -1190,18 +1195,18 @@ extern "C" lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
     if (!s || !*s) return error(e, LIE_INVALID, "invalid sequence handle");
     auto status = owner((*s)->runtime, e, true); if (status != LIE_OK) return status;
     status=close_preparation(*s,e);
-    if(status!=LIE_OK){(*s)->runtime->failed=true;return status;}
+    if(status!=LIE_OK){set_root_failed((*s)->runtime.get(),true);return status;}
 #ifdef LIE_GUFO_CHECKED_ROOTS
     try {
         std::string detail;
         if((*s)->session&&!(*s)->session->LieClose(&detail)) {
-            (*s)->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,detail.c_str());
+            set_root_failed((*s)->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,detail.c_str());
         }
         (*s)->session.reset();
     } catch(const std::exception& ex) {
-        (*s)->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,ex.what());
+        set_root_failed((*s)->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,ex.what());
     } catch(...) {
-        (*s)->runtime->failed=true;return error(e,LIE_BACKEND_FAILED,"Unknown sequence close exception");
+        set_root_failed((*s)->runtime.get(),true);return error(e,LIE_BACKEND_FAILED,"Unknown sequence close exception");
     }
 #endif
     status=lie_model_root_release(&(*s)->runtime->root,e);if(status!=LIE_OK)return status;

@@ -19,7 +19,7 @@ typedef struct {
     lie_model_root_close close;
     void *context;
     size_t loans;
-    bool initialized, closing, complete;
+    bool initialized, closing, complete, failed;
 } lie_model_root;
 
 lie_status lie_model_root_init(lie_model_root *, lie_model_root_close, void *,
@@ -27,6 +27,11 @@ lie_status lie_model_root_init(lie_model_root *, lie_model_root_close, void *,
 lie_status lie_model_root_acquire(lie_model_root *, lie_error *);
 lie_status lie_model_root_release(lie_model_root *, lie_error *);
 size_t lie_model_root_loans(const lie_model_root *);
+/* Owner-only inference poison latch. A close callback may set failed while
+ * closing; explicit last-close retry remains possible and does not clear it.
+ * Construction may clear its provisional failed state only after publication. */
+lie_status lie_model_root_set_failed(lie_model_root *, bool, lie_error *);
+bool lie_model_root_failed(const lie_model_root *);
 #ifdef __cplusplus
 }
 #endif

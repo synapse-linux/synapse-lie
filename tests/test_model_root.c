@@ -8,6 +8,7 @@
 typedef struct {
     unsigned calls;
     bool fail;
+    bool mark_failure_in_callback;
     lie_model_root *root;
 } fixture;
 static lie_status close_model(void *raw,lie_error *error) {
@@ -16,6 +17,8 @@ static lie_status close_model(void *raw,lie_error *error) {
     assert(lie_model_root_loans(f->root)==1);
     assert(lie_model_root_release(f->root,NULL)==LIE_INVALID);
     if(f->fail){
+        if(f->mark_failure_in_callback)
+            assert(lie_model_root_set_failed(f->root,true,error)==LIE_OK);
         if(error)snprintf(error->message,sizeof(error->message),"device close failed");
         return LIE_BACKEND_FAILED;
     }
@@ -26,11 +29,16 @@ static void *wrong_owner(void *raw) {
     lie_error error={0};
     assert(lie_model_root_acquire(root,&error)==LIE_WRONG_OWNER);
     assert(lie_model_root_release(root,&error)==LIE_WRONG_OWNER);
+    assert(lie_model_root_set_failed(root,true,&error)==LIE_WRONG_OWNER);
     return NULL;
 }
 int main(void) {
-    lie_model_root root={0};fixture f={.root=&root};lie_error error={0};
+    lie_model_root root={0};fixture f={.root=&root,.mark_failure_in_callback=true};lie_error error={0};
     assert(lie_model_root_init(&root,close_model,&f,&error)==LIE_OK);
+    assert(!lie_model_root_failed(&root));
+    assert(lie_model_root_set_failed(&root,true,&error)==LIE_OK);
+    assert(lie_model_root_failed(&root));
+    assert(lie_model_root_set_failed(&root,false,&error)==LIE_OK);
     assert(lie_model_root_acquire(&root,&error)==LIE_OK); /* Model handle. */
     assert(lie_model_root_acquire(&root,&error)==LIE_OK); /* Sequence. */
     assert(lie_model_root_acquire(&root,&error)==LIE_OK); /* Vision prompt. */
@@ -45,10 +53,21 @@ int main(void) {
     assert(lie_model_root_release(&root,&error)==LIE_BACKEND_FAILED);
     assert(!strcmp(error.message,"device close failed"));
     assert(lie_model_root_loans(&root)==1&&f.calls==1);
+    assert(lie_model_root_failed(&root));
     f.fail=false;
     assert(lie_model_root_release(&root,&error)==LIE_OK);
     assert(lie_model_root_loans(&root)==0&&f.calls==2);
     assert(lie_model_root_acquire(&root,&error)==LIE_RESOURCE_LIMIT);
     assert(lie_model_root_release(&root,&error)==LIE_INVALID);
+    assert(lie_model_root_set_failed(&root,false,&error)==LIE_INVALID);
+    lie_model_root automatic={0};
+    fixture automatic_fixture={.root=&automatic,.fail=true};
+    assert(lie_model_root_init(&automatic,close_model,&automatic_fixture,&error)==LIE_OK);
+    assert(lie_model_root_acquire(&automatic,&error)==LIE_OK);
+    assert(lie_model_root_release(&automatic,&error)==LIE_BACKEND_FAILED);
+    assert(lie_model_root_failed(&automatic));
+    assert(lie_model_root_loans(&automatic)==1);
+    automatic_fixture.fail=false;
+    assert(lie_model_root_release(&automatic,&error)==LIE_OK);
     return 0;
 }
