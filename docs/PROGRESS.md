@@ -20290,3 +20290,11 @@ selected bench/server link and report build identity with GPU visibility
 masked. Focused normal and ASan/UBSan host tests pass. Numerical sampling
 dispatch, session decode, original-model parity and phase-end performance
 qualification remain open under 6.1/6.2.
+
+The next selected slice moves reporting-logit adjustment into that C17 owner.
+The provider still looks up the immutable grammar mask and allocates the
+returned row. DRY preparation stays before mask lookup, and the adjustment
+retains penalty, bias and temperature order. This does not transfer the final
+sample decision, decode cycle or numerical forward; host-only validation does
+not establish original-model behavior or performance. See the
+[reporting-owner receipt](development/validation/refactor-qwen-request-report-2026-10-17.json).

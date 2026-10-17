@@ -95,6 +95,10 @@ int main() {
   SamplerState constrained(constrained_config, std::span<const TokenId>(tokens, 2));
   const auto first_mask = constrained.SamplingObservationAllowed();
   assert(first_mask && (*first_mask)[0] && !(*first_mask)[5]);
+  const float report_row[] = {4, 3, 2, 1, 0, 9, 8, 7};
+  const auto constrained_report = constrained.ReportingLogits(report_row);
+  assert(constrained_report[0] == static_cast<float>(4.0 / 1.2F));
+  assert(std::isinf(constrained_report[5]) && constrained_report[5] < 0);
   auto speculative = constrained;
   bool bad_token = false;
   try { speculative.Accept(5); } catch (const std::runtime_error&) { bad_token = true; }

@@ -52,6 +52,13 @@ const lie_sampling_history *lie_request_sampler_history(const lie_request_sample
 const lie_grammar_state *lie_request_sampler_grammar(const lie_request_sampler *);
 lie_dry_state *lie_request_sampler_dry(const lie_request_sampler *);
 lie_sampling_draw_state *lie_request_sampler_draw(lie_request_sampler *);
+/* Reporting keeps the provider's mask lookup before adjustment. Call prepare
+ * before that lookup to preserve DRY preparation/error order, then transform
+ * the caller-owned masked row in place. Bias is an immutable borrowed loan. */
+void lie_request_sampler_prepare_report(lie_request_sampler *);
+lie_request_sampler_result lie_request_sampler_report(
+    const lie_request_sampler *, float *row, size_t count,
+    const float *bias, size_t bias_count);
 #ifdef __cplusplus
 }
 #endif

@@ -1429,6 +1429,10 @@ the logical request state. Callers serialize transitions and release borrowed
 views before mutation. The selected Gufo sampler uses this owner through a
 private C++ exception/span facade; the format-only OFF sampler retains its
 previous layout. Numerical logits and bias loans remain outside this ABI.
+For reporting, `prepare_report` prepares DRY before the provider's immutable
+mask lookup; `report` adjusts the caller-owned masked row in place with the
+same penalty, bias and temperature order. Neither function owns the mask or
+row storage.
 No public executor, HTTP, metrics or checkpoint layout changes.
 
 `lie/sampling_distribution.h` adds separate distribution ABI 1 for tagged ranked

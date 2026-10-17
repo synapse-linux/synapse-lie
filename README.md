@@ -65,7 +65,8 @@ preserves all IDs against the saved control and exposes the same40-entry Dense
 plan through bench and HTTP. Wider operator retirement remains under
 qualification; these checks establish no model quality or throughput result.
 The selected request sampler now stores its mutable history, DRY, grammar and
-draw state under one C17 owner; Gufo still supplies immutable loans and the
+draw state and adjusts reporting logits under one C17 owner; Gufo still supplies
+immutable loans and the
 transitional numerical sampling/Session calls. This host-checked transfer is
 not an original-model or performance qualification.
 The next owned HIP boundary covers activation narrowing/widening, SiLU,

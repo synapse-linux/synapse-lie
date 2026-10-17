@@ -333,8 +333,10 @@ The subsequent selected request owner groups the C17 policy, history, DRY,
 grammar snapshot and draw state behind `lie_request_sampler`. The grammar
 program/vocabulary and bias remain immutable provider loans. A speculative
 copy owns independent mutable history, grammar, DRY and deferred draw; failed
-accept/reset leaves the logical state in place. The provider still selects
-distribution/reporting and the outer decode cycle. None of this request state
+accept/reset leaves the logical state in place. Reporting-logit adjustment also
+uses this owner, after the provider supplies its immutable grammar mask and
+output row. The provider still selects distribution, mask lookup and the outer
+decode cycle. None of this request state
 is persisted in DS4 model-prefix snapshots or alters KV cache identity.
 
 The owned C17 compact/speculative probability component uses borrowed rows and

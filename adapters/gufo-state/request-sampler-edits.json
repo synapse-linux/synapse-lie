@@ -2,7 +2,7 @@
   "schema": "synapse-lie.gufo-state-edits.v1",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "license": "MIT",
-  "scope": "Selected SamplerState mutable request state is C17-owned; immutable provider constraint, dry configuration and bias remain loans. OFF remains unchanged.",
+  "scope": "Selected SamplerState mutable request state and reporting-logit adjustment are C17-owned; immutable provider constraint, dry configuration and bias remain loans. OFF remains unchanged.",
   "edits": [
     {
       "path": "src/core/json_constraint.hpp",
@@ -158,6 +158,21 @@
       "path": "src/core/sampling.cpp",
       "old": "history_.penalties(), *mask, dry_.get()",
       "new": "state_.penalties(), *mask, state_.dry()"
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "  [[nodiscard]] double AdjustedLogit(TokenId token, float logit) const noexcept;\n",
+      "new": "#if !LIE_C17_SAMPLING\n  [[nodiscard]] double AdjustedLogit(TokenId token, float logit) const noexcept;\n#endif\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "double SamplerState::AdjustedLogit(TokenId token, float logit) const noexcept {\n#if LIE_C17_SAMPLING\n  const auto counts = state_.penalties();\n  const auto found = std::ranges::lower_bound(counts, token, {}, &TokenPenalty::token);\n  const double bias = token < config_.logit_bias.size() ? config_.logit_bias[token] : 0.0;\n  double value = found == counts.end() || found->token != token\n      ? static_cast<double>(logit)\n      : lie_sampling_penalize(logit, config_.repeat_penalty,\n          config_.frequency_penalty, config_.presence_penalty,\n          found->repeated, found->generated_count);\n  if (state_.dry()) value = lie_dry_adjust(state_.dry(),token,static_cast<float>(value));\n  return bias + value;\n#else\n  const auto found = std::ranges::lower_bound(penalty_counts_, token, {},\n                                              &TokenPenalty::token);\n  const double bias = token < config_.logit_bias.size() ? config_.logit_bias[token] : 0.0;\n  return bias + (found == penalty_counts_.end() || found->token != token\n             ? static_cast<double>(logit)\n             : Penalize(logit, config_, *found));\n#endif\n}\n\n",
+      "new": "#if !LIE_C17_SAMPLING\ndouble SamplerState::AdjustedLogit(TokenId token, float logit) const noexcept {\n  const auto found = std::ranges::lower_bound(penalty_counts_, token, {},\n                                              &TokenPenalty::token);\n  const double bias = token < config_.logit_bias.size() ? config_.logit_bias[token] : 0.0;\n  return bias + (found == penalty_counts_.end() || found->token != token\n             ? static_cast<double>(logit)\n             : Penalize(logit, config_, *found));\n}\n#endif\n\n"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "std::vector<float> SamplerState::ReportingLogits(std::span<const float> logits) const {\n#if LIE_C17_SAMPLING\n  lie_dry_prepare(state_.dry());\n#endif\n  auto row = config_.constraint ? ConstrainedLogits(logits) : std::vector<float>(logits.begin(), logits.end());\n  const double temperature = config_.temperature > 0 ? config_.temperature : 1;\n  for (std::size_t i=0;i<row.size();++i) if(std::isfinite(row[i])) row[i]=static_cast<float>(AdjustedLogit(i,row[i])/temperature);\n  return row;\n}\n\n",
+      "new": "std::vector<float> SamplerState::ReportingLogits(std::span<const float> logits) const {\n#if LIE_C17_SAMPLING\n  state_.prepareReport();\n#endif\n  auto row = config_.constraint ? ConstrainedLogits(logits) : std::vector<float>(logits.begin(), logits.end());\n#if LIE_C17_SAMPLING\n  state_.report(std::span<float>(row), std::span<const float>(config_.logit_bias));\n#else\n  const double temperature = config_.temperature > 0 ? config_.temperature : 1;\n  for (std::size_t i=0;i<row.size();++i) if(std::isfinite(row[i])) row[i]=static_cast<float>(AdjustedLogit(i,row[i])/temperature);\n#endif\n  return row;\n}\n\n"
     }
   ]
 }

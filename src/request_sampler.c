@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/request_sampler.h"
+#include <math.h>
 #include <stdlib.h>
 
 struct lie_request_sampler {
@@ -183,4 +184,35 @@ lie_dry_state *lie_request_sampler_dry(const lie_request_sampler *s) {
 }
 lie_sampling_draw_state *lie_request_sampler_draw(lie_request_sampler *s) {
   return s ? &s->draw : NULL;
+}
+void lie_request_sampler_prepare_report(lie_request_sampler *s) {
+  if (s) lie_dry_prepare(s->dry);
+}
+lie_request_sampler_result lie_request_sampler_report(
+    const lie_request_sampler *s, float *row, size_t count,
+    const float *bias, size_t bias_count) {
+  if (!s || (count && !row) || (bias_count && !bias))
+    return fail(LIE_REQUEST_SAMPLER_INVALID, 0);
+  const lie_sampling_history *history = &s->history.state;
+  const double temperature = s->policy.temperature > 0 ? s->policy.temperature : 1;
+  for (size_t i = 0; i < count; ++i) {
+    if (!isfinite(row[i])) continue;
+    size_t left = 0, right = history->penalty_count;
+    while (left < right) {
+      const size_t middle = left + (right - left) / 2;
+      if (history->penalties[middle].token < i) left = middle + 1;
+      else right = middle;
+    }
+    double value = left == history->penalty_count ||
+                   history->penalties[left].token != i
+        ? (double)row[i]
+        : lie_sampling_penalize(row[i], s->policy.repeat_penalty,
+            s->policy.frequency_penalty, s->policy.presence_penalty,
+            history->penalties[left].repeated,
+            history->penalties[left].generated_count);
+    if (s->dry) value = lie_dry_adjust(s->dry, (uint32_t)i, (float)value);
+    const double offset = i < bias_count ? bias[i] : 0.0;
+    row[i] = (float)((offset + value) / temperature);
+  }
+  return ok();
 }

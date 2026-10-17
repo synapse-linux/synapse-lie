@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen reporting-logit adjustment ownership",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "The selected C17 request owner adjusts caller-owned masked reporting logits after DRY preparation; provider retains immutable mask lookup, row allocation and final sample/decode decisions.",
+  "source_sha256": {
+    "include/lie/request_sampler.h": "37925bb18f2dfc714884f0ab68cb13325f7f6ebe3a0af12c86961f3c16c67016",
+    "src/request_sampler.c": "53304d4cf045912b12b4a3cfff62c8a7e9421b07279d9acac0ce07221ee90ebe",
+    "adapters/gufo_request_sampler.hpp": "91f5e3cc45b2934d39b06ef29bc32208803517560b255e0e83446c81b52bbb0f",
+    "adapters/gufo-state/request-sampler-edits.json": "a0a3e1a3fd7f822aea45360a0f982f1ae810aee6946379c895a1ee00f11b741d",
+    "tests/test_request_sampler.c": "9a7b7657da22f766d094d53a63c05aab615471da11e86dc88f1b3b7a5f1577be",
+    "tests/test_gufo_sampling.cpp": "d442080e856fae29843c23dcc390acdd83f76ce9293262deada208baf1e6a456"
+  },
+  "provider": {
+    "selected_receipt": "build/ref-e-sampler-report-r164-20261017/BUILD-RECEIPT.json",
+    "selected_receipt_sha256": "8f16c29c3c59f06b2ada179926db76e4709e44f0e02921bb4fe53576602cf947",
+    "off_receipt": "build/ref-e-sampler-report-off-r165-20261017/BUILD-RECEIPT.json",
+    "off_receipt_sha256": "78f82b89d09d15e6a5aee093341dc6083f49d84dcf20b12fb0f83e235467d4e5",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "product": {
+    "build": "build/ref-e-sampler-report-product-r164-20261017",
+    "bench_sha256": "c0dd632fc9ec79a54675a13d2d3f46d1459bbdf5c1073de933b0b5a3246c4ee9",
+    "server_sha256": "2d09acde5c75bf8d262e3f868b6bc062b34a91918c72d7b235149384b4258df0",
+    "gpu_masked_build_info": "bench exit0; server exit0"
+  },
+  "validation": {
+    "normal_focused_ctest": "2/2 exit0",
+    "asan_ubsan_ctest": "2/2 exit0; leak detection disabled under ptrace",
+    "off_ctest": "1/1 exit0",
+    "standalone_c17_test": "exit0",
+    "strict_c17_compile": "exit0",
+    "command_results": "evidence/ref-e-sampler-report-r164-20261017/command-results.json",
+    "command_results_sha256": "1de0a4e172f880cd778ad98d72c06a21545bd4f046205f53c149f33629ab32a5",
+    "bench_build_info_sha256": "a322304eca1320e918c1bb97a55d8441e47a844cbeffadd1820f0083bf85c7ed",
+    "server_build_info_sha256": "310f35a4134380e152974c5d28d716cf6c7babff5b2ba160faf5dd114d0ecec2"
+  },
+  "limits": [
+    "Host tests and linked products do not prove original-weight inference, output parity, performance or phase-E completion",
+    "Provider still chooses grammar mask and final sample/decode cycle"
+  ]
+}

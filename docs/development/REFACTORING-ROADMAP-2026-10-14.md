@@ -910,9 +910,16 @@ focused checks, original-model qualification and merge status remain distinct.
   history, DRY, grammar snapshot and RNG/deferred token. Its source-bound ON
   and diagnostic OFF providers, linked product and focused host sanitizer
   checks pass. Immutable constraint/vocabulary and bias loans remain in the
-  provider, as do distribution/reporting decisions and the outer decode
-  cycle. This is a 6.1 ownership increment; original-model parity and 6.1
-  retirement remain open. See the [request-state receipt](validation/refactor-qwen-request-sampler-2026-10-17.json).
+  provider, as do distribution selection, report mask/buffer ownership and the
+  outer decode cycle. This is a 6.1 ownership increment; original-model parity
+  and 6.1 retirement remain open. See the
+  [request-state receipt](validation/refactor-qwen-request-sampler-2026-10-17.json).
+  A subsequent selected slice moves reporting-logit adjustment into the same
+  C17 owner. The provider still owns immutable constraint-mask lookup and the
+  returned row allocation. Final sample selection, residual behavior and the
+  Session decode cycle remain under6.1/6.2; host checks alone do not qualify
+  original-model output or performance. See the
+  [reporting-owner receipt](validation/refactor-qwen-request-report-2026-10-17.json).
   Text/image prompt parity passes in both numerical build profiles and under
   ASan/UBSan; see the [preparation receipt](validation/refactor-vision-tokenizer-preparation-2026-10-17.json).
   Private Model/Session internals remain under6.2. Image boundaries and

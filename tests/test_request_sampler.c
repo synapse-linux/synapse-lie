@@ -2,6 +2,7 @@
 /* Synthetic host state transitions. No model inference or GPU evidence. */
 #include "lie/request_sampler.h"
 #include <assert.h>
+#include <math.h>
 #include <stdio.h>
 
 static void grammar_fixture(lie_grammar_program **program,
@@ -92,6 +93,20 @@ int main(void) {
   assert(lie_request_sampler_history(state)->penalties[0].generated_count == 0);
   lie_request_sampler_destroy(draft);
   lie_request_sampler_destroy(state);
+  lie_request_sampler *report_state = NULL;
+  policy.temperature = 2.0f;
+  rc = lie_request_sampler_create(&policy, NULL, 0, NULL, 0, NULL, NULL,
+                                  prompt, 2, 123, &report_state);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK);
+  float row[] = {4.0f, -INFINITY, -2.0f};
+  const float bias[] = {0.25f, 0.5f};
+  lie_request_sampler_prepare_report(report_state);
+  rc = lie_request_sampler_report(report_state, row, 3, bias, 2);
+  assert(rc.domain == LIE_REQUEST_SAMPLER_OK);
+  assert(row[0] == (float)((0.25 + 4.0 / (double)policy.repeat_penalty) / 2.0));
+  assert(isinf(row[1]) && row[1] < 0);
+  assert(row[2] == -1.0f);
+  lie_request_sampler_destroy(report_state);
   lie_vocabulary_release(vocabulary);
   lie_grammar_program_release(program);
   puts("request sampler state: OK (synthetic host)");
