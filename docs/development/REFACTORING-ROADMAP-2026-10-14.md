@@ -116,6 +116,7 @@ handles integration into `develop`; this branch does not merge itself.
 | E07 GLM product link | [x] Selected/OFF bench and server | [Linked products](validation/refactor-e07-glm-linked-products-2026-10-17.json). |
 | E07 Qwen fused QKV host | [x] One bounded delivery | [Host/source receipt](validation/refactor-e07-qwen-fused-qkv-2026-10-17.json). |
 | E07 Qwen product link | [x] Selected/format-only bench and server | [Linked products](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json). |
+| E07 Qwen GatedDense host | [x] Pre-projection and activation selection | [GatedDense receipt](validation/refactor-e07-qwen-gated-dense-2026-10-17.json): 6,144 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
 | E07 remaining selections; E07 parent | [ ] In progress | Centralize other reached host selections, check source binding and OFF/fallback, then qualify original-model dispatch in E11. |
 | E08 | [ ] Not started | Model load, ownership transfer, retry and close; lifecycle receipt. |
 | E09 | [ ] Not started | Shared session/decode, KV, commit/rollback and cancellation; lifecycle receipt. |
@@ -221,6 +222,12 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       geometry, projection readiness, numerical call and fallback; retain
       the format-only source unchanged. The [host/source receipt](validation/refactor-e07-qwen-fused-qkv-2026-10-17.json)
       does not qualify a linked selected Qwen product or original weights.
+    - [x] Move selected Qwen GatedDense vector-pair, shared-half pair and
+      post-projection activation selection into the C17 matrix planner.
+      Keep the HIP calls, original error order, stage publication and generic
+      fallback in the executor. The [host/product receipt](validation/refactor-e07-qwen-gated-dense-2026-10-17.json)
+      covers normal/sanitizer cases and selected/format-only links, without
+      original-model inference.
   - [ ] Verify source binding, focused dispatch cases and OFF/fallback behavior;
     record a linked E07 receipt before closing the block.
     - [x] Link both bench and server to the same selected GLM provider, and

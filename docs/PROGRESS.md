@@ -2,6 +2,18 @@
 
 # Development progress
 
+## October 17 — E07 selected Qwen GatedDense host route
+
+The selected Qwen executor now asks the C17 matrix planner for its vector
+pair, shared F16 pair and post-projection activation routes. The same
+numerical calls, errors, stage publications and fallback remain in their
+original order. The independent format-only executor keeps its original
+predicates. The [validation receipt](development/validation/refactor-e07-qwen-gated-dense-2026-10-17.json)
+records 6,144 host cases in normal and ASan/UBSan builds, the selected and
+format-only source checks, fresh GPU-masked provider archives, and linked
+bench/server build IDs. No GPU inference or performance measurement ran.
+E07 remains open for other reached selections and original-model dispatch.
+
 ## October 17 — E07 selected Qwen fused QKV host route
 
 The selected Qwen attention caller now asks the C17 planner whether the

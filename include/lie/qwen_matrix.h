@@ -49,6 +49,28 @@ static inline bool lie_qwen_expert_matrix_rows(bool prefill,uint32_t rows) {
 }
 lie_status lie_qwen_dense_route_make(const lie_qwen_dense_request *,
                                     lie_qwen_dense_route *,lie_error *);
+/* Exact host policy for the two GatedDense projections and their activation.
+ * The selected caller retains quantization, launches, errors and fallback. */
+typedef struct {
+    uint32_t storage_type, k, m;
+} lie_qwen_gated_dense_binding;
+typedef struct {
+    lie_qwen_gated_dense_binding up, gate, down;
+    uint32_t rows, max_batch;
+    uint64_t max_half_cols;
+    bool prefill, has_down;
+} lie_qwen_gated_dense_request;
+typedef enum {
+    LIE_QWEN_GATED_GENERIC = 0,
+    LIE_QWEN_GATED_VEC_PAIR,
+    LIE_QWEN_GATED_SHARED_HALF,
+    LIE_QWEN_GATED_HALF_ACT,
+    LIE_QWEN_GATED_Q8_ACT
+} lie_qwen_gated_dense_route;
+lie_qwen_gated_dense_route lie_qwen_gated_dense_pre_route(
+    const lie_qwen_gated_dense_request *);
+lie_qwen_gated_dense_route lie_qwen_gated_dense_activation_route(
+    const lie_qwen_gated_dense_request *);
 /* Static row-policy IDs are distinct from observed launcher routes above.
  * storage_type in the public snapshot remains the original GGUF type, even
  * when the existing uploader creates an F16 numerical view of a router. */

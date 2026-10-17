@@ -33,3 +33,39 @@ lie_status lie_qwen_dense_route_make(const lie_qwen_dense_request *r,
     *out=route;
     return LIE_OK;
 }
+
+static bool gated_down_f16(const lie_qwen_gated_dense_request *r) {
+    const lie_qwen_dense_request down={r->down.storage_type,r->down.k,
+        r->down.m,r->rows,r->prefill,r->max_half_cols};
+    lie_qwen_dense_route route;
+    return lie_qwen_dense_route_make(&down,&route,NULL)==LIE_OK &&
+        route==LIE_QWEN_DENSE_Q8_F16;
+}
+
+lie_qwen_gated_dense_route lie_qwen_gated_dense_pre_route(
+    const lie_qwen_gated_dense_request *r) {
+    if(!r)return LIE_QWEN_GATED_GENERIC;
+    if(!lie_qwen_matrix_rows(r->prefill,r->rows) &&
+       r->up.storage_type==LIE_GGUF_Q8_0 &&
+       r->gate.storage_type==LIE_GGUF_Q8_0 &&
+       r->up.m==r->gate.m && r->up.k==r->gate.k)
+        return LIE_QWEN_GATED_VEC_PAIR;
+    if(r->rows>=96 && r->rows<=r->max_batch && r->has_down &&
+       r->up.storage_type==LIE_GGUF_Q8_0 &&
+       r->gate.storage_type==LIE_GGUF_Q8_0 &&
+       r->up.m==640 && r->gate.m==r->up.m &&
+       r->up.k==2560 && r->gate.k==r->up.k &&
+       r->down.k==r->up.m && gated_down_f16(r))
+        return LIE_QWEN_GATED_SHARED_HALF;
+    return LIE_QWEN_GATED_GENERIC;
+}
+
+lie_qwen_gated_dense_route lie_qwen_gated_dense_activation_route(
+    const lie_qwen_gated_dense_request *r) {
+    if(!r || !r->has_down || r->down.k!=r->up.m ||
+       !lie_qwen_matrix_rows(r->prefill,r->rows) ||
+       r->rows>r->max_batch)return LIE_QWEN_GATED_GENERIC;
+    if(gated_down_f16(r))return LIE_QWEN_GATED_HALF_ACT;
+    if(r->down.storage_type==LIE_GGUF_Q8_0)return LIE_QWEN_GATED_Q8_ACT;
+    return LIE_QWEN_GATED_GENERIC;
+}
