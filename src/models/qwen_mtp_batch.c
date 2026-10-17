@@ -3,6 +3,7 @@
  * pin f783fedb9bea2ec7de941f6da4e02f4a4596b29e. Arithmetic and observed
  * sample order are retained. CPU policy only; no numerical GPU operation. */
 #include "lie/qwen_mtp_batch.h"
+#include "qwen_mtp_costs_internal.h"
 #include <math.h>
 #include <stdbool.h>
 
@@ -40,7 +41,7 @@ static unsigned context_bin(uint32_t context) {
 static unsigned min_u(unsigned a,unsigned b){return a<b?a:b;}
 static unsigned max_u(unsigned a,unsigned b){return a>b?a:b;}
 static float max_f(float a,float b){return a>b?a:b;}
-static void cycle_costs(uint32_t context,uint32_t concurrency,float costs[8]) {
+void lie_qwen_mtp_cycle_costs(uint32_t context,uint32_t concurrency,float costs[8]) {
     const unsigned cohort=concurrency<=1?0:concurrency<=2?1:
                           concurrency<=4?2:concurrency<=6?3:4;
     const unsigned interval=context<=4096?0:1;
@@ -72,7 +73,7 @@ uint32_t lie_qwen_mtp_batch_choose(const lie_qwen_mtp_batch *owner,
     const bool stable=owner->last_concurrency==count &&
         owner->last_context_bin==bin && owner->stable_cycles>=2;
     if(stable && (cell->samples[0]==0 || cell->cycles%32<2))return 0;
-    float costs[8];cycle_costs(context,(uint32_t)count,costs);
+    float costs[8];lie_qwen_mtp_cycle_costs(context,(uint32_t)count,costs);
     const float scale=cell->samples[0]?cell->milliseconds[0]/costs[0]:1.0F;
     for(unsigned width=0;width<=cap;++width)
         costs[width]=cell->samples[width]>=2?cell->milliseconds[width]:costs[width]*scale;

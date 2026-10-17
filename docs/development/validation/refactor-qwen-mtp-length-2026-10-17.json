@@ -1,0 +1,53 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen per-session MTP draft-length and acceptance policy in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "The optimized Qwen Session holds a C17 draft controller. C17 chooses draft length, observes accepted drafts and AR retries, computes expected tokens, validates restores, and shares the pinned physical batch cost curve. The local KVC bridge supports both the selected C17 value and the format-only provider's original controller without changing snapshot bytes. GPU MTP rounds and numerical kernels are unchanged.",
+  "source_sha256": {
+    "CMakeLists.txt": "afae94c192bb8db829b5e1121da217f823cff52367cd852f935c0de206f0ca78",
+    "cmake/provider/Source.cmake": "aa270d318d32dcef6aef8f5184aca593f6fe8cc7ba1dcc300b10f3c2b71cbf2b",
+    "cmake/qwen-session-control.cmake": "8389cc61a6727fb5c5116e03bdd1fe1639c4af2a3ae95d48607d2f63eb4ff0fd",
+    "adapters/gufo-state/access.hpp": "735c5bed42d8d0f1ecf46e18cb1e6e649006e3bdb855b4143e3f600dce69bccc",
+    "adapters/gufo-state/qwen-mtp-length-owned-edits.json": "96e7915af3800fc7a46b22f5b5eb7f11f62abebf8d691a7239adec110db8db98",
+    "include/lie/qwen_mtp_length.h": "2d9b30072067479c4574dc43cb75ac8d3d5f66e6e80a20b88981e29096238324",
+    "src/models/qwen_mtp_costs_internal.h": "cb2cfeba9406d32c7222ee09a7e46f16d52281eaf3f7656a7f0baacc2d8866b6",
+    "src/models/qwen_mtp_length.c": "b93c2949452cdc38cac12f2593d72a0418c6e46f651d653f66198006664a5335",
+    "src/models/qwen_mtp_batch.c": "d37b04fa8fbf502a6e1d09b18a4940d139121b8e60fbcec15ae502b2346700f8",
+    "tests/test_qwen_mtp_length.cpp": "ed59030a1ec0eb8c2220ab042220548261894bbb4732f803b52b9653a3994590"
+  },
+  "original_oracle": {
+    "policy_header_sha256": "b95ba8bfb8681cc6aeeabaf8e6443a33890b8012e776c61c36b2cdcbe5019a1b",
+    "choices": "74800/74800 exact original C++ versus C17 decisions",
+    "expected_values": "float bits identical for tested depths, contexts and observations",
+    "snapshot_state": "all seven success/failure pairs and five scalar fields byte-identical after observations, restore and reset; invalid NaN restore refused by both"
+  },
+  "validation": {
+    "source_recipe": "15/15 exact selected-source edits uniquely applied; pinned optimized provider built and verified",
+    "strict_c17": "exit0: -std=c17 -Wall -Wextra -Werror -Wpedantic -ffp-contract=off",
+    "asan_ubsan": "exit0: 74800-choice original-policy oracle; ASAN_OPTIONS=detect_leaks=0",
+    "focused_ctest": "3/3 exit0: MTP batch policy, MTP length policy, snapshot host parity",
+    "session_controller_oracle": "exit0: 44484 prefix/chunk/MTP/reset/error/exception/allocation/recovery comparisons",
+    "optimized_product": "exit0: bench and server linked; C17 length symbols present in bench; GPU-masked build-info exit0",
+    "format_only_product": "exit0: fresh pinned provider and bench/server product linked; GPU-masked build-info exit0",
+    "git_diff_check": "exit0",
+    "preserved_failures": "evidence/ref-e-mtp-length-r125-20261017/initial-build-failures.json"
+  },
+  "build": {
+    "optimized_provider_receipt": "build/ref-e-mtp-length-r125-20261017/BUILD-RECEIPT.json",
+    "optimized_provider_receipt_sha256": "5ee6f54f070e2fd49e7f7ad53cf197918e0f1f966276ad44bfa99ab737c3b214",
+    "optimized_product_dir": "build/ref-e-mtp-length-product-r103-20261017",
+    "optimized_bench_sha256": "67ca02c31e11a3ee6c5c1e73ff40d1719893efdc22341e0711f3c567efc2679a",
+    "optimized_server_sha256": "ccfa50c2f656d2ae89387e922a6448d8f69118bb9137aa7ea1ba567678145c85",
+    "format_provider_receipt": "build/ref-e-mtp-length-format-r126-20261017/BUILD-RECEIPT.json",
+    "format_provider_receipt_sha256": "6cdde0ee413ad5c093c110798e4dc9c271d4c2735fd925a33bbf182f2f2e1500",
+    "format_product_dir": "build/ref-e-mtp-length-format-product-r104-20261017",
+    "format_bench_sha256": "f78070c949ca89e999569fbf10b9060a2d12ed82632ce996fc8affaa73f0a40b",
+    "format_server_sha256": "0b5091b6e9753f1273b0534926ecd47043f66b3f131ba35012ad9ecb028d2d05"
+  },
+  "evidence_limits": [
+    "No original-model GPU/MTP, performance, memory-fit or quality claim from this CPU migration",
+    "Gufo Model/Session and active batch/forward/MTP execution are still transitional",
+    "The historical approximately 1570 PP comparison is deferred until phase E implementation is complete; intermediate build comparisons are not an acceptance target"
+  ]
+}

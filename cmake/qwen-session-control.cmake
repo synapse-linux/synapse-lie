@@ -6,7 +6,9 @@ add_library(lie_qwen_session_control STATIC "${lie_session_control_root}/src/mod
 target_include_directories(lie_qwen_session_control PUBLIC "${lie_session_control_root}/include")
 target_compile_features(lie_qwen_session_control PUBLIC c_std_17)
 target_link_libraries(lie_qwen_session_control PUBLIC lie_session_storage)
-add_library(lie_qwen_mtp_batch STATIC "${lie_session_control_root}/src/models/qwen_mtp_batch.c")
+add_library(lie_qwen_mtp_batch STATIC
+  "${lie_session_control_root}/src/models/qwen_mtp_batch.c"
+  "${lie_session_control_root}/src/models/qwen_mtp_length.c")
 target_include_directories(lie_qwen_mtp_batch PUBLIC "${lie_session_control_root}/include")
 target_compile_features(lie_qwen_mtp_batch PUBLIC c_std_17)
 target_compile_options(lie_qwen_mtp_batch PRIVATE -ffp-contract=off)

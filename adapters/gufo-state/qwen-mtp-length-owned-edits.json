@@ -1,0 +1,83 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Selected Qwen per-session MTP acceptance/length controller in C17 with original snapshot bytes, GPU rounds unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include \"src/models/qwen38_flash_next/mtp_policy.hpp\"",
+      "new": "#include \"lie/qwen_mtp_length.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "namespace gufo::models::qwen38_flash_next {\n\nstruct ModelWeights;",
+      "new": "namespace gufo::models::qwen38_flash_next {\n\ninline constexpr std::uint32_t kMaxMtpDraftTokens = LIE_QWEN_MTP_MAX_DRAFT_TOKENS;\nusing MtpLengthState = lie_qwen_mtp_length_state;\n\nstruct ModelWeights;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  void ResetDraftPolicy() noexcept { draft_length_.Reset(); }",
+      "new": "  void ResetDraftPolicy() noexcept { lie_qwen_mtp_length_reset(&draft_length_); }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  MtpLengthController draft_length_;",
+      "new": "  lie_qwen_mtp_length draft_length_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      session_(std::move(session)),\n      draft_length_(model_->options_.max_draft_tokens,\n                    model_->DecodeConcurrency()) {\n  static const lie_release_step steps[]={",
+      "new": "      session_(std::move(session)) {\n  lie_qwen_mtp_length_init(&draft_length_,model_->options_.max_draft_tokens,\n                           model_->DecodeConcurrency());\n  static const lie_release_step steps[]={"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  draft_length_.Reset();\n  lie_host_.draft_token = 0;",
+      "new": "  lie_qwen_mtp_length_reset(&draft_length_);\n  lie_host_.draft_token = 0;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "return c.Step([&]{c.owner->draft_length_.Reset();return true;});",
+      "new": "return c.Step([&]{lie_qwen_mtp_length_reset(&c.owner->draft_length_);return true;});"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const auto draft_state = draft_length_.State();",
+      "new": "  const auto draft_state = draft_length_.state;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (!restored_policy.Restore(restored_state)) {",
+      "new": "  if (!lie_qwen_mtp_length_restore(&restored_policy,&restored_state)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "MtpEnabled() ? restored_policy.Choose(remaining ? remaining - 1 : 0,\n                                            header.token_count)",
+      "new": "MtpEnabled() ? lie_qwen_mtp_length_choose(&restored_policy,\n                                            remaining ? remaining - 1 : 0,\n                                            header.token_count)"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": ": draft_length_.Choose(\n                                    static_cast<std::uint32_t>(cap - 1),\n                                    static_cast<std::uint32_t>(tokens_.size())))",
+      "new": ": lie_qwen_mtp_length_choose(\n                                    &draft_length_,\n                                    static_cast<std::uint32_t>(cap - 1),\n                                    static_cast<std::uint32_t>(tokens_.size())))"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    draft_length_.ObserveArToken();",
+      "new": "    lie_qwen_mtp_length_observe_ar_token(&draft_length_);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  draft_length_.Observe(keep - 1, result->stop ? keep - 1 : k - 1, base);",
+      "new": "  lie_qwen_mtp_length_observe(&draft_length_,keep - 1,\n                               result->stop ? keep - 1 : k - 1,base);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "                 r.session->draft_length_.State().probe_depth};",
+      "new": "                 r.session->draft_length_.state.probe_depth};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "return static_cast<const MtpLengthController*>(acceptance)\n              ->ExpectedTokens(width);",
+      "new": "return lie_qwen_mtp_length_expected(\n              static_cast<const lie_qwen_mtp_length*>(acceptance),width);"
+    }
+  ]
+}

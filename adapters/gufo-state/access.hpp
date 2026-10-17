@@ -5,12 +5,14 @@
 #ifndef LIE_GUFO_STATE_ACCESS_HPP
 #define LIE_GUFO_STATE_ACCESS_HPP
 #include "lie/qwen_state.h"
+#include "lie/qwen_mtp_length.h"
 #include "src/models/qwen38_flash_next/engine.hpp"
 #include "src/models/qwen38_flash_next/kernels/rocm/executor.hpp"
 #include <atomic>
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <iterator>
 #include <span>
 #include <cstdint>
 #ifndef LIE_GUFO_DIRECTIONAL_STEERING
@@ -69,6 +71,20 @@ class LieStateAccess {
     if constexpr(requires { d.TrimRollback(0,&error); })
       return d.TrimRollback(0,&error);
     else { d.TrimRollback(0); return true; }
+  }
+  template<class Policy> static auto DraftState(const Policy& policy) {
+    if constexpr(requires { policy.state; }) return policy.state;
+    else return policy.State();
+  }
+  template<class Policy, class State>
+  static bool RestoreDraft(Policy& policy, const State& state) {
+    if constexpr(requires { policy.state; })
+      return lie_qwen_mtp_length_restore(&policy,&state);
+    else return policy.Restore(state);
+  }
+  template<class Policy> static void ResetDraft(Policy& policy) {
+    if constexpr(requires { policy.state; }) lie_qwen_mtp_length_reset(&policy);
+    else policy.Reset();
   }
 public:
   // Borrow immutable numerical descriptors; only host observer slots mutate.
@@ -215,12 +231,12 @@ public:
         const auto decoded=lie_kvc_qwen_mtp_state_controller(&layout,
             {static_cast<const unsigned char*>(bytes),static_cast<size_t>(payload)},&c,&detail);
         if(decoded!=LIE_OK){error=detail.message;return decoded;}
-        MtpLengthState state{};
-        std::copy(std::begin(c.successes),std::end(c.successes),state.successes.begin());
-        std::copy(std::begin(c.failures),std::end(c.failures),state.failures.begin());
+        auto state=DraftState(controller);
+        std::copy(std::begin(c.successes),std::end(c.successes),std::begin(state.successes));
+        std::copy(std::begin(c.failures),std::end(c.failures),std::begin(state.failures));
         state.retry_tokens=c.retry_tokens;state.probe_depth=c.probe_depth;
         state.explored_depth=c.explored_depth;state.probe_delay=c.probe_delay;state.failed_depths=c.failed_depths;
-        if(!controller.Restore(state)){error="MTP controller does not fit destination";return LIE_INVALID;}
+        if(!RestoreDraft(controller,state)){error="MTP controller does not fit destination";return LIE_INVALID;}
       }
     }
 #endif
@@ -303,9 +319,9 @@ public:
     if(!restore){
       lie_status rc;
       if(mtp){
-        const auto state=s.draft_length_.State();lie_kvc_qwen_mtp_controller c{};
-        std::copy(state.successes.begin(),state.successes.end(),std::begin(c.successes));
-        std::copy(state.failures.begin(),state.failures.end(),std::begin(c.failures));
+        const auto state=DraftState(s.draft_length_);lie_kvc_qwen_mtp_controller c{};
+        std::copy(std::begin(state.successes),std::end(state.successes),std::begin(c.successes));
+        std::copy(std::begin(state.failures),std::end(state.failures),std::begin(c.failures));
         c.retry_tokens=state.retry_tokens;c.probe_depth=state.probe_depth;c.explored_depth=state.explored_depth;
         c.probe_delay=state.probe_delay;c.failed_depths=state.failed_depths;
         rc=scoped?lie_kvc_qwen_mtp_vision_state_finish(&geometry,&layout,s.model_->config().ple_eos_token,&c,positions,scope.data(),
@@ -328,9 +344,9 @@ public:
 #ifdef LIE_DS4_RUNTIME_CACHE
       d.mtp_.position=layout.model_data[1];d.mtp_.blocks=d.mtp_.position/4;
       HiddenBase(s)=layout.token_count-layout.model_data[3];
-      if(mtp)s.draft_length_=controller;else s.draft_length_.Reset();
+      if(mtp)s.draft_length_=controller;else ResetDraft(s.draft_length_);
 #else
-      d.mtp_.position=0;d.mtp_.blocks=0;HiddenBase(s)=layout.token_count;s.draft_length_.Reset();
+      d.mtp_.position=0;d.mtp_.blocks=0;HiddenBase(s)=layout.token_count;ResetDraft(s.draft_length_);
 #endif
       DraftToken(s)=0;ClearStatistics(s);Valid(s)=true;
     }

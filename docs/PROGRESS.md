@@ -2,6 +2,21 @@
 
 # Development progress
 
+## October 17 — C17 Qwen per-session MTP draft policy
+
+The selected optimized Qwen session now stores its draft-length and acceptance
+state as a C17 value. C17 chooses the draft count, updates acceptance history,
+handles AR retry and validates restored snapshot state. The physical batch
+controller reuses the same pinned cost curve. The local KVC bridge projects
+either the selected C17 value or the format-only provider's original value,
+without changing the serialized seven-pair state. Original C++ and C17 CPU
+oracles match 74,800 draft decisions, exact expected-value bits and snapshot
+bytes; focused product tests and ASan/UBSan pass. The linked optimized bench and
+server build with the new controller. GPU MTP rounds, Model/Session ownership
+and final phase-E qualification remain open. No model inference or throughput
+benchmark ran for this intermediate increment.
+[Validation receipt](development/validation/refactor-qwen-mtp-length-2026-10-17.json).
+
 ## October 17 — C17 Qwen Vision session rebinding
 
 The selected optimized Qwen session now delegates the consumed-image identity
