@@ -10,7 +10,7 @@ remove the provider object that calls them.
 | Live owner / entry | Selected callers and retained state | Required LIE owner and retirement gate |
 | --- | --- | --- |
 | `gufo.cpp` model root | `qfn::Model::LieLoad`, `LieCreateSession`, model close, GGUF metadata and predictor reader; adapter retains `shared_ptr<Model>`. C17 now owns published-handle loans, last-close retry and the inference-failure latch. | C17 model root must still own reader, tokenizer, weights, executor and checked partial construction/close. Remove the adapter's upstream model pointer only after load failure, cancellation and close-retry parity. |
-| `engine.hpp` `Model` | GGUF and MTP readers, weights, tokenizer, n-gram, device model, executor, vision encoder and C17 physical MTP batch controller | Transfer each remaining live resource to the existing C17 catalog/resource owners. The physical batch width/cost state now has a C17 implementation, while the Gufo `Model` still stores the C value. Keep numerical HIP leaves behind a narrow borrowed interface. Verify original tensor routes, MTP and vision before unlinking `Model`. |
+| `engine.hpp` `Model` | GGUF and MTP readers, weights, tokenizer, n-gram, borrowed device-model view, executor, vision encoder and C17 physical MTP batch controller. A C17 resource slot now owns the native device model's close/destroy lifetime. | Transfer the remaining reader, weight, executor, tokenizer, n-gram and vision owners to C17. The physical batch width/cost state has a C17 implementation, while Gufo `Model` still stores the C value. Keep numerical HIP leaves behind narrow borrowed interfaces. Verify original tensor routes, MTP and vision before unlinking `Model`. |
 | `engine.hpp` `Session` | Upstream model pin and a borrowed device-session view, C17-owned native-session resource slot, C17 token/logit storage, C17 draft-length/acceptance state and image prompt; `Sync`, `Evaluate`, `DecodeStep`, `DecodeBatch`, `EvaluateBatch`, snapshot and restore | C17 session root must still own validity, cancellation and remaining sampling/draft history. `Sync`/`Evaluate` control, single-request decode-cycle sequencing, host storage, batch admission/ordered results, MTP round order and per-session draft policy are C17. The immutable snapshot bytes and the native `rocm::Session` close/destroy lifetime are C17-owned; the numerical device operations and snapshot payload producer are still C++. Sampling/verification leaves, active-request/forward orchestration and outer provider `Session` have not moved. Preserve completed-peer outcomes and partial-mutation invalidation. |
 | `kernels/rocm/executor.cpp` `Executor`, `Session`, `DeviceModel` | Graphs, scratch, device buffers, stream, vision injection, forward/rollback and snapshot paths | Bind existing C17 graph, scratch, resource, transfer and launch owners to the final model/session roots. Retire a device handle only after queued work and dependent embeddings/graphs complete; preserve failed close for retry. |
 | `kernels/rocm/batch.cpp` | `ForwardBatch`, `MtpForwardBatch`, row scratch, route and head selection | C17 decides isolated batch admission, retry/invalidation, common MTP width and per-session acceptance history. The selected decode batch's MTP head/body round order and post-head cancellation check now also belong to C17; proposal sampling and device work remain C++ leaves. Active-request/forward orchestration and loan lifetime remain to transfer. Compare isolated and batched output/state, cancellation, rollback and per-peer errors. |
@@ -29,6 +29,14 @@ batch, snapshot, rollback and Vision operations. Do not remove the `Model` pin
 until the C17 model loan covers all provider and standalone uses. The exact
 current source is the generated selected provider from its source-bound build
 receipt, not an unselected pristine Gufo class.
+
+The selected `Model` also adopts a partially published `rocm::DeviceModel`
+into a separate C17 resource slot, including upload failure and exception
+paths. The model's existing release order still closes Vision and Executor
+before that device allocation; an unsuccessful device close retains the exact
+object for retry. C++ reads a typed borrowed view in Executor construction,
+MTP capability and resident-byte reporting. This transfers one resource
+lifetime, not the outer `Model`, weight upload algorithm or numerical owner.
 
 The current prompt-storage consumers make this a single ownership migration,
 not a field rename:

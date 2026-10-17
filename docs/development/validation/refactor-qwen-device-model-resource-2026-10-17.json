@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.phase-e.validation.v1",
+  "date": "2026-10-17",
+  "branch": "feature/core-owner-phase4-integration",
+  "scope": "selected optimized Qwen rocm::DeviceModel close/destroy lifetime",
+  "source": {
+    "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "device_recipe": "adapters/gufo-state/qwen-model-device-resource-owned-edits.json",
+    "device_recipe_sha256": "2315717e0eb9e2df5d4d7fb8aa97d8a20aa91bfe2bafaa23407e45a83f3f7b8e",
+    "session_recipe_sha256": "e8bd1f6f7b9ba9b62ac4e1bc37c35a40c84c726ce22b390aed22ca7756673cda",
+    "provider_receipt": "evidence/ref-e-model-device-r137-20261017/result.json",
+    "provider_receipt_sha256": "a4854ffe36b23513ead9fa30c690b82d329466d948d0e022c7f2c92c086ad450"
+  },
+  "checks": {
+    "provider_build_and_source_verification_exit": 0,
+    "host_focused_ctest": "3/3 passed",
+    "host_asan_ubsan_focused_ctest": "3/3 passed; ASAN_OPTIONS=detect_leaks=0 because LSan cannot initialize under ptrace",
+    "selected_product_build_exit": 0,
+    "selected_product_focused_ctest": "3/3 passed",
+    "bench_build_info_masked_exit": 0,
+    "server_build_info_masked_exit": 0,
+    "bench_sha256": "a7bf56536e8045aea5f8e6973ad9b4faff54cdc3db6f2c430df658121a7d2525",
+    "server_sha256": "c4d2c27419621f438d8cc04b25eebc95a3bf335381603a94df47a58eff982e92"
+  },
+  "limits": [
+    "No original-model inference, numerical parity or GPU performance measurement in this increment",
+    "Outer provider Model and its public shared_ptr lifetime remain transitional",
+    "Executor, readers, weights, tokenizer, n-gram and Vision remain provider-owned",
+    "Phase E is not complete"
+  ]
+}

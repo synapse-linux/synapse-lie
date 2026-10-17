@@ -86,7 +86,7 @@ is delivered only after its local develop integration and acceptance checks.
 | 4 — reactive core owner | Merged and accepted in `5a26a8de`; one owner thread and explicit lifecycle modules. | None within the recorded owner slice. Full client/features and Gufo retirement remain their own gates. The [delivery record](REFACTORING-PHASE4-2026-10-15.md) retains checks, preserved IDs/logits, historical rates and limits. |
 | 5 — shared state/features | Merged and accepted in `842c75be`. Family codec and core policy/lifecycle are separated; supported feature witnesses pass. | Qwen private numerical/model ownership remains5a/6. |
 | 5a — owned numerical dispatch | Partial. Owned GLM operators and Qwen binding work exist. | Migrate remaining projection, attention, indexer, recurrent and expert launchers into owned HIP/CUDA modules, preserving the existing algorithms, selection rules and arithmetic order, with actual-path qualification. New Gufo edit recipes do not satisfy this gate. |
-| 6 — retire Gufo | Open. Product execution still depends on Gufo. The selected Qwen native device-session close/destroy lifetime now belongs to a C17 resource slot; its C++ view is borrowed. | Replace remaining reader, outer model/session, forward, sampling, template, state and vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
+| 6 — retire Gufo | Open. Product execution still depends on Gufo. The selected Qwen native session and device-model close/destroy lifetimes now belong to C17 resource slots; their C++ views are borrowed. | Replace remaining reader, outer model/session, executor, forward, sampling, template, state and vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
 | 7 — build/public contracts | Open. Obsolete dependencies/options cannot yet all be removed. | One source owner per target/feature, no stale product Gufo link, generic core headers free of family/upstream types; README, ABI, state, metrics and provenance match the delivered product. |
 
 ## Resident-session correction (3.1 / 5.1 / 7.2)
@@ -957,13 +957,20 @@ focused checks, original-model qualification and merge status remain distinct.
   now maps the live adapter, Model/Session, HIP resource/batch and Vision Prompt
   owners to their replacement gates. This source audit does not close 6.2.
   October17 source recheck: prompt bytes/grids/identities, session host buffers,
-  root loans/failure and much of session policy are already C17. The next
-  lifetime transfer is specifically the selected provider Session's
-  `unique_ptr<rocm::Session>` and its retained `shared_ptr<Model>` pin. Its
-  release-plan callback still closes and resets the C++ device object. Transfer
-  that resource without repeating the completed prompt/host-policy work or
-  changing forward arithmetic. See the updated inventory for the borrow and
-  close-retry dependencies.
+  root loans/failure and much of session policy were already C17. The selected
+  provider's native `rocm::Session` close/destroy lifetime has since moved to
+  a C17 resource slot with a typed C++ borrow. Source-bound provider and
+  bench/server builds plus focused normal and ASan/UBSan lifetime tests pass;
+  no GPU inference/performance qualification ran. The outer `Session`, its
+  `shared_ptr<Model>` pin and numerical forward remain transitional. See the
+  [resource receipt](validation/refactor-qwen-native-session-resource-2026-10-17.json)
+  and the updated inventory for the remaining borrow and root dependencies.
+  The next bounded transfer moves the selected `rocm::DeviceModel` close/destroy
+  lifetime into the same C17 slot contract. Partial upload, thrown upload,
+  close failure and retry are covered by the actual-construction/retirement
+  host fixtures; selected provider and product build verification is recorded
+  separately. `Model` still owns reader, weights, Executor, tokenizer, n-gram
+  and Vision references, and its public `shared_ptr` lifetime is unchanged.
   The adapter's target/predictor/projector identity witnesses, ordered pinning,
   descriptor retention and post-load rechecks now have one C17 owner. The
   selected optimized and format-only Qwen bench/server products link; host

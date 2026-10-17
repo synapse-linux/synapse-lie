@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 owns selected Qwen ROCm DeviceModel allocation/checked close; C++ numerical callers use a typed borrowed view",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "class Model final : public std::enable_shared_from_this<Model> {",
+      "new": "// The C17 slot owns the native model allocation; this view is non-owning.\nstruct BorrowedDeviceModel {\n  rocm::DeviceModel* value{};\n  explicit operator bool() const noexcept { return value != nullptr; }\n  rocm::DeviceModel* get() const noexcept { return value; }\n  rocm::DeviceModel* operator->() const noexcept { return value; }\n  rocm::DeviceModel& operator*() const noexcept { return *value; }\n  void reset() noexcept { value = nullptr; }\n};\n\nclass Model final : public std::enable_shared_from_this<Model> {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  Model();\n  lie_release_plan lie_release_{};",
+      "new": "  Model();\n  bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>, std::string* error_msg);\n  lie_release_plan lie_release_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  std::unique_ptr<rocm::DeviceModel> device_;",
+      "new": "  lie_resource_slot device_owner_{};\n  BorrowedDeviceModel device_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Model::Model() {",
+      "new": "static lie_status CloseDeviceModel(void* object,void*,lie_error* error) {\n  return lie::release::Step([&](std::string* detail) {\n    return static_cast<rocm::DeviceModel*>(object)->LieCloseResources(detail);\n  },error);\n}\nstatic void DestroyDeviceModel(void* object,void*) {\n  delete static_cast<rocm::DeviceModel*>(object);\n}\n\nModel::Model() {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      return lie::release::Step([&](std::string* detail) {\n        if(m->device_&&!m->device_->LieCloseResources(detail))return false;\n        m->device_.reset();return true;\n      },error);",
+      "new": "      const auto status=lie_resource_slot_release(&m->device_owner_,error);\n      if(status==LIE_OK)m->device_.reset();\n      return status;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  lie::release::Init(&lie_release_,steps,std::size(steps),this);\n}\n\nbool Model::LieClose",
+      "new": "  lie::release::Init(&lie_release_,steps,std::size(steps),this);\n  lie_error resource_error{};\n  if(lie_resource_slot_init(&device_owner_,CloseDeviceModel,\n          DestroyDeviceModel,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);\n}\n\nbool Model::LieClose"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Model::~Model() = default;",
+      "new": "Model::~Model() {\n  std::string error;\n  if(!LieClose(&error))std::abort();\n}\n\nbool Model::LieAdoptDevice(std::unique_ptr<rocm::DeviceModel> native,\n                           std::string* error_msg) {\n  if(!native)return true;\n  lie_error resource_error{};\n  if(lie_resource_slot_adopt(&device_owner_,native.get(),&resource_error)!=LIE_OK) {\n    AssignError(error_msg,resource_error.message);\n    // Do not implicitly destroy a partially live GPU model on invariant failure.\n    std::abort();\n  }\n  device_.value=native.release();\n  return true;\n}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      case LIE_QWEN_BUILD_DEVICE:\n        return rocm::DeviceModel::LieUpload(*m->weights_,*m->reader_,\n            m->mtp_weights_.get(),m->mtp_reader_.get(),&m->device_,error_msg)\n            ? LIE_OK:LIE_BACKEND_FAILED;",
+      "new": "      case LIE_QWEN_BUILD_DEVICE: {\n        std::unique_ptr<rocm::DeviceModel> native;\n        bool uploaded=false;\n        try {\n          uploaded=rocm::DeviceModel::LieUpload(*m->weights_,*m->reader_,\n              m->mtp_weights_.get(),m->mtp_reader_.get(),&native,error_msg);\n        } catch(...) {\n          // LieUpload can publish a partially live allocation before throwing.\n          m->LieAdoptDevice(std::move(native),error_msg);\n          throw;\n        }\n        m->LieAdoptDevice(std::move(native),error_msg);\n        return uploaded ? LIE_OK:LIE_BACKEND_FAILED;\n      }"
+    }
+  ]
+}

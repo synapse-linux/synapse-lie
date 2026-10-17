@@ -12,7 +12,14 @@ p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a
 root=Path(__file__).resolve().parents[1]
 edits=json.loads((root/'adapters/gufo-state/qwen-model-construction-owned-edits.json').read_text())['edits']
 engine=next(e['new'] for e in edits if e['path'].endswith('engine.cpp'))
-parts=[function(engine,s) for s in ['Model::Model()','bool Model::LieClose(','bool Model::LieLoad(']]
+device=json.loads((root/'adapters/gufo-state/qwen-model-device-resource-owned-edits.json').read_text())['edits']
+for edit in device:
+ if edit['path'].endswith('engine.cpp'):
+  assert engine.count(edit['old'])==1
+  engine=engine.replace(edit['old'],edit['new'])
+parts=[engine[engine.index('static lie_status CloseDeviceModel'):engine.index('Model::Model()')]]
+parts.extend(function(engine,s) for s in ['Model::Model()','bool Model::LieClose(',
+    'Model::~Model()','bool Model::LieAdoptDevice(','bool Model::LieLoad('])
 resource=json.loads((root/'adapters/gufo-state/qwen-session-resource-owned-edits.json').read_text())['edits']
 construction=function(engine,'bool Model::LieCreateSession(')
 replacement=next(e for e in resource if e['path'].endswith('engine.cpp') and e['old'].startswith('  if(!executor_->LieCreateSession('))

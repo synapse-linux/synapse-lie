@@ -2,6 +2,22 @@
 
 # Development progress
 
+## October 17 — C17 Qwen device-model resource ownership
+
+The selected optimized Qwen `Model` now adopts its native ROCm device-model
+allocation into a C17 owner-thread resource slot. Upload failure and exception
+paths retain a partially published object; checked close keeps a failed handle
+for retry. The existing release order remains Vision, Executor, device model,
+n-gram and readers. C++ numerical consumers use a typed borrowed view, and
+`Model` destruction runs the checked release path rather than implicitly
+dropping the slot. Actual selected construction and published-root retirement
+fixtures, including partial upload and failed device close, pass normally and
+under ASan/UBSan. The source-bound provider and linked bench/server build, and
+masked build-info succeeds. No original-model inference or performance test
+ran. Outer `Model`, Executor, readers, weights and Vision ownership remain
+transitional; phase E remains open.
+[Validation receipt](development/validation/refactor-qwen-device-model-resource-2026-10-17.json).
+
 ## October 17 — C17 Qwen native-session resource ownership
 
 The selected optimized Qwen provider now gives its native `rocm::Session` to

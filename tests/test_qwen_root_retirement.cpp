@@ -29,17 +29,27 @@ struct Resource {
 };
 namespace qfn {
 static void AssignError(std::string *error,const std::string& message){if(error)*error=message;}
-namespace rocm {using Session=Resource;}
+namespace rocm {using Session=Resource;using DeviceModel=Resource;}
+struct BorrowedDeviceModel {
+    rocm::DeviceModel *value{};
+    explicit operator bool()const noexcept{return value!=nullptr;}
+    rocm::DeviceModel *get()const noexcept{return value;}
+    rocm::DeviceModel *operator->()const noexcept{return value;}
+    rocm::DeviceModel &operator*()const noexcept{return *value;}
+    void reset()noexcept{value=nullptr;}
+};
 class Model:public std::enable_shared_from_this<Model> {
 public:
     lie_release_plan lie_release_{};
     std::shared_ptr<Resource> vision_;
     std::shared_ptr<Resource> reader_,mtp_reader_;
-    std::unique_ptr<Resource> executor_,device_,ngram_;
+    std::unique_ptr<Resource> executor_,ngram_;
+    lie_resource_slot device_owner_{};BorrowedDeviceModel device_{};
     struct {unsigned max_draft_tokens=7;} options_;
     unsigned DecodeConcurrency()const{return 1;}
     unsigned VocabSize()const{return 1;}
-    Model();bool LieClose(std::string*);
+    Model();~Model();bool LieClose(std::string*);
+    bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>,std::string*);
 };
 struct BorrowedDeviceSession {
     qfn::rocm::Session *value{};
@@ -94,7 +104,7 @@ static lie_model* create() {
     auto &model=*m->runtime->model;
     model.vision_=std::make_shared<Resource>("vision");
     model.executor_=std::make_unique<Resource>("executor");
-    model.device_=std::make_unique<Resource>("weights");
+    assert(model.LieAdoptDevice(std::make_unique<Resource>("weights"),nullptr));
     model.ngram_=std::make_unique<Resource>("reader");
     model.reader_=std::make_shared<Resource>("reader-map");
     assert(lie_model_root_acquire(&m->runtime->root,nullptr)==LIE_OK);return m;
