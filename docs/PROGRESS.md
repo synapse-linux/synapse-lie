@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 17 — phase E checklist tracking
+
+The [phase E roadmap](development/REFACTORING-ROADMAP-2026-10-14.md#phase-e-execution-checklist)
+now marks the completed source/host blocks separately from original-model
+acceptance and divides the active E07.V consolidation into four serial checks:
+current reached-source map, dispatch/errors, selected/OFF linked products, and
+one combined receipt. E07.V1 is next. E06/E07 acceptance and E08–E13 remain
+open; the historical 2/4/6/8K benchmark remains at E13 after implementation.
+This was a tracking change only; no source, GPU run or performance result changed.
+
 ## October 17 — E07.G4 GLM routed FFN host route
 
 The one-token and batched GLM FFN paths now share a C17 choice for dense
