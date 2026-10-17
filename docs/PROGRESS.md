@@ -2,6 +2,16 @@
 
 # Development progress
 
+## October 18 — E07.V4 consolidated source/host boundary
+
+The [E07.V4 receipt](development/validation/refactor-e07-v4-consolidated-source-host-2026-10-18.json)
+rehashes the 22 bounded E07 receipts, 17 current host sources and four
+GPU-masked Qwen/GLM selected/OFF linked profiles. It closes the E07
+source/host boundary. E07 original-model dispatch, output and numerical
+acceptance remains in E11, and selected cache-OFF source/product support
+remains an explicit E09.1 gate. No model or GPU request and no PP/TG
+measurement ran. E08.1 model load and ownership transfer is next.
+
 ## October 18 — E07.V3 selected/OFF linked products
 
 The [E07.V3 receipt](development/validation/refactor-e07-v3-linked-products-2026-10-18.json)

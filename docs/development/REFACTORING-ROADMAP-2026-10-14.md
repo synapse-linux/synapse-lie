@@ -88,9 +88,10 @@ changes and is not causal performance evidence for D.
   optimized + cache-OFF source defect stays open in E09.1.
 - [x] E07.V3: current selected and format-only/OFF bench/server product links,
   with matching build IDs within each pair; see the receipt below.
-- [ ] **E07.V4 — current active block:** one consolidated E07 source/host receipt. E07 original-model
+- [x] E07.V4: one consolidated E07 source/host receipt. E07 original-model
   acceptance remains open in E11.
-- [ ] E08: model load, ownership, retry and close.
+- [ ] **E08.1 — current active block:** model load and ownership transfer.
+- [ ] E08.2/E08.V: model retry, close and linked lifecycle acceptance.
 - [ ] E09: shared session/decode, KV state, commit, rollback and cancellation.
 - [ ] E10: Vision preparation, state restore and fault behavior.
 - [ ] E11: coordinated original-model behavior and numerical acceptance; close
@@ -133,8 +134,8 @@ An open parent remains open while any child or acceptance gate is open.
 
 **Current position:** E01–E05 are closed. E06 source implementation is closed,
 but its original-model acceptance is open in E11. E07 inventory and every
-bounded Qwen/GLM host delivery through G4 and E07.V1–V3 are closed; E07.V4 is
-the next serial block. E07 original-model acceptance is also open in E11. No E08–E13 delivery
+bounded Qwen/GLM host delivery through G4 and E07.V1–V4 are closed; E08.1 is
+the next serial block. E07 original-model acceptance is still open in E11. No E08–E13 delivery
 block is closed. Phase E and its phase-end benchmark remain open. The user
 handles the merge into `develop`; this branch does not merge itself.
 
@@ -182,9 +183,9 @@ E06–E12 gates, before phase E handoff.
 | E07.V1 — reached source map | [x] Closed | [Current map](E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md) and [receipt](validation/refactor-e07-v1-current-source-map-2026-10-17.json): selected/format-only source identities and Qwen/GLM fallback locations recorded. A stale optimized-capsule check failed and remains visible in V2. |
 | E07.V2 — dispatch and errors | [x] Closed | [Receipt](validation/refactor-e07-v2-dispatch-errors-2026-10-17.json): historical numerical checkpoint and current source contracts pass; Qwen 7/7 and GLM 4/4 host cases pass normal and ASan/UBSan. Optimized + cache-OFF source composition is a separate open E09.1 gate, with its failed exit retained. |
 | E07.V3 — linked products | [x] Closed | [Receipt](validation/refactor-e07-v3-linked-products-2026-10-18.json): GPU-masked Qwen selected/format-only and GLM selected/OFF bench/server rebuilds; eight build-info exits 0, matching build IDs within each pair and verified provider hashes. Qwen products use cache ON; cache-OFF remains E09.1. |
-| E07.V4 — consolidated receipt | [ ] **Active** | Record source hashes, commands, exits and limitations in one linked E07 receipt; only then close the E07 source/host boundary. |
+| E07.V4 — consolidated receipt | [x] Closed | [Receipt](validation/refactor-e07-v4-consolidated-source-host-2026-10-18.json): 22 bounded receipts, 17 current host source hashes and four selected/OFF linked profiles rehashed. The E07 source/host boundary is closed; original-model acceptance remains E11. |
 | E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
-| E08.1 — model load/ownership | [ ] Pending E07.V | Centralize reached load and ownership transfer without changing the provider's live numerical behavior. |
+| E08.1 — model load/ownership | [ ] **Active** | Centralize reached load and ownership transfer without changing the provider's live numerical behavior. |
 | E08.2 — model retry/close | [ ] Pending E08.1 | Exercise partial construction, repeated close, device failure and retry with focused normal/sanitizer tests. |
 | E08.V — model lifecycle acceptance | [ ] Pending E08.2 | Linked bench/server lifecycle evidence and receipt; retire the reached provider `Model` only after qualification. |
 | E09.1 — shared session/decode | [ ] Pending E08.V | One sequence owner for bench/server; isolate batch/decode admission and KV use. Repair selected optimized + cache-OFF source composition and the format-only + cache-OFF product's private `Model::device_` access; re-enable the explicit cache-OFF CTest and link both products before claiming the documented old ring/native comparison. |
@@ -379,7 +380,7 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       recording graph/lifetime and selected/OFF linked checks pass. Eight-slot
       expert selection, route ticket, errors, scratch and fallback remain with
       the session; no original-model run occurred.
-  - [ ] Verify source binding, focused dispatch cases and OFF/fallback behavior;
+  - [x] Verify source binding, focused dispatch cases and OFF/fallback behavior;
     record a consolidated linked E07 receipt after the remaining host moves.
     - [x] Link both bench and server to the same selected GLM provider, and
       separately to the generic OFF provider, with GPU visibility masked.
@@ -405,9 +406,9 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
       products against current source with GPU visibility masked. The [receipt](validation/refactor-e07-v3-linked-products-2026-10-18.json)
       records eight build-info exits, paired IDs, binary/provider hashes and
       the separate cache-OFF E09 gate.
-    - [ ] **E07.V4:** record the combined source hashes, commands, exits and
-      limitations in a consolidated linked E07 receipt. The bounded receipts
-      above do not prove this whole inventory.
+    - [x] **E07.V4:** the [consolidated receipt](validation/refactor-e07-v4-consolidated-source-host-2026-10-18.json)
+      rehashes 22 bounded receipts, 17 current host sources and four linked
+      selected/OFF profiles. This closes the source/host boundary only.
     - [ ] Qualify the reached selected and OFF launch behavior with exact
       original-model inputs in E11; host links alone do not prove dispatch.
 - [ ] **E08 — Model lifetime:** finish C17 load/close and failure retry for
@@ -471,9 +472,9 @@ receipt. A checked source/host boundary is not a checked model-acceptance gate.
   - [ ] Present the completed phase and clean branch to the user for their
     `develop` integration; do not merge it from this worktree.
 
-**Next serial block: E07.V4 consolidated source/host receipt.** G0–G4 and
-V1–V3 have separate receipts; V4 must verify their combined source and product composition
-before E08. E06 and E07 parents remain open for original-model acceptance in
+**Next serial block: E08.1 model load and ownership transfer.** G0–G4 and
+V1–V4 have separate receipts for the combined source and product composition.
+E06 and E07 parents remain open for original-model acceptance in
 E11. E08–E13 remain open.
 A successful build or CPU fixture does not substitute for original-model and
 phase-end checks in E11/E13. Do not start phase F or the phase-end GPU
