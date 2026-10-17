@@ -370,6 +370,12 @@ focused checks, original-model qualification and merge status remain distinct.
 ### 0 / 0a / 0b — inventory and binding
 
 - **0.1 — open:** refresh the historical source audit against the actual branch.
+  The [October17 resource-root audit](PHASE-E-RESOURCE-ROOTS-2026-10-17.md)
+  now identifies the live acquire/release functions for prepared tickets,
+  HTTP output loans, RAM/SSD state, retained sequences, matrix scratch and
+  vision prompts. The protected 68-path hash list is historical on this branch:
+  14 old hashes match, 50 files changed and four old paths are absent. That
+  audit exposes, but does not retire, the remaining Model/Session roots.
   The [October16 owner inventory](validation/refactor-e-owner-inventory-2026-10-16.json)
   now binds common core, Qwen/GLM roots, graphs, matrix resources, numerical
   state and tokenizer/sampling/vision bridges to current source hashes and

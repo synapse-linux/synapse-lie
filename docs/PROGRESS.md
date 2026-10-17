@@ -19552,3 +19552,10 @@ This closes the resize body only. Image decode, Vision Prepare, tokenizer and
 template integration, Model/Session retirement, GLM common ownership and all
 GPU/model/vision/quality/performance gates remain. No GPU inference or phase-E
 merge occurred.
+
+The [current resource-root audit](development/PHASE-E-RESOURCE-ROOTS-2026-10-17.md)
+maps prepared-input tickets, HTTP output loans, RAM/SSD state, retained
+sequences, matrix scratch and vision prompt ownership to their actual
+acquire/release functions. It also marks the old 68-path protected hash list
+as historical on this branch. It leaves the remaining provider Model/Session
+and original-model qualification gates explicitly open.
