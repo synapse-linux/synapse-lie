@@ -232,14 +232,13 @@ source/host slice is not original-model acceptance.
     six synthetic MTP bench/HTTP contracts use the current `--mtp` CLI and
     pass. The [partial host/product receipt](validation/refactor-e09-v-mtp-cli-source-2026-10-18.json)
     records the separately linked, GPU-masked bench/server pair.
-  - [ ] Original Qwen Q2 same-prefix verifier and rejected-draft frontier
-    parity. The [r10–r13 original-model receipt](validation/refactor-e09-v-mtp-frontier-2026-10-18.json)
-    identifies an exact output-index-13 choice difference between sequential
-    scalar and batched row-1 target verification; snapshot/restore scalar replay
-    matched logits exactly in 11 cycles. Implement an exact verification route,
-    then check rejected-draft continuation and AR/MTP parity. The DS4 Qwen3.8
-    source audit is in [MTP development](MTP.md); synthetic green tests do not
-    close this gate.
+  - [x] Repair the original Qwen Q2 same-prefix verifier for one draft and
+    check rejected/accepted-draft continuations at C1 physical 2K and 8K,
+    TG64. The [limited original-model receipt](validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json)
+    records strict AR/MTP token parity, a slower MTP serial verifier, and
+    the separate C2 MTP parity against scalar AR. Wider draft depth,
+    serving, longer contexts and device fault recovery remain open. The C2
+    batched AR comparator itself failed reproducible-output drift at token 13.
   - [ ] Retire the provider `Session` only after original-model and device
     acceptance, with an independent close/restore/fault receipt.
 - [ ] E10.1: original-image preparation and encoder ownership through the
@@ -355,7 +354,7 @@ E06–E12 gates, before phase E handoff.
 | E08.V — model lifecycle acceptance | [x] Closed in host scope | [Receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json): four actual linked bench/server pairs reject a missing model before device admission; synthetic shared-core success/close and actual-source host lifetime tests pass. Original-model and real-device fault acceptance remain E11; provider `Model` stays. |
 | E09.1 — shared session/decode | [x] Closed in outer-host scope | C17 [live-frontier](validation/refactor-e09-1a-live-frontier-2026-10-18.json), [setup-policy](validation/refactor-e09-1b-setup-policy-2026-10-18.json), [generation-range](validation/refactor-e09-1c-generation-range-2026-10-18.json), [host-admission](validation/refactor-e09-1d-host-admission-2026-10-18.json) and [sequence-control](validation/refactor-e09-1g-sequence-control-2026-10-18.json) host receipts. Both [format-only](validation/refactor-e09-1e-format-cache-off-2026-10-18.json) and [optimized](validation/refactor-e09-1f-optimized-cache-off-2026-10-18.json) cache-OFF bench/server pairs link. Original-model/device ownership remains E09.V/E11. |
 | E09.2 — commit/rollback/cancel | [x] Closed in host scope | [Host receipt](validation/refactor-e09-2-mtp-host-2026-10-18.json) covers sampler/MTP order, partial mutation, cancellation and output publication. Original-model parity remains E09.V/E11. |
-| E09.V — session lifecycle acceptance | [ ] Active | [Host/product receipt](validation/refactor-e09-v-mtp-cli-source-2026-10-18.json) is green. [Original-Q2 numerical receipt](validation/refactor-e09-v-mtp-frontier-2026-10-18.json) isolates a batched-verifier token mismatch; exact route, rejected-draft parity and provider Session retirement remain. |
+| E09.V — session lifecycle acceptance | [ ] Active | [Host/product receipt](validation/refactor-e09-v-mtp-cli-source-2026-10-18.json) is green. The [original-Q2 repair receipt](validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json) proves one-draft 2K/8K C1 and 2K C2 scalar-reference parity; wider draft depth, serving/fault acceptance, C2 batched-AR drift and provider `Session` retirement remain. |
 | E10.1 — vision preparation/ownership | [ ] Pending E09.V | Trace original-image preparation, encoder and state across shared request/model boundaries. |
 | E10.2 — restore/rebind/fault | [ ] Pending E10.1 | Check snapshot restore, cancellation, failure cleanup and original-image evidence. |
 | E10.V — vision/state acceptance | [ ] Pending E10.2 | Record original-image and fault receipt before retiring the provider wrapper. |

@@ -1,0 +1,142 @@
+{
+  "admission": "User-owner waiver of five original FD locks and GLM peer declaration under docs/COORDINATION.md. No FD acquisition/release claimed. Each window used live boot/registry/KFD/model/CPU/memory/thermal gates before stage. No model hash, conversion, remote build, tuning, foreign cleanup or future grant.",
+  "date": "2026-10-18",
+  "fix": "Two singleton target forwards with exact scalar logits; snapshot first-token GDN/convolution, PLE and n-gram state; retain both target hidden rows for rollback; restrict this model to one draft; serialize MTP sessions in DecodeBatchImpl until vector parity exists.",
+  "host_checks": {
+    "focused_ctest": "4/4 PASS",
+    "focused_ctest_log_sha256": "b6fab11152f271f479855352040c466c8f9f6cc2659f081f7ba684e0baa5f050",
+    "source_contract_ctest": "11/11 PASS, includes qwen-q2-optimized-cache-off-source-contract",
+    "source_contract_ctest_log_sha256": "f225a5f7feae71eb780136c63c8091da1f021356d1e24ae5059f6f64efdda6ce",
+    "source_recipe": "PASS, format-only/pristine numerical preservation; NOT-INFERENCE",
+    "source_recipe_log_sha256": "8c5a531301f554de2cafbc1f2afb0eb277605dd46ab93ccd06e19cb7505c4c5a"
+  },
+  "limits": [
+    "No broad quality benchmark or stochastic sampling gate",
+    "No C2 parity claim against batched AR: its own baseline failed",
+    "No longer-context, server, fault-recovery or performance qualification",
+    "MTP one-draft serial verifier remains slower than AR in observed C1 samples",
+    "Provider Session/device KV ownership is not retired; E09.V and phase E remain open",
+    "The C2 batched-AR output drift has not been bisected against the earlier build; causality is unknown."
+  ],
+  "observations": {
+    "r16": "C1 2K TG16 AR/MTP 16 output IDs match; 10 drafted, 5 accepted. Temporary serial verifier prototype.",
+    "r17": {
+      "cases": [
+        {
+          "ar_decode_ns": 2294276804,
+          "first_difference": null,
+          "input_tokens": 2048,
+          "mtp_accepted_tokens": 9,
+          "mtp_decode_ns": 2956606191,
+          "mtp_drafted_tokens": 23,
+          "name": "qwen-integrated-mtp-depth1-2k64",
+          "strict_parity": true
+        },
+        {
+          "ar_decode_ns": 2295018440,
+          "first_difference": null,
+          "input_tokens": 8192,
+          "mtp_accepted_tokens": 13,
+          "mtp_decode_ns": 2933294939,
+          "mtp_drafted_tokens": 25,
+          "name": "qwen-integrated-mtp-depth1-8k64",
+          "strict_parity": true
+        }
+      ],
+      "geometry": "C1 physical 2K and 8K, TG64, same physical IDs, cache off",
+      "strict_parity": true,
+      "timings": "One diagnostic sample each; MTP decode ~28% slower than AR. No performance promotion."
+    },
+    "r18": "C2 AR command exit1 before MTP: two AR users disagree at output index 13; benchmark reports reproducible output drift. Failure retained, not counted as MTP test.",
+    "r19": {
+      "geometry": "C2 MTP-only, physical 2K, TG32/user, compared to hash-pinned r17 C1 AR first32",
+      "strict_parity": true,
+      "users": [
+        {
+          "accepted": 9,
+          "decode_ns": 3361883078,
+          "drafted": 21,
+          "first_difference": null,
+          "strict_parity": true,
+          "user": 0
+        },
+        {
+          "accepted": 9,
+          "decode_ns": 3315924405,
+          "drafted": 21,
+          "first_difference": null,
+          "strict_parity": true,
+          "user": 1
+        }
+      ]
+    }
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Original Qwen3.8 Flash Next Q2 GGUF embedded-MTP exact one-draft target verification; generated selected provider and core product",
+  "source": {
+    "bench_sha256": "3b1f6502bc538cd29d94a055d5464294fdaabfd49e97873c4f7dde37e3463c67",
+    "build_id": "ref-e09-v-mtp-exact-f32off-r18-20261018",
+    "ds4_code_copied": false,
+    "ds4_reference_only": true,
+    "f32_prefill_attention": false,
+    "generated_engine_sha256": "86d22030dcc92f3e07d7d76a6d7d88b3aaf65a8549b83d47fd5c17afe28ca094",
+    "generated_executor_header_sha256": "2f1700b8ad46b0c95936deeaf833d7d9b062daf27e76950dbb363bfb60c72eec",
+    "generated_executor_sha256": "98fe4827b74fecef78662e9bdfc3c3e1788e4fd0c93613cc544b89974489b3ac",
+    "license": "MIT",
+    "provider_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "selected_recipe": "adapters/gufo-state/qwen-mtp-exact-target-owned-edits.json",
+    "selected_recipe_sha256": "23e68ae365f615d559d09e2be6f6c2315d3001017be8a675ba89a47c6cb5e7fe",
+    "server_sha256": "0e1afbfd45e33a3a0097e3e786b0337e4b85571409bcfc9f51f464ff97f83dd6"
+  },
+  "status": "LIMITED_ORIGINAL_MODEL_PARITY_PASS_E09_V_OPEN",
+  "windows": {
+    "r16": {
+      "external_check_actual_exit_code": 0,
+      "external_owned_kfd_scans_empty": true,
+      "independent_review_sha256": "c345be725441aa07b4003cb85a47ef99384c00d274a4b6d08375433e919bfa26",
+      "launch_actual_exit_code": 0,
+      "local_evidence": "evidence/refactor-e09-v-mtp-20261018/r16",
+      "plan_sha256": "566cf064fc51d000d17820152530a3be4641abcd9042a5c08316b48f70983cb7",
+      "release_sha256": "9fec635114a08c86c1161880d03e107c6b67b26f6c0c62dbddfcfcabdf261bc6",
+      "strong_closure_sha256": "9d98f61ff46eafce6eb62f846293acc95eddb5048102cee0fa7441f39a19ffff",
+      "verified_artifacts": 21,
+      "workload_accepted": true
+    },
+    "r17": {
+      "external_check_actual_exit_code": 0,
+      "external_owned_kfd_scans_empty": true,
+      "independent_review_sha256": "ad3d34c2b305b061b52a1d9ea70bbdfa17827a5cd31ef3acd87bd7fa22548958",
+      "launch_actual_exit_code": 0,
+      "local_evidence": "evidence/refactor-e09-v-mtp-20261018/r17",
+      "plan_sha256": "b0f62ee7f0124b3124808582d64c468a434fd2ff6698bf9054550386eb4f7464",
+      "release_sha256": "9246826b0093924d50e938fcabfbe3d54dc39824c63a1f321c2e5d54844154bd",
+      "strong_closure_sha256": "695a38093fd7c16684c2f4cc1feb1a6883611aa14505aa9d167c0154691ebaf9",
+      "verified_artifacts": 31,
+      "workload_accepted": true
+    },
+    "r18": {
+      "external_check_actual_exit_code": 0,
+      "external_owned_kfd_scans_empty": true,
+      "independent_review_sha256": null,
+      "launch_actual_exit_code": 1,
+      "local_evidence": "evidence/refactor-e09-v-mtp-20261018/r18",
+      "plan_sha256": "720db23d911d678ce8bdf122b3b293efab9d014d7906f6aaf8c6995a2197376d",
+      "release_sha256": "512bed7d4223b1824b830164502afd80a44a3fbeb18275361e3aff2ca9d3e53e",
+      "strong_closure_sha256": "92d9f198885d0ce0ab012c8ca94311999362ba7c4e1d77b672cff0486e80440c",
+      "verified_artifacts": 13,
+      "workload_accepted": false
+    },
+    "r19": {
+      "external_check_actual_exit_code": 0,
+      "external_owned_kfd_scans_empty": true,
+      "independent_review_sha256": "1026a1f8195d15572650c4dde1a8130eb78cbb0a105ee352340a82424474c8a5",
+      "launch_actual_exit_code": 0,
+      "local_evidence": "evidence/refactor-e09-v-mtp-20261018/r19",
+      "plan_sha256": "7a2ac3f5fa6bb9afe789398a79c27f037188e1765935c1a7c7bc7bdda19971f1",
+      "release_sha256": "0289d68f1f0ca7e2a56a83de8ab7a694488d66cdda2f84d590ec0736c80c3f8f",
+      "strong_closure_sha256": "264a3a9433e6145223730a6c5ebe46217bb91c767e990a0430e1dcd042e30cf2",
+      "verified_artifacts": 19,
+      "workload_accepted": true
+    }
+  }
+}

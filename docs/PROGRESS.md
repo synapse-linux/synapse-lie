@@ -2,6 +2,21 @@
 
 # Development progress
 
+## Phase E09.V: Qwen Q2 embedded MTP exact target repair — October 18, 2026
+
+The selected provider now verifies one Qwen Q2 draft with two scalar target
+forwards and snapshots the first token's GDN/convolution, PLE and n-gram
+frontier for rollback. Its tracked source recipe and generated F32-attention-OFF
+bench/server product build. Original-model C1 AR/MTP output IDs match exactly
+for 64 tokens at physical 2K and 8K. A separate C2 MTP run matched both users
+to the saved C1 AR first 32 tokens. All three successful windows passed review,
+artifact hashes, strong closure and external retirement; the C2 AR comparator
+window stopped on its own inter-user output drift at token 13 and is preserved
+as a failure. The [limited numerical receipt](development/validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json)
+links the evidence. MTP decode was slower than AR in the C1 diagnostic samples,
+so this is a correctness repair, not a speed promotion. E09.V remains open for
+serving, longer contexts, fault acceptance and provider `Session` retirement.
+
 ## Phase E09.V: original Qwen Q2 MTP verifier frontier — October 18, 2026
 
 The correct DS4 reference is `.157:/home/paperboy/ds4-launcher/llm/antirez-main`
@@ -18,10 +33,10 @@ index 13. R10–R13 all passed external strong-closure/release checks, and
 the temporary instrumentation was removed; the clean bench SHA256 is
 `dbdbf84dc34e8126ec5df0ccf953f1f85a8a764c61cb03d7b5d59c2e791f7c0b`.
 
-The immediate numerical mismatch is in the batched target-verification
-route. Exact verification, rejected-draft continuation, original-model parity,
-performance and provider `Session` retirement remain open. E09.V and the
-phase E parent remain open.
+The immediate numerical mismatch was in the batched target-verification
+route. The exact one-draft route is now checked at the limited geometries above;
+broader original-model parity, performance and provider `Session` retirement
+remain open. E09.V and the phase E parent remain open.
 
 ## Qwen Q2 integrated MTP numerical gate — October 18, 2026
 

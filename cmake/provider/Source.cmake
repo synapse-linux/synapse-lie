@@ -203,6 +203,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # The integrated Qwen predictor uses MXFP4 expert down rows. The
       # selected provider wrapper must admit the already-owned vector kernel.
       list(APPEND manifests qwen-mtp-mxfp4-vector-owned-edits.json)
+      list(APPEND manifests qwen-mtp-exact-target-owned-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

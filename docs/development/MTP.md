@@ -22,9 +22,10 @@ reactive output flow and RAM/SSD state.
 The October 18 original Qwen Q2 integrated-predictor checks load and execute
 the embedded layer-48 predictor after the selected wrapper was taught to
 admit MXFP4 expert-down rows to the existing owned HIP vector kernel.
-`--mtp` still fails numerical qualification: the repeated original 2K C1
-AR/MTP comparison first differs at output index 13 (AR token 26, MTP token
-185527). Limiting the predictor to one proposal did not remove the mismatch.
+The pre-fix `--mtp` path failed numerical qualification: the repeated original
+2K C1 AR/MTP comparison first differed at output index 13 (AR token 26, MTP
+token 185527). Limiting the predictor to one proposal did not remove the
+mismatch.
 A fresh session prefilling the original 2K IDs plus the first 13 AR outputs
 produced 16 identical AR/MTP outputs, but cannot establish equivalence with
 the earlier decode history: that fresh AR run itself differs from the original
@@ -98,12 +99,45 @@ restored to its original SHA256. Each window strongly closed and recorded a
 registry release. The owner had waived the five original FD locks, so these
 windows did not acquire them; live admission and external checks still ran.
 The r10 failure and all review results remain retained.
-The next gate is an exact target-verification route that preserves the scalar
-same-prefix choice, followed by original-model AR/MTP and rejected-draft
-continuation checks. Only copy or adapt DS4 MIT code demonstrated necessary
-for that route, with attribution. Require 2K AR/MTP parity before an 8K speed
-claim or promotion. Synthetic bench/HTTP contracts are not numerical
-qualification.
+
+R14 proved that singleton `kVerify` and ordinary scalar decode produce exactly
+the same logits, while the two-row verifier does not. R15 replaced the two
+verifier logit rows with exact scalar logits but kept the two-row device state;
+AR/MTP then diverged earlier, at output index 6. The logits-only repair is
+therefore insufficient. R16 ran two scalar target forwards, captured the
+first-token GDN/convolution and PLE/ngram state for rollback, and retained the
+two trunk hidden rows in order. On the original Q2 model, the 2K C1, 16-output
+AR and depth-one MTP runs produced identical output IDs; MTP drafted 10 tokens
+and accepted 5. The independent review passed, all 21 collected artifacts
+verified, and external retirement passed. This is a functional parity result
+for this one geometry. The serial diagnostic took 0.813 s to decode versus
+0.581 s for AR; these single samples are not a speed benchmark or promotion.
+
+The selected provider now records the exact serial target route in a tracked
+source recipe, limits Qwen MTP to one draft per verification, and executes
+MTP batch sessions through the same scalar path until a batched numerical
+route passes parity. The generated, F32-attention-OFF bench/server product
+links. Its original-model r17 comparison at physical 2K and 8K, C1/TG64
+produced identical AR/MTP output IDs in both cases. MTP drafted/accepted
+23/9 tokens at 2K and 25/13 at 8K. The independent review passed, 31
+artifacts hash-verified and the external retirement check passed. Decode
+took 2.957 versus 2.294 seconds at 2K and 2.933 versus 2.295 seconds at
+8K (MTP versus AR); each is one diagnostic sample, and MTP is not promoted
+for speed.
+
+The r18 C2 AR benchmark stopped before its MTP arm because its own two AR
+users disagreed at output index 13; the benchmark correctly reported
+`reproducible output drift` and exited 1. R19 therefore tested the separate
+MTP C2 path against r17's hash-pinned scalar AR first 32 tokens. Both MTP
+users matched those IDs exactly; each drafted 21 tokens and accepted 9.
+R18's failure remains evidence of a distinct batched-AR numerical problem;
+its cause relative to the earlier build has not been isolated. It is not an
+MTP parity pass. R18 and r19 both strongly closed and passed external
+retirement checks. The [limited original-model receipt](validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json)
+records all hashes and scope. Serving, longer contexts, fault recovery and
+speed qualification remain open. DS4 Qwen source remains a read-only MIT
+reference; no project code was copied. Synthetic bench/HTTP contracts alone
+are not numerical qualification.
 
 ## Use
 
@@ -142,7 +176,9 @@ build/release/synapse-lie-server \
 Use ordinary Chat Completions or Responses requests; no MTP-specific HTTP request
 fields are needed. An omitted profile `mtp.draft_tokens` selects the admitted
 provider's default.
-The current Qwen binding admits 1–7 proposals. Other providers report their own
+The current Qwen Q2 exact target route admits one proposal per verification.
+The provider has capacity for up to seven, but wider verification remains
+disabled pending numerical qualification. Other providers report their own
 limits; seven is not a core constant. The core bounds completed bursts at 32
 output tokens to keep reservations finite.
 

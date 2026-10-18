@@ -308,6 +308,12 @@ can be configured together. Recorded original-weight functional checkpoints
 cover HTTP, RAM/SSD checkpoints and reactive cancellation. The integrated
 sampler/vision runtime passes the recorded GPU functional checks; quality and
 performance gates remain open.
+For Qwen Q2 with an embedded predictor, the selected exact one-draft verifier
+now matches AR output IDs at physical 2K and 8K C1/TG64 and matches the saved
+scalar AR prefix for two MTP sessions at 2K. This correctness-first route is
+slower than AR in the recorded C1 samples; [the limited receipt](docs/development/validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json)
+also preserves a separate C2 batched-AR output-drift failure. Serving and wider
+qualification remain open.
 The [current refactoring delivery](docs/development/validation/refactor-client-delivery-2026-10-15.json)
 adds matched Qwen RAM/SSD restart, C2, MTP, image and joint image/MTP client
 witnesses, plus original GLM MTP preservation. Its unchanged-reference Q2
