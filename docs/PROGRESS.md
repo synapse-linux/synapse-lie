@@ -44,6 +44,15 @@ across a rejected verifier, followed by exact restore/replay if needed.
 The DS4 Qwen3.8 MTP cycle was inspected read-only as MIT reference. The user
 authorized copying needed MIT portions with attribution; no DS4 source has
 yet been copied or modified. No 8K MTP performance claim is available.
+The correct reference is the `.157` `ds4-launcher/llm/antirez-main` checkout
+at commit `0aaea5a238fb`; the older local DS4 source is not used for this
+decision. The [MTP source audit](development/MTP.md) maps its complete
+rejected-draft frontier and notes the separate batched-verifier numerical
+risk. E09.V host checks pass 10/10 normally and under ASan/UBSan, and six
+synthetic bench/HTTP MTP contracts now pass with only `--mtp`. A clean
+GPU-masked bench/server pair links with build ID
+`ref-e09-v-clean-20261018`; see the [partial receipt](development/validation/refactor-e09-v-mtp-cli-source-2026-10-18.json).
+Original-Q2 parity and provider `Session` retirement remain open.
 
 ## October 18 — integrated Qwen MTP admission
 

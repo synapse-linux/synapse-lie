@@ -182,7 +182,7 @@ lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model
     else if(!strcmp(path,":fixture-bad-info-vocab:"))info_fault=3;
     else if(!strcmp(path,":fixture-bad-info-width:"))info_fault=4;
     else if(!strcmp(path,":fixture-bad-info-speculation:"))info_fault=5;
-    if ((!info_fault&&strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-reasoning-suffix:")&&
+    if ((!info_fault&&strcmp(path,":fixture:")&&strcmp(path,":embedded-mtp-fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-reasoning-suffix:")&&
          strcmp(path,":fixture-reasoning-alt:")&&strcmp(path,":fixture-reasoning-none:")&&
          strcmp(path,":fixture-reasoning-invalid:")&&strcmp(path,":fixture-reasoning-mismatch:")&&strcmp(path,":fixture-model-close-failure:")&&strcmp(path,":fixture-model-retained-close-failure:")&&strcmp(path,":fixture-model-partial-open:")) ||
         o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
@@ -807,7 +807,9 @@ lie_status lie_model_chat_anchor(lie_model *m,const int32_t *t,size_t n,size_t *
 
 lie_status lie_backend_open_mtp(const char *p,const lie_model_options *o,uint32_t width,const char *predictor,uint32_t drafts,lie_model **m,lie_error *e){
     if(!predictor)return LIE_INVALID;
-    uint32_t cap=!strcmp(predictor,":wide-fixture:")?12:(!strcmp(predictor,":fixture:")||!strcmp(predictor,":no-state-fixture:"))?7:0;
+    uint32_t cap=!strcmp(predictor,":wide-fixture:")||
+        (!strcmp(p,":embedded-mtp-fixture:")&&!strcmp(predictor,p))?12:
+        (!strcmp(predictor,":fixture:")||!strcmp(predictor,":no-state-fixture:"))?7:0;
     if(!cap||drafts>cap)return LIE_INVALID;
     if(!drafts)drafts=cap;
     lie_status rc=lie_backend_open_batch(p,o,width,m,e);if(rc==LIE_OK){(*m)->mtp=true;(*m)->drafts=drafts;(*m)->predictor=cap==12?2:1;(*m)->mtp_state=strcmp(predictor,":no-state-fixture:")!=0;}return rc;

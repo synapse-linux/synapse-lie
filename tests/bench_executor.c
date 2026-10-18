@@ -270,7 +270,10 @@ lie_status lie_model_chat_anchor(lie_model *m,const int32_t *t,size_t n,size_t *
 
 lie_status lie_backend_open_mtp(const char *p,const lie_model_options *o,uint32_t width,const char *predictor,uint32_t drafts,lie_model **m,lie_error *e){
     if(!predictor)return LIE_INVALID;
-    uint32_t cap=!strcmp(predictor,":wide-fixture:")?12:!strcmp(predictor,":fixture:")?7:0;
+    uint32_t cap=!strcmp(predictor,":wide-fixture:")?12:
+        !strcmp(predictor,":fixture:")||
+        ((!strcmp(p,":eos:")||!strcmp(p,":progress-fixture:"))&&
+         !strcmp(predictor,p))?7:0;
     if(!cap||drafts>cap)return LIE_INVALID;
     if(!drafts)drafts=cap;
     lie_status rc=lie_backend_open_batch(p,o,width,m,e);if(rc==LIE_OK){(*m)->mtp=true;(*m)->drafts=drafts;}return rc;

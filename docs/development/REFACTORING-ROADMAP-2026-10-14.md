@@ -228,6 +228,16 @@ source/host slice is not original-model acceptance.
   the C17 ownership and linked tests. Original-model parity remains E09.V/E11.
 - [ ] E09.V: normal/sanitizer and linked lifecycle checks, then E09 receipt;
   retire provider `Session` only after the reached path is proved.
+  - [x] Focused C17 host lifecycle: 10/10 normal and 10/10 ASan/UBSan;
+    six synthetic MTP bench/HTTP contracts use the current `--mtp` CLI and
+    pass. The [partial host/product receipt](validation/refactor-e09-v-mtp-cli-source-2026-10-18.json)
+    records the separately linked, GPU-masked bench/server pair.
+  - [ ] Original Qwen Q2 same-prefix verifier and rejected-draft frontier
+    parity. The DS4 Qwen3.8 source audit and the failed r8/r9 model
+    diagnostics are in [MTP development](MTP.md); synthetic green tests do
+    not close this gate.
+  - [ ] Retire the provider `Session` only after original-model and device
+    acceptance, with an independent close/restore/fault receipt.
 - [ ] E10.1: original-image preparation and encoder ownership through the
   common request/model boundary.
 - [ ] E10.2: snapshot restore/rebind, cancellation and fault cleanup.

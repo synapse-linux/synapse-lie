@@ -57,15 +57,37 @@ and forced-rejection code was removed from the source after r9. Evidence is in
 [r8](../../evidence/refactor-e09-v-mtp-20261018/r8/) and
 [r9](../../evidence/refactor-e09-v-mtp-20261018/r9/).
 
-DS4's Qwen3.8 cycle provides a useful MIT reference for target verification,
-recurrent-state snapshots and rejected-draft restoration. The source was read
-without modifying DS4. The user authorized copying necessary MIT portions
-into LIE with provenance; no DS4 code has yet been copied. The next change
-must first compare the same-prefix target frontier before and after a rejected
-two-row verifier, including recurrent convolution, GDN, PLE/ngram and attention
-state. A DS4-style exact restore/replay path may then be adapted with the
-original copyright/license notice. It must pass original-model 2K AR/MTP
-parity before any 8K performance claim or promotion.
+The relevant DS4 source is the **Qwen3.8 branch on `.157`**, not the older
+local DS4 checkout: `/home/paperboy/ds4-launcher/llm/antirez-main`, branch
+`main`, commit `0aaea5a238fb41a35106a551e73c8409dfb751ac`. Its `ds4.c`
+SHA256 is `8f546837c0032a24b381052253244a34e10b7eea2647e97862cb4967b8604b89`;
+its MIT `LICENSE` SHA256 is
+`4a8a1358f5b048627d71e4988de0bafd386f4988991929629e6cb9e29b7b9b2f`.
+The source was read remotely without modifying DS4. The user authorized
+copying necessary MIT portions with attribution; none has yet been copied.
+
+DS4's Qwen3.8 verifier snapshots the state after each accepted prefix row:
+GDN state and convolution history, PLE history and n-gram context, position,
+and the relevant target logits. It restores that whole frontier on a rejected
+draft. An optional pre-verification snapshot supports exact-sampling rewinds.
+The separate DSpark/Metal verifier warns that a batched pass can differ from
+one-token decode because floating-point reductions change order, and includes
+a sequential fallback. That fallback is not part of this Qwen3.8 cycle and
+cannot be assumed to qualify it. LIE already restores GDN/convolution,
+PLE/ngram and position on a partial speculative rejection. Source comparison
+alone therefore does not prove which field or numerical path caused the Q2
+divergence.
+
+The next bounded original-Q2 check must compare **the same session prefix**:
+the target verifier's row-0 logits against one-token AR logits before rollback,
+then the recurrent and attention frontiers after rejecting the draft. Compare
+token IDs, top-two margins and numerical differences separately from state
+identity. A verifier mismatch calls for an exact target-verification path; a
+matching verifier followed by a different continuation calls for frontier
+repair. Only copy or adapt the DS4 mechanism demonstrated necessary by this
+check, retain its MIT copyright notice, and require 2K AR/MTP parity before
+an 8K speed claim or promotion. The updated `--mtp` synthetic bench/HTTP
+contracts pass, but they are not model or numerical qualification.
 
 ## Use
 

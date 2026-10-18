@@ -1029,8 +1029,8 @@ int main(int argc, char **argv) {
   if (!owned) {
     setenv("PATH", "/nonexistent-native-openai-test", 1);
     if (argc == 3&&!loop_stop) {
-      execl(argv[1], argv[1], "--model", ":fixture:", "--model-mtp",
-            ":wide-fixture:", "--model-id", "cpu-test-fixture", "--host",
+      execl(argv[1], argv[1], "--model", ":embedded-mtp-fixture:", "--mtp",
+            "--model-id", "cpu-test-fixture", "--host",
             "127.0.0.1", "--port", aps, "--management-port", mps, "--context",
             "2048", "--prefill-chunk", "16", "--max-active", "8",
             "--kv-cache-ram-mb", "0", "--diagnostics", "--debug-request-dir",witness_directory,(char *)NULL);

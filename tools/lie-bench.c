@@ -85,7 +85,7 @@ static json_object *identity(const struct config *c) {
     num(j,"prefill_capacity",c->chunk);
     str(j,"timing_clock","CLOCK_MONOTONIC");
     str(j,"wall_clock_scope","CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds");
-    str(j,"unsupported","MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle");
+    str(j,"unsupported","cold-file loading, allocation-exact HIP peak, MTP quality/FP64 oracle");
 #ifdef LIE_BENCH_REFERENCE
     str(j,"execution","upstream-native-batch");
 #else

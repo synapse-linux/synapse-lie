@@ -511,7 +511,7 @@ static void core_eos_contract(char *bench, char *tokens) {
           "provider EOS violation published a successful footer");json_object_put(rows);
 #if LIE_MTP
   path(output,"fixed-eos-mtp.jsonl");
-  char *mtp[]={bench,"--suite","core","--model",":eos:","--model-mtp",":fixture:",
+  char *mtp[]={bench,"--suite","core","--model",":eos:","--mtp",
                "--tokens-file",tokens,"--tg","16","--users","2","--repetitions","1",
                "--kv-cache-ram-mb","0","--ignore-eos","--output",output,NULL};run(mtp,0);
   rows=read_json("fixed-eos-mtp.jsonl",true);jobs=0;
@@ -874,7 +874,7 @@ static void steering_plan_contract(char *bench,const char *bank,const char *inpu
       "--context","128","--chunk","4","--users","2","--tg","4","--repetitions","2",
       "--kv-cache-min-tokens","1","--kv-cache-boundary-trim-tokens","0","--kv-cache-boundary-align-tokens","0",
       "--dir-steering-file",(char *)bank,"--dir-steering-plan",plan,"--output",output,"--graphs",graphs,
-      mode?"--model-mtp":NULL,":fixture:",NULL};run(args,0);
+      mode?"--mtp":NULL,NULL};run(args,0);
     json_object *rows=nb_read(output,true,NULL),*id=json_object_array_get_idx(rows,0),*schedule=nb_get(nb_get(id,"steering"),"schedule");
     require(json_object_array_length(schedule)==4,"native steering plan identity");unsigned jobs=0;
     for(size_t i=0;i<json_object_array_length(rows);++i){json_object *row=json_object_array_get_idx(rows,i);

@@ -218,7 +218,7 @@ int main(int argc, char **argv) {
     path(output, name);
     command cmd;
     base(&cmd, argv[1], modes[i], output, tokens);
-    if (mtp) { append(&cmd, "--model-mtp"); append(&cmd, ":fixture:"); }
+    if (mtp) append(&cmd, "--mtp");
     if (i == 2) {
       snprintf(name, sizeof(name), "ssd-%s", mtp ? "mtp" : "ar");
       path(disk, name);
