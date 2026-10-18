@@ -42,7 +42,7 @@ class CoreBench(unittest.TestCase):
                 identity = rows[0]
                 self.assertEqual(identity['mode'], 'mtp')
                 self.assertEqual(identity['mtp_model'], model)
-                self.assertEqual(identity['mtp_draft_tokens_requested'], 7)
+                self.assertEqual(identity['mtp_draft_tokens_requested'], 0)
                 if accepted:
                     job = next(row for row in rows if row['event'] == 'job')
                     self.assertGreater(job['mtp_drafted_tokens'], 0)
@@ -92,7 +92,7 @@ class CoreBench(unittest.TestCase):
             for name,predictor in [('mtp',':fixture:'),('wide-mtp',':wide-fixture:')]:
                 with self.subTest(predictor=predictor):
                     output=root/(name+'.jsonl')
-                    p=subprocess.run(base+['--model',':fixture:','--model-mtp',predictor,
+                    p=subprocess.run(base+['--model',predictor,'--mtp',
                                            '--output',str(output)],capture_output=True,text=True,timeout=15)
                     self.assertEqual(p.returncode,0,p.stderr)
                     rows=[json.loads(line) for line in output.read_text().splitlines()]

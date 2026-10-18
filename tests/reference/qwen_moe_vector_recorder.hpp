@@ -12,11 +12,11 @@
 namespace lie::moe_vector_reference {
 using hipStream_t=void*;
 struct alignas(4) block_q8_1{unsigned char bytes[36];};
-enum class QuantType:uint32_t{Q5_1=7,Q8_0=8,Q2_K=10,Q4_K=12,Q5_K=13,IQ2_XXS=16};
+enum class QuantType:uint32_t{Q5_1=7,Q8_0=8,Q2_K=10,Q4_K=12,Q5_K=13,IQ2_XXS=16,MXFP4=39};
 using ggml_type=QuantType;
 inline constexpr auto GGML_TYPE_Q5_1=QuantType::Q5_1,GGML_TYPE_Q8_0=QuantType::Q8_0,GGML_TYPE_Q2_K=QuantType::Q2_K,GGML_TYPE_Q4_K=QuantType::Q4_K,GGML_TYPE_Q5_K=QuantType::Q5_K,GGML_TYPE_IQ2_XXS=QuantType::IQ2_XXS;
 constexpr int MMVQ_MAX_BATCH_SIZE=8,MMVQ_MAX_ROUTED_BATCH=64;
-inline int ggml_blck_size(QuantType t){return t==QuantType::Q5_1||t==QuantType::Q8_0?32:256;}
+inline int ggml_blck_size(QuantType t){return t==QuantType::Q5_1||t==QuantType::Q8_0||t==QuantType::MXFP4?32:256;}
 inline int mmvq_moe_max_batch(QuantType t){return t==QuantType::Q4_K||t==QuantType::Q5_K?4:8;}
 struct MoeBatchGroup{int expert,anchor,token[8];uint32_t slots[8];};
 struct dim3{uint32_t x,y,z;dim3(uint32_t a=1,uint32_t b=1,uint32_t c=1):x(a),y(b),z(c){}};

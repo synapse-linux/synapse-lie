@@ -19,6 +19,12 @@ remain open; these results do not qualify MTP at 1M.
 [Joint configuration](../guides/USAGE.md#mtp-with-images) uses the same core,
 reactive output flow and RAM/SSD state.
 
+The October 18 original Qwen Q2 integrated-predictor check stopped during
+model readiness on the MXFP4 expert-down tensor in layer 48. It produced no
+MTP tokens or performance result. The owned MXFP4 vector route is now wired
+for numerical qualification; the earlier Point and fixture receipts do not
+qualify this Q2 weight format.
+
 ## Use
 
 Build as described in the [build guide](../guides/BUILD.md). `LIE_MTP=ON` is the
@@ -34,19 +40,28 @@ build/release/synapse-lie-server \
   --model-id local-model --port 8000 --context 4096 --max-active 2
 ```
 
-The current Qwen integrated path uses seven draft tokens by default; the core
-maximum of 31 is an allocation limit, not the Qwen predictor length. The
-external predictor example below remains for models that store it separately.
+The provider selects the draft limit for its model. The core maximum of 31 is
+an allocation limit, not the Qwen predictor length. A model with a separate
+predictor uses `mtp.path` in its profile; `--mtp` remains the only CLI switch.
 
 ```sh
+cat > profiles/separate-mtp.yaml <<'YAML'
+version: 1
+id: separate-mtp
+model:
+  path: /models/target-00001-of-00004.gguf
+mtp:
+  enabled: true
+  path: /models/predictor.gguf
+YAML
 build/release/synapse-lie-server \
-  --model /models/target-00001-of-00004.gguf \
-  --model-mtp /models/predictor.gguf --mtp-draft-tokens 0 \
+  --config-dir . --profile separate-mtp --mtp \
   --model-id local-model --port 8000 --context 4096 --max-active 2
 ```
 
 Use ordinary Chat Completions or Responses requests; no MTP-specific HTTP request
-fields are needed. `--mtp-draft-tokens 0` selects the admitted provider's default.
+fields are needed. An omitted profile `mtp.draft_tokens` selects the admitted
+provider's default.
 The current Qwen binding admits 1–7 proposals. Other providers report their own
 limits; seven is not a core constant. The core bounds completed bursts at 32
 output tokens to keep reservations finite.
@@ -55,8 +70,7 @@ The same engine path is available without HTTP:
 
 ```sh
 build/release/synapse-lie-bench --suite core \
-  --model /models/target-00001-of-00004.gguf \
-  --model-mtp /models/predictor.gguf --mtp-draft-tokens 0 \
+  --config-dir . --profile separate-mtp --mtp \
   --prompt-file prompt.txt --context 4096 --chunk 2048 \
   --users 2 --tg 128 --repetitions 3 \
   --output mtp.jsonl --graphs mtp-graphs
@@ -143,7 +157,7 @@ RAM caching keeps its default 4 GiB budget. SSD remains explicit opt-in:
 ```sh
 build/release/synapse-lie-server \
   --model /models/target-00001-of-00004.gguf \
-  --model-mtp /models/predictor.gguf --mtp-draft-tokens 7 \
+  --config-dir . --profile separate-mtp --mtp \
   --port 8000 --context 4096 --max-active 2 \
   --kv-disk-dir /absolute/kv-mtp --kv-disk-space-mb 16384 \
   --kv-disk-staging-mb 4096

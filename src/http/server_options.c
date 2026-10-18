@@ -81,8 +81,7 @@ int lie_http_server_options_parse(int argc, char **argv,
       puts(
           "Usage: synapse-lie-server [--host IPv4] [--port N] "
           "[--management-host IPv4] [--management-port N]\n  [--model "
-          "FIRST-SHARD.gguf] [--mtp] [--mtp-draft-tokens N] [--model-mtp "
-          "PREDICTOR.gguf] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
+          "FIRST-SHARD.gguf] [--mtp] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
           "128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
@@ -143,7 +142,6 @@ int lie_http_server_options_parse(int argc, char **argv,
     if (!strcmp(key, "--mtp")) {
       if (embedded_mtp) return 2;
       embedded_mtp=true;
-      options.mtp_draft_tokens=LIE_QWEN_MTP_DEFAULT_DRAFT;
       continue;
     }
     if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
@@ -194,14 +192,6 @@ int lie_http_server_options_parse(int argc, char **argv,
       options.model_path = argv[++i];
     else if (!strcmp(key, "--model-vision"))
       options.vision_model_path = argv[++i];
-    else if (!strcmp(key, "--model-mtp"))
-      options.mtp_model_path = argv[++i];
-    else if (!strcmp(key, "--mtp-draft-tokens")) {
-      unsigned drafts;
-      if (!lie_cli_uint(argv[++i], 0, LIE_MTP_MAX_DRAFT, &drafts))
-        return 2;
-      options.mtp_draft_tokens = drafts;
-    }
     else if (!strcmp(key, "--model-id"))
       model_id = argv[++i];
     else if (!strcmp(key, "--context"))
@@ -279,7 +269,7 @@ int lie_http_server_options_parse(int argc, char **argv,
     fprintf(stderr, "Model configuration: %s\n", config_error);
     return 2;
   }
-  if (embedded_mtp) options.mtp_model_path=options.model_path;
+  if (embedded_mtp && !options.mtp_model_path) options.mtp_model_path=options.model_path;
   if(steering_seen&&(!steering.file||!options.model_path)){
     fputs("Directional steering requires --model and --dir-steering-file\n",stderr);return 2;
   }

@@ -21,7 +21,8 @@ static const uint32_t dense[] = {LIE_GGUF_Q8_0, LIE_GGUF_BF16, LIE_GGUF_F16,
 static const uint32_t embeddings[] = {
     LIE_GGUF_Q8_0, LIE_GGUF_Q6_K, LIE_GGUF_BF16, LIE_GGUF_F16, LIE_GGUF_F32};
 static const uint32_t experts[] = {LIE_GGUF_Q4_K, LIE_GGUF_Q5_K, LIE_GGUF_Q6_K,
-                                   LIE_GGUF_Q5_1, LIE_GGUF_Q8_0};
+                                   LIE_GGUF_Q5_1, LIE_GGUF_Q8_0,
+                                   LIE_GGUF_MXFP4};
 static const uint32_t f32_types[] = {LIE_GGUF_F32},
                       alpha_types[] = {LIE_GGUF_F32, LIE_GGUF_BF16,
                                        LIE_GGUF_Q8_0};
@@ -109,6 +110,7 @@ size_t lie_qwen_gguf_tensor_row_bytes(uint32_t type, uint64_t cols) {
   case LIE_GGUF_Q2_K:
   case LIE_GGUF_Q5_K:
   case LIE_GGUF_Q6_K:
+  case LIE_GGUF_MXFP4:
     break;
   default:
     return 0;

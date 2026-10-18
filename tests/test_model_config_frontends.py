@@ -176,7 +176,7 @@ def main(bench, server):
         embedded_server = resolved(server, [*common, "--mtp"])
         assert embedded_bench == embedded_server
         assert embedded_server["mtp_path"] == predictor
-        assert embedded_server["mtp_draft_tokens"] == 7
+        assert embedded_server["mtp_draft_tokens"] == 0
         (root / "profiles" / "embedded.yaml").write_text(
             "version: 1\nid: embedded\nmodel:\n  path: model.gguf\n"
             "mtp:\n  enabled: true\n",
@@ -187,20 +187,22 @@ def main(bench, server):
         configured_server = resolved(server, embedded_args)
         assert configured_bench == configured_server
         assert configured_server["mtp_path"] == predictor
-        assert configured_server["mtp_draft_tokens"] == 7
-        for spelling, expected in (("0", 0), ("00", 0), ("+0", 0), ("3", 3)):
-            common_mtp = [*common, "--model-mtp", predictor,
-                          "--mtp-draft-tokens", spelling]
-            from_bench = resolved(bench, ["--suite", "core", *common_mtp])
-            from_server = resolved(server, common_mtp)
-            assert from_bench == from_server
-            assert from_server["mtp_draft_tokens"] == expected
-            assert from_server["mtp_path"] == predictor
-        for spelling in ("-0", "999999"):
-            common_bad = [*common, "--model-mtp", predictor,
-                          "--mtp-draft-tokens", spelling]
-            assert run(bench, "--suite", "core", *common_bad).returncode == 2
-            assert run(server, *common_bad).returncode == 2
+        assert configured_server["mtp_draft_tokens"] == 0
+        (root / "predictor.gguf").write_bytes(b"fixture")
+        (root / "profiles" / "sidecar.yaml").write_text(
+            "version: 1\nid: sidecar\nmodel:\n  path: model.gguf\n"
+            "mtp:\n  enabled: true\n  path: predictor.gguf\n",
+            encoding="utf-8")
+        sidecar_args = ["--config-dir", str(root), "--profile", "sidecar",
+                        "--config-check", "--mtp"]
+        from_bench = resolved(bench, ["--suite", "core", *sidecar_args])
+        from_server = resolved(server, sidecar_args)
+        assert from_bench == from_server
+        assert from_server["mtp_path"] == str(root / "predictor.gguf")
+        assert from_server["mtp_draft_tokens"] == 0
+        for old in ("--model-mtp", "--mtp-draft-tokens"):
+            assert run(bench, "--suite", "core", *common, old, predictor).returncode == 2
+            assert run(server, *common, old, predictor).returncode == 2
 
         for spelling in ("0", "00", "+0"):
             disabled = [*common, "--kv-cache-ram-mb", spelling]

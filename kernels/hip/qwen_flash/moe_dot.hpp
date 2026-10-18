@@ -47,6 +47,8 @@ using ::lie::hip_dot::vec_dot_q4_K_q8_1;
 
 using ::lie::hip_dot::vec_dot_q5_K_q8_1;
 
+using ::lie::hip_dot::vec_dot_mxfp4_q8_1;
+
 using ::lie::hip_dot::iq2_ordered::vec_dot_iq2_xxs_q8_1;
 using ::lie::hip_dot::Q4MoeFragment;
 

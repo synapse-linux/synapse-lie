@@ -119,6 +119,9 @@ extern "C" bool lie_hip_qwen_moe_vector(const lie_qwen_moe_vector_shape *s, cons
         case QuantType::Q2_K:
             launch<QuantType::Q2_K>(*s, p, step, weights, up, input, ids, groups, out, stream);
             break;
+        case QuantType::MXFP4:
+            launch<QuantType::MXFP4>(*s, p, step, weights, up, input, ids, groups, out, stream);
+            break;
         }
     }
     return true;

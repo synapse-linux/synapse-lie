@@ -8,6 +8,11 @@ static bool gated_type(uint32_t t);
 lie_qwen_experts_route lie_qwen_experts_route_select(
     const lie_qwen_experts_request *r) {
     if (!r) return LIE_QWEN_EXPERTS_VECTOR;
+    /* MXFP4 appears in the Q2 predictor down projection. Its owned vector
+     * path is admitted for all row counts until a separately qualified tiled
+     * variant exists. Never feed it to the Q4/Q8-only tiled switch. */
+    if (r->weight.storage_type == LIE_GGUF_MXFP4)
+        return LIE_QWEN_EXPERTS_VECTOR;
     const bool tiled=lie_qwen_expert_matrix_rows(r->prefill,r->rows) &&
         lie_qwen_matrix_rows(r->prefill,r->tokens);
     if (tiled) return LIE_QWEN_EXPERTS_TILED;
@@ -86,6 +91,7 @@ static uint32_t block(uint32_t t) {
     switch (t) {
     case LIE_GGUF_Q5_1:
     case LIE_GGUF_Q8_0:
+    case LIE_GGUF_MXFP4:
         return 32;
     case LIE_GGUF_Q4_K:
     case LIE_GGUF_Q5_K:

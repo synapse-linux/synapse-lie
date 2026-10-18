@@ -105,6 +105,25 @@ int main() {
         require(ref::launches.size() == expected.size(), "fixed Q2 launch count");
         same(expected[0], ref::launches[0]);
         ++cases;
+        const lie_qwen_moe_vector_shape mxfp4{39, 640, 2560, 2, 10, 20,
+                                               false, false};
+        lie_qwen_moe_vector_plan mp{};
+        require(lie_qwen_moe_vector_plan_make(&mxfp4, &mp) &&
+                    mp.row_stride == 20 && mp.expert_stride == 51200 &&
+                    mp.count == 1 && mp.steps[0].operation == LIE_QWEN_MOE_VECTOR,
+                "MXFP4 predictor down projection did not select vector geometry");
+        const lie_qwen_experts_request mxfp4_prefill{{39, 640, 2560, 512},
+                                                       64, 10, 64, 640, true};
+        require(lie_qwen_experts_route_select(&mxfp4_prefill) ==
+                    LIE_QWEN_EXPERTS_VECTOR,
+                "MXFP4 predictor reached a Q4/Q8-only tiled path");
+        ref::launches.clear();
+        require(lie_hip_qwen_moe_vector(&mxfp4, a, nullptr, packed, i, nullptr,
+                                        o, nullptr) &&
+                    ref::launches.size() == 1 &&
+                    ref::launches[0].tag.type == 39,
+                "MXFP4 predictor did not reach its numerical kernel");
+        ++cases;
         for (uint32_t type : {7u, 8u, 10u, 12u, 13u, 16u})
             for (uint32_t k : {256u, 640u, 768u, 2560u})
                 for (uint32_t logical : {0u, 256u, 640u})

@@ -395,14 +395,14 @@ To request the DS4 server sampling profile explicitly, select
 `--temperature 1 --top-p 1 --top-k 0 --min-p 0.05 --seed 123`.
 Original-weight AR/exact-MTP qualification of the newly exposed filters is pending.
 
-MTP is integrated in the shared-core suite. Add an explicit compatible predictor
-and draft budget to separate runs (one cohort size per invocation):
+MTP is integrated in the shared-core suite. Put a separate compatible predictor
+in the model profile as `mtp.path`, then enable it with `--mtp` (one cohort size
+per invocation):
 
 ```sh
 for LIE_USERS in 1 2 4 6 8; do
-  "$LIE_BENCH" --model "$LIE_MODEL" --suite core \
-    --model-mtp /path/to/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf \
-    --mtp-draft-tokens 3 --prompt-file prompt.txt \
+  "$LIE_BENCH" --config-dir . --profile separate-mtp --suite core --mtp \
+    --prompt-file prompt.txt \
     --context 32768 --chunk 2048 --users "$LIE_USERS" \
     --tg 128 --warmups 1 --repetitions 3 --kv-cache-ram-mb 0 \
     --output "results/core-mtp-c$LIE_USERS.jsonl" || break
