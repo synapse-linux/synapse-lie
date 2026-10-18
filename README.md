@@ -415,7 +415,9 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   `--graphs`. The
   legacy `ds4-walk` alias retains its historical C1/natural-EOS contract;
   synthetic C1/C2 fixture results are not GPU performance evidence. Separate
-  shared-core sampling controls and optional live prefill progress remain
+  `--suite corpus-walk-core` walks physical IDs through the shared bench/server
+  core for matched AR/MTP checks; it has a distinct measurement contract.
+  Shared-core sampling controls and optional live prefill progress remain
   available. Its native
   [long-context recall preset](docs/guides/BENCHMARKS.md#long-context-recall-and-continuation)
   records exact retrieval and continuation results.

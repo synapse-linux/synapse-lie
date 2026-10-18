@@ -25,6 +25,40 @@ RUNNER=runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/run-bench.p
 
 
 class CoreBench(unittest.TestCase):
+    def test_core_corpus_walk_reuses_exact_prefix_for_ar_and_mtp(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-corpus-') as tmp:
+            source = Path(tmp) / 'tokens.json'
+            source.write_text(json.dumps([i % 200 for i in range(384)]))
+            outputs = []
+            for mode in ('ar', 'mtp'):
+                output = Path(tmp) / (mode + '.jsonl')
+                command = [BINARY, '--suite', 'corpus-walk-core', '--model', ':fixture:',
+                           '--tokens-file', str(source), '--output', str(output),
+                           '--ctx-start', '128', '--ctx-max', '384', '--step-incr', '128',
+                           '--ctx-alloc', '512', '--prefill-chunk', '128',
+                           '--gen-tokens', '16', '--ignore-eos',
+                           '--kv-cache-min-tokens', '128', '--warmups', '0',
+                           '--repetitions', '1']
+                if mode == 'mtp':
+                    command.append('--mtp')
+                result = subprocess.run(command, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                self.assertEqual(rows[0]['measurement_contract'], 'core-corpus-walk-v1')
+                self.assertEqual(rows[0]['mode'], mode)
+                points = [row for row in rows if row['event'] == 'walk_point']
+                self.assertEqual([(p['prompt_tokens'], p['cached_tokens'], p['prefill_tokens'])
+                                  for p in points], [(128, 0, 128), (256, 128, 128),
+                                                    (384, 256, 128)])
+                jobs = [row for row in rows if row['event'] == 'job']
+                self.assertEqual(len(jobs), 3)
+                self.assertTrue(all(job['output_tokens'] == 16 for job in jobs))
+                if mode == 'mtp':
+                    self.assertTrue(all(job['mtp_drafted_tokens'] > 0 for job in jobs))
+                self.assertEqual(rows[-1], {'event': 'complete', 'exit_code': 0})
+                outputs.append([job['output_ids'] for job in jobs])
+            self.assertEqual(outputs[0], outputs[1])
+
     def test_integrated_mtp_flag_uses_model_and_rejects_missing_predictor(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-integrated-mtp-') as tmp:
             source = Path(tmp) / 'tokens.json'

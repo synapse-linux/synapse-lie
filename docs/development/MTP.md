@@ -139,6 +139,29 @@ speed qualification remain open. DS4 Qwen source remains a read-only MIT
 reference; no project code was copied. Synthetic bench/HTTP contracts alone
 are not numerical qualification.
 
+The subsequent [shared-core corpus walk](../../evidence/refactor-e09-v-mtp-corpus-20261018/r3/)
+uses `synapse-lie-bench --suite corpus-walk-core` on the original Q2 model,
+the same physical 2K/4K/6K/8K prefixes, C1, chunk 2048 and TG128. Two AR and
+two MTP arms passed independent full-128-token ID parity at every frontier.
+The matched per-arm mean executor rates were:
+
+| Physical prefix | AR PP | MTP PP | AR TG | MTP TG |
+| ---: | ---: | ---: | ---: | ---: |
+| 2K | 1557.49 | 1488.72 | 27.96 | 22.67 |
+| 4K | 1429.84 | 1455.37 | 27.97 | 22.65 |
+| 6K | 1443.71 | 1453.08 | 28.01 | 21.33 |
+| 8K | 1457.13 | 1448.88 | 27.97 | 23.51 |
+
+The PP/TG rates are tokens/s under `core-corpus-walk-v1`, excluding prefix
+cache transfer and queue time. MTP decode is 16–24% slower here, so the exact
+serial verifier remains a correctness path, not a performance promotion. It
+executes two singleton target forwards even when the draft is rejected;
+batched two-row verification remains numerically divergent. An exact faster
+verification path still needs a separate numerical gate. The prior direct
+`corpus-walk-v2` historical/current AR ABBA evidence is retained under
+[r2](../../evidence/refactor-e09-v-mtp-corpus-20261018/r2/); those absolute
+rates use a different measurement contract and cannot be merged with this table.
+
 ## Use
 
 Build as described in the [build guide](../guides/BUILD.md). `LIE_MTP=ON` is the

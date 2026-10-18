@@ -2,6 +2,22 @@
 
 # Development progress
 
+## Phase E09.V: original Qwen Q2 core corpus walk — October 18, 2026
+
+`synapse-lie-bench --suite corpus-walk-core` now advances exact physical-ID
+prefixes through the shared C17 bench/server core. The default direct
+`corpus-walk-v2` remains the historical reference. A focused synthetic AR/MTP
+cache-frontier fixture and its ASan/UBSan run pass. On `.157`, four matched
+original-Q2 C1 2K/4K/6K/8K walks (AR/MTP/MTP/AR, chunk2048/TG128) passed
+independent review with 128/128 output IDs equal at every frontier. The
+[retained r3 evidence](../evidence/refactor-e09-v-mtp-corpus-20261018/r3/)
+includes strong closure and release; the external check found two empty owned
+and KFD scans. MTP decode remains 16–24% slower than AR by this shared-core
+contract, so no MTP speed promotion follows. This new timing contract must not
+be mixed with direct corpus-walk-v2 numbers. The prior direct historical/current
+AR ABBA walk at the same ID prefixes found no AR regression; its r2 evidence
+is retained beside r3.
+
 ## Phase E09.V: Qwen Q2 embedded MTP exact target repair — October 18, 2026
 
 The selected provider now verifies one Qwen Q2 draft with two scalar target

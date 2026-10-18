@@ -84,6 +84,30 @@ natural-EOS `ds4-walk-v1` contract. Its help and build identity declare that
 contract, and it refuses v2 before opening output or a model. It has not yet
 adopted v2's ignore-EOS contract; v1 output is not a matched v2 comparison.
 
+### Shared-core corpus walk
+
+`synapse-lie-bench --suite corpus-walk-core` runs an advancing physical-ID
+corpus through the same C17 core used by the server and `--suite core`. It is
+explicit because the default `corpus-walk-v2` remains the saved historical
+performance reference. The new suite currently accepts C1, a JSON integer
+array with `--tokens-file`, additive frontiers, one repetition, no warmup,
+greedy `--ignore-eos`, and RAM prefix caching. `--mtp` selects the admitted
+predictor on the same route. For example:
+
+```sh
+synapse-lie-bench --suite corpus-walk-core --model MODEL.gguf \
+  --tokens-file physical-ids.json --output results/core-corpus.jsonl \
+  --ctx-start 2048 --ctx-max 8192 --step-incr 2048 \
+  --ctx-alloc 133760 --prefill-chunk 2048 --gen-tokens 128 \
+  --kv-cache-ram-mb 8192 --ignore-eos --warmups 0 --repetitions 1
+```
+
+Each `walk_point` records the exact cached prefix, new physical tokens,
+executor-call PP/TG duration and rate. Capture/restore and queue time are
+outside those rates. Its `core-corpus-walk-v1` measurement contract is distinct
+from direct `corpus-walk-v2`; do not compare their absolute rates as matched
+measurements. Compare AR and MTP within the same suite and geometry.
+
 CPU synthetic fixtures validate parsing, physical prefix hashes, restoration,
 phase bounds and reactive batch dispatch. They are **not** model inference or
 GPU performance evidence. An original-weight run requires the coordinated GPU

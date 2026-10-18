@@ -345,7 +345,9 @@ int main(int argc,char **argv) {
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"score"))return score_main(argc,argv);
     extern int lie_core_bench_main(int,char **);
     extern int lie_state_bench_main(int,char **);
-    for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"core"))return lie_core_bench_main(argc,argv);
+    for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&
+        (!strcmp(argv[i+1],"core")||!strcmp(argv[i+1],"corpus-walk-core")))
+        return lie_core_bench_main(argc,argv);
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"state"))return lie_state_bench_main(argc,argv);
 #endif
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")){
