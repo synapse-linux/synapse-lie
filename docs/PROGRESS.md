@@ -2,6 +2,49 @@
 
 # Development progress
 
+## Qwen Q2 integrated MTP numerical gate — October 18, 2026
+
+The original Qwen Q2 GGUF embeds its predictor in layer 48. The selected
+MXFP4 wrapper correction is committed and the model loads with `--mtp`.
+The bounded 2K C1 runs r4, r5 (one proposal) and r7 (experimental two-row
+scalar HC) all first diverge at output index 13: AR token 26 versus MTP
+token 185527. R7's candidate had no numerical benefit and was reverted.
+The r6 fresh-prefix run gave 16 identical AR/MTP outputs from one newly
+prefilled session, but its reviewer exited 1 on an invalid assumption that
+fresh prefill reproduces earlier sequential decode; both the frozen failure
+and an offline same-session rereview are retained. There is no 8K MTP
+qualification or Q2 MTP performance promotion.
+
+R7 plan SHA256 `aa36bd46897a65c3cf6ccdc03fc01ad2ca9fa57d99928b292470d6b10cf32fd1`
+and binary SHA256 `44af12af067bc904812c3d09ce3df29c6ed0c0a2337a95b064e0bc96876a5f18`
+bind its negative experiment. The runner/review exited 0 with 21 verified
+artifacts; strong closure SHA256
+`be46864062f1c75b4038ef2d382b14119d7f9001868e96c696f12cda7f3917cc`,
+five-FD release SHA256
+`40aee088c118646af75c3434e2474dce2161ad4b939a0ecba44658b99dcb9f91`.
+The external checker exited 0 with two empty owned/KFD scans and unchanged
+model metadata. Evidence is under
+`evidence/refactor-e09-v-mtp-20261018/r5/`,
+`evidence/refactor-e09-v-mtp-20261018/r6/` and
+`evidence/refactor-e09-v-mtp-20261018/r7/`.
+R8 traced an accepted draft 192537 immediately before the original mismatch:
+MTP selected 185527 while AR and the MTP predictor selected 26. R9 forced
+rejection of all drafts; zero were accepted, but output still diverged from AR
+at index 6 after three rejected speculative cycles. Both runs completed their
+diagnostic review, 21 hash checks, strong closure and five-FD release. R8
+strong/release SHA256 are `8e56a53a9fd0533c943d89ab88e6803b5870bc1c48a6559891412a95f9e83849` /
+`847832bb66f04fd99dfea37a0a9354789fef77c7046df66d4af7232d86dec2ab`;
+r9 strong/release SHA256 are `417d6d004408251e09dae2ab1b605355286a4f67ebd80c08f3183bccfa196e47` /
+`f1845073652c1fb1665c408ade513675c39912f46585e41eb37604d422db746d`.
+The external check on r9 found no owned process or KFD client and all five
+locks free. Trace and force-reject code was removed afterward; its timings
+cannot establish a speedup. The acceptance-only branch is insufficient to
+explain the defect. The next numerical gate is a same-prefix state comparison
+across a rejected verifier, followed by exact restore/replay if needed.
+The DS4 Qwen3.8 MTP cycle was inspected read-only as MIT reference. The user
+authorized copying needed MIT portions with attribution; no DS4 source has
+yet been copied or modified. No 8K MTP performance claim is available.
+
 ## October 18 — integrated Qwen MTP admission
 
 The Qwen Q2 GGUF on `.157` declares one `nextn` predictor layer and contains

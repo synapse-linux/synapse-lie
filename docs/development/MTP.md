@@ -19,15 +19,53 @@ remain open; these results do not qualify MTP at 1M.
 [Joint configuration](../guides/USAGE.md#mtp-with-images) uses the same core,
 reactive output flow and RAM/SSD state.
 
-The October 18 original Qwen Q2 integrated-predictor checks have not produced
-an MTP performance result. The first stopped during model readiness on the
-MXFP4 expert-down tensor in layer 48. A later run loaded the predictor but
-the selected provider wrapper rejected type 39 before the owned HIP vector
-kernel launched. The selected wrapper now admits MXFP4 to that existing
-kernel. Its GPU numerical and performance qualification remains open. The
-DS4 implementation was inspected as a read-only MIT format reference; no DS4
-project files or code were copied into LIE. The earlier Point and fixture
-receipts do not qualify this Q2 weight format.
+The October 18 original Qwen Q2 integrated-predictor checks load and execute
+the embedded layer-48 predictor after the selected wrapper was taught to
+admit MXFP4 expert-down rows to the existing owned HIP vector kernel.
+`--mtp` still fails numerical qualification: the repeated original 2K C1
+AR/MTP comparison first differs at output index 13 (AR token 26, MTP token
+185527). Limiting the predictor to one proposal did not remove the mismatch.
+A fresh session prefilling the original 2K IDs plus the first 13 AR outputs
+produced 16 identical AR/MTP outputs, but cannot establish equivalence with
+the earlier decode history: that fresh AR run itself differs from the original
+AR continuation at its third output. Its frozen reviewer correctly exited 1
+because the reviewer assumed those two histories were interchangeable; the
+same-session comparison is retained separately.
+
+A two-row scalar HC gate/mix experiment compiled and ran on the original Q2
+model, but reproduced the same first mismatch. It was reverted rather than
+promoted. The experiments are recorded in local
+[r5](../../evidence/refactor-e09-v-mtp-20261018/r5/),
+[r6](../../evidence/refactor-e09-v-mtp-20261018/r6/) and
+[r7](../../evidence/refactor-e09-v-mtp-20261018/r7/) evidence. R7's independent
+diagnostic review passed, all 21 artifacts hash-verified and the GPU window
+strongly closed; its review is not a parity pass. No Q2 MTP quality or speed
+claim follows from these timings. The earlier Point and fixture receipts do
+not qualify this Q2 weight format.
+
+The opt-in r8 cycle trace shows that the first divergent continuation follows
+an accepted draft: after accepting token 192537, MTP selected token 185527
+where AR selected 26. The predictor proposed 26 at that point, so the trace
+alone did not identify whether target verification or retained state was wrong.
+The bounded r9 diagnostic forced rejection of every proposal. It accepted zero
+drafts, yet AR/MTP output first diverged at index 6 after three rejected
+speculative cycles and a return to ordinary decode. Thus repairing only the
+accepted-draft branch cannot establish parity. R8 and r9 each completed their
+diagnostic review, verified 21 artifacts, strongly closed and released the five
+original FDs; neither used a quality or performance gate. The temporary trace
+and forced-rejection code was removed from the source after r9. Evidence is in
+[r8](../../evidence/refactor-e09-v-mtp-20261018/r8/) and
+[r9](../../evidence/refactor-e09-v-mtp-20261018/r9/).
+
+DS4's Qwen3.8 cycle provides a useful MIT reference for target verification,
+recurrent-state snapshots and rejected-draft restoration. The source was read
+without modifying DS4. The user authorized copying necessary MIT portions
+into LIE with provenance; no DS4 code has yet been copied. The next change
+must first compare the same-prefix target frontier before and after a rejected
+two-row verifier, including recurrent convolution, GDN, PLE/ngram and attention
+state. A DS4-style exact restore/replay path may then be adapted with the
+original copyright/license notice. It must pass original-model 2K AR/MTP
+parity before any 8K performance claim or promotion.
 
 ## Use
 
