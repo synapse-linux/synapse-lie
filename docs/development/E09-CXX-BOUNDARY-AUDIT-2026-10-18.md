@@ -45,6 +45,14 @@ change removes parallel C++ policy fields without changing provider-call or
 copy order. Linked product verification is recorded separately in the
 [E09.1h receipt](validation/refactor-e09-1h-host-config-2026-10-18.json).
 
+The [E09.1i owner receipt](validation/refactor-e09-1i-owner-thread-2026-10-18.json)
+removes the bridge's separate `std::thread::id`. The existing C17 model root
+is initialized by the same `Runtime` constructor and already owns a
+`pthread_t`; its read-only check now serves ordinary calls and Vision prompt
+retirement. The bridge retains the prior error string and observer cleanup
+exception. This consolidates owner identity but does not transfer numerical
+session/KV storage from Gufo.
+
 The source tree still contains four non-HIP `.cpp` translation units:
 `gufo.cpp`, `gufo_device.cpp`, `gufo_reference_bench.cpp` and
 `grammar_xgrammar.cpp`. The other twelve `.cpp` translation units in `src`

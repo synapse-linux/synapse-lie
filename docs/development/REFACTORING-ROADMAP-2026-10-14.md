@@ -204,6 +204,10 @@ source/host slice is not original-model acceptance.
       chunk override and prefill scope into the same C17 sequence control;
       preserve provider numerical/state-copy order; see the
       [host/product receipt](validation/refactor-e09-1h-host-config-2026-10-18.json).
+    - [x] Remove the Qwen bridge's duplicate C++ creator-thread identity;
+      ordinary calls and Vision prompt retirement now consult the existing
+      C17 model root. See the
+      [owner-thread receipt](validation/refactor-e09-1i-owner-thread-2026-10-18.json).
     - [ ] Consolidate the remaining provider-borrowed session/KV transition
       facts with the common outer sequence owner; prove bench/server use one
       C17 admission and publication path before closing E09.1.

@@ -9,7 +9,7 @@ static lie_status refuse(lie_error *error, lie_status code, const char *text) {
 }
 static lie_status check(lie_model_root *root,lie_error *error) {
     if(!root||!root->initialized)return refuse(error,LIE_INVALID,"Missing model root");
-    if(!pthread_equal(root->owner,pthread_self()))
+    if(!lie_model_root_on_owner_thread(root))
         return refuse(error,LIE_WRONG_OWNER,"Model root belongs to another owner");
     if(root->closing)return refuse(error,LIE_INVALID,"Model root close reentry");
     return LIE_OK;
@@ -46,6 +46,9 @@ lie_status lie_model_root_release(lie_model_root *root,lie_error *error) {
 size_t lie_model_root_loans(const lie_model_root *root) {
     return root&&root->initialized?root->loans:0;
 }
+bool lie_model_root_on_owner_thread(const lie_model_root *root) {
+    return root&&root->initialized&&pthread_equal(root->owner,pthread_self());
+}
 lie_status lie_model_root_begin_load(lie_model_root *root,lie_error *error) {
     lie_status status=check(root,error);if(status!=LIE_OK)return status;
     if(root->complete||root->loading||root->loans||root->failed)
@@ -74,7 +77,7 @@ lie_status lie_model_root_set_failed(lie_model_root *root, bool failed,
     lie_error *error) {
     if (!root || !root->initialized)
         return refuse(error, LIE_INVALID, "Missing model root");
-    if (!pthread_equal(root->owner, pthread_self()))
+    if (!lie_model_root_on_owner_thread(root))
         return refuse(error, LIE_WRONG_OWNER, "Model root belongs to another owner");
     if (root->complete)
         return refuse(error, LIE_INVALID, "Model root already closed");

@@ -52,7 +52,6 @@
 #include <optional>
 #include <cmath>
 #include <stdexcept>
-#include <thread>
 #include <vector>
 #ifdef LIE_GUFO_STATE_ACCESS
 #include "gufo-state/access.hpp"
@@ -108,7 +107,6 @@ struct Runtime {
 #if LIE_C17_QWEN_TOKENIZER
     lie_qwen_tokenizer *tokenizer{};
 #endif
-    std::thread::id owner{std::this_thread::get_id()};
     std::uint32_t chunk{}, width{1}, drafts{};
     uint8_t state_quant{};
     bool vision_admitted{false};
@@ -379,7 +377,7 @@ lie_status owner(const std::shared_ptr<Runtime> &r, lie_error *e, bool closing =
     if(lie_gufo::sampling_observer_callback||lie_gufo::activation_observer_callback)
         return error(e,LIE_INVALID,"executor reentry from diagnostic observer");
 #endif
-    if (r->owner != std::this_thread::get_id()) return error(e, LIE_WRONG_OWNER, "device worker ownership violation");
+    if (!lie_model_root_on_owner_thread(&r->root)) return error(e, LIE_WRONG_OWNER, "device worker ownership violation");
     if (lie_model_root_failed(&r->root) && !closing) return error(e, LIE_BACKEND_FAILED, "model is poisoned; no retry permitted");
     return LIE_OK;
 }
@@ -1984,7 +1982,7 @@ extern "C" lie_status lie_vision_prompt_close(lie_vision_prompt **p,lie_error *e
      * its prompt on the model owner thread; refusing that cleanup would orphan
      * the opaque handle after the core has retired the request. Keep the ABI's
      * owner-thread rule, but do not treat destruction as executor reentry. */
-    if((*p)->runtime->owner!=std::this_thread::get_id())
+    if(!lie_model_root_on_owner_thread(&(*p)->runtime->root))
         return error(e,LIE_WRONG_OWNER,"device worker ownership violation");
     auto status=lie_model_root_release(&(*p)->runtime->root,e);if(status!=LIE_OK)return status;
     delete *p;*p=nullptr;return LIE_OK;

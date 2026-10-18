@@ -68,5 +68,6 @@
     "provider_session_retirement": "open",
     "original_model_or_gpu_benchmark": "not run",
     "phase_e_complete": false
-  }
+  },
+  "artifact_note": "The E09.1h bench/server digests are historical build checkpoints. The local product paths were subsequently relinked for E09.1i; current file digests are in that later receipt."
 }

@@ -27,6 +27,9 @@ lie_status lie_model_root_init(lie_model_root *, lie_model_root_close, void *,
 lie_status lie_model_root_acquire(lie_model_root *, lie_error *);
 lie_status lie_model_root_release(lie_model_root *, lie_error *);
 size_t lie_model_root_loans(const lie_model_root *);
+/* Read-only creator-thread check for provider bridges. It does not imply
+ * that load or inference is admitted. */
+bool lie_model_root_on_owner_thread(const lie_model_root *);
 /* Atomically reserve the public model loan and poison it before a model
  * constructor can publish partial resources. Complete only after all admitted
  * files and resources are sealed. On any early exit, abort retains the loan

@@ -27,6 +27,7 @@ static lie_status close_model(void *raw,lie_error *error) {
 static void *wrong_owner(void *raw) {
     lie_model_root *root=raw;
     lie_error error={0};
+    assert(!lie_model_root_on_owner_thread(root));
     assert(lie_model_root_acquire(root,&error)==LIE_WRONG_OWNER);
     assert(lie_model_root_release(root,&error)==LIE_WRONG_OWNER);
     assert(lie_model_root_set_failed(root,true,&error)==LIE_WRONG_OWNER);
@@ -37,7 +38,10 @@ static void *wrong_owner(void *raw) {
 }
 int main(void) {
     lie_model_root root={0};fixture f={.root=&root,.mark_failure_in_callback=true};lie_error error={0};
+    assert(!lie_model_root_on_owner_thread(NULL));
+    assert(!lie_model_root_on_owner_thread(&root));
     assert(lie_model_root_init(&root,close_model,&f,&error)==LIE_OK);
+    assert(lie_model_root_on_owner_thread(&root));
     assert(!lie_model_root_failed(&root));
     assert(lie_model_root_set_failed(&root,true,&error)==LIE_OK);
     assert(lie_model_root_failed(&root));

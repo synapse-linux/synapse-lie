@@ -2,6 +2,17 @@
 
 # Development progress
 
+## October 18 — E09.1 Qwen creator-thread identity
+
+The transitional Qwen bridge no longer stores a duplicate C++ thread ID.
+Ordinary provider calls and Vision prompt retirement consult the creator
+thread already held by the C17 model root, retaining the same error and
+observer-cleanup behavior. Focused normal and ASan/UBSan cross-thread tests
+pass; selected and format-only Qwen bench/server products relink with GPU
+visibility masked. The [owner receipt](development/validation/refactor-e09-1i-owner-thread-2026-10-18.json)
+records the exact source and checks. Provider Session/KV ownership, model
+parity and phase E remain open; no GPU inference or benchmark was run.
+
 ## October 18 — E09.1 Qwen host configuration in C17
 
 The Qwen bridge's EOS choice, terminal-token slot, prefill chunk override and
