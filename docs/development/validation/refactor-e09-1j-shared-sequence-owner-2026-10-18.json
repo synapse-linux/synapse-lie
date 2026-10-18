@@ -1,0 +1,51 @@
+{
+  "schema": "lie.refactor.e09.shared-sequence-owner.v1",
+  "date": "2026-10-18",
+  "block": "E09.1 host boundary",
+  "scope": "Audit the reached bench/server Qwen path after E09.1a-i: one C17 outer sequence owner, with provider Session and numerical KV storage borrowed behind the executor ABI.",
+  "source_checkpoint_commit": "f4172bca",
+  "source_sha256": {
+    "tools/core-bench.c": "2ddeb865ec4f4877fc3d94990abae9f595b73a3b12c67b8c80b0f4d09830e72c",
+    "src/server.c": "34f4a5777629d70751cb3ade1934d3c1449b82a71ff58cb007d65530de63cefd",
+    "src/http/request_admission.c": "73e57cce5d326227866c6586b455c0731877f42280427127bdb0352b5556b859",
+    "src/core_resident.c": "1edb5bcd54dfbdc30c2f6413e8a7814ebbdcaf1d0ab15c469599a914145410a8",
+    "src/core_prefill_execute.c": "5aacd60a9a7cbba5897eec223cd0b482243e0257abd2732480b277c7e45ffd4e",
+    "src/core_decode.c": "0b1e845124815abc1a4d231d820784d9a592eed2a16b872e5384e88d533aeea2",
+    "src/core_decode_dispatch.c": "55a776ed951e9aae7f57141052fbb979c45c077914217421d2c01c5d3b611eb3",
+    "src/core_decode_validate.c": "ce31081e7896900e20382eeeab9a9ab4ad95df798f74e332ef6c75f58c2d0977",
+    "src/core_decode_publish.c": "3ae800b77620ddb3255b74e5c8bf80fdf0fff24b5da40966501ce04b21584588",
+    "src/core_retirement.c": "3a5e66e134b44d072c42e463e2b0560e0b0489d3047187b993a88d4477766723",
+    "src/inference.c": "3820dabd2065e2d3835b0ca6daf7ff381e8ba68dbb2df5e4d575bb02ffa26faf",
+    "src/sequence_policy.c": "b0231ea2e95032b6ffe0f1c5f85cc8d32ae75f0ac85a5b702699da4ae9b05049",
+    "adapters/gufo.cpp": "70fc107653054c7b3f793d27b18412765c2d8b53432fc02c975b04d16e889458"
+  },
+  "ownership": {
+    "client_entry": "Core bench uses lie_core_create_prefill and lie_core_submit_steering; HTTP uses the same core through request_admission and server's lie_core_create_prefill.",
+    "outer_session": "core_resident owns idle and attached handles, complete-prefix reuse, capacity eviction and close retry; core_retirement retains failed-close handles and borrowed storage.",
+    "prefill": "core_prefill_execute owns the worker call, completed frontier, timing and cache capture; the provider reads Session facts and performs numerical Sync after C17 sequence_policy admission.",
+    "decode": "core_decode and inference own row selection, credit reservation, batch dispatch, validation and publication; the provider borrows Session facts, runs numerical forward and confirms the returned frontier through C17 sequence_policy.",
+    "provider_boundary": "Gufo Session still owns device KV allocation, sampler history and numerical forward. No second outer job/session registry or output publication path was found in the reached adapter. Its storage cannot be retired by this host audit."
+  },
+  "checks": [
+    {
+      "command": "ctest --test-dir build/ref-e09h-selected-product-20261018 --output-on-failure -R '^(resident-probe-consumer|core-resident-sessions|core-prefill-kvc-runtime|core-prefix-cache|core-model-root-loans)$'",
+      "exit_code": 0,
+      "passed": "5/5"
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e09-sequence-control-asan-20261018 --output-on-failure -R '^(core-resident-sessions|core-prefill-kvc-runtime|core-prefix-cache)$'",
+      "exit_code": 0,
+      "passed": "3/3",
+      "note": "LeakSanitizer disabled due to existing ptrace harness limitation; ASan and UBSan remained active."
+    }
+  ],
+  "artifact_note": "The source hashes describe commit f4172bca before E09.2 edited adapters/gufo.cpp and src/sequence_policy.c. They were rechecked with git show f4172bca:path. E09.2 records the current source hashes and linked product digests.",
+  "verdict": {
+    "e09_1_outer_host_owner": "closed",
+    "provider_session_or_device_kv_retired": false,
+    "mtp_session_integration": "E09.2 open",
+    "vision": "E10 open",
+    "original_model_or_gpu_test": "not run",
+    "phase_e_complete": false
+  }
+}

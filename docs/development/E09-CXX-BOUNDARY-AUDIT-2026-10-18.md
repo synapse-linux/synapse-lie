@@ -53,6 +53,22 @@ retirement. The bridge retains the prior error string and observer cleanup
 exception. This consolidates owner identity but does not transfer numerical
 session/KV storage from Gufo.
 
+The [E09.1j host-owner receipt](validation/refactor-e09-1j-shared-sequence-owner-2026-10-18.json)
+maps bench and HTTP through the same C17 core, including resident handle
+retention, KV policy, prefill/decode reservation and output publication. The
+adapter contributes borrowed provider frontier facts and numerical work; it
+does not own a second outer job registry. E09.1 is closed only for this host
+ownership boundary. E09.2 MTP integration, E09.V linked/model acceptance and
+provider Session/device KV retirement remain open.
+
+The [E09.2 host receipt](validation/refactor-e09-2-mtp-host-2026-10-18.json)
+maps C17 speculative prepare, round order, target verify, rollback and host
+commit to `qwen_session_control.c`; the common core owns output credit and
+cancellation. The adapter now also asks C17 to validate cumulative MTP
+counter monotonicity before publishing deltas. Proposal sampling and HIP
+forward remain typed provider leaves. E09.2 is closed in host scope; E09.V
+and original-model parity remain open.
+
 The source tree still contains four non-HIP `.cpp` translation units:
 `gufo.cpp`, `gufo_device.cpp`, `gufo_reference_bench.cpp` and
 `grammar_xgrammar.cpp`. The other twelve `.cpp` translation units in `src`
@@ -66,12 +82,9 @@ kernel task, not a C17 control refactor.
 
 Next serial boundaries:
 
-1. Prove one C17 sequence/decode/KV transition owner. Both E09.1 cache-OFF
-   source/product gates are checked independently.
-2. Complete the E09.2 MTP session integration without changing proposal,
-   commit or rollback algorithms. Use E09.V and E11 for linked/model acceptance
-   before provider retirement.
-3. Handle Vision host ownership in E10. HIP image/attention math remains a
+1. Complete E09.V linked/model acceptance of the reached Qwen session paths;
+   retain the provider Session until original-model E11 checks pass.
+2. Handle Vision host ownership in E10. HIP image/attention math remains a
    numerical port, not part of the C17 host-policy extraction.
 
 Do not claim that all C++ can disappear before E12: the opt-in Gufo adapter

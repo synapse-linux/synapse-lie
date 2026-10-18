@@ -83,7 +83,7 @@ changes and is not causal performance evidence for D.
 | E06 | **No** | Source/host work is recorded; original-model acceptance waits for E11. |
 | E07 | **No** | Source/host V1–V4 are recorded; model dispatch and numerical acceptance wait for E11. |
 | E08 | **No** | E08.1/E08.2/E08.V host checks are recorded; original-model/device acceptance waits for E11. |
-| E09 | **No — E09.1 active** | Both cache-OFF source/product pairs now link; sequence/decode/KV ownership remains. E09.2 checks MTP session integration, not its E06 algorithm. |
+| E09 | **No — E09.V next** | E09.1 and E09.2 host boundaries are evidenced; provider Session/device KV retirement and original-model acceptance remain. |
 | E10 | **No** | Vision preparation, restore and fault acceptance remain. |
 | E11 | **No** | Coordinated original-model acceptance remains. |
 | E12 | **No** | Qualified provider retirement and product/contracts receipt remain. |
@@ -95,8 +95,8 @@ boundary complete. Phase F remains deferred by the owner.
 
 **Current handoff (2026-10-18):** E08.V is closed within its linked host scope
 ([receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json)). E09.1
-is the only active block. E08's original-model/device acceptance and the E08
-parent remain open. The E09.1 C17 live-frontier, pre-inference setup,
+and E09.2 have closed host receipts; E09.V is next. E08's original-model/device
+acceptance and the E08 parent remain open. The E09.1 C17 live-frontier, pre-inference setup,
 generation-range and remaining host-admission extractions have host receipts;
 both cache-OFF products now link and the selected source contract is enabled
 and passing. The [C++ boundary audit](E09-CXX-BOUNDARY-AUDIT-2026-10-18.md)
@@ -116,8 +116,9 @@ source/host slice is not original-model acceptance.
 | E08.1c | Closed | Host lifecycle tests in both Qwen profiles and under ASan/UBSan. |
 | E08.2 | Closed in host scope | Close retry and synthetic device-drain failure policy. |
 | E08.V | Closed in host scope | Four linked bench/server profile pairs and host lifecycle receipt; provider Model retirement remains gated. |
-| E09.1 | Active | C17 sequence-control flags and EOS/prefill host configuration extracted from the C++ bridge; complete the shared sequence/decode/KV owner. Both cache-OFF source/product pairs have focused receipts. |
-| E09.2–E12 | Open | Separate session, Vision, model acceptance and retirement gates below. |
+| E09.1 | Closed in outer-host scope | C17 owns shared bench/server sequence admission, prefill/decode publication, resident KV policy and close retry. Provider Session/device KV storage remains for E09.V/E11/E12. Both cache-OFF source/product pairs have focused receipts. |
+| E09.2 | Closed in host scope | C17 owns MTP session prepare/verify/rollback/commit order and outer credit/cancellation; provider sampler/proposals/device leaves remain. |
+| E09.V–E12 | Open | Linked/model session, Vision, acceptance and retirement gates below. |
 | E13 | Open | Historical matched Q2 2/4/6/8K PP/TG only after implementation gates close. |
 | F | Deferred | Owner deferred it until E is complete. |
 
@@ -178,9 +179,9 @@ source/host slice is not original-model acceptance.
     lifecycle tests. Keep synthetic and real-device evidence distinct.
   - [x] Record commands, exits, product identities and uncovered device paths
     in the E08.V receipt. E08 parent acceptance is deferred to E11.
-- [ ] **E09.1 — active:** prove one shared sequence/decode/KV transition owner;
+- [x] **E09.1 — closed in outer-host scope:** prove one shared sequence/decode/KV transition owner;
   both cache-OFF comparison paths now build and link.
-  - [ ] Verify one shared outer sequence owner across bench/server and the
+  - [x] Verify one shared outer sequence owner across bench/server and the
     C17 isolated/batched decode admission and KV-use boundary.
     - [x] Move plain-AR live-reuse admission and physical-frontier comparison
       from the Qwen C++ adapter to C17 policy, preserving the adapter's
@@ -208,18 +209,23 @@ source/host slice is not original-model acceptance.
       ordinary calls and Vision prompt retirement now consult the existing
       C17 model root. See the
       [owner-thread receipt](validation/refactor-e09-1i-owner-thread-2026-10-18.json).
-    - [ ] Consolidate the remaining provider-borrowed session/KV transition
-      facts with the common outer sequence owner; prove bench/server use one
-      C17 admission and publication path before closing E09.1.
+    - [x] Audit the provider-borrowed frontier facts against the common outer
+      owner: bench/server use one C17 admission, resident, decode and
+      publication path. The
+      [host-owner receipt](validation/refactor-e09-1j-shared-sequence-owner-2026-10-18.json)
+      includes focused normal/sanitizer checks. Provider Session/device KV
+      storage is retained for E09.V/E11/E12.
   - [x] Repair selected optimized exact-edit composition; re-enable and pass
     `qwen-q2-optimized-cache-off-source-contract`, and link cache-OFF
     bench/server products. See the [source/product receipt](validation/refactor-e09-1f-optimized-cache-off-2026-10-18.json).
   - [x] Repair format-only product access to `Model::device_`; link both
     cache-OFF bench/server products and record the
     [GPU-masked product receipt](validation/refactor-e09-1e-format-cache-off-2026-10-18.json).
-- [ ] E09.2: one shared outer sequence and C17 isolated/batched decode, KV,
+- [x] E09.2: one shared outer sequence and C17 isolated/batched decode, KV,
   sampler and **MTP session integration** (commit, rollback, cancellation and
-  partial mutation). The E06 draft/proposal algorithm stays unchanged.
+  partial mutation). The E06 draft/proposal algorithm stays unchanged; the
+  [host receipt](validation/refactor-e09-2-mtp-host-2026-10-18.json) records
+  the C17 ownership and linked tests. Original-model parity remains E09.V/E11.
 - [ ] E09.V: normal/sanitizer and linked lifecycle checks, then E09 receipt;
   retire provider `Session` only after the reached path is proved.
 - [ ] E10.1: original-image preparation and encoder ownership through the
@@ -238,7 +244,7 @@ source/host slice is not original-model acceptance.
 **Completion accounting:** E01–E05 are checked; E06 and E07 have completed
 source/host blocks but their parent acceptance remains open in E11. E08–E13
 have no completed parent gate. E08.1a–c, E08.2 and E08.V are checked within
-their host scope; the next unchecked deliverable is E09.1. Do not count a mapped or
+their host scope; E09.1 and E09.2 are checked in host scope and E09.V is next. Do not count a mapped or
 compiled path as a closed model gate. Each checkbox needs its own receipt or an explicit pointer to the
 receipt that proves it; a failed check stays unchecked with its exit retained.
 
@@ -279,7 +285,7 @@ An open parent remains open while any child or acceptance gate is open.
 
 **Current position:** E01–E05 are closed. E06/E07 source and host blocks are
 closed, while their original-model acceptance is open in E11. E08.1a–c,
-E08.2 and E08.V are closed within their stated host scope; E09.1 is active.
+E08.2, E08.V, E09.1 and E09.2 are closed within their stated host scope; E09.V is next.
 The E08 parent and E09–E13 parents remain open. The historical benchmark belongs to
 E13, after the implementation gates. The user handles the merge into
 `develop`; this branch does not merge itself.

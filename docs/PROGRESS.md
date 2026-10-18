@@ -2,6 +2,30 @@
 
 # Development progress
 
+## October 18 — E09.2 C17 MTP session integration
+
+The common C17 core retains speculative output credit, cancellation and
+publication. The existing C17 Qwen session controller orders preparation,
+target verification, rollback, host commit and partial-mutation failure;
+the adapter retains proposal sampling and device calls. The remaining C++
+counter-regression decision now uses a C17 monotonicity check without changing
+post-cancellation timing or the failure message. Focused normal and ASan/UBSan
+checks pass, and selected/format-only bench/server products relink with GPU
+visibility masked. The [host receipt](development/validation/refactor-e09-2-mtp-host-2026-10-18.json)
+closes E09.2 only in host scope. E09.V original-model/session acceptance,
+Vision and provider retirement remain open; no GPU inference was run.
+
+## October 18 — E09.1 shared outer sequence owner
+
+The reached core bench and HTTP paths use the same C17 core for session
+admission, resident KV retention, prefill/decode credit and result publication.
+The Qwen adapter lends completed Session frontier facts to C17 validation and
+keeps the numerical Session and device KV storage. Five focused normal checks
+and three ASan/UBSan core checks pass. The
+[host-owner receipt](development/validation/refactor-e09-1j-shared-sequence-owner-2026-10-18.json)
+closes E09.1's outer-host boundary only. MTP session integration, Vision,
+provider retirement and original-model GPU acceptance remain open.
+
 ## October 18 — E09.1 Qwen creator-thread identity
 
 The transitional Qwen bridge no longer stores a duplicate C++ thread ID.

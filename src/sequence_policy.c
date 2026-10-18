@@ -108,6 +108,17 @@ lie_status lie_sequence_check_decode(const lie_sequence_frontier *s,
         return refuse(e,LIE_BACKEND_FAILED,"invalid_decode_frontier");
     return LIE_OK;
 }
+lie_status lie_sequence_mtp_counter_delta(uint64_t before_drafted,
+    uint64_t before_accepted,uint64_t after_drafted,uint64_t after_accepted,
+    uint64_t *drafted_delta,uint64_t *accepted_delta,lie_error *e) {
+    if(!drafted_delta||!accepted_delta)
+        return refuse(e,LIE_INVALID,"invalid MTP counter destination");
+    if(after_drafted<before_drafted||after_accepted<before_accepted)
+        return refuse(e,LIE_BACKEND_FAILED,"MTP counters went backwards");
+    *drafted_delta=after_drafted-before_drafted;
+    *accepted_delta=after_accepted-before_accepted;
+    return LIE_OK;
+}
 void lie_sequence_control_complete_decode(lie_sequence_control *s,bool stopped) {
     s->stopped=stopped;
     s->forced_token=-1;

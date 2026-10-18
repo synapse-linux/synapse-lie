@@ -1,0 +1,56 @@
+{
+  "schema": "lie.refactor.e09.mtp-session-host.v1",
+  "date": "2026-10-18",
+  "block": "E09.2 host boundary",
+  "scope": "C17 outer-core MTP row credit/cancellation/publication and Qwen session prepare, verify, rollback, commit and partial-mutation order. The adapter now borrows cumulative provider counters and uses C17 to validate and compute their deltas. No proposal, sampler or numerical algorithm changes.",
+  "source_sha256": {
+    "include/lie/sequence_policy.h": "4f00ec87e66cbf2efb285441cb6ed16ee820f64c10e138bd3209a821cc12d830",
+    "src/sequence_policy.c": "773c8c0ffca8401c3a57a3aa60d12296571a7dc2037d8e97f86ad211646b7119",
+    "adapters/gufo.cpp": "3c22108fbca55f40514f3917ae5d9d99142f25d78c15460d4d82f399a343522b",
+    "tests/test_sequence_policy.c": "ca947a9624d16fe4396fbbdeed2bda0905bda932df49238c0c7fd510b52884d8",
+    "src/models/qwen_session_control.c": "55956bc34c2b64bf5be638110947b13623baa7ff721b8023e4992205be0e7b55",
+    "include/lie/qwen_session_control.h": "d511e3f0888d56cfe471acd43b620cc2109a75151200bc719a95fc91096be939",
+    "src/inference.c": "3820dabd2065e2d3835b0ca6daf7ff381e8ba68dbb2df5e4d575bb02ffa26faf",
+    "src/core_decode_dispatch.c": "55a776ed951e9aae7f57141052fbb979c45c077914217421d2c01c5d3b611eb3",
+    "src/core_decode_publish.c": "3ae800b77620ddb3255b74e5c8bf80fdf0fff24b5da40966501ce04b21584588"
+  },
+  "ownership": {
+    "outer_credit_and_cancellation": "inference.c reserves only verified output, core_decode_dispatch.c rechecks forced/reporting setup, and core_decode_publish.c aborts credit on failure/cancellation before retirement.",
+    "qwen_session_transition": "qwen_session_control.c owns decode validity, MTP width, round order, target verification, rollback and host commit. Failed leaves retain invalid/partial state for explicit Sync recovery; the provider lends sampler, proposals and device operations.",
+    "adapter_counter_delta": "C17 rejects decreasing cumulative drafted/accepted counters with the existing error before per-request publication; the adapter still checks cancellation before reading them."
+  },
+  "checks": [
+    {
+      "command": "Selected product CTest: sequence-policy-frontiers, c17-qwen-isolated-batch-policy, c17-qwen-mtp-round-cancellation, C17-qwen-decode-cycle-validity, mtp-model-neutral-reactive, qwen-q2-optimized-cache-off-source-contract",
+      "exit_code": 0,
+      "passed": "6/6"
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 focused CTest: sequence-policy-frontiers, c17-qwen-isolated-batch-policy, c17-qwen-mtp-round-cancellation, C17-qwen-decode-cycle-validity, mtp-model-neutral-reactive",
+      "exit_code": 0,
+      "passed": "5/5",
+      "note": "LeakSanitizer disabled for the existing ptrace harness limitation; ASan and UBSan stayed active."
+    },
+    {
+      "command": "GPU-masked selected optimized cache-OFF and format-only cache-OFF bench/server relink with thermal-run.py --limit-c 98; four --build-info checks",
+      "exit_code": 0,
+      "selected_peak_cpu_c": 71.375,
+      "format_peak_cpu_c": 78.0,
+      "selected_build_id": "ref-e09h-selected-product-20261018",
+      "format_build_id": "ref-e09h-format-product-20261018",
+      "selected_bench_sha256": "44eac5f551cd26857d75631f92f5b7ddbf244beb98de0550577f9fa033382d1e",
+      "selected_server_sha256": "3deba885cd45a2820b6d31a7c3635c9e3091e54cbf61ee3f312927fa1d054d72",
+      "format_bench_sha256": "c73f8baea3ac97a1934d07d8a9638ece5cc92f9bcc92e9fc84d2e2dc41c557b1",
+      "format_server_sha256": "29b9cbcb787bac432b780e94b6ee5e06af4e8f824d1644f4c148adbd5120d194"
+    }
+  ],
+  "preserved_failure": "The first thermal wrapper invocation requested 100 C and exited 2 before starting a child: the existing helper accepts at most 98 C. Both actual builds used the conservative 98 C guard, and GPU visibility was masked.",
+  "artifact_note": "The E09.1h and E09.1i bench/server digests are earlier checkpoints at reused local paths. The current file digests are recorded here; build IDs alone do not distinguish the checkpoints.",
+  "verdict": {
+    "e09_2_host_transition": "closed",
+    "provider_sampler_or_device_session_retired": false,
+    "original_model_mtp_parity": "E09.V/E11 open",
+    "gpu_inference_or_benchmark": "not run",
+    "phase_e_complete": false
+  }
+}

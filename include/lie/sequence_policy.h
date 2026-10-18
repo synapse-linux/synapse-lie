@@ -45,6 +45,15 @@ lie_status lie_sequence_check_decode(const lie_sequence_frontier *,
     uint32_t limit, const int32_t *tokens, size_t emitted,
     uint32_t stopped, uint32_t position, lie_error *);
 
+/* The provider lends cumulative speculative counters after a completed
+ * target forward. C17 validates monotonicity before the outer owner may
+ * publish per-request deltas. Cancellation remains checked by the caller
+ * before reading the post-forward counters. */
+lie_status lie_sequence_mtp_counter_delta(uint64_t before_drafted,
+    uint64_t before_accepted, uint64_t after_drafted,
+    uint64_t after_accepted, uint64_t *drafted_delta,
+    uint64_t *accepted_delta, lie_error *);
+
 /* Admit the plain-AR live path before reading provider session state. */
 lie_status lie_sequence_check_live_admission(bool plain_ar, bool cancelled,
     lie_error *);

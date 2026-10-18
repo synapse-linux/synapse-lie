@@ -1712,10 +1712,13 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
             lie_sequence_control_complete_decode(&s->control,d.stop);
             if(s->cancelled.load())continue;
             auto after=s->session->Statistics();
-            if(after.drafted<before[k].drafted||after.accepted<before[k].accepted)return failed(r,e,"MTP counters went backwards");
+            uint64_t drafted=0,accepted=0;
+            if(lie_sequence_mtp_counter_delta(before[k].drafted,before[k].accepted,
+                   after.drafted,after.accepted,&drafted,&accepted,e)!=LIE_OK)
+                return failed(r,e,"MTP counters went backwards");
             out[i]={};out[i].status=LIE_OK;out[i].emitted=static_cast<uint32_t>(d.tokens.size());
             out[i].stop=d.stop?1u:0u;out[i].position=s->session->Position();
-            out[i].drafted=after.drafted-before[k].drafted;out[i].accepted=after.accepted-before[k].accepted;
+            out[i].drafted=drafted;out[i].accepted=accepted;
             std::copy(d.tokens.begin(),d.tokens.end(),out[i].tokens);
         }
         return LIE_OK;

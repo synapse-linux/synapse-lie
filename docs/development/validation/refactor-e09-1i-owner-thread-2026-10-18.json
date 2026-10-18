@@ -46,7 +46,7 @@
       ]
     }
   ],
-  "artifact_note": "The E09.1h bench/server digests are historical build checkpoints. Those local product paths were relinked for E09.1i; the current file digests are recorded here. Product build IDs remained the same, so source and binary SHA256, not the build ID alone, identify this checkpoint.",
+  "artifact_note": "The E09.1h bench/server digests are historical build checkpoints. Those local product paths were relinked for E09.1i; its then-current digests are recorded here. The same paths were later relinked for E09.2, whose receipt records their current file digests. Product build IDs remained the same, so source and binary SHA256, not the build ID alone, identify each checkpoint.",
   "verdict": {
     "duplicate_cpp_thread_identity": "removed",
     "provider_session_and_kv_owner": "open",

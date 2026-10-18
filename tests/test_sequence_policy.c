@@ -86,6 +86,19 @@ static void completed_frontiers(void) {
     assert(lie_sequence_check_decode(&s,4,ids,1,0,UINT32_MAX,&e)==LIE_OK);
     assert(lie_sequence_check_decode(&s,4,ids,2,0,0,&e)==LIE_BACKEND_FAILED);
 }
+static void mtp_counter_frontiers(void) {
+    lie_error e={0};uint64_t drafted=99,accepted=99;
+    assert(lie_sequence_mtp_counter_delta(10,7,13,9,&drafted,&accepted,&e)==LIE_OK);
+    assert(drafted==3&&accepted==2);
+    assert(lie_sequence_mtp_counter_delta(13,9,13,9,&drafted,&accepted,&e)==LIE_OK);
+    assert(!drafted&&!accepted);
+    drafted=99;accepted=98;
+    assert(lie_sequence_mtp_counter_delta(10,7,9,8,&drafted,&accepted,&e)==LIE_BACKEND_FAILED);
+    assert(!strcmp(e.message,"MTP counters went backwards")&&drafted==99&&accepted==98);
+    assert(lie_sequence_mtp_counter_delta(10,7,11,6,&drafted,&accepted,&e)==LIE_BACKEND_FAILED);
+    assert(drafted==99&&accepted==98);
+    assert(lie_sequence_mtp_counter_delta(10,7,11,8,NULL,&accepted,&e)==LIE_INVALID);
+}
 static void completed_prefill(void) {
     lie_sequence_frontier before=row(0),after=before;lie_error e={0};
     after.position=8;
@@ -247,7 +260,7 @@ static void control_transitions(void) {
     assert(lie_sequence_check_forced_token_frontier(&f,false,&e)==LIE_OK);
 }
 int main(void) {
-    batch_admission();prefix_frontiers();completed_frontiers();completed_prefill();
+    batch_admission();prefix_frontiers();completed_frontiers();mtp_counter_frontiers();completed_prefill();
     live_frontiers();setup_admission();generation_setup();remaining_host_admission();
     control_transitions();
     puts("C17 sequence policy: CPU admission/frontier controls passed; no inference");
