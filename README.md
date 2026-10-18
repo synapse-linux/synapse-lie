@@ -375,7 +375,8 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   completion, with output credits and cancellation.
 - Native GPU decode batching, driven by sequence readiness and output credits.
 - Experimental [MTP verified bursts](docs/development/MTP.md),
-  with explicit model configuration and complete predictor checkpoints.
+  with `--mtp` for a model containing its predictor and complete predictor
+  checkpoints. Model admission rejects a missing or incompatible predictor.
   Original-weight checkpoint and cancellation checks pass; paired MTP/AR
   measurements are available in the [Strix Point benchmarks](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md).
   Broader quality and replicated performance gates remain open.

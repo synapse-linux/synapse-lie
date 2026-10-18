@@ -22,8 +22,21 @@ reactive output flow and RAM/SSD state.
 ## Use
 
 Build as described in the [build guide](../guides/BUILD.md). `LIE_MTP=ON` is the
-default build option; `-DLIE_MTP=OFF` removes runtime admission. Explicit predictor
-selection enables MTP. Omitting it preserves AR execution.
+default build option; `-DLIE_MTP=OFF` removes runtime admission. For a GGUF that
+contains its predictor, `--mtp` enables it in both bench and server. The loader
+validates the predictor block and refuses a model without compatible MTP weights.
+Omitting `--mtp` preserves AR execution. Models with a separate predictor keep
+their explicit predictor configuration.
+
+```sh
+build/release/synapse-lie-server \
+  --model /models/qwen-with-mtp.gguf --mtp \
+  --model-id local-model --port 8000 --context 4096 --max-active 2
+```
+
+The current Qwen integrated path uses seven draft tokens by default; the core
+maximum of 31 is an allocation limit, not the Qwen predictor length. The
+external predictor example below remains for models that store it separately.
 
 ```sh
 build/release/synapse-lie-server \

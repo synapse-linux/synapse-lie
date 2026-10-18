@@ -2,6 +2,20 @@
 
 # Development progress
 
+## October 18 — integrated Qwen MTP admission
+
+The Qwen Q2 GGUF on `.157` declares one `nextn` predictor layer and contains
+the draft block tensors. Bench and server now accept `--mtp` with no separate
+predictor path; the shared core binds the same GGUF as target and predictor,
+and provider admission rejects missing or incompatible predictor weights.
+AR remains the default. The C17 worker and both frontends use one seven-draft
+Qwen default; separate predictor configuration remains for other models.
+Synthetic positive/negative MTP admission and configuration checks pass.
+The original-weight AR C1/C2 and matched 2/4/6/8K diagnostics completed in
+`evidence/refactor-e09-v-model-20261018/r2/`; independent review, 49 artifact
+hashes and external strong closure passed. Original-weight integrated-MTP
+performance is a separately frozen pending window; phase E remains open.
+
 ## October 18 — E09.2 C17 MTP session integration
 
 The common C17 core retains speculative output credit, cancellation and

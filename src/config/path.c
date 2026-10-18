@@ -233,7 +233,7 @@ int lie_model_config_resolve(lie_model_config *config, lie_core_options *core,
     } artifacts[] = {
         {&profile->model_path, core->model_path, 0, "model.path", false},
         {&profile->mtp_path, core->mtp_model_path, 1, "mtp.path",
-         profile->mtp_enabled},
+         profile->mtp_enabled && profile->mtp_path},
         {&profile->vision_path, core->vision_model_path, 2, "vision.path",
          profile->vision_enabled}
     };
@@ -256,6 +256,7 @@ int lie_model_config_resolve(lie_model_config *config, lie_core_options *core,
         else if (artifact->role == 1) core->mtp_model_path = resolved;
         else core->vision_model_path = resolved;
     }
+    if (profile->mtp_enabled && !profile->mtp_path && !core->mtp_model_path)
+        core->mtp_model_path = core->model_path;
     return 0;
 }
-

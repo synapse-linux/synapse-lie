@@ -106,8 +106,8 @@ lie_status lie_job_completion_snapshot(lie_job *, lie_job_completion_info *, lie
 lie_status lie_core_completion_snapshot(lie_core *, lie_completion_info *, lie_error *);
 typedef struct {
     const char *model_path;
-    const char *mtp_model_path; /* Explicit sidecar; NULL preserves AR. */
-    uint32_t mtp_draft_tokens; /* Zero selects this model provider's default. */
+    const char *mtp_model_path; /* Optional sidecar; NULL with draft tokens uses model_path. */
+    uint32_t mtp_draft_tokens; /* Nonzero enables embedded MTP without a sidecar. */
     const char *vision_model_path; /* Explicit encoder admission. */
     uint32_t context, chunk, max_active;
     lie_rope_profile rope_profile; /* Native default; explicit extended profile. */

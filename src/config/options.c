@@ -30,6 +30,10 @@ void lie_model_config_apply(const lie_model_config *config,
         core->mtp_model_path = profile->mtp_enabled ? profile->mtp_path : NULL;
         if (profile->mtp_draft_tokens_set)
             core->mtp_draft_tokens = profile->mtp_draft_tokens;
+        else if (profile->mtp_enabled && !profile->mtp_path)
+            core->mtp_draft_tokens = LIE_QWEN_MTP_DEFAULT_DRAFT;
+        else if (!profile->mtp_enabled)
+            core->mtp_draft_tokens = 0;
     }
     if (profile->vision_enabled_set)
         core->vision_model_path = profile->vision_enabled ? profile->vision_path : NULL;

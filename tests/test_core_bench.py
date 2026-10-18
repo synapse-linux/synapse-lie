@@ -25,6 +25,31 @@ RUNNER=runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/run-bench.p
 
 
 class CoreBench(unittest.TestCase):
+    def test_integrated_mtp_flag_uses_model_and_rejects_missing_predictor(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-integrated-mtp-') as tmp:
+            source = Path(tmp) / 'tokens.json'
+            source.write_text(json.dumps([0, 1, 2, 3]))
+            for model, accepted in ((':fixture:', True), (':eos:', False)):
+                output = Path(tmp) / (model.strip(':') + '.jsonl')
+                command = [BINARY, '--suite', 'core', '--model', model, '--mtp',
+                           '--tokens-file', str(source), '--context', '128',
+                           '--prefill-chunk', '4', '--tg', '32', '--warmups', '0',
+                           '--repetitions', '1', '--kv-cache-ram-mb', '0',
+                           '--output', str(output)]
+                result = subprocess.run(command, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0 if accepted else 1, result.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                identity = rows[0]
+                self.assertEqual(identity['mode'], 'mtp')
+                self.assertEqual(identity['mtp_model'], model)
+                self.assertEqual(identity['mtp_draft_tokens_requested'], 7)
+                if accepted:
+                    job = next(row for row in rows if row['event'] == 'job')
+                    self.assertGreater(job['mtp_drafted_tokens'], 0)
+                    self.assertEqual(rows[-1], {'event': 'complete', 'exit_code': 0})
+                else:
+                    self.assertEqual(rows[-1]['event'], 'failed')
+
     def test_direct_reactive_held_loan_peer_and_cancel(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-reactive-') as tmp:
             root=Path(tmp);source=root/'tokens.json';source.write_text(json.dumps([0,1,2,3]))

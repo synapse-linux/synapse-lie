@@ -9,6 +9,8 @@ extern "C" {
 /* Core allocation bound, not a model architecture or predictor length. */
 #define LIE_MTP_MAX_OUTPUT 32u
 #define LIE_MTP_MAX_DRAFT (LIE_MTP_MAX_OUTPUT - 1u)
+/* Current Qwen Flash-Next integrated predictor limit; core bound is broader. */
+#define LIE_QWEN_MTP_DEFAULT_DRAFT 7u
 typedef struct {
   uint32_t abi_version, struct_bytes;
   uint32_t max_draft_tokens, max_output_tokens;

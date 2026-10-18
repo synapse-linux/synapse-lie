@@ -172,6 +172,22 @@ def main(bench, server):
 
         # Zero means the provider's MTP draft default in both core clients.
         predictor = str(root / "model.gguf")
+        embedded_bench = resolved(bench, ["--suite", "core", *common, "--mtp"])
+        embedded_server = resolved(server, [*common, "--mtp"])
+        assert embedded_bench == embedded_server
+        assert embedded_server["mtp_path"] == predictor
+        assert embedded_server["mtp_draft_tokens"] == 7
+        (root / "profiles" / "embedded.yaml").write_text(
+            "version: 1\nid: embedded\nmodel:\n  path: model.gguf\n"
+            "mtp:\n  enabled: true\n",
+            encoding="utf-8")
+        embedded_args = ["--config-dir", str(root), "--profile", "embedded",
+                         "--config-check"]
+        configured_bench = resolved(bench, ["--suite", "core", *embedded_args])
+        configured_server = resolved(server, embedded_args)
+        assert configured_bench == configured_server
+        assert configured_server["mtp_path"] == predictor
+        assert configured_server["mtp_draft_tokens"] == 7
         for spelling, expected in (("0", 0), ("00", 0), ("+0", 0), ("3", 3)):
             common_mtp = [*common, "--model-mtp", predictor,
                           "--mtp-draft-tokens", spelling]

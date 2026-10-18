@@ -42,7 +42,10 @@ lie_core_options_problem lie_core_options_check(const lie_core_options *o,
             return LIE_CORE_OPTIONS_STORAGE;
     } else if (o->ssd.quota_bytes || o->ssd.staging_bytes)
         return LIE_CORE_OPTIONS_STORAGE;
-    if (o->mtp_draft_tokens && !o->mtp_model_path)
+    /* A requested draft length can use a predictor embedded in model_path.
+     * The provider validates that the model really has compatible MTP weights. */
+    if (o->mtp_draft_tokens && (!o->model_path || !LIE_MTP ||
+                                o->mtp_draft_tokens > LIE_MTP_MAX_DRAFT))
         return LIE_CORE_OPTIONS_MTP;
     if (o->mtp_model_path && (!o->model_path || !LIE_MTP ||
                               !*o->mtp_model_path ||

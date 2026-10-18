@@ -143,7 +143,9 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
     if(RAND_bytes(output_nonce,sizeof(output_nonce))!=1)goto fail;
     for(unsigned k=0;k<sizeof(output_nonce);++k)
         snprintf(w->output_namespace+2*k,3,"%02x",output_nonce[k]);
-    if(o->mtp_model_path){w->mtp_path=strdup(o->mtp_model_path);if(!w->mtp_path)goto fail;w->options.mtp_model_path=w->mtp_path;}
+    const char *mtp_source=o->mtp_model_path?o->mtp_model_path:
+        o->mtp_draft_tokens?o->model_path:NULL;
+    if(mtp_source){w->mtp_path=strdup(mtp_source);if(!w->mtp_path)goto fail;w->options.mtp_model_path=w->mtp_path;}
     if(o->vision_model_path){w->vision_path=strdup(o->vision_model_path);if(!w->vision_path)goto fail;w->options.vision_model_path=w->vision_path;}
     if(steering){w->steering_path=strdup(steering->file);if(!w->steering_path)goto fail;
         w->steering_options=*steering;w->steering_options.file=w->steering_path;}

@@ -36,6 +36,14 @@ int main(void) {
     core.mtp_model_path = NULL;
     core.model_path = ":fixture:";
     core.mtp_draft_tokens = 1;
+#if LIE_MTP
+    assert(lie_core_options_check(&core, &prefill, false) ==
+           LIE_CORE_OPTIONS_OK);
+#else
+    assert(lie_core_options_check(&core, &prefill, false) ==
+           LIE_CORE_OPTIONS_MTP);
+#endif
+    core.mtp_draft_tokens = LIE_MTP_MAX_DRAFT + 1;
     assert(lie_core_options_check(&core, &prefill, false) ==
            LIE_CORE_OPTIONS_MTP);
     core.mtp_draft_tokens = 0;
