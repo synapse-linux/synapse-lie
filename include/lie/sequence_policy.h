@@ -68,7 +68,11 @@ typedef struct {
  * stop-token lookup. */
 typedef struct {
     bool stopped, sampling_started, live_configuring;
+    bool stop_at_eos;
     int32_t forced_token;
+    int32_t terminal_token; /* Provider writes the completed stop token here. */
+    uint32_t prefill_chunk; /* Zero retains the model reservation. */
+    unsigned char prefill_scope[32];
 } lie_sequence_control;
 
 void lie_sequence_control_init(lie_sequence_control *);
@@ -76,6 +80,12 @@ void lie_sequence_control_begin_live(lie_sequence_control *);
 void lie_sequence_control_begin_prefill(lie_sequence_control *);
 void lie_sequence_control_begin_sampling(lie_sequence_control *);
 void lie_sequence_control_force_token(lie_sequence_control *, int32_t token);
+void lie_sequence_control_set_eos(lie_sequence_control *, lie_eos_policy);
+void lie_sequence_control_configure_prefill(lie_sequence_control *,
+    uint32_t chunk, const unsigned char scope[32]);
+uint32_t lie_sequence_control_chunk(const lie_sequence_control *,
+    uint32_t model_chunk);
+int32_t lie_sequence_control_terminal(const lie_sequence_control *);
 /* Apply only after completed-frontier validation and provider steering.
  * Callers keep their existing cancellation and provider-call order. */
 void lie_sequence_control_complete_decode(lie_sequence_control *, bool stopped);

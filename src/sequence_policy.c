@@ -9,7 +9,8 @@ static lie_status refuse(lie_error *e, lie_status rc, const char *message) {
     return rc;
 }
 void lie_sequence_control_init(lie_sequence_control *s) {
-    *s=(lie_sequence_control){.forced_token=-1};
+    *s=(lie_sequence_control){.stop_at_eos=true,.forced_token=-1,
+        .terminal_token=-1};
 }
 void lie_sequence_control_begin_live(lie_sequence_control *s) {
     lie_sequence_control_init(s);
@@ -24,6 +25,21 @@ void lie_sequence_control_begin_sampling(lie_sequence_control *s) {
 }
 void lie_sequence_control_force_token(lie_sequence_control *s,int32_t token) {
     s->forced_token=token;
+}
+void lie_sequence_control_set_eos(lie_sequence_control *s,lie_eos_policy policy) {
+    s->stop_at_eos=policy==LIE_EOS_STOP;
+}
+void lie_sequence_control_configure_prefill(lie_sequence_control *s,
+    uint32_t chunk,const unsigned char scope[32]) {
+    memcpy(s->prefill_scope,scope,sizeof(s->prefill_scope));
+    s->prefill_chunk=chunk;
+}
+uint32_t lie_sequence_control_chunk(const lie_sequence_control *s,
+    uint32_t model_chunk) {
+    return s->prefill_chunk?s->prefill_chunk:model_chunk;
+}
+int32_t lie_sequence_control_terminal(const lie_sequence_control *s) {
+    return s->stopped?s->terminal_token:-1;
 }
 lie_status lie_sequence_plan_decode(const lie_sequence_frontier *rows,
     const uint32_t *limits,size_t count,uint32_t capacity,uint32_t maximum_burst,

@@ -116,7 +116,7 @@ source/host slice is not original-model acceptance.
 | E08.1c | Closed | Host lifecycle tests in both Qwen profiles and under ASan/UBSan. |
 | E08.2 | Closed in host scope | Close retry and synthetic device-drain failure policy. |
 | E08.V | Closed in host scope | Four linked bench/server profile pairs and host lifecycle receipt; provider Model retirement remains gated. |
-| E09.1 | Active | C17 sequence-control flag transitions extracted from the C++ bridge; complete the shared sequence/decode/KV owner. Both cache-OFF source/product pairs have focused receipts. |
+| E09.1 | Active | C17 sequence-control flags and EOS/prefill host configuration extracted from the C++ bridge; complete the shared sequence/decode/KV owner. Both cache-OFF source/product pairs have focused receipts. |
 | E09.2–E12 | Open | Separate session, Vision, model acceptance and retirement gates below. |
 | E13 | Open | Historical matched Q2 2/4/6/8K PP/TG only after implementation gates close. |
 | F | Deferred | Owner deferred it until E is complete. |
@@ -200,6 +200,10 @@ source/host slice is not original-model acceptance.
       prefill, sampling, forced-token and completed-decode transitions to C17,
       retaining sampler/steering/cancellation call order; see the
       [host/product receipt](validation/refactor-e09-1g-sequence-control-2026-10-18.json).
+    - [x] Move the Qwen adapter's EOS choice, terminal-token slot, prefill
+      chunk override and prefill scope into the same C17 sequence control;
+      preserve provider numerical/state-copy order; see the
+      [host/product receipt](validation/refactor-e09-1h-host-config-2026-10-18.json).
     - [ ] Consolidate the remaining provider-borrowed session/KV transition
       facts with the common outer sequence owner; prove bench/server use one
       C17 admission and publication path before closing E09.1.

@@ -204,10 +204,28 @@ static void remaining_host_admission(void) {
 static void control_transitions(void) {
     lie_sequence_control c;lie_error e={0};
     lie_sequence_frontier f=row(0);
+    unsigned char scope[32]={1},original[32]={1};
     lie_sequence_control_init(&c);
     assert(!c.stopped&&!c.sampling_started&&!c.live_configuring&&c.forced_token==-1);
+    assert(c.stop_at_eos&&c.terminal_token==-1&&!c.prefill_chunk);
+    assert(lie_sequence_control_chunk(&c,2048)==2048);
+    lie_sequence_setup_state setup={0};
+    assert(lie_sequence_check_prefill_options(1024,2048,scope,&e)==LIE_OK);
+    assert(lie_sequence_check_prefill_setup(&setup,&e)==LIE_OK);
+    lie_sequence_control_configure_prefill(&c,1024,scope);
+    scope[0]=2;
+    assert(c.prefill_chunk==1024&&lie_sequence_control_chunk(&c,2048)==1024);
+    assert(!memcmp(c.prefill_scope,original,sizeof(original)));
+    setup.prefill_chunk=c.prefill_chunk;
+    assert(lie_sequence_check_prefill_setup(&setup,&e)==LIE_INVALID);
+    lie_sequence_control_set_eos(&c,LIE_EOS_IGNORE);
+    assert(!c.stop_at_eos);
+    assert(lie_sequence_check_constraint_setup(&setup,c.stop_at_eos,&e)==LIE_INVALID);
+    c.terminal_token=7;assert(lie_sequence_control_terminal(&c)==-1);
     lie_sequence_control_begin_live(&c);
-    assert(c.live_configuring&&!c.sampling_started);
+    assert(c.live_configuring&&!c.sampling_started&&c.stop_at_eos);
+    assert(c.terminal_token==-1&&!c.prefill_chunk);
+    assert(!memcmp(c.prefill_scope,(unsigned char[32]){0},32));
     lie_sequence_control_begin_prefill(&c);
     assert(!c.live_configuring);
     lie_sequence_control_begin_sampling(&c);
@@ -218,6 +236,8 @@ static void control_transitions(void) {
     assert(c.forced_token==3&&!c.stopped); /* Refused completion cannot consume control. */
     assert(lie_sequence_check_decode(&f,1,(int32_t[]){3},1,1,5,&e)==LIE_OK);
     lie_sequence_control_complete_decode(&c,true);
+    c.terminal_token=7;
+    assert(lie_sequence_control_terminal(&c)==7);
     f.stopped=c.stopped;f.forced_token=c.forced_token;
     assert(lie_sequence_plan_decode(&f,(uint32_t[]){1},1,1,1,
         &(lie_sequence_decode_plan){0},&e)==LIE_INVALID);

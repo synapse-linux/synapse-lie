@@ -322,10 +322,6 @@ struct lie_sequence {
     qfn::RequestSampler sampler;
     std::atomic<bool> cancelled{false};
     lie_sequence_control control{};
-    bool stop_at_eos{true};
-    int32_t terminal_token{-1};
-    uint32_t prefill_chunk{}; /* Zero retains the immutable model reservation. */
-    std::array<unsigned char,32> prefill_scope{};
     lie_steering_policy *steering{};
     lie_qwen_preparation_sequence preparation{};
     lie_sequence(){
@@ -363,9 +359,9 @@ class SequenceTerminalScope {
     static const lie_gufo::TerminalSlot *prepare(decltype(slots_)& slots,
         lie_sequence *const *rows,size_t n) noexcept {
 #if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
-        for(size_t i=0;i<n;++i)slots[i]={rows[i]->session,&rows[i]->terminal_token};
+        for(size_t i=0;i<n;++i)slots[i]={rows[i]->session,&rows[i]->control.terminal_token};
 #else
-        for(size_t i=0;i<n;++i)slots[i]={rows[i]->session.get(),&rows[i]->terminal_token};
+        for(size_t i=0;i<n;++i)slots[i]={rows[i]->session.get(),&rows[i]->control.terminal_token};
 #endif
         return slots.data();
     }
@@ -406,7 +402,7 @@ static lie_sequence_frontier frontier(lie_sequence *s) noexcept {
 }
 static lie_sequence_setup_state setup_state(lie_sequence *s) noexcept {
     return {s->session->Position(),s->control.live_configuring,s->control.sampling_started,
-        s->control.stopped,false,s->prefill_chunk};
+        s->control.stopped,false,s->control.prefill_chunk};
 }
 static lie_status plan_decode(lie_sequence *const *rows,const uint32_t *limits,
     size_t n,uint32_t capacity,uint32_t burst,lie_sequence_decode_plan *plan,lie_error *e) {
@@ -1169,9 +1165,7 @@ extern "C" lie_status lie_sequence_live_begin(lie_sequence *s,
         auto status=invalidate_preparation(s,false,e);if(status!=LIE_OK)return status;
         s->sampler=qfn::RequestSampler(gufo::sampling::SamplingConfig{});
         s->session->ResetDraftPolicy();
-        lie_sequence_control_begin_live(&s->control);s->stop_at_eos=true;
-        s->terminal_token=-1;s->prefill_chunk=0;
-        s->prefill_scope.fill(0);
+        lie_sequence_control_begin_live(&s->control);
         return LIE_OK;
     });
 }
@@ -1182,7 +1176,7 @@ extern "C" lie_status lie_sequence_set_eos_policy(lie_sequence *s,lie_eos_policy
     state.constrained=static_cast<bool>(s->sampler.config().constraint);
     rc=lie_sequence_check_eos_setup(p,&state,e);if(rc!=LIE_OK)return rc;
     rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
-    s->stop_at_eos=p==LIE_EOS_STOP;
+    lie_sequence_control_set_eos(&s->control,p);
     return LIE_OK;
 }
 #if defined(LIE_GUFO_STATE_ACCESS) && LIE_C17_SAMPLING
@@ -1300,7 +1294,7 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
   if (rc != LIE_OK)
     return rc;
   const auto state=setup_state(s);
-  rc=lie_sequence_check_constraint_setup(&state,s->stop_at_eos,e);
+  rc=lie_sequence_check_constraint_setup(&state,s->control.stop_at_eos,e);
   if(rc!=LIE_OK)return rc;
   try {
     auto grammar = lie_gufo::generation_grammar(*o, lie_qwen_tool_syntax());
@@ -1492,8 +1486,8 @@ extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t ch
         auto result=lie_sequence_check_prefill_setup(&state,e);
         if(result!=LIE_OK)return result;
         result=invalidate_preparation(s,false,e);if(result!=LIE_OK)return result;
-        std::copy_n(scope,s->prefill_scope.size(),s->prefill_scope.begin());
-        s->prefill_chunk=chunk;return LIE_OK;
+        lie_sequence_control_configure_prefill(&s->control,chunk,scope);
+        return LIE_OK;
     });
 }
 extern "C" lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *prefix, size_t n, lie_error *e) {
@@ -1504,7 +1498,7 @@ extern "C" lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *prefi
         const auto prior = s->session->Tokens();
         const auto view = frontier(s);
         auto admission=lie_sequence_check_prefill(&view,prior.data(),prior.size(),prefix,n,
-            s->prefill_chunk?s->prefill_chunk:s->runtime->chunk,e);
+            lie_sequence_control_chunk(&s->control,s->runtime->chunk),e);
         if(admission!=LIE_OK)return admission;
         auto prepared=match_preparation(s,prefix,n,e);if(prepared!=LIE_OK)return prepared;
         std::string message;
@@ -1586,7 +1580,7 @@ extern "C" lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,l
     if(!s||!out)return error(e,LIE_INVALID,"invalid terminal token destination");
     auto rc=owner(s->runtime,e);if(rc!=LIE_OK)return rc;
 #ifdef LIE_GUFO_STATE_ACCESS
-    *out=s->control.stopped?s->terminal_token:-1;return LIE_OK;
+    *out=lie_sequence_control_terminal(&s->control);return LIE_OK;
 #else
     return error(e,LIE_UNSUPPORTED,"terminal observation requires verified source variant");
 #endif
@@ -1607,7 +1601,7 @@ extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *ou
         SteeringStep steering;auto rc=steering.prepare(s,static_cast<uint64_t>(s->session->Position())+1,e);if(rc!=LIE_OK)return rc;
         SequenceTerminalScope terminal(&s,1);
         qfn::Session::DecodeResult result; std::string message;
-        if (!s->session->DecodeStep(1, s->sampler, &result, &message, s->stop_at_eos)) return failed(s->runtime, e, message);
+        if (!s->session->DecodeStep(1, s->sampler, &result, &message, s->control.stop_at_eos)) return failed(s->runtime, e, message);
         rc=steering.complete(s,e);if(rc!=LIE_OK)return rc;
         if (s->cancelled.load()) return error(e, LIE_CANCELLED, "cancelled after completed decode; output suppressed");
         if(lie_sequence_check_decode(&view,1,result.tokens.data(),result.tokens.size(),
@@ -1645,9 +1639,9 @@ extern "C" lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,li
                 std::vector<gufo::sampling::TokenId> history(ids.begin(),ids.end());
                 s->sampler.ResetHistory(history);lie_sequence_control_begin_sampling(&s->control);}
 #if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
-            map[active]=i;requests[active]={s->session,1,&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
+            map[active]=i;requests[active]={s->session,1,&s->sampler,&results[active],s->control.stop_at_eos,&outcomes[active]};++active;
 #else
-            map[active]=i;requests[active]={s->session.get(),1,&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
+            map[active]=i;requests[active]={s->session.get(),1,&s->sampler,&results[active],s->control.stop_at_eos,&outcomes[active]};++active;
 #endif
         }
         std::string message;
@@ -1701,9 +1695,9 @@ extern "C" lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const u
                 s->sampler.ResetHistory(history);lie_sequence_control_begin_sampling(&s->control);}
             before[active]=s->session->Statistics();
 #if LIE_QWEN_Q2_OPTIMIZED && defined(LIE_GUFO_CONSTRUCTION_OWNERS)
-            map[active]=i;requests[active]={s->session,limits[i],&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
+            map[active]=i;requests[active]={s->session,limits[i],&s->sampler,&results[active],s->control.stop_at_eos,&outcomes[active]};++active;
 #else
-            map[active]=i;requests[active]={s->session.get(),limits[i],&s->sampler,&results[active],s->stop_at_eos,&outcomes[active]};++active;
+            map[active]=i;requests[active]={s->session.get(),limits[i],&s->sampler,&results[active],s->control.stop_at_eos,&outcomes[active]};++active;
 #endif
         }
         std::string message;
@@ -1775,11 +1769,11 @@ extern "C" lie_status lie_sequence_state_describe(lie_sequence *s,const lie_stat
         if(s->steering){
             lie_steering_state_view view{};view.abi_version=LIE_STEERING_STATE_BINDING_ABI;view.struct_bytes=sizeof(view);
             lie_status rc=LIE_OK;
-            if(source){rc=lie_steering_state_inspect(source,qfn::LieStateAccess::StateFormat(*s->session,s->prefill_chunk!=0),&view,e);
+            if(source){rc=lie_steering_state_inspect(source,qfn::LieStateAccess::StateFormat(*s->session,s->control.prefill_chunk!=0),&view,e);
                 if(rc!=LIE_OK)return rc;}
             lie_state_layout model{},expected{};
-            if(!qfn::LieStateAccess::Describe(*s->session,s->runtime->state_domain,s->prefill_chunk?s->prefill_chunk:s->runtime->chunk,
-                    source?&view.model:nullptr,model,s->runtime->state_quant,s->runtime->drafts,true,s->prefill_chunk!=0))
+            if(!qfn::LieStateAccess::Describe(*s->session,s->runtime->state_domain,lie_sequence_control_chunk(&s->control,s->runtime->chunk),
+                    source?&view.model:nullptr,model,s->runtime->state_quant,s->runtime->drafts,true,s->control.prefill_chunk!=0))
                 return error(e,LIE_INVALID,"unsupported, foreign or non-prefix model state");
             if(source){
                 if(view.policy_offset!=LIE_STEERING_STATE_NO_OFFSET)rc=lie_steering_state_extend(&model,&expected,e);
@@ -1793,7 +1787,7 @@ extern "C" lie_status lie_sequence_state_describe(lie_sequence *s,const lie_stat
             }
             *out=expected;return LIE_OK;
         }
-        if(!qfn::LieStateAccess::Describe(*s->session,s->runtime->state_domain,s->prefill_chunk?s->prefill_chunk:s->runtime->chunk,source,*out,s->runtime->state_quant,s->runtime->drafts,false,s->prefill_chunk!=0))
+        if(!qfn::LieStateAccess::Describe(*s->session,s->runtime->state_domain,lie_sequence_control_chunk(&s->control,s->runtime->chunk),source,*out,s->runtime->state_quant,s->runtime->drafts,false,s->control.prefill_chunk!=0))
             return error(e,LIE_INVALID,"unsupported, foreign or non-prefix state");
         return LIE_OK;
 #else
@@ -1816,11 +1810,11 @@ static lie_status state_copy(lie_sequence *s,const lie_state_layout *layout,void
         lie_steering_state_view view;view.abi_version=LIE_STEERING_STATE_BINDING_ABI;view.struct_bytes=sizeof(view);
         std::array<unsigned char,32> semantic{},scope{};
         const lie_state_layout *model=layout;
-        if(s->prefill_chunk){semantic=s->prefill_scope;scope=semantic;}
+        if(s->control.prefill_chunk){std::copy_n(s->control.prefill_scope,semantic.size(),semantic.begin());scope=semantic;}
         if(s->steering){
-            auto admitted=lie_steering_state_inspect(layout,qfn::LieStateAccess::StateFormat(*s->session,s->prefill_chunk!=0),&view,e);
+            auto admitted=lie_steering_state_inspect(layout,qfn::LieStateAccess::StateFormat(*s->session,s->control.prefill_chunk!=0),&view,e);
             if(admitted!=LIE_OK)return admitted;
-            if(!s->prefill_chunk&&!qfn::LieStateAccess::SemanticScope(*s->session,semantic))return error(e,LIE_INVALID,"missing model semantic scope");
+            if(!s->control.prefill_chunk&&!qfn::LieStateAccess::SemanticScope(*s->session,semantic))return error(e,LIE_INVALID,"missing model semantic scope");
             admitted=restore?lie_steering_state_prepare_restore(s->steering,layout,view.model.format,
                 semantic.data(),data,bytes,&policy.update,scope.data(),e):
                 lie_steering_policy_cache_scope(s->steering,semantic.data(),scope.data(),e);
@@ -1829,7 +1823,7 @@ static lie_status state_copy(lie_sequence *s,const lie_state_layout *layout,void
         }
         if(restore){auto prepared=invalidate_preparation(s,true,e);if(prepared!=LIE_OK)return prepared;}
         lie_status copied=qfn::LieStateAccess::Copy(*s->session,*model,data,restore,s->cancelled,message,
-            (s->steering||s->prefill_chunk)?scope.data():nullptr,s->prefill_chunk!=0);
+            (s->steering||s->control.prefill_chunk)?scope.data():nullptr,s->control.prefill_chunk!=0);
         if(copied!=LIE_OK){
             // Cancelled transfers have completed every submitted copy. Their
             // private sequence is retired; no incomplete state is published.

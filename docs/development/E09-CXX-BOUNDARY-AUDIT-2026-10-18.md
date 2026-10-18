@@ -37,6 +37,14 @@ live, prefill, sampling, forced-token and completed-decode transitions into
 performs Gufo sampler/session operations in their original order. This does
 not retire the provider `Session`, centralize KV ownership, or close E09.1.
 
+The following E09.1h host slice moves the adapter's EOS choice, terminal-token
+slot, prefill chunk override and 32-byte prefill scope into that C17 control
+value. The provider still writes the terminal token into the borrowed slot;
+state serialization still uses the provider's numerical/state-copy leaf. The
+change removes parallel C++ policy fields without changing provider-call or
+copy order. Linked product verification is recorded separately in the
+[E09.1h receipt](validation/refactor-e09-1h-host-config-2026-10-18.json).
+
 The source tree still contains four non-HIP `.cpp` translation units:
 `gufo.cpp`, `gufo_device.cpp`, `gufo_reference_bench.cpp` and
 `grammar_xgrammar.cpp`. The other twelve `.cpp` translation units in `src`

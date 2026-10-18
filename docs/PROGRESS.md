@@ -2,6 +2,19 @@
 
 # Development progress
 
+## October 18 — E09.1 Qwen host configuration in C17
+
+The Qwen bridge's EOS choice, terminal-token slot, prefill chunk override and
+32-byte prefill scope now reside in the C17 sequence-control value. The
+provider still captures the terminal token and performs the same numerical
+and state-copy operations. Fresh GPU-masked selected and format-only provider
+builds, both linked bench/server product pairs, six focused product checks
+and the C17 ASan/UBSan policy check pass. The
+[receipt](development/validation/refactor-e09-1h-host-config-2026-10-18.json)
+also records the rejected F32-ON local build, which was never linked as the
+selected product. Shared session/KV ownership, original-model acceptance and
+phase E remain open. No GPU inference or performance benchmark was run.
+
 ## October 18 — E09.1 C17 sequence-control transitions
 
 The Qwen adapter's stopped, sampling-started, live-configuration and forced-token
