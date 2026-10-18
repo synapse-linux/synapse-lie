@@ -78,16 +78,32 @@ PLE/ngram and position on a partial speculative rejection. Source comparison
 alone therefore does not prove which field or numerical path caused the Q2
 divergence.
 
-The next bounded original-Q2 check must compare **the same session prefix**:
-the target verifier's row-0 logits against one-token AR logits before rollback,
-then the recurrent and attention frontiers after rejecting the draft. Compare
-token IDs, top-two margins and numerical differences separately from state
-identity. A verifier mismatch calls for an exact target-verification path; a
-matching verifier followed by a different continuation calls for frontier
-repair. Only copy or adapt the DS4 mechanism demonstrated necessary by this
-check, retain its MIT copyright notice, and require 2K AR/MTP parity before
-an 8K speed claim or promotion. The updated `--mtp` synthetic bench/HTTP
-contracts pass, but they are not model or numerical qualification.
+The [same-prefix diagnostic receipt](validation/refactor-e09-v-mtp-frontier-2026-10-18.json)
+records four bounded original-Q2 windows. R10 failed before output comparison:
+the host `Session` snapshot refuses an unsynced context after `PrepareDecode`.
+R11 used the device snapshot and found different scalar and two-row verifier
+logits on the same prefix. R12 added a scalar snapshot/restore replay: its
+logits matched the original scalar logits exactly in all 11 measured cycles,
+while the batched verifier still differed. R13 also compared the second row
+with two sequential one-token forwards. At position 2059, after draft token
+192537, sequential scalar row 1 chose 26 and batched verifier row 1 chose
+185527. Those are precisely the first different AR/MTP output tokens at
+output index 13. An earlier row-0 top-token mismatch at position 2053 did not
+immediately change the output stream. These measurements identify the
+batched-verification numerical path as the immediate cause of the observed
+index-13 choice; they do not prove all rejected-draft paths correct.
+
+The temporary diagnostic code was removed and the clean bench binary was
+restored to its original SHA256. Each window strongly closed and recorded a
+registry release. The owner had waived the five original FD locks, so these
+windows did not acquire them; live admission and external checks still ran.
+The r10 failure and all review results remain retained.
+The next gate is an exact target-verification route that preserves the scalar
+same-prefix choice, followed by original-model AR/MTP and rejected-draft
+continuation checks. Only copy or adapt DS4 MIT code demonstrated necessary
+for that route, with attribution. Require 2K AR/MTP parity before an 8K speed
+claim or promotion. Synthetic bench/HTTP contracts are not numerical
+qualification.
 
 ## Use
 

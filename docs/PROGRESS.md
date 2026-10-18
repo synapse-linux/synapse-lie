@@ -2,6 +2,27 @@
 
 # Development progress
 
+## Phase E09.V: original Qwen Q2 MTP verifier frontier — October 18, 2026
+
+The correct DS4 reference is `.157:/home/paperboy/ds4-launcher/llm/antirez-main`
+at commit `0aaea5a238fb`. It was inspected read-only; no DS4 code was copied.
+Four bounded original-Q2 2K C1 diagnostics are retained in the
+[frontier receipt](development/validation/refactor-e09-v-mtp-frontier-2026-10-18.json).
+R10 exited 1 because a host snapshot requires a synced context. R11 found
+scalar-versus-batched verifier logits that differ on the same prefix. R12
+showed scalar logits reproduce exactly after device snapshot/restore in all
+11 measured cycles. R13 found the decisive row-1 mismatch: after accepted
+draft `192537`, sequential scalar target decode chose `26`, while batch
+verification chose `185527`, matching the first AR/MTP difference at output
+index 13. R10–R13 all passed external strong-closure/release checks, and
+the temporary instrumentation was removed; the clean bench SHA256 is
+`dbdbf84dc34e8126ec5df0ccf953f1f85a8a764c61cb03d7b5d59c2e791f7c0b`.
+
+The immediate numerical mismatch is in the batched target-verification
+route. Exact verification, rejected-draft continuation, original-model parity,
+performance and provider `Session` retirement remain open. E09.V and the
+phase E parent remain open.
+
 ## Qwen Q2 integrated MTP numerical gate — October 18, 2026
 
 The original Qwen Q2 GGUF embeds its predictor in layer 48. The selected
