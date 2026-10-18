@@ -19,11 +19,15 @@ remain open; these results do not qualify MTP at 1M.
 [Joint configuration](../guides/USAGE.md#mtp-with-images) uses the same core,
 reactive output flow and RAM/SSD state.
 
-The October 18 original Qwen Q2 integrated-predictor check stopped during
-model readiness on the MXFP4 expert-down tensor in layer 48. It produced no
-MTP tokens or performance result. The owned MXFP4 vector route is now wired
-for numerical qualification; the earlier Point and fixture receipts do not
-qualify this Q2 weight format.
+The October 18 original Qwen Q2 integrated-predictor checks have not produced
+an MTP performance result. The first stopped during model readiness on the
+MXFP4 expert-down tensor in layer 48. A later run loaded the predictor but
+the selected provider wrapper rejected type 39 before the owned HIP vector
+kernel launched. The selected wrapper now admits MXFP4 to that existing
+kernel. Its GPU numerical and performance qualification remains open. The
+DS4 implementation was inspected as a read-only MIT format reference; no DS4
+project files or code were copied into LIE. The earlier Point and fixture
+receipts do not qualify this Q2 weight format.
 
 ## Use
 
