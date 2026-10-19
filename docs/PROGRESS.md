@@ -14,9 +14,26 @@ also passes ASan/UBSan. These checks are not model inference qualification.
 
 The dedicated Spark SDK now includes user-authorized `libyaml-dev` in a new
 isolated image; host packages and services are unchanged. The build guide and
-README now list libyaml and ICU explicitly. Original-model CUDA core/HTTP
-verification is pending; all failed build attempts and actual exits are retained
-under local `evidence/spark-develop-20261019-r*/` in the integration worktree.
+README now list libyaml and ICU explicitly. On dedicated `.158`, the corrected
+server and public benchmark build and execute the original Qwen3.8 Flash Next
+Antirez Q2 model without Gufo. The C1 core check completes physical2048 tokens
+in one chunk2048, TG32, capacity4096 and cache OFF: executor PP1114.397/TG23.920
+tok/s in this single functional sample, excluding load. The HTTP Chat request
+returns `56` for 7 times 8, then the server exits0. This is not a speedup,
+quality-suite, concurrency or long-context qualification.
+
+Both model commands exited0, but the supervisor exited125 during collection:
+the benchmark output was root-owned mode600. A separate CPU review under a
+fresh original lease reads that artifact with `sudo cat`; read-only `sudo tar`
+collects the existing outputs. File permissions and the original failure remain
+unchanged; no inference was repeated. All24 hashes and two external owned-process
+scans pass, GPU clients/owned containers are absent, model metadata is unchanged
+and the original lease is free. This recovered functional evidence is not a
+claim of uninterrupted frozen-supervisor custody. The
+[validation receipt](development/validation/spark-develop-2026-10-19.json)
+records source/image/binary identities, SDK recipe, timers and the retained
+failed attempts under `evidence/spark-develop-20261019-r*/` in the integration
+worktree. Services, host packages and the existing deployment were unchanged.
 
 ## Optional Gufo source fixtures — October 19, 2026
 

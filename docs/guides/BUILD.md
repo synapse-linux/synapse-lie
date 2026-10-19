@@ -73,12 +73,15 @@ logs remain intact in `build/` and `evidence/`. Run logs and actual child exit
 codes are in `evidence/strix-halo-build/` or `evidence/strix-point-build/`.
 
 On a local DGX Spark shell, `make spark` configures `LIE_TARGET_PLATFORM=dgx-spark`
-and compiles the headless CUDA Qwen client for SM 12.1 into `build/spark/`.
-It records configure/build exits under `evidence/spark-build/`, does not execute
-the model, and does not build the HTTP server. The Antirez Q2 weight binding and
-HTTP backend integration are still in progress. CUDA compilation requires the
-existing CUDA 13+ toolkit; the target does not install dependencies. Remote
-builds remain subject to the coordination gate.
+and compiles the native CUDA HTTP server, public core benchmark, report and
+separate kernel diagnostic for SM 12.1 into `build/spark/`. It records
+configure/build exits under `evidence/spark-build/` without executing the model.
+The server and public benchmark share the C17 core and CUDA Qwen executor;
+they do not require the Gufo provider. A bounded original Antirez Q2 core/HTTP
+functional check passes on `.158`; broader capability and performance acceptance
+remain separate. See the [validation receipt](../development/validation/spark-develop-2026-10-19.json).
+CUDA compilation requires the existing CUDA 13+ toolkit; the target does not
+install dependencies. Remote builds remain subject to the coordination gate.
 
 The normal build omits the separate Gufo comparison executable. To build that
 control or select other CMake options, use the advanced recipe below.
