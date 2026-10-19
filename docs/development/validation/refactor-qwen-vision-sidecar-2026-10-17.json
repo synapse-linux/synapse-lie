@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No original-model or GPU inference test",
+    "No Vision quality, memory-fit, numerical performance or GPU fault qualification",
+    "Format-only Vision validation remains in the legacy provider",
+    "Vision Prepare, executor/model/session ownership, provider retirement and phase E remain open",
+    "Historical ~1570 PP reference preserved; deleted intermediate builds are not needed for the final phase-E benchmark"
+  ],
+  "format_only": {
+    "bench": "build/ref-e-vision-sidecar-fmt-product-r94-20261017/synapse-lie-bench",
+    "bench_sha256": "9ae0704fe66d1437d1b02ac981ec0a0d42ce03bb9d75c2625887ec023dcff6ea",
+    "focused_ctest": "2/2 exit0; C17 contract and v14 snapshot",
+    "gpu_masked_build_info": "bench/server exit0",
+    "provider_receipt": "build/ref-e-vision-sidecar-fmt-r94-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "c6b2d199cff283822a5a36193b3aa6e2cd93c32d68eca1507999b4d252a1f1af",
+    "server": "build/ref-e-vision-sidecar-fmt-product-r94-20261017/synapse-lie-server",
+    "server_sha256": "1721a5dec0059344be0accff4ed239d22b7c242cf908f9d3d5bb05f0558d5c8c",
+    "vision_encoder_source": "byte-identical to previous format-only r91"
+  },
+  "host_checks": {
+    "asan_ubsan": "1/1 exit0 with detect_leaks=0; leak detection not claimed",
+    "git_diff_check": "exit0",
+    "source_geometry": "334 descriptors; 5120/2560 widths; BF16 and optional F16/Q8 acceptance; missing metadata, normalization, deepstack, type, shape, mapping and count failures",
+    "strict_c17_compile": "exit0 with -Wall -Wextra -Werror"
+  },
+  "implementation": "C17 validates existing eight numeric metadata fields, architecture/type/flags/epsilon, normalization/deepstack/projector, 334 tensor names/shapes/types and mapping extent; optimized HIP encoder borrows retained C17 GGUF reader and throws the previous errors; no kernel or payload change",
+  "optimized": {
+    "bench": "build/ref-e-vision-sidecar-product-r92-20261017/synapse-lie-bench",
+    "bench_sha256": "af46a614f3e13a996290d164d68512beb0a8aab7eb4e6d7986aa644dc0f4fac2",
+    "focused_ctest": "3/3 exit0; C17 sidecar contract, v14 snapshot, actual malformed Vision sidecar",
+    "generated_source_delta": [
+      "src/models/qwen/vision/encoder.hip"
+    ],
+    "gpu_masked_build_info": "bench/server exit0",
+    "provider_receipt": "build/ref-e-vision-sidecar-r92-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "c31381d8fc3040e89ded7b9ab562c1f3f801324de2d569d8ebd4428ced97aa34",
+    "server": "build/ref-e-vision-sidecar-product-r92-20261017/synapse-lie-server",
+    "server_sha256": "ad7d72b52714098ae457d8b637fea0185793db003c183bd0e114bd96540637f7"
+  },
+  "preserved_failures": [
+    {
+      "cause": "C17 reader library not yet linked transitively to lie_qwen_matrix; fixed by linking reader",
+      "exit_code": 2,
+      "log": "evidence/ref-e-vision-sidecar-r92-20261017/initial-host-link-failure.log",
+      "stage": "initial host test link"
+    },
+    {
+      "cause": "LeakSanitizer unavailable under ptrace; rerun with leak detection disabled passed",
+      "exit_code": 8,
+      "log": "evidence/ref-e-vision-sidecar-r92-20261017/initial-asan-test-failure.txt",
+      "stage": "first ASan CTest"
+    },
+    {
+      "cause": "preexisting tokenizer memcpy nonnull warning at -O3 with GCC16; matching prior product build type passed",
+      "exit_code": 2,
+      "log": "evidence/ref-e-vision-sidecar-r92-20261017/initial-release-build-failure.log",
+      "stage": "optimized product Release config"
+    },
+    {
+      "cause": "archive drift after a transient local source edit during provider build; discarded and rebuilt clean r94",
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-sidecar-r92-20261017/format-only-r93-archive-drift.log",
+      "stage": "first format-only r93 product configure"
+    }
+  ],
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E optimized Qwen Vision sidecar catalog validation in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "CMakeLists.txt": "f7e4159e65b02f51bcbdfd7df1d2e6b34ae90fbed5aea4f4b46653e9c172fcfb",
+    "README.md": "12d0118b45ecbd253ce5b9a4537bd75d16c99c2e44fedc10b005023a40375e5c",
+    "adapters/gufo-state/qwen-vision-sidecar-owned-edits.json": "7b8a79a902c97d8850fa8d56bb0a833af3113848615ff61b8a14dfae15a54ee1",
+    "cmake/provider/Source.cmake": "aeaeb7efaeaaa83b0604cd72df790f0eeb8080028d775066bab10ba9c89dcd4c",
+    "cmake/qwen-matrix.cmake": "f8e6328a538d5c241863035dd5bdac7ca4d03f4621d3498100706ff2506a47be",
+    "docs/PROGRESS.md": "e7450292241a0db28ef93bf32b40951a85aa0ac3fdfb8912018fcb6ba487d3a7",
+    "docs/development/REFACTORING-ROADMAP-2026-10-14.md": "e1015c0ffee957d3d38fe8c985ffbbb163ac334c5c6511b8db3ee571a7bf1bde",
+    "include/lie/qwen_vision_sidecar.h": "1b5566c44ea574f1459a9d13da56ed275c7069befe303961bb2fecdb4d7275e4",
+    "src/models/qwen_vision_sidecar.c": "113a057bef433e495ecbd6dfbcc95aab64805f1d91ce59a965084bf8429538fa",
+    "tests/test_qwen_vision_sidecar.cpp": "1570c0460607736bf4aa92e04766ffa7208aadb040bf3d8271151ae914e92bf9"
+  }
+}

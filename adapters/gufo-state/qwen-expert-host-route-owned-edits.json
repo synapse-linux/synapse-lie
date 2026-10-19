@@ -1,0 +1,47 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Move selected Qwen Experts and GatedExperts host format/shape route choices to the owned C17 expert planner. Preserve all HIP calls, route-hint timing, errors and generic fallback.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_attention.h\"",
+      "new": "#include \"lie/qwen_attention.h\"\n#include \"lie/qwen_moe_vector.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool tiled =\n      (prefill_phase || n_rows > 4 * kVecBatch) && MatrixRows(n_tokens);",
+      "new": "  const lie_qwen_experts_request expert_request{\n      {static_cast<std::uint32_t>(w.type), w.cols, w.rows, w.experts},\n      n_rows, n_used, n_tokens, config().expert_ff, prefill_phase};\n  const auto expert_route = lie_qwen_experts_route_select(&expert_request);\n  const bool tiled = expert_route == LIE_QWEN_EXPERTS_TILED;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!tiled && !prefill_phase && n_tokens == 1 && n_rows == 10 &&\n      n_used == 1 && w.type == GgmlType::kQ2_K && M == 2560 && K == 768 &&\n      config().expert_ff == 640 && E == 512) {",
+      "new": "  if (expert_route == LIE_QWEN_EXPERTS_FIXED_Q2_DOWN) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  } else if (!tiled) {\n    rc = lie_qwen_mmq_moe_vec",
+      "new": "  } else if (expert_route == LIE_QWEN_EXPERTS_VECTOR) {\n    rc = lie_qwen_mmq_moe_vec"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool same_shape = a.type == b.type && a.rows == b.rows &&\n                          a.cols == b.cols && a.experts == b.experts;\n  if (!MatrixRows(n_tokens) && n_used <= 32 && same_shape &&\n      (a.type == GgmlType::kQ4_K || a.type == GgmlType::kQ5_K ||\n       a.type == GgmlType::kQ8_0 || a.type == GgmlType::kIQ2_XXS)) {",
+      "new": "  const lie_qwen_gated_experts_request gated_request{\n      {static_cast<std::uint32_t>(a.type), a.cols, a.rows, a.experts},\n      {static_cast<std::uint32_t>(b.type), b.cols, b.rows, b.experts},\n      n_tokens, n_used, prefill_phase};\n  const auto gated_route = lie_qwen_gated_experts_route_select(&gated_request);\n  if (gated_route == LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!ExpertMatrixRows(n_tokens) && same_shape) {",
+      "new": "  if (gated_route == LIE_QWEN_GATED_EXPERTS_VECTOR_PAIR) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  } else if (same_shape && a.type == GgmlType::kIQ2_XXS) {",
+      "new": "  } else if (gated_route == LIE_QWEN_GATED_EXPERTS_IQ2_PAIR) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  } else if (same_shape && a.type == GgmlType::kQ4_K) {",
+      "new": "  } else if (gated_route == LIE_QWEN_GATED_EXPERTS_Q4_PAIR) {"
+    }
+  ]
+}

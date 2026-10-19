@@ -1,0 +1,26 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07.G4 GLM routed FFN host route",
+  "scope": "C17 owns the repeated dense-layer 0..2 versus routed-layer 3+ choice and the reached scalar, fused-decode and batched routed host modes. Existing C17 compact IQ2_XXS/Q2_K expert binding and routed geometry remain authoritative. The session retains the eight-slot ID/finite-weight checks, first-error order, shared/expert numerical calls, route-ticket and scratch lifetime, combine order and fallback.",
+  "source_sha256": {
+    "src/models/glm53/ffn_route.c": "7e3a3558a43c6045c1a973e3e41a552cc078f208bef62ac89b83d49956c9da61",
+    "src/models/glm53/ffn_route.h": "cdf73de0fc1f77ba6bda72e915cb1cbfc994c5009cc999d104115980ea4dea12",
+    "src/models/glm53/session.c": "4e30d5067de9ee1e4f4e3c2a72dc1b66646aefa494ae685f99cd0d936a2a69d8",
+    "src/models/glm53/session_prefill.c": "b9b8ba83ac8c5537a712658f24a96d72a6bcb59f30d2724d95960c34a4e1c2bb",
+    "tests/glm53_ffn_route.c": "f8eed98372f799a87288033d4715ffd80ba7ef081a2b2e73439470c301d488f7"
+  },
+  "checks": [
+    {"command": "cmake --build build/ref-e07-glm-pair-host-20261017 --target test_glm53_ffn_route -j2 && ctest --test-dir build/ref-e07-glm-pair-host-20261017 -R '^glm53_ffn_route$' --output-on-failure", "exit_code": 0, "result": "1/1 pass; layer 2/3 boundary and dense/scalar/fused-decode/batch modes"},
+    {"command": "cmake --build build/ref-e07-glm-pair-asan-20261017 --target test_glm53_ffn_route -j2 && ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-glm-pair-asan-20261017 -R '^glm53_ffn_route$' --output-on-failure", "exit_code": 0, "result": "1/1 pass with ASan/UBSan active; leak detection unavailable under ptrace"},
+    {"command": "cmake --build build/refactor-e-qwen-session-r54-glm-20261017 --target test_glm53_batch_graph test_glm53_session_lifetime -j2 && ctest --test-dir build/refactor-e-qwen-session-r54-glm-20261017 -R '^glm53_(batch_graph|session_lifetime)$' --output-on-failure", "exit_code": 0, "result": "2/2 pass with fused decode and batched compact expert paths compiled; recording graph covers dense and routed layers and ticket begin/end"},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-off-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "four GPU-masked selected/OFF bench/server --build-info calls", "exit_code": 0, "result": "Each pair shares its build ID: selected cfg2c6b6622a28e, OFF cfgb565df49cfa3"},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": ["E07.V consolidated source/OFF check", "E11 original-model routed FFN acceptance", "E13 historical 2/4/6/8K performance comparison"]
+}

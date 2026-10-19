@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Qwen Vision sidecar retained construction before metadata validation; no numerical algorithm change",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/encoder.hip",
+      "old": "  std::unique_ptr<core::GgufReader> reader;",
+      "new": "  std::shared_ptr<core::GgufReader> reader;"
+    },
+    {
+      "path": "src/models/qwen/vision/encoder.hip",
+      "old": "  Impl(const std::filesystem::path& path, std::uint32_t width)\n      : output_width(width) {\n    std::string error;\n    reader = core::GgufReader::OpenFile(path, &error);\n    if (!reader)\n      throw std::invalid_argument(error);",
+      "new": "  explicit Impl(std::uint32_t width) : output_width(width) {}\n  void Validate(const std::filesystem::path& path) {\n    const std::uint32_t width = output_width;\n    std::string error;\n    if (!core::GgufReader::LieOpenFile(path, &reader, &error))\n      throw std::invalid_argument(error);"
+    },
+    {
+      "path": "src/models/qwen/vision/encoder.hip",
+      "old": "Encoder::Encoder(const std::filesystem::path& path, std::uint32_t width)\n    : impl_(std::make_unique<Impl>(path, width)) {}",
+      "new": "Encoder::Encoder(const std::filesystem::path& path, std::uint32_t width)\n    : impl_(std::make_unique<Impl>(width)) { impl_->Validate(path); }\nEncoder::Encoder(std::uint32_t width) : impl_(std::make_unique<Impl>(width)) {}"
+    },
+    {
+      "path": "src/models/qwen/vision/encoder.hip",
+      "old": "std::shared_ptr<Encoder> Encoder::Open(const std::filesystem::path& target,\n",
+      "new": "bool Encoder::LieOpen(const std::filesystem::path& target,\n                      const std::filesystem::path& sidecar,\n                      std::uint32_t width, std::shared_ptr<Encoder>* retained,\n                      std::string* error) {\n  if (!retained || *retained) {\n    if (error) *error = \"invalid retained vision encoder output\";\n    return false;\n  }\n  auto open = [&](const std::filesystem::path& path) {\n    *retained = std::shared_ptr<Encoder>(new Encoder(width));\n    try {\n      (*retained)->impl_->Validate(path);\n      return true;\n    } catch (const std::exception& exception) {\n      if (error) *error = exception.what();\n      return false;\n    }\n  };\n  if (!sidecar.empty()) return open(sidecar);\n  auto directory = target.parent_path();\n  for (unsigned level = 0; level < 2; ++level) {\n    const auto path = directory / \"mmproj-BF16.gguf\";\n    if (std::filesystem::is_regular_file(path)) return open(path);\n    directory = directory.parent_path();\n  }\n  return true;\n}\nstd::shared_ptr<Encoder> Encoder::Open(const std::filesystem::path& target,\n"
+    },
+    {
+      "path": "src/models/qwen/vision/encoder.hpp",
+      "old": "  [[nodiscard]] static std::shared_ptr<Encoder> Open(\n      const std::filesystem::path& target, const std::filesystem::path& sidecar,\n      std::uint32_t output_width);",
+      "new": "  [[nodiscard]] static std::shared_ptr<Encoder> Open(\n      const std::filesystem::path& target, const std::filesystem::path& sidecar,\n      std::uint32_t output_width);\n  /* Publishes a partial encoder before opening the sidecar. On failure the\n   * caller retains and checked-closes it; absence of an optional sidecar\n   * succeeds with a null result. */\n  [[nodiscard]] static bool LieOpen(\n      const std::filesystem::path& target, const std::filesystem::path& sidecar,\n      std::uint32_t output_width, std::shared_ptr<Encoder>* retained,\n      std::string* error);"
+    },
+    {
+      "path": "src/models/qwen/vision/encoder.hpp",
+      "old": "private:\n  struct Impl;\n  std::unique_ptr<Impl> impl_;",
+      "new": "private:\n  explicit Encoder(std::uint32_t output_width);\n  struct Impl;\n  std::unique_ptr<Impl> impl_;"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-r40-20261016",
+  "reference_files": {
+    "src/models/qwen/vision/encoder.hip": "becd8ccd21e6ca226b432ca4ce97fad2ceb8107462377f27fcd35fa6e36cc5fd",
+    "src/models/qwen/vision/encoder.hpp": "8ccc7ff97090f0c4c91405e45aeaca1219e4aecd37dbc93973626e36e6ecd15e"
+  },
+  "scope": "C17 encoder device/stream/BLAS ownership and queued host staging; independent frame and embedding resource roots; C++ is borrowed view/error glue",
+  "preserved": "Kernel bodies/launches, BF16 conversion loops, scratch sizes and allocation order, nonblocking stream, BLAS stream, SDK GEMM policy, normal final queue drain and reverse scratch release order",
+  "remaining": [
+    "Final C17 model/session/reader/forward and vision Prepare ownership",
+    "Transitional destructor aborts must be replaced with parent checked-root retention",
+    "Numerical vision kernel ports retain original O2 compiler context",
+    "GPU/operator/model/vision qualification after E implementation"
+  ],
+  "gpu_qualified": false,
+  "performance_measured": false
+}

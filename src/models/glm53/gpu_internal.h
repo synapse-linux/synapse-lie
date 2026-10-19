@@ -22,6 +22,8 @@ int lie_glm53_router_matrix_launch(void *,float *,const void *,const float *,
  * scope_end may drain an admitted scope, then only close is permitted. No global stream,
  * CPU-forward fallback or default device reset. Model registration is an
  * explicit operation under caller admission, never implicit at GPU open. */
+/* A failed open may publish a partial owner for explicit checked close.
+ * Failed close retains the exact owner/queue/registration handles. */
 typedef struct lie_glm53_gpu lie_glm53_gpu;
 typedef struct lie_glm53_gpu_buffer lie_glm53_gpu_buffer;
 /* Experimental BF16 matrix, three transient activation terms, no allocation.

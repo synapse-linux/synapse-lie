@@ -1,0 +1,91 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_HIP_QWEN_HC_H
+#define LIE_HIP_QWEN_HC_H
+#include "lie/qwen_hc.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Borrowed device spans and the caller's ordered stream. No allocation,
+ * synchronization or representation change. False rejects an invalid binding.
+ * Enqueue-only functions do not consume HIP last-error; deferred/reconstruct
+ * preserve the original queries, including both mix-deferred query points. */
+bool lie_hip_qwen_hc_mix(const float* xn, const float* gate, const float* inject_w,
+                   float* mixed, float* inject, uint32_t n_tokens,
+                   uint32_t hidden, uint32_t streams,
+                   void* stream_handle);
+bool lie_hip_qwen_hc_mix_vec4(const float* xn, const float* gate,
+                       const float* inject_w, float* mixed, float* inject,
+                       uint32_t n_tokens, uint32_t hidden,
+                       uint32_t streams, void* stream_handle);
+bool lie_hip_qwen_hc_mix_f16(const void* xn_buffer, const float* gate,
+                          const float* inject_w, float* mixed,
+                          void* mixed_half_buffer, void* mixed_q8, float* inject,
+                          uint32_t n_tokens, uint32_t hidden,
+                          void* stream_handle);
+bool lie_hip_qwen_hc_combine(float* res, const float* block_out, const float* inject,
+               uint32_t inject_parts, const float* gamma, float* xn,
+               uint32_t n_tokens, uint32_t hidden,
+               uint32_t streams, float eps, void* stream_handle,
+               bool decode);
+bool lie_hip_qwen_hc_combine_f32_half(float* res, const float* block_out, const float* inject,
+                      uint32_t inject_parts, const float* gamma, float* xn,
+                      void* norm_half_buffer, uint32_t n_tokens,
+                      uint32_t hidden, uint32_t streams, float eps,
+                      void* stream_handle);
+bool lie_hip_qwen_hc_moe_f32(float* res, const float* expert_out, const float* weights,
+                     const float* shared_out, const float* gate,
+                     uint32_t gate_stride, uint32_t used,
+                     const float* inject, uint32_t inject_parts,
+                     const float* gamma, float* xn, uint32_t n_tokens,
+                     uint32_t hidden, uint32_t streams, float eps,
+                     void* stream_handle);
+bool lie_hip_qwen_hc_moe_f32_half(float* res, const float* expert_out,
+                         const float* weights, const float* shared_out,
+                         const float* gate, uint32_t gate_stride,
+                         uint32_t used, const float* inject,
+                         uint32_t inject_parts, const float* gamma,
+                         float* xn, uint32_t n_tokens,
+                         uint32_t hidden, uint32_t streams, float eps,
+                         void* stream_handle, void* norm_half_buffer);
+bool lie_hip_qwen_hc_moe_f16(float* res, const void* expert_out_buffer, const float* weights,
+                     const float* shared_out, const float* gate,
+                     uint32_t gate_stride, uint32_t used,
+                     const float* inject, uint32_t inject_parts,
+                     const float* gamma, void* xn_buffer, void* xn_q8,
+                     uint32_t n_tokens, uint32_t hidden,
+                     uint32_t streams, float eps, void* stream_handle);
+bool lie_hip_qwen_hc_combine_f16(float* res, const float* block_out, const float* inject,
+                  uint32_t inject_parts, const float* gamma, void* xn_buffer,
+                  void* xn_q8, uint32_t n_tokens, uint32_t hidden,
+                  uint32_t streams, float eps, void* stream_handle);
+bool lie_hip_qwen_hc_deferred_f32(float* res, const float* expert_out,
+                              const float* weights, const float* shared_out,
+                              const float* gate, uint32_t gate_stride,
+                              uint32_t used, const float* inject,
+                              uint32_t inject_parts, const float* gamma,
+                              float* norm_scales, uint32_t n_tokens,
+                              uint32_t hidden, uint32_t streams,
+                              float eps, void* stream_handle,
+                              void* norm_half_buffer);
+bool lie_hip_qwen_hc_reconstruct(const float* residual, const float* scales,
+                       const float* gamma, float* out, uint32_t tokens,
+                       void* stream_handle);
+bool lie_hip_qwen_hc_mix_deferred(const void* up, const void* low_rank_buffer, const float* xn,
+                       const float* inject_w, float* mixed, void* mixed_half_buffer,
+                       float* inject, uint32_t n_tokens,
+                       uint32_t hidden, uint32_t rank,
+                       void* stream_handle, const float* norm_scales,
+                       const float* norm_gamma);
+bool lie_hip_qwen_hc_deferred_half(float* res, const void* expert_out_buffer,
+                              const float* weights, const float* shared_out,
+                              const float* gate, uint32_t gate_stride,
+                              uint32_t used, const float* inject,
+                              uint32_t inject_parts, const float* gamma,
+                              float* norm_scales, uint32_t n_tokens,
+                              uint32_t hidden, uint32_t streams,
+                              float eps, void* stream_handle,
+                              void* norm_half_buffer);
+#ifdef __cplusplus
+}
+#endif
+#endif

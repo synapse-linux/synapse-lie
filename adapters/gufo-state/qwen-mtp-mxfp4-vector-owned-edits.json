@@ -1,0 +1,12 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Admit the Qwen Q2 integrated predictor MXFP4 expert-down projection to the owned HIP vector route. The numerical MXFP4 dot and C17 scratch/shape checks remain first-party; DS4 was used as a read-only MIT format reference.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "      type != GGML_TYPE_IQ2_XXS && type != GGML_TYPE_Q2_K) {",
+      "new": "      type != GGML_TYPE_IQ2_XXS && type != GGML_TYPE_Q2_K &&\n      type != GGML_TYPE_MXFP4) {"
+    }
+  ]
+}

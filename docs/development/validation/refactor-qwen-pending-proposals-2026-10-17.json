@@ -1,0 +1,59 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.2",
+  "scope": "Selected Qwen per-request MTP proposal-record storage owner; numerical proposal and verification remain unchanged provider leaves",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-pending-values-owned-edits.json",
+  "source_recipe_sha256": "acfb101418ea1a776c60563f37191a46aa133d9ace0b10b3bb776a40ee8185e9",
+  "selected_engine_sha256": "f8d6c9c1df2d95a6da6d711cec07f2be6d511a7d40700076879b08b6d500d141",
+  "provider_build_receipt": "evidence/ref-e-pending-proposals-r187-20261017/result.json",
+  "provider_build_receipt_sha256": "b52d3d4db7df98a081cf03178203ef9739d2223e907389a3587f4f5c6af7a4df",
+  "focused_checks": "evidence/ref-e-pending-proposals-r187-20261017/focused-checks.json",
+  "focused_checks_sha256": "30c301efdcda53df73038ff96d5de966bcf0d51e9e7451a03e41d09fb70bbc35",
+  "checks": [
+    {
+      "name": "normal host lifetime and decode",
+      "exit_code": 0
+    },
+    {
+      "name": "ASan/UBSan host lifetime and decode",
+      "exit_code": 0
+    },
+    {
+      "name": "linked product focused checks",
+      "exit_code": 0
+    },
+    {
+      "name": "pinned source-bound HIP provider compilation",
+      "exit_code": 0
+    },
+    {
+      "name": "linked bench/server and focused targets build",
+      "exit_code": 0
+    },
+    {
+      "name": "GPU-masked bench --build-info (delegated pinned provider)",
+      "exit_code": 0
+    },
+    {
+      "name": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "invariants": [
+    "The original MtpProposal numerical type and sampling/verification methods remain unchanged",
+    "Append occurs after proposal sampling and before draft publication and sampler Accept",
+    "C17 growth uses capacities 1,2,4,8 as the selected vector did; failed growth preserves prior count/records",
+    "Borrowed proposal addresses retire before append or PendingDecode destruction"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "Borrowed C++ draft sampler and candidate logits numerical leaves",
+    "isolated and batched numerical forward ownership",
+    "outer provider Model and Session retirement",
+    "original-model speculative and cancellation parity"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07.G2 GLM HC host route",
+  "scope": "C17 selects the reached fused-decode, split/collapse-decode, regular and fused-prefill HC routes, the attention/FFN tensor roles, and the existing 257-token fused-apply threshold. HIP numerical calls, residual and scratch lifetime, observed-matrix checks, caller errors, launch order and generic fallback remain in the session callers.",
+  "source_sha256": {
+    "src/models/glm53/hc_plan.c": "0321c137bc1e282fdb3c61deae5234aa5162d3b52f0252da1951d695bd8eb125",
+    "src/models/glm53/hc_plan.h": "0228e66393d6100e8d8578364a7fc306cfdc3ee627340c1f690e4d121d7af044",
+    "src/models/glm53/session.c": "39822694dde574f68667517fdbc0bd00b1fa4e96db64edeebe0dd23a648c92bf",
+    "src/models/glm53/session_prefill.c": "fdd013e8b93b05114a46feeca477bf872848e13c238104c4b6bbee654e203cf3",
+    "src/models/glm53/session_state.h": "13602f4fbccbee4943db29b5306bed2b037e40909e9f2862ba089ec68fa019ef",
+    "tests/glm53_hc_plan.c": "ba3aac3a49314287dcdd9c8749fc51d5377dce9332c0213ec7f1970d9469f8d5"
+  },
+  "checks": [
+    {"command": "ctest --test-dir build/ref-e07-glm-pair-host-20261017 -R '^glm53_hc_plan$' --output-on-failure", "exit_code": 0, "result": "1/1 pass; attention/FFN roles, decode precedence and 256/257-token boundary"},
+    {"command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-glm-pair-asan-20261017 -R '^glm53_hc_plan$' --output-on-failure", "exit_code": 0, "result": "1/1 pass with ASan/UBSan active; leak detection unavailable under ptrace"},
+    {"command": "ctest --test-dir build/refactor-e-qwen-session-r54-glm-20261017 -R '^glm53_batch_graph$' --output-on-failure", "exit_code": 0, "result": "1/1 recording graph pass with fused decode, split/collapse decode, fused prefill and fused apply enabled"},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/refactor-e-qwen-session-r54-glm-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0, "result": "Experimental HC-on bench/server linked"},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-off-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "six GPU-masked bench/server --build-info calls", "exit_code": 0, "result": "Each pair shares its build ID: HC-on cfg6cf90bec4ae8, selected cfg2c6b6622a28e, OFF cfgb565df49cfa3"},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": ["E07.G3 DSA/indexer", "E07.G4 routed FFN", "E07.V consolidated source/OFF check", "E11 original-model HC numerical/dispatch acceptance", "E13 historical 2/4/6/8K performance comparison"]
+}

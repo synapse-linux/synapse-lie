@@ -1025,6 +1025,35 @@ HC raw-Q8 injection experiment: `tools/prepare-q2-hc-inject-raw-q8.py` derives a
 
 Fixed Q2 down experiment: `tools/prepare-q2-down-fixed-bounds.py` derives the guarded m2560/k640 selector and private constant-bound kernels from the retained official-Gufo provider. Original affine/WMMA/inverse/half arithmetic and literal half-output controls are retained. The source binding pins the donor, standalone draft, integrated source and generator; no sibling workspace or DS4 code is imported.
 
+Phase-E GPU resource ownership derives only the recorded caller edits and the
+typed-allocation reference fixture from independently fetched MIT Gufo
+`f783fedb9bea2ec7de941f6da4e02f4a4596b29e`, selected provider r37.
+`gufo/gpu-resources-port.json` pins those files. New C17 registration/retirement,
+the HIP operations bridge, typed borrowed glue and fake-device fault fixtures
+are first-party MIT. Original numerical bodies, weight conversions, tail margin
+and dispatch are preserved. The remaining adapter/staging/vision dependency is
+not described as completed autonomous execution; no GPU acceptance is implied.
+
+`gufo/vision-storage-port.json` pins the original MIT Gufo f783fedb/r38 vision
+placement and DeviceInput caller files. The canonical C17 image-grid layout
+and integer position/prefix/delta formulas preserve the admitted algorithm;
+original method bodies remain CPU reference fixtures. New descriptor/position
+ownership, retained asynchronous host sources, checked retirement and HIP
+transfer glue are first-party MIT. InjectRows, encoder numerical bodies and
+preprocessing/Prepare are unchanged and retain their original attribution.
+Their upstream lifetime/selection dependencies and GPU vision qualification
+remain explicit unfinished work.
+
+`gufo/vision-matrix-port.json` pins independently fetched MIT Gufo
+f783fedb/r39 encoder and Lt planner sources. The selected vision preferred-rank/
+first-usable algorithm, workspace0 fallback and strided QK/PV calls move behind
+C17 policy/cache ownership and an SDK-only C++ bridge. Exact original heuristic
+methods are retained as CPU reference fixtures. Unreached persisted/tuned-plan
+machinery is excluded because the encoder used empty/default options with
+ignore_environment=true. Compatibility telemetry stays in the transitional
+adapter; model numerical kernels are unchanged. CPU fake SDK headers belong
+only to tests, are never product includes and provide no GPU evidence.
+
 ## Integrated GLM53 provider
 
 

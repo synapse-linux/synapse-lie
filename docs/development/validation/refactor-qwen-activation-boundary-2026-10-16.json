@@ -1,0 +1,256 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-qwen-activation-boundary.v1",
+  "source_parent_commit": "de41a74c78021e3ddd55f603e1bd9fda6d84ec1d",
+  "branch": "feature/core-owner-phase4-integration",
+  "status": "Intermediate E numerical boundary qualified; E remains partial and F deferred",
+  "roadmap_items": [
+    "0b.1",
+    "5a.2",
+    "7.1",
+    "7.2"
+  ],
+  "algorithms_changed": false,
+  "launch_geometry_changed": false,
+  "f32_prefill_attention": false,
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "operations": [
+    "F32 to F16 narrowing",
+    "F32 to BF16 narrowing",
+    "F16 to F32 widening",
+    "SiLU(x*scale)",
+    "SwiGLU F32",
+    "SwiGLU F16",
+    "Sigmoid multiplication"
+  ],
+  "contract": "include/lie/hip_qwen_activations.h",
+  "borrowed_async_enqueue": true,
+  "new_allocation": false,
+  "new_gpu_synchronization": false,
+  "cpu_model_forward": false,
+  "checks": [
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/source-body-review.json",
+      "sha256": "b4c4484b87d6d1fa92a80ca1452770910e001b66a57092f55c65155e6a422182"
+    },
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/small-boundary-preservation.json",
+      "sha256": "a83a9f227f9584f7e56d9ef3557a2dcf308f659662047d1f3efa950d088e2730"
+    },
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/hip-syntax/result.json",
+      "sha256": "778519006d252b9857c644b29acd5f07d11d4928fbba3ebf839b8c02adbf5237"
+    },
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/fixture-build/result.json",
+      "sha256": "bac82af275319cb635b5c13a988f1e286efd336a2bdb561779c2211fb21f1d91"
+    },
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/provider-build-supervisor/result.json",
+      "sha256": "6716eb43bf2aea87ed5dcdc238de38d6a0eaf9eeccc378daccbbd547440c8645"
+    },
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/product-build/result.json",
+      "sha256": "38371dfd23b541f956dcd96e80a790733243ae7d9c30b7c5c4cc75ecb5f43287"
+    },
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/built-provider-review.json",
+      "sha256": "566e31b9e344ad214edc1b3aa5f78a89f32c4cc8b37037791fef44559ceff78a"
+    },
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/both-client-symbol-review.json",
+      "sha256": "35bfbbe25f8c898bef7f71d1e29f12c4f41df573052adf6d67bc90b801529378"
+    },
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/qualified-code-preservation.json",
+      "sha256": "ebcf660ee630232f41bf504526a18c37f4252e0f0a6adeaa3cd08c5972dcad87"
+    },
+    {
+      "path": "evidence/refactor-phase-e-activations-20261015/protected-source-review.json",
+      "sha256": "7e6292937e21cb47717ae28c44ba4801daefce2ceaa8259ec4101091e7051670"
+    }
+  ],
+  "provider_build_receipt": {
+    "path": "build/refactor-e-provider-r2-20261015/BUILD-RECEIPT.json",
+    "sha256": "dafdb5d0fee87dea28ac8567e8468c83d6541a04789dc3f800dfec8f28da6374"
+  },
+  "provenance": {
+    "path": "third_party/gufo/qwen-activations-port.json",
+    "sha256": "2dba76db2f381e219158ca82d98a0369070c56f15e19babf5d8b63d025633323"
+  },
+  "scopes": [
+    {
+      "label": "lie-refactor-activations-gpu-20261015-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-activations-20261015/gpu-r1/window-plan.json",
+        "sha256": "8a5c31b104f7e7c79f1519bdda66619acf48142026582789811981fa32a1671a"
+      },
+      "review": {
+        "passed": true,
+        "plan_sha256": "8a5c31b104f7e7c79f1519bdda66619acf48142026582789811981fa32a1671a",
+        "cases": 252,
+        "bit_parity": true,
+        "tail_guards": true,
+        "graph_cases": 126,
+        "edge_cases": 126,
+        "compared_bytes": 974952,
+        "model_inference": false,
+        "performance": false
+      },
+      "external_closure": {
+        "actual_exit_code": 0,
+        "stderr": "",
+        "artifact_count": 11,
+        "free_ports": [],
+        "future_grant": false,
+        "model_metadata_unchanged": true,
+        "passed": true,
+        "plan_sha256": "8a5c31b104f7e7c79f1519bdda66619acf48142026582789811981fa32a1671a",
+        "registry_sha256": "165be3bfe878c7cb1568ab5d2d7e833ef993b000e933ea3925bd0f0750e7d70e",
+        "registry_tail": {
+          "at": "2026-10-15T21:52:23.590776+00:00",
+          "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+          "event": "window_release",
+          "future_grant": false,
+          "label": "lie-refactor-activations-gpu-20261015-r1",
+          "owner": "synapse-lie-root",
+          "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-refactor-activations-gpu-20261015-r1/release.json",
+          "receipt_sha256": "29eab1bcb977425017e1e2e23706e403d20bde5680bf126ed34a725f7d57ea56",
+          "strong_closure_sha256": "96a646537f72b30ef8f47cab198020edfc0a25379886f192d0ffa7d28aac438a"
+        },
+        "release_sha256": "29eab1bcb977425017e1e2e23706e403d20bde5680bf126ed34a725f7d57ea56",
+        "scans": [
+          {
+            "kfd": [],
+            "owned": []
+          },
+          {
+            "kfd": [],
+            "owned": []
+          }
+        ],
+        "strong_sha256": "96a646537f72b30ef8f47cab198020edfc0a25379886f192d0ffa7d28aac438a",
+        "workload_accepted": true
+      },
+      "collection": {
+        "actual_exit_code": 0,
+        "verified_artifacts": 11,
+        "archive_sha256": "851f49e496277cbfec8a362c122bc5f9a82eab7d763b387043402f1c7422b66e",
+        "workload_accepted": true,
+        "performance": false
+      }
+    },
+    {
+      "label": "lie-refactor-client-parity-e-activations-20261015-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-activations-20261015/model-r1/window-plan.json",
+        "sha256": "bb0186a014c0c984d103e2a2c69b7c9af6d6fcc8eadf4cc3736bd17183492448"
+      },
+      "review": {
+        "passed": true,
+        "plan_sha256": "bb0186a014c0c984d103e2a2c69b7c9af6d6fcc8eadf4cc3736bd17183492448",
+        "prompt_tokens": 31,
+        "output_tokens": 7,
+        "ids_finish_counts_retirement_match": true,
+        "static_plan_identical": true,
+        "reached_route_masks_identical": true,
+        "catalog_entries": 40,
+        "fingerprint": "13f672fdcf0eb62d",
+        "quality_assessed": false,
+        "performance_assessed": false,
+        "scope": "Ordinary Dense catalog only; host calls are not GPU replay counts"
+      },
+      "external_closure": {
+        "actual_exit_code": 0,
+        "stderr": "",
+        "artifact_count": 31,
+        "free_ports": [
+          19897,
+          19898
+        ],
+        "future_grant": false,
+        "model_metadata_unchanged": true,
+        "passed": true,
+        "plan_sha256": "bb0186a014c0c984d103e2a2c69b7c9af6d6fcc8eadf4cc3736bd17183492448",
+        "registry_sha256": "07928a8cb460bb6e8953908ce5e1e1897a324045ccb7be6b8cda884cc7dabdea",
+        "registry_tail": {
+          "at": "2026-10-15T21:57:20.347493+00:00",
+          "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+          "event": "window_release",
+          "future_grant": false,
+          "label": "lie-refactor-client-parity-e-activations-20261015-r1",
+          "owner": "synapse-lie-root",
+          "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-refactor-client-parity-e-activations-20261015-r1/release.json",
+          "receipt_sha256": "bafdf2eaf0c3bb46aca4a98a33d490197c5f24d9632a5267d824ceabd591544c",
+          "strong_closure_sha256": "b9b410f10eafec4f8b1e4193a3e34e5a97b7d5a674b786844a95fef3ca923de4"
+        },
+        "release_sha256": "bafdf2eaf0c3bb46aca4a98a33d490197c5f24d9632a5267d824ceabd591544c",
+        "scans": [
+          {
+            "kfd": [],
+            "owned": []
+          },
+          {
+            "kfd": [],
+            "owned": []
+          }
+        ],
+        "strong_sha256": "b9b410f10eafec4f8b1e4193a3e34e5a97b7d5a674b786844a95fef3ca923de4",
+        "workload_accepted": true
+      },
+      "collection": {
+        "actual_exit_code": 0,
+        "verified_artifacts": 31,
+        "archive_sha256": "ba5f24e79bedbd0200d7668ffacd3d583b079f89c779672e43ba0a3a489428a3",
+        "workload_accepted": true,
+        "performance": false
+      }
+    }
+  ],
+  "prior_cpu_sanitizer_receipt": {
+    "path": "docs/development/validation/refactor-qwen-dense-boundary-2026-10-15.json",
+    "sha256": "29c345bc59b98741021b6643f75b3c508d1fa83d63a086ad3bb9893f42378dde"
+  },
+  "prior_cpu_sanitizer_scope": "C17 Dense policy, catalog and borrowed observer scope unchanged; no claim of GPU ASan or LSan",
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "protected_pending_paths_unchanged": 68,
+  "develop_merge": false,
+  "remaining_ledger_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "remaining_scope": [
+    "Q8 quantization/staging-cache and BLAS/Lt ownership",
+    "Fused HC/routed/recurrent/attention operators and actual-path coverage",
+    "Remaining Qwen/GLM model/session/state/vision/template/sampling retirement",
+    "Protected pending-hunk mapping, build dependency retirement and phase-end historical Q2 guard"
+  ],
+  "failures_preserved": [
+    {
+      "record": {
+        "path": "evidence/refactor-phase-e-activations-20261015/model-r1/external-check.json",
+        "sha256": "1c858e8a89aa2adb0b0683bd95a04e8048e244f14724b3f0a9513264bcd5478c"
+      },
+      "actual_exit_code": 1,
+      "reason": "Private-port bind refused after workload/strong release; exact cause unproven",
+      "followup_inventory": {
+        "path": "evidence/refactor-phase-e-activations-20261015/model-r1/post-release-port-inventory.json",
+        "sha256": "4dc707cb1b35c71b179fa481689ea1bf2f70604e10efb74682d4f29389b588d4"
+      },
+      "corrected_scope": "Same read-only verifier rerun after empty TCP/KFD inventory, no inference replay",
+      "acceptance_record": {
+        "path": "evidence/refactor-phase-e-activations-20261015/model-r1/external-check-final.json",
+        "sha256": "4a54c3aed14990b46095bb7f635c2aa5c53811ae838f953f60fa694f8a5f9b79"
+      }
+    }
+  ],
+  "future_grant": false
+}

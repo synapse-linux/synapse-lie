@@ -1,0 +1,13 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "skip duplicate native Qwen tokenizer in format-only provider when complete borrowed C17 methods are present; native standalone fallback remains",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  m->tokenizer_ =\n      tokenization::QwenTokenizer::CreateFromGguf(*m->reader_, error_msg);\n  if (!m->tokenizer_) {\n    return nullptr;\n  }",
+      "new": "  if (options.lie_tokenizer_context || options.lie_tokenize ||\n      options.lie_token_text || options.lie_eos_token ||\n      options.lie_is_stop_token) {\n    if (!options.lie_tokenizer_context || !options.lie_tokenize ||\n        !options.lie_token_text || !options.lie_eos_token ||\n        !options.lie_is_stop_token) {\n      AssignError(error_msg,\"incomplete borrowed C17 tokenizer methods\");\n      return nullptr;\n    }\n  } else {\n    m->tokenizer_ =\n        tokenization::QwenTokenizer::CreateFromGguf(*m->reader_, error_msg);\n    if (!m->tokenizer_) return nullptr;\n  }"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Move selected Qwen GatedDense vector-pair, shared-half pair and post-projection activation selection into C17. Retain numerical calls, error order, stage identity and fallback.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!MatrixRows(n_tokens) && up.type == GgmlType::kQ8_0 &&\n      gate.type == GgmlType::kQ8_0 && up.rows == gate.rows &&\n      up.cols == gate.cols) {",
+      "new": "  const lie_qwen_gated_dense_request gated_request{\n      {static_cast<std::uint32_t>(up.type), up.cols, up.rows},\n      {static_cast<std::uint32_t>(gate.type), gate.cols, gate.rows},\n      down != nullptr\n          ? lie_qwen_gated_dense_binding{\n                static_cast<std::uint32_t>(down->type), down->cols, down->rows}\n          : lie_qwen_gated_dense_binding{},\n      n_tokens, static_cast<std::uint32_t>(options_.max_batch),\n      model_->max_half_cols(), prefill_phase, down != nullptr};\n  const auto gated_pre = lie_qwen_gated_dense_pre_route(&gated_request);\n  if (gated_pre == LIE_QWEN_GATED_VEC_PAIR) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (n_tokens >= 96 && n_tokens <= options_.max_batch && down != nullptr &&\n      up.type == GgmlType::kQ8_0 && gate.type == GgmlType::kQ8_0 &&\n      up.rows == 640 && gate.rows == up.rows && up.cols == 2560 &&\n      gate.cols == up.cols && down->cols == up.rows &&\n      DenseF16Route(*down, n_tokens)) {",
+      "new": "  if (gated_pre == LIE_QWEN_GATED_SHARED_HALF) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (down != nullptr && down->cols == up.rows && MatrixRows(n_tokens) &&\n      n_tokens <= options_.max_batch) {\n    if (DenseF16Route(*down, n_tokens)) {",
+      "new": "  const auto gated_activation =\n      lie_qwen_gated_dense_activation_route(&gated_request);\n  if (gated_activation != LIE_QWEN_GATED_GENERIC) {\n    if (gated_activation == LIE_QWEN_GATED_HALF_ACT) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (down->type == GgmlType::kQ8_0 &&\n        SwigluQ8Tiled(out, s_.shexp_gate, s_.x_q8t, n_tokens, up.rows,\n                      stream_)) {",
+      "new": "    if (gated_activation == LIE_QWEN_GATED_Q8_ACT &&\n        SwigluQ8Tiled(out, s_.shexp_gate, s_.x_q8t, n_tokens, up.rows,\n                      stream_)) {"
+    }
+  ]
+}

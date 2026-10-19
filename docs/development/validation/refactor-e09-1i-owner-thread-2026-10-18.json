@@ -1,0 +1,56 @@
+{
+  "schema": "lie.refactor.e09.owner-thread.v1",
+  "date": "2026-10-18",
+  "block": "E09.1i",
+  "scope": "Remove the Qwen bridge's duplicate C++ creator-thread identity and consult the existing C17 model-root identity without changing owner-error or Vision prompt retirement behavior.",
+  "source_sha256": {
+    "include/lie/model_root.h": "8f9553f0f2e32d29b86102c2333cdfcee82f36bf7f896181a9a09106ae976b9f",
+    "src/model_root.c": "24e2e371332ef84c8752202daf90d11923e257fe31d7707062d76deb6a94cd60",
+    "adapters/gufo.cpp": "70fc107653054c7b3f793d27b18412765c2d8b53432fc02c975b04d16e889458",
+    "tests/test_model_root.c": "3c4f5c10978ba54e76652b8ebc80caa2c3771d1672c0a7c89cde695b5144caf9"
+  },
+  "checks": [
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e09-sequence-control-asan-20261018 -R ^core-model-root-loans$",
+      "exit_code": 0,
+      "passed": "1/1"
+    },
+    {
+      "command": "GPU-masked selected optimized cache-OFF product relink of test-model-root, synapse-lie-bench and synapse-lie-server; CTest core-model-root-loans",
+      "exit_code": 0,
+      "passed": "1/1",
+      "paired_build_id": "ref-e09h-selected-product-20261018",
+      "bench_sha256": "0a2e6fa5ab08fe76f1e0bb2b2ada0f74c7d829ce7d8b8fa27a0d427474694a72",
+      "server_sha256": "4084890b5a136a732b85842f0532e5229d72025b8b168dc790fdb819aae0dd36"
+    },
+    {
+      "command": "GPU-masked format-only cache-OFF product relink of test-model-root, synapse-lie-bench and synapse-lie-server; CTest core-model-root-loans",
+      "exit_code": 0,
+      "passed": "1/1",
+      "paired_build_id": "ref-e09h-format-product-20261018",
+      "bench_sha256": "5a71e95db2401bd68dd2526df1fdb9b8f6157d9759ffa0d9d9bbd14f3daaca85",
+      "server_sha256": "564f9f0c346813e636b04de643e49a6309b9f62f1670a826af6e524cc58dab6d"
+    },
+    {
+      "command": "C17 shared-owner synthetic checks: resident-probe-consumer, core-resident-sessions, core-prefill-kvc-runtime, core-prefix-cache",
+      "exit_code": 0,
+      "passed": "4/4",
+      "scope": "Selected product before the owner-thread edit; the fake executor does not call the changed model-root bridge. Supporting architecture evidence only."
+    },
+    {
+      "command": "GPU-masked bench and server --build-info in both linked profiles",
+      "exit_code": 0,
+      "paired_build_ids": [
+        "ref-e09h-selected-product-20261018",
+        "ref-e09h-format-product-20261018"
+      ]
+    }
+  ],
+  "artifact_note": "The E09.1h bench/server digests are historical build checkpoints. Those local product paths were relinked for E09.1i; its then-current digests are recorded here. The same paths were later relinked for E09.2, whose receipt records their current file digests. Product build IDs remained the same, so source and binary SHA256, not the build ID alone, identify each checkpoint.",
+  "verdict": {
+    "duplicate_cpp_thread_identity": "removed",
+    "provider_session_and_kv_owner": "open",
+    "original_model_or_gpu_benchmark": "not run",
+    "phase_e_complete": false
+  }
+}

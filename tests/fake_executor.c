@@ -24,6 +24,7 @@ lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_err
 #include <string.h>
 #include <time.h>
 struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp, close_fault; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state;
+  bool retained_close_fault;
   unsigned info_fault, kernel_plan_fault, kernel_plan_reads;
   bool reasoning_suffix;
   bool reasoning_alternative, reasoning_mismatch;
@@ -64,6 +65,22 @@ static atomic_uint_fast64_t domain_counter=1;
 static atomic_uint state_padding;
 static atomic_uint steering_fault;
 static atomic_bool close_fault;
+static atomic_uint retained_sequence_closes, retained_model_closes, model_close_calls;
+static atomic_bool sequence_close_success, model_close_success;
+static atomic_bool partial_sequence_create, configure_fault;
+void fake_retained_sequence_close(unsigned n, bool success) {
+    atomic_store(&retained_sequence_closes,n);atomic_store(&sequence_close_success,success);
+}
+void fake_retained_model_close(unsigned n, bool success) {
+    atomic_store(&retained_model_closes,n);atomic_store(&model_close_success,success);
+}
+void fake_partial_sequence_create(bool on) {atomic_store(&partial_sequence_create,on);}
+void fake_configure_fault(bool on) {atomic_store(&configure_fault,on);}
+static bool retain_close(atomic_uint *remaining) {
+    unsigned n=atomic_load(remaining);
+    while(n) if(atomic_compare_exchange_weak(remaining,&n,n-1))return true;
+    return false;
+}
 static atomic_bool live_sessions;
 void fake_live_sessions(bool enabled) {atomic_store(&live_sessions,enabled);}
 void fake_close_fault(bool enabled){atomic_store(&close_fault,enabled);}
@@ -114,6 +131,9 @@ void fake_barrier_arm(void) { fake_barrier_arm_phase(FAKE_DECODE); }
 void fake_barrier_wait(void) { pthread_mutex_lock(&gate); while (!entered) pthread_cond_wait(&condition,&gate); pthread_mutex_unlock(&gate); }
 void fake_barrier_release(void) { pthread_mutex_lock(&gate); held=false; pthread_cond_broadcast(&condition); pthread_mutex_unlock(&gate); }
 void fake_calls_reset(void) {
+    fake_retained_sequence_close(0,false);fake_retained_model_close(0,false);
+    fake_partial_sequence_create(false);fake_configure_fault(false);
+    atomic_store(&model_close_calls,0);
     pthread_mutex_lock(&gate);memset(&last_constraints,0,sizeof(last_constraints));pthread_mutex_unlock(&gate);
     atomic_store(&steering_fault,0);
     atomic_store(&sampling_logits_fault,false);
@@ -123,7 +143,7 @@ void fake_calls_reset(void) {
 }
 fake_calls fake_calls_snapshot(void) {
     return (fake_calls){atomic_load(&prefill_calls),atomic_load(&decode_calls),atomic_load(&text_calls),
-                       atomic_load(&create_calls),atomic_load(&close_calls),atomic_load(&batch_calls),atomic_load(&capture_calls),atomic_load(&restore_calls)};
+                       atomic_load(&create_calls),atomic_load(&close_calls),atomic_load(&batch_calls),atomic_load(&capture_calls),atomic_load(&restore_calls),atomic_load(&model_close_calls)};
 }
 static unsigned decode_delay_ns=1000000;
 void fake_decode_delay_ns(unsigned delay) { assert(delay<1000000000);decode_delay_ns=delay; }
@@ -162,13 +182,14 @@ lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model
     else if(!strcmp(path,":fixture-bad-info-vocab:"))info_fault=3;
     else if(!strcmp(path,":fixture-bad-info-width:"))info_fault=4;
     else if(!strcmp(path,":fixture-bad-info-speculation:"))info_fault=5;
-    if ((!info_fault&&strcmp(path,":fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-reasoning-suffix:")&&
+    if ((!info_fault&&strcmp(path,":fixture:")&&strcmp(path,":embedded-mtp-fixture:")&&strcmp(path,":fixture-prefill-limit:")&&strcmp(path,":fixture-reasoning-suffix:")&&
          strcmp(path,":fixture-reasoning-alt:")&&strcmp(path,":fixture-reasoning-none:")&&
-         strcmp(path,":fixture-reasoning-invalid:")&&strcmp(path,":fixture-reasoning-mismatch:")&&strcmp(path,":fixture-model-close-failure:")) ||
+         strcmp(path,":fixture-reasoning-invalid:")&&strcmp(path,":fixture-reasoning-mismatch:")&&strcmp(path,":fixture-model-close-failure:")&&strcmp(path,":fixture-model-retained-close-failure:")&&strcmp(path,":fixture-model-partial-open:")) ||
         o->abi_version!=LIE_EXECUTOR_ABI) return error(e,LIE_INVALID,"fixture_path_required");
     lie_model *m=calloc(1,sizeof(*m)); assert(m);
     m->domain=atomic_fetch_add(&domain_counter,1);m->owner=pthread_self(); m->width=1; m->context=o->context_tokens; m->chunk=o->prefill_chunk_tokens;m->info_fault=info_fault;m->kernel_plan_fault=atomic_load(&kernel_plan_fault);
     m->close_fault=!strcmp(path,":fixture-model-close-failure:");
+    m->retained_close_fault=!strcmp(path,":fixture-model-retained-close-failure:");
     if(!strcmp(path,":fixture-prefill-limit:")&&m->chunk>8)m->chunk=8;
     m->reasoning_suffix = !strcmp(path, ":fixture-reasoning-suffix:");
     m->reasoning_alternative = !strcmp(path, ":fixture-reasoning-alt:");
@@ -181,7 +202,9 @@ lie_status lie_gufo_open(const char *path, const lie_model_options *o, lie_model
         m->reasoning_suffix ? "\n</think>\n\n" : "</think>");
     if(!strcmp(path, ":fixture-reasoning-none:"))lie_reasoning_format_init(&m->reasoning_format);
     if(!strcmp(path, ":fixture-reasoning-invalid:"))m->reasoning_format.supported = 2;
-    *out=m; return LIE_OK;
+    *out=m;
+    if(!strcmp(path,":fixture-model-partial-open:")){m->failed=true;return error(e,LIE_BACKEND_FAILED,"synthetic_partial_model_open");}
+    return LIE_OK;
 }
 lie_status lie_model_get_info(lie_model *m, lie_model_info *out, lie_error *e) {
     (void)e; owner(m); *out=(lie_model_info){.abi_version=LIE_EXECUTOR_ABI,.context_tokens=m->context,.vocab_tokens=2048,.prefill_capacity=m->chunk,.native_batch_capacity=m->width,.speculative_supported=m->mtp};
@@ -229,7 +252,15 @@ lie_status lie_model_kernel_plan_snapshot(lie_model *m,
     }
     return LIE_OK;
 }
-lie_status lie_model_close(lie_model **m, lie_error *e) { owner(*m); assert(!(*m)->sequences); bool fault=(*m)->close_fault||atomic_exchange(&model_close_fault,false); lie_steering_bank_release(&(*m)->steering_bank); free(*m); *m=NULL; return fault?error(e,LIE_BACKEND_FAILED,"synthetic_model_close_failure"):LIE_OK; }
+lie_status lie_model_close(lie_model **m, lie_error *e) {
+    owner(*m);assert(!(*m)->sequences);atomic_fetch_add(&model_close_calls,1);
+    barrier(FAKE_MODEL_CLOSE);
+    if((*m)->retained_close_fault || retain_close(&retained_model_closes))return atomic_load(&model_close_success)?LIE_OK:
+        error(e,LIE_BACKEND_FAILED,"synthetic_retained_model_close_failure");
+    bool fault=(*m)->close_fault||atomic_exchange(&model_close_fault,false);
+    lie_steering_bank_release(&(*m)->steering_bank);free(*m);*m=NULL;
+    return fault?error(e,LIE_BACKEND_FAILED,"synthetic_model_close_failure"):LIE_OK;
+}
 lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages, size_t count, int32_t *out, size_t capacity, size_t *required, lie_error *e) {
     owner(m); assert(count && !m->failed);
     if(atomic_load(&control_tokenizer)){
@@ -359,11 +390,15 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
         lie_status rc=lie_steering_policy_create(&o,&s->steering_policy,e);
         if(rc!=LIE_OK){free(s->prompt);free(s);return rc;}
     }
-    atomic_fetch_add(&create_calls,1);atomic_init(&s->cancelled,false); ++m->sequences; *out=s; return LIE_OK;
+    atomic_fetch_add(&create_calls,1);atomic_init(&s->cancelled,false); ++m->sequences; *out=s;
+    return atomic_exchange(&partial_sequence_create,false)?
+        error(e,LIE_BACKEND_FAILED,"synthetic_partial_sequence_create_failure"):LIE_OK;
 }
 lie_status lie_sequence_close(lie_sequence **s, lie_error *e) {
     owner((*s)->model); atomic_fetch_add(&close_calls,1);
     barrier(FAKE_CLOSE);
+    if(retain_close(&retained_sequence_closes))return atomic_load(&sequence_close_success)?LIE_OK:
+        error(e,LIE_BACKEND_FAILED,"synthetic_retained_sequence_close_failure");
     bool fault=atomic_exchange(&close_fault,false);
     --(*s)->model->sequences; lie_steering_policy_release(&(*s)->steering_policy);free((*s)->prompt);free(*s); *s=NULL;
     return fault ? error(e,LIE_BACKEND_FAILED,"synthetic_sequence_close_failure") : LIE_OK;
@@ -542,7 +577,8 @@ lie_status lie_sequence_set_eos_policy(lie_sequence *s,lie_eos_policy p,lie_erro
     s->eos_policy=p;return LIE_OK;
 }
 lie_status lie_sequence_configure(lie_sequence *s,const lie_generation_options *o,lie_error *e) {
-    (void)e; owner(s->model); assert(!s->position||s->live_configuring);
+    owner(s->model); assert(!s->position||s->live_configuring);
+    if(atomic_exchange(&configure_fault,false))return error(e,LIE_INVALID,"synthetic_configuration_refusal");
     /* Internal synthetic submissions historically use an all-zero request. */
     assert(!o->abi_version || (o->abi_version==LIE_GENERATION_ABI && o->struct_bytes==sizeof(*o)));
     assert(lie_penalty_options_valid(&o->penalties));
@@ -771,7 +807,9 @@ lie_status lie_model_chat_anchor(lie_model *m,const int32_t *t,size_t n,size_t *
 
 lie_status lie_backend_open_mtp(const char *p,const lie_model_options *o,uint32_t width,const char *predictor,uint32_t drafts,lie_model **m,lie_error *e){
     if(!predictor)return LIE_INVALID;
-    uint32_t cap=!strcmp(predictor,":wide-fixture:")?12:(!strcmp(predictor,":fixture:")||!strcmp(predictor,":no-state-fixture:"))?7:0;
+    uint32_t cap=!strcmp(predictor,":wide-fixture:")||
+        (!strcmp(p,":embedded-mtp-fixture:")&&!strcmp(predictor,p))?12:
+        (!strcmp(predictor,":fixture:")||!strcmp(predictor,":no-state-fixture:"))?7:0;
     if(!cap||drafts>cap)return LIE_INVALID;
     if(!drafts)drafts=cap;
     lie_status rc=lie_backend_open_batch(p,o,width,m,e);if(rc==LIE_OK){(*m)->mtp=true;(*m)->drafts=drafts;(*m)->predictor=cap==12?2:1;(*m)->mtp_state=strcmp(predictor,":no-state-fixture:")!=0;}return rc;

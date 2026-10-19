@@ -903,7 +903,16 @@ static void preparation_changed_chunk(int fd) {
     consume_prepared(p, stage, &seq, next, 1, prefix[0], prefix[1]);
     assert(lie_qwen_preparation_release(p, next, NULL) == LIE_OK);
     uint32_t outstanding = 0;
-    assert(lie_qwen_preparation_progress(p, &outstanding, NULL) == LIE_OK && !outstanding);
+    /* Invalidation retires the logical ticket immediately, but an already
+     * running speculative pread retains storage until its completion arrives.
+     * Drain that owned work before asserting the final empty state. */
+    for (unsigned attempt = 0; attempt < 5; ++attempt) {
+        assert(lie_qwen_preparation_progress(p, &outstanding, NULL) == LIE_OK);
+        if (!outstanding) break;
+        struct pollfd ready = {lie_row_reader_fd(r), POLLIN, 0};
+        assert(poll(&ready, 1, 1000) > 0);
+    }
+    assert(!outstanding);
     assert(lie_qwen_preparation_describe(p, &info) == LIE_OK);
     /* The discarded speculative plan can be cancelled before or after its
      * physical read. Its read-call count is not a deterministic oracle. */

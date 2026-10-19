@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 Qwen session snapshot version14 host envelope and payload validation; executor and MTP policy unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "#include \"lie/qwen_session_control.h\"",
+      "new": "#include \"lie/qwen_session_control.h\"\n#include \"lie/qwen_snapshot_host.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "/// Host-side session fields ahead of the executor payload: the token\n/// history and the logits of the last token.\nstruct SessionSnapshotHeader {\n  std::array<char, 8> magic;\n  std::uint32_t version;\n  std::uint32_t vocab_size;\n  std::uint32_t token_count;\n  std::uint32_t hidden_rows;\n  std::uint64_t executor_bytes;\n  MtpLengthState draft_policy;\n  std::uint32_t image_identity_bytes;\n  std::uint32_t policy_concurrency;\n  std::uint32_t reserved{0};\n};\nstatic_assert(std::is_trivially_copyable_v<SessionSnapshotHeader>);\n\nstd::uint64_t SessionSnapshotHostBytes(std::uint32_t token_count,\n                                       std::uint32_t vocab_size,\n                                       std::size_t image_bytes) {\n  return sizeof(SessionSnapshotHeader) + image_bytes +\n         std::uint64_t{token_count} * sizeof(std::int32_t) +\n         std::uint64_t{vocab_size} * sizeof(float);\n}\n\n",
+      "new": "static_assert(sizeof(MtpLengthState) == LIE_QWEN_DRAFT_POLICY_BYTES);\n\nstd::uint64_t SessionSnapshotHostBytes(std::uint32_t token_count,\n                                       std::uint32_t vocab_size,\n                                       std::size_t image_bytes) {\n  std::size_t bytes = 0;\n  lie_error error{};\n  return lie_qwen_snapshot_host_size(token_count, vocab_size, image_bytes,\n                                      &bytes, &error) == LIE_OK ? bytes : 0;\n}\n\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const SessionSnapshotHeader header{\n      .magic = kSessionSnapshotMagic,\n      .version = kSnapshotPayloadVersion,\n      .vocab_size = model_->VocabSize(),\n      .token_count = token_count,\n      .hidden_rows = hidden_rows,\n      .executor_bytes = executor_bytes,\n      .draft_policy = draft_length_.State(),\n      .image_identity_bytes = static_cast<std::uint32_t>(identity.size()),\n      .policy_concurrency = model_->DecodeConcurrency(),\n  };\n  std::memcpy(out, &header, sizeof(header));\n  out += sizeof(header);\n  if (!identity.empty())\n    std::memcpy(out, identity.data(), identity.size());\n  out += identity.size();\n  std::memcpy(out, tokens_.data(), tokens_.size() * sizeof(std::int32_t));\n  out += tokens_.size() * sizeof(std::int32_t);\n  std::memcpy(out, logits_.data(), logits_.size() * sizeof(float));\n  out += logits_.size() * sizeof(float);\n",
+      "new": "  lie_qwen_snapshot_header header{};\n  std::copy(kSessionSnapshotMagic.begin(), kSessionSnapshotMagic.end(),\n            header.magic);\n  header.version = kSnapshotPayloadVersion;\n  header.vocab_size = model_->VocabSize();\n  header.token_count = token_count;\n  header.hidden_rows = hidden_rows;\n  header.executor_bytes = executor_bytes;\n  const auto draft_state = draft_length_.State();\n  std::memcpy(header.draft_policy, &draft_state, sizeof(draft_state));\n  header.image_identity_bytes = static_cast<std::uint32_t>(identity.size());\n  header.policy_concurrency = model_->DecodeConcurrency();\n  lie_error host_error{};\n  std::size_t executor_offset = 0;\n  if (lie_qwen_snapshot_host_pack(snapshot->data_.get(),\n          static_cast<std::size_t>(host_bytes + executor_bytes), &header,\n          identity.data(), tokens_.data(), logits_.data(), &executor_offset,\n          &host_error) != LIE_OK) {\n    AssignError(error_msg, host_error.message);\n    return nullptr;\n  }\n  std::uint8_t* out = snapshot->data_.get() + executor_offset;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::uint8_t* out = snapshot->data_.get();\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  SessionSnapshotHeader header{};\n  if (payload.size() < sizeof(header)) {\n    AssignError(error_msg, \"session snapshot is truncated\");\n    return false;\n  }\n  std::memcpy(&header, payload.data(), sizeof(header));\n  if (header.magic != kSessionSnapshotMagic ||\n      header.version != kSnapshotPayloadVersion) {\n    AssignError(error_msg, \"session snapshot format is not supported\");\n    return false;\n  }\n  if (header.vocab_size != model_->VocabSize() || header.token_count == 0 ||\n      header.policy_concurrency != model_->DecodeConcurrency() ||\n      header.token_count > ContextSize() ||\n      (header.image_identity_bytes != 0 && header.image_identity_bytes != 32) ||\n      payload.size() != SessionSnapshotHostBytes(header.token_count,\n                                                 header.vocab_size,\n                                                 header.image_identity_bytes) +\n                            header.executor_bytes) {\n    AssignError(error_msg, \"session snapshot does not fit this session\");\n    return false;\n  }\n",
+      "new": "  lie_qwen_snapshot_host_view view{};\n  lie_error host_error{};\n  if (lie_qwen_snapshot_host_parse(payload.data(), payload.size(),\n          model_->VocabSize(), ContextSize(), model_->DecodeConcurrency(),\n          &view, &host_error) != LIE_OK) {\n    AssignError(error_msg, host_error.message);\n    return false;\n  }\n  const auto& header = view.header;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (!restored_policy.Restore(header.draft_policy)) {",
+      "new": "  MtpLengthState restored_state{};\n  std::memcpy(&restored_state, header.draft_policy, sizeof(restored_state));\n  if (!restored_policy.Restore(restored_state)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const std::uint8_t* in = payload.data() + sizeof(header);\n  std::vector<std::uint8_t> image_identity(in,\n                                           in + header.image_identity_bytes);\n  if (!image_identity.empty() &&\n      !std::ranges::equal(image_identity, ImageIdentity(header.token_count))) {\n    AssignError(error_msg,\n                \"image snapshot requires its matching prompt attachment\");\n    return false;\n  }\n  in += header.image_identity_bytes;\n  lie::session_storage::Buffer<std::int32_t> tokens(header.token_count);\n  std::memcpy(tokens.data(), in, tokens.size() * sizeof(std::int32_t));\n  in += tokens.size() * sizeof(std::int32_t);\n  lie::session_storage::Buffer<float> logits(header.vocab_size);\n  std::memcpy(logits.data(), in, logits.size() * sizeof(float));\n  in += logits.size() * sizeof(float);\n\n",
+      "new": "  std::vector<std::uint8_t> image_identity(\n      view.image_identity, view.image_identity + header.image_identity_bytes);\n  if (!image_identity.empty() &&\n      !std::ranges::equal(image_identity, ImageIdentity(header.token_count))) {\n    AssignError(error_msg,\n                \"image snapshot requires its matching prompt attachment\");\n    return false;\n  }\n  lie::session_storage::Buffer<std::int32_t> tokens(header.token_count);\n  std::memcpy(tokens.data(), view.tokens, tokens.size() * sizeof(std::int32_t));\n  lie::session_storage::Buffer<float> logits(header.vocab_size);\n  std::memcpy(logits.data(), view.logits, logits.size() * sizeof(float));\n\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              in, static_cast<std::size_t>(header.executor_bytes))",
+      "new": "              view.executor, static_cast<std::size_t>(header.executor_bytes))"
+    }
+  ]
+}

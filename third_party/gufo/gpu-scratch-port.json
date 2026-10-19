@@ -1,0 +1,42 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-r33-20261016",
+  "reference_files": {
+    "src/models/qwen38_flash_next/kernels/rocm/mmq/common.hpp": "0fce41f52d8c53d5e5077389f810e5ac84edf780890e938dc43d64929f386788",
+    "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_ggml_stubs.hip.cpp": "ca4efcaa2b6286068f364f759a1a1dac14e007eda478d8cffb2c8e808c189e78",
+    "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq_prelude.h": "a57dff87da5cc96ab8e8c44389e30d156ffce74c5b5b22567f653b140cc0109e",
+    "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp": "42ab713abf3ef013e78d23e55f8c3c91479ecea9c1d42e24b8368d7cbd28810f",
+    "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.h": "83b75ff278b15ca00b64a83cf51bd37290c7f06a7c34f8c6aff5fa689d3d5603",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "e7cd72ab1a5dc6b22a44b7846858343f78825e9f8375bee760083cc1c6f1da73",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "ee551c0eb7b672a2fffb73845003f2ce5bf7684a8c7971fdd6d73d27e43935bb",
+    "src/models/qwen38_flash_next/kernels/rocm/batch.cpp": "2401896e4f7a22ab6257906c9ae06c83f45a29e0d525274fbb5da0773faec4e1",
+    "src/models/qwen38_flash_next/kernels/rocm/q2_decode_down_rows.hip": "7c7557bcedc0723bcfedec0163597634b76823356dcd185993b74015af9cf0dc",
+    "src/models/qwen38_flash_next/kernels/rocm/kernels.hpp": "7617ca09bbbb29ebf162cda7e50880dec88e3767cefeef9c1c2e8a7351aff32c"
+  },
+  "original_stack_pool_sha256": "c319c30b89cca8c6f13b8f2b0be4ec698aa3075dd1b975d5c3217d1d247abf42",
+  "stateful_symbols": {
+    "qfn_mmq_q8_0_dense": "lie_qwen_mmq_q8_0_dense",
+    "qfn_mmq_q4_K_moe_pair_unique": "lie_qwen_mmq_q4_K_moe_pair_unique",
+    "qfn_mmq_moe_vec": "lie_qwen_mmq_moe_vec",
+    "qfn_mmq_moe_gated_vec": "lie_qwen_mmq_moe_gated_vec",
+    "qfn_mmq_q2_K_moe_raw": "lie_qwen_mmq_q2_K_moe_raw",
+    "qfn_mmq_iq2_xxs_moe_raw": "lie_qwen_mmq_iq2_xxs_moe_raw",
+    "qfn_mmq_q8_0_moe_raw": "lie_qwen_mmq_q8_0_moe_raw",
+    "qfn_mmq_q4_K_moe_raw": "lie_qwen_mmq_q4_K_moe_raw",
+    "qfn_mmq_q5_1_moe_raw": "lie_qwen_mmq_q5_1_moe_raw",
+    "qfn_mmq_q5_K_moe_raw": "lie_qwen_mmq_q5_K_moe_raw"
+  },
+  "original_numerical_sections_unchanged": true,
+  "arena_alignment": 256,
+  "initial_arena_bytes": 268435456,
+  "growth": "power of two, only no live loans, drain/free/allocate order",
+  "remaining": [
+    "Final checked C17 model/session/graph root; legacy matrix close and destructor fail-fast are not retirement",
+    "GLM fixed workspaces already have their own C17 session owner; no pool algorithm replacement",
+    "Final GPU/model/graph/performance qualification",
+    "Original upstream GPU test callers retain the historical private ABI as reference-only fixtures; final owned fixtures must use explicit roots before qualification."
+  ],
+  "gpu_qualified": false,
+  "performance_measured": false
+}

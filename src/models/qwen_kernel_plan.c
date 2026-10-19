@@ -1,0 +1,82 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/qwen_matrix.h"
+#include <stdio.h>
+#include <string.h>
+
+static lie_status invalid(lie_error *e,const char *message) {
+    if(e)snprintf(e->message,sizeof(e->message),"%s",message);
+    return LIE_BACKEND_FAILED;
+}
+static uint64_t word(uint64_t hash,uint32_t value) {
+    for(unsigned i=0;i<4;++i){hash^=(uint8_t)(value>>(8*i));hash*=UINT64_C(1099511628211);}
+    return hash;
+}
+static uint32_t policy(uint32_t type) {
+    switch(type){
+    case LIE_GGUF_Q8_0:return LIE_QWEN_POLICY_Q8;
+    case LIE_GGUF_F32:return LIE_QWEN_POLICY_F32;
+    case LIE_GGUF_F16:return LIE_QWEN_POLICY_F16;
+    case LIE_GGUF_BF16:return LIE_QWEN_POLICY_BF16;
+    default:return 0;
+    }
+}
+static uint64_t routes(uint32_t type) {
+    if(type==LIE_GGUF_Q8_0)return (UINT64_C(1)<<LIE_QWEN_DENSE_Q8_VEC)|
+        (UINT64_C(1)<<LIE_QWEN_DENSE_Q8_F16)|(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_I8);
+    uint64_t mask=UINT64_C(1)<<LIE_QWEN_DENSE_SMALL;
+    return mask|(UINT64_C(1)<<(type==LIE_GGUF_F32?LIE_QWEN_DENSE_F32_BLAS:
+        type==LIE_GGUF_F16?LIE_QWEN_DENSE_F16_BLASLT:LIE_QWEN_DENSE_BF16_BLASLT));
+}
+void lie_qwen_matrix_observer_init(lie_qwen_matrix_observer *o,uint64_t half) {
+    memset(o,0,sizeof(*o));lie_kernel_plan_info_init(&o->plan);
+    snprintf(o->plan.provider,sizeof(o->plan.provider),"qwen-dense");o->max_half_cols=half;
+}
+lie_status lie_qwen_matrix_observer_bind(lie_qwen_matrix_observer *o,const char *role,
+    uint32_t source_type,uint32_t type,uint32_t k,uint32_t m,uint16_t indices[2],lie_error *e) {
+    if(!o||!role||!*role||strlen(role)>=LIE_KERNEL_PLAN_NAME_BYTES||!indices)
+        return invalid(e,"Invalid Qwen matrix observer binding");
+    const lie_qwen_dense_request probe={type,k,m,1,false,o->max_half_cols};
+    lie_qwen_dense_route route;
+    lie_status status=lie_qwen_dense_route_make(&probe,&route,e);
+    if(status!=LIE_OK)return status;
+    for(uint32_t i=0;i<o->plan.count;i+=2){const lie_kernel_plan_entry *entry=&o->plan.entries[i];
+        if(entry->storage_type==source_type&&o->device_type[i]==type&&entry->k==k&&entry->m==m&&
+           !strcmp(entry->name,role)){indices[0]=(uint16_t)i;indices[1]=(uint16_t)(i+1);return LIE_OK;}
+    }
+    if(o->plan.count>LIE_KERNEL_PLAN_MAX_ENTRIES-2)
+        return invalid(e,"Qwen matrix observer catalog capacity exceeded");
+    uint32_t role_id=UINT32_C(2166136261);
+    for(const char *p=role;*p;++p){role_id^=(unsigned char)*p;role_id*=UINT32_C(16777619);}
+    if(role_id==UINT32_MAX)--role_id;
+    uint64_t hash=o->plan.supported?o->plan.fingerprint:UINT64_C(14695981039346656037);
+    for(uint32_t phase=0;phase<2;++phase){uint32_t index=o->plan.count++;
+        lie_kernel_plan_entry *entry=&o->plan.entries[index];
+        *entry=(lie_kernel_plan_entry){.role=role_id,.phase=phase,.storage_type=source_type,
+            .k=k,.m=m,.experts=1,.selected_variant=policy(type),.requested=true,.compiled=true};
+        snprintf(entry->name,sizeof(entry->name),"%s",role);o->device_type[index]=type;o->allowed_routes[index]=routes(type);
+        const uint32_t facts[]={role_id,phase,source_type,type,k,m,entry->selected_variant};
+        for(size_t f=0;f<sizeof(facts)/sizeof(*facts);++f)hash=word(hash,facts[f]);
+        indices[phase]=(uint16_t)index;
+    }
+    o->plan.fingerprint=hash?hash:1;o->plan.supported=true;
+    return LIE_OK;
+}
+void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
+    const lie_qwen_dense_request *r,lie_qwen_dense_route route) {
+    if(!o||o->failed)return;
+    /* Selection already occurred once at the numerical boundary. Do not
+     * repeat shape resolution, allocation or synchronization while observing. */
+    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_BF16_BLASLT||
+       !(o->allowed_routes[index]&(UINT64_C(1)<<route))){o->failed=true;return;}
+    lie_kernel_plan_entry *entry=&o->plan.entries[index];
+    if(r->storage_type!=o->device_type[index]||r->k!=entry->k||r->m!=entry->m||
+       r->max_half_cols!=o->max_half_cols||entry->dispatch_count==UINT64_MAX){o->failed=true;return;}
+    ++entry->dispatch_count;entry->observed_route_mask|=UINT64_C(1)<<route;
+}
+lie_status lie_qwen_matrix_observer_snapshot(const lie_qwen_matrix_observer *o,
+    lie_kernel_plan_info *out,lie_error *e) {
+    if(!o||!out||out->abi_version!=LIE_KERNEL_PLAN_ABI||out->struct_bytes!=sizeof(*out))
+        return invalid(e,"Invalid Qwen matrix observer snapshot");
+    if(o->failed)return invalid(e,"Qwen reached matrix launcher disagrees with admitted catalog");
+    *out=o->plan;return LIE_OK;
+}

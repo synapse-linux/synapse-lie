@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No original-model/GPU inference or performance test",
+    "Vision tokens/grids/pixels and Gufo Model/Session remain transitional",
+    "Phase E remains open",
+    "Intermediate build timings are not comparison baselines; use the recorded historical build at phase-end"
+  ],
+  "format_only": {
+    "prompt_scope_recipe_applied": false,
+    "provider_receipt": "build/ref-e-vision-scope-format-r102-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "c9a879ed9d3ce2355aa68707947c3549674630caeb21be870f3159b18dd40578"
+  },
+  "host_checks": {
+    "asan_ubsan": "exit0, ASAN_OPTIONS=detect_leaks=0; leak detection not claimed",
+    "git_diff_check": "exit0",
+    "strict_c17": "exit0, -std=c17 -Wall -Wextra -Werror"
+  },
+  "implementation": "C17 request scope owns ordered per-image prefix identities and final image cache identity; optimized provider Prompt borrows these while retaining tokens, grids and pixel payloads. Format-only provider retains its original Prompt. No numerical kernel or scheduling algorithm changed.",
+  "optimized": {
+    "bench_sha256": "213a7e94a63babd90fca710b70f3288639e3630eff09dcde1afdf58ff607f022",
+    "focused_ctest": "5/5 exit0: prefix identity, prompt placement, prompt identity ownership, C17 tokenizer, owned Vision tokenizer parity (text/one/two images)",
+    "gpu_masked_build_info": "bench and server exit0",
+    "product_build": "build/ref-e-vision-scope-product-r98-20261017",
+    "provider_receipt": "build/ref-e-vision-scope-r101-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "a58d9fffbbe41ee9d9e70bf74abd7fa9146722b01156550ebc06bc72b55c687d",
+    "server_sha256": "4d7e040729be94c8d52c89ae8d488b848198a7650124cef0674a3a4f774e6826"
+  },
+  "preserved_failures": [
+    {
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-prompt-scope-20261017/format-only-initial-failure.txt",
+      "stage": "first format-only provider"
+    },
+    {
+      "exit_code": 8,
+      "log": "evidence/ref-e-vision-prompt-scope-20261017/focused-ctest-initial-failure.txt",
+      "stage": "initial broad CTest selection"
+    }
+  ],
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E optimized Qwen Vision prompt prefix/full identity ownership in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "CMakeLists.txt": "8c5d8f5b89b60ea473dbe31134dfd2debf8a7414e921258ef28c995e32efd356",
+    "adapters/gufo-state/access.hpp": "2d2f384f908fd0d0f9610b98d0ba559d4bf8d81689b8734cd1bb7160bbc760e4",
+    "adapters/gufo-state/qwen-vision-prompt-scope-owned-edits.json": "091b93592d3f04faf50610fd056bee28b7c16acc5b3ec473f5b67cf652cf6b53",
+    "adapters/gufo.cpp": "933ff6bf3813336f9d31371fa39a7139a93d298710e56c7b521528f366846a3b",
+    "cmake/provider/Source.cmake": "e34062a25050f5cde5a5f2acfcaed26c4f55ace3799d8112718eac0f63240025",
+    "cmake/qwen-matrix.cmake": "a00c5f8a656be51f7b70c459259df77120e4c3de0d6de8ee123fb12e4b1921a8",
+    "include/lie/qwen_vision_prompt_scope.h": "0188b5df592be173c5b6d1e6c3e58f5ec935d6d597d0b154e122c76b865b6b0f",
+    "src/models/qwen_vision_prompt_scope.c": "d2c44bb069b53b395461fb1e8075db0e6085b72ea2875e64df770ee6cca13e2d",
+    "tests/test_qwen_vision_prompt_scope.c": "1b5aad12eeadf20187a8a21e41846cd9159afc8e9d72f376c382d89b332b20c6",
+    "tests/test_qwen_vision_tokenizer.cpp": "5b4383dc1b495ee8992975830b7b4616c523fb2d641271a7fda2e4f5e3ae05ae"
+  }
+}

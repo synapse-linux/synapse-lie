@@ -1,0 +1,85 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07.QR2d selected Qwen GDN output host route",
+  "source_snapshot_commit": "1fa9c071",
+  "scope": "Selected LinearAttention uses a C17 host route for the convolved F16 probe, tiled Q8 versus F16 output, row split and deferred output projection. DenseF16Route, HIP numerical calls, short-tail precision, snapshot/state lifetime, original errors and project_output=false output preparation stay in the executor. Batched GDN remains on its original F32 path. Format-only source retains old decisions. No model inference or GPU execution.",
+  "source_sha256": {
+    "CMakeLists.txt": "cd845bdd567cfd5a8364e85c29fac66a03a609681456c63e90355eb554230fdf",
+    "cmake/provider/Source.cmake": "6f38ff21b9e3d11f6a7dd11f6d83caee52b75805ee497fc9ba82b55165efc8b0",
+    "include/lie/qwen_recurrent.h": "1ef9683d00c0542a81332c783854190404e1658a441a22776918c484eddf523c",
+    "src/models/qwen_recurrent.c": "d255272b256e42c141a95feafb4799e42323556f9b333e355670878a99820c6a",
+    "adapters/gufo-state/qwen-gdn-output-host-owned-edits.json": "cba5d9575aa92ee2c59dcc15c523e21755cad4e29687d412ed4dcd9e8fe9b5a2",
+    "tests/test_qwen_gdn_host_route.cpp": "8ccf603716993f8dc092a64dcf6dfe88f9f100292a96d3833c387eaf65184d06",
+    "tests/qwen_gdn_host_recipe.cmake": "85fce4938d5ca7de286294b86e68948123d98f658c323ba6faacabbe2d3791e4",
+    "docs/development/E07-QWEN-HC-RECURRENT-REMAINDER-2026-10-17.md": "0e95a688f17838e020e9865111da9ed95745f95b01f461ec539ac073c1c236bf"
+  },
+  "profiles": {
+    "selected": {
+      "provider_build": "build/ref-e07-qwen-gdn-r1-20261017",
+      "provider_receipt_sha256": "72dc173ef2d654a4eaad2ce940a3e96c543ec0667f2bfae9bc245da4e41c8a0c",
+      "provider_libraries_hash_verified": 3,
+      "executor_cpp_sha256": "07a571d4e21a873e9ca84c0dbbd1331401a00e6b319329e1938a61cb2f5f586d",
+      "batch_cpp_sha256": "500f1d629b8b2b8d7db62de3b6186f3c0378f16226088e6ea6f517cf708fae9d",
+      "product_build": "build/ref-e07-qwen-gdn-product-r1-20261017",
+      "cmake_cache_sha256": "8a0d911a26e4df5f123eb404972f64d7f0aeb209cde267ccd0691568aef84eaa",
+      "bench_sha256": "1fbffe23d7a9f5b3196a3631b8bdbd8acf26ca27a62ac3c6bbe20f06e4d65f86",
+      "server_sha256": "a310179aef62a4eec5b881e1a258a820252335ef7d8a804ad8bd479c8650fd61",
+      "build_id": "qwen-e07-gdn-r1"
+    },
+    "format_only": {
+      "provider_build": "build/ref-e07-qwen-gdn-format-r1-20261017",
+      "provider_receipt_sha256": "8a62c2f3820befc747285c6e57dd963fa25a30256e1b2a03a4cbaff69e6fc5da",
+      "provider_libraries_hash_verified": 3,
+      "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+      "batch_cpp_sha256": "5e447c87ea79c3a652c2ac854dc6bbd6dc66da453120a63c30aebf62ccc7d5b5",
+      "product_build": "build/ref-e07-qwen-gdn-format-product-r1-20261017",
+      "cmake_cache_sha256": "a92f3204b499fbba902eb71c2dd3f11ee00c791ff1f71858e66942e91a1f0f47",
+      "bench_sha256": "a15702224e996de49e36acae606f15dab2dc4c77bfc6b04be596dc93cf1f92a9",
+      "server_sha256": "42477621eda8e51466a34e436c1feeea4531047081206f0177485a7e4d1b58c9",
+      "build_id": "qwen-e07-gdn-format-r1"
+    }
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_gdn_host_recipe.cmake",
+      "exit_code": 0,
+      "finding": "selected GDN route once; numerical calls/errors and batched path preserved; format-only old choices retained"
+    },
+    {
+      "command": "normal and ASan/UBSan recurrent-launch, GDN original host-route and source-contract CTests",
+      "exit_code": 0,
+      "original_predicate_cases_per_run": 10368,
+      "tests_per_build": 3,
+      "sanitizer_environment": "ASAN_OPTIONS=detect_leaks=0 because LeakSanitizer fails under ptrace in this environment"
+    },
+    {
+      "command": "GPU-masked selected and format-only provider builds",
+      "exit_code": 0,
+      "libraries_hash_verified_each": 3
+    },
+    {
+      "command": "GPU-masked selected and format-only bench/server product builds",
+      "exit_code": 0
+    },
+    {
+      "command": "selected and format-only linked-product recurrent, GDN host and source CTests",
+      "exit_code": 0,
+      "passed": 6
+    },
+    {
+      "command": "four GPU-masked bench/server --build-info calls",
+      "exit_code": 0,
+      "matching_build_id_within_each_pair": true
+    }
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E07.G GLM remaining host dispatch",
+    "E07.V consolidated source/OFF check",
+    "E11 original-model dispatch and parity",
+    "E13 historical Q2 curve"
+  ]
+}

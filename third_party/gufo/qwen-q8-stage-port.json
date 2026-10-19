@@ -1,0 +1,35 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "selected_source_path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+  "selected_source_sha256": "96e5d7ebbb957e42ee562c2ca3db26cc5b73eb0b4648063a109d64aa735f493d",
+  "control_variant_directory": ".deps/gufo-state-access-refactor-e-provider-r2-20261015",
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "kernels": {
+    "QuantizeQ8TiledVec4Kernel": "bedc093e161985c7258b4db1845fc23d266a7df6099a574c329bc0bd62bee4d9",
+    "QuantizeQ8TiledKernel": "c34fdac4aa718418f8f603ece417abd6d87754ebc5776cac5bd43e8868a909fa",
+    "SwigluQ8Kernel": "1db22a4ffda3a826898bdb6df93018a62b376125e85a6ceb81319cd99a32bb78"
+  },
+  "layout_helper": "05a481886748ee61f73edd4a0636149ee0c42d119eaaad192888104cba6023da",
+  "original_host_policies": {
+    "Q8TiledBytes": "6478ad746df3c7e60d05a82003d8feea6f4a763556b8e783f568863c76f1fc2d",
+    "QuantizeQ8Tiled": "eb6e85ffb565ddf324c3cddb0653396e13825f527165da6eb4a82319d8e9bb79",
+    "SwigluQ8Tiled": "e96f43ba400b886ca2d89375642de875121eb2db7d8712c1cec693bfa5e82277"
+  },
+  "candidate_files": [
+    "src/models/qwen_stage.c",
+    "include/lie/qwen_stage.h",
+    "kernels/hip/qwen_flash/q8_stage.hip",
+    "kernels/hip/qwen_flash/q8_layout.hpp",
+    "include/lie/hip_qwen_q8_stage.h"
+  ],
+  "arithmetic_changed": false,
+  "launch_geometry_changed": false,
+  "status_at_import": {
+    "built": false,
+    "selected": false,
+    "gpu_qualified": false,
+    "measured": false
+  },
+  "source_notice": "third_party/gufo/LICENSE; third_party/gufo-NOTICE"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "lie.refactor.e09.host-control.v1",
+  "date": "2026-10-18",
+  "block": "E09.1g",
+  "scope": "Move Qwen adapter sequence-control flags and their host transitions into C17 without changing provider call, steering or cancellation order.",
+  "source_sha256": {
+    "include/lie/sequence_policy.h": "d512c7f02fc0f8a728cf1b1525b216b11749a1b44bf0ef9750289c36c62da7f0",
+    "src/sequence_policy.c": "816e2d1902a7669615d64b3e33952377842a09a5686bb27f7a6882e35e5f6836",
+    "adapters/gufo.cpp": "782db669cdfec5ae986a80848b388dc16fc4c6dcb033aec54d06e241841da2d0",
+    "tests/test_sequence_policy.c": "c89dce60d3c903d7c9975869dd4d3381de659fe6f1c3050924980096b4490a85"
+  },
+  "checks": [
+    {
+      "command": "optimized cache-OFF provider: build test-sequence-policy synapse-lie-bench synapse-lie-server; CTest sequence-policy-frontiers, core-resident-sessions, qwen-q2-optimized-cache-off-source-contract",
+      "exit_code": 0,
+      "passed": "3/3",
+      "bench_sha256": "935da44f4705d0d17f785e8028b4878b8066baeb42e24644e32caee044227703",
+      "server_sha256": "05b66f5515baa9a0ac9fb011989fb75a8c3e7331a2fa062cdf76887da7387161",
+      "paired_build_id": "ref-e09-qwen-optimized-cache-off"
+    },
+    {
+      "command": "initial format-only cache-OFF product rebuild after source manifest changed",
+      "exit_code": 1,
+      "reason": "Old verified provider receipt no longer matched construction-owned-edits.json; kept old evidence and built a new local provider label."
+    },
+    {
+      "command": "GPU-masked local format-only cache-OFF provider Build.cmake with new label ref-e09-qwen-format-off-control-20261018",
+      "exit_code": 0,
+      "provider_receipt_sha256": "0777c7c26901df1e6626e4f2e236dcf7da5654e4f31b5f1d8707e2a214038e28",
+      "gpu_execution": false
+    },
+    {
+      "command": "initial format-only product configure without GUFO_BUILD",
+      "exit_code": 1,
+      "reason": "Provider build directory defaulted outside the new verified provider label; reconfigured with its explicit in-repository GUFO_BUILD."
+    },
+    {
+      "command": "format-only cache-OFF product build test-sequence-policy synapse-lie-bench synapse-lie-server; build-info in both clients",
+      "exit_code": 0,
+      "bench_sha256": "1b81eef7b2e49d31b8aa6faf6b3c50d5bdf7a7c03476a4bc455d35b075798440",
+      "server_sha256": "2e702e90f97996b38d507622dbddd0b2f9c7021563eeb40c7352f498a6a1d826",
+      "paired_build_id": "ref-e09-qwen-format-control"
+    },
+    {
+      "command": "initial format-only CTest sequence-policy-frontiers, qwen-q2-format-source-contract, core-resident-sessions",
+      "exit_code": 8,
+      "reason": "The core-resident test executable had not been built in the fresh product directory; the first two tests passed."
+    },
+    {
+      "command": "build test-core-resident; format-only CTest sequence-policy-frontiers, core-resident-sessions; separate qwen-q2-format-source-contract",
+      "exit_code": 0,
+      "passed": "2/2 plus source-contract 1/1"
+    },
+    {
+      "command": "initial ASan/UBSan CTest sequence-policy-frontiers",
+      "exit_code": 8,
+      "reason": "LeakSanitizer cannot run under this harness's ptrace environment."
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 CTest sequence-policy-frontiers",
+      "exit_code": 0,
+      "passed": "1/1"
+    }
+  ],
+  "verdict": {
+    "sequence_control_host_slice": "passed",
+    "shared_sequence_decode_kv_owner": "open",
+    "provider_session_retirement": "open",
+    "original_model_or_gpu_benchmark": "not run",
+    "phase_e_complete": false
+  }
+}

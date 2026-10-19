@@ -19,22 +19,189 @@ remain open; these results do not qualify MTP at 1M.
 [Joint configuration](../guides/USAGE.md#mtp-with-images) uses the same core,
 reactive output flow and RAM/SSD state.
 
+The October 18 original Qwen Q2 integrated-predictor checks load and execute
+the embedded layer-48 predictor after the selected wrapper was taught to
+admit MXFP4 expert-down rows to the existing owned HIP vector kernel.
+The pre-fix `--mtp` path failed numerical qualification: the repeated original
+2K C1 AR/MTP comparison first differed at output index 13 (AR token 26, MTP
+token 185527). Limiting the predictor to one proposal did not remove the
+mismatch.
+A fresh session prefilling the original 2K IDs plus the first 13 AR outputs
+produced 16 identical AR/MTP outputs, but cannot establish equivalence with
+the earlier decode history: that fresh AR run itself differs from the original
+AR continuation at its third output. Its frozen reviewer correctly exited 1
+because the reviewer assumed those two histories were interchangeable; the
+same-session comparison is retained separately.
+
+A two-row scalar HC gate/mix experiment compiled and ran on the original Q2
+model, but reproduced the same first mismatch. It was reverted rather than
+promoted. The experiments are recorded in local
+[r5](../../evidence/refactor-e09-v-mtp-20261018/r5/),
+[r6](../../evidence/refactor-e09-v-mtp-20261018/r6/) and
+[r7](../../evidence/refactor-e09-v-mtp-20261018/r7/) evidence. R7's independent
+diagnostic review passed, all 21 artifacts hash-verified and the GPU window
+strongly closed; its review is not a parity pass. No Q2 MTP quality or speed
+claim follows from these timings. The earlier Point and fixture receipts do
+not qualify this Q2 weight format.
+
+The opt-in r8 cycle trace shows that the first divergent continuation follows
+an accepted draft: after accepting token 192537, MTP selected token 185527
+where AR selected 26. The predictor proposed 26 at that point, so the trace
+alone did not identify whether target verification or retained state was wrong.
+The bounded r9 diagnostic forced rejection of every proposal. It accepted zero
+drafts, yet AR/MTP output first diverged at index 6 after three rejected
+speculative cycles and a return to ordinary decode. Thus repairing only the
+accepted-draft branch cannot establish parity. R8 and r9 each completed their
+diagnostic review, verified 21 artifacts, strongly closed and released the five
+original FDs; neither used a quality or performance gate. The temporary trace
+and forced-rejection code was removed from the source after r9. Evidence is in
+[r8](../../evidence/refactor-e09-v-mtp-20261018/r8/) and
+[r9](../../evidence/refactor-e09-v-mtp-20261018/r9/).
+
+The relevant DS4 source is the **Qwen3.8 branch on `.157`**, not the older
+local DS4 checkout: `/home/paperboy/ds4-launcher/llm/antirez-main`, branch
+`main`, commit `0aaea5a238fb41a35106a551e73c8409dfb751ac`. Its `ds4.c`
+SHA256 is `8f546837c0032a24b381052253244a34e10b7eea2647e97862cb4967b8604b89`;
+its MIT `LICENSE` SHA256 is
+`4a8a1358f5b048627d71e4988de0bafd386f4988991929629e6cb9e29b7b9b2f`.
+The source was read remotely without modifying DS4. The user authorized
+copying necessary MIT portions with attribution; none has yet been copied.
+
+DS4's Qwen3.8 verifier snapshots the state after each accepted prefix row:
+GDN state and convolution history, PLE history and n-gram context, position,
+and the relevant target logits. It restores that whole frontier on a rejected
+draft. An optional pre-verification snapshot supports exact-sampling rewinds.
+The separate DSpark/Metal verifier warns that a batched pass can differ from
+one-token decode because floating-point reductions change order, and includes
+a sequential fallback. That fallback is not part of this Qwen3.8 cycle and
+cannot be assumed to qualify it. LIE already restores GDN/convolution,
+PLE/ngram and position on a partial speculative rejection. Source comparison
+alone therefore does not prove which field or numerical path caused the Q2
+divergence.
+
+The [same-prefix diagnostic receipt](validation/refactor-e09-v-mtp-frontier-2026-10-18.json)
+records four bounded original-Q2 windows. R10 failed before output comparison:
+the host `Session` snapshot refuses an unsynced context after `PrepareDecode`.
+R11 used the device snapshot and found different scalar and two-row verifier
+logits on the same prefix. R12 added a scalar snapshot/restore replay: its
+logits matched the original scalar logits exactly in all 11 measured cycles,
+while the batched verifier still differed. R13 also compared the second row
+with two sequential one-token forwards. At position 2059, after draft token
+192537, sequential scalar row 1 chose 26 and batched verifier row 1 chose
+185527. Those are precisely the first different AR/MTP output tokens at
+output index 13. An earlier row-0 top-token mismatch at position 2053 did not
+immediately change the output stream. These measurements identify the
+batched-verification numerical path as the immediate cause of the observed
+index-13 choice; they do not prove all rejected-draft paths correct.
+
+The temporary diagnostic code was removed and the clean bench binary was
+restored to its original SHA256. Each window strongly closed and recorded a
+registry release. The owner had waived the five original FD locks, so these
+windows did not acquire them; live admission and external checks still ran.
+The r10 failure and all review results remain retained.
+
+R14 proved that singleton `kVerify` and ordinary scalar decode produce exactly
+the same logits, while the two-row verifier does not. R15 replaced the two
+verifier logit rows with exact scalar logits but kept the two-row device state;
+AR/MTP then diverged earlier, at output index 6. The logits-only repair is
+therefore insufficient. R16 ran two scalar target forwards, captured the
+first-token GDN/convolution and PLE/ngram state for rollback, and retained the
+two trunk hidden rows in order. On the original Q2 model, the 2K C1, 16-output
+AR and depth-one MTP runs produced identical output IDs; MTP drafted 10 tokens
+and accepted 5. The independent review passed, all 21 collected artifacts
+verified, and external retirement passed. This is a functional parity result
+for this one geometry. The serial diagnostic took 0.813 s to decode versus
+0.581 s for AR; these single samples are not a speed benchmark or promotion.
+
+The selected provider now records the exact serial target route in a tracked
+source recipe, limits Qwen MTP to one draft per verification, and executes
+MTP batch sessions through the same scalar path until a batched numerical
+route passes parity. The generated, F32-attention-OFF bench/server product
+links. Its original-model r17 comparison at physical 2K and 8K, C1/TG64
+produced identical AR/MTP output IDs in both cases. MTP drafted/accepted
+23/9 tokens at 2K and 25/13 at 8K. The independent review passed, 31
+artifacts hash-verified and the external retirement check passed. Decode
+took 2.957 versus 2.294 seconds at 2K and 2.933 versus 2.295 seconds at
+8K (MTP versus AR); each is one diagnostic sample, and MTP is not promoted
+for speed.
+
+The r18 C2 AR benchmark stopped before its MTP arm because its own two AR
+users disagreed at output index 13; the benchmark correctly reported
+`reproducible output drift` and exited 1. R19 therefore tested the separate
+MTP C2 path against r17's hash-pinned scalar AR first 32 tokens. Both MTP
+users matched those IDs exactly; each drafted 21 tokens and accepted 9.
+R18's failure remains evidence of a distinct batched-AR numerical problem;
+its cause relative to the earlier build has not been isolated. It is not an
+MTP parity pass. R18 and r19 both strongly closed and passed external
+retirement checks. The [limited original-model receipt](validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json)
+records all hashes and scope. Serving, longer contexts, fault recovery and
+speed qualification remain open. DS4 Qwen source remains a read-only MIT
+reference; no project code was copied. Synthetic bench/HTTP contracts alone
+are not numerical qualification.
+
+The subsequent [shared-core corpus walk](../../evidence/refactor-e09-v-mtp-corpus-20261018/r3/)
+uses `synapse-lie-bench --suite corpus-walk-core` on the original Q2 model,
+the same physical 2K/4K/6K/8K prefixes, C1, chunk 2048 and TG128. Two AR and
+two MTP arms passed independent full-128-token ID parity at every frontier.
+The matched per-arm mean executor rates were:
+
+| Physical prefix | AR PP | MTP PP | AR TG | MTP TG |
+| ---: | ---: | ---: | ---: | ---: |
+| 2K | 1557.49 | 1488.72 | 27.96 | 22.67 |
+| 4K | 1429.84 | 1455.37 | 27.97 | 22.65 |
+| 6K | 1443.71 | 1453.08 | 28.01 | 21.33 |
+| 8K | 1457.13 | 1448.88 | 27.97 | 23.51 |
+
+The PP/TG rates are tokens/s under `core-corpus-walk-v1`, excluding prefix
+cache transfer and queue time. MTP decode is 16–24% slower here, so the exact
+serial verifier remains a correctness path, not a performance promotion. It
+executes two singleton target forwards even when the draft is rejected;
+batched two-row verification remains numerically divergent. An exact faster
+verification path still needs a separate numerical gate. The prior direct
+`corpus-walk-v2` historical/current AR ABBA evidence is retained under
+[r2](../../evidence/refactor-e09-v-mtp-corpus-20261018/r2/); those absolute
+rates use a different measurement contract and cannot be merged with this table.
+
 ## Use
 
 Build as described in the [build guide](../guides/BUILD.md). `LIE_MTP=ON` is the
-default build option; `-DLIE_MTP=OFF` removes runtime admission. Explicit predictor
-selection enables MTP. Omitting it preserves AR execution.
+default build option; `-DLIE_MTP=OFF` removes runtime admission. For a GGUF that
+contains its predictor, `--mtp` enables it in both bench and server. The loader
+validates the predictor block and refuses a model without compatible MTP weights.
+Omitting `--mtp` preserves AR execution. Models with a separate predictor keep
+their explicit predictor configuration.
 
 ```sh
 build/release/synapse-lie-server \
-  --model /models/target-00001-of-00004.gguf \
-  --model-mtp /models/predictor.gguf --mtp-draft-tokens 0 \
+  --model /models/qwen-with-mtp.gguf --mtp \
+  --model-id local-model --port 8000 --context 4096 --max-active 2
+```
+
+The provider selects the draft limit for its model. The core maximum of 31 is
+an allocation limit, not the Qwen predictor length. A model with a separate
+predictor uses `mtp.path` in its profile; `--mtp` remains the only CLI switch.
+
+```sh
+cat > profiles/separate-mtp.yaml <<'YAML'
+version: 1
+id: separate-mtp
+model:
+  path: /models/target-00001-of-00004.gguf
+mtp:
+  enabled: true
+  path: /models/predictor.gguf
+YAML
+build/release/synapse-lie-server \
+  --config-dir . --profile separate-mtp --mtp \
   --model-id local-model --port 8000 --context 4096 --max-active 2
 ```
 
 Use ordinary Chat Completions or Responses requests; no MTP-specific HTTP request
-fields are needed. `--mtp-draft-tokens 0` selects the admitted provider's default.
-The current Qwen binding admits 1–7 proposals. Other providers report their own
+fields are needed. An omitted profile `mtp.draft_tokens` selects the admitted
+provider's default.
+The current Qwen Q2 exact target route admits one proposal per verification.
+The provider has capacity for up to seven, but wider verification remains
+disabled pending numerical qualification. Other providers report their own
 limits; seven is not a core constant. The core bounds completed bursts at 32
 output tokens to keep reservations finite.
 
@@ -42,8 +209,7 @@ The same engine path is available without HTTP:
 
 ```sh
 build/release/synapse-lie-bench --suite core \
-  --model /models/target-00001-of-00004.gguf \
-  --model-mtp /models/predictor.gguf --mtp-draft-tokens 0 \
+  --config-dir . --profile separate-mtp --mtp \
   --prompt-file prompt.txt --context 4096 --chunk 2048 \
   --users 2 --tg 128 --repetitions 3 \
   --output mtp.jsonl --graphs mtp-graphs
@@ -130,7 +296,7 @@ RAM caching keeps its default 4 GiB budget. SSD remains explicit opt-in:
 ```sh
 build/release/synapse-lie-server \
   --model /models/target-00001-of-00004.gguf \
-  --model-mtp /models/predictor.gguf --mtp-draft-tokens 7 \
+  --config-dir . --profile separate-mtp --mtp \
   --port 8000 --context 4096 --max-active 2 \
   --kv-disk-dir /absolute/kv-mtp --kv-disk-space-mb 16384 \
   --kv-disk-staging-mb 4096

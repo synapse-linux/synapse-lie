@@ -1,0 +1,33 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.2",
+  "scope": "Selected Qwen post-forward decode and Evaluate batch row sequencing",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-batch-completion-owned-edits.json",
+  "source_recipe_sha256": "3f3dee854788f96cfdf6f89ba456b12b7ed06dffb229ff02acd485f7164bd0a8",
+  "selected_engine_sha256": "04577c092864d5c7b8cf9821c54ff68f01f0bfda6e60d7d904d79a480573427b",
+  "selected_engine_header_sha256": "2d52d74645f9e320be988bfd99debdc0e339ac1580be95585f646d43a541a7e7",
+  "provider_build_receipt": "evidence/ref-e-batch-completion-r185-20261017/result.json",
+  "provider_build_receipt_sha256": "d50f33f4318d6d3d8d1412a09d231a09abdc6bc3fe3e8d3156cfb6a0f97f22c8",
+  "superseded_source_bound_receipt": "evidence/ref-e-batch-completion-r184-20261017/result.json",
+  "superseded_reason": "Before r185, assigning a per-row error string inside a catch could throw across the C callback boundary; r185 catches that secondary failure in C++.",
+  "checks": [
+    {"name": "focused C17 host build and batch-policy test", "result": "pass", "exit_code": 0},
+    {"name": "focused ASan/UBSan host build and batch-policy test with LSAN disabled for ptrace", "result": "pass", "exit_code": 0},
+    {"name": "pinned provider source-bound build", "result": "pass", "exit_code": 0},
+    {"name": "linked bench/server and focused tests build", "result": "pass", "exit_code": 0},
+    {"name": "linked batch-policy, session-control and decode-cycle tests", "result": "3/3 pass", "exit_code": 0},
+    {"name": "GPU-masked bench build-info", "result": "pass; reports delegated pinned engine", "exit_code": 0},
+    {"name": "git diff --check", "result": "pass", "exit_code": 0}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "isolated and batched numerical forward ownership",
+    "C++ PendingDecode proposal and sampler sidecar",
+    "outer provider Model and Session retirement",
+    "original-model batch cancellation, partial mutation and output parity"
+  ]
+}

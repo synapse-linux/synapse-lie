@@ -1,0 +1,16 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "description": "Format-only source declares the C17 n-gram reader retirement interface without changing numerical selection.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/ngram.hpp",
+      "old": "#if LIE_C17_ROW_READER\n  // Existing inference owner only. Staging policy/storage is entirely C17.",
+      "new": "#if LIE_C17_ROW_READER\n  static bool LieOpen(int,std::uint64_t,std::uint64_t,std::uint32_t,\n      core::GgmlType,std::unique_ptr<NgramTable>*,std::string*);\n  bool LieClose(std::string*);\n  // Existing inference owner only. Staging policy/storage is entirely C17."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/ngram.hpp",
+      "old": "#if LIE_C17_ROW_READER\n  lie_row_reader* reader_{nullptr};",
+      "new": "#if LIE_C17_ROW_READER\n  bool lie_closing_{false};\n  lie_row_reader* reader_{nullptr};"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected optimized Qwen Vision encoder holder checked-close lifetime",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": {
+    "path": "adapters/gufo-state/qwen-model-vision-resource-owned-edits.json",
+    "sha256": "0f45f331424c5adbcb795ce854a17feaf482a1190e2075c199615d064b54af42",
+    "license": "MIT"
+  },
+  "provider": {
+    "label": "ref-e-model-vision-r147-20261017",
+    "evidence": "evidence/ref-e-model-vision-r147-20261017/result.json",
+    "result": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "engine_header_sha256": "269de843dcc4d59a33b7cf6c2d5062d5ba5388f7a2d83c17163e8f612bdf34ee",
+    "engine_source_sha256": "b21671f7bbe4e7d08d17239b86a91448f9caacec890a802191a931e835531a70"
+  },
+  "linked_product": {
+    "build": "build/ref-e-model-vision-product-r147-20261017",
+    "bench_sha256": "62d0e54adae52bce3befda02727efdd2ca0de3d133471f498c6697607ec526a7",
+    "server_sha256": "da7591c2d305cd8b34f35eebd5f6928104b55bf75c13b5128ce447c0ed662280"
+  },
+  "checks": [
+    {"name": "pinned optimized provider HIP build with GPU masked", "exit_code": 0},
+    {"name": "corrected linked bench and server build", "exit_code": 0},
+    {"name": "linked-product actual-source construction and retirement CTest (2/2)", "exit_code": 0},
+    {"name": "host C17 model-root, resource-slot, actual construction and retirement CTest (4/4)", "exit_code": 0},
+    {"name": "same host tests under ASan/UBSan with ASAN_OPTIONS=detect_leaks=0 (4/4)", "exit_code": 0},
+    {"name": "GPU-masked bench and server --build-info", "exit_code": 0},
+    {"name": "git diff --check", "exit_code": 0}
+  ],
+  "failure_preserved": {
+    "evidence": "evidence/ref-e-model-vision-product-r147-20261017/first-build-failure.txt",
+    "exit_code": 1,
+    "cause": "SSD reader bridge still dereferenced the former direct Vision shared_ptr; corrected to borrow Model::VisionEncoder()"
+  },
+  "ownership": "The selected optimized Model adopts an empty shared_ptr holder into a C17 resource slot before optional sidecar open. The slot checks Encoder::LieClose before destroying the holder. A partially opened encoder stays retained for retry; an absent optional sidecar leaves the holder empty. The Vision numerical algorithm is unchanged.",
+  "limits": [
+    "No original Vision image inference, numerical quality, GPU fault or performance qualification ran.",
+    "The outer provider Model/Session and Vision preparation remain transitional; phase E is open."
+  ]
+}

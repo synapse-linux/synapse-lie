@@ -2,6 +2,7 @@
 #ifndef LIE_GGUF_H
 #define LIE_GGUF_H
 #include "lie/executor.h"
+#include "lie/gguf_string.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -34,6 +35,9 @@ lie_status lie_gguf_catalog_open(const char *, lie_gguf_catalog **, lie_error *)
 lie_status lie_gguf_catalog_parse(const void *, size_t, uint64_t file_bytes,
                                 lie_gguf_catalog **, lie_error *);
 void lie_gguf_catalog_close(lie_gguf_catalog **);
+/* Checked close retains a failed owner. File open can return a partial catalog
+ * on error; close every non-null output before releasing its parent. */
+lie_status lie_gguf_catalog_close_checked(lie_gguf_catalog **,lie_error *);
 lie_status lie_gguf_catalog_check_identity(const lie_gguf_catalog *, lie_error *);
 const lie_gguf_info *lie_gguf_catalog_info(const lie_gguf_catalog *);
 const lie_gguf_tensor *lie_gguf_tensor_at(const lie_gguf_catalog *, uint32_t);
@@ -50,6 +54,9 @@ int lie_gguf_string_equal(const lie_gguf_value *, const char *);
 typedef struct lie_gguf_payload lie_gguf_payload;
 lie_status lie_gguf_payload_open(const lie_gguf_catalog *, lie_gguf_payload **, lie_error *);
 void lie_gguf_payload_close(lie_gguf_payload **);
+/* Unregister GPU consumers first. Failed unmap/descriptor retirement retains
+ * the payload; retry never reopens/remaps. Open can return a partial payload. */
+lie_status lie_gguf_payload_close_checked(lie_gguf_payload **,lie_error *);
 lie_status lie_gguf_payload_check_identity(const lie_gguf_payload *, lie_error *);
 const void *lie_gguf_payload_data(const lie_gguf_payload *, size_t *bytes);
 lie_status lie_gguf_payload_tensor(const lie_gguf_payload *, const char *,
@@ -144,7 +151,6 @@ lie_status lie_gguf_metadata_array_string(const lie_gguf_file *, const char *,
 
 /* One linear pass over an immutable string array. Views borrow the GGUF
  * header until close; no tensor payload or per-element prefix rescanning. */
-typedef struct { const char *data;size_t bytes; } lie_gguf_string;
 lie_status lie_gguf_metadata_array_strings(const lie_gguf_file *,const char *,
     lie_gguf_string *,size_t,size_t *,lie_error *);
 #ifdef __cplusplus

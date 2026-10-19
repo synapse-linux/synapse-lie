@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: MIT
+#include "lie/hip_qwen_moe_vector.h"
+#include "moe_vector.hpp"
+namespace {
+using namespace lie::qwen_hip::moe_vector;
+template <QuantType Type, int Rows, bool Gated = false>
+void plain(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_plan &p,
+           const lie_qwen_moe_vector_step &step, const void *w, const void *up, const void *x,
+           const int32_t *ids, float *out, hipStream_t stream) {
+    const dim3 grid(step.grid.x, step.grid.y, step.grid.z), block(step.block_x, step.block_y);
+    hipLaunchKernelGGL((mul_mat_vec_q_moe<Type, Rows, Gated>), grid, block, 0, stream, w, x, ids,
+                       out, s.k, s.m, p.row_stride, s.input_stride, p.output_stride,
+                       p.expert_stride, s.m, s.tokens, s.used, up);
+}
+template <QuantType Type, int Tokens = 2>
+void grouped(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_step &step,
+             const void *gate, const void *up, const void *input, const int32_t *groups, float *out,
+             hipStream_t stream) {
+    if (s.tokens == Tokens) {
+        const dim3 grid(step.grid.x, step.grid.y, step.grid.z), block(step.block_x, step.block_y);
+        if (step.operation == LIE_QWEN_MOE_GROUPED_SINGLE) {
+            if constexpr (Type == QuantType::Q4_K && Tokens >= 3) {
+                hipLaunchKernelGGL((mul_mat_vec_moe_grouped<Type, Tokens, true>), grid, block, 0,
+                                   stream, gate, up, static_cast<const block_q8_1 *>(input), groups,
+                                   out, int(s.k), int(s.m), int(s.used), int(s.input_stride));
+            }
+        } else {
+            hipLaunchKernelGGL((mul_mat_vec_moe_grouped<Type, Tokens>), grid, block, 0, stream,
+                               gate, up, static_cast<const block_q8_1 *>(input), groups, out,
+                               int(s.k), int(s.m), int(s.used), int(s.input_stride));
+        }
+    } else if constexpr (Tokens < 8)
+        grouped<Type, Tokens + 1>(s, step, gate, up, input, groups, out, stream);
+}
+template <QuantType Type>
+void launch(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_plan &p,
+            const lie_qwen_moe_vector_step &step, const void *w, const void *up, const void *x,
+            const int32_t *ids, int32_t *groups, float *out, hipStream_t stream) {
+    switch (step.operation) {
+    case LIE_QWEN_MOE_VECTOR:
+        if (s.gated) {
+            if constexpr (Type == QuantType::Q4_K || Type == QuantType::Q5_K ||
+                          Type == QuantType::Q8_0 || Type == QuantType::IQ2_XXS)
+                plain<Type, 2, true>(s, p, step, w, up, x, ids, out, stream);
+        } else {
+            if constexpr (Type == QuantType::Q5_1) {
+                if (p.row_group == 8)
+                    plain<Type, 8>(s, p, step, w, nullptr, x, ids, out, stream);
+                else if (p.row_group == 4)
+                    plain<Type, 4>(s, p, step, w, nullptr, x, ids, out, stream);
+                else
+                    plain<Type, 2>(s, p, step, w, nullptr, x, ids, out, stream);
+            } else if constexpr (Type == QuantType::Q8_0) {
+                if (p.row_group == 4)
+                    plain<Type, 4>(s, p, step, w, nullptr, x, ids, out, stream);
+                else
+                    plain<Type, 2>(s, p, step, w, nullptr, x, ids, out, stream);
+            } else
+                plain<Type, 2>(s, p, step, w, nullptr, x, ids, out, stream);
+        }
+        break;
+    case LIE_QWEN_MOE_GROUPED:
+    case LIE_QWEN_MOE_GROUPED_SINGLE:
+        if constexpr (Type == QuantType::Q4_K || Type == QuantType::Q5_K ||
+                      Type == QuantType::Q8_0 || Type == QuantType::IQ2_XXS)
+            grouped<Type>(s, step, w, up, x, groups, out, stream);
+        break;
+    case LIE_QWEN_MOE_FIXED_Q2_DOWN:
+        if constexpr (Type == QuantType::Q2_K) {
+            hipLaunchKernelGGL(
+                (Q2DownRowsKernel<QuantType::Q2_K, 4>), dim3(step.grid.x, step.grid.y, step.grid.z),
+                dim3(step.block_x, step.block_y), 0, stream, w, x, ids, out, s.k, s.m, p.row_stride,
+                s.input_stride, p.output_stride, p.expert_stride, s.m, s.tokens, s.used);
+        }
+        break;
+    default:
+        break;
+    }
+}
+} // namespace
+extern "C" bool lie_hip_qwen_moe_vector(const lie_qwen_moe_vector_shape *s, const void *weights,
+                                        const void *up, const void *input, const int32_t *ids,
+                                        int32_t *groups, float *out, void *opaque) {
+    lie_qwen_moe_vector_plan p;
+    if (!weights || !input || !ids || !out || !lie_qwen_moe_vector_plan_make(s, &p) ||
+        (s->gated && (!up || (s->tokens > 1 && !groups))))
+        return false;
+    auto stream = static_cast<hipStream_t>(opaque);
+    for (uint32_t i = 0; i < p.count; ++i) {
+        const auto &step = p.steps[i];
+        const dim3 grid(step.grid.x, step.grid.y, step.grid.z), block(step.block_x, step.block_y);
+        if (step.operation == LIE_QWEN_MOE_GROUP_SLOTS) {
+            hipLaunchKernelGGL(group_moe_slots, grid, block, 0, stream, ids, groups, int(s->tokens),
+                               int(s->used));
+            continue;
+        }
+        if (step.operation == LIE_QWEN_MOE_GROUP_BATCH) {
+            hipLaunchKernelGGL(group_moe_batch, grid, block, 0, stream, ids, groups, int(s->tokens),
+                               int(s->used));
+            return lie_hip_qwen_moe_batch_wave64(weights, up, input, groups, out, s->k, s->m,
+                                                 s->used, s->input_stride, opaque);
+        }
+        switch (static_cast<QuantType>(s->storage_type)) {
+        case QuantType::Q5_1:
+            launch<QuantType::Q5_1>(*s, p, step, weights, up, input, ids, groups, out, stream);
+            break;
+        case QuantType::Q8_0:
+            launch<QuantType::Q8_0>(*s, p, step, weights, up, input, ids, groups, out, stream);
+            break;
+        case QuantType::Q4_K:
+            launch<QuantType::Q4_K>(*s, p, step, weights, up, input, ids, groups, out, stream);
+            break;
+        case QuantType::Q5_K:
+            launch<QuantType::Q5_K>(*s, p, step, weights, up, input, ids, groups, out, stream);
+            break;
+        case QuantType::IQ2_XXS:
+            launch<QuantType::IQ2_XXS>(*s, p, step, weights, up, input, ids, groups, out, stream);
+            break;
+        case QuantType::Q2_K:
+            launch<QuantType::Q2_K>(*s, p, step, weights, up, input, ids, groups, out, stream);
+            break;
+        case QuantType::MXFP4:
+            launch<QuantType::MXFP4>(*s, p, step, weights, up, input, ids, groups, out, stream);
+            break;
+        }
+    }
+    return true;
+}

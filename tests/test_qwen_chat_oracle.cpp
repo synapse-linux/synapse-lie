@@ -147,4 +147,61 @@ static void tools(){
         compare({late,late_details,7,&tool,1,required,{}});
     }
 }
-int main(){media_order();plain();tools();std::cout<<"Pristine Qwen/C17 byte and refusal parity: "<<cases<<" cases PASS (NOT-INFERENCE)\n";}
+static void vision(){
+    const unsigned char png[33]={0x89,'P','N','G','\r','\n',0x1a,'\n',0,0,0,13,
+        'I','H','D','R',0,0,0,1,0,0,0,1};
+    const auto bytes=std::make_shared<const std::vector<uint8_t>>(png,png+sizeof(png));
+    const char user[]="  before  after  ";
+    lie_chat_message messages[]={{LIE_CHAT_SYSTEM,"Policy",6},
+        {LIE_CHAT_USER,user,sizeof(user)-1},
+        {LIE_CHAT_ASSISTANT," Prior reply ",13},
+        {LIE_CHAT_USER," new image ",11}};
+    lie_image_input images[]={{png,sizeof(png),LIE_IMAGE_PNG,1,9},
+        {png,sizeof(png),LIE_IMAGE_PNG,1,9},
+        {png,sizeof(png),LIE_IMAGE_PNG,3,1}};
+    lie_chat_template input{messages,nullptr,4,nullptr,0,0,{}};
+    lie_chat_tool tool{"read","Read one item","{}",
+        "{\"type\":\"function\",\"function\":{\"name\":\"read\",\"strict\":true}}"};
+    for(bool current_assistant:{false,true})for(bool guided:{false,true})for(bool named:{false,true})
+      for(auto mode:{LIE_THINKING_OFF,LIE_THINKING_ON})
+      for(unsigned discard:{0u,1u}){
+        input.count=current_assistant?3:4;
+        const size_t image_count=current_assistant?2:3;
+        input.tools=guided?&tool:nullptr;
+        input.tool_count=guided?1:0;
+        input.require_tool_call=guided?1:0;
+        input.reasoning={mode,LIE_REASONING_XHIGH,discard,0,0};
+        auto reference=lie_gufo::translate_chat(input);assert(reference);
+        for(size_t i=0;i<image_count;++i)
+            reference->messages[images[i].message_index].images.push_back({images[i].text_offset,bytes});
+        assert(lie_gufo::order_tool_results(*reference,input));
+        assert(lie_gufo::guide_constrained_tools(*reference,guided,false));
+        gufo::tokenization::ChatTemplateOptions options;
+        lie_gufo::reasoning_options(options,input);
+        options.add_vision_id=named;
+        options.require_tool_call=guided;
+        std::string why;
+        std::vector<size_t> expected_offsets;
+        size_t expected_prefix=0;
+        auto expected=gufo::tokenization::QwenChatTemplate::Render(
+            reference->messages,reference->tools,options,&why,&expected_offsets,&expected_prefix);
+        assert(expected);
+        lie_qwen_chat_options native;lie_qwen_chat_options_init(&native);
+        if(guided)native.tool_format=LIE_TOOL_FORMAT_JSON;
+        size_t length=777,offset_count=777,prefix=777;lie_error error{};
+        assert(lie_qwen_chat_render_vision(&input,&native,images,image_count,named,nullptr,0,
+            &length,nullptr,0,&offset_count,&prefix,&error)==LIE_BUFFER_SMALL);
+        assert(length==expected->size()&&offset_count==expected_offsets.size()&&prefix==777);
+        std::vector<char> rendered(length+1,'!');std::vector<size_t> offsets(offset_count);
+        assert(lie_qwen_chat_render_vision(&input,&native,images,image_count,named,
+            rendered.data(),rendered.size(),&length,offsets.data(),offsets.size(),
+            &offset_count,&prefix,&error)==LIE_OK);
+        if(std::string(rendered.data(),length)!=*expected||offsets!=expected_offsets||
+           prefix!=expected_prefix){
+            std::cerr<<"Vision rendering mismatch: "<<error.message<<"\n";
+            std::abort();
+        }
+        ++cases;
+      }
+}
+int main(){media_order();plain();tools();vision();std::cout<<"Pristine Qwen/C17 byte and refusal parity: "<<cases<<" cases PASS (NOT-INFERENCE)\n";}

@@ -453,12 +453,12 @@ pending. See the [sampler contract](../reference/ABI.md#repetition-and-dry-contr
 
 ## MTP with images
 
-Configure both sidecars to use MTP verification on image-bearing requests:
+Configure the predictor path in the model profile when it is a separate file.
+`--mtp` enables verification for both embedded and separate predictors:
 
 ```sh
 build/strix-halo/synapse-lie-server \
-  --model /models/target-00001-of-00004.gguf \
-  --model-mtp /models/predictor.gguf --mtp-draft-tokens 0 \
+  --config-dir . --profile separate-mtp --mtp \
   --model-vision /models/projector.gguf \
   --model-id local-model --host 127.0.0.1 --port 8000 \
   --context 4096 --max-active 2
@@ -474,8 +474,7 @@ The direct shared-core client accepts the same combination:
 
 ```sh
 build/strix-halo/synapse-lie-bench --suite core \
-  --model /models/target-00001-of-00004.gguf \
-  --model-mtp /models/predictor.gguf --mtp-draft-tokens 0 \
+  --config-dir . --profile separate-mtp --mtp \
   --model-vision /models/projector.gguf --image-file image.png \
   --prompt-file prompt.txt --context 4096 --chunk 2048 \
   --users 2 --tg 128 --repetitions 3 \

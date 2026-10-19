@@ -50,7 +50,9 @@ lie_status lie_glm53_session_close(lie_glm53_session **ptr,lie_error *e) {
     lie_glm53_session *s=*ptr;
     if(!pthread_equal(s->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM session calling thread");
     lie_status status=lie_glm53_gpu_close(&s->gpu,e);
-    lie_gguf_payload_close(&s->payload);
+    if(status!=LIE_OK){s->failed=1;return status;}
+    status=lie_gguf_payload_close_checked(&s->payload,e);
+    if(status!=LIE_OK){s->failed=1;return status;}
     free(s->mtp_step_hidden);
 #if LIE_GLM53_BATCH_PREFILL
     free(s->pending_logits);
@@ -260,7 +262,16 @@ static lie_status session_open_mode(const lie_glm53_model *model,uint32_t contex
             (unsigned long long)phase_elapsed_ns(trace_start,identity_end));
         fflush(stderr);
     }
-    if(status!=LIE_OK) {lie_glm53_session_close(&s,NULL);return status;}
+    if(status!=LIE_OK) {
+        lie_error cause={{0}},cleanup={{0}};if(e)cause=*e;
+        lie_status closed=lie_glm53_session_close(&s,&cleanup);
+        if(closed!=LIE_OK) {
+            *out=s;
+            if(e)snprintf(e->message,sizeof(e->message),"%.110s; cleanup: %.120s",cause.message,cleanup.message);
+            return LIE_BACKEND_FAILED;
+        }
+        return status;
+    }
     *out=s;return LIE_OK;
 }
 lie_status lie_glm53_session_open(const lie_glm53_model *model,uint32_t context,

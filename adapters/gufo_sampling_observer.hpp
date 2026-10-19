@@ -4,8 +4,10 @@
 #define LIE_GUFO_SAMPLING_OBSERVER_HPP
 #include "lie/sampling_observer.h"
 #include "src/models/qwen38_flash_next/mtp_sampling.hpp"
+#include "gufo_selected_request_sampler.hpp"
 #include <vector>
 namespace lie_gufo {
+using QwenRequestSampler = gufo::models::qwen38_flash_next::RequestSampler;
 inline thread_local const lie_sampling_observer *sampling_observer = nullptr;
 inline thread_local bool sampling_observer_callback = false;
 class SamplingObservationScope {
@@ -22,7 +24,7 @@ private:
   const lie_sampling_observer installed_;
 };
 inline void sampling_observe(lie_sampling_observation &event,
-    const gufo::sampling::SamplerState &sampler) {
+    const QwenRequestSampler &sampler) {
   const auto *observer = sampling_observer;
   if (!observer) return;
   const auto history = sampler.history();
@@ -40,7 +42,7 @@ inline void sampling_observe(lie_sampling_observation &event,
   catch (...) { sampling_observer_callback = false; throw; }
   sampling_observer_callback = false;
 }
-inline uint32_t observed_target_draw(gufo::sampling::SamplerState &sampler,
+inline uint32_t observed_target_draw(QwenRequestSampler &sampler,
                                     std::span<const float> logits) {
   if (!sampling_observer) return sampler.Sample(logits);
   const auto before = sampler.SaveDrawState();
@@ -56,7 +58,7 @@ inline uint32_t observed_target_draw(gufo::sampling::SamplerState &sampler,
 }
 inline gufo::models::qwen38_flash_next::MtpProposal observed_mtp_proposal(
     const gufo::models::qwen38_flash_next::MtpCandidateLogits &candidates,
-    const gufo::sampling::SamplerState &sampler, uint64_t *rng) {
+    const QwenRequestSampler &sampler, uint64_t *rng) {
   using gufo::models::qwen38_flash_next::SampleMtpProposal;
   if (!sampling_observer) return SampleMtpProposal(candidates, sampler, rng);
   const auto before = *rng;
@@ -77,7 +79,7 @@ inline gufo::models::qwen38_flash_next::MtpProposal observed_mtp_proposal(
 inline gufo::models::qwen38_flash_next::MtpVerification observed_mtp_verify(
     std::span<const float> logits,
     const gufo::models::qwen38_flash_next::MtpProposal &proposal,
-    gufo::sampling::SamplerState &sampler) {
+    QwenRequestSampler &sampler) {
   using gufo::models::qwen38_flash_next::VerifyMtpProposal;
   if (!sampling_observer) return VerifyMtpProposal(logits, proposal, sampler);
   const auto before = sampler.rng_state();

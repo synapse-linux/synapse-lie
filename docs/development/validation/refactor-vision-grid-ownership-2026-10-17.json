@@ -1,0 +1,66 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E Qwen Vision ordered request-grid ownership in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "The optimized C17 request scope owns the ordered image grids. Prompt borrows a span, and device injection passes it to the existing C17 slice policy. Persistent device/session state makes one explicit value copy; snapshot bytes, RoPE algorithm, image pixels and numerical encoder are unchanged. The format-only provider retains its previous representation.",
+  "source_sha256": {
+    "adapters/gufo-state/access.hpp": "f4b0a92e3f410e5f7e529fda1982e0fab71f515d66bfaff08597b2579e1b004d",
+    "adapters/gufo-state/qwen-vision-prompt-grids-owned-edits.json": "e670d6d94093680c35854bb25eca2bf52c25b0ef3c7cfc57230edc2f1f6b8987",
+    "cmake/provider/Source.cmake": "e93d31c65247975f015c8c9d834326437fb7a473f8394e0967773e73f76c5f4b",
+    "cmake/qwen-matrix.cmake": "2538c47881ba7f73b53583e32c9859c83f88d40acf6355ec5de14a8af55f99f3",
+    "include/lie/qwen_vision_prompt_scope.h": "f639357cb42f0aef349346b0810d46ddc33872cb7292c2515c527a0e0b3e427c",
+    "src/models/qwen_vision_prompt_scope.c": "d7199fe82d1cd47fd999b211ea411463a7719708e129d1779d681b3ed5bdc97c",
+    "tests/test_qwen_vision_prompt_scope.c": "7c3d2267bc9cb2b1673719dc201e58b224077cbb8a7da915a025a813b4282796",
+    "tests/test_qwen_vision_tokenizer.cpp": "41da62f19cc676009852d695be4de82fa89785d396f1b188d66d8312326f200a"
+  },
+  "host_checks": {
+    "strict_c17": "-std=c17 -Wall -Wextra -Werror exit0",
+    "asan_ubsan": "C17 scope unit and optimized Prompt moved-token-and-grid-view test exit0; ASAN_OPTIONS=detect_leaks=0 because leak sanitizer is unavailable in this environment",
+    "hip_syntax": "Optimized prompt.cpp C++20 and device_input.hip gfx1151 syntax checks exit0; no GPU execution",
+    "git_diff_check": "exit0"
+  },
+  "optimized": {
+    "provider_receipt": "build/ref-e-vision-grids-r113-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "991f364ee0a1aca3e94048362c657e862a004c89717b40dfb96824fdad86e904",
+    "product_dir": "build/ref-e-vision-scope-product-r98-20261017",
+    "bench_sha256": "bfb914329913accd88dfce2ed68115333347f9482ce8cd626b87015d523e9f2c",
+    "server_sha256": "54e1a21ad4fdea8861f82260ffed9d109c62f3ffc43fe6834a5aa69624ed504e",
+    "focused_ctest": "6/6 exit0: C17 tokenizer, bicubic pixels, prefix identity, placement, scope ownership, text/one/two-image tokenizer parity and moved prompt",
+    "gpu_masked_build_info": "bench and server exit0"
+  },
+  "format_only": {
+    "provider_receipt": "build/ref-e-vision-grids-format-r114-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "bd5cc655a125fc9b01e8f06229a6aaf25ae1a2123100f4c53945e551717f01ca",
+    "product_dir": "build/ref-e-vision-sidecar-fmt-product-r94-20261017",
+    "bench_sha256": "c36cc0cfd2520a6f1cb9e69d46a3dbfc232f597a9af7ea310327e6b3262ce1b1",
+    "server_sha256": "3086b53449e1effde2f92476ac5483ff829230c4f4f670e65598c30c05e25259",
+    "prompt_cpp_sha256": "ce923f8c7311e514865402b6512eea9d863bd2c6323d5e4333c3249f7ad6d5dd",
+    "prompt_cpp_identical_to_previous_format_only": true,
+    "focused_ctest": "3/3 exit0: scope owner, C17 tokenizer fixture, text/one/two-image parity",
+    "gpu_masked_build_info": "bench and server exit0"
+  },
+  "preserved_failures": [
+    {
+      "command": "optimized product target build",
+      "exit_code": 1,
+      "cause": "adapter state restore passed PromptRopeView to RopeLayout-only consumer; fixed with explicit retained value"
+    },
+    {
+      "command": "optimized product target build after first adapter edit",
+      "exit_code": 1,
+      "cause": "adapter compatibility helper lacked lie_gufo namespace qualification"
+    },
+    {
+      "command": "format-only product target build after first adapter edit",
+      "exit_code": 2,
+      "cause": "same missing namespace qualification"
+    }
+  ],
+  "evidence_limits": [
+    "No original-model Vision inference, GPU fault, memory-fit or performance result",
+    "The persistent session/snapshot RoPE layout still uses a C++ value vector; Model/Session and phase E remain open",
+    "Standalone provider CLI compatibility recipe was not linked because provider tools are disabled; LIE bench/server are linked",
+    "Historical approximately 1570 PP comparison is deferred until E implementation is complete"
+  ]
+}

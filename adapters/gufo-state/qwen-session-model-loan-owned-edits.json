@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Selected optimized Qwen adapter sessions borrow their Model under the existing C17 model-root loan; standalone Gufo sessions keep a shared ownership pin. No numerical execution changes.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  bool LieCreateSession(core::SessionMode,std::uint32_t,\n      std::unique_ptr<Session>*,std::string* error_msg);",
+      "new": "  // A true model_root_loan requires the caller to hold a C17 model-root loan\n  // until this Session has been checked-closed and destroyed.\n  bool LieCreateSession(core::SessionMode,std::uint32_t,\n      std::unique_ptr<Session>*,std::string* error_msg,\n      bool model_root_loan=false);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  Session(std::shared_ptr<Model> model, std::unique_ptr<rocm::Session> session);",
+      "new": "  Session(Model* model, std::shared_ptr<Model> standalone_pin,\n          std::unique_ptr<rocm::Session> session);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  std::shared_ptr<Model> model_;\n  lie_resource_slot native_session_owner_{};",
+      "new": "  Model* model_{}; // Borrowed under the C17 root loan or standalone_pin_.\n  std::shared_ptr<Model> standalone_pin_;\n  lie_resource_slot native_session_owner_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Model::LieCreateSession(core::SessionMode mode,std::uint32_t max_context,\n    std::unique_ptr<Session>* retained,std::string* error_msg) {",
+      "new": "bool Model::LieCreateSession(core::SessionMode mode,std::uint32_t max_context,\n    std::unique_ptr<Session>* retained,std::string* error_msg,\n    bool model_root_loan) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  retained->reset(new Session(shared_from_this(),nullptr));",
+      "new": "  retained->reset(new Session(this,model_root_loan ? std::shared_ptr<Model>{}\n                                        : shared_from_this(),nullptr));"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Session::Session(std::shared_ptr<Model> model,\n                 std::unique_ptr<rocm::Session> session)\n    : model_(std::move(model)) {",
+      "new": "Session::Session(Model* model,std::shared_ptr<Model> standalone_pin,\n                 std::unique_ptr<rocm::Session> session)\n    : model_(model),standalone_pin_(std::move(standalone_pin)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "r.session ? r.session->model_.get() : nullptr",
+      "new": "r.session ? r.session->model_ : nullptr"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "model = r.session->model_.get();",
+      "new": "model = r.session->model_;"
+    }
+  ]
+}

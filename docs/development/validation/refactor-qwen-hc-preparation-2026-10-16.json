@@ -1,0 +1,25 @@
+{
+  "schema": "synapse-lie.refactor-hc-preparation.v1",
+  "phase_complete": false,
+  "gpu_run": false,
+  "status": "implemented and locally built; GPU/model qualification deferred to final E gate by owner",
+  "evidence": "evidence/refactor-phase-e-hc-20261016/checkpoint-preparation.json",
+  "checkpoint_sha256": "2183f642533211ec500399ff9761d3a765f85ea3bf7b2b648babd79eaeebefe4",
+  "qualified_checkpoint": "refactor-qwen-vector-2026-10-16.json",
+  "remaining_HC": [
+    "Final E GPU240cases360reports120graphs vs immutable control",
+    "Original model C1/HTTP/C2/reactive parity and full2048-row deferred witness",
+    "Independent collection/hash/review/strong/external closure"
+  ],
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ]
+}

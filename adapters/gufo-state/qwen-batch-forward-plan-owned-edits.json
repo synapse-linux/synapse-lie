@@ -1,0 +1,18 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Selected Qwen batched decode forward row inclusion and logit offsets in C17; numerical forward and cancellation facts unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::vector<rocm::Executor::BatchItem> items;\n  for (std::size_t i = 0; i < requests.size(); ++i) {\n    const auto& r = requests[i];\n    if (!r.session->session_->Cancelled() && !pending[i].chain.empty()) {\n      items.push_back({r.session->session_.get(), pending[i].chain,\n                       pending[i].speculative});\n    }\n  }\n",
+      "new": "  std::array<lie_qwen_batch_forward_row, 8> rows{};\n  std::array<lie_qwen_batch_forward_position, 8> positions{};\n  for (std::size_t i = 0; i < requests.size(); ++i) {\n    rows[i] = {!requests[i].session->session_->Cancelled(),\n               pending[i].chain.size()};\n  }\n  std::uint32_t total_rows = 0;\n  std::size_t included_count = 0;\n  if (!lie_qwen_batch_forward_plan(rows.data(), requests.size(),\n                                   positions.data(), &total_rows,\n                                   &included_count)) {\n    AssignError(error_msg, \"invalid Qwen batch forward plan\");\n    return false;\n  }\n  std::vector<rocm::Executor::BatchItem> items;\n  items.reserve(included_count);\n  for (std::size_t i = 0; i < requests.size(); ++i) {\n    if (positions[i].included) {\n      items.push_back({requests[i].session->session_.get(), pending[i].chain,\n                       pending[i].speculative});\n    }\n  }\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::uint32_t offset = 0;\n  for (std::size_t i = 0; i < requests.size(); ++i) {\n    const auto& p = pending[i];\n    const auto& r = requests[i];\n    auto& session = *r.session;\n    const bool included =\n        std::any_of(items.begin(), items.end(), [&](const auto& item) {\n          return item.session == session.session_.get();\n        });\n    const auto row_offset = offset;\n    if (included)\n      offset += p.chain.size();\n",
+      "new": "  for (std::size_t i = 0; i < requests.size(); ++i) {\n    const auto& p = pending[i];\n    const auto& r = requests[i];\n    auto& session = *r.session;\n    const auto row_offset = positions[i].offset;\n"
+    }
+  ]
+}

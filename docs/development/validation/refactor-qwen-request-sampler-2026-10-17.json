@@ -1,0 +1,50 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen request sampler state ownership",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "C17 lie_request_sampler owns the selected mutable policy copy, history, DRY, grammar snapshot and RNG/deferred token; provider lends immutable grammar/vocabulary and bias, and keeps numerical distribution/report/sample and Session decode decisions.",
+  "source_sha256": {
+    "include/lie/request_sampler.h": "aa8cb22e3d6629d18525f0fa5e88f47bc688605b648632df0334cb93faac5e20",
+    "src/request_sampler.c": "8dee7637ab2683f504a50fdac801890cb07fc2c1133c1781373528c4871d0bd4",
+    "adapters/gufo_request_sampler.hpp": "750fe40f169d27ac932f3efa850af36667806001b46f17a0e07e7cfcf79e81a2",
+    "adapters/gufo_grammar_state.hpp": "3588f7e191298a3c78cf14e1f1c3b2f05f6f01e33bcf652477fec556c18fbf81",
+    "adapters/gufo-state/request-sampler-edits.json": "2608e474145d601e58c4a31dd678a4e8d394d4314e7f4e11d296332fc5415dc9",
+    "cmake/provider/Source.cmake": "380a84599cd21275bdea41cfa793a7b38a113a8cc150549197c6a9af6278fb96",
+    "cmake/provider/Build.cmake": "46eed16b0079e5ec6005d8d90bf8326642be9b43523a83ea89fbc24ac613bee5",
+    "cmake/provider/Verify.cmake": "9495870c862fcfed76da463f1808f6498149de2251be78f471592114a059015a",
+    "cmake/gufo-runtime/CMakeLists.txt": "cd6c5ee36bff780dc2dae423274fe26d066843f086f31c70449ad9baa3918214",
+    "CMakeLists.txt": "d9960a5083783bb541bded8b7e4961ba0231450c2ce8201ae62cbee412c61443",
+    "tests/test_request_sampler.c": "a8f561b81e0dec4a15aaedd1ae9c8843f1f27b57af4c28171edfcec7d640ad23",
+    "tests/test_gufo_sampling.cpp": "0b86e26cc05c0d732ba90a279b51ce3c7f185a07b83af05801ef02a9f36f9ce7"
+  },
+  "provider": {
+    "selected_receipt": "build/ref-e-request-sampler-r162-20261017/BUILD-RECEIPT.json",
+    "selected_receipt_sha256": "80b6112005274d033fdd83944487bafce77ab9d8c5d18b5d2eb266687b4cf2ee",
+    "off_receipt": "build/ref-e-request-sampler-off-r163-20261017/BUILD-RECEIPT.json",
+    "off_receipt_sha256": "fac1a60de29f730642b637f0425ca86cb4fae9a5e12492fa7d3db0385006ee24",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "product": {
+    "build": "build/ref-e-request-sampler-product-r162-20261017",
+    "bench_sha256": "c4c6321c8a5a413da061364a1614c706b8aa25edb137795ef4ef63f9bfde473a",
+    "server_sha256": "ac30ab828fa576ab55a799d73d9f4224e769a6ca1acf4722063ebf6e4d40d9fd",
+    "gpu_masked_build_info": "bench exit0; server exit0"
+  },
+  "validation": {
+    "normal_focused_ctest": "7/7 exit0",
+    "asan_ubsan_ctest": "2/2 exit0; ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=1",
+    "off_ctest": "1/1 exit0",
+    "strict_c17_compile": "exit0",
+    "git_diff_check": "exit0",
+    "command_results": "evidence/ref-e-request-sampler-r162-20261017/command-results.json",
+    "command_results_sha256": "3e57166fe08d856b039dfda221e25bcb29ad53ead240bd30281460b43919cd16",
+    "bench_build_info_sha256": "a322304eca1320e918c1bb97a55d8441e47a844cbeffadd1820f0083bf85c7ed",
+    "server_build_info_sha256": "310f35a4134380e152974c5d28d716cf6c7babff5b2ba160faf5dd114d0ecec2"
+  },
+  "limits": [
+    "Host fixtures and linked binaries do not prove original-weight inference, GPU fault behavior, output parity, performance or phase-E completion",
+    "Leak detection unavailable in ptrace sandbox",
+    "Numerical sampling dispatch and the Session decode cycle remain transitional"
+  ]
+}

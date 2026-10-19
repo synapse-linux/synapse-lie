@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-r39-20261016",
+  "reference_files": {
+    "src/models/qwen/vision/encoder.hip": "c2663f6c39ef2b5fa94f27b3a0ef91851892700f524551e95e676dd05eff396c",
+    "src/models/qwen/hip/kernels/hipblaslt_gemm.hip": "7bf43cd16c6d47628ce7a17d9023c7c4038047a8e49b6b3c434736c14cb8461c"
+  },
+  "scope": "Selected vision BF16 Lt heuristic/cache/fallback and strided QK/PV ownership in C17, SDK-only bridge",
+  "preserved": [
+    "Original16-candidate preferred rank then first usable workspace-zero result",
+    "BF16 input, F32 output/compute, alpha1/beta0, transpose/stride/head/tile geometry",
+    "Lt unavailable/unsupported/matmul failure retains original BLAS fallback",
+    "Optional compatibility telemetry values; metadata name lookup is borrowed during enabled trace"
+  ],
+  "removed_unreached": [
+    "Environment/persisted/tuned plans: vision passes ignore_environment=true, empty database path, tuning workspace0"
+  ],
+  "remaining": [
+    "Encoder/Embedding allocation/nonblocking stream/BLAS handle and upload staging ownership",
+    "Numerical vision kernel ports and final model/session close",
+    "GPU numerical/model/vision and historical Q2 phase-end qualification"
+  ],
+  "GPU_qualified": false,
+  "performance_assessed": false
+}

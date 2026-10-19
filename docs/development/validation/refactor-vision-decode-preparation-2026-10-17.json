@@ -1,0 +1,93 @@
+{
+  "cpu_oracle": {
+    "jpeg_fixtures": 2,
+    "png_fixtures": 9,
+    "pristine_gufo_image_cpp_sha256": "48a5ae73cc67e949a801b130db3dcf85968df79480814a400df2119260fde7d7",
+    "truncated_prefix_acceptance_and_pixels": true
+  },
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No GPU inference or original-model image request",
+    "No performance or quality claim",
+    "Network/file retrieval and Vision Prepare remain provider-owned",
+    "Model/session and final provider retirement remain open",
+    "Phase E remains open"
+  ],
+  "license": "MIT",
+  "preserved_failures": [
+    {
+      "cause": "Filter omitted dependent c17-qwen-tokenizer fixture producer; rerun with producer selected passed 7/7",
+      "exit_code": 8,
+      "failed_test": "qwen-vision-owned-tokenizer-parity",
+      "message": "Cannot open read-only mapping source: No such file or directory",
+      "stage": "first optimized focused CTest filter"
+    }
+  ],
+  "products": {
+    "asan_ubsan": {
+      "asan_options": "detect_leaks=0",
+      "build": "build/refactor-e-vis-decode-asan-20261017",
+      "ctest_exit_code": 0,
+      "ctest_passed": 4,
+      "ctest_total": 4,
+      "leak_detection_claim": false
+    },
+    "format_only": {
+      "bench_sha256": "2c4db938d7d02cec2a489c237a1b93e6d7e774c10e2b754587ddbe62ae7dccdf",
+      "build": "build/refactor-e-qwen-vis-decode-fmt-r74-20261017",
+      "build_exit_code": 0,
+      "ctest_passed": 7,
+      "ctest_total": 7,
+      "server_sha256": "e8c15f372cec4191681b4df9802af93b7613e122826c79bb8dc994e58b33a1f2"
+    },
+    "optimized": {
+      "bench_sha256": "d240d6036734603fd5ed6f7d9867a955597e808f75238cb8328e93326cbe6e84",
+      "build": "build/refactor-e-qwen-vis-decode-r73-20261017",
+      "build_exit_code": 0,
+      "ctest_passed": 7,
+      "ctest_total": 7,
+      "server_sha256": "27fb503a0e5a3b368c4c903e02653cada711cbac1954abbe744276de65967215"
+    }
+  },
+  "provider_builds": {
+    "format_only": {
+      "exit_code": 0,
+      "path": "build/refactor-e-vis-decode-fmt-r74-20261017/BUILD-RECEIPT.json",
+      "sha256": "83dd1e564d58339bb64d13a4c3bb69b14b50864883872797c0730b64411f6e2c"
+    },
+    "optimized": {
+      "exit_code": 0,
+      "path": "build/refactor-e-vis-decode-opt-r73-20261017/BUILD-RECEIPT.json",
+      "sha256": "794d456414ec3154f3227919b2d306280b5af3f49f66c442410a51d700b95c2e"
+    }
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected Qwen PNG/JPEG RGB8 pixel decode through C17",
+  "source_map_changed": {
+    "format_only": [
+      "src/core/image.cpp"
+    ],
+    "optimized": [
+      "src/core/image.cpp"
+    ]
+  },
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "adapters/gufo-state/vision-image-decode-owned-edits.json": "700c164df50c346285c31009fb4b2a6d8cc0f24c0f3fab6047e25ea304147b00",
+    "include/lie/vision_image_decode.h": "7ff42b1c486f46f1a8438fda1b42f9c401fa671d30f7f6376589f4dac3ea261d",
+    "src/vision_image_decode.c": "899202cfac298e5ca4bd6e0864147b5d473cda3e3b92227cc8ad69e63b1492d5",
+    "tests/fixtures/vision-decode-cmyk.jpg": "278f9b73086ffbf507023baa23e5556d1b19609aa575ac97e524a77b99914248",
+    "tests/fixtures/vision-decode-gray.png": "163786ce49702c348704a5c1a221e2fecbdd5c8a3495eb2086399c0863dd0509",
+    "tests/fixtures/vision-decode-gray1.png": "721644b4c6a74290a8a96e7a886ba31f483d39eea6f268ad1947e8e8e9fc7842",
+    "tests/fixtures/vision-decode-gray16.png": "94b240b2de0702b3d27ed47e7fd14316bb2c8a0c0ac64dfaa71ccd75d9508dbd",
+    "tests/fixtures/vision-decode-grayalpha.png": "47dff4ce1577875880c62d4b11c49cb7ce44cd9e15e87313910490dd487497d0",
+    "tests/fixtures/vision-decode-interlaced.png": "40ba7fabf09b95838eba145b4e8eea7d52f1cb25de4baac8307562cba823ec09",
+    "tests/fixtures/vision-decode-palette.png": "4ca2c6461e0b50a571badf79eb411c38da048e376e35a629176a4e9840428e18",
+    "tests/fixtures/vision-decode-rgb.jpg": "292dcbad90cf458c658d6301ac4a06076cd059466827c16645518e87d65d05b0",
+    "tests/fixtures/vision-decode-rgb.png": "5b444695af18eae731767a2f425a8f9486db84033b15326cf4f9916a0f43b684",
+    "tests/fixtures/vision-decode-rgb16.png": "dda8b63cb24949d2d36d963edc61c6c7b2e2ea5526c2b92ff9ddf294f261353d",
+    "tests/fixtures/vision-decode-rgba.png": "00abc5b86a83abb88bf21d9d33b5cc6e476b466ce68fa1accf50297a5b85aa22",
+    "tests/test_vision_image_decode.cpp": "6ac9eba5b428a723631c82ee472e8f92e96b1e3c3febaaf85a4cbef419dff70e",
+    "third_party/gufo/vision-image-decode-port.json": "49ee44f6b25b0000a03358a0f1633c5b8a1aa76e5a755b24786e435f26cc3117"
+  }
+}

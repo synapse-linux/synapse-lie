@@ -1,0 +1,30 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "control_variant_directory": ".deps/gufo-state-access-refactor-e-provider-r10-20261016/src/models/qwen38_flash_next/kernels/rocm",
+  "reference_files": {
+    "kernels.hip.cpp": "9d6eab719fbe3b775a70a69f62807557b7e0b7fa6bcefcb703ce09efcef5ee95",
+    "q2_hc_moe_deferred.inc": "63711baeb52e92de971467c9826743eb659062ac9f8553ab917c9ead58f955e5",
+    "q2_down_half_storage.inc": "07314a9dd06c99bb09f6a121bc290967e23bc5a0df34e59f9ace35af38bcafde"
+  },
+  "exact_sections": {
+    "scalar_epilogue": "fc535308a0c8aae3115daeeb3ed5a3845dbc9dacd6c373a6407fe7feb7f4e311",
+    "normal_combine": "b58160e5b9a811e95735f90e09623bd2531dff489de1e766f4508df19ae594b8",
+    "deferred_kernels": "8db3a022dd48fd8f455b6f7857344b5e959a7c7d9a6ed32ba73d6d2af39fad38",
+    "half_deferred_kernel": "4b9555bb6ab6d665f88eeea5ec1528d19e03ffc245b48262ee148603ed19a01d",
+    "reductions": "6d3100d3c9849ba523f119790abe363b8cccc466a1ac9159a8d37a73c0fe83ca"
+  },
+  "arithmetic_changed": false,
+  "launch_geometry_changed": false,
+  "built": false,
+  "gpu_qualified": false,
+  "measured": false,
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "state_reference_files": {
+    "executor.cpp": "a8357c5f5c0eef31030d65449480d8fc9387e2c2815ba4257a1d1d5142eeb44d",
+    "executor.hpp": "bd8650b4b43f7a158fd03e85c0b55e2f5507cf76aa04a644a673dfe3ab92cb08",
+    "batch.cpp": "10d3f546c1e570212beab74495d641dddb4e82950cffcf82f4835956153dad34",
+    "lie_q2_deferred_norm_state.h": "db1aa6a041da3dcd36d17a7b7487ae143635abb26ece9120c9d1704bae739039"
+  },
+  "state_scope": "C17 borrowed HC phase flags/deferred identities and exact eligibility; upstream model/scratch allocation/root lifetime not retired"
+}

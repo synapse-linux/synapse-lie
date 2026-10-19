@@ -16,36 +16,40 @@
 #include <time.h>
 #define DO(call) do {lie_status result=(call);if(result!=LIE_OK)return result;} while(0)
 static lie_status hc_pre(lie_glm53_session *s,unsigned layer,buffer *residual,int ffn,lie_error *e) {
+    const lie_glm53_hc_plan plan=lie_glm53_hc_plan_make(
+        (lie_glm53_hc_request){.decode=s->phase==LIE_GLM53_DECODE,
+            .ffn=ffn!=0,.tokens=1,
+            .fused_decode=LIE_GLM53_HC_FUSED_DECODE,
+            .split_collapse_decode=LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE});
 #if LIE_GLM53_HC_FUSED_DECODE
-    if(s->phase==LIE_GLM53_DECODE) {
-        const lie_glm53_role fn_role=ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN;
-        if(!s->matrix_catalog.valid[fn_role] ||
-           s->matrix_catalog.plans[1][fn_role].variant!=GLM53_MATRIX_HC_DECODE)
+    if(plan.mode==GLM53_HC_FUSED_DECODE) {
+        if(!s->matrix_catalog.valid[plan.fn] ||
+           s->matrix_catalog.plans[1][plan.fn].variant!=GLM53_MATRIX_HC_DECODE)
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash fused mHC decode binding");
         lie_status launched=lie_glm53_gpu_hc_fused_decode(s->gpu,s->collapsed,s->split,
             s->qwen_scratch,residual,
-            s->weights[layer][fn_role],
-            s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
-            s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e);
-        DO(observed_matrix(s,fn_role,GLM53_MATRIX_HC_DECODE,launched));
+            s->weights[layer][plan.fn],
+            s->weights[layer][plan.scale],
+            s->weights[layer][plan.base],e);
+        DO(observed_matrix(s,plan.fn,GLM53_MATRIX_HC_DECODE,launched));
         return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
-            s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
+            s->weights[layer][plan.norm],4096,1e-5f,e);
     }
 #endif
     DO(lie_glm53_gpu_rms(s->gpu,s->flat,residual,NULL,16384,1e-5f,e));
-    DO(lie_glm53_session_matrix(s,layer,ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,s->mix,s->flat,0,e));
+    DO(lie_glm53_session_matrix(s,layer,plan.fn,s->mix,s->flat,0,e));
 #if LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE
-    if(s->phase==LIE_GLM53_DECODE) {
+    if(plan.mode==GLM53_HC_SPLIT_COLLAPSE_DECODE) {
         DO(lie_glm53_gpu_hc_split_collapse_decode(s->gpu,s->collapsed,s->split,
-            residual,s->mix,s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
-            s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e));
+            residual,s->mix,s->weights[layer][plan.scale],
+            s->weights[layer][plan.base],e));
         return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,
-            s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
+            s->weights[layer][plan.norm],4096,1e-5f,e);
     }
 #endif
-    DO(lie_glm53_gpu_hc_split(s->gpu,s->split,s->mix,s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],e));
+    DO(lie_glm53_gpu_hc_split(s->gpu,s->split,s->mix,s->weights[layer][plan.scale],s->weights[layer][plan.base],e));
     DO(lie_glm53_gpu_hc_collapse(s->gpu,s->collapsed,residual,s->split,4096,0,e));
-    return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,1e-5f,e);
+    return lie_glm53_gpu_rms(s->gpu,s->norm,s->collapsed,s->weights[layer][plan.norm],4096,1e-5f,e);
 }
 static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
 #if LIE_GLM53_KDA_QKV_DECODE_GROUP && LIE_GLM53_QWEN_PROJECTIONS_DECODE
@@ -121,6 +125,11 @@ static lie_status kda(lie_glm53_session *s,unsigned layer,lie_error *e) {
 }
 lie_status lie_glm53_session_dsa_state(lie_glm53_session *s,unsigned layer,
     buffer *latent,buffer *pool,buffer *tail,uint32_t position,lie_error *e) {
+    const lie_glm53_dsa_route route=lie_glm53_dsa_route_make(
+        (lie_glm53_dsa_request){.position=position,.tokens=1,
+            .decode=s->phase==LIE_GLM53_DECODE,
+            .optimized_decode=LIE_GLM53_BATCH_PREFILL && s->phase==LIE_GLM53_DECODE,
+            .split_decode=LIE_GLM53_DSA_DECODE_SPLIT});
     DO(lie_glm53_session_matrix(s,layer,LIE_GLM53_ATTN_Q_A,s->q_rank,s->norm,0,e));
     DO(lie_glm53_gpu_rms(s->gpu,s->q_rank_norm,s->q_rank,s->weights[layer][LIE_GLM53_ATTN_Q_A_NORM],1536,1e-5f,e));
     DO(lie_glm53_session_matrix(s,layer,LIE_GLM53_ATTN_Q_B,s->dsa_q,s->q_rank_norm,0,e));
@@ -129,31 +138,29 @@ lie_status lie_glm53_session_dsa_state(lie_glm53_session *s,unsigned layer,
     DO(lie_glm53_gpu_store_latent(s->gpu,latent,s->kv_norm,position,s->context,e));
     DO(lie_glm53_session_matrix(s,layer,LIE_GLM53_INDEXER_ATTN_K,s->index_raw,s->norm,0,e));DO(lie_glm53_session_matrix(s,layer,LIE_GLM53_INDEXER_POOL_GATE,s->index_gate,s->norm,0,e));
     DO(lie_glm53_gpu_pool(s->gpu,pool,tail,s->index_raw,s->index_gate,s->weights[layer][LIE_GLM53_INDEXER_K_NORM],s->weights[layer][LIE_GLM53_INDEXER_K_NORM_BIAS],s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],position,s->context,e));
-    if(position+1>2048) {DO(lie_glm53_session_matrix(s,layer,LIE_GLM53_INDEXER_ATTN_Q_B,s->index_q,s->q_rank_norm,0,e));DO(lie_glm53_session_matrix(s,layer,LIE_GLM53_INDEXER_PROJ,s->index_weights,s->norm,0,e));}
+    if(route.project_index) {DO(lie_glm53_session_matrix(s,layer,LIE_GLM53_INDEXER_ATTN_Q_B,s->index_q,s->q_rank_norm,0,e));DO(lie_glm53_session_matrix(s,layer,LIE_GLM53_INDEXER_PROJ,s->index_weights,s->norm,0,e));}
 #if LIE_GLM53_BATCH_PREFILL
-    if(s->phase==LIE_GLM53_DECODE)
+    if(route.decode_index)
         DO(lie_glm53_gpu_index_decode(s->gpu,s->selected,s->scores,pool,s->index_q,s->index_weights,position+1,s->context,e));
     else
 #endif
     DO(lie_glm53_gpu_index(s->gpu,s->selected,s->scores,pool,s->index_q,s->index_weights,position+1,s->context,e));
 #if LIE_GLM53_BATCH_PREFILL
-    if(s->phase==LIE_GLM53_DECODE)DO(lie_glm53_session_decode_heads(s,layer,LIE_GLM53_ATTN_K_B,s->q_low,s->dsa_q,e));
+    if(route.decode_heads)DO(lie_glm53_session_decode_heads(s,layer,LIE_GLM53_ATTN_K_B,s->q_low,s->dsa_q,e));
     else
 #endif
     DO(lie_glm53_gpu_project_heads(s->gpu,s->q_low,s->weights[layer][LIE_GLM53_ATTN_K_B],8,256,512,64,s->dsa_q,e));
-    if(s->phase==LIE_GLM53_DECODE) {
 #if LIE_GLM53_DSA_DECODE_SPLIT
+    if(route.attention==GLM53_DSA_SPLIT_DECODE) {
         DO(lie_glm53_gpu_latent_attention_split(s->gpu,s->attended,s->q_low,
             latent,s->selected,s->dsa_decode_scratch,position+1,
             s->context,e));
-#else
+    } else
+#endif
         DO(lie_glm53_gpu_latent_attention(s->gpu,s->attended,s->q_low,
             latent,s->selected,position+1,s->context,e));
-#endif
-    } else DO(lie_glm53_gpu_latent_attention(s->gpu,s->attended,s->q_low,
-        latent,s->selected,position+1,s->context,e));
 #if LIE_GLM53_BATCH_PREFILL
-    if(s->phase==LIE_GLM53_DECODE)DO(lie_glm53_session_decode_heads(s,layer,LIE_GLM53_ATTN_V_B,s->heads,s->attended,e));
+    if(route.decode_heads)DO(lie_glm53_session_decode_heads(s,layer,LIE_GLM53_ATTN_V_B,s->heads,s->attended,e));
     else
 #endif
     DO(lie_glm53_gpu_project_heads(s->gpu,s->heads,s->weights[layer][LIE_GLM53_ATTN_V_B],8,512,256,64,s->attended,e));
@@ -164,7 +171,12 @@ static lie_status dsa(lie_glm53_session *s,unsigned layer,lie_error *e) {
         s->position,e);
 }
 lie_status lie_glm53_session_feed_forward(lie_glm53_session *s,unsigned layer,lie_error *e) {
-    if(layer<3) {
+    const lie_glm53_ffn_mode mode=lie_glm53_ffn_route_make(
+        (lie_glm53_ffn_request){.layer=layer,
+            .decode=s->phase==LIE_GLM53_DECODE,
+            .fused_decode=LIE_GLM53_BATCH_PREFILL && LIE_GLM53_FUSED_DECODE &&
+                LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE});
+    if(mode==GLM53_FFN_DENSE) {
         DO(lie_glm53_session_matrix_pair(s,layer,LIE_GLM53_FFN_GATE,LIE_GLM53_FFN_UP,s->ff_gate,s->ff_up,s->norm,0,e));
         DO(lie_glm53_gpu_swiglu(s->gpu,s->ff_mid,s->ff_gate,s->ff_up,12288,10,e));
         return lie_glm53_session_matrix(s,layer,LIE_GLM53_FFN_DOWN,s->ffn,s->ff_mid,0,e);
@@ -175,7 +187,8 @@ lie_status lie_glm53_session_feed_forward(lie_glm53_session *s,unsigned layer,li
     DO(lie_glm53_gpu_route(s->gpu,s->route_ids,s->route_weights,s->route_logits,s->weights[layer][LIE_GLM53_EXP_PROBS_B_BIAS],e));
 #if LIE_GLM53_BATCH_PREFILL
 #if LIE_GLM53_FUSED_DECODE && LIE_GLM53_QWEN_PROJECTIONS_DECODE && LIE_GLM53_GPU_SCOPES_DECODE
-    if(s->phase==LIE_GLM53_DECODE)return lie_glm53_session_decode_experts(s,layer,e);
+    if(mode==GLM53_FFN_ROUTED_FUSED_DECODE)
+        return lie_glm53_session_decode_experts(s,layer,e);
 #endif
 #endif
     int32_t ids[8];float weights[8];

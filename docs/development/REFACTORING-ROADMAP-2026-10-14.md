@@ -8,8 +8,8 @@ The owner slice is integrated in `5a26a8de`; the accepted shared-client/state/
 GLM-session delivery is integrated locally into `develop` as `842c75be`.
 The original `feature/http-private-transport-header` worktree retains 68
 protected unfinished paths, each mapped to the ledger below. Scope is both
-Qwen on Strix Halo and GLM through the shared C17 core. Merge each completed
-phase locally into develop after its acceptance checks and delivery-end
+Qwen on Strix Halo and GLM through the shared C17 core. The user handles each
+completed phase's merge into develop after acceptance checks and delivery-end
 benchmark. Partial phases stay on the feature branch. DGX Spark and other
 owners' projects remain outside this work.
 
@@ -36,6 +36,12 @@ inputs and records results. The model-family executor owns topology and tensor
 binding; device modules own numerical execution. These are boundaries, not
 independent engines or a general-purpose callback framework.
 
+Session identity and lifetime are shared core concerns. `lie_sequence` is the
+common provider ABI; `core_resident.c` and `lie_flow` own attachment, complete
+KV-prefix reuse, cancellation, publication and retirement across bench and
+server. Per-model decode preparation, speculative state and numerical leaves
+stay behind that ABI. Do not add a second session registry in Qwen or GLM.
+
 The owner requires a behavior-preserving refactor: do not change numerical
 algorithms, reduction order, precision, kernel selection or sampling policy.
 Split responsibilities and centralize shared mechanisms. Algorithm repairs and
@@ -44,28 +50,601 @@ performance experiments are separate work, even when discovered by these checks.
 The implementation order is core first: settle job admission, owner
 transitions, event publication and shared feature state before changing either
 model executor. Qwen on Strix Halo and GLM must then consume the same core
-contracts; provider-only cleanup does not complete a core phase. Work on this
-feature branch is integrated into `develop` only at a completed phase boundary.
+contracts; provider-only cleanup does not complete a core phase. The user
+integrates this feature branch into `develop` only at a completed phase boundary.
 
-## Delivery status — October 15, 2026
+## Delivery status — October 18, 2026
 
 There are two existing classifications. Do not add their counts or reset a
 completed package when an architectural acceptance gate remains open.
 
 | Original package | Recorded status | Boundary |
 | --- | --- | --- |
-| A — Actuator discovery | Complete | Discovery correction and API/management separation. |
-| B — shared configuration | Complete | C17 profile loader and normalized startup settings in bench/server. |
-| C — tool history and queue timing | Complete | Exact argument spans and the shared core queue metric. |
-| D — HTTP/core boundary slice | Complete within its recorded scope | Shared request state, event-loan policy, borrowed HTTP views and resolved GLM matrix catalog; 20/20 normal and sanitizer checks. This did not close every architectural gate below. |
-| E — model integration | Partial | GLM original-weight C1 and HTTP functional witness passed. Broader parity and model feature gates remain; the CUDA merge belongs to the user. |
-| F — optional switching, compaction, NPU | Open, outside the current delivery | These future features do not authorize interrupting the core refactoring or changing another owner's source. |
+| A — Actuator discovery | [x] Complete | Discovery correction and API/management separation. |
+| B — shared configuration | [x] Complete | C17 profile loader and normalized startup settings in bench/server. |
+| C — tool history and queue timing | [x] Complete | Exact argument spans and the shared core queue metric. |
+| D — HTTP/core boundary slice | [x] Complete within its recorded scope | Shared request state, event-loan policy, borrowed HTTP views and resolved GLM matrix catalog; 20/20 normal and sanitizer checks. This did not close every architectural gate below. |
+| E — model integration | [ ] Partial | GLM original-weight C1 and HTTP functional witness passed. Broader parity and model feature gates remain; the CUDA merge belongs to the user. |
+| F — optional switching, compaction, NPU | [ ] Deferred by owner until E is complete | These future features do not authorize interrupting the core refactoring or changing another owner's source. |
 
 Thus **A–D remain complete; E is partial; F is open**. The
 [phase-D checkpoint](../../evidence/phase-d-completion-20261014/checkpoint-review.json)
 and [GLM E receipt](validation/glm53-phase-e-integrated-2026-10-14.json)
 retain their limits. D's saved-binary throughput check predates its source
 changes and is not causal performance evidence for D.
+
+### Phase E execution checklist
+
+**Parent-block status (the merge boundary):**
+
+| Phase E block | Complete? | Current boundary |
+| --- | --- | --- |
+| E01–E05 | **Yes** | Accepted blocks with receipts below. |
+| E06 | **No** | Source/host work is recorded; original-model acceptance waits for E11. |
+| E07 | **No** | Source/host V1–V4 are recorded; model dispatch and numerical acceptance wait for E11. |
+| E08 | **No** | E08.1/E08.2/E08.V host checks are recorded; original-model/device acceptance waits for E11. |
+| E09 | **No — E09.V next** | E09.1 and E09.2 host boundaries are evidenced; provider Session/device KV retirement and original-model acceptance remain. |
+| E10 | **No** | Vision preparation, restore and fault acceptance remain. |
+| E11 | **No** | Coordinated original-model acceptance remains. |
+| E12 | **No** | Qualified provider retirement and product/contracts receipt remain. |
+| E13 | **No** | Historical matched Q2 benchmark and handoff remain. |
+
+The `[x]` marks below for E06–E08 refer only to their named source/host
+subchecks. They do **not** mark those parent blocks, phase E, or its merge
+boundary complete. Phase F remains deferred by the owner.
+
+**Current handoff (2026-10-18):** E08.V is closed within its linked host scope
+([receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json)). E09.1
+and E09.2 have closed host receipts; E09.V is next. E08's original-model/device
+acceptance and the E08 parent remain open. The E09.1 C17 live-frontier, pre-inference setup,
+generation-range and remaining host-admission extractions have host receipts;
+both cache-OFF products now link and the selected source contract is enabled
+and passing. The [C++ boundary audit](E09-CXX-BOUNDARY-AUDIT-2026-10-18.md)
+tracks which host decisions are next and which provider/HIP sources remain C++.
+No phase-end benchmark has started.
+Keep parent gates open until their own acceptance evidence exists; a checked
+source/host slice is not original-model acceptance.
+
+| Block | State | Next acceptance boundary |
+| --- | --- | --- |
+| E01–E05 | Closed | Receipts linked below. |
+| E06 | Source/host slice closed; parent open | Original-model parity in E11. |
+| E07 | Source/host V1–V4 closed; parent open | Original-model dispatch and numerical acceptance in E11. |
+| E08.1a | Closed | Reached-load map and source-hash receipt. |
+| E08.1b1 | Closed | C17 publication transaction, focused normal/sanitizer checks, linked product IDs. |
+| E08.1b2 | Closed | C17 outer admission order, focused normal/sanitizer checks and linked Qwen product pairs. |
+| E08.1c | Closed | Host lifecycle tests in both Qwen profiles and under ASan/UBSan. |
+| E08.2 | Closed in host scope | Close retry and synthetic device-drain failure policy. |
+| E08.V | Closed in host scope | Four linked bench/server profile pairs and host lifecycle receipt; provider Model retirement remains gated. |
+| E09.1 | Closed in outer-host scope | C17 owns shared bench/server sequence admission, prefill/decode publication, resident KV policy and close retry. Provider Session/device KV storage remains for E09.V/E11/E12. Both cache-OFF source/product pairs have focused receipts. |
+| E09.2 | Closed in host scope | C17 owns MTP session prepare/verify/rollback/commit order and outer credit/cancellation; provider sampler/proposals/device leaves remain. |
+| E09.V–E12 | Open | Linked/model session, Vision, acceptance and retirement gates below. |
+| E13 | Open | Historical matched Q2 2/4/6/8K PP/TG only after implementation gates close. |
+| F | Deferred | Owner deferred it until E is complete. |
+
+**Progress at a glance:**
+
+- [x] E01–E05: shared client/core, tokenizer inputs and selected sampling
+  decisions. Each block has a receipt in the table below.
+- [x] E06 source implementation: dense, draft, proposal and selected sampler
+  boundaries. The E06 acceptance gate remains open for original-model parity.
+- [x] E07 source inventory and bounded Qwen/GLM host routes through G4.
+- [x] E07.V1: current reached-source and fallback map, with its own receipt.
+- [x] E07.V2: dispatch, unsupported-type fallback, caller errors and the
+  historical optimized-recipe check; see the receipt below. Its recorded
+  optimized + cache-OFF source defect was repaired in E09.1.
+- [x] E07.V3: current selected and format-only/OFF bench/server product links,
+  with matching build IDs within each pair; see the receipt below.
+- [x] E07.V4: one consolidated E07 source/host receipt. E07 original-model
+  acceptance remains open in E11.
+- [x] **E08.1:** model load and ownership transfer within its host scope.
+  - [x] E08.1a: map the reached Qwen and GLM load paths, current C17 roots,
+    provider objects, ownership transfers and partial-construction exits. The
+    [source map](E08-MODEL-LOAD-OWNERSHIP-MAP-2026-10-18.md) and
+    [receipt](validation/refactor-e08-1a-model-load-map-2026-10-18.json)
+    verify eight source identities; this is not a lifecycle qualification.
+  - [x] **E08.1b:** move the remaining reached load/transfer decisions
+    behind the C17 model lifecycle, preserving device calls, error order and
+    algorithms.
+    - [x] E08.1b1: the C17 model root now atomically reserves/poisons the
+      published model loan, commits only after file seal, and retains a
+      poisoned loan on early return or exception. Focused normal/ASan/UBSan
+      root checks and selected/format-only linked bench/server identities pass;
+      see the [publication receipt](validation/refactor-e08-1b1-model-publication-2026-10-18.json).
+    - [x] **E08.1b2:** give C17 the remaining outer Qwen admission
+      order and ownership-transfer decisions while retaining borrowed Gufo
+      metadata, device construction and numerical leaves. GLM's existing C17
+      catalog transfer must keep its original errors and retry behavior.
+      - [x] Connect the C17 stage coordinator to the selected and format-only
+        Qwen adapter.
+      - [x] Preserve the reached stage order, first failure/status/message,
+        published-loan cleanup and GLM catalog behavior; run focused normal
+        and ASan/UBSan checks.
+      - [x] Link bench and server in both Qwen profiles, capture matching
+        build IDs and source hashes, and write the
+        [E08.1b2 receipt](validation/refactor-e08-1b2-model-open-2026-10-18.json).
+  - [x] **E08.1c:** pass focused normal and ASan/UBSan lifetime checks, link both
+    clients and record the [source/product receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json).
+- [x] **E08.2:** repeated close, failed close, synthetic device-fault and retry
+  decisions, with focused normal and sanitizer checks in the
+  [E08.2 receipt](validation/refactor-e08-2-model-fault-retry-2026-10-18.json).
+- [x] **E08.V — closed in host scope:** linked bench/server lifecycle acceptance
+  and [receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json).
+  Do not retire the provider `Model` until original-model/device behavior is proved.
+  - [x] Inventory the actual linked bench/server model-open and model-close
+    routes for Qwen selected/format-only and GLM selected/OFF; record which
+    paths can be checked without an original-model GPU run.
+  - [x] Check linked rejection, host partial-open cleanup, synthetic success/close and
+    failed-close retry where reachable; run focused normal and ASan/UBSan
+    lifecycle tests. Keep synthetic and real-device evidence distinct.
+  - [x] Record commands, exits, product identities and uncovered device paths
+    in the E08.V receipt. E08 parent acceptance is deferred to E11.
+- [x] **E09.1 — closed in outer-host scope:** prove one shared sequence/decode/KV transition owner;
+  both cache-OFF comparison paths now build and link.
+  - [x] Verify one shared outer sequence owner across bench/server and the
+    C17 isolated/batched decode admission and KV-use boundary.
+    - [x] Move plain-AR live-reuse admission and physical-frontier comparison
+      from the Qwen C++ adapter to C17 policy, preserving the adapter's
+      device-failure handling; see the [host receipt](validation/refactor-e09-1a-live-frontier-2026-10-18.json).
+    - [x] Move Qwen prefill and EOS configuration admission from C++ to C17,
+      retaining owner/error order and provider mutation in the adapter; see
+      the [host receipt](validation/refactor-e09-1b-setup-policy-2026-10-18.json).
+    - [x] Deduplicate generation numeric/range validation between C17 core
+      request input and the transitional Qwen C++ adapter, retaining the
+      provider's penalty, grammar and sampler checks; see the
+      [host receipt](validation/refactor-e09-1c-generation-range-2026-10-18.json).
+    - [x] Extract the remaining Qwen C++ host admission decisions for
+      constraints, forced-token frontier and source-state eligibility, without
+      moving provider numerical/sampler/state-copy work; see the
+      [host receipt](validation/refactor-e09-1d-host-admission-2026-10-18.json).
+    - [x] Move the Qwen adapter's sequence-control flags and their live,
+      prefill, sampling, forced-token and completed-decode transitions to C17,
+      retaining sampler/steering/cancellation call order; see the
+      [host/product receipt](validation/refactor-e09-1g-sequence-control-2026-10-18.json).
+    - [x] Move the Qwen adapter's EOS choice, terminal-token slot, prefill
+      chunk override and prefill scope into the same C17 sequence control;
+      preserve provider numerical/state-copy order; see the
+      [host/product receipt](validation/refactor-e09-1h-host-config-2026-10-18.json).
+    - [x] Remove the Qwen bridge's duplicate C++ creator-thread identity;
+      ordinary calls and Vision prompt retirement now consult the existing
+      C17 model root. See the
+      [owner-thread receipt](validation/refactor-e09-1i-owner-thread-2026-10-18.json).
+    - [x] Audit the provider-borrowed frontier facts against the common outer
+      owner: bench/server use one C17 admission, resident, decode and
+      publication path. The
+      [host-owner receipt](validation/refactor-e09-1j-shared-sequence-owner-2026-10-18.json)
+      includes focused normal/sanitizer checks. Provider Session/device KV
+      storage is retained for E09.V/E11/E12.
+  - [x] Repair selected optimized exact-edit composition; re-enable and pass
+    `qwen-q2-optimized-cache-off-source-contract`, and link cache-OFF
+    bench/server products. See the [source/product receipt](validation/refactor-e09-1f-optimized-cache-off-2026-10-18.json).
+  - [x] Repair format-only product access to `Model::device_`; link both
+    cache-OFF bench/server products and record the
+    [GPU-masked product receipt](validation/refactor-e09-1e-format-cache-off-2026-10-18.json).
+- [x] E09.2: one shared outer sequence and C17 isolated/batched decode, KV,
+  sampler and **MTP session integration** (commit, rollback, cancellation and
+  partial mutation). The E06 draft/proposal algorithm stays unchanged; the
+  [host receipt](validation/refactor-e09-2-mtp-host-2026-10-18.json) records
+  the C17 ownership and linked tests. Original-model parity remains E09.V/E11.
+- [ ] E09.V: normal/sanitizer and linked lifecycle checks, then E09 receipt;
+  retire provider `Session` only after the reached path is proved.
+  - [x] Focused C17 host lifecycle: 10/10 normal and 10/10 ASan/UBSan;
+    six synthetic MTP bench/HTTP contracts use the current `--mtp` CLI and
+    pass. The [partial host/product receipt](validation/refactor-e09-v-mtp-cli-source-2026-10-18.json)
+    records the separately linked, GPU-masked bench/server pair.
+  - [x] Repair the original Qwen Q2 same-prefix verifier for one draft and
+    check rejected/accepted-draft continuations at C1 physical 2K and 8K,
+    TG64. The [limited original-model receipt](validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json)
+    records strict AR/MTP token parity, a slower MTP serial verifier, and
+    the separate C2 MTP parity against scalar AR. Wider draft depth,
+    serving, longer contexts and device fault recovery remain open. The C2
+    batched AR comparator itself failed reproducible-output drift at token 13.
+  - [ ] Retire the provider `Session` only after original-model and device
+    acceptance, with an independent close/restore/fault receipt.
+- [ ] E10.1: original-image preparation and encoder ownership through the
+  common request/model boundary.
+- [ ] E10.2: snapshot restore/rebind, cancellation and fault cleanup.
+- [ ] E10.V: original-image and state evidence, linked checks and E10 receipt
+  before provider Vision-wrapper retirement.
+- [ ] E11: coordinated original-model Qwen/GLM behavior and numerical
+  acceptance, including the deferred E06c/E07 gates; host fixtures do not
+  close this item.
+- [ ] E12: qualified provider-dependency retirement, build/products,
+  ABI/state/metrics, README and provenance receipt.
+- [ ] E13: historical Q2 2/4/6/8K PP/TG comparison, feature checks and phase
+  handoff; the user performs the later merge to `develop`.
+
+**Completion accounting:** E01–E05 are checked; E06 and E07 have completed
+source/host blocks but their parent acceptance remains open in E11. E08–E13
+have no completed parent gate. E08.1a–c, E08.2 and E08.V are checked within
+their host scope; E09.1 and E09.2 are checked in host scope and E09.V is next. Do not count a mapped or
+compiled path as a closed model gate. Each checkbox needs its own receipt or an explicit pointer to the
+receipt that proves it; a failed check stays unchecked with its exit retained.
+
+**E07.V2 work checklist:**
+
+- [x] Identify why the retained 21-file numerical-capsule hash check fails:
+  its hashes match at the original optimization-manifest checkpoint, while
+  later exact-edit manifests change the complete current source. This is a
+  source-identity finding, not numerical qualification.
+- [x] Validate the historical recipe at its original checkpoint and rerun its
+  source contract; current selected/format-only identities also match E07.V1.
+- [x] Isolate the selected optimized + cache-OFF composition failure at
+  `q8-stage-owned-edits.json` and `hc-owned-edits.json`. Its failed exit remains
+  in E07.V2 evidence; E09.1 later repaired this gate without changing the
+  selected cache-ON source identity.
+- [x] Run focused selected/OFF Qwen and GLM dispatch, unsupported-type
+  fallback and original caller-error cases, including ASan/UBSan host cases.
+- [x] Record exact commands, exits, source hashes and limitations in the
+  [E07.V2 receipt](validation/refactor-e07-v2-dispatch-errors-2026-10-17.json).
+
+This is the only execution checklist for phase E. A checked source block means
+its stated host/source boundary is closed; it does not imply original-model
+qualification or closure of the wider gate. Work one unchecked block at a time
+and update its receipt before starting the next. Detailed acceptance conditions
+remain in the gate table and sections below. Keep implementation checks and
+original-model qualification checks separate so that a passing compile cannot
+silently close a model gate.
+
+**Checklist rule:** mark an implementation block complete only after its
+implementation, focused verification and linked validation receipt are all
+recorded. Mark a read-only inventory block complete after its source identities
+and mapped limits are recorded in a receipt. Keep a
+failed check visible until it is fixed and rerun. Finish and receipt one
+implementation boundary before starting the next. When original-model
+qualification is explicitly deferred to E11, keep the parent unchecked but
+allow the next implementation block after its source/host receipt is checked.
+An open parent remains open while any child or acceptance gate is open.
+
+**Current position:** E01–E05 are closed. E06/E07 source and host blocks are
+closed, while their original-model acceptance is open in E11. E08.1a–c,
+E08.2, E08.V, E09.1 and E09.2 are closed within their stated host scope; E09.V is next.
+The E08 parent and E09–E13 parents remain open. The historical benchmark belongs to
+E13, after the implementation gates. The user handles the merge into
+`develop`; this branch does not merge itself.
+
+**How to update this checklist:** check a row only when its stated evidence
+exists and passes. Keep the current row marked **Active** until its receipt is
+recorded, then mark it `[x]`, update the matching detailed criterion below,
+and activate only the next unchecked row. A parent stays `[ ]` while its
+acceptance row is open. A linked build is source evidence, not original-model
+or performance evidence. The E13 historical 2/4/6/8K benchmark follows all
+E06–E12 gates, before phase E handoff.
+
+| Block | Checklist | Evidence or next closure condition |
+| --- | --- | --- |
+| E01 | [x] Shared C17 core/client | [Client delivery](validation/refactor-client-delivery-2026-10-15.json). |
+| E02 | [x] Selected tokenizer/prompt inputs | [Tokenizer ownership](validation/refactor-tokenizer-owner-2026-10-15.json). |
+| E03 | [x] Request sampling state | [Request state](validation/refactor-qwen-request-sampler-2026-10-17.json). |
+| E04 | [x] Full-row sampling decisions | [Sample cycle](validation/refactor-qwen-sample-cycle-2026-10-17.json). |
+| E05 | [x] Compact distribution decisions | [Compact receipt](validation/refactor-qwen-compact-cycle-2026-10-17.json). |
+| E06a | [x] Dense distribution order | [Distribution-cycle receipt](validation/refactor-qwen-distribution-cycle-2026-10-17.json). |
+| E06b1 | [x] MTP draft cycle | [Draft-cycle receipt](validation/refactor-qwen-draft-cycle-2026-10-17.json). |
+| E06b2 | [x] MTP proposal entry | [MTP entry receipt](validation/refactor-qwen-mtp-entry-2026-10-17.json). |
+| E06c implementation | [x] Selected sampler source/host boundary | [Selected-sampler receipt](validation/refactor-qwen-selected-sampler-2026-10-17.json): focused normal/sanitizer and selected/OFF linked checks; no model run. |
+| E06c acceptance; E06 parent | [ ] Open | In E11, compare original-model grammar/tool/AR/MTP errors, history, RNG and output IDs; then record acceptance. |
+| E07 inventory | [x] Reached tensor/variant/launcher map | [Source inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md). |
+| E07 GLM host selections | [x] Three bounded deliveries | [Pair route](validation/refactor-e07-glm-pair-route-2026-10-17.json), [head binding](validation/refactor-e07-glm-head-binding-2026-10-17.json), [expert binding](validation/refactor-e07-glm-expert-binding-2026-10-17.json). |
+| E07 GLM product link | [x] Selected/OFF bench and server | [Linked products](validation/refactor-e07-glm-linked-products-2026-10-17.json). |
+| E07 Qwen fused QKV host | [x] One bounded delivery | [Host/source receipt](validation/refactor-e07-qwen-fused-qkv-2026-10-17.json). |
+| E07 Qwen product link | [x] Selected/format-only bench and server | [Linked products](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json). |
+| E07 Qwen GatedDense host | [x] Pre-projection and activation selection | [GatedDense receipt](validation/refactor-e07-qwen-gated-dense-2026-10-17.json): 6,144 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
+| E07 Qwen expert host | [x] Experts and GatedExperts branch selection | [Expert host receipt](validation/refactor-e07-qwen-expert-host-2026-10-17.json): 1,560 host cases, normal/sanitizer tests and selected/format-only linked products; no model run. |
+| E07 Qwen `MoeExperts` host | [x] Route, tile and epilogue choices | [MoeExperts receipt](validation/refactor-e07-qwen-moe-host-2026-10-17.json): 22,176 original-predicate host cases, normal/ASan/UBSan and selected/format-only linked products; no model run. |
+| E07 Qwen attention mask/dispatch host | [x] Bounded selected decision | [Attention host receipt](validation/refactor-e07-qwen-attention-host-2026-10-17.json): sparse-mask bounds and WMMA/scalar selection, 1,120 original-predicate cases per launch variant, normal/sanitizer and selected/format-only links; no model run. |
+| E07.QA1 — Qwen sparse admission | [x] AR, isolated MTP, batch MTP and decode-batch predicate | [Sparse admission receipt](validation/refactor-e07-qwen-sparse-admission-2026-10-17.json): exact caller arithmetic and ratio guards, 1,920 differential assertions, normal/ASan/UBSan, selected/format-only provider and bench/server links; no model run. |
+| E07.QA2 — remaining attention/indexer host | [x] Reached-source audit | [Remainder audit](E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md): no further duplicated reached E07 host choice; resource and graph/session decisions assigned to E08/E09. E11 original-model qualification stays open. |
+| E07.QR1 — Qwen HC projection host | [x] F16 projection admission | [HC projection receipt](validation/refactor-e07-qwen-hc-projection-2026-10-17.json): 12,672 original-predicate cases, normal/ASan/UBSan, selected/format-only provider and bench/server links; no model run. |
+| E07.QR2a — HC/recurrent source map | [x] Closed | [Reached-source map](E07-QWEN-HC-RECURRENT-REMAINDER-2026-10-17.md) assigns host selection to E07 and session/state lifetime to E09. |
+| E07.QR2b — HC epilogue/deferred norm | [x] Closed | [Receipt](validation/refactor-e07-qwen-hc-epilogue-2026-10-17.json): 36,864 original-predicate cases plus selected/format-only product links; no model acceptance. |
+| E07.QR2c — next norm/steering | [x] Closed | [Receipt](validation/refactor-e07-qwen-hc-next-norm-2026-10-17.json): single/batch C17 host policy, focused normal/ASan/UBSan and selected/format-only source/product checks; no model run. PLE pointer selection and state lifetime remain in their owners. |
+| E07.QR2d — GDN output | [x] Closed | [Receipt](validation/refactor-e07-qwen-gdn-output-2026-10-17.json): 10,368 original-predicate host cases per normal/ASan/UBSan run, selected/format-only source and linked product checks; no model run. F16 probe, numerical calls and state lifetime remain with the executor. |
+| E07.G0 — GLM remaining-dispatch audit | [x] Closed | [Source map](E07-GLM-REMAINING-DISPATCH-MAP-2026-10-17.md): reached KDA, HC, DSA and routed predicates, existing C17 owners, source/host boundaries and preserved errors/fallback; no source or numerical change. |
+| E07.G1 — GLM KDA host route | [x] Closed | [Receipt](validation/refactor-e07-glm-kda-host-2026-10-17.json): C17 owns the repeated 512-token admission and original Q4_K/Q8_0 binding; decode grouping was already catalog-owned. Focused normal/ASan/UBSan, chunk/packed recording graph and GPU-masked selected/OFF product links pass. No model run. |
+| E07.G2 — GLM HC host route | [x] Closed | [Receipt](validation/refactor-e07-glm-hc-host-2026-10-17.json): C17 selects fused/split/regular HC and tensor roles; focused normal/ASan/UBSan, HC-on recording graph, and GPU-masked HC-on/selected/OFF bench/server links pass. Numerical calls and lifetimes remain in the executor; no model run. |
+| E07.G3 — GLM DSA/indexer host route | [x] Closed | [Receipt](validation/refactor-e07-glm-dsa-host-2026-10-17.json): C17 owns the repeated 2048 projection gate and reached MHA/verify/sparse/decode-split choice, using the existing MHA/sparse eligibility functions. Focused normal/ASan/UBSan, recording graph/lifetime and GPU-masked experimental/selected/OFF links pass; no model run. |
+| E07.G4 — GLM routed FFN host route | [x] Closed | [Receipt](validation/refactor-e07-glm-ffn-host-2026-10-17.json): C17 owns layer 0–2 dense versus routed scalar/fused-decode/batch selection; existing C17 compact binding and routed geometry remain authoritative. Focused normal/ASan/UBSan, recording graph/lifetime and GPU-masked selected/OFF links pass; no model run. |
+| E07.V1 — reached source map | [x] Closed | [Current map](E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md) and [receipt](validation/refactor-e07-v1-current-source-map-2026-10-17.json): selected/format-only source identities and Qwen/GLM fallback locations recorded. A stale optimized-capsule check failed and remains visible in V2. |
+| E07.V2 — dispatch and errors | [x] Closed | [Receipt](validation/refactor-e07-v2-dispatch-errors-2026-10-17.json): historical numerical checkpoint and current source contracts pass; Qwen 7/7 and GLM 4/4 host cases pass normal and ASan/UBSan. Optimized + cache-OFF source composition is a separate open E09.1 gate, with its failed exit retained. |
+| E07.V3 — linked products | [x] Closed | [Receipt](validation/refactor-e07-v3-linked-products-2026-10-18.json): GPU-masked Qwen selected/format-only and GLM selected/OFF bench/server rebuilds; eight build-info exits 0, matching build IDs within each pair and verified provider hashes. Qwen products use cache ON; cache-OFF remains E09.1. |
+| E07.V4 — consolidated receipt | [x] Closed | [Receipt](validation/refactor-e07-v4-consolidated-source-host-2026-10-18.json): 22 bounded receipts, 17 current host source hashes and four selected/OFF linked profiles rehashed. The E07 source/host boundary is closed; original-model acceptance remains E11. |
+| E07 original-model acceptance; E07 parent | [ ] Deferred to E11 | Qualify selected and OFF launch behavior with exact original-model inputs after the source blocks close. |
+| E08.1 — model load/ownership | [x] Closed in host scope | [Receipt](validation/refactor-e08-1c-model-lifetime-2026-10-18.json): ordered open, ownership, partial lifetime and linked Qwen host products; original-model acceptance remains E11. |
+| E08.2 — model retry/close | [x] Closed in host scope | [Receipt](validation/refactor-e08-2-model-fault-retry-2026-10-18.json): partial construction, repeated/failed close, close-only retry and synthetic failed HIP drain pass normal and ASan/UBSan checks. Real-device fault evidence remains outside this host receipt. |
+| E08.V — model lifecycle acceptance | [x] Closed in host scope | [Receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json): four actual linked bench/server pairs reject a missing model before device admission; synthetic shared-core success/close and actual-source host lifetime tests pass. Original-model and real-device fault acceptance remain E11; provider `Model` stays. |
+| E09.1 — shared session/decode | [x] Closed in outer-host scope | C17 [live-frontier](validation/refactor-e09-1a-live-frontier-2026-10-18.json), [setup-policy](validation/refactor-e09-1b-setup-policy-2026-10-18.json), [generation-range](validation/refactor-e09-1c-generation-range-2026-10-18.json), [host-admission](validation/refactor-e09-1d-host-admission-2026-10-18.json) and [sequence-control](validation/refactor-e09-1g-sequence-control-2026-10-18.json) host receipts. Both [format-only](validation/refactor-e09-1e-format-cache-off-2026-10-18.json) and [optimized](validation/refactor-e09-1f-optimized-cache-off-2026-10-18.json) cache-OFF bench/server pairs link. Original-model/device ownership remains E09.V/E11. |
+| E09.2 — commit/rollback/cancel | [x] Closed in host scope | [Host receipt](validation/refactor-e09-2-mtp-host-2026-10-18.json) covers sampler/MTP order, partial mutation, cancellation and output publication. Original-model parity remains E09.V/E11. |
+| E09.V — session lifecycle acceptance | [ ] Active | [Host/product receipt](validation/refactor-e09-v-mtp-cli-source-2026-10-18.json) is green. The [original-Q2 repair receipt](validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json) proves one-draft 2K/8K C1 and 2K C2 scalar-reference parity; wider draft depth, serving/fault acceptance, C2 batched-AR drift and provider `Session` retirement remain. |
+| E10.1 — vision preparation/ownership | [ ] Pending E09.V | Trace original-image preparation, encoder and state across shared request/model boundaries. |
+| E10.2 — restore/rebind/fault | [ ] Pending E10.1 | Check snapshot restore, cancellation, failure cleanup and original-image evidence. |
+| E10.V — vision/state acceptance | [ ] Pending E10.2 | Record original-image and fault receipt before retiring the provider wrapper. |
+| E11.1 — original-model test scope | [ ] Pending E06c–E10 | Freeze coordinated Qwen/GLM inputs, reference, GPU ownership and lease conditions. |
+| E11.2 — behavior/numerics | [ ] Pending E11.1 | Compare grammar/tool, long context, MTP, cancellation, errors, history, RNG and output IDs. |
+| E11.V — acceptance | [ ] Pending E11.2 | Per-family receipts; close deferred E06c/E07 model gates only on matching evidence. |
+| E12.1 — qualified dependency retirement | [ ] Pending E11.V | Remove only provider code/links proved unused; retain required numerical and compatibility leaves. |
+| E12.V — product/contracts | [ ] Pending E12.1 | Build matrix, installed product, ABI/state/metrics, README and MIT provenance receipt. |
+| E13.1 — historical Q2 performance | [ ] Pending E12.V | Same reference and geometry for 2/4/6/8K PP/TG; record numerical behavior and regressions. |
+| E13.V — phase handoff | [ ] Pending E13.1 | Phase-end receipt and clean branch; user handles the merge into `develop`. |
+
+Update this table and the matching detailed item when each block receives its
+receipt. A checked source/host boundary is not a checked model-acceptance gate.
+
+- [x] **E01 — Shared C17 core and client boundary:** bench/server use the same
+  request/session lifecycle; the accepted Qwen and GLM client slice is recorded
+  in [client delivery](validation/refactor-client-delivery-2026-10-15.json).
+- [x] **E02 — Selected Qwen tokenizer and immutable prompt inputs:** C17 owns
+  vocabulary, text encoding and the reached prompt preparation; preserve the
+  original-model and Vision limits in [tokenizer ownership](validation/refactor-tokenizer-owner-2026-10-15.json).
+- [x] **E03 — Selected request sampling state:** C17 owns policy, history,
+  DRY, grammar snapshot, RNG and deferred draw; see
+  [request state](validation/refactor-qwen-request-sampler-2026-10-17.json).
+- [x] **E04 — Selected full-row sampling decisions:** C17 orders validation,
+  mask request and draw; see
+  [sample cycle](validation/refactor-qwen-sample-cycle-2026-10-17.json).
+- [x] **E05 — Selected compact distribution decisions:** source-bound HIP,
+  linked bench/server and focused normal/sanitizer checks pass. The provider
+  still lends the mask and numerical rank; see the
+  [compact receipt](validation/refactor-qwen-compact-cycle-2026-10-17.json).
+- [ ] **E06 — Remaining sampling and residual ownership:** retire the reached
+  provider decision facade, preserve grammar/tool history, ranked/compact
+  probabilities, residual RNG, exact errors and original output IDs. E05 is a
+  prerequisite, not completion of this gate.
+  - [x] **E06a — Reached dense distribution order:** C17 routes validation,
+    constraint mask, constrained greedy singleton and ranked numerical leaf.
+    Host/sanitizer, source-bound HIP and linked bench/server checks pass; see
+    the [distribution-cycle receipt](validation/refactor-qwen-distribution-cycle-2026-10-17.json).
+  - [x] **E06b — Selected residual and other reached sampling decisions:**
+    transfer the reached request-local decision order without changing
+    target/q arithmetic, RNG draw count, stop, correction or rollback order.
+    The generic residual facade is still open in E06c.
+    - [x] **E06b1 — Deterministic MTP draft cycle:** C17 orders sample, stop,
+      mismatch-only original RNG/deferred-token reset and accepted-token
+      commit. The reached sampled proposal residual already uses the C17
+      verifier; the provider retains borrowed sampling/EOS leaves. See the
+      [draft-cycle receipt](validation/refactor-qwen-draft-cycle-2026-10-17.json).
+    - [x] **E06b2 — Proposal entry and remaining reached decisions:** audit and
+      transfer the selected candidate/proposal validation and error order;
+      distinguish the unreached generic `SamplerState::SampleResidual` facade
+      from the live C17 sampled-proposal residual path. See the
+      [MTP entry receipt](validation/refactor-qwen-mtp-entry-2026-10-17.json).
+      - [x] Audit the selected Qwen calls, original errors and RNG mutation
+        points; retain Qwen's capacity of 64 as a model argument to C17.
+      - [x] Implement the C17 candidate/proposal entry guards and keep the
+        original provider path when `LIE_C17_SAMPLING` is disabled.
+      - [x] Pass focused C17 host and ASan/UBSan checks for invalid entries.
+      - [x] Pass pinned source-bound HIP and linked bench/server sampling checks.
+      - [x] Record exact check exits and hashes in a validation receipt. The
+        generic residual facade remains outside this selected path and stays
+        listed under E06c.
+  - [ ] **E06c — Facade retirement and parity:** remove the selected provider
+    decision facade only after full supported grammar/tool/MTP paths have
+    matching errors, history, RNG and output IDs in original-model evidence.
+    The [source call-chain audit](E06C-SAMPLER-FACADE-AUDIT-2026-10-17.md)
+    identifies the complete selected boundary and the generic residual caller
+    that must remain available.
+    - [x] Trace the selected sequence, Qwen decode/batch, MTP and observer
+      dependencies; distinguish generic Gufo speculative callers.
+    - [x] Replace the selected provider sampler type with a LIE-owned request
+      adapter over the C17 state, keeping only immutable and numerical loans.
+      See the [implementation receipt](validation/refactor-qwen-selected-sampler-2026-10-17.json).
+    - [x] Rebind Qwen decode/MTP signatures, batch draw snapshots, bench/server
+      sequence ownership and observer; the format-only OFF path remains linked.
+    - [x] Pass focused grammar/tool/AR/MTP host and lifetime checks. Nine
+      focused tests pass in the normal and ASan/UBSan builds.
+    - [x] Pass ASan/UBSan, pinned source-bound HIP and linked bench/server
+      checks with an E06c implementation receipt. This closes the E07 entry
+      boundary, not E06c original-model acceptance.
+    - [ ] Prove original-model error/history/RNG/output-ID parity in E11 and
+      record the E06c acceptance receipt before checking this parent.
+- [ ] **E07 — Engine selection and numerical leaves:** reconcile tensor type,
+  selected variant and reached launcher for Qwen and GLM; own the remaining
+  5a.2 HIP dispatches in this branch without changing algorithms, precision or
+  reduction. Separately owned CUDA work is not merged here.
+  - [x] Inventory the reached tensor/variant/launcher decisions for Qwen and
+    GLM and their shared bench/server call sites in the
+    [E07 source inventory](E07-ENGINE-DISPATCH-INVENTORY-2026-10-17.md).
+  - [ ] Move shared selection contracts into the owned core/executor boundary;
+    keep numerical kernels and their order unchanged.
+    - [x] Move GLM's paired prefill Q8/MMQ route from the session into
+      its C17 matrix planner without changing priority or fallback. Keep
+      binding checks in their original per-member order. The
+      [host receipt](validation/refactor-e07-glm-pair-route-2026-10-17.json)
+      covers the bounded route; the broader selection item remains open.
+    - [x] Share the exact GLM Q8_0 per-head tensor binding between batch
+      prefill and decode in the C17 planner. Keep each caller's error and
+      launcher unchanged; see the
+      [host receipt](validation/refactor-e07-glm-head-binding-2026-10-17.json).
+    - [x] Share the exact GLM compact-expert tensor binding between batch
+      prefill and fused decode, and reuse the per-head binder in dense MHA.
+      Preserve original member order, caller errors and launchers; see the
+      [host receipt](validation/refactor-e07-glm-expert-binding-2026-10-17.json).
+    - [x] Move the selected Qwen fused F16 QKV admission into the C17
+      attention planner. Keep the existing F16 dense route, exact model
+      geometry, projection readiness, numerical call and fallback; retain
+      the format-only source unchanged. The [host/source receipt](validation/refactor-e07-qwen-fused-qkv-2026-10-17.json)
+      does not qualify a linked selected Qwen product or original weights.
+    - [x] Move selected Qwen GatedDense vector-pair, shared-half pair and
+      post-projection activation selection into the C17 matrix planner.
+      Keep the HIP calls, original error order, stage publication and generic
+      fallback in the executor. The [host/product receipt](validation/refactor-e07-qwen-gated-dense-2026-10-17.json)
+      covers normal/sanitizer cases and selected/format-only links, without
+      original-model inference.
+    - [x] Move selected Qwen Experts vector/fixed/tiled and GatedExperts
+      vector/pair/fallback branch choices into the C17 expert planner.
+      Retain route-hint timing, HIP calls and caller errors. The [host/product
+      receipt](validation/refactor-e07-qwen-expert-host-2026-10-17.json)
+      covers normal/sanitizer cases and selected/format-only links. Broader
+      `MoeExperts` selection and original-model dispatch remain open.
+    - [x] Move reached Qwen `MoeExperts` IQ2/F16/generic selection, tile choices
+      and epilogue policy into an owned C17 host planner. Preserve the exact
+      `RouteHints` timing, scratch and stage-buffer lifetimes, HIP calls,
+      output identity checks, errors and generic fallback. Close this row
+      only with focused normal/sanitizer cases, selected/format-only source
+      and product links, and a [validation receipt](validation/refactor-e07-qwen-moe-host-2026-10-17.json).
+    - [x] Move selected sparse-mask bounds and WMMA/scalar row choice into
+      the C17 attention planner. The [host/product receipt](validation/refactor-e07-qwen-attention-host-2026-10-17.json)
+      covers original-predicate host cases, normal/sanitizer tests, source
+      binding and selected/format-only links. No original-model run occurred.
+    - [x] Move the reached AR, isolated MTP, batch MTP and decode-batch
+      sparse-admission predicates into
+      one C17 host policy, preserving their existing ratio guards and caller
+      arithmetic widths. Normal and ASan/UBSan predicate comparisons,
+      selected/format-only source checks and linked bench/server products are
+      recorded in the [QA1 receipt](validation/refactor-e07-qwen-sparse-admission-2026-10-17.json).
+    - [x] Audit other reached Qwen attention and indexer admission choices.
+      The [remainder audit](E07-QWEN-ATTENTION-INDEXER-REMAINDER-2026-10-17.md)
+      finds no additional duplicated E07 host choice; capacity/allocation
+      and graph/session decisions stay open in E08/E09. Masks, tail, split,
+      numerical precision, launch order and fallback are unchanged.
+    - [x] Move selected HC F16 projection admission into a C17 host route.
+      Preserve the three original projections, error order and stage
+      publication; the [QR1 receipt](validation/refactor-e07-qwen-hc-projection-2026-10-17.json)
+      covers normal/sanitizer predicates and selected/format-only links.
+    - [x] Map the reached HC epilogue/deferred-norm and recurrent choices in the
+      [QR2 source audit](E07-QWEN-HC-RECURRENT-REMAINDER-2026-10-17.md),
+      separating E07 host selection from E09 session/state lifetime.
+    - [x] Transfer and receipt the bounded HC epilogue/deferred-norm host route;
+      preserve error order, numerical calls and stage publication in the
+      [QR2b receipt](validation/refactor-e07-qwen-hc-epilogue-2026-10-17.json).
+    - [x] Audit next-layer norm/steering and move only duplicated host policy;
+      retain state/scratch lifetime under E09. The [QR2c receipt](validation/refactor-e07-qwen-hc-next-norm-2026-10-17.json)
+      covers normal/sanitizer tests and selected/format-only product links,
+      not original-model inference.
+    - [x] Transfer and receipt reached GDN output selection; preserve
+      precision, reduction, recurrent launch order and fallback. The [QR2d receipt](validation/refactor-e07-qwen-gdn-output-2026-10-17.json)
+      records focused normal/sanitizer and selected/format-only source/product
+      checks, not original-model inference.
+    - [x] **G0:** map reached GLM KDA, HC, DSA and routed session-local
+      predicates against existing C17 planners. The [source map](E07-GLM-REMAINING-DISPATCH-MAP-2026-10-17.md)
+      records exact host boundaries, preserved behavior and E08/E09 ownership;
+      no source, numerical or lifecycle behavior changed.
+    - [x] **G1 KDA:** moved the repeated reached 512-token prefill admission
+      and original Q4_K/Q8_0 QKV and packed-output binding to C17. Decode
+      grouping was already C17 catalog-owned. The [G1 receipt](validation/refactor-e07-glm-kda-host-2026-10-17.json)
+      records focused normal/ASan/UBSan, chunk/packed recording-graph and
+      selected/OFF linked checks. Scratch, history, caller errors, launch
+      order and fallback remain unchanged; no original-model run occurred.
+    - [x] **G2 HC:** the [G2 receipt](validation/refactor-e07-glm-hc-host-2026-10-17.json)
+      records the C17 fused/split/regular route, role mapping and fused-apply
+      threshold with focused normal/ASan/UBSan, HC-on recording graph and
+      GPU-masked HC-on/selected/OFF links. Residual/scratch lifetime,
+      numerical calls, caller errors, launch order and fallback remain with
+      the executor; no original-model run occurred.
+    - [x] **G3 DSA/indexer:** the [G3 receipt](validation/refactor-e07-glm-dsa-host-2026-10-17.json)
+      records one C17 route for the repeated 2048-position gate and reached
+      MHA, sparse, verify, ordinary and decode-split choices. Existing C17
+      MHA/sparse eligibility remains authoritative. Focused normal/ASan/UBSan,
+      frontier/recording graph, lifetime and GPU-masked linked checks pass.
+      Masks, tail, history, precision, diagnostics, errors and numerical calls
+      remain with the session and kernels; no original-model run occurred.
+    - [x] **G4 routed FFN:** the [G4 receipt](validation/refactor-e07-glm-ffn-host-2026-10-17.json)
+      records one C17 choice for the dense layer boundary and scalar,
+      fused-decode and batched routed host paths. Existing C17 compact expert
+      binding and routed geometry remain authoritative. Normal/ASan/UBSan,
+      recording graph/lifetime and selected/OFF linked checks pass. Eight-slot
+      expert selection, route ticket, errors, scratch and fallback remain with
+      the session; no original-model run occurred.
+  - [x] Verify source binding, focused dispatch cases and OFF/fallback behavior;
+    record a consolidated linked E07 receipt after the remaining host moves.
+    - [x] Link both bench and server to the same selected GLM provider, and
+      separately to the generic OFF provider, with GPU visibility masked.
+      Record the [source/product link receipt](validation/refactor-e07-glm-linked-products-2026-10-17.json).
+    - [x] Rebuild and link selected and format-only Qwen bench/server with the
+      canonical `cmake/provider/Build.cmake`. Both pairs share their own build
+      ID; the selected executor calls the C17 selector once, while the
+      format-only executor retains the original predicate. Focused host tests
+      pass for both pairs; see the [linked receipt](validation/refactor-e07-qwen-fused-qkv-linked-2026-10-17.json).
+      The legacy helper failure remains recorded but does not block this gate.
+    - [x] **E07.V1:** reconcile the complete reached Qwen/GLM source map after
+      G4, including selected, format-only/OFF and unsupported-type branches.
+      The [current map](E07-V1-CURRENT-DISPATCH-MAP-2026-10-17.md) and
+      [receipt](validation/refactor-e07-v1-current-source-map-2026-10-17.json)
+      record exact source identities and the still-open legacy check failure.
+    - [x] **E07.V2:** focused dispatch, fallback and original caller-error
+      checks pass on current Qwen/GLM host source. The old 21-file capsule
+      identity now passes at its recorded exact-edit checkpoint; current
+      selected/format-only source hashes match V1. The [receipt](validation/refactor-e07-v2-dispatch-errors-2026-10-17.json)
+      retains the cache-OFF source failure as an E09.1 gate, without treating
+      source checks as numerical parity.
+    - [x] **E07.V3:** rebuild and verify selected and format-only/OFF bench/server
+      products against current source with GPU visibility masked. The [receipt](validation/refactor-e07-v3-linked-products-2026-10-18.json)
+      records eight build-info exits, paired IDs, binary/provider hashes and
+      the separate cache-OFF E09 gate.
+    - [x] **E07.V4:** the [consolidated receipt](validation/refactor-e07-v4-consolidated-source-host-2026-10-18.json)
+      rehashes 22 bounded receipts, 17 current host sources and four linked
+      selected/OFF profiles. This closes the source/host boundary only.
+    - [ ] Qualify the reached selected and OFF launch behavior with exact
+      original-model inputs in E11; host links alone do not prove dispatch.
+- [ ] **E08 — Model lifetime:** finish C17 load/close and failure retry for
+  the reached model graph; prove partial load, device fault and unload before
+  removing the provider `Model` object (6.2).
+  - [x] Centralize reached host load, ownership transfer, retry and close in
+    the C17 model lifecycle; preserve provider behavior until the owned path
+    is qualified. E08.1a–c and E08.2 receipts are linked above.
+  - [x] Check host partial construction, repeated close, synthetic device
+    failure and retry with focused normal and sanitizer tests. Real-device
+    failure and original-model acceptance remain open.
+  - [x] Record linked bench/server host lifecycle evidence in the
+    [E08.V receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json).
+  - [ ] Prove original-model load/unload and real-device failure behavior in
+    E11 before retiring the reached provider object in E12.
+- [ ] **E09 — Session and decode:** finish isolated/batched forward decisions,
+  sampler commit/rollback, MTP head/body/correction and snapshot publication;
+  prove cancellation and partial mutation before removing provider `Session`
+  (6.2). The shared `lie_sequence` stays the only outer lifecycle.
+  - [ ] Keep one sequence/session owner across bench and server; centralize
+    isolated and batched decode admission, KV use and output publication.
+  - [x] Restore both documented cache-OFF source/product paths: the selected
+    optimized and format-only bench/server pairs link and the formerly
+    disabled optimized source contract passes. See E09.1e/f receipts. This
+    proves buildability, not original-model ring/native parity.
+  - [ ] Close sampler/MTP commit, rollback, cancellation and partial-mutation
+    paths without changing token choice or forward order.
+  - [ ] Verify normal/sanitizer lifecycle and linked paths; record an E09
+    receipt before retiring the reached provider session.
+- [ ] **E10 — Vision and state:** qualify original-image preparation, encoder
+  injection, snapshot restore/rebind and fault paths before retiring the
+  provider wrapper (6.3).
+  - [ ] Trace image preparation and encoder/state ownership across the common
+    request and model boundaries; preserve original preprocessing semantics.
+  - [ ] Verify snapshot restore/rebind, cancellation and failure cleanup,
+    including original-image evidence rather than CPU-only fixtures.
+  - [ ] Record the Vision/state receipt before retiring the provider wrapper.
+- [ ] **E11 — Original-model acceptance:** prove supported Qwen and GLM paths,
+  including grammar/tool, long context, MTP, cancellation and failure recovery.
+  Host fixtures and compilation cannot check this item.
+  - [ ] Freeze a coordinated original-weight test scope after E06c–E10 source
+    boundaries close; keep GPU ownership and lease checks in force.
+  - [ ] Compare supported Qwen and GLM outputs, exact errors, history, RNG and
+    IDs against their pinned reference for grammar/tool, long context, MTP,
+    cancellation and failure recovery.
+  - [ ] Record per-family evidence and the E11 receipt; close the deferred
+    original-model part of E06c only when its parity checks pass.
+- [ ] **E12 — Product and build retirement:** remove stale Gufo links only after
+  E06–E11, then reconcile ABI/state/metrics, README and MIT provenance (7).
+  - [ ] Remove only provider dependencies proven unused by the qualified
+    owned paths; keep required numerical and compatibility leaves.
+  - [ ] Verify build matrix, installed product, bench/server ABI and
+    state/metrics contracts; update README and provenance.
+  - [ ] Record the E12 receipt and clean worktree status.
+- [ ] **E13 — Phase-end delivery check:** run the same historical Q2 2/4/6/8K
+  `synapse-lie-bench` reference and feature checks after implementation is
+  complete; record PP/TG and any regression. The user owns the merge to
+  `develop` after acceptance.
+  - [ ] Use the historical binary/input/geometry reference and run the
+    matching 2/4/6/8K Q2 check only after E06–E12 close.
+  - [ ] Record PP and TG separately, numerical/behavioral qualification,
+    commands, artifacts and any regression in the phase-end receipt.
+  - [ ] Present the completed phase and clean branch to the user for their
+    `develop` integration; do not merge it from this worktree.
+
+**Next serial block: E09.1 shared session/decode/KV acceptance.** G0–G4 and
+V1–V4 have separate receipts for the combined source and product composition.
+E06–E08 parents remain open for original-model/device acceptance in E11.
+E09–E13 remain open.
+A successful build or CPU fixture does not substitute for original-model and
+phase-end checks in E11/E13. Do not start phase F or the phase-end GPU
+benchmark while E is incomplete.
 
 The eleven architectural gates below are broader than those packages. **Gates1/2/3/4/5
 are merged and accepted within their recorded scope; four gates remain partial
@@ -78,7 +657,7 @@ is delivered only after its local develop integration and acceptance checks.
 | ID | Current state and implemented scope | Exact remaining exit condition |
 | --- | --- | --- |
 | 0 — inventory and invariants | Partial. Source audit, HTTP ownership table and client feature matrix exist. | Reconcile the inventory with the current split sources: one owner and acquire/retire transition per mutable state; retain raw-ID/Chat distinctions and recorded build-cost baseline. |
-| 0a — integrate completed slices | Partial. GLM and packages A–D are retained; failed variants are unselected. | Pin source identities/dependency order for the selected slices and report unresolved integration dependencies. Merge each accepted refactoring phase locally into develop; do not import another owner's unfinished work. |
+| 0a — integrate completed slices | Partial. GLM and packages A–D are retained; failed variants are unselected. | Pin source identities/dependency order for the selected slices and report unresolved integration dependencies. The user merges each accepted refactoring phase into develop; do not import another owner's unfinished work. |
 | 0b — engine/kernel selection | Partial. GLM has a typed catalog and core snapshot. Qwen has typed output binding and C1 applicability checks. | Reconcile actual tensor types, policy, compiled support, selected variant and reached launcher for both clients. Qwen has no complete launcher witness yet. |
 | 1 — HTTP protocol separation | Merged and accepted in `842c75be`. OpenAI, Actuator, transport and telemetry have private owners. | None within the recorded delivery; preserve protocol/lifetime boundaries. |
 | 2 — one reactive request lifecycle | Merged and accepted in `842c75be`. Core loans/credit/retirement and observer replay are shared. | None within the recorded delivery; no second lifecycle loop. |
@@ -86,7 +665,7 @@ is delivered only after its local develop integration and acceptance checks.
 | 4 — reactive core owner | Merged and accepted in `5a26a8de`; one owner thread and explicit lifecycle modules. | None within the recorded owner slice. Full client/features and Gufo retirement remain their own gates. The [delivery record](REFACTORING-PHASE4-2026-10-15.md) retains checks, preserved IDs/logits, historical rates and limits. |
 | 5 — shared state/features | Merged and accepted in `842c75be`. Family codec and core policy/lifecycle are separated; supported feature witnesses pass. | Qwen private numerical/model ownership remains5a/6. |
 | 5a — owned numerical dispatch | Partial. Owned GLM operators and Qwen binding work exist. | Migrate remaining projection, attention, indexer, recurrent and expert launchers into owned HIP/CUDA modules, preserving the existing algorithms, selection rules and arithmetic order, with actual-path qualification. New Gufo edit recipes do not satisfy this gate. |
-| 6 — retire Gufo | Open. Product execution still depends on Gufo. | Replace remaining reader/model/session/forward/sampling/template/state/vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
+| 6 — retire Gufo | Open. Product execution still depends on Gufo. The selected Qwen native session, executor and device-model close/destroy lifetimes now belong to C17 resource slots; their C++ views are borrowed. | Replace remaining reader, outer model/session, forward, sampling, template, state and vision responsibilities on supported paths; remove each dependency only after its owned path is qualified. Keep numerical MIT provenance. |
 | 7 — build/public contracts | Open. Obsolete dependencies/options cannot yet all be removed. | One source owner per target/feature, no stale product Gufo link, generic core headers free of family/upstream types; README, ABI, state, metrics and provenance match the delivered product. |
 
 ## Resident-session correction (3.1 / 5.1 / 7.2)
@@ -119,7 +698,7 @@ mapping; supported memory rewind; vision/MTP/steering residency; native GLM
 binding. These are not closed by plain-prefix fixtures. The nine existing
 architectural items remain.
 
-**5.1 retention-policy segment qualified for local integration.** One C17
+**5.1 retention-policy segment qualified and merged locally in `795f2eb6`.** One C17
 owner now supplies cold-frontier classification, versioned utility rules,
 prefix dominance and protected-victim ranking to RAM/SSD. Exact anchors,
 full-prompt cold eligibility and disabled-zero behavior replace the previously
@@ -370,6 +949,17 @@ focused checks, original-model qualification and merge status remain distinct.
 ### 0 / 0a / 0b — inventory and binding
 
 - **0.1 — open:** refresh the historical source audit against the actual branch.
+  The [October17 resource-root audit](PHASE-E-RESOURCE-ROOTS-2026-10-17.md)
+  now identifies the live acquire/release functions for prepared tickets,
+  HTTP output loans, RAM/SSD state, retained sequences, matrix scratch and
+  vision prompts. The protected 68-path hash list is historical on this branch:
+  14 old hashes match, 50 files changed and four old paths are absent. That
+  audit exposes, but does not retire, the remaining Model/Session roots.
+  The [October16 owner inventory](validation/refactor-e-owner-inventory-2026-10-16.json)
+  now binds common core, Qwen/GLM roots, graphs, matrix resources, numerical
+  state and tokenizer/sampling/vision bridges to current source hashes and
+  these same ledger IDs. It explicitly records remaining transitional owners;
+  inventory completion does not establish their retirement.
   Record each mutable state and its acquire/release owner in the current core,
   HTTP and provider files. Include prepared row tickets, output loans and
   RAM/SSD state. Exit: no owner or retained resource left implicit.
@@ -377,6 +967,14 @@ focused checks, original-model qualification and merge status remain distinct.
   state handles and backend scratch to the function that acquires and retires
   each one. Replace stale owner names after extraction. Reuse the gate-4 audit
   and HTTP lifecycle table; record gaps rather than create a parallel inventory.
+  Matrix-owner mapping added in the current E slice: C17 `runtime_open`
+  acquires owner/context storage; `runtime_execute` acquires exact-shape nodes
+  and plan storage; private ROCm callbacks acquire descriptors/handles in that
+  storage. `runtime_close` releases successful children before context and
+  retains failed nodes/ancestry for retry. Streams and GPU operands stay borrowed
+  from Executor, which still supplies final graph/device retirement. Its
+  `release_legacy` destructor bridge remains an explicit6.2/0.1 debt; no new
+  global owner or silent failure quarantine is introduced.
 - **0a.1 — integration pending:** retain the selected GLM source identity and
   packages A–D without reapplying changes already on develop. List uncommitted
   work by file, dependency and gate; do not merge it just because it builds.
@@ -392,8 +990,20 @@ focused checks, original-model qualification and merge status remain distinct.
   support, resolved variant and launch observations for Qwen and GLM. Exit:
   both clients report the same binding/selection for matching inputs and
   explicit unsupported shapes. No algorithm or selection-policy redesign.
-  Remaining: connect Qwen's binding description to its actual selected
-  launcher; reconcile the corresponding GLM catalog observations. Cover actual
+  Current E source increment: the protected Qwen output binder is imported
+  read-only onto this branch; ordinary Dense row/format policy is centralized
+  in C17, with borrowed actual-device descriptor binding and successful host
+  launcher counters. GGUF source type and existing device conversion remain
+  distinct. CPU route/scope checks and ASan/UBSan pass. The new provider archives
+  and both products build/link; one original Qwen C1 comparison preserves all
+  31 prompt IDs/seven output IDs and finish/counts against the saved control.
+  Bench and HTTP expose identical40-entry admitted plans and reached route
+  masks, fingerprint13f672fdcf0eb62d. This accepts the bounded ordinary-Dense
+  witness, not the full0b gate. No performance test or develop integration has
+  occurred for this intermediate E checkpoint.
+  Remaining: finish actual-path coverage for fused, recurrent, routed and
+  attention calls beyond the ordinary Dense boundary; reconcile GLM catalog
+  observations and qualify the bound provider from both clients. Cover actual
   GGUF types, phase, shape, mask/tail/split and workspace refusal. Compare the
   two clients' resolved and reached paths without adding per-token logging or
   synchronization. Preserve existing fallbacks and selected algorithms.
@@ -487,11 +1097,349 @@ focused checks, original-model qualification and merge status remain distinct.
   selected algorithms and reduction order. Model C code owns topology and
   bindings; device modules own numerical execution. Exit: actual-path parity
   and ownership, not a renamed Gufo wrapper or a new edit recipe.
+  Current E source increment: SmallGemm and the existing HC up/down wave
+  specializations are transferred byte-for-byte into owned HIP source with a
+  narrow C enqueue ABI. Embedding and the port share one scalar arithmetic
+  header; the old numerical definitions are removed from the transitional
+  source. Source-body/launch identity and HIP syntax pass. The independent
+  original-archive versus owned-port GPU fixture passes all130 cases/43800
+  output elements bit-for-bit, including29 graph capture/replay cases with
+  changed activation data. This covers F32/F16/BF16, row groups1..9/16/17,
+  partial dimensions and both HC specializations. Frozen scope96e904f8 has
+  reviewed collection and two external retirement scans; no model or
+  performance claim. Both products link the owned symbol, and the original
+  Qwen C1 old/new/HTTP witness passes with ordinary-Dense observations. The
+  [bounded receipt](validation/refactor-qwen-dense-boundary-2026-10-15.json)
+  distinguishes these gates. This does not retire Model/Session or close5a.2.
+  The next accepted boundary moves narrowing/widening, SiLU scale, SwiGLU
+  F32/F16 and sigmoid multiplication into `qwen_flash/activations.hip`, with
+  an owned C enqueue contract and shared scalar helpers/constants. All15
+  copied helper/kernel/launcher bodies are identical.252 synthetic bit/tail
+  cases pass, including126 graph/replay and126 edge cases (NaN/Inf included).
+  A separate original Qwen old/new/HTTP C1 witness preserves31 prompt/seven
+  output IDs, finish/counts and the same Dense plan. Both clients link all six
+  owned activation symbols. [Activation receipt](validation/refactor-qwen-activation-boundary-2026-10-16.json).
+  First external port bind refusal is retained; later TCP/KFD inventory is
+  empty and the unchanged read-only verifier passes. Cause remains unproven;
+  no inference replay or suppressed failure. No performance claim or E closure.
+  The Q8 staging boundary now owns layout/launch policy and scratch identities
+  in `qwen_stage.c/.h`. The existing Q8 quantization (wave/vec4) and fused
+  SwiGLU bodies live in owned HIP; their shared tile helper has one definition.
+  Fourteen publications, fifteen invalidations, six hit checks and the two-slot
+  transition replace the parallel C++ cache fields, including batched paths.
+  No new allocation, GPU synchronization or scheduling rule is introduced.
+  Normal and ASan/UBSan shape/overflow/alias tests pass;168 GPU bit/padding/tail
+  cases cover the4096-element boundary and graph replay. Original Qwen C1
+  control/bench/HTTP preserves all31/seven IDs and its40-entry Dense plan;
+  native C2 preserves both complete32-token outputs against the saved control.
+  The original C2 reactive probe passes peer completion under a borrowed loan
+  and cancellation/retirement. All scopes reviewed, collected and externally
+  closed. [Q8 staging receipt](validation/refactor-qwen-q8-stage-2026-10-16.json).
+  Arena/container lifetime is still transitional; this is not Model retirement,
+  full kernel-trace coverage or performance evidence.
+  Selected dense Q8 WMMA, HC down and shared gate/up now have an owned C17
+  launch plan and C enqueue ABI. Wave32 short/narrow/wide bodies are exact
+  copies; the selected wave64 Q8_0 template retains its ordered K32 body and
+  decoder with a private type and Q8-only assertion. The native wave64 flag is
+  bound in the actual target directory.114 component cases/171 bit reports
+  pass (57 graph captures/replays,315190440 compared bytes, intact tails).
+  The original model witness preserves bench/HTTP C1, a separate1025-token
+  C1 pair, C2 full32-token streams and reactive output-loan/cancellation behavior.
+  The first provider build fails because CMake does not propagate a source
+  flag across directory scope; corrected fresh r5 passes. That failure and
+  the local audit-path failure remain retained. Both GPU windows have reviewed
+  hash collections and external closure. [Q8 GEMM receipt](validation/refactor-qwen-q8-gemm-2026-10-16.json).
+  This is numerical-boundary ownership, not full Model/Session retirement,
+  device-trace coverage, model-quality assessment or a throughput claim.
+  The shared dense/fused F16 projection template now lives in owned HIP,
+  including stacked QKV/RoPE, HC F16/F32/Q8-side outputs and SSM projection/
+  convolution boundaries. One C17 plan owns primary/secondary launch geometry;
+  the borrowed device RoPE POD preserves layout and C++ defaults with an
+  explicit C initializer. Common WMMA/half-decoder/Load4/HC epilogues/RoPE
+  helpers have one owned definition. GPU r1 catches a real integration error:
+  the512-thread raw HC projection size was incorrectly reused for256-thread
+  inject. The failed case117 and4373 differing bytes are retained; separate
+  inject_threads restores the original geometry. Full r2 and r3 each pass150
+  cases/225 bit reports/75 graph captures and replays; r3 explicitly verifies
+  nonzero native QKV in addition to image-axis/frequency-table RoPE. Each full
+  fixture compares5032142964 bytes. Original saved/new/HTTP C1,1025-token C1,
+  native C2 and reactive loan/cancel checks pass with identical IDs and Dense
+  catalog. The r3 first external read sees a later owner already admitted;
+  after verified handover, a distinct read-only check confirms our historical
+  release and empty KFD/owned scans, with no workload replay. Both refusals and
+  the initial read-query error remain preserved. [F16 projection receipt](validation/refactor-qwen-f16-projection-2026-10-16.json).
+  BLAS/Lt resource/cache and fixed HC BK256 now use C17/owned HIP, preserving
+  exact type/m/n/k keys, zero workspace and the
+  bypassed preferred7526 branch. A private C++20 bridge holds vendor types;
+  no Gufo types enter the common owner. Checked close retains failed resources
+  for retry. Final model-root destructor integration remains open under6.2/0.1;
+  its explicit legacy release preserves the old failure policy and makes no
+  historical close-error causal claim. Numerical RoPE qualification does not
+  close vision preparation or model-quality requirements.
+  The matrix runtime passes six focused normal/ASan/UBSan contracts, including
+  allocator/open/plan/close failure injection, failed-child retry, creator-owner
+  and reentry refusal, and exact-shape cache reuse.80 GPU cases pass120 bit
+  reports/40 graphs with zero library refusals and155871096 compared bytes.
+  Saved/current bench/HTTP C1,1025-token C1, full32 C2 and reactive loan/cancel
+  witnesses pass. Both bounded windows have independent review/replay, hash
+  collections (11/48 artifacts) and external closure. The old `BlasLt` object
+  is absent from the target; both products link the same owned symbols.
+  [Matrix runtime receipt](validation/refactor-qwen-matrix-runtime-2026-10-16.json).
+  This does not establish GPU fault behavior, complete model ownership, quality
+  or throughput. The initial C indentation build error and audit-only syntax
+  error are retained; no failed GPU/model scope occurred in this slice.
+  Q8 vector projection and shared Q8_1 row quantization now use owned HIP
+  and pure C17 layout/dispatch policy. This preserves padded36-byte Q8_1
+  blocks, single/gated1..8 widths, token-wave/ragged batches, integer-WMMA
+  small batches and fixed/grouped HC paths. The generic quantizer also serves
+  routed plane/stride callers and retains enqueue-only error semantics.
+  Four focused normal/ASan/UBSan tests pass, including signed input/output/
+  weight-index capacity refusal. Initial and final fixtures each pass252
+  cases/378 bit reports/126 graphs and57139128 compared bytes. The second
+  fixture follows guard-only hardening; no numerical body or valid launch
+  changed. Both independent reviews/replays,11-artifact collections and
+  external closure checks pass. Final provider/product and common-symbol
+  checks pass. Saved/current bench/HTTP C1,1025-token C1, native C2 full32
+  output streams and reactive loan/cancel checks pass;48 model artifacts and
+  independent external closure verify. No quality/throughput claim.
+  [Q8 vector receipt](validation/refactor-qwen-vector-2026-10-16.json).
+  Remaining MMQ routed operations, allocation pools and the orphan private
+  dense-dispatch declaration remain under5a.2/6.2/7.1; they are not retired by
+  the selected Q8 numerical port. Duplicate contiguous descriptor validation
+  can be consolidated with the next launch-owner cleanup under7.1.
+  HC source increment is prepared, not GPU-qualified: C17 launch predicates,
+  deferred pointer identities/pending flags and selected single/batched callers
+  are connected;13 original HC numerical entry points use owned HIP bodies.
+  Four normal/sanitizer tests and corrected provider r12 build pass. The first
+  local build's missing batch.cpp field mapping is fixed and preserved. The
+  240-case/360-report fixture builds. An admitted independent Q2 window caused
+  the read-only .157 preflight refusal; no HC stage or GPU work occurred.
+  At the final E qualification, HC acceptance still requires:
+  exact-bit/tail/changed-operand graph fixture;
+  both product common-symbol checks; saved/current original C1/HTTP/C2/reactive
+  witnesses plus a full2048-row deferred model witness; independent collection,
+  review and strong/external closure. Scratch/model-root ownership stays open.
+  Attention/indexer preparation is implemented in three owned HIP modules
+  and C17 launch plans. Seven original numerical sections and nine public
+  entry points are source-audited; the original F32-refusal recipe/identity is
+  preserved. Two host-only original-launch recording oracles pass2299 cases
+  each (short-only/long workspace), with six normal/sanitizer checks. Provider
+  r13 and both products build; the same15 owned C ABI/plan symbols resolve,
+  with old numerical definitions absent and peak82.25 C under the95 C limit.
+  Initial local syntax/test build failures remain preserved. No GPU work or
+  performance run occurred. [Attention preparation receipt](validation/refactor-qwen-attention-preparation-2026-10-16.json).
+  At final E qualification, verify prep/physical-image RoPE/F16 KV tails,
+  F32-query/F16-key indexer scores/rank/masks/ties, scalar splits/merge and
+  short/long/late-V/last-only WMMA arithmetic/graphs, then original model
+  bench/server/cache/MTP/vision/reactive witnesses and independent retirement.
+  PLE/GDN preparation is implemented in owned recurrent HIP and C17 ordered
+  launch/binding/rollback contracts. Three numerical sections and six original
+  launchers are audited;2,620 host comparisons and seven normal/sanitizer tests
+  pass. Provider r14 and both products link the same16 owned symbols, with
+  original numerical definitions absent, unchanged numerical identity and
+  peak85.25 C. Protected68 paths are unchanged. No GPU or performance work.
+  [Recurrent preparation receipt](validation/refactor-qwen-recurrent-preparation-2026-10-16.json).
+  Final E acceptance still needs original/owned PLE/GDN bits/state/scratch/tails,
+  enabled rollback keep1..7 and single/batch graph replay, then original Qwen
+  bench/server/cache/MTP/vision/reactive and independent retirement witnesses.
+  Routed source increment is implemented: IQ2 paired/fixed geometry,
+  Q2 residual/packed/scaled/half-storage and routed Q4_K/Q5_K/Q5_1/Q8_0 bodies
+  use owned HIP, with C17 format/tile/grid/compaction policy.10,863 host-only
+  actual-dispatch/original comparisons and eight normal/sanitizer checks pass;
+  provider r16 and both products build, eight common symbols resolve and
+  selected old numerical definitions are absent (peak90.5 C). All68 protected
+  paths are unchanged. [Routed preparation receipt](validation/refactor-qwen-routed-preparation-2026-10-16.json).
+  Final E GPU bits/tails/routes/graphs,
+  original bench/server/feature witnesses and unchanged performance guard remain
+  pending. This does not close actual-path catalog or model/root retirement.
+  Token/route/MTP source increment is implemented: functional owned
+  embedding/RMS, router/MoE, MTP hidden and generic GPU selection modules use
+  C17 plans.2,654 host-only original/actual-dispatch comparisons and nine normal/
+  sanitizer tests pass. Generic candidate/launch layouts are upstream-free;
+  the old combined translation unit has no numerical bodies/launches/memsets.
+  Provider r18 and both products build; the same17 common symbols resolve,
+  old selected definitions are absent and all68 protected paths are unchanged.
+  All local attempts stayed below95 C (peak90.75 C).
+  [Token/selection preparation receipt](validation/refactor-qwen-token-ops-preparation-2026-10-16.json).
+  Final E bits/NaN/ties/routing/MTP graphs,
+  model/features, retirement and unchanged historical performance guard remain
+  pending. Sampling RNG/history and Model/Session retirement are still6.1/6.2.
+  Routed MMVQ source increment is implemented: owned six-format vector/
+  grouped/fixed-Q2/wave64 bodies use C17 launch/scratch plans and grouped ABI.
+  13,736 host original/actual-dispatch and scratch cases, ten normal/sanitizer
+  tests, exact dot/source audits and both HIP wave-mode syntax checks pass.
+  Provider r19 builds, then r20 tightens raw signed dimensions and canonical
+  C17 type import; both current products build with five common symbols,
+  old selected definitions absent, verified wave64 compile flag, unchanged68
+  protected paths and historical build (peak87.375 C). Redundant unqualified
+  intermediate objects are reclaimed with archive/evidence inventory preserved.
+  [MMVQ preparation receipt](validation/refactor-qwen-moe-vector-preparation-2026-10-16.json).
+  Final E original bits/NaN/tails/IDs,
+  grouped and changed-input graph replay, original C1/C2/MTP/cache/vision/reactive
+  witnesses and unchanged historical-reference performance guard remain pending.
+  The route metadata source increment also removes the two process-global
+  tile hints: one C17 state prepares original down/64/128/mixed maps and seven
+  typed MMQ calls carry explicit per-call limits.2,868 original map/adapter
+  cases and eleven normal/ASan/UBSan checks pass; original event/upload order,
+  MMQ body and launch order remain unchanged. Provider r22 and both products
+  build with the same seven route symbols, no legacy hint globals/setters,
+  unchanged68 protected paths and historical product (peak86.125 C).
+  [Route preparation receipt](validation/refactor-qwen-route-preparation-2026-10-16.json).
+  Final GPU/model qualification
+  stays pending. Shared MMQ LDS footprint now belongs to one C17 source used
+  by Qwen and GLM; Qwen's original usable-width selector and tiled/stream-K
+  grid/fixup geometry also consume explicit C17 plans.20,160 storage-layout,
+  11,700 successful original/actual-selector and245,760 original-grid cases
+  pass, together with twelve normal/ASan/UBSan checks. Kernel operands and
+  templates are unchanged. Provider r23 and Qwen/GLM bench/server products
+  build with the common three C17 symbols; the original GLM numerical options,
+  protected68 paths and historical product are preserved (peak84 C).
+  [MMQ policy preparation receipt](validation/refactor-mmq-policy-preparation-2026-10-16.json).
+  The identical Qwen/GLM WMMA/MFMA fragment body now has one owned HIP header,
+  with four original device helpers and private aliases in both consumers.
+  Source/macro audits,45 compiler-only original/owned fragment ABI pairs,
+  strict standalone compilation and both real compiler dependency graphs pass.
+  Provider r24 is preserved; r25 adds only an unused-parameter annotation after
+  a retained strict GLM build failure. Four current products build, original
+  GLM profile and C17 source hashes remain unchanged, protected68 paths and
+  historical product are preserved (peak89.625 C). No GPU execution claim.
+  [Fragment preparation receipt](validation/refactor-matrix-fragments-preparation-2026-10-16.json).
+  Twenty-two byte-identical packed-word unpack/dot helpers now have one owned
+  HIP module shared by Qwen/GLM MMQ and the existing owned vector ports.
+  GLM base/ordered IQ2 wrappers and every other source byte outside those
+  definitions are preserved. Source/macro audits, strict gfx1151 template
+  compilation, all four products and the three actual compiler dependency
+  graphs pass; profile options, protected68 paths and historical benchmark
+  remain unchanged (peak83 C). Existing twelve normal/sanitizer host-contract
+  checks are reused only after verifying unchanged bound C17 source hashes.
+  No GPU arithmetic or performance qualification is inferred.
+  [Packed-dot preparation receipt](validation/refactor-packed-dot-preparation-2026-10-16.json).
+  The identical MMQ activation quantizer and its144-byte D4/DS4/D2S6 layout
+  now also have one owned HIP implementation consumed by Qwen and GLM. The
+  kernel body, layout declarations and original host launch expressions are
+  preserved; the selected GLM Q4_K half-output body is retained outside the
+  layout aliases. Nine original/owned ABI assertions, three compiler-only
+  layout instantiations, strict standalone compilation, source audits, both
+  actual quantizer dependency graphs and four products pass (peak 80.625 C).
+  C17 source hashes, GLM profile, protected68 paths and historical benchmark
+  remain unchanged. No GPU numerical/graph/model/performance check ran.
+  [MMQ quantizer preparation receipt](validation/refactor-mmq-quantizer-preparation-2026-10-16.json).
+  Encoded weight layouts and codebooks now have separate owned HIP headers:
+  27 declarations and11 tables retain the identical pinned Qwen/GLM bytes.
+  Private aliases preserve constants/guards; existing owned Q8/MMVQ ports use
+  the same layouts and IQ2 table. No format admission/dispatch change is made.
+  Source audits,138 compiler-only ABI/alias/array checks, strict macro-state
+  compilation, three actual dependency graphs and four products pass
+  (peak82.25 C). Q8 GEMM device text/data are byte-identical. Across50 MoE
+  functions only codebook PC-relative addends change; they resolve to the same
+  2048-byte IQ2 data, with every other text byte identical and no extra table
+  emitted. The initial offline instruction-parser failure is preserved.
+  GPU arithmetic/graph/model/performance acceptance remains pending.
+  [Encoded-format preparation receipt](validation/refactor-quantized-formats-preparation-2026-10-16.json).
+  Common HIP reduction/scalar/division/alibi support and23 compiled format
+  geometries now have shared owners. Existing matrix copy/physical-warp/error
+  helpers and packed dots are reused. C17 owns the host reciprocal metadata
+  calculation; the thin adapter keeps HIP uint3 and original rejection checks.
+  69 compiler trait checks and131,167 original/C17/C++ metadata cases pass,
+  with one new normal and ASan/UBSan test. A pre-existing half2 block-max lookup
+  failure is preserved in both original and copied-source diagnostics; a
+  forward declaration fixes visibility without changing the reduction body.
+  The original also fails in Release; the owned strict compile passes.
+  A missing GLM C17 include path was corrected after a retained build failure;
+  Qwen/GLM bench/server, three actual compiler dependency graphs, unchanged
+  numerical profile/protected68 paths/historical build and source audits pass
+  (peak87.125 C). The pinned GLM15-file source cache remains unchanged; only
+  a generated common/prelude copy differs. No GPU/model/performance run.
+  [Shared-support preparation receipt](validation/refactor-quantized-support-preparation-2026-10-16.json).
+  The22 encoded-format dot wrappers and Q4 expert fragment now share an owned
+  HIP module, reused by the existing Qwen vector/MoE ports and both private
+  Qwen/GLM numerical callers. The21 common wrappers retain exact bodies; IQ2
+  base and ordered paths remain distinct, preserving fractional eighths and
+  the selected explicit rounding boundary. No dispatch/default changes.
+  Source/inverse-overlay/macro checks,47 original compiler contracts, strict
+  compilation, a no-launch optimized device object, provider r30, Qwen/GLM
+  bench/server and three actual dependency graphs pass (peak85.875 C).
+  The GLM profile,63 bound C17 source/header hashes,68 protected paths and
+  historical product are unchanged. Existing13 normal/sanitizer host results
+  are reused for those unchanged contracts only. Missing byte imports and two
+  audit namespace-parser failures are preserved; the final checks pass.
+  Product arithmetic flags are unchanged after a separate strict fast-math
+  compile diagnosed original INFINITY support expressions. No GPU numerical,
+  graph, model-feature or performance check ran; those E gates stay open.
+  [Encoded-dot preparation receipt](validation/refactor-quantized-dot-preparation-2026-10-16.json).
+  MMQ numerical templates now have one owned HIP body shared by Qwen and GLM,
+  including tiled/stream-K processing, format loaders, integer/MMA dots,
+  write-back and fixup. The retained GLM half-output parameter defaults false
+  for Qwen. Original host/pool code is kept separately; no root ownership or
+  algorithm/selection change is claimed. The private storage tag is uint32;
+  no upstream model/context/pool enters the numerical module.
+  Source/half-extension/inverse-overlay checks,124 original compiler contracts,
+  129 macro-state checks, strict optimized no-launch instantiations, provider
+  r33 and four bench/server products pass (peak87.125 C). Three real compiler
+  graphs include both direct and transitive Qwen consumers. Qwen MMQ uses
+  C++20; existing GLM gnu++20 and all floating-point/profile flags are retained.
+  Failed r31/r32 variants and original signed-bound/GNU-macro diagnostics are
+  preserved. Only the same constant byte-loop bound is explicitly cast; its
+  iterations/body do not change. Existing13 host/sanitizer results are reused
+  after63 C17 hashes are verified unchanged; protected68 paths and historical
+  build retain their hashes. Current root/graph/topology references and the
+  remaining pool chain are refreshed in the existing owner inventory.
+  No GPU/model/performance acceptance is inferred; final E gates remain open.
+  [MMQ matrix preparation receipt](validation/refactor-mmq-matrix-preparation-2026-10-16.json).
+  Old pool/context and model/session/root ownership remain implementation work;
+  moving numerical bodies does not retire those resources or their consumers.
   Remaining: enumerate each reached Qwen operator and its upstream type/state
   dependencies; migrate one coherent boundary to the existing C contract while
   retaining the HIP implementation. Bind each removed call to a replacement
   symbol, caller and qualified shape. Keep C++20 for required GPU code, C17 for
   orchestration. Do not change precision, reduction order or dispatch policy.
+  The remaining MMQ audit in
+  `evidence/refactor-phase-e-token-ops-20261016/mmq-next-boundaries.json`
+  pins actual vector/gated/tiled and fixed-Q2 down callers and the original two
+  process-global hints/ten metadata fields, now transferred to the C17 route
+  contract. Selected context/pool metadata now has the C17 owner below. Preserve
+  numerical and queued/graph lifetimes while completing root ownership;
+  owned F16 prefill does not prove those fallbacks unreachable.
+  The current pool boundary is pinned in
+  `evidence/refactor-phase-e-mmq-quantizer-20261016/remaining-pool-boundary.json`:
+  static device contexts own lazy stack arenas;256-byte alignment,256MiB
+  initial capacity, power-of-two growth only with no live borrows and original
+  growth synchronization protect queued/graph consumers. Final C17 model/root
+  ownership must retain these invariants and failed-close resources; a CPU
+  LIFO release is not proof that GPU consumers have retired.
+  The scratch implementation now uses `lie/gpu_scratch.h` ABI1 and
+  `src/gpu_scratch.c`: one explicit creator-thread/device/stream root per
+  Executor, no static device-context registry. Ten stateful private symbols
+  carry that root; both Executor and batch callers are mapped. HIP glue owns
+  no policy. Borrowed C++ context/pool views retain no streams/handles/arena.
+  GLM's generated numerical common header drops unused owning context fields;
+  its fixed C17 workspaces and numerical profile remain separate and unchanged.
+  The CPU oracle compares 1,090 original allocation offsets/capacities and
+  select/drain/free/allocate sequences; focused normal and ASan/UBSan checks
+  cover failures, owner/binding, reentry, live loans and retry. These checks
+  do not qualify GPU or model execution. The first complete provider build
+  exposed two missing batch callers, now corrected; original failure retained.
+  Final session/graph/root retirement remains open: the transitional scratch
+  destructor aborts visibly on close failure; matrix `release_legacy` and
+  unchecked graph/vision invalidation are not fixed by arena ownership.
+  Provider r36 and four Qwen/GLM bench/server products compile. Five actual
+  compiler dependency graphs and linked Qwen symbols bind the C17 contract;
+  the fixed-Q2 path also passes its explicit root after a saved linkage failure.
+  The GLM profile,68 protected pending paths and historical approximately1570
+  PP build hash remain unchanged (peak87 C). No GPU or performance claim.
+  [Scratch preparation receipt](validation/refactor-gpu-scratch-preparation-2026-10-16.json).
+  Exact next boundaries are pinned in
+  `evidence/refactor-phase-e-gpu-scratch-20261016/next-root-boundary.json`.
+  Next boundaries remain attached to this same item:
+
+  | Actual transitional caller | Remaining numerical/state boundary | Required invariant before retirement |
+  | --- | --- | --- |
+  | `Executor::Dense`, `PrepareHalfInput`, `Quantize` | Scratch arena/container lifetime and final model-root matrix retirement | SmallGemm, activation/Q8 staging, selected Q8/F16 projections, Q8 vector/Q8_1 quantization and matrix resource/cache are owned; preserve remaining piece/tail launches and replace legacy destructor release with checked root retirement. |
+  | `GatedDense`, `HcMix`, `Combine` | Remaining fused gate/up and HC norm/inject/writeback launch/state paths | Selected Q8 pair/down and F16 HC mix/inject numerical bodies are owned; preserve deferred-norm lifetime, phase dispatch, F32 reduction and workspace loans. |
+  | `RouteHints`, `Experts`, `GatedExperts`, `MoeExperts` | Owned routed IQ2/Q2/Q4/Q5/Q8 kernels and C17 launch/compaction contracts prepared; remaining MMQ/route hints, final GPU/model qualification and root ownership | Bind actual tensor formats and routes; retain packing, task order and empty/tail handling. |
+  | `Attention` | Owned prep/indexer/scalar/WMMA source and C17 launch plans prepared; final arithmetic/graph/model qualification and root scratch ownership remain | Preserve mask order, positions, tail/split, selected WMMA and KV precision; no algorithm change. |
+  | `LinearAttention`, `PleFetch`, `Ple`, `WaitPle` | Owned recurrent/PLE numerical source and C17 plans prepared; final GPU/state/graph/model qualification and root ownership remain | Preserve recurrent state, row loans, cancellation, event/wait and rollback order. |
+  | `ForwardBody`, `MtpBody`, `MtpHead`, snapshot/rollback methods | Model topology, graph/session/state ownership | C17 owns scheduling/bindings; preserve graph validity and MTP/vision/state behavior under6.2/6.3. |
 
 ### 6 / 7 — Gufo retirement and build contracts
 
@@ -521,8 +1469,68 @@ focused checks, original-model qualification and merge status remain distinct.
   allocation per spelling; normal/sanitizer and full vocabulary oracles pass,
   without a performance claim. Remaining: resolve the8K observation before
   accepting the final delivery guard/local integration.
-  Vision Prepare still uses the upstream tokenizer;
-  private Model/Session internals remain under6.2. Image boundaries and
+  Selected Vision Prepare receives tokens from the owned C17 tokenizer;
+  its rendered-text, image and prefix assembly has since moved into a C17
+  preparation function. The provider still retains the outer Prompt wrapper
+  for encoder injection and its standalone/format-only preparation path.
+  The tokenizer algorithm and selected adapter text path are already in C17;
+  do not port them again. The remaining boundary at that checkpoint was the
+  transitional `Model`'s duplicate C++ tokenizer and the `Session` stop-token
+  call. Its removal must preserve the standalone provider fallback.
+  The selected `Session` stop decision now borrows the same C17 tokenizer as
+  the adapter's public token API. At that checkpoint the native C++ tokenizer
+  remained allocated for other provider methods.
+  The following selected Model slice borrows all C17 encode/token-text/EOS/stop
+  methods and skips the duplicate C++ tokenizer allocation. Separate optimized
+  and format-only constructor recipes preserve the native standalone fallback.
+  Original-model finish/quality and sampler/RNG qualification remain open;
+  this does not retire the outer Model or Session.
+  The selected request sampler now has one C17 mutable owner for policy copy,
+  history, DRY, grammar snapshot and RNG/deferred token. Its source-bound ON
+  and diagnostic OFF providers, linked product and focused host sanitizer
+  checks pass. Immutable constraint/vocabulary and bias loans remain in the
+  provider, as do distribution selection, report mask/buffer ownership and the
+  outer decode cycle. This is a 6.1 ownership increment; original-model parity
+  and 6.1 retirement remain open. See the
+  [request-state receipt](validation/refactor-qwen-request-sampler-2026-10-17.json).
+  A subsequent selected slice moves reporting-logit adjustment into the same
+  C17 owner. The provider still owns immutable constraint-mask lookup and the
+  returned row allocation. Final sample selection, residual behavior and the
+  Session decode cycle remain under6.1/6.2; host checks alone do not qualify
+  original-model output or performance. See the
+  [reporting-owner receipt](validation/refactor-qwen-request-report-2026-10-17.json).
+  Full-vocabulary `Sample` dispatch next moves into that C17 owner, using the
+  already-owned greedy, distribution and draw primitives. The provider still
+  owns immutable mask lookup and the temporary probability workspace; compact
+  and residual methods and Session commit/rollback remain open. The OFF path
+  remains an oracle. This source transfer does not by itself qualify output
+  parity or performance.
+  The next bounded block closes the selected full-row decision order in C17:
+  empty/vocabulary and deferred-token checks precede the borrowed immutable
+  provider mask; mask-size validation precedes the unchanged draw. Provider
+  exceptions and deferred RNG state retain their original behavior. Normal,
+  ASan/UBSan, source-bound HIP and linked bench/server checks pass. Compact and
+  ranked distributions, residual paths, Session commit/rollback and
+  original-model qualification still block full 6.1 retirement. See the
+  [sample-cycle receipt](validation/refactor-qwen-sample-cycle-2026-10-17.json).
+  The following selected compact-token block gives the C17 request owner the
+  mask-then-size-then-rank order for constrained rows, and size-then-rank for
+  plain rows. The provider lends the immutable mask and unchanged ranked
+  numerical leaf, including its existing constrained request-state copy.
+  Focused normal/sanitizer tests cover ordering, exact errors and unchanged
+  RNG; source-bound and linked checks are retained in the
+  [compact-cycle receipt](validation/refactor-qwen-compact-cycle-2026-10-17.json).
+  Residual decisions, Session commit/rollback and original-model qualification
+  still block full 6.1 retirement.
+  The reached MTP proposal verifier now borrows the same C17 request RNG instead
+  of asking the provider for its mutable RNG pointer. The target distribution,
+  existing C17 acceptance/residual arithmetic and error order are unchanged;
+  compact target construction and Session stop/rollback remain open. The
+  [MTP request-draw receipt](validation/refactor-qwen-mtp-request-draw-2026-10-17.json)
+  retains exact host and product checks.
+  Text/image prompt parity passes in both numerical build profiles and under
+  ASan/UBSan; see the [preparation receipt](validation/refactor-vision-tokenizer-preparation-2026-10-17.json).
+  Private Model/Session internals remain under6.2. Image boundaries and
   remaining sampling state/RNG delegation are not qualified by the text oracle.
   Enable owned paths only with their exact oracle coverage and explicit refusal
   behavior. CPU tokenizer parity is not original-model quality evidence.
@@ -530,18 +1538,626 @@ focused checks, original-model qualification and merge status remain distinct.
   forward orchestration with C17 owners. Exit: selected paths no longer retain
   upstream Model/Session objects, and error/unload/resource behavior is equal.
   Moving C++ into additional files is not retirement.
+  The selected post-forward batch completion order for decode and Evaluate is
+  now one C17 controller. Per-row prior error, cancellation, empty decode,
+  logit selection and finish order is preserved; the provider lends numerical
+  and sampled leaves. Normal/sanitizer and linked-client checks pass, while
+  original-model batch parity and active forward ownership remain open. See the
+  [completion receipt](validation/refactor-qwen-batch-completion-2026-10-17.json).
+  The selected pending decode now groups its scalar base, width, mode, draft
+  token and proposal RNG in C17 beside the owned chain. C17 checks remaining
+  speculative rounds; the draft sampler and numerical leaves remain borrowed
+  C++ work. Normal/sanitizer and linked-client checks pass,
+  while original-model speculative parity and Session retirement remain open.
+  See the [pending-state receipt](validation/refactor-qwen-pending-state-2026-10-17.json).
+  The selected pending proposal allocation and retirement now also belong to
+  C17. The provider borrows the original numerical record through a typed
+  view, keeps its candidate logits and sampled verification, and uses the same
+  capacity progression. Host and sanitizer lifetime checks, source-bound HIP
+  compilation and linked bench/server checks pass. This closes the pending
+  proposal-storage block; active forward, borrowed sampling and outer Session
+  retirement still block 6.2. See the
+  [proposal-storage receipt](validation/refactor-qwen-pending-proposals-2026-10-17.json).
+  The October17 C17 `lie_model_root` now owns the count of published Qwen
+  model/sequence/vision-prompt loans and the last-close/retry decision. Normal
+  and ASan/UBSan construction/retirement fixtures pass; selected optimized and
+  format-only products link. Gufo `Model`/`Session` and numerical forward stay
+  live, so this closes only the shared-pointer-count subtask, not 6.2.
+  The subsequent root-health slice moves the selected Qwen failure latch from
+  `Runtime` into `lie_model_root`. C17 now poisons a failed last close even when
+  the callback does not; construction and published-handle fixtures use the
+  same state. Three focused host tests pass normally and under ASan/UBSan.
+  The source-bound provider receipt was refreshed and the selected bench/server
+  product and three focused fixtures pass. This closes the duplicate-latch
+  subtask only; Model/Session numerical ownership, fault qualification and
+  phase E remain open. [Root-health receipt](validation/refactor-qwen-model-root-health-2026-10-17.json).
+  The subsequent optimized Qwen construction slice gives C17 the fixed order
+  and first-failure stop for all twelve model stages. Actual provider leaves
+  retain reader, weights, vision, tokenizer, n-gram, predictor and GPU work;
+  checked partial-model retirement remains in force. Normal and ASan/UBSan
+  source fixtures and the pinned bench/server link pass. This transfers the
+  construction policy, not Model/Session/forward ownership or phase E closure.
+  [Construction validation](validation/refactor-qwen-model-construction-2026-10-17.json).
+  The selected optimized Model now borrows the trunk/MTP weight-binding
+  wrappers from C17 resource slots and retires them after GPU consumers but
+  before the C17 GGUF reader mappings. Catalog parsing and tensor metadata
+  were already C17; no weight data or numerical route was transferred again.
+  The provider and linked product build, seven focused CTest cases, masked
+  build-info, and the existing normal/ASan resource-slot fixtures pass. This
+  does not retire the outer `Model` or qualify original-model behavior.
+  [Weight-wrapper receipt](validation/refactor-qwen-weight-wrapper-owner-2026-10-17.json).
+  The selected LIE Qwen Session now borrows its provider Model under the C17
+  model-root loan already held by the published sequence. The adapter closes
+  the Session before releasing that loan, while standalone Gufo sessions keep
+  their shared pin. Actual-source construction and retirement fixtures pass
+  under normal and ASan/UBSan builds, including failed-close retry; optimized
+  and format-only bench/server links pass with GPU-masked build-info. The
+  first source-bound build failed on two stale batch `.get()` calls and its
+  failure log is retained. This removes a duplicate selected-session owner,
+  not the outer Model/Session or numerical forward. [Session-loan receipt](validation/refactor-qwen-session-model-loan-2026-10-17.json).
+  The selected adapter has now moved its outer-model holder into a C17
+  resource slot before provider load; it borrows `Model*` thereafter. Last-root
+  close retires the preparation owner before the slot closes/destroys Model,
+  and a failed close retains the same holder. This removes adapter ownership
+  of the holder, not the provider `Model` implementation or forward methods.
+  Original-model and GPU fault evidence remain required for 6.2.
+  The selected published sequence now also places its provider Session holder
+  in a C17 slot before construction. It borrows `Session*` during use and
+  closes the slot before returning the model-root loan; partial construction
+  and failed close retain the same holder. This does not retire the upstream
+  Session methods or finish active-request/forward orchestration.
+  Selected Qwen isolated-batch admission now delegates the 1..8 peer
+  independence/model rule and the unmutated-peer retry versus mutated-peer
+  invalidation rule to C17. C17 now also selects active peers in request order
+  and fixes the common model only after live cancellation passes. The existing
+  C++ path supplies live facts, stores selected request copies and runs the
+  MTP/forward numerical leaves; ordered completion and result
+  publication now use the C17 controller described below. Strict C17,
+  ASan/UBSan, session oracle and linked bench/server checks pass; see the
+  [batch-policy receipt](validation/refactor-qwen-batch-policy-2026-10-17.json).
+  This does not retire `Session` or close 6.2.
+  The selected decode batch now also freezes forward inclusion and logit row
+  offsets in a C17 plan before the provider binds device items. This removes
+  the repeated C++ search of forwarded sessions during completion while
+  preserving the pre-forward and post-forward cancellation checks. The
+  numerical forward and outer Session remain provider work under 6.2.
+  The physical Qwen MTP batch cost/width controller now runs in C17 with the
+  same pinned cost table, context/occupancy bins, headless probes and warmed
+  timing update. The per-session acceptance estimator and draft-length policy
+  now also run in C17, retaining the seven-pair snapshot bytes. Model storage,
+  active batch execution and GPU MTP rounds remain transitional. The original C++ controller
+  and C17 version matched 6,912 consecutive decisions under normal and
+  ASan/UBSan CPU tests. See the
+  [MTP batch receipt](validation/refactor-qwen-mtp-batch-2026-10-17.json).
+  The per-session policy comparison exercises 74,800 original/C17 choices,
+  exact floating-point expectations and snapshot-state bytes, with sanitizer
+  coverage. See the [MTP length receipt](validation/refactor-qwen-mtp-length-2026-10-17.json).
+  The selected batch MTP loop now runs its head/body round order in C17 and
+  rechecks cancellation between the two device leaves. The same C++ proposal
+  sampler and HIP leaves execute in the same row order. A CPU fixture covers
+  cancellation and first-failure boundaries, both products link, and sanitizer
+  checks pass. Active forward execution and session/device ownership still
+  remain in the provider; see the
+  [round-order receipt](validation/refactor-qwen-mtp-rounds-2026-10-17.json).
+  The selected post-forward decode commit now runs in C17: it appends accepted
+  host tokens, publishes the hidden base and updates draft statistics/length
+  after the existing device rollback. Provider leaves still accept into the
+  sampler, populate the caller result, rewind the device and defer a sampled
+  correction in the original sequence. This removes one reached C++ mutation
+  boundary but does not transfer `PrepareDecode`, proposal verification,
+  rollback, active forward execution or the outer `Session`; gate 6.2 remains
+  open. See the [decode-commit receipt](validation/refactor-qwen-decode-commit-2026-10-17.json).
+  The next selected slice also routes speculative `FinishDecode` branch order
+  through C17: anchor acceptance, greedy/sampled/deterministic verification,
+  stop observation, accepted length and sampled correction. The provider
+  retains the numerical and sampler leaves and the device rollback; C17 still
+  commits host state only after rollback. The shared `lie_sequence`/resident
+  lifecycle remains the sole outer session layer for bench and server. Host
+  tests, source-bound provider and linked clients pass, but this is not
+  original-model qualification or Session retirement. See the
+  [decode-verification receipt](validation/refactor-qwen-decode-verify-2026-10-17.json).
+  The selected finish cycle now also orders stop publication, device rollback,
+  conditional logit copy and the existing C17 host commit in one C17 function.
+  Borrowed provider leaves retain numerical work and exact sampler behavior;
+  the caller still projects allocation errors and exceptions after returning
+  from C. Focused normal and ASan/UBSan tests, source-bound provider and linked
+  bench/server pass. The outer provider Session, forward execution and
+  original-model parity still block 6.2. See the
+  [finish-cycle receipt](validation/refactor-qwen-decode-finish-2026-10-17.json).
+  The selected MTP catch-up replay now takes its suffix from the C17 physical
+  history and stores the temporary token list in a C17-owned buffer for both
+  single and batched paths. The provider lends the device MTP position and
+  performs the same numerical forward. Focused host/sanitizer tests,
+  source-bound provider and both linked clients pass. `PendingDecode`,
+  active forward, Model/Session lifetime and original-model parity remain
+  open. See the [replay receipt](validation/refactor-qwen-draft-replay-2026-10-17.json).
+  The next selected increment stores the pending decode chain in a C17 buffer
+  and routes anchor replacement and draft append through C17 for isolated and
+  batched decode. The provider still chooses proposal tokens, performs device
+  forward and retains its C++ pending sidecar. Focused host/sanitizer checks,
+  pinned provider compilation and linked bench/server pass; no original-model
+  or GPU qualification ran. See the
+  [pending-chain receipt](validation/refactor-qwen-pending-chain-2026-10-17.json).
+  The selected batch-Evaluate path now calls C17 to publish the previous
+  hidden position and appended physical token after the unchanged batch
+  forward/logit selection. This removes another direct C++ host-history
+  mutation without changing the selected partial state on allocation failure.
+  The common finalizer still owns validity and retry. Focused normal and
+  sanitizer tests, pinned provider and linked bench/server pass; model/GPU
+  parity remains untested. See the
+  [batch-Evaluate receipt](validation/refactor-qwen-batch-evaluate-publish-2026-10-17.json).
   Remaining: inventory every live upstream Model/Session/reader reference and
   constructor/destructor/forward call, assign its replacement C17 owner, and
   transfer lifetimes after 5/5a/6.1. Verify load failure, cancellation, unload
   and retained resource cleanup before deleting each bridge. Do not call an
   in-process adapter a completed autonomous backend.
+  The [selected-provider retirement inventory](PHASE-E-RETIREMENT-INVENTORY-2026-10-17.md)
+  now maps the live adapter, Model/Session, HIP resource/batch and Vision Prompt
+  owners to their replacement gates. This source audit does not close 6.2.
+  The r155 [active-boundary audit](PHASE-E-ACTIVE-BOUNDARIES-2026-10-17.md)
+  identifies the still-linked Model/Session decode, sampler, device and Vision
+  methods and fixes their retirement order after selected Vision preparation.
+  October17 source recheck: prompt bytes/grids/identities, session host buffers,
+  root loans/failure and much of session policy were already C17. The selected
+  provider's native `rocm::Session` close/destroy lifetime has since moved to
+  a C17 resource slot with a typed C++ borrow. Source-bound provider and
+  bench/server builds plus focused normal and ASan/UBSan lifetime tests pass;
+  no GPU inference/performance qualification ran. At this earlier checkpoint,
+  the outer `Session`, its `shared_ptr<Model>` pin and numerical forward remained
+  transitional; the selected LIE pin is removed in the loan slice above. See the
+  [resource receipt](validation/refactor-qwen-native-session-resource-2026-10-17.json)
+  and the updated inventory for the remaining borrow and root dependencies.
+  The next bounded transfer moves the selected `rocm::DeviceModel` close/destroy
+  lifetime into the same C17 slot contract. Partial upload, thrown upload,
+  close failure and retry are covered by the actual-construction/retirement
+  host fixtures; selected provider and product build verification is recorded
+  separately. `Model` still owns reader, weights, tokenizer, n-gram
+  and Vision references, and its public `shared_ptr` lifetime is unchanged.
+  The native Executor close/destroy lifetime now has a separate C17 slot too.
+  Its partial graph/stream construction, failed close and retry follow the
+  same retained-object rule; forward methods continue through a borrowed C++
+  view. This does not transfer numerical forward orchestration or the outer
+  `Model`/`Session` types. See the [executor resource receipt](validation/refactor-qwen-executor-resource-2026-10-17.json).
+  The adapter's target/predictor/projector identity witnesses, ordered pinning,
+  descriptor retention and post-load rechecks now have one C17 owner. The
+  selected optimized and format-only Qwen bench/server products link; host
+  checks cover reordered and changed files, missing pins, retained descriptors
+  and close failure. This removes the duplicate C++ stat policy but leaves
+  Gufo Model/Session and mapped-reader ownership open. See the
+  [model-file receipt](validation/refactor-model-file-identity-2026-10-17.json).
+  C17 graph/warmup/capture/retirement ownership is now prepared through actual
+  Executor, PLE, steering, rollback and vision-invalidation callers. The
+  original eager/capture/replay/drain sequence matches 5,120 CPU event walks;
+  the exact selected rollback method refuses row release after graph destroy
+  failure. Partial/ambiguous handles, body exceptions and failed closes remain
+  owned for retry; new runs are refused. Three normal and three ASan/UBSan
+  resource tests pass. Shared allocator aliases preserve matrix/scratch layouts.
+  Provider r37, four Qwen/GLM bench/server products, four syntax consumers and
+  three actual compiler dependency graphs pass (peak 80.625 C); GLM source/profile,
+  protected pending work and the historical approximately1570 PP build remain
+  unchanged. No GPU or performance claim.
+  [Graph preparation receipt](validation/refactor-gpu-graphs-preparation-2026-10-16.json).
+  Remaining under this same item: checked device/pinned/vision allocations and
+  final model/session/reader/forward roots. Transitional destructor abort and
+  matrix release_legacy are still incomplete retirement. Vision Prepare and
+  device-input/encoder ownership, and session validity before mutable restore,
+  remain under6.3. Exact next boundaries:
+  `evidence/refactor-phase-e-gpu-graphs-20261016/remaining-root-boundary.json`.
+  The next resource segment is now prepared: C17 registers device/pinned
+  storage, events and streams before publishing their pointers. Actual
+  Executor, Session, batch and resident-weight callers use it. Original typed
+  allocation sizes/zero order, mapped flags, numerical bodies, conversions and
+  tail margins are preserved; checked partial release retains exact addresses.
+  The selected rollback method retains the failed row and safely retries after
+  earlier rows have already closed. Executor uses checked matrix/scratch close
+  rather than release_legacy. Four normal and four ASan/UBSan resource tests,
+  1,088 original typed-allocation comparisons, five syntax consumers, provider
+  r38 and four Qwen/GLM products pass (peak86.875 C). No GPU/performance claim.
+  [Resource preparation receipt](validation/refactor-gpu-resources-preparation-2026-10-16.json).
+  The preceding graph receipt is historical for r37; current remaining roots
+  are pinned in `evidence/refactor-phase-e-gpu-resources-20261016/remaining-root-boundary.json`.
+  Final recoverable C17 model/session/reader/forward roots, WeightUpload staging,
+  DeviceInput/encoder/vision Prepare and remaining sampling/RNG/vocabulary stay
+  open. Destructor fail-fast is still transitional. These are progress within
+  the same nine items, not a completed E phase or additional roadmap phases.
+  The common-core failure-retention boundary is now implemented: job/admission/
+  resident close moves retained handles and host storage into preallocated C17
+  ownership. Model close waits for all sequence handles. A blocked release
+  keeps the original owner alive and exposes tagged snapshots/explicit retry;
+  bench and server report nonzero rather than wait forever or destroy a live
+  root. Original destructive-error providers remain supported, with errors
+  preserved after STOPPED. Normal and ASan/UBSan CPU lifetime/reactive/client
+  checks cover partial admission, configuration refusal, eviction, shutdown,
+  false-success handles, repeated faults and the full eight-session reservation.
+  The pre-existing preparation fixture's cold-limit/checkpoint assumption was
+  reproduced against the preceding core and corrected without changing cache
+  or lookahead policy. Actual GPU faults and final model/session ownership still
+  need qualification; published Qwen/GLM checked-root integration follows below. This
+  resolves the common core's pointer-loss subtask, not full6.2 or N2 causality.
+  [Core retirement receipt](validation/refactor-core-retirement-preparation-2026-10-16.json).
+  Published provider roots now use one shared C17 ordered release plan. It binds
+  creator and static callbacks once, stops at the first failed stage and keeps
+  its cursor/first error; explicit close resumes without repeating completed
+  stages. Qwen model/session callbacks close children before C++ destruction;
+  the last external Runtime handle performs model retirement, preserving the
+  existing pinning by sequences/prompts. Preparation failure retains sequence.
+  DeviceInput closes descriptor storage and each independent embedding after
+  graphs, before ordinary session allocations. GLM retains failed GPU buffer
+  nodes, registration/BLAS/stream handles, payload/session/admission buffers and
+  caller signal-stack state. Partial GPU open returns an owner for checked
+  cleanup. Its existing inference guard is byte-identical; freeze uses the old
+  failed latch on the cold close path. Numerical bodies and successful normal
+  inference/allocations are unchanged. Seven normal/seven ASan/UBSan CPU tests,
+  eight syntax consumers, provider r44 and four Qwen/GLM products pass; no GPU
+  or performance evidence is inferred. Initial fixture compilation failures
+  remain recorded. This closes published-parent integration, not all6.2.
+  [Checked-root receipt](validation/refactor-checked-roots-preparation-2026-10-16.json).
+  Remaining: final C17 reader/weight/model/session/forward roots; unpublished
+  Qwen load/create failures before destructors; GLM C++ GPU resource-list host
+  metadata; sampling/vision/state delegation, obsolete build dependencies and
+  final qualification. Historical ignored-close causality N2 stays deferred.
+  Selected construction ownership is now prepared: the C17 weight
+  uploader and parent-retained Qwen factories pass nine focused CPU tests and
+  nine ASan/UBSan tests, plus eight actual-consumer syntax checks. Provider r45
+  and all four Qwen/GLM bench/server products pass. The Qwen products contain
+  one C17 upload implementation and no legacy uploader symbols. These are host/lifetime
+  checks, not GPU or model qualification.
+  The C17 row reader now has checked retained close for join, descriptor and
+  synchronization destruction failures. Stage close retains buffers on
+  cancellation/wait refusal. The selected `adapters/gufo_ngram.hpp` path retains
+  partial creation and closes through the model's ordered parent plan after
+  PLE consumers. Thirteen normal/thirteen ASan/UBSan CPU checks, including the
+  actual binding and synthetic BF16/IQ4_NL byte oracle, pass. A stale staging
+  claim assertion was reproduced against c9ee4ef5 and corrected to check deferred
+  copies; production scheduling/algorithms were unchanged. Provider r46 and
+  four Qwen/GLM bench/server products pass; actual Qwen engine references the
+  checked n-gram hooks and both clients link one canonical C17 reader/stage
+  close. Hardware qualification is separate. Legacy convenience construction/void destroys
+  remain transitional until their remaining callers/dependencies are removed.
+  Mapped OS resources now use one shared C17 file-mapping owner. Selected Qwen
+  single/split creation pins partial reader trees before mapping or throwing
+  metadata work; model close retires them after GPU/PLE consumers. GLM admission
+  pins its temporary catalog, and model/session close propagates catalog/payload
+  failure before destroying host parents. Failed unmap retains address/FD;
+  Linux descriptor close relinquishes its number once, so retry cannot close a
+  reused number. Open flags, parsers/tensor views, split validation and hot
+  numerical/dispatch code are preserved. Seventeen normal/seventeen ASan/UBSan
+  CPU checks pass. The existing GGUF symlink-refusal test caught a real draft
+  regression: checked cleanup now preserves NULL-on-refusal unless cleanup
+  itself blocks, in which case the partial owner and both errors survive.
+  Failed checks and superseded r47 artifacts remain retained; current build
+  validation uses r48. Provider r48 and four Qwen/GLM bench/server products pass;
+  all four clients link one canonical C17 mapping owner. Actual engine/reader
+  symbols prove that the selected retained path reaches it. No GPU/performance
+  qualification is inferred.
+  `GgufReader` metadata/parser remains C++, with fail-fast legacy convenience/
+  move wrappers; final C17 parser/model/session/forward ownership is still open.
+  The secondary C17 GGUF file and weight-source void cleanup remains unchecked.
+  Vision Impl construction still uses a legacy convenience reader factory;
+  normal encoder close is checked, but failed construction/Prepare ownership
+  and session validity before mutable restore remain under6.3.
+  [Shared mapping preparation receipt](validation/refactor-file-mapping-preparation-2026-10-16.json).
+  [Reader retirement preparation receipt](validation/refactor-reader-retirement-preparation-2026-10-16.json).
+  [Weight-upload preparation receipt](validation/refactor-weight-upload-preparation-2026-10-16.json).
+  October16 metadata-owner continuation: `gguf_metadata.c` now owns decoded
+  metadata, normalized numeric arrays, string views and key lookup in C17.
+  The selected Qwen reader delegates its metadata prefix/getters; config,
+  DFlash and vision borrow typed spans. Split parents borrow the first shard's
+  store and retain that shard. The qualified v2/v3 rules,128MiB charge budget
+  and skipped8/16-bit-array quirk are preserved. Tensor parsing/geometry,
+  numerical code and forward orchestration are unchanged. CPU oracles compare
+  acceptance and values against the retained r48 reader; allocation failures,
+  truncated input and checked mapping retirement are separate fixtures.
+  Nineteen CPU/nineteen ASan/UBSan checks, retained/candidate2,086-case metadata
+  oracles, single/split move tests and four r49 bench/server builds pass.
+  All257 bound source hashes, protected binaries/paths and the GLM profile
+  verify; the actual Qwen reader reaches the C17 metadata owner. No GPU or
+  performance test was run (peakCPU83.875 C).
+  Full C17 tensor/model/session/forward ownership, secondary file cleanup,
+  vision construction and hardware qualification remain open. This does not
+  close6.2 or E. [Metadata preparation receipt](validation/refactor-gguf-metadata-preparation-2026-10-16.json).
+  October16 tensor-owner continuation: `gguf_tensor_store.c` owns tensor
+  parsing, inline dimensions, lookup records and split aggregation in C17.
+  The private Qwen reader returns optional/non-owning views and a forward
+  range; its descriptor vector/map and per-tensor dimension vectors are gone.
+  Shared bounded decoding/index primitives serve metadata and tensors. The
+  existing C17 block-geometry implementation is separated and reused by both
+  Qwen and GLM without extending Qwen's accepted types. Rank1..8, row alignment,
+  extents, duplicate keys, shard order and accepted overlaps are preserved.
+  Twenty-one CPU/twenty-one ASan/UBSan checks pass, including857-case tensor
+  and2,086-case metadata reference/candidate oracles and allocation failure.
+  Qwen/MTP/DFlash descriptor consumers also compile as non-executed CPU object
+  fixtures. Provider r50 and four Qwen/GLM bench/server products pass,264 bound
+  hashes and protected sources/binaries verify, with peakCPU83.5 C below95 C.
+  Model arithmetic and dispatch are unchanged. Final C17 reader
+  split/mapping/model/session/forward ownership, vision/state/text consumers,
+  secondary file retirement and phase-end hardware/build retirement gates
+  remain open. This closes tensor descriptor ownership, not6.2 or E.
+  [Tensor preparation receipt](validation/refactor-gguf-tensor-preparation-2026-10-16.json).
+  October16/17 reader-root continuation: `gguf_reader.c` owns the complete
+  single/memory/split source tree, mapped regions, provisional first shard,
+  metadata/tensor parents and ordered checked retirement. The private C++
+  reader now contains one opaque C17 pointer. Source mutations reject reentry;
+  failed child unmap/FD close retains the tree and refuses new views until retry.
+  C17 path parsing/formatting preserves the selected filename grammar, minimum
+  widths and metadata-based identity. Memory input never opens split files.
+  Scalar unsigned metadata projections are shared in C17; actual host accounting
+  includes partial allocations and mapper objects, with payloads excluded.
+  Twenty-three CPU/twenty-three ASan/UBSan checks pass, including15 file cases,
+  270 filename cases and25 allocation-failure points per root oracle. Existing
+  857 tensor/2,086 metadata oracles and reactive/retirement checks remain green.
+  Provider r51 and four bench/server products pass;271 bound hashes, protected
+  sources/binaries and the GLM profile verify, with peakCPU86.75 C below95 C.
+  The actual C++ object reaches C17 reader-root functions; it owns no OS/parser
+  retirement calls. No GPU/performance run was made.
+  This closes mapped-reader ownership, not outer Model/Session/forward, legacy
+  fail-fast wrappers or6.2/E. Vision construction/Prepare, text/state/sampling
+  consumers, secondary file cleanup and final dependency/hardware gates remain.
+  [Reader-root preparation receipt](validation/refactor-gguf-reader-root-preparation-2026-10-17.json).
+  October17 catalogue continuation: original Qwen GGUF configuration parsing
+  and tensor-role binding now belong to C17, including the48-layer trunk,
+  PLE and MTP sidecar. All41 configuration fields retain the selected behavior;
+  the loader still binds the predictor before growing trunk context. Catalogue
+  partial roots are retained and closable; private C++ consumers project borrowed
+  views. Independent CPU oracles compare the retained parser/binder against C17
+  on129 metadata cases and three full sparse-file catalogues plus MTP, invalid
+  required tensor names/shapes/types, allocation failures and move transfer.
+  No original payload or CPU/GPU model forward is used. This closes catalogue
+  planning ownership only: outer Model/Session/layer-forward, transitional view
+  projection cost, vision/state/text/sampling and final qualification remain.
+  Algorithms, numerical dispatch and reactive policy are unchanged. E remains
+  open, F deferred; no E merge or performance claim.
+  [Catalogue preparation receipt](validation/refactor-qwen-catalog-preparation-2026-10-17.json).
+  October17 GLM registry continuation: `gpu_buffer_registry.c` owns allocation
+  of host descriptors, publication and retained LIFO list retirement for device
+  buffers, mapped registrations and borrowed views. HIP keeps the original SDK
+  leaves, error messages, parent drain/BLAS/stream order and every numerical
+  body. The descriptor layout, allocation/zero/register/view order and poisoned
+  parent behavior are preserved. This closes the previously listed GLM buffer
+  list/registration host-metadata debt, not outer Model/Session ownership or E.
+  C17 metadata and the actual host SDK paths have CPU fault/retirement fixtures;
+  the final hardware failure and authoritative Q2 gates remain open.
+  [GLM registry preparation receipt](validation/refactor-glm-buffer-registry-preparation-2026-10-17.json).
+  October17 session-host continuation: `session_storage.c` owns persistent
+  Qwen token/logit/MTP-verification buffers and validity/frontier/stat fields.
+  Private C++ views/guards replace vector ownership; temporary restore buffers
+  retain allocation-before-device-mutation and O(1) move at the original commit
+  point. Twenty-thousand CPU container-oracle operations preserve live bits,
+  count/capacity, zero growth, alias handling and move/retirement behavior.
+  Actual parent construction covers host-allocation refusal before any native
+  session resource exists. This closes host storage ownership only: the outer
+  Model/Session, snapshot/image/controller objects and layer-forward control
+  remain transitional. Sampling/MTP/state/batch algorithms and GPU kernels are
+  unchanged. Final hardware/client/performance gates and E merge remain open.
+  [Session-host preparation receipt](validation/refactor-qwen-session-host-preparation-2026-10-17.json).
+  October17 control continuation: `qwen_session_control.c` owns Reset/Sync/
+  Evaluate validation, prefix/restart choice, feed chunking and host publication.
+  Original device/controller/MTP/forward leaves and exception identity remain
+  intact. A retained-source oracle passes44,484 event/state/error/exception/
+  allocation/recovery comparisons;28 focused CPU/28 sanitizer tests and four
+  Qwen/GLM products pass. Source audit preserves every other engine body,
+  540 provider files and147 HIP/GLM files. This closes these control methods,
+  not complete Decode/batch, lifecycle/forward ownership or E. The selected
+  single-request `DecodeStep` now also delegates prepare/forward/finish order
+  and host validity publication to this C17 controller. Sampling, MTP
+  verification, rollback and HIP forward remain the existing C++ leaves;
+  batched decode has its separate C17 round controller. The decode-cycle
+  [receipt](validation/refactor-qwen-decode-cycle-2026-10-17.json) records
+  host failure-path tests and selected product checks; it does not qualify
+  original-model output or close 6.2.
+  The isolated batch's ordered completion, untouched-peer retry, host
+  validity and outcome publication now run through C17 as well; provider
+  callbacks retain the numerical retry and exact error text. This does not
+  replace batch forward, Model/Session or GPU resources. The
+  [batch-finalization receipt](validation/refactor-qwen-batch-finalization-2026-10-17.json)
+  records the focused host and selected-product checks.
+  Source-composition continuation: the format-only Session's legacy fields now
+  bind through the state bridge's compile-time projection, and a separate
+  manifest supplies its missing C17 n-gram retirement declarations. The
+  format-only/C17-row provider and bench/server compile; the optimized variant
+  retains the exact r55 source hash map. The initial row-reader build failure,
+  CPU/sanitizer checks and product receipts are retained. This closes the
+  observed build mismatch, while broader ownership/numerical-recipe separation
+  and model/performance qualification remain open under6.2/7.1.
+  [Composition receipt](validation/refactor-qwen-source-composition-2026-10-17.json).
+  [Control preparation receipt](validation/refactor-qwen-session-control-preparation-2026-10-17.json).
 - **6.3 — open:** finish state codec, vision and template/sampling delegation
   removal wherever still reached. Exit: no upstream type leaks across the C
   contract and no hidden fallback to the old engine for a claimed owned path.
+  The selected snapshot restore now commits validated host token/logit buffers,
+  hidden base, draft policy, statistics and validity in C17 after the unchanged
+  device restore and position check. GPU payload restore, pre-restore
+  invalidation, mismatch reset and original-model snapshot/Vision fault parity
+  remain open. See the [host-commit receipt](validation/refactor-qwen-snapshot-restore-commit-2026-10-17.json).
+  The selected Qwen v14 session snapshot host header, byte layout and parser
+  now have one C17 owner. A frozen C++ v14 layout oracle compares packed bytes
+  and rejects truncated or mismatched payloads. MTP policy interpretation and
+  executor snapshot data remain in the transitional engine; original-model
+  restore and other family codecs remain open. See the
+  [snapshot receipt](validation/refactor-qwen-snapshot-host-2026-10-17.json).
+  The selected immutable snapshot payload's allocation, huge-page hint,
+  exact-size copy and retirement now also belong to C17. The v14 bytes and
+  device snapshot operations are unchanged; the latter and outer Session
+  root remain open. See the
+  [snapshot-buffer receipt](validation/refactor-qwen-snapshot-blob-2026-10-17.json).
+  The optimized Vision sidecar loader now retains the partial encoder/reader
+  before validation, so model retirement can check and retry a failed close.
+  A real malformed sidecar fixture and extracted parent-construction fault
+  test cover this host boundary. Format-only still uses its legacy reader;
+  vision inference, GPU failure and source retirement remain open. See the
+  [Vision construction receipt](validation/refactor-qwen-vision-retained-construction-2026-10-17.json).
+  The optimized Vision sidecar catalog contract now has a C17 validator over
+  the retained GGUF reader, preserving its 334 tensor rules and failure order.
+  Format-only continues the legacy path; Vision Prepare, original-model and
+  GPU qualification remain open. See the
+  [sidecar receipt](validation/refactor-qwen-vision-sidecar-2026-10-17.json).
+  Selected Qwen Vision session rebinding now uses the C17 session controller for
+  identity comparison, reset, invalidation and publication order. The private
+  device attach remains a provider leaf. CPU failure cases, sanitizer and
+  selected bench/server links pass; payload/session ownership and hardware
+  qualification remain open. See the
+  [session-Vision receipt](validation/refactor-qwen-session-vision-control-2026-10-17.json).
+  The optimized Vision DeviceInput now delegates encoder-identity reuse and
+  image/chunk injection slices to C17; the adapter retains the encoder and HIP
+  launch. CPU oracle, sanitizer, selected provider and linked bench/server
+  checks pass. Prompt storage and original-model Vision qualification remain
+  open. See the [input-policy receipt](validation/refactor-qwen-vision-input-policy-2026-10-17.json).
+  Selected Vision request rebinding now prepares its embedding vector before
+  the C17 layout owner restores a candidate layout, then publishes the new
+  prompt and encoder only after that restore succeeds. A malformed grid can
+  no longer leave a rejected prompt installed in the device input. This is a
+  host lifetime correction, not Vision numerical qualification or phase E
+  closure. [Binding receipt](validation/refactor-qwen-vision-binding-2026-10-17.json).
+  The selected `Prompt` now drops its parallel `PreparedImage` vector. Its
+  image count follows the C17-owned grid view, and the encoder borrows RGB8
+  directly from the C17 request scope at injection. Text, one-image and
+  two-image parity, moved-prompt lifetime, invalid-index refusal, focused
+  CTest and ASan/UBSan pass; the first compile failure is retained. This
+  removes a provider-owned view container, while Vision preparation, device
+  consumption, original-image inference and full 6.3 remain open. See the
+  [pixel-view receipt](validation/refactor-qwen-vision-pixel-view-2026-10-17.json).
   Remaining: follow actual state/template/sampling/vision callers, not just
   header names. Reconcile family codecs with 5.1, image ownership with 5.3 and
   token/template coverage with 6.1. Remove a fallback only after the replacement
   covers its supported cases; otherwise keep the unsupported scope explicit.
+  Prepared segment: canonical C17 image-grid validation/position/prefix/delta
+  and DeviceInput descriptor/positions/transfer-source lifetime. Original valid
+  integer results match15,364 CPU cases and successful backend order matches160
+  walks. Actual selected bridge methods run against deferred fake copies,
+  including partial enqueue, failed completion/free and checked retirement.
+  Two normal/two ASan/UBSan tests, six syntax consumers, strict C17/HIP checks,
+  provider r39 and both Qwen clients pass; no GPU/model/vision/performance claim.
+  [Vision storage receipt](validation/refactor-vision-storage-preparation-2026-10-16.json).
+  Encoder/Embedding storage, its nonblocking stream and exact BLAS/Lt plan
+  ownership/selection, numerical vision ports, Vision Prepare/tokenizer and
+  final model/session roots remain open. Original growth already checked its
+  free; its destructor ignored free failures. Historical ignored-close causality
+  remains deferred as N2. Keep these boundaries within the same nine items.
+  Prepared matrix segment: actual Encoder projection/QK/PV consumers now use
+  C17 selection/cache/lifetime and the SDK-only vision bridge. The original
+ 16-candidate preferred-rank/first-usable workspace0 policy, BF16/F32 calls,
+  transposes, strides, alpha/beta and fallback are preserved.26,880 exact
+  original heuristic comparisons, actual fake-SDK partial-lifetime/fallback/
+  QK/PV fixtures, two normal/two sanitizer tests, six syntax consumers, provider
+  r40 and Qwen bench/server builds pass. Original encoder numerical bodies,
+  launches, upload conversions and allocation expressions remain unchanged.
+  Actual encoder-object references use C17 APIs, and the prior14 owning
+  HipblasLtGemm symbols are absent from the linked bench. This is not full
+  provider retirement or a performance claim.
+  [Vision matrix receipt](validation/refactor-vision-matrix-preparation-2026-10-16.json).
+  Encoder/Embedding allocations, BLAS/nonblocking stream and host staging now
+  enter the common C17 resource/transfer owners. Actual Upload and Encode use
+  registered weights, frame and independent embedding storage. Nonblocking
+  flags, BLAS binding, nine scratch byte expressions/order, reverse scratch
+  release, weight conversion,17 numerical launches and original normal queue
+  drains are preserved. Partial copies/drains retain host buffers; a later
+  transfer cannot reuse an earlier drain proof. Embeddings can retire after the
+  encoder's stream is destroyed. A bounded pixel staging copy is added to keep
+  the source alive on failure, and lazy open records the current device once.
+  Four normal/four ASan/UBSan fake-SDK/original resource tests, six syntax
+  consumers, provider r42 and Qwen/GLM bench/server compilation pass. A balanced
+  C17 scope also pins the encoder through callbacks: reentrant close refuses
+  before touching frame storage or issuing SDK drain/free, without poisoning
+  the still-active owner. The first r41 preparation is superseded by this guard.
+  Parent
+  checked-close integration was pending at r42; published parent roots now
+  call Encoder/Embedding LieClose through the checked6.2 binding above.
+  Unpublished load/create failure roots remain incomplete. This does not
+  close vision quality/memory fit, full6.3 or historical N2 causality.
+  [Vision resource receipt](validation/refactor-vision-resources-preparation-2026-10-16.json).
+  The nine vision kernel families now have an owned HIP numerical module and
+  C17 launch geometry. Round and all nine bodies are copied unchanged; actual
+  Encoder calls use typed borrowed enqueue leaves. The five original Softmax
+  branches retain their exact thresholds and become one C17 selection call.
+  All17 original launch sites are accounted for; source audit confirms no other
+  Encoder change. The owned TU inherits the old encoder's complete O2 option
+  set, separately from the text O3/fast-math target. CPU fixtures compile the
+  actual enqueue code with a recording SDK and verify201 launches/arguments,
+  grid tails, Softmax boundaries and refusal without enqueue. Three normal and
+  three ASan/UBSan checks, six consumer syntax checks, provider r43 and four
+  Qwen/GLM bench/server builds pass. This is numerical ownership preparation,
+  not GPU/numerical/vision qualification or a performance result.
+  [Vision kernel receipt](validation/refactor-vision-kernels-preparation-2026-10-16.json).
+  The original Qwen uint8 bicubic resize coefficients, dimension rounding and
+  pixel accumulation now have one C17 owner, shared by optimized and
+  format-only source recipes. Frozen original C++ pixel hashes pass normally
+  and under ASan/UBSan. This retires only the resize body; image decoding,
+  template/tokenizer integration, full vision Prepare and original-model
+  image qualification remain open.
+  The image-prefix/final cache SHA-256 stream now has a C17 owner:
+  its domain, encoder bytes, little-endian grid fields and RGB8 bytes agree
+  with the selected C++ hasher on 40 consecutive images. Normal and sanitizer
+  tests, both provider recipes and both bench/server products pass. The source
+  maps differ only at the image prompt bridge. One image-prompt source edit
+  still rebuilds all 167-168 provider objects in the isolated recipes; build
+  granularity remains an explicit 7.1 cost to resolve after provider retirement.
+  [Identity receipt](validation/refactor-vision-identity-preparation-2026-10-17.json).
+  This does not yet
+  retire the C++ Vision Prepare object or its tokenizer/decode calls.
+  Shared C17 vision admission now checks image placement, UTF-8 boundaries,
+  order and aggregate budgets before the adapter copies bytes. Focused CTest,
+  ASan/UBSan and both Qwen bench/server product links pass. Vision Prepare,
+  image decode and final template binding remained open under6.3. The selected
+  vision token call uses the one-pass C17 tokenizer with text/image prompt
+  parity against the pinned provider; full image inference remains unqualified.
+  The selected PNG/JPEG decoder also delegates bounded EXIF orientation reads
+  and packed RGB8 orientation to C17. Eight transforms and both metadata
+  carriers agree with the pristine pinned decoder in CPU tests. The selected
+  PNG/JPEG RGB8 decoder now writes into a caller-owned buffer from C17 using
+  the same libpng/libjpeg transforms. A pristine oracle covers RGB, RGBA,
+  palette, grayscale1/8/16, gray-alpha, RGB16, interlaced PNG and RGB/CMYK
+  JPEG, including truncated prefixes. Gufo's `Image` is now the thin output
+  bridge for this decode; URL/file retrieval and the remaining Vision Prepare
+  algorithm still need ownership transfer. This is a 6.3 increment, not closure
+  or a performance result.
+  Image-aware Qwen template rendering now belongs to C17 in the selected
+  route. It supplies exact image marker offsets and the mutable assistant
+  boundary to the shared provider image/token path. The pristine template
+  oracle covers multi-image/tool cases and the synthetic prompt matches token,
+  grid, pixel and identity outputs. Both provider variants and bench/server
+  products build; focused normal and sanitizer checks pass. The provider
+  still owns `Prompt` storage and device consumption, so this advances 6.3
+  without closing it or qualifying image inference. The selected prompt path
+  now also delegates marker ordering, image-grid/token placement, context
+  bounds and the stable-prefix token boundary to a C17 plan. The selected path also delegates PNG/JPEG
+  format selection, pixel decode, EXIF orientation and RGB8 resize sequencing
+  to C17 using two staging allocations; the selected allocation moves into
+  the C17 request scope without a new pixel copy. Full Vision Prepare storage,
+  device consumption and source retirement remain open.
+  The selected image-prefix and full-request cache identities now live in one
+  C17 request owner. The provider `Prompt` borrows the selected digest through
+  a span. The same C17 scope now accepts the final RGB8 allocation from its
+  two staging slots without a copy; the HIP encoder receives an immutable
+  image view. C17 also owns the physical token stream, including repeated
+  image IDs; optimized `Prompt` lends a span to the adapter and the provider
+  CLI makes its required compatibility copy. The C17 request scope also owns
+  the ordered image grids. Optimized `Prompt` borrows a RoPE grid view and
+  device injection uses that view. The C17 Vision input owner retains the
+  committed session grid layout and preserves it on failed restoration; the
+  selected device/session adapter borrows that view for snapshot checks. The
+  Flash-Next native snapshot grid decoder now uses a C17 checked byte-to-grid
+  transfer and a stack view; it preserves the native bytes and prefix check.
+  The ordinary Qwen compact snapshot now embeds a bounded C17 grid value and
+  delegates prefix capture and little-endian grid encoding/decoding to C17.
+  Its outer GPU snapshot, payload lifetime and restore order remain C++.
+  No second RGB
+  copy or hash vector is retained.
+  Text, one-image and two-image prompt parity, lifetime sanitizer and linked
+  clients are recorded in the [prompt scope receipt](validation/refactor-vision-prompt-scope-2026-10-17.json).
+  This removes identity, final RGB8 and physical token storage from the
+  optimized Gufo `Prompt`, not snapshot decoder state, original-image
+  qualification or 6.3.
+  The selected adapter now lends original encoded image bytes directly to
+  C17 preparation, without building a second C++ image-byte vector. Text,
+  one-image and two-image prompt parity and failure rollback pass in focused
+  host tests; no image inference or performance result is inferred. The
+  [preparation receipt](validation/refactor-qwen-vision-preparation-2026-10-17.json)
+  preserves the failed first build and sanitized fixture setup as well as the
+  successful reruns. The
+  provider Prompt wrapper, device consumption, standalone preparation,
+  original-model Vision qualification and final root/core retirement remain
+  open, with the final GPU/model/
+  vision/reactive/fault and authoritative Q2 phase-end gates.
 - **7.1 — open:** remove obsolete provider sources, product links, flags and
   duplicate recipes only after 5a/6 acceptance. Keep MIT provenance for copied
   numerical code. Exit: each feature has one build/source owner and no stale
@@ -569,13 +2185,17 @@ focused checks, original-model qualification and merge status remain distinct.
   changes. Check root/standalone compositions and client build identities at
   delivery boundaries without changing the benchmark reference or accepting
   failed/incomplete records merely to make a test pass.
+  The r33 private MMQ compatibility include's extra EOF blank line is normalized
+  in the scratch-owner bound-source batch, with new recipes/hashes. Its prior
+  receipt/archive remains historical. This closes formatting cleanup only,
+  not arithmetic/GPU acceptance or Gufo product-dependency retirement.
 - **7.2 — open:** reconcile README, ABI/state/metrics/provenance and feature
   matrix with actual defaults and supported paths. Record final phase commits
-  and local merges. No push or publication is implied.
+  and user-managed local merges. No push or publication is implied.
   Remaining: at each phase closure, update the actual defaults, supported
   features and C ABI/state/metrics/provenance contracts, including limitations.
-  Record source commit, focused checks, phase-end Q2 2/4/6/8K receipt and local
-  develop merge. Preserve the historical ~1570 reference build. The final
+  Record source commit, focused checks, phase-end Q2 2/4/6/8K receipt and the
+  user's develop merge. Preserve the historical ~1570 reference build. The final
   reconciliation must account for all stable IDs and protected pending hunks;
   do not mark the whole roadmap complete while Gufo ownership remains.
 
@@ -596,6 +2216,26 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 
 ## Current execution order
 
+Owner update, October16: finish the phase E implementation before further
+GPU qualification. Run focused local CPU/build/sanitizer checks while refactoring.
+The owner subsequently corrected the GPU temperature ceiling to 100 C; only
+small optional localhost GPU checks may precede the final GPU gate and must
+enforce that ceiling. Do not launch intermediate
+.157 fixtures/model windows or performance benchmarks. Keep all deferred GPU
+and original-model acceptance requirements attached to their existing items;
+implementation complete does not by itself mean phase accepted/merged.
+
+Owner direction: complete phase E before phase F. The first0b.1/5a.2 boundary
+now has C17 row/format policy, actual Dense observations, owned SmallGemm and
+activation/Q8-stage/selected Q8/F16 projection ports with qualified original
+Qwen C1/C2/reactive witnesses.
+Continue with remaining dense GPU projections and the bypassing
+fused/recurrent/routed/attention boundaries above, then remaining Model/Session
+ownership. The ordinary-Dense snapshot is supported; it is not full graph
+coverage and does not close the already separate GLM integration gates.
+No algorithm/precision/selection-policy changes; performance checks only at
+completed delivery boundaries.
+
 1. Gate 4 is delivered in `5a26a8de`; reuse its acceptance and preserve its
    core owners and typed boundaries. Do not reopen it to repeat passing checks.
 2. Shared client/HTTP/features are delivered in `842c75be`; reuse the accepted
@@ -603,6 +2243,8 @@ changes. Refresh it at delivery boundaries; use this ledger for live status.
 3. Complete shared feature and numerical ownership for Qwen Halo and GLM (5/5a,
    remaining 0b). Preserve functional behavior before removing a dependency.
 4. Retire remaining Gufo responsibilities and obsolete build contracts (6/7).
+   The user handles the phase-end merge; this feature branch remains the work
+   surface until those acceptance gates are met.
 
 New failures attach to an existing gate with a cause, evidence and next action.
 They do not silently expand scope. Update this ledger after each completed
@@ -709,6 +2351,6 @@ The earlier A–F package sequence and its receipts remain in the
 A–D closure is preserved. GLM E's bounded functional receipt remains valid for
 that scope, not as proof of every feature or benchmark/server ID parity. No
 work on another owner's branch is part of the current delivery. The latest
-owner instruction adds a local `develop` merge after each accepted phase, with
-the source commit, merge commit and verification receipt recorded here. It does
-not authorize a push or release publication.
+owner instruction adds a user-managed local `develop` merge after each accepted
+phase, with the source commit, merge commit and verification receipt recorded
+here. This agent stays on the feature branch; no push or publication is implied.

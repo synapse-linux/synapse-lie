@@ -48,13 +48,27 @@ static int32_t mtp_reconciled_tokens[4];
 static float mtp_reconciled_hidden[4];
 static unsigned fail_on_step;
 static int failure,stop_next,cancel_on_step;
+static unsigned close_failures,stack_restore_failures;
+extern int __real_sigaltstack(const stack_t *,stack_t *);
+int __wrap_sigaltstack(const stack_t *in,stack_t *out) {
+    if(stack_restore_failures){--stack_restore_failures;return -1;}
+    return __real_sigaltstack(in,out);
+}
 static void *library_stack;
 static lie_sequence *shared;
+static unsigned catalog_open_faults,catalog_close_faults,model_close_faults;
+static int missing_mtp;
 #define CHECK(x) do {if(!(x)){fprintf(stderr,"Check failed %d: %s\n",__LINE__,#x);exit(1);}++checks;}while(0)
 lie_status lie_gguf_catalog_open(const char *p,lie_gguf_catalog **out,lie_error *e) {
-    (void)e;CHECK(p!=NULL);*out=&catalog;return LIE_OK;
+    CHECK(p!=NULL);*out=&catalog;
+    if(catalog_open_faults){--catalog_open_faults;if(e)snprintf(e->message,sizeof(e->message),"catalog open fault");return LIE_BACKEND_FAILED;}
+    return LIE_OK;
 }
 void lie_gguf_catalog_close(lie_gguf_catalog **p){if(p)*p=NULL;}
+lie_status lie_gguf_catalog_close_checked(lie_gguf_catalog **p,lie_error *e){
+    if(p&&*p&&catalog_close_faults){--catalog_close_faults;if(e)snprintf(e->message,sizeof(e->message),"catalog close fault");return LIE_BACKEND_FAILED;}
+    lie_gguf_catalog_close(p);return LIE_OK;
+}
 lie_status lie_glm53_tokenizer_open(const lie_gguf_catalog *c,lie_glm53_tokenizer **out,lie_error *e){
     (void)e;CHECK(c==&catalog);*out=&tokenizer;return LIE_OK;
 }
@@ -64,7 +78,15 @@ lie_status lie_glm53_model_admit(lie_gguf_catalog **c,lie_glm53_model **out,lie_
     ++model_admissions;return LIE_OK;
 }
 void lie_glm53_model_close(lie_glm53_model **p){if(p)*p=NULL;}
-const lie_glm53_info *lie_glm53_model_info(const lie_glm53_model *m){CHECK(m==&weights);return &info;}
+lie_status lie_glm53_model_close_checked(lie_glm53_model **p,lie_error *e){
+    if(p&&*p&&model_close_faults){--model_close_faults;if(e)snprintf(e->message,sizeof(e->message),"model catalog close fault");return LIE_BACKEND_FAILED;}
+    lie_glm53_model_close(p);return LIE_OK;
+}
+const lie_glm53_info *lie_glm53_model_info(const lie_glm53_model *m){
+    CHECK(m==&weights);
+    if(missing_mtp){static lie_glm53_info alternate;alternate=info;alternate.mtp_ready=0;return &alternate;}
+    return &info;
+}
 lie_status lie_glm53_matrix_catalog_from_model(const lie_glm53_model *m,
     const lie_glm53_matrix_profile *profile,lie_glm53_matrix_catalog *out,
     lie_error *e) {
@@ -116,7 +138,8 @@ lie_status lie_glm53_session_open(const lie_glm53_model *m,uint32_t context,lie_
     }
     if(failure==1)return LIE_RESOURCE_LIMIT;
     if(failure==3)return LIE_BACKEND_FAILED;
-    *out=calloc(1,sizeof(**out));CHECK(*out!=NULL);++live_sessions;return LIE_OK;
+    *out=calloc(1,sizeof(**out));CHECK(*out!=NULL);++live_sessions;
+    return failure==6?LIE_BACKEND_FAILED:LIE_OK;
 }
 lie_status lie_glm53_session_open_mtp(const lie_glm53_model *m,uint32_t context,lie_glm53_session **out,lie_error *e){
     lie_status status=lie_glm53_session_open(m,context,out,e);
@@ -146,7 +169,9 @@ lie_status lie_glm53_session_open_resolved(const lie_glm53_model *m,
         lie_glm53_session_open_with_prefill_chunk(m,context,chunk,out,e);
 }
 lie_status lie_glm53_session_close(lie_glm53_session **s,lie_error *e){
-    (void)e;if(!s || !*s)return LIE_OK;free(*s);*s=NULL;++closes;--live_sessions;return LIE_OK;
+    if(!s || !*s)return LIE_OK;
+    if(close_failures){--close_failures;if(e)snprintf(e->message,sizeof(e->message),"Session close fault");return LIE_BACKEND_FAILED;}
+    free(*s);*s=NULL;++closes;--live_sessions;return LIE_OK;
 }
 lie_status lie_glm53_session_step_phase(lie_glm53_session *s,lie_glm53_phase phase,int32_t token,float *out,size_t n,lie_error *e){
     (void)e;CHECK(s!=NULL && n==8 && token>=0 && token<8);++steps;
@@ -580,8 +605,49 @@ int main(void){
     CHECK(!library_stack && !live_sessions && opens==closes+3);
     mtp_contract_tests(&e);
     canonical_policy_contract();
+    m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);
+    lie_sequence *retained=s;unsigned retained_closes=closes;
+    close_failures=1;
+    CHECK(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED && s==retained && live_sessions==1);
+    CHECK(lie_model_close(&m,&e)==LIE_INVALID && m);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK && !s && closes==retained_closes+1 && !live_sessions);
+    CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
+    m=model(&e,8,3);CHECK(lie_sequence_create(m,&s,&e)==LIE_OK);
+    retained=s;retained_closes=closes;stack_restore_failures=1;
+    CHECK(lie_sequence_close(&s,&e)==LIE_BACKEND_FAILED && s==retained && !live_sessions);
+    CHECK(lie_sequence_close(&s,&e)==LIE_OK && !s && closes==retained_closes+1);
+    CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
+    m=model(&e,8,3);failure=6;
+    CHECK(lie_sequence_create(m,&s,&e)==LIE_BACKEND_FAILED && s && live_sessions==1);
+    CHECK(lie_model_close(&m,&e)==LIE_INVALID && m);
+    failure=0;CHECK(lie_sequence_close(&s,&e)==LIE_OK && !s && !live_sessions);
+    CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
     CHECK(catalog_resolutions==model_admissions && resolved_session_opens>0);
     CHECK(!live_sessions);
+    m=model(&e,8,3);model_close_faults=1;lie_model *saved_model=m;
+    CHECK(lie_model_close(&m,&e)==LIE_BACKEND_FAILED && m==saved_model);
+    CHECK(lie_model_get_info(m,&mi,&e)==LIE_BACKEND_FAILED);
+    CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
+    lie_model_options partial_options={.abi_version=LIE_EXECUTOR_ABI,
+        .struct_bytes=sizeof(partial_options),.context_tokens=8,.prefill_chunk_tokens=3};
+    catalog_open_faults=catalog_close_faults=1;
+    CHECK(lie_backend_open("partial-catalog",&partial_options,&m,&e)==LIE_BACKEND_FAILED && m);
+    CHECK(strstr(e.message,"catalog open fault") && strstr(e.message,"catalog close fault"));
+    CHECK(lie_model_get_info(m,&mi,&e)==LIE_BACKEND_FAILED);
+    CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
+#if LIE_GLM53_BATCH_PREFILL && LIE_GLM53_MTP
+    char missing_predictor_path[]="/tmp/lie-glm-mapping-mtp-XXXXXX";
+    int missing_predictor_fd=mkstemp(missing_predictor_path);
+    CHECK(missing_predictor_fd>=0 && close(missing_predictor_fd)==0);
+    missing_mtp=1;model_close_faults=1;
+    CHECK(lie_backend_open_mtp(missing_predictor_path,&partial_options,1,
+        missing_predictor_path,1,&m,&e)==LIE_UNSUPPORTED && m);
+    CHECK(strstr(e.message,"cleanup") && strstr(e.message,"model catalog close fault"));
+    missing_mtp=0;
+    CHECK(lie_model_get_info(m,&mi,&e)==LIE_BACKEND_FAILED);
+    CHECK(lie_model_close(&m,&e)==LIE_OK && !m);
+    CHECK(unlink(missing_predictor_path)==0);
+#endif
     printf("CPU GLM executor ABI fixture: %u checks pass; literal mock logits, no model forward or GPU access\n",checks);
     return 0;
 }

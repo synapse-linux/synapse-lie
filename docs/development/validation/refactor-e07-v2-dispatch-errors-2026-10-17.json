@@ -1,0 +1,87 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "block": "E07.V2",
+  "date": "2026-10-17",
+  "scope": "Current Qwen/GLM host dispatch, fallback and caller-error source checks; no GPU or original-model request",
+  "source_sha256": {
+    "cmake/provider/Source.cmake": "e5eaacfbb927f7ba843aa158b15af9764ee23098ac974cac685f003d23d9704c",
+    "tests/qwen_optimized_recipe.cmake": "7e9ec059375fa70fd813af072184137a6bb6c0da0f4af4b502231797557d09ec",
+    "tests/qwen_optimized_cache_off_recipe.cmake": "c6c1f0f80d9e792fc405008f2ffcbd93907317b768c1527998ab8b77508bdc44",
+    "CMakeLists.txt": "8b1682d11d5e362aa5456e60bddc185da61504a81cb238535ea73aa9c2d63a35"
+  },
+  "materialized_qwen_sha256": {
+    "selected_executor": "07a571d4e21a873e9ca84c0dbbd1331401a00e6b319329e1938a61cb2f5f586d",
+    "selected_batch": "500f1d629b8b2b8d7db62de3b6186f3c0378f16226088e6ea6f517cf708fae9d",
+    "format_only_executor": "532e0ddb663561edd9819ecadb708d087c2fdd044e9ba1555a7c25703fc7a1f9",
+    "format_only_batch": "7bad48b7ca95ae478ac0cfaff1b2e63192e0839cb152d9e7bf7bd50518651185"
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_optimized_recipe.cmake",
+      "exit": 0,
+      "result": "retained numerical capsule matches at its historical manifest checkpoint; current selected source distinct from format-only"
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-qwen-host-20261017 --output-on-failure -R ^qwen-q2-(format|optimized)-source-contract$",
+      "exit": 0,
+      "passed": 2,
+      "total": 2
+    },
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_format_recipe.cmake",
+      "exit": 0
+    },
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_attention_sparse_recipe.cmake",
+      "exit": 0
+    },
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_hc_projection_recipe.cmake",
+      "exit": 0
+    },
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_gdn_host_recipe.cmake",
+      "exit": 0
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-qwen-host-20261017 --output-on-failure -R qwen-(route-original-map-and-call-limits|expert-original-host-route|gdn-original-host-route|attention-original-sparse-admission|gated-dense-original-host-route|hc-original-projection-route|hc-original-epilogue-route)",
+      "exit": 0,
+      "passed": 7,
+      "total": 7
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-qwen-host-asan-20261017 --output-on-failure -R qwen-(route-original-map-and-call-limits|expert-original-host-route|gdn-original-host-route|attention-original-sparse-admission|gated-dense-original-host-route|hc-original-projection-route|hc-original-epilogue-route)",
+      "exit": 0,
+      "passed": 7,
+      "total": 7,
+      "note": "LeakSanitizer disabled because this environment rejects its tracer; ASan/UBSan remain active"
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-glm-pair-host-20261017 --output-on-failure -R glm53_(dsa_route|ffn_route|matrix_plan|hc_plan)",
+      "exit": 0,
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-glm-pair-asan-20261017 --output-on-failure -R glm53_(dsa_route|ffn_route|matrix_plan|hc_plan)",
+      "exit": 0,
+      "passed": 4,
+      "total": 4
+    }
+  ],
+  "open_cache_off": {
+    "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_optimized_cache_off_recipe.cmake",
+    "exit": 1,
+    "first_error": "q8-stage-owned-edits.json expects the DS4 state marker in executor.hpp; absent when kvc=OFF",
+    "followup_error": "After injecting the marker in an isolated temporary source copy, hc-owned-edits.json requires a DS4-modified executor.cpp segment",
+    "local_log": "evidence/ref-e07-v2-source-20261017/cache-off.log",
+    "log_sha256": "4120f6ba8a5a053afdf2628d8aebad7721b6f8d693de1cfb3df126bacfa97a3d",
+    "owner_gate": "E09.1 selected optimized cache-OFF source composition and old ring/native comparison",
+    "ctest_state": "registered but disabled until source composition is corrected; this is an open phase-E gate"
+  },
+  "limitations": [
+    "Host and source checks do not prove original-model launch or numerical parity (E11).",
+    "Selected/format-only product relink is E07.V3.",
+    "No GPU execution or PP/TG measurement."
+  ]
+}

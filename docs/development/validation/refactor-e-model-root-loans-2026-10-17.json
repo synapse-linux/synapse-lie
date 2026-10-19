@@ -1,0 +1,24 @@
+{
+  "schema": "lie.refactor-e-model-root-loans.v1",
+  "date": "2026-10-17",
+  "branch": "feature/core-owner-phase4-integration",
+  "scope": "C17 published-model, sequence and vision-prompt root loans; last checked model close retains handle on failure",
+  "algorithms_changed": false,
+  "public_abi_changed": false,
+  "initial_build_exit": 1,
+  "initial_build_cause": "model_root.h omitted stdbool.h; corrected before verification",
+  "optimized_bench_server_build_exit": 0,
+  "format_only_bench_server_build_exit": 0,
+  "focused_ctest": {
+    "names": [
+      "core-model-root-loans",
+      "qwen-actual-published-root-retirement",
+      "qwen-actual-parent-retained-construction"
+    ],
+    "normal": "3/3 passed",
+    "asan_ubsan": "3/3 passed with ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 and UBSAN_OPTIONS=halt_on_error=1"
+  },
+  "gpu_or_model_inference_run": false,
+  "phase_E_complete": false,
+  "remaining": "Gufo Model/Session/snapshot and numerical forward roots, selected Qwen/GLM provider dispatch and phase-end qualification"
+}

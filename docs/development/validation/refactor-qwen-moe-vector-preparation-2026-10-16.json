@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.refactor-moe-vector-preparation.v1",
+  "status": "Owned six-format MMVQ/grouped/fixed-Q2/wave64 numerical and C17 launch/scratch contracts integrated; source/host/sanitizer/products pass; final E GPU/model acceptance deferred",
+  "phase_complete": false,
+  "gpu_run": false,
+  "remaining_acceptance": [
+    "Final E original/owned six-format dots/output bits, nonfinite input/scale, negative and repeated expert IDs, row tails/strides/sentinel guards",
+    "Final E grouped/split/wave64/fixed-Q2 changed-input graph replay and metadata/resource boundaries",
+    "Final E original Qwen/GLM bench/server C1/C2/MTP/cache/vision/reactive witnesses and independent retirement",
+    "Final E unchanged authoritative Q2 2K/4K/6K/8K delivery guard"
+  ],
+  "remaining_implementation": [
+    "Matrix MMQ numerical and host dispatch ownership",
+    "C17 route hint state and process-global retirement",
+    "C17 pool/context, model/session/graph/root ownership and checked close",
+    "Vision preparation, remaining sampler/RNG and old provider retirement"
+  ],
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "evidence": "evidence/refactor-phase-e-moe-vector-20261016/checkpoint-preparation.json",
+  "checkpoint_sha256": "a4cace47a30becb1c0bd90e666e1e0312b3c7221062d993e10dbc85d8c88b6e0"
+}

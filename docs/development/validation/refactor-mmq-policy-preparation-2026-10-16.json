@@ -1,0 +1,274 @@
+{
+  "schema": "synapse-lie.refactor-mmq-policy-preparation.v1",
+  "status": "Common C17 MMQ LDS ownership used by Qwen/GLM; Qwen width/grid/fixup host policy integrated; source/CPU/sanitizer/HIP/products pass; GPU/model qualification deferred",
+  "phase_complete": false,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "optimized_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "qwen_f32_prefill_attention": false,
+  "gpu_run": false,
+  "performance_measured": false,
+  "common_source": "src/quantized_matrix.c",
+  "storage_layout_cases": 20160,
+  "original_successful_selector_cases": 11700,
+  "original_grid_cases": 245760,
+  "normal_tests": 12,
+  "asan_ubsan_tests": 12,
+  "lsan_assessed": false,
+  "checks": {
+    "host-build-r2": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/host-build-r2/result.json",
+      "sha256": "d56aa76fc0bbe1b60b56cd60a8e83b5044e6c5edeee055fa976c15e43f61f018",
+      "exit_code": 0,
+      "elapsed_s": 1.0290474137291312,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 70.0
+      }
+    },
+    "host-test": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/host-test/result.json",
+      "sha256": "2ef82f8e7ce690c650528b846562e291ab0c8b621e49f1f306b3ce5b7cb05f25",
+      "exit_code": 0,
+      "elapsed_s": 1.0465153269469738,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 65.75
+      }
+    },
+    "asan-build": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/asan-build/result.json",
+      "sha256": "eab845b674a2f3622a8edf1bb6e10c49d775f5bf32e7d634fc1a32222032a6ee",
+      "exit_code": 0,
+      "elapsed_s": 2.062371725216508,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 58.5
+      }
+    },
+    "asan-test": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/asan-test/result.json",
+      "sha256": "0266ecc3c98a0ac687c44965c91b081940027f66087162bb18674bd1105ecb2a",
+      "exit_code": 0,
+      "elapsed_s": 1.0417074020951986,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 43.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 70.125
+      }
+    },
+    "source-audit": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/source-audit/result.json",
+      "sha256": "217d37d74545bee2d825edf299c270bce91c924ecc51224277af857006f2d577",
+      "exit_code": 0,
+      "elapsed_s": 1.0287701655179262,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 43.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 45.0
+      }
+    },
+    "focused-host": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/focused-host/result.json",
+      "sha256": "bc9631ab217c93e75aeb9a1d4d268da960bf387a35eeeb4261045adbeb43dba2",
+      "exit_code": 0,
+      "elapsed_s": 2.032520708627999,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 74.625
+      }
+    },
+    "focused-asan": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/focused-asan/result.json",
+      "sha256": "bdbcf8a71b42b5fdce7da4065d2050fc009c33ee9742b7bec9cf0ef92c2a7c31",
+      "exit_code": 0,
+      "elapsed_s": 2.0414727218449116,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 75.625
+      }
+    },
+    "provider-r23": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/provider-r23/result.json",
+      "sha256": "0456dbe84ff2c6fae6c66a79d3532ca64fe1db901646c867ff56060fb29f8d26",
+      "exit_code": 0,
+      "elapsed_s": 244.90979483071715,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 42.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 42.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 53.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 84.0
+      }
+    },
+    "product-configure": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/product-configure/result.json",
+      "sha256": "63a28bc6bd9edc0e3e302cdbaf9eff1f3bb972854be3855f882cb23b01df2bf4",
+      "exit_code": 0,
+      "elapsed_s": 12.175822520628572,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 76.0
+      }
+    },
+    "product-build": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/product-build/result.json",
+      "sha256": "b0a88e4cfcaccd749aebe8c1dbaaef8429024e295f0a36697651073988b7da6e",
+      "exit_code": 0,
+      "elapsed_s": 10.150779317133129,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 45.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 61.0
+      }
+    },
+    "glm-configure": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/glm-configure/result.json",
+      "sha256": "63311bec5b6897c7af8c87b4487cd48502d05184b351590869d89e425fca2597",
+      "exit_code": 0,
+      "elapsed_s": 3.070755166001618,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 70.0
+      }
+    },
+    "glm-library-build": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/glm-library-build/result.json",
+      "sha256": "dd386e61873b55ad2bce285166f3afbfb887ca7ff3e0f93784a181a11bc365cd",
+      "exit_code": 0,
+      "elapsed_s": 17.144510097801685,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 42.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 42.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 52.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 83.0
+      }
+    },
+    "glm-product-build": {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/glm-product-build/result.json",
+      "sha256": "4d329c4e4f4e32ea21f7a51e63a5981794f59c9b0a3504b0f7cdd908735d0be3",
+      "exit_code": 0,
+      "elapsed_s": 44.661097777076066,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 53.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 82.0
+      }
+    }
+  },
+  "source_audit": {
+    "passed": true,
+    "adapter_edits": 10,
+    "qwen_hip_kernel_calls_unchanged": 7,
+    "glm_hip_kernel_calls_unchanged": 15,
+    "qwen_numerical_prefix_unchanged": true,
+    "query_and_temporary_pool_sequence_preserved": true,
+    "common_C17_source": "src/quantized_matrix.c",
+    "gpu_execution": false,
+    "numerical_parity_assessed": false,
+    "performance_assessed": false,
+    "legacy_pool_and_model_retired": false
+  },
+  "provider_receipt": {
+    "path": "build/refactor-e-provider-r23-20261016/BUILD-RECEIPT.json",
+    "sha256": "592e6dd3fbbff30bcb11fe8875ef312dec23a24a096c59df4da34564fe92484d",
+    "owned_dispatch_files_verified": 142
+  },
+  "products": {
+    "qwen": {
+      "synapse-lie-bench": {
+        "path": "build/refactor-e-mmq-policy-product-20261016/synapse-lie-bench",
+        "sha256": "6ace80c8948f36c18b61f7f981cdc880b9365fa615f7baa3b0600b7e10e185aa",
+        "common_mmq_symbols": [
+          "lie_mmq_grid_make",
+          "lie_mmq_shared_bytes",
+          "lie_mmq_tile_select"
+        ]
+      },
+      "synapse-lie-server": {
+        "path": "build/refactor-e-mmq-policy-product-20261016/synapse-lie-server",
+        "sha256": "0efc75ee832cc041f5d6bdb8ee7714760bdad938e413a3263312674abb9cf2db",
+        "common_mmq_symbols": [
+          "lie_mmq_grid_make",
+          "lie_mmq_shared_bytes",
+          "lie_mmq_tile_select"
+        ]
+      }
+    },
+    "glm": {
+      "synapse-lie-bench": {
+        "path": "build/refactor-e-mmq-policy-glm-20261016/synapse-lie-bench",
+        "sha256": "f9f83714e62a902eb978e00ce29ba28561c6e465d36037e94f1ea773e912ff6e",
+        "common_mmq_symbols": [
+          "lie_mmq_grid_make",
+          "lie_mmq_shared_bytes",
+          "lie_mmq_tile_select"
+        ]
+      },
+      "synapse-lie-server": {
+        "path": "build/refactor-e-mmq-policy-glm-20261016/synapse-lie-server",
+        "sha256": "1c37afbc22dbf8004cab96270e9285bf69e27aade86c647d4160e5f7db279b1a",
+        "common_mmq_symbols": [
+          "lie_mmq_grid_make",
+          "lie_mmq_shared_bytes",
+          "lie_mmq_tile_select"
+        ]
+      }
+    }
+  },
+  "glm_profile_options_preserved": 144,
+  "glm_policy_scope": "Same shared-memory calculator; existing GLM matrix/head dispatch and launch geometry retained. Metadata footprint support is not new model-format admission.",
+  "protected_pending_paths_unchanged": 68,
+  "historical_bench_sha256": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+  "peak_cpu_c": 84.0,
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "remaining_implementation": [
+    "MMQ numerical templates/decoder/quantizer and typed hardware helpers ownership",
+    "C17 pool/context, model/session/graph/root ownership and checked close",
+    "Vision preparation, sampler/RNG/vocabulary and old provider retirement",
+    "Complete requested/compiled/resolved/reached feature coverage for both families through the shared core"
+  ],
+  "remaining_acceptance": [
+    "Original/owned MMQ arithmetic, all selected formats, tails/IDs/nonfinite and stream-K where admitted",
+    "Changed-input graph replay and full Qwen/GLM bench/server C1/C2/MTP/cache/vision/reactive witnesses",
+    "Unchanged authoritative Q2 2K/4K/6K/8K phase-end guard"
+  ],
+  "preserved_failures": [
+    {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/reference-generation-failure-r1.json",
+      "exit_code": 1,
+      "reason": "Reference parser initially omitted the typed device return."
+    },
+    {
+      "path": "evidence/refactor-phase-e-mmq-policy-20261016/host-build/result.json",
+      "exit_code": 1,
+      "reason": "Host recorder needed constexpr physical warp and explicit use of recorded ntx_fd; numerical/core source unchanged."
+    }
+  ]
+}

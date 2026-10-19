@@ -1,0 +1,33 @@
+{
+  "spdx": "MIT",
+  "block": "E08.1c",
+  "date": "2026-10-18",
+  "scope": "Focused host lifecycle acceptance of ordered model open, file identity, public-root loans, partial construction and retirement in the selected and format-only Qwen products",
+  "source_sha256": {
+    "CMakeLists.txt": "c2a44f417e0179f3f2285cfceb85c6c74fcaa77386434902630e906d32200560",
+    "tests/test_model_open_lifetime.c": "e7229cb001f04b1b8bfca61e789b6e45e3e73b8ea534e0766a8d8e70642cad40",
+    "adapters/gufo.cpp": "411f52feaed72807fb6c5d559d34d6f9e8563f0171e3fcd0f62c50558312485e",
+    "src/model_open.c": "3dccdf270589f868ff21646b5c4702219184904a4ab820e08d3b5e83d9655f6d",
+    "src/model_root.c": "d259e5c23a23aa844482455dd21a6635cb7709be48fe0444966f4383fdfcaffc"
+  },
+  "checks": [
+    {"command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-v3-qwen-selected-product-20261017 --target test-model-open-lifetime test-model-files test-model-root test-qwen-construction test-qwen-root-retirement synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-v3-qwen-format-product-20261017 --target test-model-open-lifetime test-model-files test-model-root test-qwen-construction test-qwen-root-retirement synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-qwen-host-asan-20261017 --target test-model-open-lifetime test-model-files test-model-root test-qwen-construction test-qwen-root-retirement -j2", "exit_code": 0},
+    {"command": "ctest --test-dir build/ref-e07-v3-qwen-selected-product-20261017 -R '^(core-model-open-order|core-model-open-lifetime|core-model-file-identity|core-model-root-loans|qwen-actual-published-root-retirement|qwen-actual-parent-retained-construction)$' --output-on-failure", "exit_code": 0, "passed": 6},
+    {"command": "ctest --test-dir build/ref-e07-v3-qwen-format-product-20261017 -R '^(core-model-open-order|core-model-open-lifetime|core-model-file-identity|core-model-root-loans|qwen-actual-published-root-retirement|qwen-actual-parent-retained-construction)$' --output-on-failure", "exit_code": 0, "passed": 6},
+    {"command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R '^(core-model-open-order|core-model-open-lifetime|core-model-file-identity|core-model-root-loans|qwen-actual-published-root-retirement|qwen-actual-parent-retained-construction)$' --output-on-failure", "exit_code": 0, "passed": 6},
+    {"command": "GPU-masked selected and format-only bench/server --build-info", "exit_code": 0, "results": 4, "paired_build_ids": ["qwen-e07-v3-selected", "qwen-e07-v3-format"]},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "linked_binary_sha256": {
+    "selected_bench": "d9f7674e39332b1fed5f9d61aeb564a1ba081022642b7149cb95c38471d31cdc",
+    "selected_server": "5268680c26a43ad4e11145bb453e4560e589d56948a5cdc152f14e24f4c153d9",
+    "format_bench": "2cf3c875e8a88dec3cc1d07c247c2860d055762717965424d90ea1364f76cd52",
+    "format_server": "f4c336286e8db5b27ae744fa0cb394da7a8d2dfedb77f811727fdcd29e8a0e2a"
+  },
+  "behavior": "The integrated C17 host fixture fails at each model-open stage and verifies the first failure, pre-publication absence of a model loan, post-publication abort and checked close, file identity and successful seal/complete. Existing retained-source construction and retirement fixtures also pass.",
+  "limits": ["The stage-failure matrix is a host fixture, not a device-fault or original-weight test", "Broader repeated/failed close and retry policy remains E08.2", "Provider Model retirement and original-model evidence remain E08.V/E11", "No PP/TG claim"],
+  "parent_gate_complete": false,
+  "next_block": "E08.2"
+}

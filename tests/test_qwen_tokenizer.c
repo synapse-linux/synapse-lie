@@ -25,6 +25,17 @@ int main(int argc, char **argv) {
     CHECK(n==3 && ids[0]==-99);
     CHECK(lie_qwen_tokenize(t,"abc<|im_start|>abc",18,1,ids,32,&n,&e)==LIE_OK);
     CHECK(n==3 && ids[0]==257 && ids[1]==258 && ids[2]==257);
+    int32_t *owned=NULL;size_t owned_count=99;
+    CHECK(lie_qwen_tokenize_alloc(t,"abc<|im_start|>abc",18,1,&owned,&owned_count,&e)==LIE_OK);
+    CHECK(owned && owned_count==3 && owned[0]==257 && owned[1]==258 && owned[2]==257);
+    CHECK(lie_qwen_tokenize_alloc(t,"abc",3,1,&owned,&owned_count,&e)==LIE_INVALID);
+    CHECK(owned && owned_count==0);
+    lie_qwen_token_ids_free(&owned);lie_qwen_token_ids_free(&owned);
+    CHECK(!owned);
+    CHECK(lie_qwen_tokenize_alloc(t,NULL,0,1,&owned,&owned_count,&e)==LIE_OK);
+    CHECK(!owned && owned_count==0);
+    CHECK(lie_qwen_tokenize_alloc(t,"",32*1024*1024+1,1,&owned,&owned_count,&e)==LIE_RESOURCE_LIMIT);
+    CHECK(!owned && owned_count==0);
     CHECK(lie_qwen_tokenize(t,"<think><|foo|>",14,1,ids,32,&n,&e)==LIE_OK);
     CHECK(n==2 && ids[0]==259 && ids[1]==260);
     CHECK(lie_qwen_tokenize(t,"abc<|im_start|>abc",18,0,ids,32,&n,&e)==LIE_OK);
@@ -52,6 +63,8 @@ int main(int argc, char **argv) {
     CHECK(n==9 && !memcmp(text,"plain🙂",9));
     CHECK(lie_qwen_token_text(t,-1,text,sizeof(text),&n,&e)==LIE_INVALID && n==0);
     CHECK(lie_qwen_token_is_stop(t,259)); /* Metadata EOS overrides im_end. */
+    CHECK(lie_qwen_tokenizer_eos_id(t)==259);
+    CHECK(lie_qwen_tokenizer_eos_id(NULL)==-1);
     CHECK(lie_qwen_token_is_stop(t,264)); /* endoftext remains a stop token. */
     CHECK(!lie_qwen_token_is_stop(t,263));
     CHECK(!lie_qwen_token_is_stop(t,-1));

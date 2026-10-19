@@ -2,6 +2,7 @@
 #define _GNU_SOURCE
 #define _FILE_OFFSET_BITS 64
 #include "lie/gguf_source.h"
+#include "lie/file_mapping.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
@@ -23,6 +24,8 @@ typedef struct {
     uint32_t type, element_type;
 } metadata;
 struct lie_gguf_catalog {
+    lie_file_mapping *storage;
+    bool closing;
     lie_gguf_info info;
     unsigned char *header;
     size_t capacity;
@@ -262,15 +265,17 @@ static lie_status parse(reader *r) {
     free(ordered);
     return status;
 }
+lie_status lie_gguf_catalog_close_checked(lie_gguf_catalog **p,lie_error *e) {
+    if(!p||!*p)return LIE_OK;
+    lie_gguf_catalog *c=*p;c->closing=true;
+    lie_status status=lie_file_mapping_close(&c->storage,e);
+    if(status!=LIE_OK)return status;
+    c->fd=-1;
+    free(c->tensors);free(c->meta);free(c->header);free(c);*p=NULL;
+    return LIE_OK;
+}
 void lie_gguf_catalog_close(lie_gguf_catalog **p) {
-    if (!p || !*p) return;
-    lie_gguf_catalog *c = *p;
-    *p = NULL;
-    if (c->fd >= 0) close(c->fd);
-    free(c->tensors);
-    free(c->meta);
-    free(c->header);
-    free(c);
+    if(lie_gguf_catalog_close_checked(p,NULL)!=LIE_OK)abort();
 }
 static int same_stat(const struct stat *a, const struct stat *b) {
     return a->st_dev == b->st_dev && a->st_ino == b->st_ino && a->st_size == b->st_size &&
@@ -279,33 +284,42 @@ static int same_stat(const struct stat *a, const struct stat *b) {
         a->st_atim.tv_sec == b->st_atim.tv_sec && a->st_atim.tv_nsec == b->st_atim.tv_nsec;
 }
 lie_status lie_gguf_catalog_check_identity(const lie_gguf_catalog *c, lie_error *error) {
-    if (!c || c->fd < 0) return fail(error, LIE_UNSUPPORTED, "Catalog has no file identity");
+    if (!c || c->closing || c->fd < 0) return fail(error, LIE_UNSUPPORTED, "Catalog has no file identity");
     struct stat now;
     if (fstat(c->fd, &now) || !same_stat(&c->identity, &now))
         return fail(error, LIE_INVALID, "GGUF file identity changed");
     return LIE_OK;
 }
+static void cleanup_error(lie_error *error,const lie_error *original,const lie_error *cleanup) {
+    if(error)snprintf(error->message,sizeof(error->message),"%.115s; cleanup: %.115s",
+        original->message,cleanup->message);
+}
+static lie_status discard_catalog(lie_gguf_catalog **out,lie_status cause,lie_error *error) {
+    lie_error original={{0}},cleanup={{0}};if(error)original=*error;
+    if(lie_gguf_catalog_close_checked(out,&cleanup)!=LIE_OK)cleanup_error(error,&original,&cleanup);
+    return cause;
+}
 lie_status lie_gguf_catalog_open(const char *path, lie_gguf_catalog **out, lie_error *error) {
     if (!out) return fail(error, LIE_INVALID, "Missing GGUF output");
     *out = NULL;
     if (!path) return fail(error, LIE_INVALID, "Missing GGUF path");
-    int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NOATIME | O_NONBLOCK);
-    if (fd < 0) return fail(error, LIE_INVALID, "Cannot open GGUF read-only: %s", strerror(errno));
+    lie_gguf_catalog *c=calloc(1,sizeof(*c));
+    if(!c)return fail(error,LIE_RESOURCE_LIMIT,"Cannot allocate GGUF catalog");
+    c->fd=-1;*out=c;
+    lie_status opened=lie_file_mapping_open(path,O_RDONLY|O_CLOEXEC|O_NOFOLLOW|O_NOATIME|O_NONBLOCK,&c->storage,error);
+    if(opened!=LIE_OK)return discard_catalog(out,opened,error);
+    c->fd=lie_file_mapping_descriptor(c->storage);
     struct stat identity;
-    if (fstat(fd, &identity) || !S_ISREG(identity.st_mode) || identity.st_size < 24) {
-        close(fd);
-        return fail(error, LIE_INVALID, "Expected a regular GGUF file");
+    if(fstat(c->fd,&identity)||!S_ISREG(identity.st_mode)||identity.st_size<24) {
+        fail(error,LIE_INVALID,"Expected a regular GGUF file");
+        return discard_catalog(out,LIE_INVALID,error);
     }
-    lie_gguf_catalog *c = calloc(1, sizeof(*c));
-    if (!c) { close(fd); return fail(error, LIE_RESOURCE_LIMIT, "Cannot allocate GGUF catalog"); }
-    c->fd = fd;
     c->identity = identity;
     c->info.file_bytes = (uint64_t)identity.st_size;
     reader r = {.catalog=c, .error=error};
     lie_status status = parse(&r);
     if (status == LIE_OK) status = lie_gguf_catalog_check_identity(c, error);
-    if (status != LIE_OK) lie_gguf_catalog_close(&c);
-    *out = c;
+    if(status!=LIE_OK)return discard_catalog(out,status,error);
     return status;
 }
 lie_status lie_gguf_catalog_parse(const void *data, size_t bytes, uint64_t file_bytes,
@@ -378,6 +392,8 @@ int lie_gguf_string_equal(const lie_gguf_value *v, const char *s) {
 }
 
 struct lie_gguf_payload {
+    lie_file_mapping *storage;
+    bool closing;
     void *data;
     size_t bytes;
     uint64_t data_offset;
@@ -386,18 +402,27 @@ struct lie_gguf_payload {
     int fd;
     struct stat identity;
 };
+lie_status lie_gguf_payload_close_checked(lie_gguf_payload **ptr,lie_error *e) {
+    if(!ptr||!*ptr)return LIE_OK;
+    lie_gguf_payload *p=*ptr;p->closing=true;
+    lie_status status=lie_file_mapping_close(&p->storage,e);
+    if(status!=LIE_OK)return status;
+    p->fd=-1;p->data=NULL;
+    free(p->tensors);free(p);*ptr=NULL;return LIE_OK;
+}
 void lie_gguf_payload_close(lie_gguf_payload **ptr) {
-    if (!ptr || !*ptr) return;
-    lie_gguf_payload *p=*ptr; *ptr=NULL;
-    if (p->data && p->data!=MAP_FAILED) munmap(p->data,p->bytes);
-    if (p->fd>=0) close(p->fd);
-    free(p->tensors); free(p);
+    if(lie_gguf_payload_close_checked(ptr,NULL)!=LIE_OK)abort();
 }
 lie_status lie_gguf_payload_check_identity(const lie_gguf_payload *p,lie_error *e) {
-    if (!p || p->fd<0) return fail(e,LIE_INVALID,"Missing GGUF weight mapping");
+    if (!p || p->closing || p->fd<0) return fail(e,LIE_INVALID,"Missing GGUF weight mapping");
     struct stat now;
     if (fstat(p->fd,&now) || !same_stat(&p->identity,&now)) return fail(e,LIE_INVALID,"GGUF mapped file identity changed");
     return LIE_OK;
+}
+static lie_status discard_payload(lie_gguf_payload **out,lie_status cause,lie_error *error) {
+    lie_error original={{0}},cleanup={{0}};if(error)original=*error;
+    if(lie_gguf_payload_close_checked(out,&cleanup)!=LIE_OK)cleanup_error(error,&original,&cleanup);
+    return cause;
 }
 lie_status lie_gguf_payload_open(const lie_gguf_catalog *c,lie_gguf_payload **out,lie_error *e) {
     if (!out) return fail(e,LIE_INVALID,"Missing GGUF mapping output");
@@ -407,27 +432,31 @@ lie_status lie_gguf_payload_open(const lie_gguf_catalog *c,lie_gguf_payload **ou
     if(c->info.file_bytes>SIZE_MAX) return fail(e,LIE_RESOURCE_LIMIT,"GGUF mapping exceeds address space");
     lie_gguf_payload *p=calloc(1,sizeof(*p));
     if (!p) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GGUF mapping");
+    *out=p;
     p->fd=-1;p->bytes=(size_t)c->info.file_bytes;p->identity=c->identity;
     p->data_offset=c->info.data_offset;p->tensor_count=c->info.tensor_count;
     p->tensors=malloc((size_t)p->tensor_count*sizeof(*p->tensors));
-    if(!p->tensors) { lie_gguf_payload_close(&p); return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate mapped tensor index"); }
+    if(!p->tensors) {
+        fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate mapped tensor index");
+        return discard_payload(out,LIE_RESOURCE_LIMIT,e);
+    }
     memcpy(p->tensors,c->tensors,(size_t)p->tensor_count*sizeof(*p->tensors));
-    p->fd=fcntl(c->fd,F_DUPFD_CLOEXEC,0);
-    if(p->fd<0) { lie_gguf_payload_close(&p); return fail(e,LIE_RESOURCE_LIMIT,"Cannot duplicate read-only GGUF descriptor"); }
-    p->data=mmap(NULL,p->bytes,PROT_READ,MAP_PRIVATE,p->fd,0);
-    if(p->data==MAP_FAILED) { lie_gguf_payload_close(&p); return fail(e,LIE_RESOURCE_LIMIT,"Cannot map original GGUF weights"); }
+    s=lie_file_mapping_duplicate(c->fd,&p->storage,e);if(s!=LIE_OK)return discard_payload(out,s,e);
+    p->fd=lie_file_mapping_descriptor(p->storage);
+    s=lie_file_mapping_map(p->storage,p->bytes,false,e);if(s!=LIE_OK)return discard_payload(out,s,e);
+    p->data=(void*)lie_file_mapping_data(p->storage,NULL);
     s=lie_gguf_payload_check_identity(p,e);
-    if(s!=LIE_OK) lie_gguf_payload_close(&p);
-    *out=p;return s;
+    if(s!=LIE_OK)return discard_payload(out,s,e);
+    return s;
 }
 const void *lie_gguf_payload_data(const lie_gguf_payload *p,size_t *bytes) {
-    if(bytes) *bytes=p?p->bytes:0;
-    return p?p->data:NULL;
+    if(bytes) *bytes=p&&!p->closing?p->bytes:0;
+    return p&&!p->closing?p->data:NULL;
 }
 lie_status lie_gguf_payload_tensor(const lie_gguf_payload *p,const char *name,const void **data,size_t *bytes,lie_error *e) {
     if(data) *data=NULL;
     if(bytes) *bytes=0;
-    if(!p || !name || !data || !bytes) return fail(e,LIE_INVALID,"Invalid mapped tensor arguments");
+    if(!p || p->closing || !p->data || !name || !data || !bytes) return fail(e,LIE_INVALID,"Invalid mapped tensor arguments");
     uint32_t lo=0,hi=p->tensor_count;
     while(lo<hi) {
         uint32_t mid=lo+(hi-lo)/2;const lie_gguf_tensor *t=p->tensors+mid;
@@ -709,47 +738,6 @@ static uint32_t metadata_u32_raw(const lie_gguf_file *f, size_t index,
     return 1;
 }
 
-lie_status lie_gguf_type_geometry(uint32_t type, uint32_t *elements,
-                                  uint32_t *bytes, lie_error *e) {
-    if (!elements || !bytes) return error(e, LIE_INVALID, "Missing GGUF block geometry destination");
-    uint32_t block = 0, size = 0;
-    switch (type) {
-        case LIE_GGUF_F32: block=1; size=4; break;
-        case LIE_GGUF_F16: case LIE_GGUF_BF16: block=1; size=2; break;
-        case LIE_GGUF_Q4_0: block=32; size=18; break;
-        case LIE_GGUF_Q4_1: block=32; size=20; break;
-        case LIE_GGUF_Q5_0: block=32; size=22; break;
-        case LIE_GGUF_Q5_1: block=32; size=24; break;
-        case LIE_GGUF_Q8_0: block=32; size=34; break;
-        case LIE_GGUF_Q8_1: block=32; size=36; break;
-        case LIE_GGUF_Q2_K: block=256; size=84; break;
-        case LIE_GGUF_Q3_K: block=256; size=110; break;
-        case LIE_GGUF_Q4_K: block=256; size=144; break;
-        case LIE_GGUF_Q5_K: block=256; size=176; break;
-        case LIE_GGUF_Q6_K: block=256; size=210; break;
-        case LIE_GGUF_Q8_K: block=256; size=292; break;
-        case LIE_GGUF_IQ2_XXS: block=256; size=66; break;
-        case LIE_GGUF_IQ2_XS: block=256; size=74; break;
-        case LIE_GGUF_IQ3_XXS: block=256; size=98; break;
-        case LIE_GGUF_IQ1_S: block=256; size=50; break;
-        case LIE_GGUF_IQ4_NL: block=32; size=18; break;
-        case LIE_GGUF_IQ3_S: block=256; size=110; break;
-        case LIE_GGUF_IQ2_S: block=256; size=82; break;
-        case LIE_GGUF_IQ4_XS: block=256; size=136; break;
-        case LIE_GGUF_I8: block=1; size=1; break;
-        case LIE_GGUF_I16: block=1; size=2; break;
-        case LIE_GGUF_I32: block=1; size=4; break;
-        case LIE_GGUF_I64: case LIE_GGUF_F64: block=1; size=8; break;
-        case LIE_GGUF_IQ1_M: block=256; size=56; break;
-        case LIE_GGUF_TQ1_0: block=256; size=54; break;
-        case LIE_GGUF_TQ2_0: block=256; size=66; break;
-        case LIE_GGUF_MXFP4: block=32; size=17; break;
-        default: return error(e, LIE_UNSUPPORTED, "Unsupported GGUF tensor encoding");
-    }
-    *elements = block;
-    *bytes = size;
-    return LIE_OK;
-}
 
 static int compare_tensor_offset(const void *a, const void *b) {
     const gguf_tensor *const *x = a, *const *y = b;

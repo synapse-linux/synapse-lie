@@ -16,22 +16,22 @@ extern "C" lie_status lie_glm53_gpu_view(lie_glm53_gpu *g,lie_glm53_gpu_buffer *
     *out=nullptr; lie_status s=owned(g,e); if (s!=LIE_OK) return s;
     if (!base || base->owner!=g || !bytes || offset>base->bytes || bytes>base->bytes-offset)
         return fail(e,LIE_INVALID,"Invalid GPU view range");
-    auto *b=static_cast<lie_glm53_gpu_buffer *>(std::calloc(1,sizeof(lie_glm53_gpu_buffer)));
+    auto *b=lie_glm53_gpu_buffer_new(g);
     if (!b) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GPU view");
     b->owner=g; b->kind=2; b->bytes=bytes; b->readonly=base->readonly;
     b->data=reinterpret_cast<float *>(reinterpret_cast<char *>(base->data)+offset);
-    b->next=g->buffers; g->buffers=b; *out=b; return LIE_OK;
+    lie_glm53_gpu_buffer_link(&g->buffer_registry,b); *out=b; return LIE_OK;
 }
 extern "C" lie_status lie_glm53_gpu_register(lie_glm53_gpu *g,const void *host,size_t bytes,lie_glm53_gpu_buffer **out,lie_error *e) {
     if (!out) return fail(e,LIE_INVALID,"Missing registered GPU output");
     *out=nullptr; lie_status s=owned(g,e); if (s!=LIE_OK) return s;
     if (!host || !bytes || bytes>UINT64_C(137438953472)) return fail(e,LIE_RESOURCE_LIMIT,"Invalid registered weight mapping size");
-    auto *b=static_cast<lie_glm53_gpu_buffer *>(std::calloc(1,sizeof(lie_glm53_gpu_buffer)));
+    auto *b=lie_glm53_gpu_buffer_new(g);
     if (!b) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate registered GPU handle");
     hipError_t rc=hipHostRegister(const_cast<void *>(host),bytes,hipHostRegisterMapped);
-    if (rc!=hipSuccess) { std::free(b); return checked(g,rc,e); }
+    if (rc!=hipSuccess) { lie_glm53_gpu_buffer_discard(b); return checked(g,rc,e); }
     b->kind=1; b->host=host; b->owner=g; b->bytes=bytes; b->readonly=true;
-    b->next=g->buffers; g->buffers=b;
+    lie_glm53_gpu_buffer_link(&g->buffer_registry,b);
     rc=hipHostGetDevicePointer(reinterpret_cast<void **>(&b->data),const_cast<void *>(host),0);
     s=checked(g,rc,e); if (s==LIE_OK) *out=b; return s;
 }

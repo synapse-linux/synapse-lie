@@ -96,9 +96,9 @@ static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
     uint32_t tokens,int routed,const lie_glm53_gpu_routes_ticket *ticket,lie_error *e) {
     const lie_gguf_tensor *t[2]={lie_glm53_weight(s->model,layer,a),lie_glm53_weight(s->model,layer,b)};
     buffer *out[2]={out_a,out_b};const lie_glm53_role role[2]={a,b};
-    if(!routed && t[0] && t[1] && t[0]->type==8 && t[1]->type==8 &&
-       t[0]->rank==2 && t[1]->rank==2 && t[0]->ne[0]==t[1]->ne[0] &&
-       t[0]->ne[1]==t[1]->ne[1]) {
+    const lie_glm53_batch_matrix_pair_route pair_route=
+        lie_glm53_batch_matrix_pair_route_make(t[0],t[1],routed!=0);
+    if(pair_route==GLM53_BATCH_PAIR_Q8_DENSE) {
         lie_glm53_dense_plan p;
         lie_status status=lie_glm53_dense_plan_make((uint32_t)t[0]->ne[0],
             (uint32_t)t[0]->ne[1],tokens,&p,e);
@@ -135,13 +135,11 @@ static lie_status batch_matrix_pair(lie_glm53_session *s,unsigned layer,
 static lie_status batch_heads(lie_glm53_session *s,unsigned layer,lie_glm53_role role,
     buffer *out,const buffer *x,uint32_t n,lie_error *e) {
     const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,role);
-    uint32_t k=role==LIE_GLM53_ATTN_K_B?256:512;
-    uint32_t m=role==LIE_GLM53_ATTN_K_B?512:256;
-    if((role!=LIE_GLM53_ATTN_K_B && role!=LIE_GLM53_ATTN_V_B) ||
-       !t || t->type!=8 || t->rank!=3 || t->ne[0]!=k || t->ne[1]!=m || t->ne[2]!=64)
+    lie_glm53_heads_binding binding;
+    if(!lie_glm53_heads_binding_make(role,t,&binding))
         return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash per-head matrix binding");
     lie_glm53_mmq_heads_plan p;
-    lie_status status=lie_glm53_mmq_heads_make(t->type,k,m,64,n,0,&p,e);
+    lie_status status=lie_glm53_mmq_heads_make(t->type,binding.k,binding.m,64,n,0,&p,e);
     if(status!=LIE_OK)return status;
     if(p.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
         return fail(e,LIE_RESOURCE_LIMIT,"Flash per-head matrix scratch exceeds plan");
@@ -192,35 +190,34 @@ lie_status lie_glm53_session_mtp_prime_batch(lie_glm53_session *s,uint32_t posit
 static lie_status batch_hc_pre(lie_glm53_session *s,unsigned layer,
     buffer *residual,int ffn,uint32_t n,lie_error *e) {
     buffer **b=s->batch;
+    const lie_glm53_hc_plan plan=lie_glm53_hc_plan_make(
+        (lie_glm53_hc_request){.ffn=ffn!=0,.tokens=n,
+            .fused_prefill=LIE_GLM53_HC_FUSED_PREFILL});
 #if LIE_GLM53_HC_FUSED_PREFILL
-    lie_status launched=lie_glm53_gpu_hc_fused_prefill(s->gpu,b[GB_NORM],b[GB_SPLIT],b[GB_SCRATCH],
-        residual,s->weights[layer][ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN],
-        s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
-        s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],
-        s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],n,e);
-    return observed_matrix(s,ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,
-        GLM53_LAUNCH_HC_FUSED_PREFILL,launched);
-#else
-    BD(lie_glm53_gpu_rms_batch(s->gpu,b[GB_FLAT],residual,NULL,16384,n,e));
-    BD(BM(ffn?LIE_GLM53_HC_FFN_FN:LIE_GLM53_HC_ATTN_FN,GB_MIX,GB_FLAT));
-    BD(lie_glm53_gpu_hc_pre_batch(s->gpu,b[GB_COLLAPSED],b[GB_SPLIT],b[GB_MIX],residual,
-        s->weights[layer][ffn?LIE_GLM53_HC_FFN_SCALE:LIE_GLM53_HC_ATTN_SCALE],
-        s->weights[layer][ffn?LIE_GLM53_HC_FFN_BASE:LIE_GLM53_HC_ATTN_BASE],n,e));
-    return lie_glm53_gpu_rms_batch(s->gpu,b[GB_NORM],b[GB_COLLAPSED],
-        s->weights[layer][ffn?LIE_GLM53_FFN_NORM:LIE_GLM53_ATTN_NORM],4096,n,e);
+    if(plan.mode==GLM53_HC_FUSED_PREFILL) {
+        lie_status launched=lie_glm53_gpu_hc_fused_prefill(s->gpu,b[GB_NORM],b[GB_SPLIT],b[GB_SCRATCH],
+            residual,s->weights[layer][plan.fn],s->weights[layer][plan.scale],
+            s->weights[layer][plan.base],s->weights[layer][plan.norm],n,e);
+        return observed_matrix(s,plan.fn,GLM53_LAUNCH_HC_FUSED_PREFILL,launched);
+    }
 #endif
+    BD(lie_glm53_gpu_rms_batch(s->gpu,b[GB_FLAT],residual,NULL,16384,n,e));
+    BD(BM(plan.fn,GB_MIX,GB_FLAT));
+    BD(lie_glm53_gpu_hc_pre_batch(s->gpu,b[GB_COLLAPSED],b[GB_SPLIT],b[GB_MIX],residual,
+        s->weights[layer][plan.scale],s->weights[layer][plan.base],n,e));
+    return lie_glm53_gpu_rms_batch(s->gpu,b[GB_NORM],b[GB_COLLAPSED],
+        s->weights[layer][plan.norm],4096,n,e);
 }
 #if LIE_GLM53_KDA_QKV_F16
 static lie_status batch_kda_qkv_half(lie_glm53_session *s,unsigned layer,
     uint32_t n,lie_error *e) {
     const lie_glm53_role roles[3]={LIE_GLM53_KDA_Q,LIE_GLM53_KDA_K,
         LIE_GLM53_KDA_V};
-    for(unsigned i=0;i<3;++i) {
-        const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
-        if(!t || t->type!=(i==2?8u:12u) || t->rank!=2 || t->ne[0]!=4096 ||
-           t->ne[1]!=8192)
-            return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash KDA QKV binding");
-    }
+    if(!lie_glm53_kda_qkv_half_binding_matches(
+        lie_glm53_weight(s->model,layer,roles[0]),
+        lie_glm53_weight(s->model,layer,roles[1]),
+        lie_glm53_weight(s->model,layer,roles[2])))
+        return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash KDA QKV binding");
     lie_glm53_mmq_projection qk[2];
     for(unsigned i=0;i<2;++i) {
         lie_status status=lie_glm53_mmq_plan_make(12,4096,8192,n,1,1,0,0,
@@ -252,9 +249,12 @@ static lie_status batch_kda_qkv_half(lie_glm53_session *s,unsigned layer,
 static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
     int capture_state_history,lie_error *e) {
     buffer **b=s->batch;
+#if LIE_GLM53_KDA_QKV_F16 || LIE_GLM53_KYOJIN_KDA
+    const lie_glm53_kda_prefill_route route=lie_glm53_kda_prefill_route_make(
+        n,LIE_GLM53_KDA_QKV_F16,LIE_GLM53_KYOJIN_KDA);
+#endif
 #if LIE_GLM53_KDA_QKV_F16
-    const int half_qkv=n>=512;
-    if(half_qkv) {
+    if(route.half_qkv) {
         BD(batch_kda_qkv_half(s,layer,n,e));
     } else
 #endif
@@ -272,7 +272,7 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
         s->weights[layer][LIE_GLM53_KDA_V_CONV],s->weights[layer][LIE_GLM53_KDA_A_LOG],
         s->weights[layer][LIE_GLM53_KDA_DT_BIAS],s->weights[layer][LIE_GLM53_KDA_O_NORM]};
 #if LIE_GLM53_KYOJIN_KDA
-    if(n>=512) {
+    if(route.chunk) {
         lie_glm53_kda_chunk_plan plan;
         BD(lie_glm53_kda_chunk_make(64,n,&plan,e));
         if(plan.workspace_bytes>s->batch_plan.bytes[GB_EXPERT])
@@ -282,8 +282,7 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
          * KDA state/history publication and the subsequent FFN reuse. */
 #if LIE_GLM53_KDA_PACK_OUTPUT
         const lie_gguf_tensor *output=lie_glm53_weight(s->model,layer,LIE_GLM53_KDA_OUTPUT);
-        if(!output || output->type!=8 || output->rank!=2 ||
-           output->ne[0]!=8192 || output->ne[1]!=4096)
+        if(!lie_glm53_kda_packed_output_binding_matches(output))
             return fail(e,LIE_BACKEND_FAILED,"Unexpected packed Flash KDA output projection");
         lie_glm53_dense_plan dense;
         BD(lie_glm53_dense_plan_make(8192,4096,n,&dense,e));
@@ -291,7 +290,7 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
            dense.scratch_bytes>s->batch_plan.bytes[GB_SCRATCH])
             return fail(e,LIE_RESOURCE_LIMIT,"Packed Flash KDA output exceeds plan");
 #if LIE_GLM53_KDA_QKV_F16
-        if(half_qkv)
+        if(route.half_qkv)
             BD(lie_glm53_gpu_kda_chunk_packed_half(s->gpu,inputs,b[GB_EXPERT],
                 b[GB_SCRATCH],64,n,e));
         else
@@ -304,7 +303,7 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
             &group,e);
 #else
 #if LIE_GLM53_KDA_QKV_F16
-        if(half_qkv)
+        if(route.half_qkv)
             BD(lie_glm53_gpu_kda_chunk_half(s->gpu,inputs,b[GB_EXPERT],64,n,e));
         else
 #endif
@@ -320,6 +319,9 @@ static lie_status batch_kda(lie_glm53_session *s,unsigned layer,uint32_t n,
 static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
     uint32_t position,uint32_t n,int capture_state_history,lie_error *e) {
     buffer **b=s->batch;
+    const lie_glm53_dsa_route route=lie_glm53_dsa_route_make(
+        (lie_glm53_dsa_request){.position=position,.tokens=n,
+            .capture_state_history=capture_state_history!=0});
     BD(BM(LIE_GLM53_ATTN_Q_A,GB_Q_RANK,GB_NORM));
     BD(lie_glm53_gpu_rms_batch(s->gpu,b[GB_Q_NORM],b[GB_Q_RANK],
         s->weights[layer][LIE_GLM53_ATTN_Q_A_NORM],1536,n,e));
@@ -329,16 +331,16 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
         s->weights[layer][LIE_GLM53_ATTN_KV_A_NORM],512,n,e));
     BD(BM(LIE_GLM53_INDEXER_ATTN_K,GB_INDEX_RAW,GB_NORM));
     BD(BM(LIE_GLM53_INDEXER_POOL_GATE,GB_INDEX_GATE,GB_NORM));
-    if(position+n>2048) {
+    if(route.project_index) {
         BD(BM(LIE_GLM53_INDEXER_ATTN_Q_B,GB_INDEX_Q,GB_Q_NORM));
         BD(BM(LIE_GLM53_INDEXER_PROJ,GB_INDEX_WEIGHTS,GB_NORM));
     }
-    if(lie_glm53_mha_eligible(position,n)) {
+    if(route.attention==GLM53_DSA_DENSE_MHA) {
         const lie_glm53_role roles[]={LIE_GLM53_ATTN_K_B,LIE_GLM53_ATTN_V_B};
         for(unsigned i=0;i<2;++i) {
             const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
-            if(!t || t->type!=8 || t->rank!=3 || t->ne[2]!=64 ||
-               t->ne[0]!=(i?512u:256u) || t->ne[1]!=(i?256u:512u))
+            lie_glm53_heads_binding binding;
+            if(!lie_glm53_heads_binding_make(roles[i],t,&binding))
                 return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash dense attention Q8 binding");
         }
         BD(lie_glm53_gpu_dsa_mha_batch(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
@@ -348,7 +350,7 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
             s->weights[layer][roles[1]],position,n,s->context,e));
     } else {
         BD(batch_heads(s,layer,LIE_GLM53_ATTN_K_B,b[GB_Q_LOW],b[GB_DSA_Q],n,e));
-        if(capture_state_history && n>=2 && position+n>2048) {
+        if(route.attention==GLM53_DSA_VERIFY) {
             BD(lie_glm53_gpu_dsa_verify_batch(s->gpu,b,s->latent[layer],s->pool[layer],
                 s->tail[layer],s->mtp_history_tail_store[layer],
                 s->weights[layer][LIE_GLM53_INDEXER_K_NORM],
@@ -360,7 +362,7 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
             lie_glm53_gpu_buffer *,
             const lie_glm53_gpu_buffer *,const lie_glm53_gpu_buffer *,
             const lie_glm53_gpu_buffer *,uint32_t,uint32_t,uint32_t,lie_error *)=
-            lie_glm53_latent_prefill_eligible(position,n)?
+            route.attention==GLM53_DSA_SPARSE?
                 lie_glm53_gpu_dsa_sparse_batch:lie_glm53_gpu_dsa_batch;
         BD(attention(s->gpu,b,s->latent[layer],s->pool[layer],s->tail[layer],
             capture_state_history?s->mtp_history_tail_store[layer]:NULL,
@@ -368,7 +370,7 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
             s->weights[layer][LIE_GLM53_INDEXER_POOL_APE],position,n,s->context,e));
         }
 #if LIE_GLM53_INDEX_CANDIDATE_DIAG
-        if(lie_glm53_latent_prefill_eligible(position,n)) {
+        if(route.diagnostic_sparse) {
             uint32_t counts[4096];uint64_t passing=0,live=0;
             uint32_t low=UINT32_MAX,high=0,neg_inf_cut=0,all_passing=0;
             BD(lie_glm53_gpu_read(s->gpu,b[GB_HEADS],counts,(size_t)n*sizeof(*counts),e));
@@ -395,7 +397,9 @@ static lie_status batch_dsa(lie_glm53_session *s,unsigned layer,
 }
 static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_error *e) {
     buffer **b=s->batch;
-    if(layer<3) {
+    const lie_glm53_ffn_mode mode=lie_glm53_ffn_route_make(
+        (lie_glm53_ffn_request){.layer=layer,.batch=true});
+    if(mode==GLM53_FFN_DENSE) {
         BD(batch_matrix_pair(s,layer,LIE_GLM53_FFN_GATE,LIE_GLM53_FFN_UP,
             b[GB_FF_GATE],b[GB_FF_UP],b[GB_NORM],n,0,NULL,e));
         BD(lie_glm53_gpu_swiglu_batch(s->gpu,b[GB_FF_MID],b[GB_FF_GATE],b[GB_FF_UP],n*12288,e));
@@ -414,8 +418,7 @@ static lie_status batch_ffn(lie_glm53_session *s,unsigned layer,uint32_t n,lie_e
         LIE_GLM53_FFN_DOWN_EXPS};
     for(unsigned i=0;i<3;++i) {
         const lie_gguf_tensor *t=lie_glm53_weight(s->model,layer,roles[i]);
-        if(!t || t->type!=(i==2?10u:16u) || t->rank!=3 || t->ne[2]!=288 ||
-           t->ne[0]!=(i==2?2048u:4096u) || t->ne[1]!=(i==2?4096u:2048u))
+        if(!lie_glm53_compact_expert_binding_matches(roles[i],t))
             return fail(e,LIE_BACKEND_FAILED,"Unexpected Flash compact expert binding");
     }
     lie_glm53_routed_plan p;
@@ -503,13 +506,17 @@ lie_status lie_glm53_session_prefill_batch(lie_glm53_session *s,const int32_t *t
                 batch_kda(s,layer,n,capture_state_history,e);
             int fused_attention_ffn=0;
 #if LIE_GLM53_HC_APPLY_FUSED_PREFILL
-            if(status==LIE_OK && n>=257) {
+            const lie_glm53_hc_plan ffn_hc=lie_glm53_hc_plan_make(
+                (lie_glm53_hc_request){.ffn=true,.tokens=n,
+                    .fused_prefill=LIE_GLM53_HC_FUSED_PREFILL,
+                    .apply_fused_prefill=LIE_GLM53_HC_APPLY_FUSED_PREFILL});
+            if(status==LIE_OK && ffn_hc.apply_fused_prefill) {
                 status=lie_glm53_gpu_hc_apply_fused_prefill(s->gpu,b[GB_NORM],b[GB_SPLIT],
                     b[GB_HC0],b[GB_ATTN],
-                    s->weights[layer][LIE_GLM53_HC_FFN_FN],
-                    s->weights[layer][LIE_GLM53_HC_FFN_SCALE],
-                    s->weights[layer][LIE_GLM53_HC_FFN_BASE],
-                    s->weights[layer][LIE_GLM53_FFN_NORM],n,e);
+                    s->weights[layer][ffn_hc.fn],
+                    s->weights[layer][ffn_hc.scale],
+                    s->weights[layer][ffn_hc.base],
+                    s->weights[layer][ffn_hc.norm],n,e);
                 fused_attention_ffn=status==LIE_OK;
             }
 #endif

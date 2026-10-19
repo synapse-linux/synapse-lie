@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected published Qwen Session holder owned by a C17 resource slot",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "adapter": {
+    "path": "adapters/gufo.cpp",
+    "sha256": "9a0fd59fbabec8129866213313c16cac129df891f9547450c20cfb3d538b0f9e"
+  },
+  "provider": {
+    "label": "ref-e-adapter-session-slot-r150-20261017",
+    "evidence": "evidence/ref-e-adapter-session-slot-r150-20261017/result.json",
+    "result": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "gpu_execution": false
+  },
+  "linked_product": {
+    "build": "build/ref-e-adapter-session-slot-product-r150-20261017",
+    "bench_sha256": "7887e2987facb1dca3d1aca228e2ea0b2c7b00f5aa25f0020f786b7616265ea5",
+    "server_sha256": "0a58907515e6c5d1ff0a5dbfaa65ef9006070427e5348c9090061edb26209092"
+  },
+  "checks": [
+    {"name": "pinned provider HIP libraries with GPU masked", "exit_code": 0},
+    {"name": "linked optimized bench/server and actual-source fixtures", "exit_code": 0},
+    {"name": "linked-product actual-source construction and retirement CTest (2/2)", "exit_code": 0},
+    {"name": "normal host model-root, resource-slot and actual-source CTest (4/4)", "exit_code": 0},
+    {"name": "same host tests under ASan/UBSan with ASAN_OPTIONS=detect_leaks=0 (4/4)", "exit_code": 0},
+    {"name": "GPU-masked bench and server --build-info", "exit_code": 0},
+    {"name": "git diff --check", "exit_code": 0}
+  ],
+  "ownership": "The selected sequence adopts an empty unique_ptr<Session> holder into a C17 resource slot before LieCreateSession. Adapter calls borrow Session*. Sequence close retires preparation, then checks and destroys the Session via the slot, then releases its C17 model-root loan. Partial publication and failed close retain the holder for retry. Format-only remains unchanged.",
+  "limits": [
+    "The provider Session class and numerical methods remain; this is holder-lifetime transfer, not full 6.2 or phase E closure.",
+    "No original-weight inference, GPU fault or performance qualification ran."
+  ]
+}

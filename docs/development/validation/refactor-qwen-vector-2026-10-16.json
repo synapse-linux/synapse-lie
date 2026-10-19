@@ -1,0 +1,314 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-qwen-vector.v1",
+  "source_parent_commit": "d9d00fb508f0bd578610cf8ddfedff7742c1b1b2",
+  "branch": "feature/core-owner-phase4-integration",
+  "status": "Q8 vector/shared Q8_1 numerical-layout-launch boundary qualified; full phase E incomplete, F deferred",
+  "roadmap_items": [
+    "0.1",
+    "0b.1",
+    "5a.2",
+    "6.2",
+    "7.1",
+    "7.2"
+  ],
+  "algorithms_changed": false,
+  "accepted_launch_geometry_changed": false,
+  "f32_prefill_attention": false,
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "source_owner": "C17 Q8_1 layout/bytes/strides/fastdiv and Q8 vector route/launch plan; private owned HIP quantizer and dense scalar/token-wave/integer-WMMA/HC bodies",
+  "transitional_owner": "Gufo Executor scratch/stream/graph/model/session and remaining MMQ routed numerical/pool ownership",
+  "contracts": [
+    "include/lie/qwen_vector.h",
+    "include/lie/hip_qwen_vector.h"
+  ],
+  "caller_map": {
+    "qfn_mmq_q8_1_bytes": "lie_qwen_q8_1_contiguous",
+    "Executor::Quantize via qfn_mmq_quantize_q8_1": "lie_hip_qwen_quantize_q8_1",
+    "routed vector quantize_row_q8_1_hip": "lie_hip_qwen_quantize_q8_1_enqueue (no HIP last-error query)",
+    "Executor::Dense(Q8Input), GatedDense via qfn_mmq_q8_0_dense_vec_preq": "lie_hip_qwen_q8_vector"
+  },
+  "invariants": [
+    "Original36-byte Q8_1 scale/sum/code layout and512-element padding",
+    "Private Q8_0 weight layout reuses owned34-byte definition",
+    "Generic row/plane/group and strided quantization preserves original integer fastdiv and float reductions",
+    "Gated widths1..8, token-wave ragged batches, small-batch integer WMMA and HC/grouped8 selection unchanged",
+    "Single-token HC multiply/add and batched input-scale FMA remain distinct",
+    "No allocation, new GPU sync, cache/slot/persistent-state or reactive scheduling changes",
+    "Generic enqueue consumes no last-error; public quantizer/vector each retain one query"
+  ],
+  "checks": [
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/host-build-r2/result.json",
+      "sha256": "e73259e30644f9ecfd290455162caf9f9e7c9aeb73102b89c2fdb8d876dcba5d"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/host-tests-r2/result.json",
+      "sha256": "eed44f6b1e9f6bc3231cca14bd81523594206fb6914d3c9a67d01240f5a4b473"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/asan-build-r2/result.json",
+      "sha256": "1ea73336c0149f86d28d21ef87bf0fa441b6f575915521468f22b3d5c3453761"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/asan-tests-r2/result.json",
+      "sha256": "e9bf17bfba35fa65d2d9d8c505a4dee0589f1d6da40a9d740cbe31a9fb90c5d0"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/syntax.json",
+      "sha256": "6fe063902eafdece8ceb2edfbe61db234a8e8948f413314b8b19907b96ebcc8a"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/fixture-configure/result.json",
+      "sha256": "f8a48ecd019f4f5b89bc984722b25c06770906b43322513de21dce44d187d7b0"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/fixture-build/result.json",
+      "sha256": "e15ce9c64684c30a4cb25fa4d370b120882fe195c3a116b7a358d6d653b3cdcd"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/fixture-build-r2/result.json",
+      "sha256": "d4e758e3f95368c04e90d0374a0ff36132c79ec6201d4fdcc870f1b41077d63d"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/source-audit.json",
+      "sha256": "e1560872da4109db98ff768739743a655a11b8a73e84b41a18a720bca0c70bf0"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/build-owner-audit.json",
+      "sha256": "c865c584aa79a4d065ad93d1afba8bc60bbe544ba1a25aee6adbcb6b7956ad81"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/final-source-inventory.json",
+      "sha256": "26d2ae4c04d9c297800e62d080947e5afab845e5e81b947623d2399842eea93c"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/index-capacity-hardening.json",
+      "sha256": "35f8e48c62361b0623a5124d96bc8cd640702c6eb374997a6cd8c903f11270ab"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/provider-build-supervisor/result.json",
+      "sha256": "83a59e0a8ac43dfdfbf8d52280ae1e918b7e35f246fc31001858892e87b0f76a"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/provider-build-r2-supervisor/result.json",
+      "sha256": "c1e0e7760ee2c66bb5fe3b00081fe8612edcd5bcd620d1ca39791902e2bc563e"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/product-configure/result.json",
+      "sha256": "9b1650de262fb0eeca17ca4222ea373e6a70e010335f98726bab20be1d26a260"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/product-build/result.json",
+      "sha256": "a04be0e7009e33f5917cf4667cfc2b6d2139c897336c09abdb585fe4d4516cbb"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/sealed-binaries.json",
+      "sha256": "35418ced48199113f57945e6abdf52fa54fb69d6610fc34f255c02767407ceb9"
+    },
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/linked-symbols.json",
+      "sha256": "a65014686d28eb0761286cc38f708ad833d82a3e326d0c19bac64c0ea44266a0"
+    }
+  ],
+  "source_provenance": {
+    "path": "third_party/gufo/qwen-vector-port.json",
+    "sha256": "050041c6aea0a3b99e8b0c73bc86f9d0014ca3d2ce1d6c2c91ebb5f7c116f2db"
+  },
+  "provider_receipt": {
+    "path": "build/refactor-e-provider-r10-20261016/BUILD-RECEIPT.json",
+    "sha256": "0fceb11b4e4d87fd90a7f421b34eff77a97e129f4a3efe9c5dddbdae59589f6e"
+  },
+  "synthetic_initial": {
+    "passed": true,
+    "plan_sha256": "d1f8c0ce96ae19b06e4c6c9e3f179e0dcad5eed46ef100429f11b7d24bf3624c",
+    "cases": 252,
+    "reports": 378,
+    "bit_parity": true,
+    "tail_guards": true,
+    "graph_cases": 126,
+    "compared_bytes": 57139128,
+    "route_reports": {
+      "0": 144,
+      "1": 63,
+      "2": 54,
+      "3": 27,
+      "4": 36,
+      "99": 54
+    },
+    "generic_quantizer_cases": 36,
+    "generic_strides_planes_groups_qualified": true,
+    "model_inference": false,
+    "performance": false
+  },
+  "synthetic_final": {
+    "passed": true,
+    "plan_sha256": "71498cebbb5932ff8a62fbaa84672415058e3f9a00187e092d39b8be7ca7373e",
+    "cases": 252,
+    "reports": 378,
+    "bit_parity": true,
+    "tail_guards": true,
+    "graph_cases": 126,
+    "compared_bytes": 57139128,
+    "route_reports": {
+      "0": 144,
+      "1": 63,
+      "2": 54,
+      "3": 27,
+      "4": 36,
+      "99": 54
+    },
+    "generic_quantizer_cases": 36,
+    "generic_strides_planes_groups_qualified": true,
+    "model_inference": false,
+    "performance": false
+  },
+  "original_model": {
+    "passed": true,
+    "plan_sha256": "397e863eca859d3c91a0445b586dd5160ebf70592d73485d087134ea8a9eac32",
+    "prompt_tokens": 31,
+    "output_tokens": 7,
+    "ids_finish_counts_retirement_match": true,
+    "static_plan_identical": true,
+    "reached_route_masks_identical": true,
+    "catalog_entries": 40,
+    "fingerprint": "13f672fdcf0eb62d",
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "scope": "Ordinary Dense catalog only; host calls are not GPU replay counts",
+    "c2_complete_ids_equal": true,
+    "c2_prompt_tokens": 30,
+    "c2_output_tokens": [
+      32,
+      32
+    ],
+    "reactive_peer_completed_while_output_borrowed": true,
+    "reactive_cancellation_retired": true,
+    "long_c1_prompt_tokens": 1025,
+    "long_c1_ids_finish_counts_equal": true,
+    "long_c1_quality_assessed": false,
+    "device_launch_trace_assessed": false
+  },
+  "windows": [
+    {
+      "label": "lie-refactor-q8-vector-gpu-20261016-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r1/window-plan.json",
+        "sha256": "d1f8c0ce96ae19b06e4c6c9e3f179e0dcad5eed46ef100429f11b7d24bf3624c"
+      },
+      "strong_sha256": "40c8bc0ff4a090144080ce311e7ac958e3127af1bd90391f27f5a14d082dd7bd",
+      "release_sha256": "2ec3a27ecaa144fa7fb578186f730c4a6dcdaf37c8ba49c51a203a8c4318a3a9",
+      "external": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r1/external-check.json",
+        "sha256": "f27fbd67a8836ec0090565e90889ca1602d8e560927f2aea005b8584b2c5349b"
+      },
+      "collection": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r1/collection.json",
+        "sha256": "a95eff910d65d70a1ccbb1631bf821ab55858070f1d7750918e9034bb24102d9"
+      },
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r1/collected/independent-review.json",
+        "sha256": "d8fde6fae1556e4dd64d76c664bf30d8f1f2e097d466a6df436a6c59038671fa"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r1/local-review-replay.json",
+        "sha256": "79328ed71f510757956d3c9a9ffbafd45476e00da43589abdb3849add6cbc907"
+      },
+      "workload_accepted": true,
+      "future_grant": false
+    },
+    {
+      "label": "lie-refactor-q8-vector-gpu-20261016-r2",
+      "plan": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r2/window-plan.json",
+        "sha256": "71498cebbb5932ff8a62fbaa84672415058e3f9a00187e092d39b8be7ca7373e"
+      },
+      "strong_sha256": "53f51361cf590155dbb3d5c878704fbae18f821db118df0ad11bc7a6741873f5",
+      "release_sha256": "3cf82044f64a50ebf8c596eb833edcef5412ee1cad337a180d32adff13f03d69",
+      "external": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r2/external-check.json",
+        "sha256": "28c1b458227a0cb0ec99a143c48f8b31ee20012cec0a09883b56687ce9a9cfba"
+      },
+      "collection": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r2/collection.json",
+        "sha256": "81eb5211aeea0cc582d81362b2181d3b142c5522f0de98564d3d39ffdd08d411"
+      },
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r2/collected/independent-review.json",
+        "sha256": "0e2000bae32bd2b999432a5661e58fd7a9dce63ade610342494903a78c640639"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/gpu-r2/local-review-replay.json",
+        "sha256": "9d0b0569d4063d3ed9f3182bfa9daddaea04adf36be56b46ea5c3b69e4f9952d"
+      },
+      "workload_accepted": true,
+      "future_grant": false
+    },
+    {
+      "label": "lie-refactor-client-parity-e-q8-vector-20261016-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/model-r1/window-plan.json",
+        "sha256": "397e863eca859d3c91a0445b586dd5160ebf70592d73485d087134ea8a9eac32"
+      },
+      "strong_sha256": "a52f68e47997f09df9676c304ef466973d70978375ebeff589a6891f8141a628",
+      "release_sha256": "e82fbac02a4d074e87fd0337ddd156e4ada64548ed9d6f2b4b03a24d4e9b9be9",
+      "external": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/model-r1/external-check.json",
+        "sha256": "86c0c98f7963a1477e2c8dbe1e77b8705087e445fb3a4221baf48e696717f4db"
+      },
+      "collection": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/model-r1/collection.json",
+        "sha256": "bc0035c5e416cb3d373704c5eff986edaeb18e444f86d263c0d72b7c2e5db807"
+      },
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/model-r1/collected/independent-review.json",
+        "sha256": "7677bddb312271872319045cdfc2cea45b62a79f67f4fd3851f31f0c3be6997c"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-q8-vector-20261016/model-r1/local-review-replay.json",
+        "sha256": "2b577593f3a5f1132d9cf309c82a8903659e3ef10d9ef1226c3484d17b4d0541"
+      },
+      "workload_accepted": true,
+      "future_grant": false
+    }
+  ],
+  "failures_preserved": [
+    {
+      "path": "evidence/refactor-phase-e-q8-vector-20261016/prepare-port-attempt1.json",
+      "actual_exit_code": 1,
+      "cause": "Initial local provenance generator expected absent mmq/LICENSE path",
+      "correction": "Actually retained ggml notice verified and full MIT text embedded; no remote work from error"
+    }
+  ],
+  "capacity_hardening": "After accepted initial fixture/provider r9, final C17 guards reject signed flattened-output and weight-block overflow; portable host stride multiplication corrected. No original-model inference used r9. Normal/sanitizer and full final252-case fixture pass; final provider r10 qualified.",
+  "sanitizer_scope": "ASan/UBSan CPU shape/capacity/contracts; detect_leaks=0 under ptrace, no LSan claim",
+  "protected_pending_paths_unchanged": 68,
+  "performance_assessed": false,
+  "model_quality_assessed": false,
+  "phase_e_complete": false,
+  "phase_f_deferred": true,
+  "develop_merge": false,
+  "future_grant": false,
+  "remaining_ledger_ids": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "limits": [
+    "Finite zero/random/tie component operands only; no new nonfinite guarantee",
+    "Generic view validates index capacity, while actual device allocation/lifetime remains caller-owned",
+    "Ordinary Dense host observations are not device trace/replay counts",
+    "C1/C2/reactive witnesses do not qualify MTP/vision/task quality/long context or throughput",
+    "Remaining routed kernels/allocation pools, HC/deferred state, recurrent/attention and final Model/Session retirement stay open",
+    "Orphan legacy private dense-dispatch header declaration remains with MMQ retirement under7.1",
+    "Repeated contiguous-to-generic descriptor validation can be consolidated with the next launch/owner cleanup; no performance claim",
+    "Existing enum switch warnings refer to unchanged files and do not qualify full vision",
+    "Authoritative unchanged Q2 2K/4K/6K/8K guard remains at completed delivery/phase boundary"
+  ]
+}

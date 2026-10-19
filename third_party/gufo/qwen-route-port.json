@@ -1,0 +1,24 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r20-20261016/src/models/qwen38_flash_next/kernels/rocm",
+  "reference_files": {
+    "executor.cpp": "c4882dcf08dbe9e1da615d3d8981666c43e323fb6fadc3798468bbee80364455",
+    "executor.hpp": "6d44e0bcf5c5d530a1ad9c09b32fdfe1a5c8aaaba274e6b74806a4d7a36c3888",
+    "mmq/qfn_mmq.hip.cpp": "9bc49856c1f57fb65220808721ecbf99f54ab3c36b184c9809fec2c055fad446",
+    "mmq/qfn_mmq.h": "ba7b9a002f9ae0e3df2d1794471d7ef207967af99557ed58325a117ba38b3f64",
+    "iq2_mixed_tiles.c": "dac2fef29d5f840187260856e9d2bce5646decc8e719957386968a91bb366cc2"
+  },
+  "reference_functions": {
+    "RoutedTileRows": "8a9ff64fe88d6834f5fd3e101d82cecd31fa824ec956fce52fc3551b6bf6efd6",
+    "RoutedTileCapacity": "614362610b217f3a826b2c0c0dc41760452c85f4ef2aa3dfdb30b82f650986a4",
+    "RoutedTileCols": "7f3f1e701b0a8f650933abedf0fb67e104e57e662a9eb2364777cf12c7875b80",
+    "Executor::RoutedHints": "42f469b7255c68eca48e05dd488c70190bb5849d2fbd356c8eb60a4dc2bece7d",
+    "Executor::RouteHints": "12622f6cda32b63f219f5c8d9900f4495405aff2ba5ae959bd498f3d9ad24517",
+    "qfn_mmq_routed_tile_cols_for_counts": "d8a98a4f0e957e41ad1d7e0b1b2688b3d0286b58bcf88d3b69b055e6a3331f38"
+  },
+  "arithmetic_changed": false,
+  "process_global_hints_retired": true,
+  "gpu_qualified": false,
+  "performance_measured": false
+}

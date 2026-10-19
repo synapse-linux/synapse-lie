@@ -1,0 +1,32 @@
+{
+  "scope": "Regenerable object/dependency files from stopped superseded refactor builds only",
+  "result": {
+    "completed": true,
+    "removed_files": 1614,
+    "allocated_bytes_reclaimed": 297684992,
+    "protected_binary_hashes_unchanged": true,
+    "other_build_files_unchanged": true,
+    "preserved": "All executables, static libraries, source overlays, receipts and evidence; active host/sanitizer/latest builds untouched",
+    "disk_free_after": 49963323392,
+    "gpu_execution": false
+  },
+  "supervisor": {
+    "argv": [
+      "python3",
+      "/tmp/lie-build-cleanup-followup-20261016.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 42.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 47.125
+    },
+    "elapsed_s": 1.0510681020095944
+  },
+  "inventory_path": "evidence/refactor-build-cleanup-followup-20261016/inventory.json",
+  "inventory_sha256": "fd40bad031ffa4d08f7499635f484a7417645a4f3e790228cf14e5d85956ac77",
+  "phase_e_status": "Open; no implementation or GPU qualification claimed"
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No GPU/model execution or throughput claim",
+    "Provider Prompt storage and HIP encoder remain transitional C++",
+    "No phase-E closure or develop merge"
+  ],
+  "host_checks": {
+    "asan_ubsan": "exit0 on six image fixtures with detect_leaks=0",
+    "git_diff_check": "exit0",
+    "leak_detection_claim": false,
+    "pixel_parity": "saved PNG/JPEG fixtures, truncated prefixes, JPEG EXIF orientations 2..8, allocation refusal",
+    "sanitizer_log": "evidence/ref-e-vis-pixels-r80-20261017/pixels-asan.log",
+    "strict_c17": "exit0 with -Wall -Wextra -Werror -pedantic"
+  },
+  "preserved_failures": [
+    {
+      "cause": "prompt-placement executable had not been selected for build; built target and reran 4/4 exit0",
+      "exit_code": 8,
+      "stage": "first optimized CTest selection"
+    }
+  ],
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected C17 Qwen Vision RGB pixel preparation",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "CMakeLists.txt": "c98d01517f041942b900776a24e30b4860c411191931e60ac6027b52243212ee",
+    "README.md": "e035a377b3544d9baaa1e7b2e385b428303db6c579ce5b747c866d91736b1dc7",
+    "adapters/gufo-state/qwen-vision-pixels-owned-edits.json": "58f9f816b5b7f1fc3441d054f4ffa30fc0ed0ecbc0db3f8f99391112506c092d",
+    "cmake/provider/Source.cmake": "0427bf4f6cd532dbcf834631b201a4c5aac30a9cdd7644241f51b9e21b61f448",
+    "cmake/qwen-matrix.cmake": "deca7b603d1bc52b552298b3b2870db09a14c824aaa4d72b611758a5a8d53b28",
+    "include/lie/qwen_vision_pixels.h": "0145262bee9f17502495f1e53c7b08363d7efbdfe9ac1f56e895119ac40dbf67",
+    "src/models/qwen_vision_pixels.c": "5ae8bad8283458a72a23eaf358e63aae85d821cc550e2e6d72999ee0e114ace1",
+    "tests/test_qwen_vision_pixels.cpp": "c3347bcf1999c76413eea88ea3fe667c6ffc0d041101b650b5964a6ccb1181cc"
+  },
+  "variants": {
+    "format_only": {
+      "bench": "build/ref-e-vis-pixels-fmt-product-r81-20261017/synapse-lie-bench",
+      "bench_sha256": "5b59ffc9af90fd5864a21f47ce7d7183d5562e0d5cb186f0f7cec3a4808c00f2",
+      "focused_ctest": "4/4 exit0",
+      "generated_source_delta": [
+        "src/models/qwen/vision/prompt.cpp"
+      ],
+      "provider_receipt": "build/ref-e-vis-pixels-fmt-r81-20261017/BUILD-RECEIPT.json",
+      "provider_receipt_sha256": "7c4f419c447a940c72fd9ee5414d3ce834d54b95f3a4af01ecaffd65e8e14ffd",
+      "server": "build/ref-e-vis-pixels-fmt-product-r81-20261017/synapse-lie-server",
+      "server_sha256": "eb1ebfdd82bc7fddce108e723311b413bac4f8603a9142ede871e1d0266492d5"
+    },
+    "optimized": {
+      "bench": "build/ref-e-vis-pixels-product-r80-20261017/synapse-lie-bench",
+      "bench_sha256": "51d29250bc5fc405bcc3479af81e9acf644b05a3b80a17285089fe5461f00b4b",
+      "focused_ctest": "4/4 exit0",
+      "generated_source_delta": [
+        "src/models/qwen/vision/prompt.cpp"
+      ],
+      "provider_receipt": "build/ref-e-vis-pixels-r80-20261017/BUILD-RECEIPT.json",
+      "provider_receipt_sha256": "8015a826aff60b96f69e1c3e6e6dd7ca31a1b01f776cc4ee2534e6c98c20b18e",
+      "server": "build/ref-e-vis-pixels-product-r80-20261017/synapse-lie-server",
+      "server_sha256": "c5e00ba06cd05f9e1b71d1d1bd6efc141e455a4242fb9ce6bc9706b6b2ff5ee7"
+    }
+  }
+}

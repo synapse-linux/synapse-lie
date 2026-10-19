@@ -1,0 +1,36 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Bind selected Qwen decode and MTP requests to the LIE-owned C17 request sampler loan; retain the original provider sampler for generic and OFF callers",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include \"src/core/sampling.hpp\"",
+      "new": "#include \"src/core/sampling.hpp\"\n#include \"gufo_selected_request_sampler.hpp\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "sampling::SamplerState",
+      "new": "RequestSampler",
+      "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "sampling::SamplerState",
+      "new": "RequestSampler",
+      "count": 6
+    },
+    {
+      "path": "src/models/qwen38_flash_next/mtp_sampling.hpp",
+      "old": "#include \"src/core/sampling.hpp\"",
+      "new": "#include \"src/core/sampling.hpp\"\n#include \"gufo_selected_request_sampler.hpp\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/mtp_sampling.hpp",
+      "old": "sampling::SamplerState",
+      "new": "RequestSampler",
+      "count": 4
+    }
+  ]
+}

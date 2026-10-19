@@ -1,0 +1,18 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Move the reached deterministic Qwen MTP draft verification sample, stop, reject restore through original SetRngState and accept order into C17; preserve provider callback exceptions and the OFF path",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/mtp_sampling.hpp",
+      "old": "#include <cstdint>\n#include <span>",
+      "new": "#include <cstdint>\n#include <exception>\n#include <span>"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/mtp_sampling.hpp",
+      "old": "template<typename IsStop>\nDraftDecision VerifyDraft(std::span<const float> logits, std::int32_t draft,\n                          sampling::SamplerState& sampler, IsStop is_stop) {\n  const auto rng = sampler.rng_state();\n  const auto token = sampler.Sample(logits);\n  if (is_stop(static_cast<std::int32_t>(token))) {\n    return DraftDecision::kStop;\n  }\n  if (token != static_cast<sampling::TokenId>(draft)) {\n    sampler.SetRngState(rng);\n    return DraftDecision::kReject;\n  }\n  sampler.Accept(token);\n  return DraftDecision::kAccept;\n}",
+      "new": "template<typename IsStop>\nDraftDecision VerifyDraft(std::span<const float> logits, std::int32_t draft,\n                          sampling::SamplerState& sampler, IsStop is_stop) {\n#if LIE_C17_SAMPLING\n  struct DraftLoan {\n    sampling::SamplerState* sampler;\n    std::span<const float> logits;\n    IsStop* is_stop;\n    std::exception_ptr exception;\n  } loan{&sampler, logits, &is_stop, {}};\n  const auto sample = +[](void* context, std::uint32_t* token) -> bool {\n    auto& loan = *static_cast<DraftLoan*>(context);\n    try {\n      *token = loan.sampler->Sample(loan.logits);\n      return true;\n    } catch (...) {\n      loan.exception = std::current_exception();\n      return false;\n    }\n  };\n  const auto stop = +[](void* context, std::uint32_t token,\n                        bool* stopped) -> bool {\n    auto& loan = *static_cast<DraftLoan*>(context);\n    try {\n      *stopped = (*loan.is_stop)(static_cast<std::int32_t>(token));\n      return true;\n    } catch (...) {\n      loan.exception = std::current_exception();\n      return false;\n    }\n  };\n  const auto accept = +[](void* context, std::uint32_t token) -> bool {\n    auto& loan = *static_cast<DraftLoan*>(context);\n    try {\n      loan.sampler->Accept(token);\n      return true;\n    } catch (...) {\n      loan.exception = std::current_exception();\n      return false;\n    }\n  };\n  const auto restore = +[](void* context, std::uint64_t rng) {\n    auto& loan = *static_cast<DraftLoan*>(context);\n    loan.sampler->SetRngState(rng);\n  };\n  lie_request_draft_decision decision{};\n  const auto result = lie_request_sampler_draft_cycle(\n      sampler.mutable_rng_state(), static_cast<sampling::TokenId>(draft),\n      sample, stop, accept, restore, &loan, &decision);\n  if (loan.exception) std::rethrow_exception(loan.exception);\n  lie_gufo::request_sampler_check(result);\n  return decision == LIE_REQUEST_DRAFT_ACCEPT ? DraftDecision::kAccept\n         : decision == LIE_REQUEST_DRAFT_STOP ? DraftDecision::kStop\n                                              : DraftDecision::kReject;\n#else\n  const auto rng = sampler.rng_state();\n  const auto token = sampler.Sample(logits);\n  if (is_stop(static_cast<std::int32_t>(token))) {\n    return DraftDecision::kStop;\n  }\n  if (token != static_cast<sampling::TokenId>(draft)) {\n    sampler.SetRngState(rng);\n    return DraftDecision::kReject;\n  }\n  sampler.Accept(token);\n  return DraftDecision::kAccept;\n#endif\n}"
+    }
+  ]
+}

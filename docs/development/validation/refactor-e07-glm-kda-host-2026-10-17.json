@@ -1,0 +1,30 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07.G1 GLM KDA host route",
+  "scope": "C17 owns the reached 512-token half-QKV/chunk admission and the original Q4_K Q/K, Q8_0 V and Q8_0 packed-output binding predicates; the existing decode catalog already owns QKV and low-rank grouping. GPU launch order, scratch checks, state/history pointers, errors and generic fallback remain with their original callers.",
+  "source_sha256": {
+    "src/models/glm53/matrix_plan.c": "6518395d01b69924c25f1bb3257e7715450e7b4f77fc57e6e1296b577c68be60",
+    "src/models/glm53/matrix_plan.h": "263b48ef8f256204c24536c1d8bc0faa802a70690c5c578731fdc987fb9317cc",
+    "src/models/glm53/session_prefill.c": "354262fa6fa677bb29143f9ff94c6fc049c80f5d366601199e0346884704bd14",
+    "src/models/glm53/session_state.h": "364a6d291145d631f839cb9c69bc23dd1779059dbe7908dc4d9461950b830b6d",
+    "tests/glm53_matrix_plan.c": "3b75891f6dce0525852eabb8a020418a06342c6d04834259e85471f819dced2f"
+  },
+  "checks": [
+    {"command": "cmake --build build/ref-e07-glm-pair-host-20261017 --target test_glm53_matrix_plan -j2 && ctest --test-dir build/ref-e07-glm-pair-host-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 0, "result": "1/1 pass; route threshold/option combinations and exact tensor bindings"},
+    {"command": "cmake --build build/ref-e07-glm-pair-asan-20261017 --target test_glm53_matrix_plan -j2 && ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-glm-pair-asan-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 0, "result": "1/1 pass with ASan/UBSan active; leak detection unavailable under ptrace"},
+    {"command": "cc -std=c17 -Wall -Wextra -Werror -fsyntax-only -Iinclude -Isrc/models/glm53 -DLIE_GLM53_BATCH_PREFILL=1 -DLIE_GLM53_KYOJIN_KDA=1 -DLIE_GLM53_KDA_QKV_F16=1 -DLIE_GLM53_KDA_PACK_OUTPUT=1 src/models/glm53/session_prefill.c", "exit_code": 0, "result": "All optional KDA host branches parse with the same source"},
+    {"command": "cmake --build build/refactor-e-qwen-session-r54-glm-20261017 --target test_glm53_batch_graph -j2 && ctest --test-dir build/refactor-e-qwen-session-r54-glm-20261017 -R '^glm53_batch_graph$' --output-on-failure", "exit_code": 0, "result": "1/1 pass with Kyojin chunk and packed output compiled, CPU recording GPU"},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-off-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "four GPU-masked bench/server --build-info calls", "exit_code": 0, "result": "Selected pair build_id glm53-shared-core-cfg2c6b6622a28e; OFF pair build_id glm53-shared-core-cfgb565df49cfa3"},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "retained_failures": [
+    {"command": "ctest --test-dir build/ref-e07-glm-pair-asan-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 8, "reason": "LeakSanitizer fatal error before test execution: unavailable under ptrace; rerun retained ASan/UBSan with leak detection disabled"}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": ["E07.G2-G4", "E07.V consolidated selected/OFF source check", "E11 original-model dispatch and numerical acceptance", "E13 phase-end historical performance comparison"]
+}

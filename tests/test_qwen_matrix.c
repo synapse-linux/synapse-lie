@@ -1,0 +1,128 @@
+/* SPDX-License-Identifier: MIT */
+#include "lie/qwen_matrix.h"
+#include <stdio.h>
+#include <string.h>
+
+#define CHECK(x) do { if (!(x)) { fprintf(stderr, "Qwen output binding failed at %d: %s\n", __LINE__, #x); return 1; } } while (0)
+typedef struct { unsigned char bytes[512]; size_t count; } buffer;
+static void number(buffer *b, uint64_t value, size_t width) {
+    for (size_t i=0; i<width; ++i) b->bytes[b->count++] = (unsigned char)(value >> (8*i));
+}
+static void string(buffer *b, const char *value) {
+    size_t n = strlen(value); number(b,n,8);
+    memcpy(b->bytes+b->count,value,n); b->count+=n;
+}
+static void tensor(buffer *b, const char *name, uint64_t k, uint64_t m,
+                   uint32_t type, uint64_t offset) {
+    string(b,name); number(b,2,4); number(b,k,8); number(b,m,8);
+    number(b,type,4); number(b,offset,8);
+}
+static int check(uint32_t type, uint64_t k, uint64_t m, int separate,
+                 lie_status expected) {
+    buffer b={0}; memcpy(b.bytes,"GGUF",4); b.count=4;
+    number(&b,3,4); number(&b,separate?2:1,8); number(&b,0,8);
+    tensor(&b,"token_embd.weight",256,256,0,0);
+    if (separate) tensor(&b,"output.weight",k,m,type,262144);
+    lie_gguf_catalog *catalog=NULL; lie_error error={{0}};
+    lie_status parsed=lie_gguf_catalog_parse(b.bytes,b.count,400000,&catalog,&error);
+    if (parsed!=LIE_OK) fprintf(stderr,"GGUF fixture: %s\n",error.message);
+    CHECK(parsed==LIE_OK);
+    lie_qwen_output_binding output={0};
+    CHECK(lie_qwen_bind_output(catalog,&output,&error)==expected);
+    if (expected==LIE_OK) {
+        CHECK(output.k==256 && output.m==256 && output.storage_type==type);
+        CHECK(output.tied_embedding==!separate);
+        lie_qwen_output_route route=LIE_QWEN_OUTPUT_Q8_VEC;
+        lie_status routed=lie_qwen_output_c1_route(&output,&route,&error);
+        if (type==14) CHECK(routed==LIE_UNSUPPORTED && route==0);
+        else CHECK(routed==LIE_OK && route==
+                   (type==8?LIE_QWEN_OUTPUT_Q8_VEC:LIE_QWEN_OUTPUT_SMALL_GEMM));
+    } else CHECK(output.k==0 && output.m==0);
+    lie_gguf_catalog_close(&catalog);
+    return 0;
+}
+static int dense_routes(void) {
+    CHECK(!lie_qwen_matrix_rows(false,8)&&lie_qwen_matrix_rows(false,9));
+    CHECK(lie_qwen_matrix_rows(true,1));
+    CHECK(!lie_qwen_expert_matrix_rows(false,32)&&lie_qwen_expert_matrix_rows(false,33));
+    CHECK(lie_qwen_expert_matrix_rows(true,1));
+    const uint32_t types[]={LIE_GGUF_F32,LIE_GGUF_F16,LIE_GGUF_BF16,LIE_GGUF_Q8_0};
+    const uint32_t widths[]={32,2560,2592,4096};
+    const uint32_t outputs[]={2047,2048,248320};
+    const uint32_t rows[]={1,8,9,2048};
+    /* Preserve every boundary of the original Dense/MatrixRows policy,
+     * including a short prefill tail versus the same-width decode batch. */
+    for(size_t a=0;a<sizeof(types)/sizeof(*types);++a)
+    for(size_t b=0;b<sizeof(widths)/sizeof(*widths);++b)
+    for(size_t c=0;c<sizeof(outputs)/sizeof(*outputs);++c)
+    for(size_t d=0;d<sizeof(rows)/sizeof(*rows);++d)
+    for(unsigned phase=0;phase<2;++phase)
+    for(unsigned half=0;half<2;++half){
+        lie_qwen_dense_request r={types[a],widths[b],outputs[c],rows[d],phase!=0,half?4096:128};
+        lie_qwen_dense_route route=0;lie_error error={0};
+        CHECK(lie_qwen_dense_route_make(&r,&route,&error)==LIE_OK);
+        bool matrix=phase||r.rows>8;
+        lie_qwen_dense_route expected;
+        if(r.storage_type==LIE_GGUF_Q8_0)
+            expected=!matrix?LIE_QWEN_DENSE_Q8_VEC:
+                r.m>=2048&&r.k<=2560&&r.k<=r.max_half_cols?LIE_QWEN_DENSE_Q8_F16:LIE_QWEN_DENSE_Q8_I8;
+        else if(!matrix)expected=LIE_QWEN_DENSE_SMALL;
+        else expected=r.storage_type==LIE_GGUF_F32?LIE_QWEN_DENSE_F32_BLAS:
+            r.storage_type==LIE_GGUF_BF16?LIE_QWEN_DENSE_BF16_BLASLT:LIE_QWEN_DENSE_F16_BLASLT;
+        CHECK(route==expected);
+    }
+    lie_qwen_dense_request r={LIE_GGUF_Q8_0,31,2048,1,false,2560};
+    lie_qwen_dense_route route=LIE_QWEN_DENSE_F32_BLAS;lie_error error={0};
+    CHECK(lie_qwen_dense_route_make(&r,&route,&error)==LIE_INVALID&&route==LIE_QWEN_DENSE_F32_BLAS);
+    r.k=2560;r.storage_type=LIE_GGUF_Q6_K;
+    CHECK(lie_qwen_dense_route_make(&r,&route,&error)==LIE_UNSUPPORTED&&route==LIE_QWEN_DENSE_F32_BLAS);
+    r.storage_type=LIE_GGUF_F32;r.rows=0;
+    CHECK(lie_qwen_dense_route_make(&r,&route,&error)==LIE_INVALID&&route==LIE_QWEN_DENSE_F32_BLAS);
+    return 0;
+}
+static int observed_routes(void) {
+    lie_qwen_matrix_observer o;lie_qwen_matrix_observer_init(&o,4096);
+    lie_kernel_plan_info snapshot;lie_kernel_plan_info_init(&snapshot);lie_error error={0};
+    CHECK(lie_qwen_matrix_observer_snapshot(&o,&snapshot,&error)==LIE_OK&&!snapshot.supported);
+    uint16_t first[2],again[2],router[2];
+    CHECK(lie_qwen_matrix_observer_bind(&o,"output",8,8,2560,248320,first,&error)==LIE_OK);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"output",8,8,2560,248320,again,&error)==LIE_OK);
+    CHECK(first[0]==again[0]&&first[1]==again[1]&&o.plan.count==2);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"router.stack",0,1,2560,257,router,&error)==LIE_OK);
+    CHECK(o.plan.entries[router[0]].storage_type==0&&o.device_type[router[0]]==1);
+    CHECK(o.plan.entries[router[0]].selected_variant==LIE_QWEN_POLICY_F16);
+    const uint64_t fingerprint=o.plan.fingerprint;
+    lie_qwen_dense_request r={8,2560,248320,1,false,4096};
+    lie_qwen_matrix_observer_record(&o,first[0],&r,LIE_QWEN_DENSE_Q8_VEC);
+    CHECK(lie_qwen_matrix_observer_snapshot(&o,&snapshot,&error)==LIE_OK);
+    CHECK(snapshot.entries[first[0]].dispatch_count==1&&snapshot.entries[first[1]].dispatch_count==0);
+    CHECK(snapshot.entries[first[0]].observed_route_mask==(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_VEC));
+    r.rows=9;
+    lie_qwen_matrix_observer_record(&o,first[1],&r,LIE_QWEN_DENSE_Q8_F16);
+    CHECK(lie_qwen_matrix_observer_snapshot(&o,&snapshot,&error)==LIE_OK&&snapshot.fingerprint==fingerprint);
+    CHECK(snapshot.entries[first[1]].dispatch_count==1);
+    lie_kernel_plan_info before=snapshot;
+    lie_qwen_matrix_observer_record(&o,first[1],&r,LIE_QWEN_DENSE_F32_BLAS);
+    CHECK(lie_qwen_matrix_observer_snapshot(&o,&snapshot,&error)==LIE_BACKEND_FAILED);
+    CHECK(!memcmp(&before,&snapshot,sizeof(snapshot))); /* Refusal never publishes partial data. */
+    lie_qwen_matrix_observer_init(&o,4096);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"output",8,8,2560,248320,first,&error)==LIE_OK);
+    o.plan.entries[first[0]].dispatch_count=UINT64_MAX;r.rows=1;
+    lie_qwen_matrix_observer_record(&o,first[0],&r,LIE_QWEN_DENSE_Q8_VEC);
+    CHECK(o.failed&&o.plan.entries[first[0]].dispatch_count==UINT64_MAX);
+    return 0;
+}
+int main(void) {
+    CHECK(!dense_routes());
+    CHECK(!observed_routes());
+    CHECK(!check(0,256,256,0,LIE_OK));
+    CHECK(!check(8,256,256,1,LIE_OK));
+    CHECK(!check(14,256,256,1,LIE_OK));
+    CHECK(!check(1,256,256,1,LIE_OK));
+    CHECK(!check(30,256,256,1,LIE_OK));
+    CHECK(!check(8,224,256,1,LIE_INVALID));
+    CHECK(!check(8,256,128,1,LIE_INVALID));
+    CHECK(!check(10,256,256,1,LIE_INVALID)); /* Parseable Q2_K, invalid for output. */
+    puts("Qwen output binding: actual storage, tied fallback, shape and format pass");
+    return 0;
+}

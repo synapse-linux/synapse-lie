@@ -17,9 +17,9 @@ bool lie_core_resident_text(const lie_core *w, const lie_job *j) {
          j->request.kind != LIE_INPUT_TOKENS;
 }
 
-static lie_status close_slot(lie_resident_slot *slot, lie_error *error) {
-  lie_status rc = slot->sequence
-                      ? lie_sequence_close(&slot->sequence, error) : LIE_OK;
+static lie_status close_slot(lie_core *w, lie_resident_slot *slot, lie_error *error) {
+  lie_status rc = lie_core_sequence_retire(w, &slot->sequence, NULL,
+                                          &slot->tokens, &slot->text, error);
   free(slot->tokens);
   free(slot->text);
   memset(slot, 0, sizeof(*slot));
@@ -30,7 +30,7 @@ lie_status lie_core_resident_close(lie_core *w, lie_error *error) {
   lie_status result = LIE_OK;
   for (size_t i = 0; i < w->options.max_active; ++i) {
     lie_error next = {0};
-    lie_status rc = close_slot(&w->resident[i], &next);
+    lie_status rc = close_slot(w, &w->resident[i], &next);
     if (rc != LIE_OK) {
       lie_core_append_lifecycle_error(error, &next, "resident close",
                                       "resident_close_failed");
@@ -78,7 +78,7 @@ lie_status lie_core_resident_acquire(lie_core *w, lie_job *j,
                                               error);
       if (rc != LIE_OK) {
         lie_error close_error = {0};
-        if (close_slot(s, &close_error) != LIE_OK) {
+        if (close_slot(w, s, &close_error) != LIE_OK) {
           lie_core_append_lifecycle_error(error, &close_error, "resident close",
                                           "resident_close_failed");
           return LIE_BACKEND_FAILED;
@@ -99,7 +99,7 @@ lie_status lie_core_resident_acquire(lie_core *w, lie_job *j,
   /* max_active is the TOTAL device session reservation, including idle slots.
    * Creating a cold sequence never temporarily allocates an extra GPU slot. */
   if (idle + lie_core_owner_snapshot(w).active >= w->options.max_active && victim != SIZE_MAX) {
-    lie_status rc = close_slot(&w->resident[victim], error);
+    lie_status rc = close_slot(w, &w->resident[victim], error);
     if (rc != LIE_OK) return LIE_BACKEND_FAILED;
   }
   lie_status rc = lie_sequence_create(w->model, out, error);

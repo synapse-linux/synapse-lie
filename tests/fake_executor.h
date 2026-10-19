@@ -4,8 +4,8 @@
 #include <stdbool.h>
 #include "lie/executor.h"
 /* Test process only: deterministic dispatch barriers, never a model. */
-typedef enum { FAKE_PREFILL, FAKE_DECODE, FAKE_CAPTURE, FAKE_RESTORE, FAKE_CLOSE, FAKE_STEERING_OPEN, FAKE_STEERING_CHANGE } fake_phase;
-typedef struct { unsigned prefill, decode, text, create, close, batch, capture, restore; } fake_calls;
+typedef enum { FAKE_PREFILL, FAKE_DECODE, FAKE_CAPTURE, FAKE_RESTORE, FAKE_CLOSE, FAKE_STEERING_OPEN, FAKE_STEERING_CHANGE, FAKE_MODEL_CLOSE } fake_phase;
+typedef struct { unsigned prefill, decode, text, create, close, batch, capture, restore, model_close; } fake_calls;
 void fake_barrier_arm(void); /* Existing decode barrier. */
 void fake_barrier_arm_phase(fake_phase);
 void fake_barrier_wait(void);
@@ -18,6 +18,12 @@ void fake_decode_delay_ns(unsigned);
 void fake_state_fault(unsigned); /* 1 invalid layout, 2 read fault, 3 mutating write fault. */
 void fake_close_fault(bool); /* One close fails after retiring its fixture sequence. */
 void fake_model_close_fault(bool); /* One model close fails after freeing the fixture. */
+/* First N closes retain the handle. Optional broken success exercises the
+ * core's close contract check, not a model or device fault. */
+void fake_retained_sequence_close(unsigned, bool report_success);
+void fake_retained_model_close(unsigned, bool report_success);
+void fake_partial_sequence_create(bool);
+void fake_configure_fault(bool);
 void fake_vision_close_fault(bool); /* One vision close fails after freeing the fixture. */
 void fake_sampling_logits_fault(bool); /* One pre-dispatch logits read fails. */
 void fake_kernel_plan_fault(unsigned); /* 0 unsupported; 1 fingerprint, 2 read, 3 drift, 4 valid, 5 blank provider, 6 blank entry, 7 missing admitted route, 8 missing observed route. */

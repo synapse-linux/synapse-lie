@@ -1,0 +1,45 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected Qwen internal stop-token decision borrows the existing C17 tokenizer",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "recipe": {
+    "path": "adapters/gufo-state/qwen-model-stop-token-owned-edits.json",
+    "sha256": "d2efcbd2e60b17d8697e74aa3c3248b53f3d3f90f1556c15874bcb031270f081"
+  },
+  "provider": {
+    "label": "ref-e-model-stop-r141-20261017",
+    "result_path": "evidence/ref-e-model-stop-r141-20261017/result.json",
+    "command": "cmake -DLABEL=ref-e-model-stop-r141-20261017 -P cmake/provider/Build.cmake",
+    "exit_code": 0,
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "gpu_execution": false
+  },
+  "product": {
+    "build": "build/ref-e-model-stop-product-r141-20261017",
+    "targets": ["synapse-lie-bench", "synapse-lie-server", "test-qwen-tokenizer", "test-qwen-tokenizer-oracle"],
+    "final_build_exit_code": 0,
+    "bench_sha256": "2e064d93769404a99b173a69a36e15b3d5c5eefe9bbc8652d9b2a73412e0cfaf",
+    "server_sha256": "35b15bae91c00ae0a794c38b6a0379fa65cdbfaba150621a4268fbb2b0f2d65e",
+    "gpu_masked_build_info_exit_codes": {"bench": 0, "server": 0}
+  },
+  "tests": [
+    {"build": "build/refactor-tokenizer-host-20261015", "filter": "^c17-qwen-tokenizer", "passed": 2, "exit_code": 0},
+    {"build": "build/refactor-tokenizer-asan-20261015", "filter": "^c17-qwen-tokenizer", "passed": 2, "exit_code": 0, "asan_options": "detect_leaks=0"},
+    {"build": "build/refactor-tokenizer-host-20261015", "filter": "qwen.*tokenizer", "passed": 3, "exit_code": 0},
+    {"build": "build/ref-e-model-stop-product-r141-20261017", "filter": "^c17-qwen-tokenizer", "passed": 2, "exit_code": 0},
+    {"build": "build/ref-e-model-root-health-host-r112-20261017", "filter": "^core-model-root-loans$", "passed": 1, "exit_code": 0},
+    {"build": "build/ref-e-model-root-health-host-asan-r112-20261017", "filter": "^core-model-root-loans$", "passed": 1, "exit_code": 0, "asan_options": "detect_leaks=0"}
+  ],
+  "preserved_failures": [
+    {"command": "ctest --test-dir build/refactor-tokenizer-host-20261015 -R 'qwen.*tokenizer' --output-on-failure", "exit_code": 8, "reason": "existing build tree lacked test-qwen-gguf-tokenizer; target built and same filter later passed 3/3"},
+    {"command": "cmake --build build/ref-e-model-stop-product-r141-20261017 --target synapse-lie-bench synapse-lie-server test-qwen-tokenizer test-qwen-tokenizer-oracle --parallel 2", "exit_code": 1, "reason": "oracle target not enabled in first configuration"},
+    {"command": "same product build after enabling LIE_QWEN_TOKENIZER_ORACLE", "exit_code": 1, "reason": "oracle used generated Gufo reader with unresolved C17 symbols; corrected to independently pinned pristine Gufo reader, final build passed"}
+  ],
+  "limitations": [
+    "no original-weight inference, finish-reason qualification or throughput measurement",
+    "selected Model still constructs a C++ tokenizer for other methods",
+    "outer Gufo Model and Session and numerical forward remain transitional",
+    "phase E remains open"
+  ]
+}

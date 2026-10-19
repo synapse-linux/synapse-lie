@@ -62,6 +62,7 @@ static const char *const matrix_role_names[LIE_GLM53_ROLE_COUNT]={
 };
 
 struct lie_model {
+    lie_gguf_catalog *admission_catalog;
     lie_glm53_model *weights;
     lie_glm53_matrix_catalog matrix_catalog;
     lie_kernel_plan_info kernel_plan;
@@ -267,11 +268,10 @@ lie_status lie_backend_open(const char *path, const lie_model_options *o,
         return fail(e, LIE_UNSUPPORTED, "GLM supports its model-native RoPE profile only");
     lie_model *m = calloc(1, sizeof(*m));
     if (!m) return fail(e, LIE_RESOURCE_LIMIT, "Cannot allocate GLM model");
-    m->owner = pthread_self(); m->options = *o;
-    lie_gguf_catalog *catalog = NULL;
-    lie_status status = lie_gguf_catalog_open(path, &catalog, e);
-    if (status == LIE_OK) status = lie_glm53_tokenizer_open(catalog, &m->tokenizer, e);
-    if (status == LIE_OK) status = lie_glm53_model_admit(&catalog, &m->weights, e);
+    m->owner = pthread_self(); m->options = *o;m->failed=1;*out=m;
+    lie_status status = lie_gguf_catalog_open(path, &m->admission_catalog, e);
+    if (status == LIE_OK) status = lie_glm53_tokenizer_open(m->admission_catalog, &m->tokenizer, e);
+    if (status == LIE_OK) status = lie_glm53_model_admit(&m->admission_catalog, &m->weights, e);
     if (status == LIE_OK) status = bind_kernel_plan(m,e);
     lie_glm53_state_capacity plan;
     if (status == LIE_OK) status = lie_glm53_state_plan(m->weights, o->context_tokens, &plan, e);
@@ -280,12 +280,13 @@ lie_status lie_backend_open(const char *path, const lie_model_options *o,
     if(status==LIE_OK)status=lie_glm53_batch_plan_make_for_prefill(
         o->context_tokens,o->prefill_chunk_tokens,&workspace,e);
 #endif
-    lie_gguf_catalog_close(&catalog);
     if (status != LIE_OK) {
-        lie_glm53_tokenizer_close(&m->tokenizer);
-        lie_glm53_model_close(&m->weights); free(m); return status;
+        lie_error original={{0}},cleanup={{0}};if(e)original=*e;
+        if(lie_model_close(out,&cleanup)!=LIE_OK&&e)
+            snprintf(e->message,sizeof(e->message),"%.115s; cleanup: %.115s",original.message,cleanup.message);
+        return status;
     }
-    *out = m; return LIE_OK;
+    m->failed=0;return LIE_OK;
 }
 lie_status lie_backend_open_batch(const char *p, const lie_model_options *o,
                                   uint32_t width, lie_model **out, lie_error *e) {
@@ -320,8 +321,12 @@ lie_status lie_backend_open_mtp(const char *path,const lie_model_options *o,
     if(status!=LIE_OK)return status;
     const lie_glm53_info *info=lie_glm53_model_info((*out)->weights);
     if(!info || !info->mtp_ready) {
-        lie_model_close(out,NULL);
-        return fail(e,LIE_UNSUPPORTED,"Admitted GLM GGUF has no ready embedded layer-45 predictor");
+        lie_error cleanup={{0}};
+        lie_status closed=lie_model_close(out,&cleanup);
+        fail(e,LIE_UNSUPPORTED,"Admitted GLM GGUF has no ready embedded layer-45 predictor");
+        if(closed!=LIE_OK&&e)snprintf(e->message,sizeof(e->message),
+            "GLM predictor is not ready; cleanup: %.210s",cleanup.message);
+        return LIE_UNSUPPORTED;
     }
     (*out)->mtp=1;
     (*out)->mtp_drafts=max_drafts;
@@ -364,7 +369,12 @@ lie_status lie_model_close(lie_model **out, lie_error *e) {
     lie_model *m = *out; lie_status status = owner(m, e);
     if (status != LIE_OK) return status;
     if (m->sequences) return fail(e, LIE_INVALID, "GLM model still has a live sequence");
-    lie_glm53_tokenizer_close(&m->tokenizer); lie_glm53_model_close(&m->weights);
+    m->failed=1;
+    status=lie_gguf_catalog_close_checked(&m->admission_catalog,e);
+    if(status!=LIE_OK)return status;
+    status=lie_glm53_model_close_checked(&m->weights,e);
+    if(status!=LIE_OK)return status;
+    lie_glm53_tokenizer_close(&m->tokenizer);
     free(m); *out = NULL; return LIE_OK;
 }
 lie_status lie_model_tokenize(lie_model *m, const char *text, size_t bytes,
@@ -501,8 +511,15 @@ lie_status lie_sequence_create(lie_model *m, lie_sequence **out, lie_error *e) {
         m->options.context_tokens,m->options.prefill_chunk_tokens,m->mtp,
         &s->session,e);
     if(status!=LIE_OK){
-        if(lie_glm53_stack_restore(&s->caller_stack)!=0)
-            status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
+        /* A failed admission may return a retained session. Keep its parent
+         * buffers/model and caller stack until the explicit close succeeds. */
+        if(s->session) {
+            m->failed=1;++m->sequences;*out=s;return LIE_BACKEND_FAILED;
+        }
+        if(lie_glm53_stack_restore(&s->caller_stack)!=0) {
+            m->failed=1;++m->sequences;*out=s;
+            return fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
+        }
         if(status==LIE_BACKEND_FAILED)m->failed=1;
         free(s->prefix);free(s->logits);free(s->mtp_step_hidden);
         free(s->mtp_target_hidden);free(s);return status;
@@ -513,9 +530,10 @@ lie_status lie_sequence_close(lie_sequence **out, lie_error *e) {
     if(!out || !*out)return LIE_OK;
     lie_sequence *s=*out; lie_status status=owner(s->model,e); if(status!=LIE_OK)return status;
     status=lie_glm53_session_close(&s->session,e);
-    if(lie_glm53_stack_restore(&s->caller_stack)!=0)
-        status=fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
-    if(status!=LIE_OK)s->model->failed=1;
+    if(status!=LIE_OK){s->model->failed=1;return status;}
+    if(lie_glm53_stack_restore(&s->caller_stack)!=0) {
+        s->model->failed=1;return fail(e,LIE_BACKEND_FAILED,"Cannot restore GLM caller signal stack");
+    }
     --s->model->sequences; free(s->prefix);free(s->logits);
     free(s->mtp_step_hidden);free(s->mtp_target_hidden);
     free(s);*out=NULL;return status;

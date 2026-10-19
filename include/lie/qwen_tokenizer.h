@@ -14,12 +14,23 @@ lie_status lie_qwen_tokenizer_open(const lie_gguf_catalog *, lie_qwen_tokenizer 
 void lie_qwen_tokenizer_close(lie_qwen_tokenizer **);
 /* Number of physical vocabulary IDs copied from the admitted GGUF catalog. */
 uint32_t lie_qwen_tokenizer_vocab_size(const lie_qwen_tokenizer *);
+/* EOS metadata ID. -1 means absent, invalid or outside the physical int32 ID
+ * range used by the executor. The stop predicate can also accept endoftext. */
+int32_t lie_qwen_tokenizer_eos_id(const lie_qwen_tokenizer *);
 /* Caller decides whether an already-rendered span may recognize model special
  * markers. No automatic BOS/EOS. Small buffers receive only the required
  * count and no partial output. Input is bounded at 32 MiB. The adapter also
  * applies this bound to rendered chat before allocating its output buffer. */
 lie_status lie_qwen_tokenize(const lie_qwen_tokenizer *, const char *, size_t,
                             int special, int32_t *, size_t, size_t *, lie_error *);
+/* One-pass owned result for consumers that need the complete token sequence.
+ * On success the caller owns *out and releases it with the matching function.
+ * An empty input returns NULL and zero; failure leaves both outputs unchanged
+ * except that count is reset to zero. The destination must initially be NULL. */
+lie_status lie_qwen_tokenize_alloc(const lie_qwen_tokenizer *, const char *, size_t,
+                                  int special, int32_t **out, size_t *count,
+                                  lie_error *);
+void lie_qwen_token_ids_free(int32_t **);
 /* Decode one vocabulary ID to its raw output bytes, including special tokens.
  * A short destination reports the required size without a partial write. */
 lie_status lie_qwen_token_text(const lie_qwen_tokenizer *, int32_t,

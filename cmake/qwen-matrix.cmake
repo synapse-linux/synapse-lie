@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: MIT
+include_guard(GLOBAL)
+# One feature source owner shared by the product and transitional provider.
+set(LIE_QWEN_MATRIX_BINDING_SOURCES src/models/qwen_matrix.c)
+set(LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_vision_sidecar.c src/models/qwen_dense.c src/models/qwen_kernel_plan.c src/models/qwen_stage.c src/models/qwen_gemm.c src/models/qwen_f16_projection.c src/models/qwen_blas.c src/matrix_runtime.c src/models/qwen_vector.c src/models/qwen_hc.c src/models/qwen_hc_state.c src/models/qwen_attention.c src/models/qwen_indexer.c src/models/qwen_recurrent.c src/models/qwen_routed.c src/models/qwen_token_ops.c src/models/qwen_launch.c src/gpu_selection.c src/models/qwen_moe_vector.c src/models/qwen_route.c src/quantized_matrix.c src/gpu_scratch.c src/gpu_graphs.c src/gpu_resources.c src/gpu_transfers.c src/gpu_execution_resources.c src/models/qwen_snapshot_host.c src/models/qwen_vision_layout.c src/models/qwen_vision_input.c src/models/qwen_vision_matrix.c src/models/qwen_vision_launch.c src/models/qwen_vision_resize.c src/models/qwen_vision_identity.c src/models/qwen_vision_prompt_plan.c src/models/qwen_vision_prompt_scope.c src/models/qwen_vision_prepare.c src/models/qwen_vision_pixels.c src/vision_image_orientation.c)
+set(LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_matrix.h include/lie/qwen_stage.h include/lie/qwen_gemm.h include/lie/qwen_f16_projection.h include/lie/qwen_device_rope.h include/lie/qwen_blas.h include/lie/matrix_runtime.h include/lie/status.h include/lie/qwen_vector.h include/lie/qwen_hc.h include/lie/qwen_hc_state.h include/lie/qwen_attention.h include/lie/qwen_indexer.h include/lie/qwen_launch.h include/lie/qwen_recurrent.h include/lie/qwen_routed.h include/lie/qwen_token_ops.h include/lie/gpu_selection.h include/lie/gpu_launch.h include/lie/qwen_moe_vector.h include/lie/qwen_route.h include/lie/quantized_matrix.h include/lie/gpu_scratch.h include/lie/hip_gpu_scratch.h include/lie/host_allocator.h include/lie/gpu_graphs.h include/lie/hip_gpu_graphs.h include/lie/gpu_resources.h include/lie/gpu_transfers.h include/lie/hip_gpu_transfers.h include/lie/hip_vision_resources.hpp include/lie/gpu_execution_resources.h include/lie/hip_gpu_resources.h include/lie/hip_gpu_resources.hpp include/lie/qwen_vision_layout.h include/lie/qwen_vision_input.h include/lie/hip_qwen_vision_input.h include/lie/qwen_vision_matrix.h include/lie/hip_qwen_vision_matrix.h include/lie/qwen_vision_launch.h include/lie/hip_qwen_vision_kernels.h include/lie/hip_vision_kernels.hpp include/lie/release_plan.h include/lie/checked_release.hpp
+  include/lie/qwen_snapshot_host.h include/lie/qwen_vision_sidecar.h include/lie/qwen_vision_resize.h include/lie/qwen_vision_identity.h include/lie/qwen_vision_prompt_plan.h include/lie/qwen_vision_prompt_scope.h include/lie/qwen_vision_prepare.h include/lie/qwen_vision_pixels.h include/lie/vision_image_orientation.h adapters/gufo_matrix_observer.hpp adapters/gufo_matrix_plan.hpp)
+set(LIE_QWEN_DISPATCH_RECEIPT_FILES src/dispatch.c include/lie/dispatch.h
+  ${LIE_QWEN_MATRIX_BINDING_SOURCES} ${LIE_QWEN_DENSE_POLICY_SOURCES}
+  ${LIE_QWEN_MATRIX_CONTRACT_FILES} include/lie/kernel_plan.h include/lie/gguf.h
+  cmake/qwen-matrix.cmake adapters/gufo-state/matrix-plan-edits.json)
+set(LIE_QWEN_NUMERICAL_SOURCES kernels/hip/qwen_flash/small.hip kernels/hip/qwen_flash/activations.hip
+  kernels/hip/qwen_flash/q8_stage.hip kernels/hip/qwen_flash/q8_gemm.hip
+  kernels/hip/qwen_flash/q8_wave64.hip kernels/hip/qwen_flash/f16_projection.hip kernels/hip/qwen_flash/hc_down_f16.hip kernels/hip/qwen_flash/vector.hip kernels/hip/qwen_flash/hc.hip kernels/hip/qwen_flash/attention_prepare.hip kernels/hip/qwen_flash/indexer.hip kernels/hip/qwen_flash/attention.hip kernels/hip/qwen_flash/recurrent.hip kernels/hip/qwen_flash/routed.hip kernels/hip/qwen_flash/embedding_norm.hip kernels/hip/qwen_flash/router_moe.hip kernels/hip/qwen_flash/mtp_hidden.hip kernels/hip/selection.hip kernels/hip/qwen_flash/moe_vector.hip kernels/hip/qwen_flash/moe_batch_wave64.hip)
+set(LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/scalar.hpp
+  include/lie/hip_qwen_small.h include/lie/hip_qwen_activations.h
+  include/lie/hip_qwen_q8_stage.h kernels/hip/qwen_flash/q8_layout.hpp
+  include/lie/hip_qwen_q8_gemm.h kernels/hip/qwen_flash/q8_math.hpp kernels/hip/qwen_flash/q8_wave64.hpp
+  include/lie/hip_qwen_f16_projection.h kernels/hip/qwen_flash/f16_math.hpp
+  kernels/hip/qwen_flash/hc_mix_epilogue.hpp kernels/hip/qwen_flash/rope.hpp include/lie/hip_qwen_matrix.h include/lie/hip_qwen_vector.h kernels/hip/qwen_flash/vector_math.hpp
+  kernels/hip/qwen_flash/matrix_runtime.cpp kernels/hip/gpu_scratch.cpp kernels/hip/gpu_graphs.cpp kernels/hip/gpu_resources.cpp kernels/hip/gpu_transfers.cpp kernels/hip/qwen_flash/vision_input.cpp kernels/hip/qwen_flash/vision_matrix.cpp include/lie/hip_qwen_hc.h kernels/hip/qwen_flash/hc_combine.hpp kernels/hip/qwen_flash/hc_deferred.hpp kernels/hip/qwen_flash/reductions.hpp include/lie/hip_qwen_attention.h kernels/hip/qwen_flash/attention_prepare.hpp kernels/hip/qwen_flash/indexer.hpp kernels/hip/qwen_flash/attention.hpp include/lie/hip_qwen_recurrent.h kernels/hip/qwen_flash/recurrent.hpp include/lie/hip_qwen_routed.h kernels/hip/qwen_flash/routed.hpp kernels/hip/qwen_flash/iq2_signs.hpp include/lie/hip_qwen_token_ops.h include/lie/hip_gpu_selection.h kernels/hip/qwen_flash/embedding_norm.hpp kernels/hip/qwen_flash/router_moe.hpp kernels/hip/qwen_flash/mtp_hidden.hpp kernels/hip/selection.hpp include/lie/hip_qwen_moe_vector.h kernels/hip/qwen_flash/moe_layout.hpp kernels/hip/qwen_flash/moe_dot.hpp kernels/hip/qwen_flash/moe_vector.hpp kernels/hip/qwen_flash/moe_batch_wave64.hpp kernels/hip/qwen_flash/iq2_magnitudes.hpp kernels/hip/matrix_fragments.hpp adapters/hip/matrix-fragments-compat.hpp kernels/hip/packed_dot.hpp kernels/hip/mmq_quantizer.hpp adapters/hip/mmq-quantizer-compat.inc kernels/hip/quantized_formats.hpp kernels/hip/quantized_codebooks.hpp adapters/hip/quantized-formats-compat.hpp kernels/hip/architecture.inc kernels/hip/quantized_support.hpp kernels/hip/quantized_traits.hpp kernels/hip/quantized_dot.hpp kernels/hip/mmq_matrix.hpp adapters/hip/mmq-matrix-compat.inc include/lie/fast_division.h include/lie/quantized_geometry.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
+  ${LIE_QWEN_NUMERICAL_CONTRACT_FILES} adapters/gufo-state/small-gemm-owned-edits.json
+  third_party/gufo/qwen-small-port.json adapters/gufo-state/activations-owned-edits.json
+  third_party/gufo/qwen-activations-port.json adapters/gufo-state/q8-stage-owned-edits.json
+  third_party/gufo/qwen-q8-stage-port.json adapters/gufo-state/q8-gemm-owned-edits.json
+  third_party/gufo/qwen-q8-gemm-port.json adapters/gufo-state/f16-projection-owned-edits.json
+  third_party/gufo/qwen-f16-projection-port.json adapters/gufo-state/matrix-runtime-owned-edits.json
+  third_party/gufo/qwen-matrix-runtime-port.json adapters/gufo-state/vector-owned-edits.json
+  third_party/gufo/qwen-vector-port.json adapters/gufo-state/hc-owned-edits.json third_party/gufo/qwen-hc-port.json adapters/gufo-state/attention-owned-edits.json third_party/gufo/qwen-attention-port.json adapters/gufo-state/recurrent-owned-edits.json third_party/gufo/qwen-recurrent-port.json adapters/gufo-state/routed-owned-edits.json third_party/gufo/qwen-routed-port.json adapters/gufo-state/token-ops-owned-edits.json third_party/gufo/qwen-token-ops-port.json adapters/gufo-state/moe-vector-owned-edits.json third_party/gufo/qwen-moe-vector-port.json adapters/gufo-state/route-owned-edits.json third_party/gufo/qwen-route-port.json adapters/gufo-state/mmq-policy-owned-edits.json third_party/gufo/mmq-policy-port.json adapters/gufo-state/matrix-fragments-owned-edits.json third_party/gufo/matrix-fragments-port.json adapters/gufo-state/packed-dot-owned-edits.json third_party/gufo/packed-dot-port.json adapters/gufo-state/mmq-quantizer-owned-edits.json third_party/gufo/mmq-quantizer-port.json adapters/gufo-state/quantized-formats-owned-edits.json third_party/gufo/quantized-formats-port.json adapters/gufo-state/quantized-support-owned-edits.json third_party/gufo/quantized-support-port.json adapters/gufo-state/quantized-dot-owned-edits.json third_party/gufo/quantized-dot-port.json adapters/gufo-state/mmq-matrix-owned-edits.json third_party/gufo/mmq-matrix-port.json adapters/gufo-state/gpu-scratch-owned-edits.json third_party/gufo/gpu-scratch-port.json adapters/gufo-state/gpu-graphs-owned-edits.json third_party/gufo/gpu-graphs-port.json adapters/gufo-state/gpu-resources-owned-edits.json third_party/gufo/gpu-resources-port.json adapters/gufo-state/vision-storage-owned-edits.json third_party/gufo/vision-storage-port.json adapters/gufo-state/vision-matrix-owned-edits.json third_party/gufo/vision-matrix-port.json adapters/gufo-state/vision-resources-owned-edits.json third_party/gufo/vision-resources-port.json)
+
+set(LIE_QWEN_WAVE64_NUMERICAL_SOURCES kernels/hip/qwen_flash/q8_wave64.hip kernels/hip/qwen_flash/moe_batch_wave64.hip)
+
+set(LIE_QWEN_VENDOR_SOURCES kernels/hip/qwen_flash/matrix_runtime.cpp kernels/hip/gpu_scratch.cpp kernels/hip/gpu_graphs.cpp kernels/hip/gpu_resources.cpp kernels/hip/gpu_transfers.cpp kernels/hip/qwen_flash/vision_input.cpp kernels/hip/qwen_flash/vision_matrix.cpp)
+
+# Vision retains the encoder target's O2 context, separate from text fast-math.
+set(LIE_QWEN_VISION_NUMERICAL_SOURCES kernels/hip/qwen_vision/launch.hip)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_VISION_NUMERICAL_SOURCES}
+  kernels/hip/qwen_vision/kernels.hpp adapters/gufo-state/vision-kernels-owned-edits.json
+  third_party/gufo/vision-kernels-port.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES adapters/gufo-state/checked-roots-owned-edits.json third_party/gufo/checked-roots-port.json src/release_plan.c cmake/release-plan.cmake)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/weight_upload.h include/lie/hip_weight_upload.h include/lie/hip_weight_upload.hpp
+  src/weight_upload.c kernels/hip/weight_upload.cpp cmake/weight-upload.cmake cmake/provider/Link.cmake
+  adapters/gufo-state/construction-owned-edits.json third_party/gufo/weight-upload-port.json)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/row_reader.h include/lie/row_stage.h src/row_reader.c src/row_stage.c
+  adapters/gufo_ngram.hpp adapters/gufo-state/reader-retirement-owned-edits.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/file_mapping.h src/file_mapping.c cmake/file-mapping.cmake adapters/gufo-state/file-mapping-owned-edits.json third_party/gufo/file-mapping-port.json src/gguf.c cmake/model-storage.cmake)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/gguf_string.h include/lie/gguf_metadata.h src/gguf_metadata.c cmake/gguf-metadata.cmake adapters/gufo-state/gguf-metadata-owned-edits.json third_party/gufo/gguf-metadata-port.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/gguf_tensor_store.h src/gguf_tensor_store.c src/gguf_geometry.c src/gguf_decode_internal.h cmake/gguf-tensors.cmake adapters/gufo-state/gguf-tensors-owned-edits.json third_party/gufo/gguf-tensors-port.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/gguf_reader.h include/lie/gguf_split_path.h src/gguf_reader.c src/gguf_split_path.c cmake/gguf-reader.cmake adapters/gufo-state/gguf-reader-owned-edits.json third_party/gufo/gguf-reader-port.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/qwen_gguf_config.h include/lie/qwen_gguf_catalog.h
+  src/models/qwen_gguf_config.c src/models/qwen_gguf_catalog.c
+  cmake/qwen-gguf-catalog.cmake adapters/gufo-state/qwen-catalog-owned-edits.json
+  third_party/gufo/qwen-catalog-port.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/session_storage.h include/lie/session_storage.hpp src/session_storage.c
+  cmake/session-storage.cmake adapters/gufo-state/qwen-session-host-owned-edits.json
+  third_party/gufo/qwen-session-host-port.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/qwen_session_control.h src/models/qwen_session_control.c
+  include/lie/qwen_pending_values.h include/lie/qwen_pending_values.hpp
+  src/models/qwen_pending_values.c adapters/gufo-state/qwen-pending-values-owned-edits.json
+  cmake/qwen-session-control.cmake adapters/gufo-state/qwen-session-control-owned-edits.json
+  third_party/gufo/qwen-session-control-port.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/qwen_model_construction.h src/models/qwen_model_construction.c
+  adapters/gufo-state/qwen-model-construction-owned-edits.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  adapters/gufo-state/qwen-snapshot-host-owned-edits.json
+  adapters/gufo-state/qwen-vision-resize-owned-edits.json
+  third_party/gufo/qwen-vision-resize-port.json
+  adapters/gufo-state/qwen-vision-identity-owned-edits.json
+  third_party/gufo/qwen-vision-identity-port.json
+  adapters/gufo-state/qwen-vision-tokenizer-owned-edits.json
+  adapters/gufo-state/qwen-vision-render-owned-edits.json
+  adapters/gufo-state/qwen-vision-prompt-plan-owned-edits.json
+  adapters/gufo-state/qwen-vision-pixels-owned-edits.json
+  adapters/gufo-state/qwen-vision-prompt-scope-owned-edits.json
+  adapters/gufo-state/qwen-vision-prompt-rgb-owned-edits.json
+  adapters/gufo-state/qwen-vision-prompt-tokens-owned-edits.json
+  adapters/gufo-state/qwen-vision-prompt-grids-owned-edits.json
+  adapters/gufo-state/qwen-vision-session-grids-owned-edits.json
+  adapters/gufo-state/vision-image-orientation-owned-edits.json
+  adapters/gufo-state/vision-image-decode-owned-edits.json
+  adapters/gufo-state/qwen-vision-retained-construction-owned-edits.json
+  adapters/gufo-state/qwen-vision-sidecar-owned-edits.json
+  adapters/gufo-state/qwen-vision-input-policy-owned-edits.json
+  adapters/gufo-state/qwen-session-vision-control-owned-edits.json
+  include/lie/vision_image_decode.h src/vision_image_decode.c)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES adapters/gufo_vision_tokenizer.hpp)

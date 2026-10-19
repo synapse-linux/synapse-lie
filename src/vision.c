@@ -69,6 +69,40 @@ lie_status lie_image_inspect(const lie_image_input *in,
   *out = (lie_image_dimensions){w, h};
   return LIE_OK;
 }
+lie_status lie_vision_batch_validate(const lie_chat_template *chat,
+                                     const lie_image_input *images, size_t count,
+                                     lie_error *e) {
+  if (!chat || !images || !count || count > LIE_VISION_MAX_IMAGES ||
+      (chat->count && !chat->messages))
+    return invalid(e, "invalid vision prompt input");
+  uint64_t pixels = 0, bytes = 0;
+  for (size_t i = 0; i < count; ++i) {
+    const lie_image_input *image = &images[i];
+    if (image->message_index >= chat->count)
+      return invalid(e, "invalid image placement/header");
+    const lie_chat_message *message = &chat->messages[image->message_index];
+    if (message->role != LIE_CHAT_USER || image->text_offset > message->bytes ||
+        (image->text_offset < message->bytes &&
+         (!message->content ||
+          ((unsigned char)message->content[image->text_offset] & 0xc0) == 0x80)))
+      return invalid(e, "invalid image placement/header");
+    lie_image_dimensions dims;
+    if (lie_image_inspect(image, &dims, e) != LIE_OK)
+      return invalid(e, "invalid image placement/header");
+    if (i && (image->message_index < images[i-1].message_index ||
+        (image->message_index == images[i-1].message_index &&
+         image->text_offset < images[i-1].text_offset)))
+      return invalid(e, "unordered image placement");
+    pixels += (uint64_t)dims.width * dims.height;
+    bytes += image->bytes;
+    if (pixels > LIE_VISION_MAX_PIXELS || bytes > LIE_VISION_MAX_BYTES) {
+      if (e) snprintf(e->message, sizeof(e->message),
+                      "vision input budget exceeded");
+      return LIE_RESOURCE_LIMIT;
+    }
+  }
+  return LIE_OK;
+}
 static int sextet(unsigned char c) {
   if (c >= 'A' && c <= 'Z')
     return c - 'A';

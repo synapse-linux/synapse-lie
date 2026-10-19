@@ -1,0 +1,42 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 GLM selected and OFF source/product linkage",
+  "source_snapshot_commit": "b0dd2446",
+  "scope": "The GLM selected batched prefill/fused-decode profile and a separate generic OFF profile compile and link the same C17 GLM provider into both synapse-lie-bench and synapse-lie-server",
+  "source_package": "Read-only prepared GLM numerical packages under worktrees/glm53-matrix-selection-plan/.deps; CMake validates them against config/glm53-*-port.json",
+  "selected_profile": {
+    "build": "build/ref-e07-glm-product-20261017",
+    "cmake_cache_sha256": "761e156262662df60636e982f7caa3fb98ffe77b12094ef1a6833376fb7f3533",
+    "options": ["LIE_GLM53_RUNTIME=ON", "LIE_GLM53_QWEN_MMQ=ON", "LIE_GLM53_BATCH_PREFILL=ON", "LIE_GLM53_QWEN_PROJECTIONS_PREFILL=ON", "LIE_GLM53_QWEN_PROJECTIONS_DECODE=ON", "LIE_GLM53_GPU_SCOPES_PREFILL=ON", "LIE_GLM53_GPU_SCOPES_DECODE=ON", "LIE_GLM53_FUSED_DECODE=ON", "LIE_C17_ROW_READER=OFF", "LIE_GUFO_REFERENCE_BENCH=OFF", "gfx1151"],
+    "build_id": "glm53-shared-core-cfg2c6b6622a28e",
+    "bench_sha256": "577ec5e2ec8b4e0dee73c7d485bd14c1ddd33fd08c90f999292fe9f21cb45b14",
+    "server_sha256": "4e13f9d67632ef7a335823b8e15232998793f36da7f4833af9f937783fc6758e"
+  },
+  "off_profile": {
+    "build": "build/ref-e07-glm-product-off-20261017",
+    "cmake_cache_sha256": "38065f92f9620509a184f084dfe8305bb7ced3de0b7a537c09f827324db4e4fd",
+    "options": ["LIE_GLM53_RUNTIME=ON", "LIE_GLM53_QWEN_MMQ=OFF", "LIE_GLM53_BATCH_PREFILL=OFF", "LIE_GLM53_QWEN_PROJECTIONS_PREFILL=OFF", "LIE_GLM53_QWEN_PROJECTIONS_DECODE=OFF", "LIE_GLM53_GPU_SCOPES_PREFILL=OFF", "LIE_GLM53_GPU_SCOPES_DECODE=OFF", "LIE_GLM53_FUSED_DECODE=OFF", "LIE_C17_ROW_READER=OFF", "LIE_GUFO_REFERENCE_BENCH=OFF", "gfx1151"],
+    "build_id": "glm53-shared-core-cfgb565df49cfa3",
+    "bench_sha256": "bd4152960dfd81cb90e89c8fe3574cb7714ff80ccf228719a703598980e2f7f4",
+    "server_sha256": "80a8574a3e88a92c5e407e5557ef571633b30581404528865ccc6c5ae67a8654"
+  },
+  "checks": [
+    {"command": "cmake configure standalone selected GLM HIP profile using verified LIE_GLM53_PORT_ROOT", "exit_code": 0, "cmake_cache_sha256": "703c7442f1b9873bd4aa5010e2d07580b8113151eb61d8a457a674dbaea7923d"},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-linked-20261017 --target synapse-lie-glm53 -j2", "exit_code": 0},
+    {"command": "cmake configure selected GLM integrated products", "exit_code": 0},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "cmake configure generic OFF GLM integrated products", "exit_code": 0},
+    {"command": "ROCR_VISIBLE_DEVICES=-1 HIP_VISIBLE_DEVICES=-1 cmake --build build/ref-e07-glm-product-off-20261017 --target synapse-lie-bench synapse-lie-server -j2", "exit_code": 0},
+    {"command": "four GPU-masked bench/server --build-info calls", "exit_code": 0, "evidence": "evidence/ref-e07-glm-linked-20261017/build-info.json", "evidence_sha256": "cee3913c2e290090f1172ce2eadf75a39ed352ef7ffdd2106e920f7695b3e175"}
+  ],
+  "retained_failures": [
+    {"exit_code": 1, "reason": "Initial standalone configure omitted the required prefill GPU scope; corrected at the same source snapshot", "evidence": "evidence/ref-e07-glm-linked-20261017/configure-attempt.json"},
+    {"exit_code": 1, "reason": "Second configure used an absent default local quant package; the documented read-only package root was selected and every source hash verified", "evidence": "evidence/ref-e07-glm-linked-20261017/configure-attempt.json"},
+    {"exit_code": 1, "reason": "Initial integrated configure inherited a Gufo-specific Qwen row-reader requirement; disabled that unrelated option for the GLM product profile", "evidence": "evidence/ref-e07-glm-linked-20261017/product-configure-attempt.json"}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": ["E07 Qwen selected route and exact reached-launch source verification", "E07 GLM runtime dispatch/OFF behavior on original model in E11", "E08-E13"]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen physical MTP batch controller in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "The selected model stores the physical MTP batch cost state as a C17 value. C17 chooses common draft width and updates observed costs. Per-session acceptance remains a borrowed estimator and GPU MTP rounds remain unchanged C++ leaves.",
+  "source_sha256": {
+    "CMakeLists.txt": "484960447f74dc0f68b99a934a56393324cdf6a01586d24afcfbd12a66dc9be0",
+    "cmake/qwen-session-control.cmake": "ca596401e100d85cdef0881c85778d48fb3bcb03f5d5ddc0ddbbb315180fa76d",
+    "cmake/provider/Link.cmake": "980608f431f7fd6740605beadae03cf99dba71550b8aca89b9835cfc5b614006",
+    "cmake/gufo-runtime/CMakeLists.txt": "ac03d77044eddd92af0f8e38937d5556530dc9a214f21f18b603cd98e04bf030",
+    "cmake/provider/Source.cmake": "ce27d7e6f3e9675c8fee05949c9babd7735bd237c92ab400eea7219f3a668c57",
+    "include/lie/qwen_mtp_batch.h": "8d154351a5d0353ccd17233fc30ea01b30b3da6dad0cbf0a9f94f2d0054e1393",
+    "src/models/qwen_mtp_batch.c": "d2f3fd8eb26a856486d70037376e515ed414ea7bee5ebe2a260625fa58a11ba4",
+    "tests/test_qwen_mtp_batch.cpp": "5ba99ebfdf9d808e26661365dbf9b950cf13a2f4f4db94d0cece61fe134a34e8",
+    "adapters/gufo-state/qwen-mtp-batch-owned-edits.json": "5a6e6765679437aca2816e126d39fa3b489dbc509b0107b0fcc54de8f0e46f0c"
+  },
+  "original_oracle": {
+    "policy_header_sha256": "b95ba8bfb8681cc6aeeabaf8e6443a33890b8012e776c61c36b2cdcbe5019a1b",
+    "cost_header_sha256": "4525acb9dee892ea0597b92135943f9c1fadd9c7d1ee1a1bf1aa9ff295424102",
+    "cost_table": "All 120 pinned float literals and table order match byte-for-byte",
+    "policy_decisions": "6912/6912 original C++ versus C17 draft widths match across 9 contexts, 8 occupancies and 96 evolving observations per cohort"
+  },
+  "validation": {
+    "recipe": "4/4 selected source edits matched uniquely and compiled",
+    "strict_c17_syntax": "exit0: -std=c17 -Wall -Wextra -Werror -Wpedantic -ffp-contract=off",
+    "asan_ubsan": "exit0: the same 6912-decision original-controller oracle with address and undefined sanitizers; ASAN_OPTIONS=detect_leaks=0 because leak sanitizer is unavailable",
+    "focused_ctest": "3/3 exit0: original MTP batch policy, isolated batch admission and original session controller oracle",
+    "linked_symbols": "The optimized bench contains lie_qwen_mtp_batch_choose and lie_qwen_mtp_batch_observe",
+    "gpu_masked_build_info": "optimized bench/server exit0",
+    "git_diff_check": "exit0"
+  },
+  "build": {
+    "provider_receipt": "build/ref-e-mtp-batch-r124-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "d943978040874870bf525ede931075f644c54fcb26f2b7c52972062a7723bde2",
+    "product_dir": "build/ref-e-mtp-batch-product-r102-20261017",
+    "bench_sha256": "cc6682582837e4546e70c991a81698b70d21e93df58ee06383fbc0fa53cab5fc",
+    "server_sha256": "8141bb4370eeadecf7b9551ed5ec5c5a99843692ff877793c96349a23cf89576"
+  },
+  "evidence_limits": [
+    "No original-model MTP/GPU performance, memory-fit or quality evidence from this increment",
+    "Per-session draft acceptance and active MTP/GPU scheduling remain in the provider, as do Model/Session lifetimes",
+    "Historical approximately 1570 PP comparison remains deferred until phase E implementation is complete"
+  ]
+}

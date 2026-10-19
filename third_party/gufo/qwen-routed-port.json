@@ -1,0 +1,39 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r14-20261016/src/models/qwen38_flash_next/kernels/rocm",
+  "reference_files": {
+    "kernels.hip.cpp": "e03ce1853528303d029ed060bdd0a8aa632ea3acbfa9d523c44c0c6f62f015ec",
+    "q2_scaled_input.inc": "b442b8349504307aae51569f75cba5864fd508e2cf7e49bdc5a99ef1a193cdc2",
+    "q2_down_half_storage.inc": "4fbb410e6252e36435c89d2a3ec451876a876cee9c72d8d8e516555a28d0fe42",
+    "q2_iq2_fixed_bounds.inc": "72a5ab5c6e3d6a974faff12ba6b8663b2a5fb7cdedf7fd89babe5c0d23d288d2",
+    "mmq/ggml-common.h": "3a6ac624e0c93e18168e31fd6c2b0f418dc6528723e2f489d6b272393bd6555b"
+  },
+  "exact_sections": {
+    "main": "4f9199b6dd92d0ec8417df4bf1b3077547b19a5f6a7cf3224d23c024398e4c1f",
+    "fixed_bounds": "72a5ab5c6e3d6a974faff12ba6b8663b2a5fb7cdedf7fd89babe5c0d23d288d2",
+    "half_storage": "1356e51efdc00f30ab07c67b460b802b81990f003089460d50b06e2806691e1b",
+    "scaled_pack": "f60ec37d1858d31c7e3358759fca0bfabf795f5110cd17625a934b4436ebecd5",
+    "signs_source": "f05e7b14e05950fcfb8639f686295c97652e3506170edad39a65e52382a2f355"
+  },
+  "arithmetic_changed": false,
+  "gpu_qualified": false,
+  "performance_measured": false,
+  "source_notice": "third_party/gufo-NOTICE and embedded ggml MIT in iq2_signs.hpp",
+  "source_formats": [
+    "IQ2_XXS",
+    "Q2_K",
+    "Q4_K",
+    "Q5_K",
+    "Q5_1",
+    "Q8_0"
+  ],
+  "launcher_helpers": [
+    "LaunchRoutedIQ2",
+    "LaunchRoutedQ2",
+    "LaunchRoutedF16",
+    "LaunchRoutedGatedF16",
+    "LaunchRoutedQ2Scaled",
+    "LaunchRoutedQ2HalfStorage"
+  ]
+}

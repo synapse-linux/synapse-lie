@@ -1,0 +1,55 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.1 / E06c source and host boundary",
+  "scope": "Selected Qwen decode, batch and MTP sampler type, sequence member and observation calls use a LIE request adapter over C17 state; immutable configuration, grammar mask and numerical distribution leaves remain borrowed",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-selected-sampler-owned-edits.json",
+  "source_recipe_sha256": "120a7b912c3363d4d2c5044f29cf56508a179882a61b2ff02ad4d8a72704f9c7",
+  "selected_adapter": "adapters/gufo_selected_request_sampler.hpp",
+  "selected_adapter_sha256": "e969ebc5d49967602c5a7541e062cdde8280ccafa0d7e05824f7c20fe3042166",
+  "generated_qwen_sources_sha256": {
+    "engine.hpp": "88eb21dad48253a8ab6d7fb2a519f326ba53aa74fa49adc06b814e2a7936c42d",
+    "engine.cpp": "f3511f0a658b640b0d59914cbba4a56679d0d2fe4c067ad93a4d31adf4111cb9",
+    "mtp_sampling.hpp": "ac421578792173136d329bcf559aa1a54033e7a42b513e4cc7f45f14d60f793c"
+  },
+  "selected_provider_build_receipt": "evidence/ref-e-selected-sampler-r195-20261017/result.json",
+  "selected_provider_build_receipt_sha256": "7f87ad74ba7c2dc0b02ffe710a4ef02c7cc95395f5d13a16a3d8697ccf6b1436",
+  "format_only_provider_build_receipt": "evidence/ref-e-selected-sampler-format-r196/result.json",
+  "format_only_provider_build_receipt_sha256": "608872acd68b0c050c3d6a6c19c2741c6053cbbe673abb4e8a924847bf45163b",
+  "c17_off_provider_build_receipt": "evidence/ref-e-selected-sampler-c17off-r197/result.json",
+  "c17_off_provider_build_receipt_sha256": "e8e469aa789ad2702397b896fa85c929dd43bda42feb3024c034059a7a4ebad7",
+  "focused_checks": "evidence/ref-e-selected-sampler-r195-20261017/focused-checks.json",
+  "focused_checks_sha256": "44ac839d0a0e9dd68e06e7db4d7ebcb2d8e1c6f3294e64bc2f95f1ca0ab3bb77",
+  "selected_host_test_sha256": "fdb8dc0f58731c4101e04c459ab01137ba986ebf287992703e863d0e15dbf508",
+  "product_cmake_sha256": "24a98033218c402ff57d15fda47e9d630a865803b274e1b09c8338bee0186e24",
+  "checks_summary": [
+    "Pinned source-bound HIP provider builds: selected and format-only exit 0 with GPU visibility masked",
+    "Selected linked bench/server and format-only linked bench/server builds exit 0",
+    "Nine normal focused grammar, tool, AR, MTP, state and capture tests exit 0",
+    "The same nine focused tests exit 0 with ASan/UBSan",
+    "The selected host test compiles with LIE_QWEN_Q2_OPTIMIZED=1 and a static type assertion proves it exercises the distinct LIE adapter; the format-only test asserts the provider alias and exits 0",
+    "C17-sampling OFF source-bound HIP and linked bench/server builds exit 0 with the provider alias",
+    "All three GPU-masked bench build-info commands and git diff --check exit 0"
+  ],
+  "retained_failures": [
+    "An earlier source recipe placement produced an exact replacement-count failure before staging; the recipe was placed after the final Qwen session edits and the pinned build then passed",
+    "The first extended MTP capture CTest exited 1 because its fixture executable target had not been built; building it and rerunning the same test passed normally and with sanitizers",
+    "The first format-only product build exited 1 because the host test lacked the direct alias header and optimized-only Vision helpers were unused under -Werror; the include and compile guard were corrected before the successful rebuild",
+    "The first green selected host tests did not compile with LIE_QWEN_Q2_OPTIMIZED=1 and therefore compared the provider alias with itself; the compile definition was added and the normal/sanitizer suites rerun"
+  ],
+  "invariants": [
+    "The selected Qwen sequence stores the LIE adapter; decode, batch draw snapshots, MTP and observer consume the same request type",
+    "Mutable history, penalties, DRY, grammar state, RNG and deferred draw remain in the C17 request owner",
+    "The adapter borrows the pinned configuration, grammar mask, distribution ranking and numerical leaves without changing the sampling policy or draw order",
+    "The generic Gufo speculative residual caller retains its provider SamplerState",
+    "Format-only and C17-sampling OFF paths retain the provider sampler alias; both linked products were built"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E06c original-model grammar/tool/AR/MTP error, history, RNG and output-ID parity in E11",
+    "E07 through E13 and the phase-end historical Q2 performance check"
+  ]
+}

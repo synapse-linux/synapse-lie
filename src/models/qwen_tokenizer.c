@@ -83,6 +83,9 @@ void lie_qwen_tokenizer_close(lie_qwen_tokenizer **ptr) {
 uint32_t lie_qwen_tokenizer_vocab_size(const lie_qwen_tokenizer *t) {
     return t ? t->count : 0;
 }
+int32_t lie_qwen_tokenizer_eos_id(const lie_qwen_tokenizer *t) {
+    return t && t->eos_id<=INT32_MAX ? (int32_t)t->eos_id : -1;
+}
 lie_status lie_qwen_tokenizer_open(const lie_gguf_catalog *c, lie_qwen_tokenizer **out,
                                   lie_error *e) {
     if (!out) return fail(e,LIE_INVALID,"Missing Qwen tokenizer output");
@@ -248,20 +251,16 @@ static size_t find_special(const char *text,size_t bytes,const token *tok,size_t
     }
     return SIZE_MAX;
 }
-lie_status lie_qwen_tokenize(const lie_qwen_tokenizer *t, const char *text, size_t n,
-                            int special, int32_t *out, size_t capacity, size_t *required,
-                            lie_error *e) {
-    if (required) *required=0;
-    if (!t || !required || (!text && n) || (!out && capacity) || (special!=0 && special!=1))
-        return fail(e,LIE_INVALID,"Invalid Qwen tokenizer arguments");
-    if (n>LIE_QWEN_TOKENIZER_MAX_INPUT_BYTES) return fail(e,LIE_RESOURCE_LIMIT,"Qwen tokenizer input exceeds 32 MiB");
-    if (!n) return LIE_OK;
+static lie_status tokenize_owned(const lie_qwen_tokenizer *t,const char *text,size_t n,
+                                 int special,int32_t **out,size_t *count,
+                                 const char **reason) {
     size_t work_capacity=n<4096?n:4096;
     int32_t *ids=malloc(work_capacity*sizeof(*ids));
     size_t *occurrence=special && t->special_count?malloc(t->special_count*sizeof(*occurrence)):NULL;
     if (!ids || (special && t->special_count && !occurrence)) {
         free(ids);free(occurrence);
-        return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate token work space");
+        *reason="Cannot allocate token work space";
+        return LIE_RESOURCE_LIMIT;
     }
     size_t used=0,pos=0;
     lie_status status=LIE_OK;
@@ -295,15 +294,48 @@ lie_status lie_qwen_tokenize(const lie_qwen_tokenizer *t, const char *text, size
         }
     }
     free(occurrence);
-    if (status==LIE_OK) {
-        *required=used;
-        if (used>capacity) status=LIE_BUFFER_SMALL;
-        else if (used) memcpy(out,ids,used*sizeof(*ids));
+    if (status!=LIE_OK) {
+        free(ids);
+        *reason="Cannot tokenize qwen35 input";
+        return status;
     }
+    *out=ids;*count=used;
+    return LIE_OK;
+}
+lie_status lie_qwen_tokenize(const lie_qwen_tokenizer *t, const char *text, size_t n,
+                            int special, int32_t *out, size_t capacity, size_t *required,
+                            lie_error *e) {
+    if (required) *required=0;
+    if (!t || !required || (!text && n) || (!out && capacity) || (special!=0 && special!=1))
+        return fail(e,LIE_INVALID,"Invalid Qwen tokenizer arguments");
+    if (n>LIE_QWEN_TOKENIZER_MAX_INPUT_BYTES) return fail(e,LIE_RESOURCE_LIMIT,"Qwen tokenizer input exceeds 32 MiB");
+    if (!n) return LIE_OK;
+    int32_t *ids=NULL;size_t used=0;const char *reason=NULL;
+    lie_status status=tokenize_owned(t,text,n,special,&ids,&used,&reason);
+    if (status!=LIE_OK) return fail(e,status,reason);
+    *required=used;
+    if (used>capacity) status=LIE_BUFFER_SMALL;
+    else if (used) memcpy(out,ids,used*sizeof(*ids));
     free(ids);
     return status==LIE_OK ? status :
         fail(e,status,status==LIE_BUFFER_SMALL ? "Qwen token buffer is too small" :
             "Cannot tokenize qwen35 input");
+}
+lie_status lie_qwen_tokenize_alloc(const lie_qwen_tokenizer *t,const char *text,size_t n,
+                                  int special,int32_t **out,size_t *count,lie_error *e) {
+    if (count) *count=0;
+    if (!t || !out || *out || !count || (!text && n) || (special!=0 && special!=1))
+        return fail(e,LIE_INVALID,"Invalid Qwen tokenizer arguments");
+    if (n>LIE_QWEN_TOKENIZER_MAX_INPUT_BYTES)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen tokenizer input exceeds 32 MiB");
+    if (!n) return LIE_OK;
+    const char *reason=NULL;
+    lie_status status=tokenize_owned(t,text,n,special,out,count,&reason);
+    return status==LIE_OK ? status : fail(e,status,reason);
+}
+void lie_qwen_token_ids_free(int32_t **ptr) {
+    if (!ptr) return;
+    free(*ptr);*ptr=NULL;
 }
 
 lie_status lie_qwen_tokenize_prompt(const lie_qwen_tokenizer *t,

@@ -85,7 +85,7 @@ static json_object *identity(const struct config *c) {
     num(j,"prefill_capacity",c->chunk);
     str(j,"timing_clock","CLOCK_MONOTONIC");
     str(j,"wall_clock_scope","CLOCK_REALTIME for telemetry correlation only; durations use monotonic phase bounds");
-    str(j,"unsupported","MTP, cold-file loading, allocation-exact HIP peak, quality/FP64 oracle");
+    str(j,"unsupported","cold-file loading, allocation-exact HIP peak, MTP quality/FP64 oracle");
 #ifdef LIE_BENCH_REFERENCE
     str(j,"execution","upstream-native-batch");
 #else
@@ -345,7 +345,9 @@ int main(int argc,char **argv) {
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"score"))return score_main(argc,argv);
     extern int lie_core_bench_main(int,char **);
     extern int lie_state_bench_main(int,char **);
-    for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"core"))return lie_core_bench_main(argc,argv);
+    for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&
+        (!strcmp(argv[i+1],"core")||!strcmp(argv[i+1],"corpus-walk-core")))
+        return lie_core_bench_main(argc,argv);
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")&&!strcmp(argv[i+1],"state"))return lie_state_bench_main(argc,argv);
 #endif
     for(int i=1;i+1<argc;++i)if(!strcmp(argv[i],"--suite")){

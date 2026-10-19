@@ -4,6 +4,7 @@
 #define LIE_SAMPLING_H
 #include "lie/dry.h"
 #include "lie/executor.h"
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #ifdef __cplusplus
@@ -45,6 +46,53 @@ typedef struct {
   double temperature, top_p;
   uint32_t top_k;
 } lie_sampling;
+/* Scalar request controls for the selected model sampler. Constraint, DRY and
+ * bias storage remain separate immutable request loans. Existing dense-row
+ * options keep their ABI and projection unchanged. */
+typedef struct {
+  float temperature;
+  int32_t top_k;
+  float top_p, min_p;
+  size_t min_keep;
+  int64_t seed;
+  float repeat_penalty;
+  size_t repeat_last_n;
+  float frequency_penalty, presence_penalty;
+} lie_sampling_policy;
+typedef enum {
+  LIE_SAMPLING_POLICY_OK,
+  LIE_SAMPLING_POLICY_TEMPERATURE,
+  LIE_SAMPLING_POLICY_TOP_K,
+  LIE_SAMPLING_POLICY_TOP_P,
+  LIE_SAMPLING_POLICY_MIN_P,
+  LIE_SAMPLING_POLICY_SEED,
+  LIE_SAMPLING_POLICY_REPEAT,
+  LIE_SAMPLING_POLICY_FREQUENCY,
+  LIE_SAMPLING_POLICY_PRESENCE
+} lie_sampling_policy_status;
+void lie_sampling_policy_init(lie_sampling_policy *);
+lie_sampling_policy_status lie_sampling_policy_validate(const lie_sampling_policy *);
+bool lie_sampling_policy_penalties_enabled(const lie_sampling_policy *,
+                                           bool has_dry, bool has_bias);
+bool lie_sampling_policy_uses_random(const lie_sampling_policy *);
+bool lie_sampling_policy_unmodified_argmax(const lie_sampling_policy *,
+                                            bool has_constraint,
+                                            bool has_dry, bool has_bias);
+/* Request-owned draw state. A deferred residual token is consumed only after
+ * vocabulary and grammar checks; failed checks leave it pending. Numerical
+ * distribution helpers may borrow &rng, but may not retain that pointer. */
+typedef struct {
+  uint64_t rng;
+  uint32_t pending;
+  bool has_pending;
+} lie_sampling_draw_state;
+void lie_sampling_draw_init(lie_sampling_draw_state *, uint64_t);
+void lie_sampling_draw_copy(lie_sampling_draw_state *,
+                            const lie_sampling_draw_state *);
+void lie_sampling_draw_set_rng(lie_sampling_draw_state *, uint64_t);
+void lie_sampling_draw_clear_pending(lie_sampling_draw_state *);
+bool lie_sampling_draw_defer(lie_sampling_draw_state *, uint32_t);
+bool lie_sampling_draw_peek(const lie_sampling_draw_state *, uint32_t *);
 /* Compatibility owner for original CUDA-client host comparison and fallback
  * sampling. This preserves TensorFold's keyed full-row contract; new core
  * clients should use the dense row API below or their selected device sampler. */

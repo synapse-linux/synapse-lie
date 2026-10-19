@@ -81,6 +81,11 @@ bool lie_row_stage_uses_reader(const lie_row_stage *, const lie_row_reader *);
 bool lie_row_stage_retained(const lie_row_stage *, lie_row_ticket);
 /* Final compatibility drain, may wait for issued reads. Retire claimed GPU
  * consumers first. Destroy this pool BEFORE destroying its borrowed reader. */
+/* Checked variant preserves *stage if a reader ticket cannot be retired.
+ * No concurrent API calls or live claimed GPU consumer. Completed slots are
+ * not waited/collected twice on retry. Read IO/CANCELLED completions are final
+ * outcomes and release their borrow; a protocol/ownership refusal retains it. */
+lie_row_status lie_row_stage_close(lie_row_stage **stage);
 void lie_row_stage_destroy(lie_row_stage *);
 #ifdef __cplusplus
 }

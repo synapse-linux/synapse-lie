@@ -1,0 +1,85 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07.QR2c selected Qwen HC next-norm and steering host transition",
+  "source_snapshot_commit": "f11f8ce9",
+  "scope": "Single and batched selected HC callers use one C17 host route for next combine gamma, post-steering F16/Q8 stage invalidation and normed flag. PLE/head pointer selection, steering and observation order, stage effects, numerical HIP calls, borrowed state and scratch lifetime remain in the executor. Format-only source retains original decisions. No model inference or GPU execution.",
+  "source_sha256": {
+    "CMakeLists.txt": "520e1d3950f680f615280152c200d7454ba3e85ed6ca70c33219bf34e099ce10",
+    "cmake/provider/Source.cmake": "c0eb2188c2b81e59c5e46efac83c93f3203cc37653a1bd88c827061b2de1c8de",
+    "include/lie/qwen_hc_state.h": "ebd4cbcf0e672d0108261d1b497a6cd4916e474ad3aab15b3b3b3e588254e9ca",
+    "src/models/qwen_hc_state.c": "d0d97b5098c4d933eac7ff5db62ceeda5b296105ed62dc97fe6ef09636f4881a",
+    "adapters/gufo-state/qwen-hc-next-norm-host-owned-edits.json": "271e333538bc968cf9d7d3f04eddae3218152ef57dfc96a5ca091aa33735fcd1",
+    "tests/test_qwen_hc.c": "3bb953b25e8735131563bb5c170726224beb056b4913067c0348bc9b14cec985",
+    "tests/qwen_hc_next_norm_recipe.cmake": "3b9365302c831409aaa78bcde71da20c061f602962d1345147d178893d3caf10",
+    "docs/development/E07-QWEN-HC-RECURRENT-REMAINDER-2026-10-17.md": "11df6201957388de79d10d5e970da1a8d69e7974c88ef8ae2faac9456bb6febb"
+  },
+  "profiles": {
+    "selected": {
+      "provider_build": "build/ref-e07-qwen-hc-next-r1-20261017",
+      "provider_receipt_sha256": "81b1f8566b01646e8a766de0c16c57dca4632e1753663ff44310aa66fa66c564",
+      "provider_libraries_hash_verified": 3,
+      "executor_cpp_sha256": "d7ef0a1f37cc8cb166ca36a87ba586bd86276c187bc14e33e53562d6a3509ac4",
+      "batch_cpp_sha256": "500f1d629b8b2b8d7db62de3b6186f3c0378f16226088e6ea6f517cf708fae9d",
+      "product_build": "build/ref-e07-qwen-hc-next-product-r1-20261017",
+      "cmake_cache_sha256": "951bdd5eb1ca79f2b303b7c4569c9790333e9c8f3ae6324faf85fd4cac6e966f",
+      "bench_sha256": "ed0212f5eb5dbb6d40cfa2641bdd35be005fe8b0829e7075c6ce2dd0789b4f91",
+      "server_sha256": "2fa49f75f9862130b342e05a6644ea3f20e6ebfcef843b317e93ec967b07aa14",
+      "build_id": "qwen-e07-hc-next-r1"
+    },
+    "format_only": {
+      "provider_build": "build/ref-e07-qwen-hc-next-format-r1-20261017",
+      "provider_receipt_sha256": "61264da577f3e4b3171a460adb23b409b93be8e5ab72dacf90e7f3614be0e8f1",
+      "provider_libraries_hash_verified": 3,
+      "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+      "batch_cpp_sha256": "5e447c87ea79c3a652c2ac854dc6bbd6dc66da453120a63c30aebf62ccc7d5b5",
+      "product_build": "build/ref-e07-qwen-hc-next-format-product-r1-20261017",
+      "cmake_cache_sha256": "ec72fc88f6d14a3a8cf12c85a5cb6cc75fb1667f9280f304f6751bc45f304d79",
+      "bench_sha256": "2b457fbd9c0a33f2542ce121b6cb9abf3b1afc23d11c0ba73d4cbcdb769c353a",
+      "server_sha256": "a65e3fd75eee2af6c69dafc67beca7cdde1e588a2eb5d6fb1fa74963bbe0c5b7",
+      "build_id": "qwen-e07-hc-next-format-r1"
+    }
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_hc_next_norm_recipe.cmake",
+      "exit_code": 0,
+      "finding": "selected route once per single/batch caller; PLE/head selection, steering/observation/invalidation order and format-only original decisions preserved"
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-hc state, epilogue and next-norm source CTests",
+      "exit_code": 0,
+      "tests_per_build": 3,
+      "sanitizer_environment": "ASAN_OPTIONS=detect_leaks=0 because LeakSanitizer fails under ptrace in this environment"
+    },
+    {
+      "command": "GPU-masked selected and format-only provider builds",
+      "exit_code": 0,
+      "libraries_hash_verified_each": 3
+    },
+    {
+      "command": "GPU-masked selected and format-only bench/server product builds",
+      "exit_code": 0
+    },
+    {
+      "command": "selected and format-only linked-product HC state, epilogue and next-norm CTests",
+      "exit_code": 0,
+      "passed": 6
+    },
+    {
+      "command": "four GPU-masked bench/server --build-info calls",
+      "exit_code": 0,
+      "matching_build_id_within_each_pair": true
+    }
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E07.QR2d GDN output selection",
+    "E07 GLM remaining host dispatch",
+    "E07 consolidated source/OFF check",
+    "E11 original-model dispatch and parity",
+    "E13 historical Q2 curve"
+  ]
+}

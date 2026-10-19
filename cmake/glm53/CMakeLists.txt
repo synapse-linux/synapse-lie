@@ -467,7 +467,9 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(PCRE2 REQUIRED IMPORTED_TARGET libpcre2-8)
 include("${LIE_ROOT}/cmake/model-storage.cmake")
 include("${LIE_ROOT}/cmake/byte-bpe.cmake")
+include("${LIE_ROOT}/cmake/release-plan.cmake")
 add_library(lie_glm53 STATIC
+  "${LIE_ROOT}/src/quantized_matrix.c"
   "${LIE_ROOT}/src/models/glm53/tokenizer.c"
   "${LIE_ROOT}/src/models/glm53.c"
   "${LIE_ROOT}/src/models/glm53/qwen_mmq_layout.c"
@@ -477,8 +479,12 @@ add_library(lie_glm53 STATIC
   "${LIE_ROOT}/src/models/glm53/latent_prefill_layout.c"
   "${LIE_ROOT}/src/models/glm53/kda_chunk_layout.c"
   "${LIE_ROOT}/src/models/glm53/index_plan.c"
+  "${LIE_ROOT}/src/models/glm53/dsa_route.c"
+  "${LIE_ROOT}/src/models/glm53/ffn_route.c"
   "${LIE_ROOT}/src/models/glm53/matrix_plan.c"
+  "${LIE_ROOT}/src/models/glm53/hc_plan.c"
   "${LIE_ROOT}/src/models/glm53/batch_layout.c")
+target_link_libraries(lie_glm53 PUBLIC lie_release_plan)
 if(TARGET lie_state)
   target_link_libraries(lie_glm53 PUBLIC lie_state)
 else()
@@ -527,8 +533,25 @@ if(LIE_GLM53_HIP)
       message(FATAL_ERROR "Selected Qwen numerical source differs: ${name}")
     endif()
   endforeach()
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  set(glm_quant_support_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/glm53-quant-support")
+  execute_process(COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tools/prepare-glm53-quant-support.py"
+    --source "${glm_qwen_port}"
+    --manifest "${LIE_ROOT}/config/glm53-qwen-quant-port.json"
+    --recipe "${LIE_ROOT}/adapters/gufo-state/quantized-support-owned-edits.json"
+    --support-manifest "${LIE_ROOT}/third_party/gufo/quantized-support-port.json"
+    --context-recipe "${LIE_ROOT}/adapters/gufo-state/gpu-scratch-owned-edits.json"
+    --output "${glm_quant_support_overlay}"
+    RESULT_VARIABLE glm_quant_support_result ERROR_VARIABLE glm_quant_support_error)
+  if(NOT glm_quant_support_result EQUAL 0)
+    message(FATAL_ERROR "Shared GLM quantized support failed: ${glm_quant_support_error}")
+  endif()
+  set(glm_qwen_port "${glm_quant_support_overlay}")
   set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp" PROPERTIES LANGUAGE HIP)
   add_library(lie_glm53_qwen_quant STATIC "${LIE_ROOT}/src/models/glm53/qwen_quant.hip.cpp")
+  set(glm_packed_dot_source "${glm_qwen_port}/vecdotq.hpp")
+  set(glm_packed_dot_variant base)
   if(LIE_GLM53_IQ2_ORDERED_DECODE)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     set(glm_iq2_ordered_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/glm53-iq2-ordered")
@@ -542,12 +565,49 @@ if(LIE_GLM53_HIP)
       message(FATAL_ERROR "Original-IQ2 ordered vector overlay failed: ${glm_iq2_ordered_error}")
     endif()
     target_include_directories(lie_glm53_qwen_quant SYSTEM BEFORE PRIVATE "${glm_iq2_ordered_overlay}")
+    set(glm_packed_dot_source "${glm_iq2_ordered_overlay}/vecdotq.hpp")
+    set(glm_packed_dot_variant ordered)
   endif()
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  # Reconfigure generated aliases when their exact recipes or bound bodies change.
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${LIE_ROOT}/tools/prepare-glm53-quant-support.py"
+    "${LIE_ROOT}/config/glm53-qwen-quant-port.json"
+    "${LIE_ROOT}/adapters/gufo-state/quantized-support-owned-edits.json"
+    "${LIE_ROOT}/third_party/gufo/quantized-support-port.json"
+    "${LIE_ROOT}/adapters/gufo-state/gpu-scratch-owned-edits.json"
+    "${LIE_ROOT}/tools/prepare-glm53-packed-dot-aliases.py"
+    "${LIE_ROOT}/tools/prepare-glm53-quantized-dot-aliases.py"
+    "${LIE_ROOT}/third_party/gufo/packed-dot-port.json"
+    "${LIE_ROOT}/third_party/gufo/quantized-dot-port.json")
+  set(glm_packed_dot_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/packed-dot")
+  execute_process(COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tools/prepare-glm53-packed-dot-aliases.py"
+    --source "${glm_packed_dot_source}"
+    --variant "${glm_packed_dot_variant}"
+    --manifest "${LIE_ROOT}/third_party/gufo/packed-dot-port.json"
+    --output "${glm_packed_dot_overlay}/packed-only-vecdotq.hpp"
+    RESULT_VARIABLE glm_packed_dot_result ERROR_VARIABLE glm_packed_dot_error)
+  if(NOT glm_packed_dot_result EQUAL 0)
+    message(FATAL_ERROR "Shared packed-dot overlay failed: ${glm_packed_dot_error}")
+  endif()
+  execute_process(COMMAND "${Python3_EXECUTABLE}"
+    "${LIE_ROOT}/tools/prepare-glm53-quantized-dot-aliases.py"
+    --source "${glm_packed_dot_overlay}/packed-only-vecdotq.hpp"
+    --variant "${glm_packed_dot_variant}"
+    --manifest "${LIE_ROOT}/third_party/gufo/quantized-dot-port.json"
+    --output "${glm_packed_dot_overlay}/vecdotq.hpp"
+    RESULT_VARIABLE glm_quantized_dot_result ERROR_VARIABLE glm_quantized_dot_error)
+  if(NOT glm_quantized_dot_result EQUAL 0)
+    message(FATAL_ERROR "Shared quantized-dot overlay failed: ${glm_quantized_dot_error}")
+  endif()
+  target_include_directories(lie_glm53_qwen_quant SYSTEM BEFORE PRIVATE "${glm_packed_dot_overlay}")
+  target_include_directories(lie_glm53_qwen_quant PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/kernels/hip" "${LIE_ROOT}/adapters/hip")
   target_compile_definitions(lie_glm53_qwen_quant PRIVATE
     LIE_GLM53_Q8_DECODE_ROWS2=$<BOOL:${LIE_GLM53_Q8_DECODE_ROWS2}>
     LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS=$<BOOL:${LIE_GLM53_Q8_DECODE_TRIPLE_GROUPS}>
     LIE_GLM53_Q8_DECODE_TRIPLE_LONG=$<BOOL:${LIE_GLM53_Q8_DECODE_TRIPLE_LONG}>)
-  target_include_directories(lie_glm53_qwen_quant SYSTEM PRIVATE "${glm_qwen_port}")
+  target_include_directories(lie_glm53_qwen_quant SYSTEM PRIVATE "${glm_qwen_port}" "${LIE_ROOT}/kernels/hip")
   target_compile_options(lie_glm53_qwen_quant PRIVATE -Wno-unused-function)
   if(LIE_GLM53_Q8_PLACEMENT_FIXTURE)
     set_source_files_properties("${LIE_ROOT}/tests/glm53_q8_placement_gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
@@ -557,9 +617,10 @@ if(LIE_GLM53_HIP)
   endif()
   set_source_files_properties("${LIE_ROOT}/src/models/glm53/gpu.hip.cpp" PROPERTIES LANGUAGE HIP)
   add_library(lie_glm53_gpu STATIC "${LIE_ROOT}/src/models/glm53/gpu.hip.cpp")
+  include("${LIE_ROOT}/cmake/glm53-buffer-registry.cmake")
   target_include_directories(lie_glm53_gpu PRIVATE "${LIE_ROOT}/include")
   find_package(Threads REQUIRED)
-  target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53)
+  target_link_libraries(lie_glm53_gpu PRIVATE Threads::Threads lie_glm53_qwen_quant lie_glm53 lie_glm53_buffer_registry)
   target_compile_definitions(lie_glm53_gpu PRIVATE
     LIE_GLM53_Q8_RECON_HGEMM=$<BOOL:${LIE_GLM53_Q8_RECON_HGEMM}>
     LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE=$<BOOL:${LIE_GLM53_HC_SPLIT_COLLAPSE_DECODE}>
@@ -633,8 +694,45 @@ if(LIE_GLM53_HIP)
     endif()
     set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_mmq.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_library(lie_glm53_qwen_mmq STATIC "${LIE_ROOT}/src/models/glm53/qwen_mmq.hip.cpp")
+    set(glm_fragment_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/matrix-fragments")
+    file(MAKE_DIRECTORY "${glm_fragment_overlay}")
+    configure_file("${LIE_ROOT}/adapters/hip/matrix-fragments-compat.hpp"
+      "${glm_fragment_overlay}/mma.hpp" COPYONLY)
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_fragment_overlay}")
+    target_include_directories(lie_glm53_qwen_mmq PRIVATE "${LIE_ROOT}/kernels/hip" "${LIE_ROOT}/adapters/hip")
     target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_half_overlay}")
-    target_include_directories(lie_glm53_qwen_mmq SYSTEM PRIVATE "${glm_mmq_port}" "${glm_qwen_port}")
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_packed_dot_overlay}")
+    set(glm_mmq_quantizer_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/mmq-quantizer")
+    execute_process(COMMAND "${Python3_EXECUTABLE}"
+      "${LIE_ROOT}/tools/prepare-glm53-mmq-quantizer-aliases.py"
+      --source "${glm_mmq_half_overlay}/mmq_kernel.inc" --variant q4k_half
+      --manifest "${LIE_ROOT}/third_party/gufo/mmq-quantizer-port.json"
+      --recipe "${LIE_ROOT}/adapters/gufo-state/mmq-quantizer-owned-edits.json"
+      --output "${glm_mmq_quantizer_overlay}/mmq_kernel.inc"
+      RESULT_VARIABLE glm_mmq_quantizer_result ERROR_VARIABLE glm_mmq_quantizer_error)
+    if(NOT glm_mmq_quantizer_result EQUAL 0)
+      message(FATAL_ERROR "Shared MMQ quantizer overlay failed: ${glm_mmq_quantizer_error}")
+    endif()
+    configure_file("${LIE_ROOT}/adapters/hip/mmq-quantizer-compat.inc"
+      "${glm_mmq_quantizer_overlay}/quantize_mmq.inc" COPYONLY)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+      "${LIE_ROOT}/tools/prepare-glm53-mmq-matrix-aliases.py"
+      "${LIE_ROOT}/third_party/gufo/mmq-matrix-port.json"
+      "${LIE_ROOT}/adapters/hip/mmq-matrix-compat.inc")
+    set(glm_mmq_matrix_overlay "${CMAKE_CURRENT_BINARY_DIR}/generated/mmq-matrix")
+    execute_process(COMMAND "${Python3_EXECUTABLE}"
+      "${LIE_ROOT}/tools/prepare-glm53-mmq-matrix-aliases.py"
+      --source "${glm_mmq_quantizer_overlay}/mmq_kernel.inc"
+      --manifest "${LIE_ROOT}/third_party/gufo/mmq-matrix-port.json"
+      --compat "${LIE_ROOT}/adapters/hip/mmq-matrix-compat.inc"
+      --output "${glm_mmq_matrix_overlay}/mmq_kernel.inc"
+      RESULT_VARIABLE glm_mmq_matrix_result ERROR_VARIABLE glm_mmq_matrix_error)
+    if(NOT glm_mmq_matrix_result EQUAL 0)
+      message(FATAL_ERROR "Shared MMQ matrix overlay failed: ${glm_mmq_matrix_error}")
+    endif()
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_quantizer_overlay}")
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM BEFORE PRIVATE "${glm_mmq_matrix_overlay}")
+    target_include_directories(lie_glm53_qwen_mmq SYSTEM PRIVATE "${glm_mmq_port}" "${glm_qwen_port}" "${LIE_ROOT}/kernels/hip")
     target_compile_options(lie_glm53_qwen_mmq PRIVATE -Wno-unused-function)
     target_link_libraries(lie_glm53_qwen_mmq PRIVATE lie_glm53)
     target_link_libraries(lie_glm53_gpu PRIVATE lie_glm53_qwen_mmq)
@@ -652,7 +750,7 @@ if(LIE_GLM53_HIP)
     endforeach()
     set_source_files_properties("${LIE_ROOT}/src/models/glm53/qwen_routed.hip.cpp" PROPERTIES LANGUAGE HIP)
     add_library(lie_glm53_qwen_routed STATIC "${LIE_ROOT}/src/models/glm53/qwen_routed.hip.cpp")
-    target_include_directories(lie_glm53_qwen_routed SYSTEM PRIVATE "${glm_routed_port}" "${glm_qwen_port}")
+    target_include_directories(lie_glm53_qwen_routed SYSTEM PRIVATE "${glm_routed_port}" "${glm_qwen_port}" "${LIE_ROOT}/kernels/hip")
     target_compile_options(lie_glm53_qwen_routed PRIVATE -Wno-unused-function)
     target_compile_definitions(lie_glm53_qwen_routed PRIVATE
       LIE_GLM53_IQ2_LIVE_TILES_ENABLED=$<BOOL:${LIE_GLM53_IQ2_LIVE_TILES}>
@@ -688,7 +786,7 @@ if(LIE_GLM53_HIP)
       add_library(lie_glm53_qwen_routed_live STATIC
         "${LIE_ROOT}/src/models/glm53/qwen_routed_live.hip.cpp")
       target_include_directories(lie_glm53_qwen_routed_live SYSTEM PRIVATE
-        "${glm_routed_port}" "${glm_qwen_port}")
+        "${glm_routed_port}" "${glm_qwen_port}" "${LIE_ROOT}/kernels/hip")
       target_compile_options(lie_glm53_qwen_routed_live PRIVATE -Wno-unused-function)
       get_target_property(_glm53_routed_defs lie_glm53_qwen_routed COMPILE_DEFINITIONS)
       target_compile_definitions(lie_glm53_qwen_routed_live PRIVATE ${_glm53_routed_defs})
@@ -902,9 +1000,18 @@ if(BUILD_TESTING)
   add_executable(test_glm53_index_plan "${LIE_ROOT}/tests/glm53_index_plan.c")
   target_link_libraries(test_glm53_index_plan PRIVATE lie_glm53 m)
   add_test(NAME glm53_index_plan COMMAND test_glm53_index_plan)
+  add_executable(test_glm53_dsa_route "${LIE_ROOT}/tests/glm53_dsa_route.c")
+  target_link_libraries(test_glm53_dsa_route PRIVATE lie_glm53)
+  add_test(NAME glm53_dsa_route COMMAND test_glm53_dsa_route)
+  add_executable(test_glm53_ffn_route "${LIE_ROOT}/tests/glm53_ffn_route.c")
+  target_link_libraries(test_glm53_ffn_route PRIVATE lie_glm53)
+  add_test(NAME glm53_ffn_route COMMAND test_glm53_ffn_route)
   add_executable(test_glm53_matrix_plan "${LIE_ROOT}/tests/glm53_matrix_plan.c")
   target_link_libraries(test_glm53_matrix_plan PRIVATE lie_glm53)
   add_test(NAME glm53_matrix_plan COMMAND test_glm53_matrix_plan)
+  add_executable(test_glm53_hc_plan "${LIE_ROOT}/tests/glm53_hc_plan.c")
+  target_link_libraries(test_glm53_hc_plan PRIVATE lie_glm53)
+  add_test(NAME glm53_hc_plan COMMAND test_glm53_hc_plan)
   add_executable(test_glm53_batch_layout "${LIE_ROOT}/tests/glm53_batch_layout.c")
   target_link_libraries(test_glm53_batch_layout PRIVATE lie_glm53)
   add_test(NAME glm53_batch_layout COMMAND test_glm53_batch_layout)
@@ -926,6 +1033,7 @@ if(BUILD_TESTING)
   set_source_files_properties("${LIE_ROOT}/tests/glm53_session_lifetime.c"
     PROPERTIES COMPILE_OPTIONS "-Wno-unused-parameter")
   target_link_libraries(test_glm53_session_lifetime PRIVATE lie_glm53 Threads::Threads m)
+  target_link_options(test_glm53_session_lifetime PRIVATE -Wl,--wrap=munmap,--wrap=close)
   target_compile_definitions(test_glm53_session_lifetime PRIVATE
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
     LIE_GLM53_BF16_MATRIX=$<BOOL:${LIE_GLM53_BF16_MATRIX}>
@@ -959,6 +1067,7 @@ if(BUILD_TESTING)
     "${LIE_ROOT}/tests/glm53_executor_contract.c")
   target_include_directories(test_glm53_executor_contract PRIVATE "${LIE_ROOT}/include")
   target_link_libraries(test_glm53_executor_contract PRIVATE Threads::Threads m)
+  target_link_options(test_glm53_executor_contract PRIVATE -Wl,--wrap=sigaltstack)
   target_compile_definitions(test_glm53_executor_contract PRIVATE
     LIE_GLM53_MTP=$<BOOL:${LIE_GLM53_MTP}>
     LIE_GLM53_ROUTER_MATRIX=$<BOOL:${LIE_GLM53_ROUTER_MATRIX}>
@@ -977,6 +1086,20 @@ if(BUILD_TESTING)
     LIE_GLM53_MTP_PRIME_NORMS=$<BOOL:${LIE_GLM53_MTP_PRIME_NORMS}>
     LIE_GLM53_MTP_VERIFY_BATCH_HEAD=$<BOOL:${LIE_GLM53_MTP_VERIFY_BATCH_HEAD}>)
   add_test(NAME glm53_executor_contract COMMAND test_glm53_executor_contract)
+  # Exercise the same retained-admission/retirement code with MTP enabled on
+  # CPU recording children; no model arithmetic or HIP target is involved.
+  get_target_property(glm_mapping_mtp_sources test_glm53_executor_contract SOURCES)
+  get_target_property(glm_mapping_mtp_defines test_glm53_executor_contract COMPILE_DEFINITIONS)
+  list(FILTER glm_mapping_mtp_defines EXCLUDE REGEX "^LIE_GLM53_(MTP|BATCH_PREFILL)=")
+  add_executable(test_glm53_mapping_mtp_contract ${glm_mapping_mtp_sources})
+  target_include_directories(test_glm53_mapping_mtp_contract PRIVATE "${LIE_ROOT}/include")
+  target_compile_definitions(test_glm53_mapping_mtp_contract PRIVATE
+    ${glm_mapping_mtp_defines} LIE_GLM53_MTP=1 LIE_GLM53_BATCH_PREFILL=1)
+  target_link_libraries(test_glm53_mapping_mtp_contract PRIVATE Threads::Threads m)
+  target_link_options(test_glm53_mapping_mtp_contract PRIVATE -Wl,--wrap=sigaltstack)
+  add_test(NAME glm53_mapping_mtp_retirement_contract COMMAND test_glm53_mapping_mtp_contract)
+  unset(glm_mapping_mtp_sources)
+  unset(glm_mapping_mtp_defines)
   if(TARGET lie_core)
     get_target_property(glm_contract_sources test_glm53_executor_contract SOURCES)
     list(REMOVE_ITEM glm_contract_sources "${LIE_ROOT}/tests/glm53_executor_contract.c")
@@ -986,6 +1109,7 @@ if(BUILD_TESTING)
     target_compile_definitions(test_glm53_core_contract PRIVATE ${glm_contract_defines})
     target_compile_options(test_glm53_core_contract PRIVATE -UNDEBUG)
     target_link_libraries(test_glm53_core_contract PRIVATE lie_core)
+    target_link_options(test_glm53_core_contract PRIVATE -Wl,--wrap=sigaltstack)
     add_test(NAME glm53_canonical_core_contract COMMAND test_glm53_core_contract)
     set_tests_properties(glm53_canonical_core_contract PROPERTIES TIMEOUT 30)
   endif()

@@ -46,6 +46,9 @@ int main() {
   const double z=5+std::exp(-1.0);
   assert(std::abs(dist.probability(2)-std::exp(-1.0)/z)<1e-15);
   const auto before=random.rng_state();
+  auto compared=random;auto expected_rng=before;
+  const auto expected_token=dist.Sample(&expected_rng);
+  assert(compared.Sample(logits)==expected_token && compared.rng_state()==expected_rng);
   auto speculative=random;
   (void)speculative.Sample(logits);speculative.Accept(4);
   assert(random.rng_state()==before && random.ReportingLogits(logits)[2]==-1);

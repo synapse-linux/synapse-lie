@@ -1,0 +1,118 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07.QR2b selected Qwen HC epilogue/deferred-norm host route",
+  "source_snapshot_commit": "d5065604",
+  "scope": "Single and batched selected HC epilogue host selection uses C17. Numerical HIP calls, error order, stage publication, per-request scalar batch arithmetic, deferred snapshot and injection scratch lifetime remain with the executor. Format-only source retains old decisions. No model inference or GPU execution.",
+  "source_sha256": {
+    "CMakeLists.txt": "8701731bbafa4964a781a02fbd63b271fee96021cda397f59e35dec6ccb1b18e",
+    "cmake/provider/Source.cmake": "777f6727041626f1bb12febc279f594b1ca03657a8774ec36352614b0ef9f1a8",
+    "cmake/qwen-small-fixture/CMakeLists.txt": "5142d3878454fad87a3fa38f9325c38a4d9b9b9e55417829d9ff059779dffeb3",
+    "include/lie/qwen_hc.h": "783ba8e9bfa929d5485b925254643632cbd729e8a4c31dd90c1aad7fef8c0bab",
+    "src/models/qwen_hc.c": "1d60f1093078415aa3df131c2d3037b8b94598156a63c8bd2ab90a5935660416",
+    "adapters/gufo-state/qwen-hc-epilogue-host-owned-edits.json": "a4560d90a358f13df4149cefb4703de1c98178235e2ffd2836c809adf37575da",
+    "tests/test_qwen_hc_epilogue_route.cpp": "9aba0ae892cec45977cfd5c45ce58b57dd80fd591efa2f6c0c3c22f525368d39",
+    "tests/qwen_hc_epilogue_recipe.cmake": "75c834a7527e5dfc75f9d5c592a4d9a542839594c4bf9c8baf3f2f738f847e81"
+  },
+  "profiles": {
+    "selected": {
+      "provider_build": "build/ref-e07-qwen-hc-epi-r1-20261017",
+      "provider_receipt_sha256": "03300b1b8ff8ec8c9364db6ce79442974d1a57adab3962f767c648905e5adf04",
+      "provider_libraries_hash_verified": 3,
+      "executor_cpp_sha256": "752b003388f168f04ce909c9d44be1658624d8e847804d615670302d7e433de5",
+      "batch_cpp_sha256": "a9cd81802afd0a491b050972f98fd58b1c3331a63f80151fda4abdb49b522b3e",
+      "product_build": "build/ref-e07-qwen-hc-epi-product-r1-20261017",
+      "cmake_cache_sha256": "93f4b8fbfd128d1f39c7f50b25e710b876c077d9d6351f2b1a2b3a3e69f2ca68",
+      "bench_sha256": "b92d7a76ac20aa5c068d14672c1a9b10db3e551da75c8fd587b19a74f8933eae",
+      "server_sha256": "7f1b5f06f0e0acc1c5b8c8f82a61928cbe0c3a15a32b9827819345aa4dc45ebb",
+      "build_id": "qwen-e07-hc-epi-r1"
+    },
+    "format_only": {
+      "provider_build": "build/ref-e07-qwen-hc-epi-format-r1-20261017",
+      "provider_receipt_sha256": "9b7fc223f971252f79b97e33cd5aca66434caae6448d8a808c5ed4dc57e6e5e1",
+      "provider_libraries_hash_verified": 3,
+      "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+      "batch_cpp_sha256": "5e447c87ea79c3a652c2ac854dc6bbd6dc66da453120a63c30aebf62ccc7d5b5",
+      "product_build": "build/ref-e07-qwen-hc-epi-format-product-r1-20261017",
+      "cmake_cache_sha256": "8e5d7936df58d9feda9335dd23699d41bfa4b2ad226183bac8070279d4f73160",
+      "bench_sha256": "5a3f9dcfe209ca972ad6abf6b39241fabe5eb152023de2200c5bc62d5831d837",
+      "server_sha256": "7ef65d95e20fcddc0649f3f776a1d6054655a8148022e2e373908ffcc044a9b1",
+      "build_id": "qwen-e07-hc-epi-format-r1"
+    }
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_hc_epilogue_recipe.cmake",
+      "exit_code": 0,
+      "finding": "selected single/batch route once each; numerical calls and errors preserved; format-only old decisions retained"
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-hc original epilogue, prior projection and prior state CTests",
+      "exit_code": 0,
+      "original_predicate_cases_per_run": 36864,
+      "tests_per_build": 3,
+      "sanitizer_environment": "ASAN_OPTIONS=detect_leaks=0 because LeakSanitizer fails under ptrace in this environment"
+    },
+    {
+      "command": "GPU-masked selected and format-only provider builds",
+      "exit_code": 0,
+      "libraries_hash_verified_each": 3
+    },
+    {
+      "command": "GPU-masked selected and format-only bench/server product builds",
+      "exit_code": 0
+    },
+    {
+      "command": "selected and format-only linked-product HC epilogue/projection/state CTests",
+      "exit_code": 0,
+      "passed": 6
+    },
+    {
+      "command": "four GPU-masked bench/server --build-info calls",
+      "exit_code": 0,
+      "matching_build_id_within_each_pair": true
+    },
+    {
+      "command": "GPU-masked qwen-hc-fixture compile/link only",
+      "exit_code": 0,
+      "run": false
+    }
+  ],
+  "retained_failures": [
+    {
+      "command": "first qwen_hc_epilogue_recipe.cmake source contract",
+      "exit_code": 1,
+      "cause": "format-only variant uses its older vectorized HC predicate, not the selected deferred-norm predicate",
+      "resolution": "check the original format-only vectorized and batched inject predicates; rerun exit0"
+    },
+    {
+      "command": "direct ASan/UBSan epilogue test without ASAN_OPTIONS",
+      "exit_code": 1,
+      "cause": "LeakSanitizer cannot run under ptrace in this environment",
+      "resolution": "rerun with detect_leaks=0; 36,864 cases pass"
+    },
+    {
+      "command": "first selected product configure",
+      "exit_code": 1,
+      "cause": "reference bench defaulted ON without a separately verified OFF reference provider",
+      "resolution": "set LIE_GUFO_REFERENCE_BENCH=OFF, as in prior product"
+    },
+    {
+      "command": "second selected product configure",
+      "exit_code": 1,
+      "cause": "disabling required Python3 conflicts with BUILD_TESTING retirement fixture extraction",
+      "resolution": "restore Python3 discovery; configure and build exit0"
+    }
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E07.QR2c next norm/steering transition",
+    "E07.QR2d GDN output selection",
+    "E07 GLM remaining host dispatch",
+    "E07 consolidated source/OFF check",
+    "E11 original-model dispatch and parity",
+    "E13 historical Q2 curve"
+  ]
+}

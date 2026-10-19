@@ -1,0 +1,40 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_HIP_QWEN_F16_PROJECTION_H
+#define LIE_HIP_QWEN_F16_PROJECTION_H
+#include "lie/qwen_f16_projection.h"
+#include "lie/qwen_device_rope.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* All pointers/stream are borrowed device objects. The owner retains capacity,
+ * alignment, lifetime and completion checks. These functions only enqueue;
+ * there is no allocation, synchronization, CPU forward or format conversion. */
+typedef struct {
+    const float *q_gamma,*k_gamma;
+    float *query,*gate;
+    void *keys,*values; /* F16 KV */
+    const uint32_t *position;
+    float theta,eps;
+    const lie_qwen_device_rope *rope;
+} lie_qwen_attention_projection_output;
+bool lie_hip_qwen_dense_f16(const void *weights,const void *half_input,float *out,
+    size_t rows,size_t m,size_t k,void *stream);
+bool lie_hip_qwen_unquantized_f16(const void *weights,const void *half_input,float *out,
+    size_t rows,size_t m,size_t k,void *stream);
+bool lie_hip_qwen_f16_attention(const void *weights,const void *half_input,
+    const lie_qwen_attention_projection_output *,uint32_t rows,void *stream);
+/* MIX_Q8: Q8_0 weights + F16 xn. RAW/RAW_Q8: F16 weights + F32 xn.
+ * Every form uses F16 low_rank. Half/Q8 mixed side outputs are optional except
+ * RAW_Q8 requires mixed_q8. Inject partials require output only when weights
+ * are present. Error-query order is retained by each original specialization. */
+bool lie_hip_qwen_f16_hc_mix(lie_qwen_f16_projection_kind,const void *up,
+    const void *low_rank,const void *xn,const float *inject_weights,float *mixed,
+    void *mixed_half,void *mixed_q8,float *inject,uint32_t rows,uint32_t hidden,
+    uint32_t rank,void *stream);
+bool lie_hip_qwen_f16_ssm(const void *weights,const void *half_input,
+    const float *conv_weights,const float *history,float *qkv,float *convolved,
+    uint32_t rows,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void *stream);
+#ifdef __cplusplus
+}
+#endif
+#endif

@@ -1,0 +1,74 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No original-model Vision inference, GPU fault, memory-fit or performance result",
+    "Format-only retains previous prompt image representation",
+    "Provider Prompt still owns tokens and grid vectors; Gufo Model/Session and HIP encoder remain",
+    "Phase E and final historical prefill benchmark remain open"
+  ],
+  "format_only": {
+    "bench_sha256": "1dc437b9802459ac40ae3886651ff8fbe712cda821d37bdfb985dadc68c4098a",
+    "focused_ctest": "1/1 exit0: C17 RGB owner contract",
+    "gpu_masked_build_info": "bench/server exit0",
+    "product_dir": "build/ref-e-vision-sidecar-fmt-product-r94-20261017",
+    "prompt_cpp_identical_to_previous_format_only": true,
+    "prompt_cpp_sha256": "ce923f8c7311e514865402b6512eea9d863bd2c6323d5e4333c3249f7ad6d5dd",
+    "provider_receipt": "build/ref-e-vision-rgb-format-r107-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "7906734f71d28ad064502bf45c1cc03eb6f5cbfe9d1e77941cefd39b2bb2982e",
+    "server_sha256": "113b4cd735f4ae0e5b24dcffc3cb2f04129f38bed385e07e39a44d92719dc705"
+  },
+  "host_checks": {
+    "asan_ubsan": "C17 owner unit and C++ borrowed-view move/close exit0 with ASAN_OPTIONS=detect_leaks=0; leak detection unavailable",
+    "git_diff_check": "exit0",
+    "strict_c17": "exit0: -std=c17 -Wall -Wextra -Werror"
+  },
+  "implementation": "The selected optimized image preparation decodes/orients/resizes into two C17 staging allocations, transfers the chosen RGB8 allocation into the C17 request scope without a second RGB copy, and lends an immutable ImageView to the numerical HIP encoder. The common adapter borrows cache identity from the C17 scope in the optimized provider and the original vector in format-only. Tokens/grids and Model/Session remain transitional.",
+  "optimized": {
+    "bench_sha256": "c1650202a74d7c12b9684484a832d509e761bb83f0e96bea8a9cbf30ee29c8b3",
+    "focused_ctest": "7/7 exit0: bicubic pixels, prefix identity, prompt placement, RGB owner, C17 tokenizer, tokenizer parity text/one/two images, prepared RGB parity",
+    "gpu_masked_build_info": "bench/server exit0",
+    "product_dir": "build/ref-e-vision-scope-product-r98-20261017",
+    "provider_receipt": "build/ref-e-vision-rgb-r106-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "94287c1918a1f821916489a87d8e5894fa31fae4acb1e52c0ba5dd88e82189e6",
+    "server_sha256": "9083b9a5c2cb93fd238fd244350201b065565076fedf3965b4ee997d120687ec"
+  },
+  "preserved_failures": [
+    {
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-rgb-20261017/r103-product-drift.txt",
+      "stage": "r103 product after recipe drift"
+    },
+    {
+      "exit_code": 8,
+      "log": "evidence/ref-e-vision-rgb-20261017/initial-focused-ctest.txt",
+      "stage": "first focused CTest before pixel oracle target built"
+    },
+    {
+      "exit_code": 2,
+      "log": "evidence/ref-e-vision-rgb-20261017/format-only-bridge-failure.txt",
+      "stage": "first format-only product missing legacy identity bridge"
+    },
+    {
+      "exit_codes": [
+        1,
+        2
+      ],
+      "log": "evidence/ref-e-vision-rgb-20261017/archive-drift-after-bridge.txt",
+      "stage": "old r104/r105 archives after shared bridge edit"
+    }
+  ],
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E Qwen Vision resized RGB8 ownership in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "adapters/gufo-state/access.hpp": "f560164274a10f89aac1eaf3c16eb4a50654be2d5ac0c8896af5df07031a63a8",
+    "adapters/gufo-state/qwen-vision-prompt-rgb-owned-edits.json": "ccc783b7ade8193c98bd8eae9667bcfc3047d0c47a9a52d6b6833bfc7076a961",
+    "adapters/gufo.cpp": "c2aaf71f44bfc136a01aa3d8e65a9e6a811fb2c2af94412cdd2f98c0ff907052",
+    "cmake/provider/Source.cmake": "5378409160cfd4fb25f7df5d9fec36ec1a035d518bcfe841420465e3989c6a10",
+    "cmake/qwen-matrix.cmake": "6e3e0d77d068f1c0bffea5a0aa93ab21530db7a79e516abce39f8e66c600d233",
+    "include/lie/qwen_vision_prompt_scope.h": "55510f4d5a08db8a733556ca05792bdb16a4a912fc6ce06f34e9ea394f8c355d",
+    "src/models/qwen_vision_prompt_scope.c": "a88bb470b9e3b2fe07a4a3b7f57531821d756a79222067ae1571810419a620a0",
+    "tests/test_qwen_vision_prompt_scope.c": "60a004857f3ae2b14f5bae18866357d5c6943a8008c74ea78fb94e433d22aa56",
+    "tests/test_qwen_vision_tokenizer.cpp": "aa15e7cad6cc509f3447df4f16dc3d1e7d2288d2a62ee0dfc6d31b908ea93bc6"
+  }
+}

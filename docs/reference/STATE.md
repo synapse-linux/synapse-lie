@@ -9,6 +9,21 @@ payload layout and interpretation: Qwen's live KVC contract is
 generic interchange envelope. The old `lie/kvc_state.h` is a compatibility
 include for existing Qwen consumers. It adds no second state manager.
 
+Persistent Qwen token/logit/verification buffers and frontier/stat fields now
+belong to the C17 `session_storage.h` host root. The existing state binding reads
+and writes borrowed views of that root. Snapshot bytes, layout/version, validity
+checks and restore publication order are preserved. Restore temporaries are
+allocated before device mutation and moved without copying at the existing
+commit point. This storage extraction leaves outer session/forward orchestration
+and image/controller state transitional; CPU container checks are not model
+restore qualification.
+Reset/Sync/Evaluate prefix/restart and publication decisions now run in the
+C17 session controller. Divergent recurrent histories still restart; exact
+prefixes remain unchanged and extensions feed only their tail. Failed forward
+or post-forward host allocation keeps the frontier invalid until successful
+Sync recovery. Snapshot/state bytes and the other session operations retain
+their existing contracts; full hardware state qualification remains pending.
+
 The GLM provider currently declares no prefix-state support. Shared core
 admission refuses requested RAM/SSD cache before opening the store or creating
 a numerical session; it does not select a Qwen codec or continue as a cache miss.
@@ -306,14 +321,45 @@ Request-local [C17 sampler history](../development/C17-SAMPLING.md#request-histo
 tracks prompt repetition and committed generated counts. It is rebuilt for each
 request and is not serialized into DS4 model-prefix payloads. Model RAM/SSD cache
 identity, predictor state and tensor framing remain unchanged. Copies retain
-independent history; RNG/deferred draws and grammar keep their existing owners.
+independent history. The selected Qwen request now stores its RNG word and
+deferred token in C17 `lie_sampling_draw_state`; Gufo still owns the surrounding
+sampling/grammar policy. Neither draw state nor grammar is serialized into a
+DS4 model-prefix payload.
+The selected scalar sampling controls and their validation now live in a C17
+policy record. Grammar, DRY and bias references remain immutable loans in the
+transitional provider facade; this transfer does not alter committed history,
+RNG transitions, checkpoint bytes or the numerical draw order.
+The subsequent selected request owner groups the C17 policy, history, DRY,
+grammar snapshot and draw state behind `lie_request_sampler`. The grammar
+program/vocabulary and bias remain immutable provider loans. A speculative
+copy owns independent mutable history, grammar, DRY and deferred draw; failed
+accept/reset leaves the logical state in place. Reporting-logit adjustment also
+uses this owner, after the provider supplies its immutable grammar mask and
+output row. The provider still selects distribution, mask lookup and the outer
+decode cycle. The full-row `Sample` decision also uses the request owner:
+deferred tokens are checked and consumed first, while a failed check preserves
+the deferred token and RNG. Random draws advance the owned RNG only after a
+valid distribution. Compact/residual sampling remains a separate provider
+call; the reached MTP proposal verifier now draws through this same C17 owner,
+while the provider still prepares its target distribution and controls
+stop/rollback. None of this request state
+is persisted in DS4 model-prefix snapshots or alters KV cache identity.
+
+After the selected Qwen decode forward and optional rollback, the C17 session
+owner publishes the accepted host token chain, hidden base, draft statistics
+and adaptive MTP length state. Borrowed provider callbacks still accept the
+ordinary token into the sampler, fill the caller's result, rewind the device
+and defer a sampled correction in their original order. The provider still
+prepares and verifies proposals and owns device execution; this publication
+boundary does not qualify original-model output or retire `Session`.
 
 The owned C17 compact/speculative probability component uses borrowed rows and
 caller-owned scratch only. It retains no proposal, model state or pointers, and
 changes no DS4 RAM/SSD format, cache identity or predictor/controller checkpoint.
 Verification refusal does not publish its acceptance draw or a correction token.
-Rollback, pending/deferred corrections and confirmed model frontier remain with
-the existing inference owner; host probability checks do not qualify GPU restore.
+Rollback, pending/deferred correction policy and confirmed model frontier remain
+with the existing inference owner; selected deferred-token storage is C17.
+Host probability checks do not qualify GPU restore.
 
 Owned C17 byte-grammar snapshots are request-local and independently copied
 while sampling or verifying speculation. Programs/mask-cache predicates are not
@@ -876,3 +922,266 @@ optional report no longer applies a separate modulo rule. The
 records the three resolved report failures, new EOS/invalid-record checks and
 unchanged native measurement/state code. No original-model or performance
 qualification is implied.
+
+## Matrix resource ownership — October 16, 2026
+
+The selected Qwen BLAS/Lt context and exact-shape plan cache now live in the
+C17 matrix runtime. Plans belong to the execution owner, not a request, KV
+checkpoint or persistent codec. Graphs borrow the plan's resources; the caller
+must retire those consumers before checked close. Failures retain unfinished
+resource storage for retry, with submissions disabled. Host metadata has
+explicit accounting; vendor-internal allocation bytes are not inferred.
+
+The current model adapter still uses explicit legacy destructor release after
+its existing device frees and before stream destruction. This preserves its
+old failure policy and does not close the final Model/Session lifetime debt.
+No new queue drain, persistent state format, KV policy, reactive loan or
+scheduling rule is introduced by the matrix ownership transfer.
+
+Q8_1 vector staging now shares one owned quantizer for dense and routed-vector
+callers, including routed plane strides. This transfers numerical/layout/launch
+ownership only. The existing two input slots, scratch arena, route-group storage
+and graph completion lifetime remain with their current owners. No persistent
+codec, KV state, scheduler, slot alternation or reactive loan rule changes.
+The generic quantizer preserves its enqueue-only error contract; the caller's
+HIP error query still occurs at the original point.
+
+
+## HC extraction candidate state — October 16, 2026
+
+`lie/qwen_hc_state.h` centralizes the existing HC epilogue flags, normalization
+representation, inject partial count and borrowed deferred normalization
+identity. Eligible deferred rows remain2048/4096/8192. Publication clears the
+previous identity before rejecting invalid pointers/rows. Matching requires
+identical residual/gamma pointers and row count, and an available scale buffer.
+Consumers keep a local snapshot through both ordered down and up/inject enqueue
+steps; clearing the published identity does not free or modify GPU storage.
+
+The selected executor's Combine and batched/MTP scratch paths reference this
+same state. Taking a pending half-output epilogue clears both pending flags
+before trying its fused/fallback kernel; F32/shared-expert ready flags retain
+their original consumption points. Batched scratch switching retains its
+original three resets, without adding other clears or stream waits. This is
+borrowed host policy, not final model/scratch/graph allocation ownership or a
+persistent codec change. CPU/sanitizer checks pass; numerical/model GPU checks
+remain pending. Reactive cancellation/output loans retain their current owner.
+
+## Attention/indexer extraction candidate views — October 16, 2026
+
+The attention/indexer C ABI carries borrowed device positions, masks, cache
+views and scalar split scratch; it does not assume ownership of KV, model,
+session, graph or reactive output loans. Original physical positions continue
+to address KV/ring/masks, and the owned DeviceRope view retains image-axis and
+frequency metadata. Graph-replayed positions are not read or frozen on the
+host. Scalar split partials remain `(max, sum, unnormalized accumulator)` with
+the original merge order; no online-softmax or mask compaction rewrite occurs.
+
+The C17 launch plans are ephemeral value objects and contain no device pointer,
+checkpoint payload or shared mutable counter. Both clients link the same owners.
+Final numerical/graph/model/MTP/vision qualification is deferred by owner direction
+to the end of phase E implementation; current checks are CPU/source/link only.
+
+
+## Recurrent extraction candidate state — October 16, 2026
+
+PLE/GDN bindings borrow existing convolution histories, recurrence banks,
+prepared Q/K, output and speculative rollback slots. C17 plans transfer no
+ownership and contain no persistent state or mutable device counter. Scratch
+history remains after `rows * channels` convolution elements; saved-history
+convolution and row-split selection retain the original order. GDN rollback
+row0 stores the full matrix bank; later rows store the original K/value/rate
+payload. Keep1..7 restores retain their original arithmetic and address layout.
+
+Batched descriptors preserve size/alignment/member offsets and seven null
+rollback slots on default initialization. Requests retain disjoint state/scratch;
+queued operations and graphs borrow them until completion. Model/session/root
+allocation, cancellation and reactive output loans remain with their current
+owners. No KV codec, scheduling, cache retention or snapshot policy changes.
+CPU/source/link checks pass; numerical rollback/graph and original-model feature
+acceptance waits for final E qualification.
+
+
+## Routed extraction candidate views — October 16, 2026
+
+Routed bindings borrow compact expert buckets, token/slot maps, input/scale
+planes and original output storage. C17 launch plans contain no device pointer,
+mutable route count, state checkpoint or owning allocation. Compaction retains
+16-row padding, original atomic assignment order and -1 padding initialization.
+Actual IDs/counts remain device data governed by the model binding contract;
+no host readback or synchronization is added. The owned IQ2 magnitude/sign
+codebooks retain original bits; no weight file, persistent codec or cache
+identity changes. Output consumers/graphs retain all views until completion.
+Scratch/route/model-root allocation and reactive cancellation/output ownership
+remain with existing owners pending final C17 root transfer and qualification.
+
+
+## Token/selection extraction candidate views — October 16, 2026
+
+Embedding, normalization, router/MoE and MTP-hidden contracts borrow existing
+model rows, device token/row indices, route outputs, residual and hidden banks.
+Their C17 plans carry immutable geometry only, and transfer no model/session/
+checkpoint ownership. MTP hidden input follows the device row at replay time;
+callers retain the selected branch's source span and output through completion.
+The generic candidate layout is the original8-byte F32/I32 pair. Two caller-
+owned ID workspaces alternate according to the original pass parity; all
+original logit and score spans remain borrowed. No buffer is allocated, freed
+or committed by selection planning/enqueue. Queued/graph consumers retain their
+loans until completion. Sampling RNG/history, Model/Session and broader graph/
+root ownership remain transitional and require their own final E transfer and
+qualification; these source changes do not alter KV formats or reactive policy.
+
+
+## Routed vector decoder extraction candidate scratch — October 16, 2026
+
+The decoder borrows original36-byte Q8_1 blocks, token/expert IDs and outputs.
+C17 plans describe scratch bytes and ordered kernels only; they own no queued
+buffer or persistent model/session state. Gated1-row needs no group scratch;
+rows2..8 retain token-slot masks per anchor, and larger Q4 batches retain the
+leading device group count followed by72-byte records. The old temporary pool
+still loans packed input plus group storage in the same allocation/order and
+must retain queued/graph users under its existing lifetime. That pool/context,
+process-global hints and final C17 model/root retirement remain open.
+
+The private typed adapter aliases the globally defined C17 group record, with
+compile-time type identity and host size/alignment/offset checks. Fixed Q2's
+quantizer view remains one row/ten planes with the original logical/physical
+strides. Group kernels still produce their device lists and atomic append order;
+no CPU compaction or new synchronization occurs. Numerical graph/model/rollback
+qualification is deferred to final E acceptance; no KV codec, reactor policy,
+output-loan or persistent checkpoint change is claimed by this extraction.
+
+## Expert route metadata owner — October 16, 2026
+
+`lie_qwen_route_state` belongs to one executor. It borrows the original pinned
+counts/map storage, and records map spans, maximum bucket size and tile policy.
+The adapter retains its original count-ready event synchronization before C17
+preparation and the single ordered upload afterward. The no-matrix and failed-
+event paths retain the original subset of state resets. No asynchronous reader
+or reactive lifecycle is added. Per-call MMQ limits are copied values; another
+executor cannot overwrite the state of an already prepared launch.
+
+Host count/map storage and queued device consumers still belong to the
+transitional executor. Its full graph, scratch, stream, model/session and
+checked-close transfer remains open, together with matrix MMQ retirement.
+Final E GPU/model qualification must cover changed-input capture/replay,
+mixed/sparse routes and distinct sessions; CPU map equality alone is insufficient.
+
+## Shared MMQ policy value lifetime — October 16, 2026
+
+MMQ device/tile/grid descriptors are per-call C17 values. They borrow no model,
+device buffer or asynchronous observation. Qwen still queries the same device
+at its original wrapper boundaries, then consumes explicit plans in its
+existing numerical enqueue. Stream-K fixup storage remains borrowed from the
+old pool, with unchanged allocation, zeroing, main-launch, last-error and
+fixup-launch order. This source increment does not retire that pool/context or
+make its final close checked. GLM's existing checked buffer/submission lifetime
+and route tickets are unchanged; only duplicate LDS arithmetic is centralized.
+
+## Shared matrix-fragment numerical lifetime — October 16, 2026
+
+The owned fragment header creates no host model/session state, handle,
+allocator, scratch loan, event, stream or callback. Fragment values retain
+their original per-thread register/shared-memory interpretation and copy
+alignment rules. The same header is parsed at global scope before each private
+numerical namespace imports aliases, preventing accidental namespace-owned
+copies or dependence on an upstream model enum. Every pushed architecture or
+diagnostic macro is restored. No queued lifetime, cache, reactive transition or
+retirement policy changes in this extraction; MMQ decoders/quantizers and the
+remaining model/resource owners are still separate unfinished work.
+
+
+## Explicit temporary GPU arena lifetime — October 16, 2026
+
+The selected Qwen Executor holds one explicit C17 `lie_gpu_scratch` root bound
+to its device, stream and creator thread. Temporary C++ tickets borrow aligned
+LIFO loans; their release does not wait for or certify GPU completion. The
+arena is not serialized session/KV state and is not shared through a global
+device registry. GLM's existing fixed session workspaces are unchanged.
+
+Growth retains the original drain/free/allocate sequence and refuses live
+loans. Failed close retains the root for retry, forbids new allocations and
+still allows outstanding loans to release. Graphs and future submissions must
+retire before final close; the C17 arena owner cannot infer graph reachability.
+Final model/session root ownership and checked graph/matrix/stream retirement
+remain open. The transitional destructor's visible abort is not a completed
+failure-recovery contract. CPU fake-address tests are not GPU lifetime evidence.
+
+
+## C17 graph resource lifetime — October 16, 2026
+
+The selected session stores an opaque C17 graph owner instead of C++ warmup and
+executable containers. Executables retain their original shape keys and stable
+operand addresses; replacing host metadata does not change device Control,
+MTP frontier, KV/recurrent state, masks or numerical reductions. Prefix/suffix
+PLE execution keeps the original optional synchronization boundary.
+
+Partial capture/instantiation/destruction failures keep exact handles. A failed
+owner refuses new runs; its retirement may be retried. A failed rollback graph
+invalidation returns before any captured row is freed or its pointer cleared.
+The original warm shape remains after selective trim, so a later admitted grow
+captures new addresses without another eager warmup. Complete invalidation
+clears both handles and warmup metadata only after their successful destruction.
+
+Vision still owns its existing stable DeviceRope descriptor and transfer order.
+If descriptor identity changes, checked graph invalidation propagates failure
+instead of dropping failed handles. Vision Prepare, device allocation ownership
+and final model/session close remain separate E work. A checked graph close
+must finish before freeing any borrowed session/model/stream storage. The
+transitional destructor still fails visibly if it cannot retire that owner;
+it is not a recoverable final root. No GPU lifetime qualification is implied.
+
+## Checked device and pinned storage — October 16, 2026
+
+Selected Qwen executor scratch buffers, session recurrent/KV/indexer/PLE/Control
+storage, rollback rows, batch staging and resident device weights are registered
+with C17 owners. Typed pointers remain borrowed views. No numerical layout,
+conversion, KV precision, physical frontier or serialized checkpoint changes.
+Temporary pinned constructor allocations are registered immediately, before
+later constructor steps can fail. Weight staging/conversion scheduling remains
+unchanged; its separate upstream staging owner has not yet been retired.
+
+Rollback trim first retires graphs with the original predicate. Each row's
+borrowed pointers are cleared only after successful release; a partially
+completed trim retains later rows and its conservative depth/byte bookkeeping.
+A retry skips the already-cleared addresses and completes bookkeeping without
+double-free. Reset preserves its zero sizes/order and propagates zero failures.
+
+Executor close retires pending row reads, then uses the C17 checked numerical/
+allocation close composer instead of dropping failed matrix resources. Final
+recoverable model/session ownership, DeviceInput/encoder resources, vision
+Prepare and sampler/RNG state remain E work. Neither source extraction nor
+CPU fake-address tests establish device lifetime or model numerical acceptance.
+
+## Vision descriptor and asynchronous source retirement — October 16, 2026
+
+The selected DeviceInput now borrows descriptor/position views from C17 instead
+of owning raw HIP allocations. The device descriptor remains stable across
+position-buffer growth. Admitted image grids, integer positions/delta, transfer
+order and successful device allocation/free order are preserved. Text-only
+empty layout remains lazy and adds no device allocation. Existing embedding
+reuse still requires the same nonempty prompt identity and encoder.
+
+C17 owns the temporary host position array and persistent host descriptor.
+Their storage remains alive when a copy partially enqueues then fails, or its
+completion fails. Failed growth release retains the old allocation/capacity;
+the original growth path already checked that free, while its destructor had
+ignored release failures. This change centralizes retention rather than claiming
+that original checked growth discarded its pointer on failure.
+
+The committed layout projection is updated only after successful completion.
+After graph retirement, checked input retirement drains outstanding borrowed
+sources, releases device storage and keeps retired metadata until final close.
+Encoder/Embedding storage and the final model/session close pipeline remain
+separate E work. CPU fake delayed-copy fixtures prove the ownership contract,
+not the failure behavior of a particular HIP driver or complete vision serving.
+
+Selected encoder projections and strided attention now enter C17 matrix policy
+and cache/lifetime ownership instead of an owning HipblasLtGemm object. Each
+encoder still borrows its existing BLAS handle and queue; plan keys retain exact
+rows/m/k and canonical BF16 storage. Failed Lt support is retried according to
+the existing runtime cache behavior and can use the original BLAS fallback;
+retirement failures retain resources and refuse execution. Plan descriptors
+retire before the Lt handle, after queue completion. No KV, image placement,
+weight conversion, encoder kernel arithmetic or serialized state changes.
+Encoder/Embedding allocations, BLAS/stream owners and final recoverable
+model/session close remain separate unfinished work.

@@ -1,0 +1,11 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-shape-r57-20261017",
+  "reference_file": "src/models/qwen/vision/prompt.cpp",
+  "reference_sha256": "d1901b62cca54fe4a8a995018ccb486c30550b554b8412bb8663d8620c418564",
+  "scope": "C17 owner for original Qwen uint8 bicubic image resize; provider retains chat, tokenizer, hashing and image decode",
+  "preserved": "Original dimension rounding, antialias cubic coefficients, axis precision, signed pixel accumulation and clipping",
+  "GPU_qualified": false,
+  "original_model_vision_qualified": false
+}

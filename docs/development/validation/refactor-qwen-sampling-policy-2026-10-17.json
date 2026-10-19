@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No original-weight or GPU inference",
+    "No numerical, fault or throughput qualification",
+    "Sampling request state, Model and Session remain transitional; phase E open",
+    "Leak detection not claimed under sandbox ptrace"
+  ],
+  "implementation": "Selected SamplingConfig stores scalar controls in C17 lie_sampling_policy. C17 owns defaults, field validation and penalty/random/argmax dispatch decisions; C++ projects the same errors and retains immutable grammar, DRY and bias loans. OFF retains previous field layout and methods.",
+  "preserved_failures": [],
+  "product": {
+    "bench_sha256": "8c52cd76379dc506e1c6931bb451e3ff5c57b6707ab129334d2d21912b5c0b47",
+    "build": "build/ref-e-sampling-policy-product-r158-20261017",
+    "gpu_masked_build_info": "bench exit0; server exit0",
+    "server_sha256": "10d3031fd44e85a8d56b4d43fb6b4c3e3fe5675cd1372e2c4ab19b06c395fe45"
+  },
+  "provider": {
+    "off_label": "ref-e-sampling-policy-off-r159-20261017",
+    "off_receipt": "build/ref-e-sampling-policy-off-r159-20261017/BUILD-RECEIPT.json",
+    "off_receipt_sha256": "d6db1c9693a893402951df5bb5a03fc805f4131182c5b25b54823bc96df41a53",
+    "selected_label": "ref-e-sampling-policy-r158-20261017",
+    "selected_receipt": "build/ref-e-sampling-policy-r158-20261017/BUILD-RECEIPT.json",
+    "selected_receipt_sha256": "2955c9be4143a21ed62740b1e3ecf28b4c17edb0803bd5610903f0863a7e6b9f",
+    "state": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED"
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected Qwen scalar sampling policy ownership",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "adapters/gufo-state/sampling-policy-edits.json": "3ccd374de0eec6104c4b442bcebbaa24659f4a24f9bd04a25587980db00dfeb7",
+    "cmake/provider/Source.cmake": "21a23f46af5c579c97f11319ecc5c9630e658401b78c31d9251e18137914eed1",
+    "docs/development/PHASE-E-ACTIVE-BOUNDARIES-2026-10-17.md": "a5cf16d0e1a0f2d72a479f2204241ed451d3d89eb21b3487991031287b27718d",
+    "docs/reference/ABI.md": "bdea0fc5e26061238834de11dca58a70a1feaf75d8dfe2020942d11fa2aae15e",
+    "docs/reference/STATE.md": "43be3012b66b8836bf6c1c060530de9434fc01bc49cfdfebc3ff7429e70cc017",
+    "include/lie/sampling.h": "fb184cec4acc1e575ef62c451f75eb95787863392e8e210f53451932d19c054e",
+    "src/sampling.c": "a5281f3b7268a45bed73ad9f5de1cfefda9410e024a2d24a28b79926585830aa",
+    "tests/test_gufo_sampling.cpp": "15298aef1216c246aa6a20928c4dad16c74813c18cf57cff04a8f2237b39f8af",
+    "tests/test_sampling.c": "878d4ed83d29c721159406a841ed9d106d0fd189a616ac16c0814047e6c35f99"
+  },
+  "validation": {
+    "asan_ubsan": "selected C++ integration 1/1 exit0; standalone C17 policy 1/1 exit0; ASAN_OPTIONS=detect_leaks=0, UBSAN_OPTIONS=halt_on_error=1",
+    "c_asan_ctest": "evidence/ref-e-sampling-draw-r156-20261017/policy-c-asan-ctest.log",
+    "c_asan_ctest_sha256": "7b446da585c18a3b01adef8d8e128ce0a68e8830a0789aa1763f5fb55a5c4c73",
+    "evidence_sha256": {
+      "evidence/ref-e-sampling-policy-r158-20261017/asan-build.log": "bed1d82b965ae0a5f01748499a293273091d92f4e7d82f61890d0146c858b773",
+      "evidence/ref-e-sampling-policy-r158-20261017/asan-configure.log": "789e666d65a2ef1cfe075f08d25822afef27c2fefaa80be613ffc9892ad36e26",
+      "evidence/ref-e-sampling-policy-r158-20261017/asan-ctest.log": "9536e7415735031eca2da83218950515a20d4446945366a4e55c6aeae67f9fb5",
+      "evidence/ref-e-sampling-policy-r158-20261017/bench-build-info.json": "a322304eca1320e918c1bb97a55d8441e47a844cbeffadd1820f0083bf85c7ed",
+      "evidence/ref-e-sampling-policy-r158-20261017/focused-ctest.log": "0aba30d1e212a165540d0f1a2242d38dc0a19984caab36fff565a802a8b85acb",
+      "evidence/ref-e-sampling-policy-r158-20261017/historical-r156-restore.log": "9e64e5f9437bde61bb99db18f367f3547b7b6f71dbd3100d6a376d6a19007d58",
+      "evidence/ref-e-sampling-policy-r158-20261017/product-build.log": "16f4bc8f899d39c0c812c60e9f51ba45441d0d86be73303400e34cdd95662929",
+      "evidence/ref-e-sampling-policy-r158-20261017/product-configure.log": "d5b74dbe3295f46bce49ac6d964599faab3ab2702f5e4727607b7595b618ecfa",
+      "evidence/ref-e-sampling-policy-r158-20261017/server-build-info.json": "310f35a4134380e152974c5d28d716cf6c7babff5b2ba160faf5dd114d0ecec2"
+    },
+    "focused_ctest": "2/2 exit0: C17 policy and Gufo selected sampler integration",
+    "git_diff_check": "exit0",
+    "historical_r156_source_and_core_archive_restored_to_receipt": true,
+    "strict_c17_compile": "cc -std=c17 -Wall -Wextra -Werror -pedantic -Iinclude -c src/sampling.c; exit0"
+  }
+}

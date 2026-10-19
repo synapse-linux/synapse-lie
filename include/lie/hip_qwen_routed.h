@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_HIP_QWEN_ROUTED_H
+#define LIE_HIP_QWEN_ROUTED_H
+#include "lie/qwen_routed.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Borrowed original representations, routes and ordered stream. No allocation
+ * or completion wait; scaled calls retain the original last-error query.
+ * Graph users retain all borrowed buffers through completion. */
+bool lie_hip_qwen_routed(const lie_qwen_routed_request *, const lie_qwen_routed_bindings *,
+                         void *stream);
+bool lie_hip_qwen_routed_scaled_pack(const float *input, void *half_output, float *inverse,
+                                     uint32_t rows, uint32_t cols, void *stream);
+bool lie_hip_qwen_routed_compact(const int32_t *ids, const uint32_t *counts, int32_t *bounds,
+                                 int32_t *cursors, int32_t *rows_token, int32_t *rows_slot,
+                                 uint32_t rows, uint32_t used, uint32_t experts, void *stream);
+#ifdef __cplusplus
+}
+#endif
+#endif

@@ -1,0 +1,18 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "selected Qwen session stop-token decisions borrow the admitted C17 tokenizer; standalone provider retains native fallback",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  std::span<const float> lie_steering_values{};\n",
+      "new": "  std::span<const float> lie_steering_values{};\n  // Borrowed from the adapter runtime through the last session. The native\n  // tokenizer remains available for standalone provider callers.\n  const void* lie_stop_context{};\n  bool (*lie_is_stop_token)(const void*, std::int32_t){};\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Model::IsStopToken(std::int32_t token) const noexcept {\n  return tokenizer_->IsStopToken(static_cast<tokenization::TokenId>(token));\n}",
+      "new": "bool Model::IsStopToken(std::int32_t token) const noexcept {\n  if (options_.lie_is_stop_token)\n    return options_.lie_is_stop_token(options_.lie_stop_context, token);\n  return tokenizer_->IsStopToken(static_cast<tokenization::TokenId>(token));\n}"
+    }
+  ]
+}

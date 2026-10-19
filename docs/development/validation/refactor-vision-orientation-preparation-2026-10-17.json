@@ -1,0 +1,74 @@
+{
+  "cpu_oracle": {
+    "jpeg_orientations": 8,
+    "png_orientations": 8,
+    "pristine_gufo_image_cpp_sha256": "48a5ae73cc67e949a801b130db3dcf85968df79480814a400df2119260fde7d7"
+  },
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No GPU inference or original-model image request",
+    "No performance or quality claim",
+    "PNG/JPEG pixel decode and Vision Prepare remain provider-owned",
+    "Model/session and final provider retirement remain open",
+    "Phase E remains open"
+  ],
+  "license": "MIT",
+  "products": {
+    "asan_ubsan": {
+      "asan_options": "detect_leaks=0",
+      "build": "build/refactor-e-vis-orient-asan-20261017",
+      "ctest_exit_code": 0,
+      "ctest_passed": 3,
+      "ctest_total": 3,
+      "leak_detection_claim": false
+    },
+    "format_only": {
+      "bench_sha256": "f6cb1204797bbb9e176bb8f5573bceee622a93b7d7a5ee33e9b3d668d83be866",
+      "build": "build/refactor-e-qwen-vis-orient-fmt-r72-20261017",
+      "build_exit_code": 0,
+      "ctest_passed": 5,
+      "ctest_total": 5,
+      "server_sha256": "8689af304b6d224a5f74c20d34b3be5592de664cfdc1343102c7673c4efca76e"
+    },
+    "optimized": {
+      "bench_sha256": "476107711a96af7c62d8242fe686f8eb0d2dc34c223d522ef99b181527358229",
+      "build": "build/refactor-e-qwen-vis-orient-r71-20261017",
+      "build_exit_code": 0,
+      "ctest_passed": 5,
+      "ctest_total": 5,
+      "server_sha256": "df891cca6f39b277b7ada7a542f9ec431a3d35dba544eac24312ae709d087664"
+    }
+  },
+  "provider_builds": {
+    "format_only": {
+      "exit_code": 0,
+      "path": "build/refactor-e-vis-orient-fmt-r72-20261017/BUILD-RECEIPT.json",
+      "sha256": "9972a9b4e9b4c77227bf062796ffca4de423ecdba414d7ae51b34506652ec5d0"
+    },
+    "optimized": {
+      "exit_code": 0,
+      "path": "build/refactor-e-vis-orient-opt-r71-20261017/BUILD-RECEIPT.json",
+      "sha256": "16be0e7c9bd7db8404122ada1cfc031fa8b4951f8e01624a8e8c518b2a17ae5b"
+    }
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected Qwen EXIF orientation and RGB8 transform through C17",
+  "source_map_changed": {
+    "format_only": [
+      "src/core/image.cpp"
+    ],
+    "optimized": [
+      "src/core/image.cpp"
+    ]
+  },
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "adapters/gufo-state/vision-image-orientation-owned-edits.json": "625f1909b086e6798137573efb717ebd14dacc47557251a95c92ee49cfb1b13e",
+    "include/lie/vision_image_orientation.h": "addc3e692f13216f188d69a7dd9f3c1758c32d37a88aea7b922fa8fe9a2a4feb",
+    "src/vision_image_orientation.c": "8511867b465437c87a21a08b3975cc5b7d4a2cbae8971afd74ff63a701b70daf",
+    "tests/fixtures/qwen-vision-orientation-base.jpg": "77a8a7d8354b5eee31f591e8cc51b94bbcfa6cbd95ddd0aa07903c17a924fcdd",
+    "tests/fixtures/qwen-vision-orientation-base.png": "0ba30c2c561487a42f2610c5c3dc1633dff18e7464d5e2a0005c47a00001815d",
+    "tests/test_vision_image_orientation.c": "eb6c8c1f3f7e0ced576f68e964ab1921d02fdbe25e989826a15621aec5b75865",
+    "tests/test_vision_orientation_oracle.cpp": "e6277201b24243f1eeee3c47ef7a94bcc30531b33377ee3693a7fb9d995959e2"
+  }
+}

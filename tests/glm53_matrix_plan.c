@@ -150,6 +150,35 @@ static void kda_lowrank_group_actual_types(void) {
     CHECK(lie_glm53_kda_lowrank_group_plan_make(&fa,&beta,&ga,true,true,
         NULL,NULL)==LIE_BACKEND_FAILED);
 }
+static void kda_prefill_host_route(void) {
+    const uint32_t tokens[]={1,511,512,2048,4096};
+    for(unsigned half=0;half<2;++half)
+    for(unsigned chunk=0;chunk<2;++chunk)
+    for(unsigned i=0;i<sizeof(tokens)/sizeof(tokens[0]);++i) {
+        const lie_glm53_kda_prefill_route route=
+            lie_glm53_kda_prefill_route_make(tokens[i],half,chunk);
+        CHECK(route.half_qkv==(half && tokens[i]>=512));
+        CHECK(route.chunk==(chunk && tokens[i]>=512));
+    }
+    lie_gguf_tensor q=tensor(GLM53_GGUF_Q4_K,2,4096,8192,0);
+    lie_gguf_tensor k=q;
+    lie_gguf_tensor v=tensor(GLM53_GGUF_Q8_0,2,4096,8192,0);
+    CHECK(lie_glm53_kda_qkv_half_binding_matches(&q,&k,&v));
+    CHECK(!lie_glm53_kda_qkv_half_binding_matches(NULL,&k,&v));
+    q.type=GLM53_GGUF_Q8_0;
+    CHECK(!lie_glm53_kda_qkv_half_binding_matches(&q,&k,&v));
+    q.type=GLM53_GGUF_Q4_K;v.ne[1]=4096;
+    CHECK(!lie_glm53_kda_qkv_half_binding_matches(&q,&k,&v));
+    lie_gguf_tensor output=tensor(GLM53_GGUF_Q8_0,2,8192,4096,0);
+    CHECK(lie_glm53_kda_packed_output_binding_matches(&output));
+    CHECK(!lie_glm53_kda_packed_output_binding_matches(NULL));
+    output.type=GLM53_GGUF_Q4_K;
+    CHECK(!lie_glm53_kda_packed_output_binding_matches(&output));
+    output.type=GLM53_GGUF_Q8_0;output.ne[0]=4096;
+    CHECK(!lie_glm53_kda_packed_output_binding_matches(&output));
+    output.ne[0]=8192;output.rank=3;
+    CHECK(!lie_glm53_kda_packed_output_binding_matches(&output));
+}
 static void specialized_decode(void) {
     lie_gguf_tensor hc=tensor(GLM53_GGUF_BF16,2,16384,24,0);
     lie_glm53_matrix_request request={&hc,LIE_GLM53_HC_ATTN_FN,0,
@@ -254,11 +283,84 @@ static void batched_prefill_routes(void) {
     request.tensor=NULL;
     CHECK(lie_glm53_batch_matrix_route_make(&request)==GLM53_BATCH_UNSUPPORTED);
 }
+static void batched_prefill_pair_routes(void) {
+    lie_gguf_tensor a=tensor(GLM53_GGUF_Q8_0,2,4096,8192,0);
+    lie_gguf_tensor b=a;
+    CHECK(lie_glm53_batch_matrix_pair_route_make(&a,&b,false)==
+        GLM53_BATCH_PAIR_Q8_DENSE);
+    b.ne[1]=4096;
+    CHECK(lie_glm53_batch_matrix_pair_route_make(&a,&b,false)==
+        GLM53_BATCH_PAIR_QWEN_MMQ);
+    b=a;b.type=GLM53_GGUF_Q2_K;
+    CHECK(lie_glm53_batch_matrix_pair_route_make(&a,&b,false)==
+        GLM53_BATCH_PAIR_QWEN_MMQ);
+    b=a;b.rank=3;b.ne[2]=288;
+    CHECK(lie_glm53_batch_matrix_pair_route_make(&a,&b,false)==
+        GLM53_BATCH_PAIR_QWEN_MMQ);
+    a.rank=3;a.ne[2]=288;
+    CHECK(lie_glm53_batch_matrix_pair_route_make(&a,&b,true)==
+        GLM53_BATCH_PAIR_QWEN_MMQ);
+    b.ne[2]=287;
+    CHECK(lie_glm53_batch_matrix_pair_route_make(&a,&b,true)==
+        GLM53_BATCH_PAIR_QWEN_MMQ);
+    CHECK(lie_glm53_batch_matrix_pair_route_make(NULL,&b,true)==
+        GLM53_BATCH_PAIR_QWEN_MMQ);
+}
+static void per_head_bindings(void) {
+    lie_gguf_tensor t=tensor(GLM53_GGUF_Q8_0,3,256,512,64);
+    lie_glm53_heads_binding binding={17,19};
+    CHECK(lie_glm53_heads_binding_make(LIE_GLM53_ATTN_K_B,&t,&binding));
+    CHECK(binding.k==256 && binding.m==512);
+    t.ne[0]=512;t.ne[1]=256;
+    CHECK(lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    CHECK(binding.k==512 && binding.m==256);
+    t.type=GLM53_GGUF_Q4_K;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    CHECK(binding.k==512 && binding.m==256);
+    t.type=GLM53_GGUF_Q8_0;t.rank=2;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    t.rank=3;t.ne[2]=63;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    t.ne[2]=64;t.ne[1]=257;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,&binding));
+    t.ne[1]=256;
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_FFN_GATE,&t,&binding));
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,NULL,&binding));
+    CHECK(!lie_glm53_heads_binding_make(LIE_GLM53_ATTN_V_B,&t,NULL));
+}
+static void compact_expert_bindings(void) {
+    lie_gguf_tensor up=tensor(GLM53_GGUF_IQ2_XXS,3,4096,2048,288);
+    lie_gguf_tensor down=tensor(GLM53_GGUF_Q2_K,3,2048,4096,288);
+    CHECK(lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_FFN_GATE_EXPS,&up));
+    CHECK(lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_FFN_UP_EXPS,&up));
+    CHECK(lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_FFN_DOWN_EXPS,&down));
+    CHECK(!lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_FFN_GATE_EXPS,&down));
+    CHECK(!lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_FFN_DOWN_EXPS,&up));
+    CHECK(!lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_FFN_GATE_EXPS,NULL));
+    up.ne[2]=287;
+    CHECK(!lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_FFN_UP_EXPS,&up));
+    up.ne[2]=288;up.ne[1]=2049;
+    CHECK(!lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_FFN_UP_EXPS,&up));
+    down.rank=2;
+    CHECK(!lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_FFN_DOWN_EXPS,&down));
+    CHECK(!lie_glm53_compact_expert_binding_matches(
+        LIE_GLM53_ATTN_K_B,&down));
+}
 int main(void) {
     single_paths();paired_paths();kda_actual_types();
-    kda_lowrank_group_actual_types();specialized_decode();
+    kda_lowrank_group_actual_types();kda_prefill_host_route();specialized_decode();
     catalog_roles_and_phases();
-    batched_prefill_routes();
+    batched_prefill_routes();batched_prefill_pair_routes();per_head_bindings();
+    compact_expert_bindings();
     printf("GLM matrix selection fixture: %u checks pass; no GPU or model forward\n",checks);
     return 0;
 }

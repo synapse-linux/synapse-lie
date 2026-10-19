@@ -1,0 +1,248 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r28-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq",
+  "reference_files": {
+    "common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",
+    "ggml-common.h": "3055151a2039386edde3d16037950262ca9e2488c2f667e85409935087c01aaa",
+    "ggml.h": "d25d2dd12fc3c1e8878c89c95c9b01d4031f9fe83c72b37cb688b45aee7b413f",
+    "qfn_ggml_stubs.h": "bd37707e73fc009e5b3b9aeef1d6a4fe7e5b1ef2db6e9d0f8457612d0c1c13f0",
+    "qfn_mmq_prelude.h": "26678e92707ae2f8655807de20f32524847c5156a4c9e14b9ef55948b897bfc0",
+    "vendors/hip.h": "de177755573ad337b7712278de4ca788c9ed1a546d167805be8d75ea99a42200"
+  },
+  "sections": {
+    "reductions": "9ffbaa0976832f01fced41043b7cd7d14a0bf3582cfdfe322f1b5107ee722b11",
+    "scalar": "9f8ba13fb2ddddaf24da7d1ef2a77bcb64dcac67aa425ad608db78ee93f61d15",
+    "division": "d27e6bd088692b75dfae264066c6f3ef66523eb356ddeacb0da2ad5662c5b868",
+    "alibi": "8d8057f638e060ccb66f91b4dbbdf59eb1aec1f871837941c8ea40938a74ebb5"
+  },
+  "original_traits_sha256": "8e5efcfaca1b8ba633de16a6f2c8283e073d5ce436d178a321bf4fdba5b7c50e",
+  "original_init_sha256": "1ced09936c643a1caed76f18b40db186bc77cdda16dd0da3178e488a003a4ec3",
+  "compiled_geometry": [
+    {
+      "name": "GGML_TYPE_F16",
+      "storage": 1,
+      "qk": 1,
+      "qr": 1
+    },
+    {
+      "name": "GGML_TYPE_Q1_0",
+      "storage": 41,
+      "qk": 128,
+      "qr": 1,
+      "qi": 4
+    },
+    {
+      "name": "GGML_TYPE_Q4_0",
+      "storage": 2,
+      "qk": 32,
+      "qr": 2,
+      "qi": 4
+    },
+    {
+      "name": "GGML_TYPE_Q4_1",
+      "storage": 3,
+      "qk": 32,
+      "qr": 2,
+      "qi": 4
+    },
+    {
+      "name": "GGML_TYPE_Q5_0",
+      "storage": 6,
+      "qk": 32,
+      "qr": 2,
+      "qi": 4
+    },
+    {
+      "name": "GGML_TYPE_Q5_1",
+      "storage": 7,
+      "qk": 32,
+      "qr": 2,
+      "qi": 4
+    },
+    {
+      "name": "GGML_TYPE_Q8_0",
+      "storage": 8,
+      "qk": 32,
+      "qr": 1,
+      "qi": 8
+    },
+    {
+      "name": "GGML_TYPE_MXFP4",
+      "storage": 39,
+      "qk": 32,
+      "qr": 2,
+      "qi": 4
+    },
+    {
+      "name": "GGML_TYPE_NVFP4",
+      "storage": 40,
+      "qk": 64,
+      "qr": 2,
+      "qi": 8
+    },
+    {
+      "name": "GGML_TYPE_Q2_K",
+      "storage": 10,
+      "qk": 256,
+      "qr": 4,
+      "qi": 16
+    },
+    {
+      "name": "GGML_TYPE_Q3_K",
+      "storage": 11,
+      "qk": 256,
+      "qr": 4,
+      "qi": 16
+    },
+    {
+      "name": "GGML_TYPE_Q4_K",
+      "storage": 12,
+      "qk": 256,
+      "qr": 2,
+      "qi": 32
+    },
+    {
+      "name": "GGML_TYPE_Q5_K",
+      "storage": 13,
+      "qk": 256,
+      "qr": 2,
+      "qi": 32
+    },
+    {
+      "name": "GGML_TYPE_Q6_K",
+      "storage": 14,
+      "qk": 256,
+      "qr": 2,
+      "qi": 32
+    },
+    {
+      "name": "GGML_TYPE_IQ2_XXS",
+      "storage": 16,
+      "qk": 256,
+      "qr": 4,
+      "qi": 16
+    },
+    {
+      "name": "GGML_TYPE_IQ2_XS",
+      "storage": 17,
+      "qk": 256,
+      "qr": 4,
+      "qi": 16
+    },
+    {
+      "name": "GGML_TYPE_IQ2_S",
+      "storage": 22,
+      "qk": 256,
+      "qr": 4,
+      "qi": 16
+    },
+    {
+      "name": "GGML_TYPE_IQ3_XXS",
+      "storage": 18,
+      "qk": 256,
+      "qr": 4,
+      "qi": 16
+    },
+    {
+      "name": "GGML_TYPE_IQ1_S",
+      "storage": 19,
+      "qk": 256,
+      "qr": 8,
+      "qi": 8
+    },
+    {
+      "name": "GGML_TYPE_IQ1_M",
+      "storage": 29,
+      "qk": 256,
+      "qr": 8,
+      "qi": 8
+    },
+    {
+      "name": "GGML_TYPE_IQ4_NL",
+      "storage": 20,
+      "qk": 32,
+      "qr": 2,
+      "qi": 4
+    },
+    {
+      "name": "GGML_TYPE_IQ4_XS",
+      "storage": 23,
+      "qk": 256,
+      "qr": 2,
+      "qi": 32
+    },
+    {
+      "name": "GGML_TYPE_IQ3_S",
+      "storage": 21,
+      "qk": 256,
+      "qr": 4,
+      "qi": 16
+    }
+  ],
+  "imports": {
+    "reductions": [
+      "ggml_hip_unroll",
+      "warp_reduce_sum",
+      "warp_reduce_all",
+      "warp_reduce_any",
+      "warp_reduce_max",
+      "warp_prefix_inclusive_sum",
+      "block_reduce_method",
+      "block_reduce_policy",
+      "is_any",
+      "ggml_hip_dependent_false_v",
+      "block_reduce",
+      "ggml_hip_hmax",
+      "ggml_hip_hmax2",
+      "__hgt2_mask"
+    ],
+    "scalar": [
+      "ggml_hip_mad",
+      "ggml_hip_e8m0_to_fp32",
+      "ggml_hip_ue4m3_to_fp32",
+      "ggml_hip_fp32_to_ue4m3",
+      "ggml_hip_float_to_fp4_e2m1"
+    ],
+    "division": [
+      "fastdiv",
+      "fastmodulo",
+      "fast_div_modulo"
+    ],
+    "alibi": [
+      "get_alibi_slope"
+    ]
+  },
+  "support_macro_states": [
+    "GCN5",
+    "GCN4",
+    "GCN",
+    "CDNA4",
+    "CDNA3",
+    "CDNA2",
+    "CDNA1",
+    "CDNA",
+    "RDNA4",
+    "RDNA3",
+    "RDNA3_5",
+    "RDNA3_0",
+    "RDNA2",
+    "RDNA1",
+    "RDNA",
+    "WARP_SIZE",
+    "FP16_AVAILABLE",
+    "FAST_FP16_AVAILABLE",
+    "NO_DEVICE_CODE",
+    "GGML_UNUSED",
+    "V_DOT2_F32_F16_AVAILABLE"
+  ],
+  "architecture_path": "kernels/hip/architecture.inc",
+  "glm_source_common_sha256": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",
+  "declaration_changes": [
+    "Unused FP4 scale parameter marked maybe_unused; no numerical-body change",
+    "Forward-declare existing half2 warp_reduce_max before block_reduce_policy; remove repeated default from its later definition. Same half2 reduction body/order."
+  ],
+  "gpu_qualified": false,
+  "performance_measured": false
+}

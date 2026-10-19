@@ -1,0 +1,13 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Route selected Qwen batch-Evaluate host hidden-base and token publication through C17 after unchanged numerical forward and logit selection.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      session.lie_host_.hidden_base = static_cast<std::uint32_t>(session.tokens_.size());\n      session.tokens_.push_back(requests[i].token);\n      outcome.completed = true;",
+      "new": "      lie::session_storage::Check(lie_qwen_batch_evaluate_publish(\n          &session.lie_host_, requests[i].token, nullptr));\n      outcome.completed = true;"
+    }
+  ]
+}

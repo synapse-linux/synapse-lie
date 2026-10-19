@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "selected Qwen Model borrows complete owned C17 tokenizer methods; no duplicate C++ tokenizer allocation; standalone provider keeps native tokenizer",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  const void* lie_stop_context{};\n  bool (*lie_is_stop_token)(const void*, std::int32_t){};",
+      "new": "  const void* lie_tokenizer_context{};\n  std::vector<std::int32_t> (*lie_tokenize)(const void*, std::string_view){};\n  std::string (*lie_token_text)(const void*, std::int32_t){};\n  std::int32_t (*lie_eos_token)(const void*) noexcept{};\n  bool (*lie_is_stop_token)(const void*, std::int32_t) noexcept{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  [[nodiscard]] const tokenization::QwenTokenizer& tokenizer() const noexcept {\n    return *tokenizer_;\n  }",
+      "new": "  [[nodiscard]] const tokenization::QwenTokenizer& tokenizer() const {\n    if (!tokenizer_) throw std::logic_error(\"native tokenizer unavailable in C17-selected model\");\n    return *tokenizer_;\n  }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include <span>\n",
+      "new": "#include <span>\n#include <stdexcept>\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "std::vector<std::int32_t> Model::Tokenize(std::string_view text) const {\n  std::vector<std::int32_t> out;",
+      "new": "std::vector<std::int32_t> Model::Tokenize(std::string_view text) const {\n  if (options_.lie_tokenize)\n    return options_.lie_tokenize(options_.lie_tokenizer_context, text);\n  std::vector<std::int32_t> out;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "std::string Model::Decode(std::span<const std::int32_t> tokens) const {\n  std::vector<tokenization::TokenId> ids(tokens.begin(), tokens.end());",
+      "new": "std::string Model::Decode(std::span<const std::int32_t> tokens) const {\n  if (options_.lie_token_text) {\n    std::string result;\n    for (auto token : tokens) result.append(TokenText(token));\n    return result;\n  }\n  std::vector<tokenization::TokenId> ids(tokens.begin(), tokens.end());"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "std::string Model::TokenText(std::int32_t token) const {\n  return tokenizer_->DecodeTokenCopy(static_cast<tokenization::TokenId>(token));",
+      "new": "std::string Model::TokenText(std::int32_t token) const {\n  if (options_.lie_token_text)\n    return options_.lie_token_text(options_.lie_tokenizer_context, token);\n  return tokenizer_->DecodeTokenCopy(static_cast<tokenization::TokenId>(token));"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "std::int32_t Model::EosToken() const noexcept {\n  return static_cast<std::int32_t>(tokenizer_->GetEosTokenId());",
+      "new": "std::int32_t Model::EosToken() const noexcept {\n  if (options_.lie_eos_token)\n    return options_.lie_eos_token(options_.lie_tokenizer_context);\n  return static_cast<std::int32_t>(tokenizer_->GetEosTokenId());"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "options_.lie_is_stop_token(options_.lie_stop_context, token)",
+      "new": "options_.lie_is_stop_token(options_.lie_tokenizer_context, token)"
+    }
+  ]
+}

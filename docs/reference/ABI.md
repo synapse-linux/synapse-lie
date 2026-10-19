@@ -5,11 +5,51 @@ The optional `LIE_C17_QWEN_TOKENIZER` composition preserves this executor ABI.
 byte views until tokenizer close. Encoding uses the shared C17 ranked BPE;
 prompt encoding consumes the existing literal/framing segment plan without
 adding BOS/EOS. Refusal or insufficient output capacity publishes no partial
-output. The native text selection also supplies reasoning/DRY token views;
+output.
+Its additive EOS-ID getter returns -1 for a missing or unrepresentable ID.
+The selected transitional Qwen Model borrows encode/text/EOS/stop methods for
+its full lifetime and skips a duplicate C++ tokenizer; a partial method table
+refuses load. Standalone provider callers retain the native tokenizer.
+The native text selection also supplies reasoning/DRY token views;
 vision Prepare and private Gufo Model/Session uses remain transitional.
 With ICU and the native chat renderer enabled, new configurations select it
 by default after the recorded original text/reasoning/MTP comparison. The OFF
-override retains the diagnostic reference. Vision tokenization is not retired.
+override retains the diagnostic reference.
+Vision image/template assembly and the outer Model/Session remain transitional.
+The selected optimized Vision encoder holder is closed and destroyed through a
+C17 resource slot, including a partially opened sidecar. The provider still
+implements Vision encoding and still defines the outer Model object. An absent optional
+sidecar leaves an empty holder. This changes no public ABI or image algorithm.
+The selected optimized Qwen weight-binding wrappers are destroyed by C17
+resource slots after their GPU consumers and before their GGUF readers. This
+does not change the public executor ABI, tensor descriptors or numerical
+dispatch; the format-only provider variant is unchanged.
+For selected LIE Qwen sessions, the adapter acquires a C17 model-root loan
+before native construction and closes/destroys the Session before releasing
+that loan. The Session borrows the provider `Model*` for this interval rather
+than taking an additional `shared_ptr` pin. Standalone Gufo callers retain
+their shared ownership pin. The public C executor ABI and close-retry behavior
+remain unchanged; a failed close keeps the root loan and its model alive.
+For the selected optimized adapter, a C17 resource slot also owns the outer
+provider `Model` holder before load starts. The adapter borrows its typed
+pointer. Last-loan close retires the preparation owner before the slot closes
+and destroys the model; a failed close retains the holder for retry. This does
+not move numerical forward or the `Model` type into C17, and the format-only
+composition retains its prior holder.
+The selected published sequence likewise owns its provider Session holder in
+a C17 resource slot before session construction. It borrows `Session*` while
+live; checked slot close precedes release of the sequence's model-root loan.
+A partially published session and a failed close retain the same holder for
+retry. This does not change the public executor ABI or numerical session
+methods; the format-only composition keeps its prior holder.
+For optimized Qwen isolated batches, the internal C17 controller visits up to
+eight peers in caller order. A provider leaf reads each peer's live eligibility,
+and the model anchor advances only after that peer passes the live cancellation
+check. The public execution ABI and numerical forward are unchanged.
+The internal decode-batch forward plan records each included peer and its
+prefix offset before device execution. Excluded peers retain the same prefix
+offset for ordered result handling; cancellation is checked again after the
+forward. This adds no public ABI field or new numerical route.
 
 The C17 retained-record API now provides additive owner-reactor calls
 `lie_records_expire` and `lie_record_visible` for a single visibility pass
@@ -31,14 +71,66 @@ COMPLETE or ERROR only after the provider sequence and pending cache work
 retire. `lie_flow_commit` retains its existing validation and `finish` option
 for other producers. No executor or request structure changes.
 
-`LIE_STOPPED` records that the core owner thread has ended. A nonempty
-`lie_core_info.error` remains available after STOPPED if the provider model
-close failed; an earlier core failure remains before the close error. The
-status does not claim that a provider which retained its
-opaque handle on failure released that handle.
+`LIE_STOPPED` records that every provider sequence/model handle has cleared and
+the core owner thread is ending. A nonempty `lie_core_info.error` remains after
+STOPPED if release returned an error or succeeded only on a later attempt.
+An earlier core failure remains before the close error.
+Close success with a nonnull handle is a provider contract failure. Close
+failure may clear an already released handle or retain it, exclusively for
+owner-side release; it never permits inference reuse.
+
+The additive retirement ABI1 (`lie_core_retirement_info`) exposes tagged
+snapshots of retained sequence count, retained model, blocked state and shutdown
+attempt count. The core uses its preallocated device-session reservation to
+own failed job/admission/resident handles. Failed job closure pins the job's
+host storage independently of consumer release; failed resident closure moves
+its owned token/text buffers with the handle. These resources are released
+only after that handle clears. An error terminal can retire the job from the
+scheduler while its resources remain owned by this failure path.
+
+After stop drains jobs/preparation, one shutdown attempt retries retained
+sequences, retires idle slots and drains the independent writer/cache before
+model close. A retained sequence prevents model close. Remaining handles keep
+the original owner thread alive in FAILED with `blocked=true`, waiting on its
+existing wake FD. `lie_core_retirement_retry` schedules one further owner-side
+release attempt; it refuses while an attempt is pending/running, during normal
+inference and after STOPPED. It never replays inference or clears error history.
+`lie_core_stop` does not retry a blocked release. Destruction still requires
+STOPPED and released consumer references. Snapshot/refusal and retry are
+thread-safe CPU metadata operations, never cross-thread provider calls.
 The native core bench and server read this stopped snapshot before core
 destruction. A nonempty error makes their process exit nonzero; the bench
-records a failed terminal event and preserves an earlier run error.
+records a failed terminal event and preserves an earlier run error. A blocked
+release makes both clients exit nonzero without destroying the retained core
+or waiting forever. The process exit is not reported as successful SDK release.
+CPU fault fixtures establish this core contract, not real GPU fault recovery.
+Qwen's transitional destructor aborts and GLM's destructive close still require
+their final checked-root integration; historical close-error causality remains
+the separately deferred N2 investigation.
+
+The shared GPU resource owner accepts additive nonblocking-stream flags and an
+opaque BLAS resource kind. Existing device/pinned/event/default-stream values
+and allocation/zero behavior are unchanged. C17 checks registered BLAS identity,
+creator and active state before the vendor stream-binding leaf. A partial SDK
+handle or failed destroy remains registered for checked retirement.
+Balanced owner-side resource scopes pin a root through numerical/client
+callbacks. Close and individual release refuse before any SDK drain/free while
+scopes remain, without poisoning or closing an otherwise active owner. The
+actual vision frame scope borrows the encoder root; checked encoder close
+tests that root before touching child frame storage. This prevents an observer
+from closing its active encoder. Scope return remains possible after poison.
+
+The transfer ABI1 owns aligned host staging on the creator thread. Uploads may
+borrow mapped weight sources whose caller retains their mapping; readbacks must
+target owned staging. Bounds/budget refusals occur before SDK copy. Pending is
+set before enqueue, so a failed partial copy cannot release its sources. A
+successful drain permits individual staging release. Joint transfer/resource
+retirement uses the resource owner's concrete drain; new pending work after an
+older drain still requires completion. Close failure retains the owner and all
+queued host storage. Vision uses this contract for decoded weights, patches,
+pixels and observer readback; its final normal drain also prepares frame release.
+An independent completed embedding keeps its original free operation and can
+outlive the encoder stream. Parent callers must first retire later consumers.
 
 For a provider whose admitted `lie_kernel_plan_info.supported` is true, the
 owner validates each retirement snapshot against the admitted static
@@ -374,6 +466,22 @@ Executor ABI 5 and event ABI 3 remain unchanged. Recompile source consumers and
 providers together; old generation/request structures are refused before their
 new fields are accessed. The DS4KVC wire format and numerical KV identity are
 unchanged.
+
+The selected Qwen adapter now borrows `lie_sampling_draw_state` for its RNG word
+and deferred token. This adds C17 draw-state functions and storage without
+changing the existing dense sampler options layout, its ABI 2 version, the
+request ABI or a persisted KV format. The provider's `SamplerState` API and
+unsupported-mode behavior remain transitional. The selected optimized Qwen
+decode/MTP C++ signatures now use a LIE-owned adapter over that C17 state;
+format-only and generic provider callers keep `SamplerState`. This private
+source change requires a matched rebuild but changes no public C ABI or KV
+bytes. Its [host/source receipt](../development/validation/refactor-qwen-selected-sampler-2026-10-17.json)
+does not establish original-model parity.
+The selected `SamplingConfig` scalar fields now occupy the model-neutral C17
+`lie_sampling_policy` base. Source consumers of that private provider type
+must rebuild with it; the public generation/request structures, dense sampler
+options ABI and KV bytes are unchanged. C17 validates scalar controls before
+the provider projects its existing field-specific error text.
 
 `lie/penalties.h` owns fixed-size options and inline breaker strings. `set` bits
 select overrides; an all-zero object inherits neutral defaults. Initialize a
@@ -1316,6 +1424,32 @@ consumer translation units require a matching complete rebuild. Public C engine/
 HTTP/cache/event/metric contracts are unchanged. Source/fixtures remain unverified
 until final qualification. See [native storage](../development/C17-SAMPLING.md#native-sampler-buffer-ownership).
 
+`lie/request_sampler.h` adds request-sampler ABI 1. One opaque C17 owner holds
+the policy copy, bounded history, DRY state, grammar snapshot and draw state.
+Immutable grammar program and vocabulary are borrowed together and must outlive
+all speculative clones. Create/clone produce independent mutable state; reset
+preserves RNG but clears a deferred token; accept changes neither. Grammar and
+DRY validation precede history publication, and a failed transition preserves
+the logical request state. Callers serialize transitions and release borrowed
+views before mutation. The selected Gufo sampler uses this owner through a
+private C++ exception/span facade; the format-only OFF sampler retains its
+previous layout. Numerical logits and bias loans remain outside this ABI.
+For reporting, `prepare_report` prepares DRY before the provider's immutable
+mask lookup; `report` adjusts the caller-owned masked row in place with the
+same penalty, bias and temperature order. Neither function owns the mask or
+row storage.
+`lie_request_sampler_sample` takes borrowed full-row logits, bias and optional
+mask plus a caller-owned probability workspace. It consumes a valid deferred
+token before numerical work; otherwise it chooses the existing C17 greedy or
+distribution/draw route. A rejected pending token or distribution leaves the
+RNG and deferred token unchanged. The provider retains constraint-mask lookup
+and exception translation; no workspace or input loan is retained.
+`lie_request_sampler_verify_proposal` takes a borrowed target distribution and
+prevalidated MTP proposal view. The C17 request owner supplies its RNG to the
+existing proposal verifier; caller-owned draft/residual workspaces and outputs
+are not retained. A refused proposal leaves the RNG and outputs unchanged.
+No public executor, HTTP, metrics or checkpoint layout changes.
+
 `lie/sampling_distribution.h` adds separate distribution ABI 1 for tagged ranked
 rows, mutable proposal output and immutable proposal views. Caller-owned storage
 and growth supply all workspace; borrowed sources stay disjoint. Builder refusal
@@ -1598,6 +1732,13 @@ earlier callers must rebuild.
 New capability structures have ABI 1 and an exact struct size;
 upstream model types stay inside the provider adapter. This is CPU-contract
 validation and provider linking, not original-weight qualification.
+The additive `lie/vision_image_orientation.h` functions read bounded EXIF
+orientation metadata and transform packed RGB8 into a distinct caller buffer.
+They introduce no request, capability or executor ABI version change. The
+selected Qwen image path calls them through the pinned provider bridge.
+`lie/vision_image_decode.h` adds a caller-supplied RGB8 buffer callback for
+bounded PNG/JPEG pixel decode. It changes no request, capability or executor
+ABI version. The buffer callback must not throw across the C boundary.
 
 
 ## Additive state components
@@ -1715,6 +1856,11 @@ guides representation without supplying function names, values or call counts.
 Images attach using original message indices before guidance can prepend a
 system message; their content, offsets and ownership are preserved. Exact
 rendered bytes remain the text-prefix cache key, including this guidance.
+With the selected native tokenizer, vision prompt preparation receives a
+single-pass C17-owned token array through an adapter callback. The array is
+released before the callback returns its provider token view. The existing
+upstream tokenizer entry remains available for the diagnostic OFF selection;
+neither entry changes the public ABI or the vision image/prefix algorithm.
 No public structure, scheduler thread or numerical algorithm changes. Raw
 tokenization remains distinct. Original-weight acceptance of the corrected
 prompt policy remains open; both providers and all six consumers now have a
@@ -2931,3 +3077,844 @@ formatter and identify this scope explicitly in each diagnostic event.
 eligible chat anchor or the trimmed full-prompt fallback, and zero when cold
 capture is disabled/ineligible. No request, state or persisted metadata layout
 changes accompany the centralized retention rules (request ABI remains13).
+
+
+Phase-E source work adds model-neutral Qwen matrix binding and Dense row-policy
+contracts in `lie/qwen_matrix.h`; the kernel-plan ABI remains2. Provider
+`qwen-dense` reports a bounded ordinary-Dense catalog. `storage_type` is the
+original GGUF type; policy IDs8/9/10/11 describe numerical Q8/F32/F16/BF16 row
+families, including the uploader's existing conversions. Observed route bits
+1..7 identify small, Q8-vector, Q8-F16, Q8-I8, F32-BLAS, F16-BLASLt and
+BF16-BLASLt successful host launcher returns. A bounded original Qwen C1
+bench/HTTP witness qualifies the40-entry ordinary-Dense catalog with identical
+selection and reached route masks. This is partial graph coverage;
+fused/routed/recurrent/attention routes remain the0b.1 integration gate.
+
+`lie/hip_qwen_small.h` exposes only borrowed weight/input/output device pointers,
+canonical GGUF type IDs and an opaque borrowed HIP stream. Supported storage is
+F32/F16/BF16; false refuses an invalid host binding before enqueue. True means
+enqueue, not completion. The caller owns buffers and normal HIP completion/error
+checks. No allocation, synchronization, conversion or CPU forward is added.
+The component is bit-qualified against the immutable original archive, including
+grouped tails and graph replay; this does not qualify all Qwen operators.
+
+`lie/hip_qwen_activations.h` uses the same borrowed enqueue boundary for
+narrowing F32 to F16/BF16, widening F16 to F32, SiLU(x*scale), SwiGLU F32/F16
+and sigmoid multiplication. It preserves the selected GPU conversions and
+arithmetic; no CPU conversion, allocation or synchronization is added. Widening
+retains its zero-count no-op; other invalid/zero host bindings refuse before
+enqueue.252 original-archive bit/tail cases cover direct and graph replay,
+normal and edge operands; the separate C1 model witness covers its reached
+subset, not all operator shapes or model quality. No existing ABI layout changes.
+
+`lie/qwen_stage.h` defines the existing16-token/576-byte activation tile with
+F32 scales at offset512 and128-token macro padding. This layout is distinct
+from GGUF Q8_0 weight blocks. Its pure C17 planner preserves the4096-element
+quantization threshold and unsigned grids; invalid geometry/overflow leaves
+the output unchanged. Zero rows describes an empty allocation only.
+Owner-thread scratch identities compare source pointer, row/column shape and
+half type, with the original two alternating Q8 slots. Invalidation retains
+dead shape metadata but clears the pointer. No pointer is dereferenced and no
+allocation, lock, callback, synchronization or new cache algorithm is added.
+The transitional executor still owns arena/container lifetime.
+`lie/hip_qwen_q8_stage.h` enqueues the preserved Q8 encoding and fused SwiGLU
+over borrowed device spans and stream. Inputs require the original16-byte
+alignment and output4-byte alignment; model GPU arenas supply these. Completion
+and resource bounds remain with the owner. Existing core/state ABI layouts and
+the selected numerical cache identity are unchanged.
+
+`lie/qwen_gemm.h` owns the selected Q8_0 GEMM shape plan: short128x64,
+wide128x128, narrow64x128, and native wave64 only for batch>=1024 with
+m2560/k6144. Fixed HC down m320/k10240 and shared gate/up m640/k2560 retain
+batch>=96. Invalid operation/shape, signed dimension overflow or unsigned
+launch/output range overflow leaves the plan unchanged. The plan is host-only
+and carries no model/provider types, allocations or stream operations.
+`lie/hip_qwen_q8_gemm.h` borrows Q8_0 weights, tiled Q8 activations, output and
+stream. Ordinary output is F32; HC down and shared pair output are F16. Weight
+blocks remain34 bytes; the existing activation layout is unchanged. The caller
+retains device-buffer capacity, alignment, lifetime and completion ownership.
+The shared pair retains its immediate HIP last-error check; ordinary/HC launches
+retain their prior enqueue-only status. Separate wave64 compilation is internal,
+not a precision switch. No core/state ABI layouts or numerical defaults change.
+
+`lie/qwen_f16_projection.h` owns the selected ordinary/fused F16 launch plan.
+It retains the96/1024 row thresholds, dense Q8_0 and raw-F16 template variants,
+HC row grouping,512-thread raw HC projections and the separate256-thread inject
+reductions. QKV and SSM have their original fixed model dimensions. The planner
+checks positive/signed-index/output geometry before publishing a result; refusal
+leaves the destination unchanged. Secondary SSM tile-boundary and HC inject
+geometries have distinct fields, rather than inheriting the projection shape.
+
+`lie/hip_qwen_f16_projection.h` borrows weights, F16 activations, optional HC
+side outputs, convolution/history, QKV/KV outputs and the existing stream.
+Ordinary results are F32; HC side views are F16/tiled-Q8; KV remains F16. Required
+weights/storage are explicit per operation. The device owner retains capacity,
+alignment, retirement and completion/error handling. Launches do not allocate,
+synchronize, perform CPU forward or choose a new numerical algorithm. The raw
+Q8-side-output HC specialization retains its original HIP last-error queries.
+
+`lie/qwen_device_rope.h` is the owned C17-compatible borrowed device view for
+physical image-axis positions, prefix/delta and optional frequency/attention
+scaling. C++ aggregate defaults preserve attention1 and null/zero fields; C17
+uses `lie_qwen_device_rope_default`. The transitional DeviceRope is an alias of
+this view, with the same field layout. Device position/frequency/scale helpers
+have one owned definition with unchanged arithmetic. This does not retire
+vision preparation, persistent state codecs, or Gufo Model/Session lifetime.
+
+`lie/matrix_runtime.h` is the C17 owner for exact-shape matrix plans and their
+vendor resource storage. ABI1 options specify the allocator pair and optional
+host metadata budget; zero preserves the existing unbounded cache. The budget
+counts owner/context/node/plan storage, not opaque library allocations. Keys
+contain variant, canonical storage and exact m/n/k. There is no bucket,
+eviction, timing search, new GPU synchronization or worker. Calls and vendor
+callbacks belong to the creator thread; callback reentry and another owner are
+refused. A failed vendor open publishes a closable partial owner; an earlier
+allocation failure leaves the output unchanged.
+
+`lie/qwen_blas.h` retains the selected F32 hipBLAS, F16/BF16 zero-workspace Lt,
+raw-half router/HC and HC BK256 predicates. Library plans retain T/N operands,
+F32 computation/output and the first usable of16 heuristic candidates. The
+HC shape bypasses Lt exactly as before. `lie/hip_qwen_matrix.h` keeps all vendor
+types private to the C++20 bridge; the fixed HC body is owned HIP. Callers
+supply borrowed operands/stream and retire graphs/queued users before close.
+
+Checked close clears only released resources and retains failed storage for
+retry; further execution is refused once closing starts. The explicitly named
+`release_legacy` bridge preserves the transitional Executor destructor's old
+failure policy, returning the failure while dropping host storage. It is not
+checked retirement or fault qualification and must disappear with final C17
+model-root ownership. Shared `lie/status.h` extracts the existing status/error
+layout without changing codes or ABI. Bench and server use this same owner.
+
+`lie/qwen_vector.h` owns the selected Q8_0 vector projection policy and Q8_1
+activation layout. Q8_1 blocks are36 bytes (F16 scale/sum plus32 signed codes)
+with512-element row padding, distinct from Q8_0 weight blocks and tiled WMMA
+activations. The generic view preserves row/plane/group strides; the C17 plan
+provides bytes, launch geometry and the original integer fast-division fields.
+Signed flattened output, input span and weight-block capacities are checked
+before publishing a plan. Refusal leaves the destination unchanged.
+
+The vector planner preserves single/gated widths1..8, adjacent token waves,
+small-batch integer WMMA and the HC/grouped-eight specializations. It retains
+ragged predicates and the different single-token versus batched HC arithmetic.
+`lie/hip_qwen_vector.h` borrows operands and stream; it allocates no memory and
+performs no completion wait. The generic quantizer is enqueue-only and does
+not consume HIP last-error state. Its existing caller retains that query.
+The public contiguous quantizer and vector calls retain one last-error query
+and existing status codes. Their C++/HIP implementations contain no Gufo or
+GGML runtime types; the private Q8_0 layout reuses the owned definition.
+
+
+## HC extraction candidate contract — October 16, 2026
+
+`lie/qwen_hc.h` is a device-free C17 geometry/eligibility contract. A refused
+shape leaves the output unchanged. It retains scalar versus vec4 selection,
+decode versus prefill F32 selection, one-token F16 vector combine, the512-thread
+deferred WMMA up and its distinct256-thread inject. F16 MoE accepts zero experts,
+zero gate stride and zero inject parts; it does not inherit the F32 producer's
+1..32 expert restriction. Invalid byte/index overflow is refused before launch.
+
+`lie/hip_qwen_hc.h` borrows operands and an opaque existing ordered HIP stream.
+Half pointers are opaque at the C ABI. There is no allocation or completion wait.
+Ordinary mix/combine/MoE calls are enqueue-only; deferred producers and
+reconstruction retain one HIP last-error query, and deferred mix retains its
+first query plus the original final query whether or not inject is present.
+False means invalid eligibility/binding, or the original queried enqueue error
+where applicable. Shared reductions retain their original order/barriers.
+This candidate builds but its GPU/model acceptance is pending; see PROGRESS.
+
+## Attention/indexer extraction candidate contract — October 16, 2026
+
+`lie/qwen_launch.h` supplies device-free grid dimensions. `lie/qwen_attention.h`
+resolves existing preparation head grouping, scalar split/merge and sparse/dense
+WMMA geometry; `lie/qwen_indexer.h` resolves pool/score/mark grids. These plans
+perform no device read/allocation or numeric calculation. Refusal leaves plan
+storage unchanged. Valid zero-row preparation and zero-grid pooling retain
+explicit no-op status. The source selector's short/long mask capacities2048/8192,
+deep-window65536 late-V threshold, four-query sparse and16-query dense groups,
+last-only group and refusal reasons are preserved. Compiled long support is an
+explicit input rather than an implicit capability assumption.
+
+`lie/hip_qwen_attention.h` borrows the existing ordered stream, original F32
+query/score/output spans, F16 pooled keys/KV and owned-layout DeviceRope. Its nine
+entry points allocate/synchronize/query HIP errors nowhere. True means enqueue
+or the documented no-op; false means invalid/unsupported binding. Transitional
+void selectors retain silent no-launch behavior for their old unsupported shapes.
+The existing opt-in F32-prefill policy remains outside WMMA admission and still
+refuses it before any matrix launch. No data representation, mask/rank ordering,
+softmax/reduction, split assignment or precision policy changes in this transfer.
+Source/host/compiler/link checks pass; final E GPU/model acceptance is pending.
+
+
+## Recurrent extraction candidate contract — October 16, 2026
+
+`lie/qwen_recurrent.h` owns fixed128-wide GDN and PLE launch sequencing,
+borrowed rollback/batch layouts and host-only pointer/stride validation. A
+refused plan leaves output unchanged. Inactive higher batch bits and disabled
+snapshot prefixes retain original semantics; enabled prefixes require every
+used snapshot slot. C17 checks index/byte extents before publishing geometry.
+The current model admission remains convolution4/head dimension128/PLE kernel4.
+
+`lie/hip_qwen_recurrent.h` borrows operands, stable device descriptor storage
+and the existing ordered stream. Stack binding/plan values are consumed during
+enqueue; device buffers must survive queued users and graph replay. There is
+no allocation/completion wait. Batch preserves one HIP last-error query; other
+calls remain enqueue-only. Output selection remains Q8 before F16 before F32.
+The private C++ adapter aliases the exact batch/rollback layouts to the C17
+contract; no upstream runtime type enters owned kernels. Numerical/state/graph
+GPU qualification is pending at final E acceptance.
+
+
+## Routed extraction candidate contract — October 16, 2026
+
+`lie/qwen_routed.h` owns canonical GGUF format/tile eligibility, exact grids,
+original fixed IQ2 geometry, scaled-pack and compact-row capacity. Operations
+explicitly distinguish IQ2 paired packed/unpacked output, Q2 residual/packed
+input, scaled half input with F32/F16 output, and routed half-input single/pair
+projections. This is original representation selection, not requantization.
+Gated F16 admits only64/128 tiles; Q4_K/Q5_K single admits16/48; IQ2 paired
+admits16/48/64/128; Q2 down admits16/48/64. Refusal leaves plans unchanged.
+
+`lie/hip_qwen_routed.h` borrows route/bounds/row views, operands and ordered
+stream. Invalid descriptor pointers refuse before enqueue; valid bindings use
+the original numerical templates/arguments. Compact retains two ignored-status
+ordered memset submissions followed by bounds/scatter kernels. Scaled pack,
+scaled F32 and scaled-half Q2 retain one last-error query; remaining calls are
+enqueue-only. There is no allocation/completion wait, route sorting, extra
+conversion or precision/default change. Host actual-dispatch recording and
+source/link checks pass; final E GPU/numerical/model qualification is pending.
+
+
+## Token/route/MTP extraction candidate contract — October 16, 2026
+
+`lie/qwen_token_ops.h` owns original embedding/grouped-RMS/router/counts/MoE/
+MTP-hidden geometry. The scalar versus vec4 MoE fallback,512/1024 router
+specialization, group dimension and original injection partitions are unchanged.
+Invalid zero/overflow/unsupported formats or unsafe half-vector tails refuse
+before publication; refused plans remain unchanged. Supported original model
+bindings retain the same launches. `lie/gpu_launch.h` names the common device-
+free value layout; the old Qwen name is an ABI-identical alias. The row helper
+has one C17 implementation in qwen_launch.c, independent of attention ownership.
+
+`lie/gpu_selection.h` owns the F32/signed-I32 candidate layout and fixed original
+64-part argmax and1024-item/top-64 pass plans. The top selection plan records
+source/destination buffer indices, sizes and final score publication, ending in
+the caller's ID buffer. It does not contain RNG, vocabulary objects or CPU
+sampling. Invalid zero or out-of-signed-ID vocabularies refuse; workspace counts
+are overflow-checked. The private provider aliases the C17 candidate rather than
+redeclaring a runtime type. Host ABI offsets/size/alignment are compared.
+
+Both HIP ABIs borrow operands and the existing ordered stream. All calls are
+enqueue-only: no allocation, wait or HIP last-error query. Expert counts retain
+one ignored-status ordered zeroing memset before the count kernel. MTP's device
+row selects base versus carried hidden data during execution, preserving graph
+replay; the host neither reads nor freezes it. Candidate selection retains
+original NaN/zero/tie behavior and sort/reduction order. Source/host/build checks
+are separate from pending final E GPU arithmetic/graph/model qualification.
+
+
+## Routed vector decoder extraction candidate contract — October 16, 2026
+
+`lie/qwen_moe_vector.h` owns original six-format MMVQ eligibility, row groups,
+split/grouped and wave64 sequence, grid/block dimensions and scratch bytes.
+The canonical grouped descriptor is72 bytes/alignment4, containing expert,
+anchor, eight token rows and eight unsigned slot masks. Original limits remain:
+Q4 gated up to64 rows, other admitted gated formats up to8, and32 gated slots.
+Non-gated Q5_1/Q8 short-down row grouping and all per-format wave counts retain
+the original predicates. Signed legacy dimensions/stride products and byte
+extents are checked before publishing a plan; refusal leaves output unchanged.
+Device IDs and exact operand extents remain the admitted caller contract.
+
+`lie/hip_qwen_moe_vector.h` accepts borrowed original Q8_1 packed input, weights,
+ID/slot maps, group scratch, output and ordered stream. It performs no allocation,
+quantization, wait or last-error query. The adapter retains those original query
+boundaries and temporary pool lifetime. Fixed Q2 down preserves logical640,
+physical768, padded1024 and ten input planes. Wave64 remains a separately
+compiled numerical module with32-lane dot reductions. Negative IDs, repeated
+slots, nonfinite treatment, half scale products and original ordered sums remain
+in exact-source bodies. No upstream tensor/backend/context type enters owned
+numerical source. Source/host/compiler/link checks pass; final E GPU arithmetic,
+graph, original-model and performance acceptance remains pending.
+
+## Expert route preparation candidate contract — October 16, 2026
+
+`lie/qwen_route.h` owns ten route-map fields as one per-executor C17 state.
+It preserves16/48 down tiles, appended64/128 maps, IQ2 wide-before-tail spans,
+the original cost comparison and strict tie rule. The caller supplies already
+read-back counts and its existing host map reservation; no device observation,
+allocation, new wait or kernel is introduced. Map preparation validates extents
+before publication; refusal leaves the supplied map/state/count unchanged.
+Expert/tile indices retain their original16-bit encoding. Current admitted
+model shapes stay within those bounds; invalid external metadata cannot wrap
+an index or capacity. An entirely empty nonmixed map retains max_rows1 and no
+upload; mixed maps retain the original total-count requirement.
+
+`lie_qwen_route_limits` is a by-value max-row/column pair carried explicitly
+through all seven private typed MMQ wrappers. No process-global hint or setter
+remains in that selected adapter. The original MMQ implementation still applies
+the same limits to its grid and column request; kernels, allocation sequence,
+quantization, reductions and error-query boundaries are unchanged. Host tests
+compile the actual typed wrappers against a recorder and the original map
+functions against recorded HIP boundaries. These checks do not establish GPU
+numerical, graph or original-model qualification.
+
+## Shared quantized-matrix policy candidate — October 16, 2026
+
+`lie/quantized_matrix.h` provides device-free C17 MMQ LDS footprints, tile-width
+selection and tiled/stream-K launch geometry. Device capabilities and compiled
+WMMA row/column-wave constants are explicit values supplied by the backend;
+they do not add a tuning interface. Encoded storage IDs retain the pinned GGUF
+values. The21 footprint cases are representation metadata, not admission or
+compiled support for21 model formats.
+
+Qwen preserves the original usable-width predicate, caller-request fallback,
+smallest-width strict tile-count improvement and early stop at one tile.
+The exact DP4A/MMA footprint and warp-aligned144-byte activation blocks select
+the same LDS bytes. Grid plans retain the separate logical column bound and
+routed grid bound, row-tail flag, channel/sample ratios, stream-K units and
+optional fixup bytes/grid. The original signed kbc extent is checked before
+publication. Refusal leaves output unchanged; no HIP call, allocation or wait
+occurs in the policy. Qwen wrappers retain their original kernel/template/
+operand sequence and temporary pool scope. GLM consumes the same LDS calculator
+for its existing matrix/head templates and keeps its current dispatch policy.
+
+CPU original-policy comparisons and sanitized checks establish metadata
+preservation. Final E original/owned arithmetic, changed-input graph replay,
+real model feature and unchanged historical throughput acceptance remain open.
+
+## Shared HIP matrix-fragment candidate — October 16, 2026
+
+`kernels/hip/matrix_fragments.hpp` supplies the single original WMMA/MFMA
+fragment representation and operations to Qwen and GLM MMQ. These C++20
+device-only types remain internal numerical implementation; the model/core
+contracts stay C17. Original data-layout IDs0/10/20/30/40, coordinates,
+alignment, loads, transposes, conversions and MMA instructions are retained.
+The original physical-warp/copy helpers and unsupported-device diagnostic
+also reside in that owned namespace.35 temporary macro definitions are restored
+after inclusion, preserving the caller's compilation context.
+
+Private aliases bind existing numerical templates to those canonical types.
+The arithmetic-free FP4 stub accepts a generic compile-time tag instead of an
+upstream model enum; this adds no FP4 support. The sole unused WMMA lane
+parameter is annotated without changing its body or suppressing diagnostics.
+A compiler-only witness compares45 original/owned fragment size/alignment
+pairs and instantiates both integer MMA paths. Standalone strict compilation
+checks macro restoration. Source/compile checks do not establish execution,
+numerical parity, GPU fault handling or performance.
+
+## Shared quantized numerical support — October 16, 2026
+
+The private C++20/HIP numerical layer shares encoded layouts/codebooks,
+packed-word dots, MMQ activation quantization, reductions/scalar helpers and
+compiled format traits. Upstream model/context objects do not enter these
+owned headers or the C17 contracts. Private aliases retain the existing
+numerical callers. Layout-only users include `quantized_formats.hpp`; codebook
+users include `quantized_codebooks.hpp`. The27 declarations and11 tables
+retain their original representation/bytes; this is not format admission.
+`mmq_quantizer.hpp` retains the144-byte activation block, four-byte alignment
+and16-byte values offset, including D4, DS4 and D2S6 union representations.
+The original quantizer loads, padding, IDs, wave reductions and rounding remain.
+
+`lie/quantized_geometry.h` provides the23 compiled trait geometries as a C17
+value contract: storage ID, values per block, decoded ratio and packed words.
+F16 uses words0; its private C++ trait retains the original absence of `qi`.
+Geometry availability does not alter tensor-role, format, phase or shape
+admission. `lie/fast_division.h` provides an inline host metadata operation over
+three uint32 fields: multiplier, shift and divisor. Zero or oversized divisors
+and null output refuse without changing output. The original calculation is
+retained, including shift32 for large divisors. This does not qualify device
+division across the full uint32 domain; kernel callers keep their original
+admission. HIP uint3 construction stays inside the adapter. No allocation,
+GPU call, wait, global mutable state, serialized state or metric is introduced.
+
+Common HIP helpers preserve original arithmetic, reductions, half products and
+barriers. The half2 block-max overload is forward-declared before its policy,
+fixing a pre-existing C++ lookup failure without changing the reduction body.
+Architecture definitions share one include body; each owner preserves/restores
+its macro scope. Original-source/compiler comparisons and focused C17/C++
+metadata/sanitizer checks establish only their recorded scope. Final E GPU
+arithmetic, graph, model-feature, fault/lifetime and performance gates remain.
+
+
+The private `quantized_dot.hpp` module owns22 encoded-format dot wrappers and
+the Q4 expert fragment. Existing Qwen and GLM callers import the same symbols
+and canonical encoded types; Qwen's vector/MoE ports reuse them as well. The
+21 common wrappers and fragment retain exact original source bodies. IQ2_XXS
+keeps separate `iq2_base` and `iq2_ordered` namespaces: the base fractional
+eighths expression is preserved, while the ordered path retains Q8/8 followed
+by its explicit weight-scale rounding boundary. The GLM option selects that
+same distinction; no new public switch, tensor admission or default changes.
+Original signed-byte subtraction and byte inequality helpers are retained.
+All22 private geometry/iteration macro states are restored after inclusion.
+These are numerical implementation contracts, not new public runtime ABI.
+
+The extracted module contains no model/context/allocator or launch policy.
+Its aliases leave mask/tail/split behavior and caller geometry unchanged.
+Source hashes, inverse overlays, original compiler signatures/constants/layout
+and no-launch device object compilation are preparation checks only. Final E
+GPU numerical, graph, model-feature and performance qualification is pending.
+
+
+## Shared MMQ numerical templates — October 16, 2026
+
+`mmq_matrix.hpp` owns the common tiled/stream-K body, format loaders, integer
+and matrix-fragment dots, write-back and fixup. Its storage tags are scalar
+uint32 metadata bound to the original compiled geometries. Private names used
+by the retained template text are local aliases, not upstream runtime enums,
+contexts or allocators. Existing external C enqueue signatures are unchanged.
+The module preserves source formats, weights, masks, tails, shared-memory
+layout, tile order, split/fixup behavior, barriers and numerical expressions.
+
+The shared definition retains the previously selected GLM Q4_K half-output
+parameter. Its default remains false; ordinary Qwen callers keep float output.
+The original explicit GLM specialization and its caller restrictions remain.
+This refactoring admits no additional half-output or stream-K combinations.
+A signed/unsigned loop-bound warning is resolved only by casting sizeof(int)
+to its representable int constant; the original byte-loop iterations and body
+are unchanged. The private gfx1151 sign-helper import uses the original device
+condition. The Qwen MMQ HIP target now uses C++20, matching the owned numerical
+contract and GLM; original floating-point flags remain unchanged.
+
+Five original host compatibility helpers and the Qwen host/pool tail remain
+transitional outside the numerical owner. Their presence does not close C17
+context/model/session/root ownership or checked retirement. No serialized state,
+public metrics, reactive lifecycle or model selection changes in this slice.
+Original/compiler/source comparisons and no-launch device objects are
+preparation only; final E numerical/graph/model/fault/performance gates remain.
+
+
+## Explicit GPU scratch owner — October 16, 2026
+
+`lie/gpu_scratch.h` ABI1 owns arena and LIFO loan metadata in C17. One root
+binds a creator thread, device and borrowed stream; no process-global context
+registry remains in the selected Qwen adapter. Open copies operations/options
+and allocates host metadata only. Device addresses are opaque, never host
+payloads. HIP glue supplies select/drain/allocate/release callbacks without
+model, route, precision or scheduling decisions.
+
+Allocation preserves 256-byte alignment, an initial 256-MiB arena and power-of-two
+growth only when no loans remain. Backend order remains device selection,
+drain on growth, release of the old arena, then allocation of the new one.
+Metadata allocation happens before backend mutation. Release validates the
+top loan and changes CPU metadata only; it is not GPU completion. Bind rejects
+another device/stream; all calls reject another owner thread and callback
+reentry. Public output destinations change only on successful calls.
+
+Close starts retirement and refuses live loans. Release/inspect/retry-close
+remain valid while new work is refused. Drain or backend release failure keeps
+the root and its resource for retry. Callers must retire graphs and future
+consumers before close; queued work is drained before arena release. Final
+model/session/graph root integration remains separate unfinished E work.
+
+Ten stateful private Qwen enqueue symbols are renamed `lie_qwen_mmq_*` and take
+the explicit root first; old C symbol signatures are not silently changed.
+Stateless quantization, bytes, prequantized vector and ID-map entries retain
+their signatures. The tiny C++ pool/context view borrows the C root only.
+GLM keeps its existing fixed C17 workspaces; its generated numerical common
+header only loses unused owning context declarations. No serialized state,
+public metrics, dispatch default or numerical expression changes.
+
+The transitional Executor destructor aborts visibly on scratch-close failure;
+that is not recoverable checked model-root retirement. Its existing matrix
+`release_legacy` debt also remains. CPU allocation/source/sanitizer checks do
+not qualify GPU arithmetic, graph lifetimes, model quality or throughput.
+
+
+## Owned graph execution and retirement — October 16, 2026
+
+`lie/gpu_graphs.h` ABI1 owns shape warmup, executable/captured graph handles,
+lookup, capture state and retirement in C17. One creator-thread root borrows
+its device/stream and synchronous backend operations. It is model-neutral;
+Qwen binds the original HIP operations. GLM keeps its existing C17 session
+workspaces and does not acquire an unqualified graph-capture implementation.
+
+The original successful sequence is preserved: the first shape runs eagerly,
+including a graph-disabled call; a later enabled call uses begin/body/end/
+instantiate/captured-graph-destroy/launch. Replay skips the body. The optional
+stream synchronization stays at the original Run boundary. No device-wide
+barrier, alternate stream or instantiation flag is introduced. Lookup uses
+owned hashed metadata, reserved before any body/capture mutation.
+
+Callbacks retain every partial handle. An ambiguous end keeps both the handle
+and capture state until a checked status/retry proves retirement. The HIP
+bridge queries capture state only on failures/retirement retries. Failed
+body/backend/destruction prevents new runs and presence lookups; inspect,
+invalidation and close still permit cleanup. Close drains queued users and
+retains failed resources and the root for retry. Callbacks cannot throw or
+reenter; the C++ body bridge catches exceptions and completes capture cleanup.
+
+Selective rollback invalidation preserves the original key predicate and warm
+shape metadata, then permits the unchanged row-release body. It refuses row
+release if graph retirement fails. Vision descriptor identity invalidation
+uses the original completed DeviceInput transfer/drain, propagates failures
+and retains handles; it does not implement Vision Prepare or numerical vision
+qualification. Steering uses the same original stream drain before invalidation.
+
+`host_allocator.h` centralizes the identical metadata-hook layout for matrix,
+scratch and graph owners. Existing matrix/scratch aliases, option ABI values,
+field sizes and calling representations remain. No serialized model/session
+state, HTTP feature, sampler/RNG or public metrics changes are made here.
+Final recoverable model/session/allocation/vision root close remains open;
+transitional destructor fail-fast does not satisfy that contract. CPU event,
+layout, failure and sanitizer oracles are not GPU or performance evidence.
+
+## C17 allocation and execution-resource contracts — October 16, 2026
+
+`lie/gpu_resources.h` ABI1 owns registration, admission and checked retirement
+of device storage, pinned storage, streams and events. Callbacks receive narrow
+resource kinds and LIE flags; HIP translates them to its unchanged default or
+mapped/disable-timing flags. C17 never dereferences device addresses. The small
+C++ typed bridge borrows this owner and publishes pointers only on success.
+
+Metadata and optional byte budgets are admitted before backend allocation.
+Unbounded zero budgets preserve the existing policy. Typed arrays retain
+`max(1,count)*element_bytes` with checked overflow, then the original zero.
+Returned partial allocations and failed-zero storage stay registered; failed
+public outputs and byte counts remain untouched. Any refused allocation counts
+as a failed creation request; a backend fault additionally refuses new
+allocation/zero operations. Inspect, release and close still allow recovery.
+
+Explicit release order preserves the caller's FIFO ordering within each group.
+Checked close freezes admission, drains queued users and drops only resources
+successfully released. Failed drain/free retains the exact root/address for
+retry. Asynchronous zero is bound to the owner's queue, including the default
+queue; synchronous initialization retains its original API. A release without
+drain requires the caller to have retired all consumers first.
+
+`gpu_execution_resources.h` composes checked allocation, matrix and scratch
+close: validate creator ownership, freeze/drain allocations, close the numerical
+children, then allocations/events/stream. Graphs, other queues and row readers
+retire before this call. Actual Qwen Executor/Session/batch/resident-weight
+consumers use these contracts. GLM retains its existing C17 session workspaces
+and numerical profile. Final model/session roots, upload staging and vision
+allocation ownership remain incomplete; transitional destructors still abort
+visibly on unrecoverable close. This is not final GPU fault qualification.
+
+## C17 vision input and integer layout — October 16, 2026
+
+`qwen_vision_layout.h` defines the canonical three-uint32 image grid and owns
+admitted validation, physical-axis placement, prefix length/delta and retained
+grid count. Its C++ alias preserves the previous field layout/defaults/equality.
+The selected adapter's methods call these C17 operations. Prefix keeps a full
+grid once its offset precedes the requested frontier; it does not trim grid
+dimensions. Refusal leaves outputs unchanged. These are integer position
+metadata, not CPU model or image-encoder execution.
+
+`qwen_vision_input.h` ABI1 owns descriptor/position device storage, capacity and
+host sources of asynchronous transfers. Open transfers an existing resource
+owner only on success and issues no backend call. Each root binds one creator
+and borrowed queue. Position staging and the host descriptor stay owned after
+failed/partial copies or failed completion; only successful retirement proves
+their sources can be released. New work is refused after backend failure.
+
+Retire drains pending host-source users and checks device-resource close.
+Failed retirement retains remaining resources and metadata. Successful retire
+keeps an inspectable tombstone that refuses mutation; final close drops only
+that metadata. Session graph retirement precedes input storage retirement, and
+executor storage/stream outlives both. A closing root exposes no new descriptor
+view. The HIP bridge uses the same host-to-device copies and stream completion
+API as the original caller, with no alternate stream or device-wide barrier.
+
+Vision Encoder/Embedding, BLAS plans, preprocessing/Prepare delegation and final
+model/session roots remain transitional. The adapter still projects committed
+layout metadata for the existing codec. No vision GPU/model/fault qualification
+or performance improvement follows from these CPU/compiler checks.
+
+## C17 vision matrix policy and numerical plans — October 16, 2026
+
+`qwen_vision_matrix.h` owns the selected vision BF16 projection policy and
+strided QK/PV shape binding in C17. Vision variant IDs start at0x5601 and cannot
+be confused with the text-matrix variants. Cached Lt plans use the existing
+C17 matrix-runtime owner; BLAS fallback and strided attention remain uncached.
+Canonical input storage isBF16(30), output/computeF32, with alpha1/beta0.
+
+The preferred candidate rank remains the original vision rule: for rows>=256,
+rank4 except the original tall branch(rank5); below256, the original128-row
+threshold/tall rule selects rank5 or the last result. If that rank is missing
+or unusable, select the first usable result in original order. At most16
+candidates and workspace0 are reached. Algorithm indices are opaque signed
+metadata; negative indices are not rejected. A shape without a usable Lt plan
+or a failed Lt matmul retains the original BLAS fallback. Metadata/admission,
+invalid binding and failed resource retirement do not become silent fallback.
+
+QK/PV retain the original transposes,16 heads,72 dimensions, leading dimensions
+and strides. Empty or oversized tiles refuse before SDK execution. The HIP
+bridge owns only Lt vendor resources constructed in C17-managed raw storage;
+the existing encoder BLAS handle/queue are borrowed until checked matrix close.
+Partial descriptor/preference/handle closes retain exact handles. Queue users
+retire before close. Encoder allocation/BLAS/stream use the C17 resource owner. Final parent-root
+retirement remains transitional; a destructor abort is not completed recovery.
+
+The selected caller had empty database/default workspace options and explicitly
+ignored environment tuning. Those unreached machinery paths are not imported.
+Optional compatibility telemetry preserves its existing values and hit identity;
+names are borrowed during the callback, with enabled trace-time metadata lookups
+rather than C++ string ownership in cached numerical plans. Default execution
+adds no observer. CPU fake-SDK selection/lifetime tests do not qualify actual
+library numerical results, GPU failures or performance.
+
+
+## C17 vision launch geometry and borrowed HIP leaves — October 16, 2026
+
+`qwen_vision_launch.h` owns integer flat/norm grids and Softmax specialization
+selection. Flat launches preserve256 threads; norm launches preserve one block
+per row; Softmax preserves16 heads per tile row and Values4/8/16/32 at lengths
+up to1024/2048/4096/8192, then Values0 streaming. Zero/unsigned-overflow inputs
+refuse without changing the output plan. Existing bounded RGB patch geometry
+remains even in both dimensions with at most65536 patches.
+
+`hip_qwen_vision_kernels.h` borrows device spans and stream through nine C ABI
+enqueue leaves. BF16 spans use opaque pointers at the C boundary and the
+original HIP BF16 type inside kernels. Callers retain all extents and resource
+lifetimes until completion. A true return means binding accepted and enqueued;
+it does not mean queue completion or successful device execution. A null stream
+retains HIP default-stream meaning. Leaves do not allocate, drain, query the
+last error or execute a CPU numerical fallback. Encoder's existing final error
+query and C17 resource completion remain the completion boundary.
+
+Original Round and nine GPU kernel bodies live under `kernels/hip/qwen_vision`.
+They compile beside the original encoder under the same O2 options, not under
+the text target's O3/fast-math options. The C++ error projection owns no policy
+or storage. CPU enqueue fixtures shadow only GPU definitions and record actual
+leaf arguments; they are not numerical or vision-quality evidence. Final
+original-model/GPU qualification remains an E acceptance gate.
+
+
+## Shared C17 ordered provider retirement — October 16, 2026
+
+`release_plan.h` is an embedded, zero-initialized creator-thread owner with
+immutable lifetime-long callbacks and context. Init allocates nothing. Run
+freezes retirement, advances only after a successful callback and returns at
+the first failure. The exact failed step remains pending; successful steps do
+not repeat on explicit owner-side close. Complete plans are idempotent. The
+first status/error stay recorded after eventual successful cleanup. Wrong-owner
+and callback reentry refuse before executing another step. Callbacks must not
+throw or destroy their containing plan, and must retain failed child handles.
+This is cleanup progress, never inference retry or recovery of poisoned state.
+
+Qwen's published model/session closes use this plan before C++ destruction.
+Closing a model handle while sequence/prompt handles remain still drops only
+that handle; the last external Runtime handle performs checked model close.
+Preparation failure retains sequence. DeviceInput closes descriptor storage
+and each independent embedding after graphs retire, before ordinary session
+allocations. The retained handle is closing and cannot resume inference.
+The selected LIE construction hooks also publish partial Qwen model/session
+handles before GPU creation. Failed admission can return a non-null failed
+handle: callers must close it, even when the operation returned failure.
+Legacy convenience constructors remain transitional; full C17 model/reader
+ownership is still open.
+
+The internal `lie_qwen_model_construct` contract now orders selected optimized
+Qwen model construction. A synchronous creator-thread callback receives one
+stage at a time and must not throw across C17. C17 stops on the first non-OK
+status and reports that stage. The caller keeps the published partial model
+for checked close and may rethrow a captured provider exception after C17
+returns. This changes neither the external model ABI nor numerical dispatch.
+
+GLM GPU close uses drain, buffer/registration, optional BLAS and stream stages.
+Failed release keeps the exact buffer node/handle linked; a failed drain frees
+nothing. Partial GPU open can return an owner even with failure. Session-open
+cleanup failure returns a retained partial session; executor-create failure
+can likewise return a retained sequence. Callers must inspect/close non-null
+outputs even when admission failed, preserving the borrowed model. Close keeps
+payloads, model references and host buffers until all GPU and caller-stack
+retirement succeeds. The common C17 worker already handles these outputs.
+No automatic model replay, error clearing or new numerical dispatch is added.
+CPU recording fixtures and sanitizer passes do not qualify actual GPU faults.
+
+`lie/weight_upload.h` is an internal C17 upload-owner contract, not a new
+executor ABI version. Region descriptors are borrowed only during open and
+duplicated by the owner. Open can return a partial owner on failure. Allocation,
+finish, enqueue and close are creator-bound; reader threads invoke only their
+borrowed SDK copy/drain callbacks. Callback context and device destinations
+must outlive checked close. Callbacks must not throw or reenter the owner.
+Close joins readers before draining uncertain transfers and releasing stream,
+pinned storage, descriptor and synchronization resources. It stops at the
+first retirement failure and retains the exact owner; explicit retry never
+replays a read or device copy. A failed work operation and a failed retirement
+are distinct. Normal completed transfers require no additional SDK drain.
+
+`lie_row_reader_close` and `lie_row_stage_close` add checked retirement without
+changing row option/ticket layouts or executor ABI. These calls require exclusive
+access, preserving the existing cross-thread destroy contract. Reader close
+cancels queued work and joins issued reads before storage release. Failed join,
+FD close or synchronization destruction retains the reader; retry skips completed
+joins and releases. On Linux a failed close must not retry the numeric FD, which
+may already refer to an unrelated resource. A failed create can return a partial
+reader if its cleanup failed; the caller must check/close non-null output.
+Stage close retains its slots on cancellation/wait protocol refusal. Recorded
+IO/CANCELLED completion releases its borrow normally; retirement never rereads a
+row. Selected Qwen construction retains the n-gram parent, and model close closes
+it after Executor retires PLE consumers. Legacy void destroys and convenience
+Open cannot return a retained root and therefore fail fast on retirement error.
+Final C17 mapped-model/session ownership and hardware fault qualification remain
+open; CPU temporary-file tests are not original-weight inference.
+
+`lie/file_mapping.h` owns a read-only descriptor and optional MAP_PRIVATE view
+for both model compositions. It preserves caller open flags, duplicates with
+F_DUPFD_CLOEXEC, and applies sequential advice only when explicitly requested.
+It performs no payload read, prefault, conversion or model checksum. Mutations
+and close require exclusive access, preserving cross-thread compatibility;
+borrowed immutable views must stop before retirement begins. A failed unmap
+keeps its address/FD; a failed Linux close relinquishes its numeric FD once.
+Retry never reopens/remaps. View access is refused once close begins.
+
+Selected Qwen single/split factories publish their reader tree before mapping
+or throwing descriptor construction; model close retires these readers after
+all GPU/PLE consumers. Its C++ metadata/parser wrapper remains transitional.
+GLM model admission retains its temporary catalog in the model. Checked model/
+session close propagates catalog/payload failure before destroying host parents;
+failed model close uses the existing failed latch to refuse new inference.
+C17 catalog/payload open performs one checked cleanup on refusal: normal failure
+keeps the previous NULL-output behavior. If cleanup blocks, it returns the
+partial output and preserves both errors. Callers must close any non-null failed
+output. Legacy void destroys/convenience/move operations are fail-fast wrappers;
+they are not the selected retained-construction contract. No executor ABI,
+metadata/tensor layout, numerical identity or GPU dispatch option changes.
+
+
+`lie/gguf_metadata.h` owns decoded Qwen-compatible GGUF metadata in C17.
+Strings borrow immutable source bytes; arrays and lookup descriptors belong to
+an opaque store. Parse can return a partial owner on failure; every non-null
+output must be closed. Close frees descriptors without dereferencing the input.
+Queries return borrowed immutable values; no concurrent close/query is allowed.
+The private Qwen wrapper keeps the file/shard source alive for all consumers.
+Split parents borrow their owned first shard's store, including across moves.
+Numeric spans are private adapter projections, not new executor ABI types.
+
+The normalized kinds preserve the selected reader's v2/v3 rules, bounds,
+scalar/array conversions and legacy skipped small-integer arrays. The existing
+GLM encoded-value catalog API is unchanged; `lie_gguf_string` has the same layout
+and now has a shared declaration. Tensor descriptors/geometry and execution
+precision/dispatch remain unchanged. Full tensor/model/session ownership and
+final GPU qualification are still pending.
+
+
+`lie/gguf_tensor_store.h` owns parsed tensor records, inline rank1..8 dimensions
+and exact-length name lookup in C17. It borrows names/payloads from immutable
+mapped sources. Parsing receives the metadata prefix's reserved descriptor
+budget, retains partial construction on failure, and exposes records only after
+successful construction. Close frees storage without reading borrowed sources.
+Split assembly reserves once and appends records in shard order; duplicate
+names retain a failed destination for checked parent retirement. Source mappings
+must outlive all record consumers. No payload data is read/copied/converted.
+
+The private C++ reader now returns optional value projections and a non-owning
+forward range. These types are not public executor ABI. Their dimensions borrow
+C17 records; moves preserve the backing allocations. Shared C17 encoded block
+geometry keeps the existing GLM API/table, while Qwen retains its original
+storage-format acceptance subset and allows the same overlapping tensor extents.
+Numerical execution, kernel launch/selection and public model/session ABI are
+unchanged. The C++ reader root and split/file orchestration remain transitional.
+
+
+`lie/gguf_reader.h` owns the complete mapped/borrowed GGUF source root and split
+shard tree in C17. Both factories publish before acquisition and preserve any
+partial output for checked close. Memory admission parses one image and does
+not interpret split metadata as permission to open files. File admission uses
+the original O_RDONLY mapping/sequential advice, bounded split count, metadata
+identity/version/architecture checks, source order and filename decimal widths.
+The filename grammar is a C17 port, independently compared with the selected
+C++ regex/native path formatter. Numeric filename fields supply widths, not IDs.
+
+Successful views borrow the retained root. Mutations and close require exclusive
+access and refuse reentry. Retirement closes children, then mappings, then host
+parents. Failure keeps *owner and all remaining resources, denies new views and
+resumes without reopening/remapping. The legacy private C++ convenience/destroy/
+move wrappers remain fail-fast on retirement failure; selected retained model
+construction uses the checked path. Public model/session ABI is unchanged.
+
+Owned-byte queries count actual root/tree/region/metadata/tensor/mapper host
+storage, including partial construction and partial retirement. Mapped/borrowed
+payload bytes, allocator overhead and OS page tables are excluded. Query outside
+mutation. Metadata partial index/entry allocations are counted individually;
+shared unsigned scalar projections preserve prior conversions and leave output
+untouched on refusal. No kernel, dtype, execution algorithm or GPU dispatch change.
+
+### Original Qwen GGUF configuration and catalogue
+
+`qwen_gguf_config.h` and `qwen_gguf_catalog.h` are internal C17 loader contracts.
+Configuration parsing preserves the selected original 41 fields, metadata
+defaults/guards and MTP compatibility rules. Failed parsing leaves the caller's
+configuration unchanged. The catalogue owns host descriptors only; tensor data
+and names borrow a ready GGUF reader. That reader must outlive all view use.
+No tensor payload is decoded or copied by binding.
+
+Bind requires an empty output handle. After root allocation, even failed
+construction publishes a closable partial handle. Partial catalogues expose no
+info/layer views. Close frees host bookkeeping without inspecting mappings and
+nulls the handle. Allocation failure before root creation leaves it null.
+Owned bytes exclude borrowed payloads. Mutations require exclusive access.
+
+The private C++ bridge is move-only and transfers its borrowed range with its
+opaque catalogue owner. Tensor/layer projection remains transitional C++;
+its cost is unmeasured and final layer-forward takeover remains open. The
+cold loader grows context only after predictor compatibility/binding, as before.
+This does not change public model/session ABI or qualify hardware inference.
+
+### GLM GPU buffer registry
+
+The private C17 `gpu_buffer_registry.h` owns host buffer descriptors and the
+linked registry of device allocations, registered mappings and borrowed views.
+Descriptor fields and order match the previous numerical leaf layout. New
+pending descriptors remain caller-owned until link/discard; publication uses
+the original LIFO order. Borrowed views never own device allocations. Recorded
+addresses and byte counts retain the original format and SDK binding semantics.
+
+The registry invokes one existing HIP release leaf per node and unlinks/frees
+only after success. A failed node and the remaining suffix stay retained;
+successful nodes are never released twice. Parent release still drains first,
+closes buffers before BLAS/stream and preserves creator-thread/poison checks.
+No payload access, extra device synchronization, SDK allocation or kernel call
+occurs in the C17 module. Caller serialization and nonreentrant callbacks are
+required. Owned bytes count linked descriptors only, excluding pending nodes,
+payloads and the embedded registry body. Public model/session ABI is unchanged.
+
+### Qwen session host storage
+
+`session_storage.h` owns the persistent token, F32 logit and MTP-verification
+buffers plus validity/frontier/stat metadata. Initialized native buffer records
+are move-only and caller-serialized. Buffer count/capacity/allocation metadata
+is mutated through C17 operations;
+live values may be written by admitted callers. Growth/resize/append preserve the
+selected GNU vector count/capacity policy and zero-initialize newly live values.
+Clear and shrink retain capacity. Allocation refusal leaves the record and live
+contents unchanged. Live self-source ranges are rebased across growth.
+
+Same-type move frees the old destination, transfers its allocation without a
+copy and empties the source. The restore temporaries still allocate/copy before
+device-state mutation and move at the original publication point. Host close
+releases verification, logits and tokens in their previous order. Owned-byte
+queries count actual capacities only, excluding owner/view bodies and allocator
+overhead. Retirement requires that every borrower has finished.
+
+The complete Qwen host root is nonmovable because its private C++ views borrow
+buffer records. The views/lifetime guard contain no second allocation policy.
+The private statistics alias preserves default zero fields. Session control,
+device state, image attachments and controller policy remain transitional;
+moving their fields into C17 is not a claim that orchestration has been ported.
+Public C ABI, snapshot format/version, numerical dispatch and state publication
+order are unchanged. No GPU or performance qualification follows from this port.
+
+### Qwen Reset/Sync/Evaluate control
+
+`qwen_session_control.h` owns validation, common-prefix/restart choice, feed
+chunking, catch-up-before-forward order and token/validity publication for these
+operations. Immutable execution facts and selected nonthrowing leaves borrow
+the current model/session. Reset still performs device reset, host history
+clear/hidden-base reset, controller reset and rewind in that order; logits,
+verification, draft token and statistics are preserved. No kernel/wait/retry
+is added by the C17 controller. Callers serialize and retain all borrowers.
+
+Forward failure retains its exact partial device state and leaves the session
+invalid. Host append refusal happens after forward/hidden-base update, so the
+operation returns `LIE_BACKEND_FAILED`, not a pre-mutation resource refusal.
+The optional result reports the storage status. The private C++ binding
+captures leaf exceptions and rethrows their original identity only after C
+returns; storage refusal also preserves the original exception projection.
+Full leaf messages are retained without a fixed-buffer round trip. Existing
+public C ABI and successful/failed state publication behavior are unchanged.
+
+Decode/batch, outer model/session lifecycle and controller/image/snapshot
+objects remain transitional. CPU recording-leaf oracles are not GPU/model,
+cancellation/graph or performance qualification.

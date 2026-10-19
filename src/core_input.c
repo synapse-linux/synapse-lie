@@ -2,6 +2,7 @@
 #include "core_input.h"
 #include "lie/text.h"
 #include "lie/tool_arguments.h"
+#include "lie/sequence_policy.h"
 #include "schema_text_policy.h"
 #include <math.h>
 #include <stdlib.h>
@@ -51,14 +52,8 @@ static const char *schema_text(arena *a, const char *s, bool required) {
 }
 static bool generation_valid(const lie_generation_options *o) {
   return o->abi_version == LIE_GENERATION_ABI &&
-         o->struct_bytes == sizeof(*o) && lie_penalty_options_valid(&o->penalties) && isfinite(o->temperature) &&
-         o->temperature >= 0 && o->temperature <= 2 && isfinite(o->top_p) &&
-         o->top_p >= 0 && o->top_p <= 1 && o->top_k >= 0 &&
-         isfinite(o->min_p) && o->min_p >= 0 && o->min_p <= 1 &&
-         isfinite(o->frequency_penalty) &&
-         o->frequency_penalty >= -2 && o->frequency_penalty <= 2 &&
-         isfinite(o->presence_penalty) && o->presence_penalty >= -2 &&
-         o->presence_penalty <= 2 && o->seed >= -1 &&
+         o->struct_bytes == sizeof(*o) && lie_penalty_options_valid(&o->penalties) &&
+         lie_generation_numeric_valid(o) &&
          o->logit_bias_count <= LIE_LOGIT_BIAS_MAX &&
          (!o->logit_bias_count || o->logit_bias) && o->logprobs <= 1 &&
          o->top_logprobs <= LIE_TOP_LOGPROBS_MAX &&

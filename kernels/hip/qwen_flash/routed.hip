@@ -1,0 +1,169 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Gufo contributors; Synapse adaptations.
+// Original selected numerical bodies and arguments; C17 owns eligibility/grid.
+#include "lie/hip_qwen_routed.h"
+#include "routed.hpp"
+namespace {
+using namespace lie::qwen_hip::routed;
+template <WeightType Type, int BN, bool Pair = false>
+void launch_half(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b, dim3 grid,
+                 hipStream_t stream) {
+    hipLaunchKernelGGL((RoutedF16GEMMKernel<Type, 128, BN, 2, Pair>), grid, dim3(256), 0, stream,
+                       b.weights, static_cast<const __half *>(b.input), b.tiles, b.bounds,
+                       b.rows_in, b.rows_out, Pair ? nullptr : b.swiglu_gate,
+                       Pair ? nullptr : static_cast<float *>(b.output),
+                       static_cast<__half *>(b.output_half), r.m, r.k, Pair ? b.up : nullptr);
+}
+template <int BN>
+bool enqueue(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b,
+             const lie_qwen_routed_plan &p, hipStream_t stream) {
+    const dim3 grid(p.grid.x, p.grid.y, p.grid.z), threads(p.grid.threads);
+    const auto *x = static_cast<const __half *>(b.input);
+    auto *out = static_cast<float *>(b.output);
+    auto *out_half = static_cast<__half *>(b.output_half);
+    switch (r.operation) {
+    case LIE_QWEN_ROUTED_IQ2_PAIR:
+        if constexpr (BN == 64 || BN == 128) {
+            if (p.fixed_iq2_bounds) {
+                hipLaunchKernelGGL(
+                    (RoutedIq2FixedBoundsKernel<WeightType::kIQ2_XXS, 128, BN, 2, true, false>),
+                    grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds, b.rows_in,
+                    b.rows_out, nullptr, out, nullptr, r.m, r.k, b.up);
+                return true;
+            }
+        }
+        if (r.packed) {
+            hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS, 128, BN, 2, true, true>),
+                               grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds, b.rows_in,
+                               b.rows_out, nullptr, out, nullptr, r.m, r.k, b.up);
+        } else {
+            hipLaunchKernelGGL((RoutedF16GEMMKernel<WeightType::kIQ2_XXS, 128, BN, 2, true, false>),
+                               grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds, b.rows_in,
+                               b.rows_out, nullptr, out, nullptr, r.m, r.k, b.up);
+        }
+        return true;
+    case LIE_QWEN_ROUTED_Q2:
+        if constexpr (BN != 128) {
+            if (r.packed) {
+                hipLaunchKernelGGL(
+                    (RoutedF16GEMMKernel<WeightType::kQ2_K, 128, BN, 2, false, true>), grid,
+                    threads, 0, stream, b.weights, static_cast<const float *>(b.input), b.tiles,
+                    b.bounds, b.rows_out, b.rows_out, nullptr, out, nullptr, r.m, r.k, nullptr);
+            } else {
+                hipLaunchKernelGGL(
+                    (RoutedF16GEMMKernel<WeightType::kQ2_K, 128, BN, 2, false, false>), grid,
+                    threads, 0, stream, b.weights, static_cast<const float *>(b.input), b.tiles,
+                    b.bounds, b.rows_out, b.rows_out, nullptr, out, nullptr, r.m, r.k, nullptr);
+            }
+            return true;
+        }
+        return false;
+    case LIE_QWEN_ROUTED_Q2_SCALED:
+        if constexpr (BN != 128) {
+            hipLaunchKernelGGL(
+                (RoutedF16GEMMKernel<WeightType::kQ2_K, 128, BN, 2, false, false, true>), grid,
+                threads, 0, stream, b.weights, x, b.tiles, b.bounds, b.rows_out, b.rows_out,
+                nullptr, out, nullptr, r.m, r.k, b.inverse);
+            return true;
+        }
+        return false;
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF:
+        if constexpr (BN != 128) {
+            hipLaunchKernelGGL(
+                (RoutedQ2HalfStorageKernel<WeightType::kQ2_K, 128, BN, 2, false, false, true>),
+                grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds, b.rows_out, b.rows_out,
+                nullptr, reinterpret_cast<float *>(out_half), nullptr, r.m, r.k, b.inverse);
+            return true;
+        }
+        return false;
+    case LIE_QWEN_ROUTED_F16:
+        if constexpr (BN != 128) {
+            switch (r.storage_type) {
+            case LIE_GGUF_Q4_K:
+                if constexpr (BN <= 48) {
+                    launch_half<WeightType::kQ4_K, BN>(r, b, grid, stream);
+                    return true;
+                }
+                break;
+            case LIE_GGUF_Q5_K:
+                if constexpr (BN <= 48) {
+                    launch_half<WeightType::kQ5_K, BN>(r, b, grid, stream);
+                    return true;
+                }
+                break;
+            case LIE_GGUF_Q5_1:
+                launch_half<WeightType::kQ5_1, BN>(r, b, grid, stream);
+                return true;
+            case LIE_GGUF_Q8_0:
+                launch_half<WeightType::kQ8_0, BN>(r, b, grid, stream);
+                return true;
+            }
+        }
+        return false;
+    case LIE_QWEN_ROUTED_F16_PAIR:
+        if constexpr (BN == 64 || BN == 128) {
+            switch (r.storage_type) {
+            case LIE_GGUF_Q4_K:
+                launch_half<WeightType::kQ4_K, BN, true>(r, b, grid, stream);
+                return true;
+            case LIE_GGUF_Q5_K:
+                launch_half<WeightType::kQ5_K, BN, true>(r, b, grid, stream);
+                return true;
+            }
+        }
+        return false;
+    }
+    return false;
+}
+} // namespace
+extern "C" bool lie_hip_qwen_routed(const lie_qwen_routed_request *r,
+                                    const lie_qwen_routed_bindings *b, void *opaque) {
+    lie_qwen_routed_plan p;
+    if (!lie_qwen_routed_plan_make(r, &p) || !lie_qwen_routed_bindings_valid(r, b))
+        return false;
+    auto stream = static_cast<hipStream_t>(opaque);
+    bool ok = false;
+    switch (p.tile_rows) {
+    case 16:
+        ok = enqueue<16>(*r, *b, p, stream);
+        break;
+    case 48:
+        ok = enqueue<48>(*r, *b, p, stream);
+        break;
+    case 64:
+        ok = enqueue<64>(*r, *b, p, stream);
+        break;
+    case 128:
+        ok = enqueue<128>(*r, *b, p, stream);
+        break;
+    }
+    return ok && (!p.last_error_query || hipGetLastError() == hipSuccess);
+}
+extern "C" bool lie_hip_qwen_routed_scaled_pack(const float *input, void *out, float *inverse,
+                                                uint32_t rows, uint32_t cols, void *opaque) {
+    lie_qwen_launch_grid p;
+    if (!input || !out || !inverse || !lie_qwen_routed_scaled_pack_plan(rows, cols, &p))
+        return false;
+    auto stream = static_cast<hipStream_t>(opaque);
+    hipLaunchKernelGGL(PackQ2ScaledWaveRowsKernel, dim3(p.x), dim3(p.threads), 0, stream, input,
+                       static_cast<__half *>(out), inverse, rows);
+    return hipGetLastError() == hipSuccess;
+}
+extern "C" bool lie_hip_qwen_routed_compact(const int32_t *ids, const uint32_t *counts,
+                                            int32_t *bounds, int32_t *cursors, int32_t *rows_token,
+                                            int32_t *rows_slot, uint32_t rows, uint32_t used,
+                                            uint32_t experts, void *opaque) {
+    lie_qwen_routed_compact_plan p;
+    if (!ids || !counts || !bounds || !cursors || !rows_token || !rows_slot ||
+        !lie_qwen_routed_compact_plan_make(rows, used, experts, &p))
+        return false;
+    auto stream = static_cast<hipStream_t>(opaque);
+    (void)hipMemsetAsync(rows_token, 0xFF, p.bytes, stream);
+    (void)hipMemsetAsync(rows_slot, 0xFF, p.bytes, stream);
+    hipLaunchKernelGGL(RoutedPadBoundsKernel, dim3(p.bounds_grid.x), dim3(p.bounds_grid.threads), 0,
+                       stream, counts, bounds, cursors, experts);
+    hipLaunchKernelGGL(RoutedScatterKernel, dim3(p.scatter_grid.x), dim3(p.scatter_grid.threads), 0,
+                       stream, ids, bounds, cursors, rows_token, rows_slot,
+                       static_cast<uint32_t>(p.slots), used);
+    return true;
+}

@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-r42-20261016",
+  "reference_files": {
+    "src/models/qwen/vision/encoder.hip": "e6b82cdbed526c6802806ecd01b5cfe53df8768785aeeee7c2e43b9ca4a074e4"
+  },
+  "scope": "C17 launch geometry and nine owned HIP vision kernel families; original encoder host calls use borrowed C ABI enqueue leaves",
+  "preserved": [
+    "Exact Round and nine GPU kernel bodies, constants, BF16 casts and arithmetic order",
+    "Original launch grids, 256-thread blocks, stream, shared bytes and argument order",
+    "Original Softmax specialization cutoffs 1024/2048/4096/8192 and streaming path",
+    "Vision O2 compilation context independent of text O3/fast-math"
+  ],
+  "remaining": [
+    "Vision Prepare/tokenizer and final C17 reader/model/session/forward roots",
+    "Final GPU/operator/model/vision qualification after E implementation"
+  ],
+  "GPU_qualified": false,
+  "performance_measured": false
+}

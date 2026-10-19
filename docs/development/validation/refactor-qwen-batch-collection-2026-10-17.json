@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected Qwen ordered active batch peer selection in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "recipe": {
+    "path": "adapters/gufo-state/qwen-batch-collection-owned-edits.json",
+    "sha256": "726e9c8871d1ade1eddb00f75316dc259f18ca61026865d1665c1d51a3e5c6ec"
+  },
+  "provider": {
+    "label": "ref-e-batch-collect-r151-20261017",
+    "result": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "evidence": "evidence/ref-e-batch-collect-r151-20261017/result.json",
+    "result_sha256": "c6e0484751df685c99c80bd8c3bfb7f9f7b974671e3e3e124df92e5c16b30647"
+  },
+  "linked_product": {
+    "build": "build/ref-e-batch-collect-product-r151-20261017",
+    "bench_sha256": "9f2f477a76f97027002778aa921ef9a6948159b824a13cbd673ddc28475407c5",
+    "server_sha256": "e9916b11be3bf647dce20c668cdec38c75234ab30bf612dd99bb7450dae8f70a"
+  },
+  "checks": [
+    {"name": "new exact-recipe HIP provider libraries, GPU masked", "exit_code": 0},
+    {"name": "linked optimized bench/server and Qwen source fixtures", "exit_code": 0},
+    {"name": "focused CTest Qwen session, batch, MTP and Vision control", "passed": 4, "exit_code": 0},
+    {"name": "actual-source Qwen construction and retirement CTest", "passed": 2, "exit_code": 0},
+    {"name": "batch policy under ASan/UBSan, detect_leaks=0", "exit_code": 0},
+    {"name": "GPU-masked bench and server --build-info", "exit_code": 0}
+  ],
+  "retained_failures": [
+    {"name": "first provider composition, recipe placed before later Session edits", "exit_code": 1, "message": "State replacement missing: src/models/qwen38_flash_next/engine.cpp", "resolution": "recipe ordered after all optimized Session edits"},
+    {"name": "first linked-product configure omitted explicit reference-bench OFF", "exit_code": 1, "message": "Gufo reference requires a separately verified OFF provider build", "resolution": "same new build configured with LIE_GUFO_REFERENCE_BENCH=OFF"}
+  ],
+  "ownership": "C17 visits peers in request order and advances the common model anchor only after live cancellation accepts a peer. C++ leaves still read current session facts, save sampler draw state, retain selected request copies and perform GPU forward.",
+  "limits": [
+    "No original-weight inference, GPU fault or performance qualification ran.",
+    "This is an intermediate control transfer; provider Model/Session and batch numerical orchestration still prevent phase E closure."
+  ]
+}

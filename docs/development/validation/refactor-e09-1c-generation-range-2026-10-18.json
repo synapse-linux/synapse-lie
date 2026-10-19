@@ -1,0 +1,57 @@
+{
+  "schema": "lie.refactor.e09.host.v1",
+  "date": "2026-10-18",
+  "block": "E09.1c",
+  "scope": "Deduplicate shared generation numeric/range validation between C17 core request admission and transitional Qwen C++ adapter; preserve provider ABI/penalty error order, request-level checks and sampler construction.",
+  "predecessor_commit": "8ce1399a",
+  "source_sha256": {
+    "adapters/gufo.cpp": "cf4dcc23a17049bafc634f6e4252c71e078784e248ab14fa1bf98c7c206bc455",
+    "include/lie/sequence_policy.h": "ac443597032630d63b17a5c3586e94363d97fe29212b1c751abc5c4938d26713",
+    "src/sequence_policy.c": "b5537f412e54c3a151709d33c61ef68208352da02f4f426fd7fe127718aff884",
+    "src/core_input.c": "34802d61c36a8ec416b513b002a97d940b856c9906e4a98e023cacc6b272e073",
+    "tests/test_sequence_policy.c": "f61b1eefe203d0b706ad746655e8e33cc6c9ea343f8742696469165a17aaf105"
+  },
+  "linked_products_sha256": {
+    "selected_bench": "1b686cac1db194fb41fb12429fccef38087cb2761cafb615a2c47d74d4788ec9",
+    "selected_server": "3b50a9727f1ec96d7566787647acb65e1cad0dcc60c261c4d03cee9966382bc0",
+    "selected_core_test": "c39b6a8b27b5e8eb0877cedcc154fa9070a42925a6a1ca15fce5e63f519c14ce",
+    "format_only_bench": "57fe18c39cc61195f4ea05313578db0b2a62b55addac47953bdc4a1a72d0eb13",
+    "format_only_server": "bcc227ddf5d6f30bd8697af3414bf32b3a76c152d5cbb639c5a4c0a6066d5326"
+  },
+  "checks": [
+    {
+      "command": "cmake --build build/ref-e07-v3-qwen-selected-product-20261017 --target test-sequence-policy test-core synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake --build build/ref-e07-v3-qwen-format-product-20261017 --target synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-v3-qwen-selected-product-20261017 -R '^(sequence-policy-frontiers|core-headless-lifecycle|core-resident-sessions)$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "3/3"
+    },
+    {
+      "command": "cmake --build build/ref-e07-qwen-host-asan-20261017 --target test-sequence-policy test-core -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R '^(sequence-policy-frontiers|core-headless-lifecycle)$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "2/2",
+      "environment": "ASan/UBSan host build with LeakSanitizer-capable execution"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "verdict": {
+    "shared_c17_numeric_policy": "passed",
+    "selected_and_format_only_link": "passed",
+    "original_model_or_gpu_run": "not run",
+    "full_e09_1_acceptance": "open",
+    "phase_e_complete": false
+  }
+}

@@ -1,5 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "gpu_internal.h"
+#include "lie/release_plan.h"
+#include "gpu_buffer_registry.h"
 #include "qwen_quant_internal.h"
 #include "index_plan.h"
 #include <hipcub/hipcub.hpp>
@@ -15,22 +17,14 @@
 #include <hipblas/hipblas.h>
 #endif
 
-struct lie_glm53_gpu_buffer {
-    lie_glm53_gpu *owner;
-    lie_glm53_gpu_buffer *next;
-    float *data;
-    size_t bytes;
-    unsigned kind; /* 0=allocation, 1=registered host, 2=view */
-    const void *host;
-    bool readonly;
-};
 struct lie_glm53_gpu {
+    lie_release_plan retirement;
     hipStream_t stream;
 #if LIE_GLM53_Q8_RECON_HGEMM
     hipblasHandle_t q8_hgemm;
 #endif
     pthread_t owner;
-    lie_glm53_gpu_buffer *buffers;
+    lie_glm53_gpu_buffer_registry buffer_registry;
     bool failed;
     bool submission_scope;
     uint64_t routes_epoch;
@@ -80,6 +74,45 @@ extern "C" lie_status lie_glm53_gpu_scope_end(lie_glm53_gpu *g,lie_error *e) {
     lie_status status=checked(g,rc,e);if(status!=LIE_OK)return status;
     return g->failed?fail(e,LIE_BACKEND_FAILED,"GLM GPU context is poisoned"):LIE_OK;
 }
+/* C17 owns close progress. Each leaf keeps a failed handle/node linked;
+ * no later stage can destroy the queue or registered mapping on failure. */
+static lie_status release_drain(void *object,lie_error *e) {
+    auto *g=static_cast<lie_glm53_gpu*>(object);
+    auto status=g->stream?checked(g,hipStreamSynchronize(g->stream),e):LIE_OK;
+    if(status==LIE_OK){g->submission_scope=false;g->routes_buffer=nullptr;}
+    return status;
+}
+static lie_status release_buffers(void *object,lie_error *e) {
+    auto *g=static_cast<lie_glm53_gpu*>(object);
+    return lie_glm53_gpu_buffer_registry_retire(&g->buffer_registry,
+        +[](void *context,const lie_glm53_gpu_buffer *b,lie_error *error)->lie_status {
+            auto *owner=static_cast<lie_glm53_gpu*>(context);
+            auto rc=b->kind==1?hipHostUnregister(const_cast<void*>(b->host)):
+                b->kind==2?hipSuccess:hipFree(b->data);
+            return checked(owner,rc,error);
+        },g,e);
+}
+static lie_status release_blas(void *object,lie_error *e) {
+#if LIE_GLM53_Q8_RECON_HGEMM
+    auto *g=static_cast<lie_glm53_gpu*>(object);
+    if(g->q8_hgemm) {
+        if(hipblasDestroy(g->q8_hgemm)!=HIPBLAS_STATUS_SUCCESS) {
+            g->failed=true;return fail(e,LIE_BACKEND_FAILED,"Cannot close original-Q8 GEMM handle");
+        }
+        g->q8_hgemm=nullptr;
+    }
+#else
+    (void)object;(void)e;
+#endif
+    return LIE_OK;
+}
+static lie_status release_stream(void *object,lie_error *e) {
+    auto *g=static_cast<lie_glm53_gpu*>(object);
+    if(!g->stream)return LIE_OK;
+    auto status=checked(g,hipStreamDestroy(g->stream),e);
+    if(status==LIE_OK)g->stream=nullptr;
+    return status;
+}
 extern "C" lie_status lie_glm53_gpu_open(lie_glm53_gpu **out, lie_error *e) {
     if (!out) return fail(e,LIE_INVALID,"Missing GLM GPU output");
     *out=nullptr;
@@ -90,52 +123,40 @@ extern "C" lie_status lie_glm53_gpu_open(lie_glm53_gpu **out, lie_error *e) {
     auto *g=static_cast<lie_glm53_gpu *>(std::calloc(1,sizeof(lie_glm53_gpu)));
     if (!g) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GPU context");
     g->owner=pthread_self();
+    static const lie_release_step steps[]={release_drain,release_buffers,release_blas,release_stream};
+    lie_status bound=lie_release_plan_init(&g->retirement,steps,4,g,e);
+    if(bound!=LIE_OK){std::free(g);return bound;}
     rc=hipSetDevice(0);
     if (rc==hipSuccess) rc=hipStreamCreateWithFlags(&g->stream,hipStreamNonBlocking);
-    if (rc!=hipSuccess) { std::free(g); return checked(nullptr,rc,e); }
+    if(rc!=hipSuccess){*out=g;return checked(g,rc,e);}
 #if LIE_GLM53_Q8_RECON_HGEMM
     hipblasStatus_t blas=hipblasCreate(&g->q8_hgemm);
     if(blas==HIPBLAS_STATUS_SUCCESS)blas=hipblasSetStream(g->q8_hgemm,g->stream);
     if(blas!=HIPBLAS_STATUS_SUCCESS) {
-        if(g->q8_hgemm)hipblasDestroy(g->q8_hgemm);
-        hipError_t destroy=hipStreamDestroy(g->stream);std::free(g);
-        if(destroy!=hipSuccess)return checked(nullptr,destroy,e);
+        g->failed=true;*out=g;
         return fail(e,LIE_BACKEND_FAILED,"Cannot initialize original-Q8 GEMM handle");
     }
 #endif
     *out=g; return LIE_OK;
 }
 extern "C" lie_status lie_glm53_gpu_close(lie_glm53_gpu **ptr, lie_error *e) {
-    if (!ptr || !*ptr) return LIE_OK;
+    if(!ptr||!*ptr)return LIE_OK;
     auto *g=*ptr;
-    if (!pthread_equal(g->owner,pthread_self())) return fail(e,LIE_WRONG_OWNER,"Wrong GLM GPU calling thread");
-    hipError_t first=hipStreamSynchronize(g->stream);
-    while (g->buffers) {
-        auto *b=g->buffers; g->buffers=b->next;
-        hipError_t rc=b->kind==1 ? hipHostUnregister(const_cast<void *>(b->host)) :
-                      b->kind==2 ? hipSuccess : hipFree(b->data);
-        if (first==hipSuccess) first=rc;
-        std::free(b);
-    }
-    bool blas_failed=false;
-#if LIE_GLM53_Q8_RECON_HGEMM
-    blas_failed=hipblasDestroy(g->q8_hgemm)!=HIPBLAS_STATUS_SUCCESS;
-#endif
-    hipError_t rc=hipStreamDestroy(g->stream);
-    if (first==hipSuccess) first=rc;
-    std::free(g); *ptr=nullptr;
-    if(first!=hipSuccess)return checked(nullptr,first,e);
-    return blas_failed?fail(e,LIE_BACKEND_FAILED,"Cannot close original-Q8 GEMM handle"):LIE_OK;
+    if(!pthread_equal(g->owner,pthread_self()))return fail(e,LIE_WRONG_OWNER,"Wrong GLM GPU calling thread");
+    g->failed=true; /* Freeze new work through the existing hot-path latch. */
+    auto status=lie_release_plan_run(&g->retirement,e);
+    if(status!=LIE_OK)return status;
+    std::free(g);*ptr=nullptr;return LIE_OK;
 }
 extern "C" lie_status lie_glm53_gpu_alloc(lie_glm53_gpu *g, size_t bytes, lie_glm53_gpu_buffer **out, lie_error *e) {
     if (!out) return fail(e,LIE_INVALID,"Missing GPU buffer output");
     *out=nullptr; lie_status s=owned(g,e); if (s!=LIE_OK) return s;
     if (!bytes || bytes>UINT64_C(2147483648)) return fail(e,LIE_RESOURCE_LIMIT,"GPU operator buffer size exceeds limit");
-    auto *b=static_cast<lie_glm53_gpu_buffer *>(std::calloc(1,sizeof(lie_glm53_gpu_buffer)));
+    auto *b=lie_glm53_gpu_buffer_new(g);
     if (!b) return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate GPU buffer handle");
     hipError_t rc=hipMalloc(reinterpret_cast<void **>(&b->data),bytes);
-    if (rc!=hipSuccess) { std::free(b); return checked(g,rc,e); }
-    b->owner=g; b->bytes=bytes; b->next=g->buffers; g->buffers=b;
+    if (rc!=hipSuccess) { lie_glm53_gpu_buffer_discard(b); return checked(g,rc,e); }
+    b->bytes=bytes; lie_glm53_gpu_buffer_link(&g->buffer_registry,b);
     rc=hipMemsetAsync(b->data,0,bytes,g->stream);
     if (rc==hipSuccess) rc=hipStreamSynchronize(g->stream);
     s=checked(g,rc,e); if (s==LIE_OK) *out=b; return s;

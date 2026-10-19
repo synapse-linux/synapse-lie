@@ -1,0 +1,91 @@
+{
+  "block": "E07.V3",
+  "build_ids": {
+    "glm_off": "glm53-shared-core-cfgb565df49cfa3",
+    "glm_selected": "glm53-shared-core-cfg2c6b6622a28e",
+    "qwen_format_only": "qwen-e07-v3-format",
+    "qwen_selected": "qwen-e07-v3-selected"
+  },
+  "checks": [
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake -DLABEL=ref-e07-v3-qwen-selected-20261017 -DLIE_QWEN_Q2_OPTIMIZED=ON -DLIE_DS4_RUNTIME_CACHE=ON -P cmake/provider/Build.cmake",
+      "exit": 0
+    },
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 cmake -DLABEL=ref-e07-v3-qwen-format-20261017 -DLIE_QWEN_Q2_OPTIMIZED=OFF -DLIE_DS4_RUNTIME_CACHE=ON -P cmake/provider/Build.cmake",
+      "exit": 0
+    },
+    {
+      "command": "GPU-masked CMake configure and build of qwen selected, qwen format-only, glm selected and glm OFF synapse-lie-bench/synapse-lie-server products",
+      "exit": 0,
+      "profiles": 4
+    },
+    {
+      "command": "Eight GPU-masked bench/server --build-info calls with paired build-ID comparison and provider-library hash verification",
+      "evidence": "evidence/ref-e07-v3-product-links-20261018/build-info.json",
+      "exit": 0,
+      "sha256": "6dd037a6ada414394ac15c02831c511c4568f3fa0096d7f908bc2deebfca38d1"
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-qwen-host-20261017 -R ^qwen-vision-original-layout-and-retained-transfer$",
+      "exit": 0,
+      "passed": 1
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R ^qwen-vision-original-layout-and-retained-transfer$",
+      "exit": 0,
+      "passed": 1
+    }
+  ],
+  "date": "2026-10-18",
+  "limitations": [
+    "Qwen selected and format-only linked products use runtime cache ON; V1 format-only cache-OFF map is source-only and the cache-OFF products remain an E09.1 gate.",
+    "Original-weight launch, output parity, quality and PP/TG are E11/E13 gates."
+  ],
+  "numerical_or_performance_claim": false,
+  "product_sha256": {
+    "glm_off": {
+      "synapse-lie-bench": "791981dac86b00b0adc833054798336fa79e01ee3291f1f8f1b7fd36c9b0b8d7",
+      "synapse-lie-server": "c72fcefca176361017880904c24f86a72c4c3282ab8d13148f0a62643da362b1"
+    },
+    "glm_selected": {
+      "synapse-lie-bench": "804061a8139667676c8701c6955b5a0a62797280c7713c6e8549b976cb0c11d6",
+      "synapse-lie-server": "6688f1dae4df7676ed375f0966c3b24417b08f21c09ffb7f76f25c1fc0a1fa93"
+    },
+    "qwen_format_only": {
+      "synapse-lie-bench": "0722e1ad1f6a58fa2e34062006f4c29e3ac923163ed8310c57ce62195df9c3fb",
+      "synapse-lie-server": "b4bb435a6645ac1361f8f57cb09aec64e862691d97d5c9ec3fc4c45fea5d02e1"
+    },
+    "qwen_selected": {
+      "synapse-lie-bench": "e92dbd17fa9cb941684e885fa9ef777b436da5d8809303aefd2d07dce2292a6e",
+      "synapse-lie-server": "5691d955541ab6e38960a755fa0b6d3ca42807b1da37977fe1fb2ad928b63916"
+    }
+  },
+  "qwen_executor_sha256": {
+    "qwen_format_only": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+    "qwen_selected": "07a571d4e21a873e9ca84c0dbbd1331401a00e6b319329e1938a61cb2f5f586d"
+  },
+  "qwen_provider_receipt_sha256": {
+    "qwen_format_only": "af96668340dfeb75447a53edc715458c26eceff52d7aee75021bcdd67ef46e98",
+    "qwen_selected": "9812fcaf69e58a850be9b1d8cf5485e67e0b568da09d4d292277bb8bcacada3d"
+  },
+  "retained_failures": [
+    {
+      "attempt": "format-only with cache OFF product",
+      "error": "Model::device_ is private to provider when kvc-edits.json is absent",
+      "exit": 1,
+      "local_log": "evidence/ref-e07-v2-source-20261017/v3-format-product-build.log",
+      "owner_gate": "E09.1"
+    },
+    {
+      "attempt": "selected optimized with cache OFF source",
+      "error": "q8-stage-owned-edits.json expects kvc-edits.json state marker; next dependency hc-owned-edits.json",
+      "exit": 1,
+      "local_log": "evidence/ref-e07-v2-source-20261017/cache-off.log",
+      "owner_gate": "E09.1"
+    }
+  ],
+  "schema": "lie.refactor.validation.v1",
+  "scope": "GPU-masked current Qwen and GLM selected/OFF bench/server product relink; no model execution",
+  "source_commit": "882184a0"
+}

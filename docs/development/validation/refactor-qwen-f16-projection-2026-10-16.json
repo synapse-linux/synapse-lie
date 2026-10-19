@@ -1,0 +1,357 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-qwen-f16-projection.v1",
+  "source_parent_commit": "775e473d03acd43a7b11d1ab0a9d134354c97b0f",
+  "branch": "feature/core-owner-phase4-integration",
+  "status": "Shared dense/fused F16 numerical boundary qualified; full phase E remains active/incomplete, F deferred",
+  "roadmap_items": [
+    "0b.1",
+    "5a.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "algorithms_changed": false,
+  "accepted_launch_geometry_changed": false,
+  "f32_prefill_attention": false,
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "source_owner": "C17 dense/fused F16 geometry and borrowed device RoPE view; owned HIP shared projection/HC epilogue/SSM boundary/RoPE helper bodies",
+  "transitional_owner": "Gufo still owns BLAS/Lt cache/handles, fixed HC BK256 projection, scratch/streams/graphs, Model/Session and vision preparation",
+  "contracts": [
+    "include/lie/qwen_f16_projection.h",
+    "include/lie/hip_qwen_f16_projection.h",
+    "include/lie/qwen_device_rope.h"
+  ],
+  "caller_map": {
+    "Executor::Dense": [
+      "lie_hip_qwen_dense_f16"
+    ],
+    "BlasLt::Gemm selected raw-half route": [
+      "lie_hip_qwen_unquantized_f16"
+    ],
+    "Executor::HcMix": [
+      "lie_hip_qwen_f16_hc_mix"
+    ],
+    "Executor::Attention stacked QKV": [
+      "lie_hip_qwen_f16_attention"
+    ],
+    "Executor::LinearAttention fused projection/convolution": [
+      "lie_hip_qwen_f16_ssm"
+    ],
+    "remaining routed/HC/attention consumers": [
+      "shared owned WMMA/Load4/half-decoder/HC epilogue/RoPE helpers; legacy launch ownership still partial"
+    ]
+  },
+  "checks": [
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/host-tests-r2/result.json",
+      "sha256": "5471fe50e5e7c3563b5a5b7f98c844bfca32b4619c3b3f6c12a1614456ebd78c"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/asan-tests-r2/result.json",
+      "sha256": "d4a83b2c9d2d71f1dc41173073a477100813a78af504805292be434110e37809"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/source-audit-r2.json",
+      "sha256": "4113093e4784c69c83e360d1d2231c4a5928f3ee74de3e2afa7dd3dd7894ca06"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/syntax-plan-wired-results.json",
+      "sha256": "c8f60ed9032459e535b0ad545290bb3a0b11da42a1148fe236f9d672adfefdbd"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/fixture-build-r2/result.json",
+      "sha256": "0707a40ab7024ef7e678d9496e7aedcd886317827db4223557276a81fc4dcc36"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/fixture-build-r3-native-assert/result.json",
+      "sha256": "577110eab351342d54ed246cfb1e25f596ba7d9f3341e471a5c2854fe76d1b45"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/provider-build-r2-supervisor/result.json",
+      "sha256": "1416e42fe1bb278fb14e0aa1e8bc27496936ca98b963ec7149bcd0c1ad064526"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/product-configure/result.json",
+      "sha256": "38574272063e022a18c6884082205a264a402cf13c8f94301cdaa951d83895c6"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/product-build/result.json",
+      "sha256": "31d19b72975d1f76f2fda852f4a3c8a42097dba073174be4b4a5d520b21a8186"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/sealed-binaries.json",
+      "sha256": "828ad0a2dad6f17cfdd20ec351a12a002fd70656ceeacb4d89f60a3616636b36"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/linked-symbols.json",
+      "sha256": "4dfe1b322d4f60f6079bb0e7f6926ffb786ecb2db69def4c9f52da0b87ca9871"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/inject-thread-correction.json",
+      "sha256": "33ab6d65d7763bd5dcacc060268444e821d1b9eaa79ae9f61ec5eb083a43684d"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/blas-resource-audit.json",
+      "sha256": "f68b3538e645ba10c92b709a85834873700e5df4ab5db6d21f21d98ab288aa25"
+    }
+  ],
+  "source_provenance": {
+    "path": "third_party/gufo/qwen-f16-projection-port.json",
+    "sha256": "8569b8be37c59296d67924f3be7854cd06c8250b13155ca4fad6c78d805ae887"
+  },
+  "provider_receipt": {
+    "path": "build/refactor-e-provider-r7-20261016/BUILD-RECEIPT.json",
+    "sha256": "4c4545eb3ad87169b4d42fa61d9539f635826e82c7e34395e480cdb63ac53e11"
+  },
+  "synthetic_r2": {
+    "passed": true,
+    "plan_sha256": "711d8295c75195c6487e737d43da939b9558aa880e814a6855ebf5ab81ac80f0",
+    "cases": 150,
+    "reports": 225,
+    "bit_parity": true,
+    "tail_guards": true,
+    "graph_cases": 75,
+    "graph_replay_reports": 150,
+    "compared_bytes": 5032142964,
+    "plan_route_reports": {
+      "0": 27,
+      "1": 9,
+      "2": 18,
+      "3": 9,
+      "4": 27,
+      "5": 27,
+      "6": 9,
+      "7": 9,
+      "8": 18,
+      "9": 18,
+      "10": 18,
+      "11": 18,
+      "12": 18
+    },
+    "rope_modes": [
+      "native",
+      "interleaved-image-axes-and-delta",
+      "frequency-table-and-attention-scale"
+    ],
+    "model_inference": false,
+    "performance": false
+  },
+  "synthetic_r3_nonzero_native": {
+    "passed": true,
+    "plan_sha256": "2ca8b39b6a32fa5e2741b3db59af5fac3df45f742a76e3143bf737ebbe77f2f1",
+    "cases": 150,
+    "reports": 225,
+    "bit_parity": true,
+    "tail_guards": true,
+    "graph_cases": 75,
+    "graph_replay_reports": 150,
+    "compared_bytes": 5032142964,
+    "plan_route_reports": {
+      "0": 27,
+      "1": 9,
+      "2": 18,
+      "3": 9,
+      "4": 27,
+      "5": 27,
+      "6": 9,
+      "7": 9,
+      "8": 18,
+      "9": 18,
+      "10": 18,
+      "11": 18,
+      "12": 18
+    },
+    "nonzero_native_qkv_reports": 6,
+    "rope_modes": [
+      "native",
+      "interleaved-image-axes-and-delta",
+      "frequency-table-and-attention-scale"
+    ],
+    "model_inference": false,
+    "performance": false
+  },
+  "original_model": {
+    "passed": true,
+    "plan_sha256": "c786d69041fa6256b0e1151d30dd019df2e65f29599d5faed295c8e6eaf6df9c",
+    "prompt_tokens": 31,
+    "output_tokens": 7,
+    "ids_finish_counts_retirement_match": true,
+    "static_plan_identical": true,
+    "reached_route_masks_identical": true,
+    "catalog_entries": 40,
+    "fingerprint": "13f672fdcf0eb62d",
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "scope": "Ordinary Dense catalog only; host calls are not GPU replay counts",
+    "c2_complete_ids_equal": true,
+    "c2_prompt_tokens": 30,
+    "c2_output_tokens": [
+      32,
+      32
+    ],
+    "reactive_peer_completed_while_output_borrowed": true,
+    "reactive_cancellation_retired": true,
+    "long_c1_prompt_tokens": 1025,
+    "long_c1_ids_finish_counts_equal": true,
+    "long_c1_quality_assessed": false,
+    "device_launch_trace_assessed": false
+  },
+  "windows": [
+    {
+      "label": "lie-refactor-f16-projection-gpu-20261016-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r1/window-plan.json",
+        "sha256": "ca2080c0fea7f130c060f9f607fb382d2f311261ee80f11413aec5973a3cfabe"
+      },
+      "strong_sha256": "208b86a3e35c349050ea76d4283e9decb372cbd9e0de68fa9cd68dcf0bd4160f",
+      "release_sha256": "a3fcf38e4c17630bb5ce2f3d12b7cb342ed7d4a5eebfb130893f46524340b3cf",
+      "external": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r1/external-check.json",
+        "sha256": "17b70f5e08b72da19370b184001ee0377a4b83d5b7a500527394846a917cd767"
+      },
+      "collection": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r1/collection.json",
+        "sha256": "5aacb2dbbd2d93d9b2788b19489a571434c9bbe5e7b4288a20bf1082a2cdf943"
+      },
+      "workload_accepted": false,
+      "future_grant": false
+    },
+    {
+      "label": "lie-refactor-f16-projection-gpu-20261016-r2",
+      "plan": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r2/window-plan.json",
+        "sha256": "711d8295c75195c6487e737d43da939b9558aa880e814a6855ebf5ab81ac80f0"
+      },
+      "strong_sha256": "ab4951aee907fd7d9c26e92f83d02dfe86be36654e8d4e460779e5e81b748f67",
+      "release_sha256": "dec4aa93bb51cb4899b4ae9b1eca1b83182084d4cee35afa29bcc3ee45366542",
+      "external": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r2/external-check.json",
+        "sha256": "977898a33c7171dccaffcf2a341b93225fb1a3bde6ef6056bc6d25d029e98e77"
+      },
+      "collection": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r2/collection.json",
+        "sha256": "5240340c466881162b8980ed9220094b79cfdf70c0935e09adc10a982a387f14"
+      },
+      "workload_accepted": true,
+      "future_grant": false,
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r2/collected/independent-review.json",
+        "sha256": "d7a5be9d9179592c24ccce39e4c9f8a04e7bb5dce559aa38342c26fa2f675f7d"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r2/local-review-replay.json",
+        "sha256": "ff4040555d1dfc74ba36614e9dab5e252f04c401bdb8ea6d55f3e6934d0570b1"
+      }
+    },
+    {
+      "label": "lie-refactor-f16-projection-gpu-20261016-r3",
+      "plan": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r3/window-plan.json",
+        "sha256": "2ca8b39b6a32fa5e2741b3db59af5fac3df45f742a76e3143bf737ebbe77f2f1"
+      },
+      "strong_sha256": "9ad20068797af24f4c7373dc205953c77ceb7cbeb90d5bf6e18215a4cbcb21ce",
+      "release_sha256": "bbbb6184007d5e39f0f1d35f7b8f06a11bf0d90a122b82702bad8af81907d496",
+      "external": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r3/external-check-after-handover.json",
+        "sha256": "1c39a91bfcb7fc311fe3d617678f2be5ce60c5279a717f8791cb4e0b89f7b2be"
+      },
+      "collection": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r3/collection.json",
+        "sha256": "25ed8844ba6a96e7520f98d8da4feeefcfc6bf46be08605b2176cd5efe2a3c7e"
+      },
+      "workload_accepted": true,
+      "future_grant": false,
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r3/collected/independent-review.json",
+        "sha256": "e734e468bbc514b70ac435df16fcc2548cd48617515004e1e9a65fb49fe2daad"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r3/local-review-replay.json",
+        "sha256": "784a1337a7e7c14814584c09d537c282ae13323dd62dcfcaf6ddec65de985383"
+      }
+    },
+    {
+      "label": "lie-refactor-client-parity-e-f16-projection-20261016-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/model-r1/window-plan.json",
+        "sha256": "c786d69041fa6256b0e1151d30dd019df2e65f29599d5faed295c8e6eaf6df9c"
+      },
+      "strong_sha256": "916409fdcb9a7c7accc52af26f27045b43458591c669a66405aaee61732a441c",
+      "release_sha256": "3458a01e1012b6a8c9a35fbb2269bdf42edbe2b5b7b818040191e22d3ad2b680",
+      "external": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/model-r1/external-check.json",
+        "sha256": "13e1ec89acf78050279773e941cc2752111323c4d8465f32323ea2eb7a430b91"
+      },
+      "collection": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/model-r1/collection.json",
+        "sha256": "2db6ad82f4ea3a1000ffc095240836db97242a859cb2fce73074730f57ebe502"
+      },
+      "workload_accepted": true,
+      "future_grant": false,
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/model-r1/collected/independent-review.json",
+        "sha256": "eef20b45360d8be0d181e2ad564650cf8445d8149bb45c3572da675cf5d90829"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-f16-projection-20261016/model-r1/local-review-replay.json",
+        "sha256": "99ad8bb4bb580e480e31978066c30bdb49241091cf8ba62f0313fbe98f8243be"
+      }
+    }
+  ],
+  "failures_preserved": [
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r1/collected/fixture.command.json",
+      "actual_exit_code": 1,
+      "case": 117,
+      "mismatched_bytes": 4373,
+      "cause": "raw HC512-thread projection size was reused for the256-thread inject reduction",
+      "correction": "distinct C17 inject_threads and launch-thread audit; r2/r3 full qualification pass; no model inference used bad buildr6"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r1/failure-read.json",
+      "actual_exit_code": 1,
+      "cause": "read-only log query Python newline quoting",
+      "correction": "failure-read-corrected.json exit0; no workload replay"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/gpu-r3/external-check.json",
+      "actual_exit_code": 1,
+      "cause": "later Q2 owner admitted after our valid release, so registry tail advanced",
+      "correction": "waited for verified PID/start retirement and hash-bound later release; distinct read-only verifier validates own historical release, current closed handover, supervisor absence and two empty globalKFD/owned scans; no inference replay"
+    },
+    {
+      "path": "evidence/refactor-phase-e-f16-projection-20261016/model-r1/live-preflight-network.json",
+      "actual_exit_code": 1,
+      "cause": "same active external window; no stage/admission/model run",
+      "correction": "fresh read/hash and predecessor identities/groups absence after release, then fresh plan c786d690"
+    }
+  ],
+  "sanitizer_scope": "ASan/UBSan CPU contracts; detect_leaks=0 under ptrace, no LSan claim",
+  "protected_pending_paths_unchanged": 68,
+  "performance_assessed": false,
+  "model_quality_assessed": false,
+  "phase_e_complete": false,
+  "phase_f_deferred": true,
+  "develop_merge": false,
+  "future_grant": false,
+  "remaining_ledger_ids": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "limits": [
+    "Synthetic inputs finite zero/random/extreme; no new nonfinite guarantee",
+    "Plan-route counts and ordinary Dense host observations are not device trace/replay counts",
+    "RoPE numerical/POD qualification is not original-model vision preparation/quality qualification",
+    "C1/C2 witnesses do not establish MTP, long-context/task quality or throughput",
+    "BLAS/Lt resource/cache and fixed HC BK256 remain open; destructor findings are recorded without claiming historical causality",
+    "Authoritative unchanged Q2 2K/4K/6K/8K performance guard remains at a completed delivery/phase boundary"
+  ]
+}

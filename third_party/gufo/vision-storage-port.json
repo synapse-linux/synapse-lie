@@ -1,0 +1,20 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-r38-20261016",
+  "reference_files": {
+    "src/models/qwen/vision/prompt.hpp": "9fe68a55468023df79b1e172e9f351df02e8356e311e0f89678387525bc30534",
+    "src/models/qwen/vision/prompt.cpp": "d1901b62cca54fe4a8a995018ccb486c30550b554b8412bb8663d8620c418564",
+    "src/models/qwen/vision/device_input.hpp": "fa7099910ddb640920326b4c50f9cba69f3192cb9f6bed46010973d6aa135917",
+    "src/models/qwen/vision/device_input.hip": "5f0445135d88fb3c70f903e4a56a9c0f19b7f3849f714f5e9760c477f8b77290",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "5d78bf9a949da699abd5a7e500565c01384db74805f3869d43d2cb5cc3978f97"
+  },
+  "scope": "C17 canonical integer image placement, descriptor/positions and retained asynchronous host transfer sources",
+  "preserved": "Admitted grid validation, position/prefix/delta order, InjectRows, transfers, descriptor layout, default allocation flags, stable descriptor and successful growth sequence",
+  "remaining": [
+    "Encoder/Embedding and BLAS/stream ownership",
+    "Vision Prepare tokenizer/pixel/request ownership",
+    "Final recoverable model/session root and GPU/model vision qualification"
+  ],
+  "GPU_qualified": false
+}

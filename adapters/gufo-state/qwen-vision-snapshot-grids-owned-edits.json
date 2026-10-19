@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Flash-Next native snapshot Vision grid decode and prefix check through C17; snapshot bytes unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  qwen::vision::RopeLayout layout;\n  layout.images.resize(h.image_count);\n  const auto grid_bytes =\n      layout.images.size() * sizeof(qwen::vision::ImageGrid);\n  if (grid_bytes != 0) {\n    std::memcpy(layout.images.data(),\n                payload.data() + payload.size() - grid_bytes, grid_bytes);\n  }\n  try {\n    layout.Validate(session.max_context_);\n  } catch (const std::exception& e) {\n    AssignError(error_msg, e.what());\n    return false;\n  }\n  if (!layout.images.empty() &&\n      layout.Prefix(h.position) != session.VisionLayout().Prefix(h.position)) {\n    AssignError(error_msg,\n                \"image snapshot layout does not match its prompt attachment\");\n    return false;\n  }\n",
+      "new": "  std::array<qwen::vision::ImageGrid, LIE_QWEN_VISION_MAX_GRIDS> grid_storage{};\n  const auto grid_bytes = std::size_t{h.image_count} * sizeof(qwen::vision::ImageGrid);\n  lie_error grid_error{};\n  if (lie_qwen_vision_layout_decode_native(\n          payload.data() + payload.size() - grid_bytes, grid_bytes,\n          h.image_count, session.max_context_, grid_storage.data(),\n          grid_storage.size(), &grid_error) != LIE_OK) {\n    AssignError(error_msg, grid_error.message);\n    return false;\n  }\n  const std::span<const qwen::vision::ImageGrid> layout(\n      grid_storage.data(), h.image_count);\n  if (!layout.empty()) {\n    const auto current = session.VisionLayout().images;\n    std::size_t kept = 0, current_kept = 0;\n    if (lie_qwen_vision_layout_kept(layout.data(), layout.size(), h.position,\n                                    &kept, &grid_error) != LIE_OK ||\n        lie_qwen_vision_layout_kept(current.data(), current.size(), h.position,\n                                    &current_kept, &grid_error) != LIE_OK) {\n      AssignError(error_msg, grid_error.message);\n      return false;\n    }\n    if (kept != current_kept ||\n        !std::equal(layout.begin(), layout.begin() + kept, current.begin())) {\n      AssignError(error_msg,\n                  \"image snapshot layout does not match its prompt attachment\");\n      return false;\n    }\n  }\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  session.RestoreVisionLayout(layout.images, stream_);",
+      "new": "  session.RestoreVisionLayout(layout, stream_);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (layout.images.empty())\n    session.ConfigureVision(nullptr, nullptr, stream_);",
+      "new": "  if (layout.empty())\n    session.ConfigureVision(nullptr, nullptr, stream_);"
+    }
+  ]
+}

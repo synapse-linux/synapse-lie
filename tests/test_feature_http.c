@@ -60,12 +60,18 @@ int main(int argc, char **argv) {
   if (!owned) {
     setenv("PATH", "/nonexistent-native-feature-test", 1);
     setenv("LC_ALL", "C", 1);
-    execl(argv[1], argv[1], "--model", ":fixture:", "--model-id", "cpu-test-fixture",
+    execl(argv[1], argv[1], "--model",
+#if defined(TEST_MTP)
+          ":embedded-mtp-fixture:",
+#else
+          ":fixture:",
+#endif
+          "--model-id", "cpu-test-fixture",
 #if defined(TEST_VISION)
           "--model-vision", ":vision-a:",
 #endif
 #if defined(TEST_MTP)
-          "--model-mtp", ":wide-fixture:",
+          "--mtp",
 #endif
           "--host", "127.0.0.1", "--port", aps, "--management-port", mps,
           "--context", "128", "--prefill-chunk", "4", "--prefill-capacity", "16", "--max-active", "2",

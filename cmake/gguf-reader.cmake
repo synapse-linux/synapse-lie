@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+include_guard(GLOBAL)
+include("${CMAKE_CURRENT_LIST_DIR}/file-mapping.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/gguf-tensors.cmake")
+get_filename_component(lie_reader_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+add_library(lie_gguf_reader STATIC "${lie_reader_root}/src/gguf_reader.c" "${lie_reader_root}/src/gguf_split_path.c")
+target_include_directories(lie_gguf_reader PUBLIC "${lie_reader_root}/include")
+target_compile_features(lie_gguf_reader PUBLIC c_std_17)
+target_link_libraries(lie_gguf_reader PUBLIC lie_gguf_tensors lie_file_mapping)
+unset(lie_reader_root)

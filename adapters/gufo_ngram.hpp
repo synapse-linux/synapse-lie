@@ -8,6 +8,8 @@
 #include "lie/row_reader.h"
 #include <algorithm>
 #include <stdexcept>
+#include <cstdio>
+#include <cstdlib>
 
 namespace gufo::models::qwen38_flash_next {
 static_assert(Config::kMaxPleNgram <= LIE_QWEN_NGRAM_ORDER);
@@ -28,17 +30,50 @@ void HashNgramRows(const Config &c, NgramHistory &history, std::span<const std::
                              history.prev.size()))
         throw std::invalid_argument("invalid n-gram row plan");
 }
-NgramTable::~NgramTable() {
-    lie_row_stage_destroy(stage_);
-    lie_row_reader_destroy(reader_);
+bool NgramTable::LieClose(std::string* error) {
+    lie_closing_=true;
+    if(active_&&!WaitRead()) {
+        if(error)*error="n-gram read retirement failed";
+        return false;
+    }
+    auto rc=lie_row_stage_close(&stage_);
+    if(rc!=LIE_ROW_OK) {
+        if(error)*error="n-gram staging retirement status "+std::to_string(unsigned(rc));
+        return false;
+    }
+    int detail=0;
+    rc=lie_row_reader_close(&reader_,&detail);
+    if(rc!=LIE_ROW_OK) {
+        if(error)*error="n-gram reader retirement status "+std::to_string(unsigned(rc))+
+            " error "+std::to_string(detail);
+        return false;
+    }
+    selected_=prepared_active_=active_=false;
+    return true;
 }
-std::unique_ptr<NgramTable> NgramTable::Open(int fd, std::uint64_t offset, std::uint64_t rows,
-                                             std::uint32_t dim, core::GgmlType type,
-                                             std::string *error) {
+NgramTable::~NgramTable() {
+    std::string error;
+    if(!LieClose(&error)) {
+        std::fprintf(stderr,"%s\n",error.c_str());std::abort();
+    }
+}
+std::unique_ptr<NgramTable> NgramTable::Open(int fd,std::uint64_t offset,
+    std::uint64_t rows,std::uint32_t dim,core::GgmlType type,std::string* error) {
+    std::unique_ptr<NgramTable> result;
+    if(!LieOpen(fd,offset,rows,dim,type,&result,error))return nullptr;
+    return result;
+}
+bool NgramTable::LieOpen(int fd,std::uint64_t offset,std::uint64_t rows,
+    std::uint32_t dim,core::GgmlType type,std::unique_ptr<NgramTable>* retained,
+    std::string* error) {
+    if(!retained||*retained) {
+        if(error)*error="invalid retained n-gram output";
+        return false;
+    }
     if (type != core::GgmlType::kBF16 && type != core::GgmlType::kIQ4_NL) {
         if (error)
             *error = "unsupported n-gram table format";
-        return nullptr;
+        return false;
     }
     lie_row_reader_options o;
     lie_row_reader_options_init(&o);
@@ -48,7 +83,7 @@ std::unique_ptr<NgramTable> NgramTable::Open(int fd, std::uint64_t offset, std::
     if (!dim || dim > SIZE_MAX / o.max_rows / sizeof(float)) {
         if (error)
             *error = "unsupported n-gram row geometry";
-        return nullptr;
+        return false;
     }
     lie_row_stage_options staging;
     lie_row_stage_options_init(&staging);
@@ -56,7 +91,7 @@ std::unique_ptr<NgramTable> NgramTable::Open(int fd, std::uint64_t offset, std::
     if (maximum > SIZE_MAX - staging.max_bytes) {
         if (error)
             *error = "n-gram staging geometry overflow";
-        return nullptr;
+        return false;
     }
     // Two bounded prepared buffers plus an independent legacy demand ticket.
     o.requests = 3;
@@ -66,28 +101,29 @@ std::unique_ptr<NgramTable> NgramTable::Open(int fd, std::uint64_t offset, std::
     o.rows = rows;
     o.elements = dim;
     o.encoding = type == core::GgmlType::kBF16 ? LIE_WEIGHT_ENCODING_BF16 : LIE_WEIGHT_ENCODING_IQ4_NL;
-    std::unique_ptr<NgramTable> table(new NgramTable());
+    retained->reset(new NgramTable());
+    auto& table=*retained;
     auto rc = lie_row_reader_create(&o, &table->reader_);
     if (rc != LIE_ROW_OK) {
         if (error)
             *error = "cannot open bound n-gram table (row reader status " +
                      std::to_string(static_cast<unsigned>(rc)) + ")";
-        return nullptr;
+        return false;
     }
     staging.reader = table->reader_;
     if (lie_row_stage_create(&staging, &table->stage_) != LIE_ROW_OK) {
         if (error)
             *error = "cannot allocate n-gram staging owner";
-        return nullptr;
+        return false;
     }
     table->rows_ = rows;
     table->row_dim_ = dim;
     (void)lie_weight_row_bytes(o.encoding, dim, &table->row_bytes_);
-    return table;
+    return true;
 }
 lie_row_status NgramTable::BindPrepared(lie_row_ticket ticket, const lie_row_stage_key &key) {
     std::lock_guard<std::mutex> lock(binding_mutex_);
-    if (active_ || selected_)
+    if (lie_closing_ || active_ || selected_)
         return LIE_ROW_INVALID;
     auto rc = lie_row_stage_poll(stage_, ticket, nullptr);
     if (rc != LIE_ROW_OK && rc != LIE_ROW_PENDING)
@@ -108,7 +144,7 @@ bool NgramTable::StartRead(std::span<const std::uint32_t> rows, std::span<float>
     // Preserve the transitional one-gather public interface. The C reader owns
     // the actual queue, resources, deduplication and completion lifetime.
     std::lock_guard<std::mutex> lock(binding_mutex_);
-    if (active_)
+    if (lie_closing_ || active_)
         return false;
     if (selected_) {
         selected_ = false;

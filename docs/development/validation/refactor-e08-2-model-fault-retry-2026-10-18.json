@@ -1,0 +1,26 @@
+{
+  "spdx": "MIT",
+  "block": "E08.2",
+  "date": "2026-10-18",
+  "scope": "Host-verified model close retry, repeated close, partial construction and synthetic HIP quiescence failure policy",
+  "source_sha256": {
+    "tests/test_gufo_device.cpp": "1b41f267bb7fe14dcf5e9292dbe93626a60f69e60ecd0cd1da95b00f1dbbbdd2",
+    "tests/test_model_root.c": "8d9c0dacb1fc350d549f3d47eecce2895244527b4900a2c1c940f4d6382978dd",
+    "tests/test_qwen_construction.cpp": "647d72fdfb3e79089ef6654192be4045ab8a1390a7a2ef73ab91d23c20fe2863",
+    "adapters/gufo_device.cpp": "f1c4a1e4709a9f93e8289d1440e9eeb13e87bd4e886911963e7e0dfaf6c632eb",
+    "adapters/gufo.cpp": "411f52feaed72807fb6c5d559d34d6f9e8563f0171e3fcd0f62c50558312485e"
+  },
+  "checks": [
+    {"command": "cmake --build build/ref-e07-v3-qwen-selected-product-20261017 --target test-gufo-device test-model-root test-qwen-construction -j2", "exit_code": 0},
+    {"command": "cmake --build build/ref-e07-v3-qwen-format-product-20261017 --target test-gufo-device test-model-root test-qwen-construction -j2", "exit_code": 0},
+    {"command": "cmake --build build/ref-e07-qwen-host-asan-20261017 --target test-gufo-device test-model-root test-qwen-construction -j2", "exit_code": 0},
+    {"command": "ctest --test-dir build/ref-e07-v3-qwen-selected-product-20261017 -R '^(core-model-root-loans|qwen-actual-parent-retained-construction|qwen-actual-published-root-retirement|gufo-device-admission-synthetic)$' --output-on-failure", "exit_code": 0, "passed": 4},
+    {"command": "ctest --test-dir build/ref-e07-v3-qwen-format-product-20261017 -R '^(core-model-root-loans|qwen-actual-parent-retained-construction|qwen-actual-published-root-retirement|gufo-device-admission-synthetic)$' --output-on-failure", "exit_code": 0, "passed": 4},
+    {"command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R '^(core-model-root-loans|qwen-actual-parent-retained-construction|qwen-actual-published-root-retirement|gufo-device-admission-synthetic)$' --output-on-failure", "exit_code": 0, "passed": 4},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "behavior": "The C17 model root rejects repeated close after completion and preserves the last loan on close failure for close-only retry. Actual selected-source host construction/retirement fixtures exercise partial model load and retained children. The synthetic HIP wrapper permits a successful failure-only drain, while a failed drain exits its child process with code 70 instead of returning to retry or releasing uncertain GPU resources.",
+  "limits": ["Synthetic HIP API and host fixtures only; no GPU fault injected into a real device", "No original-model behavior, numerical parity or PP/TG measurement", "Provider Model retirement remains E08.V after its own acceptance"],
+  "parent_gate_complete": false,
+  "next_block": "E08.V"
+}

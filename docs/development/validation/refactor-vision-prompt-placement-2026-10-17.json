@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No GPU/model execution or throughput claim",
+    "The provider Prompt and decoded pixel vector remain transitional C++",
+    "No phase-E closure or develop merge"
+  ],
+  "host_checks": {
+    "asan_ubsan": "exit0 with detect_leaks=0",
+    "git_diff_check": "exit0",
+    "leak_detection_claim": false,
+    "normal_log": "evidence/ref-e-vis-plan-r79-20261017/prompt-plan-host.log",
+    "sanitizer_log": "evidence/ref-e-vis-plan-r79-20261017/prompt-plan-asan.log",
+    "strict_c17": "exit0"
+  },
+  "preserved_failures": [
+    {
+      "cause": "format-only ImageGrid is a distinct C++ type; bridge changed to construct it from C17 grid",
+      "exit_code": 1,
+      "log": "evidence/ref-e-vis-plan-fmt-r77-20261017/build.log",
+      "stage": "first format-only provider compilation"
+    },
+    {
+      "cause": "tokenizer fixture generator was not run before dependent image test; rerun with c17-qwen-tokenizer passed 3/3",
+      "exit_code": 8,
+      "stage": "first optimized product focused test"
+    }
+  ],
+  "products": {
+    "format_only": {
+      "bench": "build/ref-e-vis-plan-fmt-product-r78-20261017/synapse-lie-bench",
+      "bench_sha256": "3dad244370fb9b2d1201643c3c05ea80ccf60602386b8845f88c91ae64077158",
+      "build_exit_code": 0,
+      "focused_ctest": "3/3 exit0",
+      "server": "build/ref-e-vis-plan-fmt-product-r78-20261017/synapse-lie-server",
+      "server_sha256": "8f247c8374a1a989f3a399881ee1ff262bc80a8cbab3b360980009dce14c52ce"
+    },
+    "optimized": {
+      "bench": "build/ref-e-vis-plan-product-r79-20261017/synapse-lie-bench",
+      "bench_sha256": "ff8bc07e10d17fec4a69094a0a2d860a09dd1e77e176a6016939e8f7ce83ecc2",
+      "build_exit_code": 0,
+      "focused_ctest": "3/3 exit0",
+      "server": "build/ref-e-vis-plan-product-r79-20261017/synapse-lie-server",
+      "server_sha256": "deb42a74bd760a892be77c240feb6ec7a585ab1e5f96a4c57928ae0c7b79e84c"
+    }
+  },
+  "provider_builds": {
+    "format_only": {
+      "exit_code": 0,
+      "path": "build/ref-e-vis-plan-fmt-r78-20261017/BUILD-RECEIPT.json",
+      "sha256": "2fccbfa8d643d04303fe786f5c72d2553209ae360f36fa173663c51a0cbd8b43"
+    },
+    "optimized": {
+      "exit_code": 0,
+      "path": "build/ref-e-vis-plan-r79-20261017/BUILD-RECEIPT.json",
+      "sha256": "05bd13dceba698f252e46fa77680376990ecff95e8d476525f5753d9a809ee19"
+    }
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected C17 Qwen vision prompt token/image placement",
+  "source_map_changed": {
+    "format_only": [
+      "src/models/qwen/vision/prompt.cpp"
+    ],
+    "optimized": [
+      "src/models/qwen/vision/prompt.cpp"
+    ]
+  },
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "CMakeLists.txt": "ca17f04f2ba65ce0928d08d1fe71d64434a59cfb8353f426fe9abe2efbcd7b3f",
+    "adapters/gufo-state/qwen-vision-prompt-plan-owned-edits.json": "3a2394ea1c94eacc69cc187d1f3cde68bf9bd408bcd1aec558c50fcd82a36358",
+    "cmake/provider/Source.cmake": "b976df7267a4f8d9ed952a235abb3abb11d6955441e2ab3defb5722f93036eb9",
+    "cmake/qwen-matrix.cmake": "ca99f35274e765c52595f167178b316e6979f9d949bf964228fa42320d781049",
+    "include/lie/qwen_vision_prompt_plan.h": "ea9620c85dd2eb9c8a489dabbcef307760924175282d3ad0d02e15ce67ae29d2",
+    "src/models/qwen_vision_prompt_plan.c": "347eb43fdb1fd7e8f66d02306fc2d4b13311b8674fabb21dafde8c5a34e2d58a",
+    "tests/test_qwen_vision_prompt_plan.c": "2827a7cb74fd46d58cf4234b683d304a37511a1aacaaf2553ee4a8888d9cf0f6"
+  }
+}

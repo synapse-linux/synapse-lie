@@ -1,0 +1,37 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Move selected Qwen attention sparse-mask bounds and matrix/scalar host dispatch into C17; preserve masks, GPU calls, launch order and fallback.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint32_t* mask = nullptr;\n",
+      "new": "  const auto attention_route = lie_qwen_attention_host_route_make(\n      n_tokens, max_context, c.compress_ratio, prefill_phase, sparse,\n      last_only);\n  const std::uint32_t* mask = nullptr;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    // only complete causal blocks, so padding cannot change the ranking.\n    const std::uint32_t blocks =\n        (max_context + c.compress_ratio - 1) / c.compress_ratio;\n    const std::uint32_t max_blocks = (blocks + 31) / 32 * 32;\n    // Catch-up consumes only the final attention tile. Keep all its query\n",
+      "new": "    // only complete causal blocks, so padding cannot change the ranking.\n    // Catch-up consumes only the final attention tile. Keep all its query\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    // but avoid scoring the unused prefix against the complete context.\n    const auto first_query = last_only ? (n_tokens - 1) / 16 * 16 : 0U;\n    for (std::uint32_t t0 = first_query; t0 < n_tokens; t0 += select_chunk_) {\n      const std::uint32_t n = std::min(select_chunk_, n_tokens - t0);\n",
+      "new": "    // but avoid scoring the unused prefix against the complete context.\n    for (std::uint32_t t0 = attention_route.first_query;\n         t0 < n_tokens; t0 += select_chunk_) {\n      const std::uint32_t n = std::min(select_chunk_, n_tokens - t0);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                   c.compress_ratio, c.indexer_top_k / c.compress_ratio,\n                   mask_words_, max_blocks, stream_);\n    }\n",
+      "new": "                   c.compress_ratio, c.indexer_top_k / c.compress_ratio,\n                   mask_words_, attention_route.max_blocks, stream_);\n    }\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#endif\n  if (MatrixRows(n_tokens) &&\n      WmmaCausalAttention(s_.q, s_.attn_gate, s.k_cache, s.v_cache, mask,\n",
+      "new": "#endif\n  if (attention_route.prefer_wmma &&\n      WmmaCausalAttention(s_.q, s_.attn_gate, s.k_cache, s.v_cache, mask,\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  // decode step at depth fills the device.\n  const bool split = !MatrixRows(n_tokens);\n  rocm::Attention(s_.q, s.k_cache, s.v_cache, mask, mask_words_, s_.ctx,\n",
+      "new": "  // decode step at depth fills the device.\n  const bool split = attention_route.split_scalar;\n  rocm::Attention(s_.q, s.k_cache, s.v_cache, mask, mask_words_, s_.ctx,\n"
+    }
+  ]
+}

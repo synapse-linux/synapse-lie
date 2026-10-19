@@ -67,8 +67,8 @@ lie_status lie_backend_open(const char *p,const lie_model_options *o,lie_model *
     if(!strcmp(p,":load-failure:")){snprintf(e->message,sizeof(e->message),"synthetic model allocation failure");return LIE_BACKEND_FAILED;}
     (void)e; *m=calloc(1,sizeof(**m)); if (!*m) return LIE_BACKEND_FAILED;
     (*m)->context=o->context_tokens;(*m)->width=1;(*m)->chunk=o->prefill_chunk_tokens;(*m)->domain=atomic_fetch_add(&domain_counter,1);
-    if (!strcmp(p, ":model-close-failure:")) {
-        (*m)->close_fault=1;
+    if (!strcmp(p, ":model-close-failure:") || !strcmp(p, ":model-retained-close-failure:")) {
+        (*m)->close_fault=!strcmp(p,":model-close-failure:")?1u:2u;
         return LIE_OK;
     }
     const char *names[]={":fixture:",":eos:",":nan:",":drift:",":failure:",":frontier:",":render-bound:",":sampling:",":progress-fixture:",":progress-failure:",":progress-timeout:",":eos-policy-fault:",":snapshot-limit:",":capture-failure:",":restore-failure:",":output-drift:",":output-short:",":output-long:",":sampled-choices:",":capture-mutates:"};
@@ -76,6 +76,10 @@ lie_status lie_backend_open(const char *p,const lie_model_options *o,lie_model *
     free(*m); *m=NULL; return LIE_INVALID;
 }
 lie_status lie_model_close(lie_model **m,lie_error *e) {
+    if((*m)->close_fault==2){
+        if(e)snprintf(e->message,sizeof(e->message),"synthetic_retained_model_close_failure");
+        return LIE_BACKEND_FAILED;
+    }
     bool fault=(*m)->close_fault;
     free(*m); *m=NULL;
     if(fault){if(e)snprintf(e->message,sizeof(e->message),"synthetic_model_close_failure");return LIE_BACKEND_FAILED;}
@@ -266,7 +270,10 @@ lie_status lie_model_chat_anchor(lie_model *m,const int32_t *t,size_t n,size_t *
 
 lie_status lie_backend_open_mtp(const char *p,const lie_model_options *o,uint32_t width,const char *predictor,uint32_t drafts,lie_model **m,lie_error *e){
     if(!predictor)return LIE_INVALID;
-    uint32_t cap=!strcmp(predictor,":wide-fixture:")?12:!strcmp(predictor,":fixture:")?7:0;
+    uint32_t cap=!strcmp(predictor,":wide-fixture:")?12:
+        !strcmp(predictor,":fixture:")||
+        ((!strcmp(p,":eos:")||!strcmp(p,":progress-fixture:"))&&
+         !strcmp(predictor,p))?7:0;
     if(!cap||drafts>cap)return LIE_INVALID;
     if(!drafts)drafts=cap;
     lie_status rc=lie_backend_open_batch(p,o,width,m,e);if(rc==LIE_OK){(*m)->mtp=true;(*m)->drafts=drafts;}return rc;

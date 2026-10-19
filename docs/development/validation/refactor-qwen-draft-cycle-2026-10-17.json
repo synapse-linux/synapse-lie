@@ -1,0 +1,33 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.1 / E06b1",
+  "scope": "Selected reached deterministic Qwen MTP draft cycle in C17; original provider sample, stop, RNG/deferred-token reset and accept leaves remain unchanged",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-draft-cycle-owned-edits.json",
+  "source_recipe_sha256": "474a4593fcddb88eb40147fdbb1a195ba66336324f17b86595e82fa1d9069a52",
+  "selected_engine_sha256": "4d77c02cffbe7599a216b2e24e39e675e85c0fdc198df9d9fed1028a5825ffed",
+  "provider_build_receipt": "evidence/ref-e-draft-cycle-r192-20261017/result.json",
+  "provider_build_receipt_sha256": "922025f1de54e8b60990fb6ec8a4ffd73196dc424428e8bae786721b50441a61",
+  "focused_checks": "evidence/ref-e-draft-cycle-r192-20261017/focused-checks.json",
+  "focused_checks_sha256": "b5f9346ae90dc68074ba4ad223783acad49877f692b6cb47155e885ccc82b3f2",
+  "preserved_prior_test_compile_failure": "evidence/ref-e-draft-cycle-r191-20261017/product-build-first-failure.json",
+  "preserved_prior_test_compile_failure_sha256": "feeae30ad9a1e0bb39a8b9fbe83c8377e883c040057a9eacefafbf0991ee91f0",
+  "invariants": [
+    "Sample occurs before stop observation and draft comparison",
+    "Stop retains the RNG state consumed by the sample and does not commit the token",
+    "Only a mismatch invokes original SetRngState with the pre-sample RNG, clearing any deferred token",
+    "Acceptance commits the sampled token after the comparison",
+    "Sample, stop and accept callback exceptions preserve the state left by the failing operation and retain the original exception",
+    "Selected sampled-proposal acceptance and residual arithmetic remain in the existing C17 verifier; generic provider SampleResidual remains unretired",
+    "The source OFF branch retains the original deterministic draft implementation"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E06b2 proposal entry checks and remaining reached decisions",
+    "E06c provider facade retirement and original-model parity",
+    "E07 through E13"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No original-model image inference or GPU execution",
+    "No performance or quality claim",
+    "Image/token interleaving and provider Prompt remain outside C17",
+    "No phase-E closure or develop merge"
+  ],
+  "preserved_failures": [
+    {
+      "cause": "reference benchmark default required an unavailable separately verified OFF provider; reconfigured with reference benchmark OFF",
+      "exit_code": 1,
+      "stage": "first product configure"
+    },
+    {
+      "cause": "requested a test oracle target not configured in the product build; the dedicated pristine-oracle build ran separately",
+      "exit_code": 1,
+      "stage": "first optimized product build target selection"
+    },
+    {
+      "cause": "synthetic fixture compared Gufo thinking ON with C17 thinking DEFAULT/OFF; matched fixture passed without changing product logic",
+      "exit_code": 8,
+      "stage": "first optimized focused CTest"
+    }
+  ],
+  "products": {
+    "asan_ubsan": {
+      "asan_options": "detect_leaks=0",
+      "build": "build/refactor-tokenizer-asan-20261015",
+      "ctest": "2/2 exit0",
+      "leak_detection_claim": false,
+      "ubsan_options": "halt_on_error=1"
+    },
+    "format_only": {
+      "bench_sha256": "fec7299f9fdacd6cca46488f93d2c8bc25f9da357d18ee0757200fa9a97e0b7d",
+      "build": "build/ref-e-vis-render-fmt-product-r76-20261017",
+      "build_exit_code": 0,
+      "focused_ctest": "3/3 exit0",
+      "server_sha256": "3f689f67008c0fa9821e9f3c40641074434f652ccc32a469ab737a73cd272703"
+    },
+    "host_oracle": {
+      "build": "build/refactor-tokenizer-host-20261015",
+      "cases": 11828,
+      "ctest": "2/2 exit0",
+      "vision_cases": 32
+    },
+    "optimized": {
+      "bench_sha256": "740fd6a89a9b510f84e2a1271e284b6f5913e136bf9a48db00da1b2a7b3e37ca",
+      "build": "build/ref-e-vis-render-product-r75-20261017",
+      "build_exit_code": 0,
+      "focused_ctest": "3/3 exit0",
+      "server_sha256": "a37edba5f0cc08263315fcff4755fe224e2f3d1142a1347fa0ee464cc31a6693"
+    }
+  },
+  "provider_builds": {
+    "format_only": {
+      "exit_code": 0,
+      "path": "build/ref-e-vis-render-fmt-r76-20261017/BUILD-RECEIPT.json",
+      "sha256": "896e0da8c3525c01a2e4b1f8332eb4e2a352ab34b97a4fbc470eac951be45dcf"
+    },
+    "optimized": {
+      "exit_code": 0,
+      "path": "build/ref-e-vis-render-r75-20261017/BUILD-RECEIPT.json",
+      "sha256": "529db73489eee47951eda3b6afeb487e5a6fff9e3a580971f669e68115df6d11"
+    }
+  },
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E selected C17 Qwen vision template rendering and preserved provider prompt consumer",
+  "source_map_changed": {
+    "format_only": [
+      "src/models/qwen/vision/prompt.cpp",
+      "src/models/qwen/vision/prompt.hpp"
+    ],
+    "optimized": [
+      "src/models/qwen/vision/prompt.cpp",
+      "src/models/qwen/vision/prompt.hpp"
+    ]
+  },
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "CMakeLists.txt": "089891a16381ee5a15d57cdf8ce2beeb1f62fba1bbc49c2acb5f6778360d1720",
+    "adapters/gufo-state/qwen-vision-render-owned-edits.json": "dd6b9e80c46cc938355791c1d3c0813ff023aa4fc91ffedc04bce12d8373646d",
+    "adapters/gufo.cpp": "193c61a1b15ae0531d428e38e8a6dfa94769ecc7b6a0cd733a74d68ba066a5e1",
+    "cmake/provider/Source.cmake": "d7be7a41caefcfdece939f61e6288170bea32f592d8f0c65774b9a19a2243b5c",
+    "cmake/qwen-matrix.cmake": "45e4af074b1169a07c74347f26c639da7d142b6877a164296e21f26a9323e753",
+    "include/lie/qwen_chat.h": "a448e645b2b0acdc53ab1e3080c126a100a1304b3be8f41536556ccb89c358b3",
+    "src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "tests/test_qwen_chat.c": "16c8bf36a9637b0ee5b4abdccf97e28086a1104d7d05671b650737a1917dd5fa",
+    "tests/test_qwen_chat_oracle.cpp": "150f61dd83bcbc7333060f24d68c1f55ee5f444b29197efb7ba4c5389e82a6af",
+    "tests/test_qwen_vision_tokenizer.cpp": "3e821dd6e948c106641738e5423ab4fd35d14d7df7dd8f40d8fcb08446701612"
+  }
+}

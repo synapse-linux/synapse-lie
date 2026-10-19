@@ -1,0 +1,80 @@
+{
+  "schema": "lie.refactor.e09.product.v1",
+  "date": "2026-10-18",
+  "block": "E09.1f",
+  "scope": "Compose and link the optimized Qwen cache-OFF source without applying DS4 payload-retention edits; preserve the selected cache-ON source byte for byte.",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "cmake/provider/Source.cmake": "6206998f13d6f89a24525cd5864a37bc695487a90711aacc568f11df493e91d2",
+    "adapters/gufo-state/q8-stage-owned-edits.json": "3e7e0357529042dc0b7413950b927c2761b012749c04f2ed6155a5ea3abc5ead",
+    "adapters/gufo-state/hc-owned-edits.json": "fb1bf88ef3bba06a0bbd985c2d913f73e882d50bca5365b9a4dbe21ef1d36799",
+    "adapters/gufo-state/gpu-scratch-owned-edits.json": "789fed3e7732ecdfb08b5034407142406cd82006620602c9b5ca4f0262fe381d",
+    "adapters/gufo-state/gpu-graphs-owned-edits.json": "7ab0d48f078888dbc41c7c70448160dd17cfe4ba919bfc57052d1dbad600e083",
+    "adapters/gufo-state/gpu-resources-owned-edits.json": "7b5fc6f9b9eb3b06e0f2795eeec7a575dc76d98ebacc997b99cffa1868004611",
+    "adapters/gufo-state/vision-storage-owned-edits.json": "67bf53a2d5e2ed18b4292d5ce00842355244adcc657af6b398815796f65468b9",
+    "adapters/gufo-state/construction-owned-edits.json": "a492d2cfff246486e1932e29b29a3080c874e2d533822624e8d8148468fe5b68",
+    "adapters/gufo-state/qwen-attention-host-dispatch-owned-edits.json": "08aad843eb2f89dd79dd5808bd5c5ef8e43450fba516039f599175e751f25983",
+    "adapters/gufo-state/vision-reader-access-edits.json": "047d6867ce25d8249e91da4e02a1c0a46d8cc73124d5139ef7bfa23bea36f919",
+    "adapters/gufo-state/kvc-edits.json": "c2a1406706fe0d44cac05dd51d7eefba27beaac0f7165b2d70c19ac27e5bcff3"
+  },
+  "provider_build_receipt_sha256": "7ea737bc3908e48825bac38501b87f6f1619c7bcd5fc9febf995fca5",
+  "linked_products_sha256": {
+    "optimized_cache_off_bench": "9209e53b8fd00bc1ad20aa208f02d128636c450eaeb975b3bb0356f8f22a0e41",
+    "optimized_cache_off_server": "4017117be2a3a8a8427a3b76a23211dc07e852f1e8042f1c7641e615a028850b"
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_optimized_cache_off_recipe.cmake",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir build/ref-e09-source-contract-20261018 -R '^qwen-q2-optimized-cache-off-source-contract$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "1/1",
+      "disabled": false
+    },
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_optimized_recipe.cmake",
+      "exit_code": 0
+    },
+    {
+      "command": "Compose selected cache-ON source with F32 attention ON, hash all changed files against .deps/gufo-state-access-ref-e07-v3-qwen-selected-20261017",
+      "exit_code": 0,
+      "unchanged": "74/74"
+    },
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 CUDA_VISIBLE_DEVICES=-1 cmake -DLABEL=ref-e09-qwen-optimized-cache-off-20261018 -DLIE_QWEN_Q2_OPTIMIZED=ON -DLIE_QWEN_F32_PREFILL_ATTENTION=OFF -DLIE_DS4_RUNTIME_CACHE=OFF -P cmake/provider/Build.cmake",
+      "exit_code": 0,
+      "gpu_execution": false
+    },
+    {
+      "command": "GPU-masked optimized cache-OFF product configure and cmake --build build/ref-e09-qwen-optimized-cache-off-product-20261018 --target synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0,
+      "build_id": "ref-e09-qwen-optimized-cache-off"
+    },
+    {
+      "command": "GPU-masked bench/server --build-info and linked optimized cache-OFF CTest",
+      "exit_code": 0,
+      "build_info_exits": "2/2",
+      "source_contract": "1/1"
+    },
+    {
+      "command": "ctest --test-dir build/ref-e09-qwen-optimized-cache-off-product-20261018 -R '^(sequence-policy-frontiers|core-resident-sessions)$' --output-on-failure before building test-core-resident",
+      "exit_code": 8,
+      "reason": "The core-resident-sessions executable had not been built; sequence-policy-frontiers passed."
+    },
+    {
+      "command": "Build test-core-resident and rerun the focused sequence-policy-frontiers/core-resident-sessions CTest selection",
+      "exit_code": 0,
+      "passed": "2/2"
+    }
+  ],
+  "verdict": {
+    "optimized_cache_off_source_and_products": "passed",
+    "selected_cache_on_identity": "unchanged",
+    "original_model_or_gpu_run": "not run",
+    "shared_sequence_decode_kv_owner": "open",
+    "full_e09_1_acceptance": "open",
+    "phase_e_complete": false
+  }
+}

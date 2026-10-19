@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected Qwen Session borrows provider Model under the published C17 model-root loan",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": {
+    "path": "adapters/gufo-state/qwen-session-model-loan-owned-edits.json",
+    "sha256": "9d06d4b423e37995b2e8aef88b02b787c722ebbc2c95f50e651a711b3919f764"
+  },
+  "provider": {
+    "label": "ref-e-session-model-loan-r146-20261017",
+    "evidence": "evidence/ref-e-session-model-loan-r146-20261017/result.json",
+    "result": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "engine_header_sha256": "8791bb0dbac8126541d539859ed98f5ce6f98e3710890c8f385e7a409bd27313",
+    "engine_source_sha256": "2f77d1771404312daba1381ff1d6becd4139d82f1fd4bc01faf7e167ab166b44"
+  },
+  "linked_product": {
+    "build": "build/ref-e-session-model-loan-product-r146-20261017",
+    "bench_sha256": "4dfd1fe26bd4884befbd3b9c13a2a32057d29574b3ccebcbd15da1c65f1ac1aa",
+    "server_sha256": "fd2b4da689ac952adbdb6b5539c5d90947471d833e611960804ea31bb5791901"
+  },
+  "checks": [
+    {
+      "name": "pinned corrected optimized provider build",
+      "exit_code": 0
+    },
+    {
+      "name": "linked optimized bench and server build",
+      "exit_code": 0
+    },
+    {
+      "name": "optimized product focused CTest: root loans, resource slot, actual published-root retirement and actual parent construction (4/4)",
+      "exit_code": 0
+    },
+    {
+      "name": "normal host actual-source root, construction and model-root CTest (3/3)",
+      "exit_code": 0
+    },
+    {
+      "name": "ASan/UBSan actual-source root, construction and model-root CTest (3/3), ASAN_OPTIONS=detect_leaks=0",
+      "exit_code": 0
+    },
+    {
+      "name": "format-only bench and server relink plus masked build-info",
+      "exit_code": 0
+    },
+    {
+      "name": "optimized bench and server GPU-masked build-info",
+      "exit_code": 0
+    }
+  ],
+  "failure_preserved": {
+    "label": "ref-e-session-model-loan-r145-20261017",
+    "evidence": "evidence/ref-e-session-model-loan-r145-20261017/build.log",
+    "exit_code": 1,
+    "cause": "two isolated-batch paths still called .get() on the now-borrowed Model pointer; corrected source recipe replaces both calls"
+  },
+  "ownership": "The LIE sequence holds a C17 model-root loan before construction and closes/destroys the provider Session before releasing that loan. Selected Session keeps a borrowed Model pointer; standalone Gufo Session retains a shared_ptr pin.",
+  "limits": [
+    "No original-weight inference, GPU fault, Vision or performance qualification ran.",
+    "The outer Gufo Model/Session classes and numerical forward remain; phase E is open."
+  ]
+}

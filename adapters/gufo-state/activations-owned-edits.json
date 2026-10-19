@@ -1,0 +1,92 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Transfer activation staging and pointwise numerical source without changing arithmetic, conversion, geometry or valid-path buffer ownership",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "#include \"lie/hip_qwen_small.h\"",
+      "new": "#include \"lie/hip_qwen_small.h\"\n#include \"lie/hip_qwen_activations.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "__device__ __forceinline__ float SigmoidF(float x) {\n  return 1.0f / (1.0f + __expf(-x));\n}\n",
+      "new": "using lie::qwen_hip::scalar::SigmoidF;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "__device__ __forceinline__ float SiluF(float x) {\n  return x * SigmoidF(x);\n}\n",
+      "new": "using lie::qwen_hip::scalar::SiluF;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "inline unsigned Blocks(std::size_t count) {\n  return static_cast<unsigned>((count + kThreads - 1) / kThreads);\n}\n",
+      "new": "using lie::qwen_hip::scalar::Blocks;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "constexpr unsigned kThreads = 256;",
+      "new": "using lie::qwen_hip::scalar::kThreads;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "__global__ void WidenHalfKernel(const __half* input, float* output,\n                                std::size_t count) {\n  const std::size_t i = std::size_t(blockIdx.x) * blockDim.x + threadIdx.x;\n  if (i < count)\n    output[i] = __half2float(input[i]);\n}\n",
+      "new": "// WidenHalfKernel is owned by qwen_flash/activations.hip.\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "__global__ void SiluScaleKernel(float* x, float scale, std::size_t count) {\n  const std::size_t i =\n      blockIdx.x * static_cast<std::size_t>(blockDim.x) + threadIdx.x;\n  if (i < count) {\n    x[i] = SiluF(x[i] * scale);\n  }\n}\n",
+      "new": "// SiluScaleKernel is owned by qwen_flash/activations.hip.\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "__global__ void SwigluHalfKernel(const float* __restrict__ gate,\n                                 const float* __restrict__ up,\n                                 __half* __restrict__ out, std::size_t count) {\n  const std::size_t i =\n      (blockIdx.x * static_cast<std::size_t>(blockDim.x) + threadIdx.x) * 4;\n  if (i + 4 > count) {\n    for (std::size_t j = i; j < count; ++j) {\n      out[j] = __float2half(SiluF(gate[j]) * up[j]);\n    }\n    return;\n  }\n  const float4 g = *reinterpret_cast<const float4*>(gate + i);\n  const float4 u = *reinterpret_cast<const float4*>(up + i);\n  const __half2 lo = __floats2half2_rn(SiluF(g.x) * u.x, SiluF(g.y) * u.y);\n  const __half2 hi = __floats2half2_rn(SiluF(g.z) * u.z, SiluF(g.w) * u.w);\n  *reinterpret_cast<__half2*>(out + i) = lo;\n  *reinterpret_cast<__half2*>(out + i + 2) = hi;\n}\n",
+      "new": "// SwigluHalfKernel is owned by qwen_flash/activations.hip.\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "__global__ void SwigluKernel(float* gate, const float* up, std::size_t count) {\n  const std::size_t i =\n      blockIdx.x * static_cast<std::size_t>(blockDim.x) + threadIdx.x;\n  if (i < count) {\n    gate[i] = SiluF(gate[i]) * up[i];\n  }\n}\n",
+      "new": "// SwigluKernel is owned by qwen_flash/activations.hip.\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "__global__ void SigmoidMulKernel(float* x, const float* g, std::size_t count) {\n  const std::size_t i =\n      blockIdx.x * static_cast<std::size_t>(blockDim.x) + threadIdx.x;\n  if (i < count) {\n    x[i] *= SigmoidF(g[i]);\n  }\n}\n",
+      "new": "// SigmoidMulKernel is owned by qwen_flash/activations.hip.\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "template<typename T>\n__global__ void NarrowKernel(const float* x, T* out, std::size_t count) {\n  const std::size_t i =\n      blockIdx.x * static_cast<std::size_t>(blockDim.x) + threadIdx.x;\n  if (i < count) {\n    out[i] = T(x[i]);\n  }\n}\n",
+      "new": "// NarrowKernel is owned by qwen_flash/activations.hip.\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "void SiluScale(float* x, float scale, std::size_t count, hipStream_t stream) {\n  hipLaunchKernelGGL(SiluScaleKernel, dim3(Blocks(count)), dim3(kThreads), 0,\n                     stream, x, scale, count);\n}\n",
+      "new": "void SiluScale(float* x, float scale, std::size_t count, hipStream_t stream) {\n  if (!lie_hip_qwen_silu_scale(x, scale, count, stream)) throw std::logic_error(\"invalid SiLU activation binding\");\n}\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "void Swiglu(float* gate, const float* up, std::size_t count,\n            hipStream_t stream) {\n  hipLaunchKernelGGL(SwigluKernel, dim3(Blocks(count)), dim3(kThreads), 0,\n                     stream, gate, up, count);\n}\n",
+      "new": "void Swiglu(float* gate, const float* up, std::size_t count,\n            hipStream_t stream) {\n  if (!lie_hip_qwen_swiglu(gate, up, count, stream)) throw std::logic_error(\"invalid SwiGLU activation binding\");\n}\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "void SwigluHalf(const float* gate, const float* up, __half* out,\n                std::size_t count, hipStream_t stream) {\n  hipLaunchKernelGGL(SwigluHalfKernel, dim3(Blocks((count + 3) / 4)),\n                     dim3(kThreads), 0, stream, gate, up, out, count);\n}\n",
+      "new": "void SwigluHalf(const float* gate, const float* up, __half* out,\n                std::size_t count, hipStream_t stream) {\n  if (!lie_hip_qwen_swiglu_half(gate, up, out, count, stream)) throw std::logic_error(\"invalid F16 SwiGLU binding\");\n}\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "void SigmoidMul(float* x, const float* g, std::size_t count,\n                hipStream_t stream) {\n  hipLaunchKernelGGL(SigmoidMulKernel, dim3(Blocks(count)), dim3(kThreads), 0,\n                     stream, x, g, count);\n}\n",
+      "new": "void SigmoidMul(float* x, const float* g, std::size_t count,\n                hipStream_t stream) {\n  if (!lie_hip_qwen_sigmoid_mul(x, g, count, stream)) throw std::logic_error(\"invalid sigmoid activation binding\");\n}\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "void WidenHalf(const __half* input, float* output, std::size_t count,\n               hipStream_t stream) {\n  if (count != 0)\n    hipLaunchKernelGGL(WidenHalfKernel, dim3((count + 255) / 256), dim3(256), 0,\n                       stream, input, output, count);\n}\n",
+      "new": "void WidenHalf(const __half* input, float* output, std::size_t count,\n               hipStream_t stream) {\n  if (!lie_hip_qwen_widen_half(input, output, count, stream)) throw std::logic_error(\"invalid F16 widening binding\");\n}\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "void NarrowActivations(const float* x, void* out, bool bf16, std::size_t count,\n                       hipStream_t stream) {\n  if (bf16) {\n    hipLaunchKernelGGL(NarrowKernel<hip_bfloat16>, dim3(Blocks(count)),\n                       dim3(kThreads), 0, stream, x,\n                       static_cast<hip_bfloat16*>(out), count);\n  } else {\n    hipLaunchKernelGGL(NarrowKernel<__half>, dim3(Blocks(count)),\n                       dim3(kThreads), 0, stream, x, static_cast<__half*>(out),\n                       count);\n  }\n}\n",
+      "new": "void NarrowActivations(const float* x, void* out, bool bf16, std::size_t count,\n                       hipStream_t stream) {\n  if (!lie_hip_qwen_narrow(x, out, bf16 ? 30u : 1u, count, stream)) throw std::logic_error(\"invalid activation narrowing binding\");\n}\n"
+    }
+  ]
+}

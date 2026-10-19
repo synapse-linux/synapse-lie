@@ -1,0 +1,55 @@
+{
+  "schema": "lie.refactor.e09.host.v1",
+  "date": "2026-10-18",
+  "block": "E09.1d",
+  "scope": "Move generation-constraint, forced-token and source-state eligibility decisions into model-neutral C17 sequence policy; keep provider stop-token lookup, grammar/sampler operations and state copies in the C++ adapter.",
+  "predecessor_commit": "cd9bc131",
+  "source_sha256": {
+    "adapters/gufo.cpp": "4910583f94f10542308078197b2ea2d8643459f1cfe4c55d6404aae739880ca2",
+    "include/lie/sequence_policy.h": "7d325f5faaf6937e9486f7d80e9d1a24bf137f39f949c9ac83844d3fb00c79d0",
+    "src/sequence_policy.c": "e3b5bb7078fdc57aa721d861a36d1199091e88f91c801a30ced990c12677bac6",
+    "tests/test_sequence_policy.c": "4facb0526543717c1763e3362a593b0c5ffd03f3dd0fe1f142d54593ae924801"
+  },
+  "linked_products_sha256": {
+    "selected_bench": "a590e707756ace6e12e692fe3f0bc30820ad7abe309ebd89b837911e3ef041db",
+    "selected_server": "311ea8ccc7ad37a37bcbda390ad65da3c55033aa76c128ec4010bc9c74a5cc1d",
+    "format_only_bench": "b157d9a28d68fafeae7a0e536e0a579ad53c5745215aabbda9ad5426d0a6d7fd",
+    "format_only_server": "1df225627c967c44178cc8b8e269c53e4773122551f575754c91350b7977dd98"
+  },
+  "checks": [
+    {
+      "command": "cmake --build build/ref-e07-v3-qwen-selected-product-20261017 --target test-sequence-policy synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake --build build/ref-e07-v3-qwen-format-product-20261017 --target synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-v3-qwen-selected-product-20261017 -R '^(sequence-policy-frontiers|core-headless-lifecycle|core-resident-sessions)$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "3/3"
+    },
+    {
+      "command": "cmake --build build/ref-e07-qwen-host-asan-20261017 --target test-sequence-policy -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R '^sequence-policy-frontiers$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "1/1",
+      "environment": "ASan/UBSan host build with LeakSanitizer-capable execution"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "verdict": {
+    "c17_host_admission_policy": "passed",
+    "selected_and_format_only_link": "passed",
+    "original_model_or_gpu_run": "not run",
+    "full_e09_1_acceptance": "open",
+    "phase_e_complete": false
+  }
+}

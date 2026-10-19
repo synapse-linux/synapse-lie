@@ -1,0 +1,43 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Move the selected Qwen pending decode chain allocation and anchor/draft mutation into C17, retaining original proposal and numerical leaves.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::vector<std::int32_t> chain;\n  std::vector<MtpProposal> proposals;",
+      "new": "  lie::session_storage::Buffer<std::int32_t> chain;\n  std::vector<MtpProposal> proposals;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  pending.chain.push_back(pending.draft);",
+      "new": "  lie::session_storage::Check(lie_qwen_pending_chain_append(\n      pending.chain.native(), pending.draft, nullptr));"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          if(!state->mtp_enabled || state->width<2) {\n            b.pending->chain={state->anchor};\n            b.pending->base=state->base;",
+      "new": "          if(!state->mtp_enabled || state->width<2) {\n            lie::session_storage::Check(lie_qwen_pending_chain_begin(\n                b.pending->chain.native(), state->anchor, nullptr));\n            b.pending->base=state->base;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              static_cast<sampling::TokenId>(state->anchor));\n          b.pending->chain={state->anchor};\n          b.pending->draft=b.owner->lie_host_.draft_token;",
+      "new": "              static_cast<sampling::TokenId>(state->anchor));\n          lie::session_storage::Check(lie_qwen_pending_chain_begin(\n              b.pending->chain.native(), state->anchor, nullptr));\n          b.pending->draft=b.owner->lie_host_.draft_token;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "            *owner->session_,b.pending->chain,b.pending->chain.size(),logits,",
+      "new": "            *owner->session_,\n            std::span<const std::int32_t>(b.pending->chain.data(),\n                                          b.pending->chain.size()),\n            b.pending->chain.size(),logits,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      catchup.push_back({requests[i].session, pending[i].chain.front()});",
+      "new": "      catchup.push_back({requests[i].session, pending[i].chain[0]});"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      items.push_back({requests[i].session->session_.get(), pending[i].chain,\n                       pending[i].speculative});",
+      "new": "      items.push_back({requests[i].session->session_.get(),\n          std::span<const std::int32_t>(pending[i].chain.data(),\n                                        pending[i].chain.size()),\n          pending[i].speculative});"
+    }
+  ]
+}

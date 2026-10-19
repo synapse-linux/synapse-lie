@@ -1,0 +1,122 @@
+{
+  "schema": "synapse-lie.refactor-validation.v1",
+  "date": "2026-10-18",
+  "block": "E08.V",
+  "scope": "Linked host lifecycle acceptance for bench/server; no original-model or GPU inference",
+  "local_evidence": "evidence/refactor-e08-v-linked-lifecycle-20261018/",
+  "source_sha256": {
+    "tools/lie-bench.c": "85206f56e66a589c0e12ddd04283bd37191700351c7245b5969319fee253f7ce",
+    "src/server.c": "34f4a5777629d70751cb3ade1934d3c1449b82a71ff58cb007d65530de63cefd",
+    "src/core_model_admission.c": "5ae027e2db27519ae02cb59a664d14a3bc673a902793decb499a0ac56bcda00f",
+    "src/core_retirement.c": "3a5e66e134b44d072c42e463e2b0560e0b0489d3047187b993a88d4477766723",
+    "src/worker.c": "8a7460c2e45134e0ae05eec925ae4d4d5dbb9a5af95b6f0c30b16528f26d0a51",
+    "adapters/gufo.cpp": "411f52feaed72807fb6c5d559d34d6f9e8563f0171e3fcd0f62c50558312485e",
+    "src/models/glm53/executor.c": "36ea57ede999619dc2c9edfc6c7e7935dd6ba953c3c4c30e59559f8e0cd83cca",
+    "tests/test_linked_model_rejection.py": "a34fee2b3ee78052c94450bd96699c48688c94c05291c4fd3775094e49db5874"
+  },
+  "routes": {
+    "bench": "tools/lie-bench.c opens with lie_backend_open[_batch], then closes with lie_model_close on completion or retained-handle failure",
+    "server": "src/server.c starts the shared C17 worker; src/core_model_admission.c chooses the backend composition and src/core_retirement.c closes the model after sequences and caches",
+    "qwen": "adapters/gufo.cpp rejects missing metadata before LIE_MODEL_OPEN_DEVICE and releases the C17 root on close",
+    "glm": "src/models/glm53/executor.c rejects missing GGUF catalog before kernel binding and closes the partial model"
+  },
+  "linked_products": [
+    {
+      "profile": "qwen selected",
+      "build_id": "qwen-e07-v3-selected",
+      "build_directory": "build/ref-e07-v3-qwen-selected-product-20261017",
+      "bench_sha256": "d9f7674e39332b1fed5f9d61aeb564a1ba081022642b7149cb95c38471d31cdc",
+      "server_sha256": "5268680c26a43ad4e11145bb453e4560e589d56948a5cdc152f14e24f4c153d9",
+      "linked_rejection": "CTest passed 1/1; bench exit 1, server exit 1, worker FAILED"
+    },
+    {
+      "profile": "qwen format-only",
+      "build_id": "qwen-e07-v3-format",
+      "build_directory": "build/ref-e07-v3-qwen-format-product-20261017",
+      "bench_sha256": "2cf3c875e8a88dec3cc1d07c247c2860d055762717965424d90ea1364f76cd52",
+      "server_sha256": "f4c336286e8db5b27ae744fa0cb394da7a8d2dfedb77f811727fdcd29e8a0e2a",
+      "linked_rejection": "CTest passed 1/1; bench exit 1, server exit 1, worker FAILED"
+    },
+    {
+      "profile": "glm selected",
+      "build_id": "glm53-shared-core-cfg2c6b6622a28e",
+      "build_directory": "build/ref-e07-glm-product-20261017",
+      "bench_sha256": "2478e8b9e9fb4a626cdce3f9ad6f74932c810fb34e32741bb348be777974d79b",
+      "server_sha256": "e6015403a722ba22a13b16a80c0d402123433eeb492b1a1dfe237aac3e6a4c7d",
+      "linked_rejection": "direct Python test passed; bench exit 1, server exit 1, worker FAILED"
+    },
+    {
+      "profile": "glm OFF",
+      "build_id": "glm53-shared-core-cfgb565df49cfa3",
+      "build_directory": "build/ref-e07-glm-product-off-20261017",
+      "bench_sha256": "b632b211fa3a31f46e5a27c2b5c2d5a2bae214675922c76dd34a1eaf2cc4ee7c",
+      "server_sha256": "c71b955a796f35e06481eb5318e1b6af0d93b10e2191195713bbb05d23ec450f",
+      "linked_rejection": "direct Python test passed; bench exit 1, server exit 1, worker FAILED"
+    }
+  ],
+  "checks": [
+    {
+      "command": "ctest --test-dir build/ref-e07-v3-qwen-selected-product-20261017 -R '^linked-model-rejection$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "1/1"
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-v3-qwen-format-product-20261017 -R '^linked-model-rejection$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "1/1"
+    },
+    {
+      "command": "python3 -B tests/test_linked_model_rejection.py build/ref-e07-glm-product-20261017/synapse-lie-bench build/ref-e07-glm-product-20261017/synapse-lie-server",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -B tests/test_linked_model_rejection.py build/ref-e07-glm-product-off-20261017/synapse-lie-bench build/ref-e07-glm-product-off-20261017/synapse-lie-server",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-v3-qwen-selected-product-20261017 -R '^(core-model-open-lifetime|core-model-root-loans|qwen-actual-published-root-retirement|qwen-actual-parent-retained-construction|http-synthetic|serving-lifecycle-helper)$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "6/6"
+    },
+    {
+      "command": "build/ref-e07-v3-qwen-selected-product-20261017/test-synthetic-lie-bench --model :fixture: --suite loading --output PRIVATE-TEMP/rows.jsonl",
+      "exit_code": 0,
+      "events": ["identity", "model_loaded", "complete"],
+      "synthetic": true
+    },
+    {
+      "command": "ctest --test-dir build/ref-e07-qwen-host-asan-20261017 -R '^(core-model-open-lifetime|core-model-root-loans|qwen-actual-published-root-retirement|qwen-actual-parent-retained-construction|gufo-device-admission-synthetic)$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "5/5",
+      "environment": "ASan/UBSan host build; LeakSanitizer-capable execution"
+    }
+  ],
+  "retained_failures": [
+    {
+      "check": "initial linked server probe inside the restricted sandbox",
+      "exit_code": 1,
+      "reason": "PermissionError creating a private loopback socket before server launch",
+      "resolution": "Run only the private-loopback probe with permitted socket access; linked test passes"
+    },
+    {
+      "check": "initial ASan/UBSan CTest inside the restricted sandbox",
+      "exit_code": 8,
+      "reason": "LeakSanitizer fatal error under sandbox ptrace, before test assertions",
+      "resolution": "Identical five-test command passed 5/5 with LeakSanitizer-capable execution"
+    },
+    {
+      "check": "GLM CTest discovery",
+      "exit_code": 0,
+      "reason": "The saved GLM product profiles have BUILD_TESTING=OFF, so CTest reported no tests",
+      "resolution": "Ran the same script directly for both GLM profiles; both passed"
+    }
+  ],
+  "verdict": {
+    "host_linked_lifecycle": "passed within the tested rejection, synthetic success/close and actual-source host fixture scope",
+    "original_model_inference": "not run",
+    "real_device_failure": "not run",
+    "provider_model_retired": false,
+    "e08_parent_closed": false,
+    "next_block": "E09.1"
+  }
+}

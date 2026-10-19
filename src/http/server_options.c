@@ -24,7 +24,7 @@ int lie_http_server_options_parse(int argc, char **argv,
   const char *debug_request_dir = NULL;
   bool debug_timings=false;
   bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
-  bool config_check=false;
+  bool config_check=false, embedded_mtp=false;
   lie_loop_options loop_options;lie_loop_options_init(&loop_options);
   const char *model_id =
       lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
@@ -81,8 +81,7 @@ int lie_http_server_options_parse(int argc, char **argv,
       puts(
           "Usage: synapse-lie-server [--host IPv4] [--port N] "
           "[--management-host IPv4] [--management-port N]\n  [--model "
-          "FIRST-SHARD.gguf] [--model-mtp PREDICTOR.gguf --mtp-draft-tokens "
-          "N] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
+          "FIRST-SHARD.gguf] [--mtp] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
           "128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
@@ -140,6 +139,11 @@ int lie_http_server_options_parse(int argc, char **argv,
       continue;
     }
     if (!strcmp(key, "--config-check")) {config_check=true;continue;}
+    if (!strcmp(key, "--mtp")) {
+      if (embedded_mtp) return 2;
+      embedded_mtp=true;
+      continue;
+    }
     if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
     if(!strcmp(key,"--debug-completions")){debug_completions=true;continue;}
     if(!strcmp(key,"--debug-loops")){debug_loops=true;continue;}
@@ -188,14 +192,6 @@ int lie_http_server_options_parse(int argc, char **argv,
       options.model_path = argv[++i];
     else if (!strcmp(key, "--model-vision"))
       options.vision_model_path = argv[++i];
-    else if (!strcmp(key, "--model-mtp"))
-      options.mtp_model_path = argv[++i];
-    else if (!strcmp(key, "--mtp-draft-tokens")) {
-      unsigned drafts;
-      if (!lie_cli_uint(argv[++i], 0, LIE_MTP_MAX_DRAFT, &drafts))
-        return 2;
-      options.mtp_draft_tokens = drafts;
-    }
     else if (!strcmp(key, "--model-id"))
       model_id = argv[++i];
     else if (!strcmp(key, "--context"))
@@ -273,6 +269,7 @@ int lie_http_server_options_parse(int argc, char **argv,
     fprintf(stderr, "Model configuration: %s\n", config_error);
     return 2;
   }
+  if (embedded_mtp && !options.mtp_model_path) options.mtp_model_path=options.model_path;
   if(steering_seen&&(!steering.file||!options.model_path)){
     fputs("Directional steering requires --model and --dir-steering-file\n",stderr);return 2;
   }
@@ -289,10 +286,8 @@ int lie_http_server_options_parse(int argc, char **argv,
     return 2;
   }
   if (core_problem == LIE_CORE_OPTIONS_MTP) {
-    fputs(options.mtp_draft_tokens && !options.mtp_model_path
-              ? "--mtp-draft-tokens requires --model-mtp\n"
-              : "MTP requires LIE_MTP=ON and a nonempty predictor path; KV cache "
-                "requires complete admitted predictor state\n", stderr);
+    fputs("MTP requires LIE_MTP=ON, a model path and a valid draft length; "
+          "an explicit sidecar path must be nonempty\n", stderr);
     return 2;
   }
   if (port < 0 || management_port < 0 ||

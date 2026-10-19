@@ -1,0 +1,36 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_source_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE ggml copyright retained; embedded full MIT notice in vector_math.hpp",
+  "control_variant_directory": ".deps/gufo-state-access-refactor-e-provider-r8-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq",
+  "reference_files": {
+    "qfn_mmq.hip.cpp": "5085ade562ff65c0260229b4981c9aa83a131ed4112d1d013f38730903dae09b",
+    "mmvq.hip.cpp": "f868ab8ae8fb55a520aed7eaf695fa8197db1ce322f9906559ed45fa9bff166a",
+    "quantize.hip.cpp": "984332a72a689511810aff9a272ea1afa873f39c50f4ed105ddf84838ba67cbb",
+    "common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",
+    "vecdotq.hpp": "afae2dcc0f6a4ece74842d9cb39d1fd6e5d947a1eb01c5015eb9c5d7028f1dd0",
+    "unary.hpp": "fa5230fa577597ca39adce24298f7864cbfe5b2b50c5fbe3d466bd1a7ce63f9e",
+    "ggml-common.h": "3a6ac624e0c93e18168e31fd6c2b0f418dc6528723e2f489d6b272393bd6555b"
+  },
+  "exact_numerical_sections": {
+    "dense_kernels": "4378149fbd5efb241c621cbdbee782b1e1f8532cd404c7d743134f9633ca1db1",
+    "hc_kernel": "659cfe25f31408a075e45f6da332812a4f8e83f9dff26f95cbb80cfdcf9c7bab",
+    "quantize": "ede6815d1b1e0c069f2859883c666b366173d9bc68968d1b8254e3e03adb69e3"
+  },
+  "helpers": {
+    "sum": "b6b48ce2ea372917d9178b0ea436de6129397e530be420726d66fd6e06d5b5d7",
+    "max": "5754941bba560d4ce8018308246cf3457ed9d93c739c4331d0c3aaab4f344a07",
+    "fastdiv": "36a54c7b0b811fc35dfb110f58fa2f7cdf74f5d191afc6f19e043dd0608829f4",
+    "load2": "90de94bf5e75367546b133599bbaede1dbc5f3481040f2ac373fbe80ee073646",
+    "load4": "79b6c72641c22c21f791c97825439c23735cbb372d2e0342df7f91c0277722c8",
+    "dot": "4b9f45cf04c56884f52d30c3282d021a67ffc3dbbe3d96090debf85341df4fb5",
+    "q8dot": "94fd59f6443f41b7d2b1cf7917937f40c7aff15fdf11c6110db1cedf912ed18e",
+    "silu": "3bd86343d45b205055c89edecd79863ec238f1396bc15be54e44bc4e052bca68"
+  },
+  "arithmetic_changed": false,
+  "launch_geometry_changed": false,
+  "built": false,
+  "gpu_qualified": false,
+  "measured": false
+}

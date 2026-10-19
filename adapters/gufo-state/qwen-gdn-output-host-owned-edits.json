@@ -1,0 +1,42 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Move reached selected GDN convolved admission, Q8/F16 output selection, row-split and deferred output-projection choice to C17. Keep original HIP calls, snapshots, error strings, short-tail precision and format-only source.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  std::uint32_t z_stride = c.SsmValueDim();\n  bool convolved = false;\n",
+      "new": "  std::uint32_t z_stride = c.SsmValueDim();\n  const lie_qwen_gdn_host_request gdn_request{\n      !l.ssm_in.empty(), projections_ready, speculative, MatrixRows(n_tokens),\n      n_tokens, options_.max_batch,\n      static_cast<std::uint32_t>(l.ssm_out.type), l.ssm_out.rows,\n      l.ssm_out.cols, project_output};\n  const auto gdn_route = lie_qwen_gdn_host_route_make(gdn_request);\n  bool convolved = false;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!projections_ready && !speculative && n_tokens >= 1024 &&\n        n_tokens <= options_.max_batch && DenseF16Route(l.ssm_in, n_tokens)) {\n",
+      "new": "    if (gdn_route.probe_convolved_f16 &&\n        DenseF16Route(l.ssm_in, n_tokens)) {\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool tiled = MatrixRows(n_tokens) &&\n                     l.ssm_out.type == GgmlType::kQ8_0 &&\n                     n_tokens <= options_.max_batch;\n  const bool half_output =\n      tiled && l.ssm_out.rows == 2560 && l.ssm_out.cols == 6144;\n",
+      "new": "  const bool half_output = gdn_route.half_output;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                tiled && !half_output ? s_.x_q8t : nullptr,\n",
+      "new": "                gdn_route.tiled && !half_output ? s_.x_q8t : nullptr,\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                c.ssm_conv_kernel, MatrixRows(n_tokens) && !speculative,\n",
+      "new": "                c.ssm_conv_kernel, gdn_route.row_split,\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!project_output) {\n    return true;\n  }\n  if (half_output) {\n",
+      "new": "  if (gdn_route.output == LIE_QWEN_GDN_OUTPUT_SKIP) {\n    return true;\n  }\n  if (gdn_route.output == LIE_QWEN_GDN_OUTPUT_HALF) {\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (tiled) {\n    lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_Q8_TILED);\n",
+      "new": "  if (gdn_route.output == LIE_QWEN_GDN_OUTPUT_Q8) {\n    lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_Q8_TILED);\n"
+    }
+  ]
+}

@@ -102,7 +102,20 @@ preserve image order. Input images belong to user messages.
 Generic ceilings are 16 images, 8 MiB of encoded image bytes and 32 Mi pixels in
 aggregate per request. Each provider may admit lower limits. HTTP additionally
 limits the entire JSON body to 8 MiB, including base64 expansion. Header inspection
-bounds admission; it is not a substitute for the provider's full PNG/JPEG decode.
+bounds admission; it is not a substitute for the full PNG/JPEG pixel decode.
+The selected Qwen image decoder now calls the C17
+`lie/vision_image_orientation.h` boundary for bounded EXIF orientation reads
+and the eight RGB8 orientation transforms. Its caller owns the source and
+destination buffers. Invalid metadata retains orientation 1; a rejected
+transform leaves the destination and output dimensions unchanged. The pinned
+PNG/JPEG pixel decoder is also implemented in C17 with libpng/libjpeg and writes
+directly into a caller-owned RGB8 buffer. The thin provider bridge retains its
+`Image` object and exception contract while C17 owns the actual decode and
+color transforms. Network/file image retrieval and the rest of Vision Prepare
+remain transitional. CPU tests compare the selected path with the pristine
+Gufo decoder on PNG/JPEG images with all eight EXIF orientations and the
+original pixel formats; these tests do not establish original-weight image
+quality or GPU performance.
 The prepared prompt owns pixels, encoder identity and model-specific layout.
 Context admission counts expanded physical tokens plus requested output before
 creating/prefilling a sequence.

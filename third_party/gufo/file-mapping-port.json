@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "first_party_baseline": "cc8f9f90",
+  "reference_files": {
+    ".deps/gufo-state-access-refactor-e-provider-r46-20261016/src/core/gguf_reader.hpp": "222c56638888b911a90c895fe1fd076754bde5e0e493b0983819070710c2c617",
+    ".deps/gufo-state-access-refactor-e-provider-r46-20261016/src/core/gguf_reader.cpp": "64247e6f4d8eb1f1608bc53631ddc9a2190d0499845d8d049918448a4ed21841",
+    ".deps/gufo-state-access-refactor-e-provider-r46-20261016/src/models/qwen38_flash_next/engine.cpp": "44e3c7d4fcfef1b8a43805c78fd0595e7b7a33d3d588c56ee17812aef04ecd11",
+    ".deps/gufo-state-access-refactor-e-provider-r46-20261016/src/models/qwen/vision/encoder.hip": "4fcf524226b2e0e3191d0260ef860175204b127c88c708780478df49bcc51dd8"
+  },
+  "scope": "Shared C17 read-only descriptor/mapping ownership; parent-retained Qwen single/split GGUF creation; checked GLM catalog/payload/model retirement",
+  "preserved": [
+    "Qwen O_RDONLY, full PROT_READ/MAP_PRIVATE mapping and advisory MADV_SEQUENTIAL",
+    "GLM catalog O_RDONLY/CLOEXEC/NOFOLLOW/NOATIME/NONBLOCK, payload F_DUPFD_CLOEXEC and PROT_READ/MAP_PRIVATE with no new advice",
+    "GGUF parsers, metadata/tensor geometry, split validation/naming/order and weight views",
+    "GPU kernels, dtype/layout, arithmetic and inference dispatch",
+    "Legacy C17 catalog/payload factories return NULL on refusal when checked cleanup succeeds; a blocked cleanup returns the retained partial output and preserves both errors."
+  ],
+  "lifetime_changes": [
+    "Publish owners before OS acquisition/throwing parsing; retain partial single/split trees and GLM admission catalog",
+    "Unmap before FD close; retain failed unmaps; never retry a relinquished Linux FD number",
+    "Model/session parents keep host metadata until checked retirement; legacy convenience/destroy/move assignment abort rather than discard a failed owner"
+  ],
+  "remaining": [
+    "Final C17 metadata/parser/model/session/forward ownership",
+    "Secondary GGUF file/weight-source void close and other file-owner integration",
+    "Vision Impl construction still uses a legacy reader convenience factory; final vision preparation/construction ownership needs transfer",
+    "Hardware/GPU/numerical/performance qualification at phase end"
+  ],
+  "GPU_qualified": false,
+  "performance_assessed": false
+}

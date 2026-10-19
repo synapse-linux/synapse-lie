@@ -1216,3 +1216,28 @@ records `q8_packed_k32` for N16384/N13952 with the same direct/captured counts
 as raw joined K32, unchanged generated IDs and 10.309→11.441 tok/s median
 decode. Synthetic all-column equality and boundary oracles provide the
 separate operator-level numerical check.
+
+The phase-E C17 GPU resource inspection reports registered resource count,
+metadata bytes, device/pinned bytes, refused creation requests and failed/
+closing/drained state. These are owner accounting fields, not GPU utilization,
+model residency, completed inference or exported throughput. Successful release
+decrements the owned counts; a failed release retains them. No per-token JSON,
+new public metric series or timing-definition change is introduced. Existing
+session byte estimates retain their role; during a partial rollback trim they
+remain conservative until the checked trim completes.
+
+Vision input inspection separates device bytes/capacity, retained host staging,
+committed prefix/delta and failed/closing/pending/retired state. Pending records
+borrowed transfer sources, including an uncertain failed enqueue; it is not a
+new throughput measurement. Device bytes stay accounted on failed close and
+drop only after successful release. Input bytes preserve their existing device
+meaning; retained host staging is a separate observation. No per-token metric
+callback, HTTP series or PP/TG timing change is introduced.
+
+Vision matrix plans reuse C17 matrix-runtime cache/submission/close observations.
+These counts describe metadata ownership and accepted SDK submissions, not GPU
+completion, numerical equality or throughput. The optional legacy vision Lt
+trace keeps signed algorithm IDs, selected shape, workspace0, solution/kernel
+names and first-plan/cache-hit identity. Names are callback-borrowed, and enabled
+trace may query vendor names at execution. Such diagnostics must remain separate
+from matched performance benchmarks. No public metric series is added.

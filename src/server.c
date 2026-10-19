@@ -57,6 +57,10 @@ static void tick(uv_timer_t *timer) {
       lie_http_pump_replay(c);
   lie_http_stored_tick(s, now_ns);
 }
+static bool retirement_blocked(server *s) {
+  lie_core_retirement_info info;lie_core_retirement_info_init(&info);
+  return lie_core_retirement_snapshot(s->worker,&info,NULL)==LIE_OK && info.blocked;
+}
 static void worker_event(uv_poll_t *poll, int status, int events) {
   (void)events;
   server *s = poll->data;
@@ -69,7 +73,8 @@ static void worker_event(uv_poll_t *poll, int status, int events) {
   lie_worker_info info;
   lie_worker_snapshot(s->worker, &info);
   lie_http_telemetry_worker_event(s, &info);
-  if (s->stopping && info.state == LIE_STOPPED &&
+  if (s->stopping && (info.state == LIE_STOPPED ||
+      (info.state == LIE_FAILED && retirement_blocked(s))) &&
       !uv_is_closing((uv_handle_t *)poll)) {
     uv_poll_stop(poll);
     uv_close((uv_handle_t *)poll, NULL);
@@ -206,13 +211,16 @@ int main(int argc, char **argv) {
         for (;;) {
           lie_worker_info info;
           lie_worker_snapshot(s.worker, &info);
-          if (info.state == LIE_STOPPED)
+          if (info.state == LIE_STOPPED ||
+              (info.state == LIE_FAILED && retirement_blocked(&s)))
             break;
           struct pollfd fd = {lie_worker_fd(s.worker), POLLIN, 0};
           (void)poll(&fd, 1, -1);
           lie_worker_drain(s.worker);
         }
-        lie_worker_destroy(s.worker);
+        lie_worker_info info;lie_worker_snapshot(s.worker,&info);
+        if(info.error[0])fprintf(stderr,"Worker failed: %s\n",info.error);
+        if(info.state==LIE_STOPPED)lie_worker_destroy(s.worker);
       }
       uv_loop_close(&s.loop);
       lie_metrics_destroy(s.metrics);
@@ -235,7 +243,8 @@ int main(int argc, char **argv) {
       fprintf(stderr, "Worker failed: %s\n", info.error);
       rc = -1;
     }
-    lie_worker_destroy(s.worker);
+    if(info.state==LIE_STOPPED)lie_worker_destroy(s.worker);
+    else rc=-1; /* Retained release failure: process exits nonzero; no false destroy. */
   }
   lie_metrics_destroy(s.metrics);
   if(s.debug_request_fd>=0)close(s.debug_request_fd);

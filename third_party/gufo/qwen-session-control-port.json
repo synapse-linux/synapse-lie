@@ -1,0 +1,11 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "repository": "https://github.com/gufo-org/gufo",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "first_party_baseline": "a7ccd9fa",
+  "reference": "Selected r54 original Qwen Session::Reset/Feed/Sync/Evaluate",
+  "owned": ["include/lie/qwen_session_control.h", "src/models/qwen_session_control.c"],
+  "preserved": ["Prompt validation and common-prefix/restart behavior", "Device reset, host history clear, controller reset and MTP rewind order", "Original chunk size, MTP catch-up before forward, phase/logit row arguments and hidden-base/token publication order", "Partial device state and invalidity on failure, including allocation failure after forward", "Private leaf exception identity and complete error strings", "Snapshot/model/sampling/MTP/batch algorithms and numerical kernels"],
+  "changes": ["C17 owns Reset/Sync/Evaluate/feed orchestration and host publication", "Private C++ bridge binds stable facts and nonthrowing original leaves", "Captured exceptions rethrow only after C returns; post-forward host refusal is backend failure with explicit storage detail"],
+  "qualification": "CPU retained-control/recording-leaf oracle and compilation only until final phase-E hardware/client/model acceptance. No model arithmetic, GPU, throughput or complete session ownership claim. Decode/batch, model lifecycle and controller/vision/state objects remain transitional."
+}

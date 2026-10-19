@@ -1,0 +1,111 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 selected Qwen GatedDense host selection",
+  "source_snapshot_commit": "b73ebc89",
+  "scope": "Exact selected GatedDense pre-projection and activation route conditions now come from C17; numerical calls, errors, stage publication and fallback remain in the same selected executor order. The independent format-only executor keeps its original predicates.",
+  "source_sha256": {
+    "CMakeLists.txt": "bcf36e948638e7fb0ca5964559420bb14828a71e35ccf6b536e9036b4f222ce6",
+    "cmake/provider/Source.cmake": "b6af84f420a4b1e6c4751a8c6a2b0c350e55db41abc149636b29a9c5fcbf0dfb",
+    "include/lie/qwen_matrix.h": "a9e58f4183135191070a0e409aeea02ce8ab98f4eaedc8c7158dec7a2b58a994",
+    "src/models/qwen_dense.c": "5f89fd90970c7bf39922605daf29ffd41da7a9705cfd4a7c9125fbdedb70cfa6",
+    "tests/test_qwen_gated_dense_route.cpp": "5399ee1e8be50520d98d7440cb29953bb95048f1b2a86c75bbbb7185699e9ec4",
+    "tests/qwen_attention_recipe.cmake": "902b9f84b0db7c8358047c60c63e2a6557ac21dd341202cbc4c38258ff2ef195",
+    "adapters/gufo-state/qwen-gated-dense-route-owned-edits.json": "46d1fffab6d1ca940065defbce4ef9b524b5b331a0d2b43c21d03b3cbd600ff8"
+  },
+  "selected": {
+    "provider_build": "build/ref-e07-qwen-gated-dense-r1-20261017",
+    "provider_receipt_sha256": "b72c3c7dbc630dcad0a581a00e94dae4a03069664d6d59e41bc57fbf1df3ab1c",
+    "executor_cpp_sha256": "f20cab6d014ae23be2021e13e5b5776aa9882dfede80fa1a6e081a9235c0a5b2",
+    "product_build": "build/ref-e07-qwen-gated-product-r1-20261017",
+    "cmake_cache_sha256": "1223f505431eb4df5ab630098ec4afcbb3a52ac632b9f7cce8728bdacbbb55c9",
+    "bench_sha256": "1b52a0bdbdcf737987c38ce7b45d49f9ea9127001a91b22237b782742ee9e06e",
+    "server_sha256": "2ccdca78eec77ac3232a8c19351c659eec32efdddd2a763a534f6c1ab2dccb87",
+    "build_id": "qwen-e07-gated-dense-r1",
+    "pre_selector_calls": 1,
+    "activation_selector_calls": 1
+  },
+  "format_only": {
+    "provider_build": "build/ref-e07-qwen-gated-format-r1-20261017",
+    "provider_receipt_sha256": "c4337c755eace67891c59c827687a8d2bc0d2496a063cac42f83161fcaf2f05a",
+    "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+    "product_build": "build/ref-e07-qwen-gated-format-product-r1-20261017",
+    "cmake_cache_sha256": "0fd6dd03205de0a93041f8977b99bfacba06d9165d63373fb10d2c9de9435e44",
+    "bench_sha256": "d692db4926845de82571f05af9ead59b2c0ca44fb17acda05d8b48f201541239",
+    "server_sha256": "3fbb4c098a397fdf792deb3dd01a621706e4911f11ba383a3e732fc80375c81e",
+    "build_id": "qwen-e07-gated-format-r1",
+    "pre_selector_calls": 0,
+    "activation_selector_calls": 0
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_attention_recipe.cmake",
+      "exit_code": 0,
+      "finding": "selected recipe binds both C17 selectors; format-only source does not"
+    },
+    {
+      "command": "GPU-masked normal and ASan/UBSan test-qwen-gated-dense-route builds",
+      "exit_code": 0
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-gated-dense-original-host-route CTest",
+      "exit_code": 0,
+      "passed": 2,
+      "cases_per_run": 6144
+    },
+    {
+      "command": "GPU-masked canonical selected and format-only provider builds",
+      "exit_code": 0,
+      "libraries_hash_verified_each": 3
+    },
+    {
+      "command": "GPU-masked selected and format-only bench/server product builds",
+      "exit_code": 0
+    },
+    {
+      "command": "four bench/server --build-info calls",
+      "exit_code": 0,
+      "matching_build_id_within_each_pair": true
+    },
+    {
+      "command": "selected and format-only linked-product focused CTest",
+      "exit_code": 0,
+      "passed": 2
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-attention-original-launches-[01] CTest",
+      "exit_code": 0,
+      "passed": 4
+    },
+    {
+      "command": "selected and format-only linked-product qwen-attention-original-launches-[01] CTest after building test targets",
+      "exit_code": 0,
+      "passed": 4
+    }
+  ],
+  "retained_failures": [
+    {
+      "command": "first format-only product configure with stale prior provider archive",
+      "exit_code": 1,
+      "reason": "source/archive drift for include/lie/qwen_matrix.h after the C17 contract edit; fixed by a fresh canonical format-only provider build"
+    },
+    {
+      "command": "first selected and format-only linked-product attention CTest before building those test targets",
+      "exit_code": 8,
+      "reason": "CTest registered the tests but the executables had not been built; both targets were built and both pairs then passed"
+    },
+    {
+      "command": "normal and ASan/UBSan GatedDense test rebuild after removing an incidental include",
+      "exit_code": 1,
+      "reason": "C++ braced range-for requires <initializer_list>; the exact include was restored and both builds and tests passed"
+    }
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "Other reached E07 host selection and original-model dispatch",
+    "E08\u2013E12 implementation and acceptance",
+    "Historical Q2 curve in E13"
+  ]
+}

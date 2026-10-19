@@ -1,0 +1,63 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.1",
+  "scope": "Selected Qwen full-row Sample decision order in the C17 request sampler with borrowed immutable provider constraint mask",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-sample-cycle-owned-edits.json",
+  "source_recipe_sha256": "cfe2be901aae23d795cb85d61b8d2863e85335588c60bd85209b06ecf26539b9",
+  "selected_engine_sha256": "21808d374de687082236afa2937d2ed70e58100bab71222091d676ea43ee860c",
+  "provider_build_receipt": "evidence/ref-e-sample-cycle-r188-20261017/result.json",
+  "provider_build_receipt_sha256": "6c41abf2c7e16631114dfbd86a71fe975abe06fcd62d52a5070005d354388551",
+  "focused_checks": "evidence/ref-e-sample-cycle-r188-20261017/focused-checks.json",
+  "focused_checks_sha256": "7ed396ae00fd6263db424e5028bec36dbdc7220d7ff1b95fe52e9f09002d598f",
+  "verification_recovery": "evidence/ref-e-sample-cycle-r188-20261017/verification-recovery.json",
+  "verification_recovery_sha256": "89b2e21688b886e54fbb3b6d23e91be907526c4d8af08dedcf9e900a1b4e2025",
+  "checks": [
+    {
+      "name": "host sampler normal",
+      "exit_code": 0
+    },
+    {
+      "name": "host sampler ASan/UBSan",
+      "exit_code": 0
+    },
+    {
+      "name": "linked selected sampler",
+      "exit_code": 0
+    },
+    {
+      "name": "GPU-masked bench identity",
+      "exit_code": 0
+    },
+    {
+      "name": "diff whitespace",
+      "exit_code": 0
+    },
+    {
+      "name": "pinned source-bound HIP provider compilation",
+      "exit_code": 0
+    },
+    {
+      "name": "linked bench/server and focused targets build",
+      "exit_code": 0
+    }
+  ],
+  "invariants": [
+    "Configuration validation remains first in selected SamplerState::Sample",
+    "Empty/vocabulary and pending range failures occur before constraint-mask lookup and leave deferred draw intact",
+    "The provider lends an immutable mask through the complete C17 draw and rethrows its original lookup exception",
+    "Constraint vocabulary mismatch occurs before draw; successful pending sample consumes no RNG",
+    "Numerical full-row greedy/distribution/draw primitives and provider OFF path remain unchanged"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "compact and ranked distribution selection",
+    "residual sampling decisions",
+    "Session commit and rollback",
+    "original-model output and RNG parity",
+    "full 6.1 and phase E retirement"
+  ]
+}

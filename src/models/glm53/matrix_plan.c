@@ -104,16 +104,31 @@ lie_status lie_glm53_matrix_pair_plan_from_resolved(
     *out=plan;
     return LIE_OK;
 }
-lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
-    const lie_gguf_tensor *k,const lie_gguf_tensor *v,bool decode,
-    bool enabled,bool *grouped,lie_error *e) {
-    if(!grouped)return invalid(e);
-    *grouped=decode && enabled && q && k && v &&
+bool lie_glm53_kda_qkv_half_binding_matches(const lie_gguf_tensor *q,
+    const lie_gguf_tensor *k,const lie_gguf_tensor *v) {
+    return q && k && v &&
         q->rank==2 && k->rank==2 && v->rank==2 &&
         q->type==GLM53_GGUF_Q4_K && k->type==GLM53_GGUF_Q4_K &&
         v->type==GLM53_GGUF_Q8_0 &&
         q->ne[0]==4096 && k->ne[0]==4096 && v->ne[0]==4096 &&
         q->ne[1]==8192 && k->ne[1]==8192 && v->ne[1]==8192;
+}
+lie_glm53_kda_prefill_route lie_glm53_kda_prefill_route_make(uint32_t tokens,
+    bool half_qkv_enabled,bool chunk_enabled) {
+    return (lie_glm53_kda_prefill_route){
+        .half_qkv=half_qkv_enabled && tokens>=512,
+        .chunk=chunk_enabled && tokens>=512};
+}
+bool lie_glm53_kda_packed_output_binding_matches(const lie_gguf_tensor *output) {
+    return output && output->type==GLM53_GGUF_Q8_0 && output->rank==2 &&
+        output->ne[0]==8192 && output->ne[1]==4096;
+}
+lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
+    const lie_gguf_tensor *k,const lie_gguf_tensor *v,bool decode,
+    bool enabled,bool *grouped,lie_error *e) {
+    if(!grouped)return invalid(e);
+    *grouped=decode && enabled &&
+        lie_glm53_kda_qkv_half_binding_matches(q,k,v);
     return LIE_OK;
 }
 lie_status lie_glm53_kda_lowrank_group_plan_make(const lie_gguf_tensor *fa,
@@ -198,4 +213,35 @@ lie_glm53_batch_matrix_route lie_glm53_batch_matrix_route_make(
         return request->router_matrix_enabled && request->tokens>=32?
             GLM53_BATCH_ROUTER_MATRIX:GLM53_BATCH_ROUTER_DIRECT;
     return GLM53_BATCH_UNSUPPORTED;
+}
+lie_glm53_batch_matrix_pair_route lie_glm53_batch_matrix_pair_route_make(
+    const lie_gguf_tensor *a,const lie_gguf_tensor *b,bool routed) {
+    if(!routed && a && b && a->type==GLM53_GGUF_Q8_0 &&
+       b->type==GLM53_GGUF_Q8_0 && a->rank==2 && b->rank==2 &&
+       a->ne[0]==b->ne[0] && a->ne[1]==b->ne[1])
+        return GLM53_BATCH_PAIR_Q8_DENSE;
+    return GLM53_BATCH_PAIR_QWEN_MMQ;
+}
+bool lie_glm53_heads_binding_make(lie_glm53_role role,
+    const lie_gguf_tensor *tensor,lie_glm53_heads_binding *out) {
+    if((role!=LIE_GLM53_ATTN_K_B && role!=LIE_GLM53_ATTN_V_B) ||
+       !tensor || !out)return false;
+    const uint32_t k=role==LIE_GLM53_ATTN_K_B?256:512;
+    const uint32_t m=role==LIE_GLM53_ATTN_K_B?512:256;
+    if(tensor->type!=GLM53_GGUF_Q8_0 || tensor->rank!=3 ||
+       tensor->ne[0]!=k || tensor->ne[1]!=m || tensor->ne[2]!=64)
+        return false;
+    *out=(lie_glm53_heads_binding){k,m};
+    return true;
+}
+bool lie_glm53_compact_expert_binding_matches(lie_glm53_role role,
+    const lie_gguf_tensor *tensor) {
+    if(!tensor || tensor->rank!=3 || tensor->ne[2]!=288)return false;
+    if(role==LIE_GLM53_FFN_DOWN_EXPS)
+        return tensor->type==GLM53_GGUF_Q2_K &&
+            tensor->ne[0]==2048 && tensor->ne[1]==4096;
+    if(role==LIE_GLM53_FFN_GATE_EXPS || role==LIE_GLM53_FFN_UP_EXPS)
+        return tensor->type==GLM53_GGUF_IQ2_XXS &&
+            tensor->ne[0]==4096 && tensor->ne[1]==2048;
+    return false;
 }

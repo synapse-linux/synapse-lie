@@ -44,6 +44,85 @@ lie_status lie_sequence_check_prefill_complete(const lie_sequence_frontier *befo
 lie_status lie_sequence_check_decode(const lie_sequence_frontier *,
     uint32_t limit, const int32_t *tokens, size_t emitted,
     uint32_t stopped, uint32_t position, lie_error *);
+
+/* The provider lends cumulative speculative counters after a completed
+ * target forward. C17 validates monotonicity before the outer owner may
+ * publish per-request deltas. Cancellation remains checked by the caller
+ * before reading the post-forward counters. */
+lie_status lie_sequence_mtp_counter_delta(uint64_t before_drafted,
+    uint64_t before_accepted, uint64_t after_drafted,
+    uint64_t after_accepted, uint64_t *drafted_delta,
+    uint64_t *accepted_delta, lie_error *);
+
+/* Admit the plain-AR live path before reading provider session state. */
+lie_status lie_sequence_check_live_admission(bool plain_ar, bool cancelled,
+    lie_error *);
+/* Verify the provider's physical history before the shared core reuses an
+ * idle sequence. The provider supplies borrowed facts; this C17 policy owns
+ * the decision, while the caller owns poisoning on a divergent frontier. */
+lie_status lie_sequence_check_live(bool valid, size_t position,
+    const int32_t *physical, size_t physical_count,
+    const int32_t *expected, size_t expected_count, lie_error *);
+
+/* Borrowed host facts for pre-inference configuration. Numerical/sampler
+ * mutation stays with the provider after these checks accept the request. */
+typedef struct {
+    size_t position;
+    bool live_configuring, sampling_started, stopped, constrained;
+    uint32_t prefill_chunk;
+} lie_sequence_setup_state;
+
+/* Model-neutral host sequence transitions used by the Qwen adapter entry
+ * points. The provider still owns sampler history, numerical work and
+ * stop-token lookup. */
+typedef struct {
+    bool stopped, sampling_started, live_configuring;
+    bool stop_at_eos;
+    int32_t forced_token;
+    int32_t terminal_token; /* Provider writes the completed stop token here. */
+    uint32_t prefill_chunk; /* Zero retains the model reservation. */
+    unsigned char prefill_scope[32];
+} lie_sequence_control;
+
+void lie_sequence_control_init(lie_sequence_control *);
+void lie_sequence_control_begin_live(lie_sequence_control *);
+void lie_sequence_control_begin_prefill(lie_sequence_control *);
+void lie_sequence_control_begin_sampling(lie_sequence_control *);
+void lie_sequence_control_force_token(lie_sequence_control *, int32_t token);
+void lie_sequence_control_set_eos(lie_sequence_control *, lie_eos_policy);
+void lie_sequence_control_configure_prefill(lie_sequence_control *,
+    uint32_t chunk, const unsigned char scope[32]);
+uint32_t lie_sequence_control_chunk(const lie_sequence_control *,
+    uint32_t model_chunk);
+int32_t lie_sequence_control_terminal(const lie_sequence_control *);
+/* Apply only after completed-frontier validation and provider steering.
+ * Callers keep their existing cancellation and provider-call order. */
+void lie_sequence_control_complete_decode(lie_sequence_control *, bool stopped);
+
+/* Prefill input validation precedes the owner check in the existing ABI;
+ * mutable state admission follows it. Keep that error precedence. */
+lie_status lie_sequence_check_prefill_options(uint32_t chunk,
+    uint32_t reserved, const unsigned char semantic_scope[32], lie_error *);
+lie_status lie_sequence_check_prefill_setup(const lie_sequence_setup_state *,
+    lie_error *);
+lie_status lie_sequence_check_eos_setup(lie_eos_policy,
+    const lie_sequence_setup_state *, lie_error *);
+/* Shared finite/range checks for core request input and the transitional
+ * provider ABI. Provider-specific sampling support remains separate. */
+bool lie_generation_numeric_valid(const lie_generation_options *);
+lie_status lie_sequence_check_generation_setup(const lie_sequence_setup_state *,
+    const lie_generation_options *, lie_error *);
+
+/* Keep the provider calls for grammar, stop-token lookup and state copy in
+ * the adapter. These checks admit only the surrounding sequence frontiers. */
+lie_status lie_sequence_check_constraint_setup(const lie_sequence_setup_state *,
+    bool stop_at_eos, lie_error *);
+lie_status lie_sequence_check_forced_token_range(int32_t token,
+    uint32_t vocabulary, lie_error *);
+lie_status lie_sequence_check_forced_token_frontier(
+    const lie_sequence_frontier *, bool stop_token, lie_error *);
+lie_status lie_sequence_check_source_state(const lie_sequence_setup_state *,
+    bool has_source, lie_error *);
 #ifdef __cplusplus
 }
 #endif

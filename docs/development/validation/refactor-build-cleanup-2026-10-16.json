@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "scope": "Own stopped refactor build intermediates and byte-identical Git-backed temporary snapshot payloads only",
+  "source_commit": "8085f91afe6062e5da3222e0906d1b03254a7ce2",
+  "result": {
+    "removed_files": 7503,
+    "completed": true,
+    "allocated_bytes_reclaimed": 34824650752,
+    "disk_free_after": 28227276800,
+    "tmp_free_after": 45195350016,
+    "historical_bench_sha256_after": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e"
+  },
+  "removed_by_kind": {
+    "regenerable_build_object": {
+      "files": 4752,
+      "allocated_bytes": 1086853120
+    },
+    "duplicate_git_snapshot_payload": {
+      "files": 2751,
+      "allocated_bytes": 33737797632
+    }
+  },
+  "supervisor": {
+    "argv": [
+      "python3",
+      "/tmp/lie-obsolete-build-cleanup-20261016.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon6/temp1_input": 33.85,
+      "/sys/class/hwmon/hwmon6/temp2_input": 33.85,
+      "/sys/class/hwmon/hwmon7/temp1_input": 53.0,
+      "/sys/class/hwmon/hwmon8/temp1_input": 74.5
+    },
+    "elapsed_s": 47.91488740593195
+  },
+  "protected_builds": [
+    "refactor-e-moe-vector-product-20261016",
+    "refactor-e-provider-r10-20261016",
+    "refactor-e-provider-r20-20261016",
+    "refactor-e-q8-vector-product-20261016",
+    "refactor-phase4-product-20261015",
+    "refactor-phase4-provider-r2-20261015",
+    "refactor-qwen-small-fixture-20261015",
+    "refactor-tokenizer-asan-20261015",
+    "refactor-tokenizer-host-20261015"
+  ],
+  "historical_product_hash_unchanged": true,
+  "restore_snapshot_payloads": "Each removed temporary payload records a restore_commit, restore_path and Git blob in the inventory. Recover its exact bytes with git show <restore_commit>:<restore_path>.",
+  "preserved": "All binaries, archives, source code, receipts, failure logs, canonical evidence and foreign worktrees",
+  "inventory_path": "evidence/refactor-build-cleanup-20261016/inventory.json",
+  "inventory_sha256": "c593a886c97ca98d20aab177d92289ab0382cd7bb3c5945705d2a03c0bfbc8a6",
+  "script_sha256": "2b3b3e23b8fe6e9f8409f1020978754aa456b97121172bcbd0f816454dfc1073",
+  "gpu_execution": false,
+  "phase_e_status": "Open; cleanup is not source, GPU, model or performance qualification."
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen single-request decode-cycle sequencing in C17",
+  "implementation": "C17 owns host-validity transitions and prepare/forward/finish order for the selected DecodeStep. Sampling, MTP verification, rollback and the HIP forward leaf remain unchanged in C++. Provider exceptions are captured by the existing LieControl leaf wrapper and rethrown after the C17 call.",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "provider_delta": [
+    "src/models/qwen38_flash_next/engine.cpp"
+  ],
+  "unchanged_source_bodies": [
+    "PrepareDecode",
+    "FinishDecode",
+    "subsequent batch implementation"
+  ],
+  "provider_receipt": "build/ref-e-decode-cycle-r130-20261017/BUILD-RECEIPT.json",
+  "provider_receipt_sha256": "c68542f106f65f1a5a233ab33559d6d91fdb86dfabd954f86bb8cd6d300e2acd",
+  "adapter_recipe_sha256": "d400814de795cd9403aea85db5eb0f7e73162bf40fd1d86c94f20d8171dd6511",
+  "product_dir": "build/ref-e-decode-cycle-product-r108-20261017",
+  "bench_sha256": "2114a3cb358a64cb3a516cb4b9c8be754692ecae905d37f5ac5a1f8e21ebc25e",
+  "server_sha256": "cc331b6aa05f33a035639722bb34f6d6e58af2863081b41e5e16d9f5d7afa5eb",
+  "checks": {
+    "provider_build": "exit0 local gfx1151 compilation; no GPU execution",
+    "selected_source_comparison": "only engine.cpp changed versus previous selected provider",
+    "host_ctest": "2/2 exit0, including existing Sync/Evaluate oracle and new decode-cycle validity/failure boundaries",
+    "host_asan_ubsan": "2/2 exit0, ASAN_OPTIONS=detect_leaks=0",
+    "product_build": "bench/server and focused test targets exit0",
+    "product_ctest": "4/4 exit0: MTP round cancellation, Sync/Evaluate oracle, decode cycle, Vision binding",
+    "gpu_masked_build_info": "bench exit0",
+    "git_diff_check": "exit0"
+  },
+  "preserved_failures": [
+    {
+      "stage": "first host-only CMake configuration",
+      "exit_code": 1,
+      "cause": "C17 row-reader flag requires selected Gufo source; host-only retry disabled the unrelated row reader",
+      "log": "evidence/ref-e-decode-cycle-host-configure.log"
+    }
+  ],
+  "limits": [
+    "No original-model decode or numerical parity; C17 fixture tests orchestration, not sampling/HIP leaves",
+    "No GPU run, device fault test or performance benchmark before E completion",
+    "Outer Model/Session, forward resource ownership, provider retirement and phase E remain open",
+    "Historical ~1570 PP build remains the final phase-E reference; intermediate builds are not comparison targets"
+  ]
+}

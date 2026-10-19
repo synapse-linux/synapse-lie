@@ -1,0 +1,253 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.refactor-qwen-matrix-runtime.v1",
+  "source_parent_commit": "f3df4d6d5914a71067849d377ff565f86c8d03b0",
+  "branch": "feature/core-owner-phase4-integration",
+  "status": "C17 matrix resource/cache and HC BK256 boundary qualified; full phase E remains incomplete, F deferred",
+  "roadmap_items": [
+    "0.1",
+    "0b.1",
+    "5a.2",
+    "6.2",
+    "7.1",
+    "7.2"
+  ],
+  "algorithms_changed": false,
+  "accepted_launch_geometry_changed": false,
+  "f32_prefill_attention": false,
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "source_owner": "Model-neutral C17 matrix storage/exact-shape AVL cache/checked close; C17 Qwen selection; private C++20 ROCm bridge and owned HIP HC BK256 body",
+  "transitional_owner": "Executor owns borrowed stream, GPU scratch/graphs and final legacy destructor policy; Gufo Model/Session/topology and remaining operators still delegated",
+  "contracts": [
+    "include/lie/status.h",
+    "include/lie/matrix_runtime.h",
+    "include/lie/qwen_blas.h",
+    "include/lie/hip_qwen_matrix.h"
+  ],
+  "caller_map": {
+    "Executor::Create": "lie_hip_qwen_matrix_open",
+    "Executor::Dense F32/F16/BF16": "lie_qwen_blas_plan_make + lie_matrix_runtime_execute",
+    "HcDownBk256F16Gemm": "lie_hip_qwen_hc_down_bk256_f16",
+    "Executor destructor": "lie_matrix_runtime_release_legacy (explicit open debt; checked root retirement not yet wired)"
+  },
+  "runtime_policy": {
+    "exact_shape_cache": true,
+    "buckets": false,
+    "eviction": false,
+    "timing_search": false,
+    "workspace": 0,
+    "candidates": 16,
+    "metadata_budget": 0,
+    "metadata_accounts_vendor_internal_allocations": false,
+    "creator_thread_only": true,
+    "reentry": false,
+    "new_gpu_sync": false,
+    "checked_close_retains_failures": true,
+    "legacy_final_model_root_release": true
+  },
+  "checks": [
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/host-build-r3/result.json",
+      "sha256": "3f3eef1c93c946bf4130b7b3784d44d209a6cd436caa813c5ba6c3f6eb21af13"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/host-tests-r2/result.json",
+      "sha256": "4225702a6b3f0111f738de72a330d9ad916210b1ccb7313ddb69da8f06175de2"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/asan-build-r2/result.json",
+      "sha256": "c4f850a7c982bfc81c5541a8b5c8eb50c63cd67d03904bf09477999d711ea59b"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/asan-tests/result.json",
+      "sha256": "279b2d4535e69534720fd84febee20c582e77acfa06f8e41ae8bc55fd206b082"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/fixture-configure/result.json",
+      "sha256": "c0274e64d4610de720ba735744b62d9746f8e7c7dda71ee7f4a15237ac515a12"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/fixture-build/result.json",
+      "sha256": "173f2d511a37bd4c1ead64207c0afc3e413b1839afd62d2eb37ccb5abe81d3f5"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/source-audit.json",
+      "sha256": "bd124e8c5e43f40fa6c10a9916b95567cb366f4a4ab1602e9677ace9ff6b2d6d"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/build-owner-audit.json",
+      "sha256": "14d2b441f50b2b613292ff7aa2d345f705db45ca7a983301427d4d7c3340f998"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/provider-build-supervisor/result.json",
+      "sha256": "b36288ffc5dfa67206366ebc7ec99418dcd3ffc9c81280d84bb2deb64dd52d12"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/product-configure/result.json",
+      "sha256": "c4df6c1b3417f8caf2bebca4398c896ff3c67ecd3191d7c274c9e9d04e6de54f"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/product-build/result.json",
+      "sha256": "bc0c036363e4cf5cd83694c0b93d3ca22a372359452bd29b0de2c98d46c401c8"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/sealed-binaries.json",
+      "sha256": "4e13f04d08085dbbaa877eb9364f89f6bb5e19b366ceab1675bd1bbc68b23431"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/linked-symbols.json",
+      "sha256": "e5d13ad31ee339c502d25f8ca8cc7c6ea2912fa20d9b8ab9f18bda9f2fef226e"
+    }
+  ],
+  "source_provenance": {
+    "path": "third_party/gufo/qwen-matrix-runtime-port.json",
+    "sha256": "7073863f327392602ee86e8d3b173d8bcedabc9410422cb78d0c8b2105a9245d"
+  },
+  "provider_receipt": {
+    "path": "build/refactor-e-provider-r8-20261016/BUILD-RECEIPT.json",
+    "sha256": "9453a3b4970545a351a41e549fa236cb956f4dc020483b324b78fcbd097fac00"
+  },
+  "synthetic": {
+    "passed": true,
+    "plan_sha256": "15beed6bdc28bd37f705d44727a0238eaf4eb495e17ce0f7fb6004713815c5d2",
+    "cases": 80,
+    "accepted_cases": 80,
+    "matched_refusals": 0,
+    "bit_reports": 120,
+    "bit_parity_for_accepted_cases": true,
+    "refused_cases_numerically_qualified": false,
+    "tail_guards": true,
+    "graph_cases": 40,
+    "compared_bytes": 155871096,
+    "variant_reports": {
+      "1": 18,
+      "2": 42,
+      "3": 42,
+      "4": 18
+    },
+    "model_inference": false,
+    "performance": false
+  },
+  "original_model": {
+    "passed": true,
+    "plan_sha256": "3aa0f311b4ba7782d816f55773c906c182a2a064f05c314bde1a45b469b1c43a",
+    "prompt_tokens": 31,
+    "output_tokens": 7,
+    "ids_finish_counts_retirement_match": true,
+    "static_plan_identical": true,
+    "reached_route_masks_identical": true,
+    "catalog_entries": 40,
+    "fingerprint": "13f672fdcf0eb62d",
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "scope": "Ordinary Dense catalog only; host calls are not GPU replay counts",
+    "c2_complete_ids_equal": true,
+    "c2_prompt_tokens": 30,
+    "c2_output_tokens": [
+      32,
+      32
+    ],
+    "reactive_peer_completed_while_output_borrowed": true,
+    "reactive_cancellation_retired": true,
+    "long_c1_prompt_tokens": 1025,
+    "long_c1_ids_finish_counts_equal": true,
+    "long_c1_quality_assessed": false,
+    "device_launch_trace_assessed": false
+  },
+  "windows": [
+    {
+      "label": "lie-refactor-matrix-runtime-gpu-20261016-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/gpu-r1/window-plan.json",
+        "sha256": "15beed6bdc28bd37f705d44727a0238eaf4eb495e17ce0f7fb6004713815c5d2"
+      },
+      "strong_sha256": "9eebdbc88e7940fb974acd6b44444c1eef4a61b48d1418c91cc8619181331e40",
+      "release_sha256": "af1cfff0775316ba26aae666bad1a16fb2e11125ad4d12a756e267412c1e9ab3",
+      "external": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/gpu-r1/external-check.json",
+        "sha256": "48eb252f287597ae0b3b862f3203a937d4be008c3142aee7370da90b75b579d4"
+      },
+      "collection": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/gpu-r1/collection.json",
+        "sha256": "6cf5e9f3841a8cd785c60c17e17407752098906da2448743bf275b4a32d72462"
+      },
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/gpu-r1/collected/independent-review.json",
+        "sha256": "acf7b8ac67e070fc3b98c3afb461389c0ab4334e4acb06d197b3a356000f2e17"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/gpu-r1/local-review-replay.json",
+        "sha256": "9b47b7ad9425e8c31fd2905c08cb7da06b269af7257c8c6763a2cdf03820c464"
+      },
+      "workload_accepted": true,
+      "future_grant": false
+    },
+    {
+      "label": "lie-refactor-client-parity-e-matrix-runtime-20261016-r1",
+      "plan": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/model-r1/window-plan.json",
+        "sha256": "3aa0f311b4ba7782d816f55773c906c182a2a064f05c314bde1a45b469b1c43a"
+      },
+      "strong_sha256": "17a410fbff6655612444664af713455e9b13cece58c0d6753a5d8fa3bcbb2282",
+      "release_sha256": "58a7086aac9b25103631dd4eea83f5698675258739893f94894e6ebe93ca817c",
+      "external": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/model-r1/external-check.json",
+        "sha256": "19792f8cd33c9ed56c74ad8a22d675588ad3ab350537f5184a95b20c23354d72"
+      },
+      "collection": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/model-r1/collection.json",
+        "sha256": "7638b99b0612a44014fafec2096b53675ebdb57528bcdfbe3df3be12ad052975"
+      },
+      "independent_review": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/model-r1/collected/independent-review.json",
+        "sha256": "bcd48b676191d3d55e1b215f47645e4dd3538729b3300e2ef74c9c8846bcfdb9"
+      },
+      "local_replay": {
+        "path": "evidence/refactor-phase-e-matrix-runtime-20261016/model-r1/local-review-replay.json",
+        "sha256": "8d402b4339932debab23e8cc937bc0a2b95a4bb3c67d0cdc5ca9f9da3e2b9e08"
+      },
+      "workload_accepted": true,
+      "future_grant": false
+    }
+  ],
+  "failures_preserved": [
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/host-build/result.json",
+      "actual_exit_code": 1,
+      "cause": "Werror misleading indentation in new C helper; braces/newline corrected, host-build-r2/r3 pass"
+    },
+    {
+      "path": "evidence/refactor-phase-e-matrix-runtime-20261016/source-audit-attempt1.json",
+      "actual_exit_code": 1,
+      "cause": "Audit-only Python set expression SyntaxError; corrected audit passes, no production mutation"
+    }
+  ],
+  "sanitizer_scope": "ASan/UBSan CPU cache/lifetimes/contracts; detect_leaks=0 under ptrace, no LSan claim",
+  "protected_pending_paths_unchanged": 68,
+  "performance_assessed": false,
+  "model_quality_assessed": false,
+  "phase_e_complete": false,
+  "phase_f_deferred": true,
+  "develop_merge": false,
+  "future_grant": false,
+  "remaining_ledger_ids": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "limits": [
+    "C17 checked close fault injection is CPU fake resources, not GPU fault qualification",
+    "Legacy final Executor release still drops host storage after vendor failure; final model-root ownership remains open",
+    "No historical causal claim about ignored close errors (N2)",
+    "Finite zero/random component operands only; no new nonfinite guarantee",
+    "Original C1/C2/reactive witnesses do not qualify MTP/vision/task quality/long context or throughput",
+    "Ordinary Dense host observations are not device trace/replay counts",
+    "Unchanged authoritative Q2 2K/4K/6K/8K performance guard remains at completed delivery/phase boundary"
+  ]
+}

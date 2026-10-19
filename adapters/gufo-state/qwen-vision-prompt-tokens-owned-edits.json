@@ -1,0 +1,63 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 owns physical Qwen Vision token stream for text and images; optimized provider borrows immutable span",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "  std::vector<tokenization::TokenId> tokens;",
+      "new": "  std::span<const tokenization::TokenId> tokens;  ///< borrowed from C17 request scope"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  Prompt prompt;\n  const auto append =",
+      "new": "  Prompt prompt;\n  lie_error identity_error{};\n  lie_qwen_vision_prompt_scope* opened = nullptr;\n  CheckIdentity(lie_qwen_vision_prompt_scope_open(&opened, &identity_error),\n                identity_error);\n  prompt.scope.reset(opened);\n  const auto append ="
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "    prompt.tokens.insert(prompt.tokens.end(), tokens.begin(), tokens.end());",
+      "new": "    CheckIdentity(lie_qwen_vision_prompt_scope_add_tokens(prompt.scope.get(),\n        tokens.data(), tokens.size(), &identity_error), identity_error);"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  lie_error identity_error{};\n  lie_qwen_vision_identity* identity_raw = nullptr;",
+      "new": "  lie_qwen_vision_identity* identity_raw = nullptr;"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      if (!prompt.scope) {\n        lie_qwen_vision_prompt_scope* opened = nullptr;\n        CheckIdentity(lie_qwen_vision_prompt_scope_open(&opened, &identity_error),\n                      identity_error);\n        prompt.scope.reset(opened);\n      }\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      prompt.tokens.insert(prompt.tokens.end(), count, kImageToken);",
+      "new": "      CheckIdentity(lie_qwen_vision_prompt_scope_repeat_token(\n          prompt.scope.get(), kImageToken, count, &identity_error),\n          identity_error);"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  append(rendered.substr(text_offset, text_bytes));\n  const auto suffix = encode(",
+      "new": "  append(rendered.substr(text_offset, text_bytes));\n  const std::uint32_t* owned_tokens = nullptr;\n  std::size_t owned_count = 0;\n  CheckIdentity(lie_qwen_vision_prompt_scope_tokens(prompt.scope.get(),\n      &owned_tokens, &owned_count, &identity_error), identity_error);\n  prompt.tokens = {owned_tokens, owned_count};\n  const auto suffix = encode("
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  if (!prompt.images.empty()) {\n    std::array<std::uint8_t, 32> digest{};\n    CheckIdentity(lie_qwen_vision_identity_digest(identity.get(),\n        digest.data(), &identity_error), identity_error);\n    CheckIdentity(lie_qwen_vision_prompt_scope_complete(prompt.scope.get(),\n        digest.data(), &identity_error), identity_error);\n  }",
+      "new": "  std::array<std::uint8_t, 32> digest{};\n  if (!prompt.images.empty())\n    CheckIdentity(lie_qwen_vision_identity_digest(identity.get(),\n        digest.data(), &identity_error), identity_error);\n  CheckIdentity(lie_qwen_vision_prompt_scope_complete(prompt.scope.get(),\n      prompt.images.empty() ? nullptr : digest.data(), &identity_error),\n      identity_error);"
+    },
+    {
+      "path": "src/cli/serve/inference_backend.cpp",
+      "old": "    return {std::move(prompt->tokens), {}, cache_prefix};",
+      "new": "    return {std::vector<tokenization::TokenId>(prompt->tokens.begin(),\n                                                prompt->tokens.end()),\n            {}, cache_prefix};"
+    },
+    {
+      "path": "src/cli/serve/inference_backend.cpp",
+      "old": "  return {prompt->tokens, std::move(context), cache_prefix};",
+      "new": "  return {std::vector<tokenization::TokenId>(prompt->tokens.begin(),\n                                              prompt->tokens.end()),\n          std::move(context), cache_prefix};"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "void CheckIdentity(lie_status status, const lie_error& error) {\n  if (status != LIE_OK) throw std::runtime_error(error.message);\n}",
+      "new": "void CheckIdentity(lie_status status, const lie_error& error) {\n  if (status == LIE_RESOURCE_LIMIT) throw std::bad_alloc();\n  if (status != LIE_OK) throw std::runtime_error(error.message);\n}"
+    }
+  ]
+}

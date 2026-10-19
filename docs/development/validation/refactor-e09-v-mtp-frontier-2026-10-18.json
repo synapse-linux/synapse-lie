@@ -1,0 +1,63 @@
+{
+  "scope": "E09.V original Qwen Q2 integrated-MTP same-prefix numerical diagnostic",
+  "date": "2026-10-18",
+  "model": "original Qwen3.8-Flash-Next Q2 GGUF with embedded layer-48 MTP predictor",
+  "geometry": "C1, 2048 physical input IDs, MTP depth 1, 16 output tokens",
+  "admission": "Owner-waived original five-FD locks and GLM peer gate under docs/COORDINATION.md; each window used fresh boot, registry, KFD, model-metadata, CPU, memory and thermal checks before staging. No original FD was acquired.",
+  "reference_source": {
+    "location": ".157:/home/paperboy/ds4-launcher/llm/antirez-main",
+    "branch": "main",
+    "commit": "0aaea5a238fb41a35106a551e73c8409dfb751ac",
+    "ds4_c_sha256": "8f546837c0032a24b381052253244a34e10b7eea2647e97862cb4967b8604b89",
+    "license": "MIT",
+    "source_copied": false
+  },
+  "windows": [
+    {
+      "id": "r10",
+      "plan_sha256": "7839e557ac0ff671b8689a5b0496e602818999aae60df07c538b5b4ebfaed877",
+      "result": "Host Session snapshot refused an unsynced context after PrepareDecode; workload exit 1 before output comparison.",
+      "verified_artifacts": 16,
+      "strong_closure_sha256": "a63c60a57f7417e672eac4c31873ea2788a7ca2af16a07617896819e50166f4f",
+      "release_sha256": "356607def9125591f8b1df5c45eb3cc244626fedc5ca0616b4fafe589736567f"
+    },
+    {
+      "id": "r11",
+      "plan_sha256": "f12f5cc30092f9be74a8f86e5754740d1d820c4b2f3f67afd7d41c77a9840c82",
+      "result": "Scalar row 0 and two-row verifier row 0 use the same prefix but have different logits; first top-token mismatch at position 2053, scalar 632 and verifier 11.",
+      "verified_artifacts": 21,
+      "strong_closure_sha256": "cc6ce0ebf782f492617dea34250172baf36254879199ed68da8451945d3fa3f1",
+      "release_sha256": "e98431e31b9effec8d4b185279efafaaadfd4451ceca1324360029fe71a16c1d"
+    },
+    {
+      "id": "r12",
+      "plan_sha256": "830cba2a014e1bfa10fb39b8bddc49b1c56cbcf4722b42291652ccdd6f01726a",
+      "result": "Scalar decode after device snapshot/restore reproduces scalar logits exactly in all 11 measured cycles; batched verifier still differs.",
+      "replay_max_abs_logit_difference": 0,
+      "verified_artifacts": 21,
+      "strong_closure_sha256": "25df23190db3b897ea23fb0aab761cf024126e67b89f3e154b53123bcd7cd330",
+      "release_sha256": "0b7dc47bbe61c4fdc48cf6f56c11c13a6733ce0694b50b9ad575c038882f23da"
+    },
+    {
+      "id": "r13",
+      "plan_sha256": "61ca530d24d90ac88aaa0bb6855b0ad3416a9f012d575952f990ac5a9d674021",
+      "result": "After accepted draft token 192537 at position 2059, sequential scalar row 1 selects 26 and batched verifier row 1 selects 185527. These are the first different AR/MTP output tokens at output index 13.",
+      "first_row0_top_mismatch": {"position": 2053, "scalar_token": 632, "verifier_token": 11},
+      "decisive_row1_top_mismatch": {"position": 2059, "scalar_token": 26, "verifier_token": 185527, "row1_max_abs_logit_difference": 1.47807527},
+      "replay_max_abs_logit_difference": 0,
+      "measured_cycles": 11,
+      "verified_artifacts": 21,
+      "archive_sha256": "9075b5cc15b129fadbdc534a673373d5d3be7c402c9b5898c96b32bf4ad0b680",
+      "strong_closure_sha256": "41c4e65922b667d2f5edaffbc69d499fb2d66cd6a5e79ab99db4de511d857b6e",
+      "release_sha256": "52927f33b583f5fe1d699ade2e690ff003c71f734c1265350d3dede811c30f83"
+    }
+  ],
+  "external_checks": "Each window recorded a registry release and passed its post-release check with two empty owned/KFD scans and unchanged model metadata. The five original FD locks were owner-waived and were not acquired or released.",
+  "temporary_instrumentation_removed": true,
+  "restored_bench_sha256": "dbdbf84dc34e8126ec5df0ccf953f1f85a8a764c61cb03d7b5d59c2e791f7c0b",
+  "diagnostic_review_passed": true,
+  "strict_ar_mtp_parity": false,
+  "performance_assessed": false,
+  "gpu_qualified": false,
+  "next_gate": "Implement and compare an exact target verification route against the scalar same-prefix logits, including rejected-draft continuation, before any MTP speed or quality promotion."
+}

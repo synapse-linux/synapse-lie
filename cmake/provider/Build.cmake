@@ -202,6 +202,18 @@ foreach(name IN ITEMS src/dry.c include/lie/dry.h src/penalties.c include/lie/pe
   file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
   string(JSON owned_sampling SET "${owned_sampling}" "${name}" "\"${hash}\"")
 endforeach()
+foreach(name IN ITEMS src/request_sampler.c include/lie/request_sampler.h
+    adapters/gufo_request_sampler.hpp adapters/gufo-state/request-sampler-edits.json
+    adapters/gufo-state/qwen-sample-cycle-owned-edits.json
+    adapters/gufo-state/qwen-compact-cycle-owned-edits.json
+    adapters/gufo-state/qwen-distribution-cycle-owned-edits.json
+    adapters/gufo-state/qwen-draft-cycle-owned-edits.json
+    adapters/gufo-state/qwen-mtp-entry-owned-edits.json
+    adapters/gufo-state/qwen-selected-sampler-owned-edits.json
+    adapters/gufo_selected_request_sampler.hpp)
+  file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+  string(JSON owned_sampling SET "${owned_sampling}" "${name}" "\"${hash}\"")
+endforeach()
 string(JSON receipt SET "${receipt}" owned_sampling_files "${owned_sampling}")
 if(LIE_VISION_WEIGHT_DECODE)
   string(JSON receipt SET "${receipt}" vision_weight_decode true)
@@ -219,6 +231,12 @@ foreach(name IN ITEMS include/lie/row_stage.h src/row_stage.c include/lie/prefil
   string(JSON owned_rows SET "${owned_rows}" "${name}" "\"${hash}\"")
 endforeach()
 string(JSON receipt SET "${receipt}" owned_row_reader_files "${owned_rows}")
+set(owned_resource_slot "{}")
+foreach(name IN ITEMS include/lie/resource_slot.h src/resource_slot.c cmake/resource-slot.cmake)
+  file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+  string(JSON owned_resource_slot SET "${owned_resource_slot}" "${name}" "\"${hash}\"")
+endforeach()
+string(JSON receipt SET "${receipt}" owned_resource_slot_files "${owned_resource_slot}")
 set(owned_weights "{}")
 foreach(name IN ITEMS src/weight_decode.c include/lie/weight_decode.h)
   file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
@@ -263,8 +281,9 @@ if(q2_optimized)
 else()
   string(JSON receipt SET "${receipt}" qwen_q2_optimized false)
 endif()
+include("${LIE_SOURCE_ROOT}/cmake/qwen-matrix.cmake")
 set(owned_dispatch "{}")
-foreach(name IN ITEMS src/dispatch.c include/lie/dispatch.h)
+foreach(name IN LISTS LIE_QWEN_DISPATCH_RECEIPT_FILES)
   file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
   string(JSON owned_dispatch SET "${owned_dispatch}" "${name}" "\"${hash}\"")
 endforeach()

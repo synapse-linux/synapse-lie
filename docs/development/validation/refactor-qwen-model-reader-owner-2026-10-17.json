@@ -1,0 +1,35 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected Qwen Model trunk and optional predictor GGUF reader ownership",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": {
+    "path": "adapters/gufo-state/qwen-model-reader-owned-edits.json",
+    "sha256": "cde9083c65dd51d8cbef15d6d1a683efa7945d074cd7bfcf19fa59632d059a0c"
+  },
+  "provider": {
+    "label": "ref-e-model-reader-r139-20261017",
+    "evidence": "evidence/ref-e-model-reader-r139-20261017/result.json",
+    "result": "LIBRARIES_BUILT_NOT_EXECUTED_NOT_INFERENCE_QUALIFIED",
+    "selected_engine_sha256": "fb213592fd4c0dced3b3917b8e83fdbdffdfbcbdd56fe37a3cc93d1b893d374d",
+    "reader_facade_sha256": "b4aac1930bc7f773053239e4db9104bffad2104435df53e3d78fb11f96a3275b"
+  },
+  "linked_product": {
+    "build": "build/ref-e-model-reader-product-r119-20261017",
+    "bench_sha256": "c90ec36f560f85ba7fa8e1bf5cf8ad63f232e36193e5e605771e86fa07b076ad",
+    "server_sha256": "45bfa64cc78d7dbb182c77f4b673a10e1f2868aa0d473fd188f2121def3743b1"
+  },
+  "checks": [
+    "host extracted construction and published-root fixtures passed",
+    "ASan/UBSan host fixtures passed with leak detection disabled because LeakSanitizer cannot run under ptrace in this environment",
+    "optional predictor and partial reader close/retry fixture passed",
+    "five focused product CTest cases passed after building all named test executables",
+    "GPU-masked bench and server --build-info exited 0"
+  ],
+  "failed_check_preserved": "The first focused CTest invocation included two unbuilt test executables and exited 8; both targets were built, then all five tests passed.",
+  "limits": [
+    "No GPU inference or original-model numerical test ran.",
+    "No historical performance benchmark ran; Phase E remains open.",
+    "The outer provider Model and Session, weights, tokenizer, n-gram, Vision and remaining numerical ownership are not retired."
+  ]
+}

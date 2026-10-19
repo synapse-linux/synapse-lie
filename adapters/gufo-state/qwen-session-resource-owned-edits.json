@@ -1,0 +1,43 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 owns selected Qwen native ROCm session object; C++ borrows typed view for unchanged numerical calls",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include \"lie/session_storage.hpp\"",
+      "new": "#include \"lie/session_storage.hpp\"\n#include \"lie/resource_slot.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "class Session final {",
+      "new": "// Borrowed typed view. The C17 slot alone owns the native object.\nstruct BorrowedDeviceSession {\n  rocm::Session* value{};\n  explicit operator bool() const noexcept { return value != nullptr; }\n  rocm::Session* get() const noexcept { return value; }\n  rocm::Session* operator->() const noexcept { return value; }\n  rocm::Session& operator*() const noexcept { return *value; }\n  void reset() noexcept { value = nullptr; }\n};\n\nclass Session final {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  Session(std::shared_ptr<Model> model, std::unique_ptr<rocm::Session> session);",
+      "new": "  Session(std::shared_ptr<Model> model, std::unique_ptr<rocm::Session> session);\n  bool LieAdoptNative(std::unique_ptr<rocm::Session>, std::string* error_msg);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  lie_release_plan lie_release_{};\n  std::shared_ptr<Model> model_;\n  std::unique_ptr<rocm::Session> session_;",
+      "new": "  lie_release_plan lie_release_{};\n  std::shared_ptr<Model> model_;\n  lie_resource_slot native_session_owner_{};\n  BorrowedDeviceSession session_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "#include <chrono>",
+      "new": "#include <chrono>\n#include <cstdlib>"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if(!executor_->LieCreateSession(mode,max_context,&(*retained)->session_,error_msg)) {\n    (*retained)->lie_host_.valid=false;return false;\n  }\n  return true;",
+      "new": "  std::unique_ptr<rocm::Session> native;\n  bool created=false;\n  try {\n    created=executor_->LieCreateSession(mode,max_context,&native,error_msg);\n  } catch(...) {\n    // A throwing GPU constructor can still publish a partially live session.\n    // Retain it in the parent before the caller handles the original error.\n    if(!(*retained)->LieAdoptNative(std::move(native),error_msg))std::abort();\n    (*retained)->lie_host_.valid=false;\n    throw;\n  }\n  if(!(*retained)->LieAdoptNative(std::move(native),error_msg)) {\n    (*retained)->lie_host_.valid=false;return false;\n  }\n  if(!created) {\n    (*retained)->lie_host_.valid=false;return false;\n  }\n  return true;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Session::Session(std::shared_ptr<Model> model,\n                 std::unique_ptr<rocm::Session> session)\n    : model_(std::move(model)),\n      session_(std::move(session)) {\n  lie_qwen_mtp_length_init(&draft_length_,model_->options_.max_draft_tokens,\n                           model_->DecodeConcurrency());\n  static const lie_release_step steps[]={\n    +[](void* object,lie_error* error)->lie_status {\n      auto* s=static_cast<Session*>(object);\n      s->lie_host_.valid=false;\n      return lie::release::Step([&](std::string* detail) {\n        if(s->session_&&!s->session_->LieCloseResources(detail))return false;\n        s->session_.reset();return true;\n      },error);\n    }\n  };\n  lie::release::Init(&lie_release_,steps,std::size(steps),this);\n  logits_.resize(model_->VocabSize());\n}\n\nbool Session::LieClose(std::string* error) {\n  return lie::release::Run(&lie_release_,error);\n}\n\nSession::~Session() = default;",
+      "new": "static lie_status CloseNativeSession(void* object,void*,lie_error* error) {\n  return lie::release::Step([&](std::string* detail) {\n    return static_cast<rocm::Session*>(object)->LieCloseResources(detail);\n  },error);\n}\nstatic void DestroyNativeSession(void* object,void*) {\n  delete static_cast<rocm::Session*>(object);\n}\n\nSession::Session(std::shared_ptr<Model> model,\n                 std::unique_ptr<rocm::Session> session)\n    : model_(std::move(model)) {\n  lie_qwen_mtp_length_init(&draft_length_,model_->options_.max_draft_tokens,\n                           model_->DecodeConcurrency());\n  static const lie_release_step steps[]={\n    +[](void* object,lie_error* error)->lie_status {\n      auto* s=static_cast<Session*>(object);\n      s->lie_host_.valid=false;\n      const auto status=lie_resource_slot_release(&s->native_session_owner_,error);\n      if(status==LIE_OK)s->session_.reset();\n      return status;\n    }\n  };\n  lie::release::Init(&lie_release_,steps,std::size(steps),this);\n  logits_.resize(model_->VocabSize());\n  lie_error resource_error{};\n  if(lie_resource_slot_init(&native_session_owner_,CloseNativeSession,\n          DestroyNativeSession,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);\n  if(!LieAdoptNative(std::move(session),nullptr))\n    throw std::logic_error(\"native session ownership failed\");\n}\n\nbool Session::LieAdoptNative(std::unique_ptr<rocm::Session> native,\n                             std::string* error_msg) {\n  if(!native)return true;\n  lie_error resource_error{};\n  if(lie_resource_slot_adopt(&native_session_owner_,native.get(),\n          &resource_error)!=LIE_OK) {\n    AssignError(error_msg,resource_error.message);\n    // An invariant failure must not destruct a possibly live GPU object.\n    std::abort();\n  }\n  session_.value=native.release();\n  return true;\n}\n\nbool Session::LieClose(std::string* error) {\n  return lie::release::Run(&lie_release_,error);\n}\n\nSession::~Session() {\n  if(session_) {\n    lie_error resource_error{};\n    if(lie_resource_slot_release(&native_session_owner_,&resource_error)!=LIE_OK)\n      std::abort();\n    session_.reset();\n  }\n}"
+    }
+  ]
+}

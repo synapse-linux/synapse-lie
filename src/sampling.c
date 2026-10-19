@@ -7,6 +7,71 @@
 #include <stdbool.h>
 #include <string.h>
 
+void lie_sampling_policy_init(lie_sampling_policy *policy) {
+  if (!policy) return;
+  *policy = (lie_sampling_policy){.top_p = 1.0f, .seed = -1,
+                                  .repeat_penalty = 1.0f,
+                                  .repeat_last_n = 64};
+}
+lie_sampling_policy_status lie_sampling_policy_validate(const lie_sampling_policy *p) {
+  if (!p) return LIE_SAMPLING_POLICY_TEMPERATURE;
+  if (!isfinite(p->temperature) || p->temperature < 0)
+    return LIE_SAMPLING_POLICY_TEMPERATURE;
+  if (p->top_k < 0) return LIE_SAMPLING_POLICY_TOP_K;
+  if (!isfinite(p->top_p) || p->top_p < 0 || p->top_p > 1)
+    return LIE_SAMPLING_POLICY_TOP_P;
+  if (!isfinite(p->min_p) || p->min_p < 0 || p->min_p > 1)
+    return LIE_SAMPLING_POLICY_MIN_P;
+  if (p->seed < -1) return LIE_SAMPLING_POLICY_SEED;
+  if (!isfinite(p->repeat_penalty) || p->repeat_penalty <= 0)
+    return LIE_SAMPLING_POLICY_REPEAT;
+  if (!isfinite(p->frequency_penalty))
+    return LIE_SAMPLING_POLICY_FREQUENCY;
+  if (!isfinite(p->presence_penalty))
+    return LIE_SAMPLING_POLICY_PRESENCE;
+  return LIE_SAMPLING_POLICY_OK;
+}
+bool lie_sampling_policy_penalties_enabled(const lie_sampling_policy *p,
+                                           bool has_dry, bool has_bias) {
+  return p && (has_dry || has_bias || p->repeat_penalty != 1.0f ||
+               p->frequency_penalty != 0.0f || p->presence_penalty != 0.0f);
+}
+bool lie_sampling_policy_uses_random(const lie_sampling_policy *p) {
+  return p && p->temperature > 0.0f && (p->top_k != 1 || p->min_keep > 1);
+}
+bool lie_sampling_policy_unmodified_argmax(const lie_sampling_policy *p,
+                                            bool has_constraint,
+                                            bool has_dry, bool has_bias) {
+  return p && !has_constraint && p->temperature == 0.0f &&
+         !lie_sampling_policy_penalties_enabled(p, has_dry, has_bias);
+}
+
+void lie_sampling_draw_init(lie_sampling_draw_state *state, uint64_t seed) {
+  if (state) *state = (lie_sampling_draw_state){.rng = seed};
+}
+void lie_sampling_draw_copy(lie_sampling_draw_state *target,
+                            const lie_sampling_draw_state *source) {
+  if (target && source) *target = *source;
+}
+void lie_sampling_draw_set_rng(lie_sampling_draw_state *state, uint64_t seed) {
+  lie_sampling_draw_init(state, seed);
+}
+void lie_sampling_draw_clear_pending(lie_sampling_draw_state *state) {
+  if (state) state->has_pending = false;
+}
+bool lie_sampling_draw_defer(lie_sampling_draw_state *state, uint32_t token) {
+  if (!state || state->has_pending) return false;
+  state->pending = token;
+  state->has_pending = true;
+  return true;
+}
+bool lie_sampling_draw_peek(const lie_sampling_draw_state *state,
+                            uint32_t *token) {
+  if (!state || !token || !state->has_pending) return false;
+  *token = state->pending;
+  return true;
+}
+
 void lie_sampling_options_init(lie_sampling_options *o) {
   if (!o) return;
   memset(o, 0, sizeof(*o));

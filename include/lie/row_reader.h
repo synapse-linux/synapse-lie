@@ -89,9 +89,19 @@ uint32_t lie_row_reader_capacity(const lie_row_reader *);
 bool lie_row_reader_admits(const lie_row_reader *, size_t rows);
 lie_row_status lie_row_reader_drain(lie_row_reader *);
 lie_row_status lie_row_reader_describe(lie_row_reader *, lie_row_reader_info *);
+/* Exclusive retirement; no concurrent API callers. Cancels queued work and
+ * joins issued reads before releasing their borrowed output. Failure retains
+ * *reader and all storage needed by unjoined readers. An explicit retry resumes
+ * after completed joins/releases, without replaying I/O. io_errno receives the
+ * failed pthread return code or descriptor errno. Linux descriptor numbers are
+ * not retried after close error because they may already have been reused.
+ * A create failure may return a partial reader when its cleanup also fails.
+ * Close it before releasing backing bytes. NULL owners close successfully. */
+lie_row_status lie_row_reader_close(lie_row_reader **reader, int *io_errno);
 /* No concurrent API callers on destroy. Cancels queued reads, joins only its
  * own pool, then retires buffers/cache/fd. Output borrows survive until return;
- * a kernel read already in progress can delay destruction. */
+ * a kernel read already in progress can delay destruction. Legacy void wrapper
+ * aborts on retirement error; selected owned callers use checked close. */
 void lie_row_reader_destroy(lie_row_reader *);
 #ifdef __cplusplus
 }

@@ -5,7 +5,7 @@
 #define LIE_GUFO_PREPARATION_HPP
 #if defined(LIE_GUFO_STATE_ACCESS) && defined(LIE_DS4_RUNTIME_CACHE) && LIE_C17_ROW_READER
 static lie_status preparation_status(Runtime &r, lie_status rc) noexcept {
-    if (rc == LIE_BACKEND_FAILED) r.failed = true;
+    if (rc == LIE_BACKEND_FAILED) set_root_failed(&r, true);
     return rc;
 }
 static lie_status preparation_sequence(lie_sequence *s, lie_error *e) noexcept {
@@ -52,7 +52,7 @@ static lie_status submit_preparation(lie_sequence *s, const int32_t *prefix, siz
     auto prior = s->session->Tokens();
     auto view = frontier(s);
     rc = lie_sequence_check_prefill(&view, prior.data(), prior.size(), prefix, n,
-        s->prefill_chunk ? s->prefill_chunk : s->runtime->chunk, e);
+        lie_sequence_control_chunk(&s->control, s->runtime->chunk), e);
     if (rc != LIE_OK) return rc;
     if (n == prior.size()) return error(e, LIE_INVALID, "empty prepared prefill chunk");
     rc = preparation_sequence(s, e); if (rc != LIE_OK) return rc;

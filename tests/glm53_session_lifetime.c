@@ -6,6 +6,21 @@
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <errno.h>
+#ifndef GLM_BATCH_RECORD
+static unsigned mapping_close_fault, mapping_fd_fault;
+int __real_munmap(void *,size_t);
+int __wrap_munmap(void *p,size_t bytes) {
+    if(mapping_close_fault){--mapping_close_fault;errno=EBUSY;return -1;}
+    return __real_munmap(p,bytes);
+}
+int __real_close(int);
+int __wrap_close(int fd) {
+    int rc=__real_close(fd);
+    if(mapping_fd_fault){--mapping_fd_fault;errno=EIO;return -1;}
+    return rc;
+}
+#endif
 #ifndef LIE_GLM53_GPU_SCOPES
 #define LIE_GLM53_GPU_SCOPES 0
 #endif
@@ -14,6 +29,7 @@
 #endif
 static unsigned checks,numeric_calls,live_handles,allocations,fail_after;
 static int mode;
+static unsigned close_failures;
 static unsigned scope_begins,scope_ends,scope_active;
 struct lie_glm53_gpu_buffer {
     struct lie_glm53_gpu_buffer *next;
@@ -39,6 +55,7 @@ lie_status lie_glm53_gpu_open(lie_glm53_gpu **out,lie_error *e) {
 }
 lie_status lie_glm53_gpu_close(lie_glm53_gpu **out,lie_error *e) {
     if(!out || !*out)return LIE_OK;
+    if(close_failures){--close_failures;if(e)snprintf(e->message,sizeof(e->message),"GPU close fault");return LIE_BACKEND_FAILED;}
 #ifdef GLM_BATCH_RECORD
     CHECK(!(*out)->routes_buffer);
     if(fixture_gpu==*out)fixture_gpu=NULL;
@@ -231,7 +248,27 @@ int main(int argc,char **argv) {
         CHECK(lie_glm53_session_open_mtp(m,256,&s,&e)==LIE_RESOURCE_LIMIT && !s);
         CHECK(!live_handles && numeric_calls==1);
     }
+    fail_after=0;allocations=0;
+    CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_OK && s);
+    lie_glm53_session *retained=s;unsigned retained_handles=live_handles;
+    close_failures=1;
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_BACKEND_FAILED && s==retained);
+    CHECK(live_handles==retained_handles);
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);
+    allocations=0;fail_after=100;close_failures=1;
+    CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_BACKEND_FAILED && s && live_handles);
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);
     fail_after=0;
-    CHECK(lie_glm53_weight(m,0,LIE_GLM53_KDA_Q));lie_glm53_model_close(&m);
+#ifndef GLM_BATCH_RECORD
+    allocations=0;fail_after=0;mode=0;
+    CHECK(lie_glm53_session_open(m,256,&s,&e)==LIE_OK && s);
+    retained=s;mapping_close_fault=1;
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_BACKEND_FAILED && s==retained && !live_handles);
+    CHECK(lie_glm53_session_close(&s,&e)==LIE_OK && !s && !live_handles);
+    mapping_fd_fault=1;
+    CHECK(lie_glm53_model_close_checked(&m,&e)==LIE_BACKEND_FAILED && m);
+#endif
+    CHECK(lie_glm53_weight(m,0,LIE_GLM53_KDA_Q));
+    CHECK(lie_glm53_model_close_checked(&m,&e)==LIE_OK && !m);
     printf("CPU GLM session lifetime fixture: %u checks pass; no numerical forward or GPU access\n",checks);return 0;
 }

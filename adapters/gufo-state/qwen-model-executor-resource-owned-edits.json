@@ -1,0 +1,48 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 owns selected Qwen ROCm Executor close/destroy; C++ methods borrow a typed numerical view",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "class Model final : public std::enable_shared_from_this<Model> {",
+      "new": "// Numerical methods borrow an Executor whose lifetime belongs to C17.\nstruct BorrowedExecutor {\n  rocm::Executor* value{};\n  explicit operator bool() const noexcept { return value != nullptr; }\n  rocm::Executor* get() const noexcept { return value; }\n  rocm::Executor* operator->() const noexcept { return value; }\n  rocm::Executor& operator*() const noexcept { return *value; }\n  void reset() noexcept { value = nullptr; }\n};\n\nclass Model final : public std::enable_shared_from_this<Model> {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>, std::string* error_msg);",
+      "new": "  bool LieAdoptDevice(std::unique_ptr<rocm::DeviceModel>, std::string* error_msg);\n  bool LieAdoptExecutor(std::unique_ptr<rocm::Executor>, std::string* error_msg);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  std::unique_ptr<rocm::Executor> executor_;",
+      "new": "  lie_resource_slot executor_owner_{};\n  BorrowedExecutor executor_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Model::Model() {",
+      "new": "static lie_status CloseExecutor(void* object,void*,lie_error* error) {\n  return lie::release::Step([&](std::string* detail) {\n    return static_cast<rocm::Executor*>(object)->LieCloseResources(detail);\n  },error);\n}\nstatic void DestroyExecutor(void* object,void*) {\n  delete static_cast<rocm::Executor*>(object);\n}\n\nModel::Model() {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      return lie::release::Step([&](std::string* detail) {\n        if(m->executor_&&!m->executor_->LieCloseResources(detail))return false;\n        m->executor_.reset();return true;\n      },error);",
+      "new": "      const auto status=lie_resource_slot_release(&m->executor_owner_,error);\n      if(status==LIE_OK)m->executor_.reset();\n      return status;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if(lie_resource_slot_init(&device_owner_,CloseDeviceModel,\n          DestroyDeviceModel,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);",
+      "new": "  if(lie_resource_slot_init(&device_owner_,CloseDeviceModel,\n          DestroyDeviceModel,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);\n  if(lie_resource_slot_init(&executor_owner_,CloseExecutor,\n          DestroyExecutor,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "void Model::LieBindAttentionDispatch(lie_attention_dispatch_counter* observer) noexcept {",
+      "new": "bool Model::LieAdoptExecutor(std::unique_ptr<rocm::Executor> native,\n                             std::string* error_msg) {\n  if(!native)return true;\n  lie_error resource_error{};\n  if(lie_resource_slot_adopt(&executor_owner_,native.get(),&resource_error)!=LIE_OK) {\n    AssignError(error_msg,resource_error.message);\n    // Do not destruct partially live graph/stream resources on invariant failure.\n    std::abort();\n  }\n  executor_.value=native.release();\n  return true;\n}\n\nvoid Model::LieBindAttentionDispatch(lie_attention_dispatch_counter* observer) noexcept {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        return rocm::Executor::LieCreate(*m->device_,m->ngram_.get(),exec,\n                                         &m->executor_,error_msg)\n            ? LIE_OK:LIE_BACKEND_FAILED;",
+      "new": "        std::unique_ptr<rocm::Executor> native;\n        bool created=false;\n        try {\n          created=rocm::Executor::LieCreate(*m->device_,m->ngram_.get(),exec,\n                                             &native,error_msg);\n        } catch(...) {\n          // LieCreate can publish an executor before a graph/stream fault.\n          m->LieAdoptExecutor(std::move(native),error_msg);\n          throw;\n        }\n        m->LieAdoptExecutor(std::move(native),error_msg);\n        return created ? LIE_OK:LIE_BACKEND_FAILED;"
+    }
+  ]
+}

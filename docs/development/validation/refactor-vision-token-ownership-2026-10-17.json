@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-17",
+  "evidence_limits": [
+    "No original-model Vision inference, GPU fault, memory-fit or performance result",
+    "Standalone provider CLI compatibility recipe was not linked because provider tools are disabled; LIE bench/server are linked",
+    "C17 request still does not own all grid/RoPE and model/session state; phase E remains open",
+    "Historical approximately 1570 PP comparison deferred until E implementation is complete"
+  ],
+  "format_only": {
+    "bench_sha256": "2f31cd1e30c192f19049d0d78ea8fabb9c1f69db6138f2aad6d97eba0673eab9",
+    "focused_ctest": "3/3 exit0: C17 owner, C17 tokenizer fixture, text/one/two-image parity",
+    "gpu_masked_build_info": "bench/server exit0",
+    "product_dir": "build/ref-e-vision-sidecar-fmt-product-r94-20261017",
+    "prompt_cpp_identical_to_previous_format_only": true,
+    "prompt_cpp_sha256": "ce923f8c7311e514865402b6512eea9d863bd2c6323d5e4333c3249f7ad6d5dd",
+    "provider_receipt": "build/ref-e-vision-tokens-format-r112-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "e89c8e0db669d6ec5105f593337b6bbe35202f79572cc887283ec1983aa64d92",
+    "server_sha256": "1466372be506853705737e38bb56f84a01943e40aa0f69975073ca20d24d0ee2"
+  },
+  "host_checks": {
+    "asan_ubsan": "C17 owner test and actual optimized Prompt moved-span test exit0; ASAN_OPTIONS=detect_leaks=0 because leak sanitizer unavailable in this environment",
+    "git_diff_check": "exit0",
+    "strict_c17": "-std=c17 -Wall -Wextra -Werror exit0"
+  },
+  "implementation": "Optimized Vision prompt appends text token IDs and repeated image IDs to the C17 request owner and borrows an immutable token span. The C ABI copies the same IDs; standalone Gufo CLI recipe makes an explicit compatibility copy. Text-only scope has empty image identity. Allocation failures propagate as resource limits. RGB ownership and numerical algorithm are unchanged.",
+  "optimized": {
+    "bench_sha256": "a305561e33fd4770beaf6e3c815a8ee3b1c038945ee8e4888d745260ff170ad8",
+    "focused_ctest": "6/6 exit0: C17 tokenizer, bicubic, prefix identity, placement, owner, text/one/two-image tokenizer parity and moved prompt",
+    "gpu_masked_build_info": "bench/server exit0",
+    "product_dir": "build/ref-e-vision-scope-product-r98-20261017",
+    "provider_receipt": "build/ref-e-vision-tokens-r111-20261017/BUILD-RECEIPT.json",
+    "provider_receipt_sha256": "2d67a1a9f452acfcdbf95ec15177b43917e417b5b8911a8e55f7e021dcfc2b51",
+    "server_sha256": "f055b3f07f35bdc5377015ac285fa62898abb4d1ce2e13d854fba6f87ae2887a"
+  },
+  "preserved_failures": [
+    {
+      "exit_code": 1,
+      "log": "evidence/ref-e-vision-tokens-20261017/format-old-archive-rejection.txt",
+      "stage": "previous format-only archive rejected after receipt inventory update"
+    },
+    {
+      "exit_code": 2,
+      "log": "evidence/ref-e-vision-tokens-20261017/format-tokenizer-compatibility-failure.txt",
+      "stage": "first format-only tokenizer test did not compile with optimized-only CacheIdentity call"
+    },
+    {
+      "exit_code": 8,
+      "log": "evidence/ref-e-vision-tokens-20261017/format-tokenizer-fixture-missing.txt",
+      "stage": "first format-only tokenizer parity run missing C17 fixture prerequisite"
+    }
+  ],
+  "schema": "synapse-lie.validation.v1",
+  "scope": "Phase E Qwen Vision physical token ownership in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_sha256": {
+    "CMakeLists.txt": "6048027b560d69de8ce4d49dffc53386ddc50db9d540aa6c484f051a66853cfe",
+    "adapters/gufo-state/qwen-vision-prompt-tokens-owned-edits.json": "8c8c2b7247af8b6ab00f72ad4662c7c99b7e1635fd7c6b372db05bdaec598940",
+    "cmake/provider/Source.cmake": "9b9097ab03d27b0aad9191bcadf68dfe196e22e4e5419c62e571838b874feacf",
+    "cmake/qwen-matrix.cmake": "c6ab4ab757a7ed5452cc1992362b7cfbf0aa79f9d6cc80ca97f8065e380b3498",
+    "include/lie/qwen_vision_prompt_scope.h": "94f571f6d374aeaf4ef59ffb70731f846ba6e8a71af85cbdea2e3013999c333b",
+    "src/models/qwen_vision_prompt_scope.c": "ad868a617735f7fe5bcae6e22a32768fda16cc00e821f0c9623bbc6324b7617a",
+    "tests/test_qwen_vision_prompt_scope.c": "4e29c8978c9f34b9878beb7a9d66d7e079ee15cf8041e763a46838835c027495",
+    "tests/test_qwen_vision_tokenizer.cpp": "69f23b7611a7bba71518d59e2b1252faa443948693861e2c9c8f408eeb4b5604"
+  }
+}

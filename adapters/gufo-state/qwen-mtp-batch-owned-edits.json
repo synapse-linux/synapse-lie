@@ -1,0 +1,28 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Selected Qwen physical MTP batch cost/width controller in C17; per-session acceptance and device execution unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include \"src/models/qwen38_flash_next/mtp_policy.hpp\"",
+      "new": "#include \"src/models/qwen38_flash_next/mtp_policy.hpp\"\n#include \"lie/qwen_mtp_batch.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  MtpBatchController batch_policy_;",
+      "new": "  lie_qwen_mtp_batch batch_policy_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    std::array<MtpBatchController::Row, 8> rows{};\n    for (std::size_t i = 0; i < requests.size(); ++i) {\n      const auto& r = requests[i];\n      const auto cap = std::min<std::size_t>(\n          r.max_tokens, r.session->ContextSize() - r.session->Position());\n      rows[i] = {&r.session->draft_length_,\n                 static_cast<std::uint32_t>(\n                     std::min<std::size_t>(cap, exec.max_speculative())) -\n                     (cap != 0)};\n      batch_context = std::max(batch_context, r.session->Position());\n    }\n    batch_drafts =\n        policy.Choose(std::span(rows).first(requests.size()), batch_context);",
+      "new": "    std::array<lie_qwen_mtp_batch_row, 8> rows{};\n    for (std::size_t i = 0; i < requests.size(); ++i) {\n      const auto& r = requests[i];\n      const auto cap = std::min<std::size_t>(\n          r.max_tokens, r.session->ContextSize() - r.session->Position());\n      rows[i] = {&r.session->draft_length_,\n                 static_cast<std::uint32_t>(\n                     std::min<std::size_t>(cap, exec.max_speculative())) -\n                     (cap != 0),\n                 r.session->draft_length_.State().probe_depth};\n      batch_context = std::max(batch_context, r.session->Position());\n    }\n    batch_drafts = lie_qwen_mtp_batch_choose(\n        &policy, rows.data(), requests.size(), batch_context,\n        +[](const void* acceptance, std::uint32_t width) noexcept -> float {\n          return static_cast<const MtpLengthController*>(acceptance)\n              ->ExpectedTokens(width);\n        });"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    policy.Observe(requests.size(), batch_context, *batch_drafts, ms);",
+      "new": "    lie_qwen_mtp_batch_observe(&policy, requests.size(), batch_context,\n                               *batch_drafts, ms);"
+    }
+  ]
+}

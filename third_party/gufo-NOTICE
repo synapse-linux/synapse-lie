@@ -7,6 +7,42 @@ See THIRD_PARTY_NOTICES.md for provenance, versions and distribution boundaries;
 full imported notices are installed alongside it in third-party/.
 
 Adapted code includes:
+- Routed MMVQ/vector grouped, wave64 and fixed-Q2 down bodies in
+  kernels/hip/qwen_flash/moe_vector.hpp and moe_batch_wave64.hpp preserve the
+  selected Gufo f783fedb adaptation of llama.cpp5c0e9468 (MIT). The used six-
+  format dots, Q4 fragment and original IQ2 magnitude table retain full ggml
+  notices; shared owned Q8 helpers are reused. Canonical layouts/launch/scratch
+  policy are C17, while the numerical implementation remains GPU HIP/C++20.
+  This preserves rounding, packed-half scale and reduction order; old pool/
+  context/model ownership remains transitional. Provenance/qualification is in
+  qwen-moe-vector-port.json; local source/build checks are not GPU bit parity.
+- Functional embedding/grouped-RMS, router/MoE epilogue and MTP-hidden HIP
+  modules, plus kernels/hip/selection.hpp, preserve the selected Gufo f783fedb
+  numerical source. Generic candidate layout and launch/pass policy live in
+  C17 gpu_selection.c; Qwen token geometry lives in qwen_token_ops.c. Original
+  NaN/zero/tie rules, rounding, softmax, reductions and radix-sort order remain.
+  Model/session/sampler state retirement and GPU numerical acceptance are not
+  established by local source/build checks. See qwen-token-ops-port.json.
+- The owned routed IQ2/Q2/Q4/Q5/Q8 numerical bodies in
+  kernels/hip/qwen_flash/routed.hpp preserve independently pinned Gufo f783fedb
+  and the selected LIE numerical recipe. The used IQ2 sign table is copied
+  exactly from that pin's ggml-common.h, with the full ggml MIT notice embedded
+  in iq2_signs.hpp. The existing lossless half-byte codebook is unchanged.
+  C17 qwen_routed.c owns original format/tile/grid/compaction selection; no
+  original encoding, reduction, rounding, LDS layout or algorithm is changed.
+  Source/provenance/qualification status is in qwen-routed-port.json. Local
+  CPU/source/build checks are not GPU numerical or model qualification.
+- The selected Q8 vector/matrix/HC bodies and shared Q8_1 row quantizer in
+  kernels/hip/qwen_flash/vector.hip and vector_math.hpp follow the retained
+  Gufo f783fedb HIP adaptation of ggml-org/llama.cpp
+  5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a (MIT). The full ggml MIT notice
+  remains embedded in vector_math.hpp. C17 qwen_vector.c owns existing shape,
+  padding and integer fast-division preparation. The original reductions,
+  rounding, gate formula and selected native instructions are preserved.
+  Q8_0 uses the existing owned private layout; Q8_1 has a separate36-byte view.
+  Generic quantization is shared with routed callers; no old engine is invoked
+  for these claimed numerical paths. Model/state and remaining MMQ ownership
+  are still transitional; source/qualification pins are in qwen-vector-port.json.
 - The C17 Qwen tokenizer/splitter in src/models/qwen_tokenizer.c and
   qwen35_split.c preserves the byte alphabet, ranked leftmost BPE, cached
   special-marker scan and NFC/byte-preserving split behavior of independently
@@ -450,3 +486,60 @@ the current plan and promotes it only after exact frontier confirmation.
 This extends first-party scheduling/retirement; no new upstream code is copied.
 Core scheduling/API/accounting are owned C17; GPU/model execution remains the
 transitional C++/HIP path pending separate qualification and replacement.
+
+- The owned HIP small-projection and HC up/down wave kernels in
+  kernels/hip/qwen_flash/small.hip and shared scalar.hpp preserve the selected
+  Qwen source at the same independent pin, including existing Synapse Q2
+  recipe adaptations. Namespace/template/C-boundary changes do not authorize
+  changing arithmetic or launch geometry. Source hashes and exact copied
+  ranges are retained in the phase-E numerical-port provenance receipt;
+  original-GPU equivalence remains a separate acceptance gate.
+
+- Activation staging and pointwise kernels in qwen_flash/activations.hip and
+  their shared scalar helpers have the same independently pinned MIT origin.
+  Narrowing/widening, SiLU, SwiGLU and sigmoid multiplication retain their exact
+  selected numerical bodies and launch geometries. The activation provenance
+  receipt records copied blocks; source extraction alone is not GPU acceptance.
+
+- Q8 activation tiling/quantization and fused SwiGLU in qwen_flash/q8_stage.hip
+  retain the same selected MIT kernel bodies and rounding. The shared Q8 tile
+  helper retains its source body. C17 owns the equivalent layout/launch and
+  scratch-identity transitions; source and GPU qualification remain separate.
+
+- Selected dense Q8_0 wave32/wave64, HC down and shared gate/up kernels in
+  qwen_flash/q8_gemm.hip, q8_wave64.hip and q8_math.hpp retain the same pinned
+  MIT origin. Ordered K32 accumulation, compiler rounding boundaries, tile
+  geometries and native wave64 compilation are preserved. The private wave64
+  format contract admits Q8_0 only; the exact Q8 decoder branch is retained.
+  C17 owns the unchanged launcher selection. Provenance and component/model
+  qualification are recorded separately; source copying is not retirement of
+  Gufo Model/Session or an automatic performance claim.
+
+- The shared dense/fused F16 projection template, HC epilogues, SSM boundary
+  convolution, WMMA/half decoding helpers and device RoPE helpers in the owned
+  qwen_flash modules retain the same selected MIT source and numerical order.
+  The C17 geometry contract distinguishes projection/inject launches; the
+  C-compatible device RoPE view preserves the selected layout/defaults. The
+  provenance receipt records source blocks; accepted GPU/model evidence is
+  separate, and full vision/model/provider retirement remains open.
+
+- The C17 expert route preparation and cost/tile selection in
+  src/models/qwen_route.c derive from the selected Gufo executor and LIE's
+  retained Q2 IQ2 mixed-map helper. MIT provenance, exact reference file hashes
+  and adapter replacements are recorded in third_party/gufo/qwen-route-port.json.
+  Explicit per-call metadata replaces the private process-global hints without
+  changing the numerical MMQ body. GPU/model qualification remains separate.
+
+- src/quantized_matrix.c retains the selected Gufo/llama.cpp MMQ host layout,
+  usable-width selection and tiled/stream-K geometry under MIT. Provenance is
+  in third_party/gufo/mmq-policy-port.json. Qwen and GLM consume the same C17
+  shared-memory calculator; numerical kernels, format encoding and selected
+  algorithm variants retain their upstream notices. Host policy transfer is
+  not retirement of the remaining private numerical/context/model dependency.
+
+- kernels/hip/matrix_fragments.hpp contains the identical selected Gufo /
+  llama.cpp WMMA/MFMA fragment body shared by Qwen and GLM, with its original
+  MIT notice. The exact source, helper and architecture-block hashes are in
+  third_party/gufo/matrix-fragments-port.json. Private adapters import aliases
+  instead of another numerical implementation. The unused tag/parameter
+  declaration adjustments do not change arithmetic or add FP4 support.

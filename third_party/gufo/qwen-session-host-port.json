@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "repository": "https://github.com/gufo-org/gufo",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "first_party_baseline": "f0624ddc",
+  "reference": "Selected r52 original Qwen engine.hpp/engine.cpp persistent session token/logit/verification vectors, frontier/stat fields and restore temporaries",
+  "owned": ["include/lie/session_storage.h", "src/session_storage.c"],
+  "private_projection": "include/lie/session_storage.hpp",
+  "preserved": ["Selected GNU vector size-based growth, capacity retention and zero initialization", "Original token/F32 logit representation and pageability", "Restore temporaries allocated before device mutation and transferred at the original publication point", "Valid/frontier/MTP statistics field values and control order", "Snapshot layout/version, numerical algorithms, sampling/MTP policies and GPU dispatch"],
+  "changes": ["C17 owns persistent session host storage and associated metadata", "C++ retains nonowning compatibility views and lifetime guards", "C17 permits checked self-source append/assign without invalidating input across growth"],
+  "qualification": "CPU storage/allocator/retirement fixtures and compilation only until final phase-E hardware/client/performance qualification. No original-weight CPU forward or GPU performance claim. Outer Model/Session/layer-forward orchestration remains transitional."
+}

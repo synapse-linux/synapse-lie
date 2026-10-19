@@ -1,0 +1,110 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07.QR1 selected Qwen HC F16 projection admission",
+  "source_snapshot_commit": "83d156cc",
+  "scope": "Selected HC half-input, raw F16 and one-row scalar F16 projection admission uses C17. Executor retains numerical calls, exact errors, deferred norm handling, stage lifetimes and fallback. Format-only source retains original predicates. No model inference or GPU execution.",
+  "source_sha256": {
+    "CMakeLists.txt": "b69e886c7aa80addfc9007cb4f25760877d1a1bcd501dcd80d01cb405234c47b",
+    "cmake/provider/Source.cmake": "074d005f6222c10270023626cd5075d97a4537b98ddc8d1d8a0b68d05ce02f7f",
+    "include/lie/qwen_hc.h": "f21ceb88fd0ab57ef0d7468a0f6b578d37b1edd17d49eb7a4a33971fb4105b90",
+    "src/models/qwen_hc.c": "48c7fe62b94f50624fb8074ef8388997d7db67d7a9bd56ab58b7e8b77d178e58",
+    "adapters/gufo-state/qwen-hc-projection-host-owned-edits.json": "17b06c486e740cf33f5610e3a7dbe159063deceb704c9882a6ef1d9c58c3a673",
+    "tests/test_qwen_hc_projection_route.cpp": "a0defe81ea73b607ba79d5c24396b152d9ed3506deefedd43876048600c92492",
+    "tests/qwen_hc_projection_recipe.cmake": "1b2e66b94113a04dfd08480f528754df08e06c36addc1786d3782d515c194730"
+  },
+  "selected": {
+    "provider_build": "build/ref-e07-qwen-hc-proj-r1-20261017",
+    "provider_receipt_sha256": "a2936f1285d14ae27585879cf309d7c6ee3d201382df13617e074b5251844f43",
+    "provider_libraries_hash_verified": 3,
+    "executor_cpp_sha256": "0e1ee92b67458bcaf0120ef77625e7064ae00db3304d1f1113632245e618d429",
+    "hc_projection_route_calls": 1,
+    "product_build": "build/ref-e07-qwen-hc-proj-product-r1-20261017",
+    "cmake_cache_sha256": "d025349fd019e61eb0de8e181ed65053500a0d604e20dc292bfd59823c783967",
+    "bench_sha256": "666f4d0bc01c3fd8b6f732ffd004cd89a132a2e1d21e039c8c85a63fb8561aad",
+    "server_sha256": "0538970fbc36389249aa05a27327f418a0a853eaecd473b8ee0ac7f22c582e2e",
+    "build_id": "qwen-e07-hc-proj-r1"
+  },
+  "format_only": {
+    "provider_build": "build/ref-e07-qwen-hc-proj-format-r1-20261017",
+    "provider_receipt_sha256": "4b69188b1132138616b7c29c40014cd1681055795153ed759c3bcb7a5be68084",
+    "provider_libraries_hash_verified": 3,
+    "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+    "hc_projection_route_calls": 0,
+    "product_build": "build/ref-e07-qwen-hc-proj-format-product-r1-20261017",
+    "cmake_cache_sha256": "0bc978892001863fee31711fa65994a503db178a3efe58b1159506035f2df226",
+    "bench_sha256": "d88cada5ad06c7b66798a3622b25547a41ab5252bc70862e1d2512a8332ddd19",
+    "server_sha256": "b90395cfbcb9c24aa123ca1b07cca478111f041e37ffd3e101a08fa98c15fd68",
+    "build_id": "qwen-e07-hc-proj-format-r1"
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_hc_projection_recipe.cmake",
+      "exit_code": 0,
+      "finding": "selected route called once; format-only route absent and original predicate retained"
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-hc-original-projection-route and qwen-hc-launch-and-state-contract",
+      "exit_code": 0,
+      "original_predicate_cases_per_run": 12672,
+      "tests_per_build": 2,
+      "sanitizer_environment": "ASAN_OPTIONS=detect_leaks=0 because LeakSanitizer fails under ptrace in this environment"
+    },
+    {
+      "command": "C++ syntax-only static_assert for pinned GgmlType F32/F16/Q8_0 versus LIE_GGUF IDs",
+      "exit_code": 0
+    },
+    {
+      "command": "GPU-masked canonical selected and format-only provider builds",
+      "exit_code": 0,
+      "libraries_hash_verified_each": 3
+    },
+    {
+      "command": "GPU-masked selected and format-only bench/server product builds",
+      "exit_code": 0
+    },
+    {
+      "command": "selected and format-only linked-product HC projection and prior HC CTests",
+      "exit_code": 0,
+      "passed": 4
+    },
+    {
+      "command": "four bench/server --build-info calls",
+      "exit_code": 0,
+      "matching_build_id_within_each_pair": true
+    },
+    {
+      "command": "previous qwen_attention_sparse_recipe.cmake source contract",
+      "exit_code": 0
+    }
+  ],
+  "retained_failures": [
+    {
+      "command": "reconfigure prior format-only product against old provider",
+      "exit_code": 1,
+      "cause": "provider archive verification rejected changed include/lie/qwen_hc.h",
+      "resolution": "fresh format-only provider and product built and verified",
+      "log": "evidence/ref-e07-qwen-sparse-format-r1-20261017/reconfigure-after-hc-projection.log"
+    },
+    {
+      "command": "first normal and ASan/UBSan HC CTest including prior HC target",
+      "exit_code": 8,
+      "cause": "test-qwen-hc executable was not built in the host test directories",
+      "resolution": "built test-qwen-hc in both directories; both HC tests reran with exit 0",
+      "logs": [
+        "evidence/ref-e07-qwen-hc-projection-20261017/normal-initial-ctest-failure.log",
+        "evidence/ref-e07-qwen-hc-projection-20261017/asan-initial-ctest-failure.log"
+      ]
+    }
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E07.QR2 HC epilogue/deferred-norm and recurrent host choices",
+    "E07 GLM remaining host dispatch",
+    "E07 consolidated source/OFF check",
+    "E11 original-model dispatch and parity",
+    "E13 historical Q2 curve"
+  ]
+}

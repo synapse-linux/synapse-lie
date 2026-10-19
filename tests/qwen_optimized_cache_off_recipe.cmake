@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+if(NOT EXISTS "${REPOSITORY}/.deps/gufo-f783fedb")
+  message(STATUS "SKIP optional pinned provider source; NOT-INFERENCE")
+  return()
+endif()
+include("${REPOSITORY}/cmake/provider/Source.cmake")
+set(LIE_QWEN_Q2_FORMATS ON)
+set(LIE_QWEN_Q2_OPTIMIZED ON)
+set(LIE_QWEN_F32_PREFILL_ATTENTION OFF)
+lie_variant_files(ON OFF files changed)
+message(STATUS "Selected Qwen optimized cache-OFF source composition: PASS; NOT-INFERENCE")

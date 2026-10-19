@@ -1,0 +1,73 @@
+{
+  "schema": "lie.refactor.e09.host-config.v1",
+  "date": "2026-10-18",
+  "block": "E09.1h",
+  "scope": "Move Qwen EOS choice, terminal-token slot, prefill chunk override and prefill scope from parallel C++ fields into C17 sequence control without changing the provider's numerical or state-copy order.",
+  "source_sha256": {
+    "include/lie/sequence_policy.h": "65d5642f2759efea814b27d1bc54a6bd3cbbac39c3dfea1142accd2f39a2fd4a",
+    "src/sequence_policy.c": "b0231ea2e95032b6ffe0f1c5f85cc8d32ae75f0ac85a5b702699da4ae9b05049",
+    "adapters/gufo.cpp": "9f0b22e95477d6ec677602154f3d07bdb2cd98855ce713846d073ad4f804e130",
+    "adapters/gufo_preparation.hpp": "8cd0adb661f21a77798abb24e1bc131d17dbd0fa94c90005006b4040926f73a1",
+    "tests/test_sequence_policy.c": "4788d7fcb87df96b196ff7cc26731a5e6564084b28777f2cdb7ed4054465a743"
+  },
+  "failed_or_rejected_checks": [
+    {
+      "action": "Rebuild the previously verified selected and format-only products after changing a source-manifest header",
+      "exit_code": 1,
+      "reason": "The old provider receipts no longer matched adapters/gufo_preparation.hpp. Those products were not used to qualify this change."
+    },
+    {
+      "action": "Build the new optimized provider with the first local option selection",
+      "exit_code": 0,
+      "provider_label": "ref-e09h-qwen-optimized-off-20261018",
+      "reason_for_rejection": "Its receipt recorded F32 prefill attention ON, but the selected historical product has F32 OFF. No linked product or inference used this build."
+    }
+  ],
+  "checks": [
+    {
+      "command": "GPU-masked format-only provider Build.cmake, Q2 optimized OFF, F32 prefill attention ON, DS4 runtime cache OFF",
+      "exit_code": 0,
+      "provider_receipt_sha256": "ee522cb6dffe83b03f14e279327a9ff1a490897161884431315b3ebd5a87aed6",
+      "source_manifest_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51"
+    },
+    {
+      "command": "GPU-masked selected optimized provider Build.cmake, Q2 optimized ON, F32 prefill attention OFF, DS4 runtime cache OFF",
+      "exit_code": 0,
+      "provider_receipt_sha256": "fd2519c493b0d88f7ed35c1d2a01526359b1a27552ef030c0783bd4ae3735934",
+      "source_manifest_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51"
+    },
+    {
+      "command": "Format-only cache-OFF product build of test-sequence-policy, test-core-resident, synapse-lie-bench and synapse-lie-server; CTest sequence-policy-frontiers, core-resident-sessions and qwen-q2-format-source-contract",
+      "exit_code": 0,
+      "passed": "3/3",
+      "paired_build_id": "ref-e09h-format-product-20261018",
+      "bench_sha256": "1ee9451d065e7660013aa4de9a4c41db4186d5b15b597ec793e746fd31b83a4d",
+      "server_sha256": "297174d56038aaf3fb2cd0e8539b079898b3930474624434b7d47076f7cb0b68"
+    },
+    {
+      "command": "Selected optimized cache-OFF product build of test-sequence-policy, test-core-resident, synapse-lie-bench and synapse-lie-server; CTest sequence-policy-frontiers, core-resident-sessions and qwen-q2-optimized-cache-off-source-contract",
+      "exit_code": 0,
+      "passed": "3/3",
+      "paired_build_id": "ref-e09h-selected-product-20261018",
+      "bench_sha256": "1cfe6573ed121581b16547804e6fd606c7d17001d14b67feb5bcd20459ad7726",
+      "server_sha256": "9ea9a1d1590cf3afa26a989a8128e71b0412fcc24404a2ffbe636cbbbf00a0bc"
+    },
+    {
+      "command": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/ref-e09-sequence-control-asan-20261018 -R ^sequence-policy-frontiers$",
+      "exit_code": 0,
+      "passed": "1/1"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "verdict": {
+    "host_configuration_slice": "passed",
+    "shared_sequence_decode_kv_owner": "open",
+    "provider_session_retirement": "open",
+    "original_model_or_gpu_benchmark": "not run",
+    "phase_e_complete": false
+  },
+  "artifact_note": "The E09.1h bench/server digests are historical build checkpoints. The local product paths were subsequently relinked for E09.1i; current file digests are in that later receipt."
+}

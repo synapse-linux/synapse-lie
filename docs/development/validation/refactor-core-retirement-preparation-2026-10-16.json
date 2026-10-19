@@ -1,0 +1,486 @@
+{
+  "schema": "synapse-lie.refactor-core-retirement-preparation.v1",
+  "source_base": "0abf02b75530cef0f8cbc2979560293ca8b90711",
+  "phase": "E",
+  "phase_complete": false,
+  "roadmap_items": [
+    "0.1",
+    "6.2",
+    "7.2"
+  ],
+  "status": "Common C17 sequence/model retained-handle and host-storage lifetime; final provider checked roots/GPU qualification pending",
+  "normal_tests": 10,
+  "asan_ubsan_tests": 10,
+  "normal_ctest_cases": 7,
+  "normal_python_client_cases": 3,
+  "retirement_scenarios": 10,
+  "maximum_retained_sequences": 8,
+  "leak_sanitizer_assessed": false,
+  "GPU_run": false,
+  "performance_assessed": false,
+  "develop_merged": false,
+  "source_files": {
+    "CMakeLists.txt": "fd6a7cbfafdebe24deac1128bd841a69b882888a06d1e37cfd0ff5a862aa0e65",
+    "include/lie/core.h": "e2c7d1ad4ad670cc19fb5141fe065e7aa8d1c52ec1367baa42c26a7da260bf90",
+    "include/lie/executor.h": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+    "src/core_admission.c": "6126c4eae8d9e8f599a9ab0e220857eb970b96e2fd16ceeeea0935e939918190",
+    "src/core_resident.c": "1edb5bcd54dfbdc30c2f6413e8a7814ebbdcaf1d0ab15c469599a914145410a8",
+    "src/core_retire.c": "562b9399fc3be8206ffa34e71469d7d3c4e0d1349d50e37eb60e0e96f91cfebb",
+    "src/server.c": "34f4a5777629d70751cb3ade1934d3c1449b82a71ff58cb007d65530de63cefd",
+    "src/worker.c": "8a7460c2e45134e0ae05eec925ae4d4d5dbb9a5af95b6f0c30b16528f26d0a51",
+    "src/worker_internal.h": "a7cb1e9d2162aec6afcfadc9c20375334605a9ab53c02fcd3d3bfed803c097f6",
+    "tests/bench_executor.c": "3c3dd83433f43d494ea3a9c155bebb8ccba34eb5b8c1621b362ea31fffffd6bf",
+    "tests/fake_executor.c": "1dcf7bda68c5bf940d092813202381f6220d3eebafb1bd83e0180079fd1d9d15",
+    "tests/fake_executor.h": "2d9e3c44494a2ee5834dff582aa13e5aeb640fdf236f333c0b672b728d50241e",
+    "tests/test_core_bench.py": "b12e6d3cfa38ffd2a47f86c53f91fe35a5c68ebf68c48ced1e53faf4f5ca1d43",
+    "tests/test_core_preparation.c": "32072d99ac803269de80d4285714fb33f2b71cc8b9c6426b25216c3e85723f6d",
+    "tests/test_http_routes.py": "6f0aaffbda8ffb310373539c36301b94d01628ef519ca8a968497efdc4a74be4",
+    "tools/core-bench.c": "2ddeb865ec4f4877fc3d94990abae9f595b73a3b12c67b8c80b0f4d09830e72c",
+    "src/core_retirement.c": "3a5e66e134b44d072c42e463e2b0560e0b0489d3047187b993a88d4477766723",
+    "tests/test_core_retirement.c": "9c52487237b3841139df5c4bbe7a875e2a897a51f340508b1d639538686380a7",
+    "tests/server_poll_fault.c": "3b849191123f2d7eff4c578f2f233fd64572c01839d385e19e364cbaa050847b"
+  },
+  "checks": {
+    "final-normal-r1-core": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/final-normal-r1-core-review.json",
+      "sha256": "4f760516ec49384ba641245bad879abd94e8bd00ca220a19f254b04f7f7b01ef",
+      "result": {
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/refactor-tokenizer-host-20261015",
+              "--target",
+              "test-core-retirement",
+              "test-core-resident",
+              "test-core",
+              "test-worker-contract",
+              "test-core-preparation",
+              "test-core-scheduler",
+              "--parallel",
+              "1"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "build/refactor-tokenizer-host-20261015",
+              "-R",
+              "^(core-retained-owner-retirement|core-resident-sessions|core-headless-lifecycle|worker-executor-contract|core-preparation-reactive|core-scheduler-mixed-arrival)$",
+              "--output-on-failure"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "GPU_execution": false,
+        "LSan": false
+      }
+    },
+    "final-sanitizer-r1-core": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/final-sanitizer-r1-core-review.json",
+      "sha256": "128071bbd3f17d08c8ee70c3adc53b7b93eb80c1f1262f9812401bf16728eee6",
+      "result": {
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/refactor-tokenizer-asan-20261015",
+              "--target",
+              "test-core-retirement",
+              "test-core-resident",
+              "test-core",
+              "test-worker-contract",
+              "test-core-preparation",
+              "test-core-scheduler",
+              "--parallel",
+              "1"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "build/refactor-tokenizer-asan-20261015",
+              "-R",
+              "^(core-retained-owner-retirement|core-resident-sessions|core-headless-lifecycle|worker-executor-contract|core-preparation-reactive|core-scheduler-mixed-arrival)$",
+              "--output-on-failure"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "GPU_execution": false,
+        "LSan": false
+      }
+    },
+    "final-clients-normal-r3": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/final-clients-normal-r3-review.json",
+      "sha256": "708709e12e90e1076e6880196a1c0e1668c1cbfad23f4664ad169371865a7fcf",
+      "result": {
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/refactor-tokenizer-host-20261015",
+              "--target",
+              "test-synthetic-lie-bench",
+              "test-synthetic-server",
+              "--parallel",
+              "1"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "build/refactor-tokenizer-host-20261015",
+              "-R",
+              "^http-protocol-routes$",
+              "--output-on-failure"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "tests/test_core_bench.py",
+              "build/refactor-tokenizer-host-20261015/test-synthetic-lie-bench",
+              "CoreBench.test_model_close_failure_is_not_reported_as_complete",
+              "CoreBench.test_retained_close_failure_exits_without_false_complete",
+              "CoreBench.test_direct_reactive_held_loan_peer_and_cancel"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "GPU_execution": false,
+        "LSan": false
+      }
+    },
+    "final-clients-sanitizer-r2": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/final-clients-sanitizer-r2-review.json",
+      "sha256": "048925d5eb388866ed79cd6f86d72f856575a9ed8e8bc2835950bdf86e65fec4",
+      "result": {
+        "passed": true,
+        "commands": [
+          {
+            "argv": [
+              "cmake",
+              "--build",
+              "build/refactor-tokenizer-asan-20261015",
+              "--target",
+              "test-synthetic-lie-bench",
+              "test-synthetic-server",
+              "--parallel",
+              "1"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "ctest",
+              "--test-dir",
+              "build/refactor-tokenizer-asan-20261015",
+              "-R",
+              "^http-protocol-routes$",
+              "--output-on-failure"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "python3",
+              "-B",
+              "tests/test_core_bench.py",
+              "build/refactor-tokenizer-asan-20261015/test-synthetic-lie-bench",
+              "CoreBench.test_model_close_failure_is_not_reported_as_complete",
+              "CoreBench.test_retained_close_failure_exits_without_false_complete",
+              "CoreBench.test_direct_reactive_held_loan_peer_and_cancel"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "GPU_execution": false,
+        "LSan": false
+      }
+    },
+    "final-normal-r1-thermal": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/final-normal-r1/result.json",
+      "sha256": "1d952375a4d175445a622b1a8600b914aa81a78a77cf39717b3178a6883370ce",
+      "result": {
+        "argv": [
+          "python3",
+          "evidence/refactor-phase-e-core-retirement-20261016/validate.py",
+          "normal",
+          "final-normal-r1"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 58.0
+        },
+        "elapsed_s": 10.233737927861512
+      }
+    },
+    "final-sanitizer-r1-thermal": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/final-sanitizer-r1/result.json",
+      "sha256": "9eb39a5194f5769d732022d3e5906a2e21d969467aa409ad8860a663fbb93b02",
+      "result": {
+        "argv": [
+          "python3",
+          "evidence/refactor-phase-e-core-retirement-20261016/validate.py",
+          "sanitizer",
+          "final-sanitizer-r1"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 67.625
+        },
+        "elapsed_s": 13.225816316902637
+      }
+    },
+    "final-clients-normal-r3-thermal": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/final-clients-normal-r3/result.json",
+      "sha256": "b533d013e68769b7302c4a926fee6fc4582d0f088257c2627eac2f3d81bd9ebb",
+      "result": {
+        "argv": [
+          "python3",
+          "evidence/refactor-phase-e-core-retirement-20261016/clients.py",
+          "normal",
+          "final-clients-normal-r3"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 56.25
+        },
+        "elapsed_s": 1.126165920868516
+      }
+    },
+    "final-clients-sanitizer-r2-thermal": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/final-clients-sanitizer-r2/result.json",
+      "sha256": "89cf223454380fee24e09b934b291ee168db277794774b79ba4332c27cd33b0a",
+      "result": {
+        "argv": [
+          "python3",
+          "evidence/refactor-phase-e-core-retirement-20261016/clients.py",
+          "sanitizer",
+          "final-clients-sanitizer-r2"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 57.0
+        },
+        "elapsed_s": 2.166100835427642
+      }
+    },
+    "products-build-r2-thermal": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/products-build-r2/result.json",
+      "sha256": "e49129a8fb504e71b8fd309105762961d68a10b0ab46198ca2f6b03939edcae7",
+      "result": {
+        "argv": [
+          "python3",
+          "evidence/refactor-phase-e-core-retirement-20261016/products.py",
+          "r2"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 49.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 79.125
+        },
+        "elapsed_s": 31.146026863716543
+      }
+    },
+    "product-check-r3-thermal": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/product-check-r3/result.json",
+      "sha256": "8a23dd20cccaa8b6592d8f219f5206128f037caf9586c00b181683df34896b37",
+      "result": {
+        "argv": [
+          "python3",
+          "evidence/refactor-phase-e-core-retirement-20261016/check-products.py"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 49.625
+        },
+        "elapsed_s": 1.1252793986350298
+      }
+    }
+  },
+  "preserved_failure_exits": {
+    "normal-r1": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/normal-r1/result.json",
+      "sha256": "a3b2d8ed8fa0df00a294ca54fdd83715535b7f44d7be9141c7ee99d3f19131f0",
+      "exit_code": 1,
+      "child_exit_code": 1
+    },
+    "normal-r2": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/normal-r2/result.json",
+      "sha256": "cb4768f151fc897124ec3f4c4e647c2fa349ef6ff236616e59f890fbd4461372",
+      "exit_code": 1,
+      "child_exit_code": 1
+    },
+    "normal-r3": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/normal-r3/result.json",
+      "sha256": "47fafc57cf6651362e52938e694c48ba337621e9bd64c84b844f5d3c071fa51f",
+      "exit_code": 1,
+      "child_exit_code": 1
+    },
+    "preparation-baseline-r1": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/preparation-baseline-r1/result.json",
+      "sha256": "a7dacbb52d16a514e3a3cefa3dace76e3d820adb147904a6f5a5973c6996c188",
+      "exit_code": 1,
+      "child_exit_code": 1
+    },
+    "clients-normal-r1": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/clients-normal-r1/result.json",
+      "sha256": "379e881cc97b2727169f9fca7ae4cfeb37b73afd9c8cf9bac851bf0423a5133a",
+      "exit_code": 1,
+      "child_exit_code": 1
+    },
+    "product-check-r1": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/product-check-r1/result.json",
+      "sha256": "a1ef5978039d6a4b323e5ec77be6adf4b50c67a73a7f2e8ae585d312bf36dc0c",
+      "exit_code": 1,
+      "child_exit_code": 1
+    },
+    "final-clients-normal-r2": {
+      "path": "evidence/refactor-phase-e-core-retirement-20261016/final-clients-normal-r2/result.json",
+      "sha256": "ec41fde23805e6e228a4be209f450ce7e4fc9155502aee83d33eab24c1f7e746",
+      "exit_code": 1,
+      "child_exit_code": 1
+    }
+  },
+  "baseline_preparation_failure": {
+    "path": "evidence/refactor-phase-e-core-retirement-20261016/preparation-baseline-r2-review.json",
+    "sha256": "5f0603effc2a96389ed9d1d33cd530f51aa936551bccb3a18308b99ddb4baeda",
+    "commit": "0abf02b75530cef0f8cbc2979560293ca8b90711",
+    "test_exit_code": -6,
+    "same_failure": true,
+    "cause": "Fixture treated cold_max_tokens prompt-size eligibility limit as a checkpoint position. Production cache/lookahead policy unchanged."
+  },
+  "product_review": {
+    "passed": true,
+    "products": [
+      {
+        "model": "qwen",
+        "client": "bench",
+        "path": "build/refactor-e-core-retirement-qwen-20261016/synapse-lie-bench",
+        "sha256": "a9bd201b5ccb5f8ee8b12209a84c165f1af51b39f864f071d736d95b5d04c8f9",
+        "bytes": 51690688,
+        "defined_retirement_symbols": [
+          "lie_core_retire_owner",
+          "lie_core_sequence_retire",
+          "lie_core_retirement_snapshot"
+        ],
+        "GPU_qualified": false
+      },
+      {
+        "model": "qwen",
+        "client": "server",
+        "path": "build/refactor-e-core-retirement-qwen-20261016/synapse-lie-server",
+        "sha256": "0904195a4acceb28a8425551270814084142e3d74c71cc41f2e9dd1d7a16f913",
+        "bytes": 51796472,
+        "defined_retirement_symbols": [
+          "lie_core_retire_owner",
+          "lie_core_sequence_retire",
+          "lie_core_retirement_snapshot"
+        ],
+        "GPU_qualified": false
+      },
+      {
+        "model": "glm",
+        "client": "bench",
+        "path": "build/refactor-e-core-retirement-glm-20261016/synapse-lie-bench",
+        "sha256": "6f1601c22400fd148577506ce0a9e39979868da0b7ccf514ca6d6d381509b584",
+        "bytes": 4541088,
+        "defined_retirement_symbols": [
+          "lie_core_retire_owner",
+          "lie_core_sequence_retire",
+          "lie_core_retirement_snapshot"
+        ],
+        "GPU_qualified": false
+      },
+      {
+        "model": "glm",
+        "client": "server",
+        "path": "build/refactor-e-core-retirement-glm-20261016/synapse-lie-server",
+        "sha256": "4e65327d84c5789d5298fdc14c80eb5c6aec46557ea0b008ee5e56b1d266241c",
+        "bytes": 4628352,
+        "defined_retirement_symbols": [
+          "lie_core_retire_owner",
+          "lie_core_sequence_retire",
+          "lie_core_retirement_snapshot"
+        ],
+        "GPU_qualified": false
+      }
+    ],
+    "provider_receipt_sha256": "d1a8b9cb445d0c27196d5d25810a6e8f2a5371ca4b1eb9ef7b5bc6045903ed91",
+    "unchanged_GLM_sources": 79,
+    "unchanged_GLM_profile_sha256": "6cf90bec4ae8fc87dcaae0e06207dd7579ce36915a85df8a22d8652a25f7bfda",
+    "protected_pending_paths": 68,
+    "preserved_binaries": {
+      "build/refactor-phase4-product-20261015/synapse-lie-bench": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+      "build/refactor-e-q8-vector-product-20261016/synapse-lie-bench": "d124a113361df57dd926dc0c1ee79c5a0179c679febb05adef0953876772dba9"
+    },
+    "numerical_model_adapter_changes": [],
+    "GPU_execution": false
+  },
+  "peak_CPU_c_all_attempts": 83.375,
+  "remaining_root_boundary": {
+    "path": "evidence/refactor-phase-e-core-retirement-20261016/remaining-root-boundary.json",
+    "sha256": "a7e4a23deb132deda542164ee026da1fc75034f8079db2e48fa85276d6fb605b"
+  },
+  "limits": [
+    "CPU fixtures and product compilation do not qualify GPU fault recovery or performance.",
+    "Qwen transitional destructors and GLM destructive GPU/session close remain for checked-root integration.",
+    "Vision Prepare/prompt closure and final model/session/reader/forward roots remain.",
+    "Historical close-error causality is separately deferred N2."
+  ],
+  "product_fault_wrapper_absent": true,
+  "server_startup_retirement_fault_case": "Test-only uv_poll_start wrapper after core creation; normal and sanitizer route tests preserve startup + retained model-close errors and return exit1.",
+  "failure_classification": {
+    "normal-r1": "Fixture used context64 below the public minimum128; the separate existing preparation assertion also failed.",
+    "normal-r2_and_r3": "The full-reservation fixture used output budget1, completing its jobs before observing live slots; corrected to budget32 with ordinary backpressure. Existing preparation failure also retained.",
+    "preparation-baseline-r1": "Baseline verifier mistakenly rewrote a linker dependency-file option as a .d source path; original failing command retained. Corrected baseline-r2 reproduces the old preparation assertion.",
+    "clients-normal-r1": "Sandbox denied private socket creation. Authorized CPU loopback fixtures then passed outside the socket sandbox.",
+    "product-check-r1": "Verifier used a nonexistent JSON profile path; corrected to the actual unchanged glm53-profile.txt. No model replay.",
+    "final-clients-normal-r2": "Fixture initially injected listener bind failure, which precedes core creation. Corrected test-only poll-start injection reaches the actual worker startup retirement path."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Centralize only the duplicated HC next-norm/steering host transition in C17; preserve PLE selection, successful-steering invalidation order, numerical calls and borrowed state in the executor.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    Combine(s_.res, steering_ffn ? nullptr : next_norm, n);\n",
+      "new": "    const auto next_norm_route = lie_qwen_hc_next_norm_route_make(next_norm, steering_ffn);\n    Combine(s_.res, next_norm_route.combine_gamma, n);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (steering_ffn) { lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_F16); lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_Q8_TILED); hc_state_.xn_half = false; }\n    normed = !steering_ffn && next_norm != nullptr;\n",
+      "new": "    if (next_norm_route.invalidate_stages) { lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_F16); lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_Q8_TILED); hc_state_.xn_half = false; }\n    normed = next_norm_route.normed;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "      CombineBatch(base.res, steering_ffn ? nullptr : next_norm, rows);\n",
+      "new": "      const auto next_norm_route = lie_qwen_hc_next_norm_route_make(next_norm, steering_ffn);\n      CombineBatch(base.res, next_norm_route.combine_gamma, rows);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "      if (steering_ffn) { lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_F16); lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_Q8_TILED); hc_state_.xn_half = false; }\n      normed = !steering_ffn && next_norm != nullptr;\n",
+      "new": "      if (next_norm_route.invalidate_stages) { lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_F16); lie_qwen_stage_invalidate(&stage_cache_, LIE_QWEN_STAGE_Q8_TILED); hc_state_.xn_half = false; }\n      normed = next_norm_route.normed;\n"
+    }
+  ]
+}

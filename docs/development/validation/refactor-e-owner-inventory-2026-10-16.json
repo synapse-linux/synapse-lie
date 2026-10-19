@@ -1,0 +1,498 @@
+{
+  "schema": "synapse-lie.refactor-owner-inventory.v1",
+  "phase": "E",
+  "phase_complete": false,
+  "source_baseline": "cc8f9f905a4fac33dc880e150f03ec5b9433f3d8",
+  "scope": "Current mutable/root and numerical ownership inventory; implementation/refactoring only, no GPU or numerical qualification",
+  "entries": [
+    {
+      "role": "common request/core",
+      "path": "src/worker_internal.h",
+      "sha256": "a7cb1e9d2162aec6afcfadc9c20375334605a9ab53c02fcd3d3bfed803c097f6",
+      "current_owner": "C17 core",
+      "roadmap_items": [
+        "0.1",
+        "0b.1",
+        "6.2"
+      ],
+      "remaining": "Published Qwen/GLM checked close now returns retained handles to the common C17 retirement owner. Final loaded-model/session/reader/forward retirement and actual GPU fault qualification remain; request/cohort/credit/output/completion stay common to bench and HTTP.",
+      "retirement_contract": {
+        "path": "include/lie/core.h",
+        "sha256": "e2c7d1ad4ad670cc19fb5141fe065e7aa8d1c52ec1367baa42c26a7da260bf90",
+        "implementation_path": "src/core_retirement.c",
+        "implementation_sha256": "3a5e66e134b44d072c42e463e2b0560e0b0489d3047187b993a88d4477766723",
+        "preparation_receipt": "docs/development/validation/refactor-core-retirement-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      }
+    },
+    {
+      "role": "Qwen loaded model and weights",
+      "path": "adapters/gufo.cpp",
+      "sha256": "cecf47e2bd48d3a4bc0ab7ede1327252c771f3e06577bea0c2a75abb7a0479d1",
+      "current_owner": "Transitional Runtime/qfn::Model; C17 GGUF configuration/layer catalogue and reader/shard/mapping/metadata/tensor/upload/read-staging owners",
+      "roadmap_items": [
+        "0.1",
+        "6.2"
+      ],
+      "remaining": "Replace outer Runtime/Model and session/layer-forward orchestration; secondary C17 GGUF/weight-source cleanup and vision Impl/Prepare construction remain. Retire legacy convenience/destroy/move wrappers and qualify hardware failure paths.",
+      "resource_contract": {
+        "path": "include/lie/gpu_resources.h",
+        "sha256": "f70bf755ddcacbbeb02e5d99fc387a5546bf87ea418d38311b2e673b657b2879",
+        "implementation_path": "src/gpu_resources.c",
+        "implementation_sha256": "fd8221ebe0fa8ecdacb422c23d3c0b3ab3c429327f6347ddcb957312160b4abe",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-resources-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "additive_contract_receipt": "docs/development/validation/refactor-vision-resources-preparation-2026-10-16.json"
+      },
+      "checked_release_contract": {
+        "path": "include/lie/release_plan.h",
+        "sha256": "ab85d627ac776d22c193b0d8b973a4b1da8397baefb8b7302cbc0ea17e46009d",
+        "implementation_path": "src/release_plan.c",
+        "implementation_sha256": "2e856a5d2973aabf707386725e6205217a262c76bdec0c55374bb44525eb2b82",
+        "preparation_receipt": "docs/development/validation/refactor-checked-roots-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      },
+      "weight_upload_contract": {
+        "path": "include/lie/weight_upload.h",
+        "sha256": "03546ab333a265bc5a4b672e929e8e52fa383e1a9a27a1f65f6100ddcdaf9a67",
+        "preparation_receipt": "docs/development/validation/refactor-weight-upload-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      },
+      "row_reader_contract": {
+        "path": "include/lie/row_reader.h",
+        "sha256": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1",
+        "implementation_path": "src/row_reader.c",
+        "implementation_sha256": "293060e6d5e74625c01a54fc114bf8152fc07fc1a740d982c85a629e32e77eec",
+        "preparation_receipt": "docs/development/validation/refactor-reader-retirement-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      },
+      "mapping_contract": {
+        "path": "include/lie/file_mapping.h",
+        "sha256": "12cfd10b705470d14f9e0a2c893a502a9f778852d93cd1d02ef2adc12b01e5e2",
+        "implementation_path": "src/file_mapping.c",
+        "implementation_sha256": "1e7375012747f25208677df31d660b11e7cf11659bfffe994e27fb7bdb5d0e3a",
+        "preparation_receipt": "docs/development/validation/refactor-file-mapping-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      },
+      "metadata_contract": {
+        "path": "include/lie/gguf_metadata.h",
+        "sha256": "4b0dab68a37311a991d14be17ab50c95f6242b014d843c100815f95da9f9c47b",
+        "implementation_path": "src/gguf_metadata.c",
+        "implementation_sha256": "6ce06509d099e845fd8a5aad1cae5046b1a348187b088526adf86ad1063f2d31",
+        "preparation_receipt": "docs/development/validation/refactor-gguf-metadata-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "additive_contract_receipt": "docs/development/validation/refactor-gguf-reader-root-preparation-2026-10-17.json"
+      },
+      "tensor_contract": {
+        "path": "include/lie/gguf_tensor_store.h",
+        "sha256": "4b32332dfaf98dd8bc7d54bbd2d7f03b5cedd915a24ac2ce8294b83cff3cb82b",
+        "implementation_path": "src/gguf_tensor_store.c",
+        "implementation_sha256": "ea52897c520e984fb6fcffd62b8b6b422a445a94517e2273e66ad6567eda854a",
+        "preparation_receipt": "docs/development/validation/refactor-gguf-tensor-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "additive_contract_receipt": "docs/development/validation/refactor-gguf-reader-root-preparation-2026-10-17.json"
+      },
+      "reader_contract": {
+        "path": "include/lie/gguf_reader.h",
+        "sha256": "ea8a63162a352545c5878f95f58afa9109bfdde23dff1d542381c4a55c50b16b",
+        "implementation_path": "src/gguf_reader.c",
+        "implementation_sha256": "44922e165ad36b8c20b3e28e8aa60f4b38a93d289d8438ded28a6ce8ccb90ff4",
+        "preparation_receipt": "docs/development/validation/refactor-gguf-reader-root-preparation-2026-10-17.json",
+        "GPU_qualified": false
+      },
+      "catalogue_contract": {
+        "path": "include/lie/qwen_gguf_catalog.h",
+        "sha256": "548c46853511d6f5faab8350549ee30308a10a9e02cafd6694c24b89406c7f6f",
+        "implementation_path": "src/models/qwen_gguf_catalog.c",
+        "implementation_sha256": "04940b22e7834e01c66b5a49eed82546b671c186923b3712c35320eb201e6601",
+        "preparation_receipt": "docs/development/validation/refactor-qwen-catalog-preparation-2026-10-17.json",
+        "GPU_qualified": false,
+        "remaining": "Private C++ tensor/layer projections are transitional; outer Model/Session/layer-forward takeover and final performance qualification remain open."
+      }
+    },
+    {
+      "role": "Qwen session and graphs",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r51-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "sha256": "791ec01fdbb8dc05491524b0d7a59d895bd9d2c0af8b2c659bee1b8f7790b146",
+      "current_owner": "C17 Reset/Sync/Evaluate/feed and host storage; transitional Decode/batch/Session/Executor with C17 graph/scratch/device/pinned/stream/event owners",
+      "roadmap_items": [
+        "0.1",
+        "6.2",
+        "6.3"
+      ],
+      "remaining": "Published session close now retires graphs, vision descriptor storage, independent embeddings and ordinary allocations before destruction. Final C17 session/forward and unpublished-create ownership, validity before mutable restore and actual GPU qualification remain.",
+      "graph_contract": {
+        "path": "include/lie/gpu_graphs.h",
+        "sha256": "59ca1d8c94ded4491d466434cbf40998ef71a136f0ea2b51f051dfc924faf2c5",
+        "implementation_path": "src/gpu_graphs.c",
+        "implementation_sha256": "7ed98ea27fa95df37c265cd3245a1e7fca5974137691eca145759d7f645a2295",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-graphs-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "owner": "Creator-thread C17 graph/warmup/capture/retirement owner; same numerical enqueue and original default HIP flags"
+      },
+      "resource_contract": {
+        "path": "include/lie/gpu_resources.h",
+        "sha256": "f70bf755ddcacbbeb02e5d99fc387a5546bf87ea418d38311b2e673b657b2879",
+        "implementation_path": "src/gpu_resources.c",
+        "implementation_sha256": "fd8221ebe0fa8ecdacb422c23d3c0b3ab3c429327f6347ddcb957312160b4abe",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-resources-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "additive_contract_receipt": "docs/development/validation/refactor-vision-resources-preparation-2026-10-16.json"
+      },
+      "vision_input_contract": {
+        "path": "include/lie/qwen_vision_input.h",
+        "sha256": "c3734399c68a66e306daabda683d15eab8f349dc678a2774be10e56ee0067773",
+        "implementation_path": "src/models/qwen_vision_input.c",
+        "implementation_sha256": "a2460bffaa87b2e3998ccb6af6107e31a83c2b16d53adde5ebe49a73ae63c996",
+        "layout_contract": "include/lie/qwen_vision_layout.h",
+        "layout_sha256": "077149850a2964d04b9044195cbd4d7b8717e031c43b88ccd1a8cccac3588ce4",
+        "preparation_receipt": "docs/development/validation/refactor-vision-storage-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "encoder_ownership_retired": false
+      },
+      "session_host_storage_contract": {
+        "path": "include/lie/session_storage.h",
+        "sha256": "45dffd18e24da22665b0a200b2c0a2bcdca2abdb7373c787aab0092e77537f1c",
+        "implementation_path": "src/session_storage.c",
+        "implementation_sha256": "921569d655b4c876702a45a41d3ab21cbef802beaeac40158748bd0fde51cb7d",
+        "preparation_receipt": "docs/development/validation/refactor-qwen-session-host-preparation-2026-10-17.json",
+        "GPU_qualified": false,
+        "remaining": "Outer Session/Model/layer-forward control, snapshot and image/controller objects, private projection retirement and final hardware/model/client/performance gates remain."
+      },
+      "session_control_contract": {
+        "path": "include/lie/qwen_session_control.h",
+        "sha256": "21bae52634c389be81d4e671f35805d32c55239a7b589ce41fa0e37175a8f5fa",
+        "implementation_path": "src/models/qwen_session_control.c",
+        "implementation_sha256": "69c76baf8e5ddff9c2247ea8baf24639e797f65683f56db891689d1ff2fc7b21",
+        "preparation_receipt": "docs/development/validation/refactor-qwen-session-control-preparation-2026-10-17.json",
+        "GPU_qualified": false,
+        "remaining": "Decode/batch/model lifecycle/layer-forward, private controller/image/snapshot objects, ownership/numerical-profile source composition and final hardware/client/performance gates remain."
+      }
+    },
+    {
+      "role": "Qwen numerical queue/topology",
+      "path": ".deps/gufo-state-access-refactor-e-provider-r51-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "sha256": "567e41519216e83156108200aebe2557d8a5197303c7f02f4793364e4f318e59",
+      "current_owner": "C17 Run/capture/retirement; remaining transitional layer/forward orchestration",
+      "roadmap_items": [
+        "0b.1",
+        "5a.2",
+        "6.2"
+      ],
+      "remaining": "Layer/forward orchestration and final recoverable root remain transitional. Actual storage and matrix/scratch retirement use C17 checked contracts; no release_legacy caller remains in selected Executor.",
+      "resource_contract": {
+        "path": "include/lie/gpu_resources.h",
+        "sha256": "f70bf755ddcacbbeb02e5d99fc387a5546bf87ea418d38311b2e673b657b2879",
+        "implementation_path": "src/gpu_resources.c",
+        "implementation_sha256": "fd8221ebe0fa8ecdacb422c23d3c0b3ab3c429327f6347ddcb957312160b4abe",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-resources-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "additive_contract_receipt": "docs/development/validation/refactor-vision-resources-preparation-2026-10-16.json"
+      }
+    },
+    {
+      "role": "Matrix resources",
+      "path": "src/matrix_runtime.c",
+      "sha256": "5572c2d698dfb4f91ff181d27887800ee69dd2a72eb621b83d7b0aaf68cda8b7",
+      "current_owner": "C17 checked matrix/cache, GPU scratch arena and graph owners",
+      "roadmap_items": [
+        "0.1",
+        "6.2"
+      ],
+      "remaining": "Remove release_legacy only after final model-root close can retain/retry failed resources; graphs must retire before handles.",
+      "scratch_contract": {
+        "path": "include/lie/gpu_scratch.h",
+        "sha256": "e92a4aa0be785f78fa377b2dd77076c6a97de1793f12f677ef49860570b6e930",
+        "implementation_path": "src/gpu_scratch.c",
+        "implementation_sha256": "044d6bdb701649c144e75d9fc6146b6d0e944df8069eeefc5f730e444dbc57cb",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-scratch-preparation-2026-10-16.json",
+        "owner": "One explicit creator-thread/device/stream arena root per selected Qwen Executor; generic backend callbacks, no global registry",
+        "gpu_qualified": false
+      },
+      "graph_contract": {
+        "path": "include/lie/gpu_graphs.h",
+        "sha256": "59ca1d8c94ded4491d466434cbf40998ef71a136f0ea2b51f051dfc924faf2c5",
+        "implementation_path": "src/gpu_graphs.c",
+        "implementation_sha256": "7ed98ea27fa95df37c265cd3245a1e7fca5974137691eca145759d7f645a2295",
+        "preparation_receipt": "docs/development/validation/refactor-gpu-graphs-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "owner": "Creator-thread C17 graph/warmup/capture/retirement owner; same numerical enqueue and original default HIP flags"
+      }
+    },
+    {
+      "role": "Qwen host numerical selection",
+      "path": "src/models/qwen_dense.c",
+      "sha256": "0964adcac0a85dcdc4ed58a27c118078a15b0e7ac5995daa4cf02a3f070f3653",
+      "current_owner": "C17 dense/launch selectors, route-map state and MMQ tile/grid policy; full reached coverage incomplete",
+      "roadmap_items": [
+        "0b.1",
+        "5a.2"
+      ],
+      "remaining": "Extend requested/compiled/resolved/reached witnesses beyond ordinary Dense40 to fused/routed/recurrent/attention and model features.",
+      "route_contract": {
+        "path": "include/lie/qwen_route.h",
+        "sha256": "6a058eb2d1add49dc3a5c38bf9e45a38ac099d13650a1750db54effa8a7bce68",
+        "owner": "One C17 state per executor; explicit by-value limits for seven MMQ wrappers",
+        "preparation_receipt": "docs/development/validation/refactor-qwen-route-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_mmq_contract": {
+        "path": "include/lie/quantized_matrix.h",
+        "sha256": "0ac262b33b53c60e3f69cd4fd1ea7f91a35ddfe37420211e5d98a51046b0b86e",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-policy-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_fragment_contract": {
+        "path": "kernels/hip/matrix_fragments.hpp",
+        "sha256": "dec46470b93a7f2a8b0237d045858ab65a93adea59e41f84ea6b0b8132c8126c",
+        "preparation_receipt": "docs/development/validation/refactor-matrix-fragments-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_packed_dot_contract": {
+        "path": "kernels/hip/packed_dot.hpp",
+        "sha256": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
+        "preparation_receipt": "docs/development/validation/refactor-packed-dot-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_mmq_quantizer_contract": {
+        "path": "kernels/hip/mmq_quantizer.hpp",
+        "sha256": "569bcd8690facaf3e0755a0aee0a345cde6b0b95f3ee10ffe29d0471e67bfe90",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-quantizer-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_encoded_format_contract": {
+        "layouts_path": "kernels/hip/quantized_formats.hpp",
+        "layouts_sha256": "08e901a8861381becf577a4f447b24bcf20ed7732dcfd619b93a5861e703e1fb",
+        "codebooks_path": "kernels/hip/quantized_codebooks.hpp",
+        "codebooks_sha256": "478f2e93a84a6cb220a46c77c109923cf16089943af3c5ce41702b90ac00dc98",
+        "preparation_receipt": "docs/development/validation/refactor-quantized-formats-preparation-2026-10-16.json",
+        "scope": "Qwen/GLM MMQ private bindings and existing owned Q8/MMVQ layout/table imports; no new format admission",
+        "gpu_qualified": false
+      },
+      "shared_quantized_support_contract": {
+        "support_path": "kernels/hip/quantized_support.hpp",
+        "support_sha256": "c25504feb66fb783e642ff06796a6a3690c8104008c9977e42eed3c1633d75cf",
+        "geometry_path": "include/lie/quantized_geometry.h",
+        "geometry_sha256": "ab9cdf148bf0d11c834df8aa57b024d6604ef2a3d4cd33ffb93bf7be0886fc36",
+        "host_division_path": "include/lie/fast_division.h",
+        "host_division_sha256": "ca564db4f72e1f8f3cbe9eea40bdf5da8680f7991f852c8138cd162ed8100874",
+        "preparation_receipt": "docs/development/validation/refactor-quantized-support-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_quantized_dot_contract": {
+        "path": "kernels/hip/quantized_dot.hpp",
+        "sha256": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+        "preparation_receipt": "docs/development/validation/refactor-quantized-dot-preparation-2026-10-16.json",
+        "scope": "22 wrappers and Q4 fragment; 21 identical shared wrappers and separate original base/ordered IQ2 arithmetic; existing owned vector imports",
+        "gpu_qualified": false
+      },
+      "shared_mmq_matrix_contract": {
+        "path": "kernels/hip/mmq_matrix.hpp",
+        "sha256": "3de28c1f906773b6b8cdcda40ddc118898086e4f77815f6f9eb24b4b31fc3430",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-matrix-preparation-2026-10-16.json",
+        "scope": "54 numerical functions; shared tiled/stream-K/format loaders/dots/writeback/fixup; Qwen false output default and selected GLM half-output behavior preserved",
+        "remaining": "Five legacy host compatibility helpers and model/session/graph roots remain; arena and loan metadata now use C17, final GPU qualification deferred",
+        "gpu_qualified": false,
+        "remaining_resource_owner": {
+          "paths": {
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/common.hpp": "740a1c2163a338237657da0e07ff38e4563959cfea4053e4a89f000dbc2d14c6",
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_ggml_stubs.hip.cpp": "866b8bd165828d2a5d96e13b1861349f8126a0e0ac316786a062560073a85803",
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp": "db51487e7be1d24bd1e7bb8c4e0ba818f44d2d6c281dda65ce4f1a073af3c9bb",
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "bc9c286e6e1c6c29f85330b9562e90adf60f4219afae46c7f84b4def15dd07f0",
+            ".deps/gufo-state-access-refactor-e-provider-r37-20261016/src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "24383e820bcf87e92e41acd199bac9003f4d203925648de4c1a9ab12dd54b800"
+          },
+          "chain": [
+            "Executor::Experts/GatedExperts/MoeBatch and fixed Q2 down -> explicit root parameters",
+            "Borrowed C++ context/pool views -> C17 lie_gpu_scratch metadata and HIP backend callbacks",
+            "256-byte aligned LIFO arena: initial256MiB, power-of-two growth only with no live loans and original device drain/free/allocate order"
+          ],
+          "remaining": "Final model/session/graph root must retain failures and retire captured/queued consumers before scratch/matrix/stream close. CPU LIFO release is not GPU retirement; transitional destructor abort and matrix release_legacy are not recoverable retirement.",
+          "roadmap_items": [
+            "0.1",
+            "5a.2",
+            "6.2",
+            "6.3"
+          ],
+          "preparation_receipt": "docs/development/validation/refactor-gpu-scratch-preparation-2026-10-16.json"
+        }
+      }
+    },
+    {
+      "role": "Qwen HC deferred state",
+      "path": "src/models/qwen_hc_state.c",
+      "sha256": "a62b0ce76264467e5f7c8a8073b47ef71a8b935ecd991310888ca64adadd5a70",
+      "current_owner": "C17 borrowed pending identities",
+      "roadmap_items": [
+        "0.1",
+        "5a.2"
+      ],
+      "remaining": "Final numerical/graph/model qualification deferred; no scratch/root allocation ownership claim."
+    },
+    {
+      "role": "Qwen recurrent and rollback views",
+      "path": "include/lie/qwen_recurrent.h",
+      "sha256": "6d7f4fafcfa6500686139be7f16e9ed97fcee1a1d3acf3d012d0d850767bddc5",
+      "current_owner": "C17 descriptors and ordered launch plans",
+      "roadmap_items": [
+        "0.1",
+        "5a.2"
+      ],
+      "remaining": "Keep1..7 snapshots and batch views remain borrowed; qualify arithmetic/state/graphs at final E gate."
+    },
+    {
+      "role": "GLM session resources",
+      "path": "src/models/glm53/session_state.h",
+      "sha256": "9f1905b63b59eea813c5192f23bc94ddcc6aac63a990d6f4e805b3afa2744815",
+      "current_owner": "C17 session with private GPU buffers",
+      "roadmap_items": [
+        "0.1",
+        "0b.1",
+        "6.2"
+      ],
+      "remaining": "Session/model admission and checked retirement retain catalog/payload parents through shared C17 mapped-file close after GPU consumers retire. GPU buffer-list/registration host metadata and retained LIFO descriptor retirement are now C17-owned; native SDK context/handles remain HIP leaves. Final common model/session ownership and actual hardware failure qualification stay open.",
+      "checked_release_contract": {
+        "path": "include/lie/release_plan.h",
+        "sha256": "ab85d627ac776d22c193b0d8b973a4b1da8397baefb8b7302cbc0ea17e46009d",
+        "GPU_context": "src/models/glm53/gpu.hip.cpp",
+        "GPU_context_sha256": "0ed97ac86e707f6d4d65e7cc8acd6813007b22a66afc35bec75c2538276f5089",
+        "preparation_receipt": "docs/development/validation/refactor-checked-roots-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      },
+      "GPU_buffer_registry_contract": {
+        "path": "src/models/glm53/gpu_buffer_registry.h",
+        "sha256": "04e032793ffdf7b6f2c126be271f9c7a41d511d71ff10401ede40afbacddeaa2",
+        "implementation_path": "src/models/glm53/gpu_buffer_registry.c",
+        "implementation_sha256": "ac385180d082cd9533af0528983ed346272a4fa487b02b3cd604c973d80fc01c",
+        "preparation_receipt": "docs/development/validation/refactor-glm-buffer-registry-preparation-2026-10-17.json",
+        "GPU_qualified": false
+      }
+    },
+    {
+      "role": "GLM private numerical dependency",
+      "path": "src/models/glm53/qwen_mmq_wrapper.hip.inc",
+      "sha256": "6a033f560b03c4297c6117cfcbee2998de7939c8b0c907803beffb843cb18f3f",
+      "current_owner": "Transitional private MMQ numerical adapter; shared C17 LDS footprint owner",
+      "roadmap_items": [
+        "5a.2",
+        "7.1"
+      ],
+      "remaining": "Retire old type/header/link dependencies only after equivalent owned MMQ and original-format callers are qualified.",
+      "shared_mmq_contract": {
+        "path": "include/lie/quantized_matrix.h",
+        "sha256": "0ac262b33b53c60e3f69cd4fd1ea7f91a35ddfe37420211e5d98a51046b0b86e",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-policy-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_fragment_contract": {
+        "path": "kernels/hip/matrix_fragments.hpp",
+        "sha256": "dec46470b93a7f2a8b0237d045858ab65a93adea59e41f84ea6b0b8132c8126c",
+        "preparation_receipt": "docs/development/validation/refactor-matrix-fragments-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_packed_dot_contract": {
+        "path": "kernels/hip/packed_dot.hpp",
+        "sha256": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
+        "preparation_receipt": "docs/development/validation/refactor-packed-dot-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_mmq_quantizer_contract": {
+        "path": "kernels/hip/mmq_quantizer.hpp",
+        "sha256": "569bcd8690facaf3e0755a0aee0a345cde6b0b95f3ee10ffe29d0471e67bfe90",
+        "preparation_receipt": "docs/development/validation/refactor-mmq-quantizer-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      },
+      "shared_encoded_format_contract": {
+        "layouts_path": "kernels/hip/quantized_formats.hpp",
+        "layouts_sha256": "08e901a8861381becf577a4f447b24bcf20ed7732dcfd619b93a5861e703e1fb",
+        "codebooks_path": "kernels/hip/quantized_codebooks.hpp",
+        "codebooks_sha256": "478f2e93a84a6cb220a46c77c109923cf16089943af3c5ce41702b90ac00dc98",
+        "preparation_receipt": "docs/development/validation/refactor-quantized-formats-preparation-2026-10-16.json",
+        "scope": "Qwen/GLM MMQ private bindings and existing owned Q8/MMVQ layout/table imports; no new format admission",
+        "gpu_qualified": false
+      },
+      "shared_quantized_support_contract": {
+        "support_path": "kernels/hip/quantized_support.hpp",
+        "support_sha256": "c25504feb66fb783e642ff06796a6a3690c8104008c9977e42eed3c1633d75cf",
+        "geometry_path": "include/lie/quantized_geometry.h",
+        "geometry_sha256": "ab9cdf148bf0d11c834df8aa57b024d6604ef2a3d4cd33ffb93bf7be0886fc36",
+        "host_division_path": "include/lie/fast_division.h",
+        "host_division_sha256": "ca564db4f72e1f8f3cbe9eea40bdf5da8680f7991f852c8138cd162ed8100874",
+        "preparation_receipt": "docs/development/validation/refactor-quantized-support-preparation-2026-10-16.json",
+        "gpu_qualified": false
+      }
+    },
+    {
+      "role": "Qwen text tokenizer",
+      "path": "src/models/qwen_tokenizer.c",
+      "sha256": "3ed208afb87fa379a96bdb8d8935f725315eb4c525e3b2bfaada6855243cc04a",
+      "current_owner": "Owned C17 vocabulary/BPE owner",
+      "roadmap_items": [
+        "6.1",
+        "6.3"
+      ],
+      "remaining": "Text paths retain accepted qualification; vision preparation and private Model/Session consumers remain delegated."
+    },
+    {
+      "role": "Qwen sampling/vision bridge",
+      "path": "adapters/gufo.cpp",
+      "sha256": "cecf47e2bd48d3a4bc0ab7ede1327252c771f3e06577bea0c2a75abb7a0479d1",
+      "current_owner": "C17 sampling operations with transitional SamplerState/vision objects",
+      "roadmap_items": [
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "remaining": "Published Encoder/Embedding/parent close is checked and retained. Final model/weight-binding metadata, Vision Prepare and unpublished Qwen creation failure ownership remain; sampling/RNG/vocabulary and final GPU qualification stay open.",
+      "vision_input_contract": {
+        "path": "include/lie/qwen_vision_input.h",
+        "sha256": "c3734399c68a66e306daabda683d15eab8f349dc678a2774be10e56ee0067773",
+        "implementation_path": "src/models/qwen_vision_input.c",
+        "implementation_sha256": "a2460bffaa87b2e3998ccb6af6107e31a83c2b16d53adde5ebe49a73ae63c996",
+        "layout_contract": "include/lie/qwen_vision_layout.h",
+        "layout_sha256": "077149850a2964d04b9044195cbd4d7b8717e031c43b88ccd1a8cccac3588ce4",
+        "preparation_receipt": "docs/development/validation/refactor-vision-storage-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "encoder_ownership_retired": false
+      },
+      "vision_matrix_contract": {
+        "path": "include/lie/qwen_vision_matrix.h",
+        "sha256": "866f2bffebe820c09b76e5a223393b710cb6b3d9005e2aed9a08049798f64cd2",
+        "implementation_path": "src/models/qwen_vision_matrix.c",
+        "implementation_sha256": "101d6136d376c0dc36dd6b9200dedfecc6b26e1f258d2f89387bbb369df10ac9",
+        "SDK_bridge": "kernels/hip/qwen_flash/vision_matrix.cpp",
+        "SDK_bridge_sha256": "765e0b94d899bfa651a231472a1d6ed5d80b93d561348c7f3bce189341192f95",
+        "preparation_receipt": "docs/development/validation/refactor-vision-matrix-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "allocation_BLAS_stream_ownership_retired": false
+      },
+      "vision_resource_contract": {
+        "path": "include/lie/gpu_transfers.h",
+        "sha256": "a90a656885dd1a20e473127c3af82e1a9f16f4daa964e10030ab47bc36d60df2",
+        "implementation_path": "src/gpu_transfers.c",
+        "implementation_sha256": "cf91d5d7eb61378c9b1e7a6472ef5394475a5940f1db2aecb5141546f8c02c50",
+        "bridge_path": "include/lie/hip_vision_resources.hpp",
+        "bridge_sha256": "d9267ba00de18aa5727e5f65abb520534a2f10873456bdc04d756950cf5732a2",
+        "preparation_receipt": "docs/development/validation/refactor-vision-resources-preparation-2026-10-16.json",
+        "GPU_qualified": false,
+        "owner": "C17 registered Encoder/frame/Embedding allocations, nonblocking stream/BLAS and deferred host staging; numerical leaves are owned HIP"
+      },
+      "vision_numerical_contract": {
+        "path": "include/lie/hip_qwen_vision_kernels.h",
+        "sha256": "cdf9613a1ea07b01c60020a28297ece1cc854e0ce63d783195f6cbeab77c498a",
+        "geometry_path": "src/models/qwen_vision_launch.c",
+        "geometry_sha256": "3cbb8af2bcd8df92c022d67f1797eaf75f6d3667c4fb04cdf0d0dea580d6051b",
+        "numerical_path": "kernels/hip/qwen_vision/kernels.hpp",
+        "numerical_sha256": "2bd60dbe997a58754068e3725f4029e38a94df340629dbd091d6047723d20f84",
+        "launch_path": "kernels/hip/qwen_vision/launch.hip",
+        "launch_sha256": "3d641548cf1a1b1b2c679d96a5b218df2db343a1cea90b7f952ab574af613950",
+        "original_compiler_context": "O2, same options as encoder, separate from text fast-math",
+        "preparation_receipt": "docs/development/validation/refactor-vision-kernels-preparation-2026-10-16.json",
+        "GPU_qualified": false
+      }
+    }
+  ],
+  "protected_pending_inventory": "docs/development/validation/refactor-pending-source-2026-10-15.json",
+  "protected_pending_path_count": 68,
+  "gpu_run": false,
+  "performance_assessed": false
+}

@@ -25,8 +25,13 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
   if (rc == LIE_OK)
     rc = lie_core_resident_acquire(w, j, &sequence, &error);
   if (rc != LIE_OK) {
+    lie_error sequence_error = {0};
+    lie_status retired = lie_core_sequence_retire(w, &sequence, j, NULL, NULL, &sequence_error);
+    if (retired != LIE_OK)
+      lie_core_append_lifecycle_error(&error, &sequence_error, "close",
+                                      "sequence_close_failed");
     lie_status closed = lie_core_close_vision_prompt(&vision, &error);
-    if (rc == LIE_BACKEND_FAILED || closed != LIE_OK)
+    if (rc == LIE_BACKEND_FAILED || closed != LIE_OK || retired != LIE_OK)
       lie_worker_poison(w, &error);
     lie_core_finish_job(w, index, LIE_FINISH_BACKEND, error.message);
     return LIE_PREP_FINISHED;
@@ -36,7 +41,7 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
                           &error);
   if (rc != LIE_OK) {
     lie_error close_error = {0};
-    lie_status closed = lie_sequence_close(&sequence, &close_error);
+    lie_status closed = lie_core_sequence_retire(w, &sequence, j, NULL, NULL, &close_error);
     if (closed != LIE_OK)
       lie_core_append_lifecycle_error(&error, &close_error, "close",
                                       "sequence_close_failed");

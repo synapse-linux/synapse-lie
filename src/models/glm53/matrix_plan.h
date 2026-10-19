@@ -82,6 +82,16 @@ typedef struct {
     bool routed, unique;
     bool q8_recon_enabled, bf16_matrix_enabled, router_matrix_enabled;
 } lie_glm53_batch_matrix_request;
+typedef enum {
+    GLM53_BATCH_PAIR_Q8_DENSE,
+    GLM53_BATCH_PAIR_QWEN_MMQ
+} lie_glm53_batch_matrix_pair_route;
+typedef struct {
+    uint32_t k, m;
+} lie_glm53_heads_binding;
+typedef struct {
+    bool half_qkv, chunk;
+} lie_glm53_kda_prefill_route;
 
 /* Pure C17 planning: no allocation, payload read, GPU access or launch.
  * A valid but unsupported fast path resolves to the existing generic kernel.
@@ -104,6 +114,15 @@ lie_status lie_glm53_kda_qkv_group_plan_make(const lie_gguf_tensor *q,
 lie_status lie_glm53_kda_lowrank_group_plan_make(const lie_gguf_tensor *fa,
     const lie_gguf_tensor *beta,const lie_gguf_tensor *ga,bool decode,
     bool enabled,bool *grouped,lie_error *);
+/* Only the reached multi-token host admission. Callers retain ordered
+ * scratch checks, state/history publication and numerical launches. */
+lie_glm53_kda_prefill_route lie_glm53_kda_prefill_route_make(uint32_t tokens,
+    bool half_qkv_enabled,bool chunk_enabled);
+/* Decode grouping falls back on a mismatch; half prefill reports its existing
+ * binding error instead. Both use the same original Q4_K/Q8_0 contract. */
+bool lie_glm53_kda_qkv_half_binding_matches(const lie_gguf_tensor *q,
+    const lie_gguf_tensor *k,const lie_gguf_tensor *v);
+bool lie_glm53_kda_packed_output_binding_matches(const lie_gguf_tensor *output);
 /* Immutable role/phase catalog. Unbound or nonmatrix roles remain invalid;
  * all other plans derive from actual admitted GGUF tensors. No GPU work. */
 lie_status lie_glm53_matrix_catalog_make(
@@ -113,6 +132,18 @@ lie_status lie_glm53_matrix_catalog_from_model(const lie_glm53_model *,
     const lie_glm53_matrix_profile *,lie_glm53_matrix_catalog *,lie_error *);
 lie_glm53_batch_matrix_route lie_glm53_batch_matrix_route_make(
     const lie_glm53_batch_matrix_request *);
+/* Preserve the paired prefill priority: identical direct Q8 matrices use the
+ * dense pair even when a single projection would select Q8 reconstruction.
+ * All other pairs reach the original per-member binding and MMQ checks. */
+lie_glm53_batch_matrix_pair_route lie_glm53_batch_matrix_pair_route_make(
+    const lie_gguf_tensor *,const lie_gguf_tensor *,bool routed);
+/* Same exact Q8_0 per-head binding for batch prefill and decode. Invalid
+ * input leaves the output untouched; callers preserve their phase errors. */
+bool lie_glm53_heads_binding_make(lie_glm53_role,const lie_gguf_tensor *,
+    lie_glm53_heads_binding *);
+/* Original compact-expert prefill and fused-decode tensor contract. */
+bool lie_glm53_compact_expert_binding_matches(lie_glm53_role,
+    const lie_gguf_tensor *);
 #ifdef __cplusplus
 }
 #endif

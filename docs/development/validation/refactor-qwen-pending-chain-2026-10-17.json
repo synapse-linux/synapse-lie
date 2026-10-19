@@ -1,0 +1,30 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "6.2",
+  "scope": "Selected Qwen pending decode chain allocation, anchor replacement and draft append for isolated and batched decode",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_recipe": "adapters/gufo-state/qwen-pending-chain-owned-edits.json",
+  "source_recipe_sha256": "533c009ba0ca674af04dc3a8fb15372de274e813cd024cd268c3cc975b43164b",
+  "selected_engine_sha256": "d0daf5764b3c509e2b487e1e53ce2bc6dbe10a059b32ac033587063a1fb6538d",
+  "provider_build_receipt": "evidence/ref-e-pending-chain-r181-20261017/result.json",
+  "provider_build_receipt_sha256": "0ae0ebf875207afbfa89eb7f4d69b53262dcc93447e8a269b78eeee5f08b594d",
+  "checks": [
+    {"name": "focused C17 host build and test", "result": "pass", "exit_code": 0},
+    {"name": "focused ASan/UBSan host build and test with LSAN disabled for ptrace", "result": "pass", "exit_code": 0},
+    {"name": "pinned provider source-bound build", "result": "pass", "exit_code": 0},
+    {"name": "linked bench/server and focused tests build", "result": "pass", "exit_code": 0},
+    {"name": "linked C17 Qwen session-control and decode-cycle tests", "result": "2/2 pass", "exit_code": 0},
+    {"name": "GPU-masked bench build-info", "result": "pass; reports delegated pinned engine", "exit_code": 0},
+    {"name": "git diff --check", "result": "pass", "exit_code": 0}
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "C++ PendingDecode proposal and sampler sidecar",
+    "isolated and batched active forward ownership",
+    "outer provider Model and Session retirement",
+    "original-model MTP, cancellation and failure parity"
+  ]
+}

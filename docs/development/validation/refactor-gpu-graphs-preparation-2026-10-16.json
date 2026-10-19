@@ -1,0 +1,495 @@
+{
+  "schema": "synapse-lie.refactor-gpu-graphs-preparation.v1",
+  "phase_complete": false,
+  "status": "C17 graph state and checked retirement linked through selected Qwen normal/PLE/steering/rollback/vision callers; final model/session roots and GPU acceptance pending",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "optimized_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "qwen_f32_prefill_attention": false,
+  "GPU_run": false,
+  "performance_assessed": false,
+  "source_audit": {
+    "passed": true,
+    "exact_original_and_selected_Run_fixtures": true,
+    "actual_checked_rollback_fixture": true,
+    "numerical_forward_bodies_and_launch_order_unchanged": true,
+    "vision_layout_transfers_unchanged_with_checked_invalidation": true,
+    "rollback_key_predicate_unchanged": true,
+    "C17_graph_state_owner": true,
+    "HIP_backend_default_capture_and_instantiation_flags_unchanged": true,
+    "unchanged_HIP_files": {
+      "kernels/hip/architecture.inc": "8d672c271bdd28164453b0443a23c8b5d76d0b1f1cc33f031404c11e671e57be",
+      "kernels/hip/gpu_scratch.cpp": "beafc07eb33901a782523673f34f14952625f3d13f83681c2e54ce52e4ce3d38",
+      "kernels/hip/matrix_fragments.hpp": "dec46470b93a7f2a8b0237d045858ab65a93adea59e41f84ea6b0b8132c8126c",
+      "kernels/hip/mmq_matrix.hpp": "3de28c1f906773b6b8cdcda40ddc118898086e4f77815f6f9eb24b4b31fc3430",
+      "kernels/hip/mmq_quantizer.hpp": "569bcd8690facaf3e0755a0aee0a345cde6b0b95f3ee10ffe29d0471e67bfe90",
+      "kernels/hip/packed_dot.hpp": "ecc9a2e7f37af6382ed3cbc549cf3fd306414e12c55be9714eb91be6faf44252",
+      "kernels/hip/quantized_codebooks.hpp": "478f2e93a84a6cb220a46c77c109923cf16089943af3c5ce41702b90ac00dc98",
+      "kernels/hip/quantized_dot.hpp": "8d135d0f4fa27f3c52e244e8bf33539185e0086d977fe8e1cf0669417c15f3b2",
+      "kernels/hip/quantized_formats.hpp": "08e901a8861381becf577a4f447b24bcf20ed7732dcfd619b93a5861e703e1fb",
+      "kernels/hip/quantized_support.hpp": "c25504feb66fb783e642ff06796a6a3690c8104008c9977e42eed3c1633d75cf",
+      "kernels/hip/quantized_traits.hpp": "77873cefc82589f17e2ec4d7ef4a3afe2b61145276fdc980161a7abe80c4fd29",
+      "kernels/hip/qwen_flash/activations.hip": "150f4249cd57f300eef7efa7293a2ef6041e278f79e9989c9a1c720fd11c9565",
+      "kernels/hip/qwen_flash/attention.hip": "812060933a254ed4d45e048ffdb7aeeae7670bf82bfaff9251a98f3fca9c0019",
+      "kernels/hip/qwen_flash/attention.hpp": "a8af4d09b6c3769fffd05b22b5fa7c87eee3cddcae83bef0fe3718c318213059",
+      "kernels/hip/qwen_flash/attention_prepare.hip": "650d5b51ca76948ef5af76968652cd1ee4bbd786a35341fb13afbb0f9fd0e5e2",
+      "kernels/hip/qwen_flash/attention_prepare.hpp": "4908ae935f670dcaa09a7efec5d4f078399b1338541e416f9d3bf9fca22506eb",
+      "kernels/hip/qwen_flash/embedding_norm.hip": "402d9dbb8d0300d4df3b898e044fb6e05e42b2fc01d4d6f3c5ff30f13184d609",
+      "kernels/hip/qwen_flash/embedding_norm.hpp": "e4b772e3773ff41fbb13ba05789f3a026c99c97c89f2b9cd896ace848d996c05",
+      "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+      "kernels/hip/qwen_flash/f16_projection.hip": "c1b37c2e9852eff3d509f2ee961d8dcedf2267b9c128a9115416a55083005ef7",
+      "kernels/hip/qwen_flash/hc.hip": "c837fc5d110a606a9d4ed072705ce1bb35d2e82db52040899ced3493a8568939",
+      "kernels/hip/qwen_flash/hc_combine.hpp": "db90ddef1fcd4cd006fbefd3087025627ab753c20c07de2cdc3d580005e86099",
+      "kernels/hip/qwen_flash/hc_deferred.hpp": "9c31d82f0a2e52be1a75941f75cd38a2bf9fd0f8e7ba15206f0d8f31e9c4e6aa",
+      "kernels/hip/qwen_flash/hc_down_f16.hip": "22eb86296b45be0883d25d0c4ce95758a553e077e2a7f25cfd078997fb7606e2",
+      "kernels/hip/qwen_flash/hc_mix_epilogue.hpp": "8e07431d70a2e41448697655b18bc1a8b32a84fb67e99e5991bb486ef11b7875",
+      "kernels/hip/qwen_flash/indexer.hip": "2f76b02845c9ad6a462ae6fe8fe3682dede85dfccfb06f96bea8896bfdcc9d34",
+      "kernels/hip/qwen_flash/indexer.hpp": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+      "kernels/hip/qwen_flash/iq2_magnitudes.hpp": "e25c13df8c2172e3deb05022084396ad21c64fbb2c40b542d5678d1b96d2932f",
+      "kernels/hip/qwen_flash/iq2_signs.hpp": "a09682a9303cf859251f397c09e0997ca083dda47a01601e0bba185d2257a4ee",
+      "kernels/hip/qwen_flash/matrix_runtime.cpp": "29b2e00162fe5a0dd8e55ed769eb559bf90a986672c21b205d1bbf45e0aff6c2",
+      "kernels/hip/qwen_flash/moe_batch_wave64.hip": "b85d871a8183c403d3e9d18a8de3a2012ddc0aacec94a5715c7864faaaf07660",
+      "kernels/hip/qwen_flash/moe_batch_wave64.hpp": "1ac33937aaa7f2641d0e96df2d32d9ffda7023dfcb39fe5ff4ebd0afc3f90a9b",
+      "kernels/hip/qwen_flash/moe_dot.hpp": "0207ea4b4259560a97e6148ac72634e3787f587f85450a3757db85bfc1e4724d",
+      "kernels/hip/qwen_flash/moe_layout.hpp": "5831660f46a0d2ad4d3515f778cccf97c5065d9e3518f1e9b5f09b79ced7431b",
+      "kernels/hip/qwen_flash/moe_vector.hip": "5e2091e2cf1df45af6ccaf2354ba12b82580f9b25cca3630ed0563d4c9f77c72",
+      "kernels/hip/qwen_flash/moe_vector.hpp": "21e523e933239b750e2ab68a0c330bc833787bca64ef4ea3d230eaaf576fd2e0",
+      "kernels/hip/qwen_flash/mtp_hidden.hip": "26852200fec44e4c3feaf1499b3926e4e5051f5d20977a955577dfc3e10196fb",
+      "kernels/hip/qwen_flash/mtp_hidden.hpp": "056c80302db85f003815f1f2a1d8c00cdc8cd6e905af7ebba252ef6aefff3af5",
+      "kernels/hip/qwen_flash/q8_gemm.hip": "6666d8839f69d5ba024662b7c000c708b953faf63f5b9f17857fb26247e706a2",
+      "kernels/hip/qwen_flash/q8_layout.hpp": "dc92f2595b83f0bbadabb1ad07764e2a3ea9b118bad936e7b0a19b256f64b8c3",
+      "kernels/hip/qwen_flash/q8_math.hpp": "c43d15a2ecfdc37bed4c6ab27d781d05aa0c3208b4af36fd480a32afd214eca1",
+      "kernels/hip/qwen_flash/q8_stage.hip": "a22b7c86c2d133f62ccea3d41137931669cc50dad68041cb14ba09c457b80aed",
+      "kernels/hip/qwen_flash/q8_wave64.hip": "d1fdbb15dbe7b124b8807af3196d1fb89df006664fbc733226fc3f00659b3720",
+      "kernels/hip/qwen_flash/q8_wave64.hpp": "4992a34e34de49978d1eecaea8c98dd5e09126c874fef1dfa6c6f957a5df4a9b",
+      "kernels/hip/qwen_flash/recurrent.hip": "d85a14915dbebb84b3bfd999d0bae7470db157620a1a812e90fcfa576652a5c9",
+      "kernels/hip/qwen_flash/recurrent.hpp": "32b34895a29f62c539e5ea9c9fa316ab00ab27eeb4823b18f26bdf8f3df1e8e9",
+      "kernels/hip/qwen_flash/reductions.hpp": "3582a1569f60fcade7785eb9f7ecf267ef96defab4327067507a8805599081d3",
+      "kernels/hip/qwen_flash/rope.hpp": "9bf385a9db433eca3521082a0ad631521c4e1ef9ed6e1ca87b3ead8d79afc2ee",
+      "kernels/hip/qwen_flash/routed.hip": "3ced9f9a0e9590c31d1d7b2832f4f85c0b5c38b03a452a433e6fd747678ddb38",
+      "kernels/hip/qwen_flash/routed.hpp": "c6e3ec40931fb76822cb100e5adf5a2081b0d6895e2e5e2130bfc01f0f490077",
+      "kernels/hip/qwen_flash/router_moe.hip": "5bc994f87173a984c2a3d2432501e778ee90a6b022e5ffd70255e57f13609cac",
+      "kernels/hip/qwen_flash/router_moe.hpp": "39397efa77dbfd72fe5601f4bdf5da6a378ecc361f7a16cd50509865ef9a1776",
+      "kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51",
+      "kernels/hip/qwen_flash/small.hip": "753fd29f2e9c112a20bacbd4e96eeeb211bb9b66ea26f51490797cf08d1f23d7",
+      "kernels/hip/qwen_flash/vector.hip": "d1b2b3d7a1cf44969a03cccf4005f7c2e2a663e8717d3041cda9cba9b2eb7a9d",
+      "kernels/hip/qwen_flash/vector_math.hpp": "3a6f675334cb1b97f480f10b6edb7dac180646007a0fb9644546c808f7d38914",
+      "kernels/hip/selection.hip": "96fbece8766b51ffa87f2cc921188078f04e7888d2b2fc7a59f84f47f5733962",
+      "kernels/hip/selection.hpp": "99d79fdb7cd435417fcab2105bb671ed65ee761e3b90d75a15ce6b7f327656e0"
+    },
+    "GPU_execution": false,
+    "numerical_parity_assessed": false,
+    "performance_assessed": false,
+    "final_model_session_root_retired": false
+  },
+  "original_graph_runs": 5120,
+  "normal_tests": 3,
+  "asan_ubsan_tests": 3,
+  "leak_sanitizer_assessed": false,
+  "corrected_failure_contracts": [
+    "Partial/ambiguous capture end and instantiation retain exact handles",
+    "C++ body exception ends capture before returning failure",
+    "Destroy failure poisons graph execution and retains handles for close/invalidation retry",
+    "Actual rollback caller refuses every row release after graph retirement failure",
+    "Vision descriptor invalidation propagates failure instead of discarding handles"
+  ],
+  "checks": {
+    "source-audit-r2": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/source-audit-r2/result.json",
+      "sha256": "7da31b55b2cd67582c964b0cd2d3c53496374c277feef54c0fba267cad0b951d",
+      "exit_code": 0,
+      "elapsed_s": 1.1275063809007406,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 43.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 45.125
+      }
+    },
+    "consumer-syntax-r2": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/consumer-syntax-r2/result.json",
+      "sha256": "2e479449a22391295104c6ab0dd4daa1a0833a8cd15793016a24b8d92dc106ab",
+      "exit_code": 0,
+      "elapsed_s": 4.234896265901625,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 61.625
+      }
+    },
+    "host-normal-r5": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/host-normal-r5/result.json",
+      "sha256": "c5651f62b439dbb4cb8a41740293fc82e9a6099e8ef8b89e6a4ee2c27308caaf",
+      "exit_code": 0,
+      "elapsed_s": 3.148363002575934,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 60.25
+      }
+    },
+    "host-asan-r2": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/host-asan-r2/result.json",
+      "sha256": "3ac2eb855bb9aed42ed1b57508384e9c12b208f1d6924d741c62e7940e5986d7",
+      "exit_code": 0,
+      "elapsed_s": 2.170526558533311,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 62.125
+      }
+    },
+    "strict-c17-r2": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/strict-c17-r2/result.json",
+      "sha256": "ebe49660592719869cdb7c556bc5cf2a2f82bd9febe10ba6d933225240042fc2",
+      "exit_code": 0,
+      "elapsed_s": 1.131926890462637,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 59.5
+      }
+    },
+    "hip-boundary-r2": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/hip-boundary-r2/result.json",
+      "sha256": "ee5f60292608e42d42d715f2c6413a01f702809bc1f499c76b7d3862e207e124",
+      "exit_code": 0,
+      "elapsed_s": 1.0548301814123988,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 44.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 53.375
+      }
+    },
+    "provider-r37": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/provider-r37/result.json",
+      "sha256": "a7c6e16eeaa52f9630644d9ffc8b12f83e6778cd9ca88b91bc048621cea9dcdd",
+      "exit_code": 0,
+      "elapsed_s": 242.39367106929421,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 80.625
+      }
+    },
+    "product-build": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/product-build/result.json",
+      "sha256": "d18b2ad6be14ee0f80ec2bfae953c62c2993b9880627dfb591a2801f56056262",
+      "exit_code": 0,
+      "elapsed_s": 22.88134755846113,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 46.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 76.75
+      }
+    },
+    "glm-build": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/glm-build/result.json",
+      "sha256": "bc1ba2f29ca8d2bcd09f25a305b61b9cde634d70e1790588275a4097fc6a5d67",
+      "exit_code": 0,
+      "elapsed_s": 61.08632593695074,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 31.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 31.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 76.5
+      }
+    },
+    "product-check": {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/product-check/result.json",
+      "sha256": "ba70f749267f6aba5515049d84e5456b2e1da7fb9fdc363311a04cf4dce5b049",
+      "exit_code": 0,
+      "elapsed_s": 1.1248076567426324,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 43.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 49.5
+      }
+    }
+  },
+  "provider_receipt": {
+    "path": "build/refactor-e-provider-r37-20261016/BUILD-RECEIPT.json",
+    "sha256": "a9053603dc0a5fdc0dcc819ceafecaa24621b58fb1c9377088750b93a4142c22",
+    "bound_dispatch_files": 185
+  },
+  "product_review": {
+    "passed": true,
+    "products": [
+      {
+        "path": "build/refactor-e-graphs-product-20261016/synapse-lie-bench",
+        "sha256": "40268938f40f84fef6ddc59b3401bdefe933561396ac752128eea7851502baa9",
+        "bytes": 52626968,
+        "GPU_qualified": false
+      },
+      {
+        "path": "build/refactor-e-graphs-product-20261016/synapse-lie-server",
+        "sha256": "ea2408d306c9a36883260ea18f328012ad78dfd89feb82041b408c62b931ddab",
+        "bytes": 52740872,
+        "GPU_qualified": false
+      },
+      {
+        "path": "build/refactor-e-graphs-glm-20261016/synapse-lie-bench",
+        "sha256": "b88e75567a077469a2ac933a272cb7cef9a8fc263cd0a458cc1b5031221a77ac",
+        "bytes": 4532560,
+        "GPU_qualified": false
+      },
+      {
+        "path": "build/refactor-e-graphs-glm-20261016/synapse-lie-server",
+        "sha256": "e03e32b4ffff51face36c0505c287b9fb241ca4d83eb31111068a56e6a58cc06",
+        "bytes": 4619808,
+        "GPU_qualified": false
+      }
+    ],
+    "provider_receipt_sha256": "a9053603dc0a5fdc0dcc819ceafecaa24621b58fb1c9377088750b93a4142c22",
+    "bound_dispatch_files": 185,
+    "compiler_dependencies": [
+      {
+        "family": "executor",
+        "path": "evidence/refactor-phase-e-gpu-graphs-20261016/executor-actual-dependencies.txt",
+        "sha256": "68d8f76152decd76b2eb1337a028efb0cfdc735cd6cdf39d8269e10a80bfec0f"
+      },
+      {
+        "family": "engine",
+        "path": "evidence/refactor-phase-e-gpu-graphs-20261016/engine-actual-dependencies.txt",
+        "sha256": "0dd379dfa2013ab984f86f1eec84c32c64b0e74c27de8b4f4bfcca7fa60f94e1"
+      },
+      {
+        "family": "adapter",
+        "path": "evidence/refactor-phase-e-gpu-graphs-20261016/adapter-actual-dependencies.txt",
+        "sha256": "a8b078500b087bb86da304d99a32be97b6620523f9dbec95bb8d85e091be6cbd"
+      }
+    ],
+    "GLM_profile_sha256": "6cf90bec4ae8fc87dcaae0e06207dd7579ce36915a85df8a22d8652a25f7bfda",
+    "unchanged_GLM_sources": {
+      "src/models/glm53/batch.hip.inc": "8655e37b03e041ca8bfeafde47bbad8579bb71235bf78120e5aac7a364cbac7e",
+      "src/models/glm53/batch_internal.h": "9b64a566927d5027b16797f586963f8bd5440e19099249f2271ec6df21e51303",
+      "src/models/glm53/batch_layout.c": "0b725ff44774be086fb4e6f23fc8b86506dbff966c211579a8f6f9338ab75ebb",
+      "src/models/glm53/bf16_matrix.hip.cpp": "5e59026fb38b3027c4f2aa597a47da703e667efbc8d94274dc95051134a78c47",
+      "src/models/glm53/capabilities.c": "49732b62e131a2426e7428841d4d840c35f21b9527522c239894ee7fdf74442b",
+      "src/models/glm53/decode_experts.hip.inc": "dbbf550b49394736d22282b5e0e5fe584b50dfe79fd120327002c42aff1d7c29",
+      "src/models/glm53/decode_heads.hip.inc": "b6e6056ea30bfd353e47003b974cdbd76c9a38ade49b028eebc2b6d0475f8bfe",
+      "src/models/glm53/direct_batch.hip.inc": "8946f0f524c0d51424583c6643328497426314d5c97e83ce547d9533965baa0c",
+      "src/models/glm53/dsa.hip.inc": "165cd620ad6edcd3c098ad69f16b585f188ba955650e6180d0f788cf1e8c75ee",
+      "src/models/glm53/dsa_attention_batch.hip.inc": "2c0c139e6799e33d2bd16a0578c4e5dd035dce6eea971f8408f6f2963572bee9",
+      "src/models/glm53/dsa_batch.hip.inc": "37486cb9027b23c3d51769786c2db5bcc637a4fce1cf5e02324a3c2a5505d8f2",
+      "src/models/glm53/executor.c": "164df674ec850dd4877db09a21b6629953757116e673bf36003040901db20eb6",
+      "src/models/glm53/gpu.hip.cpp": "4be3f9ceee3131c8d3f05571b2823afdb0820d686f51fa1564fb5ba1be1bdac7",
+      "src/models/glm53/gpu_buffer_checks.hip.inc": "af8d4733d8598e4663af3294f26b117fc6a9ab55f783f6c3c458776f492ace2a",
+      "src/models/glm53/gpu_internal.h": "01c9112fc41a464055ca4c69eefdf101ab5474c1c4d6ef76d25271523354d5f1",
+      "src/models/glm53/hc_batch.hip.inc": "a7588be40981f23e4ae5b72b6f031e7124f3cc81f1cf89baf0a578ab7855a356",
+      "src/models/glm53/hc_decode.hip.inc": "52bb95217d0c7e8fa4afda1e8c4e0cf95ed7bdaf083dd9d90a14205fc231a4ef",
+      "src/models/glm53/hc_split_body.hip.inc": "f28f736d1c392496c1c9c4c83788f42ae48dd28b77875aa6cf930fb3d6cd52c8",
+      "src/models/glm53/index_plan.c": "4a4bda4fb2ca0ae5807a517e745dc6e3f227f3be6afa82509df4317fe578e1f5",
+      "src/models/glm53/index_plan.h": "3448daf8a3250536917dd5192367368976e971ac1f5f3874aa468ae8c4fa77da",
+      "src/models/glm53/index_scores_prefill.hip.inc": "3e9942fe00866258a9c888631a4c68fb715b18387a863f494c8ebd0056d2bad6",
+      "src/models/glm53/index_scores_wmma.hip.inc": "88fabf37bce300872e382f1b1c9a06bd0dabc384d819a989c10138ad8a56e5a2",
+      "src/models/glm53/index_select_batch.hip.inc": "818f9918d2409e37fdc9a285cc4b3f36ac05332a0b1f43a83f61563af5358887",
+      "src/models/glm53/iq2_grid.inc": "0088cbc603ab06b1537ad571317bb9425d03a0fc1b925ee587d824aa2397f75a",
+      "src/models/glm53/iq2_half_high.inc": "5501711b36619a39e93e02d3f6f4b961e9f827bef400c613ad78f21371ecd559",
+      "src/models/glm53/kda-fused-prep.inc": "93362cee25eb36b0fef5812360b6c282746d87d8cff92f32a8d8de1bf86769c0",
+      "src/models/glm53/kda_chunk.hip.cpp": "8a41e7aa03ee2fa46eb7e64be4f56c28487eed2c5d1a5a090c4807b1b94cf283",
+      "src/models/glm53/kda_chunk_internal.h": "fc77677b69bcbd2c1616af20315753eb92ae7b651ea3b9e93149113a82422f07",
+      "src/models/glm53/kda_chunk_layout.c": "3eba811609d57c37ba83bec192b95a6cd7b7b3f086423750178bb268a5b071e9",
+      "src/models/glm53/kda_chunk_wrapper.hip.inc": "0c1ef0e715e598e4a42e4c160e5b518f20817fc1918feca5710a65b8bcb9b616",
+      "src/models/glm53/kda_kernel.hip.inc": "d969305bd80662f1c5fa78bca0df8e1de85c4602b9134d4f9ef2c95df5aa3844",
+      "src/models/glm53/kda_prefill_kernel.hip.inc": "5d9b154f947cf2a5baa9f6178e22ad3641eed3f664739686b6072f1b2964d0c8",
+      "src/models/glm53/latent_prefill_internal.h": "32f611827404ed4587a5bd70725cc7d52efa05ae55fd7e541734e91bf6cb37b3",
+      "src/models/glm53/latent_prefill_layout.c": "f097d27579b74a6eb7dc9ee946fcced15a2cdf5eba451a9dab2be096f46efaf1",
+      "src/models/glm53/matrix_plan.c": "e666b02775dda1af75a1ec6c99d7251b7df33d1a62cd09c0396c1a7cc1e13579",
+      "src/models/glm53/matrix_plan.h": "436f855e62383f16b9d8fbaf0b517aa0401c83b7596d073efd891216a825eff1",
+      "src/models/glm53/mha_internal.h": "3f97cf2df2eb4471c7948fe342c793e9621c1c4df36e6509d7ae63a43c1ca2a4",
+      "src/models/glm53/mha_layout.c": "af361a671dcba297abf309fad925bb3891b3d52244d5eb701a2bc1998e80cfff",
+      "src/models/glm53/numeric.hip.inc": "a332aaa47777469f6d535f5fadc437f80ccdfd8f42b6795143081ac89618896e",
+      "src/models/glm53/phase_policy.h": "41a2608bf74d46b41967cd8120f357b41ad25675a67e5d288dbd0069add00c89",
+      "src/models/glm53/q8_decode_pipeline.hip.inc": "9c4539bb9bf4a3246b11b8c76db512fce7b00c034755cd429f8367ff2fb791e8",
+      "src/models/glm53/q8_recon_hgemm.hip.cpp": "badf97918a8cc809b16e333f0d0f40f32851fd2032eaaa7bb9e79635166301ee",
+      "src/models/glm53/q8_recon_wrapper.hip.inc": "1916ef620128449306a6bb5d8875f28927c051b25047dde93ca2fe1c42cb45c3",
+      "src/models/glm53/q8_short_rows.hip.inc": "b94aad30eb41614c65f6ebd71bf1c24e7c5b1f3f296ca7f5a73e4eb9c99be724",
+      "src/models/glm53/qwen_dense.hip.cpp": "dc51738e908c11bfa42c7f9d29d8ca994fde9594b1c8920d784b17255c5b2884",
+      "src/models/glm53/qwen_dense_body.hip.inc": "7ad731ab98c5599dabb3b00fda4cba297ca012d6d6e4c20e52b2e01265c9a101",
+      "src/models/glm53/qwen_dense_internal.h": "7ff9c76942e54f8aca56eae7c164a8f656dd6da81add9d2a9c3c448abbcfee36",
+      "src/models/glm53/qwen_dense_layout.c": "fcfbf08f229b32df47ce790ee039205875d6f1238a65d93162f4947cadc381c6",
+      "src/models/glm53/qwen_dense_wrapper.hip.inc": "34a0f5fdbea023bb5492ffa2cb9c98fdf9c9df7857e62e9ca67b4c0c7853b7f3",
+      "src/models/glm53/qwen_latent_prefill.hip.cpp": "d0f06454be4a9ccce9a2b39e8ef5f3706345c0afe4e1adffbcdf69c338baaa23",
+      "src/models/glm53/qwen_mha.hip.cpp": "45221d5abd55ec3d7341c9264718a02e3feb9286b40734e259447952b305748a",
+      "src/models/glm53/qwen_mha_attention.hip.inc": "bf212a96f03d2194397bb86ff8f59a615a39f7016e0579f0e7ac8c9fb93b3fc2",
+      "src/models/glm53/qwen_mha_projection.hip.inc": "e32ce2dabcf7230cf0550297d6cb84a443ab2d6a130c0d57fbc6cfb38df8b95c",
+      "src/models/glm53/qwen_mmq.hip.cpp": "5c7136c847e32c3c94717a1331be03e13f29d68fc31cd6e6a666f026337c4e1c",
+      "src/models/glm53/qwen_mmq_internal.h": "ba9b3c10ca32734d0e9eb6c02c6b56b20ffd1281513eaf3641a97dab16341df4",
+      "src/models/glm53/qwen_mmq_layout.c": "d8a9b282b441467b5dbf0bed673dd1cc0e6580d6925b197e09e5c0984d018d7d",
+      "src/models/glm53/qwen_mmq_wrapper.hip.inc": "6a033f560b03c4297c6117cfcbee2998de7939c8b0c907803beffb843cb18f3f",
+      "src/models/glm53/qwen_quant.hip.cpp": "4dab08b4ff4fa82107848e8b785843f1d45e617cf262ddec6728b82495ddeb40",
+      "src/models/glm53/qwen_quant_internal.h": "f8cdd72c7f0da423b9f25986fae202995d0468db132835ef7dc54ca5b8d56436",
+      "src/models/glm53/qwen_quant_wrapper.hip.inc": "d5aacb50b37340094c02194766456bc128dc0fac673cb30731843d593fa0db48",
+      "src/models/glm53/qwen_routed.hip.cpp": "0e3639a5fd1b6afff4eb044194bbef3c519cb54398c78684ed9a56a5f4f36300",
+      "src/models/glm53/qwen_routed_body.hip.inc": "998dabd3a61f79882b89700ce47cc7d0d17c0ceb4abdae2bf24ac05216efa480",
+      "src/models/glm53/qwen_routed_internal.h": "eda778c40cf530f920023d1101f91071e322476ef886624794ec2a158f9be059",
+      "src/models/glm53/qwen_routed_layout.c": "795bbcdc7cdb60033cf8e636ad07fa7d586d1ffc66c5568fdf6b6ac8cfb6b65b",
+      "src/models/glm53/qwen_routed_live.hip.cpp": "b073778786b532ee5e89c97df893bf9be1ae4c995d640123a64c845d949d048c",
+      "src/models/glm53/qwen_routed_wrapper.hip.inc": "5c788fc7fce5e210b69e6b5850f6d31d515a4acc25a7ce593f58788f3f8c2183",
+      "src/models/glm53/router_matrix.hip.cpp": "60eeb935eaf9a9e10d8e34f2ab0b4e0ac3fa4f497cb3bb681a4c95bd1cdcb2fa",
+      "src/models/glm53/session.c": "5fc84c8b67f4eac73160477dd28b1a8ad92ae71a25230f7ad1587a065cc1f67c",
+      "src/models/glm53/session_decode.c": "2b3e7875bbca4c6f4d108dbb3ee3f6165e9f485740ff84c3c15e79b6e8ad3985",
+      "src/models/glm53/session_internal.h": "2dbcdab8eae693bf443a800c1f028ea476eeb7bd106b37f4a7ad254b13d9e32f",
+      "src/models/glm53/session_matrix.c": "aa60fb937b20a68abcbd84f987ea2aca8f02622f4a68772048f2503c53c2eb19",
+      "src/models/glm53/session_mtp.c": "4035ca54a46b2c6c0bed99c62bcd585894380e304f144124c0b356257680362c",
+      "src/models/glm53/session_open.c": "70838496035efaff34d890ed37c054d870b248006969f3ac40273e5a53b66586",
+      "src/models/glm53/session_ops.h": "8db0c0ada68cdef9e9e9fd0fe3d90d4d58d7f6d7708582d92261ae4bf1c180fa",
+      "src/models/glm53/session_prefill.c": "b4a178bb7f6946811a17ef775e5c79e6b43e8371340c5d16147557cf7cbb9169",
+      "src/models/glm53/session_state.h": "9f1905b63b59eea813c5192f23bc94ddcc6aac63a990d6f4e805b3afa2744815",
+      "src/models/glm53/thread_stack.h": "4a34862e7ffb39f86db86aa2f595840bc5000eaf250897ef3482c2515c773b10",
+      "src/models/glm53/tokenizer.c": "d2a6b916f64c209b31dfcacf8724c30be029e28bb9b1a53ac48a3ec8568db615",
+      "src/models/glm53/w8a8_port.hip.inc": "1fbac2ba023c780ad151e26edeade2178fde138a6af22fd55b7255fceb9e4af6"
+    },
+    "protected_pending_paths": 68,
+    "historical_bench_sha256": "ef4c69f416e445b2df7b9f13e5abb0e4a06f53e4cdc4777eb24ebbbe8f0ee48e",
+    "GPU_execution": false,
+    "performance_assessed": false
+  },
+  "unchanged_prior_C17_contracts": {
+    "include/lie/dispatch.h": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020",
+    "include/lie/fast_division.h": "ca564db4f72e1f8f3cbe9eea40bdf5da8680f7991f852c8138cd162ed8100874",
+    "include/lie/gguf.h": "b256b654d4f4b9eaae55732e553e72e104a169a4533107e165aaaf5ff3054e11",
+    "include/lie/gpu_launch.h": "576945a7f5c4ad93f5c3d68f550bc42bcf06d0413aade698de22a01dcadfd2ef",
+    "include/lie/gpu_selection.h": "865ec1fbcd3e13a75342307f7f22094a178c0ee0d6a39ef8c9bb120de1b91b48",
+    "include/lie/hip_gpu_scratch.h": "57645c0e82261ae27e760d9ba4846b2f7a1f0f4de8de89de44770f1f2b6391c3",
+    "include/lie/hip_gpu_selection.h": "d02b6686b0f064037f6d4eeef5b7eb4679f228a726b41e8a0fc158832f13cc48",
+    "include/lie/hip_qwen_activations.h": "9ba13dd2e66f1ed352eb1aa794868f1993894938b7f1cf8191ad90d6126c96d7",
+    "include/lie/hip_qwen_attention.h": "15f9c3d7d7b6f82f1c1319cccd9617415135c1a30a009f21a21c7188bc75181b",
+    "include/lie/hip_qwen_f16_projection.h": "0c9104fca831a3aa68a3a739dae7f2e6e073b75f45955be8d82a5c8ef7519231",
+    "include/lie/hip_qwen_hc.h": "6547a5b92be523cabb4dbb5f3563e6f13d6f78be795cc69f09a184cf3bb7e5b8",
+    "include/lie/hip_qwen_matrix.h": "47605f9c92514ecb947d034e80648915362d3d023020b1c8c8c58a93ead06737",
+    "include/lie/hip_qwen_moe_vector.h": "39e3b7aa58f7e63df20ac8e4b3dcb1c86950e9fd14495c476e189f5bbd93e4ce",
+    "include/lie/hip_qwen_q8_gemm.h": "96b95bc83df9c7e2e88d4d1ad4e5315a08499dfed26f901118921ffe95dce4b3",
+    "include/lie/hip_qwen_q8_stage.h": "441fe478ceace6abc81203f0e628cae2f20e4e84a94bbc0fb2ed998a7cf3e422",
+    "include/lie/hip_qwen_recurrent.h": "d37a7dd1e34decb08da5a5fe68be58e91c23c69531ba3e153a85f5d2719f2bc9",
+    "include/lie/hip_qwen_routed.h": "7cde489dd952280e9361216f20790e935097eb18ee9fc4386a9899317b35798f",
+    "include/lie/hip_qwen_small.h": "5a4d7a77283163125254d192df41bd2f55077366946e3d1d80d72478f032ee89",
+    "include/lie/hip_qwen_token_ops.h": "ebffe36dec921ffd448bfb93e5ef134254bc5a6b8a030e5857788432ad7cdd86",
+    "include/lie/hip_qwen_vector.h": "d75c5bdbe1fd3f30efbfe5a5a5bba02479516d6758dee024735044c3fd4be06e",
+    "include/lie/kernel_plan.h": "f90104c5ec9a561e2147713f0f79360e5e9544b74fad48f5f2d8aa139b356a41",
+    "include/lie/quantized_geometry.h": "ab9cdf148bf0d11c834df8aa57b024d6604ef2a3d4cd33ffb93bf7be0886fc36",
+    "include/lie/quantized_matrix.h": "0ac262b33b53c60e3f69cd4fd1ea7f91a35ddfe37420211e5d98a51046b0b86e",
+    "include/lie/qwen_attention.h": "4dd09ef0c0276659e2b32fef8619e6e9037d7dd10bd82a6206acd7d6b20f9834",
+    "include/lie/qwen_blas.h": "d4acf17011f3bae6d06416010f2253f8df18dbd7d4889d4b00d2573e198a4fc0",
+    "include/lie/qwen_device_rope.h": "72b6a447fafd4617c1c73888108cdfb6f69b40eedbba8fd40ad26644f3a16ec9",
+    "include/lie/qwen_f16_projection.h": "be9f9e7c8c1cb91d660943a64282ac818614ecde73de8e9ea79ebcbf01ee73e7",
+    "include/lie/qwen_gemm.h": "eebe1b6d45683b74e375368b657ad39424600d987257b726645bfd1a30872309",
+    "include/lie/qwen_hc.h": "f49c724203d7aa8009fab6e7ac132902a07b021a6f4b4a102f69f584ebd66120",
+    "include/lie/qwen_hc_state.h": "7bc576370397c1df820049044053f448066ec943dd529d112e001e8eb35e0f42",
+    "include/lie/qwen_indexer.h": "e05fdf182310921e3d555c9e50188e446b8d31f2603e0408e604a19694fb705b",
+    "include/lie/qwen_launch.h": "356f57ab2fcf0394944417d70129516475fa80633bd851f1dc9531a83880a1c9",
+    "include/lie/qwen_matrix.h": "49fc4dcd22345541b116be70dd19060b03566bd12b27465c4e30e40114fe2782",
+    "include/lie/qwen_moe_vector.h": "11043c5a0839d933f02e7f1636639c2285dd6374d21fdc44bc9202febaf9d8ba",
+    "include/lie/qwen_recurrent.h": "6d7f4fafcfa6500686139be7f16e9ed97fcee1a1d3acf3d012d0d850767bddc5",
+    "include/lie/qwen_route.h": "6a058eb2d1add49dc3a5c38bf9e45a38ac099d13650a1750db54effa8a7bce68",
+    "include/lie/qwen_routed.h": "5777b021d41610df6bef347215ce74731fa11b7cec6048b2c526f6eaca1085eb",
+    "include/lie/qwen_stage.h": "0ab00250dbd38e3da413cd2c0c6facb14e22e7374be9f8b980e58c97708ed498",
+    "include/lie/qwen_token_ops.h": "761550cdf7f83522236e8d7ef35688a85679febeca8d99bc61eccf405cb65a6f",
+    "include/lie/qwen_vector.h": "db48b1eab589ead100116d2c394137198a75d5f84154904869c3edf9248f2acc",
+    "include/lie/status.h": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7",
+    "src/dispatch.c": "b9ec9e4847ebf583fbe14042d65a24e5804c6fe01cab22352b6bd8eca64da9ac",
+    "src/gpu_scratch.c": "044d6bdb701649c144e75d9fc6146b6d0e944df8069eeefc5f730e444dbc57cb",
+    "src/gpu_selection.c": "d99032e435aab0995436af8db38a2cec0eb3d0889ae986bd4fffd654d7994574",
+    "src/matrix_runtime.c": "5572c2d698dfb4f91ff181d27887800ee69dd2a72eb621b83d7b0aaf68cda8b7",
+    "src/models/qwen_attention.c": "db39c7e1a137f2bd416deb23ea80f02ddfe9d43b6133c1a836816736683b4fe7",
+    "src/models/qwen_blas.c": "e933b92b37a2c75a252faee7b04ee8c97d147acc7c7d05256f0e3041063ab7ab",
+    "src/models/qwen_dense.c": "0964adcac0a85dcdc4ed58a27c118078a15b0e7ac5995daa4cf02a3f070f3653",
+    "src/models/qwen_f16_projection.c": "544f16b3a490b9a74dd73aaf032b40594bec3baa8f8076ddce25a80d3d015082",
+    "src/models/qwen_gemm.c": "6047ba9bd420d25ae2535007d1c3df369ce7b77c46eb36ab6b77cd5022c39e33",
+    "src/models/qwen_hc.c": "ab8da753b41e02a60fb53a1cf6768828f606da1f90d2a9aa3ff1d04322de07ee",
+    "src/models/qwen_hc_state.c": "a62b0ce76264467e5f7c8a8073b47ef71a8b935ecd991310888ca64adadd5a70",
+    "src/models/qwen_indexer.c": "dca832e3c965b49378fc77087c8629cd180198272a0a87761c575f6d118841c3",
+    "src/models/qwen_kernel_plan.c": "4442df5d629babf9d25650c66696b59a0d869978f4d5dd56351fb8c75e342a7f",
+    "src/models/qwen_launch.c": "b19e8e779ad2bc1a68bbf880b5d8405d4dd077972b241b67d51d97b9fc927c34",
+    "src/models/qwen_matrix.c": "026b427e91a30808e7e5f9e97359f7098bdca1025dceef5c44c60e4bf1a96fbe",
+    "src/models/qwen_moe_vector.c": "7f2432e62f19ce073fe8a5edcaa80314970f0774d6d869af3887cce1051121ac",
+    "src/models/qwen_recurrent.c": "d1907f6b4f7fe798f57812f6a5228f7ed0e7aaa39a7745cce3e6d9a431c72cb1",
+    "src/models/qwen_route.c": "2e26aa9637fdc3e4a19b9c852ec071c2d460c1013e62849b4879414919f29dca",
+    "src/models/qwen_routed.c": "ed34a1152253cbb3fb41917c79586230aed4fb6195c023231511817d89f6fcff",
+    "src/models/qwen_stage.c": "2eb7759a010bd603873d044ec314d20d75ebb049ba20b2072939e6e8f9dbcfd1",
+    "src/models/qwen_token_ops.c": "147da4b062d4ff1afaa4d1858da0544bb343d1d394f3caa678066b20fc99bb44",
+    "src/models/qwen_vector.c": "14d41c44b3b4b22452e16c9711c4f7b229022693201a763f8eae9fc1ff58fe72",
+    "src/quantized_matrix.c": "3d7ef78e398c6642251169c41c6dbc13411fcfba72ceafc804b5f8f3be9e3378"
+  },
+  "allocator_alias_headers": {
+    "include/lie/gpu_scratch.h": {
+      "before": "959e1a685d0e1c0213c7176c56908b4f592c81451b8d072b8fc2a36d3c464bb0",
+      "after": "e92a4aa0be785f78fa377b2dd77076c6a97de1793f12f677ef49860570b6e930"
+    },
+    "include/lie/matrix_runtime.h": {
+      "before": "0fdc0034c9a053f583580d94b480e994eb19ca58955a69530c306e0f0dc5c156",
+      "after": "f0f218bc69f930316d62398256692c6cb932b9526525d3333e5158bfd623f0da"
+    }
+  },
+  "source_hashes": {
+    "include/lie/host_allocator.h": "dc8ba8fb9c576023eb656805f7884177a4009ee0a5a4914308662f4fe0ced9cf",
+    "include/lie/gpu_graphs.h": "59ca1d8c94ded4491d466434cbf40998ef71a136f0ea2b51f051dfc924faf2c5",
+    "include/lie/hip_gpu_graphs.h": "57753e0042a8c91c49da8e61d3d7a02c132f4d3de5de2c48bd2f1d389ec1b72e",
+    "include/lie/gpu_scratch.h": "e92a4aa0be785f78fa377b2dd77076c6a97de1793f12f677ef49860570b6e930",
+    "include/lie/matrix_runtime.h": "f0f218bc69f930316d62398256692c6cb932b9526525d3333e5158bfd623f0da",
+    "src/gpu_graphs.c": "7ed98ea27fa95df37c265cd3245a1e7fca5974137691eca145759d7f645a2295",
+    "kernels/hip/gpu_graphs.cpp": "73ad198b1f42accee42274bf8308c1184a4b29bb0121a850632214b4a5e0e82e",
+    "adapters/gufo-state/access.hpp": "7fa2f4c104ceda039ba86490b43ccd1c860fae1c16cc5e9fb4d2b5f90bf5cf57",
+    "tests/test_gpu_graphs.cpp": "e9877643e7deaf9a07c95c4b5732693c337e00ef65450b38631052254bfb299c",
+    "tests/reference/gpu_graphs_original.inc": "fceb06e1b131684e281899781281da008c9c5fd5064018081ca3494310a25a60",
+    "tests/reference/gpu_graphs_adapter.inc": "00fad097b52eb0aedcb0ec4cbe9299e60c1cd857c37891906ffdc331c3bdaf2b",
+    "tests/reference/gpu_graphs_trim_adapter.inc": "05eb22fa8ddcad6c42f6bcf2d9306640573ed0f5167e65bbc30b96f4c43270a2",
+    "tools/audit-gpu-graphs-extraction.py": "d47c7bb182b5cc170f7948d3222e409d0e6d4bebfa6b4f23ef7f265611a969da",
+    "cmake/provider/Source.cmake": "ed5b813c014aaddf222d23682a3208867bdcf21bdab447034c3cfe0790a4db50",
+    "cmake/qwen-matrix.cmake": "cb3a3346b705260142b5979b4fe9bfd5c81b5635ae89e45483ffcb5aa0228cf7",
+    "CMakeLists.txt": "71094556d573e6943f7ef7f1b049a16164b9bb80452090dab049488fd7830aca"
+  },
+  "preserved_failures": [
+    {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/host-normal-r1/result.json",
+      "sha256": "699e7b29d63e0a8f8c02c20ee3da4fe156ffa0a778e8e762919a1849c8d3a855",
+      "exit_code": 1
+    },
+    {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/host-normal-r3/result.json",
+      "sha256": "f22222743cff57c53a2a45416d5725ed8b774c6ce2accd2ad65def7f54cb4d09",
+      "exit_code": 1
+    },
+    {
+      "path": "evidence/refactor-phase-e-gpu-graphs-20261016/consumer-syntax-r1/result.json",
+      "sha256": "3d708f3b9ec5f3f1fe92af8c71dce0b67f93a125e6f15d386bbaae0289dd91d1",
+      "exit_code": 1
+    }
+  ],
+  "next_root_boundary": {
+    "path": "evidence/refactor-phase-e-gpu-graphs-20261016/remaining-root-boundary.json",
+    "sha256": "72286d6280ad24deb9dc90d577d6a8af6049ce8e170bded371df8858e6c4a119"
+  },
+  "peak_CPU_c": 80.625,
+  "remaining_E_items": [
+    "0.1",
+    "0a.1",
+    "0b.1",
+    "5a.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "7.1",
+    "7.2"
+  ],
+  "remaining_implementation": [
+    "Final C17 model/session/forward ownership; checked device/pinned/vision allocation ownership and root release",
+    "Remove matrix release_legacy and transitional scratch/graph destructor abort in favor of retained recoverable model close",
+    "Vision Prepare and sampling/RNG/vocabulary delegation retirement",
+    "Full requested/compiled/resolved/reached feature witnesses and obsolete-provider/build removal"
+  ],
+  "remaining_acceptance": [
+    "GPU numerical and changed-input graph replay; distinct sessions, sparse/tail/split shapes",
+    "Qwen/GLM bench/server C1/C2/MTP/cache/vision/reactive/fault/retirement qualification",
+    "Unchanged authoritative Q2 physical 2K/4K/6K/8K phase-end performance guard"
+  ],
+  "develop_merge": false
+}

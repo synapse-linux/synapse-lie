@@ -62,6 +62,8 @@ typedef struct {const char *p;size_t n;} span;
 typedef struct {
     char *p;size_t n,limit;bool valid;
     lie_prompt_span *spans;size_t span_count,span_capacity;
+    size_t *image_offsets,image_count,image_capacity,vision_number;
+    size_t stable_prefix_bytes;
 } sink;
 static bool ascii_space(unsigned char c){return (c>=9&&c<=13)||(c>=0x1c&&c<=0x20);}
 static span strip(span s){
@@ -104,6 +106,50 @@ static void content_end(sink *s,size_t start){
 }
 static void content(sink *s,const char *p,size_t n){
     const size_t start=s->n;put(s,p,n);content_end(s,start);
+}
+static size_t image_count_for(const lie_image_input *images,size_t count,size_t message){
+    size_t found=0;
+    for(size_t i=0;i<count;++i)found+=images[i].message_index==message;
+    return found;
+}
+static void image_content(sink *s,const lie_chat_message *message,size_t message_index,
+                          const lie_image_input *images,size_t image_count,bool vision_id){
+    const size_t count=image_count_for(images,image_count,message_index);
+    if(!count){span c=strip((span){message->content,message->bytes});content(s,c.p,c.n);return;}
+    if(s->image_offsets&&count>s->image_capacity-s->image_count){s->valid=false;return;}
+    if(message->bytes>SIZE_MAX-count*64u-1){s->valid=false;return;}
+    char *rendered=malloc(message->bytes+count*64u+1);
+    if(!rendered){s->valid=false;return;}
+    size_t at=0,cursor=0,seen=0,offsets[LIE_VISION_MAX_IMAGES];
+    for(size_t i=0;i<image_count;++i){
+        if(images[i].message_index!=message_index)continue;
+        const size_t point=images[i].text_offset;
+        memcpy(rendered+at,message->content+cursor,point-cursor);at+=point-cursor;
+        ++s->vision_number;
+        if(vision_id){
+            int n=snprintf(rendered+at,32,"Picture %zu: ",s->vision_number);
+            if(n<0||n>=32){s->valid=false;break;}
+            at+=(size_t)n;
+        }
+        const char start[]="<|vision_start|>";
+        const char pad[]="<|image_pad|><|vision_end|>";
+        memcpy(rendered+at,start,sizeof(start)-1);at+=sizeof(start)-1;
+        offsets[seen++]=at;
+        memcpy(rendered+at,pad,sizeof(pad)-1);at+=sizeof(pad)-1;
+        cursor=point;
+    }
+    if(s->valid){
+        memcpy(rendered+at,message->content+cursor,message->bytes-cursor);
+        at+=message->bytes-cursor;
+        span trimmed=strip((span){rendered,at});
+        const size_t removed=(size_t)(trimmed.p-rendered),base=s->n;
+        content(s,trimmed.p,trimmed.n);
+        for(size_t i=0;s->valid&&i<count;++i){
+            if(s->image_offsets)s->image_offsets[s->image_count+i]=base+offsets[i]-removed;
+        }
+        s->image_count+=count;
+    }
+    free(rendered);
 }
 static void spacing(sink *s,const char *p){
     bool quoted=false,escaped=false;
@@ -268,12 +314,14 @@ static void calls(sink *s,const lie_chat_details *d){
         text(s,"</function>\n</tool_call>");
     }
 }
-static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool guided){
+static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool guided,
+                   const lie_image_input *images,size_t image_count,bool vision_id){
     size_t first=0,last_user=in->count;
     while(first<in->count&&in->messages[order[first]].role==LIE_CHAT_SYSTEM)++first;
     for(size_t i=in->count;i>0;--i)if(in->messages[order[i-1]].role==LIE_CHAT_USER){
         const lie_chat_message *m=&in->messages[order[i-1]];span c=strip((span){m->content,m->bytes});
-        if(c.n>=sizeof("<tool_response>")-1+sizeof("</tool_response>")-1&&
+        if(!image_count_for(images,image_count,order[i-1])&&
+           c.n>=sizeof("<tool_response>")-1+sizeof("</tool_response>")-1&&
            !memcmp(c.p,"<tool_response>",15)&&!memcmp(c.p+c.n-16,"</tool_response>",16))continue;
         last_user=i-1;break;
     }
@@ -335,6 +383,9 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
             }while(i<in->count&&in->messages[order[i]].role==LIE_CHAT_TOOL);
             --i;text(s,"<|im_end|>\n");continue;
         }
+        if(s->stable_prefix_bytes==SIZE_MAX&&in->reasoning.discard_history&&
+           m->role==LIE_CHAT_ASSISTANT&&i>last_user)
+            s->stable_prefix_bytes=s->n;
         text(s, m->role == LIE_CHAT_USER ? "<|im_start|>user\n"
                                          : "<|im_start|>assistant\n");
         const lie_chat_details *d=in->details?&in->details[order[i]]:NULL;
@@ -348,10 +399,13 @@ static bool render(sink *s,const lie_chat_template *in,const size_t *order,bool 
           }
           text(s, lie_qwen_reasoning_close_text());
         }
-        content(s, c.p, c.n);
+        if(m->role==LIE_CHAT_USER&&images)
+            image_content(s,m,order[i],images,image_count,vision_id);
+        else content(s, c.p, c.n);
         if(m->role==LIE_CHAT_ASSISTANT&&d&&d->call_count){if(c.n)text(s,"\n\n");calls(s,d);}
         text(s,"<|im_end|>\n");
     }
+    if(s->stable_prefix_bytes==SIZE_MAX)s->stable_prefix_bytes=s->n;
     text(s, "<|im_start|>assistant\n");
     text(s, lie_qwen_reasoning_format()->open_text);
     if (!thinking)
@@ -382,15 +436,15 @@ static lie_status render_output(const lie_chat_template *in,const lie_qwen_chat_
     lie_status rc=validate(in,order,o->tool_format,&guided,&estimate,e);if(rc!=LIE_OK)return rc;
     size_t bound=(size_t)o->context_tokens*128u;if(bound<1024u*1024u)bound=1024u*1024u;
     if(estimate>bound||estimate>INT32_MAX)return refuse(e,LIE_INVALID,"rendered prompt estimated length exceeds maximum bound");
-    sink measure={.limit=bound,.valid=true};
-    if(!render(&measure,in,order,guided))return refuse(e,LIE_INVALID,"invalid Qwen message order or rendered prompt bound");
+    sink measure={.limit=bound,.valid=true,.stable_prefix_bytes=SIZE_MAX};
+    if(!render(&measure,in,order,guided,NULL,0,false))return refuse(e,LIE_INVALID,"invalid Qwen message order or rendered prompt bound");
     if(span_required&&measure.span_count>LIE_PROMPT_MAX_SPANS)
         return refuse(e,LIE_RESOURCE_LIMIT,"chat content span limit exceeded");
     if(measure.n>=capacity||(span_required&&measure.span_count>span_capacity)){
         *required=measure.n;if(span_required)*span_required=measure.span_count;
         return refuse(e,LIE_BUFFER_SMALL,"chat rendering buffer too small");}
-    sink write={.p=output,.limit=measure.n,.valid=true,.spans=spans,.span_capacity=span_capacity};
-    if(!render(&write,in,order,guided)||write.n!=measure.n)return refuse(e,LIE_INVALID,"chat inputs changed during rendering");
+    sink write={.p=output,.limit=measure.n,.valid=true,.spans=spans,.span_capacity=span_capacity,.stable_prefix_bytes=SIZE_MAX};
+    if(!render(&write,in,order,guided,NULL,0,false)||write.n!=measure.n)return refuse(e,LIE_INVALID,"chat inputs changed during rendering");
     output[write.n]=0;*required=write.n;if(span_required)*span_required=write.span_count;
     if(e)e->message[0]=0;
     return LIE_OK;
@@ -404,4 +458,52 @@ lie_status lie_qwen_chat_render_spans(const lie_chat_template *in,const lie_qwen
     size_t span_capacity,size_t *span_required,lie_error *e){
     if(!span_required)return refuse(e,LIE_INVALID,"missing chat span count");
     return render_output(in,o,output,capacity,required,spans,span_capacity,span_required,e);
+}
+lie_status lie_qwen_chat_render_vision(const lie_chat_template *in,
+    const lie_qwen_chat_options *o,const lie_image_input *images,size_t image_count,
+    bool vision_id,char *output,size_t capacity,size_t *required,
+    size_t *image_offsets,size_t offset_capacity,size_t *offset_required,
+    size_t *stable_prefix_bytes,lie_error *e){
+    if(!o||o->abi_version!=LIE_QWEN_CHAT_ABI||o->struct_bytes!=sizeof(*o)||
+       !o->context_tokens||o->context_tokens>LIE_CONTEXT_LIMIT||!required||
+       !offset_required||!stable_prefix_bytes||(!output&&capacity)||
+       (!image_offsets&&offset_capacity)||!images||!image_count)
+        return refuse(e,LIE_INVALID,"invalid Qwen vision rendering configuration/output");
+    lie_status rc=lie_vision_batch_validate(in,images,image_count,e);
+    if(rc!=LIE_OK)return rc;
+    size_t order[LIE_CHAT_MAX_MESSAGES],estimate=0;bool guided=false;
+    rc=validate(in,order,o->tool_format,&guided,&estimate,e);
+    if(rc!=LIE_OK)return rc;
+    size_t bound=(size_t)o->context_tokens*128u;
+    if(bound<1024u*1024u)bound=1024u*1024u;
+    if(estimate>bound||estimate>INT32_MAX)
+        return refuse(e,LIE_INVALID,"rendered prompt estimated length exceeds maximum bound");
+    sink measure={.limit=bound,.valid=true,.stable_prefix_bytes=SIZE_MAX};
+    if(!render(&measure,in,order,guided,images,image_count,vision_id)||
+       measure.image_count!=image_count)
+        return refuse(e,LIE_INVALID,"invalid Qwen vision message order or rendered prompt bound");
+    if(measure.n>=capacity||image_count>offset_capacity){
+        *required=measure.n;*offset_required=image_count;
+        return refuse(e,LIE_BUFFER_SMALL,"vision rendering buffer too small");
+    }
+    char *scratch=malloc(measure.n+1);
+    if(!scratch)return refuse(e,LIE_RESOURCE_LIMIT,"vision rendering allocation failed");
+    size_t offsets[LIE_VISION_MAX_IMAGES];
+    sink write={.p=scratch,.limit=measure.n,.valid=true,
+        .image_offsets=offsets,.image_capacity=image_count,
+        .stable_prefix_bytes=SIZE_MAX};
+    if(!render(&write,in,order,guided,images,image_count,vision_id)||
+       write.n!=measure.n||write.image_count!=image_count||
+       write.stable_prefix_bytes!=measure.stable_prefix_bytes){
+        free(scratch);
+        return refuse(e,LIE_INVALID,"vision chat inputs changed during rendering");
+    }
+    scratch[write.n]=0;
+    memcpy(output,scratch,write.n+1);
+    memcpy(image_offsets,offsets,image_count*sizeof(*offsets));
+    free(scratch);
+    *required=write.n;*offset_required=image_count;
+    *stable_prefix_bytes=write.stable_prefix_bytes;
+    if(e)e->message[0]=0;
+    return LIE_OK;
 }

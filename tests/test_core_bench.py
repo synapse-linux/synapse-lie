@@ -25,6 +25,65 @@ RUNNER=runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/run-bench.p
 
 
 class CoreBench(unittest.TestCase):
+    def test_core_corpus_walk_reuses_exact_prefix_for_ar_and_mtp(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-corpus-') as tmp:
+            source = Path(tmp) / 'tokens.json'
+            source.write_text(json.dumps([i % 200 for i in range(384)]))
+            outputs = []
+            for mode in ('ar', 'mtp'):
+                output = Path(tmp) / (mode + '.jsonl')
+                command = [BINARY, '--suite', 'corpus-walk-core', '--model', ':fixture:',
+                           '--tokens-file', str(source), '--output', str(output),
+                           '--ctx-start', '128', '--ctx-max', '384', '--step-incr', '128',
+                           '--ctx-alloc', '512', '--prefill-chunk', '128',
+                           '--gen-tokens', '16', '--ignore-eos',
+                           '--kv-cache-min-tokens', '128', '--warmups', '0',
+                           '--repetitions', '1']
+                if mode == 'mtp':
+                    command.append('--mtp')
+                result = subprocess.run(command, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                self.assertEqual(rows[0]['measurement_contract'], 'core-corpus-walk-v1')
+                self.assertEqual(rows[0]['mode'], mode)
+                points = [row for row in rows if row['event'] == 'walk_point']
+                self.assertEqual([(p['prompt_tokens'], p['cached_tokens'], p['prefill_tokens'])
+                                  for p in points], [(128, 0, 128), (256, 128, 128),
+                                                    (384, 256, 128)])
+                jobs = [row for row in rows if row['event'] == 'job']
+                self.assertEqual(len(jobs), 3)
+                self.assertTrue(all(job['output_tokens'] == 16 for job in jobs))
+                if mode == 'mtp':
+                    self.assertTrue(all(job['mtp_drafted_tokens'] > 0 for job in jobs))
+                self.assertEqual(rows[-1], {'event': 'complete', 'exit_code': 0})
+                outputs.append([job['output_ids'] for job in jobs])
+            self.assertEqual(outputs[0], outputs[1])
+
+    def test_integrated_mtp_flag_uses_model_and_rejects_missing_predictor(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-integrated-mtp-') as tmp:
+            source = Path(tmp) / 'tokens.json'
+            source.write_text(json.dumps([0, 1, 2, 3]))
+            for model, accepted in ((':fixture:', True), (':eos:', False)):
+                output = Path(tmp) / (model.strip(':') + '.jsonl')
+                command = [BINARY, '--suite', 'core', '--model', model, '--mtp',
+                           '--tokens-file', str(source), '--context', '128',
+                           '--prefill-chunk', '4', '--tg', '32', '--warmups', '0',
+                           '--repetitions', '1', '--kv-cache-ram-mb', '0',
+                           '--output', str(output)]
+                result = subprocess.run(command, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0 if accepted else 1, result.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                identity = rows[0]
+                self.assertEqual(identity['mode'], 'mtp')
+                self.assertEqual(identity['mtp_model'], model)
+                self.assertEqual(identity['mtp_draft_tokens_requested'], 0)
+                if accepted:
+                    job = next(row for row in rows if row['event'] == 'job')
+                    self.assertGreater(job['mtp_drafted_tokens'], 0)
+                    self.assertEqual(rows[-1], {'event': 'complete', 'exit_code': 0})
+                else:
+                    self.assertEqual(rows[-1]['event'], 'failed')
+
     def test_direct_reactive_held_loan_peer_and_cancel(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-reactive-') as tmp:
             root=Path(tmp);source=root/'tokens.json';source.write_text(json.dumps([0,1,2,3]))
@@ -67,7 +126,7 @@ class CoreBench(unittest.TestCase):
             for name,predictor in [('mtp',':fixture:'),('wide-mtp',':wide-fixture:')]:
                 with self.subTest(predictor=predictor):
                     output=root/(name+'.jsonl')
-                    p=subprocess.run(base+['--model',':fixture:','--model-mtp',predictor,
+                    p=subprocess.run(base+['--model',predictor,'--mtp',
                                            '--output',str(output)],capture_output=True,text=True,timeout=15)
                     self.assertEqual(p.returncode,0,p.stderr)
                     rows=[json.loads(line) for line in output.read_text().splitlines()]
@@ -104,6 +163,16 @@ class CoreBench(unittest.TestCase):
             self.assertEqual(rows[-1],{
                 'event':'failed','exit_code':1,
                 'error':'core shutdown failed: synthetic_model_close_failure'})
+    def test_retained_close_failure_exits_without_false_complete(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-retained-close-') as tmp:
+            p,path=self.run_case(tmp,model=':model-retained-close-failure:')
+            self.assertEqual(p.returncode,1,p.stderr)
+            rows=[json.loads(line) for line in path.read_text().splitlines()]
+            self.assertTrue(any(row['event']=='sample' for row in rows))
+            self.assertEqual(rows[-1],{
+                'event':'failed','exit_code':1,
+                'error':'core shutdown retained resources: synthetic_retained_model_close_failure'})
+
     def test_state_ssd_cross_process_exact_pairs_and_corruption(self):
         with tempfile.TemporaryDirectory(prefix='lie-state-ssd-') as tmp:
             root=Path(tmp);source=root/'tokens.json';source.write_text(json.dumps(list(range(12))))

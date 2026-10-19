@@ -1,5 +1,54 @@
 # DS4 / synapse-lie coordination
 
+## Phase E Q8 staging windows closed — October16,2026
+
+Synthetic `lie-refactor-q8-stage-gpu-20261016-r1`, planab180a61, passed168
+original/owned bit/padding/tail comparisons, no model or throughput run.
+Strong48b70b17ec5f812bdbcf45f148027e50e4a35f195fd808a6fd3c93d301b39042;
+releaseebf2d5da393e05c59e31ddfd34d6490744366ae0e30c872ee1c02e846ded20e8.
+Original `lie-refactor-client-parity-e-q8-stage-20261016-r1`, planacc3feef,
+passed C1 control/bench/HTTP, C2 complete IDs and reactive held-loan/cancel.
+Strong4babb835a316b08bbeeb81f1c07fe616aff2913b5385d6a9d62923acbf937c6c;
+release268687afc55517cb3584c8b0912bc0763ad4ef52a8c591e2b3921ff3e760624b.
+Both independent external checks pass two empty owned/KFD scans and unchanged
+model metadata; ports19901/19902 are free. Current registry SHA
+45ae6951b86da224dcf2456fff57daf77fcfc4545b4c0ccae15e83925a8a5ce7.
+Standing owner five-lock/GLM-peer waivers applied, with fresh live admission.
+No owned job/FD/lease/waiter/reservation/future grant remains.
+
+## Phase E activation windows closed — October16,2026
+
+Synthetic `lie-refactor-activations-gpu-20261015-r1`, plan8a5c31b1, passed252
+original/owned bit/tail cases; no model or performance run. Strong
+96a646537f72b30ef8f47cab198020edfc0a25379886f192d0ffa7d28aac438a,
+release29eab1bcb977425017e1e2e23706e403d20bde5680bf126ed34a725f7d57ea56.
+Original Qwen C1 `lie-refactor-client-parity-e-activations-20261015-r1`,
+planbb0186a0, passed saved-control/new-bench/new-HTTP IDs and Dense catalogs.
+Strongb9b410f10eafec4f8b1e4193a3e34e5a97b7d5a674b786844a95fef3ca923de4;
+releasebafdf2eaf0c3bb46aca4a98a33d490197c5f24d9632a5267d824ceabd591544c.
+External verification passed two empty owned/KFD scans, unchanged models and
+free ports19897/19898 after one preserved bind refusal. No inference replay.
+Current registry SHA07928a8cb460bb6e8953908ce5e1e1897a324045ccb7be6b8cda884cc7dabdea.
+Five locks and GLM peer declarations were owner-waived; fresh live gates and
+owned closure remained. No owned job/lease/waiter/reservation/future grant.
+
+## Phase E Dense/extraction functional windows closed — October15,2026
+
+`lie-refactor-small-gpu-20261015-r1`, plan96e904f8, completed one synthetic
+original-archive versus owned HIP comparison:130 cases bit-identical, no model
+inference or performance claim. Strongc886dd289c2c69351b1526533848e941022c2817dd03a4d345f000d590d796cc,
+release2b8eced2f68641af4f8d63b5ed2049794c35349c1779388e6198d1875298d1be.
+The separate original Qwen C1 functional window
+`lie-refactor-client-parity-e-dense-20261015-r1`, plan2e8c6858, passed saved-
+control/new-bench/new-HTTP IDs and matched ordinary-Dense catalogs. Strong
+eab159800cdcc2664aaf7577f87f4325e8e022ff91b095391bd53b51f75a451d;
+release649e4a02a4dc0d77423d7997a21896ad6240e34bc92e59bc5e0b1d49c57850b4.
+Both independent external checks passed two empty owned/KFD scans and unchanged
+model metadata; functional private ports19895/19896 are free. Current registry
+SHA d3710b8be49f72a570da7fc36cdcc1b4dd5cf17a536b5a2e1bc3980bfe91f1eb.
+The five-lock/GLM-off owner waivers applied. No current owned job, lease,
+waiter, reservation or future grant remains. A later scope needs fresh checks.
+
 ## Resident C1 delivery windows closed — October15,2026
 
 Original plain-Qwen AR C1 native/HTTP plan c8766e1e passes review and49 hashes:

@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: MIT
+#ifndef LIE_QWEN_ROUTED_RECORDER_HPP
+#define LIE_QWEN_ROUTED_RECORDER_HPP
+#include <cstdint>
+#include <cstddef>
+#include <string>
+#include <vector>
+#include <type_traits>
+namespace lie::routed_reference {
+using hipStream_t=void*;
+struct __half {std::uint16_t value;};
+enum class WeightType:std::uint32_t {kQ5_1=7,kQ8_0=8,kQ2_K=10,kQ4_K=12,kQ5_K=13,kIQ2_XXS=16};
+struct dim3 {uint32_t x,y,z;dim3(uint32_t a=1,uint32_t b=1,uint32_t c=1):x(a),y(b),z(c){}};
+struct KernelTag {const char* kernel;uint32_t type,bm,bn,bk;bool pair,packed,scaled;};
+template<WeightType T,int BM,int BN,int BK,bool Pair=false,bool Packed=false,bool Scaled=false>
+inline constexpr KernelTag RoutedF16GEMMKernel{"RoutedF16GEMMKernel",uint32_t(T),BM,BN,BK,Pair,Packed,Scaled};
+template<WeightType T,int BM,int BN,int BK,bool Pair=false,bool Packed=false,bool Scaled=false>
+inline constexpr KernelTag RoutedIq2FixedBoundsKernel{"RoutedIq2FixedBoundsKernel",uint32_t(T),BM,BN,BK,Pair,Packed,Scaled};
+template<WeightType T,int BM,int BN,int BK,bool Pair=false,bool Packed=false,bool Scaled=false>
+inline constexpr KernelTag RoutedQ2HalfStorageKernel{"RoutedQ2HalfStorageKernel",uint32_t(T),BM,BN,BK,Pair,Packed,Scaled};
+inline constexpr KernelTag RoutedPadBoundsKernel{"RoutedPadBoundsKernel",0,0,0,0,false,false,false};
+inline constexpr KernelTag RoutedScatterKernel{"RoutedScatterKernel",0,0,0,0,false,false,false};
+inline constexpr KernelTag PackQ2ScaledWaveRowsKernel{"PackQ2ScaledWaveRowsKernel",0,0,0,0,false,false,false};
+struct Launch {std::string kernel;KernelTag tag;dim3 grid,block;std::vector<std::uintptr_t> args;};
+inline std::vector<Launch> launches;
+inline unsigned last_error_queries=0;
+inline std::vector<std::size_t> memset_bytes;
+inline int hipGetLastError(){++last_error_queries;return 0;}
+constexpr int hipSuccess=0;
+inline int hipMemsetAsync(void*,int,std::size_t bytes,void*){memset_bytes.push_back(bytes);return 0;}
+constexpr unsigned kThreads=256,kRoutedTileTokens=16;
+inline unsigned Blocks(std::size_t n){return static_cast<unsigned>((n+255)/256);}
+template<class T>std::uintptr_t arg(T v){if constexpr(std::is_pointer_v<T>)return reinterpret_cast<std::uintptr_t>(v);else if constexpr(std::is_null_pointer_v<T>)return 0;else return static_cast<std::uintptr_t>(v);}
+template<class... Args>void record(KernelTag tag,dim3 grid,dim3 block,Args... args){launches.push_back({tag.kernel,tag,grid,block,{arg(args)...}});}
+}
+#endif

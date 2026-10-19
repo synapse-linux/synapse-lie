@@ -1,0 +1,30 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-r44-20261016",
+  "reference_files": {
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp": "be36be7f3592839161f3aa291fb2175e7e76a07be7dfa3befce24b04b6267b51",
+    "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp": "b6fa968d98fa675a43f13dd46de4faab744355959e9f3e09d7ac28edb628c1c7",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "2456dff54463f5846bc14232cb6caa1eaa3a444e1799628ee496ba89757abf3d",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "c9f546600bdf8a0d225a397889ab4e302549a8ab4044440327cc700ed0de8b2d",
+    "src/models/qwen38_flash_next/engine.hpp": "3b82ea356e85ddbcf177688ec93acdc6f58cc4ec15eed73717df7b8cbbf3c2b3",
+    "src/models/qwen38_flash_next/engine.cpp": "6542ee6e2fe1da4ab2edb281d36fcf73ddbb3ef581173abfc1d1c39342dc337f",
+    "src/core/hip/weight_upload.cpp": "24bd67bc72035e308914f90ad4428af512e27efc0aca6350f38e1aa650d2955b",
+    "src/core/hip/weight_upload.hpp": "9b698912076b948ecfa08144ba4a0a8609d424229bc7d724aea7ac904bed5f0d"
+  },
+  "scope": "C17 bounded shard-to-device upload ownership and parent-retained Qwen construction; borrowed HIP SDK callbacks only",
+  "preserved": [
+    "16 reader threads/streams, 16MiB chunks, 4096-byte O_DIRECT alignment, FIFO queue capacity32",
+    "Direct-read fallback only for EINVAL/EOPNOTSUPP, pread/EINTR/short-read rules, buffered fadvise",
+    "GPU allocations/weight associations/conversions and numerical initialization",
+    "Successful uploads wait per copy, then close each stream before its pinned buffer; no extra normal SDK queue wait"
+  ],
+  "lifetime_changes": [
+    "C17 retains duplicated FDs, readers, partial SDK resources and uncertain copies through checked close",
+    "Qwen actual LIE factories write parent-owned model/device/executor/native-session slots before GPU calls",
+    "High session/logits host wrapper is allocated before native GPU construction to avoid exception-driven native destruction",
+    "Legacy convenience factories remain transitional and are not the retained LIE construction path"
+  ],
+  "GPU_qualified": false,
+  "performance_assessed": false
+}

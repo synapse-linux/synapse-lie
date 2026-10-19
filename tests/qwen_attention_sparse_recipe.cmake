@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+# Pinned source composition only; no HIP discovery, model or GPU use.
+if(NOT EXISTS "${REPOSITORY}/.deps/gufo-f783fedb")
+  message(STATUS "SKIP optional pinned provider source; NOT-INFERENCE")
+  return()
+endif()
+include("${REPOSITORY}/cmake/provider/Source.cmake")
+set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
+set(batch src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
+set(LIE_QWEN_Q2_OPTIMIZED ON)
+lie_variant_files(ON ON selected changed)
+string(JSON executor_code GET "${changed}" "${executor}")
+string(JSON batch_code GET "${changed}" "${batch}")
+string(REGEX MATCHALL "lie_qwen_attention_sparse_admit\\(" executor_calls "${executor_code}")
+string(REGEX MATCHALL "lie_qwen_attention_sparse_admit\\(" batch_calls "${batch_code}")
+list(LENGTH executor_calls executor_count)
+list(LENGTH batch_calls batch_count)
+if(NOT executor_count EQUAL 3 OR NOT batch_count EQUAL 2)
+  message(FATAL_ERROR "Selected sparse admission is missing an original caller")
+endif()
+foreach(fragment IN ITEMS
+    "start_pos + n, c.compress_ratio, c.indexer_top_k,"
+    "pos + n, c.compress_ratio, c.indexer_top_k,"
+    "LIE_QWEN_ATTENTION_TRUNK"
+    "LIE_QWEN_ATTENTION_DRAFT")
+  string(FIND "${executor_code}" "${fragment}" index)
+  if(index LESS 0)
+    message(FATAL_ERROR "Selected executor sparse admission lost ${fragment}")
+  endif()
+endforeach()
+string(FIND "${batch_code}" "const auto end = item.session->position_ + item.tokens.size();" end_index)
+string(FIND "${batch_code}" "end, c.compress_ratio, c.indexer_top_k, LIE_QWEN_ATTENTION_TRUNK" batch_index)
+string(FIND "${batch_code}" "session.mtp_.position + n, c.compress_ratio, c.indexer_top_k," draft_index)
+if(end_index LESS 0 OR batch_index LESS 0 OR draft_index LESS 0 OR
+   NOT end_index LESS batch_index)
+  message(FATAL_ERROR "Selected batch sparse admission lost caller arithmetic")
+endif()
+set(LIE_QWEN_Q2_OPTIMIZED OFF)
+lie_variant_files(ON ON format_only format_changed)
+string(JSON executor_code GET "${format_changed}" "${executor}")
+string(JSON batch_code GET "${format_changed}" "${batch}")
+if(executor_code MATCHES "lie_qwen_attention_sparse_admit" OR
+   batch_code MATCHES "lie_qwen_attention_sparse_admit")
+  message(FATAL_ERROR "Format-only source acquired selected sparse admission")
+endif()
+message(STATUS "Selected sparse admission and format-only isolation PASS; NOT-INFERENCE")

@@ -1,0 +1,33 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r23-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq",
+  "reference_files": {
+    "mma.hpp": "6cdab2ffa0687f5ac7f3609c06bf666623bf6a10ddae6dac4c15ef612d3bfbea",
+    "common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",
+    "vendors/hip.h": "de177755573ad337b7712278de4ca788c9ed1a546d167805be8d75ea99a42200",
+    "qfn_ggml_stubs.h": "bd37707e73fc009e5b3b9aeef1d6a4fe7e5b1ef2db6e9d0f8457612d0c1c13f0",
+    "qfn_mmq_prelude.h": "691447df7be26f1d76bccef86eb80026dd4d7d48cef8f1ad12a9a78e417de4b1"
+  },
+  "original_fragment_body_sha256": "d6eb1eda151992ebaaa39ce2342c3a0b7adf384af780c64205edb8f2a9006960",
+  "helpers": {
+    "ggml_hip_get_physical_warp_size": "4350ebab3daca23a92a2025a7127bd6796ce03f7f125f38d60bbc95cdabcacf2",
+    "ggml_hip_get_max_cpy_bytes": "d99a7ec54ca3635437d749c496061781fc5a548d200b1f17ab1a578bbb198a20",
+    "no_device_code": "32c859dee8238ba63149a84f47c58d1d809457178d197286cebf2ff0099a687b",
+    "ggml_hip_memcpy_1": "f53bd7a9976afa14a4b1927442629206e6000978318f4e9a5ac38db4db24197d"
+  },
+  "architecture_block_sha256": "37974ac046086bfe915fbe2228d0bd509aec5949cedc7bacb90ddfdba9b6e9ad",
+  "glm_mma_reference": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan/.deps/glm53-qwen-mmq-kernels-v1/mma.hpp",
+  "arithmetic_changed": false,
+  "gpu_qualified": false,
+  "performance_measured": false,
+  "declaration_changes": [
+    "Unused arithmetic-free mma_block_scaled_fp4 accepts auto template tag instead of upstream model enum; body unchanged. No FP4 support claim.",
+    "Mark the single WMMA get_i lane argument [[maybe_unused]]; its original body ignores that argument. No arithmetic or warning suppression change."
+  ],
+  "architecture_owner": {
+    "path": "kernels/hip/architecture.inc",
+    "sha256": "8d672c271bdd28164453b0443a23c8b5d76d0b1f1cc33f031404c11e671e57be"
+  }
+}

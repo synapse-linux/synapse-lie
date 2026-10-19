@@ -1,0 +1,87 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "phase E Qwen model construction order; intermediate 6.2 slice",
+  "branch": "feature/core-owner-phase4-integration",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "manifest": {
+    "path": "adapters/gufo-state/qwen-model-construction-owned-edits.json",
+    "sha256": "5d17c685338fb37613ceb035514e47d91a73b30758028b90733496d0f125d235",
+    "license": "MIT"
+  },
+  "behavior": {
+    "c17_owner": "fixed twelve-stage Qwen model construction order and first-failure stop",
+    "provider_leaves": [
+      "reader",
+      "weights",
+      "vision",
+      "tokenizer",
+      "ngram",
+      "predictor",
+      "device",
+      "executor"
+    ],
+    "partial_model": "retained for checked close",
+    "algorithms_changed": false
+  },
+  "verification": [
+    {
+      "name": "optimized pinned provider build and verification",
+      "exit": 0,
+      "build": "build/refactor-e-provider-construction-r67-20261017",
+      "archive_sha256": "7f6ca7d0118b2a836177ed5cfdccccbfbe016a19e54780d9d6f2dfb0753e449a"
+    },
+    {
+      "name": "optimized bench/server link",
+      "exit": 0,
+      "build": "build/refactor-e-qwen-construction-r67-20261017",
+      "bench_sha256": "22339d6db111f85c5dba18f455f7a66f791536d56b644b67de5dc9cebf224e27",
+      "server_sha256": "d4d54055992e467b1cf8ab8a6531672fca8c2265c7d69dad6f5a3db9d9fc7e9f"
+    },
+    {
+      "name": "format-only pinned provider build and verification",
+      "exit": 0,
+      "build": "build/refactor-e-provider-construct-fmt-r68-20261017",
+      "archive_sha256": "4306236d9db920b4e503f8b8c4a6ca206b59fc305501809d4018ea91d8fa776f"
+    },
+    {
+      "name": "format-only bench/server link",
+      "exit": 0,
+      "build": "build/refactor-e-qwen-construction-fmt-r68-20261017",
+      "bench_sha256": "a1600e376f7b2d9687e43da644a70ce90fc5734e6ebe8c807e1c2e563b4d0509",
+      "server_sha256": "9c32cdc1124ccb44210f40ae3cd789dbe01684ba04013f73ab7efd53a6dad32a"
+    },
+    {
+      "name": "focused ordinary CTest",
+      "exit": 0,
+      "build": "build/refactor-e-vision-resize-host-r59-20261017",
+      "tests": 3
+    },
+    {
+      "name": "focused ASan/UBSan CTest, ASAN_OPTIONS=detect_leaks=0",
+      "exit": 0,
+      "build": "build/refactor-e-vision-batch-asan-20261017",
+      "tests": 3
+    },
+    {
+      "name": "focused linked-product CTest",
+      "exit": 0,
+      "build": "build/refactor-e-qwen-construction-r67-20261017",
+      "tests": 3
+    },
+    {
+      "name": "git diff --check",
+      "exit": 0
+    }
+  ],
+  "preserved_failures": [
+    "evidence/refactor-e-qwen-construction-20261017/initial-build-mismatch.txt",
+    "evidence/refactor-e-qwen-construction-20261017/format-only-build-mismatch.txt",
+    "evidence/refactor-e-qwen-construction-20261017/temporary-receipt-verify-failure.txt"
+  ],
+  "limits": [
+    "No GPU inference or original-weight model test in this intermediate slice.",
+    "No throughput comparison before the complete phase E gate.",
+    "Gufo Model, Session and forward remain transitional; phase E stays open."
+  ]
+}

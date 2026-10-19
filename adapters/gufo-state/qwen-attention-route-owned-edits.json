@@ -1,0 +1,17 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Move the reached selected Qwen fused QKV host admission into the owned C17 attention planner. Preserve F16 route, exact geometry, projection readiness and fallback. No numerical or launcher change.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"src/models/qwen38_flash_next/kernels/rocm/executor.hpp\"",
+      "new": "#include \"src/models/qwen38_flash_next/kernels/rocm/executor.hpp\"\n#include \"lie/qwen_attention.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const bool fused_projection =\n        !projections_ready && n_tokens >= 1024 &&\n        n_tokens <= options_.max_batch && DenseF16Route(l.attn_qkv, n_tokens) &&\n        l.attn_qkv.rows == 13312 && l.attn_qkv.cols == 2560 &&\n        c.num_heads == 24 && c.num_kv_heads == 2 && c.head_dim == 256 &&\n        c.rotary_dim == 64;",
+      "new": "    const lie_qwen_fused_qkv_request fused_request{\n        {static_cast<std::uint32_t>(l.attn_qkv.type), l.attn_qkv.cols,\n         l.attn_qkv.rows, n_tokens, prefill_phase, model_->max_half_cols()},\n        static_cast<std::uint32_t>(options_.max_batch),\n        c.num_heads, c.num_kv_heads, c.head_dim, c.rotary_dim,\n        projections_ready};\n    const bool fused_projection =\n        lie_qwen_attention_fused_qkv_select(&fused_request);"
+    }
+  ]
+}

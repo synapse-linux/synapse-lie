@@ -1,0 +1,63 @@
+{
+  "schema": "lie.refactor.e09.product.v1",
+  "date": "2026-10-18",
+  "block": "E09.1e",
+  "scope": "Make the narrow Qwen Model device friend access independent of the DS4 runtime cache and link the format-only cache-OFF bench/server pair.",
+  "source_sha256": {
+    "adapters/gufo-state/access-edits.json": "113504e5fd029dd8ae40a327c07a2bad4729293847d7763fd94a038970bfeb81",
+    "adapters/gufo-state/kvc-edits.json": "7c89f37d208dc8e3b03ff61d08ef15c2f4b173c0d3dc07a5bb8c541fffdc715c"
+  },
+  "provider_build_receipt_sha256": "8b2682dcf701b00b7b96b7554ab4c7e29133c7124455d0fe5fecf122885b44a5",
+  "linked_products_sha256": {
+    "format_only_cache_off_bench": "ddfd32e16e4af4389c7c9f4a02dcf4652fb743563001efb3b3e3ec92b20251c4",
+    "format_only_cache_off_server": "d45e83a84704dfc9c24493ae14e2a29c6dd5a534c763186af067a22fe96f794a"
+  },
+  "checks": [
+    {
+      "command": "lie_variant_files(ON OFF) source-only composition",
+      "exit_code": 0,
+      "changed_files": 39
+    },
+    {
+      "command": "lie_variant_files(ON ON) selected optimized source-only composition",
+      "exit_code": 0,
+      "changed_files": 74
+    },
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 CUDA_VISIBLE_DEVICES=-1 cmake -DLABEL=ref-e09-qwen-format-off-20261018 -DLIE_QWEN_Q2_OPTIMIZED=OFF -DLIE_QWEN_F32_PREFILL_ATTENTION=ON -DLIE_DS4_RUNTIME_CACHE=OFF -P cmake/provider/Build.cmake",
+      "exit_code": 0,
+      "gpu_execution": false
+    },
+    {
+      "command": "Initial format-only cache-OFF product configure with default LIE_GUFO_REFERENCE_BENCH=ON",
+      "exit_code": 1,
+      "reason": "The optional Gufo reference target requires a separately verified OFF provider build. Reconfigured the same product with the optional reference and header-check targets OFF; no source edit for this failure."
+    },
+    {
+      "command": "GPU-masked format-only cache-OFF product configure with LIE_GUFO_REFERENCE_BENCH=OFF and LIE_GUFO_HEADER_CHECK=OFF",
+      "exit_code": 0
+    },
+    {
+      "command": "HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 CUDA_VISIBLE_DEVICES=-1 cmake --build build/ref-e09-qwen-format-off-product-20261018 --target synapse-lie-bench synapse-lie-server -j 4",
+      "exit_code": 0
+    },
+    {
+      "command": "GPU-masked synapse-lie-bench --build-info and synapse-lie-server --build-info",
+      "exit_code": 0,
+      "build_id": "ref-e09-qwen-format-off",
+      "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e"
+    },
+    {
+      "command": "ctest --test-dir build/ref-e09-qwen-format-off-product-20261018 -R '^qwen-q2-format-source-contract$' --output-on-failure",
+      "exit_code": 0,
+      "passed": "1/1"
+    }
+  ],
+  "verdict": {
+    "format_only_cache_off_product": "passed",
+    "selected_optimized_cache_off": "open",
+    "original_model_or_gpu_run": "not run",
+    "full_e09_1_acceptance": "open",
+    "phase_e_complete": false
+  }
+}

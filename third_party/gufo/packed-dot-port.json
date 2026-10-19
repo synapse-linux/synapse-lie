@@ -1,0 +1,86 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r25-20261016/src/models/qwen38_flash_next/kernels/rocm/mmq",
+  "reference_files": {
+    "vecdotq.hpp": "afae2dcc0f6a4ece74842d9cb39d1fd6e5d947a1eb01c5015eb9c5d7028f1dd0",
+    "common.hpp": "7941dddf305366d426a43faa874b98baa53e2f934f9de6e01de3af5d8dd4c0b7",
+    "ggml-common.h": "3a6ac624e0c93e18168e31fd6c2b0f418dc6528723e2f489d6b272393bd6555b",
+    "vendors/hip.h": "de177755573ad337b7712278de4ca788c9ed1a546d167805be8d75ea99a42200",
+    "qfn_mmq_prelude.h": "a12ec5fe0778e8a55b1bb278acb114ea9fe4f6103b275893c5a079ea541d44ff"
+  },
+  "glm_inputs": {
+    "base": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/glm53-matrix-selection-plan/.deps/glm53-qwen-quant-kernels-v2/vecdotq.hpp",
+      "sha256": "3e8290b2f63e710e5645a7a4330f294a8f2030e769f4a4b59e3a53b170922dfe"
+    },
+    "ordered": {
+      "path": "build/refactor-e-fragments-glm-r2-20261016/cmake/glm53/generated/glm53-iq2-ordered/vecdotq.hpp",
+      "sha256": "2aca740189fb80663bd9a07549e38ad3b28f90a9a2dca8103a257b3751f1eb31"
+    }
+  },
+  "functions": {
+    "get_int_b1": "d38c4ca3073005a42087e37a3f726c453d8db6e9fa54dadce7c0f1ff7e9fb5c3",
+    "get_int_b2": "90de94bf5e75367546b133599bbaede1dbc5f3481040f2ac373fbe80ee073646",
+    "get_int_b4": "79b6c72641c22c21f791c97825439c23735cbb372d2e0342df7f91c0277722c8",
+    "get_int_from_table_16": "50619b653950efaf4dcff4fbec6427f88fc39fa911990876b7f3d793a6c1ea08",
+    "unpack_ksigns": "0e5360825c7a731f30810351508712629108f9f52294ab1a6c87c11c5b94058c",
+    "vec_dot_q4_0_q8_1_impl": "394e5df61778588ef290ebb051ccd75e3f7e7bf4c91f04c79368cf032596e467",
+    "vec_dot_q4_1_q8_1_impl": "f55ed2ee146d183b3476d9b0bdeb80e9c8c7ca1c3200d84d8b286c973548aadf",
+    "vec_dot_q5_0_q8_1_impl": "be6ca3303a5d675c6c678e404620b14c097c55aa4a1f270f4514a2ee4fe8b1a6",
+    "vec_dot_q5_1_q8_1_impl": "086c538b316db0adeeb1e57bbfb0ddf04c1b1a37376e78446f9ca43d100d3f62",
+    "vec_dot_q8_0_q8_1_impl": "4b9f45cf04c56884f52d30c3282d021a67ffc3dbbe3d96090debf85341df4fb5",
+    "vec_dot_q8_1_q8_1_impl": "6536ff72831b388aaf36f3b33c4c34998ae4d5b0b7de4affe6812b4e2fdb1afb",
+    "vec_dot_q8_0_16_q8_1_impl": "1672e8ff8718682c178c6b767215a8a6fd21f673679a3c887be9b390690206e2",
+    "vec_dot_q2_K_q8_1_impl_mmvq": "d6bdd2cde5cc501f9ac1c3dbccf52afd104c435a7190fc9261e736c1b3a2c2b8",
+    "vec_dot_q2_K_q8_1_impl_mmq": "48073377e9e573001d3a3f2f1b90a45557016c58e98094609e3f2bb7fcd36554",
+    "vec_dot_q3_K_q8_1_impl_mmvq": "d3edade9381caafbd3b991ea66295dbe46a1e2d10ca893bb08c4dbd4130d4e56",
+    "vec_dot_q3_K_q8_1_impl_mmq": "fee9f6e92cead7b5a1856bfeb40477699011d162bf75e35637c9bfe1319f0f7d",
+    "vec_dot_q4_K_q8_1_impl_vmmq": "cba3d45f8ab32fa0ce13d4a738031ce7c42f155d6b44b91805c6a16ee0fb62b7",
+    "vec_dot_q4_K_q8_1_impl_mmq": "8c0da1986cb5646706a17c001a25b11a991357a44a0e5d72ef4cf8f9abeeab32",
+    "vec_dot_q5_K_q8_1_impl_vmmq": "e13c7cb0b150b5d3e07897aae72c918c3cda2db2b4700fd1106e791bfe8e48c0",
+    "vec_dot_q5_K_q8_1_impl_mmq": "ec4e8ecf17df361a1f13f98e3753da9bc230ddb5e31961c300b7ecca0a72cd1b",
+    "vec_dot_q6_K_q8_1_impl_mmvq": "92ff3d09bd3aced773ac99a7799d873421fada3ae5bdaed327d1a967aa58c19c",
+    "vec_dot_q6_K_q8_1_impl_mmq": "1005701896172ff1ee74dfc072eb957b982073f9b371d1103a143c1c8f5bd6d2"
+  },
+  "constants": {
+    "QI4_0": 4,
+    "QI5_0": 4,
+    "QI5_1": 4,
+    "QI8_0": 8,
+    "QI8_1": 8,
+    "QK_K": 256,
+    "QR2_K": 4,
+    "QR3_K": 4,
+    "QR4_1": 2,
+    "QR4_K": 2,
+    "QR5_K": 2,
+    "QR6_K": 2,
+    "VDR_Q2_K_Q8_1_MMQ": 4,
+    "VDR_Q3_K_Q8_1_MMQ": 2,
+    "VDR_Q4_K_Q8_1_MMQ": 8,
+    "VDR_Q5_K_Q8_1_MMQ": 8,
+    "VDR_Q6_K_Q8_1_MMQ": 8
+  },
+  "saturating_subtract_sha256": "8d65c5e94e97d2558ada97d2030cf28f3fd92e9956a1f178a3d04f8fef251d4c",
+  "dp4a_sha256": "9730a713b38e29b99fac5cdb47d891a87330f4c51219e20c1069e44f8705e5b4",
+  "existing_owned_imports": {
+    "vector_math.hpp": [
+      "ggml_hip_dp4a",
+      "get_int_b2",
+      "get_int_b4",
+      "vec_dot_q8_0_q8_1_impl"
+    ],
+    "moe_dot.hpp": [
+      "vec_dot_q5_1_q8_1_impl",
+      "vec_dot_q2_K_q8_1_impl_mmvq",
+      "vec_dot_q4_K_q8_1_impl_vmmq",
+      "vec_dot_q5_K_q8_1_impl_vmmq"
+    ]
+  },
+  "arithmetic_changed": false,
+  "IQ2_base_and_ordered_wrappers_unchanged": true,
+  "gpu_qualified": false,
+  "performance_measured": false
+}

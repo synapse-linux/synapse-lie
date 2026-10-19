@@ -1,0 +1,28 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_directory": ".deps/gufo-state-access-refactor-e-provider-r12-20261016/src/models/qwen38_flash_next/kernels/rocm",
+  "reference_files": {
+    "kernels.hip.cpp": "8c6ec5ee91655e380a44591c5c21403211591754d90cc1d7031cee0cefed734d"
+  },
+  "exact_sections": {
+    "prepare": "1a984fa71919c9e89183d99a8e10a58e710d3d1fc3f9913dd0eb3e28dcb87887",
+    "indexer_pool": "53a681c3c981636fee9d364b7fd14fee49d09b08fa991734ed870c448d21a0b4",
+    "indexer_select": "3d4dadb5571600ef6c41ade2b99f4f9b72d3720fa7ed37fcdd3f62c16cbb98bf",
+    "scalar": "03ce36da7e480fa6b18fea0a38d2edd0bf8c3701ebd777f51a41dd2d61ea1044",
+    "wmma": "309bfc3d55aaa756eb88ea0d71a0998b4aa016cccfe32eabb4f0a1f34475f6a3",
+    "wmma_fragment": "3ba1e9a81a2b8add48c79f7330b5ba7c664be98615d6e9330362e614cd50c66b",
+    "store_rows": "be8619ad4b2c796b7211ea887424a7d87b977e2dcbee6f6e9969d995f7b8d226"
+  },
+  "allowed_rebindings": [
+    "DeviceRope to owned layout",
+    "three already-owned RoPE helpers"
+  ],
+  "arithmetic_changed": false,
+  "precision_changed": false,
+  "selection_policy_changed": false,
+  "built_at_import": false,
+  "gpu_qualified": false,
+  "performance_measured": false,
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Selected optimized Qwen Vision encoder close and holder destruction use the C17 resource slot; optional sidecar behavior and numerical Vision code remain unchanged.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "    return vision_;\n",
+      "new": "    static const std::shared_ptr<qwen::vision::Encoder> empty;\n    return vision_ ? *vision_ : empty;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  bool LieAdoptMtpWeights(std::unique_ptr<MtpWeights>, std::string* error_msg);\n",
+      "new": "  bool LieAdoptMtpWeights(std::unique_ptr<MtpWeights>, std::string* error_msg);\n  bool LiePrepareVisionSlot(std::string* error_msg);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  std::shared_ptr<qwen::vision::Encoder> vision_;\n",
+      "new": "  lie_resource_slot vision_owner_{};\n  std::shared_ptr<qwen::vision::Encoder>* vision_{};\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "static void DestroyMtpWeights(void* object,void*) {\n  delete static_cast<MtpWeights*>(object);\n}\n",
+      "new": "static void DestroyMtpWeights(void* object,void*) {\n  delete static_cast<MtpWeights*>(object);\n}\n\nstatic lie_status CloseVision(void* object,void*,lie_error* error) {\n  auto* retained=static_cast<std::shared_ptr<qwen::vision::Encoder>*>(object);\n  if(!*retained)return LIE_OK;\n  return lie::release::Step([&](std::string* detail) {\n    return (*retained)->LieClose(detail);\n  },error);\n}\nstatic void DestroyVision(void* object,void*) {\n  delete static_cast<std::shared_ptr<qwen::vision::Encoder>*>(object);\n}\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        if(m->vision_&&!m->vision_->LieClose(detail))return false;\n        m->vision_.reset();return true;\n",
+      "new": "        lie_error native_error{};\n        const auto status=lie_resource_slot_release(&m->vision_owner_,&native_error);\n        if(status!=LIE_OK) {if(detail)*detail=native_error.message;return false;}\n        m->vision_=nullptr;return true;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if(lie_resource_slot_init(&device_owner_,CloseDeviceModel,\n",
+      "new": "  if(lie_resource_slot_init(&vision_owner_,CloseVision,\n          DestroyVision,nullptr,&resource_error)!=LIE_OK)\n    throw std::logic_error(resource_error.message);\n  if(lie_resource_slot_init(&device_owner_,CloseDeviceModel,\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Model::LieLoad(const std::string& model_path,const ModelOptions& options,",
+      "new": "bool Model::LiePrepareVisionSlot(std::string* error_msg) {\n  if(vision_)return true;\n  auto retained=std::make_unique<std::shared_ptr<qwen::vision::Encoder>>();\n  lie_error resource_error{};\n  if(lie_resource_slot_adopt(&vision_owner_,retained.get(),&resource_error)!=LIE_OK) {\n    AssignError(error_msg,resource_error.message);\n    std::abort();\n  }\n  vision_=retained.release();\n  return true;\n}\n\nbool Model::LieLoad(const std::string& model_path,const ModelOptions& options,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      case LIE_QWEN_BUILD_VISION:\n        return qwen::vision::Encoder::LieOpen(\n            ctx.path,options.vision_model_path,m->weights_->config.hidden_size,\n            &m->vision_,error_msg) ? LIE_OK : LIE_BACKEND_FAILED;",
+      "new": "      case LIE_QWEN_BUILD_VISION:\n        if(!m->LiePrepareVisionSlot(error_msg))return LIE_BACKEND_FAILED;\n        return qwen::vision::Encoder::LieOpen(\n            ctx.path,options.vision_model_path,m->weights_->config.hidden_size,\n            m->vision_,error_msg) ? LIE_OK : LIE_BACKEND_FAILED;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "vision_ ? vision_->ResidentBytes() : 0",
+      "new": "vision_ && *vision_ ? (*vision_)->ResidentBytes() : 0"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      vision_ ? std::size_t{context} * (config().hidden_size * sizeof(float) +",
+      "new": "      vision_ && *vision_ ? std::size_t{context} * (config().hidden_size * sizeof(float) +"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "owner->model_->vision_,",
+      "new": "owner->model_->VisionEncoder(),"
+    }
+  ]
+}

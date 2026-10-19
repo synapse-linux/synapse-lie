@@ -1,0 +1,78 @@
+{
+  "audit": {
+    "bounded_receipts": 22,
+    "current_host_sources": 17,
+    "linked_profiles": 4,
+    "path": "evidence/ref-e07-v4-consolidation-20261018/audit.json",
+    "result": "PASS",
+    "sha256": "f6567d8472f929d295d11a0554ed5389a07522466309aff31a9b2985d876b7a9"
+  },
+  "block": "E07.V4",
+  "checks": [
+    {
+      "exit": 0,
+      "name": "E07.V1 reached source map",
+      "receipt": "validation/refactor-e07-v1-current-source-map-2026-10-17.json"
+    },
+    {
+      "exit": 0,
+      "glm_host_asan_ubsan": 4,
+      "glm_host_normal": 4,
+      "name": "E07.V2 dispatch, fallback, original caller errors and historical source checkpoint",
+      "qwen_host_asan_ubsan": 7,
+      "qwen_host_normal": 7,
+      "receipt": "validation/refactor-e07-v2-dispatch-errors-2026-10-17.json"
+    },
+    {
+      "build_info_exits": 8,
+      "exit": 0,
+      "name": "E07.V3 selected/OFF linked products",
+      "products": 4,
+      "receipt": "validation/refactor-e07-v3-linked-products-2026-10-18.json"
+    },
+    {
+      "evidence": {
+        "glm_off": {
+          "bench_sha256": "791981dac86b00b0adc833054798336fa79e01ee3291f1f8f1b7fd36c9b0b8d7",
+          "build_id": "glm53-shared-core-cfgb565df49cfa3",
+          "server_sha256": "c72fcefca176361017880904c24f86a72c4c3282ab8d13148f0a62643da362b1"
+        },
+        "glm_selected": {
+          "bench_sha256": "804061a8139667676c8701c6955b5a0a62797280c7713c6e8549b976cb0c11d6",
+          "build_id": "glm53-shared-core-cfg2c6b6622a28e",
+          "server_sha256": "6688f1dae4df7676ed375f0966c3b24417b08f21c09ffb7f76f25c1fc0a1fa93"
+        },
+        "qwen_format_only": {
+          "bench_sha256": "0722e1ad1f6a58fa2e34062006f4c29e3ac923163ed8310c57ce62195df9c3fb",
+          "build_id": "qwen-e07-v3-format",
+          "server_sha256": "b4bb435a6645ac1361f8f57cb09aec64e862691d97d5c9ec3fc4c45fea5d02e1"
+        },
+        "qwen_selected": {
+          "bench_sha256": "e92dbd17fa9cb941684e885fa9ef777b436da5d8809303aefd2d07dce2292a6e",
+          "build_id": "qwen-e07-v3-selected",
+          "server_sha256": "5691d955541ab6e38960a755fa0b6d3ca42807b1da37977fe1fb2ad928b63916"
+        }
+      },
+      "exit": 0,
+      "name": "current source, provider archives and product artifact rehash"
+    }
+  ],
+  "date": "2026-10-18",
+  "gpu_execution": false,
+  "numerical_or_original_model_acceptance": false,
+  "performance_claim": false,
+  "phase_e_closed": false,
+  "remaining": [
+    "E07 original-weight selected/OFF launch and numerical parity in E11",
+    "E09.1 selected optimized and format-only cache-OFF source/product support",
+    "E13 historical Q2 2/4/6/8K PP/TG",
+    "E08 model load/close, E09 session/decode and E10 Vision/state boundaries remain incomplete."
+  ],
+  "schema": "lie.refactor.validation.v1",
+  "scope": "Consolidated E07 source/host dispatch and selected/OFF product composition across Qwen and GLM",
+  "source_drift_explanation": "Source.cmake gained a test-only historical manifest checkpoint; production full-composition selected/format source hashes were verified unchanged in V2.",
+  "source_drift_since_v1": {
+    "cmake/provider/Source.cmake": "e5eaacfbb927f7ba843aa158b15af9764ee23098ac974cac685f003d23d9704c"
+  },
+  "source_host_boundary_closed": true
+}

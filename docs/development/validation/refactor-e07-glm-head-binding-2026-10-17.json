@@ -1,0 +1,37 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 bounded GLM per-head binding ownership",
+  "source_snapshot_commit": "5f909ed8",
+  "scope": "A pure C17 planner validates the identical Q8_0 K_B/V_B tensor geometry used by batch prefill and decode; each caller retains its original error and selected numerical launcher",
+  "source_sha256": {
+    "src/models/glm53/matrix_plan.h": "8cbf4fb01dab8b14b06f02e9339a28944971c72a7bc138edb5c6d1a99246d234",
+    "src/models/glm53/matrix_plan.c": "9b1df310d0297ac49607d5c3aa47bc90e08744901a680f9d18771fc3db9cd866",
+    "src/models/glm53/session_prefill.c": "5aadd3fe8e0e69f0764a53abaebc444ef215489d7d7fff833a790047efc0b6ab",
+    "src/models/glm53/session_decode.c": "34d9a10ac33c7481070e9a0b76affe0c76f5f4949df0a004f95e2921a4adaa15",
+    "tests/glm53_matrix_plan.c": "ffc64763148cdb20aee9346a8df3fc210962c5fc9802f18cfa103d4ee7096500"
+  },
+  "checks": [
+    {"command": "cmake --build build/ref-e07-glm-pair-host-20261017 --target test_glm53_matrix_plan -j4", "exit_code": 0},
+    {"command": "ctest --test-dir build/ref-e07-glm-pair-host-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 0, "tests_passed": "1/1"},
+    {"command": "cmake --build build/ref-e07-glm-pair-asan-20261017 --target test_glm53_matrix_plan -j4", "exit_code": 0},
+    {"command": "ASAN_OPTIONS=detect_leaks=0 ctest --test-dir build/ref-e07-glm-pair-asan-20261017 -R '^glm53_matrix_plan$' --output-on-failure", "exit_code": 0, "tests_passed": "1/1", "limitation": "LeakSanitizer is disabled because it fails before fixtures under the traced container; AddressSanitizer and UndefinedBehaviorSanitizer remain enabled"},
+    {"command": "cc -std=c17 -Wall -Wextra -Werror -DLIE_GLM53_BATCH_PREFILL=1 -Iinclude -Isrc/models/glm53 -fsyntax-only src/models/glm53/session_prefill.c", "exit_code": 0},
+    {"command": "cc -std=c17 -Wall -Wextra -Werror -DLIE_GLM53_BATCH_PREFILL=1 -Iinclude -Isrc/models/glm53 -fsyntax-only src/models/glm53/session_decode.c", "exit_code": 0},
+    {"command": "cc -std=c17 -Wall -Wextra -Werror -DLIE_GLM53_BATCH_PREFILL=1 -DLIE_GLM53_FUSED_DECODE=1 -DLIE_GLM53_QWEN_PROJECTIONS_DECODE=1 -DLIE_GLM53_GPU_SCOPES_DECODE=1 -Iinclude -Isrc/models/glm53 -fsyntax-only src/models/glm53/session_decode.c", "exit_code": 0},
+    {"command": "git diff --check", "exit_code": 0}
+  ],
+  "invariants": [
+    "K_B remains Q8_0 rank 3 at 256x512x64 and V_B remains Q8_0 rank 3 at 512x256x64",
+    "The batch prefill and decode callers preserve their distinct binding error text",
+    "The existing MMQ head, fused decode and generic matvec launches and scratch lifetimes are unchanged"
+  ],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E07 other host selection contracts and source binding/dispatch/OFF verification",
+    "E11 original-model qualification",
+    "E13 historical Q2 2/4/6/8K performance comparison"
+  ]
+}

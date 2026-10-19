@@ -1,0 +1,18 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 selected PNG/JPEG decode, orientation and RGB8 resize orchestration with caller-owned output vector",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "#include \"lie/qwen_vision_prompt_plan.h\"",
+      "new": "#include \"lie/qwen_vision_prompt_plan.h\"\n#include \"lie/qwen_vision_pixels.h\""
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      auto pixels = ResizeImage(core::DecodeImage(*image.bytes));",
+      "new": "      std::array<std::vector<std::uint8_t>, 2> rgb_buffers;\n      const auto allocate = +[](void* context, unsigned slot,\n                                std::size_t bytes) -> std::uint8_t* {\n        if (slot > 1) return nullptr;\n        auto& pixels = (*static_cast<\n            std::array<std::vector<std::uint8_t>, 2>*>(context))[slot];\n        try {\n          pixels.resize(bytes);\n          return pixels.data();\n        } catch (...) {\n          return nullptr;\n        }\n      };\n      unsigned rgb_slot = 0;\n      std::uint32_t image_width = 0, image_height = 0;\n      std::size_t rgb_bytes = 0;\n      lie_error pixel_error{};\n      const auto pixel_status = lie_qwen_vision_pixels_prepare(\n          image.bytes->data(), image.bytes->size(), allocate, &rgb_buffers,\n          &rgb_slot, &image_width, &image_height, &rgb_bytes, &pixel_error);\n      if (pixel_status == LIE_RESOURCE_LIMIT) throw std::bad_alloc();\n      if (pixel_status == LIE_BACKEND_FAILED)\n        throw std::runtime_error(pixel_error.message);\n      if (pixel_status != LIE_OK)\n        throw std::invalid_argument(pixel_error.message);\n      core::Image pixels{image_width, image_height,\n                         std::move(rgb_buffers[rgb_slot])};"
+    }
+  ]
+}

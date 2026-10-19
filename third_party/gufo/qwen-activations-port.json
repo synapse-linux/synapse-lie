@@ -1,0 +1,50 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "selected_source_path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+  "selected_source_sha256": "a86305f9b0544cffe5ec9c32b192892546324f595eb3d6319776741f8b5a543a",
+  "numerical_identity": "q2-optimized-1bc25e0bd2af236f27ea1c2329617e788e21df12ceeae142ee1493e10c7c7afe",
+  "blocks": {
+    "helpers": {
+      "SigmoidF": "b258e0e90d1d4f12e93965c3d0a0a15b2f6fe6fff68ed0089281629537753c4f",
+      "SiluF": "2b822475bde12319155e0e77e9bfd970f1e300cc91cdb13ebff32357744219ed",
+      "Blocks": "1b483b5b13c2df110f5ae7c456a627127df2694324893ab1080c84f1457fa031"
+    },
+    "kernels": {
+      "WidenHalfKernel": "596e279598b1aad7b16e9e4f2fa66d6afb9f0bc2ab74b914a379d21a08e537ee",
+      "SiluScaleKernel": "779babeef6586466f1c8bc68d0dfba54995620980b99adb19d23a8d58305338a",
+      "SwigluHalfKernel": "cedd92e0402f50dab6da4c1a2c77037b644280a04ce34dc59e3940acb35ad6fa",
+      "SwigluKernel": "8ed9678035ae137dabec44b44cea9b907932bb27e9f4c2a87f02a424f6bb9e9f",
+      "SigmoidMulKernel": "f4d1a0e27834d2fd8cf963c51b3d40e4d22e4956577d98b0ceb48a95a166a670",
+      "NarrowKernel": "e7b24cb16d361d0bf26875d8985f9c2ad5d4c2c7cc230514b0bd9878a4f07464"
+    },
+    "launchers": {
+      "SiluScale": "fbbf1791e656f27ab93d1ea510108ba2e656ed5414ae3926720d89b5cdab2bae",
+      "Swiglu": "1a0fcf322b7f017089e1fc64ba867bb7c588a498f5d361248a9ea1c31c0e6bc8",
+      "SwigluHalf": "5f748606398ab17fc38173ce880cc6779b2bea3d9eb158af553aa5ef97f2b4be",
+      "SigmoidMul": "91007bf627d3949c493e615a78af86becf09199d5634978823bf40f90b2269c6",
+      "WidenHalf": "236279ad4008251d48f98c2180f72ab1e63f0203735a50dc496bd0056a29fc30",
+      "NarrowActivations": "6676c1388c8332713da43864ecb60000da27862f2ac205000516f7720febe579"
+    }
+  },
+  "candidate_files": [
+    "kernels/hip/qwen_flash/activations.hip",
+    "kernels/hip/qwen_flash/scalar.hpp",
+    "include/lie/hip_qwen_activations.h"
+  ],
+  "arithmetic_changed": false,
+  "launch_geometry_changed": false,
+  "allowed_non_arithmetic_changes": [
+    "Private namespace ownership",
+    "C enqueue boundary and invalid binding refusal",
+    "Shared scalar helpers/constants; remove original definitions"
+  ],
+  "status_at_import": {
+    "built": false,
+    "selected": false,
+    "gpu_qualified": false,
+    "measured": false
+  },
+  "source_notice": "third_party/gufo/LICENSE; third_party/gufo-NOTICE",
+  "control_variant_directory": ".deps/gufo-state-access-refactor-e-provider-r1-20261015"
+}

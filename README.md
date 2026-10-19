@@ -13,8 +13,160 @@ The C17 Qwen text tokenizer owns vocabulary, byte-BPE, literal prompt segments,
 token text and stop/control metadata. It shares ranked BPE with GLM and is
 selected by default in new ICU/native-chat configurations. The original-model
 text/tool-history, reasoning-close and MTP comparison preserves bench/server
-IDs and finish behavior. Vision preparation and private Gufo Model/Session
-ownership remain transitional; this is not complete Gufo retirement.
+IDs and finish behavior. Selected Vision prompt assembly is C17-owned, while
+the provider Prompt wrapper and private Gufo Model/Session ownership remain
+transitional; this is not complete Gufo retirement.
+Selected Qwen sessions now borrow that same C17 stop-token decision during
+decode; the standalone provider retains its native fallback. The transitional
+Model skips its duplicate C++ tokenizer when all C17 text methods are supplied;
+standalone callers still construct the original tokenizer. Model/Session and
+numerical forward ownership remain transitional.
+The selected Qwen isolated-batch admission and failure decisions now use C17;
+the C17 controller also walks active peers in request order and fixes the
+common model only after a peer passes its live cancellation check. Provider
+callbacks still read session facts and perform unchanged numerical work.
+For decode batches, C17 freezes included rows and logit offsets before the
+forward; the provider borrows that plan for the same HIP call and results.
+The physical MTP batch-width and per-session draft-length/acceptance controllers
+also run in C17. C17 orders selected batched MTP head/body rounds and checks
+post-head cancellation. C17 resource slots now own the selected Qwen native
+session, executor and device-model close/destruction lifetimes, including
+failed-close retry; C++ borrows typed views for unchanged numerical calls.
+The optimized Qwen model also borrows trunk and MTP weight-binding wrappers
+from C17 resource slots. GGUF catalog and tensor metadata were already C17;
+the weight-wrapper change affects their retirement order, not tensor values.
+Proposal sampling, GPU forward/MTP work and the outer provider Model/Session
+objects remain transitional.
+The selected LIE adapter's Qwen session now borrows its model under the C17
+model-root loan; standalone Gufo sessions keep their own `shared_ptr` pin.
+The selected adapter's outer-model holder is also owned by a C17 resource
+slot before load; the adapter borrows `Model*`, retires reactive preparation
+before model close and retains failed closes for retry.
+Its published sequence now similarly lends a slot-owned session holder to
+construction and borrows `Session*` until checked close, before returning the
+model-root loan. A partial session stays attached when construction fails.
+This does not retire the provider Model or Session classes.
+The selected vision image path uses C17 for PNG/JPEG RGB8 decoding, EXIF
+orientation, and image-aware Qwen prompt rendering with image offsets and a
+stable-prefix boundary. The C17 request scope owns physical token IDs,
+ordered image grids, resized RGB8 and cache identities. The optimized
+provider borrows request views; its prepared prompt and numerical consumer
+remain transitional. The C17 Vision input owner retains the committed grid
+layout for restoration and snapshots; snapshot bytes stay unchanged.
+Flash-Next native and compact snapshot grids are decoded by C17 without a
+temporary provider layout allocation. Compact GPU payload lifetime and restore
+remain transitional.
+The selected Qwen model's load-stage order and first-error stop now belong to
+C17; the reader, vision, tokenizer and GPU operations still use provider leaves.
+Phase E is transferring Qwen numerical boundaries without changing their
+algorithms. The owned SmallGemm/HC HIP extraction has passed130 original-kernel
+bit-parity cases, including graph replay. A separate original Qwen C1 witness
+preserves all IDs against the saved control and exposes the same40-entry Dense
+plan through bench and HTTP. Wider operator retirement remains under
+qualification; these checks establish no model quality or throughput result.
+The selected request sampler now stores its mutable history, DRY, grammar and
+draw state, adjusts reporting logits, routes full-row sampling and supplies the
+reached MTP proposal-verification RNG under one C17 owner. Selected Qwen
+decode, batch and MTP calls use a LIE request adapter over that owner; Gufo
+still supplies immutable configuration, grammar masks and numerical sampling
+leaves. Generic Gufo callers and the format-only Qwen path retain the provider
+sampler. This host-checked transfer is not an original-model or performance
+qualification.
+The selected post-forward Qwen decode commit now publishes host tokens,
+statistics and draft length through C17; proposal verification, rollback and
+device execution still run through the transitional Session/provider path.
+The next owned HIP boundary covers activation narrowing/widening, SiLU,
+SwiGLU and sigmoid multiplication.252 original-kernel bit/tail checks and a
+separate original Qwen bench/HTTP C1 comparison pass; fused and recurrent
+operators and model/session ownership remain transitional.
+Qwen's Q8 activation layout, launch shape and scratch-cache identity policy
+are also owned C17, with preserved GPU quantization/SwiGLU kernels.168 bit/tail
+cases and original C1/C2/reactive checks pass. Scratch arenas and the remaining
+model executor still have transitional ownership.
+The selected dense Q8 WMMA, HC down and shared gate/up kernels also use owned
+HIP source and a C17 launch plan.114 GPU cases with171 exact-bit reports and
+an original bench/HTTP C1/C2/reactive witness pass, including a1025-token C1
+comparison. The remaining operator/model owners stay in phase E;
+these functional checks establish no throughput or broad quality result.
+The shared F16 ordinary/fused projection template and its HC/SSM/RoPE
+helpers now use owned HIP and a C17 geometry/device-view contract.150-case
+GPU qualification and original bench/server C1/C2/reactive witnesses pass.
+The preserved failed first fixture led to distinct HC projection/inject thread
+counts. BLAS/Lt handles and the exact-shape plan cache now use a common C17
+resource owner and a private ROCm bridge; the fixed HC BK256 body is owned HIP.
+Checked close retains failed resources for retry. Final model-root ownership
+and its legacy destructor failure policy remain open; numerical RoPE checks
+do not qualify the complete vision pipeline.
+Q8 vector projections and shared Q8_1 row quantization also use owned HIP
+and C17 layout/launch policy.252 component cases cover gated, token-wave,
+integer-WMMA, HC, padding and strided routed inputs with exact bit parity.
+This preserves the selected algorithms; scratch/graph/model owners remain
+transitional and these checks establish no throughput result.
+The next HC launch/state extraction builds locally and passes focused CPU/
+sanitizer checks. Its GPU and original-model acceptance are pending; the
+accepted Q8 vector products above remain the qualified checkpoint.
+Attention preparation, F32-query/F16-key indexer and scalar/WMMA attention
+also have owned HIP modules and C17 launch policy. Local source/geometry,
+sanitizer and common bench/server link checks pass; GPU/model qualification
+is deferred until the phase E implementation is complete.
+PLE convolution/injection and GDN recurrent kernels now also use owned HIP
+and C17 launch/rollback descriptors.2,620 host comparisons preserve original
+launch order, batched layouts and snapshot rules; local builds and seven
+normal/sanitizer checks pass. GPU/state/graph/model acceptance remains deferred
+to final E qualification. Model/session/root allocation remains transitional.
+Routed IQ2/Q2/Q4/Q5/Q8 expert kernels, scaled/packed activation paths and
+compaction also have owned HIP with C17 format/launch policy.10,863 host-only
+original/actual-dispatch comparisons and eight normal/sanitizer tests pass;
+both products build. Arithmetic/route/tail/graph/model GPU qualification remains
+pending at the final E gate, alongside the remaining model/root dependencies.
+Embedding/grouped RMS, router/MoE epilogues and MTP hidden operations also use
+owned HIP/C17 launch contracts. Generic argmax/gather/top-64 selection now has
+a model-neutral C17 candidate layout and pass planner. Local original-dispatch,
+sanitizer and product-build checks establish source integration only; final E
+GPU/model qualification and Model/Session/MMQ retirement remain open.
+The routed vector decoder also uses owned six-format HIP dots/grouping,
+fixed-Q2 down and wave64 grouped kernels, with C17 launch/scratch contracts.
+13,736 host dispatch/scratch comparisons and ten normal/sanitizer checks pass;
+both products build. GPU arithmetic/graph/model acceptance is deferred; final
+Model/Session ownership remains open. Shared MMQ and arena preparation follows
+below; neither source extraction alone completes GPU qualification.
+Expert route maps and their per-executor state now also belong to C17. Typed
+MMQ calls carry their own row/column limits, replacing two process-global hints.
+Original map/host-call comparisons and sanitizer checks pass; final E GPU/model
+qualification remains pending.
+MMQ shared-memory layout now has one C17 implementation consumed by Qwen and
+GLM. Qwen's original tile-width and tiled/stream-K grid policy also uses C17
+plans. MMQ numerical bodies now share an owned HIP module. Temporary arena and
+LIFO metadata use one explicit C17 owner per Qwen Executor, replacing the global
+context registry. HIP glue retains the original allocation/drain sequence;
+GLM retains its existing C17 fixed workspaces. Source/allocation/sanitizer checks
+are preparation only. Final model/session/graph ownership and checked retirement
+remain open; compilation does not qualify GPU execution.
+Shape warmup, captured/executable graph handles and retirement now also have
+a model-neutral C17 owner. Qwen keeps the original eager/capture/replay order;
+checked rollback and vision invalidation retain failed handles. CPU event and
+sanitizer checks and both client builds pass; final model/session/allocation
+roots and GPU/vision qualification remain open.
+The identical Qwen/GLM MMQ matrix-fragment implementation also has one owned
+HIP header. Private adapter aliases preserve the numerical consumers; final
+GPU arithmetic and graph qualification remains part of E.
+Twenty-two identical packed-word unpack/dot helpers now also share one HIP
+module across Qwen/GLM MMQ and the owned vector ports. Both GLM IQ2 rounding
+variants are preserved; compiler/source checks do not qualify GPU arithmetic.
+The MMQ activation quantizer and its D4/DS4/D2S6 packed layouts also share one
+owned HIP implementation, with original launch geometry and rounding preserved.
+Final numerical and graph acceptance remains pending.
+Encoded HIP weight layouts and codebooks now also have shared owners. Qwen and
+GLM use the same declarations and table bytes through private aliases; no
+additional model format is admitted by this refactoring.
+Common HIP reductions/scalar helpers and23 compiled format geometries now also
+have shared owners. C17 prepares constant-division metadata; HIP types remain
+inside the adapter. Source/compiler/host checks pass; final E GPU/model and
+performance acceptance remains pending.
+The22 encoded-format dot wrappers and Q4 fragment now share one owned HIP
+module, also reused by existing Qwen vector ports. Base and ordered IQ2 keep
+separate arithmetic paths. Full MMQ numerical templates are shared as well;
+runtime retirement and final numerical qualification remain open.
 The GLM index selector has a C17 strategy resolver consumed by its HIP
 launcher. Ordinary GLM matrix routes are also resolved once from admitted
 GGUF tensor types at session open; broader kernel selection and model-path
@@ -156,6 +308,12 @@ can be configured together. Recorded original-weight functional checkpoints
 cover HTTP, RAM/SSD checkpoints and reactive cancellation. The integrated
 sampler/vision runtime passes the recorded GPU functional checks; quality and
 performance gates remain open.
+For Qwen Q2 with an embedded predictor, the selected exact one-draft verifier
+now matches AR output IDs at physical 2K and 8K C1/TG64 and matches the saved
+scalar AR prefix for two MTP sessions at 2K. This correctness-first route is
+slower than AR in the recorded C1 samples; [the limited receipt](docs/development/validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json)
+also preserves a separate C2 batched-AR output-drift failure. Serving and wider
+qualification remain open.
 The [current refactoring delivery](docs/development/validation/refactor-client-delivery-2026-10-15.json)
 adds matched Qwen RAM/SSD restart, C2, MTP, image and joint image/MTP client
 witnesses, plus original GLM MTP preservation. Its unchanged-reference Q2
@@ -223,7 +381,8 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   completion, with output credits and cancellation.
 - Native GPU decode batching, driven by sequence readiness and output credits.
 - Experimental [MTP verified bursts](docs/development/MTP.md),
-  with explicit model configuration and complete predictor checkpoints.
+  with `--mtp` for a model containing its predictor and complete predictor
+  checkpoints. Model admission rejects a missing or incompatible predictor.
   Original-weight checkpoint and cancellation checks pass; paired MTP/AR
   measurements are available in the [Strix Point benchmarks](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md).
   Broader quality and replicated performance gates remain open.
@@ -256,7 +415,9 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   `--graphs`. The
   legacy `ds4-walk` alias retains its historical C1/natural-EOS contract;
   synthetic C1/C2 fixture results are not GPU performance evidence. Separate
-  shared-core sampling controls and optional live prefill progress remain
+  `--suite corpus-walk-core` walks physical IDs through the shared bench/server
+  core for matched AR/MTP checks; it has a distinct measurement contract.
+  Shared-core sampling controls and optional live prefill progress remain
   available. Its native
   [long-context recall preset](docs/guides/BENCHMARKS.md#long-context-recall-and-continuation)
   records exact retrieval and continuation results.
@@ -742,3 +903,113 @@ uses the full prompt length for the cold-capture limit (`0` disables the cold
 waypoint). RAM/SSD retention utility and protected-victim selection have one
 C17 owner; retention priority is separate from GPU slot/queue selection. See
 [cache policy](docs/reference/CACHE-DS4-POLICY.md).
+
+Phase-E engine refactoring now places selected Qwen graph, scratch and
+device/pinned-resource lifetime behind C17 contracts shared by bench/server.
+The final model/session and vision ownership migration remains in progress.
+Compiler and CPU sanitizer checks do not qualify the new path on the GPU;
+see the [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md).
+
+The vision input migration also places integer image positioning and
+descriptor/position transfer-source lifetime in C17. Encoder and complete vision
+GPU qualification remain pending; text-only tests do not establish vision support.
+The selected Qwen image resize now uses a C17 owner for the original uint8
+bicubic coefficients and pixels. C17 also owns the cumulative image-prefix
+SHA-256 byte stream used by the vision cache. The selected vision prompt now
+gets its token IDs from the owned C17 tokenizer in one pass. C17 renders the
+image-aware chat template and owns marker placement, image-token budgets and
+the stable-prefix boundary. C17 also selects PNG/JPEG decode, EXIF orientation
+and RGB8 resize for the selected image path. The transitional provider still
+stores the prepared prompt and lends its final pixel vector to the HIP encoder.
+CPU token/pixel/hash parity tests do not qualify image inference.
+Image batch placement, UTF-8 boundaries, ordering and aggregate budgets are
+validated in the shared C17 vision input layer before the Qwen adapter copies
+image bytes. The decoder and complete prepared-prompt owner remain open.
+
+Selected vision projection/attention calls also use C17 matrix policy and plan
+lifetime. The former owning Gufo Lt planner is no longer linked into this Qwen
+product. Encoder/frame/embedding allocations, its nonblocking stream and BLAS
+handle, and queued host staging now use C17 resource owners. The nine vision
+kernel families now live in LIE HIP modules, with C17 launch geometry and the
+original encoder `-O2` options. Published parent close is checked; outer
+reader/weight metadata, unpublished creation cleanup and complete engine
+retirement are pending. These are CPU/build
+preparations, not vision GPU qualification.
+
+The shared C17 core also retains failed sequence/model releases and their host
+storage. It exposes owner-side release retry and keeps errors visible; bench
+and server exit nonzero on blocked shutdown. CPU lifetime/reactive fixtures
+cover this contract. Published Qwen/GLM roots now use the shared C17 ordered
+release plan before destroying their children. Failed GPU/session/mapping or
+caller-stack release retains the owner for checked close. Final C17 model/
+session/reader ownership and actual GPU fault qualification remain part of E.
+
+The selected Qwen construction path now publishes partial model/session owners
+before GPU creation. Its bounded weight-upload queue, readers, duplicated
+descriptors and pinned/stream lifetimes are implemented in C17; HIP leaves
+perform SDK operations only. The original sixteen readers, FIFO32, 16MiB
+chunks and direct-I/O rules remain unchanged. CPU fault/byte-copy fixtures
+cover this boundary; they are not original-weight or GPU qualification.
+Legacy convenience constructors and final reader/model ownership remain open.
+
+Selected Qwen n-gram construction and model retirement now use checked C17
+row-reader/stage close. Failed joins or releases retain storage for explicit
+retry, including partial admission; legacy void destroys remain fail-fast.
+Synthetic BF16/IQ4_NL byte-oracle and lifetime tests cover this boundary.
+Mapped GGUF/model/session ownership and phase-end GPU qualification remain open.
+
+Qwen mapped readers and GLM catalog/payload resources now share a C17 read-only
+file-mapping owner. Selected Qwen single/split creation and GLM admission retain
+partial parents; failed unmap/close stays visible and checked retirement can
+resume. Open flags, parser/tensor views and numerical dispatch are preserved.
+Decoded Qwen metadata and tensor descriptors now belong to C17, with borrowed
+views retained by the single/split reader. The core shares encoded block
+geometry between Qwen and GLM. The mapped reader/shard tree is also C17-owned;
+its private C++ facade holds one opaque pointer. The selected Qwen `Model`
+retains trunk and predictor reader handles in C17 and lends nonowning facades
+to unchanged tensor consumers. Original Qwen GGUF configuration validation and the
+48-layer/MTP tensor-role catalogue are owned by C17; the private C++ model
+receives borrowed views. Final model/session ownership and vision construction
+remain open. CPU temporary-file and sanitizer checks are not
+GPU/model qualification.
+The selected Qwen adapter now keeps its target/predictor/projector file
+witnesses and duplicated identity descriptors in one C17 owner. It verifies
+the ordered file set after load and checks size, timestamps, device and inode
+before SSD identity and Vision preparation. The provider still owns its outer
+model and session lifetimes; this file policy does not qualify inference.
+GLM buffer descriptors, registration/view bookkeeping and retained LIFO list
+retirement are also C17-owned. HIP keeps the existing SDK operations and
+numerical kernels; no device algorithm or default is changed by this extraction.
+Persistent Qwen token/logit/MTP-verification storage and frontier/stat fields
+now have a C17 host owner. Borrowed C++ views preserve the existing callers;
+the outer session/forward control remains transitional until phase E closes.
+The version-14 Qwen session snapshot host envelope is prepared and validated
+in C17, preserving its native binary layout. MTP policy interpretation and
+the executor payload stay with the transitional engine; this host extraction
+does not qualify model restore or change the persisted format.
+The selected optimized Qwen Vision sidecar path now publishes its encoder
+before opening and validating the GGUF reader, so a failed load retains the
+partial owner for checked close. The optimized sidecar metadata, 334 tensor
+descriptor shapes/types and mapping bounds are now checked by the C17 core;
+its HIP path only opens the retained reader and consumes accepted weights. Format-only keeps its legacy reader path;
+neither path has vision model-quality or GPU-fault qualification yet.
+The selected optimized sidecar encoder now also uses a C17 resource slot for
+checked close and holder destruction. The slot is established before opening
+the optional sidecar, so a partial encoder remains available for retryable
+close. Its HIP algorithm and the format-only path are unchanged.
+The optimized Vision prompt now obtains RGB8 image views directly from its
+C17 request scope when the encoder needs them; it no longer retains a second
+provider image-view vector. The selected LIE path also prepares rendered text,
+ordered images, grids, identities and stable-prefix tokens in C17 and borrows
+the original encoded image bytes, without a second C++ byte copy. Standalone
+provider preparation is unchanged. This does not qualify image inference.
+Qwen Reset/Sync/Evaluate and their prefix/chunk/host-publication sequence now
+run in C17 with the original selected reset/MTP/forward leaves. Decode/batch and
+the complete model/session lifecycle remain transitional; this is no GPU gate.
+The selected Qwen n-gram table's close/destroy lifetime is also held by a C17
+resource slot. The row reader and Executor keep their existing work and borrow
+the same table; failed row close remains retryable. This does not retire the
+outer Model or qualify original-model inference.
+The Q2 format-only provider now also compiles with the C17 row reader and state
+bridge selected. This is a source/build compatibility repair, not a model or
+throughput qualification.

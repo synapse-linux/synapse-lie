@@ -1,0 +1,40 @@
+{
+  "schema": "synapse-lie.phase-e.decode-verify.v1",
+  "date": "2026-10-17",
+  "branch": "feature/core-owner-phase4-integration",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Selected Qwen speculative FinishDecode branch order in C17 behind the shared lie_sequence/core_resident/lie_flow session lifecycle; numerical verification and rollback remain provider leaves.",
+  "sources": {
+    "adapters/gufo-state/qwen-decode-verify-owned-edits.json": "74b420828618cf463d7716601c7f5f5b63a5477294609d6294a2306b1e366337",
+    "cmake/provider/Source.cmake": "80ed565bb2fb0e584d9d0b488d2b0016645efbd2b009a6429956d0a51e74f2c5",
+    "include/lie/qwen_session_control.h": "d66d3308f2c8f4385e0fb8c800289c48f7a9af81cd8acf381db1a8d1f0cf95e3",
+    "src/models/qwen_session_control.c": "0fdaa83d44081c823dbb4a1cfd30d4a3438e577568cf5afccfbc849d8190f036",
+    "tests/test_qwen_decode_cycle.c": "898db25615959a0e7849b270074b29911f34e747392dda81f19effad63efba9d"
+  },
+  "selected_provider": {
+    "receipt": "evidence/ref-e-decode-verify-r178-20261017/result.json",
+    "configure_exit": 0,
+    "build_exit": 0,
+    "archive_sha256": "ff131d62d82becd7959d46c676f75bf0ab9bb4d8cf4c2e5b7c38ed5a5865f59e",
+    "gpu_execution": false
+  },
+  "linked_products": {
+    "configure_exit": 0,
+    "build_exit": 0,
+    "bench_sha256": "270fd25dbb6a88589a7bff6f6f208e17a49c7a318bf01c5862b7e093a8f55490",
+    "server_sha256": "c27370f00359b89c210d3e0c342a6be241401cadee43eca450a8a2d816ed9a37",
+    "reached_symbol": "lie_qwen_decode_verify linked with Session::FinishDecode callback"
+  },
+  "checks": {
+    "normal_host_ctest": "2/2 passed",
+    "asan_ubsan_ctest": "2/2 passed with LSAN_OPTIONS=detect_leaks=0",
+    "linked_product_ctest": "2/2 passed",
+    "gpu_masked_build_info_exit": 0,
+    "original_model_parity": false,
+    "performance": false
+  },
+  "open_gates": [
+    "Original-model ID/logit/cancellation/MTP parity awaits the Phase E implementation boundary.",
+    "The outer Gufo Session, numerical verification leaves, device rollback and forward executor remain; gate 6.2 and Phase E are open."
+  ]
+}

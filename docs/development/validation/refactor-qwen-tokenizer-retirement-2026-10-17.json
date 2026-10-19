@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.phase-e-validation.v1",
+  "date": "2026-10-17",
+  "scope": "selected Qwen Model skips duplicate native tokenizer and borrows complete C17 tokenizer methods",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "recipes": [
+    {"path": "adapters/gufo-state/qwen-model-tokenizer-retire-edits.json", "sha256": "c281405addebe7439009d0ae5886c2f22d52d8ffe680fc3a4b2fe58663cc74fe"},
+    {"path": "adapters/gufo-state/qwen-model-tokenizer-retire-optimized-edits.json", "sha256": "93c6bed8ceebdfcf35f5a40c8c1c28938b73f63ae3d0dfcdb5aab0deed5403bb"},
+    {"path": "adapters/gufo-state/qwen-model-tokenizer-retire-format-only-edits.json", "sha256": "d6043dc7a366cf1d1b2ff660de029ad972e103ecf4467aacad6afad72cdd7895"}
+  ],
+  "provider_builds": [
+    {"label": "ref-e-model-tokenizer-r142-20261017", "optimized": true, "exit_code": 0, "gpu_execution": false, "note": "built source was generated before the recipe split; current optimized recipe reproduced identical engine.hpp and engine.cpp hashes"},
+    {"label": "ref-e-model-tokenizer-fmt-r143-20261017", "optimized": false, "exit_code": 0, "gpu_execution": false}
+  ],
+  "product_builds": [
+    {"build": "build/ref-e-model-tokenizer-product-r142-20261017", "optimized": true, "targets": ["synapse-lie-bench", "synapse-lie-server", "test-qwen-tokenizer", "test-qwen-tokenizer-oracle"], "exit_code": 0, "bench_sha256": "c30819181917131e94f1b0889a5539e3749dea1c2f58a8813ff61ef8b3e9e598", "server_sha256": "14e78177cd8baadf9cf3e697235fd395709fa9dfe1660d903da8b2f23e8f6d88"},
+    {"build": "build/ref-e-model-tokenizer-fmt-product-r143-20261017", "optimized": false, "targets": ["synapse-lie-bench", "synapse-lie-server"], "exit_code": 0, "bench_sha256": "0488b2e855a19aab35d29e3707d8fef7fe679b5b5ba6dd5c267bb9ae092f80d7", "server_sha256": "272e2b8210067384e26f1760cfac1b8eed429c69bcb8143afd14949e7489b792"}
+  ],
+  "checks": [
+    {"name": "C17 Qwen tokenizer and pristine Gufo oracle", "normal_passed": 2, "asan_ubsan_passed": 2, "exit_code": 0},
+    {"name": "selected optimized product tokenizer/oracle", "passed": 2, "exit_code": 0},
+    {"name": "model root loans", "normal_passed": 1, "asan_ubsan_passed": 1, "exit_code": 0},
+    {"name": "masked bench/server build-info", "optimized": true, "format_only": true, "all_exit_zero": true}
+  ],
+  "preserved_failure": {"command": "cmake -P /tmp/lie-qwen-stop-format-variant-check.cmake", "exit_code": 1, "reason": "initial common recipe assumed optimized LieLoad tokenizer stage; format-only Model::Load uses a different constructor. The recipes were split and both provider/product builds passed."},
+  "limitations": [
+    "No original-weight inference, finish-reason comparison or PP/TG benchmark ran.",
+    "Selected Model and Session objects, sampling history/RNG and numerical forward remain transitional.",
+    "Phase E and its full qualification remain open."
+  ]
+}

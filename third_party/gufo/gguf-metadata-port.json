@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "selected_reference_commit": "311b971a",
+  "reference": "src/core/gguf_reader.cpp: GgufReader::ParseHeaders metadata prefix and metadata getters",
+  "owned": ["src/gguf_metadata.c", "include/lie/gguf_metadata.h", "include/lie/gguf_string.h"],
+  "contract": "C17 metadata decoding, arrays, borrowed strings and lookup ownership. Exact selected-reader v2/v3 acceptance and legacy small-integer array behavior. Tensor parser and numerical algorithms remain unchanged.",
+  "integration": "Private generated Qwen reader uses the C17 metadata owner; config, DFlash and vision use borrowed typed spans. Split parents borrow first-shard metadata while owning shard lifetime.",
+  "qualification": "CPU compatibility and allocation-failure fixtures only until final phase-E hardware qualification; no new model quality or performance claim."
+}

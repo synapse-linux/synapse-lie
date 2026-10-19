@@ -3,14 +3,28 @@
  * Private launch policy and workspace ownership are LIE; no upstream context,
  * allocator, global scratch or model executor is compiled into this unit. */
 #include "qwen_mmq_internal.h"
+#include "lie/quantized_matrix.h"
+#include "matrix_fragments.hpp"
+#include "packed_dot.hpp"
+#include "quantized_dot.hpp"
+#include "quantized_formats.hpp"
+#include "quantized_codebooks.hpp"
+#include "mmq_quantizer.hpp"
+#include "mmq_matrix.hpp"
 #include "qfn_mmq_prelude.h"
 namespace glm53_qwen_mmq {
+#include "quantized-formats-compat.hpp"
 #include "mmq_kernel.inc"
 #include "quantize_mmq.inc"
 #include "ids_map.inc"
 }
 
 namespace {
+size_t shared_mmq(uint32_t storage,uint32_t columns) {
+    size_t bytes=0;
+    if(!lie_mmq_shared_bytes(storage,columns,64,32,4,true,&bytes))std::abort();
+    return bytes;
+}
 template<glm53_qwen_mmq::ggml_type type,int tile,bool check,bool sanitize,
          bool raw_stride16=false,bool half_output=false>
 void multiply(hipStream_t stream,const lie_glm53_mmq_plan &p,
@@ -20,9 +34,7 @@ void multiply(hipStream_t stream,const lie_glm53_mmq_plan &p,
     constexpr int cc=GGML_HIP_CC_OFFSET_AMD+0x1151;
     constexpr int mmq_y=64,warp_size=32,nwarps=4;
     static_assert(QFN_WMMA_MMQ_Y==mmq_y,"Selected Qwen gfx1151 tile differs");
-    const size_t weights_lds=mmq_y*mmq_get_mma_tile_x_k(type)*sizeof(int);
-    const size_t shared=tile*sizeof(int)+weights_lds+
-        GGML_PAD(tile*sizeof(block_q8_1_mmq),nwarps*warp_size*sizeof(int));
+    const size_t shared=shared_mmq(static_cast<uint32_t>(type),tile);
     const int row_blocks=p.columns/ggml_hip_type_traits<type>::qk;
     const int x_tiles=(p.assignments+tile-1)/tile;
     const uint3 one=init_fastdiv_values(1);
@@ -77,9 +89,7 @@ void multiply_heads(hipStream_t stream,const lie_glm53_mmq_heads_plan &p,
     const void *weights,const void *packed,float *output) {
     using namespace glm53_qwen_mmq;
     constexpr int y=64,warp=32,nwarps=4;
-    const size_t shared=tile*sizeof(int)+
-        y*mmq_get_mma_tile_x_k(GGML_TYPE_Q8_0)*sizeof(int)+
-        GGML_PAD(tile*sizeof(block_q8_1_mmq),nwarps*warp*sizeof(int));
+    const size_t shared=shared_mmq(static_cast<uint32_t>(GGML_TYPE_Q8_0),tile);
     const uint3 one=init_fastdiv_values(1);
     const uint32_t x_tiles=(p.tokens+tile-1)/tile;
     /* These are the same selected Q8_0 specializations as dense MMQ. Only

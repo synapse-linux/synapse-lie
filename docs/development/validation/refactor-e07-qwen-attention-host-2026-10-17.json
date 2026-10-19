@@ -1,0 +1,87 @@
+{
+  "schema": "lie.refactor.validation.v1",
+  "date": "2026-10-17",
+  "gate": "E07 selected Qwen attention host route",
+  "source_snapshot_commit": "29fe4d07",
+  "scope": "Selected attention mask bounds and matrix/scalar host dispatch use C17; fused QKV, HIP calls, mask generation, numerical precision, fallback, stage/scratch use and format-only source retain their original order. No model inference or GPU execution.",
+  "source_sha256": {
+    "CMakeLists.txt": "2c1afa473ecb32b47d9ce887fc71b3ba5d44ae8e3fd520b58b5edce3572558b5",
+    "cmake/provider/Source.cmake": "0065c6bdab7051cb130f5fe2af59fb0efd2cbefdbb30d41ac361d58f6a91efc8",
+    "include/lie/qwen_attention.h": "7b338ae62d7d6e0b743981876cd52b15054b513cc4169c2ba4c34d6c000b599a",
+    "src/models/qwen_attention.c": "4b7866d2f46fb56745c238333e2c964f11206456a6348d1896ada614b40f517f",
+    "adapters/gufo-state/qwen-attention-host-dispatch-owned-edits.json": "b1e4b6177449d5acba58c80a3512dc93188cabb1f68453f79b5f6e788b4e522d",
+    "tests/qwen_attention_host_recipe.cmake": "e16ab50811313f83d440e2a1aff9804ddf38e5d6083622575f585eafd0a8179a",
+    "tests/test_qwen_attention_plan.cpp": "0122d20ebb93d95bd47995ea510a319efd8dd80fc8bc0f4882ec0b05cc36ab12"
+  },
+  "selected": {
+    "provider_build": "build/ref-e07-qwen-attn-host-r1-20261017",
+    "provider_receipt_sha256": "c35a8eec716ea76e94bda9457966325ffdc814bf23a56e1024cd83eb1211dbbc",
+    "executor_cpp_sha256": "5cb6e7f3904ac44502e2bf170836a18c8260a1d4013d49a44c77d10783f1153b",
+    "host_route_calls": 1,
+    "product_build": "build/ref-e07-qwen-attn-product-r1-20261017",
+    "cmake_cache_sha256": "3a9f8d81c9cf31fe6cddf6f8867d7f96ada4358aa2053da3f7d44db931010f41",
+    "bench_sha256": "5085e42717d672c87931c82f6d8669168048f8cf4f53d47d22322da21febfb35",
+    "server_sha256": "aa2f5c52dd2267556de25b14bee65578e59b1ebc10f78ac1a067c79578eaa6d1",
+    "build_id": "qwen-e07-attn-host-r1"
+  },
+  "format_only": {
+    "provider_build": "build/ref-e07-qwen-attn-format-r1-20261017",
+    "provider_receipt_sha256": "89a82dd47d735472ec1c4979e34be87f2a8cbdba87bb08ad1b4aec415aa3d715",
+    "executor_cpp_sha256": "1f8451c7d4d53c6646c537afa9fc29ad31ced963e6196762f31808eeae784150",
+    "host_route_calls": 0,
+    "product_build": "build/ref-e07-qwen-attn-format-product-r1-20261017",
+    "cmake_cache_sha256": "88901ef704bbae14e9a9aa8f5b3da2c7c2aa45c7f92f62ba519e43afa6163674",
+    "bench_sha256": "aacfd43be48dad2e3deb3e999e9ee1e548a209e075705358ac528ee98b729e25",
+    "server_sha256": "bd6e2cc9688f8309807cdc44c109529a3aa5ed561e032a07987ae29a0309ff1b",
+    "build_id": "qwen-e07-attn-format-r1"
+  },
+  "checks": [
+    {
+      "command": "cmake -DREPOSITORY=$PWD -P tests/qwen_attention_host_recipe.cmake",
+      "exit_code": 0,
+      "finding": "selected host route precedes sparse mask/WMMA/partial decisions; format-only has no call"
+    },
+    {
+      "command": "normal and ASan/UBSan qwen-attention-original-launches-0/1",
+      "exit_code": 0,
+      "passed": 4,
+      "new_host_cases_per_run": 1120,
+      "sanitizer_environment": "ASAN_OPTIONS=detect_leaks=0 because LeakSanitizer fails under ptrace in this environment"
+    },
+    {
+      "command": "GPU-masked canonical selected and format-only provider builds",
+      "exit_code": 0,
+      "libraries_hash_verified_each": 3
+    },
+    {
+      "command": "GPU-masked selected and format-only bench/server product builds",
+      "exit_code": 0
+    },
+    {
+      "command": "selected and format-only linked-product attention host/source CTests",
+      "exit_code": 0,
+      "passed": 6
+    },
+    {
+      "command": "four bench/server --build-info calls",
+      "exit_code": 0,
+      "matching_build_id_within_each_pair": true
+    },
+    {
+      "command": "previous qwen_attention_recipe.cmake and qwen_expert_host_recipe.cmake source contracts",
+      "exit_code": 0,
+      "passed": 2
+    }
+  ],
+  "retained_failures": [],
+  "gpu_execution": false,
+  "model_inference": false,
+  "performance_claim": false,
+  "remaining": [
+    "E07 Qwen HC/recurrent host choices",
+    "E07 GLM remaining host dispatch",
+    "E07 consolidated source/OFF check",
+    "E11 original-model dispatch and parity",
+    "E13 historical Q2 curve"
+  ]
+}

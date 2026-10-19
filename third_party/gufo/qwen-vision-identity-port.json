@@ -1,0 +1,11 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_root": ".deps/gufo-state-access-refactor-e-provider-vision-r59-20261017",
+  "reference_file": "src/models/qwen/vision/prompt.cpp",
+  "reference_sha256": "1f603856cba72aa7fe6466653376a69b908cf953671c42d21b32ca08e906a7cd",
+  "scope": "C17 owner of cumulative Qwen image-prefix and final cache identity",
+  "preserved": "Original SHA-256 domain, encoder identity, little-endian grid fields, RGB8 pixel byte order and per-image prefix digest",
+  "GPU_qualified": false,
+  "original_model_vision_qualified": false
+}

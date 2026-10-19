@@ -1,0 +1,30 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-17",
+  "scope": "Phase E selected Qwen isolated-batch completion control in C17",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "implementation": "C17 iterates peers in request order, chooses untouched-peer retry, controls host validity, and publishes outcomes. Provider callbacks retain original sampler restoration, single-request numerical retry, error strings, and external outcome assignment.",
+  "adapter_recipe": "adapters/gufo-state/qwen-batch-finalization-owned-edits.json",
+  "adapter_recipe_sha256": "16dad9d753b1a8994cbd93deb373bd1468182025811daa29663d049f988442a0",
+  "provider_receipt": "build/ref-e-batch-final-r131-20261017/BUILD-RECEIPT.json",
+  "provider_receipt_sha256": "6b9dab1e3c1ade217a3c882d8973b0cd9fb8353deb003a9c5ba2cf9e4f3bdf37",
+  "product_dir": "build/ref-e-batch-final-product-r109-20261017",
+  "bench_sha256": "c063d9709c928049ce0cc5f436efa14a20f06be34381e767c6f6f6d91aaeb774",
+  "server_sha256": "165c635bef86593a89993a10bc34b13b91889530737e4feb84615fd8ea3c845e",
+  "checks": {
+    "provider_build": "exit0 local gfx1151 compilation; no GPU execution",
+    "selected_source_delta": "only src/models/qwen38_flash_next/engine.cpp changed from preceding selected provider",
+    "host_ctest": "isolated batch policy exit0",
+    "host_asan_ubsan": "isolated batch policy exit0, ASAN_OPTIONS=detect_leaks=0",
+    "product_build": "bench/server and focused test targets exit0",
+    "product_ctest": "3/3 exit0: batch policy, Sync/Evaluate original oracle, single-request decode cycle",
+    "gpu_masked_build_info": "exit0",
+    "git_diff_check": "exit0"
+  },
+  "limits": [
+    "CPU fixtures check control transitions, not original-model numerical parity or exception ordering in a live GPU batch",
+    "No GPU run or performance benchmark before phase E is complete",
+    "Batch forward, outer Model/Session, provider retirement and phase E remain open",
+    "Historical approximately 1570 PP build remains the final phase-E comparison reference"
+  ]
+}

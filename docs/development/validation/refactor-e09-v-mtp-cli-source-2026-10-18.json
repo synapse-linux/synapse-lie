@@ -1,0 +1,31 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "scope": "E09.V partial host/product and DS4 Qwen3.8 source audit; no model inference or numerical qualification",
+  "status": "PARTIAL_E09_V_OPEN",
+  "source_reference": {
+    "host": "192.168.5.157",
+    "read_only_path": "/home/paperboy/ds4-launcher/llm/antirez-main",
+    "branch": "main",
+    "commit": "0aaea5a238fb41a35106a551e73c8409dfb751ac",
+    "ds4_c_sha256": "8f546837c0032a24b381052253244a34e10b7eea2647e97862cb4967b8604b89",
+    "license": "MIT",
+    "license_sha256": "4a8a1358f5b048627d71e4988de0bafd386f4988991929629e6cb9e29b7b9b2f",
+    "source_edited": false,
+    "code_copied": false
+  },
+  "host_checks": {
+    "normal": "10/10 focused C17 tests passed; evidence/refactor-e09-v-20261018-ctest.log SHA256 c3bf75dca941956ad94dea345b714480cd37a867d9db51f9e6b154899a222044",
+    "sanitizers": "10/10 focused C17 tests passed with ASan/UBSan; LeakSanitizer disabled for the existing ptrace harness; evidence/refactor-e09-v-20261018-asan-ctest.log SHA256 d0df78d972250c04b0fd55fb61d0af0b7f49eb34337fbc4ca3262f9f7295eed8",
+    "synthetic_cli_http": "6/6 passed: prefill-native-probe-contract, openai-generation-state-mtp-http, semantic-mtp-http-contract, mtp-http-contract, mtp-vision-http-contract, native-benchmark-contract; evidence/refactor-e09-v-20261018-cli-mtp-ctest.log SHA256 1c1ebf2ec27725a0bac60b3bc962840eeda6b8f02dc52a70b407a5e8870f2fea",
+    "classification": "NOT-INFERENCE"
+  },
+  "linked_product": {
+    "provider_build_receipt_sha256": "c4f9b5897c6087196c6ab4e3b3de3da46d548e7512118b83f9f7846bfb6d8809",
+    "build_id": "ref-e09-v-clean-20261018",
+    "bench_sha256": "dbdbf84dc34e8126ec5df0ccf953f1f85a8a764c61cb03d7b5d59c2e791f7c0b",
+    "server_sha256": "4e144e42b66d08cb9b568487e48723763877fa072a4c30ba151a9f7be8a5a1e4",
+    "build_and_masked_build_info_exit": 0,
+    "gpu_executed": false
+  },
+  "open_gate": "The original Qwen Q2 embedded-MTP 2K AR comparison diverges even when every draft is rejected. Compare the same-prefix batched target verifier with one-token target logits and then compare recurrent/attention frontiers before changing or copying a numerical path."
+}

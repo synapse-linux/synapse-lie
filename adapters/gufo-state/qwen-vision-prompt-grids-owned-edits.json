@@ -1,0 +1,98 @@
+{
+  "schema": "synapse-lie.gufo-state-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "C17 owns selected Qwen Vision request grids; optimized prompt/device borrows ordered view, persistent session snapshots keep an explicit value copy",
+  "edits": [
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "};\n\nstruct PreparedImage {",
+      "new": "};\n\n/// Request grid view borrowed from the C17 Prompt scope. Persistent session\n/// and snapshot layouts use the separate RopeLayout value type.\nstruct PromptRopeView {\n  std::span<const ImageGrid> images;\n  [[nodiscard]] std::array<std::int32_t, 3> Position(std::uint32_t physical) const;\n  [[nodiscard]] std::int32_t Delta() const;\n  [[nodiscard]] std::uint32_t PrefixLength() const;\n  void Validate(std::uint32_t max_context) const;\n  [[nodiscard]] RopeLayout Retained() const {\n    RopeLayout retained;\n    if (!images.empty()) retained.images.assign(images.begin(), images.end());\n    return retained;\n  }\n};\n\nstruct PreparedImage {"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "  ImageGrid grid;\n};\n\nstruct PromptScopeCloser",
+      "new": "};\n\nstruct PromptScopeCloser"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.hpp",
+      "old": "  RopeLayout rope;\n  std::vector<PreparedImage> images;",
+      "new": "  PromptRopeView rope;\n  std::vector<PreparedImage> images;"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "}  // namespace\n\nstd::array<std::int32_t, 3> RopeLayout::Position",
+      "new": "std::array<std::int32_t, 3> LayoutPosition(std::span<const ImageGrid> grids,\n                                                 std::uint32_t physical) {\n  std::array<std::int32_t, 3> out{};\n  lie_error error{};\n  if (lie_qwen_vision_layout_position(grids.data(), grids.size(), physical,\n                                      out.data(), &error) != LIE_OK)\n    throw std::invalid_argument(error.message);\n  return out;\n}\n\nstd::int32_t LayoutDelta(std::span<const ImageGrid> grids) {\n  std::int32_t out = 0;\n  lie_error error{};\n  if (lie_qwen_vision_layout_delta(grids.data(), grids.size(), &out, &error) != LIE_OK)\n    throw std::invalid_argument(error.message);\n  return out;\n}\n\nstd::uint32_t LayoutPrefixLength(std::span<const ImageGrid> grids) {\n  std::uint32_t out = 0;\n  lie_error error{};\n  if (lie_qwen_vision_layout_prefix(grids.data(), grids.size(), &out, &error) != LIE_OK)\n    throw std::invalid_argument(error.message);\n  return out;\n}\n\nvoid ValidateLayout(std::span<const ImageGrid> grids, std::uint32_t max_context) {\n  lie_error error{};\n  if (lie_qwen_vision_layout_validate(grids.data(), grids.size(),\n                                      max_context, &error) != LIE_OK)\n    throw std::invalid_argument(error.message);\n}\n}  // namespace\n\nstd::array<std::int32_t, 3> RopeLayout::Position"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "std::array<std::int32_t, 3> RopeLayout::Position(std::uint32_t physical) const {\n  std::array<std::int32_t,3> out{};lie_error error{};\n  if(lie_qwen_vision_layout_position(images.data(),images.size(),physical,out.data(),&error)!=LIE_OK)\n    throw std::invalid_argument(error.message);\n  return out;\n}\n\n",
+      "new": "std::array<std::int32_t, 3> RopeLayout::Position(std::uint32_t physical) const {\n  return LayoutPosition(images, physical);\n}\n\nstd::array<std::int32_t, 3> PromptRopeView::Position(std::uint32_t physical) const {\n  return LayoutPosition(images, physical);\n}\n\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "std::int32_t RopeLayout::Delta() const {\n  std::int32_t out=0;lie_error error{};\n  if(lie_qwen_vision_layout_delta(images.data(),images.size(),&out,&error)!=LIE_OK)\n    throw std::invalid_argument(error.message);\n  return out;\n}\n\n",
+      "new": "std::int32_t RopeLayout::Delta() const { return LayoutDelta(images); }\nstd::int32_t PromptRopeView::Delta() const { return LayoutDelta(images); }\n\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "std::uint32_t RopeLayout::PrefixLength() const {\n  std::uint32_t out=0;lie_error error{};\n  if(lie_qwen_vision_layout_prefix(images.data(),images.size(),&out,&error)!=LIE_OK)\n    throw std::invalid_argument(error.message);\n  return out;\n}\n\n",
+      "new": "std::uint32_t RopeLayout::PrefixLength() const {\n  return LayoutPrefixLength(images);\n}\nstd::uint32_t PromptRopeView::PrefixLength() const {\n  return LayoutPrefixLength(images);\n}\n\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "void RopeLayout::Validate(std::uint32_t max_context) const {\n  lie_error error{};\n  if(lie_qwen_vision_layout_validate(images.data(),images.size(),max_context,&error)!=LIE_OK)\n    throw std::invalid_argument(error.message);\n}\n\n",
+      "new": "void RopeLayout::Validate(std::uint32_t max_context) const {\n  ValidateLayout(images, max_context);\n}\nvoid PromptRopeView::Validate(std::uint32_t max_context) const {\n  ValidateLayout(images, max_context);\n}\n\n"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      prompt.rope.images.push_back(grid);\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "      prompt.images.push_back({ImageView{owned_width, owned_height,\n          {owned_pixels, owned_bytes}}, grid});",
+      "new": "      prompt.images.push_back({ImageView{owned_width, owned_height,\n          {owned_pixels, owned_bytes}}});"
+    },
+    {
+      "path": "src/models/qwen/vision/prompt.cpp",
+      "old": "  prompt.rope.Validate(max_context);",
+      "new": "  const lie_qwen_image_grid* owned_grids = nullptr;\n  std::size_t grid_count = 0;\n  CheckIdentity(lie_qwen_vision_prompt_scope_grids(prompt.scope.get(),\n      &owned_grids, &grid_count, &identity_error), identity_error);\n  prompt.rope.images = {owned_grids, grid_count};\n  prompt.rope.Validate(max_context);"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "  RestoreLayout(prompt_ ? prompt_->rope : RopeLayout{}, stream);",
+      "new": "  RestoreLayout(prompt_ ? prompt_->rope.Retained() : RopeLayout{}, stream);"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "  if (prompt_->images.size() > LIE_QWEN_VISION_MAX_GRIDS)\n    throw std::invalid_argument(\"too many image grids\");\n  std::array<lie_qwen_image_grid, LIE_QWEN_VISION_MAX_GRIDS> grids;\n  for (std::size_t i = 0; i < prompt_->images.size(); ++i)\n    grids[i] = prompt_->images[i].grid;",
+      "new": "  const auto grids = prompt_->rope.images;\n  if (grids.size() > LIE_QWEN_VISION_MAX_GRIDS)\n    throw std::invalid_argument(\"too many image grids\");"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "  if (lie_qwen_vision_input_slices(grids.data(), prompt_->images.size(),",
+      "new": "  if (lie_qwen_vision_input_slices(grids.data(), grids.size(),"
+    },
+    {
+      "path": "src/cli/serve/inference_backend.cpp",
+      "old": "  for (const auto& image : prompt->images) {\n    const auto identity = prompt->IdentityForPrefix(image.grid.offset);\n    context->cache_prefixes.push_back(\n        {image.grid.offset, {identity.begin(), identity.end()}});\n  }",
+      "new": "  for (const auto& grid : prompt->rope.images) {\n    const auto identity = prompt->IdentityForPrefix(grid.offset);\n    context->cache_prefixes.push_back(\n        {grid.offset, {identity.begin(), identity.end()}});\n  }"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hpp",
+      "old": "  void RestoreLayout(const RopeLayout& layout, hipStream_t stream);",
+      "new": "  void RestoreLayout(RopeLayout layout, hipStream_t stream);"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "void DeviceInput::RestoreLayout(const RopeLayout& layout, hipStream_t stream) {",
+      "new": "void DeviceInput::RestoreLayout(RopeLayout layout, hipStream_t stream) {"
+    },
+    {
+      "path": "src/models/qwen/vision/device_input.hip",
+      "old": "  layout_=layout;",
+      "new": "  layout_=std::move(layout);"
+    }
+  ]
+}
