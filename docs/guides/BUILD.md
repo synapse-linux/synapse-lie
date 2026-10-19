@@ -170,6 +170,11 @@ before a GPU build or model run.
 
 This configuration builds the server without a model provider and exercises
 synthetic fixtures. A server without a model reports readiness 503.
+No Gufo checkout, provider archive or `LIE_GUFO_STATE_ACCESS` selection is
+required. `BUILD_TESTING` defaults to `ON`; the owned host/lifetime fixtures
+remain enabled. These development fixtures require C++20 and a Python
+interpreter for their in-tree source generators; neither is a runtime
+dependency of the C17 server or benchmark.
 
 ```sh
 cmake -S . -B build/debug -DCMAKE_BUILD_TYPE=Debug -DLIE_SANITIZERS=ON
@@ -177,6 +182,17 @@ cmake --build build/debug -j2
 env HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 CUDA_VISIBLE_DEVICES=-1 \
   ctest --test-dir build/debug --output-on-failure
 ```
+
+`LIE_GUFO_SOURCE_TESTS=ON` additionally builds the upstream reader, file-mapping
+and Qwen catalogue compatibility fixtures. This development-only opt-in
+requires independently fetched pristine sources at the recorded pin in
+`.deps/gufo-f783fedb`. Their source hashes remain checked; missing or modified
+sources fail configuration when the option is selected. These fixtures do not
+link a model executor into the server or benchmark. The separate tokenizer,
+chat-template and row-reader oracle options retain their existing opt-ins.
+An explicitly selected transitional Qwen/HIP adapter still needs its verified
+provider sources and archives; this build/test boundary does not retire the
+remaining provider Model/Session implementation.
 
 For the shared C core alone, without HTTP dependencies:
 

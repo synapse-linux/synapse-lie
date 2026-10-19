@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Backend evolution — bootstrap, then requirement-driven refactoring
 
+The default host build and tests require no upstream Gufo checkout. Comparisons
+that compile the pinned upstream reader/catalogue are development-only and
+explicitly enabled by `LIE_GUFO_SOURCE_TESTS`; in-tree C17 and host-lifetime
+fixtures remain part of normal testing. The transitional Qwen/HIP adapter is a
+separate opt-in and still requires its verified source/archive composition.
+A successful build with no provider selects `executor_unavailable`, not model
+inference. Removing the test-source requirement does not close Model/Session
+retirement or original-weight acceptance gates.
+
 ## GLM53 canonical provider integration
 
 The optional GLM53 provider now links both product clients to the current C17

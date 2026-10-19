@@ -28,8 +28,9 @@ def main():
         process = subprocess.run(argv, capture_output=True, text=True, timeout=45)
         output = process.stdout + process.stderr
         (out / (name + '.log')).write_text(output)
+        diagnostic = ' '.join(output.split())
         passed = (process.returncode == 0 if expected is None else
-                  process.returncode != 0 and expected in output)
+                  process.returncode != 0 and expected in diagnostic)
         results.append({'case': name, 'argv': argv, 'exit_code': process.returncode,
                         'expected_refusal': expected, 'passed': passed})
         (out / 'result.json').write_text(json.dumps(results, indent=2) + '\n')
@@ -38,11 +39,24 @@ def main():
         return out / name
 
     check('portable', ['-DLIE_TARGET_PLATFORM=portable'])
+    host_tests = check('portable-tests-without-gufo', [
+        '-DLIE_TARGET_PLATFORM=portable', '-DBUILD_TESTING=ON',
+        '-DLIE_GUFO_STATE_ACCESS=OFF',
+        '-DGUFO_SOURCE=' + str(out / 'absent-gufo-source')])
+    registered = (host_tests / 'CTestTestfile.cmake').read_text()
+    # Keep the owned lifecycle fixtures while upstream reader/catalogue
+    # comparisons remain explicit opt-ins, even if a developer has Gufo locally.
+    assert 'qwen-actual-parent-retained-construction' in registered
+    assert 'shared-C17-Qwen-GLM-file-mapping-retirement' not in registered
+    assert 'C17-qwen-reference-config-and-catalogue-compatibility' not in registered
+    check('adapter-row-reader-without-access', [
+        '-DLIE_GUFO_RUNTIME=ON', '-DLIE_GUFO_STATE_ACCESS=OFF'],
+        'LIE_GUFO_STATE_ACCESS=ON')
     check('unknown-profile', ['-DLIE_TARGET_PLATFORM=unknown'], 'Unknown LIE_TARGET_PLATFORM')
     check('spark-hip', ['-DLIE_TARGET_PLATFORM=dgx-spark', '-DLIE_GUFO_RUNTIME=ON'],
-          'DGX Spark cannot use the pinned gfx1151 Gufo provider')
+          'DGX Spark cannot use the pinned gfx1151 Gufo HIP provider')
     check('spark-header', ['-DLIE_TARGET_PLATFORM=dgx-spark', '-DLIE_GUFO_HEADER_CHECK=ON'],
-          'DGX Spark cannot use the pinned gfx1151 Gufo provider')
+          'DGX Spark cannot use the pinned gfx1151 Gufo HIP provider')
     if platform.system() == 'Linux' and platform.machine() in ('x86_64', 'AMD64'):
         check('wrong-host', ['-DLIE_TARGET_PLATFORM=dgx-spark'],
               'The dgx-spark profile requires a Linux AArch64')

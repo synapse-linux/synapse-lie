@@ -439,7 +439,10 @@ explicit positive output budgets remain exact.
 | Event loop | **libuv 1.52.1 is included** and linked statically. A system-library option is available. |
 | GPU backend | AMD Strix Halo or Strix Point: C++20 and ROCm/HIP libraries. DGX Spark engine build: ARM64, CUDA 13+ and `nvcc`. |
 
-Build, server, benchmarks, graphs and the default tests run without Python.
+Server, benchmarks and graphs run without Python. Development tests also use
+C++20 and Python for in-tree host-fixture generation. The default host build
+and tests do not require an upstream Gufo checkout; source compatibility
+fixtures are opt-in with `LIE_GUFO_SOURCE_TESTS=ON`.
 `libsynapse-core` is not currently linked. Detailed dependencies and build options are in the
 [build guide](docs/guides/BUILD.md).
 

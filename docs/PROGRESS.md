@@ -2,6 +2,28 @@
 
 # Development progress
 
+## Optional Gufo source fixtures — October 19, 2026
+
+The default CMake host configuration with `BUILD_TESTING=ON` no longer needs
+an upstream Gufo checkout. The row-reader state-access requirement applies
+only to the explicitly selected transitional adapter. Reader, file-mapping and
+catalogue comparisons using upstream source are retained behind
+`LIE_GUFO_SOURCE_TESTS=ON` (default OFF), with the existing hash checks and an
+explicit missing-source refusal. Owned host/lifetime fixtures remain enabled.
+
+In a fresh feature worktree with no `.deps`, server, benchmark and focused
+fixture builds pass. Ten lifecycle/core CTests, the nine-case platform
+configuration contract and the synthetic AR/MTP core-corpus-walk case pass.
+The ten CTests and corpus case also pass ASan/UBSan with leak detection enabled
+outside the ptrace sandbox. Initial sandbox LeakSanitizer failures and an
+outdated platform diagnostic expectation are retained with their actual exits.
+The independent full test build exposed an existing unresolved-symbol failure
+in `test-generation` (`lie_generator_*`); it is not a Gufo dependency and is
+not fixed or hidden by this change. Logs and exits are in local
+`evidence/gufo-independent-build/` in the feature worktree. No GPU/model run,
+dependency installation or provider retirement is claimed; the opt-in
+Qwen/HIP Model/Session path remains transitional.
+
 ## Phase E09.V: original Qwen Q2 core corpus walk — October 18, 2026
 
 `synapse-lie-bench --suite corpus-walk-core` now advances exact physical-ID
