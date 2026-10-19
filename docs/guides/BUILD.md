@@ -28,6 +28,7 @@ manager. Package names vary; CMake checks the dependencies below.
 | Zstandard | Lossless checkpoint blocks. | `LIE_CHECKPOINT_COMPRESSION=ON` (default). |
 | pkg-config, json-c and llhttp (`libllhttp.pc`) | HTTP parsing, protocol and tools. | Full build. |
 | libcurl | Monitor, native HTTP benchmark clients and provider helpers. | Full build. |
+| libyaml (`yaml-0.1.pc`) | Structured YAML model and profile configuration. | Full build, including `make spark`. |
 | libpng | Native benchmark PNG exports and provider components. | Full build. |
 | libuv 1.52.1 | Event loop and network lifecycle. | Bundled by default; no system package required. |
 | C++20, ROCm/HIP, hipBLAS, hipBLASLt, rocBLAS and hipCUB/rocPRIM | Transitional GPU provider. | `LIE_GUFO_RUNTIME=ON`. |
@@ -37,7 +38,13 @@ manager. Package names vary; CMake checks the dependencies below.
 
 `libsynapse-core` is not currently a dependency. Source/archive verification
 uses CMake. All benchmark clients, CSV/JSON reports and SVG/PNG exports use C17.
-The default build and CTest suite do not discover or require Python.
+The C17 programs run without Python. Development tests also use C++20 and a
+Python interpreter for in-tree host-fixture generation.
+
+The Spark HTTP SDK needs libyaml development files in its build image
+(`libyaml-dev` on Ubuntu). The runtime library alone does not provide `yaml.h`
+or `yaml-0.1.pc`; a build stops at dependency discovery when those files are
+missing. An isolated SDK image can supply them without changing host packages.
 
 libuv is included as unmodified upstream sources at version 1.52.1 and built as
 a static library. Configure `-DLIE_SYSTEM_LIBUV=ON` to use system libuv ≥ 1.52.1.

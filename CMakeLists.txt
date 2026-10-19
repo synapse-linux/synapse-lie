@@ -4124,6 +4124,11 @@ if(BUILD_TESTING)
   add_executable(test-executor-abi tests/test_executor_abi.c src/executor_unavailable.c src/dispatch.c)
   target_include_directories(test-executor-abi PRIVATE include)
   add_test(NAME executor-c-layout COMMAND test-executor-abi)
+  # CPU-only ABI/link guard for the actual CUDA capability shim; no forward.
+  add_executable(test-cuda-executor-capabilities
+    tests/test_cuda_executor_capabilities.c src/cuda_qwen4exp_executor_optional.c src/dispatch.c)
+  target_include_directories(test-cuda-executor-capabilities PRIVATE include)
+  add_test(NAME cuda-executor-capabilities COMMAND test-cuda-executor-capabilities)
   lie_python_test(gufo-target-receipt ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_gufo_target.py)
   lie_python_test(gufo-build-interruption ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_build_interruption.py)
   lie_python_test(hip-probe-synthetic ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_hip_probe.py $<TARGET_FILE:test-hip-probe-fixture>)

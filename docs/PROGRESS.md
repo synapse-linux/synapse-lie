@@ -2,6 +2,22 @@
 
 # Development progress
 
+## Native CUDA admission compatibility — October 19, 2026
+
+The CUDA Qwen executor now supplies the additive kernel-plan snapshot required
+by shared-core admission. Until a typed CUDA catalog exists it returns a valid
+`supported=false` view, as the executor contract requires. This fixes the
+server/bench unresolved symbol without changing numerical dispatch. A CPU-only
+test links the actual optional-capability shim and checks initialization and
+ABI/size/null rejection; it and the executor layout CTest pass. The shim test
+also passes ASan/UBSan. These checks are not model inference qualification.
+
+The dedicated Spark SDK now includes user-authorized `libyaml-dev` in a new
+isolated image; host packages and services are unchanged. The build guide and
+README now list libyaml and ICU explicitly. Original-model CUDA core/HTTP
+verification is pending; all failed build attempts and actual exits are retained
+under local `evidence/spark-develop-20261019-r*/` in the integration worktree.
+
 ## Optional Gufo source fixtures — October 19, 2026
 
 The default CMake host configuration with `BUILD_TESTING=ON` no longer needs
