@@ -28,6 +28,7 @@ manager. Package names vary; CMake checks the dependencies below.
 | Zstandard | Lossless checkpoint blocks. | `LIE_CHECKPOINT_COMPRESSION=ON` (default). |
 | pkg-config, json-c and llhttp (`libllhttp.pc`) | HTTP parsing, protocol and tools. | Full build. |
 | libcurl | Monitor, native HTTP benchmark clients and provider helpers. | Full build. |
+| libyaml (`yaml-0.1.pc`) | Structured YAML model and profile configuration. | Full build, including `make spark`. |
 | libpng | Native benchmark PNG exports and provider components. | Full build. |
 | libuv 1.52.1 | Event loop and network lifecycle. | Bundled by default; no system package required. |
 | C++20, ROCm/HIP, hipBLAS, hipBLASLt, rocBLAS and hipCUB/rocPRIM | Transitional GPU provider. | `LIE_GUFO_RUNTIME=ON`. |
@@ -37,7 +38,13 @@ manager. Package names vary; CMake checks the dependencies below.
 
 `libsynapse-core` is not currently a dependency. Source/archive verification
 uses CMake. All benchmark clients, CSV/JSON reports and SVG/PNG exports use C17.
-The default build and CTest suite do not discover or require Python.
+The C17 programs run without Python. Development tests also use C++20 and a
+Python interpreter for in-tree host-fixture generation.
+
+The Spark HTTP SDK needs libyaml development files in its build image
+(`libyaml-dev` on Ubuntu). The runtime library alone does not provide `yaml.h`
+or `yaml-0.1.pc`; a build stops at dependency discovery when those files are
+missing. An isolated SDK image can supply them without changing host packages.
 
 libuv is included as unmodified upstream sources at version 1.52.1 and built as
 a static library. Configure `-DLIE_SYSTEM_LIBUV=ON` to use system libuv ≥ 1.52.1.
@@ -66,12 +73,15 @@ logs remain intact in `build/` and `evidence/`. Run logs and actual child exit
 codes are in `evidence/strix-halo-build/` or `evidence/strix-point-build/`.
 
 On a local DGX Spark shell, `make spark` configures `LIE_TARGET_PLATFORM=dgx-spark`
-and compiles the headless CUDA Qwen client for SM 12.1 into `build/spark/`.
-It records configure/build exits under `evidence/spark-build/`, does not execute
-the model, and does not build the HTTP server. The Antirez Q2 weight binding and
-HTTP backend integration are still in progress. CUDA compilation requires the
-existing CUDA 13+ toolkit; the target does not install dependencies. Remote
-builds remain subject to the coordination gate.
+and compiles the native CUDA HTTP server, public core benchmark, report and
+separate kernel diagnostic for SM 12.1 into `build/spark/`. It records
+configure/build exits under `evidence/spark-build/` without executing the model.
+The server and public benchmark share the C17 core and CUDA Qwen executor;
+they do not require the Gufo provider. A bounded original Antirez Q2 core/HTTP
+functional check passes on `.158`; broader capability and performance acceptance
+remain separate. See the [validation receipt](../development/validation/spark-develop-2026-10-19.json).
+CUDA compilation requires the existing CUDA 13+ toolkit; the target does not
+install dependencies. Remote builds remain subject to the coordination gate.
 
 The normal build omits the separate Gufo comparison executable. To build that
 control or select other CMake options, use the advanced recipe below.

@@ -63,6 +63,18 @@ lie_status lie_sequence_sampling_logits(lie_sequence *s UNUSED, float *p UNUSED,
 
 
 
+/* Admission requires a valid neutral view even without a typed CUDA catalog. */
+lie_status lie_model_kernel_plan_snapshot(lie_model *m UNUSED,
+    lie_kernel_plan_info *out, lie_error *e) {
+  if (!out || out->abi_version != LIE_KERNEL_PLAN_ABI ||
+      out->struct_bytes != sizeof(*out)) {
+    if (e) snprintf(e->message, sizeof(e->message), "invalid kernel plan snapshot");
+    return LIE_INVALID;
+  }
+  lie_kernel_plan_info_init(out);
+  return LIE_OK;
+}
+
 lie_status lie_model_attention_dispatch_snapshot(lie_model *m UNUSED,
     lie_attention_dispatch_info *out,lie_error *e) {
   if(!out||out->abi_version!=LIE_ATTENTION_DISPATCH_ABI||out->struct_bytes!=sizeof(*out)) {

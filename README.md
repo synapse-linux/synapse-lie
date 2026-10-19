@@ -435,7 +435,7 @@ explicit positive output budgets remain exact.
 | Component | Requirement |
 | --- | --- |
 | System | Linux, a C17 compiler, Make, Ninja, CMake 3.21 or newer, and pkg-config. |
-| C libraries | OpenSSL Crypto, json-c, llhttp, libcurl and libpng development files; Zstandard for the default checkpoint build. |
+| C libraries | OpenSSL Crypto, json-c, llhttp, libcurl, libyaml and libpng development files; ICU `uc` and Zstandard for the default configuration. |
 | Event loop | **libuv 1.52.1 is included** and linked statically. A system-library option is available. |
 | GPU backend | AMD Strix Halo or Strix Point: C++20 and ROCm/HIP libraries. DGX Spark engine build: ARM64, CUDA 13+ and `nvcc`. |
 

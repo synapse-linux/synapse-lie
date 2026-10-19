@@ -1,0 +1,140 @@
+{
+  "schema": "synapse-lie.spark-functional-validation.v1",
+  "date": "2026-10-19",
+  "scope": "Original Qwen3.8 Flash Next Antirez Q2 native CUDA core and HTTP after refactoring; functional verification only",
+  "source_commit": "c77841a4f3b52215e271dfbc01c3d08fb6e331e1",
+  "build_id": "spark-develop-6e2ab86e",
+  "build_identity_note": "Retained base build label preserved for incremental object reuse; corrected source is pinned by source_commit and overlay SHA, not this label.",
+  "host": {
+    "address": "192.168.5.158",
+    "architecture": "aarch64",
+    "gpu": "NVIDIA GB10 SM121",
+    "lease_device": 66306,
+    "lease_inode": 35395086
+  },
+  "sdk": {
+    "base_image": "sha256:01359afa954045ab56e4f9d296d2ba70bcbba26d7193ee921e62985917358d5f",
+    "image": "sha256:d9d8a689c7a260dcaf8e2e7771ab6ba3e829db2d769a1f67180509c9356a1761",
+    "added_package": "libyaml-dev:arm64 0.2.5-1build1",
+    "host_installation": false,
+    "user_authorized": true,
+    "recipe": [
+      "FROM synapse-lie-http-build:20261013-r1",
+      "USER root",
+      "RUN apt-get update && apt-get install -y --no-install-recommends libyaml-dev && dpkg-query -W libyaml-dev libyaml-0-2 && rm -rf /var/lib/apt/lists/*"
+    ]
+  },
+  "binaries_sha256": {
+    "synapse-lie-server": "39a2c23844694faf02f74fc72426da06b31a1593d82199826bed23ce64526108",
+    "synapse-lie-bench": "757539f4fb5ee6f48c1d2a95fa7a424c093f7c1b90bdc9bdc44b21f2018a9b17"
+  },
+  "input": {
+    "prompt_tokens": 2048,
+    "chunk": 2048,
+    "context_capacity": 4096,
+    "users": 1,
+    "output_tokens": 32,
+    "warmups": 0,
+    "repetitions": 1,
+    "cache": "off",
+    "mode": "AR",
+    "mtp": false,
+    "eos": "ignore",
+    "physical_ids_sha256": "06ad3542b11aa1b7dc54557758c2e5d2ca1c67dc964361e7378e37f403084744"
+  },
+  "core": {
+    "exit_code": 0,
+    "prefill_ns": 1837765917,
+    "decode_ns": 1337778816,
+    "prefill_tps": 1114.3965512991936,
+    "decode_tps": 23.920247216711793,
+    "timing": "Completed executor calls from canonical benchmark timestamps; load/ready excluded; no baseline or speedup claim"
+  },
+  "http": {
+    "exit_code": 0,
+    "route": "/v1/chat/completions",
+    "request": "Quanto fa 7 per 8? Rispondi soltanto con il numero.",
+    "content": "56",
+    "usage": {
+      "prompt_tokens": 29,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "completion_tokens": 2,
+      "total_tokens": 31
+    },
+    "finish_reason": "stop",
+    "server_exit_code": 0,
+    "think": false
+  },
+  "capabilities": {
+    "kernel_plan": "Valid supported=false view; typed CUDA catalog not implemented",
+    "gufo_runtime": false,
+    "gufo_source_tests": false,
+    "synthetic": false
+  },
+  "host_tests": {
+    "ctest": [
+      "executor-c-layout",
+      "cuda-executor-capabilities"
+    ],
+    "passed": 2,
+    "asan_ubsan_leak_detection": true,
+    "scope": "Actual optional-capability shim link and ABI validation only, not device numerics"
+  },
+  "failures_preserved": [
+    {
+      "run": "r1",
+      "cause": "Older image lacked OpenSSL development files; configure failed"
+    },
+    {
+      "run": "r2",
+      "cause": "HTTP SDK lacked yaml-0.1 development package; configure failed"
+    },
+    {
+      "run": "r3",
+      "cause": "Dockerfile FROM bare image hash was parsed as a registry name; SDK build failed"
+    },
+    {
+      "run": "r4",
+      "cause": "SDK build passed; CUDA server link exposed missing lie_model_kernel_plan_snapshot"
+    },
+    {
+      "run": "r5",
+      "supervisor_exit_code": 125,
+      "ssh_exit_code": 1,
+      "cause": "Both inference commands passed; CPU postprocessing could not read root:600 bench.jsonl. Original error/exit and file permissions preserved."
+    }
+  ],
+  "collection_recovery": {
+    "gpu_replay": false,
+    "fresh_original_lease": true,
+    "artifact_permission_changes": false,
+    "method": "Read-only sudo cat and sudo tar for the own root-owned benchmark artifact",
+    "review_exit_code": 0,
+    "note": "Recovery performed after original supervisor exit, not uninterrupted custody under the first FD; not a clean frozen-supervisor qualification."
+  },
+  "evidence": {
+    "root": "worktrees/develop-integration/evidence/spark-develop-20261019-r5",
+    "plan_sha256": "d3161536b01a0cf796478fac38547da8a6f681da0a4c2865d24ac39dae6267ad",
+    "verified_artifacts": 24,
+    "bundle_sha256": "2e1485fcdf734c8e8cab1eb306d14d9ac9d41ec019c460ebdd8c95fcc2599b55",
+    "recovery_strong_sha256": "3a8a23c4dd1cf9b9d929bbb76d35b93cb82bc9dbb86a7e867221e74e397534fe",
+    "recovery_release_sha256": "aab604ce39a7ddc1456f0b14e521532bd8652be6a015e9e16f2aac50321cfbfe",
+    "external_check_sha256": "0198d05b0500bc89d0f57affab0ef1d3abe2ec14841327864ae6d2b817234861"
+  },
+  "closure": {
+    "exit_code": 0,
+    "own_identity_scans": [
+      [],
+      []
+    ],
+    "owned_containers_present": [],
+    "compute_clients": "",
+    "model_unchanged": true,
+    "original_lease_free": true
+  },
+  "deployment": false,
+  "publication": false,
+  "future_grant": false
+}
