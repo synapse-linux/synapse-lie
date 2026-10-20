@@ -1,0 +1,16 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in MIT DS4 Qwen pending-parent predictor path: prepare the next draft after commit; reuse only for the same sampled parent and rebuild after a changed parent.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        case LIE_QWEN_PREPARE_CATCH_UP:\n          if(!b.owner->DraftCatchUp(state->anchor,state->width>=2,b.detail,\n              state->width>=2 && state->sampled && !Ds4MtpVector() ?\n                  &b.pending->candidates : nullptr))return LIE_BACKEND_FAILED;\n          break;",
+      "new": "        case LIE_QWEN_PREPARE_CATCH_UP: {\n          if (b.owner->draft_length_.ds4_cycle_enabled && state->width>=2) {\n            const auto position=static_cast<std::uint32_t>(\n                b.owner->lie_host_.tokens.count);\n            std::int32_t parent=-1;\n            const bool pending=lie_qwen_mtp_length_get_ds4_pending(\n                &b.owner->draft_length_,position,&parent);\n            const auto predictor=exec.MtpPosition(*b.owner->session_);\n            if(pending && predictor!=position) {\n              AssignError(b.detail,\"pending MTP parent position mismatch\");\n              return LIE_BACKEND_FAILED;\n            }\n            if(pending && parent==state->anchor) {\n              lie_qwen_mtp_length_clear_ds4_pending(&b.owner->draft_length_);\n              break;\n            }\n            if(predictor>=position && position>0)\n              exec.MtpRewind(*b.owner->session_,position-1);\n            lie_qwen_mtp_length_clear_ds4_pending(&b.owner->draft_length_);\n          }\n          if(!b.owner->DraftCatchUp(state->anchor,state->width>=2,b.detail,\n              state->width>=2 && state->sampled && !Ds4MtpVector() ?\n                  &b.pending->candidates : nullptr))return LIE_BACKEND_FAILED;\n          break;\n        }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if(status==LIE_OK && !state.speculative && draft_length_.ds4_cycle_enabled)\n    exec.MtpRewind(*session_,base);\n  return status==LIE_OK;\n}",
+      "new": "  if(status==LIE_OK && !state.speculative && draft_length_.ds4_cycle_enabled)\n    exec.MtpRewind(*session_,base);\n  if(status!=LIE_OK)return false;\n  if(draft_length_.ds4_cycle_enabled && !result->stop &&\n      result->tokens.size()<request.max_tokens &&\n      tokens_.size()<ContextSize()) {\n    std::int32_t parent=-1;\n    float best=-std::numeric_limits<float>::infinity();\n    for(std::size_t i=0;i<logits_.size();++i) {\n      const float value=logits_[i];\n      if(std::isfinite(value) && (parent<0 || value>best)) {\n        best=value;\n        parent=static_cast<std::int32_t>(i);\n      }\n    }\n    if(parent<0) {\n      AssignError(error_msg,\"MTP frontier has no finite logit\");\n      return false;\n    }\n    if(!DraftCatchUp(parent,true,error_msg,nullptr))return false;\n    const auto position=static_cast<std::uint32_t>(tokens_.size());\n    if(exec.MtpPosition(*session_)!=position) {\n      AssignError(error_msg,\"pending MTP predictor position mismatch\");\n      return false;\n    }\n    lie_qwen_mtp_length_set_ds4_pending(&draft_length_,position,parent);\n  }\n  return true;\n}"
+    }
+  ]
+}

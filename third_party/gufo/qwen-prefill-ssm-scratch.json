@@ -1,0 +1,18 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "Existing owned DenseF16GEMMKernel SSM specialization and original SsmConv4Value/boundary",
+  "candidate": "Controlled BM256/BN64/BK1 retile versus the original BM256/BN128/BK2; separately four epilogue scratch slices reused by two wave cohorts at identical retile geometry",
+  "runtime_caller": "Shared provider DenseF16SsmGemm -> C17 schedule/shape plan -> lie_hip_qwen_f16_ssm_schedule, both bench/server",
+  "invariants": [
+    "Original Q8_0 bytes/half reconstruction",
+    "160 ordered K16 products per output",
+    "32token convolution boundaries and history",
+    "Same four-tap F32 rounding/Silu and guarded stores",
+    "Block-wide cohort barrier before any scratch reuse; no barrier under a wave predicate"
+  ],
+  "default": "Original SSM, candidates diagnostic OFF",
+  "qualification": "evidence/q2-ar-prefill-recovery-20261019/r15-prefill-ssm-scratch/STATUS.json",
+  "performance": "R17 negative at all2/4/6/8K contexts;2K original1588.406, retile1538.239, compact1525.414PP. R18 verifies36 selected prefill launches and attributes42.127ms geometry plus13.031ms scratch-reuse cost. Both remain OFF.",
+  "mtp": "Paused"
+}

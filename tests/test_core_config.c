@@ -6,6 +6,8 @@
 int main(void) {
     lie_core_options core;
     lie_core_options_init(&core);
+    assert(core.live_session_cache);
+    assert(core.prefix_cache_bytes == 0);
     lie_prefill_options prefill;
     lie_prefill_options_init(&prefill);
     assert(lie_core_options_check(&core, &prefill, true) ==

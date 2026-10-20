@@ -1,0 +1,24 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "Owned native Q8 singleton mul_mat_vec_q8 and retained8row-wave geometry, algorithm derived from independently pinned MIT Gufo",
+  "candidate": "Cooperatively copy2880B raw Q8_1 codes/scales into LDS once per8row CTA, then execute unchanged ordered dots/scales/reduction",
+  "runtime_caller": "Executor::Dense(DeviceTensor,Q8Input) -> C17 shared-input plan -> lie_hip_qwen_q8_vector_shared_input, shared bench/server provider",
+  "format": "Original Q8_0 weights and Q8_1 input; no conversion, requantization or weight packing",
+  "default": "OFF; native1wave remains selected",
+  "scope": "Diagnostic gfx1151,AR singleton K2560/M16384 or13312; n1 is not a serial-MTP exclusion, qualification explicitly requires --mtp absent",
+  "source_sha256": {
+    "include/lie/qwen_vector.h": "e023aa658997254be1e11254c613ab9b9a74f6deefb170d94be19ceff140983e",
+    "src/models/qwen_vector.c": "5d7d7bc079be3034b6208379fc1f10dba91a0a614f64e290e658bc11c6abb5e1",
+    "include/lie/hip_qwen_vector.h": "dfc16b726fe4d1ce11a6ea63036cad1de17eac1d33ebdcf787743bbcdde5be70",
+    "kernels/hip/qwen_flash/vector.hip": "927ce8f4d7be3246667f914d979e1adaea37e3d8c6975dd104c140110a59caa0",
+    "adapters/gufo-state/qwen-ar-q8-shared-input-candidate-edits.json": "e6c645e78ad4656e636ed38495b057c86e3d835fa4433a5c5e8d329a81ea8128"
+  },
+  "qualification_record": "evidence/q2-ar-prefill-recovery-20261019/r29-ar-q8-shared-input/STATUS.json",
+  "actual_product_module_sha256": "74a046a5ac5a5e7ba8cb2adf7e1b62d22f0fee42ab5d82e0851ea771246f64a1",
+  "numerical": "26 full-output bit pairs,6 changed-input graph pairs,104 sampled FP64 outputs,20 invalid-input refusals",
+  "measured": "AR regresses0.804\u20130.846% across2/4/6/8K; staged/global geometry-matched contrast ~-0.475%; no promotion",
+  "launch_verified": true,
+  "bandwidth_ceiling_established": false,
+  "mtp": "Paused"
+}

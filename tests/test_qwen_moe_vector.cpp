@@ -68,8 +68,111 @@ static void compare(lie_qwen_moe_vector_shape s) {
     }
     ++cases;
 }
+static void fragment_candidate_contract() {
+    const lie_qwen_gated_experts_request valid{{16, 2560, 640, 512},
+                                               {16, 2560, 640, 512}, 8, 10, false};
+    require(!lie_qwen_iq2_fragment_candidate(nullptr), "null fragment request accepted");
+    for (uint32_t type : {1u, 7u, 8u, 10u, 12u, 13u, 16u, 39u})
+        for (uint32_t rows = 0; rows <= 16; ++rows)
+            for (bool prefill : {false, true}) {
+                auto r = valid;
+                r.gate.storage_type = r.up.storage_type = type;
+                r.tokens = rows;
+                r.prefill = prefill;
+                require(lie_qwen_iq2_fragment_candidate(&r) ==
+                            (type == 16 && rows >= 2 && rows <= 8 && !prefill),
+                        "fragment format/phase/row envelope differs");
+            }
+    for (int field = 0; field < 9; ++field) {
+        auto r = valid;
+        switch (field) {
+        case 0: r.gate.k = 2304; break;
+        case 1: r.up.k = 2304; break;
+        case 2: r.gate.m = 639; break;
+        case 3: r.up.m = 641; break;
+        case 4: r.gate.experts = 511; break;
+        case 5: r.up.experts = 513; break;
+        case 6: r.used = 8; break;
+        case 7: r.used = 11; break;
+        case 8: r.up.storage_type = 12; break;
+        }
+        require(!lie_qwen_iq2_fragment_candidate(&r), "fragment mismatched model admitted");
+    }
+    auto *gate = reinterpret_cast<void *>(0x1000);
+    auto *up = reinterpret_cast<void *>(0x2000);
+    auto *input = reinterpret_cast<ref::block_q8_1 *>(0x3000);
+    auto *ids = reinterpret_cast<int32_t *>(0x4000);
+    auto *groups = reinterpret_cast<int32_t *>(0x5000);
+    auto *output = reinterpret_cast<float *>(0x6000);
+    for (uint32_t rows = 2; rows <= 8; ++rows) {
+        lie_qwen_moe_vector_shape s{16, 2560, 640, rows, 10, 80, true, false};
+        lie_qwen_moe_vector_plan parent{}, candidate{};
+        require(lie_qwen_moe_vector_plan_make(&s, &parent) &&
+                    lie_qwen_moe_iq2_fragment_plan_make(&s, &candidate), "fragment plan refused");
+        require(candidate.steps[1].operation == LIE_QWEN_MOE_IQ2_FRAGMENT,
+                "fragment plan did not select candidate");
+        candidate.steps[1].operation = parent.steps[1].operation;
+        require(std::memcmp(&parent, &candidate, sizeof(parent)) == 0,
+                "fragment changed grouping geometry or scratch layout");
+        ref::launches.clear();
+        require(lie_hip_qwen_moe_vector(&s, gate, up, input, ids, groups, output, nullptr),
+                "fragment parent dispatch refused");
+        const auto original = ref::launches;
+        ref::launches.clear();
+        require(lie_hip_qwen_moe_iq2_fragment(&s, gate, up, input, ids, groups, output, nullptr) &&
+                    ref::launches.size() == 2, "fragment actual dispatch refused");
+        same(original[0], ref::launches[0]);
+        auto renamed = ref::launches[1];
+        require(std::string(renamed.tag.name) == "mul_mat_vec_iq2_fragment_grouped",
+                "fragment actual kernel was not selected");
+        renamed.tag.name = original[1].tag.name;
+        same(original[1], renamed);
+        for (int missing = 0; missing < 7; ++missing) {
+            ref::launches.clear();
+            require(!lie_hip_qwen_moe_iq2_fragment(missing == 0 ? nullptr : &s,
+                        missing == 1 ? nullptr : gate, missing == 2 ? nullptr : up,
+                        missing == 3 ? nullptr : input, missing == 4 ? nullptr : ids,
+                        missing == 5 ? nullptr : groups, missing == 6 ? nullptr : output,
+                        nullptr) && ref::launches.empty(), "invalid fragment enqueued work");
+        }
+        ++cases;
+    }
+    for (int field = 0; field < 9; ++field) {
+        lie_qwen_moe_vector_shape s{16, 2560, 640, 8, 10, 80, true, false};
+        switch (field) {
+        case 0: s.storage_type = 12; break;
+        case 1: s.k = 2304; break;
+        case 2: s.m = 639; break;
+        case 3: s.tokens = 1; break;
+        case 4: s.tokens = 9; break;
+        case 5: s.used = 8; break;
+        case 6: s.input_stride = 79; break;
+        case 7: s.gated = false; break;
+        case 8: s.fixed_q2_down = true; break;
+        }
+        lie_qwen_moe_vector_plan p;
+        std::memset(&p, 0x5a, sizeof(p));
+        const auto before = p;
+        require(!lie_qwen_moe_iq2_fragment_plan_make(&s, &p) &&
+                    std::memcmp(&p, &before, sizeof(p)) == 0,
+                "invalid fragment shape accepted or mutated output plan");
+    }
+}
 int main() {
     try {
+        fragment_candidate_contract();
+        // Sweep real and unsupported formats/row counts. Neither prefill nor
+        // singleton decode may enter the diagnostic router reuse envelope.
+        for (uint32_t type = 0; type < 32; ++type)
+            for (uint32_t rows = 0; rows <= 128; ++rows)
+                for (bool prefill : {false, true})
+                    require(lie_qwen_router_rows_candidate(type, 2560, 513, rows, prefill) ==
+                                (type == 1 && rows >= 2 && rows <= 8 && !prefill),
+                            "router row candidate envelope");
+        for (uint32_t k : {0u, 2559u, 2561u, UINT32_MAX})
+            require(!lie_qwen_router_rows_candidate(1, k, 513, 8, false), "router K refusal");
+        for (uint32_t m : {0u, 512u, 514u, UINT32_MAX})
+            require(!lie_qwen_router_rows_candidate(1, 2560, m, 8, false), "router M refusal");
         for (uint32_t type : {7u, 8u, 10u, 12u, 13u, 16u})
             for (uint32_t k : {256u, 512u, 640u, 768u, 2560u, 8192u}) {
                 if (k % (type == 7 || type == 8 ? 32u : 256u))
@@ -105,6 +208,41 @@ int main() {
         require(ref::launches.size() == expected.size(), "fixed Q2 launch count");
         same(expected[0], ref::launches[0]);
         ++cases;
+        // Changing only the flattened slot count retains the exact Rows4
+        // specialization, output/expert strides, and the original ten-slot
+        // tail guard. Inspect the actual owned enqueue dispatcher as well.
+        for (uint32_t targets = 2; targets <= 8; ++targets) {
+            auto batch = fixed;
+            batch.tokens = targets * 10;
+            require(lie_qwen_moe_vector_plan_make(&batch, &fp) && fp.count == 1 &&
+                        fp.steps[0].operation == LIE_QWEN_MOE_FIXED_Q2_DOWN &&
+                        fp.steps[0].grid.x == 640 && fp.steps[0].grid.y == 1 &&
+                        fp.steps[0].grid.z == (batch.tokens + 7) / 8 &&
+                        fp.steps[0].block_x == 32 && fp.steps[0].block_y == 8 &&
+                        fp.row_group == 4 && fp.row_stride == 3 &&
+                        fp.output_stride == 2560 && fp.expert_stride == 7680,
+                    "batched exact Q2 geometry differs");
+            ref::launches.clear();
+            require(lie_hip_qwen_moe_vector(&batch, a, nullptr, packed, i, nullptr, o, nullptr) &&
+                        ref::launches.size() == 1,
+                    "batched exact Q2 enqueue refused");
+            auto launch = ref::launches.front();
+            require(launch.tag.rows == 4 && launch.tag.type == 10 &&
+                        launch.grid.z == (batch.tokens + 7) / 8 &&
+                        launch.args[11] == batch.tokens,
+                    "batched exact Q2 kernel arguments differ");
+            ++cases;
+        }
+        for (uint32_t slots : {0u, 1u, 9u, 11u, 79u, 81u, 90u, UINT32_MAX}) {
+            auto invalid = fixed;
+            invalid.tokens = slots;
+            lie_qwen_moe_vector_plan unchanged;
+            std::memset(&unchanged, 0x5a, sizeof(unchanged));
+            auto sentinel = unchanged;
+            require(!lie_qwen_moe_vector_plan_make(&invalid, &unchanged) &&
+                        std::memcmp(&unchanged, &sentinel, sizeof(unchanged)) == 0,
+                    "invalid exact Q2 slot count accepted or mutated plan");
+        }
         const lie_qwen_moe_vector_shape mxfp4{39, 640, 2560, 2, 10, 20,
                                                false, false};
         lie_qwen_moe_vector_plan mp{};

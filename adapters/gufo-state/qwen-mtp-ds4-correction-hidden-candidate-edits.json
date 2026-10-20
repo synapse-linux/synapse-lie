@@ -1,0 +1,51 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Keep the verified anchor hidden row while writing a sampled residual replay row into slot 1, so Qwen MTP catch-up consumes aligned target hidden rows. Opt-in MIT DS4 cycle candidate.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  enum class ForwardMode { kDecode, kVerify, kPrefill };",
+      "new": "  // A sampled residual replays one trunk row while retaining the prior\n  // verifier row for predictor catch-up.\n  enum class ForwardMode { kDecode, kVerify, kPrefill, kCorrection };"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const auto n = static_cast<std::uint32_t>(tokens.size());\n  if (n == 0 || n > options_.max_batch ||\n      (speculative && n > options_.max_speculative)) {",
+      "new": "  const auto n = static_cast<std::uint32_t>(tokens.size());\n  if (mode == ForwardMode::kCorrection &&\n      (n != 1 || !session.mtp_enabled_ || options_.max_speculative < 2)) {\n    AssignError(error_msg, \"residual replay needs two MTP hidden rows\");\n    return false;\n  }\n  if (n == 0 || n > options_.max_batch ||\n      (speculative && n > options_.max_speculative)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (session.mtp_enabled_ &&\n      !Check(hipMemcpyAsync(\n                 session.mtp_.target_hidden,\n                 s_.res + static_cast<std::size_t>(n - kept) * c.HcDim(),",
+      "new": "  if (session.mtp_enabled_ &&\n      !Check(hipMemcpyAsync(\n                 session.mtp_.target_hidden +\n                     (correction_hidden ? c.HcDim() : 0),\n                 s_.res + static_cast<std::size_t>(n - kept) * c.HcDim(),"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              std::span<const std::int32_t>(&state->correction,1),1,\n              b.owner->logits_.data(),\n              rocm::Executor::ForwardMode::kDecode,b.detail))",
+      "new": "              std::span<const std::int32_t>(&state->correction,1),1,\n              b.owner->logits_.data(),\n              rocm::Executor::ForwardMode::kCorrection,b.detail))"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   bool download_logits, bool speculative, bool sparse,\n                   std::uint32_t start_pos, std::uint32_t pool_grid,",
+      "new": "                   bool download_logits, bool speculative,\n                   bool correction_hidden, bool sparse,\n                   std::uint32_t start_pos, std::uint32_t pool_grid,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                            (static_cast<std::uint64_t>(sparse) << 33) |\n                            (std::uint64_t{logits != nullptr} << 34);",
+      "new": "                            (static_cast<std::uint64_t>(sparse) << 33) |\n                            (std::uint64_t{logits != nullptr} << 34) |\n                            (std::uint64_t{mode == ForwardMode::kCorrection} << 36);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      return ForwardBody(session, n, 0, false, speculative, sparse, start_pos,\n                         graph_pool_grid, 0, first_layer, error_msg);",
+      "new": "      return ForwardBody(session, n, 0, false, speculative,\n                         mode == ForwardMode::kCorrection, sparse, start_pos,\n                         graph_pool_grid, 0, first_layer, error_msg);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    return ForwardBody(session, n, n_logits, logits != nullptr, speculative,\n                       sparse, start_pos, graph ? graph_pool_grid : pool_grid,\n                       first_layer, c.num_layers, error_msg);",
+      "new": "    return ForwardBody(session, n, n_logits, logits != nullptr, speculative,\n                       mode == ForwardMode::kCorrection, sparse, start_pos,\n                       graph ? graph_pool_grid : pool_grid,\n                       first_layer, c.num_layers, error_msg);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           bool speculative, bool sparse,\n                           std::uint32_t start_pos, std::uint32_t pool_grid,",
+      "new": "                           bool speculative, bool correction_hidden,\n                           bool sparse, std::uint32_t start_pos,\n                           std::uint32_t pool_grid,"
+    }
+  ]
+}

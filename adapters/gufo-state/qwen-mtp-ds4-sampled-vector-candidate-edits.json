@@ -1,0 +1,11 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in MIT DS4 two-row target verification for sampled point-mass MTP; numerical and performance qualification pending",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          if (Ds4MtpVector() && b.pending->state.gpu_greedy)\n            return owner->model_->executor_->Forward(\n                *owner->session_,chain,b.pending->chain.size(),logits,\n                rocm::Executor::ForwardMode::kVerify,b.control->detail);",
+      "new": "          if (Ds4MtpVector() &&\n              (b.pending->state.gpu_greedy || b.pending->state.sampled))\n            return owner->model_->executor_->Forward(\n                *owner->session_,chain,b.pending->chain.size(),logits,\n                rocm::Executor::ForwardMode::kVerify,b.control->detail);"
+    }
+  ]
+}

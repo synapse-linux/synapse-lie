@@ -1,0 +1,11 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in two-row Qwen MTP verifier applies non-linear attention to each causal row in order, using the one-row numerical route and each row's own position and block frontier.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    } else if (!Attention(l, session.attention_[il], s_.mixed, s_.block_out, n,\n                          &session.control_->position,\n                          &session.control_->blocks, start_pos, pool_grid,\n                          session.max_context_, sparse, error_msg)) {\n      return false;\n    }",
+      "new": "    } else if (speculative && n == 2 && MtpVectorExactPair()) {\n      // The second verifier row is causally after the first. Run the same\n      // single-row attention route as AR so its KV/indexer frontier includes\n      // the first row before selecting blocks and reading value tiles.\n      const auto base = s_;\n      for (std::uint32_t row = 0; row < n; ++row) {\n        UseScratch(RowScratch(base, row));\n        if (!Attention(l, session.attention_[il], s_.mixed, s_.block_out, 1,\n                       &session.control_->position + row,\n                       &session.control_->blocks + row, start_pos + row,\n                       pool_grid, session.max_context_, sparse, error_msg)) {\n          UseScratch(base);\n          return false;\n        }\n      }\n      UseScratch(base);\n    } else if (!Attention(l, session.attention_[il], s_.mixed, s_.block_out, n,\n                          &session.control_->position,\n                          &session.control_->blocks, start_pos, pool_grid,\n                          session.max_context_, sparse, error_msg)) {\n      return false;\n    }"
+    }
+  ]
+}

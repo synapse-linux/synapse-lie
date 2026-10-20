@@ -1,0 +1,41 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_repository": "https://github.com/gufo-org/gufo",
+  "algorithm_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "license": "third_party/gufo-mtp-a38917ab/LICENSE",
+  "copyright": "Copyright (c) 2026 gufo contributors",
+  "algorithm_intake": "evidence/refactor-e09-v-mtp-corpus-20261018/r90-lookup-cycle/source-intake.json",
+  "base_provider_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "candidate_recipe": "adapters/gufo-state/qwen-mtp-prompt-lookup-candidate-edits.json",
+  "host_owners": [
+    "src/models/qwen_prompt_lookup.c",
+    "src/models/qwen_session_control.c",
+    "src/session_storage.c",
+    "src/models/qwen_snapshot_host.c"
+  ],
+  "test_only_donor": [
+    "third_party/gufo-mtp-a38917ab/prompt_lookup.hpp",
+    "third_party/gufo-mtp-a38917ab/append_lookup.inc",
+    "third_party/gufo-mtp-a38917ab/prepare_lookup.inc"
+  ],
+  "source_callers": {
+    "Session::LieAdoptNative": "C17 child reservation/open after native adoption; retain native on allocation failure",
+    "Session::PrepareDecode": "C17 copy-aware prepare, checked point-mass proposal projection and pure-copy head bypass",
+    "Session::FinishDecode": "C17 verified-source commit, copy cursor/statistics and neural policy feedback",
+    "Session::SnapshotBytes/SaveSnapshot/RestoreSnapshot": "v15 selection only when the admitted child exists",
+    "Session batch pre-forward retry": "restore lookup request state alongside saved sampler draw state",
+    "Executor::ForwardBody": "wider causal rowwise PLE/HC; unchanged exact2/3-row expert route and existing matrix MoE for4..8 rows"
+  },
+  "qualification_status": {
+    "host_cycle": true,
+    "provider_source_composed_and_hashed": true,
+    "engine_executor_syntax_checked": true,
+    "provider_archive_built": false,
+    "product_linked": false,
+    "candidate_gpu_selected": false,
+    "original_model_qualified": false,
+    "performance_claim": false
+  },
+  "runtime_control": "LIE_QWEN_MTP_PROMPT_LOOKUP=1 is an internal qualification candidate, OFF by default; public --mtp unchanged",
+  "boundary": "No DS4/sibling project source copied. No new numerical kernel; wider existing launch/state paths remain unqualified. Rebuild all dependent objects; do not mix prior provider archives with the extended host layout."
+}

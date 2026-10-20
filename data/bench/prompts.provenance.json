@@ -1,0 +1,113 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.single-prompt-catalog.v1",
+  "catalog": "prompts.yaml",
+  "catalog_sha256": "80ba34aa7be8282c03d22c87078fd32330e4284f9019f4d7eadd795e0a866266",
+  "format": "YAML mapping<string,string>",
+  "entries": {
+    "mixed": {
+      "source": "gufo-workload",
+      "bytes": 12397,
+      "sha256": "a3ab80735f462fe38de483cb39b550c838ec3ad9d21359f03291be644f31a5f6"
+    },
+    "repetitive": {
+      "source": "gufo-workload",
+      "bytes": 12403,
+      "sha256": "2a7ce4e27bbd5e74a958f5239ccf0b4f43cfbe839040e594192f564221a9d5bf"
+    },
+    "code_a": {
+      "source": "published-single-requests",
+      "bytes": 95,
+      "sha256": "953fe2a9691cf732c1c53c89f89ed0b8cffac04d10ab2ce995f4066bbcc01d1f"
+    },
+    "code_b": {
+      "source": "published-single-requests",
+      "bytes": 121,
+      "sha256": "8ca248516b445268c55cdd42d726af6ed8db211ceedd61c7640b8e858e71c8e7"
+    },
+    "proof_a": {
+      "source": "published-single-requests",
+      "bytes": 46,
+      "sha256": "370e95686eed5a73fad17cd8ce5f6954c50621fcf1c8e6ab973141ce0f6e8f89"
+    },
+    "proof_b": {
+      "source": "published-single-requests",
+      "bytes": 51,
+      "sha256": "f82ac83754688f0ab9f39263aefce4de55d7f8cc24c0d288f86c7aae74ec170e"
+    },
+    "proc_a": {
+      "source": "published-single-requests",
+      "bytes": 70,
+      "sha256": "e5d34d0460e2a251432c56b71051ec3be9ef2507c82607e909488367736cc72a"
+    },
+    "proc_b": {
+      "source": "published-single-requests",
+      "bytes": 83,
+      "sha256": "a55ca8787798ecfa435a40c0c74d2d0b513d64cf4845ef44d6db68d87c2a33da"
+    },
+    "chat_a": {
+      "source": "published-single-requests",
+      "bytes": 59,
+      "sha256": "6a4f2bde4d949a8765e347fd342f95dba059c25e2b955f4f597ad45eebc396f1"
+    },
+    "chat_b": {
+      "source": "published-single-requests",
+      "bytes": 58,
+      "sha256": "395bbb4a3a96f988690ed0cb98c0943eaa033d68e3aee72a87201d9ac8ebd366"
+    },
+    "prose_a": {
+      "source": "published-single-requests",
+      "bytes": 115,
+      "sha256": "1aec3b93d469cf7ecf85494110a1bc38cc09496b8bef54f876bb80d30d5ede51"
+    },
+    "prose_b": {
+      "source": "published-single-requests",
+      "bytes": 88,
+      "sha256": "748dcb4e2a2db00bbe464db4e8573c45924c7ebcbecd145b304a70aa054ae393"
+    },
+    "repeat_red_10": {
+      "source": "documented-instruction",
+      "bytes": 28,
+      "sha256": "7b8d96fca4cb18f6d6b2c63bcb93284056cf53270232639f77724a655c336db6"
+    }
+  },
+  "sources": {
+    "gufo-workload": {
+      "upstream": "https://github.com/gufo-org/gufo",
+      "commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "implementation": "tools/native/gufo_workload.c",
+      "implementation_sha256": "cbe67c94d8f4b1408546c338e12ec78134202d2fb9021d9767573ebb95ae6a8d",
+      "license": "MIT",
+      "license_file": "licenses/Gufo-MIT-LICENSE",
+      "generation": "existing native nb_gufo_turn(2048, 1.0, prose|repetition, 0, 0, 0)",
+      "seed": 100000,
+      "word_budget": 2048,
+      "materialized_complete_prompt": true
+    },
+    "published-single-requests": {
+      "upstream": "https://github.com/peonist-ai/halogen-flash-server",
+      "commit": "d6ac480dfe9c8aa74d4dc077dd97e1983049a8f6",
+      "path": "tools/eval-prompts.json",
+      "source_sha256": "23df9feb5ec2b343f675bb08dc6c0c2286e17dd6d73acf4e7d363d0c0c49922b",
+      "license": "LicenseRef-Peonist-EULA-0.1",
+      "license_file": "licenses/Peonist-EULA-0.1.md",
+      "notices_file": "licenses/Peonist-THIRD-PARTY-NOTICES.md",
+      "redistribution_or_relicensing_as_first_party_MIT": false
+    },
+    "documented-instruction": {
+      "upstream": "https://github.com/peonist-ai/halogen-flash-server",
+      "commit": "d6ac480dfe9c8aa74d4dc077dd97e1983049a8f6",
+      "path": "docs/performance.md",
+      "source_sha256": "c509c8666eab8a2782a3890e95e9c3d3a7ffe0328efd074811d1d816e776ee6f",
+      "section": "0.18.0 both checkpoints; repetitive prompts",
+      "license": "LicenseRef-Peonist-EULA-0.1",
+      "exact_published_instruction": true,
+      "original_full_HTTP_payload_not_available": true
+    }
+  },
+  "purpose": "owner-requested literal single-prompt catalog selected by --prompt-type KEY; no runtime generators or templates",
+  "non_single_or_incomplete_cases_deferred": true,
+  "guessed_originals_included": false,
+  "first_party_source_license_unchanged": true,
+  "third_party_data_not_relicensed": true
+}

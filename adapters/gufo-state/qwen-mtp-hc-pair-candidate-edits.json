@@ -1,0 +1,27 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in original-F16 HC short-verifier weight reuse. C17 shape/type admission, owned HIP down/up/mix kernels; two through eight F32 rows retain scalar-row FMA and reduction trees. Invalid shapes/bindings use retained scalar leaves. No narrowing, prefill/AR route, allocator, synchronization or state change. Not promoted before fixed-operand/model/performance qualification.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_hc.h\"",
+      "new": "#include \"lie/qwen_hc.h\"\n#include \"lie/hip_qwen_hc_pair.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool extras = projection_route.extras;",
+      "new": "  // Internal same-arithmetic candidate, frozen per process for graph replay.\n  static const bool pair_enabled = [] {\n    const char* p = std::getenv(\"LIE_QWEN_MTP_HC_PAIR\");\n    return p && std::strcmp(p, \"1\") == 0;\n  }();\n  lie_qwen_hc_pair_plan pair_plan{};\n  const bool pair_candidate = pair_enabled &&\n      lie_qwen_hc_pair_plan_make(&projection_request, &pair_plan);\n  const bool extras = projection_route.extras;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    } else if (exact_verify_pair && n_tokens >= 2 && n_tokens <= 3) {",
+      "new": "    } else if (pair_candidate && lie_hip_qwen_hc_pair_down(\n                   m.down.data, s_.xn, s_.lo, pair_plan.rows, stream_)) {\n      // Same sixteen-wave reduction for each row; weights are read once.\n    } else if (exact_verify_pair && n_tokens >= 2 && n_tokens <= 3) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_SCALAR_UP) {\n    // Preserve the scalar F32 gate/mix and ten-slice injection arithmetic.\n    // The gate plane is dead; downstream input-cache identities stay invalid.\n    for (std::uint32_t row = 0; row < n_tokens; ++row) {\n      HcScalarUpMix(static_cast<const __half*>(m.up.data),\n                    s_.lo + static_cast<std::size_t>(row) * c.hc_low_rank,\n                    xn + static_cast<std::size_t>(row) * c.HcDim(),\n                    fused_inject ? m.inject.f32() : nullptr,\n                    mixed + static_cast<std::size_t>(row) * c.hidden_size,\n                    inject == nullptr ? nullptr :\n                        inject + static_cast<std::size_t>(row) * c.hc_count *\n                                     HcInjectParts(c.hidden_size),\n                    stream_, nullptr);\n    }\n",
+      "new": "  if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_SCALAR_UP) {\n    if (!(pair_candidate && lie_hip_qwen_hc_pair_up_mix(\n              m.up.data, s_.lo, xn, fused_inject ? m.inject.f32() : nullptr,\n              mixed, inject, nullptr, pair_plan.rows, stream_))) {\n      // Preserve the scalar F32 gate/mix and ten-slice injection arithmetic.\n      // The gate plane is dead; downstream input-cache identities stay invalid.\n      for (std::uint32_t row = 0; row < n_tokens; ++row) {\n        HcScalarUpMix(static_cast<const __half*>(m.up.data),\n                      s_.lo + static_cast<std::size_t>(row) * c.hc_low_rank,\n                      xn + static_cast<std::size_t>(row) * c.HcDim(),\n                      fused_inject ? m.inject.f32() : nullptr,\n                      mixed + static_cast<std::size_t>(row) * c.hidden_size,\n                      inject == nullptr ? nullptr :\n                          inject + static_cast<std::size_t>(row) * c.hc_count *\n                                       HcInjectParts(c.hidden_size),\n                      stream_, nullptr);\n      }\n    }\n"
+    }
+  ]
+}

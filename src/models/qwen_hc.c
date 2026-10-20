@@ -19,10 +19,23 @@ bool lie_qwen_hc_projection_route_make(const lie_qwen_hc_projection_request *r,
    r->up.storage_type==LIE_GGUF_Q8_0&&r->up.rows==r->hc_dim&&
    r->up.cols==r->rank;
  route.fused_raw_projection=!r->xn_half&&r->rows>=96&&extras&&common&&f16_pair;
- route.fused_scalar_projection=!r->xn_half&&r->rows==1&&!r->matrix_rows&&
+ route.fused_scalar_projection=!r->xn_half&&
+   (r->rows==1||(r->rows>=2&&r->rows<=8&&r->exact_verify_pair))&&
+   !r->matrix_rows&&
    common&&f16_pair;
  *out=route;
  return true;
+}
+bool lie_qwen_hc_pair_plan_make(const lie_qwen_hc_projection_request *r,
+                               lie_qwen_hc_pair_plan *out) {
+ lie_qwen_hc_projection_route route;
+ if(!out||!r||!lie_qwen_hc_projection_route_make(r,&route)||
+    !route.fused_scalar_projection||!r->exact_verify_pair||
+    r->rows<2||r->rows>8||r->rows>r->max_batch||r->hc_dim!=10240||
+    (r->inject_output&&r->has_inject&&
+     (r->inject.rows!=4||r->inject.cols!=10240)))return false;
+ const lie_qwen_hc_pair_plan plan={r->rows,320,512,320,256,10};
+ *out=plan;return true;
 }
 bool lie_qwen_hc_epilogue_route_make(const lie_qwen_hc_epilogue_request *r,
                                    lie_qwen_hc_epilogue_route *out) {
@@ -52,6 +65,27 @@ bool lie_qwen_hc_epilogue_route_make(const lie_qwen_hc_epilogue_request *r,
    LIE_QWEN_HC_EPILOGUE_VEC4:LIE_QWEN_HC_EPILOGUE_SCALAR;
  *out=route;
  return true;
+}
+bool lie_qwen_hc_down8_plan_make(uint32_t storage_type, uint32_t rows,
+    uint32_t output_width, uint32_t input_width, uintptr_t weights,
+    uintptr_t input, lie_qwen_hc_down8_plan *out) {
+ if(!out || storage_type != LIE_GGUF_F16 || rows != 8 ||
+    output_width != 320 || input_width != 10240 || !weights || !input ||
+    weights % 8 || input % 16) return false;
+ const lie_qwen_hc_down8_plan plan = {320 / 4, 4 * 32};
+ *out=plan; return true;
+}
+bool lie_qwen_hc_cache_rows_plan_make(uint32_t storage_type, uint32_t rows,
+    uint32_t output_width, uint32_t input_width, uintptr_t weights,
+    uintptr_t input, lie_qwen_hc_cache_rows_plan *out) {
+ if(!out || storage_type != LIE_GGUF_F16 || rows < 8 || rows > 2048 ||
+    !weights || !input || weights % 8 || input % 16 ||
+    !((output_width == 320 && input_width == 10240) ||
+      (output_width == 10240 && input_width == 320))) return false;
+ const uint32_t groups = rows / 8;
+ const lie_qwen_hc_cache_rows_plan plan = {
+    output_width / 4, groups, 128, groups * 8, rows % 8};
+ *out=plan; return true;
 }
 static bool multiply(size_t a,size_t b,size_t *out) {
  if(b&&a>SIZE_MAX/b)return false;
@@ -87,8 +121,16 @@ bool lie_qwen_hc_plan_make(lie_qwen_hc_operation op,const lie_qwen_hc_shape *s,l
     p.route=op==LIE_QWEN_HC_COMBINE_F32?LIE_QWEN_HC_COMBINE_F32_VEC4:LIE_QWEN_HC_COMBINE_F16_VEC4;
   else p.grid_y=s->streams;
   break;
+ case LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE:
+  if(s->decode||s->rows>8192)return false;
+  /* Same numerical envelope and 256-thread mapping as the native producer. */
+  /* fall through */
+ case LIE_QWEN_HC_COMBINE_F32_HALF_AUTO:
  case LIE_QWEN_HC_COMBINE_F32_HALF:
   if(s->rows<16||s->hidden!=2560||s->streams!=4||!s->inject_parts)return false;
+  if(op==LIE_QWEN_HC_COMBINE_F32_HALF_AUTO)
+   p.route=!s->decode&&s->rows==2048
+      ?LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE:LIE_QWEN_HC_COMBINE_F32_HALF;
   break;
  case LIE_QWEN_HC_MOE_F32:
  case LIE_QWEN_HC_MOE_F32_HALF:

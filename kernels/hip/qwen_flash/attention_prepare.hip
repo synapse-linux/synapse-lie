@@ -35,7 +35,7 @@ extern "C" bool lie_hip_qwen_attention_prepare(const float* packed, uint32_t str
   lie_qwen_attention_plan plan{};
   if(!lie_qwen_attention_prepare_plan(n_tokens,stride,heads,kv_heads,d,rotary_dim,prefill,&plan))return false;
   if(plan.noop)return true;
-  if(!packed||!q||!gate||!k_cache||!v_cache||!start_pos)return false;
+  if(!packed||(heads&&(!q||!gate))||!k_cache||!v_cache||!start_pos)return false;
   if (plan.heads_per_block==1) {
     hipLaunchKernelGGL((PrepareAttentionKernel<1>),
                        dim3(plan.launch.x,plan.launch.y,plan.launch.z), dim3(plan.launch.threads), 0,

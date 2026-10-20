@@ -89,7 +89,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "[--debug-request-dir PRIVATE-DIRECTORY] [--loop-detection off|report|stop] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
-          "[--kv-cache-ram-mb 4096] "
+          "[--kv-live-session-cache on|off] [--kv-cache-ram-mb 0] "
           "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
           "[--kv-cache-cold-max-tokens 30000] "
           "[--kv-cache-continued-interval-tokens 10000]\n  "
@@ -108,7 +108,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "with per-sequence sampling and configurable reasoning. OpenAI "
           "function "
           "tools (execution by client). Credit-driven native decode batching. "
-          "RAM prefix cache is on by default; zero disables it. KV disk "
+          "Idle live-KV retention is on by default and bounded by max-active; --kv-live-session-cache off disables it. Serialized RAM snapshots default to zero; KV disk "
           "persistence is opt-in. MTP requires an explicit predictor; KV "
           "reuse requires complete admitted predictor state. Prefix restore "
           "uses fresh request sampling; no exact-session resume.\nCache "
@@ -231,6 +231,16 @@ int lie_http_server_options_parse(int argc, char **argv,
         return 2;
       }
       options.prefix_cache_bytes = (uint64_t)mib * 1024u * 1024u;
+    } else if (!strcmp(key, "--kv-live-session-cache")) {
+      const char *value = argv[++i];
+      if (!strcmp(value, "on"))
+        options.live_session_cache = true;
+      else if (!strcmp(value, "off"))
+        options.live_session_cache = false;
+      else {
+        fputs("Invalid live session cache switch\n", stderr);
+        return 2;
+      }
     } else if (!strcmp(key, "--kv-disk-dir"))
       options.ssd.directory = argv[++i];
     else if (!strcmp(key, "--kv-disk-space-mb") ||

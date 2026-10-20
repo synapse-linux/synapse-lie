@@ -3,6 +3,7 @@
 #include "lie/qwen_session_control.h"
 #include <math.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 static lie_status fail(lie_error *error, const char *message) {
@@ -20,6 +21,8 @@ lie_status lie_qwen_session_reset(lie_qwen_session_host *host,
     lie_status status = ops->reset_device(context, error);
     if (status != LIE_OK) return status;
     lie_session_buffer_clear(&host->tokens);
+    lie_qwen_prompt_lookup_clear(host->prompt_lookup);
+    lie_qwen_mtp_vocab_reset(host->mtp_vocab);
     host->hidden_base = 0;
     status = ops->reset_policy(context, error);
     if (status != LIE_OK) return status;
@@ -36,7 +39,10 @@ static lie_status feed(lie_qwen_session_host *host,
         size_t n = count - off;
         if (n > execution->chunk_tokens) n = execution->chunk_tokens;
         const int32_t *chunk = tokens + off;
-        if (execution->mtp && host->tokens.count) {
+        /* A full predictor cache needs the preceding frontier before the
+         * target advances. A decode-only predictor stays cold in prefill. */
+        if (execution->mtp && host->tokens.count &&
+            (!prefill || execution->mtp_prefill_cache)) {
             lie_status status = ops->catch_up(execution->context, chunk[0], error);
             if (status != LIE_OK) return status;
         }
@@ -69,6 +75,9 @@ lie_status lie_qwen_session_sync(lie_qwen_session_host *host,
     if (!count) return fail(error, "prompt is empty");
     if (!bound(host, execution) || !prompt) return fail(error, "Invalid Qwen session execution binding");
     if (count > execution->context_tokens) return fail(error, "prompt exceeds the session context");
+    /* A fully reused prefix is still a new request. Keep its committed index,
+     * but refuse copying at the first decode step and reset the resume cursor. */
+    lie_qwen_prompt_lookup_begin_request(host->prompt_lookup);
     if (!host->valid) {
         lie_status status = lie_qwen_session_reset(host, execution->operations, execution->context, error);
         if (status != LIE_OK) return status;
@@ -126,13 +135,36 @@ lie_status lie_qwen_decode_commit(lie_qwen_session_host *host,
     lie_qwen_decode_commit_leaf leaf, void *context, lie_error *error) {
     if (!host || !length || !plan || !leaf || !plan->chain ||
         !plan->chain_count || !plan->keep || plan->keep > plan->chain_count ||
-        (!plan->speculative && (plan->chain_count != 1 || plan->keep != 1)))
+        (!plan->speculative && (plan->chain_count != 1 || plan->keep != 1)) ||
+        (plan->correction_replayed && (!plan->speculative ||
+            !plan->has_correction || plan->stop)))
         return fail(error, "Invalid Qwen decode commit binding");
+    lie_qwen_prompt_copy_observation copy = {0};
+    if (plan->copied) {
+        if (!plan->speculative || !host->prompt_lookup || !host->tokens.data ||
+            lie_qwen_prompt_lookup_indexed(host->prompt_lookup) > host->tokens.count ||
+            plan->chain_count > 8 || plan->copied >= plan->chain_count ||
+            plan->lookup_start > lie_qwen_prompt_lookup_indexed(host->prompt_lookup) ||
+            plan->copied > lie_qwen_prompt_lookup_indexed(host->prompt_lookup) - plan->lookup_start)
+            return fail(error, "Invalid Qwen verified copy source");
+        const int32_t *source = (const int32_t *)host->tokens.data + plan->lookup_start;
+        const int32_t *tail = plan->chain + plan->chain_count - plan->copied;
+        if (memcmp(source, tail, plan->copied * sizeof(*source)) != 0)
+            return fail(error, "Qwen verified copy differs from committed source");
+        lie_status status = lie_qwen_prompt_lookup_observation((uint32_t)plan->chain_count,
+            (uint32_t)plan->keep, plan->copied, plan->stop, &copy, error);
+        if (status != LIE_OK) return status;
+    }
     if (!plan->speculative) lie_qwen_mtp_length_observe_ar_token(length);
     host->hidden_base = plan->base;
     lie_status status = lie_session_buffer_append(&host->tokens,
         plan->chain, plan->keep);
     if (status != LIE_OK) return status;
+    if (plan->correction_replayed) {
+        status = lie_session_buffer_append(&host->tokens,
+            &plan->correction, 1);
+        if (status != LIE_OK) return status;
+    }
     if (!plan->speculative) {
         status = leaf(context, LIE_QWEN_DECODE_ACCEPT, plan->chain, 1, error);
         if (status != LIE_OK) return status;
@@ -140,22 +172,127 @@ lie_status lie_qwen_decode_commit(lie_qwen_session_host *host,
     status = leaf(context, LIE_QWEN_DECODE_RESULT,
         plan->chain, plan->keep, error);
     if (status != LIE_OK) return status;
+    if (plan->correction_replayed) {
+        status = leaf(context, LIE_QWEN_DECODE_ACCEPT,
+            &plan->correction, 1, error);
+        if (status != LIE_OK) return status;
+        status = leaf(context, LIE_QWEN_DECODE_RESULT_APPEND,
+            &plan->correction, 1, error);
+        if (status != LIE_OK) return status;
+    }
     if (!plan->speculative) return LIE_OK;
     host->statistics.cycles += 1;
     host->statistics.drafted += plan->chain_count - 1;
     host->statistics.accepted += plan->keep - 1;
-    lie_qwen_mtp_length_observe(length, plan->keep - 1,
-        plan->stop ? plan->keep - 1 : plan->chain_count - 1, plan->base);
+    if (plan->copied) {
+        host->statistics.copied += plan->copied;
+        host->statistics.copied_accepted += copy.copied_accepted;
+        status = lie_qwen_prompt_lookup_observe(host->prompt_lookup, plan->lookup_start,
+            plan->copied, copy.copied_accepted, error);
+        if (status != LIE_OK) return status; /* Prevalidated before publication. */
+        lie_qwen_mtp_length_observe(length, copy.policy_accepted, copy.policy_proposed, plan->base);
+    } else {
+        lie_qwen_mtp_length_observe(length, plan->keep - 1,
+            plan->stop ? plan->keep - 1 : plan->chain_count - 1, plan->base);
+    }
     status = leaf(context, LIE_QWEN_DECODE_REWIND, NULL, 0, error);
     if (status != LIE_OK) return status;
-    if (plan->has_correction)
+    if (plan->has_correction && !plan->correction_replayed)
         return leaf(context, LIE_QWEN_DECODE_DEFER,
             &plan->correction, 1, error);
     return LIE_OK;
 }
-lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *length,
+/* All copy IDs are selected by the C17 owner. The leaf lends only the
+ * pending record/proposal projection, preserving donor partial-failure order. */
+static lie_status append_copy(lie_qwen_decode_prepare_state *state,
+    lie_qwen_decode_lookup *lookup, uint32_t minimum,
+    lie_qwen_decode_prepare_leaf leaf, void *context, lie_error *error) {
+    lie_qwen_prompt_copy_plan plan;
+    lie_status status = lie_qwen_prompt_lookup_copy_plan(lookup->owner,
+        lookup->committed, lookup->count, lookup->chain->data, lookup->chain->count,
+        lookup->cap, minimum, state->sampled, state->stop_at_eos,
+        lookup->is_stop, lookup->stop_context, &plan, error);
+    if (status != LIE_OK || !plan.copied) return status;
+    for (uint32_t i = 0; i < plan.copied; ++i) {
+        size_t count = lookup->chain->count;
+        state->copy_token = lookup->committed[plan.source_start + i];
+        status = leaf(context, LIE_QWEN_PREPARE_COPY_APPEND, state, error);
+        if (status != LIE_OK) return status;
+        if (lookup->chain->count != count + 1 || !lookup->chain->data ||
+            ((const int32_t *)lookup->chain->data)[count] != state->copy_token)
+            return fail(error, "Invalid Qwen copied pending append");
+    }
+    lookup->copied = plan.copied;
+    lookup->source_start = plan.source_start;
+    state->width = plan.width;
+    return LIE_OK;
+}
+static lie_status prepare_lookup_body(lie_qwen_decode_prepare_state *state,
+    lie_qwen_decode_lookup *lookup, uint32_t cap,
+    lie_qwen_decode_prepare_leaf leaf, void *context, lie_error *error) {
+    lie_status status = leaf(context, LIE_QWEN_PREPARE_LOOKUP_MODE, state, error);
+    if (status != LIE_OK) return status;
+    status = leaf(context, LIE_QWEN_PREPARE_INIT_PENDING, state, error);
+    if (status != LIE_OK) return status;
+    if (lookup->chain->count != 1 || !lookup->chain->data ||
+        *(const int32_t *)lookup->chain->data != state->anchor)
+        return fail(error, "Invalid Qwen lookup anchor binding");
+    bool eligible = false;
+    status = lie_qwen_prompt_lookup_step(lookup->owner, state->base, &eligible, error);
+    if (status != LIE_OK) return status;
+    lookup->cap = eligible ? cap : 0;
+    if (eligible) {
+        status = lie_qwen_prompt_lookup_extend(lookup->owner, lookup->committed,
+            lookup->count, state->sampled, error);
+        if (status != LIE_OK) return status;
+    }
+    if (!state->sampled) {
+        status = append_copy(state, lookup, 3, leaf, context, error);
+        if (status != LIE_OK) return status;
+        if (lookup->copied) {
+            if (!state->defer_head) {
+                status = leaf(context, LIE_QWEN_PREPARE_CATCH_UP_NO_HEAD, state, error);
+                if (status != LIE_OK) return status;
+            }
+            return leaf(context, LIE_QWEN_PREPARE_LOOKUP_READY, state, error);
+        }
+    }
+    /* A sampled request always obtains a neural proposal first. Head mapping
+     * is needed only after the pure greedy-copy opportunity has missed. */
+    status = leaf(context, LIE_QWEN_PREPARE_SAMPLE_MODE, state, error);
+    if (status != LIE_OK) return status;
+    if (!state->defer_head) {
+        status = leaf(context, LIE_QWEN_PREPARE_CATCH_UP, state, error);
+        if (status != LIE_OK) return status;
+        status = leaf(context, LIE_QWEN_PREPARE_REFRESH_DRAFT, state, error);
+        if (status != LIE_OK) return status;
+        while (lookup->chain->count < state->width) {
+            size_t count = lookup->chain->count;
+            status = leaf(context, LIE_QWEN_PREPARE_APPEND_DRAFT, state, error);
+            if (status != LIE_OK) return status;
+            if (lookup->chain->count != count + 1 || !lookup->chain->data)
+                return fail(error, "Invalid Qwen neural pending append");
+            if (state->stop_at_eos) {
+                bool stop = false;
+                status = lookup->is_stop(lookup->stop_context,
+                    ((const int32_t *)lookup->chain->data)[count], &stop, error);
+                if (status != LIE_OK) return status;
+                if (stop) { state->width = lookup->chain->count; break; }
+            }
+            status = append_copy(state, lookup, 1, leaf, context, error);
+            if (status != LIE_OK) return status;
+            if (lookup->copied) break;
+            if (lookup->chain->count < state->width) {
+                status = leaf(context, LIE_QWEN_PREPARE_MTP_FORWARD, state, error);
+                if (status != LIE_OK) return status;
+            }
+        }
+    }
+    return leaf(context, LIE_QWEN_PREPARE_LOOKUP_READY, state, error);
+}
+static lie_status decode_prepare(lie_qwen_mtp_length *length,
     lie_qwen_decode_prepare_state *state, lie_qwen_decode_prepare_leaf leaf,
-    void *context, lie_error *error) {
+    void *context, lie_qwen_decode_lookup *lookup, lie_error *error) {
     if (!length || !state || !leaf)
         return fail(error, "Invalid Qwen decode prepare binding");
     if (!state->has_result || !state->max_tokens || !state->history_tokens)
@@ -166,9 +303,14 @@ lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *length,
     if (status != LIE_OK) return status;
     status = leaf(context, LIE_QWEN_PREPARE_FACTS, state, error);
     if (status != LIE_OK) return status;
+    if (lookup && (state->context_tokens < state->history_tokens ||
+        state->context_tokens > lie_qwen_prompt_lookup_capacity(lookup->owner)))
+        return fail(error, "Invalid Qwen lookup execution context");
     size_t room = state->context_tokens - state->history_tokens;
     size_t cap = state->max_tokens < room ? state->max_tokens : room;
     if (cap > state->max_speculative) cap = state->max_speculative;
+    if (lookup && cap > 8)
+        return fail(error, "Qwen lookup verification exceeds eight rows");
     state->width = cap;
     if (state->mtp_enabled && cap > 1) {
         const uint32_t budget = (uint32_t)(cap - 1);
@@ -192,12 +334,14 @@ lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *length,
     state->sampled = false;
     state->gpu_greedy = false;
     if (!state->mtp_enabled || state->width < 2) {
-        if (state->mtp_enabled && !state->defer_head) {
+        if (state->mtp_enabled && !state->defer_head &&
+            !length->ds4_cycle_enabled) {
             status = leaf(context, LIE_QWEN_PREPARE_CATCH_UP, state, error);
             if (status != LIE_OK) return status;
         }
         return leaf(context, LIE_QWEN_PREPARE_INIT_PENDING, state, error);
     }
+    if (lookup) return prepare_lookup_body(state, lookup, (uint32_t)cap, leaf, context, error);
     status = leaf(context, LIE_QWEN_PREPARE_SAMPLE_MODE, state, error);
     if (status != LIE_OK) return status;
     if (!state->defer_head) {
@@ -216,6 +360,23 @@ lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *length,
         }
     }
     return LIE_OK;
+}
+lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *length,
+    lie_qwen_decode_prepare_state *state, lie_qwen_decode_prepare_leaf leaf,
+    void *context, lie_error *error) {
+    return decode_prepare(length, state, leaf, context, NULL, error);
+}
+lie_status lie_qwen_decode_prepare_lookup(lie_qwen_mtp_length *length,
+    lie_qwen_decode_prepare_state *state, lie_qwen_decode_lookup *lookup,
+    lie_qwen_decode_prepare_leaf leaf, void *context, lie_error *error) {
+    if (!state || !lookup || !lookup->owner || !lookup->chain ||
+        lookup->chain->type != LIE_SESSION_STORAGE_I32 ||
+        lookup->count != state->history_tokens || (lookup->count && !lookup->committed) ||
+        lookup->count > lie_qwen_prompt_lookup_capacity(lookup->owner) ||
+        (state->stop_at_eos && !lookup->is_stop))
+        return fail(error, "Invalid Qwen decode lookup binding");
+    lookup->cap = lookup->source_start = lookup->copied = 0;
+    return decode_prepare(length, state, leaf, context, lookup, error);
 }
 lie_status lie_qwen_decode_verify(lie_qwen_decode_verify_state *state,
     lie_qwen_decode_verify_leaf leaf, void *context, lie_error *error) {
@@ -284,6 +445,7 @@ lie_status lie_qwen_decode_finish(lie_qwen_session_host *host,
     state->keep = 1;
     state->stop = false;
     state->has_correction = false;
+    state->correction_replayed = false;
     state->commit_attempted = false;
     if (state->speculative) {
         lie_qwen_decode_verify_state verification = {
@@ -310,11 +472,19 @@ lie_status lie_qwen_decode_finish(lie_qwen_session_host *host,
                 state, error);
             if (status != LIE_OK) return status;
         }
+        if (state->sampled && state->has_correction &&
+            state->eager_correction) {
+            status = finish(finish_context,
+                LIE_QWEN_FINISH_REPLAY_CORRECTION, state, error);
+            if (status != LIE_OK) return status;
+            state->correction_replayed = true;
+        }
     }
     const lie_qwen_decode_commit_plan plan = {
         state->chain, state->chain_count, state->keep, state->base,
         state->speculative, state->stop, state->has_correction,
-        state->correction
+        state->correction_replayed, state->correction,
+        state->lookup_start, state->copied
     };
     state->commit_attempted = true;
     return lie_qwen_decode_commit(host, length, &plan, commit,
@@ -390,10 +560,11 @@ lie_status lie_qwen_batch_evaluate_publish(lie_qwen_session_host *host,
     host->hidden_base = (uint32_t)host->tokens.count;
     return lie_session_buffer_append(&host->tokens, &token, 1);
 }
-lie_status lie_qwen_snapshot_restore_commit(lie_qwen_session_host *host,
+static lie_status snapshot_restore_commit(lie_qwen_session_host *host,
     lie_qwen_mtp_length *policy, const lie_qwen_mtp_length *restored_policy,
     lie_session_buffer *staged_tokens, lie_session_buffer *staged_logits,
-    uint32_t position, uint32_t hidden_rows, lie_error *error) {
+    uint32_t position, uint32_t hidden_rows,
+    const lie_qwen_prompt_lookup_state *lookup, lie_error *error) {
     if (!host || !policy || !restored_policy || !staged_tokens ||
         !staged_logits || staged_tokens == &host->tokens ||
         staged_logits == &host->logits ||
@@ -401,18 +572,43 @@ lie_status lie_qwen_snapshot_restore_commit(lie_qwen_session_host *host,
         host->logits.type != LIE_SESSION_STORAGE_F32 ||
         staged_tokens->type != LIE_SESSION_STORAGE_I32 ||
         staged_logits->type != LIE_SESSION_STORAGE_F32 ||
-        staged_tokens->count != position || hidden_rows > position)
+        staged_tokens->count != position || hidden_rows > position ||
+        (lookup ? (!host->prompt_lookup ||
+            position > lie_qwen_prompt_lookup_capacity(host->prompt_lookup) ||
+            !lie_qwen_prompt_lookup_state_valid(*lookup, position)) :
+            host->prompt_lookup != NULL))
         return fail(error, "Invalid Qwen snapshot restore binding");
     lie_status status = lie_session_buffer_move(&host->tokens, staged_tokens);
     if (status != LIE_OK) return status;
     status = lie_session_buffer_move(&host->logits, staged_logits);
     if (status != LIE_OK) return status;
     host->hidden_base = position - hidden_rows;
+    if (lookup) {
+        status = lie_qwen_prompt_lookup_restore(host->prompt_lookup, *lookup, position, error);
+        if (status != LIE_OK) { host->valid = false; return status; }
+    }
+    lie_qwen_mtp_vocab_reset(host->mtp_vocab);
     host->draft_token = 0;
     *policy = *restored_policy;
     host->statistics = (lie_qwen_session_stats){0};
     host->valid = true;
     return LIE_OK;
+}
+lie_status lie_qwen_snapshot_restore_commit(lie_qwen_session_host *host,
+    lie_qwen_mtp_length *policy, const lie_qwen_mtp_length *restored_policy,
+    lie_session_buffer *tokens, lie_session_buffer *logits,
+    uint32_t position, uint32_t hidden_rows, lie_error *error) {
+    return snapshot_restore_commit(host, policy, restored_policy, tokens, logits,
+        position, hidden_rows, NULL, error);
+}
+lie_status lie_qwen_snapshot_restore_lookup_commit(lie_qwen_session_host *host,
+    lie_qwen_mtp_length *policy, const lie_qwen_mtp_length *restored_policy,
+    lie_session_buffer *tokens, lie_session_buffer *logits,
+    uint32_t position, uint32_t hidden_rows,
+    const lie_qwen_prompt_lookup_state *lookup, lie_error *error) {
+    if (!lookup) return fail(error, "Missing Qwen snapshot lookup state");
+    return snapshot_restore_commit(host, policy, restored_policy, tokens, logits,
+        position, hidden_rows, lookup, error);
 }
 lie_status lie_qwen_session_configure_vision(lie_qwen_session_host *host,
     const lie_qwen_session_control_operations *ops, void *reset_context,

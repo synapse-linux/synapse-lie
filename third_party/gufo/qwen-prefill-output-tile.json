@@ -1,0 +1,19 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "kernels/hip/qwen_flash/f16_projection.hip::DenseF16GEMMKernel, owned original Gufo plain DenseF16Gemm port",
+  "candidate": "Same numerical template BM128/BN128/BK2/WM4/WN2 instead of BM256/BN128/BK2/WM8/WN1 for reached plain output M2560/K6144 and prefill rows>=1024",
+  "format_adaptation": "None; original Q8_0 weight reconstruction and F16 input/F32 output preserved",
+  "runtime_caller": "Shared provider DenseF16Gemm -> C17 lie_qwen_f16_output_variant_plan_make -> lie_hip_qwen_dense_f16_output_variant -> DenseF16GemmOwned; exact numerical module shared by bench/server/fixture",
+  "invariants": [
+    "Original encoded weights/model unchanged",
+    "Ordered K16 products/accumulation preserved",
+    "No convolution/history/attention/HC/routed or AR/MTP dispatch change",
+    "Generic valid shapes fall back to original plan; tails and borrowed stream retained"
+  ],
+  "default": "Original plain output; diagnostic LIE_QWEN_PREFILL_OUTPUT_TILE128 OFF",
+  "qualification": "evidence/q2-ar-prefill-recovery-20261019/r38-prefill-output-tile/STATUS.json",
+  "product_binding": "evidence/q2-ar-prefill-recovery-20261019/r38-prefill-output-tile/isa-and-product-binding.json",
+  "performance": "R40 PP2K1588.373\u21921578.326(-0.633%), all2\u20138KPP regress. R41 verifies36PP-only selected calls and target69.576\u219277.011ms(+7.435ms); original retained.",
+  "mtp": "Paused"
+}

@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_matrix.h"
+#include "lie/qwen_q8_planar.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -61,16 +62,45 @@ lie_status lie_qwen_matrix_observer_bind(lie_qwen_matrix_observer *o,const char 
     o->plan.fingerprint=hash?hash:1;o->plan.supported=true;
     return LIE_OK;
 }
+lie_status lie_qwen_matrix_observer_bind_planar(lie_qwen_matrix_observer *o,
+    const uint16_t indices[2],lie_error *e) {
+    if(!o||o->failed||!indices||indices[0]%2||indices[1]!=indices[0]+1||indices[1]>=o->plan.count)
+        return invalid(e,"Invalid planar vocabulary observer binding");
+    for(uint32_t i=0;i<o->plan.count;++i)
+        if(o->plan.entries[i].dispatch_count)
+            return invalid(e,"Planar vocabulary must be bound before dispatch");
+    for(unsigned i=0;i<2;++i){
+        const lie_kernel_plan_entry *entry=&o->plan.entries[indices[i]];
+        lie_qwen_q8_planar_plan p;
+        const lie_qwen_dense_request r={o->device_type[indices[i]],entry->k,entry->m,1,false,o->max_half_cols};
+        if(strcmp(entry->name,"output")||entry->storage_type!=LIE_GGUF_Q8_0||
+           !lie_qwen_q8_planar_plan_make(r.m,r.k,SIZE_MAX,&p)||
+           !lie_qwen_q8_planar_vocabulary_eligible(&r,&p))
+            return invalid(e,"Planar vocabulary disagrees with the bound output");
+    }
+    /* Index zero is semantic prefill, including its singleton output head.
+     * The measured variant is selected only for ordinary decode. */
+    const uint16_t index=indices[1];
+    if(o->plan.entries[index].selected_variant==LIE_QWEN_POLICY_Q8_PLANAR)return LIE_OK;
+    lie_kernel_plan_entry *entry=&o->plan.entries[index];
+    entry->selected_variant=LIE_QWEN_POLICY_Q8_PLANAR;
+    o->allowed_routes[index]|=UINT64_C(1)<<LIE_QWEN_DENSE_Q8_PLANAR;
+    o->plan.fingerprint=word(word(o->plan.fingerprint,index),entry->selected_variant);
+    if(!o->plan.fingerprint)o->plan.fingerprint=1;
+    return LIE_OK;
+}
 void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
     const lie_qwen_dense_request *r,lie_qwen_dense_route route) {
     if(!o||o->failed)return;
     /* Selection already occurred once at the numerical boundary. Do not
      * repeat shape resolution, allocation or synchronization while observing. */
-    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_BF16_BLASLT||
+    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_PLANAR||
        !(o->allowed_routes[index]&(UINT64_C(1)<<route))){o->failed=true;return;}
     lie_kernel_plan_entry *entry=&o->plan.entries[index];
     if(r->storage_type!=o->device_type[index]||r->k!=entry->k||r->m!=entry->m||
        r->max_half_cols!=o->max_half_cols||entry->dispatch_count==UINT64_MAX){o->failed=true;return;}
+    const bool planar=entry->selected_variant==LIE_QWEN_POLICY_Q8_PLANAR&&r->rows==1&&!r->prefill;
+    if((route==LIE_QWEN_DENSE_Q8_PLANAR)!=planar){o->failed=true;return;}
     ++entry->dispatch_count;entry->observed_route_mask|=UINT64_C(1)<<route;
 }
 lie_status lie_qwen_matrix_observer_snapshot(const lie_qwen_matrix_observer *o,

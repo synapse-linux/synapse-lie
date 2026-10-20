@@ -1,0 +1,97 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Shared model-owned lossless Q8 vocabulary; automatic qualified gfx1151 ordinary-decode selection, native prefill and MTP fallback",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "#include \"lie/weight_upload.h\"",
+      "new": "#include \"lie/weight_upload.h\"\n#include \"lie/qwen_q8_planar_owner.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "  mutable std::uint16_t lie_matrix_plan[2]{UINT16_MAX, UINT16_MAX};",
+      "new": "  mutable std::uint16_t lie_matrix_plan[2]{UINT16_MAX, UINT16_MAX};\n  lie_qwen_q8_planar_binding lie_planar_vocabulary{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "#include \"lie/hip_gpu_resources.hpp\"",
+      "new": "#include \"lie/hip_gpu_resources.hpp\"\n#include \"lie/hip_qwen_q8_planar.h\"\n#include <cstring>"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "  if(!lie::weight_upload::Close(&m->upload_,error_msg))return false;\n  return true;",
+      "new": "  // Qualified ordinary-decode preparation. No per-session/token repacking.\n  // The existing C17 resource root owns both the original tensor and mirror.\n  const char* planar_setting=std::getenv(\"LIE_QWEN_AR_Q8_PLANAR_VOCAB\");\n  if(mtp==nullptr && (!planar_setting || std::strcmp(planar_setting,\"1\")==0)) {\n    hipDeviceProp_t prop{};\n    if(hipGetDeviceProperties(&prop,0)!=hipSuccess) {\n      if(error_msg)*error_msg=\"Cannot inspect planar vocabulary device\";\n      return false;\n    }\n    const bool qualified=std::strncmp(prop.gcnArchName,\"gfx1151\",7)==0 &&\n      (prop.gcnArchName[7]=='\\0'||prop.gcnArchName[7]==':') && prop.warpSize==32;\n    const lie_qwen_dense_request request{static_cast<std::uint32_t>(m->output_.type),\n      m->output_.cols,m->output_.rows,1,false,m->max_half_cols_};\n    lie_qwen_q8_planar_plan plan{};\n    if(qualified && lie_qwen_q8_planar_plan_make(request.m,request.k,675430400,&plan) &&\n       lie_qwen_q8_planar_vocabulary_eligible(&request,&plan)) {\n      lie_error detail{};\n      const auto pack=+[](void*,const void* source,size_t source_bytes,void* mirror,\n          size_t mirror_bytes,const lie_qwen_q8_planar_plan* p,void* stream,\n          lie_error* error)->lie_status {\n        if(lie_hip_qwen_q8_planar_pack(source,source_bytes,mirror,mirror_bytes,p,stream)==0)return LIE_OK;\n        if(error)std::snprintf(error->message,sizeof error->message,\"Planar vocabulary preparation failed\");\n        return LIE_BACKEND_FAILED;\n      };\n      const auto status=lie_qwen_q8_planar_prepare(m->resources_,&request,\n        m->output_.data,plan.source_bytes,plan.mirror_bytes,pack,nullptr,\n        &m->output_.lie_planar_vocabulary,&detail);\n      if(status!=LIE_OK){if(error_msg)*error_msg=detail.message;return false;}\n      m->bytes_+=plan.mirror_bytes;\n    }\n  }\n  if(!lie::weight_upload::Close(&m->upload_,error_msg))return false;\n  return true;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_vector.h\"",
+      "new": "#include \"lie/hip_qwen_vector.h\"\n#include \"lie/hip_qwen_q8_planar.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const int vector_status = register_blocked",
+      "new": "    const auto& planar=w.lie_planar_vocabulary;\n    const bool planar_bound=lie_qwen_q8_planar_binding_matches(&planar,w.data,&request,ordinary_decode);\n    const int vector_status = planar_bound\n        ? lie_hip_qwen_q8_planar_vocabulary(planar.mirror,planar.plan.mirror_bytes,\n            q.data,std::size_t(planar.plan.input_stride)*36,out,\n            std::size_t(planar.plan.m)*sizeof(float),&request,&planar.plan,stream_)\n        : register_blocked"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "w.cols, w.rows, q.n, prefill_phase, model_->max_half_cols(), LIE_QWEN_DENSE_Q8_VEC);",
+      "new": "w.cols, w.rows, q.n, prefill_phase, model_->max_half_cols(),\n        planar_bound ? LIE_QWEN_DENSE_Q8_PLANAR : LIE_QWEN_DENSE_Q8_VEC);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool Dense(const DeviceTensor& w, const Q8Input& q, float* out,\n             std::string* error_msg) const;",
+      "new": "  bool Dense(const DeviceTensor& w, const Q8Input& q, float* out,\n             std::string* error_msg, bool ordinary_decode = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool Dense(const DeviceTensor& w, const float* x, float* out,\n             std::uint32_t n_tokens, std::string* error_msg) const;",
+      "new": "  bool Dense(const DeviceTensor& w, const float* x, float* out,\n             std::uint32_t n_tokens, std::string* error_msg,\n             bool ordinary_decode = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::Dense(const DeviceTensor& w, const Q8Input& q, float* out,\n                     std::string* error_msg) const {",
+      "new": "bool Executor::Dense(const DeviceTensor& w, const Q8Input& q, float* out,\n                     std::string* error_msg, bool ordinary_decode) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::Dense(const DeviceTensor& w, const float* x, float* out,\n                     std::uint32_t n_tokens, std::string* error_msg) const {",
+      "new": "bool Executor::Dense(const DeviceTensor& w, const float* x, float* out,\n                     std::uint32_t n_tokens, std::string* error_msg,\n                     bool ordinary_decode) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  return Dense(w, q.x, out, q.n, error_msg);",
+      "new": "  return Dense(w, q.x, out, q.n, error_msg, ordinary_decode);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "             Dense(w, q, out, error_msg);",
+      "new": "             Dense(w, q, out, error_msg, ordinary_decode);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "!Dense(model_->output(), s_.mixed, s_.logits, n_logits, error_msg))",
+      "new": "!Dense(model_->output(), s_.mixed, s_.logits, n_logits, error_msg,\n               ordinary_decode))"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "\n                   bool correction_hidden, bool sparse,",
+      "new": "\n                   bool correction_hidden, bool ordinary_decode, bool sparse,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "\n                           bool speculative, bool correction_hidden,",
+      "new": "\n                           bool speculative, bool correction_hidden, bool ordinary_decode,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "\n                         mode == ForwardMode::kCorrection, sparse, start_pos,",
+      "new": "\n                         mode == ForwardMode::kCorrection, mode == ForwardMode::kDecode, sparse, start_pos,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "\n                       mode == ForwardMode::kCorrection, sparse, start_pos,",
+      "new": "\n                       mode == ForwardMode::kCorrection, mode == ForwardMode::kDecode, sparse, start_pos,"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ds4_reference_pin": "0aaea5a238fb41a35106a551e73c8409dfb751ac",
+  "scope": "Use the corrected causal two/three-row target verifier for sampled point-mass MTP as well as greedy. Target distribution, acceptance/residual draws, eager correction, history and rollback are unchanged. Retain an internal serial verifier control for same-binary qualification; no public CLI or predictor dependency is added.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Ds4MtpHostCheck() {",
+      "new": "// Qualification control only: the normal sampled path uses the same causal\n// short-vector target verifier as greedy, with one complete logits download.\nbool Ds4MtpSampledVector() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_SERIAL_VERIFY\");\n  return value == nullptr || std::strcmp(value, \"1\") != 0;\n}\n\nbool Ds4MtpHostCheck() {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "if (Ds4MtpVector() && chain.size() >= 2 && chain.size() <= 3 &&\n              !b.pending->state.sampled)",
+      "new": "if (Ds4MtpVector() && chain.size() >= 2 && chain.size() <= 3 &&\n              (!b.pending->state.sampled || Ds4MtpSampledVector()))"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "// --mtp selects the causal two/three-row greedy verifier for the embedded\n// predictor. Sampled cycles retain the singleton exact target fallback.",
+      "new": "// --mtp selects the causal two/three-row verifier for the embedded\n// predictor. Sampled verification retains full target logits and RNG policy."
+    }
+  ]
+}

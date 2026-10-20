@@ -223,12 +223,16 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
 
     yaml_node_t *cache = lie_config_mapping_value(document, root, "kv_cache");
     if (cache) {
-        static const char *const keys[] = {"enabled", "ram_mb", "policy"};
-        if (lie_config_validate_mapping(document, cache, keys, 3, "kv_cache", error,
+        static const char *const keys[] = {"enabled", "live_sessions", "ram_mb", "policy"};
+        if (lie_config_validate_mapping(document, cache, keys, 4, "kv_cache", error,
                              error_capacity)) return -1;
         if (lie_config_scalar_bool(document, cache, "enabled", "kv_cache",
                         &out->profile.kv_cache_enabled,
                         &out->profile.kv_cache_enabled_set, error,
+                        error_capacity) < 0 ||
+            lie_config_scalar_bool(document, cache, "live_sessions", "kv_cache",
+                        &out->profile.kv_live_sessions,
+                        &out->profile.kv_live_sessions_set, error,
                         error_capacity) < 0) return -1;
         uint64_t value = 0;
         int present = lie_config_scalar_uint(document, cache, "ram_mb", "kv_cache",
@@ -282,4 +286,3 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
 
     return 0;
 }
-

@@ -1,0 +1,36 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in exact two-row Qwen MTP verifier uses the scalar F16 HC up/mix arithmetic independently for each row; C17 host route owns admission and ordinary AR paths remain unchanged.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "// Diagnostic only: fingerprint the two target rows at an exact position.\n",
+      "new": "bool MtpVectorExactPair() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_VECTOR\");\n  return value != nullptr && value[0] == '1' && value[1] == '\\0';\n}\n\n// Diagnostic only: fingerprint the two target rows at an exact position.\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "             std::string* error_msg, bool produce_q8 = false) const;",
+      "new": "             std::string* error_msg, bool produce_q8 = false,\n             bool exact_verify_pair = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                     std::string* error_msg, bool produce_q8) const {\n  const Config& c = config();",
+      "new": "                     std::string* error_msg, bool produce_q8,\n                     bool exact_verify_pair) const {\n  const Config& c = config();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      hc_state_.xn_half, MatrixRows(n_tokens), inject != nullptr,\n      has_inject};",
+      "new": "      hc_state_.xn_half, MatrixRows(n_tokens), inject != nullptr,\n      has_inject, exact_verify_pair};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    HcScalarUpMix(static_cast<const __half*>(m.up.data), s_.lo, xn,\n                  fused_inject ? m.inject.f32() : nullptr, mixed, inject,\n                  stream_, nullptr);",
+      "new": "    for (std::uint32_t row = 0; row < n_tokens; ++row) {\n      HcScalarUpMix(static_cast<const __half*>(m.up.data),\n                    s_.lo + static_cast<std::size_t>(row) * c.hc_low_rank,\n                    xn + static_cast<std::size_t>(row) * c.HcDim(),\n                    fused_inject ? m.inject.f32() : nullptr,\n                    mixed + static_cast<std::size_t>(row) * c.hidden_size,\n                    inject == nullptr ? nullptr :\n                        inject + static_cast<std::size_t>(row) * c.hc_count *\n                                     HcInjectParts(c.hidden_size),\n                    stream_, nullptr);\n    }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               true)) return false;\n    if (!TraceMtpStage(c, s_.mixed, n, start_pos, 2000 + il, true, stream_, error_msg))",
+      "new": "               true, speculative && n == 2 && MtpVectorExactPair())) return false;\n    if (!TraceMtpStage(c, s_.mixed, n, start_pos, 2000 + il, true, stream_, error_msg))"
+    }
+  ]
+}

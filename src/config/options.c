@@ -49,8 +49,12 @@ void lie_model_config_apply(const lie_model_config *config,
     }
     if (profile->kv_cache_ram_set)
         core->prefix_cache_bytes = profile->kv_cache_ram_bytes;
-    if (profile->kv_cache_enabled_set && !profile->kv_cache_enabled)
+    if (profile->kv_live_sessions_set)
+        core->live_session_cache = profile->kv_live_sessions;
+    if (profile->kv_cache_enabled_set && !profile->kv_cache_enabled) {
         core->prefix_cache_bytes = 0;
+        core->live_session_cache = false;
+    }
     if (profile->cache_policy_set) core->cache_policy = profile->cache_policy;
     if (profile->kv_cache_enabled_set && !profile->kv_cache_enabled)
         core->cache_policy.enabled = false;

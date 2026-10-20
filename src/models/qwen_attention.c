@@ -35,7 +35,8 @@ bool lie_qwen_attention_prepare_plan(uint32_t rows,uint32_t stride,
         uint32_t heads,uint32_t kv_heads,uint32_t dim,uint32_t rotary,
         bool prefill,lie_qwen_attention_plan *out) {
     uint64_t all_heads=(uint64_t)heads+kv_heads;
-    if(!out||!dim||dim>256||!rotary||rotary>dim||rotary%2||!heads||!kv_heads||
+    /* heads == 0 is the predictor's packed K/V-only preparation. */
+    if(!out||!dim||dim>256||!rotary||rotary>dim||rotary%2||!kv_heads||
        all_heads>UINT32_MAX||2*all_heads*dim>stride||!span(rows,stride,4))return false;
     lie_qwen_attention_plan p={0};p.noop=rows==0;
     p.heads_per_block=!prefill&&rows<32?1:4;

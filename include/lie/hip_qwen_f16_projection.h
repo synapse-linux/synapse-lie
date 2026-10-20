@@ -19,6 +19,11 @@ typedef struct {
 } lie_qwen_attention_projection_output;
 bool lie_hip_qwen_dense_f16(const void *weights,const void *half_input,float *out,
     size_t rows,size_t m,size_t k,void *stream);
+/* Diagnostic plain-output geometry over original Q8_0 weights/F16 input.
+ * Unsupported valid shapes retain native geometry. false rejects a bad
+ * binding before enqueue; true is enqueue only. No allocation or host drain. */
+bool lie_hip_qwen_dense_f16_output_variant(bool tile128,const void *weights,
+    const void *half_input,float *out,size_t rows,size_t m,size_t k,void *stream);
 bool lie_hip_qwen_unquantized_f16(const void *weights,const void *half_input,float *out,
     size_t rows,size_t m,size_t k,void *stream);
 bool lie_hip_qwen_f16_attention(const void *weights,const void *half_input,
@@ -34,6 +39,17 @@ bool lie_hip_qwen_f16_hc_mix(lie_qwen_f16_projection_kind,const void *up,
 bool lie_hip_qwen_f16_ssm(const void *weights,const void *half_input,
     const float *conv_weights,const float *history,float *qkv,float *convolved,
     uint32_t rows,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void *stream);
+/* Unpromoted same-arithmetic prefill output tile; original entry uses false. */
+bool lie_hip_qwen_f16_ssm_variant(bool tile128,const void *weights,
+    const void *half_input,const float *conv_weights,const float *history,
+    float *qkv,float *convolved,uint32_t rows,uint32_t m,uint32_t k,
+    uint32_t channels,uint32_t taps,void *stream);
+/* Same borrowed spans/stream and enqueue-only status as the original SSM.
+ * The schedule is an opt-in diagnostic; history and convolution are unchanged. */
+bool lie_hip_qwen_f16_ssm_schedule(lie_qwen_ssm_schedule,const void *weights,
+    const void *half_input,const float *conv_weights,const float *history,
+    float *qkv,float *convolved,uint32_t rows,uint32_t m,uint32_t k,
+    uint32_t channels,uint32_t taps,void *stream);
 #ifdef __cplusplus
 }
 #endif

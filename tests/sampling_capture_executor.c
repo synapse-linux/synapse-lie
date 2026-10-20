@@ -16,7 +16,7 @@ lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_err
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-struct lie_model { unsigned context, drafts; bool nonfinite, fail, tools, invalid_outcome; };
+struct lie_model { unsigned context, drafts; bool nonfinite, fail, tools, invalid_outcome, point_mass, custom_prompt; };
 struct lie_sequence {
     lie_model *model;
     unsigned position;
@@ -39,12 +39,16 @@ int lie_backend_is_synthetic(void) { return 1; }
 lie_status lie_backend_open(const char *path, const lie_model_options *o, lie_model **out, lie_error *error) {
     (void)error;
     if (strcmp(path, ":fixture:") && strcmp(path, ":nan:") && strcmp(path, ":failure:") &&
-        strcmp(path, ":tools:") && strcmp(path, ":tools-nan:") && strcmp(path, ":mtp-frontier:")) return LIE_INVALID;
+        strcmp(path, ":tools:") && strcmp(path, ":tools-nan:") &&
+        strcmp(path, ":mtp-frontier:") && strcmp(path, ":pointmass:") &&
+        strcmp(path, ":custom-prompt:")) return LIE_INVALID;
     *out = calloc(1, sizeof(**out)); if (!*out) return LIE_BACKEND_FAILED;
     (*out)->context = o->context_tokens; (*out)->nonfinite = !strcmp(path, ":nan:");
     (*out)->fail = !strcmp(path, ":failure:"); (*out)->tools = !strncmp(path, ":tools", 6);
     (*out)->nonfinite |= !strcmp(path, ":tools-nan:");
-    (*out)->invalid_outcome = !strcmp(path, ":mtp-frontier:"); return LIE_OK;
+    (*out)->invalid_outcome = !strcmp(path, ":mtp-frontier:");
+    (*out)->point_mass = !strcmp(path, ":pointmass:");
+    (*out)->custom_prompt = !strcmp(path, ":custom-prompt:"); return LIE_OK;
 }
 lie_status lie_model_token_text(lie_model *model, int32_t token, char *out,
         size_t capacity, size_t *required, lie_error *error) {
@@ -69,7 +73,12 @@ lie_status lie_model_get_info(lie_model *model, lie_model_info *out, lie_error *
 }
 lie_status lie_model_chat_tokens(lie_model *model, const lie_chat_message *messages, size_t count,
         int32_t *out, size_t capacity, size_t *required, lie_error *error) {
-    (void)model; (void)messages; (void)count; (void)error; *required = 5;
+    (void)error;
+    if (model->custom_prompt && (count != 1 || !messages ||
+        messages[0].bytes != strlen("Copy this passage exactly. One two three.") ||
+        memcmp(messages[0].content, "Copy this passage exactly. One two three.",
+               messages[0].bytes))) return LIE_INVALID;
+    *required = 5;
     if (capacity < *required) return LIE_BUFFER_SMALL;
     const int32_t prompt[] = {0, 3, 3, 8, 9}; memcpy(out, prompt, sizeof(prompt)); return LIE_OK;
 }
@@ -163,7 +172,9 @@ lie_status lie_sequence_decode(lie_sequence *sequence, lie_decode_result *out, l
 }
 lie_status lie_backend_open_mtp(const char *path, const lie_model_options *options, uint32_t width,
     const char *predictor, uint32_t drafts, lie_model **model, lie_error *error) {
-    if (width != 1 || !predictor || strcmp(predictor, ":predictor:") || drafts < 1 || drafts > 7) return LIE_INVALID;
+    if (width != 1 || !predictor ||
+        (strcmp(predictor, ":predictor:") && strcmp(predictor, path)) ||
+        drafts < 1 || drafts > 7) return LIE_INVALID;
     lie_status status = lie_backend_open(path, options, model, error);
     if (status == LIE_OK) (*model)->drafts = drafts;
     return status;
@@ -250,12 +261,28 @@ lie_status lie_sequence_decode_mtp_observed(lie_sequence *sequence, uint32_t lim
     }
     /* A deterministic toy controller only. No model forward, predictor or GPU. */
     if (!sequence->options.temperature) return LIE_INVALID;
-    uint64_t draft_rng = lie_sampling_next_random(&sequence->rng);
+    uint64_t draft_rng = sequence->model->point_mass ? 0 :
+        lie_sampling_next_random(&sequence->rng);
     uint32_t draft_history[8192], draft_generated[17]; unsigned draft_length = sequence->position;
     memcpy(draft_history, sequence->history, draft_length * sizeof(*draft_history));
     memcpy(draft_generated, sequence->generated, sizeof(draft_generated));
     uint32_t qids[7][17]; float qprobabilities[7][17]; lie_sampling_proposal q[7];
-    for (unsigned step = 0; step + 1 < limit; ++step) {
+    const unsigned proposal_limit = sequence->model->point_mass ? 2 : limit;
+    for (unsigned step = 0; step + 1 < proposal_limit; ++step) {
+        if (sequence->model->point_mass) {
+            float prediction[17]; fixture_logits(draft_length, prediction);
+            uint32_t best = 0;
+            for (uint32_t i = 1; i < 17; ++i)
+                if (prediction[i] > prediction[best]) best = i;
+            qids[step][0] = best; qprobabilities[step][0] = 1;
+            lie_sampling_proposal_init(&q[step]);
+            q[step].ids = qids[step]; q[step].probabilities = qprobabilities[step];
+            q[step].capacity = q[step].count = 1;
+            q[step].token = best; q[step].probability = 1;
+            draft_history[draft_length++] = best; ++draft_generated[best];
+            ++out->drafted;
+            continue;
+        }
         uint32_t mapping[17]; float compact[17];
         for (unsigned i = 0; i < 17; ++i) { mapping[i] = (i * 5 + 3) % 17; compact[i] = (float)((i * 11 + draft_length + 7) % 31) * .125f; }
         lie_sampling_penalty penalties[17]; size_t n = fixture_penalties(draft_history, draft_length, draft_generated, penalties, &sequence->options);
@@ -289,7 +316,16 @@ lie_status lie_sequence_decode_mtp_observed(lie_sequence *sequence, uint32_t lim
             .proposal_token = view.token, .proposal_probability = view.probability};
         fixture_observe(&observer, &event, sequence->history, sequence->position, sequence->generated, &sequence->options);
         if (sequence->stop_at_eos && token == 0) { out->stop = 1; break; }
-        if (!accepted) { sequence->pending = true; sequence->pending_token = token; break; }
+        if (!accepted) {
+            if (sequence->model->point_mass) {
+                sequence->history[sequence->position++] = token;
+                ++sequence->generated[token];
+                out->tokens[out->emitted++] = (int32_t)token;
+            } else {
+                sequence->pending = true; sequence->pending_token = token;
+            }
+            break;
+        }
         sequence->history[sequence->position++] = token; ++sequence->generated[token];
         out->tokens[out->emitted++] = (int32_t)token; ++out->accepted;
     }

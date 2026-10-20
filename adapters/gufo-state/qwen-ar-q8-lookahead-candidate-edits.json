@@ -1,0 +1,12 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Selected singleton Q8 input lookahead10 after current R42 repeated AR gain; explicit0/2/10 diagnostic overrides and C17 shape/phase fallback remain",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const int vector_status = grouped_rows\n        ? lie_hip_qwen_q8_vector_row_waves",
+      "new": "    static const std::uint32_t lookahead_steps = [] {\n      const char* p = std::getenv(\"LIE_QWEN_AR_Q8_LOOKAHEAD\");\n      if (!p) return LIE_QWEN_VECTOR_DEFAULT_LOOKAHEAD;\n      if (p && std::strcmp(p, \"2\") == 0) return 2u;\n      if (p && std::strcmp(p, \"10\") == 0) return 10u;\n      return 0u;\n    }();\n    lie_qwen_vector_plan ahead_plan{};\n    const bool lookahead = lookahead_steps &&\n        lie_qwen_vector_lookahead_plan_make(&request, lookahead_steps, &ahead_plan);\n    const int vector_status = lookahead\n        ? lie_hip_qwen_q8_vector_lookahead(w.data, q.data, out, &request, lookahead_steps, stream_)\n        : grouped_rows ? lie_hip_qwen_q8_vector_row_waves"
+    }
+  ]
+}

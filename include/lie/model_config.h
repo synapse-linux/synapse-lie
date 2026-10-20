@@ -37,6 +37,8 @@ typedef struct {
     bool kv_cache_ram_set;
     bool kv_cache_enabled;
     bool kv_cache_enabled_set;
+    bool kv_live_sessions;
+    bool kv_live_sessions_set;
     lie_cache_policy cache_policy;
     bool cache_policy_set;
     uint32_t max_output_tokens;

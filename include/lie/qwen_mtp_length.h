@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "lie/qwen_mtp_policy.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -19,12 +20,43 @@ typedef struct {
 } lie_qwen_mtp_length_state;
 typedef struct {
     uint32_t limit, concurrency;
+    lie_qwen_mtp_policy policy;
     lie_qwen_mtp_length_state state;
+    uint8_t retry_period; /* Runtime C1 vector experiment; default 16. */
+    bool exact_serial_verifier; /* Runtime policy, not part of the snapshot. */
+    bool ds4_cycle_enabled; /* Runtime-only Qwen cycle policy. */
+    bool ds4_seeded;
+    bool ds4_pending_valid;
+    int32_t ds4_pending_parent;
+    uint32_t ds4_pending_position;
+    bool ds4_depth3_engaged;
+    uint8_t ds4_forced_depth; /* 0=auto, 2/3=diagnostic row depth. */
+    uint8_t ds4_first_accept_window;
+    uint32_t ds4_cycles;
+    uint32_t ds4_reject2_streak;
 } lie_qwen_mtp_length;
 
 void lie_qwen_mtp_length_init(lie_qwen_mtp_length *, uint32_t limit,
     uint32_t concurrency);
 void lie_qwen_mtp_length_reset(lie_qwen_mtp_length *);
+/* Diagnostic only. Native C1 vector mode accepts 0..16; other routes keep
+ * their original retry policy. Serialized estimator layout is unchanged. */
+bool lie_qwen_mtp_length_set_retry_period(lie_qwen_mtp_length *, uint32_t tokens);
+void lie_qwen_mtp_length_set_exact_serial(lie_qwen_mtp_length *, bool enabled);
+void lie_qwen_mtp_length_set_ds4_cycle(lie_qwen_mtp_length *, bool enabled);
+void lie_qwen_mtp_length_set_ds4_depth(lie_qwen_mtp_length *, uint8_t depth);
+/* A changed prompt invalidates the pending predictor proposal. Keep the
+ * measured depth window, as DS4 does, but require one ordinary target row. */
+void lie_qwen_mtp_length_invalidate_ds4_draft(lie_qwen_mtp_length *);
+void lie_qwen_mtp_length_set_ds4_pending(lie_qwen_mtp_length *,
+    uint32_t position, int32_t parent);
+bool lie_qwen_mtp_length_get_ds4_pending(const lie_qwen_mtp_length *,
+    uint32_t position, int32_t *parent);
+void lie_qwen_mtp_length_clear_ds4_pending(lie_qwen_mtp_length *);
+/* Tagged runtime state in the existing snapshot header's reserved word. Zero
+ * remains the old format, which starts with an ordinary target cycle. */
+uint32_t lie_qwen_mtp_length_export_ds4_state(const lie_qwen_mtp_length *);
+bool lie_qwen_mtp_length_import_ds4_state(lie_qwen_mtp_length *,uint32_t);
 uint32_t lie_qwen_mtp_length_choose(const lie_qwen_mtp_length *,
     uint32_t budget, uint32_t context);
 float lie_qwen_mtp_length_expected(const lie_qwen_mtp_length *,uint32_t drafts);

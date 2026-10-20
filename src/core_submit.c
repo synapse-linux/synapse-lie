@@ -5,12 +5,36 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* Credits count confirmed tokens, while flow capacity counts records. Leave
+ * the public eight-token default unchanged. The internal experiment permits
+ * one complete burst to be queued while another is reserved; no extra record,
+ * payload allocation, consumer acknowledgement, or terminal rule is added. */
+static uint64_t initial_output_credit(const lie_job *job) {
+  uint64_t tokens = LIE_OUTPUT_SLOTS;
+#if LIE_MTP_CREDIT_WINDOW_CANDIDATE
+  const char *bursts = getenv("LIE_CORE_MTP_CREDIT_BURSTS");
+  if (bursts && strcmp(bursts, "2") == 0 &&
+      job->info.max_decode_output_tokens > 1) {
+    uint64_t two_bursts = (uint64_t)job->info.max_decode_output_tokens * 2;
+    if (two_bursts > tokens) tokens = two_bursts;
+  }
+#else
+  (void)job;
+#endif
+  return tokens;
+}
+
 /* Client-side admission publishes a prepared job to the sole worker owner. */
-int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
-                            const lie_steering_schedule *schedule,lie_job **out) {
+static int submit(lie_core *w, const lie_core_request *request,
+                  const lie_steering_schedule *schedule,
+                  const lie_core_checkpoint_options *checkpoint, lie_job **out) {
   if (!w || !request || !out || *out ||
       request->abi_version != LIE_CORE_REQUEST_ABI ||
       request->struct_bytes != sizeof(*request))
+    return 3;
+  if (checkpoint && (schedule || w->steering_path ||
+      request->kind != LIE_INPUT_TOKENS || request->image_count ||
+      request->cache.text_bytes || request->cache.trailer_bytes || request->cache.flags))
     return 3;
   if(schedule){
     if(!w->steering_path||schedule->abi_version!=LIE_STEERING_SCHEDULE_ABI||
@@ -53,6 +77,8 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
       131072};
   if (!lie_core_input_copy_sized(request, &j->request, &j->request_storage,
                                  &j->request_bytes))
+    goto prepare_failed;
+  if (checkpoint && !lie_core_checkpoint_admit(w, j, checkpoint))
     goto prepare_failed;
   if (!lie_penalty_options_resolve(&policy.penalties, &request->generation.penalties,
                                    &j->request.generation.penalties)) goto prepare_failed;
@@ -137,7 +163,7 @@ int lie_core_submit_steering(lie_core *w, const lie_core_request *request,
               !request->generation.logit_bias_count
           ? w->info.mtp.max_output_tokens
           : 1;
-  (void)lie_flow_request(j->flow, LIE_OUTPUT_SLOTS);
+  (void)lie_flow_request(j->flow, initial_output_credit(j));
   pthread_mutex_lock(&w->gate);
   --w->preparing;
   size_t index = 0;
@@ -177,6 +203,14 @@ prepare_failed:
   --w->preparing;
   pthread_mutex_unlock(&w->gate);
   return 3;
+}
+int lie_core_submit_steering(lie_core *w,const lie_core_request *r,
+                            const lie_steering_schedule *schedule,lie_job **out){
+    return submit(w,r,schedule,NULL,out);
+}
+int lie_core_submit_checkpoint(lie_core *w,const lie_core_request *r,
+                              const lie_core_checkpoint_options *o,lie_job **out){
+    return o ? submit(w,r,NULL,o,out) : 3;
 }
 int lie_core_submit(lie_core *w,const lie_core_request *r,lie_job **out){
     return lie_core_submit_steering(w,r,NULL,out);

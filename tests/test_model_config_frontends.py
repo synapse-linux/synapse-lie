@@ -114,7 +114,7 @@ def main(bench, server):
             "version: 1\nid: demo\nmodel:\n  path: model.gguf\n"
             "  context: 4096\nprefill:\n  chunk_tokens: 1024\n"
             "  capacity_tokens: 2048\nserving:\n  max_active: 2\n"
-            "kv_cache:\n  ram_mb: 8\ngeneration:\n"
+            "kv_cache:\n  live_sessions: true\n  ram_mb: 8\ngeneration:\n"
             "  max_output_tokens: 64\n  thinking: off\n",
             encoding="utf-8")
         common = ["--config-dir", str(root), "--profile", "demo", "--config-check"]
@@ -124,6 +124,7 @@ def main(bench, server):
         assert initial_bench["model_path"] == str(root / "model.gguf")
         assert initial_bench["context"] == 4096
         assert initial_bench["prefill_capacity_tokens"] == 2048
+        assert initial_bench["live_session_cache"] is True
 
         # YAML and both CLIs must preserve the zero thresholds already accepted
         # by the core, including disabled alignment and continued capture.
@@ -210,6 +211,13 @@ def main(bench, server):
             from_server = resolved(server, disabled)
             assert from_bench == from_server
             assert from_server["prefix_cache_bytes"] == 0
+            assert from_server["live_session_cache"] is True
+
+        disabled_live = [*common, "--kv-live-session-cache", "off"]
+        from_bench = resolved(bench, ["--suite", "core", *disabled_live])
+        from_server = resolved(server, disabled_live)
+        assert from_bench == from_server
+        assert from_server["live_session_cache"] is False
 
         override = str(root / "override.gguf")
         next_bench = resolved(bench, ["--suite", "core", *common,

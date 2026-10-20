@@ -60,8 +60,40 @@ template <class Original, class Owned> void compare(Original old, Owned now) {
                 "memset mismatch");
     ++comparisons;
 }
+static void topk_rows_policy() {
+    lie_qwen_token_shape s{};
+    s.experts = 512; s.used = 10; s.stride = 513;
+    require(!lie_qwen_router_topk_rows_candidate(nullptr, 8, false), "null top-k shape");
+    for (uint32_t rows : {0u, 1u, 2u, 3u, 4u, 5u, 6u, 7u, 8u, 9u, UINT32_MAX}) {
+        s.rows = rows;
+        for (uint32_t capacity : {0u, 1u, 2u, 7u, 8u, 2048u})
+            for (bool prefill : {false, true})
+                require(lie_qwen_router_topk_rows_candidate(&s, capacity, prefill) ==
+                            (!prefill && rows >= 2 && rows <= 8 && rows <= capacity),
+                        "top-k row/capacity/phase boundary");
+    }
+    s.rows = 8;
+    for (uint32_t experts : {0u, 511u, 512u, 513u, 1024u, UINT32_MAX}) {
+        s.experts = experts;
+        require(lie_qwen_router_topk_rows_candidate(&s, 8, false) == (experts == 512),
+                "top-k expert envelope");
+    }
+    s.experts = 512;
+    for (uint32_t used : {0u, 1u, 7u, 8u, 9u, 10u, 11u, 32u, UINT32_MAX}) {
+        s.used = used;
+        require(lie_qwen_router_topk_rows_candidate(&s, 8, false) == (used == 10),
+                "top-k selected-expert envelope");
+    }
+    s.used = 10;
+    for (uint32_t stride : {0u, 511u, 512u, 513u, 514u, UINT32_MAX}) {
+        s.stride = stride;
+        require(lie_qwen_router_topk_rows_candidate(&s, 8, false) == (stride == 513),
+                "top-k shared-gate stride envelope");
+    }
+}
 int main() {
     try {
+        topk_rows_policy();
         auto *a = reinterpret_cast<float *>(0x1000);
         auto *b = reinterpret_cast<float *>(0x2000);
         auto *c = reinterpret_cast<float *>(0x3000);
@@ -149,16 +181,32 @@ int main() {
                                                                      dim, nullptr);
                                 });
                     }
-            for (uint32_t width : {1u, 256u, 2560u, 10240u}) {
-                compare(
-                    [&] { ref::MtpHidden(a, b, ids, out, rows, width, nullptr); },
-                    [&] { return lie_hip_qwen_mtp_hidden(a, b, ids, out, rows, width, nullptr); });
-                for (uint32_t streams : {1u, 4u})
-                    compare([&] { ref::MtpAddEmbedding(a, out, rows, width, streams, nullptr); },
-                            [&] {
-                                return lie_hip_qwen_mtp_embed(a, out, rows, width, streams,
-                                                              nullptr);
-                            });
+            for (uint32_t width : {1u, 3u, 4u, 255u, 256u, 1025u, 2560u, 10240u}) {
+                // One misaligned view is enough to require the scalar fallback.
+                for (uint32_t misaligned : {0u, 1u, 2u, 3u}) {
+                    auto *base = reinterpret_cast<float *>(uintptr_t(a) + (misaligned == 1 ? 4 : 0));
+                    auto *alt = reinterpret_cast<float *>(uintptr_t(b) + (misaligned == 2 ? 4 : 0));
+                    auto *dst = reinterpret_cast<float *>(uintptr_t(out) + (misaligned == 3 ? 4 : 0));
+                    compare([&] { ref::MtpHidden(base, alt, ids, dst, rows, width, nullptr); },
+                            [&] { return lie_hip_qwen_mtp_hidden(base, alt, ids, dst,
+                                                                 rows, width, nullptr); });
+                    for (uint32_t streams : {1u, 3u, 4u, 8u})
+                        compare([&] { ref::MtpAddEmbedding(base, dst, rows, width, streams, nullptr); },
+                                [&] { return lie_hip_qwen_mtp_embed(base, dst, rows,
+                                                                    width, streams, nullptr); });
+                }
+            }
+            if (rows <= 7) {
+                ref::GreedyPenaltyRows penalties{};
+                penalties.penalties = reinterpret_cast<const lie_sampling_penalty *>(c);
+                for (uint32_t i = 0; i <= rows; ++i) penalties.offsets[i] = i * 3;
+                auto *partial = reinterpret_cast<ref::PenaltyArgmaxCandidate *>(b);
+                auto *chosen = reinterpret_cast<ref::ArgmaxCandidate *>(out);
+                compare([&] { ref::PenalizedArgmax(a, penalties, 1.1f, 0.2f, -0.3f,
+                                                  partial, chosen, rows, 248320, nullptr); },
+                        [&] { return lie_hip_penalized_argmax(a, penalties, 1.1f, 0.2f, -0.3f,
+                                    partial, reinterpret_cast<lie_gpu_argmax_candidate *>(out),
+                                    rows, 248320, nullptr); });
             }
             for (uint32_t vocab : {1u, 63u, 64u, 1023u, 1024u, 1025u, 248320u, UINT32_C(1048576)}) {
                 auto *candidate = reinterpret_cast<ref::ArgmaxCandidate *>(b);
@@ -233,6 +281,30 @@ int main() {
         require(!lie_hip_topk_candidates(a, counts, reinterpret_cast<uint32_t *>(ids), nullptr, 64,
                                          nullptr),
                 "null score binding accepted");
+        ref::GreedyPenaltyRows penalties{};
+        lie_gpu_argmax_plan penalty_plan;
+        require(lie_gpu_penalty_argmax_plan_make(7, 248320, &penalty_plan) &&
+                    penalty_plan.scratch_bytes == 7 * LIE_GPU_ARGMAX_PARTS *
+                                                  sizeof(lie_gpu_penalty_argmax_candidate),
+                "FP64 penalty scratch geometry");
+        require(!lie_gpu_penalty_argmax_plan_make(8, 248320, &penalty_plan),
+                "penalty offsets overrun accepted");
+        auto *partial = reinterpret_cast<lie_gpu_penalty_argmax_candidate *>(b);
+        auto *chosen = reinterpret_cast<lie_gpu_argmax_candidate *>(out);
+        ref::reset();
+        penalties.offsets[1] = 2;
+        require(!lie_hip_penalized_argmax(a, penalties, 1, 0, 0, partial, chosen, 1,
+                                          248320, nullptr), "null penalty history accepted");
+        penalties.penalties = reinterpret_cast<const lie_sampling_penalty *>(c);
+        penalties.offsets[2] = 1;
+        require(!lie_hip_penalized_argmax(a, penalties, 1, 0, 0, partial, chosen, 2,
+                                          248320, nullptr), "unordered penalty offsets accepted");
+        require(!lie_hip_penalized_argmax(a, {}, 0, 0, 0, partial, chosen, 1,
+                                          248320, nullptr), "invalid repeat accepted");
+        require(ref::launches.empty(), "invalid binding launched device work");
+        s.rows = 1; s.width = UINT32_MAX; s.streams = 4;
+        require(!lie_qwen_token_plan_make(LIE_QWEN_TOKEN_MTP_EMBED_VEC4, &s, &p),
+                "MTP stream extent overflow accepted");
         std::cout << "Original token/selection actual-dispatch comparisons: " << comparisons
                   << "; no GPU execution.\n";
         return 0;

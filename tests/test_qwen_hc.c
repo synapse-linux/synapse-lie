@@ -45,6 +45,39 @@ int main(void) {
     s=(lie_qwen_hc_shape){1,128,9,0,0,0,0,false};
     CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_SCALAR,&s,&p));
     CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_MIX_F16_FALLBACK,&s,&p));
+    /* Diagnostic has an explicit prefill envelope; refusal cannot publish a plan. */
+    const uint32_t wave_rows[]={16,17,31,32,95,96,1024,2048,8192};
+    for(size_t i=0;i<sizeof(wave_rows)/sizeof(*wave_rows);++i) {
+        s=(lie_qwen_hc_shape){wave_rows[i],2560,4,3,0,0,0,false};
+        CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE,&s,&p));
+        CHECK(p.route==LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE&&p.threads==256&&
+              p.grid_x==wave_rows[i]&&p.grid_y==1&&p.elements==(size_t)wave_rows[i]*10240);
+    }
+    for(unsigned bad=0;bad<7;++bad) {
+        s=(lie_qwen_hc_shape){2048,2560,4,3,0,0,0,false};
+        if(bad==0)s.rows=0;
+        if(bad==1)s.rows=15;
+        if(bad==2)s.rows=8193;
+        if(bad==3)s.hidden=1280;
+        if(bad==4)s.streams=3;
+        if(bad==5)s.inject_parts=0;
+        if(bad==6)s.decode=true;
+        memset(&p,0xa5,sizeof(p));original=p;
+        CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE,&s,&p));
+        CHECK(!memcmp(&p,&original,sizeof(p)));
+    }
+    /* Automatic prefill selection never expands to decode, tails or large batches. */
+    const uint32_t auto_rows[]={16,1024,2047,2048,2049,4096,8192,8193};
+    for(size_t i=0;i<sizeof(auto_rows)/sizeof(*auto_rows);++i)
+        for(unsigned decode=0;decode<2;++decode) {
+            s=(lie_qwen_hc_shape){auto_rows[i],2560,4,10,0,0,0,decode!=0};
+            CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32_HALF_AUTO,&s,&p));
+            CHECK(p.route==(!decode&&auto_rows[i]==2048
+                ?LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE:LIE_QWEN_HC_COMBINE_F32_HALF));
+            CHECK(p.grid_x==auto_rows[i]&&p.threads==256&&p.grid_y==1);
+            CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32_HALF,&s,&p));
+            CHECK(p.route==LIE_QWEN_HC_COMBINE_F32_HALF);
+        }
     float a[4]={0};lie_qwen_hc_state h=LIE_QWEN_HC_STATE_INITIALIZER;
     CHECK(h.inject_parts==1&&!h.xn_half&&!h.moe_pending);
     for(int steering=0;steering<=1;++steering)

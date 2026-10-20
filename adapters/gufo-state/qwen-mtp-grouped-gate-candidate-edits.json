@@ -1,0 +1,36 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in exact-pair target IQ2 gate/up grouping only, based on r99 attribution and r101 fixed-operand parity; single-row Q2 down and all existing state/acceptance routes preserved. No performance admission yet.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::Moe(const DeviceLayer& l, const float* x, float* out,\n                   std::uint32_t n_tokens, std::string* error_msg,\n                   bool last_only) const {\n",
+      "new": "bool Executor::MoePrepare(const DeviceLayer& l, const float* x,\n                          std::uint32_t n_tokens, std::string* error_msg) const {\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (last_only && l.ffn_gate_exps.type == GgmlType::kQ8_0 &&",
+      "new": "  return true;\n}\n\nbool Executor::Moe(const DeviceLayer& l, const float* x, float* out,\n                   std::uint32_t n_tokens, std::string* error_msg,\n                   bool last_only) const {\n  const Config& c = config();\n  if (!MoePrepare(l, x, n_tokens, error_msg)) return false;\n  if (last_only && l.ffn_gate_exps.type == GgmlType::kQ8_0 &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg) const {",
+      "new": "// The exact verifier shares only the bit-qualified IQ2 gate/up stage.\n// Router, shared expert, fixed four-row Q2 down and epilogue retain their\n// single-row launch shapes and arithmetic. Scratch publication remains ordered\n// on the executor stream; every return and exception restores its row view.\nbool Executor::MoeExactGroupedGate(const DeviceLayer& l,\n                                  std::uint32_t rows,\n                                  std::string* error_msg) const {\n  const auto base = s_;\n  try {\n    for (std::uint32_t row = 0; row < rows; ++row) {\n      UseScratch(RowScratch(base, row));\n      if (!MoePrepare(l, s_.mixed, 1, error_msg)) {\n        UseScratch(base);\n        return false;\n      }\n    }\n    UseScratch(base);\n    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, s_.mixed, s_.ids,\n                       s_.gate_e, rows, config().num_experts_used, error_msg))\n      return false;\n    for (std::uint32_t row = 0; row < rows; ++row) {\n      UseScratch(RowScratch(base, row));\n      if (!MoeExperts(l, s_.mixed, s_.block_out, 1, error_msg, true)) {\n        UseScratch(base);\n        return false;\n      }\n    }\n    UseScratch(base);\n    return true;\n  } catch (...) {\n    UseScratch(base);\n    throw;\n  }\n}\n\nbool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg, bool gated_ready) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,\n                      n_tokens, used, error_msg)) {",
+      "new": "    if (!gated_ready &&\n        !GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,\n                      n_tokens, used, error_msg)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {\n      // Keep the verifier's two output rows",
+      "new": "    const char* grouped_gate = std::getenv(\"LIE_QWEN_MTP_GROUPED_GATE\");\n    const bool exact_grouped_gate = speculative && n >= 2 && n <= 3 &&\n        MtpVectorExactPair() && grouped_gate && std::strcmp(grouped_gate, \"1\") == 0 &&\n        !prefill_phase && c.hidden_size == 2560 && c.expert_ff == 640 &&\n        c.num_experts_used == 10 &&\n        l.ffn_gate_exps.type == GgmlType::kIQ2_XXS &&\n        l.ffn_up_exps.type == GgmlType::kIQ2_XXS &&\n        l.ffn_down_exps.type == GgmlType::kQ2_K;\n    if (exact_grouped_gate) {\n      if (!MoeExactGroupedGate(l, n, error_msg)) return false;\n    } else if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {\n      // Keep the verifier's two output rows"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  /// Runs routed experts after the router and shared expert are ready.\n  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg) const;",
+      "new": "  bool MoePrepare(const DeviceLayer& l, const float* x,\n                  std::uint32_t n_tokens, std::string* error_msg) const;\n  bool MoeExactGroupedGate(const DeviceLayer& l, std::uint32_t rows,\n                           std::string* error_msg) const;\n  /// Runs routed experts after the router and shared expert are ready.\n  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg,\n                  bool gated_ready = false) const;"
+    }
+  ]
+}

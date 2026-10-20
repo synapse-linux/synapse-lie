@@ -43,3 +43,44 @@ bool lie_qwen_f16_projection_plan_make(lie_qwen_f16_projection_kind kind,
     p.grid_y=(uint32_t)(m/bm+(m%bm!=0));
     *out=p;return true;
 }
+bool lie_qwen_f16_ssm_variant_plan_make(bool tile128,size_t n,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if(!out||!lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_SSM,n,m,k,&p))
+        return false;
+    if(tile128){p.route=LIE_QWEN_F16_CONV_TILE128;p.grid_y=(uint32_t)(m/128);}
+    *out=p;return true;
+}
+
+bool lie_qwen_f16_output_variant_plan_make(bool tile128,size_t n,size_t m,
+    size_t k,lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if(!out||!lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_DENSE_Q8,n,m,k,&p))
+        return false;
+    if(tile128&&n>=1024&&m==2560&&k==6144){
+        p.route=LIE_QWEN_F16_OUTPUT_TILE128;p.grid_y=20;
+    }
+    *out=p;return true;
+}
+
+bool lie_qwen_f16_ssm_schedule_plan_make(lie_qwen_ssm_schedule schedule,
+    size_t n,size_t m,size_t k,lie_qwen_f16_projection_plan *out) {
+    if(schedule!=LIE_QWEN_SSM_ORIGINAL&&schedule!=LIE_QWEN_SSM_RETILE&&
+       schedule!=LIE_QWEN_SSM_COMPACT&&schedule!=LIE_QWEN_SSM_ASPECT&&
+       schedule!=LIE_QWEN_SSM_SLIDING)return false;
+    lie_qwen_f16_projection_plan p;
+    if(!out||!lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_SSM,n,m,k,&p))
+        return false;
+    if(schedule==LIE_QWEN_SSM_SLIDING){
+        p.route=LIE_QWEN_F16_CONV_SLIDING;
+    }else if(schedule==LIE_QWEN_SSM_ASPECT){
+        p.route=LIE_QWEN_F16_CONV_ASPECT;
+        p.grid_x=(uint32_t)(n/256+(n%256!=0));
+        p.grid_y=(uint32_t)(m/128);
+    }else if(schedule!=LIE_QWEN_SSM_ORIGINAL){
+        p.route=schedule==LIE_QWEN_SSM_RETILE?LIE_QWEN_F16_CONV_TILE64:
+            LIE_QWEN_F16_CONV_TILE64_COMPACT;
+        p.grid_x=(uint32_t)(n/64+(n%64!=0));
+    }
+    *out=p;return true;
+}

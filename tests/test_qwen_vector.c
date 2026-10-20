@@ -51,5 +51,128 @@ int main(void) {
     CHECK(!lie_qwen_vector_plan_make(2,INT_MAX,32,false,&p));
     CHECK(!lie_qwen_vector_plan_make(1,65,SIZE_MAX,false,&p));
     CHECK(!lie_qwen_vector_plan_make(1,INT_MAX,64,false,&p)); /* Signed weight block index. */
+    /* Pinned cache-profile witnesses. Cross the32/48 boundary, group grid,
+     * ragged output rows and unsupported shape; legacy admission stays intact. */
+    const size_t shapes[][2]={{1024,2560},{1025,2560},{2560,2560},{10240,2560},{10240,320}};
+    for(size_t s=0;s<sizeof(shapes)/sizeof(shapes[0]);++s){
+      const size_t m=shapes[s][0],k=shapes[s][1];
+      for(size_t n=64;n<=8192;n*=2){
+        CHECK(lie_qwen_vector_cache_plan_make(n,m,k,false,&p));
+        CHECK(p.route==LIE_QWEN_VECTOR_MATRIX_GROUPED&&p.grid_y==n/32&&
+          p.grid_x==(m+15)/16&&p.specialization==2&&p.threads==256&&!p.ragged&&!p.gated);
+        CHECK(!lie_qwen_vector_plan_make(n,m,k,false,&p));
+        CHECK(!lie_qwen_vector_cache_plan_make(n,m,k,true,&p));
+      }
+      for(size_t n=9;n<=32;++n){
+        CHECK(lie_qwen_vector_cache_plan_make(n,m,k,false,&p));
+        CHECK(p.route==LIE_QWEN_VECTOR_MATRIX&&p.grid_y==1&&p.specialization==(n+15)/16&&p.ragged==(n%16!=0));
+      }
+      memset(&p,0xa5,sizeof(p));original=p;
+      CHECK(!lie_qwen_vector_cache_plan_make(65,m,k,false,&p)&&!memcmp(&p,&original,sizeof(p)));
+    }
+    CHECK(!lie_qwen_vector_cache_plan_make(64,1023,2560,false,&p));
+    CHECK(!lie_qwen_vector_cache_plan_make(64,10239,320,false,&p));
+    CHECK(!lie_qwen_vector_cache_plan_make(33,1024,2560,false,&p));
+    CHECK(!lie_qwen_vector_cache_plan_make(64,INT_MAX,2560,false,&p));
+    CHECK(!lie_qwen_vector_cache_plan_make(SIZE_MAX,1024,2560,false,&p));
+    /* Selected native leaves retain the legacy profile and exact geometry. */
+    for(size_t n=1;n<=8;++n)for(unsigned gate=0;gate<2;++gate){
+      CHECK(lie_qwen_vector_native_plan_make(n,4,10240,gate!=0,&p));
+      CHECK(p.route==(n>1?LIE_QWEN_VECTOR_SCATTER:gate?LIE_QWEN_VECTOR_SINGLE:LIE_QWEN_VECTOR_AHEAD));
+      CHECK(p.threads==32&&p.grid_x==4&&p.grid_y==1&&p.gated==(gate!=0));
+      CHECK(lie_qwen_vector_plan_make(n,4,10240,gate!=0,&p)&&p.route==LIE_QWEN_VECTOR_SINGLE);
+      CHECK(lie_qwen_vector_cache_plan_make(n,4,10240,gate!=0,&p)&&p.route==LIE_QWEN_VECTOR_SINGLE);
+      CHECK(lie_qwen_vector_native_plan_make(n,320,10240,false,&p)&&p.route==LIE_QWEN_VECTOR_HC);
+    }
+    CHECK(lie_qwen_vector_native_plan_make(1,64,5120,false,&p)&&p.route==LIE_QWEN_VECTOR_AHEAD);
+    CHECK(lie_qwen_vector_native_plan_make(1,65,5120,false,&p)&&p.route==LIE_QWEN_VECTOR_SINGLE);
+    CHECK(lie_qwen_vector_native_plan_make(1,4,10208,false,&p)&&p.route==LIE_QWEN_VECTOR_SINGLE);
+    memset(&p,0xa5,sizeof(p));original=p;
+    CHECK(!lie_qwen_vector_native_plan_make(9,4,10240,true,&p)&&!memcmp(&p,&original,sizeof(p)));
+    CHECK(!lie_qwen_vector_native_plan_make(1,INT_MAX,10240,false,&p)&&!memcmp(&p,&original,sizeof(p)));
+    /* Diagnostic row-wave policy must not leak into prefill or MTP. */
+    for(uint32_t m=13312;m<=16384;m+=3072)for(uint32_t waves=4;waves<=8;waves*=2){
+      lie_qwen_dense_request r={LIE_GGUF_Q8_0,2560,m,1,false,0};
+      CHECK(lie_qwen_vector_row_waves_plan_make(&r,waves,&p));
+      CHECK(p.route==LIE_QWEN_VECTOR_ROW_WAVES&&p.specialization==waves&&
+        p.grid_x==m/waves&&p.threads==32*waves&&p.grid_y==1&&!p.gated&&!p.ragged);
+      CHECK(lie_qwen_vector_native_plan_make(1,m,2560,false,&p)&&
+        p.route==LIE_QWEN_VECTOR_SINGLE&&p.threads==32&&p.grid_x==m);
+      memset(&p,0xa5,sizeof(p));original=p;
+      r.prefill=true;
+      CHECK(!lie_qwen_vector_row_waves_plan_make(&r,waves,&p)&&!memcmp(&p,&original,sizeof(p)));
+      r.prefill=false;r.rows=2;CHECK(!lie_qwen_vector_row_waves_plan_make(&r,waves,&p));
+      r.rows=1;r.storage_type=LIE_GGUF_F16;CHECK(!lie_qwen_vector_row_waves_plan_make(&r,waves,&p));
+      r.storage_type=LIE_GGUF_Q8_0;r.k=2592;CHECK(!lie_qwen_vector_row_waves_plan_make(&r,waves,&p));
+      r.k=2560;
+      for(uint32_t tail=1;tail<=3;++tail){r.m=m-tail;CHECK(!lie_qwen_vector_row_waves_plan_make(&r,waves,&p));
+        lie_qwen_vector_plan fallback;CHECK(lie_qwen_vector_native_plan_make(1,r.m,r.k,false,&fallback)&&fallback.route==LIE_QWEN_VECTOR_SINGLE);}
+      r.m=m;
+      for(uint32_t bad=0;bad<17;++bad)if(bad!=4&&bad!=8)CHECK(!lie_qwen_vector_row_waves_plan_make(&r,bad,&p));
+      r.m=248320;CHECK(!lie_qwen_vector_row_waves_plan_make(&r,waves,&p));
+      CHECK(!lie_qwen_vector_row_waves_plan_make(NULL,waves,&p)&&!memcmp(&p,&original,sizeof(p)));
+      CHECK(!lie_qwen_vector_row_waves_plan_make(&r,waves,NULL));
+    }
+    CHECK(LIE_QWEN_VECTOR_DEFAULT_LOOKAHEAD == 10u);
+    /* Lookahead must change load scheduling only inside singleton AR. */
+    for(uint32_t m=13312;m<=16384;m+=3072)for(uint32_t steps=2;steps<=10;steps+=8){
+      lie_qwen_dense_request r={LIE_GGUF_Q8_0,2560,m,1,false,0};
+      CHECK(lie_qwen_vector_lookahead_plan_make(&r,steps,&p));
+      CHECK(p.route==LIE_QWEN_VECTOR_LOOKAHEAD&&p.specialization==steps&&
+        p.grid_x==m&&p.threads==32&&p.grid_y==1&&!p.gated&&!p.ragged);
+      memset(&p,0xa5,sizeof(p));original=p;
+      r.prefill=true;CHECK(!lie_qwen_vector_lookahead_plan_make(&r,steps,&p));
+      r.prefill=false;r.rows=2;CHECK(!lie_qwen_vector_lookahead_plan_make(&r,steps,&p));
+      r.rows=1;r.storage_type=LIE_GGUF_F16;CHECK(!lie_qwen_vector_lookahead_plan_make(&r,steps,&p));
+      r.storage_type=LIE_GGUF_Q8_0;r.k=2592;CHECK(!lie_qwen_vector_lookahead_plan_make(&r,steps,&p));
+      r.k=2560;
+      for(uint32_t tail=1;tail<=3;++tail){r.m=m-tail;CHECK(!lie_qwen_vector_lookahead_plan_make(&r,steps,&p));
+        lie_qwen_vector_plan fallback;CHECK(lie_qwen_vector_native_plan_make(1,r.m,r.k,false,&fallback)&&fallback.route==LIE_QWEN_VECTOR_SINGLE);}
+      r.m=m;
+      for(uint32_t bad=0;bad<21;++bad)if(bad!=2&&bad!=10)CHECK(!lie_qwen_vector_lookahead_plan_make(&r,bad,&p));
+      r.m=248320;CHECK(!lie_qwen_vector_lookahead_plan_make(&r,steps,&p));
+      CHECK(!lie_qwen_vector_lookahead_plan_make(NULL,steps,&p)&&!memcmp(&p,&original,sizeof(p)));
+      CHECK(!lie_qwen_vector_lookahead_plan_make(&r,steps,NULL));
+    }
+    /* Cooperative input and global control share exactly the8-wave envelope. */
+    for(uint32_t m=13312;m<=16384;m+=3072)for(unsigned shared=0;shared<2;++shared){
+      lie_qwen_dense_request r={LIE_GGUF_Q8_0,2560,m,1,false,0};
+      CHECK(lie_qwen_vector_shared_input_plan_make(&r,shared,&p));
+      CHECK(p.route==(shared?LIE_QWEN_VECTOR_SHARED_INPUT:LIE_QWEN_VECTOR_ROW_WAVES)&&
+            p.specialization==8&&p.grid_x==m/8&&p.threads==256&&p.grid_y==1&&
+            p.input_stride==80&&!p.gated&&!p.ragged);
+      memset(&p,0xa5,sizeof(p));original=p;
+      r.prefill=true;CHECK(!lie_qwen_vector_shared_input_plan_make(&r,shared,&p));
+      r.prefill=false;r.rows=2;CHECK(!lie_qwen_vector_shared_input_plan_make(&r,shared,&p));
+      r.rows=1;r.storage_type=LIE_GGUF_F16;CHECK(!lie_qwen_vector_shared_input_plan_make(&r,shared,&p));
+      r.storage_type=LIE_GGUF_Q8_0;r.k=2592;CHECK(!lie_qwen_vector_shared_input_plan_make(&r,shared,&p));
+      r.k=2560;r.m=m-1;CHECK(!lie_qwen_vector_shared_input_plan_make(&r,shared,&p));
+      r.m=248320;CHECK(!lie_qwen_vector_shared_input_plan_make(&r,shared,&p));
+      CHECK(!lie_qwen_vector_shared_input_plan_make(NULL,shared,&p));
+      CHECK(!lie_qwen_vector_shared_input_plan_make(&r,shared,NULL));
+      CHECK(!memcmp(&p,&original,sizeof(p)));
+    }
+    /* Independent output rows share registers, never a multi-input regime. */
+    for(uint32_t m=13312;m<=16384;m+=3072)for(uint32_t rows=2;rows<=4;rows*=2){
+      lie_qwen_dense_request r={LIE_GGUF_Q8_0,2560,m,1,false,0};
+      CHECK(lie_qwen_vector_register_rows_plan_make(&r,rows,&p));
+      CHECK(p.route==LIE_QWEN_VECTOR_REGISTER_ROWS&&p.specialization==rows&&
+        p.grid_x==m/rows&&p.threads==32&&p.grid_y==1&&p.input_stride==80&&
+        !p.gated&&!p.ragged);
+      memset(&p,0xa5,sizeof(p));original=p;
+      r.prefill=true;CHECK(!lie_qwen_vector_register_rows_plan_make(&r,rows,&p));
+      r.prefill=false;r.rows=2;CHECK(!lie_qwen_vector_register_rows_plan_make(&r,rows,&p));
+      r.rows=1;r.storage_type=LIE_GGUF_F16;CHECK(!lie_qwen_vector_register_rows_plan_make(&r,rows,&p));
+      r.storage_type=LIE_GGUF_Q8_0;r.k=2592;CHECK(!lie_qwen_vector_register_rows_plan_make(&r,rows,&p));
+      r.k=2560;
+      for(uint32_t tail=1;tail<=4;++tail){r.m=m-tail;CHECK(!lie_qwen_vector_register_rows_plan_make(&r,rows,&p));}
+      r.m=m;
+      for(uint32_t bad=0;bad<=16;++bad)if(bad!=2&&bad!=4)CHECK(!lie_qwen_vector_register_rows_plan_make(&r,bad,&p));
+      r.m=248320;CHECK(!lie_qwen_vector_register_rows_plan_make(&r,rows,&p));
+      CHECK(!lie_qwen_vector_register_rows_plan_make(NULL,rows,&p));
+      CHECK(!lie_qwen_vector_register_rows_plan_make(&r,rows,NULL));
+      CHECK(!memcmp(&p,&original,sizeof(p)));
+      CHECK(lie_qwen_vector_native_plan_make(1,m,2560,false,&p)&&p.route==LIE_QWEN_VECTOR_SINGLE&&p.grid_x==m);
+    }
     puts("Qwen vector policy passed");return 0;
 }

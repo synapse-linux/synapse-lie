@@ -64,6 +64,10 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,uint64_t
     id->bytes[13]=(unsigned char)m->vision;*domain=m->domain;return LIE_OK;
 }
 lie_status lie_backend_open(const char *p,const lie_model_options *o,lie_model **m,lie_error *e) {
+    /* The public CLI now admits an embedded predictor with --mtp. The wide
+     * fixture names that embedded model; its predictor still selects cap12
+     * in lie_backend_open_mtp, while its target uses normal fixture tokens. */
+    if(!strcmp(p,":wide-fixture:"))p=":fixture:";
     if(!strcmp(p,":load-failure:")){snprintf(e->message,sizeof(e->message),"synthetic model allocation failure");return LIE_BACKEND_FAILED;}
     (void)e; *m=calloc(1,sizeof(**m)); if (!*m) return LIE_BACKEND_FAILED;
     (*m)->context=o->context_tokens;(*m)->width=1;(*m)->chunk=o->prefill_chunk_tokens;(*m)->domain=atomic_fetch_add(&domain_counter,1);

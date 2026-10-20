@@ -1,0 +1,213 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "donor_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "scope": "Opt-in exact Q8 proposal-head subset with C17 request-local vocabulary ownership, original Gufo isolated/mixed-batch projection, full target verification unchanged, C17 GPU allocation/retirement, restored-history rebuild and shape-plan invalidation. C17-selected models borrow the special-token predicate through ModelOptions; standalone provider callers retain their native tokenizer fallback.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_attention.h\"",
+      "new": "#include \"lie/qwen_attention.h\"\n#include \"lie/qwen_mtp_vocab.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool LazyMtpPrefill() { return true; }",
+      "new": "bool LazyMtpPrefill() { return true; }\n\n// Automatic for qualified Q8 proposal heads; 0 is an internal diagnostic control.\nbool LieDraftSubsetEnabled() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DRAFT_SUBSET\");\n  return !value || std::strcmp(value, \"1\") == 0;\n}\nlie_qwen_mtp_vocab_device LieDraftTablePlan(const DeviceTensor& head) {\n  lie_qwen_mtp_vocab_device plan{};\n  if (LieDraftSubsetEnabled() && head.rows > LIE_QWEN_MTP_DRAFT_PREFIX)\n    (void)lie_qwen_mtp_vocab_device_plan(static_cast<std::uint32_t>(head.type),\n        head.cols, LIE_QWEN_MTP_DRAFT_TABLE, &plan);\n  return plan;\n}",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    std::uint32_t position{0};\n  };",
+      "new": "    std::uint32_t position{0};\n    std::uint8_t* draft_rows{nullptr};\n    std::int32_t* draft_ids{nullptr};\n    std::uint64_t draft_epoch{0};\n  };",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  struct MtpOutput {\n",
+      "new": "  struct MtpOutput {\n    bool draft_subset{false};\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  /// Leading kept trunk rows, for independent predictor qualification.",
+      "new": "  bool LieHasDraftVocab(const Session& session) const noexcept;\n  bool LieUpdateDraftVocab(Session& session, std::span<const std::int32_t> ids,\n      std::uint32_t first, std::uint64_t epoch, std::string* error) const;\n  /// Leading kept trunk rows, for independent predictor qualification.",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool MtpHead(const DeviceMixer& head, const float* res, bool token,\n",
+      "new": "  DeviceTensor DraftPrefix() const noexcept;\n  DeviceTensor DraftTable(const Session&) const noexcept;\n  bool UseDraftSubset(const Session&, bool requested) const noexcept;\n  bool DraftLogits(const Session&, const float*, float*, std::string*) const;\n  bool MtpHead(const DeviceMixer& head, const float* res, bool token,\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool candidates, std::string* error_msg) const;",
+      "new": "bool candidates, const Session* draft, std::string* error_msg) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool candidates, std::string* error_msg,",
+      "new": "bool candidates, bool draft_subset, std::string* error_msg,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    s->mtp_.h = Alloc<float>(a, c.HcDim(), error_msg, &s->allocated_bytes_);",
+      "new": "    s->mtp_.h = Alloc<float>(a, c.HcDim(), error_msg, &s->allocated_bytes_);\n    const auto draft = LieDraftTablePlan(model_->output());\n    if (draft.allocation_bytes != 0) {\n      s->mtp_.draft_rows = Alloc<std::uint8_t>(a,\n          draft.row_bytes * LIE_QWEN_MTP_DRAFT_TABLE, error_msg, &s->allocated_bytes_);\n      s->mtp_.draft_ids = Alloc<std::int32_t>(a,\n          LIE_QWEN_MTP_DRAFT_TABLE, error_msg, &s->allocated_bytes_);\n    }",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "? kv + index +\n",
+      "new": "? LieDraftTablePlan(model_->output()).allocation_bytes + kv + index +\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::MtpHead(const DeviceMixer& head, const float* res, bool token,\n                       bool candidates, std::string* error_msg) const {\n  const DeviceTensor& output = model_->output();\n  if (!HcMix(head, res, false, s_.mixed, nullptr, 1, error_msg) ||\n      !Dense(output, s_.mixed, s_.logits, 1, error_msg)) {\n    return false;\n  }\n  if (candidates)\n    MtpTopCandidates(s_.logits, s_.mtp_ids, s_.mtp_scratch_ids, s_.mtp_scores,\n                     output.rows, stream_);\n  if (token) {\n    Argmax(s_.logits, s_.mtp_argmax, s_.mtp_token, 1, output.rows, stream_);\n    if (!Check(\n            hipMemcpyAsync(mtp_token_host_, s_.mtp_token, sizeof(std::int32_t),\n                           hipMemcpyDeviceToHost, stream_),\n            \"draft token download\", error_msg)) {\n      return false;\n    }\n  }\n  if (candidates) {\n    const auto count = std::min<std::size_t>(output.rows, kMtpCandidates);\n    static_assert(offsetof(MtpCandidateLogits, logits) ==\n                  kMtpCandidates * sizeof(std::uint32_t));\n    const auto bytes =\n        offsetof(MtpCandidateLogits, logits) + count * sizeof(float);\n    if (!Check(hipMemcpyAsync(mtp_candidates_host_, s_.mtp_ids, bytes,\n                              hipMemcpyDeviceToHost, stream_),\n               \"draft candidates download\", error_msg)) {\n      return false;\n    }\n  }\n  return true;\n}",
+      "new": "bool Executor::LieHasDraftVocab(const Session& session) const noexcept {\n  return session.owner_ == this && session.mtp_enabled_ &&\n      session.mtp_.draft_rows && session.mtp_.draft_ids;\n}\nbool Executor::UseDraftSubset(const Session& session, bool requested) const noexcept {\n  return requested && LieHasDraftVocab(session) && session.mtp_.draft_epoch != 0;\n}\nDeviceTensor Executor::DraftPrefix() const noexcept {\n  DeviceTensor view = model_->output();\n  view.rows = LIE_QWEN_MTP_DRAFT_PREFIX;\n  view.lie_matrix_plan[0] = view.lie_matrix_plan[1] = UINT16_MAX;\n  return view;\n}\nDeviceTensor Executor::DraftTable(const Session& session) const noexcept {\n  DeviceTensor view = model_->output();\n  view.data = session.mtp_.draft_rows;\n  view.rows = LIE_QWEN_MTP_DRAFT_TABLE;\n  view.lie_matrix_plan[0] = view.lie_matrix_plan[1] = UINT16_MAX;\n  return view;\n}\nbool Executor::LieUpdateDraftVocab(Session& session,\n    std::span<const std::int32_t> ids, std::uint32_t first,\n    std::uint64_t epoch, std::string* error) const {\n  const auto plan = LieDraftTablePlan(model_->output());\n  if (!LieHasDraftVocab(session) || !epoch ||\n      ids.size() > LIE_QWEN_MTP_DRAFT_TABLE || first > ids.size() ||\n      !plan.row_bytes) {\n    AssignError(error, \"invalid MTP draft row update\"); return false;\n  }\n  for (auto id : ids)\n    if (id < static_cast<std::int32_t>(LIE_QWEN_MTP_DRAFT_PREFIX) ||\n        static_cast<std::uint32_t>(id) >= model_->output().rows) {\n      AssignError(error, \"invalid MTP draft table token\"); return false;\n    }\n  if (epoch != session.mtp_.draft_epoch) {\n    first = 0;\n    if (!Check(hipMemsetAsync(session.mtp_.draft_ids, 0xFF,\n            LIE_QWEN_MTP_DRAFT_TABLE * sizeof(std::int32_t), stream_),\n            \"draft table reset\", error)) return false;\n  }\n  if (first < ids.size() && !Check(hipMemcpyAsync(\n          session.mtp_.draft_ids + first, ids.data() + first,\n          (ids.size() - first) * sizeof(std::int32_t),\n          hipMemcpyHostToDevice, stream_), \"draft table IDs\", error)) return false;\n  for (std::size_t i = first; i < ids.size(); ++i) {\n    const auto* source = static_cast<const std::uint8_t*>(model_->output().data) +\n                         static_cast<std::size_t>(ids[i]) * plan.row_bytes;\n    if (!Check(hipMemcpyAsync(session.mtp_.draft_rows + i * plan.row_bytes,\n            source, plan.row_bytes, hipMemcpyDeviceToDevice, stream_),\n            \"draft table weight row\", error)) return false;\n  }\n  session.mtp_.draft_epoch = epoch;\n  return true;\n}\nbool Executor::DraftLogits(const Session& session, const float* x,\n    float* logits, std::string* error) const {\n  const auto prefix = DraftPrefix();\n  const auto table = DraftTable(session);\n  if (!Dense(prefix, x, logits, 1, error) ||\n      !Dense(table, x, logits + prefix.rows, 1, error)) return false;\n  MaskDraftLogits(logits + prefix.rows, session.mtp_.draft_ids,\n      LIE_QWEN_MTP_DRAFT_TABLE, stream_);\n  return true;\n}\n\nbool Executor::MtpHead(const DeviceMixer& head, const float* res, bool token,\n                       bool candidates, const Session* draft,\n                       std::string* error_msg) const {\n  const std::uint32_t prefix = DraftPrefix().rows;\n  const std::uint32_t rows =\n      draft != nullptr ? prefix + LIE_QWEN_MTP_DRAFT_TABLE : model_->output().rows;\n  if (!HcMix(head, res, false, s_.mixed, nullptr, 1, error_msg) ||\n      !(draft != nullptr\n            ? DraftLogits(*draft, s_.mixed, s_.logits, error_msg)\n            : Dense(model_->output(), s_.mixed, s_.logits, 1, error_msg))) {\n    return false;\n  }\n  const auto count = std::min<std::uint32_t>(rows, kMtpCandidates);\n  if (candidates) {\n    MtpTopCandidates(s_.logits, s_.mtp_ids, s_.mtp_scratch_ids, s_.mtp_scores,\n                     rows, stream_);\n    if (draft != nullptr)\n      RemapDraftIds(s_.mtp_ids, count, prefix, draft->mtp_.draft_ids, stream_);\n  }\n  if (token) {\n    Argmax(s_.logits, s_.mtp_argmax, s_.mtp_token, 1, rows, stream_);\n    if (draft != nullptr)\n      RemapDraftIds(reinterpret_cast<std::uint32_t*>(s_.mtp_token), 1, prefix,\n                    draft->mtp_.draft_ids, stream_);\n    if (!Check(\n            hipMemcpyAsync(mtp_token_host_, s_.mtp_token, sizeof(std::int32_t),\n                           hipMemcpyDeviceToHost, stream_),\n            \"draft token download\", error_msg)) {\n      return false;\n    }\n  }\n  if (candidates) {\n    static_assert(offsetof(MtpCandidateLogits, logits) ==\n                  kMtpCandidates * sizeof(std::uint32_t));\n    const auto bytes =\n        offsetof(MtpCandidateLogits, logits) + count * sizeof(float);\n    if (!Check(hipMemcpyAsync(mtp_candidates_host_, s_.mtp_ids, bytes,\n                              hipMemcpyDeviceToHost, stream_),\n               \"draft candidates download\", error_msg)) {\n      return false;\n    }\n  }\n  return true;\n}",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool token, bool candidates, std::string* error_msg,",
+      "new": "bool token, bool candidates, bool draft_subset, std::string* error_msg,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "output.candidates != nullptr, error_msg,",
+      "new": "output.candidates != nullptr, UseDraftSubset(session, output.draft_subset), error_msg,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "(std::uint64_t{sparse} << 44);",
+      "new": "(std::uint64_t{sparse} << 44) |\n      (std::uint64_t{UseDraftSubset(session, output.draft_subset)} << 45);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "MtpHead(l.nextn_head, last, token, candidates, error_msg);",
+      "new": "MtpHead(l.nextn_head, last, token, candidates, draft_subset ? &session : nullptr, error_msg);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "bool Executor::MtpHeads(std::span<const MtpHeadItem> items,\n                        std::string* error) const {\n  selected_logits_ = nullptr;\n  if (!has_mtp() || items.empty() || items.size() > kBatchSessions ||\n      items.size() > options_.max_batch) {\n    return Fail(error, \"invalid MTP head batch\");\n  }\n  for (std::size_t i = 0; i < items.size(); ++i) {\n    const auto& item = items[i];\n    if (item.session == nullptr || item.session->owner_ != this ||\n        !item.session->mtp_enabled_ || item.session->mtp_.position == 0 ||\n        item.output.trace != nullptr ||\n        (item.output.token == nullptr && item.output.candidates == nullptr)) {\n      return Fail(error, \"invalid MTP head request\");\n    }\n    for (std::size_t j = 0; j < i; ++j) {\n      if (items[j].session == item.session) {\n        return Fail(error, \"MTP head requests must be independent\");\n      }\n    }\n  }\n  const auto& output = model_->output();\n  const auto& head = model_->mtp().nextn_head;\n  if (!AnyActive(items))\n    return true;\n  if (items.size() == 1) {\n    for (const auto& item : items) {\n      if (!item.session->CheckCancellation(nullptr))\n        continue;\n      if (!MtpHead(head, item.session->mtp_.h, item.output.token != nullptr,\n                   item.output.candidates != nullptr, error) ||\n          !Check(hipStreamSynchronize(stream_), error)) {\n        return false;\n      }\n      if (item.output.token != nullptr)\n        *item.output.token = *mtp_token_host_;\n      if (item.output.candidates != nullptr)\n        *item.output.candidates = *mtp_candidates_host_;\n    }\n    return true;\n  }\n  if (!AllocateBatch(error)) {\n    return false;\n  }\n  if (batch_candidates_host_ == nullptr) {\n    if (!lie::hip_resources::Take(resources_, LIE_GPU_PINNED, kBatchSessions * sizeof(MtpCandidateLogits),\n               3, &batch_candidates_host_, error))\n      return false;\n    for (std::uint32_t i = 0; i < kBatchSessions; ++i)\n      std::construct_at(batch_candidates_host_ + i);\n  }\n  const auto n = static_cast<std::uint32_t>(items.size());\n  const auto count = std::min<std::size_t>(output.rows, kMtpCandidates);\n  const Scratch base = s_;\n  const auto body = [&]() {\n    if (!AnyActive(items))\n      return true;\n    for (std::uint32_t i = 0; i < n; ++i) {\n      RmsNormRows(items[i].session->mtp_.h, head.norm.f32(),\n                  base.xn + std::size_t{i} * config().HcDim(), 1,\n                  config().HcDim(), config().hc_count, config().rms_eps,\n                  stream_);\n    }\n    UseScratch(base);\n    if (!HcMixBatch(head, nullptr, true, base.mixed, nullptr, n, error))\n      return false;\n    if (!AnyActive(items))\n      return true;\n    if (!DenseBatch(output, base.mixed, batch_logits_, n, error))\n      return false;\n    for (std::uint32_t i = 0; i < n; ++i) {\n      if (!items[i].session->CheckCancellation(nullptr))\n        continue;\n      if (items[i].output.candidates == nullptr) {\n        Argmax(batch_logits_ + std::size_t(i) * output.rows, s_.mtp_argmax,\n               s_.mtp_token, 1, output.rows, stream_);\n        if (!Check(hipMemcpyAsync(batch_candidates_host_[i].ids.data(),\n                                  s_.mtp_token, sizeof(std::int32_t),\n                                  hipMemcpyDeviceToHost, stream_),\n                   error))\n          return false;\n        continue;\n      }\n      MtpTopCandidates(batch_logits_ + std::size_t(i) * output.rows, s_.mtp_ids,\n                       s_.mtp_scratch_ids, s_.mtp_scores, output.rows, stream_);\n      if (!Check(hipMemcpyAsync(batch_candidates_host_ + i, s_.mtp_ids,\n                                offsetof(MtpCandidateLogits, logits) +\n                                    count * sizeof(float),\n                                hipMemcpyDeviceToHost, stream_),\n                 error)) {\n        return false;\n      }\n      batch_candidates_host_[i].size = count;\n    }\n    return true;\n  };\n  bool ok = false;\n  try {\n    ok = body();\n  } catch (...) {\n    (void)hipStreamSynchronize(stream_);\n    UseScratch(base);\n    throw;\n  }\n  const auto status = hipStreamSynchronize(stream_);\n  UseScratch(base);\n  if (!ok || !Check(status, error))\n    return false;\n  for (std::size_t i = 0; i < items.size(); ++i) {\n    if (items[i].session->Cancelled())\n      continue;\n    if (items[i].output.token != nullptr)\n      *items[i].output.token = batch_candidates_host_[i].ids[0];\n    if (items[i].output.candidates != nullptr)\n      *items[i].output.candidates = batch_candidates_host_[i];\n  }\n  return true;\n}",
+      "new": "bool Executor::MtpHeads(std::span<const MtpHeadItem> items,\n                        std::string* error) const {\n  selected_logits_ = nullptr;\n  if (!has_mtp() || items.empty() || items.size() > kBatchSessions ||\n      items.size() > options_.max_batch) {\n    return Fail(error, \"invalid MTP head batch\");\n  }\n  for (std::size_t i = 0; i < items.size(); ++i) {\n    const auto& item = items[i];\n    if (item.session == nullptr || item.session->owner_ != this ||\n        !item.session->mtp_enabled_ || item.session->mtp_.position == 0 ||\n        item.output.trace != nullptr ||\n        (item.output.token == nullptr && item.output.candidates == nullptr)) {\n      return Fail(error, \"invalid MTP head request\");\n    }\n    for (std::size_t j = 0; j < i; ++j) {\n      if (items[j].session == item.session) {\n        return Fail(error, \"MTP head requests must be independent\");\n      }\n    }\n  }\n  const auto& head = model_->mtp().nextn_head;\n  if (!AnyActive(items))\n    return true;\n  if (items.size() == 1) {\n    for (const auto& item : items) {\n      if (!item.session->CheckCancellation(nullptr))\n        continue;\n      if (!MtpHead(head, item.session->mtp_.h, item.output.token != nullptr,\n                   item.output.candidates != nullptr,\n                   UseDraftSubset(*item.session, item.output.draft_subset)\n                       ? item.session\n                       : nullptr,\n                   error) ||\n          !Check(hipStreamSynchronize(stream_), error)) {\n        return false;\n      }\n      if (item.output.token != nullptr)\n        *item.output.token = *mtp_token_host_;\n      if (item.output.candidates != nullptr)\n        *item.output.candidates = *mtp_candidates_host_;\n    }\n    return true;\n  }\n  if (!AllocateBatch(error)) {\n    return false;\n  }\n  if (batch_candidates_host_ == nullptr) {\n    if (!lie::hip_resources::Take(resources_, LIE_GPU_PINNED,\n          kBatchSessions * sizeof(MtpCandidateLogits), 3,\n          &batch_candidates_host_, error))\n      return false;\n    for (std::uint32_t i = 0; i < kBatchSessions; ++i)\n      std::construct_at(batch_candidates_host_ + i);\n  }\n  const auto n = static_cast<std::uint32_t>(items.size());\n  // Each request keeps the head it chose. A small-head row's logits are the\n  // prefix rows then the table rows, kSmall wide. When every row reads the\n  // small head they go through one projection over the shared prefix, then\n  // one over each request's own table. A mixed batch reads the full head\n  // anyway, so all rows go through it once (main's cost) and each small-head\n  // row gathers its table rows from its own full logits.\n  const auto& prefix_head = DraftPrefix();\n  const auto& full_head = model_->output();\n  const std::size_t vocab = full_head.rows;\n  const std::size_t prefix = prefix_head.rows;\n  const std::size_t kSmall = prefix + LIE_QWEN_MTP_DRAFT_TABLE;\n  std::array<std::uint32_t, kBatchSessions> slot{};\n  std::uint32_t subset_rows = 0;\n  for (std::uint32_t i = 0; i < n; ++i)\n    subset_rows +=\n        UseDraftSubset(*items[i].session, items[i].output.draft_subset);\n  // The prefix projection lands in the buffer's tail, then moves to its rows.\n  if (subset_rows != 0 &&\n      subset_rows * (kSmall + prefix) + (n - subset_rows) * vocab >\n          kBatchSessions * vocab)\n    subset_rows = 0;\n  const bool mixed = subset_rows != 0 && subset_rows != n;\n  for (std::uint32_t i = 0, a = 0, b = subset_rows; i < n; ++i)\n    slot[i] = subset_rows != 0 && UseDraftSubset(*items[i].session,\n                                                 items[i].output.draft_subset)\n                  ? a++\n                  : b++;\n  const auto rows_of = [&](std::uint32_t i) {\n    return static_cast<std::uint32_t>(slot[i] < subset_rows ? kSmall : vocab);\n  };\n  const auto logits_of = [&](std::uint32_t i) {\n    if (mixed)\n      return batch_logits_ + slot[i] * vocab;\n    return slot[i] < subset_rows ? batch_logits_ + slot[i] * kSmall\n                                 : batch_logits_ + subset_rows * kSmall +\n                                       (slot[i] - subset_rows) * vocab;\n  };\n  const Scratch base = s_;\n  const auto body = [&]() {\n    if (!AnyActive(items))\n      return true;\n    for (std::uint32_t i = 0; i < n; ++i) {\n      RmsNormRows(items[i].session->mtp_.h, head.norm.f32(),\n                  base.xn + std::size_t{slot[i]} * config().HcDim(), 1,\n                  config().HcDim(), config().hc_count, config().rms_eps,\n                  stream_);\n    }\n    UseScratch(base);\n    if (!HcMixBatch(head, nullptr, true, base.mixed, nullptr, n, error))\n      return false;\n    if (!AnyActive(items))\n      return true;\n    static_assert(LIE_QWEN_MTP_DRAFT_TABLE <= 1024, \"GatherDraftLogits is one block\");\n    if (mixed) {\n      if (!DenseBatch(full_head, base.mixed, batch_logits_, n, error))\n        return false;\n      for (std::uint32_t i = 0; i < n; ++i) {\n        if (slot[i] < subset_rows)\n          GatherDraftLogits(logits_of(i), items[i].session->mtp_.draft_ids,\n                            static_cast<std::uint32_t>(prefix),\n                            LIE_QWEN_MTP_DRAFT_TABLE, stream_);\n      }\n    } else if (subset_rows != 0) {\n      float* staged = batch_logits_ + kBatchSessions * vocab -\n                      std::size_t{subset_rows} * prefix;\n      if (!DenseBatch(prefix_head, base.mixed, staged, subset_rows, error) ||\n          !Check(\n              hipMemcpy2DAsync(batch_logits_, kSmall * sizeof(float), staged,\n                               prefix * sizeof(float), prefix * sizeof(float),\n                               subset_rows, hipMemcpyDeviceToDevice, stream_),\n              error))\n        return false;\n      for (std::uint32_t i = 0; i < n; ++i) {\n        if (slot[i] >= subset_rows)\n          continue;\n        const Session& session = *items[i].session;\n        if (!Dense(DraftTable(session),\n                   base.mixed + std::size_t{slot[i]} * full_head.cols,\n                   logits_of(i) + prefix, 1, error))\n          return false;\n        MaskDraftLogits(logits_of(i) + prefix, session.mtp_.draft_ids,\n                        LIE_QWEN_MTP_DRAFT_TABLE, stream_);\n      }\n    }\n    if (subset_rows == 0 &&\n        !DenseBatch(full_head, base.mixed, batch_logits_, n, error))\n      return false;\n    for (std::uint32_t i = 0; i < n; ++i) {\n      if (!items[i].session->CheckCancellation(nullptr))\n        continue;\n      const auto rows = rows_of(i);\n      const std::int32_t* table =\n          slot[i] < subset_rows ? items[i].session->mtp_.draft_ids : nullptr;\n      const auto count = std::min<std::size_t>(rows, kMtpCandidates);\n      if (items[i].output.candidates == nullptr) {\n        Argmax(logits_of(i), s_.mtp_argmax, s_.mtp_token, 1, rows, stream_);\n        if (table != nullptr)\n          RemapDraftIds(reinterpret_cast<std::uint32_t*>(s_.mtp_token), 1,\n                        static_cast<std::uint32_t>(prefix), table, stream_);\n        if (!Check(hipMemcpyAsync(batch_candidates_host_[i].ids.data(),\n                                  s_.mtp_token, sizeof(std::int32_t),\n                                  hipMemcpyDeviceToHost, stream_),\n                   error))\n          return false;\n        continue;\n      }\n      MtpTopCandidates(logits_of(i), s_.mtp_ids, s_.mtp_scratch_ids,\n                       s_.mtp_scores, rows, stream_);\n      if (table != nullptr)\n        RemapDraftIds(s_.mtp_ids, static_cast<std::uint32_t>(count),\n                      static_cast<std::uint32_t>(prefix), table, stream_);\n      if (!Check(hipMemcpyAsync(batch_candidates_host_ + i, s_.mtp_ids,\n                                offsetof(MtpCandidateLogits, logits) +\n                                    count * sizeof(float),\n                                hipMemcpyDeviceToHost, stream_),\n                 error)) {\n        return false;\n      }\n      batch_candidates_host_[i].size = count;\n    }\n    return true;\n  };\n  bool ok = false;\n  try {\n    ok = body();\n  } catch (...) {\n    (void)hipStreamSynchronize(stream_);\n    UseScratch(base);\n    throw;\n  }\n  const auto status = hipStreamSynchronize(stream_);\n  UseScratch(base);\n  if (!ok || !Check(status, error))\n    return false;\n  for (std::size_t i = 0; i < items.size(); ++i) {\n    if (items[i].session->Cancelled())\n      continue;\n    if (items[i].output.token != nullptr)\n      *items[i].output.token = batch_candidates_host_[i].ids[0];\n    if (items[i].output.candidates != nullptr)\n      *items[i].output.candidates = batch_candidates_host_[i];\n  }\n  return true;\n}",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "#include \"src/models/qwen38_flash_next/kernels/rocm/executor.hpp\"",
+      "new": "#include \"src/models/qwen38_flash_next/kernels/rocm/executor.hpp\"\n#include \"lie/qwen_mtp_vocab.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  bool DraftCatchUp(std::int32_t next_token, bool propose,",
+      "new": "  bool LieSyncDraftVocab(std::int32_t anchor, std::string* error);\n  bool DraftCatchUp(std::int32_t next_token, bool propose,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  lie::session_storage::QwenHost lie_host_;",
+      "new": "  lie::session_storage::QwenHost lie_host_;\n  bool lie_draft_subset_{false};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Session::DraftCatchUp(std::int32_t next_token, bool propose,",
+      "new": "bool Session::LieSyncDraftVocab(std::int32_t anchor, std::string* error) {\n  lie_draft_subset_ = false;\n  auto& exec = *model_->executor_;\n  if (!MtpEnabled() || !exec.LieHasDraftVocab(*session_)) return true;\n  lie_error detail{};\n  if (!lie_host_.mtp_vocab) {\n    const auto status = lie_qwen_mtp_vocab_open(model_->VocabSize(),\n        LIE_QWEN_MTP_DRAFT_PREFIX, LIE_QWEN_MTP_DRAFT_TABLE,\n        LIE_QWEN_MTP_DRAFT_WINDOW, SIZE_MAX,\n        +[](void* context, std::int32_t id) -> bool {\n          return static_cast<Model*>(context)->LieIsSpecialToken(id);\n        }, model_, &lie_host_.mtp_vocab, &detail);\n    if (status == LIE_UNSUPPORTED) return true;\n    if (status != LIE_OK) { AssignError(error, detail.message); return false; }\n  }\n  std::uint32_t first = 0;\n  const auto status = lie_qwen_mtp_vocab_catch_up(lie_host_.mtp_vocab,\n      tokens_.data(), tokens_.size(), &first, &detail);\n  if (status != LIE_OK) { AssignError(error, detail.message); return false; }\n  if (!exec.LieUpdateDraftVocab(*session_,\n      {lie_qwen_mtp_vocab_ids(lie_host_.mtp_vocab),\n       lie_qwen_mtp_vocab_count(lie_host_.mtp_vocab)}, first,\n      lie_qwen_mtp_vocab_epoch(lie_host_.mtp_vocab), error)) return false;\n  lie_draft_subset_ = lie_qwen_mtp_vocab_fits(lie_host_.mtp_vocab, anchor);\n  return true;\n}\n\nbool Session::DraftCatchUp(std::int32_t next_token, bool propose,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "{.token = propose && candidates == nullptr ? &lie_host_.draft_token : nullptr,",
+      "new": "{.draft_subset = lie_draft_subset_,\n           .token = propose && candidates == nullptr ? &lie_host_.draft_token : nullptr,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          state->sampled=sampler.config().uses_random_sampling();",
+      "new": "          state->sampled=sampler.config().uses_random_sampling();\n          if (state->width >= 2 &&\n              !b.owner->LieSyncDraftVocab(state->anchor, b.detail))\n            return LIE_BACKEND_FAILED;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              lie_qwen_mtp_length_clear_ds4_pending(&b.owner->draft_length_);\n              break;",
+      "new": "              lie_qwen_mtp_length_clear_ds4_pending(&b.owner->draft_length_);\n              // The parent and predictor position match above. Reuse its completed\n              // head only while the C17 row-map key and subset mode match.\n              if (exec.LieHasDraftVocab(*b.owner->session_) &&\n                  !lie_qwen_mtp_vocab_pending_head_matches(\n                      b.owner->lie_host_.mtp_vocab, b.owner->lie_draft_subset_)) {\n                const rocm::Executor::MtpHeadItem head{b.owner->session_.get(),\n                    {.draft_subset = b.owner->lie_draft_subset_,\n                     .token = &b.owner->lie_host_.draft_token}};\n                if (!exec.MtpHeads({&head, 1}, b.detail)) return LIE_BACKEND_FAILED;\n              }\n              lie_qwen_mtp_vocab_pending_head_clear(b.owner->lie_host_.mtp_vocab);\n              break;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "{.token=b.pending->point_mass || !state->sampled ?",
+      "new": "{.draft_subset=b.owner->lie_draft_subset_,\n               .token=b.pending->point_mass || !state->sampled ?",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "{.token = p.state.sampled ? nullptr : &p.state.draft,",
+      "new": "{.draft_subset = c.requests[i].session->lie_draft_subset_,\n                              .token = p.state.sampled ? nullptr : &p.state.draft,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    if(!DraftCatchUp(parent,true,error_msg,nullptr))return false;",
+      "new": "    if(!LieSyncDraftVocab(parent,error_msg))return false;\n    const bool lie_head_was_projected = exec.MtpPosition(*session_) < tokens_.size();\n    lie_qwen_mtp_vocab_pending_head_clear(lie_host_.mtp_vocab);\n    if(!DraftCatchUp(parent,true,error_msg,nullptr))return false;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hpp",
+      "old": "void MtpHidden(const float* base,",
+      "new": "void MaskDraftLogits(float*, const std::int32_t*, std::uint32_t, hipStream_t);\nvoid GatherDraftLogits(float*, const std::int32_t*, std::uint32_t, std::uint32_t, hipStream_t);\nvoid RemapDraftIds(std::uint32_t*, std::uint32_t, std::uint32_t, const std::int32_t*, hipStream_t);\n\nvoid MtpHidden(const float* base,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "#include \"src/models/qwen38_flash_next/kernels/rocm/kernels.hpp\"",
+      "new": "#include \"src/models/qwen38_flash_next/kernels/rocm/kernels.hpp\"\n#include \"lie/hip_mtp_vocab.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "void MtpHidden(const float* base,",
+      "new": "void MaskDraftLogits(float* logits, const std::int32_t* table,\n    std::uint32_t n, hipStream_t stream) {\n  if (!lie_hip_mtp_vocab_mask(logits, table, n, stream))\n    throw std::invalid_argument(\"invalid owned MTP vocabulary mask binding\");\n}\nvoid GatherDraftLogits(float* logits, const std::int32_t* table,\n    std::uint32_t prefix, std::uint32_t n, hipStream_t stream) {\n  if (!lie_hip_mtp_vocab_gather(logits, table, prefix, n, stream))\n    throw std::invalid_argument(\"invalid owned MTP vocabulary gather binding\");\n}\nvoid RemapDraftIds(std::uint32_t* ids, std::uint32_t n, std::uint32_t prefix,\n    const std::int32_t* table, hipStream_t stream) {\n  if (!lie_hip_mtp_vocab_remap(ids, n, prefix, table, stream))\n    throw std::invalid_argument(\"invalid owned MTP vocabulary remap binding\");\n}\n\nvoid MtpHidden(const float* base,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  bool (*lie_is_stop_token)(const void*, std::int32_t) noexcept{};",
+      "new": "  bool (*lie_is_stop_token)(const void*, std::int32_t) noexcept{};\n  bool (*lie_is_special_token)(const void*, std::int32_t) noexcept{};\n#define LIE_GUFO_MTP_VOCAB_TOKENIZER 1"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  [[nodiscard]] bool IsStopToken(std::int32_t token) const noexcept;",
+      "new": "  [[nodiscard]] bool IsStopToken(std::int32_t token) const noexcept;\n  [[nodiscard]] bool LieIsSpecialToken(std::int32_t token) const noexcept;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "            options.lie_is_stop_token) {",
+      "new": "            options.lie_is_stop_token || options.lie_is_special_token) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              !options.lie_is_stop_token) {",
+      "new": "              !options.lie_is_stop_token || !options.lie_is_special_token) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Model::IsStopToken(std::int32_t token) const noexcept {",
+      "new": "bool Model::LieIsSpecialToken(std::int32_t token) const noexcept {\n  if (token < 0 || static_cast<std::uint32_t>(token) >= VocabSize()) return false;\n  if (options_.lie_is_special_token)\n    return options_.lie_is_special_token(options_.lie_tokenizer_context, token);\n  return tokenizer_ && tokenizer_->IsSpecialToken(\n      static_cast<tokenization::TokenId>(token));\n}\n\nbool Model::IsStopToken(std::int32_t token) const noexcept {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    lie_qwen_mtp_length_set_ds4_pending(&draft_length_,position,parent);",
+      "new": "    lie_qwen_mtp_length_set_ds4_pending(&draft_length_,position,parent);\n    if (lie_head_was_projected)\n      lie_qwen_mtp_vocab_pending_head_mark(lie_host_.mtp_vocab, lie_draft_subset_);",
+      "count": 1
+    }
+  ]
+}

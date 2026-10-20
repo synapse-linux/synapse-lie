@@ -1,0 +1,14 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": [
+    "kernels/hip/quantized_dot.hpp::iq2_ordered::vec_dot_iq2_xxs_q8_1",
+    "kernels/hip/qwen_flash/moe_vector.hpp::mul_mat_vec_moe_grouped"
+  ],
+  "adaptation": "Reuse original decoded signed-byte IQ2 fragments across repeated-expert rows, preserving integer dot order, rounded scale product and gate/up epilogue. Singleton expert rows retain ordered dot.",
+  "candidate": "kernels/hip/qwen_flash/iq2_fragment.hpp",
+  "caller": "Qwen executor GatedExperts -> C17 shape predicate -> MMQ scratch wrapper -> lie_hip_qwen_moe_iq2_fragment",
+  "status": "opt-in; numerical and performance qualification pending",
+  "copied_external_code": false,
+  "provenance_note": "Derived from existing MIT ggml/Gufo numerical port; no external source downloaded for this change."
+}

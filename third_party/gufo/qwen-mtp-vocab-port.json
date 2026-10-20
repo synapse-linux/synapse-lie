@@ -1,0 +1,24 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_repository": "https://github.com/gufo-org/gufo",
+  "source_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "license": "third_party/gufo-LICENSE",
+  "source_sha256": {
+    "src/models/qwen38_flash_next/draft_vocab.hpp": "ac7cf22a72f2eeb0705a516c7b45fa322f7a584e6fe1e83d9adc38370fa22353",
+    "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp": "87ebaf0bc0ae0960d2a06d9a3f6c74ff950e0dbf0949254bf44b5ab28972de2c",
+    "src/models/qwen38_flash_next/kernels/rocm/batch.cpp": "a4c50fb0f14e25cc55b5b5522663b38898b97892ed00c7db9351a10f9e2e27a7",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "6ac9ff0e2d318a605bf3ce5fadeb2c170f6fe7d7b6368653c32fd6c81382f025"
+  },
+  "owned_host": [
+    "include/lie/qwen_mtp_vocab.h",
+    "src/models/qwen_mtp_vocab.c"
+  ],
+  "owned_numerical": [
+    "include/lie/hip_mtp_vocab.h",
+    "kernels/hip/qwen_flash/draft_vocab.hip"
+  ],
+  "adapter": "adapters/gufo-state/qwen-mtp-draft-vocab-candidate-edits.json",
+  "test_reference": "third_party/gufo-mtp-a38917ab/draft_vocab.hpp",
+  "boundary": "C17 owns vocabulary maps, first-use policy, host allocation, reset/restore invalidation, and byte planning. HIP preserves donor numerical leaves. Provider contributes typed GPU projection and tokenizer facts only; target verifier and target full vocabulary stay unchanged. Internal diagnostic opt-in; not performance promoted.",
+  "status": "SOURCE_IMPLEMENTATION_PENDING_PRODUCT_AND_MODEL_QUALIFICATION"
+}

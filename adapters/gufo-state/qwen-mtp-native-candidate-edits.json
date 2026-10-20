@@ -1,0 +1,138 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Cached-vector adaptive neural cycle from MIT Gufo a38917ab; C17 policy owner, up to seven sampled neural proposals, vector target verification, deferred correction. Requires full predictor cache. Physical multi-session MTP stays serialized pending separate numerical qualification. Internal candidate OFF by default.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "// --mtp selects the causal two/three-row verifier for the embedded\n// predictor. Sampled verification retains full target logits and RNG policy.\nbool Ds4MtpVector() { return true; }\n\n",
+      "new": "// The cached-vector candidate uses the C17 adaptive neural policy.\n// Verification is vectorized independently of proposal sampling.\n\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "// Qualification control only: the normal sampled path uses the same causal\n// short-vector target verifier as greedy, with one complete logits download.\nbool Ds4MtpSampledVector() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_SERIAL_VERIFY\");\n  return value == nullptr || std::strcmp(value, \"1\") != 0;\n}\n\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Ds4MtpSerialCycle() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_SERIAL_CYCLE\");\n  return value != nullptr && std::strcmp(value, \"1\") == 0;\n}\n\n// DS4's diagnostic fixed-depth control. Production remains auto.\nstd::uint8_t Ds4MtpDepth() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_DEPTH\");\n  if (value != nullptr && value[0] == '2' && value[1] == '\\0') return 2;\n  if (value != nullptr && value[0] == '3' && value[1] == '\\0') return 3;\n  return 0;\n}\n\n",
+      "new": ""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  lie_qwen_mtp_length_set_ds4_cycle(&restored_policy,\n                                    (Ds4MtpVector() || Ds4MtpSerialCycle()) &&\n                                    MtpEnabled());\n  lie_qwen_mtp_length_set_ds4_depth(&restored_policy,Ds4MtpDepth());\n",
+      "new": "  lie_qwen_mtp_length_set_ds4_cycle(&restored_policy,false);\n  lie_qwen_mtp_length_set_exact_serial(&restored_policy,false);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (!lie_qwen_mtp_length_restore(&restored_policy,&restored_state) ||",
+      "new": "  if (header.reserved!=0 ||\n      !lie_qwen_mtp_length_restore(&restored_policy,&restored_state) ||"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Model::Model() {",
+      "new": "Model::Model() {\n  batch_policy_.policy=LIE_QWEN_MTP_POLICY_CACHED_VECTOR;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "                           model_->DecodeConcurrency());",
+      "new": "                           model_->DecodeConcurrency());\n  draft_length_.policy=LIE_QWEN_MTP_POLICY_CACHED_VECTOR;\n  // Bounded C1 qualification switch; unset keeps the imported retry policy.\n  const char* retry=std::getenv(\"LIE_QWEN_MTP_RETRY_TOKENS\");\n  if(model_->DecodeConcurrency()==1 && retry && std::strcmp(retry,\"0\")==0 &&\n     !lie_qwen_mtp_length_set_retry_period(&draft_length_,0))\n    throw std::logic_error(\"invalid MTP retry qualification profile\");"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "lie_qwen_mtp_length_set_exact_serial(&draft_length_,MtpEnabled());",
+      "new": "lie_qwen_mtp_length_set_exact_serial(&draft_length_,false);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          // The exact target verifier currently supports one draft. Bound the\n          // policy here so every caller, including the server, uses it.\n          state->max_speculative=b.owner->lie_host_.prompt_lookup ?\n              std::min(exec.max_speculative(),8u) :\n              (b.owner->MtpEnabled() ?\n                std::min(exec.max_speculative(),\n                         (Ds4MtpVector() || Ds4MtpSerialCycle()) && !state->defer_head &&\n                             !state->has_batch_drafts &&\n                             !sampler.config().uses_random_sampling() ? 3u : 2u)\n                : exec.max_speculative());\n",
+      "new": "          // Capacity is anchor plus at most seven neural proposals.\n          state->max_speculative=std::min(exec.max_speculative(),8u);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          // Greedy DS4-style cycles verify device logits in a multi-row pass.\n          // Sampled cycles keep the exact serial target route.\n          state->gpu_greedy=Ds4MtpVector() && state->width >= 2 &&\n              (state->width <= 3 || b.owner->lie_host_.prompt_lookup) &&\n              !state->defer_head &&\n              !state->has_batch_drafts && sampler.config().can_use_verification_argmax() &&\n              !Ds4MtpHostCheck();\n",
+      "new": "          state->gpu_greedy=state->width>=2 && !state->defer_head &&\n              !state->has_batch_drafts && sampler.config().can_use_verification_argmax() &&\n              !Ds4MtpHostCheck();\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "state->gpu_greedy=Ds4MtpVector() && !state->defer_head &&",
+      "new": "state->gpu_greedy=!state->defer_head &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        case LIE_QWEN_PREPARE_CATCH_UP_NO_HEAD: {\n          const auto position=static_cast<std::uint32_t>(b.owner->tokens_.size());\n          const auto predictor=exec.MtpPosition(*b.owner->session_);\n          std::int32_t parent=-1;\n          const bool pending=lie_qwen_mtp_length_get_ds4_pending(\n              &b.owner->draft_length_,position,&parent);\n          if(pending && predictor!=position) {\n            AssignError(b.detail,\"pending MTP parent position mismatch\");\n            return LIE_BACKEND_FAILED;\n          }\n          lie_qwen_mtp_length_clear_ds4_pending(&b.owner->draft_length_);\n          lie_qwen_mtp_vocab_pending_head_clear(b.owner->lie_host_.mtp_vocab);\n          if(pending && parent==state->anchor) break;\n          if(predictor>=position && position>0)\n            exec.MtpRewind(*b.owner->session_,position-1);\n          if(!b.owner->DraftCatchUp(state->anchor,false,b.detail))return LIE_BACKEND_FAILED;\n          break;\n        }\n        case LIE_QWEN_PREPARE_CATCH_UP: {\n          if (b.owner->draft_length_.ds4_cycle_enabled && state->width>=2) {\n            const auto position=static_cast<std::uint32_t>(\n                b.owner->lie_host_.tokens.count);\n            std::int32_t parent=-1;\n            const bool pending=lie_qwen_mtp_length_get_ds4_pending(\n                &b.owner->draft_length_,position,&parent);\n            const auto predictor=exec.MtpPosition(*b.owner->session_);\n            if(pending && predictor!=position) {\n              AssignError(b.detail,\"pending MTP parent position mismatch\");\n              return LIE_BACKEND_FAILED;\n            }\n            if(pending && parent==state->anchor) {\n              lie_qwen_mtp_length_clear_ds4_pending(&b.owner->draft_length_);\n              // The parent and predictor position match above. Reuse its completed\n              // head only while the C17 row-map key and subset mode match.\n              if (exec.LieHasDraftVocab(*b.owner->session_) &&\n                  !lie_qwen_mtp_vocab_pending_head_matches(\n                      b.owner->lie_host_.mtp_vocab, b.owner->lie_draft_subset_)) {\n                const rocm::Executor::MtpHeadItem head{b.owner->session_.get(),\n                    {.draft_subset = b.owner->lie_draft_subset_,\n                     .token = &b.owner->lie_host_.draft_token}};\n                if (!exec.MtpHeads({&head, 1}, b.detail)) return LIE_BACKEND_FAILED;\n              }\n              lie_qwen_mtp_vocab_pending_head_clear(b.owner->lie_host_.mtp_vocab);\n              break;\n            }\n            if(predictor>=position && position>0)\n              exec.MtpRewind(*b.owner->session_,position-1);\n            lie_qwen_mtp_length_clear_ds4_pending(&b.owner->draft_length_);\n          }\n          if(!b.owner->DraftCatchUp(state->anchor,state->width>=2,b.detail,\n              state->width>=2 && state->sampled && !Ds4MtpVector() ?\n                  &b.pending->candidates : nullptr))return LIE_BACKEND_FAILED;\n          break;\n        }\n",
+      "new": "        case LIE_QWEN_PREPARE_CATCH_UP_NO_HEAD:\n          if(!b.owner->DraftCatchUp(state->anchor,false,b.detail))\n            return LIE_BACKEND_FAILED;\n          break;\n        case LIE_QWEN_PREPARE_CATCH_UP:\n          if(!b.owner->DraftCatchUp(state->anchor,state->width>=2,b.detail,\n              state->width>=2 && state->sampled ?\n                  &b.pending->candidates : nullptr))return LIE_BACKEND_FAILED;\n          break;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          b.pending->point_mass=(Ds4MtpVector() || Ds4MtpSerialCycle()) &&\n              state->sampled && !state->defer_head;",
+      "new": "          b.pending->point_mass=false;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const bool ds4_cycle=(Ds4MtpVector() || Ds4MtpSerialCycle()) &&\n      MtpEnabled() &&\n      !defer_head && !batch_drafts.has_value();\n  lie_qwen_mtp_length_set_ds4_cycle(&draft_length_,ds4_cycle);\n  lie_qwen_mtp_length_set_ds4_depth(&draft_length_,Ds4MtpDepth());\n  lie_qwen_mtp_length_set_exact_serial(&draft_length_,!ds4_cycle);\n",
+      "new": "  lie_qwen_mtp_length_set_ds4_cycle(&draft_length_,false);\n  lie_qwen_mtp_length_set_exact_serial(&draft_length_,false);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        *has_work=!b.pending->chain.empty();",
+      "new": "        *has_work=!b.pending->chain.empty();\n        if(b.pending->copied)\n          lie_qwen_mtp_batch_skip_cycle(&b.control->owner->model_->batch_policy_);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          if (Ds4MtpVector() && chain.size() >= 2 &&\n              chain.size() <= (owner->lie_host_.prompt_lookup ? 8u : 3u) &&\n              (!b.pending->state.sampled || Ds4MtpSampledVector()))\n            return owner->model_->executor_->Forward(\n                *owner->session_,chain,b.pending->chain.size(),logits,\n                rocm::Executor::ForwardMode::kVerify,b.control->detail);\n          return owner->model_->executor_->ForwardExactVerify(\n              *owner->session_,chain,logits,b.control->detail);\n",
+      "new": "          return owner->model_->executor_->Forward(\n              *owner->session_,chain,b.pending->chain.size(),logits,\n              rocm::Executor::ForwardMode::kVerify,b.control->detail);\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (batch_drafts && items.size() == requests.size() &&",
+      "new": "  const bool copied=std::ranges::any_of(pending,\n      [](const auto& p){return p.copied!=0;});\n  if(copied)lie_qwen_mtp_batch_skip_cycle(&policy);\n  if (!copied && batch_drafts && items.size() == requests.size() &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "exact_verify_pair && n_tokens >= 2 && n_tokens <= 3",
+      "new": "exact_verify_pair && n_tokens >= 2 && n_tokens <= 8"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "const bool exact_grouped_gate = speculative && n >= 2 && n <= 3 &&",
+      "new": "const bool exact_grouped_gate = speculative && n >= 2 && n <= 8 &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "} else if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {",
+      "new": "} else if (speculative && n >= 2 && n <= 8 && MtpVectorExactPair()) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "bool Executor::DenseBatch(const DeviceTensor& w, const float* x, float* out,\n                          std::uint32_t rows, std::string* error) const {\n  if (rows <= kDecodeRows)\n    return Dense(w, x, out, rows, error);\n  if (w.type != core::GgmlType::kQ8_0) {\n    SmallGemm(w.data, EmbeddingType(w.type), x, out, rows, w.rows, w.cols,\n              stream_);\n    return true;\n  }\n  if (!QuantizeBatch(x, rows, w.cols, error))\n    return false;\n  const auto project = [&](std::uint32_t first, std::uint32_t count) {\n    const auto* input = static_cast<const std::uint8_t*>(s_.x_q8t) +\n                        qfn_mmq_q8_1_bytes(first, w.cols);\n    return qfn_mmq_q8_0_dense_vec_preq(\n               w.data, nullptr, input,\n               out + static_cast<std::size_t>(first) * w.rows, w.rows, count,\n               w.cols, stream_) == 0 ||\n           Fail(error, \"batched Q8 projection failed\");\n  };\n  if (w.rows == 320 && w.cols == 10240) {\n    const auto full = rows / kDecodeRows * kDecodeRows;\n    return project(0, full) && (full == rows || project(full, rows - full));\n  }\n  // Three matrix tiles help 33\u201348 rows; four tiles cost more than two\n  // 32-row launches. Small outputs with long K sweeps stay at eight.\n  const auto chunk = w.cols == 2560 && w.rows >= 8192\n                         ? (rows > 32 && rows <= 48 ? 48U : 32U)\n                         : kDecodeRows;\n  for (std::uint32_t r = 0; r < rows; r += chunk) {\n    if (!project(r, std::min(chunk, rows - r)))\n      return false;\n  }\n  return true;\n}",
+      "new": "bool Executor::DenseBatch(const DeviceTensor& w, const float* x, float* out,\n                          std::uint32_t rows, std::string* error) const {\n  if (rows <= kDecodeRows)\n    return Dense(w, x, out, rows, error);\n  if (w.type != core::GgmlType::kQ8_0) {\n    SmallGemm(w.data, EmbeddingType(w.type), x, out, rows, w.rows, w.cols,\n              stream_);\n    return true;\n  }\n  if (!QuantizeBatch(x, rows, w.cols, error))\n    return false;\n  const auto project = [&](std::uint32_t first, std::uint32_t count) {\n    const auto* input = static_cast<const std::uint8_t*>(s_.x_q8t) +\n                        qfn_mmq_q8_1_bytes(first, w.cols);\n    return lie_hip_qwen_q8_vector_native(\n               w.data, nullptr, input,\n               out + static_cast<std::size_t>(first) * w.rows, w.rows, count,\n               w.cols, stream_) == 0 ||\n           Fail(error, \"batched Q8 projection failed\");\n  };\n  if (w.rows == 320 && w.cols == 10240) {\n    const auto full = rows / kDecodeRows * kDecodeRows;\n    return project(0, full) && (full == rows || project(full, rows - full));\n  }\n  // Three matrix tiles help 33\u201348 rows; four tiles cost more than two\n  // 32-row launches. Small outputs with long K sweeps stay at eight.\n  const auto chunk =\n      ((w.cols == 2560 && w.rows >= 1024) || (w.cols == 320 && w.rows == 10240))\n          ? (w.cols == 2560 && w.rows >= 8192 && rows > 32 && rows <= 48 ? 48U\n                                                                         : 32U)\n          : kDecodeRows;\n  if (chunk == 32 && rows >= 64) {\n    const auto full = rows / 32 * 32;\n    return project(0, full) && (full == rows || project(full, rows - full));\n  }\n  for (std::uint32_t r = 0; r < rows; r += chunk) {\n    if (!project(r, std::min(chunk, rows - r)))\n      return false;\n  }\n  return true;\n}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "#include \"src/models/qwen38_flash_next/kernels/rocm/executor.hpp\"",
+      "new": "#include \"lie/hip_qwen_vector.h\"\n#include \"src/models/qwen38_flash_next/kernels/rocm/executor.hpp\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "  return lie_hip_qwen_q8_vector(W,gate,X,out,M,N,K,stream);",
+      "new": "  return lie_hip_qwen_q8_vector_native(W,gate,X,out,M,N,K,stream);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "return lie_hip_qwen_quantize_q8_1(X,out,N,K,stream);",
+      "new": "return lie_hip_qwen_quantize_q8_1_native(X,out,N,K,stream);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/quantize.hip.cpp",
+      "old": "lie_hip_qwen_quantize_q8_1_enqueue(x,vy,&view,stream)",
+      "new": "lie_hip_qwen_quantize_q8_1_native_enqueue(x,vy,&view,stream)"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "return lie_hip_qwen_small_gemm_rows(w.data,",
+      "new": "return lie_hip_qwen_small_gemm_rows_hc_packed(w.data,"
+    }
+  ]
+}

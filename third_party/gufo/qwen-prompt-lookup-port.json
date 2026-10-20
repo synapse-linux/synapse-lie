@@ -1,0 +1,54 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_repository": "https://github.com/gufo-org/gufo",
+  "source_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "copyright": "Copyright (c) 2026 gufo contributors",
+  "license": "third_party/gufo-mtp-a38917ab/LICENSE",
+  "source_files": {
+    "src/models/qwen38_flash_next/prompt_lookup.hpp": {
+      "destination": "third_party/gufo-mtp-a38917ab/prompt_lookup.hpp",
+      "sha256": "2b5d75243f74b6b7de11d68741e78f32cf259489982bb2de923313e7a3b5785e"
+    },
+    "tests/models/qwen38_flash_next/prompt_lookup_test.cpp": {
+      "destination": "third_party/gufo-mtp-a38917ab/prompt_lookup_test.cpp",
+      "sha256": "455137d6a01765dd9a7fbad265171cf0ec4a7f636f18683fd6900f0b35206632"
+    }
+  },
+  "copy_body": {
+    "source": "src/models/qwen38_flash_next/engine.cpp",
+    "pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+    "source_sha256": "cb7cbd271df5d8bf5802cf4e7973c43747a3e45578acb44a6d8a706b54343838",
+    "original_function_sha256": "8e1e0ecec0ef39080ea78223cb13e160a3a865269f50f923c0c107e328af7138",
+    "test_function": "third_party/gufo-mtp-a38917ab/append_lookup.inc",
+    "test_sha256": "593bd662a5967264dc6312d2a21d98b68fc1263ad57e03771812f1a73d4dac51",
+    "edit": "Session enclosing class renamed LookupDonorCopyFixture; original body retained"
+  },
+  "owned_host": [
+    "include/lie/qwen_prompt_lookup.h",
+    "src/models/qwen_prompt_lookup.c"
+  ],
+  "tests": [
+    "tests/test_qwen_prompt_lookup.cpp",
+    "tests/qwen_prompt_lookup_fixture.hpp"
+  ],
+  "source_algorithms": [
+    "PromptLookup key packing and Fibonacci hash, newest-first chains and longest-match tie order",
+    "BeginRequest/Step first-step refusal; sampled initial-context source restriction",
+    "accepted-copy resume window and minimum match",
+    "Session::AppendLookup copy/stop order and sampled point-mass requirements",
+    "Session::FinishDecode separate copied/neural counts and draft-length feedback"
+  ],
+  "intentional_differences": [
+    "C17 opaque owner, checked borrowed spans and invalid-input statuses",
+    "One exact context-bounded budgeted allocation; no dynamic growth or allocation after open",
+    "Copy selection returns an immutable plan before pending-chain mutation; stop-fact callback failure leaves output unchanged"
+  ],
+  "runtime_caller": null,
+  "gpu_launch_verified": false,
+  "status": "HOST_POLICY_QUALIFIED_RUNTIME_BINDING_OPEN",
+  "nonclaims": [
+    "No copied target inference or throughput measurement",
+    "No current snapshot wire-format change",
+    "No numerical kernel or selected provider path change"
+  ]
+}

@@ -14,7 +14,13 @@ typedef enum {
     LIE_QWEN_ROUTED_Q2_SCALED,
     LIE_QWEN_ROUTED_Q2_SCALED_HALF,
     LIE_QWEN_ROUTED_F16,
-    LIE_QWEN_ROUTED_F16_PAIR
+    LIE_QWEN_ROUTED_F16_PAIR,
+    /* Diagnostic same-output Q2 prefill stage depth; original remains default. */
+    LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4,
+    /* Diagnostic exact-shape wave-owned operand delivery, default unchanged. */
+    LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE,
+    /* Diagnostic only: exact Q2 down shape, qualified target required. */
+    LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS
 } lie_qwen_routed_operation;
 typedef struct {
     lie_qwen_routed_operation operation;

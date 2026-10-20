@@ -1,0 +1,31 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Diagnostic-only Qwen Q2 verifier: trace actual HC norm buffer and low-rank rows and report selected route to locate first AR/vector mismatch.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                   std::uint32_t layer, bool ffn, hipStream_t stream,\n                   std::string* error_msg) {",
+      "new": "                   std::uint32_t layer, bool ffn, hipStream_t stream,\n                   std::string* error_msg, std::size_t row_override = 0) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::size_t row = static_cast<std::size_t>(config.hidden_size) *\n      (ffn ? config.hc_count : 1U);",
+      "new": "  const std::size_t row = row_override != 0 ? row_override :\n      static_cast<std::size_t>(config.hidden_size) *\n      (ffn ? config.hc_count : 1U);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  (void)lie_qwen_hc_epilogue_route_make(&epilogue_request, &epilogue_route);\n  const bool consume_deferred = epilogue_route.consume_deferred;",
+      "new": "  (void)lie_qwen_hc_epilogue_route_make(&epilogue_request, &epilogue_route);\n  if (MtpTracePosition() != UINT32_MAX && control_host_ != nullptr &&\n      control_host_->position <= MtpTracePosition() &&\n      MtpTracePosition() < control_host_->position + n_tokens) {\n    std::fprintf(stderr,\n        \"LIE_MTP_HC_ROUTE rows=%u normed=%u q8=%u half=%u down=%u up=%u scalar=%u kind=%u pair=%u\\n\",\n        n_tokens, static_cast<unsigned>(normed), static_cast<unsigned>(produce_q8),\n        static_cast<unsigned>(hc_state_.xn_half),\n        static_cast<unsigned>(m.down.type), static_cast<unsigned>(m.up.type),\n        static_cast<unsigned>(fused_scalar_projection),\n        static_cast<unsigned>(epilogue_route.kind),\n        static_cast<unsigned>(exact_verify_pair));\n  }\n  const bool consume_deferred = epilogue_route.consume_deferred;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!TraceMtpStage(c, s_.res, n, start_pos, 1000 + il, true, stream_, error_msg))\n      return false;\n    if (!HcMix",
+      "new": "    if (!TraceMtpStage(c, s_.res, n, start_pos, 1000 + il, true, stream_, error_msg) ||\n        !TraceMtpStage(c, s_.xn, n, start_pos, 1500 + il, true, stream_, error_msg))\n      return false;\n    if (!HcMix"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!TraceMtpStage(c, s_.mixed, n, start_pos, 2000 + il, true, stream_, error_msg))\n      return false;",
+      "new": "    if (!TraceMtpStage(c, s_.mixed, n, start_pos, 2000 + il, true, stream_, error_msg) ||\n        !TraceMtpStage(c, s_.lo, n, start_pos, 2500 + il, true, stream_,\n                       error_msg, c.hc_low_rank))\n      return false;"
+    }
+  ]
+}

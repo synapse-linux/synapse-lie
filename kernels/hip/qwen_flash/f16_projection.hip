@@ -2,6 +2,7 @@
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // One preserved numerical template for ordinary and fused projections.
 #include "lie/hip_qwen_f16_projection.h"
+#include "lie/hip_qwen_ssm_operand.h"
 #include "f16_math.hpp"
 #include "q8_layout.hpp"
 #include "hc_mix_epilogue.hpp"
@@ -79,7 +80,9 @@ struct AttentionProjectionOutput {
 /// and use the same ordered K16 products. y is [batch][m].
 template<int BM, int BN, int BK, int WM, int WN, int kRowGroup = 1,
          bool kHcMix = false, bool kSsmConv = false, bool kAttention = false,
-         bool kHalfWeights = false, bool kHcUpChains = false>
+         bool kHalfWeights = false, bool kHcUpChains = false,
+         bool kSsmScratchReuse = false, bool kPreparedSsmWeights = false,
+         bool kSsmSlidingEpilogue = false>
 __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
     const void* __restrict__ w, const __half* __restrict__ x,
     float* __restrict__ y, std::size_t batch, std::size_t runtime_m,
@@ -92,6 +95,15 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
   // Keep batch dynamic, including ragged token tiles and history tails.
   const std::size_t m = kSsmConv ? 16384 : runtime_m;
   const std::size_t k = kSsmConv ? 2560 : runtime_k;
+  // Prepared Q8 operands affect only weight loading. kHalfWeights also
+  // selects a different HC/input accumulation contract and must stay false.
+  static_assert(!kPreparedSsmWeights || (kSsmConv && !kHalfWeights &&
+    !kHcMix && !kAttention && !kHcUpChains && !kSsmScratchReuse &&
+    BM==256 && BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1));
+  constexpr bool kStoredHalf = kHalfWeights || kPreparedSsmWeights;
+  static_assert(!kSsmSlidingEpilogue || (kSsmConv && !kStoredHalf &&
+    !kHcMix && !kAttention && !kHcUpChains && !kSsmScratchReuse &&
+    BM==256 && BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1));
   static_assert(WM * WN == 8, "256 threads is 8 waves");
   static_assert(BM % (16 * WM) == 0 && BN % (16 * WN) == 0);
   constexpr int kRowTiles = BM / 16;
@@ -111,10 +123,20 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
   // One K block of one row or token is four 16-byte chunks; the chunks of
   // nearby rows are permuted so a fragment read (one row per lane, 64-byte
   // stride) covers all bank groups.
+  static_assert(!kSsmScratchReuse || (kSsmConv && !kHcMix && !kAttention &&
+                !kHalfWeights && !kHcUpChains && BM == 256 && BN == 64 &&
+                BK == 1 && WM == 8 && WN == 1 && kRowGroup == 1));
+  constexpr int kSsmScratchSlices = kSsmScratchReuse ? 4 : 8;
   constexpr int kLdsChunks = BK * (BM + BN) * 4;
   constexpr int kTransposeChunks = 8 * 16 * 36 * sizeof(float) / sizeof(uint4);
-  constexpr int kLdsStorage =
+  constexpr int kComputeStorage =
       kLdsChunks < kTransposeChunks ? kTransposeChunks : kLdsChunks;
+  // The smaller SSM feature tile retains the original per-wave 32-token
+  // convolution transpose; its compute panels alone are not large enough.
+  constexpr int kSsmTransposeChunks =
+      kSsmConv ? kSsmScratchSlices * kSsmProjectionTileTokens * 36 * sizeof(float) / sizeof(uint4) : 0;
+  constexpr int kLdsStorage = kComputeStorage < kSsmTransposeChunks
+                                ? kSsmTransposeChunks : kComputeStorage;
   static_assert(kLdsStorage * 16 >= 8 * 512 * 4, "epilogue transposes 16 KB");
   __shared__ __attribute__((aligned(16))) uint4 s_lds[kLdsStorage];
   auto* s_a = reinterpret_cast<uint4(*)[BM][4]>(s_lds);
@@ -149,14 +171,14 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
   for (int p = 0; p < kAPer; ++p) {
     const int idx = (p * kBlockThreads) + tid;
     const int r = r_block + (idx / BK);
-    // SSM launches64 full output-row blocks and two full K32 blocks.
+    // Both SSM geometries cover full feature tiles and full K32 blocks.
     a_live[p] = kSsmConv || (idx < kAUnits && r < m_i);
     // Interleave the four gate streams within the tile, without repacking
     // weights. Each group of four rows produces one mixed hidden element.
     const int weight_row = kHcMix ? (r % 4) * (m_i / 4) + r / 4 : r;
     a_ptr[p] = w_bytes +
                static_cast<std::size_t>(a_live[p] ? weight_row : (m_i - 1)) *
-                   static_cast<std::size_t>(num_kb) * (kHalfWeights ? 64 : 34);
+                   static_cast<std::size_t>(num_kb) * (kStoredHalf ? 64 : 34);
   }
   const __half* b_ptr[kBPer];
 #pragma unroll
@@ -168,7 +190,7 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
                    : nullptr;
   }
   uint4 a_codes[kAPer][2];
-  uint4 a_half[kHalfWeights ? kAPer : 1][4];
+  uint4 a_half[kStoredHalf ? kAPer : 1][4];
   std::uint32_t a_d[kAPer];
   uint4 b_data[kBPer][4];
 
@@ -177,7 +199,7 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
     for (int p = 0; p < kAPer; ++p) {
       const int kb = kb0 + (((p * kBlockThreads) + tid) % BK);
       const bool live = kSsmConv || (a_live[p] && kb < num_kb);
-      if constexpr (kHalfWeights) {
+      if constexpr (kStoredHalf) {
         const auto* src = reinterpret_cast<const uint4*>(
             a_ptr[p] + static_cast<std::size_t>(kb) * 64);
 #pragma unroll
@@ -221,7 +243,7 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
       }
       const int row = idx / BK;
       const int kk = idx % BK;
-      if constexpr (kHalfWeights) {
+      if constexpr (kStoredHalf) {
 #pragma unroll
         for (int c = 0; c < 4; ++c)
           s_a[kk][row][swizzle(row, c)] = a_half[p][c];
@@ -546,102 +568,152 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
   // The larger transpose still fits the projection's existing LDS allocation.
   constexpr unsigned kOutputTokens = kSsmConv ? kSsmProjectionTileTokens : 16;
   constexpr unsigned kOutputGroups = kOutputTokens / 16;
-  static_assert(8 * kOutputTokens * kOutputStride * sizeof(float) <=
+  static_assert(kSsmScratchSlices * kOutputTokens * kOutputStride * sizeof(float) <=
                 sizeof(s_lds));
   static_assert(kWaveRowTiles % 2 == 0, "the epilogue pairs row tiles");
   float* tile_scratch =
-      reinterpret_cast<float*>(s_lds) + wave_id * kOutputTokens * kOutputStride;
+      reinterpret_cast<float*>(s_lds) +
+      (kSsmScratchReuse ? wave_id % 4 : wave_id) * kOutputTokens * kOutputStride;
+  // The GEMM's final block barrier above retires all A/B readers. Four
+  // private slices can now be reused by two complete-wave cohorts. Every
+  // thread reaches the cohort barrier, including inactive cohort waves.
 #pragma unroll
-  for (int i = 0; i < kWaveRowTiles; i += 2) {
+  for (unsigned cohort = 0; cohort < (kSsmScratchReuse ? 2u : 1u); ++cohort) {
+    if (!kSsmScratchReuse || static_cast<unsigned>(wave_id / 4) == cohort) {
 #pragma unroll
-    for (int j = 0; j < kWaveTokTiles; j += kOutputGroups) {
-#pragma unroll
-      for (unsigned group = 0; group < kOutputGroups; ++group) {
-        // scratch[token][row], with 32 output rows per token.
-#pragma unroll
-        for (int l = 0; l < 8; ++l) {
-          tile_scratch[((sub_lane + group * 16) * kOutputStride) + (2 * l) +
-                       half_id] = acc[i][j + group][l];
-          tile_scratch[((sub_lane + group * 16) * kOutputStride) + 16 +
-                       (2 * l) + half_id] = acc[i + 1][j + group][l];
+      for (int i = 0; i < kWaveRowTiles; i += 2) {
+        // Diagnostic feature ownership: one lane retains one channel's four
+        // taps across all token tiles. The original matrix loop and transpose
+        // above are unchanged; no persistent layout or precision changes.
+        const unsigned sliding_row = r_block +
+            ((wave_row * kWaveRowTiles + i) * 16) + lane_id;
+        float4 sliding_taps{};
+        if constexpr (kSsmSlidingEpilogue) {
+          if (sliding_row < 10240)
+            sliding_taps = *reinterpret_cast<const float4*>(
+                conv_w + static_cast<std::size_t>(sliding_row) * 4);
         }
-      }
-      __builtin_amdgcn_wave_barrier();
-      const std::size_t r0 =
-          static_cast<std::size_t>(r_block) +
-          static_cast<std::size_t>((((wave_row * kWaveRowTiles) + i) * 16));
-      const std::size_t t0 =
-          static_cast<std::size_t>(t_block) +
-          static_cast<std::size_t>((((wave_tok * kWaveTokTiles) + j) * 16));
 #pragma unroll
-      for (unsigned group = 0; group < kOutputGroups; ++group) {
-        // Lane pair (2p, 2p + 1) stores token p's 32 rows as eight float4.
-        const int tok_l = (lane_id >> 1) + group * 16;
-        const int row_l = (lane_id & 1) * 16;
-        const std::size_t tok = t0 + static_cast<std::size_t>(tok_l);
-        const auto* src = reinterpret_cast<const float4*>(
-            tile_scratch + (tok_l * kOutputStride) + row_l);
-        if constexpr (kSsmConv) {
-          static_assert(BM == 256 && BN == 128 && BK == 2 && WM == 8 &&
-                        WN == 1);
-          static_assert(!kHcMix && kRowGroup == 1);
-          constexpr std::uint32_t channels = 10240;
-          if (tok < batch) {
+        for (int j = 0; j < kWaveTokTiles; j += kOutputGroups) {
 #pragma unroll
-            for (int v = 0; v < 4; ++v) {
-              const unsigned row = r0 + row_l + v * 4;
-              // Every float4 row fits the SSM M16384 grid.
-              const float4 current = src[v];
-              if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
-                  tok + 3 >= batch) {
-                *reinterpret_cast<float4*>(y + tok * m + row) = current;
+          for (unsigned group = 0; group < kOutputGroups; ++group) {
+            // scratch[token][row], with 32 output rows per token.
+#pragma unroll
+            for (int l = 0; l < 8; ++l) {
+              tile_scratch[((sub_lane + group * 16) * kOutputStride) + (2 * l) +
+                           half_id] = acc[i][j + group][l];
+              tile_scratch[((sub_lane + group * 16) * kOutputStride) + 16 +
+                           (2 * l) + half_id] = acc[i + 1][j + group][l];
+            }
+          }
+          __builtin_amdgcn_wave_barrier();
+          const std::size_t r0 =
+              static_cast<std::size_t>(r_block) +
+              static_cast<std::size_t>((((wave_row * kWaveRowTiles) + i) * 16));
+          const std::size_t t0 =
+              static_cast<std::size_t>(t_block) +
+              static_cast<std::size_t>((((wave_tok * kWaveTokTiles) + j) * 16));
+          if constexpr (kSsmSlidingEpilogue) {
+            // Neighbor lanes cover consecutive channels. A 32-token tile is
+            // read once per feature, carrying the previous three exact F32
+            // values instead of reloading overlapping four-tap windows.
+            // The first three outputs still belong to SsmConvBoundaryKernel.
+            float x0 = 0.0F, x1 = 0.0F, x2 = 0.0F;
+#pragma unroll
+            for (unsigned tok_l = 0; tok_l < kOutputTokens; ++tok_l) {
+              const std::size_t tok = t0 + tok_l;
+              if (tok < batch) {
+                const float current = tile_scratch[tok_l * kOutputStride + lane_id];
+                if (sliding_row >= 10240 || tok_l < 3 ||
+                    tok_l >= kOutputTokens - 3 || tok + 3 >= batch)
+                  y[tok * m + sliding_row] = current;
+                if (sliding_row < 10240 && tok_l >= 3)
+                  conv_out[tok * 10240 + sliding_row] =
+                      SsmConv4Value(sliding_taps, x0, x1, x2, current);
+                x0 = x1;
+                x1 = x2;
+                x2 = current;
               }
-              if (row < channels && tok_l >= 3) {
-                const float4 x0 = *reinterpret_cast<const float4*>(
-                    tile_scratch + (tok_l - 3) * kOutputStride + row_l + v * 4);
-                const float4 x1 = *reinterpret_cast<const float4*>(
-                    tile_scratch + (tok_l - 2) * kOutputStride + row_l + v * 4);
-                const float4 x2 = *reinterpret_cast<const float4*>(
-                    tile_scratch + (tok_l - 1) * kOutputStride + row_l + v * 4);
-                const float4 w0 =
-                    *reinterpret_cast<const float4*>(conv_w + (row + 0) * 4);
-                const float4 w1 =
-                    *reinterpret_cast<const float4*>(conv_w + (row + 1) * 4);
-                const float4 w2 =
-                    *reinterpret_cast<const float4*>(conv_w + (row + 2) * 4);
-                const float4 w3 =
-                    *reinterpret_cast<const float4*>(conv_w + (row + 3) * 4);
-                const float4 value{
-                    SsmConv4Value(w0, x0.x, x1.x, x2.x, current.x),
-                    SsmConv4Value(w1, x0.y, x1.y, x2.y, current.y),
-                    SsmConv4Value(w2, x0.z, x1.z, x2.z, current.z),
-                    SsmConv4Value(w3, x0.w, x1.w, x2.w, current.w)};
-                *reinterpret_cast<float4*>(conv_out + tok * channels + row) =
-                    value;
+            }
+          } else {
+#pragma unroll
+          for (unsigned group = 0; group < kOutputGroups; ++group) {
+            // Lane pair (2p, 2p + 1) stores token p's 32 rows as eight float4.
+            const int tok_l = (lane_id >> 1) + group * 16;
+            const int row_l = (lane_id & 1) * 16;
+            const std::size_t tok = t0 + static_cast<std::size_t>(tok_l);
+            const auto* src = reinterpret_cast<const float4*>(
+                tile_scratch + (tok_l * kOutputStride) + row_l);
+            if constexpr (kSsmConv) {
+              static_assert((BN == 128 && BK == 2 &&
+                             ((BM == 256 && WM == 8 && WN == 1) ||
+                              (BM == 128 && WM == 4 && WN == 2))) ||
+                            (BM == 256 && BN == 64 && BK == 1 && WM == 8 && WN == 1) ||
+                            (BM == 128 && BN == 256 && BK == 2 && WM == 4 && WN == 2));
+              static_assert(!kHcMix && kRowGroup == 1);
+              constexpr std::uint32_t channels = 10240;
+              if (tok < batch) {
+#pragma unroll
+                for (int v = 0; v < 4; ++v) {
+                  const unsigned row = r0 + row_l + v * 4;
+                  // Every float4 row fits the SSM M16384 grid.
+                  const float4 current = src[v];
+                  if (row >= channels || tok_l < 3 || tok_l >= kOutputTokens - 3 ||
+                      tok + 3 >= batch) {
+                    *reinterpret_cast<float4*>(y + tok * m + row) = current;
+                  }
+                  if (row < channels && tok_l >= 3) {
+                    const float4 x0 = *reinterpret_cast<const float4*>(
+                        tile_scratch + (tok_l - 3) * kOutputStride + row_l + v * 4);
+                    const float4 x1 = *reinterpret_cast<const float4*>(
+                        tile_scratch + (tok_l - 2) * kOutputStride + row_l + v * 4);
+                    const float4 x2 = *reinterpret_cast<const float4*>(
+                        tile_scratch + (tok_l - 1) * kOutputStride + row_l + v * 4);
+                    const float4 w0 =
+                        *reinterpret_cast<const float4*>(conv_w + (row + 0) * 4);
+                    const float4 w1 =
+                        *reinterpret_cast<const float4*>(conv_w + (row + 1) * 4);
+                    const float4 w2 =
+                        *reinterpret_cast<const float4*>(conv_w + (row + 2) * 4);
+                    const float4 w3 =
+                        *reinterpret_cast<const float4*>(conv_w + (row + 3) * 4);
+                    const float4 value{
+                        SsmConv4Value(w0, x0.x, x1.x, x2.x, current.x),
+                        SsmConv4Value(w1, x0.y, x1.y, x2.y, current.y),
+                        SsmConv4Value(w2, x0.z, x1.z, x2.z, current.z),
+                        SsmConv4Value(w3, x0.w, x1.w, x2.w, current.w)};
+                    *reinterpret_cast<float4*>(conv_out + tok * channels + row) =
+                        value;
+                  }
+                }
+              }
+            } else {
+              if (tok < batch && r0 + 32 <= m && ((tok * m) % 4 == 0)) {
+                auto* dst = reinterpret_cast<float4*>(
+                    y + (tok * m) + r0 + static_cast<std::size_t>(row_l));
+#pragma unroll
+                for (int q = 0; q < 4; ++q) {
+                  dst[q] = src[q];
+                }
+              } else if (tok < batch) {
+#pragma unroll
+                for (int q = 0; q < 16; ++q) {
+                  const std::size_t r = r0 + static_cast<std::size_t>(row_l + q);
+                  if (r < m) {
+                    y[(tok * m) + r] =
+                        tile_scratch[(tok_l * kOutputStride) + row_l + q];
+                  }
+                }
               }
             }
           }
-        } else {
-          if (tok < batch && r0 + 32 <= m && ((tok * m) % 4 == 0)) {
-            auto* dst = reinterpret_cast<float4*>(
-                y + (tok * m) + r0 + static_cast<std::size_t>(row_l));
-#pragma unroll
-            for (int q = 0; q < 4; ++q) {
-              dst[q] = src[q];
-            }
-          } else if (tok < batch) {
-#pragma unroll
-            for (int q = 0; q < 16; ++q) {
-              const std::size_t r = r0 + static_cast<std::size_t>(row_l + q);
-              if (r < m) {
-                y[(tok * m) + r] =
-                    tile_scratch[(tok_l * kOutputStride) + row_l + q];
-              }
-            }
           }
+          __builtin_amdgcn_wave_barrier();
         }
       }
-      __builtin_amdgcn_wave_barrier();
+    } // Active complete-wave cohort; no block barrier inside this predicate.
+    if constexpr (kSsmScratchReuse) {
+      if (cohort == 0) __syncthreads(); // All four slices retired before reuse.
     }
   }
 }
@@ -767,7 +839,13 @@ bool DenseF16GemmOwned(const void* w, const __half* x, float* out, std::size_t b
   // The same tile plan as the W8A8 route: a 128-token macro tile for wide
   // batches, 64-row tiles for narrow projections, 64 tokens below 96.
   constexpr int kBM = 128;
-  if (plan.route == LIE_QWEN_F16_NARROW) {
+  if (plan.route == LIE_QWEN_F16_OUTPUT_TILE128) {
+    // Plain K6144 output: no SSM/convolution transpose or history. Preserve
+    // each output's K16 sequence; trade output reuse for fewer live fragments.
+    hipLaunchKernelGGL((DenseF16GEMMKernel<128, 128, 2, 4, 2>),
+                      dim3(plan.grid_x, plan.grid_y),dim3(plan.threads),0,stream,
+                      w,x,out,batch,m,k);
+  } else if (plan.route == LIE_QWEN_F16_NARROW) {
     constexpr int kBN = 128;
     constexpr int kNarrowBM = 64;
     const dim3 grid(plan.grid_x, plan.grid_y);
@@ -800,16 +878,52 @@ bool DenseF16GemmOwned(const void* w, const __half* x, float* out, std::size_t b
   return true;
 }
 
+template<bool kPreparedWeights = false>
 bool DenseF16SsmGemmOwned(const void* w, const __half* x, const float* conv_w,
                      const float* history, float* qkvz, float* convolved,
                      std::uint32_t n_tokens, std::uint32_t m, std::uint32_t k,
                      std::uint32_t channels, std::uint32_t kernel,
                      hipStream_t stream, const lie_qwen_f16_projection_plan& plan) {
 
-  hipLaunchKernelGGL((DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true>),
+  if constexpr(kPreparedWeights) {
+    hipLaunchKernelGGL((DenseF16GEMMKernel<256,128,2,8,1,1,false,true,
+                                        false,false,false,false,true>),
+                     dim3(plan.grid_x,plan.grid_y),dim3(plan.threads),0,stream,
+                     w,x,qkvz,n_tokens,m,k,nullptr,nullptr,nullptr,conv_w,convolved);
+  } else if(plan.route == LIE_QWEN_F16_CONV_SLIDING) {
+    hipLaunchKernelGGL((DenseF16GEMMKernel<256,128,2,8,1,1,false,true,
+                                        false,false,false,false,false,true>),
+                     dim3(plan.grid_x,plan.grid_y),dim3(plan.threads),0,stream,
+                     w,x,qkvz,n_tokens,m,k,nullptr,nullptr,nullptr,conv_w,convolved);
+  } else if(plan.route == LIE_QWEN_F16_CONV_TILE128) {
+    hipLaunchKernelGGL((DenseF16GEMMKernel<128, 128, 2, 4, 2, 1, false, true>),
                      dim3(plan.grid_x, plan.grid_y), dim3(plan.threads), 0,
                      stream, w, x, qkvz, n_tokens, m, k, nullptr, nullptr,
                      nullptr, conv_w, convolved);
+  } else if(plan.route == LIE_QWEN_F16_CONV_ASPECT) {
+    // Same tile area, K stages and 2x8 accumulator fragments per wave as
+    // the original. Trade duplicate Q8 decoding for F16 token delivery.
+    hipLaunchKernelGGL((DenseF16GEMMKernel<128, 256, 2, 4, 2, 1, false, true>),
+                     dim3(plan.grid_x, plan.grid_y), dim3(plan.threads), 0,
+                     stream, w, x, qkvz, n_tokens, m, k, nullptr, nullptr,
+                     nullptr, conv_w, convolved);
+  } else if(plan.route == LIE_QWEN_F16_CONV_TILE64) {
+    hipLaunchKernelGGL((DenseF16GEMMKernel<256, 64, 1, 8, 1, 1, false, true>),
+                     dim3(plan.grid_x, plan.grid_y), dim3(plan.threads), 0,
+                     stream, w, x, qkvz, n_tokens, m, k, nullptr, nullptr,
+                     nullptr, conv_w, convolved);
+  } else if(plan.route == LIE_QWEN_F16_CONV_TILE64_COMPACT) {
+    hipLaunchKernelGGL((DenseF16GEMMKernel<256, 64, 1, 8, 1, 1, false, true,
+                                        false, false, false, true>),
+                     dim3(plan.grid_x, plan.grid_y), dim3(plan.threads), 0,
+                     stream, w, x, qkvz, n_tokens, m, k, nullptr, nullptr,
+                     nullptr, conv_w, convolved);
+  } else {
+    hipLaunchKernelGGL((DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, true>),
+                     dim3(plan.grid_x, plan.grid_y), dim3(plan.threads), 0,
+                     stream, w, x, qkvz, n_tokens, m, k, nullptr, nullptr,
+                     nullptr, conv_w, convolved);
+  }
   hipLaunchKernelGGL(
       SsmConvBoundaryKernel,
       dim3(plan.boundary_grid_x, plan.boundary_grid_y, 3),
@@ -825,6 +939,15 @@ extern "C" bool lie_hip_qwen_dense_f16(const void* w,const void* input,float* ou
   lie_qwen_f16_projection_plan p{};
   if(!w||!input||!out||!lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_DENSE_Q8,n,m,k,&p))return false;
   return lie::qwen_hip::f16_projection::DenseF16GemmOwned(w,static_cast<const __half*>(input),out,n,m,k,static_cast<hipStream_t>(stream),p);
+}
+extern "C" bool lie_hip_qwen_dense_f16_output_variant(bool tile128,const void* w,
+    const void* input,float* out,size_t n,size_t m,size_t k,void* stream) {
+  lie_qwen_f16_projection_plan p{};
+  if(!w||!input||!out||reinterpret_cast<uintptr_t>(w)%2||
+     reinterpret_cast<uintptr_t>(input)%16||reinterpret_cast<uintptr_t>(out)%4||
+     !lie_qwen_f16_output_variant_plan_make(tile128,n,m,k,&p))return false;
+  return lie::qwen_hip::f16_projection::DenseF16GemmOwned(w,
+      static_cast<const __half*>(input),out,n,m,k,static_cast<hipStream_t>(stream),p);
 }
 extern "C" bool lie_hip_qwen_unquantized_f16(const void* w,const void* input,float* out,
     size_t n,size_t m,size_t k,void* stream) {
@@ -859,8 +982,38 @@ extern "C" bool lie_hip_qwen_f16_hc_mix(lie_qwen_f16_projection_kind kind,
 extern "C" bool lie_hip_qwen_f16_ssm(const void* w,const void* input,const float* conv_w,
     const float* history,float* qkv,float* convolved,uint32_t n,uint32_t m,uint32_t k,
     uint32_t channels,uint32_t taps,void* stream) {
+  return lie_hip_qwen_f16_ssm_variant(false,w,input,conv_w,history,qkv,convolved,
+                                    n,m,k,channels,taps,stream);
+}
+extern "C" bool lie_hip_qwen_f16_ssm_variant(bool tile128,const void* w,const void* input,
+    const float* conv_w,const float* history,float* qkv,float* convolved,
+    uint32_t n,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void* stream) {
   lie_qwen_f16_projection_plan p{};
   if(!w||!input||!conv_w||!history||!qkv||!convolved||channels!=10240||taps!=4||
-    !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_SSM,n,m,k,&p))return false;
+    !lie_qwen_f16_ssm_variant_plan_make(tile128,n,m,k,&p))return false;
   return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned(w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,channels,taps,static_cast<hipStream_t>(stream),p);
+}
+
+extern "C" bool lie_hip_qwen_f16_ssm_schedule(lie_qwen_ssm_schedule schedule,
+    const void* w,const void* input,const float* conv_w,const float* history,
+    float* qkv,float* convolved,uint32_t n,uint32_t m,uint32_t k,
+    uint32_t channels,uint32_t taps,void* stream) {
+  lie_qwen_f16_projection_plan p{};
+  if(!w||!input||!conv_w||!history||!qkv||!convolved||channels!=10240||taps!=4||
+    !lie_qwen_f16_ssm_schedule_plan_make(schedule,n,m,k,&p))return false;
+  return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned(w,
+      static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,
+      channels,taps,static_cast<hipStream_t>(stream),p);
+}
+
+extern "C" int lie_hip_qwen_ssm_operand_apply(const lie_qwen_ssm_operand_io *io,
+    const lie_qwen_ssm_operand_plan *p,void *stream) {
+  lie_qwen_f16_projection_plan launch{};
+  if(!lie_qwen_ssm_operand_io_valid(io,p)||
+     !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_SSM,io->rows,p->m,p->k,&launch))return -1;
+  lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned<true>(io->operand,
+    static_cast<const __half *>(io->input),io->conv_weights,io->history,
+    io->qkv,io->convolved,io->rows,p->m,p->k,10240,4,
+    static_cast<hipStream_t>(stream),launch);
+  return hipGetLastError()==hipSuccess?0:-3;
 }

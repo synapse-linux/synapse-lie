@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_PREPARATION_ABI 3u
+#define LIE_PREPARATION_ABI 4u
 #define LIE_PREPARATION_INFO_ABI 2u
 typedef struct {
     uint32_t abi_version, struct_bytes;
@@ -77,6 +77,11 @@ typedef struct {
      * at submit/promotion, not at hint creation. */
     lie_status (*lookahead)(lie_sequence *, uint64_t parent,
                             const int32_t *prefix, size_t count, lie_error *);
+    /* Optional deferred-data binding. The provider validates the same copied
+     * frontier as bind, but may select a pending read. Its numerical forward
+     * must wait at the first actual row dependency and cannot consume partial
+     * rows. The core still owns the ticket and releases it after forward. */
+    lie_status (*bind_pending)(lie_sequence *, uint64_t, lie_error *);
 } lie_preparation_api;
 /* Caller initializes ABI/size. Unsupported leaves the destination unchanged.
  * A supported table is immutable for the model lifetime. This contract does

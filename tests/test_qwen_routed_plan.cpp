@@ -32,7 +32,10 @@ static void require(bool ok, const char *message) {
 static lie_qwen_routed_bindings views(const lie_qwen_routed_request &r, bool half = false) {
     auto ptr = [](uintptr_t n) { return reinterpret_cast<void *>(n); };
     bool pair = r.operation == LIE_QWEN_ROUTED_F16_PAIR;
-    bool halfout = half || pair || r.operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF;
+    bool halfout = half || pair || r.operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF ||
+                   r.operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4 ||
+                   r.operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE ||
+                   r.operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS;
     return {ptr(0x1000),
             ptr(0x1100),
             ptr(0x2000),
@@ -79,6 +82,10 @@ static bool original(const lie_qwen_routed_request &r, bool half = false) {
         return ref::RoutedGatedF16Gemm(
             b.weights, b.up, static_cast<ref::WeightType>(r.storage_type), h, b.tiles, r.tiles,
             r.tile_rows, b.bounds, b.rows_in, b.rows_out, oh, r.m, r.k, nullptr);
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4:
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE:
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS:
+        return false; // New diagnostic has a separate explicit dispatch test.
     }
     return false;
 }
@@ -194,6 +201,134 @@ int main() {
                             "pack launch/error");
                 ++cases;
             }
+        // Exercise the real candidate dispatcher against the literal parent's
+        // arguments. Only the admitted stage depth changes; output maps,
+        // inverse scales and reinterpretation of the half destination do not.
+        for (uint32_t tiles : {1u, 13u, 257u}) {
+            lie_qwen_routed_request candidate{
+                LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4, 10, 48, tiles, 2560, 640, false};
+            auto parent = candidate;
+            parent.operation = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
+            ref::launches.clear(); ref::last_error_queries = 0;
+            require(original(parent), "literal Q2 parent refused");
+            auto expected = ref::launches[0]; expected.tag.bk = 4;
+            ref::launches.clear(); ref::last_error_queries = 0;
+            auto binding = views(candidate);
+            require(lie_hip_qwen_routed(&candidate, &binding, nullptr), "Q2 stage4 refused");
+            require(ref::launches.size() == 1 && ref::last_error_queries == 1,
+                    "Q2 stage4 error/cardinality");
+            same(expected, ref::launches[0]);
+            for (unsigned bad = 0; bad < 8; ++bad) {
+                auto rbad = candidate;
+                switch (bad) {
+                case 0: rbad.m = 2559; break;
+                case 1: rbad.k = 768; break;
+                case 2: rbad.tile_rows = 16; break;
+                case 3: rbad.tile_rows = 64; break;
+                case 4: rbad.packed = true; break;
+                case 5: rbad.storage_type = LIE_GGUF_IQ2_XXS; break;
+                case 6: rbad.tiles = 0; break;
+                case 7: rbad.m = SIZE_MAX; break;
+                }
+                lie_qwen_routed_plan plan, saved;
+                std::memset(&plan, 0xa5, sizeof(plan)); saved = plan;
+                ref::launches.clear();
+                require(!lie_qwen_routed_plan_make(&rbad, &plan) &&
+                            !std::memcmp(&plan, &saved, sizeof(plan)),
+                        "Q2 stage4 invalid plan changed output");
+                require(!lie_hip_qwen_routed(&rbad, &binding, nullptr) &&
+                            ref::launches.empty(), "invalid Q2 stage4 launched");
+            }
+            auto absent = binding; absent.inverse = nullptr;
+            require(!lie_qwen_routed_bindings_valid(&candidate, &absent), "Q2 inverse missing");
+            absent = binding; absent.output_half = nullptr;
+            require(!lie_qwen_routed_bindings_valid(&candidate, &absent), "Q2 half output missing");
+            ++cases;
+        }
+        for (uint32_t tiles : {1u, 13u, 257u}) {
+            lie_qwen_routed_request candidate{
+                LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE, 10, 48, tiles, 2560, 640, false};
+            auto parent = candidate;
+            parent.operation = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
+            ref::launches.clear(); ref::last_error_queries = 0;
+            require(original(parent), "literal Q2 parent refused");
+            auto expected = ref::launches[0]; expected.kernel = "RoutedQ2WaveStageKernel";
+            expected.tag.kernel = "RoutedQ2WaveStageKernel";
+            ref::launches.clear(); ref::last_error_queries = 0;
+            auto binding = views(candidate);
+            require(lie_hip_qwen_routed(&candidate, &binding, nullptr), "Q2 wave stage refused");
+            require(ref::launches.size() == 1 && ref::last_error_queries == 1,
+                    "Q2 wave stage error/cardinality");
+            same(expected, ref::launches[0]);
+            for (unsigned bad = 0; bad < 8; ++bad) {
+                auto rbad = candidate;
+                switch (bad) {
+                case 0: rbad.m = 2559; break;
+                case 1: rbad.k = 768; break;
+                case 2: rbad.tile_rows = 16; break;
+                case 3: rbad.tile_rows = 64; break;
+                case 4: rbad.packed = true; break;
+                case 5: rbad.storage_type = LIE_GGUF_IQ2_XXS; break;
+                case 6: rbad.tiles = 0; break;
+                case 7: rbad.m = SIZE_MAX; break;
+                }
+                lie_qwen_routed_plan plan, saved;
+                std::memset(&plan, 0xa5, sizeof(plan)); saved = plan;
+                ref::launches.clear();
+                require(!lie_qwen_routed_plan_make(&rbad, &plan) &&
+                            !std::memcmp(&plan, &saved, sizeof(plan)),
+                        "Q2 wave stage invalid plan changed output");
+                require(!lie_hip_qwen_routed(&rbad, &binding, nullptr) &&
+                            ref::launches.empty(), "invalid Q2 wave stage launched");
+            }
+            auto absent = binding; absent.inverse = nullptr;
+            require(!lie_qwen_routed_bindings_valid(&candidate, &absent), "Q2 inverse missing");
+            absent = binding; absent.output_half = nullptr;
+            require(!lie_qwen_routed_bindings_valid(&candidate, &absent), "Q2 half output missing");
+            ++cases;
+        }
+        for (uint32_t tiles : {1u, 13u, 257u}) {
+            lie_qwen_routed_request candidate{
+                LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS, 10, 48, tiles, 2560, 640, false};
+            auto parent = candidate;
+            parent.operation = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
+            ref::launches.clear(); ref::last_error_queries = 0;
+            require(original(parent), "literal Q2 parent refused");
+            auto expected = ref::launches[0]; expected.kernel = "RoutedQ2BankedStorageKernel";
+            expected.tag.kernel = "RoutedQ2BankedStorageKernel";
+            ref::launches.clear(); ref::last_error_queries = 0;
+            auto binding = views(candidate);
+            require(lie_hip_qwen_routed(&candidate, &binding, nullptr), "Q2 bank layout refused");
+            require(ref::launches.size() == 1 && ref::last_error_queries == 1,
+                    "Q2 bank layout error/cardinality");
+            same(expected, ref::launches[0]);
+            for (unsigned bad = 0; bad < 8; ++bad) {
+                auto rbad = candidate;
+                switch (bad) {
+                case 0: rbad.m = 2559; break;
+                case 1: rbad.k = 768; break;
+                case 2: rbad.tile_rows = 16; break;
+                case 3: rbad.tile_rows = 64; break;
+                case 4: rbad.packed = true; break;
+                case 5: rbad.storage_type = LIE_GGUF_IQ2_XXS; break;
+                case 6: rbad.tiles = 0; break;
+                case 7: rbad.m = SIZE_MAX; break;
+                }
+                lie_qwen_routed_plan plan, saved;
+                std::memset(&plan, 0xa5, sizeof(plan)); saved = plan;
+                ref::launches.clear();
+                require(!lie_qwen_routed_plan_make(&rbad, &plan) &&
+                            !std::memcmp(&plan, &saved, sizeof(plan)),
+                        "Q2 bank layout invalid plan changed output");
+                require(!lie_hip_qwen_routed(&rbad, &binding, nullptr) &&
+                            ref::launches.empty(), "invalid Q2 bank layout launched");
+            }
+            auto absent = binding; absent.inverse = nullptr;
+            require(!lie_qwen_routed_bindings_valid(&candidate, &absent), "Q2 inverse missing");
+            absent = binding; absent.output_half = nullptr;
+            require(!lie_qwen_routed_bindings_valid(&candidate, &absent), "Q2 half output missing");
+            ++cases;
+        }
         lie_qwen_routed_plan p;
         lie_qwen_routed_request r{LIE_QWEN_ROUTED_Q2, 10, 64, 1, SIZE_MAX, 640, false};
         require(!lie_qwen_routed_plan_make(&r, &p), "row overflow accepted");

@@ -19,8 +19,10 @@ static lie_core *start(unsigned slots, bool cache) {
   fake_calls_reset(); fake_live_sessions(true);
   lie_core_options o; lie_core_options_init(&o);
   o.model_path=":fixture:"; o.context=512; o.chunk=16; o.max_active=slots;
-  o.prefix_cache_bytes=cache?1024*1024:0;
-  o.cache_policy.enabled=cache; o.cache_policy.min_tokens=1;
+  o.prefix_cache_bytes=1024*1024;
+  /* These cases isolate resident reuse from optional snapshot capture. */
+  o.cache_policy.enabled=true; o.cache_policy.min_tokens=1;
+  if(!cache){o.cache_policy.cold_max_tokens=0;o.cache_policy.capture_finish=false;}
   o.cache_policy.boundary_trim_tokens=o.cache_policy.boundary_align_tokens=0;
   o.cache_policy.continued_interval_tokens=0;
   lie_core *c=lie_core_create(&o); assert(c); wait_state(c,LIE_READY); return c;
@@ -104,9 +106,14 @@ static void text_boundary(void) {
    * merges 'ab', so exact token matching cannot reuse the old physical IDs. */
   char text[260];text[0]='a';text[1]='b';memset(text+2,'Z',256);text[258]='!';
   r.text=text;r.text_bytes=259;fake_tokenizer_merge(true);j=NULL;
-  assert(!lie_core_submit(c,&r,&j));lie_job_info b=consume(j,true);lie_job_release(j);
-  assert(b.live_cached_tokens==3&&b.prefill_tokens==1&&b.prompt_tokens==4);
-  assert(fake_calls_snapshot().create==1);stop(c,false);fake_tokenizer_merge(false);
+  assert(!lie_core_submit(c,&r,&j));lie_job_info b=consume(j,true);
+  int32_t ids[260];size_t count=0;
+  assert(lie_job_prompt_tokens(j,ids,260,&count)==LIE_OK&&count==258);
+  assert(ids[0]==500&&ids[257]==128+'!');
+  for(size_t i=1;i<257;++i)assert(ids[i]==128+'Z');
+  lie_job_release(j);
+  assert(!b.live_cached_tokens&&b.prefill_tokens==258&&b.prompt_tokens==258);
+  assert(fake_calls_snapshot().create==2);stop(c,false);fake_tokenizer_merge(false);
 }
 static void request_controls(void) {
   lie_core *c=start(1,false);int32_t a[]={0,10};
@@ -139,8 +146,40 @@ static void shutdown_failure(void) {
   lie_job *j=submit(c,a,2);consume(j,true);lie_job_release(j);
   fake_close_fault(true);stop(c,true);
 }
+static void zero_snapshot_budget_keeps_live_reuse(void) {
+  fake_calls_reset();fake_live_sessions(true);
+  lie_core_options o;lie_core_options_init(&o);
+  o.model_path=":fixture:";o.context=512;o.chunk=16;o.max_active=1;
+  o.prefix_cache_bytes=0; /* Host snapshots off; device session stays live. */
+  lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
+  int32_t a[]={0,10,10,10}, continuation[]={0,10,10,10,0,1,10,10};
+  lie_job *j=submit(c,a,4);lie_job_info first=consume(j,true);lie_job_release(j);
+  assert(!first.cached_tokens&&!first.live_cached_tokens&&first.prefill_tokens==4);
+  assert(fake_calls_snapshot().create==1&&!fake_calls_snapshot().close);
+  j=submit(c,continuation,8);lie_job_info second=consume(j,true);lie_job_release(j);
+  assert(second.cached_tokens==6&&second.live_cached_tokens==6&&!second.ssd_cached_tokens);
+  assert(second.prefill_tokens==2&&second.prefill_calls==1);
+  assert(fake_calls_snapshot().create==1&&!fake_calls_snapshot().close);
+  stop(c,false);
+}
+static void explicit_live_cache_off_is_cold(void) {
+  fake_calls_reset();fake_live_sessions(true);
+  lie_core_options o;lie_core_options_init(&o);
+  o.model_path=":fixture:";o.context=512;o.chunk=16;o.max_active=1;
+  o.live_session_cache=false;o.prefix_cache_bytes=0;
+  lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
+  int32_t a[]={0,10,10,10}, continuation[]={0,10,10,10,0,1,10,10};
+  lie_job *j=submit(c,a,4);consume(j,true);lie_job_release(j);
+  assert(fake_calls_snapshot().create==1&&fake_calls_snapshot().close==1);
+  j=submit(c,continuation,8);lie_job_info second=consume(j,true);lie_job_release(j);
+  assert(!second.cached_tokens&&!second.live_cached_tokens&&!second.ssd_cached_tokens);
+  assert(second.prefill_tokens==8&&second.prefill_calls==1);
+  assert(fake_calls_snapshot().create==2&&fake_calls_snapshot().close==2);
+  stop(c,false);
+}
 int main(void) {
   single_slot();alternating();two_slots();text_boundary();request_controls();
-  eviction_failure();shutdown_failure();
+  eviction_failure();shutdown_failure();zero_snapshot_budget_keeps_live_reuse();
+  explicit_live_cache_off_is_cold();
   puts("resident session owner: PASS (synthetic, no inference)");return 0;
 }

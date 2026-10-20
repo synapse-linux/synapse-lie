@@ -22,6 +22,9 @@ int main() {
       0, 4095, 4096, 4097, 8192, 32768, 32769, 131072, 262144};
   MtpBatchController reference;
   lie_qwen_mtp_batch owned{};
+#ifdef LIE_TEST_MTP_CACHED_VECTOR
+  owned.policy=LIE_QWEN_MTP_POLICY_CACHED_VECTOR;
+#endif
   std::vector<MtpLengthController> lengths;
   lengths.reserve(8);
   for (unsigned i = 0; i < 8; ++i) lengths.emplace_back(7, i + 1);
@@ -30,6 +33,13 @@ int main() {
   for (const auto context : contexts) {
     for (std::size_t concurrency = 1; concurrency <= 8; ++concurrency) {
       for (unsigned cycle = 0; cycle < 96; ++cycle) {
+#ifdef LIE_TEST_MTP_CACHED_VECTOR
+        if(cycle%23==17) {
+          reference.SkipCycle();
+          lie_qwen_mtp_batch_skip_cycle(&owned);
+          assert(owned.last_concurrency==0 && owned.stable_cycles==0);
+        }
+#endif
         std::array<MtpBatchController::Row, 8> original_rows{};
         std::array<lie_qwen_mtp_batch_row, 8> owned_rows{};
         for (std::size_t i = 0; i < concurrency; ++i) {

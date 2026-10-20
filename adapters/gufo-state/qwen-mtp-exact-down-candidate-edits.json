@@ -1,0 +1,46 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in exact Rows4 down over1..8 complete ten-slot targets. Original encoded Q2_K/Q8_1, accumulation, epilogue and state rules retained. Used only inside the grouped-gate exact2/3 target path; numerical qualification precedes model performance.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/q2_decode_down_rows.hip",
+      "old": "static int Q2DownRows4(lie_gpu_scratch *arena_owner, const void* weights,const float* x,const int32_t* ids,float* out,hipStream_t stream) {\n  if(!weights||!x||!ids||!out)return -1;",
+      "new": "static int Q2DownRows4(lie_gpu_scratch *arena_owner, const void* weights,const float* x,const int32_t* ids,float* out,hipStream_t stream, uint32_t target_rows) {\n  if(!weights||!x||!ids||!out||target_rows<1||target_rows>8)return -1;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/q2_decode_down_rows.hip",
+      "old": "  constexpr uint32_t slots=10,input_k=640,physical_k=768,rows=2560;",
+      "new": "  constexpr uint32_t input_k=640,physical_k=768,rows=2560;\n  const uint32_t slots=10*target_rows;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/q2_decode_down_rows.hip",
+      "old": "int Q2DecodeDownRows4(lie_gpu_scratch *arena_owner, const void* weights,const float* x,const int32_t* ids,float* out,hipStream_t stream){return qfn_mmq::Q2DownRows4(arena_owner, weights,x,ids,out,stream);}",
+      "new": "int Q2DecodeDownRows4(lie_gpu_scratch *arena_owner, const void* weights,const float* x,const int32_t* ids,float* out,hipStream_t stream, std::uint32_t target_rows){return qfn_mmq::Q2DownRows4(arena_owner, weights,x,ids,out,stream,target_rows);}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hpp",
+      "old": "// Original Q2_K/Q8_1 scalar down, fixed2560/640/768 and ten slots.\nint Q2DecodeDownRows4(lie_gpu_scratch *arena_owner, const void* weights, const float* x, const int32_t* ids,\n                      float* out, hipStream_t stream);",
+      "new": "// Original Q2_K/Q8_1 Rows4 down, fixed2560/640/768. Each target row\n// has ten independent slots; target_rows1 retains the original launch.\nint Q2DecodeDownRows4(lie_gpu_scratch *arena_owner, const void* weights, const float* x, const int32_t* ids,\n                      float* out, hipStream_t stream, std::uint32_t target_rows = 1);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    for (std::uint32_t row = 0; row < rows; ++row) {\n      UseScratch(RowScratch(base, row));\n      if (!MoeExperts(l, s_.mixed, s_.block_out, 1, error_msg, true)) {",
+      "new": "    const char* exact_down = std::getenv(\"LIE_QWEN_MTP_EXACT_DOWN\");\n    const bool down_ready = exact_down && std::strcmp(exact_down, \"1\") == 0;\n    if (down_ready && Q2DecodeDownRows4(mmq_scratch_, l.ffn_down_exps.data,\n                                       s_.gate_e, s_.ids, s_.down_e,\n                                       stream_, rows) != 0) {\n      AssignError(error_msg, \"exact batched Q2 down failed\");\n      return false;\n    }\n    for (std::uint32_t row = 0; row < rows; ++row) {\n      UseScratch(RowScratch(base, row));\n      if (!MoeExperts(l, s_.mixed, s_.block_out, 1, error_msg, true, down_ready)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                          std::string* error_msg, bool gated_ready) const {",
+      "new": "                          std::string* error_msg, bool gated_ready,\n                          bool down_ready) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (dispatch.generic_q2_down) {",
+      "new": "    if (down_ready) {\n      // The complete original Rows4 down was queued before the scalar\n      // epilogues. Keep its per-row output; do not quantize or overwrite it.\n    } else if (dispatch.generic_q2_down) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                  bool gated_ready = false) const;",
+      "new": "                  bool gated_ready = false, bool down_ready = false) const;"
+    }
+  ]
+}

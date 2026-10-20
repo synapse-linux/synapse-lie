@@ -11,6 +11,10 @@ extern "C" {
 bool lie_hip_qwen_moe_vector(const lie_qwen_moe_vector_shape *, const void *weights, const void *up,
                              const void *input, const int32_t *ids, int32_t *groups, float *out,
                              void *stream);
+/* Opt-in IQ2 fragment reuse, same borrowing and grouping contract. */
+bool lie_hip_qwen_moe_iq2_fragment(const lie_qwen_moe_vector_shape *, const void *gate,
+                                   const void *up, const void *input, const int32_t *ids,
+                                   int32_t *groups, float *out, void *stream);
 /* Internal wave64 numerical entry, with the same borrowed contract. */
 bool lie_hip_qwen_moe_batch_wave64(const void *gate, const void *up, const void *input,
                                    const int32_t *groups, float *out, uint32_t k, uint32_t rows,

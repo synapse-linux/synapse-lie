@@ -71,11 +71,11 @@ lie_prepare_result lie_core_prepare_job(lie_core *w, size_t index,
   if(rc==LIE_OK)rc=lie_core_steering_refresh(j,&error);
   if(rc!=LIE_OK){if(rc==LIE_BACKEND_FAILED)lie_worker_poison(w,&error);lie_core_finish_job(w,index,rc==LIE_BACKEND_FAILED?LIE_FINISH_BACKEND:rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_INVALID,error.message);return LIE_PREP_FINISHED;}
   bool resident_text = lie_core_resident_text(w,j);
-  bool snapshot_text = (w->options.prefix_cache_bytes || w->store) &&
+  bool snapshot_text = !j->explicit_checkpoint && (w->options.prefix_cache_bytes || w->store) &&
                        w->options.cache_policy.enabled &&
                        w->options.cache_policy.text_prefix &&
                        j->request.kind != LIE_INPUT_TOKENS;
-  if (!j->text_complete && (resident_text || w->store || snapshot_text)) {
+  if (!j->text_complete && !j->explicit_checkpoint && (resident_text || w->store || snapshot_text)) {
     j->text_complete = lie_core_cache_render_prompt(w, j);
     j->text_lookup = !j->schedule && !j->request.image_count &&
                      j->request.kind != LIE_INPUT_TOKENS &&

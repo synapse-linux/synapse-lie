@@ -1,0 +1,17 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Unpromoted decode-only independent row-wave workgroup geometry; native arithmetic unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_gpu_selection.h\"",
+      "new": "#include \"lie/hip_gpu_selection.h\"\n#include \"lie/hip_qwen_vector.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (qfn_mmq_q8_0_dense_vec_preq(\n            w.data, nullptr, q.data, out, static_cast<int>(w.rows),\n            static_cast<int>(q.n), static_cast<int>(w.cols), stream_) != 0) {",
+      "new": "    // Diagnostic geometry; semantic phase and exact eligibility stay in C17.\n    static const std::uint32_t row_waves = [] {\n      const char* p = std::getenv(\"LIE_QWEN_AR_Q8_ROW_WAVES\");\n      return p && (p[0] == '4' || p[0] == '8') && p[1] == '\\0'\n          ? static_cast<std::uint32_t>(p[0] - '0') : 0u;\n    }();\n    const lie_qwen_dense_request request{static_cast<std::uint32_t>(w.type),\n        w.cols, w.rows, q.n, prefill_phase, model_->max_half_cols()};\n    lie_qwen_vector_plan row_plan{};\n    const bool grouped_rows = row_waves &&\n        lie_qwen_vector_row_waves_plan_make(&request, row_waves, &row_plan);\n    const int vector_status = grouped_rows\n        ? lie_hip_qwen_q8_vector_row_waves(w.data, q.data, out, &request, row_waves, stream_)\n        : qfn_mmq_q8_0_dense_vec_preq(w.data, nullptr, q.data, out,\n            static_cast<int>(w.rows), static_cast<int>(q.n),\n            static_cast<int>(w.cols), stream_);\n    if (vector_status != 0) {"
+    }
+  ]
+}

@@ -106,25 +106,63 @@ extern "C" bool lie_hip_qwen_hc_combine(float* res, const float* block_out, cons
   return true;
 }
 
-extern "C" bool lie_hip_qwen_hc_combine_f32_half(float* res, const float* block_out, const float* inject,
-                      uint32_t inject_parts, const float* gamma, float* xn,
-                      void* norm_half_buffer, uint32_t n_tokens,
-                      uint32_t hidden, uint32_t streams, float eps,
-                      void* stream_handle) {
-  const auto stream=static_cast<hipStream_t>(stream_handle);
-  auto* norm_half=static_cast<__half*>(norm_half_buffer);
+static bool launch_combine_f32_half(lie_qwen_hc_operation operation,
+    float* res, const float* block_out, const float* inject,
+    uint32_t inject_parts, const float* gamma, float* xn, void* norm_half_buffer,
+    uint32_t n_tokens, uint32_t hidden, uint32_t streams, float eps,
+    void* stream_handle) {
   const lie_qwen_hc_shape shape{n_tokens,hidden,streams,inject_parts,0,0,0,false};
   lie_qwen_hc_plan plan{};
-  if(!lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32_HALF,&shape,&plan))return false;
-
-  if (res == nullptr || block_out == nullptr || inject == nullptr ||
-      gamma == nullptr || xn == nullptr || norm_half == nullptr) {
+  if (!lie_qwen_hc_plan_make(operation, &shape, &plan)) return false;
+  if (!res || !block_out || !inject || !gamma || !xn || !norm_half_buffer)
     return false;
+  if ((reinterpret_cast<uintptr_t>(res) | reinterpret_cast<uintptr_t>(block_out) |
+       reinterpret_cast<uintptr_t>(gamma) | reinterpret_cast<uintptr_t>(xn)) % 16 ||
+      reinterpret_cast<uintptr_t>(norm_half_buffer) % 4 ||
+      reinterpret_cast<uintptr_t>(inject) % 4) return false;
+  const auto stream=static_cast<hipStream_t>(stream_handle);
+  auto* norm_half=static_cast<__half*>(norm_half_buffer);
+  if (plan.route == LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE) {
+    hipLaunchKernelGGL((HcCombineF32HalfKernel<true>),
+        dim3(plan.grid_x,plan.grid_y), dim3(plan.threads), 0, stream,
+        res, block_out, inject, inject_parts, gamma, xn, norm_half, hidden, eps);
+  } else {
+    hipLaunchKernelGGL((HcCombineF32HalfKernel<false>),
+        dim3(plan.grid_x,plan.grid_y), dim3(plan.threads), 0, stream,
+        res, block_out, inject, inject_parts, gamma, xn, norm_half, hidden, eps);
   }
-  hipLaunchKernelGGL(HcCombineF32HalfKernel, dim3(plan.grid_x,plan.grid_y), dim3(plan.threads), 0,
-                     stream, res, block_out, inject, inject_parts, gamma, xn,
-                     norm_half, hidden, eps);
   return true;
+}
+
+extern "C" bool lie_hip_qwen_hc_combine_f32_half(float* res,
+    const float* block_out, const float* inject, uint32_t inject_parts,
+    const float* gamma, float* xn, void* norm_half_buffer, uint32_t n_tokens,
+    uint32_t hidden, uint32_t streams, float eps, void* stream_handle) {
+#if defined(LIE_HC_WAVE_SCALE_GFX1151) && LIE_HC_WAVE_SCALE_GFX1151
+  constexpr auto operation=LIE_QWEN_HC_COMBINE_F32_HALF_AUTO;
+#else
+  constexpr auto operation=LIE_QWEN_HC_COMBINE_F32_HALF;
+#endif
+  return launch_combine_f32_half(operation, res, block_out, inject, inject_parts,
+      gamma, xn, norm_half_buffer, n_tokens, hidden, streams, eps, stream_handle);
+}
+
+extern "C" bool lie_hip_qwen_hc_combine_f32_half_native(float* res,
+    const float* block_out, const float* inject, uint32_t inject_parts,
+    const float* gamma, float* xn, void* norm_half_buffer, uint32_t n_tokens,
+    uint32_t hidden, uint32_t streams, float eps, void* stream_handle) {
+  return launch_combine_f32_half(LIE_QWEN_HC_COMBINE_F32_HALF,
+      res, block_out, inject, inject_parts, gamma, xn, norm_half_buffer,
+      n_tokens, hidden, streams, eps, stream_handle);
+}
+
+extern "C" bool lie_hip_qwen_hc_combine_f32_half_wave_scale(float* res,
+    const float* block_out, const float* inject, uint32_t inject_parts,
+    const float* gamma, float* xn, void* norm_half_buffer, uint32_t n_tokens,
+    uint32_t hidden, uint32_t streams, float eps, void* stream_handle) {
+  return launch_combine_f32_half(LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE,
+      res, block_out, inject, inject_parts, gamma, xn, norm_half_buffer,
+      n_tokens, hidden, streams, eps, stream_handle);
 }
 
 extern "C" bool lie_hip_qwen_hc_moe_f32(float* res, const float* expert_out, const float* weights,

@@ -1,0 +1,20 @@
+{
+  "schema": "synapse-lie.numerical-port.v1",
+  "origin": {
+    "license": "MIT",
+    "upstream": "Gufo",
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "source": "Retained RoutedQ2HalfStorageKernel arithmetic and staging"
+  },
+  "candidate": "kernels/hip/qwen_flash/q2_wmma_banks.hpp",
+  "integration": "RoutedQ2HalfStorageKernel kWmmaBanks specialization",
+  "caller": "lie_hip_qwen_routed / LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS",
+  "scope": "Diagnostic gfx1151 Q2_K M2560 logicalK640 physicalK768 BM128 BN48 BK2 only",
+  "algorithm": "Original encoded Q2, palette reconstruction, K16 order, inverse multiply and half epilogue; register-allocation identity around the compiler WMMA intrinsic",
+  "idea_reference": "https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20260914/2039785.html",
+  "idea_status": "Source-derived bank-placement hypothesis from LLVM PR205530; no compiler-patch import, merged-status or measured hardware-conflict claim",
+  "first_party_change": "Constrained empty-asm allocation identities, narrow C17 diagnostic selector and validation",
+  "default_selected": false,
+  "gpu_qualification": "not run",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r62-wmma-register-audit"
+}

@@ -32,6 +32,22 @@ bool lie_hip_qwen_hc_combine_f32_half(float* res, const float* block_out, const 
                       void* norm_half_buffer, uint32_t n_tokens,
                       uint32_t hidden, uint32_t streams, float eps,
                       void* stream_handle);
+/* Retained native entry for internal matched qualification. */
+bool lie_hip_qwen_hc_combine_f32_half_native(float* res,
+                      const float* block_out, const float* inject,
+                      uint32_t inject_parts, const float* gamma, float* xn,
+                      void* norm_half_buffer, uint32_t n_tokens,
+                      uint32_t hidden, uint32_t streams, float eps,
+                      void* stream_handle);
+/* Explicit internal gfx1151 qualification entry.
+ * Same residual/F32 norm/F16 norm, ascending partial sum and existing barrier.
+ * Enqueue-only; allocation/synchronization remain with the stream owner. */
+bool lie_hip_qwen_hc_combine_f32_half_wave_scale(float* res,
+                      const float* block_out, const float* inject,
+                      uint32_t inject_parts, const float* gamma, float* xn,
+                      void* norm_half_buffer, uint32_t n_tokens,
+                      uint32_t hidden, uint32_t streams, float eps,
+                      void* stream_handle);
 bool lie_hip_qwen_hc_moe_f32(float* res, const float* expert_out, const float* weights,
                      const float* shared_out, const float* gate,
                      uint32_t gate_stride, uint32_t used,

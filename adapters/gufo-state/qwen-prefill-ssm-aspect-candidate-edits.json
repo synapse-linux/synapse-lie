@@ -1,0 +1,12 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Unpromoted same-area SSM aspect, BM128/BN256/BK2/WM4/WN2; original default retained",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "    if (p && p[0] == '2' && p[1] == '\\0') return LIE_QWEN_SSM_COMPACT;",
+      "new": "    if (p && p[0] == '2' && p[1] == '\\0') return LIE_QWEN_SSM_COMPACT;\n    if (p && p[0] == '3' && p[1] == '\\0') return LIE_QWEN_SSM_ASPECT;"
+    }
+  ]
+}

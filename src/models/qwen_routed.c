@@ -20,7 +20,15 @@ bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *r, lie_qwen_routed
     case LIE_QWEN_ROUTED_Q2:
     case LIE_QWEN_ROUTED_Q2_SCALED:
     case LIE_QWEN_ROUTED_Q2_SCALED_HALF:
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4:
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE:
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS:
         if (r->storage_type != LIE_GGUF_Q2_K || r->k != 640 || (bn != 16 && bn != 48 && bn != 64))
+            return false;
+        if ((r->operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4 ||
+             r->operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE ||
+             r->operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS) &&
+            (r->m != 2560 || bn != 48))
             return false;
         query = r->operation != LIE_QWEN_ROUTED_Q2;
         if (query && r->packed)
@@ -76,6 +84,9 @@ bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *r,
     case LIE_QWEN_ROUTED_Q2_SCALED:
         return b->inverse && b->output;
     case LIE_QWEN_ROUTED_Q2_SCALED_HALF:
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4:
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE:
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS:
         return b->inverse && b->output_half;
     case LIE_QWEN_ROUTED_F16:
         return (b->output == NULL) != (b->output_half == NULL);

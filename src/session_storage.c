@@ -117,6 +117,8 @@ void lie_qwen_session_host_init(lie_qwen_session_host *host) {
 void lie_qwen_session_host_release(lie_qwen_session_host *host) {
     if (!host) return;
     host->valid = false;
+    lie_qwen_prompt_lookup_close(&host->prompt_lookup);
+    lie_qwen_mtp_vocab_close(&host->mtp_vocab);
     lie_session_buffer_release(&host->verify_logits);
     lie_session_buffer_release(&host->logits);
     lie_session_buffer_release(&host->tokens);
@@ -130,5 +132,10 @@ size_t lie_qwen_session_host_owned_bytes(const lie_qwen_session_host *host) {
     if (elements > SIZE_MAX / 4 - host->logits.capacity) return SIZE_MAX;
     elements += host->logits.capacity;
     if (elements > SIZE_MAX / 4 - host->verify_logits.capacity) return SIZE_MAX;
-    return (elements + host->verify_logits.capacity) * 4;
+    size_t bytes = (elements + host->verify_logits.capacity) * 4;
+    size_t vocabulary = lie_qwen_mtp_vocab_owned_bytes(host->mtp_vocab);
+    if (bytes > SIZE_MAX - vocabulary) return SIZE_MAX;
+    bytes += vocabulary;
+    size_t lookup = lie_qwen_prompt_lookup_owned_bytes(host->prompt_lookup);
+    return bytes > SIZE_MAX - lookup ? SIZE_MAX : bytes + lookup;
 }

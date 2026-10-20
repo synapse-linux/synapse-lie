@@ -1,0 +1,12 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Unpromoted Qwen AR Q8 independent output rows within one wave, original arithmetic",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const int vector_status = staged_input",
+      "new": "    static const std::uint32_t register_rows = [] {\n      const char* p = std::getenv(\"LIE_QWEN_AR_Q8_REGISTER_ROWS\");\n      return p && (p[0] == '2' || p[0] == '4') && p[1] == '\\0'\n          ? static_cast<std::uint32_t>(p[0] - '0') : 0u;\n    }();\n    lie_qwen_vector_plan register_plan{};\n    const bool register_blocked = register_rows != 0 &&\n        lie_qwen_vector_register_rows_plan_make(&request, register_rows, &register_plan);\n    const int vector_status = register_blocked\n        ? lie_hip_qwen_q8_vector_register_rows(w.data, q.data, out, &request, register_rows, stream_)\n        : staged_input"
+    }
+  ]
+}

@@ -307,6 +307,11 @@ def read_core_result(path,rows):
     ) or type(reasoning_policy['discard_history']) is not bool:
         raise ValueError('invalid core reasoning policy')
     cache_policy=identity.get('cache_policy','off');cache_budget=identity.get('prefix_cache_bytes',0)
+    # Historical evidence predates the separate live-session switch. In that
+    # format resident reuse was coupled to the RAM snapshot budget.
+    live_session_cache=identity.get('live_session_cache',cache_budget>0)
+    if type(live_session_cache) is not bool:
+        raise ValueError('core live session cache declaration')
     if identity.get('cache_retention_policy','lru') not in ('lru','decaying-token-byte-utility-v1','ds4-time-token-byte-utility-v1') or type(identity.get('checkpoint_compression',False)) is not bool:
         raise ValueError('core cache build configuration')
     if identity.get('checkpoint_policy','legacy') not in ('legacy','ds4'):
@@ -344,9 +349,16 @@ def read_core_result(path,rows):
             raise ValueError('core peer/warmup drift')
         for r in group:
             cached=r.get('cached_tokens',0)
-            if type(cached) is not int or not 0<=cached<=p['prompt_tokens'] or (cache_policy=='off' and cached):raise ValueError('core cached token count')
+            live=r.get('live_cached_tokens',0)
+            if type(cached) is not int or not 0<=cached<=p['prompt_tokens']:
+                raise ValueError('core cached token count')
+            if type(live) is not int or not 0<=live<=cached or (live and not live_session_cache):
+                raise ValueError('core live cached token count')
             disk=r.get('ssd_cached_tokens',0);read_ns=r.get('ssd_read_ns',0)
-            if type(disk) is not int or not 0<=disk<=cached or (not ssd and disk) or (not ram and disk!=cached):raise ValueError('core SSD reused token count')
+            if (type(disk) is not int or not 0<=disk<=cached or
+                    (not ssd and disk) or (live and disk) or
+                    (not ram and disk+live!=cached)):
+                raise ValueError('core SSD/live reused token count')
             if type(read_ns) is not int or read_ns<0 or (not ssd and read_ns):raise ValueError('core SSD read timing')
             if identity.get('checkpoint_policy','legacy')=='legacy' and cached!=p['prompt_tokens'] and cached%identity['prefill_chunk']:raise ValueError('unaligned reused prefix')
             if r['warmup']!=sample['warmup'] or r['prompt_tokens']!=p['prompt_tokens'] or r['prefill_tokens']+cached!=p['prompt_tokens']:
@@ -368,8 +380,11 @@ def read_core_result(path,rows):
             reference=jobs[r['user']] if cohort_kind=='chat-choices' else jobs[0]
             if r['output_ids']!=reference['output_ids']:raise ValueError('core output drift')
         if ram:
-            hits=sum(r.get('cached_tokens',0)>0 and not r.get('ssd_cached_tokens',0) for r in group)
-            if sample.get('cache_hits')!=hits or sample.get('cache_misses')!=users-hits or sample.get('cache_budget_bytes')!=cache_budget or not 0<=sample.get('cache_retained_bytes',-1)<=cache_budget:raise ValueError('core cache cohort accounting')
+            hits=sum(r.get('cached_tokens',0)>0 and
+                     not r.get('ssd_cached_tokens',0) and
+                     not r.get('live_cached_tokens',0) for r in group)
+            live_hits=sum(r.get('live_cached_tokens',0)>0 for r in group)
+            if sample.get('cache_hits')!=hits or sample.get('cache_misses')!=users-hits-live_hits or sample.get('cache_budget_bytes')!=cache_budget or not 0<=sample.get('cache_retained_bytes',-1)<=cache_budget:raise ValueError('core cache cohort accounting')
         for key in ('cache_expanded_bytes','cache_compressed_captures'):
             if key in sample and (type(sample[key]) is not int or sample[key]<0):raise ValueError('core compression accounting')
         for key in ('cache_skipped','ssd_evictions','ssd_skipped','ssd_errors'):
@@ -386,6 +401,7 @@ def read_core_result(path,rows):
     measured=[r for r in jobs if not r['warmup']]
     point={k:identity[k] for k in ['users','context_capacity','prefill_chunk','input_kind','output_limit','repetitions']}
     point.update(cohort_kind=cohort_kind,loop_policy=loop_policy,reasoning_policy=reasoning_policy,cache_policy=cache_policy,prefix_cache_bytes=cache_budget,
+        live_session_cache=live_session_cache,
         vision_model=identity.get('vision_model',''),image_inputs=image_inputs,
         image_sha256=identity.get('image_sha256'),image_bytes=identity.get('image_bytes'),
         checkpoint_policy=identity.get('checkpoint_policy','legacy'),checkpoint_parameters={key:identity.get(key,0) for key in policy_keys},
@@ -394,6 +410,7 @@ def read_core_result(path,rows):
         checkpoint_codec=cache_codec(identity),state_format=state_format,
         ssd_quota_bytes=identity.get('ssd_quota_bytes',0),ssd_staging_bytes=identity.get('ssd_staging_bytes',0),
         ssd_cached_tokens=distribution([r.get('ssd_cached_tokens',0) for r in measured]),
+        live_cached_tokens=distribution([r.get('live_cached_tokens',0) for r in measured]),
         ssd_read_ns=distribution([r.get('ssd_read_ns',0) for r in measured]),
         cached_tokens=distribution([r.get('cached_tokens',0) for r in measured]),
         cache_capture_ns=distribution([r.get('cache_capture_ns',0) for r in measured]),
@@ -415,7 +432,7 @@ def compare_core(a,b,compare_cache_build=False):
     if a['identity']['suite']!='core' or b['identity']['suite']!='core' or a['identity']['synthetic']!=b['identity']['synthetic']:
         raise ValueError('core scope/provider-kind mismatch')
     p=a['configurations'][0];q=b['configurations'][0]
-    for k in ['users','cohort_kind','context_capacity','prefill_chunk','input_kind','output_limit','physical_ids_sha256','vision_model','image_inputs','image_sha256','image_bytes','cache_policy','prefix_cache_bytes','ssd_quota_bytes','ssd_staging_bytes']:
+    for k in ['users','cohort_kind','context_capacity','prefill_chunk','input_kind','output_limit','physical_ids_sha256','vision_model','image_inputs','image_sha256','image_bytes','cache_policy','prefix_cache_bytes','live_session_cache','ssd_quota_bytes','ssd_staging_bytes']:
         if p[k]!=q[k]:raise ValueError('core comparison input/settings mismatch')
     if p['loop_policy']!=q['loop_policy']:raise ValueError('core loop policy mismatch')
     if p['reasoning_policy']!=q['reasoning_policy']:raise ValueError('core reasoning policy mismatch')
@@ -435,11 +452,11 @@ def export_core(result,out,label,reference,reference_label,compare_cache_build=F
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     series=[(label,result)]+([(reference_label,reference)] if reference else [])
     with (out/'summary.csv').open('w',newline='') as f:
-        writer=csv.writer(f);writer.writerow(['label','users','prompt_tokens','repetitions','job_prefill_median_tps','output_per_total_wall_median_tps','first_token_median_ms','total_median_ms','cache_policy','cached_tokens_median','cache_capture_median_ms','cache_restore_median_ms','ssd_cached_tokens_median','ssd_read_median_ms','cache_retention_policy','checkpoint_compression','cache_retained_bytes_median','cache_expanded_bytes_median','checkpoint_codec','state_format'])
+        writer=csv.writer(f);writer.writerow(['label','users','prompt_tokens','repetitions','job_prefill_median_tps','output_per_total_wall_median_tps','first_token_median_ms','total_median_ms','cache_policy','live_session_cache','cached_tokens_median','live_cached_tokens_median','cache_capture_median_ms','cache_restore_median_ms','ssd_cached_tokens_median','ssd_read_median_ms','cache_retention_policy','checkpoint_compression','cache_retained_bytes_median','cache_expanded_bytes_median','checkpoint_codec','state_format'])
         for name,data in series:
             r=data['configurations'][0]
             value=lambda key,scale=1:r[key]['median']*scale if r[key] is not None else None
-            writer.writerow([name,r['users'],r['prompt_tokens'],r['repetitions'],value('job_prefill_tps'),value('output_per_total_wall_tps'),value('first_token_ns',1e-6),value('total_ns',1e-6),r['cache_policy'],value('cached_tokens'),value('cache_capture_ns',1e-6),value('cache_restore_ns',1e-6),value('ssd_cached_tokens'),value('ssd_read_ns',1e-6),r['cache_retention_policy'],r['checkpoint_compression'],value('cache_retained_bytes'),value('cache_expanded_bytes'),r['checkpoint_codec'],r['state_format']])
+            writer.writerow([name,r['users'],r['prompt_tokens'],r['repetitions'],value('job_prefill_tps'),value('output_per_total_wall_tps'),value('first_token_ns',1e-6),value('total_ns',1e-6),r['cache_policy'],r['live_session_cache'],value('cached_tokens'),value('live_cached_tokens'),value('cache_capture_ns',1e-6),value('cache_restore_ns',1e-6),value('ssd_cached_tokens'),value('ssd_read_ns',1e-6),r['cache_retention_policy'],r['checkpoint_compression'],value('cache_retained_bytes'),value('cache_expanded_bytes'),r['checkpoint_codec'],r['state_format']])
     os.environ.setdefault('MPLCONFIGDIR',str(out/'matplotlib-cache'))
     import matplotlib
     matplotlib.use('Agg')

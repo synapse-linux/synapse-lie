@@ -90,6 +90,12 @@ static bool qwen_is_stop_token(const void *context,int32_t token) noexcept {
     return lie_qwen_token_is_stop(
         static_cast<const lie_qwen_tokenizer *>(context),token);
 }
+#ifdef LIE_GUFO_MTP_VOCAB_TOKENIZER
+static bool qwen_is_special_token(const void *context,int32_t token) noexcept {
+    return lie_qwen_token_is_control(
+        static_cast<const lie_qwen_tokenizer *>(context),token);
+}
+#endif
 #endif
 struct Runtime {
     lie_model_root root{};
@@ -597,6 +603,9 @@ static lie_status open_model(const char *path, const lie_model_options *o, uint3
         options->lie_token_text=qwen_model_token_text;
         options->lie_eos_token=qwen_model_eos_token;
         options->lie_is_stop_token=qwen_is_stop_token;
+#ifdef LIE_GUFO_MTP_VOCAB_TOKENIZER
+        options->lie_is_special_token=qwen_is_special_token;
+#endif
 #endif
 #ifdef LIE_GUFO_STATE_ACCESS
         if(r->steering_bank)options->lie_steering_values={lie_steering_bank_values(r->steering_bank),

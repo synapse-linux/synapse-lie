@@ -1,0 +1,26 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in per-row PLE fingerprints at position 2060: n-gram embedding, projected key/query/value, normalized gate, causal history and convolution. No numerical change or model bytes.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint32_t hc_dim = c.HcDim();\n  Q8Input emb;",
+      "new": "  const std::uint32_t hc_dim = c.HcDim();\n  const std::uint32_t trace_pos = control_host_->position + snapshot_offset;\n  if (!TraceMtpStage(c, s_.ple_emb, n, trace_pos, 7000, false,\n                     stream_, error_msg, c.PleEmbeddingDim())) return false;\n  Q8Input emb;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  RmsNormRows(s_.ple_key, l.ple_norm_key.f32(), s_.ple_key, n, hc_dim,\n              c.hc_count, c.rms_eps, stream_);\n  RmsNormRows(res, l.ple_norm_query.f32(), s_.ple_query, n, hc_dim, c.hc_count,\n              c.rms_eps, stream_);",
+      "new": "  RmsNormRows(s_.ple_key, l.ple_norm_key.f32(), s_.ple_key, n, hc_dim,\n              c.hc_count, c.rms_eps, stream_);\n  RmsNormRows(res, l.ple_norm_query.f32(), s_.ple_query, n, hc_dim, c.hc_count,\n              c.rms_eps, stream_);\n  if (!TraceMtpStage(c, s_.ple_key, n, trace_pos, 7001, false, stream_, error_msg, hc_dim) ||\n      !TraceMtpStage(c, s_.ple_query, n, trace_pos, 7002, false, stream_, error_msg, hc_dim) ||\n      !TraceMtpStage(c, s_.ple_value, n, trace_pos, 7003, false, stream_, error_msg, c.hidden_size)) return false;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  RmsNormRows(s_.ple_gated, l.ple_norm_conv.f32(), s_.ple_norm, n, hc_dim,\n              c.hc_count, c.rms_eps, stream_);\n  RollbackRows ple_snapshots{};",
+      "new": "  RmsNormRows(s_.ple_gated, l.ple_norm_conv.f32(), s_.ple_norm, n, hc_dim,\n              c.hc_count, c.rms_eps, stream_);\n  if (!TraceMtpStage(c, s_.ple_norm, n, trace_pos, 7004, false, stream_, error_msg, hc_dim) ||\n      !TraceMtpStage(c, session.ple_history_, 1, trace_pos, 7005, false,\n                     stream_, error_msg, c.PleConvHistory() * hc_dim)) return false;\n  RollbackRows ple_snapshots{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  PleInject(res, s_.ple_gated, s_.ple_conv,\n            static_cast<std::size_t>(n) * hc_dim, stream_);\n  return true;",
+      "new": "  if (!TraceMtpStage(c, s_.ple_conv, n, trace_pos, 7006, false, stream_, error_msg, hc_dim)) return false;\n  PleInject(res, s_.ple_gated, s_.ple_conv,\n            static_cast<std::size_t>(n) * hc_dim, stream_);\n  if (!TraceMtpStage(c, res, n, trace_pos, 7007, false, stream_, error_msg, hc_dim)) return false;\n  return true;"
+    }
+  ]
+}

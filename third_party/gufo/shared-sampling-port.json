@@ -1,0 +1,95 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "repository": "https://github.com/gufo-org/gufo",
+  "pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "source_file": "src/models/qwen/hip/kernels/sample.hip",
+  "source_sha256": "030d20e4498b4e5c83696cb3105f5433f8c45bdabecbdd2d1d4105e1437627aa",
+  "owned_device_file": "kernels/hip/sampling.hpp",
+  "rows": [
+    {
+      "kernel": "ScatterDraftProbabilitiesKernel",
+      "upstream_body_sha256": "1ecfc0d449f67a287e69ebe8e622b791d661894e66dfdc03350132feb07d320c",
+      "owned_body_sha256": "1ecfc0d449f67a287e69ebe8e622b791d661894e66dfdc03350132feb07d320c",
+      "exact": true
+    },
+    {
+      "kernel": "PrepareSamplingKernel",
+      "upstream_body_sha256": "287e8ac95db8b599168ca71b10930def16eba380fe2305c725ebe396650976d4",
+      "owned_body_sha256": "287e8ac95db8b599168ca71b10930def16eba380fe2305c725ebe396650976d4",
+      "exact": true
+    },
+    {
+      "kernel": "PrepareCandidateLogitsKernel",
+      "upstream_body_sha256": "348c10e5689504b426ee7eb5d2011b8e74f754b2527874db7839290d703e98fd",
+      "owned_body_sha256": "348c10e5689504b426ee7eb5d2011b8e74f754b2527874db7839290d703e98fd",
+      "exact": true
+    },
+    {
+      "kernel": "ApplySparsePenaltiesKernel",
+      "upstream_body_sha256": "3cff81b59028603f27e551607e1fe818877fe79819631082e71da95d426fa193",
+      "owned_body_sha256": "3cff81b59028603f27e551607e1fe818877fe79819631082e71da95d426fa193",
+      "exact": true
+    },
+    {
+      "kernel": "LinearSamplingKernel",
+      "upstream_body_sha256": "723875414a5d518e2fc4f867625df91de972cb7af465f1ff2542b9b1987dc799",
+      "owned_body_sha256": "723875414a5d518e2fc4f867625df91de972cb7af465f1ff2542b9b1987dc799",
+      "exact": true
+    },
+    {
+      "kernel": "SortedSamplingKernel",
+      "upstream_body_sha256": "2ed52860a775f2be1410a436c35c373e20e4017000755c04eb93970d2b9b9798",
+      "owned_body_sha256": "2ed52860a775f2be1410a436c35c373e20e4017000755c04eb93970d2b9b9798",
+      "exact": true
+    },
+    {
+      "kernel": "LinearSpeculativeSamplingKernel",
+      "upstream_body_sha256": "158a1161212551bc3af7a3e57452ebe25f5d1e58a8694e469686aff1e96bfa75",
+      "owned_body_sha256": "158a1161212551bc3af7a3e57452ebe25f5d1e58a8694e469686aff1e96bfa75",
+      "exact": true
+    },
+    {
+      "kernel": "SpeculativeSegmentMaxKernel",
+      "upstream_body_sha256": "6c7a099208c957ec19e31e72d3fca7dbd9c6e49b638a37dce04afbb8ad230f2e",
+      "owned_body_sha256": "6c7a099208c957ec19e31e72d3fca7dbd9c6e49b638a37dce04afbb8ad230f2e",
+      "exact": true
+    },
+    {
+      "kernel": "SpeculativeSegmentWeightsKernel",
+      "upstream_body_sha256": "5522b524a0296e4022ef040e79c3b4364c5139057e2f1a8ae870ae09d263b0d4",
+      "owned_body_sha256": "5522b524a0296e4022ef040e79c3b4364c5139057e2f1a8ae870ae09d263b0d4",
+      "exact": true
+    },
+    {
+      "kernel": "SpeculativeSegmentResidualKernel",
+      "upstream_body_sha256": "447adcd9963add6dc881750e7fa2c5092ae5d7eb4fe9db20112269b5246ab6d9",
+      "owned_body_sha256": "447adcd9963add6dc881750e7fa2c5092ae5d7eb4fe9db20112269b5246ab6d9",
+      "exact": true
+    },
+    {
+      "kernel": "SpeculativeSegmentSelectKernel",
+      "upstream_body_sha256": "93d51ceb2cfc8c72fc12e3ed3391d74ff3c521ebe1dba1ef79e7878f2c711abf",
+      "owned_body_sha256": "93d51ceb2cfc8c72fc12e3ed3391d74ff3c521ebe1dba1ef79e7878f2c711abf",
+      "exact": true
+    },
+    {
+      "kernel": "SortedSpeculativeSamplingKernel",
+      "upstream_body_sha256": "209d398d3ba88ab648fd693d4f81bc197758550418f3c30a2668a6d406d8e4ed",
+      "owned_body_sha256": "209d398d3ba88ab648fd693d4f81bc197758550418f3c30a2668a6d406d8e4ed",
+      "exact": true
+    },
+    {
+      "kernel": "ArgmaxKernel",
+      "upstream_body_sha256": "4d1f121bda09a20c0db44509a598f6bc12e1b3973c435b52db781372ba0783f8",
+      "owned_body_sha256": "4d1f121bda09a20c0db44509a598f6bc12e1b3973c435b52db781372ba0783f8",
+      "exact": true
+    },
+    {
+      "kernel": "BatchedArgmaxKernel",
+      "upstream_body_sha256": "da79c8b04f3b3ed9ed2319ad29048fa9d435bb690f38c95cf80bae60c0525f4b",
+      "owned_body_sha256": "da79c8b04f3b3ed9ed2319ad29048fa9d435bb690f38c95cf80bae60c0525f4b",
+      "exact": true
+    }
+  ],
+  "scope": "Fourteen exact numerical bodies. LIE C17 typed borrowed workspace/parameter and launch plans. Legacy adapter workspace allocation is explicit separate debt. Presence/build/selection/numeric/speed remain separate."
+}

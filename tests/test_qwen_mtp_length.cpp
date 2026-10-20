@@ -22,6 +22,80 @@ static void equal_state(const MtpLengthController& old,
   assert(std::memcmp(&previous, &now.state, sizeof(previous)) == 0);
 }
 int main() {
+  {
+    lie_qwen_mtp_length ds4{};
+    lie_qwen_mtp_length_init(&ds4, 2, 1);
+    lie_qwen_mtp_length_set_ds4_cycle(&ds4, true);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 0);
+    std::int32_t pending_parent = -1;
+    lie_qwen_mtp_length_set_ds4_pending(&ds4, 2048, 42);
+    assert(lie_qwen_mtp_length_get_ds4_pending(&ds4, 2048,
+                                               &pending_parent));
+    assert(pending_parent == 42);
+    assert(!lie_qwen_mtp_length_get_ds4_pending(&ds4, 2049,
+                                                &pending_parent));
+    lie_qwen_mtp_length_clear_ds4_pending(&ds4);
+    assert(!lie_qwen_mtp_length_get_ds4_pending(&ds4, 2048,
+                                                &pending_parent));
+    lie_qwen_mtp_length_observe_ar_token(&ds4);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 1);
+    lie_qwen_mtp_length_set_ds4_depth(&ds4, 3);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 2);
+    assert(lie_qwen_mtp_length_choose(&ds4, 1, 2048) == 1);
+    lie_qwen_mtp_length_set_ds4_depth(&ds4, 2);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 1);
+    lie_qwen_mtp_length_set_ds4_depth(&ds4, 0);
+    lie_qwen_mtp_length_invalidate_ds4_draft(&ds4);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 0);
+    lie_qwen_mtp_length_observe_ar_token(&ds4);
+    for (unsigned i = 0; i < 8; ++i)
+      lie_qwen_mtp_length_observe(&ds4, 1, 1, 2048);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 2);
+    const auto packed = lie_qwen_mtp_length_export_ds4_state(&ds4);
+    lie_qwen_mtp_length_set_ds4_pending(&ds4, 2050, 43);
+    assert(lie_qwen_mtp_length_import_ds4_state(&ds4, packed));
+    assert(!lie_qwen_mtp_length_get_ds4_pending(&ds4, 2050,
+                                                &pending_parent));
+    lie_qwen_mtp_length_set_ds4_pending(&ds4, 2051, 44);
+    assert(lie_qwen_mtp_length_import_ds4_state(&ds4, 0));
+    assert(!lie_qwen_mtp_length_get_ds4_pending(&ds4, 2051,
+                                                &pending_parent));
+    assert(lie_qwen_mtp_length_import_ds4_state(&ds4, packed));
+    lie_qwen_mtp_length copied{};
+    lie_qwen_mtp_length_init(&copied, 2, 1);
+    lie_qwen_mtp_length_set_ds4_cycle(&copied, true);
+    assert(lie_qwen_mtp_length_import_ds4_state(&copied, packed));
+    assert(lie_qwen_mtp_length_choose(&copied, 2, 2048) == 2);
+    assert(!lie_qwen_mtp_length_import_ds4_state(&copied, 0xD4000001U));
+    assert(lie_qwen_mtp_length_export_ds4_state(&copied) == packed);
+    lie_qwen_mtp_length_observe(&ds4, 1, 2, 2048);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 2);
+    lie_qwen_mtp_length_observe(&ds4, 1, 2, 2048);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 1);
+    for (unsigned i = 0; i < 3; ++i)
+      lie_qwen_mtp_length_observe(&ds4, 0, 1, 2048);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 1);
+    assert(lie_qwen_mtp_length_restore(&ds4, &ds4.state));
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 0);
+    lie_qwen_mtp_length_observe_ar_token(&ds4);
+    assert(lie_qwen_mtp_length_choose(&ds4, 2, 2048) == 1);
+  }
+  {
+    lie_qwen_mtp_length exact{};
+    lie_qwen_mtp_length_init(&exact, 1, 1);
+    lie_qwen_mtp_length_set_exact_serial(&exact, true);
+    assert(lie_qwen_mtp_length_choose(&exact, 1, 2048) == 1);
+    lie_qwen_mtp_length_observe(&exact, 0, 1, 2048);
+    assert(exact.state.retry_tokens == 128);
+    for (unsigned i = 0; i < 127; ++i) {
+      assert(lie_qwen_mtp_length_choose(&exact, 1, 2048) == 0);
+      lie_qwen_mtp_length_observe_ar_token(&exact);
+    }
+    assert(lie_qwen_mtp_length_choose(&exact, 1, 2048) == 0);
+    lie_qwen_mtp_length_observe_ar_token(&exact);
+    assert(lie_qwen_mtp_length_choose(&exact, 1, 2048) == 1);
+    assert(lie_qwen_mtp_length_restore(&exact, &exact.state));
+  }
   constexpr std::array<std::uint32_t, 8> contexts{
       0, 4095, 4096, 4097, 32768, 32769, 131072, 262144};
   std::uint32_t random = 0x782ae6c1U;
@@ -31,6 +105,9 @@ int main() {
       MtpLengthController old(limit, concurrency);
       lie_qwen_mtp_length now{};
       lie_qwen_mtp_length_init(&now, limit, concurrency);
+#ifdef LIE_TEST_MTP_CACHED_VECTOR
+      now.policy=LIE_QWEN_MTP_POLICY_CACHED_VECTOR;
+#endif
       equal_state(old, now);
       for (unsigned cycle = 0; cycle < 68; ++cycle) {
         const auto context = contexts[next(random) % contexts.size()];

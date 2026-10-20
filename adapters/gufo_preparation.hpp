@@ -78,15 +78,19 @@ static lie_status lookahead_preparation(lie_sequence *s, uint64_t parent,
     return preparation_status(*s->runtime, lie_qwen_preparation_lookahead(
         s->runtime->preparation, &s->preparation, parent, prefix, n, e));
 }
-static lie_status bind_preparation(lie_sequence *s, uint64_t t, lie_error *e) noexcept {
+static lie_status bind_preparation_impl(lie_sequence *s, uint64_t t,
+                                         bool pending, lie_error *e) noexcept {
     if (!s || !s->runtime->preparation || !s->preparation.sequence)
         return error(e, LIE_INVALID, "invalid preparation sequence");
     auto rc = owner(s->runtime, e); if (rc != LIE_OK) return rc;
     if (s->cancelled.load()) return error(e, LIE_CANCELLED, "cancelled before preparation binding");
     auto h = qfn::LieStateAccess::RowHistory(*s->session);
     lie_row_stage_key key{}; lie_row_ticket row{};
-    rc = lie_qwen_preparation_select(s->runtime->preparation, &s->preparation,
-        s->session->Position(), h.data(), h.size(), t, &key, &row, e);
+    rc = pending ? lie_qwen_preparation_select_async(s->runtime->preparation,
+        &s->preparation, s->session->Position(), h.data(), h.size(), t, &key,
+        &row, e) : lie_qwen_preparation_select(s->runtime->preparation,
+        &s->preparation, s->session->Position(), h.data(), h.size(), t, &key,
+        &row, e);
     if (rc != LIE_OK) return preparation_status(*s->runtime, rc);
     auto *table = qfn::LieStateAccess::RowTable(*s->runtime->model);
     if (!table || table->BindPrepared(row, key) != LIE_ROW_OK)
@@ -97,6 +101,12 @@ static lie_status bind_preparation(lie_sequence *s, uint64_t t, lie_error *e) no
         return error(e, preparation_status(*s->runtime, LIE_BACKEND_FAILED), "prepared binding identity lost");
     }
     return LIE_OK;
+}
+static lie_status bind_preparation(lie_sequence *s, uint64_t t, lie_error *e) noexcept {
+    return bind_preparation_impl(s, t, false, e);
+}
+static lie_status bind_pending_preparation(lie_sequence *s, uint64_t t, lie_error *e) noexcept {
+    return bind_preparation_impl(s, t, true, e);
 }
 static lie_status release_preparation(lie_model *m, uint64_t t, lie_error *e) noexcept {
     if (!m || !m->runtime->preparation) return error(e, LIE_INVALID, "invalid preparation release model");
@@ -158,7 +168,7 @@ extern "C" lie_status lie_model_preparation(lie_model *m, lie_preparation_api *o
     }
     *out = {LIE_PREPARATION_ABI, sizeof(*out), table->RowReadyFd(), submit_preparation,
         ready_preparation, bind_preparation, release_preparation, progress_preparation,
-        snapshot_preparation, lookahead_preparation};
+        snapshot_preparation, lookahead_preparation, bind_pending_preparation};
     return LIE_OK;
 #else
     return LIE_UNSUPPORTED;

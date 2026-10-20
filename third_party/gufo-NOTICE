@@ -543,3 +543,92 @@ transitional C++/HIP path pending separate qualification and replacement.
   third_party/gufo/matrix-fragments-port.json. Private adapters import aliases
   instead of another numerical implementation. The unused tag/parameter
   declaration adjustments do not change arithmetic or add FP4 support.
+
+- C17 request-local MTP vocabulary policy and the three HIP draft-logit leaves
+  follow official Gufo a38917ab986c57f17c97b512f9ed985935f9116d (MIT),
+  independently fetched for this repository. Gufo contributors retain their
+  copyright. qwen-mtp-vocab-port.json pins donor hashes, the test-only original
+  header and the candidate binding. No DS4 or sibling project source is used.
+  The target full-vocabulary verifier is unchanged; this candidate is not a
+  performance promotion or a provider Session retirement.
+
+- The C17 prompt index and copy-plan policy in src/models/qwen_prompt_lookup.c
+  derive from official Gufo a38917ab986c57f17c97b512f9ed985935f9116d
+  prompt_lookup.hpp and Session::AppendLookup/FinishDecode (MIT, Copyright
+  (c) 2026 gufo contributors). The original header/test and a test-only
+  AppendLookup body are retained in third_party/gufo-mtp-a38917ab under the
+  accompanying MIT LICENSE. qwen-prompt-lookup-port.json records exact hashes
+  and the enclosing test-class rename. LIE owns bounded C17 allocation,
+  validation and request state. This host port is not yet selected by the
+  inference session, and does not qualify wider GPU verification or throughput.
+
+- The test-only original PrepareDecode body in
+  third_party/gufo-mtp-a38917ab/prepare_lookup.inc has the same official MIT
+  origin, with its enclosing class renamed for a recording fixture. The new
+  C17 copy-aware prepare/commit preserves its copy-first greedy control and
+  neural-first sampled policy. The optional source recipe binds these owners
+  to Session, lookup-aware snapshots and pre-forward retry state. That recipe
+  is OFF pending original-model qualification; its wider verification uses
+  existing numerical leaves and is not a measured speedup or provider retirement.
+
+- Complete MTP device-leaf census (r110): the two Vec4 hidden/embedding leaves,
+  both FP64 penalized verification leaves and their launch structure are adapted
+  from official gufo-org/gufo a38917ab986c57f17c97b512f9ed985935f9116d,
+  src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp (MIT, Gufo contributors).
+  third_party/gufo/qwen-mtp-kernels-port.json records all thirteen MTP/selection/
+  reduced-vocabulary device leaves and body hashes. Borrowed penalty records and
+  geometry belong to LIE's C17 ABI; no upstream session type crosses the boundary.
+
+- The opt-in HcDownF16Batch8PackedKernel derives from the retained Gufo
+  f783fedb9bea2ec7de941f6da4e02f4a4596b29e SmallGemmKernel<F16,8> algorithm
+  and its packed F16 loader pattern (MIT, Gufo contributors). The candidate
+  specializes index arithmetic and vector loads; F16 weight values, F32
+  activations and the original dot/wave reduction contract are retained.
+  third_party/gufo/qwen-hc-down8-candidate.json records the source and gates.
+
+The FP64 MTP penalized-verification caller follows independently fetched
+Gufo a38917ab986c57f17c97b512f9ed985935f9116d GreedyMtpPredictions (MIT).
+LIE owns its bounded C17 packet/resource/drain integration; source and runtime
+qualification are recorded separately in qwen-mtp-penalized-caller.json.
+
+The fourteen shared sampling/speculative device kernels in kernels/hip/sampling.hpp
+are exact numerical bodies from independently fetched MIT Gufo
+a38917ab986c57f17c97b512f9ed985935f9116d sample.hip. C17 owns typed launch/
+size contracts; adapters preserve the existing API and explicitly retained
+legacy workspace SDK ownership. See shared-sampling-port.json.
+
+The opt-in predictor KV-only replay and residual-validity integration derives
+from independently fetched MIT Gufo a38917ab986c57f17c97b512f9ed985935f9116d,
+executor.cpp/executor.hpp/batch.cpp. C17 owns cache and residual admission;
+HIP preparation uses the existing owned kernel. The original-weight GPU replay
+fixture adapts only the GPU segmentation invariant from mtp_audit.cpp; no CPU
+model reference is imported. See gufo/qwen-mtp-cache-replay.json and the retained
+license in gufo-mtp-a38917ab/LICENSE.
+
+The opt-in cached-vector adaptive MTP policy and deferred-correction recipe
+adapt independently fetched MIT Gufo a38917ab986c57f17c97b512f9ed985935f9116d
+mtp_policy.hpp, mtp_costs.hpp and engine.cpp. C17 owns both policy instances;
+exact upstream policy headers are retained only as test oracles with their MIT
+license. See gufo/qwen-mtp-native.json. CPU oracle parity does not qualify the
+model path; the R199 original-model token mismatch remains a failed gate.
+
+Native Qwen cache-grid intake (R206, 2026-10-19): the grouped32-token
+`mul_mat_q8_decode_batch` body is copied unchanged from independently retained
+MIT Gufo a38917ab986c57f17c97b512f9ed985935f9116d mmq/mmvq.hip.cpp.
+`DenseBatch` grouping is copied from the same pin, replacing only its enqueue
+call with LIE's explicit C17/HIP cache-profile boundary. The legacy profile is
+retained. See third_party/gufo/qwen-mtp-native.json and the R206 source-binding
+receipt; source/build presence does not assert default or speed admission.
+
+R210 native Q8 leaves additionally copy Gufo a38917ab mmvq.hip.cpp scalar
+reduce-scatter and ahead20, and common.hpp DPP/scatter helpers (MIT). The C17
+selector and explicit native entry preserve the old entry. Source/compile is
+not numerical, launch, performance or default admission. See the native port
+manifest and retained R210 experiment.
+
+R68/R69 ordinary HC wave-scale specialization derives from the existing
+Gufo f783fedb9bea2ec7de941f6da4e02f4a4596b29e HC F32/F16 combine (MIT).
+LIE assigns four final normalization scales to four owner lanes per wave and
+broadcasts them after the existing block barrier. The original reduction order
+and native entry remain preserved. See gufo/qwen-hc-wave-scale.json for the
+source, internal C17/HIP route and separate qualification status.

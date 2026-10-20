@@ -26,9 +26,11 @@ void lie_core_preparation_end(lie_job *j, lie_status status, uint64_t units,
     j->preparation_timed=false;
     pthread_mutex_lock(&j->gate);
     j->info.prefill_timing_scope=LIE_TIMING_PREPARED_PHASES;
-    if (!elapsed.valid || elapsed.elapsed_ns>UINT64_MAX-j->info.prefill_ns)
+    uint64_t *duration=j->replay_until>j->fed ?
+        &j->info.checkpoint_replay_ns : &j->info.prefill_ns;
+    if (!elapsed.valid || elapsed.elapsed_ns>UINT64_MAX-*duration)
         j->info.timing_valid=false;
-    else j->info.prefill_ns+=elapsed.elapsed_ns;
+    else *duration+=elapsed.elapsed_ns;
     pthread_mutex_unlock(&j->gate);
     pthread_mutex_lock(&w->gate);
     const lie_work_clock_info *i=&w->prefill_clock.info;
@@ -107,6 +109,8 @@ static size_t prefill_add(const lie_core *w, const lie_job *j, size_t fed) {
   if (boundary <= fed)
     return 0;
   size_t add = j->tokens - fed;
+  if (j->replay_until > fed && j->replay_until - fed < add)
+    add = j->replay_until - fed;
   if (add > j->prefill.chunk_tokens)
     add = j->prefill.chunk_tokens;
   if (boundary - fed < add)
@@ -122,7 +126,8 @@ static size_t prefill_add(const lie_core *w, const lie_job *j, size_t fed) {
 
 static size_t prefill_lookahead(lie_core *w, const lie_job *j, size_t next) {
   size_t add = prefill_add(w, j, next);
-  if (!add || (w->options.cache_policy.enabled &&
+  if (!add || (j->replay_until && next == j->replay_until) ||
+      (w->options.cache_policy.enabled &&
                (next == j->checkpoint || next == j->next_continued)))
     return 0;
   pthread_mutex_lock(&w->gate);
@@ -139,6 +144,61 @@ static size_t prefill_lookahead(lie_core *w, const lie_job *j, size_t next) {
   }
   pthread_mutex_unlock(&w->gate);
   return add;
+}
+
+static void hint_next_chunk(lie_core *w, lie_job *j, size_t add,
+                            lie_status *rc, lie_error *error) {
+  if (*rc != LIE_OK || !w->preparation.lookahead || atomic_load(&j->cancel))
+    return;
+  size_t next = j->fed + add;
+  size_t ahead = prefill_lookahead(w, j, next);
+  if (!ahead)
+    return;
+  lie_error hint_error = {0};
+  lie_status hint = w->preparation.lookahead(
+      j->sequence, j->preparation_ticket, j->prompt,
+      next + ahead, &hint_error);
+  if (hint == LIE_OK) {
+    ++w->preparation_outstanding;
+    w->preparation_progress_needed = true;
+  } else if (hint != LIE_RESOURCE_LIMIT) {
+    *rc = hint;
+    *error = hint_error;
+  }
+}
+
+static bool bind_and_prefill(lie_core *w, lie_job *j, size_t index,
+                             size_t add, bool pending, lie_error *error) {
+  lie_status rc = LIE_OK;
+  hint_next_chunk(w, j, add, &rc, error);
+  if (rc == LIE_OK) {
+    lie_status (*bind)(lie_sequence *, uint64_t, lie_error *) =
+        pending ? w->preparation.bind_pending : w->preparation.bind;
+    rc = bind(j->sequence, j->preparation_ticket, error);
+  }
+  if (rc != LIE_OK) {
+    if (!error->message[0])
+      snprintf(error->message, sizeof(error->message),
+               "prefill_preparation_bind_failed");
+    lie_error released = {0};
+    if (lie_core_preparation_release(j, rc, &released) != LIE_OK) {
+      if (rc == LIE_CANCELLED && !error->message[0])
+        snprintf(error->message, sizeof(error->message), "cancelled");
+      lie_core_append_lifecycle_error(error, &released,
+                                      "preparation release",
+                                      "prefill_preparation_release_failed");
+      rc = LIE_BACKEND_FAILED;
+    }
+    if (rc != LIE_CANCELLED)
+      lie_worker_poison(w, error);
+    lie_core_finish_job(w, index,
+                        rc == LIE_CANCELLED ? LIE_FINISH_CANCEL
+                                            : LIE_FINISH_BACKEND,
+                        error->message);
+    return true;
+  }
+  lie_core_prefill_execute(w, j, index, add, error);
+  return true;
 }
 
 /* Called only for a prepared job with remaining input, by the worker owner. */
@@ -185,6 +245,8 @@ bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
       w->throughput.prefill.active = w->prefill_clock.info.active;
       pthread_mutex_unlock(&w->gate);
       w->preparation_progress_needed = true;
+      if (w->preparation.bind_pending)
+        return bind_and_prefill(w, j, index, add, true, error);
       return true;
     }
     add = j->preparation_count;
@@ -193,26 +255,6 @@ bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
                                          j->preparation_ticket, &ready, error);
     if (rc == LIE_OK && !ready)
       return false;
-    if (rc == LIE_OK && w->preparation.lookahead &&
-        !atomic_load(&j->cancel)) {
-      size_t next = j->fed + add;
-      size_t ahead = prefill_lookahead(w, j, next);
-      if (ahead) {
-        lie_error hint_error = {0};
-        lie_status hint = w->preparation.lookahead(
-            j->sequence, j->preparation_ticket, j->prompt,
-            next + ahead, &hint_error);
-        if (hint == LIE_OK) {
-          ++w->preparation_outstanding;
-          w->preparation_progress_needed = true;
-        } else if (hint != LIE_RESOURCE_LIMIT) {
-          rc = hint;
-          *error = hint_error;
-        }
-      }
-    }
-    if (rc == LIE_OK)
-      rc = w->preparation.bind(j->sequence, j->preparation_ticket, error);
     if (rc != LIE_OK) {
       if (!error->message[0])
         snprintf(error->message, sizeof(error->message),
@@ -234,6 +276,7 @@ bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
                           error->message);
       return true;
     }
+    return bind_and_prefill(w, j, index, add, false, error);
   }
   lie_core_prefill_execute(w, j, index, add, error);
   return true;

@@ -75,6 +75,10 @@ lie_sampling_policy_status lie_sampling_policy_validate(const lie_sampling_polic
 bool lie_sampling_policy_penalties_enabled(const lie_sampling_policy *,
                                            bool has_dry, bool has_bias);
 bool lie_sampling_policy_uses_random(const lie_sampling_policy *);
+/* GPU verification supports ordinary repeat/frequency/presence penalties.
+ * Grammar, DRY and logit bias keep their existing host-policy fallback. */
+bool lie_sampling_policy_verification_argmax(const lie_sampling_policy *,
+    bool has_constraint, bool has_dry, bool has_bias);
 bool lie_sampling_policy_unmodified_argmax(const lie_sampling_policy *,
                                             bool has_constraint,
                                             bool has_dry, bool has_bias);

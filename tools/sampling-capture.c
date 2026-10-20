@@ -25,6 +25,7 @@
 #define CAPTURE_CHUNK 2048u
 #define CAPTURE_PROFILES 6u
 #define CAPTURE_VOCAB_MAX 1048576u
+#define CAPTURE_PROMPT_BYTES_MAX 65536u
 static volatile sig_atomic_t interrupted;
 static void stop(int signal_number) { (void)signal_number; interrupted = 1; }
 static void number(json_object *j, const char *k, uint64_t n) {
@@ -47,9 +48,11 @@ static json_object *ids(const int32_t *tokens, size_t count) {
         json_object_array_add(j, json_object_new_int(tokens[i]));
     return j;
 }
-static json_object *identity(unsigned tokens, bool tools, const char *mtp, unsigned drafts) {
+static json_object *identity(unsigned tokens, bool tools, const char *mtp,
+                             unsigned drafts, bool embedded) {
     json_object *j = event("identity");
-    text(j, "schema", mtp ? "synapse-lie.sampling-capture.v3" : tools ? "synapse-lie.sampling-capture.v2" : "synapse-lie.sampling-capture.v1");
+    text(j, "schema", mtp ? (embedded ? "synapse-lie.sampling-capture.v4" :
+         "synapse-lie.sampling-capture.v3") : tools ? "synapse-lie.sampling-capture.v2" : "synapse-lie.sampling-capture.v1");
     text(j, "program", "lie-sampling-capture"); text(j, "build_id", LIE_BUILD_ID);
     text(j, "engine", lie_backend_name()); text(j, "source_pin", lie_backend_source_pin());
     text(j, "dense_sampling", lie_backend_dense_sampling());
@@ -255,18 +258,27 @@ int main(int argc, char **argv) {
     _Static_assert(sizeof(float) == 4 && FLT_RADIX == 2 && FLT_MANT_DIG == 24,
                    "IEEE754 float32 capture required");
     const uint32_t endian = 1; unsigned budget = 16, total_rows = 0, drafts = 7;
-    bool tools = false, budget_set = false, drafts_set = false; const char *mtp = NULL;
+    bool tools = false, budget_set = false, drafts_set = false, embedded = false;
+    const char *mtp = NULL, *prompt_text = NULL;
     uint64_t written_bytes = 0;
     if (*(const unsigned char *)&endian != 1) {
         fputs("Little-endian capture required\n", stderr); return 2;
     }
-    if (argc == 2 && !strcmp(argv[1], "--build-info")) return emit(stdout, identity(budget, false, NULL, drafts)) ? 0 : 1;
+    if (argc == 2 && !strcmp(argv[1], "--build-info")) return emit(stdout, identity(budget, false, NULL, drafts, false)) ? 0 : 1;
     if (argc < 5 || strcmp(argv[1], "--model") || strcmp(argv[3], "--output-dir")) goto usage;
     for (int i = 5; i < argc; ++i) {
         if (!strcmp(argv[i], "--tools") && !tools) { tools = true; continue; }
+        if (!strcmp(argv[i], "--mtp") && !mtp) {
+            mtp = argv[2]; embedded = true; continue;
+        }
         if (!strcmp(argv[i], "--mtp-model") && !mtp) {
             if (++i >= argc || !*argv[i]) goto usage;
             mtp = argv[i]; continue;
+        }
+        if (!strcmp(argv[i], "--prompt-text") && !prompt_text) {
+            if (++i >= argc || !*argv[i] || strlen(argv[i]) > CAPTURE_PROMPT_BYTES_MAX)
+                goto usage;
+            prompt_text = argv[i]; continue;
         }
         if (!strcmp(argv[i], "--draft-tokens") && !drafts_set) {
             if (++i >= argc || strlen(argv[i]) != 1 || argv[i][0] < '1' || argv[i][0] > '7') goto usage;
@@ -279,6 +291,7 @@ int main(int argc, char **argv) {
         budget = (unsigned)n; budget_set = true;
     }
     if (drafts_set && !mtp) goto usage;
+    if (tools && prompt_text) goto usage;
     if (tools && !budget_set) budget = 128;
 #ifndef LIE_SAMPLING_CAPTURE_FIXTURE
     if (lie_backend_is_synthetic()) { fputs("Synthetic executor refused\n", stderr); return 2; }
@@ -295,7 +308,7 @@ int main(int argc, char **argv) {
     lie_model *model = NULL; lie_error error = {{0}}; float *row = NULL; int code = 1;
     lie_model_options options = {LIE_EXECUTOR_ABI, sizeof(options), CAPTURE_CONTEXT, CAPTURE_CHUNK, LIE_ROPE_NATIVE};
     lie_model_info info = {0}; int32_t prompt[CAPTURE_CONTEXT]; size_t count = 0;
-    const char *question = tools ? LIE_CAPTURE_TOOL_PROMPT : "Explain how a stack works. Give short numbered steps, repeat the word stack in every step, and continue with examples. Do not add an introduction.";
+    const char *question = prompt_text ? prompt_text : tools ? LIE_CAPTURE_TOOL_PROMPT : "Explain how a stack works. Give short numbered steps, repeat the word stack in every step, and continue with examples. Do not add an introduction.";
     lie_chat_message message = {LIE_CHAT_USER, question, strlen(question)}; lie_chat_tool tool = tool_definition();
     const lie_chat_template input = {
         &message,
@@ -305,7 +318,7 @@ int main(int argc, char **argv) {
         1,
         1,
         {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
-    if (!emit(file, identity(budget, tools, mtp, drafts)) || interrupted ||
+    if (!emit(file, identity(budget, tools, mtp, drafts, embedded)) || interrupted ||
         (mtp ? lie_backend_open_mtp(argv[2], &options, 1, mtp, drafts, &model, &error) :
             lie_backend_open(argv[2], &options, &model, &error)) != LIE_OK ||
         lie_model_get_info(model, &info, &error) != LIE_OK || info.abi_version != LIE_EXECUTOR_ABI ||
@@ -327,7 +340,7 @@ int main(int argc, char **argv) {
     }
     if (tools && !vocabulary(model, info.vocab_tokens, dir, file, &error)) goto done;
     for (unsigned i = 0; i < CAPTURE_PROFILES; ++i)
-        if (mtp ? !capture_mtp(model, prompt, count, info.vocab_tokens, i, budget, burst, dir, file, tools, &total_rows, &written_bytes, &error) :
+        if (mtp ? !capture_mtp(model, prompt, count, info.vocab_tokens, i, budget, burst, dir, file, tools, embedded, &total_rows, &written_bytes, &error) :
             !capture(model, prompt, count, info.vocab_tokens, i, budget, row, dir, file, tools, &total_rows, &error)) goto done;
     code = 0;
 done:
@@ -343,6 +356,6 @@ done:
     if (close(dir)) code = 1;
     return code;
 usage:
-    fputs("Usage: lie-sampling-capture --model ORIGINAL-FIRST-SHARD --output-dir NEW-DIRECTORY [--tokens 1..128] [--tools] [--mtp-model ORIGINAL-PREDICTOR] [--draft-tokens 1..7]\n", stderr);
+    fputs("Usage: lie-sampling-capture --model ORIGINAL-FIRST-SHARD --output-dir NEW-DIRECTORY [--tokens 1..128] [--tools | --prompt-text TEXT] [--mtp | --mtp-model ORIGINAL-PREDICTOR] [--draft-tokens 1..7]\n", stderr);
     return 2;
 }

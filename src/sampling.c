@@ -39,6 +39,11 @@ bool lie_sampling_policy_penalties_enabled(const lie_sampling_policy *p,
 bool lie_sampling_policy_uses_random(const lie_sampling_policy *p) {
   return p && p->temperature > 0.0f && (p->top_k != 1 || p->min_keep > 1);
 }
+bool lie_sampling_policy_verification_argmax(const lie_sampling_policy *p,
+    bool has_constraint, bool has_dry, bool has_bias) {
+  return p && lie_sampling_policy_validate(p) == LIE_SAMPLING_POLICY_OK &&
+         !has_constraint && !has_dry && !has_bias && p->temperature == 0.0f;
+}
 bool lie_sampling_policy_unmodified_argmax(const lie_sampling_policy *p,
                                             bool has_constraint,
                                             bool has_dry, bool has_bias) {

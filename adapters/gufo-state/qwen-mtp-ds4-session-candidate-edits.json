@@ -1,0 +1,76 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in MIT DS4 point-mass sampled proposal, session draft invalidation and tagged runtime depth snapshot; numerical qualification pending",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  MtpCandidateLogits candidates;\n};\n\nvoid Session::AppendDraft",
+      "new": "  MtpCandidateLogits candidates;\n  bool point_mass{false};\n};\n\nvoid Session::AppendDraft"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    pending.proposals.push_back(lie_gufo::observed_mtp_proposal(\n        pending.candidates, *pending.draft_sampler, &pending.state.draft_rng));\n    lie_qwen_pending_set_draft(&pending.state,\n        static_cast<std::int32_t>(pending.proposals.back().token));",
+      "new": "    if (pending.point_mass) {\n      MtpProposal proposal{};\n      proposal.size=1;\n      proposal.ids[0]=static_cast<sampling::TokenId>(pending.state.draft);\n      proposal.probabilities[0]=1.0F;\n      proposal.token=proposal.ids[0];\n      proposal.probability=1.0F;\n      pending.proposals.push_back(proposal);\n    } else {\n      pending.proposals.push_back(lie_gufo::observed_mtp_proposal(\n          pending.candidates, *pending.draft_sampler, &pending.state.draft_rng));\n      lie_qwen_pending_set_draft(&pending.state,\n          static_cast<std::int32_t>(pending.proposals.back().token));\n    }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Ds4MtpVector() && !state->has_batch_drafts &&\n                           !sampler.config().uses_random_sampling() ? 3u : 2u",
+      "new": "Ds4MtpVector() && !state->defer_head && !state->has_batch_drafts &&\n                           !sampler.config().uses_random_sampling() ? 3u : 2u"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "state->gpu_greedy=Ds4MtpVector() && !state->has_batch_drafts &&\n              sampler.config().can_use_unmodified_argmax();",
+      "new": "state->gpu_greedy=Ds4MtpVector() && !state->defer_head &&\n              !state->has_batch_drafts && sampler.config().can_use_unmodified_argmax();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              state->width>=2 && state->sampled ?\n                  &b.pending->candidates : nullptr))return LIE_BACKEND_FAILED;",
+      "new": "              state->width>=2 && state->sampled && !Ds4MtpVector() ?\n                  &b.pending->candidates : nullptr))return LIE_BACKEND_FAILED;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          lie_qwen_pending_capture_rng(&b.pending->state,\n              state->sampled ?\n                  sampling::NextRandom(sampler.mutable_rng_state()) : 0);",
+      "new": "          b.pending->point_mass=Ds4MtpVector() && state->sampled && !state->defer_head;\n          lie_qwen_pending_capture_rng(&b.pending->state,\n              state->sampled && !b.pending->point_mass ?\n                  sampling::NextRandom(sampler.mutable_rng_state()) : 0);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              {.token=state->sampled ? nullptr : &b.pending->state.draft,\n               .candidates=state->sampled ? &b.pending->candidates : nullptr},",
+      "new": "              {.token=b.pending->point_mass || !state->sampled ?\n                          &b.pending->state.draft : nullptr,\n               .candidates=state->sampled && !b.pending->point_mass ?\n                           &b.pending->candidates : nullptr},"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const bool ds4_cycle=Ds4MtpVector() && MtpEnabled() &&\n      !batch_drafts.has_value() && request.sampler->config().can_use_unmodified_argmax();",
+      "new": "  const bool ds4_cycle=Ds4MtpVector() && MtpEnabled() &&\n      !defer_head && !batch_drafts.has_value();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const auto status=lie_qwen_session_sync(&lie_host_,&execution,prompt.data(),prompt.size(),&error);\n  return control.Finish(status,error);",
+      "new": "  const auto old_size=tokens_.size();\n  const auto status=lie_qwen_session_sync(&lie_host_,&execution,prompt.data(),prompt.size(),&error);\n  if(status==LIE_OK && tokens_.size()!=old_size)\n    lie_qwen_mtp_length_invalidate_ds4_draft(&draft_length_);\n  return control.Finish(status,error);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const auto status=lie_qwen_session_evaluate(&lie_host_,&execution,token,&error);\n  return control.Finish(status,error);",
+      "new": "  const auto status=lie_qwen_session_evaluate(&lie_host_,&execution,token,&error);\n  if(status==LIE_OK)lie_qwen_mtp_length_invalidate_ds4_draft(&draft_length_);\n  return control.Finish(status,error);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "            lie::session_storage::Check(lie_qwen_batch_evaluate_publish(\n                &session.lie_host_, request.token, nullptr));\n            *finished = true;",
+      "new": "            lie::session_storage::Check(lie_qwen_batch_evaluate_publish(\n                &session.lie_host_, request.token, nullptr));\n            lie_qwen_mtp_length_invalidate_ds4_draft(&session.draft_length_);\n            *finished = true;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::memcpy(header.draft_policy, &draft_state, sizeof(draft_state));\n  header.image_identity_bytes",
+      "new": "  std::memcpy(header.draft_policy, &draft_state, sizeof(draft_state));\n  header.reserved=lie_qwen_mtp_length_export_ds4_state(&draft_length_);\n  header.image_identity_bytes"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  auto restored_policy = draft_length_;\n  MtpLengthState restored_state{};",
+      "new": "  auto restored_policy = draft_length_;\n  lie_qwen_mtp_length_set_ds4_cycle(&restored_policy,\n                                    Ds4MtpVector() && MtpEnabled());\n  MtpLengthState restored_state{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (!lie_qwen_mtp_length_restore(&restored_policy,&restored_state)) {",
+      "new": "  if (!lie_qwen_mtp_length_restore(&restored_policy,&restored_state) ||\n      !lie_qwen_mtp_length_import_ds4_state(&restored_policy,header.reserved)) {"
+    }
+  ]
+}

@@ -81,6 +81,26 @@ static void wait_submissions(unsigned tag, unsigned count) {
   }
   assert(!"preparation submission count deadline");
 }
+static void deferred_binding_waits_at_data_dependency(void) {
+  preparation_fixture_reset(2, false);
+  preparation_fixture_deferred_binding();
+  lie_core *core = start();
+  lie_job *job = submit(core, 11);
+  wait_submission(11);
+  for (unsigned attempt = 0; attempt < 3000; ++attempt) {
+    if (preparation_fixture_forward_waiting()) break;
+    pause_short();
+  }
+  assert(preparation_fixture_forward_waiting());
+  preparation_fixture_complete(11, false);
+  lie_job_info info = wait_job(job, LIE_FINISH_LENGTH);
+  assert(info.prefill_tokens == 4);
+  assert(info.prefill_timing_scope == LIE_TIMING_PREPARED_PHASES);
+  lie_job_release(job);
+  lie_core_stop(core);
+  wait_state(core, LIE_STOPPED);
+  lie_core_destroy(core);
+}
 static void cache_restore_then_prepare_suffix(void) {
   preparation_fixture_reset(2, false);
   lie_core_options options;
@@ -384,6 +404,24 @@ static void matching_next_chunk_lookahead(void) {
   wait_state(core, LIE_STOPPED);
   lie_core_destroy(core);
 }
+static void pending_bind_preserves_next_chunk_lookahead(void) {
+  preparation_fixture_reset(2, false);
+  preparation_fixture_deferred_binding();
+  preparation_fixture_lookahead(true);
+  lie_core *core = start_chunk(2);
+  lie_job *job = submit(core, 12);
+  wait_submissions(12, 2);
+  assert(preparation_fixture_forward_waiting());
+  preparation_fixture_complete(12, false);
+  lie_job_info done = wait_job(job, LIE_FINISH_LENGTH);
+  assert(done.prefill_calls == 2 && done.prefill_tokens == 4);
+  assert(preparation_fixture_hints(12) == 1);
+  assert(preparation_fixture_promotions(12) == 1);
+  lie_job_release(job);
+  lie_core_stop(core);
+  wait_state(core, LIE_STOPPED);
+  lie_core_destroy(core);
+}
 static void cancelled_lookahead_drains(void) {
   preparation_fixture_reset(2, false);
   preparation_fixture_lookahead(false);
@@ -416,6 +454,7 @@ static void cancelled_lookahead_drains(void) {
   lie_core_destroy(core);
 }
 int main(void) {
+  deferred_binding_waits_at_data_dependency();
   cache_restore_then_prepare_suffix();
   ready_and_peer();
   unrelated_wake_does_not_poll_preparation();
@@ -427,6 +466,7 @@ int main(void) {
   late_io_error_drains_remaining_peer();
   shutdown_capture_releases_pending();
   matching_next_chunk_lookahead();
+  pending_bind_preserves_next_chunk_lookahead();
   cancelled_lookahead_drains();
   puts("Core preparation owner readiness and retirement: PASS (NOT-INFERENCE)");
 }

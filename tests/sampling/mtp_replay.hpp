@@ -69,9 +69,11 @@ void observed_history(const Value &v, const SamplerState &sampler, size_t vocab)
   const auto history = optional_tokens(v, "history_ids", 64, vocab);
   require(std::ranges::equal(history, sampler.history()), "MTP captured sampler history differs");
   const auto &penalties = field(v, "penalties"); const auto expected = sampler.penalties();
-  require(penalties.is_array() && penalties.items().size() == expected.size(), "MTP penalty length differs");
+  require(penalties.is_array(), "MTP penalties are not an array");
+  const auto &entries = penalties.items();
+  require(entries.size() == expected.size(), "MTP penalty length differs");
   for (size_t i = 0; i < expected.size(); ++i) {
-    const auto &p = penalties.items()[i]; keys(p, {"token", "generated_count", "repeated"});
+    const auto &p = entries[i]; keys(p, {"token", "generated_count", "repeated"});
     require(integer(p, "token", vocab - 1) == expected[i].token &&
         integer(p, "generated_count", 135) == expected[i].generated_count &&
         integer(p, "repeated", 64) == expected[i].repeated, "MTP captured penalty state differs");
@@ -120,8 +122,9 @@ int replay_mtp(int directory, FILE *file, const Value &identity, bool allow_synt
       "classification", "scope", "row_encoding", "decode_mode", "mtp_model", "mtp_draft_tokens_requested",
       "observer_abi", "greedy_reservation", "tools", "eos_policy", "context", "prefill_chunk", "profiles", "tokens_per_profile"});
   const bool synthetic = boolean(identity, "synthetic"), tools = boolean(identity, "tools");
+  const bool extended = string(identity, "schema") == "synapse-lie.sampling-capture.v4";
   require(!synthetic || allow_synthetic, "synthetic MTP capture requires explicit --allow-synthetic");
-  require(string(identity, "schema") == "synapse-lie.sampling-capture.v3" &&
+  require((extended || string(identity, "schema") == "synapse-lie.sampling-capture.v3") &&
       string(identity, "program") == "lie-sampling-capture" && string(identity, "decode_mode") == "mtp" &&
       !string(identity, "mtp_model").empty() && integer(identity, "observer_abi", 1) == 1 &&
       integer(identity, "greedy_reservation", 1) == 1 && integer(identity, "context", 8192) == 8192 &&
@@ -144,6 +147,8 @@ int replay_mtp(int directory, FILE *file, const Value &identity, bool allow_synt
   size_t vocab = 0; unsigned profile = 0, cycle = 0, index = 0, all_rows = 0, verification = 0, reservation = 0;
   uint64_t draft_rng = 0, total_bytes = 0;
   bool complete = false, in_cycle = false, stopped = false, anchor_committed = false;
+  bool implicit_point_mass = false;
+  unsigned cycle_accepted = 0, eager_total = 0;
   unsigned proposals_total = 0, accepted_total = 0, rejected_total = 0, deferred_total = 0;
   auto is_stop = [&](TokenId token) { return tools && token < pieces.size() && pieces[token].stop; };
   auto accept = [&](TokenId token) {
@@ -193,6 +198,7 @@ int replay_mtp(int directory, FILE *file, const Value &identity, bool allow_synt
       reservation = static_cast<unsigned>(integer(v, "reservation", drafts + 1));
       require(reservation == (profile ? std::min<size_t>(drafts + 1, budget - output_ids.size()) : 1), "MTP reservation differs");
       in_cycle = true; anchor.reset(); correction.reset(); anchor_committed = false; verification = 0;
+      implicit_point_mass = false; cycle_accepted = 0;
       proposals.clear(); draft_sampler.reset(); cycle_ids.clear();
     } else if (event == "sampling_trace") {
       keys(v, {"event", "profile", "cycle", "index", "kind", "token", "accepted", "deferred", "rng_before", "rng_after",
@@ -239,7 +245,16 @@ int replay_mtp(int directory, FILE *file, const Value &identity, bool allow_synt
       } else {
         require(mapping.empty() && (kind == "target-draw" || kind == "verification"), "MTP target role/mapping invalid");
         if (kind == "target-draw") require(!anchor && proposals.empty() && !accepted && field(v, "proposal").is_null(), "MTP duplicate target draw");
-        else { require(!deferred && verification < proposals.size(), "MTP verification phase invalid"); accept_anchor(); }
+        else {
+          if (extended && proposals.empty()) {
+            require(profile && !deferred && verification < reservation - 1,
+                    "Point-mass verification phase invalid");
+            implicit_point_mass = true;
+          } else {
+            require(!deferred && verification < proposals.size(), "MTP verification phase invalid");
+          }
+          accept_anchor();
+        }
         observed_history(v, *sampler, vocab); require(before == sampler->rng_state(), "MTP target RNG frontier differs");
         std::vector<uint8_t> allowed;
         if (tools) {
@@ -257,14 +272,23 @@ int replay_mtp(int directory, FILE *file, const Value &identity, bool allow_synt
               "MTP target draw/RNG differs");
           anchor = token; stopped = is_stop(token); if (deferred) ++deferred_total;
         } else {
-          const auto q = mtp_proposal(field(v, "proposal"), vocab); same_proposal(q, proposals[verification]);
+          const auto q = mtp_proposal(field(v, "proposal"), vocab);
+          if (implicit_point_mass) {
+            require(q.size == 1 && q.ids[0] == q.token &&
+                    q.probabilities[0] == 1 && q.probability == 1,
+                    "Implicit proposal is not a deterministic point mass");
+            ++proposals_total;
+          } else same_proposal(q, proposals[verification]);
           auto independent_rng = before; const auto independent = verification_oracle(p, q, independent_rng);
           const auto result = mtp_model::VerifyMtpProposal(logits, q, *sampler);
           require(result.token == independent.first && result.accepted == independent.second && result.token == token &&
               result.accepted == accepted && independent_rng == after && sampler->rng_state() == after, "MTP acceptance/residual/RNG differs");
           ++verification; if (accepted) ++accepted_total; else ++rejected_total;
           stopped = is_stop(token);
-          if (!stopped) { if (accepted) accept(token); else correction = token; }
+          if (!stopped) {
+            if (accepted) { accept(token); ++cycle_accepted; }
+            else correction = token;
+          }
         }
       }
       ++index; ++all_rows;
@@ -273,11 +297,18 @@ int replay_mtp(int directory, FILE *file, const Value &identity, bool allow_synt
       require(in_cycle && anchor && integer(v, "profile", 5) == profile && integer(v, "cycle", 127) == cycle, "MTP cycle completion ordering invalid");
       accept_anchor();
       require(proposals.empty() || (verification && (stopped || correction || verification == proposals.size())), "MTP incomplete verification chain");
-      require(integer(v, "drafted", drafts) == proposals.size() && integer(v, "accepted", drafts) == (cycle_ids.empty() ? 0 : cycle_ids.size() - 1) &&
+      const bool eager = implicit_point_mass && correction.has_value();
+      if (eager) { accept(*correction); ++eager_total; }
+      /* Every implicit proposal must have its target row captured. The
+       * current exact-sampling policy has one deterministic draft, so no
+       * unobserved rejected suffix can be inferred as verified evidence. */
+      const size_t expected_drafts = implicit_point_mass ? verification : proposals.size();
+      require(integer(v, "drafted", drafts) == expected_drafts &&
+          integer(v, "accepted", drafts) == cycle_accepted &&
           boolean(v, "stop") == stopped && optional_tokens(v, "output_ids", reservation, vocab) == cycle_ids &&
           integer(v, "position", 8192) == prompt.size() + output_ids.size() + cycle_ids.size(), "MTP committed frontier/counters differ");
       output_ids.insert(output_ids.end(), cycle_ids.begin(), cycle_ids.end());
-      if (correction) sampler->DeferSample(*correction);
+      if (correction && !eager) sampler->DeferSample(*correction);
       in_cycle = false; ++cycle;
     } else if (event == "profile_complete") {
       if (tools) keys(v, {"event", "profile", "rows", "cycles", "output_ids", "tool_call"});
@@ -295,8 +326,8 @@ int replay_mtp(int directory, FILE *file, const Value &identity, bool allow_synt
     } else throw std::runtime_error("MTP failure or unknown event; no acceptance");
   }
   require(!std::ferror(file) && complete, "MTP terminal record missing");
-  std::printf("MTP_ROWS=%u PROPOSALS=%u ACCEPTED=%u REJECTED=%u DEFERRED=%u COMPLETE_OFFLINE_WITNESSES_NOT_FULL_ACCEPTANCE\n",
-      all_rows, proposals_total, accepted_total, rejected_total, deferred_total);
+  std::printf("MTP_ROWS=%u PROPOSALS=%u ACCEPTED=%u REJECTED=%u DEFERRED=%u EAGER=%u COMPLETE_OFFLINE_WITNESSES_NOT_FULL_ACCEPTANCE\n",
+      all_rows, proposals_total, accepted_total, rejected_total, deferred_total, eager_total);
   return std::ferror(stdout) ? 1 : 0;
 }
 #endif

@@ -35,7 +35,7 @@ bool lie_core_cache_render_prompt(lie_core *w,lie_job *j){
  */
 void lie_core_cache_checkpoint_targets(lie_core *w,lie_job *j){
     const lie_cache_policy *p=&w->options.cache_policy;
-    if(!w->options.prefix_cache_bytes&&!w->store){j->checkpoint=j->next_continued=0;return;}
+    if(j->explicit_checkpoint||(!w->options.prefix_cache_bytes&&!w->store)){j->checkpoint=j->next_continued=0;return;}
     if(!p->enabled){j->checkpoint=j->tokens>=j->prefill.chunk_tokens?j->tokens-j->tokens%j->prefill.chunk_tokens:j->tokens;return;}
     size_t anchor=0;
     uint32_t n=(uint32_t)j->tokens;
@@ -51,154 +51,19 @@ const char *lie_core_cache_lookup_text(lie_job *j,size_t *bytes){
     *bytes=j->request.cache.text_bytes?j->request.cache.text_bytes:j->rendered_bytes;
     return j->request.cache.text_bytes?j->request.cache.text:j->rendered;
 }
-static bool token_control(lie_core *w, int32_t token, bool *control) {
-    uint32_t value = 2;
-    lie_error error = {0};
-    if (lie_model_token_is_control(w->model, token, &value, &error) != LIE_OK ||
-        value > 1)
-      return false;
-    *control = value != 0;
-    return true;
-}
-/* Equal text is insufficient: a literal spelling and a framing token decode
- * to the same bytes. Match control IDs and byte ranges before retaining saved
- * noncanonical BPE history. */
-static bool cache_prefix_controls(lie_core *w, lie_job *j,
-                                  const int32_t *saved, size_t count,
-                                  size_t bytes, size_t *suffix) {
-    if (!j->text_complete || !j->text_offsets || bytes > j->rendered_bytes)
-      return false;
-    if (count <= j->tokens &&
-        !memcmp(saved, j->prompt, count * sizeof(*saved))) {
-      if (j->text_offsets[count] != bytes)
-        return false;
-      *suffix = count;
-      return true;
-    }
-    size_t common = 0;
-    while (common < count && common < j->tokens &&
-           saved[common] == j->prompt[common])
-      ++common;
-    size_t at = j->text_offsets[common], current = common;
-    if (at > bytes)
-      return false;
-    for (size_t i = common; i < count; ++i) {
-      char piece[LIE_CORE_TOKEN_BYTES];
-      size_t n = 0;
-      bool special = false;
-      lie_error error = {0};
-      if (lie_model_token_text(w->model, saved[i], piece, sizeof(piece), &n,
-                               &error) != LIE_OK ||
-          !n || n > sizeof(piece) || n > bytes - at ||
-          memcmp(piece, j->rendered + at, n) ||
-          !token_control(w, saved[i], &special))
-        return false;
-      size_t end = at + n;
-      if (current >= j->tokens)
-        return false;
-      if (special) {
-        if (j->text_offsets[current] != at ||
-            j->text_offsets[current + 1] != end ||
-            j->prompt[current] != saved[i])
-          return false;
-        ++current;
-      } else {
-        while (current < j->tokens && j->text_offsets[current] < end) {
-          bool original_control = false;
-          if (j->text_offsets[current + 1] <= at ||
-              !token_control(w, j->prompt[current], &original_control) ||
-              original_control)
-            return false;
-          if (j->text_offsets[current + 1] > end)
-            break;
-          ++current;
-        }
-      }
-      at = end;
-    }
-    if (at != bytes)
-      return false;
-    *suffix = current;
-    return true;
-}
-bool lie_core_rebase_prompt(lie_core *w, lie_job *j, const int32_t *saved,
-                            size_t saved_count, const lie_cache_metadata *m) {
-    size_t key_bytes;
-    const char *key = lie_core_cache_lookup_text(j, &key_bytes);
-    if (!j->text_lookup || !m->text_bytes || m->text_bytes > key_bytes ||
-        (m->flags & 6u) != (j->request.cache.flags & 6u) ||
-        memcmp(m->text, key, m->text_bytes) ||
-        saved_count > w->options.context || !j->text_complete ||
-        key_bytes != j->rendered_bytes ||
-        memcmp(key, j->rendered, key_bytes))
-      return false;
-    size_t next = 0;
-    if (!cache_prefix_controls(w, j, saved, saved_count,
-                               m->text_bytes, &next))
-      return false;
-    int32_t *tokens = malloc((size_t)w->options.context * sizeof(*tokens));
-    if (!tokens)
-      return false;
-    memcpy(tokens, saved, saved_count * sizeof(*tokens));
-    size_t count = saved_count;
-    bool ok = true;
-    if (next < j->tokens && j->text_offsets[next] < m->text_bytes) {
-      /* The cache cuts an ordinary token. Encode only its remaining literal
-       * bytes, then copy the rest of the canonical typed suffix. */
-      size_t bytes = j->text_offsets[next + 1] - m->text_bytes;
-      size_t n = 0;
-      lie_error error = {0};
-      ok = lie_model_tokenize_literal(
-               w->model, j->rendered + m->text_bytes, bytes, tokens + count,
-               w->options.context - count, &n, &error) == LIE_OK &&
-           n <= w->options.context - count;
-      size_t verified = 0;
-      for (size_t i = 0; ok && i < n; ++i) {
-        char piece[LIE_CORE_TOKEN_BYTES];
-        size_t used = 0;
-        bool control = false;
-        ok = token_control(w, tokens[count + i], &control) && !control &&
-             lie_model_token_text(w->model, tokens[count + i], piece,
-                                  sizeof(piece), &used, &error) == LIE_OK &&
-             used && used <= sizeof(piece) && verified <= bytes &&
-             used <= bytes - verified &&
-             !memcmp(piece, j->rendered + m->text_bytes + verified, used);
-        if (ok)
-          verified += used;
-      }
-      ok = ok && verified == bytes;
-      if (ok)
-        count += n;
-      ++next;
-    }
-    size_t suffix = j->tokens - next;
-    ok = ok && suffix <= w->options.context - count;
-    if (ok && suffix) {
-      memcpy(tokens + count, j->prompt + next, suffix * sizeof(*tokens));
-      count += suffix;
-    }
-    ok = ok && j->output_limit <= w->options.context - count;
-    for (size_t i = 0; ok && i < count; ++i)
-      if (tokens[i] < 0 || (uint32_t)tokens[i] >= w->info.model.vocab_tokens)
-        ok = false;
-    if (ok) {
-      pthread_mutex_lock(&j->gate);
-      memcpy(j->prompt, tokens, count * sizeof(*tokens));
-      j->tokens = count;
-      j->info.prompt_tokens = (unsigned)count;
-      pthread_mutex_unlock(&j->gate);
-      /* Rebuild byte offsets against the exact saved history and new suffix. */
-      free(j->rendered);
-      j->rendered = NULL;
-      j->rendered_bytes = j->rendered_capacity = 0;
-      free(j->text_offsets);
-      j->text_offsets = NULL;
-      j->text_complete = lie_core_cache_render_prompt(w, j);
-      j->text_lookup = j->text_complete || j->request.cache.text_bytes;
-      lie_core_cache_checkpoint_targets(w, j);
-    }
-    free(tokens);
-    return ok;
+static bool cache_text_matches(const lie_job *j,const lie_state *state,
+                               const lie_cache_metadata *m){
+    const lie_state_layout *l=lie_state_description(state);
+    size_t key_bytes=j->request.cache.text_bytes?j->request.cache.text_bytes:j->rendered_bytes;
+    const char *key=j->request.cache.text_bytes?j->request.cache.text:j->rendered;
+    if(!j->text_lookup||!m->text_bytes||m->text_bytes>key_bytes||
+       (m->flags&6u)!=(j->request.cache.flags&6u)||
+       !j->text_complete||!j->text_offsets||key_bytes!=j->rendered_bytes||
+       l->token_count>j->tokens)return false;
+    return !memcmp(m->text,key,m->text_bytes)&&
+           !memcmp(key,j->rendered,key_bytes)&&
+           j->text_offsets[l->token_count]==m->text_bytes&&
+           !memcmp(lie_state_tokens(state),j->prompt,l->token_count*sizeof(*j->prompt));
 }
 size_t lie_core_cache_steering_restore_limit(const lie_job *j){
     uint64_t boundary=lie_core_steering_boundary(j);
@@ -216,12 +81,6 @@ lie_status lie_core_cache_step(lie_core *w,lie_job *j,bool restore,lie_cache_rea
     lie_cache_metadata metadata={.reason=reason,.flags=j->request.cache.flags&~6u,.trailer=j->request.cache.trailer,.trailer_bytes=j->request.cache.trailer_bytes};
     if(j->text_complete&&j->text_offsets&&frontier<=w->options.context){metadata.text=j->rendered;metadata.text_bytes=j->text_offsets[frontier];}
     if(frontier==j->tokens&&j->request.cache.text_bytes){metadata.text=j->request.cache.text;metadata.text_bytes=j->request.cache.text_bytes;metadata.flags=j->request.cache.flags;}
-    if(restore&&j->text_lookup){const lie_cache_metadata *m=NULL;
-        size_t key_bytes;const char *key=lie_core_cache_lookup_text(j,&key_bytes);
-        lie_state *candidate=lie_prefix_cache_match_text_scope(&w->cache,key,key_bytes,j->request.cache.flags,j->cache_scope,&m);
-        if(candidate)(void)lie_core_rebase_prompt(w,j,lie_state_tokens(candidate),lie_state_description(candidate)->token_count,m);
-        tokens=j->prompt;
-    }
     pthread_mutex_lock(&w->gate);
     w->dispatch=j;j->executing=true;
     w->info.executor_phase=restore?LIE_EXECUTOR_RESTORE:LIE_EXECUTOR_CAPTURE;
@@ -297,12 +156,12 @@ bool lie_core_ssd_collect(lie_core *w){
         const lie_state_layout *layout=lie_state_description(result.state);
         /* Complete file validation precedes this model geometry check. Both
          * are nonmutating; only a compatible admitted upload is fatal on error. */
-        /* Text keys can reuse a saved tokenization longer than a fresh BPE
-         * pass. Rebuild first, then bound by that exact physical history;
-         * schedules keep text reconstruction disabled and their physical
-         * steering boundaries remain exact. */
+        /* A text hit cannot change the prepared physical prompt. Verify
+         * identity and steering bounds before describing or uploading state. */
         bool text_ok=lie_state_scope_equal(result.state,j->cache_scope)&&
-            (!j->text_lookup||lie_core_rebase_prompt(w,j,lie_state_tokens(result.state),layout->token_count,&result.metadata))&&layout->token_count<=lie_core_cache_steering_restore_limit(j);
+            layout->token_count<=lie_core_cache_steering_restore_limit(j)&&
+            !memcmp(lie_state_tokens(result.state),j->prompt,layout->token_count*sizeof(*j->prompt))&&
+            (!j->text_lookup||cache_text_matches(j,result.state,&result.metadata));
         lie_status rc=info.state==LIE_READY&&text_ok?lie_sequence_state_describe(j->sequence,layout,&expected,&error):LIE_INVALID;
         if(rc==LIE_OK&&lie_state_layout_equal(layout,&expected)){
             pthread_mutex_lock(&w->gate);w->dispatch=j;j->executing=true;w->info.executor_phase=LIE_EXECUTOR_RESTORE;pthread_mutex_unlock(&w->gate);

@@ -4,6 +4,7 @@
 #ifndef LIE_QWEN_ROUTED_HPP
 #define LIE_QWEN_ROUTED_HPP
 #include "f16_math.hpp"
+#include "q2_wmma_banks.hpp"
 #include "q8_math.hpp"
 #include "scalar.hpp"
 #include "iq2_signs.hpp"
@@ -1802,7 +1803,7 @@ __global__ void RoutedScatterKernel(const std::int32_t* __restrict__ ids,
 // Existing F32 specializations remain available as literal controls.
 
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
-         bool kPacked = false, bool kScaled = false>
+         bool kPacked = false, bool kScaled = false, bool kWmmaBanks = false>
 __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
@@ -1817,7 +1818,8 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   static_assert(BM == 128 || BM == 256, "eight waves, 16-row tiles");
   static_assert(!kPair || BM == 128);
   static_assert(BN % 16 == 0 && BN / 16 <= 8);
-  static_assert(BK == 2, "one stage is one 32-byte Q4_K nibble group");
+  static_assert(BK == 2 || BK == 4, "Q2 stages contain two or four K32 blocks");
+  constexpr int kStagePairs = BK / 2;
   constexpr int kTokTiles = BN / 16;
   constexpr int kWaveRowTiles = BM / 128;  // 16-row tiles per wave
   constexpr bool kQ5 = kType == WeightType::kQ5_1;
@@ -1825,6 +1827,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   constexpr bool kQ8 = kType == WeightType::kQ8_0;
   constexpr bool kQ2 = kType == WeightType::kQ2_K;
   static_assert(kQ2 && kScaled && !kPair && !kPacked);
+  static_assert(!kWmmaBanks || (BM == 128 && BN == 48 && BK == 2));
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
@@ -1917,7 +1920,14 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   std::uint32_t f_high[kWaveRowTiles];
   std::uint32_t f_dm[kWaveRowTiles];  ///< Q5_1: d | m; Q8_0: d
   int f_sb32[kWaveRowTiles];          ///< Q4_K: the K block in its superblock
-  constexpr int kActFetch = BN <= 64 ? 2 : 4;
+  // Keep the literal BK2 transport. BK4 has twice the K panel, including
+  // the third producer slot needed by the reached BN48 specialization.
+  constexpr int kActFetch = BK == 2 ? (BN <= 64 ? 2 : 4)
+                                    : (BN * BK * 4 + 255) / 256;
+  uint4 q2_codes[kStagePairs][kWaveRowTiles];
+  uint4 q2_codes_hi[kStagePairs][kWaveRowTiles];
+  std::uint32_t q2_dm[kStagePairs][kWaveRowTiles];
+  std::uint32_t q2_high[kStagePairs][kWaveRowTiles];
   uint4 a_data[kActFetch];
   uint4 a_residual[kActFetch];
 
@@ -1979,22 +1989,25 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
         // Each Q2_K superblock stores 256 codes with independent affine
         // scales every 16 elements. The input's logical K may end halfway
         // through the last block; row storage remains padded to 256.
-        const int sb32 = kb0 + f_c;
-        const auto* blk = f_ptr[u] + ((sb32 / 8) * 84);
-        const auto* codes = blk + 16 + ((sb32 % 8) / 4) * 32;
-        __builtin_memcpy(&f_codes[u], codes, 16);
-        __builtin_memcpy(&f_codes_hi[u], codes + 16, 16);
-        __builtin_memcpy(&f_dm[u], blk + 80, 4);
-        f_high[u] = blk[2 * (sb32 % 8)] |
-                    (std::uint32_t(blk[2 * (sb32 % 8) + 1]) << 8U);
-        const unsigned shift = 2U * unsigned(sb32 % 4);
-        const auto unpack = [shift](uint4 v) {
-          return make_uint4(
-              (v.x >> shift) & 0x03030303U, (v.y >> shift) & 0x03030303U,
-              (v.z >> shift) & 0x03030303U, (v.w >> shift) & 0x03030303U);
-        };
-        f_codes[u] = unpack(f_codes[u]);
-        f_codes_hi[u] = unpack(f_codes_hi[u]);
+#pragma unroll
+        for (int pair = 0; pair < kStagePairs; ++pair) {
+          const int sb32 = kb0 + 2 * pair + f_c;
+          const auto* blk = f_ptr[u] + ((sb32 / 8) * 84);
+          const auto* codes = blk + 16 + ((sb32 % 8) / 4) * 32;
+          __builtin_memcpy(&q2_codes[pair][u], codes, 16);
+          __builtin_memcpy(&q2_codes_hi[pair][u], codes + 16, 16);
+          __builtin_memcpy(&q2_dm[pair][u], blk + 80, 4);
+          q2_high[pair][u] = blk[2 * (sb32 % 8)] |
+                      (std::uint32_t(blk[2 * (sb32 % 8) + 1]) << 8U);
+          const unsigned shift = 2U * unsigned(sb32 % 4);
+          const auto unpack = [shift](uint4 v) {
+            return make_uint4(
+                (v.x >> shift) & 0x03030303U, (v.y >> shift) & 0x03030303U,
+                (v.z >> shift) & 0x03030303U, (v.w >> shift) & 0x03030303U);
+          };
+          q2_codes[pair][u] = unpack(q2_codes[pair][u]);
+          q2_codes_hi[pair][u] = unpack(q2_codes_hi[pair][u]);
+        }
       } else if constexpr (kQ8) {
         // block_q8_0 is 34 bytes, so the code loads are 2-byte aligned.
         const auto* blk = f_ptr[u] + ((kb0 + f_c) * 34);
@@ -2123,7 +2136,14 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
         const std::uint32_t dm =
             __builtin_bit_cast(std::uint16_t, __float2half_rn(scale));
         scale_bias = f_live[u] ? dm : 0U;
-      } else if constexpr (kSigned || kQ2) {
+      } else if constexpr (kQ2) {
+#pragma unroll
+        for (int pair = 0; pair < kStagePairs; ++pair) {
+          const int column = 2 * pair + f_c;
+          s_codes[swizzle(row, 2 * column)] = q2_codes[pair][u];
+          s_codes[swizzle(row, 2 * column + 1)] = q2_codes_hi[pair][u];
+        }
+      } else if constexpr (kSigned) {
         s_codes[swizzle(row, 2 * f_c)] = f_codes[u];
         s_codes[swizzle(row, (2 * f_c) + 1)] = f_codes_hi[u];
         scale_bias = f_live[u] ? f_dm[u] : 0U;  // half2 (d, 0)
@@ -2134,19 +2154,22 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
         s_high[(f_c * BM) + row] = f_high[u];
       }
       if constexpr (kQ2) {
-        const __half2 dm = __builtin_bit_cast(__half2, f_dm[u]);
 #pragma unroll
-        for (int part = 0; part < 2; ++part) {
-          const unsigned sm = (f_high[u] >> (8 * part)) & 0xFFU;
-          const float d = f_live[u] ? __low2float(dm) * float(sm & 15U) : 0.0F;
-          const float b =
-              f_live[u] ? -__high2float(dm) * float(sm >> 4U) : 0.0F;
-          // Keep the affine in F32. Rounding its coefficients separately
-          // to F16 amplifies cancellation in small routed outputs.
-          auto* affine = reinterpret_cast<float*>(s_scale) +
-                         2 * (((2 * f_c + part) * BM) + row);
-          affine[0] = d;
-          affine[1] = b;
+        for (int pair = 0; pair < kStagePairs; ++pair) {
+          const __half2 dm = __builtin_bit_cast(__half2, q2_dm[pair][u]);
+#pragma unroll
+          for (int part = 0; part < 2; ++part) {
+            const unsigned sm = (q2_high[pair][u] >> (8 * part)) & 0xFFU;
+            const float d = f_live[u] ? __low2float(dm) * float(sm & 15U) : 0.0F;
+            const float b =
+                f_live[u] ? -__high2float(dm) * float(sm >> 4U) : 0.0F;
+            // Keep the affine in F32. Rounding its coefficients separately
+            // to F16 amplifies cancellation in small routed outputs.
+            auto* affine = reinterpret_cast<float*>(s_scale) +
+                           2 * (((2 * (2 * pair + f_c) + part) * BM) + row);
+            affine[0] = d;
+            affine[1] = b;
+          }
         }
       } else if constexpr (kSigned) {
       } else if constexpr (kQ5) {
@@ -2355,8 +2378,14 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
         __builtin_memcpy(&b_hi, &b[2], 32);
 #pragma unroll
         for (int u = 0; u < kWaveRowTiles; ++u) {
-          acc[u][j] = Wmma(a_lo[u], b_lo, acc[u][j]);
-          acc[u][j] = Wmma(a_hi[u], b_hi, acc[u][j]);
+          if constexpr (kWmmaBanks) {
+            if (j == 0) acc[u][j] = q2_wmma_banks::Pair<0>(a_lo[u], a_hi[u], b_lo, b_hi, acc[u][j]);
+            if (j == 1) acc[u][j] = q2_wmma_banks::Pair<1>(a_lo[u], a_hi[u], b_lo, b_hi, acc[u][j]);
+            if (j == 2) acc[u][j] = q2_wmma_banks::Pair<2>(a_lo[u], a_hi[u], b_lo, b_hi, acc[u][j]);
+          } else {
+            acc[u][j] = Wmma(a_lo[u], b_lo, acc[u][j]);
+            acc[u][j] = Wmma(a_hi[u], b_hi, acc[u][j]);
+          }
         }
         if constexpr (kResidual) {
 #pragma unroll
@@ -2758,5 +2787,6 @@ __global__ void PackQ2ScaledWaveRowsKernel(const float* x, __half* out,
 }
 
 
+#include "q2_wave.hpp"
 }
 #endif

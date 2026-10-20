@@ -157,7 +157,10 @@ lie_status lie_kvc_qwen_state_finish_positions(const lie_kvc_qwen_geometry *g,co
     return finish(g,l,eos,positions,raw,bytes,limits,e);
 }
 static int controller_valid(const lie_kvc_qwen_mtp_controller *c,uint32_t limit){
-    if(!c||!limit||limit>LIE_KVC_QWEN_MTP_DEPTHS||c->retry_tokens>16||c->probe_depth>limit||
+    /* The exact Qwen serial verifier may defer the next probe for 128 AR
+     * tokens. Keep that bounded state round-trippable in KV snapshots. The
+     * destination draft policy still validates its own selected route. */
+    if(!c||!limit||limit>LIE_KVC_QWEN_MTP_DEPTHS||c->retry_tokens>128||c->probe_depth>limit||
        c->explored_depth>limit||c->probe_delay>16||c->failed_depths>=(1u<<limit))return 0;
     for(unsigned i=0;i<LIE_KVC_QWEN_MTP_DEPTHS;++i){float a=c->successes[i],b=c->failures[i];
         if(!isfinite(a)||!isfinite(b)||a<0||b<0||!isfinite(a+b)||a+b<=0)return 0;

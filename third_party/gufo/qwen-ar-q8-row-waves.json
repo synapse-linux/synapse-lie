@@ -1,0 +1,25 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "Gufo Qwen Q8_0/Q8_1 native vector dot and wave reduction, independently fetched pinned upstream",
+  "parent": "kernels/hip/qwen_flash/vector.hip:mul_mat_vec_q8 native singleton",
+  "candidate": "same numerical body with row_waves template and explicit semantic C17 phase/shape planner",
+  "algorithm_invariant": "One output row per wave, same K block order, same scale/FMA sequence, same native width32 butterfly; no row-wise sum or LDS",
+  "new_geometry": "4 or8 independent output-row waves per workgroup",
+  "format": "Original Q8_0 encoded weights34bytes/32 and Q8_1 encoded activation36bytes/32; no requantization or model mutation",
+  "runtime_caller": "Qwen Executor::Dense(DeviceTensor,Q8Input) through lie_hip_qwen_q8_vector_row_waves; shared provider for bench/server",
+  "default": "OFF; diagnostic process option only; not performance-admitted",
+  "scope": {
+    "prefill": false,
+    "rows": 1,
+    "k": 2560,
+    "m": [
+      16384,
+      13312
+    ],
+    "gated": false
+  },
+  "qualification": "evidence/q2-ar-prefill-recovery-20261019/r7-ar-q8-row-waves/STATUS.json",
+  "mtp": "Paused; no MTP source or runtime selection changed",
+  "qualification_status": "Exact numerics and selected launches verified; normal AR regresses at all four contexts; both variants remain OFF"
+}

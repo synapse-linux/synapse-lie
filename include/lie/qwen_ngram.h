@@ -2,6 +2,7 @@
 #ifndef LIE_QWEN_NGRAM_H
 #define LIE_QWEN_NGRAM_H
 #include "lie/qwen_mlx.h"
+#include "lie/weight_decode.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -48,6 +49,12 @@ void lie_qwen_ngram_options_init(lie_qwen_ngram_options *);
 bool lie_qwen_ngram_plan(const lie_qwen_ngram_options *,const int32_t *history,
     size_t history_count,const int32_t *tokens,size_t count,uint32_t *rows,
     size_t row_capacity,int32_t *tail,size_t tail_capacity);
+/* Cold-open encoded-weight cache policy, not KV state. The isolated candidate
+ * expands only the default 8MiB BF16/160 budget to 32MiB (64K physical slots).
+ * Explicit budgets, other shapes/formats and the control remain unchanged.
+ * The reader still enforces its total owned-memory limit. No allocation here. */
+size_t lie_qwen_ngram_cache_budget(lie_weight_encoding encoding,uint32_t elements,
+    size_t requested_bytes,bool expanded_candidate);
 #ifdef __cplusplus
 }
 #endif

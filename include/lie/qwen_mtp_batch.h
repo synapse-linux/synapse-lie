@@ -3,6 +3,7 @@
 #define LIE_QWEN_MTP_BATCH_H
 #include <stddef.h>
 #include <stdint.h>
+#include "lie/qwen_mtp_policy.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -21,6 +22,7 @@ typedef struct {
     size_t last_concurrency;
     unsigned last_context_bin;
     unsigned stable_cycles;
+    lie_qwen_mtp_policy policy;
 } lie_qwen_mtp_batch;
 typedef struct {
     const void *acceptance; /* Borrowed per-session estimator. */
@@ -33,6 +35,9 @@ uint32_t lie_qwen_mtp_batch_choose(const lie_qwen_mtp_batch *,
     float (*expected_tokens)(const void *, uint32_t));
 void lie_qwen_mtp_batch_observe(lie_qwen_mtp_batch *, size_t concurrency,
     uint32_t context, uint32_t drafts, float milliseconds);
+/* Copied-token cycles and their following catch-up do not measure a neural
+ * width's steady cost. Keep the estimates but reset the consecutive cohort. */
+void lie_qwen_mtp_batch_skip_cycle(lie_qwen_mtp_batch *);
 
 #ifdef __cplusplus
 }

@@ -89,6 +89,15 @@ static void policy_controls(void) {
   p.repeat_penalty = 1.2f;
   assert(lie_sampling_policy_penalties_enabled(&p, false, false));
   assert(!lie_sampling_policy_unmodified_argmax(&p, false, false, false));
+  p.temperature=0;p.top_k=0;p.min_keep=0;
+  assert(lie_sampling_policy_verification_argmax(&p,false,false,false));
+  assert(!lie_sampling_policy_verification_argmax(&p,true,false,false));
+  assert(!lie_sampling_policy_verification_argmax(&p,false,true,false));
+  assert(!lie_sampling_policy_verification_argmax(&p,false,false,true));
+  p.temperature=0.01f;
+  assert(!lie_sampling_policy_verification_argmax(&p,false,false,false));
+  p.temperature=0;p.repeat_penalty=0;
+  assert(!lie_sampling_policy_verification_argmax(&p,false,false,false));
 }
 int main(void) {
   draw_state();

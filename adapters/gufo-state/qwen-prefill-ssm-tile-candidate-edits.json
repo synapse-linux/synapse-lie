@@ -1,0 +1,17 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Unpromoted same-arithmetic Qwen prefill SSM output-tile qualification; original route by default",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "#include <cstdint>\n#include <stdexcept>",
+      "new": "#include <cstdint>\n#include <cstdlib>\n#include <stdexcept>"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "  return lie_hip_qwen_f16_ssm(w, x, conv_w, history, qkvz, convolved, n_tokens, m, k, channels, kernel, stream);",
+      "new": "  // Diagnostic only: both clients share the same pure C17 tile planner.\n  static const bool tile128 = [] {\n    const char* p = std::getenv(\"LIE_QWEN_PREFILL_SSM_TILE128\");\n    return p && p[0] == '1' && p[1] == '\\0';\n  }();\n  return lie_hip_qwen_f16_ssm_variant(tile128, w, x, conv_w, history, qkvz,\n                                     convolved, n_tokens, m, k, channels,\n                                     kernel, stream);"
+    }
+  ]
+}

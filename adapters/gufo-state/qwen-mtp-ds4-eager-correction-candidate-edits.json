@@ -1,0 +1,21 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in DS4 sampled-cycle eager residual replay after rollback; keep target KV, returned token and sampler history aligned. MIT source provenance in docs/development/MTP.md.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        case LIE_QWEN_DECODE_RESULT:\n          b.result->tokens.assign(values,values+count);\n          break;\n        case LIE_QWEN_DECODE_REWIND:",
+      "new": "        case LIE_QWEN_DECODE_RESULT:\n          b.result->tokens.assign(values,values+count);\n          break;\n        case LIE_QWEN_DECODE_RESULT_APPEND:\n          b.result->tokens.push_back(*values);\n          break;\n        case LIE_QWEN_DECODE_REWIND:"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        case LIE_QWEN_FINISH_COPY_LOGITS:\n          std::copy_n(b.owner->verify_logits_.data() +\n                      (state->keep - 1) * b.vocab,b.vocab,\n                      b.owner->logits_.begin());\n          break;\n      }",
+      "new": "        case LIE_QWEN_FINISH_COPY_LOGITS:\n          std::copy_n(b.owner->verify_logits_.data() +\n                      (state->keep - 1) * b.vocab,b.vocab,\n                      b.owner->logits_.begin());\n          break;\n        case LIE_QWEN_FINISH_REPLAY_CORRECTION:\n          if(!b.exec->Forward(*b.device,\n              std::span<const std::int32_t>(&state->correction,1),1,\n              b.owner->logits_.data(),\n              rocm::Executor::ForwardMode::kDecode,b.detail))\n            return LIE_BACKEND_FAILED;\n          break;\n      }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  state.gpu_greedy=gpu_greedy;\n  state.gpu_verification=gpu_verification;\n  lie_error error{};",
+      "new": "  state.gpu_greedy=gpu_greedy;\n  state.gpu_verification=gpu_verification;\n  state.eager_correction=pending.point_mass;\n  lie_error error{};"
+    }
+  ]
+}

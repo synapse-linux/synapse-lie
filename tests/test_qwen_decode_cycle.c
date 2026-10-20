@@ -30,7 +30,7 @@ static lie_status finish(void *context, lie_error *error) {
 }
 typedef struct {
     lie_qwen_session_host *host;
-    unsigned events[4], count, fail_at;
+    unsigned events[6], count, fail_at;
     int32_t result[4], correction;
     size_t result_count;
 } commit_fixture;
@@ -38,7 +38,7 @@ static lie_status commit_leaf(void *context, lie_qwen_decode_commit_action actio
     const int32_t *values, size_t count, lie_error *error) {
     (void)error;
     commit_fixture *f = context;
-    assert(f->count < 4);
+    assert(f->count < 6);
     f->events[f->count++] = (unsigned)action;
     assert(f->host->tokens.count >= count);
     if (f->fail_at == (unsigned)action) return LIE_BACKEND_FAILED;
@@ -51,6 +51,10 @@ static lie_status commit_leaf(void *context, lie_qwen_decode_commit_action actio
         assert(count == 1);
         f->correction = *values;
     }
+    if (action == LIE_QWEN_DECODE_RESULT_APPEND) {
+        assert(count == 1 && f->result_count < 4);
+        f->result[f->result_count++] = *values;
+    }
     return LIE_OK;
 }
 static void commit_cases(void) {
@@ -61,8 +65,8 @@ static void commit_cases(void) {
     const int32_t prompt = 5;
     assert(lie_session_buffer_append(&host.tokens, &prompt, 1) == LIE_OK);
     const int32_t ordinary[] = {11};
-    const lie_qwen_decode_commit_plan one = {ordinary, 1, 1, 1, false,
-        false, false, 0};
+    const lie_qwen_decode_commit_plan one = {.chain=ordinary, .chain_count=1,
+        .keep=1, .base=1};
     commit_fixture f = {.host = &host};
     assert(lie_qwen_decode_commit(&host, &length, &one, commit_leaf,
         &f, NULL) == LIE_OK);
@@ -72,8 +76,8 @@ static void commit_cases(void) {
         f.events[1] == LIE_QWEN_DECODE_RESULT);
     assert(host.statistics.cycles == 0 && length.state.retry_tokens == 0);
     const int32_t speculative[] = {12, 13, 14};
-    const lie_qwen_decode_commit_plan many = {speculative, 3, 2, 2, true,
-        false, true, 99};
+    const lie_qwen_decode_commit_plan many = {.chain=speculative, .chain_count=3,
+        .keep=2, .base=2, .speculative=true, .has_correction=true, .correction=99};
     memset(&f, 0, sizeof(f));
     f.host = &host;
     assert(lie_qwen_decode_commit(&host, &length, &many, commit_leaf,
@@ -87,8 +91,8 @@ static void commit_cases(void) {
         f.events[1] == LIE_QWEN_DECODE_REWIND &&
         f.events[2] == LIE_QWEN_DECODE_DEFER && f.correction == 99);
     const int32_t stopped[] = {15, 16};
-    const lie_qwen_decode_commit_plan stop = {stopped, 2, 1, 4, true,
-        true, false, 0};
+    const lie_qwen_decode_commit_plan stop = {.chain=stopped, .chain_count=2,
+        .keep=1, .base=4, .speculative=true, .stop=true};
     memset(&f, 0, sizeof(f));
     f.host = &host;
     assert(lie_qwen_decode_commit(&host, &length, &stop, commit_leaf,
@@ -96,15 +100,15 @@ static void commit_cases(void) {
     assert(host.statistics.cycles == 2 && host.statistics.drafted == 3 &&
         host.statistics.accepted == 1 && f.count == 2 &&
         f.events[1] == LIE_QWEN_DECODE_REWIND);
-    const lie_qwen_decode_commit_plan invalid = {stopped, 2, 3, 5, true,
-        false, false, 0};
+    const lie_qwen_decode_commit_plan invalid = {.chain=stopped, .chain_count=2,
+        .keep=3, .base=5, .speculative=true};
     lie_error error = {0};
     assert(lie_qwen_decode_commit(&host, &length, &invalid, commit_leaf,
         &f, &error) == LIE_INVALID);
     assert(!strcmp(error.message, "Invalid Qwen decode commit binding"));
     assert(host.tokens.count == 5);
-    const lie_qwen_decode_commit_plan failed = {ordinary, 1, 1, 5, false,
-        false, false, 0};
+    const lie_qwen_decode_commit_plan failed = {.chain=ordinary, .chain_count=1,
+        .keep=1, .base=5};
     memset(&f, 0, sizeof(f));
     f.host = &host;
     f.fail_at = LIE_QWEN_DECODE_ACCEPT;
@@ -113,8 +117,8 @@ static void commit_cases(void) {
     assert(host.tokens.count == 6 && host.hidden_base == 5 &&
         f.count == 1 && f.result_count == 0 &&
         host.statistics.cycles == 2);
-    const lie_qwen_decode_commit_plan speculative_failure = {
-        stopped, 2, 1, 6, true, false, false, 0};
+    const lie_qwen_decode_commit_plan speculative_failure = {.chain=stopped,
+        .chain_count=2, .keep=1, .base=6, .speculative=true};
     memset(&f, 0, sizeof(f));
     f.host = &host;
     f.fail_at = LIE_QWEN_DECODE_RESULT;
@@ -357,6 +361,22 @@ static void prepare_cases(void) {
     assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) ==
         LIE_BACKEND_FAILED);
     assert(f.events[f.count - 1] == LIE_QWEN_PREPARE_MTP_FORWARD);
+    lie_qwen_mtp_length ds4;
+    lie_qwen_mtp_length_init(&ds4, 2, 1);
+    lie_qwen_mtp_length_set_ds4_cycle(&ds4, true);
+    state.has_batch_drafts = false;
+    state.max_tokens = 3;
+    state.stop = false;
+    f = (prepare_fixture){.speculative_limit = 3};
+    assert(lie_qwen_decode_prepare(&ds4, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(state.width == 1 && f.count == 5 &&
+        f.events[4] == LIE_QWEN_PREPARE_INIT_PENDING);
+    lie_qwen_mtp_length_observe_ar_token(&ds4);
+    f = (prepare_fixture){.speculative_limit = 3};
+    assert(lie_qwen_decode_prepare(&ds4, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(state.width == 2 && f.count == 8 &&
+        f.events[5] == LIE_QWEN_PREPARE_CATCH_UP &&
+        f.events[7] == LIE_QWEN_PREPARE_APPEND_DRAFT);
     lie_error error = {0};
     state.has_result = false;
     f.count = 0;
@@ -439,7 +459,7 @@ static void verify_cases(void) {
     assert(state.keep == 1 && f.count == 2);
 }
 typedef struct {
-    lie_qwen_decode_finish_action events[3];
+    lie_qwen_decode_finish_action events[4];
     size_t count;
     lie_qwen_decode_finish_action fail_at;
     bool stop;
@@ -449,7 +469,7 @@ static lie_status finish_leaf(void *context,
     const lie_qwen_decode_finish_state *state, lie_error *error) {
     (void)error;
     finish_fixture *f = context;
-    assert(f->count < 3);
+    assert(f->count < 4);
     f->events[f->count++] = action;
     if (action == LIE_QWEN_FINISH_SET_STOP) f->stop = state->stop;
     return action == f->fail_at ? LIE_BACKEND_FAILED : LIE_OK;
@@ -495,16 +515,38 @@ static void finish_cases(void) {
     assert(state.commit_attempted && state.has_correction &&
         state.correction == 42 && host.tokens.count == 5 &&
         c.count == 3 && c.events[2] == LIE_QWEN_DECODE_DEFER);
+    state.base = 5;
+    state.eager_correction = true;
+    f = (finish_fixture){0};
+    v = (verify_fixture){.token = 43, .accepted = false};
+    c = (commit_fixture){.host = &host};
+    assert(lie_qwen_decode_finish(&host, &length, &state,
+        verify_leaf, &v, finish_leaf, &f, commit_leaf, &c, NULL) == LIE_OK);
+    assert(state.correction_replayed && state.commit_attempted &&
+        f.count == 4 && f.events[3] == LIE_QWEN_FINISH_REPLAY_CORRECTION &&
+        host.tokens.count == 7 && ((int32_t *)host.tokens.data)[6] == 43 &&
+        c.result_count == 2 && c.result[0] == 10 && c.result[1] == 43 &&
+        c.count == 4 && c.events[2] == LIE_QWEN_DECODE_RESULT_APPEND &&
+        c.events[3] == LIE_QWEN_DECODE_REWIND);
+    state.base = 7;
+    f = (finish_fixture){.fail_at = LIE_QWEN_FINISH_REPLAY_CORRECTION};
+    v = (verify_fixture){.token = 44, .accepted = false};
+    c = (commit_fixture){.host = &host};
+    assert(lie_qwen_decode_finish(&host, &length, &state,
+        verify_leaf, &v, finish_leaf, &f, commit_leaf, &c, NULL) ==
+        LIE_BACKEND_FAILED);
+    assert(!state.commit_attempted && !state.correction_replayed &&
+        host.tokens.count == 7 && c.count == 0);
     const int32_t one[] = {50};
     state = (lie_qwen_decode_finish_state){
-        .chain = one, .chain_count = 1, .base = 5
+        .chain = one, .chain_count = 1, .base = 7
     };
     f = (finish_fixture){0};
     c = (commit_fixture){.host = &host};
     assert(lie_qwen_decode_finish(&host, &length, &state,
         NULL, NULL, NULL, NULL, commit_leaf, &c, NULL) == LIE_OK);
     assert(state.commit_attempted && f.count == 0 &&
-        c.count == 2 && host.tokens.count == 6);
+        c.count == 2 && host.tokens.count == 8);
     lie_qwen_session_host_release(&host);
 }
 int main(void) {

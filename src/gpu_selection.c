@@ -13,6 +13,18 @@ bool lie_gpu_argmax_plan_make(uint32_t rows, uint32_t vocab, lie_gpu_argmax_plan
     *out = p;
     return true;
 }
+bool lie_gpu_penalty_argmax_plan_make(uint32_t rows, uint32_t vocab,
+                                       lie_gpu_argmax_plan *out) {
+    lie_gpu_argmax_plan p;
+    if (!out || rows > 7 || !lie_gpu_argmax_plan_make(rows, vocab, &p) ||
+        SIZE_MAX / (size_t)rows / LIE_GPU_ARGMAX_PARTS <
+            sizeof(lie_gpu_penalty_argmax_candidate))
+        return false;
+    p.scratch_bytes = (size_t)rows * LIE_GPU_ARGMAX_PARTS *
+                      sizeof(lie_gpu_penalty_argmax_candidate);
+    *out = p;
+    return true;
+}
 bool lie_gpu_gather_candidates_plan(uint32_t rows, uint32_t vocab, lie_gpu_launch_grid *out) {
     if (!out || !rows || !vocab || vocab > INT32_MAX || rows > UINT32_MAX - 255 ||
         SIZE_MAX / (size_t)rows / sizeof(float) < vocab)

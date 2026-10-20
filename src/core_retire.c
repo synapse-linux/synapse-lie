@@ -44,6 +44,8 @@ void lie_core_job_drop(lie_job *j) {
   free(j->prompt);
   free(j->rendered);
   free(j->text_offsets);
+  lie_core_checkpoint_release(&j->resume_checkpoint);
+  lie_core_checkpoint_release(&j->prompt_checkpoint);
   lie_cache_metadata_clear(&j->restored_metadata);
   pthread_mutex_destroy(&j->gate);
   free(j);
@@ -57,6 +59,14 @@ void lie_core_publish_outcome(lie_job *j, lie_job_finish finish, const char *mes
 void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
                        const char *message) {
   lie_job *j = w->jobs[index];
+  if(j->explicit_checkpoint && j->checkpoint_decode_started &&
+     (finish==LIE_FINISH_STOP || finish==LIE_FINISH_LENGTH)) {
+    uint64_t end=0;bool valid=lie_worker_clock_ns(&end);
+    pthread_mutex_lock(&j->gate);
+    if(!valid || end<j->checkpoint_decode_started)j->info.timing_valid=false;
+    else j->info.checkpoint_decode_ns=end-j->checkpoint_decode_started;
+    pthread_mutex_unlock(&j->gate);
+  }
   lie_error error = {0};
   lie_error plan_error = {0};
   lie_error preparation_error = {0};

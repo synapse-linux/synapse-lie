@@ -1,0 +1,31 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in DS4 MIT Qwen greedy multi-row speculative verifier, preserving the selected exact serial sampled route and existing rollback. Full numerical and quality qualification pending. C1 only.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "namespace {\n\n// gfx1151",
+      "new": "namespace {\n\n// DS4 MIT Qwen uses a multi-row target verifier for greedy speculative cycles.\n// Keep this numerical route opt-in until original-Q2 quality qualification.\nbool Ds4MtpVector() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_VECTOR\");\n  return value != nullptr && std::strcmp(value, \"1\") == 0;\n}\n\n// gfx1151"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "state->max_speculative=b.owner->MtpEnabled() ?\n              std::min(exec.max_speculative(),2u) : exec.max_speculative();",
+      "new": "state->max_speculative=b.owner->MtpEnabled() ?\n              std::min(exec.max_speculative(),\n                       Ds4MtpVector() && !sampler.config().uses_random_sampling() ? 3u : 2u)\n              : exec.max_speculative();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          // Exact two-token verification returns scalar logits to the host.\n          state->gpu_greedy=false;",
+      "new": "          // Greedy DS4-style cycles verify device logits in a multi-row pass.\n          // Sampled cycles keep the exact serial target route.\n          state->gpu_greedy=Ds4MtpVector() &&\n              sampler.config().can_use_unmodified_argmax();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        if (b.pending->state.speculative)\n          return owner->model_->executor_->ForwardExactVerify(\n              *owner->session_,chain,logits,b.control->detail);",
+      "new": "        if (b.pending->state.speculative) {\n          if (Ds4MtpVector() && b.pending->state.gpu_greedy)\n            return owner->model_->executor_->Forward(\n                *owner->session_,chain,b.pending->chain.size(),logits,\n                rocm::Executor::ForwardMode::kVerify,b.control->detail);\n          return owner->model_->executor_->ForwardExactVerify(\n              *owner->session_,chain,logits,b.control->detail);\n        }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  state.batch_drafts=batch_drafts.value_or(0);\n  lie_error error{};",
+      "new": "  state.batch_drafts=batch_drafts.value_or(0);\n  lie_qwen_mtp_length_set_exact_serial(\n      &draft_length_, !Ds4MtpVector() ||\n      request.sampler->config().uses_random_sampling());\n  lie_error error{};"
+    }
+  ]
+}

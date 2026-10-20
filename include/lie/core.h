@@ -26,7 +26,7 @@
 #define LIE_CORE_REQUEST_ABI 13u
 #define LIE_STOP_MAX 4u
 #define LIE_STOP_BYTES 256u
-#define LIE_PREFIX_CACHE_DEFAULT_BYTES (UINT64_C(4) * 1024u * 1024u * 1024u)
+#define LIE_PREFIX_CACHE_DEFAULT_BYTES UINT64_C(0)
 typedef struct {
     uint64_t budget_bytes, retained_bytes, peak_retained_bytes;
     uint64_t index_bytes, index_budget_bytes;
@@ -111,11 +111,15 @@ typedef struct {
     const char *vision_model_path; /* Explicit encoder admission. */
     uint32_t context, chunk, max_active;
     lie_rope_profile rope_profile; /* Native default; explicit extended profile. */
-    uint64_t prefix_cache_bytes; /* Zero explicitly disables RAM retention. */
+    /* Idle device sessions and serialized prefix snapshots are separate tiers.
+     * max_active bounds active plus retained live sessions. RAM is optional. */
+    bool live_session_cache;
+    uint64_t prefix_cache_bytes; /* Zero disables host RAM snapshots only. */
     lie_cache_policy cache_policy;
     lie_store_options ssd; /* Explicit directory enables; zero defaults off. */
 } lie_core_options;
-/* RAM enabled by default; independent SSD persistence is opt-in. */
+/* Live device-session retention is enabled by default. Serialized RAM and
+ * independent SSD snapshots are opt-in. */
 void lie_core_options_init(lie_core_options *);
 typedef enum {
     LIE_CORE_OPTIONS_OK,
@@ -202,6 +206,14 @@ typedef struct {
     unsigned live_cached_tokens; /* Resident GPU prefix, no snapshot upload. */
     unsigned ssd_cached_tokens;
     uint64_t ssd_read_ns; /* File read/validation, excludes owner GPU upload. */
+    /* Explicit temporary prompt checkpoints, independent of cache quotas.
+     * Replay is real prefill work, excluded only from the new-suffix PP timer.
+     * Client latency and core physical-work counters still include it. */
+    unsigned checkpoint_replayed_tokens, checkpoint_replay_calls;
+    uint64_t checkpoint_replay_ns, checkpoint_capture_ns, checkpoint_restore_ns;
+    uint64_t checkpoint_payload_bytes;
+    uint64_t checkpoint_prefill_ns, checkpoint_decode_ns; /* Whole owner phase,
+        * including orchestration/readiness; excludes checkpoint I/O/replay. */
     char error[256];
     uint32_t prefill_timing_scope; /* lie_timing_scope; phases include preparation wait. */
 } lie_job_info;

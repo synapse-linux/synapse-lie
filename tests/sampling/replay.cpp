@@ -324,7 +324,8 @@ int replay(const char *path, bool allow_synthetic) {
     auto v = gufo::json::parse(std::string_view(line.data(), bytes));
     require(!complete, "capture data after completion"); const auto kind = string(v, "event");
     if (!identity) {
-      if (kind == "identity" && string(v, "schema") == "synapse-lie.sampling-capture.v3")
+      if (kind == "identity" && (string(v, "schema") == "synapse-lie.sampling-capture.v3" ||
+                                 string(v, "schema") == "synapse-lie.sampling-capture.v4"))
         return replay_mtp(directory.fd, file, v, allow_synthetic);
       require(before.st_size <= 16 * 1024 * 1024, "AR capture metadata oversized");
       keys(v, {"event", "schema", "program", "build_id", "engine", "source_pin", "dense_sampling", "synthetic",

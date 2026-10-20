@@ -1,0 +1,23 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "donor": "gufo-org/gufo",
+  "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "references": [
+    {
+      "file": "kernels/hip/qwen_flash/small.hip",
+      "kernel": "HcDownF16VecKernel",
+      "sha256": "0b1e20191369b93369b696f732ee952623f2c19811e829a1ef6a57a232003973"
+    },
+    {
+      "file": ".deps/gufo-state-access-ref-e09-mtp-wide-down-r159/src/models/qwen38_flash_next/kernels/rocm/q2_hc_scalar_up_mix.inc",
+      "kernel": "HcScalarUpMixKernel",
+      "sha256": "232c4e2e421296d1e6b9b724ceb4dac0136d7cd0f7ec28eab6c81e42111a01f0"
+    }
+  ],
+  "candidate": "kernels/hip/qwen_flash/hc_pair.hip",
+  "caller": "Executor::HcMix via qwen-mtp-hc-pair-candidate-edits.json",
+  "status": "R227 extends existing2/3-row templates and C17 caller admission to4..8; new envelope not GPU qualified or performance admitted",
+  "representation": "Original F16 weights and F32 activations/accumulation; fixed K10240/rank320/hidden2560/streams4, two through eight rows.",
+  "hypothesis": "Share each weight load across short verifier rows and reduce row-launch count; preserve per-row reduction topology. Actual cache traffic/occupancy and end-to-end savings remain measured questions.",
+  "qualification_record": "evidence/refactor-e09-v-mtp-corpus-20261018/r227-hc-wide-verifier/experiment.json"
+}

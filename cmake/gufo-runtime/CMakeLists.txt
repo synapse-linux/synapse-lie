@@ -121,6 +121,12 @@ if(LIE_QWEN_Q2_OPTIMIZED)
   list(REMOVE_ITEM CORE "${GUFO_SOURCE}/src/core/hip/weight_upload.cpp")
   list(APPEND CORE "${LIE_ROOT}/kernels/hip/weight_upload.cpp")
 endif()
+if(LIE_QWEN_Q2_OPTIMIZED)
+  foreach(file IN LISTS LIE_SHARED_SAMPLING_NUMERICAL_SOURCES)
+    list(APPEND CORE "${LIE_ROOT}/${file}")
+    set_source_files_properties("${LIE_ROOT}/${file}" PROPERTIES LANGUAGE HIP)
+  endforeach()
+endif()
 add_library(gufo_core STATIC ${CORE})
 target_link_libraries(gufo_core PUBLIC lie_release_plan lie_resource_slot lie_weight_upload lie_gguf_reader lie_qwen_gguf_catalog lie_session_storage lie_qwen_session_control lie_qwen_mtp_batch)
 target_include_directories(gufo_core PUBLIC "${GUFO_SOURCE}")
@@ -152,6 +158,14 @@ foreach(file IN LISTS LIE_QWEN_NUMERICAL_SOURCES)
   target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/${file}")
   set_source_files_properties("${LIE_ROOT}/${file}" PROPERTIES LANGUAGE HIP)
 endforeach()
+set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/small.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next PROPERTIES
+  COMPILE_DEFINITIONS "LIE_HC_CACHE_PACKED_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next PROPERTIES
+  COMPILE_DEFINITIONS "LIE_HC_WAVE_SCALE_GFX1151=$<AND:$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>,$<NOT:$<BOOL:${LIE_HC_WAVE_SCALE_NATIVE_CONTROL}>>>")
+# Internal matched-build diagnostic: retain the native HC dispatch while
+# compiling the same device variants. This is not a user-facing runtime switch.
 foreach(file IN LISTS LIE_QWEN_VENDOR_SOURCES)
   target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/${file}")
 endforeach()
