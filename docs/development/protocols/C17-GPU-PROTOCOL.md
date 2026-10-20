@@ -60,7 +60,8 @@ Original weights are used read-only; no source/artifact comes from DS4.
 
 Each arm starts a private temporary HTTP listener on loopback port 8000 and
 retires it afterwards. Context is 4096, chunk 2048, at most eight active jobs.
-RAM cache retains its default 4 GiB budget; SSD remains off.
+Live device sessions use their default enabled policy. Serialized RAM snapshots
+and SSD remain off unless an arm explicitly enables them.
 
 1. AR: original-weight arithmetic and JSON/SSE equivalence; seeded top-p with
    frequency/presence penalties; bias and finite token/top logprobs; stop

@@ -1,0 +1,154 @@
+{
+  "evidence_sha256": {
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r59/external-check.json": "c4aa361187f79e3b8d06b13edbc9d0d690ab7863f6da5ff1aa20f8b321779dc4",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r59/posthoc-independent-review.json": "07e077eeaaefed2abe953c67d5332e0390e0e8865d4c08f848556b628b26c24f",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r59/verification.json": "fb28abafb0616d87af54f6b11b55cbb82092a8c2b19555c8022d31095730e156",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r59/window-plan.json": "e16f18d48fbe8a43545e8533d78a4e67d6ab0197f36016678820ede83afee7a6",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r60/asan-checks.json": "e49b3c7f314c66fd6dcda80119697ec2eb0f1bae201399e4f3f5bfb3b6fd85c1",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r60/capture-asan-ctest.log": "882b7cf9141d9e3e00805b5a8e98e131ced7c79c170707978b206d943b78757e",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r60/normal-checks.json": "07bd7c1709d362e12f792a9f841dbb07b8ce5420cfb41ee3980861d3aa1f0eb4",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/candidate-replay.txt": "412a82e3ce72949526a21643614fec59b8b0cef0f490df115ef65c5ea9a509b4",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/external-check.json": "d9760637bb319d8e4e4efd60cab40f34085d743e4ad51c7882be4d0bfb904058",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/fallback-replay.txt": "412a82e3ce72949526a21643614fec59b8b0cef0f490df115ef65c5ea9a509b4",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/lie-refactor-mtp-sampled-capture-20261018-r61/independent-review.json": "5c2cebc61c4923e707a483136938fdc4062dabc869c0cc4e6227fe92fdbe6bf0",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/lie-refactor-mtp-sampled-capture-20261018-r61/release.json": "333a4d7d6f917a1a2f3484270b6fd257ead73fb632f93017e6d806dc2a2b021d",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/lie-refactor-mtp-sampled-capture-20261018-r61/strong-closure.json": "2fb19c6feef1d37805399f2eeb4c5d04ad1910af977ab13e69984ba1cc7bba41",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/numerical-replay.json": "6a2c50ec1bedf2f87d75a57018eb3dbcb14d8fd6b386bed110fbe0d94c501257",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/reference-replay.txt": "412a82e3ce72949526a21643614fec59b8b0cef0f490df115ef65c5ea9a509b4",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/verification.json": "f5ab56acf6d33a494da3084044ea6a5c693c1ad9d6fd7bd57ea450c92197e1e0",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r61/window-plan.json": "15cfe7adcc0e3783634aff3696e48997967dcfd4de88337330c6e1d946ff8bc4"
+  },
+  "future_grant": false,
+  "host_checks": {
+    "asan_ubsan": "evidence/refactor-e09-v-mtp-corpus-20261018/r59/host-sanitizer-ctest.log",
+    "deterministic_point_mass_draws": 32576,
+    "leak_sanitizer": false,
+    "limit": "CPU fixtures are NOT-INFERENCE; v4 corruption cases must exit1 in all three replayers.",
+    "native_client_asan_ubsan": "evidence/refactor-e09-v-mtp-corpus-20261018/r60/capture-asan-ctest.log",
+    "normal": "evidence/refactor-e09-v-mtp-corpus-20261018/r59/host-normal-ctest.log",
+    "v3_v4_asan_ubsan": "evidence/refactor-e09-v-mtp-corpus-20261018/r60/asan-checks.json",
+    "v3_v4_normal": "evidence/refactor-e09-v-mtp-corpus-20261018/r60/normal-checks.json"
+  },
+  "original_row_capture": {
+    "accepted": 20,
+    "artifact_count": 110,
+    "capture_client_sha256": "53f964639e621d7507ed36e32c81ccf97c9e9e1fc8674bcfb3c962332279457c",
+    "chunk": 2048,
+    "context_capacity": 8192,
+    "deferred_corrections": 0,
+    "eager_corrections": 15,
+    "evidence": "evidence/refactor-e09-v-mtp-corpus-20261018/r61",
+    "external_retirement_passed": true,
+    "full_target_rows": 96,
+    "greedy_capture_route": "one-token host-head only; no greedy short-vector acceptance claimed here",
+    "independent_replay": {
+      "passed": true,
+      "results": [
+        {
+          "actual_exit_code": 0,
+          "argv": [
+            "build/ref-e09-sampling-capture-r60/reference-sampling-replay",
+            "--capture",
+            "evidence/refactor-e09-v-mtp-corpus-20261018/r61/lie-refactor-mtp-sampled-capture-20261018-r61/capture"
+          ],
+          "arm": "reference",
+          "binary_sha256": "2b079d2b2fe3d97d9e617553101e8f96923f2ad1b9c1c5ff3bb4ac14e519c567",
+          "elapsed_seconds": 7.42780523467809,
+          "witness_sha256": "412a82e3ce72949526a21643614fec59b8b0cef0f490df115ef65c5ea9a509b4"
+        },
+        {
+          "actual_exit_code": 0,
+          "argv": [
+            "build/ref-e09-sampling-capture-r60/candidate-sampling-replay",
+            "--capture",
+            "evidence/refactor-e09-v-mtp-corpus-20261018/r61/lie-refactor-mtp-sampled-capture-20261018-r61/capture"
+          ],
+          "arm": "candidate",
+          "binary_sha256": "679ec2726cc24e0baa64728273d5d6b070473725153b486d18390b1847e34640",
+          "elapsed_seconds": 5.72415488678962,
+          "witness_sha256": "412a82e3ce72949526a21643614fec59b8b0cef0f490df115ef65c5ea9a509b4"
+        },
+        {
+          "actual_exit_code": 0,
+          "argv": [
+            "build/ref-e09-sampling-capture-r60/fallback-sampling-replay",
+            "--capture",
+            "evidence/refactor-e09-v-mtp-corpus-20261018/r61/lie-refactor-mtp-sampled-capture-20261018-r61/capture"
+          ],
+          "arm": "fallback",
+          "binary_sha256": "30562be4cecfa785b5b1a8d10b272d4b475f881dea7653904d9c9ef30bc1b760",
+          "elapsed_seconds": 7.427733895368874,
+          "witness_sha256": "412a82e3ce72949526a21643614fec59b8b0cef0f490df115ef65c5ea9a509b4"
+        }
+      ],
+      "scope": "Independent completed original-weight target-row probability, point-mass acceptance/residual, RNG, history and controller replay; no forward or performance claim"
+    },
+    "output_tokens_per_profile": 16,
+    "performance_assessed": false,
+    "physical_prompt_tokens": 43,
+    "plan_sha256": "15cfe7adcc0e3783634aff3696e48997967dcfd4de88337330c6e1d946ff8bc4",
+    "point_mass_verifications": 35,
+    "profiles": 6,
+    "quality_assessed": false,
+    "raw_row_encoding": "IEEE754-F32-little-endian",
+    "rejected": 15,
+    "release_sha256": "333a4d7d6f917a1a2f3484270b6fd257ead73fb632f93017e6d806dc2a2b021d",
+    "strong_sha256": "2fb19c6feef1d37805399f2eeb4c5d04ad1910af977ab13e69984ba1cc7bba41",
+    "vocabulary_size": 248320
+  },
+  "phase_complete": false,
+  "reference": {
+    "ds4_read_only_commit": "0aaea5a238fb41a35106a551e73c8409dfb751ac",
+    "license": "MIT",
+    "provider_build_receipt": "build/ref-e09-mtp-sampled-vector-r59/BUILD-RECEIPT.json",
+    "provider_build_receipt_sha256": "5dab8459d4ffd8f3cabe971f340f3f300444c1cdc30cbdae334fc367e26e343e"
+  },
+  "remaining": [
+    "Normal corpus MTP decode regression at 6/8K and requested general speed objective",
+    "Current-source C2 and HTTP serving acceptance",
+    "MTP snapshot/cache restore, cancellation, fault and retry coverage",
+    "Provider Session/device KV retirement",
+    "E10 original vision and state",
+    "E11 deferred original-model family gates",
+    "E12 dependency and product/contracts retirement",
+    "E13 historical matched benchmark and owner handoff"
+  ],
+  "same_binary_sampled_window": {
+    "ar_comparison": false,
+    "artifact_count": 49,
+    "corrected_review": "evidence/refactor-e09-v-mtp-corpus-20261018/r59/posthoc-independent-review.json",
+    "evidence": "evidence/refactor-e09-v-mtp-corpus-20261018/r59",
+    "external_retirement_passed": true,
+    "frozen_failure": "F64 expected penalty literals did not match emitted exact F32 representations; frozen script/outcome retained.",
+    "frozen_review_exit_code": 1,
+    "full_128_ids_and_counters_parity": true,
+    "offline_review_exit_code": 0,
+    "plan_sha256": "e16f18d48fbe8a43545e8533d78a4e67d6ab0197f36016678820ede83afee7a6",
+    "release_sha256": "4ece5f8381ecd5587cab832a59f2ea63001d1dae631d2de571afdc9126eea7d6",
+    "strong_sha256": "d091379380ba4691f89c64df0dd222366da5dc85099cfea9d8ed622c6a02cb61",
+    "tg_serial_vector": {
+      "nucleus": [
+        20.342718,
+        27.846803
+      ],
+      "penalty": [
+        19.61653,
+        26.83595
+      ]
+    }
+  },
+  "schema": "synapse-lie.refactor-e09-v-mtp-sampled-partial.v1",
+  "scope": "Embedded Qwen Q2 DS4 depth-two sampled vector verification and point-mass/eager residual capture/replay. No general AR speed, statistical-quality, serving, snapshot/restore, device-fault or provider Session-retirement acceptance.",
+  "source_sha256": {
+    "adapters/gufo-state/qwen-mtp-ds4-sampled-complete-candidate-edits.json": "bc411c3b11425860db1c77eadfb1f66dd3723a06a71b3efc5e95027cf4a477fe",
+    "cmake/provider/Source.cmake": "c100edab14b9c2b966467d7abc4d9a03cb0eb341e1e3f622ba8ae335995ae27a",
+    "tests/sampling/mtp_replay.hpp": "4f445c419664470626c426756a064bcdc4a94e8a517ee3be10c48bdfac1b5bbf",
+    "tests/sampling/mtp_replay_contract.cmake": "07cb3f6ea674a4e1b44ec93f407421479caf29f697daa75c83e44da984930680",
+    "tests/sampling/replay.cpp": "d6be9d27b3559938335ff806d9c929b50db5e80cff2a1d1890a9a6af8e7f25ab",
+    "tests/sampling_capture_executor.c": "124be7197eae6d42e11c7db0e2a098e69c0cc343f23c2e75c1208804ea934365",
+    "tests/test_sampling_distribution.c": "fa4f04ef2985dde91a8873eb75c25af6127000ba7a679ffaa16b7dfee6a7fd43",
+    "tools/sampling-capture-mtp.h": "09dc0c59db8669ddcb994f1ac182e8d2899b8d8b2632e8979451a12af688dbb0",
+    "tools/sampling-capture.c": "687a16a17086353da5438d98d41bfcfca8f061be03932bf3b457cf2161ba66a1"
+  },
+  "status": "partial; bounded sampled numerical gate passed; E09.V and phase E remain open"
+}

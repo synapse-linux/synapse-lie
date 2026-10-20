@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-18",
+  "scope": "E09.V copy-aware prepare/finish/commit host ownership and source-connected Session candidate",
+  "status": "HOST_AND_SOURCE_BINDING_PASSED_LINKED_MODEL_QUALIFICATION_OPEN",
+  "source_hashes": "evidence/refactor-e09-v-mtp-corpus-20261018/r90-lookup-cycle/hashes.json",
+  "source_hashes_sha256": "e5bdf3fbcf8fffe049bf2efea7da871ee886f99293c159d3474fa3deb16d66de",
+  "provenance": "third_party/gufo/qwen-prompt-lookup-candidate.json",
+  "source_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "host_checks": {
+    "normal_ctest": 12,
+    "asan_ubsan_ctest": 12,
+    "leak_detection": false,
+    "donor_control_cases": 7040,
+    "verified_copy_commit_cases": 840,
+    "sampled_finish_rejection_eager_correction_fixture": true,
+    "original_no_lookup_callback_oracle": true,
+    "fake_numerical_leaves_not_model_inference": true,
+    "rng_claim": "borrowed host draw/control ordering only; neural distribution qualification remains open",
+    "file": "evidence/refactor-e09-v-mtp-corpus-20261018/r90-lookup-cycle/final-checks.json"
+  },
+  "provider_source": {
+    "directory": ".deps/gufo-state-access-ref-e09-mtp-lookup-source-r90",
+    "files_verified": 1032,
+    "engine_and_executor_syntax_checked": true,
+    "host_flags": "retained parent compile flags, source root replaced, output/dependency flags removed, -fsyntax-only appended",
+    "recipe": "adapters/gufo-state/qwen-mtp-prompt-lookup-candidate-edits.json",
+    "archive_built": false,
+    "product_linked": false,
+    "candidate_selected_on_GPU": false,
+    "default_enabled": false
+  },
+  "preserved_failures": [
+    {
+      "file": "evidence/refactor-e09-v-mtp-corpus-20261018/r90-lookup-cycle/initial-build.json",
+      "exit_code": 1,
+      "reason": "test fixture misleading indentation under strict compiler"
+    },
+    {
+      "file": "evidence/refactor-e09-v-mtp-corpus-20261018/r90-lookup-cycle/first-pass-checks.json",
+      "exit_code": 1,
+      "reason": "old C positional initializers did not name the newly appended copy fields; converted to designated initializers"
+    },
+    {
+      "file": "evidence/refactor-e09-v-mtp-corpus-20261018/r90-lookup-cycle/second-pass-checks.json",
+      "exit_code": 1,
+      "reason": "C++ default member initializer on an anonymous C-compatible typedef; removed the default initializer"
+    }
+  ],
+  "retained_baseline": {
+    "path": "build/ref-e09-catalog-product-r86/synapse-lie-bench",
+    "sha256": "f376b29a14dee77bf907b41938e41506a888795444f6fdad801ea6a54c77dc8b",
+    "unchanged": true
+  },
+  "remaining_gates": "evidence/refactor-e09-v-mtp-corpus-20261018/r90-lookup-cycle/remaining-binding-gates.json",
+  "gpu_run": false,
+  "performance_claim": false,
+  "E09V_complete": false,
+  "phase_E_complete": false,
+  "merge_or_publication": false,
+  "future_grant": false
+}

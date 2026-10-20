@@ -1,0 +1,142 @@
+{
+  "schema": "synapse-lie.terminal-core-fixes-validation.v1",
+  "gpu_masked": true,
+  "inference": false,
+  "source_base": "fb75dd15284c0c9d8eb9415caf30d23ef8a88821",
+  "runs": [
+    {
+      "name": "asan-build-develop-port.json",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/terminal-core-asan",
+        "-j",
+        "2",
+        "--target",
+        "test-cache-policy",
+        "test-core-resident",
+        "test-core-preparation",
+        "test-store",
+        "test-core-ssd",
+        "test-prefix-cache",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-vision-cache",
+        "test-vision-cache-aligned",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-core-preparation-owner"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 6.544176826253533,
+      "gpu_masked": true,
+      "log_sha256": "0875c77461c1ea161853d346d02a3a4b3f0afe1565f819ec6575feab32177b58"
+    },
+    {
+      "name": "asan-configure-develop-port.json",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/terminal-core-asan",
+        "-G",
+        "Ninja",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GUFO_REFERENCE_BENCH=OFF",
+        "-DLIE_GLM53_RUNTIME=OFF",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 1.4586086999624968,
+      "gpu_masked": true,
+      "log_sha256": "e199fda3b5dd5a0e1c8a3a987df65ac84b66c2570259c45cf4a57b165b19d70f"
+    },
+    {
+      "name": "asan-ctest-develop-port.json",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/terminal-core-asan",
+        "--output-on-failure",
+        "-j",
+        "1",
+        "-R",
+        "^(cache-ds4-policy|core-resident-sessions|core-preparation-reactive|state-ssd-store|core-ssd.*|core-prefix-cache|core-reasoning-channel-history|core-model-reasoning-format|vision-semantic-cache.*|steering-core-.*|core-preparation-owner-retirement)$"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 8.201663766987622,
+      "gpu_masked": true,
+      "log_sha256": "df872d2beb5b877a4a8db37e513e0cbb8170b96dac3ec3993227f3f7cab11c51"
+    },
+    {
+      "name": "normal-build-develop-port.json",
+      "argv": [
+        "cmake",
+        "--build",
+        "build/terminal-core-normal",
+        "-j",
+        "2",
+        "--target",
+        "test-cache-policy",
+        "test-core-resident",
+        "test-core-preparation",
+        "test-store",
+        "test-core-ssd",
+        "test-prefix-cache",
+        "test-reasoning",
+        "test-reasoning-format",
+        "test-vision-cache",
+        "test-vision-cache-aligned",
+        "test-steering-core-aligned",
+        "test-steering-core-kvc",
+        "test-core-preparation-owner"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 2.8946796962991357,
+      "gpu_masked": true,
+      "log_sha256": "e00930bf2fda57ba15e4070121aa8c0ce4d885e8d785bd1af72360ead291f132"
+    },
+    {
+      "name": "normal-configure-develop-port.json",
+      "argv": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build/terminal-core-normal",
+        "-G",
+        "Ninja",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GUFO_REFERENCE_BENCH=OFF",
+        "-DLIE_GLM53_RUNTIME=OFF",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 1.6473652869462967,
+      "gpu_masked": true,
+      "log_sha256": "670fe38ce79e04acfd4cdf405a6e5a59879b333782471210952a9d6f8be5f107"
+    },
+    {
+      "name": "normal-ctest-develop-port.json",
+      "argv": [
+        "ctest",
+        "--test-dir",
+        "build/terminal-core-normal",
+        "--output-on-failure",
+        "-j",
+        "1",
+        "-R",
+        "^(cache-ds4-policy|core-resident-sessions|core-preparation-reactive|state-ssd-store|core-ssd.*|core-prefix-cache|core-reasoning-channel-history|core-model-reasoning-format|vision-semantic-cache.*|steering-core-.*|core-preparation-owner-retirement)$"
+      ],
+      "actual_exit_code": 0,
+      "seconds": 6.970586039125919,
+      "gpu_masked": true,
+      "log_sha256": "3d62a234b8aeef0a88137b00b4d5f136d6568c06601f6aa1b172933851bfaa4b"
+    }
+  ],
+  "test_count_per_configuration": 13,
+  "gpu_quality_verified": false
+}

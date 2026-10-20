@@ -1,0 +1,33 @@
+{
+  "schema": "lie-mtp-imported-kernels-gpu-v1",
+  "source_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "numerical_gate_passed": true,
+  "fixture_exit_code": 0,
+  "frozen_review_exit_code": 1,
+  "offline_corrected_review_exit_code": 0,
+  "frozen_full_review_passed": false,
+  "cases": 472,
+  "compared_elements": 2510595,
+  "fp64_discriminators": 52,
+  "full_kernel_trace_counts": {
+    "MtpHiddenKernel": 176,
+    "MtpHiddenVec4Kernel": 48,
+    "MtpAddEmbeddingKernel": 78,
+    "MtpAddEmbeddingVec4Kernel": 30,
+    "PenaltyArgmaxPartialKernel": 140,
+    "PenaltyArgmaxFinishKernel": 140
+  },
+  "new_kernel_launches_verified": true,
+  "source_kernel_arithmetic_changed": false,
+  "scope": "Synthetic fixed operands only, no model inference or speed claim",
+  "external_closure_passed": true,
+  "strong_sha256": "9b4b99e7b5d8b0747ffa06d35a0f17297d44355e9bf4b24f0f187eefe34e5deb",
+  "release_sha256": "492ede4f900d2fe98cd099da98106f3dbb581a8a4fbf3641641601028a947ea9",
+  "artifact_hashes_verified": 12,
+  "raw_profiler_log_retained": true,
+  "parser_correction": "Remove only eight complete timestamped rocprof/glog messages that interleave one buffered JSON write; require recovered473 records, exact472 unique cases and all612 expected MTP launches",
+  "offline_review_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r117-mtp-kernels-numerical/offline-review/independent-review-corrected.json",
+  "offline_review_sha256": "39a0015af98111389da1fae6ffa4321a5ff72d978eed75a463f98c986ce95e53",
+  "goal_complete": false,
+  "performance_qualified": false
+}

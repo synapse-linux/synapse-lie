@@ -1,0 +1,170 @@
+{
+  "artifact_count": 68,
+  "binary_sha256": {
+    "qwen-bench": "431a359863d166b2457e07bce653cdf5dd8810f4d39c53652a96bf3e98fbb2db",
+    "qwen-server": "9e75be4b8d207c505d8d1b8aa9f19d92f8a907fc109236d597670a2a3f99d6b3"
+  },
+  "cancelled_http_requests": 1,
+  "completed_http_jobs": 7,
+  "completed_http_requests": 6,
+  "evidence_sha256": {
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/external-check.json": "5342f5b5742adbd803c9011c9dfdc8d491a97aa4a433bbfb1826da4d2c67c8a5",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/lie-refactor-mtp-http-core-20261018-r63-launch.json": "b2f126081ef8c42cd649592cd39e9c60aae3331468c0df65f28df51cef120c0c",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/lie-refactor-mtp-http-core-20261018-r63/baseline.jsonl": "8d25857e6243d20afc7c4930f30707a85d6abfd58d86d3fedaaea2801b8d9ab3",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/lie-refactor-mtp-http-core-20261018-r63/independent-review.json": "929f10ba6578c88e6568db3e3236beb76f251635dd96dd3d1df68456842a76c9",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/lie-refactor-mtp-http-core-20261018-r63/release.json": "3f11e350bb96b79c56f3ab89625fa500aaaf39a5dbd655cc3c9816ce781c54db",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/lie-refactor-mtp-http-core-20261018-r63/server-exit.json": "1e2f40fcb70a9d2cccdab3e2877407ef7509b61248842247b9050802b9c15dfe",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/lie-refactor-mtp-http-core-20261018-r63/server-final-state.json": "1ac5548156aaa2fa4b93f3a71fa9c2163731525366b7cbeca5d472bf4b16b8e8",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/lie-refactor-mtp-http-core-20261018-r63/strong-closure.json": "b78d92910ea8bf8f00e5fcabf839467b181b3dcc4ee287b3d098ea27efbb3e85",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/verification.json": "89d796938a4d2d43d92a4de9419b39d4d7f30e07ad22a284c63c4d48de7aa554",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r63/window-plan.json": "adc7639a08578fbf7eec1900ebf8e1f34634417175f251f7138b91eee9ca6378"
+  },
+  "external_retirement_passed": true,
+  "future_grant": false,
+  "not_qualified": [
+    "Durable/stored Responses acceptance",
+    "Tools and Vision",
+    "Statistical sampled-distribution quality",
+    "Actual GPU/driver faults and explicit error/retry",
+    "General normal6/8K MTP speed objective",
+    "Provider Session retirement and remaining E10-E13 gates"
+  ],
+  "original_weight_commands": 2,
+  "output_tokens_per_complete_job": 32,
+  "performance_assessed": false,
+  "phase_complete": false,
+  "physical_prompt_tokens": 83,
+  "plan_sha256": "adc7639a08578fbf7eec1900ebf8e1f34634417175f251f7138b91eee9ca6378",
+  "quality_assessed": false,
+  "release_sha256": "3f11e350bb96b79c56f3ab89625fa500aaaf39a5dbd655cc3c9816ce781c54db",
+  "review": {
+    "baseline_output_tokens": 32,
+    "cases": [
+      {
+        "choices": [
+          {
+            "cached_tokens": 0,
+            "full_output_ids_equal": true,
+            "full_prompt_ids_equal": true,
+            "witness_file": "http-capture/chatcmpl-1318110-888753223133221-1.0.witness.json"
+          }
+        ],
+        "label": "chat-cold"
+      },
+      {
+        "choices": [
+          {
+            "cached_tokens": 83,
+            "full_output_ids_equal": true,
+            "full_prompt_ids_equal": true,
+            "witness_file": "http-capture/chatcmpl-1318110-888753223133221-2.0.witness.json"
+          }
+        ],
+        "label": "chat-stream"
+      },
+      {
+        "choices": [
+          {
+            "cached_tokens": 83,
+            "full_output_ids_equal": true,
+            "full_prompt_ids_equal": true,
+            "witness_file": "http-capture/chatcmpl-1318110-888753223133221-3.0.witness.json"
+          },
+          {
+            "cached_tokens": 83,
+            "full_output_ids_equal": true,
+            "full_prompt_ids_equal": true,
+            "witness_file": "http-capture/chatcmpl-1318110-888753223133221-3.1.witness.json"
+          }
+        ],
+        "label": "chat-choices"
+      },
+      {
+        "choices": [
+          {
+            "cached_tokens": 83,
+            "full_output_ids_equal": true,
+            "full_prompt_ids_equal": true,
+            "witness_file": "http-capture/resp_1318110-888753223133221-4.0.witness.json"
+          }
+        ],
+        "label": "responses"
+      },
+      {
+        "choices": [
+          {
+            "cached_tokens": 83,
+            "full_output_ids_equal": true,
+            "full_prompt_ids_equal": true,
+            "witness_file": "http-capture/resp_1318110-888753223133221-5.0.witness.json"
+          }
+        ],
+        "label": "responses-stream"
+      },
+      {
+        "choices": [
+          {
+            "cached_tokens": 83,
+            "full_output_ids_equal": true,
+            "full_prompt_ids_equal": true,
+            "witness_file": "http-capture/chatcmpl-1318110-888753223133221-7.0.witness.json"
+          }
+        ],
+        "label": "chat-recovery"
+      }
+    ],
+    "full_original_model_prompt_output_parity": true,
+    "http_cancel_after_generated_delta": true,
+    "passed": true,
+    "performance_assessed": false,
+    "physical_prompt_tokens": 83,
+    "plan_sha256": "adc7639a08578fbf7eec1900ebf8e1f34634417175f251f7138b91eee9ca6378",
+    "quality_assessed": false,
+    "scheduler_after": {
+      "active": 0,
+      "admission_capacity": 8,
+      "cancelled": 1,
+      "completed": 7,
+      "executor": {
+        "cancel_during_decode": 1,
+        "cancel_during_prefill": 0,
+        "decode_batch_rows": 36,
+        "decode_batches": 18,
+        "decode_returned": 117,
+        "decode_single_calls": 99,
+        "decode_started": 117,
+        "mtp_accepted_tokens": 91,
+        "mtp_drafted_tokens": 126,
+        "phase": "none",
+        "prefill_returned": 2,
+        "prefill_started": 2,
+        "scope": "owner_dispatch_intervals"
+      },
+      "failed": 0,
+      "forced_reasoning_tokens": 0,
+      "generated_tokens": 225,
+      "length_in_answer": 0,
+      "length_in_reasoning": 7,
+      "max_active": 2,
+      "mode": "single-owner-reactive-ready-batch",
+      "output_blocked": 0,
+      "output_validation_errors": 0,
+      "queued": 0,
+      "reasoning_only_stops": 0,
+      "reasoning_tokens": 225
+    },
+    "scope": "Original-model C17 bench/HTTP Chat and transient Responses, JSON/SSE, two Chat choices, client disconnect and fresh recovery; full retained raw token-ID comparison. No tool/vision/statistical quality, durable Responses store, actual GPU fault or throughput acceptance."
+  },
+  "schema": "synapse-lie.refactor-e09-v-mtp-http-partial.v1",
+  "source_sha256": {
+    "src/core_decode.c": "0b1e845124815abc1a4d231d820784d9a592eed2a16b872e5384e88d533aeea2",
+    "src/core_owner_cache.c": "c0216f241e634f690aacb0d8dc46425eb0afc18620e91a01cb22e70924c7bfe4",
+    "src/http/debug_witness.c": "f6fbcfe91a50ebe25bb85dad0740e5b2beb9259567303aa71a52ab79d0ecf66e",
+    "src/http/openai_choices.c": "f292e160bfe56779f98ff606b7cefc3bc07239053a07360ba259d33b5ca998b6",
+    "src/http/openai_single.c": "54f3f5b28710943f6bf82815587cdbaa8627bb69a76fcef3eebd3b3fe5f4778a",
+    "src/server.c": "34f4a5777629d70751cb3ade1934d3c1449b82a71ff58cb007d65530de63cefd",
+    "tools/core-bench.c": "de310c195b5ba4364ff52216d28c8343cb3a7b77326e110557e32e319464c8d5"
+  },
+  "status": "bounded original bench/HTTP token-ID and client-cancellation gate passed; E09.V and phase E remain open",
+  "strong_sha256": "b78d92910ea8bf8f00e5fcabf839467b181b3dcc4ee287b3d098ea27efbb3e85"
+}

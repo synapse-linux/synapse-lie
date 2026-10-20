@@ -216,5 +216,5 @@ cmake --build build/core -j2
 | `LIE_LEGACY_PYTHON_TESTS` | `OFF` | Additionally run independent historical Python test oracles; requires Python only when explicitly enabled. |
 
 KV disk persistence is selected at runtime, using an explicit directory and quotas.
-It is disabled by default. RAM caching is enabled by default in state-capable
-inference builds.
+It is disabled by default. Live device-session retention is enabled by default
+in state-capable inference builds; serialized RAM snapshots default off.

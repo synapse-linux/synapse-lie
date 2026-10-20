@@ -1,0 +1,722 @@
+{
+  "default": {
+    "cli": "--mtp uses the embedded Qwen predictor; no sidecar required",
+    "diagnostic_full_head_override": "LIE_QWEN_MTP_DRAFT_SUBSET=0",
+    "f32_prefill_attention": false,
+    "reduced_head": true
+  },
+  "evidence": {
+    "r74": {
+      "artifact_hashes_verified": 56,
+      "external_passed": true,
+      "passed": true,
+      "plan_sha256": "83643438c8f9f895c7d0124455f292aecb729e9b3e888c9401298553799e7e67",
+      "release_sha256": "f48444bc0ffd4a8f22932a1cc9a616d916d2ac12d9876d9cd1e4ff72646b9356",
+      "strong_sha256": "b4a246507002761bd069467cb0f6dd2b635b85c5e636ee5ab3ad0a0a508c2571",
+      "verification_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r74/verification.json",
+      "verification_sha256": "c9daf4e4d73b5cbf04c8514b3b0fafee3b92e889f6eef414e48b65b15a111ccc"
+    },
+    "r75": {
+      "artifact_hashes_verified": 41,
+      "external_passed": true,
+      "passed": true,
+      "plan_sha256": "28d289633d6d80d9900fa67574c82a17e3c7d38946d0990af789acfd1241e668",
+      "release_sha256": "ee9547b135ab2d3100fb524c9130cef3600b02ce775ce2cff4ba072a790fd4b6",
+      "strong_sha256": "fcc72baf2c1dd88d96364c185cacd3b464742d59af4d60a62d83d268dc54a042",
+      "verification_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r75/verification.json",
+      "verification_sha256": "79f79bf2244da59b7e9ecc0b7f59c4a003bb7ffa1a00b255347a87937a10d9f3"
+    },
+    "r76": {
+      "artifact_hashes_verified": 41,
+      "external_passed": true,
+      "passed": true,
+      "plan_sha256": "cfea0c1672a17fe4eb6d5e71871449c21d0d981d7c1a19f9ad3d66b08cce042e",
+      "release_sha256": "59c769f58678a790f2875a1b82cc00c7dc19994237cbe838937e684486624373",
+      "strong_sha256": "2cc10df28f252076e1a36bd0afb39df6773d78b46100acdcc3d8ab10ea568611",
+      "verification_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r76/verification.json",
+      "verification_sha256": "e7d55b881c7484f7950dde0fa6e1d837ea17fd21586f52933404d61d3eaeeea8"
+    },
+    "r77": {
+      "artifact_hashes_verified": 110,
+      "external_passed": true,
+      "passed": true,
+      "plan_sha256": "98518b7d207e2b23ce146b2f6c87776e7876dbb5432fe3481179a5771c298447",
+      "release_sha256": "f251305d4461262a1ac387f848a675369e5989daefc6a20de345b08fbe9d0611",
+      "strong_sha256": "3afdaca4f4176299710d02b0715e1d49ec204637859c17239e955ef2955b3a2b",
+      "verification_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r77/verification.json",
+      "verification_sha256": "f14e559482bba77ab08e1388ddf33bb67c819ace86c8f2f54db2b021ceb8340b"
+    },
+    "r78": {
+      "artifact_hashes_verified": 21,
+      "external_passed": true,
+      "passed": true,
+      "plan_sha256": "bd9917aeb78400381c51da786f9e3650a347547bafbe2ba0f5ee306fe6139a86",
+      "release_sha256": "683781eb37ff66ecc15c1830b05cf462baad59eb48bad5df41cce8ad3162db1d",
+      "strong_sha256": "01bf9cd47c62a89d114f173cd59fff0e3b09040c8e18e61a0c22df975cc1cfc6",
+      "verification_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r78/verification.json",
+      "verification_sha256": "b7c0d60cb50ce90175cab47d80d9b6c83c574873bcc84647246bf9fff83b2e54"
+    },
+    "r79": {
+      "artifact_hashes_verified": 68,
+      "cause": "Initial plain bind of both private ports failed after clean own-PID/group/KFD retirement. Subsequent TCP scan found no socket and both reuse/non-reuse binds passed; unchanged external check then passed. TIME_WAIT is plausible but was not observed at the failing instant; root cause unproven.",
+      "external_check_path": "external-check-retry.json",
+      "external_passed": true,
+      "initial_external_check_failed_preserved": "external-check.json",
+      "local_sequence_actual_exit_code": 1,
+      "passed": true,
+      "plan_sha256": "5ce15d882a3a6198af2f234a232a738e77edf665285be7e44c9d06f1001602e3",
+      "release_sha256": "ee6c42615f10b3b0d0b643ffe156127f33b6af8f26fa0d198fd620c82477f3e5",
+      "strong_sha256": "f928880630bc641c408f3823c49eafc552583483836c470fc3b734fa21c1ddf8",
+      "verification_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r79/verification.json",
+      "verification_sha256": "c73ccf0e8dd58a1370b7f81b6abe8253f5a79c4557290c9b01c07c978ea0d208"
+    },
+    "r82": {
+      "artifact_hashes_verified": 56,
+      "external_passed": true,
+      "passed": true,
+      "plan_sha256": "98d0020cab4ac9badd98cd321cb55d74450087d1a9ed23c8bfe4b44f51e7d4be",
+      "release_sha256": "853346eb38d73d07ca89ac80ddc1550679262d451bce0e802613619d24b6b7e3",
+      "strong_sha256": "68d074dcb3e17f445a362d9e1835e8a67cbcdf8a9ba8886651bef3e4ee15ccea",
+      "verification_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r82/verification.json",
+      "verification_sha256": "71c10a95ccfcdceb303e631d42d815b520fa0d8120b5151576a302f2788cb3b8"
+    },
+    "r83": {
+      "artifact_hashes_verified": 31,
+      "external_passed": true,
+      "passed": true,
+      "plan_sha256": "c0b09ab59143ed13a33785184ec551f71a1dff6a6c9927c5cb115c73c1bb1372",
+      "release_sha256": "680ebd2b9fc036c2688c27ba4c38b6f5db040d368b05c31bb0c578e05abd0e4e",
+      "strong_sha256": "c9071bd671ad323b6b85f07ff791b11c5007e5eae078815d2d867d4b0a87a04a",
+      "verification_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r83/verification.json",
+      "verification_sha256": "ed80d56ce16cd4f7202cd8767470369f6aae0c4708ef517628626f13d25bcad6"
+    },
+    "r84": {
+      "artifact_hashes_verified": 31,
+      "external_passed": true,
+      "passed": true,
+      "plan_sha256": "9c0ffd23b3ecb1a8f51cecaf8b898e93a911358fa5c64b70d4e6cb589792d07b",
+      "release_sha256": "711783df66308d63be30ff1923ced95071ece2f3c6c4d39c9090fc15da487c57",
+      "strong_sha256": "1d84df62b0514bda587a84ea48c6cae9c83acfbdee64bba2c55bfa0b61d6b90e",
+      "verification_path": "evidence/refactor-e09-v-mtp-corpus-20261018/r84/verification.json",
+      "verification_sha256": "4433ba9d040eb9095a6f0aee3a12629c8a2935f7ba06ad403d1bedb018cf6a53"
+    }
+  },
+  "host_tests": {
+    "leak_sanitizer_enabled": false,
+    "pending_head_suite": {
+      "asan_ubsan": 3,
+      "commands_sha256": "bd328e1bdb45148ebbd5d39c87a5132af7e9639ea2ec2661286055a6d33f7e28",
+      "normal": 3
+    },
+    "tokenizer_callback_suite": {
+      "asan_ubsan": 5,
+      "commands_sha256": "a616ae5f5c16c85c4cf12f702963f25b1b4641f490683d955bcdd8bb4bda8767",
+      "normal": 5
+    }
+  },
+  "inherited_route_gates": {
+    "r78": "Original-weight cache restore, immutable C2 admissions, held-loan/queued progress, decode/prefill cancellation and recovery",
+    "r79": "Identical 83 prompt and 32 output IDs, Chat JSON/SSE/n2 and transient Responses, actual-content SSE cancellation, recovery;7 completed/1cancelled/0failed",
+    "r79_external_note": "First external bind check and local helper exit1 remain preserved; unchanged later external check passes. Initial TCP state was not captured; TIME_WAIT cause remains an inference."
+  },
+  "license": "MIT; third_party/gufo-NOTICE",
+  "measurements": {
+    "r75": {
+      "aggregator": "equal-token harmonic phase rates",
+      "all_128_ids_equal": true,
+      "artifact_hashes_verified": 41,
+      "external_passed": true,
+      "passed": true,
+      "points": [
+        {
+          "ar": {
+            "accepted_drafted": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "decode_tps": 27.95965124380485,
+            "prefill_tps": 1586.7049650088268
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              [
+                40,
+                86
+              ],
+              [
+                40,
+                86
+              ]
+            ],
+            "decode_tps": 28.851437536568426,
+            "prefill_tps": 1585.948759758856
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              [
+                40,
+                86
+              ],
+              [
+                40,
+                86
+              ]
+            ],
+            "decode_tps": 29.066709185993865,
+            "prefill_tps": 1585.2241461680971
+          },
+          "on_vs_ar_tg_pct": 3.9594840884659144,
+          "on_vs_full_tg_pct": 0.7461383827152002,
+          "prompt_tokens": 2048
+        },
+        {
+          "ar": {
+            "accepted_drafted": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "decode_tps": 27.96369991959312,
+            "prefill_tps": 1442.6646480406994
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              [
+                43,
+                83
+              ],
+              [
+                43,
+                83
+              ]
+            ],
+            "decode_tps": 29.98761485501603,
+            "prefill_tps": 1491.5154575141662
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              [
+                43,
+                83
+              ],
+              [
+                43,
+                83
+              ]
+            ],
+            "decode_tps": 30.054257771002113,
+            "prefill_tps": 1507.3302017873725
+          },
+          "on_vs_ar_tg_pct": 7.4759701234821785,
+          "on_vs_full_tg_pct": 0.22223480029435194,
+          "prompt_tokens": 4096
+        },
+        {
+          "ar": {
+            "accepted_drafted": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "decode_tps": 27.99326351430036,
+            "prefill_tps": 1495.5005884062764
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              [
+                34,
+                93
+              ],
+              [
+                34,
+                93
+              ]
+            ],
+            "decode_tps": 26.970816309335646,
+            "prefill_tps": 1493.2429043318275
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              [
+                34,
+                93
+              ],
+              [
+                34,
+                93
+              ]
+            ],
+            "decode_tps": 27.418294683535514,
+            "prefill_tps": 1492.1280792340176
+          },
+          "on_vs_ar_tg_pct": -2.0539542682157186,
+          "on_vs_full_tg_pct": 1.6591206178842244,
+          "prompt_tokens": 6144
+        },
+        {
+          "ar": {
+            "accepted_drafted": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "decode_tps": 27.970685590000038,
+            "prefill_tps": 1482.685176446631
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              [
+                35,
+                92
+              ],
+              [
+                35,
+                92
+              ]
+            ],
+            "decode_tps": 27.27201126815246,
+            "prefill_tps": 1482.434917477039
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              [
+                35,
+                92
+              ],
+              [
+                35,
+                92
+              ]
+            ],
+            "decode_tps": 27.4313227726111,
+            "prefill_tps": 1486.0506135901353
+          },
+          "on_vs_ar_tg_pct": -1.9283146122874073,
+          "on_vs_full_tg_pct": 0.5841575191950721,
+          "prompt_tokens": 8192
+        }
+      ],
+      "quality_assessed": false,
+      "release_sha256": "ee9547b135ab2d3100fb524c9130cef3600b02ce775ce2cff4ba072a790fd4b6",
+      "strong_sha256": "fcc72baf2c1dd88d96364c185cacd3b464742d59af4d60a62d83d268dc54a042"
+    },
+    "r76": {
+      "aggregator": "equal-token harmonic phase rates",
+      "all_128_ids_equal": true,
+      "artifact_hashes_verified": 41,
+      "external_passed": true,
+      "passed": true,
+      "points": [
+        {
+          "ar": {
+            "accepted_drafted": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "decode_tps": 27.965893198664624,
+            "prefill_tps": 1616.1188678280218
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              [
+                65,
+                88
+              ],
+              [
+                65,
+                88
+              ]
+            ],
+            "decode_tps": 36.21288031680188,
+            "prefill_tps": 1611.2091670702216
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              [
+                65,
+                88
+              ],
+              [
+                65,
+                88
+              ]
+            ],
+            "decode_tps": 37.839310617152684,
+            "prefill_tps": 1615.7282791631842
+          },
+          "on_vs_ar_tg_pct": 35.30521034443312,
+          "on_vs_full_tg_pct": 4.491303332190832,
+          "prompt_tokens": 2048
+        },
+        {
+          "ar": {
+            "accepted_drafted": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "decode_tps": 27.973453695091354,
+            "prefill_tps": 1536.3686868108339
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              [
+                64,
+                89
+              ],
+              [
+                64,
+                89
+              ]
+            ],
+            "decode_tps": 35.71297417922392,
+            "prefill_tps": 1541.0677517949762
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              [
+                64,
+                89
+              ],
+              [
+                64,
+                89
+              ]
+            ],
+            "decode_tps": 37.28393264688152,
+            "prefill_tps": 1533.2316240029077
+          },
+          "on_vs_ar_tg_pct": 33.283265817920515,
+          "on_vs_full_tg_pct": 4.398845248154948,
+          "prompt_tokens": 4096
+        },
+        {
+          "ar": {
+            "accepted_drafted": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "decode_tps": 28.00562718773676,
+            "prefill_tps": 1521.1068971300479
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              [
+                64,
+                89
+              ],
+              [
+                64,
+                89
+              ]
+            ],
+            "decode_tps": 35.7138133233721,
+            "prefill_tps": 1521.2144417619083
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              [
+                64,
+                89
+              ],
+              [
+                64,
+                89
+              ]
+            ],
+            "decode_tps": 37.32932389875287,
+            "prefill_tps": 1520.0670424084612
+          },
+          "on_vs_ar_tg_pct": 33.292226053408335,
+          "on_vs_full_tg_pct": 4.523489443014839,
+          "prompt_tokens": 6144
+        },
+        {
+          "ar": {
+            "accepted_drafted": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "decode_tps": 27.971002241267787,
+            "prefill_tps": 1506.9388112315255
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              [
+                64,
+                89
+              ],
+              [
+                64,
+                89
+              ]
+            ],
+            "decode_tps": 35.753108292765404,
+            "prefill_tps": 1505.9417285694105
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              [
+                64,
+                89
+              ],
+              [
+                64,
+                89
+              ]
+            ],
+            "decode_tps": 37.34344185761735,
+            "prefill_tps": 1504.2858620983793
+          },
+          "on_vs_ar_tg_pct": 33.50770035162229,
+          "on_vs_full_tg_pct": 4.44809875502139,
+          "prompt_tokens": 8192
+        }
+      ],
+      "quality_assessed": false,
+      "release_sha256": "59c769f58678a790f2875a1b82cc00c7dc19994237cbe838937e684486624373",
+      "strong_sha256": "2cc10df28f252076e1a36bd0afb39df6773d78b46100acdcc3d8ab10ea568611"
+    },
+    "r83": {
+      "aggregator": "equal-token harmonic rates",
+      "all_128_ids_equal": true,
+      "automatic_reduced_head": true,
+      "measurement_contract": "core-corpus-walk-v1",
+      "passed": true,
+      "points": [
+        {
+          "ar": {
+            "decode_tps": 27.958977951046617,
+            "prefill_tps": 1592.299827740643
+          },
+          "mtp": {
+            "decode_tps": 29.116878246018754,
+            "prefill_tps": 1587.5949116544323
+          },
+          "mtp_vs_ar_pp_pct": -0.29547928124106226,
+          "mtp_vs_ar_tg_pct": 4.141425688018718,
+          "prompt_tokens": 2048
+        },
+        {
+          "ar": {
+            "decode_tps": 27.954325885997317,
+            "prefill_tps": 1507.1220345083946
+          },
+          "mtp": {
+            "decode_tps": 30.06910323677999,
+            "prefill_tps": 1511.5573733969984
+          },
+          "mtp_vs_ar_pp_pct": 0.29429195427101984,
+          "mtp_vs_ar_tg_pct": 7.565116609883948,
+          "prompt_tokens": 4096
+        },
+        {
+          "ar": {
+            "decode_tps": 27.999032304445254,
+            "prefill_tps": 1434.3187701967931
+          },
+          "mtp": {
+            "decode_tps": 27.454330419769864,
+            "prefill_tps": 1442.0414780671103
+          },
+          "mtp_vs_ar_pp_pct": 0.5384233986743148,
+          "mtp_vs_ar_tg_pct": -1.9454311090205456,
+          "prompt_tokens": 6144
+        },
+        {
+          "ar": {
+            "decode_tps": 27.964017133606173,
+            "prefill_tps": 1483.721660233926
+          },
+          "mtp": {
+            "decode_tps": 27.41422294764464,
+            "prefill_tps": 1480.867717837743
+          },
+          "mtp_vs_ar_pp_pct": -0.1923502549483036,
+          "mtp_vs_ar_tg_pct": -1.9660772747160493,
+          "prompt_tokens": 8192
+        }
+      ],
+      "quality_assessed": false
+    },
+    "r84": {
+      "aggregator": "equal-token harmonic rates",
+      "all_128_ids_equal": true,
+      "automatic_reduced_head": true,
+      "measurement_contract": "core-corpus-walk-v1",
+      "passed": true,
+      "points": [
+        {
+          "ar": {
+            "decode_tps": 27.965760995329333,
+            "prefill_tps": 1613.5845489711387
+          },
+          "mtp": {
+            "decode_tps": 37.87185152007339,
+            "prefill_tps": 1613.1390115781116
+          },
+          "mtp_vs_ar_pp_pct": -0.02761165464252313,
+          "mtp_vs_ar_tg_pct": 35.42220977429691,
+          "prompt_tokens": 2048
+        },
+        {
+          "ar": {
+            "decode_tps": 27.96984138872506,
+            "prefill_tps": 1542.630914527052
+          },
+          "mtp": {
+            "decode_tps": 37.3510388937671,
+            "prefill_tps": 1541.9453567730936
+          },
+          "mtp_vs_ar_pp_pct": -0.04444081520099674,
+          "mtp_vs_ar_tg_pct": 33.54040294566596,
+          "prompt_tokens": 4096
+        },
+        {
+          "ar": {
+            "decode_tps": 27.991212492108474,
+            "prefill_tps": 1523.537130900622
+          },
+          "mtp": {
+            "decode_tps": 37.3297812483291,
+            "prefill_tps": 1521.8144194441204
+          },
+          "mtp_vs_ar_pp_pct": -0.1130731520460726,
+          "mtp_vs_ar_tg_pct": 33.362501745336814,
+          "prompt_tokens": 6144
+        },
+        {
+          "ar": {
+            "decode_tps": 27.977012523732064,
+            "prefill_tps": 1506.9630382422201
+          },
+          "mtp": {
+            "decode_tps": 37.35123970751792,
+            "prefill_tps": 1505.1817074576238
+          },
+          "mtp_vs_ar_pp_pct": -0.11820666727659912,
+          "mtp_vs_ar_tg_pct": 33.50689133028044,
+          "prompt_tokens": 8192
+        }
+      ],
+      "quality_assessed": false
+    }
+  },
+  "numerical_leaves": {
+    "gather_original_model_selection_claim": false,
+    "r67_bitwise_elements_and_guards": 82962,
+    "r67_cases": 27,
+    "source_unchanged": true
+  },
+  "phase": "E09.V",
+  "phase_e_closed": false,
+  "preserved_negative": {
+    "r68": "Retired native C++ tokenizer access; fixed by shared C17 special-token callback",
+    "r71": "Head compatible but duplicate pending projection regressed normal TG 2.6-5.0% versus full-head MTP. Fixed by C17 epoch/count/subset coherence tag."
+  },
+  "products_sha256": {
+    "lie-sampling-capture": "bedca5deaeb82d848ef99c7ac008eaec2ee0fe521ff643784aae791a0d8ecdf9",
+    "synapse-lie-bench": "2dc6ffbeefd81a18cfd73587db3e403b43e2a4360aff18d8065e7eca115b7715",
+    "synapse-lie-server": "7f67211d818db1551019c796bd735b73e59f6908a3cb879b9f5aa19c85e44185"
+  },
+  "provider_receipt": {
+    "path": "evidence/ref-e09-mtp-vocab-auto-r81/result.json",
+    "sha256": "f3556a3889aca8a5d597caf01be14efe42bc7f3e847c2cee99df280786c7855b"
+  },
+  "remaining": [
+    "Normal 6K/8K decode can still trail AR; qualify a cost-aware response using measured Q2 costs, not borrowed Q4 timing constants",
+    "Port donor committed-token lookup with request-local/resume state and point-mass correction",
+    "Qualify wider target verification/rollback including tails, masks and EOS before wider copies",
+    "True device-fault retirement, exact sampled snapshot resume across proposal policies, provider Session retirement and E10-E13 are not closed"
+  ],
+  "runtime_selection": {
+    "after": 27,
+    "ar_and_forced_full_head_have_no_subset_kernels": true,
+    "no_environment_override_required": true,
+    "original_32_ids_equal": true,
+    "same_drafted_and_accepted": [
+      26,
+      4
+    ],
+    "unnecessary_pending_heads_before": 53
+  },
+  "sampled_replay": {
+    "passed": true,
+    "qualification_source": "r73 force-on route; default selector is the sole later source change",
+    "reference_candidate_fallback_witness": "412a82e3ce72949526a21643614fec59b8b0cef0f490df115ef65c5ea9a509b4"
+  },
+  "sampled_route": {
+    "point_mass_verifications": 35,
+    "profiles": 6,
+    "raw_rows": 96,
+    "rejected": 15,
+    "vocab": 248320
+  },
+  "schema": "synapse-lie.e09-mtp-vocab-head.v1",
+  "source_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "source_promotion_equivalence": {
+    "different": [
+      "src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    ],
+    "numerical_kernel_sources_changed": false,
+    "owned_dispatch_differences": [
+      "adapters/gufo-state/qwen-mtp-draft-vocab-candidate-edits.json"
+    ],
+    "patch_sha256": "50782f19f529e2206636f9747a1d37f20bba68263bfde69305fcfdda6b467fca",
+    "source_files_compared": 512
+  },
+  "source_sha256": {
+    "adapters/gufo-state/qwen-mtp-draft-vocab-candidate-edits.json": "ccead9dc94e707c122a26a110e293e7e2ab08237eba856763d2fb0d40b415518",
+    "adapters/gufo.cpp": "f187d4c350434a44d0ccfcfa8fc0888b1f18b4fe83db3d48dd6170f297261132",
+    "include/lie/qwen_mtp_vocab.h": "d068ddd56294d4775a66bcc24b914e94d1ff8a1d56f67ca6f8623f2d22ab1706",
+    "kernels/hip/qwen_flash/draft_vocab.hip": "8370fa38751fc1749b77bd1a8ca341460bc6b04236be12f205c93c84f9bc0ed0",
+    "src/models/qwen_mtp_vocab.c": "725c3b7fce5afe7ba58d3458e0063228148ce0938f967cfee0741e43f3326d41",
+    "tests/test_qwen_mtp_vocab.cpp": "1988b8699dba2f7c7f12022c7677c4836ffcc2fa403e96f00d08b79b25383aa7"
+  },
+  "status": "Reduced proposal head qualified in bounded original-Q2 scope and automatic with --mtp; prompt lookup/wider verification and remaining normal-context deficit stay open",
+  "task_quality_assessed": false
+}

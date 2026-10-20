@@ -1,0 +1,99 @@
+{
+  "cache_disable": {
+    "active_attention_kv_disabled": false,
+    "additional_cache_policy_flags_required": false,
+    "cold_walk_contract": "core-cold-corpus-walk-v1",
+    "cold_walk_prefill": "complete physical prefix at each frontier",
+    "historical_incremental_reference_changed": false,
+    "idle_live_kv_reuse": false,
+    "option": "--kv-cache-ram-mb 0",
+    "ram_snapshot_reuse": false,
+    "ssd": "separately opt-in; absent in this window"
+  },
+  "catalog_import": {
+    "path": "evidence/refactor-e09-v-mtp-corpus-20261018/r85-catalog-host/import.json",
+    "pending_other_agent_changes_imported": false,
+    "raw_catalog_keys": 13,
+    "runtime_padding_or_generation": false,
+    "sha256": "7bb2c72329e5325cdc8747c02fbabb4b8a491769389ae7caa7b9c77fb6986f03",
+    "source_commit": "c3628496adaaa146f83b06b25ad0442813f29809",
+    "telemetry_or_streaming_imported": false
+  },
+  "closure": {
+    "artifact_hashes_verified": 57,
+    "external_passed": true,
+    "passed": true,
+    "release_sha256": "9c8247600785c15075acd99ecb1fad056995fb9d2c49ca6fde60fcdcf38f323c",
+    "strong_sha256": "2b57f0c32c3dd10412522557d5e9380cb1db27807d947b827d200eba1a025a52"
+  },
+  "date": "2026-10-18",
+  "future_grant": false,
+  "host": {
+    "checks": "evidence/refactor-e09-v-mtp-corpus-20261018/r85-catalog-host/cold-final-checks.json",
+    "checks_sha256": "53bb755492646d368b95f4e57085f478d582241f7021657cad934e96f8fd39ec",
+    "ctest_per_build": 3,
+    "leak_detection": false,
+    "normal_and_asan_ubsan": true,
+    "parser_bounds_and_lifetimes": true,
+    "prior_failure": "Initial additional old fixture check expected :eos: to lack embedded MTP, but the current accounting fixture explicitly supports it. :eos: acceptance and :nan: refusal are now both checked. Original nonzero exits remain in r85 tests.json/logs.",
+    "python_methods_per_build": 5
+  },
+  "open": [
+    "prompt lookup and wider copy verification integration",
+    "normal 6K/8K MTP decode deficit",
+    "device-fault/retry and remaining state qualification",
+    "E09.V provider retirement and E10-E13"
+  ],
+  "original_model": {
+    "all_cache_reuse_zero": true,
+    "all_same_input_output_ids_match": true,
+    "commands": 12,
+    "copy_witness": "evidence/refactor-e09-v-mtp-corpus-20261018/r87/copy-witness.json",
+    "copy_witness_sha256": "27498ba0c7f4380a49eb8aafc5e74535b352a6096e72920db822459803919621",
+    "ctest_not_used_as_inference_evidence": true,
+    "matched_official_gufo_pp2048": false,
+    "model_jobs_including_warmups": 32,
+    "plan_sha256": "e014575e904f2df60fefb2edbcc55444bb0cbaa4e0f0313a60f5e5c626ec1bb0",
+    "quality_assessed": false,
+    "repetitive_prompt_counts": {
+      "chat": 2388,
+      "raw": 2376
+    },
+    "scope": "lie-refactor-mtp-corpus-catalog-cacheoff-20261018-r87",
+    "summary": "evidence/refactor-e09-v-mtp-corpus-20261018/r87/summary.json",
+    "summary_sha256": "21a72da55a4a890bd37f53e975685236f6b994fd77c3b3a6208e61cff83b1515"
+  },
+  "product": {
+    "bench": "build/ref-e09-catalog-product-r86/synapse-lie-bench",
+    "bench_sha256": "f376b29a14dee77bf907b41938e41506a888795444f6fdad801ea6a54c77dc8b",
+    "build_guard": "evidence/refactor-e09-v-mtp-corpus-20261018/r85-catalog-host/product-cold-final-build-guard/result.json",
+    "build_peak_cpu_c": 79.875,
+    "configure_failure_preserved": "r85 product-configure.json/log: reference target default required separate OFF provider; corrected explicit OFF matches r81 configuration",
+    "f32_prefill_attention": false,
+    "final_incremental_build_peak_cpu_c": 72.0,
+    "head_default": "qualified automatic reduced Q8 head with --mtp",
+    "numerical_or_dispatch_changes": false,
+    "numerical_provider_reused": "build/ref-e09-mtp-vocab-auto-r81",
+    "provider_receipt_sha256": "f3556a3889aca8a5d597caf01be14efe42bc7f3e847c2cee99df280786c7855b",
+    "server": "build/ref-e09-catalog-product-r86/synapse-lie-server",
+    "server_sha256": "890fb83643f91d30e20241508ff4de267d3e81e034e955f0df05e75003d77d61"
+  },
+  "schema": "synapse-lie.e09-v-cacheoff-catalog.v1",
+  "source_commit": "3cf80de27110a8486aecffe3ae9aa855cc01c00e",
+  "source_files_sha256": {
+    "CMakeLists.txt": "5762a8c89e834df518f001160f62cdfba08f2b7976dba4e0d99e87556222a332",
+    "data/bench/prompts.provenance.json": "6695b586bba926afdf76ac18d039371e1cf9cbf9a815a038e682efa449578288",
+    "data/bench/prompts.yaml": "80ba34aa7be8282c03d22c87078fd32330e4284f9019f4d7eadd795e0a866266",
+    "include/lie/core.h": "c3f10246b9acd8a5829e75a70e2c322be58dd48739314870bd6caa17f1ef140f",
+    "src/core_resident.c": "d7e8601a13a7085f400242f208991c687e0f1102f42de79fe37e9c9b5db1d629",
+    "src/http/server_options.c": "337230dcb302c54098d58cb8f01edb29002d62ff52d6a4fd1c52be5d2179342d",
+    "tests/test_core_bench.py": "237db35667261a1bc03f517a3bbbae694208e5766274f9e52a67a503cf1d0548",
+    "tests/test_core_resident.c": "531e46a9d9e0b456146a7d310c83a275e09353fba26e3fbf39e5de15e3c9d78a",
+    "tests/test_prompt_catalog.c": "04259ddf7a852026defce5470407cfcadc1d06ce78f0d6b13d22861974698ea9",
+    "tools/core-bench.c": "471698208f98a44427a841cafd7c34482f25897cf35ef7063888cd8978be9f7b",
+    "tools/native/bench_native.h": "b26606dbac1a89d87c00c4277959117b13048194c1e6b992e58f8b50beea1c38",
+    "tools/native/prompt_catalog.c": "69eec4980335f41b247440076c46b9cc0ef6eedea30809268ad620e403abd4d8",
+    "tools/run-bench.py": "94d718611ecb2c8552887efa3f608a2a907405f35657bae5bc5be7dbbca18c1b"
+  },
+  "status": "bounded cache-OFF and catalog slice qualified; E09.V and E remain open"
+}

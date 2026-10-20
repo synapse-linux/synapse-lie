@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-18",
+  "scope": "E09.V prompt-copy host policy only",
+  "status": "HOST_POLICY_PASSED_RUNTIME_SELECTION_OPEN",
+  "source_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "provenance": "third_party/gufo/qwen-prompt-lookup-port.json",
+  "provenance_sha256": "3077eb4d5f5d1864b20155c101757af7776f73bbe71b8f1e47f5dd906402ad2f",
+  "source_hashes": "evidence/refactor-e09-v-mtp-corpus-20261018/r88-lookup-host/host-source-hashes.json",
+  "source_hashes_sha256": "371ad7301121a1886e036c956d55abe524566da6a88ee01856ecc0eab3799bfc",
+  "host_checks": "evidence/refactor-e09-v-mtp-corpus-20261018/r88-lookup-host/feedback-checks.json",
+  "host_checks_sha256": "9447fbc584b2fcec42383515d662dd093f6b27f42b99873f2ee19cb1f3f33559",
+  "checks": {
+    "ctest_per_build": 3,
+    "normal_passed": true,
+    "asan_ubsan_passed": true,
+    "leak_detection": false,
+    "differential_donor_decisions": 163986,
+    "original_append_lookup_plans": 2916,
+    "copy_feedback_count_cases": 408,
+    "original_upstream_tests_against_reference_and_owned": true,
+    "maximum_context_tokens": 1048576,
+    "budget_oom_and_invalid_input_checked": true,
+    "no_allocation_after_open_checked": true,
+    "stop_fact_callback_failure_checked": true
+  },
+  "resource_contract": {
+    "reservation": "one allocation: owner + nextpow2(max(1024,2*capacity))*12 bytes + capacity*4 bytes",
+    "growth_after_open": false,
+    "donor_memory_policy_identical": false
+  },
+  "runtime_binding_audit": "evidence/refactor-e09-v-mtp-corpus-20261018/r88-lookup-host/runtime-binding-audit.json",
+  "runtime_binding_audit_sha256": "91b3ef8376fe17ba94946bb5580efb556c53101b7bfe64a1948868ae360b7950",
+  "runtime_selected": false,
+  "snapshot_version_changed": false,
+  "gpu_run": false,
+  "performance_claim": false,
+  "phase_E_closed": false,
+  "merge_or_publication": false,
+  "future_grant": false,
+  "remaining": [
+    "Session request/reset/copy-plan and pending proposal binding",
+    "Versioned snapshot fields and batch rollback binding",
+    "Wider causal target verification and PLE/recurrent rollback",
+    "Original-model sampled probability/RNG, C2/HTTP, restore/fault and performance qualification"
+  ]
+}

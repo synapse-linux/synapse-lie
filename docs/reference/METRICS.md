@@ -997,6 +997,24 @@ Failed cohorts remain raw evidence and never contribute partial averages.
 
 ## Shared progressive cache policy
 
+With `--kv-cache-ram-mb 0`, serialized host-RAM snapshots are disabled while
+idle live-session retention remains enabled. `--kv-live-session-cache off`
+disables the latter independently. Without RAM or SSD snapshots,
+`cached_tokens` can therefore still contain `live_cached_tokens`; it cannot
+contain restored snapshot tokens. Active attention KV is not disabled.
+Only the combination `--kv-cache-ram-mb 0 --kv-live-session-cache off`, with no
+SSD tier, requires `cached_tokens`, `live_cached_tokens` and
+`ssd_cached_tokens` all to be zero.
+`--suite corpus-walk-core` records the cache-OFF variant under
+`core-cold-corpus-walk-v1` when live-session reuse is also disabled, with
+complete-prefix prefill at every point. Its
+`prefill_tokens` is the physical frontier, not the difference from the previous
+point. The unchanged cache-ON `core-corpus-walk-v1` records exact prefix reuse
+and incremental work. Different contracts/counts must not be treated as a
+matched prefill comparison. Literal catalog inputs additionally expose
+`prompt_type`, `prompt_catalog`, `prompt_catalog_sha256`, `prompt_text_sha256`
+and `prompt_text_bytes`; these identify data, not a calibrated pp2048 recipe.
+
 `/actuator/llm.cache.checkpoint_policy` reports kind (`ds4`/`legacy`), text-prefix
 and finish-capture booleans, minimum/cold/continued/trim/alignment limits. Both
 cache tiers expose `index_bytes` and `index_budget_bytes` separately from their
@@ -1044,6 +1062,13 @@ bytes do not describe total device memory. No new worker, speedup or compression
 ratio is inferred from these format changes.
 
 ## MTP development observability
+
+The lookup source candidate additionally owns internal copied and
+copied-accepted cycle counts. Existing drafted/accepted counters still count
+all proposals, including copied ones, as in the donor. Neural length-policy
+feedback separately excludes rejected copies from neural failures. These
+internal fields are host-tested only and add no public metric series or
+throughput claim until the candidate is qualified and selected.
 
 Completed MTP calls report `decode_mode`, `max_decode_output_tokens`,
 `mtp_drafted_tokens` and `mtp_accepted_tokens` in Chat `lie_timings`.
@@ -1241,3 +1266,24 @@ trace keeps signed algorithm IDs, selected shape, workspace0, solution/kernel
 names and first-plan/cache-hit identity. Names are callback-borrowed, and enabled
 trace may query vendor names at execution. Such diagnostics must remain separate
 from matched performance benchmarks. No public metric series is added.
+
+The reduced MTP proposal-head candidate adds no public metric series or timer
+boundary. Its device row/ID allocations are charged to the existing speculative
+session estimate and actual resource bytes. The C17 host-owned-byte query
+includes its bounded vocabulary body, bitset and ID table. Draft/accept counts
+retain physical token semantics. The synthetic fixture's 27 cases/82,962
+elements are correctness counts, not model tokens or PP/TG measurements.
+
+
+Temporary checkpoint requests add per-job `checkpoint_replayed_tokens`,
+`checkpoint_replay_calls`, `checkpoint_replay_ns`, `checkpoint_capture_ns`,
+`checkpoint_restore_ns`, `checkpoint_payload_bytes`, `checkpoint_prefill_ns`
+and `checkpoint_decode_ns`. They do not add a public metric series. The last
+two are whole owner-phase elapsed windows, including readiness/orchestration;
+`core-corpus-walk-v2` uses them for PP/TG. Existing per-call/prepared-phase
+job timers remain separate. Snapshot capture/restore and prefix replay are
+excluded from new-suffix PP/TG and retained in client total latency. Replay
+counts as real physical work in core throughput/diagnostic counters. For these
+explicit requests, `prompt_tokens = cached_tokens + checkpoint_replayed_tokens
++ prefill_tokens`; replayed tokens must never be labeled cache hits. Historical
+non-checkpoint requests have zero added counters and unchanged accounting.

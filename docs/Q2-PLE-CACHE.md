@@ -138,6 +138,42 @@ natural-language quality, long contexts, HTTP serving or C17 reactive scheduling
 The cache candidate remains isolated pending an uninstrumented representative
 performance comparison and explicit resource accounting at integration.
 
+## Current C17 comparison — October20, R74
+
+The capacity hypothesis is now wired into the selected C17 reader through
+`lie_qwen_ngram_cache_budget` and the shared bench/server cold-open binding.
+Generic defaults, original encoded rows and the64MiB owned-memory cap remain
+unchanged. Private `LIE_QWEN_PLE_CACHE64K=1` enables only BF16/160 at the default
+budget; unset/zero remains control. This is not a user-facing cache policy or
+KV setting. Four focused CPU checks pass normally and under ASan/UBSan.
+All1,228 linked GPU kernel bodies/resources and execution/data sections match
+the selected R70 product; bench and server contain identical GPU modules.
+
+Twelve unprofiled original-Qwen core corpus walks /48jobs compare the same
+binary OFF/ON with the unchanged R45 historical reference. Geometry remains
+incrementalPP2048/chunk2048/TG128 C1 at2/4/6/8K, same physical IDs, RAM8192MiB,
+noSSD/noMTP, warmup0/repetition1. Four balanced samples per arm/context retain
+every slow value. Complete output-ID/cache witnesses, remote review, identical
+local replay,99artifact hashes and external two-scan retirement pass.
+
+| Context | Control PP | Candidate PP | PP delta | Control AR | Candidate AR | AR delta |
+|---|---:|---:|---:|---:|---:|---:|
+| 2K | 1584.661 | 1584.843 | +0.011% | 27.949 | 27.929 | -0.074% |
+| 4K | 1496.360 | 1485.763 | -0.708% | 27.979 | 27.967 | -0.044% |
+| 6K | 1468.645 | 1495.889 | +1.855% | 28.023 | 28.017 | -0.023% |
+| 8K | 1484.576 | 1481.320 | -0.219% | 27.992 | 27.990 | -0.007% |
+
+Rates are tok/s. The6K PP result is retained: four adjacent pairs improve,
+three by about0.25–0.36%, one by6.48%; the aggregate includes a slow control.
+It is not a uniform1.855% gain. AR intervals overlap and pair signs are mixed,
+so no causal AR regression is established. The shared64K capacity stays OFF
+by default because PP is not positive across the tested envelope. Its positive
+prefill result remains available for a phase/context-aware follow-up rather
+than being discarded for the AR aggregate. No first-read stall cure, broader
+task-quality claim or2300/37 target completion follows from this comparison.
+Full samples and receipts:
+`evidence/q2-ar-prefill-recovery-20261019/r74-ple-cache-capacity/REPORT.md`.
+
 Both source variants reconstruct exactly; changed-file formatting and syntax
 checks pass. Current full-tree formatting exits 1 on the same two unchanged
 upstream test files in both bases and candidates, using clang-format 23.1.1.

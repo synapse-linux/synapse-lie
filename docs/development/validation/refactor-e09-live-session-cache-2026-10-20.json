@@ -1,0 +1,117 @@
+{
+  "schema": "synapse-lie.refactor-validation.v1",
+  "date": "2026-10-20",
+  "scope": "DS4-style separation of live device sessions from serialized RAM/SSD prefix snapshots",
+  "result": "pass-with-retained-independent-limit",
+  "behavior": {
+    "live_device_sessions_default": true,
+    "live_device_sessions_bound": "max_active",
+    "serialized_ram_snapshot_default_bytes": 0,
+    "ssd_persistence": "explicit opt-in",
+    "true_cold_requirements": [
+      "live_session_cache=false",
+      "prefix_cache_bytes=0",
+      "no SSD directory"
+    ],
+    "reporting": [
+      "live_cached_tokens is distinct from RAM and SSD reuse",
+      "cache_policy may be off while live-session reuse is enabled",
+      "historical records without live_session_cache retain the old RAM-coupled interpretation"
+    ]
+  },
+  "validation": [
+    {
+      "kind": "ctest",
+      "count": 10,
+      "status": "pass",
+      "tests": [
+        "core-startup-options-shared-gate",
+        "core-ssd-reactive",
+        "mtp-model-neutral-reactive",
+        "c17-qwen-model-config",
+        "core-resident-sessions",
+        "core-retained-owner-retirement",
+        "core-scheduler-bounded-contract",
+        "core-prefill-runtime",
+        "core-prefix-cache",
+        "vision-semantic-cache"
+      ]
+    },
+    {
+      "kind": "python-core-bench",
+      "count": 5,
+      "status": "pass",
+      "tests": [
+        "snapshot default off/live session default on, including native C report",
+        "RAM opt-in and full-hit accounting",
+        "true-cold corpus walk",
+        "literal prompt catalog and cache-off MTP",
+        "SSD supervisor admission and sealed restart"
+      ]
+    },
+    {
+      "kind": "static",
+      "status": "pass",
+      "checks": [
+        "python3 -m py_compile tools/bench-report.py tools/run-bench.py tests/test_core_bench.py",
+        "git diff --check"
+      ]
+    },
+    {
+      "kind": "sanitizer",
+      "status": "pass",
+      "asan": "halt_on_error=1",
+      "ubsan": "halt_on_error=1",
+      "leak_sanitizer": "disabled because managed sandbox ptrace makes LeakSanitizer abort before the fixture"
+    }
+  ],
+  "corrected_fixture_assumptions": [
+    "MTP and vision unsupported-state refusal cases now enable RAM snapshots explicitly",
+    "cache-policy progressive-capture fixtures now enable a finite RAM budget explicitly",
+    "true-cold fixtures explicitly disable live sessions"
+  ],
+  "retained_limits": [
+    {
+      "component": "tools/check-cache-policy-original.py",
+      "status": "fail",
+      "reason": "the historical comparator invokes test-cache-policy --trace and expects JSON, but the current fixture has no argument parser and emits its ordinary text result",
+      "effect": "independent wrapper incompatibility; the direct cache-policy fixture passes"
+    },
+    {
+      "component": "unrelated full build",
+      "status": "blocked",
+      "reason": "pre-existing -Werror misleading-indentation failure in tests/cuda_serial_unselected_fixture.c:8",
+      "effect": "not changed as part of cache semantics"
+    }
+  ],
+  "gpu": {
+    "original_weight_inference": false,
+    "remote_build": false,
+    "remote_mutation": false
+  },
+  "revalidation": {
+    "date": "2026-10-20",
+    "ctest": {
+      "command_scope": "10 focused ASan/UBSan contracts",
+      "passed": 10,
+      "failed": 0,
+      "duration_seconds": 1.24,
+      "environment": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1"
+    },
+    "python_core_bench": {
+      "methods": 5,
+      "passed": 5,
+      "failed": 0,
+      "duration_seconds": 0.867
+    },
+    "initial_sanitizer_attempt": "LeakSanitizer refused the managed ptrace environment before fixture execution; rerun disabled only leak detection and kept ASan/UBSan fatal"
+  },
+  "terminal_bench": {
+    "interaction": "read-only status check",
+    "task": "fix-ocaml-gc",
+    "status": "pass",
+    "reward": 1.0,
+    "errors": 0,
+    "finished_at": "2026-10-20T04:47:44.017213"
+  }
+}

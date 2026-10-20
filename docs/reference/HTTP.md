@@ -346,8 +346,9 @@ see [Responses events and current limits](OPENAI-REACTIVE.md). Encoded network
 writes are bounded to 32 MiB, including repeated final Responses projections.
 
 
-RAM prefix retention defaults to 4096 MiB, shared with direct core clients.
-`--prefix-cache-mib 0` disables retention, not the active per-sequence KV state.
+Idle live-session retention defaults on and is bounded by `max_active`.
+Serialized RAM snapshots default to 0 MiB and are enabled with
+`--kv-cache-ram-mb`; `--kv-live-session-cache off` disables idle session reuse.
 `/actuator/info` exposes `prefix_state`; `snapshot_restore:false` still denotes
 unsupported exact session resume. `/actuator/llm.cache` reports real RAM counters
 and `ssd_enabled:false`. [State](STATE.md) and [metrics](METRICS.md) define the

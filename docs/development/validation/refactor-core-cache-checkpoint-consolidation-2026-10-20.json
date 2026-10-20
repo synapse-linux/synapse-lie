@@ -1,0 +1,107 @@
+{
+  "schema": "synapse-lie.source-consolidation.v1",
+  "date": "2026-10-20",
+  "source_commit": "d5c0f40664fe349a0819827f60f6aa26ac795d14",
+  "source_tree": "a8124ce8e41d0b9ae80ab096453c321f1691581b",
+  "branch": "feature/core-owner-phase4-integration",
+  "source_paths_committed": 358,
+  "algorithm_changes_during_consolidation": false,
+  "new_candidate_promotion": false,
+  "normal_cpu_tests": {
+    "actual_exit_code": 0,
+    "tests": [
+      "core-row-reader-reactive",
+      "core-row-reader-checked-retirement",
+      "core-preparation-owner-retirement",
+      "core-startup-options-shared-gate",
+      "cache-ds4-policy",
+      "core-ssd-reactive",
+      "core-resident-sessions",
+      "core-retained-owner-retirement",
+      "core-prefix-cache",
+      "cache-policy-original-cpu",
+      "yaml-model-profile-resolution",
+      "core-preparation-reactive",
+      "core-temporary-prompt-checkpoint"
+    ],
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "build/ds4-bench-core-parity-20261020",
+      "--output-on-failure",
+      "-R",
+      "^(?:core\\-row\\-reader\\-reactive|core\\-row\\-reader\\-checked\\-retirement|core\\-preparation\\-owner\\-retirement|core\\-startup\\-options\\-shared\\-gate|cache\\-ds4\\-policy|core\\-ssd\\-reactive|core\\-resident\\-sessions|core\\-retained\\-owner\\-retirement|core\\-prefix\\-cache|cache\\-policy\\-original\\-cpu|yaml\\-model\\-profile\\-resolution|core\\-preparation\\-reactive|core\\-temporary\\-prompt\\-checkpoint)$"
+    ]
+  },
+  "asan_ubsan_cpu_tests": {
+    "actual_exit_code": 0,
+    "tests": [
+      "core-row-reader-reactive",
+      "core-row-reader-checked-retirement",
+      "core-preparation-owner-retirement",
+      "core-startup-options-shared-gate",
+      "cache-ds4-policy",
+      "core-ssd-reactive",
+      "core-resident-sessions",
+      "core-retained-owner-retirement",
+      "core-prefix-cache",
+      "cache-policy-original-cpu",
+      "yaml-model-profile-resolution",
+      "core-preparation-reactive",
+      "core-temporary-prompt-checkpoint"
+    ],
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "build/ds4-bench-core-parity-asan-20261020",
+      "--output-on-failure",
+      "-R",
+      "^(?:core\\-row\\-reader\\-reactive|core\\-row\\-reader\\-checked\\-retirement|core\\-preparation\\-owner\\-retirement|core\\-startup\\-options\\-shared\\-gate|cache\\-ds4\\-policy|core\\-ssd\\-reactive|core\\-resident\\-sessions|core\\-retained\\-owner\\-retirement|core\\-prefix\\-cache|cache\\-policy\\-original\\-cpu|yaml\\-model\\-profile\\-resolution|core\\-preparation\\-reactive|core\\-temporary\\-prompt\\-checkpoint)$"
+    ],
+    "leak_sanitizer": false,
+    "leak_sanitizer_reason": "Managed ptrace limitation, preserved in earlier qualification."
+  },
+  "logs_sha256": {
+    "build-normal.log": "c1ef4af531f0ce964dde9ed4b4b59d9a62f84d1f8a06ead6984ddf3af617dc81",
+    "build-asan.log": "6f936d9c6a5874135728db8eedc71c52de9f7fe3cbf555688f432533200a57b4",
+    "ctest-normal.log": "6167f8e7ff1b9deb8f850cb03a97480b8fdc5cb4f96b8e8131a237d7b1ca0a95",
+    "ctest-asan.log": "a3b278d5b2bd2420517e7c487e413b48497620e661481f9cd4b64b1de15d18e4"
+  },
+  "earlier_cpu_contracts": {
+    "checks": 36,
+    "receipt": "evidence/ds4-bench-core-parity-20261020/validation.json",
+    "receipt_sha256": "d77043f0d457ce4dd9f6c1ad45700c2f508f0388c9b5800d4e10eaae4161c8ee",
+    "qualified_source_hashes_unchanged": true
+  },
+  "gpu_measurement": {
+    "scope": "R88 original-Q2 PP2048/TG128 AR/MTP through256K, recorded binaries and unchanged saved numerical fatbin; not every retained candidate",
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 68,
+      "strong_sha256": "d017431cb2534b1fca1aa960c3689a44c02ac59466bbd6c0d6969a02e724eb83",
+      "release_sha256": "d06a61a4b710bac17d3a517df00dad6d79ae7658ab4bda57a4a52442c7f5c86e",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    }
+  },
+  "qualification_limits": [
+    "CPU fixtures do not establish GPU numerical/model quality.",
+    "Retained opt-in candidates keep their individual qualification/default status.",
+    "The R88 source state was dirty when measured; its immutable binary and input hashes remain authoritative."
+  ],
+  "preserved_source_whitespace": {
+    "original_exit_code": 2,
+    "preserved_byte_identical_inputs": [
+      "adapters/hip/gpu-sampling-workspace-compat.inc",
+      "third_party/gufo-mtp-a38917ab/append_lookup.inc"
+    ],
+    "exception": "Only final blank-line warnings in retained source artifacts; all other whitespace checks pass."
+  },
+  "own_fixture_retained_under_evidence": true,
+  "remaining_analysis": [
+    "Attribute the R88 16K-to18K and242K-to244K PP discontinuities; prepared and owner timings match, no replay/capture/queue explanation.",
+    "Measure extra prompt MTP KV maintenance: Executor::Forward calls MtpForward(kv_only) after trunk; source finding, not isolated timing.",
+    "Resume reachable Q8/F16/BF16/F32 families against pinned Gufo/Hipfire/TensorFold references, preserving storage and numeric contracts."
+  ]
+}

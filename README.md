@@ -1,12 +1,72 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The shared-core corpus walk now uses
+[automatic temporary checkpoints and replay](docs/development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),
+independently of serving cache quotas. This new path has CPU contract tests;
+original-weight GPU numerical/performance qualification remains pending.
+
 The optional [GLM53 integration](docs/GLM53-CORE-INTEGRATION.md) builds both
 `synapse-lie-bench` and `synapse-lie-server` against the current C17 core.
 Its C17 session separates matrix routing, prefill, decode and MTP; both
 clients link the same executor. Its numerical profile remains opt-in. A bounded original-weight C1 and Chat
 HTTP witness passed; broader model quality and performance qualification
 remain open.
+An internal Qwen MTP cache-replay candidate now links to both clients. Its
+C17 state checks,210 synthetic GPU K/V prepare cases,10 original-weight
+cache replays and PP2048 capacity checks pass. Shared-core continuation passes two full8K walks after the C17
+frontier-binding repair. The current internal native candidate preserves full predictor
+history. A matched C1 retry-interval diagnostic recovers normal-corpus decode
+from27.1–29.9 to29.7–31.6tok/s; the repetitive guard remains83.4–83.7tok/s
+with an observed0.07–0.19% decrease. All48 original-Q2 jobs match retained AR
+IDs. Prefill cost, broader quality and the full throughput objective remain
+open; this is not a default change. See the [current qualification record](docs/development/MTP-GUFO-COMPATIBILITY-2026-10-18.md).
+The current ordinary-AR optimization campaign retains the original SSM path:
+two numerically qualified tile/scratch candidates regress unprofiled prefill
+(2K1588.406 versus1538.239/1525.414 tok/s). Selected-launch attribution closes
+their added kernel cost; neither is promoted. See the [SSM result](evidence/q2-ar-prefill-recovery-20261019/r15-prefill-ssm-scratch/REPORT.md).
+A separate same-area SSM aspect also passes exact-output GPU qualification,
+but regresses2K prefill1587.267→1545.225 tok/s and remains OFF. Both clients
+retain the original kernel; the [measured comparison](evidence/q2-ar-prefill-recovery-20261019/r21-prefill-ssm-aspect-normal/REPORT.md)
+keeps every sample and separate AR guard.2300PP/37AR remains open.
+The separate Q2 down BK4 stage also passes complete-output/FP64 qualification,
+but regresses2K prefill1585.760→1534.223 tok/s and remains OFF. Its [model and
+attribution record](evidence/q2-ar-prefill-recovery-20261019/r26-q2-stage4-normal/REPORT.md)
+preserves the profile-reviewer failure and separate offline correction.
+The separate AR Q8 cooperative-input candidate is also numerically qualified,
+but regresses ordinary decode at every measured context (2K27.9757→27.7392
+tok/s). It remains OFF. The [three-arm comparison](evidence/q2-ar-prefill-recovery-20261019/r31-ar-q8-shared-normal/REPORT.md)
+separates eight-wave grouping from input reuse; selected-launch attribution
+locates both added costs in the reached Q8 kernels. MTP remains paused.
+The following [register-row AR comparison](evidence/q2-ar-prefill-recovery-20261019/r35b-ar-q8-register-normal/REPORT.md)
+also retains native:2K27.9320 native versus27.8963/27.7437 tok/s for2/4outputs
+per wave. Complete-array numerical checks and actual launch attribution pass,
+but fewer load instructions yield no throughput gain. Both variants stay OFF.
+A separate plain SSM-output tile also passes full numerical qualification,
+but its [R40 model comparison](evidence/q2-ar-prefill-recovery-20261019/r40-prefill-output-normal/REPORT.md)
+regresses2K prefill1588.373→1578.326tok/s and all4–8K cells. R41 verifies
+36 selected prefill-only calls and target cost69.576→77.011ms. It remains OFF.
+Confirmed small improvements have no minimum percentage for admission;
+context-specific positive signals remain eligible for scoped confirmation.
+The automatic singleton Q8 lookahead now uses depth10 in its existing
+K2560/M16384-or13312 AR envelope. The [balanced current-product comparison](evidence/q2-ar-prefill-recovery-20261019/r51-ar-lookahead-balanced-normal/REPORT.md)
+retains AR gains of0.092/0.111/0.130% at4K/6K/8K and an inconclusive2K result.
+All numerical/output witnesses pass; prefill variability remains an open guard,
+with every slow sample retained. No prefill gain is attributed to this change.
+The [current-native planar vocabulary component](evidence/q2-ar-prefill-recovery-20261019/r54-planar-vocabulary-ordered/REPORT.md)
+passes complete-output/FP64 checks and reduces component latency2.260% in6/6
+pairs. The [R76 original-model comparison](evidence/q2-ar-prefill-recovery-20261019/r76-planar-model-balanced/REPORT.md)
+now measures0.317–0.387% AR gains through8K in all16 adjacent pairs; prefill is
+mixed. R77b selects the mirror only for ordinary decode and keeps native
+final-prefill logits. R78 verifies the C1 phase dispatch; the [R79 final-build
+comparison](evidence/q2-ar-prefill-recovery-20261019/r79-planar-decode-balanced/REPORT.md)
+retains small AR gains of0.090–0.300% through8K. The8K PP increase is observed
+but not attributed to the unchanged prefill path. One immutable675430400-byte
+mirror is counted per supported model. Optimization is paused for original
+Terminal Bench Mini; a matched corpus-walk through256K is requested afterward.
+Multi-session singleton fallback remains outside this C1 qualification.
+The [target-cost audit](evidence/q2-ar-prefill-recovery-20261019/r55-dominant-cost-audit/REPORT.md)
+keeps priority on the much larger prefill and ordinary-AR deficits.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)
 tracks the remaining common engine, HTTP, state and numerical-selection work.
 The C17 Qwen text tokenizer owns vocabulary, byte-BPE, literal prompt segments,
@@ -28,7 +88,12 @@ callbacks still read session facts and perform unchanged numerical work.
 For decode batches, C17 freezes included rows and logit offsets before the
 forward; the provider borrows that plan for the same HIP call and results.
 The physical MTP batch-width and per-session draft-length/acceptance controllers
-also run in C17. C17 orders selected batched MTP head/body rounds and checks
+also run in C17. The selected Qwen neural mode still overrides the native
+Gufo policy with DS4 short cycles; imported device leaves do not establish
+complete predictor/controller/state equivalence. The [circuit and full-model
+wave audit](docs/development/MTP-GUFO-COMPATIBILITY-2026-10-18.md#whole-execution-circuit-re-audit--r182r183-october19)
+records the concrete missing paths and measured specialization priorities.
+C17 orders selected batched MTP head/body rounds and checks
 post-head cancellation. C17 resource slots now own the selected Qwen native
 session, executor and device-model close/destruction lifetimes, including
 failed-close retry; C++ borrows typed views for unchanged numerical calls.
@@ -124,6 +189,74 @@ owned HIP/C17 launch contracts. Generic argmax/gather/top-64 selection now has
 a model-neutral C17 candidate layout and pass planner. Local original-dispatch,
 sanitizer and product-build checks establish source integration only; final E
 GPU/model qualification and Model/Session/MMQ retirement remain open.
+The pinned [MTP device inventory](docs/development/MTP-GUFO-COMPATIBILITY-2026-10-18.md)
+now includes all thirteen hidden/embedding, selection and reduced-vocabulary
+leaves plus fourteen shared sampling/speculative leaves. All27 have owned HIP
+bodies and C/HIP launch bindings. R153 provider and R154 bench/server/capture
+builds pass; every reviewed kernel has a defined symbol in all three products.
+The shared provider entrypoints forward into the owned C ABI. Its legacy
+workspace allocator remains isolated adapter debt.
+
+The thirteen dedicated leaves previously passed472 fixed-operand GPU cases and
+612 expected launches. The shared extraction now also passes996 fixed-operand GPU cases and5346
+reference/owned launches. The connected FP64 penalized verification caller
+now also passes eight original-Q2 AR/MTP greedy jobs with matching128 IDs
+and observed neutral/penalized launches. Full sampled/resume/C2/cancellation
+and performance admission of the combined changes remain open. Source migration
+and linkage therefore do not establish complete runtime or state acceptance.
+The current HC verifier candidate shares F16 weight reads across two to eight
+F32 rows through C17 admission and the shared executor. Its numerical templates
+preserve the original arithmetic. A fixture linked to the actual provider
+objects passes420 cases,1120 full-output comparisons and14 graph comparisons.
+Matched core corpus walks use PP2048/TG128 at2K/4K/6K/8K. Normal MTP measures
+30.878/32.076/30.673/29.709tok/s; the corresponding parent measures
+30.915/31.637/30.039/29.703. The small2K decrease is retained. Repetitive MTP
+measures94.477/94.795/94.765/94.760tok/s versus83.495/83.777/83.678/83.731,
+about13.2% higher, with prefill within0.09%. All48 model jobs preserve the128
+retained AR output IDs. These results do not establish the35/116 targets,
+task quality or full sampled/state acceptance. A separate matched trace verifies
+the selected HC launches: target HC time falls295.622→135.357ms, and family
+deltas plus gaps reconcile the device span. See [progress](docs/PROGRESS.md).
+The subsequent router candidate also reuses existing F16 projections across
+verifier rows2..8, preserving the per-row top-k/shared expert path. Exact
+product-module fixtures pass84 cases/seven graph cases.48 matched normal and
+repetitive core jobs retain128 AR output IDs: normal MTP31.354/32.690/31.288/
+30.161tok/s and repetitive99.696/100.026/100.014/100.000tok/s at2/4/6/8K.
+The isolated gains are1.35–1.96% and5.45–5.51%; small negative prefill deltas
+up to0.289% remain recorded. A separate profile verifies router6144→816calls
+and90.317→28.939ms. This candidate remains opt-in; full performance targets,
+sampled/state and task-quality gates remain open. See the
+[implementation and qualification report](evidence/refactor-e09-v-mtp-corpus-20261018/r234-router-rows-candidate/REPORT.md).
+The shared Q8 verifier chain is subsequently grouped across2..8 rows using
+its original kernels. An exact-product whole-chain fixture passes84 cases and
+21 changed-operand graph replays. Matched48-job core walks measure normal MTP
+31.957/33.518/32.094/30.714tok/s and repetitive107.455/107.736/107.799/
+107.738tok/s, with all128 retained AR IDs identical. Relative gains are
+1.84–2.60% and7.61–7.95%; small PP decreases and AR4K variation are retained.
+Separate profiles verify the selected grouped launches. Global defaults and
+broader acceptance remain unchanged; see the [shared Q8 qualification](evidence/refactor-e09-v-mtp-corpus-20261018/r240-shared-q8-candidate/REPORT.md).
+The subsequent top-k caller groups the original independent blocks for the
+actual top-10 model. Matched core walks measure normal MTP
+32.138/33.835/32.423/30.959tok/s and repetitive110.772/111.133/111.052/
+111.006tok/s at2/4/6/8K. All128 AR witness IDs match. The separate trace
+verifies6144→816 top-k launches and33.951→4.741ms; prefill declines and AR6K
+variation remain recorded. Only the isolated greedy C1 gate closes; global
+defaults and broader gates stay open. The initial incorrect top-8 admission
+is retained as a rejected integration attempt in the
+[top-k qualification](evidence/refactor-e09-v-mtp-corpus-20261018/r245b-topk10-rows-candidate/REPORT.md).
+The owner has now paused further MTP work and resumed original Qwen Q2 prefill
+and ordinary AR optimization. Two fresh AR corpus-walk traces pass eight model
+jobs and retained output-ID checks. The [current attribution](evidence/q2-ar-prefill-recovery-20261019/r1-current-profile/REPORT.md)
+separates measured kernel costs and the retained unprofiled baseline. The
+[first SSM output-tile experiment](evidence/q2-ar-prefill-recovery-20261019/r6-ssm-tile-normal/REPORT.md)
+passes exact-product numerical checks but regresses measured prefill, so it
+stays OFF. The subsequent [Q8 AR workgroup-geometry comparison](evidence/q2-ar-prefill-recovery-20261019/r9-ar-q8-row-waves-normal/REPORT.md)
+also regresses slightly despite complete numerical parity, so both candidates
+remain OFF. The [encoded-load lookahead test](evidence/q2-ar-prefill-recovery-20261019/r13-ar-q8-lookahead-normal/REPORT.md)
+also completes with exact numerical parity and verified launches, initially
+without a stable overall AR gain. Current-parent confirmation R42/R46/R51
+subsequently retains depth10 as described above; depth2 stays OFF.
+Prefill/AR targets remain open.
 The routed vector decoder also uses owned six-format HIP dots/grouping,
 fixed-Q2 down and wave64 grouped kernels, with C17 launch/scratch contracts.
 13,736 host dispatch/scratch comparisons and ten normal/sanitizer checks pass;
@@ -308,12 +441,19 @@ can be configured together. Recorded original-weight functional checkpoints
 cover HTTP, RAM/SSD checkpoints and reactive cancellation. The integrated
 sampler/vision runtime passes the recorded GPU functional checks; quality and
 performance gates remain open.
-For Qwen Q2 with an embedded predictor, the selected exact one-draft verifier
-now matches AR output IDs at physical 2K and 8K C1/TG64 and matches the saved
-scalar AR prefix for two MTP sessions at 2K. This correctness-first route is
+An earlier Qwen Q2 embedded-predictor checkpoint of the exact one-draft verifier
+matches AR output IDs at physical 2K and 8K C1/TG64 and matches the saved
+scalar AR prefix for two MTP sessions at 2K. That correctness-first route is
 slower than AR in the recorded C1 samples; [the limited receipt](docs/development/validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json)
 also preserves a separate C2 batched-AR output-drift failure. Serving and wider
 qualification remain open.
+The newer [Qwen MTP head delivery](docs/development/MTP-GUFO-HEAD-2026-10-18.md)
+automatically selects the qualified reduced proposal head with `--mtp`; Qwen
+uses its embedded predictor. Its C1 PP2048/TG128 walks preserve all output IDs
+through 8K and measure 37.3–37.9 TG tok/s on repetitive inputs, about 33–35%
+above matched AR. Sampled correction, RAM restore, C2 and bench/HTTP checks
+pass in the recorded scope. Normal 6K/8K decode still trails AR by about 2%;
+prompt lookup, wider verification and the full phase-E gates remain open.
 The [current refactoring delivery](docs/development/validation/refactor-client-delivery-2026-10-15.json)
 adds matched Qwen RAM/SSD restart, C2, MTP, image and joint image/MTP client
 witnesses, plus original GLM MTP preservation. Its unchanged-reference Q2
@@ -395,11 +535,13 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   Original-weight image/cache and combined checkpoint checks pass; quality and
   performance qualification remain open. Strix Point direct-core AR and MTP
   vision gates also pass with the copied Q8 projector and exact output IDs.
-- Shared RAM KV cache, enabled by default with a 4 GiB retention budget.
-  Optional KV checkpoint persistence uses `--kv-disk-dir` and explicit budgets.
-  Text-prefix reuse preserves saved token boundaries in both RAM and SSD.
-  [SSD text-restart checks](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
-  cover original-weight AR/MTP histories longer than fresh tokenization.
+- Idle live KV sessions are retained inside the `--max-active` device-slot
+  budget by default. Serialized RAM snapshots are opt-in with
+  `--kv-cache-ram-mb`; optional disk persistence uses `--kv-disk-dir` and
+  explicit budgets. RAM, SSD and resident sessions reuse only exact physical token prefixes;
+  cache selection never rewrites the prepared prompt. See the shared
+  [cache policy](docs/reference/CACHE-DS4-POLICY.md) for historical qualification
+  and the current canonical-token invariant.
 - Fresh Spark builds select the qualified DS4 GDN decode and small-row HC
   writeback paths; prefill retains its separately selected implementation.
   Explicit CMake diagnostic overrides are preserved. See SP16/SP17 in
@@ -417,6 +559,12 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   synthetic C1/C2 fixture results are not GPU performance evidence. Separate
   `--suite corpus-walk-core` walks physical IDs through the shared bench/server
   core for matched AR/MTP checks; it has a distinct measurement contract.
+  `--kv-cache-ram-mb 0 --kv-live-session-cache off` disables every reuse tier
+  without another policy flag; a cache-OFF walk records full-prefix work at
+  each point.
+  The shared `core` suite also accepts the thirteen literal
+  [`--prompt-type` catalog entries](data/bench/README.md#literal-single-prompt-catalog),
+  with per-entry provenance/licenses and actual prompt counts.
   Shared-core sampling controls and optional live prefill progress remain
   available. Its native
   [long-context recall preset](docs/guides/BENCHMARKS.md#long-context-recall-and-continuation)
@@ -1013,3 +1161,21 @@ outer Model or qualify original-model inference.
 The Q2 format-only provider now also compiles with the C17 row reader and state
 bridge selected. This is a source/build compatibility repair, not a model or
 throughput qualification.
+
+<!-- HC wave-scale qualification -->
+The HC prefill scale-ownership component passes complete numerical qualification
+and improves N2048 latency by 1.281409% on gfx1151. Its automatic integration
+is limited to this prefill shape; ordinary decode retains its native path.
+The [qualification receipt](evidence/q2-ar-prefill-recovery-20261019/r69-hc-wave-scale-nan/REPORT.md)
+distinguishes this component result from the [full-model comparison](evidence/q2-ar-prefill-recovery-20261019/r71-hc-wave-scale-model/REPORT.md),
+whose PP timing is variable. A [separate trace](evidence/q2-ar-prefill-recovery-20261019/r72-hc-wave-scale-profile/REPORT.md)
+verifies48selected prefill calls and no decode use.
+A [readiness diagnostic](evidence/q2-ar-prefill-recovery-20261019/r73-prefill-stall-diagnostic/REPORT.md)
+localizes one additional580ms prefill delay to waiting for input rows; the
+actual copy remains near1ms. This observation changes no production kernel
+and does not establish the underlying I/O cause or a throughput gain.
+A [same-binary row-cache comparison](docs/Q2-PLE-CACHE.md#current-c17-comparison--october20-r74)
+now covers48unprofiled core jobs. It retains a positive6K prefill result but
+mixed other contexts, so the larger shared capacity remains private OFF.
+Prefill and ordinary decode are evaluated independently; accepted HC remains
+prefill-only with its native decode fallback.

@@ -1,0 +1,27 @@
+{
+  "schema": "lie-mtp-credit-throughput-v1",
+  "passed": true,
+  "source": "r120-credit-performance/result-summary.json",
+  "plan_sha256": "76bb476acab19f14f92b8f246e331406c12e5e6b3aa2997c28fa27ac97c4d788",
+  "greedy_output_ids_equal": true,
+  "jobs": 36,
+  "current_repetitive_tg": 84.27171545396142,
+  "previous_credit_repetitive_tg": 66.04044003423141,
+  "repetitive_gain_pct": 27.606229471336064,
+  "ordinary_credit_effect_negligible": true,
+  "prefill_guard_clear": false,
+  "normal50pct_target_achieved": false,
+  "repetitive116_target_achieved": false,
+  "public_default_changed": false,
+  "sampled_state_c2_promotion_qualified": false,
+  "closure": {
+    "passed": true,
+    "artifact_hashes_verified": 73,
+    "external_passed": true,
+    "strong_sha256": "f4e9bf6eee13c7227752401a372d3e9992be2d7ccfbdc02178d27f1ef152e040",
+    "release_sha256": "5edd59b0d1d4ff3bcbaa54f59c2e342c7b4ecb46b53411986e804f42a7e71a70",
+    "actual_launch_exit": 0,
+    "error": null
+  },
+  "goal_complete": false
+}

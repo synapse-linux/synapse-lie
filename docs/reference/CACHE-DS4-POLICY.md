@@ -1,5 +1,12 @@
 # DS4 cache policy in the shared core
 
+October 20 clarification: the original **`ds4-bench`** uses temporary snapshots
+or prefix replay, independently of the server's persistent cache policy.
+The shared-core walk now has the
+[same checkpoint/replay contract](../development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),
+with a 1 GiB default payload limit and no manually sized serving RAM quota.
+This does not change KVC compatibility or the remaining gates below.
+
 Implementation checkpoint, 2026-10-15. This is C17 policy shared by HTTP,
 `--suite core` and future clients. The numerical executor remains the explicit
 Gufo adapter. The historical native files described here are not DS4 KVC.
@@ -14,7 +21,7 @@ GPU reports qualify their recorded builds, not this new policy automatically.
 | Persistent utility | Creation/use timestamps and hit counts survive SSD restart; six-hour half-life; purpose and superseded-prefix weighting |
 | Progressive checkpoints | Cold prefix, stable chat anchor, periodic prefill/decode frontier, complete prompt, normal retirement and graceful shutdown |
 | Prompt preservation | Generated captures keep the longest prompt-reusable prefix under RAM/SSD pressure; extra records remain possible with sufficient budget |
-| Text-prefix reuse | Longest matching byte prefix, exact saved token history, suffix-only tokenization with vocabulary/context validation |
+| Prefix reuse | Longest compatible canonical token prefix in RAM, SSD and resident sessions; text metadata never rewrites the prepared prompt |
 | Extension metadata | Bounded owned text/trailer bytes and key-kind flags in RAM and SSD; client supplies protocol serialization |
 | Dynamic index | RAM and SSD tables grow geometrically inside explicit index bounds |
 | Quota change | An exclusively owned private SSD store evicts entries when reopened with a smaller quota |
@@ -44,9 +51,11 @@ With the progressive policy enabled and at least the minimum admitted token
 count, the core also captures the complete input prompt before decode, even if
 an earlier cold checkpoint was captured. `--cache-capture-finish off` disables
 generation-end captures; it does not disable this prompt checkpoint. Restore
-selects the longest compatible saved history. The selected original-weight
+selects the longest compatible physical token prefix. The historical
 [SSD text-restart cases](../benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
-qualify AR/MTP reconstruction when saved tokenization is longer than fresh BPE.
+qualified the former reconstruction of saved tokenization longer than fresh BPE.
+That behavior is superseded by the October 20 canonical-token invariant; those
+measurements do not qualify this correction automatically.
 The selected [scheduled steering cases](../benchmarks/models/qwen3.8-flash-next/strix-point/README.md#scheduled-steering-with-ssd)
 also qualify token-key refusal of divergent spelling and restore of a compatible
 prefix up to the first unapplied physical step. Later mixed-history lookup
@@ -99,17 +108,12 @@ remain outside these explicit byte pools.
 `/actuator/llm.cache.checkpoint_policy` reports effective settings; RAM and SSD
 expose `index_bytes` / `index_budget_bytes`. Core benchmark identities include
 all policy settings. Explicit cache-build comparisons are required when settings
-differ. The strict physical-token benchmark rejects comparisons if text-prefix
-retokenization changes the physical prompt witness; that is not hidden as a
-performance gain.
-
-For numerical diagnosis, `--kv-cache-text-prefix off` disables byte-prefix
-retokenization while preserving token-prefix retention. A cached byte prefix
-can otherwise keep a different token spelling from cold whole-text tokenization;
-equal request bytes or equal token counts are insufficient comparison controls.
-Capture complete physical IDs with `lie_job_prompt_tokens` and record the actual
-prefill frontiers. A token-prefix miss after disabling text-prefix reuse is not
-evidence of a state-restoration defect.
+differ. Prepared physical IDs are immutable during cache selection, irrespective
+of text-prefix settings. Equal rendered bytes are not sufficient for reuse.
+`--cache-text-prefix off` disables text metadata lookup while exact token-prefix
+retention remains available. Capture complete IDs with `lie_job_prompt_tokens`
+and record prefill frontiers when comparing cached and cold execution. A miss
+for a different token spelling is expected, not a state-restoration defect.
 
 ## Native file version 3
 
