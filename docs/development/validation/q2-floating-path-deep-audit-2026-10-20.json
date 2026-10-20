@@ -1,0 +1,97 @@
+{
+  "schema": "synapse-lie.floating-path-design-validation.v1",
+  "date": "2026-10-20",
+  "passed": true,
+  "scope": "Source analysis, actual C17 selector checks, integer ownership/tail enumeration and conditional byte budgets",
+  "branch": "feature/core-owner-phase4-integration",
+  "source_commit": "98edca34a96613e61a3518bbac93ea8d36d6d98f",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r91-float-path-deep-audit",
+  "checks": {
+    "local_source_bindings": 23,
+    "retained_donor_source_bindings": 15,
+    "target_shared_AR_stored_tensors": {
+      "F16": 290,
+      "F32": 461,
+      "BF16": 2
+    },
+    "mtp_only_tensors_excluded": true,
+    "runtime_type_transforms_checked": [
+      "HC injection F16 to F32",
+      "Existing F32 router/alpha-beta stacks to F16"
+    ],
+    "CPU_compile_exit": 0,
+    "CPU_selector_exit": 0,
+    "prefill_injection_parts": 3,
+    "scalar_injection_parts": 10,
+    "existing_deferred_norm_supports_Q8_consumer": false,
+    "HC_float4_vectors_enumerated": 2560,
+    "HC_vectors_crossing_waves": 1280,
+    "current_GDN_blocks_per_head": 2,
+    "GDN_current_window_barriers_at_2048": 513,
+    "GDN_proposed_eight_token_window_barriers_at_2048": 257,
+    "GDN_current_proposed_LDS_bytes": [
+      10400,
+      20800
+    ],
+    "tail_enumeration_lengths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      15,
+      16,
+      17,
+      31,
+      32,
+      33,
+      2047,
+      2048,
+      2049
+    ],
+    "historical_cost_input": "R78 candidate PP2048 only; not a current-build measurement"
+  },
+  "evidence_sha256": {
+    "result.json": "c763df8d19ee5d29380334ff60e0cb3091601a93bd205d21f1ab0e56df55bbca",
+    "floating-weight-coverage.json": "74ee01ff626cc493c7dda9cefb65c05b369137286e6af5d3b6abeb663a1e6609",
+    "hc-ownership.json": "b2117a9c646ffee3564782fc61732b601c699a6876c6c6285b0847da2d17b8ad",
+    "gdn-design.json": "9d2b9a5aa1bfd5acca6f634caadb7ba5ff7713c354b863f366fbda1fe1f8966c",
+    "historical-costs-and-budgets.json": "e93cd2df12f943628dccdc4e0cfae955820780953c1db171d20fea56b6e3f14c",
+    "source-bindings.json": "d048ec3b58f96f25335d1a0385bdee40bb7586f519c8bb74557116e4fe3ac63b",
+    "compile.json": "eaa599caf1acc05cf956b9da3d666592dc78d4ad5593ead08a0eb5ca8df3265c",
+    "routes.json": "11c5bad48f5d7b1aab08f0e15e3f762ae4997105f77193b162fe65d74eca4510",
+    "routes.c": "bd388a90c38d29603025a62790b41773a1fc6a1ad70d98399c64d2f5bebe7e29",
+    "audit.py": "8d0586714f1830891c82dfebe468ca58a51549b96a6ad0b82c6c29806a848515",
+    "documentation-check-first.json": "18eb233934a148d8d1c8a8a5142fae5c2333a885d688322dff9e100d874d1f02",
+    "documentation-check-final.json": "3c4814f5e30e22c67e582b5b33534a29e5777d2a854958ffefec3dbb8be6b523"
+  },
+  "runtime_source_changed": false,
+  "new_kernel_implemented": false,
+  "GPU_run": false,
+  "GPU_numerical_qualification": false,
+  "current_exhaustive_launch_inventory": false,
+  "DRAM_bandwidth_measured": false,
+  "performance_gain_claim": false,
+  "mtp_prefill_run_started": false,
+  "next_hypotheses": [
+    "GDN eight-token operand delivery with existing F32 recurrence and head mapping",
+    "Materialized HC norm anticipates next injection, preserving three ordered parts and publications"
+  ],
+  "open": [
+    "Current-parent selected-path attribution and generated ISA/register/LDS/spill checks",
+    "HC next-mixer identity, validity and consume-before-overwrite implementation",
+    "GPU complete-output/state, tail/chunk-boundary and numerical comparison",
+    "Whole-operator and original-model PP2048/TG128 performance plus AR guard",
+    "MTP prefill attribution paused behind owner-prioritized donor work"
+  ],
+  "documentation_checks": {
+    "first_all_links_exit": 1,
+    "cause": "Pre-existing historical evidence link absent in this worktree; confirmed present in HEAD text",
+    "changed_links_exit": 0,
+    "new_links_checked": 4,
+    "preexisting_missing_links_count": 102
+  }
+}

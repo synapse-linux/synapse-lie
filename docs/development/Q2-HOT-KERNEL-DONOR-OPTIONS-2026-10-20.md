@@ -1,6 +1,8 @@
+<!-- SPDX-License-Identifier: MIT -->
+
 # Hot-kernel options in Gufo, HipFire and the skill's reference engine
 
-Source-only review, 2026-10-20. No model, GPU, build or benchmark was run for this review. R78 is LIE's candidate trace at physical 2K, PP2048/TG128; its stage sums are profiled kernel durations, not unprofiled throughput. The three other engines' source options are not LIE performance results.
+Source review, 2026-10-20, extended with CPU selector and address checks. No model or GPU workload was run for this review. R78 is LIE's candidate trace at physical 2K, PP2048/TG128; its stage sums are profiled kernel durations, not unprofiled throughput. The other engines' source options are not LIE performance results.
 
 ## Evidence boundaries
 
@@ -140,11 +142,12 @@ Before implementation, settle all of these conditions:
 `fn_gdn_prefill.cu::chain_kernel` prefetches32 steps and selects64/128 value rows.
 The source-backed transfer is staged operand delivery and ownership, not its
 BF16 V/output or numerical recurrence. The local four-token pipeline already
-overlaps loads; a previous full-window draft increased VGPR120->157 and code
-size without a runtime qualification. Compare a specific staging change rather
-than simply unrolling further. Hipfire's WY/WMMA and Q8-state routes change
-arithmetic/state precision and stay separate candidates. Donor key-head
-association and local packed head ordering must be mapped explicitly.
+overlaps loads. Compare a specific staging change rather than simply unrolling
+further; source-level register slots are not compiled VGPR counts. Hipfire's
+WY/WMMA and Q8-state routes change arithmetic/state precision and stay separate
+candidates. Donor key-head association and local packed head ordering must be
+mapped explicitly. The deeper accounting below supersedes a generic
+recommendation to copy the donor's 32-step window.
 
 **Q8 decode geometry is later and separately gated.** REF's half-wave and
 cooperating-waves-along-K forms differ from LIE's tested independent output-row
@@ -173,6 +176,194 @@ the donor's benefit estimate onto the current owned kernel.
 | Q8 register output rows2/4 | R35b/R36 negative across contexts | Do not repeat as a new donor adaptation. |
 | Gufo hipBLASLt F16 and naive double buffering | Negative on its pinned Q4-family experiment | Historical guidance only; neither a current LIE result nor permanent veto. |
 
+### Deeper audit: genuinely floating-point weights and state
+
+The audit includes **F16, BF16 and F32**, separately from Q8. It does not equate
+“nonrouted,” “F16 arithmetic” and “unquantized weights.” In particular, the
+338.042 ms dense F16-compute family above includes Q8-stored weights.
+
+The retained target/shared AR catalog contains **290 F16, 461 F32 and 2 BF16
+tensors**, excluding MTP-only tensors. These are storage counts, not active
+parameters, bytes per token or execution-time shares. The complete grouped
+inventory is retained in `r91-float-path-deep-audit/floating-weight-coverage.json`
+under the evidence directory. Its input catalog hash and original metadata
+hash are recorded; no large model file was read or hashed again.
+
+| Floating-point group | Stored tensors | Actual runtime behavior checked |
+| --- | ---: | --- |
+| HC down/up, including output head | 194 F16 | Native F16 projection, phase-specific up/mix and F32 intermediate/control arithmetic. HC down already has a BK256 specialization. |
+| Attention/FFN HC injection | 96 F16 | `device_model.cpp::Mixer` widens each matrix once to F32. Injection is not an overlooked F16 GEMM. |
+| HC normalization | 97 F32 | Four-stream F32 residual, grouped norm and F16 publication; MoE boundaries can defer norm. |
+| Router/shared gate and SSM alpha/beta | 96 + 72 F32 | Existing `Stack` narrows the stored F32 matrices to F16 once. Actual dispatch uses the resulting device type. This is existing behavior, not a new proposal or proof of losslessness. |
+| SSM decay/time parameters, convolution and norm | 72 + 36 + 36 F32 | F32 gate/convolution/recurrence/norm operations. Recurrent state is also F32, but is runtime state rather than another weight tensor. |
+| QSA/indexer norms and PLE norms/convolution | 48 + 4 F32 | Normalization and preparation leaves, distinct from their quantized projections. |
+| Token embedding and per-layer embedding table | 2 BF16 | Indexed row reads and widening; not a dense read of the entire table per token. |
+
+`DeviceTensor.lie_source_type` retains the original stack type while `type`
+controls execution. Therefore a proposal based only on GGUF F32 metadata can
+target a kernel that is not actually selected. The CPU audit checks the C17
+HC/projection/recurrent selectors; it does not claim that every tensor has
+been separately timed on the current R88 build.
+
+The two BF16 tables also have different producers: token embedding is a GPU
+gather; the large PLE table uses the bounded C17 row reader and prepared row
+cache before GPU consumption. Row readiness, storage waits and GPU kernel
+duration need separate attribution. R78's `EmbedKernel` costs only 0.536 ms;
+that number does not include all PLE row I/O. KV `cache0` does not disable the
+separate model-row cache.
+
+### HC: exact ownership exposes both a possible fusion and a hard guard
+
+At PP2048 the raw up/mix plan uses **three injection parts**, with 256, 256
+and 128 live threads. The scalar route uses ten parts. The CPU fixture invokes
+the real selectors and checks both; an AR ten-part reduction must not be used
+as the prefill design.
+
+The current materialized-norm injection sequence is:
+
+```text
+i = 4 * (part * 256 + thread)
+dot = 0
+for stream = 0..3:
+    accumulate weight * normalized_input in component order x, y, z, w
+reduce each wave with XOR offsets 16, 8, 4, 2, 1
+fold eight wave partials in ascending order
+store this part
+consumer folds three parts in ascending order
+```
+
+The combine/norm producer distributes its ten float4 register chunks
+differently. For a float4 needed by injection thread `j` in stream `s`, the
+producer thread is `(j + 128 * s) % 256`. Exhaustive integer enumeration checks
+all 2,560 float4 vectors: 1,280 are in the same thread and 1,280 cross waves.
+A wave shuffle alone cannot transfer the latter.
+
+One concrete design is to **compute the next mixer's injection partials inside
+the current combine/norm**, while keeping the existing F32/half publications:
+
+1. Consume the current injection before reusing its output storage.
+2. Compute the current residual and norm with the existing instruction and
+   reduction order; publish each already-rounded F32 value to row LDS.
+3. Synchronize, then use the exact injection mapping above for each of the
+   three parts, including zero contributions from inactive tail lanes.
+4. Store all wave partials, synchronize and fold each part in the original
+   order. The next `HcMix` consumes those partials instead of relaunching
+   the injection consumer.
+
+The proposed staging needs 40,960 bytes for the row and 384 bytes for all
+injection wave partials, in addition to producer storage, and two additional
+block barriers. This may reduce occupancy or extend register lifetimes.
+It removes an 80 MiB normalized-input read per eligible 2048-row boundary;
+it retains injection arithmetic and weight reads. Those weights are 160 KiB
+unique per matrix and represent 320 MiB of source-level load payload across
+2048 rows; cache behavior must be measured.
+
+The first candidate would cover only the materialized-norm boundaries.
+R78's materialized injection family totals **20.227 ms across 50 calls**;
+not all 50 calls necessarily have an eligible preceding combine. The deferred
+injection family adds 18.934 ms, but requires a separate extension and is
+**not** part of that first candidate's saving budget. Neither the 39.161 ms
+combined family nor all 305.210 ms of HC is an expected gain.
+
+The C17 integration needs a bound next-mixer identity, row count, residual
+generation and gamma identity, plus a valid-partials state. It must invalidate
+on PLE or steering edits, mismatched scope and cancellation/reuse. A distinct
+partial buffer or proven consume-before-overwrite order is required. The same
+stream orders numerical work; extra host callbacks do not provide a benefit.
+Trace/observation modes keep their existing intermediates or use the fallback.
+No new numerical kernel, readiness flag or default has been implemented.
+
+There is also a tempting but incomplete alternative: defer norm after
+attention as is already done after MoE. The actual C17 guard requires
+`!produce_q8`. `ForwardBody` calls the following FFN `HcMix` with
+`produce_q8=true`, so **this is not an existing toggle**. The device deferred
+wrapper does not publish the required Q8 activation.
+
+A new deferred-Q8 consumer would avoid an 80 MiB F32 norm store per boundary,
+but both consumers must reconstruct normalized values. At source level that
+adds 160 MiB of gamma load payload and 83,886,080 scalar multiplies per
+2048-row boundary; the gamma itself is only 40 KiB and can be cached.
+Furthermore, the deferred code spells `residual * (scale * gamma)` with
+explicit rounded multiplies, while the materialized producer has its own
+F32 rounding anchor. Algebraic equivalence is not an instruction-level
+equivalence proof. This option remains behind the bounded injection design.
+
+The projection-to-HC fusion from Hipfire has another qualification: the
+current combine reads `block_out` for all four streams. Its 20 MiB unique
+operand represents 80 MiB of source-level loads, potentially served by cache.
+Thus “40 MiB eliminated versus 80 MiB added” is a unique-operand lower budget,
+not a DRAM verdict. A separate norm would lose register reuse; an exact fused
+norm needs a valid cross-tile reduction design. Retain the original
+`block_out` observation/steering boundary. No cross-CTA spin barrier is admitted.
+
+### GDN: transfer the pipeline idea, preserve the F32 recurrence
+
+The current selected prefill structure has 48 value heads, 16 key heads,
+dimension 128, two 256-thread blocks per value head and four lanes per state
+row. Each thread retains 32 state scalars; each layer has 3 MiB F32 state.
+It already uses a bank-conflict-aware Q/K LDS layout, two LDS slots and three
+register windows in flight.
+
+The loop executes one initial block barrier and one per four-token window.
+At PP2048 this is **513 barriers per block**, not two barriers per token.
+Generalized delivery windows have this source-level budget:
+
+| Tokens/window | Status | Barriers/block at 2048 | Two-slot LDS bytes | Maximum named operand slots/thread for three windows |
+| ---: | --- | ---: | ---: | ---: |
+| 4 | Current | 513 | 10,400 | 18 |
+| 8 | Design only | 257 | 20,800 | 36 |
+| 16 | Design only | 129 | 41,600 | 72 |
+| 32 | Design only | 65 | 83,200 | 144 |
+
+These slot counts exclude state and loop temporaries; misc loads are active
+only in a subset of threads. They are not compiler VGPR counts or occupancy.
+The current static assertions/load ownership require four-token windows.
+A larger window needs a new cooperative load mapping, not a constant edit.
+Integer tail enumeration covers lengths around each boundary and 2047/2048/2049;
+it does not validate device memory accesses or floating-point outputs.
+
+TensorFold's retained `chain_kernel` uses a 32-step **single** LDS buffer with
+two barriers per window: 128 barriers at 2048 tokens. Its F32-Q/K form needs
+37,120 or 41,216 LDS bytes for 64/128 value rows, not the 83,200 bytes of a
+direct enlargement of LIE's two-slot layout. It uses two lanes per state row,
+64 state scalars per thread, BF16 V/output and a different key-head ordering
+(`head / (value_heads/key_heads)` versus local packed `head % key_heads`).
+
+Its output also dots Q with the updated state. LIE computes the old-state
+dot and a precomputed Q/K correction before updating state. Different lane
+folds, FMA placement and BF16 stores make a wholesale copy a numerical change.
+The first bounded hypothesis is therefore an **eight-token delivery window**,
+keeping the local F32 state, DPP reductions, head mapping, recurrence and
+output formula. Audit generated registers, LDS, spills and waits before
+comparing the complete operator. Do not assume fewer barriers means less time.
+
+R78 separates 83.346 ms in recurrence from 21.907 ms in the GDN epilogue.
+The latter consumes a 48 MiB raw buffer per layer at PP2048 and normalizes
+128 outputs per head before gating/F16 publication. The two recurrence CTAs
+own 64 outputs each, so `__syncthreads` cannot fuse that full norm directly.
+Joining ownership would change threads/state pressure and introduce a
+per-token reduction. Removing the raw buffer's 96 MiB write/read pair is a
+conditional opportunity, not a free saving or part of the first staging test.
+
+### Ranked decision and remaining evidence
+
+| Next design | Why it is worth considering | Required evidence before promotion |
+| --- | --- | --- |
+| GDN eight-token delivery, prefill only | Targets the historical 83.346 ms F32 recurrence without intentionally changing its arithmetic | Compile/ISA resources; complete output and final-state comparison, tails/chunk boundaries; original-model PP2048/TG128 corpus walk and AR guard. |
+| HC norm-to-next-injection, materialized path only | Exact address mapping established; avoids a separate normalized-input read | Next-mixer/state binding, unchanged three-part reduction and rounding; LDS/occupancy; complete chain timing. First-family budget is at most 20.227 ms, not all HC. |
+| HC projection/writeback or deferred-Q8 norm | Donors show the mechanism, but the local norm/observation/Q8 contract differs | Full-chain traffic and a correct reduction/publication design first. No direct import or activation. |
+| BF16 PLE row readiness | Potential host/storage exposure remains outside tiny embedding-kernel time | Reuse retained row-readiness evidence and correlate current waits; no whole-table GPU copy or new KV-cache assumption. |
+| Small F32 norm/activation/cast fusion | Small gains are acceptable if independently positive and no regression | Preserve rounding/observable values; measure complete operator. It follows the larger reached stages. |
+
+The 23 local source bindings and 15 retained donor bindings pass hash checks.
+A small C17 executable checks actual dispatch contracts. The ownership/byte
+calculations and selected R78 costs are reproducible under
+`evidence/q2-ar-prefill-recovery-20261019/r91-float-path-deep-audit/`.
+The portable [validation record](validation/q2-floating-path-deep-audit-2026-10-20.json)
+pins the evidence. This closes the deeper source/design analysis; it does not
+close current-build attribution, GPU numerical qualification or a performance
+experiment. No new speed result, kernel import or precision change is claimed.
+
 ### Delivery checklist
 
 - [x] Verify retained donor reports and relevant deeper source identities.
@@ -180,8 +371,10 @@ the donor's benefit estimate onto the current owned kernel.
 - [x] Separate existing fusions/reuse from residual opportunities.
 - [x] Reconcile prior negative trials and logical intermediate-byte budgets.
 - [x] Record phase-specific constraints and numerical/observability gates.
-- [ ] Complete the residual HC producer/consumer ownership and reduction design;
-  reject it if the full-chain byte/work budget grows.
+- [x] Complete the floating-weight/runtime-type inventory, residual HC ownership
+  and reduction design, and GDN delivery/resource comparison. The viable
+  hypotheses and rejected shortcuts are described above; device qualification
+  remains open.
 - [ ] Bind and re-attribute the selected new hypothesis on the current parent,
   then qualify complete arrays/state and matched whole-model performance.
 

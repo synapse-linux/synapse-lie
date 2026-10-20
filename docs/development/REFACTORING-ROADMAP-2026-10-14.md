@@ -25,8 +25,14 @@ are unchanged.
   prior negatives and conditional intermediate-byte budgets are recorded in
   [the follow-up](Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#follow-up-actual-integration-gaps-before-mtp-prefill-work).
   Source-analysis completion does not close implementation or performance
-  qualification. Next resolve residual HC producer/consumer ownership and
-  reduction order; do not implement a fusion that adds a larger norm reread.
+  qualification. The [deeper floating-path analysis](Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#deeper-audit-genuinely-floating-point-weights-and-state)
+  now resolves HC address/partial ownership and the GDN delivery comparison:
+  three PP injection parts versus ten scalar parts, cross-wave producer mapping,
+  an unsupported deferred-Q8 shortcut, and explicit window/LDS budgets.
+  First hypothesis is bounded GDN eight-token delivery; HC next-injection is a
+  separate candidate. Current-parent attribution, generated-code resources,
+  numerical/state and full-operator performance gates remain open. This is
+  source/design completion only and changes none of phase E's acceptance marks.
 
 # C17 engine and HTTP refactoring roadmap
 

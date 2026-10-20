@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October20 — floating-point paths checked beyond Q8
+
+The [deeper donor audit](development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#deeper-audit-genuinely-floating-point-weights-and-state)
+explicitly covers the target/shared AR catalog's 290 F16, 461 F32 and 2 BF16
+tensors, excluding MTP-only tensors. Storage and runtime types are distinct:
+existing F32 router/alpha-beta stacks become F16; F16 HC injection widens to
+F32. F32 recurrent state and BF16 row gathering are included separately.
+
+CPU checks of the real C17 selectors pass: prefill injection uses three parts,
+scalar uses ten; the deferred-norm route rejects the Q8 consumer after attention.
+Exhaustive HC address enumeration shows half the needed float4 vectors cross
+waves, so a shuffle-only fusion is insufficient. A bounded LDS/next-injection
+design retains exact partial ordering and F32/half publication; its first-path
+historical budget is at most20.227ms, not the whole HC family.
+
+GDN already retains F32 state and overlaps four-token delivery. Its513 barriers
+per block at PP2048 could become257 with an eight-token window, while LDS rises
+10,400->20,800bytes. This is the first ranked staging hypothesis, not a speed
+claim. TensorFold's32-step pipeline uses different buffering, lane ownership,
+BF16 operands/output and recurrence association; it is not a drop-in port.
+The [receipt](development/validation/q2-floating-path-deep-audit-2026-10-20.json)
+records23 local/15 donor source bindings, dispatch checks and logical budgets.
+No runtime source, default, GPU workload or roadmap phase status changed.
+MTP prefill profiling remains paused behind the requested donor analysis.
+
 ## October20 — other-engine fixed-path audit precedes MTP prefill work
 
 The owner prioritizes the existing Gufo/Hipfire/TensorFold/REF analysis over
