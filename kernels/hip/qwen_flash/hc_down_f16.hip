@@ -192,3 +192,23 @@ extern "C" bool lie_hip_qwen_hc_down_bk256_f16(const void* w, const void* input,
                      static_cast<int>(batch), 10240, 10240);
   return hipGetLastError() == hipSuccess;
 }
+
+#if defined(LIE_QWEN_HC_HALF_STAGE_DIAGNOSTIC) && LIE_QWEN_HC_HALF_STAGE_DIAGNOSTIC
+// Same64x32 output tile and two ordered K16 accumulation chains. Half the
+// stage length makes two LDS buffers fit the original~50KiB envelope.
+extern "C" bool lie_hip_qwen_hc_down_half_stage_f16(const void* w,
+    const void* input,float* out,std::size_t batch,std::size_t m,std::size_t k,
+    void* queue) {
+  using namespace lie::qwen_hip::hc_down;
+  if(!w||!input||!out||batch<96||batch>8192||m!=320||k!=10240||
+     reinterpret_cast<std::uintptr_t>(w)%16||
+     reinterpret_cast<std::uintptr_t>(input)%16||
+     reinterpret_cast<std::uintptr_t>(out)%4)return false;
+  hipLaunchKernelGGL((HcDownBk256Kernel<64,32,16,16,128,2>),
+      dim3(5,(batch+31)/32),dim3(256),0,static_cast<hipStream_t>(queue),
+      static_cast<const std::uint16_t*>(w),
+      static_cast<const std::uint16_t*>(input),out,320,10240,
+      static_cast<int>(batch),10240,10240);
+  return hipGetLastError()==hipSuccess;
+}
+#endif

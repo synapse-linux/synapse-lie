@@ -1,0 +1,19 @@
+{
+ "SPDX-License-Identifier":"MIT",
+ "source_pin":"f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+ "ggml_pin":"5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+ "parent_commit":"22dc6d769",
+ "reference":"kernels/hip/qwen_flash/vector.hip::mul_mat_vec_q8_ahead<10>",
+ "candidate":"mul_mat_vec_q8_fixed_k; same q8_ahead_body.inc with compile-time K2560",
+ "shape":{"rows":1,"k":2560,"m":[16384,13312],"prefill":false},
+ "original_formats":["Q8_0 weight34-byte blocks","Q8_1 activation36-byte blocks"],
+ "arithmetic_changed":false,
+ "numerical_result":"103 complete output pairs,19 rejecting controls,76 FP64 witnesses,168 complete timing arrays pass",
+ "timing_latency_delta_percent":{"M16384":0.4505862919256254,"M13312":0.1663608800132943},
+ "runtime_caller":"tools/qualification/q8-fixed-k-gpu.cpp -> lie_hip_qwen_q8_vector_fixed_k",
+ "model_integration":false,
+ "launch_verified_by_trace":false,
+ "default_enabled":false,
+ "compile_guard":"LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC=1; absent from normal device compilation",
+ "qualification_record":"docs/development/validation/q2-q8-fixed-k-2026-10-21.json"
+}

@@ -10,6 +10,12 @@ extern "C" {
 lie_status lie_hip_qwen_matrix_open(void *stream,const lie_matrix_runtime_options *,lie_matrix_runtime **,lie_error *);
 bool lie_hip_qwen_hc_down_bk256_f16(const void *weights,const void *input,float *out,
     size_t rows,size_t m,size_t k,void *stream);
+/* Diagnostic matched HC prefill pipeline: same original F16 operands and
+ * two K16 chains, BK128/two LDS buffers versus BK256/one buffer. */
+#if defined(LIE_QWEN_HC_HALF_STAGE_DIAGNOSTIC) && LIE_QWEN_HC_HALF_STAGE_DIAGNOSTIC
+bool lie_hip_qwen_hc_down_half_stage_f16(const void *,const void *,float *,
+    size_t batch,size_t m,size_t k,void *stream);
+#endif
 #ifdef __cplusplus
 }
 #endif

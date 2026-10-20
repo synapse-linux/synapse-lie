@@ -1,5 +1,31 @@
 # DS4 / synapse-lie coordination
 
+## October21 — R109/R111 synthetic geometry and R113 delivery released
+
+R109 plan `8514ece87bce8ff77689e0eb3bef9e6d7db8fb0090fffb9b7e9ea45816baf1a2`
+completes the Q8 fixed-K fixture and independent review. Strong
+`8aefb40cbf71cd7032b8001ad17403a5a9181d2ccd59e5669079d133b3b33346`;
+release `cd277b47710cf7e19fe08fe94a057cae34839d548ccfa82da5bf68ee9e3c2455`.
+R111 plan `40f693fd0ded225c63ce62bbad34790474845757b3f2d84674184a0498b0ac09`
+completes the F16 HC half-stage fixture and independent review. Strong
+`596d69e5fef5fea7bc30875ec48f810533978612bc5561e99200280d257d6f4f`;
+release `b702a6359b3ac52061921fe47073bd653ec54b14dd91f2e16be72afc9ef8b026`.
+Each verifies20 artifact hashes, including the raw archive retained remotely
+and replayed completely with a GPU-masked CPU reviewer. Both component timing
+results are negative; neither authorizes model admission of the candidate.
+
+R113 plan `3c2ae2b9c69c30b226be2ba500843a0e034b052445e5087810865c5458ee9301`
+completes two normal-product8K walks plus a separate default launch trace,
+review and40 verified artifact hashes. Strong
+`8017fbf7fb62ca9b136ab2eb0df2645a5345b1064c8deca5d22c1fd8dd027c0c`;
+release `56e90c183d1dba480c83163baa12ee161ecfc8cc54b0b7c877779383300900cb`.
+All external keepers verify two empty owned PID/group scans, KFD empty,
+unchanged model metadata and exact release registry tails. No owned workload,
+FD, waiter, reservation or future grant remains. Standing original-FD/GLM-off
+waivers apply, with live registry/KFD/model/memory/100C guards and owned bounded
+retirement. No held-five-FD claim, remote build/install/tuning, model mutation,
+benchmark/Harbor modification or foreign cleanup.
+
 ## October21 — R106 synthetic SSM and R107 delivery fully released
 
 R105 plan `f9700d2e5547d649df2e83deeae6588bb0fb5fc2fbe746a4f67828938bf695d3`

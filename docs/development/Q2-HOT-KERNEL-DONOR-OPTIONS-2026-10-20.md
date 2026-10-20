@@ -7,6 +7,13 @@ Source review, 2026-10-20, extended with CPU selector and address checks. No mod
 ## Evidence boundaries
 
 Later implementation evidence is separate from this source review. The
+[Q8 fixed-K and HC half-stage comparisons](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DENSE-GEOMETRY.md)
+retain exact arithmetic but regress complete component timings despite lower
+static register counts. They remain excluded from production. The Q8 trial
+changes compile-time K knowledge, not cooperating waves along K; the HC trial
+changes staging at matched output geometry, not HC projection/writeback fusion.
+Those distinct untested algorithms remain separate proposals.
+The
 [lossless planar SSM experiment](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PLANAR.md)
 adapts aligned code/scale delivery to the reached original-Q8 shape without
 changing arithmetic. R106 is numerically exact but2.455% slower for the complete

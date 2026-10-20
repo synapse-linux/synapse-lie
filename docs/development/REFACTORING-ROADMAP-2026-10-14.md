@@ -64,6 +64,12 @@ are unchanged.
   native/qualified-HC default through8K. This closes that experiment, not the
   larger projection or ordinary-AR optimization item.
   [Negative result and delivery tables](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PLANAR.md).
+  R109 closes constant-K singleton Q8: exact outputs, latency+0.451%/+0.166%.
+  R111 closes half-K-stage/two-buffer HC: exact outputs, latency+8.726%.
+  Both remain excluded from normal compilation. R113 verifies96 unchanged
+  device functions and canonical8K corpus-walk delivery. Fewer static registers
+  did not yield speed; these negatives do not close the larger work item.
+  [Detailed comparisons](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DENSE-GEOMETRY.md).
   [Implementation and benchmark report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md).
 
 # C17 engine and HTTP refactoring roadmap

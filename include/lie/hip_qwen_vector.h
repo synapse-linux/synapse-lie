@@ -28,6 +28,12 @@ int lie_hip_qwen_q8_vector_row_waves(const void *weights,const void *input,
  * row-wave diagnostic, but a single original row wave per block. */
 int lie_hip_qwen_q8_vector_lookahead(const void *weights,const void *input,
     float *output,const lie_qwen_dense_request *,uint32_t steps,void *stream);
+/* Diagnostic specialization of the selected depth10 AR leaf: constant K2560,
+ * unchanged original Q8_0/Q8_1 bits and scalar accumulation/reduction order. */
+#if defined(LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC) && LIE_QWEN_Q8_FIXED_K_DIAGNOSTIC
+int lie_hip_qwen_q8_vector_fixed_k(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,void *stream);
+#endif
 /* Diagnostic8-row group, same borrowed spans/status. shared=false is its
  * geometry-matched global-input control; shared=true stages exact input bits. */
 int lie_hip_qwen_q8_vector_shared_input(const void *weights,const void *input,

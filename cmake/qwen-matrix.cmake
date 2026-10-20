@@ -181,3 +181,5 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   third_party/gufo/qwen-hc-next-inject.json third_party/gufo/qwen-gdn-window8.json)
 
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/f16_projection_body.inc)
+
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/q8_ahead_body.inc)

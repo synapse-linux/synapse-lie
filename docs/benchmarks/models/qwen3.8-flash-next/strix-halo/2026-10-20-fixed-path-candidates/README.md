@@ -8,6 +8,11 @@ The same temporary exact checkpoint and benchmark accounting as R88 are used;
 checkpoint capture/restore is reported separately from owner PP/TG time.
 No MTP or task-quality result is implied.
 
+The subsequent [Q8 fixed-K and F16 HC staging qualification](DENSE-GEOMETRY.md)
+preserves exact full outputs but regresses component latency. Both variants are
+excluded from normal production compilation. R113 retains the selected defaults
+and verifies the final product with the same corpus-walk protocol through8K.
+
 The later [lossless planar SSM trial and final-build guard](SSM-PLANAR.md)
 retain the native SSM path: exact output, but+2.455% synthetic operator latency.
 The rejected kernel is absent from normal production compilation. R107's

@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — Q8 fixed-K and HC staging negatives retained; defaults verified
+
+Two separate hypotheses have completed synthetic GPU qualification and CPU
+replay of the full saved encoded-operand/output archives. R109's constant-K
+Q8 leaf reduces VGPR68->59 but regresses0.451%/0.166% latency on the two reached
+shapes. R111's half-K-stage/two-buffer F16 HC leaf reduces VGPR138->98 but
+regresses8.726%. All103/60 full array pairs,76/216 FP64 witnesses and19/18
+rejecting controls pass. The recorded static improvements imply no speed gain.
+Neither variant is connected to the model or compiled into the normal product.
+
+The shared Q8 numerical body is extracted once;95 vector functions and the
+original HC function remain byte-identical. Existing C17 policy passes normally
+and under ASan/UBSan; the first zero-test filter is retained as unqualified.
+R113's delivery-end PP2048/TG128/C1/cache0/no-MTP corpus walk through8K passes
+review,40 hashes and exact saved IDs. Current2K1638.180PP/28.072TG and
+8K1495.947PP/28.067TG are single delivery observations, not a new gain claim.
+The separate trace retains the qualified HC default/GDN4 and excludes the
+negative variants. Core archive bytes are unchanged. All three external
+release checks pass; no owned GPU job remains.
+
+[Full component timings, tables, provenance and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DENSE-GEOMETRY.md).
+The larger projection, HC/GDN ownership, readiness and ordinary-AR work remain
+open. MTP prefill stays paused; existing A–F phase statuses are unchanged.
+
 ## October21 — planar SSM qualified and excluded; native delivery verified
 
 R106 qualifies the lossless original-Q8 code/scale mirror for the complete
