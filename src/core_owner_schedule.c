@@ -40,7 +40,10 @@ static void reactive_owner_slots(lie_core *w, lie_host_cpu_probe *host,
     pthread_mutex_lock(&w->gate);
     for (size_t i=0;i<LIE_CORE_JOBS;++i) if (w->jobs[i]) {
         ++*present;
-        if (w->jobs[i]->sequence) candidates|=UINT32_C(1)<<i;
+        /* Cancellation needs no inference slot. Retire it even when all
+         * active sequences wait for I/O or consumer credit. */
+        if (w->jobs[i]->sequence || atomic_load(&w->jobs[i]->cancel))
+            candidates|=UINT32_C(1)<<i;
         else {
             queued|=UINT32_C(1)<<i;
             if (w->jobs[i]->trace_id<oldest_id) {

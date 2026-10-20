@@ -61,17 +61,13 @@ lie_owner_transition lie_core_owner_restore_cache(lie_core *w, lie_job *j,
   if (w->store && !j->ssd_checked && !j->fed) {
     if (j->ssd_ticket)
       return OWNER_WAIT;
-    size_t key_bytes;
-    const char *key = lie_core_cache_lookup_text(j, &key_bytes);
-    j->ssd_ticket =
-        j->text_lookup
-            ? lie_store_read_text_scoped_key(
-                  w->store, key, key_bytes, j->prefill.chunk_tokens,
-                  j->request.cache.flags, j->cache_scope)
-            : lie_store_read_scoped_key(
-                  w->store, j->prompt, lie_core_cache_steering_restore_limit(j),
-                  j->prefill.chunk_tokens, j->request.cache.flags,
-                  j->cache_scope);
+    /* Select the longest exact physical prefix, including shorter valid
+     * checkpoints when a longer text match crosses a BPE boundary. */
+    j->ssd_ticket = lie_store_read_scoped_key_aligned(
+        w->store, j->prompt, lie_core_cache_steering_restore_limit(j),
+        j->prefill.chunk_tokens,
+        w->options.cache_policy.enabled ? 1 : j->prefill.chunk_tokens,
+        j->request.cache.flags, j->cache_scope);
     if (j->ssd_ticket)
       return OWNER_PROGRESS;
     lie_store_info store;

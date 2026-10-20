@@ -178,6 +178,40 @@ static void capacity_and_stale(bool stale) {
     }
     lie_job_release(a);stop(c);
 }
+static void queued_cancel_while_full(lie_schedule_mode mode,unsigned slots) {
+    fprintf(stderr,"queued cancellation with held I/O: %s, %u active slots\n",
+            mode==LIE_SCHEDULE_SWEEP?"sweep":"fair",slots);
+    preparation_fixture_reset(slots,false);atomic_store(&now_ns,100);
+    lie_core_options o={.model_path=":fixture:",.context=128,.chunk=4,.max_active=slots};
+    lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
+    assert(lie_core_set_schedule_mode(c,mode,NULL)==LIE_OK);
+    lie_job *a=submit(c,1);submitted(1);
+    lie_job *b=slots==2?submit(c,2):NULL;if(b)submitted(2);
+    /* All numerical slots are waiting on independent reads. A live FIFO
+     * head must not hide cancellation of later, unstarted requests. */
+    lie_job *head=submit(c,3);
+    lie_job *cancelled=submit(c,4);
+    lie_job *released=submit(c,5);
+    lie_job_cancel(cancelled);lie_job_release(released);
+    lie_job_info i=retired(cancelled,LIE_FINISH_CANCEL);
+    assert(!i.prefill_calls&&!i.output_tokens);
+    for(unsigned n=0;n<3000&&info(c).queued!=1;++n)tick();
+    lie_core_info ci=info(c);
+    assert(ci.active==slots&&ci.queued==1&&ci.cancelled_requests==2);
+    assert(fake_calls_snapshot().create==slots&&!fake_calls_snapshot().prefill);
+    assert(preparation_fixture_outstanding()==slots);
+    for(unsigned n=0;n<20;++n)tick();
+    unsigned polls=preparation_fixture_polls();
+    for(unsigned n=0;n<20;++n)tick();
+    assert(preparation_fixture_polls()==polls); /* Sleep after retirement. */
+    lie_job_release(cancelled);
+    preparation_fixture_complete(1,false);retired(a,LIE_FINISH_LENGTH);
+    submitted(3); /* The surviving FIFO head still progresses normally. */
+    preparation_fixture_complete(3,false);retired(head,LIE_FINISH_LENGTH);
+    if(b){preparation_fixture_complete(2,false);retired(b,LIE_FINISH_LENGTH);lie_job_release(b);}
+    assert(fake_calls_snapshot().create==slots+1);
+    lie_job_release(a);lie_job_release(head);stop(c);
+}
 static void shutdown_checkpoint(void) {
     lie_core *c=start_config(2,false,true);
     assert(lie_core_set_prefill_chunk(c,2,NULL)==LIE_OK);
@@ -321,6 +355,10 @@ static void lookahead_steering(void) {
     lie_job_release(a);stop(c);assert(!unlink(bank));
 }
 int main(void) {
+    queued_cancel_while_full(LIE_SCHEDULE_SWEEP,1);
+    queued_cancel_while_full(LIE_SCHEDULE_FAIR,1);
+    queued_cancel_while_full(LIE_SCHEDULE_SWEEP,2);
+    queued_cancel_while_full(LIE_SCHEDULE_FAIR,2);
     overlap(LIE_SCHEDULE_FAIR);overlap(LIE_SCHEDULE_SWEEP);four_rows();
     chunks();cancel_and_drain(false);cancel_and_drain(true);
     capacity_and_stale(false);capacity_and_stale(true);shutdown_checkpoint();

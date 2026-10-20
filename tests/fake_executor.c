@@ -330,6 +330,15 @@ lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_template *t, in
 }
 lie_status lie_model_tokenize(lie_model *m, const char *s, size_t n, int32_t *out, size_t cap, size_t *needed, lie_error *e) {
     owner(m);bool merged=atomic_load(&merge_tokenizer)&&n>=5&&s[0]=='a'&&s[1]=='b';
+    if(atomic_load(&merge_tokenizer)&&n>=2&&s[0]=='x'){
+        size_t count=0;
+        for(size_t i=0;i<n;++count){
+            bool pair=i+1<n&&s[i]=='\n'&&s[i+1]=='\n';
+            if(count<cap)out[count]=pair?501:128+(unsigned char)s[i];
+            i+=pair?2:1;
+        }
+        *needed=count;return count>cap?LIE_BUFFER_SMALL:LIE_OK;
+    }
     if(atomic_load(&control_tokenizer)){
         size_t count=0;for(size_t i=0;i<n;++count){
             if(i==0&&n>=8&&merged){if(count<cap)out[count]=500;i=2;continue;}
@@ -376,6 +385,7 @@ lie_status lie_model_token_text(lie_model *m, int32_t token, char *out, size_t c
         memset(out,token==1003?1:token==1001?'A':token==1002?'B':'Z',256); return LIE_OK;
     }
     if(token==500&&atomic_load(&merge_tokenizer)){*required=2;if(capacity<2)return LIE_BUFFER_SMALL;memcpy(out,"ab",2);return LIE_OK;}
+    if(token==501&&atomic_load(&merge_tokenizer)){*required=2;if(capacity<2)return LIE_BUFFER_SMALL;memcpy(out,"\n\n",2);return LIE_OK;}
     if(token>=8&&token<1000){*required=1;if(!capacity)return LIE_BUFFER_SMALL;out[0]='x';return LIE_OK;}
     assert(token>=0 && token<8); *required=strlen(pieces[token]);
     if (*required>capacity) return error(e,LIE_BUFFER_SMALL,"fixture_piece_bound");

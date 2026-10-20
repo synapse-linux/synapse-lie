@@ -228,8 +228,6 @@ lie_status lie_core_resident_acquire(lie_core *, lie_job *, lie_sequence **,
 lie_status lie_core_resident_retain(lie_core *, lie_job *, lie_sequence **,
                                    lie_job_finish, lie_error *);
 lie_status lie_core_resident_close(lie_core *, lie_error *);
-bool lie_core_rebase_prompt(lie_core *, lie_job *, const int32_t *, size_t,
-                            const lie_cache_metadata *);
 lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
                                        lie_sequence *sequence,
                                        lie_vision_prompt **vision,

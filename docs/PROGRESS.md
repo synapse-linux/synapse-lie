@@ -2,6 +2,27 @@
 
 # Development progress
 
+## Shared cache identity and cancellation repair — October 20, 2026
+
+Cache lookup no longer replaces canonical prompt IDs with another tokenization
+of equal text. RAM, SSD and resident sessions select exact physical prefixes;
+SSD lookup can retain a shorter compatible checkpoint without changing chunk
+geometry. Scope, control-token separation and steering boundaries remain checked.
+Cancelled queued rows retire even with all active slots occupied and a live
+FIFO head in front of them. These shared C17 paths serve HIP and CUDA clients;
+existing deployed binaries require rebuilding to receive the fix.
+
+The changes restore the invariants from first-party commits `0a76f798c96d`
+and `71be0681cd56`, adapted to current resident-session and steering contracts.
+The focused 13-test suite passes in normal and ASan/UBSan/LSan configurations
+on the isolated develop port. [Validation](development/validation/terminal-core-cache-cancel-2026-10-20.json)
+records actual commands and exit codes. Tests cover canonical BPE/newline IDs,
+control/literal collisions, shorter exact prefixes, RAM/SSD/resident reuse,
+vision semantics, scheduled steering, full-slot cancellation and reasoning.
+CPU fixtures do not establish model quality or Terminal Bench success.
+Numerical kernels and executor ABI are unchanged. The separate `.158` Harbor
+verifier timeout has not been attributed to these defects or modified here.
+
 ## Native CUDA admission compatibility — October 19, 2026
 
 The CUDA Qwen executor now supplies the additive kernel-plan snapshot required
