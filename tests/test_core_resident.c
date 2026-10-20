@@ -104,9 +104,14 @@ static void text_boundary(void) {
    * merges 'ab', so exact token matching cannot reuse the old physical IDs. */
   char text[260];text[0]='a';text[1]='b';memset(text+2,'Z',256);text[258]='!';
   r.text=text;r.text_bytes=259;fake_tokenizer_merge(true);j=NULL;
-  assert(!lie_core_submit(c,&r,&j));lie_job_info b=consume(j,true);lie_job_release(j);
-  assert(b.live_cached_tokens==3&&b.prefill_tokens==1&&b.prompt_tokens==4);
-  assert(fake_calls_snapshot().create==1);stop(c,false);fake_tokenizer_merge(false);
+  assert(!lie_core_submit(c,&r,&j));lie_job_info b=consume(j,true);
+  int32_t ids[260];size_t count=0;
+  assert(lie_job_prompt_tokens(j,ids,260,&count)==LIE_OK&&count==258);
+  assert(ids[0]==500&&ids[257]==128+'!');
+  for(size_t i=1;i<257;++i)assert(ids[i]==128+'Z');
+  lie_job_release(j);
+  assert(!b.live_cached_tokens&&b.prefill_tokens==258&&b.prompt_tokens==258);
+  assert(fake_calls_snapshot().create==2);stop(c,false);fake_tokenizer_merge(false);
 }
 static void request_controls(void) {
   lie_core *c=start(1,false);int32_t a[]={0,10};

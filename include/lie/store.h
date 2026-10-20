@@ -52,6 +52,10 @@ uint64_t lie_store_read(lie_store *,const int32_t *,size_t,uint32_t chunk);
 /* Copies the semantic/steering scope along with the token key. NULL is the
  * unsteered text scope. The I/O worker never invokes a provider or owns pixels. */
 uint64_t lie_store_read_scoped_key(lie_store *,const int32_t *,size_t,uint32_t,uint32_t,const unsigned char scope[32]);
+/* Model prefill chunk and eligible prefix alignment are separate: progressive
+ * checkpoints may end between chunks. The legacy query uses chunk alignment. */
+uint64_t lie_store_read_scoped_key_aligned(lie_store *,const int32_t *,size_t,
+    uint32_t chunk,uint32_t prefix_alignment,uint32_t flags,const unsigned char scope[32]);
 uint64_t lie_store_read_key(lie_store *,const int32_t *,size_t,uint32_t chunk,uint32_t flags);
 bool lie_store_can_write(lie_store *,uint64_t retained_bytes);
 bool lie_store_write(lie_store *,lie_state *);
@@ -61,8 +65,8 @@ bool lie_store_write_ex(lie_store *,lie_state *,const lie_cache_metadata *);
  * If both records cannot fit, the I/O worker counts a skipped write; no error,
  * no prompt eviction and no new staging allocation. Admission is not durability. */
 bool lie_store_write_prompt(lie_store *,lie_state *,const lie_cache_metadata *,size_t prompt_tokens,uint32_t prompt_flags);
-/* Text matching keeps the payload's exact token history. The owner must rebuild
- * and validate the suffix before restoring. All copied inputs are bounded. */
+/* Text matching returns a candidate only. The owner must verify its exact
+ * physical prefix without rewriting prepared tokens. Copied inputs are bounded. */
 uint64_t lie_store_read_text(lie_store *,const char *,size_t,uint32_t chunk);
 uint64_t lie_store_read_text_key(lie_store *,const char *,size_t,uint32_t chunk,uint32_t key_flags);
 /* Copies the complete scope at admission, before selecting any text candidate.

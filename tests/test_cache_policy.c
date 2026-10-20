@@ -53,10 +53,8 @@ static void assert_prompt(lie_job *job,const int32_t *expected,size_t count){
     assert(needed==count&&!memcmp(tokens,expected,count*sizeof(*expected)));
 }
 static void text_prefix_physical_control(void){
-    /* Identical rendered bytes need not be identical physical model input.
-     * OFF controls must compare token IDs, not only text or usage counters. */
+    /* A byte-prefix candidate must never change the prepared physical input. */
     static const int32_t cold[]={500,227,228,248};
-    static const int32_t retained[]={225,226,227,228,248};
     fake_tokenizer_merge(true);
     for(unsigned mode=0;mode<3;++mode){
         lie_core_options o;lie_core_options_init(&o);
@@ -72,20 +70,59 @@ static void text_prefix_physical_control(void){
             lie_job *job=NULL;assert(!lie_core_submit(core,&request,&job));drain(job);
             if(index){
                 lie_job_info info;lie_job_snapshot(job,&info);
-                bool reused=mode==2;
-                assert_prompt(job,reused?retained:cold,reused?5:4);
-                assert(info.prompt_tokens==(reused?5u:4u));
-                assert(info.cached_tokens==(reused?4u:0u));
-                assert(info.prefill_tokens==(reused?1u:4u)&&!info.ssd_cached_tokens);
+                assert_prompt(job,cold,4);
+                assert(info.prompt_tokens==4&&info.cached_tokens==0);
+                assert(info.prefill_tokens==4&&!info.ssd_cached_tokens);
                 printf("Physical prompt control (NOT-INFERENCE): %s, tokens=",
                     mode==0?"retention OFF":mode==1?"RAM ON/text-prefix OFF":"RAM ON/text-prefix ON");
-                const int32_t *ids=reused?retained:cold;size_t count=reused?5:4;
+                const int32_t *ids=cold;size_t count=4;
                 for(size_t i=0;i<count;++i)printf("%s%d",i?",":"",(int)ids[i]);
-                printf(", cached=%u\n",reused?4u:0u);
+                printf(", cached=0\n");
             }
             lie_job_release(job);
         }
         lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
+    }
+    fake_tokenizer_merge(false);
+}
+static void newline_boundary_controls(void){
+    /* R10 shape: the old prompt ends in LF and the next prompt adds another
+     * LF. A longer byte-prefix checkpoint is invalid; reuse a shorter exact
+     * physical checkpoint without changing the canonical merged token. */
+    static const int32_t canonical[]={248,249,250,501,241};
+    fake_tokenizer_merge(true);
+    for(unsigned disk=0;disk<2;++disk){
+        char cwd[2048],base[2200],path[2300]={0};
+        if(disk){assert(getcwd(cwd,sizeof(cwd)));snprintf(base,sizeof(base),"%s/newline-cache-XXXXXX",cwd);
+            assert(mkdtemp(base));snprintf(path,sizeof(path),"%s/store",base);}
+        lie_core_options o;lie_core_options_init(&o);
+        o.model_path=":fixture:";o.context=128;o.chunk=4;
+        o.prefix_cache_bytes=disk?0:1024u*1024u;
+        o.cache_policy=(lie_cache_policy){.enabled=true,.text_prefix=true,.min_tokens=1,
+            .cold_max_tokens=8,.boundary_trim_tokens=1};
+        if(disk)o.ssd=(lie_store_options){path,1024u*1024u,1024u*1024u};
+        lie_core *core=lie_core_create(&o);assert(core);wait_core(core,LIE_READY);
+        for(unsigned step=0;step<3;++step){
+            lie_core_request request;lie_core_request_init(&request);
+            request.kind=LIE_INPUT_TEXT;request.text=step?"xyz\n\nq":"xyz\n";
+            request.text_bytes=strlen(request.text);request.max_tokens=1;
+            lie_job *job=NULL;assert(!lie_core_submit(core,&request,&job));drain(job);
+            if(step){
+                assert_prompt(job,canonical,5);
+                lie_job_info info;lie_job_snapshot(job,&info);
+                unsigned reused=step==1?3:5;
+                if(info.cached_tokens!=reused||info.prefill_tokens!=5-reused)
+                    fprintf(stderr,"newline disk=%u step=%u cached=%u pp=%u expected=%u\n",
+                            disk,step,info.cached_tokens,info.prefill_tokens,reused);
+                assert(info.cached_tokens==reused&&info.prefill_tokens==5-reused);
+                assert(info.ssd_cached_tokens==(disk?reused:0));
+            }
+            lie_job_release(job);
+            if(disk){lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
+                core=lie_core_create(&o);assert(core);wait_core(core,LIE_READY);}
+        }
+        lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
+        if(disk){clean(path);assert(!rmdir(base));}
     }
     fake_tokenizer_merge(false);
 }
@@ -118,11 +155,12 @@ static void literal_prefix_controls(void){
             if(step){
                 int32_t expected[16];size_t n=0;
                 if(mode==2){expected[n++]=600;for(size_t i=5;i<strlen(text);++i)expected[n++]=128+(unsigned char)text[i];}
-                else if(mode==4){expected[n++]=225;expected[n++]=226;expected[n++]=600;expected[n++]=248;}
+                else if(mode==3){expected[n++]=500;expected[n++]=227;expected[n++]=228;expected[n++]=248;}
+                else if(mode==4){expected[n++]=500;expected[n++]=600;expected[n++]=248;}
                 else for(size_t i=0;i<strlen(text);++i)expected[n++]=128+(unsigned char)text[i];
                 assert_prompt(job,expected,n);
                 lie_job_info info;lie_job_snapshot(job,&info);
-                const unsigned reused=mode==0?4:mode==3?1:mode==4?3:0;
+                const unsigned reused=mode==0?4:0;
                 if(info.cached_tokens!=reused||info.ssd_cached_tokens!=(disk?reused:0))
                     fprintf(stderr,"literal cache disk=%u mode=%u: cached=%u ssd=%u expected=%u prompt=%u pp=%u\n",
                         disk,mode,info.cached_tokens,info.ssd_cached_tokens,reused,info.prompt_tokens,info.prefill_tokens);
@@ -137,7 +175,7 @@ static void literal_prefix_controls(void){
         if(disk){clean(path);assert(!rmdir(base));}
     }
     fake_tokenizer_controls(false);fake_tokenizer_merge(false);
-    puts("Literal suffix, bidirectional control mismatch and partial BPE RAM/SSD rebasing PASS (NOT-INFERENCE)");
+    puts("Literal suffix, control mismatch and BPE identity across RAM/SSD PASS (NOT-INFERENCE)");
 }
 static void checkpoint_policy(void){
     lie_cache_policy p;lie_cache_policy_init(&p);
@@ -273,7 +311,7 @@ int main(void){
     assert(lie_model_close(&m,&error)==LIE_OK);
 
     if(LIE_DS4_CACHE_POLICY){
-        text_prefix_physical_control();literal_prefix_controls();
+        text_prefix_physical_control();newline_boundary_controls();literal_prefix_controls();
         lie_core_options o;lie_core_options_init(&o);o.model_path=":fixture:";o.context=128;o.chunk=4;
         o.cache_policy=(lie_cache_policy){.enabled=true,.capture_finish=true,.min_tokens=4,.cold_max_tokens=8,
             .continued_interval_tokens=4,.boundary_align_tokens=4};
@@ -303,8 +341,8 @@ int main(void){
         assert(r.state&&lie_state_description(r.state)->token_count==4&&r.metadata.reason==LIE_CACHE_SHUTDOWN);
         lie_store_result_release(store,&r);lie_store_close(&store);clean(path);
         assert(lie_model_close(&m,&error)==LIE_OK);
-        /* A byte-prefix hit survives a different BPE boundary and retokenizes
-         * only the suffix, first in RAM and then after an SSD restart. */
+        /* Different BPE IDs refuse the old text candidate. The newly captured
+         * canonical prompt is reusable after an SSD restart/context growth. */
         fake_tokenizer_merge(true);o.cache_policy=(lie_cache_policy){.enabled=true,.text_prefix=true,.min_tokens=4,.cold_max_tokens=4};
         for(unsigned process=0;process<2;++process){
             o.context=process?256:128; /* Smaller saved context admitted into a larger one. */
@@ -315,11 +353,12 @@ int main(void){
                 request.cache=(lie_cache_metadata){.flags=LIE_CACHE_TOOL_MAP,.trailer=trailer,.trailer_bytes=sizeof(trailer)};
                 job=NULL;assert(!lie_core_submit(core,&request,&job));drain(job);
                 lie_job_info ji;lie_job_snapshot(job,&ji);
-                if(request_index){assert(ji.cached_tokens==(process?5u:4u)&&ji.prefill_tokens==(process?0u:1u)&&ji.prompt_tokens==5);
-                    const int32_t physical[]={225,226,227,228,248};assert_prompt(job,physical,5);
-                    assert(ji.ssd_cached_tokens==(process?5u:0u));
+                if(request_index){assert(ji.cached_tokens==(process?4u:0u)&&ji.prefill_tokens==(process?0u:4u)&&ji.prompt_tokens==4);
+                    const int32_t physical[]={500,227,228,248};assert_prompt(job,physical,4);
+                    assert(ji.ssd_cached_tokens==(process?4u:0u));
                     lie_cache_metadata got={0};assert(lie_job_cache_metadata(job,&got));
-                    assert(got.flags==LIE_CACHE_TOOL_MAP&&got.trailer_bytes==sizeof(trailer)&&!memcmp(got.trailer,trailer,sizeof(trailer)));
+                    if(process)assert(got.flags==LIE_CACHE_TOOL_MAP&&got.trailer_bytes==sizeof(trailer)&&!memcmp(got.trailer,trailer,sizeof(trailer)));
+                    else assert(!got.flags&&!got.text_bytes&&!got.trailer_bytes);
                     lie_cache_metadata_clear(&got);
                 }
                 lie_job_release(job);

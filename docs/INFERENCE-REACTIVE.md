@@ -763,3 +763,11 @@ improvement. One device owner remains. The process reports 1–52 OS threads ove
 load/run/retirement, including runtime helpers; that range is not the number of
 inference workers. The [GPU receipt](development/validation/vision-mtp-gpu-2026-10-03.json)
 retains the raw events, CPU-fixture consumer check and original failed verifier.
+
+## Queued cancellation under full capacity — October 20, 2026
+
+The shared owner includes cancelled queued jobs in its runnable set even when
+all device slots wait for I/O or consumer credit. Cancellation needs no new
+sequence. CPU fixtures cover SWEEP/FAIR, one/two active slots, blocked active
+work and a live queued FIFO head before the cancelled rows. This is lifecycle
+correctness, not a GPU throughput claim.

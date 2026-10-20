@@ -397,9 +397,10 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   vision gates also pass with the copied Q8 projector and exact output IDs.
 - Shared RAM KV cache, enabled by default with a 4 GiB retention budget.
   Optional KV checkpoint persistence uses `--kv-disk-dir` and explicit budgets.
-  Text-prefix reuse preserves saved token boundaries in both RAM and SSD.
-  [SSD text-restart checks](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
-  cover original-weight AR/MTP histories longer than fresh tokenization.
+  RAM, SSD and resident sessions reuse only exact physical token prefixes;
+  cache selection never rewrites the prepared prompt. See the shared
+  [cache policy](docs/reference/CACHE-DS4-POLICY.md) for historical qualification
+  and the current canonical-token invariant.
 - Fresh Spark builds select the qualified DS4 GDN decode and small-row HC
   writeback paths; prefill retains its separately selected implementation.
   Explicit CMake diagnostic overrides are preserved. See SP16/SP17 in

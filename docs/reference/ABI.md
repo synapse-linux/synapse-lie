@@ -1,5 +1,18 @@
 # Experimental transitional execution ABI 6
 
+## Cache identity and queued cancellation — October 20, 2026
+
+Prepared physical prompt IDs remain immutable during RAM, SSD and resident
+cache selection. Equal text with different token IDs is a miss; a shorter
+exact prefix remains reusable. Scope, key-kind, model geometry and scheduled
+steering boundaries still apply. `lie_store_read_scoped_key_aligned` separates
+lookup alignment from executor chunk geometry; existing store entry points
+preserve their previous alignment default. Executor ABI is unchanged.
+
+A cancelled queued job is runnable without a device sequence, even when every
+active slot is occupied. It retires through the normal cancellation path and
+does not create a sequence or bypass live-job FIFO admission.
+
 The optional `LIE_C17_QWEN_TOKENIZER` composition preserves this executor ABI.
 `lie/qwen_tokenizer.h` owns copied GGUF vocabulary/merges and stop/control/raw
 byte views until tokenizer close. Encoding uses the shared C17 ranked BPE;

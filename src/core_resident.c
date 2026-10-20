@@ -60,41 +60,33 @@ lie_status lie_core_resident_acquire(lie_core *w, lie_job *j,
         ((s->flags ^ j->request.cache.flags) & 6u)) continue;
     bool exact = s->count <= j->tokens &&
                  !memcmp(s->tokens, j->prompt, s->count * sizeof(*s->tokens));
-    size_t key_bytes = 0;
-    const char *key = lie_core_cache_lookup_text(j, &key_bytes);
-    bool text = j->text_lookup && s->text_bytes && s->text_bytes <= key_bytes &&
-                !memcmp(s->text, key, s->text_bytes);
-    if ((exact || text) &&
+    /* Text equality cannot substitute for physical token identity. Rank
+     * only compatible slots, so a longer text-only match cannot hide one. */
+    if (exact &&
         (best == SIZE_MAX || s->count > w->resident[best].count)) best = i;
   }
   if (best != SIZE_MAX) {
     lie_resident_slot *s = &w->resident[best];
-    bool exact = s->count <= j->tokens &&
-                 !memcmp(s->tokens, j->prompt, s->count * sizeof(*s->tokens));
-    lie_cache_metadata m = {.text=s->text, .text_bytes=s->text_bytes,
-                            .flags=s->flags};
-    if (exact || lie_core_rebase_prompt(w, j, s->tokens, s->count, &m)) {
-      lie_status rc = lie_sequence_live_begin(s->sequence, s->tokens, s->count,
-                                              error);
-      if (rc != LIE_OK) {
-        lie_error close_error = {0};
-        if (close_slot(w, s, &close_error) != LIE_OK) {
-          lie_core_append_lifecycle_error(error, &close_error, "resident close",
-                                          "resident_close_failed");
-          return LIE_BACKEND_FAILED;
-        }
-        return rc;
+    lie_status rc = lie_sequence_live_begin(s->sequence, s->tokens, s->count,
+                                            error);
+    if (rc != LIE_OK) {
+      lie_error close_error = {0};
+      if (close_slot(w, s, &close_error) != LIE_OK) {
+        lie_core_append_lifecycle_error(error, &close_error, "resident close",
+                                        "resident_close_failed");
+        return LIE_BACKEND_FAILED;
       }
-      *out = s->sequence;
-      j->fed = j->position = (uint32_t)s->count;
-      j->info.cached_tokens = j->info.live_cached_tokens = (unsigned)s->count;
-      j->cache_checked = j->ssd_checked = true;
-      free(s->tokens); free(s->text); memset(s, 0, sizeof(*s));
-      pthread_mutex_lock(&w->gate);
-      lie_throughput_cache(&w->throughput, j->fed);
-      pthread_mutex_unlock(&w->gate);
-      return LIE_OK;
+      return rc;
     }
+    *out = s->sequence;
+    j->fed = j->position = (uint32_t)s->count;
+    j->info.cached_tokens = j->info.live_cached_tokens = (unsigned)s->count;
+    j->cache_checked = j->ssd_checked = true;
+    free(s->tokens); free(s->text); memset(s, 0, sizeof(*s));
+    pthread_mutex_lock(&w->gate);
+    lie_throughput_cache(&w->throughput, j->fed);
+    pthread_mutex_unlock(&w->gate);
+    return LIE_OK;
   }
   /* max_active is the TOTAL device session reservation, including idle slots.
    * Creating a cold sequence never temporarily allocates an extra GPU slot. */
