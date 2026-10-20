@@ -18,9 +18,15 @@ are unchanged.
   remains incomplete.
 - [ ] Measure the prompt MTP KV-only catch-up called after trunk prefill;
   separate its extra work from first-use row residency and order effects.
-- [ ] Resume the pinned Gufo/Hipfire/TensorFold Q8/F16/BF16/F32 family audit,
-  including actual caller/phase/shape and existing qualified or negative paths.
-  No new candidate/default promotion is implied by source consolidation.
+  **Paused by owner priority:** complete the other-engine/fixed-path analysis
+  first. No new MTP diagnostic plan, stage or GPU run has started.
+- [x] Complete the pinned Gufo/Hipfire/TensorFold and retained REF
+  Q8/F16/BF16/F32 source audit: actual callers/shapes/dtypes, existing fusions,
+  prior negatives and conditional intermediate-byte budgets are recorded in
+  [the follow-up](Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#follow-up-actual-integration-gaps-before-mtp-prefill-work).
+  Source-analysis completion does not close implementation or performance
+  qualification. Next resolve residual HC producer/consumer ownership and
+  reduction order; do not implement a fusion that adds a larger norm reread.
 
 # C17 engine and HTTP refactoring roadmap
 

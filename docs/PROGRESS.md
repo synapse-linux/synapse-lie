@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October20 — other-engine fixed-path audit precedes MTP prefill work
+
+The owner prioritizes the existing Gufo/Hipfire/TensorFold/REF analysis over
+new MTP prefill diagnostics. No new GPU window, staging or model access occurred.
+The [follow-up](development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#follow-up-actual-integration-gaps-before-mtp-prefill-work)
+verifies39 retained dossier artifacts,15 deeper source files and15 local files,
+and recomputes historical R78 stage/symbol aggregates. Existing Q8/F16 WMMA
+token reuse, shared gate/up, HC up+mix/deferred norm and GDN state residency
+are present and must not be proposed as missing imports.
+
+The residual HC output/injection boundaries need a complete ownership and
+reduction design: removing20MiB `block_out` can add an80MiB residual reread
+if norm is split out. Steering/observation consumers and exact FP32 association
+also survive. GDN32-step delivery and REF K-cooperation remain source-backed
+axes with different arithmetic/eligibility constraints, not qualified variants.
+Prior negative SSM/weight-copy/output-row tests remain retained. No algorithm,
+precision or default changes, new speed result or roadmap phase closure.
+[Validation](development/validation/q2-fixed-path-donor-audit-2026-10-20.json).
+
 
 ## October20 — pending runtime source committed and cache contracts verified
 
