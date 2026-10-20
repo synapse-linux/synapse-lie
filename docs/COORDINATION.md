@@ -1,6 +1,26 @@
 # DS4 / synapse-lie coordination
 
 
+## October20 — fixed-path experiments closed; native-default R101 released
+
+`lie-q2-native-default-20261020-r101` completes the final unprofiled8K AR sanity
+walk and separate8K/TG1 default launch trace. Independent review and all32
+artifact hashes pass. Experimental HC-next/GDN-window8 launches are absent.
+Strong closure SHA256 `33f5614e4f29d970197d00d989e1fe85b5de8c6fa6d34eaff420e087c8f95644`;
+release SHA256 `814bed5fa2125a8c6a1734b70573ba44006867e222560a7a5882da789a38f1b3`.
+The external keeper confirms two empty owned-process/group scans, empty KFD,
+unchanged model metadata and matching release registry tail. No owned GPU job,
+waiter, reservation or future grant remains.
+
+The user's standing GLM-off and original-five-FD exceptions were retained;
+fresh registry/KFD/boot/model-stat/memory/thermal checks and bounded owned
+retirement/external verification remained required. Earlier numerical,
+launch-attribution and performance windows, including valid negative results
+and the safely released R96 failure, are pinned in the
+[validation record](development/validation/q2-fixed-path-implementations-2026-10-20.json).
+No foreign process, model asset, service or driver setting was modified.
+
+
 ## October20 — R88 shared-core AR/MTP256K fully released
 
 `lie-q2-core-checkpoint-256k-20261020-r1`, plan

@@ -2,6 +2,8 @@
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 #include "lie/hip_qwen_recurrent.h"
 #include "recurrent.hpp"
+#include <cstdlib>
+#include <cstring>
 using namespace lie::qwen_hip::recurrent;
 namespace {
 static dim3 grid(const lie_qwen_recurrent_step &s) { return dim3(s.grid.x, s.grid.y, s.grid.z); }
@@ -81,10 +83,22 @@ extern "C" bool lie_hip_qwen_gdn_restore(float *state, lie_qwen_rollback_rows sn
 extern "C" bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *b, uint32_t rows, uint32_t kh,
                                  uint32_t vh, uint32_t dim, uint32_t kernel, bool row_split,
                                  bool convolved, void *queue) {
+    // Diagnostic comparison only. The C17 plan owns eligibility/fallback;
+    // the qualified default stays at four tokens until performance admission.
+    static const uint32_t window = [] {
+        const char *requested = std::getenv("LIE_QWEN_GDN_WINDOW8");
+        return requested && std::strcmp(requested, "1") == 0 ? 8u : 4u;
+    }();
+    return lie_hip_qwen_gdn_window(b, rows, kh, vh, dim, kernel, row_split,
+                                    convolved, window, queue);
+}
+extern "C" bool lie_hip_qwen_gdn_window(const lie_qwen_gdn_bindings *b, uint32_t rows,
+    uint32_t kh, uint32_t vh, uint32_t dim, uint32_t kernel, bool row_split,
+    bool convolved, uint32_t window, void *queue) {
     lie_qwen_recurrent_plan p{};
-    if (!b || !lie_qwen_gdn_plan(rows, kh, vh, dim, kernel, row_split, convolved,
+    if (!b || !lie_qwen_gdn_delivery_plan(rows, kh, vh, dim, kernel, row_split, convolved,
                                  b->state_snapshots.rows[0] != nullptr,
-                                 b->conv_snapshots.rows[0] != nullptr, &p))
+                                 b->conv_snapshots.rows[0] != nullptr, window, &p))
         return false;
     if ((!convolved && !b->conv_w) || !lie_qwen_gdn_bindings_valid(b, rows, p.channels, vh))
         return false;
@@ -131,8 +145,13 @@ extern "C" bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *b, uint32_t rows, 
                                vh);
             break;
         case LIE_QWEN_RECURRENT_ROW_SPLIT:
-            hipLaunchKernelGGL(GdnRowSplitKernel, grid(s), dim3(s.grid.threads), 0, stream,
-                               b->conv_scratch, b->qn, b->kn, b->state, b->raw, rows, kh, vh);
+            if (p.delivery_window == 8) {
+                hipLaunchKernelGGL((GdnRowSplitKernel<8>), grid(s), dim3(s.grid.threads), 0,
+                    stream, b->conv_scratch, b->qn, b->kn, b->state, b->raw, rows, kh, vh);
+            } else {
+                hipLaunchKernelGGL((GdnRowSplitKernel<4>), grid(s), dim3(s.grid.threads), 0,
+                    stream, b->conv_scratch, b->qn, b->kn, b->state, b->raw, rows, kh, vh);
+            }
             break;
         case LIE_QWEN_RECURRENT_PREP:
             hipLaunchKernelGGL(GdnPrepKernel<false>, grid(s), dim3(s.grid.threads), 0, stream,

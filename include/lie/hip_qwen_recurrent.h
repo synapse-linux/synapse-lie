@@ -20,6 +20,10 @@ bool lie_hip_qwen_gdn_restore(float *state, lie_qwen_rollback_rows snapshots, ui
 bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *bindings, uint32_t rows, uint32_t k_heads,
                       uint32_t v_heads, uint32_t dim, uint32_t kernel, bool row_split,
                       bool convolved, void *stream);
+/* Same bindings/sequence, explicit diagnostic delivery selection (4 or 8). */
+bool lie_hip_qwen_gdn_window(const lie_qwen_gdn_bindings *bindings, uint32_t rows,
+    uint32_t k_heads, uint32_t v_heads, uint32_t dim, uint32_t kernel,
+    bool row_split, bool convolved, uint32_t window, void *stream);
 bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
                             uint32_t max_tokens, uint32_t active,
                             const lie_qwen_gdn_batch_parameters *parameters, void *stream);

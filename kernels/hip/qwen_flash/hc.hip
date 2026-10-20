@@ -147,6 +147,28 @@ extern "C" bool lie_hip_qwen_hc_combine_f32_half(float* res,
       gamma, xn, norm_half_buffer, n_tokens, hidden, streams, eps, stream_handle);
 }
 
+extern "C" bool lie_hip_qwen_hc_combine_next_inject(float* res,
+    const float* block_out, const float* inject, const float* gamma, float* xn,
+    void* norm_half, const float* next_weights, float* next_inject,
+    uint32_t rows, uint32_t hidden, uint32_t streams, uint32_t parts,
+    float eps, void* stream_handle) {
+  const lie_qwen_hc_shape shape{rows,hidden,streams,parts,0,0,0,false};
+  lie_qwen_hc_plan p{};
+  if (!lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_NEXT_INJECT,&shape,&p) ||
+      !res || !block_out || !inject || !gamma || !xn || !norm_half ||
+      !next_weights || !next_inject) return false;
+  if ((reinterpret_cast<uintptr_t>(res) | reinterpret_cast<uintptr_t>(block_out) |
+       reinterpret_cast<uintptr_t>(gamma) | reinterpret_cast<uintptr_t>(xn) |
+       reinterpret_cast<uintptr_t>(next_weights)) % 16 ||
+      (reinterpret_cast<uintptr_t>(inject) | reinterpret_cast<uintptr_t>(next_inject) |
+       reinterpret_cast<uintptr_t>(norm_half)) % 4) return false;
+  hipLaunchKernelGGL(lie::qwen_hip::hc::HcCombineNextInjectKernel,
+      dim3(p.grid_x,p.grid_y),dim3(p.threads),0,static_cast<hipStream_t>(stream_handle),
+      res,block_out,inject,parts,gamma,xn,static_cast<__half*>(norm_half),hidden,eps,
+      next_weights,next_inject);
+  return true;
+}
+
 extern "C" bool lie_hip_qwen_hc_combine_f32_half_native(float* res,
     const float* block_out, const float* inject, uint32_t inject_parts,
     const float* gamma, float* xn, void* norm_half_buffer, uint32_t n_tokens,

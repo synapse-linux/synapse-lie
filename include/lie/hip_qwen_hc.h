@@ -33,6 +33,14 @@ bool lie_hip_qwen_hc_combine_f32_half(float* res, const float* block_out, const 
                       uint32_t hidden, uint32_t streams, float eps,
                       void* stream_handle);
 /* Retained native entry for internal matched qualification. */
+/* Materialized prefill only, hidden2560/streams4/three parts. Retains F32/half
+ * publications and emits the NEXT mixer's ordered partials. next_inject may
+ * equal inject when their shapes match; next_w never aliases either output.
+ * Callers must bind mixer identity/generation before skipping its old consumer. */
+bool lie_hip_qwen_hc_combine_next_inject(float* res, const float* block_out,
+    const float* inject, const float* gamma, float* xn, void* norm_half,
+    const float* next_weights, float* next_inject, uint32_t rows,
+    uint32_t hidden, uint32_t streams, uint32_t parts, float eps, void* stream);
 bool lie_hip_qwen_hc_combine_f32_half_native(float* res,
                       const float* block_out, const float* inject,
                       uint32_t inject_parts, const float* gamma, float* xn,

@@ -124,6 +124,7 @@ bool lie_qwen_gdn_plan(uint32_t rows, uint32_t kh, uint32_t vh, uint32_t dim, ui
             return false;
     }
     if (row_split && !state_snapshots) {
+        p.delivery_window = 4;
         /* kn keeps its original allocation, now used for two alpha/beta values
          * per value head. Refuse a binding that would overrun that span. */
         if ((uint64_t)2 * vh > (uint64_t)kh * dim)
@@ -137,6 +138,20 @@ bool lie_qwen_gdn_plan(uint32_t rows, uint32_t kh, uint32_t vh, uint32_t dim, ui
         return false;
     if (!step(&p, LIE_QWEN_RECURRENT_EPILOGUE, ((uint64_t)rows * vh + 7) / 8, 1, 1, 256))
         return false;
+    *out = p;
+    return true;
+}
+bool lie_qwen_gdn_delivery_plan(uint32_t rows, uint32_t kh, uint32_t vh,
+        uint32_t dim, uint32_t kernel, bool row_split, bool convolved,
+        bool state_snapshots, bool conv_snapshots, uint32_t requested,
+        lie_qwen_recurrent_plan *out) {
+    lie_qwen_recurrent_plan p;
+    if (!out || (requested != 4 && requested != 8) ||
+        !lie_qwen_gdn_plan(rows, kh, vh, dim, kernel, row_split, convolved,
+            state_snapshots, conv_snapshots, &p))
+        return false;
+    if (p.delivery_window && rows >= 16 && !conv_snapshots)
+        p.delivery_window = requested;
     *out = p;
     return true;
 }

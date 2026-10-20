@@ -41,6 +41,22 @@ bool lie_qwen_hc_norm_publish(lie_qwen_hc_norm_state *state,
     const float *residual,const float *gamma,float *scales,uint32_t rows);
 bool lie_qwen_hc_norm_matches(const lie_qwen_hc_norm_state *state,
     const float *residual,const float *gamma,uint32_t rows);
+/* Single-use, stack-scoped handoff between an ordinary materialized combine
+ * and its immediately following mixer on the same ordered GPU stream. No
+ * session cache, allocation ownership, synchronization or state ABI change. */
+typedef struct {
+    const float *residual, *gamma, *normalized, *weights;
+    float *partials;
+    uint32_t rows;
+} lie_qwen_hc_inject_ticket;
+void lie_qwen_hc_inject_clear(lie_qwen_hc_inject_ticket *ticket);
+bool lie_qwen_hc_inject_publish(lie_qwen_hc_inject_ticket *ticket,
+    const float *residual,const float *gamma,const float *normalized,
+    const float *weights,float *partials,uint32_t rows);
+/* Consumes on success AND mismatch; a failed identity never survives a call. */
+bool lie_qwen_hc_inject_take(lie_qwen_hc_inject_ticket *ticket,
+    const float *residual,const float *gamma,const float *normalized,
+    const float *weights,float *partials,uint32_t rows,bool eligible);
 /* Existing combine phase transition and F32-plus-half eligibility. Matrix-row
  * policy and immutable model capacities are supplied by the current caller. */
 bool lie_qwen_hc_combine_begin(lie_qwen_hc_state *state,bool wide_mixer,

@@ -84,6 +84,7 @@ typedef struct {
     uint32_t step_count, channels, history;
     size_t elements, history_elements;
     bool batch;
+    uint32_t delivery_window; /* 0 outside row-split; otherwise 4 or 8 tokens. */
 } lie_qwen_recurrent_plan;
 /* Existing fixed128-wide GDN and PLE launch sequencing only. Invalid extents,
  * incomplete snapshot capacity or unsupported shapes leave out unchanged.
@@ -96,6 +97,13 @@ bool lie_qwen_ple_inject_plan(size_t count, lie_qwen_recurrent_plan *out);
 bool lie_qwen_gdn_plan(uint32_t rows, uint32_t k_heads, uint32_t v_heads, uint32_t dim,
                        uint32_t kernel, bool row_split, bool convolved, bool state_snapshots,
                        bool conv_snapshots, lie_qwen_recurrent_plan *out);
+/* Diagnostic delivery override. Eight-token staging is prefill-row-split only;
+ * scalar/speculative/snapshot routes retain the original four-token fallback.
+ * Invalid window values fail without changing out. No arithmetic policy change. */
+bool lie_qwen_gdn_delivery_plan(uint32_t rows, uint32_t k_heads, uint32_t v_heads,
+    uint32_t dim, uint32_t kernel, bool row_split, bool convolved,
+    bool state_snapshots, bool conv_snapshots, uint32_t requested_window,
+    lie_qwen_recurrent_plan *out);
 bool lie_qwen_gdn_batch_plan(uint32_t count, uint32_t max_tokens, uint32_t k_heads,
                              uint32_t v_heads, lie_qwen_recurrent_plan *out);
 bool lie_qwen_gdn_restore_plan(uint32_t keep, uint32_t k_heads, uint32_t v_heads,

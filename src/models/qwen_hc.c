@@ -121,6 +121,11 @@ bool lie_qwen_hc_plan_make(lie_qwen_hc_operation op,const lie_qwen_hc_shape *s,l
     p.route=op==LIE_QWEN_HC_COMBINE_F32?LIE_QWEN_HC_COMBINE_F32_VEC4:LIE_QWEN_HC_COMBINE_F16_VEC4;
   else p.grid_y=s->streams;
   break;
+ case LIE_QWEN_HC_COMBINE_NEXT_INJECT:
+  if(s->decode||s->rows<16||s->rows>8192||s->hidden!=2560||
+     s->streams!=4||s->inject_parts!=3)return false;
+  p.inject_parts=3;
+  break;
  case LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE:
   if(s->decode||s->rows>8192)return false;
   /* Same numerical envelope and 256-thread mapping as the native producer. */

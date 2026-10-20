@@ -7,6 +7,7 @@
 #include "reductions.hpp"
 #include "q8_layout.hpp"
 #include <hip/hip_runtime.h>
+#include <type_traits>
 namespace lie::qwen_hip::recurrent {
 using RollbackRows=lie_qwen_rollback_rows;
 using GdnBatchItem=lie_qwen_gdn_batch_item;
@@ -213,8 +214,8 @@ __device__ __forceinline__ void GdnRowReduce(float& u, float& p) {
 /// caches), so every step paid a DRAM latency; the block now stages four
 /// tokens at a time through LDS and keeps three such windows of loads in
 /// flight, one window ahead of the one being committed.
-constexpr int kGdnWindow = 4;
 constexpr int kGdnWindowsAhead = 3;
+template<int kW>
 __launch_bounds__(256) __global__
     void GdnRowSplitKernel(const float* conv_out, const float* scales,
                            const float* ab, float* state, float* raw,
@@ -226,9 +227,10 @@ __launch_bounds__(256) __global__
   constexpr int kLanesPerRow = d / kKeysPerLane;
   constexpr int kRowsPerWave = 32 / kLanesPerRow;
   constexpr int kRowsPerBlock = kRowsPerWave * 8;
-  constexpr int kW = kGdnWindow;
-  static_assert(kW * (d / 4) * 2 == 256, "one q or k float4 per thread");
-  static_assert(kW * kRowsPerBlock == 256, "one v element per thread");
+  static_assert(kW == 4 || kW == 8, "qualified delivery geometries only");
+  constexpr int kLoads = kW / 4;
+  static_assert(kW * (d / 4) * 2 == 256 * kLoads, "whole Q/K load slots");
+  static_assert(kW * kRowsPerBlock == 256 * kLoads, "whole V load slots");
   static_assert(kW * 5 <= 256, "scales and decays per window");
   const int h = blockIdx.y;
   const int tid = threadIdx.x;
@@ -255,11 +257,8 @@ __launch_bounds__(256) __global__
     s[i] = state4[vec0 + i];
   }
 
-  // Window loads: thread tid takes q (tid < 128) or k float4 (tid / 32 of
-  // token (tid / 32) % kW ... laid out so a token's 128 floats are 32
-  // consecutive threads), one v element and, for tid < 5 kW, one scale.
-  const int qk_which = tid >> 7;      // 0: q, 1: k
-  const int qk_tok = (tid >> 5) & 3;  // token in the window
+  const int qk_which = tid >> 7;
+  const int qk_tok = (tid >> 5) & 3;
   const int qk_vec = tid & 31;
   const int v_tok = tid >> 6;
   const int v_row = tid & 63;
@@ -272,36 +271,64 @@ __launch_bounds__(256) __global__
   const float* m_src =
       m_idx < 3 ? scales + kh * 3 + m_idx : ab + h * 2 + (m_idx - 3);
   const std::size_t m_stride = m_idx < 3 ? k_heads * 3 : v_heads * 2;
-
-  // Three windows of loads in flight, as named registers (a ring array
-  // lands in scratch).
-  struct Window {
-    float4 qk;
-    float v;
-    float m;
-  };
+  struct FourWindow { float4 qk; float v, m; };
+  // Named fragments avoid addressable local arrays in the eight-token ring.
+  struct EightWindow { float4 qk0, qk1; float v0, v1, m; };
+  using Window = std::conditional_t<kW == 4, FourWindow, EightWindow>;
   Window r0;
   Window r1;
   Window r2;
   const auto load_window = [&](int w, Window& r) {
     const int last = static_cast<int>(n_tokens) - 1;
-    const int t_qk = min((w * kW) + qk_tok, last);
-    const int t_v = min((w * kW) + v_tok, last);
-    r.qk = *reinterpret_cast<const float4*>(
-        qk_src + static_cast<std::size_t>(t_qk) * channels);
-    r.v = v_src[static_cast<std::size_t>(t_v) * channels];
+    if constexpr (kW == 4) {
+      // Keep the qualified delivery expression/hoisting for the control.
+      const int t_qk = min((w * kW) + qk_tok, last);
+      const int t_v = min((w * kW) + v_tok, last);
+      r.qk = *reinterpret_cast<const float4*>(
+          qk_src + static_cast<std::size_t>(t_qk) * channels);
+      r.v = v_src[static_cast<std::size_t>(t_v) * channels];
+    } else {
+#pragma unroll
+      for (int j = 0; j < kLoads; ++j) {
+        const int slot = tid + j * 256;
+        const int which = slot / (kW * (d / 4));
+        const int qt = (slot / (d / 4)) % kW;
+        const int qv = slot % (d / 4);
+        const int vt = slot / kRowsPerBlock;
+        const int vr = slot % kRowsPerBlock;
+        const int tq = min(w * kW + qt, last);
+        const int tv = min(w * kW + vt, last);
+        const float* qsrc = conv_out + (which == 0 ? kh : k_heads + kh) * d;
+        const float4 qk = *reinterpret_cast<const float4*>(
+            qsrc + static_cast<std::size_t>(tq) * channels + qv * 4);
+        const float v = conv_out[static_cast<std::size_t>(tv) * channels +
+            2 * k_heads * d + h * d + blockIdx.x * kRowsPerBlock + vr];
+        if (j == 0) { r.qk0 = qk; r.v0 = v; }
+        else { r.qk1 = qk; r.v1 = v; }
+      }
+    }
     if (tid < 5 * kW) {
       const int t_m = min((w * kW) + m_tok, last);
       r.m = m_src[static_cast<std::size_t>(t_m) * m_stride];
     }
   };
-  // A token's 32 float4 are stored [i][segment] so the four segments of
-  // a row's lanes read adjacent 16-byte chunks (row-major, they were 128
-  // bytes apart: a four-way bank conflict on every fragment).
   const int qk_slot = ((qk_vec % kVec) * kLanesPerRow) + (qk_vec / kVec);
   const auto commit_window = [&](const Window& r, int lds) {
-    s_qk[lds][qk_which][qk_tok][qk_slot] = r.qk;
-    s_v[lds][v_tok][v_row] = r.v;
+    if constexpr (kW == 4) {
+      s_qk[lds][qk_which][qk_tok][qk_slot] = r.qk;
+      s_v[lds][v_tok][v_row] = r.v;
+    } else {
+#pragma unroll
+      for (int j = 0; j < kLoads; ++j) {
+        const int slot = tid + j * 256;
+        const int which = slot / (kW * (d / 4));
+        const int qt = (slot / (d / 4)) % kW;
+        const int qv = slot % (d / 4);
+        const int qslot = (qv % kVec) * kLanesPerRow + qv / kVec;
+        s_qk[lds][which][qt][qslot] = j == 0 ? r.qk0 : r.qk1;
+        s_v[lds][slot / kRowsPerBlock][slot % kRowsPerBlock] = j == 0 ? r.v0 : r.v1;
+      }
+    }
     if (tid < 5 * kW) {
       s_misc[lds][m_tok][m_idx] = r.m;
     }

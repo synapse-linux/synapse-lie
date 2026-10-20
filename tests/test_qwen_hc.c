@@ -66,6 +66,26 @@ int main(void) {
         CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE,&s,&p));
         CHECK(!memcmp(&p,&original,sizeof(p)));
     }
+    for(unsigned n=16;n<=2049;n=n==16?17:n==17?2048:2049) {
+        s=(lie_qwen_hc_shape){n,2560,4,3,0,0,0,false};
+        CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_NEXT_INJECT,&s,&p));
+        CHECK(p.inject_parts==3&&p.grid_x==n&&p.threads==256);
+        if(n==2049)break;
+    }
+    for(unsigned bad=0;bad<8;++bad) {
+        s=(lie_qwen_hc_shape){2048,2560,4,3,0,0,0,false};
+        if(bad==0)s.rows=0;
+        if(bad==1)s.rows=15;
+        if(bad==2)s.rows=8193;
+        if(bad==3)s.hidden=1280;
+        if(bad==4)s.streams=3;
+        if(bad==5)s.inject_parts=0;
+        if(bad==6)s.inject_parts=10;
+        if(bad==7)s.decode=true;
+        memset(&p,0xa5,sizeof(p));original=p;
+        CHECK(!lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_NEXT_INJECT,&s,&p));
+        CHECK(!memcmp(&p,&original,sizeof(p)));
+    }
     /* Automatic prefill selection never expands to decode, tails or large batches. */
     const uint32_t auto_rows[]={16,1024,2047,2048,2049,4096,8192,8193};
     for(size_t i=0;i<sizeof(auto_rows)/sizeof(*auto_rows);++i)
@@ -121,5 +141,26 @@ int main(void) {
     h.moe_f32_pending=true;h.shared_half_ready=true;
     CHECK(lie_qwen_hc_take_f32(&h)&&!lie_qwen_hc_take_f32(&h)&&h.shared_half_ready);
     CHECK(lie_qwen_hc_take_shared_half(&h)&&!lie_qwen_hc_take_shared_half(&h));
+    lie_qwen_hc_inject_ticket ticket={0};
+    for(unsigned mismatch=0;mismatch<7;++mismatch) {
+        CHECK(lie_qwen_hc_inject_publish(&ticket,a,a+1,a+2,a+3,a,2048));
+        CHECK(lie_qwen_hc_inject_take(&ticket,mismatch==1?a+1:a,
+            mismatch==2?a:a+1,mismatch==3?a:a+2,mismatch==4?a:a+3,
+            mismatch==5?a+1:a,2048,mismatch!=6)==(mismatch==0));
+        CHECK(ticket.rows==0&&!ticket.residual&&!ticket.partials);
+        CHECK(!lie_qwen_hc_inject_take(&ticket,a,a+1,a+2,a+3,a,2048,true));
+    }
+    for(unsigned invalid=0;invalid<7;++invalid) {
+        CHECK(lie_qwen_hc_inject_publish(&ticket,a,a+1,a+2,a+3,a,2048));
+        CHECK(!lie_qwen_hc_inject_publish(&ticket,invalid==0?NULL:a,
+            invalid==1?NULL:a+1,invalid==2?NULL:a+2,invalid==3?NULL:a+3,
+            invalid==4?NULL:a,invalid==5?2047:invalid==6?2049:2048));
+        CHECK(!ticket.rows&&!ticket.residual);
+    }
+    CHECK(!lie_qwen_hc_inject_publish(NULL,a,a+1,a+2,a+3,a,2048));
+    CHECK(!lie_qwen_hc_inject_take(NULL,a,a+1,a+2,a+3,a,2048,true));
+    CHECK(lie_qwen_hc_inject_publish(&ticket,a,a+1,a+2,a+3,a,2048));
+    CHECK(!lie_qwen_hc_inject_take(&ticket,a,a+1,a+2,a+3,a,2049,true));
+    CHECK(!ticket.rows);
     puts("Qwen HC launch and state contract passed");return 0;
 }

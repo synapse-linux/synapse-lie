@@ -225,7 +225,7 @@ The current materialized-norm injection sequence is:
 i = 4 * (part * 256 + thread)
 dot = 0
 for stream = 0..3:
-    accumulate weight * normalized_input in component order x, y, z, w
+    accumulate weight * normalized_input in the retained compiled FMA order
 reduce each wave with XOR offsets 16, 8, 4, 2, 1
 fold eight wave partials in ascending order
 store this part
@@ -381,3 +381,78 @@ experiment. No new speed result, kernel import or precision change is claimed.
 This is the source-analysis subtask, not a replacement refactoring roadmap or
 a declaration that implementation/performance work is complete. Resume the MTP
 prefill diagnostic after this owner-prioritized fixed-path work.
+
+## Implementation follow-up: operand delivery and adjacent HC handoff
+
+The source review above is historical. The subsequent implementation keeps
+storage formats and the model algorithm unchanged. No donor kernel was copied.
+Both hypotheses have C17 admission and explicit HIP qualification entries.
+
+**GDN window8:** named operand slots preserve the original four-lane F32
+recurrence and head mapping. The control kernel keeps the parent's1150-instruction
+sequence,120VGPR,10,400B LDS and zero scratch/spills. Window8 uses141VGPR,
+20,800B LDS and zero scratch/spills; block barriers at PP2048 fall513->257.
+The first array-based staging draft spilled112B and was rejected before its
+GPU qualification. Complete device comparisons cover32 boundary/tail cases,
+two continuations and256 full-array pairs. The independent CPU replay applies
+256 single-bit negative controls; the device fixture records64 of its own
+checker controls.
+The synthetic latency median changes2.13562->2.10723ms (-1.33%).
+
+The original-model R94 comparison uses the unchanged shared-core
+`synapse-lie-bench --suite corpus-walk-core`, PP2048/TG128/C1,
+physical2K/4K/6K/8K, context capacity262273/YaRN2, cache0 and a temporary exact
+checkpoint. Seven saved-reference/warm/ABBA walks produce identical output IDs.
+PP changes -0.042%/-0.108%/+0.118%/-0.039% by frontier. This is neutral;
+window4 remains the default. Fewer barriers did not establish a model speedup.
+
+**HC combine/next injection:** a stack-scoped, single-use C17 ticket binds
+residual, gamma, normalized input, next weights, partial output and row count.
+It is consumed on either match or mismatch; no persistent session cache or
+extra synchronization is introduced. The engine's old ABI wrappers, deferred
+MoE route, observation/steering boundary and decode/MTP paths remain in place.
+The candidate applies only to the materialized2048-row hidden2560/streams4/
+three-part prefill chain. It retains residual, F32 norm and F16 publication.
+
+The generated parent does **not** accumulate all four outputs in source
+`x,y,z,w` order under fast-math. Outputs0..2 seed stream0.y then stream0.x;
+output3 uses indices `[7,3,11,15,5,1,9,13,6,2,10,14,4,0,8,12]`, with
+`index=4*stream+component`. Explicit RN multiply/FMA operations preserve those
+compiled graphs. Two failed component attempts are retained: the first
+accidentally specialized runtime hidden/part arguments; the second fixed
+normalization but exposed a one-ULP injection difference. Neither was promoted.
+The corrected R93c run passes104 full-array pairs and104 negative controls,
+including in-place two-step continuation. Complete-chain median is
+2.199145->1.738376ms (-20.95% latency), a synthetic component result only.
+The fused kernel uses73VGPR/41,472B LDS with no scratch/spill.
+
+The compiled product's ISA audit finds both new entries and passes the skill's
+extraction invariants. The source-composition check reconstructs both provider
+files exactly from the pinned source and tracked edit recipe. Four host
+contracts pass normally and under ASan/UBSan; the CPU accounting reviewer
+accepts saved valid records and rejects six independent corruptions.
+The R97 original-model traces verify36 GDN-window8 launches and, separately,
+48 fused HC launches with separate materialized injection launches50->2.
+All34 trace artifacts and external release checks pass. These are launch
+attribution results, not profiled throughput gains. The HC unprofiled ABBA
+comparison remains the gate for a default change; its result is recorded below.
+
+The subsequent general-default experiment is **not admitted**: R98b has a6K
+outlier and R99 reproduces a -2.31% PP change there, despite +0.91%/+0.92%/
++1.16% at2K/4K/8K. All outputs remain identical. All35 device text sections
+match R96 exactly, so a changed instruction stream is excluded; the cause of
+the later-prefix slowdown is still unproven. The proposed final admission is
+restricted by a C17 contract to the **initial full2048-token chunk**; later
+prefixes use the native path. Its final qualification is recorded in the
+[benchmark report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md).
+No all-context HC promotion or decoded-token speedup is claimed.
+
+R100 confirms that initial-only fusion does not eliminate later-frontier
+phase-time regressions. That extra selector was withdrawn. **Neither HC fusion
+nor GDN window8 is automatically selected in the delivered build.** R101
+verifies native defaults with an unprofiled8K walk and actual launch counts.
+Both numerical implementations remain internal opt-in diagnostic variants;
+performance admission stays open pending current-stage/host-wait attribution.
+The actual2112-byte parent injection function in the fixture is byte-identical
+to the function in the qualified product, so the oracle is bound to the real
+compiled parent rather than inferred only from source or a synthetic checksum.

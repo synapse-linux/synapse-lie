@@ -1,5 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+
+## October20 — fixed-path numerical experiments delivered; defaults preserved
+
+The [implementation and complete tables](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md)
+cover GDN window8 and materialized HC norm/next-injection fusion. LIE C17 owns
+launch admission and the single-use borrowed-buffer handoff; one shared HIP
+body preserves the original norm, and a tracked source recipe connects the
+same engine used by bench/server. Complete GPU arrays/state, tails, in-place
+continuation and real selected-launch checks pass. The actual parent injection
+instruction bytes match the frozen oracle. Four focused contracts pass normally
+and under ASan/UBSan.
+
+GDN's component latency improves1.33%, but its original-model8K ABBA is neutral.
+HC component latency improves20.95%; the first ABBA is positive, but the final
+full-prefill comparison regresses6K2.31%, and an initial-only policy still has
+later-point regressions. **Neither variant is promoted.** The temporary prefix
+selector is removed. Both remain internal opt-in diagnostics; the native
+window4 and separate HC injection remain default. No precision/attention,
+expert-layout, MTP, serving-cache or benchmark-source change is made.
+
+Final R101 native-default smoke measures PP1621.290/1526.206/1501.959/1485.210t/s
+at2K/4K/6K/8K and TG27.964..28.080t/s. These are single sanity measurements,
+not an improvement claim. Its8K trace verifies no experimental launches,
+all32 artifacts and external release checks pass, and `.157` is released.
+The [validation record](development/validation/q2-fixed-path-implementations-2026-10-20.json)
+keeps negative results and failures, including R96's unclassified KFD stop.
+HC raw arrays remain remotely retained with full masked CPU replay/hash
+verification; reports explicitly distinguish that from local collection.
+
+The next unresolved item is attribution of the HC later-frontier timing change;
+no cache/bandwidth cause has been established. The remaining larger fixed-path
+ideas and MTP prefill catch-up stay on the existing roadmap; no A–F phase status
+is changed by this numerical experiment delivery.
+
 ## October20 — floating-point paths checked beyond Q8
 
 The [deeper donor audit](development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#deeper-audit-genuinely-floating-point-weights-and-state)

@@ -3,8 +3,9 @@
 
 The shared-core corpus walk now uses
 [automatic temporary checkpoints and replay](docs/development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),
-independently of serving cache quotas. This new path has CPU contract tests;
-original-weight GPU numerical/performance qualification remains pending.
+independently of serving cache quotas. The matched original-weight
+[AR/MTP256K qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-core-256k/README.md)
+is retained with its CPU contracts and shared-core command/input identities.
 
 The optional [GLM53 integration](docs/GLM53-CORE-INTEGRATION.md) builds both
 `synapse-lie-bench` and `synapse-lie-server` against the current C17 core.
@@ -65,6 +66,12 @@ but not attributed to the unchanged prefill path. One immutable675430400-byte
 mirror is counted per supported model. Optimization is paused for original
 Terminal Bench Mini; a matched corpus-walk through256K is requested afterward.
 Multi-session singleton fallback remains outside this C1 qualification.
+The [floating-path experiments](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md)
+implement and numerically qualify GDN window8 and HC norm/next-injection fusion.
+Actual launches and complete arrays/state pass, but model-level results are
+neutral or regress later frontiers. Both remain internal diagnostics, OFF by
+default; the final native8K walk and release are verified. No general speedup
+or task-quality promotion is claimed.
 The [target-cost audit](evidence/q2-ar-prefill-recovery-20261019/r55-dominant-cost-audit/REPORT.md)
 keeps priority on the much larger prefill and ordinary-AR deficits.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)

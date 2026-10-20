@@ -11,6 +11,51 @@ using namespace q8_layout;
 using scalar::kThreads;
 using scalar::SigmoidF;
 using scalar::WaveSum;
+// The qualified gfx1151 parent emits these two F32 accumulation graphs at
+// -O3 -ffast-math: outputs 0..2 seed stream0.y, then stream0.x; output3 has
+// the order below. Explicit RN operations preserve that compiled contract
+// when operands move from global memory into producer LDS.
+__device__ __forceinline__ float HcInjectParentOrderedDot(
+    float4 v0, float4 v1, float4 v2, float4 v3,
+    float4 q0, float4 q1, float4 q2, float4 q3, unsigned output) {
+  float dot;
+  if (output != 3) {
+    dot = __fmul_rn(q0.y, v0.y);
+    dot = __fmaf_rn(q0.x, v0.x, dot);
+    dot = __fmaf_rn(q0.z, v0.z, dot);
+    dot = __fmaf_rn(q0.w, v0.w, dot);
+    dot = __fmaf_rn(q1.x, v1.x, dot);
+    dot = __fmaf_rn(q1.y, v1.y, dot);
+    dot = __fmaf_rn(q1.z, v1.z, dot);
+    dot = __fmaf_rn(q1.w, v1.w, dot);
+    dot = __fmaf_rn(q2.x, v2.x, dot);
+    dot = __fmaf_rn(q2.y, v2.y, dot);
+    dot = __fmaf_rn(q2.z, v2.z, dot);
+    dot = __fmaf_rn(q2.w, v2.w, dot);
+    dot = __fmaf_rn(q3.x, v3.x, dot);
+    dot = __fmaf_rn(q3.y, v3.y, dot);
+    dot = __fmaf_rn(q3.z, v3.z, dot);
+    dot = __fmaf_rn(q3.w, v3.w, dot);
+  } else {
+    dot = __fmul_rn(q1.w, v1.w);
+    dot = __fmaf_rn(q0.w, v0.w, dot);
+    dot = __fmaf_rn(q2.w, v2.w, dot);
+    dot = __fmaf_rn(q3.w, v3.w, dot);
+    dot = __fmaf_rn(q1.y, v1.y, dot);
+    dot = __fmaf_rn(q0.y, v0.y, dot);
+    dot = __fmaf_rn(q2.y, v2.y, dot);
+    dot = __fmaf_rn(q3.y, v3.y, dot);
+    dot = __fmaf_rn(q1.z, v1.z, dot);
+    dot = __fmaf_rn(q0.z, v0.z, dot);
+    dot = __fmaf_rn(q2.z, v2.z, dot);
+    dot = __fmaf_rn(q3.z, v3.z, dot);
+    dot = __fmaf_rn(q1.x, v1.x, dot);
+    dot = __fmaf_rn(q0.x, v0.x, dot);
+    dot = __fmaf_rn(q2.x, v2.x, dot);
+    dot = __fmaf_rn(q3.x, v3.x, dot);
+  }
+  return dot;
+}
 template<typename XnT, bool kMix = true>
 __global__ void HcMixEpilogueVec4Kernel(const XnT* xn, const float* gate,
                                         const float* inject_w, float* mixed,

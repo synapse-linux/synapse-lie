@@ -29,10 +29,29 @@ are unchanged.
   now resolves HC address/partial ownership and the GDN delivery comparison:
   three PP injection parts versus ten scalar parts, cross-wave producer mapping,
   an unsupported deferred-Q8 shortcut, and explicit window/LDS budgets.
-  First hypothesis is bounded GDN eight-token delivery; HC next-injection is a
-  separate candidate. Current-parent attribution, generated-code resources,
-  numerical/state and full-operator performance gates remain open. This is
-  source/design completion only and changes none of phase E's acceptance marks.
+  The first implementation delivery is tracked below; this changes none of
+  phase E's acceptance marks.
+- [x] Implement and qualify GDN eight-token delivery: complete parent output/
+  state, tails, continuation and live launch checks pass. Original-model
+  PP2048/TG128 ABBA through8K is neutral; keep window4 as the default.
+- [x] Implement materialized HC norm/next-injection fusion with a local,
+  single-use C17 handoff, shared numerical body and tracked provider recipe.
+  Complete arrays/in-place continuation and actual launches pass. R96b ABBA
+  shows PP +1.32% at2K and +0.86..0.95% at4–8K, with unchanged decode dispatch.
+- [x] Complete final automatic-selection checks and retain all results. General
+  HC fusion regresses6K in R99; initial-only fusion still regresses later points
+  in R100. Both automatic policies are rejected, and the temporary prefix
+  selector is removed. R101 verifies native defaults and released ownership.
+- [x] Commit the two numerical experiments, exact parent/state checks, tracked
+  engine hookup and benchmark tables without claiming a performance promotion.
+- [ ] Explain the later-frontier HC phase-time changes before promotion. Actual
+  parent injection instruction bytes match the oracle; later native launches
+  and output IDs are verified, but GPU-stage versus host/readiness attribution
+  remains unresolved. MTP prefill work remains a separate pending item above.
+- [ ] Remaining fixed-path ideas need separate designs/qualification: larger
+  Q8/F16 projections, HC projection/writeback and deferred-Q8 norm, GDN full
+  epilogue ownership, BF16 PLE readiness. They are not completed by this batch.
+  [Implementation and benchmark report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md).
 
 # C17 engine and HTTP refactoring roadmap
 

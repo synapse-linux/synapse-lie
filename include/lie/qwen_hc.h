@@ -17,7 +17,9 @@ typedef enum {
  /* Diagnostic: exact ordinary HC scale reduction owned by four lanes/wave. */
  LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE,
  /* Qualified gfx1151 caller: wave scale only for full 2048-row prefill. */
- LIE_QWEN_HC_COMBINE_F32_HALF_AUTO
+ LIE_QWEN_HC_COMBINE_F32_HALF_AUTO,
+ /* Diagnostic: exact materialized norm plus next three injection parts. */
+ LIE_QWEN_HC_COMBINE_NEXT_INJECT
 } lie_qwen_hc_operation;
 typedef struct {
  uint32_t rows,hidden,streams,inject_parts,used,gate_stride,rank;
