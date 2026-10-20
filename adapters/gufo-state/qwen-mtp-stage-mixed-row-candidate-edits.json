@@ -1,0 +1,11 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Correct the diagnostic-only Qwen MTP HC mixed-row fingerprint stride to the actual hidden width; no inference arithmetic changes.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!TraceMtpStage(c, s_.mixed, n, start_pos, 2000 + il, true, stream_, error_msg) ||\n        !TraceMtpStage(c, s_.lo, n, start_pos, 2500 + il, true, stream_,",
+      "new": "    if (!TraceMtpStage(c, s_.mixed, n, start_pos, 2000 + il, true, stream_,\n                       error_msg, c.hidden_size) ||\n        !TraceMtpStage(c, s_.lo, n, start_pos, 2500 + il, true, stream_,"
+    }
+  ]
+}

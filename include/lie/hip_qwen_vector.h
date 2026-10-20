@@ -11,8 +11,31 @@ extern "C" {
  * original HIP last-error query. */
 bool lie_hip_qwen_quantize_q8_1_enqueue(const float *,void *,const lie_qwen_q8_1_view *,void *);
 int lie_hip_qwen_quantize_q8_1(const float *,void *,size_t rows,size_t k,void *);
+/* Native profile: donor sum transport; unchanged geometry and rounding. */
+bool lie_hip_qwen_quantize_q8_1_native_enqueue(const float *,void *,const lie_qwen_q8_1_view *,void *);
+int lie_hip_qwen_quantize_q8_1_native(const float *,void *,size_t rows,size_t k,void *);
 int lie_hip_qwen_q8_vector(const void *weights,const void *gate,const void *input,
     float *output,size_t m,size_t rows,size_t k,void *stream);
+int lie_hip_qwen_q8_vector_cache(const void *weights,const void *gate,const void *input,
+    float *output,size_t m,size_t rows,size_t k,void *stream);
+int lie_hip_qwen_q8_vector_native(const void *weights,const void *gate,const void *input,
+    float *output,size_t m,size_t rows,size_t k,void *stream);
+/* Same native arithmetic, independent rows per workgroup. Borrowed Q8_0
+ * weights/Q8_1 input; invalid phase/shape/pointers return -1 without enqueue. */
+int lie_hip_qwen_q8_vector_row_waves(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,uint32_t waves,void *stream);
+/* Borrowed spans, explicit semantic AR phase. Same status/ownership as the
+ * row-wave diagnostic, but a single original row wave per block. */
+int lie_hip_qwen_q8_vector_lookahead(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,uint32_t steps,void *stream);
+/* Diagnostic8-row group, same borrowed spans/status. shared=false is its
+ * geometry-matched global-input control; shared=true stages exact input bits. */
+int lie_hip_qwen_q8_vector_shared_input(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,bool shared,void *stream);
+/* Same original32lane row reduction, independent output rows reuse input
+ * registers. No block barrier, allocation, packing or host drain. */
+int lie_hip_qwen_q8_vector_register_rows(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,uint32_t output_rows,void *stream);
 #ifdef __cplusplus
 }
 #endif

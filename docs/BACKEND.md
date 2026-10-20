@@ -167,8 +167,13 @@ policy, scheduling, state and metrics contracts.
    keys and byte/wait accounting. Bounded next-chunk lookahead now derives
    history from the current plan, promotes exact matches and gives current
    peer demands priority. Its [CPU controls](development/validation/qwen-lookahead-host-2026-10-10.json)
-   cover cancellation/restore and overlapping timing. Next: qualify original-model
-   continuation, cache/restore, physical outputs and cost.
+   cover cancellation/restore and overlapping timing. The optional preparation
+   ABI 4 `bind_pending` capability now lets a provider start numerical work
+   before row I/O completes; the provider waits at the first actual row-data
+   dependency. Providers without that capability still use the readiness gate.
+   An original-Q2 C1 core/direct 2K–8K comparison puts core prefill within
+   about 0.4% of direct on the same physical IDs. Broader continuation,
+   cache/restore, physical output and serving cost remain to qualify.
    Phase wall time remains separate from owner service time; actual GPU
    submission/completion is still synchronous.
    The inference owner remains one thread. An I/O pool may overlap reads with
@@ -1307,7 +1312,7 @@ failure after mutation is not permission to retry through the other engine.
 | Reactive HTTP/SSE | Bounded admission and output, demand/credit feedback, ordered confirmed tokens, out-of-band cancellation, retirement after in-flight work and writes complete |
 | Concurrent agents | One device owner, isolated session/sampler state, fair decode/prefill, measured memory admission; no native batching claim for a serial loop |
 | Tool continuation | Explicit turn/wait/resume states and preserved token/template semantics; no retry/replay of external side effects |
-| Prefix and SSD state | RAM reuse independent of optional, default-off SSD save/restore with explicit enable/path/quota controls; complete hybrid frontier plus applicable RNG/MTP/continuation state; exact identity/version, pure pre-admission refusal and qualified future continuation after restart |
+| Prefix and SSD state | Live device-session reuse independent of optional, default-off RAM/SSD snapshot save/restore with explicit enable/path/quota controls; complete hybrid frontier plus applicable RNG/MTP/continuation state; exact identity/version, pure pre-admission refusal and qualified future continuation after restart |
 | Multi-model cache | One shared RAM/SSD policy and lifecycle; model-specific complete state descriptors and payload codecs, without Qwen geometry in generic storage/scheduling; qualify a second family and reject incompatible reuse before mutation ([contract](reference/STATE.md#multi-model-requirement)) |
 | Model weights on SSD (future) | Keep weight persistence/streaming separate from KV checkpoints: `--model-*` controls, independent storage identity, budgets and lifecycle. KV controls use `--kv-*`. No weight-SSD runtime option is implemented yet. |
 | MTP | Explicit predictor identity and admission, bounded draft/rollback state and verified output bursts, target-correct sampling, independent per-row credit and cancellation; compare against AR before claiming speedup |
@@ -1472,8 +1477,9 @@ neither architectural separation nor a language change guarantees a speedup.
    an explicitly delegated reference; add capture/restore only for complete
    version-qualified state. Do not introduce a public unused framework.
 2. C17 now owns prefix lookup, immutable component storage, pinning/clone
-   lifetime, eviction, budgets and Qwen AR state layout. RAM defaults on; only
-   SSD defaults off. The transitional adapter binds fields and completed HIP
+   lifetime, eviction, budgets and Qwen AR state layout. Idle device sessions
+   default on; serialized RAM snapshots and SSD persistence default off. The
+   transitional adapter binds fields and completed HIP
    copies, without calling the Gufo snapshot serializer. Active device buffers
    and forward math still belong to the transitional provider. Qualify complete
    frontiers and capture/restore cost under [STATE-GPU-PROTOCOL.md](development/protocols/STATE-GPU-PROTOCOL.md).

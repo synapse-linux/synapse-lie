@@ -262,6 +262,7 @@ __global__ void HcCombineVec4Kernel(float* res, const float* block_out,
 
 /// Preserve the F32 combine and publish its F16 consumer input in the
 /// same pass. The F32 norm remains available to mixing and inject products.
+template<bool kWaveScale = false>
 __global__ void HcCombineF32HalfKernel(float* res, const float* block_out,
                                        const float* inject,
                                        std::uint32_t inject_parts,
@@ -327,14 +328,33 @@ __global__ void HcCombineF32HalfKernel(float* res, const float* block_out,
   }
   __syncthreads();
   float scale[kStreams];
-#pragma unroll
-  for (std::uint32_t k = 0; k < kStreams; ++k) {
-    float total = 0.0F;
-    for (std::uint32_t q = 0; q < kThreads / 32; ++q) {
-      total += shared[k][q];
+  if constexpr (kWaveScale) {
+    // Existing CTA barrier has published all eight wave partials. Four lanes
+    // in each wave retain the original ascending q sum, one stream each.
+    // Broadcast after reconvergence; every lane executes every shuffle.
+    float owned_scale = 0.0F;
+    if (lane < kStreams) {
+      float total = 0.0F;
+      for (std::uint32_t q = 0; q < kThreads / 32; ++q) {
+        total += shared[lane][q];
+      }
+      owned_scale = rsqrtf(total / static_cast<float>(hidden) + eps);
     }
-    scale[k] = rsqrtf(total / static_cast<float>(hidden) + eps);
+#pragma unroll
+    for (std::uint32_t k = 0; k < kStreams; ++k) {
+      scale[k] = __shfl(owned_scale, static_cast<int>(k), 32);
+    }
+  } else {
+#pragma unroll
+    for (std::uint32_t k = 0; k < kStreams; ++k) {
+      float total = 0.0F;
+      for (std::uint32_t q = 0; q < kThreads / 32; ++q) {
+        total += shared[k][q];
+      }
+      scale[k] = rsqrtf(total / static_cast<float>(hidden) + eps);
+    }
   }
+
 #pragma unroll
   for (std::uint32_t c = 0; c < kMaxChunks; ++c) {
     const std::uint32_t e = (c * kThreads + threadIdx.x) * 4;

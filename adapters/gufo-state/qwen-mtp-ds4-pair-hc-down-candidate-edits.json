@@ -1,0 +1,11 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in two-row Qwen MTP verifier executes each F16 HC down projection with the same single-row small-kernel arithmetic as AR. Other routes remain unchanged.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    } else if (!Dense(m.down, s_.xn, s_.lo, n_tokens, error_msg)) {\n      return false;\n    }\n    SiluScale(s_.lo,",
+      "new": "    } else if (exact_verify_pair && n_tokens == 2) {\n      // The serial AR reference rounds each F16 down projection in the\n      // single-row small kernel. Keep that numerical route for both verifier\n      // rows before applying the shared elementwise SiLU.\n      for (std::uint32_t row = 0; row < n_tokens; ++row) {\n        if (!Dense(m.down, s_.xn + static_cast<std::size_t>(row) * c.HcDim(),\n                   s_.lo + static_cast<std::size_t>(row) * c.hc_low_rank,\n                   1, error_msg)) {\n          return false;\n        }\n      }\n    } else if (!Dense(m.down, s_.xn, s_.lo, n_tokens, error_msg)) {\n      return false;\n    }\n    SiluScale(s_.lo,"
+    }
+  ]
+}

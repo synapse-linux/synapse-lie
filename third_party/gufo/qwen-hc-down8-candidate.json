@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "upstream_file": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+  "source_function": "SmallGemmKernel<F16,8> and original packed F16 loader pattern",
+  "owned_file": "kernels/hip/qwen_flash/small.hip",
+  "candidate_function": "HcDownF16Batch8PackedKernel",
+  "changes": "fixed K10240/M320/Tokens8;32-bit bounded offsets; uint2 F16/float4 F32 loads; explicit RN four-FMA accumulator recurrence matching retained generic ISA; WaveSum unchanged",
+  "contract": "F16 weights/F32 activations/output, eight-row graph-safe borrowed spans, no allocations",
+  "numeric_equivalence_qualified": true,
+  "performance_qualified": false,
+  "default_promoted": false,
+  "qualification_scope": "gfx1151 synthetic36 fixed-operand cases and74 exact custom launches; both commands repeat numerical guard; no original-model claim",
+  "qualification_receipt": "evidence/refactor-e09-v-mtp-corpus-20261018/r129-hc-down8-numerical/verification.json",
+  "qualification_receipt_sha256": "8e658e02218d5b39211539ed48488f3d33f03a996d4e86cae9aa4d6b5f87eefd",
+  "microkernel_only_us": {
+    "control": [
+      74.1293488,
+      74.2315445
+    ],
+    "candidate": [
+      23.8458099,
+      23.8810101
+    ]
+  }
+}

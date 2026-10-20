@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-18",
+  "scope": "E09.V C17 lookup child request/reset/snapshot host lifecycle",
+  "status": "HOST_LIFECYCLE_PASSED_PROVIDER_BINDING_OPEN",
+  "source_hashes": "evidence/refactor-e09-v-mtp-corpus-20261018/r89-lookup-lifecycle/hashes.json",
+  "source_hashes_sha256": "2e11bd4f07c83dac45616e92a6507d81bd47a94d667367afd853297a6aaa9d26",
+  "checks": {
+    "normal_ctest": 11,
+    "asan_ubsan_ctest": 11,
+    "leak_detection": false,
+    "checks_files": [
+      "evidence/refactor-e09-v-mtp-corpus-20261018/r89-lookup-lifecycle/final-checks.json",
+      "evidence/refactor-e09-v-mtp-corpus-20261018/r89-lookup-lifecycle/root-checks.json"
+    ],
+    "cpu_no_tests_build": "evidence/refactor-e09-v-mtp-corpus-20261018/r89-lookup-lifecycle/no-tests-build-checks.json",
+    "no_tests_configuration": {
+      "BUILD_TESTING": false,
+      "LIE_GUFO_RUNTIME": false,
+      "LIE_C17_ROW_READER": false,
+      "LIE_CUDA_KERNELS": false
+    },
+    "gpu_visibility_masked": true,
+    "coverage": [
+      "Exact-prefix resident request resets first-step eligibility/resume without another forward",
+      "Evaluate does not create a new request",
+      "Failed forward/reset and explicit recovery preserve expected invalidity/history/index ordering",
+      "Host byte accounting and idempotent child release",
+      "Legacy v14 byte parity; mutually exclusive v14/v15 parsing",
+      "V15 truncation, invalid cursor and pre-mutation rejection",
+      "Lookup-aware host restore preserves request boundary/resume and sampled source membership",
+      "Actual-source session control, parent construction/retirement and vision host controls"
+    ]
+  },
+  "snapshot": {
+    "legacy_version": 14,
+    "lookup_host_version": 15,
+    "legacy_header_bytes": 120,
+    "lookup_extension_bytes": 8,
+    "host_state_only": true,
+    "provider_format_selected": false,
+    "gpu_restore_qualified": false
+  },
+  "runtime_binding_audit": "evidence/refactor-e09-v-mtp-corpus-20261018/r89-lookup-lifecycle/runtime-binding-audit.json",
+  "dependent_object_rebuild_required": true,
+  "preserved_failure": {
+    "path": "evidence/refactor-e09-v-mtp-corpus-20261018/r89-lookup-lifecycle/receipt-initial-error.txt",
+    "exit_code": 1,
+    "scope": "receipt generation only; mismatched expected CTest summary text"
+  },
+  "gpu_run": false,
+  "performance_claim": false,
+  "model_inference": false,
+  "phase_E_closed": false,
+  "future_grant": false,
+  "merge_or_publication": false
+}

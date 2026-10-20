@@ -2,7 +2,7 @@
   "schema": "lie.gufo.source-edits.v1",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "license": "MIT",
-  "scope": "Use exact singleton target arithmetic for integrated Qwen MTP depth one, restore the first-token recurrent and PLE frontier on rejection, retain both hidden rows, and serialize MTP batch sessions until vector verification has a numerical parity gate. No DS4 source copied.",
+  "scope": "Use exact singleton target arithmetic for integrated Qwen MTP depth one, restore the first-token recurrent and PLE frontier on rejection, retain both hidden rows, and serialize MTP batch sessions until vector verification has a numerical parity gate. No DS4 source copied. The exact serial verifier selects draft probes only when its observed acceptance can repay the measured two-forward cost; otherwise it uses AR with bounded re-probes.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
@@ -33,6 +33,11 @@
       "path": "src/models/qwen38_flash_next/engine.cpp",
       "old": "  if (requests.size() == 1) {\n    const auto& r = requests.front();\n    r.outcome->completed = r.session->DecodeStep(\n        r.max_tokens, *r.sampler, r.result, &r.outcome->error, r.stop_at_eos);\n    return r.outcome->completed;\n  }\n",
       "new": "  if (requests.size() == 1 || std::ranges::any_of(\n          requests, [](const auto& r) { return r.session->MtpEnabled(); })) {\n    bool all_completed = true;\n    for (const auto& r : requests) {\n      r.outcome->completed = r.session->DecodeStep(\n          r.max_tokens, *r.sampler, r.result, &r.outcome->error, r.stop_at_eos);\n      all_completed = r.outcome->completed && all_completed;\n    }\n    return all_completed;\n  }\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  session_.value=native.release();\n  return true;\n",
+      "new": "  session_.value=native.release();\n  lie_qwen_mtp_length_set_exact_serial(&draft_length_,MtpEnabled());\n  return true;\n"
     }
   ]
 }

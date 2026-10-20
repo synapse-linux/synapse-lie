@@ -1,0 +1,26 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in two-row Qwen MTP PLE executes the original causal one-row n-gram route in order, retains separate rollback snapshots and leaves AR/prefill dispatch unchanged.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "           bool embeddings_ready = false) const;",
+      "new": "           bool embeddings_ready = false,\n           std::uint32_t snapshot_offset = 0) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                   bool embeddings_ready) const {",
+      "new": "                   bool embeddings_ready,\n                   std::uint32_t snapshot_offset) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  PleConv(s_.ple_norm, l.ple_conv1d.f32(), session.ple_history_,\n          s_.ple_history_scratch, s_.ple_conv,\n          speculative ? session.ple_snapshots_ : RollbackRows{}, n, hc_dim,",
+      "new": "  RollbackRows ple_snapshots{};\n  if (speculative) {\n    for (std::size_t row = 0; row + snapshot_offset <\n                              std::size(ple_snapshots.rows); ++row) {\n      ple_snapshots.rows[row] =\n          session.ple_snapshots_.rows[row + snapshot_offset];\n    }\n  }\n  PleConv(s_.ple_norm, l.ple_conv1d.f32(), session.ple_history_,\n          s_.ple_history_scratch, s_.ple_conv, ple_snapshots, n, hc_dim,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (c.IsPleLayer(il) &&\n        !Ple(l, session, n, s_.res, speculative, error_msg)) {\n      return false;\n    }",
+      "new": "    if (c.IsPleLayer(il)) {\n      if (speculative && n == 2 && MtpVectorExactPair()) {\n        // PLE's convolution and n-gram history are causal. The second\n        // verifier row must see the first row's updated history, while each\n        // rejected draft retains its own rollback image.\n        if (!WaitPle(error_msg)) return false;\n        const auto base = s_;\n        for (std::uint32_t row = 0; row < n; ++row) {\n          UseScratch(RowScratch(base, row));\n          const std::size_t emb_count = c.PleEmbeddingDim();\n          if (!Check(hipMemcpyAsync(\n                         s_.ple_emb, host_emb_ + row * emb_count,\n                         emb_count * sizeof(float), hipMemcpyHostToDevice,\n                         stream_),\n                     \"n-gram row upload\", error_msg) ||\n              !Ple(l, session, 1, s_.res, true, error_msg, true, row)) {\n            UseScratch(base);\n            return false;\n          }\n        }\n        UseScratch(base);\n      } else if (!Ple(l, session, n, s_.res, speculative, error_msg)) {\n        return false;\n      }\n    }"
+    }
+  ]
+}

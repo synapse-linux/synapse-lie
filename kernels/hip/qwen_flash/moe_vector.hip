@@ -3,6 +3,19 @@
 #include "moe_vector.hpp"
 namespace {
 using namespace lie::qwen_hip::moe_vector;
+template <int Tokens = 2>
+void iq2_fragment(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_step &step,
+                  const void *gate, const void *up, const void *input, const int32_t *groups,
+                  float *out, hipStream_t stream) {
+    if (s.tokens == Tokens) {
+        hipLaunchKernelGGL((mul_mat_vec_iq2_fragment_grouped<Tokens>),
+                           dim3(step.grid.x, step.grid.y, step.grid.z),
+                           dim3(step.block_x, step.block_y), 0, stream,
+                           gate, up, static_cast<const block_q8_1 *>(input), groups, out,
+                           int(s.k), int(s.m), int(s.used), int(s.input_stride));
+    } else if constexpr (Tokens < 8)
+        iq2_fragment<Tokens + 1>(s, step, gate, up, input, groups, out, stream);
+}
 template <QuantType Type, int Rows, bool Gated = false>
 void plain(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_plan &p,
            const lie_qwen_moe_vector_step &step, const void *w, const void *up, const void *x,
@@ -78,6 +91,22 @@ void launch(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_plan &
     }
 }
 } // namespace
+extern "C" bool lie_hip_qwen_moe_iq2_fragment(const lie_qwen_moe_vector_shape *s,
+                                               const void *gate, const void *up,
+                                               const void *input, const int32_t *ids,
+                                               int32_t *groups, float *out, void *opaque) {
+    lie_qwen_moe_vector_plan p;
+    if (!gate || !up || !input || !ids || !groups || !out ||
+        !lie_qwen_moe_iq2_fragment_plan_make(s, &p))
+        return false;
+    const auto stream = static_cast<hipStream_t>(opaque);
+    const auto &map = p.steps[0];
+    hipLaunchKernelGGL(group_moe_slots, dim3(map.grid.x, map.grid.y, map.grid.z),
+                       dim3(map.block_x, map.block_y), 0, stream,
+                       ids, groups, int(s->tokens), int(s->used));
+    iq2_fragment(*s, p.steps[1], gate, up, input, groups, out, stream);
+    return true;
+}
 extern "C" bool lie_hip_qwen_moe_vector(const lie_qwen_moe_vector_shape *s, const void *weights,
                                         const void *up, const void *input, const int32_t *ids,
                                         int32_t *groups, float *out, void *opaque) {

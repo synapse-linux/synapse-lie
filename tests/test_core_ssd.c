@@ -13,6 +13,8 @@
 #include <time.h>
 #include <unistd.h>
 
+#define TEST_CACHE_BYTES (UINT64_C(16) * 1024u * 1024u)
+
 static atomic_bool held,entered;
 #ifdef TEST_MTP_CACHE
 static const char *test_predictor=":fixture:";
@@ -98,16 +100,16 @@ int main(int argc,char **argv){
     i=consume(submit(c,a,8,8),LIE_FLOW_COMPLETE);assert(i.ssd_cached_tokens==4&&i.prefill_tokens==4&&i.ssd_read_ns&&i.cache_restore_ns);
     throughput(c,4,4,8);
     lie_core_info ci=stop(c);assert(ci.ssd.writes==1&&!ci.cache.entries&&fake_calls_snapshot().restore==1);
-    c=start(path,LIE_PREFIX_CACHE_DEFAULT_BYTES);
+    c=start(path,TEST_CACHE_BYTES);
     i=consume(submit(c,a,8,8),LIE_FLOW_COMPLETE);assert(i.ssd_cached_tokens==8&&!i.prefill_tokens);
     i=consume(submit(c,a,8,8),LIE_FLOW_COMPLETE);assert(!i.ssd_cached_tokens&&i.cached_tokens==8);
     throughput(c,16,0,16);stop(c);
     /* Disabled SSD never reads the existing store, even with matching tokens. */
-    c=start(NULL,LIE_PREFIX_CACHE_DEFAULT_BYTES);i=consume(submit(c,a,4,8),LIE_FLOW_COMPLETE);assert(!i.cached_tokens);stop(c);
+    c=start(NULL,TEST_CACHE_BYTES);i=consume(submit(c,a,4,8),LIE_FLOW_COMPLETE);assert(!i.cached_tokens);stop(c);
 
     /* A disk read cannot stall an already runnable inference row. Give B eight
      * more credits while A's I/O thread is deliberately blocked in pread. */
-    c=start(path,LIE_PREFIX_CACHE_DEFAULT_BYTES);lie_job *peer=submit(c,b,4,16);
+    c=start(path,TEST_CACHE_BYTES);lie_job *peer=submit(c,b,4,16);
     for(unsigned n=0;n<4000;++n){lie_core_snapshot(c,&ci);if(ci.output_blocked&&!ci.ssd.pending)break;pause_short();}
     assert(ci.output_blocked==1&&!ci.ssd.pending);
     atomic_store(&entered,false);atomic_store(&held,true);lie_job *pending=submit(c,a,8,8);wait_read();
@@ -128,7 +130,7 @@ int main(int argc,char **argv){
         lie_core_stop(c);atomic_store(&held,false);consume(pending,LIE_FLOW_CANCELLED);
         ci=stop(c);assert(!ci.failed_requests&&!ci.error[0]&&!fake_calls_snapshot().capture);
 
-        o.ssd=(lie_store_options){0};o.prefix_cache_bytes=LIE_PREFIX_CACHE_DEFAULT_BYTES;
+        o.ssd=(lie_store_options){0};o.prefix_cache_bytes=TEST_CACHE_BYTES;
         fake_calls_reset();c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
         fake_barrier_arm_phase(FAKE_DECODE);pending=submit(c,a,8,1);fake_barrier_wait();
         fake_state_fault(2);fake_barrier_release();i=consume(pending,LIE_FLOW_ERROR);

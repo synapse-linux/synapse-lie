@@ -166,6 +166,66 @@ static unsigned residuals(void) {
   done(&residual);
   return transitions;
 }
+/* DS4-style deterministic proposals: independently remove the proposed token
+ * from p after rejection, then draw from the renormalized remaining support.
+ * This checks the complete accept/correct RNG transition, including p(q)=0/1;
+ * it does not execute a neural forward or measure a model distribution. */
+static unsigned point_mass_proposals(void) {
+  storage draft, residual;
+  init(&draft);
+  init(&residual);
+  unsigned transitions = 0, accepts = 0, rejects = 0;
+  for (unsigned profile = 0; profile < 128; ++profile) {
+    lie_sampling_probability target[5];
+    const size_t count = profile % 5 + 1;
+    double total = 0;
+    for (size_t i = 0; i < count; ++i) {
+      target[i] = (lie_sampling_probability){(uint32_t)(12 - i),
+          (double)((profile * 3 + i * 7) % 19 + 1)};
+      total += target[i].value;
+    }
+    for (size_t i = 0; i < count; ++i) target[i].value /= total;
+    for (size_t proposal = 0; proposal <= count; ++proposal) {
+      const uint32_t id = proposal < count ? target[proposal].token : 16;
+      const float mass = 1;
+      lie_sampling_proposal_view q;
+      lie_sampling_proposal_view_init(&q);
+      q.ids = &id; q.probabilities = &mass; q.count = 1;
+      q.token = id; q.probability = mass;
+      const double selected = proposal < count ? target[proposal].value : 0;
+      lie_sampling_probability correction[5];
+      size_t used = 0;
+      double residual_total = 0;
+      for (size_t i = 0; i < count; ++i) {
+        if (target[i].token == id) continue;
+        correction[used++] = target[i];
+        residual_total += target[i].value;
+      }
+      for (size_t i = 0; i < used; ++i)
+        correction[i].value /= residual_total;
+      for (unsigned seed = 0; seed < 64; ++seed) {
+        uint64_t actual_rng = seed, expected_rng = seed;
+        const bool expected_accept = uniform(&expected_rng) < selected;
+        const uint32_t expected_token = expected_accept ? id :
+            draw(correction, used, &expected_rng);
+        uint32_t token = UINT32_MAX;
+        bool accepted = !expected_accept;
+        assert(lie_sampling_proposal_verify(target, count, 17, &q,
+            &draft.w, &residual.w, &actual_rng, &token, &accepted) ==
+            LIE_SAMPLING_OK);
+        assert(token == expected_token && accepted == expected_accept &&
+               actual_rng == expected_rng);
+        accepts += accepted;
+        rejects += !accepted;
+        ++transitions;
+      }
+    }
+  }
+  assert(accepts && rejects);
+  done(&draft);
+  done(&residual);
+  return transitions;
+}
 static unsigned proposals(void) {
   const lie_sampling_probability p[] = {{2, .3}, {0, .4}, {1, .3}};
   const uint32_t mapping[] = {10, 11, 12};
@@ -438,8 +498,10 @@ int main(void) {
   normalization();
   ranked();
   refusals();
-  unsigned r = residuals(), p = proposals();
+  unsigned r = residuals(), p = proposals(), point = point_mass_proposals();
   printf("Distribution/residual/proposal contracts PASS: %u residual draws, %u "
          "proposal/verification draws; NOT-INFERENCE\n",
          r, p);
+  printf("Point-mass proposal accept/correct RNG contracts PASS: %u draws; "
+         "NOT-INFERENCE\n", point);
 }

@@ -21,6 +21,13 @@ def function(source, signature):
 args.output.mkdir(parents=True, exist_ok=True)
 reference = [function(edit['old'], sig).replace('Session::', 'Reference::') for sig in
              ['void Session::Reset()', 'bool Session::Feed(', 'bool Session::Sync(', 'bool Session::Evaluate(']]
+# The DS4 phase boundary deliberately differs from the retained Gufo prompt
+# path: the embedded predictor stays cold throughout prefill. Preserve the
+# rest of the original recording oracle while reflecting that one policy.
+old_guard = 'if (MtpEnabled() && !tokens_.empty() &&'
+assert reference[1].count(old_guard) == 1
+reference[1] = reference[1].replace(old_guard,
+                                    'if (MtpEnabled() && !prefill && !tokens_.empty() &&')
 candidate = [function(edit['new'], sig) for sig in
              ['void Session::Reset()', 'bool Session::Sync(', 'bool Session::Evaluate(']]
 bridge = function(edit['new'], 'struct Session::LieControl') + ';\n'

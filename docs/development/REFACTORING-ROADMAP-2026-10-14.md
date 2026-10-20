@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+
+## October20 — source consolidation status
+
+This records commit status; existing phase IDs and qualification decisions below
+are unchanged.
+
+- [x] Commit the pending runtime/cache/checkpoint and Qwen integration source:
+  `d5c0f406`. Includes live-KV retention independent of serialized RAM snapshots,
+  exact physical-prefix matching and the shared-core temporary checkpoint API.
+- [x] Verify cache/configuration/row-reader/retirement contracts:13 normal CPU
+  checks and the same13 under ASan/UBSan. [Receipt](validation/refactor-core-cache-checkpoint-consolidation-2026-10-20.json).
+- [x] Retain the completed R88 AR/MTP256K tables, all128 frontiers per mode and
+  full command/input/build identities; initial results commit `e91d94bb`.
+- [ ] Attribute the PP discontinuities at18K and244K. R88 accounting excludes
+  snapshot/replay/queue overhead as their cause; GPU/row-readiness attribution
+  remains incomplete.
+- [ ] Measure the prompt MTP KV-only catch-up called after trunk prefill;
+  separate its extra work from first-use row residency and order effects.
+- [ ] Resume the pinned Gufo/Hipfire/TensorFold Q8/F16/BF16/F32 family audit,
+  including actual caller/phase/shape and existing qualified or negative paths.
+  No new candidate/default promotion is implied by source consolidation.
+
 # C17 engine and HTTP refactoring roadmap
 
 This is the single current work queue for the refactoring. Active work continues
@@ -95,7 +117,15 @@ boundary complete. Phase F remains deferred by the owner.
 
 **Current handoff (2026-10-18):** E08.V is closed within its linked host scope
 ([receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json)). E09.1
-and E09.2 have closed host receipts; E09.V is next. E08's original-model/device
+and E09.2 have closed host receipts; E09.V is active. Its additional
+[greedy MTP receipt](validation/refactor-e09-v-mtp-ds4-greedy-2026-10-18.json)
+records the qualified short-vector path and the remaining numerical/lifecycle
+gates. The r61–r63 partial receipts additionally qualify bounded original-row
+sampling, core RAM-prefix/C2/cancellation and bench/HTTP token-ID behavior;
+device-error/retry, normal 6/8K cost and provider retirement remain open.
+The [Gufo compatibility audit](MTP-GUFO-COMPATIBILITY-2026-10-18.md) identifies
+reusable MTP formats and newer missing execution paths without claiming a port
+or a speed gain. E08's original-model/device
 acceptance and the E08 parent remain open. The E09.1 C17 live-frontier, pre-inference setup,
 generation-range and remaining host-admission extractions have host receipts;
 both cache-OFF products now link and the selected source contract is enabled
@@ -228,6 +258,170 @@ source/host slice is not original-model acceptance.
   the C17 ownership and linked tests. Original-model parity remains E09.V/E11.
 - [ ] E09.V: normal/sanitizer and linked lifecycle checks, then E09 receipt;
   retire provider `Session` only after the reached path is proved.
+  - **Owner priority, October19:** pause further MTP experiments at qualified
+    R245b. R251 IQ2 fragment draft is retained unqualified after a local
+    composition failure; no GPU run. Resume original Qwen Q2 prefill and
+    ordinary AR optimization, with the retained binary and unchanged
+    core corpus-walk PP2048/TG128/2–8K measurement contract. Current AR
+    attribution lives in `evidence/q2-ar-prefill-recovery-20261019/`; this
+    changes work order, not checklist completion or acceptance requirements.
+    Two AR traces/eight original-model jobs now pass review,31 hashes,
+    retained128-ID parity and external closure. The measured PP/AR stage
+    table,327-tensor Q8 byte ledger and selected ISA are complete. Next is
+    the isolated SSM prefill output-tile experiment. Its source, shared C17
+    planner, normal/sanitizer checks and exact-product full-array GPU gate
+    now pass. The matched16-job ABBA comparison is complete and regresses
+    prefill; candidate stays OFF.41 model-window hashes/replayed review and
+    external closure pass. Numerical payloads stay intact on .157 with
+    remote hash verification; small logs/receipts are also hashed locally.
+    The AR workgroup-geometry hypothesis is now implemented and passes26
+    exact-product numerical comparisons/six changed-input graph comparisons.
+    Its six-walk/24-job matched test slightly regresses ordinary AR, so both
+    4/8wave candidates stay OFF.55 hashes/replayed review and external closure
+    pass. R10 verifies6144 selected launches per candidate only in decode and closes
+    kernel/overlap/gap deltas to total device-span changes.40 hashes/replayed
+    review and external closure pass. The6K
+    boundary gap remains unresolved; no new speedup or checklist closure.
+    The subsequent encoded-load lookahead block also passes26 complete-output
+    numerical pairs,24 normal-model jobs and actual6144-launch verification
+    per candidate. In that historical comparison depth2 regresses and depth10
+    has no stable overall gain. Later current-parent confirmation is recorded
+    below.55/40 normal/profile hashes, reviewer replay and external
+    closure pass. The4K control PP outlier remains unresolved. R15–R18 complete
+    the separate prefill tile/scratch study:20 numerical cases/40 full-array
+    pairs,24 model jobs,55/40 normal/profile hashes and external closure pass.
+    Both regress at every context and remain OFF (2K1588.406 original versus
+    1538.239 retile/1525.414 compact). Verified36 selected SSM prefill calls
+    account for42.127ms geometry plus13.031ms scratch-reuse cost; no AR leak.
+    No new checklist completion;2300PP/37AR remain open, MTP stays paused.
+    R19 implements the next same-area SSM aspect (BM128/BN256/BK2/WM4/WN2),
+    preserving CTA count at2K,16 fragments/wave and original ordered products.
+    C17 normal/sanitizer/composition and actual-module bindings pass. R20
+    passes10 cases/20 array pairs/3 changed-input graphs/16 refusals. R21
+    completes16 jobs but2K1587.267→1545.225PP,6K/8K regress;4K mixed/spreads
+    retained. Option OFF. R22 verifies36 prefill-only launches and attributes
+    +37.538ms SSM; all kernel/overlap/gap deltas close.41/31 normal/profile
+    hashes, identical replay and external closure pass. Target remains open;
+    next measured priority is routed IQ2/Q2. No checklist completion claim.
+    R24 implements real Q2 BK4 staging at the same output tile, halving K
+    stage barriers while retaining all40K16 products/affine/half order. Normal/
+    sanitizer dispatch checks, all3 original BK2 encoded-body identities and
+    exact provider-object/bench/server bindings pass. R25 passes12 full-array
+    pairs/3 changed-input graphs/384 FP64 samples/72 refusals,17 hashes and
+    external closure. R26 completes16 core jobs but regresses all depths
+    (2K1585.760→1534.223PP); BK4 OFF.41 hashes/replay/external closure pass.
+    R27 frozen review1 on ELF/profiler LDS-field confusion is preserved;31
+    hashes and external closure pass. Separate offline corrected check proves
+    48 prefill-only selected calls and attributes+46.199ms Q2, closing total
+    delta. No checklist completion or measured bandwidth/occupancy ceiling.
+    Next priority is ordinary-AR Q8 input delivery after historical re-audit.
+    R29–R32 close the cooperative-input experiment, without a promotion.
+    Normal/sanitizer checks, exact parent encoded bodies and actual product
+    module binding pass;26 full-array GPU pairs/six changed-input graphs/
+    104 FP64 samples/20 refusals qualify numerics. Six mirrored core walks/
+    24 jobs show2K27.97569 native versus27.87128 grouped/27.73916 shared AR;
+    shared regresses at all2–8K depths. Both OFF.55/40 normal/profile hashes,
+    full local review replay and external closure pass. R32 verifies6144
+    selected launches per arm only in AR and closes+14.588ms geometry/
+    +23.441ms same-geometry input-staging target costs against total spans.
+    No checklist closure, DRAM ceiling or speed-target claim; MTP paused.
+    R33/R34 add a distinct within-wave2/4output register-block candidate.
+    Shared C17 admission, normal/sanitizer checks and actual fixture/product
+    module binding pass;93 old vector entries remain byte/resource identical.
+    26 full-output pairs/6 changed-input graphs/104FP64 samples/24 refusals,
+    17 hashes/full local replay/external closure qualify numerics. Original
+    Qwen corpus performance and selected-launch attribution now complete:
+    r35b24jobs/55hashes/local replay/external closure pass, but both variants
+    regress all AR cells (2K27.93202 native,27.89631 rows2,27.74368 rows4).
+    R36 verifies6144AR-only launches per arm and target+7.402/+31.451ms per
+    128steps; all-family deltas close spans,40hashes/replay/external closure
+    pass. Both OFF. R35 pre-stage prefix failure is retained; r35b uses the
+    unchanged product. R37 source audit prices a distinct plain SSM-output
+    prefill shape M2560/K6144 at71.092ms/36calls in current R36; smaller tile
+    now has a built R38 diagnostic BM128/BN128/WM4/WN2 instantiation using
+    the same ordered numerical template. C17 normal/sanitizer checks and
+    fixture/bench/server module binding pass. Its LDS decreases49152→32768
+    but ELF VGPR rises221→256; no static speed/occupancy inference. R39 passes
+    15 complete output pairs/3graphs/240FP64pairs/12refusals,18hashes/full
+    local replay/external closure. R40 original16jobs ABBA regresses all PP
+    contexts (2K1588.373→1578.326);41hashes/replay/closure pass. R41 verifies
+    36PP-only selected calls and target69.576→77.011ms(+7.435), all-family
+    deltas close spans;31hashes/replay/closure pass. Default remains original.
+    No checklist completion,MTP resumption or2300PP/37AR target closure.
+    Owner requires retaining every confirmed small gain with no correctness
+    or other-path regression, without a minimum percentage. R42/R46 confirm
+    small current-parent lookahead10 AR gains; R45 integrates automatic depth10
+    through the existing C17 singleton Q8 shape/phase plan. All95 Q8 numerical
+    bodies/resources remain unchanged; bench/server bind the same module.
+    R47b/R48 verify24576 selected AR-only calls per arm and no prefill leakage.
+    R51 balanced BAAB/ABBA completes32 jobs,69 hashes and full local replay:
+    AR+0.092/+0.111/+0.130% at4K/6K/8K;2K−0.005934% is inconclusive.
+    Keep this integration; no minimum percentage or kernel-count quota.
+    Broad PP variability/non-regression remains open: R46 auto8K1508ms and
+    R51 slow samples in both arms stay retained. R50 measures22–26ms readiness
+    wait versus0.93–0.98ms actual20MiB copy, not removable CPU overhead.
+    No new checklist closure, MTP resumption or2300PP/37AR target claim.
+    R52/R53 retain a synthetic planar packing failure before any timing;
+    R54 orders fixture upload/reset on its nonblocking consumer stream and
+    passes all65536 scale patterns,13 full output pairs,78 FP64 witnesses,
+    3 changed-input graph replays and14 binding refusals. Numerical shaders
+    are byte/resource identical across the failed/corrected fixture versions.
+    Current-native vocabulary component2.982642→2.915235ms (−2.260%,6/6pairs)
+    is retained positive; model-owned mirror/fit/lifetime and actual shared
+    bench/server model integration remain pending. No model speed claim.
+    R55 target-budget audit returns priority to substantial costs: about403ms
+    routed,340ms dense F16 and307ms HC in the retained prefill profile.
+    About403ms/chunk and8.76ms/AR token still separate current2K from targets.
+    R57 now tests that exact-half SSM operand: 11 cases/22 full array pairs/
+    44 FP64 witnesses pass, but the complete operator slows4.443→5.253ms
+    (+18.219%,0/6 positive pairs). Excluded, no model integration. R56 stale
+    runner schema failed before stage and is preserved. Remote review/strong/
+    release/external checks pass; local collection now verifies all18 artifacts
+    and the post-collection external check. Full-array local replay now passes
+    and equals the frozen remote review:22 pairs/2,400,316,160 compared bytes.
+    R58 implements the positive planar vocabulary's shared C17 model lifetime
+    and passes normal/sanitizer CPU tests plus provider compilation. R59 adds
+    a distinct admitted policy/fingerprint and actual launcher route. Model
+    fit, reached-launch trace and matched corpus performance remain open.
+    Owner priority clarification: defer the unfrozen R60 planar-only GPU window
+    and retain that small positive for a composed milestone. Next work follows
+    descending measured cost: routed experts/preparation403.379ms, dense
+    F16 340.097ms, HC307.315ms (82.084% of retained prefill kernel time);
+    decode Q8 dense17.058ms/token then HC6.698ms/token. Audit existing reuse,
+    fusion and negative results before choosing one distinct hypothesis.
+    R59's1221 retained entries already exist in R45:1026 distinct compiled
+    names and709 encoded bodies. These include template variants/module copies,
+    not1221 newly implemented kernels or verified model launches. The previous
+    approximate70-family comparison cannot be compared to raw compiled counts.
+    R61 qualifies wave-local Q2 down numerics remotely but regresses complete
+    component latency by46.2305% uniform/31.0757% skew,0/6 pairs each; OFF.
+    Strong/release/external retirement andall18 artifact hashes verified;
+    full local array/witness replay equals the remote review. R62 audits static WMMA
+    register banks in the dominant families and compiles a diagnostic allocation
+    variant with unchanged Q2 staging/arithmetic,97 versus96 VGPR,18560-byte
+    LDS andzero spills; actual C17/HIP route and normal/sanitizer tests pass.
+    R63 now completes its numerical qualification and exact local replay;
+    all18 artifacts verify. Timing is mixed: uniform -0.228%, skew +1.119%,
+    3/6 pairs each, with an approximately5% arm-order effect. No promotion.
+    R64 conditioning-only confirmation is closed: all18 hashes, full local
+    replay and external retirement pass. Latency +0.313% uniform/+0.528% skew,
+    3/6 favorable pairs each; no reproducible gain, no promotion.
+    Owner-requested source comparison is retained in
+    `evidence/q2-ar-prefill-recovery-20261019/hipfire-speed-audit/REPORT.md`:
+    compare Q8 kernels in both phases and F32-compatible routes against the
+    phase split/fusions already implemented; do not duplicate those tasks.
+    R65 implements a diagnostic Q8 SSM sliding-convolution epilogue; normal/
+    sanitizer host contracts and masked build/static native-identity audit pass.
+    R66 stopped before timing on a fixture reset/work-stream ordering defect;
+    all18 artifacts and external retirement are retained. R67 corrects only
+    that fixture dependency, keeping numerical modules identical. R67 is now
+    closed:11cases/22complete arrays/110FP64 witnesses,3graph replays,16refusals,
+    local replay/all18hashes/external retirement pass. Complete-operator latency
+    4.475169->4.997215ms (+11.6654%),0/6improving pairs; candidate stays OFF.
+    No model selection or new whole-model speed claim. Numerical qualification
+    is complete for this synthetic envelope; model promotion is rejected on cost.
+    Preserve numerical and whole-operator gates before a model window.
+    No checklist closure, algorithm change, MTP resumption or target claim.
   - [x] Focused C17 host lifecycle: 10/10 normal and 10/10 ASan/UBSan;
     six synthetic MTP bench/HTTP contracts use the current `--mtp` CLI and
     pass. The [partial host/product receipt](validation/refactor-e09-v-mtp-cli-source-2026-10-18.json)
@@ -241,6 +435,526 @@ source/host slice is not original-model acceptance.
     batched AR comparator itself failed reproducible-output drift at token 13.
   - [ ] Retire the provider `Session` only after original-model and device
     acceptance, with an independent close/restore/fault receipt.
+  - [x] Embedded-Q2 DS4 cycle repair: default `--mtp`, lazy predictor prefill
+    and rejected-row PLE snapshots pass greedy 128-ID parity at physical
+    2/4/6/8K in r51. Forced depth-three r49 passes the same greedy gate;
+    sampled r50 proves same-mode repeatability only. These are additional
+    E09.V witnesses, not closure of serving, RNG-distribution or fault gates.
+  - [x] Independent C1/C2 MTP output witness r52: both C2 users match the
+    C1's full 128 IDs. Preserve frozen reviewer exit1 (one shared input event
+    was mistaken for two missing inputs) and the separate corrected offline
+    review; external retirement checks pass.
+  - [ ] Complete the DS4 MTP middle-regime path and cost qualification.
+    r51 keeps PP within 0.33% of AR but TG loses at 6/8K. The near-periodic
+    r54 control accepts 72–74% of drafts yet loses 8.3–8.7% TG, with PP
+    essentially unchanged. Attribute predictor/verification/device/host cost
+    before changing numerical leaves; depth-three and sampled singleton
+    fallbacks remain slow and unqualified for a speed claim. Detailed source
+    and evidence limits are in [MTP.md](MTP.md).
+    - [x] Audit official Gufo `a38917ab` against the actual embedded-Q2
+      predictor descriptors and current owned HIP leaves. Q8/F16 paths are
+      reusable; Q4_K gate/up and MXFP4 down retain their storage adapters.
+      The [source audit](MTP-GUFO-COMPATIBILITY-2026-10-18.md) records the
+      missing reduced proposal head, prompt lookup and wider-verification
+      integration. Donor host tests pass normally and under ASan/UBSan;
+      their port, runtime selection and performance gates remain open within
+      this middle-regime item. No parent gate is closed by source review.
+    - [x] Reduced proposal-head source/product and bounded original-model slice: C17 owns the bounded
+      request-local vocabulary, special/rare ID order, fallback policy,
+      allocation and reset/restore invalidation. Both native clients link
+      the same provider with F32 prefill OFF. R65 passes 72,000
+      donor-policy decisions and 3/3 normal plus 3/3 ASan/UBSan contracts;
+      r67 qualifies the three copied HIP logit leaves on 27 synthetic cases
+      and 82,962 bitwise elements/guards. The
+      [initial receipt](validation/refactor-e09-v-mtp-vocab-2026-10-18.json)
+      remains historical. R68 tokenizer and R71 duplicate-head failures are
+      preserved and corrected. R73 passes sampled target-row/RNG replay,
+      RAM restore, C2/cancellation and bench/HTTP; R81 makes that route
+      automatic with `--mtp`. R82 witnesses default selection and R83/r84
+      complete unprofiled PP2048/TG128 walks with all 128 IDs matching at
+      every frontier. Repetitive TG gains 33–35% over AR, normal 6K/8K still
+      loses about 2%. The [current receipt](validation/refactor-e09-v-mtp-vocab-head-2026-10-18.json)
+      records the actual scope and initial external-port-check failure.
+      Prompt lookup, wider copy verification, the remaining normal deficit
+      and true device-fault acceptance stay open in this item.
+    - [x] Explicit shared cache tiers and literal-catalog acceptance:
+      idle live-KV is bounded by `max_active` and controlled independently by
+      `--kv-live-session-cache`; `--kv-cache-ram-mb` controls only serialized
+      host snapshots. Cold walks use both RAM zero and live-session off and
+      report full-prefix work explicitly; the cache-ON historical contract
+      remains unchanged. The committed develop-features catalog contributes
+      thirteen literal inputs with original provenance/licenses, without its
+      pending streaming/telemetry work. Three focused CTests and five CLI/
+      runner methods pass normally and under ASan/UBSan. Original-Q2 r87
+      passes12 commands/32 jobs with matching complete128 IDs and zero cache
+      work, review,57 hashes and external closure. Raw2376-ID copy measures
+      36.642 TG and Chat2388-ID copy35.390 TG; Chat copies all128 source tokens.
+      This is a bounded cache/input qualification, not matched Gufo pp2048,
+      Terminal Bench quality, normal6/8K speed repair or Session retirement.
+      [Receipt](validation/refactor-e09-v-cacheoff-catalog-2026-10-18.json).
+    - [x] Port the committed-token lookup and copy-plan host policy to C17.
+      R88 preserves the pinned Gufo matching/tie order, first-step refusal,
+      sampled prompt-only sources, resume cursor, stop truncation and neural
+      versus copied feedback counts. It passes163,986 donor decisions,
+      2,916 original AppendLookup plans,408 feedback cases and the unchanged
+      upstream cases against both implementations. Three CTests pass normally
+      and under ASan/UBSan. Allocation is reserved once and explicitly budgeted
+      through1M tokens; it is not the donor's growing-vector memory policy.
+      [Host receipt](validation/refactor-e09-v-prompt-lookup-host-2026-10-18.json).
+    - [ ] Bind the C17 lookup to the reached Session without changing the
+      qualified numerical path implicitly. BeginRequest must precede Sync's
+      fully-reused-prefix return; reset/restore, pending copy metadata and batch
+      admission rollback must preserve request state. Encode resume/request
+      boundary in an explicitly versioned snapshot extension, append sampled
+      point-mass proposals, preserve RNG and correction publication, and use
+      copy-aware policy feedback. Current v14 snapshots do not carry lookup.
+      The selected vector verifier only supports2/3 rows: qualify causal wider
+      target verification, PLE/recurrent rollback and interleaving before
+      enabling default copy chains. The candidate connects in r90 and links
+      in r91/r93; the acceptance scope below remains deliberately partial.
+      - [x] C17 host request/reset/allocation retirement and v15 snapshot
+        container/commit are implemented. Fully reused Sync starts a request;
+        failed device reset preserves the index for explicit recovery. V14
+        bytes remain identical and each codec refuses the other version.
+        V15 validates resume/request start before publication and restores
+        their exact values with a lazy index rebuild. Eleven normal and
+        eleven ASan/UBSan CTests pass in r89, including actual-source parent
+        construction/retirement and legacy control oracles. The provider
+        does not yet allocate/select the child or v15; dependent provider
+        objects require a complete rebuild before product testing.
+        [Lifecycle receipt](validation/refactor-e09-v-prompt-lookup-lifecycle-2026-10-18.json).
+      - [x] C17 copy-aware prepare/finish/commit and source binding in r90:
+        7,040 cases match the unchanged Gufo PrepareDecode/AppendLookup bodies;
+        840 copied-source commits plus a sampled rejection/correction fixture
+        check history, cursor, counters and neural feedback. Twelve normal and
+        twelve ASan/UBSan CTests pass. The candidate connects child admission,
+        v15 state, pending copy IDs/point masses and pre-forward retry restore.
+        It avoids eager neural projection before a possible greedy copy.
+        All1,032 composed source files verify; real engine/executor source
+        passes host syntax checks. The internal candidate stays OFF. Its wider
+        PLE/HC row handling and existing4..8-row multirow MoE route still need
+        numerical/model qualification; this is not a constant-only promotion.
+        Initial strict-compiler fixture failures remain recorded.
+        [Cycle/source receipt](validation/refactor-e09-v-prompt-lookup-cycle-2026-10-18.json).
+      - [x] Fresh matched bench/server pair with all dependent provider
+        objects rebuilt in r91 and r93. R92's actual singleton caller refused
+        the first wide copy; its failure,50 hashes and strong release remain.
+        R93 corrects that caller only, with28 actual-source selector cases
+        under ASan/UBSan. No numerical leaf changes between the two builds.
+      - [x] R94 actual greedy copy chains through7 rows and two rejected-wide
+        rollbacks preserve all128 AR IDs on every completed2/4/6/8K/repetitive/
+        edit job. The frozen full reviewer stays exit1 for missing width8;
+        the narrower offline interpretation is separate. Traced rates are
+        diagnostic. R96 captures384 original target rows across six profiles,
+        including25 wide sampled cycles and230 verifications. Three pinned
+        numerical replayers agree on probabilities/RNG/history/correction.
+        This does not cover rejected wide sampled suffixes or greedy width8.
+      - [x] R97 unprofiled same-binary MTP/lookup/lookup/MTP ABBA, chunk2048,
+        TG128, cache OFF, cold2/4/6/8K plus warmed repetitive Chat. All128 IDs
+        equal; repetitive TG35.408→65.659 (+85.433%). All53 hashes and external
+        closure pass. Small normal-corpus deltas do not repair6/8K versus AR.
+        One retained copy PP sample is1394 while its peer/warmups/controls
+        are near1480; investigate the~99ms anomaly before clearing PP.
+        [Copy report](MTP-PROMPT-LOOKUP-2026-10-18.md).
+      - [x] R99 matched current-source four-arm profiling: all kernel time
+        classified, eager decode included, GPU/residual deltas close the normal
+        8K121.750ms deficit. Diagnostic timing only; R97 stays rate authority.
+      - [x] R101 component isolation:96 cases complete, Q8_1 quantization and
+        IQ2/shared-Q8 gate/up bit-identical. Retain17 Q2 generic/Rows4 bit
+        differences and numeric reviewer exit1; closure/release pass.
+      - [x] R102 candidate and R103 matched same-binary unprofiled ABBA:
+        grouped IQ2 gate/up with original scalar router/shared, Rows4 down
+        and epilogue. All24 jobs retain128 IDs; ordinary TG+1.37–1.44%,
+        Chat lookupON both+0.22%; no systematic PP loss.53 hashes and external
+        closure pass. This closes the bounded performance experiment only.
+      - [ ] Admit grouped gate/up after original sampled/state/restore/C2/
+        cancel and current launch-trace qualification; it remains opt-in.
+        R104 adds exact Rows4 down batching with unchanged scalar arithmetic:
+        normal/ASan dispatcher tests and60 actual-method order/restore cases
+        pass; R105 passes120 GPU component cases. R106 unprofiled ABBA
+        passes all24 complete-ID jobs and53 hashes; ordinary TG+0.815–1.101%
+        versus grouped parent. PP6K-0.471% and slow Chat control remain in
+        the timing guard. Qualify sampled/state/launches before default;
+        current matched AR/MTP acceptance remains open. The next separate
+        axis is shared-core token credits versus MTP burst width(R107 audit),
+        retaining bounded slow-consumer/cancel behavior in both clients.
+      - [x] R110 pinned MTP device-source intake: all thirteen hidden/embedding,
+        plain/penalized selection and reduced-vocabulary leaves are imported
+        with owned C/HIP bindings and exact arithmetic bodies. New Vec4 dispatch
+        uses existing callers and preserves scalar alignment/tail fallback.
+        The fourteen shared sampling/speculative leaves are already byte-identical
+        to the same donor pin in the compiled provider; combined census27.
+        This closes source intake only, not original-model qualification.
+      - [ ] Integrate and qualify the newly imported FP64 penalized-verification
+        caller. R136 adds conditional sampler/draft arguments and C17 bounded
+        packet/resource/drain ownership. R138 normal3/3 and ASan/UBSan3/3 pass;
+        R139 legacy/selected sampler mismatch is retained, corrected R140
+        actual-source syntax passes. R141 full provider and R142 bench/server/
+        capture linkage pass. Original-model launch/state selection remains pending.
+        R143 maps all14 shared bodies/host launchers. R144 extracts their
+        exact bodies into owned HIP with C17 launch/borrowed-span contracts;
+        old provider sampling source forwards all five C entrypoints, no device
+        bodies remain there. R146 C17 normal2/2+ASan2/2 and R147 actual adapter
+        normal/sanitizer recording pass. R148 library build passes; R149 product
+        rejects duplicate inventory (retained);363 unique inputs now validated,
+        R153/R154 final provider and bench/server/capture build/link pass; all27
+        reviewed kernel symbols are defined in each product. R151 compiles the
+        new996-case numerical fixture; R155 passes996/996 cases and5346 exact
+        reference/owned launches,15 hashes and external closure. FP64 caller
+        original-model R156 passes8 greedy jobs, matching128 IDs and width2/4/8
+        rejected chains,216 shared batched argmax plus109 of each FP64 leaf.
+        74 hashes and external closure pass. Sampled/resume/C2/cancellation
+        qualification remains pending. Legacy workspace SDK allocator stays
+        explicit separate resource-owner debt. Complete qualification before
+        more benchmarks; sampled/state and performance gates remain separate.
+      - [x] R157 final shared-module extraction throughput comparison: all36
+        jobs retain128 IDs,81 hashes/review/external closure pass. Current
+        normal PP1581.871/1551.801/1528.137/1518.066, TG29.896/30.854/28.186/
+        28.073. Chat TG88.206 vs88.375 previous(-0.191%, both candidate samples
+        below both controls); PP negatives through-0.315% retained. No causal
+        speedup/default/full-state or normal50%/repetitive116TG claim.
+      - [x] Short neural HC weight reuse prototype: C17 two/three-row
+        admission, owned HIP and actual HcMix caller; scalar16-wave down,
+       8-wave up/injection trees and original F16/F32 types preserved.
+        R16818 down bit mismatches retained; measured scalar ISA3,1,2,0
+        recurrence corrected in R172,120 cases twice/420 trace launches,
+       18 hashes and external closure pass. Four host checks normal+ASan.
+        R170/R171 provider/bench/server/capture build and368 owned/1032
+        composed file hashes pass. R173 six original-model jobs retain128
+        IDs and acceptance counts;17,088 paired down and up launches proved
+        at2K/8K,56 hashes/external closure pass. Three-row kernel numerical
+        gate passes; original-model branch3 is not reached in this window.
+        This closes prototype correctness/connection, not default/performance
+        or the35TG objective. R175 unprofiled48-job incremental/cold corpus
+        comparison completes with77 hashes, identical local review and
+        external closure. All128 IDs/acceptance counts unchanged. Incremental
+        TG29.674/30.852/28.167/28.158→31.004/32.000/29.249/29.191,
+        +3.67..4.48%, still below35. PP4K-4.082% and cold6K-1.376% retained;
+        default/non-regression admission stays open pending attribution and
+        replica. R174 withdrawn before stage for stale input description.
+        All failures and separate contracts remain retained.
+      - [ ] Owner priority: restore at least35TG on the original normal
+        corpus-walk, same physical IDs and options. R163 identifies historical
+        35TG receipts/input hashes and current two-row neural execution costs;
+        do not substitute literal mixed/repetitive traffic. The current HC
+        exact2/3-row down loops one-row projections, plus scalar up/mix.
+        R172/R173 qualify weight reuse without changing that row arithmetic;
+        R175 measures a modest gain, not the35TG recovery. Attribute/replicate
+        the PP outliers before default admission. Remaining Q8 two-row family
+        costs1.366s in the diagnostic2K trace; output-row16384 dominates it
+        (~611ms), while full-vocabulary target head is258ms. Map actual K/
+        caller/cache traffic before choosing another specialization.
+        All27 migrated leaves do not by themselves remove these costs.
+        R178 reproduces a37.128ms PP delay: reader submitted-to-ready+36.497ms,
+        owner resume+0.015ms, GPU kernels-1.301ms and identical prefill launch
+        sequence/geometries. This attributes that event to PLE row readiness,
+        not every historical outlier. R176 exposes existing stage timing only
+        under `--diagnostics`; phase timer is unchanged. Native corpus contract
+        and64 Python checks pass normal/ASan after correcting the CPU wide-MTP
+        fixture alias; retained configuration/sandbox failures are not passes.
+        R181 Q8 output-row2/4/8-wave prototype passes128 numerical cases twice
+        but gives no useful gain on dominant forms and remains unlinked.
+        Frozen CSV reviewer1 is retained; a separate timestamp-sorted CPU review
+        validates unique dispatches/expected launches and passes. No promotion.
+        Preserve required numerical/state correctness; assess fast differing
+        FP paths with independent error/quality evidence, not token equality
+        alone. R182 rehashes93 donor files and proves the complete circuit is
+        still a hybrid: DS4 short policy bypasses native adaptive length/backoff;
+        lazy prefill leaves prior predictor K/V zero instead of donor cache-only
+        fill; invariant cache projections/residual validity and matching sampled
+        proposals are not fully imported. Base-policy tests pass; the newer
+        donor comparison fails, with137/74,800 diagnostic decisions different
+        from the retained old cost table, normal and ASan. That table is not
+        the active DS4 bottleneck. Do not merely unlock8 rows: exact HC,
+        predictor state, restore and sampled gates must be coherent.
+        R184 implements opt-in cache-only prompt fill/invariant projections and
+        C17 residual validity across forward/batch/head/rewind/reset/snapshots.
+        CPU3/3 Release and3/3 ASan/UBSan pass; provider and bench/server/capture
+        link. R185 passes210 synthetic GPU prepare/segmentation cases and
+        external closure. R186 original-weight replay then fails chunk8/serial1
+        candidate-bit equality; snapshot tests are not reached. Failed review
+        and clean closure are retained. R187 collects28 stage reports:
+        norm/fused exact, first attention difference at9/32/33 rows. R188
+        tests a cache-HC-only generic projection route. R189 passes10 exact
+        cache replays and19 state/snapshot refusals on original weights;
+        external closure passes. R191 throughput stops at PP2048:8192 hidden
+        rows exceed old Q8 scratch capacity. R192 corrects checked capacity; R193 qualifies real PP2048. R194
+        reaches2K then refuses4K prefix continuation. R195 repairs the C17
+        prefill catch-up binding. R196 passes two complete core walks, eight
+        PP2048/TG128 jobs with exact AR-witness IDs and prefix restore.
+        R197 completes32 matched core jobs, exact output IDs,69 hashes and
+        clean release. MTP TG improves1.1–9.5% by depth but stable PP cells
+        regress about4%; candidate remains OFF, performance gate stays open.
+        R199 original-model gate fails: both repeat walks complete, but all four
+        context points diverge from AR. Candidate stays OFF; R201 isolates
+        device versus host verification on the same2K input before any speed
+        or sampled qualification. The native controller item stays open.
+        R201 same-binary AR preserves the retained IDs; GPU/host MTP give
+        identical differing IDs, excluding device argmax for this failure.
+        First cycle width4 bypasses existing2/3-row exact target guards.
+        R202 extends HC scalar/down and grouped-IQ2/single-row-Q2 admission
+        to2..8; no new numerical leaf, paired HC kernels remain2/3. Seven
+        focused tests pass normally and under ASan/UBSan; source composition
+        and complete policy-source receipt are verified. R203 passes eight
+        original-model core jobs through8K, exact128 AR IDs at every point,
+        cache continuation and repeated/local review. Observed widths2/3/4/5/7;
+        widths6/8 remain unobserved. R204 three independent sampled replays
+        agree on201 rows/90 proposals/49 accepted/15 rejected and deferred
+        corrections. Unconstrained sampling only; grammar/concurrency remain.
+        R205 matched32-job throughput passes numerical/cache gates but native
+        TG falls31.01/32.01/29.26/29.21 to27.59/29.89/27.09/27.86 and PP
+        remains3.6–4.7% below control. Candidate stays OFF. R206 grouped-Q8
+        cache dispatch/kernel passes R207 synthetic198 cases/297 reports and
+        R208 original-weight cache/capacity. R209 matched PP/TG passes exact
+        outputs but remains slower; default stays OFF.
+        R210 scatter/ahead source and native caller pass R211294 synthetic
+        cases/441 exact-bit reports, including corrupted-report rejection.
+        Scalar/ahead final reduction retains the existing LIE shuffle helper;
+        donor DPP transport beyond scatter is not yet selected. Automatic
+        prompt-copy and current sampled/state qualification remain open.
+        R212 complete native Q8 plus prompt lookup passes32 jobs/69 hashes and
+        CPU review, but normal-corpus TG27.59/29.90/27.08/27.85 remains below
+        control30.93/31.97/29.22/29.20. Draft counts are unchanged from R209.
+        R214 repetitive matched32-job comparison passes exact IDs/69 hashes,
+        local replay and mutated-output rejection. Native MTP TG83.31–83.50
+        versus control40.48–41.06, AR27.95–27.99; PP still costs3.2–3.4%.
+        This retained physical-ID corpus is not upstream HTTP116. Accepted
+        proposals111/111 include copies. R215 normal2K attribution passes six
+        traces/67 hashes and identical CPU replay: +46.557ms prompt span is
+        mostly42.751ms predictor history; +476.685ms decode span closes to
+        target+594.077/predictor-101.150/gap-16.239ms and overlap correction.
+        Native115 target forwards versus88 include five16-token AR backoffs.
+        R216/R217 complete native DPP source/ISA/numerical gates. R218 passes
+        40 original-Q2 jobs/85 hashes and exact cache/output parity, but TG
+        improves only0.114–0.142%; the normal-corpus deficit remains open.
+        R219b packed F16 cache HC passes actual product HIP/ISA binding and
+        R220108cases/124 exact-output reports. The first R219 provider is
+        retained/rejected because its macro did not reach the HIP target.
+        R221 passes40 jobs/85 hashes and byte-identical CPU review: native PP
+        gains1.041%2K,1.010%4K,0.744%8K.6K is variable. At2K candidate
+        1548.798PP/27.620TG still trails R1901586.497PP/31.014TG. The native
+        default remains OFF. R222 verifies both selected packed HC launches: 23.685→10.443 ms,
+        four exact-output requests,49 hashes,independent replay and external closure pass.
+        The isolated gain does not close native normal-corpus decode regression.
+        R223 prepares a single-axis C1 retry16/0 diagnostic over unchanged native
+        cache/kernels. Default oracles and focused normal/sanitized CTests pass;
+        R224 closes32-job normal-corpus exact output/cache parity and matched
+        retry16→0 TG recovery+5.45..11.81%;69 hashes and independent replay pass.
+        Default remains16; R225 closes16-job repetitive exact-ID/cache guard,
+        39 hashes; TG83.42–83.75 has an observed-0.07..-0.19% delta, retained. Prefill cost and
+        full35/116 target/lifecycle/quality gates remain open.
+        R226 closes repetitive attribution: corrected CPU review passes two traces,
+        29 hashes, original reviewer1 retained. HC scalar4..8-row fallback costs
+        295.767ms of1365.478ms decode kernels. R227 extends existing templates
+        to2..8; CPU/ASan3/3 pass. R228 standalone numeric420 cases pass but
+        emitted code differs from product. R228b links identical product objects
+        and passes420 cases/1120 full-array pairs,17 hashes and identical CPU replay.
+        R229 closes32 original-model normal jobs,69 hashes and exact retainedAR IDs.
+        MTP30.878/32.076/30.673/29.709TG at2/4/6/8K: -0.120/+1.388/+2.111/+0.020%.
+        AR route stable; variable4K PP is not attributed to HC. R230 repetitive
+        closes16 jobs/41 hashes,111/111 accepted and exact retainedAR IDs:
+        TG83.50–83.78→94.48–94.80 (+13.15..13.25%), PP-0.083..+0.022%.
+        R231 verifies selected HC4/5/7/8 launches and geometry in four traces,
+        49 hashes, frozen reviewer0 and identical CPU replay. Target HC
+        295.622→135.357ms, calls24576→3264; kernel/gap delta closes span
+        within1e-6ms. Full35/116 and quality gates remain open.
+        R232 prices the remaining singleton router projection at90.292ms,
+        6144calls for128 target rows. R233 closes the exact product-module
+        numerical gate for existing F16 M513/K2560 rows2..8:84 cases,seven
+        graph cases,91 retained full-output pairs,17 verified hashes and
+        identical offline replay. R234 C17 admission/host-grouping candidate
+        passes3/3 normal and3/3 sanitizer tests. Its rebuilt module differs
+        from the R233 module, so the first binding check is retained as a
+        failure. R234b repeats all84 cases/seven graph cases with the exact
+        new product object and passes; no equivalence threshold was relaxed.
+        R235 closes32 original-model normal jobs/69 hashes: MTP TG
+        30.937/32.114/30.685/29.718 to31.354/32.690/31.288/30.161
+        (+1.35..1.96%), unchanged AR about28.0. R236 closes16 repetitive
+        jobs/41 hashes:94.543/94.861/94.809/94.774 to
+        99.696/100.026/100.014/100.000TG (+5.45..5.51%). All48 jobs match
+        retained128 AR IDs and cache contracts. MTP PP changes are retained:
+        normal -0.014..-0.205%, repetitive -0.028..-0.289%; no prefill gain
+        is attributed. Independent CPU replay and external closure pass.
+        R237 closes four selected-launch profiles/49 hashes and identical
+        CPU replay: router6144→816 calls,90.317→28.939ms (-67.96%). All-family
+        kernel delta-62.870ms plus gap delta-12.671ms closes device-span
+        delta-75.541ms. The first local name-only aggregation failed;
+        corrected shape/target-block aggregation and the original failure
+        are retained. Frozen review0 is unchanged. Candidate defaults OFF;
+        broader task quality, sampled/state and complete targets stay open.
+        R238 CPU-only audit prices the remaining shared Q8 singleton chain:
+        gate/up44.144ms plus down32.916ms,6144 calls each; top-k34.149ms.
+        Same-shape unrelated down calls are excluded by adjacency to the
+        fused shared gate/up. Existing multirow scatter arithmetic must be
+        qualified as a complete quantize/gate/up/SiLU/quantize/down chain
+        before another caller change. No candidate or GPU run is admitted
+        by this audit; the larger routed/Q8 stages remain prioritized.
+        R239/R240b close the complete shared Q8 numerical chain,84 cases,
+        21 changed-operand graph replays and420 full-stage pairs against the
+        exact new product object. R240 C17 shape admission and extracted
+        host helper group only shared Q8 work; top-k/routed/epilogue unchanged.
+        CPU normal+sanitizer3/3 and linked bench/server pass. R241 first
+        launch fails a stale runner label prefix before stage and is retained;
+        corrected R241b passes32 normal jobs, R242 passes16 repetitive jobs,
+        all128 retainedAR IDs/cache contracts. Normal31.957/33.518/32.094/
+        30.714TG (+1.84..2.60%); repetitive107.455/107.736/107.799/107.738TG
+        (+7.61..7.95%). Small negative MTP PP cells and unchanged AR4K PP
+        variability remain. R243 verifies each shared stage6144→816calls;
+        chain90.714→26.928ms, top-k unchanged, all-family/gap span closure passes.
+        All five completed windows pass review/replay/hash/external closure.
+        Only the isolated greedy C1 gate closes; E09.V stays open. No sampled,
+        task-quality or global-default qualification is inferred.
+        R244 CPU-only current-trace audit derives large eight-row Q8
+        mandatory-weight throughput220.07..221.33GB/s versus222.96GB/s for
+        the same-trace vocabulary head,98.71..99.27% of that proxy. Stacked
+        tensors/counts and shared-down exclusions are verified. This is
+        bandwidth-like evidence, not a DRAM counter or a hardware ceiling.
+        Remaining per-row top-k costs33.873ms/6144calls; a grouped caller
+        over the unchanged independent-row kernel is only a hypothesis.
+        Routed404.315ms needs unique-expert traffic pricing. No new GPU
+        admission, default or checklist completion follows from this audit.
+        R245's incorrect top-8 predicate is preserved as an integration failure;
+        R247 is a no-op dispatch control. R245b binds actual top-10 metadata
+        and rejects top8. R246b passes64 cases/24 graph replays/264 full-array
+        pairs against the exact linked product; CPU normal+sanitizer3/3 pass.
+        R247b/R248b close48 normal/repetitive core jobs with exact128 AR IDs.
+        Normal32.138/33.835/32.423/30.959TG (+0.69..1.10%); repetitive
+        110.772/111.133/111.052/111.006TG (+2.99..3.08%). Negative PP cells
+        and unchanged AR6K PP−3.092% variation remain. R249b verifies
+        top-k6144→816 calls,33.951→4.741ms and all-family/gap span closure.
+        Only this isolated greedy C1 gate closes; defaults remain OFF.
+        R250 current-product ISA/profile audit finds repeated IQ2 grid/sign
+        reconstruction inside token branches. Target IQ2 costs225.178ms,
+        Q2 down169.079ms; actual unique-expert traffic is unknown. Next:
+        qualify fragment reuse against the ordered parent, preserving scale
+        rounding, slot masks and singleton groups; no new variant admitted.
+        Copied Q4 calibration is not a verified Q2 model; saved Q2 width2
+        cycle intervals are relatively more expensive, not cheaper. Complete
+        fixed-format census now records337Q8_0/298F16/472F32/2BF16 tensors;
+        R215 AR Q8 compulsory-weight model is223–224GB/s, about98.6% of its
+        same-trace vocabulary-head proxy, not a DRAM-counter measurement.
+        Remaining: full-cache PP overhead, remaining Q2 controller calibration,
+        routed/Q8 target costs after R249b, wider sampled copy/restore/
+        cancellation/C2 and task-quality/default gates. No target is promised.
+        R198 closes native C17 policy source/CPU parity: versioned cost curve,
+        adaptive probes/skip accounting, vector verification capacity8, neural
+        sampled proposals and deferred correction. Eight independent oracle
+        checks and5/5 focused normal plus5/5 ASan CTests pass; provider builds.
+        GPU controller/width/sampled/state gates and full normal/repetitive
+        throughput remain open. Physical multi-session MTP remains serialized.
+        R183 inventories all1,256 tensor descriptors and every retained2K/8K
+        kernel geometry/wave/resource field. Q8 AR/few-row and Q8/F16 prefill/HC
+        specialization priorities follow the indexed skill and measured costs.
+        [Circuit findings and full-model analysis](MTP-GUFO-COMPATIBILITY-2026-10-18.md#whole-execution-circuit-re-audit--r182r183-october19).
+        R161/R162 withdrawn before stage.2300 PP/37 AR remain goals, not
+        predictions.35 mixed/116 repetitive refer to AR27 and must rise if AR
+        improves; broader performance and sampled/state gates remain open.
+      - [ ] Current wide-copy performance boundary within E09.V: R135 prices
+        the generic Q2 down Rows2 family at170.338ms/720 calls. The existing
+        exact Rows4 wrapper supports1..8 target rows but the connected grouped
+        verifier invokes it only for2/3-row chains. R158 adds an internal opt-in
+        C17 predicate/caller for complete4..8 ten-slot target rows, preserving
+        the original encoded weights and scalar-AR quantizer/Rows4 arithmetic.
+        Ordinary selection and prefill remain unchanged. R105 fixed operands
+        already cover4/7/8 rows against serialized AR; the new caller still
+        requires build, original-model numerical/launch and matched performance
+        gates. Generic Rows2 is not claimed bit-identical(R101 failure retained).
+      - [x] R117 newly imported kernels:472 fixed-operand GPU cases and612
+        exact expected launches, including scalar/vector fallbacks and FP64
+        selection. Frozen review1 remains retained for profiler/log JSON
+        interleave; corrected offline same-artifact review and external closure
+        pass. Synthetic qualification only.
+      - [x] R119 same-binary AR/legacy/window greedy credit qualification:
+        all18 jobs preserve128 AR IDs, eight-row copies are reached and two
+        eight-row chains reject down to two kept rows.58 hashes/review/external
+        closure pass. Fixed output record/payload capacity is unchanged. Public
+        default remains8 credits; ordinary neural cycles remain width2.
+      - [x] R120 same-binary unprofiled AR/legacy/window/window/legacy/AR:
+        all36 jobs retain128 IDs and zero cache work, review0/73 hashes/external
+        closure pass. Repetitive66.040→84.272TG (+27.606%), versus AR27.980.
+        Ordinary credit effects-0.019%..+0.049%; normal versus AR gains remain
+        only+0.513%..+10.482%, not the50% objective. Retain PP6K-0.478% versus
+        AR and the slow4K legacy sample. No default promotion or closure of E.
+      - [x] R121 current84TG source attribution: all observed families mapped,
+        repetitive decode-432.134ms closes as GPU-388.168ms plus outside-GPU
+        -43.966ms.81 hashes/review/external closure pass; diagnostic only.
+        R122 full1256-tensor metadata prices reached weights; no model payload.
+      - [ ] Optimize remaining cost and clear the retained prefill guard;
+        the cited116TG target is not met. HC-down8 is150.891ms at~60GB/s;
+        large dense Q8 already~216–218GB/s. R126 packed-load candidate reaches
+        the intended8 launches but fails6/36 bit comparisons; no timings run,
+        no default promotion. Corrected RN R129 passes36cases twice/74 launches,
+        microkernel74.180→23.863us. R132 original-model37 complete128-ID jobs,
+        review0/89hashes/external closure pass: repetitive84.211→88.315TG
+        (+4.873%),1386 packed launches verified. Normal TG unchanged within
+        variation;8K PP-0.549% versus AR retained. Remaining cost/state gates
+        and FP64 penalized model caller stay open; connect caller before
+        additional benchmarks per owner clarification.
+      - [ ] Qualify rejected-wide sampled suffixes, then
+        original-model v15 RAM restore and C2/retry/
+        cancellation. Keep the existing MTP SSD refusal explicit. Check vision
+        sentinel/fallback behavior in E10. Only then promote default lookup
+        after the remaining state and prefill/cost gates. R97 closes the
+        measured repetitive-copy gain only. The normal6/8K deficit
+        remains a separate open cost gate.
+    - [x] r55 AR/MTP trace: observed kernel families fully classified,
+      additive phase-cost closure recorded, original 128-ID parity and
+      external retirement passed. Target three-row cycles still split into
+      singleton forwards in the qualified r49 binary.
+    - [x] Qualify the causal three-row greedy vector candidate, then repeat
+      the original and repetitive input walks without changing depth policy.
+      r56 passes forced-three-row 128-ID parity; r57/r58 pass all four
+      frontiers. Repetitive TG improves 27.7–29.5%; normal TG still loses
+      at 6/8K. The [partial receipt](validation/refactor-e09-v-mtp-ds4-greedy-2026-10-18.json)
+      preserves host/product checks, source hashes, rates and release evidence.
+    - [ ] Resolve the normal 6/8K decode deficit; qualify sampled vector
+      verification, current-source C2/HTTP, snapshot/restore and device
+      retirement/fault behavior before E09.V and Session retirement close.
+      - [x] Independently check deterministic point-mass acceptance,
+        residual correction, returned token and RNG transition, including
+        target probability zero/one: 32,576 host cases pass normally and
+        under ASan/UBSan. These are not model-inference evidence.
+      - [x] Same-binary original-Q2 serial/vector sampled comparison with
+        identical seeds, full output IDs and committed draft counters: r59
+        passes all 128 IDs and counters in both sampled profiles. The frozen
+        reviewer exit1 (F64 literals versus emitted F32 penalties) is retained;
+        the separate hash-verified offline correction passes. The 36.8–36.9%
+        TG gain is relative to the serial verifier, not to AR.
+      - [x] Update the original-row sampling capture/replay for embedded
+        `--mtp`, deterministic proposals and immediate residual publication.
+        V4 keeps the historical v3 compact-proposal contract intact. R60
+        positive/negative host checks pass normally and under ASan/UBSan;
+        r61 captures six original-model profiles (43-token prompt, 16 outputs
+        each, context8192), 96 full target rows, 35 point-mass verifications
+        and 15 eager corrections. All three native saved-row replay variants
+        agree on probability/RNG/history/controller witnesses. This is a
+        bounded numerical gate, not serving, long-prefix or quality acceptance.
+        See the [sampled partial receipt](validation/refactor-e09-v-mtp-ds4-sampled-2026-10-18.json).
+      - [x] Current-source production-core MTP RAM prefix restore: r62 uses
+        five cold/hot/changed-chunk/restored-hot requests at physical 4K,
+        context8192, chunk2048/capacity4096, TG32. The three restored requests
+        reuse all 4096 prompt IDs with zero prefill calls; all five output
+        sequences match. This is prefix reuse with a fresh sampler, not exact
+        generation-state/RNG resume or SSD acceptance.
+      - [x] Current-source C2 and cancellation through the production core:
+        r62 preserves immutable active/queued chunk selections, a borrowed
+        output loan and complete peer output. Decode and in-flight prefill
+        cancellation retire without failed requests; a subsequent request
+        matches the baseline. All 21 collected hashes and external retirement
+        checks pass. See the [session partial receipt](validation/refactor-e09-v-mtp-session-2026-10-18.json).
+      - [x] Current-source original-model HTTP/bench token-ID comparison:
+        r63 proves complete physical prompt and output parity for Chat and
+        transient Responses, JSON/SSE and both Chat choices. An HTTP client
+        disconnect after a generated delta cancels once; a subsequent request
+        matches the bench. Both native/server commands and review exit0,
+        68 hashes and the external port/process/KFD/model checks pass. See
+        the [HTTP partial receipt](validation/refactor-e09-v-mtp-http-2026-10-18.json).
+      - [ ] Explicit device-error/retry acceptance and remaining state/retirement
+        scope. E09's provider-retirement gate remains open until the E11
+        original-model acceptance required by the boundary audit; E12 retains
+        the final unlink/removal task. Do not use these deferred retirement
+        requirements as a circular prerequisite for starting E10/E11 once
+        their implementation and lifecycle prerequisites are qualified.
 - [ ] E10.1: original-image preparation and encoder ownership through the
   common request/model boundary.
 - [ ] E10.2: snapshot restore/rebind, cancellation and fault cleanup.
@@ -354,7 +1068,7 @@ E06–E12 gates, before phase E handoff.
 | E08.V — model lifecycle acceptance | [x] Closed in host scope | [Receipt](validation/refactor-e08-v-linked-lifecycle-2026-10-18.json): four actual linked bench/server pairs reject a missing model before device admission; synthetic shared-core success/close and actual-source host lifetime tests pass. Original-model and real-device fault acceptance remain E11; provider `Model` stays. |
 | E09.1 — shared session/decode | [x] Closed in outer-host scope | C17 [live-frontier](validation/refactor-e09-1a-live-frontier-2026-10-18.json), [setup-policy](validation/refactor-e09-1b-setup-policy-2026-10-18.json), [generation-range](validation/refactor-e09-1c-generation-range-2026-10-18.json), [host-admission](validation/refactor-e09-1d-host-admission-2026-10-18.json) and [sequence-control](validation/refactor-e09-1g-sequence-control-2026-10-18.json) host receipts. Both [format-only](validation/refactor-e09-1e-format-cache-off-2026-10-18.json) and [optimized](validation/refactor-e09-1f-optimized-cache-off-2026-10-18.json) cache-OFF bench/server pairs link. Original-model/device ownership remains E09.V/E11. |
 | E09.2 — commit/rollback/cancel | [x] Closed in host scope | [Host receipt](validation/refactor-e09-2-mtp-host-2026-10-18.json) covers sampler/MTP order, partial mutation, cancellation and output publication. Original-model parity remains E09.V/E11. |
-| E09.V — session lifecycle acceptance | [ ] Active | [Host/product receipt](validation/refactor-e09-v-mtp-cli-source-2026-10-18.json) is green. The [original-Q2 repair receipt](validation/refactor-e09-v-mtp-exact-q2-2026-10-18.json) proves one-draft 2K/8K C1 and 2K C2 scalar-reference parity; wider draft depth, serving/fault acceptance, C2 batched-AR drift and provider `Session` retirement remain. |
+| E09.V — session lifecycle acceptance | [ ] Active | [Host/product receipt](validation/refactor-e09-v-mtp-cli-source-2026-10-18.json), [greedy two/three-row receipt](validation/refactor-e09-v-mtp-ds4-greedy-2026-10-18.json), [bounded sampled receipt](validation/refactor-e09-v-mtp-ds4-sampled-2026-10-18.json) and [session receipt](validation/refactor-e09-v-mtp-session-2026-10-18.json) cover original-model greedy parity, sampled probability/RNG/history replay, RAM prefix restore and C2/cancellation. Normal 6/8K MTP cost, HTTP and device-error/retry acceptance, remaining state scope, C2 batched-AR drift and provider `Session` retirement remain. |
 | E10.1 — vision preparation/ownership | [ ] Pending E09.V | Trace original-image preparation, encoder and state across shared request/model boundaries. |
 | E10.2 — restore/rebind/fault | [ ] Pending E10.1 | Check snapshot restore, cancellation, failure cleanup and original-image evidence. |
 | E10.V — vision/state acceptance | [ ] Pending E10.2 | Record original-image and fault receipt before retiring the provider wrapper. |
@@ -2354,3 +3068,34 @@ work on another owner's branch is part of the current delivery. The latest
 owner instruction adds a user-managed local `develop` merge after each accepted
 phase, with the source commit, merge commit and verification receipt recorded
 here. This agent stays on the feature branch; no push or publication is implied.
+
+
+### Current Qwen Halo performance follow-up — HC boundary, 2026-10-19
+
+This updates the existing performance follow-up; it does not renumber A–F.
+
+- [x] Audit CPU map/completion and GPU reduction dependencies separately.
+- [x] Keep required HC block barrier; qualify four-lane final-scale ownership.
+- [x] R69 complete arrays, local independent replay and external retirement.
+- [x] Integrate gfx1151 N2048 prefill only; preserve native AR and generic shapes.
+- [x] Complete R71 matched model comparison:48jobs,99hashes,original R45 third arm.
+- [x] R72 verifies48prefill/zero decode launches; retain component-positive prefill only.
+- [x] R73 closes24diagnostic jobs and localizes one580ms extra PP delay to row readiness; complete GPU modules unchanged.
+- [x] R74 ports the retained64K encoded-row cache candidate into selected C17 and completes48unprofiled jobs, same-binary OFF/ON plus original R45,99hashes and external retirement; no global promotion.
+- [ ] Retain R74's four-pair-positive6K prefill result for phase/context-aware qualification; preserve16K control at unqualified envelopes and evaluate AR separately. Current capacity is shared across phases and remains private OFF.
+- [ ] Resolve broad R71 PP timing variability before claiming stable model-rate gains.
+- [ ] Determine the underlying read/completion cause of the R73 readiness tail before changing that dependency; the ownership copy remains necessary.
+- [x] R75 proves retained R59 planar vocabulary in the current model: one cold pack, one final-prefill-logit consumer and128AR consumers; exact outputs,31hashes and external closure pass.
+- [x] R76 completes48unprofiled jobs/99hashes and closure; all16AR pairs improve (+0.317–0.387%), PP mixed. Retain AR benefit, native prefill.
+- [x] Finish R77b automatic ordinary-decode-only integration for C1; phase/owner normal+ASan/UBSan pass, R78 proves native prefill/selected AR, R79 completes48 original-model jobs/99hashes and closure. AR+0.090–0.300%;2K remains noisy. No new prefill-kernel speed claim.
+- [ ] Qualify the selected R77b server with original Terminal Bench Mini Core-19, one attempt per task and stop first failure. Optimization is paused by owner; plan `1bd43f5f33f204b2d3840a43add5430ff5ed2d016a726a147067e3a53b7a8333` is frozen, results pending.
+- [ ] After Mini closes, compare the same reference and selected build through256K physical context using shared-core corpus-walk PP2048/chunk2048/TG128, C1 AR/noMTP. Report repeated matched PP/AR, memory and correctness per context; determine whether the8K PP observation repeats and quantify any short-context tradeoff. No long-context result yet.
+- [ ] After the owner resumes optimization, profile the selected build's physical2/8K and long-context prefill with stage costs, row-readiness waits and GPU gaps. The owner's "Q8" priority means the broader Q8/BF16/F32 weight and activation paths, including dense and HC projections, not merely the profiler's narrow Q8 dense label. R78 attributes401.459ms to routed experts/preparation,338.042ms to dense F16 matrix projection,305.210ms to HC and42.483ms to narrow Q8 dense in one diagnostic2K trace. Attribute actual stored tensor dtype, activation dtype, reached kernel and model role within each family; F16 compute does not establish F16 stored weights, and routed time is not automatically part of this broad Q8/BF16/F32 group. Select the largest current cost in that group before choosing a kernel hypothesis; qualify any gain with matched original-model PP2048/TG128 corpus walks. Keep short decode screens behind this prefill investigation.
+- [ ] Preserve the format/work distinction: in the original Q2 checkpoint, routed experts are IQ2_XXS/Q2_K while the other stored descriptors include Q8_0/F16/F32/BF16. In R78's diagnostic2K trace, routed experts/preparation take31.53% of prefill and13.52% of ordinary AR kernel time. The complementary68.47%/86.48% comprises diverse nonexpert compute and overhead, not exclusively weight reads. It is concentrated in specific reached variants: the top eight nonrouted prefill variants take618.254/871.656ms (70.93% of nonrouted time), led by DenseF16GEMM147.679ms, GdnRowSplit83.346ms and HcDownBk25682.520ms; the top five nonrouted decode variants take2832.494/3655.656ms (77.48% of nonrouted time; 67.01% of total), led by Q8 ahead1140.528ms, Q8 vector549.135ms, HC scalar up/mix402.862ms, HC down F16372.544ms and planar vocabulary367.425ms. Rank exact symbols and launch shapes separately by phase, map each to stored tensor dtype and call site, and audit existing specialization depth, LDS/register/spill and bytes before proposing variants. A templated symbol alone neither proves nor disproves sufficient specialization. Tensor counts, on-disk bytes, active expert count and elapsed GPU time remain separate quantities; retain the material routed prefill cost in the ranking.
+- [x] Verify Gufo, HipFire and the skill's reference-engine options against their pinned evidence and map them to the reached R78 stages; retain the [source-only comparison](Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md). These are selector/algorithm candidates, not qualified LIE variants or matched speedups.
+- [ ] Evaluate the untested prefill mechanisms identified in the pinned HipFire source audit against the reached LIE operators: reuse Q8/BF16/F32 weight tiles across multiple token rows where the actual stored dtype and numerical contract allow it; group routed expert tiles separately while preserving IQ2_XXS/Q2_K decoding and existing gate/up/SwiGLU fusion; inspect whether HC producer/consumer boundaries still materialize avoidable intermediates. First establish current-build stage time and exact existing fusion/layout, then qualify one isolated change numerically and with matched whole-model PP2048/TG128. Do not treat negative single-row Q8 decode-wave or Q2 wave-local operand results as tests of multi-row weight reuse. Any I4 activation change needs a separate numerical/quality gate. Audit only while optimization is paused; no acceleration claimed.
+- [ ] Audit/fix multi-session `ForwardBatch` collapse to one row: `DenseBatch` ordinary-decode phase carry must match its planar singleton observer before broader serving qualification. Deferred during the owner-requested optimization pause; C1 direct decode is qualified.
+
+The owner accepts small measured improvements and requires independent phase
+selection: a losing decode path does not discard a beneficial prefill path.
+Detailed status remains in `evidence/q2-ar-prefill-recovery-20261019/CURRENT.json`.

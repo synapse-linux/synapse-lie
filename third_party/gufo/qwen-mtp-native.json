@@ -1,0 +1,62 @@
+{
+  "schema": "lie.mtp.native-policy.port.v1",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "commit": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "license": "MIT",
+  "notice": "third_party/gufo-mtp-a38917ab/LICENSE",
+  "sources": {
+    "src/models/qwen38_flash_next/mtp_policy.hpp": "22f9ea280a45fc6191f76936ccd7802c1652f96124c15ef7fe53d827923da6dd",
+    "src/models/qwen38_flash_next/mtp_costs.hpp": "a4615a7d84cb4fddc8aabf64a07a4cb684e2ff83ba85ced81708a5357c324b9d",
+    "src/models/qwen38_flash_next/engine.cpp": "cb7cbd271df5d8bf5802cf4e7973c43747a3e45578acb44a6d8a706b54343838"
+  },
+  "recipe": "adapters/gufo-state/qwen-mtp-native-candidate-edits.json",
+  "candidate_option": "LIE_QWEN_MTP_NATIVE_CANDIDATE",
+  "scope": "C17 cached-vector cost profile and adaptive session/batch policy; selected C1 adapter uses full predictor cache, up to seven neural drafts, sampled proposals, vector target verification, deferred correction and native snapshot policy.",
+  "limits": [
+    "Physical multi-session MTP remains serialized pending numerical qualification",
+    "Source/build availability is not launch/numerical/performance qualification",
+    "Default remains OFF"
+  ],
+  "test_oracles": [
+    "third_party/gufo-mtp-a38917ab/mtp_policy.hpp",
+    "third_party/gufo-mtp-a38917ab/mtp_costs.hpp"
+  ],
+  "target_arithmetic_repair": "R202 extends the existing exact HC scalar-row and grouped-IQ2/single-row-Q2 verifier routes from 2/3 to 2..8 rows. Paired HC device kernels remain limited to their qualified 2/3 rows; wider HC uses the existing scalar leaves. No new numerical kernel or weight conversion.",
+  "cache_grouped_candidate": {
+    "reference": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp: DenseBatch; mmq/mmvq.hip.cpp: mul_mat_q8_decode_batch grouped and mul_mat_vec_q8_dispatch",
+    "owned_files": [
+      "src/models/qwen_vector.c",
+      "include/lie/qwen_vector.h",
+      "kernels/hip/qwen_flash/vector.hip",
+      "include/lie/hip_qwen_vector.h"
+    ],
+    "caller": "R206 native DenseBatch used lie_hip_qwen_q8_vector_cache; R210 native DenseBatch and generic Q8 adapter use lie_hip_qwen_q8_vector_native, which retains the grouped cache matrix route. Legacy entry unchanged.",
+    "qualification": "R206 normal/ASan policy, source-composition and zero-spill fixture ISA passed; R207 synthetic 198 cases/297 exact-bit reports and R208 original-weight cache/capacity passed. R209 matched normal-corpus throughput regressed; default remains OFF."
+  },
+  "native_q8_leaves": {
+    "reference": "Gufo a38917ab mmq/mmvq.hip.cpp and common.hpp",
+    "owned": [
+      "kernels/hip/qwen_flash/q8_native_math.hpp",
+      "kernels/hip/qwen_flash/vector.hip",
+      "src/models/qwen_vector.c"
+    ],
+    "caller": "Native opt-in composed qfn_mmq_q8_0_dense_vec_preq and DenseBatch -> lie_hip_qwen_q8_vector_native",
+    "numeric_gate": "R211: 294 cases/441 exact-bit reports plus positive replay and negative checker control; R212 normal and R214 repetitive original-Q2 core walks preserve all output IDs.",
+    "helper_limit": "R210/R211 retained legacy scalar/ahead reductions. R216 selects pinned donor DPP/permlanex16 sum transport for native scalar/batched/ahead/HC and quantizer sums; donor quantizer maximum still uses shuffle. R216 build passed; numerical/ISA/current-model qualification is pending. Legacy routes are unchanged.",
+    "admission": "OFF. R212 normal MTP TG 27.084\u201329.905 versus retained control 29.195\u201331.967; R214 repetitive TG 83.309\u201383.500 versus 40.482\u201341.064, with 3.2\u20133.4% prefill cost. Sampled-copy/lifecycle/quality gates remain open. These combine policy, cache, kernels and lookup, not isolated leaf effects.",
+    "performance_evidence": [
+      "evidence/refactor-e09-v-mtp-corpus-20261018/r212-mtp-complete-performance/verification.json",
+      "evidence/refactor-e09-v-mtp-corpus-20261018/r214-mtp-complete-repetitive/verification.json"
+    ],
+    "r218_normal_result": "Exact model outputs/cache equal; native parent TG delta +0.114..+0.142%, no performance promotion; historical R190 still faster on normal MTP."
+  },
+  "cache_hc_packed_candidate": {
+    "evidence": "evidence/refactor-e09-v-mtp-corpus-20261018/r219-mtp-cache-hc-packing",
+    "origin": "MIT Gufo SmallGemm and Synapse retained HcDownF16Batch8Packed body",
+    "caller": "Native recipe HcMixBatch cache_rows projection only; generic fallback and tail preserve arithmetic",
+    "scope": "gfx1151, F16 HC K10240/M320 and K320/M10240, aligned rows8..2048; full eight-row groups, FP32 unchanged FMA/WaveSum, no quantization",
+    "numeric_evidence": "R220:108 cases/124 full-output exact reports, independent replay and16 hashes pass. Original-model performance still pending.",
+    "model_performance_qualified": false,
+    "default_enabled": false
+  }
+}

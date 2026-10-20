@@ -55,6 +55,19 @@ int nb_http_curve_main(int, char **);
 char *nb_gufo_text(uint64_t, size_t, nb_error *);
 char *nb_gufo_turn(double, double, const char *, uint64_t, unsigned, unsigned, nb_error *);
 const char *nb_gufo_instruction(const char *);
+/* Literal benchmark data, shared with feature/develop-features@c3628496. */
+#define NB_PROMPT_CATALOG_LIMIT (1024u * 1024u)
+#define NB_PROMPT_CATALOG_ENTRIES 512u
+typedef struct {
+  char *text; size_t bytes;
+  char path[4096], catalog_sha256[65], text_sha256[65];
+} nb_prompt;
+/* Zero-initialized destination; failure leaves it unchanged. NULL path selects
+ * bench-data/prompts.yaml beside the executable, never the current directory. */
+bool nb_prompt_key_valid(const char *);
+bool nb_prompt_load(const char *, const char *, nb_prompt *, nb_error *);
+void nb_prompt_free(nb_prompt *);
+void nb_prompt_identity(json_object *, const char *, const nb_prompt *);
 size_t nb_gufo_words(double, double);
 size_t nb_gufo_word_count(const char *);
 json_object *nb_http_curve_summary(json_object *, nb_error *);

@@ -1,5 +1,12 @@
 # DS4 cache policy in the shared core
 
+October 20 clarification: the original **`ds4-bench`** uses temporary snapshots
+or prefix replay, independently of the server's persistent cache policy.
+The shared-core walk now has the
+[same checkpoint/replay contract](../development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),
+with a 1 GiB default payload limit and no manually sized serving RAM quota.
+This does not change KVC compatibility or the remaining gates below.
+
 Implementation checkpoint, 2026-10-15. This is C17 policy shared by HTTP,
 `--suite core` and future clients. The numerical executor remains the explicit
 Gufo adapter. The historical native files described here are not DS4 KVC.

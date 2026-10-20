@@ -2,6 +2,8 @@
 #ifndef LIE_SESSION_STORAGE_H
 #define LIE_SESSION_STORAGE_H
 #include "lie/status.h"
+#include "lie/qwen_mtp_vocab.h"
+#include "lie/qwen_prompt_lookup.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -33,9 +35,9 @@ void lie_session_buffer_release(lie_session_buffer *);
 lie_status lie_session_buffer_move(lie_session_buffer *, lie_session_buffer *);
 typedef struct lie_qwen_session_stats {
 #ifdef __cplusplus
-    uint64_t cycles{0}, drafted{0}, accepted{0};
+    uint64_t cycles{0}, drafted{0}, accepted{0}, copied{0}, copied_accepted{0};
 #else
-    uint64_t cycles, drafted, accepted;
+    uint64_t cycles, drafted, accepted, copied, copied_accepted;
 #endif
 } lie_qwen_session_stats;
 typedef struct lie_qwen_session_host {
@@ -44,12 +46,15 @@ typedef struct lie_qwen_session_host {
     uint32_t hidden_base;
     lie_qwen_session_stats statistics;
     bool valid;
+    lie_qwen_mtp_vocab *mtp_vocab;
+    lie_qwen_prompt_lookup *prompt_lookup;
 } lie_qwen_session_host;
 /* Fresh body only; no allocation. Owner is noncopyable/nonmovable because
  * private projection views borrow these buffer records. */
 void lie_qwen_session_host_init(lie_qwen_session_host *);
 void lie_qwen_session_host_release(lie_qwen_session_host *);
-/* Actual capacity bytes only, excluding owner bodies/allocator overhead. */
+/* Owned allocation bytes, including optional children but excluding the root
+ * body and allocator overhead. */
 size_t lie_qwen_session_host_owned_bytes(const lie_qwen_session_host *);
 #ifdef __cplusplus
 }

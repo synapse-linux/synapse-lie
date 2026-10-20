@@ -1,0 +1,11 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Preserve the causal PLE convolution state after the first one-row MTP verifier step, so rejection restores the actually computed prefix. The generic rows==1 PLE convolution plan does not emit snapshots.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "              !Ple(l, session, 1, s_.res, true, error_msg, true, row)) {\n            UseScratch(base);\n            return false;\n          }\n        }\n        UseScratch(base);",
+      "new": "              !Ple(l, session, 1, s_.res, true, error_msg, true, row)) {\n            UseScratch(base);\n            return false;\n          }\n          // The generic one-row PLE plan advances history but cannot emit a\n          // prefix snapshot: its snapshot operation is for rows before the\n          // last row of one call. Keep the verifier's first committed row\n          // explicitly, on the same stream, before processing the next row.\n          if (row + 1 < n) {\n            const std::size_t history_bytes =\n                static_cast<std::size_t>(c.PleConvHistory()) * c.HcDim() *\n                sizeof(float);\n            if (!Check(hipMemcpyAsync(session.ple_snapshots_.rows[row],\n                                      session.ple_history_, history_bytes,\n                                      hipMemcpyDeviceToDevice, stream_),\n                       \"serial PLE prefix snapshot\", error_msg)) {\n              UseScratch(base);\n              return false;\n            }\n          }\n        }\n        UseScratch(base);"
+    }
+  ]
+}

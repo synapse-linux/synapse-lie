@@ -7,6 +7,8 @@
 #include <stdio.h>
 #include <time.h>
 
+#define TEST_CACHE_BYTES (UINT64_C(16) * 1024u * 1024u)
+
 static void pause_short(void){struct timespec t={0,1000000};nanosleep(&t,NULL);}
 static lie_core_info wait_state(lie_core *c,lie_core_state state){
     lie_core_info i={0};
@@ -53,7 +55,7 @@ static lie_job_info consume(lie_job *j,lie_flow_end expected){
 static lie_job_info run(lie_core *c,const int32_t *tokens,size_t n){return consume(submit(c,tokens,n),LIE_FLOW_COMPLETE);}
 int main(void){
     int32_t a[]={0,10,10,10,11,12,13,14,15},b[]={0,20,20,20,21,22,23,24};
-    lie_core *c=start(LIE_PREFIX_CACHE_DEFAULT_BYTES);
+    lie_core *c=start(TEST_CACHE_BYTES);
     lie_job_info i=run(c,a,4);assert(!i.cached_tokens&&i.prefill_tokens==4&&i.cache_capture_ns);
     lie_core_info ci;lie_core_snapshot(c,&ci);uint64_t one=ci.cache.retained_bytes;
     assert(one&&ci.cache.captures==1&&ci.cache.misses==1);
@@ -101,19 +103,19 @@ int main(void){
 
     /* Cancellation while a completed transfer is pinned must retire only its
      * own sequence. A peer uses the checkpoint and fresh generation state. */
-    c=start(LIE_PREFIX_CACHE_DEFAULT_BYTES);run(c,a,4);
+    c=start(TEST_CACHE_BYTES);run(c,a,4);
     fake_barrier_arm_phase(FAKE_RESTORE);lie_job *j=submit(c,a,4);fake_barrier_wait();
     lie_core_snapshot(c,&ci);assert(ci.executor_phase==LIE_EXECUTOR_RESTORE);
     lie_job *peer=submit(c,a,4);lie_job_cancel(j);fake_barrier_release();
     consume(j,LIE_FLOW_CANCELLED);i=consume(peer,LIE_FLOW_COMPLETE);assert(i.cached_tokens==4);stop(c);
-    c=start(LIE_PREFIX_CACHE_DEFAULT_BYTES);
+    c=start(TEST_CACHE_BYTES);
     fake_barrier_arm_phase(FAKE_CAPTURE);j=submit(c,a,4);fake_barrier_wait();
     lie_core_snapshot(c,&ci);assert(ci.executor_phase==LIE_EXECUTOR_CAPTURE);
     lie_job_cancel(j);fake_barrier_release();consume(j,LIE_FLOW_CANCELLED);
     i=run(c,a,4);assert(!i.cached_tokens);i=run(c,a,4);assert(i.cached_tokens==4);stop(c);
 
     for(unsigned fault=1;fault<=3;++fault){
-        c=start(LIE_PREFIX_CACHE_DEFAULT_BYTES);if(fault==3)run(c,a,4);
+        c=start(TEST_CACHE_BYTES);if(fault==3)run(c,a,4);
         f=fake_calls_snapshot();fake_state_fault(fault);consume(submit(c,a,4),LIE_FLOW_ERROR);
         wait_state(c,LIE_FAILED);fake_calls after=fake_calls_snapshot();
         assert(after.decode==f.decode); /* Never decode a partial/invalid state. */

@@ -1,0 +1,225 @@
+{
+  "e09_v_closed": false,
+  "normal_and_asan_ubsan": {
+    "commands": "evidence/refactor-e09-v-mtp-corpus-20261018/r70/host-checks.json",
+    "leak_sanitizer": false,
+    "passed_per_suite": 5,
+    "token_specialness": "Existing pristine Gufo tokenizer oracle compares C17 control-token predicate against every oracle vocabulary ID"
+  },
+  "normal_corpus_r71": {
+    "all_128_ids_equal_at_all_four_frontiers": true,
+    "path": "evidence/refactor-e09-v-mtp-corpus-20261018/r71/summary.json",
+    "sha256": "1d49aa59c14ab22c7935aa4aaeb3203bd230331ef70fbcdef19b6aacf1ef6336",
+    "summary": {
+      "aggregator": "equal-token harmonic rates (tokens divided by total core phase time)",
+      "artifact_hashes_verified": 41,
+      "external_passed": true,
+      "passed": true,
+      "points": [
+        {
+          "ar": {
+            "accepted_drafted": [
+              "0/0",
+              "0/0"
+            ],
+            "decode_tps": 27.949210028685194,
+            "prefill_tps": 1597.2100876293678
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              "40/86",
+              "40/86"
+            ],
+            "decode_tps": 28.921187919419797,
+            "prefill_tps": 1587.2678050846653
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              "40/86",
+              "40/86"
+            ],
+            "decode_tps": 27.73354570642627,
+            "prefill_tps": 1587.0060593293924
+          },
+          "mtp_on_vs_ar_tg_pct": -0.7716294021819614,
+          "mtp_on_vs_full_tg_pct": -4.106477978368439,
+          "prompt_tokens": 2048
+        },
+        {
+          "ar": {
+            "accepted_drafted": [
+              "0/0",
+              "0/0"
+            ],
+            "decode_tps": 27.973652072995556,
+            "prefill_tps": 1451.5451889902622
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              "43/83",
+              "43/83"
+            ],
+            "decode_tps": 30.013387112567795,
+            "prefill_tps": 1466.2549913789023
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              "43/83",
+              "43/83"
+            ],
+            "decode_tps": 28.524759924834544,
+            "prefill_tps": 1509.85193241131
+          },
+          "mtp_on_vs_ar_tg_pct": 1.970096183368919,
+          "mtp_on_vs_full_tg_pct": -4.959877344566365,
+          "prompt_tokens": 4096
+        },
+        {
+          "ar": {
+            "accepted_drafted": [
+              "0/0",
+              "0/0"
+            ],
+            "decode_tps": 28.002138078751134,
+            "prefill_tps": 1494.9920476441994
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              "34/93",
+              "34/93"
+            ],
+            "decode_tps": 27.023094396497207,
+            "prefill_tps": 1493.2805566763839
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              "34/93",
+              "34/93"
+            ],
+            "decode_tps": 26.33067180324534,
+            "prefill_tps": 1492.712173193574
+          },
+          "mtp_on_vs_ar_tg_pct": -5.969066614860208,
+          "mtp_on_vs_full_tg_pct": -2.562336433763923,
+          "prompt_tokens": 6144
+        },
+        {
+          "ar": {
+            "accepted_drafted": [
+              "0/0",
+              "0/0"
+            ],
+            "decode_tps": 27.97755367338593,
+            "prefill_tps": 1482.7191723009812
+          },
+          "mtp-off": {
+            "accepted_drafted": [
+              "35/92",
+              "35/92"
+            ],
+            "decode_tps": 27.285150865635444,
+            "prefill_tps": 1482.1556559138896
+          },
+          "mtp-on": {
+            "accepted_drafted": [
+              "35/92",
+              "35/92"
+            ],
+            "decode_tps": 26.096377681062307,
+            "prefill_tps": 1481.5699153651485
+          },
+          "mtp_on_vs_ar_tg_pct": -6.723875912400157,
+          "mtp_on_vs_full_tg_pct": -4.356850326491502,
+          "prompt_tokens": 8192
+        }
+      ],
+      "release_sha256": "c60b9644c758c23979843809f3338d195879754d820ba1a4f55c73fa80084cc1",
+      "strong_sha256": "f2d844a2e4bbff34509efc1226ac7aa8a26494aa6fe3365985e504a5d61e3a15"
+    }
+  },
+  "numerical_kernel_implementation_unchanged_from_r67": true,
+  "phase": "E09.V",
+  "phase_e_closed": false,
+  "preserved_failure": {
+    "artifact_hashes_verified": 52,
+    "candidate_actual_failure": {
+      "error": "core job failed: native tokenizer unavailable in C17-selected model",
+      "event": "failed",
+      "exit_code": 1
+    },
+    "cause": "New draft-vocabulary callback calls retired native C++ tokenizer on a C17-selected model; no claim of kernel incompatibility.",
+    "control_ar_mtp_full_head_32_ids_equal": true,
+    "external_passed": true,
+    "independent_review_ran": false,
+    "passed": false,
+    "performance_qualified": false,
+    "quality_assessed": false,
+    "release_sha256": "7229dac5d94974a718735d8bfb6a7f50722daa226f17b2c561abd6b716aabfdd",
+    "strong_sha256": "41c361c516f3cfd781568e67fcf88815499e179c533fefb8fc9bb9b3dbdb1af3"
+  },
+  "products_sha256": {
+    "lie-sampling-capture": "ab6d3a998864f7d173b48e7a89e19901f2144b618b783fed95a73b42e528d6a8",
+    "synapse-lie-bench": "a4b104510a43b2590555c207d50a845a2938019b80ac8bfdfd16dec077133d3d",
+    "synapse-lie-server": "040cc32865c726935e445f02f3d32c67d2fc1d4c30cd5e9da414252d2dc217cc"
+  },
+  "provider_receipt": {
+    "path": "evidence/ref-e09-mtp-vocab-c17-r69/result.json",
+    "sha256": "79ba6ebe593b70e5d8a36807bb4a8008ec633cea7dc1015eebde4a2c7f8ba1c9"
+  },
+  "quality_assessed": false,
+  "r70_original_model_trace": {
+    "all_32_ids_equal": true,
+    "artifact_hashes_verified": 56,
+    "cases": [
+      {
+        "accepted": 0,
+        "case": "ar",
+        "drafted": 0,
+        "selected_kernel_counts": {
+          "MaskDraftLogitsKernel": 0,
+          "RemapDraftIdsKernel": 0
+        }
+      },
+      {
+        "accepted": 4,
+        "case": "mtp-off",
+        "drafted": 26,
+        "selected_kernel_counts": {
+          "MaskDraftLogitsKernel": 0,
+          "RemapDraftIdsKernel": 0
+        }
+      },
+      {
+        "accepted": 4,
+        "case": "mtp-on",
+        "drafted": 26,
+        "selected_kernel_counts": {
+          "MaskDraftLogitsKernel": 53,
+          "RemapDraftIdsKernel": 53
+        }
+      }
+    ],
+    "external_passed": true,
+    "passed": true,
+    "performance_assessed": false,
+    "plan_sha256": "49d93751a3ce4e579dbb4d2d73d01d0ac98131148cb71fb738db5222f4fae783",
+    "release_sha256": "268b0c8adb08b8eccbe401ac67f65a0e30ae588ac6f43c759bf232320e11f29c",
+    "review_sha256": "479eb046126af74ac552c0b53eca13a9649a8d4364984d5300f0c723bacac532",
+    "strong_sha256": "9bd19e1b63ccedaef3f23c06de7aef97cb003cad96f0521e3fe1f751b6284036"
+  },
+  "reduced_head_default": false,
+  "remaining": [
+    "Qualify corrected pending-head reuse before final normal/repetitive performance comparison",
+    "Current-head sampled/RNG distribution and correction qualification",
+    "Current-head C2, HTTP, cancel, snapshot/prefix restore and device-error retirement",
+    "Prompt lookup and wider copy verification; normal long-frontier deficit"
+  ],
+  "schema": "synapse-lie.e09-mtp-vocab-c17-qualification.v1",
+  "source_files_sha256": {
+    "adapters/gufo-state/qwen-mtp-draft-vocab-candidate-edits.json": "56bbe39c2ba71e0b83a0032455816d427f429c6c66f7f0c7a72c8eaa89df3bc8",
+    "adapters/gufo.cpp": "f187d4c350434a44d0ccfcfa8fc0888b1f18b4fe83db3d48dd6170f297261132",
+    "kernels/hip/qwen_flash/draft_vocab.hip": "8370fa38751fc1749b77bd1a8ca341460bc6b04236be12f205c93c84f9bc0ed0",
+    "src/models/qwen_mtp_vocab.c": "925360949ff807446b6036190934628911537072f942438bc8b7fec68a9fe487"
+  },
+  "status": "Historical r69: original 2K reduced-head selection passed; matched normal 2K/4K/6K/8K throughput regressed against full MTP. Kept OFF; redundant pending-head projection identified for a separately rebuilt r73 candidate."
+}

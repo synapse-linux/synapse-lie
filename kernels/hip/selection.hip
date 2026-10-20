@@ -16,6 +16,29 @@ extern "C" bool lie_hip_argmax(const float *logits, lie_gpu_argmax_candidate *sc
                        logits, scratch, out, vocab);
     return true;
 }
+extern "C" bool lie_hip_penalized_argmax(const float *logits,
+    lie_gpu_greedy_penalty_rows penalties, float repeat, float frequency, float presence,
+    lie_gpu_penalty_argmax_candidate *scratch, lie_gpu_argmax_candidate *out,
+    uint32_t rows, uint32_t vocab, void *opaque) {
+    lie_gpu_argmax_plan p;
+    if (!logits || !scratch || !out ||
+        !lie_gpu_penalty_argmax_plan_make(rows, vocab, &p) || penalties.offsets[0] != 0 ||
+        !__builtin_isfinite(repeat) || repeat <= 0 ||
+        !__builtin_isfinite(frequency) || !__builtin_isfinite(presence))
+        return false;
+    for (uint32_t i = 0; i < rows; ++i)
+        if (penalties.offsets[i] > penalties.offsets[i + 1])
+            return false;
+    if (penalties.offsets[rows] && !penalties.penalties)
+        return false;
+    auto stream = static_cast<hipStream_t>(opaque);
+    hipLaunchKernelGGL(PenaltyArgmaxPartialKernel, dim3(p.partial.x, p.partial.y),
+                       dim3(p.partial.threads), 0, stream, logits, penalties,
+                       repeat, frequency, presence, scratch, vocab);
+    hipLaunchKernelGGL(PenaltyArgmaxFinishKernel, dim3(p.finish.x),
+                       dim3(p.finish.threads), 0, stream, logits, scratch, out, vocab);
+    return true;
+}
 extern "C" bool lie_hip_gather_candidates(const float *logits, const uint32_t *ids,
                                           lie_gpu_argmax_candidate *out, uint32_t rows,
                                           uint32_t vocab, void *opaque) {

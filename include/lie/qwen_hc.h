@@ -13,7 +13,11 @@ typedef enum {
  LIE_QWEN_HC_MOE_F32,LIE_QWEN_HC_MOE_F32_HALF,LIE_QWEN_HC_MOE_F16,
  LIE_QWEN_HC_DEFERRED_F32,LIE_QWEN_HC_DEFERRED_HALF,LIE_QWEN_HC_RECONSTRUCT,
  LIE_QWEN_HC_MIX_DEFERRED,
- LIE_QWEN_HC_COMBINE_F32_VEC4,LIE_QWEN_HC_COMBINE_F16_VEC4,LIE_QWEN_HC_MIX_F16_FALLBACK
+ LIE_QWEN_HC_COMBINE_F32_VEC4,LIE_QWEN_HC_COMBINE_F16_VEC4,LIE_QWEN_HC_MIX_F16_FALLBACK,
+ /* Diagnostic: exact ordinary HC scale reduction owned by four lanes/wave. */
+ LIE_QWEN_HC_COMBINE_F32_HALF_WAVE_SCALE,
+ /* Qualified gfx1151 caller: wave scale only for full 2048-row prefill. */
+ LIE_QWEN_HC_COMBINE_F32_HALF_AUTO
 } lie_qwen_hc_operation;
 typedef struct {
  uint32_t rows,hidden,streams,inject_parts,used,gate_stride,rank;
@@ -34,12 +38,21 @@ typedef struct {
  uint32_t rows,max_batch,max_half_cols,hidden,streams,rank,hc_dim;
  lie_qwen_hc_binding down,up,inject;
  bool xn_half,matrix_rows,inject_output,has_inject;
+ bool exact_verify_pair; /* 2..8-row verifier keeps scalar-row HC rounding */
 } lie_qwen_hc_projection_request;
 typedef struct {
  bool extras,fused_projection,fused_raw_projection,fused_scalar_projection;
 } lie_qwen_hc_projection_route;
 bool lie_qwen_hc_projection_route_make(const lie_qwen_hc_projection_request *,
                                       lie_qwen_hc_projection_route *);
+/* Internal short-verifier candidate. Same scalar-row reduction trees, shared
+ * F16 weight reads across two through eight F32 rows. No precision or state change.
+ * Refusal leaves the output untouched; the retained scalar caller is fallback. */
+typedef struct {
+ uint32_t rows,down_grid,down_threads,up_grid,up_threads,inject_parts;
+} lie_qwen_hc_pair_plan;
+bool lie_qwen_hc_pair_plan_make(const lie_qwen_hc_projection_request *,
+                               lie_qwen_hc_pair_plan *);
 /* Host-only epilogue choice. The caller retains numerical launches, borrowed
  * buffer lifetime, error order and stage publication. Batch keeps its scalar
  * per-request arithmetic even when its concatenated row count is large. */
@@ -67,6 +80,22 @@ typedef struct {
 } lie_qwen_hc_epilogue_route;
 bool lie_qwen_hc_epilogue_route_make(const lie_qwen_hc_epilogue_request *,
                                    lie_qwen_hc_epilogue_route *);
+/* Internal fixed-shape HC-down candidate: F16 weights/F32 activations,
+ * eight rows, original wave32 reduction. No precision/storage change.
+ * Only aligned pointers are admitted; failure leaves the plan untouched. */
+typedef struct { uint32_t grid_x, threads; } lie_qwen_hc_down8_plan;
+bool lie_qwen_hc_down8_plan_make(uint32_t storage_type, uint32_t rows,
+    uint32_t output_width, uint32_t input_width, uintptr_t weights,
+    uintptr_t input, lie_qwen_hc_down8_plan *);
+/* Internal gfx1151 cache-projection candidate. Full groups use the existing
+ * eight-row arithmetic; trailing rows retain the generic numerical path.
+ * No dtype conversion, allocation or change to cache history. */
+typedef struct {
+ uint32_t grid_x, groups, threads, consumed_rows, tail_rows;
+} lie_qwen_hc_cache_rows_plan;
+bool lie_qwen_hc_cache_rows_plan_make(uint32_t storage_type, uint32_t rows,
+    uint32_t output_width, uint32_t input_width, uintptr_t weights,
+    uintptr_t input, lie_qwen_hc_cache_rows_plan *);
 /* Existing geometry/eligibility only. No allocation, device access, scheduling
  * or precision change. Invalid/index-overflow leaves output unchanged. */
 bool lie_qwen_hc_plan_make(lie_qwen_hc_operation,const lie_qwen_hc_shape *,lie_qwen_hc_plan *);

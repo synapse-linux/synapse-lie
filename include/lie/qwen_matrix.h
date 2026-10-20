@@ -33,7 +33,8 @@ typedef enum {
     LIE_QWEN_DENSE_Q8_I8,
     LIE_QWEN_DENSE_F32_BLAS,
     LIE_QWEN_DENSE_F16_BLASLT,
-    LIE_QWEN_DENSE_BF16_BLASLT
+    LIE_QWEN_DENSE_BF16_BLASLT,
+    LIE_QWEN_DENSE_Q8_PLANAR
 } lie_qwen_dense_route;
 typedef struct {
     uint32_t storage_type, k, m, rows;
@@ -71,10 +72,16 @@ lie_qwen_gated_dense_route lie_qwen_gated_dense_pre_route(
     const lie_qwen_gated_dense_request *);
 lie_qwen_gated_dense_route lie_qwen_gated_dense_activation_route(
     const lie_qwen_gated_dense_request *);
+/* Internal exact-verifier candidate. Admit only the original shared Q8
+ * gate/up/down chain qualified against native singleton arithmetic. The
+ * caller owns an exact row group, contiguous shared scratch and one stream.
+ * This predicate does not change ordinary dense dispatch or allocate state. */
+bool lie_qwen_shared_rows_candidate(const lie_qwen_gated_dense_request *);
 /* Static row-policy IDs are distinct from observed launcher routes above.
  * storage_type in the public snapshot remains the original GGUF type, even
  * when the existing uploader creates an F16 numerical view of a router. */
-enum { LIE_QWEN_POLICY_Q8=8,LIE_QWEN_POLICY_F32,LIE_QWEN_POLICY_F16,LIE_QWEN_POLICY_BF16 };
+enum { LIE_QWEN_POLICY_Q8=8,LIE_QWEN_POLICY_F32,LIE_QWEN_POLICY_F16,LIE_QWEN_POLICY_BF16,
+       LIE_QWEN_POLICY_Q8_PLANAR };
 typedef struct {
     lie_kernel_plan_info plan;
     uint32_t device_type[LIE_KERNEL_PLAN_MAX_ENTRIES];
@@ -89,6 +96,12 @@ void lie_qwen_matrix_observer_init(lie_qwen_matrix_observer *,uint64_t max_half_
 lie_status lie_qwen_matrix_observer_bind(lie_qwen_matrix_observer *,const char *role,
     uint32_t source_type,uint32_t device_type,uint32_t k,uint32_t m,
     uint16_t indices[2],lie_error *);
+/* After model preparation and all descriptor bindings, before any launch.
+ * Admit the prepared output mirror for singleton ordinary decode only; retain
+ * native semantic prefill, including singleton final logits, and other row
+ * regimes. No pointer or GPU work in the plan. */
+lie_status lie_qwen_matrix_observer_bind_planar(lie_qwen_matrix_observer *,
+    const uint16_t indices[2],lie_error *);
 /* Called only after a successful Dense launcher return. This is a host call
  * witness, including graph construction, not a count of replayed GPU kernels.
  * Bounds/type/route mismatch is sticky and refuses the next owner snapshot. */

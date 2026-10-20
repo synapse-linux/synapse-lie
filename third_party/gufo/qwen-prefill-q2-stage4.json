@@ -1,0 +1,18 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "kernels/hip/qwen_flash/routed.hpp::RoutedQ2HalfStorageKernel<...,128,48,2,...>",
+  "candidate": "Same Q2-only body, real four-block staging with BK4 and exactly the same ordered palette/WMMA/inverse/half epilogue",
+  "runtime_caller": "Shared provider RoutedQ2ScaledHalfGemm -> C17 request/shape plan -> lie_hip_qwen_routed, both bench/server",
+  "format_adapter": "Original Q2_K252byte rows, physicalK768/logical640, no conversion",
+  "invariants": [
+    "Original F32 affine coefficients and four-half palette",
+    "40ordered K16 products/output",
+    "Same routing/output tile and inverse scale/half rounding",
+    "All producers/readers enclosed by block-wide barriers"
+  ],
+  "default": "BK2 original; stage4 diagnostic OFF",
+  "qualification": "evidence/q2-ar-prefill-recovery-20261019/r24-q2-stage4/STATUS.json",
+  "performance": "R26 control1585.760 versus BK41534.223PP at2K(-3.250%);all2/4/6/8K depths regress. R27 frozen review1 is preserved; corrected offline interpretation verifies48selected prefill calls,+46.199ms target cost. BK4 remains OFF.",
+  "mtp": "Paused"
+}

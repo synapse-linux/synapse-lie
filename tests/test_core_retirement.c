@@ -37,6 +37,10 @@ static lie_core *start(unsigned width, bool live) {
   lie_core_options options;lie_core_options_init(&options);
   options.model_path=":fixture:";options.context=128;options.chunk=4;
   options.max_active=width;options.cache_policy.enabled=false;
+  /* A zero retention budget deliberately forbids idle live KV sessions.
+   * Resident-close fault cases need an explicit live budget; snapshot policy
+   * remains disabled. Keep the nonresident close cases completely cache-off. */
+  options.live_session_cache=live;
   options.prefix_cache_bytes=0;
   lie_core *core=lie_core_create(&options);assert(core);
   wait_state(core,LIE_READY);assert(!snapshot(core).blocked);return core;

@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Running benchmarks
 
+
+Latest measured original-Q2 Strix Halo results:
+[October20 shared-core AR/MTP through256K](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-core-256k/README.md),
+PP2048/TG128, C1, all128 physical frontiers. Exact options, checkpoint
+accounting, input/build identities and the complete CSV accompany the tables.
+
 [Results and graphs by model/platform](../benchmarks/README.md) · [Build](BUILD.md)
 
 `synapse-lie-bench` uses one primary measurement: an advancing raw-text corpus.
@@ -89,24 +95,37 @@ adopted v2's ignore-EOS contract; v1 output is not a matched v2 comparison.
 `synapse-lie-bench --suite corpus-walk-core` runs an advancing physical-ID
 corpus through the same C17 core used by the server and `--suite core`. It is
 explicit because the default `corpus-walk-v2` remains the saved historical
-performance reference. The new suite currently accepts C1, a JSON integer
-array with `--tokens-file`, additive frontiers, one repetition, no warmup,
-greedy `--ignore-eos`, and RAM prefix caching. `--mtp` selects the admitted
-predictor on the same route. For example:
+performance reference. The core suite accepts C1, a JSON integer array with
+`--tokens-file` and additive frontiers. Its default `core-corpus-walk-v2` uses
+one repetition, no warmup, 128 greedy tokens ignoring EOS, and a temporary
+core-owned checkpoint independent of serving RAM/SSD quotas. It follows the
+[original DS4 checkpoint/replay cycle](../development/DS4-BENCH-CACHE-PARITY-2026-10-20.md).
+`--mtp` selects the admitted predictor on the same route. For example:
 
 ```sh
 synapse-lie-bench --suite corpus-walk-core --model MODEL.gguf \
   --tokens-file physical-ids.json --output results/core-corpus.jsonl \
   --ctx-start 2048 --ctx-max 8192 --step-incr 2048 \
   --ctx-alloc 133760 --prefill-chunk 2048 --gen-tokens 128 \
-  --kv-cache-ram-mb 8192 --ignore-eos --warmups 0 --repetitions 1
+  --warmups 0 --repetitions 1
 ```
 
 Each `walk_point` records the exact cached prefix, new physical tokens,
-executor-call PP/TG duration and rate. Capture/restore and queue time are
-outside those rates. Its `core-corpus-walk-v1` measurement contract is distinct
-from direct `corpus-walk-v2`; do not compare their absolute rates as matched
-measurements. Compare AR and MTP within the same suite and geometry.
+PP/TG duration and rate, `restore_method`, snapshot payload bytes and separate
+capture, restore and replay durations. The temporary payload limit defaults to
+1 GiB; unsupported or larger states replay outside PP/TG, without a manually
+sized RAM cache. `--restore replay` forces this path. The final point captures
+no new checkpoint. PP/TG use whole owner-phase elapsed time, including readiness
+and orchestration; PP counts only new physical tokens. Per-call timers remain
+separate in job records.
+
+`--restore cache` with positive `--kv-cache-ram-mb` retains the previous
+`core-corpus-walk-v1` diagnostic. With row preparation, that route uses
+`prepared_phase_elapsed`: it includes the asynchronous row preparation from
+submission through the completed forward. Otherwise it uses
+`completed_executor_calls`. Capture/restore and queue time are outside those
+rates. Historical core v1 and direct `corpus-walk-v2` receipts retain their
+recorded contracts; compare rates only with the stated timing scope.
 
 CPU synthetic fixtures validate parsing, physical prefix hashes, restoration,
 phase bounds and reactive batch dispatch. They are **not** model inference or
@@ -138,6 +157,45 @@ cancellation, epoch and overflow semantics. The matching r70 HIP build is
 qualified. The [sparse-attention component gate](../development/validation/attention-fixture-point-2026-10-07.json)
 checks generated inputs through 1M; actual original-weight dispatch and matched
 observer cost remain open.
+
+## Shared-core literal prompt catalog and cache OFF
+
+`--suite core --prompt-type KEY` selects a complete literal from
+[`data/bench/prompts.yaml`](../../data/bench/prompts.yaml), imported from the
+committed `feature/develop-features` catalog at `c3628496`. Its thirteen keys
+include `mixed`, `repetitive`, code, proof, procedural, chat and prose requests.
+`--prompt-catalog FILE` selects another bounded flat YAML mapping. Sources are
+mutually exclusive. The bundled default is located beside the executable under
+`bench-data/`, independent of the working directory. Exact catalog/text hashes,
+byte counts and selected key are recorded. Preserve the per-entry licenses;
+the complete catalog is not MIT-only.
+
+```sh
+build/strix-halo/synapse-lie-bench --suite core --model /path/to/model.gguf \
+  --prompt-type repetitive --context 8192 --prefill-chunk 2048 --tg 128 \
+  --kv-cache-ram-mb 0 --kv-live-session-cache off \
+  --warmups 1 --repetitions 1 --mtp \
+  --output results/repetitive-mtp.jsonl
+```
+
+For regular `--suite core` requests, `--kv-cache-ram-mb 0` disables retained host snapshots. The separate
+`--kv-live-session-cache off` switch closes idle device sessions. With both
+settings and no SSD tier, every request starts without reused KV.
+Verify actual `cached_tokens`, `live_cached_tokens` and `ssd_cached_tokens` in
+the saved jobs. Active attention KV remains necessary for generation.
+
+The physical-ID `corpus-walk-core` default uses a separate temporary checkpoint,
+even with a zero serving RAM budget. To measure genuinely cold full prefixes,
+select `--restore cold` with RAM and idle-live reuse disabled. That diagnostic
+records `core-cold-corpus-walk-v1`: each point evaluates its entire physical prefix
+from a fresh sequence. A cold8K point therefore prefills8K, not2048 new tokens.
+Do not compare it as equivalent incremental PP2048 work. The literal catalog
+also has no padding, Chat template or token-count calibration: its Gufo-derived
+`mixed`/`repetitive` fixtures contain a2048-**word** budget. Recorded actual
+prompt tokens govern rates. Use `--chat-file` to test the server parser/template
+through the same core; use the HTTP conversation suite below for the complete
+calibrated Gufo recipe. This branch adds catalog selection to `core` only;
+it does not replace the physical-ID corpus-walk input contract.
 
 ## Legacy diagnostic: Gufo conversation curve
 

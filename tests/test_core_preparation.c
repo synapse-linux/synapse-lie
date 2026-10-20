@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Controlled I/O readiness + independent clock oracle. NOT-INFERENCE. */
 #include "lie/core.h"
+#include "lie/core_checkpoint.h"
 #include "fake_executor.h"
 #include "preparation_fixture.h"
 #include <assert.h>
@@ -354,7 +355,41 @@ static void lookahead_steering(void) {
            applied.results[0].actual_position==2&&applied.results[1].actual_position==5);
     lie_job_release(a);stop(c);assert(!unlink(bank));
 }
+static void checkpoint_replay_timing(bool cancel) {
+    lie_core *c=start(2,false);
+    int32_t tokens[]={0,1,3,4,5,6,7,8};
+    lie_core_request r;lie_core_request_init(&r);
+    r.kind=LIE_INPUT_TOKENS;r.tokens=tokens;r.token_count=4;r.max_tokens=1;
+    lie_core_checkpoint_options options={.capture_prompt=true,.max_payload_bytes=0};
+    lie_job *first=NULL;assert(!lie_core_submit_checkpoint(c,&r,&options,&first));submitted(1);
+    atomic_store(&now_ns,200);preparation_fixture_complete(1,false);
+    retired(first,LIE_FINISH_LENGTH);
+    lie_core_checkpoint *prefix=NULL;
+    assert(lie_job_prompt_checkpoint(first,&prefix,NULL)==LIE_OK);
+    lie_job_release(first);
+    options=(lie_core_checkpoint_options){.resume=prefix};r.token_count=8;
+    lie_job *next=NULL;assert(!lie_core_submit_checkpoint(c,&r,&options,&next));
+    lie_core_checkpoint_release(&prefix);wait_submitted(1,2);
+    if(cancel) {
+        lie_job_cancel(next);retired(next,LIE_FINISH_CANCEL);
+        preparation_fixture_complete(1,false);
+    }else {
+        atomic_store(&now_ns,400);preparation_fixture_complete(1,false);
+        wait_submitted(1,3);
+        atomic_store(&now_ns,700);preparation_fixture_complete(1,false);
+        lie_job_info done=retired(next,LIE_FINISH_LENGTH);
+        assert(done.checkpoint_replayed_tokens==4&&done.checkpoint_replay_calls==1);
+        assert(done.checkpoint_replay_ns==200&&done.prefill_tokens==4&&done.prefill_calls==1);
+        assert(done.prefill_ns==300&&done.checkpoint_prefill_ns==300);
+        assert(done.timing_valid&&done.prefill_timing_scope==LIE_TIMING_PREPARED_PHASES);
+        /* Physical-work totals include the initial prompt, replay and suffix. */
+        assert(rates(c).prefill.tokens==12);
+    }
+    lie_job_release(next);stop(c);
+}
 int main(void) {
+    checkpoint_replay_timing(false);checkpoint_replay_timing(true);
+
     queued_cancel_while_full(LIE_SCHEDULE_SWEEP,1);
     queued_cancel_while_full(LIE_SCHEDULE_FAIR,1);
     queued_cancel_while_full(LIE_SCHEDULE_SWEEP,2);

@@ -17,4 +17,5 @@ unsigned preparation_fixture_hint_attempts(unsigned tag);
 unsigned preparation_fixture_promotions(unsigned tag);
 void preparation_fixture_hold_forward(bool);
 bool preparation_fixture_forward_waiting(void);
+void preparation_fixture_deferred_binding(void);
 #endif

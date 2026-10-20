@@ -29,6 +29,10 @@ typedef struct {
     uint32_t context_tokens, chunk_tokens, kept_hidden_rows;
     bool mtp;
     lie_qwen_session_control_result *result; /* Optional borrowed exception detail. */
+    /* Full predictor caches leave one known-successor row at each prefill
+     * boundary. Consume it before the next target chunk, including after a
+     * prefix restore. False preserves the decode-only predictor contract. */
+    bool mtp_prefill_cache;
 } lie_qwen_session_execution;
 /* Caller-serialized, nonreentrant host/device root. Inputs are readable,
  * retained for the whole operation and disjoint from mutable host storage.
@@ -66,14 +70,16 @@ typedef enum {
     LIE_QWEN_DECODE_ACCEPT = 1,
     LIE_QWEN_DECODE_RESULT = 2,
     LIE_QWEN_DECODE_REWIND = 3,
-    LIE_QWEN_DECODE_DEFER = 4
+    LIE_QWEN_DECODE_DEFER = 4,
+    LIE_QWEN_DECODE_RESULT_APPEND = 5
 } lie_qwen_decode_commit_action;
 typedef struct {
     const int32_t *chain;
     size_t chain_count, keep;
     uint32_t base;
-    bool speculative, stop, has_correction;
+    bool speculative, stop, has_correction, correction_replayed;
     int32_t correction;
+    uint32_t lookup_start, copied;
 } lie_qwen_decode_commit_plan;
 typedef lie_status (*lie_qwen_decode_commit_leaf)(void *,
     lie_qwen_decode_commit_action, const int32_t *, size_t, lie_error *);
@@ -95,7 +101,14 @@ typedef enum {
     LIE_QWEN_PREPARE_CATCH_UP = 7,
     LIE_QWEN_PREPARE_INIT_PENDING = 8,
     LIE_QWEN_PREPARE_APPEND_DRAFT = 9,
-    LIE_QWEN_PREPARE_MTP_FORWARD = 10
+    LIE_QWEN_PREPARE_MTP_FORWARD = 10,
+    /* Lookup-only leaves. SAMPLE_MODE still binds the neural vocabulary after
+     * a greedy copy miss; LOOKUP_MODE reads sampler facts without that work. */
+    LIE_QWEN_PREPARE_LOOKUP_MODE = 11,
+    LIE_QWEN_PREPARE_COPY_APPEND = 12,
+    LIE_QWEN_PREPARE_CATCH_UP_NO_HEAD = 13,
+    LIE_QWEN_PREPARE_REFRESH_DRAFT = 14,
+    LIE_QWEN_PREPARE_LOOKUP_READY = 15
 } lie_qwen_decode_prepare_action;
 typedef struct {
     size_t max_tokens, history_tokens, context_tokens, max_speculative;
@@ -104,12 +117,34 @@ typedef struct {
     int32_t anchor;
     bool has_result, stop_at_eos, mtp_enabled, defer_head;
     bool has_batch_drafts, sampled, gpu_greedy, stop;
+    int32_t copy_token;
 } lie_qwen_decode_prepare_state;
 typedef lie_status (*lie_qwen_decode_prepare_leaf)(void *,
     lie_qwen_decode_prepare_action, lie_qwen_decode_prepare_state *, lie_error *);
 lie_status lie_qwen_decode_prepare(lie_qwen_mtp_length *,
     lie_qwen_decode_prepare_state *, lie_qwen_decode_prepare_leaf,
     void *, lie_error *);
+/* Request-local borrowed binding. C17 owns the lookup cap/source/count and
+ * selects every copied ID. INIT_PENDING creates exactly the anchor; APPEND
+ * leaves append exactly one ID to this I32 chain. COPY_APPEND also publishes
+ * a point-mass proposal in sampled mode, with no sampler draw or Accept call.
+ * REFRESH_DRAFT binds the completed neural head after catch-up; LOOKUP_READY
+ * projects final width/mode into pending metadata. A failed leaf preserves
+ * its partial pending state for normal caller invalidation/retirement.
+ * Committed history and its index stay immutable through these callbacks,
+ * and committed storage is disjoint from the mutable pending chain. */
+typedef struct {
+    lie_qwen_prompt_lookup *owner;
+    const int32_t *committed;
+    size_t count;
+    lie_session_buffer *chain;
+    lie_qwen_prompt_lookup_stop is_stop;
+    void *stop_context;
+    uint32_t cap, source_start, copied;
+} lie_qwen_decode_lookup;
+lie_status lie_qwen_decode_prepare_lookup(lie_qwen_mtp_length *,
+    lie_qwen_decode_prepare_state *, lie_qwen_decode_lookup *,
+    lie_qwen_decode_prepare_leaf, void *, lie_error *);
 /* Verify a prepared speculative chain before device rollback. C17 owns the
  * accept/stop/reject order and correction publication. The provider lends its
  * unchanged greedy predictions, sampled residual and deterministic verifier;
@@ -151,7 +186,8 @@ lie_status lie_qwen_decode_verify(lie_qwen_decode_verify_state *,
 typedef enum {
     LIE_QWEN_FINISH_SET_STOP = 1,
     LIE_QWEN_FINISH_ROLLBACK = 2,
-    LIE_QWEN_FINISH_COPY_LOGITS = 3
+    LIE_QWEN_FINISH_COPY_LOGITS = 3,
+    LIE_QWEN_FINISH_REPLAY_CORRECTION = 4
 } lie_qwen_decode_finish_action;
 typedef struct {
     const int32_t *chain;
@@ -159,7 +195,9 @@ typedef struct {
     uint32_t base;
     int32_t correction;
     bool speculative, sampled, gpu_greedy, gpu_verification;
-    bool stop, has_correction, commit_attempted;
+    bool stop, has_correction, eager_correction, correction_replayed;
+    bool commit_attempted;
+    uint32_t lookup_start, copied;
 } lie_qwen_decode_finish_state;
 typedef lie_status (*lie_qwen_decode_finish_leaf)(void *,
     lie_qwen_decode_finish_action, const lie_qwen_decode_finish_state *,
@@ -223,6 +261,14 @@ lie_status lie_qwen_snapshot_restore_commit(lie_qwen_session_host *,
     lie_qwen_mtp_length *policy, const lie_qwen_mtp_length *restored_policy,
     lie_session_buffer *staged_tokens, lie_session_buffer *staged_logits,
     uint32_t position, uint32_t hidden_rows, lie_error *);
+/* Lookup-aware restore refuses missing/out-of-range state before mutation.
+ * The index rebuilds lazily; the saved request boundary and resume survive.
+ * The legacy restore entry point refuses a lookup-enabled host. */
+lie_status lie_qwen_snapshot_restore_lookup_commit(lie_qwen_session_host *,
+    lie_qwen_mtp_length *policy, const lie_qwen_mtp_length *restored_policy,
+    lie_session_buffer *staged_tokens, lie_session_buffer *staged_logits,
+    uint32_t position, uint32_t hidden_rows,
+    const lie_qwen_prompt_lookup_state *, lie_error *);
 /* Rebinding an image prompt invalidates an existing physical history only if
  * its consumed-image identity changes. The caller borrows both identities;
  * attach is a nonthrowing device leaf and publishes no C++ prompt pointer.

@@ -9,6 +9,15 @@
 #include <stdlib.h>
 #include <string.h>
 struct lie_qwen_ngram { lie_qwen_ngram_info info; };
+/* First-party resource policy; independent of the indexing algorithm above. */
+size_t lie_qwen_ngram_cache_budget(lie_weight_encoding encoding,uint32_t elements,
+    size_t requested_bytes,bool expanded_candidate) {
+    const size_t default_bytes = (size_t)8 * 1024 * 1024;
+    if (expanded_candidate && encoding == LIE_WEIGHT_ENCODING_BF16 &&
+        elements == 160 && requested_bytes == default_bytes)
+        return (size_t)32 * 1024 * 1024;
+    return requested_bytes;
+}
 static lie_status fail(lie_error *e,lie_status s,const char *m) { if(e)snprintf(e->message,sizeof(e->message),"%s",m);return s; }
 static uint64_t mix(uint64_t x) {
     x+=UINT64_C(0x9e3779b97f4a7c15);x=(x^(x>>30))*UINT64_C(0xbf58476d1ce4e5b9);x=(x^(x>>27))*UINT64_C(0x94d049bb133111eb);return x^(x>>31);

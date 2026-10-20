@@ -1,0 +1,37 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "spdx": "MIT",
+  "scope": "Native exact-verifier shared Q8 chain, rows2..8, original gate/up K2560/M640 and down K640/M2560. R239 whole-chain singleton/grouped numeric gate; no numerical source changes. Top-k/routed/AR/prefill remain unchanged. Model/performance qualification pending; diagnostic default OFF.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                          bool router_ready) const {",
+      "new": "                          bool router_ready, bool shared_ready) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                  bool router_ready = false) const;",
+      "new": "                  bool router_ready = false, bool shared_ready = false) const;\n  bool MoeShared(const DeviceLayer& l, const float* x,\n                 std::uint32_t n_tokens, std::string* error_msg) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  // The shared expert (gated by the last router row) does not depend on\n  // routing. Queue its GEMMs after the count download, then prepare the\n  // routed dispatch on the CPU without waiting for these GEMMs to finish.\n  hc_state_.shared_half_ready = false;\n  if (!GatedDense(l.shexp_up, l.shexp_gate, x, s_.shexp_up, n_tokens,\n                  &l.shexp_down, error_msg)) {\n    return false;\n  }\n  if (lie_qwen_hc_take_shared_half(&hc_state_)) {\n    if (!DenseF16Gemm(l.shexp_down.data, s_.shexp_half, s_.shexp_out, n_tokens,\n                      l.shexp_down.rows, l.shexp_down.cols, stream_)) {\n      AssignError(error_msg, \"shared expert F16 GEMM failed\");\n      return false;\n    }\n  } else if (!Dense(l.shexp_down, s_.shexp_up, s_.shexp_out, n_tokens,\n                    error_msg)) {\n    return false;\n  }\n  return true;\n}",
+      "new": "  return shared_ready || MoeShared(l, x, n_tokens, error_msg);\n}\n\nbool Executor::MoeShared(const DeviceLayer& l, const float* x,\n                         std::uint32_t n_tokens, std::string* error_msg) const {\n  // Independent of routing. Keep the original quantization, fused SiLU,\n  // down projection and pending-half lifetime in one implementation.\n  hc_state_.shared_half_ready = false;\n  if (!GatedDense(l.shexp_up, l.shexp_gate, x, s_.shexp_up, n_tokens,\n                  &l.shexp_down, error_msg)) {\n    return false;\n  }\n  if (lie_qwen_hc_take_shared_half(&hc_state_)) {\n    if (!DenseF16Gemm(l.shexp_down.data, s_.shexp_half, s_.shexp_out, n_tokens,\n                      l.shexp_down.rows, l.shexp_down.cols, stream_)) {\n      AssignError(error_msg, \"shared expert F16 GEMM failed\");\n      return false;\n    }\n  } else if (!Dense(l.shexp_down, s_.shexp_up, s_.shexp_out, n_tokens,\n                    error_msg)) {\n    return false;\n  }\n  return true;\n}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (router_ready && !Dense(l.router, base.mixed, base.router, rows, error_msg))\n    return false;\n  try {",
+      "new": "  if (router_ready && !Dense(l.router, base.mixed, base.router, rows, error_msg))\n    return false;\n  const lie_qwen_gated_dense_request shared_request{\n      {static_cast<std::uint32_t>(l.shexp_up.type), l.shexp_up.cols, l.shexp_up.rows},\n      {static_cast<std::uint32_t>(l.shexp_gate.type), l.shexp_gate.cols, l.shexp_gate.rows},\n      {static_cast<std::uint32_t>(l.shexp_down.type), l.shexp_down.cols, l.shexp_down.rows},\n      rows, static_cast<std::uint32_t>(options_.max_batch), model_->max_half_cols(),\n      prefill_phase, true};\n  const char* shared_option = std::getenv(\"LIE_QWEN_MTP_SHARED_ROWS\");\n  const bool shared_ready = shared_option && std::strcmp(shared_option, \"1\") == 0 &&\n      lie_qwen_shared_rows_candidate(&shared_request);\n  // Shared outputs have independent row slices. Quantization slots remain\n  // single-consumer on stream_; all inputs are consumed before row views\n  // and the later grouped routed-expert preparation reuse those slots.\n  if (shared_ready && !MoeShared(l, base.mixed, rows, error_msg)) return false;\n  try {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (!MoePrepare(l, s_.mixed, 1, error_msg, router_ready)) {",
+      "new": "      if (!MoePrepare(l, s_.mixed, 1, error_msg, router_ready, shared_ready)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "// Router reuse is separately qualified and opt-in. Shared expert, fixed\n// four-row Q2 down and epilogue retain their existing arithmetic. Scratch publication remains ordered",
+      "new": "// Router and shared reuse are separately qualified opt-ins. Fixed\n// four-row Q2 down and epilogue retain their existing arithmetic. Scratch publication remains ordered"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in MIT DS4 Qwen first plain cycle, greedy 2/3-row adaptive scheduling and target-hidden predictor seeding; still requires numerical and throughput qualification. DS4 source commit 0aaea5a238fb.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  lie_qwen_mtp_length_set_exact_serial(\n      &draft_length_, !Ds4MtpVector() ||\n      request.sampler->config().uses_random_sampling());\n  lie_error error{};",
+      "new": "  const bool ds4_cycle=Ds4MtpVector() && MtpEnabled() &&\n      !batch_drafts.has_value() && request.sampler->config().can_use_unmodified_argmax();\n  lie_qwen_mtp_length_set_ds4_cycle(&draft_length_,ds4_cycle);\n  lie_qwen_mtp_length_set_exact_serial(&draft_length_,!ds4_cycle);\n  lie_error error{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if(status!=LIE_OK && error.message[0])AssignError(error_msg,error.message);\n  if(state.commit_attempted)lie::session_storage::Check(status);\n  return status==LIE_OK;\n}\n\nbool Session::DecodeStep",
+      "new": "  if(status!=LIE_OK && error.message[0])AssignError(error_msg,error.message);\n  if(state.commit_attempted)lie::session_storage::Check(status);\n  if(status==LIE_OK && !state.speculative && draft_length_.ds4_cycle_enabled)\n    exec.MtpRewind(*session_,base);\n  return status==LIE_OK;\n}\n\nbool Session::DecodeStep"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "Ds4MtpVector() && !sampler.config().uses_random_sampling() ? 3u : 2u",
+      "new": "Ds4MtpVector() && !state->has_batch_drafts &&\n                           !sampler.config().uses_random_sampling() ? 3u : 2u"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "state->gpu_greedy=Ds4MtpVector() &&\n              sampler.config().can_use_unmodified_argmax();",
+      "new": "state->gpu_greedy=Ds4MtpVector() && !state->has_batch_drafts &&\n              sampler.config().can_use_unmodified_argmax();"
+    }
+  ]
+}

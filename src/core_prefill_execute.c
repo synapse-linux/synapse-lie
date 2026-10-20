@@ -9,7 +9,7 @@ static void begin_prefill_call(lie_core *w, lie_job *j) {
     pthread_mutex_lock(&w->gate);
     if (w->dispatch) abort();
     w->dispatch=j; j->executing=true;
-    w->info.executor_phase=LIE_EXECUTOR_PREFILL;
+    w->info.executor_phase=j->replay_until>j->fed ? LIE_EXECUTOR_RESTORE : LIE_EXECUTOR_PREFILL;
     ++w->info.prefill_started;
     pthread_mutex_unlock(&w->gate);
 }
@@ -22,12 +22,18 @@ static void record_prefill_call(lie_job *j, bool started_ok, uint64_t started,
     if (prepared)
         lie_core_preparation_end(j, status, completed_input, ended, ended_ok);
     pthread_mutex_lock(&j->gate);
-    uint64_t *total=&j->info.prefill_ns;
+    bool replay=j->replay_until>j->fed;
+    uint64_t *total=replay?&j->info.checkpoint_replay_ns:&j->info.prefill_ns;
     if (!prepared && (!started_ok || !ended_ok || ended<started || ended-started>UINT64_MAX-*total))
         j->info.timing_valid=false;
     else if (!prepared) *total+=ended-started;
-    ++j->info.prefill_calls;
-    j->info.prefill_tokens+=completed_input;
+    if (replay) {
+        ++j->info.checkpoint_replay_calls;
+        j->info.checkpoint_replayed_tokens+=completed_input;
+    } else {
+        ++j->info.prefill_calls;
+        j->info.prefill_tokens+=completed_input;
+    }
     pthread_mutex_unlock(&j->gate);
     lie_core *w=j->owner;
     pthread_mutex_lock(&w->gate);
@@ -104,12 +110,26 @@ static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
     return;
   }
 
+  bool replay=j->replay_until>j->fed;
   j->fed += add;
   j->position = (uint32_t)j->fed;
+  if (replay && j->fed == j->replay_until) {
+    j->replay_until=0;
+    lie_core_checkpoint_release(&j->resume_checkpoint);
+    lie_core_checkpoint_prefill_begin(j);
+  }
   rc = lie_core_steering_refresh(j, error);
   if (rc != LIE_OK) {
     lie_worker_poison(w, error);
     lie_core_finish_job(w, index, LIE_FINISH_BACKEND, error->message);
+    return;
+  }
+  if (j->explicit_checkpoint) {
+    rc=lie_core_checkpoint_capture(w,j,error);
+    if (rc!=LIE_OK) {
+      if (rc!=LIE_CANCELLED) lie_worker_poison(w,error);
+      lie_core_finish_job(w,index,rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_BACKEND,error->message);
+    }
     return;
   }
   bool cold = !j->capture_checked && j->checkpoint &&

@@ -84,6 +84,7 @@ int main(void) {
         "  path: Qwen-Vision.gguf\n"
         "kv_cache:\n"
         "  enabled: true\n"
+        "  live_sessions: true\n"
         "  ram_mb: 64\n"
         "  policy:\n"
         "    enabled: true\n"
@@ -111,6 +112,8 @@ int main(void) {
     assert(config.profile.vision_enabled);
     assert(config.profile.kv_cache_ram_set &&
            config.profile.kv_cache_ram_bytes == UINT64_C(64) * 1024u * 1024u);
+    assert(config.profile.kv_live_sessions_set &&
+           config.profile.kv_live_sessions);
     assert(config.profile.cache_policy_set && !config.profile.cache_policy.text_prefix);
     assert(config.profile.max_output_tokens_set &&
            config.profile.max_output_tokens == 2048);
@@ -141,6 +144,7 @@ int main(void) {
            core.max_active == 4);
     assert(core.mtp_draft_tokens == 4);
     assert(core.prefix_cache_bytes == UINT64_C(64) * 1024u * 1024u);
+    assert(core.live_session_cache);
     assert(!core.cache_policy.text_prefix);
     assert(generation.max_output_tokens == 2048);
     assert(generation.reasoning.mode == LIE_THINKING_OFF);

@@ -41,7 +41,13 @@ static unsigned context_bin(uint32_t context) {
 static unsigned min_u(unsigned a,unsigned b){return a<b?a:b;}
 static unsigned max_u(unsigned a,unsigned b){return a>b?a:b;}
 static float max_f(float a,float b){return a>b?a:b;}
-void lie_qwen_mtp_cycle_costs(uint32_t context,uint32_t concurrency,float costs[8]) {
+/* MIT Gufo a38917ab986c57f17c97b512f9ed985935f9116d changes only this
+ * cost row and the cached-vector probing/skip policy below. Preserve the
+ * legacy table and interpolation for retained executors and snapshots. */
+static const float cached_vector_c1[8] =
+    {38.5F,47.3F,56.1F,65.7F,74.1F,82.2F,89.7F,96.8F};
+void lie_qwen_mtp_cycle_costs_for(lie_qwen_mtp_policy policy,uint32_t context,
+    uint32_t concurrency,float costs[8]) {
     const unsigned cohort=concurrency<=1?0:concurrency<=2?1:
                           concurrency<=4?2:concurrency<=6?3:4;
     const unsigned interval=context<=4096?0:1;
@@ -49,7 +55,9 @@ void lie_qwen_mtp_cycle_costs(uint32_t context,uint32_t concurrency,float costs[
         ? (float)context/4096.0F
         : (float)(min_u(context,262144U)-4096)/28672.0F;
     for(size_t i=0;i<8;++i) {
-        const float low=cycle_ms[interval][cohort][i];
+        const float low=policy==LIE_QWEN_MTP_POLICY_CACHED_VECTOR &&
+            interval==0 && cohort==0 ? cached_vector_c1[i] :
+            cycle_ms[interval][cohort][i];
         const float high=cycle_ms[interval+1][cohort][i];
         costs[i]=low+fraction*max_f(high-low,0.0F);
         if(fraction>1.0F && i!=0) {
@@ -57,6 +65,9 @@ void lie_qwen_mtp_cycle_costs(uint32_t context,uint32_t concurrency,float costs[
             costs[i]=max_f(costs[i],costs[i-1]+marginal);
         }
     }
+}
+void lie_qwen_mtp_cycle_costs(uint32_t context,uint32_t concurrency,float costs[8]) {
+    lie_qwen_mtp_cycle_costs_for(LIE_QWEN_MTP_POLICY_LEGACY,context,concurrency,costs);
 }
 uint32_t lie_qwen_mtp_batch_choose(const lie_qwen_mtp_batch *owner,
     const lie_qwen_mtp_batch_row *rows,size_t count,uint32_t context,
@@ -73,7 +84,10 @@ uint32_t lie_qwen_mtp_batch_choose(const lie_qwen_mtp_batch *owner,
     const bool stable=owner->last_concurrency==count &&
         owner->last_context_bin==bin && owner->stable_cycles>=2;
     if(stable && (cell->samples[0]==0 || cell->cycles%32<2))return 0;
-    float costs[8];lie_qwen_mtp_cycle_costs(context,(uint32_t)count,costs);
+    const bool cached=owner->policy==LIE_QWEN_MTP_POLICY_CACHED_VECTOR;
+    if(cached && stable && cell->samples[0]!=0 && cell->samples[1]<2)return 1;
+    float costs[8];lie_qwen_mtp_cycle_costs_for(owner->policy,context,
+        (uint32_t)count,costs);
     const float scale=cell->samples[0]?cell->milliseconds[0]/costs[0]:1.0F;
     for(unsigned width=0;width<=cap;++width)
         costs[width]=cell->samples[width]>=2?cell->milliseconds[width]:costs[width]*scale;
@@ -85,11 +99,22 @@ uint32_t lie_qwen_mtp_batch_choose(const lie_qwen_mtp_batch *owner,
         const float score=expected/costs[width];
         if(score>best_score*1.01F){best_score=score;best=width;}
     }
-    unsigned probe=cap;
-    for(size_t i=0;i<count;++i)probe=min_u(probe,rows[i].probe_depth);
-    if(probe>best && cell->samples[probe]<2)return probe;
+    if(!cached) {
+        unsigned probe=cap;
+        for(size_t i=0;i<count;++i)probe=min_u(probe,rows[i].probe_depth);
+        if(probe>best && cell->samples[probe]<2)return probe;
+    }
     if(cell->cycles%16==2)return min_u(cap,max_u(1U,best+1));
+    const unsigned probe_phase=(unsigned)(cell->cycles%16);
+    if(cached && stable && (probe_phase==3 || probe_phase==4) &&
+       cell->last_drafts!=0 && cell->samples[cell->last_drafts]<2)
+        return min_u(cap,cell->last_drafts);
     return best;
+}
+void lie_qwen_mtp_batch_skip_cycle(lie_qwen_mtp_batch *owner) {
+    if(!owner)return;
+    owner->last_concurrency=0;
+    owner->stable_cycles=0;
 }
 void lie_qwen_mtp_batch_observe(lie_qwen_mtp_batch *owner,size_t concurrency,
     uint32_t context,uint32_t drafts,float ms) {

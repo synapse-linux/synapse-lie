@@ -1,0 +1,211 @@
+{
+  "future_grant": false,
+  "host_checks": {
+    "asan_ubsan": "evidence/refactor-e09-v-mtp-corpus-20261018/r56/host-sanitizer-ctest.log",
+    "leak_sanitizer": false,
+    "normal": "evidence/refactor-e09-v-mtp-corpus-20261018/r56/host-normal-ctest.log"
+  },
+  "phase_complete": false,
+  "product_build": "evidence/refactor-e09-v-mtp-corpus-20261018/r56/product-build.json",
+  "product_identity_limit": "build_id is unrecorded; file/archive hashes and provider build receipt supply the identity binding.",
+  "products": {
+    "synapse-lie-bench": "4d1d8303016e12783df5d5a6d1d351f353ba73364905c46ca1ea8004ba13d6b8",
+    "synapse-lie-server": "f8e674cc012546da7f4961a6e9db3d1676a67dcb82a5c1b1a0b9b61c1f7ea27c"
+  },
+  "reference": {
+    "ds4_read_only_commit": "0aaea5a238fb41a35106a551e73c8409dfb751ac",
+    "license": "MIT",
+    "provider_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e"
+  },
+  "remaining": [
+    "Normal corpus MTP decode regression at6/8K",
+    "Sampled vector target verification, residual/RNG numerical acceptance",
+    "Current-source C2 and HTTP serving acceptance",
+    "MTP snapshot/cache restore and cancellation/fault/retry coverage",
+    "Provider Session/device KV retirement",
+    "E10 original vision and state",
+    "E11 deferred original-model family gates",
+    "E12 dependency and product/contracts retirement",
+    "E13 historical matched benchmark and owner handoff"
+  ],
+  "schema": "synapse-lie.refactor-e09-v-mtp-greedy-partial.v1",
+  "scope": "Embedded original Qwen Q2 greedy causal two/three-row verifier. Adaptive-depth semantics and per-row numerical operations retained. No sampled/serving/restore/fault or provider Session retirement acceptance.",
+  "source_sha256": {
+    "adapters/gufo-state/qwen-mtp-ds4-three-row-candidate-edits.json": "70f5a66b410cb209ed351097d704d20c7f26fe03826c32e241008ce39108b849",
+    "cmake/provider/Source.cmake": "97d8eaeb99d3eef913cf0ae1849a9edabdd0324657d6c26dda4923b855d431cf",
+    "include/lie/qwen_hc.h": "fda9c1d7d2751865d93688f370f832e35d45fbc64a1c3ea0bd41f809dbe48bde",
+    "src/models/qwen_hc.c": "2dbb20edfa60c701ec6d650bc497ea9bed060ba569927a31f3c608863f77c8e2",
+    "tests/test_qwen_hc_projection_route.cpp": "732632f666acff5a1107c306875ab6b9ea343a60d484ffa481c28e2b2ec86e48"
+  },
+  "status": "partial; E09.V and phase E remain open",
+  "windows": {
+    "forced-three-row": {
+      "artifact_count": 31,
+      "evidence": "evidence/refactor-e09-v-mtp-corpus-20261018/r56",
+      "external_retirement_passed": true,
+      "general_speed_qualified": false,
+      "independent_review_passed": true,
+      "plan_sha256": "9a298ea558d95ba1b728bb1a990fcd65b9ebac456be55cf8f0cfb5fa01c688ed",
+      "release_sha256": "3420554eebc4670ef574d3934b0c287a36470bc807cf65c701ae6c50e6642cdf",
+      "strong_sha256": "331ae9310aa362a57bafb49ad9979f5e01fb5b1f94573b1df58891dd11fdfdaf",
+      "unprofiled_rates_recorded": true
+    },
+    "normal-automatic-walk": {
+      "artifact_count": 31,
+      "evidence": "evidence/refactor-e09-v-mtp-corpus-20261018/r57",
+      "external_retirement_passed": true,
+      "general_speed_qualified": false,
+      "independent_review_passed": true,
+      "plan_sha256": "42391b6f386b6212bc46ef571da2c334117c2adb713e523d65f07c55aaa95d90",
+      "points": [
+        {
+          "context": 2048,
+          "pp_delta_pct": -0.005193294955818661,
+          "rates": {
+            "ar": {
+              "decode_tps": 27.969942512533265,
+              "prefill_tps": 1585.9600134081452
+            },
+            "mtp": {
+              "decode_tps": 28.900776744773303,
+              "prefill_tps": 1585.8776498267675
+            }
+          },
+          "tg_delta_pct": 3.3279804984330363
+        },
+        {
+          "context": 4096,
+          "pp_delta_pct": -0.14333462635592875,
+          "rates": {
+            "ar": {
+              "decode_tps": 27.988720960973154,
+              "prefill_tps": 1510.3448297304785
+            },
+            "mtp": {
+              "decode_tps": 30.00030624931987,
+              "prefill_tps": 1508.1799826120982
+            }
+          },
+          "tg_delta_pct": 7.187128311978341
+        },
+        {
+          "context": 6144,
+          "pp_delta_pct": -0.0465928414832284,
+          "rates": {
+            "ar": {
+              "decode_tps": 28.012929351304585,
+              "prefill_tps": 1496.0580579062944
+            },
+            "mtp": {
+              "decode_tps": 27.011691347172444,
+              "prefill_tps": 1495.361001946877
+            }
+          },
+          "tg_delta_pct": -3.5741995832560547
+        },
+        {
+          "context": 8192,
+          "pp_delta_pct": 1.2052359609674879,
+          "rates": {
+            "ar": {
+              "decode_tps": 27.98557247882595,
+              "prefill_tps": 1446.5570703803764
+            },
+            "mtp": {
+              "decode_tps": 27.265783480551733,
+              "prefill_tps": 1463.9914963885185
+            }
+          },
+          "tg_delta_pct": -2.572000264846519
+        }
+      ],
+      "release_sha256": "82372913a3d14e5d422cadae863d005b2b0e90470859749f4457b21c50c8a91f",
+      "strong_sha256": "62544f9337fa96327b4def6606520ad5edb46ea416fc931173534742c33ccdc2",
+      "unprofiled_rates_recorded": true
+    },
+    "repetitive-automatic-walk": {
+      "artifact_count": 31,
+      "evidence": "evidence/refactor-e09-v-mtp-corpus-20261018/r58",
+      "external_retirement_passed": true,
+      "general_speed_qualified": false,
+      "independent_review_passed": true,
+      "plan_sha256": "1d728c353f0f931d3a007614b41f7427a4d267585e0b0d276e8a3f2a0a39c379",
+      "points": [
+        {
+          "context": 2048,
+          "pp_delta_pct": -0.10840031567523889,
+          "rates": {
+            "ar": {
+              "decode_tps": 27.96937852021064,
+              "prefill_tps": 1616.6433800439377
+            },
+            "mtp": {
+              "decode_tps": 36.219402883062116,
+              "prefill_tps": 1614.8909335166272
+            }
+          },
+          "tg_delta_pct": 29.496630956208115
+        },
+        {
+          "context": 4096,
+          "pp_delta_pct": 0.03813931282423688,
+          "rates": {
+            "ar": {
+              "decode_tps": 27.969791883896114,
+              "prefill_tps": 1543.602877709497
+            },
+            "mtp": {
+              "decode_tps": 35.74315344742493,
+              "prefill_tps": 1544.1915972397906
+            }
+          },
+          "tg_delta_pct": 27.791989285427633
+        },
+        {
+          "context": 6144,
+          "pp_delta_pct": -0.13978540718238008,
+          "rates": {
+            "ar": {
+              "decode_tps": 27.985795714175957,
+              "prefill_tps": 1524.4832429164662
+            },
+            "mtp": {
+              "decode_tps": 35.734668369484815,
+              "prefill_tps": 1522.3522378079283
+            }
+          },
+          "tg_delta_pct": 27.68859150709706
+        },
+        {
+          "context": 8192,
+          "pp_delta_pct": -0.12853920857026635,
+          "rates": {
+            "ar": {
+              "decode_tps": 27.97696360468946,
+              "prefill_tps": 1509.8781456057322
+            },
+            "mtp": {
+              "decode_tps": 35.751759677834116,
+              "prefill_tps": 1507.9373601869952
+            }
+          },
+          "tg_delta_pct": 27.78999244879261
+        }
+      ],
+      "release_sha256": "576dca0dd9c1c11ec4918748edf939bce7827f3d6c3c78dfbb1ae429022cfbba",
+      "strong_sha256": "a6559a76387276ccacc68b6a4c00de49a6fa658efe3039f0d5cecdd23f71dbe7",
+      "unprofiled_rates_recorded": true
+    },
+    "runtime-costs": {
+      "artifact_count": 41,
+      "evidence": "evidence/refactor-e09-v-mtp-corpus-20261018/r55",
+      "external_retirement_passed": true,
+      "general_speed_qualified": false,
+      "independent_review_passed": true,
+      "plan_sha256": "5906c86ea44ff682e4f86f1daf29f08d5e21730003c76922f94c2e0896e9e3a3",
+      "release_sha256": "fd1d3426740a60fb8634de9c5298eda193acf9414a9aa9b53b8c71b34ac4abb0",
+      "strong_sha256": "9ac1ad6d0aa5fc39bc1a9152ba65f316a595aea8e83a65c1e4ff88b11f7a895f",
+      "unprofiled_rates_recorded": false
+    }
+  }
+}

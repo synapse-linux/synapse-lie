@@ -110,7 +110,7 @@ bool lie_core_publish_decode_batch(lie_core *w, lie_inference_row *rows,
         j->position >= w->options.cache_policy.min_tokens &&
         j->position != j->last_capture &&
         ((j->next_continued && j->position >= j->next_continued) ||
-         (end && w->options.cache_policy.capture_finish))) {
+         (end && w->options.cache_policy.capture_finish)) && !j->explicit_checkpoint) {
       lie_store_info store;
       lie_store_snapshot(w->store, &store);
       lie_status saved = LIE_OK;

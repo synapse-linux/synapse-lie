@@ -1,0 +1,18 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "Original BM256/BN128/BK2/WM8/WN1 DenseF16GEMMKernel SSM specialization",
+  "candidate": "BM128/BN256/BK2/WM4/WN2; same tile area, CTA count at2K, ordered K16 products and per-wave fragments",
+  "runtime_caller": "Shared provider DenseF16SsmGemm -> C17 schedule/shape plan -> lie_hip_qwen_f16_ssm_schedule, both bench/server",
+  "invariants": [
+    "Original Q8_0 bytes/half reconstruction",
+    "160 ordered K16 products per output",
+    "32token convolution boundaries and history",
+    "Same four-tap F32 rounding/Silu and guarded stores",
+    "No compact scratch; eight private epilogue slices, no new barrier"
+  ],
+  "default": "Original SSM, candidates diagnostic OFF",
+  "qualification": "evidence/q2-ar-prefill-recovery-20261019/r19-prefill-ssm-aspect/STATUS.json",
+  "performance": "R21 original1587.267 versus aspect1545.225PP at2K(-2.649%),6K/8K also regress;4K mixed+1.422% with retained spreads, no general gain. R22 selected SSM+37.538ms; original stays default.",
+  "mtp": "Paused"
+}

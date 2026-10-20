@@ -8,6 +8,7 @@
 #include <array>
 #include <bit>
 #include <cassert>
+#include <cstdlib>
 #include <exception>
 #include <iostream>
 #include <memory>
@@ -219,13 +220,121 @@ int main() {
                 allocation_fault=true;return LIE_OK;
             }};
         lie_qwen_session_control_result result{};
-        const lie_qwen_session_execution execution{&operations,nullptr,16,4,1,false,&result};
+        const lie_qwen_session_execution execution{&operations,nullptr,16,4,1,false,&result,false};
         assert(lie_qwen_session_evaluate(&host,&execution,99,&error)==LIE_BACKEND_FAILED);
         allocation_fault=false;
         assert(!host.valid&&!host.tokens.count&&!host.hidden_base);
         assert(result.host_storage_status==LIE_RESOURCE_LIMIT);
         assert(std::string(error.message)=="Cannot append Qwen session host history after forward");
         assert(std::bit_cast<std::uint32_t>(*static_cast<float*>(host.logits.data))==0x3f800000u);
+    }
+    {
+        // A lazy predictor must not replay every prompt chunk. The first
+        // decode still catches up from the retained target frontier.
+        struct Counts { unsigned catchups=0, prefills=0, decodes=0; } counts;
+        lie::session_storage::QwenHost lazy_host;
+        lie::session_storage::View<float> lazy_logits{&lazy_host.logits};
+        lazy_logits.resize(1);
+        const lie_qwen_session_control_operations operations{
+            +[](void*,lie_error*)->lie_status{return LIE_OK;},
+            +[](void*,lie_error*)->lie_status{return LIE_OK;},
+            +[](void*,lie_error*)->lie_status{return LIE_OK;},
+            +[](void* raw,std::int32_t,lie_error*)->lie_status {
+                ++static_cast<Counts*>(raw)->catchups;return LIE_OK;
+            },
+            +[](void* raw,const std::int32_t*,std::size_t,bool prefill,
+                float*,lie_error*)->lie_status {
+                auto& c=*static_cast<Counts*>(raw);
+                if(prefill)++c.prefills;else ++c.decodes;
+                return LIE_OK;
+            }};
+        const lie_qwen_session_execution execution{
+            &operations,&counts,16,4,2,true,nullptr,false};
+        const std::int32_t prompt[]{1,2,3,4,5,6};
+        assert(lie_qwen_session_sync(&lazy_host,&execution,prompt,6,&error)==LIE_OK);
+        assert(counts.prefills==2&&counts.catchups==0);
+        assert(lie_qwen_session_evaluate(&lazy_host,&execution,7,&error)==LIE_OK);
+        assert(counts.decodes==1&&counts.catchups==1);
+    }
+    {
+        // Recording state machine, not model arithmetic. Reject advancing the
+        // target past a predictor frontier, and exercise the real C17 replay
+        // builder with the token/hidden state a prefix restore publishes.
+        lie::session_storage::QwenHost cached_host;
+        lie::session_storage::View<float> cached_logits{&cached_host.logits};
+        cached_logits.resize(1);
+        struct Device {
+            lie_qwen_session_host *host;
+            unsigned target=0, predictor=0, catches=0, forwards=0;
+            bool fail_catch=false;
+            std::vector<int32_t> successors;
+        } device{&cached_host,0,0,0,0,false,{}};
+        const lie_qwen_session_control_operations operations{
+            +[](void* raw,lie_error*)->lie_status {
+                auto& d=*static_cast<Device*>(raw);d.target=0;return LIE_OK;
+            },
+            +[](void*,lie_error*)->lie_status{return LIE_OK;},
+            +[](void* raw,lie_error*)->lie_status {
+                static_cast<Device*>(raw)->predictor=0;return LIE_OK;
+            },
+            +[](void* raw,int32_t next,lie_error* error)->lie_status {
+                auto& d=*static_cast<Device*>(raw);
+                ++d.catches;
+                if(d.fail_catch)return LIE_BACKEND_FAILED;
+                lie::session_storage::Buffer<int32_t> replay;
+                int32_t row=-1;
+                auto status=lie_qwen_draft_replay(d.host,d.predictor,next,
+                    replay.native(),&row,error);
+                if(status!=LIE_OK)return status;
+                assert(d.target==d.host->tokens.count);
+                assert(replay.size()==d.target-d.predictor);
+                if(!replay.empty()) {
+                    assert(row==static_cast<int32_t>(d.predictor-d.host->hidden_base));
+                    assert(replay[replay.size()-1]==next);
+                    d.successors.push_back(next);
+                    d.predictor+=replay.size();
+                }
+                return LIE_OK;
+            },
+            +[](void* raw,const int32_t*,size_t count,bool prefill,
+                float*,lie_error*)->lie_status {
+                auto& d=*static_cast<Device*>(raw);
+                if(prefill&&d.predictor!=d.target)return LIE_BACKEND_FAILED;
+                ++d.forwards;
+                d.target+=count;
+                if(prefill)d.predictor=d.target-1;
+                return LIE_OK;
+            }};
+        const lie_qwen_session_execution execution{
+            &operations,&device,32,4,2,true,nullptr,true};
+        const int32_t prompt[]{1,2,3,4,5,6,7,8,9,10,11,12};
+        assert(lie_qwen_session_sync(&cached_host,&execution,prompt,8,&error)==LIE_OK);
+        assert(device.target==8&&device.predictor==7&&device.catches==1);
+        assert(device.successors==std::vector<int32_t>({5}));
+        assert(lie_qwen_session_sync(&cached_host,&execution,prompt,12,&error)==LIE_OK);
+        assert(device.target==12&&device.predictor==11&&device.catches==2);
+        assert(device.successors==std::vector<int32_t>({5,9}));
+        auto forwards=device.forwards;
+        assert(lie_qwen_session_sync(&cached_host,&execution,prompt,12,&error)==LIE_OK);
+        assert(device.forwards==forwards&&device.catches==2);
+        assert(lie_qwen_session_evaluate(&cached_host,&execution,13,&error)==LIE_OK);
+        assert(device.target==13&&device.predictor==12&&device.catches==3);
+        // Equivalent imported-prefix host/device state. Real snapshot I/O is
+        // qualified separately with the original model through the core.
+        assert(lie_session_buffer_assign(&cached_host.tokens,prompt,4)==LIE_OK);
+        cached_host.hidden_base=2;device.target=4;device.predictor=3;
+        assert(lie_qwen_session_sync(&cached_host,&execution,prompt,12,&error)==LIE_OK);
+        assert(device.target==12&&device.predictor==11&&device.catches==5);
+        assert(device.successors==std::vector<int32_t>({5,9,13,5,9}));
+        // A refused catch-up must precede all target/history publication.
+        forwards=device.forwards;device.fail_catch=true;
+        const int32_t continuation[]{1,2,3,4,5,6,7,8,9,10,11,12,13};
+        assert(lie_qwen_session_sync(&cached_host,&execution,continuation,13,&error)==LIE_BACKEND_FAILED);
+        assert(!cached_host.valid&&cached_host.tokens.count==12);
+        assert(device.target==12&&device.predictor==11&&device.forwards==forwards);
+        device.fail_catch=false;
+        assert(lie_qwen_session_sync(&cached_host,&execution,prompt,8,&error)==LIE_OK);
+        assert(cached_host.valid&&device.target==8&&device.predictor==7);
     }
     std::cout<<"CPU Qwen session control oracle: "<<comparisons
              <<" prefix/chunk/MTP/reset/error/exception/allocation/recovery comparisons; no GPU/model forward\n";

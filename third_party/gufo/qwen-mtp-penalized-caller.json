@@ -1,0 +1,16 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "upstream_function": "Executor::GreedyMtpPredictions",
+  "adaptation": "Seven conditional penalty histories and same FP64 argmax leaves; C17 bounded pinned/device packet owner and unconditional checked drain; original ordinary route retained",
+  "manifest": "adapters/gufo-state/qwen-mtp-penalized-verification-owned-edits.json",
+  "C17_files": [
+    "src/gpu_penalty_batch.c",
+    "include/lie/gpu_penalty_batch.h"
+  ],
+  "eligibility": "deterministic temperature0, repeat/frequency/presence allowed; grammar/DRY/logitbias fallback unchanged",
+  "source_connected": true,
+  "build_qualified": false,
+  "original_model_qualified": false,
+  "performance_claim": false
+}

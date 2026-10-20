@@ -1,0 +1,24 @@
+{
+  "schema": "lie-mtp-credit-greedy-gpu-v1",
+  "passed": true,
+  "plan_sha256": "0090d82e2070887d8b201bc9d878c16b9f032dcfc84576ca22a234d3e29a61b5",
+  "same_binary_ar_legacy_window": true,
+  "job_count": 18,
+  "all128_ids_equal": true,
+  "new_greedy_width8_qualified": true,
+  "rejected_width8_cycles": 2,
+  "ordinary_neural_widths": [
+    2
+  ],
+  "record_capacity_unchanged": true,
+  "payload_allocation_unchanged": true,
+  "public_default_changed": false,
+  "performance_qualified": false,
+  "sampled_wide_qualified": false,
+  "original_c2_cancel_qualified": false,
+  "strong_sha256": "db5ecb400274c0f3f8d5afc520fa1233cbca6f14f50ab1e9adfc351a7d6faf14",
+  "release_sha256": "0764ced4925a421d64c7f534079ccd839739629c315e7fb9f0604a4db4ff1c8e",
+  "artifact_hashes_verified": 58,
+  "external_passed": true,
+  "goal_complete": false
+}

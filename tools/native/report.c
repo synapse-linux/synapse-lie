@@ -538,6 +538,14 @@ static json_object *core(json_object *rows, nb_error *e) {
              *format = nb_string(id, "state_format");
   bool ram = !strcmp(cache, "ram") || !strcmp(cache, "ram+ssd"),
        disk = !strcmp(cache, "ssd") || !strcmp(cache, "ram+ssd");
+  json_object *live_session_value = nb_get(id, "live_session_cache");
+  CHECK(!live_session_value ||
+            json_object_is_type(live_session_value, json_type_boolean),
+        "Invalid live session cache declaration");
+  /* Historical evidence coupled resident reuse to the RAM snapshot budget. */
+  bool live_session_cache = live_session_value
+                                ? json_object_get_boolean(live_session_value)
+                                : nb_number(id, "prefix_cache_bytes") > 0;
   CHECK(ram || disk || !strcmp(cache, "off"), "Invalid cache declaration");
   CHECK((!nb_get(id, "prefix_cache_bytes") ||
          nonnegative(id, "prefix_cache_bytes")) &&
@@ -599,7 +607,7 @@ static json_object *core(json_object *rows, nb_error *e) {
               nb_number(s, "users") == (int64_t)users &&
               flag(s, "warmup") == ((int64_t)rep < nb_number(id, "warmups")),
           "Core sample ordering or warmup drift");
-    int64_t tokens = 0, hits = 0;
+    int64_t tokens = 0, hits = 0, live_hits = 0;
     for (size_t u = 0; u < users; u++) {
       json_object *r = json_object_array_get_idx(jobs, rep * users + u);
       CHECK(nb_number(r, "rep") == (int64_t)rep &&
@@ -611,6 +619,7 @@ static json_object *core(json_object *rows, nb_error *e) {
               nb_count(r,"prefill_capacity",capacity,capacity,NULL)&&
               nb_count(r,"prefill_revision",1,INT64_MAX,NULL),"Core job prefill configuration mismatch");
       int64_t cached = nb_number(r, "cached_tokens"),
+              live = nb_number(r, "live_cached_tokens"),
               ssd = nb_number(r, "ssd_cached_tokens"),
               tg = nb_number(r, "output_tokens"),
               total = nb_number(r, "total_ns");
@@ -624,8 +633,11 @@ static json_object *core(json_object *rows, nb_error *e) {
              nb_count(r, "cached_tokens", 0, pp, NULL)) &&
                 (!nb_get(r, "ssd_cached_tokens") ||
                  nb_count(r, "ssd_cached_tokens", 0, cached, NULL)) &&
-                (!cached || ram || disk) && (!ssd || disk) &&
-                (ram || cached == ssd),
+                (!nb_get(r, "live_cached_tokens") ||
+                 nb_count(r, "live_cached_tokens", 0, cached, NULL)) &&
+                (!live || live_session_cache) && !(live && ssd) &&
+                (!cached || ram || disk || live_session_cache) && (!ssd || disk) &&
+                (ram || cached == live + ssd),
             "Core cached token accounting");
       CHECK((!nb_get(r, "ssd_read_ns") || nonnegative(r, "ssd_read_ns")) &&
                 (disk || !nb_number(r, "ssd_read_ns")),
@@ -674,10 +686,12 @@ static json_object *core(json_object *rows, nb_error *e) {
       if (!flag(r, "warmup") && tg != nb_number(id, "output_limit"))
         full = false;
       tokens += tg;
-      hits += cached && !ssd;
+      hits += cached && !ssd && !live;
+      live_hits += live > 0;
     }
     CHECK(!ram || (nb_number(s, "cache_hits") == hits &&
-                   nb_number(s, "cache_misses") == (int64_t)users - hits),
+                   nb_number(s, "cache_misses") ==
+                       (int64_t)users - hits - live_hits),
           "Core cache cohort accounting");
     if (ram)
       CHECK(nb_number(s, "cache_budget_bytes") ==
@@ -727,6 +741,8 @@ static json_object *core(json_object *rows, nb_error *e) {
          "checkpoint_compression checkpoint_codec checkpoint_policy "
          "state_format ssd_quota_bytes ssd_staging_bytes");
   nb_str(point, "cache_policy", cache);
+  json_object_object_add(point, "live_session_cache",
+                         json_object_new_boolean(live_session_cache));
   nb_num(point, "progress_interval_ms", nb_number(id,"progress_interval_ms"));
   json_object_object_add(point,"diagnostics_enabled",json_object_new_boolean(diagnostics_declared&&json_object_get_boolean(diagnostics_value)));
   nb_str(point, "rope_scaling", nb_get(id, "rope_scaling") ? nb_string(id, "rope_scaling") : "native");
@@ -764,10 +780,11 @@ static json_object *core(json_object *rows, nb_error *e) {
                            json_object_new_boolean(flag(id, flags[k])));
   json_object_object_add(point, "checkpoint_parameters", params);
   json_object_object_add(point, "checkpoint_flags", pflags);
-  const char *jm[] = {"ssd_cached_tokens", "ssd_read_ns",      "cached_tokens",
-                      "cache_capture_ns",  "cache_restore_ns", "first_token_ns",
-                      "total_ns"};
-  for (unsigned k = 0; k < 7; k++)
+  const char *jm[] = {"ssd_cached_tokens", "live_cached_tokens",
+                      "ssd_read_ns",       "cached_tokens",
+                      "cache_capture_ns",  "cache_restore_ns",
+                      "first_token_ns",    "total_ns"};
+  for (unsigned k = 0; k < 8; k++)
     json_object_object_add(point, jm[k], metric(jobs, jm[k], 1, true));
   const char *sm[] = {"cache_retained_bytes", "cache_expanded_bytes",
                       "output_per_total_wall_tps"};
@@ -1109,6 +1126,7 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
                               "prefill_chunk",   "prefill_capacity", "input_kind",
                               "output_limit",    "physical_ids_sha256",
                               "cache_policy",    "prefix_cache_bytes",
+                              "live_session_cache",
                               "ssd_quota_bytes", "ssd_staging_bytes", "image_sha256", "image_inputs", "vision_model", "generation", "steering", "rope_scaling", "progress_interval_ms", "eos_policy", "diagnostics_enabled"};
     if (iscore) {
       for (size_t k = 0; k < sizeof(samecore) / sizeof(*samecore); k++)
@@ -1239,7 +1257,7 @@ static bool export_csv_path(const char *path, json_object *a, json_object *b,
     fputs("label,users,prompt_tokens,repetitions,job_prefill_median_tps,job_"
           "decode_median_tps,output_"
           "per_total_wall_median_tps,first_token_median_ms,total_median_ms,"
-          "cache_policy,cached_tokens_median,cache_capture_median_ms,cache_"
+          "cache_policy,live_session_cache,cached_tokens_median,live_cached_tokens_median,cache_capture_median_ms,cache_"
           "restore_median_ms,ssd_cached_tokens_median,ssd_read_median_ms,cache_"
           "retention_policy,checkpoint_compression,cache_retained_bytes_median,"
           "cache_expanded_bytes_median,checkpoint_codec,state_format\n",
@@ -1292,8 +1310,9 @@ static bool export_csv_path(const char *path, json_object *a, json_object *b,
         csv_stat(f, r, "output_per_total_wall_tps", "median", 1);
         csv_stat(f, r, "first_token_ns", "median", 1e-6);
         csv_stat(f, r, "total_ns", "median", 1e-6);
-        csv_fields(f, r, "cache_policy");
+        csv_fields(f, r, "cache_policy live_session_cache");
         csv_stat(f, r, "cached_tokens", "median", 1);
+        csv_stat(f, r, "live_cached_tokens", "median", 1);
         csv_stat(f, r, "cache_capture_ns", "median", 1e-6);
         csv_stat(f, r, "cache_restore_ns", "median", 1e-6);
         csv_stat(f, r, "ssd_cached_tokens", "median", 1);

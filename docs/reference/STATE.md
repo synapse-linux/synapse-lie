@@ -17,6 +17,21 @@ allocated before device mutation and moved without copying at the existing
 commit point. This storage extraction leaves outer session/forward orchestration
 and image/controller state transitional; CPU container checks are not model
 restore qualification.
+
+The prompt-copy host policy in `lie/qwen_prompt_lookup.h` owns a bounded C17
+index and two checked runtime fields: accepted-copy resume and request start.
+It can rebuild the index from committed tokens without allocating after open.
+Those fields are not encoded in the selected v14 session snapshot and the
+policy is not yet selected by inference. The separate v15 C17 host entry points
+store both fields after the unchanged120-byte header. They refuse legacy v14;
+legacy entry points refuse v15. Lookup-aware restore preserves the state and
+rebuilds the index lazily; malformed fields fail before host mutation. Sync
+starts a request before the fully-reused-prefix return, and successful device
+reset clears the index. Provider allocation/codec selection and batch rollback
+binding remain open; resetting fields silently during restore is forbidden.
+Recording-leaf host checks do not qualify GPU/model restore or copied target
+verification. A complete dependent-object rebuild is required by the new
+internal optional-child layout.
 Reset/Sync/Evaluate prefix/restart and publication decisions now run in the
 C17 session controller. Divergent recurrent histories still restart; exact
 prefixes remain unchanged and extensions feed only their tail. Failed forward
@@ -211,11 +226,13 @@ prompt must still leave room for the resolved output budget. An explicit budget
 that exceeds the remaining context, or an automatic request with no output room,
 refuses before sequence creation. See the [request contract](ABI.md).
 
-RAM prefix retention is **enabled by default**, with a lazy 4 GiB budget shared
-by consumers of each core instance. HTTP and `synapse-lie-bench --suite core`
-use the same implementation; separate processes do not share a RAM store.
-`--prefix-cache-mib N` changes the budget; `0` explicitly disables retention for fresh-work comparisons. The normal
-per-sequence KV/recurrent working state is still required when retention is off.
+Idle live-session retention is **enabled by default** and consumes the same
+bounded device slots as active requests. HTTP and `synapse-lie-bench --suite
+core` use the same implementation. Serialized host-RAM snapshots are disabled
+by default; `--kv-cache-ram-mb N` enables an independent per-process store.
+`--kv-live-session-cache off` is required for a true cold-session comparison.
+The normal per-sequence KV/recurrent working state is still required while a
+request is active.
 Only optional SSD persistence defaults off. With SSD disabled, no persistent-state
 directory is created, scanned, read or written. The implemented opt-in is described
 in [SSD-PREFIX.md](SSD-PREFIX.md). Original-weight [SSD restart and C1 cache
@@ -477,7 +494,8 @@ geometry, token/ngram history and positions are validated before GPU upload.
 Successful restore commits predictor/trunk positions and hidden-base together,
 resets per-request statistics, and preserves the destination sampler/RNG.
 
-RAM retains its default budget. SSD is opt-in; identity pins descriptors from
+Serialized RAM snapshots are opt-in and default to a zero-byte budget. Live
+device sessions remain enabled independently. SSD is opt-in; identity pins descriptors from
 the **actual readers used by the admitted model**, then hashes target and predictor
 files in order with draft limit, concurrency and provider arithmetic policy.
 Pathname replacement cannot bind a different metadata reader to SSD.
@@ -573,7 +591,8 @@ Supporting several models does not authorize sharing checkpoints between
 different weights, tokenizers, positional configurations or incompatible
 representations. Validate identity and layout before any device mutation;
 unsupported model payloads may remain opaque for offline copying but cannot be
-restored. RAM stays enabled by default; SSD stays explicit opt-in.
+restored. Live device sessions stay enabled by default; serialized RAM
+snapshots and SSD stay explicit opt-in.
 
 Before extending live KVC integration, preserve these boundaries in model
 selection, identity binding and auxiliary-history capture. Qualification of a
@@ -627,8 +646,10 @@ not live states.
   cancellation is latched and borrowed storage stays alive through completion.
   There are no extra engine threads. No HIP error may become a cache miss:
   failed mutating restore poisons the runtime and retires affected work.
-- Cache policy is shared by every core client. `lie_core_options_init` selects
-  the RAM default; explicitly setting `prefix_cache_bytes=0` disables it. A
+- Cache policy is shared by every core client. `lie_core_options_init` enables
+  live sessions and leaves serialized RAM snapshots off. Setting
+  `prefix_cache_bytes=0` affects snapshots only; `live_session_cache=false`
+  disables idle device-session reuse. A
   provider without component-state support refuses enabled cache at readiness;
   it does not silently ignore the requested policy. Pristine reference builds
   must use explicit RAM-off settings.
@@ -644,7 +665,9 @@ through 128K and C8. CPU results remain NOT-INFERENCE.
 The C17 store and raw-v1/compressed-v2 component codecs are implemented in the shared core.
 Enable with `--prefix-ssd-dir ABSOLUTE-DIRECTORY`, `--prefix-ssd-quota-mib N`
 and `--prefix-ssd-staging-mib N`, supported by server and `--suite core`.
-RAM remains independently enabled by default. There is no implicit disk spill.
+Serialized RAM snapshots remain independently configurable and default off.
+Live device sessions remain enabled unless explicitly disabled. There is no
+implicit disk spill.
 
 One bounded I/O worker, one operation slot, an explicit staging reservation,
 private paths, exclusive ownership, quotas, atomic commits and full identity /
@@ -1185,3 +1208,78 @@ retire before the Lt handle, after queue completion. No KV, image placement,
 weight conversion, encoder kernel arithmetic or serialized state changes.
 Encoder/Embedding allocations, BLAS/stream owners and final recoverable
 model/session close remain separate unfinished work.
+
+## MTP proposal vocabulary candidate — October 18, 2026
+
+The optional reduced-head vocabulary is a C17-owned child of the Qwen session
+host. Its special/rare table is derived from committed physical token IDs;
+it owns no neural weights and consumes no RNG. Successful device reset and
+snapshot host publication clear the derived map and advance a runtime epoch.
+A failed device reset retains the old map with the invalid session. Later
+preparation reconstructs the same first-use order from the restored tokens.
+The epoch forces the numerical bridge to clear and rebuild its copied device
+rows before choosing them. No pointer, map or epoch is serialized; ordinary
+prefix snapshots keep their existing format. This does not qualify exact
+generation/RNG resume across changed proposal policies.
+
+The derived map's pending-head tag is also runtime-only. It proves only that
+the row map and subset mode are unchanged, not that a predictor/parent is valid.
+The existing C17 cycle still validates that parent and position independently.
+The tag is cleared before replacement work; an empty replay cannot mark a head
+as freshly projected. Failed work does not publish a new tag. The shared reset
+and snapshot-commit invalidation clears it with the map. No new RNG draw or
+serialized field is introduced.
+
+Device row and ID buffers belong to the existing session GPU resource owner.
+The checked native close/drain precedes host-child destruction, including a
+retained failed close. The GPU fixture qualifies the three independent logit
+leaves only; original-model head selection and restore acceptance remain open
+in the [partial receipt](../development/validation/refactor-e09-v-mtp-vocab-2026-10-18.json).
+The [later current-route receipt](../development/validation/refactor-e09-v-mtp-vocab-head-2026-10-18.json)
+adds bounded original-model head selection, greedy prefix restore,
+sampled correction replay, C2/cancellation and bench/HTTP parity. Exact
+sampled snapshot resume across proposal policies and actual device-fault
+retirement remain unqualified.
+
+
+### Conditional MTP penalty workspace (source integration, qualification pending)
+
+Greedy repeat/frequency/presence verification prepares at most seven conditional
+history rows under an isolated tentative sampler. Its accepted anchor is already
+in the history; only preceding drafts are added to subsequent rows. Committed
+history, grammar and RNG remain unchanged. The original snapshot contains none
+of this shared transient workspace. C17 owns bounded pinned/device packet growth
+through the executor resource root; root accounting includes old/new overlap.
+C17 drains after upload/launch/download even on error, retains both submission
+and drain statuses, and prevents reuse after failed drain until checked root
+retirement. Grammar, DRY and logit-bias policy fallback remains explicit.
+
+## Opt-in Qwen predictor cache replay
+
+`LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE` distinguishes predictor K/V position
+from carried residual validity. Known hidden rows may fill K/V without a full
+predictor forward. Such a fill invalidates the residual. Recursive forward and
+head projection require a completed full predictor forward. Position-changing
+rewind, reset and failed mutation cannot retain a valid residual. Snapshot v5
+records and validates the residual flag; v4 is rejected before transfer. The
+candidate numerical identity includes its recipe hash. This is an internal
+candidate, with separate original-weight state and performance admission.
+
+
+Full predictor-cache candidate feed contract (R195):
+`lie_qwen_session_execution.mtp_prefill_cache` is an immutable executor fact.
+When MTP is enabled and physical history is nonempty, it requires catch-up with
+the first token of the next chunk before target forward, even during prefill.
+A catch-up error prevents target/history advancement and leaves host validity
+false for explicit recovery. An exactly reused prefix performs neither action.
+The default false capability preserves the legacy decode-only predictor.
+
+
+Temporary prompt checkpoints use the same complete `lie_state` description and
+transfer validation as RAM prefix snapshots, without entering a persistent
+cache index or changing the state/wire version. A replay-only handle retains
+physical IDs, model lifetime and semantic/prefill identity; it does not pretend
+to contain recurrent/KV tensors. Replay is chunked through the device owner,
+including normal asynchronous preparation and cancellation. Capture is before
+decode; no tensor-only rewind of Qwen hybrid state is assumed. See the
+[original DS4 bench contract](../development/DS4-BENCH-CACHE-PARITY-2026-10-20.md).

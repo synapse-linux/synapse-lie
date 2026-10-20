@@ -1,6 +1,48 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Reactive execution inside pure inference — investigation, not a speed claim
 
+## October 19, 2026 — map/reduce and synchronization boundary
+
+The current source audit separates host scheduling from GPU synchronization.
+`src/worker.c` has one device-owner worker. It collects retained preparation,
+schedules available work and waits only after a turn makes no progress.
+`src/core_owner_wait.c` waits on existing work, preparation, store and flow FDs
+using `poll`, rather than periodically spinning. `src/row_reader.c` distributes
+read batches over a fixed pool, decreases each request's outstanding count and
+publishes one completion when that count reaches zero. Its ordinary `collect`
+is nonblocking; explicit `wait` is a separate API. This already provides a
+map/completion pattern. The source audit does not show that fewer host threads
+would accelerate C1; reducing readers could delay data readiness instead.
+
+Device block barriers are a separate dependency. The ordinary HC F32/F16
+combine maps chunks to lanes, reduces partial sums within each wave, then uses
+one block barrier before reading all eight wave partials. The reactive owner
+cannot replace that barrier: it orders memory accesses inside a running kernel.
+A separate reduce kernel would introduce a launch and intermediate traffic;
+neither that split nor fewer barriers is inherently faster.
+
+The R68/R69 diagnostic keeps this required barrier and assigns the four final
+scales to four lanes per wave, followed by four wave broadcasts. It removes
+duplicated final arithmetic without changing the reduction order. Static code
+uses 65 versus 84 VGPRs, with the same 128-byte LDS, zero private scratch and
+one block barrier; all 17 existing HC kernels retain their encoded bodies and
+resources. This is not a measured occupancy or model-speed claim. CPU contract
+and sanitizer checks pass. R68's finite-sentinel fixture failure is retained;
+R69 changes output poison to NaN and reuses the exact numerical object.
+Qualification and timing are recorded in
+`evidence/q2-ar-prefill-recovery-20261019/r69-hc-wave-scale-nan/REPORT.md`.
+R69 now passes the complete local replay and improves component latency
+1.716299 to 1.694306 ms (-1.281409%, six of six improving pairs). R70
+integrates this only in gfx1151 ordinary N2048 prefill, preserving native
+decode and other-shape fallbacks. R71 completes48 original-model jobs with matching output/cache witnesses,
+but large PP timing variation also affects the unchanged R45 third arm.
+R72 verifies48selected prefill calls and zero decode calls; HC trace time
+is72.416468→72.019362ms in one diagnostic pair. The component-positive
+prefill default is retained without claiming a stable whole-model speedup.
+A full rebuild changes two unrelated DenseF16 instruction schedules and ten
+routed-table addresses, so the same-source native-HC control is essential
+for attributing the HC change. No reactive-thread speedup is inferred.
+
 The user asks whether reactive execution can improve **model inference itself**,
 not only networking, multi-agent scheduling or responsiveness. This is a separate
 experimental track feeding the requirement-driven [backend evolution](BACKEND.md).
@@ -763,6 +805,35 @@ improvement. One device owner remains. The process reports 1–52 OS threads ove
 load/run/retirement, including runtime helpers; that range is not the number of
 inference workers. The [GPU receipt](development/validation/vision-mtp-gpu-2026-10-03.json)
 retains the raw events, CPU-fixture consumer check and original failed verifier.
+
+### R73: retained data dependency and intermittent latency
+
+The six-walk diagnostic in
+`evidence/q2-ar-prefill-recovery-20261019/r73-prefill-stall-diagnostic/REPORT.md`
+keeps all selected GPU modules unchanged and observes the actual C17
+preparation/executor boundaries. All24jobs and exact interval closure pass.
+In the slowest8K sample, prefill increases by580.184ms; row copy_finish adds
+582.344ms and all other intervals together decrease2.160ms. Readiness after
+copy entry grows26.981→609.266ms, while the actual20MiB copy stays near1ms.
+This identifies the waiting dependency for that episode, not a bad reduction
+barrier or a CPU model-forward path. Removing the wait would consume data
+before they are ready. An alternative must provide the same rows earlier or
+hide their preparation behind independent work without crossing cache/history
+ownership boundaries. The exact I/O/reader cause still needs attribution.
+System pressure and sysfs frequencies are supporting observations, not a
+causal filesystem diagnosis, effective-clock measurement or bandwidth ceiling.
+No performance gain is claimed from this instrumented diagnostic. Ordinary
+decode remains unchanged; phase-specific HC prefill selection is preserved.
+
+R74 tests retaining more original encoded PLE rows in the selected C17 owner
+instead of deleting the readiness dependency. Twelve unprofiled core walks
+keep all48output/cache witnesses and identical GPU code. The64K capacity has a
+positive6K prefill cell, but mixed2/4/8K results; AR intervals overlap with
+small negative aggregate deltas. It remains a private experiment pending
+phase/context-aware qualification. The generic16K default and all required
+waits remain. See [the capacity evidence](Q2-PLE-CACHE.md); a historical or
+single-context benefit does not establish a whole-scheduler improvement.
+
 
 ## Queued cancellation under full capacity — October 20, 2026
 

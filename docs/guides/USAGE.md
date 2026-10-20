@@ -465,8 +465,9 @@ build/strix-halo/synapse-lie-server \
 ```
 
 The HTTP image request is the same as in the [vision guide](../development/VISION.md#use).
-RAM KV retention keeps its 4 GiB default; SSD remains opt-in through `--kv-disk-dir`
-and its budgets. Reuse after restart requires the matching images again.
+Live device-session retention remains enabled and bounded by `--max-active`.
+Serialized RAM snapshots and SSD remain opt-in through `--kv-cache-ram-mb`,
+`--kv-disk-dir` and their budgets. Reuse after restart requires the matching images again.
 Changed images, placement, predictor, projector or draft policy cannot reuse
 that state. Prefix restore starts with the new request's sampler.
 
@@ -547,10 +548,17 @@ Changing a CUDA prefill numerical policy, including shared-expert fusion or
 the FP8 budget, changes the SSD state identity so an earlier prefix is
 recomputed before reuse under the new policy.
 
-RAM retention uses a lazily allocated 4 GiB budget by default. Use
-`--kv-cache-ram-mb 0` to disable it, or a larger value for more retained
-checkpoints. This cache reuses matching prompts; it does not eliminate the
-prefill of a new prompt.
+Live device-session retention defaults on and is bounded by `--max-active`.
+Serialized RAM snapshots default to zero; set `--kv-cache-ram-mb` to a positive
+value to retain them. `--kv-live-session-cache off` disables idle device-session
+reuse. A true cold run uses both settings together and omits SSD. Reuse does not
+eliminate the prefill of a new prompt.
+
+Active KV/session storage is sized from the admitted model/context, separately
+from this optional serialized RAM tier. The original-style core corpus walk
+also has its own temporary prompt snapshot (1 GiB payload limit, then prefix
+replay), independent of serving RAM/SSD quotas. See
+[benchmark cache lifetimes](../development/DS4-BENCH-CACHE-PARITY-2026-10-20.md).
 
 To persist KV checkpoints on disk, add these options to the server command:
 
@@ -573,8 +581,9 @@ For a 256K-token Spark server, use `--context 262144 --prefill-chunk 2048`
 with the SSD options above. The original Q2 model has a verified 2,048-token
 SSD reuse at this configured context; a complete 256K-token prefill and
 cross-process restart have not been qualified by that check. Cold prompts
-still require prefill. RAM retention stays at its 4 GiB default unless
-`--kv-cache-ram-mb` changes it.
+still require prefill. Idle live sessions stay in their admitted device slots.
+Serialized RAM checkpoint retention is disabled until `--kv-cache-ram-mb`
+sets a positive budget.
 
 All `--kv-*` options configure inference state, never model weights. Budget
 options ending in `-mb` use binary MiB (1,048,576 bytes). These names also apply
@@ -583,7 +592,8 @@ and `--kv-disk-mode write|read`.
 
 | Option | Purpose | Default |
 | --- | --- | --- |
-| `--kv-cache-ram-mb N` | Retained KV checkpoints in RAM; zero disables retention. | `4096` |
+| `--kv-live-session-cache on\|off` | Retain idle device sessions within `max_active`. | `on` |
+| `--kv-cache-ram-mb N` | Retained serialized KV checkpoints in host RAM. | `0` |
 | `--kv-disk-dir PATH` | Private directory for persistent KV checkpoints. | Disabled |
 | `--kv-disk-space-mb N` | Maximum retained KV disk space. | Required with directory |
 | `--kv-disk-staging-mb N` | RAM budget for KV disk transfers. | Required with directory |

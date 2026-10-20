@@ -60,13 +60,27 @@ bool lie_qwen_token_plan_make(lie_qwen_token_operation op, const lie_qwen_token_
                        256);
         break;
     case LIE_QWEN_TOKEN_MTP_HIDDEN:
+    case LIE_QWEN_TOKEN_MTP_HIDDEN_VEC4:
         if (!s->width || !span(s->rows, s->width, 4))
             return false;
+        if (op == LIE_QWEN_TOKEN_MTP_HIDDEN_VEC4) {
+            if (s->width % 4)
+                p.operation = LIE_QWEN_TOKEN_MTP_HIDDEN;
+            else
+                p.grid.y = (uint32_t)(((uint64_t)s->width / 4 + 255) / 256);
+        }
         break;
     case LIE_QWEN_TOKEN_MTP_EMBED:
+    case LIE_QWEN_TOKEN_MTP_EMBED_VEC4:
         if (!s->width || !s->streams || (uint64_t)s->width * s->streams > UINT32_MAX ||
             !span(s->rows, (uint64_t)s->width * s->streams, 4))
             return false;
+        if (op == LIE_QWEN_TOKEN_MTP_EMBED_VEC4) {
+            if (s->width % 4)
+                p.operation = LIE_QWEN_TOKEN_MTP_EMBED;
+            else
+                p.grid.y = (uint32_t)(((uint64_t)s->width * s->streams / 4 + 255) / 256);
+        }
         break;
     default:
         return false;
@@ -79,4 +93,12 @@ uint32_t lie_qwen_hc_inject_parts(uint32_t hidden, bool vec4) {
     if (vec4)
         n = (n + 3) / 4;
     return (uint32_t)((n + 255) / 256);
+}
+
+bool lie_qwen_router_topk_rows_candidate(const lie_qwen_token_shape *s, uint32_t max_rows,
+                                         bool prefill) {
+    lie_qwen_token_plan plan;
+    return s && !prefill && s->rows >= 2 && s->rows <= 8 && s->rows <= max_rows &&
+           s->experts == 512 && s->used == 10 && s->stride == 513 &&
+           lie_qwen_token_plan_make(LIE_QWEN_TOKEN_ROUTER, s, &plan);
 }

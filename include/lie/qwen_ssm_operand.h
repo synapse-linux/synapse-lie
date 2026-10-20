@@ -1,0 +1,37 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_QWEN_SSM_OPERAND_H
+#define LIE_QWEN_SSM_OPERAND_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+/* Immutable prefill operand, reconstructed with the current Q8 -> F16
+ * arithmetic. The original Q8 tensor remains owned and used by AR. This
+ * descriptor allocates nothing; the budget is additional resident bytes. */
+typedef struct {
+    uint32_t abi_version, m, k, blocks, pack_grid;
+    size_t source_bytes, operand_bytes;
+} lie_qwen_ssm_operand_plan;
+bool lie_qwen_ssm_operand_plan_make(size_t m, size_t k, size_t budget,
+    lie_qwen_ssm_operand_plan *out);
+bool lie_qwen_ssm_operand_plan_valid(const lie_qwen_ssm_operand_plan *);
+/* Borrowed, nonoverlapping device spans. Successful validation is neither
+ * device accessibility nor completion. The caller retains all lifetimes. */
+typedef struct {
+    const void *operand, *input;
+    const float *conv_weights, *history;
+    float *qkv, *convolved;
+    size_t operand_bytes, input_bytes, conv_bytes, history_bytes;
+    size_t qkv_bytes, convolved_bytes;
+    uint32_t rows;
+} lie_qwen_ssm_operand_io;
+bool lie_qwen_ssm_operand_pack_valid(const void *source, size_t source_bytes,
+    void *operand, size_t operand_bytes, const lie_qwen_ssm_operand_plan *);
+bool lie_qwen_ssm_operand_io_valid(const lie_qwen_ssm_operand_io *,
+    const lie_qwen_ssm_operand_plan *);
+#ifdef __cplusplus
+}
+#endif
+#endif

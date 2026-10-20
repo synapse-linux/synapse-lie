@@ -313,6 +313,7 @@ int main(void){
     if(LIE_DS4_CACHE_POLICY){
         text_prefix_physical_control();newline_boundary_controls();literal_prefix_controls();
         lie_core_options o;lie_core_options_init(&o);o.model_path=":fixture:";o.context=128;o.chunk=4;
+        o.prefix_cache_bytes=UINT64_C(16)*1024u*1024u;
         o.cache_policy=(lie_cache_policy){.enabled=true,.capture_finish=true,.min_tokens=4,.cold_max_tokens=8,
             .continued_interval_tokens=4,.boundary_align_tokens=4};
         o.ssd=(lie_store_options){path,1024u*1024u,1024u*1024u};
@@ -322,6 +323,13 @@ int main(void){
         request.tokens=tokens;request.token_count=12;request.max_tokens=8;
         lie_job *job=NULL;assert(!lie_core_submit(core,&request,&job));drain(job);lie_job_release(job);
         lie_core_stop(core);lie_core_info ci=wait_core(core,LIE_STOPPED);
+        if (ci.completed_requests!=1 || ci.failed_requests || ci.ssd.writes!=5 ||
+            ci.cache.captures!=5)
+          fprintf(stderr,"Policy completion=%llu failed=%llu writes=%llu captures=%llu\n",
+                  (unsigned long long)ci.completed_requests,
+                  (unsigned long long)ci.failed_requests,
+                  (unsigned long long)ci.ssd.writes,
+                  (unsigned long long)ci.cache.captures);
         assert(ci.completed_requests==1&&!ci.failed_requests&&ci.ssd.writes==5&&ci.cache.captures==5);
         lie_core_destroy(core);clean(path);
         /* Stop during prefill captures the last completed frontier, drains the
@@ -376,7 +384,7 @@ int main(void){
         }
         lie_core_stop(core);wait_core(core,LIE_STOPPED);lie_core_destroy(core);
         /* A disabled cache adds neither prompt rendering nor policy splits. */
-        o.prefix_cache_bytes=0;o.cache_policy.min_tokens=1;o.cache_policy.cold_max_tokens=3;
+        o.live_session_cache=false;o.prefix_cache_bytes=0;o.cache_policy.min_tokens=1;o.cache_policy.cold_max_tokens=3;
         o.cache_policy.continued_interval_tokens=3;o.cache_policy.boundary_align_tokens=0;
         fake_calls_reset();core=lie_core_create(&o);assert(core);wait_core(core,LIE_READY);
         lie_core_request_init(&request);request.kind=LIE_INPUT_TEXT;request.text="abcdefghijkl";request.text_bytes=12;request.max_tokens=4;

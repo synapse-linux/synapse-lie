@@ -67,6 +67,32 @@ bool enqueue(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b
             return true;
         }
         return false;
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS:
+        if constexpr (BN == 48) {
+            hipLaunchKernelGGL(
+                (RoutedQ2HalfStorageKernel<WeightType::kQ2_K, 128, BN, 2, false, false, true, true>),
+                grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds, b.rows_out, b.rows_out,
+                nullptr, reinterpret_cast<float *>(out_half), nullptr, r.m, r.k, b.inverse);
+            return true;
+        }
+        return false;
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE:
+        if constexpr (BN == 48) {
+            hipLaunchKernelGGL(RoutedQ2WaveStageKernel, grid, threads, 0, stream,
+                b.weights, x, b.tiles, b.bounds, b.rows_out, b.rows_out,
+                nullptr, reinterpret_cast<float *>(out_half), nullptr, r.m, r.k, b.inverse);
+            return true;
+        }
+        return false;
+    case LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4:
+        if constexpr (BN == 48) {
+            hipLaunchKernelGGL(
+                (RoutedQ2HalfStorageKernel<WeightType::kQ2_K, 128, BN, 4, false, false, true>),
+                grid, threads, 0, stream, b.weights, x, b.tiles, b.bounds, b.rows_out, b.rows_out,
+                nullptr, reinterpret_cast<float *>(out_half), nullptr, r.m, r.k, b.inverse);
+            return true;
+        }
+        return false;
     case LIE_QWEN_ROUTED_Q2_SCALED_HALF:
         if constexpr (BN != 128) {
             hipLaunchKernelGGL(

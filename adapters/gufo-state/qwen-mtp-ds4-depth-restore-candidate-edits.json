@@ -1,0 +1,21 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Complete DS4 diagnostic depth 2/3 control and preserve serial-cycle policy across Qwen session snapshot restore; MIT DS4 commit 0aaea5a238fb41a35106a551e73c8409dfb751ac.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Ds4MtpSerialCycle() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_SERIAL_CYCLE\");\n  return value != nullptr && std::strcmp(value, \"1\") == 0;\n}\n",
+      "new": "bool Ds4MtpSerialCycle() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_SERIAL_CYCLE\");\n  return value != nullptr && std::strcmp(value, \"1\") == 0;\n}\n\n// DS4's diagnostic fixed-depth control. Production remains auto.\nstd::uint8_t Ds4MtpDepth() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_DEPTH\");\n  if (value != nullptr && value[0] == '2' && value[1] == '\\0') return 2;\n  if (value != nullptr && value[0] == '3' && value[1] == '\\0') return 3;\n  return 0;\n}\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "lie_qwen_mtp_length_set_ds4_cycle(&restored_policy,\n                                    Ds4MtpVector() && MtpEnabled());",
+      "new": "lie_qwen_mtp_length_set_ds4_cycle(&restored_policy,\n                                    (Ds4MtpVector() || Ds4MtpSerialCycle()) &&\n                                    MtpEnabled());\n  lie_qwen_mtp_length_set_ds4_depth(&restored_policy,Ds4MtpDepth());"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "lie_qwen_mtp_length_set_ds4_cycle(&draft_length_,ds4_cycle);\n  lie_qwen_mtp_length_set_exact_serial(&draft_length_,!ds4_cycle);",
+      "new": "lie_qwen_mtp_length_set_ds4_cycle(&draft_length_,ds4_cycle);\n  lie_qwen_mtp_length_set_ds4_depth(&draft_length_,Ds4MtpDepth());\n  lie_qwen_mtp_length_set_exact_serial(&draft_length_,!ds4_cycle);"
+    }
+  ]
+}

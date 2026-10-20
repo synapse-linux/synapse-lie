@@ -17,7 +17,10 @@ typedef enum {
     LIE_QWEN_F16_HC_UP,LIE_QWEN_F16_EIGHT_ROWS,
     LIE_QWEN_F16_HALF,LIE_QWEN_F16_HALF_HC_DOWN,LIE_QWEN_F16_HALF_HC_UP,
     LIE_QWEN_F16_STACKED_QKV,LIE_QWEN_F16_MIX_Q8,LIE_QWEN_F16_MIX_RAW,
-    LIE_QWEN_F16_MIX_RAW_Q8,LIE_QWEN_F16_CONV
+    LIE_QWEN_F16_MIX_RAW_Q8,LIE_QWEN_F16_CONV,LIE_QWEN_F16_CONV_TILE128,
+    LIE_QWEN_F16_CONV_TILE64,LIE_QWEN_F16_CONV_TILE64_COMPACT,
+    LIE_QWEN_F16_CONV_ASPECT,LIE_QWEN_F16_OUTPUT_TILE128,
+    LIE_QWEN_F16_CONV_SLIDING
 } lie_qwen_f16_projection_route;
 typedef struct {
     lie_qwen_f16_projection_route route;
@@ -27,6 +30,24 @@ typedef struct {
  * Q8 means original Q8_0 weights, not the F16 activation/output storage. */
 bool lie_qwen_f16_projection_plan_make(lie_qwen_f16_projection_kind,
     size_t rows,size_t m,size_t k,lie_qwen_f16_projection_plan *out);
+/* Diagnostic output-tile alternative over the same SSM arithmetic.
+ * The default planner/selector remains unchanged until GPU qualification. */
+bool lie_qwen_f16_ssm_variant_plan_make(bool tile128,size_t rows,size_t m,
+    size_t k,lie_qwen_f16_projection_plan *out);
+/* Diagnostic schedules: original; retile and four-slice reuse; same-area
+ * aspect trades weight reconstruction for token delivery; sliding keeps the
+ * original GEMM and reuses the convolution window per feature. No admission. */
+typedef enum {
+    LIE_QWEN_SSM_ORIGINAL=0,LIE_QWEN_SSM_RETILE=1,LIE_QWEN_SSM_COMPACT=2,
+    LIE_QWEN_SSM_ASPECT=3,LIE_QWEN_SSM_SLIDING=4
+} lie_qwen_ssm_schedule;
+bool lie_qwen_f16_ssm_schedule_plan_make(lie_qwen_ssm_schedule,
+    size_t rows,size_t m,size_t k,lie_qwen_f16_projection_plan *out);
+/* Diagnostic plain Q8/F16 output tile. Only n>=1024,M2560/K6144 is retiled;
+ * all other valid dense shapes retain the original plan. Invalid inputs leave
+ * output unchanged. No SSM convolution, precision or default-policy change. */
+bool lie_qwen_f16_output_variant_plan_make(bool tile128,size_t rows,size_t m,
+    size_t k,lie_qwen_f16_projection_plan *out);
 #ifdef __cplusplus
 }
 #endif

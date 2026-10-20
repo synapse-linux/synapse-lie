@@ -16,11 +16,15 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
-static int run(const char *binary, const char *model, const char *directory, const char *tokens, bool tools) {
+static int run(const char *binary, const char *model, const char *directory, const char *tokens, bool tools, const char *prompt) {
     pid_t child = fork(); assert(child >= 0);
     if (!child) {
-        execl(binary, binary, "--model", model, "--output-dir", directory, "--tokens", tokens,
-            tools ? "--tools" : NULL, NULL);
+        char *args[13] = {(char *)binary, "--model", (char *)model, "--output-dir",
+                         (char *)directory, "--tokens", (char *)tokens};
+        unsigned n = 7;
+        if (tools) args[n++] = "--tools";
+        if (prompt) { args[n++] = "--prompt-text"; args[n++] = (char *)prompt; }
+        args[n] = NULL; execv(binary, args);
         _exit(127);
     }
     struct timespec pause = {0, 10000000}; int status = 0;
@@ -113,23 +117,37 @@ int main(int argc, char **argv) {
     for (unsigned i = 0; i < 3; ++i) {
         const char *values[] = {"0", "129", "invalid"};
         assert(snprintf(path, sizeof(path), "%s/invalid-%u", root, i) > 0);
-        assert(run(argv[1], ":fixture:", path, values[i], false) == 2);
+        assert(run(argv[1], ":fixture:", path, values[i], false, NULL) == 2);
         assert(lstat(path, &stat) == -1 && errno == ENOENT);
     }
     snprintf(path, sizeof(path), "%s/good", root);
-    assert(run(argv[1], ":fixture:", path, "8", false) == 0); assert(inspect(path, 0) == 48);
-    assert(run(argv[1], ":fixture:", path, "8", false) == 1); assert(inspect(path, 0) == 48);
+    assert(run(argv[1], ":fixture:", path, "8", false, NULL) == 0); assert(inspect(path, 0) == 48);
+    assert(run(argv[1], ":fixture:", path, "8", false, NULL) == 1); assert(inspect(path, 0) == 48);
     snprintf(path, sizeof(path), "%s/nan", root);
-    assert(run(argv[1], ":nan:", path, "8", false) == 1); assert(inspect(path, 1) == 0);
+    assert(run(argv[1], ":nan:", path, "8", false, NULL) == 1); assert(inspect(path, 1) == 0);
     snprintf(path, sizeof(path), "%s/failure", root);
-    assert(run(argv[1], ":failure:", path, "8", false) == 1); assert(inspect(path, 1) == 0);
+    assert(run(argv[1], ":failure:", path, "8", false, NULL) == 1); assert(inspect(path, 1) == 0);
     snprintf(path, sizeof(path), "%s/tools", root);
-    assert(run(argv[1], ":tools:", path, "8", true) == 0); assert(inspect(path, 0) == 36);
-    assert(run(argv[1], ":tools:", path, "8", true) == 1); assert(inspect(path, 0) == 36);
+    assert(run(argv[1], ":tools:", path, "8", true, NULL) == 0); assert(inspect(path, 0) == 36);
+    assert(run(argv[1], ":tools:", path, "8", true, NULL) == 1); assert(inspect(path, 0) == 36);
     snprintf(path, sizeof(path), "%s/tools-truncated", root);
-    assert(run(argv[1], ":tools:", path, "5", true) == 1); assert(inspect(path, 1) == 5);
+    assert(run(argv[1], ":tools:", path, "5", true, NULL) == 1); assert(inspect(path, 1) == 5);
     snprintf(path, sizeof(path), "%s/tools-nan", root);
-    assert(run(argv[1], ":tools-nan:", path, "8", true) == 1); assert(inspect(path, 1) == 0);
+    assert(run(argv[1], ":tools-nan:", path, "8", true, NULL) == 1); assert(inspect(path, 1) == 0);
+    snprintf(path, sizeof(path), "%s/custom-prompt", root);
+    assert(run(argv[1], ":custom-prompt:", path, "8", false,
+        "Copy this passage exactly. One two three.") == 0);
+    assert(inspect(path, 0) == 48);
+    snprintf(path, sizeof(path), "%s/empty-prompt", root);
+    assert(run(argv[1], ":fixture:", path, "8", false, "") == 2);
+    assert(lstat(path, &stat) == -1 && errno == ENOENT);
+    char *large = malloc(65538); assert(large); memset(large, 'x', 65537); large[65537] = 0;
+    snprintf(path, sizeof(path), "%s/large-prompt", root);
+    assert(run(argv[1], ":fixture:", path, "8", false, large) == 2); free(large);
+    assert(lstat(path, &stat) == -1 && errno == ENOENT);
+    snprintf(path, sizeof(path), "%s/tools-custom-prompt", root);
+    assert(run(argv[1], ":tools:", path, "8", true, "conflicting prompt") == 2);
+    assert(lstat(path, &stat) == -1 && errno == ENOENT);
     /* Preserve outputs under the caller's private build/evidence directory. */
     printf("SAMPLING_CAPTURE_FORMAT_LIFETIME_PASS_NOT_INFERENCE path=%s\n", root);
     free(root); return 0;

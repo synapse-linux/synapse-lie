@@ -1,0 +1,31 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Restore full second GDN recurrent row after a depth-three exact serial verifier rejects only its second draft; preserve compact vector rollback semantics.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  std::uint32_t spec_tokens_{0};  ///< tokens of the pending speculative batch\n",
+      "new": "  std::uint32_t spec_tokens_{0};  ///< tokens of the pending speculative batch\n  bool exact_serial_spec_{false}; ///< second rollback row stores full GDN state\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  session.spec_tokens_ = speculative ? n : 0;\n",
+      "new": "  session.spec_tokens_ = speculative ? n : 0;\n  if (speculative) session.exact_serial_spec_ = false;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  session.spec_tokens_ = static_cast<std::uint32_t>(tokens.size());\n  return true;\n}\n\nbool Executor::ForwardBody",
+      "new": "  session.spec_tokens_ = static_cast<std::uint32_t>(tokens.size());\n  session.exact_serial_spec_ = true;\n  return true;\n}\n\nbool Executor::ForwardBody"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  session.spec_tokens_ = 0;\n  if (logits != nullptr &&\n",
+      "new": "  const bool exact_serial = session.exact_serial_spec_;\n  session.spec_tokens_ = 0;\n  session.exact_serial_spec_ = false;\n  if (logits != nullptr &&\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      RestoreGdnState(l.state, l.state_snapshots, keep, c.ssm_num_k_heads,\n                      c.ssm_num_v_heads, stream_);\n      if (!Check(hipGetLastError(), \"state rollback\", error_msg) ||\n          !Check(hipMemcpyAsync(l.conv_state, l.conv_snapshots.rows[slot],\n                                conv_elems * sizeof(float),\n                                hipMemcpyDeviceToDevice, stream_),\n                 \"conv rollback\", error_msg)) {\n        return false;\n      }",
+      "new": "      if (exact_serial && slot == 1) {\n        const std::size_t state_elems =\n            static_cast<std::size_t>(c.ssm_num_v_heads) *\n            c.ssm_head_dim * c.ssm_head_dim;\n        if (!Check(hipMemcpyAsync(l.state, l.state_snapshots.rows[slot],\n                                  state_elems * sizeof(float),\n                                  hipMemcpyDeviceToDevice, stream_),\n                   \"exact state rollback\", error_msg)) return false;\n      } else {\n        RestoreGdnState(l.state, l.state_snapshots, keep, c.ssm_num_k_heads,\n                        c.ssm_num_v_heads, stream_);\n        if (!Check(hipGetLastError(), \"state rollback\", error_msg)) return false;\n      }\n      if (!Check(hipMemcpyAsync(l.conv_state, l.conv_snapshots.rows[slot],\n                                conv_elems * sizeof(float),\n                                hipMemcpyDeviceToDevice, stream_),\n                 \"conv rollback\", error_msg)) return false;"
+    }
+  ]
+}

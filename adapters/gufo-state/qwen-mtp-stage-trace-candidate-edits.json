@@ -1,0 +1,31 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in per-layer row fingerprint for localizing exact Qwen Q2 vector-verifier numerical divergence; no model bytes emitted; diagnostic only.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include <cstddef>\n#include <cstdlib>",
+      "new": "#include <cstddef>\n#include <cstdio>\n#include <cstdlib>"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool LieObserveActivation(const Config& config, const float* values,",
+      "new": "// Diagnostic only: fingerprint the two target rows at an exact position.\n// This emits no model weights or activation values and is inactive by default.\nstd::uint32_t MtpTracePosition() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_TRACE_POS\");\n  if (value == nullptr || *value == '\\0') return UINT32_MAX;\n  char* end = nullptr;\n  const unsigned long parsed = std::strtoul(value, &end, 10);\n  return end != value && *end == '\\0' && parsed < UINT32_MAX\n      ? static_cast<std::uint32_t>(parsed) : UINT32_MAX;\n}\n\nbool TraceMtpStage(const Config& config, const float* values,\n                   std::uint32_t tokens, std::uint32_t start,\n                   std::uint32_t layer, bool ffn, hipStream_t stream,\n                   std::string* error_msg) {\n  const auto position = MtpTracePosition();\n  if (position == UINT32_MAX || position < start || position >= start + tokens)\n    return true;\n  const std::size_t row = static_cast<std::size_t>(config.hidden_size) *\n      (ffn ? config.hc_count : 1U);\n  std::vector<float> host(row);\n  if (!Check(hipMemcpyAsync(host.data(), values +\n            static_cast<std::size_t>(position - start) * row,\n            row * sizeof(float), hipMemcpyDeviceToHost, stream),\n            \"MTP stage trace\", error_msg) ||\n      !Check(hipStreamSynchronize(stream), \"MTP stage trace drain\", error_msg))\n    return false;\n  std::uint64_t hash = 14695981039346656037ULL;\n  for (const auto value : host) {\n    const std::uint32_t bits = std::bit_cast<std::uint32_t>(value);\n    for (unsigned byte = 0; byte < 4; ++byte) {\n      hash ^= (bits >> (8 * byte)) & 255U;\n      hash *= 1099511628211ULL;\n    }\n  }\n  std::fprintf(stderr, \"LIE_MTP_STAGE pos=%u layer=%u phase=%s rows=%u hash=%016llx\\n\",\n               position, layer, ffn ? \"ffn\" : \"attention\", tokens,\n               static_cast<unsigned long long>(hash));\n  return true;\n}\n\nbool LieObserveActivation(const Config& config, const float* values,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "const bool graph = !prefill_phase && n <= kVecBatch &&",
+      "new": "const bool graph = MtpTracePosition() == UINT32_MAX && !prefill_phase && n <= kVecBatch &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!LieObserveActivation(c, s_.block_out, n, start_pos, il, false, stream_, error_msg))\n      return false;",
+      "new": "    if (!LieObserveActivation(c, s_.block_out, n, start_pos, il, false, stream_, error_msg) ||\n        !TraceMtpStage(c, s_.block_out, n, start_pos, il, false, stream_, error_msg))\n      return false;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!LieObserveActivation(c, s_.res, n, start_pos, il, true, stream_, error_msg))\n      return false;",
+      "new": "    if (!LieObserveActivation(c, s_.res, n, start_pos, il, true, stream_, error_msg) ||\n        !TraceMtpStage(c, s_.res, n, start_pos, il, true, stream_, error_msg))\n      return false;"
+    }
+  ]
+}

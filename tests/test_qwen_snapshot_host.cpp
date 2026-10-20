@@ -97,6 +97,9 @@ int main() {
           &refused_offset, &error) != LIE_INVALID || refused_offset != 99)
     throw std::runtime_error("short snapshot pack was admitted");
   lie_qwen_snapshot_host_view view{};
+  if (lie_qwen_snapshot_lookup_parse(new_bytes.data(), new_bytes.size(), 3, 16, 2,
+          &view, &error) != LIE_INVALID)
+    throw std::runtime_error("lookup snapshot parser admitted legacy state without a request boundary");
   if (lie_qwen_snapshot_host_parse(new_bytes.data(), new_bytes.size(), 3, 16, 2,
           &view, &error) != LIE_OK || view.host_bytes != old_host ||
       view.executor != new_bytes.data() + old_host ||

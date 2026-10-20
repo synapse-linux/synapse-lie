@@ -138,7 +138,7 @@ def bind_ssd(args,run,manifest,check_thermal=lambda:None):
         if type(declared.get(field)) is not int or declared[field]!=n:raise ValueError('SSD budget declaration mismatch')
         budgets.append(n)
     if options['--suite'] in ('core','http-ssd'):
-        ram=options.get('--prefix-cache-mib','4096')
+        ram=options.get('--prefix-cache-mib','0')
         if not ram.isascii() or not ram.isdecimal() or int(ram)>1048576:raise ValueError('invalid RAM reserve')
         minimum=int(ram)*1024**2
     else:
@@ -190,7 +190,7 @@ def validate_args(args):
     options=dict(zip(keys,args[1::2]))
     if options.get('--suite')=='core':
         allowed={'--suite','--users','--tg','--warmups','--repetitions',
-                 '--context','--chunk','--timeout-ms','--prompt-file','--tokens-file','--prefix-cache-mib',
+                 '--context','--chunk','--timeout-ms','--prompt-file','--tokens-file','--prompt-type','--prompt-catalog','--prefix-cache-mib',
                  '--cache-policy','--cache-text-prefix','--cache-capture-finish','--cache-min-tokens',
                  '--cache-cold-max-tokens','--cache-continued-tokens','--cache-trim-tokens','--cache-align-tokens'}
     if options.get('--suite')=='state':
@@ -205,6 +205,13 @@ def validate_args(args):
         raise ValueError('unapproved/duplicate benchmark option')
     if not args or '--suite' not in keys:
         raise ValueError('explicit benchmark suite required')
+    if '--prompt-catalog' in keys and '--prompt-type' not in keys:
+        raise ValueError('prompt catalog requires a selected key')
+    if '--prompt-type' in keys:
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}',options['--prompt-type']):
+            raise ValueError('invalid prompt catalog key')
+        if any(k in keys for k in ('--tokens-file','--prompt-file')):
+            raise ValueError('prompt sources are mutually exclusive')
     return args
 
 
@@ -216,7 +223,11 @@ def bind_args(args, run, manifest):
         if manifest.get('benchmark_input') is not None:
             raise ValueError('input manifest only applies to core suite')
         return args
-    keys=[k for k in (('--cases-file',) if options['--suite']=='http-ssd' else ('--prompt-file','--tokens-file')) if k in options]
+    if options['--suite']=='core' and '--prompt-type' in options:
+        inputs=('--prompt-catalog',)
+    else:
+        inputs=('--cases-file',) if options['--suite']=='http-ssd' else ('--prompt-file','--tokens-file')
+    keys=[k for k in inputs if k in options]
     declared=manifest.get('benchmark_input')
     if len(keys)!=1 or not isinstance(declared,dict):
         raise ValueError('one bound core input required')

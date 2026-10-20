@@ -1,0 +1,29 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "Owned native Q8_0/Q8_1 dot/reduction from independently pinned Gufo/ggml; retained Qwen K2560 shape/phase envelope",
+  "candidate": "Independent2/4output rows per native32lane wave reuse input codes/scales in registers; no LDS/barrier or weight format change",
+  "runtime_caller": "Executor::Dense(DeviceTensor,Q8Input) -> C17 register-row plan -> lie_hip_qwen_q8_vector_register_rows, same provider for bench/server",
+  "historical_comparison": "GLM K4096 rows2 was negative; Qwen K2560 result does not inherit that verdict or any speed claim. Four waves per CTA is a distinct retained negative.",
+  "current_scope": "gfx1151 diagnostic singleton K2560/M16384 or13312, noMTP in qualification; n1 alone does not exclude speculative serial calls",
+  "source_sha256": {
+    "include/lie/qwen_vector.h": "6309d1ebf81ae5609b07cddad1d7443accc40744a6a9a6ea220d84ae10a556db",
+    "include/lie/hip_qwen_vector.h": "f175bced3f71928cb6af8d19d69e76a2b99004f5b7e98ad9af9e7cb66be2101f",
+    "src/models/qwen_vector.c": "8347293047c5c9a1e9448fbc502dfb35fec45d0fcfc2dbe10e9c7de4cd3b4979",
+    "kernels/hip/qwen_flash/vector.hip": "ba0e26faf3a67a9ad31281ff7f7561f6d273e25b7fc5f88aa17ca9d02b38c974",
+    "adapters/gufo-state/qwen-ar-q8-register-rows-candidate-edits.json": "43920513a7f309009c87dbc6c5640c916c11237c199ef3f5db3fc914e9989f62",
+    "tools/qualification/q8-register-rows-gpu.cpp": "302a55ef9642af8e2fe94a53b68b60522c1c33cfda1575c3b3bc89b9fb1fa371",
+    "tools/qualification/q8_register_rows/CMakeLists.txt": "866b7cdf04339950f5d23892e5cf9779b76b84c6c4c8a608bcb327e4b397fdd1"
+  },
+  "product_module_sha256": "0564a70fcd721083d902ea44a24a5e34015657dba068cc24499cc7ceab0f5e2b",
+  "old_vector_kernel_bodies_unchanged": 93,
+  "numeric_qualified": true,
+  "numeric_scope": "R34:26 complete-array bit pairs,6 changed-input graph pairs,104FP64 samples,24refusals,full local review",
+  "launch_verified": true,
+  "performance_measured": true,
+  "default_promoted": false,
+  "default": "Original native,register-row candidate OFF",
+  "qualification_record": "evidence/q2-ar-prefill-recovery-20261019/r33-ar-q8-register-rows/STATUS.json",
+  "mtp": "Paused",
+  "measured": "All2\u20138K AR cells regress: rows2-0.090..-0.177%,rows4-0.660..-0.691%; both OFF. R36 verifies6144AR-only target launches perarm; target kernels add7.402/31.451ms per128steps against native,all-family/overlap/gap closure."
+}

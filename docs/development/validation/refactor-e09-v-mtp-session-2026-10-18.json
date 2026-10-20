@@ -1,0 +1,240 @@
+{
+  "artifact_count": 21,
+  "binary": "build/ref-e09-mtp-sampled-vector-product-r59/synapse-lie-bench",
+  "binary_sha256": "431a359863d166b2457e07bce653cdf5dd8810f4d39c53652a96bf3e98fbb2db",
+  "context_capacity": 8192,
+  "evidence_sha256": {
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/external-check.json": "45418063f82a98603ebc8c76c11c136279ae63d89609c9bb7afe315afed3c3ff",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/lie-refactor-mtp-session-core-20261018-r62-launch.json": "96c77da679c860c117871910c3a0904ef478b9562d213ee85bf54f235fedf3d3",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/lie-refactor-mtp-session-core-20261018-r62/independent-review.json": "95f7f8262593ca1ddc4978f7be3b90d963c703f739e774228dc7754aa3da92d9",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/lie-refactor-mtp-session-core-20261018-r62/live.jsonl": "b07c92644d3de707c2e104cd7bfd2795aed39d2379920f20f99f21089008e35c",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/lie-refactor-mtp-session-core-20261018-r62/ram.jsonl": "4d930862bcd2fbd7d2fe3cae4da975f7124acf35151f690c62b07540480a4bb5",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/lie-refactor-mtp-session-core-20261018-r62/release.json": "b4395ee90a1613bf8c105b10b45595419bfb4a7e334be9bb7c9ec05359f4fdfc",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/lie-refactor-mtp-session-core-20261018-r62/strong-closure.json": "02457b565bc35cdc542bd4d60d3b951de96b4db4a8c1b838b3a4a2e4bd6717f4",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/physical-input-review.json": "50939c7dca6406a7c7b308311afd2630923da73af731542dd3b17232ad1154a4",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/verification.json": "ec6ebe9d8da9af97fa02b06d999a84c4e2aaf23d129963d3567abdfd6b5ab8fd",
+    "evidence/refactor-e09-v-mtp-corpus-20261018/r62/window-plan.json": "e9280cda6e933f4ee130f6222ff47f2e91478c920b3fdb6e77e2aec8d21759e7"
+  },
+  "external_retirement_passed": true,
+  "future_grant": false,
+  "initial_chunk": 2048,
+  "not_qualified": [
+    "Exact generation/sampler/RNG resume (prefix state deliberately uses a fresh sampler)",
+    "SSD restore of this source version",
+    "Original-model HTTP versus bench full token-ID parity",
+    "Actual GPU/driver faults or explicit failed-device recovery",
+    "General normal6/8K MTP speed objective",
+    "Provider Session retirement and E10-E13 acceptance"
+  ],
+  "original_weight_commands": 2,
+  "output_tokens_per_completed_job": 32,
+  "performance_assessed": false,
+  "phase_complete": false,
+  "physical_input_check": {
+    "checks": [
+      {
+        "case": "ram",
+        "complete_physical_ids_verified": true,
+        "completed_jobs": 5,
+        "mtp_accepted": 15,
+        "mtp_drafted": 135,
+        "physical_ids_sha256": "6e33ce61b6856fc470fdfd652ae250d16017adefeff67aa874d70e19738e59ba"
+      },
+      {
+        "case": "live",
+        "complete_physical_ids_verified": true,
+        "completed_jobs": 2,
+        "mtp_accepted": 6,
+        "mtp_drafted": 54,
+        "physical_ids_sha256": "6e33ce61b6856fc470fdfd652ae250d16017adefeff67aa874d70e19738e59ba"
+      }
+    ],
+    "passed": true,
+    "scope": "Read-only supplemental full physical-ID and MTP-counter check of the same frozen artifacts; frozen reviewer unchanged"
+  },
+  "physical_prompt_tokens": 4096,
+  "plan_sha256": "e9280cda6e933f4ee130f6222ff47f2e91478c920b3fdb6e77e2aec8d21759e7",
+  "prefill_capacity": 4096,
+  "provider_build_receipt": "build/ref-e09-mtp-sampled-vector-r59/BUILD-RECEIPT.json",
+  "quality_assessed": false,
+  "release_sha256": "b4395ee90a1613bf8c105b10b45595419bfb4a7e334be9bb7c9ec05359f4fdfc",
+  "review": {
+    "cases": [
+      {
+        "case": "ram",
+        "full_32_id_parity": true,
+        "steps": [
+          {
+            "cached_tokens": 0,
+            "event": "prefill_cache_step",
+            "prefill_calls": 2,
+            "selection": {
+              "capacity_tokens": 4096,
+              "chunk_tokens": 2048,
+              "revision": 1
+            },
+            "ssd_cached_tokens": 0,
+            "ssd_errors": 0,
+            "ssd_pending": 0,
+            "ssd_writes": 0,
+            "stage": "initial-cold",
+            "step": 0,
+            "storage": "ram",
+            "verified": true
+          },
+          {
+            "cached_tokens": 4096,
+            "event": "prefill_cache_step",
+            "prefill_calls": 0,
+            "selection": {
+              "capacity_tokens": 4096,
+              "chunk_tokens": 2048,
+              "revision": 1
+            },
+            "ssd_cached_tokens": 0,
+            "ssd_errors": 0,
+            "ssd_pending": 0,
+            "ssd_writes": 0,
+            "stage": "initial-hot",
+            "step": 1,
+            "storage": "ram",
+            "verified": true
+          },
+          {
+            "cached_tokens": 0,
+            "event": "prefill_cache_step",
+            "prefill_calls": 1,
+            "selection": {
+              "capacity_tokens": 4096,
+              "chunk_tokens": 4096,
+              "revision": 2
+            },
+            "ssd_cached_tokens": 0,
+            "ssd_errors": 0,
+            "ssd_pending": 0,
+            "ssd_writes": 0,
+            "stage": "changed-cold",
+            "step": 2,
+            "storage": "ram",
+            "verified": true
+          },
+          {
+            "cached_tokens": 4096,
+            "event": "prefill_cache_step",
+            "prefill_calls": 0,
+            "selection": {
+              "capacity_tokens": 4096,
+              "chunk_tokens": 4096,
+              "revision": 2
+            },
+            "ssd_cached_tokens": 0,
+            "ssd_errors": 0,
+            "ssd_pending": 0,
+            "ssd_writes": 0,
+            "stage": "changed-hot",
+            "step": 3,
+            "storage": "ram",
+            "verified": true
+          },
+          {
+            "cached_tokens": 4096,
+            "event": "prefill_cache_step",
+            "prefill_calls": 0,
+            "selection": {
+              "capacity_tokens": 4096,
+              "chunk_tokens": 2048,
+              "revision": 3
+            },
+            "ssd_cached_tokens": 0,
+            "ssd_errors": 0,
+            "ssd_pending": 0,
+            "ssd_writes": 0,
+            "stage": "initial-restored-hot",
+            "step": 4,
+            "storage": "ram",
+            "verified": true
+          }
+        ]
+      },
+      {
+        "case": "live",
+        "full_32_id_parity": true,
+        "prefill_cancel": {
+          "cancel_during_prefill_delta": 1,
+          "cancelled_delta": 1,
+          "completed_prefill_calls": 1,
+          "completed_prefill_tokens": 0,
+          "event": "prefill_cancel",
+          "failed_delta": 0,
+          "output_tokens": 0,
+          "retired": true,
+          "same_owner_call_observed": true
+        },
+        "reactive": {
+          "cancelled_delta": 1,
+          "completed_delta": 1,
+          "decode_batches_delta": 8,
+          "event": "reactive",
+          "held_borrowed_tokens": 1,
+          "held_output_blocked": 1,
+          "held_output_tokens": 8,
+          "mtp_accepted_delta": 3,
+          "mtp_drafted_delta": 33,
+          "peer_output_tokens": 32,
+          "scope": "direct-c-core-held-loan-peer-cancel",
+          "synthetic": false
+        },
+        "transition": {
+          "active_job": {
+            "capacity_tokens": 4096,
+            "chunk_tokens": 2048,
+            "revision": 1
+          },
+          "current_core": {
+            "capacity_tokens": 4096,
+            "chunk_tokens": 2048,
+            "revision": 3
+          },
+          "elapsed_ns": 61328,
+          "event": "prefill_transition",
+          "immutable_admissions": true,
+          "initial_core": {
+            "capacity_tokens": 4096,
+            "chunk_tokens": 2048,
+            "revision": 1
+          },
+          "prefill_returned_after": 2,
+          "prefill_returned_before": 2,
+          "prefill_started_after": 3,
+          "prefill_started_before": 3,
+          "queued_after_changes": 1,
+          "queued_job": {
+            "capacity_tokens": 4096,
+            "chunk_tokens": 4096,
+            "revision": 2
+          },
+          "same_owner_call_observed": true,
+          "scope": "direct-c-core-inflight-owner-queued-admission"
+        }
+      }
+    ],
+    "passed": true,
+    "performance_assessed": false,
+    "physical_prompt_ids_sha256": "6e33ce61b6856fc470fdfd652ae250d16017adefeff67aa874d70e19738e59ba",
+    "plan_sha256": "e9280cda6e933f4ee130f6222ff47f2e91478c920b3fdb6e77e2aec8d21759e7",
+    "quality_assessed": false,
+    "scope": "Shared production-core MTP RAM prefix-state restore, immutable C2 admissions, held-loan/queued peer progress, decode/prefill cancellation and fresh continuation. No exact sampler resume, raw-logit, actual GPU fault, statistical quality or throughput acceptance."
+  },
+  "schema": "synapse-lie.refactor-e09-v-mtp-session-partial.v1",
+  "scope": "Reached shared C17 production-core embedded Qwen Q2 MTP RAM prefix state, immutable C2 prefill selection, borrowed-output credit, decode/prefill cancellation and fresh recovery. No new product or numerical implementation in this window.",
+  "source_sha256": {
+    "adapters/gufo-state/access.hpp": "e09c142c9deb200c0d5af0314b00134e0afa5d1d7708b67b976c4fda52f742ca",
+    "src/core_decode.c": "0b1e845124815abc1a4d231d820784d9a592eed2a16b872e5384e88d533aeea2",
+    "src/core_owner_cache.c": "c0216f241e634f690aacb0d8dc46425eb0afc18620e91a01cb22e70924c7bfe4",
+    "src/core_prefill_execute.c": "5aacd60a9a7cbba5897eec223cd0b482243e0257abd2732480b277c7e45ffd4e",
+    "src/models/kvc_qwen_state.c": "7e66bca04abc1babaa41234f4c05f416f2b8746e969ec929bb38fd1771f7edc2",
+    "tools/core-bench.c": "de310c195b5ba4364ff52216d28c8343cb3a7b77326e110557e32e319464c8d5"
+  },
+  "status": "bounded production-core prefix-restore/C2/cancellation gate passed; E09.V and phase E remain open",
+  "strong_sha256": "02457b565bc35cdc542bd4d60d3b951de96b4db4a8c1b838b3a4a2e4bd6717f4"
+}

@@ -1,0 +1,12 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Opt-in Q2-only BK4 prefill stage; exact scaled half route and original default retained",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "const lie_qwen_routed_request request={LIE_QWEN_ROUTED_Q2_SCALED_HALF,10,tile_rows,n_tiles,m,k,false};",
+      "new": "static const bool stage4 = [] {\n      const char* p = std::getenv(\"LIE_QWEN_PREFILL_Q2_STAGE4\");\n      return p && p[0] == '1' && p[1] == '\\0';\n    }();\n    const auto op = stage4 && m == 2560 && k == 640 && tile_rows == 48\n        ? LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4 : LIE_QWEN_ROUTED_Q2_SCALED_HALF;\n    const lie_qwen_routed_request request={op,10,tile_rows,n_tiles,m,k,false};"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "Gufo-derived HcCombineF32HalfKernel and current LIE hc_combine.hpp",
+  "candidate": "HcCombineF32HalfKernel<true>: one final scale per owner lane, four shuffle broadcasts per wave",
+  "runtime_caller": "Generated Qwen HcCombineF32Half -> lie_hip_qwen_hc_combine_f32_half -> shared C17 AUTO plan -> qualified HIP true/native false kernel",
+  "invariants": [
+    "same residual and sum-of-squares expression",
+    "same within-wave partial sums and eight-partial final sum",
+    "one existing block barrier",
+    "same F32 and F16 publications"
+  ],
+  "qualification": "R69: 17 cases,51 complete array pairs,136 FP64 witnesses; remote/local exact review and18hashes; component -1.281409%,6/6",
+  "default": "Automatic gfx1151 ordinary N2048 prefill; native fallback for other shapes/architectures and ordinary AR. Internal build-only matched native control retained.",
+  "selection": "R72 actual original-model48prefill calls; zero selected decode calls. R71 complete model/output/cache compatibility passes, but whole-model PP timing remains variable.",
+  "launch_verified": true,
+  "launch_evidence": "evidence/q2-ar-prefill-recovery-20261019/r72-hc-wave-scale-profile/REPORT.md",
+  "full_model_speedup_claim": false
+}

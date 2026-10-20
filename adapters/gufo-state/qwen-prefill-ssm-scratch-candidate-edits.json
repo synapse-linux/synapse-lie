@@ -1,0 +1,12 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Unpromoted SSM prefill tile control and separate four-slice epilogue reuse; arithmetic unchanged",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "  return lie_hip_qwen_f16_ssm_variant(tile128, w, x, conv_w, history, qkvz,",
+      "new": "  static const lie_qwen_ssm_schedule schedule = [] {\n    const char* p = std::getenv(\"LIE_QWEN_PREFILL_SSM_SCHEDULE\");\n    if (p && p[0] == '1' && p[1] == '\\0') return LIE_QWEN_SSM_RETILE;\n    if (p && p[0] == '2' && p[1] == '\\0') return LIE_QWEN_SSM_COMPACT;\n    return LIE_QWEN_SSM_ORIGINAL;\n  }();\n  if (schedule != LIE_QWEN_SSM_ORIGINAL)\n    return lie_hip_qwen_f16_ssm_schedule(schedule, w, x, conv_w, history,\n        qkvz, convolved, n_tokens, m, k, channels, kernel, stream);\n  return lie_hip_qwen_f16_ssm_variant(tile128, w, x, conv_w, history, qkvz,"
+    }
+  ]
+}

@@ -3,6 +3,9 @@
 // Algorithm-preserving port from the selected independently fetched Gufo source.
 // No numerical tuning or changed launch geometry. See third_party/gufo-NOTICE.
 #include "lie/hip_qwen_small.h"
+#include "lie/qwen_hc.h"
+#include <cstdlib>
+#include <cstring>
 #include "scalar.hpp"
 #include <hip/hip_runtime.h>
 #include <stdexcept>
@@ -125,6 +128,48 @@ __global__ void HcDownF16VecKernel(const __half* w, const float* x,
   }
 }
 
+// Specialize the retained SmallGemm<F16,8> indexing and loads only. Each
+// lane still consumes four consecutive elements in the same K128 order;
+// every token keeps the original FP32 dot/accumulator and WaveSum tree.
+// Derived from the MIT Gufo SmallGemm body above; no half activation staging.
+template<uint32_t M = 320, uint32_t K = 10240, bool grouped = false>
+__global__ void HcF16Batch8PackedKernel(const __half *weights,
+                                           const float *input, float *output) {
+  constexpr uint32_t Tokens = 8;
+  if constexpr (grouped) {
+    input += std::size_t{blockIdx.y} * Tokens * K;
+    output += std::size_t{blockIdx.y} * Tokens * M;
+  }
+  const uint32_t lane = threadIdx.x % 32;
+  const uint32_t row = blockIdx.x * 4 + threadIdx.x / 32;
+  const __half *wrow = weights + row * K;
+  float acc[Tokens] = {};
+#pragma unroll 1
+  for (uint32_t i0 = lane * 4; i0 < K; i0 += 32 * 4) {
+    const uint2 packed = *reinterpret_cast<const uint2 *>(wrow + i0);
+    const __half2 lo = __builtin_bit_cast(__half2, packed.x);
+    const __half2 hi = __builtin_bit_cast(__half2, packed.y);
+    const float wv[4] = {__half2float(__low2half(lo)), __half2float(__high2half(lo)),
+                         __half2float(__low2half(hi)), __half2float(__high2half(hi))};
+#pragma unroll
+    for (uint32_t j = 0; j < Tokens; ++j) {
+      const float4 values = *reinterpret_cast<const float4 *>(input + j * K + i0);
+      // The retained generic F16x8 ISA contracts each four-value group
+      // into the running accumulator. Explicit RN operations prevent the
+      // packed-half load from enabling a different fast-math expression tree.
+      acc[j] = __fmaf_rn(wv[0], values.x, acc[j]);
+      acc[j] = __fmaf_rn(wv[1], values.y, acc[j]);
+      acc[j] = __fmaf_rn(wv[2], values.z, acc[j]);
+      acc[j] = __fmaf_rn(wv[3], values.w, acc[j]);
+    }
+  }
+#pragma unroll
+  for (uint32_t j = 0; j < Tokens; ++j) {
+    const float total = WaveSum(acc[j]);
+    if (lane == 0) output[j * M + row] = total;
+  }
+}
+
 } // private kernels
 template<WeightType type, unsigned tokens>
 void LaunchSmallGemm(const void* w, const float* x, float* out, std::uint32_t m,
@@ -172,9 +217,34 @@ void SmallGemmForType(const void* w, const float* x, float* out,
   }
 }
 
+void SmallGemmRows(const void* w, WeightType type, const float* x, float* out,
+                   std::uint32_t n_tokens, std::uint32_t m, std::uint32_t k,
+                   hipStream_t stream) {
+  switch (type) {
+    case WeightType::kF32:
+      return SmallGemmForType<WeightType::kF32>(w, x, out, n_tokens, m, k, stream);
+    case WeightType::kBF16:
+      return SmallGemmForType<WeightType::kBF16>(w, x, out, n_tokens, m, k, stream);
+    case WeightType::kF16:
+      return SmallGemmForType<WeightType::kF16>(w, x, out, n_tokens, m, k, stream);
+    default:
+      throw std::logic_error("unsupported small projection format");
+  }
+}
+
 void SmallGemm(const void* w, WeightType type, const float* x, float* out,
                std::uint32_t n_tokens, std::uint32_t m, std::uint32_t k,
                hipStream_t stream) {
+  const char *packed = std::getenv("LIE_QWEN_MTP_HC_DOWN8");
+  lie_qwen_hc_down8_plan candidate;
+  if (packed && std::strcmp(packed, "1") == 0 &&
+      lie_qwen_hc_down8_plan_make(static_cast<uint32_t>(type), n_tokens, m, k,
+          reinterpret_cast<uintptr_t>(w), reinterpret_cast<uintptr_t>(x), &candidate)) {
+    hipLaunchKernelGGL((HcF16Batch8PackedKernel<>), dim3(candidate.grid_x),
+                       dim3(candidate.threads), 0, stream,
+                       static_cast<const __half *>(w), x, out);
+    return;
+  }
   if (type == WeightType::kF16 && n_tokens == 1 && m == 10240 && k == 320) {
     hipLaunchKernelGGL(HcUpF16VecKernel, dim3(10240 / 4), dim3(128), 0, stream,
                        static_cast<const __half*>(w), x, out);
@@ -185,19 +255,7 @@ void SmallGemm(const void* w, WeightType type, const float* x, float* out,
                        static_cast<const __half*>(w), x, out);
     return;
   }
-  switch (type) {
-    case WeightType::kF32:
-      return SmallGemmForType<WeightType::kF32>(w, x, out, n_tokens, m, k,
-                                                stream);
-    case WeightType::kBF16:
-      return SmallGemmForType<WeightType::kBF16>(w, x, out, n_tokens, m, k,
-                                                 stream);
-    case WeightType::kF16:
-      return SmallGemmForType<WeightType::kF16>(w, x, out, n_tokens, m, k,
-                                                stream);
-    default:
-      throw std::logic_error("unsupported small projection format");
-  }
+  SmallGemmRows(w, type, x, out, n_tokens, m, k, stream);
 }
 
 }
@@ -207,4 +265,38 @@ extern "C" bool lie_hip_qwen_small_gemm(const void *w,uint32_t type,
     lie::qwen_hip::small::SmallGemm(w,static_cast<lie::qwen_hip::small::WeightType>(type),
         x,out,rows,m,k,static_cast<hipStream_t>(stream));
     return true;
+}
+extern "C" bool lie_hip_qwen_small_gemm_rows(const void *w,uint32_t type,
+    const float *x,float *out,uint32_t rows,uint32_t m,uint32_t k,void *stream) {
+    if(!w||!x||!out||!rows||!m||!k||(type!=0&&type!=1&&type!=30))return false;
+    lie::qwen_hip::small::SmallGemmRows(w,static_cast<lie::qwen_hip::small::WeightType>(type),
+        x,out,rows,m,k,static_cast<hipStream_t>(stream));
+    return true;
+}
+extern "C" bool lie_hip_qwen_small_gemm_rows_hc_packed(const void *w,uint32_t type,
+    const float *x,float *out,uint32_t rows,uint32_t m,uint32_t k,void *stream) {
+    if(!w||!x||!out||!rows||!m||!k||(type!=0&&type!=1&&type!=30))return false;
+#if !defined(LIE_HC_CACHE_PACKED_GFX1151) || !LIE_HC_CACHE_PACKED_GFX1151
+    return lie_hip_qwen_small_gemm_rows(w,type,x,out,rows,m,k,stream);
+#else
+    lie_qwen_hc_cache_rows_plan plan;
+    if(!lie_qwen_hc_cache_rows_plan_make(type,rows,m,k,
+        reinterpret_cast<uintptr_t>(w),reinterpret_cast<uintptr_t>(x),&plan))
+        return lie_hip_qwen_small_gemm_rows(w,type,x,out,rows,m,k,stream);
+    using namespace lie::qwen_hip::small;
+    const auto hip_stream = static_cast<hipStream_t>(stream);
+    if(m==320) {
+        hipLaunchKernelGGL((HcF16Batch8PackedKernel<320,10240,true>),
+            dim3(plan.grid_x,plan.groups),dim3(plan.threads),0,hip_stream,
+            static_cast<const __half *>(w),x,out);
+    } else {
+        hipLaunchKernelGGL((HcF16Batch8PackedKernel<10240,320,true>),
+            dim3(plan.grid_x,plan.groups),dim3(plan.threads),0,hip_stream,
+            static_cast<const __half *>(w),x,out);
+    }
+    if(plan.tail_rows)
+        SmallGemmRows(w,WeightType::kF16,x+std::size_t{plan.consumed_rows}*k,
+            out+std::size_t{plan.consumed_rows}*m,plan.tail_rows,m,k,hip_stream);
+    return true;
+#endif
 }

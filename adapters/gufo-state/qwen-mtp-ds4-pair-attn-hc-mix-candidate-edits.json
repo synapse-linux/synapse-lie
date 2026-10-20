@@ -1,0 +1,11 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Apply the same exact two-row HC down/up/mix numerical route to the attention mixer as to the FFN mixer, only in opt-in MTP verification.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!HcMix(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n, error_msg)) {\n      return false;\n    }\n    if (!TraceMtpStage(c, s_.mixed, n, start_pos, 5000 + il, false,",
+      "new": "    if (!HcMix(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,\n               error_msg, false,\n               speculative && n == 2 && MtpVectorExactPair())) {\n      return false;\n    }\n    if (!TraceMtpStage(c, s_.mixed, n, start_pos, 5000 + il, false,"
+    }
+  ]
+}

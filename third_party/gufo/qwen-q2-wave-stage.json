@@ -1,0 +1,17 @@
+{
+  "schema": "synapse-lie.numerical-port.v1",
+  "origin": {
+    "license": "MIT",
+    "upstream": "Gufo",
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "source": "RoutedQ2HalfStorageKernel and retained Q2 register-stage draft v3"
+  },
+  "candidate": "kernels/hip/qwen_flash/q2_wave.hpp",
+  "caller": "lie_hip_qwen_routed / LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE",
+  "scope": "Q2_K M2560 logicalK640 physicalK768 BN48 gfx1151; wave-local operand delivery",
+  "arithmetic": "Original exact F16 reconstruction/palette, ordered40 K16 WMMA, FP32 inverse multiply then F16 epilogue; no new quantization",
+  "default_selected": false,
+  "gpu_qualification": "R61 complete remote numeric/timing review passed, candidate regressed; full local array replay pending",
+  "source_stage": "Diagnostic C17 route only; native model selection unchanged",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r61-q2-wave-stage"
+}

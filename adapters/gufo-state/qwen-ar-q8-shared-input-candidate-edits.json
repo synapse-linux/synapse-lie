@@ -1,0 +1,12 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Unpromoted AR-only Q8 input staging, geometry matched8wave control retained",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const int vector_status = lookahead",
+      "new": "    static const bool shared_input = [] {\n      const char* p = std::getenv(\"LIE_QWEN_AR_Q8_SHARED_INPUT\");\n      return p && p[0] == '1' && p[1] == '\\0';\n    }();\n    lie_qwen_vector_plan shared_plan{};\n    const bool staged_input = shared_input &&\n        lie_qwen_vector_shared_input_plan_make(&request, true, &shared_plan);\n    const int vector_status = staged_input\n        ? lie_hip_qwen_q8_vector_shared_input(w.data, q.data, out, &request, true, stream_)\n        : lookahead"
+    }
+  ]
+}

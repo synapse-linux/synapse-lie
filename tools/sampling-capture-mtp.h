@@ -11,6 +11,9 @@ typedef struct {
     unsigned profile, cycle, traces, vocab;
     uint64_t *bytes;
     bool failed;
+    bool extended, point_mass_rejection;
+    unsigned proposals_in_cycle;
+    uint32_t correction_token;
 } mtp_writer;
 static json_object *u32_ids(const uint32_t *tokens, size_t count) {
     json_object *j = json_object_new_array();
@@ -72,6 +75,14 @@ static void capture_observation(void *context, const lie_sampling_observation *r
     }
     if (r->proposal_count) valid = valid && total == 1 && selected == r->proposal_probability;
     if (!valid) { writer->failed = true; return; }
+    if (proposal) ++writer->proposals_in_cycle;
+    if (writer->extended && verification && !writer->proposals_in_cycle &&
+        r->proposal_count == 1 && r->proposal_probability == 1 &&
+        r->proposal_probabilities[0] == 1 && r->proposal_ids[0] == r->proposal_token &&
+        !r->accepted) {
+        writer->point_mass_rejection = true;
+        writer->correction_token = r->token;
+    }
     char name[80]; json_object *j = event("sampling_trace"), *raw = json_object_new_object();
     number(j, "profile", writer->profile); number(j, "cycle", writer->cycle); number(j, "index", writer->traces);
     text(j, "kind", proposal ? "proposal" : verification ? "verification" : "target-draw");
@@ -116,12 +127,14 @@ static void capture_observation(void *context, const lie_sampling_observation *r
 }
 static bool capture_mtp(lie_model *model, const int32_t *prompt, size_t count,
     unsigned vocab, unsigned profile, unsigned budget, unsigned burst,
-    int dir, FILE *file, bool tools, unsigned *rows_completed, uint64_t *written_bytes, lie_error *error) {
+    int dir, FILE *file, bool tools, bool extended, unsigned *rows_completed,
+    uint64_t *written_bytes, lie_error *error) {
     static const char *names[CAPTURE_PROFILES] = {"greedy", "ds4-temperature1-minp", "top-k", "nucleus-minp",
         "generated-penalties", "temperature2-negative-penalties"};
     lie_generation_options options = generation(profile); lie_sequence *sequence = NULL;
     lie_chat_tool tool = tool_definition(); lie_output_turn turn = {0};
-    mtp_writer writer = {.dir = dir, .file = file, .profile = profile, .vocab = vocab, .bytes = written_bytes};
+    mtp_writer writer = {.dir = dir, .file = file, .profile = profile,
+                        .vocab = vocab, .bytes = written_bytes, .extended = extended};
     const lie_sampling_observer observer = {LIE_SAMPLING_OBSERVER_ABI, sizeof(observer), capture_observation, &writer};
     bool ok = false, stopped = false; unsigned emitted = 0, cycles = 0; int32_t output[128];
     char *reply = tools ? calloc(1, LIE_CAPTURE_OUTPUT_BYTES_MAX + 1) : NULL; size_t reply_bytes = 0;
@@ -144,14 +157,20 @@ static bool capture_mtp(lie_model *model, const int32_t *prompt, size_t count,
     while (emitted < budget && cycles < budget) {
         /* Greedy host-head baseline; GPU greedy verification has no raw host row. */
         const uint32_t limit = profile ? (budget - emitted < burst ? budget - emitted : burst) : 1;
-        writer.cycle = cycles; lie_mtp_outcome result = {0};
+        writer.cycle = cycles; writer.proposals_in_cycle = 0;
+        writer.point_mass_rejection = false;
+        lie_mtp_outcome result = {0};
         j = event("cycle_begin"); number(j, "profile", profile); number(j, "cycle", cycles);
         number(j, "position", count + emitted); number(j, "reservation", limit);
         if (!emit(file, j) || interrupted || lie_sequence_decode_mtp_observed(sequence, limit, &observer, &result, error) != LIE_OK ||
             writer.failed || result.status != LIE_OK || result.stop > 1 || result.emitted > limit ||
             (!result.emitted && !result.stop) || (!tools && result.stop) ||
             result.position != count + emitted + result.emitted || result.drafted >= limit ||
-            result.accepted > result.drafted || result.accepted != (result.emitted ? result.emitted - 1 : 0)) goto done;
+            result.accepted > result.drafted) goto done;
+        if (result.accepted != (result.emitted ? result.emitted - 1 : 0) &&
+            !(extended && writer.point_mass_rejection && result.emitted >= 2 &&
+              result.accepted == result.emitted - 2 &&
+              result.tokens[result.emitted - 1] == (int32_t)writer.correction_token)) goto done;
         for (uint32_t i = 0; i < result.emitted; ++i) {
             const int32_t token = result.tokens[i];
             if (token < 0 || (unsigned)token >= vocab) goto done;

@@ -158,12 +158,14 @@ path. Fixtures reject changed rows, reserved/negative lanes, truncated input and
 overlapping capture spans, and retain the complete position payload across SSD
 restart. Typed auxiliary storage is shared with other model features.
 
-RAM retention now uses its normal 4 GiB default for a complete-state vision
-provider. Only SSD persistence is opt-in. Configure `--kv-disk-dir`,
+Live complete-history device sessions remain enabled for a complete-state vision
+provider. Serialized RAM snapshots and SSD persistence are opt-in. Configure
+`--kv-cache-ram-mb`, `--kv-disk-dir`,
 `--kv-disk-space-mb` and `--kv-disk-staging-mb` as in the
 [cache guide](../reference/SSD-PREFIX.md). An incomplete provider refuses READY
-when either cache is enabled; explicitly setting RAM to zero permits uncached
-vision. There is no implicit downgrade.
+when either serialized tier is enabled. True cold vision also requires
+`--kv-live-session-cache off`; a zero RAM budget alone leaves live device
+session reuse enabled. There is no implicit downgrade.
 
 The model-neutral `LIE_STATE_CACHE_SCOPE` component binds the entire prepared
 image prompt. Qwen obtains its SHA-256 from decoded/resized pixels, ordered grid

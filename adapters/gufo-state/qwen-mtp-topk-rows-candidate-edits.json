@@ -1,0 +1,37 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "spdx": "MIT",
+  "scope": "Diagnostic native exact-verifier top-k launch grouping, rows2..8,512experts/top10/stride513. Requires ready grouped router logits. Original numeric kernel, tie ordering, expert counts and epilogues unchanged. Default OFF pending numeric/model/performance qualification.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_attention.h\"",
+      "new": "#include \"lie/qwen_attention.h\"\n#include \"lie/qwen_token_ops.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool router_ready, bool shared_ready) const {",
+      "new": "bool router_ready, bool shared_ready, bool topk_ready) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool router_ready = false, bool shared_ready = false) const;",
+      "new": "bool router_ready = false, bool shared_ready = false,\n                  bool topk_ready = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  RouterTopK(s_.router, c.num_experts + 1, s_.ids, s_.weights, n_tokens,\n             c.num_experts, used, stream_);",
+      "new": "  if (!topk_ready)\n    RouterTopK(s_.router, c.num_experts + 1, s_.ids, s_.weights, n_tokens,\n               c.num_experts, used, stream_);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (shared_ready && !MoeShared(l, base.mixed, rows, error_msg)) return false;\n  try {",
+      "new": "  if (shared_ready && !MoeShared(l, base.mixed, rows, error_msg)) return false;\n  const Config& c = config();\n  lie_qwen_token_shape topk_shape{};\n  topk_shape.rows = rows;\n  topk_shape.experts = c.num_experts;\n  topk_shape.used = c.num_experts_used;\n  topk_shape.stride = c.num_experts + 1;\n  const char* topk_option = std::getenv(\"LIE_QWEN_MTP_TOPK_ROWS\");\n  // All router rows must be ready before one original block per row is queued.\n  // IDs/weights retain their row slices; counts and expert epilogues remain\n  // in the original per-row order on the same stream.\n  const bool topk_ready = router_ready && topk_option &&\n      std::strcmp(topk_option, \"1\") == 0 &&\n      lie_qwen_router_topk_rows_candidate(&topk_shape,\n          static_cast<std::uint32_t>(options_.max_batch), prefill_phase);\n  if (topk_ready)\n    RouterTopK(base.router, topk_shape.stride, base.ids, base.weights, rows,\n               c.num_experts, c.num_experts_used, stream_);\n  try {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "MoePrepare(l, s_.mixed, 1, error_msg, router_ready, shared_ready)",
+      "new": "MoePrepare(l, s_.mixed, 1, error_msg, router_ready, shared_ready, topk_ready)"
+    }
+  ]
+}

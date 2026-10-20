@@ -1,0 +1,11 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in two-row Qwen MTP verifier executes each MoE row with the same one-row dispatch and arithmetic as AR, preserving row-indexed scratch and a shared GPU stream.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!Moe(l, s_.mixed, s_.block_out, n, error_msg)) return false;\n    if (!TraceMtpStage(c, s_.block_out, n, start_pos, 3000 + il, false, stream_, error_msg))",
+      "new": "    if (speculative && n == 2 && MtpVectorExactPair()) {\n      // Keep the verifier's two output rows, but use the one-row expert\n      // dispatch for each. RowScratch preserves per-row expert intermediates\n      // while the stream orders reuse of shared temporary staging buffers.\n      const auto base = s_;\n      for (std::uint32_t row = 0; row < n; ++row) {\n        UseScratch(RowScratch(base, row));\n        if (!Moe(l, s_.mixed, s_.block_out, 1, error_msg)) {\n          UseScratch(base);\n          return false;\n        }\n      }\n      UseScratch(base);\n    } else if (!Moe(l, s_.mixed, s_.block_out, n, error_msg)) {\n      return false;\n    }\n    if (!TraceMtpStage(c, s_.block_out, n, start_pos, 3000 + il, false, stream_, error_msg))"
+    }
+  ]
+}

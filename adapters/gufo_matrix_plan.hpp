@@ -47,6 +47,8 @@ inline lie_status bind_model_matrices(gufo::models::qwen38_flash_next::Model& mo
     bind(output,"output");mixer(device.hc_head(),"head.down","head.up");
     for(const auto& value:device.layers())layer(value);
     if(device.has_mtp())layer(device.mtp());
+    if(status==LIE_OK && output.lie_planar_vocabulary.mirror)
+        status=lie_qwen_matrix_observer_bind_planar(&observer,output.lie_matrix_plan,error);
     return status;
 }
 }

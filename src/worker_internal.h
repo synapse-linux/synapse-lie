@@ -7,6 +7,7 @@
 #include "core_input.h"
 #include "generation.h"
 #include "lie/core.h"
+#include "lie/core_checkpoint.h"
 #include "lie/preparation.h"
 #include "lie/reasoning.h"
 #include "prefix_cache.h"
@@ -16,6 +17,12 @@
 #include "work_clock.h"
 #include <pthread.h>
 #include <stdatomic.h>
+
+void lie_core_checkpoint_retain(lie_core_checkpoint *);
+bool lie_core_checkpoint_admit(lie_core *, lie_job *, const lie_core_checkpoint_options *);
+lie_status lie_core_checkpoint_begin(lie_core *, lie_job *, lie_error *);
+lie_status lie_core_checkpoint_capture(lie_core *, lie_job *, lie_error *);
+void lie_core_checkpoint_prefill_begin(lie_job *);
 
 struct lie_job {
   lie_core *owner;
@@ -65,6 +72,11 @@ struct lie_job {
   lie_steering_schedule_info *schedule; /* Optional copied immutable steps. */
   int32_t *prompt;
   size_t tokens, fed;
+  bool explicit_checkpoint, checkpoint_started, prompt_checkpoint_checked;
+  uint64_t checkpoint_limit;
+  uint64_t checkpoint_prefill_started, checkpoint_decode_started;
+  size_t replay_until;
+  lie_core_checkpoint *resume_checkpoint, *prompt_checkpoint;
   size_t checkpoint, next_continued, last_capture;
   char *rendered;
   size_t rendered_bytes, rendered_capacity;

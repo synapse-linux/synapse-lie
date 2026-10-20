@@ -1,0 +1,179 @@
+{
+  "actual_caller_repair": {
+    "cause": "Missing2..8 guard at the reached singleton Forward caller; not a quantization incompatibility.",
+    "original_and_corrected_selector_asan_ubsan": [
+      {
+        "actual_exit_code": 0,
+        "extracted_selector_sha256": "d5f103a3d468d4062bcc1574583bb324589c42862f698395c5129f95d51cba20",
+        "model_inference": false,
+        "source_sha256": "e91c03c0786badd5317d0535935a6cac1243e39eaaeace88a4775eb33b4a2e35",
+        "stdout": "SELECTOR_CHECK cases=28 lookup_width8_vector=0 NOT_INFERENCE\n",
+        "variant": "original-failing"
+      },
+      {
+        "actual_exit_code": 0,
+        "extracted_selector_sha256": "fa709ca0717b26f53de07c5732086c469d5ce451ba7ba19301aed3513d4a0079",
+        "model_inference": false,
+        "source_sha256": "24ce6326b29f9ce406efbe33f07229a4831947d4fccb5034737c713be10f9fcd",
+        "stdout": "SELECTOR_CHECK cases=28 lookup_width8_vector=2 NOT_INFERENCE\n",
+        "variant": "corrected"
+      }
+    ],
+    "source_delta_sha256": "21e7834efc2de0277f1e34923670ff4bb8742dd9f99322a96c41d260142ba195"
+  },
+  "build": {
+    "all_commands_exit0": true,
+    "bench_sha256": "1425e09e15a77bd3ecd452b10cda1b4e4f9d67f0d6fdf9df16102b3adb4caf94",
+    "provider": "ref-e09-mtp-lookup-route-r93",
+    "provider_peak_cpu_c": 89.0,
+    "provider_receipt_sha256": "36d3adfb3483bac8ef784bfdde9ecde40991f4b37d921f0ab6b8b4fb3e3d8df6"
+  },
+  "capture_prompt_input_checks": {
+    "default_prompt_unchanged": true,
+    "normal_and_asan_ubsan": [
+      {
+        "actual_exit_code": 0,
+        "argv": [
+          "cmake",
+          "--build",
+          "build/ref-e09-mtp-vocab-c17-host-r69",
+          "--target",
+          "test-sampling-capture",
+          "test-sampling-capture-contract",
+          "test-sampling-capture-mtp-contract",
+          "-j2"
+        ],
+        "elapsed_s": 0.018855908885598183,
+        "log": "evidence/refactor-e09-v-mtp-corpus-20261018/r95-capture-prompt/ref-e09-mtp-vocab-c17-host-r69-0.log"
+      },
+      {
+        "actual_exit_code": 0,
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/ref-e09-mtp-vocab-c17-host-r69",
+          "-R",
+          "^sampling-capture(-mtp)?-native-contract$",
+          "--output-on-failure",
+          "-V"
+        ],
+        "elapsed_s": 0.41879398468881845,
+        "log": "evidence/refactor-e09-v-mtp-corpus-20261018/r95-capture-prompt/ref-e09-mtp-vocab-c17-host-r69-1.log"
+      },
+      {
+        "actual_exit_code": 0,
+        "argv": [
+          "cmake",
+          "--build",
+          "build/core-corpus-fixture-asan-20261018",
+          "--target",
+          "test-sampling-capture",
+          "test-sampling-capture-contract",
+          "test-sampling-capture-mtp-contract",
+          "-j2"
+        ],
+        "elapsed_s": 1.1949781626462936,
+        "log": "evidence/refactor-e09-v-mtp-corpus-20261018/r95-capture-prompt/core-corpus-fixture-asan-20261018-0.log"
+      },
+      {
+        "actual_exit_code": 0,
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/core-corpus-fixture-asan-20261018",
+          "-R",
+          "^sampling-capture(-mtp)?-native-contract$",
+          "--output-on-failure",
+          "-V"
+        ],
+        "elapsed_s": 0.5908964425325394,
+        "log": "evidence/refactor-e09-v-mtp-corpus-20261018/r95-capture-prompt/core-corpus-fixture-asan-20261018-1.log"
+      }
+    ],
+    "qualification_only": true
+  },
+  "dispatch_correction": "Prior candidate plan text called rows4..8 a matrix MoE route. Actual C17 expert-matrix predicate is prefill || rows>32; these decode rows retain multirow vector experts. No matrix-core launch or efficiency is inferred from the generic Moe(n) caller.",
+  "goal_achieved": false,
+  "greedy_up_to7": {
+    "all_128_ids_equal": true,
+    "full_frozen_review_exit": 1,
+    "missing": "Actual greedy width8 coverage; original failed reviewer is unchanged.",
+    "receipt_sha256": "6ac635a393a253bbdadd13e0a85d0221401e82d15e8e51bc8479e20d620c51d0",
+    "wide_rejections": 2
+  },
+  "performance": {
+    "normal_6_8k_deficit_resolved": false,
+    "prefill_guard_resolved": false,
+    "qualified": "Measured greedy throughput only; broader default/state/PP gates remain open.",
+    "receipt_sha256": "711bf1179aa8ae8ce6ea829b672d6597aa47f4c0d13c672706ddd28b43387d12",
+    "repetitive_lookup_tg": 65.65875003540636,
+    "repetitive_mtp_tg": 35.40834553113377,
+    "repetitive_tg_delta_pct": 85.43297928923022,
+    "window": {
+      "actual_launch_exit": 0,
+      "artifact_hashes_verified": 53,
+      "error": null,
+      "external_passed": true,
+      "passed": true,
+      "release_sha256": "6c81823076bb82b35fa320b4026aaf02e233680af5c40d71bc1b30ac158e93a4",
+      "strong_sha256": "3ccdc2cb3e42022b3c2982ed5a4c5ceca547feadbc7cc1bca3c8cd8ba0d2de2b"
+    }
+  },
+  "public_mtp_default_changed": false,
+  "remaining": [
+    "Greedy width8 direct-state comparison, including rejection and future continuation",
+    "Rejected wide sampled suffix and copied proposal/controller evidence",
+    "Original-model v15 RAM restore/C2/retry/cancel and vision sentinel fallback",
+    "Normal6/8K decode regression",
+    "Missing Gufo Vec4 hidden/embedding leaves and remaining applicable shared-operator audit",
+    "Current-source copy-cycle operator profile and controlled output-credit-window comparison",
+    "Investigate retained ~99ms PP outlier before clearing prefill guard"
+  ],
+  "sampled_capture": {
+    "max_drafts": 7,
+    "numerical_replay_sha256": "cbba094f7e9b5c8ebb5617b073be5fbd8745b9e7dbe33fb45f1345da84b8b9fd",
+    "output_tokens": 384,
+    "point_mass_verifications": 230,
+    "profiles": 6,
+    "raw_rows": 384,
+    "rejected": 10,
+    "rejected_wide_sampled_suffix_covered": false,
+    "three_replayers_same_witness": true,
+    "wide_cycles": 25
+  },
+  "schema": "synapse-lie.qwen-mtp-lookup-partial.v1",
+  "source_recipe": {
+    "path": "adapters/gufo-state/qwen-mtp-prompt-lookup-candidate-edits.json",
+    "sha256": "db5fa64321436662f3bd268b0a4eb8906c7ad73aa76aae3a1d485632ebc4848a"
+  },
+  "status": "partial; opt-in only",
+  "windows": {
+    "r92_failed": {
+      "actual_launch_exit": 1,
+      "artifact_hashes_verified": 50,
+      "error": "RuntimeError('case 2/lookup exited 1')",
+      "external_passed": true,
+      "passed": false,
+      "release_sha256": "aa089e1c0922d235687a3f329a60d5175f628062625ef69eb582f9748c8a07f2",
+      "strong_sha256": "0c91e67fe1625b88336135db3d10be677d6be721652b9a7cc5e969c83c3659d3"
+    },
+    "r94_full_review_failed": {
+      "actual_launch_exit": 1,
+      "artifact_hashes_verified": 58,
+      "error": "RuntimeError('independent reviewer exited 1')",
+      "external_passed": true,
+      "passed": false,
+      "release_sha256": "1f04c6ed71950999e981d2220117568ceaeb5f9d5fadac51cb8295ae3aa6b093",
+      "strong_sha256": "2ed957f409795ad44d78c96daa44af21acfe1fa8928e8aefb0ef58fe4ac3c59a"
+    },
+    "r96_sampled_capture": {
+      "actual_launch_exit": 0,
+      "artifact_hashes_verified": 399,
+      "error": null,
+      "external_passed": true,
+      "passed": true,
+      "release_sha256": "a1c816b0d5883bce9c240d2e1455f58d5f7688b47eb79463bce362d5eb899318",
+      "strong_sha256": "13e788b4ffd89da2152b80869ae2970d04c58462e37b17111c685f5f955e8b26"
+    }
+  }
+}

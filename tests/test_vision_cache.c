@@ -59,7 +59,7 @@ static lie_job_info run(lie_core *c,unsigned mutation,unsigned placement,int32_t
     lie_job_release(j);return info;
 }
 static void family(const char *name,unsigned tokens){
-    fake_calls_reset();lie_core *c=start(name,NULL,LIE_PREFIX_CACHE_DEFAULT_BYTES);int32_t a[128],b[128];
+    fake_calls_reset();lie_core *c=start(name,NULL,UINT64_C(16)*1024u*1024u);int32_t a[128],b[128];
     assert(!run(c,0,3,a).cached_tokens);assert(run(c,0,3,b).cached_tokens==tokens);
     assert(!memcmp(a,b,tokens*sizeof(*a)));
     unsigned before=fake_calls_snapshot().restore;
@@ -83,6 +83,7 @@ int main(int argc,char **argv){
     }
     assert(argc==1);family(":vision-a:",7);family(":vision-b:",17);
     lie_core_options o;lie_core_options_init(&o);o.model_path=":fixture:";o.vision_model_path=":vision-no-state:";o.context=128;o.chunk=4;
+    o.prefix_cache_bytes=UINT64_C(16)*1024u*1024u;
     lie_core *c=lie_core_create(&o);assert(c);lie_core_info refused=ready(c,LIE_FAILED);assert(strstr(refused.error,"semantic prefix state"));lie_core_stop(c);ready(c,LIE_STOPPED);lie_core_destroy(c);
     o.prefix_cache_bytes=0;c=lie_core_create(&o);assert(c);ready(c,LIE_READY);stop(c);
     char cwd[2048],base[2200],path[2300];assert(getcwd(cwd,sizeof(cwd)));snprintf(base,sizeof(base),"%s/vision-cache-XXXXXX",cwd);assert(mkdtemp(base));

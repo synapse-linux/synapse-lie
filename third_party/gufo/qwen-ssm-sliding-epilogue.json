@@ -1,0 +1,17 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "Gufo-derived DenseF16GEMMKernel fused SSM and SsmConv4Value in kernels/hip/qwen_flash/f16_projection.hip",
+  "candidate": "Same original GEMM; one output feature per lane, sliding four-tap F32 convolution inside existing transpose epilogue",
+  "runtime_caller": "Shared C17 schedule planner -> lie_hip_qwen_f16_ssm_schedule -> DenseF16SsmGemmOwned; diagnostic schedule SLIDING only",
+  "invariants": [
+    "Original Q8_0 storage and half reconstruction",
+    "Ordered K16 WMMA products unchanged",
+    "Identical four-tap F32 FMA and Silu",
+    "First/last-three raw outputs, history and tail rules preserved",
+    "No new block barriers or scratch allocation"
+  ],
+  "default": "Original CONV remains selected; GPU qualification pending",
+  "qualification": "evidence/q2-ar-prefill-recovery-20261019/r65-ssm-sliding-epilogue",
+  "mtp": "Paused"
+}

@@ -81,6 +81,8 @@ int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
     NUMBER("rope_profile", core->rope_profile);
     NUMBER("mtp_draft_tokens", core->mtp_draft_tokens);
     NUMBER("prefix_cache_bytes", core->prefix_cache_bytes);
+    json_object_object_add(root, "live_session_cache",
+                           json_object_new_boolean(core->live_session_cache));
     NUMBER("cache_min_tokens", core->cache_policy.min_tokens);
     NUMBER("cache_cold_max_tokens", core->cache_policy.cold_max_tokens);
     NUMBER("cache_continued_interval_tokens", core->cache_policy.continued_interval_tokens);

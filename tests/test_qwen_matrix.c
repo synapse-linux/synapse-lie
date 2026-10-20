@@ -112,9 +112,52 @@ static int observed_routes(void) {
     CHECK(o.failed&&o.plan.entries[first[0]].dispatch_count==UINT64_MAX);
     return 0;
 }
+static int planar_observation(void) {
+    lie_qwen_matrix_observer o;lie_error error={0};uint16_t output[2];
+    lie_qwen_matrix_observer_init(&o,4096);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"output",8,8,2560,248320,output,&error)==LIE_OK);
+    const uint64_t original=o.plan.fingerprint;
+    CHECK(lie_qwen_matrix_observer_bind_planar(&o,output,&error)==LIE_OK);
+    CHECK(o.plan.fingerprint!=original);
+    const lie_qwen_matrix_observer prepared=o;
+    CHECK(lie_qwen_matrix_observer_bind_planar(&o,output,&error)==LIE_OK);
+    CHECK(!memcmp(&o,&prepared,sizeof o));
+    lie_qwen_dense_request r={8,2560,248320,1,false,4096};
+    /* Same singleton shape, distinct semantic phases and actual launchers. */
+    CHECK(o.plan.entries[output[0]].selected_variant==LIE_QWEN_POLICY_Q8);
+    CHECK(o.plan.entries[output[1]].selected_variant==LIE_QWEN_POLICY_Q8_PLANAR);
+    lie_qwen_matrix_observer_record(&o,output[0],&r,LIE_QWEN_DENSE_Q8_VEC);
+    lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_PLANAR);
+    CHECK(!o.failed&&o.plan.entries[0].dispatch_count==1&&o.plan.entries[1].dispatch_count==1);
+    CHECK(o.plan.entries[1].observed_route_mask==(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_PLANAR));
+    CHECK(lie_qwen_matrix_observer_bind_planar(&o,output,&error)==LIE_BACKEND_FAILED);
+    r.rows=9;r.prefill=true;
+    lie_qwen_matrix_observer_record(&o,output[0],&r,LIE_QWEN_DENSE_Q8_F16);
+    CHECK(!o.failed&&o.plan.entries[0].dispatch_count==2);
+    o=prepared;
+    lie_qwen_matrix_observer_record(&o,output[0],&r,LIE_QWEN_DENSE_Q8_PLANAR);
+    CHECK(o.failed&&o.plan.entries[0].dispatch_count==0);
+    o=prepared;r.rows=1;r.prefill=false;
+    lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_VEC);
+    CHECK(o.failed); /* A selected mirror cannot silently fall back here. */
+    o=prepared;
+    lie_qwen_matrix_observer_record(&o,output[0],&r,LIE_QWEN_DENSE_Q8_PLANAR);
+    CHECK(o.failed); /* A singleton prefill head must keep the native route. */
+    lie_qwen_matrix_observer_init(&o,4096);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"output",8,8,2560,248320,output,&error)==LIE_OK);
+    lie_qwen_matrix_observer_record(&o,output[0],&r,LIE_QWEN_DENSE_Q8_PLANAR);
+    CHECK(o.failed); /* Present kernel without prepared binding is not admitted. */
+    lie_qwen_matrix_observer_init(&o,4096);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"ssm.input",8,8,2560,16384,output,&error)==LIE_OK);
+    const lie_qwen_matrix_observer before=o;
+    CHECK(lie_qwen_matrix_observer_bind_planar(&o,output,&error)==LIE_BACKEND_FAILED);
+    CHECK(!memcmp(&before,&o,sizeof o));
+    return 0;
+}
 int main(void) {
     CHECK(!dense_routes());
     CHECK(!observed_routes());
+    CHECK(!planar_observation());
     CHECK(!check(0,256,256,0,LIE_OK));
     CHECK(!check(8,256,256,1,LIE_OK));
     CHECK(!check(14,256,256,1,LIE_OK));

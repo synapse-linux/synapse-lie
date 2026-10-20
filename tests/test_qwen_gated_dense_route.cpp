@@ -41,6 +41,35 @@ static lie_qwen_gated_dense_route old_activation(
 }
 
 int main() {
+  CHECK(!lie_qwen_shared_rows_candidate(nullptr));
+  const lie_qwen_gated_dense_request shared{
+      {LIE_GGUF_Q8_0,2560,640}, {LIE_GGUF_Q8_0,2560,640},
+      {LIE_GGUF_Q8_0,640,2560}, 8, 2048, 10240, false, true};
+  CHECK(lie_qwen_shared_rows_candidate(&shared));
+  for (unsigned rows=0; rows<=128; ++rows)
+    for (unsigned max_batch : {0u,1u,4u,8u,2048u})
+      for (bool prefill : {false,true})
+        for (bool has_down : {false,true}) {
+          auto r=shared; r.rows=rows; r.max_batch=max_batch;
+          r.prefill=prefill; r.has_down=has_down;
+          CHECK(lie_qwen_shared_rows_candidate(&r)==
+                (rows>=2 && rows<=8 && rows<=max_batch && !prefill && has_down));
+        }
+  for (unsigned index=0; index<3; ++index) {
+    for (unsigned type=0; type<32; ++type) {
+      auto r=shared;
+      auto* binding=index==0?&r.up:index==1?&r.gate:&r.down;
+      binding->storage_type=type;
+      CHECK(lie_qwen_shared_rows_candidate(&r)==(type==LIE_GGUF_Q8_0));
+    }
+    for (unsigned bad : {0u,639u,641u,2559u,2561u,UINT32_MAX})
+      for (bool change_k : {false,true}) {
+        auto r=shared;
+        auto* binding=index==0?&r.up:index==1?&r.gate:&r.down;
+        if (change_k) binding->k=bad; else binding->m=bad;
+        CHECK(!lie_qwen_shared_rows_candidate(&r));
+      }
+  }
   CHECK(lie_qwen_gated_dense_pre_route(nullptr) == LIE_QWEN_GATED_GENERIC);
   CHECK(lie_qwen_gated_dense_activation_route(nullptr) == LIE_QWEN_GATED_GENERIC);
   unsigned cases = 0;

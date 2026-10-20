@@ -1,0 +1,144 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Internal OFF-by-default lookup candidate: C17 owns request/copy/commit/snapshot state. Official Gufo a38917ab copy algorithm; selected Q2 target verifier widened to8 with causal rowwise PLE/HC and existing matrix MoE for rows4..8. Numerical/model/state/performance acceptance pending; no default promotion. All dependent objects require rebuild. No DS4 source copied.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Ds4MtpVector() { return true; }",
+      "new": "bool Ds4MtpVector() { return true; }\n\n// Internal source candidate, OFF until original-model/state qualification.\n// Admission freezes this choice in the C17 child; there is no per-step getenv.\nbool MtpPromptLookupCandidate() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_PROMPT_LOOKUP\");\n  return value != nullptr && std::strcmp(value, \"1\") == 0;\n}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  lie_qwen_mtp_length_set_exact_serial(&draft_length_,MtpEnabled());\n  return true;\n}",
+      "new": "  lie_qwen_mtp_length_set_exact_serial(&draft_length_,MtpEnabled());\n  if (MtpEnabled() && MtpPromptLookupCandidate()) {\n    std::size_t bytes = 0;\n    if (!lie_qwen_prompt_lookup_plan(ContextSize(), &bytes) ||\n        lie_qwen_prompt_lookup_open(ContextSize(), bytes,\n            &lie_host_.prompt_lookup, &resource_error) != LIE_OK) {\n      lie_host_.valid = false;\n      AssignError(error_msg, resource_error.message[0] ? resource_error.message :\n                  \"invalid MTP prompt lookup reservation\");\n      return false;\n    }\n  }\n  return true;\n}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  return executor_->SessionBytes(mode, context,\n                                 mode == core::SessionMode::kSpeculative\n                                     ? executor_->max_speculative() - 1\n                                     : 0) +\n         vision;",
+      "new": "  const std::size_t device = executor_->SessionBytes(mode, context,\n                                 mode == core::SessionMode::kSpeculative\n                                     ? executor_->max_speculative() - 1\n                                     : 0);\n  std::size_t lookup = 0;\n  if (mode == core::SessionMode::kSpeculative && MtpPromptLookupCandidate() &&\n      !lie_qwen_prompt_lookup_plan(context, &lookup)) return SIZE_MAX;\n  if (device > SIZE_MAX - vision || device + vision > SIZE_MAX - lookup)\n    return SIZE_MAX;\n  return device + vision + lookup;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "                                       std::size_t image_bytes) {\n  std::size_t bytes = 0;\n  lie_error error{};\n  return lie_qwen_snapshot_host_size(token_count, vocab_size, image_bytes,\n                                      &bytes, &error) == LIE_OK ? bytes : 0;",
+      "new": "                                       std::size_t image_bytes, bool lookup) {\n  std::size_t bytes = 0;\n  lie_error error{};\n  const auto size = lookup ? lie_qwen_snapshot_lookup_size : lie_qwen_snapshot_host_size;\n  return size(token_count, vocab_size, image_bytes, &bytes, &error) == LIE_OK ? bytes : 0;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "                                  ImageIdentity(tokens_.size()).size()) +",
+      "new": "                                  ImageIdentity(tokens_.size()).size(),\n                                  lie_host_.prompt_lookup != nullptr) +"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      token_count, model_->VocabSize(), identity.size());",
+      "new": "      token_count, model_->VocabSize(), identity.size(),\n      lie_host_.prompt_lookup != nullptr);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  header.version = kSnapshotPayloadVersion;",
+      "new": "  header.version = lie_host_.prompt_lookup ? LIE_QWEN_SNAPSHOT_LOOKUP_VERSION\n                                           : kSnapshotPayloadVersion;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (lie_qwen_snapshot_host_pack(snapshot->blob_.data,\n          static_cast<std::size_t>(host_bytes + executor_bytes), &header,\n          identity.data(), tokens_.data(), logits_.data(), &executor_offset,\n          &host_error) != LIE_OK) {",
+      "new": "  lie_status packed;\n  if (lie_host_.prompt_lookup) {\n    lie_qwen_prompt_lookup_state lookup;\n    packed = lie_qwen_prompt_lookup_save(lie_host_.prompt_lookup, &lookup, &host_error);\n    if (packed == LIE_OK)\n      packed = lie_qwen_snapshot_lookup_pack(snapshot->blob_.data,\n          static_cast<std::size_t>(host_bytes + executor_bytes), &header, &lookup,\n          identity.data(), tokens_.data(), logits_.data(), &executor_offset, &host_error);\n  } else {\n    packed = lie_qwen_snapshot_host_pack(snapshot->blob_.data,\n          static_cast<std::size_t>(host_bytes + executor_bytes), &header,\n          identity.data(), tokens_.data(), logits_.data(), &executor_offset, &host_error);\n  }\n  if (packed != LIE_OK) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (lie_qwen_snapshot_host_parse(payload.data(), payload.size(),",
+      "new": "  const auto parse = lie_host_.prompt_lookup ? lie_qwen_snapshot_lookup_parse\n                                             : lie_qwen_snapshot_host_parse;\n  if (parse(payload.data(), payload.size(),"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  lie::session_storage::Check(lie_qwen_snapshot_restore_commit(\n      &lie_host_, &draft_length_, &restored_policy, tokens.native(),\n      logits.native(), info.position, info.hidden_rows, nullptr));",
+      "new": "  const auto committed = lie_host_.prompt_lookup ?\n      lie_qwen_snapshot_restore_lookup_commit(&lie_host_, &draft_length_,\n          &restored_policy, tokens.native(), logits.native(), info.position,\n          info.hidden_rows, &view.lookup, nullptr) :\n      lie_qwen_snapshot_restore_commit(&lie_host_, &draft_length_,\n          &restored_policy, tokens.native(), logits.native(), info.position,\n          info.hidden_rows, nullptr);\n  lie::session_storage::Check(committed);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  bool point_mass{false};\n};",
+      "new": "  bool point_mass{false};\n  // Scalar C17 copy metadata only. No pointer to a movable pending buffer.\n  std::uint32_t lookup_start{0}, copied{0};\n};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          state->max_speculative=b.owner->MtpEnabled() ?\n              std::min(exec.max_speculative(),\n                       (Ds4MtpVector() || Ds4MtpSerialCycle()) && !state->defer_head &&\n                           !state->has_batch_drafts &&\n                           !sampler.config().uses_random_sampling() ? 3u : 2u)\n              : exec.max_speculative();",
+      "new": "          state->max_speculative=b.owner->lie_host_.prompt_lookup ?\n              std::min(exec.max_speculative(),8u) :\n              (b.owner->MtpEnabled() ?\n                std::min(exec.max_speculative(),\n                         (Ds4MtpVector() || Ds4MtpSerialCycle()) && !state->defer_head &&\n                             !state->has_batch_drafts &&\n                             !sampler.config().uses_random_sampling() ? 3u : 2u)\n                : exec.max_speculative());"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        case LIE_QWEN_PREPARE_CATCH_UP: {",
+      "new": "        case LIE_QWEN_PREPARE_LOOKUP_MODE:\n          state->sampled=sampler.config().uses_random_sampling();\n          state->gpu_greedy=Ds4MtpVector() && !state->defer_head &&\n              !state->has_batch_drafts && sampler.config().can_use_unmodified_argmax() &&\n              !Ds4MtpHostCheck();\n          break;\n        case LIE_QWEN_PREPARE_COPY_APPEND: {\n          lie::session_storage::Check(lie_qwen_pending_chain_append(\n              b.pending->chain.native(),state->copy_token,nullptr));\n          if (state->sampled) {\n            MtpProposal proposal{};\n            proposal.size=1;\n            proposal.ids[0]=proposal.token=static_cast<sampling::TokenId>(state->copy_token);\n            proposal.probabilities[0]=proposal.probability=1.0F;\n            b.pending->proposals.push_back(proposal);\n          }\n          break;\n        }\n        case LIE_QWEN_PREPARE_REFRESH_DRAFT:\n          lie_qwen_pending_set_draft(&b.pending->state,b.owner->lie_host_.draft_token);\n          break;\n        case LIE_QWEN_PREPARE_LOOKUP_READY:\n          b.pending->state.width=state->width;\n          break;\n        case LIE_QWEN_PREPARE_CATCH_UP_NO_HEAD: {\n          const auto position=static_cast<std::uint32_t>(b.owner->tokens_.size());\n          const auto predictor=exec.MtpPosition(*b.owner->session_);\n          std::int32_t parent=-1;\n          const bool pending=lie_qwen_mtp_length_get_ds4_pending(\n              &b.owner->draft_length_,position,&parent);\n          if(pending && predictor!=position) {\n            AssignError(b.detail,\"pending MTP parent position mismatch\");\n            return LIE_BACKEND_FAILED;\n          }\n          lie_qwen_mtp_length_clear_ds4_pending(&b.owner->draft_length_);\n          lie_qwen_mtp_vocab_pending_head_clear(b.owner->lie_host_.mtp_vocab);\n          if(pending && parent==state->anchor) break;\n          if(predictor>=position && position>0)\n            exec.MtpRewind(*b.owner->session_,position-1);\n          if(!b.owner->DraftCatchUp(state->anchor,false,b.detail))return LIE_BACKEND_FAILED;\n          break;\n        }\n        case LIE_QWEN_PREPARE_CATCH_UP: {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              state->width <= 3 &&\n              !state->defer_head",
+      "new": "              (state->width <= 3 || b.owner->lie_host_.prompt_lookup) &&\n              !state->defer_head"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const auto status=lie_qwen_decode_prepare(&draft_length_,&state,leaf,\n                                             &binding,&error);",
+      "new": "  lie_status status;\n  if(lie_host_.prompt_lookup) {\n    lie_qwen_decode_lookup lookup{lie_host_.prompt_lookup,tokens_.data(),tokens_.size(),\n        pending->chain.native(),\n        +[](void* context,std::int32_t token,bool* stop,lie_error*)->lie_status {\n          *stop=static_cast<Model*>(context)->IsStopToken(token);return LIE_OK;\n        },model_,0,0,0};\n    status=lie_qwen_decode_prepare_lookup(&draft_length_,&state,&lookup,leaf,&binding,&error);\n    pending->lookup_start=lookup.source_start;\n    pending->copied=lookup.copied;\n  } else {\n    status=lie_qwen_decode_prepare(&draft_length_,&state,leaf,&binding,&error);\n  }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  state.eager_correction=pending.point_mass;",
+      "new": "  state.eager_correction=pending.point_mass;\n  state.lookup_start=pending.lookup_start;\n  state.copied=pending.copied;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if(draft_length_.ds4_cycle_enabled && !result->stop &&",
+      "new": "  // Lookup tests the greedy copy before paying for a neural head. Eager\n  // frontier head projection would defeat that donor execution structure.\n  if(!lie_host_.prompt_lookup && draft_length_.ds4_cycle_enabled && !result->stop &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::array<RequestSampler::DrawState, 8> draws{};",
+      "new": "  std::array<RequestSampler::DrawState, 8> draws{};\n  std::array<lie_qwen_prompt_lookup_state, 8> lookup_states{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    std::array<RequestSampler::DrawState, 8>& draws;\n    std::vector<Request>& active;",
+      "new": "    std::array<RequestSampler::DrawState, 8>& draws;\n    std::array<lie_qwen_prompt_lookup_state, 8>& lookup_states;\n    std::vector<Request>& active;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  } collect_context{requests, outcomes, epochs, draws, active, {}};",
+      "new": "  } collect_context{requests, outcomes, epochs, draws, lookup_states, active, {}};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        if constexpr (std::is_same_v<Request, DecodeRequest>)\n          c.draws[i] = r.sampler->SaveDrawState();",
+      "new": "        if constexpr (std::is_same_v<Request, DecodeRequest>) {\n          c.draws[i] = r.sampler->SaveDrawState();\n          if(r.session->lie_host_.prompt_lookup)\n            lie::session_storage::Check(lie_qwen_prompt_lookup_save(\n                r.session->lie_host_.prompt_lookup,&c.lookup_states[i],nullptr));\n        }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    std::array<RequestSampler::DrawState, 8>& draws;\n    std::string& shared_error;",
+      "new": "    std::array<RequestSampler::DrawState, 8>& draws;\n    std::array<lie_qwen_prompt_lookup_state, 8>& lookup_states;\n    std::string& shared_error;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  } context{requests, outcomes, epochs, draws, shared_error, error_msg};",
+      "new": "  } context{requests, outcomes, epochs, draws, lookup_states, shared_error, error_msg};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          request.sampler->RestoreDrawState(c.draws[i]);",
+      "new": "          request.sampler->RestoreDrawState(c.draws[i]);\n          if(request.session->lie_host_.prompt_lookup)\n            lie::session_storage::Check(lie_qwen_prompt_lookup_restore(\n                request.session->lie_host_.prompt_lookup,c.lookup_states[i],\n                static_cast<std::uint32_t>(request.session->tokens_.size()),nullptr));"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {\n        // PLE",
+      "new": "if (speculative && n >= 2 && n <= 8 && MtpVectorExactPair()) {\n        // PLE"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "speculative && n >= 2 && n <= 3 && MtpVectorExactPair()))",
+      "new": "speculative && n >= 2 && n <= 8 && MtpVectorExactPair()))",
+      "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "if (Ds4MtpVector() && chain.size() >= 2 && chain.size() <= 3 &&\n              (!b.pending->state.sampled || Ds4MtpSampledVector()))",
+      "new": "if (Ds4MtpVector() && chain.size() >= 2 &&\n              chain.size() <= (owner->lie_host_.prompt_lookup ? 8u : 3u) &&\n              (!b.pending->state.sampled || Ds4MtpSampledVector()))"
+    }
+  ]
+}

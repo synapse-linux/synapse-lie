@@ -1,0 +1,23 @@
+{
+  "upstream": "https://github.com/gufo-org/gufo",
+  "commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "parent": "third_party/gufo/qwen-f16-projection-port.json",
+  "reference": "kernels/hip/qwen_flash/f16_math.hpp::CodesToHalves and current DenseF16GEMMKernel Q8 operand construction",
+  "candidate": "PrepareSsmOperandKernel and DenseF16GEMMKernel prepared-SSM-weight specialization",
+  "hypothesis": "Prepare the identical F16 weight operand once; retain activation precision, WMMA order, fusion, boundary/history and original Q8 AR",
+  "additional_resident_bytes_per_matrix": 83886080,
+  "matrix_count": 36,
+  "additional_resident_bytes_all_ssm": 3019898880,
+  "scope": "M16384/K2560 SSM prefill, rows>=1024; no other operator or automatic selection",
+  "model_integration": "Not integrated: R57 component is slower in all six pairs; original model route retained",
+  "measured_gain": {
+    "scope": "Synthetic exact-shape complete fused SSM operator; not model throughput",
+    "native_ms": 4.4434595125,
+    "prepared_ms": 5.253021404166667,
+    "latency_delta_pct": 18.21918010931054,
+    "improving_pairs": 0,
+    "measured_pairs": 6
+  },
+  "qualification": "R57 full-array/FP64/reviewer exit0; frozen R56/R57 source receipts retain original pending status; R56 pre-stage schema failure preserved"
+}

@@ -1,0 +1,11 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Opt-in fingerprint of the residual immediately before the attention HC mixer, after any PLE injection; no numerical change or model bytes.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!HcMix(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,\n               error_msg, false,",
+      "new": "    if (!TraceMtpStage(c, s_.res, n, start_pos, 4300 + il, true,\n                       stream_, error_msg)) return false;\n    if (!HcMix(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,\n               error_msg, false,"
+    }
+  ]
+}

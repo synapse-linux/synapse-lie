@@ -27,6 +27,8 @@ static lie_core_info ready(lie_core *c, lie_core_state target) {
       return i;
     pause_short();
   }
+  fprintf(stderr, "Core state %d, expected %d: %s\n", i.state, target,
+          i.error);
   assert(!"core deadline");
   return i;
 }
@@ -151,6 +153,7 @@ static void cache_identity(void) {
   }
   lie_core_options opts;lie_core_options_init(&opts);opts.model_path=":fixture:";
   opts.mtp_model_path=":no-state-fixture:";opts.context=128;opts.chunk=4;
+  opts.prefix_cache_bytes=UINT64_C(16)*1024u*1024u;
   lie_core *c=lie_core_create(&opts);assert(c);lie_core_info info=ready(c,LIE_FAILED);
   assert(strstr(info.error,"complete prefix-state support"));
   lie_core_stop(c);ready(c,LIE_STOPPED);lie_core_destroy(c);
@@ -166,7 +169,7 @@ static void cache_identity(void) {
     assert(lie_model_close(&m,NULL)==LIE_OK);
     for(unsigned j=0;j<i;++j)assert(memcmp(&joint_ids[i],&joint_ids[j],sizeof(joint_ids[i])));
   }
-  opts.vision_model_path=":vision-a:";opts.prefix_cache_bytes=LIE_PREFIX_CACHE_DEFAULT_BYTES;
+  opts.vision_model_path=":vision-a:";opts.prefix_cache_bytes=UINT64_C(16)*1024u*1024u;
   c=lie_core_create(&opts);assert(c);info=ready(c,LIE_FAILED);
   assert(strstr(info.error,"complete prefix-state support"));
   lie_core_stop(c);ready(c,LIE_STOPPED);lie_core_destroy(c);

@@ -1,0 +1,12 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Diagnostic plain Q8/F16 SSM-output tile, original arithmetic and native fallback",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "old": "  return lie_hip_qwen_dense_f16(w, x, out, batch, m, k, stream);",
+      "new": "  static const bool output_tile128 = [] {\n    const char* p = std::getenv(\"LIE_QWEN_PREFILL_OUTPUT_TILE128\");\n    return p && p[0] == '1' && p[1] == '\\0';\n  }();\n  if (output_tile128)\n    return lie_hip_qwen_dense_f16_output_variant(true,w,x,out,batch,m,k,stream);\n  return lie_hip_qwen_dense_f16(w, x, out, batch, m, k, stream);"
+    }
+  ]
+}

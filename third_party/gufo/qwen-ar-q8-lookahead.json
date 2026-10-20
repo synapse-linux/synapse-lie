@@ -1,0 +1,19 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "Existing owned native Q8 singleton reduction and mul_mat_vec_q8_ahead<20> HC-inject leaf adapted from the pinned donor",
+  "candidate": "Reuse the same encoded lookahead numerical body at steps2/10 for semantic one-row K2560/M16384 or13312 AR",
+  "runtime_caller": "Executor::Dense(DeviceTensor,Q8Input) -> C17 typed lookahead plan -> lie_hip_qwen_q8_vector_lookahead; common bench/server provider",
+  "format": "Original Q8_0/Q8_1 codes/scales; no model conversion or re-quantization",
+  "default": "Depth10 automatic when private override absent; explicit0 and native fallback retained. Other negative diagnostic variants OFF.",
+  "invariant": "One output row/wave, original K order, materialized d0*dot integer and d1 FMA, same native width32 reduction",
+  "qualification": "evidence/q2-ar-prefill-recovery-20261019/r11-ar-q8-lookahead/STATUS.json",
+  "measurement": "R42/R46 current AR positive; R51 balanced4\u20138K+0.092/+0.111/+0.130%,2K inconclusive. PP variability guard remains open; no minimum gain threshold.",
+  "mtp": "Paused",
+  "historical_disposition": {
+    "default": "OFF; independent-row workgroup candidates also remain OFF",
+    "measurement": "Measured: depth2 AR regression, depth10 mixed/no stable overall gain; both stay OFF. Full numerical and selected-launch gates pass."
+  },
+  "current_qualification": "evidence/q2-ar-prefill-recovery-20261019/r51-ar-lookahead-balanced-normal/REPORT.md",
+  "current_product_binding": "evidence/q2-ar-prefill-recovery-20261019/r45-ar-lookahead-default/isa-and-product-binding.json"
+}

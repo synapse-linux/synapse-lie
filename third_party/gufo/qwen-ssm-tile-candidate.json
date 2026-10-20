@@ -1,0 +1,17 @@
+{
+  "license": "MIT",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_owned_port": "third_party/gufo/qwen-f16-projection-port.json",
+  "reference_file": "kernels/hip/qwen_flash/f16_projection.hip",
+  "reference_function": "DenseF16GEMMKernel<256,128,2,8,1,1,false,true>",
+  "candidate_function": "DenseF16GEMMKernel<128,128,2,4,2,1,false,true>",
+  "arithmetic": "Same original Q8 reconstruction, ordered half WMMA/F32 accumulation, fused convolution rounding and boundary/history handling",
+  "changes": "Output tile and wave ownership; candidate transpose LDS floor36864 bytes; no new weight format",
+  "c17_admission": "src/models/qwen_f16_projection.c:lie_qwen_f16_ssm_variant_plan_make",
+  "runtime_caller": "Provider DenseF16SsmGemm wrapper calls shared HIP/C17 boundary for bench and server",
+  "diagnostic_environment": "LIE_QWEN_PREFILL_SSM_TILE128=1",
+  "default": "Retained original geometry; candidate unqualified and disabled",
+  "numerical_qualification": "Exact-provider GPU gate passes10cases/3graph replays/20full array pairs; normal and sanitizer contracts pass",
+  "performance": "Original-model AR PP2048/TG128 through8K ABBA regresses prefill; candidate stays OFF",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r6-ssm-tile-normal/REPORT.md"
+}

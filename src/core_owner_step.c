@@ -71,7 +71,7 @@ static lie_owner_transition owner_gate_job(lie_core *w, lie_job *j,
                                        size_t index,
                                        const lie_core_owner_view *wi) {
   if (atomic_load(&w->stop) && !atomic_load(&j->cancel) && j->sequence &&
-      !wi->has_error && w->options.cache_policy.enabled &&
+      !wi->has_error && !j->explicit_checkpoint && w->options.cache_policy.enabled &&
       w->options.cache_policy.capture_finish && !j->shutdown_saved &&
       (w->options.prefix_cache_bytes || w->store) && j->position &&
       j->position >= w->options.cache_policy.min_tokens) {

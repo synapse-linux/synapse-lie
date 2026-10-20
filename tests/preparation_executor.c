@@ -33,6 +33,7 @@ static unsigned capacity, submitted[16], hints[16], hint_attempts[16], promotion
 static uint64_t next_ticket;
 static int ready_fd=-1;
 static bool bad_bind, fail_release, lookahead, ahead_ready, hold_forward, forward_waiting;
+static bool deferred_binding;
 static unsigned outstanding(void) {
     unsigned count=0;
     for(unsigned i=0;i<4;++i)count+=requests[i].ticket!=0;
@@ -43,7 +44,7 @@ void preparation_fixture_reset(unsigned slots, bool stale) {
     memset(submitted,0,sizeof(submitted));poll_count=0;capacity=slots;bad_bind=stale;
     memset(hints,0,sizeof(hints));memset(promotions,0,sizeof(promotions));
     memset(hint_attempts,0,sizeof(hint_attempts));
-    fail_release=lookahead=ahead_ready=hold_forward=forward_waiting=false;
+    fail_release=lookahead=ahead_ready=hold_forward=forward_waiting=deferred_binding=false;
     fake_calls_reset();fake_decode_delay_ns(0);
 }
 void preparation_fixture_fail_release(bool enabled) {
@@ -67,6 +68,9 @@ unsigned preparation_fixture_promotions(unsigned tag) {
 void preparation_fixture_hold_forward(bool hold) {
     pthread_mutex_lock(&prep_gate);hold_forward=hold;
     pthread_cond_broadcast(&prep_changed);pthread_mutex_unlock(&prep_gate);
+}
+void preparation_fixture_deferred_binding(void) {
+    assert(ready_fd==-1);deferred_binding=true;
 }
 bool preparation_fixture_forward_waiting(void) {
     pthread_mutex_lock(&prep_gate);bool waiting=forward_waiting;
@@ -99,6 +103,7 @@ void preparation_fixture_complete(unsigned tag, bool failed) {
     }
     assert(found==1&&ready_fd>=0);
     uint64_t one=1;assert(write(ready_fd,&one,sizeof(one))==(ssize_t)sizeof(one));
+    pthread_cond_broadcast(&prep_changed);
     pthread_mutex_unlock(&prep_gate);
 }
 static unsigned lookup(lie_model *m,uint64_t ticket) {
@@ -130,7 +135,8 @@ static lie_status prepare_submit(lie_sequence *s,const int32_t *tokens,size_t co
 static lie_status prepare_lookahead(lie_sequence *s,uint64_t parent,
                                     const int32_t *tokens,size_t count,lie_error *e) {
     (void)e;pthread_mutex_lock(&prep_gate);unsigned p=lookup(s->model,parent);
-    assert(requests[p].sequence==s&&requests[p].done&&!requests[p].lookahead);
+    assert(requests[p].sequence==s&&(requests[p].done||deferred_binding)&&
+           !requests[p].lookahead);
     assert(count>requests[p].count&&count<=16&&
            !memcmp(tokens,requests[p].tokens,requests[p].count*sizeof(*tokens)));
     ++hint_attempts[requests[p].tag];
@@ -157,6 +163,14 @@ static lie_status prepare_bind(lie_sequence *s,uint64_t ticket,lie_error *e) {
     requests[i].bound=!bad_bind;
     pthread_mutex_unlock(&prep_gate);
     return bad_bind?error(e,LIE_INVALID,"stale prepared input fixture"):LIE_OK;
+}
+static lie_status prepare_bind_pending(lie_sequence *s,uint64_t ticket,lie_error *e) {
+    pthread_mutex_lock(&prep_gate);unsigned i=lookup(s->model,ticket);
+    assert(requests[i].sequence==s&&requests[i].position==s->position);
+    assert(!requests[i].released&&!requests[i].bound&&!requests[i].lookahead);
+    requests[i].bound=!bad_bind;
+    pthread_mutex_unlock(&prep_gate);
+    return bad_bind?error(e,LIE_INVALID,"stale pending prepared input fixture"):LIE_OK;
 }
 static lie_status prepare_release(lie_model *m,uint64_t ticket,lie_error *e) {
     pthread_mutex_lock(&prep_gate);unsigned i=lookup(m,ticket);
@@ -202,14 +216,21 @@ lie_status lie_model_preparation(lie_model *m,lie_preparation_api *out,lie_error
     ready_fd=eventfd(0,EFD_CLOEXEC|EFD_NONBLOCK);assert(ready_fd>=0);
     *out=(lie_preparation_api){LIE_PREPARATION_ABI,sizeof(*out),ready_fd,
         prepare_submit,prepare_ready,prepare_bind,prepare_release,prepare_progress,prepare_snapshot,
-        lookahead?prepare_lookahead:NULL};
+        lookahead?prepare_lookahead:NULL,deferred_binding?prepare_bind_pending:NULL};
     return LIE_OK;
 }
 lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *tokens,size_t count,lie_error *e) {
     owner(s->model);pthread_mutex_lock(&prep_gate);unsigned found=0;
     for(unsigned i=0;i<capacity;++i)if(requests[i].sequence==s&&!requests[i].lookahead) {
-        assert(requests[i].bound&&requests[i].done&&!requests[i].released);
+        assert(requests[i].bound&&!requests[i].released);
         assert(requests[i].count==count&&!memcmp(requests[i].tokens,tokens,count*sizeof(*tokens)));
+        if(!requests[i].done){
+            assert(deferred_binding);forward_waiting=true;
+            while(!requests[i].done)pthread_cond_wait(&prep_changed,&prep_gate);
+            forward_waiting=false;
+        }
+        if(requests[i].failed){pthread_mutex_unlock(&prep_gate);
+            return error(e,LIE_BACKEND_FAILED,"deferred preparation read failed");}
         ++found;requests[i].consumed=true;
     }
     assert(found==1);

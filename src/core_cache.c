@@ -35,7 +35,7 @@ bool lie_core_cache_render_prompt(lie_core *w,lie_job *j){
  */
 void lie_core_cache_checkpoint_targets(lie_core *w,lie_job *j){
     const lie_cache_policy *p=&w->options.cache_policy;
-    if(!w->options.prefix_cache_bytes&&!w->store){j->checkpoint=j->next_continued=0;return;}
+    if(j->explicit_checkpoint||(!w->options.prefix_cache_bytes&&!w->store)){j->checkpoint=j->next_continued=0;return;}
     if(!p->enabled){j->checkpoint=j->tokens>=j->prefill.chunk_tokens?j->tokens-j->tokens%j->prefill.chunk_tokens:j->tokens;return;}
     size_t anchor=0;
     uint32_t n=(uint32_t)j->tokens;

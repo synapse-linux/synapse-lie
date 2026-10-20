@@ -42,6 +42,17 @@ static bool gated_down_f16(const lie_qwen_gated_dense_request *r) {
         route==LIE_QWEN_DENSE_Q8_F16;
 }
 
+bool lie_qwen_shared_rows_candidate(const lie_qwen_gated_dense_request *r) {
+    return r && !r->prefill && r->has_down && r->rows >= 2 &&
+           r->rows <= LIE_QWEN_VEC_BATCH && r->rows <= r->max_batch &&
+           r->up.storage_type == LIE_GGUF_Q8_0 &&
+           r->gate.storage_type == LIE_GGUF_Q8_0 &&
+           r->down.storage_type == LIE_GGUF_Q8_0 &&
+           r->up.k == 2560 && r->up.m == 640 &&
+           r->gate.k == 2560 && r->gate.m == 640 &&
+           r->down.k == 640 && r->down.m == 2560;
+}
+
 lie_qwen_gated_dense_route lie_qwen_gated_dense_pre_route(
     const lie_qwen_gated_dense_request *r) {
     if(!r)return LIE_QWEN_GATED_GENERIC;

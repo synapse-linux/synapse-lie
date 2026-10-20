@@ -38,6 +38,18 @@ lie_owner_transition lie_core_owner_restore_cache(lie_core *w, lie_job *j,
                                                   lie_host_cpu_probe *host,
                                                   lie_error *error,
                                                   bool *changed) {
+  if (j->explicit_checkpoint) {
+    if (j->checkpoint_started) return OWNER_CONTINUE;
+    lie_status rc = lie_core_checkpoint_begin(w, j, error);
+    if (rc == LIE_OK) rc = lie_core_checkpoint_capture(w, j, error);
+    *changed = true;
+    if (rc == LIE_OK) return OWNER_CONTINUE;
+    if (rc != LIE_INVALID && rc != LIE_CANCELLED) lie_worker_poison(w, error);
+    lie_core_finish_job(w, index, rc == LIE_INVALID ? LIE_FINISH_INVALID :
+                         rc == LIE_CANCELLED ? LIE_FINISH_CANCEL : LIE_FINISH_BACKEND,
+                         error->message);
+    return OWNER_PROGRESS;
+  }
   if (w->options.prefix_cache_bytes && !j->cache_checked) {
     j->cache_checked = true;
     *changed = true;

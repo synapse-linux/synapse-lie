@@ -7,6 +7,7 @@ void lie_core_options_init(lie_core_options *o) {
     *o = (lie_core_options){.context = 4096,
                             .chunk = LIE_PREFILL_DEFAULT_CHUNK,
                             .max_active = 1,
+                            .live_session_cache = true,
                             .prefix_cache_bytes = LIE_PREFIX_CACHE_DEFAULT_BYTES};
     lie_cache_policy_init(&o->cache_policy);
     o->cache_policy.enabled = LIE_DS4_CACHE_POLICY != 0;

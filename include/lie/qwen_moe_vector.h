@@ -13,6 +13,8 @@ typedef struct {
 } lie_qwen_moe_batch_group;
 typedef struct {
     uint32_t storage_type, k, m, tokens, used, input_stride;
+    /* fixed_q2_down keeps the original Rows4 arithmetic for1..8 complete
+     * ten-slot target rows. tokens is the flattened slot count(10..80). */
     bool gated, fixed_q2_down;
 } lie_qwen_moe_vector_shape;
 /* Exact selected host routes for the existing expert launchers. A route does
@@ -32,6 +34,17 @@ typedef enum {
 } lie_qwen_experts_route;
 lie_qwen_experts_route lie_qwen_experts_route_select(
     const lie_qwen_experts_request *);
+/* Internal opt-in route for complete4..8 target rows, each expanded to ten
+ * expert slots. Reuse the already qualified scalar Rows4/Q8_1 algorithm;
+ * reject prefill, other shapes/types and incomplete slot groups. This pure
+ * predicate never changes the ordinary selector or allocates workspace. */
+bool lie_qwen_experts_wide_down_candidate(const lie_qwen_experts_request *);
+/* Diagnostic exact-verifier router reuse. This predicate admits only the
+ * original stacked F16 router shape qualified against singleton arithmetic.
+ * The caller must already own an exact target row group and its scratch view;
+ * shared experts and top-k retain their existing per-row execution. */
+bool lie_qwen_router_rows_candidate(uint32_t storage_type, uint32_t k,
+                                    uint32_t m, uint32_t rows, bool prefill);
 typedef struct {
     lie_qwen_expert_binding gate, up;
     uint32_t tokens, used;
@@ -46,6 +59,8 @@ typedef enum {
 } lie_qwen_gated_experts_route;
 lie_qwen_gated_experts_route lie_qwen_gated_experts_route_select(
     const lie_qwen_gated_experts_request *);
+/* Internal candidate: actual target IQ2 envelope, outside prefill. */
+bool lie_qwen_iq2_fragment_candidate(const lie_qwen_gated_experts_request *);
 /* MoeExperts selection is split at RouteHints: admission is read before its
  * possible failure, while tile and epilogue choices use the resulting map. */
 typedef struct {
@@ -79,7 +94,8 @@ typedef enum {
     LIE_QWEN_MOE_GROUPED_SINGLE,
     LIE_QWEN_MOE_BATCH_WAVE64,
     LIE_QWEN_MOE_BATCH_SINGLE_WAVE64,
-    LIE_QWEN_MOE_FIXED_Q2_DOWN
+    LIE_QWEN_MOE_FIXED_Q2_DOWN,
+    LIE_QWEN_MOE_IQ2_FRAGMENT
 } lie_qwen_moe_vector_operation;
 typedef struct {
     lie_qwen_moe_vector_operation operation;
@@ -96,6 +112,9 @@ typedef struct {
  * Device IDs and borrowed buffer extents remain the admitted caller contract.
  * Refusal leaves plan unchanged; there is no allocation or GPU readback. */
 bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *, lie_qwen_moe_vector_plan *);
+/* Same grouping, workspace and output slots; refusal leaves plan unchanged. */
+bool lie_qwen_moe_iq2_fragment_plan_make(const lie_qwen_moe_vector_shape *,
+                                          lie_qwen_moe_vector_plan *);
 bool lie_qwen_moe_batch_wave64_plan_make(uint32_t k, uint32_t rows, uint32_t used,
                                          uint32_t input_stride, lie_qwen_moe_vector_plan *);
 typedef struct {

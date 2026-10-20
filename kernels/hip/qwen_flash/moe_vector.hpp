@@ -27,6 +27,7 @@ SOFTWARE.
 #ifndef LIE_HIP_QWEN_MOE_VECTOR_HPP
 #define LIE_HIP_QWEN_MOE_VECTOR_HPP
 #include "moe_dot.hpp"
+#include "iq2_fragment.hpp"
 namespace lie::qwen_hip::moe_vector {
 typedef float (*vec_dot_q_hip_t)(const void * __restrict__ vbq, const block_q8_1 * __restrict__ bq8_1, const int & kbx, const int & iqs);
 
@@ -182,9 +183,9 @@ static __global__ void group_moe_slots(const int32_t* ids, int32_t* groups,
 }
 
 
-template<ggml_type type, int tokens, bool single_request = false>
-__launch_bounds__(64) static __global__
-    void mul_mat_vec_moe_grouped(const void* __restrict__ gate,
+template<ggml_type type, int tokens, bool single_request, bool reuse_iq2>
+static __device__ __forceinline__
+    void grouped_moe_body(const void* __restrict__ gate,
                                  const void* __restrict__ up,
                                  const block_q8_1* __restrict__ input,
                                  const int32_t* __restrict__ groups,
@@ -229,6 +230,13 @@ __launch_bounds__(64) static __global__
 #pragma unroll
   for (int t = 0; t < columns; ++t)
     slots[t] = static_cast<uint32_t>(group[(single_request ? token : t) + 1]);
+  int active_rows = 0;
+  if constexpr (reuse_iq2) {
+    static_assert(type == GGML_TYPE_IQ2_XXS && !single_request);
+#pragma unroll
+    for (int t = 0; t < columns; ++t)
+      active_rows += slots[t] != 0;
+  }
   float sum[columns][2] = {};
   for (int kb = lane / (qi / vdr); kb < blocks_per_row; kb += blocks_per_iter) {
     const int kqs = vdr * (lane % (qi / vdr));
@@ -236,6 +244,20 @@ __launch_bounds__(64) static __global__
       const Q4MoeFragment w0(
           weights, (expert * rows + row0) * blocks_per_row + kb, kqs);
       const Q4MoeFragment w1(
+          weights, (expert * rows + min(row0 + 1, rows - 1)) * blocks_per_row + kb,
+          kqs);
+#pragma unroll
+      for (int t = 0; t < columns; ++t) {
+        if (slots[t] == 0)
+          continue;
+        const auto* x = input + t * input_stride + kb * (qk / QK8_1);
+        sum[t][0] += w0.Dot(x, kqs);
+        sum[t][1] += w1.Dot(x, kqs);
+      }
+    } else if (reuse_iq2 && active_rows > 1) {
+      const lie::hip_dot::iq2_ordered::WeightFragment w0(
+          weights, (expert * rows + row0) * blocks_per_row + kb, kqs);
+      const lie::hip_dot::iq2_ordered::WeightFragment w1(
           weights, (expert * rows + min(row0 + 1, rows - 1)) * blocks_per_row + kb,
           kqs);
 #pragma unroll
@@ -294,6 +316,28 @@ __launch_bounds__(64) static __global__
       }
     }
   }
+}
+
+template<ggml_type type, int tokens, bool single_request = false>
+__launch_bounds__(64) static __global__
+void mul_mat_vec_moe_grouped(const void* __restrict__ gate, const void* __restrict__ up,
+                            const block_q8_1* __restrict__ input,
+                            const int32_t* __restrict__ groups, float* __restrict__ output,
+                            int k, int rows, int experts_used, int input_stride) {
+  grouped_moe_body<type, tokens, single_request, false>(
+      gate, up, input, groups, output, k, rows, experts_used, input_stride);
+}
+
+template<int tokens>
+__launch_bounds__(64) static __global__
+void mul_mat_vec_iq2_fragment_grouped(const void* __restrict__ gate,
+                                     const void* __restrict__ up,
+                                     const block_q8_1* __restrict__ input,
+                                     const int32_t* __restrict__ groups,
+                                     float* __restrict__ output, int k, int rows,
+                                     int experts_used, int input_stride) {
+  grouped_moe_body<GGML_TYPE_IQ2_XXS, tokens, false, true>(
+      gate, up, input, groups, output, k, rows, experts_used, input_stride);
 }
 
 // Group equal experts across the complete request batch. Each distinct token

@@ -1,0 +1,21 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Reserve a full second recurrent rollback row for exact DS4 depth-three serial verification while retaining compact later rows and consistent session memory accounting.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hpp",
+      "old": "inline std::size_t GdnRollbackRowFloats(std::uint32_t row,\n                                           std::uint32_t k_heads,\n                                           std::uint32_t v_heads,\n                                           std::uint32_t dim) {\n  return lie_qwen_gdn_rollback_floats(row,k_heads,v_heads,dim);\n}\n",
+      "new": "inline std::size_t GdnRollbackRowFloats(std::uint32_t row,\n                                           std::uint32_t k_heads,\n                                           std::uint32_t v_heads,\n                                           std::uint32_t dim) {\n  return lie_qwen_gdn_rollback_floats(row,k_heads,v_heads,dim);\n}\n\n// The exact serial verifier keeps the full recurrent state after its second\n// token. The vector verifier stores a smaller factorized row there. Reserve\n// the larger layout for row 1; subsequent rows retain their compact layout.\ninline std::size_t GdnRollbackAllocationFloats(std::uint32_t row,\n                                                std::uint32_t k_heads,\n                                                std::uint32_t v_heads,\n                                                std::uint32_t dim) {\n  const auto compact = GdnRollbackRowFloats(row,k_heads,v_heads,dim);\n  const auto full = static_cast<std::size_t>(v_heads) * dim * dim;\n  return row == 1 && full > compact ? full : compact;\n}\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "const auto state = GdnRollbackRowFloats(row, c.ssm_num_k_heads,\n                                            c.ssm_num_v_heads, c.ssm_head_dim);",
+      "new": "const auto state = GdnRollbackAllocationFloats(row, c.ssm_num_k_heads,\n                                                   c.ssm_num_v_heads, c.ssm_head_dim);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const auto rollback_state =\n      rollback_depth == 0\n          ? 0\n          : state + (rollback_depth - 1) *\n                        GdnRollbackRowFloats(1, c.ssm_num_k_heads,\n                                             c.ssm_num_v_heads, c.ssm_head_dim);",
+      "new": "  const auto rollback_state =\n      rollback_depth == 0 ? 0 :\n      state + (rollback_depth > 1 ?\n          GdnRollbackAllocationFloats(1, c.ssm_num_k_heads,\n                                      c.ssm_num_v_heads, c.ssm_head_dim) : 0) +\n      (rollback_depth > 2 ? (rollback_depth - 2) *\n          GdnRollbackRowFloats(2, c.ssm_num_k_heads,\n                               c.ssm_num_v_heads, c.ssm_head_dim) : 0);"
+    }
+  ]
+}

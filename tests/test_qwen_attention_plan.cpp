@@ -63,6 +63,17 @@ int main() {
     if(n){CHECK(grid(plan.launch,ref::launches[0]));CHECK((ref::launches[0].kernel.find("<1>")!=std::string::npos)==(plan.heads_per_block==1));}
     ++comparisons;
    }
+ // New cache-only contract: the retained older reference rejects zero query
+ // heads. Check the admitted K/V geometry separately, without rewriting it.
+ for(unsigned n:{0u,1u,2u,31u,32u,33u,2047u,2048u})
+  for(unsigned kv:{1u,2u,5u})for(unsigned d:{64u,128u,256u})
+   for(bool prefill:{false,true}) {
+    CHECK(lie_qwen_attention_prepare_plan(n,2*kv*d,0,kv,d,d/2,prefill,&plan));
+    const auto group=!prefill&&n<32?1u:4u;
+    CHECK(plan.noop==(n==0)&&plan.heads_per_block==group);
+    CHECK(plan.launch.x==n&&plan.launch.y==(kv+group-1)/group&&plan.launch.threads==256);
+    CHECK(!lie_qwen_attention_prepare_plan(n,2*kv*d-1,0,kv,d,d/2,prefill,&plan));
+   }
  for(unsigned n:{1u,3u,16u,1025u,2048u})for(unsigned heads:{4u,24u})for(unsigned kv:{1u,2u})
   for(unsigned splits:{0u,1u,2u,4u,8u,17u})for(bool partials:{false,true}) {
    CHECK(lie_qwen_attention_scalar_plan(n,heads,kv,256,4,splits,partials,&plan));

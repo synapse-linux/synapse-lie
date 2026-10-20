@@ -1,0 +1,23 @@
+{
+  "schema": "lie.gufo.source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Opt-in DS4-style lazy Qwen predictor prefill candidate. DS4 commit 0aaea5a238fb was inspected read-only; this independently written LIE phase boundary runs target prompt prefill without predictor replay and primes the predictor at the last retained trunk row. It is experimental until original-Q2 numerical and throughput gates pass. No DS4 project artifact is imported.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "using core::GgmlType;",
+      "new": "using core::GgmlType;\n\n// DS4 0aaea5a keeps the predictor cold during prompt prefill and starts its\n// draft path at decode. This opt-in candidate tests the same phase boundary.\nbool LazyMtpPrefill() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_LAZY_PREFILL\");\n  return value != nullptr && std::strcmp(value, \"1\") == 0;\n}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "if (session.mtp_enabled_ && prefill_phase &&\n      session.mtp_.position != start_pos)",
+      "new": "if (session.mtp_enabled_ && prefill_phase && !LazyMtpPrefill() &&\n      session.mtp_.position != start_pos)"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (session.mtp_enabled_ && prefill_phase && n > 1) {\n    // Every successor except the last one is already known. Consume it while\n    // the trunk residual is still in shared scratch. MtpBody reads that\n    // residual into xn before reusing res for the predictor output.\n    PrefillPhase draft_phase(false);\n    if (!MtpForward(session, tokens.subspan(1), 0, {}, error_msg, s_.res))\n      return false;\n  }",
+      "new": "  if (session.mtp_enabled_ && prefill_phase && LazyMtpPrefill()) {\n    // The kept final trunk row seeds the first draft. Earlier predictor KV\n    // slots remain zero-filled; exact target verification gates all outputs.\n    session.mtp_.position = session.position_ - 1;\n    session.mtp_.blocks = session.mtp_.position / c.compress_ratio;\n  } else if (session.mtp_enabled_ && prefill_phase && n > 1) {\n    // Every successor except the last one is already known. Consume it while\n    // the trunk residual is still in shared scratch. MtpBody reads that\n    // residual into xn before reusing res for the predictor output.\n    PrefillPhase draft_phase(false);\n    if (!MtpForward(session, tokens.subspan(1), 0, {}, error_msg, s_.res))\n      return false;\n  }"
+    }
+  ]
+}

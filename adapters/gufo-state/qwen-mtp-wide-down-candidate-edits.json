@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Internal opt-in C17 eligibility for original scalar Rows4 Q2_K down on complete4..8 target rows. Existing Q2DecodeDownRows4 wrapper/quantizer, same weights/layout/arithmetic, no new numerical kernel. Default remains generic until model/numerical/performance qualification. No prefill or short-verifier change.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const auto expert_route = lie_qwen_experts_route_select(&expert_request);",
+      "new": "  auto expert_route = lie_qwen_experts_route_select(&expert_request);\n  const char* wide_down = std::getenv(\"LIE_QWEN_MTP_WIDE_EXACT_DOWN\");\n  if (wide_down && std::strcmp(wide_down, \"1\") == 0 &&\n      lie_qwen_experts_wide_down_candidate(&expert_request))\n    expert_route = LIE_QWEN_EXPERTS_FIXED_Q2_DOWN;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    rc = Q2DecodeDownRows4(mmq_scratch_, w.data, x, ids, out, stream_);",
+      "new": "    rc = Q2DecodeDownRows4(mmq_scratch_, w.data, x, ids, out, stream_, n_tokens);"
+    }
+  ]
+}

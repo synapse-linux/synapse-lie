@@ -1,0 +1,59 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Connect imported FP64 penalized MTP verification to the actual model caller using independently fetched MIT a38917ab GreedyMtpPredictions conditional histories; C17 owns bounded packet/resources/drain. Existing grammar/DRY/bias fallback remains.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#include \"lie/qwen_hc_state.h\"",
+      "new": "#include \"lie/qwen_hc_state.h\"\n#include \"lie/gpu_penalty_batch.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "std::span<ArgmaxCandidate> predictions, std::string* error_msg) const;",
+      "new": "std::span<ArgmaxCandidate> predictions,\n      const RequestSampler&, std::span<const std::int32_t> drafts,\n      std::string* error_msg) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  mutable Scratch s_{};",
+      "new": "  mutable Scratch s_{};\n  mutable lie_gpu_penalty_workspace verification_penalties_{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_attention.h\"",
+      "new": "#include \"lie/qwen_attention.h\"\n#include \"lie/hip_gpu_selection.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::GreedyMtpPredictions(std::span<ArgmaxCandidate> predictions,\n                                    std::string* error_msg) const {\n  const auto rows = predictions.size();\n  if (rows == 0 || rows > options_.max_logit_rows || rows > kArgmaxParts ||\n      s_.mtp_ids == nullptr) {\n    AssignError(error_msg, \"invalid greedy MTP verification request\");\n    return false;\n  }\n  // Proposal selection has finished. Its two ID buffers and argmax scratch\n  // can be reused until the next draft head overwrites them.\n  const auto vocab = config().vocab_size;\n  gufo::hip::LaunchBatchedGPUArgmax(\n      VerificationLogits(), s_.mtp_ids, rows, vocab,\n      {reinterpret_cast<float*>(s_.mtp_scratch_ids),\n       MtpCandidateWorkspaceSize(vocab)},\n      stream_);\n  GatherArgmaxCandidates(VerificationLogits(), s_.mtp_ids, s_.mtp_argmax,\n                         static_cast<std::uint32_t>(rows), vocab, stream_);\n  return Check(hipMemcpyAsync(predictions.data(), s_.mtp_argmax,\n                              predictions.size_bytes(), hipMemcpyDeviceToHost,\n                              stream_),\n               \"greedy MTP predictions download\", error_msg) &&\n         Check(hipStreamSynchronize(stream_), \"greedy MTP verification\",\n               error_msg);\n}\n",
+      "new": "bool Executor::GreedyMtpPredictions(std::span<ArgmaxCandidate> predictions,\n                                    const RequestSampler& sampler,\n                                    std::span<const std::int32_t> drafts,\n                                    std::string* error_msg) const {\n  const auto rows = predictions.size();\n  if (rows == 0 || rows > options_.max_logit_rows || rows > 7 ||\n      drafts.size() != rows || s_.mtp_ids == nullptr ||\n      !sampler.config().can_use_verification_argmax()) {\n    AssignError(error_msg, \"invalid greedy MTP verification request\");\n    return false;\n  }\n  const auto vocab = config().vocab_size;\n  if (sampler.config().penalties_enabled()) {\n    // Donor conditional-history algorithm. The copied sampler's history is\n    // C17-owned; no committed state, grammar or RNG is changed here.\n    auto tentative = sampler.WithoutConstraint();\n    struct Binding {\n      RequestSampler* tentative;\n      const Executor* exec;\n      std::span<ArgmaxCandidate> predictions;\n      std::string* detail;\n    } binding{&tentative,this,predictions,error_msg};\n    static const lie_gpu_penalty_batch_operations ops{\n      +[](void* opaque,const lie_sampling_penalty** out,std::size_t* count,\n          lie_error*)->lie_status {\n        const auto values=static_cast<Binding*>(opaque)->tentative->penalties();\n        *out=values.data();*count=values.size();return LIE_OK;\n      },\n      +[](void* opaque,std::uint32_t token,lie_error* error)->lie_status {\n        try {static_cast<Binding*>(opaque)->tentative->Accept(token);return LIE_OK;}\n        catch(const std::exception& ex) {\n          if(error)std::snprintf(error->message,sizeof(error->message),\"%s\",ex.what());\n          return LIE_BACKEND_FAILED;\n        } catch(...) {return LIE_BACKEND_FAILED;}\n      },\n      +[](void* opaque,const lie_sampling_penalty* host,std::size_t count,\n          lie_gpu_greedy_penalty_rows batch,std::uint32_t n,\n          lie_error* error)->lie_status {\n        try {\n        auto& b=*static_cast<Binding*>(opaque);const auto& exec=*b.exec;\n        const auto& cfg=b.tentative->config();\n        if(count && !Check(hipMemcpyAsync(\n            const_cast<lie_sampling_penalty*>(batch.penalties),host,\n            count*sizeof(*host),hipMemcpyHostToDevice,exec.stream_),\n            \"verification penalty upload\",b.detail)) {\n          if(error&&b.detail)std::snprintf(error->message,sizeof(error->message),\"%s\",b.detail->c_str());\n          return LIE_BACKEND_FAILED;\n        }\n        if(!lie_hip_penalized_argmax(exec.VerificationLogits(),batch,\n            cfg.repeat_penalty,cfg.frequency_penalty,cfg.presence_penalty,\n            reinterpret_cast<lie_gpu_penalty_argmax_candidate*>(exec.s_.mtp_scratch_ids),\n            exec.s_.mtp_argmax,n,exec.config().vocab_size,exec.stream_) ||\n           !Check(hipGetLastError(),\"penalized MTP verification launch\",b.detail) ||\n           !Check(hipMemcpyAsync(b.predictions.data(),exec.s_.mtp_argmax,\n                b.predictions.size_bytes(),hipMemcpyDeviceToHost,exec.stream_),\n                \"greedy MTP predictions download\",b.detail)) {\n          if(error&&b.detail)std::snprintf(error->message,sizeof(error->message),\"%s\",b.detail->c_str());\n          return LIE_BACKEND_FAILED;\n        }\n        return LIE_OK;\n        } catch(const std::exception& ex) {\n          if(error)std::snprintf(error->message,sizeof(error->message),\"%s\",ex.what());\n          return LIE_BACKEND_FAILED;\n        } catch(...) {return LIE_BACKEND_FAILED;}\n      }\n    };\n    lie_error detail{};\n    const auto rc=lie_gpu_penalty_batch_run(resources_,&verification_penalties_,\n        static_cast<std::uint32_t>(rows),vocab,tentative.penalties().size(),\n        reinterpret_cast<const std::uint32_t*>(drafts.data()),&ops,&binding,&detail);\n    if(rc!=LIE_OK)AssignError(error_msg,detail.message);\n    return rc==LIE_OK;\n  }\n  // Ordinary greedy route stays unchanged and performs no packet allocation.\n  gufo::hip::LaunchBatchedGPUArgmax(\n      VerificationLogits(), s_.mtp_ids, rows, vocab,\n      {reinterpret_cast<float*>(s_.mtp_scratch_ids),MtpCandidateWorkspaceSize(vocab)},\n      stream_);\n  GatherArgmaxCandidates(VerificationLogits(), s_.mtp_ids, s_.mtp_argmax,\n                         static_cast<std::uint32_t>(rows), vocab, stream_);\n  const bool copied=Check(hipMemcpyAsync(predictions.data(),s_.mtp_argmax,\n      predictions.size_bytes(),hipMemcpyDeviceToHost,stream_),\n      \"greedy MTP predictions download\",error_msg);\n  const bool completed=Check(hipStreamSynchronize(stream_),\n      \"greedy MTP verification\",error_msg);\n  return copied&&completed;\n}\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "s.mtp_scratch_ids = Alloc<std::uint32_t>(a, candidate_ids, error_msg);",
+      "new": "// Seven FP64 partial rows must also fit when a test vocabulary is small.\n    constexpr auto penalty_words = 7 * kArgmaxParts *\n        sizeof(lie_gpu_penalty_argmax_candidate) / sizeof(std::uint32_t);\n    s.mtp_scratch_ids = Alloc<std::uint32_t>(a,\n        std::max(std::size_t(candidate_ids),penalty_words),error_msg);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "std::span(b.greedy).first(state->chain_count-1),b.detail)",
+      "new": "std::span(b.greedy).first(state->chain_count-1),sampler,\n              std::span(b.pending->chain.data()+1,b.pending->chain.size()-1),b.detail)"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "sampler.config().can_use_unmodified_argmax()",
+      "new": "sampler.config().can_use_verification_argmax()",
+      "count": 2
+    },
+    {
+      "path": "src/core/sampling.hpp",
+      "old": "  [[nodiscard]] bool can_use_unmodified_argmax() const noexcept;",
+      "new": "  [[nodiscard]] bool can_use_verification_argmax() const noexcept;\n  [[nodiscard]] bool can_use_unmodified_argmax() const noexcept;"
+    },
+    {
+      "path": "src/core/sampling.cpp",
+      "old": "bool SamplingConfig::can_use_unmodified_argmax() const noexcept {",
+      "new": "bool SamplingConfig::can_use_verification_argmax() const noexcept {\n#if LIE_C17_SAMPLING\n  return lie_sampling_policy_verification_argmax(this,bool(constraint),\n      bool(dry),!logit_bias.empty());\n#else\n  return !constraint && !dry && logit_bias.empty() && temperature == 0.0F;\n#endif\n}\n\nbool SamplingConfig::can_use_unmodified_argmax() const noexcept {"
+    }
+  ]
+}

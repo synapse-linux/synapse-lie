@@ -117,6 +117,14 @@ int main(void){
         assert(lie_kvc_qwen_state_check(&g,&l,31,(lie_kvc_span){p,(size_t)n},&limits,&e)==LIE_OK);
         lie_kvc_qwen_layout parsed;assert(lie_kvc_qwen_decode((lie_kvc_span){p,(size_t)base},&g,&limits,&parsed,&e)==LIE_OK&&parsed.frontier.mtp_tokens==counts[k]);
         lie_kvc_qwen_mtp_controller got;assert(lie_kvc_qwen_mtp_state_controller(&l,(lie_kvc_span){p,(size_t)n},&got,&e)==LIE_OK&&!memcmp(&c,&got,sizeof(c)));
+        c.retry_tokens=128;
+        assert(lie_kvc_qwen_mtp_state_finish(&g,&l,31,&c,p,(size_t)n,&limits,&e)==LIE_OK);
+        assert(lie_kvc_qwen_state_check(&g,&l,31,(lie_kvc_span){p,(size_t)n},&limits,&e)==LIE_OK);
+        assert(lie_kvc_qwen_mtp_state_controller(&l,(lie_kvc_span){p,(size_t)n},&got,&e)==LIE_OK&&got.retry_tokens==128);
+        c.retry_tokens=129;
+        assert(lie_kvc_qwen_mtp_state_finish(&g,&l,31,&c,p,(size_t)n,&limits,&e)==LIE_INVALID);
+        c.retry_tokens=3;
+        assert(lie_kvc_qwen_mtp_state_finish(&g,&l,31,&c,p,(size_t)n,&limits,&e)==LIE_OK);
         unsigned char saved[100];memcpy(saved,p+base,100);
         p[base+27]=0x7f;p[base+26]=0xc0; /* NaN success history. */
         assert(lie_kvc_qwen_state_check(&g,&l,31,(lie_kvc_span){p,(size_t)n},&limits,&e)==LIE_INVALID);

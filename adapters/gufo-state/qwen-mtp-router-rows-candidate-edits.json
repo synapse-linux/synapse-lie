@@ -1,0 +1,31 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Internal opt-in exact target router projection reuse, rows2..8 of F16 M513/K2560. Existing SmallGemm kernels unchanged; R233 exact-output fixture passes. Top-k/shared experts, state and acceptance unchanged. Model/performance qualification pending.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::MoePrepare(const DeviceLayer& l, const float* x,\n                          std::uint32_t n_tokens, std::string* error_msg) const {",
+      "new": "bool Executor::MoePrepare(const DeviceLayer& l, const float* x,\n                          std::uint32_t n_tokens, std::string* error_msg,\n                          bool router_ready) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!Dense(l.router, x, s_.router, n_tokens, error_msg)) {",
+      "new": "  if (!router_ready && !Dense(l.router, x, s_.router, n_tokens, error_msg)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool MoePrepare(const DeviceLayer& l, const float* x,\n                  std::uint32_t n_tokens, std::string* error_msg) const;",
+      "new": "  bool MoePrepare(const DeviceLayer& l, const float* x,\n                  std::uint32_t n_tokens, std::string* error_msg,\n                  bool router_ready = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::MoeExactGroupedGate(const DeviceLayer& l,\n                                  std::uint32_t rows,\n                                  std::string* error_msg) const {\n  const auto base = s_;\n  try {\n    for (std::uint32_t row = 0; row < rows; ++row) {\n      UseScratch(RowScratch(base, row));\n      if (!MoePrepare(l, s_.mixed, 1, error_msg)) {",
+      "new": "bool Executor::MoeExactGroupedGate(const DeviceLayer& l,\n                                  std::uint32_t rows,\n                                  std::string* error_msg) const {\n  const auto base = s_;\n  const char* router_option = std::getenv(\"LIE_QWEN_MTP_ROUTER_ROWS\");\n  const bool router_ready = router_option && std::strcmp(router_option, \"1\") == 0 &&\n      lie_qwen_router_rows_candidate(static_cast<std::uint32_t>(l.router.type),\n          l.router.cols, l.router.rows, rows, prefill_phase);\n  // Reuse the original F16 weights across exact verifier rows. The existing\n  // row scratch offsets preserve each router/shared-gate output for the\n  // unchanged per-row top-k and shared expert on this same stream.\n  if (router_ready && !Dense(l.router, base.mixed, base.router, rows, error_msg))\n    return false;\n  try {\n    for (std::uint32_t row = 0; row < rows; ++row) {\n      UseScratch(RowScratch(base, row));\n      if (!MoePrepare(l, s_.mixed, 1, error_msg, router_ready)) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "// Router, shared expert, fixed four-row Q2 down and epilogue retain their\n// single-row launch shapes and arithmetic.",
+      "new": "// Router reuse is separately qualified and opt-in. Shared expert, fixed\n// four-row Q2 down and epilogue retain their existing arithmetic."
+    }
+  ]
+}

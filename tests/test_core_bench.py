@@ -25,6 +25,97 @@ RUNNER=runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/run-bench.p
 
 
 class CoreBench(unittest.TestCase):
+    def test_cache_off_corpus_walk_needs_no_policy_overrides(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-cold-walk-') as tmp:
+            root = Path(tmp); source = root / 'tokens.json'
+            source.write_text(json.dumps([i % 200 for i in range(384)]))
+            for mtp in (False, True):
+                output = root / ('mtp.jsonl' if mtp else 'ar.jsonl')
+                args = [BINARY, '--suite', 'corpus-walk-core', '--model', ':fixture:',
+                        '--tokens-file', str(source), '--output', str(output),
+                        '--ctx-start', '128', '--ctx-max', '384', '--step-incr', '128',
+                        '--ctx-alloc', '512', '--prefill-chunk', '128',
+                        '--gen-tokens', '16', '--ignore-eos', '--kv-cache-ram-mb', '0',
+                        '--kv-live-session-cache', 'off', '--restore', 'cold',
+                        '--warmups', '0', '--repetitions', '1']
+                if mtp:
+                    args.append('--mtp')
+                result = subprocess.run(args, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                self.assertEqual(rows[0]['measurement_contract'], 'core-cold-corpus-walk-v1')
+                self.assertEqual(rows[0]['cache_policy'], 'off')
+                self.assertEqual(rows[0]['checkpoint_policy'], 'ds4')
+                points = [row for row in rows if row['event'] == 'walk_point']
+                self.assertEqual([(p['prompt_tokens'], p['cached_tokens'], p['prefill_tokens'])
+                                  for p in points], [(128, 0, 128), (256, 0, 256), (384, 0, 384)])
+                self.assertEqual(rows[-1], {'event': 'complete', 'exit_code': 0})
+
+    def test_literal_catalog_inputs_and_cache_off_mtp(self):
+        source_root = Path(__file__).resolve().parents[1]
+        provenance = json.loads((source_root / 'data/bench/prompts.provenance.json').read_text())
+        catalog = source_root / 'data/bench/prompts.yaml'
+        with tempfile.TemporaryDirectory(prefix='lie-core-catalog-') as tmp:
+            root = Path(tmp)
+            for key, expected in provenance['entries'].items():
+                output = root / (key + '.jsonl')
+                args = [BINARY, '--suite', 'core', '--model', ':fixture:',
+                        '--prompt-type', key, '--output', str(output),
+                        '--context', '32768', '--tg', '4', '--ignore-eos',
+                        '--kv-cache-ram-mb', '0', '--kv-live-session-cache', 'off',
+                        '--warmups', '1', '--repetitions', '1']
+                result = subprocess.run(args, cwd=root, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                self.assertEqual(rows[0]['prompt_type'], key)
+                self.assertEqual(rows[0]['prompt_text_sha256'], expected['sha256'])
+                self.assertEqual(rows[0]['prompt_text_bytes'], expected['bytes'])
+                self.assertEqual(rows[0]['cache_policy'], 'off')
+                jobs = [row for row in rows if row['event'] == 'job']
+                self.assertEqual(len(jobs), 2)
+                self.assertTrue(all(j['cached_tokens'] == 0 and j['output_tokens'] == 4 for j in jobs))
+                if key != 'repetitive':
+                    continue
+                mtp = root / 'mtp.jsonl'
+                args[args.index(str(output))] = str(mtp)
+                result = subprocess.run(args + ['--mtp', '--prompt-catalog', str(catalog)],
+                                        cwd=root, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                other = [json.loads(line) for line in mtp.read_text().splitlines()]
+                mtp_jobs = [row for row in other if row['event'] == 'job']
+                self.assertEqual(other[0]['mode'], 'mtp')
+                self.assertEqual([j['output_ids'] for j in jobs], [j['output_ids'] for j in mtp_jobs])
+                self.assertTrue(all(j['cached_tokens'] == 0 for j in mtp_jobs))
+            for extra in (['--prompt-type', 'mixed', '--tokens-file', 'never-read'],
+                          ['--prompt-type', 'mixed', '--prompt-file', 'never-read'],
+                          ['--prompt-type', 'mixed', '--chat-file', 'never-read'],
+                          ['--prompt-type', 'unknown'], ['--prompt-type', 'bad/key'],
+                          ['--prompt-catalog', str(catalog)],
+                          ['--prompt-type', 'mixed', '--prompt-type', 'mixed'],
+                          ['--prompt-type', 'mixed', '--ctx-start', '2048']):
+                refused = subprocess.run([BINARY, '--suite', 'core', '--build-info', *extra],
+                                         cwd=root, capture_output=True, text=True, timeout=15)
+                self.assertEqual(refused.returncode, 2, refused.stdout)
+            refused = subprocess.run([BINARY, '--suite', 'corpus-walk-core', '--build-info',
+                                      '--prompt-type', 'mixed'], capture_output=True, text=True, timeout=15)
+            self.assertEqual(refused.returncode, 2)
+
+    def test_catalog_runner_requires_an_immutable_bound_file(self):
+        with tempfile.TemporaryDirectory(prefix='lie-catalog-binding-') as tmp:
+            root = Path(tmp); data = b'my_case: literal prompt\n'
+            (root / 'catalog.yaml').write_bytes(data)
+            identity = {'path': 'catalog.yaml', 'bytes': len(data),
+                        'sha256': hashlib.sha256(data).hexdigest()}
+            manifest = {'benchmark_input': identity, 'files': {'catalog.yaml': identity['sha256']}}
+            args = ['--suite', 'core', '--prompt-type', 'my_case']
+            with self.assertRaises(ValueError):
+                RUNNER['bind_args'](args, root, {})
+            self.assertEqual(RUNNER['bind_args'](args + ['--prompt-catalog', 'catalog.yaml'], root, manifest),
+                             args + ['--prompt-catalog', str(root / 'catalog.yaml')])
+            (root / 'catalog.yaml').write_bytes(b'my_case: changed prompt\n')
+            with self.assertRaises(ValueError):
+                RUNNER['bind_args'](args + ['--prompt-catalog', 'catalog.yaml'], root, manifest)
+
     def test_core_corpus_walk_reuses_exact_prefix_for_ar_and_mtp(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-corpus-') as tmp:
             source = Path(tmp) / 'tokens.json'
@@ -44,26 +135,129 @@ class CoreBench(unittest.TestCase):
                 result = subprocess.run(command, capture_output=True, text=True, timeout=15)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 rows = [json.loads(line) for line in output.read_text().splitlines()]
-                self.assertEqual(rows[0]['measurement_contract'], 'core-corpus-walk-v1')
+                self.assertEqual(rows[0]['measurement_contract'], 'core-corpus-walk-v2')
+                self.assertEqual(rows[0]['prefix_cache_bytes'], 0)
+                self.assertEqual(rows[0]['temporary_checkpoint_max_payload_bytes'], 1 << 30)
                 self.assertEqual(rows[0]['mode'], mode)
                 points = [row for row in rows if row['event'] == 'walk_point']
                 self.assertEqual([(p['prompt_tokens'], p['cached_tokens'], p['prefill_tokens'])
                                   for p in points], [(128, 0, 128), (256, 128, 128),
                                                     (384, 256, 128)])
+                self.assertTrue(all(p['prefill_scope'] in
+                                    ('prepared_phase_elapsed', 'completed_executor_calls', 'core_sync_elapsed')
+                                    for p in points))
                 jobs = [row for row in rows if row['event'] == 'job']
                 self.assertEqual(len(jobs), 3)
                 self.assertTrue(all(job['output_tokens'] == 16 for job in jobs))
+                self.assertTrue(all(job['checkpoint_payload_bytes'] > 0 for job in jobs[:-1]))
+                self.assertEqual(jobs[-1]['checkpoint_payload_bytes'], 0)
                 if mode == 'mtp':
                     self.assertTrue(all(job['mtp_drafted_tokens'] > 0 for job in jobs))
                 self.assertEqual(rows[-1], {'event': 'complete', 'exit_code': 0})
                 outputs.append([job['output_ids'] for job in jobs])
             self.assertEqual(outputs[0], outputs[1])
 
+    def test_core_walk_temporary_snapshot_and_replay_are_equivalent(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-checkpoint-') as tmp:
+            root = Path(tmp); source = root / 'tokens.json'
+            source.write_text(json.dumps([i % 200 for i in range(385)]))
+            for mtp in (False, True):
+                reference = None
+                for restore, limit in [('auto', None), ('replay', None), ('auto', '1')]:
+                    output = root / f'{mtp}-{restore}-{limit}.jsonl'
+                    command = [BINARY, '--suite', 'corpus-walk-core', '--model', ':fixture:',
+                               '--tokens-file', str(source), '--output', str(output),
+                               '--ctx-start', '128', '--ctx-max', '385', '--step-incr', '128',
+                               '--ctx-alloc', '512', '--prefill-chunk', '128',
+                               '--gen-tokens', '16', '--ignore-eos', '--restore', restore,
+                               '--warmups', '0', '--repetitions', '1']
+                    if mtp: command.append('--mtp')
+                    env = dict(os.environ)
+                    for key in ('LIE_BENCH_SNAPSHOT_MAX_BYTES', 'LIE_BENCH_DISABLE_SNAPSHOT',
+                                'LIE_BENCH_FORCE_SNAPSHOT'):
+                        env.pop(key, None)
+                    if limit: env['LIE_BENCH_SNAPSHOT_MAX_BYTES'] = limit
+                    result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=15)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    rows = [json.loads(line) for line in output.read_text().splitlines()]
+                    points = [r for r in rows if r['event'] == 'walk_point']
+                    jobs = [r for r in rows if r['event'] == 'job']
+                    self.assertEqual([p['prefill_tokens'] for p in points], [128, 128, 128, 1])
+                    self.assertEqual([p['prompt_tokens'] for p in points], [128, 256, 384, 385])
+                    outputs = [j['output_ids'] for j in jobs]
+                    if reference is None: reference = outputs
+                    else: self.assertEqual(outputs, reference)
+                    replay = restore == 'replay' or limit == '1'
+                    self.assertEqual([p['replayed_tokens'] for p in points],
+                                     [0, 128, 256, 384] if replay else [0, 0, 0, 0])
+                    self.assertEqual([p['restore_method'] for p in points],
+                                     ['none'] + [('replay' if replay else 'snapshot')] * 3)
+                    self.assertTrue(all(j['checkpoint_replay_ns'] > 0 for j in jobs[1:]) if replay
+                                    else all(j['checkpoint_replay_ns'] == 0 for j in jobs))
+                    self.assertEqual(rows[-1], {'event': 'complete', 'exit_code': 0})
+
+    def test_core_walk_oversize_and_failed_transfers_are_explicit(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-checkpoint-fail-') as tmp:
+            root = Path(tmp); source = root / 'tokens.json'
+            source.write_text(json.dumps([i % 200 for i in range(256)]))
+            for model, ok in [(':snapshot-limit:', True), (':capture-failure:', False),
+                              (':restore-failure:', False)]:
+                output = root / (model.strip(':') + '.jsonl')
+                args = [BINARY, '--suite', 'corpus-walk-core', '--model', model,
+                        '--tokens-file', str(source), '--output', str(output),
+                        '--ctx-start', '128', '--ctx-max', '256', '--step-incr', '128',
+                        '--ctx-alloc', '512', '--prefill-chunk', '128', '--gen-tokens', '16',
+                        '--ignore-eos', '--warmups', '0', '--repetitions', '1']
+                result = subprocess.run(args, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0 if ok else 1, result.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                self.assertEqual(rows[-1]['event'], 'complete' if ok else 'failed')
+                points = [r for r in rows if r['event'] == 'walk_point']
+                if ok:
+                    self.assertEqual(points[1]['restore_method'], 'replay')
+                    self.assertEqual(points[1]['prefill_tokens'], 128)
+                    self.assertEqual(points[1]['replayed_tokens'], 128)
+                else:
+                    self.assertEqual(len(points), 0 if model == ':capture-failure:' else 1)
+
+    def test_core_walk_defaults_are_independent_of_serving_ram_budget(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-walk-defaults-') as tmp:
+            root = Path(tmp); source = root / 'tokens.json'
+            source.write_text(json.dumps([i % 200 for i in range(256)]))
+            reference = None
+            for budget in (None, '0', '1'):
+                output = root / f'{budget}.jsonl'
+                args = [BINARY, '--suite', 'corpus-walk-core', '--model', ':fixture:',
+                        '--tokens-file', str(source), '--output', str(output),
+                        '--ctx-start', '128', '--ctx-max', '256', '--step-incr', '128',
+                        '--prefill-chunk', '128']
+                if budget is not None: args += ['--kv-cache-ram-mb', budget]
+                result = subprocess.run(args, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                identity = rows[0]
+                self.assertEqual(identity['measurement_contract'], 'core-corpus-walk-v2')
+                self.assertEqual(identity['context_capacity'], 385)
+                self.assertEqual(identity['repetitions'], 1)
+                self.assertEqual(identity['temporary_checkpoint_max_payload_bytes'], 1 << 30)
+                points = [r for r in rows if r['event'] == 'walk_point']
+                jobs = [r for r in rows if r['event'] == 'job']
+                self.assertEqual([p['prefill_tokens'] for p in points], [128, 128])
+                self.assertEqual([p['output_tokens'] for p in points], [128, 128])
+                self.assertEqual(points[1]['restore_method'], 'snapshot')
+                self.assertTrue(all(j['cache_capture_ns'] == 0 and j['cache_restore_ns'] == 0
+                                    and j['live_cached_tokens'] == 0 for j in jobs))
+                outputs = [j['output_ids'] for j in jobs]
+                if reference is None: reference = outputs
+                else: self.assertEqual(outputs, reference)
+
     def test_integrated_mtp_flag_uses_model_and_rejects_missing_predictor(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-integrated-mtp-') as tmp:
             source = Path(tmp) / 'tokens.json'
             source.write_text(json.dumps([0, 1, 2, 3]))
-            for model, accepted in ((':fixture:', True), (':eos:', False)):
+            # The accounting fixture now supports embedded MTP on :eos: for
+            # actual EOS-policy tests. :nan: still has no predictor binding.
+            for model, accepted in ((':fixture:', True), (':eos:', True), (':nan:', False)):
                 output = Path(tmp) / (model.strip(':') + '.jsonl')
                 command = [BINARY, '--suite', 'core', '--model', model, '--mtp',
                            '--tokens-file', str(source), '--context', '128',
@@ -370,24 +564,74 @@ class CoreBench(unittest.TestCase):
             p,_=self.run_case(refused,'--loop-min-repeats','1')
             self.assertEqual(p.returncode,2)
 
-    def test_ram_default_and_accounted_full_hit(self):
+    def test_snapshot_default_off_live_session_default_on(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-cache-default-') as tmp:
+            p,path=self.run_case(tmp,cache=None)
+            self.assertEqual(p.returncode,0,p.stderr)
+            result=REPORT['read_result'](path)
+            self.assertEqual(result['identity']['cache_policy'],'off')
+            self.assertEqual(result['identity']['prefix_cache_bytes'],0)
+            self.assertTrue(result['identity']['live_session_cache'])
+            self.assertTrue(all(job['cached_tokens']==0 for job in result['jobs']))
+            rows=[json.loads(line) for line in path.read_text().splitlines()]
+            for live_job in (row for row in rows if row['event']=='job' and not row['warmup']):
+                live_job.update(cached_tokens=live_job['prompt_tokens'],
+                                live_cached_tokens=live_job['prompt_tokens'],
+                                prefill_tokens=0,prefill_ns=0,prefill_calls=0)
+            live_path=Path(tmp)/'live.jsonl'
+            live_path.write_text('\n'.join(json.dumps(row) for row in rows)+'\n')
+            live_result=REPORT['read_result'](live_path)
+            self.assertEqual(live_result['configurations'][0]['live_cached_tokens']['median'],4)
+            if NATIVE_REPORT:
+                native=subprocess.run([NATIVE_REPORT,'--suite','report',str(live_path),
+                                       '--output',str(Path(tmp)/'native-live-report')],
+                                      capture_output=True,text=True,timeout=15)
+                self.assertEqual(native.returncode,0,native.stderr)
+                summary=json.loads((Path(tmp)/'native-live-report'/'summary.json').read_text())
+                point=summary['primary']['configurations'][0]
+                self.assertTrue(point['live_session_cache'])
+                self.assertEqual(point['cache_policy'],'off')
+                self.assertEqual(point['live_cached_tokens']['median'],4)
+            rows[0]['live_session_cache']=False
+            cold_path=Path(tmp)/'invalid-live.jsonl'
+            cold_path.write_text('\n'.join(json.dumps(row) for row in rows)+'\n')
+            with self.assertRaisesRegex(ValueError,'live cached token'):
+                REPORT['read_result'](cold_path)
+
+    def test_ram_opt_in_and_accounted_full_hit(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-cache-') as tmp:
-            p,path=self.run_case(tmp,'--warmups','1',cache=None)
+            p,path=self.run_case(tmp,'--warmups','1',cache='4')
             self.assertEqual(p.returncode,0,p.stderr)
             result=REPORT['read_result'](path)
             self.assertEqual(result['identity']['cache_policy'],'ram')
-            self.assertEqual(result['identity']['prefix_cache_bytes'],4*1024**3)
+            self.assertEqual(result['identity']['prefix_cache_bytes'],4*1024**2)
+            self.assertTrue(result['identity']['live_session_cache'])
             self.assertEqual(result['jobs'][0]['cached_tokens'],0)
+            expected_output=result['jobs'][0]['output_ids']
             for job in result['jobs'][1:]:
                 self.assertEqual(job['cached_tokens'],4)
                 self.assertEqual(job['prefill_tokens'],0)
                 self.assertEqual(job['prefill_ns'],0)
-                self.assertEqual(job['output_ids'],list(range(16)))
+                self.assertEqual(job['output_ids'],expected_output)
             self.assertIsNone(result['configurations'][0]['job_prefill_tps'])
             if importlib.util.find_spec('matplotlib'):
                 REPORT['export'](result,Path(tmp)/'graphs','RAM fixture')
                 self.assertTrue((Path(tmp)/'graphs/benchmark.png').exists())
             rows=[json.loads(x) for x in path.read_text().splitlines()]
+            for row in rows:
+                if row['event']=='job' and not row['warmup']:
+                    row['live_cached_tokens']=row['cached_tokens']
+                if row['event']=='sample' and not row['warmup']:
+                    row['cache_hits']=row['cache_misses']=0
+            combined=Path(tmp)/'ram-live.jsonl'
+            combined.write_text('\n'.join(json.dumps(r) for r in rows)+'\n')
+            mixed=REPORT['read_result'](combined)
+            self.assertEqual(mixed['configurations'][0]['live_cached_tokens']['median'],4)
+            if NATIVE_REPORT:
+                native=subprocess.run([NATIVE_REPORT,'--suite','report',str(combined),
+                                       '--output',str(Path(tmp)/'native-ram-live')],
+                                      capture_output=True,text=True,timeout=15)
+                self.assertEqual(native.returncode,0,native.stderr)
             next(r for r in rows if r['event']=='job' and not r['warmup'])['cached_tokens']=5
             bad=Path(tmp)/'bad.jsonl';bad.write_text('\n'.join(json.dumps(r) for r in rows)+'\n')
             with self.assertRaises(ValueError):REPORT['read_result'](bad)
@@ -638,7 +882,9 @@ class CoreBench(unittest.TestCase):
                 bad=copy.deepcopy(cfg);bad['ssd_store'].update(change)
                 with self.assertRaises(ValueError):RUNNER['bind_ssd'](args,producer,bad)
             with self.assertRaises(ValueError):RUNNER['bind_ssd'](args[:6],producer,cfg)
-            with self.assertRaises(ValueError):RUNNER['bind_ssd'](args[:2]+args[4:],producer,cfg) # Undeclared default RAM.
+            default_ram_args=args[:2]+args[4:]
+            bound_default,_=RUNNER['bind_ssd'](default_ram_args,producer,cfg)
+            self.assertEqual(bound_default[3],str(producer/'prefix-store'))
             store=producer/'prefix-store';store.mkdir(mode=0o700)
             payload=store/('a'*64+'.lie');payload.write_bytes(b'checkpoint fixture');payload.chmod(0o600)
             kvc=store/('b'*40+'.kv');kvc.write_bytes(b'KVC fixture');kvc.chmod(0o600)

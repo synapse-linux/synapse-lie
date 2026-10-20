@@ -8,7 +8,11 @@
  * is either attached to one active job or idle here, never both. No rewind is
  * assumed: the COMPLETE saved history must prefix the next request. */
 static bool eligible(const lie_core *w, const lie_job *j) {
-  return !w->steering_path && !j->schedule && !j->request.image_count &&
+  /* A live slot stays in provider memory and consumes one max_active slot. It
+   * is independent of serialized RAM/SSD snapshots. */
+  return w->options.live_session_cache &&
+         !j->explicit_checkpoint &&
+         !w->steering_path && !j->schedule && !j->request.image_count &&
          !j->request.cache.text_bytes && !(j->request.cache.flags & 6u);
 }
 

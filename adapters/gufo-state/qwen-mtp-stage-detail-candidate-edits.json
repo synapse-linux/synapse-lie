@@ -1,0 +1,16 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Diagnostic-only layer-zero norm, HC mix, MoE and combine fingerprints for original Qwen Q2 AR versus MTP vector verifier.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    Combine(s_.res, l.hc_ffn.norm.f32(), n);\n    if (!HcMix(l.hc_ffn, s_.res, true, s_.mixed, s_.inject, n, error_msg,\n               true) ||\n        !Moe(l, s_.mixed, s_.block_out, n, error_msg)) {\n      return false;\n    }",
+      "new": "    Combine(s_.res, l.hc_ffn.norm.f32(), n);\n    if (!TraceMtpStage(c, s_.res, n, start_pos, 1000 + il, true, stream_, error_msg))\n      return false;\n    if (!HcMix(l.hc_ffn, s_.res, true, s_.mixed, s_.inject, n, error_msg,\n               true)) return false;\n    if (!TraceMtpStage(c, s_.mixed, n, start_pos, 2000 + il, true, stream_, error_msg))\n      return false;\n    if (!Moe(l, s_.mixed, s_.block_out, n, error_msg)) return false;\n    if (!TraceMtpStage(c, s_.block_out, n, start_pos, 3000 + il, false, stream_, error_msg))\n      return false;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    Combine(s_.res, next_norm_route.combine_gamma, n);\n    if (!LieSteer(session, s_.res, n, c.hc_count, il, true, error_msg))",
+      "new": "    Combine(s_.res, next_norm_route.combine_gamma, n);\n    if (!TraceMtpStage(c, s_.res, n, start_pos, 4000 + il, true, stream_, error_msg))\n      return false;\n    if (!LieSteer(session, s_.res, n, c.hc_count, il, true, error_msg))"
+    }
+  ]
+}

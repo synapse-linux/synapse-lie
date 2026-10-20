@@ -1,0 +1,33 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "spdx": "MIT",
+  "scope": "Diagnostic ordered IQ2 weight-fragment reuse across actual repeated-expert rows2..8, K2560/M640,512experts/top10, non-prefill only. Original grouping, Q8_1 quantization, rounded scale product and epilogue retained. Default OFF pending numeric/model/performance qualification.",
+  "edits": [
+    {
+      "file": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.h",
+      "old": "int lie_qwen_mmq_moe_gated_vec(lie_gpu_scratch *arena_owner, int weight_type, const void* gate, const void* up,\n                          const float* x, const int32_t* ids, float* out, int m,\n                          int k, int tokens, int experts, int experts_used,\n                          hipStream_t stream);",
+      "new": "int lie_qwen_mmq_moe_gated_vec(lie_gpu_scratch *arena_owner, int weight_type, const void* gate, const void* up,\n                          const float* x, const int32_t* ids, float* out, int m,\n                          int k, int tokens, int experts, int experts_used,\n                          hipStream_t stream);\n// Internal exact-target IQ2 fragment candidate; same borrowed scratch.\nint lie_qwen_mmq_moe_gated_fragment_vec(lie_gpu_scratch *arena_owner, int weight_type, const void* gate, const void* up,\n                          const float* x, const int32_t* ids, float* out, int m,\n                          int k, int tokens, int experts, int experts_used,\n                          hipStream_t stream);"
+    },
+    {
+      "file": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "float* out_b, bool gated, int input_k = 0) {",
+      "new": "float* out_b, bool gated, int input_k = 0,\n                                 bool iq2_fragment = false) {"
+    },
+    {
+      "file": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "    mul_mat_vec_moe_gated(\n        W, W_b, type, reinterpret_cast<const block_q8_1*>(src1_q8_1_ptr), ids,\n        reinterpret_cast<int32_t*>(src1_q8_1_ptr + nbytes_q8_1), out_f32, K, M,\n        n_tokens, n_expert_used, input_stride, stream);",
+      "new": "    if (iq2_fragment) {\n      const lie_qwen_moe_vector_shape shape{uint32_t(type), uint32_t(K), uint32_t(M),\n          uint32_t(n_tokens), uint32_t(n_expert_used), uint32_t(input_stride), true, false};\n      if (!lie_hip_qwen_moe_iq2_fragment(&shape, W, W_b, src1_q8_1_ptr, ids,\n              reinterpret_cast<int32_t*>(src1_q8_1_ptr + nbytes_q8_1), out_f32, stream))\n        return -3;\n    } else {\n    mul_mat_vec_moe_gated(\n        W, W_b, type, reinterpret_cast<const block_q8_1*>(src1_q8_1_ptr), ids,\n        reinterpret_cast<int32_t*>(src1_q8_1_ptr + nbytes_q8_1), out_f32, K, M,\n        n_tokens, n_expert_used, input_stride, stream);\n    }"
+    },
+    {
+      "file": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "extern \"C\" int lie_qwen_mmq_q8_0_moe_raw(",
+      "new": "extern \"C\" int lie_qwen_mmq_moe_gated_fragment_vec(lie_gpu_scratch *arena_owner,\n    int weight_type, const void* gate, const void* up, const float* x,\n    const int32_t* ids, float* out, int m, int k, int tokens, int experts,\n    int experts_used, hipStream_t stream) {\n  return moe_vector_projection(arena_owner, weight_type, gate, x, ids, out, m, k, tokens,\n                               experts, experts_used, stream, up, nullptr, true, 0, true);\n}\n\nextern \"C\" int lie_qwen_mmq_q8_0_moe_raw("
+    },
+    {
+      "file": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (gated_route == LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR) {\n    if (lie_qwen_mmq_moe_gated_vec(mmq_scratch_,",
+      "new": "  if (gated_route == LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR) {\n    const char* option = std::getenv(\"LIE_QWEN_MTP_IQ2_FRAGMENT\");\n    const bool reuse_fragment = option && std::strcmp(option, \"1\") == 0 &&\n        lie_qwen_iq2_fragment_candidate(&gated_request);\n    const auto project = reuse_fragment ? lie_qwen_mmq_moe_gated_fragment_vec\n                                       : lie_qwen_mmq_moe_gated_vec;\n    if (project(mmq_scratch_,"
+    }
+  ],
+  "description": "Opt-in ordered IQ2 weight-fragment reuse for actual Qwen target verifier shape; original grouping and quantization retained."
+}

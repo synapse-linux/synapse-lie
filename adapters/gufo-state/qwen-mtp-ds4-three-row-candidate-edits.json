@@ -1,0 +1,39 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ds4_reference_pin": "0aaea5a238fb41a35106a551e73c8409dfb751ac",
+  "scope": "Extend the corrected causal greedy target verifier from two to three rows. Preserve per-row HC/MoE arithmetic, causal PLE snapshots and existing recurrent rollback; keep depth selection and sampled fallback unchanged. Motivated by r55 target-forward fragmentation and copied hidden/logits in the deeper singleton fallback.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "speculative && n == 2 && MtpVectorExactPair()",
+      "new": "speculative && n >= 2 && n <= 3 && MtpVectorExactPair()",
+      "count": 4
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "exact_verify_pair && n_tokens == 2",
+      "new": "exact_verify_pair && n_tokens >= 2 && n_tokens <= 3"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "state->gpu_greedy=Ds4MtpVector() && state->width == 2 &&",
+      "new": "state->gpu_greedy=Ds4MtpVector() && state->width >= 2 &&\n              state->width <= 3 &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "if (Ds4MtpVector() && chain.size() == 2 &&\n              !b.pending->state.sampled)",
+      "new": "if (Ds4MtpVector() && chain.size() >= 2 && chain.size() <= 3 &&\n              !b.pending->state.sampled)"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "// --mtp selects the corrected two-row greedy verifier for the embedded\n// Qwen predictor. Sampled and three-row cycles use exact target arithmetic.",
+      "new": "// --mtp selects the causal two/three-row greedy verifier for the embedded\n// predictor. Sampled cycles retain the singleton exact target fallback."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "// The causal two-row verifier is the normal --mtp path.",
+      "new": "// Short greedy verification retains causal row snapshots and AR leaf arithmetic."
+    }
+  ]
+}

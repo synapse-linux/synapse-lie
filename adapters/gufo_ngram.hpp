@@ -101,6 +101,10 @@ bool NgramTable::LieOpen(int fd,std::uint64_t offset,std::uint64_t rows,
     o.rows = rows;
     o.elements = dim;
     o.encoding = type == core::GgmlType::kBF16 ? LIE_WEIGHT_ENCODING_BF16 : LIE_WEIGHT_ENCODING_IQ4_NL;
+    // Private cold-load comparison only; not a per-request switch or KV policy.
+    const char* cache_candidate = std::getenv("LIE_QWEN_PLE_CACHE64K");
+    o.cache_bytes = lie_qwen_ngram_cache_budget(o.encoding, dim, o.cache_bytes,
+        cache_candidate && cache_candidate[0] == '1' && cache_candidate[1] == '\0');
     retained->reset(new NgramTable());
     auto& table=*retained;
     auto rc = lie_row_reader_create(&o, &table->reader_);

@@ -1,0 +1,157 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "source_file": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+  "source_file_sha256": "87ebaf0bc0ae0960d2a06d9a3f6c74ff950e0dbf0949254bf44b5ab28972de2c",
+  "kernels": [
+    {
+      "kernel": "MtpHiddenKernel",
+      "donor_body_sha256": "3f8a47f3adc8c4387d185d3998adb6775ef04d43ed9bbb45fd2e98b067c3585f",
+      "owned_file": "kernels/hip/qwen_flash/mtp_hidden.hpp",
+      "c_binding": "lie_hip_qwen_mtp_hidden",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "hidden",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "MtpHiddenVec4Kernel",
+      "donor_body_sha256": "cb4e25504bec5c78a52268651867f82fa3390d60a80169e35ce749127b102d5a",
+      "owned_file": "kernels/hip/qwen_flash/mtp_hidden.hpp",
+      "c_binding": "lie_hip_qwen_mtp_hidden",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "hidden",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "MtpAddEmbeddingKernel",
+      "donor_body_sha256": "9d599d1c449aa6aff66d81f963a55108573133c907df5da8eeaa7f96b93047de",
+      "owned_file": "kernels/hip/qwen_flash/mtp_hidden.hpp",
+      "c_binding": "lie_hip_qwen_mtp_embed",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "embedding",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "MtpAddEmbeddingVec4Kernel",
+      "donor_body_sha256": "033b4ebf10a5452e78e5d0fb5e4428a41849411161a29e64a96bbd7e9ff30a78",
+      "owned_file": "kernels/hip/qwen_flash/mtp_hidden.hpp",
+      "c_binding": "lie_hip_qwen_mtp_embed",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "embedding",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "ArgmaxPartialKernel",
+      "donor_body_sha256": "27c91889349ec7c8615fc19a5e438af9be750ed458143c3ec2f98eb14617ffce",
+      "owned_file": "kernels/hip/selection.hpp",
+      "c_binding": "lie_hip_argmax",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "argmax",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "ArgmaxFinishKernel",
+      "donor_body_sha256": "7ce1dc214864c753bfa258b66de0ec4f6de43826babb74e5fb017d7fa8a878f6",
+      "owned_file": "kernels/hip/selection.hpp",
+      "c_binding": "lie_hip_argmax",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "argmax",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "GatherArgmaxCandidatesKernel",
+      "donor_body_sha256": "5b263c41309c1ed2589603124d94c18f0edfa3a4007daf9fec2d563b562becff",
+      "owned_file": "kernels/hip/selection.hpp",
+      "c_binding": "lie_hip_gather_candidates",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "argmax-gather",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "MtpCandidateTileKernel",
+      "donor_body_sha256": "e30a6242f96056979efc6731a41ccedaa5f977382a084416f3419f2e5393a3a8",
+      "owned_file": "kernels/hip/selection.hpp",
+      "c_binding": "lie_hip_topk_candidates",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "top-candidates",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "PenaltyArgmaxPartialKernel",
+      "donor_body_sha256": "3976c3a965ec1dcdb478e2f54e39ab91bc948c604f54cf3bd08dc94e28cd9e3d",
+      "owned_file": "kernels/hip/selection.hpp",
+      "c_binding": "lie_hip_penalized_argmax",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "penalized-verification",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "PenaltyArgmaxFinishKernel",
+      "donor_body_sha256": "f757bc830f5783fb40a0b5f4c65399ed1fcfa2f8534e2cb0f7c8dba322a28bbf",
+      "owned_file": "kernels/hip/selection.hpp",
+      "c_binding": "lie_hip_penalized_argmax",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "penalized-verification",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "MaskDraftLogitsKernel",
+      "donor_body_sha256": "dda438b556a2cee1c02376049c0cce926cbaabdf329d636a3b3d1efaa3013c5d",
+      "owned_file": "kernels/hip/qwen_flash/draft_vocab.hip",
+      "c_binding": "lie_hip_mtp_vocab_mask",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "reduced-vocabulary",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "GatherDraftLogitsKernel",
+      "donor_body_sha256": "855316a27fb69099e5e5eedda8a791a84acefad6520694a20342f471d91782ba",
+      "owned_file": "kernels/hip/qwen_flash/draft_vocab.hip",
+      "c_binding": "lie_hip_mtp_vocab_gather",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "reduced-vocabulary",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    },
+    {
+      "kernel": "RemapDraftIdsKernel",
+      "donor_body_sha256": "2be7760c7efe8e00e2b574831277f58126e6336b9a21d23841b6998a05780327",
+      "owned_file": "kernels/hip/qwen_flash/draft_vocab.hip",
+      "c_binding": "lie_hip_mtp_vocab_remap",
+      "arithmetic_body_whitespace_equal": true,
+      "scope": "reduced-vocabulary",
+      "source_imported": true,
+      "build_verified": false,
+      "launch_verified": false
+    }
+  ],
+  "kernel_count": 13,
+  "source_import_complete": true,
+  "runtime_integration_note": "Vec4 launch selection wired through existing C17 token plans. Penalized verification leaves exposed through owned C/HIP ABI; current retained executor still uses its existing constrained policy route. Generic projection/attention/MoE and batched GPU argmax are shared numerical families, not newly copied MTP leaves. No sampler, rollback, or admission default changed.",
+  "tests_run_for_this_import": false,
+  "gpu_execution": false,
+  "performance_measured": false
+}

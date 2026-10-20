@@ -1,0 +1,32 @@
+{
+  "schema": "lie.mtp.cache-replay.port.v1",
+  "upstream": "https://github.com/gufo-org/gufo",
+  "commit": "a38917ab986c57f17c97b512f9ed985935f9116d",
+  "license": "MIT",
+  "notice": "third_party/gufo-mtp-a38917ab/LICENSE",
+  "sources": {
+    "src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "6ac9ff0e2d318a605bf3ce5fadeb2c170f6fe7d7b6368653c32fd6c81382f025",
+    "src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "869b2da2d492871fa5a9ba7326218654537f3e7420567339655562502668fdfc",
+    "src/models/qwen38_flash_next/kernels/rocm/batch.cpp": "a4c50fb0f14e25cc55b5b5522663b38898b97892ed00c7db9351a10f9e2e27a7",
+    "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp": "87ebaf0bc0ae0960d2a06d9a3f6c74ff950e0dbf0949254bf44b5ab28972de2c"
+  },
+  "scope": "MtpBody known-hidden KV-only replay and invariant predictor projections; residual validity for forward/batch/rewind/reset/snapshots. C17 policy and existing owned HIP prepare kernel; current sparse pooling and target/controller routes preserved.",
+  "recipe": "adapters/gufo-state/qwen-mtp-cache-replay-candidate-edits.json",
+  "runtime_callers": [
+    "Executor::Forward prompt replay",
+    "Executor::MtpForward / MtpBody",
+    "Executor::MtpForwardBatch / MtpHeads",
+    "Executor::SaveSnapshot / RestoreSnapshot / MtpRewind",
+    "Session::Reset"
+  ],
+  "candidate_option": "LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE",
+  "status": "source candidate, not GPU qualified or throughput admitted",
+  "adaptations": {
+    "R188": "Only persistent predictor HC floating projections call owned generic SmallGemm rows; scalar-only F16 HC specialization bypassed. Source body retained; qualification pending."
+  },
+  "continuation_adaptation": {
+    "upstream": "engine.cpp Session::Feed catches up the predictor before every non-empty-history chunk",
+    "lie": "C17 lie_qwen_session_execution.mtp_prefill_cache selects the same frontier order only for full-cache candidates; decode-only and AR remain unchanged",
+    "qualification": "R195 recording/lifetime tests and a fresh shared-core corpus walk are required; R194 failure retained"
+  }
+}

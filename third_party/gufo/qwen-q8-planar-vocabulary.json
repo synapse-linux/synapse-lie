@@ -1,0 +1,21 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference": "Original Q8_0/Q8_1 integer dot, scale products and accumulation; existing owned native DPP reduction; historical experiments/q2-decode-q8-planar.inc lossless packing",
+  "candidate": "kernels/hip/qwen_flash/q8_planar.hip; C17 descriptor and admission in src/models/qwen_q8_planar.c",
+  "scope": "Original Q8_0 vocabulary M248320/K2560 ordinary AR only. ForwardMode is carried explicitly through Dense; singleton final-prefill logits retain native dispatch.",
+  "extra_resident_bytes": 675430400,
+  "algorithm_change": "Weight load layout only; no requantization, new reduction order or modified model file",
+  "runtime_caller": "Shared DeviceModel::LieUpload -> C17 qwen_q8_planar_prepare; borrowed Executor::Dense(Q8Input) -> HIP planar vocabulary, same provider for bench/server",
+  "status": "R75 original-model binding/fit/exact outputs verified; R76 48 unprofiled jobs/99 hashes show all16 paired AR wins (+0.317 to +0.387%), mixed PP. R77 sources restrict automatic selection to ordinary decode; fresh build/launch confirmation pending.",
+  "default": "R77 source: automatic gfx1151 non-MTP original Q8 singleton vocabulary for ordinary decode only; explicit private 0 disables preparation. Native prefill, verification and unsupported device/shape retained. Not yet final-binary qualified.",
+  "mtp": "Paused",
+  "qualification": "evidence/q2-ar-prefill-recovery-20261019/r54-planar-vocabulary-ordered/REPORT.md",
+  "retained_failures": [
+    "r52 default/nonblocking-stream fixture reset failure before timing",
+    "r53 detailed same failure; numerical shader unchanged in corrected r54"
+  ],
+  "model_ownership": "One immutable 675430400-byte mirror in existing C17 model resource root; publish only after pack/drain, original retained, graphs/executors retired first; no per-session/token packing",
+  "admission": "C17 immutable binding checks source identity, qualified numerical shape and ordinary-decode operation. Observer selects planar only in semantic decode; native semantic prefill remains independently checked.",
+  "model_qualification": "evidence/q2-ar-prefill-recovery-20261019/r75-planar-model-profile/REPORT.md"
+}

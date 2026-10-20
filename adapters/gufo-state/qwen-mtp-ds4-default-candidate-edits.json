@@ -1,0 +1,41 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Enable embedded --mtp without diagnostic flags; use corrected 2-row greedy GPU verifier and exact serial target arithmetic for 3-row or sampled verification, with independent-session batch fallback.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "// DS4 0aaea5a keeps the predictor cold during prompt prefill and starts its\n// draft path at decode. This opt-in candidate tests the same phase boundary.\nbool LazyMtpPrefill() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_LAZY_PREFILL\");\n  return value != nullptr && std::strcmp(value, \"1\") == 0;\n}",
+      "new": "// The embedded predictor starts at decode; prompt prefill updates the target.\n// This helper is only called for a session whose --mtp admission succeeded.\nbool LazyMtpPrefill() { return true; }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool MtpVectorExactPair() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_VECTOR\");\n  return value != nullptr && value[0] == '1' && value[1] == '\\0';\n}",
+      "new": "// The causal two-row verifier is the normal --mtp path.\nbool MtpVectorExactPair() { return true; }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "// DS4 MIT Qwen uses a multi-row target verifier for greedy speculative cycles.\n// Keep this numerical route opt-in until original-Q2 quality qualification.\nbool Ds4MtpVector() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_VECTOR\");\n  return value != nullptr && std::strcmp(value, \"1\") == 0;\n}",
+      "new": "// --mtp selects the corrected two-row greedy verifier for the embedded\n// Qwen predictor. Sampled and three-row cycles use exact target arithmetic.\nbool Ds4MtpVector() { return true; }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "state->gpu_greedy=Ds4MtpVector() && !state->defer_head &&",
+      "new": "state->gpu_greedy=Ds4MtpVector() && state->width == 2 &&\n              !state->defer_head &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "if (Ds4MtpVector())\n            return owner->model_->executor_->Forward(",
+      "new": "if (Ds4MtpVector() && chain.size() == 2 &&\n              !b.pending->state.sampled)\n            return owner->model_->executor_->Forward("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "// Diagnostic route for the two-token integrated-MTP verifier. A vector\n  // forward changes the target's recurrent state on this model, so execute\n  // the same singleton arithmetic as ordinary autoregressive decode.",
+      "new": "// Exact 2/3-row target fallback for sampled and deeper MTP cycles.\n  // Execute the same singleton arithmetic as ordinary autoregressive decode\n  // and preserve each prefix state for rejection rollback."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  auto& exec = *requests.front().session->model_->executor_;\n  std::optional<std::uint32_t> batch_drafts;",
+      "new": "  // Keep each speculative session's target and predictor rollback independent.\n  // The multi-session vector verifier has not passed the Q2 numerical gate;\n  // the C owner still batches admission/publication and this path serializes\n  // only provider numerical calls until that gate passes.\n  if (std::ranges::any_of(requests, [](const auto& r) {\n        return r.session->MtpEnabled();\n      })) {\n    bool success = true;\n    for (const auto& r : requests) {\n      auto& outcome = *r.outcome;\n      try {\n        outcome.completed = r.session->DecodeStep(\n            r.max_tokens, *r.sampler, r.result, &outcome.error, r.stop_at_eos);\n      } catch (const std::exception& exception) {\n        outcome.error = exception.what();\n        outcome.completed = false;\n      }\n      if (!outcome.completed) {\n        success = false;\n        if (error_msg && error_msg->empty())\n          AssignError(error_msg, outcome.error.empty()\n                                     ? \"batch request failed\" : outcome.error);\n      }\n    }\n    return success;\n  }\n  auto& exec = *requests.front().session->model_->executor_;\n  std::optional<std::uint32_t> batch_drafts;"
+    }
+  ]
+}

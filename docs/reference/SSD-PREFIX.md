@@ -20,8 +20,9 @@ complete input checkpoint when generated state would evict its only reusable
 prefix. Its quota-pressure checks pass on native and synthetic KVC files;
 original-weight measurements remain a separately coordinated gate.
 
-RAM remains enabled by default, with its independent lazy 4 GiB budget.
-SSD remains disabled by default. Enable it explicitly with all three options:
+Idle device-session retention remains enabled by default. Serialized RAM
+snapshots and SSD persistence are independently disabled by default. Enable
+SSD explicitly with all three options:
 
 ```text
 --prefix-ssd-dir /absolute/private/lie-prefix-directory
@@ -30,8 +31,9 @@ SSD remains disabled by default. Enable it explicitly with all three options:
 ```
 
 Both `synapse-lie-server --model ...` and `synapse-lie-bench --suite core` accept
-these options. `--prefix-cache-mib 0` can independently disable RAM retention for
-an SSD-only comparison. No environment switch, automatic spill or cache-directory
+these options. `--kv-cache-ram-mb N` explicitly enables RAM snapshots;
+`--kv-live-session-cache off` independently disables resident device-session
+reuse for a cold or SSD-only comparison. No environment switch, automatic spill or cache-directory
 discovery enables disk I/O. An absent directory option means no store scan,
 creation, identity hashing, read, write or I/O thread. Turning the option off
 leaves previously committed files intact.
