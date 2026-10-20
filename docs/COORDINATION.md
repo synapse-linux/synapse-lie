@@ -1,5 +1,35 @@
 # DS4 / synapse-lie coordination
 
+
+## October21 — cache comparison R124 released
+
+Owner-requested cache measurement, plan
+`e0a174b443286f3edbdd70fbdaf71bfbedc9518e18bfc07c0a6a8e0d8ac41daf`,
+completes one unchanged canonical8K walk and six repeated8K serving requests.
+All commands, frozen review and identical GPU-masked local replay pass;
+45artifact hashes verify. Strong
+`2c0237371da320a8c2fdf8da5ea2b62b1295b083b35ea502b3ea41ce30c8b005`;
+release `26b3565e099a7ac7a518aa8c1230d3bfec37422d24895ea7390701aaffc9dcc5`.
+External keeper verifies two empty owned PID/group scans, KFD empty, unchanged
+model metadata and exact release tail. CPU82.75C/GPU85C. No owned GPU job,
+waiter or reservation remains; no future grant. Standing original-FD/GLM-off
+owner waivers apply without a held-FD claim. No remote build/install/tuning,
+benchmark/Harbor patch, model mutation or foreign cleanup. Only cache runtime
+options differ; the experimental SSM sixteen-wave kernel is not selected.
+
+## October21 — incremental RAM cache R125 released
+
+Plan `eb90785dd8afedc4aa6971fa10179129c49f5786361eeeef6809412174872da4`
+completes one original-model PP2048/TG128/C1/AR RAM-cache walk through8K.
+Three true RAM prefix hits and2048 new tokens at every point; no temporary
+checkpoint or live hit. Frozen/local reviews and21artifact hashes verify.
+Strong `d5adb5d2a387dec3aab65d2417880edeab1f3b782fab18d278dde833a4456c22`;
+release `5ec261f0df47cceca5eb5322eda89029b94a17da08b1c29930ca9b46850a0f6a`.
+External checks verify two empty owned PID/group scans, KFD empty, unchanged
+model metadata and exact release tail. No owned GPU job, waiter, reservation
+or future grant. Same owner FD/GLM-off waivers and mandatory live guards;
+no remote build/install/tuning/model mutation/foreign cleanup.
+
 ## October21 — GDN component R119 and native delivery R122 released
 
 R115/R116 fail exact half comparison and strongly close/release with external

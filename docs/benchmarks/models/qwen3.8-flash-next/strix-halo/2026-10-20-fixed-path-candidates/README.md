@@ -3,7 +3,11 @@
 [Cache and timing comparability audit](CACHE-COMPARABILITY.md): the retained
 corpus walk already reuses its physical prefix despite serving RAM cache0;
 published cached-depth, cold-prefill and GPU+NPU figures require different
-comparison cells. No historical benchmark settings are changed.
+comparison cells. R124 also measures a full 8192-token RAM hit: total latency
+10.043->4.714 s, decode approximately 28.09 t/s, PP not applicable because no
+new prompt tokens are computed. R125 separately measures actual RAM-prefix
+reuse with2048 new tokens:1640.554 PP at2K and1502.497 PP at8K, approximately
+28.05 TG. No historical benchmark settings are changed.
 
 [Full-head GDN fusion qualification](GDN-FUSED-HALF.md): corrected exact arrays
 pass, but complete-operator latency regresses26.285%; excluded from normal

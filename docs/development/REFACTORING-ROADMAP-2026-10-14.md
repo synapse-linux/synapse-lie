@@ -13,6 +13,18 @@ are unchanged.
   figures are separate envelopes. No matched external GPU comparison or cache
   attribution is claimed. [Audit](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CACHE-COMPARABILITY.md).
 
+- [x] Owner-requested R124 cache-enabled8K observation: actual8192-token
+  RAM hit, zero new prefill tokens (PP N/A), total10.043->4.714s and unchanged
+  approximately28.09TG. Six serving requests match output IDs,45hashes and
+  independent release verify. Canonical PP2048/TG128 curve is retained
+  separately. R125 additionally verifies three RAM prefix hits and2048 new
+  tokens/point:2K1640.554PP,8K1502.497PP, approximately28.05TG;21hashes,
+  identical output IDs and external release pass. No extra PP work is saved
+  versus the checkpoint reference. Full-history live continuation,
+  cache-sized256K and external
+  matched-engine comparisons are **not** measured by this test.
+  [Counts, timings and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CACHE-COMPARABILITY.md#r124-cache-enabled-original-model-measurement).
+
 - [x] Commit the pending runtime/cache/checkpoint and Qwen integration source:
   `d5c0f406`. Includes live-KV retention independent of serialized RAM snapshots,
   exact physical-prefix matching and the shared-core temporary checkpoint API.

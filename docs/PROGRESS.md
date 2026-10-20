@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+
+## October21 — real RAM-cache comparison completed
+
+R124 uses the unchanged qualified production binary for one historical8K
+PP2048/TG128 walk and six repeated8K/C1/AR serving requests across no reuse,
+RAM snapshots and live-only policies. The second RAM request reuses8192
+physical tokens, makes zero prefill calls and restores in6.747ms. Job total
+falls10.043->4.714s, first-token latency5.486->0.176s; TG28.055->28.094t/s.
+PP is N/A for the all-cached request, not an inflated throughput number.
+The1GiB snapshot bound is specific to this8K test; live KV capacity is separate.
+Live-only correctly misses for identical prompts lacking the prior generated
+suffix; actual live conversation continuation is not measured here. Same128
+output IDs, frozen/local replay,45hashes and independent external closure
+pass. CPU82.75C/GPU85C. Canonical2K1642.106PP/27.798TG and
+8K1500.876PP/28.093TG remain separate from full-cold8K serving PP.
+R125 additionally measures serving RAM prefix hits with2048 new tokens:
+PP1640.554/1543.509/1521.045/1502.497 at2/4/6/8K and TG approximately28.05.
+The8K point restores6144 tokens; output IDs, frozen/local replay,21hashes and
+external release pass. Rates are aligned with the already prefix-reusing
+reference; the two8K captures add63.572ms to job latency. Existing v1/v2 phase
+boundary differences are retained, not silently redefined.
+No algorithm/default/cache policy or benchmark/Harbor implementation changed;
+the pending SSM wave16 diagnostic is not included. These cache observations
+close neither the larger optimization target nor an A–F phase.
+[Full table and method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CACHE-COMPARABILITY.md#r124-cache-enabled-original-model-measurement).
+
 ## October21 — GDN full-head fusion is exact but slower
 
 R115/R116 retain numerical failures, including one F16 bit changed by compiler
