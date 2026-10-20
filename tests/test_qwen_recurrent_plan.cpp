@@ -218,6 +218,33 @@ int main() {
         CHECK(!lie_qwen_gdn_delivery_plan(2048, 16, 48, 128, 4, true, true,
                                          false, false, invalid, &p) &&
               !std::memcmp(&p, &saved, sizeof(p)));
+    // Full-head fusion removes only the global raw/epilogue boundary.
+    for (unsigned n : {16u,17u,31u,32u,33u,2047u,2048u,2049u,8192u}) {
+        lie_qwen_recurrent_plan parent{};
+        CHECK(lie_qwen_gdn_delivery_plan(n,16,48,128,4,true,true,false,false,4,&parent));
+        CHECK(lie_qwen_gdn_fused_half_plan(n,16,48,128,4,true,true,false,false,true,&p));
+        CHECK(p.delivery_window==4 && p.step_count+1==parent.step_count);
+        for (unsigned i=0;i+1<p.step_count;++i)
+            CHECK(!std::memcmp(&p.steps[i],&parent.steps[i],sizeof(p.steps[i])));
+        const auto &last=p.steps[p.step_count-1];
+        CHECK(last.operation==LIE_QWEN_RECURRENT_FUSED_HALF && last.grid.x==1 &&
+              last.grid.y==48 && last.grid.z==1 && last.grid.threads==512);
+        CHECK(p.elements==parent.elements && p.history_elements==parent.history_elements);
+    }
+    std::memset(&p,0xa5,sizeof(p));saved=p;
+    for (unsigned n : {0u,1u,8u,15u,8193u,UINT32_MAX})
+        CHECK(!lie_qwen_gdn_fused_half_plan(n,16,48,128,4,true,true,false,false,true,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,1,48,128,4,true,true,false,false,true,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,1,128,4,true,true,false,false,true,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,64,4,true,true,false,false,true,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,128,3,true,true,false,false,true,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,128,4,false,true,false,false,true,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,128,4,true,false,false,false,true,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,128,4,true,true,true,false,true,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,128,4,true,true,false,true,true,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,128,4,true,true,false,false,false,&p));
+    CHECK(!lie_qwen_gdn_fused_half_plan(2048,16,48,128,4,true,true,false,false,true,nullptr));
+    CHECK(!std::memcmp(&p,&saved,sizeof(p)));
     lie_qwen_rollback_rows rows{};
     rows.rows[0] = storage;
     CHECK(lie_qwen_rollback_rows_valid(rows, 1) && !lie_qwen_rollback_rows_valid(rows, 3));

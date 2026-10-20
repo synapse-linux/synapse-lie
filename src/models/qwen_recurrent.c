@@ -155,6 +155,34 @@ bool lie_qwen_gdn_delivery_plan(uint32_t rows, uint32_t kh, uint32_t vh,
     *out = p;
     return true;
 }
+bool lie_qwen_gdn_fused_half_plan(uint32_t rows,uint32_t kh,uint32_t vh,
+        uint32_t dim,uint32_t kernel,bool row_split,bool convolved,
+        bool state_snapshots,bool conv_snapshots,bool half_output,
+        lie_qwen_recurrent_plan *out) {
+    lie_qwen_recurrent_plan p;
+    if (!out || rows < 16 || rows > 8192 || kh != 16 || vh != 48 ||
+        !half_output || !row_split || !convolved || state_snapshots || conv_snapshots ||
+        kernel != 4 || !lie_qwen_gdn_delivery_plan(rows,kh,vh,dim,kernel,
+            row_split,convolved,false,false,4,&p))
+        return false;
+    uint32_t count = 0;
+    for (uint32_t i = 0; i < p.step_count; ++i) {
+        lie_qwen_recurrent_step s = p.steps[i];
+        if (s.operation == LIE_QWEN_RECURRENT_EPILOGUE)
+            continue;
+        if (s.operation == LIE_QWEN_RECURRENT_ROW_SPLIT) {
+            s.operation = LIE_QWEN_RECURRENT_FUSED_HALF;
+            s.grid.x = 1;
+            s.grid.threads = 512;
+        }
+        p.steps[count++] = s;
+    }
+    p.step_count = count;
+    for (uint32_t i = count; i < LIE_QWEN_RECURRENT_MAX_STEPS; ++i)
+        p.steps[i] = (lie_qwen_recurrent_step){0};
+    *out = p;
+    return true;
+}
 bool lie_qwen_gdn_batch_plan(uint32_t count, uint32_t max_tokens, uint32_t kh, uint32_t vh,
                              lie_qwen_recurrent_plan *out) {
     lie_qwen_recurrent_plan p = {0};

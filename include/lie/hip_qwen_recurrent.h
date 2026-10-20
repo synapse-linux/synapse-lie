@@ -24,6 +24,12 @@ bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *bindings, uint32_t rows, uint
 bool lie_hip_qwen_gdn_window(const lie_qwen_gdn_bindings *bindings, uint32_t rows,
     uint32_t k_heads, uint32_t v_heads, uint32_t dim, uint32_t kernel,
     bool row_split, bool convolved, uint32_t window, void *stream);
+/* Full-head prefill diagnostic; no global raw output, borrowed buffers only. */
+#if defined(LIE_QWEN_GDN_FUSED_HALF_DIAGNOSTIC) && LIE_QWEN_GDN_FUSED_HALF_DIAGNOSTIC
+bool lie_hip_qwen_gdn_fused_half(const lie_qwen_gdn_bindings *,uint32_t rows,
+    uint32_t k_heads,uint32_t v_heads,uint32_t dim,uint32_t kernel,
+    bool row_split,bool convolved,void *stream);
+#endif
 bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
                             uint32_t max_tokens, uint32_t active,
                             const lie_qwen_gdn_batch_parameters *parameters, void *stream);

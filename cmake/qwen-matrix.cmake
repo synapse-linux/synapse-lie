@@ -183,3 +183,7 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/f16_projection_body.inc)
 
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/q8_ahead_body.inc)
+
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  kernels/hip/qwen_flash/gdn_rows_body.inc
+  kernels/hip/qwen_flash/gdn_epilogue_body.inc)

@@ -77,6 +77,15 @@ are unchanged.
   device functions and canonical8K corpus-walk delivery. Fewer static registers
   did not yield speed; these negatives do not close the larger work item.
   [Detailed comparisons](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DENSE-GEOMETRY.md).
+  R115/R116 preserve failed full-head GDN F16 comparisons. R119 fixes the
+  epilogue's compiler reassociation without relaxing exactness:70 complete
+  array pairs,14 raw-buffer contracts,28 rejecting controls and252 timed
+  arrays pass. The complete operator regresses26.285%, so the fusion is
+  excluded from normal compilation; all21 original recurrent functions are
+  byte-identical. R122 completes unchanged canonical delivery through8K,
+  exact output IDs, native/default launch proof,40 hashes and external release.
+  This closes this full-head/LDS experiment, not the general
+  fixed-path optimization item. [Qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/GDN-FUSED-HALF.md).
   [Implementation and benchmark report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md).
 
 # C17 engine and HTTP refactoring roadmap

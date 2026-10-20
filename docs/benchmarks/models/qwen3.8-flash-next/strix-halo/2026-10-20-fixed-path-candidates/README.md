@@ -4,6 +4,10 @@
 corpus walk already reuses its physical prefix despite serving RAM cache0;
 published cached-depth, cold-prefill and GPU+NPU figures require different
 comparison cells. No historical benchmark settings are changed.
+
+[Full-head GDN fusion qualification](GDN-FUSED-HALF.md): corrected exact arrays
+pass, but complete-operator latency regresses26.285%; excluded from normal
+production compilation.
 # Fixed-path prefill candidates — October20
 
 Original antirez Qwen3.8-Flash-Next Q2, Strix Halo gfx1151, C1 AR.

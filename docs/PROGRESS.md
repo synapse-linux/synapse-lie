@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — GDN full-head fusion is exact but slower
+
+R115/R116 retain numerical failures, including one F16 bit changed by compiler
+reassociation of the norm multiply order. The corrected candidate explicitly
+keeps the native F32 rounding points; all21 original recurrent device functions
+remain byte-identical. R119 verifies70 exact complete array pairs,14 intentional
+raw-buffer contracts,10,752 FP64 state values,630 norm/gate/half witnesses,
+28 rejecting controls,23 invalid bindings and252 complete timed arrays with
+graph continuations. Complete operator latency rises3.002957->3.792289ms
+(+26.285%,0/12 improving measured pairs), so the diagnostic remains excluded
+from production and has no model caller. The raw1,926,779,500-byte archive is
+retained remotely, hash-verified and replayed completely by an independent
+GPU-masked CPU review; all19 smaller artifacts verify locally. Strong/release
+and external owned-retirement/KFD/model/registry checks pass. CPU launch
+contracts and ASan/UBSan pass separately, without an inference claim.
+R122 completes the unchanged PP2048/TG128/C1/noMTP delivery through8K against
+saved R113: current PP1636.740/1541.715/1515.390/1499.339 and
+TG28.080/28.089/28.103/28.091. Same-input output IDs match. The separate launch
+trace verifies native GDN4, qualified HC and no excluded fusion. Forty artifact
+hashes and external release checks pass. Single observations are not a new
+speedup claim. R121's run-name-prefix pre-admission failure is retained.
+[Qualification and retained failures](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/GDN-FUSED-HALF.md).
+
 ## October21 — benchmark cache/timing comparability
 
 Official Gufo/HipFire documentation and configuration are compared with the

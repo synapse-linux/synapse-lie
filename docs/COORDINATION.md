@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## October21 — GDN component R119 and native delivery R122 released
+
+R115/R116 fail exact half comparison and strongly close/release with external
+owned-retirement checks. Their numerical failures are preserved. R119 plan
+`3250c93ab14357d29c72922d4b47e34f6a06c1fc7debce95bb5d512a66d3f5ec`
+passes the corrected complete-array fixture/review,20 hashes and post-close
+GPU-masked CPU replay of the full1,926,779,500-byte remote raw archive.
+Strong `a38f5dc9df8ac3ecbb13ab0c406ad944bcb5b84169681e10027ffffffcc129f5`;
+release `f07cf4bc80d58ba31c2349e67017db4038b449fb07431f70e0f31ee99afbbf72`.
+The full-head fusion regresses component latency26.285% and stays excluded.
+
+R121 rejects an old run-name-prefix guard before admission/stage. Fresh R122
+plan `4c890bb7d64ae3b6ef620d93cfc7ca55bfed1aa7abb39901882da90068ca05a7`
+completes saved/current canonical8K AR walks, separate native/default launch
+trace, review and40 hashes. Strong
+`304f403a9c2cd5de7aedf09cdc650409ba8d642ddb4de035fc2b169f4fd1e40f`;
+release `0cbeea1d7cc2e7cf3027b2470761ecdb0abd4d47797da7ef0de22a53872cafdc`.
+External keepers verify two empty owned PID/group scans, empty KFD, unchanged
+model metadata and matching release registry tails. No owned job/FD/waiter/
+reservation or future grant remains. Standing original-FD/GLM-off waivers
+apply; no held-five-FD claim. Live100C/memory/registry/model guards and owned
+bounded retirement remain; no remote build/install/tuning or foreign cleanup.
+
 ## October21 — R109/R111 synthetic geometry and R113 delivery released
 
 R109 plan `8514ece87bce8ff77689e0eb3bef9e6d7db8fb0090fffb9b7e9ea45816baf1a2`
