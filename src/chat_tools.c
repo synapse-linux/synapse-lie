@@ -203,7 +203,7 @@ static bool parse_calls(json_object *list, lie_chat_details *d, lie_chat_request
         calls[i].id=json_object_get_string(field(c,"id")); calls[i].name=json_object_get_string(field(fn,"name"));
         const char *encoded = json_object_get_string(args);
         size_t encoded_bytes = (size_t)json_object_get_string_len(args);
-        oj_node *tree = oj_parse(encoded, encoded_bytes);
+        oj_node *tree = oj_parse_allow_nul(encoded, encoded_bytes);
         if (!tree || tree->type != OJ_OBJECT) { oj_free(tree); return false; }
         size_t members = 0;
         for (const oj_node *key = tree->child; key; key = key->next->next) ++members;

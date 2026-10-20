@@ -99,7 +99,7 @@ static void refuse(void) {
         a=args(op,35,248320);a.input.data=(void *)(UINTPTR_MAX-31);a.input.bytes=UINT64_MAX;
         assert(lie_cuda_reduce_validate(&a,&z,&e)==LIE_INVALID);
     }
-    assert(lie_cuda_reduce_plan(3,35,248320,devices,&z,&e)==LIE_INVALID);
+    assert(lie_cuda_reduce_plan(4,35,248320,devices,&z,&e)==LIE_INVALID);
     assert(lie_cuda_reduce_plan(0,35,1,devices,&z,&e)==LIE_INVALID);
     assert(!memcmp(&z,&marker,sizeof(z)));
 }

@@ -915,7 +915,7 @@ static void verification_controls(unsigned quiet) {
         assert(after.current_parity==1-before.current_parity && after.accepted_rounds==before.accepted_rounds+1);
         for(uint32_t i=0;i<count;++i) {
             uint32_t slot=results[i].slot,kept=results[i].kept;const int32_t *ids=i?ids_b:ids_a;
-            assert(results[i].accepted_drafts==kept-1 && p->pending_kept[slot]==kept && verify_shifts[slot]==requests[i].rows);
+            assert(results[i].accepted_drafts==kept-1 && p->pending_kept[slot]==kept && verify_shifts[slot]==kept);
             assert(p->positions[slot]==(i?old_b:old_a)+kept && verify_positions[slot]==p->positions[slot]);
             for(uint32_t j=0;j<2;++j) {int64_t at=(int64_t)kept-2+j;assert(p->slots->states[slot].history[j]==(at>=0?ids[at]:prior_history[slot][2+at]));}
             if(quiet) {
@@ -940,7 +940,8 @@ static void verification_controls(unsigned quiet) {
         assert(operands.segments[0].pending_count==ka && operands.segments[0].pending_base==0);
         assert(operands.segments[1].pending_count==kb && (!kb || operands.segments[1].pending_base==rows_a));
         assert(lie_cuda_qwen_collective_verified_get(p,&results,&n,&e)==LIE_INVALID);
-        require(lie_cuda_qwen_collective_cancel(p,&e),&e);require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
+        require(lie_cuda_qwen_collective_cancel(p,&e),&e);
+        require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
     }
     for(unsigned failure=0;failure<5;++failure) {
         lie_cuda_memory *memory=NULL;uint32_t a,b;lie_cuda_qwen_collective *p=draft_fixture(&memory,8,6,&a,&b);
@@ -953,15 +954,25 @@ static void verification_controls(unsigned quiet) {
         if(failure<2)assert(status==LIE_BACKEND_FAILED && p->phase==LIE_QCOL_FAILED);
         else {
             require(status,&e);fail_completion_observe=failure==2;
-            if(failure==3)*(uint32_t *)p->pinned.data=1;
-            if(failure==4) {observed=p->slots->gdn;fail_query_frontier=2;}
-            assert(lie_cuda_qwen_collective_step(p,&e)==LIE_BACKEND_FAILED && p->phase==LIE_QCOL_FAILED);
+            if(failure==3) {
+                lie_cuda_gdn_cycle *cycle=p->queued_gdn_cycle;assert(cycle && cycle->round.host);
+                uint32_t *status=(uint32_t *)cycle->round.host+cycle->options.max_streams;
+                *status=1;
+            }
+            if(failure==4) {observed=p->slots->gdn;query_cycle=p->queued_gdn_cycle;fail_query_frontier=2;}
+            lie_status step_status=lie_cuda_qwen_collective_step(p,&e);
+            if(step_status!=LIE_BACKEND_FAILED || p->phase!=LIE_QCOL_FAILED)
+                fprintf(stderr,"verification step failure index=%u status=%u phase=%u queued=%u settled=%u verify_valid=%u error=%s\n",failure,(unsigned)step_status,(unsigned)p->phase,p->queued_gdn_active,p->queued_gdn_settled,p->verify_valid,e.message);
+            assert(step_status==LIE_BACKEND_FAILED && p->phase==LIE_QCOL_FAILED);
         }
         const lie_cuda_qwen_collective_verified *out=(void *)(uintptr_t)1;uint32_t n=99;
         assert(lie_cuda_qwen_collective_verified_get(p,&out,&n,&e)==LIE_BACKEND_FAILED && out==(void *)(uintptr_t)1 && n==99);
+        if(!(p->positions[a]==5+(p->decode_published?(uint32_t)p->kept[a]:0u) &&
+             p->positions[b]==6+(p->decode_published?(uint32_t)p->kept[b]:0u) && !p->verify_valid))
+            fprintf(stderr,"failure state index=%u positions=%u/%u expected=%u/%u published=%u kept=%d/%d verify_valid=%u pending=%u/%u phase=%u\n",failure,p->positions[a],p->positions[b],5+(p->decode_published?(uint32_t)p->kept[a]:0u),6+(p->decode_published?(uint32_t)p->kept[b]:0u),p->decode_published,p->kept[a],p->kept[b],p->verify_valid,p->pending_kept[a],p->pending_kept[b],(unsigned)p->phase);
         assert(p->positions[a]==5+(p->decode_published?(uint32_t)p->kept[a]:0u) &&
                p->positions[b]==6+(p->decode_published?(uint32_t)p->kept[b]:0u) && !p->verify_valid);
-        fail_fill=fail_completion_arm=fail_completion_observe=fail_query_frontier=0;observed=NULL;
+        fail_fill=fail_completion_arm=fail_completion_observe=fail_query_frontier=0;observed=NULL;query_cycle=NULL;
         require(lie_cuda_qwen_collective_close(&p,&e),&e);clean(&memory);
     }
     if(!quiet)puts("Collective verify: 20 prefix/mixed controls, next-round operands and five failed-commit retirements passed (HOST metadata only)");

@@ -58,7 +58,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix='lie-tools-http-') as d:
         log = Path(d) / 'server.log'
         with log.open('wb') as f:
-            p = subprocess.Popen([sys.argv[1], '--model', ':fixture:', '--cache-policy', 'legacy', '--port', str(a),
+            p = subprocess.Popen([sys.argv[1], '--model', ':fixture:', '--cache-policy', 'ds4', '--kv-cache-min-tokens', '1',
+                                  '--kv-cache-ram-mb', '64', '--port', str(a),
                                   '--management-port', str(m)], stdout=f, stderr=f)
             try:
                 deadline = time.monotonic() + 5

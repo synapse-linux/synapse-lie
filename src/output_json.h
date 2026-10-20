@@ -14,9 +14,8 @@ typedef enum {
 typedef struct oj_node {
   oj_type type;
   char *string;
-  /* Decoded NUL-free UTF-8. string_bytes excludes the trailing NUL.
-   * oj_parse rejects U+0000 in values and object keys, matching semantic
-   * output/history and the schema_text_policy.h admission guard. */
+  /* Decoded UTF-8. string_bytes excludes the trailing terminator and may
+   * include U+0000 when parsed with oj_parse_allow_nul. */
   size_t string_bytes;
   double number;
   bool boolean;
@@ -25,6 +24,8 @@ typedef struct oj_node {
   size_t bytes;
 } oj_node;
 oj_node *oj_parse(const char *, size_t);
+/* Counted tool-argument JSON may contain escaped U+0000 in string spans. */
+oj_node *oj_parse_allow_nul(const char *, size_t);
 void oj_free(oj_node *);
 const oj_node *oj_field(const oj_node *, const char *);
 const oj_node *oj_field_span(const oj_node *, const char *, size_t);

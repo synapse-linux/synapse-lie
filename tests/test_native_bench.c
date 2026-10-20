@@ -1206,7 +1206,7 @@ int main(int argc, char **argv) {
                   "2",         "--warmups",
                   "1",         "--repetitions",
                   "2",         "--kv-cache-policy",
-                  "legacy",    "--output",
+                  "ds4",        "--kv-cache-ram-mb", "1", "--kv-cache-min-tokens", "4", "--output",
                   output,      "--graphs",
                   graphs,      NULL};
   run(core, 0);

@@ -13,7 +13,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from test_tools_http import port
+from test_tools_http import exchange, port
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('ssd_checks', ROOT/'tools/bench-ssd-http.py')
@@ -68,9 +68,10 @@ def run(binary, root, phase, reference=None):
     gate = root/'gate'; gate.mkdir(exist_ok=True)
     events = []; logpath = root/(phase+'.log')
     with logpath.open('xb') as log:
-        proc = subprocess.Popen([binary, '--model', ':fixture:', '--cache-policy', 'legacy', '--port', str(api), '--management-port', str(management),
-                                 '--context', '4096', '--prefill-chunk', '4', '--max-active', '2', '--prefix-cache-mib', '0',
-                                 '--prefix-ssd-dir', str(root/'store'), '--prefix-ssd-quota-mib', '1', '--prefix-ssd-staging-mib', '1'],
+        proc = subprocess.Popen([binary, '--model', ':fixture:', '--cache-policy', 'ds4', '--kv-cache-min-tokens', '1', '--port', str(api), '--management-port', str(management),
+                                '--context', '4096', '--prefill-chunk', '4', '--max-active', '2', '--prefix-cache-mib', '0',
+                                '--kv-cache-capture-finish', 'off',
+                                '--prefix-ssd-dir', str(root/'store'), '--prefix-ssd-quota-mib', '1', '--prefix-ssd-staging-mib', '1'],
                                 stdout=log, stderr=log, env=dict(os.environ, LIE_TEST_SSD_READ_GATE=str(gate)))
         def live():
             if proc.poll() is not None: raise RuntimeError(logpath.read_text())
@@ -81,7 +82,9 @@ def run(binary, root, phase, reference=None):
             while True:
                 live()
                 try:
-                    client.state(); break
+                    status, _ = exchange(management, '/actuator/health/readiness')
+                    if status == 200:
+                        client.state(); break
                 except (OSError, http.client.HTTPException):
                     if time.monotonic()>deadline: raise
                     time.sleep(.01)

@@ -11,7 +11,7 @@ typedef struct {
     lie_execution_state state;int32_t input[64],candidate[8];float logits[4];uint16_t bf16[4];
     unsigned begins,advances,resolves,retired,gate,bits,fault,bad,late_cancel,mode,state_windows,native,async,committing;int32_t token;
     lie_flow *flow;
-    unsigned prepares,prompt_length,output_limit;
+    unsigned prepares,prompt_length,output_limit,cancel_prepare;
 } model;
 static lie_error error;static unsigned fail_allocation,allocations;
 void *__real_calloc(size_t,size_t);
@@ -56,8 +56,10 @@ static lie_status configure(void *p,const lie_sampling *o,uint32_t *selected,lie
 static lie_execution binding(model *m) { return (lie_execution){LIE_EXECUTION_ABI,sizeof(lie_execution),4,64,3,m,NULL,snapshot,begin,advance,cancel,logits,resolve,retire,descriptor,m->native?configure:NULL}; }
 static lie_status prepare(void *p,uint32_t prompt,uint32_t outputs,lie_error *e) {
     (void)e;model *m=p;assert(!m->begins && !m->prepares && !m->state.position && !m->state.rows);
-    lie_flow_state fs;assert(lie_flow_snapshot(m->flow,&fs)==LIE_FLOW_OK && fs.in_flight==1);
-    ++m->prepares;m->prompt_length=prompt;m->output_limit=outputs;return fault(m,7)?LIE_BACKEND_FAILED:LIE_OK;
+    lie_flow_state fs;assert(lie_flow_snapshot(m->flow,&fs)==LIE_FLOW_OK && fs.in_flight==1 && !fs.dispatch_started);
+    ++m->prepares;m->prompt_length=prompt;m->output_limit=outputs;
+    if(m->cancel_prepare)assert(lie_flow_cancel(m->flow)==LIE_FLOW_OK);
+    return fault(m,7)?LIE_BACKEND_FAILED:LIE_OK;
 }
 static lie_flow *flow(void) { lie_flow *f=NULL;lie_flow_options o={1,sizeof(lie_generator_token),4096};assert(lie_flow_create(&o,&f)==LIE_FLOW_OK);return f; }
 static lie_generator_options options(void) { return (lie_generator_options){.sampling={0,0,1,0},.max_tokens=3,.memory_budget_bytes=8192}; }
@@ -185,7 +187,7 @@ static void asynchronous_acceptance(void) {
     }
 }
 static void request_admission(void) {
-    for(unsigned mode=0;mode<3;++mode) {
+    for(unsigned mode=0;mode<4;++mode) {
         model m=initial();lie_flow *f=flow();m.flow=f;lie_execution x=binding(&m);
         lie_execution_admission a={1,sizeof(a),&m,prepare};lie_generator_options o=options();int32_t ids[]={2,3,2,3,2,3,2};lie_generator *g=NULL;
         lie_execution_admission bad=a;bad.context=&a;unsigned before=allocations;
@@ -193,7 +195,7 @@ static void request_admission(void) {
         ok(lie_generator_create_admitted(&x,NULL,&a,ids,7,&o,f,&g,&error));assert(!m.prepares);
         step(g);assert(!m.prepares && state(g).phase==LIE_GENERATOR_WAIT_CREDIT);
         if(mode==1)assert(lie_flow_cancel(f)==LIE_FLOW_OK);
-        else { if(mode==2)m.fault=7;assert(lie_flow_request(f,3)==LIE_FLOW_OK); }
+        else { if(mode==2)m.fault=7;if(mode==3)m.cancel_prepare=1;assert(lie_flow_request(f,3)==LIE_FLOW_OK); }
         for(unsigned i=0;i<256 && state(g).phase!=LIE_GENERATOR_DONE;++i) {
             step(g);
             if(mode==0) { lie_flow_event event;if(lie_flow_next(f,&event)==LIE_FLOW_OK && event.end==LIE_FLOW_ACTIVE)assert(lie_flow_release(f,event.ticket)==LIE_FLOW_OK); }
@@ -201,9 +203,10 @@ static void request_admission(void) {
         assert(state(g).phase==LIE_GENERATOR_DONE);
         if(mode==0)assert(m.prepares==1 && m.prompt_length==7 && m.output_limit==3 && m.begins==5 && !m.retired && state(g).outcome==LIE_OK);
         else if(mode==1)assert(!m.prepares && !m.begins && !m.retired && state(g).outcome==LIE_CANCELLED);
-        else assert(m.prepares==1 && !m.begins && m.retired==1 && state(g).outcome==LIE_BACKEND_FAILED);
+        else if(mode==2)assert(m.prepares==1 && !m.begins && m.retired==1 && state(g).outcome==LIE_BACKEND_FAILED);
+        else assert(m.prepares==1 && !m.begins && m.retired==1 && state(g).outcome==LIE_CANCELLED);
         drop(&g,&f);
     }
-    puts("Whole-request admission: complete prompt after first credit, once across chunks/decode, no creation/wait/cancel work, failed preparation retirement PASS (CPU SYNTHETIC ONLY)");
+    puts("Whole-request admission: preparation before dispatch gate, cancellation during preparation, once across chunks/decode, failed preparation retirement PASS (CPU SYNTHETIC ONLY)");
 }
 int main(void) { request_admission();asynchronous_acceptance();device_tokens();validation();for(unsigned keep=0;keep<2;++keep) { success(0,0,keep);success(1,0,keep);success(0,1,keep); }stop_after_output();cancellations();failures();puts("Shared AR generation: chunked input, demand, borrowed-output pressure, cancellation, stop/length, stateless sampling and accepted/published frontiers PASS (CPU SYNTHETIC EXECUTION ONLY)");return 0; }

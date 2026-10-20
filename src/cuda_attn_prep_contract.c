@@ -24,7 +24,13 @@ static lie_status validate(const lie_cuda_attn_prep_args *a,lie_cuda_attn_prep_s
     const uint64_t bytes[]={s->position,s->projected,s->q_scale,s->k_scale,s->i_scale,s->inv_freq,s->rope,s->delta,s->q,s->k,s->v,s->k_scales,s->v_scales,s->iq,s->index_keys,s->status};
     for (unsigned i=0;i<16;++i) {
         uintptr_t p=(uintptr_t)spans[i].data;
-        if (!bytes[i]) { if (p || spans[i].bytes) return bad(e,"Unused attention preparation span must be empty");continue; }
+        if (!bytes[i]) {
+            if (p || spans[i].bytes) {
+                if (e) snprintf(e->message,sizeof(e->message),"Unused attention preparation span %u must be empty",i);
+                return LIE_INVALID;
+            }
+            continue;
+        }
         if (!p || p%4 || bytes[i]>spans[i].bytes || bytes[i]>SIZE_MAX || bytes[i]>UINTPTR_MAX-p) return bad(e,"Invalid attention preparation span");
         for (unsigned j=0;j<i;++j) { uintptr_t q=(uintptr_t)spans[j].data;if (bytes[j] && p<q+bytes[j] && q<p+bytes[i]) return bad(e,"Attention preparation spans overlap"); }
     }

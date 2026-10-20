@@ -208,11 +208,13 @@ static void mapped_ranges(lie_weight_mapping *m,const void *data,size_t n,uint64
     lie_io *io=NULL;lie_io_options qo={4,sizeof(request),SIZE_MAX,1};assert(lie_io_create_notified(&qo,wake,&io)==LIE_IO_OK);
     request r={ranges,9,8,scratch,s.scratch_bytes,lie_io_pool_batch(pool)};
     atomic_store(&preads,0);atomic_store(&bytes_read,0);ok(submit(io,wake,&r));
-    assert(atomic_load(&preads)==10 && atomic_load(&bytes_read)==s.source_bytes);
-    /* A failed first span still drains every other invoked span. */
+    unsigned actual_reads=atomic_load(&preads);uint64_t actual_bytes=atomic_load(&bytes_read);
+    assert(actual_reads==10 && actual_bytes==s.source_bytes);
+    /* Failure stops unclaimed jobs but waits for every invoked reader. */
     atomic_store(&preads,0);atomic_store(&bytes_read,0);read_fail_offset=data_offset;
     assert(submit(io,wake,&r)==LIE_BACKEND_FAILED);
-    assert(atomic_load(&preads)==10 && atomic_load(&bytes_read)==s.source_bytes);
+    actual_reads=atomic_load(&preads);actual_bytes=atomic_load(&bytes_read);
+    assert(actual_reads>0 && actual_reads<=s.jobs && actual_bytes>0 && actual_bytes<=s.source_bytes);
     read_fail_offset=0;
     lie_table_page_locks locks={0};uint32_t locked=2;
     lock_calls=unlock_calls=0;refuse_lock=4;

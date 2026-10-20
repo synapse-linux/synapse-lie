@@ -47,7 +47,10 @@ static lie_status copy(void *ctx,void *dst,const void *src,size_t n,uint32_t blo
     if(!blocking) {assert(slot<2);b->recorded[slot]=0;trace(b,'C',slot);}
     else assert(slot==UINT32_MAX);
     if(b->copies==b->fail_copy)return LIE_BACKEND_FAILED; /* Already submitted. */
-    if(blocking)retire(b,b->issued);return LIE_OK;
+    if (blocking) {
+        retire(b, b->issued);
+    }
+    return LIE_OK;
 }
 static lie_status record(void *ctx,uint32_t slot,lie_error *e) {
     (void)e;backend *b=ctx;++b->records;trace(b,'R',slot);

@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October 20 — C audit closes a generation dispatch-gate race
+
+The C review found that `lie_generator_advance` opened the flow dispatch gate
+before whole-request resource admission. A cancellation arriving during
+preparation could therefore still reach backend `begin`. The controller now
+keeps the reservation unopened through admission, opens the gate immediately
+before backend submission, and retires successfully admitted resources if
+cancellation wins during preparation. A synthetic regression test verifies
+that admission observes an unstarted reservation, backend `begin` is skipped,
+and retirement completes. `reactive-generation-cpu` and
+`cuda-generation-owner-cpu` pass under ASan/UBSan; LeakSanitizer was disabled
+for this focused run because this environment reports its known ptrace failure.
+This is CPU control-flow evidence only, not model inference or GPU qualification.
+[Validation receipt](../evidence/develop-c-generation-audit-2026-10-20/generation-flow-dispatch-gate.json).
+
+
 ## October20 — pending runtime source committed and cache contracts verified
 
 Source consolidation `d5c0f406` commits the existing live-session/optional RAM
@@ -923,10 +939,17 @@ shared-core 2K/4K/6K/8K continuation gate precedes matched performance testing.
 checkpoint capture/replay timing, Qwen runtime changes and qualification
 contracts. A focused GCC 16.2.1 Debug ASan/UBSan build completed 198/198 steps;
 six cache, checkpoint and preparation CTests pass, as do the direct core config
-and cache-policy fixtures. All36 core bench/report cases pass when the local
+and cache-policy fixtures. All 36 core bench/report cases pass when the local
 loopback socket check runs outside the managed sandbox. No full-suite,
-GPU or original-weight inference claim follows. The separate
-`LIE_LEGACY_PYTHON_TESTS=ON` configure currently fails on duplicate CTest names.
+GPU or original-weight inference claim follows. The initial merge-time
+`LIE_LEGACY_PYTHON_TESTS=ON` configure exposed duplicate CTest registrations.
+The redundant legacy-wrapper entries are now removed; configure succeeds with
+the option both ON and OFF, and `ctest -N` lists each of the nine overlapping
+HTTP/helper tests once. A later full CTest run with the option ON is recorded
+below: 462 passed, 10 optional provider-source checks skipped, and zero failed.
+The initial failure is retained in the merge receipt; the correction and
+focused follow-up checks are in the
+[CTest registration fix receipt](development/validation/develop-legacy-ctest-registration-fix-2026-10-20.json).
 Exact commands and exit codes are in the
 [merge validation receipt](development/validation/develop-refactor-core-integration-2026-10-20.json).
 
@@ -23400,3 +23423,29 @@ with the current fixture because it expects a removed `--trace` JSON mode; that
 failure is retained rather than hidden. No original-weight inference, remote
 build or GPU mutation was performed for this conversion. Evidence:
 `docs/development/validation/refactor-e09-live-session-cache-2026-10-20.json`.
+
+### October 20 — develop post-merge corrections and full CPU validation
+
+On `develop` at merge commit `1c8e15eea`, the follow-up corrections restore the
+missing C17 generator source and test links, reserve split-K partial storage in
+Qwen graph plans, and retire queued GDN acceptance state on error/close without
+leaving a verification witness readable. Tool argument parsing now preserves
+counted JSON spans containing NUL. The synthetic HTTP/cache and SSD fixtures
+explicitly set RAM-cache and capture-finish policies instead of relying on
+defaults; page-reader failure checks now match the pool's cancellation of
+unclaimed work while waiting for already-started readers. Provider source-only
+and receipt fixtures follow the current owned-file inventory, and duplicate
+legacy CTest registrations are removed.
+
+The full CMake build succeeds. The complete CTest suite passes with
+`ASAN_OPTIONS=detect_leaks=0`: 462 passed, 10 optional provider-source checks
+skipped, 0 failed (472 registered). Those source/patch/host tests are optional
+and were not part of this correction or validation; the provider checkout is
+absent. LeakSanitizer remains disabled because this managed environment runs
+under ptrace; AddressSanitizer and UBSan remain active. HTTP tests use private
+ephemeral loopback ports and test-owned child processes. These are CPU fixtures
+and contract checks, not original-weight inference or GPU qualification. The
+resolved intermediate failures and their actual exit codes are retained in
+[`ctest-intermediate-failures.md`](../evidence/develop-postmerge-2026-10-20/ctest-intermediate-failures.md);
+the full run's raw log and exit receipt are in
+[`ctest-asan-ubsan.json`](../evidence/develop-postmerge-2026-10-20/ctest-asan-ubsan.json).

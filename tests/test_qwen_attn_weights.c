@@ -49,7 +49,7 @@ int main(void) {
     lie_error e={0};lie_weight_index *idx=NULL;assert(lie_weight_index_open(dir,&idx,&e)==LIE_OK);
     lie_qwen_mlx_config c={.hidden=32,.layers=1,.layer_types={LIE_QWEN_ATTENTION},.heads=24,.kv_heads=2,.head_dim=256,.rotary_dim=64,.rope_theta=65536,
         .index_heads=4,.index_kv_heads=1,.index_dim=128,.index_budget=2048,.index_ratio=4,.bits=4,.group_size=32};
-    lie_qwen_attn_weights *w=NULL;size_t before=reads;assert(lie_qwen_attn_weights_open(idx,&c,0,&w,&e)==LIE_OK && reads==before);
+    lie_qwen_attn_weights *w=NULL;size_t before=reads;assert(lie_qwen_attn_weights_open_named(idx,&c,"language_model.model.layers.0.self_attn",&w,&e)==LIE_OK && reads==before);
     lie_qwen_attn_weight_layout l;assert(lie_qwen_attn_weights_layout(w,&l,&e)==LIE_OK && l.payload_bytes==total && l.parameter_bytes==3200 && l.input_raw.rows==13952);
     unsigned char *raw=malloc(l.input_raw.bytes+16);assert(raw);memset(raw,0xa5,l.input_raw.bytes+16);
     assert(lie_qwen_attn_weights_matrix(w,0,raw,l.input_raw.bytes-1,&e)==LIE_BUFFER_SMALL && reads==before);
@@ -74,10 +74,10 @@ int main(void) {
     lie_qwen_attn_weights_close(&w);lie_qwen_attn_weights_close(&w);
     c.hidden=64;assert(lie_qwen_attn_weights_open(idx,&c,0,&w,&e)==LIE_INVALID && !w);c.hidden=32;
     c.layer_types[0]=LIE_QWEN_LINEAR;assert(lie_qwen_attn_weights_open(idx,&c,0,&w,&e)==LIE_INVALID && !w);c.layer_types[0]=LIE_QWEN_ATTENTION;
-    c.rope_theta=NAN;assert(lie_qwen_attn_weights_open(idx,&c,0,&w,&e)==LIE_INVALID && !w);c.rope_theta=65536;
+    c.rope_theta=NAN;assert(lie_qwen_attn_weights_open_named(idx,&c,"language_model.model.layers.0.self_attn",&w,&e)==LIE_INVALID && !w);c.rope_theta=65536;
     assert(lie_qwen_attn_weights_open(idx,&c,1,&w,&e)==LIE_INVALID && !w);
     lie_weight_index_close(&idx);unsigned char nan[]={0xc0,0x7f};assert(pwrite(shard,nan,2,(off_t)(8+hlen+norms))==2);
-    assert(lie_weight_index_open(dir,&idx,&e)==LIE_OK);assert(lie_qwen_attn_weights_open(idx,&c,0,&w,&e)==LIE_OK);
+    assert(lie_weight_index_open(dir,&idx,&e)==LIE_OK);assert(lie_qwen_attn_weights_open_named(idx,&c,"language_model.model.layers.0.self_attn",&w,&e)==LIE_OK);
     assert(lie_qwen_attn_weights_parameters(w,LIE_QWEN_NORM_SCALE,raw,l.parameter_bytes,&e)==LIE_INVALID);
     assert(!ftruncate(shard,0));assert(lie_qwen_attn_weights_parameters(w,LIE_QWEN_NORM_SCALE,raw,l.parameter_bytes,&e)==LIE_BACKEND_FAILED);
     free(raw);lie_qwen_attn_weights_close(&w);lie_weight_index_close(&idx);assert(!close(shard));assert(!unlinkat(fd,"all.safetensors",0));assert(!unlinkat(fd,"model.safetensors.index.json",0));assert(!close(fd)&&!rmdir(dir));

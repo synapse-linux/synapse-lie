@@ -256,7 +256,7 @@ lie_status lie_sequence_state_read(lie_sequence *s,const lie_state_layout *l,voi
     memcpy((char*)p+l->sections[0].offset,s->prompt,l->sections[0].bytes);
     if(l->section_count==3)memcpy((char*)p+l->sections[2].offset,s->scope,32);
     size_t used;lie_status rc=lie_sequence_logits(s,(float*)((char*)p+l->sections[1].offset),256,&used,e);
-    if(rc==LIE_OK&&s->m->mode==18)s->capture_mutated=true;
+    if(rc==LIE_OK&&s->m->mode==19)s->capture_mutated=true;
     return rc;
 }
 lie_status lie_sequence_state_write(lie_sequence *s,const lie_state_layout *l,const void *p,size_t n,lie_error *e){

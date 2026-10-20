@@ -49,7 +49,7 @@ static void roundtrip(void) {
         "{}"
     };
     for (size_t i = 0; i < sizeof(cases)/sizeof(*cases); ++i) {
-        lie_chat_request parsed; assert(parse_arguments(cases[i], &parsed));
+        lie_chat_request parsed; bool parsed_ok=parse_arguments(cases[i], &parsed); if(!parsed_ok) fprintf(stderr,"tool argument parse failed at case %zu: %s\n",i,cases[i]); assert(parsed_ok);
         lie_core_request borrowed; lie_core_request_init(&borrowed);
         borrowed.chat = (lie_chat_template){parsed.messages, parsed.details, parsed.count, NULL, 0, 0, {0}};
         lie_core_request copied; void *storage = NULL;

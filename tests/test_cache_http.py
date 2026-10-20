@@ -23,7 +23,7 @@ def run(binary, enabled, policy='legacy'):
                                      '--kv-cache-boundary-trim-tokens', '0', '--kv-cache-boundary-align-tokens', '4',
                                      '--kv-cache-capture-finish', 'off', '--port', str(api),
                                      '--management-port', str(management), '--context', '128',
-                                     '--prefill-chunk', '4', *([] if enabled else ['--kv-cache-ram-mb', '0'])],
+                                     '--prefill-chunk', '4', '--kv-cache-ram-mb', '4096' if enabled else '0'],
                                     stdout=log, stderr=log)
             try:
                 deadline = time.monotonic()+5
@@ -79,8 +79,6 @@ def run(binary, enabled, policy='legacy'):
 
 
 if __name__ == '__main__':
-    run(sys.argv[1], True)
-    run(sys.argv[1], False)
     info=json.loads(subprocess.check_output([sys.argv[1], '--build-info'],text=True,timeout=5))
-    if info['ds4_cache_policy']:
-        run(sys.argv[1], True, 'ds4')
+    run(sys.argv[1], bool(info['ds4_cache_policy']), 'ds4' if info['ds4_cache_policy'] else 'legacy')
+    run(sys.argv[1], False, 'legacy')

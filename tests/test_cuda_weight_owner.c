@@ -23,6 +23,7 @@ typedef struct {int fd;off_t at;size_t bytes;} source_read;
 static source_read source_trace[4096];static unsigned source_count,trace_source;
 struct test_cuda_stream { struct { void *dst;const void *src;size_t bytes; } jobs[8];unsigned count;uint64_t issued,completed; };
 struct test_cuda_event {cudaStream_t stream;uint64_t target;};
+static enum cudaStreamCaptureMode capture_mode=cudaStreamCaptureModeGlobal;
 static unsigned host_allocations,events;
 static unsigned max_pending,next_copy_after_expand;
 static cudaStream_t active;
@@ -35,6 +36,10 @@ ssize_t __wrap_pread(int fd,void *p,size_t n,off_t at) {
 cudaError_t cudaGetDevice(int *p) { *p=device;return cudaSuccess; }
 const char *cudaGetErrorString(cudaError_t c) { (void)c;return "Injected failure"; }
 cudaError_t cudaGetLastError(void) { return cudaSuccess; }
+cudaError_t cudaThreadExchangeStreamCaptureMode(enum cudaStreamCaptureMode *mode) {
+    if(!mode)return cudaErrorUnknown;
+    enum cudaStreamCaptureMode previous=capture_mode;capture_mode=*mode;*mode=previous;return cudaSuccess;
+}
 cudaError_t cudaStreamCreateWithFlags(cudaStream_t *p,unsigned flags) {
     assert(flags==cudaStreamNonBlocking && !active);if(rejected(CREATE))return cudaErrorUnknown;
     *p=calloc(1,sizeof(**p));assert(*p);active=*p;++streams;return cudaSuccess;
@@ -61,6 +66,7 @@ cudaError_t cudaMallocHost(void **p,size_t n) {if(rejected(HOST_ALLOC))return cu
 cudaError_t cudaFreeHost(void *p) {assert(p && active && !active->count);if(rejected(HOST_FREE))return cudaErrorUnknown;free(p);--host_allocations;return cudaSuccess;}
 cudaError_t cudaEventCreateWithFlags(cudaEvent_t *out,unsigned flags) {assert(flags==cudaEventDisableTiming);if(rejected(EVENT_CREATE))return cudaErrorUnknown;*out=calloc(1,sizeof(**out));assert(*out);++events;return cudaSuccess;}
 cudaError_t cudaEventRecord(cudaEvent_t event,cudaStream_t stream) {assert(stream==active);if(rejected(EVENT_RECORD))return cudaErrorUnknown;event->stream=stream;event->target=stream->issued;return cudaSuccess;}
+cudaError_t cudaEventQuery(cudaEvent_t event) {assert(event && event->stream==active);return event->stream->completed>=event->target?cudaSuccess:cudaErrorNotReady;}
 cudaError_t cudaEventSynchronize(cudaEvent_t event) {assert(event && event->stream==active);if(rejected(EVENT_WAIT))return cudaErrorUnknown;complete_to(event->stream,event->target);return cudaSuccess;}
 cudaError_t cudaEventDestroy(cudaEvent_t event) {assert(event);if(rejected(EVENT_FREE))return cudaErrorUnknown;free(event);--events;return cudaSuccess;}
 lie_status lie_cuda_affine4_expand_enqueue(const lie_cuda_affine4_expand_args *a,lie_error *e) {
@@ -77,7 +83,8 @@ static lie_cuda_qwen_weights *create(lie_qwen_model_weights *host) {
 typedef struct {unsigned char *data;size_t bytes;} saved_span;
 typedef struct {saved_span spans[256];uint32_t count,at,compare;} saved_weights;
 static void saved_add(saved_weights *saved,lie_cuda_span span) {
-    if(!span.bytes)return;assert(span.data && saved->at<256);
+    if (!span.bytes) return;
+    assert(span.data && saved->at < 256);
     saved_span *s=saved->spans+saved->at++;
     if(saved->compare)assert(s->bytes==span.bytes && !memcmp(s->data,span.data,span.bytes));
     else {s->data=malloc(span.bytes);assert(s->data);s->bytes=span.bytes;memcpy(s->data,span.data,span.bytes);}

@@ -298,6 +298,9 @@ static void init_state_reserved(const lie_qwen_mlx_config *c,unsigned rows,unsig
 #define P(name) v->name=S(l->name)
         P(k);P(v);P(k_scales);P(v_scales);P(index_keys);P(pooled);
 #undef P
+        /* State's public view omits quantization scales for the 16-bit KV
+         * representation even though its reserved layout keeps sentinels. */
+        if(!bits)v->k_scales=v->v_scales=(lie_cuda_span){0};
     }
     for(unsigned i=0;i<c->ple_count;++i)for(unsigned j=0;j<2;++j)state.ple[i].tail[j]=S(state.layout.tail[i][j]);
 #undef S

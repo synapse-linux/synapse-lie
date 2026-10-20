@@ -30,7 +30,12 @@ static lie_status branch_projection(lie_qwen_graph_build *b,uint32_t k,const lie
     *out=projection(b,b->c->hidden,k,w,x,sums,(lie_cuda_span){0});
     lie_cuda_qmm_sizes z;TRY(lie_cuda_qmm_plan(out,&z,e));
     if(b->original && !b->mode && z.split_k>1)out->output_f32=1;
-    TRY(lie_cuda_output_plan(out,&z,e));out->output=take(b,z.output_bytes);return finish(b,e);
+    TRY(lie_cuda_output_plan(out,&z,e));out->output=take(b,z.output_bytes);
+    /* Decode split-K QMM reduces ordinary BF16 projections through a
+     * separate FP32 partial buffer. Original branch projections that expose
+     * FP32 slices use the output itself as their retained slice storage. */
+    if(!out->output_f32)out->partials=take(b,z.partials_bytes);
+    return finish(b,e);
 }
 static lie_status hc(lie_qwen_graph_build *b,const lie_cuda_qwen_hc_weights *w,uint32_t inject,lie_cuda_hc_args *a,lie_error *e) {
     const lie_qwen_mlx_config *c=b->c;

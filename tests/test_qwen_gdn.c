@@ -13,6 +13,7 @@ static unsigned numeric,not_ready,factory_requests;
 static uint64_t requested_y;
 static uint32_t *status_destination;
 static lie_cuda_qwen_gdn *observed;
+static lie_cuda_gdn_cycle *query_cycle;
 static unsigned emit_tables,table_uploads,fail_upload_field,fail_query_frontier;
 cudaError_t cudaStreamSynchronize(cudaStream_t stream) {
     cudaError_t r=original_buffers_sync(stream);
@@ -44,8 +45,9 @@ cudaError_t cudaMemcpyAsync(void *dst,const void *src,size_t bytes,int kind,cuda
 cudaError_t cudaEventRecord(cudaEvent_t event,cudaStream_t stream) {assert(event && stream==compute_stream);return fault()?cudaErrorUnknown:cudaSuccess;}
 cudaError_t cudaEventQuery(cudaEvent_t event) {
     assert(event);if(fault())return cudaErrorUnknown;
-    if(observed && observed->cycle && fail_query_frontier==
-       (observed->cycle->round.fields.buffers[LIE_GDN_CYCLE_COMMIT_COUNTS].data?2u:1u))return cudaErrorUnknown;
+    lie_cuda_gdn_cycle *cycle=query_cycle?query_cycle:observed?observed->cycle:NULL;
+    if(cycle && fail_query_frontier==
+       (cycle->round.fields.buffers[LIE_GDN_CYCLE_COMMIT_COUNTS].data?2u:1u))return cudaErrorUnknown;
     if(not_ready) {--not_ready;return cudaErrorNotReady;}
     if(status_destination) {*status_destination=0;status_destination=NULL;}
     queued=0;return cudaSuccess;
@@ -279,7 +281,7 @@ static void table_faults(const lie_qwen_mlx_config *c,const lie_cuda_qwen_gdn_op
             for(unsigned i=0;i<3;++i)assert((actual_host[i].data!=NULL)==(p->cycle->round.table_host[i].data!=NULL));
             fail_at=0;
         }
-        bad_field=bad_loan=fail_acquisition=fail_host_retirement=fail_device_retirement=fail_upload_field=fail_query_frontier=0;
+        bad_field=bad_loan=fail_acquisition=fail_host_retirement=fail_device_retirement=fail_upload_field=fail_query_frontier=0;query_cycle=NULL;
         cleanup(&p,&g,&m);
         for(unsigned i=0;i<3;++i)assert(!actual_host[i].data && !actual_device[i].data);
         ++cases;

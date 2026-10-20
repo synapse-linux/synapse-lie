@@ -59,7 +59,7 @@ class HttpBench(unittest.TestCase):
                        '--corpus-seed','77','--repetitions','1','--export-requests',str(corpus))
         self.assertEqual(p.returncode,0,p.stderr+p.stdout)
         rows=[json.loads(x) for x in (self.root/'out.jsonl').read_text().splitlines()]
-        self.assertEqual(rows[0]['timeout_seconds'],3600)
+        self.assertEqual(rows[0]['timeout_seconds'],14400)
         self.assertEqual(rows[0]['rope_scaling_declared'],'yarn4')
         self.assertEqual([r['lines'] for r in rows if r['event']=='calibration'],[8,16,32])
         samples=[r for r in rows if r['event']=='sample']

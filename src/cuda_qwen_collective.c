@@ -2,6 +2,7 @@
 /* Original collective forward ownership. No CPU model arithmetic. */
 #include "cuda_qwen_collective_internal.h"
 #include "cuda_qwen_gdn_internal.h"
+#include "cuda_gdn_cycle_internal.h"
 #include <cuda_runtime_api.h>
 #include <sys/epoll.h>
 #include <stdio.h>
@@ -75,7 +76,7 @@ lie_status lie_qcol_owner(lie_cuda_qwen_collective *p,uint32_t failed,lie_error 
     int d;TRY(result(cudaGetDevice(&d),e));if(d!=p->device)return fail(e,LIE_WRONG_OWNER,"Original collective belongs to another device");
     if(!failed && p->phase==LIE_QCOL_FAILED)return fail(e,LIE_BACKEND_FAILED,"Original collective is poisoned");
     if(!failed && p->queued_gdn_active) {lie_status r=retire_queued_gdn(p,e);
-        if(r!=LIE_OK){p->phase=LIE_QCOL_FAILED;return r;}}
+        if(r!=LIE_OK){p->verify_valid=p->verify_pending=0;p->phase=LIE_QCOL_FAILED;return r;}}
     if(!failed && p->warm_active && !p->warm_call)return fail(e,LIE_INVALID,"Original warmup exclusively owns inference progress");
     return LIE_OK;
 }
@@ -692,6 +693,9 @@ lie_status lie_cuda_qwen_collective_step(lie_cuda_qwen_collective *p,lie_error *
             lie_status recovered=prompt_fail(p,r,e);
             if(recovered==LIE_OK)return LIE_OK;
         }
+        /* A failure after publishing a queued acceptance must not leave its
+         * verification witness marked readable in the failed owner. */
+        p->verify_valid=p->verify_pending=0;
         p->phase=LIE_QCOL_FAILED;
     }
     return r;
@@ -848,10 +852,23 @@ lie_status lie_cuda_qwen_collective_close(lie_cuda_qwen_collective **out,lie_err
     TRY(lie_cuda_completion_close(&p->completion,e));TRY(lie_qwen_request_policy_close(&p->policy,e));
     /* Failed numerical work cannot reuse a pending context. The cycle's
      * failure/retirement machinery must drain it before States are freed. */
-    if(p->cycle_active) {lie_pending_rows_status s;TRY(lie_pending_rows_snapshot(p->view.gdn.core,&s,e));
-        if(s.phase==LIE_PENDING_READY)TRY(lie_cuda_gdn_cycle_discard(p->active_gdn_cycle,p->ticket,e));
-        else if(s.phase!=LIE_PENDING_IDLE)TRY(lie_cuda_gdn_cycle_abort(p->active_gdn_cycle,p->ticket,e));
-        p->cycle_active=0;p->active_gdn_cycle=NULL;}
+    if(p->cycle_active) {
+        /* accept_seal publishes the HOST frontier before the completion
+         * bridge is armed. If that arm fails, the core has already returned
+         * to IDLE while the cycle still owns an unsettled queued generation.
+         * The stream was drained above, so retire that cycle directly. */
+        if(p->active_gdn_cycle && p->active_gdn_cycle->round.phase==LIE_GDN_CYCLE_ACCEPT_SEALED) {
+            uint32_t done=0;lie_status accepted=lie_cuda_gdn_cycle_accept_poll(p->active_gdn_cycle,p->ticket,&done,e);
+            if(!done)return accepted==LIE_OK?fail(e,LIE_INVALID,"Queued GDN acceptance has not retired after drain"):accepted;
+            p->cycle_active=0;p->active_gdn_cycle=NULL;p->ticket=(lie_pending_rows_ticket){0};
+            if(accepted!=LIE_OK && accepted!=LIE_BACKEND_FAILED)return accepted;
+        } else {
+            lie_pending_rows_status s;TRY(lie_pending_rows_snapshot(p->view.gdn.core,&s,e));
+            if(s.phase==LIE_PENDING_READY)TRY(lie_cuda_gdn_cycle_discard(p->active_gdn_cycle,p->ticket,e));
+            else if(s.phase!=LIE_PENDING_IDLE)TRY(lie_cuda_gdn_cycle_abort(p->active_gdn_cycle,p->ticket,e));
+            p->cycle_active=0;p->active_gdn_cycle=NULL;
+        }
+    }
     TRY(lie_qcol_replay_close(p,e));
     for(unsigned j=0;j<6;++j)TRY(lie_qcol_retire(p,p->temporary+j,e));
     for(uint32_t j=0;j<p->options.slots;++j)TRY(lie_qcol_retire(p,p->prompt_lasts+j,e));

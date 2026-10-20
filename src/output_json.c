@@ -12,6 +12,7 @@
 typedef struct {
   const char *p, *end;
   size_t nodes;
+  bool allow_nul;
 } reader;
 static void ws(reader *r) {
   while (r->p < r->end &&
@@ -128,7 +129,7 @@ static char *string(reader *r, size_t *bytes) {
     } else
       goto fail;
   }
-  if (!closed || !lie_utf8_valid(out, n, false))
+  if (!closed || !lie_utf8_valid(out, n, r->allow_nul))
     goto fail;
   out[n] = 0;
   *bytes = n;
@@ -242,7 +243,7 @@ static oj_node *value(reader *r, unsigned depth) {
           key->type = OJ_STRING;
           key->start = r->p;
           key->string = string(r, &key->string_bytes);
-          if (!key->string || memchr(key->string, 0, key->string_bytes)) {
+          if (!key->string || (!r->allow_nul && memchr(key->string, 0, key->string_bytes))) {
             oj_free(key);
             goto fail;
           }
@@ -296,10 +297,10 @@ fail:
   oj_free(v);
   return NULL;
 }
-oj_node *oj_parse(const char *s, size_t n) {
+static oj_node *parse(const char *s, size_t n, bool allow_nul) {
   if (!s || !n || n > 8u * 1024u * 1024u || !lie_utf8_valid(s, n, false))
     return NULL;
-  reader r = {s, s + n, 0};
+  reader r = {s, s + n, 0, allow_nul};
   oj_node *v = value(&r, 0);
   ws(&r);
   if (r.p != r.end) {
@@ -308,6 +309,8 @@ oj_node *oj_parse(const char *s, size_t n) {
   }
   return v;
 }
+oj_node *oj_parse(const char *s, size_t n) { return parse(s, n, false); }
+oj_node *oj_parse_allow_nul(const char *s, size_t n) { return parse(s, n, true); }
 bool oj_string_equal(const oj_node *v, const char *text, size_t bytes) {
   return v && v->type == OJ_STRING && v->string_bytes == bytes &&
          (!bytes || (text && !memcmp(v->string, text, bytes)));

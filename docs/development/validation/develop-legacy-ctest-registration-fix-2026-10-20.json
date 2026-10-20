@@ -1,0 +1,55 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-20",
+  "target_branch": "develop",
+  "change": "Remove legacy-wrapper registrations for tests already registered with current CTest timeouts.",
+  "later_full_suite": {
+    "receipt": "evidence/develop-postmerge-2026-10-20/ctest-asan-ubsan.json",
+    "result": "The subsequent full CTest run used LIE_LEGACY_PYTHON_TESTS=ON: 462 passed, 10 optional provider-source checks skipped, 0 failed."
+  },
+  "supersedes": {
+    "receipt": "develop-refactor-core-integration-2026-10-20.json",
+    "failure": "LIE_LEGACY_PYTHON_TESTS=ON configure failed on duplicate CTest names before this fix. The original command and exit code remain recorded there."
+  },
+  "results": [
+    {
+      "command": "cmake -S . -B /tmp/synapse-lie-develop-legacy-python-on-20261020 -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DLIE_CORE_ONLY=OFF -DLIE_LEGACY_PYTHON_TESTS=ON -DLIE_GUFO_RUNTIME=OFF -DLIE_GUFO_HEADER_CHECK=OFF -DLIE_GUFO_STATE_ACCESS=OFF -DLIE_SANITIZERS=ON -DLIE_CUDA_KERNELS=OFF -DLIE_TARGET_PLATFORM=portable",
+      "exit_code": 0
+    },
+    {
+      "command": "cmake -S . -B /tmp/synapse-lie-develop-legacy-python-off-20261020 -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DLIE_CORE_ONLY=OFF -DLIE_LEGACY_PYTHON_TESTS=OFF -DLIE_GUFO_RUNTIME=OFF -DLIE_GUFO_HEADER_CHECK=OFF -DLIE_GUFO_STATE_ACCESS=OFF -DLIE_SANITIZERS=ON -DLIE_CUDA_KERNELS=OFF -DLIE_TARGET_PLATFORM=portable",
+      "exit_code": 0
+    },
+    {
+      "command": "ctest --test-dir /tmp/synapse-lie-develop-legacy-python-on-20261020 -N -R '^(http-monitor|http-synthetic|http-context-limits|http-performance-fixture|http-responses-synthetic|http-prefix-cache|http-tools-synthetic|model-smoke-helper|serving-lifecycle-helper)$'",
+      "exit_code": 0,
+      "registered_once": 9
+    },
+    {
+      "command": "python3 -c 'import re,pathlib; s=pathlib.Path(\"CMakeLists.txt\").read_text(); helper=set(re.findall(r\"lie_python_test\\(([\\w-]+)\",s)); direct=set(re.findall(r\"add_test\\(NAME\\s+([\\w-]+)\",s)); print(\"duplicate names:\", sorted(helper & direct))'",
+      "exit_code": 0,
+      "duplicate_names": []
+    },
+    {
+      "command": "ctest --test-dir /tmp/synapse-lie-develop-legacy-python-on-20261020 --output-on-failure -R '^model-smoke-helper$'",
+      "exit_code": 0,
+      "passed": 1,
+      "sandbox_note": "Passed when rerun outside the managed sandbox after the first attempt was denied permission to open its private loopback socket."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "retained_failures": [
+    {
+      "command": "ctest --test-dir /tmp/synapse-lie-develop-legacy-python-on-20261020 --output-on-failure -R '^model-smoke-helper$'",
+      "exit_code": 8,
+      "result": "The Python HTTP helper received PermissionError(EPERM) while creating its private loopback listener in the managed sandbox; the same test passed outside the sandbox."
+    }
+  ],
+  "limits": [
+    "The nine affected tests were enumerated; model-smoke-helper passed, while the other eight were not run.",
+    "The full legacy-enabled suite was not run at this focused registration-fix checkpoint; see later_full_suite for the subsequent complete CTest run."
+  ]
+}
