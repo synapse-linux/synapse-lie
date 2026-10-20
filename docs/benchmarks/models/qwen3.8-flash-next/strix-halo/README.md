@@ -3,9 +3,10 @@
 
 [All benchmarks](../../../README.md) · [Run these workloads](../../../../guides/BENCHMARKS.md)
 
-**Latest performance measurements: October 9, 2026.** The Q2 corpus comparison
-below measures the complete optimized integration against the format-only build.
-The existing context/concurrency tables retain their recorded builds.
+**Latest performance measurements: October 20, 2026.** The original Q2
+[shared-core AR/MTP corpus walk through256K](2026-10-20-core-256k/README.md)
+uses PP2048/TG128 with all128 frontiers. The October9 Q2 comparison below and
+the existing context/concurrency tables retain their recorded builds.
 PP means prefill throughput; TG means
 confirmed generation throughput, both in tokens per second. Tables include PP
 wait time. Charts use separate PP/TG scales beginning at zero; bars show observed

@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+
+## October20 — Q2 shared-core AR/MTP256K benchmark complete
+
+[R88 tables, exact conditions and all128 frontiers per mode](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-core-256k/README.md)
+record original-Q2 C1 PP2048/TG128 with YaRN2/context262273 and temporary
+prompt checkpoints independent of the serving RAM cache0. AR takes973.834s,
+MTP690.452s. At2K: AR1615.6PP/28.08TG; MTP1576.5PP/41.12TG. At256K:
+AR1214.0PP/25.88TG; MTP1196.2PP/59.91TG. Both full walks, four8K controls,
+masked preflights and independent review exit0;68 hashes and byte-identical
+local replay pass. AR/MTP output IDs match at all128 frontiers. Numerical
+archives and whole HIP fatbin are unchanged. The18K PP drop and244K rise
+remain observations requiring attribution; no causal kernel-gain claim.
+External owned retirement/KFD/model/registry release checks pass; no owned
+GPU work or future grant remains. Standing original-FD waiver applies.
+
 # Development progress
 
 ## Phase E09.V: original Qwen Q2 core corpus walk — October 18, 2026

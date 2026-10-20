@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Running benchmarks
 
+
+Latest measured original-Q2 Strix Halo results:
+[October20 shared-core AR/MTP through256K](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-core-256k/README.md),
+PP2048/TG128, C1, all128 physical frontiers. Exact options, checkpoint
+accounting, input/build identities and the complete CSV accompany the tables.
+
 [Results and graphs by model/platform](../benchmarks/README.md) · [Build](BUILD.md)
 
 `synapse-lie-bench` uses one primary measurement: an advancing raw-text corpus.

@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+
+## October20 — R88 shared-core AR/MTP256K fully released
+
+`lie-q2-core-checkpoint-256k-20261020-r1`, plan
+`d49c5db5e7ec983f091f03214312f2aa8aaedeeb1e57ec443919ae3ee34b651e`,
+completed all6 commands, both masked preflights and independent review0.
+Main curves contain128 exact PP2048/TG128 C1 points per mode through262144;
+YaRN2/context262273, serving RAM cache0, explicit forced temporary snapshots,
+no replay. Four preceding8K controls match saved/new same-mode output IDs;
+main AR/MTP IDs also match at all128 frontiers. All68 hashes and local
+byte-identical CPU replay pass. Strong
+`d017431cb2534b1fca1aa960c3689a44c02ac59466bbd6c0d6969a02e724eb83`;
+release`d06a61a4b710bac17d3a517df00dad6d79ae7658ab4bda57a4a52442c7f5c86e`.
+External two-scan owned PID/start/group, empty KFD, unchanged model metadata
+and registry-tail release checks pass. No owned workload, waiter, reservation
+or future grant remains. Standing original-FD waiver applied; no held/released
+FD ownership is claimed. Results and portable CSV:
+`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-core-256k/`.
+
 ## Phase E Q8 staging windows closed — October16,2026
 
 Synthetic `lie-refactor-q8-stage-gpu-20261016-r1`, planab180a61, passed168
