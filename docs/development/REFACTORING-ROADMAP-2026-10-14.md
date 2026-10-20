@@ -6,6 +6,13 @@
 This records commit status; existing phase IDs and qualification decisions below
 are unchanged.
 
+- [x] October21 cache-method comparison: verify official Gufo/HipFire methods
+  against retained R113 physical/new/reused token counts. Serving RAM cache0
+  does not remove the advancing walk's temporary prefix checkpoint. Gufo depth
+  and LIE post-prefill frontier differ; HipFire cold pp8192 and later NPU
+  figures are separate envelopes. No matched external GPU comparison or cache
+  attribution is claimed. [Audit](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CACHE-COMPARABILITY.md).
+
 - [x] Commit the pending runtime/cache/checkpoint and Qwen integration source:
   `d5c0f406`. Includes live-KV retention independent of serialized RAM snapshots,
   exact physical-prefix matching and the shared-core temporary checkpoint API.

@@ -1,4 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+[Cache and timing comparability audit](CACHE-COMPARABILITY.md): the retained
+corpus walk already reuses its physical prefix despite serving RAM cache0;
+published cached-depth, cold-prefill and GPU+NPU figures require different
+comparison cells. No historical benchmark settings are changed.
 # Fixed-path prefill candidates — October20
 
 Original antirez Qwen3.8-Flash-Next Q2, Strix Halo gfx1151, C1 AR.

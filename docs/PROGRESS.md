@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — benchmark cache/timing comparability
+
+Official Gufo/HipFire documentation and configuration are compared with the
+retained R113 production JSONL, without modifying benchmark code or running a
+comparator. R113 reuses0/2048/4096/6144 prompt tokens at physical2/4/6/8K,
+prefilling exactly2048 new tokens per point with zero prefix replay. Serving
+RAM cache0 does not disable its separate temporary prompt checkpoint. Gufo's
+published depth table uses warmed HTTP prefix reuse and an automatic RAM
+budget. HipFire's0.4.1 headline PP cells are explicitly cold pp8192/32K, while
+later roughly2300t/s16K results additionally use NPU execution. Inputs, chunk,
+capacity, warmups, phase/TTFT boundaries and model quantization still differ;
+no cache cause or isolated speed ratio is established. See the
+[method comparison](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CACHE-COMPARABILITY.md).
+
 ## October21 — Q8 fixed-K and HC staging negatives retained; defaults verified
 
 Two separate hypotheses have completed synthetic GPU qualification and CPU
