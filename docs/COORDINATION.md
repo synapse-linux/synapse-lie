@@ -1,5 +1,32 @@
 # DS4 / synapse-lie coordination
 
+## October21 — R106 synthetic SSM and R107 delivery fully released
+
+R105 plan `f9700d2e5547d649df2e83deeae6588bb0fb5fc2fbe746a4f67828938bf695d3`
+fails before admission with an unexpected stage inventory. Its retained closure
+contains no commands or owned identities; the remote directory has only the
+plan and failed strong receipt. No stage, GPU workload or registry admission.
+
+R106 plan `b3eb96455bff7d094e514d7618fd031a52df640462ce06fe7ee0105801950db6`
+completes one synthetic SSM fixture and CPU review. All21 artifact hashes verify,
+including the exact raw archive retained remotely and replayed by CPU there.
+Strong `968d931efd4932af9924200b8597d590645e599617e238565b3755492ea8efe5`;
+release `f52551dbae94bf09ddf7123bf4aab2c31ae4cd4ef78f51b726be9d964516092a`.
+Its numerical success is not a performance admission: the candidate regresses.
+
+R107 plan `7de07d0296a3102e50186e9c3b5d2904541023fd362dfb3f39fbc12addfc85f8`
+completes two original-model8K walks and one separate launch trace after the
+negative variant is excluded. Frozen review,40 artifact hashes and external
+verification pass. Strong
+`a4a8e75d49acf7a99c813e7d9852bdb6c42b39717e06b7a2e6dbf68c9c867dff`;
+release `69cb91a10e3d8aa9a00f11f866ca929846f48066cc745591c11b55caca9bb6ec`.
+Both external keepers find two empty owned PID/group scans, KFD empty,
+unchanged model metadata and exact release registry tails. No owned workload,
+FD, waiter, reservation or future grant remains. Standing original-FD/GLM-off
+waivers apply; no held-five-FD claim. Live thermal/memory/registry/KFD guards
+and bounded owned retirement remain active. No remote build/install/tuning,
+model mutation, benchmark/Harbor change or foreign cleanup.
+
 
 ## October20 — HC confirmation R103 and promoted-default R104 fully released
 

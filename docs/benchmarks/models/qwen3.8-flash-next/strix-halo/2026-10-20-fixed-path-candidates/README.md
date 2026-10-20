@@ -8,6 +8,12 @@ The same temporary exact checkpoint and benchmark accounting as R88 are used;
 checkpoint capture/restore is reported separately from owner PP/TG time.
 No MTP or task-quality result is implied.
 
+The later [lossless planar SSM trial and final-build guard](SSM-PLANAR.md)
+retain the native SSM path: exact output, but+2.455% synthetic operator latency.
+The rejected kernel is absent from normal production compilation. R107's
+separate final-product corpus walk and launch trace preserve qualified HC
+ordinary-AR prefill and GDN4 defaults; no new speedup is claimed.
+
 Each experiment has saved-reference, matched-control warm and candidate warm
 walks before control/candidate/candidate/control. The four timed arms use the
 same newly linked binary. Rates below aggregate two samples by total measured

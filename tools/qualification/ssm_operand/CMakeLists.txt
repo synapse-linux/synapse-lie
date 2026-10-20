@@ -19,7 +19,8 @@ set_source_files_properties(${numerical} PROPERTIES LANGUAGE HIP
   COMPILE_OPTIONS "-O3;-ffast-math;-fno-finite-math-only;-include;chrono")
 add_executable(lie-ssm-operand-qualify ../ssm-operand-gpu.cpp ${numerical}
   "${LIE_ROOT}/src/models/qwen_f16_projection.c"
-  "${LIE_ROOT}/src/models/qwen_ssm_operand.c")
+  "${LIE_ROOT}/src/models/qwen_ssm_operand.c"
+  "${LIE_ROOT}/src/models/qwen_q8_planar.c")
 set_source_files_properties(../ssm-operand-gpu.cpp PROPERTIES LANGUAGE HIP
   COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 target_include_directories(lie-ssm-operand-qualify PRIVATE "${LIE_ROOT}/include")

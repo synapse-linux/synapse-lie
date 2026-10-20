@@ -58,6 +58,12 @@ are unchanged.
 - [ ] Remaining fixed-path ideas need separate designs/qualification: larger
   Q8/F16 projections, HC projection/writeback and deferred-Q8 norm, GDN full
   epilogue ownership, BF16 PLE readiness. They are not completed by this batch.
+  R106 tests one lossless planar SSM operand axis: exact numerical output,
+  but+2.455% complete-operator latency. It is excluded from production;
+  R107 preserves all22 original device functions and verifies the selected
+  native/qualified-HC default through8K. This closes that experiment, not the
+  larger projection or ordinary-AR optimization item.
+  [Negative result and delivery tables](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PLANAR.md).
   [Implementation and benchmark report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md).
 
 # C17 engine and HTTP refactoring roadmap

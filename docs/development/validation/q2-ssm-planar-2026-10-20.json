@@ -1,0 +1,546 @@
+{
+  "schema": "synapse-lie.qwen-ssm-planar-qualification.v1",
+  "SPDX-License-Identifier": "MIT",
+  "audit_date": "2026-10-21",
+  "immutable_run_label_date": "20261020",
+  "parent_commit": "1f58d9d33",
+  "branch": "feature/core-owner-phase4-integration",
+  "source_sha256": {
+    "kernels/hip/qwen_flash/f16_projection.hip": "3190918d981a46eeb120323ca2d72bd07e36a54e9883c1cc33e723b0d82bcfbb",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "f600e816d006520382673ce5549f6f4cb9a30ff8e1af9d6265a835e9880f3d71",
+    "include/lie/qwen_ssm_operand.h": "807a2973e6d1d78ab7e7fbdd88d4df21a2f108586a7806cc86de85ba8efca0bd",
+    "include/lie/hip_qwen_ssm_operand.h": "6256a2cbad1038cc97e9dd9c9a3aa7be2486a23f1b5749a72d88a31d1535d4a8",
+    "src/models/qwen_ssm_operand.c": "c2ba655ae4cf0cad65c3fbe317d8ceabb91e8a61f683bde73b785661aa4d6d62",
+    "tests/test_qwen_ssm_operand.c": "4e1d3f9e6dd1c2e1dc09fe47bbd07ca5f345bf01662c5e8d6cbda68cc08b21de",
+    "tools/qualification/ssm-planar-gpu.cpp": "f441ee5fb17578bb7db3d2eb32b21ec9f8e49dc194b6e8c5f3c9b4bca968f7d0",
+    "tools/qualification/ssm_planar/CMakeLists.txt": "152c6c3cb8ed03edf9929be6e938e05a9d022e84974720672192a12257e92d66",
+    "tools/qualification/review-ssm-planar.py": "2648dff2b8970c8b1cf5ad65fe2099274d1ee20e5654a8ef192886cdadb56d9f",
+    "cmake/qwen-matrix.cmake": "a094e0d5554bdd392952644e74c61b4050eeb9fcd38af38bb6007100632964b0"
+  },
+  "provenance": "third_party/gufo/qwen-ssm-planar.json",
+  "upstream_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": {
+    "target": "gfx1151",
+    "operator": "Q8_0 stacked SSM projection plus convolution and boundary",
+    "m": 16384,
+    "k": 2560,
+    "channels": 10240,
+    "taps": 4,
+    "rows": [
+      1024,
+      1025,
+      1055,
+      1056,
+      2047,
+      2048,
+      2049
+    ],
+    "dtype_or_algorithm_change": false,
+    "original_bytes_per_matrix": 44564480,
+    "additional_mirror_bytes_per_matrix": 44564480,
+    "mirror_allocation_added_to_model": false
+  },
+  "failures_preserved": {
+    "local_initial_compile_exit": 1,
+    "corrected_compile_exit": 0,
+    "r105": {
+      "plan_sha256": "f9700d2e5547d649df2e83deeae6588bb0fb5fc2fbe746a4f67828938bf695d3",
+      "launch_exit": 1,
+      "closure": {
+        "artifact_hashes": {
+          "plan.json": "f9700d2e5547d649df2e83deeae6588bb0fb5fc2fbe746a4f67828938bf695d3"
+        },
+        "commands": [],
+        "error": "RuntimeError('unexpected stage inventory')",
+        "future_grant": false,
+        "label": "lie-q2-ssm-planar-20261020-r105",
+        "owned_identities": [],
+        "passed": false,
+        "plan_sha256": "f9700d2e5547d649df2e83deeae6588bb0fb5fc2fbe746a4f67828938bf695d3",
+        "scans": [
+          {
+            "groups": {},
+            "kfd": []
+          },
+          {
+            "groups": {},
+            "kfd": []
+          }
+        ],
+        "strong_at": "2026-10-20T21:47:40.527565+00:00"
+      },
+      "collected_files": {
+        "actual_exit_code": 0,
+        "files": [
+          "plan.json",
+          "strong-closure.json"
+        ],
+        "hashes": {
+          "plan.json": "f9700d2e5547d649df2e83deeae6588bb0fb5fc2fbe746a4f67828938bf695d3",
+          "strong-closure.json": "81d5a03f6363d8869a9f36963b90822721dd5ff911c249e4f2221c81b3590508"
+        }
+      },
+      "admitted": false,
+      "gpu_commands_started": 0,
+      "release_receipt_expected": false
+    }
+  },
+  "isa": {
+    "extraction_invariants_passed": true,
+    "production_parent_functions": 22,
+    "production_identical_parent_functions": 22,
+    "production_new_functions": [],
+    "diagnostic_equivalence": {
+      "passed": true,
+      "unchanged_native_functions": 22,
+      "diagnostic_kernel_identical_to_measured_R106": true,
+      "new_kernel_sha256": "c4a0564dd6d3f358589be1b23cf826424bd22651de66300c170496225795431b",
+      "compile_guard": "LIE_QWEN_SSM_PLANAR_DIAGNOSTIC=1"
+    },
+    "resources": {
+      "native": {
+        "instructions": 3877,
+        "VGPR": 220,
+        "SGPR": 19,
+        "LDS_bytes": 49152,
+        "scratch_bytes": 0,
+        "vgpr_spills": 0,
+        "sgpr_spills": 0
+      },
+      "planar": {
+        "instructions": 3912,
+        "VGPR": 222,
+        "SGPR": 21,
+        "LDS_bytes": 49152,
+        "scratch_bytes": 0,
+        "vgpr_spills": 0,
+        "sgpr_spills": 0
+      }
+    },
+    "occupancy_or_bandwidth_measured": false
+  },
+  "cpu_contracts": {
+    "normal": {
+      "passed": 2,
+      "total": 2,
+      "tests": [
+        "qwen-q8-planar-contract",
+        "qwen-ssm-operand-contract"
+      ],
+      "evidence": "evidence/q2-ar-prefill-recovery-20261019/r105-ssm-planar/ctest.xml",
+      "sha256": "8ffafebb28056a2b3c66568ee12b153ed822d6ab53cc243822acfde1fe82fab1",
+      "leak_sanitizer_disabled": false
+    },
+    "asan_ubsan": {
+      "passed": 2,
+      "total": 2,
+      "tests": [
+        "qwen-q8-planar-contract",
+        "qwen-ssm-operand-contract"
+      ],
+      "evidence": "evidence/q2-ar-prefill-recovery-20261019/r105-ssm-planar/ctest-asan.xml",
+      "sha256": "b2b3a3e47e77e8b05a7cb29564c13d12d7f5f10fdca7997fd22dcd28042893a6",
+      "leak_sanitizer_disabled": true
+    }
+  },
+  "synthetic_r106": {
+    "plan_sha256": "b3eb96455bff7d094e514d7618fd031a52df640462ce06fe7ee0105801950db6",
+    "review": {
+      "passed": true,
+      "plan_sha256": "b3eb96455bff7d094e514d7618fd031a52df640462ce06fe7ee0105801950db6",
+      "timing": {
+        "pairs": [
+          {
+            "timing_round": 0,
+            "warmup": true,
+            "first": 0,
+            "calls": 3,
+            "native_ms": 13.3225584,
+            "planar_ms": 13.5800323
+          },
+          {
+            "timing_round": 1,
+            "warmup": true,
+            "first": 1,
+            "calls": 3,
+            "native_ms": 13.3551569,
+            "planar_ms": 13.1732807
+          },
+          {
+            "timing_round": 2,
+            "warmup": false,
+            "first": 0,
+            "calls": 3,
+            "native_ms": 12.8750486,
+            "planar_ms": 13.7845469
+          },
+          {
+            "timing_round": 3,
+            "warmup": false,
+            "first": 1,
+            "calls": 3,
+            "native_ms": 13.4249163,
+            "planar_ms": 13.2012014
+          },
+          {
+            "timing_round": 4,
+            "warmup": false,
+            "first": 0,
+            "calls": 3,
+            "native_ms": 13.0522442,
+            "planar_ms": 13.687829
+          },
+          {
+            "timing_round": 5,
+            "warmup": false,
+            "first": 1,
+            "calls": 3,
+            "native_ms": 13.5267134,
+            "planar_ms": 13.4659147
+          },
+          {
+            "timing_round": 6,
+            "warmup": false,
+            "first": 0,
+            "calls": 3,
+            "native_ms": 13.1445618,
+            "planar_ms": 14.0147409
+          },
+          {
+            "timing_round": 7,
+            "warmup": false,
+            "first": 1,
+            "calls": 3,
+            "native_ms": 13.7641068,
+            "planar_ms": 13.5922718
+          }
+        ],
+        "native_ms_per_call": 4.43264395,
+        "planar_ms_per_call": 4.541472483333333,
+        "latency_delta_pct": 2.4551607248611385,
+        "improving_pairs": 3,
+        "model_throughput_claim": false
+      },
+      "packing": [
+        {
+          "packing_case": 0,
+          "pack_ms": 1.05757403,
+          "bytes": 44564480
+        },
+        {
+          "packing_case": 1,
+          "pack_ms": 0.485707998,
+          "bytes": 44564480
+        }
+      ],
+      "negative_controls": 22,
+      "timed_complete_array_comparisons": 48,
+      "timing_reference_case": 10,
+      "packing_scale_bits": 65536,
+      "fp64_witness_pairs": 44,
+      "cases": 11,
+      "graph_replays": 3,
+      "full_array_pairs": 22,
+      "compared_bytes": 2400316160,
+      "exact_bits": true,
+      "guards": true,
+      "arrays": [
+        {
+          "case": 0,
+          "slot": 0,
+          "parent_sha256": "053382cabfd1e1f5972296e0c3908fe9866ecd9954030f3ee89375150203dd96",
+          "candidate_sha256": "053382cabfd1e1f5972296e0c3908fe9866ecd9954030f3ee89375150203dd96"
+        },
+        {
+          "case": 0,
+          "slot": 1,
+          "parent_sha256": "15e6aac873ba7216357e6f67de0dc272e0ccb21ec38462dee0adcaef2a64a231",
+          "candidate_sha256": "15e6aac873ba7216357e6f67de0dc272e0ccb21ec38462dee0adcaef2a64a231"
+        },
+        {
+          "case": 1,
+          "slot": 0,
+          "parent_sha256": "b68b451f51978184704e9072144f9c8d254a825e34f7cc80ee5234b3b9408ef4",
+          "candidate_sha256": "b68b451f51978184704e9072144f9c8d254a825e34f7cc80ee5234b3b9408ef4"
+        },
+        {
+          "case": 1,
+          "slot": 1,
+          "parent_sha256": "096e04c85baa3fd256117cf15d4a03deebae3d47fa31ab36be6cf822df3ea2bc",
+          "candidate_sha256": "096e04c85baa3fd256117cf15d4a03deebae3d47fa31ab36be6cf822df3ea2bc"
+        },
+        {
+          "case": 2,
+          "slot": 0,
+          "parent_sha256": "51e7c06cb2c0a206120ca626aaebca7522cf8dd8ae8f98b8335e56748fbda425",
+          "candidate_sha256": "51e7c06cb2c0a206120ca626aaebca7522cf8dd8ae8f98b8335e56748fbda425"
+        },
+        {
+          "case": 2,
+          "slot": 1,
+          "parent_sha256": "ddf0bb1131d351c57c95910d9f9099c36b4e48c6e65d194503b7a910d5090cd3",
+          "candidate_sha256": "ddf0bb1131d351c57c95910d9f9099c36b4e48c6e65d194503b7a910d5090cd3"
+        },
+        {
+          "case": 3,
+          "slot": 0,
+          "parent_sha256": "d57e25ae2322555f49b2179261de46b14f705de1c1f52ab3c17e031c79853616",
+          "candidate_sha256": "d57e25ae2322555f49b2179261de46b14f705de1c1f52ab3c17e031c79853616"
+        },
+        {
+          "case": 3,
+          "slot": 1,
+          "parent_sha256": "2880e203ccc38fae668c3bbfbc95d905895e700d6f5fe92a27aa1804afe6201b",
+          "candidate_sha256": "2880e203ccc38fae668c3bbfbc95d905895e700d6f5fe92a27aa1804afe6201b"
+        },
+        {
+          "case": 4,
+          "slot": 0,
+          "parent_sha256": "c0ac3d5543d1df963287c3b6bb3ab9a93bdd505d9f3e1ed345dda6d7a6561b80",
+          "candidate_sha256": "c0ac3d5543d1df963287c3b6bb3ab9a93bdd505d9f3e1ed345dda6d7a6561b80"
+        },
+        {
+          "case": 4,
+          "slot": 1,
+          "parent_sha256": "144901dfe71f68b12fca29ce8371b95dd044d3e15ee64efd4e292f7fbfa7ca94",
+          "candidate_sha256": "144901dfe71f68b12fca29ce8371b95dd044d3e15ee64efd4e292f7fbfa7ca94"
+        },
+        {
+          "case": 5,
+          "slot": 0,
+          "parent_sha256": "3d617ffdd5ec91c071c75aecda89ba5484c1434267a342c84808f0e1653d7507",
+          "candidate_sha256": "3d617ffdd5ec91c071c75aecda89ba5484c1434267a342c84808f0e1653d7507"
+        },
+        {
+          "case": 5,
+          "slot": 1,
+          "parent_sha256": "1a8c7ccec38a0d89a5ebb5196e0e6a6248c2e9f2b9cecef83f15774c457c26ef",
+          "candidate_sha256": "1a8c7ccec38a0d89a5ebb5196e0e6a6248c2e9f2b9cecef83f15774c457c26ef"
+        },
+        {
+          "case": 6,
+          "slot": 0,
+          "parent_sha256": "54ddab612e2441a0f9b49e82253bb45ca980097e00359662f74d2b0dd232630a",
+          "candidate_sha256": "54ddab612e2441a0f9b49e82253bb45ca980097e00359662f74d2b0dd232630a"
+        },
+        {
+          "case": 6,
+          "slot": 1,
+          "parent_sha256": "96e97c3b2426fbbd8f57809155cb7278430fd76c8f3bc333cd2823c512fae034",
+          "candidate_sha256": "96e97c3b2426fbbd8f57809155cb7278430fd76c8f3bc333cd2823c512fae034"
+        },
+        {
+          "case": 7,
+          "slot": 0,
+          "parent_sha256": "17feca4d3eea8b9b49e6a80a60fb362728ddd3d427b01785c810880b17ec94b2",
+          "candidate_sha256": "17feca4d3eea8b9b49e6a80a60fb362728ddd3d427b01785c810880b17ec94b2"
+        },
+        {
+          "case": 7,
+          "slot": 1,
+          "parent_sha256": "54a26857e10016f6a6bc99bd597c1933408ec0195574416d159aa5e29f16c1ca",
+          "candidate_sha256": "54a26857e10016f6a6bc99bd597c1933408ec0195574416d159aa5e29f16c1ca"
+        },
+        {
+          "case": 8,
+          "slot": 0,
+          "parent_sha256": "25e56c4d9a21b195a7eec54a2efc67364b3c2e7dcb4872376d76aaed3e69303c",
+          "candidate_sha256": "25e56c4d9a21b195a7eec54a2efc67364b3c2e7dcb4872376d76aaed3e69303c"
+        },
+        {
+          "case": 8,
+          "slot": 1,
+          "parent_sha256": "de67fc87968b6e87685ad07c2292a0691d98418ce190d42c188c96a8d72462b3",
+          "candidate_sha256": "de67fc87968b6e87685ad07c2292a0691d98418ce190d42c188c96a8d72462b3"
+        },
+        {
+          "case": 9,
+          "slot": 0,
+          "parent_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d",
+          "candidate_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d"
+        },
+        {
+          "case": 9,
+          "slot": 1,
+          "parent_sha256": "61992e0e5873b022f2db208cbde909bb52e2ecc0ed05493a810ed96ef076705b",
+          "candidate_sha256": "61992e0e5873b022f2db208cbde909bb52e2ecc0ed05493a810ed96ef076705b"
+        },
+        {
+          "case": 10,
+          "slot": 0,
+          "parent_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d",
+          "candidate_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d"
+        },
+        {
+          "case": 10,
+          "slot": 1,
+          "parent_sha256": "61992e0e5873b022f2db208cbde909bb52e2ecc0ed05493a810ed96ef076705b",
+          "candidate_sha256": "61992e0e5873b022f2db208cbde909bb52e2ecc0ed05493a810ed96ef076705b"
+        }
+      ],
+      "model_inference": false
+    },
+    "runner_cpu_fixture": {
+      "passed": true,
+      "stage_inventory_and_bytes": true,
+      "fixture_executable_mode": true,
+      "invalid_inventory_and_hash_rejected": 2,
+      "GPU_execution": false
+    },
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 21,
+      "local_artifact_hashes_verified": 20,
+      "remote_only_artifact_hashes_verified": 1,
+      "all_raw_arrays_collected_locally": false,
+      "raw_arrays_retained_remote": true,
+      "remote_complete_array_cpu_replay": true,
+      "strong_sha256": "968d931efd4932af9924200b8597d590645e599617e238565b3755492ea8efe5",
+      "release_sha256": "f52551dbae94bf09ddf7123bf4aab2c31ae4cd4ef78f51b726be9d964516092a",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    },
+    "raw_archive": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-ssm-planar-20261020-r106/arrays.bin.gz",
+      "bytes": 1462789143,
+      "sha256": "d21d8ebe2186e10c59bf6375e6cf526dcc2fe65e10b9e2343877c734a88427a3",
+      "local_copy": false,
+      "complete_cpu_replay_after_release": true
+    },
+    "quality_assessed": false
+  },
+  "delivery_r107": {
+    "build": {
+      "passed": true,
+      "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-ssm-planar-native-r107/synapse-lie-bench",
+      "binary_sha256": "c7ee1b9cd1bd5bfd787edfc3173e57397aa37b59957363eea8ec199555d207ef",
+      "source_sha256": {
+        "kernels/hip/qwen_flash/f16_projection.hip": "3190918d981a46eeb120323ca2d72bd07e36a54e9883c1cc33e723b0d82bcfbb",
+        "kernels/hip/qwen_flash/f16_projection_body.inc": "f600e816d006520382673ce5549f6f4cb9a30ff8e1af9d6265a835e9880f3d71",
+        "include/lie/hip_qwen_ssm_operand.h": "6256a2cbad1038cc97e9dd9c9a3aa7be2486a23f1b5749a72d88a31d1535d4a8",
+        "include/lie/qwen_ssm_operand.h": "807a2973e6d1d78ab7e7fbdd88d4df21a2f108586a7806cc86de85ba8efca0bd",
+        "src/models/qwen_ssm_operand.c": "c2ba655ae4cf0cad65c3fbe317d8ceabb91e8a61f683bde73b785661aa4d6d62",
+        "cmake/qwen-matrix.cmake": "a094e0d5554bdd392952644e74c61b4050eeb9fcd38af38bb6007100632964b0",
+        "tools/core-bench.c": "39b61f63b1a28a078fab4e6618a5e72f8157d1320de2141b9dcac7752208eb44"
+      },
+      "original_inputs_unchanged": true,
+      "parent_binary_sha256": "605b6b30252ccf10d488518c049902ff00bec43f8e36d0506ec1e679b69f8d81",
+      "production_has_planar_kernel": false,
+      "HC_qualified_AR_default_retained": true,
+      "GDN_default_window": 4,
+      "existing_numerical_functions_identical": 22,
+      "model_mirror_allocations_added": 0,
+      "benchmark_source_changed": false
+    },
+    "review": {
+      "passed": true,
+      "plan_sha256": "7de07d0296a3102e50186e9c3b5d2904541023fd362dfb3f39fbc12addfc85f8",
+      "quality_assessed": false,
+      "scope": "native delivery smoke after excluded negative planar experiment; qualified HC retained, GDN4 and no MTP change",
+      "default_hc_fusion_verified": true,
+      "default_gdn_window4_verified": true,
+      "trace_counts": {
+        "HcCombineNextInjectKernel": 192,
+        "HcCombineF32HalfKernel<true>": 0,
+        "HcMixEpilogueVec4Kernel<float, false>": 8,
+        "GdnRowSplitKernel<4>": 144,
+        "GdnRowSplitKernel<8>": 0,
+        "DenseF16SsmPlanarKernel": 0
+      },
+      "same_input_output_ids_equal": true,
+      "runs": [
+        {
+          "case": "reference8k",
+          "measurements": [
+            {
+              "context": 2048,
+              "pp_tps": 1640.2316427388905,
+              "tg_tps": 28.041381484237817
+            },
+            {
+              "context": 4096,
+              "pp_tps": 1543.1124738937467,
+              "tg_tps": 28.05470241503836
+            },
+            {
+              "context": 6144,
+              "pp_tps": 1517.8671630859128,
+              "tg_tps": 28.057419926356616
+            },
+            {
+              "context": 8192,
+              "pp_tps": 1430.9456664774004,
+              "tg_tps": 28.047089971101443
+            }
+          ]
+        },
+        {
+          "case": "selected8k",
+          "measurements": [
+            {
+              "context": 2048,
+              "pp_tps": 1636.4633150526797,
+              "tg_tps": 27.976407912230947
+            },
+            {
+              "context": 4096,
+              "pp_tps": 1543.4728639409325,
+              "tg_tps": 28.021758908927982
+            },
+            {
+              "context": 6144,
+              "pp_tps": 1518.231050408939,
+              "tg_tps": 28.02921233677638
+            },
+            {
+              "context": 8192,
+              "pp_tps": 1503.2712205716355,
+              "tg_tps": 28.065598154953193
+            }
+          ]
+        }
+      ],
+      "benchmark_source_modified": false,
+      "final_default_has_no_optin_environment": true
+    },
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 40,
+      "strong_sha256": "a4a8e75d49acf7a99c813e7d9852bdb6c42b39717e06b7a2e6dbf68c9c867dff",
+      "release_sha256": "69cb91a10e3d8aa9a00f11f866ca929846f48066cc745591c11b55caca9bb6ec",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    },
+    "external_check_passed": true,
+    "comparison_repetitions_per_arm": 1,
+    "performance_improvement_claim": false,
+    "benchmark_source_changed": false,
+    "suite": "synapse-lie-bench --suite corpus-walk-core",
+    "PP": 2048,
+    "chunk": 2048,
+    "TG": 128,
+    "C": 1,
+    "cache": 0,
+    "MTP": false,
+    "capacity": 262273,
+    "yarn_factor": 2,
+    "temporary_exact_checkpoint": true
+  },
+  "decision": {
+    "planar_model_integration": "rejected negative component result",
+    "planar_default_enabled": false,
+    "planar_device_compilation": "diagnostic macro only, absent from normal module",
+    "native_SSM_retained": true,
+    "qualified_HC_AR_prefill_default_retained": true,
+    "GDN_default_window": 4,
+    "MTP_changed": false,
+    "overall_optimization_goal_complete": false,
+    "remaining": "larger Q8/F16 projections, HC/GDN boundaries, readiness and ordinary AR; MTP prefill remains paused"
+  },
+  "preserved_references_sha256": {
+    "build/q2-hc-prefill-promoted-r104/synapse-lie-bench": "605b6b30252ccf10d488518c049902ff00bec43f8e36d0506ec1e679b69f8d81",
+    "build/q2-fixed-path-diagnostics-r101/synapse-lie-bench": "325a89597b66a4f2f29ef8cf9933441188b54aa0e2fae6b11e6b35c0daa42ece"
+  }
+}

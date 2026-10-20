@@ -75,10 +75,11 @@ Terminal Bench Mini; a matched corpus-walk through256K is requested afterward.
 Multi-session singleton fallback remains outside this C1 qualification.
 The [floating-path experiments](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md)
 implement and numerically qualify GDN window8 and HC norm/next-injection fusion.
-Actual launches and complete arrays/state pass, but model-level results are
-neutral or regress later frontiers. Both remain internal diagnostics, OFF by
-default; the final native8K walk and release are verified. No general speedup
-or task-quality promotion is claimed.
+GDN8 remains OFF; HC's later unprofiled confirmation admits the scoped AR
+prefill default described above. The separate [lossless planar SSM trial](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PLANAR.md)
+passes exact-output checks but adds2.455% complete-operator latency. It is
+excluded from production compilation. The final default-build corpus walk
+records1636.463PP/27.976TG at2K; this is a delivery check, not a new gain claim.
 The [target-cost audit](evidence/q2-ar-prefill-recovery-20261019/r55-dominant-cost-audit/REPORT.md)
 keeps priority on the much larger prefill and ordinary-AR deficits.
 The [refactoring roadmap](docs/development/REFACTORING-ROADMAP-2026-10-14.md)

@@ -6,6 +6,14 @@ Source review, 2026-10-20, extended with CPU selector and address checks. No mod
 
 ## Evidence boundaries
 
+Later implementation evidence is separate from this source review. The
+[lossless planar SSM experiment](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PLANAR.md)
+adapts aligned code/scale delivery to the reached original-Q8 shape without
+changing arithmetic. R106 is numerically exact but2.455% slower for the complete
+synthetic operator; production excludes it. R107 verifies unchanged native
+device bodies and retained HC/GDN defaults. This negative axis neither imports
+a donor speed claim nor rejects other shape/format/fusion designs.
+
 - LIE: `evidence/q2-ar-prefill-recovery-20261019/r78-planar-decode-profile/{kernel-costs.csv,STAGES.md}`. The nonrouted portion is 871.656/1273.115 ms (68.47%) in prefill and 3655.656/4227.146 ms (86.48%) in ordinary decode. Eight concrete nonrouted prefill variants cover 618.254 ms (70.93% of that portion); five decode variants cover 2832.494 ms (77.48% of that portion, 67.01% of all decode kernels). The nonrouted portion includes compute and overhead; it is not a weight-byte estimate.
 - Gufo: `third_party/gufo-source.json` pins `gufo-org/gufo@f783fedb9bea2ec7de941f6da4e02f4a4596b29e`. The retained `docs/models/qwen3.8-flash-next/EXPERIMENTS.md` in `.deps/gufo-state-access-q2-planar-decode-r77b` matches its manifest SHA256. That document concerns Gufo's Q4-family checkpoint, not LIE's original antirez IQ2/Q2/Q8 checkpoint. Its experiments are historical Gufo results, not a matched LIE comparison.
 - HipFire: `warpfront/hipfire@bfb90b9c822ec58c8f2ff1a0f01c3f4f0202c86d`, audited in `/home/paperboy/.pi/skill-reviews/hipfire-qwen38-strix.TmqyaR/REPORT.md` and the skill's `references/hipfire-source-review.md` and `references/hipfire-adaptation-plan.md`. The Flash-Next XTS base has MQ6 trunk, MQ4 routed experts and BF16 fixed paths, with optional overlays and Q8 decode copies. The 55 historical modules/132 resolved symbols and 17 packaged modules/45 exports are different inventories; neither is a live launch count.

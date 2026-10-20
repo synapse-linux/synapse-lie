@@ -36,7 +36,8 @@ else()
 endif()
 add_executable(${fixture} ../ssm-aspect-gpu.cpp ${numerical}
   "${LIE_ROOT}/src/models/qwen_f16_projection.c"
-  "${LIE_ROOT}/src/models/qwen_ssm_operand.c")
+  "${LIE_ROOT}/src/models/qwen_ssm_operand.c"
+  "${LIE_ROOT}/src/models/qwen_q8_planar.c")
 set_source_files_properties(../ssm-aspect-gpu.cpp PROPERTIES LANGUAGE HIP
   COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 target_compile_definitions(${fixture} PRIVATE LIE_SSM_TEST_SCHEDULE=${LIE_SSM_TEST_SCHEDULE})

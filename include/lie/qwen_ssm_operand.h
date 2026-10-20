@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_QWEN_SSM_OPERAND_H
 #define LIE_QWEN_SSM_OPERAND_H
+#include "lie/qwen_q8_planar.h"
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -31,6 +32,11 @@ bool lie_qwen_ssm_operand_pack_valid(const void *source, size_t source_bytes,
     void *operand, size_t operand_bytes, const lie_qwen_ssm_operand_plan *);
 bool lie_qwen_ssm_operand_io_valid(const lie_qwen_ssm_operand_io *,
     const lie_qwen_ssm_operand_plan *);
+/* Same original Q8_0 code/scale bits in the existing planar mirror. This
+ * prefill-only diagnostic supports the reached SSM16384x2560 shape; no
+ * allocation, format conversion, ownership or automatic runtime selection. */
+bool lie_qwen_ssm_planar_io_valid(const lie_qwen_ssm_operand_io *,
+    const lie_qwen_q8_planar_plan *);
 #ifdef __cplusplus
 }
 #endif

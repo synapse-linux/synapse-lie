@@ -25,7 +25,9 @@ else()
     COMPILE_OPTIONS "-O3;-ffast-math;-fno-finite-math-only;-include;chrono")
 endif()
 add_executable(lie-ssm-tile-qualify ../ssm-tile-gpu.cpp ${numerical}
-  "${LIE_ROOT}/src/models/qwen_f16_projection.c")
+  "${LIE_ROOT}/src/models/qwen_f16_projection.c"
+  "${LIE_ROOT}/src/models/qwen_ssm_operand.c"
+  "${LIE_ROOT}/src/models/qwen_q8_planar.c")
 set_source_files_properties(../ssm-tile-gpu.cpp PROPERTIES LANGUAGE HIP
   COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 target_include_directories(lie-ssm-tile-qualify PRIVATE "${LIE_ROOT}/include")

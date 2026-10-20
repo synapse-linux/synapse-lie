@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — planar SSM qualified and excluded; native delivery verified
+
+R106 qualifies the lossless original-Q8 code/scale mirror for the complete
+SSM projection/convolution:22 full-array pairs,44 FP64 witnesses,22 rejecting
+controls,48 complete timing-array checks and exact packing of all65536 scale
+bit patterns. Six balanced timing pairs measure4.432644ms native versus
+4.541472ms planar (+2.455% latency). This is a negative component result;
+there is no model-speed or quality claim and no model mirror allocation.
+
+The common numerical body is extracted once; all22 original device function
+bodies remain byte-identical. The planar kernel compiles only in the dedicated
+diagnostic. The production module contains no additional device function.
+Two focused C17 contracts pass normally and under ASan/UBSan. Initial local
+compile and R105 pre-admission inventory failures remain preserved.
+
+R107's unchanged shared-core corpus-walk, PP2048/TG128/C1/cache0 through8K,
+passes frozen review and40 artifact hashes. At2K, the saved/current products
+measure1640.232/1636.463PP and28.041/27.976TG. One observation per product is
+a delivery guard, not evidence of a new gain. Output IDs match at every point;
+the separate trace confirms192 qualified HC fusions,144 GDN4,0 GDN8 and no
+planar SSM launch. Both reference binaries retain their exact original hashes.
+R106/R107 external closure checks pass with no owned GPU work remaining.
+
+[Complete result and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PLANAR.md).
+The existing larger Q8/F16, HC/GDN, readiness and ordinary-AR work remains open;
+MTP prefill stays paused. No A–F refactoring phase is closed by this experiment.
+
 
 ## October20 — HC ordinary-AR prefill promoted after attribution and confirmation
 

@@ -52,5 +52,22 @@ int main(void) {
     io.rows=0;CHECK(!lie_qwen_ssm_operand_io_valid(&io,&p));
     io.rows=(uint32_t)INT_MAX+1u;CHECK(!lie_qwen_ssm_operand_io_valid(&io,&p));
     CHECK(!lie_qwen_ssm_operand_io_valid(NULL,&p));
-    puts("SSM operand budget/span/shape contract passed");return 0;
+    lie_qwen_q8_planar_plan planar;
+    CHECK(lie_qwen_q8_planar_plan_make(16384,2560,SIZE_MAX,&planar));
+    io=valid;io.operand_bytes=planar.mirror_bytes;
+    CHECK(lie_qwen_ssm_planar_io_valid(&io,&planar));
+    CHECK(planar.mirror_bytes==44564480 && planar.codes_bytes==41943040 &&
+      planar.scales_bytes==2621440);
+    io.operand_bytes--;CHECK(!lie_qwen_ssm_planar_io_valid(&io,&planar));
+    io=valid;io.operand_bytes=planar.mirror_bytes;io.input=io.operand;
+    CHECK(!lie_qwen_ssm_planar_io_valid(&io,&planar));
+    io=valid;io.operand_bytes=planar.mirror_bytes;io.operand=(void *)(uintptr_t)0x20000004;
+    CHECK(!lie_qwen_ssm_planar_io_valid(&io,&planar));
+    io=valid;io.operand_bytes=planar.mirror_bytes;io.rows=1023;
+    CHECK(!lie_qwen_ssm_planar_io_valid(&io,&planar));
+    CHECK(!lie_qwen_ssm_planar_io_valid(NULL,&planar));
+    CHECK(!lie_qwen_ssm_planar_io_valid(&valid,NULL));
+    CHECK(lie_qwen_q8_planar_plan_make(2560,6144,SIZE_MAX,&planar));
+    CHECK(!lie_qwen_ssm_planar_io_valid(&valid,&planar));
+    puts("SSM operand budget/span/shape and planar binding contract passed");return 0;
 }
