@@ -176,3 +176,82 @@ pins sources, actual parent injection bytes, numerical/resource checks,
 all accepted/negative comparisons and final release receipts. Four focused
 CTest contracts pass normally and under ASan/UBSan. These are kernel and
 original-model numerical/performance checks, not task-quality qualification.
+
+## Follow-up attribution — R102
+
+The [paired phase analysis](HC-PHASE-ATTRIBUTION.md) reproduces a6K delay in
+BF16-row readiness while the HC GPU chain saves approximately14.7ms at each
+frontier. Its intervals and complete per-kernel deltas close separately.
+This explains the reproduced episode, not every historical outlier. The
+production-binary unprofiled admission remains a separate decision; numerical
+qualification and device gain do not by themselves change the default.
+
+## Unprofiled confirmation and AR-prefill admission — R103/R104
+
+R103 returns to the unchanged production R101 executable, with no host probes
+or profiler. Saved-reference qualification and two separate conditioning walks
+precede eight timed walks in ABBA/BAAB order. Each mode has four fresh-process
+samples per frontier; all44 model jobs return the saved128 output IDs.
+Independent review, identical local replay, all107 hashes and external closure
+checks pass. No samples are discarded.
+
+| Context | Native PP t/s | HC PP t/s | PP change | Native TG t/s | HC TG t/s |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+|2048|1612.384|1633.300|+1.297%|28.054|28.073|
+|4096|1498.396|1521.374|+1.533%|28.058|28.066|
+|6144|1498.228|1512.587|+0.958%|28.064|28.084|
+|8192|1479.238|1495.570|+1.104%|28.005|28.065|
+
+At2K/6K/8K every candidate PP sample exceeds every control sample. At4K the
+control range is1434.594–1522.795 and the candidate range1491.208–1554.960t/s;
+the medians are1520.019/1520.508. The aggregate+1.533% is therefore not a
+stable isolated4K kernel-gain estimate. The retained distribution and R102's
+device/readiness partition are required context. Decode dispatch is unchanged;
+small observed TG variations are guards, not claimed decode gains.
+
+This confirmation plus the complete numerical/state gates and measured device
+saving admits HC as an **automatic gfx1151 ordinary-AR prefill specialization**
+for its existing materialized2048-row, hidden2560/streams4/rank320/parts3,
+raw-F16-mixer envelope. The engine used by both clients owns one local C17
+handoff. MTP/speculative calls keep the native path pending their separate
+admission; unsupported devices/shapes and all prior fallbacks are retained.
+`LIE_QWEN_HC_NEXT_INJECT=0` remains an internal matched-control override.
+GDN window8 remains OFF. No new user-facing tuning option is required.
+
+The R101 native-default decision above is historical and is superseded only
+for this HC envelope. The failed and mixed trials remain retained. R104 binds
+the final automatic selector and its source composition, preserving the full
+R101 HIP fatbin; its final launch/sanity receipt is recorded in the
+[promotion record](../../../../../development/validation/q2-hc-prefill-promotion-2026-10-20.json).
+The overall2300PP/37AR objective and larger Q8/F16, HC/GDN and MTP-prefill
+work remain open; this is one admitted incremental optimization.
+
+Final R104 automatic-default smoke (one sample per arm, separate from R103):
+
+| Context | Explicit native PP t/s | Automatic HC PP t/s | Native TG t/s | Automatic TG t/s |
+| ---: | ---: | ---: | ---: | ---: |
+|2048|1611.504|1632.345|28.072|28.062|
+|4096|1521.895|1539.131|28.065|28.070|
+|6144|1498.789|1512.213|28.076|28.068|
+|8192|1481.480|1497.856|28.064|28.063|
+
+The separate default trace contains192 HC-next,0 eligible native HC combines,
+8 remaining separate injections,144 GDN4 and0 GDN8. Both masked preflights,
+independent/local review, all40 artifact hashes and external release checks pass.
+Final ELF: `build/q2-hc-prefill-promoted-r104/synapse-lie-bench`, SHA256
+`605b6b30252ccf10d488518c049902ff00bec43f8e36d0506ec1e679b69f8d81`.
+The HIP fatbin is byte-identical to the qualified parent; the generated executor
+matches the complete tracked source recipe. Four focused CTest contracts pass
+normally and with ASan/UBSan. No MTP performance or Terminal Bench claim.
+
+During this final audit, a local `objcopy --dump-section` command without a
+separate output ELF rewrote the R101 ELF container in place. Its original
+SHA256 was restored by an exact frozen final link and atomic replacement.
+The rewritten file and failed initial recovery command are retained; no remote
+measured executable was changed. The frozen R104 build receipt's parent SHA
+refers to that rewritten container, with its unchanged GPU section; the
+promotion record records both identities and the recovery explicitly.
+
+R104 strong closure `463930c8846df9b20dcdbfab851826504e069a77d8c4b47f594c0626364f8f78`;
+release `92e666a9123cb001db65735dba824e23bb0ab58f039341ad5528b2db5665d18e`.
+No owned GPU workload or future grant remains on `.157`.

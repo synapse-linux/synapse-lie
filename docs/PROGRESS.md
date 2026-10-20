@@ -1,6 +1,45 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October20 — HC ordinary-AR prefill promoted after attribution and confirmation
+
+The automatic gfx1151 materialized2048-row HC norm/next-injection path is
+admitted. R103 measures four unprofiled samples per mode, retaining every
+outlier: PP2K1612.384->1633.300(+1.297%),6K1498.228->1512.587(+0.958%),
+8K1479.238->1495.570(+1.104%). The4K aggregate is+1.533% but has broad
+readiness spread; medians1520.019/1520.508 preclude calling that a stable
+isolated4K gain. All44 jobs match saved output IDs. Decode dispatch is unchanged.
+
+R104 verifies the final automatic selector without an opt-in environment:
+192 fused HC launches,0 native eligible combines,8 remaining injection kernels,
+144 GDN4 and0 GDN8. Its final selected2K sanity point is1632.345PP/28.062TG;
+control is1611.504PP/28.072TG. All40 artifacts, frozen/local review and external
+owned-release checks pass. The full HIP fatbin is unchanged. MTP/speculative
+calls retain native selection; four focused contracts pass normally and under
+ASan/UBSan. No numerical algorithm, precision, core-bench or Harbor change.
+
+[Admission and complete evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md#unprofiled-confirmation-and-ar-prefill-admission--r103r104).
+The validation retains a local objcopy container-rewrite mistake, failed local
+recovery-command selector, successful exact-SHA restoration, and unchanged
+remote measured artifacts. The qualified R101 reference is restored.
+The2300PP/37AR objective and remaining larger kernel/readiness work stay open;
+no refactoring A–F phase is closed by this incremental promotion.
+
+## October20 — HC later-frontier delay reproduced and partitioned
+
+R102 completes two host-probed original-Q2 walks and four separate kernel/HIP
+traces,24jobs, independent review and74verified artifacts. The same physical
+IDs and R101 device modules are preserved. At6K the unprofiled diagnostic
+candidate gains24.983ms of row-readiness wait and saves9.084ms after copy;
+the full16.768ms delay closes exactly across the measured intervals. The
+paired traces show approximately14.7ms less HC-chain GPU time at all frontiers.
+No kernel-induced6K device slowdown is observed in this diagnostic; earlier
+unprobed events remain unattributed. No production default or benchmark changes.
+[Report and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-PHASE-ATTRIBUTION.md).
+A separate unprofiled production-binary confirmation is the next admission gate.
+Larger dense/HC/GDN and ordinary AR optimizations remain open; this does not
+close the overall performance objective or change A–F refactoring statuses.
+
 ## October20 — fixed-path numerical experiments delivered; defaults preserved
 
 The [implementation and complete tables](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md)

@@ -44,10 +44,17 @@ are unchanged.
   selector is removed. R101 verifies native defaults and released ownership.
 - [x] Commit the two numerical experiments, exact parent/state checks, tracked
   engine hookup and benchmark tables without claiming a performance promotion.
-- [ ] Explain the later-frontier HC phase-time changes before promotion. Actual
-  parent injection instruction bytes match the oracle; later native launches
-  and output IDs are verified, but GPU-stage versus host/readiness attribution
-  remains unresolved. MTP prefill work remains a separate pending item above.
+- [x] Partition a reproduced later-frontier HC delay. R102 retains identical
+  device modules/IDs:6K readiness adds24.983ms while post-copy work saves9.084ms;
+  the16.768ms executor increase closes exactly. Paired GPU traces show the HC
+  chain saving approximately14.7ms at all four frontiers. This explains the
+  reproduced event, not every historical event.
+- [x] Complete unprofiled production-binary HC admission: R103 keeps four
+  samples per mode and every outlier;2K+1.297%,6K+0.958%,8K+1.104% PP.4K
+  remains noisy with an aggregate+1.533%. R104 verifies automatic gfx1151
+  ordinary-AR selection and exact unchanged HIP fatbin,40hashes and release.
+  MTP/speculative calls retain native selection. This supersedes R101 only
+  for the qualified HC envelope; GDN8 remains OFF. MTP prefill work stays open.
 - [ ] Remaining fixed-path ideas need separate designs/qualification: larger
   Q8/F16 projections, HC projection/writeback and deferred-Q8 norm, GDN full
   epilogue ownership, BF16 PLE readiness. They are not completed by this batch.

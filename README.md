@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The qualified gfx1151 ordinary-AR prefill path now fuses HC norm publication
+with the adjacent injection, preserving the original arithmetic and C17
+single-use handoff. Four matched samples per mode measure2K PP1612.384 to
+1633.300tok/s (+1.297%); final default launch checks pass. MTP retains its
+native route and GDN window8 remains OFF. The [complete tables and limits](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/README.md#unprofiled-confirmation-and-ar-prefill-admission--r103r104)
+retain earlier mixed results and the separate row-readiness attribution.
+
 The shared-core corpus walk now uses
 [automatic temporary checkpoints and replay](docs/development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),
 independently of serving cache quotas. The matched original-weight

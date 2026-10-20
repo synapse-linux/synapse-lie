@@ -1,7 +1,7 @@
 {
   "license": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Opt-in materialized HC norm/next-injection experiment, with local single-use C17 handoff; automatic selection rejected after later-frontier regressions; native defaults and wrappers retained",
+  "purpose": "Materialized HC norm/next-injection specialization; automatic gfx1151 ordinary-AR prefill after R102 attribution and R103 confirmation; MTP/native unsupported fallbacks retained",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
@@ -26,7 +26,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "  if (produce_half &&\n      HcCombineF32Half(res, s_.block_out, s_.inject, hc_state_.inject_parts, gamma,",
-      "new": "  // One adjacent producer/consumer handoff, no retained cross-request state.\n  // Deferred/MoE paths above keep their existing consumers unchanged.\n  if (produce_half && ticket && next && n_tokens == 2048 &&\n      c.hc_low_rank == 320 && hc_state_.inject_parts == 3 &&\n      gamma == next->norm.f32()) {\n    // The selector is never read by scalar decode, short verification, batch\n    // or deferred MoE. It remains opt-in after the mixed performance verdict.\n    static const bool next_inject_enabled = [] {\n      const char* p = std::getenv(\"LIE_QWEN_HC_NEXT_INJECT\");\n      return p && std::strcmp(p, \"1\") == 0;\n    }();\n    if (next_inject_enabled) {\n      const auto request = HcProjection(*next, s_.inject, n_tokens, false);\n      lie_qwen_hc_projection_route route{};\n      if (lie_qwen_hc_projection_route_make(&request, &route) &&\n          route.fused_raw_projection && request.inject.storage_type == 0 &&\n          lie_hip_qwen_hc_combine_next_inject(res, s_.block_out, s_.inject,\n            gamma, s_.xn, norm_half, next->inject.f32(), s_.inject, n_tokens,\n            c.hidden_size, c.hc_count, hc_state_.inject_parts, c.rms_eps, stream_)) {\n        (void)lie_qwen_hc_inject_publish(ticket, res, gamma, s_.xn,\n            next->inject.f32(), s_.inject, n_tokens);\n        publish_half();\n        return;\n      }\n    }\n  }\n  if (produce_half &&\n      HcCombineF32Half(res, s_.block_out, s_.inject, hc_state_.inject_parts, gamma,"
+      "new": "  // One adjacent producer/consumer handoff, no retained cross-request state.\n  // Deferred/MoE paths above keep their existing consumers unchanged.\n  if (produce_half && ticket && next && n_tokens == 2048 &&\n      c.hc_low_rank == 320 && hc_state_.inject_parts == 3 &&\n      gamma == next->norm.f32()) {\n    // The selector is never read by scalar decode, short verification, batch\n    // or deferred MoE. Automatic only for the qualified gfx1151 build.\n    static const bool next_inject_enabled = [] {\n      const char* p = std::getenv(\"LIE_QWEN_HC_NEXT_INJECT\");\n#if defined(LIE_HC_NEXT_INJECT_GFX1151) && LIE_HC_NEXT_INJECT_GFX1151\n      return !p || std::strcmp(p, \"1\") == 0;\n#else\n      return p && std::strcmp(p, \"1\") == 0;\n#endif\n    }();\n    if (next_inject_enabled) {\n      const auto request = HcProjection(*next, s_.inject, n_tokens, false);\n      lie_qwen_hc_projection_route route{};\n      if (lie_qwen_hc_projection_route_make(&request, &route) &&\n          route.fused_raw_projection && request.inject.storage_type == 0 &&\n          lie_hip_qwen_hc_combine_next_inject(res, s_.block_out, s_.inject,\n            gamma, s_.xn, norm_half, next->inject.f32(), s_.inject, n_tokens,\n            c.hidden_size, c.hc_count, hc_state_.inject_parts, c.rms_eps, stream_)) {\n        (void)lie_qwen_hc_inject_publish(ticket, res, gamma, s_.xn,\n            next->inject.f32(), s_.inject, n_tokens);\n        publish_half();\n        return;\n      }\n    }\n  }\n  if (produce_half &&\n      HcCombineF32Half(res, s_.block_out, s_.inject, hc_state_.inject_parts, gamma,"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -51,7 +51,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "    Combine(s_.res, l.hc_ffn.norm.f32(), n);",
-      "new": "    lie_qwen_hc_inject_ticket next_inject{};\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32(), n, &l.hc_ffn, &next_inject);"
+      "new": "    lie_qwen_hc_inject_ticket next_inject{};\n    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32(), n, &l.hc_ffn,\n                    session.mtp_enabled_ || speculative ? nullptr : &next_inject);"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

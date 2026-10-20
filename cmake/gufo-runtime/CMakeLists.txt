@@ -164,6 +164,12 @@ set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/small.hip"
 set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next PROPERTIES
   COMPILE_DEFINITIONS "LIE_HC_WAVE_SCALE_GFX1151=$<AND:$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>,$<NOT:$<BOOL:${LIE_HC_WAVE_SCALE_NATIVE_CONTROL}>>>")
+# Same single-use handoff for bench/server; automatic only on the measured
+# gfx1151 build. Device arithmetic and unqualified-target fallbacks are retained.
+set_property(SOURCE
+  "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_HC_NEXT_INJECT_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 # Internal matched-build diagnostic: retain the native HC dispatch while
 # compiling the same device variants. This is not a user-facing runtime switch.
 foreach(file IN LISTS LIE_QWEN_VENDOR_SOURCES)

@@ -1,0 +1,312 @@
+{
+  "schema": "synapse-lie.hc-prefill-promotion.v1",
+  "date": "2026-10-20",
+  "parent_commit": "83b7b8cd0",
+  "scope": "One incremental automatic HC AR-prefill optimization; overall PP/AR objective remains open",
+  "default_enabled": true,
+  "admitted_envelope": {
+    "target": "gfx1151 only (compile-time capability tag)",
+    "rows": 2048,
+    "hidden": 2560,
+    "streams": 4,
+    "rank": 320,
+    "inject_parts": 3,
+    "route": "materialized normalized F32 and F16 publication with raw-F16 next HC mixer and F32 injection",
+    "MTP_and_speculative": "native route; no new MTP admission"
+  },
+  "C17_single_use_ownership_retained": true,
+  "shared_bench_server_engine": true,
+  "algorithms_or_precision_changed": false,
+  "benchmark_source_modified": false,
+  "source_sha256": {
+    "adapters/gufo-state/qwen-hc-next-inject-candidate-edits.json": "a366bdc3bb7d3594f00fb1edf693c579e6f8b35a1afc5119480a7bf87ca73621",
+    "cmake/gufo-runtime/CMakeLists.txt": "3ce4f191a294e2c0d5ffe35b1f791c46f676f9fdfe1e15baca64a90b09898067",
+    "third_party/gufo/qwen-hc-next-inject.json": "34d08b388ae66e1120eb41324e6898a35773e339f6e273f0b11be45260cb1b11",
+    "src/models/qwen_hc.c": "79710ee45c86c2b33e10b097c5da8b9dfe5a13ea790ba1b80c30984240cec2a4",
+    "src/models/qwen_hc_state.c": "a01839724e8eb2b46844983748a1ee6834796021a5bd18219aeb6737f757681a",
+    "kernels/hip/qwen_flash/hc_combine.hpp": "8e0cfa32a60bda16d8f39dc90778133d9ecad499e3508daa29c32646c31d984a",
+    "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "0e3c015e97be39444a5dc310035f54832552b23dcf0a8ede0e61057149dbc40e",
+    "kernels/hip/qwen_flash/hc_mix_epilogue.hpp": "66a0a40fe30739067b50058089497f42aa07ee9a6a548e05bf49b6b163d20335",
+    "tools/core-bench.c": "39b61f63b1a28a078fab4e6618a5e72f8157d1320de2141b9dcac7752208eb44"
+  },
+  "component_qualification_record": "docs/development/validation/q2-fixed-path-implementations-2026-10-20.json",
+  "attribution_record": "docs/development/validation/q2-hc-phase-attribution-2026-10-20.json",
+  "R103": {
+    "plan_sha256": "76fa04124a600509b0b49784752ec3d5f32682dc824746e255fcfaf35975131f",
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 107,
+      "strong_sha256": "453f2541e52ef552aa1acba5f02cbefc844664762839bc8e0036c295180018b3",
+      "release_sha256": "202d73d661c592f3a4ddaa4f3e92cd348a8df4d2836bee244a0496ba2932b55b",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    },
+    "sample_order": [
+      "reference-ar8k",
+      "control-warm8k",
+      "candidate-warm8k",
+      "control-a8k",
+      "candidate-a8k",
+      "candidate-b8k",
+      "control-b8k",
+      "candidate-c8k",
+      "control-c8k",
+      "control-d8k",
+      "candidate-d8k"
+    ],
+    "samples_per_mode": 4,
+    "frontiers": [
+      {
+        "context": 2048,
+        "control_pp_tps": 1612.3837873966982,
+        "candidate_pp_tps": 1633.3004870065813,
+        "pp_delta_percent": 1.2972531585457414,
+        "control_tg_tps": 28.053932945068553,
+        "candidate_tg_tps": 28.07330297077094,
+        "tg_delta_percent": 0.06904566907004472,
+        "control_pp_samples": [
+          1613.761353726153,
+          1611.8170429465229,
+          1610.7017566601207,
+          1613.258602374001
+        ],
+        "candidate_pp_samples": [
+          1632.6645682297892,
+          1635.3896545309547,
+          1632.2265249367608,
+          1632.9249098969894
+        ]
+      },
+      {
+        "context": 4096,
+        "control_pp_tps": 1498.3959963514526,
+        "candidate_pp_tps": 1521.3735641887024,
+        "pp_delta_percent": 1.5334776583225906,
+        "control_tg_tps": 28.05768497713207,
+        "candidate_tg_tps": 28.066355953764454,
+        "tg_delta_percent": 0.030904105735918286,
+        "control_pp_samples": [
+          1434.5940859043737,
+          1520.5021702529132,
+          1519.5364245761416,
+          1522.7952730427132
+        ],
+        "candidate_pp_samples": [
+          1491.2083442007508,
+          1504.142815093483,
+          1554.9601114540742,
+          1536.8723325781523
+        ]
+      },
+      {
+        "context": 6144,
+        "control_pp_tps": 1498.2277059915084,
+        "candidate_pp_tps": 1512.586818384324,
+        "pp_delta_percent": 0.958406544972612,
+        "control_tg_tps": 28.063568096119894,
+        "candidate_tg_tps": 28.084373829443507,
+        "tg_delta_percent": 0.07413787602614796,
+        "control_pp_samples": [
+          1502.7029671511377,
+          1496.4161443454002,
+          1496.6365187923552,
+          1497.1731492165939
+        ],
+        "candidate_pp_samples": [
+          1514.3313789188687,
+          1512.022938250299,
+          1511.085481356778,
+          1512.911256317858
+        ]
+      },
+      {
+        "context": 8192,
+        "control_pp_tps": 1479.2380090229533,
+        "candidate_pp_tps": 1495.5704212788778,
+        "pp_delta_percent": 1.1041098292702944,
+        "control_tg_tps": 28.00527409565077,
+        "candidate_tg_tps": 28.064938608755032,
+        "tg_delta_percent": 0.21304741707037778,
+        "control_pp_samples": [
+          1478.7632164552726,
+          1482.6242100158506,
+          1474.2025955021086,
+          1481.3902266004582
+        ],
+        "candidate_pp_samples": [
+          1495.112973937517,
+          1494.7126390538265,
+          1497.0965701667433,
+          1495.3617190736736
+        ]
+      }
+    ],
+    "outliers_removed": false,
+    "output_IDs_same_all_44_jobs": true,
+    "local_review": {
+      "actual_exit_code": 0,
+      "byte_identical": true,
+      "GPU_masked": true
+    },
+    "scope_warning": "4K aggregate overlaps broad readiness spread: medians1520.019/1520.508t/s; not a stable isolated4K speed estimate. Decode changes are guard variations."
+  },
+  "R104": {
+    "plan_sha256": "e858f4b371b419196b68f92e18ee56d9feae084f86c0ceb2069e40a4dd760f61",
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 40,
+      "strong_sha256": "463930c8846df9b20dcdbfab851826504e069a77d8c4b47f594c0626364f8f78",
+      "release_sha256": "92e666a9123cb001db65735dba824e23bb0ab58f039341ad5528b2db5665d18e",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    },
+    "build": {
+      "passed": true,
+      "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-prefill-promoted-r104/synapse-lie-bench",
+      "binary_sha256": "605b6b30252ccf10d488518c049902ff00bec43f8e36d0506ec1e679b69f8d81",
+      "parent_binary_sha256": "3c3baf297529f908df2d3953c3533fc920966781aa574167cbf46ee5c78c0bdf",
+      "original_archives_unchanged": true,
+      "source_sha256": {
+        "src/models/qwen_hc.c": "79710ee45c86c2b33e10b097c5da8b9dfe5a13ea790ba1b80c30984240cec2a4",
+        "src/models/qwen_hc_state.c": "a01839724e8eb2b46844983748a1ee6834796021a5bd18219aeb6737f757681a",
+        "include/lie/qwen_hc_state.h": "0a1dbe65f84e50979b7002e46e9ddde5a290c4f81d7f0493c6cfeb92c0cc403d",
+        "kernels/hip/qwen_flash/hc.hip": "2b12129ac489893731fc7caf8181a438895526183296ba2852f6fcd362679109",
+        "kernels/hip/qwen_flash/hc_combine.hpp": "8e0cfa32a60bda16d8f39dc90778133d9ecad499e3508daa29c32646c31d984a",
+        "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "0e3c015e97be39444a5dc310035f54832552b23dcf0a8ede0e61057149dbc40e",
+        "kernels/hip/qwen_flash/hc_mix_epilogue.hpp": "66a0a40fe30739067b50058089497f42aa07ee9a6a548e05bf49b6b163d20335",
+        "adapters/gufo-state/qwen-hc-next-inject-candidate-edits.json": "a366bdc3bb7d3594f00fb1edf693c579e6f8b35a1afc5119480a7bf87ca73621",
+        "cmake/gufo-runtime/CMakeLists.txt": "3ce4f191a294e2c0d5ffe35b1f791c46f676f9fdfe1e15baca64a90b09898067",
+        "kernels/hip/qwen_flash/recurrent.hip": "ab800ef0d3733aebcca7d1d9e9879176a3b73f7c3d3cc408695789a1effb23e4"
+      },
+      "gpu_execution": false,
+      "default_hc_next_inject": true,
+      "mtp_retains_native": true,
+      "diagnostic_override": "LIE_QWEN_HC_NEXT_INJECT=0 disables for matched control",
+      "default_gdn_window": 4,
+      "replaced_members": [
+        "executor.cpp.o"
+      ]
+    },
+    "source_composition": {
+      "passed": true,
+      "gpu_fatbin_identical": true,
+      "fatbin_sha256": "009e4ad276e42f45e60a1bcc9ada56ed663f99156cde204ae9c4f78c5aa91999",
+      "files": {
+        "executor.cpp": "8d90d33348bb4a2b85e213c5e04aec5230e22f8ab30c2bd96ba71430190d6df7",
+        "executor.hpp": "14d5df1052fcf8867f8ad106a064e6223dcb4f0f41cd7aff6d49bf722c84e506"
+      }
+    },
+    "trace_counts": {
+      "HcCombineNextInjectKernel": 192,
+      "HcCombineF32HalfKernel<true>": 0,
+      "HcMixEpilogueVec4Kernel<float, false>": 8,
+      "GdnRowSplitKernel<4>": 144,
+      "GdnRowSplitKernel<8>": 0
+    },
+    "final_smoke": [
+      {
+        "case": "control8k",
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1611.5042835778565,
+            "tg_tps": 28.0716960872984
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1521.895277361955,
+            "tg_tps": 28.065075208175717
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1498.789188736815,
+            "tg_tps": 28.07640462611734
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1481.4803455084157,
+            "tg_tps": 28.064312329857792
+          }
+        ]
+      },
+      {
+        "case": "selected8k",
+        "measurements": [
+          {
+            "context": 2048,
+            "pp_tps": 1632.3452878817977,
+            "tg_tps": 28.062359025423472
+          },
+          {
+            "context": 4096,
+            "pp_tps": 1539.131037338817,
+            "tg_tps": 28.070311314908256
+          },
+          {
+            "context": 6144,
+            "pp_tps": 1512.2127434582865,
+            "tg_tps": 28.068323077001427
+          },
+          {
+            "context": 8192,
+            "pp_tps": 1497.8563748102858,
+            "tg_tps": 28.06320068085727
+          }
+        ]
+      }
+    ],
+    "local_review": {
+      "actual_exit_code": 0,
+      "byte_identical": true,
+      "GPU_masked": true
+    },
+    "reference_container_recovery": {
+      "passed": true,
+      "actual_relink_exit": 0,
+      "cause": "GNU objcopy --dump-section without an explicit output ELF rewrote its input container in place. Detected in final artifact audit; measured remote executables remained unchanged.",
+      "affected_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-fixed-path-diagnostics-r101/synapse-lie-bench",
+      "original_sha256": "325a89597b66a4f2f29ef8cf9933441188b54aa0e2fae6b11e6b35c0daa42ece",
+      "rewritten_sha256": "3c3baf297529f908df2d3953c3533fc920966781aa574167cbf46ee5c78c0bdf",
+      "retained_rewritten_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-prefill-promoted-r104/r101-objcopy-rewritten-retained",
+      "recovery": "Exact frozen R101 final link, expected SHA assertion and atomic replacement",
+      "remote_R103_measured_sha256": "325a89597b66a4f2f29ef8cf9933441188b54aa0e2fae6b11e6b35c0daa42ece",
+      "R104_frozen_build_receipt_parent_sha_is_rewritten_container": true,
+      "HIP_fatbin_unmodified": "009e4ad276e42f45e60a1bcc9ada56ed663f99156cde204ae9c4f78c5aa91999",
+      "future_dump_policy": "Explicit separate output ELF or direct ELF section reader; never rewrite a qualified input."
+    },
+    "local_recovery_attempt1": {
+      "actual_exit_code": 1,
+      "reason": "Local recovery command selector chose compile object rather than final link; expected binary SHA assertion rejected it. Original qualified-path file was not replaced.",
+      "object_sha256": "0636f1c087484bfb07957ee7df8869120c83dbad8ea0aa873f621b0378a4b220",
+      "remote_work": false
+    }
+  },
+  "normal_focused_CTest": {
+    "passed": 4,
+    "total": 4
+  },
+  "ASan_UBSan_focused_CTest": {
+    "passed": 4,
+    "total": 4,
+    "LSan": false,
+    "reason": "sandbox ptrace restriction; ASan/UBSan retained"
+  },
+  "cpu_peaks_mC": {
+    "k10temp/temp1_input": 91625
+  },
+  "cpu_limit_mC": 100000,
+  "future_grant": false,
+  "GPU_work_remaining": false,
+  "GDN_window8_default": false,
+  "overall_optimization_goal_complete": false,
+  "remaining": [
+    "larger reached dense Q8/F16 projections",
+    "HC projection/writeback and deferred norm design",
+    "GDN full epilogue ownership",
+    "BF16 row readiness variability",
+    "ordinary AR decode larger Q8/F16 stages",
+    "separately paused MTP prefill attribution"
+  ]
+}

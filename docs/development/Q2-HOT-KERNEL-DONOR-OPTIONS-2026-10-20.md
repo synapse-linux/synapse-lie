@@ -456,3 +456,22 @@ performance admission stays open pending current-stage/host-wait attribution.
 The actual2112-byte parent injection function in the fixture is byte-identical
 to the function in the qualified product, so the oracle is bound to the real
 compiled parent rather than inferred only from source or a synthetic checksum.
+
+### Current-parent attribution follow-up
+
+R102 reuses the delivered numerical modules. A reproduced6K delay closes to
+row readiness rather than the post-copy work; four paired kernel/HIP traces
+show the HC chain saving approximately14.7ms at each frontier. See the
+[phase partition and evidence limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-PHASE-ATTRIBUTION.md).
+The full unprofiled admission remains separate; this finding does not rewrite
+unprobed historical events or promote a default by subtracting their waits.
+Dense F16-compute projections still cost340.383ms in the first current2K
+control trace, including Q8-stored weights, and larger paths remain open.
+
+R103 then confirms the unprofiled production comparison with four samples per
+mode and no excluded outliers. HC is admitted for gfx1151 ordinary-AR prefill;
+R104 proves the automatic launch path on the final product. MTP retains native
+selection and GDN8 remains OFF. The [complete admission record](validation/q2-hc-prefill-promotion-2026-10-20.json)
+retains the noisy4K distribution and every earlier rejected/mixed experiment.
+Larger Q8/F16 projections, HC/GDN ownership, row readiness and AR decode remain
+open; the owner performance objective is not complete.

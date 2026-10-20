@@ -1,6 +1,42 @@
 # DS4 / synapse-lie coordination
 
 
+## October20 — HC confirmation R103 and promoted-default R104 fully released
+
+R103 plan `76fa04124a600509b0b49784752ec3d5f32682dc824746e255fcfaf35975131f`
+completes11walks/44jobs, independent/local review and107verified hashes.
+Strong `453f2541e52ef552aa1acba5f02cbefc844664762839bc8e0036c295180018b3`;
+release `202d73d661c592f3a4ddaa4f3e92cd348a8df4d2836bee244a0496ba2932b55b`.
+R104 plan `e858f4b371b419196b68f92e18ee56d9feae084f86c0ceb2069e40a4dd760f61`
+completes2unprofiled final-product walks and1separate launch trace, frozen/local
+review and40verified hashes. Strong
+`463930c8846df9b20dcdbfab851826504e069a77d8c4b47f594c0626364f8f78`;
+release `92e666a9123cb001db65735dba824e23bb0ab58f039341ad5528b2db5665d18e`.
+Both external keepers verify two empty owned PID/group scans, empty KFD,
+unchanged model metadata and exact release registry tails. No owned workload,
+FD, waiter, reservation or future grant remains. Standing owner original-FD
+and GLM-off exceptions applied, without a held-five-FD claim. Fresh live guards,
+bounded owned retirement and independent release checks remained mandatory.
+No model mutation, remote build/install/tuning, Harbor patch or foreign cleanup.
+
+## October20 — HC attribution R102 released; confirmation R103 admitted
+
+R102 plan `baffd76ac13d610ad90947bd324cc6caa552429106241e22d80abcd05d97f017`
+completes six diagnostic walks/24jobs, independent review and74verified hashes.
+Strong `b895c171b752b6f68531abfda5a434f66d080bb59fc07bac6fe80c55484e295a`;
+release `fcb655a4215c5216a75998b83bdcecf6c9b973d49e871ae5df386d3445ee3529`.
+External owned scans/KFD/model-stat/registry checks pass. The numerical modules,
+model, benchmark and host settings remain unchanged.
+
+After a fresh live check, R103 plan
+`76fa04124a600509b0b49784752ec3d5f32682dc824746e255fcfaf35975131f`
+is admitted for eleven production-binary walks: saved reference, two warm
+conditioning arms, then ABBA/BAAB four samples per mode. PP2048/TG128/C1,
+physical2/4/6/8K, capacity262273/YaRN2/cache0 and exact temporary checkpoints.
+Whole5400s,420s per walk, CPU100C. The same owner FD/GLM-off waivers apply with
+live registry/KFD/model/memory/thermal guards and automatic owned closure.
+No completion or future grant is inferred from admission.
+
 ## October20 — fixed-path experiments closed; native-default R101 released
 
 `lie-q2-native-default-20261020-r101` completes the final unprofiled8K AR sanity
