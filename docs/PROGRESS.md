@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October22 — decode attribution corrected through128K; sustained history audited
+
+CPU-only analysis verifies all2048 AR steps in four retained R102 TG128 traces,
+including2016 established graph replays, against exact original collection
+hashes and per-layer dispatch counts. At2K replay numerical kernels average
+33.018ms, internal gaps3.333ms; Q8 dense/vocabulary16.912ms and HC6.703ms are
+the largest families. Across established replay,99.824%of summed internal gaps
+share one graph-launch correlation. This does not support charging every gap
+to repeated core callbacks. Only3 of2,967,552 positive gaps exceed50us; all stay.
+
+The old embedding-delimited windows include165.5–169.1ms after the final
+vocabulary result at nonfinal points. The new partition retains this runtime
+setup separately and exactly reconciles every original interval and kernel sum.
+No benchmark timer, raw data or frozen reviewer is changed. Historical R102
+predates selected Q8 K-cooperative decode and is not current-product proof.
+
+Both R207 traces reuse the current full numerical module through128K. Their
+128 observed single steps reconcile independently: attention/indexer grows
+from about1.123ms at2K to2.532ms at128K, while Q8/HC remain about17/7ms.
+These TG1 observations do not qualify sustained TG128. The first extraction
+rejected an assumed vocabulary matcher; exit1 and source are retained before
+matching the actual planar symbol. Seven historical malformed-event controls
+reject. Analysis/export CPU peak94.25C; no new GPU/model work or default change. All16
+proposal families remain open. [Tables, evidence and next discriminators](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#5-decode-historical-sustained-replay-and-current-depth-costs-are-separate).
+
 ## October22 — deeper readiness audit: read concurrency and cache-address bias
 
 Offline analysis rechecks all32 hash-bound R209 syscall frames and64 exact C17

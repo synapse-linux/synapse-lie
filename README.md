@@ -17,7 +17,11 @@ no throughput gain or I/O-policy change is inferred. A [bounded cache-first cand
 has passed CPU contracts and shared-client binding; its full128K model comparison
 is running, with production selection still OFF. A [deeper retained-evidence audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md)
 separates GPU cost, concurrent read stalls and a cache-retention hypothesis;
-address simulations are explicitly separate from performance evidence.
+address simulations are explicitly separate from performance evidence. It also
+reconciles2048 historical AR steps and128 current-module steps through128K:
+Q8/HC dominate numerical decode, and99.824%of historical replay gaps fall inside
+one HIP Graph launch. Initialization and after-token setup remain separate from
+sustained replay; neither thread reduction nor a current speedup is inferred.
 [Complete128K result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL-128K.md).
 
 The ordinary2048-row gfx1151 prefill path also reuses the deferred MoE

@@ -1046,3 +1046,15 @@ Resolve device/filesystem/decompression service and price retention policy in
 existing R02/PLE scope. Keep large GPU families and growing long-context
 attention/indexer as distinct P01/P02/P05/P07 priorities; no new family or
 hardware ceiling is claimed. [Complete analysis and all per-depth data](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md).
+
+The same audit now checks2048 historical TG128 AR steps plus128 current-module
+TG1 steps through128K. Established historical replay is dominated by Q8
+dense/vocabulary16.912ms and HC6.703ms at2K;99.824%of internal gap time is
+between nodes sharing one graph launch. Repeated per-kernel C callbacks are
+therefore not a supported explanation for that trace structure. After-token
+runtime buffers remain accounted separately, not attributed to model math.
+The current module confirms Q8/HC dominance and attention growth1.123->2.532ms
+from2K to128K, but TG1 cannot qualify sustained replay. Refine existing
+P01/P05/P07 and R02 priorities; do not add another proposal family, relabel
+historical negatives as universal vetoes, or claim a DRAM ceiling. All16open
+families and separate current-composition/task-quality gates remain.

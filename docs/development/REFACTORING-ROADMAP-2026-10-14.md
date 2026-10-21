@@ -426,6 +426,19 @@ are unchanged.
       hit opportunity on this input. Real parallel/AR cache behavior remains
       separate. Reused R207 prefill partitions close including the64K overlap;
       all16proposal families remain open. [Audit](validation/qwen-row-readiness-deep-audit-2026-10-22.json).
+    - [x] Retained AR audit verifies2048 historical TG128 steps, including2016
+      established graph replays. Numerical steps, inter-step work and following
+      runtime setup exactly reproduce the old inclusive trace windows. Q8/HC
+      dominate historical replay;99.824%of internal gap time shares one graph
+      launch correlation. Historical module predates current Q8 selection;
+      no current steady-state or CPU-callback speed claim. Seven malformed-event
+      controls reject. [Audit](validation/qwen-historical-ar-replay-2026-10-22.json).
+    - [x] Current-module AR depth audit reconciles both R207 traces and all128
+      single steps through128K. Separate after-vocabulary buffer work from
+      numerical decode; attention grows1.123->2.532ms at selected endpoints,
+      while Q8/HC remain dominant. Initial vocabulary-matcher failure retained;
+      no model rerun, sustained-AR qualification or proposal-family closure.
+      [Audit](validation/qwen-ar-depth-audit-2026-10-22.json).
     - [x] R210 implements one bounded BF16/160 cache-first diagnostic after R209:
       harvest existing hits before sorted misses; unchanged capacity/values and
       shared bench/server caller. Six focused CPU checks and six sanitizer checks
