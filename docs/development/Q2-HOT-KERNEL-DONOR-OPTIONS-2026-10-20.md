@@ -511,7 +511,7 @@ admission are the parent; their existence must not be counted as new work.
 | P05 HC projection/writeback and remaining normalized consumers | Remove a remaining `block_out` or injection materialization with an ownership-compatible producer/consumer design | Adjacent norm-to-next-injection is already selected after R103/R104; it does not implement projection/writeback. Preserve observability/steering fallbacks, original rounding/reduction, norm traffic and last readers. Deferred-Q8 norm is a distinct arithmetic/consumer contract, not a safe shortcut. |
 | P06 GDN state/operand delivery | A different value/head partition or transposed operand/live-range design preserving the F32 recurrence | Window8 and full-head F16-output fusion are completed neutral/negative experiments. State residency already exists. New work must preserve every state element, continuation and rollback, with complete-chain timing. |
 | P07 attention/indexer at long context | Cost-aware query ordering, helper/compute partition, LDS-bank delivery, and reuse of compact masks/keys only across actually identical consumers | Existing residual WMMA, tails/splits and mask-window compaction are retained. Several wave/BLAS/layout variants already ran. Measure preparation plus selected attention; retain exact mask, ranking/ties and empty-split behavior. Short2K attribution cannot rank deep-context work. |
-| Native Q8 decode K cooperation | Cooperating waves along K with explicit reduction/ownership; specialize actual Q8_0 × Q8_1 shapes | Different from already-failed independent output-row waves and fixed-K propagation. Full-array asymmetric-scale/tail gates and changed reduction assessment precede AR timing. Prefill remains independently selected. |
+| Native Q8 decode K cooperation | R161/R162 implement and qualify two-wave original-product transport at K2560/M16384-or13312; actual shared-executor integration and model admission remain open | Exact original FMA/reduction order, complete latency-1.954%/-2.194%,12/12favorable pairs each. Propagate real ordinary non-MTP semantics into both stacked-input callers, trace actual launch/exclusions, then matched AR timing. This is distinct from failed independent output-row waves; prefill remains native. |
 | Small F32 norm/activation/cast consumers | Fuse a genuinely remaining compatible pass | Existing norm/fusion paths are the baseline. Preserve rounding/observable outputs and measure the full operator; small reproducible gains count. No benefit is inferred from fewer launches. |
 | Scalar SSM planar Q8 and encoded PLE cache selection | Current-parent requalification and narrow phase/context policy for retained positives | Historical scalar component has a different current body; R74 cache64K has a positive6K cell but loses other contexts. Neither is a current global default. This PLE cache is separate from automatic KV RAM retention. |
 | R01 ready-row variant selection and multi-session one-row collapse | Complete the phase/row-descriptor connection where `ForwardBatch` becomes one row, then bind only qualified native variants | Core scheduling already exists. Preserve session IDs, cancellation and replay; do not make C1 wait for peers. Measure C1 latency and C2–C8 useful-token throughput separately. |
@@ -654,3 +654,23 @@ larger-stage alternative, Q2-down/IQ2 decoded delivery and HC projection remain
 open. The chosen64KiB design budget does not establish a hardware limit.
 Selected R153 and MTP pause are unchanged.
 [Evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-FEATURE-REUSE.md).
+
+### Two-wave original Q8 product transport — R161/R162
+
+The current paired-IQ2 body already reuses decoded A fragments across its live
+token tiles; that baseline mechanism must not be counted as a new P02 proposal.
+Broader cross-CTA reuse still needs a distinct lifetime/traffic design.
+R161/R162 instead implement the open decode K-cooperation axis: producer waves
+split individual original products, then wave zero preserves each original
+ten-step FMA chain and32lane butterfly. No partial-sum reassociation or new
+encoding. Both exact reached shapes improve complete operator latency by
+1.954%/2.194%,12/12pairs each; full arrays/FP64/graph/refusal checks,20hashes,
+independent full CPU replay and external retirement pass.
+
+Retain this small positive. No actual model selector is added yet: the current
+ordinary_decode argument reaches the output head but not the stacked-input
+Dense calls. Session semantics must reach both LinearAttention and Attention;
+otherwise an apparently connected candidate remains unused. Actual launch,
+prefill/MTP exclusion, shared-core binding and canonical AR PP2048/TG128 guards
+are next, before automatic admission. No model tok/s gain is claimed.
+[Evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-COOPERATIVE.md).

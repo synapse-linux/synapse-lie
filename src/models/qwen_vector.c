@@ -112,3 +112,12 @@ bool lie_qwen_vector_register_rows_plan_make(const lie_qwen_dense_request *r,
     p.grid_x=r->m/output_rows;p.threads=32;
     *out=p;return true;
 }
+
+bool lie_qwen_vector_k_cooperative_plan_make(const lie_qwen_dense_request *r,
+    lie_qwen_vector_plan *out) {
+    lie_qwen_vector_plan p;
+    if(!out||!ar_q8_input(r)||
+       !lie_qwen_vector_native_plan_make(r->rows,r->m,r->k,false,&p))return false;
+    p.route=LIE_QWEN_VECTOR_K_COOPERATIVE;p.specialization=2;p.threads=64;
+    *out=p;return true;
+}

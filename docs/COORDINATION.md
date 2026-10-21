@@ -1,5 +1,38 @@
 # DS4 / synapse-lie coordination
 
+## October21 — Q8 component R162 released and independently replayed
+
+Plan `5f66473ab86fc1bfdbb49630c7d8ab2a4c04823b57c55657bbbcd58f1a281834`
+completes fixture/review/launcher exit0. All20artifact hashes and complete
+independent CPU replay match. Both shapes improve complete component latency,
+1.954%/2.194%,12/12pairs each; no normal model admission is inferred.
+Strong `75e09dc38b0c824a29f97207a1ebf083708a1831cc9c090856131041f18989d0`;
+release `c3bb691c8fc1fafcf44438b8f621bb0157edc2fb5dbad14e164f1f29039153c3`.
+Two external owned PID/start/group scans,KFD,model metadata and registry tail
+checks pass. The original-five-FD/GLM-off waivers apply without a held/released
+FD claim. No owned GPU job,waiter,reservation or future grant remains. No model
+inference/hash/change,remote build/install/tuning or foreign cleanup. A later
+actual-model qualification requires a fresh frozen window and live admission.
+
+## October21 — Q8 K-cooperative component R162 frozen, not admission
+
+Plan `5f66473ab86fc1bfdbb49630c7d8ab2a4c04823b57c55657bbbcd58f1a281834`
+binds one synthetic original-Q8_0/Q8_1 comparison at reached M16384/13312,K2560,
+one AR input row. Two producer waves distribute original K8 products, then
+wave zero retains the original ten FMA updates per lane and32lane butterfly.
+No partial floating-point sum reassociation. Costs:64threads,2560B LDS and one
+CTA barrier. All95native GPU bodies remain identical; no model selector.
+Thirteen full-output cases,three changed-input graph replays,two shapes,
+three distinct timing banks/shape,2warmup+12balanced measured pairs/shape and
+all168complete timed outputs remain gated. Required output starts as NaN;
+finite stores,guard/tail/encoded operands and FP64 witnesses are checked.
+Fixture900s,whole2400s,CPU100C. Live registry/KFD/boot/modelstat/memory/thermal
+checks bind the exact R160 verified release before stage; owned strong closure,
+release,external scans and full-array CPU replay remain required. Standing
+original-FD/GLM-off waivers apply without a held-FD claim. No model inference,
+model hash/change,remote build/install/tuning/foreign cleanup or future grant.
+MTP optimization stays paused. This record is not GPU admission.
+
 ## October21 — R160 released; both feature-reuse images remain excluded
 
 R160 plan `965cc0874f56d96f3db063afdb4062673d90b9245130cecb7f939398f704e4b6`

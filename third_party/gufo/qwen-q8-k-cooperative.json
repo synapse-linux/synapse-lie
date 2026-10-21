@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo; ggml Q8_0/Q8_1 scalar dot contract",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_parent_commit": "57981ac49",
+  "adaptation": "First-party two-wave original-product transport along K. Native ten ordered FMA updates and32lane butterfly retained; no partial sum reassociation, altered encoding or requantization. Parent copyright/license preserved.",
+  "candidate_file": "kernels/hip/qwen_flash/vector.hip",
+  "candidate_function": "mul_mat_vec_q8_k_cooperative",
+  "actual_runtime_caller": "tools/qualification/q8-fixed-k-gpu.cpp via tools/qualification/q8_k_cooperative/CMakeLists.txt only",
+  "compiled_gate": "LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=1",
+  "default_enabled": false,
+  "model_selector": false,
+  "qualification": "docs/development/validation/qwen-q8-k-cooperative-2026-10-21.json",
+  "normal_original_device_functions_identical": 95,
+  "normal_original_host_function_bodies_identical": 124,
+  "phase": "ordinary AR singleton decode K2560/M16384-or13312",
+  "latency_delta_percent": {
+    "16384": -1.9544874281314795,
+    "13312": -2.194143633066492
+  }
+}

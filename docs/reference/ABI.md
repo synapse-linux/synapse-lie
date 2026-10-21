@@ -4404,3 +4404,22 @@ The unfenced experiment binds a separately retained immutable source/object
 image. Both pass exact arrays/graphs but regress latency and remain excluded.
 Ordinary builds preserve22GPU/9public host functions byte for byte.
 [Qualification](../development/validation/qwen-ssm-feature-reuse-2026-10-21.json).
+
+## Diagnostic original-product Q8 K cooperation (October21)
+
+`lie_qwen_vector_k_cooperative_plan_make` is an additive pure C17 descriptor
+for original Q8_0 singleton non-prefill K2560/M16384-or13312. It appends a route
+without changing existing values/layout; invalid inputs leave output intact.
+One CTA remains one output row,64threads,grid_y1,input_stride80. The only HIP
+entry `lie_hip_qwen_q8_vector_k_cooperative` is compiled under
+`LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=1`. It borrows original Q8_0/Q8_1 spans
+and stream, validates pointers/alignment, enqueues once and propagates actual
+HIP error. No allocation,host drain or fallback after enqueue. Two wave
+producers publish individual products/scales; the original lane FMA sequence
+and32lane reduction remain exact. No model selector is added yet.
+
+Full component qualification is positive on both real shapes. Actual session
+semantic propagation,model launch/exclusion and canonical AR timing remain
+open. Ordinary objects preserve95device/124host bodies,excluding the diagnostic
+entry. No wire/cache/state/metrics/request layout change or MTP optimization.
+[Qualification](../development/validation/qwen-q8-k-cooperative-2026-10-21.json).

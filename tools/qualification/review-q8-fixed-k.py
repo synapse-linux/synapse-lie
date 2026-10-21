@@ -27,12 +27,27 @@ def witness(w,x,a,m):
   assert math.isfinite(error) and error<=absolute*1e-5+1e-9,'FP64 witness'
  return maximum
 
+def timing_check(logs,cooperative=False):
+ field='k_cooperative_ms' if cooperative else 'fixed_k_ms'
+ timing={}
+ for m in [16384,13312]:
+  rows=[v for v in logs if 'timing_round' in v and v['m']==m];assert len(rows)==14
+  for i,v in enumerate(rows):
+   assert v['timing_round']==i and v['warmup']==(i<2) and v['first']==i%2 and v['calls']==96
+   assert all(math.isfinite(v[k]) and v[k]>0 for k in ['parent_ms',field])
+  measured=rows[2:];parent=sum(v['parent_ms'] for v in measured)/(12*96);fixed=sum(v[field] for v in measured)/(12*96)
+  timing[str(m)]={'pairs':rows,'parent_ms_per_call':parent,field+'_per_call':fixed,'latency_delta_percent':(fixed/parent-1)*100,'improving_pairs':sum(v[field]<v['parent_ms'] for v in measured),'measured_pairs':12,'model_throughput_claim':False}
+ return timing
+
 def check(root,expected_sha):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- p=json.loads(raw);assert p['schema']=='synapse-lie.q8-fixed-k-component.v1'
+ p=json.loads(raw);assert p['schema'] in ('synapse-lie.q8-fixed-k-component.v1','synapse-lie.q8-k-cooperative-component.v1')
+ cooperative=p['schema']=='synapse-lie.q8-k-cooperative-component.v1'
  logs=[json.loads(v) for v in (root/'fixture.jsonl').read_text().splitlines()]
  assert logs[-1]==dict(complete=True,cases=13,records=103,graph_replays=3,refusals=16,timed_complete_arrays=168,closed=True,archive_closed=True,performance_assessed=True)
  assert len([v for v in logs if 'case' in v])==13
+ if cooperative:
+  assert [v for v in logs if 'dispatch_graph' in v]==[dict(dispatch_graph=True,kernel_nodes=2,block32=1,block64=1,distinct_functions=2,grid_x=16384)]
  refs={};normal=0;timed=0;rejections=0;fp64=0;maxerror=0;compared=0
  def take(f,n):
   v=f.read(n);assert len(v)==n,'Short archive';return v
@@ -62,12 +77,5 @@ def check(root,expected_sha):
     else:normal+=1
   assert not f.read(1),'Unexpected trailing archive'
  assert normal==13 and len(refs)==6 and timed==168 and rejections==19 and fp64==76
- timing={}
- for m in [16384,13312]:
-  rows=[v for v in logs if 'timing_round' in v and v['m']==m];assert len(rows)==14
-  for i,v in enumerate(rows):
-   assert v['timing_round']==i and v['warmup']==(i<2) and v['first']==i%2 and v['calls']==96
-   assert all(math.isfinite(v[k]) and v[k]>0 for k in ['parent_ms','fixed_k_ms'])
-  measured=rows[2:];parent=sum(v['parent_ms'] for v in measured)/(12*96);fixed=sum(v['fixed_k_ms'] for v in measured)/(12*96)
-  timing[str(m)]={'pairs':rows,'parent_ms_per_call':parent,'fixed_k_ms_per_call':fixed,'latency_delta_percent':(fixed/parent-1)*100,'improving_pairs':sum(v['fixed_k_ms']<v['parent_ms'] for v in measured),'measured_pairs':12,'model_throughput_claim':False}
+ timing=timing_check(logs,cooperative)
  return {'passed':True,'exact_bits':True,'full_array_pairs':103,'encoded_operand_cases':19,'negative_controls':rejections,'fp64_witnesses':fp64,'fp64_max_abs':maxerror,'timed_complete_arrays':timed,'compared_parent_bytes':compared,'guards':True,'timing':timing,'model_inference':False,'quality_assessed':False}

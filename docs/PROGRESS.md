@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — exact two-wave Q8 K delivery has a positive component result
+
+R161/R162 implement a distinct ordinary-decode mechanism: two producer waves
+share original K8 products, transporting individual rounded products/scales
+through2560B LDS. Wave zero retains the original ten FMA updates per lane and
+32lane butterfly. No altered reduction, encoding or requantization. Both real
+stacked-input shapes improve complete latency: M16384/K2560 0.198962->0.195073ms
+(-1.954%); M13312/K2560 0.163676->0.160085ms(-2.194%),12/12favorable pairs each.
+The current R154 diagnostic attributes7.049/1.916ms to their36/12native calls.
+This is not a model tok/s gain. Retain the small positive for actual admission.
+
+All103archived output pairs,168timed complete arrays,76FP64 witnesses,three
+changed-input graph replays and16invalid bindings pass. Required output begins
+NaN and must be finite.20hashes, identical complete CPU replay and independent
+external closure pass. Normal/sanitizer C17 checks pass; the initial sandbox
+LeakSanitizer ptrace failure is retained, then resolved by running outside that
+restriction without disabling leak checks. Ordinary compilation preserves all
+95device and124host function bodies; no model selector/default changes yet.
+
+Actual integration remains open: ordinary_decode currently reaches vocabulary
+selection but not stacked-input Dense calls. Carry explicit non-MTP session
+semantics through LinearAttention and Attention before launch/exclusion traces
+and canonical PP2048/TG128 AR8K comparison. R153 remains selected; MTP work is
+paused. No owned GPU job or future grant remains.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-COOPERATIVE.md).
+[Portable receipt](development/validation/qwen-q8-k-cooperative-2026-10-21.json).
+
 ## October21 — useful-feature SSM reuse measured and excluded
 
 R157–R160 implement and qualify a distinct P01 useful-output reuse design:

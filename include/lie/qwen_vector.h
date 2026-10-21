@@ -26,7 +26,8 @@ typedef enum {LIE_QWEN_VECTOR_SINGLE,LIE_QWEN_VECTOR_BATCH,
     LIE_QWEN_VECTOR_MATRIX,LIE_QWEN_VECTOR_HC,LIE_QWEN_VECTOR_HC_GROUPED,
     LIE_QWEN_VECTOR_MATRIX_GROUPED,LIE_QWEN_VECTOR_SCATTER,
     LIE_QWEN_VECTOR_AHEAD,LIE_QWEN_VECTOR_ROW_WAVES,LIE_QWEN_VECTOR_LOOKAHEAD,
-    LIE_QWEN_VECTOR_SHARED_INPUT,LIE_QWEN_VECTOR_REGISTER_ROWS} lie_qwen_vector_route;
+    LIE_QWEN_VECTOR_SHARED_INPUT,LIE_QWEN_VECTOR_REGISTER_ROWS,
+    LIE_QWEN_VECTOR_K_COOPERATIVE} lie_qwen_vector_route;
 typedef struct {
     lie_qwen_vector_route route;
     uint32_t specialization,grid_x,grid_y,threads,input_stride;
@@ -60,6 +61,10 @@ bool lie_qwen_vector_shared_input_plan_make(const lie_qwen_dense_request *,
  * envelope and per-row reduction, raw input reused in registers, no LDS. */
 bool lie_qwen_vector_register_rows_plan_make(const lie_qwen_dense_request *,
     uint32_t output_rows,lie_qwen_vector_plan *);
+/* Diagnostic two-wave product transport along K. Wave zero retains the
+ * original ten FMA updates per lane and32-lane reduction. AR K2560 only. */
+bool lie_qwen_vector_k_cooperative_plan_make(const lie_qwen_dense_request *,
+    lie_qwen_vector_plan *);
 #ifdef __cplusplus
 }
 #endif

@@ -46,6 +46,15 @@ static uint64_t oracle(const std::vector<Weight>&w,const std::vector<Input>&x,co
 
 static void bytes(gzFile f,const void*p,size_t n){require(gzwrite(f,p,unsigned(n))==int(n),"Archive write failed");}
 static constexpr unsigned G=16,K=2560,MaxM=16384,Stride=80;
+#if defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
+static constexpr auto CandidateQ8=lie_hip_qwen_q8_vector_k_cooperative;
+static constexpr bool kCooperative=true;
+static constexpr const char *kCandidateTiming="k_cooperative_ms";
+#else
+static constexpr auto CandidateQ8=lie_hip_qwen_q8_vector_fixed_k;
+static constexpr bool kCooperative=false;
+static constexpr const char *kCandidateTiming="fixed_k_ms";
+#endif
 static void record(gzFile f,uint64_t id,unsigned m,unsigned kind,unsigned ref,
                    const std::vector<Weight>&w,const std::vector<Input>&x,
                    const std::vector<float>&a,const std::vector<float>&b) {
@@ -55,7 +64,8 @@ static void record(gzFile f,uint64_t id,unsigned m,unsigned kind,unsigned ref,
  bytes(f,a.data(),a.size()*sizeof(float));bytes(f,b.data(),b.size()*sizeof(float));
 }
 int main(int argc,char**argv){
- if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-ar-fixed-k\",\"performance_assessed\":false}");return 0;}
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){
+  std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"performance_assessed\":false}\n",kCooperative?"q8-ar-k-cooperative":"q8-ar-fixed-k");return 0;}
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
  int fd=open(argv[2],O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)return 2;
  gzFile archive=gzdopen(fd,"wb1");if(!archive){close(fd);return 2;}
@@ -68,6 +78,10 @@ int main(int argc,char**argv){
   auto*a=own.take<float>(MaxM+2*G);auto*b=own.take<float>(MaxM+2*G);
   std::vector<Weight>hw;std::vector<Input>hx;std::vector<float>blank(MaxM+2*G,-83.125f);
   auto prepare=[&](unsigned pattern,unsigned m,unsigned salt=0){
+   if constexpr(kCooperative){
+    std::fill(blank.begin(),blank.end(),-83.125f);
+    std::fill(blank.begin()+G,blank.begin()+G+m,std::bit_cast<float>(0x7fc0a5a5u));
+   }
    hw.resize(size_t(m)*Stride+2*G);hx.resize(Stride+2*G);uint32_t seed=0x2812c7a5u+pattern+salt*317;
    for(auto&v:hw){auto q=rng(seed);v.d=uint16_t(((8+q%9)<<10)|(q&1023)|((q&1)?0x8000:0));
     if(pattern==3)v.d=uint16_t(1+q%1023);if(pattern==4)v.d=0;
@@ -79,7 +93,7 @@ int main(int argc,char**argv){
   };
   auto run=[&](const Weight*ww,const Input*xx,float*yy,unsigned m,bool fixed){
    lie_qwen_dense_request r{LIE_GGUF_Q8_0,K,m,1,false,0};
-   int status=fixed?lie_hip_qwen_q8_vector_fixed_k(ww,xx,yy,&r,own.stream):
+   int status=fixed?CandidateQ8(ww,xx,yy,&r,own.stream):
      lie_hip_qwen_q8_vector_lookahead(ww,xx,yy,&r,10,own.stream);
    require(status==0,"Q8 binding refused");
   };
@@ -99,13 +113,27 @@ int main(int argc,char**argv){
   prepare(0,MaxM);
   hipGraph_t graph=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));launch(MaxM);
   check(hipStreamEndCapture(own.stream,&graph));own.graphs.push_back(graph);hipGraphExec_t exec=nullptr;
+  if constexpr(kCooperative){
+   size_t count=0;check(hipGraphGetNodes(graph,nullptr,&count));require(count==2,"Expected exactly two graph nodes");
+   std::vector<hipGraphNode_t> nodes(count);check(hipGraphGetNodes(graph,nodes.data(),&count));
+   unsigned parent=0,candidate=0;void* functions[2]{};
+   for(size_t i=0;i<count;++i){
+    hipGraphNodeType type{};check(hipGraphNodeGetType(nodes[i],&type));require(type==hipGraphNodeTypeKernel,"Unexpected non-kernel graph node");
+    hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(nodes[i],&p));
+    require(p.gridDim.x==MaxM&&p.gridDim.y==1&&p.gridDim.z==1&&p.blockDim.y==1&&p.blockDim.z==1,"Unexpected K-cooperation graph grid");
+    if(p.blockDim.x==32)++parent;else if(p.blockDim.x==64)++candidate;else require(false,"Unexpected K-cooperation block size");
+    functions[i]=p.func;
+   }
+   require(parent==1&&candidate==1&&functions[0]!=functions[1],"K-cooperation graph selected wrong function");
+   std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":2,\"block32\":1,\"block64\":1,\"distinct_functions\":2,\"grid_x\":16384}");
+  }
   check(hipGraphInstantiate(&exec,graph,nullptr,nullptr,0));own.execs.push_back(exec);
   for(unsigned replay=0;replay<3;++replay){
    for(auto&v:hx){for(auto&q:v.q)q=int8_t(int(q)*3+int(replay)+7);v.ds[0]=uint16_t(0x3000+replay*32);}put(x,hx);
    put(a,blank);put(b,blank);check(hipGraphLaunch(exec,own.stream));check(hipStreamSynchronize(own.stream));verify(MaxM,true);++graphs;
   }
   lie_qwen_dense_request request{LIE_GGUF_Q8_0,K,MaxM,1,false,0};
-  auto refused=[&](const void*wp,const void*xp,float*yp,const lie_qwen_dense_request*r){require(lie_hip_qwen_q8_vector_fixed_k(wp,xp,yp,r,own.stream)==-1,"Invalid candidate admitted");++refusals;};
+  auto refused=[&](const void*wp,const void*xp,float*yp,const lie_qwen_dense_request*r){require(CandidateQ8(wp,xp,yp,r,own.stream)==-1,"Invalid candidate admitted");++refusals;};
   put(b,blank);
   refused(nullptr,x+G,b+G,&request);refused(w+G,nullptr,b+G,&request);refused(w+G,x+G,nullptr,&request);refused(w+G,x+G,b+G,nullptr);
   refused(reinterpret_cast<char*>(w+G)+1,x+G,b+G,&request);refused(w+G,reinterpret_cast<char*>(x+G)+2,b+G,&request);refused(w+G,x+G,reinterpret_cast<float*>(reinterpret_cast<char*>(b+G)+1),&request);
@@ -149,7 +177,7 @@ int main(int argc,char**argv){
      require(!diff(reference[bank],av)&&!diff(reference[bank],bv),"Timed complete array mismatch");
      record(archive,records++,m,2,refids[bank],{}, {},av,bv);timed+=2;
     }
-    std::printf("{\"timing_round\":%u,\"m\":%u,\"warmup\":%s,\"first\":%u,\"calls\":96,\"parent_ms\":%.9g,\"fixed_k_ms\":%.9g}\n",round,m,round<2?"true":"false",round%2,ms[0],ms[1]);
+    std::printf("{\"timing_round\":%u,\"m\":%u,\"warmup\":%s,\"first\":%u,\"calls\":96,\"parent_ms\":%.9g,\"%s\":%.9g}\n",round,m,round<2?"true":"false",round%2,ms[0],kCandidateTiming,ms[1]);
    }
    for(unsigned bank=0;bank<3;++bank)require(unchanged(bw[bank],sw[bank])&&unchanged(bx[bank],sx[bank]),"Timing operand mutated");
   }

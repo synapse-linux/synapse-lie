@@ -137,6 +137,17 @@ are unchanged.
   No unchanged-product model rerun, MTP resumption or broader phase closure.
   [Result](validation/qwen-ssm-input-late-2026-10-21.json).
   [Feature-reuse result](validation/qwen-ssm-feature-reuse-2026-10-21.json).
+  R161/R162 add distinct two-wave Q8 K-product delivery while preserving every
+  original lane FMA and reduction order. Both reached shapes are exact;
+  complete latency-1.954%/-2.194%,12/12favorable pairs each.20hashes/full CPU
+  replay/external closure pass. This positive is retained for actual integration.
+  - [x] Q8 K-cooperative component, exact arrays/graphs and complete timing.
+  - [ ] Carry ordinary non-MTP session semantics into stacked-input Dense
+    callers in both LinearAttention and Attention; current head-only flag is
+    insufficient. Trace actual launch/exclusions and run canonical AR8K guards.
+  - [ ] Automatic qualified model admission after those gates; no model tok/s
+    gain or production promotion is inferred from the component alone.
+  [Q8 component record](validation/qwen-q8-k-cooperative-2026-10-21.json).
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
   exhaustive scale/code packing and48timedarrays pass; complete operator

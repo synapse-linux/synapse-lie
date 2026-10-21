@@ -179,6 +179,54 @@ void mul_mat_vec_q8_fixed_k(const void* __restrict__ weights,
 }
 #endif
 
+#if defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
+// Distribute the original ten K groups between two waves, without reducing
+// partial floating-point sums. LDS transports each rounded product and scale
+// back to its original lane; wave zero performs the original ordered FMA chain.
+__launch_bounds__(64, 1) static __global__
+void mul_mat_vec_q8_k_cooperative(const block_q8_0* __restrict__ weights,
+    const block_q8_1* __restrict__ input,float* __restrict__ output) {
+  constexpr int steps=10,producers=2,local_steps=steps/producers;
+  constexpr int vdr=VDR_Q8_0_Q8_1_MMVQ;
+  static_assert(vdr==2 && QI8_0==8);
+  constexpr int blocks=2560/QK8_0,blocks_per_iter=vdr*32/QI8_0;
+  const int lane=threadIdx.x&31,wave=threadIdx.x>>5;
+  const int kqs=vdr*(lane%(QI8_0/vdr));
+  __shared__ float products[steps][32];
+  __shared__ float scales[steps][32];
+  int v[local_steps][vdr],u[local_steps][vdr];
+  half dw[local_steps],dx[local_steps];
+#pragma unroll
+  for(int j=0;j<local_steps;++j){
+    const int step=wave+j*producers;
+    const int kb=lane/(QI8_0/vdr)+step*blocks_per_iter;
+    const auto* w=weights+blockIdx.x*blocks+kb;
+    const auto* x=input+kb;
+#pragma unroll
+    for(int i=0;i<vdr;++i){v[j][i]=get_int_b2(w->qs,kqs+i);u[j][i]=get_int_b4(x->qs,kqs+i);}
+    dw[j]=w->d;dx[j]=__low2half(x->ds);
+  }
+#pragma unroll
+  for(int j=0;j<local_steps;++j){
+    int dot=0;
+#pragma unroll
+    for(int i=0;i<vdr;++i)dot=ggml_hip_dp4a(v[j][i],u[j][i],dot);
+    const int step=wave+j*producers;
+    products[step][lane]=Q8Materialize(__half2float(dw[j])*static_cast<float>(dot));
+    scales[step][lane]=__half2float(dx[j]);
+  }
+  __syncthreads();
+  if(wave==0){
+    float sum=0.0f;
+#pragma unroll
+    for(int step=0;step<steps;++step)
+      sum=Q8Materialize(__builtin_fmaf(products[step][lane],scales[step][lane],sum));
+    sum=native_q8::warp_reduce_sum<32>(sum);
+    if(lane==0)output[blockIdx.x]=sum;
+  }
+}
+#endif
+
 // Integer matrix products reuse each Q8 weight across up to 48 inputs.
 // Keep four separate K8 sums per wave: merging them into a K32 integer sum
 // would change the scalar kernel's rounded products, FMA chain and reduction.
@@ -584,6 +632,21 @@ extern "C" int lie_hip_qwen_q8_vector_lookahead(const void* weights,
   return q8_vector_enqueue<true>(weights,nullptr,input,output,request->m,
       request->rows,request->k,queue,p);
 }
+
+#if defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
+extern "C" int lie_hip_qwen_q8_vector_k_cooperative(const void* weights,
+    const void* input,float* output,const lie_qwen_dense_request* request,
+    void* queue) {
+  lie_qwen_vector_plan p{};
+  if(!weights||!input||!output||reinterpret_cast<uintptr_t>(weights)%2||
+     reinterpret_cast<uintptr_t>(input)%4||reinterpret_cast<uintptr_t>(output)%4||
+     !lie_qwen_vector_k_cooperative_plan_make(request,&p))return -1;
+  using namespace lie::qwen_hip::vector;
+  mul_mat_vec_q8_k_cooperative<<<p.grid_x,p.threads,0,static_cast<hipStream_t>(queue)>>>(
+      static_cast<const block_q8_0*>(weights),static_cast<const block_q8_1*>(input),output);
+  return hipGetLastError()==hipSuccess?0:-3;
+}
+#endif
 
 extern "C" int lie_hip_qwen_q8_vector_shared_input(const void* weights,
     const void* input,float* output,const lie_qwen_dense_request* request,
