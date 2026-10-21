@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — SSM clock cross-check implemented, target execution pending
+
+R186 completes the local instrument gate for R185. A separate one-wave integer
+recurrence runs at two bounded lengths. The fixture retains 16 complete guarded
+spans, 512 checksums, HIP event durations and host steady-clock envelopes. The
+CPU reviewer independently derives the recurrence by affine composition and
+compares six long-minus-short timing pairs. All samples, including warmups,
+are retained. The actual calibration body contains two hardware real-time reads
+around the serial loop; it uses no weights or model inference.
+
+Collection validity, timer-rate consistency and complete-operator marker
+perturbation have separate verdicts. Fixed admissibility bounds are 10% on
+each clock slope comparison, 5% on aggregate marker perturbation and 10% on
+each perturbation pair. These limits govern the instrument, not minimum gains
+for product promotion. Invalid evidence cannot select a performance variant.
+
+The original 22 GPU bodies, metadata and nine public host entries remain exact.
+The R185 SSM probe is also byte-identical. Nine reader/schema tests and two
+focused CTest cases, including ASan/UBSan/leak detection, pass; GPU-masked build
+peak CPU is 77.5 C. The new private plan schema is v2; older review modes remain
+covered. No device numerical result, calibrated clock result or speed gain is
+claimed. A fresh read-only SSH attempt still exits 255 before stage with
+`No route to host`. No new GPU window is frozen or admitted.
+[Preparation record](development/validation/qwen-ssm-clock-preparation-2026-10-21.json).
+
 ## October21 — dominant SSM stage diagnostic prepared locally
 
 R185 prepares an independent instrument for the native SSM projection, whose

@@ -85,8 +85,8 @@ def log_check(logs,group4,input_late=False,feature_reuse=False,stage=False):
 
 def check(root,expected_sha):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1','synapse-lie.ssm-feature-reuse-component.v1','synapse-lie.ssm-stages-component.v1') and p['cases']==['fixture']
- stage=p['schema']=='synapse-lie.ssm-stages-component.v1'
+ p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1','synapse-lie.ssm-feature-reuse-component.v1','synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2') and p['cases']==['fixture']
+ stage=p['schema'] in ('synapse-lie.ssm-stages-component.v1','synapse-lie.ssm-stages-component.v2')
  assert p['performance_assessed'] is (not stage)
  group4=p['schema']=='synapse-lie.ssm-group4-component.v1'
  assert p['array_encoding']=='interleaved-16k-v1'

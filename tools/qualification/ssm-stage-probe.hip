@@ -7,6 +7,26 @@
 
 namespace lie::qwen_hip::f16_projection {
 namespace {
+__launch_bounds__(32) __global__ void SsmClockScaleKernel(
+    uint64_t *__restrict__ samples,uint32_t iterations) {
+  uint32_t value=0x12345000u+threadIdx.x;
+  __builtin_amdgcn_sched_barrier(0);
+  const auto begin=static_cast<uint64_t>(wall_clock64());
+  asm volatile("" ::: "memory");
+  for(uint32_t i=0;i<iterations;++i) {
+    value=value*1664525u+1013904223u;
+    // Retain serial integer work; the CPU oracle uses affine composition
+    // instead of this loop. No volatile loads or device memory are in it.
+    asm volatile("" : "+v"(value));
+  }
+  __builtin_amdgcn_sched_barrier(0);
+  asm volatile("" : : "v"(value) : "memory");
+  const auto end=static_cast<uint64_t>(wall_clock64());
+  samples[threadIdx.x*3]=begin;
+  samples[threadIdx.x*3+1]=end;
+  samples[threadIdx.x*3+2]=value;
+}
+
 __device__ __forceinline__ void SsmStageMark(uint64_t *stamps,unsigned mark) {
   // Compiler anchors, not extra CTA barriers or device memory fences. The
   // samples delimit issued work; they do not drain outstanding memory stores.
@@ -42,6 +62,16 @@ __launch_bounds__(256) __global__ void DenseF16SsmStageProbeKernel(
 #undef LIE_QWEN_SSM_PLANAR
 }
 }
+}
+
+extern "C" bool lie_qualify_ssm_clock(uint64_t *samples,size_t sample_words,
+    uint32_t iterations,void *stream) {
+  if(!samples||reinterpret_cast<uintptr_t>(samples)%alignof(uint64_t)||
+     sample_words<96||(iterations!=65536&&iterations!=1048576))return false;
+  using namespace lie::qwen_hip::f16_projection;
+  hipLaunchKernelGGL(SsmClockScaleKernel,dim3(1),dim3(32),0,
+      static_cast<hipStream_t>(stream),samples,iterations);
+  return hipGetLastError()==hipSuccess;
 }
 
 extern "C" bool lie_qualify_ssm_stages(const void *w,const void *input,

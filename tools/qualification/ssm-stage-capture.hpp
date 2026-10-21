@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Private fixture helper. Included after the common full-array fixture helpers.
-// The owner allocates/retains the device span; this class owns only its two files.
+// The owner allocates/retains the device span; this class owns only its files.
 struct SsmStageCapture {
   static constexpr std::size_t guard=16;
-  FILE *raw=nullptr,*meta=nullptr;
+  FILE *raw=nullptr,*meta=nullptr,*clock=nullptr;
   uint64_t *buffer=nullptr;
   std::size_t words=0;
   hipStream_t stream=nullptr;
@@ -19,6 +19,19 @@ struct SsmStageCapture {
     require(std::fprintf(meta,"{\"schema\":\"lie.ssm-stage-samples.v1\",\"wall_clock_khz\":%d,\"capacity_words\":%zu,\"guard_words\":16,\"marks_per_wave\":3,\"timer\":\"wall_clock64\",\"store_completion_sampled\":false}\n",rate,words)>0,
             "Cannot write timer identity");
     require(std::fflush(meta)==0,"Cannot flush timer identity");
+    clock=std::fopen((std::string(archive)+".clock.jsonl").c_str(),"wx");
+    require(clock!=nullptr,"Cannot create clock cross-check file");
+  }
+  void retain_clock(unsigned round,unsigned position,unsigned iterations,
+                    double event_ms,uint64_t host_ns,const std::vector<uint64_t>&data) {
+    require(data.size()==128,"Incomplete clock span");
+    require(std::fprintf(clock,"{\"round\":%u,\"position\":%u,\"iterations\":%u,\"warmup\":%s,\"event_ms\":%.9g,\"host_ns\":%llu,\"values\":[",
+      round,position,iterations,round<2?"true":"false",event_ms,
+      static_cast<unsigned long long>(host_ns))>0,"Cannot write clock identity");
+    for(std::size_t i=0;i<data.size();++i)
+      require(std::fprintf(clock,"%s%llu",i?",":"",static_cast<unsigned long long>(data[i]))>0,
+              "Cannot write clock span");
+    require(std::fputs("]}\n",clock)>=0&&std::fflush(clock)==0,"Cannot flush clock span");
   }
   void reset() {
     check(hipMemsetAsync(buffer,0xff,(words+2*guard)*sizeof(uint64_t),stream));
@@ -52,6 +65,7 @@ struct SsmStageCapture {
     bool ok=true;
     if(raw){ok=std::fclose(raw)==0;raw=nullptr;}
     if(meta){ok=(std::fclose(meta)==0)&&ok;meta=nullptr;}
+    if(clock){ok=(std::fclose(clock)==0)&&ok;clock=nullptr;}
     return ok;
   }
 };

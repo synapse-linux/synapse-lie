@@ -255,6 +255,15 @@ are unchanged.
         measure complete-operator marker overhead before interpreting intervals.
         Marker registers/waits are known perturbations. No R185 GPU plan or
         latency result exists; the broader resource-cause item stays open.
+        - [x] R186 local clock cross-check and independent reviewer: bounded
+          short/long integer work, 16 guarded spans, 512 independent checksums,
+          event/host envelopes and separate collection/clock/perturbation gates.
+          Nine reader/schema tests and two normal/sanitizer CTest cases pass;
+          native and R185 SSM probe bodies remain exact.
+          [Preparation](validation/qwen-ssm-clock-preparation-2026-10-21.json).
+        - [ ] Execute the prepared fixture after fresh .157 connectivity and
+          live admission checks. The latest SSH attempt still fails before
+          stage. No clock, stage-time or performance result is available.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

@@ -34,8 +34,11 @@ int main(){
     constexpr std::size_t active=8*64*8*3;
     for(std::size_t i=16;i<16+active;i+=3){data[i]=i;data[i+1]=i+1;data[i+2]=i+2;}
     capture.retain(0,0,1024);
+    capture.retain_clock(0,0,65536,1.25,2000000,std::vector<uint64_t>(128,1));
     require(capture.close()&&capture.close(),"Close not idempotent");
+    require(!capture.raw&&!capture.meta&&!capture.clock,"File ownership retained after close");
     require(std::filesystem::file_size(path+".stages.bin")==32+data.size()*8,"Incomplete span archive");
+    require(std::filesystem::file_size(path+".clock.jsonl")>256,"Incomplete clock archive");
     SsmStageCapture existing;
     bool rejected=false;
     try{existing.open(path.c_str(),data.data(),words,nullptr);}catch(const std::runtime_error&){rejected=true;}
@@ -47,6 +50,14 @@ int main(){
     try{failed_meta.open(partial.c_str(),data.data(),words,nullptr);}catch(const std::runtime_error&){rejected=true;}
     require(rejected&&failed_meta.close()&&!failed_meta.raw&&!failed_meta.meta,"Partial files not closed");
     require(std::filesystem::file_size(partial+".stages.jsonl")==4,"Existing metadata changed");
+    const auto clock_path=(root/"partial-clock").string();
+    sentinel=std::fopen((clock_path+".clock.jsonl").c_str(),"wx");
+    require(sentinel&&std::fputs("keep",sentinel)>=0&&std::fclose(sentinel)==0,"Clock sentinel failed");
+    SsmStageCapture failed_clock;rejected=false;
+    try{failed_clock.open(clock_path.c_str(),data.data(),words,nullptr);}catch(const std::runtime_error&){rejected=true;}
+    require(rejected&&failed_clock.close()&&!failed_clock.raw&&!failed_clock.meta&&!failed_clock.clock,
+            "Partial clock failure not closed");
+    require(std::filesystem::file_size(clock_path+".clock.jsonl")==4,"Clock sentinel overwritten");
     SsmStageCapture failed_rate;rejected=false;fake_rate=0;
     try{failed_rate.open((root/"bad-rate").c_str(),data.data(),words,nullptr);}catch(const std::runtime_error&){rejected=true;}
     require(rejected&&failed_rate.close(),"Bad-rate cleanup failed");

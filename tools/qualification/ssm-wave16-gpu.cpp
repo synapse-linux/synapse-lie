@@ -16,6 +16,7 @@
 #include <stdexcept>
 #include <vector>
 #include <string>
+#include <chrono>
 #if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
 #include "ssm-stage-probe.h"
 static constexpr bool kStage=true;
@@ -64,6 +65,7 @@ static void require(bool value,const char*message) {
 }
 struct Device {
   std::vector<void*> buffers;
+  std::vector<hipEvent_t> events;
   hipStream_t stream=nullptr;
   hipGraph_t graph=nullptr;
   hipGraphExec_t replay=nullptr;
@@ -71,10 +73,16 @@ struct Device {
     void*p=nullptr;check(hipMalloc(&p,n*sizeof(T)));buffers.push_back(p);
     return static_cast<T*>(p);
   }
+  hipEvent_t event() {
+    hipEvent_t value=nullptr;check(hipEventCreate(&value));
+    try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+    return value;
+  }
   bool close() {
     bool ok=hipDeviceSynchronize()==hipSuccess;
     if(replay&&hipGraphExecDestroy(replay)!=hipSuccess)ok=false;
     if(graph&&hipGraphDestroy(graph)!=hipSuccess)ok=false;
+    for(auto event:events)if(hipEventDestroy(event)!=hipSuccess)ok=false;
     if(stream&&hipStreamDestroy(stream)!=hipSuccess)ok=false;
     for(void*p:buffers)if(hipFree(p)!=hipSuccess)ok=false;
     return ok;
@@ -117,6 +125,42 @@ static std::uint64_t compare(gzFile output,unsigned trial,unsigned n,unsigned sl
 }
 #if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
 #include "ssm-stage-capture.hpp"
+static void cross_check_clock(Device&owned,SsmStageCapture&stages) {
+  auto *samples=owned.take<uint64_t>(128);
+  const auto begin=owned.event(),end=owned.event();
+  check(hipMemsetAsync(samples,0xff,128*sizeof(uint64_t),owned.stream));
+  for(unsigned bad=0;bad<6;++bad) {
+    auto *pointer=bad==0?nullptr:bad==1?
+      reinterpret_cast<uint64_t *>(reinterpret_cast<unsigned char *>(samples)+1):samples+16;
+    const unsigned iterations=bad==3?0u:bad==4?1u:bad==5?1048577u:65536u;
+    require(!lie_qualify_ssm_clock(pointer,bad==2?95:96,iterations,owned.stream),
+            "Invalid clock binding admitted");
+  }
+  for(auto value:get(samples,128))require(value==UINT64_MAX,"Rejected clock schedule wrote output");
+  for(unsigned round=0;round<8;++round)for(unsigned position=0;position<2;++position) {
+    const unsigned iterations=(round+position)%2?1048576u:65536u;
+    check(hipMemsetAsync(samples,0xff,128*sizeof(uint64_t),owned.stream));
+    const auto start=std::chrono::steady_clock::now();
+    check(hipEventRecord(begin,owned.stream));
+    require(lie_qualify_ssm_clock(samples+16,96,iterations,owned.stream),"Clock probe refused");
+    check(hipEventRecord(end,owned.stream));check(hipEventSynchronize(end));
+    const auto stop=std::chrono::steady_clock::now();
+    float elapsed=0;check(hipEventElapsedTime(&elapsed,begin,end));
+    const auto host_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(stop-start).count();
+    const auto values=get(samples,128);
+    stages.retain_clock(round,position,iterations,elapsed,static_cast<uint64_t>(host_ns),values);
+    require(std::isfinite(elapsed)&&elapsed>0&&host_ns>0,"Invalid clock event");
+    for(unsigned i=0;i<16;++i)
+      require(values[i]==UINT64_MAX&&values[112+i]==UINT64_MAX,"Clock guard changed");
+    for(unsigned lane=0;lane<32;++lane) {
+      const auto at=16+lane*3;
+      require(values[at]>0&&values[at]<values[at+1]&&values[at+1]<UINT64_MAX,
+              "Invalid clock interval");
+    }
+  }
+  require(std::fputs("{\"clock_complete\":true,\"cases\":16,\"refusals\":6}\n",stages.clock)>=0&&
+          std::fflush(stages.clock)==0,"Cannot retain clock completion");
+}
 #endif
 int main(int argc,char**argv) {
   if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
@@ -146,6 +190,7 @@ int main(int argc,char**argv) {
 #if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
     constexpr std::size_t stamp_words=((N+127)/128)*64*8*3;
     stages.open(argv[2],owned.take<uint64_t>(stamp_words+32),stamp_words,owned.stream);
+    cross_check_clock(owned,stages);
     const auto CandidateSsm=[&](const void*w,const void*x,const float*c,const float*h,
         float*q,float*v,unsigned n,unsigned m,unsigned k,unsigned channels,unsigned taps,void*s){
       return stages.launch(w,x,c,h,q,v,n,m,k,channels,taps,s);

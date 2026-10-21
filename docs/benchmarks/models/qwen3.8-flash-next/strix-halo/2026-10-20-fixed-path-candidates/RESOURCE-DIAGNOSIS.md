@@ -197,3 +197,29 @@ Independent timer calibration, full numerical qualification and instrumentation
 overhead remain open. R184 remains a separately bounded profiler-persistence
 question. Neither prepared instrument closes the dominant-family diagnosis.
 [R185 build record](../../../../../development/validation/qwen-ssm-stage-preparation-2026-10-21.json).
+
+### R186 — clock and perturbation qualification gates
+
+The v2 private fixture adds a separate wave of unsigned integer recurrence at
+65,536 and 1,048,576 iterations. Eight alternating pairs retain all 32 lane
+checksums and timestamp pairs, plus guards, HIP events and a host steady-clock
+envelope. Two warmup pairs remain in the evidence and receive all data checks.
+The independent CPU oracle uses affine composition, not the iterative GPU loop.
+Six invalid pointer/span/iteration bindings must refuse without writing output.
+
+Six long-minus-short event differences are compared with the corresponding
+device-timestamp differences using the runtime kHz rate. Every measured pair
+must agree within 10%. This tests timer-rate consistency against HIP events;
+it is not a claim about absolute physical-clock accuracy. Complete-operator
+marker perturbation has separate bounds: absolute aggregate delta at most 5%,
+every pair at most 10%. These are instrument qualification limits fixed before
+the GPU result, not minimum optimization-gain thresholds. Full-array numerical
+checks remain mandatory. A valid collection can retain an unqualified clock or
+perturbation result; such intervals cannot guide selection.
+
+The original numerical bodies and the R185 marker body remain byte-identical.
+The added calibration body has two real-time reads around a bounded serial
+integer loop. Local builds, reader rejection controls and CPU ownership tests
+with ASan/UBSan/leak detection pass. A new SSH check still fails before stage;
+the target clock, marker overhead and all device outputs remain unmeasured.
+[R186 preparation](../../../../../development/validation/qwen-ssm-clock-preparation-2026-10-21.json).

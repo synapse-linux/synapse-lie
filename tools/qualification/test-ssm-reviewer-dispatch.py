@@ -27,15 +27,17 @@ class SchemaDispatch(unittest.TestCase):
             ('input-late', (False, True, False, False)),
             ('feature-reuse', (False, False, True, False)),
             ('stages', (False, False, False, True)),
+            ('stages.v2', (False, False, False, True)),
         ]
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             (root / 'fixture.jsonl').write_text('{"entry_probe":true}\n')
             for schema, flags in modes:
                 with self.subTest(schema=schema):
+                    variant,_,version=schema.partition('.')
                     raw = json.dumps({
-                        'schema': f'synapse-lie.ssm-{schema}-component.v1',
-                        'cases': ['fixture'], 'performance_assessed': schema!='stages',
+                        'schema': f'synapse-lie.ssm-{variant}-component.{version or "v1"}',
+                        'cases': ['fixture'], 'performance_assessed': variant!='stages',
                         'array_encoding': 'interleaved-16k-v1',
                     }).encode()
                     (root / 'plan.json').write_bytes(raw)
