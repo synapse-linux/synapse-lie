@@ -14,22 +14,30 @@
   ],
   "candidate_function": "HcMixParallelKernel<deferred>",
   "prospective_model_caller": "Executor::HcMixPrepared",
-  "actual_model_caller_integrated": false,
+  "actual_model_caller_integrated": true,
   "files": {
     "kernels/hip/qwen_flash/f16_projection_body.inc": "57f7a51d597c22d6476e1c4d7445faa7403596e695f6be41f9fca6843502395e",
     "kernels/hip/qwen_flash/hc_mix_parallel_epilogue.inc": "1c14235b2fb797d32e40733c8310b02be48b43e149b43c3f0409f833cc668356",
-    "tools/qualification/hc-mix-parallel-probe.hip": "8e137376c8ff444d978ec5512680c51b68b2f0d08a17001e88ea79a8116c3117",
-    "tools/qualification/hc-mix-parallel-probe.h": "544fe24d6cb04217bf4cc8548e46b7d2f58a9342685d429460eca5aa3b8d5f77",
-    "tools/qualification/hc-mix-parallel-gpu.cpp": "84086096d2e68e98de43a7d5bb7e6634355a7443e11057c994e6fa095445967e",
-    "tools/qualification/hc_mix_parallel/CMakeLists.txt": "0f3615cd10a3221156e61909d108eaf242e162dfa7adb12608d4e85fd4119f41",
+    "tools/qualification/hc-mix-parallel-probe.hip": "601c50f36e3ec28a6c30a045d09feef9e33e1f36a4e9931904f0f5a8bd275e54",
+    "tools/qualification/hc-mix-parallel-probe.h": "a5754a05609adf89b91aa9ef180ed409020e1a1967142653e16d0b3a3c8bb153",
+    "tools/qualification/hc-mix-parallel-gpu.cpp": "ab36f5c3a608479753b2d1ebfbd1ecee22d6c0aa13e9b7be94a5756df3bdfe26",
+    "tools/qualification/hc_mix_parallel/CMakeLists.txt": "b7fe68bc841d59b34449fd1afd7bba90a5f4b58e367668e31a623cc5e47f9571",
     "tools/qualification/review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
-    "tools/qualification/test-hc-mix-parallel-binding.c": "95aceee046e7dbb13c82aa2deedc1163f7c2d4e0b8a6c08354e4c49ae5e11779",
-    "tools/qualification/test-hc-mix-parallel-review.py": "f898f08ee75152d8f27b53c8dab4bd95ae45001bf429e654734ef1cf186b0836"
+    "tools/qualification/test-hc-mix-parallel-binding.c": "02f60aca057b0d24fc67f75ea0afdd9d888f558158d32d9b95a4f8ed80b8e474",
+    "tools/qualification/test-hc-mix-parallel-review.py": "f898f08ee75152d8f27b53c8dab4bd95ae45001bf429e654734ef1cf186b0836",
+    "include/lie/qwen_hc_mix_parallel.h": "2acdd330e8eabb2f0449c2423b15209ed706e62bc69d260d22bc1cf42eea49ad",
+    "include/lie/hip_qwen_f16_projection.h": "745d4455304cd177a092eedb42ab0488999b78df9a27f2ce652ad52758be9e3a",
+    "kernels/hip/qwen_flash/hc_norm.hpp": "bb2dced757e884a4dd2eb9231bc4304ebe6a347f5a6364a3190ba284c97ddf98",
+    "kernels/hip/qwen_flash/hc_mix_parallel.hpp": "b253b5a430f947b1d343d1b98187e4385c88fb2461450e3a568abe2b29dcebfd",
+    "kernels/hip/qwen_flash/f16_projection.hip": "e06c8434e29e7cfae4739a384586a15d228f55479bea1d74c126cd38b39e43ca",
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "dcd0fb3cebdfdfc434a3790d97267df4e8e35a0518cadf7d186291e4779fa5f0",
+    "adapters/gufo-state/qwen-hc-mix-parallel-candidate-edits.json": "b440ab3e9f31f40f0e37a9f8bae55c3a19d865f62fdab6e695dcde96a8cd05c8",
+    "tests/qwen_hc_mix_parallel_recipe.cmake": "f4850526035e3b3656f814f7d381f55066ac6ee813bd8c480b7cc97625f2147f"
   },
   "variants": [
     {
       "variant": "hc.mix.parallel.raw.v1",
-      "phase": "ordinary2048-row-prefill component only",
+      "phase": "ordinary2048-row-prefill; raw-Q8 or deferred-F16 publication only",
       "target": "gfx1151/wave32",
       "weight_storage": "original F16 HC up weights",
       "activation_storage": "existing F16 low-rank, F32 normalized row or residual/scales/gamma",
@@ -201,14 +209,14 @@
       "component_graph_launch_verified": true,
       "actual_model_launch_verified": false,
       "model_selected": false,
-      "fallback_reason": "component-only; model qualification pending",
+      "fallback_reason": "Default OFF; original-model128K qualification pending; native decode/MTP/batch/other shapes retained",
       "module_sha256": "e03e1a9f747c1c0179bf78379faeec7008767d55a52b572f1d4aaadbb1564fae",
       "module_path": "evidence/q2-ar-prefill-recovery-20261019/r204-hc-mix-parallel-warm/code-fixture-nodes/co00.hsaco",
       "fingerprint_sha256": "545b35b0184f44e5b8e1482059c11763327d57a15fa9648fcebc809907993373"
     },
     {
       "variant": "hc.mix.parallel.deferred.v1",
-      "phase": "ordinary2048-row-prefill component only",
+      "phase": "ordinary2048-row-prefill; raw-Q8 or deferred-F16 publication only",
       "target": "gfx1151/wave32",
       "weight_storage": "original F16 HC up weights",
       "activation_storage": "existing F16 low-rank, F32 normalized row or residual/scales/gamma",
@@ -380,7 +388,7 @@
       "component_graph_launch_verified": true,
       "actual_model_launch_verified": false,
       "model_selected": false,
-      "fallback_reason": "component-only; model qualification pending",
+      "fallback_reason": "Default OFF; original-model128K qualification pending; native decode/MTP/batch/other shapes retained",
       "module_sha256": "e03e1a9f747c1c0179bf78379faeec7008767d55a52b572f1d4aaadbb1564fae",
       "module_path": "evidence/q2-ar-prefill-recovery-20261019/r204-hc-mix-parallel-warm/code-fixture-nodes/co00.hsaco",
       "fingerprint_sha256": "9444f4ef95d52d3264d5ff139b4455c0701330b9054804701cd16dede181b553"
@@ -389,5 +397,8 @@
   "qualified": true,
   "qualification_scope": "Synthetic complete-operator component only; all108full-array pairs and576FP64 witnesses per run, actual captured function geometry, current-parent exact body checks.",
   "default_enabled": false,
-  "record": "docs/development/validation/qwen-hc-mix-parallel-qualification-2026-10-21.json"
+  "record": "docs/development/validation/qwen-hc-mix-parallel-qualification-2026-10-21.json",
+  "actual_model_caller": "Executor::HcMixPrepared",
+  "model_launch_verified": false,
+  "integration_status": "Shared bench/server diagnostic compiled and audited in R205/R207; all1235parent bodies/1233metadata and qualified R204 candidate body/ABI identical. R207 original-model128K window admitted; model launch/performance review pending. R206 retained as masked-preflight failure before GPU."
 }

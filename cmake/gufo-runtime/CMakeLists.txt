@@ -194,6 +194,18 @@ set_property(SOURCE
   "LIE_QWEN_HC_MOE_NEXT_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
 option(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC
   "Build the internal ordinary-prefill Q2 live activation-store comparison" OFF)
+option(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC
+  "Build the internal qualified-component HC publication comparison" OFF)
+if(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "HC publication comparison requires optimized gfx1151")
+  endif()
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/f16_projection.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC=1")
+endif()
 if(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
     message(FATAL_ERROR "Q2 live activation-store comparison requires optimized gfx1151")

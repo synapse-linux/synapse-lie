@@ -973,3 +973,15 @@ is retained for actual shared-caller integration and model qualification,
 without a new default or PP/TG claim. Projection/writeback, broader descriptors,
 remaining dense/routed work and the overall targets remain open.
 [Samples and next gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL.md).
+
+
+R205 completes the shared bench/server diagnostic caller for those two qualified
+HC publication modes, with unchanged injection reuse and C17 stage identities.
+All1235parent GPU bodies/1233metadata stay exact; two added body/ABI pairs match
+R204. Default remains OFF. R207 now checks the actual original-model path at
+64depths2K..128K in2Ksteps using canonical PP2048/chunk2048/TG128,C1AR: two
+predeclared full-walk warmups, four measured ABBA walks, two separate TG1 traces.
+Output identity, per-depth launch geometry and per-kernel delta closure remain
+required. R206 stopped before admission/GPU on a fixture-only timing macro;
+its preserved failure does not change the model binaries. No128K results or
+phase-wide closure are available yet; the16open proposal rows above remain.

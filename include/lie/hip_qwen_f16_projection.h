@@ -3,6 +3,7 @@
 #define LIE_HIP_QWEN_F16_PROJECTION_H
 #include "lie/qwen_f16_projection.h"
 #include "lie/qwen_device_rope.h"
+#include "lie/qwen_hc_mix_parallel.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -36,6 +37,10 @@ bool lie_hip_qwen_f16_hc_mix(lie_qwen_f16_projection_kind,const void *up,
     const void *low_rank,const void *xn,const float *inject_weights,float *mixed,
     void *mixed_half,void *mixed_q8,float *inject,uint32_t rows,uint32_t hidden,
     uint32_t rank,void *stream);
+/* Qualified component, internal model diagnostic until whole-model admission.
+ * Validate borrowed ranges before enqueue. false after an accepted launch is
+ * a HIP error: the owner must propagate it, never retry a fallback. */
+bool lie_hip_qwen_hc_mix_parallel(const lie_qwen_hmp_binding *,void *stream);
 bool lie_hip_qwen_f16_ssm(const void *weights,const void *half_input,
     const float *conv_weights,const float *history,float *qkv,float *convolved,
     uint32_t rows,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void *stream);

@@ -1763,7 +1763,9 @@ if(BUILD_TESTING)
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-hc-moe-next-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_moe_next_recipe.cmake)
-  set_tests_properties(qwen-hc-moe-next-source-contract PROPERTIES TIMEOUT 180
+  add_test(NAME qwen-hc-mix-parallel-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_mix_parallel_recipe.cmake)
+  set_tests_properties(qwen-hc-moe-next-source-contract qwen-hc-mix-parallel-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-hc-down-chain-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_down_chain_recipe.cmake)

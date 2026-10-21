@@ -41,6 +41,7 @@ add_test(NAME hc_mix_review COMMAND "${Python3_EXECUTABLE}"
   "${CMAKE_CURRENT_LIST_DIR}/../test-hc-mix-parallel-review.py")
 foreach(mode IN ITEMS normal sanitized)
   add_executable(hc_mix_binding_${mode} ../test-hc-mix-parallel-binding.c)
+  target_include_directories(hc_mix_binding_${mode} PRIVATE "${LIE_ROOT}/include")
   target_compile_options(hc_mix_binding_${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
   if(mode STREQUAL "sanitized")
     target_compile_options(hc_mix_binding_${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)

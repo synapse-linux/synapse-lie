@@ -73,3 +73,23 @@ admission. MTP optimization remains paused. The selected build remains
 `178aaea95bd15085bcc514e6a8e84689618c86f6eedc70efb67aa297840ada6a`.
 
 [All samples, resources, hashes and closure](../../../../../development/validation/qwen-hc-mix-parallel-qualification-2026-10-21.json).
+
+R205 now implements that shared caller as a default-OFF diagnostic. C17 checks
+borrowed spans, exact2048-row qualification, publication mode and live injection
+reuse before the GPU call. It publishes the same F16/Q8 row identities; native
+paths handle decode, MTP, batched and other-shape calls. The complete build
+preserves1235parent GPU bodies and1233metadata entries, while both added bodies
+and ABIs match R204. Bench/server use the same module. All four source
+compositions and three focused CTests, including ASan/UBSan, pass.
+
+The owner extends actual-model qualification through128K. R207 is admitted with
+64physical depths2K..128K by2K, unchanged canonical PP2048/chunk2048/TG128,C1AR,
+noMTP. Two declared process warmup walks precede four measured ABBA walks;
+two separate TG1 profiler walks check selection/geometry and per-kernel delta
+closure at every depth. All samples and identical-output checks are retained.
+No model speedup, regression envelope or product default is established yet.
+R206's masked preflight catches a fixture timing-macro mismatch before admission
+or GPU; that host-only correction and failure are retained. It does not change
+the model binary, numerical body, benchmark implementation or measurement scope.
+
+[Shared-caller build and pending128K gate](../../../../../development/validation/qwen-hc-mix-parallel-integration-2026-10-21.json).

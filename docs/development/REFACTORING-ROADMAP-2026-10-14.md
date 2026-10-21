@@ -388,11 +388,21 @@ are unchanged.
     Equal per-arm warmup resolves the sign-changing timing interaction:
     complete raw-Q8 latency-1.717%,deferred-F16-1.470%,6/6favorable each.
     [Record](validation/qwen-hc-mix-parallel-qualification-2026-10-21.json).
-    - [ ] Connect the qualified ordinary2048-row branches in the actual
-      shared bench/server owner, preserving injection reuse and C17 stage
-      identities; verify exact body/ABI and native exclusions, trace launches
-      and per-kernel delta closure, then matched PP2048/TG128 corpus walks
-      before product-default admission. Component times are not model gains.
+    - [x] R205 connects the qualified ordinary2048-row raw-Q8/deferred-F16
+      branches in the shared bench/server owner, preserving injection reuse,
+      C17 stage identities and native decode/MTP/batch/shape fallbacks. All1235
+      parent GPU bodies/1233metadata entries remain exact; two added bodies/ABIs
+      match R204. Three focused CTests including ASan/UBSan and all four source
+      compositions pass. Diagnostic default stays OFF; integration/build proof
+      is separate from model launch and performance qualification.
+    - [ ] R207 actual-model qualification: trace selected launches and exact
+      geometry, per-kernel delta closure, then matched PP2048/TG128 corpus walks.
+      Owner extends this gate to64depths2K..128K in2Ksteps: two declared process
+      warmups, four measured ABBA walks, two separate TG1 profiler walks.
+      R206 stopped at masked preflight before admission/GPU; the fixture-only
+      timing macro is corrected and that failure retained. R207 is admitted;
+      no new model-gain/default/128K or256K completion claim before review.
+      Component times are not model gains.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

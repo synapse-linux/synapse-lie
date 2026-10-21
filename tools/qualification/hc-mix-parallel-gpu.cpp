@@ -58,7 +58,7 @@ struct Case {
   unsigned n,mode,pattern,id; std::vector<uint16_t>up,low;
   std::vector<float>norm,scales,gamma;
   uint16_t *du,*dl;float *dn,*ds,*dg;
-  std::array<lie_hmp_binding,2>b;
+  std::array<lie_qwen_hmp_binding,2>b;
   std::array<std::vector<float>,2>mixed;
   std::array<std::vector<uint16_t>,2>half;
   std::array<std::vector<uint8_t>,2>q8;
@@ -75,17 +75,17 @@ struct Case {
     put(du,up);put(dl,low);put(dn,norm);put(ds,scales);put(dg,gamma);
     for(unsigned v=0;v<2;++v){
       auto&x=b[v];x={};x.rows=n;x.deferred=mode==1;x.q8=mode==0;
-      x.span[LIE_HMP_UP]={du+G,D*K*2};x.span[LIE_HMP_LOW]={dl+G,size_t(n)*K*2};x.span[LIE_HMP_NORM]={dn+G,size_t(n)*D*4};
-      x.span[LIE_HMP_SCALES]={ds+G,size_t(n)*4*4};x.span[LIE_HMP_GAMMA]={dg+G,D*4};
+      x.span[LIE_QWEN_HMP_UP]={du+G,D*K*2};x.span[LIE_QWEN_HMP_LOW]={dl+G,size_t(n)*K*2};x.span[LIE_QWEN_HMP_NORM]={dn+G,size_t(n)*D*4};
+      x.span[LIE_QWEN_HMP_SCALES]={ds+G,size_t(n)*4*4};x.span[LIE_QWEN_HMP_GAMMA]={dg+G,D*4};
       mixed[v]=blank<float>(size_t(n)*H+2*G);half[v]=blank<uint16_t>(size_t(n)*H+2*G);
       q8[v]=blank<uint8_t>(((n+15)/16)*80*576+2*G);
       auto*f=d.take<float>(mixed[v].size());auto*h=d.take<uint16_t>(half[v].size());auto*q=d.take<uint8_t>(q8[v].size());
-      put(f,mixed[v]);put(h,half[v]);put(q,q8[v]);x.span[LIE_HMP_MIX]={f+G,size_t(n)*H*4};x.span[LIE_HMP_HALF]={h+G,size_t(n)*H*2};x.span[LIE_HMP_Q8]={q+G,q8[v].size()-2*G};
-      need(lie_hmp_valid(&x),"Valid binding refused");
+      put(f,mixed[v]);put(h,half[v]);put(q,q8[v]);x.span[LIE_QWEN_HMP_MIX]={f+G,size_t(n)*H*4};x.span[LIE_QWEN_HMP_HALF]={h+G,size_t(n)*H*2};x.span[LIE_QWEN_HMP_Q8]={q+G,q8[v].size()-2*G};
+      need(lie_qwen_hmp_valid(&x),"Valid binding refused");
     }
   }
   void launch(Device&d,unsigned v){need(lie_qualify_hc_mix_parallel(&b[v],v,d.stream),"HC launch refused");}
-  void collect(){for(unsigned v=0;v<2;++v){mixed[v]=get(static_cast<float*>(b[v].span[LIE_HMP_MIX].data)-G,mixed[v].size());half[v]=get(static_cast<uint16_t*>(b[v].span[LIE_HMP_HALF].data)-G,half[v].size());q8[v]=get(static_cast<uint8_t*>(b[v].span[LIE_HMP_Q8].data)-G,q8[v].size());}}
+  void collect(){for(unsigned v=0;v<2;++v){mixed[v]=get(static_cast<float*>(b[v].span[LIE_QWEN_HMP_MIX].data)-G,mixed[v].size());half[v]=get(static_cast<uint16_t*>(b[v].span[LIE_QWEN_HMP_HALF].data)-G,half[v].size());q8[v]=get(static_cast<uint8_t*>(b[v].span[LIE_QWEN_HMP_Q8].data)-G,q8[v].size());}}
   void equal(){collect();need(same(mixed[0],mixed[1])&&same(half[0],half[1])&&same(q8[0],q8[1]),"Full native/candidate outputs differ");
     for(size_t j=G;j<mixed[0].size()-G;++j)need(std::isfinite(mixed[0][j])&&(half[0][j]&0x7c00)!=0x7c00,"Nonfinite output");
     for(auto*vec:{reinterpret_cast<const uint8_t*>(mixed[0].data()),reinterpret_cast<const uint8_t*>(half[0].data())})
@@ -120,7 +120,7 @@ int main(int argc,char**argv){
       hipGraph_t graph;hip(hipStreamBeginCapture(d.stream,hipStreamCaptureModeThreadLocal));c.launch(d,0);c.launch(d,1);hip(hipStreamEndCapture(d.stream,&graph));d.graphs.push_back(graph);bindings+=graph_bindings(graph,2,mode,-1);hipGraphExec_t exec;hip(hipGraphInstantiate(&exec,graph,nullptr,nullptr,0));d.execs.push_back(exec);
       for(unsigned replay=0;replay<3;++replay){for(size_t i=G;i<c.norm.size()-G;++i)c.norm[i]*=-.9375f;put(c.dn,c.norm);hip(hipGraphLaunch(exec,d.stream));hip(hipStreamSynchronize(d.stream));c.id=cases++;c.retain(archive);c.immutable();++replays;}
       auto invalid=c.b[1];invalid.rows=0;need(!lie_qualify_hc_mix_parallel(&invalid,true,d.stream),"Invalid rows admitted");++refused;
-      invalid=c.b[1];invalid.span[LIE_HMP_MIX].data=invalid.span[LIE_HMP_NORM].data;need(!lie_qualify_hc_mix_parallel(&invalid,true,d.stream),"Alias admitted");++refused;c.equal();retired=d.close()&&retired;
+      invalid=c.b[1];invalid.span[LIE_QWEN_HMP_MIX].data=invalid.span[LIE_QWEN_HMP_NORM].data;need(!lie_qualify_hc_mix_parallel(&invalid,true,d.stream),"Alias admitted");++refused;c.equal();retired=d.close()&&retired;
       Device t;hip(hipStreamCreateWithFlags(&t.stream,hipStreamNonBlocking));std::array<std::unique_ptr<Case>,3>banks;
       std::array<std::vector<float>,3> reference_f32;
       std::array<std::vector<uint16_t>,3> reference_f16;

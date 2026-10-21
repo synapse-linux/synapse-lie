@@ -9696,3 +9696,46 @@ release `b8402533040b858cdc5c298ff2e83404558a250ca61f544d38bf661d2bb49e2a`.
 External two-scan process/group/KFD/modelstat/registry checks pass; no owned
 job/waiter/reservation or future grant remains. Component qualified; actual
 shared-model caller and PP2048/TG128 corpus-walk admission remain pending.
+
+### R206 HC shared-caller128K comparison — frozen October21
+
+Run `lie-q2-hc-mix-parallel-128k-20261021-r206`, plan SHA256
+`0b2ee6494072e641d42251171150e6bd83adf09bdadd64c0f944b2100ea4b88d`.
+The owner explicitly extends the current comparison through128K. R205 integrates
+only the R204-qualified raw-Q8 and deferred-F16 publication modes into the shared
+bench/server caller; default remains OFF. Its full-module audit preserves all
+1235 parent GPU bodies and1233 metadata entries; the two added bodies/ABIs match
+the qualified component. Bench7ebfe634f2c6 and server10ecf8917b85 share that
+module. Same bench in both arms, only internal `LIE_DIAG_HC_MIX_PARALLEL`0/1;
+previously admitted optimizations stay ON. One production-API numerical fixture,
+two declared complete process warmup walks, four measured ABBA walks and two
+separate TG1 profiler walks cover64 physical depths2048..131072 by2048. Canonical
+core-corpus-walk-v2, PP2048/chunk2048/TG128,C1AR,noMTP,RAM0/liveOFF/SSD0,exact
+prefix snapshots,ctx262273,YARN2. All512 model jobs and slow samples retained;
+256 measured,128 declared warmup and128 profile jobs. Output identity is checked
+at every depth; numerical correctness and performance are separate findings.
+Each walk1200s/profile1800s/fixture900s,whole14400s,CPU98C. Fresh checks bind the
+R204 strong2567b3f6/releaseb8402533, boot/registry/KFD/modelstat/memory/thermal
+state before stage and throughout. Standing original-five-FD/GLM-off waivers,
+without a held/released-FD claim; owned strong retirement/release, external two
+scans and independent CPU replay remain required. No model hash/mutation,
+remote build/install/tuning/foreign cleanup, MTP work or future grant. Reader and
+runner CPU fixtures are instrumentation checks, not GPU evidence or admission.
+
+R206 stops before admission and before any GPU command: the masked fixture
+reports0warmup/4timed graphs instead of8/32. Its owned command list is empty,
+KFD stays empty in both scans and the R204 registry tail is unchanged. All12
+pre-admission artifact hashes verify; no release event or held-FD claim is made.
+The fixture driver's renamed timing macro was inconsistent with its existing
+CMake option. That host-only definition is corrected; the product binary/module
+and every qualified numerical body are unchanged. Failure remains retained.
+
+R207 `lie-q2-hc-mix-parallel-128k-20261021-r207`, SHA256
+`3b9e2282061d6d445eaa7db3aec5608afe59dc012cc2098b21e46a9b56cb52af`,
+supersedes the unadmitted R206 window with a fresh run ID and corrected fixture
+binary/driver hashes. The actual masked preflight JSON is now checked locally
+before transmission as well as remotely. All128K model commands, warmup/ABBA
+order, bounds, live gates, owner waivers and closure requirements above remain.
+The re-audit again preserves1235parent bodies/1233metadata and exact qualified
+candidate bodies. The six-model-walk plus two-profiler protocol is unchanged;
+no performance benefit or model launch is inferred from these CPU checks.

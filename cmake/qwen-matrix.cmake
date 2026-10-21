@@ -228,3 +228,11 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   include/lie/qwen_hc_moe_next.h kernels/hip/qwen_flash/hc_moe_half_body.inc)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-hc-moe-next-candidate-edits.json)
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  include/lie/qwen_hc_mix_parallel.h
+  kernels/hip/qwen_flash/hc_norm.hpp
+  kernels/hip/qwen_flash/hc_mix_parallel.hpp
+  kernels/hip/qwen_flash/hc_mix_parallel_epilogue.inc)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  adapters/gufo-state/qwen-hc-mix-parallel-candidate-edits.json
+  third_party/gufo/qwen-hc-mix-parallel.json)

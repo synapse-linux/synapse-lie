@@ -3,9 +3,10 @@
 
 A separate [HC up/mix publication component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL.md)
 preserves exact outputs and reduces complete operator latency1.717%/1.470%
-in its two prefill modes,6/6favorable comparisons each. Actual shared-model
-integration and throughput qualification remain pending; the selected product
-below is unchanged.
+in its two prefill modes,6/6favorable comparisons each. The shared bench/server
+caller is integrated as a default-OFF diagnostic with exact qualified numerical
+bodies. Its matched PP2048/TG128 comparison through128K is running; throughput
+qualification remains pending and the selected product below is unchanged.
 
 The ordinary2048-row gfx1151 prefill path also reuses the deferred MoE
 normalization for the next attention injection. Exact component/model outputs

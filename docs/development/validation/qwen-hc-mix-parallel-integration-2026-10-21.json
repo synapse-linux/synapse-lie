@@ -1,0 +1,85 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.qwen-hc-mix-parallel-integration.v1",
+  "scope": "Shared bench/server diagnostic integration; actual-model128K window admitted and review pending; no product default or model-gain claim.",
+  "component_qualification": "docs/development/validation/qwen-hc-mix-parallel-qualification-2026-10-21.json",
+  "bench_sha256": "7ebfe634f2c612bc76942b233975cfa60052c41b9369511ea64eaef0178dd29f",
+  "server_sha256": "10ecf8917b858bf8d185f9864b9dfb1417da77dcbab2fed1d323a09fd50d52fc",
+  "hip_fatbin_sha256": "8e84fd136fc7fa17599bf61380e80def275ec18bcbfc22a8557435411ed5d92f",
+  "same_bench_server_module": true,
+  "C17_owner_archives_unchanged": true,
+  "parent_GPU_bodies_preserved": 1235,
+  "parent_kernel_metadata_preserved": 1233,
+  "added_bodies": [
+    [
+      "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_119HcMixParallelKernelILb1EEEvPKvPK6__halfPfmmmPKfPS6_PvSB_SB_",
+      "b56416c0bf0781c5bba9d8b3aea6c3d1f2cd9ab3c2db721b2db9434c6ae86a44"
+    ],
+    [
+      "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_119HcMixParallelKernelILb0EEEvPKvPK6__halfPfmmmPKfPS6_PvSB_SB_",
+      "2ebe0bf1fa0475cfb75e9eff1b549e0a2a0852b979ae146956f5d632a27a851f"
+    ]
+  ],
+  "qualified_R204_body_and_ABI_identical": true,
+  "binding": "include/lie/qwen_hc_mix_parallel.h",
+  "actual_shared_caller": "Executor::HcMixPrepared",
+  "supported_modes": [
+    "ordinary2048-row materialized-F32 with F16/Q8 publication",
+    "ordinary2048-row deferred-F32 norm with F16 publication"
+  ],
+  "native_fallbacks": [
+    "decode",
+    "MTP",
+    "batched calls",
+    "other row counts or tensor shapes",
+    "no reusable injection",
+    "unqualified publication mode"
+  ],
+  "source_compositions": [
+    "base",
+    "grouped",
+    "exact",
+    "native"
+  ],
+  "focused_CTest_checks": 3,
+  "ASan_UBSan_passed": true,
+  "sandbox_LeakSanitizer_ptrace_failure_preserved": true,
+  "model_launch_verified": false,
+  "model_performance_qualified": false,
+  "default_enabled": false,
+  "current_window": {
+    "label": "lie-q2-hc-mix-parallel-128k-20261021-r207",
+    "plan_sha256": "3b9e2282061d6d445eaa7db3aec5608afe59dc012cc2098b21e46a9b56cb52af",
+    "status": "admitted; complete review pending",
+    "context_points": 64,
+    "depths": "2048..131072 by2048",
+    "PP": 2048,
+    "TG": 128,
+    "concurrency": 1,
+    "MTP": false,
+    "declared_warmup_walks": 2,
+    "measured_ABBA_walks": 4,
+    "separate_TG1_profiler_walks": 2,
+    "original_model_jobs_planned": 512
+  },
+  "retained_pre_admission_failure": {
+    "run": "R206",
+    "reason": "Fixture timing macro name diverged from existing CMake definition; masked preflight expected8/32graphs but actual driver reported0/4. Host-only definition corrected.",
+    "GPU_used": false,
+    "registry_changed": false,
+    "model_binaries_changed": false
+  },
+  "source_sha256": {
+    "include/lie/qwen_hc_mix_parallel.h": "2acdd330e8eabb2f0449c2423b15209ed706e62bc69d260d22bc1cf42eea49ad",
+    "include/lie/hip_qwen_f16_projection.h": "745d4455304cd177a092eedb42ab0488999b78df9a27f2ce652ad52758be9e3a",
+    "kernels/hip/qwen_flash/f16_projection.hip": "e06c8434e29e7cfae4739a384586a15d228f55479bea1d74c126cd38b39e43ca",
+    "kernels/hip/qwen_flash/hc_deferred.hpp": "dcd0fb3cebdfdfc434a3790d97267df4e8e35a0518cadf7d186291e4779fa5f0",
+    "kernels/hip/qwen_flash/hc_norm.hpp": "bb2dced757e884a4dd2eb9231bc4304ebe6a347f5a6364a3190ba284c97ddf98",
+    "kernels/hip/qwen_flash/hc_mix_parallel.hpp": "b253b5a430f947b1d343d1b98187e4385c88fb2461450e3a568abe2b29dcebfd",
+    "kernels/hip/qwen_flash/hc_mix_parallel_epilogue.inc": "1c14235b2fb797d32e40733c8310b02be48b43e149b43c3f0409f833cc668356",
+    "adapters/gufo-state/qwen-hc-mix-parallel-candidate-edits.json": "b440ab3e9f31f40f0e37a9f8bae55c3a19d865f62fdab6e695dcde96a8cd05c8",
+    "cmake/provider/Source.cmake": "1d4b38da7d64c1f2a9f34b670c08d3a28a8cf64edf7f12262b513b88bd57913d",
+    "cmake/gufo-runtime/CMakeLists.txt": "2e62ca17a29802952015ef06d3ad9b9cd67b68a9e70cdc48aa49d1b58ac1a8d9",
+    "cmake/qwen-matrix.cmake": "03024ed2e9a082cfc0b868093e1ca8b4e1474bfd0677cb4115aaf55e0ba77437"
+  }
+}

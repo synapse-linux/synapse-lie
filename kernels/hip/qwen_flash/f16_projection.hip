@@ -6,6 +6,7 @@
 #include "f16_math.hpp"
 #include "q8_layout.hpp"
 #include "hc_mix_epilogue.hpp"
+#include "hc_norm.hpp"
 #include "rope.hpp"
 #include "scalar.hpp"
 #include <type_traits>
@@ -95,6 +96,10 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
 #include "f16_projection_body.inc"
 #undef LIE_QWEN_SSM_PLANAR
 }
+
+#if defined(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC) && LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC
+#include "hc_mix_parallel.hpp"
+#endif
 
 #if defined(LIE_QWEN_SSM_PLANAR_DIAGNOSTIC) && LIE_QWEN_SSM_PLANAR_DIAGNOSTIC
 // Same BM/BN/BK, cooperative ownership, dequantization and WMMA as the native
@@ -648,3 +653,30 @@ extern "C" int lie_hip_qwen_ssm_panel_apply(const lie_qwen_ssm_operand_io *io,
   return hipGetLastError()==hipSuccess?0:-3;
 }
 #endif
+
+extern "C" bool lie_hip_qwen_hc_mix_parallel(const lie_qwen_hmp_binding* b,
+    void* stream_handle) {
+#if defined(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC) && LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC
+  if (!lie_qwen_hmp_valid(b)) return false;
+  using namespace lie::qwen_hip::f16_projection;
+  const auto f=[&](unsigned i) { return static_cast<float*>(b->span[i].data); };
+  const auto s=static_cast<hipStream_t>(stream_handle);
+  const auto* low=static_cast<const __half*>(b->span[LIE_QWEN_HMP_LOW].data);
+  auto* half=static_cast<__half*>(b->span[LIE_QWEN_HMP_HALF].data);
+  const auto* weights=b->span[LIE_QWEN_HMP_UP].data;
+  void* q8=b->q8 ? b->span[LIE_QWEN_HMP_Q8].data : nullptr;
+  const dim3 grid((b->rows+127)/128,40);
+  if (b->deferred) {
+    hipLaunchKernelGGL((HcMixParallelKernel<true>),grid,dim3(512),0,s,
+        weights,low,f(LIE_QWEN_HMP_MIX),b->rows,10240,320,
+        f(LIE_QWEN_HMP_NORM),half,q8,f(LIE_QWEN_HMP_SCALES),f(LIE_QWEN_HMP_GAMMA));
+  } else {
+    hipLaunchKernelGGL((HcMixParallelKernel<false>),grid,dim3(512),0,s,
+        weights,low,f(LIE_QWEN_HMP_MIX),b->rows,10240,320,
+        f(LIE_QWEN_HMP_NORM),half,q8,nullptr,nullptr);
+  }
+  return hipGetLastError()==hipSuccess;
+#else
+  (void)b; (void)stream_handle; return false;
+#endif
+}
