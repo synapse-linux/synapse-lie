@@ -570,3 +570,32 @@ stalls in both modes leave its whole-model gain inconclusive. Keep the positive
 component and diagnostic; device-launch attribution and production admission
 remain open. It does not implement the larger HC
 projection/writeback fusion or alter scalar decode/MTP. [Evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md).
+
+
+### Current phase re-attribution and actual HC launch — R149/R150
+
+A link-only C17 probe build preserves the full qualified GPU module. Four
+host-probed walks and two separate original-model2K/PP2048/TG1 rocprof traces
+pass18jobs, exact witnesses,66hashes and independent replay. The candidate
+actually replaces96native down+96SiLU+96half-narrow launches with96fused calls;
+all other prefill counts are unchanged. Its complete chain is82.271->81.582ms
+in this single diagnostic pair, not a reliable whole-model throughput delta.
+
+The control's current GPU sums are routed/preparation377.482ms,denseF16compute
+340.501ms,HC289.195ms,GDN123.667ms,attention/indexer43.475ms andnarrowQ8dense
+42.592ms. Stored formats remain distinct from compute types. Largest exact
+variants are stackedQ8/F16 SSM148.997ms/36calls,Q2down147.747ms/48calls and
+wideIQ2136.769ms/48calls. These new numbers belong to this current diagnostic,
+not a retrospective rewrite of R78. No measured bandwidth/occupancy ceiling.
+
+One same-frontier4K+472.128ms host episode localizes to+482.216ms row readiness,
+with+660.359MiB owned-process physical reads; after-copy work is9.994ms shorter.
+This identifies that waiting interval, not the exact file/syscall or every past
+stall. At8K,a74.217ms late-ready event accompanies only0.914MiB extra reads, so
+physical-read count alone is not a universal cause. Host partitions and GPU
+union/gap sums close independently with no cross-clock alignment assumption.
+
+This closes the actual HC launch gate and updates the next cost ranking. Keep
+component/actual-chain savings for final admission; broader dense/expert work,
+current readiness-tail resource policy and the overall targets remain open.
+[Full report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LAUNCH-READINESS.md).

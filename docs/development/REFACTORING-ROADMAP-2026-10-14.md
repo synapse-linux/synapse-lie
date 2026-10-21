@@ -96,8 +96,13 @@ are unchanged.
   exact physical/output IDs,384correct API calls per walk and77hashes pass.
   Large intermittent PP stalls affect both modes; whole-model gain remains
   inconclusive. Retain the positive component and diagnostic caller. Actual
-  device-launch attribution/readiness-tail diagnosis and automatic promotion
-  remain open; R136 stays selected. R148 owner-requested unchanged retry
+  R149/R150 now close actual device-launch and one current readiness-episode
+  attribution:96native+96SiLU+96narrow become96fused, all other prefill call
+  counts unchanged. Complete profiled chain82.271->81.582ms;18model jobs,
+  66hashes/localreplay/externalpass. A4K+472ms event localizes to+482ms
+  data readiness and+660MiB process physical reads. This is not a cause claim
+  for every historical tail or a throughput result. General readiness policy
+  and automatic promotion remain open; R136 stays selected. R148 owner-requested unchanged retry
   passes another32jobs,77hashes/exact replay/external closure. Stalls persist;
   stable6K+0.053586%(3/4pairs) is retained as a small positive signal, not
   discarded for magnitude. Other aggregate gains are confounded; no general

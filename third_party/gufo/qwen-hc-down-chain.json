@@ -149,5 +149,15 @@
   },
   "qualification": "docs/development/validation/qwen-hc-down-chain-2026-10-21.json",
   "runtime_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "runtime_overlay_provenance": "Exact recorded recipe over independent pinned source; original provider unmodified. Model code uses original PrepareHalfInput/cache helpers,borrowed outputs and downstream consumers."
+  "runtime_overlay_provenance": "Exact recorded recipe over independent pinned source; original provider unmodified. Model code uses original PrepareHalfInput/cache helpers,borrowed outputs and downstream consumers.",
+  "actual_model_device_launch": {
+    "qualified": true,
+    "native_down_calls": 96,
+    "fused_down_calls": 96,
+    "removed_SiLU_calls": 96,
+    "removed_half_narrow_calls": 96,
+    "all_other_prefill_counts_unchanged": true,
+    "qualification": "docs/development/validation/qwen-hc-launch-readiness-2026-10-21.json",
+    "throughput_assessed": false
+  }
 }

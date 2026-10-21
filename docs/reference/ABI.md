@@ -4330,3 +4330,12 @@ failure is propagated without retry. No allocation, wire/state/cache layout or
 public metrics change. A diagnostic wrapper counts accepted C17 calls at process
 exit and requires its private comparison mode; it is not a product API, GPU
 completion signal, or device-launch trace. Production selection is unchanged.
+
+
+R149's private link-only C17 observers preserve arguments,return values and
+buffer ownership of preparation submit,prefill androw-copy finish. Their
+monotonic host intervals and owned-process `/proc/self/io` deltas are diagnostic
+records,not new public metrics or GPU durations. They add no completion/state
+publication and change no product ABI. R150 separately verifies actual96fused
+GPU launches and removal of the two scalar consumer passes; the model launch
+gate is closed without claiming that observer call counts alone prove it.

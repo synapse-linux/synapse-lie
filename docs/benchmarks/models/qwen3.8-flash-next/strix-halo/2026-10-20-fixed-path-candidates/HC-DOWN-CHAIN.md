@@ -228,3 +228,18 @@ or new window. No MTP,concurrency,long-context or task-quality qualification.
 [provenance](../../../../../../third_party/gufo/qwen-hc-down-chain.json).
 Evidence is under `evidence/q2-ar-prefill-recovery-20261019/r143-hc-down-chain/`,
 `r144-hc-down-chain/` and `r145-hc-down-chain/`.
+
+
+## Actual model launch and current readiness attribution — R149/R150
+
+The [current launch/readiness report](HC-LAUNCH-READINESS.md) closes the device
+selection gate:96native HC-down,96SiLU and96half conversions become96fused
+epilogues; every other prefill count is unchanged. Complete diagnostic kernel
+sum82.271007->81.582026ms, with no throughput claim from the one profiled pair.
+18original-model jobs,exact output witnesses,66hashes and independent host/CSV
+replay pass. One reproduced4K+472.128ms episode localizes to+482.216ms data
+readiness and+660.359MiB owned-process physical reads. Other episodes still need
+their own evidence. Host and GPU time partitions close independently.
+The positive component and actual-chain savings are retained; production R136
+remains selected pending final admission. No MTP optimization is resumed.
+[Qualification](../../../../../development/validation/qwen-hc-launch-readiness-2026-10-21.json).

@@ -23909,3 +23909,41 @@ registry release matches. Original-FD/GLM-off waivers,no held-five-FD assertion;
 no active owned job,future grant,remote build/install/tuning/modelhash orcleanup.
 [Full model/component evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md),
 [qualification](development/validation/qwen-hc-down-chain-2026-10-21.json).
+
+
+## 2026-10-21 — current HC device launch and readiness partition verified
+
+R149 exactly relinks R146 then adds C17 host probes only; the complete HIP
+fatbin is identical. Original call arguments/results/lifetimes remain. Normal
+andASan/UBSan probe fixtures pass,local GPU-masked CPUpeak89.25C. Owned-process
+IO counters are aggregate executor-window observations,not file-specific and
+may omit reads already started during preparation.15bad observation controls
+and12bad runner scopes reject. The initial classifier dry check misses the
+existing planar vocabulary alias; its failure and pre-freeze correction remain.
+
+R150 four host ABBA walks andtwo separate rocprof requests pass18original-model
+jobs,exact physical/output IDs,66hashes and independent CPU/CSV replay. Actual
+96native down+96SiLU+96half-narrow kernels become96fused epilogues; every other
+prefill call count is unchanged. Complete HC chain82.271007->81.582026ms in
+one diagnostic pair; all-kernel delta-3.918415ms,gap delta-0.983163ms close
+span delta-4.901578ms with0residual. The full decrease is not solely HC, and
+no diagnostic timing is a throughput claim.
+
+Current control families: routed/preparation377.482ms,denseF16compute340.501ms,
+HC289.195ms,GDN123.667ms. Largest exact denseSSM148.997ms,Q2down147.747ms,
+wideIQ2136.769ms remain next major design targets. One4K+472.128ms event
+localizes to+482.216ms data readiness with+660.359MiB process physical reads;
+after-copy is9.994ms shorter. This is evidence for that episode,not a universal
+filesystem or historical-stall cause. Host partitions and GPU spans close
+independently; no unsupported cross-clock or bandwidth/occupancy inference.
+
+Keep HC component/actual-chain positives for final admission. R136 default
+remains; MTP stays paused, broader readiness/dense/expert targets remain open.
+Plan`38e8c5f88b3305f9e8e7e3c4efcffe7dac2d53df01dfd0320a666a2485d40efe`;
+strong`1c700ff8c446ec0301b9240422570085d79057ab32a2e9a3bb31a4177dd03471`;
+release`c0c5a9ac2d3bb2c1db9e4212fde2f65cdb12f9c0b3b6f4bbbf0d10fe341e981f`.
+Two external owned PID/start/group scans empty,KFD empty,modelstat unchanged,
+registryrelease matches. Original-FD/GLM-off waivers,no held-five-FD claim or
+future grant; no owned GPUjob,remote build/install/tuning/modelhash orcleanup.
+[Full report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LAUNCH-READINESS.md),
+[qualification](development/validation/qwen-hc-launch-readiness-2026-10-21.json).

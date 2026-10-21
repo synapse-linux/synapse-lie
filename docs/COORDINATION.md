@@ -8815,3 +8815,47 @@ Two external owned PID/start/group scans empty,KFD empty,model metadata unchange
 registry release matches. Standing original-FD/GLM-off waivers,no held-five-FD
 claim. No owned .157job/waiter/reservation or future grant remains; no later
 window is frozen/admitted by this receipt.
+
+
+### R150 current HC launch/readiness diagnostic frozen — 2026-10-21
+
+Plan`38e8c5f88b3305f9e8e7e3c4efcffe7dac2d53df01dfd0320a666a2485d40efe`,
+label`lie-q2-hc-launch-readiness-20261021-r150`. R149 reconstructs the exact
+R146binary, then adds C17 host interval/owned-process IO probes only; full
+HIP fatbin remains`6b3179513c6c6878eadd68dd4ca49b9e7aa64704ce5d3b5b0a89498cb1d02045`.
+Diagnostic binary`50de61f56c60952d53869f94da83effe87ece2cffc74c8eaada18c40bc68ff3b`.
+Normal/ASan/UBSan probe fixtures pass, original call errors propagate, local
+GPU-masked build peak89.25C.15malformed-review and12runner-guard controls pass.
+Classifier dry check initially missed the existing planar vocabulary alias;
+that failure is retained, the explicit role is corrected before freeze and
+current time-weighted coverage must pass the frozen review.
+
+Four host-probed ABBA walks retain original physical2/4/6/8K,newPP2048/
+chunk2048/TG128,C1 AR,noMTP,RAM0/liveOFF/SSD0,capacity262273/YaRN2 and
+identical buffered rowIO. Then exactly two separate fixed2K/TG1 rocprof traces
+verify actual96native versus96fused launches and removal of96SiLU/96narrow
+calls. This is diagnostic/attribution only; no profiled rate is a throughput
+claim. Host interval partitions and GPU union/gaps close independently, with
+no unsupported cross-clock alignment or file-specific IO attribution.
+Predecessor R148 strong`d46af4c2ff1e0f094d3624b0a813ac54b57a7da8c730882f5b82ecaf9e49336f`,
+release`5247bd528e5d3c05cd3ad6647c6667a05bfe449a165dc40b4cad7faa397f76f2`.
+Fresh boot/registry/KFD/modelstat/memory/profiler identity gates precede stage.
+Standing original-FD/GLM-off waivers,no held-five-FD claim.100C,420s perhost
+walk/600s pertrace,3900swhole; collection, frozen CPU review, owned strong
+retirement/release and external checks end this window. No remote build,
+install,tuning,model hash/mutation,foreign cleanup or future grant.
+This note records a frozen plan, not admission or a speedup.
+
+
+### R150 launch/readiness diagnostic closed — 2026-10-21
+
+Four host walks andtwo profiler requests,18original-model jobs,frozen review
+andlauncher exit0. Exact witnesses,96fused launch/96SiLU+96narrow elimination,
+allother prefill counts unchanged,host/GPU partition closure,66hashes and
+independent local CPU/CSV replay pass. Diagnostic only,no throughput/quality
+promotion. Strong`1c700ff8c446ec0301b9240422570085d79057ab32a2e9a3bb31a4177dd03471`;
+release`c0c5a9ac2d3bb2c1db9e4212fde2f65cdb12f9c0b3b6f4bbbf0d10fe341e981f`.
+Two external owned PID/start/group scans empty,KFD empty,modelstat unchanged
+and registry release matches. Original-FD/GLM-off waivers,no held-five-FD claim.
+No owned .157job/waiter/reservation or future grant; no followup window frozen
+or admitted by this closure. No remote build/install/tuning/modelhash/cleanup.

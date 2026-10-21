@@ -817,5 +817,49 @@
       "unchanged_R147_binary_protocol_helpers": true,
       "GPU_used": false
     }
+  },
+  "model_launch_readiness": {
+    "passed": true,
+    "qualification": "docs/development/validation/qwen-hc-launch-readiness-2026-10-21.json",
+    "model_rocprof_launch_proof": true,
+    "native_calls": 96,
+    "fused_calls": 96,
+    "removed_SiLU_calls": 96,
+    "removed_half_narrow_calls": 96,
+    "all_other_prefill_counts_unchanged": true,
+    "complete_chain": [
+      {
+        "case": "profile-control",
+        "calls": {
+          "native": 96,
+          "fused": 0,
+          "silu": 96,
+          "narrow": 96
+        },
+        "total_ns": 82271007
+      },
+      {
+        "case": "profile-candidate",
+        "calls": {
+          "native": 0,
+          "fused": 96,
+          "silu": 0,
+          "narrow": 0
+        },
+        "total_ns": 81582026
+      }
+    ],
+    "profiled_complete_chain_delta_percent": -0.8374529802461228,
+    "throughput_assessed": false,
+    "production_default_changed": false,
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 66,
+      "strong_sha256": "1c700ff8c446ec0301b9240422570085d79057ab32a2e9a3bb31a4177dd03471",
+      "release_sha256": "c0c5a9ac2d3bb2c1db9e4212fde2f65cdb12f9c0b3b6f4bbbf0d10fe341e981f",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    }
   }
 }

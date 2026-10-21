@@ -26,7 +26,9 @@ excluded from model selection and introduces no production mirror allocation.
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.
 The diagnostic model caller now passes32corpus-walk jobs and exact output
-checks. Large intermittent prefill stalls make its model speedup inconclusive;
+checks. [Device traces and host intervals](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LAUNCH-READINESS.md)
+now confirm the fused launches and localize one current stall to data readiness.
+Large intermittent prefill stalls make its overall model speedup inconclusive;
 the positive component is retained and production selection remains unchanged.
 
 The shared-core corpus walk now uses
