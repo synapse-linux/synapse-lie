@@ -176,10 +176,14 @@ are unchanged.
     -0.172%/-0.068%;uniform+0.066%/+0.029%. Pair-order correlation/residual
     uncertainty retained,no minimum gain threshold and no model speed claim.
     [Record](validation/qwen-q2-live-act-2026-10-21.json).
-  - [ ] P04 shared ordinary non-MTP2048row prefill semantic/caller binding,
-    same bench/server core,matched actual-model PP2048/TG128 comparison and
-    actual launch/MTP-exclusion proof before normal admission. Diagnostic
-    component is retained; selectedR165 product unchanged. No phase closure.
+  - [x] P04 shared ordinary non-MTP2048row prefill semantic/caller binding,
+    R175: same bench/server archives/fatbin,all4source signature compositions,
+    normal/sanitizer C17 gate tests,1234intact parent GPU functions plus the
+    exact qualified instance. Internal diagnostic only; no model launch.
+    [Integration record](validation/qwen-q2-live-act-model-integration-2026-10-21.json).
+  - [ ] P04 matched actual-model PP2048/TG128 comparison and actual launch/
+    MTP-exclusion proof before normal admission. Small component signal is
+    retained; selectedR165 product unchanged. No phase closure.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

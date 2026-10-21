@@ -4513,3 +4513,29 @@ synapse-lie-bench measurement contract. Small mixed component means/order
 correlation are retained; actual ordinary non-MTP prefill caller,matched model
 comparison and launch/MTP-exclusion gates remain open before normal admission.
 [Qualification](../development/validation/qwen-q2-live-act-2026-10-21.json).
+
+
+## Q2 store-liveness shared diagnostic caller (R175, October21)
+
+`lie_qwen_routed_live_act_eligible(request, rows, ordinary_prefill)` is an
+additive C17 entry: it admits only the original exact-down shape and rows2048
+with explicit ordinary non-MTP prefill semantics. It changes no request, plan,
+enum, state, cache or metrics layout. ForwardBody derives semantics from its
+session and speculative state; Moe and MoeExperts carry a default-false private
+argument after all existing flags. Predictor, verifier, catchup, batched and
+ordinary decode callers retain native defaults, including MTP trunk prefill.
+
+The source composition and HIP instance require the internal compile option
+`LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=ON`, default OFF and optimized gfx1151 only.
+The private `LIE_DIAG_Q2_LIVE_ACT=1` comparison override is not a public CLI or
+auto-tuning policy. The actual scaled-half caller preserves every original
+weight/input/inverse/tile/bounds/slot/output binding. A failed candidate enqueue
+is propagated without replaying a native fallback. Existing packing/epilogue
+ownership, stream ordering and all kernels' arithmetic remain unchanged.
+
+All four base/grouped/exact/native compositions,normal/sanitized C17 gates and
+actual linked-owner checks pass. Parent GPU bodies/ABI entries and shared bench/
+server fatbin are checked in the linked binaries. This is static/CPU integration
+evidence: no model launch, MTP-exclusion trace, HTTP qualification or model speed
+claim follows from it. Normal R165 remains selected pending the actual-model gate.
+[Record](../development/validation/qwen-q2-live-act-model-integration-2026-10-21.json).

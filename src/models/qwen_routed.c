@@ -79,6 +79,11 @@ bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *
 bool lie_qwen_routed_pair_load_eligible(const lie_qwen_routed_request *r) {
     return lie_qwen_routed_q2_down_diagnostic_eligible(r);
 }
+bool lie_qwen_routed_live_act_eligible(const lie_qwen_routed_request *r,
+                                      uint32_t rows, bool ordinary_prefill) {
+    return ordinary_prefill && rows == 2048 &&
+           lie_qwen_routed_q2_down_diagnostic_eligible(r);
+}
 bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *r,
                                     const lie_qwen_routed_bindings *b) {
     if (!r || !b || !b->weights || !b->input || !b->tiles || !b->bounds || !b->rows_in ||

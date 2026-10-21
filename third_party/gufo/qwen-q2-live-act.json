@@ -7,10 +7,10 @@
   "candidate_file": "kernels/hip/qwen_flash/q2_live_act.hip",
   "shared_numerical_body": "kernels/hip/qwen_flash/routed.hpp",
   "C17_eligibility": "lie_qwen_routed_q2_down_diagnostic_eligible with shared original binding/grid plans; old pair eligibility remains compatible",
-  "compiled_gate": "LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=1 only in standalone gfx1151 qualifier",
+  "compiled_gate": "LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=1 in standalone qualifier or opt-in optimized gfx1151 shared executor; OFF by default",
   "scope": "Q2_K down logicalK640/physicalK768,M2560,BM128/BN48/BK2,256threads",
   "default_enabled": false,
-  "model_selector": false,
+  "model_selector": true,
   "selected_parent_GPU_bodies_identical": 42,
   "static_candidate_resources": {
     "VGPR": 96,
@@ -34,5 +34,9 @@
       "8": -0.06756588903398253
     }
   },
-  "decision": "Retain mixed small skew-routing means for shared actual-model diagnostic qualification. No model selector or default promotion; all timing samples/order analysis preserved."
+  "decision": "Retain mixed small skew-routing means for shared actual-model diagnostic qualification. No model selector or default promotion; all timing samples/order analysis preserved.",
+  "model_selector_scope": "Internal diagnostic only; ordinary non-MTP2048-row prefill semantic/caller and exact-shape gates; no model launch yet",
+  "model_launch_verified": false,
+  "model_performance_assessed": false,
+  "shared_model_integration": "docs/development/validation/qwen-q2-live-act-model-integration-2026-10-21.json"
 }

@@ -208,3 +208,9 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/q2_live_act.hip
   third_party/gufo/qwen-q2-live-act.json)
+
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  adapters/gufo-state/qwen-q2-live-act-candidate-edits.json
+  adapters/gufo-state/qwen-q2-live-act-base-signature-edits.json
+  adapters/gufo-state/qwen-q2-live-act-grouped-signature-edits.json
+  adapters/gufo-state/qwen-q2-live-act-native-signature-edits.json)

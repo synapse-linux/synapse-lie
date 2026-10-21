@@ -1774,6 +1774,13 @@ if(BUILD_TESTING)
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_k_cooperative_recipe.cmake)
   set_tests_properties(qwen-q8-k-cooperative-native-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  foreach(signature IN ITEMS base grouped exact native)
+    add_test(NAME qwen-q2-live-act-${signature}-source-contract COMMAND ${CMAKE_COMMAND}
+      -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DQ2_LIVE_SIGNATURE=${signature}
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q2_live_act_recipe.cmake)
+    set_tests_properties(qwen-q2-live-act-${signature}-source-contract PROPERTIES TIMEOUT 180
+      LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  endforeach()
   add_test(NAME qwen-gdn-host-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_gdn_host_recipe.cmake)
   set_tests_properties(qwen-gdn-host-source-contract PROPERTIES TIMEOUT 180

@@ -138,3 +138,17 @@ or future grant. Model quality, HTTP, 256K/concurrency admission and the overall
 [Portable qualification](../../../../../development/validation/qwen-q2-live-act-2026-10-21.json).
 Evidence: `evidence/q2-ar-prefill-recovery-20261019/r171-q2-live-act/`,
 `r172-q2-live-act/`, `r173-q2-live-act-confirm/`, `r174-q2-live-act-confirm/`.
+
+
+## Later shared-caller build: R175
+
+The opt-in diagnostic is now wired through the same bench/server executor.
+Explicit ordinary non-MTP session semantics reach a common C17 gate for exactly
+2048rows and the qualified original Q2-down shape. All other callers retain
+native defaults. The diagnostic compile option and runtime override both default
+off; the normal R165 product is unchanged. All four signature compositions and
+normal/ASan/UBSan host gates pass. All1234parent GPU functions remain identical;
+one exact R173-qualified body is added, and both frontends share its HIP fatbin.
+This closes source/build binding only. Actual-model launch, unchanged MTP route
+and matched model throughput remain unverified before normal admission.
+[Integration record](../../../../../development/validation/qwen-q2-live-act-model-integration-2026-10-21.json).

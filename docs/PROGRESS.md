@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October21 — Q2 store-liveness shared caller built; actual-model gate remains
+
+R175 adds explicit ordinary non-MTP prefill semantics from ForwardBody through
+Moe/MoeExperts into the common C17 exact2048-row/shape gate. Existing MTP flags
+and catchup/batch/decode defaults are preserved across base,grouped,exact and
+native source compositions; all four source contracts pass. Normal/ASan/UBSan
+C17 tests cover every row count0..4096, false semantics and unsupported requests.
+The first sanitizer launch failed because sandbox ptrace blocks LeakSanitizer;
+the same binary passes outside ptrace with leak detection retained. That exit,
+a corrected initial source anchor and a complete-audit multiplicity correction
+are preserved, not relabelled as successful runs.
+
+Diagnostic build keeps the exact selected R165 object chain, rebuilding only
+executor/batch, the additive C17 policy and the separate qualified HIP instance.
+All1234parent GPU functions and1232 complete metadata entries (including repeated
+module-local entries) remain identical. The single added body/ABI matches R173.
+Both duplicate C17 policy archives and the actual linker owner are verified.
+Bench/server share the same changed archives and complete HIP fatbin. Peak local
+CPU94.375C; no local GPU/model run, remote stage, admission or default promotion.
+
+Selected normal R165 is unchanged. The next gate remains fresh bounded .157
+model comparison at physical2/4/6/8K,PP2048/TG128,plus launch and MTP-exclusion
+proof. No new model performance claim. MTP optimization remains paused.
+[Integration receipt](development/validation/qwen-q2-live-act-model-integration-2026-10-21.json).
+
 ## October21 — Q2 activation-store liveness numerically qualified; model gate open
 
 R171/R172 suppress only wholly dead16-token activation LDS fragments.2993CPU

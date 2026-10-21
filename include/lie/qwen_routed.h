@@ -49,6 +49,10 @@ typedef struct {
 bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *, lie_qwen_routed_plan *);
 /* Common exact-down shape gate; no numerical/phase selector or default change. */
 bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *);
+/* Internal model qualification: exact ordinary non-MTP2048-row prefill only.
+ * Caller carries session semantics; shape alone cannot identify this regime. */
+bool lie_qwen_routed_live_act_eligible(const lie_qwen_routed_request *,
+                                      uint32_t rows, bool ordinary_prefill);
 /* Retained compatibility entry for the isolated paired-code qualifier. */
 bool lie_qwen_routed_pair_load_eligible(const lie_qwen_routed_request *);
 bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *,

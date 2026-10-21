@@ -733,3 +733,12 @@ larger than the means. No model/default selector yet. The small signal is
 retained for explicit ordinary non-MTP shared-caller and actual-model canonical
 comparison,not discarded for magnitude or promoted from component timing.
 [Q2 store-liveness evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-LIVE-ACT.md).
+
+
+R175 closes the source/build part of P04 ordinary non-MTP prefill integration:
+explicit session semantics, common C17 exact2048row/shape gate, preserved native
+MTP/batch/decode defaults across four signatures,normal/sanitizer checks,1234
+intact parent GPU bodies plus the qualified component,identical shared bench/
+server fatbin. Diagnostic disabled by default; actual-model corpus comparison
+and launch/MTP-exclusion proof remain open before normal admission.
+[Integration evidence](validation/qwen-q2-live-act-model-integration-2026-10-21.json).

@@ -185,6 +185,22 @@ set_property(SOURCE
   "LIE_QWEN_HC_DOWN_CHAIN_ENABLED=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 option(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
   "Build the internal original-product Q8 K-cooperation comparison" OFF)
+option(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC
+  "Build the internal ordinary-prefill Q2 live activation-store comparison" OFF)
+if(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "Q2 live activation-store comparison requires optimized gfx1151")
+  endif()
+  target_sources(gufo_qwen38_flash_next PRIVATE
+    "${LIE_ROOT}/kernels/hip/qwen_flash/q2_live_act.hip")
+  set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/q2_live_act.hip"
+    PROPERTIES LANGUAGE HIP)
+  set_property(SOURCE
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    "${LIE_ROOT}/kernels/hip/qwen_flash/q2_live_act.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=1")
+endif()
 set_property(SOURCE
   "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
   "${LIE_ROOT}/kernels/hip/qwen_flash/vector.hip"

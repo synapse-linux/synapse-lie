@@ -7,7 +7,7 @@
 #include "routed.hpp"
 #undef LIE_QWEN_ROUTED_TEMPLATE_ONLY
 #if !defined(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC) || !LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC
-#error "This instance is an opt-in synthetic qualification capability"
+#error "This instance is an opt-in qualification capability"
 #endif
 extern "C" bool lie_hip_qwen_routed_live_act(const lie_qwen_routed_request *r,
                                               const lie_qwen_routed_bindings *b,

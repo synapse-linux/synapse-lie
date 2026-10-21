@@ -1,0 +1,22 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Preserve base expert flags and default-false semantics for other callers.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg) const;",
+      "new": "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg,\n                  bool ordinary_prefill = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg) const {",
+      "new": "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg, bool ordinary_prefill) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  return MoeExperts(l, x, out, n_tokens, error_msg);",
+      "new": "  return MoeExperts(l, x, out, n_tokens, error_msg, ordinary_prefill);"
+    }
+  ]
+}

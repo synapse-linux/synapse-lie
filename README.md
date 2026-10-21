@@ -55,8 +55,9 @@ an observed bandwidth or throughput improvement.
 The separate [Q2 activation-store liveness experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-LIVE-ACT.md)
 passes complete numerical, graph and non-padded-tail qualification. Its small
 skew-routing means remain retained; pair-order effects leave the component
-performance decision uncertain. It has no model/default selector yet. Shared
-ordinary-prefill integration and real-model comparison remain the next gates.
+performance decision uncertain. The shared bench/server executor now has an
+internal ordinary non-MTP prefill diagnostic, disabled by default. Actual-model
+comparison and launch/exclusion proof remain required before promotion.
 
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.
