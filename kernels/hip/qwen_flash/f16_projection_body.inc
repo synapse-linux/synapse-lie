@@ -19,7 +19,12 @@
   static_assert(!kSsmSlidingEpilogue || (kSsmConv && !kStoredHalf &&
     !kHcMix && !kAttention && !kHcUpChains && !kSsmScratchReuse &&
     BM==256 && BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1));
-#if defined(LIE_QWEN_SSM_WAVE16) && LIE_QWEN_SSM_WAVE16
+#if defined(LIE_QWEN_SSM_FEATURE_REUSE) && LIE_QWEN_SSM_FEATURE_REUSE
+  constexpr bool kWave16 = true;
+  static_assert(kSsmConv && BM==512 && BN==128 && BK==1 && WM==16 && WN==1 &&
+    kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue);
+#elif defined(LIE_QWEN_SSM_WAVE16) && LIE_QWEN_SSM_WAVE16
   constexpr bool kWave16 = true;
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==2 &&
     !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
@@ -300,6 +305,11 @@
           else if constexpr (!kHcUpChains)
             acc[i][j] = Wmma(a_hi[i], b_hi, acc[i][j]);
         }
+#if defined(LIE_QWEN_SSM_FEATURE_REUSE) && LIE_QWEN_SSM_FEATURE_REUSE
+        // Bound B-fragment lifetime across useful-output tiles. This is a
+        // compiler scheduling anchor, not an extra device/CTA barrier.
+        __builtin_amdgcn_sched_barrier(0);
+#endif
       }
     }
     __syncthreads();

@@ -26,6 +26,12 @@ The [current-input delivery-lifetime experiment](docs/benchmarks/models/qwen3.8-
 also passes exact outputs but is12.810%slower despite fewer VGPR; it remains
 excluded, preserving all native device/public host functions.
 
+The [larger-feature SSM reuse comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-FEATURE-REUSE.md)
+halves source input-load payload but increases complete operator latency by
+32.406% with bounded compiler scheduling and65.024% with the original spilling
+image. Both pass complete numerical/graph checks and remain diagnostic-only.
+The selected product and its normal native SSM route are unchanged.
+
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.
 The [normal shared-core integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PRODUCT.md)

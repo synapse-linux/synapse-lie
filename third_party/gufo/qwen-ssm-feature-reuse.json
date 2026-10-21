@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "56d42f0ac",
+  "inherited_boundary": "Owned Q8/F16 DenseF16GEMMKernel, original SSM convolution/history, retained MIT notice.",
+  "adaptation": "Double useful features per input tile; BM512/BN128/BK1/WM16/WN1 and two retired output cohorts. Native A/B lookahead, encoded weights and per-output K16 order retained. Compiler scheduling anchor has no device synchronization semantics.",
+  "candidate_files": [
+    "kernels/hip/qwen_flash/f16_projection.hip",
+    "kernels/hip/qwen_flash/f16_projection_body.inc",
+    "src/models/qwen_f16_projection.c"
+  ],
+  "actual_runtime_caller": "tools/qualification/ssm-wave16-gpu.cpp via tools/qualification/ssm_feature_reuse/CMakeLists.txt only",
+  "compiled_gate": "LIE_QWEN_SSM_FEATURE_REUSE_DIAGNOSTIC=1",
+  "default_enabled": false,
+  "model_selector": false,
+  "qualification": "docs/development/validation/qwen-ssm-feature-reuse-2026-10-21.json",
+  "anchored_latency_delta_percent": 32.405959754776845,
+  "unanchored_latency_delta_percent": 65.02415653854383,
+  "normal_device_functions_preserved": 22,
+  "normal_public_host_functions_preserved": 9,
+  "unanchored_immutable_source": {
+    "kernels/hip/qwen_flash/f16_projection.hip": "2db37507a39814622e761006924254882967114e8f4d2e5d93d54cbbb769b086",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "385d5484431cc2b0db1601e039f7870b8b0dd00ea03be86f61ae2b20c6d4ac2f"
+  }
+}

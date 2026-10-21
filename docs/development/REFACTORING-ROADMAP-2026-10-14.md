@@ -127,9 +127,16 @@ are unchanged.
   complete latency+12.810%,0/6pairs favorable, so it remains diagnostic-only.
   Normal22GPU/9publichost functions are exact; the selected product is unchanged.
   - [x] Current-input late-load design implemented and measured; negative retained.
-  - [ ] P01 broader useful-output/fragment reuse with original input lookahead.
+  - [x] P01 larger-feature BM512/BK1 input-reuse implementation and both
+    compiler images measured in R157–R160. Exact full arrays/FP64/graphs pass;
+    anchored+32.406%,unfenced+65.024%,both0/6favorable pairs. Both excluded;
+    21hashes/full CPU replay/external retirement pass per window.
+  - [ ] P01 broader fragment reuse; actual compiler/device LDS envelope for
+    a larger K stage remains unverified.64KiB was a design budget,not a
+    measured hardware ceiling. Large Q2-down/IQ2/HC mechanisms remain open.
   No unchanged-product model rerun, MTP resumption or broader phase closure.
   [Result](validation/qwen-ssm-input-late-2026-10-21.json).
+  [Feature-reuse result](validation/qwen-ssm-feature-reuse-2026-10-21.json).
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
   exhaustive scale/code packing and48timedarrays pass; complete operator

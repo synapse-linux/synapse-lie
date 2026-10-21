@@ -4385,3 +4385,22 @@ No wire,state/cache,metrics or request layout changes. The numerical checker
 uses the same complete archived arrays and additionally rejects matching
 unwritten/nonfinite required stores; no benchmark/Harbor behavior is patched.
 [Qualification](../development/validation/qwen-ssm-input-late-2026-10-21.json).
+
+## Diagnostic SSM useful-feature reuse (October21)
+
+`lie_qwen_f16_ssm_feature_reuse_plan_make` appends a C17 diagnostic route
+without changing existing enum values or the plan layout. Original M16384/K2560
+at1024..8192rows uses512threads,grid_y32 and native token/boundary geometry;
+refusal leaves output unchanged. GPU qualification covers1024..2049rows only.
+`lie_hip_qwen_f16_ssm_feature_reuse` exists only under
+`LIE_QWEN_SSM_FEATURE_REUSE_DIAGNOSTIC=1`. Borrowed buffers/stream, alignment,
+channels/taps and enqueue-error semantics match the original contract. One
+candidate projection and the original boundary are enqueued; no allocation,
+host synchronization or fallback after an accepted enqueue is introduced.
+No normal model selector or wire/state/cache/metrics/request layout changes.
+
+The checked-in compiler scheduling anchor emits no extra device barrier.
+The unfenced experiment binds a separately retained immutable source/object
+image. Both pass exact arrays/graphs but regress latency and remain excluded.
+Ordinary builds preserve22GPU/9public host functions byte for byte.
+[Qualification](../development/validation/qwen-ssm-feature-reuse-2026-10-21.json).

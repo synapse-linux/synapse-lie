@@ -68,28 +68,30 @@ def timing_check(t):
    latency_delta_pct=(candidate/native-1)*100,improving_pairs=sum(x['candidate_ms']<x['native_ms'] for x in t[2:]),
    model_throughput_claim=False)
 
-def log_check(logs,group4,input_late=False):
+def log_check(logs,group4,input_late=False,feature_reuse=False):
  assert logs[-1]==dict(complete=True,cases=11,graph_replays=3,refusals=19,closed=True,archive_closed=True,performance_assessed=True)
  cases=[x for x in logs if 'case' in x]
  assert len(cases)==11
  for i,row in enumerate(cases):
-  assert row==dict(case=i,rows=ROWS[i],graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2,**({'input_late':1} if input_late else {'row_group':4} if group4 else {'wave_variant':1}))
+  assert row==dict(case=i,rows=ROWS[i],graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2,**({'feature_tile':512} if feature_reuse else {'input_late':1} if input_late else {'row_group':4} if group4 else {'wave_variant':1}))
  timing=timing_check([x for x in logs if 'timing_round' in x])
  timed=[x for x in logs if 'timing_full_arrays_verified' in x]
  assert len(timed)==8
  for i,x in enumerate(timed):assert x==dict(timing_full_arrays_verified=True,round=i,banks=3,arms=2,reference_case=10,deduplicated_to_retained_full_arrays=True)
  assert [x for x in logs if 'dispatch_graph' in x]==[
-   dict(dispatch_graph=True,kernel_nodes=4,block256=4,block512=0,distinct_projection_functions=2) if group4 or input_late else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1)]
+   dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1,distinct_projection_functions=2,candidate_grid_y=32) if feature_reuse else dict(dispatch_graph=True,kernel_nodes=4,block256=4,block512=0,distinct_projection_functions=2) if group4 or input_late else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1)]
  assert len(logs)==29
  return timing
 
 def check(root,expected_sha):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1') and p['cases']==['fixture'] and p['performance_assessed']
+ p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1','synapse-lie.ssm-feature-reuse-component.v1') and p['cases']==['fixture'] and p['performance_assessed']
  group4=p['schema']=='synapse-lie.ssm-group4-component.v1'
  assert p['array_encoding']=='interleaved-16k-v1'
  logs=[json.loads(s)for s in(root/'fixture.jsonl').read_text().splitlines()]
- timing=log_check(logs,group4,p['schema']=='synapse-lie.ssm-input-late-component.v1')
+ timing=log_check(logs,group4,
+   p['schema']=='synapse-lie.ssm-input-late-component.v1',
+   p['schema']=='synapse-lie.ssm-feature-reuse-component.v1')
  witness=[json.loads(x)for x in(root/'arrays.bin.gz.witness.jsonl').read_text().splitlines()]
  assert len(witness)==44
  for i,w in enumerate(witness):

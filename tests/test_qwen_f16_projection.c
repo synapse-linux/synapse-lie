@@ -151,6 +151,21 @@ int lie_test_f16_projection_policy(void) {
     for(size_t n=1024;n<=8192;++n){
       lie_qwen_f16_projection_plan base,candidate;
       CHECK(lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_SSM,n,16384,2560,&base));
+      CHECK(lie_qwen_f16_ssm_feature_reuse_plan_make(n,16384,2560,&candidate));
+      CHECK(candidate.route==LIE_QWEN_F16_CONV_FEATURE_REUSE&&candidate.threads==512&&candidate.grid_y==32);
+      candidate.route=base.route;candidate.threads=base.threads;candidate.grid_y=base.grid_y;
+      CHECK(!memcmp(&candidate,&base,sizeof base));
+    }
+    p=intact;
+    CHECK(!lie_qwen_f16_ssm_feature_reuse_plan_make(1023,16384,2560,&p));
+    CHECK(!lie_qwen_f16_ssm_feature_reuse_plan_make(8193,16384,2560,&p));
+    CHECK(!lie_qwen_f16_ssm_feature_reuse_plan_make(2048,16383,2560,&p));
+    CHECK(!lie_qwen_f16_ssm_feature_reuse_plan_make(2048,16384,2528,&p));
+    CHECK(!lie_qwen_f16_ssm_feature_reuse_plan_make(2048,16384,2560,NULL));
+    CHECK(!memcmp(&p,&intact,sizeof p));
+    for(size_t n=1024;n<=8192;++n){
+      lie_qwen_f16_projection_plan base,candidate;
+      CHECK(lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_SSM,n,16384,2560,&base));
       CHECK(lie_qwen_f16_ssm_input_late_plan_make(n,16384,2560,&candidate));
       CHECK(candidate.route==LIE_QWEN_F16_CONV_INPUT_LATE);
       candidate.route=base.route;CHECK(!memcmp(&candidate,&base,sizeof base));

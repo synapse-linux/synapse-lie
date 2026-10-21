@@ -504,7 +504,7 @@ admission are the parent; their existence must not be counted as new work.
 
 | Proposal / phase | What remains to implement or demonstrate | Current limit and next discriminating evidence |
 |---|---|---|
-| P01 dense Q8/F16/BF16/F32 fragment reuse; prefill and ready-row buckets separately | A reached-shape implementation that retains weights/fragments across more useful rows or output work, beyond the reuse already present | Fixed-K, output-row grouping, planar SSM and staging negatives test particular axes. Map current loads/resources first; compare complete operators at actual stored and activation types, then matched PP2048/TG128. No automatic dtype conversion. |
+| P01 dense Q8/F16/BF16/F32 fragment reuse; prefill and ready-row buckets separately | Broader reached-shape reuse beyond the measured BM512/BK1 SSM implementation; support for a larger K stage remains unverified | R158/R160 halve logical input loads but regress complete latency32.406%/65.024%; both excluded. These negatives test this geometry/compiler pair, not all reuse. Fixed-K, output-row grouping, planar SSM and staging also test particular axes. Compare complete operators at actual types, then matched PP2048/TG128. No automatic dtype conversion or unmeasured hardware ceiling. |
 | P02 IQ2 decoded-fragment sharing; repeated expert rows | Reuse reconstructed grid/sign/scale fragments across rows selecting the same expert, rather than repeating decoding | Distinct from table-in-LDS and sign-arithmetic trials. Keep IQ2 encoded values, scale/reduction boundaries, expert/slot identity; exhaustive decoder plus full routed-chain oracle before timing. |
 | P03 native expert panel lookahead | A bounded, demand-backed panel/activation delivery design that removes measured exposed work on the current parent | Raw prefetch, register staging and pingpong already have experiments; a retry needs a concrete changed dependency/layout, not a renamed depth toggle. Charge preparation, barriers, spills and consumer latency together. |
 | P04 routed live-row item policy | Finer selection of full/tail work using real expert-row counts and a shared gate/up/down descriptor map | Grouping, compaction and paired gate/up/SwiGLU already exist. Prove removed padded work and count routing/packing/scatter/combine costs; preserve original weighted slot order. |
@@ -627,7 +627,30 @@ checks,21hashes and independent full CPU replay/external retirement pass.
 The diagnostic remains excluded;22ordinary device and9public host functions
 are byte-identical, with no model selector. The current reached symbol is
 matched in full against R154 to avoid a sliding-epilogue sibling collision.
-Broader useful-output/fragment reuse remains unimplemented; preserve native
-input lookahead when designing it. This is not a veto on every pipeline,
+Broader useful-output/fragment reuse was still unimplemented at R156;
+R157–R160 below measure one such design with native input lookahead.
+This is not a veto on every pipeline,
 phase or model, and adds no PP/TG claim.
 [Evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-INPUT-LIFETIME.md).
+
+### Larger useful-feature reuse — R157–R160
+
+The reached stacked SSM candidate doubles useful features per input tile at
+unchanged per-thread logical accumulators and original ordered K16 arithmetic.
+Source input-load payload halves; weight payload remains equal. BM512/BK1 and
+sixteen waves use40KiB LDS, two output cohorts and more K-loop barriers. These
+are source budgets, not measured DRAM traffic, occupancy or a bandwidth ceiling.
+
+R158's compiler scheduling anchor removes initial private scratch but increases
+complete latency32.406%,0/6favorable pairs. R159/R160 separately bind the exact
+original unfenced numerical image with a bounded32B/thread private frame;
+complete latency increases65.024%,0/6. Both pass full numerical/FP64/graph/tail
+checks,21hashes, full independent CPU replay and external closure. The normal
+22device/9public host functions are exact and no model selector is added.
+
+This implementation is measured negative, not an unimplemented proposal.
+Broader fragment reuse, actual device/compiler support for an81920-byte LDS
+larger-stage alternative, Q2-down/IQ2 decoded delivery and HC projection remain
+open. The chosen64KiB design budget does not establish a hardware limit.
+Selected R153 and MTP pause are unchanged.
+[Evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-FEATURE-REUSE.md).

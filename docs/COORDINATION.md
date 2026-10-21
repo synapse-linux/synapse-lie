@@ -1,5 +1,64 @@
 # DS4 / synapse-lie coordination
 
+## October21 — R160 released; both feature-reuse images remain excluded
+
+R160 plan `965cc0874f56d96f3db063afdb4062673d90b9245130cecb7f939398f704e4b6`
+completes the separately budgeted unfenced SSM comparison and review exit0.
+All21hashes and independent full-array CPU replay match; complete latency
+4.371->7.214ms(+65.024%,0/6improving pairs). No normal selector is admitted.
+Strong `23d7675492858aa893f9bdefeb1f02f6fcf4bce27be8afb4953d01f768341d1d`;
+release `3cf4c00976aeb611b5b7f595502cfc6de41d27a2a424165a542cba58b2632a27`.
+Two external owned PID/start/group scans,KFD,unchanged model metadata and exact
+registry release checks pass. R158's anchored comparison is also fully closed
+and verified below. The selected R153 product is unchanged. No owned GPU job,
+waiter,reservation or future grant remains. Standing original-FD/GLM-off
+waivers apply without a held/released-FD claim. No model inference/hash/mutation,
+remote build/install/tuning or foreign cleanup. New work needs fresh admission.
+
+## October21 — R158 released; separately budgeted unanchored R160 frozen
+
+R158 plan `c441e7bc56d37dd03837646e1c5d42e32773f144bab21f16a002beb00d24d3d6`
+passes all numerical/graph/timed-output checks,21hashes and identical remote
+full-array CPU replay. Complete latency4.369->5.784ms(+32.406%):no model
+selection. Strong `1d25572f7b686840355c5b9b8f598518a664036d11f9dff65ac03633ccc3dfae`;
+release `4074598138d435bc1a72e6241f67c0cb14ab185819efe9a2ea926be2d4e720bf`.
+Independent external retirement/KFD/modelstat/registry checks pass.
+
+R160 plan `965cc0874f56d96f3db063afdb4062673d90b9245130cecb7f939398f704e4b6`
+is a separate comparison of the retained original unanchored feature-tile
+object. The actual loaded23GPUfunctions match that immutable object,including
+all22native functions. This explicitly budgets32private bytes/thread (7spilled
+VGPR),at most8MiB over the full grid; actual traffic/speed are unmeasured.
+The original source image is retained and hashed separately from the current
+anchored root source. All11cases/full arrays/FP64/graphs/timed outputs and
+independent review remain unchanged. No numerical gate is relaxed. The run
+measures compiler schedule/scratch cost rather than treating zero spills as
+speed. Fixture900s,whole2400s,CPU100C; fresh live boot/KFD/registry/modelstat/
+memory gates and strong/release/external retirement remain mandatory. Standing
+original-five-FD/GLM-off waivers apply without a held-FD claim. No model inference,
+remote build/install/tuning/hash/mutation/foreign cleanup or future grant.
+This frozen record is not admission and adds no normal model selector.
+
+
+## October21 — SSM feature reuse R158 frozen, admission pending
+
+Plan `c441e7bc56d37dd03837646e1c5d42e32773f144bab21f16a002beb00d24d3d6`
+(`evidence/q2-ar-prefill-recovery-20261019/r158-ssm-feature-reuse/window-plan.json`)
+binds one synthetic original-Q8/F16 SSM complete-operator comparison. Candidate
+BM512/BN128/BK1/WM16/WN1 uses512threads and40KiB LDS, retaining native A/B
+lookahead and per-output K16 order. Two output cohorts reuse retired scratch;
+compiler operand scheduling eliminates initial spills, without extra device
+synchronization. Initial/spilling objects are retained but never run. Current
+qualifier exactly matches the23-function object:22native plus one candidate.
+All arrays,required stores,tails,FP64,graphs and complete timed outputs remain
+gated. Bounds:fixture900s,whole2400s,CPU100C; fresh boot/KFD/registry/model stat/
+memory checks against the exact R156 release. Standing owner original-five-FD/
+GLM-off waivers apply without a held-FD claim. Owned strong retirement/release,
+independent external scans and full-array CPU replay required. No model inference,
+model hash/mutation,remote build/install/tuning/foreign cleanup or future grant.
+No normal selector is added. This record is not GPU admission; MTP stays paused.
+
+
 ## October21 — SSM R156 released and independently replayed
 
 Plan `2ed22011b2180eef91ded033e0a1f5eb673fd1a7049a53643a17391981195252`

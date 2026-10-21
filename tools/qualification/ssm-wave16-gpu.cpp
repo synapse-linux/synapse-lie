@@ -19,21 +19,27 @@
 
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC) && LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC
+#if defined(LIE_QWEN_SSM_FEATURE_REUSE_DIAGNOSTIC) && LIE_QWEN_SSM_FEATURE_REUSE_DIAGNOSTIC
+static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_feature_reuse;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=true;
+static constexpr unsigned kVariant=512;
+static constexpr const char *kVariantField="feature_tile";
+static constexpr const char *kOperator="ssm-feature-reuse";
+#elif defined(LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC) && LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_input_late;
-static constexpr bool kGroup4=false,kInputLate=true;
+static constexpr bool kGroup4=false,kInputLate=true,kFeatureReuse=false;
 static constexpr unsigned kVariant=1;
 static constexpr const char *kVariantField="input_late";
 static constexpr const char *kOperator="ssm-input-late";
 #elif defined(LIE_QWEN_SSM_GROUP4_DIAGNOSTIC) && LIE_QWEN_SSM_GROUP4_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_group4;
-static constexpr bool kGroup4=true,kInputLate=false;
+static constexpr bool kGroup4=true,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=4;
 static constexpr const char *kVariantField="row_group";
 static constexpr const char *kOperator="ssm-row-group4";
 #else
 static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_wave16;
-static constexpr bool kGroup4=false,kInputLate=false;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=1;
 static constexpr const char *kVariantField="wave_variant";
 static constexpr const char *kOperator="ssm-wave16";
@@ -224,9 +230,16 @@ int main(int argc,char**argv) {
           require(projections<2 && params.blockDim.x==256,"Unexpected grouped projection");
           projection_functions[projections++]=params.func;
         }
+        if(kFeatureReuse && params.gridDim.x==16 && params.gridDim.z==1){
+          require(projections<2 &&
+              ((params.gridDim.y==64 && params.blockDim.x==256) ||
+               (params.gridDim.y==32 && params.blockDim.x==512)),
+              "Unexpected feature-reuse projection geometry");
+          projection_functions[projections++]=params.func;
+        }
         if(params.blockDim.x==512){
           ++wave16_blocks;
-          require(params.gridDim.x==16&&params.gridDim.y==64&&params.gridDim.z==1,
+          require(params.gridDim.x==16&&params.gridDim.y==(kFeatureReuse?32u:64u)&&params.gridDim.z==1,
                   "Unexpected wave16 projection grid");
         }else{
           require(params.blockDim.x==256,"Unexpected native SSM block size");
@@ -238,6 +251,11 @@ int main(int argc,char**argv) {
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");
         std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":4,\"block512\":0,\"distinct_projection_functions\":2}");
+      }else if constexpr(kFeatureReuse){
+        require(native_blocks==3 && wave16_blocks==1 && projections==2 &&
+                projection_functions[0]!=projection_functions[1],
+                "Feature-reuse/native projection functions must be distinct");
+        std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":3,\"block512\":1,\"distinct_projection_functions\":2,\"candidate_grid_y\":32}");
       }else{
         require(native_blocks==3&&wave16_blocks==1,"SSM native/diagnostic launch ownership mismatch");
         std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":3,\"block512\":1}");

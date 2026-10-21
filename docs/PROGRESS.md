@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — useful-feature SSM reuse measured and excluded
+
+R157–R160 implement and qualify a distinct P01 useful-output reuse design:
+BM512/BN128/BK1/WM16/WN1 retains original Q8/F16 values, input/weight lookahead,
+ordered K16 accumulation and convolution/history. Source input-load payload
+halves; weights stay equal. This is not measured DRAM traffic or speed.
+The512-thread candidate uses40KiB LDS and two retired output cohorts.
+
+R158's bounded compiler scheduling removes initial32B/thread private scratch,
+but complete latency grows4.369->5.784ms(+32.406%,0/6favorable pairs).
+R159/R160 independently link and admit the immutable original spilling image
+with an explicit resource budget:4.371->7.214ms(+65.024%,0/6). Neither is
+promoted. No numerical gate is relaxed to test the second compiler image.
+Both pass11cases,22complete array pairs,44FP64 witnesses,19invalid bindings,
+three graph continuations and all48complete timed outputs. Each window has
+21verified hashes, identical full-array CPU replay and external retirement.
+Four focused normal/sanitizer CTests and18checker rejection controls pass.
+Final review also corrects a shared reviewer schema-dispatch literal that
+would misroute legacy plans. Four entry modes now pass; both frozen feature
+log/timing reviews reproduce exactly. Original reviewer hashes remain retained;
+the array checker and GPU results are unchanged.
+
+The normal22GPU/9public host functions remain byte-identical; no normal model
+selector, model rerun or PP/TG claim is added. R153 stays selected. The chosen
+LDS budget is not a verified hardware ceiling; larger-stage support remains
+unverified. Broader reuse, expert-chain/HC work and2300PP/37AR remain open.
+MTP optimization stays paused. Both windows are fully released.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-FEATURE-REUSE.md).
+[Portable receipt](development/validation/qwen-ssm-feature-reuse-2026-10-21.json).
+
 
 ## October21 — automatic RAM cache qualified on the original Qwen model
 
