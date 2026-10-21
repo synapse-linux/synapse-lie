@@ -45,20 +45,54 @@ Within the Q8 row, the selected K-cooperative input projections cost8.693190ms,
 the ordinary vector projections5.176077ms, and vocabulary2.860571ms. The
 generic non-gated vector has97 calls at the same output grid that combine
 SSM output, attention output, shared-expert down and PLE value roles with
-different K. Grid and name alone cannot attribute those roles' separate costs;
-the aggregate host dispatch snapshot is not per-launch correlation. The
-portable record retains every actual shape instead of inventing that mapping.
-Small-GEMM specialization type1 means prepared F16 operands, not necessarily
-F16 in the original tensor table. Stored types must remain separately priced.
+different K. Grid and name alone cannot attribute those roles' separate costs.
+A subsequent source/neighborhood replay resolves those calls against the
+retained exact R165 executor, preceding activation quantizers/recurrences and
+host role counts. An incompatible predecessor is rejected. This is explicitly
+source-derived attribution, not recorded per-launch matrix pointers.
+
+| Q8 role | K / output rows | Calls | Kernel time, ms | Logical weight payload per step, bytes |
+|---|---|---:|---:|---:|
+| SSM stacked input | 2560 / 16384 | 36 | 6.834836 | 1,604,321,280 |
+| Vocabulary | 2560 / 248320 | 1 | 2.860571 | 675,430,400 |
+| SSM output | 6144 / 2560 | 36 | 2.665693 | 601,620,480 |
+| Attention stacked input | 2560 / 13312 | 12 | 1.858354 | 434,503,680 |
+| Attention output | 6144 / 2560 | 12 | 0.887738 | 200,540,160 |
+| Shared gate/up, two matrices | 2560 / 640 | 48 | 0.841699 | 167,116,800 |
+| Shared down | 640 / 2560 | 48 | 0.459593 | 83,558,400 |
+| PLE key | 2560 / 10240 | 1 | 0.139956 | 27,852,800 |
+| Indexer query | 2560 / 512 | 12 | 0.091319 | 16,711,680 |
+| Indexer key | 2560 / 128 | 12 | 0.050080 | 4,177,920 |
+| PLE value | 2560 / 2560 | 1 | 0.039999 | 6,963,200 |
+
+All219 Q8 calls reconcile. The payload is3,822,796,800bytes across all327
+original target/shared Q8 tensors;10 MTP-only Q8 tensors are excluded. Each
+row prices one logical pass using the original34-byte/32-weight blocks and
+actual stacked dimensions. It excludes repeated loads, activations, state,
+other formats and cache/transaction effects. It is **not measured DRAM traffic**
+or a measured bandwidth ceiling. Small-GEMM specialization type1 means prepared
+F16 operands, not necessarily F16 in the original tensor table.
+
+The trace is also a first-step diagnostic with`--warmups 0 --gen-tokens 1`.
+The retained C17 graph owner executes a new shape eagerly before later capture
+and replay. This source/command evidence does not establish steady replay cost.
+Two gaps dominate:3.342348ms between the first shared-down and routed-input
+quantizer, then2.565788ms before the first IQ2 expert kernel. Together they
+account for5.908136ms; the remaining gaps total3.645985ms. The cause of those
+two pauses is unproven without API/initialization evidence. Do not call them
+PLE waits or a sustained reactive penalty. A subsequent bounded AR diagnosis
+must distinguish first eager execution, graph capture and established replay.
+All gaps and slow samples remain retained; none is excluded from accounting.
 
 The fixed Q8 and HC costs justify keeping ordinary-AR investigation separate
 from the prefill SSM matrix instrument. They do not yet choose an optimization:
-full read budgets, cache/DRAM traffic, dependency cost and sustained/long-context
-behavior remain unqualified. No bandwidth ceiling is inferred. A single-step
+remaining-format/intermediate read budgets, cache/DRAM traffic, dependency cost
+and sustained/long-context behavior remain unqualified. No bandwidth ceiling
+is inferred. A single-step
 trace cannot dismiss attention at deep context or multi-row amortization.
 
 [Portable attribution and limits](../../../../../development/validation/qwen-selected-ar-attribution-2026-10-21.json).
-The reproduction script and exact replay result are retained in
+The reproduction scripts (`analyze.py` followed by `roles.py`) and replay results are retained in
 `evidence/q2-ar-prefill-recovery-20261019/ar-direction-audit-20261021/`.
 No GPU workload, selected product change or new speed gain accompanies this audit.
 

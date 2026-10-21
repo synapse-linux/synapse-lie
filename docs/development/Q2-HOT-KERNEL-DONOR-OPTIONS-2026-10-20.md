@@ -892,9 +892,16 @@ Q8 dense/vocabulary50.622%, HC20.368%, routed experts14.004%, small F16-compute
 projections5.454%. All1,473dispatches/36names and phase totals reconcile with
 the frozen R166 review. This is one profiled step at2K, not sustained TG128 or
 long-context evidence. A9.554121ms trace gap remains unattributed; it is not
-automatically removable reactive latency. Role/shape read budgets remain open
-where the same generic kernel/grid combines different K values. This closes
-the short-context cost table, not resource causality or a performance family.
+automatically removable reactive latency. Exact-source/neighborhood/host-count
+replay now resolves the Q8 role aliases and prices all327 target Q8 tensors:
+3,822,796,800 logical encoded weight bytes per step, not DRAM transactions.
+The generic output kernel costs2.665693ms for SSM,0.887738ms for attention,
+0.459593ms for shared down and0.039999ms for PLE value. Other Q8 roles remain
+separate in the record. The cold first step is not steady graph replay:
+two gaps around the first routed-input preparation and IQ2 call contribute
+5.908136ms. Their cause remains unproven. Distinguish eager/capture/replay before
+changing sustained reactive policy. This closes cost/payload attribution,
+not resource causality or a performance family.
 [AR attribution](validation/qwen-selected-ar-attribution-2026-10-21.json).
 
 R185 advances the second item locally while .157 is unreachable. The native

@@ -216,10 +216,15 @@ are unchanged.
       Q8 dense/vocabulary50.622%, HC20.368%, routed experts14.004%.
       One profiled step at2K only; no new throughput or resource-cause claim.
       [Record](validation/qwen-selected-ar-attribution-2026-10-21.json).
-    - [ ] Resolve ordinary-AR role/shape cost and read/dependency budgets;
-      the generic output-grid alias combines different K/roles. Investigate
-      trace gaps without equating profiler gaps with recoverable host time.
-      Sustained TG128, deeper contexts and multi-row coverage stay separate.
+    - [x] Resolve Q8 roles through exact-source/trace-neighborhood/host-count
+      agreement:219 calls,327 target Q8 tensors,3,822,796,800 logical weight
+      bytes per step. Generic-grid aliases are separated; this is not a
+      per-launch argument capture or a measurement of DRAM transactions.
+    - [ ] Complete remaining-format/intermediate read/dependency budgets and
+      distinguish first eager, capture and established AR replay. Two initial
+      routed-path gaps account for5.908136 of9.554121ms in the single cold-step
+      trace; their cause is unproven. Do not target them as sustained reactive
+      overhead. TG128, deeper contexts and multi-row coverage stay separate.
     R180 read-only actual-target metadata intake is complete;64explicitgfx1151
     definitions,KiB FETCH_SIZE and SQC-based LDS metric spelling are recorded.
     That metadata-only checkpoint identified no bottleneck.

@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — Q8 role budgets resolved; cold AR gaps cannot rank replay work
+
+The retained selected-R165 executor, R166 trace neighborhoods and host counts
+resolve all219 Q8 calls into11roles. All327 original target/shared Q8 tensors
+price to3,822,796,800bytes for one logical weight pass;10 MTP-only tensors stay
+excluded. This is not actual DRAM traffic or a measured bandwidth ceiling.
+SSM input6.834836ms, vocabulary2.860571ms and SSM output2.665693ms dominate
+the Q8 subtotal. An incompatible neighborhood is rejected by the CPU replay.
+
+The single-step command has no warmup. C17 graph ownership executes the first
+shape eagerly, then permits capture/replay. Two initial routed-path gaps sum
+to5.908136ms of9.554121ms; their cause is unproven and must not be counted as
+sustained reactive overhead. The next AR diagnostic must observe first eager,
+capture and established replay separately. No gap/sample is removed.
+
+A fresh SSH check again exits255 (`No route to host`) before stage. No GPU
+run or product change occurs. The prior SSM/counter fixtures remain prepared;
+current targets, causal diagnosis and broader acceptance remain open.
+[Attribution and source-bound budgets](development/validation/qwen-selected-ar-attribution-2026-10-21.json).
+
 ## October21 — selected ordinary-AR costs audited separately from prefill
 
 CPU-only reanalysis of the saved R166 selected-R165 trace classifies all1,473
