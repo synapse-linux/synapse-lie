@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#if defined(LIE_QWEN_SSM_INPUT_LATE) && LIE_QWEN_SSM_INPUT_LATE
+  static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
+    kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue);
+#endif
   // DenseF16SsmGemm already requires this M/K shape before launch.
   // Keep batch dynamic, including ragged token tiles and history tails.
   const std::size_t m = kSsmConv ? 16384 : runtime_m;
@@ -154,6 +159,7 @@
       }
 #endif
     }
+#if !defined(LIE_QWEN_SSM_INPUT_LATE) || !LIE_QWEN_SSM_INPUT_LATE
 #pragma unroll
     for (int p = 0; p < kBPer; ++p) {
       const int kb = kb0 + (((p * kBlockThreads) + tid) % BK);
@@ -170,11 +176,12 @@
         }
       }
     }
+#endif
   };
 
   const __half2 magic = __floats2half2_rn(-1152.0F, -1152.0F);
   const __half2 zero2 = __floats2half2_rn(0.0F, 0.0F);
-  const auto commit_stage = [&]() {
+  const auto commit_stage = [&](int kb0) {
 #pragma unroll
     for (int p = 0; p < kAPer; ++p) {
       const int idx = (p * kBlockThreads) + tid;
@@ -219,7 +226,15 @@
       const int kk = idx % BK;
 #pragma unroll
       for (int c = 0; c < 4; ++c) {
+#if defined(LIE_QWEN_SSM_INPUT_LATE) && LIE_QWEN_SSM_INPUT_LATE
+        // Load only the current input stage, never retain the next B panel
+        // across the WMMA accumulators. Weight lookahead stays unchanged.
+        const auto* src = b_ptr[p] ? reinterpret_cast<const uint4*>(
+            b_ptr[p] + (kb0 + kk) * 32) : nullptr;
+        s_b[kk][t][swizzle(t, c)] = src ? src[c] : make_uint4(0u,0u,0u,0u);
+#else
         s_b[kk][t][swizzle(t, c)] = b_data[p][c];
+#endif
       }
     }
   };
@@ -239,7 +254,7 @@
 
   fetch_stage(0);
   for (int kb0 = 0; kb0 < num_kb; kb0 += BK) {
-    commit_stage();
+    commit_stage(kb0);
     __syncthreads();
     if (kb0 + BK < num_kb) {
       fetch_stage(kb0 + BK);

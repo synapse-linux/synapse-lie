@@ -121,6 +121,15 @@ are unchanged.
   - [ ] Larger dense/expert/HC-projection work and2300PP/37AR objectives.
   No MTP optimization resumption or whole-phase closure.
   [Product record](validation/qwen-hc-down-chain-product-2026-10-21.json).
+  R155/R156 close one distinct SSM operand-lifetime experiment: defer only
+  activation loads to current LDS commit while retaining weight lookahead.
+  Exact11cases/22arrays/44FP64/threegraphs and21hashes/CPUreplay/external pass;
+  complete latency+12.810%,0/6pairs favorable, so it remains diagnostic-only.
+  Normal22GPU/9publichost functions are exact; the selected product is unchanged.
+  - [x] Current-input late-load design implemented and measured; negative retained.
+  - [ ] P01 broader useful-output/fragment reuse with original input lookahead.
+  No unchanged-product model rerun, MTP resumption or broader phase closure.
+  [Result](validation/qwen-ssm-input-late-2026-10-21.json).
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
   exhaustive scale/code packing and48timedarrays pass; complete operator

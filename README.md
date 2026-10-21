@@ -22,6 +22,9 @@ separates unimplemented mechanisms, retained experiments and qualification gaps.
 The [lossless local Q8 panel experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md)
 passes numerical checks but increases complete SSM latency by2.205%; it remains
 excluded from model selection and introduces no production mirror allocation.
+The [current-input delivery-lifetime experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-INPUT-LIFETIME.md)
+also passes exact outputs but is12.810%slower despite fewer VGPR; it remains
+excluded, preserving all native device/public host functions.
 
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.

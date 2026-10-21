@@ -23986,3 +23986,41 @@ unchanged,exact release tail. Standing original-FD/GLM-off waivers apply without
 a held-FD claim. No owned GPU job, waiter, reservation or future grant remains.
 No remote build/install/tuning/model hash/mutation or foreign cleanup.
 [Full samples and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PRODUCT.md).
+
+
+## 2026-10-21 — current-parent SSM input-lifetime candidate excluded
+
+R155/R156 target the current R154 trace's largest exact prefill kernel:
+original Q8_0/F16 stacked SSM,149.508ms/36calls. The candidate preserves
+BM256/BN128/BK2/eightwaves,encoded values,K16 WMMA order,convolution/history
+and both launches; only B input lifetime changes from next-stage register
+lookahead to current LDS commit. VGPR220->212,static instructions3877->3856,
+LDS49152/SGPR19/zero spills unchanged. These are static facts, not speed or
+occupancy proof. A preliminary partial-symbol selector matched an unreached
+sliding sibling; corrected full-symbol binding to the actual R154 trace and
+the original erroneous record are retained before GPU admission.
+
+All11cases,22complete arrays,44FP64 witnesses,22one-bit controls,19invalid
+bindings,three changed-input graph continuations and48timed complete-array
+checks pass. The independent raw checker additionally rejects matching
+poisoned/NaN/infinite required outputs;17checker defects reject. Four C17
+normal/sanitizer tests pass. Full remote CPU replay agrees exactly with the
+frozen review over2,400,316,160compared bytes per arm; raw1,462,789,143-byte gzip
+is retained remotely, not claimed local.21artifact hashes verify.
+
+Complete latency4.418285739->4.984249433ms(+12.809577%),0/6favorable pairs:
+retain the negative diagnostic, no model selector or full-model speed claim.
+The ordinary compile retains22GPU and9public host functions byte-identically
+and omits the candidate. R153 remains selected with the accepted HC epilogue;
+MTP optimization stays paused. Broader useful-output/fragment reuse remains
+open; this result argues against simply shortening operand lookahead.
+
+Plan `2ed22011b2180eef91ded033e0a1f5eb673fd1a7049a53643a17391981195252`;
+strong `bdde4051a497c78a2d35860d0e93e1c9ea6e545353efb788d5c5e0398f1da312`;
+release `20bbe6182da40b55fb9aec83ba80930308178f0deefa9881586d4a5b2c17100d`.
+External scans verify owned retirement,KFD empty,model metadata unchanged and
+exact release tail; standing original-FD/GLM-off waivers, no held-FD claim.
+No model inference/hash/mutation,remote build/install/tuning/foreign cleanup,
+waiter,reservation or future grant. This closes one negative experiment, not
+the larger dense/expert work or2300PP/37ordinaryAR goals.
+[Full report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-INPUT-LIFETIME.md).

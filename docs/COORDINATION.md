@@ -1,5 +1,41 @@
 # DS4 / synapse-lie coordination
 
+## October21 — SSM R156 released and independently replayed
+
+Plan `2ed22011b2180eef91ded033e0a1f5eb673fd1a7049a53643a17391981195252`
+completes the one synthetic SSM qualification and frozen review exit0. All21
+hashes verify,20local plus the full raw archive retained remotely. Independent
+GPU-masked CPU replay of all archived pairs exactly matches the review.
+Strong `bdde4051a497c78a2d35860d0e93e1c9ea6e545353efb788d5c5e0398f1da312`;
+release `20bbe6182da40b55fb9aec83ba80930308178f0deefa9881586d4a5b2c17100d`.
+Two external scans find owned PID/start/groups absent,KFD empty,model metadata
+unchanged and the exact registry release. CPU/GPU qualification passes but the
+candidate is12.810%slower and remains excluded. Standing original-FD/GLM-off
+waivers apply without a held/released-FD claim. No model inference/hash/change,
+remote build/install/tuning,foreign cleanup,waiter,reservation or future grant.
+The selected model product remains R153; no GPU work is owned now.
+
+
+## October21 — SSM current-input lifetime R156 frozen, not admission
+
+Plan `2ed22011b2180eef91ded033e0a1f5eb673fd1a7049a53643a17391981195252`
+(`evidence/q2-ar-prefill-recovery-20261019/r156-ssm-input-late/window-plan.json`)
+binds one synthetic original-Q8/F16 SSM projection/convolution qualification.
+Only B operand delivery lifetime changes; geometry, stored/decoded values,
+K16 WMMA order, convolution/history, output/tail stores and two launches stay
+unchanged. The current R154 trace binds the exact native symbol; all22parent
+GPU functions are unchanged. VGPR220->212 is static evidence, not speed.
+Eleven full-output/tail/FP64 cases, three graph continuations, three timing
+banks and six balanced measured pairs run with complete timed-output checks.
+The independent checker rejects matching unwritten/nonfinite output too.
+Fixture<=900s, whole<=2400s, CPU<=100C; live boot/registry/KFD/model metadata/
+memory gates mandatory against R154's exact verified release. Standing owner
+original-five-FD/GLM-off waivers apply without a held-FD claim. Owned retirement,
+strong closure/release and external scans remain mandatory. No model inference,
+model hash/mutation, remote build/install/tuning/cleanup or future grant.
+No normal model selector is added; MTP optimization remains paused.
+
+
 ## October21 — R154 normal HC product fully released
 
 R154 plan `470a6c211162972f0b65534202b63d0073a7bd1a74a33639de728e761d45df2d`

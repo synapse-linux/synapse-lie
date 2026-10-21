@@ -614,3 +614,20 @@ R153 verifies the corrected actual archive order and linker selection before
 R154. This closes this producer epilogue, not larger HC writeback/projection,
 dense/expert delivery, long-context/HTTP composition or readiness-tail policy.
 [Product evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PRODUCT.md).
+
+
+### Current-input delivery lifetime — R155/R156
+
+A distinct P01 delivery-budget trial preserves native weight lookahead but
+moves B input loads from next-stage register lookahead to current LDS commit.
+It does not increase tile reuse or change format/geometry/math. VGPR220->212
+and fewer static instructions do not translate to speed: complete SSM latency
+4.418->4.984ms(+12.810%),0/6favorable pairs. Exact full arrays,FP64,graph/tail
+checks,21hashes and independent full CPU replay/external retirement pass.
+The diagnostic remains excluded;22ordinary device and9public host functions
+are byte-identical, with no model selector. The current reached symbol is
+matched in full against R154 to avoid a sliding-epilogue sibling collision.
+Broader useful-output/fragment reuse remains unimplemented; preserve native
+input lookahead when designing it. This is not a veto on every pipeline,
+phase or model, and adds no PP/TG claim.
+[Evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-INPUT-LIFETIME.md).

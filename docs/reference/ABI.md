@@ -4363,3 +4363,25 @@ actual96GPU launches and MTP exclusion are separately trace-verified. Host
 counters are not GPU completion or graph-replay counts. Bench and server share
 the same common archives/device module; masked server startup is not HTTP/model
 serving qualification. [Normal-product receipt](../development/validation/qwen-hc-down-chain-product-2026-10-21.json).
+
+
+## Diagnostic SSM input-delivery lifetime (October21)
+
+`lie_qwen_f16_ssm_input_late_plan_make` is an additive C17 source helper for
+M16384/K2560,1024..8192rows. It preserves native launch geometry and the
+existing plan structure; a distinct appended diagnostic route ID does not
+change existing enum values. Invalid inputs leave output unchanged. Actual
+GPU numerical qualification covers1024..2049rows, not the whole descriptor
+range. No normal model selector is added.
+
+`lie_hip_qwen_f16_ssm_input_late` exists only with
+`LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC=1`. It borrows original Q8_0/F16 buffers and
+stream, validates shape/channels/taps/alignment, and enqueues the one candidate
+projection plus original boundary kernel. It allocates/synchronizes nothing;
+true is enqueue success, not publication/completion. The complete operator is
+12.810%slower, so no product route is admitted. The ordinary build retains22
+original device and9public host functions exactly, with no candidate entry.
+No wire,state/cache,metrics or request layout changes. The numerical checker
+uses the same complete archived arrays and additionally rejects matching
+unwritten/nonfinite required stores; no benchmark/Harbor behavior is patched.
+[Qualification](../development/validation/qwen-ssm-input-late-2026-10-21.json).

@@ -19,15 +19,21 @@
 
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_GROUP4_DIAGNOSTIC) && LIE_QWEN_SSM_GROUP4_DIAGNOSTIC
+#if defined(LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC) && LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC
+static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_input_late;
+static constexpr bool kGroup4=false,kInputLate=true;
+static constexpr unsigned kVariant=1;
+static constexpr const char *kVariantField="input_late";
+static constexpr const char *kOperator="ssm-input-late";
+#elif defined(LIE_QWEN_SSM_GROUP4_DIAGNOSTIC) && LIE_QWEN_SSM_GROUP4_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_group4;
-static constexpr bool kGroup4=true;
+static constexpr bool kGroup4=true,kInputLate=false;
 static constexpr unsigned kVariant=4;
 static constexpr const char *kVariantField="row_group";
 static constexpr const char *kOperator="ssm-row-group4";
 #else
 static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_wave16;
-static constexpr bool kGroup4=false;
+static constexpr bool kGroup4=false,kInputLate=false;
 static constexpr unsigned kVariant=1;
 static constexpr const char *kVariantField="wave_variant";
 static constexpr const char *kOperator="ssm-wave16";
@@ -214,7 +220,7 @@ int main(int argc,char**argv) {
         require(type==hipGraphNodeTypeKernel,"Unexpected SSM graph node");
         hipKernelNodeParams params{};check(hipGraphKernelNodeGetParams(node,&params));
         require(params.blockDim.y==1&&params.blockDim.z==1,"Unexpected SSM block shape");
-        if(kGroup4 && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
+        if((kGroup4 || kInputLate) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
           require(projections<2 && params.blockDim.x==256,"Unexpected grouped projection");
           projection_functions[projections++]=params.func;
         }
@@ -227,7 +233,7 @@ int main(int argc,char**argv) {
           ++native_blocks;
         }
       }
-      if constexpr(kGroup4){
+      if constexpr(kGroup4 || kInputLate){
         require(native_blocks==4 && wave16_blocks==0 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");

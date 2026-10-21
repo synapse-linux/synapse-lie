@@ -63,6 +63,13 @@ bool lie_hip_qwen_f16_ssm_wave16(const void *weights,const void *half_input,
     const float *conv_weights,const float *history,float *qkv,float *convolved,
     uint32_t rows,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void *stream);
 #endif
+#if defined(LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC) && LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC
+/* Synthetic-only current-input-stage loading; same original numerical path.
+ * Borrowed spans, no allocation; true is enqueue only, not completion. */
+bool lie_hip_qwen_f16_ssm_input_late(const void *weights,const void *half_input,
+    const float *conv_weights,const float *history,float *qkv,float *convolved,
+    uint32_t rows,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void *stream);
+#endif
 #ifdef __cplusplus
 }
 #endif

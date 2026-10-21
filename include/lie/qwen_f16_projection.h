@@ -21,7 +21,7 @@ typedef enum {
     LIE_QWEN_F16_CONV_TILE64,LIE_QWEN_F16_CONV_TILE64_COMPACT,
     LIE_QWEN_F16_CONV_ASPECT,LIE_QWEN_F16_OUTPUT_TILE128,
     LIE_QWEN_F16_CONV_SLIDING,LIE_QWEN_F16_CONV_WAVE16,
-    LIE_QWEN_F16_CONV_GROUP4
+    LIE_QWEN_F16_CONV_GROUP4,LIE_QWEN_F16_CONV_INPUT_LATE
 } lie_qwen_f16_projection_route;
 typedef struct {
     lie_qwen_f16_projection_route route;
@@ -56,6 +56,11 @@ bool lie_qwen_f16_ssm_wave16_plan_make(size_t rows,size_t m,size_t k,
 /* Diagnostic grid traversal only: groups four feature tiles before advancing
  * token stripes. Same tile, wave count, K products and convolution. */
 bool lie_qwen_f16_ssm_group4_plan_make(size_t rows,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out);
+
+/* Diagnostic input-delivery lifetime only; same native tile/waves and K order.
+ * No model selector or wider/alternate weight representation is introduced. */
+bool lie_qwen_f16_ssm_input_late_plan_make(size_t rows,size_t m,size_t k,
     lie_qwen_f16_projection_plan *out);
 
 #ifdef __cplusplus

@@ -13,12 +13,29 @@ def header_check(header,trial,slot):
  assert (t,n,s,count)==(trial,ROWS[trial],slot,COUNTS[slot]),'Array header/shape/order'
  return count
 
+def required_store_check(data,offset,active,count):
+ # Independently require every convolution value and each raw boundary/Z
+ # value to be written and finite. Matching poisoned arrays are not parity.
+ width=M if count==COUNTS[0]else C
+ assert count in COUNTS and active%width==0
+ n=active//width;start=max(0,G-offset//4);end=min(len(data)//4,G+active-offset//4)
+ words=memoryview(data).cast('I')
+ while start<end:
+  logical=offset//4+start-G;t,col=divmod(logical,width)
+  stop=min(end,start+width-col)
+  required=0 if width==C or t%32<3 or t%32>=29 or t+3>=n else C
+  begin=max(start,start+required-col)
+  assert all(word!=0xa5a5a5a5 and word&0x7f800000!=0x7f800000
+             for word in words[begin:stop]),'Required store missing/nonfinite'
+  start=stop
+
 def chunk_check(a,b,offset,active,count):
  assert len(a)==len(b)==min(16384,count*4-offset),'Short array chunk'
  assert a==b,'Full arrays differ'
  for low,high in [(0,G*4),((G+active)*4,count*4)]:
   lo=max(low,offset);hi=min(high,offset+len(a))
   if hi>lo:assert a[lo-offset:hi-offset]==b'\xa5'*(hi-lo),'Guard/inactive write'
+ required_store_check(a,offset,active,count)
 
 def pair_check(a,b,active,count):
  chunk_check(a,b,0,active,count)
@@ -51,28 +68,28 @@ def timing_check(t):
    latency_delta_pct=(candidate/native-1)*100,improving_pairs=sum(x['candidate_ms']<x['native_ms'] for x in t[2:]),
    model_throughput_claim=False)
 
-def log_check(logs,group4):
+def log_check(logs,group4,input_late=False):
  assert logs[-1]==dict(complete=True,cases=11,graph_replays=3,refusals=19,closed=True,archive_closed=True,performance_assessed=True)
  cases=[x for x in logs if 'case' in x]
  assert len(cases)==11
  for i,row in enumerate(cases):
-  assert row==dict(case=i,rows=ROWS[i],graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2,**({'row_group':4} if group4 else {'wave_variant':1}))
+  assert row==dict(case=i,rows=ROWS[i],graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2,**({'input_late':1} if input_late else {'row_group':4} if group4 else {'wave_variant':1}))
  timing=timing_check([x for x in logs if 'timing_round' in x])
  timed=[x for x in logs if 'timing_full_arrays_verified' in x]
  assert len(timed)==8
  for i,x in enumerate(timed):assert x==dict(timing_full_arrays_verified=True,round=i,banks=3,arms=2,reference_case=10,deduplicated_to_retained_full_arrays=True)
  assert [x for x in logs if 'dispatch_graph' in x]==[
-   dict(dispatch_graph=True,kernel_nodes=4,block256=4,block512=0,distinct_projection_functions=2) if group4 else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1)]
+   dict(dispatch_graph=True,kernel_nodes=4,block256=4,block512=0,distinct_projection_functions=2) if group4 or input_late else dict(dispatch_graph=True,kernel_nodes=4,block256=3,block512=1)]
  assert len(logs)==29
  return timing
 
 def check(root,expected_sha):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1') and p['cases']==['fixture'] and p['performance_assessed']
+ p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-wave16-component.v1','synapse-lie.ssm-group4-component.v1','synapse-lie.ssm-input-late-component.v1') and p['cases']==['fixture'] and p['performance_assessed']
  group4=p['schema']=='synapse-lie.ssm-group4-component.v1'
  assert p['array_encoding']=='interleaved-16k-v1'
  logs=[json.loads(s)for s in(root/'fixture.jsonl').read_text().splitlines()]
- timing=log_check(logs,group4)
+ timing=log_check(logs,group4,p['schema']=='synapse-lie.ssm-input-late-component.v1')
  witness=[json.loads(x)for x in(root/'arrays.bin.gz.witness.jsonl').read_text().splitlines()]
  assert len(witness)==44
  for i,w in enumerate(witness):

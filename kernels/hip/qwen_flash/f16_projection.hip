@@ -165,6 +165,27 @@ __launch_bounds__(512) __global__ void DenseF16SsmWave16Kernel(
 }
 #endif
 
+#if defined(LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC) && LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC
+// Same tile, original Q8/F16 math and convolution. Only the current B panel
+// is loaded at commit; there is no B register lookahead across matrix work.
+template<int BM=256,int BN=128,int BK=2,int WM=8,int WN=1,int kRowGroup=1,
+         bool kHcMix=false,bool kSsmConv=true,bool kAttention=false,
+         bool kHalfWeights=false,bool kHcUpChains=false,
+         bool kSsmScratchReuse=false,bool kPreparedSsmWeights=false,
+         bool kSsmSlidingEpilogue=false>
+__launch_bounds__(256) __global__ void DenseF16SsmInputLateKernel(
+    const void* __restrict__ w,const __half* __restrict__ x,float* __restrict__ y,
+    std::size_t batch,std::size_t runtime_m,std::size_t runtime_k,
+    const __half* xn,__half* mixed_half,void* mixed_q8,
+    const float* conv_w,float* conv_out,AttentionProjectionOutput attention={}) {
+#define LIE_QWEN_SSM_PLANAR 0
+#define LIE_QWEN_SSM_INPUT_LATE 1
+#include "f16_projection_body.inc"
+#undef LIE_QWEN_SSM_INPUT_LATE
+#undef LIE_QWEN_SSM_PLANAR
+}
+#endif
+
 bool AttentionF16GemmOwned(const void* weights, const __half* input,
                       const float* q_gamma, const float* k_gamma, float* query,
                       float* gate, __half* keys, __half* values,
@@ -511,6 +532,29 @@ extern "C" bool lie_hip_qwen_f16_ssm_wave16(const void* w,const void* input,
   return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned<false,false,true>(
       w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,
       channels,taps,static_cast<hipStream_t>(stream),p);
+}
+#endif
+
+#if defined(LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC) && LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC
+extern "C" bool lie_hip_qwen_f16_ssm_input_late(const void* w,const void* input,
+    const float* conv_w,const float* history,float* qkv,float* convolved,
+    uint32_t n,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void* stream) {
+  lie_qwen_f16_projection_plan p{};
+  if(!w||!input||!conv_w||!history||!qkv||!convolved||channels!=10240||taps!=4||
+     reinterpret_cast<uintptr_t>(w)%2||reinterpret_cast<uintptr_t>(input)%16||
+     reinterpret_cast<uintptr_t>(qkv)%16||reinterpret_cast<uintptr_t>(convolved)%16||
+     reinterpret_cast<uintptr_t>(conv_w)%16||reinterpret_cast<uintptr_t>(history)%16||
+     !lie_qwen_f16_ssm_input_late_plan_make(n,m,k,&p))return false;
+  using namespace lie::qwen_hip::f16_projection;
+  hipLaunchKernelGGL((DenseF16SsmInputLateKernel<>),
+      dim3(p.grid_x,p.grid_y),dim3(p.threads),0,static_cast<hipStream_t>(stream),
+      w,static_cast<const __half*>(input),qkv,n,m,k,nullptr,nullptr,nullptr,
+      conv_w,convolved);
+  if(hipGetLastError()!=hipSuccess)return false;
+  hipLaunchKernelGGL(SsmConvBoundaryKernel,
+      dim3(p.boundary_grid_x,p.boundary_grid_y,3),dim3(256),0,
+      static_cast<hipStream_t>(stream),qkv,conv_w,history,convolved,n,channels,m);
+  return hipGetLastError()==hipSuccess;
 }
 #endif
 

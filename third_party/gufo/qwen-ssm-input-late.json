@@ -1,0 +1,26 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "541f494aa",
+  "inherited_boundary": "Existing owned Q8/F16 DenseF16GEMMKernel and original SSM convolution/history epilogue; upstream MIT notice retained in shared body and includer.",
+  "adaptation": "Diagnostic-only current-B-stage loads at LDS commit; A weight lookahead,output geometry,WMMA accumulation order,quantization,rounding,history/tails and two kernel launches remain unchanged.",
+  "candidate_files": [
+    "kernels/hip/qwen_flash/f16_projection.hip",
+    "kernels/hip/qwen_flash/f16_projection_body.inc",
+    "include/lie/qwen_f16_projection.h",
+    "include/lie/hip_qwen_f16_projection.h",
+    "src/models/qwen_f16_projection.c"
+  ],
+  "actual_runtime_caller": "tools/qualification/ssm-wave16-gpu.cpp built via tools/qualification/ssm_input_late/CMakeLists.txt only",
+  "compiled_gate": "LIE_QWEN_SSM_INPUT_LATE_DIAGNOSTIC=1",
+  "default_enabled": false,
+  "model_selector": false,
+  "qualification": "docs/development/validation/qwen-ssm-input-late-2026-10-21.json",
+  "exact_parent_arrays": true,
+  "latency_delta_percent": 12.809576561853909,
+  "improving_pairs": 0,
+  "measured_pairs": 6,
+  "normal_device_functions_preserved": 22,
+  "normal_public_host_functions_preserved": 9
+}
