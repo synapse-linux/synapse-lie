@@ -886,3 +886,15 @@ counts and a completed experiment ledger do not close either gap. Ordinary
 AR still needs its own dominant-cost diagnosis; the short-prefill table cannot
 be reused to rank decode or deep-context attention. MTP optimization remains
 paused. [R184 preparation](validation/qwen-lds-gap-preparation-2026-10-21.json).
+
+R185 advances the second item locally while .157 is unreachable. The native
+SSM projection contains both matrix work and a convolution/store epilogue;
+its 12.0475% kernel-time share does not attribute those internal costs. A private
+three-marker instance now reuses the actual body and full-array qualification
+harness. All normal parent bodies, metadata and public entries remain exact.
+The markers add registers and store waits, so independent clock calibration,
+full device outputs and matched complete-operator perturbation are still
+required. No latency, resource cause or default change is claimed. This is
+preparation inside the existing diagnosis item, not another completed family
+or a new performance variant.
+[R185 preparation](validation/qwen-ssm-stage-preparation-2026-10-21.json).

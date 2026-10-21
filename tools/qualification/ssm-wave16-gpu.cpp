@@ -16,10 +16,21 @@
 #include <stdexcept>
 #include <vector>
 #include <string>
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+#include "ssm-stage-probe.h"
+static constexpr bool kStage=true;
+#else
+static constexpr bool kStage=false;
+#endif
 
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_FEATURE_REUSE_DIAGNOSTIC) && LIE_QWEN_SSM_FEATURE_REUSE_DIAGNOSTIC
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
+static constexpr unsigned kVariant=3;
+static constexpr const char *kVariantField="stage_marks";
+static constexpr const char *kOperator="ssm-stage-diagnostic";
+#elif defined(LIE_QWEN_SSM_FEATURE_REUSE_DIAGNOSTIC) && LIE_QWEN_SSM_FEATURE_REUSE_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_feature_reuse;
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=true;
 static constexpr unsigned kVariant=512;
@@ -104,6 +115,9 @@ static std::uint64_t compare(gzFile output,unsigned trial,unsigned n,unsigned sl
   }
   return differences;
 }
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+#include "ssm-stage-capture.hpp"
+#endif
 int main(int argc,char**argv) {
   if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
     std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"performance_assessed\":false}\n",kOperator);
@@ -118,6 +132,9 @@ int main(int argc,char**argv) {
   FILE* witness=std::fopen(witness_path.c_str(),"wx");
   if(!witness){gzclose(output);return 2;}
   Device owned;unsigned cases=0,graphs=0,refusals=0;bool passed=false;
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+  SsmStageCapture stages;
+#endif
   try {
     owned.buffers.reserve(9);
     hipDeviceProp_t properties{};check(hipGetDeviceProperties(&properties,0));
@@ -126,6 +143,14 @@ int main(int argc,char**argv) {
     constexpr unsigned G=16,K=2560,M=16384,C=10240,N=2049;
     constexpr std::size_t W=std::size_t(M)*(K/32)*34,X=std::size_t(N)*K;
     const std::size_t Q=std::size_t(N)*M,V=std::size_t(N)*C;
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+    constexpr std::size_t stamp_words=((N+127)/128)*64*8*3;
+    stages.open(argv[2],owned.take<uint64_t>(stamp_words+32),stamp_words,owned.stream);
+    const auto CandidateSsm=[&](const void*w,const void*x,const float*c,const float*h,
+        float*q,float*v,unsigned n,unsigned m,unsigned k,unsigned channels,unsigned taps,void*s){
+      return stages.launch(w,x,c,h,q,v,n,m,k,channels,taps,s);
+    };
+#endif
     auto*weights=owned.take<unsigned char>(W+2*G*4);
     auto*input=owned.take<std::uint16_t>(X+2*G);
     auto*conv=owned.take<float>(C*4+2*G);auto*history=owned.take<float>(C*3+2*G);
@@ -154,10 +179,16 @@ int main(int argc,char**argv) {
       check(hipGetLastError());
     };
     auto blank=[&]{
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+      stages.reset();
+#endif
       check(hipMemsetAsync(qa,0xa5,(Q+2*G)*sizeof(float),owned.stream));check(hipMemsetAsync(qb,0xa5,(Q+2*G)*sizeof(float),owned.stream));
       check(hipMemsetAsync(va,0xa5,(V+2*G)*sizeof(float),owned.stream));check(hipMemsetAsync(vb,0xa5,(V+2*G)*sizeof(float),owned.stream));
     };
     auto verify=[&](unsigned n,unsigned mode,bool replay){
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+      stages.retain(0,cases,n);
+#endif
       auto a=get(qa,Q+2*G),b=get(qb,Q+2*G),c=get(va,V+2*G),d=get(vb,V+2*G);
       // Compare and retain entire allocated arrays, including unwritten interiors
       // and full tail beyond n, so matching visible slices alone cannot pass.
@@ -226,7 +257,7 @@ int main(int argc,char**argv) {
         require(type==hipGraphNodeTypeKernel,"Unexpected SSM graph node");
         hipKernelNodeParams params{};check(hipGraphKernelNodeGetParams(node,&params));
         require(params.blockDim.y==1&&params.blockDim.z==1,"Unexpected SSM block shape");
-        if((kGroup4 || kInputLate) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
+        if((kGroup4 || kInputLate || kStage) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
           require(projections<2 && params.blockDim.x==256,"Unexpected grouped projection");
           projection_functions[projections++]=params.func;
         }
@@ -246,7 +277,7 @@ int main(int argc,char**argv) {
           ++native_blocks;
         }
       }
-      if constexpr(kGroup4 || kInputLate){
+      if constexpr(kGroup4 || kInputLate || kStage){
         require(native_blocks==4 && wave16_blocks==0 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");
@@ -290,6 +321,17 @@ int main(int argc,char**argv) {
     refused(weights+G*4,input+G,conv+G,history+G+1,qb+G,vb+G,2048,M,K,C,4);
     refused(weights+G*4,input+G,conv+G,history+G,qb+G+1,vb+G,2048,M,K,C,4);
     refused(weights+G*4,input+G,conv+G,history+G,qb+G,vb+G+1,2048,M,K,C,4);
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+    for(unsigned kind=0;kind<3;++kind){
+      auto *stamp=kind==0?nullptr:kind==1?
+        reinterpret_cast<uint64_t *>(reinterpret_cast<unsigned char *>(stages.buffer)+1):
+        stages.buffer+16;
+      require(!lie_qualify_ssm_stages(weights+G*4,input+G,conv+G,history+G,
+        qb+G,vb+G,2048,M,K,C,4,owned.stream,stamp,kind==2?24575:stages.words),
+        "Invalid stamp binding admitted");++refusals;
+    }
+    stages.require_blank();
+#endif
     check(hipStreamSynchronize(owned.stream));
     for(auto*d:{qa,qb}){auto v=get(d,Q+2*G);for(float f:v)require(std::bit_cast<std::uint32_t>(f)==0xa5a5a5a5u,"Rejected schedule wrote projection");}
     for(auto*d:{va,vb}){auto v=get(d,V+2*G);for(float f:v)require(std::bit_cast<std::uint32_t>(f)==0xa5a5a5a5u,"Rejected schedule wrote convolution");}
@@ -326,11 +368,19 @@ int main(int argc,char**argv) {
       float elapsed[2]{};
       for(unsigned order=0;order<2;++order){
         const unsigned arm=(round+order)%2;
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+        if(arm==1)stages.reset(); // Excluded from the event interval.
+#endif
         check(hipEventRecord(begin,owned.stream));
         check(hipGraphLaunch(timing_replays[arm],owned.stream));
         check(hipEventRecord(end,owned.stream));check(hipEventSynchronize(end));
         check(hipEventElapsedTime(&elapsed[arm],begin,end));
         require(std::isfinite(elapsed[arm])&&elapsed[arm]>0,"Invalid event time");
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+        // Three complete operators share this span; only the final bank's
+        // per-wave samples remain. No sum of wave times is a kernel latency.
+        if(arm==1)stages.retain(1,round,2048);
+#endif
       }
       // Retain every timing pair, including the marked warmups and slow runs.
       std::printf("{\"timing_round\":%u,\"warmup\":%s,\"first\":%u,\"calls\":3,\"native_ms\":%.9g,\"candidate_ms\":%.9g}\n",
@@ -351,10 +401,14 @@ int main(int argc,char**argv) {
       require(!std::memcmp(w.data(),hw.data()+G*4,W),
               "Timed immutable Q8 mutation");
     }
-    passed=cases==11&&graphs==3&&refusals==19;
+    passed=cases==11&&graphs==3&&refusals==(kStage?22u:19u);
   }catch(const std::exception&error){std::fprintf(stderr,"SSM wave16 fixture: %s\n",error.what());}
   const bool closed=owned.close();const bool archive=gzclose(output)==Z_OK;const bool witnesses_closed=std::fclose(witness)==0;
-  std::printf("{\"complete\":%s,\"cases\":%u,\"graph_replays\":%u,\"refusals\":%u,\"closed\":%s,\"archive_closed\":%s,\"performance_assessed\":true}\n",
-              passed?"true":"false",cases,graphs,refusals,closed?"true":"false",archive?"true":"false");
-  return passed&&closed&&archive&&witnesses_closed?0:1;
+  bool stamps_closed=true;
+#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+  stamps_closed=stages.close();
+#endif
+  std::printf("{\"complete\":%s,\"cases\":%u,\"graph_replays\":%u,\"refusals\":%u,\"closed\":%s,\"archive_closed\":%s,\"performance_assessed\":%s}\n",
+              passed?"true":"false",cases,graphs,refusals,closed?"true":"false",archive&&stamps_closed?"true":"false",kStage?"false":"true");
+  return passed&&closed&&archive&&witnesses_closed&&stamps_closed?0:1;
 }

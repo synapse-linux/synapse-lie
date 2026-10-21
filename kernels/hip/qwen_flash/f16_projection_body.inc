@@ -257,6 +257,9 @@
     }
   }
 
+#ifdef LIE_QWEN_SSM_STAGE_MARK
+  LIE_QWEN_SSM_STAGE_MARK(0);
+#endif
   fetch_stage(0);
   for (int kb0 = 0; kb0 < num_kb; kb0 += BK) {
     commit_stage(kb0);
@@ -315,6 +318,9 @@
     __syncthreads();
   }
 
+#ifdef LIE_QWEN_SSM_STAGE_MARK
+  LIE_QWEN_SSM_STAGE_MARK(1);
+#endif
   if constexpr (kHalfWeights && !kHcUpChains) {
 #pragma unroll
     for (int i = 0; i < kWaveRowTiles; ++i) {
@@ -684,3 +690,6 @@
       if (cohort == 0) __syncthreads(); // Every scratch slice retires before reuse.
     }
   }
+#ifdef LIE_QWEN_SSM_STAGE_MARK
+  LIE_QWEN_SSM_STAGE_MARK(2);
+#endif

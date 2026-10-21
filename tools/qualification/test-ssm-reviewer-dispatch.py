@@ -22,10 +22,11 @@ class ReachedArrayPhase(Exception):
 class SchemaDispatch(unittest.TestCase):
     def test_review_entry_preserves_legacy_and_new_modes(self):
         modes = [
-            ('wave16', (False, False, False)),
-            ('group4', (True, False, False)),
-            ('input-late', (False, True, False)),
-            ('feature-reuse', (False, False, True)),
+            ('wave16', (False, False, False, False)),
+            ('group4', (True, False, False, False)),
+            ('input-late', (False, True, False, False)),
+            ('feature-reuse', (False, False, True, False)),
+            ('stages', (False, False, False, True)),
         ]
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -34,14 +35,14 @@ class SchemaDispatch(unittest.TestCase):
                 with self.subTest(schema=schema):
                     raw = json.dumps({
                         'schema': f'synapse-lie.ssm-{schema}-component.v1',
-                        'cases': ['fixture'], 'performance_assessed': True,
+                        'cases': ['fixture'], 'performance_assessed': schema!='stages',
                         'array_encoding': 'interleaved-16k-v1',
                     }).encode()
                     (root / 'plan.json').write_bytes(raw)
 
-                    def inspect(logs, group4, input_late, feature_reuse):
+                    def inspect(logs, group4, input_late, feature_reuse, stage):
                         self.assertEqual(logs, [{'entry_probe': True}])
-                        actual = (group4, input_late, feature_reuse)
+                        actual = (group4, input_late, feature_reuse, stage)
                         self.assertTrue(all(type(x) is bool for x in actual))
                         self.assertEqual(actual, flags)
                         raise ReachedArrayPhase

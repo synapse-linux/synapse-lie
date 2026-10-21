@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — dominant SSM stage diagnostic prepared locally
+
+R185 prepares an independent instrument for the native SSM projection, whose
+149.279 ms account for 12.0475% of the retained R176 prefill kernel sum. The
+complete operator contains matrix work, convolution/store epilogue and a separate
+boundary kernel. Whole-kernel timing alone does not attribute those costs.
+
+The private qualifier instantiates the actual shared numerical body with three
+wall-clock samples per wave. Normal recompilation retains all 22 parent GPU
+bodies, metadata and nine public host entries byte-for-byte. The linked fixture
+contains that control plus one diagnostic instance. Shared full-array, FP64,
+changed-input graph and complete-operator timing checks are reused. Two focused
+CTest cases, including ASan/UBSan/leak detection, and five reader/schema tests
+pass locally. CPU peak is 84.625 C; local GPU execution remains masked.
+
+Instrumentation is not free: VGPR 220 to 222, SGPR 19 to 25, 56 additional
+static instructions and three compiler-generated store waits. LDS remains
+49,152 bytes with no reported spills. These counts are not an overhead or
+occupancy measurement. Independent clock calibration, full device numerical
+qualification and matched instrumentation overhead remain open. Per-wave
+intervals overlap, and the final sample precedes output-store retirement.
+
+The last SSH attempt still failed before stage. No GPU window is frozen or
+admitted for R185, and the selected R165 product is unchanged. This advances
+the existing dominant-family diagnosis item; no P01–P07 family, performance
+target or broader acceptance gate closes.
+[Preparation record](development/validation/qwen-ssm-stage-preparation-2026-10-21.json).
+
 ## October21 — direction check and bounded counter-persistence control
 
 The existing roadmap now explicitly sequences one bounded resource

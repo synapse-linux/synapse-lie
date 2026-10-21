@@ -246,6 +246,15 @@ are unchanged.
       If counters remain invalid, continue with fixed-operand complete-operator
       dependency/reuse comparisons; instrument repair is not a prerequisite
       for all P01/P02/P05 work. Preserve the separate ordinary-AR diagnosis.
+      - [x] R185 local SSM stage instrument: shared original numerical body,
+        private three-marker instance, full-array/FP64/graph harness reuse;
+        all 22 normal GPU bodies/metadata and nine host entries unchanged.
+        Focused CPU ownership/sanitizer and timestamp-reader checks pass.
+        [Build record](validation/qwen-ssm-stage-preparation-2026-10-21.json).
+      - [ ] Independently calibrate the timer, qualify all device outputs and
+        measure complete-operator marker overhead before interpreting intervals.
+        Marker registers/waits are known perturbations. No R185 GPU plan or
+        latency result exists; the broader resource-cause item stays open.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

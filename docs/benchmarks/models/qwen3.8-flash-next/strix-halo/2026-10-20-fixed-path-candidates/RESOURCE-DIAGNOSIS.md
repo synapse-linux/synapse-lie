@@ -154,3 +154,46 @@ counter-persistence result is claimed.
 This is one bounded discriminator. Persistent instrument failure redirects
 the work to complete-operator comparisons with fixed operands; it must not
 create an indefinite profiler-repair prerequisite for the remaining kernels.
+
+## R185 — local SSM stage instrumentation, not a measured optimization
+
+The native Q8/F16 SSM projection contributes 149.279 ms, or 12.0475% of
+R176's prefill kernel sum. Its shared body contains Q8 reconstruction, operand
+staging, WMMA, transposition and the convolution/store epilogue. The separate
+boundary kernel remains part of the complete-operator comparison. The retained
+whole-kernel measurement does not say which internal interval dominates.
+
+The private diagnostic reuses that exact body and the existing full-array,
+FP64, tail, changed-input graph and timing harness. Three wall-clock samples
+per wave delimit setup/fetch/matrix/barrier work and the epilogue through
+store issue. There are 8,192 wave triplets at 2,048 rows. All samples, guards
+and inactive tails are retained. Concurrent wave durations are not additive
+kernel latency; timestamp 2 does not establish global-store completion.
+
+`wall_clock64()` lowers to `MSG_RTN_GET_REALTIME` in the actual gfx1151 object.
+The fixture reads the runtime rate in kHz. The official HIP timer contract
+distinguishes this API from the unreliable GFX11 `clock64()` path:
+[HIP timer functions](https://rocm.docs.amd.com/projects/HIP/en/docs-7.2.1/how-to/hip_cpp_language_extensions.html#timer-functions).
+API documentation and an event-envelope check do not replace independent
+clock calibration on the target.
+
+Local audit retains all 22 selected parent GPU bodies and metadata plus nine
+public host entries exactly. One private probe is added. Native/probe counts:
+64 WMMA instructions, 232 LDS vector reads and two static CTA barriers each;
+VGPR 220/222, SGPR 19/25, LDS 49,152 bytes and no reported spills. The probe
+adds 56 static instructions and three compiler-generated store waits. Its
+perturbation must be measured against the uninstrumented complete operator.
+Unchanged instruction counts do not prove numerical equivalence or occupancy.
+
+Local CPU file-ownership checks pass normally and with ASan/UBSan/leak
+detection. Timestamp/schema controls reject poisoned, reordered, incomplete,
+overflowing-event and wrong-rate records. The original full-array checker is
+shared rather than replaced by timestamp validity. Peak CPU is 84.625 C.
+The initial template assertion and ambiguous-symbol audit failures are retained
+alongside their corrected checks.
+
+No GPU execution or model selection occurred. No R185 window is frozen.
+Independent timer calibration, full numerical qualification and instrumentation
+overhead remain open. R184 remains a separately bounded profiler-persistence
+question. Neither prepared instrument closes the dominant-family diagnosis.
+[R185 build record](../../../../../development/validation/qwen-ssm-stage-preparation-2026-10-21.json).
