@@ -69,6 +69,11 @@ The [optimization direction audit](docs/development/Q2-HOT-KERNEL-DONOR-OPTIONS-
 distinguishes complete stage attribution from the still-unverified resource
 bottleneck. Larger fixed-path mechanisms and current-composition long-context,
 concurrency and task-quality qualification remain open.
+The subsequent [resource-counter audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/RESOURCE-DIAGNOSIS.md)
+passes known-work scalar controls but finds inconsistent raw counter data in
+the selected-model trace. Those ratios cannot establish a model bottleneck.
+The selected inference binary is unchanged; this is diagnostic progress,
+with no new throughput claim.
 
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.

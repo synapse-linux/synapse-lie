@@ -206,14 +206,34 @@ are unchanged.
     recompiles to identical parent bodies/ABI. No device numerical/timing claim.
     [Build record](validation/qwen-hc-down-retire-build-2026-10-21.json).
   - [ ] Establish a valid resource/dependency discriminator for the dominant
-    current-parent families before more microvariant GPU windows. Counter
-    availability/validity is unproven; static counts do not identify the limit.
+    current-parent families before more microvariant GPU windows. Scalar
+    calibration is complete, but model-counter interpretation is unqualified;
+    static counts do not identify the limit.
     [Direction audit](Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#direction-audit--october21).
     R179 numerical/timing qualification remains pending behind that diagnosis.
     R180 read-only actual-target metadata intake is complete;64explicitgfx1151
     definitions,KiB FETCH_SIZE and SQC-based LDS metric spelling are recorded.
-    Actual counter capability/count validation is still open,no GPU work.
+    That metadata-only checkpoint identified no bottleneck.
     [Audit record](validation/qwen-resource-direction-audit-2026-10-21.json).
+  - [x] R181 known-work scalar LDS calibration: 70 complete output arrays,
+    loaded module binding and 512 expected waves in all 30 profiled launches.
+    Contiguous/broadcast ratios are 0%; distinct same-bank addresses 96.498%.
+    Frozen remote review exit1 is preserved; corrected CPU replay passes the
+    same 80 artifacts after respecting JSON instances versus CSV sums.
+    Historical FETCH_SIZE calibration remains invalid, with no factor-of-two
+    correction or bandwidth-ceiling claim.
+    [Calibration](validation/qwen-lds-resource-calibration-2026-10-21.json).
+  - [x] R183 selected-model resource collection and independent CPU audit:
+    six instances, 106 shape keys, 312 launches, 54.898% of prior traced PP
+    time; exact replay and 27 hashes pass. R182 pre-admission failure retained.
+    All 305 launches after the first seven collapse to identical LDS counters
+    in one serialized component; two wave counts also disagree. Collection
+    passed, but resource-cause qualification did not. No kernel promotion.
+    [Assessment](validation/qwen-model-resource-assessment-2026-10-21.json).
+  - [ ] Resolve this model-route counter anomaly or establish an independent
+    fixed-operand dependency/reuse discriminator. Do not use the collapsed
+    ratios or only the first seven rows to choose a bank-layout optimization.
+    The selected R165 binary remains unchanged; R179 remains deferred.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

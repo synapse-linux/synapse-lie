@@ -1,5 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — scalar counter calibration complete; model-resource cause still open
+
+R181 calibrates one actual gfx1151 wave/LDS counter group using the same
+machine body with contiguous, distinct same-bank and broadcast addresses.
+Seventy complete output arrays and guards pass; all 30 profiled launches
+report the expected 512 waves. Ratios are 0%, 96.498% and 0% respectively.
+The original remote reviewer exited1 because CSV sums hardware instances
+while JSON exports them separately. That failure is retained; corrected
+CPU replay passes the same 80 hash-verified artifacts. The installed stack
+matches the historical failed FETCH_SIZE calibration, so no DRAM bandwidth
+or ceiling is inferred. [Calibration](development/validation/qwen-lds-resource-calibration-2026-10-21.json).
+
+R183 profiles the unchanged selected R165 model at physical2K/chunk2048/C1,
+TG1, cache off and no MTP. Six kernel instances and 106 shape keys cover
+312 launches and 54.898% of prior traced prefill time. Workload/reviewer/
+launcher exit0; 27 hashes, loaded module binding, exact independent local
+replay and external retirement pass. R182's earlier masked identity-check
+failure is retained; it performed no GPU admission or model command.
+
+The independent raw-instance audit finds a limitation beyond the frozen
+reviewer's wave/ratio checks: after the first seven records, all remaining
+305 report identical LDS numerator/denominator in one serialized component.
+Two wave counts also disagree with launch geometry. No selected launch has
+another recorded overlapping kernel, but the cause remains unproven.
+Resource-cause interpretation is unqualified for all six instances. Retain
+every raw record and the original flags; do not use these ratios to select
+a bank-layout optimization or treat them as a fraction of total latency.
+The CPU replay/audit exits0, CPU peak60.375C. No additional GPU work occurs
+during this audit. [Assessment](development/validation/qwen-model-resource-assessment-2026-10-21.json).
+
+Next is a bounded discriminator for this counter transition or a controlled
+fixed-operand dependency/reuse comparison. More small speculative variants
+remain deferred. P01–P07, readiness tails and current-composition256K/C1–C8/
+HTTP/task-quality gates remain open. MTP optimization stays paused. The
+selected build and public ABI are unchanged; no performance gain is claimed.
+
 ## October21 — direction audit and local HC terminal-stage diagnostic
 
 The [direction audit](development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#direction-audit--october21)

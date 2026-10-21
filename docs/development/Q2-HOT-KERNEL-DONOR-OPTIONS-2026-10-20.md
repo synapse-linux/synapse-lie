@@ -837,3 +837,25 @@ the next runtime check must validate actual counts,not merely CSV existence.
 This read-only intake identifies no bottleneck or speed gain. Registry still
 shows the R178 release and empty KFD at this point; no future admission follows.
 [Direction/capability record](validation/qwen-resource-direction-audit-2026-10-21.json).
+
+R181/R183 now separate successful known-work calibration from an unsuccessful
+model-resource diagnosis. R181 verifies the scalar LDS discriminator, complete
+outputs and expected wave counts; its original remote reviewer failure is
+preserved alongside the corrected CPU replay. The unchanged selected model
+then produces 312 counter records covering 54.898% of prior traced prefill
+time. Collection, loaded-module identity and exact local replay pass.
+
+The raw-instance audit finds 305 consecutive records with identical LDS
+numerator/denominator in one of 20 serialized components, following seven
+records with 20 nonzero active components. Two wave counts violate launch
+geometry. Model LDS interpretation is therefore unqualified for all six
+instances despite successful CSV/JSON aggregate checks. The actual resource
+cause remains open; neither the ratio nor the calibrated scalar controls prove
+a model bank-conflict bottleneck. No new throughput claim or product change.
+[Resource diagnosis](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/RESOURCE-DIAGNOSIS.md).
+
+The next discriminator must address this observation or use fixed-operand,
+complete-operator dependency/reuse evidence independent of these counters.
+Do not spend the next window on the small pending HC variant or an undirected
+geometry sweep. This leaves P01–P07 and the broader acceptance gates open,
+without discarding qualified small gains already selected.

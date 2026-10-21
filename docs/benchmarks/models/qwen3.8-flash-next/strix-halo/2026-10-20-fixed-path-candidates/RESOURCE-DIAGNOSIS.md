@@ -1,0 +1,122 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Current-parent resource diagnosis
+
+R181 qualifies one specific wave/LDS counter group on the actual gfx1151 host.
+The selected R165 inference binary is unchanged. This diagnostic is not a
+throughput comparison, a measured DRAM ceiling, or an occupancy measurement.
+
+## Known-work control
+
+The probe uses 16,384 threads, 256 threads per block, wave32, and 10 repetitions
+per invocation. All three LDS modes select the same machine-code body, 32 KiB
+of shared storage, one publication barrier and 256 scalar LDS reads per thread.
+Only the lane address stride changes. Distinct same-bank addresses are separate
+from the same-address broadcast control. Every full output and both guards are
+saved before checking; the CPU replay recomputes all 70 output arrays.
+
+| Pattern | Expected waves per dispatch | Observed waves | Median LDS conflict / LDS active |
+|---|---:|---:|---:|
+| Contiguous words | 512 | 512 | 0% |
+| Distinct words, stride 32 | 512 | 512 | 96.498054% |
+| Same-address broadcast | 512 | 512 | 0% |
+
+All 30 profiled dispatches agree with the wave expectation. The derived ratio
+agrees with the sums of the raw numerator and denominator. The JSON declares
+20 hardware instances for each raw metric; CSV exports their sum. Comparison
+checks instance cardinality and the actual printed decimal precision. The
+loaded module URI, offset and size bind to the exact locally audited code object.
+
+This establishes a useful conflict discriminator for these controls. It does
+not turn the ratio into a fraction of total kernel latency or prove that a
+particular model kernel is limited by conflicts. The native dynamic loop has
+one `ds_load_b32` per iteration. A first local probe with volatile generic
+addressing emitted FLAT loads; its failed ISA audit remains retained.
+
+The frozen remote reviewer exited 1 because it compared CSV aggregates with
+individual JSON instances. Its failure is immutable. The corrected local
+review passes on the same 80 hash-verified artifacts, without rerunning GPU
+work. The shared reader rejects 24 deliberately bad output/metric/shape cases.
+External owned-process, KFD, model-metadata and registry checks pass. Standing
+five-FD waivers apply; no held/released-FD claim is made.
+
+## Retained memory-counter limitation
+
+The installed profiler launcher, SDK library, AQL library and counter YAML are
+byte-identical to the October 6 calibration. That earlier known 256 MiB read
+returned roughly half the expected `FETCH_SIZE`, despite complete output
+checks. Its failed bandwidth calibration remains in force. No assumed factor
+of two, hardware bandwidth ceiling, or repeat of the same failed experiment is
+used here. `FETCH_SIZE` is not collected in the new LDS scope.
+
+[Calibration record](../../../../../development/validation/qwen-lds-resource-calibration-2026-10-21.json).
+The instrument API reference is the official
+[ROCprofiler-SDK documentation](https://rocm.docs.amd.com/projects/rocprofiler-sdk/en/docs-7.2.1/);
+local installed definitions and observed exports determine this qualification.
+
+## Actual selected model: collection complete, resource cause unqualified
+
+R183 runs the unchanged R165 binary through the shared reactive core, with
+2,048 physical prompt IDs, chunk 2,048, C1, cache off, no MTP and TG1. TG1 is
+only the diagnostic scope; the canonical performance comparison remains
+PP2048/TG128. The same counter group observes 312 launches across 106 shape
+keys and six kernel instances. These instances account for 54.898% of summed
+prefill kernel time in the retained R176 trace. That time coverage is not a
+fraction of wall time, attainable savings or a new throughput measurement.
+
+The workload, frozen reviewer and launcher exit 0. All 27 collected artifact
+hashes verify. The independent CPU replay matches every frozen reviewer field;
+loaded code-object spans bind to the selected binary. External retirement,
+KFD, model metadata and registry checks pass. No GPU job remains from this run.
+R182's earlier identity-check failure remains preserved: its masked preflight
+ran, but no GPU admission or model command occurred. R183 validates the actual
+CLI build identity rather than expecting the model-event schema there.
+
+Raw-instance inspection finds a problem that aggregate CSV/JSON agreement
+alone did not detect:
+
+- The first seven selected launches have 20 nonzero LDS-active components.
+- All remaining 305 launches put both raw LDS counters in the same single
+  serialized component, with exactly equal values. The resulting ratio is
+  always 100%. This transition affects every measured family.
+- Two launches also violate the expected wave count: dispatch 2536 reports
+  55,234 instead of 22,640; dispatch 2538 reports 157,120 instead of 107,200.
+- The saved trace contains no overlapping recorded kernel for any of the 312
+  selected launches. This does not establish that all possible interference
+  was observed, or identify the instrument failure's cause.
+
+| Kernel instance | Launches | Single identical-counter component | Resource cause qualified |
+|---|---:|---:|---|
+| Dense F16-compute SSM projection | 36 | 35 | No |
+| Routed Q2 down | 48 | 47 | No |
+| Paired IQ2, BN128 | 48 | 47 | No |
+| GDN row split | 36 | 35 | No |
+| HC-down fused epilogue | 96 | 94 | No |
+| Paired IQ2, BN64 | 48 | 47 | No |
+
+The frozen `LDS_counter_valid` fields test wave counts and ratio arithmetic;
+they do not test this distribution collapse. Preserve them as recorded, but
+the later independent assessment marks resource interpretation **unqualified
+for all six instances**. Do not report their aggregate ratios as bank-conflict
+cost, and do not select only the first seven rows to claim a model bottleneck.
+R181's scalar known-work control remains valid within its own scope. It does
+not qualify every vector LDS access or this model collection route.
+
+[Model assessment and exact receipts](../../../../../development/validation/qwen-model-resource-assessment-2026-10-21.json).
+The full instance audit and CPU replay are retained under
+`evidence/q2-ar-prefill-recovery-20261019/r183-model-resource/`.
+
+## Consequence for the next optimization
+
+The current trace still ranks routed/preparation, dense projection and HC as
+the largest prefill families, together about 81.6%. Their resource limit is
+still open. First investigate the counter transition on the saved trace and
+choose a bounded discriminator before requesting another device measurement.
+If counters remain unreliable, use a controlled dependency/reuse comparison
+with fixed operands and complete producer/consumer timing. Do not substitute
+another undirected tile/prefetch sweep or an assumed DRAM ceiling.
+
+The broader P01–P07 mechanisms, ordinary decode diagnosis, host-readiness
+tails and current-composition 256K/C1–C8/HTTP/task-quality gates remain open
+in the existing roadmap. R179's small HC barrier experiment stays deferred.
+MTP optimization stays paused. No inference algorithm, selected kernel or
+performance default changes in this diagnostic delivery.
