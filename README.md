@@ -557,8 +557,9 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   performance qualification remain open. Strix Point direct-core AR and MTP
   vision gates also pass with the copied Q8 projector and exact output IDs.
 - Idle live KV sessions are retained inside the `--max-active` device-slot
-  budget by default. Serialized RAM snapshots are opt-in with
-  `--kv-cache-ram-mb`; optional disk persistence uses `--kv-disk-dir` and
+  budget by default. Serialized RAM snapshots default to automatic sizing from
+  complete observed state and available host memory (`--kv-cache-ram-mb auto`).
+  Explicit `--kv-cache-ram-mb 0` disables snapshots; optional disk persistence uses `--kv-disk-dir` and
   explicit budgets. RAM, SSD and resident sessions reuse only exact physical token prefixes;
   cache selection never rewrites the prepared prompt. See the shared
   [cache policy](docs/reference/CACHE-DS4-POLICY.md) for historical qualification

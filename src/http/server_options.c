@@ -89,7 +89,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "[--debug-request-dir PRIVATE-DIRECTORY] [--loop-detection off|report|stop] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
-          "[--kv-live-session-cache on|off] [--kv-cache-ram-mb 0] "
+          "[--kv-live-session-cache on|off] [--kv-cache-ram-mb auto|N] "
           "[--kv-cache-policy ds4|legacy]\n  [--kv-cache-min-tokens 512] "
           "[--kv-cache-cold-max-tokens 30000] "
           "[--kv-cache-continued-interval-tokens 10000]\n  "
@@ -225,12 +225,10 @@ int lie_http_server_options_parse(int argc, char **argv,
       options.max_active = (uint32_t)port_number(argv[++i]);
     else if (!strcmp(key, "--kv-cache-ram-mb")) {
       const char *v = argv[++i];
-      unsigned mib;
-      if (!lie_cli_uint(v, 0, 1048576, &mib)) {
+      if (!lie_cache_ram_parse_mb(v, &options.prefix_cache_bytes)) {
         fputs("Invalid KV RAM cache budget\n", stderr);
         return 2;
       }
-      options.prefix_cache_bytes = (uint64_t)mib * 1024u * 1024u;
     } else if (!strcmp(key, "--kv-live-session-cache")) {
       const char *value = argv[++i];
       if (!strcmp(value, "on"))

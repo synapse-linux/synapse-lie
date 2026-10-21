@@ -2,6 +2,7 @@
 #ifndef LIE_CORE_H
 #define LIE_CORE_H
 #include "lie/executor.h"
+#include "lie/cache_ram.h"
 #include "lie/mtp.h"
 #include "lie/vision.h"
 #include "lie/steering.h"
@@ -26,7 +27,7 @@
 #define LIE_CORE_REQUEST_ABI 13u
 #define LIE_STOP_MAX 4u
 #define LIE_STOP_BYTES 256u
-#define LIE_PREFIX_CACHE_DEFAULT_BYTES UINT64_C(0)
+#define LIE_PREFIX_CACHE_DEFAULT_BYTES LIE_CACHE_RAM_AUTO
 typedef struct {
     uint64_t budget_bytes, retained_bytes, peak_retained_bytes;
     uint64_t index_bytes, index_budget_bytes;
@@ -34,6 +35,9 @@ typedef struct {
     uint64_t expanded_bytes, compression_attempts, compressed_captures;
     bool utility_policy, compression_enabled;
     unsigned entries;
+    uint64_t requested_bytes, desired_bytes, largest_state_bytes;
+    uint32_t observed_tokens, context_tokens;
+    lie_cache_ram_status budget_status;
 } lie_prefix_cache_info;
 typedef enum { LIE_TOOLS_AUTO, LIE_TOOLS_NONE, LIE_TOOLS_REQUIRED, LIE_TOOLS_NAMED } lie_tool_choice;
 typedef enum { LIE_INPUT_MESSAGES, LIE_INPUT_TOKENS, LIE_INPUT_TEXT } lie_input_kind;
@@ -114,12 +118,12 @@ typedef struct {
     /* Idle device sessions and serialized prefix snapshots are separate tiers.
      * max_active bounds active plus retained live sessions. RAM is optional. */
     bool live_session_cache;
-    uint64_t prefix_cache_bytes; /* Zero disables host RAM snapshots only. */
+    uint64_t prefix_cache_bytes; /* AUTO by default; zero disables snapshots. */
     lie_cache_policy cache_policy;
     lie_store_options ssd; /* Explicit directory enables; zero defaults off. */
 } lie_core_options;
-/* Live device-session retention is enabled by default. Serialized RAM and
- * independent SSD snapshots are opt-in. */
+/* Live device-session retention and automatic RAM snapshot sizing are enabled
+ * by default. Independent SSD persistence remains opt-in. */
 void lie_core_options_init(lie_core_options *);
 typedef enum {
     LIE_CORE_OPTIONS_OK,

@@ -151,6 +151,17 @@ int main(void) {
     assert(generation.reasoning.budget_set && generation.reasoning.budget_tokens == 0);
     lie_model_config_clear(&config);
 
+    write_file(path,"version: 1\nid: demo\nmodel:\n  path: Qwen.gguf\nkv_cache:\n  ram_mb: auto\n");
+    assert(lie_model_config_load(root,"demo",&config,error,sizeof(error))==0);
+    assert(config.profile.kv_cache_ram_set&&config.profile.kv_cache_ram_bytes==LIE_CACHE_RAM_AUTO);
+    lie_model_config_clear(&config);
+    const char *invalid_ram[]={"-1","1048577","AUTO","'1.5'","\"auto\\0junk\""};
+    for(unsigned k=0;k<sizeof(invalid_ram)/sizeof(invalid_ram[0]);++k){
+        char text[256];snprintf(text,sizeof(text),"version: 1\nid: demo\nkv_cache:\n  ram_mb: %s\n",invalid_ram[k]);
+        write_file(path,text);
+        assert(lie_model_config_load(root,"demo",&config,error,sizeof(error))!=0);
+    }
+
     write_file(path, "version: 1\nid: demo\nmodel:\n  path: sdm/Qwen.gguf\n");
     assert(lie_model_config_load(root, "demo", &config, error, sizeof(error)) == 0);
     core = (lie_core_options){0};

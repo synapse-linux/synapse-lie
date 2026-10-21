@@ -4,7 +4,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-void lie_prefix_cache_init(lie_prefix_cache *c,uint64_t budget){memset(c,0,sizeof(*c));c->info.budget_bytes=budget;
+void lie_prefix_cache_init(lie_prefix_cache *c,uint64_t budget){memset(c,0,sizeof(*c));c->sessions=1;
+    c->info.requested_bytes=budget;
+    c->info.budget_status=budget==LIE_CACHE_RAM_AUTO?LIE_CACHE_RAM_WAITING:
+        budget?LIE_CACHE_RAM_EXPLICIT:LIE_CACHE_RAM_OFF;
+    if(budget==LIE_CACHE_RAM_AUTO)budget=0;
+    c->info.budget_bytes=budget;
     c->info.index_budget_bytes=budget<16u*1024u*1024u?budget:16u*1024u*1024u;
     c->info.utility_policy=LIE_CACHE_UTILITY!=0;c->info.compression_enabled=lie_state_compression_enabled();}
 static bool grow(lie_prefix_cache *c){
@@ -47,6 +52,38 @@ static unsigned victim(lie_prefix_cache *c,const int32_t *tokens,size_t n,
     }
     return best;
 }
+static void refresh_auto(lie_prefix_cache *c,uint64_t state_bytes,
+                         uint32_t tokens,uint32_t context) {
+    if(c->info.requested_bytes!=LIE_CACHE_RAM_AUTO||
+       c->info.budget_status==LIE_CACHE_RAM_UNSUPPORTED)return;
+    if(state_bytes>c->info.largest_state_bytes)c->info.largest_state_bytes=state_bytes;
+    if(tokens>c->info.observed_tokens)c->info.observed_tokens=tokens;
+    if(context)c->info.context_tokens=context;
+    uint64_t room=0;
+    bool known=lie_cache_ram_host_room(c->info.retained_bytes,&room);
+    lie_cache_ram_budget b=lie_cache_ram_resolve(c->info.largest_state_bytes,
+        c->sessions,room,known!=0);
+    c->info.desired_bytes=b.desired_bytes;c->info.budget_bytes=b.budget_bytes;
+    c->info.budget_status=b.status;
+    while(c->info.retained_bytes>b.budget_bytes){
+        unsigned slot=victim(c,NULL,0,0,NULL,UINT32_MAX,NULL);
+        assert(slot<c->capacity);remove_entry(c,slot);++c->info.evictions;
+    }
+    uint64_t index=b.budget_bytes<16u*1024u*1024u?b.budget_bytes:16u*1024u*1024u;
+    /* The independently reported index has its existing16MiB bound. A payload
+     * pressure reduction never allocates or compacts an extra index copy. */
+    if(index>c->info.index_budget_bytes)c->info.index_budget_bytes=index;
+    if(!b.budget_bytes){
+        free(c->entries);c->entries=NULL;c->capacity=0;
+        c->info.index_bytes=c->info.index_budget_bytes=0;
+    }
+}
+void lie_prefix_cache_auto_unsupported(lie_prefix_cache *c) {
+    if(c&&c->info.requested_bytes==LIE_CACHE_RAM_AUTO){
+        lie_prefix_cache_clear(c);c->info.budget_bytes=c->info.desired_bytes=0;
+        c->info.index_budget_bytes=0;c->info.budget_status=LIE_CACHE_RAM_UNSUPPORTED;
+    }
+}
 static bool continuation(lie_prefix_cache *c,const int32_t *tokens,size_t n,const unsigned char *scope){
     if(!LIE_CACHE_UTILITY)return false;
     for(unsigned i=0;i<c->capacity;++i)if(extends(c->entries[i].state,tokens,n,scope))return true;
@@ -84,6 +121,7 @@ bool lie_prefix_cache_metadata(lie_prefix_cache *c,lie_state *state,const lie_ca
     return false;
 }
 lie_state *lie_prefix_cache_match_text_scope(lie_prefix_cache *c,const char *text,size_t bytes,uint32_t flags,const unsigned char scope[32],const lie_cache_metadata **metadata){
+    refresh_auto(c,0,0,0);
     lie_prefix_entry *best=NULL;
     for(unsigned i=0;i<c->capacity;++i){lie_prefix_entry *e=&c->entries[i];
         if(e->state&&lie_state_scope_equal(e->state,scope)&&(e->metadata.flags&6u)==(flags&6u)&&e->metadata.text_bytes&&e->metadata.text_bytes<=bytes&&
@@ -104,6 +142,7 @@ lie_state *lie_prefix_cache_find(lie_prefix_cache *c,const int32_t *tokens,size_
 void lie_prefix_cache_insert(lie_prefix_cache *c,lie_state *state){
     unsigned char scope[32];if(!lie_state_cache_scope(state,scope))return;
     const lie_state_layout *l=lie_state_description(state);uint64_t bytes=lie_state_bytes(state);
+    if(l)refresh_auto(c,lie_state_expanded_bytes(state),l->token_count,l->context_tokens);
     if(!l||bytes>c->info.budget_bytes||lie_state_restore_workspace(state)>c->info.budget_bytes-bytes||
        lie_prefix_cache_find_scope(c,lie_state_tokens(state),l->token_count,scope))return;
     bool continued=continuation(c,lie_state_tokens(state),l->token_count,scope);
@@ -122,7 +161,11 @@ void lie_prefix_cache_insert(lie_prefix_cache *c,lie_state *state){
 lie_status lie_prefix_cache_restore_scope(lie_prefix_cache *c,lie_sequence *s,const int32_t *tokens,
                                     size_t n,uint32_t chunk,uint32_t flags,const unsigned char scope[32],unsigned *reused,lie_error *error){
     if(!c||!s||!tokens||!n||!chunk||!reused)return LIE_INVALID;
-    *reused=0;if(!c->info.budget_bytes)return LIE_OK;
+    refresh_auto(c,0,0,0);
+    *reused=0;if(!c->info.budget_bytes){
+        if(c->info.requested_bytes==LIE_CACHE_RAM_AUTO){++c->info.lookups;++c->info.misses;}
+        return LIE_OK;
+    }
     ++c->info.lookups;touch(c);unsigned best=c->capacity;size_t longest=0;
     for(unsigned i=0;i<c->capacity;++i){const lie_state_layout *l=lie_state_description(c->entries[i].state);
         /* Extending an unaligned checkpoint would change prefill chunk shapes.
@@ -155,7 +198,19 @@ lie_status lie_prefix_cache_restore(lie_prefix_cache *c,lie_sequence *s,const in
 lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *c,lie_sequence *s,const int32_t *tokens,
                                     size_t n,const lie_cache_metadata *metadata,size_t prompt_tokens,uint32_t prompt_flags,const unsigned char scope[32],lie_error *error){
     if(prompt_tokens>n||(prompt_flags&~15u))return LIE_INVALID;
-    if(!c->info.budget_bytes)return LIE_OK;
+    const bool automatic=c->info.requested_bytes==LIE_CACHE_RAM_AUTO&&
+        c->info.budget_status!=LIE_CACHE_RAM_UNSUPPORTED;
+    if(!automatic&&!c->info.budget_bytes)return LIE_OK;
+    lie_state_layout layout;uint64_t bytes=0;
+    uint64_t extra=metadata?metadata_bytes(metadata):0;
+    if(metadata&&!lie_cache_metadata_valid(metadata))return LIE_INVALID;
+    if(automatic){
+        lie_status rc=lie_state_plan(s,&layout,&bytes,error);if(rc!=LIE_OK)return rc;
+        if(layout.token_count!=n){if(error)snprintf(error->message,sizeof(error->message),"capture token frontier mismatch");return LIE_BACKEND_FAILED;}
+        if(extra>UINT64_MAX-bytes)return LIE_RESOURCE_LIMIT;
+        refresh_auto(c,bytes+extra,layout.token_count,layout.context_tokens);
+        if(!c->info.budget_bytes){++c->info.skipped;return LIE_OK;}
+    }
     for(unsigned i=0;i<c->capacity;++i){const lie_state_layout *l=lie_state_description(c->entries[i].state);
         if(l&&lie_state_scope_equal(c->entries[i].state,scope)&&l->token_count==n&&!memcmp(tokens,lie_state_tokens(c->entries[i].state),n*sizeof(*tokens))){
             if(metadata){lie_cache_metadata m=*metadata;
@@ -164,11 +219,9 @@ lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *c,lie_sequence *s,co
             return LIE_OK;
         }
     }
-    lie_state_layout layout;uint64_t bytes=0;lie_status rc=lie_state_plan(s,&layout,&bytes,error);
+    lie_status rc=automatic?LIE_OK:lie_state_plan(s,&layout,&bytes,error);
     if(rc!=LIE_OK)return rc;
     if(layout.token_count!=n){if(error)snprintf(error->message,sizeof(error->message),"capture token frontier mismatch");return LIE_BACKEND_FAILED;}
-    uint64_t extra=metadata?metadata_bytes(metadata):0;
-    if(metadata&&!lie_cache_metadata_valid(metadata))return LIE_INVALID;
     if(bytes>c->info.budget_bytes||extra>c->info.budget_bytes-bytes){++c->info.skipped;return LIE_OK;}
     bytes+=extra;
     unsigned keep=UINT32_MAX;size_t longest=0;

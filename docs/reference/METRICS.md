@@ -1287,3 +1287,14 @@ counts as real physical work in core throughput/diagnostic counters. For these
 explicit requests, `prompt_tokens = cached_tokens + checkpoint_replayed_tokens
 + prefill_tokens`; replayed tokens must never be labeled cache hits. Historical
 non-checkpoint requests have zero added counters and unchanged accounting.
+
+## Automatic host snapshot budget
+
+The cache snapshot publishes `budget_mode` (`auto`, `explicit`, `off`),
+`budget_status`, `desired_bytes`, `largest_state_bytes`, `observed_tokens` and
+`context_tokens` alongside effective `budget_bytes` and retained bytes. Auto
+status distinguishes waiting, sized, pressure, unknown memory, unsupported
+complete state and overflow. Core bench identity stores a null
+`prefix_cache_bytes` for automatic requests and numeric zero for explicit off;
+samples carry the effective budget and status. Cached tokens never contribute
+to measured new-token prefill rate; full hits report no prefill rate.

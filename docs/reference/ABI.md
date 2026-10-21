@@ -4267,3 +4267,12 @@ control these explicit handles. Numerical state/wire versions and request ABI
 are unchanged. `lie_job_info` gains additive checkpoint counters/timers and
 therefore grows: static core clients must be rebuilt with the matching header.
 See [contract and qualification](../development/DS4-BENCH-CACHE-PARITY-2026-10-20.md).
+
+## Automatic RAM retention request (October21)
+
+`lie_core_options.prefix_cache_bytes` accepts `LIE_CACHE_RAM_AUTO` (`UINT64_MAX`)
+as the default policy request; it is resolved before any allocation. Zero is
+explicit off. `lie_prefix_cache_info` appends requested/desired byte counters,
+largest complete state size, observed/context frontiers and budget status.
+Rebuild consumers of this source API; no provider state, disk envelope or
+GPU ABI changes. See [STATE](STATE.md#automatic-ram-budget-october21).

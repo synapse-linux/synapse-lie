@@ -213,6 +213,16 @@ def main(bench, server):
             assert from_server["prefix_cache_bytes"] == 0
             assert from_server["live_session_cache"] is True
 
+        automatic=[*common,"--kv-cache-ram-mb","auto"]
+        from_bench=resolved(bench,["--suite","core",*automatic])
+        from_server=resolved(server,automatic)
+        assert from_bench==from_server
+        assert from_server["cache_budget_mode"]=="auto"
+        assert from_server["prefix_cache_bytes"] is None
+        for invalid in ("-1","AUTO","1.5","1048577"):
+            assert run(bench,"--suite","core",*common,"--kv-cache-ram-mb",invalid).returncode==2
+            assert run(server,*common,"--kv-cache-ram-mb",invalid).returncode==2
+
         disabled_live = [*common, "--kv-live-session-cache", "off"]
         from_bench = resolved(bench, ["--suite", "core", *disabled_live])
         from_server = resolved(server, disabled_live)

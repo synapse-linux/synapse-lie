@@ -577,17 +577,17 @@ source/host slice is not original-model acceptance.
       Terminal Bench quality, normal6/8K speed repair or Session retirement.
       [Receipt](validation/refactor-e09-v-cacheoff-catalog-2026-10-18.json).
     - [ ] Complete automatic serialized RAM-prefix-cache sizing in the shared
-      C17 core. Current live-KV sizing is automatic, but host snapshots default
-      to0; removing the old4GiB constant did not implement this requirement.
-      R124/R125's explicit1GiB bound is diagnostic only. Required substeps:
-      - [ ] Derive demand from actual model/state bytes and current context,
+      C17 core. Automatic source/configuration/lifetime contracts now pass
+      focused CPU and ASan/UBSan checks. Original-model delivery remains open;
+      R124/R125's explicit1GiB test does not qualify this new policy. Substeps:
+      - [x] Derive demand from actual model/state bytes and current context,
         including fixed recurrent, predictor and auxiliary state; no universal
         bytes/token guess or extra temporary GPU session just to estimate size.
-      - [ ] Apply available-memory/resource limits, overflow checks and safe
+      - [x] Apply available-memory/resource limits, overflow checks and safe
         owner-only eviction/retirement; publish requested/effective budgets
         and unsupported/pressure reasons. Never replace this with another fixed
         GiB constant or eagerly allocate the whole budget.
-      - [ ] Share default resolution across bench, HTTP and model profiles;
+      - [x] Share default resolution across bench, HTTP and model profiles;
         explicit RAM0 continues to disable snapshots and preserves historical
         benchmark commands. Keep working/live KV and optional disk policy
         distinct. Unsupported automatic snapshots must remain observable
@@ -597,6 +597,7 @@ source/host slice is not original-model acceptance.
         original-model output witnesses, PP/TG and whole-job latency. Include
         current Qwen/GLM and predictor capability boundaries. No completion
         claim follows from a pure-policy fixture or successful compilation.
+      CPU receipt: [automatic RAM policy](validation/cache-ram-auto-2026-10-21.json).
     - [x] Port the committed-token lookup and copy-plan host policy to C17.
       R88 preserves the pinned Gufo matching/tie order, first-step refusal,
       sampled prompt-only sources, resume cursor, stop truncation and neural

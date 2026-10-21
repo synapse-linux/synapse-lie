@@ -234,13 +234,18 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
                         &out->profile.kv_live_sessions,
                         &out->profile.kv_live_sessions_set, error,
                         error_capacity) < 0) return -1;
-        uint64_t value = 0;
-        int present = lie_config_scalar_uint(document, cache, "ram_mb", "kv_cache",
-                                  1048576, &value,
-                                  &out->profile.kv_cache_ram_set, error,
-                                  error_capacity);
-        if (present < 0) return -1;
-        if (present) out->profile.kv_cache_ram_bytes = value * UINT64_C(1048576);
+        yaml_node_t *ram=lie_config_mapping_value(document,cache,"ram_mb");
+        if(ram){
+            if(ram->type!=YAML_SCALAR_NODE||
+               strlen((const char*)ram->data.scalar.value)!=ram->data.scalar.length||
+               !lie_cache_ram_parse_mb((const char*)ram->data.scalar.value,
+                                      &out->profile.kv_cache_ram_bytes)){
+                lie_config_set_error(error,error_capacity,
+                    "kv_cache.ram_mb must be auto or integer MiB in 0..1048576");
+                return -1;
+            }
+            out->profile.kv_cache_ram_set=true;
+        }
         if (parse_cache_policy(document, lie_config_mapping_value(document, cache, "policy"),
                                &out->profile, error, error_capacity)) return -1;
     }

@@ -61,3 +61,10 @@ CLI bounds are unchanged. `--config-check` prints each threshold and the
 Profile loading and a successful check establish configuration parity only.
 Original-weight correctness, model-family capability and performance still
 require their separate qualification and GPU coordination gates.
+
+RAM prefix retention defaults to `kv_cache.ram_mb: auto`. The shared core grows
+the lazy budget with the complete observed state/context and bounds it by
+available host/cgroup memory. Use `ram_mb: 0` or `--kv-cache-ram-mb 0` to disable
+snapshots explicitly; resident sessions have their independent switch. Numeric
+MiB remains an explicit override. The server and shared-core bench use the
+same parser and policy. See [state admission](../reference/STATE.md#automatic-ram-budget-october21).

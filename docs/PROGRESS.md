@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October21 — automatic RAM cache source and CPU contracts
+
+The shared C17 core now defaults serialized RAM retention to automatic sizing
+from the largest complete observed state, admitted session count and actual
+host/cgroup memory headroom. Allocation is lazy; pressure evicts owned optional
+entries. Provider state errors remain fatal, unsupported automatic snapshots
+are visible, and explicit RAM0 bypasses retention. Bench, server and YAML share
+the option parser; native/Python reports preserve automatic versus manual
+identity and separate cached/new token counts. No numerical kernel changes.
+
+Five focused CTests plus37 benchmark/accounting methods pass normally and under
+ASan/UBSan (84 test executions). Earlier failed invocations are retained:
+sandbox loopback denial, a suite launched against the wrong synthetic executor,
+and the old default-off assertion corrected for the intentional new default.
+Original-weight cold/hit/MTP and matched cache0 PP2048/TG128 delivery remain
+open; no GPU benchmark or inference was launched for this block. E09.V remains
+open. [Receipt](development/validation/cache-ram-auto-2026-10-21.json).
+
 ## October21 — SSM sixteen-wave geometry qualified and excluded
 
 R126 preserves a host-dispatch launch failure before any compared case.
@@ -18,9 +36,9 @@ checks remain passed. No unchanged-product throughput test is repeated here.
 External release checks pass; no owned GPU job remains.
 [Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE16.md).
 
-The owner clarified automatic RAM sizing. Current code automatically retains
-live KV by context/session count, while serialized RAM snapshots still default
-to0 and require an explicit budget. The prior fixed4GiB limit was removed in
+At the initial automatic-RAM clarification, code retained live KV by
+context/session count while serialized RAM snapshots still defaulted to0
+and required an explicit budget. The prior fixed4GiB limit was removed in
 `d5c0f406`; automatic snapshot-budget resolution was not added. This remaining
 shared-core item is recorded within E09.V, without calling it implemented.
 The1GiB R124/R125 parameter was a bounded diagnostic, not a product default.

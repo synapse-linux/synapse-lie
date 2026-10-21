@@ -228,8 +228,8 @@ refuses before sequence creation. See the [request contract](ABI.md).
 
 Idle live-session retention is **enabled by default** and consumes the same
 bounded device slots as active requests. HTTP and `synapse-lie-bench --suite
-core` use the same implementation. Serialized host-RAM snapshots are disabled
-by default; `--kv-cache-ram-mb N` enables an independent per-process store.
+core` use the same implementation. Serialized host-RAM snapshots default to automatic, lazy sizing;
+`--kv-cache-ram-mb N` overrides the budget and zero disables this store.
 `--kv-live-session-cache off` is required for a true cold-session comparison.
 The normal per-sequence KV/recurrent working state is still required while a
 request is active.
@@ -494,15 +494,15 @@ geometry, token/ngram history and positions are validated before GPU upload.
 Successful restore commits predictor/trunk positions and hidden-base together,
 resets per-request statistics, and preserves the destination sampler/RNG.
 
-Serialized RAM snapshots are opt-in and default to a zero-byte budget. Live
+Serialized RAM snapshots default to automatic sizing, described below. Live
 device sessions remain enabled independently. SSD is opt-in; identity pins descriptors from
 the **actual readers used by the admitted model**, then hashes target and predictor
 files in order with draft limit, concurrency and provider arithmetic policy.
 Pathname replacement cannot bind a different metadata reader to SSD.
 Preload/postload stat witnesses reject file replacement or modification during
 loading; immutable-file checks continue through SSD hashing. No weight hashing
-occurs in RAM-only mode. A model without complete MTP state must explicitly disable caches;
-otherwise the core refuses readiness. Original-weight cache continuation and
+occurs in RAM-only mode. Without complete MTP state, automatic RAM retention
+reports `unsupported-state`; an explicit RAM/SSD request still refuses readiness. Original-weight cache continuation and
 GPU numerical behavior remain unqualified. Combined image state now follows
 the prepared scope/MRoPE binding described below.
 
@@ -591,8 +591,8 @@ Supporting several models does not authorize sharing checkpoints between
 different weights, tokenizers, positional configurations or incompatible
 representations. Validate identity and layout before any device mutation;
 unsupported model payloads may remain opaque for offline copying but cannot be
-restored. Live device sessions stay enabled by default; serialized RAM
-snapshots and SSD stay explicit opt-in.
+restored. Live device sessions stay enabled by default; serialized RAM snapshots
+use automatic sizing and SSD stays explicit opt-in.
 
 Before extending live KVC integration, preserve these boundaries in model
 selection, identity binding and auxiliary-history capture. Qualification of a
@@ -602,6 +602,47 @@ independent cold-versus-restored logits/tokens on each supported device path.
 Synthetic layout fixtures can validate the generic boundary but do not establish
 inference support for another family. No second-family live KVC support is
 claimed by the current Qwen implementation.
+
+## Automatic RAM budget (October21)
+
+The shared C17 core defaults to `LIE_CACHE_RAM_AUTO`. Bench and server accept
+`--kv-cache-ram-mb auto`; YAML uses `kv_cache.ram_mb: auto`. Explicit integer
+MiB remains an override; zero disables serialized snapshots without disabling
+resident device sessions. No fixed4GiB host-cache default remains.
+
+The provider supplies the complete state layout before capture. The largest
+observed complete state includes token history, recurrent layers and admitted
+predictor/vision/steering components, plus retained text metadata. Desired
+retention is three such states per admitted device session: prompt, completed
+history and transfer workspace. This is a policy target, not an allocation or
+an eager copy for every token of configured capacity. It grows as actual
+frontiers grow; original chunk scheduling and cache identity remain unchanged.
+
+Effective payload budget is bounded by observed host `MemAvailable` plus
+reclaimable owned retention, minus the existing2GiB staging reserve. Standard
+Linux cgroup-v2 finite `memory.max` ancestors further bound it using
+`memory.current`, owned retention credit and `min(2GiB, limit/10)` headroom.
+Existing excess usage is subtracted before granting credit. Unknown memory,
+unreadable/ambiguous cgroups or unsupported layouts admit no automatic
+retention. The standard `/sys/fs/cgroup` mount is required. This observation
+is not an atomic system-wide memory reservation: other allocations can race,
+allocator overhead/RSS and independent SSD staging remain separate.
+
+The synchronous core owner refreshes on lookup/capture/insert, evicts optional
+entries under pressure and allocates lazily. Payload plus capture/expansion
+workspace uses the effective budget; the existing index is separately bounded
+to16MiB. An unknown budget skips retention, not inference. A provider lacking
+complete state reports `unsupported-state` in automatic mode; explicit RAM or
+SSD still fails closed. A provider read/write failure continues to poison the
+request/core rather than becoming an ordinary cache miss.
+
+`lie_prefix_cache_info` appends requested/desired bytes, largest complete-state
+bytes, observed frontier, context capacity and budget status. HTTP telemetry
+and core bench samples publish them; `budget_mode=auto` and a null requested
+numeric budget distinguish automatic policy from manual0/off. Existing
+cache0 historical measurements retain their counts and timing definitions.
+CPU fixtures cover grow/shrink/unknown/unsupported and exact restored token
+streams; they are not original-weight GPU or performance qualification.
 
 ## Implemented RAM contract
 
@@ -665,7 +706,8 @@ through 128K and C8. CPU results remain NOT-INFERENCE.
 The C17 store and raw-v1/compressed-v2 component codecs are implemented in the shared core.
 Enable with `--prefix-ssd-dir ABSOLUTE-DIRECTORY`, `--prefix-ssd-quota-mib N`
 and `--prefix-ssd-staging-mib N`, supported by server and `--suite core`.
-Serialized RAM snapshots remain independently configurable and default off.
+Serialized RAM snapshots remain independently configurable and now default to
+automatic sizing; explicit zero keeps them off.
 Live device sessions remain enabled unless explicitly disabled. There is no
 implicit disk spill.
 

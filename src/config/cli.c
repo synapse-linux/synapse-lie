@@ -80,7 +80,11 @@ int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
     NUMBER("max_active", core->max_active);
     NUMBER("rope_profile", core->rope_profile);
     NUMBER("mtp_draft_tokens", core->mtp_draft_tokens);
-    NUMBER("prefix_cache_bytes", core->prefix_cache_bytes);
+    STRING("cache_budget_mode",core->prefix_cache_bytes==LIE_CACHE_RAM_AUTO?
+           "auto":core->prefix_cache_bytes?"explicit":"off");
+    if(core->prefix_cache_bytes==LIE_CACHE_RAM_AUTO)
+        json_object_object_add(root,"prefix_cache_bytes",NULL);
+    else NUMBER("prefix_cache_bytes", core->prefix_cache_bytes);
     json_object_object_add(root, "live_session_cache",
                            json_object_new_boolean(core->live_session_cache));
     NUMBER("cache_min_tokens", core->cache_policy.min_tokens);

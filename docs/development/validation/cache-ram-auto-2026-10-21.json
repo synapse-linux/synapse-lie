@@ -1,0 +1,245 @@
+{
+  "scope": "C17 automatic host snapshot retention; CPU contracts only, NOT-INFERENCE",
+  "parent_commit": "b8642e8e654da9d4291d57d9450876643267317d",
+  "source_hashes": {
+    "include/lie/cache_ram.h": "eefde13db048ccaf90ec5dfd38203927d5b8ec607322dda878989b2922d44e61",
+    "src/cache_ram.c": "717122ce804e5cebb23add7cd1c0c74156680d6f37786baae375ac2986bd9f51",
+    "src/core_cache_memory.c": "5f2d17a35b5b18bdadae1779e8f2edbcc6ae36fc858f39ac94e11b192bdc9dbc",
+    "src/prefix_cache.c": "3dee135dbb9574a7fe6d881d90da96d83eb02da9cd3b045683321658f202b726",
+    "src/core_model_admission.c": "fcdd6b63f953959d1e3a3aded3c41209177af53b75c074d771d4b796e3b785d3",
+    "src/config/profile.c": "60e34ecd4f96e6749ed37c9fa11d9cd6c0857ac81f1a32e214461e89d2977ec5",
+    "src/config/cli.c": "4497251f1dd2b309239da45430c8eacbcbd2f7f477ba72bd3e69d5ab7b11ceb7",
+    "src/http/server_options.c": "e0fa417b4a3842a53d442c7fe83cb15a5cfb28c56f80da2fb80e687794d5aa74",
+    "src/http/telemetry.c": "28ddc3761c71230b8e205f82de2c85f972fff15ebe0940764d7047c7cd93928a",
+    "tools/core-bench.c": "7778bb9281306cb7f4739c04a2e9371dbe35d14502f6c82909353d078a2e9a4d",
+    "tools/native/report.c": "108fa1822259dd50f42d0516f28adf1521d36283f904a55449aaec37bb5338f7",
+    "tools/bench-report.py": "f7574ab76553f4760c70ee79728bbcac57a345df5e8b8fb0967128be633328f9",
+    "tests/test_cache_ram.c": "bacc77f2ced310043ea6da287d5abe9bd40377c94051fed2d8e842f76da63915",
+    "tests/test_prefix_cache.c": "f19a3afa2787a62263ae9667a6025f61a2ad48548753d0e4b32b60197d07c476",
+    "tests/test_core_bench.py": "eca8f25689192395bfa541e801b3a23116560469cd5fe36f43d5d9a6931f214c",
+    "tests/test_model_config.c": "1c646810d90133e792cff395736fbb5b6bc3daa9e90203fe674052f6d8fd2aec",
+    "tests/test_model_config_frontends.py": "b9def855f8d8c53197e8476a501b878ab36af3f0ceba348316aeb9cf09e014dc"
+  },
+  "policy": {
+    "default": "auto",
+    "desired": "3 * largest complete observed state bytes * admitted session count",
+    "resource_bound": "observed host + owned retention - staging headroom, further bounded by standard cgroup-v2 finite ancestors",
+    "allocation": "lazy; no extra GPU session or eager full-capacity snapshot",
+    "explicit_zero": "off; no RAM snapshot probe or transfer",
+    "unsupported_auto": "observable unsupported-state; inference remains usable",
+    "provider_read_write_failure": "preserved fatal path, never a cache miss"
+  },
+  "validation": [
+    {
+      "kind": "CTest",
+      "tests": 5,
+      "evidence": "evidence/cache-auto-final-cpu-20261021-r1",
+      "files": {
+        "evidence/cache-auto-final-cpu-20261021-r1/plan.json": "699d8fc7039780b907964235ba71825de44a7e04d75acd559da36c9ce7479198",
+        "evidence/cache-auto-final-cpu-20261021-r1/temperatures.jsonl": "51cb64485c83a813aca7e95847929725e23e7e265eeb5963d095673f8551e4a7",
+        "evidence/cache-auto-final-cpu-20261021-r1/command.log": "0985b992956cd12a83e6b89a8a7654127eea2df1ff3c32618bcd0ca61557b1f4",
+        "evidence/cache-auto-final-cpu-20261021-r1/result.json": "d1079cb28057e5eb193d5622926fd0cdbe00922f4e937573b142f08ea0cbf332"
+      },
+      "runner_result": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/core-corpus-fixture-20261018",
+          "-R",
+          "cache-ram-auto|core-prefix-cache|core-startup-options|yaml-model-profile|model-config-frontend",
+          "--output-on-failure"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 59.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 84.625
+        },
+        "elapsed_s": 2.0315277567133307
+      }
+    },
+    {
+      "kind": "CTest ASan/UBSan",
+      "tests": 5,
+      "evidence": "evidence/cache-auto-final-asan-20261021-r1",
+      "files": {
+        "evidence/cache-auto-final-asan-20261021-r1/plan.json": "b15c7fbaddf8845740c2a2ddaf33f85ef3ba8cec62afe4a7e21953ac138388d2",
+        "evidence/cache-auto-final-asan-20261021-r1/temperatures.jsonl": "8586f9929abeb39d286aaedfb77057421d77fc14b16b16144027394b74a6a30e",
+        "evidence/cache-auto-final-asan-20261021-r1/command.log": "0b90a67eab90c980171847fb42b96813ce30f52e030969ddb0ef413d1cdcc63e",
+        "evidence/cache-auto-final-asan-20261021-r1/result.json": "c0c951354f8f8d91b9103670d940383b7e0aee460dafb7ae072f4b194adcb510"
+      },
+      "runner_result": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/core-corpus-fixture-asan-20261018",
+          "-R",
+          "cache-ram-auto|core-prefix-cache|core-startup-options|yaml-model-profile|model-config-frontend",
+          "--output-on-failure"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 59.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 77.125
+        },
+        "elapsed_s": 2.0240014819428325
+      }
+    },
+    {
+      "kind": "synthetic benchmark/report",
+      "tests": 37,
+      "evidence": "evidence/cache-auto-final-bench-20261021-r1",
+      "files": {
+        "evidence/cache-auto-final-bench-20261021-r1/plan.json": "d98764c228d4ddb998f92a9c6fe6842bd38a8882e06a702a780a957527d82faa",
+        "evidence/cache-auto-final-bench-20261021-r1/temperatures.jsonl": "66ea35232e5bd21e82d5f6dba99b5cfa0b21f436153928665cbdd7dde256c5e3",
+        "evidence/cache-auto-final-bench-20261021-r1/command.log": "17b3b47aa46a9ebe0ccf0553409c513ccf5b62216145dda8f69eded21379ebe1",
+        "evidence/cache-auto-final-bench-20261021-r1/result.json": "ebac6364dc11669f7ab202d2c317ef68f285bf2da31dc923cc4e5d98dd0a1379"
+      },
+      "runner_result": {
+        "argv": [
+          "python3",
+          "-B",
+          "tests/test_core_bench.py",
+          "build/core-corpus-fixture-20261018/test-synthetic-lie-bench",
+          "--native-report",
+          "build/core-corpus-fixture-20261018/synapse-lie-bench-report"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 58.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 74.0
+        },
+        "elapsed_s": 2.0425825249403715
+      }
+    },
+    {
+      "kind": "synthetic benchmark/report ASan/UBSan",
+      "tests": 37,
+      "evidence": "evidence/cache-auto-final-asan-bench-20261021-r1",
+      "files": {
+        "evidence/cache-auto-final-asan-bench-20261021-r1/plan.json": "7869a33018655324a2bbcb53a2bf595192e934b0b72b14aebc62026bc6945b41",
+        "evidence/cache-auto-final-asan-bench-20261021-r1/temperatures.jsonl": "18073b9ef354ec3f56c5f9929bdfb655b40741ea70debe81ef1f9de0c17039c4",
+        "evidence/cache-auto-final-asan-bench-20261021-r1/command.log": "90e6b97240afc6b996d37f25354cb57e4fd794d23b553920cb7a6a3e472e12cb",
+        "evidence/cache-auto-final-asan-bench-20261021-r1/result.json": "e6d8d8f4dba6addedee5fc3eb61869fe4fe887731a0aa228610c936fb41bb16b"
+      },
+      "runner_result": {
+        "argv": [
+          "python3",
+          "-B",
+          "tests/test_core_bench.py",
+          "build/core-corpus-fixture-asan-20261018/test-synthetic-lie-bench",
+          "--native-report",
+          "build/core-corpus-fixture-asan-20261018/synapse-lie-bench-report"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 35.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 35.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 58.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 76.125
+        },
+        "elapsed_s": 3.054299745708704
+      }
+    },
+    {
+      "kind": "HTTP/configuration final fields",
+      "tests": 2,
+      "evidence": "evidence/cache-auto-http-final-20261021-r1",
+      "files": {
+        "evidence/cache-auto-http-final-20261021-r1/plan.json": "058d1f79cb76eb756136f41ed68775c1dbc126b84bc6926d6baa2a815e6a7511",
+        "evidence/cache-auto-http-final-20261021-r1/temperatures.jsonl": "adeb215a327d3df04723d67e3288dc488e32f87d5c391a18d29b59f5924f095a",
+        "evidence/cache-auto-http-final-20261021-r1/command.log": "b5b182ef5babd45975ba48e2868fcad23f4910cc2979e6b8db398f0450af1a40",
+        "evidence/cache-auto-http-final-20261021-r1/result.json": "e8a37595e34ac1c4fff1645379249c5585c36b513d4ba1de5e10a2ed87ee6cab"
+      },
+      "runner_result": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/core-corpus-fixture-20261018",
+          "-R",
+          "^(http-protocol-routes|model-config-frontend-parity)$",
+          "--output-on-failure"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 61.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 89.25
+        },
+        "elapsed_s": 1.0259732827544212
+      }
+    },
+    {
+      "kind": "HTTP/configuration final fields ASan/UBSan",
+      "tests": 2,
+      "evidence": "evidence/cache-auto-http-asan-final-20261021-r1",
+      "files": {
+        "evidence/cache-auto-http-asan-final-20261021-r1/plan.json": "1d24d00ce49a5deb7ba401be578412d481762b1339e01814e9d1a68b5262a732",
+        "evidence/cache-auto-http-asan-final-20261021-r1/temperatures.jsonl": "69844c96a7e30d8f04dd02181bc892b5202885da38af90404273283ff2492d3b",
+        "evidence/cache-auto-http-asan-final-20261021-r1/command.log": "89de920646d58fe9037f671807df9e7ada60596ff35319ab306b64a9a7b31c91",
+        "evidence/cache-auto-http-asan-final-20261021-r1/result.json": "f23198ec8be4fe42856141906eb2d2b315d481cbf67b044b3f807079e3084f67"
+      },
+      "runner_result": {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "build/core-corpus-fixture-asan-20261018",
+          "-R",
+          "^(http-protocol-routes|model-config-frontend-parity)$",
+          "--output-on-failure"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+          "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+          "/sys/class/hwmon/hwmon7/temp1_input": 61.0,
+          "/sys/class/hwmon/hwmon8/temp1_input": 81.5
+        },
+        "elapsed_s": 2.033196287229657
+      }
+    }
+  ],
+  "failures_retained": [
+    {
+      "evidence": "evidence/cache-auto-initial-sandbox-refusal.json",
+      "reason": "initial sandbox denies private loopback sockets; subsequent suites use authorized escalation"
+    },
+    {
+      "evidence": "evidence/cache-auto-bench-contract-20261021-r1",
+      "reason": "wrong executor test-steered-lie-bench for suite requiring tests/bench_executor.c; 20 failures, invalid suite invocation"
+    },
+    {
+      "evidence": "evidence/cache-auto-bench-contract-20261021-r2",
+      "reason": "one stale default-zero assertion; updated intentional auto identity, numerical counts unchanged"
+    }
+  ],
+  "gpu_qualification": {
+    "status": "pending",
+    "model_inference_started": false,
+    "remaining": [
+      "original Qwen cold/full-hit/partial-hit witnesses with auto budget",
+      "MTP/GLM complete-state capability boundary",
+      "matched historical explicit-cache0 PP2048/TG128 rates and whole-job latency"
+    ]
+  },
+  "roadmap_closed": false,
+  "merge_or_publication": false
+}

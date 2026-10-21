@@ -307,9 +307,12 @@ def read_core_result(path,rows):
     ) or type(reasoning_policy['discard_history']) is not bool:
         raise ValueError('invalid core reasoning policy')
     cache_policy=identity.get('cache_policy','off');cache_budget=identity.get('prefix_cache_bytes',0)
+    cache_mode=identity.get('cache_budget_mode','explicit' if cache_budget else 'off')
+    ram_auto=cache_mode=='auto'
+    if cache_mode not in ('auto','explicit','off'):raise ValueError('core RAM budget mode')
     # Historical evidence predates the separate live-session switch. In that
     # format resident reuse was coupled to the RAM snapshot budget.
-    live_session_cache=identity.get('live_session_cache',cache_budget>0)
+    live_session_cache=identity.get('live_session_cache',bool(cache_budget))
     if type(live_session_cache) is not bool:
         raise ValueError('core live session cache declaration')
     if identity.get('cache_retention_policy','lru') not in ('lru','decaying-token-byte-utility-v1','ds4-time-token-byte-utility-v1') or type(identity.get('checkpoint_compression',False)) is not bool:
@@ -325,7 +328,11 @@ def read_core_result(path,rows):
         if key in identity and type(identity[key]) is not bool:
             raise ValueError('core checkpoint policy flag')
     ram=cache_policy in ('ram','ram+ssd');ssd=cache_policy in ('ssd','ram+ssd')
-    if cache_policy not in ('off','ram','ssd','ram+ssd') or type(cache_budget) is not int or cache_budget<0 or ram!=(cache_budget>0):raise ValueError('core cache declaration')
+    if (cache_policy not in ('off','ram','ssd','ram+ssd') or
+        (ram_auto and (not ram or cache_budget is not None)) or
+        (not ram_auto and (type(cache_budget) is not int or cache_budget<0 or ram!=(cache_budget>0)))
+        or (cache_mode=='off' and cache_budget!=0) or (cache_mode=='explicit' and not ram)):
+        raise ValueError('core cache declaration')
     for key in ('ssd_quota_bytes','ssd_staging_bytes'):
         value=identity.get(key,0)
         if type(value) is not int or value<0 or ssd!=(value>0):raise ValueError('core SSD declaration')
@@ -384,7 +391,21 @@ def read_core_result(path,rows):
                      not r.get('ssd_cached_tokens',0) and
                      not r.get('live_cached_tokens',0) for r in group)
             live_hits=sum(r.get('live_cached_tokens',0)>0 for r in group)
-            if sample.get('cache_hits')!=hits or sample.get('cache_misses')!=users-hits-live_hits or sample.get('cache_budget_bytes')!=cache_budget or not 0<=sample.get('cache_retained_bytes',-1)<=cache_budget:raise ValueError('core cache cohort accounting')
+            budget=sample.get('cache_budget_bytes')
+            unavailable=ram_auto and sample.get('cache_budget_status')=='unsupported-state'
+            if (sample.get('cache_hits')!=hits or sample.get('cache_misses')!=(0 if unavailable else users-hits-live_hits)
+                or type(budget) is not int or budget<0 or (not ram_auto and budget!=cache_budget)
+                or not 0<=sample.get('cache_retained_bytes',-1)<=budget):raise ValueError('core cache cohort accounting')
+            if ram_auto:
+                status=sample.get('cache_budget_status');desired=sample.get('cache_desired_bytes')
+                largest=sample.get('cache_largest_state_bytes')
+                if (status not in ('automatic','memory-pressure','memory-unknown','waiting-for-state','unsupported-state','size-overflow')
+                    or any(type(sample.get(k)) is not int or sample[k]<0 for k in
+                           ('cache_desired_bytes','cache_largest_state_bytes','cache_observed_tokens','cache_context_tokens'))
+                    or budget>desired or (status=='automatic' and (not largest or budget!=desired))
+                    or (status=='memory-pressure' and budget>=desired)
+                    or (status not in ('automatic','memory-pressure') and budget!=0)):
+                    raise ValueError('core automatic RAM budget')
         for key in ('cache_expanded_bytes','cache_compressed_captures'):
             if key in sample and (type(sample[key]) is not int or sample[key]<0):raise ValueError('core compression accounting')
         for key in ('cache_skipped','ssd_evictions','ssd_skipped','ssd_errors'):
@@ -400,7 +421,7 @@ def read_core_result(path,rows):
             raise ValueError('core batch width accounting')
     measured=[r for r in jobs if not r['warmup']]
     point={k:identity[k] for k in ['users','context_capacity','prefill_chunk','input_kind','output_limit','repetitions']}
-    point.update(cohort_kind=cohort_kind,loop_policy=loop_policy,reasoning_policy=reasoning_policy,cache_policy=cache_policy,prefix_cache_bytes=cache_budget,
+    point.update(cohort_kind=cohort_kind,loop_policy=loop_policy,reasoning_policy=reasoning_policy,cache_policy=cache_policy,prefix_cache_bytes=cache_budget,cache_budget_mode=cache_mode,
         live_session_cache=live_session_cache,
         vision_model=identity.get('vision_model',''),image_inputs=image_inputs,
         image_sha256=identity.get('image_sha256'),image_bytes=identity.get('image_bytes'),

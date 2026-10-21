@@ -136,7 +136,8 @@ class CoreBench(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 rows = [json.loads(line) for line in output.read_text().splitlines()]
                 self.assertEqual(rows[0]['measurement_contract'], 'core-corpus-walk-v2')
-                self.assertEqual(rows[0]['prefix_cache_bytes'], 0)
+                self.assertIsNone(rows[0]['prefix_cache_bytes'])
+                self.assertEqual(rows[0]['cache_budget_mode'], 'auto')
                 self.assertEqual(rows[0]['temporary_checkpoint_max_payload_bytes'], 1 << 30)
                 self.assertEqual(rows[0]['mode'], mode)
                 points = [row for row in rows if row['event'] == 'walk_point']
@@ -564,9 +565,9 @@ class CoreBench(unittest.TestCase):
             p,_=self.run_case(refused,'--loop-min-repeats','1')
             self.assertEqual(p.returncode,2)
 
-    def test_snapshot_default_off_live_session_default_on(self):
+    def test_snapshot_explicit_off_live_session_default_on(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-cache-default-') as tmp:
-            p,path=self.run_case(tmp,cache=None)
+            p,path=self.run_case(tmp,cache='0')
             self.assertEqual(p.returncode,0,p.stderr)
             result=REPORT['read_result'](path)
             self.assertEqual(result['identity']['cache_policy'],'off')
@@ -597,6 +598,43 @@ class CoreBench(unittest.TestCase):
             cold_path.write_text('\n'.join(json.dumps(row) for row in rows)+'\n')
             with self.assertRaisesRegex(ValueError,'live cached token'):
                 REPORT['read_result'](cold_path)
+
+    def test_snapshot_automatic_budget_is_observable_and_reported(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-auto-cache-') as tmp:
+            p,path=self.run_case(tmp,cache=None)
+            self.assertEqual(p.returncode,0,p.stderr)
+            result=REPORT['read_result'](path)
+            self.assertEqual(result['identity']['cache_budget_mode'],'auto')
+            self.assertIsNone(result['identity']['prefix_cache_bytes'])
+            self.assertEqual(result['identity']['cache_policy'],'ram')
+            self.assertTrue(result['identity']['live_session_cache'])
+            self.assertTrue(REPORT['compare'](result,result)[0]['eligible'])
+            if NATIVE_REPORT:
+                native=subprocess.run([NATIVE_REPORT,'--suite','report',str(path),
+                                       '--output',str(Path(tmp)/'auto-report')],
+                                      capture_output=True,text=True,timeout=15)
+                self.assertEqual(native.returncode,0,native.stderr)
+            rows=[json.loads(line) for line in path.read_text().splitlines()]
+            for status in ('explicit','garbage'):
+                bad=copy.deepcopy(rows)
+                next(r for r in bad if r['event']=='sample')['cache_budget_status']=status
+                invalid=Path(tmp)/'bad-auto.jsonl'
+                invalid.write_text('\n'.join(json.dumps(r) for r in bad)+'\n')
+                with self.assertRaises(ValueError):REPORT['read_result'](invalid)
+                if NATIVE_REPORT:
+                    native=subprocess.run([NATIVE_REPORT,'--suite','report',str(invalid),
+                                           '--output',str(Path(tmp)/('invalid-'+status))],
+                                          capture_output=True,text=True,timeout=15)
+                    self.assertNotEqual(native.returncode,0)
+            bad=copy.deepcopy(rows);bad[0]['prefix_cache_bytes']=1024
+            invalid=Path(tmp)/'auto-with-fixed.jsonl'
+            invalid.write_text('\n'.join(json.dumps(r) for r in bad)+'\n')
+            with self.assertRaises(ValueError):REPORT['read_result'](invalid)
+            if NATIVE_REPORT:
+                native=subprocess.run([NATIVE_REPORT,'--suite','report',str(invalid),
+                                       '--output',str(Path(tmp)/'invalid-fixed')],
+                                      capture_output=True,text=True,timeout=15)
+                self.assertNotEqual(native.returncode,0)
 
     def test_ram_opt_in_and_accounted_full_hit(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-cache-') as tmp:
