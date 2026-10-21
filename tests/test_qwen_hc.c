@@ -36,6 +36,8 @@ static int down_chain_contract(void) {
    .max_half_cols=10240,.hidden=2560,.streams=4,.rank=320,.hc_dim=10240,
    .down={1,320,10240},.up={1,10240,320},.matrix_rows=true};
  CHECK(lie_qwen_hc_down_chain_eligible(&route,true));
+ route.max_half_cols=10239;CHECK(!lie_qwen_hc_down_chain_eligible(&route,true));
+ route.max_half_cols=10240;
  CHECK(!lie_qwen_hc_down_chain_eligible(&route,false));
  CHECK(!lie_qwen_hc_down_chain_eligible(NULL,true));
  route.rows=1;CHECK(!lie_qwen_hc_down_chain_eligible(&route,true));

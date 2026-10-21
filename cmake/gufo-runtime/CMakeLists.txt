@@ -176,6 +176,13 @@ set_property(SOURCE
   "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_HC_NEXT_INJECT_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+# Exact HC producer epilogue, qualified on gfx1151 at ordinary2048-row prefill.
+# Both front ends share this executor; other targets retain the native path.
+set_property(SOURCE
+  "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  "${LIE_ROOT}/kernels/hip/qwen_flash/hc_down_f16.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_HC_DOWN_CHAIN_ENABLED=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 # Internal matched-build diagnostic: retain the native HC dispatch while
 # compiling the same device variants. This is not a user-facing runtime switch.
 foreach(file IN LISTS LIE_QWEN_VENDOR_SOURCES)

@@ -28,6 +28,12 @@ static uint64_t routes(uint32_t type) {
     return mask|(UINT64_C(1)<<(type==LIE_GGUF_F32?LIE_QWEN_DENSE_F32_BLAS:
         type==LIE_GGUF_F16?LIE_QWEN_DENSE_F16_BLASLT:LIE_QWEN_DENSE_BF16_BLASLT));
 }
+/* These role names are bound by the shared model owner, not supplied by clients.
+ * The fused epilogue remains an F16 storage policy, with its own actual route. */
+static bool hc_down_binding(const lie_kernel_plan_entry *entry,uint32_t type) {
+    return entry->phase==0&&type==LIE_GGUF_F16&&entry->k==10240&&entry->m==320&&
+        (!strcmp(entry->name,"hc.attn.down")||!strcmp(entry->name,"hc.ffn.down"));
+}
 void lie_qwen_matrix_observer_init(lie_qwen_matrix_observer *o,uint64_t half) {
     memset(o,0,sizeof(*o));lie_kernel_plan_info_init(&o->plan);
     snprintf(o->plan.provider,sizeof(o->plan.provider),"qwen-dense");o->max_half_cols=half;
@@ -55,6 +61,8 @@ lie_status lie_qwen_matrix_observer_bind(lie_qwen_matrix_observer *o,const char 
         *entry=(lie_kernel_plan_entry){.role=role_id,.phase=phase,.storage_type=source_type,
             .k=k,.m=m,.experts=1,.selected_variant=policy(type),.requested=true,.compiled=true};
         snprintf(entry->name,sizeof(entry->name),"%s",role);o->device_type[index]=type;o->allowed_routes[index]=routes(type);
+        if(hc_down_binding(entry,type)&&o->max_half_cols>=k)
+            o->allowed_routes[index]|=UINT64_C(1)<<LIE_QWEN_DENSE_HC_DOWN_SILU_HALF;
         const uint32_t facts[]={role_id,phase,source_type,type,k,m,entry->selected_variant};
         for(size_t f=0;f<sizeof(facts)/sizeof(*facts);++f)hash=word(hash,facts[f]);
         indices[phase]=(uint16_t)index;
@@ -94,11 +102,15 @@ void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
     if(!o||o->failed)return;
     /* Selection already occurred once at the numerical boundary. Do not
      * repeat shape resolution, allocation or synchronization while observing. */
-    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_PLANAR||
+    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_HC_DOWN_SILU_HALF||
        !(o->allowed_routes[index]&(UINT64_C(1)<<route))){o->failed=true;return;}
     lie_kernel_plan_entry *entry=&o->plan.entries[index];
     if(r->storage_type!=o->device_type[index]||r->k!=entry->k||r->m!=entry->m||
        r->max_half_cols!=o->max_half_cols||entry->dispatch_count==UINT64_MAX){o->failed=true;return;}
+    if(route==LIE_QWEN_DENSE_HC_DOWN_SILU_HALF&&
+       (!hc_down_binding(entry,r->storage_type)||!r->prefill||r->rows!=2048)){
+        o->failed=true;return;
+    }
     const bool planar=entry->selected_variant==LIE_QWEN_POLICY_Q8_PLANAR&&r->rows==1&&!r->prefill;
     if((route==LIE_QWEN_DENSE_Q8_PLANAR)!=planar){o->failed=true;return;}
     ++entry->dispatch_count;entry->observed_route_mask|=UINT64_C(1)<<route;

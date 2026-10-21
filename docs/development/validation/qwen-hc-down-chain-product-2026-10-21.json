@@ -1,0 +1,996 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "date": "2026-10-21",
+  "passed": true,
+  "scope": "Normal shared bench/server gfx1151 ordinary-prefill HC-down/SiLU/half automatic route; original model qualification",
+  "plan_sha256": "470a6c211162972f0b65534202b63d0073a7bd1a74a33639de728e761d45df2d",
+  "source_commit": "a51f294ba282723de5a32c071fb419fa205783df",
+  "source_sha256": {
+    "include/lie/qwen_matrix.h": "a0f112638f8948b8d67ccbc103e0a87445f3d21aa29354fb6ba9c241542d28d6",
+    "src/models/qwen_kernel_plan.c": "1ec18fa7a76b2898ebc936a171b66059c0e0a48107fd30473ed3062b4fd29d58",
+    "tests/test_qwen_matrix.c": "2573e355e557cf384da97dca58d13909bdf6c319db99e682e5dc7d3c477403ab",
+    "CMakeLists.txt": "9fdca3219cde66839443eb2890dce66a1ea83e76a7ac7c55594854b4d0deba5f",
+    "cmake/gufo-runtime/CMakeLists.txt": "62f8a0000228d0c5682c4cb95c86086fe25472288c6783ce7e02b2c9f241a06b",
+    "cmake/provider/Source.cmake": "1119a5037fe456573a4fe7f0f9e825c0eeafa6f621a742bb8fd267006864ab35",
+    "cmake/qwen-matrix.cmake": "1780b99181004c76c78f1c2a792d7a3f0c9683fe8f1ff7ff2ede55cc766d569d",
+    "adapters/gufo-state/qwen-hc-down-chain-owned-edits.json": "27866ff08f026256b5441b1d7142c52a005657d72d3aa0df8224906509231954",
+    "include/lie/hip_qwen_matrix.h": "4b596264bf26d952d2b45684820dd5a5dc543e9d85c94690246d869237e7f08b",
+    "include/lie/qwen_hc.h": "4afa878d34334aa0bab2dc6c5df063fa412eab3b1e5ff9b66e1f1a30c1d556d2",
+    "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "0f7f4b900cc694da3c788eaff4af63786920630682c5b734f0cd6243ecb0e1c5",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "3687025ea3f0a168bf11cdd630a0694f23cde1fd0249807661bdb4086c723e3a",
+    "tests/test_qwen_hc.c": "c94a90de1b525f5305d8403b46c6429b72e48aecf7006b7d55ae9a74659be22f",
+    "tests/qwen_hc_down_chain_recipe.cmake": "70db3915d9760bd7f5077e671fcc63f3d55a95193c1bbfcb502bdbff78457f4b"
+  },
+  "build_receipt_sha256": "46d66880d15998ef7f5fbf73da2579d4c65caa721c10f85de733ea49039b4826",
+  "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/synapse-lie-bench",
+  "binary_sha256": "78e1641b8dea12973ab7049052c99235e22d2c99ec523b0e1b226ffb38d1735c",
+  "parent_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-io-product-r136/synapse-lie-bench",
+  "parent_binary_sha256": "53b5dae25916f2ee0644ba20d700cf1c58c4225b7ef7664b2fc74492d9741bbb",
+  "device_audit": {
+    "passed": true,
+    "parent_device_functions": 1232,
+    "all_parent_functions_identical": true,
+    "initial_extraction_failure_preserved": false,
+    "extractor_correction": "Use the qualified local bounded extractor; padded module cursor/truncation checks preserved.",
+    "new_device_functions": [
+      {
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+        "sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+        "count": 1
+      }
+    ],
+    "hip_fatbin_sha256": "c55d0cb03208a310abb79699e7b28742be38296277dd3f7d14524bdefa086f2d",
+    "selected_binary_sha256": "78e1641b8dea12973ab7049052c99235e22d2c99ec523b0e1b226ffb38d1735c",
+    "parent_binary_sha256": "53b5dae25916f2ee0644ba20d700cf1c58c4225b7ef7664b2fc74492d9741bbb"
+  },
+  "shared_server_binding": {
+    "passed": true,
+    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/synapse-lie-server",
+    "server_binary_sha256": "55c2f7808f200328f8c3df8a03b56e471e306577a1fa2226145a758e6190150e",
+    "bench_binary_sha256": "78e1641b8dea12973ab7049052c99235e22d2c99ec523b0e1b226ffb38d1735c",
+    "common_archives_sha256": {
+      "liblie_runtime.a": "f55397f76381cf5a9a0db8f755086c400760a83a8da5ac9a70ec6f188865e0b4",
+      "liblie_model_config.a": "18bf4ab5fd1ac4737ae71aa40a505b8f49cd680ad8588caab53e011a96d57e4b",
+      "liblie_kernel_plan_json.a": "b0152d1dfbaedadf908cc7cd4c34098e00cb4a6defb5ba3203fd8e2c3e656211",
+      "liblie_gufo.a": "387d4bf97ced453bfc7b3253d147f1a9be7d94c62ff67c4f4cfcbccc206e4218",
+      "liblie_core.a": "b3804e222f7943e648a74d22258604590363a92c709dfd4f79b66b0e0f0dc64a",
+      "liblie_inference.a": "80969de9680ed6e6590882a4a5e9c6879985964190f063e5208db24a3db52ab8",
+      "liblie_flow.a": "65dd03c1435230f6ba924efaf2cf9569c31fa0c23ba820aff983005b26cc4309",
+      "liblie_scheduler.a": "b24aca4dfb5bec78eb43c061aa615658c182171d804766c4c1b403435449347c",
+      "liblie_reasoning.a": "ae5f449350d786cc8c876ea1307d795a75fbd5b5d3292ba9eec9e08083265d53",
+      "liblie_memory_live.a": "5eff7b850cf9eb99b77e02a1996c8766e33fc69277cadf45cff34ead563140b0",
+      "liblie_prompt_policy.a": "8594299d33196b327224e72172e97c671d56562f3aaa29f413f40a2b94824bd7",
+      "liblie_rope.a": "8bc586bb1a23d28ac3301bb14b6a7c3082b6d6a1d825e332490f8933e6031538",
+      "liblie_qwen_tokenizer.a": "4f4ad8aabaa4af18d2263b3bf554cb610da82751645f7e61d3dcc6b6e0958fc6",
+      "liblie_qwen35_split.a": "d399799b1bb97ae3be19de2748d9412d87a00504d5425e6ae9cc17f47ab3e6a6",
+      "liblie_byte_bpe.a": "02a6f2e546e51315c14665a0068f763c5ad26a64eacee29e4fbf913cc3e7f756",
+      "liblie_qwen_kvc.a": "5e38cdae52f1dd6f6281cdc53666b34eec86f76c1174f74914bd7c86e59b1a97",
+      "liblie_kvc.a": "8f175cdba411014b75fed5d6e47c375e8337205a6a601f2445cc86816066f4bb",
+      "libgufo_qwen38_flash_next.a": "21b54b459cda836ea61a144d6e95bce3cae8f7ad31b79575531d823fd3b31b39",
+      "libgufo_qwen38_flash_next_mmq.a": "aec98a32912743701085a060f397ee8f3e2b97ef796ad20e27509f9c98a6933e",
+      "libgufo_core.a": "a564922be44df3321478334a76326fa151dbd1a1bd5f2edb65925865f121365e",
+      "liblie_weight_upload.a": "c73d2646236a68cb6d426ae89864e64bc99061f6a31cd4e673ddcbdaa255c9c7",
+      "liblie_qwen_gguf_catalog.a": "297382f68fd8d672f827b4ffaf1ab41cc5cb0d65650c21c41be758e400692b4f",
+      "liblie_qwen_session_control.a": "5be682553f70aef79163bef4bf6d8f7fb596047a6362b7321f21a2b20699a78e",
+      "liblie_qwen_mtp_batch.a": "77ac0825ecc06c029597f801a88bc69206a302e367837636da5e32079c24d10a",
+      "liblie_vision_image_decode.a": "e634d98e1a6454f354d7de5bac29dfdde951fc8a767251326b5f29dffeb1de7b",
+      "liblie_qwen_matrix.a": "6467aa1d79d1e54bee3ccc17e12cdf08076640bb25e8ed84f738cfbf69dec5ad",
+      "liblie_gguf.a": "762a58680f6f6d6fd767241cafccc294be7cec06016fbcdec13b4d6fc7f546db",
+      "liblie_weights.a": "9ec28137960945c73aadf4cd88424c048dde12315cc9ecc5425475b7c579d428",
+      "liblie_row_gather.a": "f5dbb10616cbafc607cbcdbb514ff34917305b3753d0994c4e675fcbff6acb0f",
+      "liblie_release_plan.a": "f01c014aaa50883fa232494885b47d38c18ae2d7c400cff59bafc86185808992",
+      "liblie_gguf_reader.a": "39726dd8bde253b3912f5d317ab9f5d95e9ff241cddb71a61860dafb27e436a5",
+      "liblie_file_mapping.a": "54c339d2a34fa90bfe03481abe09d454a8737a017bef4f0665de75062759fe69",
+      "liblie_gguf_tensors.a": "6ded6f2d96a4d7e3aa8c863ed67950fd4acc1f0abf0bb16e3fe0bc8d61875bde",
+      "liblie_gguf_geometry.a": "be078091a0afd2c8cc81d976bde6fe420f4abff5ef9908596ecd08b2b8e868fa",
+      "liblie_gguf_metadata.a": "767aed7c13fd3b769ab53efef8d91b0d329a80bbec7dc3921f925cb5c56a3ca2",
+      "liblie_session_storage.a": "a6b4f69751d01b07681ce7425375a8319e42ff4b6392571abd42a04eeee8750f",
+      "liblie_sequence_policy.a": "a1bafde6e111b5d81ece4261ffabdb64c1fb8680703af11bf58b8a64d7f1afb3",
+      "liblie_qwen_chat.a": "5a11ce94aae6a06eb3c901f61422d589f440e9160cf74061c57e62be33889eed",
+      "liblie_vision.a": "281803dc1abafdcf14da6590787222544b4cfb64a1137c30b4b33762192a4f27",
+      "liblie_chat_history.a": "c7a88f856cbdcad6da8d304a53e97ca9a2cad443b1a8682021321f6bd637b201",
+      "liblie_tool_arguments.a": "f4165b09128ff8ace7594dc960074379643011a727f52f98926db6c73773563c",
+      "liblie_text.a": "37feda6db38ba9ae75c40776fa41312b5494ad107c34e04f4097739362bded69",
+      "liblie_sampling.a": "db5ec191675d64da646c5ab0b1b27cc55ee9f08c56e4eca7fa6cae848207ce9a",
+      "liblie_grammar_unicode.a": "edf47f7affdf6a8b4f48fffc0ac30de204356304307c827b793371f130e41983",
+      "liblie_prompt.a": "7452705f8548fc1fb33a546210f4dbfeb5059e1a0a37573d5107915c70c6f3d5",
+      "liblie_model_root.a": "5bc4a8d571f4e4348dc1dca337088cacbb763d8ba1d59fde051986661d736a7b",
+      "liblie_model_open.a": "50e2de3dd042fa6428d190ea8b6bd2b5c42892451b53c9f6a7b1ec2964921401",
+      "liblie_resource_slot.a": "4af4c93b337b6fd452b7bf055370a18868bc17bd876662bc67190ce3a2e2cef0",
+      "liblie_model_files.a": "00d708168f740308bd385c685418c2df511d7a7b4123ddcbab221d4d69cc9873",
+      "liblie_qwen_model_construction.a": "bf26ad682f7f18d478367b075e57379ceb07dffdbf2ca3a557fcedb917b0ac7b",
+      "liblie_steering_state.a": "35ad643d13a1114c2d2e50637bb6896fc20d91e7822f5cb5ec98c4caade9f7cc",
+      "liblie_steering.a": "cbd08aa5c549d5520250cda16ddb911b0b0623f7f1a01a24add0f2f04d483734",
+      "liblie_dispatch.a": "d621891075b873e0de142d1951c5defd9f698b0696174ec06886539a93cd22a8",
+      "liblie_qwen_state.a": "b76caffd831dfe06cd030131b8a2ebdf7cb55a603603fb9d4ee3ffd677c06016",
+      "liblie_qwen_ngram.a": "3d625d2b902808c5baf2fc96276beddf9a933bf9c8e3202be4853b5714fa432b",
+      "liblie_row_reader.a": "7a729d8e597eb3d31944695839877b3afeeb2596e21092e08d589ea7c04765dc",
+      "liblie_weight_decode.a": "14d4cff4f6414df557eb6689f89d8a6a3761a40ce1491054a86749a8c89ff785",
+      "liblie_store.a": "4dc282eedc9857a58f12fe1a003f111d7703b78bdc4be3860fdfbe7a9539066b",
+      "liblie_retention.a": "30e71123da2c72a0bcf8b7e2234a91ebf3824a4268f8fe16e4d84ea83f682a1c",
+      "liblie_state.a": "d6bb0212eaafdf9e6b1b3e05c98e71c7841de2ca2442d32444c763975432d908",
+      "liblie_memory_live_linux.a": "702013d1c25507b3ad6d9233397c69769075b1c640f72716d8633f6e2b1ec374"
+    },
+    "identical_common_libraries": true,
+    "identical_complete_HIP_fatbin": true,
+    "hip_fatbin_sha256": "c55d0cb03208a310abb79699e7b28742be38296277dd3f7d14524bdefa086f2d",
+    "masked_help_only": true,
+    "GPU_used": false,
+    "HTTP_or_model_serving_qualified": false
+  },
+  "actual_archive_order_fixture": {
+    "passed": true,
+    "actual_product_archive_order_tested": true,
+    "normal_C17_and_CXX_scope_fixtures_passed": true,
+    "archive_observer_member_sha256": {
+      "libgufo_core.a": "7ca5469f484d34148edd87bde692dec6bd8b7a8104b7d619edea7d3b861790b7",
+      "liblie_qwen_matrix.a": "7ca5469f484d34148edd87bde692dec6bd8b7a8104b7d619edea7d3b861790b7"
+    },
+    "actual_benchmark_map_sha256": "a0abf7d6db1c51ecd0922c8559326f2dfd7429a0f0f509fcf01c1ce9d4aa10ff",
+    "old_native_observer_sha256": "a7213d1877a179c84093fcb1460222d9e71a709f1e97a2a8339b39ed52f8390c",
+    "corrected_native_observer_sha256": "7a3f69d9bca81601d111258db1a8b93648755a4684217e5b5f1df56bfb07ccbd",
+    "benchmark_selects_corrected_provider_member": true,
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/cc",
+          "CMakeFiles/test-qwen-matrix.dir/tests/test_qwen_matrix.c.o",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/test-qwen-matrix",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/libgufo_core.a",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/liblie_qwen_matrix.a",
+          "liblie_gguf.a",
+          "liblie_weights.a",
+          "liblie_row_gather.a",
+          "liblie_dispatch.a",
+          "liblie_release_plan.a",
+          "liblie_session_storage.a",
+          "/usr/lib/libcrypto.so",
+          "-lm",
+          "liblie_gguf_reader.a",
+          "liblie_file_mapping.a",
+          "liblie_gguf_tensors.a",
+          "liblie_gguf_geometry.a",
+          "liblie_gguf_metadata.a"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r153-hc-product-observer-link/test-qwen-matrix-link-retry.log"
+      },
+      {
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/test-qwen-matrix"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r153-hc-product-observer-link/test-qwen-matrix-run-retry.log"
+      },
+      {
+        "argv": [
+          "/usr/bin/c++",
+          "CMakeFiles/test-qwen-matrix-scope.dir/tests/test_qwen_matrix_scope.cpp.o",
+          "-o",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/test-qwen-matrix-scope",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/libgufo_core.a",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/liblie_qwen_matrix.a",
+          "liblie_gguf.a",
+          "liblie_weights.a",
+          "liblie_row_gather.a",
+          "liblie_dispatch.a",
+          "liblie_release_plan.a",
+          "liblie_session_storage.a",
+          "/usr/lib/libcrypto.so",
+          "-lm",
+          "liblie_gguf_reader.a",
+          "liblie_file_mapping.a",
+          "liblie_gguf_tensors.a",
+          "liblie_gguf_geometry.a",
+          "liblie_gguf_metadata.a"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r153-hc-product-observer-link/test-qwen-matrix-scope-link-retry.log"
+      },
+      {
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-down-chain-product-r153/test-qwen-matrix-scope"
+        ],
+        "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r153-hc-product-observer-link/test-qwen-matrix-scope-run-retry.log"
+      }
+    ],
+    "GPU_used": false
+  },
+  "CPU_contracts": {
+    "normal_tests": 6,
+    "ASan_UBSan_LSan_tests": 6,
+    "optional_source_skip_taken": false,
+    "normal_log_sha256": "adf3d6d673c82a90d9e79a3a291f51507be91e0281b661b82d5718065b23e47f",
+    "sanitizer_retry": {
+      "argv": [
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r151b-hc-down-chain-observation/functional-retry.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 34.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 34.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 66.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 92.125
+      },
+      "elapsed_s": 28.647694163955748
+    },
+    "initial_sanitizer_failure": "Sandbox ptrace prevents LeakSanitizer; exact initial failure retained, successful retry outside sandbox",
+    "reviewer_bad_controls": 18,
+    "runner_bad_controls": 12
+  },
+  "previous_failed_window": {
+    "passed": false,
+    "closure_passed": true,
+    "artifact_hashes_verified": 27,
+    "strong_sha256": "a9bb059d35d397ea2c2ae111ee3216f0c4d62133b1979d8c3156d14a0d4ec503",
+    "release_sha256": "42604a964c2218e643c5f0608c62525427a2f2257bb9c99d94ad23c5148d992c",
+    "external_passed": true,
+    "actual_launch_exit": 1,
+    "review_not_run_after_first_failed_case": true,
+    "error": "Normal product reached fused route but stale qwen_kernel_plan.c.o in libgufo_core.a refused its new observed-route ID; root archive alone was insufficient.",
+    "performance_result_valid": false,
+    "quality_assessed": false,
+    "initial_collector_exit": 1,
+    "initial_collector_error": "Expected independent-review.json absent because stop-on-first-command-failure prevented review; all27hashes and external closure independently verified."
+  },
+  "original_model_jobs": 38,
+  "performance_walks": 8,
+  "performance_jobs": 32,
+  "geometry": "physical2/4/6/8K,PP2048/chunk2048/TG128,C1 AR,noMTP,RAM0/liveOFF/SSD0,exact checkpoints,buffered rowIO in both",
+  "points": [
+    {
+      "context": 2048,
+      "control_PP": 1662.9048043222028,
+      "candidate_PP": 1663.0350223951448,
+      "PP_delta_pct": 0.00783075931969357,
+      "control_AR": 28.068028148269377,
+      "candidate_AR": 28.075482519043153,
+      "AR_delta_pct": 0.0265582275120968,
+      "control_PP_samples": [
+        1667.2822286766054,
+        1660.950177091473,
+        1662.261845927235,
+        1661.14088044639
+      ],
+      "candidate_PP_samples": [
+        1666.3714159740746,
+        1664.8307206667116,
+        1663.268412220519,
+        1657.6953900039182
+      ],
+      "adjacent_PP_pair_delta_pct": [
+        -0.054628585782612316,
+        0.23363395415230137,
+        0.06055401534661442,
+        -0.20741711212031166
+      ]
+    },
+    {
+      "context": 4096,
+      "control_PP": 1566.9362306990097,
+      "candidate_PP": 1568.7516825721143,
+      "PP_delta_pct": 0.11585997167828932,
+      "control_AR": 28.081806890679584,
+      "candidate_AR": 28.079571603730646,
+      "AR_delta_pct": -0.007959911403276898,
+      "control_PP_samples": [
+        1573.2841479230947,
+        1564.5478768132298,
+        1565.5550743282856,
+        1564.3924371956152
+      ],
+      "candidate_PP_samples": [
+        1571.2322823641648,
+        1569.3057874937701,
+        1566.4634374124887,
+        1568.013025508703
+      ],
+      "adjacent_PP_pair_delta_pct": [
+        -0.1304192609859145,
+        0.3041077074759535,
+        0.05802179042426747,
+        0.23143734442863106
+      ]
+    },
+    {
+      "context": 6144,
+      "control_PP": 1539.7605671453477,
+      "candidate_PP": 1541.4352248811458,
+      "PP_delta_pct": 0.10876091851752534,
+      "control_AR": 28.081652406856044,
+      "candidate_AR": 28.08466790633934,
+      "AR_delta_pct": 0.010738326362025319,
+      "control_PP_samples": [
+        1542.411581293759,
+        1540.235926811316,
+        1537.0347033271378,
+        1539.3696937290576
+      ],
+      "candidate_PP_samples": [
+        1545.2448417778648,
+        1542.3005774006613,
+        1537.398945408582,
+        1540.8172572977332
+      ],
+      "adjacent_PP_pair_delta_pct": [
+        0.1836903015036695,
+        0.13404768408562528,
+        0.0236977135685823,
+        0.09403612235401315
+      ]
+    },
+    {
+      "context": 8192,
+      "control_PP": 1520.3167916761872,
+      "candidate_PP": 1524.1280350996983,
+      "PP_delta_pct": 0.25068745174543494,
+      "control_AR": 28.07743918602458,
+      "candidate_AR": 28.078066409712697,
+      "AR_delta_pct": 0.0022339063187493124,
+      "control_PP_samples": [
+        1525.7555546349038,
+        1518.8181652248506,
+        1518.1295246509703,
+        1518.5899032016762
+      ],
+      "candidate_PP_samples": [
+        1527.5477696260098,
+        1526.3980950933374,
+        1522.3492024082116,
+        1520.2401266787592
+      ],
+      "adjacent_PP_pair_delta_pct": [
+        0.117464097421216,
+        0.49906763311358127,
+        0.2779524203121886,
+        0.10866814494181476
+      ]
+    }
+  ],
+  "all_runs": [
+    {
+      "case": "control-a",
+      "candidate": false,
+      "measurements": [
+        {
+          "context": 2048,
+          "pp_tps": 1667.2822286766054,
+          "tg_tps": 28.069408897510705,
+          "prefill_ns": 1228346326,
+          "decode_ns": 4560124528,
+          "job_prefill_ns": 1228337916,
+          "job_decode_ns": 4559804287,
+          "total_ns": 5968745017
+        },
+        {
+          "context": 4096,
+          "pp_tps": 1573.2841479230947,
+          "tg_tps": 28.099667123791466,
+          "prefill_ns": 1301735610,
+          "decode_ns": 4555214104,
+          "job_prefill_ns": 1301725930,
+          "job_decode_ns": 4554933039,
+          "total_ns": 6026793656
+        },
+        {
+          "context": 6144,
+          "pp_tps": 1542.411581293759,
+          "tg_tps": 28.103778121509574,
+          "prefill_ns": 1327790860,
+          "decode_ns": 4554547771,
+          "job_prefill_ns": 1327782982,
+          "job_decode_ns": 4554236759,
+          "total_ns": 6062207178
+        },
+        {
+          "context": 8192,
+          "pp_tps": 1525.7555546349038,
+          "tg_tps": 28.093453661979115,
+          "prefill_ns": 1342285790,
+          "decode_ns": 4556221586,
+          "job_prefill_ns": 1342277631,
+          "job_decode_ns": 4555917961,
+          "total_ns": 6059729563
+        }
+      ]
+    },
+    {
+      "case": "candidate-a",
+      "candidate": true,
+      "measurements": [
+        {
+          "context": 2048,
+          "pp_tps": 1666.3714159740746,
+          "tg_tps": 28.07747095072391,
+          "prefill_ns": 1229017721,
+          "decode_ns": 4558815152,
+          "job_prefill_ns": 1229008142,
+          "job_decode_ns": 4558504518,
+          "total_ns": 5966986144
+        },
+        {
+          "context": 4096,
+          "pp_tps": 1571.2322823641648,
+          "tg_tps": 28.07188119937067,
+          "prefill_ns": 1303435541,
+          "decode_ns": 4559722916,
+          "job_prefill_ns": 1303427271,
+          "job_decode_ns": 4559430002,
+          "total_ns": 6033595813
+        },
+        {
+          "context": 6144,
+          "pp_tps": 1545.2448417778648,
+          "tg_tps": 28.071784198074763,
+          "prefill_ns": 1325356309,
+          "decode_ns": 4559738672,
+          "job_prefill_ns": 1325347750,
+          "job_decode_ns": 4559443050,
+          "total_ns": 6064971617
+        },
+        {
+          "context": 8192,
+          "pp_tps": 1527.5477696260098,
+          "tg_tps": 28.0693630398256,
+          "prefill_ns": 1340710936,
+          "decode_ns": 4560131978,
+          "job_prefill_ns": 1340704006,
+          "job_decode_ns": 4559833214,
+          "total_ns": 6061990672
+        }
+      ]
+    },
+    {
+      "case": "candidate-b",
+      "candidate": true,
+      "measurements": [
+        {
+          "context": 2048,
+          "pp_tps": 1664.8307206667116,
+          "tg_tps": 28.06704446746034,
+          "prefill_ns": 1230155099,
+          "decode_ns": 4560508683,
+          "job_prefill_ns": 1230146020,
+          "job_decode_ns": 4560205377,
+          "total_ns": 5970589072
+        },
+        {
+          "context": 4096,
+          "pp_tps": 1569.3057874937701,
+          "tg_tps": 28.08122031214722,
+          "prefill_ns": 1305035651,
+          "decode_ns": 4558206466,
+          "job_prefill_ns": 1305026471,
+          "job_decode_ns": 4557904820,
+          "total_ns": 6034257876
+        },
+        {
+          "context": 6144,
+          "pp_tps": 1542.3005774006613,
+          "tg_tps": 28.090004844465877,
+          "prefill_ns": 1327886425,
+          "decode_ns": 4556780987,
+          "job_prefill_ns": 1327877716,
+          "job_decode_ns": 4556478412,
+          "total_ns": 6065291707
+        },
+        {
+          "context": 8192,
+          "pp_tps": 1526.3980950933374,
+          "tg_tps": 28.077921743129327,
+          "prefill_ns": 1341720752,
+          "decode_ns": 4558741960,
+          "job_prefill_ns": 1341712972,
+          "job_decode_ns": 4558433030,
+          "total_ns": 6061835641
+        }
+      ]
+    },
+    {
+      "case": "control-b",
+      "candidate": false,
+      "measurements": [
+        {
+          "context": 2048,
+          "pp_tps": 1660.950177091473,
+          "tg_tps": 28.0657271254781,
+          "prefill_ns": 1233029159,
+          "decode_ns": 4560722743,
+          "job_prefill_ns": 1233020949,
+          "job_decode_ns": 4560312626,
+          "total_ns": 5973006117
+        },
+        {
+          "context": 4096,
+          "pp_tps": 1564.5478768132298,
+          "tg_tps": 28.078799940520327,
+          "prefill_ns": 1309004365,
+          "decode_ns": 4558599380,
+          "job_prefill_ns": 1308995945,
+          "job_decode_ns": 4558308800,
+          "total_ns": 6038815847
+        },
+        {
+          "context": 6144,
+          "pp_tps": 1540.235926811316,
+          "tg_tps": 28.070576072199984,
+          "prefill_ns": 1329666426,
+          "decode_ns": 4559934918,
+          "job_prefill_ns": 1329659336,
+          "job_decode_ns": 4559631567,
+          "total_ns": 6069944043
+        },
+        {
+          "context": 8192,
+          "pp_tps": 1518.8181652248506,
+          "tg_tps": 28.07608698185125,
+          "prefill_ns": 1348416846,
+          "decode_ns": 4559039872,
+          "job_prefill_ns": 1348409146,
+          "job_decode_ns": 4558756940,
+          "total_ns": 6069649373
+        }
+      ]
+    },
+    {
+      "case": "candidate-c",
+      "candidate": true,
+      "measurements": [
+        {
+          "context": 2048,
+          "pp_tps": 1663.268412220519,
+          "tg_tps": 28.07370218512047,
+          "prefill_ns": 1231310584,
+          "decode_ns": 4559427152,
+          "job_prefill_ns": 1231301104,
+          "job_decode_ns": 4559102560,
+          "total_ns": 5970354899
+        },
+        {
+          "context": 4096,
+          "pp_tps": 1566.4634374124887,
+          "tg_tps": 28.08566430059178,
+          "prefill_ns": 1307403640,
+          "decode_ns": 4557485222,
+          "job_prefill_ns": 1307396060,
+          "job_decode_ns": 4557191489,
+          "total_ns": 6035632361
+        },
+        {
+          "context": 6144,
+          "pp_tps": 1537.398945408582,
+          "tg_tps": 28.10197196942548,
+          "prefill_ns": 1332120076,
+          "decode_ns": 4554840498,
+          "job_prefill_ns": 1332111476,
+          "job_decode_ns": 4554527997,
+          "total_ns": 6066579740
+        },
+        {
+          "context": 8192,
+          "pp_tps": 1522.3492024082116,
+          "tg_tps": 28.088933024795278,
+          "prefill_ns": 1345289239,
+          "decode_ns": 4556954865,
+          "job_prefill_ns": 1345281629,
+          "job_decode_ns": 4556648001,
+          "total_ns": 6064347987
+        }
+      ]
+    },
+    {
+      "case": "control-c",
+      "candidate": false,
+      "measurements": [
+        {
+          "context": 2048,
+          "pp_tps": 1662.261845927235,
+          "tg_tps": 28.070390521808076,
+          "prefill_ns": 1232056192,
+          "decode_ns": 4559965060,
+          "job_prefill_ns": 1232047262,
+          "job_decode_ns": 4559649166,
+          "total_ns": 5970664177
+        },
+        {
+          "context": 4096,
+          "pp_tps": 1565.5550743282856,
+          "tg_tps": 28.0691585225297,
+          "prefill_ns": 1308162219,
+          "decode_ns": 4560165204,
+          "job_prefill_ns": 1308154409,
+          "job_decode_ns": 4559854011,
+          "total_ns": 6038490643
+        },
+        {
+          "context": 6144,
+          "pp_tps": 1537.0347033271378,
+          "tg_tps": 28.057237292780837,
+          "prefill_ns": 1332435758,
+          "decode_ns": 4562102771,
+          "job_prefill_ns": 1332427698,
+          "job_decode_ns": 4561798539,
+          "total_ns": 6075572936
+        },
+        {
+          "context": 8192,
+          "pp_tps": 1518.1295246509703,
+          "tg_tps": 28.062538544896967,
+          "prefill_ns": 1349028503,
+          "decode_ns": 4561240951,
+          "job_prefill_ns": 1349021013,
+          "job_decode_ns": 4560956511,
+          "total_ns": 6071707481
+        }
+      ]
+    },
+    {
+      "case": "control-d",
+      "candidate": false,
+      "measurements": [
+        {
+          "context": 2048,
+          "pp_tps": 1661.14088044639,
+          "tg_tps": 28.066586577711696,
+          "prefill_ns": 1232887604,
+          "decode_ns": 4560583085,
+          "job_prefill_ns": 1232876554,
+          "job_decode_ns": 4560255729,
+          "total_ns": 5971740539
+        },
+        {
+          "context": 4096,
+          "pp_tps": 1564.3924371956152,
+          "tg_tps": 28.079619519839273,
+          "prefill_ns": 1309134429,
+          "decode_ns": 4558466325,
+          "job_prefill_ns": 1309125610,
+          "job_decode_ns": 4558185981,
+          "total_ns": 6039357872
+        },
+        {
+          "context": 6144,
+          "pp_tps": 1539.3696937290576,
+          "tg_tps": 28.09506758221755,
+          "prefill_ns": 1330414655,
+          "decode_ns": 4555959854,
+          "job_prefill_ns": 1330406935,
+          "job_decode_ns": 4555656195,
+          "total_ns": 6067132679
+        },
+        {
+          "context": 8192,
+          "pp_tps": 1518.5899032016762,
+          "tg_tps": 28.077694663699596,
+          "prefill_ns": 1348619529,
+          "decode_ns": 4558778829,
+          "job_prefill_ns": 1348611700,
+          "job_decode_ns": 4558451752,
+          "total_ns": 6069245779
+        }
+      ]
+    },
+    {
+      "case": "candidate-d",
+      "candidate": true,
+      "measurements": [
+        {
+          "context": 2048,
+          "pp_tps": 1657.6953900039182,
+          "tg_tps": 28.08371767824418,
+          "prefill_ns": 1235450139,
+          "decode_ns": 4557801124,
+          "job_prefill_ns": 1235440449,
+          "job_decode_ns": 4557481973,
+          "total_ns": 5972351189
+        },
+        {
+          "context": 4096,
+          "pp_tps": 1568.013025508703,
+          "tg_tps": 28.079524128214185,
+          "prefill_ns": 1306111599,
+          "decode_ns": 4558481811,
+          "job_prefill_ns": 1306103129,
+          "job_decode_ns": 4558184426,
+          "total_ns": 6036001522
+        },
+        {
+          "context": 6144,
+          "pp_tps": 1540.8172572977332,
+          "tg_tps": 28.074931572119354,
+          "prefill_ns": 1329164760,
+          "decode_ns": 4559227497,
+          "job_prefill_ns": 1329157310,
+          "job_decode_ns": 4558918933,
+          "total_ns": 6067818215
+        },
+        {
+          "context": 8192,
+          "pp_tps": 1520.2401266787592,
+          "tg_tps": 28.076054878496556,
+          "prefill_ns": 1347155600,
+          "decode_ns": 4559045085,
+          "job_prefill_ns": 1347145270,
+          "job_decode_ns": 4558717996,
+          "total_ns": 6067628672
+        }
+      ]
+    }
+  ],
+  "MTP_functional_compatibility": [
+    {
+      "case": "mtp-control",
+      "cold_new_tokens": 8192,
+      "hot_new_tokens": 0,
+      "cold_and_hot_output_IDs_exact": true,
+      "MTP_drafted_and_accepted": true,
+      "throughput_assessed": false
+    },
+    {
+      "case": "mtp-product",
+      "cold_new_tokens": 8192,
+      "hot_new_tokens": 0,
+      "cold_and_hot_output_IDs_exact": true,
+      "MTP_drafted_and_accepted": true,
+      "throughput_assessed": false
+    }
+  ],
+  "MTP_optimization_paused": true,
+  "MTP_performance_assessed": false,
+  "actual_default_profiles": [
+    {
+      "case": "profile-default-ar",
+      "path": "10-profile-default-ar-profile/cachyos-x8664/1560216_kernel_trace.csv",
+      "sha256": "ce03eb6f20c3c8f7ae1abd0f9b8bed8c8a193bec4ad7e6117ddf523c95f7b28d",
+      "dispatches": 1585,
+      "native_down_calls": 0,
+      "fused_down_calls": 96,
+      "kernel_ns": 1240406961,
+      "union_ns": 1240406961,
+      "span_ns": 1255555550,
+      "gap_ns": 15148589,
+      "overlap_ns": 0,
+      "families_ns": {
+        "embedding": 539387,
+        "normalization": 4465047,
+        "activation and casts": 1334086,
+        "HC projection and mixing": 291554194,
+        "dense F16 matrix projection": 341883556,
+        "GDN PLE recurrent state": 123930650,
+        "expert router": 2821683,
+        "runtime buffer operations": 316630,
+        "expert combine and counts": 799383,
+        "Q8 dense projection": 42746914,
+        "routed experts and preparation": 378075071,
+        "Q8 activation quantization": 5410143,
+        "attention and indexer": 43464215,
+        "Q8 vocabulary projection": 3066002
+      },
+      "prefill_launch_verified": true
+    },
+    {
+      "case": "profile-default-mtp",
+      "path": "11-profile-default-mtp-profile/cachyos-x8664/1560273_kernel_trace.csv",
+      "sha256": "02a8ee20aea1ae2cf0e4fbe17212794939ed4250bba38ad93005da89572df13c",
+      "native_down_calls": 96,
+      "fused_down_calls": 0,
+      "MTP_prefill_native_verified": true
+    }
+  ],
+  "actual_host_route_publication": {
+    "passed": true,
+    "identical_to_frozen_review": true,
+    "original_model_jobs": 38,
+    "all_12_actual_host_route_snapshots_checked": true,
+    "observations": [
+      {
+        "case": "control-a",
+        "fused_prefill_roles": [],
+        "host_observation_only": true
+      },
+      {
+        "case": "candidate-a",
+        "fused_prefill_roles": [
+          {
+            "name": "hc.attn.down",
+            "host_calls": 192,
+            "observed_route": "0000000000000200"
+          },
+          {
+            "name": "hc.ffn.down",
+            "host_calls": 192,
+            "observed_route": "0000000000000200"
+          }
+        ],
+        "host_observation_only": true
+      },
+      {
+        "case": "candidate-b",
+        "fused_prefill_roles": [
+          {
+            "name": "hc.attn.down",
+            "host_calls": 192,
+            "observed_route": "0000000000000200"
+          },
+          {
+            "name": "hc.ffn.down",
+            "host_calls": 192,
+            "observed_route": "0000000000000200"
+          }
+        ],
+        "host_observation_only": true
+      },
+      {
+        "case": "control-b",
+        "fused_prefill_roles": [],
+        "host_observation_only": true
+      },
+      {
+        "case": "candidate-c",
+        "fused_prefill_roles": [
+          {
+            "name": "hc.attn.down",
+            "host_calls": 192,
+            "observed_route": "0000000000000200"
+          },
+          {
+            "name": "hc.ffn.down",
+            "host_calls": 192,
+            "observed_route": "0000000000000200"
+          }
+        ],
+        "host_observation_only": true
+      },
+      {
+        "case": "control-c",
+        "fused_prefill_roles": [],
+        "host_observation_only": true
+      },
+      {
+        "case": "control-d",
+        "fused_prefill_roles": [],
+        "host_observation_only": true
+      },
+      {
+        "case": "candidate-d",
+        "fused_prefill_roles": [
+          {
+            "name": "hc.attn.down",
+            "host_calls": 192,
+            "observed_route": "0000000000000200"
+          },
+          {
+            "name": "hc.ffn.down",
+            "host_calls": 192,
+            "observed_route": "0000000000000200"
+          }
+        ],
+        "host_observation_only": true
+      },
+      {
+        "case": "mtp-control",
+        "fused_prefill_roles": [],
+        "host_observation_only": true
+      },
+      {
+        "case": "mtp-product",
+        "fused_prefill_roles": [],
+        "host_observation_only": true
+      },
+      {
+        "case": "profile-default-ar",
+        "fused_prefill_roles": [
+          {
+            "name": "hc.attn.down",
+            "host_calls": 48,
+            "observed_route": "0000000000000200"
+          },
+          {
+            "name": "hc.ffn.down",
+            "host_calls": 48,
+            "observed_route": "0000000000000200"
+          }
+        ],
+        "host_observation_only": true
+      },
+      {
+        "case": "profile-default-mtp",
+        "fused_prefill_roles": [],
+        "host_observation_only": true
+      }
+    ],
+    "separate_default_device_launch_and_MTP_exclusion_verified": true,
+    "private_env_unset": true,
+    "all_samples_retained": true,
+    "MTP_optimization_paused": true,
+    "MTP_performance_assessed": false,
+    "GPU_used": false
+  },
+  "frozen_review_observer_field_scope": "no_private_env_or_observer means no private diagnostic observer; the normal C17 matrix observer remains active and is independently checked",
+  "all_samples_retained": true,
+  "quality_assessed": false,
+  "HTTP_or_model_serving_qualified": false,
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 116,
+    "strong_sha256": "46d0cdcee16e893af44e03b90a5db664dda0b2f01f3af1082854f27e8c37b5d1",
+    "release_sha256": "01e026bd68b129ee8b210bd7007f2797e4305db6194b5844d078ab63c633b7df",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "external": {
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "registry_tail": {
+      "at": "2026-10-21T05:22:12.363481+00:00",
+      "boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-q2-hc-down-chain-product-20261021-r154",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-hc-down-chain-product-20261021-r154/release.json",
+      "receipt_sha256": "01e026bd68b129ee8b210bd7007f2797e4305db6194b5844d078ab63c633b7df",
+      "strong_closure_sha256": "46d0cdcee16e893af44e03b90a5db664dda0b2f01f3af1082854f27e8c37b5d1"
+    },
+    "release_sha256": "01e026bd68b129ee8b210bd7007f2797e4305db6194b5844d078ab63c633b7df",
+    "scans": [
+      {
+        "groups": {
+          "1559573": [],
+          "1559631": [],
+          "1559690": [],
+          "1559749": [],
+          "1559807": [],
+          "1559862": [],
+          "1559917": [],
+          "1560041": [],
+          "1560096": [],
+          "1560155": [],
+          "1560215": [],
+          "1560272": [],
+          "1560330": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "1559573": [],
+          "1559631": [],
+          "1559690": [],
+          "1559749": [],
+          "1559807": [],
+          "1559862": [],
+          "1559917": [],
+          "1560041": [],
+          "1560096": [],
+          "1560155": [],
+          "1560215": [],
+          "1560272": [],
+          "1560330": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "no_held_five_FD_claim": true,
+  "future_grant": false,
+  "targets_achieved": false,
+  "production_admission_decision_pending": false,
+  "production_admitted": true,
+  "admission_scope": "Automatic gfx1151 original-F16 HC-down/SiLU/half at ordinary non-MTP/non-speculative2048-row prefill, original10240/320/fourstreamrawroute and adequate half staging; native fallback elsewhere",
+  "admission_reason": "Exact qualified component and actual default device launches; normal matched comparison has4/4positive adjacent PPpairs at6K and8K,3/4at4K.2K+0.007831%is inconclusive. All38original-modeljobs, functionalMTP/output/cache witnesses and116hashes/replay/retirement pass; ARdispatch unchanged, no minimum gain threshold or globaltarget claim."
+}

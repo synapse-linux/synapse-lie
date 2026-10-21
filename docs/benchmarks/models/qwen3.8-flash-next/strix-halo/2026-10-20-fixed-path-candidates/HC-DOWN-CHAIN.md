@@ -6,8 +6,10 @@ The complete synthetic down/SiLU/narrow operator improves latency by1.861141%:
 and half outputs pass after correcting a compiler-induced rounding change.
 Retain this positive component. R146 connects it to a diagnostic original-model
 binary; R147 is the separately frozen matched model comparison. The component
-result is not a PP/TG or task-quality result. Native production selection stays
-unchanged pending complete model qualification.
+result is not a PP/TG or task-quality result. The later
+[normal R154 qualification](HC-DOWN-PRODUCT.md) admits the scoped automatic
+ordinary-prefill route; the earlier component/diagnostic checkpoints below
+retain their original decisions and failures.
 
 ## Actual boundary and saving scope
 
@@ -243,3 +245,16 @@ their own evidence. Host and GPU time partitions close independently.
 The positive component and actual-chain savings are retained; production R136
 remains selected pending final admission. No MTP optimization is resumed.
 [Qualification](../../../../../development/validation/qwen-hc-launch-readiness-2026-10-21.json).
+
+
+## Normal shared-product follow-up — R151–R154
+
+The [normal-product qualification](HC-DOWN-PRODUCT.md) completes the pending
+admission:38original-model jobs,116hashes, exact outputs, normal host route
+publication, actual96fused AR launches and native MTP exclusion pass. Shared
+bench/server common archives are identical; HTTP inference is not assessed.
+6K/8K PP improves0.109/0.251%,4/4adjacent pairs favorable at both;2K remains
+inconclusive. Retain this small positive in qualified ordinary2048-row prefill;
+MTP/decode/other shapes remain native. R152's stale observer-archive failure and
+R153's linked-owner correction are preserved. Larger projection/readiness work,
+broader-context/HTTP composition and2300PP/37AR targets remain open.

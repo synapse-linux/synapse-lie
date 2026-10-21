@@ -187,3 +187,11 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/q8_ahead_bo
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
   kernels/hip/qwen_flash/gdn_rows_body.inc
   kernels/hip/qwen_flash/gdn_epilogue_body.inc)
+
+# Producer epilogue source and semantic caller are part of the shared receipt.
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  kernels/hip/qwen_flash/hc_down_f16_body.inc)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  kernels/hip/qwen_flash/hc_down_f16_body.inc
+  adapters/gufo-state/qwen-hc-down-chain-owned-edits.json
+  third_party/gufo/qwen-hc-down-chain.json)

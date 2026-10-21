@@ -599,3 +599,18 @@ This closes the actual HC launch gate and updates the next cost ranking. Keep
 component/actual-chain savings for final admission; broader dense/expert work,
 current readiness-tail resource policy and the overall targets remain open.
 [Full report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LAUNCH-READINESS.md).
+
+
+### Normal producer-epilogue admission — R151–R154
+
+The HC-down/SiLU/half proposal is now implemented and qualified in the normal
+shared executor, scoped to gfx1151 ordinary2048-row prefill. Decode and MTP
+remain native.38model jobs,116hashes, exact output/cache witnesses, actual
+default AR/MTP launch/exclusion traces and independent replay/retirement pass.
+Observed PP+0.109%at6K/+0.251%at8K has4/4favorable adjacent pairs at both;
+2K is inconclusive. The small positive is retained without a minimum-gain veto.
+R152's stale copied C17 observer object is preserved as a failed qualification;
+R153 verifies the corrected actual archive order and linker selection before
+R154. This closes this producer epilogue, not larger HC writeback/projection,
+dense/expert delivery, long-context/HTTP composition or readiness-tail policy.
+[Product evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PRODUCT.md).

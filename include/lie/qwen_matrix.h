@@ -34,7 +34,8 @@ typedef enum {
     LIE_QWEN_DENSE_F32_BLAS,
     LIE_QWEN_DENSE_F16_BLASLT,
     LIE_QWEN_DENSE_BF16_BLASLT,
-    LIE_QWEN_DENSE_Q8_PLANAR
+    LIE_QWEN_DENSE_Q8_PLANAR,
+    LIE_QWEN_DENSE_HC_DOWN_SILU_HALF
 } lie_qwen_dense_route;
 typedef struct {
     uint32_t storage_type, k, m, rows;
@@ -102,7 +103,7 @@ lie_status lie_qwen_matrix_observer_bind(lie_qwen_matrix_observer *,const char *
  * regimes. No pointer or GPU work in the plan. */
 lie_status lie_qwen_matrix_observer_bind_planar(lie_qwen_matrix_observer *,
     const uint16_t indices[2],lie_error *);
-/* Called only after a successful Dense launcher return. This is a host call
+/* Called only after a successful Dense or qualified HC-down-chain launcher return. This is a host call
  * witness, including graph construction, not a count of replayed GPU kernels.
  * Bounds/type/route mismatch is sticky and refuses the next owner snapshot. */
 void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *,uint16_t index,

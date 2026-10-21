@@ -191,5 +191,6 @@ bool lie_qwen_hc_down_chain_eligible(const lie_qwen_hc_projection_request *r,
  bool ordinary_prefill) {
  lie_qwen_hc_projection_route route;
  return ordinary_prefill&&r&&r->rows==2048&&r->hc_dim==10240&&
+   r->max_half_cols>=r->hc_dim&&
    lie_qwen_hc_projection_route_make(r,&route)&&route.fused_raw_projection;
 }

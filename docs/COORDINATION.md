@@ -1,5 +1,61 @@
 # DS4 / synapse-lie coordination
 
+## October21 — R154 normal HC product fully released
+
+R154 plan `470a6c211162972f0b65534202b63d0073a7bd1a74a33639de728e761d45df2d`
+completes all12commands/38original-model jobs, review and launcher exit0.
+All116artifact hashes, identical local replay and all12normal C17 host-route
+snapshots pass. Default AR profile reaches96fused calls; default MTP reaches
+96native HC-down calls and no fused call. MTP checks are functional only.
+Strong `46d0cdcee16e893af44e03b90a5db664dda0b2f01f3af1082854f27e8c37b5d1`;
+release `01e026bd68b129ee8b210bd7007f2797e4305db6194b5844d078ab63c633b7df`.
+Two independent external scans verify owned PID/start/groups absent,KFD empty,
+model metadata unchanged and exact release tail. Standing original-five-FD/
+GLM-off waivers apply; no held/released-FD claim. No owned GPU job,waiter,
+reservation or future grant remains. No remote build/install/tuning/model hash/
+mutation,Harbor patch or foreign cleanup. New window needs fresh live admission.
+
+
+## October21 — R152 failure released; corrected normal-product R154 frozen
+
+R152 stops after control-a passes and candidate-a exits1: an unchanged
+provider archive member still rejects the added HC observed-route ID. No
+performance qualification; review is not run after the command failure.
+All27artifacts verify; strong
+`a9bb059d35d397ea2c2ae111ee3216f0c4d62133b1979d8c3156d14a0d4ec503`,
+release `42604a964c2218e643c5f0608c62525427a2f2257bb9c99d94ad23c5148d992c`.
+Two independent external scans verify owned retirement, empty KFD, unchanged
+model metadata and the exact release tail.
+
+R153 corrects both copies of the C17 observer archive member; actual product
+archive-order fixtures and the benchmark linker map pass. Device functions
+retain the original1232plus the same qualified fused entry. Fresh R154 plan
+`470a6c211162972f0b65534202b63d0073a7bd1a74a33639de728e761d45df2d`
+binds that build to the same12cases,600s command/6000s whole bounds and100C
+live gates, against R152's verified release. Standing original-five-FD and
+GLM-off waivers apply without a held-FD claim. No new numerical code, remote
+build/install/tuning/model hash/mutation, foreign cleanup or future grant.
+This frozen record is not admission; the runtime must pass fresh checks.
+
+
+## October21 — normal HC epilogue R152 frozen, admission pending
+
+Plan `ed7a80b7e2ce32e214b0e87c52e2bcf339e17339c7242b446bbf3572e3100e2e`
+(`evidence/q2-ar-prefill-recovery-20261019/r152-hc-down-chain-product/window-plan.json`)
+binds the normal shared benchmark/server product candidate and R136 parent.
+Eight fresh-process canonical PP2048/TG128/C1/AR corpus walks through8K retain
+all samples; two cold/hot8K MTP compatibility commands and two separate2K/TG1
+AR/MTP traces assess functionality and default launch/exclusion only. MTP
+optimization remains paused; no MTP throughput or server HTTP qualification.
+No diagnostic selector or diagnostic observer is loaded. CPU limit100C,
+600s maximum command and6000s whole-window bounds; unchanged model metadata,
+boot, exact latest R150 release registry, empty KFD and memory gates required.
+Standing owner original-five-FD and GLM-off waivers apply: no held-FD claim.
+Owned retirement/strong closure, release and independent external scans remain
+mandatory. No remote build/install/tuning/model hash/conversion/mutation,
+Harbor patch, foreign cleanup or future grant. This frozen record is not admission.
+
+
 
 ## October21 — automatic RAM R131/R132 closed and independently verified
 

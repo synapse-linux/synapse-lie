@@ -23947,3 +23947,42 @@ registryrelease matches. Original-FD/GLM-off waivers,no held-five-FD claim or
 future grant; no owned GPUjob,remote build/install/tuning/modelhash orcleanup.
 [Full report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LAUNCH-READINESS.md),
 [qualification](development/validation/qwen-hc-launch-readiness-2026-10-21.json).
+
+
+## 2026-10-21 — normal HC epilogue admitted after linked-owner correction
+
+R151 composes an automatic gfx1151 ordinary2048-row HC-down/SiLU/half route in
+the shared executor, preserving the qualified exact arithmetic, PrepareHalfInput
+cache and downstream ownership. C17 additionally validates adequate half staging.
+The normal matrix observer publishes distinct route9 for eligible HC-prefill
+roles; MTP/decode/other targets/shapes retain native paths. Six normal and six
+ASan/UBSan/LSan CPU checks pass. The first sanitizer attempt fails because the
+sandbox ptrace prevents LSan; the preserved outside-sandbox retry passes.
+
+R152 stops after parent0/candidate1 because the local composition driver leaves
+an older qwen_kernel_plan.c.o in the selected provider archive, despite updating
+the root archive. No valid candidate performance result or review follows;
+27hashes and independent closure pass. R153 corrects both archive copies and
+adds actual archive-order fixtures, a benchmark linker map and native-symbol
+proof before the fresh R154 plan. All1232parent device functions remain exact;
+only the already qualified fused entry is added. Bench/server share61common
+archives and the complete GPU module. Server masked help is not HTTP inference.
+
+R154 completes eight normal PP2048/TG128 C1 AR walks (32jobs), two cold/hot8K
+MTP compatibility commands (4jobs) and two separate2K/TG1 launch traces. All38
+jobs, frozen/local identical review, normal host-route snapshots and116hashes
+pass. PP parent->product:2K1662.905->1663.035,inconclusive;4K1566.936->1568.752;
+6K1539.761->1541.435;8K1520.317->1524.128tok/s.6K/8K adjacent pairs4/4favorable;
+AR~28.08 unchanged-dispatch guard. Retain this small positive ordinary-prefill
+route without claiming a universal speedup or closing2300PP/37AR targets.
+MTP optimization remains paused; only exact functional/cache/launch guards run.
+Both default profiles prove96fused AR calls versus native MTP exclusion.
+
+Plan `470a6c211162972f0b65534202b63d0073a7bd1a74a33639de728e761d45df2d`;
+strong `46d0cdcee16e893af44e03b90a5db664dda0b2f01f3af1082854f27e8c37b5d1`;
+release `01e026bd68b129ee8b210bd7007f2797e4305db6194b5844d078ab63c633b7df`.
+Two independent owned PID/start/group scans empty,KFD empty,model metadata
+unchanged,exact release tail. Standing original-FD/GLM-off waivers apply without
+a held-FD claim. No owned GPU job, waiter, reservation or future grant remains.
+No remote build/install/tuning/model hash/mutation or foreign cleanup.
+[Full samples and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PRODUCT.md).

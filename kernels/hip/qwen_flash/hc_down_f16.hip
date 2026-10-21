@@ -55,7 +55,8 @@ __global__ void __launch_bounds__(256, 1)
 #undef LIE_HC_DOWN_SILU_HALF
 }
 
-#if defined(LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC
+#if (defined(LIE_QWEN_HC_DOWN_CHAIN_ENABLED) && LIE_QWEN_HC_DOWN_CHAIN_ENABLED) || \
+    (defined(LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC)
 template<int BM=64,int BN=32,int WTM=16,int WTN=16,int BK=256,int NBUF=1>
 __global__ void __launch_bounds__(256,1) HcDownSiluHalfKernel(
     const std::uint16_t* __restrict__ W,const std::uint16_t* __restrict__ X,
@@ -106,7 +107,8 @@ extern "C" bool lie_hip_qwen_hc_down_half_stage_f16(const void* w,
 }
 #endif
 
-#if defined(LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC
+#if (defined(LIE_QWEN_HC_DOWN_CHAIN_ENABLED) && LIE_QWEN_HC_DOWN_CHAIN_ENABLED) || \
+    (defined(LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC)
 extern "C" bool lie_hip_qwen_hc_down_silu_half(
     const lie_qwen_hc_down_chain_bindings* b,void* stream) {
   lie_qwen_hc_down_chain_plan p{};

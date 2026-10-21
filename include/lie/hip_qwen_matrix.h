@@ -17,7 +17,8 @@ bool lie_hip_qwen_hc_down_bk256_f16(const void *weights,const void *input,float 
 bool lie_hip_qwen_hc_down_half_stage_f16(const void *,const void *,float *,
     size_t batch,size_t m,size_t k,void *stream);
 #endif
-#if defined(LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC
+#if (defined(LIE_QWEN_HC_DOWN_CHAIN_ENABLED) && LIE_QWEN_HC_DOWN_CHAIN_ENABLED) || \
+    (defined(LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC)
 /* Successful enqueue only; caller retains completion and graph lifetimes. */
 bool lie_hip_qwen_hc_down_silu_half(const lie_qwen_hc_down_chain_bindings *,
     void *stream);

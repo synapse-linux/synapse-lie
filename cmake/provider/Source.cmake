@@ -289,6 +289,8 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-prefill-output-tile-candidate-edits.json)
       list(APPEND manifests qwen-q8-planar-vocabulary-candidate-edits.json)
       list(APPEND manifests qwen-hc-next-inject-candidate-edits.json)
+      # Last: carry final session semantics into the qualified HC epilogue.
+      list(APPEND manifests qwen-hc-down-chain-owned-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

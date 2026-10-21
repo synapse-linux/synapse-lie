@@ -25,11 +25,13 @@ excluded from model selection and introduces no production mirror allocation.
 
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.
-The diagnostic model caller now passes32corpus-walk jobs and exact output
-checks. [Device traces and host intervals](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LAUNCH-READINESS.md)
-now confirm the fused launches and localize one current stall to data readiness.
-Large intermittent prefill stalls make its overall model speedup inconclusive;
-the positive component is retained and production selection remains unchanged.
+The [normal shared-core integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PRODUCT.md)
+now passes38original-model jobs, exact outputs, MTP compatibility and default
+AR/MTP launch/exclusion traces. Its small prefill improvement is retained:
+6K1539.761->1541.435 and8K1520.317->1524.128tok/s,4/4adjacent pairs favorable
+at both frontiers;2K is effectively unchanged. Decode/MTP keep native routes.
+The [readiness-tail diagnosis](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-LAUNCH-READINESS.md)
+and larger dense/expert optimization remain open; server HTTP is not newly qualified.
 
 The shared-core corpus walk now uses
 [automatic temporary checkpoints and replay](docs/development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),

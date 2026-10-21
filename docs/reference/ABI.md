@@ -4306,17 +4306,19 @@ change or product metric field. Synthetic `panel_ms` is a separate qualified
 operator timer, not owner PP/TG. [Negative qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md).
 
 
-## Experimental HC-down chain descriptor (October21)
+## HC-down chain descriptor and qualified normal route (October21)
 
 The additive `lie_qwen_hc_down_chain_bindings`/`plan` source API borrows separate
 originalF16 weights/input and activatedF32/half destinations. C17 accepts only
 rows96..8192,M320,K10240,four streams, sufficient aligned nonoverlapping spans;
 invalid input leaves the plan unchanged. Planning allocates nothing and fixes
-the scale at0.25f. `lie_hip_qwen_hc_down_silu_half` is diagnostic-only under
-`LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC=1`:true means enqueue success, not completed
+the scale at0.25f. `lie_hip_qwen_hc_down_silu_half` was initially diagnostic-only under
+`LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC=1` in the earlier component builds. The normal
+qualified build additionally compiles it under `LIE_QWEN_HC_DOWN_CHAIN_ENABLED=1`;
+true means enqueue success, not completed
 output publication. The caller retains every buffer/graph lifetime and checks
 completion. Existing ABI structs and state/cache/metrics formats are unchanged.
-No model route is automatically selected. Synthetic timing covers down/SiLU/
+The initial component receipt selects no model route. Synthetic timing covers down/SiLU/
 narrow only, not downstream HC up/mix or owner PP/TG.
 [Exact numerical/component receipt](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md).
 
@@ -4329,7 +4331,8 @@ alone is insufficient. Unsupported scopes retain the parent; accepted enqueue
 failure is propagated without retry. No allocation, wire/state/cache layout or
 public metrics change. A diagnostic wrapper counts accepted C17 calls at process
 exit and requires its private comparison mode; it is not a product API, GPU
-completion signal, or device-launch trace. Production selection is unchanged.
+completion signal, or device-launch trace. Production selection remained native
+at that earlier diagnostic checkpoint; normal R154 admission is specified below.
 
 
 R149's private link-only C17 observers preserve arguments,return values and
@@ -4339,3 +4342,24 @@ records,not new public metrics or GPU durations. They add no completion/state
 publication and change no product ABI. R150 separately verifies actual96fused
 GPU launches and removal of the two scalar consumer passes; the model launch
 gate is closed without claiming that observer call counts alone prove it.
+
+
+R151–R154 admit the same entry automatically in the normal shared executor on
+gfx1151 for ordinary non-MTP/non-speculative2048-row original-F16 raw HC prefill,
+M320/K10240/fourstreams, with max_half_cols>=10240. Both attention/FFN callers
+supply semantic session ownership; unrelated callers default to native. Decode,
+MTP sessions, other shapes and other targets keep their parent path. The
+existing PrepareHalfInput/cache identity, buffers and downstream consumer are
+retained; accepted enqueue failure never retries another kernel.
+
+`LIE_QWEN_DENSE_HC_DOWN_SILU_HALF` is an appended provider-scoped observed-route
+ID9 (mask0x200), not a new ABI layout or a claim that the normal F16 policy uses
+BLAS. The normal C17 matrix observer records successful fused host enqueues only
+for bound `hc.attn.down`/`hc.ffn.down` semantic-prefill entries at the exact
+qualified shape/rows/staging capacity. Invalid role/phase/shape/type is sticky.
+The selected static F16 storage-policy ID remains unchanged. No private
+diagnostic observer is linked or private selector needed for normal operation;
+actual96GPU launches and MTP exclusion are separately trace-verified. Host
+counters are not GPU completion or graph-replay counts. Bench and server share
+the same common archives/device module; masked server startup is not HTTP/model
+serving qualification. [Normal-product receipt](../development/validation/qwen-hc-down-chain-product-2026-10-21.json).

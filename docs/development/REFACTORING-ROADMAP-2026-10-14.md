@@ -102,11 +102,25 @@ are unchanged.
   66hashes/localreplay/externalpass. A4K+472ms event localizes to+482ms
   data readiness and+660MiB process physical reads. This is not a cause claim
   for every historical tail or a throughput result. General readiness policy
-  and automatic promotion remain open; R136 stays selected. R148 owner-requested unchanged retry
+  remains open. R136 remained selected at that checkpoint. R148 owner-requested unchanged retry
   passes another32jobs,77hashes/exact replay/external closure. Stalls persist;
   stable6K+0.053586%(3/4pairs) is retained as a small positive signal, not
   discarded for magnitude. Other aggregate gains are confounded; no general
   promotion or target closure. [Receipt](validation/qwen-hc-down-chain-2026-10-21.json).
+  R151–R154 close the normal-product integration: correct shared C17 observer
+  route, actual linked-archive witness, all1232nativeGPU functions unchanged
+  plus the qualified fused entry. R152's stale copied-archive failure is kept;
+  R153 corrects its selected observer member before fresh R154.38model jobs,
+  116hashes, identical local replay, default AR/MTP traces and external retirement
+  pass.6K/8K PP+0.109/+0.251%,4/4pairs favorable at both;2K inconclusive.
+  - [x] Exact complete HC component and rounding qualification.
+  - [x] Actual model device launch and complete-chain attribution.
+  - [x] Normal shared bench/server automatic ordinary-prefill route, native
+    MTP/decode/other-shape fallback, canonical8K performance/functional guards.
+  - [ ] Broader-context/HTTP composition and underlying readiness-tail policy.
+  - [ ] Larger dense/expert/HC-projection work and2300PP/37AR objectives.
+  No MTP optimization resumption or whole-phase closure.
+  [Product record](validation/qwen-hc-down-chain-product-2026-10-21.json).
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
   exhaustive scale/code packing and48timedarrays pass; complete operator

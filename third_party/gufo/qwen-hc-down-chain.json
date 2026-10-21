@@ -19,10 +19,11 @@
     "kernels/hip/qwen_flash/hc_down_f16.hip",
     "kernels/hip/qwen_flash/hc_down_f16_body.inc",
     "src/models/qwen_hc.c",
-    "adapters/gufo-state/qwen-hc-down-chain-candidate-edits.json"
+    "adapters/gufo-state/qwen-hc-down-chain-candidate-edits.json",
+    "adapters/gufo-state/qwen-hc-down-chain-owned-edits.json"
   ],
-  "current_caller": "Synthetic full-array fixture plus R146 diagnostic original-model ForwardBody attention/FFN -> HcMixPrepared -> C17 semantic ordinary-prefill eligibility -> lie_hip_qwen_hc_down_silu_half;32model jobs pass. Default remains native pending attributable timings and actual device launch proof.",
-  "default_enabled": false,
+  "current_caller": "Normal shared benchmark/server ForwardBody attention/FFN -> HcMixPrepared -> C17 ordinary-prefill shape/type/staging/session gate -> qualified fused enqueue and distinct C17 matrix observer route. Native decode, MTP, other shapes and targets retained.",
+  "default_enabled": true,
   "arithmetic_contract": "Exact parent final activatedF32 and half outputs; no weight/precision/state change",
   "parent_GPU_functions_identical": 8,
   "component_timing": {
@@ -159,5 +160,19 @@
     "all_other_prefill_counts_unchanged": true,
     "qualification": "docs/development/validation/qwen-hc-launch-readiness-2026-10-21.json",
     "throughput_assessed": false
+  },
+  "normal_product_qualification": "docs/development/validation/qwen-hc-down-chain-product-2026-10-21.json",
+  "normal_product": {
+    "binary_sha256": "78e1641b8dea12973ab7049052c99235e22d2c99ec523b0e1b226ffb38d1735c",
+    "plan_sha256": "470a6c211162972f0b65534202b63d0073a7bd1a74a33639de728e761d45df2d",
+    "original_model_jobs": 38,
+    "artifact_hashes_verified": 116,
+    "all_1232_parent_device_functions_identical": true,
+    "private_diagnostic_environment_unset": true,
+    "shared_benchmark_server_binding": true,
+    "server_HTTP_qualification": false,
+    "MTP_optimization_paused": true,
+    "MTP_performance_assessed": false,
+    "scope": "gfx1151 originalF16 rawHC N2048/M320/K10240/fourstreams ordinary prefill only"
   }
 }

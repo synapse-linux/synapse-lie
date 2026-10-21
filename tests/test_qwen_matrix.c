@@ -154,10 +154,45 @@ static int planar_observation(void) {
     CHECK(!memcmp(&before,&o,sizeof o));
     return 0;
 }
+static int hc_down_observation(void) {
+    lie_qwen_matrix_observer o;lie_error error={0};uint16_t index[2];
+    lie_qwen_matrix_observer_init(&o,10240);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"hc.attn.down",1,1,10240,320,index,&error)==LIE_OK);
+    const lie_qwen_matrix_observer prepared=o;
+    lie_qwen_dense_request r={1,10240,320,2048,true,10240};
+    lie_qwen_matrix_observer_record(&o,index[0],&r,LIE_QWEN_DENSE_HC_DOWN_SILU_HALF);
+    CHECK(!o.failed&&o.plan.entries[index[0]].dispatch_count==1);
+    CHECK(o.plan.entries[index[0]].selected_variant==LIE_QWEN_POLICY_F16);
+    CHECK(o.plan.entries[index[0]].observed_route_mask==
+          (UINT64_C(1)<<LIE_QWEN_DENSE_HC_DOWN_SILU_HALF));
+    o=prepared;r.rows=1;
+    lie_qwen_matrix_observer_record(&o,index[0],&r,LIE_QWEN_DENSE_HC_DOWN_SILU_HALF);
+    CHECK(o.failed&&!o.plan.entries[index[0]].dispatch_count);
+    o=prepared;r.rows=2048;r.prefill=false;
+    lie_qwen_matrix_observer_record(&o,index[0],&r,LIE_QWEN_DENSE_HC_DOWN_SILU_HALF);
+    CHECK(o.failed);
+    o=prepared;r.prefill=true;
+    lie_qwen_matrix_observer_record(&o,index[1],&r,LIE_QWEN_DENSE_HC_DOWN_SILU_HALF);
+    CHECK(o.failed); /* No fused route in the semantic decode catalog. */
+    lie_qwen_matrix_observer_init(&o,10240);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"hc.ffn.down",1,1,10240,320,index,&error)==LIE_OK);
+    lie_qwen_matrix_observer_record(&o,index[0],&r,LIE_QWEN_DENSE_HC_DOWN_SILU_HALF);
+    CHECK(!o.failed&&o.plan.entries[index[0]].dispatch_count==1);
+    lie_qwen_matrix_observer_init(&o,10240);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"head.down",1,1,10240,320,index,&error)==LIE_OK);
+    lie_qwen_matrix_observer_record(&o,index[0],&r,LIE_QWEN_DENSE_HC_DOWN_SILU_HALF);
+    CHECK(o.failed); /* The same shape alone does not identify an HC layer. */
+    lie_qwen_matrix_observer_init(&o,10239);r.max_half_cols=10239;
+    CHECK(lie_qwen_matrix_observer_bind(&o,"hc.attn.down",1,1,10240,320,index,&error)==LIE_OK);
+    lie_qwen_matrix_observer_record(&o,index[0],&r,LIE_QWEN_DENSE_HC_DOWN_SILU_HALF);
+    CHECK(o.failed); /* Scratch admission must agree with the actual route. */
+    return 0;
+}
 int main(void) {
     CHECK(!dense_routes());
     CHECK(!observed_routes());
     CHECK(!planar_observation());
+    CHECK(!hc_down_observation());
     CHECK(!check(0,256,256,0,LIE_OK));
     CHECK(!check(8,256,256,1,LIE_OK));
     CHECK(!check(14,256,256,1,LIE_OK));
