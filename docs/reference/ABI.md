@@ -4319,3 +4319,14 @@ completion. Existing ABI structs and state/cache/metrics formats are unchanged.
 No model route is automatically selected. Synthetic timing covers down/SiLU/
 narrow only, not downstream HC up/mix or owner PP/TG.
 [Exact numerical/component receipt](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md).
+
+
+The additive `lie_qwen_hc_down_chain_eligible(request, ordinary_prefill)` helper
+adds semantic admission for the diagnostic original-model caller: the owner
+must establish ordinary, non-MTP, non-speculative prefill; C17 checks2048rows
+and the existing original-F16 raw HC projection contract. Passing a row count
+alone is insufficient. Unsupported scopes retain the parent; accepted enqueue
+failure is propagated without retry. No allocation, wire/state/cache layout or
+public metrics change. A diagnostic wrapper counts accepted C17 calls at process
+exit and requires its private comparison mode; it is not a product API, GPU
+completion signal, or device-launch trace. Production selection is unchanged.

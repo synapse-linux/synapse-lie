@@ -18,9 +18,10 @@
   "candidate_files": [
     "kernels/hip/qwen_flash/hc_down_f16.hip",
     "kernels/hip/qwen_flash/hc_down_f16_body.inc",
-    "src/models/qwen_hc.c"
+    "src/models/qwen_hc.c",
+    "adapters/gufo-state/qwen-hc-down-chain-candidate-edits.json"
   ],
-  "current_caller": "Synthetic tools/qualification/hc-down-chain-gpu.cpp -> lie_hip_qwen_hc_down_silu_half; no original-model call yet",
+  "current_caller": "Synthetic full-array fixture plus R146 diagnostic original-model ForwardBody attention/FFN -> HcMixPrepared -> C17 semantic ordinary-prefill eligibility -> lie_hip_qwen_hc_down_silu_half;32model jobs pass. Default remains native pending attributable timings and actual device launch proof.",
   "default_enabled": false,
   "arithmetic_contract": "Exact parent final activatedF32 and half outputs; no weight/precision/state change",
   "parent_GPU_functions_identical": 8,
@@ -146,5 +147,7 @@
     "measured_pairs": 12,
     "model_throughput_claim": false
   },
-  "qualification": "docs/development/validation/qwen-hc-down-chain-2026-10-21.json"
+  "qualification": "docs/development/validation/qwen-hc-down-chain-2026-10-21.json",
+  "runtime_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "runtime_overlay_provenance": "Exact recorded recipe over independent pinned source; original provider unmodified. Model code uses original PrepareHalfInput/cache helpers,borrowed outputs and downstream consumers."
 }

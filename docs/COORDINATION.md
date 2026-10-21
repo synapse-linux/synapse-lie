@@ -8737,3 +8737,46 @@ model metadata and matching registry release. Original-FD/GLM-off waivers apply
 without a held-five-FD claim. No owned job/waiter/reservation or future grant
 remains; no follow-up window has been frozen or admitted. The component-positive
 candidate is retained for actual-caller integration and separate model admission.
+
+
+### R147 HC-down chain original-model comparison frozen — 2026-10-21
+
+`lie-q2-hc-down-chain-model-20261021-r147`, plan SHA256
+`45c6c87eb92f1c24e06ecfa413ca08f65459181c2740326b122e9db4e59ba981`,
+is an eight-fresh-process ABBA+BAAB comparison of the qualified HC-down/SiLU/
+half producer epilogue. Same binary SHA256
+`1bd8af11b1e42725bd73daabe9b19c45c339487f015d5726ede2a11accc7c454`,
+private diagnostic OFF/ON only; original physical2/4/6/8K corpus walks,
+PP2048/chunk2048/TG128,C1 AR,noMTP,capacity262273/YaRN2,RAM0/liveOFF/SSD0
+and identical buffered table I/O. No warmup or sample exclusions. The C17
+semantic gate restricts the candidate to ordinary-prefill2048 original-F16
+M320/K10240/four-stream calls. Native MTP/decode and unsupported shapes remain.
+All1,232parent device functions are unchanged plus the exact qualified new
+entry. Six normal/sanitizer HC tests and diagnostic observer/reviewer controls
+pass. Call counters are not a model rocprof launch proof; production default
+is unchanged pending complete qualification.
+
+Predecessor R145 strong
+`6f63b7536e0f736cffa4f4dad46b7f5ea12b9d7ca60ecb2d1b635f8e9b073fac`,
+release`bfcfc85ea0841691558cb36c321839327127788b3a7cbfdee39cd121e9ec2fe5`.
+Fresh boot/registry/KFD/modelstat/memory/100C gates precede stage. Standing
+original-FD/GLM-off waivers apply without held-five-FD claims. Each case<=420s,
+whole<=3900s; collection/hash, independent review, owned strong retirement,
+release and external scans end this exact window. No remote build/install/
+tuning/model hash/mutation/foreign cleanup or future grant. This frozen note
+is not an admission receipt or a model speedup claim.
+
+
+### R147 closed and externally verified — 2026-10-21
+
+All8walks/32original-model jobs,frozen review and launcher exit0.77collection
+hashes and independent local replay match. Exact physical/output IDs and384
+correct C17 calls per walk pass; this is not a model rocprof launch proof.
+Intermittent PP stalls in both modes make aggregate timing inconclusive; no
+new product selection, task-quality or MTP claim.
+Strong`5c4e9b4302641350e8f8328f1461c56056bd9b1b689816166e151a3d7775f574`;
+release`0f616260b969c06f8325099b2d6d52762e430ccf53a8e2a2e638037dbc864056`.
+Two external owned PID/start/group scans empty,KFD empty,unchanged modelstat
+and registry release match. No owned .157 job/waiter/reservation remains;
+standing original-FD/GLM-off waivers,no held-five-FD claim,no future grant.
+No follow-up window is frozen or admitted by this closure.

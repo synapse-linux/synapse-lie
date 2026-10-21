@@ -186,3 +186,10 @@ bool lie_qwen_hc_down_chain_plan_make(const lie_qwen_hc_down_chain_bindings *b,
  const lie_qwen_hc_down_chain_plan p={5,(b->rows+31)/32,256,0.25f};
  *out=p;return true;
 }
+
+bool lie_qwen_hc_down_chain_eligible(const lie_qwen_hc_projection_request *r,
+ bool ordinary_prefill) {
+ lie_qwen_hc_projection_route route;
+ return ordinary_prefill&&r&&r->rows==2048&&r->hc_dim==10240&&
+   lie_qwen_hc_projection_route_make(r,&route)&&route.fused_raw_projection;
+}

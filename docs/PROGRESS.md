@@ -23845,3 +23845,38 @@ or new GPU window/reservation/future grant. Broader targets remain open.
 [Qualification](development/validation/qwen-hc-down-chain-2026-10-21.json),
 [all timing samples and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md),
 [provenance](../third_party/gufo/qwen-hc-down-chain.json).
+
+
+## 2026-10-21 — HC-down actual caller integrated, model timings inconclusive
+
+R146 adds a diagnostic exact-source overlay of the original-model caller.
+Session prefill/MTP/speculative semantics travel to the C17 shape/type gate;
+original input-stage/cache publication, borrowed outputs, downstream up/mix
+and enqueue-failure propagation remain. Native decode/MTP/other shapes remain.
+Six normal/sanitizer HC tests, observer mode/failure controls and14rejecting
+comparison controls pass. All1,232parent device functions are unchanged; one
+exact qualified epilogue function is added. No product default or public mode.
+
+R147 executes eight same-binary OFF/ON ABBA+BAAB corpus walks,32original-model
+jobs,physical2/4/6/8K,newPP2048/chunk2048/TG128,C1 AR,noMTP. Capacity262273,
+YaRN2,RAM0/liveOFF/SSD0/exact temporary checkpoints and buffered rowIO match
+both modes. Each walk records384correct API calls and0failed/wrong-route calls;
+all physical/output IDs match. Frozen review, independent local replay and77
+artifact hashes pass. API counts are not a rocprof device-launch trace.
+
+Retain every sample: control2K spans672.662..1660.276t/s and candidate2K
+716.819..1665.657t/s. Aggregate PP changes+15.387/-0.165/+19.433/+4.494% are
+not an attributable kernel gain amid these large intermittent stalls. Small
+adjacent deltas also change sign. The component-positive candidate is retained,
+not rejected for small magnitude; R136 production remains selected. The next
+investigation localizes current readiness/GPU intervals, rather than claiming
+that an old readiness diagnosis explains every new episode. No MTP resumption,
+long-context/concurrency/task-quality gate or performance-target closure.
+
+Strong`5c4e9b4302641350e8f8328f1461c56056bd9b1b689816166e151a3d7775f574`;
+release`0f616260b969c06f8325099b2d6d52762e430ccf53a8e2a2e638037dbc864056`.
+External two owned PID/start/group scans empty,KFD empty,modelstat and registry
+release match. Original-FD/GLM-off waivers apply without held-five-FD claims.
+No active job/reservation,future grant,remote build/install/tuning/model hash,
+foreign cleanup or deployment. [Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md),
+[qualification](development/validation/qwen-hc-down-chain-2026-10-21.json).

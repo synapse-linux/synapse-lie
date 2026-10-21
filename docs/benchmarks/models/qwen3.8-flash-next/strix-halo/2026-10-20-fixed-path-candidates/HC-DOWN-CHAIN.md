@@ -4,9 +4,10 @@
 The complete synthetic down/SiLU/narrow operator improves latency by1.861141%:
 0.717854335->0.704494053ms,11/12measured pairs favorable. Exact activatedF32
 and half outputs pass after correcting a compiler-induced rounding change.
-Retain this positive component. It is not yet connected to the original-model
-runtime and is not a PP/TG or task-quality result. Native production selection
-stays unchanged pending that integration and matched model qualification.
+Retain this positive component. R146 connects it to a diagnostic original-model
+binary; R147 is the separately frozen matched model comparison. The component
+result is not a PP/TG or task-quality result. Native production selection stays
+unchanged pending complete model qualification.
 
 ## Actual boundary and saving scope
 
@@ -99,10 +100,82 @@ any GPU admission and changed no numerical kernel.
 | 13 | fused | 34.3488045 | 33.9757347 |
 
 All samples are retained, including the one regressing pair and both marked
-warmups. The positive component still needs actual model caller integration,
-semantic ordinary-prefill selection, downstream up/mix cost and matched
-PP2048/chunk2048/TG128 corpus walks before automatic default admission.
+warmups. At the component milestone, actual caller integration and matched model
+qualification were still required. The diagnostic integration and R147 results
+below subsequently complete that experiment; automatic admission remains open.
 A one-row or MTP call cannot inherit this prefill result.
+
+## Actual model caller integration — R146/R147
+
+R146 carries semantic ordinary-prefill eligibility from the original session's
+`ForwardBody` through both attention and FFN `HcMixPrepared` calls. C17 additionally
+requires rows2048, originalF16 down/up, rank320, hidden2560, four streams and
+HCwidth10240 under the existing raw-projection route. Rows alone do not admit
+MTP/speculative/decode. Other callers retain the original default-false scope.
+The candidate uses the same `PrepareHalfInput` stage-cache helper as the parent
+Dense route, including a valid deferred-norm half cache; it does not force a
+read of an unmaterialized F32 input. The borrowed output buffers, downstream
+up/mix, injection, norm and error propagation remain unchanged. Enqueue failure
+returns failure; it does not retry a partially submitted operator.
+
+The diagnostic overlay is derived by the retained exact edit recipe; original
+provider files stay unchanged. Six normal/ASan/UBSan/LSan HC tests pass. Observer
+fixtures verify both private modes, invalid-mode refusal and failure propagation.
+The linked model binary preserves all1,232parent device-function instances and
+adds exactly the qualified epilogue function SHA256
+`3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106`.
+This is a static inventory, not a selected model-kernel count.
+
+The same diagnostic binary, SHA256
+`1bd8af11b1e42725bd73daabe9b19c45c339487f015d5726ede2a11accc7c454`,
+is used OFF/ON in R147. Its C17 wrapper records accepted original/fused calls
+outside phase timing. These counters establish a reached API path; they are not
+a rocprof device-launch trace. The diagnostic constructor requires a private
+mode and is not suitable as a drop-in product binary. Normal product integration
+and launch qualification remain separate admission work.
+
+R147 plan SHA256
+`45c6c87eb92f1c24e06ecfa413ca08f65459181c2740326b122e9db4e59ba981`
+retains eight fresh-process ABBA+BAAB corpus walks:physical2/4/6/8K,
+newPP2048/chunk2048/TG128,C1 AR,noMTP,capacity262273/YaRN2,
+RAM0/liveOFF/SSD0/exact temporary checkpoints. Both modes use the same selected
+buffered table I/O. No warmups or sample exclusions; frozen review checks exact
+physical/output IDs, cache/token accounting and actual route counts. A completed
+model result must be recorded before any throughput or promotion claim.
+
+## R147 model result: numerical pass, throughput inconclusive
+
+All eight walks and32original-model jobs pass. Every physical/output ID matches;
+each walk records384accepted calls in the correct path and zero failures.
+Frozen review, fresh local replay and77artifact hashes pass. No task-quality
+assessment or model rocprof launch proof.
+
+| Context | Control PP t/s | Candidate PP t/s | PP change | Control AR t/s | Candidate AR t/s |
+|---:|---:|---:|---:|---:|---:|
+|2048|1083.565|1250.292|+15.387%|27.9268|28.0074|
+|4096|1179.468|1177.526|-0.165%|27.9670|28.0320|
+|6144|1181.876|1411.556|+19.433%|28.0316|28.0562|
+|8192|1455.808|1521.228|+4.494%|27.9441|28.0457|
+
+These rates include every sample and are total tokens over total phase time.
+Large intermittent PP stalls affect both modes. The control2K range is
+672.662..1660.276tok/s and candidate716.819..1665.657. Small adjacent pair
+deltas also have mixed signs. The positive aggregate cells do not establish
+a kernel speedup; do not drop slow samples to manufacture one. Job and corpus
+prefill intervals agree within microseconds, so the extra time is inside the
+observed prefill interval. Its cause is not identified by this comparison.
+Historical row-readiness evidence cannot automatically explain these episodes.
+
+Keep the component-positive diagnostic and R136 product default. Next work
+must establish actual device launches and attribute the current waiting/device
+intervals before promotion. All per-arm samples and adjacent-pair deltas are
+retained in the linked qualification record and local R147 report.
+
+R147 strong`5c4e9b4302641350e8f8328f1461c56056bd9b1b689816166e151a3d7775f574`;
+release`0f616260b969c06f8325099b2d6d52762e430ccf53a8e2a2e638037dbc864056`.
+Two external owned scans are empty,KFD empty,modelstat and registry release
+match. No owned job or future grant remains. Original-FD/GLM-off waivers apply
+without a held-five-FD claim.
 
 ## Retention and retirement
 

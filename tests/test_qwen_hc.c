@@ -32,6 +32,17 @@ static int down_chain_contract(void) {
  REFUSE(input,good.weights);REFUSE(activated,(void*)good.input);REFUSE(half,good.activated);
  REFUSE(input,(void*)(UINTPTR_MAX-15));REFUSE(half_bytes,SIZE_MAX);
 #undef REFUSE
+ lie_qwen_hc_projection_request route={.rows=2048,.max_batch=2048,
+   .max_half_cols=10240,.hidden=2560,.streams=4,.rank=320,.hc_dim=10240,
+   .down={1,320,10240},.up={1,10240,320},.matrix_rows=true};
+ CHECK(lie_qwen_hc_down_chain_eligible(&route,true));
+ CHECK(!lie_qwen_hc_down_chain_eligible(&route,false));
+ CHECK(!lie_qwen_hc_down_chain_eligible(NULL,true));
+ route.rows=1;CHECK(!lie_qwen_hc_down_chain_eligible(&route,true));
+ route.rows=2047;CHECK(!lie_qwen_hc_down_chain_eligible(&route,true));
+ route.rows=2048;route.down.storage_type=8;CHECK(!lie_qwen_hc_down_chain_eligible(&route,true));
+ route.down.storage_type=1;route.xn_half=true;CHECK(!lie_qwen_hc_down_chain_eligible(&route,true));
+ route.xn_half=false;route.hc_dim=10208;CHECK(!lie_qwen_hc_down_chain_eligible(&route,true));
  return 0;
 }
 int main(void) {

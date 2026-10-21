@@ -91,9 +91,13 @@ are unchanged.
  120completeF32/half pairs,216FP64witnesses,6.79M independenthalfrounds and
   actual3-vs1graph gate pass after preserving/correcting an initial compiler
   mixed-half rounding failure. Complete operator-1.861%,11/12pairs favorable.
-  Retain this positive component. Actual model caller/semantic phase gating,
-  downstream up/mix and matched PP2048/TG128 qualification remain open; no
-  automatic promotion. [Receipt](validation/qwen-hc-down-chain-2026-10-21.json).
+  R146/R147 add the actual diagnostic caller and C17 semantic phase/shape
+  gate; six normal/sanitizer tests,32original-model PP2048/TG128 corpus jobs,
+  exact physical/output IDs,384correct API calls per walk and77hashes pass.
+  Large intermittent PP stalls affect both modes; whole-model gain remains
+  inconclusive. Retain the positive component and diagnostic caller. Actual
+  device-launch attribution/readiness-tail diagnosis and automatic promotion
+  remain open; R136 stays selected. [Receipt](validation/qwen-hc-down-chain-2026-10-21.json).
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
   exhaustive scale/code packing and48timedarrays pass; complete operator

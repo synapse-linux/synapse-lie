@@ -563,5 +563,10 @@ failure is retained.120fullarray pairs,216FP64 witnesses,6.79M independent half
 rounds and actual3-vs1graph selection pass. Complete synthetic operator latency
 improves1.861%,11/12pairs favorable. This positive component is retained for
 actual-caller integration and whole-model qualification, not rejected as too
-small and not claimed as a1.861% PP gain. It does not implement the larger HC
+small and not claimed as a1.861% PP gain. R146/R147 subsequently implement the
+diagnostic actual caller with C17 semantic gating:32model jobs,exact output
+IDs,384correct API calls per walk and77hashes pass. Large intermittent PP
+stalls in both modes leave its whole-model gain inconclusive. Keep the positive
+component and diagnostic; device-launch attribution and production admission
+remain open. It does not implement the larger HC
 projection/writeback fusion or alter scalar decode/MTP. [Evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md).
