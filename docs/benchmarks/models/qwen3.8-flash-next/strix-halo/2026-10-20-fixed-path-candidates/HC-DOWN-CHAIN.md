@@ -177,6 +177,36 @@ Two external owned scans are empty,KFD empty,modelstat and registry release
 match. No owned job or future grant remains. Original-FD/GLM-off waivers apply
 without a held-five-FD claim.
 
+## R148 unchanged retry at owner request
+
+Same binary, commands, cache, review and eight ABBA+BAAB walks as R147;
+only identity, latest predecessor and authorization change. All32jobs,exact
+IDs,384correct API calls per walk,77hashes and independent replay pass.
+
+| Context | Control PP t/s | Candidate PP t/s | PP change | Control AR t/s | Candidate AR t/s |
+|---:|---:|---:|---:|---:|---:|
+|2048|1404.141|1561.671|+11.2189%|28.0457|27.9988|
+|4096|1257.534|1565.636|+24.5005%|28.0853|28.0558|
+|6144|1536.328|1537.151|+0.0536%|28.0865|28.0601|
+|8192|1504.222|1519.122|+0.9905%|28.0819|28.0604|
+
+All samples remain included. Control2K1009.866..1659.790 and candidate
+1466.439..1658.400; control4K contains792.619beside1562..1564. The large
+2/4K aggregate gains are confounded by these tails. At6K, all samples are
+stable and the aggregate improves0.053586%,3/4adjacent pairs favorable; the
+losing-0.008181%pair remains. Retain this small positive signal and the
+qualified component. It does not establish a general model gain or explain
+the repeated stalls. Product selection remains R136 pending actual device
+launch/whole-chain attribution; no arbitrary minimum-gain cutoff is imposed.
+
+Plan`8f976e67179a5d7a4556762602fa4effc653ea175ae733808cae2d3b24dd080c`;
+strong`d46af4c2ff1e0f094d3624b0a813ac54b57a7da8c730882f5b82ecaf9e49336f`;
+release`5247bd528e5d3c05cd3ad6647c6667a05bfe449a165dc40b4cad7faa397f76f2`.
+External two owned scans empty,KFD empty,modelstat unchanged,registry release
+matches. Standing original-FD/GLM-off waivers,no held-five-FD claim or future
+grant. No owned GPU job remains. Complete samples are in the qualification
+record and local R148 report.
+
 ## Retention and retirement
 
 R144 strong `c8985e6e8c3f426beca5b8d867644db661d1690f9c77182ff6f775fb614be2d9`,

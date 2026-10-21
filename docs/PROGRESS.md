@@ -23880,3 +23880,32 @@ release match. Original-FD/GLM-off waivers apply without held-five-FD claims.
 No active job/reservation,future grant,remote build/install/tuning/model hash,
 foreign cleanup or deployment. [Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md),
 [qualification](development/validation/qwen-hc-down-chain-2026-10-21.json).
+
+
+## 2026-10-21 — owner-requested identical HC model retry R148 closed
+
+No code, binary, benchmark helper/reviewer/keeper, cache or input changes from
+R147. Only new run identity, latest predecessor and explicit retry authorization.
+Eight ABBA+BAAB walks/32original-model jobs,frozen review and launcher exit0.
+All physical/output IDs and384correct C17 API calls per walk pass;77hashes,
+identical independent CPU replay and external retirement pass.
+
+All-sample PP control/candidate is1404.141/1561.671 at2K,
+1257.534/1565.636 at4K,1536.328/1537.151 at6K,1504.222/1519.122 at8K.
+Intermittent stalls persist; control2K1009.866..1659.790 and a4Kcontrol792.619
+prevent interpreting the large2/4K aggregate differences as a kernel gain.
+Stable6K improves0.053586%,3/4adjacent pairs favorable; retain that small
+positive signal, including the losing-0.008181%pair. No sample exclusions,
+minimum-gain veto or proof that the new stalls share an older cause. Unchanged
+AR is a guard, not a decode optimization. Keep component/diagnostic; R136 stays
+selected pending device-launch/whole-chain attribution. No resumed MTP work,
+long-context/concurrency/task-quality qualification or target closure.
+
+Plan`8f976e67179a5d7a4556762602fa4effc653ea175ae733808cae2d3b24dd080c`;
+strong`d46af4c2ff1e0f094d3624b0a813ac54b57a7da8c730882f5b82ecaf9e49336f`;
+release`5247bd528e5d3c05cd3ad6647c6667a05bfe449a165dc40b4cad7faa397f76f2`.
+External two owned PID/start/group scans empty,KFD empty,modelstat unchanged,
+registry release matches. Original-FD/GLM-off waivers,no held-five-FD assertion;
+no active owned job,future grant,remote build/install/tuning/modelhash orcleanup.
+[Full model/component evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md),
+[qualification](development/validation/qwen-hc-down-chain-2026-10-21.json).

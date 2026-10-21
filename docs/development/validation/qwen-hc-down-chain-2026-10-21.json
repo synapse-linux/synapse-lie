@@ -673,5 +673,149 @@
     "src/models/qwen_hc.c": "0b6ca3bc42623bda9cc87512e2dee2744b0737e1c61e4a2cc2c9c712b3ae406a",
     "tests/test_qwen_hc.c": "21e839408ca95512e5c3e6b74281f279769e19e31db232aebb6073e40240bea1",
     "adapters/gufo-state/qwen-hc-down-chain-candidate-edits.json": "32392e7e39e57f938f873adb99fb0aa886721429fa80921899b9375a89b9ee3b"
+  },
+  "model_confirmation": {
+    "owner_requested_retry": true,
+    "plan_sha256": "8f976e67179a5d7a4556762602fa4effc653ea175ae733808cae2d3b24dd080c",
+    "binary_protocol_helpers_unchanged": true,
+    "passed": true,
+    "original_model_jobs": 32,
+    "points": [
+      {
+        "context": 2048,
+        "control_PP": 1404.1414602506102,
+        "candidate_PP": 1561.6712572293839,
+        "PP_delta_pct": 11.218940643676877,
+        "control_AR": 28.04571758475333,
+        "candidate_AR": 27.998799910844667,
+        "AR_delta_pct": -0.1672899749021517,
+        "control_PP_samples": [
+          1009.8655257296687,
+          1531.588940380108,
+          1658.1483679826497,
+          1659.7897960833639
+        ],
+        "candidate_PP_samples": [
+          1547.4852864638042,
+          1466.438521961176,
+          1586.7125800236079,
+          1658.4003332263953
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          53.23676737511003,
+          -4.2537796337679845,
+          -4.30816622555632,
+          -0.08371318225037783
+        ]
+      },
+      {
+        "context": 4096,
+        "control_PP": 1257.5337548965847,
+        "candidate_PP": 1565.636372302927,
+        "PP_delta_pct": 24.50054451474184,
+        "control_AR": 28.08532306358038,
+        "candidate_AR": 28.055804346565203,
+        "AR_delta_pct": -0.1051037118154241,
+        "control_PP_samples": [
+          792.6189714467758,
+          1563.0124472823968,
+          1564.4041839595743,
+          1562.066255845682
+        ],
+        "candidate_PP_samples": [
+          1569.0587366266502,
+          1565.9595529408136,
+          1564.716348029424,
+          1562.8239850302584
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          97.95876621053247,
+          0.18855292314152727,
+          0.019954182752157656,
+          0.04850813348926675
+        ]
+      },
+      {
+        "context": 6144,
+        "control_PP": 1536.3282237542767,
+        "candidate_PP": 1537.1514750781669,
+        "PP_delta_pct": 0.05358564082604822,
+        "control_AR": 28.086544513873378,
+        "candidate_AR": 28.060137355205388,
+        "AR_delta_pct": -0.09402067475743348,
+        "control_PP_samples": [
+          1537.4304275759623,
+          1535.9324086064776,
+          1535.053894093238,
+          1536.8983262931083
+        ],
+        "candidate_PP_samples": [
+          1537.7981354418366,
+          1537.1248645173227,
+          1536.9107145025794,
+          1536.7725893677157
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          0.023917041010701467,
+          0.07763726477567623,
+          0.1209612520111758,
+          -0.008181212982116826
+        ]
+      },
+      {
+        "context": 8192,
+        "control_PP": 1504.2224420937687,
+        "candidate_PP": 1519.1218677916831,
+        "PP_delta_pct": 0.9905068081005108,
+        "control_AR": 28.081903343625516,
+        "candidate_AR": 28.060378789623655,
+        "AR_delta_pct": -0.07664919908908496,
+        "control_PP_samples": [
+          1464.7237271398296,
+          1517.1975194475442,
+          1518.5037046492973,
+          1517.8984601543439
+        ],
+        "candidate_PP_samples": [
+          1519.2717315762395,
+          1517.8251975652192,
+          1521.8551221329012,
+          1517.5430938186917
+        ],
+        "adjacent_PP_pair_delta_pct": [
+          3.7241155738581444,
+          0.04137089005415984,
+          0.22070525566335597,
+          -0.023411733062572715
+        ]
+      }
+    ],
+    "calls_per_walk": 384,
+    "same_physical_and_all_output_IDs": true,
+    "selected_C17_call_witness": true,
+    "model_rocprof_launch_proof": false,
+    "excluded_samples": 0,
+    "quality_assessed": false,
+    "performance_verdict": "Stalls persist. Stable6K+0.053586%3/4pairs is retained positive evidence;2/4K aggregate gains confounded. No automatic model promotion; retain positive component/diagnostic for device/whole-chain attribution.",
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 77,
+      "strong_sha256": "d46af4c2ff1e0f094d3624b0a813ac54b57a7da8c730882f5b82ecaf9e49336f",
+      "release_sha256": "5247bd528e5d3c05cd3ad6647c6667a05bfe449a165dc40b4cad7faa397f76f2",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    },
+    "local_review_replay": {
+      "passed": true,
+      "identical_to_frozen_review": true,
+      "original_model_jobs": 32,
+      "same_physical_and_all_output_IDs": true,
+      "selected_C17_call_witness": true,
+      "model_rocprof_launch_proof": false,
+      "excluded_samples": 0,
+      "unchanged_R147_binary_protocol_helpers": true,
+      "GPU_used": false
+    }
   }
 }

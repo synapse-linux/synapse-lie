@@ -97,7 +97,11 @@ are unchanged.
   Large intermittent PP stalls affect both modes; whole-model gain remains
   inconclusive. Retain the positive component and diagnostic caller. Actual
   device-launch attribution/readiness-tail diagnosis and automatic promotion
-  remain open; R136 stays selected. [Receipt](validation/qwen-hc-down-chain-2026-10-21.json).
+  remain open; R136 stays selected. R148 owner-requested unchanged retry
+  passes another32jobs,77hashes/exact replay/external closure. Stalls persist;
+  stable6K+0.053586%(3/4pairs) is retained as a small positive signal, not
+  discarded for magnitude. Other aggregate gains are confounded; no general
+  promotion or target closure. [Receipt](validation/qwen-hc-down-chain-2026-10-21.json).
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
   exhaustive scale/code packing and48timedarrays pass; complete operator

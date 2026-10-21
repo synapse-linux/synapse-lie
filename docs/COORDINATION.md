@@ -8780,3 +8780,38 @@ Two external owned PID/start/group scans empty,KFD empty,unchanged modelstat
 and registry release match. No owned .157 job/waiter/reservation remains;
 standing original-FD/GLM-off waivers,no held-five-FD claim,no future grant.
 No follow-up window is frozen or admitted by this closure.
+
+
+### R148 unchanged HC model retry frozen at owner's request — 2026-10-21
+
+Owner explicitly requested retry after the retained R147 result. R148 label
+`lie-q2-hc-down-chain-model-20261021-r148`, plan SHA256
+`8f976e67179a5d7a4556762602fa4effc653ea175ae733808cae2d3b24dd080c`,
+uses the identical R147 binary, inputs, command helper, reviewer, keeper,
+private OFF/ON modes and eight ABBA+BAAB walks. PP2048/chunk2048/TG128 at
+physical2/4/6/8K, C1 AR,noMTP,capacity262273/YaRN2,RAM0/liveOFF/SSD0 and
+buffered rowIO remain unchanged; no warmups or samples excluded. Only run
+identity and latest predecessor/authorization change. R147's full result is
+preserved and not retrospectively reclassified by this retry.
+Fresh read-only registry/KFD/modelstat checks pass against R147 strong
+`5c4e9b4302641350e8f8328f1461c56056bd9b1b689816166e151a3d7775f574`,
+release`0f616260b969c06f8325099b2d6d52762e430ccf53a8e2a2e638037dbc864056`.
+Runtime boot/registry/KFD/modelstat/memory/100C checks remain mandatory. Standing
+original-FD/GLM-off waivers,no held-five-FD claim. Bounds420s/case,3900swhole;
+owned review/retirement/strong closure/release and external scans complete the
+scope. No remote build/install/tuning/model hash/cleanup or future grant.
+This note is a frozen plan, not a GPU admission receipt.
+
+
+### R148 retry closed — 2026-10-21
+
+All8walks/32jobs,frozen review and launcher exit0; exact physical/output IDs,
+384correct API calls per walk,77hashes and identical local CPU replay pass.
+Intermittent PP stalls persist; stable6K+0.053586%is retained positive evidence,
+not a general model speedup or device-launch proof. Production stays R136.
+Strong`d46af4c2ff1e0f094d3624b0a813ac54b57a7da8c730882f5b82ecaf9e49336f`;
+release`5247bd528e5d3c05cd3ad6647c6667a05bfe449a165dc40b4cad7faa397f76f2`.
+Two external owned PID/start/group scans empty,KFD empty,model metadata unchanged,
+registry release matches. Standing original-FD/GLM-off waivers,no held-five-FD
+claim. No owned .157job/waiter/reservation or future grant remains; no later
+window is frozen/admitted by this receipt.
