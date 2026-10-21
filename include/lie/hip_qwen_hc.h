@@ -2,6 +2,7 @@
 #ifndef LIE_HIP_QWEN_HC_H
 #define LIE_HIP_QWEN_HC_H
 #include "lie/qwen_hc.h"
+#include "lie/qwen_hc_moe_next.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -109,6 +110,11 @@ bool lie_hip_qwen_hc_deferred_half(float* res, const void* expert_out_buffer,
                               uint32_t hidden, uint32_t streams,
                               float eps, void* stream_handle,
                               void* norm_half_buffer);
+/* Deferred half-MoE producer plus next F32 injection. Returns false before
+ * enqueue for an unsupported binding; accepted enqueues use the caller's
+ * ordinary HIP error/stream checks. Never retry a mutated residual. */
+bool lie_hip_qwen_hc_moe_next_inject(const lie_qwen_hc_moe_next_binding *binding,
+                                   float eps, void *stream_handle);
 #ifdef __cplusplus
 }
 #endif

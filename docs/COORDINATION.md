@@ -9561,3 +9561,83 @@ R197 frozen fixture/review/launcher and independent full-array CPU replay pass;
 release `d01ef86b789f0c808911adb350db073d7c0ba979d14685188285d2b969450b1b`.
 External two owned scans,KFD,modelstat,registry checks pass. No model inference,
 held/released-FD claim or future grant; a model window needs a fresh frozen plan.
+
+### R199 shared HC deferred-injection model comparison — frozen October21
+
+`lie-q2-hc-moe-next-model-20261021-r199`, frozen plan SHA256
+`b2469eb7da62799623310563bcf54fcee018f0fdfd7926564afb6b9051a7932b`.
+Eight original Qwen Q2 shared-core corpus walks, ABBA then BAAB, identical
+physical2/4/6/8K checkpoints, PP2048/chunk2048/TG128, C1 AR, RAM0/liveOFF/SSD0,
+no MTP. Selected R165 control versus diagnostic R198; only the qualified
+R197 MoE combine/next-injection handoff changes. All1234parentGPU bodies and
+metadata remain identical; candidate body/ABI match R197 except its symbol.
+Bench/server use the same changed archives and complete GPU module.
+Two separate2K/TG1 rocprof traces must show46fused calls,46retired separate
+injections,one retained head combine,and unchanged other PP/AR counts.
+No profiled-throughput claim. Every sample retained, no minimum gain threshold.
+Two masked preflights,420s per walk,600s per trace,whole5400s,CPU98C;
+collection/hash,independent CPU review,two owned scans,strong closure/release,
+external checker. Original-five-FD and GLM-off standing waivers apply,without
+held/released-FD claims. Fresh boot/registry/KFD/modelstat/memory gates mandatory.
+Fresh read-only predecessor R197 strong6b532145/released01ef86b verified.
+No model hash/conversion,remote build/install/tuning,foreign cleanup,Harbor
+patch,service deployment or future grant. Plan and stage/reviewer negative
+controls pass locally before admission; product default remains unchanged.
+
+R199 completes all eight walks and both traces; reviewer and CPU replay exit0,
+99 hashes verify and independent external closure passes. Strong
+`7580c980353d52dd5a9dd4bac26fbffe5d006a22dc1ba3069b51b29e630f2a50`,
+release `54adde3b6c3b09e63562f64f271da6a45888a6a0f5167bbaa045bd4420689781`.
+All output IDs agree; the trace confirms46 new fused calls and46 retired
+separate injections. The first complete control walk is anomalously slow;
+all samples remain retained and its aggregate is not an optimization claim.
+
+R200 `lie-q2-hc-moe-next-warm-confirm-20261021-r200`, frozen SHA256
+`c892031bd97f144e2a3d08deacf568c658444d570ba0963541c6f795553fec1c`,
+uses the same R165/R198 saved binaries, physical inputs and canonical
+PP2048/TG128 C1 AR corpus walks through8K. Two complete process warmups,
+control then candidate, are declared before admission and retained separately;
+eight subsequent measured walks retain ABBA/BAAB order and every sample.
+Warmup outputs are checked too. No extra profiles: R199's exact binaries,
+launches and trace identities are pinned. No benchmark implementation change.
+420s per walk, whole5400s, CPU98C; same standing FD/GLM waivers and fresh
+boot/registry/KFD/model/memory gates, owned closure and external verification.
+Fresh predecessor is R199 above. No held/released-FD claim, remote build,
+model hash, installation, tuning, cleanup, service change or future grant.
+
+The initial R200 local runner fixture rejected its stale name prefix before
+SSH/stage. The prior plan11a3a349 and failure are retained locally; only the
+runner name predicate and its plan hash changed. No admission occurred.
+
+R200 completed all ten walks, frozen review, CPU replay and launcher exit0.
+All95 hashes verify; external two-scan retirement/KFD/model/registry checks pass.
+Strong `4530861606d92ac980e26ab9c1ea19806a13e9faa242cccb5832ec06a7a22857`;
+release `ac39b7816a8fd5e88895482f19997458731afe3ab659646f2d02b4c20d90b58e`.
+No owned job, waiter, reservation or future grant remains. R201 is local-only
+automatic-default integration with the identical qualified GPU module; a later
+normal-default delivery window needs its own fresh plan/live checks.
+
+### R202 normal HC deferred-injection delivery — frozen October21
+
+Run `lie-q2-hc-moe-next-product-20261021-r202`, SHA256
+`355a1bcd0d85f30afb9f67ff460beac8f8e909cbee7d2ca1819e14e34471b2f4`.
+R201 bench178aaea95bd1 and serverfe7dd6f5c03f share the exact R198 qualified
+GPU module. Only the host default selector changes. Two predeclared full-walk
+warmups, four measured ABBA walks through8K (PP2048/chunk2048/TG128,C1AR,
+RAM0/liveOFF/SSD0,exact snapshots), then two separate2K/TG1 launch traces.
+Same product binary in both arms: control has internal HC override0, candidate
+has no HC diagnostic selector. MTP stays paused; all samples retained.
+CPU98C,420s/walk,600s/profile,4800swhole; fresh boot/registry/KFD/modelstat/
+memory gates against the exact R200 release, owned review/strong/release and
+external two-scan closure. Standing original-FD/GLM-off waivers, no held-FD
+claim. No remote build/install/tuning/modelhash/mutation/foreigncleanup or
+future grant. Reader rejects17 malformed records; runner rejects15 invalid
+scopes/stages and checks actual masked executable preflights before admission.
+
+R202 completes all six walks and two traces, frozen review and launcher exit0.
+All83 collected hashes and identical CPU replay pass. Strong
+`48f6432a050f1cd96698d37d83bd7f66fda38a52023e0d0da79ea1dbf4982d57`; release
+`757f5f26f8ec7847f2ccb9d9b6a8e7e2323613ee30e9543e8d3017fa04ab068b`.
+Independent two-scan PID/group retirement/KFD/modelstat/registry check passes.
+No owned .157job, waiter, reservation or future grant remains; original-FD
+waiver applied without held/released-FD claims. Next work needs a fresh plan.

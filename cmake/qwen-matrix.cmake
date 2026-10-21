@@ -222,3 +222,9 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/iq2_halfwave.hip
   third_party/gufo/qwen-iq2-halfwave.json)
+
+# Qualified component and actual adjacent-consumer contract share receipts.
+list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  include/lie/qwen_hc_moe_next.h kernels/hip/qwen_flash/hc_moe_half_body.inc)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  adapters/gufo-state/qwen-hc-moe-next-candidate-edits.json)

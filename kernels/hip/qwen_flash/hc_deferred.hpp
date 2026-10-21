@@ -618,5 +618,17 @@ __global__ void HcCombineMoeHalfDeferredNormKernel(
     __half* norm_half) {
 #include "hc_moe_half_body.inc"
 }
+
+__global__ void HcMoeHalfNextInjectKernel(
+    float* res, const __half* expert_out, const float* weights,
+    const float* shared_out, const float* gate, std::uint32_t gate_stride,
+    std::uint32_t used, const float* inject, std::uint32_t inject_parts,
+    const float* gamma, float* norm_scales, std::uint32_t hidden, float eps,
+    __half* norm_half, const float* next_inject_w, float* next_inject) {
+#define LIE_HC_MOE_NEXT_INJECT 1
+#include "hc_moe_half_body.inc"
+#undef LIE_HC_MOE_NEXT_INJECT
+}
+
 }
 #endif

@@ -10,6 +10,16 @@ int main(void) {
   assert(lie_hmn_plan(&b));
   b.buffer[LIE_HMN_NEXT]=b.buffer[LIE_HMN_INJECT];
   assert(lie_hmn_plan(&b));
+  const size_t gate_bytes=((size_t)(b.rows-1)*b.gate_stride+1)*sizeof(float);
+  b.buffer[LIE_HMN_GATE].bytes=gate_bytes;
+  assert(lie_hmn_plan(&b));
+  b.buffer[LIE_HMN_GATE].bytes=gate_bytes-1;
+  assert(!lie_hmn_plan(&b));
+  b.buffer[LIE_HMN_GATE].bytes=1ull<<30;
+  for(unsigned n=1;n<=8192;++n)
+    for(unsigned state=0;state<8;++state)
+      assert(lie_qwen_hc_moe_next_rows(n,state&1,state&2,state&4)==
+             (n==2048&&(state&1)&&(state&2)&&!(state&4)));
   unsigned negative=0;
 #define BAD(change) do { lie_hmn_binding x=b; change; assert(!lie_hmn_plan(&x)); ++negative; } while(0)
   BAD(x.rows=0); BAD(x.rows=15); BAD(x.rows=8193); BAD(x.rows=UINT32_MAX);

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The ordinary2048-row gfx1151 prefill path also reuses the deferred MoE
+normalization for the next attention injection. Exact component/model outputs
+and normal-default launch checks pass. Two matched windows retain small PP
+gains through8K: +0.685–0.748% in the repeated confirmation and +0.405–0.757%
+in final same-binary delivery. Decode keeps its previous path. No new F32-to-F16
+conversion occurs. [Tables, samples and limits](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NEXT.md).
+
 The qualified gfx1151 ordinary-AR prefill path now fuses HC norm publication
 with the adjacent injection, preserving the original arithmetic and C17
 single-use handoff. Four matched samples per mode measure2K PP1612.384 to

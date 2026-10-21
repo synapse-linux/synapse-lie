@@ -79,3 +79,26 @@ bool lie_qwen_hc_inject_take(lie_qwen_hc_inject_ticket *t,
     lie_qwen_hc_inject_clear(t);
     return matches;
 }
+
+void lie_qwen_hc_deferred_inject_clear(lie_qwen_hc_deferred_inject_ticket *t) {
+    if(t)*t=(lie_qwen_hc_deferred_inject_ticket){0};
+}
+bool lie_qwen_hc_deferred_inject_publish(lie_qwen_hc_deferred_inject_ticket *t,
+        const lie_qwen_hc_norm_state *n,const float *weights,float *partials) {
+    lie_qwen_hc_deferred_inject_clear(t);
+    if(!t||!n||!n->residual||!n->gamma||!n->scales||n->rows!=2048||
+       !weights||!partials)return false;
+    *t=(lie_qwen_hc_deferred_inject_ticket){*n,weights,partials};
+    return true;
+}
+bool lie_qwen_hc_deferred_inject_take(lie_qwen_hc_deferred_inject_ticket *t,
+        const lie_qwen_hc_norm_state *n,const float *weights,float *partials,
+        bool eligible) {
+    if(!t)return false;
+    const bool matches=eligible&&n&&n->rows==2048&&n->scales&&
+        lie_qwen_hc_norm_matches(&t->norm,n->residual,n->gamma,n->rows)&&
+        t->norm.scales==n->scales&&t->weights==weights&&weights&&
+        t->partials==partials&&partials;
+    lie_qwen_hc_deferred_inject_clear(t);
+    return matches;
+}

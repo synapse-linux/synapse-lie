@@ -185,6 +185,13 @@ set_property(SOURCE
   "LIE_QWEN_HC_DOWN_CHAIN_ENABLED=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 option(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
   "Build the internal original-product Q8 K-cooperation comparison" OFF)
+# R197/R199/R200 qualify the deferred MoE-to-next-injection handoff only
+# for gfx1151 ordinary2048-row prefill. The shared owner enforces the row,
+# phase, storage and adjacent-consumer contract; other targets stay native.
+set_property(SOURCE
+  "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_HC_MOE_NEXT_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
 option(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC
   "Build the internal ordinary-prefill Q2 live activation-store comparison" OFF)
 if(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC)

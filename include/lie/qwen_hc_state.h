@@ -57,6 +57,20 @@ bool lie_qwen_hc_inject_publish(lie_qwen_hc_inject_ticket *ticket,
 bool lie_qwen_hc_inject_take(lie_qwen_hc_inject_ticket *ticket,
     const float *residual,const float *gamma,const float *normalized,
     const float *weights,float *partials,uint32_t rows,bool eligible);
+/* Distinct from the materialized ticket: the next mixer consumes the F32
+ * deferred norm, not the half copy. Scale-buffer identity is part of the
+ * contract. The ticket lives only across adjacent layers of one forward. */
+typedef struct {
+    lie_qwen_hc_norm_state norm;
+    const float *weights;
+    float *partials;
+} lie_qwen_hc_deferred_inject_ticket;
+void lie_qwen_hc_deferred_inject_clear(lie_qwen_hc_deferred_inject_ticket *ticket);
+bool lie_qwen_hc_deferred_inject_publish(lie_qwen_hc_deferred_inject_ticket *ticket,
+    const lie_qwen_hc_norm_state *norm,const float *weights,float *partials);
+bool lie_qwen_hc_deferred_inject_take(lie_qwen_hc_deferred_inject_ticket *ticket,
+    const lie_qwen_hc_norm_state *norm,const float *weights,float *partials,
+    bool eligible);
 /* Existing combine phase transition and F32-plus-half eligibility. Matrix-row
  * policy and immutable model capacities are supplied by the current caller. */
 bool lie_qwen_hc_combine_begin(lie_qwen_hc_state *state,bool wide_mixer,

@@ -407,3 +407,19 @@ extern "C" bool lie_hip_qwen_hc_deferred_half(float* res, const void* expert_out
                      gamma, norm_scales, hidden, eps, norm_half);
   return hipGetLastError() == hipSuccess;
 }
+
+extern "C" bool lie_hip_qwen_hc_moe_next_inject(
+    const lie_qwen_hc_moe_next_binding *b, float eps, void *stream_handle) {
+  if (!lie_qwen_hc_moe_next_plan(b) || eps != 1.0e-6f) return false;
+  const auto f = [&](unsigned i) { return static_cast<float*>(b->buffer[i].data); };
+  hipLaunchKernelGGL(HcMoeHalfNextInjectKernel, dim3(b->rows), dim3(256), 0,
+      static_cast<hipStream_t>(stream_handle),
+      f(LIE_QWEN_HMN_RES),
+      static_cast<const __half*>(b->buffer[LIE_QWEN_HMN_EXPERT].data),
+      f(LIE_QWEN_HMN_WEIGHTS), f(LIE_QWEN_HMN_SHARED), f(LIE_QWEN_HMN_GATE),
+      b->gate_stride, b->used, f(LIE_QWEN_HMN_INJECT), b->parts,
+      f(LIE_QWEN_HMN_GAMMA), f(LIE_QWEN_HMN_SCALES), b->hidden, eps,
+      static_cast<__half*>(b->buffer[LIE_QWEN_HMN_HALF].data),
+      f(LIE_QWEN_HMN_NEXT_W), f(LIE_QWEN_HMN_NEXT));
+  return true;
+}

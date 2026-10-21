@@ -141,7 +141,7 @@ int main(void) {
             CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32_HALF,&s,&p));
             CHECK(p.route==LIE_QWEN_HC_COMBINE_F32_HALF);
         }
-    float a[4]={0};lie_qwen_hc_state h=LIE_QWEN_HC_STATE_INITIALIZER;
+    float a[8]={0};lie_qwen_hc_state h=LIE_QWEN_HC_STATE_INITIALIZER;
     CHECK(h.inject_parts==1&&!h.xn_half&&!h.moe_pending);
     for(int steering=0;steering<=1;++steering)
         for(int has_norm=0;has_norm<=1;++has_norm) {
@@ -205,5 +205,34 @@ int main(void) {
     CHECK(lie_qwen_hc_inject_publish(&ticket,a,a+1,a+2,a+3,a,2048));
     CHECK(!lie_qwen_hc_inject_take(&ticket,a,a+1,a+2,a+3,a,2049,true));
     CHECK(!ticket.rows);
+    lie_qwen_hc_deferred_inject_ticket dt={0};
+    const lie_qwen_hc_norm_state good={a,a+1,a+2,2048};
+    for(unsigned mismatch=0;mismatch<10;++mismatch) {
+        CHECK(lie_qwen_hc_deferred_inject_publish(&dt,&good,a+3,a+4));
+        lie_qwen_hc_norm_state changed=good;
+        if(mismatch==1)changed.residual=a+1;
+        if(mismatch==2)changed.gamma=a;
+        if(mismatch==3)changed.scales=a;
+        if(mismatch==4)changed.rows=2047;
+        if(mismatch==5)changed.rows=4096;
+        CHECK(lie_qwen_hc_deferred_inject_take(&dt,mismatch==6?NULL:&changed,
+            mismatch==7?a:a+3,mismatch==8?a:a+4,mismatch!=9)==(mismatch==0));
+        CHECK(!dt.norm.rows&&!dt.norm.residual&&!dt.norm.scales&&!dt.weights&&!dt.partials);
+        CHECK(!lie_qwen_hc_deferred_inject_take(&dt,&good,a+3,a+4,true));
+    }
+    for(unsigned invalid=0;invalid<8;++invalid) {
+        CHECK(lie_qwen_hc_deferred_inject_publish(&dt,&good,a+3,a+4));
+        lie_qwen_hc_norm_state bad=good;
+        if(invalid==0)bad.residual=NULL;
+        if(invalid==1)bad.gamma=NULL;
+        if(invalid==2)bad.scales=NULL;
+        if(invalid==3)bad.rows=2049;
+        if(invalid==4)bad.rows=0;
+        CHECK(!lie_qwen_hc_deferred_inject_publish(&dt,invalid==5?NULL:&bad,
+            invalid==6?NULL:a+3,invalid==7?NULL:a+4));
+        CHECK(!dt.norm.rows&&!dt.weights&&!dt.partials);
+    }
+    CHECK(!lie_qwen_hc_deferred_inject_publish(NULL,&good,a+3,a+4));
+    CHECK(!lie_qwen_hc_deferred_inject_take(NULL,&good,a+3,a+4,true));
     puts("Qwen HC launch and state contract passed");return 0;
 }

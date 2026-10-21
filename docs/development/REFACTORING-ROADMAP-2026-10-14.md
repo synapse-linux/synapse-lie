@@ -342,9 +342,42 @@ are unchanged.
     replays pass. Complete chain2.217024->1.909842ms (-13.856%),6/6favorable;
     R195/R196 failures retained. Native19GPU bodies unchanged,zero scratch.
     [Qualification](validation/qwen-hc-moe-next-qualification-2026-10-21.json).
-    - [ ] Connect this distinct producer/consumer to the actual shared model
-      owner with typed one-use state, qualify launch and matched PP2048/TG128
-      corpus-walk. Existing projection/writeback scope remains open.
+    - [x] R198 connects this distinct producer/consumer to the actual shared
+      model owner with typed one-use C17 state and eleven validated borrowed
+      device spans. Normal/ASan/UBSan state/binding checks and source-contract
+      checks pass. All1,234 parent GPU bodies and1,232 metadata records remain
+      identical; the added body/ABI match R197. Bench/server contain the same
+      module. MTP/batch/steering/PLE fallback preserved in source, not newly
+      GPU-qualified. [Preparation](validation/qwen-hc-moe-next-model-preparation-2026-10-21.json).
+    - [x] R199 verifies46 actual fused launches, identical output IDs across
+      eight PP2048/TG128 corpus walks through8K and unchanged other PP/AR
+      counts.99hashes, frozen/replayed review and external closure pass.
+      The target chain saves7.677ms in the separate trace; all-kernel delta
+      closes at-6.098ms, with1.579ms other-kernel drift retained. First control
+      is anomalously slow (2K419.905 versus later1617.301..1629.943PP): no
+      aggregate model-speed claim or default promotion from that sample.
+      [Result](validation/qwen-hc-moe-next-model-2026-10-21.json).
+    - [x] R200: same-binary confirmation with two predeclared complete process
+      warmups and eight measured ABBA/BAAB walks, all data retained. PP improves
+      +0.695/+0.748/+0.685/+0.735%at2/4/6/8K,16/16adjacent pairs favorable;
+      AR guard-0.009..-0.089%retained, unchanged dispatch. All40jobs/95hashes,
+      exact CPU replay and external closure pass. First R199 anomaly remains
+      unexplained; no post-hoc sample exclusion. [Result](validation/qwen-hc-moe-next-warm-confirmation-2026-10-21.json).
+    - [x] R201 automatic optimized-gfx1151 default: identical R198 device module
+      and unchanged C17 archives, shared bench/server host owner. All four
+      source compositions and focused normal/ASan/UBSan checks pass. No new
+      precision or algorithm change; other phases/targets remain native.
+    - [x] R202 normal-default delivery: two declared warmups, four measured
+      same-binary ABBA walks and two separate launch profiles; no HC selector
+      in candidate, native control internal0override. PP+0.405/+0.635/+0.675/
+      +0.757%at2/4/6/8K,8/8adjacent pairs favorable; AR guard-0.029..+0.027%.
+      All26jobs/83hashes, exact CPU replay and external closure pass. Normal
+     46fused/0native-inject/1native-final-combine launches; decode unchanged.
+      [Delivery](validation/qwen-hc-moe-next-product-delivery-2026-10-21.json).
+    - [ ] Broader HC plan observability and projection/writeback scope; current
+      typed HC handoff/static fingerprint and traces do not extend the live
+      dense-only observer to every HC operator. Long-context/C2–C8/HTTP and
+      task qualification remain separate. No new phase-wide closure.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
-// Shared native body; optional private next-injection diagnostic.
+// Shared native body; optional next-injection specialization.
   constexpr std::uint32_t kStreams = 4;
   constexpr std::uint32_t kMaxChunks = 10;  // 4 x 2560 / 4 / kThreads
   __shared__ float shared[kStreams][kThreads / 32];
@@ -18,7 +18,7 @@
     w[s] = 2.0f * SigmoidF(logit / static_cast<float>(kStreams));
   }
   float* dst = res + static_cast<std::size_t>(t) * hc_dim;
-#if defined(LIE_QUALIFY_HC_MOE_NEXT_INJECT)
+#if defined(LIE_HC_MOE_NEXT_INJECT)
   // The existing norm-reduction barrier retires every read of the MoE row.
   // Reuse that storage for the full normalized row only after that barrier.
   __shared__ __attribute__((aligned(16))) float moe[10240];
@@ -140,7 +140,7 @@
       const std::uint32_t s = e / hidden;
       const float sc = scale[s];
       const float4 gm = *reinterpret_cast<const float4*>(gamma + e);
-#if defined(LIE_QUALIFY_HC_MOE_NEXT_INJECT)
+#if defined(LIE_HC_MOE_NEXT_INJECT)
       float4 ng{__fmul_rn(sc,gm.x),__fmul_rn(sc,gm.y),
                 __fmul_rn(sc,gm.z),__fmul_rn(sc,gm.w)};
       asm("" : "+v"(ng.x), "+v"(ng.y), "+v"(ng.z), "+v"(ng.w));
@@ -170,10 +170,10 @@
       }
     }
   }
-#if defined(LIE_QUALIFY_HC_MOE_NEXT_INJECT)
+#if defined(LIE_HC_MOE_NEXT_INJECT)
   __syncthreads();
   // Match the three native injection CTAs: same lane-to-dimension map,
-  // ascending stream/component products, WaveSum and ascending wave fold.
+  // native stream/component dot order, WaveSum and ascending wave fold.
 #pragma unroll
   for (unsigned part = 0; part < 3; ++part) {
     const unsigned i = (part * kThreads + threadIdx.x) * 4;

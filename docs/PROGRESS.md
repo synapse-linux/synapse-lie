@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — shared HC deferred injection reaches original model; small PP gain confirmed
+
+R198 connects the R197 exact component through the actual shared model owner,
+with typed C17 one-use deferred state and validated borrowed GPU spans. All1234
+parent device functions and1232metadata records remain identical; the added
+body/ABI matches the independently qualified component. Bench/server share it.
+Four focused normal/ASan/UBSan tests and four source compositions pass.
+
+R199 verifies46actual fused launches, native decode/other-PP counts and identical
+outputs through8K. Its first control was anomalously slow; that complete record
+remains retained and its aggregate speedup is not claimed. R200 predeclares two
+whole-process warmups and retains eight measured ABBA/BAAB walks. PP improves
++0.695/+0.748/+0.685/+0.735%at2/4/6/8K; all16adjacent comparisons are favorable.
+AR guard differences-0.009..-0.089%remain visible, with unchanged dispatch.
+All40jobs preserve physical/output IDs and cache accounting;95hashes, exact CPU
+review replay and independent owned-retirement/registry/KFD/model checks pass.
+
+R199's separate target-chain trace saves7.677ms; full-prefill kernel time saves
+6.098ms, with1.579ms other-kernel drift retained and exact delta closure. The
+component/trace rate is not substituted for unprofiled model throughput.
+R201 enables the qualified ordinary2048-row gfx1151 route automatically; its
+entire GPU module and C17 owner archives remain identical to R198. Normal-default
+R202 delivery passes all26jobs,83hashes, exact review replay and external closure.
+Same-binary PP improves+0.405/+0.635/+0.675/+0.757%at2/4/6/8K,8/8adjacent pairs
+favorable; AR guard-0.029..+0.027%. Normal46fused launches replace46native
+injections, with one native final combine and unchanged decode counts. Target
+chain saves7.224ms and all-kernel sum6.598ms, with0.626ms other drift retained.
+Build `q2-hc-moe-next-product-r201` is selected for the qualified prefill scope;
+no broad P05/long-context/concurrency/task-quality closure is claimed. [Measurements and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-NEXT.md).
+
 ## October21 — HC MoE-to-next-injection component qualified
 
 R197 preserves all72 complete native output arrays and553,392 independent

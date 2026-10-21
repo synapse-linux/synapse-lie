@@ -1034,6 +1034,45 @@ borrowed host policy, not final model/scratch/graph allocation ownership or a
 persistent codec change. CPU/sanitizer checks pass; numerical/model GPU checks
 remain pending. Reactive cancellation/output loans retain their current owner.
 
+### Deferred MoE-to-next-injection handoff — October 21, 2026
+
+`lie_qwen_hc_deferred_inject_ticket` describes an already enqueued injection
+for the adjacent attention mixer. It is separate from the materialized-norm
+ticket: the consumer still reads the F32 residual and deferred scales, and
+must not substitute the existing F16 projection copy. Its identity includes
+residual, gamma, scales, row count, injection weights and partial-output buffer.
+Publication first clears the old identity. A take consumes the ticket on both
+match and mismatch. The ticket is local to one forward, never session, cache,
+snapshot or graph-persistent state. It neither owns nor frees device memory.
+
+The candidate producer requires ordinary AR prefill with exactly 2048 rows,
+an adjacent layer inside the current forward, no next-layer PLE modification,
+no FFN steering and the existing raw F16 down/up plus F32 injection route.
+MTP, speculative verification, batched execution and unsupported rows retain
+their existing callers. The consumer additionally checks the deferred norm
+identity, three-part injection and the existing deferred epilogue route. On a
+match it skips only the separately enqueued injection; down/up projections
+and their state transitions are preserved. Cancellation or an early return
+destroys the local ticket with the forward.
+
+`lie_qwen_hc_moe_next_binding` holds eleven borrowed device spans. Shape,
+capacity, alignment and overflow checks precede enqueue. Overlap is rejected
+except for the exact current/next injection-buffer alias: the kernel consumes
+each row's old partials before replacing that same row. A rejected binding
+permits the original producer. An accepted enqueue does not permit replay on
+an already mutated residual; the caller retains its HIP/stream error checks.
+
+The shared half-MoE body preserves the original F32 residual/scales, F16
+projection output and both distinct F32 normalization rounding orders. R197
+qualifies complete component outputs and graph continuations; R198 checks the
+actual C17 identity/binding gates under ASan/UBSan and binds the same kernel
+body to the shared bench/server executor. R199 verifies model launches and
+R200 confirms matched prefill benefit. R201/R202 select this handoff automatically
+for optimized gfx1151 ordinary2048-row prefill: the same qualified module,
+normal-default launch proof and exact outputs through8K. The internal
+`LIE_DIAG_HC_MOE_NEXT=0` override retains a native diagnostic control. Other
+targets/phases/row counts keep native callers; no MTP or HTTP quality claim.
+
 ## Attention/indexer extraction candidate views — October 16, 2026
 
 The attention/indexer C ABI carries borrowed device positions, masks, cache
