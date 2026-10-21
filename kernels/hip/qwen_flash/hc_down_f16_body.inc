@@ -93,6 +93,13 @@
                                                                     high[i][j]);
         }
     }
+#if defined(LIE_HC_DOWN_RETIRE_FINAL) && LIE_HC_DOWN_RETIRE_FINAL
+    // All LDS operands have already been consumed into WMMA registers.
+    // Only a following producer reuses this shared stage. The final epilogue
+    // reads acc/high and writes independent output elements, never LDS.
+    static_assert(NBUF == 1, "Final-stage retirement is qualified for one buffer");
+    if (!more) break;
+#endif
     if constexpr (NBUF == 1)
       __syncthreads();
     if (more) {  // NBUF 2: the other buffer was last read before the previous

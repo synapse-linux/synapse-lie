@@ -775,3 +775,65 @@ local replay. Complete uniform/skew latency+0.989/+1.310%,0/6favorable pairs
 each; no model selector/default promotion. Original P02
 repeated-expert grouped-vector reuse remains distinct and open.
 [Diagnostic report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HALFWAVE.md).
+
+### Direction audit — October21
+
+The latest negative IQ2 result is useful qualification,not evidence that the
+overall optimization strategy is sufficient. The current R176 retained-parent
+PP2048 trace classifies100%of summed kernel time: routed/preparation30.549%,
+dense F16-compute27.550%,HC23.479%,GDN9.985%,attention/indexer3.475%,narrow
+Q8dense3.442%,remaining families1.519%. F16 compute does not identify stored
+weight type. These are attribution shares,not roofline or attainable savings.
+
+Concrete gaps in the optimization process and acceptance remain:
+
+- **Resource cause:** current-family DRAM/cache transactions,issue/wait behavior
+  and achieved residency are not established by the existing trace. Static
+  VGPR/LDS or fewer source loads are insufficient. Validate available .157
+  profiler counters with a known-work control before interpreting them. If
+  counters are unavailable/invalid, retain that failure and design a controlled
+  reuse/dependency discriminator; do not turn missing data into a bandwidth
+  ceiling. The existing legacy calibration source is reference only: no remote
+  compilation/installation or uncalibrated all-zero counter acceptance.
+- **Critical-path scope:** whole producer/preparation/consumer chains and exposed
+  host readiness still matter. Existing fused MoE and norm/injection paths are
+  already the baseline. F32 normalized values have real raw mix/inject readers.
+  A naive block-output writeback can add a residual reread. Preserve the actual
+  observation/steering boundary and close per-stage deltas against total time.
+- **Search breadth:** P01–P07 remain larger mechanisms,not a series of closed
+  families because individual layout/staging variants failed. Preserve stored
+  values and algorithm requirements; require exact bits where the contract
+  requires them. A separately specified accumulation contract needs numerical,
+  state and task-quality assessment rather than automatic rejection or silent
+  relaxation. No such arithmetic change is admitted by this audit.
+- **Delivery coverage:** the selected composition still needs its own256K,
+  C1–C8 and current task-quality qualification. Old curves and component arrays
+  do not establish these. Ordinary AR and prefill select independently; MTP
+  optimization remains paused. Historical readiness outliers stay retained.
+
+The latest matched R1762K control1665.401PP would need about27.59%less phase
+time to reach2300PP at the same physical2048tokens. This is arithmetic on that
+measurement,not a proven hardware ceiling. Removing two terminal HC barriers
+does not plausibly close the broad target by itself. R179 therefore prepares
+only a bounded [HC stage-retirement diagnostic](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-RETIRE.md),
+with source/CPU/static gates and no GPU/default admission. It stays behind the
+dominant-family resource diagnosis rather than becoming the next GPU run just
+because it compiles. Small genuine gains still count after matched qualification.
+
+Next work is to establish target counter availability/validity and bind the
+chosen discriminator to the actual reached high-cost shapes. Keep source,
+built,selected,launched and measured states distinct. This audit changes the
+ordering of remaining work; it closes no P01–P07/R01–R04/N01–N03 family.
+
+R180 reads the actual .157 installed counter definitions without a GPU context,
+stage or model read. The YAML has64explicit gfx1151 metric names and80generic
+gfx11 names; these counts do not prove live collection support. Two concrete
+instrumentation contracts matter: `FETCH_SIZE` is expressed in KiB, and the
+gfx1151 `LDSBankConflict` definition uses `SQC_LDS_BANK_CONFLICT` divided by
+`SQC_LDS_IDX_ACTIVE`,not the older `SQ_LDS_BANK_CONFLICT` spelling. The generic
+`ALUStalledByLDS` entry lacks an explicit gfx1151 definition. Do not assume its
+availability. The known-wave source control produces512waves per dispatch;
+the next runtime check must validate actual counts,not merely CSV existence.
+This read-only intake identifies no bottleneck or speed gain. Registry still
+shows the R178 release and empty KFD at this point; no future admission follows.
+[Direction/capability record](validation/qwen-resource-direction-audit-2026-10-21.json).

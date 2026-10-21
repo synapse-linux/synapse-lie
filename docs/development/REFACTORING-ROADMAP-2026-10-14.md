@@ -200,6 +200,20 @@ are unchanged.
     no model/default selection. Normal R165 unchanged.
     [GPU record](validation/qwen-iq2-halfwave-2026-10-21.json).
     Wider P02 grouped-vector repeated-expert sharing remains separate/open.
+  - [x] R179 HC terminal-stage ownership diagnostic prepared locally:
+   81->79dynamic barriers at the selected K10240/BK256; original C17 gate,
+    two accumulation chains and F32/half rounding retained. Normal source
+    recompiles to identical parent bodies/ABI. No device numerical/timing claim.
+    [Build record](validation/qwen-hc-down-retire-build-2026-10-21.json).
+  - [ ] Establish a valid resource/dependency discriminator for the dominant
+    current-parent families before more microvariant GPU windows. Counter
+    availability/validity is unproven; static counts do not identify the limit.
+    [Direction audit](Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#direction-audit--october21).
+    R179 numerical/timing qualification remains pending behind that diagnosis.
+    R180 read-only actual-target metadata intake is complete;64explicitgfx1151
+    definitions,KiB FETCH_SIZE and SQC-based LDS metric spelling are recorded.
+    Actual counter capability/count validation is still open,no GPU work.
+    [Audit record](validation/qwen-resource-direction-audit-2026-10-21.json).
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

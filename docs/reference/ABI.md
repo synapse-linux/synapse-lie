@@ -4570,3 +4570,17 @@ Complete component latency regresses0.989%/1.310%; no model selector/default
 is admitted. The selected R165 product is unchanged. No shared ABI changed.
 [Build record](../development/validation/qwen-iq2-halfwave-build-2026-10-21.json).
 [GPU record](../development/validation/qwen-iq2-halfwave-2026-10-21.json).
+
+## HC-down final-stage retirement diagnostic (R179, October21)
+
+`lie_hip_qwen_hc_down_silu_half_retired` is an opt-in standalone diagnostic entry
+under `LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC=1`. It uses the existing C17
+`lie_qwen_hc_down_chain_bindings` and `lie_qwen_hc_down_chain_plan_make` without
+changing their shape/span/alias/grid or successful-enqueue/lifetime contract.
+There is no allocation,new stream,wait or normal model selector. The same
+selected640WMMA K16terms,SiLU F32 publication and half narrowing are retained;
+only terminal shared-stage reuse barriers are bypassed. Local source/CPU/static
+checks are not device numerical or latency qualification. Normal parent machine
+code and complete ABI remain identical. No public layout/state/cache/metrics
+change or automatic promotion.
+[Build record](../development/validation/qwen-hc-down-retire-build-2026-10-21.json).

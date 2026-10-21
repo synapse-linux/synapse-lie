@@ -55,6 +55,11 @@ set(LIE_QWEN_WAVE64_NUMERICAL_SOURCES kernels/hip/qwen_flash/q8_wave64.hip kerne
 
 set(LIE_QWEN_VENDOR_SOURCES kernels/hip/qwen_flash/matrix_runtime.cpp kernels/hip/gpu_scratch.cpp kernels/hip/gpu_graphs.cpp kernels/hip/gpu_resources.cpp kernels/hip/gpu_transfers.cpp kernels/hip/qwen_flash/vision_input.cpp kernels/hip/qwen_flash/vision_matrix.cpp)
 
+# Qualification-only instance; never part of the normal numerical source list.
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  kernels/hip/qwen_flash/hc_down_retire.hip
+  third_party/gufo/qwen-hc-down-retire.json)
+
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q8_planar.c)
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q8_planar_owner.c)
 list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q8_planar_owner.h)

@@ -44,7 +44,14 @@ static void record(gzFile f,unsigned id,unsigned n,unsigned kind,unsigned ref,
 }
 static bool equal(const std::vector<float>&a,const std::vector<float>&b){return a.size()==b.size()&&!std::memcmp(a.data(),b.data(),a.size()*4);}
 int main(int argc,char**argv){
- if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-silu-half\",\"performance_assessed\":false}");return 0;}
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){
+#if defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-final-stage-retirement\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
+#else
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-silu-half\",\"performance_assessed\":false}");
+#endif
+  return 0;
+ }
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
  int fd=open(argv[2],O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)return 2;
  gzFile archive=gzdopen(fd,"wb1");if(!archive){close(fd);return 2;}
@@ -69,6 +76,12 @@ int main(int argc,char**argv){
      size_t(n)*K*2,size_t(n)*M*4,size_t(n)*M*2,n,M,K,4};
   };
   auto run=[&](const uint16_t*ww,const uint16_t*xx,float*yy,uint16_t*hh,unsigned n,bool fused){
+#if defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
+   auto b=binding(ww,xx,yy,hh,n);
+   require(fused ? lie_hip_qwen_hc_down_silu_half_retired(&b,own.stream)
+                 : lie_hip_qwen_hc_down_silu_half(&b,own.stream),
+           "HC down final-stage comparison refused");
+#else
    if(fused){auto b=binding(ww,xx,yy,hh,n);require(lie_hip_qwen_hc_down_silu_half(&b,own.stream),"Fused chain refused");}
    else{
     require(lie_hip_qwen_hc_down_bk256_f16(ww,xx,yy,n,M,K,own.stream),"Parent down refused");
@@ -76,6 +89,7 @@ int main(int argc,char**argv){
     require(lie_hip_qwen_narrow(yy,hh,1,size_t(n)*M,own.stream),"Parent narrow refused");
     check(hipGetLastError());
    }
+#endif
   };
   auto poison=[&]{put(a,blank);put(b,blank);put(ah,blank_half);put(bh,blank_half);};
   auto launch=[&](unsigned n){run(w+G,x+G,a+G,ah+G,n,false);run(w+G,x+G,b+G,bh+G,n,true);};
@@ -99,18 +113,31 @@ int main(int argc,char**argv){
   for(unsigned pattern=1;pattern<=3;++pattern){prepare(96,pattern,salt++);poison();launch(96);check(hipStreamSynchronize(own.stream));verify(96,false);}
   prepare(2048,0,salt++);hipGraph_t g=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));launch(2048);
   check(hipStreamEndCapture(own.stream,&g));own.graphs.push_back(g);
-  size_t nodes_count=0;check(hipGraphGetNodes(g,nullptr,&nodes_count));require(nodes_count==4,"Complete chain must have3parent and1candidate kernels");
+  size_t nodes_count=0;check(hipGraphGetNodes(g,nullptr,&nodes_count));
+#if defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
+  constexpr unsigned parent_kernels=1;
+#else
+  constexpr unsigned parent_kernels=3;
+#endif
+  require(nodes_count==parent_kernels+1,"Wrong complete comparison graph");
   std::vector<hipGraphNode_t> nodes(nodes_count);check(hipGraphGetNodes(g,nodes.data(),&nodes_count));
   unsigned projections=0,elementwise=0;void* functions[2]{};
   for(auto node:nodes){hipGraphNodeType type{};check(hipGraphNodeGetType(node,&type));require(type==hipGraphNodeTypeKernel,"Nonkernel node");hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(node,&p));require(p.blockDim.x==256&&p.blockDim.y==1&&p.blockDim.z==1,"Wrong block");if(p.gridDim.x==5&&p.gridDim.y==64&&p.gridDim.z==1){require(projections<2,"Extra projection");functions[projections++]=p.func;}else{require(p.gridDim.x==2560&&p.gridDim.y==1&&p.gridDim.z==1,"Wrong elementwise grid");++elementwise;}}
-  require(projections==2&&elementwise==2&&functions[0]!=functions[1],"Wrong chain entries");
-  std::puts("{\"dispatch_graph\":true,\"parent_kernels\":3,\"candidate_kernels\":1,\"distinct_projection_functions\":2}");
+  require(projections==2&&elementwise==parent_kernels-1&&functions[0]!=functions[1],"Wrong chain entries");
+  std::printf("{\"dispatch_graph\":true,\"parent_kernels\":%u,\"candidate_kernels\":1,\"distinct_projection_functions\":2}\n",parent_kernels);
   hipGraphExec_t e=nullptr;check(hipGraphInstantiate(&e,g,nullptr,nullptr,0));own.execs.push_back(e);
   for(unsigned replay=0;replay<3;++replay){
    uint32_t seed=0x784dc3u+replay;for(auto&v:hx){auto q=rng(seed);v=uint16_t((q&0x8000)|((8+q%6)<<10)|(q&1023));}put(x,hx);
    poison();check(hipGraphLaunch(e,own.stream));check(hipStreamSynchronize(own.stream));verify(2048,true);++graphs;
   }
-  auto refuse=[&](lie_qwen_hc_down_chain_bindings v){require(!lie_hip_qwen_hc_down_silu_half(&v,own.stream),"Invalid chain binding admitted");++refusals;};
+  auto refuse=[&](lie_qwen_hc_down_chain_bindings v){
+#if defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
+   require(!lie_hip_qwen_hc_down_silu_half_retired(&v,own.stream),"Invalid retired chain binding admitted");
+#else
+   require(!lie_hip_qwen_hc_down_silu_half(&v,own.stream),"Invalid chain binding admitted");
+#endif
+   ++refusals;
+  };
   poison();const auto valid=binding(w+G,x+G,b+G,bh+G,2048);
   auto v=valid;v.weights=nullptr;refuse(v);v=valid;v.input=nullptr;refuse(v);v=valid;v.activated=nullptr;refuse(v);v=valid;v.half=nullptr;refuse(v);
   v=valid;v.weight_bytes--;refuse(v);v=valid;v.input_bytes--;refuse(v);v=valid;v.activated_bytes--;refuse(v);v=valid;v.half_bytes--;refuse(v);

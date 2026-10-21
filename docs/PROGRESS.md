@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — direction audit and local HC terminal-stage diagnostic
+
+The [direction audit](development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#direction-audit--october21)
+keeps the dominant-family resource cause explicitly unverified. R176 classifies
+all current-parent kernel time,but does not establish achieved DRAM traffic,
+stall cause or occupancy. More speculative microvariants are not a substitute.
+Current-composition256K,C1–C8,task-quality and readiness-tail work remains open.
+
+R179 prepares only a local HC-down final-stage retirement instance. It retains
+all39actual shared-buffer reuse boundaries and removes the two barriers after
+the final read-only stage:81->79dynamic barriers. The same C17 spans/grid,
+two K16 F32 chains,SiLU/half rounding and tails are preserved. Normal-source
+recompilation and linked fixture retain both selected parent bodies/ABI exactly.
+Two host normal/sanitizer tests and27reviewer negative controls pass; peak
+CPU94.625C. Static instructions674->690,resources unchanged. No GPU execution,
+latency gain,model/default selection or following plan is claimed. Retain this
+small candidate behind resource diagnosis before another GPU window.
+[Record](development/validation/qwen-hc-down-retire-build-2026-10-21.json).
+
+R180 reads actual .157 installed counter definitions only:64explicitgfx1151
+metric names,80genericgfx11; runtime collection remains unverified. FETCH_SIZE
+usesKiB; the actual LDS ratio usesSQC_LDS_BANK_CONFLICT/SQC_LDS_IDX_ACTIVE.
+Older SQ_LDS_BANK_CONFLICT is not an admitted target definition. This avoids
+guessing counter names/units; it identifies no resource cause or bandwidth
+ceiling. No GPU workload,stage or model access occurred.
+[Audit](development/validation/qwen-resource-direction-audit-2026-10-21.json).
+
 
 ## October21 — IQ2 half-wave GPU gate complete; slower component stays disabled
 

@@ -65,6 +65,11 @@ passes device full-array, independent FP64, graph and refusal checks. Complete
 component latency rises0.989%/1.310% on uniform/skew routing, with0/6 favorable
 pairs in each. It remains diagnostic-only, with no model selector or promotion.
 
+The [optimization direction audit](docs/development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#direction-audit--october21)
+distinguishes complete stage attribution from the still-unverified resource
+bottleneck. Larger fixed-path mechanisms and current-composition long-context,
+concurrency and task-quality qualification remain open.
+
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.
 The [normal shared-core integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PRODUCT.md)

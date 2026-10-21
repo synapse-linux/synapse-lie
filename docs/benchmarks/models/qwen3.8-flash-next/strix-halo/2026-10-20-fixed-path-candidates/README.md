@@ -11,6 +11,11 @@ independent FP64, graph and refusal checks, exact local replay and external
 closure. Complete uniform/skew component latency regresses0.989%/1.310%,
 0/6favorable pairs each; candidate remains diagnostic-only. Normal R165 unchanged.
 
+[HC terminal-stage retirement](HC-DOWN-RETIRE.md) is locally built and statically
+bound to the selected fused control,with normal/sanitizer ownership checks.
+It has no GPU numerical/timing result and no model selector. Dominant-family
+resource diagnosis takes priority over scheduling this small experiment.
+
 [Local Q8 panel8 experiment](SSM-PANEL8.md): exact numerical/packing checks,
 but2.205% slower complete SSM operator. Native default unchanged; no model
 mirror or throughput claim. All samples and independent release are retained.

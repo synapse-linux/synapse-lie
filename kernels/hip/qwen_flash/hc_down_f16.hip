@@ -71,6 +71,7 @@ __global__ void __launch_bounds__(256,1) HcDownSiluHalfKernel(
 }  // namespace
 
 }
+#if !defined(LIE_QWEN_HC_DOWN_TEMPLATE_ONLY)
 extern "C" bool lie_hip_qwen_hc_down_bk256_f16(const void* w, const void* input, float* out,
                         std::size_t batch, std::size_t m, std::size_t k,
                         void* queue) {
@@ -106,7 +107,6 @@ extern "C" bool lie_hip_qwen_hc_down_half_stage_f16(const void* w,
   return hipGetLastError()==hipSuccess;
 }
 #endif
-
 #if (defined(LIE_QWEN_HC_DOWN_CHAIN_ENABLED) && LIE_QWEN_HC_DOWN_CHAIN_ENABLED) || \
     (defined(LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC)
 extern "C" bool lie_hip_qwen_hc_down_silu_half(
@@ -121,3 +121,4 @@ extern "C" bool lie_hip_qwen_hc_down_silu_half(
   return hipGetLastError()==hipSuccess;
 }
 #endif
+#endif  // !LIE_QWEN_HC_DOWN_TEMPLATE_ONLY

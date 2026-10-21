@@ -31,13 +31,18 @@ def half_exact(a,b,h,hb,n,round_check=True):
    f=struct.unpack_from('<f',a,i*4)[0]
    assert h[i*2:i*2+2]==struct.pack('<e',f),'Half narrowing differs from independently rounded F32'
 
-def log_check(logs):
+def zero_pair(a,h,n):
+ assert all(v[0]&0x7fffffff==0 for v in struct.iter_unpack('<I',a[G*4:(G+n*M)*4])),'Nonzero zero-input F32 output'
+ assert all(v[0]&0x7fff==0 for v in struct.iter_unpack('<H',h[G*2:(G+n*M)*2])),'Nonzero zero-input half output'
+
+def log_check(logs,parent_kernels=3):
  assert logs[-1]==dict(complete=True,cases=15,records=60,graph_replays=3,refusals=18,timed_complete_arrays=168,closed=True,archive_closed=True,performance_assessed=True)
  rows=[96,97,127,128,1023,1024,2047,2048,2049,96,96,96,2048,2048,2048]
  cases=[v for v in logs if 'case' in v]
  assert len(cases)==15
  for i,v in enumerate(cases):assert v==dict(case=i,rows=rows[i],graph=i>=12,exact_bits=True,guards=True,inputs_unchanged=True)
- assert [v for v in logs if 'dispatch_graph' in v]==[dict(dispatch_graph=True,parent_kernels=3,candidate_kernels=1,distinct_projection_functions=2)]
+ assert parent_kernels in (1,3)
+ assert [v for v in logs if 'dispatch_graph' in v]==[dict(dispatch_graph=True,parent_kernels=parent_kernels,candidate_kernels=1,distinct_projection_functions=2)]
  times=[v for v in logs if 'timing_round' in v];assert len(times)==14
  for i,v in enumerate(times):
   assert v['timing_round']==i and v['warmup']==(i<2) and v['first']==i%2 and v['calls']==48
@@ -45,12 +50,13 @@ def log_check(logs):
  assert len(logs)==31
  return rows,times
 
-def check(root,expected_sha):
+def check(root,expected_sha,*,schema='synapse-lie.hc-down-chain-component.v1',parent_kernels=3):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- p=json.loads(raw);assert p['schema']=='synapse-lie.hc-down-chain-component.v1' and p['cases']==['fixture'] and p['performance_assessed'] and p['array_encoding']=='hc-chain-typed-v1'
+ assert (schema,parent_kernels) in [('synapse-lie.hc-down-chain-component.v1',3),('synapse-lie.hc-down-retire-component.v1',1)]
+ p=json.loads(raw);assert p['schema']==schema and p['cases']==['fixture'] and p['performance_assessed'] and p['array_encoding']=='hc-chain-typed-v1'
  assert json.loads((root/'fixture-exit.json').read_text())['actual_exit_code']==0
  logs=[json.loads(v) for v in (root/'fixture.jsonl').read_text().splitlines()]
- case_rows,rows=log_check(logs)
+ case_rows,rows=log_check(logs,parent_kernels)
  refs={};normal=0;timed=0;rejections=0;fp64=0;maxerror=0;compared=0
  def take(f,n):
   v=f.read(n);assert len(v)==n,'Short archive';return v
@@ -66,6 +72,9 @@ def check(root,expected_sha):
     assert nw==M*K+2*G and nx==n*K+2*G
     w=take(f,nw*2);x=take(f,nx*2)
    a=take(f,count*4);b=take(f,count*4);h=take(f,count*2);hb=take(f,count*2);exact(a,b,n);half_exact(a,b,h,hb,n,kind!=2);compared+=len(a)+len(h)
+   if parent_kernels==1 and ident==10:
+    assert kind==0 and n==96 and w==bytes(len(w)) and x==bytes(len(x)),'Wrong zero-input case'
+    zero_pair(a,h,n)
    if kind==2:
     assert(a,h)==refs[ref],'Timed output differs from encoded-operand reference';timed+=4
    else:

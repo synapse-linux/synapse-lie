@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "ggml/GSQHalo HC-down matrix structure retained in the existing LIE port",
+  "upstream_pin": "5fc881b114c1ea130f5df6a30a98be2f8d397de6",
+  "reference": "ggml/src/ggml-cuda/mmb.cu::mmb_hcd_kernel and fragment loaders",
+  "derived_from": [
+    "kernels/hip/qwen_flash/hc_down_f16.hip",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc"
+  ],
+  "candidate": "kernels/hip/qwen_flash/hc_down_retire.hip::HcDownSiluHalfRetiredKernel",
+  "adaptation": "Exit the K-stage loop after the final WMMA consumers, before the two shared-stage reuse barriers. Original F16 weights/inputs, two ordered F32 K16 chains, final F32 sum/SiLU rounding anchors and F16 narrowing are retained. No next shared producer or LDS-reading epilogue exists after this exit.",
+  "compiled_gate": "LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC=1; standalone gfx1151 qualifier only",
+  "C17_owner": "Unchanged lie_qwen_hc_down_chain_plan_make binding/grid/span/alias validator",
+  "normal_product_unchanged": true,
+  "model_selector": false,
+  "default_enabled": false,
+  "GPU_executed": false,
+  "device_numerical_qualified": false,
+  "performance_assessed": false,
+  "qualification": "docs/development/validation/qwen-hc-down-retire-build-2026-10-21.json",
+  "license_notice": "Original full ggml MIT notice remains in the included hc_down_f16.hip source"
+}

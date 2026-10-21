@@ -1,0 +1,547 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "date": "2026-10-21",
+  "passed": true,
+  "scope": "R179 CPU ownership, host/sanitizer, independent reviewer and linked static qualification only; no GPU execution",
+  "source_parent_commit": "260d0e4bc061d9e7d6cec0bcc84c84b30b22fe39",
+  "hypothesis": "Retire the final one-buffer HC shared stage without two barriers protecting a nonexistent next producer. No accumulation, SiLU, rounding, weight, geometry or epilogue-reader change.",
+  "axis": "Terminal shared-stage ownership, not projection/writeback fusion or a different pipeline depth",
+  "current_parent_profile": {
+    "record": "qwen-q2-live-act-model-2026-10-21.json",
+    "control_prefill_physical_tokens": 2048,
+    "chunk": 2048,
+    "TG": 1,
+    "HC_down_ms": 82.61942,
+    "HC_down_calls": 96,
+    "HC_family_ms": 290.924102,
+    "HC_family_share_pct": 23.47895675995204,
+    "profile_only": true,
+    "predicted_gain": null
+  },
+  "build": {
+    "passed": true,
+    "GPU_used": false,
+    "default_enabled": false,
+    "model_selector": false,
+    "fixture": "build/hc-down-retire-r179/cmake/lie-hc-down-retire-qualify",
+    "fixture_sha256": "2bcba448a4c18c45142abbb56f6140df912e747e9e258cb1e656aa8d4d8b7284",
+    "candidate_object": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-retire-r179/cmake/CMakeFiles/lie-hc-down-retire-kernel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_down_retire.hip.o",
+    "candidate_object_sha256": "0d557178c7767d4c2f41e174fa669f0f6db330bdba9172ae064a998e352dfc0a",
+    "selected_parent_object": "build/hc-down-retire-r179/selected-hc-down.hip.o",
+    "selected_parent_object_sha256": "8dcbd277d1d67f201d4511f798815957d53dc116aa69968b9dc0f18b717203ce",
+    "source_sha256": {
+      "include/lie/hip_qwen_matrix.h": "f5291dd6b7868f63907412e999f58373b4c907f3a33da60912c5f7f21da8ae40",
+      "kernels/hip/qwen_flash/hc_down_f16.hip": "606103c241ce2eb5096757885a266ed339d284d1f9a3fada120f699876ded77e",
+      "kernels/hip/qwen_flash/hc_down_f16_body.inc": "87928ce92c302ca03269ba4cba4c34c7e58021bd104b8f5cccd82562b58ba0bb",
+      "kernels/hip/qwen_flash/hc_down_retire.hip": "e28ae582fce129578ed673afb50800ae2863afdbe585e264caa0f10a3713e600",
+      "tools/qualification/hc_down_retire/CMakeLists.txt": "5e620210564b446b061e3e521d73d607a3a0ee43592ad266e4850f9157bfd9a1",
+      "tools/qualification/hc-down-chain-gpu.cpp": "6c2f419694eef8394cc08e55a8d249814747379ac4d51055a922015cb565becd",
+      "tools/qualification/review-hc-down-chain.py": "def329a0af98a66c4fc72f34bd816858692cbf9a19e43f1134e4f5756ae9384a",
+      "tools/qualification/prove-hc-down-retire.py": "a0557848dacc9002f9b9bed0c78fc14edebaaf251360ef434f237f45a98f6db3",
+      "tools/qualification/test-hc-down-review.py": "2685b7be04b4ce969b1cdb995e1eb6cad5769fb53d9b10a3ac4d85b19792d9d4",
+      "tests/test_qwen_hc.c": "c94a90de1b525f5305d8403b46c6429b72e48aecf7006b7d55ae9a74659be22f",
+      "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037",
+      "src/models/qwen_hc_state.c": "a01839724e8eb2b46844983748a1ee6834796021a5bd18219aeb6737f757681a",
+      "src/models/qwen_token_ops.c": "3ce8c3574b2385c0a9d75adcbe73c80e33f7a54d680b48915d3e309d512b880e",
+      "cmake/qwen-matrix.cmake": "c96a45e871c10bfa11b432bda6f903b789e5f901f4206392963982c5ec49e5f1",
+      "third_party/gufo/qwen-hc-down-retire.json": "7d6756833272e68104da4580ff3d027bd253c1fbf9750baf4e5c8d6a3a33cf1d"
+    },
+    "CPU_normal_sanitized_tests": 2,
+    "numerical_GPU_qualified": false
+  },
+  "ownership_proof": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "device_numerical_qualified": false,
+    "performance_assessed": false,
+    "geometry": {
+      "BM": 64,
+      "BN": 32,
+      "BK": 256,
+      "K": 10240,
+      "threads": 256,
+      "LDS_buffers": 1
+    },
+    "epochs": 40,
+    "all_A_and_B_shared_chunks_covered": true,
+    "shared_consumer_chunks_per_epoch": 16384,
+    "identical_ordered_K16_accumulations": 640,
+    "dynamic_barriers_native": 81,
+    "dynamic_barriers_candidate": 79,
+    "required_retire_and_publish_negative_schedules_detected": 2,
+    "unique_output_elements_per_tile": 2048,
+    "tail_checks": [
+      {
+        "rows": 96,
+        "last_tile_stores": 2048
+      },
+      {
+        "rows": 97,
+        "last_tile_stores": 64
+      },
+      {
+        "rows": 127,
+        "last_tile_stores": 1984
+      },
+      {
+        "rows": 128,
+        "last_tile_stores": 2048
+      },
+      {
+        "rows": 1023,
+        "last_tile_stores": 1984
+      },
+      {
+        "rows": 1024,
+        "last_tile_stores": 2048
+      },
+      {
+        "rows": 2047,
+        "last_tile_stores": 1984
+      },
+      {
+        "rows": 2048,
+        "last_tile_stores": 2048
+      },
+      {
+        "rows": 2049,
+        "last_tile_stores": 64
+      },
+      {
+        "rows": 8192,
+        "last_tile_stores": 2048
+      }
+    ],
+    "final_epilogue_uses_only_registers_and_global_stores": true
+  },
+  "static_audit": {
+    "passed": true,
+    "GPU_used": false,
+    "normal_existing_bodies_and_ABI_identical": true,
+    "selected_parent_functions_identical": 2,
+    "fixture_includes_exact_candidate_body_and_ABI": true,
+    "fixture_sha256": "2bcba448a4c18c45142abbb56f6140df912e747e9e258cb1e656aa8d4d8b7284",
+    "candidate_object": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-retire-r179/cmake/CMakeFiles/lie-hc-down-retire-kernel.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/hc_down_retire.hip.o",
+    "arms": {
+      "parent": {
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+        "name": "void lie::qwen_hip::hc_down::(anonymous namespace)::HcDownSiluHalfKernel<64, 32, 16, 16, 256, 1>(unsigned short const*, unsigned short const*, float*, int, int, int, int, int, __half*, float)",
+        "body_sha256": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106",
+        "metadata": {
+          ".args": [
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "write_only",
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 24,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 28,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 32,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 36,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 40,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".actual_access": "write_only",
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 56,
+              ".size": 4,
+              ".value_kind": "by_value"
+            }
+          ],
+          ".group_segment_fixed_size": 50688,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 60,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 256,
+          ".name": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 26,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 138,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "instructions": {
+          "s_clause": 7,
+          "s_load_b128": 2,
+          "v_or_b32_e32": 27,
+          "v_lshrrev_b32_e32": 9,
+          "s_lshl_b32": 3,
+          "v_lshlrev_b32_e32": 15,
+          "s_load_b32": 2,
+          "v_and_b32_e32": 2,
+          "s_delay_alu": 86,
+          "s_waitcnt": 18,
+          "s_add_i32": 5,
+          "v_min_i32_e32": 12,
+          "v_mad_i64_i32": 20,
+          "v_lshlrev_b64": 28,
+          "v_add_co_u32": 52,
+          "v_add_co_ci_u32_e64": 52,
+          "global_load_b128": 24,
+          "v_mad_u32_u24": 8,
+          "v_cmp_gt_u32_e32": 1,
+          "v_cndmask_b32_e32": 2,
+          "v_cmp_lt_i32_e64": 6,
+          "ds_store_b128": 25,
+          "s_and_saveexec_b32": 25,
+          "s_cbranch_execz": 20,
+          "s_or_b32": 24,
+          "v_cmp_gt_u32_e64": 2,
+          "v_cndmask_b32_e64": 4,
+          "s_cmpk_gt_i32": 1,
+          "s_barrier": 3,
+          "buffer_gl0_inv": 3,
+          "s_cbranch_scc1": 4,
+          "s_mov_b32": 6,
+          "s_branch": 4,
+          "s_load_b64": 2,
+          "v_and_or_b32": 2,
+          "v_dual_mov_b32": 13,
+          "s_and_not1_b32": 2,
+          "s_cbranch_vccnz": 2,
+          "s_ashr_i32": 2,
+          "s_lshr_b32": 1,
+          "v_mul_u32_u24_e32": 1,
+          "v_mov_b32_e32": 10,
+          "v_lshl_add_u32": 3,
+          "s_cmp_eq_u32": 1,
+          "s_cmp_lt_i32": 1,
+          "s_cselect_b32": 1,
+          "s_cmp_ge_i32": 1,
+          "s_lshl_b64": 1,
+          "s_nop": 9,
+          "ds_load_b128": 8,
+          "v_add_nc_u32_e32": 3,
+          "s_cmpk_lt_u32": 1,
+          "v_wmma_f32_16x16x16_f16": 2,
+          "s_cbranch_execnz": 5,
+          "v_cmp_gt_i32_e32": 1,
+          "v_ashrrev_i32_e32": 1,
+          "v_cmp_gt_i32_e64": 8,
+          "s_mul_f32": 1,
+          "s_and_b32": 8,
+          "v_add_f32_e32": 16,
+          "v_mul_f32_e32": 24,
+          "v_exp_f32_e32": 8,
+          "v_rcp_f32_e32": 8,
+          "v_cvt_f16_f32_e32": 8,
+          "global_store_b32": 8,
+          "global_store_b16": 8,
+          "s_sendmsg": 1,
+          "s_endpgm": 1
+        },
+        "instruction_count": 674,
+        "object_sha256": "8dcbd277d1d67f201d4511f798815957d53dc116aa69968b9dc0f18b717203ce",
+        "GPU_functions_in_object": 2
+      },
+      "candidate": {
+        "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_127HcDownSiluHalfRetiredKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+        "name": "void lie::qwen_hip::hc_down::(anonymous namespace)::HcDownSiluHalfRetiredKernel<64, 32, 16, 16, 256, 1>(unsigned short const*, unsigned short const*, float*, int, int, int, int, int, __half*, float)",
+        "body_sha256": "4a308db1562fd4ff3d2df637b2e5b701ab0905d7593acd1477e8eee974e0e449",
+        "metadata": {
+          ".args": [
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 0,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "read_only",
+              ".address_space": "global",
+              ".offset": 8,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".actual_access": "write_only",
+              ".address_space": "global",
+              ".offset": 16,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 24,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 28,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 32,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 36,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".offset": 40,
+              ".size": 4,
+              ".value_kind": "by_value"
+            },
+            {
+              ".actual_access": "write_only",
+              ".address_space": "global",
+              ".offset": 48,
+              ".size": 8,
+              ".value_kind": "global_buffer"
+            },
+            {
+              ".offset": 56,
+              ".size": 4,
+              ".value_kind": "by_value"
+            }
+          ],
+          ".group_segment_fixed_size": 50688,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 60,
+          ".language": "OpenCL C",
+          ".language_version": [
+            2,
+            0
+          ],
+          ".max_flat_workgroup_size": 256,
+          ".name": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_127HcDownSiluHalfRetiredKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 26,
+          ".sgpr_spill_count": 0,
+          ".symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_127HcDownSiluHalfRetiredKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff.kd",
+          ".uniform_work_group_size": 1,
+          ".uses_dynamic_stack": false,
+          ".vgpr_count": 138,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 1
+        },
+        "instructions": {
+          "s_clause": 7,
+          "s_load_b128": 2,
+          "v_or_b32_e32": 27,
+          "v_lshrrev_b32_e32": 9,
+          "s_lshl_b32": 3,
+          "v_lshlrev_b32_e32": 15,
+          "s_load_b32": 2,
+          "v_and_b32_e32": 2,
+          "s_delay_alu": 86,
+          "s_waitcnt": 33,
+          "s_add_i32": 7,
+          "v_min_i32_e32": 12,
+          "v_mad_i64_i32": 20,
+          "v_lshlrev_b64": 28,
+          "v_add_co_u32": 52,
+          "v_add_co_ci_u32_e64": 52,
+          "global_load_b128": 24,
+          "v_mad_u32_u24": 8,
+          "v_cmp_gt_u32_e32": 1,
+          "v_cndmask_b32_e32": 2,
+          "v_cmp_lt_i32_e64": 6,
+          "ds_store_b128": 25,
+          "s_and_saveexec_b32": 25,
+          "s_cbranch_execz": 18,
+          "s_or_b32": 24,
+          "v_cmp_gt_u32_e64": 2,
+          "v_cndmask_b32_e64": 4,
+          "s_cmpk_gt_i32": 1,
+          "s_barrier": 3,
+          "buffer_gl0_inv": 3,
+          "s_cbranch_scc1": 4,
+          "s_mov_b32": 9,
+          "s_branch": 3,
+          "s_load_b64": 2,
+          "v_and_or_b32": 2,
+          "v_dual_mov_b32": 13,
+          "s_and_not1_b32": 1,
+          "s_cbranch_vccnz": 2,
+          "s_ashr_i32": 2,
+          "s_lshr_b32": 1,
+          "v_mul_u32_u24_e32": 1,
+          "v_mov_b32_e32": 10,
+          "v_lshl_add_u32": 3,
+          "s_cmp_ge_i32": 2,
+          "s_lshl_b64": 1,
+          "s_nop": 7,
+          "ds_load_b128": 8,
+          "v_add_nc_u32_e32": 3,
+          "s_cmpk_lt_u32": 1,
+          "v_wmma_f32_16x16x16_f16": 2,
+          "s_cmp_eq_u32": 1,
+          "s_cbranch_execnz": 6,
+          "s_and_b32": 9,
+          "s_cbranch_scc0": 1,
+          "v_cmp_gt_i32_e32": 1,
+          "v_ashrrev_i32_e32": 1,
+          "v_cmp_gt_i32_e64": 8,
+          "s_mul_f32": 1,
+          "v_add_f32_e32": 16,
+          "v_mul_f32_e32": 24,
+          "v_exp_f32_e32": 8,
+          "v_rcp_f32_e32": 8,
+          "v_cvt_f16_f32_e32": 8,
+          "global_store_b32": 8,
+          "global_store_b16": 8,
+          "s_sendmsg": 1,
+          "s_endpgm": 1
+        },
+        "instruction_count": 690,
+        "object_sha256": "0d557178c7767d4c2f41e174fa669f0f6db330bdba9172ae064a998e352dfc0a",
+        "GPU_functions_in_object": 1
+      }
+    },
+    "static_resources_not_occupancy_or_performance": true,
+    "device_numerical_qualified": false,
+    "model_selector": false,
+    "default_enabled": false
+  },
+  "reviewer_fixture": {
+    "passed": true,
+    "GPU_used": false,
+    "synthetic_CPU_only": true,
+    "positive_parent_kernel_counts": [
+      1,
+      3
+    ],
+    "negative_controls_rejected": [
+      "parent1/log15/parent_kernels",
+      "parent1/log15/candidate_kernels",
+      "parent1/log15/distinct_projection_functions",
+      "parent1/log16/fused_ms",
+      "parent1/log16/calls",
+      "parent1/log16/first",
+      "parent1/log12/graph",
+      "parent1/log30/timed_complete_arrays",
+      "parent1/log30/closed",
+      "parent3/log15/parent_kernels",
+      "parent3/log15/candidate_kernels",
+      "parent3/log15/distinct_projection_functions",
+      "parent3/log16/fused_ms",
+      "parent3/log16/calls",
+      "parent3/log16/first",
+      "parent3/log12/graph",
+      "parent3/log30/timed_complete_arrays",
+      "parent3/log30/closed",
+      "one-bit F32 mismatch",
+      "one-bit half mismatch",
+      "same incorrect half rounding",
+      "nonzero zero-input F32",
+      "nonzero zero-input half",
+      "equal nonfinite F32/nan",
+      "equal nonfinite F32/inf",
+      "equal guard write",
+      "incorrect FP64 SiLU witness"
+    ]
+  },
+  "normal_sanitized_tests": {
+    "passed": true,
+    "count": 2,
+    "thermal": {
+      "argv": [
+        "env",
+        "HIP_VISIBLE_DEVICES=-1",
+        "ROCR_VISIBLE_DEVICES=-1",
+        "ctest",
+        "--test-dir",
+        "build/hc-down-retire-r179/cmake",
+        "--output-on-failure"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon6/temp1_input": 36.85,
+        "/sys/class/hwmon/hwmon6/temp2_input": 36.85,
+        "/sys/class/hwmon/hwmon7/temp1_input": 63.0,
+        "/sys/class/hwmon/hwmon8/temp1_input": 87.875
+      },
+      "elapsed_s": 1.0199167989194393
+    },
+    "LeakSanitizer_enabled": true
+  },
+  "preserved_local_failures": {
+    "first_link": "build-thermal/command.log: missing C17 token-ops dependency; exit1",
+    "retry_link": "build-retry-thermal/command.log: same missing dependency; exit1",
+    "sandbox_sanitizer": "host-tests-thermal/command.log: LeakSanitizer cannot initialize under ptrace; CTestexit8; identical tests pass untraced",
+    "earlier_nested_exit_static_instructions": 693
+  },
+  "local_CPU_peak_c": 94.625,
+  "GPU_executed": false,
+  "launch_verified": false,
+  "device_numerical_qualified": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "model_inference": false,
+  "default_enabled": false,
+  "model_selector": false,
+  "selected_product_unchanged": "R165 a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+  "MTP_optimization_paused": true,
+  "no_GPU_plan_frozen_or_admitted": true,
+  "next_required": "Prioritize current dominant-family resource/dependency diagnosis before more microvariant GPU windows. If this small candidate is later scheduled, require full F32/half/FP64/zero/tail/changed-input graph/refusal checks before timing, matched selected-fused control, all samples, independent local replay and owned closure/release. No model promotion from compilation.",
+  "overall_goal_complete": false,
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r179-hc-down-retire",
+  "evidence_sha256": {
+    "parent-object.json": "5c895c196724110258a0ab4cd7a75365147d6a6f17797857258042f1a1757519",
+    "build-receipt.json": "7bc398b1e08df53a7c727ac90a648259af6ccac19506b2dc900f3fb507c05b81",
+    "ownership-proof.json": "d9cf64ea9e36103c559c6e4b76d530540296966a8ce2783a0c6fba684155558a",
+    "isa-and-binding-final.json": "bd5bd9e09b0be20e38421bb4fa54725fabec4d9f9b4a4cc5b0ae6effa49ccf81",
+    "reviewer-fixture.json": "0050757b26f140b8bdad536e5ab3b576ddc5584c24a7fbdb9671974704c452d1",
+    "masked-build-info.json": "6137c083d9a74dfc539221714a31f1e3ad5b13f746366f53813226d8a7fbfa2e",
+    "recompile-normal-final-command.json": "dc6190b1a1c797c5f20d90955e4bd4dfed353c73db7eef97634d36739403e195",
+    "host-tests-untraced-thermal/result.json": "0c38fb68ec08333a0792d5be7dadac8081bede070618bf8023daa9486f0d8486"
+  }
+}
