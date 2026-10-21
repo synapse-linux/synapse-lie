@@ -419,6 +419,23 @@ are unchanged.
       C17/Python ID census covers64depths through128K and matches all32 measured
       unique-row counts. Historical RANDOM default/failure scope is audited;
       no removed enabled fix is demonstrated. [Record](validation/qwen-row-service-2026-10-21.json).
+    - [x] Deep CPU-only replay verifies all32 R209 call-occupancy partitions and
+      64 C17 address vectors: all32 reads are active for92.559%of summed service;
+      no device-queue/CPU-utilization inference. Serial cache simulation reveals
+      later-head retention bias and only0.242percentage points of cache-first
+      hit opportunity on this input. Real parallel/AR cache behavior remains
+      separate. Reused R207 prefill partitions close including the64K overlap;
+      all16proposal families remain open. [Audit](validation/qwen-row-readiness-deep-audit-2026-10-22.json).
+    - [x] R210 implements one bounded BF16/160 cache-first diagnostic after R209:
+      harvest existing hits before sorted misses; unchanged capacity/values and
+      shared bench/server caller. Six focused CPU checks and six sanitizer checks
+      pass, including collisions, full bits, fallback and cancellation/errors.
+      Full HIP module unchanged; production selection remains OFF.
+    - [ ] R210 full128K model qualification: two warmups, four PP2048/TG128 ABBA
+      walks and two separate TG1 observer walks are running under frozen plan
+      `a025ee36`. Complete output/performance review, hash/closure/external checks
+      and keep every depth/slow sample before a default decision.
+      [Current evidence](validation/qwen-row-cache-first-2026-10-22.json).
     - [ ] Resolve the exposed dependency/initialization variance before model
       default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
       PLE-narrowing boundary. R208 measures C17 completion/read/cache counters

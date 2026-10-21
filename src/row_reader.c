@@ -17,6 +17,9 @@
 #ifndef LIE_ROW_RANDOM_ACCESS
 #define LIE_ROW_RANDOM_ACCESS 0
 #endif
+#ifndef LIE_ROW_CACHE_FIRST_DIAGNOSTIC
+#define LIE_ROW_CACHE_FIRST_DIAGNOSTIC 0
+#endif
 
 _Static_assert(sizeof(off_t) >= 8, "64-bit file offsets are required");
 
@@ -60,6 +63,9 @@ struct lie_row_reader {
     unsigned started, joined;
     bool close_busy;
     bool closing, mutex_ready, wake_ready, done_ready;
+#if LIE_ROW_CACHE_FIRST_DIAGNOSTIC
+    bool cache_gather_first;
+#endif
     pthread_mutex_t mutex;
     pthread_cond_t wake, done;
     worker *workers;
@@ -382,6 +388,13 @@ lie_row_status lie_row_reader_create(const lie_row_reader_options *o, lie_row_re
     r->options = *o;
     r->fd = r->wake_fd = -1;
     r->cache_count = cache_count;
+#if LIE_ROW_CACHE_FIRST_DIAGNOSTIC
+    /* Private comparison, latched before publishing the reader. Qualification
+     * covers BF16/160 large gathers; other representations keep their path. */
+    const char *cache_first = getenv("LIE_DIAG_ROW_CACHE_FIRST");
+    r->cache_gather_first = cache_count && o->encoding == LIE_WEIGHT_ENCODING_BF16 &&
+        o->elements == 160 && cache_first && !strcmp(cache_first, "1");
+#endif
     r->scratch_bytes = scratch;
     r->base_owned_bytes = bytes;
     r->info = (lie_row_reader_info){.readers = readers,
@@ -537,9 +550,17 @@ lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, si
         r->info.peak_output_bytes = r->info.output_bytes;
     ++r->info.submitted;
     ++r->info.active;
-    if (q->job_count >= LARGE_GATHER)
-        qsort(jobs, q->job_count, sizeof(*jobs), compare_jobs);
-    else {
+    bool large_gather = q->job_count >= LARGE_GATHER;
+    bool harvest = !large_gather;
+#if LIE_ROW_CACHE_FIRST_DIAGNOSTIC
+    harvest |= r->cache_gather_first;
+#endif
+    if (harvest) {
+        /* Capture existing hits before this request publishes any sorted
+         * misses to workers. Values go straight into the already borrowed
+         * output; duplicates still use the original output index at finish.
+         * A busy cache slot remains a miss, so concurrent issued reads never
+         * block admission. No extra cache/storage reservation is required. */
         size_t left = 0;
         for (size_t i = 0; i < q->job_count; ++i) {
             if (cached(r, jobs[i].row, out + (size_t)jobs[i].output * r->options.elements))
@@ -549,6 +570,8 @@ lie_row_status lie_row_reader_submit(lie_row_reader *r, const uint32_t *rows, si
         }
         q->job_count = left;
     }
+    if (large_gather)
+        qsort(jobs, q->job_count, sizeof(*jobs), compare_jobs);
     q->pending = q->job_count;
     q->submitted_ns = monotonic_ns();
     *ticket = (lie_row_ticket){r->instance, q->generation, slot};

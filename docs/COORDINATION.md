@@ -9843,3 +9843,31 @@ read tensor payload,alter the model/filesystem/cache policy or start GPU work.
 Five FIEMAP windows confirm sampled encoded PLE extents; exact C17/Python
 planning covers64depths through128K. These records do not edit frozen traces,
 review or closure. The current-read diagnostic is not a performance admission.
+
+## 2026-10-22 — R210 bounded row-cache-first comparison through128K
+
+Frozen `lie-q2-row-cache-first-128k-20261022-r210`, plan SHA256
+`a025ee369c08dc867b4a37a9ce431bb3b53b7d7d65c893516626833398015bf1`.
+R209 strong `684121cdd47f6c0cb267cd8e59a8a44a72d8818a1593c89c0f80b94057b71934`
+and release `d83c2d2454a4f28ed44431f1021d521a7ed4ad20c79dc921a4e96ab18262f412`
+are verified against the fresh remote registry, boot, model stat and empty KFD.
+Two masked build-info checks precede eight sequential original-Qwen walks:
+two predeclared full-process warmups, four measured ABBA walks with
+PP2048/chunk2048/TG128 at all64 depths2K..128K, then two separately instrumented
+TG1 observer walks. Same corpus, C1 AR/noMTP, ctx262273/YARN2,
+RAM0/liveOFF/SSD0 and unchanged exact-prefix snapshot benchmark contract.
+
+The sole candidate is private C17 BF16/160 large-gather cache-hit harvesting
+before sorted misses; cache capacity, encoded values and full HIP module stay
+identical. Both ordinary clients bind the same reader; production selection
+stays OFF. Twelve normal/sanitizer CPU checks, full64-depth retained-native
+review replay, eight command contracts and frozen stage/negative controls pass.
+The initial local checker argument-count assertion and its pre-freeze correction
+remain retained; no remote run used that checker version.
+
+Each normal command1200s, observer900s, whole7200s, CPU98C. Standing original
+five-FD/GLM-off waivers apply without a held/released-FD claim. Runtime fresh
+boot/registry/KFD/modelstat/memory/thermal gates, owned bounded groups,
+collection/hash, independent CPU review, strong retirement, release and external
+two scans remain required. No remote build/install/model hash/conversion/tuning,
+model mutation, foreign cleanup or future grant. START/FINE follow actual state.

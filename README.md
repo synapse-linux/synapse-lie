@@ -13,7 +13,12 @@ finds actual read calls in progress during99.970% of submitted-to-ready time,
 with sharp process-to-process variance and sampled compressed PLE extents.
 Exact row-address planning through128K shows little intra-chunk locality.
 Filesystem service, decompression and scheduling still need discrimination;
-no throughput gain or I/O-policy change is inferred. [Complete128K result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL-128K.md).
+no throughput gain or I/O-policy change is inferred. A [bounded cache-first candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CACHE-FIRST-128K.md)
+has passed CPU contracts and shared-client binding; its full128K model comparison
+is running, with production selection still OFF. A [deeper retained-evidence audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md)
+separates GPU cost, concurrent read stalls and a cache-retention hypothesis;
+address simulations are explicitly separate from performance evidence.
+[Complete128K result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL-128K.md).
 
 The ordinary2048-row gfx1151 prefill path also reuses the deferred MoE
 normalization for the next attention injection. Exact component/model outputs

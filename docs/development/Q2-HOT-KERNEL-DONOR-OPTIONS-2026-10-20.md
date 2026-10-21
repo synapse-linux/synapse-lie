@@ -1024,3 +1024,25 @@ decompression and scheduling remain distinct unmeasured components inside the
 read path. Existing R02/P05 continues with bounded cache/issue/readiness work
 and matched PP2048/TG128 checks; no new family,default or throughput claim.
 The16proposal rows remain open. [Deep audit and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE.md).
+
+
+R210 now implements the bounded cache-first hypothesis in the existing R02/PLE
+reader scope. Existing BF16/160 hits are decoded before sorted misses publish;
+capacity, output bits and complete numerical module stay identical. Six focused
+CPU checks plus six sanitizer checks, shared bench/server binding and frozen
+runner/checker controls pass. The canonical all64-depth128K PP2048/TG128 ABBA
+comparison is running, with separate observer walks that count submission cost.
+No performance/default or proposal-family closure is claimed before review and
+external retirement. [Current record](validation/qwen-row-cache-first-2026-10-22.json).
+
+The October22 offline deep audit narrows the next design: all32 readers are
+inside `pread` for92.559%of summed service, so increasing worker count is not
+justified as a cure for an unfilled queue. The exact address replay suggests
+sorted replacement favors later3-gram tables although89.813%of128K prior-prompt
+reuse belongs to2-gram tables. This is a serial policy model, not observed live
+cache residency. Same-budget cache-first saves only0.242percentage points of
+reads in that model; R210 must still measure whole PP/AR and submission cost.
+Resolve device/filesystem/decompression service and price retention policy in
+existing R02/PLE scope. Keep large GPU families and growing long-context
+attention/indexer as distinct P01/P02/P05/P07 priorities; no new family or
+hardware ceiling is claimed. [Complete analysis and all per-depth data](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md).

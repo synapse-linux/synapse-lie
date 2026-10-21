@@ -1,0 +1,147 @@
+{
+  "schema": "synapse-lie.row-cache-first.qualification.v1",
+  "status": "GPU_comparison_running",
+  "production_default_enabled": false,
+  "previous_goal_turn": "progress",
+  "plan_sha256": "a025ee369c08dc867b4a37a9ce431bb3b53b7d7d65c893516626833398015bf1",
+  "scope": "R210 shared C17 BF16/160 large-gather cache harvest; complete fixed128K PP2048/TG128 AR comparison pending",
+  "hypothesis": "Capture existing encoded cache hits before sorted misses evict them; same encoded-row capacity and F32 outputs.",
+  "CPU_checks": {
+    "passed": true,
+    "normal": 6,
+    "sanitized": 6,
+    "GPU_used": false,
+    "model_used": false,
+    "source_sha256": {
+      "src/row_reader.c": "95bf6d103c129401f2b4f8ecbd209650448fffcd947f078f9801dc6c748931b1",
+      "tests/test_row_cache_first.c": "3de08dc3958dd3b1af8baadebbdad2cab6a939bd55f9462cd85632b515cd6cb0",
+      "CMakeLists.txt": "df8acadbf87cb57ab910e122ac03301ceb5c8664675d32b8030eab2b605ae019"
+    }
+  },
+  "scope_checks": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "model_subprocess_mocked": true,
+    "driver_contracts": 8,
+    "retained_native_128K_walk_replayed": true,
+    "observer_frames_checked": 64,
+    "rejected": [
+      "wrong candidate",
+      "HC candidate",
+      "observer as throughput",
+      "warmup as measured",
+      "MTP",
+      "--prefill-chunk",
+      "--gen-tokens",
+      "--ctx-max",
+      "--kv-cache-ram-mb",
+      "--users",
+      "unknown extra option",
+      "read accounting",
+      "width",
+      "invalid clock",
+      "missing frame"
+    ]
+  },
+  "runner_checks": {
+    "passed": true,
+    "actual_frozen_plan_sha256": "a025ee369c08dc867b4a37a9ce431bb3b53b7d7d65c893516626833398015bf1",
+    "actual_stage_roundtrip_and_executable_preflights": true,
+    "negative_controls": [
+      "schema",
+      "label",
+      "label",
+      "whole_seconds",
+      "per_command_seconds",
+      "future_grant",
+      "leases",
+      "lease_policy",
+      "cases",
+      "context",
+      "chunk",
+      "tg",
+      "walk_ctx_max",
+      "walk_step",
+      "profile_tg",
+      "bad-stage-unexpected",
+      "bad-stage-../escape",
+      "bad-stage-qwen-bench"
+    ],
+    "GPU_used": false
+  },
+  "build": {
+    "passed": true,
+    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-cache-first-r210/synapse-lie-bench",
+    "binary_sha256": "de63a99f03d9dd4e5456b1848c14c940aed3ed3f63e57e9530c6108d22427cc1",
+    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-cache-first-r210/synapse-lie-server",
+    "server_binary_sha256": "08ca724b6c0d1af4c9dff3753585b57c85e9c10101df1644b4563c26a3b45cd7",
+    "observed_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-row-cache-first-r210/synapse-lie-bench-observed",
+    "observed_binary_sha256": "5b3b6d82f1175557344057bee4b954233bb0ae63becd887821942ea14fd39c9d",
+    "parent_binary_sha256": "7ebfe634f2c612bc76942b233975cfa60052c41b9369511ea64eaef0178dd29f",
+    "hip_fatbin_sha256": "8e84fd136fc7fa17599bf61380e80def275ec18bcbfc22a8557435411ed5d92f",
+    "all_numerical_modules_identical": true,
+    "bench_server_shared_reader": true,
+    "parent_inputs_unchanged": true,
+    "source_sha256": {
+      "src/row_reader.c": "95bf6d103c129401f2b4f8ecbd209650448fffcd947f078f9801dc6c748931b1",
+      "tests/test_row_cache_first.c": "3de08dc3958dd3b1af8baadebbdad2cab6a939bd55f9462cd85632b515cd6cb0",
+      "CMakeLists.txt": "df8acadbf87cb57ab910e122ac03301ceb5c8664675d32b8030eab2b605ae019",
+      "tools/qualification/row-dependency-probe.c": "e8a0b4f7d2818f8b885539e2a0e8e686a7b6f636d422fac66353904c4257d371"
+    },
+    "reader_object_sha256": "2815f2a19b28dd146bf9c3f2b6946ccbc80ee33433ed727c91733961e1585518",
+    "candidate_enabled_by_default": false,
+    "diagnostic_selector": "LIE_DIAG_ROW_CACHE_FIRST",
+    "CPU_tests": 12,
+    "GPU_used": false,
+    "performance_assessed": false
+  },
+  "numerical_module_changed": false,
+  "model_result_verified": false,
+  "performance_assessed": false,
+  "closure_verified": false,
+  "quality_assessed": false,
+  "first_local_scope_checker_failure": {
+    "actual_exit_code": 1,
+    "cause": "Hard-coded expected argv count42; actual frozen canonical command has36. Corrected before freeze/admission.",
+    "retained": "evidence/q2-ar-prefill-recovery-20261019/r210-row-cache-first/scope-thermal/result.json"
+  },
+  "local_peak_c": {
+    "host-thermal": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 29.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 29.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 76.375
+    },
+    "build-thermal": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 65.625
+    },
+    "scope-corrected-thermal": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 75.75
+    },
+    "runner-check-thermal": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 29.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 29.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 45.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 54.125
+    }
+  },
+  "evidence_root": "evidence/q2-ar-prefill-recovery-20261019/r210-row-cache-first",
+  "source_files": {
+    "candidate": "src/row_reader.c",
+    "fixture": "tests/test_row_cache_first.c"
+  },
+  "timing_contract": "The core checkpoint PP timer starts after exact-prefix restore and before remaining prompt preparation. Enclosing PP includes submit-time hit harvesting; the narrower submitted-to-ready diagnostic excludes it and is reported together with submit cost.",
+  "remaining": [
+    "Complete and review all512 model jobs, retaining all64 per-depth PP/AR cells and slow samples",
+    "Reconcile observer submit/read/wait cost and cache accounting, separately from uninstrumented throughput",
+    "Verify collection hashes, independent CPU replay, strong retirement/release and two external scans",
+    "Decide default only from matched correctness/resource/performance evidence; broader16 proposal families remain open"
+  ]
+}

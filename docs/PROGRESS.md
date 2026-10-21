@@ -1,5 +1,46 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October22 — deeper readiness audit: read concurrency and cache-address bias
+
+Offline analysis rechecks all32 hash-bound R209 syscall frames and64 exact C17
+row vectors. Mean outstanding reads31.747; all32 are active for92.559% of summed
+reader service. Slow points contain thousands of millisecond calls, rather than
+one second-long call or merely an unfilled worker pool. This is not block-device
+queue depth; asynchronous filesystem CPU and real device traffic remain unknown.
+
+The serial address replay identifies a replacement-policy hypothesis: at128K,
+89.813%of prior-prompt reused rows are in2-gram heads, but73.126%of simulated
+resident slots belong to later3-gram heads. It excludes parallel order, busy
+slots and intervening AR, so it is not a runtime hit prediction. Cache-first
+changes simulated hits0.346->0.588%, only0.242percentage points. Its running
+R210 comparison remains necessary; no default or gain is inferred.
+
+All64 retained R207 prefill interval partitions close. At128K attention/indexer
+is335.822ms and total kernel union1552.805ms, plus923.312ms outside kernels;
+GPU work and read readiness remain distinct priorities. A plot-only zero-overlap
+assertion failure is retained and corrected for the real64K10.56us overlap.
+No GPU/model run or production edit belongs to this audit; CPU peak94.625C.
+The existing16proposal families stay open. [Findings, limits and next discriminators](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md).
+
+
+## October22 — bounded row-cache-first candidate implemented;128K comparison running
+
+R210 captures existing BF16/160 large-gather cache hits before sorted misses can
+replace them. The same capacity, immutable encoded values, output borrows,
+duplicate completion and numerical module remain. The private selector is
+latched at reader creation and omitted from production builds. Six focused CPU
+checks and the same six under ASan/UBSan pass, including deliberate collision,
+full bits, fallback, cancellation, independent progress, short reads and errors.
+Bench/server resolve the same replaced reader; all other link inputs and the
+full HIP module are preserved. CPU peak76.375C; no local GPU benchmark.
+
+Frozen plan `a025ee369c08dc867b4a37a9ce431bb3b53b7d7d65c893516626833398015bf1`
+is admitted on `.157`: two whole-process warmups, four canonical PP2048/TG128
+ABBA walks at all64 depths2K..128K, then two separate TG1 observer walks.
+Model/performance review and closure are pending; no gain/default claim.
+The same checkpoint PP timer includes submit-time hit harvesting. All16proposal
+families stay open. [Current checklist and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CACHE-FIRST-128K.md).
+
 ## October21 — reader-service attribution and deep storage/cache audit
 
 R209 closes32 current-parent diagnostic points through32K: frozen review,

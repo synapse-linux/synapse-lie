@@ -223,6 +223,12 @@ proposal families. GPU HC target savings of1.773–3.471ms through128K stay
 retained; they do not explain a1–2second PLE service delay. GPU work remains
 necessary for the remaining warm-path compute deficit and the overall targets.
 
+The subsequent [deeper offline audit](READINESS-DEEP-AUDIT.md) recomputes actual
+read concurrency and the same64 C17 row vectors. It finds a full32-call pool
+during92.559%of summed service, and a serial sorted-cache bias toward later
+heads. Its cache-first address benefit is limited; it remains separate from
+the running R210 model comparison and makes no new performance claim.
+
 ## Closure and retained evidence
 
 Plan `83de478e099479f631ab48757ae3ae7693b21d0b75f113f3cef7d358e05ea318`;
