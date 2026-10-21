@@ -152,3 +152,13 @@ one exact R173-qualified body is added, and both frontends share its HIP fatbin.
 This closes source/build binding only. Actual-model launch, unchanged MTP route
 and matched model throughput remain unverified before normal admission.
 [Integration record](../../../../../development/validation/qwen-q2-live-act-model-integration-2026-10-21.json).
+
+
+## Later original-model gate: R176
+
+[The completed matched model comparison](Q2-LIVE-ACT-MODEL.md) verifies39jobs,
+48actual ordinary-prefill candidate launches and48native/0candidate MTP calls,
+exact outputs,126hashes,local replay and external closure. PP means are negative
+at2K/4K/8K and+0.029%at6K. The smallpositive cell and every sample stay retained;
+the candidate remains diagnostic-only and normal R165 is unchanged. No artificial
+benchmark-context selector is introduced; broader P04 work remains open.

@@ -4539,3 +4539,12 @@ server fatbin are checked in the linked binaries. This is static/CPU integration
 evidence: no model launch, MTP-exclusion trace, HTTP qualification or model speed
 claim follows from it. Normal R165 remains selected pending the actual-model gate.
 [Record](../development/validation/qwen-q2-live-act-model-integration-2026-10-21.json).
+
+
+R176 subsequently verifies the actual Q2 diagnostic caller on the original model:
+48new ordinary-prefill launches,identical other prefill/decode inventories,
+48native/0new MTP Q2 launches and exact same-input outputs across39jobs. The
+normal compile/default remains unchanged because matched PP means are mixed
+(negative2K/4K/8K,positive6K); no per-checkpoint policy is inferred. The additive
+C17 gate and default-false private arguments remain diagnostic-only.
+[Actual-model record](../development/validation/qwen-q2-live-act-model-2026-10-21.json).

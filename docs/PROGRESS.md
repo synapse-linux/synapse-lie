@@ -1,6 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October21 — Q2 live-store model gate complete; candidate retained diagnostically
+
+R176 completes8matched original-model AR walks through8K,2MTP cold/hit
+functional guards and3separate traces,39jobs total. PP means control/candidate:
+2K1665.401/1662.342(-0.184%),4K1568.406/1566.525(-0.120%),
+6K1541.383/1541.826(+0.029%),8K1523.763/1522.766(-0.065%). The small6K
+positive is retained with all4pairs; other cells and spread do not establish
+stable nonregression benefit. No minimum percentage rejection,ad hoc context
+selector or normal promotion. Selected R165 remains unchanged. AR dispatch is
+unchanged,28.25..28.28t/s guard observations; no decode improvement claim.
+
+All same-input/output IDs match.48actual candidate prefill launches replace
+48native calls,other prefill counts and decode inventories unchanged. MTP
+has48native Q2 calls and0candidate calls; both MTP arms draft/accept and restore
+the RAM prefix. No MTP performance claim. Profiled target147.699->147.391ms is
+separate from throughput; complete kernel delta-2.864ms closes as target-0.308
+plus unchangedkernels-2.556; gap+0.548 gives span-2.316ms. No causal/unprofiled
+speed claim from that profile. No samples excluded and no task quality gate.
+
+All13commands/remote review/exact local replay/closure exit0,126hashes verify;
+external2ownPID/group scans empty,KFD empty,modelstat unchanged,registry release
+matches. Standing owner waivers,no held-five-FD claim,no future grant.
+Strong b29a260809bcf5aa9a8e4e8cca293ece948fd02728b93bc5525ddaa9d49e0f53;
+release cb360de9ee6b421588aa459b756c47b7c5cb49fcd109aab33b9ddc58c61722de.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-LIVE-ACT-MODEL.md).
+[Portable record](development/validation/qwen-q2-live-act-model-2026-10-21.json).
+WiderP04 and other pending mechanisms/current-composition broad guards remain
+open; MTP optimization remains paused. No new window admitted or frozen.
+
 ## October21 — Q2 store-liveness shared caller built; actual-model gate remains
 
 R175 adds explicit ordinary non-MTP prefill semantics from ForwardBody through

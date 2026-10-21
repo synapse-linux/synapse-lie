@@ -742,3 +742,23 @@ intact parent GPU bodies plus the qualified component,identical shared bench/
 server fatbin. Diagnostic disabled by default; actual-model corpus comparison
 and launch/MTP-exclusion proof remain open before normal admission.
 [Integration evidence](validation/qwen-q2-live-act-model-integration-2026-10-21.json).
+
+
+R176 completes the isolated P04 store-only model gate:8matched walks through8K,
+39total jobs,48actual prefill launches,48native/0candidate MTP calls,exact IDs,
+126hashes/local replay/external release. PP means-0.184/-0.120/+0.029/-0.065%
+at2/4/6/8K. The small6K positive and allpairs remain retained; no stable
+full-envelope benefit established,so no normal promotion or artificial context
+selector. Selected R165 remains unchanged. This closes the isolated mechanism,
+not broader P04 grouping/descriptor design or other pending proposals.
+[Model comparison](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-LIVE-ACT-MODEL.md).
+
+
+The unchanged R176 control trace re-attributes100%of current2K kernel time:
+routed/preparation378.530ms(30.549%),denseF16compute over original stored
+formats341.367ms(27.550%),HC290.924ms(23.479%),GDN123.726ms(9.985%).
+Concrete Q8/F16SSMin149.279,Q2down147.699,wideIQ2136.803ms remain top variants.
+P01 prepared expanded-F16 SSM operand is already the R57 negative(+18.219%);
+it is not a new open implementation. A next decoded-fragment or writeback
+proposal must name a different actual-reader/consumer mechanism. No achieved
+DRAM/occupancy ceiling is inferred from logical source loads or these traces.

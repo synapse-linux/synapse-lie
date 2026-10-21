@@ -9298,3 +9298,44 @@ registry release matches. Standing original-FD/GLM-off waivers,no held-five-FD
 claim. No owned .157job/waiter/reservation or future grant; no later window
 frozen/admitted. SelectedR165 unchanged,MTP optimization paused. No model
 inference,remote build/install/tuning/modelhash/conversion/foreign cleanup.
+
+
+### October21 — R176 Q2 activation-store original-model diagnostic frozen
+
+Exact run `lie-q2-q2-live-act-model-20261021-r176`, plan SHA256
+`26b6a68b6b727493b6368aefa6f061d11410fbaed1b4270f5f60cfadee756864`.
+Selected R165 normal build versus R175 internal diagnostic; eight sequential
+original Qwen Q2 C1 AR corpus walks in ABBA/BAAB order,physical2/4/6/8K,
+PP2048/chunk2048/TG128,context262273,RAM0/liveOFF/SSD0,exact checkpoints,
+identical buffered rowIO and original inputs. Sole numerical variant is Q2
+activation-store liveness,explicit ordinary non-MTP2048-row prefill only.
+Two separate MTP cold/hot functional guards and three separate2K/TG1 traces
+prove actual prefill launches and MTP/decode exclusion; no MTP speed claim.
+All1234parent device bodies and complete metadata remain identical; exact
+qualified R173 instance added, same bench/server archives and GPU fatbin.
+Runner actual-plan and executable stage roundtrip plus15bad scope/stage cases,
+reviewer positive transformed protocol plus17bad records pass without GPU work.
+
+Predecessor R174 strong `2dc4ad3ae828fb73216b9daa16381f59b78f184e88794e4c6b3632dcab5437a7`,
+release `401b08d9f97bc8a4fe31a6d9995e4a4e2edaec685a62c161139d63313ed13ac2`;
+fresh read-only boot/registry/KFD/modelstat match. Live boot/registry/KFD/model/
+memory/100C checks remain mandatory before stage and during owned work.
+Standing original-FD/GLM-off waivers apply without any held-five-FD claim.
+420s per AR walk,600s per functional/profile command,6600s whole; stop on first
+failed command. Collection/hash,independent CPU review,two owned retirement
+scans,strong closure,release and external verification end scope. No model
+hash/conversion,remote build/install/tuning/foreign cleanup/Harbor change or
+future grant. Normal R165 remains selected pending complete model evidence.
+
+
+### October21 — R176 Q2 live-store original-model comparison strongly closed
+
+Run/plan above complete:all13command groups and frozen independent review exit0;
+39original-model jobs,126artifact hashes verified,exact local replay matches,
+48actual candidate prefill launches and MTP48native/0candidate. SelectedR165
+unchanged:PP means-0.184/-0.120/+0.029/-0.065%at2/4/6/8K,all samples retained.
+Strong `b29a260809bcf5aa9a8e4e8cca293ece948fd02728b93bc5525ddaa9d49e0f53`;
+release `cb360de9ee6b421588aa459b756c47b7c5cb49fcd109aab33b9ddc58c61722de`.
+Two independent owned PID/start/group scans empty,KFD empty,modelstat unchanged,
+registry release matches. Standing original-FD/GLM-off waivers apply,no held-
+five-FD claim. No future grant; no following window admitted/frozen.

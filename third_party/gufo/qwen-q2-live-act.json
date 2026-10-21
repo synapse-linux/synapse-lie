@@ -34,9 +34,16 @@
       "8": -0.06756588903398253
     }
   },
-  "decision": "Retain mixed small skew-routing means for shared actual-model diagnostic qualification. No model selector or default promotion; all timing samples/order analysis preserved.",
+  "decision": "Retain diagnostic only; no normal promotion. PP balanced means are negative at2K/4K/8K and positive at6K. The small6K signal is preserved with all raw pairs; no magnitude threshold rejects it, but stable original-model no-regression benefit over the reached envelope is not established. No ad hoc benchmark-context selector is inferred.",
   "model_selector_scope": "Internal diagnostic only; ordinary non-MTP2048-row prefill semantic/caller and exact-shape gates; no model launch yet",
-  "model_launch_verified": false,
-  "model_performance_assessed": false,
-  "shared_model_integration": "docs/development/validation/qwen-q2-live-act-model-integration-2026-10-21.json"
+  "model_launch_verified": true,
+  "model_performance_assessed": true,
+  "shared_model_integration": "docs/development/validation/qwen-q2-live-act-model-integration-2026-10-21.json",
+  "model_qualification": "docs/development/validation/qwen-q2-live-act-model-2026-10-21.json",
+  "model_PP_delta_pct": {
+    "2048": -0.183651121390227,
+    "4096": -0.11993089864846818,
+    "6144": 0.028793835027385306,
+    "8192": -0.06543790923432269
+  }
 }

@@ -181,9 +181,16 @@ are unchanged.
     normal/sanitizer C17 gate tests,1234intact parent GPU functions plus the
     exact qualified instance. Internal diagnostic only; no model launch.
     [Integration record](validation/qwen-q2-live-act-model-integration-2026-10-21.json).
-  - [ ] P04 matched actual-model PP2048/TG128 comparison and actual launch/
-    MTP-exclusion proof before normal admission. Small component signal is
-    retained; selectedR165 product unchanged. No phase closure.
+  - [x] P04 isolated store-liveness actual-model PP2048/TG128 comparison,
+    R176:39jobs,8matchedwalks,48actualprefillcandidate launches,48native/0new
+    MTP calls,exact outputs,126hashes/local replay/external closure. PP means
+    -0.184/-0.120/+0.029/-0.065%at2/4/6/8K. Retain small6K signal and every
+    sample; no stable envelope benefit or normal promotion established.
+    SelectedR165 unchanged; this closes this experiment,not wider P04 policy.
+    [Model record](validation/qwen-q2-live-act-model-2026-10-21.json).
+  - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
+    instance; needs a distinct actual-reader/consumer design and complete-chain
+    qualification,not benchmark-checkpoint selection. No phase closure.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
