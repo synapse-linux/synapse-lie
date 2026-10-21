@@ -511,7 +511,7 @@ admission are the parent; their existence must not be counted as new work.
 | P05 HC projection/writeback and remaining normalized consumers | Remove a remaining `block_out` or injection materialization with an ownership-compatible producer/consumer design | Adjacent norm-to-next-injection is already selected after R103/R104; it does not implement projection/writeback. Preserve observability/steering fallbacks, original rounding/reduction, norm traffic and last readers. Deferred-Q8 norm is a distinct arithmetic/consumer contract, not a safe shortcut. |
 | P06 GDN state/operand delivery | A different value/head partition or transposed operand/live-range design preserving the F32 recurrence | Window8 and full-head F16-output fusion are completed neutral/negative experiments. State residency already exists. New work must preserve every state element, continuation and rollback, with complete-chain timing. |
 | P07 attention/indexer at long context | Cost-aware query ordering, helper/compute partition, LDS-bank delivery, and reuse of compact masks/keys only across actually identical consumers | Existing residual WMMA, tails/splits and mask-window compaction are retained. Several wave/BLAS/layout variants already ran. Measure preparation plus selected attention; retain exact mask, ranking/ties and empty-split behavior. Short2K attribution cannot rank deep-context work. |
-| Native Q8 decode K cooperation | R161/R162 implement and qualify two-wave original-product transport at K2560/M16384-or13312; actual shared-executor integration and model admission remain open | Exact original FMA/reduction order, complete latency-1.954%/-2.194%,12/12favorable pairs each. Propagate real ordinary non-MTP semantics into both stacked-input callers, trace actual launch/exclusions, then matched AR timing. This is distinct from failed independent output-row waves; prefill remains native. |
+| Native Q8 decode K cooperation | R161–R164 qualify the component,shared-executor caller and original-model comparison; normal automatic-default delivery remains open | Component-1.954%/-2.194%; actual AR+0.747..0.779% through8K,all16pairs favorable.39jobs/126hashes,48actualnewARcalls,0prefill/MTPcalls pass. Preserve this small positive; qualify the normal default with diagnostic environment unset. Prefill remains native. |
 | Small F32 norm/activation/cast consumers | Fuse a genuinely remaining compatible pass | Existing norm/fusion paths are the baseline. Preserve rounding/observable outputs and measure the full operator; small reproducible gains count. No benefit is inferred from fewer launches. |
 | Scalar SSM planar Q8 and encoded PLE cache selection | Current-parent requalification and narrow phase/context policy for retained positives | Historical scalar component has a different current body; R74 cache64K has a positive6K cell but loses other contexts. Neither is a current global default. This PLE cache is separate from automatic KV RAM retention. |
 | R01 ready-row variant selection and multi-session one-row collapse | Complete the phase/row-descriptor connection where `ForwardBatch` becomes one row, then bind only qualified native variants | Core scheduling already exists. Preserve session IDs, cancellation and replay; do not make C1 wait for peers. Measure C1 latency and C2–C8 useful-token throughput separately. |
@@ -674,3 +674,18 @@ otherwise an apparently connected candidate remains unused. Actual launch,
 prefill/MTP exclusion, shared-core binding and canonical AR PP2048/TG128 guards
 are next, before automatic admission. No model tok/s gain is claimed.
 [Evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-COOPERATIVE.md).
+
+R163/R164 subsequently close that actual-caller gap. Explicit ordinary,
+non-MTP/non-speculative semantics reach both stacked inputs; C17 observes
+route10 only for the exact decode roles. Base/native-MTP source variants and
+the rebuilt batch caller retain their existing behavior. All1233parent GPU
+bodies remain exact,plus the qualified new body. Bench/server share common
+archives/module.39model jobs,126hashes,13host snapshots,identical CPU replay
+and external release pass; actual48AR launches replace48native calls, with
+zero new prefill/MTP calls. Canonical PP2048/TG128 walks improve AR0.747–0.779%
+at2/4/6/8K,16/16pairs favorable; PP-0.065..+0.062% overlaps. This closes the
+diagnostic actual-model qualification,not the normal-default delivery gate.
+The full decode trace delta closes across target,other kernels and gaps with
+zero residual. Keep the small positive; do not call the remaining default
+merely compiled or repeat the full comparison for unchanged code.
+[Actual-model evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-MODEL.md).

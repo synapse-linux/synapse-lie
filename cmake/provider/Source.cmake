@@ -291,6 +291,14 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-hc-next-inject-candidate-edits.json)
       # Last: carry final session semantics into the qualified HC epilogue.
       list(APPEND manifests qwen-hc-down-chain-owned-edits.json)
+      # Actual stacked-input session semantics; numerical candidate remains
+      # separately compiled and opt-in until original-model qualification.
+      list(APPEND manifests qwen-q8-k-cooperative-candidate-edits.json)
+      if(LIE_QWEN_MTP_NATIVE_CANDIDATE)
+        list(APPEND manifests qwen-q8-k-cooperative-native-signature-edits.json)
+      else()
+        list(APPEND manifests qwen-q8-k-cooperative-base-signature-edits.json)
+      endif()
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

@@ -121,3 +121,7 @@ bool lie_qwen_vector_k_cooperative_plan_make(const lie_qwen_dense_request *r,
     p.route=LIE_QWEN_VECTOR_K_COOPERATIVE;p.specialization=2;p.threads=64;
     *out=p;return true;
 }
+bool lie_qwen_vector_k_cooperative_eligible(const lie_qwen_dense_request *r,
+    bool ordinary_decode) {
+    return ordinary_decode&&ar_q8_input(r);
+}

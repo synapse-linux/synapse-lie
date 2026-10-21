@@ -65,6 +65,10 @@ bool lie_qwen_vector_register_rows_plan_make(const lie_qwen_dense_request *,
  * original ten FMA updates per lane and32-lane reduction. AR K2560 only. */
 bool lie_qwen_vector_k_cooperative_plan_make(const lie_qwen_dense_request *,
     lie_qwen_vector_plan *);
+/* The shared executor supplies explicit ordinary, non-MTP session semantics;
+ * numerical row count alone cannot distinguish an MTP one-row fallback. */
+bool lie_qwen_vector_k_cooperative_eligible(const lie_qwen_dense_request *,
+    bool ordinary_decode);
 #ifdef __cplusplus
 }
 #endif

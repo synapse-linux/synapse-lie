@@ -1,5 +1,40 @@
 # DS4 / synapse-lie coordination
 
+## October21 — actual Q8 model window R164 fully released
+
+Plan `76c0dc3dae08987fcc69d62d91d56f4253c98ef77adc9311852b08a61a1688d6`
+completes all39model jobs,review and launcher exit0.126artifact hashes,
+identical local replay and all13host snapshots pass. Actual48new AR calls and
+zero new prefill/MTP calls are trace-verified. The AR gain is0.747–0.779% through
+8K,16/16pairs favorable; automatic-default delivery is still a separate gate.
+Strong `2aa3a7ccadca763ee37d8619b6dd9d3cf5df2cb2ec06962dde3e7d214bee2a6e`;
+release `e80ff54d4068cc36c19f0c2f97619388f7c76a3866a336c8544aa14a1ab55854`.
+Two independent owned PID/start/group scans,KFD,model metadata and registry
+release checks pass. Standing original-five-FD/GLM-off waivers apply without
+a held/released-FD claim. No GPU job,waiter,reservation or future grant remains.
+No model hash/change,remote build/install/tuning,Harbor patch or foreign cleanup.
+New work needs fresh frozen scope/live admission; MTP optimization stays paused.
+
+## October21 — Q8 actual-model integration R164 frozen, not admission
+
+Plan `76c0dc3dae08987fcc69d62d91d56f4253c98ef77adc9311852b08a61a1688d6`
+binds selected R153 versus diagnostic R163 on the original read-only Qwen Q2.
+Eight canonical C1 AR corpus walks cover physical2/4/6/8K with PP2048/chunk2048/
+TG128,exact checkpoints,RAM0/liveOFF/SSD0 and identical token/output witnesses.
+Two separate MTP cold/hit functional commands preserve the MTP optimization
+pause. Three separate2K/TG1 traces prove native versus cooperative AR selection,
+identical prefill counts and no cooperative Q8 in MTP.39model jobs total.
+Candidate-only internal selector; no automatic promotion before results.
+
+The exact R162 component body is linked,all1233parent GPU functions identical.
+Shared C17 shape/session admission,base/native-MTP source contracts,linked
+observer/archive tests and bench/server common-module binding pass. Limits:
+CPU100C,per-command600s,whole6600s; original-five-FD/GLM-off waivers remain
+without a held-FD claim. Fresh boot/KFD/registry/modelstat/memory checks must
+bind exact R162 release before stage. Owned strong closure/release and external
+verification remain required. No remote build/install/tuning/model hash/change,
+Harbor patch,foreign cleanup or future grant. This record is not admission.
+
 ## October21 — Q8 component R162 released and independently replayed
 
 Plan `5f66473ab86fc1bfdbb49630c7d8ab2a4c04823b57c55657bbbcd58f1a281834`

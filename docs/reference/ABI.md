@@ -4423,3 +4423,23 @@ semantic propagation,model launch/exclusion and canonical AR timing remain
 open. Ordinary objects preserve95device/124host bodies,excluding the diagnostic
 entry. No wire/cache/state/metrics/request layout change or MTP optimization.
 [Qualification](../development/validation/qwen-q8-k-cooperative-2026-10-21.json).
+
+## Shared Q8 K-cooperative input-caller binding (October21)
+
+`lie_qwen_vector_k_cooperative_eligible(request,ordinary_decode)` is a C17
+semantic gate separate from the numeric launch planner. The shared executor
+passes only explicit ordinary/non-MTP/non-speculative/non-prefill session state
+through both stacked-input methods. Base/native-MTP private signatures retain
+false defaults; their batch caller is recompiled without changing its math.
+The internal build/command selector remains diagnostic pending normal admission.
+
+Dense route10 appends `LIE_QWEN_DENSE_Q8_K_COOPERATIVE`, preserving existing enum
+values and request/plan layouts. The observer permits bit10 only for original
+Q8 semantic-decode `ssm.input.stack` M16384 or `attn.qkv.stack` M13312 at K2560,
+one row,matching role/device/source dtype and declared model capacity. The
+existing Q8 storage policy remains unchanged. Host submission masks/counters
+are not GPU completion or graph-replay counts; R164 separately traces the
+48actual launches and prefill/MTP exclusion. No wire/cache/session/metrics
+layout changes. Bench/server share common archives/module; no HTTP serving
+qualification is inferred. Normal-default delivery remains a separate gate.
+[Actual-model qualification](../development/validation/qwen-q8-k-model-2026-10-21.json).

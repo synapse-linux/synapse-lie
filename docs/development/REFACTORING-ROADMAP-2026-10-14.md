@@ -142,12 +142,19 @@ are unchanged.
   complete latency-1.954%/-2.194%,12/12favorable pairs each.20hashes/full CPU
   replay/external closure pass. This positive is retained for actual integration.
   - [x] Q8 K-cooperative component, exact arrays/graphs and complete timing.
-  - [ ] Carry ordinary non-MTP session semantics into stacked-input Dense
-    callers in both LinearAttention and Attention; current head-only flag is
-    insufficient. Trace actual launch/exclusions and run canonical AR8K guards.
-  - [ ] Automatic qualified model admission after those gates; no model tok/s
-    gain or production promotion is inferred from the component alone.
+  - [x] R163 carries ordinary non-MTP semantics into both stacked-input
+    callers,with base/native-MTP signatures and native other/batch defaults.
+    C17 role-specific observer route10,actual linked-archive fixtures,8normal/
+    sanitizer/source checks and identical shared bench/server module pass.
+  - [x] R164 actual launch/exclusion and canonical AR8K qualification:39jobs,
+    126hashes,identical local replay,13host snapshots and external retirement
+    pass.48new AR launches,0inprefill/MTP; AR+0.747..0.779%,all16pairs favorable.
+    PP-0.065..+0.062% with overlapping ranges; every sample remains.
+  - [ ] Automatic qualified model admission after those gates; no production
+    promotion is inferred from a diagnostic build. Normal default with private
+    environment unset still needs source/build/actual-launch delivery checks.
   [Q8 component record](validation/qwen-q8-k-cooperative-2026-10-21.json).
+  [Actual-model record](validation/qwen-q8-k-model-2026-10-21.json).
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
   exhaustive scale/code packing and48timedarrays pass; complete operator

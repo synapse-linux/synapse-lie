@@ -35,8 +35,14 @@ The selected product and its normal native SSM route are unchanged.
 The [two-wave Q8 decode component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-COOPERATIVE.md)
 preserves exact output bits and reduces complete operator latency by1.954% and
 2.194% on the two reached stacked-input shapes,12/12favorable pairs each.
-This positive is retained; shared-executor session/caller integration, actual
-launch verification and matched model AR guards remain open before promotion.
+This positive is retained; these component measurements preceded the shared
+executor and model qualification below.
+The later [shared-executor/model qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-MODEL.md)
+now verifies both callers,48actual AR launches and native prefill/MTP exclusion.
+Through8K,ordinary decode improves28.06->28.27–28.28tok/s(+0.747..0.779%),with
+16/16favorable pairs and exact outputs. PP variations overlap. The small
+positive is retained; normal-default delivery with private environment unset
+remains separate from this diagnostic qualification.
 
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.

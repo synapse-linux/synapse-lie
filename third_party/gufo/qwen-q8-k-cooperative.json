@@ -6,10 +6,10 @@
   "adaptation": "First-party two-wave original-product transport along K. Native ten ordered FMA updates and32lane butterfly retained; no partial sum reassociation, altered encoding or requantization. Parent copyright/license preserved.",
   "candidate_file": "kernels/hip/qwen_flash/vector.hip",
   "candidate_function": "mul_mat_vec_q8_k_cooperative",
-  "actual_runtime_caller": "tools/qualification/q8-fixed-k-gpu.cpp via tools/qualification/q8_k_cooperative/CMakeLists.txt only",
+  "actual_runtime_caller": "Shared executor LinearAttention/Attention stacked-input Dense calls, through C17 ordinary-session eligibility and diagnostic-only lie_hip_qwen_q8_vector_k_cooperative; fixed-operand qualifier retained.",
   "compiled_gate": "LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=1",
   "default_enabled": false,
-  "model_selector": false,
+  "model_selector": true,
   "qualification": "docs/development/validation/qwen-q8-k-cooperative-2026-10-21.json",
   "normal_original_device_functions_identical": 95,
   "normal_original_host_function_bodies_identical": 124,
@@ -17,5 +17,19 @@
   "latency_delta_percent": {
     "16384": -1.9544874281314795,
     "13312": -2.194143633066492
-  }
+  },
+  "source_recipe_files": [
+    "adapters/gufo-state/qwen-q8-k-cooperative-candidate-edits.json",
+    "adapters/gufo-state/qwen-q8-k-cooperative-base-signature-edits.json",
+    "adapters/gufo-state/qwen-q8-k-cooperative-native-signature-edits.json"
+  ],
+  "actual_model_qualification": "docs/development/validation/qwen-q8-k-model-2026-10-21.json",
+  "normal_default_enabled": false,
+  "AR_gain_percent_by_context": {
+    "2048": 0.7471239129879015,
+    "4096": 0.7787748012539675,
+    "6144": 0.7599413404217437,
+    "8192": 0.7578776683778932
+  },
+  "selection_status": "Internal diagnostic; actual AR launch verified. Normal automatic-default gate remains open."
 }

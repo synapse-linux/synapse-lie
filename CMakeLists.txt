@@ -1762,6 +1762,15 @@ if(BUILD_TESTING)
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_down_chain_recipe.cmake)
   set_tests_properties(qwen-hc-down-chain-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-q8-k-cooperative-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_k_cooperative_recipe.cmake)
+  set_tests_properties(qwen-q8-k-cooperative-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  add_test(NAME qwen-q8-k-cooperative-native-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DQ8_NATIVE_SIGNATURE=ON
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_k_cooperative_recipe.cmake)
+  set_tests_properties(qwen-q8-k-cooperative-native-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-gdn-host-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_gdn_host_recipe.cmake)
   set_tests_properties(qwen-gdn-host-source-contract PROPERTIES TIMEOUT 180

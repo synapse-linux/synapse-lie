@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — actual Q8 input caller qualified; uniform small AR gain
+
+R163 carries explicit ordinary non-MTP/non-speculative session semantics into
+both stacked-input Dense callers. Common/base/native-MTP recipes preserve
+existing signatures/defaults; the batch caller is rebuilt for the changed
+private signature. C17 owns eligibility and role-specific observer route10.
+Eight normal/sanitizer/source tests and actual archive-order fixtures pass.
+All1233parent GPU bodies are identical; bench/server share common archives
+and the same full HIP module. Earlier anchor/link/driver failures are retained.
+
+R164 completes39original-Qwen jobs:8canonical AR corpus walks,4MTP cold/hit
+functional jobs and3separate2K/TG1 traces.126hashes,identical local review,
+13host snapshots and external retirement pass. All output IDs match. Actual
+48cooperative AR calls replace36SSM/12attention native calls,with zero new
+prefill/MTP calls. Decode28.06->28.27–28.28tok/s(+0.747..0.779%)at2/4/6/8K;
+all16adjacent pairs improve. PP-0.065..+0.062%has overlapping ranges; no sample
+is excluded. Target-kernel,other-kernel and gap deltas close the diagnostic
+decode span with zero residual. No profiled PP gap is claimed as throughput.
+
+Retain this small positive for automatic admission. The build remains
+diagnostic until a normal-default source/build/launch check with private env
+unset; R153 stays selected meanwhile. MTP optimization,task quality,HTTP/full
+context/concurrency qualification and the overall2300PP/37AR objective remain
+open. The GPU window is fully released; no future grant.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-MODEL.md).
+[Portable receipt](development/validation/qwen-q8-k-model-2026-10-21.json).
+
 ## October21 — exact two-wave Q8 K delivery has a positive component result
 
 R161/R162 implement a distinct ordinary-decode mechanism: two producer waves
