@@ -1,7 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
-## October21 — IQ2 half-wave delivery implemented; GPU gate still pending
+## October21 — IQ2 half-wave GPU gate complete; slower component stays disabled
+
+R178 completes the frozen standalone gfx1151 component qualification. All30
+logical full F32 pairs are exact, including14 unique archived pairs and16
+explicit references made only after full-array comparison. Independent original
+IQ2 FP64 witnesses960, changed-input graph replays3, invalid refusals110,
+nonpadded bounds and complete zero-input checks pass. The reviewer rejects20
+deliberately bad protocols; the actual-plan runner rejects13 scope/stage defects.
+Remote review and exact local replay agree on every field;21 artifact hashes
+and external retirement/release checks pass. Local CPU replay peaks92C.
+
+Complete eager latency,64calls/arm,2conditioning calls,2warmup+6measured
+alternating pairs: uniform5.488037->5.542337ms(+0.989%),skew4.825712->4.888946ms
+(+1.310%),0/6favorable pairs each. Candidate stays diagnostic-only. No model
+throughput,quality,occupancy or achieved-bandwidth claim; selected normal R165
+unchanged and MTP optimization paused. Wider P02 reuse remains open.
+[GPU record](development/validation/qwen-iq2-halfwave-2026-10-21.json).
+
+### Historical R177 build checkpoint
 
 R177 addresses actual within-wave F16 operand replication,not the already
 present reuse across live token tiles. Each half-wave reconstructs one K16
@@ -17,10 +35,9 @@ GPU bodies/ABI plus one candidate. F16FMA32->16,VGPR150->149,but instruction
 count1686->1718 andSGPR34->38; LDS25728/private0 unchanged. No static speed or
 occupancy claim. GPU-masked local builds peak below90C; no GPU/model executed.
 
-The full-array/FP64/graph/timing fixture is built. Independent reviewer and
-bad-protocol controls,actual GPU component qualification,complete timing and
-retirement are still required before any performance verdict. Normal R165 and
-MTP pause remain unchanged. No follow-up .157 plan frozen/admitted.
+At the build checkpoint the full-array/FP64/graph/timing fixture had not yet
+executed. The subsequent R178 gate above closes that pending component work.
+No follow-up .157 plan is frozen/admitted.
 [Record](development/validation/qwen-iq2-halfwave-build-2026-10-21.json).
 [Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HALFWAVE.md).
 

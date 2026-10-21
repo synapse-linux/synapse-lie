@@ -61,8 +61,9 @@ negative at2K/4K/8K and slightly positive at6K. All observations remain retained
 the candidate stays diagnostic-only and the selected normal product is unchanged.
 
 The [IQ2 half-wave operand diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HALFWAVE.md)
-has source/CPU/static qualification and a built synthetic fixture. Device
-numerics and complete timing remain unverified; it has no model selector.
+passes device full-array, independent FP64, graph and refusal checks. Complete
+component latency rises0.989%/1.310% on uniform/skew routing, with0/6 favorable
+pairs in each. It remains diagnostic-only, with no model selector or promotion.
 
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.

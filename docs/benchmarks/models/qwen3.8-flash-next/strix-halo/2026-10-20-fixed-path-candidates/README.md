@@ -2,8 +2,14 @@
 
 [HC-down/SiLU/narrow component](HC-DOWN-CHAIN.md) passes exactF32/half gates
 after a retained compiler-rounding correction. Complete operator latency
-improves1.861%,11/12pairs; actual original-model integration and PP/TG
-qualification remain pending. No automatic promotion from this component.
+improves1.861%,11/12pairs. Subsequent [shared-core product qualification](HC-DOWN-PRODUCT.md)
+completes actual-model integration and retains the measured6K/8K PP benefit.
+The component alone is not the promotion evidence.
+
+[IQ2 half-wave operand delivery](IQ2-HALFWAVE.md): R178 passes full-array,
+independent FP64, graph and refusal checks, exact local replay and external
+closure. Complete uniform/skew component latency regresses0.989%/1.310%,
+0/6favorable pairs each; candidate remains diagnostic-only. Normal R165 unchanged.
 
 [Local Q8 panel8 experiment](SSM-PANEL8.md): exact numerical/packing checks,
 but2.205% slower complete SSM operator. Native default unchanged; no model

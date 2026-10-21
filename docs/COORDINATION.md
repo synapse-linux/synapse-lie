@@ -9339,3 +9339,46 @@ release `cb360de9ee6b421588aa459b756c47b7c5cb49fcd109aab33b9ddc58c61722de`.
 Two independent owned PID/start/group scans empty,KFD empty,modelstat unchanged,
 registry release matches. Standing original-FD/GLM-off waivers apply,no held-
 five-FD claim. No future grant; no following window admitted/frozen.
+
+
+### October21 — R178 isolated IQ2 half-wave component frozen
+
+Run `lie-iq2-halfwave-20261021-r178`, exact plan SHA256
+`3efce99e21c2ea3dff3f9654d113e3fd21886643108d51d93264fa2a1100327e`.
+One GPU-masked build-info and one synthetic original-IQ2 paired640x2560
+BM128/BN128/BK2 command. Sole change: split within-wave duplicate F16 operand
+reconstruction and exchange already-rounded bits. No weight/scale/WMMA order,
+compact LDS,barrier or F32 SwiGLU change.42parent GPU bodies/ABI unchanged;
+new kernel statically halves packed FMA but increases total instructions,no
+speed claim. CPU source/grid/ownership and4normal/sanitizer tests pass.
+Independent reviewer positive protocol plus20bad records and actual-plan stage/
+executable roundtrip plus13scope/stage defects pass without GPU work.
+
+Expected device checks:30complete F32 pairs,960independently decoded FP64
+witnesses,3changed-input graph replays with2distinct256thread kernels,110
+refusals,3nonpadded cases,valid8byte/non16byte output and full zero-input array.
+Timed arrays compare in full with both arms and the retained complete base
+array before16explicit earlier-record references deduplicate repeated bytes.
+No inferred/regenerated arrays or checksum-only numerical comparison. Eager
+complete-operator timing has64calls/arm,2conditioningcalls,2warmup+6measured
+alternating pairs per uniform/skew distribution. Numerical review before any
+timing verdict; no model t/s or public benchmark change.
+
+Predecessor R176 strong `b29a260809bcf5aa9a8e4e8cca293ece948fd02728b93bc5525ddaa9d49e0f53`,
+release `cb360de9ee6b421588aa459b756c47b7c5cb49fcd109aab33b9ddc58c61722de`.
+Fresh read-only boot/registry/KFD/modelstat match; fresh live gates before stage
+and during work remain mandatory. Standing original-FD/GLM-off waivers apply,
+no held-five-FD claim. CPU98C,fixture660s,review600s,whole1800s. Collection/hash,
+full independent replay,owned strong retirement/release/external scans end scope.
+No model inference/payload/hash/conversion,remote build/install/tuning,service,
+foreign cleanup or future grant. Normal R165 unchanged; MTP optimization paused.
+
+R178 terminal update: workload/reviewer/keeper exit0;21artifact hashes and exact
+local CPU replay pass. Strong SHA256
+`b3f86cc4b11df17cc28c3ea320908315f8a1fafd342d86acfba292cf5e4e08a0`,
+release SHA256 `ae2cc4261ccba224061934c76a433474736ee4362884c08b3367c2382ff9c4fd`.
+External two owned scans,KFD/ports and model metadata pass; registry tail matches
+release. Original-FD waiver used; no five-FD holding/release claim. Numerical
+qualification passes but complete component latency+0.989/+1.310%,0/6favorable
+pairs per distribution; candidate remains diagnostic-only. No further window
+frozen/admitted and no future grant.

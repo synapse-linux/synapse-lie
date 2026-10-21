@@ -14,7 +14,7 @@
   "C17_eligibility": "lie_qwen_routed_iq2_halfwave_eligible plus unchanged plan/binding validators",
   "default_enabled": false,
   "model_selector": false,
-  "GPU_qualified": false,
+  "GPU_qualified": true,
   "performance_claim": false,
   "qualification": "docs/development/validation/qwen-iq2-halfwave-build-2026-10-21.json",
   "oracle": {
@@ -30,5 +30,11 @@
     "source_inventory": "third_party/gufo-source.json",
     "source_inventory_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
     "source_inventory_file_key": "src/models/deepseek_v4_flash/kernels/rocm/iq2_tables.hip.hpp"
-  }
+  },
+  "GPU_qualification": "docs/development/validation/qwen-iq2-halfwave-2026-10-21.json",
+  "measured_component_latency_delta_pct": {
+    "6": 0.989409805014807,
+    "7": 1.3103618687214436
+  },
+  "decision": "Synthetic numerical qualification passed; component regressed in both distributions, no model/default promotion."
 }

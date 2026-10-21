@@ -4563,7 +4563,10 @@ No allocation,wait,new stream or normal model selector exists.
 Private template flag kHalfWaveDecode defaults false. Only duplicate within-wave
 F16 reconstruction is split; permlanex16 exchanges original rounded bits.
 Compact LDS layout,scale/codebook/half arithmetic,K16 WMMA/barriers and paired
-F32 SwiGLU remain. CPU/source/static/linked-image checks pass; built GPU fixture
-is not numerical/launch/latency evidence until it actually executes and passes
-independent complete-output review. The selected R165 product is unchanged.
+F32 SwiGLU remain. CPU/source/static/linked-image checks pass. Subsequent R178
+executes the exact linked fixture:30logical full-output pairs,960independent
+FP64witnesses,3graph replays and110refusals pass, including local full replay.
+Complete component latency regresses0.989%/1.310%; no model selector/default
+is admitted. The selected R165 product is unchanged. No shared ABI changed.
 [Build record](../development/validation/qwen-iq2-halfwave-build-2026-10-21.json).
+[GPU record](../development/validation/qwen-iq2-halfwave-2026-10-21.json).

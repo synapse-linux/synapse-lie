@@ -193,9 +193,12 @@ are unchanged.
     4normal/sanitizer host tests,42intact parent GPU bodies/ABI plus candidate.
     F16FMA32->16,but instructions1686->1718; static tradeoffs retained.
     [Build record](validation/qwen-iq2-halfwave-build-2026-10-21.json).
-  - [ ] R177 independent archive/FP64 reviewer with deliberate bad protocols,
-    then fresh bounded GPU full-output/graph/refusal/timing/closure gate.
-    No device numerical or latency verdict yet; no model/default selection.
+  - [x] R178 independent archive/FP64 reviewer and20deliberately bad protocols;
+    fresh GPU gate passes30complete logical pairs,960FP64witnesses,3graph
+    replays,110refusals,21hashes,exact local replay and external closure.
+    Uniform/skew latency+0.989/+1.310%,0/6favorable pairs each. Retain negative;
+    no model/default selection. Normal R165 unchanged.
+    [GPU record](validation/qwen-iq2-halfwave-2026-10-21.json).
     Wider P02 grouped-vector repeated-expert sharing remains separate/open.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
