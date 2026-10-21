@@ -1,5 +1,46 @@
 # DS4 / synapse-lie coordination
 
+## October21 — R193 failure closed; corrected R194 qualification closed
+
+R193 plan `fe2790a7cca632b8a862ee07e11f8d9a88a1734237ab7d231ac0cd1d4d1b7f15`
+stops during a negative binding test: fixture SIGABRT(-6), wrapper250,
+launcher1. No timing completes. Strong
+`f10099f435a8864ef076388f3b361f08409dd309d7b05ef7a3672f0a0ea04223`, release
+`6a3b8ca64c2b13606469b24c4629a99a88c6fab35fd3914bd836713b7af929f7`;
+two external owned-process/group/KFD/model/registry scans pass. The failure
+and incomplete raw archive remain retained;15 local metadata hashes verify.
+
+The corrected private host guard and unchanged GPU body run only under fresh
+R194 plan `fb0db0168b8cf72b449d091d6cfc1f00b1b7deacd20ad58d4f42ee6a1e8a4edf`,
+pinned to that released predecessor. Preflight, fixture, review, launcher and
+independent CPU replay exit0;21 hashes verify,20 artifacts are collected
+locally and the large full-array archive is retained/replayed remotely.
+Strong `8241820e9d0bc420a66a18f228b7858c52de08cffbee0e009d3cadfb7df49bed`;
+release `14c10c91f1448b2046e8bcbf599433eb5b3ee15a7b43c5c1bed34193544bbd5a`.
+External two-scan owned process/group/KFD/model/registry checks pass.
+
+Standing original-five-FD/GLM-off waivers apply to both exact scopes; no
+held/released-FD claim. No model inference, remote build/install/tuning,
+remaining owned GPU work or future grant. The candidate is not selected:
+complete-operator latency regresses7.134%. Any later scope needs fresh admission.
+
+## October21 — R192 synthetic SSM instrument closed
+
+Frozen plan `b998aa62ae981c6b31452c907ec0af0e8de10645602ce553ed3decc23ceb4043`
+executes one masked preflight and one bounded synthetic SSM fixture after the
+verified R191 release. Admission17:16:17Z; release17:16:49Z. Preflight, fixture,
+independent review, launcher and separate CPU replay exit0. All25 artifact
+hashes verify;24 are collected locally, with the large full-array archive
+retained/replayed remotely. Timer, exact-output and marker-overhead gates pass;
+resource causality and model throughput are not assessed.
+
+Strong `b8c2f411d6b26c6684d9fe9571f136dbc5fee21670864ac718aea1f9790d7e34`;
+release `8a7d5f47bef315a65978d7a89d41ddd8f4de6381302a7d5cddbb0ab52539c0d8`.
+Independent two-scan owned process/group/KFD/model/registry checks pass.
+Standing original-five-FD and GLM-off waivers apply; no held/released-FD claim.
+No model inference, remote build/install/tuning, remaining owned GPU work or
+future grant. A subsequent scope requires a fresh frozen plan and live checks.
+
 ## October21 — authorized ComfyUI stop; R191 closed on the new boot
 
 Explicit user authorization permits stopping the actual obstructing process.

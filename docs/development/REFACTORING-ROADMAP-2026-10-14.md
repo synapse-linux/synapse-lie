@@ -311,20 +311,32 @@ are unchanged.
         all 22 normal GPU bodies/metadata and nine host entries unchanged.
         Focused CPU ownership/sanitizer and timestamp-reader checks pass.
         [Build record](validation/qwen-ssm-stage-preparation-2026-10-21.json).
-      - [ ] Independently calibrate the timer, qualify all device outputs and
+      - [x] Independently calibrate the timer, qualify all device outputs and
         measure complete-operator marker overhead before interpreting intervals.
-        Marker registers/waits are known perturbations. No R185 GPU plan or
-        latency result exists; the broader resource-cause item stays open.
+        R192 passes all six clock-slope comparisons (maximum error0.443%),
+        22 full-array pairs/44 FP64 witnesses/48 timed-array comparisons and
+        three graph replays. Mean marker cost+2.071% passes the frozen limits;
+        individual samples and warmups are retained. The broader resource-
+        cause item stays open; issued-wave intervals are not additive latency.
         - [x] R186 local clock cross-check and independent reviewer: bounded
           short/long integer work, 16 guarded spans, 512 independent checksums,
           event/host envelopes and separate collection/clock/perturbation gates.
           Nine reader/schema tests and two normal/sanitizer CTest cases pass;
           native and R185 SSM probe bodies remain exact.
           [Preparation](validation/qwen-ssm-clock-preparation-2026-10-21.json).
-        - [ ] Execute the prepared fixture under a fresh plan bound to the
-          R191 new-boot release and live admission checks. Connectivity and
-          the ComfyUI blocker are resolved. No clock, stage-time or performance
-          result from this separate fixture is available yet.
+        - [x] Execute the prepared fixture as R192 under a fresh plan bound to
+          R191. All25 hashes, frozen and replayed review, strong closure and
+          external checks pass. The large raw array archive stays remote and
+          is independently CPU-replayed;24 artifacts are collected locally.
+          [Result](validation/qwen-ssm-stage-qualification-2026-10-21.json).
+        - [x] Isolate the observed SSM loop's A-fragment lifetime at unchanged
+          geometry/global lookahead. R194 lowers VGPR220 to216 with64 extra
+          static LDS loads, unchanged WMMA/barriers and zero scratch. All22
+          full-array pairs/44 FP64 witnesses/48 timed checks/three graph replays
+          pass; complete-operator4.774652 to5.115276ms (+7.134%),0/6 improving
+          pairs. Not selected. R193's missing private row-bound/fault and
+          R194's normal/ASan/UBSan correction are preserved. No model speedup
+          or resource-cause closure. [Result](validation/qwen-ssm-row-serial-qualification-2026-10-21.json).
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

@@ -1,5 +1,62 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — SSM row-fragment tradeoff rejected after complete qualification
+
+R194 tests the R192-directed loop hypothesis at native BM256/BN128/BK2,
+eight waves and unchanged global lookahead. One A row fragment at a time
+reduces VGPR220 to216, with the same49,152-byte LDS, zero private scratch,
+64 static WMMA instructions and two static CTA barriers. It adds64 static
+LDS vector reads. All22 native GPU bodies/metadata and nine public host entries
+remain byte-identical to the retained product; the private fixture binds the
+actual additional kernel and unchanged boundary operator.
+
+All11 cases,22 complete output pairs,44 FP64 witnesses,48 timed-array checks,
+three changed-input graph replays and19 GPU binding refusals pass. Four focused
+CTest cases pass, including the actual C17 binding gate under ASan/UBSan.
+The complete operator slows from4.774652 to5.115276ms/call (+7.134%); all six
+measured pairs are slower. No model benchmark or product promotion follows
+this negative component result. The selected R165 binary hash is unchanged.
+
+The first attempt R193 is preserved: its private host wrapper omitted the
+8192-row qualification limit, admitted the deliberately invalid8193-row
+case, and caused a GPU fault before timing. R194 adds a tested C17 pre-launch
+binding gate; all GPU bodies remain identical. The original failure, incomplete
+archive, strong closure and external checks remain retained. An initial local
+LeakSanitizer failure under sandbox ptrace is also retained; the unchanged
+sanitizer executable passes outside that wrapper.
+
+R194 commands, independent review and CPU replay pass;21 hashes verify,
+20 artifacts are collected locally and the raw arrays stay/replay remotely.
+External closure passes; sampled CPU/GPU maxima75.625/43 C. This closes the
+isolated register/LDS tradeoff, not P01/P02/P05 or the2300 PP/37 AR objective.
+[Result](development/validation/qwen-ssm-row-serial-qualification-2026-10-21.json);
+[preserved failure](development/validation/qwen-ssm-row-serial-failure-2026-10-21.json).
+
+## October21 — SSM internal timer qualified; no product speed claim
+
+R192 executes the prepared R186 synthetic fixture. The masked preflight,
+fixture, frozen review, launcher and independent CPU replay all pass. All25
+artifact hashes verify;24 artifacts are collected locally and the large raw
+array archive is retained and replayed on .157. Eleven cases,22 complete array
+pairs,44 FP64 witness pairs,48 timed-array comparisons and three changed-input
+graph replays pass. The original R165 inference build remains selected.
+
+All six clock-slope comparisons agree with HIP events within0.443%. The markers
+increase complete-operator latency from4.744319 to4.842593ms/call on average
+(+2.071%), within the predeclared instrument limits. Individual deltas from
+-3.702% to+6.528% and warmups remain retained. This qualifies the instrument;
+it is not a performance improvement. Per-wave loop intervals have medians
+0.151–0.157ms versus0.022–0.027ms for issued epilogue work. These overlapping
+intervals cannot be added as kernel latency, and final stores are not drained
+by the last marker. Memory/occupancy/stall causality remains open.
+
+The next isolated hypothesis keeps the native SSM shape and global lookahead,
+but visits one output-row fragment at a time. It trades fewer live A fragments
+for repeated B reads from LDS. Machine-code proof, full-output qualification
+and complete-operator timing are required before any model-path selection.
+Strong closure and independent external checks pass; sampled CPU/GPU maxima
+76.625/50 C. [Portable result](development/validation/qwen-ssm-stage-qualification-2026-10-21.json).
+
 ## October21 — blocker stopped; idle-gap counter failure reproduced
 
 The owner explicitly authorized terminating obstructing processes. The only

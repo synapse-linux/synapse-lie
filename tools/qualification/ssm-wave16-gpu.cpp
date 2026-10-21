@@ -23,10 +23,22 @@ static constexpr bool kStage=true;
 #else
 static constexpr bool kStage=false;
 #endif
+#if defined(LIE_QWEN_SSM_ROW_SERIAL_DIAGNOSTIC) && LIE_QWEN_SSM_ROW_SERIAL_DIAGNOSTIC
+#include "ssm-row-serial-probe.h"
+static constexpr bool kRowSerial=true;
+#else
+static constexpr bool kRowSerial=false;
+#endif
 
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
+#if defined(LIE_QWEN_SSM_ROW_SERIAL_DIAGNOSTIC) && LIE_QWEN_SSM_ROW_SERIAL_DIAGNOSTIC
+static constexpr auto CandidateSsm=lie_qualify_ssm_row_serial;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
+static constexpr unsigned kVariant=1;
+static constexpr const char *kVariantField="a_row_serial";
+static constexpr const char *kOperator="ssm-row-serial";
+#elif defined(LIE_QWEN_SSM_STAGE_DIAGNOSTIC) && LIE_QWEN_SSM_STAGE_DIAGNOSTIC
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=3;
 static constexpr const char *kVariantField="stage_marks";
@@ -302,7 +314,7 @@ int main(int argc,char**argv) {
         require(type==hipGraphNodeTypeKernel,"Unexpected SSM graph node");
         hipKernelNodeParams params{};check(hipGraphKernelNodeGetParams(node,&params));
         require(params.blockDim.y==1&&params.blockDim.z==1,"Unexpected SSM block shape");
-        if((kGroup4 || kInputLate || kStage) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
+        if((kGroup4 || kInputLate || kStage || kRowSerial) && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
           require(projections<2 && params.blockDim.x==256,"Unexpected grouped projection");
           projection_functions[projections++]=params.func;
         }
@@ -322,7 +334,7 @@ int main(int argc,char**argv) {
           ++native_blocks;
         }
       }
-      if constexpr(kGroup4 || kInputLate || kStage){
+      if constexpr(kGroup4 || kInputLate || kStage || kRowSerial){
         require(native_blocks==4 && wave16_blocks==0 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");

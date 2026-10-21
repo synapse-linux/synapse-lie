@@ -22,12 +22,13 @@ class ReachedArrayPhase(Exception):
 class SchemaDispatch(unittest.TestCase):
     def test_review_entry_preserves_legacy_and_new_modes(self):
         modes = [
-            ('wave16', (False, False, False, False)),
-            ('group4', (True, False, False, False)),
-            ('input-late', (False, True, False, False)),
-            ('feature-reuse', (False, False, True, False)),
-            ('stages', (False, False, False, True)),
-            ('stages.v2', (False, False, False, True)),
+            ('wave16', (False, False, False, False, False)),
+            ('group4', (True, False, False, False, False)),
+            ('input-late', (False, True, False, False, False)),
+            ('feature-reuse', (False, False, True, False, False)),
+            ('stages', (False, False, False, True, False)),
+            ('stages.v2', (False, False, False, True, False)),
+            ('row-serial', (False, False, False, False, True)),
         ]
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -42,9 +43,9 @@ class SchemaDispatch(unittest.TestCase):
                     }).encode()
                     (root / 'plan.json').write_bytes(raw)
 
-                    def inspect(logs, group4, input_late, feature_reuse, stage):
+                    def inspect(logs, group4, input_late, feature_reuse, stage, row_serial):
                         self.assertEqual(logs, [{'entry_probe': True}])
-                        actual = (group4, input_late, feature_reuse, stage)
+                        actual = (group4, input_late, feature_reuse, stage, row_serial)
                         self.assertTrue(all(type(x) is bool for x in actual))
                         self.assertEqual(actual, flags)
                         raise ReachedArrayPhase
@@ -54,6 +55,29 @@ class SchemaDispatch(unittest.TestCase):
                             review.check(root, hashlib.sha256(raw).hexdigest())
                         with self.assertRaises(AssertionError):
                             review.check(root, '0' * 64)
+
+
+    def test_row_serial_requires_distinct_selected_functions_and_keeps_slow_pair(self):
+        logs = [dict(case=i, rows=n, graph=7 <= i < 10,
+                     mismatched_values=0, guards=True, required_stores=True,
+                     arrays=2, a_row_serial=1) for i, n in enumerate(review.ROWS)]
+        logs.append(dict(dispatch_graph=True, kernel_nodes=4, block256=4,
+                         block512=0, distinct_projection_functions=2))
+        for i in range(8):
+            logs.append(dict(timing_round=i, warmup=i<2, first=i%2, calls=3,
+                             native_ms=12.0, candidate_ms=15.0 if i==7 else 12.0))
+            logs.append(dict(timing_full_arrays_verified=True, round=i, banks=3,
+                             arms=2, reference_case=10,
+                             deduplicated_to_retained_full_arrays=True))
+        logs.append(dict(complete=True, cases=11, graph_replays=3, refusals=19,
+                         closed=True, archive_closed=True, performance_assessed=True))
+        result = review.log_check(logs, False, row_serial=True)
+        self.assertEqual(result['candidate_ms_per_call'], 25/6)
+        with self.assertRaises(AssertionError):
+            review.log_check(logs, False, input_late=True)
+        logs[11]['distinct_projection_functions'] = 1
+        with self.assertRaises(AssertionError):
+            review.log_check(logs, False, row_serial=True)
 
 
 if __name__ == '__main__':

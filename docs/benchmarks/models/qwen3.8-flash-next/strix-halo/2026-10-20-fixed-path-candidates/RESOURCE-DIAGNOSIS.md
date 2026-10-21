@@ -5,6 +5,77 @@ R181 qualifies one specific wave/LDS counter group on the actual gfx1151 host.
 The selected R165 inference binary is unchanged. This diagnostic is not a
 throughput comparison, a measured DRAM ceiling, or an occupancy measurement.
 
+## SSM A-fragment lifetime: lower register count loses
+
+R194 changes only the private SSM loop's visit order and compiler scheduling
+anchors. It retains one output-row A fragment while visiting eight token tiles,
+then rereads B from LDS for the second row. Global lookahead, tile geometry,
+each accumulator's K16 order, Q8 reconstruction, convolution/history, tails
+and boundary kernel remain unchanged. The selected product is not modified.
+
+| Comparison | Native | Row-serial candidate |
+|---|---:|---:|
+| VGPR per thread | 220 | 216 |
+| LDS bytes per block | 49152 | 49152 |
+| Private scratch bytes | 0 | 0 |
+| Static WMMA instructions | 64 | 64 |
+| Static CTA barriers | 2 | 2 |
+| Static LDS vector loads, whole emitted body | 232 | 296 |
+| Complete operator at2048 rows, ms/call | 4.774652 | 5.115276 |
+
+All six measured pairs regress; aggregate latency is+7.134%. All eight timing
+pairs, including the two predeclared warmups, remain in the portable record.
+The three-bank graph comparison includes the projection and boundary kernel.
+Eleven cases/22 full-output pairs,44 FP64 witnesses,48 timed-array comparisons,
+three changed-input graph replays and19 invalid GPU binding refusals pass.
+This rejects the tested register/LDS/issue-order tradeoff. It does not isolate
+LDS bandwidth as its sole cause, measure occupancy, or establish a device limit.
+
+R193 first failed before timing because the private host wrapper admitted the
+deliberate8193-row invalid-binding check. The corrected C17 gate in R194 passes
+eight valid shapes and21 invalid bindings, normally and under ASan/UBSan.
+All GPU instructions are unchanged from R193; its failure and clean external
+closure remain retained. R194 frozen/replayed review and21 hashes pass, with
+20 artifacts collected locally and the raw archive retained/replayed remotely.
+Strong release and external checks pass; sampled CPU/GPU maxima75.625/43 C.
+[Qualification](../../../../../development/validation/qwen-ssm-row-serial-qualification-2026-10-21.json);
+[failure record](../../../../../development/validation/qwen-ssm-row-serial-failure-2026-10-21.json).
+
+## SSM internal intervals: R192 instrument qualification passes
+
+R192 runs the unchanged R186 fixture after the R191 release. Full-output,
+FP64 witness, graph-replay, timestamp and independent-review gates pass;
+25 hashes verify. The large raw arrays are retained remotely and independently
+CPU-replayed; the other24 artifacts are collected locally. Strong closure and
+external process/group/KFD/model/registry checks pass.
+
+| Measurement | Result |
+|---|---:|
+| Clock slope maximum relative difference from HIP events, six pairs | 0.443% |
+| Native complete operator, three distinct banks per arm | 4.744319 ms/call |
+| Instrumented complete operator | 4.842593 ms/call |
+| Mean marker cost | +2.071% |
+| Individual marker-cost range, all six measured pairs retained | -3.702% to +6.528% |
+| Per-wave loop interval medians, measured 2K rounds | 0.151–0.157 ms |
+| Per-wave epilogue interval medians, same rounds | 0.022–0.027 ms |
+
+The predeclared instrument limits are absolute mean cost5% and individual
+cost10%; these are observation-qualification bounds, not minimum gain rules.
+The native/instrumented comparison includes the separate convolution boundary
+kernel. Clock calibration establishes target rate consistency, not an absolute
+physical-clock standard. The loop marker includes hoisted setup and the final
+block barrier; the last marker precedes global-store retirement. Wave intervals
+overlap and must not be summed or converted into whole-operator stall shares.
+
+The loop is the larger observed issued-work interval. This motivates one
+isolated A-fragment-lifetime comparison at unchanged BM256/BN128/BK2/eight-wave
+geometry and global lookahead. One row fragment at a time can lower live
+register demand but repeats B LDS reads. Machine-code evidence and measured
+complete-operator cost must decide the tradeoff. The existing failed input-late
+variant removed B global lookahead; this proposal retains it. No bandwidth,
+occupancy, LDS-bank cause, model speedup or default change is established.
+[Portable result](../../../../../development/validation/qwen-ssm-stage-qualification-2026-10-21.json).
+
 ## Idle-gap control: counter persistence fails
 
 R191 executes the prepared R184 known-work scope on the new boot after the

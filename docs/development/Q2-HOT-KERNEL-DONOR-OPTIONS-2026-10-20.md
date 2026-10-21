@@ -886,10 +886,11 @@ without discarding qualified small gains already selected.
 The October21 owner direction check keeps the following order within these
 existing items:
 
-1. Close one bounded counter discriminator, R184, then either use qualified
-   evidence or retain the instrument limitation. R184 is locally ready but
-   its SSH connection failed before stage; it has no device result. Repairing
-   the profiler indefinitely is not the optimization objective.
+1. The bounded counter discriminator prepared as R184 now runs as R191:
+   full outputs pass but both controls lose LDS counts immediately after an
+   idle gap. Retain this instrument limitation. R192 then qualifies the
+   independent SSM timer/output/marker-cost instrument. Repairing the profiler
+   indefinitely is not the optimization objective.
 2. Select one distinct complete-operator mechanism in the dominant reached
    dense/expert/HC paths. Price stored weights, reconstructed fragments,
    intermediate traffic and repeated reads at the actual shape. Use fixed
@@ -938,3 +939,22 @@ required. No latency, resource cause or default change is claimed. This is
 preparation inside the existing diagnosis item, not another completed family
 or a new performance variant.
 [R185 preparation](validation/qwen-ssm-stage-preparation-2026-10-21.json).
+
+R192 now closes those device gates: clock slope error at most0.443%,22 exact
+full-array pairs,44 FP64 witnesses,48 timed-array comparisons and three graph
+replays pass. Markers add2.071% mean complete-operator time, within frozen
+instrument limits; every individual delta is retained. The observed loop
+interval is longer than issued epilogue work, without resolving memory/stall
+causality. The next isolated comparison reduces simultaneous A-row fragments
+at the native shape/global lookahead, explicitly pricing repeated B LDS reads.
+This remains an unselected hypothesis until code, output and complete-operator
+qualification. [R192 result](validation/qwen-ssm-stage-qualification-2026-10-21.json).
+
+R194 now measures that specific tradeoff. The native GPU bodies remain exact;
+the private candidate lowers VGPR220 to216 but adds64 static LDS vector loads.
+Full-array/FP64/graph qualification passes, while complete-operator time rises
+4.774652 to5.115276ms (+7.134%), with0/6 improving pairs. It stays unselected.
+This rules out this row-serial fragment policy at the tested shape; it does
+not establish an occupancy/bandwidth ceiling or close the broader P01/P02/P05
+mechanisms. R193's invalid-binding fault and its corrected pre-launch CPU gate
+are retained. [Result](validation/qwen-ssm-row-serial-qualification-2026-10-21.json).

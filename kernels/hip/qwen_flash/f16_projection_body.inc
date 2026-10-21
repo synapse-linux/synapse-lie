@@ -273,6 +273,39 @@
     __builtin_amdgcn_sched_barrier(0);
 #pragma unroll
     for (int kb = 0; kb < BK; ++kb) {
+#if defined(LIE_QWEN_SSM_A_ROW_SERIAL) && LIE_QWEN_SSM_A_ROW_SERIAL
+      // Private qualification instance only. Keep one output-row fragment
+      // live while visiting its token tiles. This rereads B from LDS for the
+      // second row tile; global A/B lookahead and each accumulator's K order
+      // are unchanged. The tradeoff must be measured as a complete operator.
+      static_assert(kSsmConv && !kHalfWeights && !kHcUpChains &&
+                    BM == 256 && BN == 128 && BK == 2 && WM == 8 && WN == 1);
+#pragma unroll
+      for (int i = 0; i < kWaveRowTiles; ++i) {
+        const int row = (((wave_row * kWaveRowTiles) + i) * 16) + sub_lane;
+        uint4 a[4];
+#pragma unroll
+        for (int q = 0; q < 4; ++q) a[q] = s_a[kb][row][swizzle(row, q)];
+        v16h a_lo, a_hi;
+        __builtin_memcpy(&a_lo, &a[0], 32);
+        __builtin_memcpy(&a_hi, &a[2], 32);
+#pragma unroll
+        for (int j = 0; j < kWaveTokTiles; ++j) {
+          const int t = (((wave_tok * kWaveTokTiles) + j) * 16) + sub_lane;
+          uint4 b[4];
+#pragma unroll
+          for (int q = 0; q < 4; ++q) b[q] = s_b[kb][t][swizzle(t, q)];
+          v16h b_lo, b_hi;
+          __builtin_memcpy(&b_lo, &b[0], 32);
+          __builtin_memcpy(&b_hi, &b[2], 32);
+          acc[i][j] = Wmma(a_lo, b_lo, acc[i][j]);
+          acc[i][j] = Wmma(a_hi, b_hi, acc[i][j]);
+        }
+        // Compiler anchor: keep the next A row out of this fragment lifetime.
+        // This does not add a GPU barrier or change cross-wave ownership.
+        __builtin_amdgcn_sched_barrier(0);
+      }
+#else
       v16h a_lo[kWaveRowTiles];
       v16h a_hi[kWaveRowTiles];
 #pragma unroll
@@ -314,6 +347,7 @@
         __builtin_amdgcn_sched_barrier(0);
 #endif
       }
+#endif
     }
     __syncthreads();
   }

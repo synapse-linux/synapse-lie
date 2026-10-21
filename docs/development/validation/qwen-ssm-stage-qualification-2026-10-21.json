@@ -1,0 +1,466 @@
+{
+  "schema": "synapse-lie.ssm-stage-qualification.v1",
+  "run": "lie-ssm-stages-20261021-r192",
+  "plan_sha256": "b998aa62ae981c6b31452c907ec0af0e8de10645602ce553ed3decc23ceb4043",
+  "selected_product_changed": false,
+  "selected_product_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+  "fixture_sha256": "8c7ddaf76d19f9b5e34afb84177a86d18fd5b7ed09637bccfbc8ff04caddfc14",
+  "fixture_scope": {
+    "K": 2560,
+    "M": 16384,
+    "block_threads": 256,
+    "channels": 10240,
+    "clock_cases": 16,
+    "distinct_banks": 3,
+    "numerical_cases": 11,
+    "taps": 4,
+    "timing_pairs": 8,
+    "wave_size": 32
+  },
+  "admission": {
+    "at": "2026-10-21T17:16:17.175201+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "b998aa62ae981c6b31452c907ec0af0e8de10645602ce553ed3decc23ceb4043",
+    "preflight_exits": {
+      "fixture": 0
+    },
+    "supervisor_pid": 2615,
+    "supervisor_start_ticks": 414691
+  },
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 24,
+    "artifact_hashes_verified": 25,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "b8c2f411d6b26c6684d9fe9571f136dbc5fee21670864ac718aea1f9790d7e34",
+    "release_sha256": "8a7d5f47bef315a65978d7a89d41ddd8f4de6381302a7d5cddbb0ab52539c0d8",
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "error": null
+  },
+  "review_sha256": "76e054c898cbbc1966d06dce27d7533fb4641054d8bafbd26fd9332cc8708b7f",
+  "qualification": {
+    "cases": 11,
+    "full_array_pairs": 22,
+    "graph_replays": 3,
+    "fp64_witness_pairs": 44,
+    "negative_controls": 22,
+    "timed_complete_array_comparisons": 48,
+    "compared_bytes": 2400316160,
+    "exact_bits": true,
+    "guards": true,
+    "model_inference": false,
+    "quality_assessed": false,
+    "performance_assessed": false,
+    "timer_calibration_qualified": true,
+    "stage_intervals_qualified": true,
+    "resource_cause_qualified": false
+  },
+  "clock_rate_khz": 99810,
+  "timer_calibration": {
+    "qualified": true,
+    "samples": [
+      {
+        "round": 0,
+        "iterations": 65536,
+        "warmup": true,
+        "event_ms": 5.13534594,
+        "wall_ms": 2.047650536018435
+      },
+      {
+        "round": 0,
+        "iterations": 1048576,
+        "warmup": true,
+        "event_ms": 16.2695255,
+        "wall_ms": 16.24542630998898
+      },
+      {
+        "round": 1,
+        "iterations": 1048576,
+        "warmup": true,
+        "event_ms": 16.2238598,
+        "wall_ms": 16.242580903717062
+      },
+      {
+        "round": 1,
+        "iterations": 65536,
+        "warmup": true,
+        "event_ms": 1.02724898,
+        "wall_ms": 1.0153692014828173
+      },
+      {
+        "round": 2,
+        "iterations": 65536,
+        "warmup": false,
+        "event_ms": 1.02744997,
+        "wall_ms": 1.0155695822061919
+      },
+      {
+        "round": 2,
+        "iterations": 1048576,
+        "warmup": false,
+        "event_ms": 16.2258205,
+        "wall_ms": 16.244504558661458
+      },
+      {
+        "round": 3,
+        "iterations": 1048576,
+        "warmup": false,
+        "event_ms": 16.259697,
+        "wall_ms": 16.24674882276325
+      },
+      {
+        "round": 3,
+        "iterations": 65536,
+        "warmup": false,
+        "event_ms": 1.02769005,
+        "wall_ms": 1.0158501152189159
+      },
+      {
+        "round": 4,
+        "iterations": 65536,
+        "warmup": false,
+        "event_ms": 1.02329004,
+        "wall_ms": 1.0159703436529406
+      },
+      {
+        "round": 4,
+        "iterations": 1048576,
+        "warmup": false,
+        "event_ms": 16.2304668,
+        "wall_ms": 16.249153391443745
+      },
+      {
+        "round": 5,
+        "iterations": 1048576,
+        "warmup": false,
+        "event_ms": 16.2581444,
+        "wall_ms": 16.24526600541028
+      },
+      {
+        "round": 5,
+        "iterations": 65536,
+        "warmup": false,
+        "event_ms": 1.09536302,
+        "wall_ms": 1.0153291253381425
+      },
+      {
+        "round": 6,
+        "iterations": 65536,
+        "warmup": false,
+        "event_ms": 1.02713096,
+        "wall_ms": 1.015489429916842
+      },
+      {
+        "round": 6,
+        "iterations": 1048576,
+        "warmup": false,
+        "event_ms": 16.2275066,
+        "wall_ms": 16.246388137461174
+      },
+      {
+        "round": 7,
+        "iterations": 1048576,
+        "warmup": false,
+        "event_ms": 16.2277451,
+        "wall_ms": 16.246588518184552
+      },
+      {
+        "round": 7,
+        "iterations": 65536,
+        "warmup": false,
+        "event_ms": 1.02736998,
+        "wall_ms": 1.0157298867848914
+      }
+    ],
+    "comparisons": [
+      {
+        "round": 2,
+        "event_delta_ms": 15.198370530000002,
+        "wall_delta_ms": 15.228934976455266,
+        "relative_error": 0.002011034432601422,
+        "qualified": true
+      },
+      {
+        "round": 3,
+        "event_delta_ms": 15.232006949999999,
+        "wall_delta_ms": 15.230898707544336,
+        "relative_error": 7.275748096102763e-05,
+        "qualified": true
+      },
+      {
+        "round": 4,
+        "event_delta_ms": 15.20717676,
+        "wall_delta_ms": 15.233183047790805,
+        "relative_error": 0.0017101325381585486,
+        "qualified": true
+      },
+      {
+        "round": 5,
+        "event_delta_ms": 15.162781379999998,
+        "wall_delta_ms": 15.229936880072136,
+        "relative_error": 0.004428969750940093,
+        "qualified": true
+      },
+      {
+        "round": 6,
+        "event_delta_ms": 15.20037564,
+        "wall_delta_ms": 15.230898707544332,
+        "relative_error": 0.00200804692378842,
+        "qualified": true
+      },
+      {
+        "round": 7,
+        "event_delta_ms": 15.20037512,
+        "wall_delta_ms": 15.230858631399661,
+        "relative_error": 0.0020054446787667324,
+        "qualified": true
+      }
+    ],
+    "max_relative_error": 0.1,
+    "checksum_values_verified": 512,
+    "method": "Differences of long/short HIP events versus wall-clock intervals; host envelope checked.",
+    "scope": "Target clock-rate consistency, not absolute physical-clock accuracy or a resource-cause verdict."
+  },
+  "complete_operator_instrumentation": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.2164574,
+        "candidate_ms": 14.5609808
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.3713198,
+        "candidate_ms": 14.026556
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.9353266,
+        "candidate_ms": 14.7254429
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.3296051,
+        "candidate_ms": 14.0864305
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.8612146,
+        "candidate_ms": 14.7404823
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.4552317,
+        "candidate_ms": 14.4222364
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 14.1006699,
+        "candidate_ms": 15.0211325
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 14.7156849,
+        "candidate_ms": 14.1709433
+      }
+    ],
+    "native_ms_per_call": 4.744318488888889,
+    "model_throughput_claim": false,
+    "instrumentation_delta_pct": 2.0714075678599064,
+    "instrumented_ms_per_call": 4.8425926611111105
+  },
+  "perturbation": {
+    "qualified": true,
+    "mean_delta_pct": 2.0714075678599286,
+    "individual_delta_pct": [
+      5.669880029937713,
+      -1.6970083844110917,
+      6.34336690812074,
+      -0.2282585342440524,
+      6.527793406467874,
+      -3.7017753757421112
+    ],
+    "max_abs_mean_delta_pct": 5,
+    "max_abs_individual_delta_pct": 10
+  },
+  "measured_stage_records": [
+    {
+      "kind": 1,
+      "index": 2,
+      "rows": 2048,
+      "waves": 8192,
+      "loop_issue_to_barrier_ms": {
+        "min": 0.09357779781585011,
+        "median": 0.1517282837391043,
+        "p95": 0.16964232040877666,
+        "max": 0.2071535918244665
+      },
+      "epilogue_issue_ms": {
+        "min": 0.003206091573990582,
+        "median": 0.02424606752830378,
+        "p95": 0.05398256687706643,
+        "max": 0.08512173128944996
+      },
+      "all_wave_marker_span_ms": 4.781765354172928,
+      "additive_latency": false,
+      "store_completion_included": false
+    },
+    {
+      "kind": 1,
+      "index": 3,
+      "rows": 2048,
+      "waves": 8192,
+      "loop_issue_to_barrier_ms": {
+        "min": 0.09141368600340648,
+        "median": 0.15112714156898108,
+        "p95": 0.1704839194469492,
+        "max": 0.22534816150686304
+      },
+      "epilogue_issue_ms": {
+        "min": 0.0038072337441138163,
+        "median": 0.022983668971044986,
+        "p95": 0.05081655144775073,
+        "max": 0.07790802524797115
+      },
+      "all_wave_marker_span_ms": 4.716801923654945,
+      "additive_latency": false,
+      "store_completion_included": false
+    },
+    {
+      "kind": 1,
+      "index": 4,
+      "rows": 2048,
+      "waves": 8192,
+      "loop_issue_to_barrier_ms": {
+        "min": 0.09694419396854023,
+        "median": 0.15281033964532612,
+        "p95": 0.1725278028253682,
+        "max": 0.2232241258390943
+      },
+      "epilogue_issue_ms": {
+        "min": 0.003486624586714758,
+        "median": 0.023845306081554954,
+        "p95": 0.05249974952409578,
+        "max": 0.06921150185352169
+      },
+      "all_wave_marker_span_ms": 4.7844103797214705,
+      "additive_latency": false,
+      "store_completion_included": false
+    },
+    {
+      "kind": 1,
+      "index": 5,
+      "rows": 2048,
+      "waves": 8192,
+      "loop_issue_to_barrier_ms": {
+        "min": 0.11361587015329125,
+        "median": 0.15725879170423807,
+        "p95": 0.18082356477306882,
+        "max": 0.21011922653040777
+      },
+      "epilogue_issue_ms": {
+        "min": 0.0034064722973649935,
+        "median": 0.027311892595932273,
+        "p95": 0.05406271916641619,
+        "max": 0.08804728985071636
+      },
+      "all_wave_marker_span_ms": 4.950205390241459,
+      "additive_latency": false,
+      "store_completion_included": false
+    },
+    {
+      "kind": 1,
+      "index": 6,
+      "rows": 2048,
+      "waves": 8192,
+      "loop_issue_to_barrier_ms": {
+        "min": 0.09906822963630899,
+        "median": 0.15565574591724277,
+        "p95": 0.17320909728484118,
+        "max": 0.20458871856527402
+      },
+      "epilogue_issue_ms": {
+        "min": 0.003446548442039876,
+        "median": 0.02358481114116822,
+        "p95": 0.05534515579601242,
+        "max": 0.08700531008916942
+      },
+      "all_wave_marker_span_ms": 4.86788898907925,
+      "additive_latency": false,
+      "store_completion_included": false
+    },
+    {
+      "kind": 1,
+      "index": 7,
+      "rows": 2048,
+      "waves": 8192,
+      "loop_issue_to_barrier_ms": {
+        "min": 0.10303576795912234,
+        "median": 0.1566977256787897,
+        "p95": 0.17393046788898908,
+        "max": 0.1883578799719467
+      },
+      "epilogue_issue_ms": {
+        "min": 0.003927462178138463,
+        "median": 0.02220218414988478,
+        "p95": 0.05005510469892796,
+        "max": 0.07558360885682797
+      },
+      "all_wave_marker_span_ms": 4.784009618274722,
+      "additive_latency": false,
+      "store_completion_included": false
+    }
+  ],
+  "sampled_temperature_peak_c": {
+    "amdgpu/temp1_input": 50.0,
+    "k10temp/temp1_input": 76.625
+  },
+  "source_sha256": {
+    "tools/qualification/ssm-stage-probe.hip": "c0742f8384f64b49416d994e97d2ebb6081d1815f5adefb2a07b3e064b1c86d9",
+    "tools/qualification/ssm-wave16-gpu.cpp": "2e5f229e0ee80afceef89c3341ec36352d4ffad6d619795bb70f36b92085c58d",
+    "tools/qualification/review-ssm-stages.py": "571f28dcc388a5903eeda1b264540a889be0800a0169ea0904d59a984117e028",
+    "tools/qualification/review-ssm-wave16.py": "e958741ef73110175b4d275126354faf6cef614a4ccdf401377d881ef36f3bdd"
+  },
+  "frozen_body_sha256": "08e7426f266db0914c7cb10624c686507b6e7f5c38afc0e63c7b9cd6f85f0067",
+  "interpretation": [
+    "The loop interval includes compiler-hoisted setup, all K blocks and the terminal block barrier.",
+    "The epilogue interval precedes final global-store retirement.",
+    "Per-wave intervals overlap and must not be added as operator latency.",
+    "The marker cost is measured with three distinct operand banks and the separate convolution boundary kernel.",
+    "The clock agrees with HIP-event slope on this target; absolute physical-clock accuracy is not claimed.",
+    "The loop dominates observed issued-work intervals, but memory stalls, bank conflicts, occupancy and bandwidth causes remain unresolved."
+  ],
+  "next_hypothesis": "Isolate A-fragment lifetime at the same SSM geometry and unchanged global lookahead: one row tile at a time reduces simultaneous A fragments but rereads B from LDS. Require machine-code evidence before full-array and complete-operator qualification.",
+  "future_grant": false,
+  "remaining_owned_gpu_work": false,
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r192-ssm-stages"
+}
