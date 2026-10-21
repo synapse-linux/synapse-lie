@@ -234,6 +234,18 @@ are unchanged.
     fixed-operand dependency/reuse discriminator. Do not use the collapsed
     ratios or only the first seven rows to choose a bank-layout optimization.
     The selected R165 binary remains unchanged; R179 remains deferred.
+    - [x] R184 bounded idle-gap control prepared: identical R181 GPU
+      instructions/descriptors/metadata, optional 200ms host interval, four
+      profiler invocations and 40 expected complete arrays. Local build,
+      reader/persistence rejection checks and actual stage roundtrip pass.
+    - [ ] Execute and review R184 after fresh connectivity/live checks.
+      The first SSH attempt exits255 (`No route to host`) before stage;
+      a single read-only connection retry also fails. No GPU result exists.
+      [Preparation record](validation/qwen-lds-gap-preparation-2026-10-21.json).
+    - [ ] Use that bounded result to choose a dominant-family discriminator.
+      If counters remain invalid, continue with fixed-operand complete-operator
+      dependency/reuse comparisons; instrument repair is not a prerequisite
+      for all P01/P02/P05 work. Preserve the separate ordinary-AR diagnosis.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

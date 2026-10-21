@@ -9382,3 +9382,29 @@ release. Original-FD waiver used; no five-FD holding/release claim. Numerical
 qualification passes but complete component latency+0.989/+1.310%,0/6favorable
 pairs per distribution; candidate remains diagnostic-only. No further window
 frozen/admitted and no future grant.
+
+### R184 known-work idle-gap counter control frozen — 2026-10-21
+
+Plan `2f84a3186f9e469337e079ef180edfbed30ddc86530cbac6c7ecd747f8bac422`,
+label `lie-lds-gap-20261021-r184`: four synthetic profiler invocations,
+contiguous and distinct same-bank LDS addresses without/with one 200 ms host
+gap before repetition 5. Forty complete output arrays and guards; GPU
+instructions/descriptors/metadata match R181. HIP compiler unique symbol ID
+changes the whole-module hash and is separately recorded. No model inference
+or throughput claim. Local reviewer/reader/runner checks pass, including
+actual stage roundtrip. The exact R183 release remains the live predecessor.
+
+Standing original-five-FD/GLM-off waivers apply; no held/released-FD claim.
+Fresh registry/boot/KFD/modelstat/memory/thermal gates remain mandatory before
+stage and during bounded work. CPU98C, 180s per command, 1800s total; owned
+strong closure/release and independent external checks complete the scope.
+No remote build/install/tuning/model hash/mutation/foreign cleanup or future
+grant. A collection pass does not imply counter persistence qualification.
+
+R184 launch returned SSH255 before TCP connection: `No route to host`. No
+remote stage, admission, GPU command or registry event occurred from this
+attempt; the empty runner stdout and actual launcher receipt are retained.
+One subsequent read-only SSH check also returned255. No claim is made that
+the device is currently free. R183 is the last observed release; a later
+attempt requires fresh connectivity and live predecessor checks. No future
+grant and no held/released-FD claim.

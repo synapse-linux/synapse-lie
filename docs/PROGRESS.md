@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — direction check and bounded counter-persistence control
+
+The existing roadmap now explicitly sequences one bounded resource
+discriminator, a complete-operator mechanism on a dominant reached family,
+component/phase reconciliation and current-composition acceptance. The
+PP2048 trace's largest three families account for81.578% of summed kernel
+time; their resource cause remains unqualified. Ordinary AR, readiness tails
+and256K/C1–C8/HTTP/task quality remain separate open work. No P01–P07 family
+or owner throughput target closes in this delivery.
+
+R184 is locally ready: the original known-work GPU instructions, descriptors
+and metadata are unchanged, with one optional200ms host pause. Four synthetic
+counter invocations would save40 complete arrays. Build/reader/persistence/
+actual-stage checks pass; earlier local audit failures remain retained.
+The SSH launch exits255 (`No route to host`) before stage; one read-only retry
+also fails. No GPU command or inference runs, and counter persistence is
+unmeasured. Last observed predecessor remains R183; later machine availability
+is unknown. No selected product, ABI or throughput change.
+[Preparation record](development/validation/qwen-lds-gap-preparation-2026-10-21.json).
+
 ## October21 — scalar counter calibration complete; model-resource cause still open
 
 R181 calibrates one actual gfx1151 wave/LDS counter group using the same

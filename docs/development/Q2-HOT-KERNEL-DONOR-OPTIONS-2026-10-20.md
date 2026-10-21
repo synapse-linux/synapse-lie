@@ -859,3 +859,30 @@ complete-operator dependency/reuse evidence independent of these counters.
 Do not spend the next window on the small pending HC variant or an undirected
 geometry sweep. This leaves P01–P07 and the broader acceptance gates open,
 without discarding qualified small gains already selected.
+
+The October21 owner direction check keeps the following order within these
+existing items:
+
+1. Close one bounded counter discriminator, R184, then either use qualified
+   evidence or retain the instrument limitation. R184 is locally ready but
+   its SSH connection failed before stage; it has no device result. Repairing
+   the profiler indefinitely is not the optimization objective.
+2. Select one distinct complete-operator mechanism in the dominant reached
+   dense/expert/HC paths. Price stored weights, reconstructed fragments,
+   intermediate traffic and repeated reads at the actual shape. Use fixed
+   operands to distinguish the proposed cause. Existing negative tile/staging
+   results constrain that design; they do not close P01/P02/P05.
+3. Reconcile component and phase time before promotion. Keep prefill and
+   ordinary AR selection independent, including their different active-row
+   envelopes. Preserve small demonstrated gains and every slower sample.
+4. Qualify the resulting composition through the unchanged shared-core
+   PP2048/TG128 corpus walk, then the already-open long-context, cache,
+   C1–C8, HTTP and task-quality boundaries. A cache hit that avoids prefill
+   work is a serving result, not faster evaluation of the same prompt tokens.
+
+The main outstanding omission is causal resource attribution, followed by
+current-composition acceptance coverage. Kernel-name counts, static register
+counts and a completed experiment ledger do not close either gap. Ordinary
+AR still needs its own dominant-cost diagnosis; the short-prefill table cannot
+be reused to rank decode or deep-context attention. MTP optimization remains
+paused. [R184 preparation](validation/qwen-lds-gap-preparation-2026-10-21.json).

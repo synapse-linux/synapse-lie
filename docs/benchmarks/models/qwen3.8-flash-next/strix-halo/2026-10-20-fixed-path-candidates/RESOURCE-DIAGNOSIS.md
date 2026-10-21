@@ -120,3 +120,37 @@ tails and current-composition 256K/C1–C8/HTTP/task-quality gates remain open
 in the existing roadmap. R179's small HC barrier experiment stays deferred.
 MTP optimization stays paused. No inference algorithm, selected kernel or
 performance default changes in this diagnostic delivery.
+
+## Bounded persistence control prepared; device execution pending
+
+Inspection of the R183 trace places a 141.072802ms GPU idle interval before
+the first selected dispatch with the collapsed counter distribution. The last
+preceding recorded kernel is dispatch1779, the next kernel is1780 and the first
+bad selected record is1793. This is a temporal association, not proof of a
+power-state or profiler cause. No power, clock or driver setting is changed.
+
+R184 adds only an optional 200ms host pause before repetition5 of the existing
+known-work probe. Four invocations compare contiguous and distinct same-bank
+patterns, each without and with the pause. The independent reviewer checks
+every ratio, wave count, raw-instance distribution, actual dispatch interval
+and all40 complete output arrays with guards. A successful collection is
+separate from successful counter-persistence qualification.
+
+The HIP unique compilation symbol changes the ELF hash. Exact `.text`, kernel
+descriptors and metadata remain identical to R181; both original modules and
+the overly strict initial whole-module assertion failure are retained. A
+subsequent local audit-helper error is also retained. Corrected local checks
+pass, including10 persistence rejection controls, the existing24 reader
+controls and13 frozen-plan/stage rejection cases. The local build uses no GPU.
+
+Plan `2f84a3186f9e469337e079ef180edfbed30ddc86530cbac6c7ecd747f8bac422`
+is frozen, but SSH exits255 with `No route to host` before any stage or GPU
+command. One read-only connection retry fails the same way. The earlier
+successful read-only registry check observed R183's release; machine
+availability after the connection failure is unknown. No performance or
+counter-persistence result is claimed.
+
+[Preparation and preserved failures](../../../../../development/validation/qwen-lds-gap-preparation-2026-10-21.json).
+This is one bounded discriminator. Persistent instrument failure redirects
+the work to complete-operator comparisons with fixed operands; it must not
+create an indefinite profiler-repair prerequisite for the remaining kernels.

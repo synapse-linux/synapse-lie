@@ -4,10 +4,12 @@
 #include <algorithm>
 #include <array>
 #include <bit>
+#include <cerrno>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <vector>
 
 constexpr unsigned threads = 16384, block_threads = 256, guards = 32;
@@ -81,14 +83,17 @@ int main(int argc, char **argv) {
         std::puts("{\"operator\":\"lds-resource-probe\",\"synthetic\":true,"
                   "\"model_inference\":false,\"threads\":16384,\"block_threads\":256,"
                   "\"expected_waves\":512,\"iterations\":256,\"repetitions\":10,"
-                  "\"shared_bytes\":32768,\"archive\":\"little-endian-u32-full-guards-v1\"}");
+                  "\"shared_bytes\":32768,\"optional_host_gap_ms\":200,\"host_gap_before_rep\":5,"
+                  "\"archive\":\"little-endian-u32-full-guards-v1\"}");
         return 0;
     }
-    if (argc != 3 || parse_mode(argv[1]) == 100) {
-        std::fputs("Usage: lds-resource-probe waves|contiguous|conflict|broadcast OUTPUT\n", stderr);
+    if ((argc != 3 && argc != 4) || parse_mode(argv[1]) == 100 ||
+            (argc == 4 && std::strcmp(argv[3], "gap200"))) {
+        std::fputs("Usage: lds-resource-probe waves|contiguous|conflict|broadcast OUTPUT [gap200]\n", stderr);
         return 2;
     }
     const unsigned stride = parse_mode(argv[1]);
+    const bool gap = argc == 4;
     FILE *archive = std::fopen(argv[2], "wbx");
     if (!archive) { std::perror("Cannot create output archive"); return 2; }
     hipDeviceProp_t props{};
@@ -102,12 +107,25 @@ int main(int argc, char **argv) {
     std::printf("{\"event\":\"geometry\",\"mode\":\"%s\",\"stride\":%u,"
                 "\"threads\":%u,\"block_threads\":%u,\"expected_waves\":512,"
                 "\"iterations\":%u,\"repetitions\":%u,\"wave_size\":%d,"
-                "\"shared_bytes\":%u,\"hip_multiProcessorCount\":%d}\n",
+                "\"shared_bytes\":%u,\"hip_multiProcessorCount\":%d,\"host_gap_ms\":%u,"
+                "\"host_gap_before_rep\":5}\n",
                 argv[1], stride, threads, block_threads, iterations, repetitions,
                 props.warpSize, stride == 99 ? 0u : shared_words * 4,
-                props.multiProcessorCount);
+                props.multiProcessorCount, gap ? 200u : 0u);
     bool valid = true;
     for (unsigned rep = 0; rep < repetitions; ++rep) {
+        // A bounded host-only idle interval tests counter persistence. The
+        // preceding copy/check completed; this does not alter device code,
+        // clocks, power policy or the output oracle.
+        if (gap && rep == 5) {
+            timespec remaining{0, 200000000};
+            while (nanosleep(&remaining, &remaining)) {
+                if (errno != EINTR) {
+                    std::perror("Host gap failed"); valid = false; break;
+                }
+            }
+            if (!valid) break;
+        }
         const std::uint32_t salt = 0x1f2e3d4cu + rep;
         std::fill(out.begin(), out.end(), sentinel);
         HIP(hipMemcpy(device, out.data(), out.size() * sizeof(std::uint32_t), hipMemcpyHostToDevice));
