@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+
+## October21 — automatic Q8 decode default qualified
+
+R165 enables the exact two-wave Q8 input route in normal gfx1151 builds,
+with diagnostic compilation OFF and no private selector. The C17 semantic/
+role/shape predicates preserve native prefill,MTP,batch and other shapes.
+All1234device function bodies and1037complete kernel metadata entries match
+R163; actual C17 owner/archive order and shared bench/server module pass.
+Base/native source checks and malformed-review/runner/stage fixtures pass.
+
+R166 completes8original-model jobs:48actual selected AR calls,zero prefill/MTP
+calls,exact output IDs,MTP cold/hot auto-RAM compatibility,51hashes and identical
+local replay/external retirement. Its unprofiled AR22.40..26.43 initially blocks
+performance promotion. Those samples remain retained; near-equal profile kernel
+cost does not establish their cause. R167 then compares diagnostic and normal
+builds in4canonical ABBA walks/16jobs. Normal AR28.27through8K does not reproduce
+that marked slowdown. Diagnostic prefill also has intermittent delays; small
+negative normal-versus-diagnostic cells remain reported.49hashes,identical local
+replay and external retirement pass. No extra algorithmic gain is claimed.
+
+Select normal R165 while retaining the R164 matched AR gain+0.747..0.779%.
+The readiness-tail cause remains open. MTP optimization,HTTP/task quality,
+new-composition256K/concurrency and2300PP/37AR remain open. Both windows released;
+no future grant. No remote build/install/tuning/modelhash/foreign cleanup.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-PRODUCT.md).
+[Portable receipt](development/validation/qwen-q8-k-product-2026-10-21.json).
+
 ## October21 — actual Q8 input caller qualified; uniform small AR gain
 
 R163 carries explicit ordinary non-MTP/non-speculative session semantics into

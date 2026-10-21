@@ -41,8 +41,10 @@ The later [shared-executor/model qualification](docs/benchmarks/models/qwen3.8-f
 now verifies both callers,48actual AR launches and native prefill/MTP exclusion.
 Through8K,ordinary decode improves28.06->28.27–28.28tok/s(+0.747..0.779%),with
 16/16favorable pairs and exact outputs. PP variations overlap. The small
-positive is retained; normal-default delivery with private environment unset
-remains separate from this diagnostic qualification.
+positive is retained. The [normal-default delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-PRODUCT.md)
+now passes actual AR/MTP selection and output checks without a diagnostic
+selector. Paired delivery returns ordinary AR to28.27tok/s; slower first-delivery
+samples remain an open timing anomaly, not a hidden exclusion or new gain.
 
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.

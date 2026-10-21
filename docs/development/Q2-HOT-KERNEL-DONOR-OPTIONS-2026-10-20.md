@@ -511,7 +511,7 @@ admission are the parent; their existence must not be counted as new work.
 | P05 HC projection/writeback and remaining normalized consumers | Remove a remaining `block_out` or injection materialization with an ownership-compatible producer/consumer design | Adjacent norm-to-next-injection is already selected after R103/R104; it does not implement projection/writeback. Preserve observability/steering fallbacks, original rounding/reduction, norm traffic and last readers. Deferred-Q8 norm is a distinct arithmetic/consumer contract, not a safe shortcut. |
 | P06 GDN state/operand delivery | A different value/head partition or transposed operand/live-range design preserving the F32 recurrence | Window8 and full-head F16-output fusion are completed neutral/negative experiments. State residency already exists. New work must preserve every state element, continuation and rollback, with complete-chain timing. |
 | P07 attention/indexer at long context | Cost-aware query ordering, helper/compute partition, LDS-bank delivery, and reuse of compact masks/keys only across actually identical consumers | Existing residual WMMA, tails/splits and mask-window compaction are retained. Several wave/BLAS/layout variants already ran. Measure preparation plus selected attention; retain exact mask, ranking/ties and empty-split behavior. Short2K attribution cannot rank deep-context work. |
-| Native Q8 decode K cooperation | R161–R164 qualify the component,shared-executor caller and original-model comparison; normal automatic-default delivery remains open | Component-1.954%/-2.194%; actual AR+0.747..0.779% through8K,all16pairs favorable.39jobs/126hashes,48actualnewARcalls,0prefill/MTPcalls pass. Preserve this small positive; qualify the normal default with diagnostic environment unset. Prefill remains native. |
+| Native Q8 decode K cooperation | R161–R167 close component,shared caller,model comparison and normal automatic-default admission | Component-1.954%/-2.194%; R164 AR+0.747..0.779%through8K,16/16pairs favorable. Normal R165/R166/R167 uses no diagnostic selector;48actual AR calls,0prefill/MTPcalls,exact outputs/shared binding and24delivery jobs pass. R166 slower timings retained; R167 normal AR28.27,small negative residual delivery cells recorded. Prefill remains native; no new gain claim. |
 | Small F32 norm/activation/cast consumers | Fuse a genuinely remaining compatible pass | Existing norm/fusion paths are the baseline. Preserve rounding/observable outputs and measure the full operator; small reproducible gains count. No benefit is inferred from fewer launches. |
 | Scalar SSM planar Q8 and encoded PLE cache selection | Current-parent requalification and narrow phase/context policy for retained positives | Historical scalar component has a different current body; R74 cache64K has a positive6K cell but loses other contexts. Neither is a current global default. This PLE cache is separate from automatic KV RAM retention. |
 | R01 ready-row variant selection and multi-session one-row collapse | Complete the phase/row-descriptor connection where `ForwardBatch` becomes one row, then bind only qualified native variants | Core scheduling already exists. Preserve session IDs, cancellation and replay; do not make C1 wait for peers. Measure C1 latency and C2–C8 useful-token throughput separately. |
@@ -689,3 +689,17 @@ The full decode trace delta closes across target,other kernels and gaps with
 zero residual. Keep the small positive; do not call the remaining default
 merely compiled or repeat the full comparison for unchanged code.
 [Actual-model evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-MODEL.md).
+
+
+R165/R166/R167 subsequently close the normal-default delivery gate for this
+Q8 route. The normal gfx1151 compile enables the qualified capability with the
+diagnostic option OFF. All1234GPU bodies and1037kernel metadata dictionaries
+match; C17 ownership and common bench/server archives/module match. R166
+passes8selection/output/MTP jobs but records lower unprofiled AR22.40..26.43.
+Promotion was withheld until a fresh R167 ABBA compared the qualified diagnostic
+and normal builds. Its16jobs/review/hash replay/external closure pass; normal
+AR is28.27through8K. Diagnostic PP also suffers intermittent delays, while small
+negative normal-versus-diagnostic6K/8K AR and8K PP cells remain recorded. This
+supports delivery of the prior positive,not a second speedup or a cause claim
+for the readiness tails. Larger P01/P02/P03 mechanisms remain open.
+[Normal-default evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-PRODUCT.md).

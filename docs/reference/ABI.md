@@ -4443,3 +4443,25 @@ are not GPU completion or graph-replay counts; R164 separately traces the
 layout changes. Bench/server share common archives/module; no HTTP serving
 qualification is inferred. Normal-default delivery remains a separate gate.
 [Actual-model qualification](../development/validation/qwen-q8-k-model-2026-10-21.json).
+
+
+## Automatic original-Q8 input decode selection (October21)
+
+The qualified normal gfx1151 source sets `LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1`
+on executor/vector compilation; `LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC` remains
+OFF. The entry/header guards accept either capability. Normal selection needs
+no environment flag; internal `LIE_DIAG_Q8_K_COOPERATIVE=0` can retain native
+for diagnosis. Existing C17 request/session/role gates still own eligibility.
+Only singleton ordinary non-MTP/non-speculative stacked input Q8_0 x Q8_1
+K2560/M16384-or13312 takes this path. Other architectures/shapes, prefill,
+MTP and batch callers retain native selection. No request/wire/cache/state/
+metrics layout or numerical-order change. All1234device function bodies and
+1037kernel metadata entries match the qualified diagnostic image.
+
+R166 proves48actual AR calls and zero in prefill/MTP without the private
+selector; exact128output IDs,automatic-RAM MTP cold/hot behavior and host
+route10 snapshots pass. Its slower unprofiled delivery is retained. R167
+paired normal/diagnostic delivery returns normal AR to28.27through8K without
+reproducing the marked slowdown; small negative cells remain reported. The
+shared bench/server binding is verified, not HTTP/model-serving qualification.
+[Normal qualification](../development/validation/qwen-q8-k-product-2026-10-21.json).

@@ -4,8 +4,8 @@
 The real-model candidate improves ordinary AR decode by0.747–0.779% through8K,
 with all16adjacent timing pairs favorable. Exact outputs, prefill/MTP exclusions,
 and actual kernel selection pass. Retain and admit this small positive; no
-minimum-gain threshold rejects it. The current R163 build remains diagnostic
-until a separate normal-default build/launch check; R153 is still selected.
+minimum-gain threshold rejects it. R163 was diagnostic at this checkpoint. The later
+[normal-default qualification](Q8-K-PRODUCT.md) closes that delivery gate.
 
 |Physical context|Reference PP t/s|Candidate PP t/s|PP change|Reference AR t/s|Candidate AR t/s|AR change|
 |---|---:|---:|---:|---:|---:|---:|

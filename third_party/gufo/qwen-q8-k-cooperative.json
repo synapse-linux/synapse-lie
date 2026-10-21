@@ -6,9 +6,9 @@
   "adaptation": "First-party two-wave original-product transport along K. Native ten ordered FMA updates and32lane butterfly retained; no partial sum reassociation, altered encoding or requantization. Parent copyright/license preserved.",
   "candidate_file": "kernels/hip/qwen_flash/vector.hip",
   "candidate_function": "mul_mat_vec_q8_k_cooperative",
-  "actual_runtime_caller": "Shared executor LinearAttention/Attention stacked-input Dense calls, through C17 ordinary-session eligibility and diagnostic-only lie_hip_qwen_q8_vector_k_cooperative; fixed-operand qualifier retained.",
-  "compiled_gate": "LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=1",
-  "default_enabled": false,
+  "actual_runtime_caller": "Shared executor LinearAttention/Attention stacked-input Dense calls through C17 ordinary-session eligibility and lie_hip_qwen_q8_vector_k_cooperative; native prefill/MTP/batch/other-shape fallback.",
+  "compiled_gate": "LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1 only on configured gfx1151; diagnostic gate retained separately",
+  "default_enabled": true,
   "model_selector": true,
   "qualification": "docs/development/validation/qwen-q8-k-cooperative-2026-10-21.json",
   "normal_original_device_functions_identical": 95,
@@ -24,12 +24,13 @@
     "adapters/gufo-state/qwen-q8-k-cooperative-native-signature-edits.json"
   ],
   "actual_model_qualification": "docs/development/validation/qwen-q8-k-model-2026-10-21.json",
-  "normal_default_enabled": false,
+  "normal_default_enabled": true,
   "AR_gain_percent_by_context": {
     "2048": 0.7471239129879015,
     "4096": 0.7787748012539675,
     "6144": 0.7599413404217437,
     "8192": 0.7578776683778932
   },
-  "selection_status": "Internal diagnostic; actual AR launch verified. Normal automatic-default gate remains open."
+  "selection_status": "Automatic normal gfx1151 singleton ordinary-AR default; selected launch and MTP exclusion verified. R166 slow timing observations retained and investigated with R167 paired delivery.",
+  "normal_default_qualification": "docs/development/validation/qwen-q8-k-product-2026-10-21.json"
 }

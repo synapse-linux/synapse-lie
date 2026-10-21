@@ -21,7 +21,9 @@ foreach(fragment
     "lie_qwen_vector_k_cooperative_eligible(&request, ordinary_decode)"
     "lie_hip_qwen_q8_vector_k_cooperative(w.data, q.data, out, &request, stream_)"
     "LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC"
+    "LIE_QWEN_Q8_K_COOPERATIVE_ENABLED"
     "std::getenv(\"LIE_DIAG_Q8_K_COOPERATIVE\")"
+    "return !p || std::strcmp(p, \"1\") == 0;"
     "k_cooperative ? LIE_QWEN_DENSE_Q8_K_COOPERATIVE"
     "!Dense(l.ssm_in, x, s_.qkvz, n_tokens, error_msg, ordinary_input_decode)"
     "!Dense(l.attn_qkv, x, s_.qg, n_tokens, error_msg, ordinary_input_decode)")

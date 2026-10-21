@@ -179,7 +179,8 @@ void mul_mat_vec_q8_fixed_k(const void* __restrict__ weights,
 }
 #endif
 
-#if defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
+#if (defined(LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) && LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) || \
+    (defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC)
 // Distribute the original ten K groups between two waves, without reducing
 // partial floating-point sums. LDS transports each rounded product and scale
 // back to its original lane; wave zero performs the original ordered FMA chain.
@@ -633,7 +634,8 @@ extern "C" int lie_hip_qwen_q8_vector_lookahead(const void* weights,
       request->rows,request->k,queue,p);
 }
 
-#if defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
+#if (defined(LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) && LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) || \
+    (defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC)
 extern "C" int lie_hip_qwen_q8_vector_k_cooperative(const void* weights,
     const void* input,float* output,const lie_qwen_dense_request* request,
     void* queue) {

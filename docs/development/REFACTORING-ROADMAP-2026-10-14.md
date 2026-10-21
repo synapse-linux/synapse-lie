@@ -150,9 +150,14 @@ are unchanged.
     126hashes,identical local replay,13host snapshots and external retirement
     pass.48new AR launches,0inprefill/MTP; AR+0.747..0.779%,all16pairs favorable.
     PP-0.065..+0.062% with overlapping ranges; every sample remains.
-  - [ ] Automatic qualified model admission after those gates; no production
-    promotion is inferred from a diagnostic build. Normal default with private
-    environment unset still needs source/build/actual-launch delivery checks.
+  - [x] R165/R166/R167 normal gfx1151 automatic admission: diagnostic compile
+    OFF,private selector unset,1234identical GPU bodies/1037identical kernel
+    metadata entries,shared C17/bench/server binding.8default jobs plus16paired
+    delivery jobs,exact outputs/MTP exclusion,51+49hashes,identical local replay
+    and external retirement pass. The slower first R166 delivery remains a
+    timing anomaly; R167 normal AR28.27does not repeat that marked slowdown.
+    Small residual negative delivery cells remain recorded; no new gain claim.
+    [Normal-default record](validation/qwen-q8-k-product-2026-10-21.json).
   [Q8 component record](validation/qwen-q8-k-cooperative-2026-10-21.json).
   [Actual-model record](validation/qwen-q8-k-model-2026-10-21.json).
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged

@@ -190,6 +190,13 @@ set_property(SOURCE
   "${LIE_ROOT}/kernels/hip/qwen_flash/vector.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=$<AND:$<BOOL:${LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
+# Automatic only on the qualified architecture. The shared C17/session gate
+# retains native prefill,MTP,other shapes and batched callers.
+set_property(SOURCE
+  "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  "${LIE_ROOT}/kernels/hip/qwen_flash/vector.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 # Internal matched-build diagnostic: retain the native HC dispatch while
 # compiling the same device variants. This is not a user-facing runtime switch.
 foreach(file IN LISTS LIE_QWEN_VENDOR_SOURCES)

@@ -1,7 +1,7 @@
 {
   "license": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Diagnostic actual-caller integration of numerically exact R162 two-wave Q8 products. Shared C17 shape/ordinary-session eligibility; native prefill/MTP/speculative fallback, no default promotion. Both stacked-input callers receive explicit session semantics.",
+  "purpose": "Normal gfx1151 original-Q8 K-cooperative input selection after R162 exact component and R16439job positive AR qualification. Explicit C17 ordinary non-MTP session/shape gates, native other/batch/default fallbacks; private native override only for diagnostics.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
@@ -31,12 +31,12 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "    const int vector_status = planar_bound\n",
-      "new": "#if defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC\n    static const bool cooperative_enabled = [] {\n      const char* p = std::getenv(\"LIE_DIAG_Q8_K_COOPERATIVE\");\n      return p && std::strcmp(p, \"1\") == 0;\n    }();\n    const bool k_cooperative = cooperative_enabled &&\n        lie_qwen_vector_k_cooperative_eligible(&request, ordinary_decode);\n#else\n    constexpr bool k_cooperative = false;\n#endif\n    const int vector_status = planar_bound\n"
+      "new": "#if (defined(LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) && LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) || \\\n    (defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC)\n    static const bool cooperative_enabled = [] {\n      const char* p = std::getenv(\"LIE_DIAG_Q8_K_COOPERATIVE\");\n      return !p || std::strcmp(p, \"1\") == 0;\n    }();\n    const bool k_cooperative = cooperative_enabled &&\n        lie_qwen_vector_k_cooperative_eligible(&request, ordinary_decode);\n#else\n    constexpr bool k_cooperative = false;\n#endif\n    const int vector_status = planar_bound\n"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "        : register_blocked\n        ? lie_hip_qwen_q8_vector_register_rows",
-      "new": "#if defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC\n        : k_cooperative\n        ? lie_hip_qwen_q8_vector_k_cooperative(w.data, q.data, out, &request, stream_)\n#endif\n        : register_blocked\n        ? lie_hip_qwen_q8_vector_register_rows"
+      "new": "#if (defined(LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) && LIE_QWEN_Q8_K_COOPERATIVE_ENABLED) || \\\n    (defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC)\n        : k_cooperative\n        ? lie_hip_qwen_q8_vector_k_cooperative(w.data, q.data, out, &request, stream_)\n#endif\n        : register_blocked\n        ? lie_hip_qwen_q8_vector_register_rows"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

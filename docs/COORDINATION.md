@@ -9078,3 +9078,71 @@ Two external owned PID/start/group scans empty,KFD empty,modelstat unchanged
 and registry release matches. Original-FD/GLM-off waivers,no held-five-FD claim.
 No owned .157job/waiter/reservation or future grant; no followup window frozen
 or admitted by this closure. No remote build/install/tuning/modelhash/cleanup.
+
+### R166 automatic Q8 decode delivery frozen — 2026-10-21
+
+Plan `3d20a81024c84e63689cb4c814f070a519480cc21825cdfb6118aa3a855282d7`,
+label `lie-q2-q8-k-product-20261021-r166`. One normal gfx1151 binary
+`a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777`,
+diagnostic compile flag OFF, automatic selection with no LIE_DIAG selector.
+All1234 GPU function bodies and1037 kernel metadata entries match qualifiedR163;
+C17 ownership and shared bench/server module bindings pass. Local source/reviewer/
+runner fixtures pass; corrected stale two-binary stage inventory before freeze.
+Metadata audit initially expected function count rather than kernel entry count;
+that CPU assertion failure is retained, corrected dictionary comparison passes.
+
+Exactly four commands/eight original-model jobs: canonical physical2/4/6/8K
+PP2048/chunk2048/TG128 C1 AR walk RAM0/liveOFF/SSD0 with exact checkpoints;
+8K MTP functional cold/hot automatic-RAM requests; separate2K/TG1 AR andMTP
+launch profiles. R164 retains paired gain evidence; this is default-delivery
+qualification, no new paired speed estimate or MTP optimization/quality claim.
+600s/command,3000s whole,100C. PredecessorR164 strong
+`2aa3a7ccadca763ee37d8619b6dd9d3cf5df2cb2ec06962dde3e7d214bee2a6e`,
+release `e80ff54d4068cc36c19f0c2f97619388f7c76a3866a336c8544aa14a1ab55854`.
+Standing original-FD/GLM-off waivers apply, no held-five-FD claim. Fresh live
+boot/registry/KFD/modelstat/memory/thermal checks before stage; owned retirement,
+strong closure/release and independent external scans finish scope. No remote
+build/install/tuning/modelhash/conversion/foreigncleanup or future grant.
+This records the frozen scope, not GPU admission.
+
+### R166 closed; R167 paired delivery investigation frozen — 2026-10-21
+
+R166 eight jobs, frozen review, launcher,51hashes, identical local replay and
+external owned retirement pass. Strong
+`e43f3ec4ed909933d93c426ae4d7faf57634407df715237d0abc9c5308acd387`;
+release `519b08b0f3dd9709b496b045f43a9ab8aaeda592f373660e7b17eaf9c49aafd2`.
+Normal default launches48cooperative AR calls, none in prefill/MTP; exact
+outputs and MTP cold/hot cache pass. Unprofiled delivery is slower than prior
+R164: AR22.40..26.43 and PP1669.08/1269.21/1296.29/1257.45. Performance promotion
+is withheld. Profile target8.693ms versus prior8.690ms and total decode
+kernels33.048ms versus32.995ms do not establish the unprofiled slowdown cause.
+No samples are discarded or reclassified as a speedup.
+
+New R167 plan `5bc5988bc53c40a60aa8cc0fecb677689f92891680474fb9417e2719cdb0f22a`,
+label `lie-q2-q8-default-paired-20261021-r167`, binds the exact R166 release.
+Four ABBA walks compare qualified R163 with selector1 against normal R165
+without selector, both using the same cooperative GPU math. Physical2/4/6/8K,
+PP2048/chunk2048/TG128,C1 AR,RAM0/liveOFF/SSD0/exact checkpoints;16jobs,
+2samples per binary/frontier, all retained. Source/ABI audits already pass;
+reviewer6bad controls and runner12bad controls plus actual stage roundtrip pass.
+600s/command,3000swhole,100C; no MTP request or optimization. Standing
+original-FD/GLM-off waivers apply, no held-FD claim. Fresh boot/registry/KFD/
+modelstat/memory/thermal gates before stage; owned strong retirement/release
+and external scans finish scope. No remote build/install/tuning/modelhash/
+conversion/foreigncleanup or future grant. This note is not admission.
+
+### R167 paired delivery closed — 2026-10-21
+
+All4ABBA walks/16jobs, frozen review, launcher,49hashes and identical local
+CPU replay pass. Normal R165 AR28.269/28.276/28.273/28.267through2/4/6/8K;
+the large R166 slowdown does not recur in normal delivery. Diagnostic prefill
+also has delayed samples. All paired samples and small negative6K/8K AR and
+8K PP cells remain retained; no additional algorithmic gain or slowdown cause
+is claimed. Normal automatic Q8 selection is admitted with the earlier R164
+matched gain retained. MTP optimization and readiness-tail diagnosis remain open.
+Strong `78fbd27936cc1e6ded69e15ef8530bd543423b16df4a89e50c5a5c6a01496229`;
+release `14284c3a1881ee7c988111dac86e712925bd96a9439368ed4bd95ed8dfae54ee`.
+Two independent external owned PID/start/group scans empty,KFD empty,modelstat
+unchanged,registry release matches. Original-FD/GLM-off waivers,no held-five-FD
+claim. No owned .157job/waiter/reservation or future grant. No followup plan
+frozen/admitted by this receipt. No remote build/install/tuning/modelhash/cleanup.
