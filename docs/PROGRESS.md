@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October22 — cache-first128K comparison complete; production remains OFF
+
+R210 finishes all512original-model jobs:128declared warmup,256measured and
+128separate observer jobs. Frozen review,launcher,independent CPU replay and
+80collection hashes pass; all physical/native output IDs match. Strong17afbaf2,
+release669bddbc and two external owned-process/KFD scans pass. CPU87.375C/GPU88C;
+the standing waived-FD policy remains explicit, with no future admission.
+
+PP is positive in37depths and negative in27;54observed ranges overlap. At2K,
+898.173->1049.846PP(+16.887%); at16K,862.429->686.198(-20.434%); at128K,
+695.933->692.807(-0.449%). Both2K arms remain below the historical1587class.
+AR has18positive/46negative cells, including36depths with both pairs negative.
+The positive cells remain retained; no global default or fitted context selector.
+
+Separate TG1 observers verify hits0.346859->0.587533%,4932fewer encoded reads
+and1.578MBless logical payload. Submission adds5.409ms across64large gathers.
+At2K both observed first gathers have zero hits and32055reads, yet reader service
+is1234.129/1736.477ms. At128K73fewer reads accompany1882.115/4.763ms service;
+these separate observer histories cannot substitute for matched PP. R02
+filesystem/page-cache/device/decompression/scheduling attribution stays open.
+All16proposal families remain; one bounded mechanism is now measured and
+retained as diagnostic. [Complete table, plot, counters and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CACHE-FIRST-128K.md).
+
 ## October22 — decode attribution corrected through128K; sustained history audited
 
 CPU-only analysis verifies all2048 AR steps in four retained R102 TG128 traces,
@@ -37,8 +60,9 @@ The serial address replay identifies a replacement-policy hypothesis: at128K,
 89.813%of prior-prompt reused rows are in2-gram heads, but73.126%of simulated
 resident slots belong to later3-gram heads. It excludes parallel order, busy
 slots and intervening AR, so it is not a runtime hit prediction. Cache-first
-changes simulated hits0.346->0.588%, only0.242percentage points. Its running
-R210 comparison remains necessary; no default or gain is inferred.
+changes simulated hits0.346->0.588%, only0.242percentage points. The completed
+R210 comparison above corroborates limited hit reuse but does not qualify a
+global default; no gain is inferred from the simulation alone.
 
 All64 retained R207 prefill interval partitions close. At128K attention/indexer
 is335.822ms and total kernel union1552.805ms, plus923.312ms outside kernels;
@@ -48,7 +72,7 @@ No GPU/model run or production edit belongs to this audit; CPU peak94.625C.
 The existing16proposal families stay open. [Findings, limits and next discriminators](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md).
 
 
-## October22 — bounded row-cache-first candidate implemented;128K comparison running
+## October22 — bounded row-cache-first candidate implemented;128K comparison completed above
 
 R210 captures existing BF16/160 large-gather cache hits before sorted misses can
 replace them. The same capacity, immutable encoded values, output borrows,
@@ -60,9 +84,9 @@ Bench/server resolve the same replaced reader; all other link inputs and the
 full HIP module are preserved. CPU peak76.375C; no local GPU benchmark.
 
 Frozen plan `a025ee369c08dc867b4a37a9ce431bb3b53b7d7d65c893516626833398015bf1`
-is admitted on `.157`: two whole-process warmups, four canonical PP2048/TG128
+was admitted on `.157`: two whole-process warmups, four canonical PP2048/TG128
 ABBA walks at all64 depths2K..128K, then two separate TG1 observer walks.
-Model/performance review and closure are pending; no gain/default claim.
+Model/performance review and closure now pass; mixed results retain default OFF.
 The same checkpoint PP timer includes submit-time hit harvesting. All16proposal
 families stay open. [Current checklist and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CACHE-FIRST-128K.md).
 

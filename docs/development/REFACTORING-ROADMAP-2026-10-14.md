@@ -444,11 +444,15 @@ are unchanged.
       shared bench/server caller. Six focused CPU checks and six sanitizer checks
       pass, including collisions, full bits, fallback and cancellation/errors.
       Full HIP module unchanged; production selection remains OFF.
-    - [ ] R210 full128K model qualification: two warmups, four PP2048/TG128 ABBA
-      walks and two separate TG1 observer walks are running under frozen plan
-      `a025ee36`. Complete output/performance review, hash/closure/external checks
-      and keep every depth/slow sample before a default decision.
-      [Current evidence](validation/qwen-row-cache-first-2026-10-22.json).
+    - [x] R210 full128K model qualification:512jobs,80hashes,exact native IDs,
+      frozen review/CPU replay and external closure pass under plan`a025ee36`.
+      Two warmups,four PP2048/TG128 ABBA and two separate TG1 observer walks.
+      PP37positive/27negative cells;AR18positive/46negative. Cache hits increase
+      0.347->0.588%,but limited reuse and mixed model results retain default OFF.
+      Both observed2K gathers have zero hits yet very different read service;
+      process/filesystem history remains distinct from cache-policy benefit.
+      All depth/slow samples retained; this mechanism closes,not its family.
+      [Complete evidence](validation/qwen-row-cache-first-2026-10-22.json).
     - [ ] Resolve the exposed dependency/initialization variance before model
       default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
       PLE-narrowing boundary. R208 measures C17 completion/read/cache counters

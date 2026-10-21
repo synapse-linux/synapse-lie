@@ -1031,9 +1031,11 @@ reader scope. Existing BF16/160 hits are decoded before sorted misses publish;
 capacity, output bits and complete numerical module stay identical. Six focused
 CPU checks plus six sanitizer checks, shared bench/server binding and frozen
 runner/checker controls pass. The canonical all64-depth128K PP2048/TG128 ABBA
-comparison is running, with separate observer walks that count submission cost.
-No performance/default or proposal-family closure is claimed before review and
-external retirement. [Current record](validation/qwen-row-cache-first-2026-10-22.json).
+comparison now completes512jobs,80hashes,exact native IDs,independent review/
+CPU replay and external retirement. Separate observers count submission cost.
+Hits increase0.347->0.588%,but PP37positive/27negative and AR18positive/46negative
+depth cells retain default OFF. All samples stay; no fitted context selector
+or proposal-family closure. [Complete record](validation/qwen-row-cache-first-2026-10-22.json).
 
 The October22 offline deep audit narrows the next design: all32 readers are
 inside `pread` for92.559%of summed service, so increasing worker count is not
@@ -1041,7 +1043,8 @@ justified as a cure for an unfilled queue. The exact address replay suggests
 sorted replacement favors later3-gram tables although89.813%of128K prior-prompt
 reuse belongs to2-gram tables. This is a serial policy model, not observed live
 cache residency. Same-budget cache-first saves only0.242percentage points of
-reads in that model; R210 must still measure whole PP/AR and submission cost.
+reads in that model; R210 measures complete PP/AR and submission separately,
+corroborating small hit reuse without qualifying a global throughput benefit.
 Resolve device/filesystem/decompression service and price retention policy in
 existing R02/PLE scope. Keep large GPU families and growing long-context
 attention/indexer as distinct P01/P02/P05/P07 priorities; no new family or

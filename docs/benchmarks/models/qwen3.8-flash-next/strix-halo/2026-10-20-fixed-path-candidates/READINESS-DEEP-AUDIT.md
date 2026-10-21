@@ -3,15 +3,15 @@
 
 The retained measurements identify two separate costs: substantial GPU compute,
 and highly variable PLE row-read service that can expose a one-to-two-second
-dependency wait. The next cache-first experiment addresses a replacement
-limitation but has limited address-level opportunity. It cannot by itself be the
+dependency wait. The completed cache-first experiment addresses a replacement
+limitation but confirms limited reuse and mixed throughput. It cannot by itself be the
 plan for the entire prefill/decode target.
 
 This audit adds no model run, source-policy change or numerical conversion.
 It rechecks 32 hash-bound R209 syscall streams, the exact C17 row vectors at all
-64 depths through 128K, and the R207 control trace. The R210 original-model
-comparison was admitted separately and is still running. Its results must not
-be inferred from the address simulation below.
+64 depths through 128K, and the R207 control trace. The separately admitted
+R210 comparison now completes512jobs,80verified hashes and external closure.
+Its measured results below are distinct from the address simulation.
 
 ![Measured read concurrency and separate address-model analysis](ROW-READINESS-DEEP-AUDIT.svg)
 
@@ -150,8 +150,8 @@ not equal hits initially available in the control. Across the 63 nonempty-reuse
 chunks, control avoids 6985 reads and cache-first avoids 11865, out of 2,016,184
 distinct requests: **0.346% versus 0.588%**. The difference is about **0.242
 percentage points**, not an expected 0.242% speedup. Read latency is nonuniform,
-and submission now performs extra cache probes. R210 must measure complete
-PP/AR and submission cost before a decision, including every negative cell.
+and submission now performs extra cache probes. R210 therefore measures complete
+PP/AR and submission cost separately, retaining every negative cell.
 
 Even perfect retention of every earlier prompt row would still leave 26,044
 first-in-prompt rows at 128K. Its encoded-only cumulative footprint would be
@@ -224,8 +224,8 @@ Seven malformed/unknown-event controls reject. No throughput or hardware
 ceiling is derived from these instrumented durations.
 
 The current-module R207 trace supplies a different useful view: one AR step
-at every depth through128K. The full HIP module is identical to the running
-R210 module. Both profiles and all128 recorded steps reconcile with their
+at every depth through128K. The full HIP module is identical to the module
+used in R210. Both profiles and all128 recorded steps reconcile with their
 frozen reviewer. After-vocabulary setup is again accounted separately; its
 161–230ms suffix at selected shallow/intermediate points is not decode work.
 The final128K point has no such suffix. These are first-step diagnostics,
@@ -304,9 +304,10 @@ necessary. Removing only metadata, launches or tiny copies is insufficient.
 
 These are refinements of existing roadmap items, not new completed families:
 
-1. **Close R210 before changing its scope.** Review all eight walks, exact native
-   outputs, submit/read/wait cost, matched PP/AR and external retirement. Retain
-   a small supported benefit if present; do not promote from the serial replay.
+1. **Keep R210's completed scope and mixed result.** All eight walks, native
+   outputs, CPU replay and external retirement pass. Hit reuse improves, but
+   PP37positive/27negative and AR18positive/46negative depth cells retain the
+   candidate OFF. Keep positive cells; do not promote from the serial replay.
 2. **Resolve the remaining read-service cause in R02.** Separate page-cache
    misses, actual device requests, asynchronous decompression and scheduling.
    Use bounded validated observation or a one-factor issue-width comparison;
@@ -333,7 +334,7 @@ Concrete next discriminators within the same open items are:
 
 | Existing item | Next action | Result that would justify proceeding |
 |---|---|---|
-| R02 / PLE | Close R210, then correlate read service with task I/O, page residency and filesystem/device work, or run one bounded issue-width intervention | A reduction in complete submit-to-consumer time and matched PP, with all slow cells retained |
+| R02 / PLE | Use the closed R210 evidence, then correlate read service with task I/O, page residency and filesystem/device work, or run one bounded issue-width intervention | A reduction in complete submit-to-consumer time and matched PP, with all slow cells retained |
 | P05 / P01 | Price a remaining HC projection/writeback or dense SSM operand-delivery change; preserve original numerical order | Complete component cost falls, then the shared caller selects it and whole-model PP confirms it |
 | Native AR / P01 | Use current sustained replay to select one costly Q8/HC shape and inspect its actual operand/instruction delivery | A measured complete-kernel improvement without a new numerical narrowing or prefill regression |
 | P07 | Separate attention, indexer and compact-mask preparation at deep context; preserve masks, ties, tails and splits | Savings in the complete long-context operator and the corresponding corpus-walk cells |
@@ -370,9 +371,13 @@ The full C17 row-vector hash matches the independently checked R209 census.
 No model tensor payload is read. Analysis and plotting are GPU-masked; peak
 local CPU is 94.625 C, under the admitted 98 C guard and owner's 100 C ceiling.
 
-The [running R210 record](ROW-CACHE-FIRST-128K.md) remains separate from this
-offline audit. No new speedup, production default or completed model window is
-claimed by this document.
+The [completed R210 record](ROW-CACHE-FIRST-128K.md) remains separate from this
+offline audit. It corroborates hits0.346859->0.587533%,but not a global speedup.
+At2K both observed gathers have zero hits and32055reads, yet their service
+times are1234.129/1736.477ms. At128K73fewer reads accompany1882.115/4.763ms
+service,while uninstrumented PP changes-0.449%. One sequential TG1 observer
+pair cannot explain the separate ABBA result causally. The read-service problem
+remains open and production selection stays OFF.
 
 The additional AR scripts are `ar-replay-audit.py` and `ar-depth-audit.py` in
 the same local evidence directory. The former verifies four historical CSV/API

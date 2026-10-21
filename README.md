@@ -14,8 +14,10 @@ with sharp process-to-process variance and sampled compressed PLE extents.
 Exact row-address planning through128K shows little intra-chunk locality.
 Filesystem service, decompression and scheduling still need discrimination;
 no throughput gain or I/O-policy change is inferred. A [bounded cache-first candidate](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CACHE-FIRST-128K.md)
-has passed CPU contracts and shared-client binding; its full128K model comparison
-is running, with production selection still OFF. A [deeper retained-evidence audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md)
+passes CPU contracts and the complete128K model comparison:512jobs,80hashes,
+exact native outputs and external closure. Cache hits rise0.347->0.588%, but
+PP has37positive/27negative depth cells and AR18positive/46negative cells;
+production selection stays OFF. A [deeper retained-evidence audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md)
 separates GPU cost, concurrent read stalls and a cache-retention hypothesis;
 address simulations are explicitly separate from performance evidence. It also
 reconciles2048 historical AR steps and128 current-module steps through128K:
