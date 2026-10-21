@@ -128,21 +128,44 @@ The recent budget commits only document this behavior; they introduce no cast.
 
 | Operand | Original storage | Selected preparation | What this establishes |
 |---|---|---|---|
-| Router and shared-gate stack | F32 | F16 | Potentially lossy; original-value representability has not been established. |
-| SSM alpha/beta stack | F32 | F16 | The same unresolved precision boundary. |
+| Router and shared-gate stack | F32 | F16 | CPU round-trip changes 18,965 original values; 108 become zero. |
+| SSM alpha/beta stack | F32 | F16 | CPU round-trip changes 5,908 original values; 626 become zero. |
 | HC down/up weights | F16 | F16 | No new weight narrowing in this preparation. |
 | HC injection weights | F16 | F32 | Exact widening for finite values; unrelated to the narrowing above. |
 
 F32 accumulation cannot recover information lost when operands are narrowed.
 Conversely, a tensor stored as F32 can contain values exactly representable in
 F16; the storage label alone does not prove an actual quality regression.
-The present catalog contains shapes/types, not the original tensor values or
-an error distribution for these conversions. The quality effect remains unknown.
+R187/R188 now inspect all 168 original target tensors in two bounded CPU-only
+reads on `.157`, preserving file identity including access time. They read
+287,539,200 payload bytes per pass, not the full 147 GB model. All 168 tensor
+hashes and common conversion statistics match between passes. A bit-based
+IEEE representability oracle checks every finite value independently of the
+NumPy conversion; the local standard-library replay checks 580 retained cases.
 
-Keep a separate open precision gate in the existing roadmap: check original
-values against the actual prepared values, including range/subnormal behavior;
-then assess routing, recurrent state and model outputs against an original-F32
-control if values differ. Matching two candidates that both use the already
+Of 71,884,800 finite values, 24,873 (0.034601%) change in the CPU F32/F16/F32
+round-trip, including 734 nonzero values becoming zero. The maximum absolute
+error is 2.9802322387695312e-8, with no overflow. The converted arrays contain
+269,778 half subnormal values; actual device conversion/consumption remains
+unverified and must account for subnormal handling. A small global fraction or
+absolute error does not establish harmless routing or recurrent-state behavior.
+The effect on model quality is still unknown.
+
+All 71,884,800 original words have zero low 16 bits and are **exactly
+representable as BF16**. This establishes a lossless storage possibility for
+these particular weights: storing their upper word and zero-extending it
+recovers the original F32 bits. It does not authorize BF16 activation rounding,
+BF16 arithmetic, a new matrix route or a default change. The existing scalar
+BF16 reader already performs this reconstruction; the loader and full prefill/
+AR consumer chains still need qualification before such storage can be selected.
+Original nonzero magnitudes range from 1.1226575225009583e-12 to 3.28125.
+
+[Original-value audit, source identities and limits](../../../../../development/validation/qwen-original-stack-precision-2026-10-21.json).
+
+Keep a separate open precision gate in the existing roadmap: qualify actual
+device preparation/consumption, including range/subnormal behavior, then assess
+routing, recurrent state and model outputs against an original-F32 control.
+Matching two candidates that both use the already
 narrowed operands cannot close that gate. Existing parent-relative numerical
 receipts retain their original scope.
 

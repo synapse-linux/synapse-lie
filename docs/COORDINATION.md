@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## October21 — new boot; bounded CPU precision audit only
+
+Read-only access observes boot `eb0ad9dd-3e32-48aa-9916-c7e71fc3a597`; the prior
+epoch still ends at the verified R183 release. No new-epoch registry file exists
+at this observation. KFD PID1105 belongs to `synapse-comfyui.service`; it is not
+owned by this work and is left untouched. No GPU admission is inferred.
+
+R187/R188 read only the bounded GGUF catalog and the 168 original F32 router/
+shared-gate and SSM alpha/beta tensors, 287,539,200 payload bytes per CPU pass.
+Plans `3eb118ce5f0120f9368f47b705b563a0daadf195680eb621632a7268e68e1cbd`
+and `4385db45b09870213711554c55e3b40a07073cbc03bf2cc9001c00fc66e998e0`
+pin boot, registry, file identity, catalog, source and tensor extents, with
+180s wall/120s CPU limits and CPU98C guard. Both SSH commands exit0; CPU
+analysis verifies every value and preserves all model identity fields including
+access time. No model forward, GPU context, whole-model hash, conversion file,
+remote build/install/tuning, foreign cleanup or service change occurs.
+No five-FD acquisition/release or GPU-window closure is claimed for these CPU
+reads. No owned process remains after their terminal SSH handles. A later GPU
+scope still requires a free live gate and fresh admission against the new boot.
+
 ## October21 — actual Q8 model window R164 fully released
 
 Plan `76c0dc3dae08987fcc69d62d91d56f4253c98ef77adc9311852b08a61a1688d6`

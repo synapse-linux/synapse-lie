@@ -234,6 +234,18 @@ are unchanged.
       equality and F32 accumulation do not establish original-F32 equivalence.
       No new narrowing is admitted; current selection stays reproducible.
       [Precision boundary](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/RESOURCE-DIAGNOSIS.md#precision-boundary-existing-preparation-is-not-a-losslessness-proof).
+      - [x] R187/R188 bounded CPU audit of all 168 original tensors:
+        71,884,800 finite values, 24,873 changed by F16 round-trip and 734
+        nonzero values rounded to zero; maximum absolute error 2.98e-8.
+        All original values are exactly BF16-representable. Two original
+        payload reads/hash sets agree; eight focused CPU cases and independent
+        bit/standard-library checks pass. No model mutation or GPU execution.
+        [Record](validation/qwen-original-stack-precision-2026-10-21.json).
+      - [ ] Qualify the actual device cast/reader, including 269,778 F16
+        subnormal results, and an original-value-preserving loader/consumer
+        contract. Exact BF16 weight storage does not qualify BF16 activations
+        or arithmetic. Routing, state, whole-model quality and performance
+        comparisons remain open; no selected-product change follows this audit.
     - [ ] Complete remaining activation/state/KV/PLE read/dependency budgets and
       distinguish first eager, capture and established AR replay. Two initial
       routed-path gaps account for5.908136 of9.554121ms in the single cold-step

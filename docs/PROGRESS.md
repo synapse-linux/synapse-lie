@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — original F32 precision measured; lossless BF16 storage is possible
+
+After `.157` becomes reachable with boot `eb0ad9dd-3e32-48aa-9916-c7e71fc3a597`,
+R187/R188 perform two bounded CPU-only original-weight audits. All 168 selected
+router/shared-gate and SSM alpha/beta tensors are read, 287,539,200 bytes per
+pass. Catalog, tensor hashes and file identity including access time agree.
+The machine's existing ComfyUI GPU client is observed and left untouched;
+no GPU context, model forward, remote build, model mutation or service change.
+
+The F32/F16/F32 CPU round-trip changes 24,873 of 71,884,800 finite values
+(0.034601%), including 734 values rounded to zero. Maximum absolute error is
+2.9802322387695312e-8; 269,778 results are F16 subnormals. Actual device cast/
+subnormal handling and routing/state/task-quality effects remain unqualified.
+
+All original F32 words have zero low 16 bits: BF16 storage followed by exact
+F32 reconstruction preserves every original value in these tensors. This is
+data-specific eligibility, not a GPU kernel or arithmetic admission. Existing
+scalar BF16 reconstruction is available; loader, prefill, AR and activation/
+accumulation contracts still need qualification. The selected product is intact.
+
+Eight focused CPU tests include all finite F16/BF16 patterns, 100,000 asymmetric
+F32 patterns, ties/overflow/underflow and incomplete/wrong tensor-census refusals.
+The bit oracle covers the complete original payload; 580 saved cases also match
+an independent standard-library conversion. Raw records and frozen audit sources
+are retained locally. No PP/TG or model-quality gain is claimed.
+[Evidence and limits](development/validation/qwen-original-stack-precision-2026-10-21.json).
+
 ## October21 — existing precision boundary remains an explicit open gate
 
 The owner questioned F32-to-F16 narrowing. Inspection of the retained selected

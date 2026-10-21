@@ -1,0 +1,110 @@
+{
+  "schema": "synapse-lie.qwen-original-stack-precision-receipt.v1",
+  "at": "2026-10-21T16:25:02.411533+00:00",
+  "scope": "All 168 original F32 target router/shared-gate and SSM alpha/beta tensors; predictor layer 48 excluded. CPU only.",
+  "original_model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "model_identity": {
+    "st_dev": 52,
+    "st_ino": 3116203,
+    "st_size": 147207127040,
+    "st_mtime_ns": 1789830972390000000,
+    "st_ctime_ns": 1790245042601989314,
+    "st_atime_ns": 1790234493243992223
+  },
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "plan_sha256": "4385db45b09870213711554c55e3b40a07073cbc03bf2cc9001c00fc66e998e0",
+  "first_audit_plan_sha256": "3eb118ce5f0120f9368f47b705b563a0daadf195680eb621632a7268e68e1cbd",
+  "payload_bytes": 287539200,
+  "totals": {
+    "elements": 71884800,
+    "nonfinite_inputs": 0,
+    "finite_changed": 24873,
+    "finite_exact": 71859927,
+    "bf16_finite_exact": 71884800,
+    "bf16_finite_changed": 0,
+    "overflow_to_infinity": 0,
+    "nonzero_to_zero": 734,
+    "half_subnormals": 269778,
+    "float_subnormals": 0,
+    "input_zeros": 0
+  },
+  "f16_changed_percent": 0.034601195245726496,
+  "groups": {
+    "ssm_alpha": {
+      "tensors": 36,
+      "elements": 4423680,
+      "f16_changed": 4007,
+      "nonzero_to_zero": 614,
+      "f16_subnormals": 19997,
+      "bf16_changed": 0,
+      "max_absolute_error": 2.9802322387695312e-08,
+      "minimum_nonzero_absolute_input": 2.7966962079517543e-11,
+      "maximum_absolute_input": 1.09375
+    },
+    "ssm_beta": {
+      "tensors": 36,
+      "elements": 4423680,
+      "f16_changed": 1901,
+      "nonzero_to_zero": 12,
+      "f16_subnormals": 22093,
+      "bf16_changed": 0,
+      "max_absolute_error": 2.9802322387695312e-08,
+      "minimum_nonzero_absolute_input": 4.31100488640368e-10,
+      "maximum_absolute_input": 1.1875
+    },
+    "ffn_gate_inp": {
+      "tensors": 48,
+      "elements": 62914560,
+      "f16_changed": 18856,
+      "nonzero_to_zero": 108,
+      "f16_subnormals": 226400,
+      "bf16_changed": 0,
+      "max_absolute_error": 2.9802322387695312e-08,
+      "minimum_nonzero_absolute_input": 1.1226575225009583e-12,
+      "maximum_absolute_input": 3.28125
+    },
+    "ffn_gate_inp_shexp": {
+      "tensors": 48,
+      "elements": 122880,
+      "f16_changed": 109,
+      "nonzero_to_zero": 0,
+      "f16_subnormals": 1288,
+      "bf16_changed": 0,
+      "max_absolute_error": 2.9802322387695312e-08,
+      "minimum_nonzero_absolute_input": 5.005858838558197e-08,
+      "maximum_absolute_input": 0.09619140625
+    }
+  },
+  "all_original_values_representable_in_BF16": true,
+  "method": {
+    "f16": "NumPy CPU F32->IEEE F16->F32 compared bitwise; independent exponent/mantissa representability oracle checks every finite input.",
+    "bf16": "All original finite F32 words have zero low 16 bits. Upper-word storage and zero-extension reconstruct the identical F32 bits; no new rounding.",
+    "independent_stdlib_example_checks": 580,
+    "payload_hashes_match_across_two_reads": 168,
+    "whole_model_hash": false,
+    "header_and_payload_identity_preserved": true
+  },
+  "source_sha256": {
+    "tests/test-qwen-f32-stacks-audit.py": "85760a274cbc65b1a80f2fa54f31bba731536f05d52f80520ffd47f35746bfc3",
+    "tools/glm53-inspect-header.py": "afb988df3c7e8db3b60d7730ac39330dd067ca93bb8563d23b66ce32296b20e1",
+    "tools/qualification/audit-qwen-f32-stacks.py": "804cfd5bdf83a75ee4dc3ac002e3635ff25f036f91f007649aec71a36aaec1b6"
+  },
+  "supplemental_test_sha256": "6871b472d2172dfef61afbfb9be2a3932dafc929483ddf69e2854601f9c71ecf",
+  "tests": {
+    "focused_cases": 8,
+    "all_finite_F16_patterns": 63488,
+    "all_finite_BF16_patterns": 65280,
+    "asymmetric_F32_bit_patterns": 100000,
+    "census_rejection_cases": 5,
+    "log_sha256": "316558a93ba028238bcd514bbec8a07c6b5122f2fa8e4ce8499b5d85bc6111f8"
+  },
+  "raw_audit_sha256": "e191d038615d5a2fe610a1d87ad2759e539f6fd4f01196ac3c904b0f7d451af6",
+  "first_raw_audit_sha256": "e6857bef7851d6ad1cf31eea2d5042754bc39a14ee2ba05e95266e5b8578b7de",
+  "selected_product_changed": false,
+  "GPU_access": false,
+  "device_conversion_verified": false,
+  "model_quality_assessed": false,
+  "BF16_kernel_admitted": false,
+  "next_action": "Qualify original-value preservation through actual loader/reader and accumulator/activation paths. BF16 storage eligibility does not qualify BF16 arithmetic, activation narrowing, latency or task quality. GPU tests require a free runtime gate; existing nonowned PID1105 is untouched."
+}

@@ -818,8 +818,12 @@ Concrete gaps in the optimization process and acceptance remain:
 - **Precision baseline:** source inspection confirms that the selected loader
   already narrows original F32 router/shared-gate and SSM alpha/beta stacks to
   F16. This was counted in the operand budget, not newly introduced or proved
-  lossless. Original-value representability and model-quality impact remain
-  open. F32 accumulation and equality against an already narrowed parent cannot
+  lossless. R187/R188 now establish that CPU F16 round-trip changes 24,873 of
+  71,884,800 original values; 734 become zero. All original weights in these
+  168 tensors are exactly BF16-representable, giving a lossless storage
+  possibility without granting BF16 activation/arithmetic changes. Actual
+  device consumption and model-quality impact remain open. F32 accumulation
+  and equality against an already narrowed parent cannot
   establish original-F32 equivalence. Optimize layout/reuse/delivery while
   preserving the declared arithmetic contract; introduce no further narrowing.
   [Precision boundary](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/RESOURCE-DIAGNOSIS.md#precision-boundary-existing-preparation-is-not-a-losslessness-proof).
