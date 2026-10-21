@@ -506,8 +506,8 @@ admission are the parent; their existence must not be counted as new work.
 |---|---|---|
 | P01 dense Q8/F16/BF16/F32 fragment reuse; prefill and ready-row buckets separately | Broader reached-shape reuse beyond the measured BM512/BK1 SSM implementation; support for a larger K stage remains unverified | R158/R160 halve logical input loads but regress complete latency32.406%/65.024%; both excluded. These negatives test this geometry/compiler pair, not all reuse. Fixed-K, output-row grouping, planar SSM and staging also test particular axes. Compare complete operators at actual types, then matched PP2048/TG128. No automatic dtype conversion or unmeasured hardware ceiling. |
 | P02 IQ2 decoded-fragment sharing; repeated expert rows | Reuse reconstructed grid/sign/scale fragments across rows selecting the same expert, rather than repeating decoding | Distinct from table-in-LDS and sign-arithmetic trials. Keep IQ2 encoded values, scale/reduction boundaries, expert/slot identity; exhaustive decoder plus full routed-chain oracle before timing. |
-| P03 native expert panel lookahead | A bounded, demand-backed panel/activation delivery design that removes measured exposed work on the current parent | Raw prefetch, register staging and pingpong already have experiments; a retry needs a concrete changed dependency/layout, not a renamed depth toggle. Charge preparation, barriers, spills and consumer latency together. |
-| P04 routed live-row item policy | Finer selection of full/tail work using real expert-row counts and a shared gate/up/down descriptor map | Grouping, compaction and paired gate/up/SwiGLU already exist. Prove removed padded work and count routing/packing/scatter/combine costs; preserve original weighted slot order. |
+| P03 native expert panel lookahead | A bounded, demand-backed panel/activation delivery design that removes measured exposed work on the current parent | Raw prefetch, register staging and pingpong already have experiments. R168/R170 distinct adjacent-lane raw-code sharing is exact but slower+5.192%/+2.938%,0/6favorable each; excluded. A next design needs a different exposed dependency/layout. Charge preparation, barriers, spills and complete consumer latency together. |
+| P04 routed live-row item policy | Finer selection of full/tail work using real expert-row counts and a shared gate/up/down descriptor map | Grouping, compaction and paired gate/up/SwiGLU already exist. Q2 compute skips wholly dead16token fragments, while activation-stage dead-store suppression currently covers only IQ2 pairs. A distinct Q2 staging-only candidate must prove no omitted readers and retain zero padding inside live fragments. Count routing/packing/scatter/combine; preserve weighted slot order. |
 | P05 HC projection/writeback and remaining normalized consumers | Remove a remaining `block_out` or injection materialization with an ownership-compatible producer/consumer design | Adjacent norm-to-next-injection is already selected after R103/R104; it does not implement projection/writeback. Preserve observability/steering fallbacks, original rounding/reduction, norm traffic and last readers. Deferred-Q8 norm is a distinct arithmetic/consumer contract, not a safe shortcut. |
 | P06 GDN state/operand delivery | A different value/head partition or transposed operand/live-range design preserving the F32 recurrence | Window8 and full-head F16-output fusion are completed neutral/negative experiments. State residency already exists. New work must preserve every state element, continuation and rollback, with complete-chain timing. |
 | P07 attention/indexer at long context | Cost-aware query ordering, helper/compute partition, LDS-bank delivery, and reuse of compact masks/keys only across actually identical consumers | Existing residual WMMA, tails/splits and mask-window compaction are retained. Several wave/BLAS/layout variants already ran. Measure preparation plus selected attention; retain exact mask, ranking/ties and empty-split behavior. Short2K attribution cannot rank deep-context work. |
@@ -703,3 +703,18 @@ negative normal-versus-diagnostic6K/8K AR and8K PP cells remain recorded. This
 supports delivery of the prior positive,not a second speedup or a cause claim
 for the readiness tails. Larger P01/P02/P03 mechanisms remain open.
 [Normal-default evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-K-PRODUCT.md).
+
+
+R168/R170 close one additional P03 code-delivery experiment without closing P03.
+The current reached Q2-down profile is146.037ms/48calls. Adjacent lanes load the
+same original32code bytes; disjoint16byte fetch plus DPP exchange halves the
+source code requests,with unchanged scales/affine/WMMA/outputs. Hardware duplicate
+coalescing/cache traffic is unmeasured. Exact outputs/graphs pass,all42selected
+parent GPU bodies/metadata remain identical,VGPR96->97/no private storage.
+Complete operator latency increases5.192%uniform and2.938%skew,0/6favorable each.
+The isolated candidate remains unselected; no original-model run or throughput
+promotion follows.20hashes,full local array/witness replay and external closure
+pass. Source-load reduction is not a sufficient optimization verdict.
+A separate P04 dead-activation-fragment staging gap is documented above; it is
+unimplemented and must not be mixed with this rejected raw-code transport.
+[Q2 delivery evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PAIR-LOAD.md).

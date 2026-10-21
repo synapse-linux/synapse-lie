@@ -43,7 +43,10 @@ static float decode(const unsigned char*w,unsigned k){
  const unsigned code=(b[16+(local/128)*32+local%32]>>(2*((local%128)/32)))&3;
  return value(half_bits(std::fma(float(code),d,bias)));
 }
-#ifdef LIE_Q2_CANDIDATE_BANKS
+#if defined(LIE_Q2_CANDIDATE_PAIR_LOAD)
+constexpr auto kCandidate = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
+constexpr auto kOperatorName = "q2-pair-load";
+#elif defined(LIE_Q2_CANDIDATE_BANKS)
 constexpr auto kCandidate = LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS;
 constexpr auto kOperatorName = "q2-wmma-banks";
 #else
@@ -57,6 +60,15 @@ constexpr auto kTimingRoute = "eager_stream_sync_wall_conditioned2";
 constexpr unsigned kConditioningCalls = 0;
 constexpr auto kTimingRoute = "eager_stream_sync_wall";
 #endif
+static bool route(bool candidate, const lie_qwen_routed_request* request,
+                  const lie_qwen_routed_bindings* bindings, void* stream) {
+#ifdef LIE_Q2_CANDIDATE_PAIR_LOAD
+ if(candidate)return lie_hip_qwen_routed_pair_load(request,bindings,stream);
+#else
+ (void)candidate;
+#endif
+ return lie_hip_qwen_routed(request,bindings,stream);
+}
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"timing_conditioning_calls\":%u,\"performance_assessed\":false}\n",kOperatorName,kConditioningCalls);return 0;}
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
@@ -94,7 +106,7 @@ int main(int argc,char**argv){
     lie_qwen_routed_request ref{LIE_QWEN_ROUTED_Q2_SCALED_HALF,10,48,uint32_t(tiles.size()),M,K,false},candidate=ref;candidate.operation=kCandidate;
     lie_qwen_routed_bindings ba{dw+G,nullptr,x,inverse,nullptr,dt,db,dm,dm,nullptr,a+offset},bb=ba;bb.output_half=b+offset;
     auto blank=[&]{ck(hipMemset(a,0x7f,count*2));ck(hipMemset(b,0x7f,count*2));};
-    auto launch=[&]{need(lie_hip_qwen_routed(&ref,&ba,d.stream),"Parent refused");need(lie_hip_qwen_routed(&candidate,&bb,d.stream),"Candidate refused");ck(hipGetLastError());};
+    auto launch=[&]{need(lie_hip_qwen_routed(&ref,&ba,d.stream),"Parent refused");need(route(true,&candidate,&bb,d.stream),"Candidate refused");ck(hipGetLastError());};
     auto verify=[&](bool graph){
      auto va=get(a,count),vb=get(b,count);pair(out,cases,slots,va,vb);need(va==vb,"Q2 output differs");float peak=0;
      for(size_t i=0;i<count;++i){if(i<offset||i>=offset+size_t(slots)*M)need(va[i]==0x7f7f,"Inactive/guard write");else{need(va[i]!=0x7f7f&&std::isfinite(value(va[i])),"Required half output unwritten/nonfinite");peak=std::max(peak,std::abs(value(va[i])));}}
@@ -118,10 +130,10 @@ int main(int argc,char**argv){
       ck(hipStreamSynchronize(d.stream));
       // CPU archive/oracle work separates pairs. Condition each arm equally
       // immediately before timing; preserve the original unconditioned mode.
-      for(unsigned it=0;it<kConditioningCalls;++it)need(lie_hip_qwen_routed(&request,&binding,d.stream),"Conditioning route refused");
+      for(unsigned it=0;it<kConditioningCalls;++it)need(route(candidate_arm,&request,&binding,d.stream),"Conditioning route refused");
       ck(hipGetLastError());ck(hipStreamSynchronize(d.stream));
       const auto start=std::chrono::steady_clock::now();
-      for(unsigned it=0;it<repeats;++it)need(lie_hip_qwen_routed(&request,&binding,d.stream),"Timed route refused");
+      for(unsigned it=0;it<repeats;++it)need(route(candidate_arm,&request,&binding,d.stream),"Timed route refused");
       ck(hipGetLastError());ck(hipStreamSynchronize(d.stream));
       return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count()/repeats;
      };
@@ -133,7 +145,7 @@ int main(int argc,char**argv){
      }
     }
     need(get(x,hx.size())==hx&&get(inverse,inv.size())==inv&&get(dt,tiles.size())==tiles&&get(db,bounds.size())==bounds&&get(dm,map.size())==map,"Borrowed input/map mutated");
-    auto refuse=[&](lie_qwen_routed_request r,lie_qwen_routed_bindings binding){need(!lie_hip_qwen_routed(&r,&binding,d.stream),"Invalid Q2 stage admitted");++refusals;};
+    auto refuse=[&](lie_qwen_routed_request r,lie_qwen_routed_bindings binding){need(!route(true,&r,&binding,d.stream),"Invalid Q2 stage admitted");++refusals;};
     blank();auto invalid=candidate;invalid.m=M-1;refuse(invalid,bb);invalid=candidate;invalid.k=768;refuse(invalid,bb);invalid=candidate;invalid.tile_rows=16;refuse(invalid,bb);invalid=candidate;invalid.tile_rows=64;refuse(invalid,bb);invalid=candidate;invalid.packed=true;refuse(invalid,bb);invalid=candidate;invalid.tiles=0;refuse(invalid,bb);auto missing=bb;missing.inverse=nullptr;refuse(candidate,missing);missing=bb;missing.output_half=nullptr;refuse(candidate,missing);
     ck(hipStreamSynchronize(d.stream));for(auto v:get(b,count))need(v==0x7f7f,"Refused call wrote output");
     retirement_attempted=true;closed=d.close();all_closed=closed&&all_closed;need(closed,"Fixture retirement failed");

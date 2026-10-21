@@ -46,6 +46,12 @@ now passes actual AR/MTP selection and output checks without a diagnostic
 selector. Paired delivery returns ordinary AR to28.27tok/s; slower first-delivery
 samples remain an open timing anomaly, not a hidden exclusion or new gain.
 
+The [Q2 paired-code transport experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PAIR-LOAD.md)
+also passes exact full-output/graph checks, but complete latency rises5.192%
+and2.938% on its two routing distributions. It remains qualifier-only and
+leaves the selected product unchanged. Fewer requested source bytes are not
+an observed bandwidth or throughput improvement.
+
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.
 The [normal shared-core integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PRODUCT.md)

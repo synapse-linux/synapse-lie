@@ -1,0 +1,31 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo selected Q2_K routed WMMA numerical family",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_parent_commit": "bdcc88a17",
+  "adaptation": "First-party adjacent-lane raw-code transport specialization of the shared original Q2 numerical template. Each lane fetches16disjoint bytes, DPP quad permutation [1,0,3,2] supplies its peer half, then original unpack/affine/palette/F16 rounding and K16 WMMA order are unchanged. Original notices retained.",
+  "candidate_file": "kernels/hip/qwen_flash/q2_pair_load.hip",
+  "shared_numerical_body": "kernels/hip/qwen_flash/routed.hpp",
+  "C17_eligibility": "lie_qwen_routed_pair_load_eligible plus unchanged request/binding/grid plans",
+  "compiled_gate": "LIE_QWEN_Q2_PAIR_LOAD_DIAGNOSTIC=1 in standalone gfx1151 qualifier only",
+  "scope": "Q2_K down, logicalK640/physicalK768,M2560,BN48,BM128,BK2,256threads",
+  "default_enabled": false,
+  "model_selector": false,
+  "selected_parent_GPU_bodies_identical": 42,
+  "static_candidate_resources": {
+    "VGPR": 97,
+    "SGPR": 38,
+    "LDS_bytes": 18560,
+    "private_bytes": 0
+  },
+  "GPU_qualified": true,
+  "performance_claim": false,
+  "numerical_GPU_qualified": true,
+  "performance_promoted": false,
+  "qualification": "docs/development/validation/qwen-q2-pair-load-2026-10-21.json",
+  "latency_delta_percent": {
+    "7": 5.191539858423777,
+    "8": 2.938001562776904
+  },
+  "decision": "Keep diagnostic-only: exact numerical/graph qualification passes, complete latency regresses in both routing patterns."
+}

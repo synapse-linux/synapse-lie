@@ -4465,3 +4465,24 @@ paired normal/diagnostic delivery returns normal AR to28.27through8K without
 reproducing the marked slowdown; small negative cells remain reported. The
 shared bench/server binding is verified, not HTTP/model-serving qualification.
 [Normal qualification](../development/validation/qwen-q8-k-product-2026-10-21.json).
+
+
+## Isolated Q2 paired raw-code transport qualifier (October21)
+
+`lie_qwen_routed_pair_load_eligible` is an additive pure C17 diagnostic shape
+gate for the existing scaled-half Q2 request,M2560/logicalK640/BN48. Existing
+request/plan/enum layouts and binding/grid validation remain unchanged. The
+standalone gfx1151 qualifier compiles `lie_hip_qwen_routed_pair_load` only with
+`LIE_QWEN_Q2_PAIR_LOAD_DIAGNOSTIC=1`; it borrows bindings/stream,allocates/waits
+for nothing and propagates the actual HIP last error after a single enqueue.
+No executor,phase/session/model selector is added. The numerical template adds
+an explicitly false-by-default private paired-code parameter; public wire/cache/
+state/metrics layouts do not change. A templates-only include suppresses common
+header-defined kernel emission in the isolated instance,not in normal builds.
+
+The actual selected parent object supplies all42unchanged GPU bodies/metadata.
+Candidate transports the same original raw halves through DPP[1,0,3,2]before
+the original shifts,affine/palette/half rounding and ordered WMMA. Full30array/
+960FP64/3graph qualification passes,but complete operator latency+5.192%/+2.938%
+blocks promotion. It remains qualifier-only; normal R165 product is retained.
+[Qualification](../development/validation/qwen-q2-pair-load-2026-10-21.json).

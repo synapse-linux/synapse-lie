@@ -9146,3 +9146,72 @@ Two independent external owned PID/start/group scans empty,KFD empty,modelstat
 unchanged,registry release matches. Original-FD/GLM-off waivers,no held-five-FD
 claim. No owned .157job/waiter/reservation or future grant. No followup plan
 frozen/admitted by this receipt. No remote build/install/tuning/modelhash/cleanup.
+
+### R169 Q2 paired-code transport qualification frozen — 2026-10-21
+
+Plan `e244ed642a840d869df402f03139f028501fc0223f36ff16a717c30e0a7d78f9`,
+label `lie-q2-pair-load-20261021-r169`. Original-Q2 down M2560/logicalK640/
+physicalK768,BM128/BN48/BK2,256threads. The exact selected parent object supplies
+all42unchanged control GPU bodies/metadata. One opt-in candidate loads16disjoint
+code bytes per adjacent lane,exchanges through literal DPP quad[1,0,3,2],then
+retains original code shifts,F32 affine/palette,F16 rounding,K16 WMMA order,
+LDS staging/barriers and output ownership. No default/model selector.
+Current R166 target146.037ms/48prefillcalls,not a throughput claim. Source raw-load
+budget760->440B/outputrow is not DRAM traffic. Candidate97VGPR versus96native,
+18560LDS/0private both; no occupancy or speed claim.655360CPU transport checks,
+4normal/ASan/UBSan host tests,16bad-review controls and10bad-runner controls pass.
+Actual stage roundtrip checks executable modes. First local duplicate-symbol
+link and combined-image audit failures are preserved; exact parent-object
+linkage replaces that unaccepted image. General shuffle had a static DS-permute
+cost; final DPP form is the only version admitted for GPU qualification.
+A preliminary local plan was refrozen before any stage to correct fixture mode.
+
+One masked build-info and one synthetic fixture:30complete guarded half-output
+pairs,960encoded FP64 witnesses,3changed-input graph replays,88invalid refusals;
+2warmup+6measured balanced8call complete-operator timing pairs per uniform/skew
+routing,2conditioningcalls per arm. No model inference/payload access/hash.
+Fixture660s,CPUreview600s,whole1800s,CPU98C. PredecessorR167 strong
+`78fbd27936cc1e6ded69e15ef8530bd543423b16df4a89e50c5a5c6a01496229`,
+release `14284c3a1881ee7c988111dac86e712925bd96a9439368ed4bd95ed8dfae54ee`.
+Standing original-FD/GLM-off waivers apply,no held-five-FD claim. Fresh live
+boot/registry/KFD/modelstat/memory/thermal gates before stage; collection/hash,
+full independent CPU review,owned strong retirement/release and external scans
+end scope. No remote build/install/tuning/conversion/service/foreign cleanup or
+future grant. MTP optimization remains paused. This note is not GPU admission.
+
+### R169 rejected before stage; fresh R170 frozen — 2026-10-21
+
+R169 launcher exit1 before live admission/root creation/stage: runner required
+an accidental duplicated `lie-q2-q2-pair-load-` prefix while frozen label was
+`lie-q2-pair-load-`. No GPU work or registry event occurred. Exact error/exit and
+transfer BrokenPipe are retained. The old dummy-scope test repeated the same
+wrong prefix,so it failed to cover the real plan; that test deficit is recorded.
+
+Fresh R170 plan `9b2b50d1e36dbcc38aeb4c3929d28cd93b673acf7c89218d537e83a40cce6caf`,
+label `lie-q2-pair-load-20261021-r170`, uses the identical locally hashed DPP
+fixture/30arrays/960FP64/3graphs/88refusals/timing protocol and limits. Runner
+prefix and retained external path are corrected. The actual frozen plan now
+passes the scope test,10bad controls and executable stage-inventory roundtrip;
+16reviewer defects reject. Fresh read-only registry confirms the unchangedR167
+release `14284c3a1881ee7c988111dac86e712925bd96a9439368ed4bd95ed8dfae54ee`,
+KFD empty/modelstat unchanged. All original R169 numerical bounds,98C,660sfixture/
+600sreview/1800swhole,standing original-FD/GLM-off waivers,owned closure/release/
+external checks and no model inference/build/install/tuning/cleanup/futuregrant
+constraints remain. This records a new frozen attempt,not admission.
+
+
+### R170 Q2 paired-code screen closed — 2026-10-21
+
+Fixture/review/launcher exit0.30complete array pairs,960encoded FP64 witnesses,
+3changed-input graph replays,88refusals,20artifact hashes and identical full local
+CPU replay pass. Archive SHA matches retained complete bytes; hardlink reuse
+avoids duplication without inferring/regenerating outputs. Uniform complete
+latency+5.192%,skew+2.938%,0/6favorable each: candidate excluded,no model selector
+or original-model performance run. SelectedR165 product unchanged,MTP paused.
+Strong `5da0d9434942409342728144d90cdcb60500bf89435e84c93aafc4a4e182aeda`;
+release `fd133db698a51b18cde8fbd15f73f132e1cc0726e743c41dbf9d45fad70e24fc`.
+Two independent owned PID/start/group scans empty,KFD empty,model metadata
+unchanged and registry release matches. Standing original-FD/GLM-off waivers,
+no held-five-FD claim. No owned .157job/waiter/reservation or future grant.
+No followup frozen/admitted. No model inference,remote build/install/tuning/
+modelhash/conversion/service change or foreign cleanup.

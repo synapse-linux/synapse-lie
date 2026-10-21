@@ -1,6 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October21 — exact Q2 paired-code delivery is slower and excluded
+
+R168 adds one opt-in adjacent-lane raw-code transport instance to the shared
+Q2_K template. LogicalK640/physicalK768,M2560,BN48 and original F32 affine/
+palette,F16 rounding,K16 WMMA order remain. Each pair loads disjoint16byte
+halves and exchanges them through literalDPP.655360CPU address/packed-byte
+checks and4normal/ASan/UBSan C17/host-dispatch tests pass. The isolated instance
+retains all42actual selected parent GPU bodies/metadata and adds exactly one.
+Native96VGPR versus97candidate,18560LDS/0private both; fewer source-requested
+code bytes are not measured DRAM savings or a speed claim.
+
+R170 passes30complete guarded output pairs,960encoded FP64 witnesses,3changed-
+input graph replays and88invalid refusals. Complete latency regresses uniformly:
+2.861712->3.010279ms(+5.192%)and sparse/skew2.822646->2.905576ms(+2.938%),0/6
+favorable pairs each. All samples retained. The candidate has no model selector
+and remains excluded; the selected R165 product is unchanged.20hashes,full local
+review identical over1,902,194,620bytes per arm and external retirement pass.
+The complete archive is reused only after matching its fresh SHA,avoiding a
+second1.9GB copy. No inferred outputs or model inference. MTP stays paused.
+
+Earlier duplicate-symbol linkage,unaccepted combined-image byte audit andR169
+pre-stage prefix rejection remain recorded. R170 tests its actual frozen plan,
+including executable stage modes,not the faulty dummy scope. No GPU workload
+ran in R169. The final window is released,no future grant. Larger P03 work,
+reader-proved Q2 dead-fragment staging(P04),dense/IQ2/HC and readiness remain open.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PAIR-LOAD.md).
+[Portable receipt](development/validation/qwen-q2-pair-load-2026-10-21.json).
+
+
 ## October21 — automatic Q8 decode default qualified
 
 R165 enables the exact two-wave Q8 input route in normal gfx1151 builds,

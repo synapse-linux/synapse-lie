@@ -201,3 +201,7 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q8-k-cooperative-base-signature-edits.json
   adapters/gufo-state/qwen-q8-k-cooperative-native-signature-edits.json
   third_party/gufo/qwen-q8-k-cooperative.json)
+# Opt-in qualifier source/provenance is hashed, not compiled or model-selected.
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  kernels/hip/qwen_flash/q2_pair_load.hip
+  third_party/gufo/qwen-q2-pair-load.json)

@@ -1753,6 +1753,7 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
 
 /// Compacts the routed assignments by expert with 16-row padded buckets.
 /// One block: exclusive scan of the padded counts into pad_bounds[0..E].
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
 __global__ void RoutedPadBoundsKernel(const std::uint32_t* __restrict__ counts,
                                       std::int32_t* __restrict__ pad_bounds,
                                       std::int32_t* __restrict__ cursors,
@@ -1797,13 +1798,16 @@ __global__ void RoutedScatterKernel(const std::int32_t* __restrict__ ids,
 
 
 // SPDX-License-Identifier: MIT
+#endif // Header-defined common kernels; templates remain usable independently.
+
 // Isolated experiment derived from the retained official Gufo provider.
 // Encoded weights and ordered F32 arithmetic stay intact; the down
 // result is explicitly rounded to F16 before the original combine.
 // Existing F32 specializations remain available as literal controls.
 
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
-         bool kPacked = false, bool kScaled = false, bool kWmmaBanks = false>
+         bool kPacked = false, bool kScaled = false, bool kWmmaBanks = false,
+         bool kPairedCodeLoad = false>
 __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
@@ -1828,6 +1832,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   constexpr bool kQ2 = kType == WeightType::kQ2_K;
   static_assert(kQ2 && kScaled && !kPair && !kPacked);
   static_assert(!kWmmaBanks || (BM == 128 && BN == 48 && BK == 2));
+  static_assert(!kPairedCodeLoad || (BM == 128 && BN == 48 && BK == 2));
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
@@ -1994,8 +1999,28 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
           const int sb32 = kb0 + 2 * pair + f_c;
           const auto* blk = f_ptr[u] + ((sb32 / 8) * 84);
           const auto* codes = blk + 16 + ((sb32 % 8) / 4) * 32;
-          __builtin_memcpy(&q2_codes[pair][u], codes, 16);
-          __builtin_memcpy(&q2_codes_hi[pair][u], codes + 16, 16);
+          if constexpr (kPairedCodeLoad) {
+            // The two adjacent fetch lanes own the same output row and raw
+            // 32-byte code group, but later use different two-bit shifts.
+            // Fetch disjoint halves, then exchange them before either shift.
+            // Every lane participates, including padded output rows; f_ptr
+            // already redirects those rows to the same last valid row.
+            uint4 own;
+            __builtin_memcpy(&own, codes + 16 * f_c, 16);
+            // Adjacent pairs are inside each four-lane quad. A literal
+            // DPP quad permutation [1,0,3,2] avoids the general shuffle's
+            // LDS permute pipe; all rows and bank masks participate.
+            const uint4 peer = make_uint4(
+                __builtin_amdgcn_mov_dpp(own.x, 0xB1, 0xF, 0xF, false),
+                __builtin_amdgcn_mov_dpp(own.y, 0xB1, 0xF, 0xF, false),
+                __builtin_amdgcn_mov_dpp(own.z, 0xB1, 0xF, 0xF, false),
+                __builtin_amdgcn_mov_dpp(own.w, 0xB1, 0xF, 0xF, false));
+            q2_codes[pair][u] = f_c ? peer : own;
+            q2_codes_hi[pair][u] = f_c ? own : peer;
+          } else {
+            __builtin_memcpy(&q2_codes[pair][u], codes, 16);
+            __builtin_memcpy(&q2_codes_hi[pair][u], codes + 16, 16);
+          }
           __builtin_memcpy(&q2_dm[pair][u], blk + 80, 4);
           q2_high[pair][u] = blk[2 * (sb32 % 8)] |
                       (std::uint32_t(blk[2 * (sb32 % 8) + 1]) << 8U);
@@ -2729,6 +2754,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 
 // SPDX-License-Identifier: MIT
 // Experimental activation representation; original encoded weights stay intact.
+#if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
 __global__ void PackQ2ScaledWaveRowsKernel(const float* x, __half* out,
                                            float* inverse, std::uint32_t rows) {
   constexpr unsigned cols = 640;
@@ -2788,5 +2814,6 @@ __global__ void PackQ2ScaledWaveRowsKernel(const float* x, __half* out,
 
 
 #include "q2_wave.hpp"
+#endif // Header-defined common kernels.
 }
 #endif

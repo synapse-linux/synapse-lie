@@ -160,6 +160,17 @@ are unchanged.
     [Normal-default record](validation/qwen-q8-k-product-2026-10-21.json).
   [Q8 component record](validation/qwen-q8-k-cooperative-2026-10-21.json).
   [Actual-model record](validation/qwen-q8-k-model-2026-10-21.json).
+  - [x] One P03 adjacent-lane Q2 raw-code delivery experiment,R168/R170:
+    42selectedparentGPUbodies identical,655360CPU transport checks,4normal/
+    sanitizerhostchecks,30fullarraypairs/960FP64/3graphs/88refusals. Complete
+    operator+5.192%/+2.938%,0/6favorable each; excluded,no model selector.
+    20hashes/full local replay/external retirement pass; R169 pre-stage
+    prefix failure preserved. This does not close the larger P03 proposal.
+    [Record](validation/qwen-q2-pair-load-2026-10-21.json).
+  - [ ] Distinct P04 Q2 activation-stage liveness: prove every omitted dead
+    16token fragment has no reader,retain padding inside live fragments,then
+    compare a staging-only variant with the original. Not implemented here.
+
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
   exhaustive scale/code packing and48timedarrays pass; complete operator
