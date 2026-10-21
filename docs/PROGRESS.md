@@ -1,6 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October21 — automatic RAM cache qualified on the original Qwen model
+
+R131 completes20 original-Qwen jobs: saved/current historical PP2048/TG128
+walks, default-auto AR and MTP cold/full-hit requests, and incremental RAM
+reuse through8K. All128 output IDs match;63 hashes, identical local CPU review
+and external closure pass. The budget grows536.756->1090.607MiB over2..8K
+in AR and reaches1153.295MiB with MTP state. Cold-prefix/full-hit job latency
+is10.076->4.722s AR and9.238->3.697s MTP. Full hits evaluate zero new prompt
+tokens and have no PP rate; no kernel gain or quality score is claimed.
+
+R132 follows the retained6K slowdown with manual1GiB/AUTO/AUTO/manual1GiB
+on the same current binary.16 jobs,45 hashes, exact local review and external
+closure pass. Last6K pair is1421.964manual/1422.000autoPP; first pair
+1477.178/1459.743. The issue also occurs without automatic budget probes;
+underlying common-path/readiness attribution remains open. Other frontier
+mean PP differences are-0.039%..+0.013%;6K is-0.600% with overlapping ranges.
+Every sample remains; neither universal no-regression nor a causal GPU gain
+is inferred. The current recorded host rebuild has77 C17 units without an
+optimization flag: audit that configuration as a separate hypothesis.
+
+The selected numerical archives and complete GPU module stay unchanged.
+A local link omission and the inherited objcopy inspection defect are retained;
+the historical reference was restored byte-for-byte from its remote qualified
+copy before staging, and corrected inspection uses an explicit output copy.
+No model file or remote source/build was modified. Both windows are fully
+released; no owned GPU job or future grant remains. The automatic-RAM item
+closes within bounded Qwen C1 AR/MTP2..8K; actual256K, vision, multi-session,
+GLM complete state and the broader2300PP/37AR objective remain separate.
+[Measurements](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/AUTO-RAM-CACHE.md).
+[Portable receipt](development/validation/cache-ram-auto-2026-10-21.json).
+
 ## October21 — automatic RAM cache source and CPU contracts
 
 The shared C17 core now defaults serialized RAM retention to automatic sizing

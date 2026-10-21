@@ -559,6 +559,7 @@ and the frozen `.156` deployment are not changed by these numerical checks.
 - Idle live KV sessions are retained inside the `--max-active` device-slot
   budget by default. Serialized RAM snapshots default to automatic sizing from
   complete observed state and available host memory (`--kv-cache-ram-mb auto`).
+  [Original-Qwen C1 AR/MTP checks through8K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/AUTO-RAM-CACHE.md) qualify cold/full/partial reuse.
   Explicit `--kv-cache-ram-mb 0` disables snapshots; optional disk persistence uses `--kv-disk-dir` and
   explicit budgets. RAM, SSD and resident sessions reuse only exact physical token prefixes;
   cache selection never rewrites the prepared prompt. See the shared

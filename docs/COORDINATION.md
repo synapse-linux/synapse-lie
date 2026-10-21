@@ -1,6 +1,25 @@
 # DS4 / synapse-lie coordination
 
 
+## October21 — automatic RAM R131/R132 closed and independently verified
+
+R131 plan `a0ecac66dca8e554912da35d92ba97fe3099851f7cf9375ccbcf8b983d980f79`
+completes six model commands/20 original-Qwen jobs and two masked preflights.
+Independent and identical local reviews pass; all63 artifact hashes verify.
+Strong `53cce65249bd2b4af6d6b7aae4a3498e821653376bf077028ef39a5fca421179`;
+release `91632b8038c5baa1d0c3dcce1b3a59a6f619c160ca0e258e17a117c2f7008c11`.
+
+R132 plan `fb1ec68cd06728ab4db36226f7d061b663cd13e0f9c0c5e92c24ec68929cb819`
+adds four same-binary manual/AUTO/AUTO/manual RAM walks to investigate the6K
+sample.16 jobs, frozen/local reviews and45 hashes pass. Strong
+`b5383af833629175f48c86675a3b5af35bc439810cb3659691f60f815b3ebb9c`;
+release `6377b58e59561f4fe91de32b3ac36e1da628dd3e2d99ca8552889de18e56e54b`.
+Two independent external scans per window find owned PID/start/groups absent,
+KFD empty, model metadata unchanged and the exact release registry tail.
+Standing owner original-FD/GLM-off waivers apply; no held/released-five-FD claim.
+No owned GPU job, waiter, reservation or future grant remains. No remote build,
+install, tuning, model mutation, Harbor patch or foreign cleanup.
+
 ## October21 — SSM R126 failure and corrected R128 fully released
 
 R126 plan `9b1536ee72d904ddb59511faa85769f2d8ca549cc006e5a7d44dc2b86e4bb40e`

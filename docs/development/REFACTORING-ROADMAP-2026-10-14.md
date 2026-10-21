@@ -576,10 +576,12 @@ source/host slice is not original-model acceptance.
       This is a bounded cache/input qualification, not matched Gufo pp2048,
       Terminal Bench quality, normal6/8K speed repair or Session retirement.
       [Receipt](validation/refactor-e09-v-cacheoff-catalog-2026-10-18.json).
-    - [ ] Complete automatic serialized RAM-prefix-cache sizing in the shared
-      C17 core. Automatic source/configuration/lifetime contracts now pass
-      focused CPU and ASan/UBSan checks. Original-model delivery remains open;
-      R124/R125's explicit1GiB test does not qualify this new policy. Substeps:
+    - [x] Implement automatic serialized RAM-prefix-cache sizing in the shared
+      C17 core. CPU/sanitizer contracts and R131/R132 original-Qwen2..8K C1
+      AR/MTP cache delivery pass;63/45hashes and exact local reviews/closure.
+      GLM unsupported-state capability remains explicit, not GPU-qualified.
+      Actual256K, multi-session and vision cache acceptance remain separate
+      from this bounded text delivery. Substeps:
       - [x] Derive demand from actual model/state bytes and current context,
         including fixed recurrent, predictor and auxiliary state; no universal
         bytes/token guess or extra temporary GPU session just to estimate size.
@@ -592,12 +594,12 @@ source/host slice is not original-model acceptance.
         benchmark commands. Keep working/live KV and optional disk policy
         distinct. Unsupported automatic snapshots must remain observable
         without inventing provider state support.
-      - [ ] Verify normal and ASan/UBSan lifetime/configuration/cache contracts,
+      - [x] Verify normal and ASan/UBSan lifetime/configuration/cache contracts,
         then one coherent delivery with actual cold/hit/new-token counts,
         original-model output witnesses, PP/TG and whole-job latency. Include
         current Qwen/GLM and predictor capability boundaries. No completion
         claim follows from a pure-policy fixture or successful compilation.
-      CPU receipt: [automatic RAM policy](validation/cache-ram-auto-2026-10-21.json).
+      CPU/GPU receipt: [automatic RAM policy](validation/cache-ram-auto-2026-10-21.json).
     - [x] Port the committed-token lookup and copy-plan host policy to C17.
       R88 preserves the pinned Gufo matching/tie order, first-step refusal,
       sampled prompt-only sources, resume cursor, stop truncation and neural
@@ -3190,7 +3192,7 @@ This updates the existing performance follow-up; it does not renumber A–F.
 - [x] R74 ports the retained64K encoded-row cache candidate into selected C17 and completes48unprofiled jobs, same-binary OFF/ON plus original R45,99hashes and external retirement; no global promotion.
 - [ ] Retain R74's four-pair-positive6K prefill result for phase/context-aware qualification; preserve16K control at unqualified envelopes and evaluate AR separately. Current capacity is shared across phases and remains private OFF.
 - [ ] Resolve broad R71 PP timing variability before claiming stable model-rate gains.
-- [ ] Determine the underlying read/completion cause of the R73 readiness tail before changing that dependency; the ownership copy remains necessary.
+- [ ] Determine the underlying read/completion cause of the R73 readiness tail before changing that dependency; the ownership copy remains necessary. R131/R132 retain a6K snapshot-walk slowdown in both automatic and manual RAM modes (last pair1422.000/1421.964PP), so it is not unique to automatic budget probes. The exact cause remains open. The current retained C17 rebuild also records77 units with no optimization flag; audit that host configuration as a hypothesis, not a proven cause or speedup. [Automatic-cache delivery](validation/cache-ram-auto-2026-10-21.json).
 - [x] R75 proves retained R59 planar vocabulary in the current model: one cold pack, one final-prefill-logit consumer and128AR consumers; exact outputs,31hashes and external closure pass.
 - [x] R76 completes48unprofiled jobs/99hashes and closure; all16AR pairs improve (+0.317–0.387%), PP mixed. Retain AR benefit, native prefill.
 - [x] Finish R77b automatic ordinary-decode-only integration for C1; phase/owner normal+ASan/UBSan pass, R78 proves native prefill/selected AR, R79 completes48 original-model jobs/99hashes and closure. AR+0.090–0.300%;2K remains noisy. No new prefill-kernel speed claim.

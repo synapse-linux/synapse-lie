@@ -642,7 +642,10 @@ and core bench samples publish them; `budget_mode=auto` and a null requested
 numeric budget distinguish automatic policy from manual0/off. Existing
 cache0 historical measurements retain their counts and timing definitions.
 CPU fixtures cover grow/shrink/unknown/unsupported and exact restored token
-streams; they are not original-weight GPU or performance qualification.
+streams. Separately, [original-Qwen R131/R132](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/AUTO-RAM-CACHE.md) qualify C1 AR/MTP full and partial prefix hits through8K
+with262273 capacity, actual dynamic budgets, exact output witnesses and
+reported PP/TG/whole-job latency. This does not qualify actual256K, vision,
+multi-session or GLM complete state, and is not a numerical-kernel speed gain.
 
 ## Implemented RAM contract
 

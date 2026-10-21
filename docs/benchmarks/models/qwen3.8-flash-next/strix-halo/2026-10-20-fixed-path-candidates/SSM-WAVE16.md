@@ -111,6 +111,7 @@ Evidence: `evidence/q2-ar-prefill-recovery-20261019/r123-ssm-wave16/`,
 
 Larger projections, HC/GDN ownership, readiness and ordinary-AR optimization
 remain open. This closes one negative geometry experiment, not the broader
-performance target. The owner's automatic RAM-snapshot sizing question is a
-separate open shared-core policy requirement: current automatic live KV does
-not supply an automatic serialized RAM-cache budget.
+performance target. The owner's automatic RAM-snapshot sizing question was a
+separate open shared-core requirement at this component report. The subsequent
+[automatic RAM delivery](AUTO-RAM-CACHE.md) implements and qualifies bounded
+Qwen text AR/MTP sizing independently; it changes no SSM numerical result.
