@@ -117,6 +117,41 @@ pass over prepared operands; repeated requests, caching, activations and state
 are excluded. Expert payload assumes ten nonnegative slots; the trace does
 not capture their actual IDs. No bandwidth ceiling follows from this arithmetic.
 
+### Precision boundary: existing preparation is not a losslessness proof
+
+The owner explicitly questioned F32-to-F16 narrowing on October 21. The
+selected R165 loader already queues this conversion in `Uploader::Stack`
+for router/shared-gate weights and SSM alpha/beta weights. At upload completion,
+`NarrowActivations` produces F16 operands and the original device F32 allocation
+is released. The source hashes are retained in the projection-budget record.
+The recent budget commits only document this behavior; they introduce no cast.
+
+| Operand | Original storage | Selected preparation | What this establishes |
+|---|---|---|---|
+| Router and shared-gate stack | F32 | F16 | Potentially lossy; original-value representability has not been established. |
+| SSM alpha/beta stack | F32 | F16 | The same unresolved precision boundary. |
+| HC down/up weights | F16 | F16 | No new weight narrowing in this preparation. |
+| HC injection weights | F16 | F32 | Exact widening for finite values; unrelated to the narrowing above. |
+
+F32 accumulation cannot recover information lost when operands are narrowed.
+Conversely, a tensor stored as F32 can contain values exactly representable in
+F16; the storage label alone does not prove an actual quality regression.
+The present catalog contains shapes/types, not the original tensor values or
+an error distribution for these conversions. The quality effect remains unknown.
+
+Keep a separate open precision gate in the existing roadmap: check original
+values against the actual prepared values, including range/subnormal behavior;
+then assess routing, recurrent state and model outputs against an original-F32
+control if values differ. Matching two candidates that both use the already
+narrowed operands cannot close that gate. Existing parent-relative numerical
+receipts retain their original scope.
+
+Further format-preserving optimization must keep operand values, accumulation
+and rounding contracts explicit. Prioritize layout, reuse, delivery and
+compatible fusion. No new F32-to-F16 conversion or other precision reduction
+is admitted by this audit. The selected product remains unchanged pending this
+assessment; no new model or task-quality test was run.
+
 The Q2 down reader traverses all three 84-byte blocks of physical K768 per row,
 although only 640 activation elements are live. The fixed launcher quantizes a
 1024-wide padded input and still passes 768 to the weight reader. Zero padding

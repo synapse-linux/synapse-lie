@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — existing precision boundary remains an explicit open gate
+
+The owner questioned F32-to-F16 narrowing. Inspection of the retained selected
+R165 loader confirms existing casts for router/shared-gate and SSM alpha/beta
+weights. The latest projection-budget commits only documented those prepared
+formats. No new conversion, kernel or selected product change is made here.
+
+Actual original-value representability and quality impact have not been
+established. F32 accumulation cannot restore lost operand precision, and
+parent-relative tests on already narrowed weights do not establish equivalence
+to original F32 operands. The canonical checklist now explicitly retains that
+audit, alongside resource causality and steady-replay qualification. Original
+F16 HC weights and finite F16-to-F32 injection widening are separate cases.
+
+The optimization direction remains layout/reuse/delivery and compatible fusion
+with explicit precision contracts; no further narrowing is admitted. The new
+read-only SSH attempt exits 255 with `No route to host`, before any stage or
+model access. No new GPU timing or task-quality result is claimed.
+[Precision boundary and required evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/RESOURCE-DIAGNOSIS.md#precision-boundary-existing-preparation-is-not-a-losslessness-proof).
+
 ## October21 — AR projection read budget and existing-reuse audit
 
 The saved selected-R165 source, original tensor catalog and R166 trace now
@@ -9,7 +29,7 @@ assuming ten nonnegative expert slots. The associated kernels cover 88.385%
 of this single cold-step kernel time. These are prepared-operand budgets,
 not actual DRAM traffic, full bytes/token or a bandwidth ceiling.
 
-The audit preserves F32 router/alpha-beta stacks prepared as F16, F16 HC
+The audit accounts for existing F32 router/alpha-beta stacks prepared as F16, F16 HC
 injection widened to F32 and all three encoded Q2 blocks at physical K768.
 It also confirms that scalar HC already shares low-rank input across four
 streams and omits the gate plane. GDN state residency is already present.

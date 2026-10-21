@@ -223,9 +223,17 @@ are unchanged.
     - [x] Price the remaining large AR projection weights against original
       tensors, prepared formats and reached calls: 5.254 GB fixed plus 0.715 GB routed
       at ten active expert slots; associated kernels cover 88.385% of the cold
-      trace's kernel time. Preserve F32-to-F16 stacks, F16-to-F32 injection,
-      Q2 physical K768, existing four-stream HC reuse and GDN state residency.
+      trace's kernel time. Account for existing F32-to-F16 stacks and F16-to-F32
+      injection, Q2 physical K768, four-stream HC reuse and GDN state residency.
       These logical budgets are not measured DRAM traffic or a ceiling.
+    - [ ] Audit the existing router/shared-gate and SSM alpha/beta F32-to-F16
+      preparation against original values. The owner requires precision to
+      remain an explicit constraint, not an implicit performance tradeoff.
+      Establish representability, actual rounding/range effects, and routing/
+      state/model-quality impact if values differ. Parent-relative F16
+      equality and F32 accumulation do not establish original-F32 equivalence.
+      No new narrowing is admitted; current selection stays reproducible.
+      [Precision boundary](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/RESOURCE-DIAGNOSIS.md#precision-boundary-existing-preparation-is-not-a-losslessness-proof).
     - [ ] Complete remaining activation/state/KV/PLE read/dependency budgets and
       distinguish first eager, capture and established AR replay. Two initial
       routed-path gaps account for5.908136 of9.554121ms in the single cold-step

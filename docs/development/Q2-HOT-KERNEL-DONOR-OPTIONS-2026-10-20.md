@@ -815,6 +815,14 @@ Concrete gaps in the optimization process and acceptance remain:
   C1–C8 and current task-quality qualification. Old curves and component arrays
   do not establish these. Ordinary AR and prefill select independently; MTP
   optimization remains paused. Historical readiness outliers stay retained.
+- **Precision baseline:** source inspection confirms that the selected loader
+  already narrows original F32 router/shared-gate and SSM alpha/beta stacks to
+  F16. This was counted in the operand budget, not newly introduced or proved
+  lossless. Original-value representability and model-quality impact remain
+  open. F32 accumulation and equality against an already narrowed parent cannot
+  establish original-F32 equivalence. Optimize layout/reuse/delivery while
+  preserving the declared arithmetic contract; introduce no further narrowing.
+  [Precision boundary](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/RESOURCE-DIAGNOSIS.md#precision-boundary-existing-preparation-is-not-a-losslessness-proof).
 
 The latest matched R1762K control1665.401PP would need about27.59%less phase
 time to reach2300PP at the same physical2048tokens. This is arithmetic on that
