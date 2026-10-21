@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — exponent packing preserves original weights in CPU proof
+
+The owner's exponent-grouping proposal is evaluated in R189 on all 168
+previously audited F32 router/shared-gate and SSM alpha/beta tensors. A block
+base plus integer exponent differences preserves matrix order, sign and
+fraction. All 71,884,800 original words reconstruct exactly at 32/128/256-value
+block sizes; all original payload hashes and file identity match R188.
+
+The actual packed 256-value byte payload is 108,514,848 bytes. An addressable-layout
+estimate including block offsets, tensor descriptors and 16-byte block padding
+is 113,572,608 bytes versus 143,769,600 for exact BF16: 21.004% smaller. These are
+data-specific storage costs, not measured GPU traffic or a speed gain. The
+additional reduction is only 0.5059% of the major-projection logical-byte budget;
+the larger Q8/HC/routed investigations remain open. A uniform shared exponent
+alone is insufficient: no tested contiguous block has all exponents equal.
+
+Eight new CPU codec tests and the eight existing precision tests pass. The
+independent scalar codec checks byte layout; all BF16 bit patterns, arbitrary
+F32 words, tails and corrupt payloads are covered. Every original word is
+compared after byte packing/unpacking; per-tensor costs independently replay.
+No product/kernel/activation precision is changed. The existing BF16 matrix
+route would also narrow activations, so a weight-type descriptor flip is not
+a lossless implementation. GPU consumption, full-chain performance and quality
+remain separate gates. The existing ComfyUI client on `.157` is untouched;
+the bounded CPU-only SSH command exits 0 in 8 seconds. No GPU window is admitted.
+[Evidence](development/validation/qwen-exponent-packing-2026-10-21.json).
+
 ## October21 — original F32 precision measured; lossless BF16 storage is possible
 
 After `.157` becomes reachable with boot `eb0ad9dd-3e32-48aa-9916-c7e71fc3a597`,

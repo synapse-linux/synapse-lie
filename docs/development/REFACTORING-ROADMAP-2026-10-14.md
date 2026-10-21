@@ -241,11 +241,23 @@ are unchanged.
         payload reads/hash sets agree; eight focused CPU cases and independent
         bit/standard-library checks pass. No model mutation or GPU execution.
         [Record](validation/qwen-original-stack-precision-2026-10-21.json).
+      - [x] R189 owner-proposed exponent compression evaluated on the same
+        original payload. Contiguous blocks retain sign/fraction and encode
+        exponent differences; all words reconstruct bit-exactly for 32/128/256
+        values per block. Address table, descriptor and 16-byte alignment
+        included: 256-value storage 113,572,608 bytes, 21.004% below exact BF16.
+        Two eight-case CPU suites and independent all-tensor accounting pass.
+        No GPU reader/inference/latency qualification or default change.
+        [Record](validation/qwen-exponent-packing-2026-10-21.json).
       - [ ] Qualify the actual device cast/reader, including 269,778 F16
         subnormal results, and an original-value-preserving loader/consumer
         contract. Exact BF16 weight storage does not qualify BF16 activations
         or arithmetic. Routing, state, whole-model quality and performance
         comparisons remain open; no selected-product change follows this audit.
+        The existing BF16 matrix dispatch also narrows activations, so merely
+        changing the weight descriptor is not a storage-only fix. Separate
+        storage and compute contracts before an original-F32-controlled trial;
+        any exponent codec must pay its complete reader/operand-delivery cost.
     - [ ] Complete remaining activation/state/KV/PLE read/dependency budgets and
       distinguish first eager, capture and established AR replay. Two initial
       routed-path gaps account for5.908136 of9.554121ms in the single cold-step

@@ -826,6 +826,12 @@ Concrete gaps in the optimization process and acceptance remain:
   and equality against an already narrowed parent cannot
   establish original-F32 equivalence. Optimize layout/reuse/delivery while
   preserving the declared arithmetic contract; introduce no further narrowing.
+  R189 evaluates the owner's exponent-packing proposal on the original values:
+  base plus integer differences, no reordering or fraction rounding. All words
+  reconstruct exactly; 256-value blocks cost 113,572,608 bytes with offsets,
+  descriptors and 16-byte alignment, 21.004% below exact BF16 for this subset.
+  No GPU reader or timing is qualified. The existing BF16 matrix route narrows
+  activations as well, so storage and compute contracts must be separated.
   [Precision boundary](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/RESOURCE-DIAGNOSIS.md#precision-boundary-existing-preparation-is-not-a-losslessness-proof).
 
 The latest matched R1762K control1665.401PP would need about27.59%less phase

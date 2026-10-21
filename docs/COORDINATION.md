@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## October21 — R189 CPU-only exponent audit complete
+
+Plan `8c203035f623e94e3a40bc205258d3eabf09a88f2b62a8ef440bb1766279ee5a`
+reads the same 168 original F32 tensor extents as R188, 287,539,200 bytes, and
+performs in-memory CPU packing/bit-exact reconstruction only. One low-priority
+CPU thread, GPU visibility masked, 120s CPU/180s wall limits and 98 C guard.
+SSH exits 0 in 8 seconds; all 168 payload hashes, prior precision totals, original
+model identity and old-epoch registry agree. No conversion artifact is written.
+The new epoch still has no registry at the observation; KFD PID1105 is the existing
+ComfyUI client and is left untouched. No GPU context/admission, model forward,
+remote build/install/service change, lock holding/release or future grant.
+The terminal SSH process has ended; no owned GPU work remains. The next GPU
+scope requires fresh free-device checks and a plan for the current boot.
+
 ## October21 — new boot; bounded CPU precision audit only
 
 Read-only access observes boot `eb0ad9dd-3e32-48aa-9916-c7e71fc3a597`; the prior

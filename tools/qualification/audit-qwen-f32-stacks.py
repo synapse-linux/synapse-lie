@@ -142,7 +142,7 @@ def live_guard(plan):
                     raise ValueError('CPU temperature exceeds audit bound')
 
 
-def audit(plan, catalog_reader):
+def audit(plan, catalog_reader, payload_observer=None):
     if plan['schema'] != SCHEMA or plan['payload_bytes'] != PAYLOAD_BYTES:
         raise ValueError('Unsupported precision audit plan')
     signal.alarm(min(180, plan['timeout_seconds']))
@@ -177,6 +177,8 @@ def audit(plan, catalog_reader):
                 raw = os.pread(fd, min(CHUNK_BYTES, t['bytes'] - consumed), offset + consumed)
                 if len(raw) != min(CHUNK_BYTES, t['bytes'] - consumed):
                     raise ValueError('Truncated original tensor payload')
+                if payload_observer is not None:
+                    payload_observer(t, raw, consumed)
                 digest.update(raw)
                 item = inspect_chunk(raw)
                 for k, v in item.items():

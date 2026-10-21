@@ -160,7 +160,78 @@ BF16 reader already performs this reconstruction; the loader and full prefill/
 AR consumer chains still need qualification before such storage can be selected.
 Original nonzero magnitudes range from 1.1226575225009583e-12 to 3.28125.
 
+There is a concrete dispatch hazard: the retained `Executor::Dense` selects
+`LIE_QWEN_DENSE_BF16_BLASLT` from the prepared weight type and then calls
+`NarrowActivations(..., true, ...)`. Simply changing the stack descriptor to
+BF16 therefore changes activation precision for matrix rows as well. The F32
+matrix branch takes the original F32 activations. Small non-prefill batches
+of up to eight rows use the existing scalar reader and F32 activations.
+Prepared storage, activation type and accumulation type need distinct contracts;
+a descriptor flip cannot be called a lossless storage-only implementation.
+
 [Original-value audit, source identities and limits](../../../../../development/validation/qwen-original-stack-precision-2026-10-21.json).
+
+#### Owner proposal: lossless exponent grouping, measured on original values
+
+R189 tests a concrete CPU representation for the same 168 tensors. It keeps
+contiguous matrix order, stores a minimum biased exponent per block, then
+integer exponent differences for each value. Sign and fraction are retained
+exactly. Unlike a common-exponent arithmetic format, this does not shift away
+low significant bits. For arbitrary F32 values, sign plus the full fraction
+still require 24 bits; exponent grouping alone does not make the fraction
+smaller. These particular tensors allow an eight-bit sign/fraction field
+because all original low 16 bits have already been verified zero.
+
+```
+E_base = minimum(original_exponent in block)
+delta[i] = original_exponent[i] - E_base
+width = bit_length(maximum(delta))
+original_bits[i] = sign_bits[i] | ((E_base + delta[i]) << 23) | fraction_bits[i]
+```
+
+All 71,884,800 words are packed into byte arrays, decoded and compared at their
+original positions for each block size below: zero bit mismatches. All 168
+payload hashes and original precision totals match R188. Original file identity,
+including access time, is unchanged. There are 38 observed biased exponents
+from 87 through 128. None of the tested contiguous blocks has a single exponent;
+using just one shared exponent without differences would be incorrect here.
+
+| Representation of these 168 tensors | Bytes, including stated metadata | Saving versus exact BF16 payload |
+|---|---:|---:|
+| Original F32 payload | 287,539,200 | — |
+| Exact BF16 payload | 143,769,600 | baseline |
+| 32-value exponent blocks, address table, 16-byte alignment | 129,557,776 | 9.885% |
+| 128-value exponent blocks, address table, 16-byte alignment | 118,095,504 | 17.858% |
+| 256-value exponent blocks, address table, 16-byte alignment | 113,572,608 | 21.004% |
+
+Each packed block has two header bytes, one sign/fraction byte per value and
+packed exponent differences. The addressable-layout estimate includes a uint32
+offset for every block plus a sentinel, a 16-byte descriptor per tensor, and
+rounds each block to 16 bytes. The underlying 256-value byte payload before
+those additions is 108,514,848 bytes. Most 256-value blocks need four exponent
+delta bits; 7,426 need five and one needs six. Actual GPU allocation, transaction
+cost, offset loads, bit extraction, registers and matrix operand delivery are
+not measured. Globally sorting by exponent was not required or implemented;
+such sorting would need an index map and preservation of reduction order.
+
+The selected loader already uses a 16-bit prepared representation. Consequently,
+the relevant additional logical-byte reduction here is 30,196,992 bytes, not
+the full reduction from F32 file storage. It is 0.5059% of the previously priced
+major-projection weight subtotal, not a prediction of total traffic or speed.
+This is a precision-preserving storage candidate for these tensors, not a
+replacement for investigation of larger Q8/HC/routed costs.
+
+Two CPU suites pass (eight cases each), including an independent scalar codec,
+all 65,536 BF16 bit patterns with special values, asymmetric full F32 patterns,
+tails, invalid/truncated payloads and deliberate bit corruption. Integer byte
+accounting is independently replayed for all tensors. No runtime reader,
+prefill/AR integration, GPU speed or task quality is qualified. Reconstructing
+original weight bits must not trigger BF16/F16 activation narrowing or a change
+in reduction order. The current product and original model remain untouched.
+[Packing evidence and scope](../../../../../development/validation/qwen-exponent-packing-2026-10-21.json).
+The [AMD BF16 format definition](https://docs.amd.com/r/en-US/68552-AOCL-api-guide/BFloat16-Format)
+documents its eight exponent and seven fraction bits; exactness here follows
+from the measured original words, not from that format definition alone.
 
 Keep a separate open precision gate in the existing roadmap: qualify actual
 device preparation/consumption, including range/subnormal behavior, then assess
