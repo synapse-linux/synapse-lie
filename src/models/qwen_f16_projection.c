@@ -92,3 +92,13 @@ bool lie_qwen_f16_ssm_schedule_plan_make(lie_qwen_ssm_schedule schedule,
     }
     *out=p;return true;
 }
+
+/* The64 feature tiles divide into complete groups; token tiles can be ragged. */
+bool lie_qwen_f16_ssm_group4_plan_make(size_t n,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if(!out || n>8192 || !lie_qwen_f16_projection_plan_make(
+            LIE_QWEN_F16_SSM,n,m,k,&p))return false;
+    p.route=LIE_QWEN_F16_CONV_GROUP4;
+    *out=p;return true;
+}

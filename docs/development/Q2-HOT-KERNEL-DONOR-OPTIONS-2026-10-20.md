@@ -490,3 +490,56 @@ selection and GDN8 remains OFF. The [complete admission record](validation/q2-hc
 retains the noisy4K distribution and every earlier rejected/mixed experiment.
 Larger Q8/F16 projections, HC/GDN ownership, row readiness and AR decode remain
 open; the owner performance objective is not complete.
+
+
+## Proposal reconciliation, including unimplemented mechanisms — October21
+
+This is the detailed inventory behind the existing open fixed-path item in
+[the canonical roadmap](REFACTORING-ROADMAP-2026-10-14.md). It does not add a
+competing roadmap, renumber its phases or declare the performance goal complete.
+P01–P07/N01–N03/R01–R04 refer to the kernel-specialization source-adaptation
+study, not completed LIE implementations. Existing typed loaders, paired expert
+projections, multi-row support, GDN state residency, mask compaction and reactive
+admission are the parent; their existence must not be counted as new work.
+
+| Proposal / phase | What remains to implement or demonstrate | Current limit and next discriminating evidence |
+|---|---|---|
+| P01 dense Q8/F16/BF16/F32 fragment reuse; prefill and ready-row buckets separately | A reached-shape implementation that retains weights/fragments across more useful rows or output work, beyond the reuse already present | Fixed-K, output-row grouping, planar SSM and staging negatives test particular axes. Map current loads/resources first; compare complete operators at actual stored and activation types, then matched PP2048/TG128. No automatic dtype conversion. |
+| P02 IQ2 decoded-fragment sharing; repeated expert rows | Reuse reconstructed grid/sign/scale fragments across rows selecting the same expert, rather than repeating decoding | Distinct from table-in-LDS and sign-arithmetic trials. Keep IQ2 encoded values, scale/reduction boundaries, expert/slot identity; exhaustive decoder plus full routed-chain oracle before timing. |
+| P03 native expert panel lookahead | A bounded, demand-backed panel/activation delivery design that removes measured exposed work on the current parent | Raw prefetch, register staging and pingpong already have experiments; a retry needs a concrete changed dependency/layout, not a renamed depth toggle. Charge preparation, barriers, spills and consumer latency together. |
+| P04 routed live-row item policy | Finer selection of full/tail work using real expert-row counts and a shared gate/up/down descriptor map | Grouping, compaction and paired gate/up/SwiGLU already exist. Prove removed padded work and count routing/packing/scatter/combine costs; preserve original weighted slot order. |
+| P05 HC projection/writeback and remaining normalized consumers | Remove a remaining `block_out` or injection materialization with an ownership-compatible producer/consumer design | Adjacent norm-to-next-injection is already selected after R103/R104; it does not implement projection/writeback. Preserve observability/steering fallbacks, original rounding/reduction, norm traffic and last readers. Deferred-Q8 norm is a distinct arithmetic/consumer contract, not a safe shortcut. |
+| P06 GDN state/operand delivery | A different value/head partition or transposed operand/live-range design preserving the F32 recurrence | Window8 and full-head F16-output fusion are completed neutral/negative experiments. State residency already exists. New work must preserve every state element, continuation and rollback, with complete-chain timing. |
+| P07 attention/indexer at long context | Cost-aware query ordering, helper/compute partition, LDS-bank delivery, and reuse of compact masks/keys only across actually identical consumers | Existing residual WMMA, tails/splits and mask-window compaction are retained. Several wave/BLAS/layout variants already ran. Measure preparation plus selected attention; retain exact mask, ranking/ties and empty-split behavior. Short2K attribution cannot rank deep-context work. |
+| Native Q8 decode K cooperation | Cooperating waves along K with explicit reduction/ownership; specialize actual Q8_0 × Q8_1 shapes | Different from already-failed independent output-row waves and fixed-K propagation. Full-array asymmetric-scale/tail gates and changed reduction assessment precede AR timing. Prefill remains independently selected. |
+| Small F32 norm/activation/cast consumers | Fuse a genuinely remaining compatible pass | Existing norm/fusion paths are the baseline. Preserve rounding/observable outputs and measure the full operator; small reproducible gains count. No benefit is inferred from fewer launches. |
+| Scalar SSM planar Q8 and encoded PLE cache selection | Current-parent requalification and narrow phase/context policy for retained positives | Historical scalar component has a different current body; R74 cache64K has a positive6K cell but loses other contexts. Neither is a current global default. This PLE cache is separate from automatic KV RAM retention. |
+| R01 ready-row variant selection and multi-session one-row collapse | Complete the phase/row-descriptor connection where `ForwardBatch` becomes one row, then bind only qualified native variants | Core scheduling already exists. Preserve session IDs, cancellation and replay; do not make C1 wait for peers. Measure C1 latency and C2–C8 useful-token throughput separately. |
+| R02 demand-driven panel readiness | Connect known routed consumers to bounded preparation/credits and isolate exposed waits | Distinct from existing PLE lookahead and buffered table I/O. No prediction of unknown next-layer experts, unlimited expansion or extra per-launch synchronization. Measure prepared/consumed/discarded bytes and cache interference. |
+| R03 GPU/NPU completion banks | Generation-bound submit/collect/last-consumer retirement for an explicitly qualified partition | Proposal only; terminal errors must release waits without publishing outputs/state. Requires an actual transport/coherence contract and silicon qualification first. |
+| R04 scratch lifetime and fairness | Audit remaining phase-local/panel credit return and safe reconsideration points | Resource ownership/fair scheduling already exists. Demonstrate a remaining live-range or readiness deficit before changing policy; test held outputs, cancellation and peer progress. No claim of preempting a running kernel. |
+| N01 original-Q8 NPU arithmetic | Native-code group-scaled accumulation preserving scale placement | Source proposal, no admitted implementation. Include integer-range, per-group rounding and transfer/consumer cost; emulator or object compilation cannot establish silicon speed. |
+| N02 IQ2/Q2 NPU adapters | Decode original grid/sign/affine values into bounded native tiles without new weight choices | Source proposal; preserve IQ2 scale boundaries and Q2 minimum correction/logical640 versus stored768. Exact-code and lossy activation alternatives are separate contracts; no silent requantization. |
+| N03 disjoint GPU/NPU partition | Split independent full-reduction outputs and directly consume generation-bound banks | Source proposal. Measure GPU-only/NPU-only/co-run including fill/drain, shared DRAM contention and memory budget; neither devices' advertised bandwidth nor isolated GEMM latency predicts the result. |
+
+Implementation priority remains the largest current reached fixed-path cost,
+with dense operand work and HC projection/writeback first design candidates;
+expert-chain work remains material and is not excluded by its Q2 label. This is
+an ordering of investigation, not a promised speedup or permission to combine
+several changes into one causal experiment. Re-price the current stage before
+starting the next isolated candidate.
+
+Separate open acceptance work: new-composition256K and C1–C8 qualification,
+current Mini/Core-19 task behavior, remaining PP/readiness tails and MTP prompt
+KV catch-up. The historical R88 AR/MTP256K curve exists; it does not qualify
+later compositions automatically. MTP optimization remains paused by the owner.
+Automatic C17 buffered row I/O is already promoted by R135/R136, while the
+underlying filesystem/scheduling contribution to all readiness tails is not
+fully explained.
+
+R138/R140 now requalify the historical SSM group4 candidate on the current
+parent: exact component arrays, component aggregate-1.942% with3/6wins and
+strong order interaction; matched original-model PP changes
+-0.118/+0.040/-0.101/+0.037% at2/4/6/8K. It remains a retained diagnostic,
+not an unimplemented proposal or an admitted speedup. Native default unchanged.
+[Full evidence and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID-ORDER.md).

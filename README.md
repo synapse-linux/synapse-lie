@@ -14,6 +14,11 @@ from normal compilation. The final unchanged-default corpus walk records
 1638.180PP/28.072TG at2K and1495.947PP/28.067TG at8K. This is a delivery guard,
 not a new speedup; larger ordinary-AR and prefill optimization remains open.
 
+The [current-parent SSM grid-order comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID-ORDER.md)
+passes complete numerical checks but has mixed model timings, so native SSM
+remains selected. The [remaining proposal inventory](docs/development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#proposal-reconciliation-including-unimplemented-mechanisms--october21)
+separates unimplemented mechanisms, retained experiments and qualification gaps.
+
 The shared-core corpus walk now uses
 [automatic temporary checkpoints and replay](docs/development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),
 independently of serving cache quotas. The matched original-weight

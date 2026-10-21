@@ -171,6 +171,9 @@ function(lie_python_test name script)
     set_tests_properties(${name} PROPERTIES TIMEOUT 60)
   endif()
 endfunction()
+if(BUILD_TESTING)
+  lie_python_test(hip-codeobject-extraction-cpu "${CMAKE_CURRENT_SOURCE_DIR}/tests/hip_codeobjects_test.py")
+endif()
 function(lie_enable_test_assertions)
   # Test assertions contain oracle checks and fixture setup. Keep them active
   # in optimized configurations without changing production library flags.

@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Current Q2 optimization assessment — 7 October 2026
+
+October21 reconciliation: the older measurements and priorities below are
+historical. Current work follows the existing
+[refactoring/performance roadmap](development/REFACTORING-ROADMAP-2026-10-14.md)
+and its [complete proposal inventory](development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#proposal-reconciliation-including-unimplemented-mechanisms--october21),
+including unimplemented GPU/reactive/NPU proposals and previously tested axes.
+R136 buffered I/O is selected; R140 SSM group4 is not promoted. Current targets
+remain approximately2300PP/37ordinaryAR, with MTP optimization paused. Do not
+use the historical222–228GB/s inference below as a measured current ceiling.
+# Historical Q2 optimization assessment — 7 October 2026
 
 The [four-key value layout](Q2-ATTENTION-V-TILES.md) now has a completed
 original-model trial: 1332.109243 PP / 26.037992 TG, versus retained

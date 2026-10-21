@@ -77,6 +77,16 @@ are unchanged.
 - [ ] Remaining fixed-path ideas need separate designs/qualification: larger
   Q8/F16 projections, HC projection/writeback and deferred-Q8 norm, GDN full
   epilogue ownership, BF16 PLE readiness. They are not completed by this batch.
+  The [proposal reconciliation](Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#proposal-reconciliation-including-unimplemented-mechanisms--october21)
+  now includes all seven GPU adaptation families, four reactive policies and
+  three exploratory NPU paths, separating existing baseline functions,
+  unimplemented mechanisms and remaining qualification. It closes no new phase.
+  R138/R140 requalify SSM group4 on the current parent: full numerical checks
+  pass, but original-model PP-0.118/+0.040/-0.101/+0.037% at2/4/6/8K is mixed.
+  All32jobs, frozen review, equal CPU replay,77hashes and external retirement
+  pass. Keep native SSM and the diagnostic; no minimum-gain veto, MTP resumption
+  or target closure. [Receipt](validation/qwen-ssm-group4-2026-10-21.json).
+
   R106 tests one lossless planar SSM operand axis: exact numerical output,
   but+2.455% complete-operator latency. It is excluded from production;
   R107 preserves all22 original device functions and verifies the selected

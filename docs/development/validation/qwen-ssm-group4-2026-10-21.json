@@ -1,0 +1,271 @@
+{
+  "schema": "synapse-lie.qwen-ssm-group4-qualification.v1",
+  "passed": true,
+  "production_promoted": false,
+  "decision": "Retain diagnostic; no reproducible matched whole-model improvement. Native SSM remains the default. Positive component and all model cells retained; no minimum gain threshold applied.",
+  "scope": "gfx1151 original Qwen Q2, C1 AR, new PP2048/chunk2048/TG128 corpus walk, physical2/4/6/8K, historical checkpoint/RAM0/liveOFF/SSD0; automatic buffered row IO unchanged in both arms",
+  "model_plan_sha256": "03496f5e8c2e90bd01aa15ca42baaefbe73102885df61c7c7580e06f522b1165",
+  "model_verification": {
+    "passed": true,
+    "artifact_hashes_verified": 77,
+    "strong_sha256": "694950b35b84a2b62b74c941a3ba61d528c0488eac94b20572d9313c2bea60bb",
+    "release_sha256": "1b80ad2f42ab08782cb5f34a7a65515cc9a72f04f8a4a0df8c641460e321d219",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "component_verification": {
+    "passed": true,
+    "artifact_hashes_verified": 21,
+    "local_artifact_hashes_verified": 20,
+    "remote_only_artifact_hashes_verified": 1,
+    "all_raw_arrays_collected_locally": false,
+    "raw_arrays_retained_remote": true,
+    "remote_complete_array_cpu_replay": true,
+    "strong_sha256": "1fa27f12695cc74693641b96df06b41ec2e6596142ed5973edc9476e7eb0f184",
+    "release_sha256": "68317b1b87ff328b4bc0c4f810b7f08c95d9272a8947428b900bdf0cb50430d8",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "binary_audit": {
+    "passed": true,
+    "parent_device_functions": 1232,
+    "all_parent_functions_identical": true,
+    "initial_extraction_failure_preserved": true,
+    "extractor_correction": "Advance to j+size, not previous_i+size; validate AMDGPU ELF headers. Initial scanner skipped unrelated code objects depending on padding.",
+    "new_device_functions": [
+      {
+        "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi4ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+        "sha256": "79b0eee6105f64d3e42517d4920dc0c26d8707b34e63ca23d60f34a09f4494cb",
+        "count": 1
+      }
+    ],
+    "hip_fatbin_sha256": "ef74135ea35b104493801d771dbc1240f7c9727ba4f7de82288d8a08db532268",
+    "selected_binary_sha256": "33af9adfbe1a22d2ab026270b627cce30e2a8f61215c69b719623f7e7501f517",
+    "parent_binary_sha256": "53b5dae25916f2ee0644ba20d700cf1c58c4225b7ef7664b2fc74492d9741bbb"
+  },
+  "points": [
+    {
+      "context": 2048,
+      "control_PP": 1661.4787061672337,
+      "candidate_PP": 1659.5108674207636,
+      "PP_delta_pct": -0.11843899889693033,
+      "control_AR": 28.034929600794797,
+      "candidate_AR": 28.034156409016425,
+      "AR_delta_pct": -0.002757958694321605,
+      "control_PP_samples": [
+        1667.943187512746,
+        1661.2532172727758,
+        1656.310302094072,
+        1660.4499679312628
+      ],
+      "candidate_PP_samples": [
+        1661.74344877768,
+        1658.3168617785632,
+        1658.948704829747,
+        1659.0386384193423
+      ],
+      "adjacent_PP_pair_delta_pct": [
+        -0.3716996347046475,
+        -0.1767554436423069,
+        0.15929398810954343,
+        -0.08499681045366358
+      ]
+    },
+    {
+      "context": 4096,
+      "control_PP": 1564.7085708913316,
+      "candidate_PP": 1565.3337943292313,
+      "PP_delta_pct": 0.03995782023125116,
+      "control_AR": 28.04547585412774,
+      "candidate_AR": 28.043953894293562,
+      "AR_delta_pct": -0.005426757035942309,
+      "control_PP_samples": [
+        1571.518273047029,
+        1562.9346506572808,
+        1563.6266553249984,
+        1560.796778372173
+      ],
+      "candidate_PP_samples": [
+        1568.09549596214,
+        1565.7866204251957,
+        1563.1092968364735,
+        1564.3525401449735
+      ],
+      "adjacent_PP_pair_delta_pct": [
+        -0.2178006545385358,
+        0.1824753048194072,
+        -0.03308708551130746,
+        0.22781708817396495
+      ]
+    },
+    {
+      "context": 6144,
+      "control_PP": 1538.3347301392027,
+      "candidate_PP": 1536.7739835384239,
+      "PP_delta_pct": -0.10145689167647687,
+      "control_AR": 28.06213176391807,
+      "candidate_AR": 28.044010744034946,
+      "AR_delta_pct": -0.06457463757769677,
+      "control_PP_samples": [
+        1544.6573246887813,
+        1536.6410563000275,
+        1535.3933515005854,
+        1536.6823461239494
+      ],
+      "candidate_PP_samples": [
+        1541.2389849519852,
+        1537.9986796536666,
+        1535.8234743696353,
+        1532.0637750212702
+      ],
+      "adjacent_PP_pair_delta_pct": [
+        -0.22130084661236005,
+        0.0883500638013679,
+        0.028013855122499542,
+        -0.3005547056832425
+      ]
+    },
+    {
+      "context": 8192,
+      "control_PP": 1519.3941759219363,
+      "candidate_PP": 1519.9599109386022,
+      "PP_delta_pct": 0.03723424938908426,
+      "control_AR": 28.05895443350887,
+      "candidate_AR": 28.045368215656335,
+      "AR_delta_pct": -0.04842025701538022,
+      "control_PP_samples": [
+        1524.4522936931542,
+        1518.0024033565512,
+        1518.2696943350506,
+        1516.875386436133
+      ],
+      "candidate_PP_samples": [
+        1522.3255418422666,
+        1521.371450218371,
+        1517.8810126107378,
+        1518.2713500327322
+      ],
+      "adjacent_PP_pair_delta_pct": [
+        -0.1395092427415534,
+        0.2219394945864428,
+        -0.02560030841444183,
+        0.09202889104020784
+      ]
+    }
+  ],
+  "complete_physical_and_output_IDs_match": true,
+  "model_call_witness": true,
+  "model_rocprof_launch_proof": false,
+  "quality_assessed": false,
+  "excluded_samples": 0,
+  "cpu_contracts": {
+    "passed": true,
+    "commands": [
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+          "--parallel",
+          "2",
+          "--target",
+          "test-qwen-f16-projection",
+          "test-qwen-ssm-operand"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r137-ssm-group4/functional-build.log"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-f16-projection-and-rope-contract|qwen-ssm-operand-contract)$"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r137-ssm-group4/functional-test.log"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-asan-20261020",
+          "--parallel",
+          "2",
+          "--target",
+          "test-qwen-f16-projection",
+          "test-qwen-ssm-operand"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r137-ssm-group4/functional-asan-build.log"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-asan-20261020",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-f16-projection-and-rope-contract|qwen-ssm-operand-contract)$"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r137-ssm-group4/functional-asan-test.log"
+      }
+    ],
+    "test_executions": 4,
+    "GPU_used": false
+  },
+  "model_selector_fixture": {
+    "passed": true,
+    "results": [
+      {
+        "mode": "normal",
+        "override": "0",
+        "actual_exit_code": 0,
+        "stderr": "{\"ssm_group4_dispatch\":true,\"candidate\":false,\"selected_calls\":0,\"native_calls\":4,\"failed_calls\":1}\n"
+      },
+      {
+        "mode": "normal",
+        "override": "1",
+        "actual_exit_code": 0,
+        "stderr": "{\"ssm_group4_dispatch\":true,\"candidate\":true,\"selected_calls\":2,\"native_calls\":2,\"failed_calls\":1}\n"
+      },
+      {
+        "mode": "normal",
+        "override": "invalid",
+        "actual_exit_code": 2,
+        "stderr": ""
+      },
+      {
+        "mode": "asan",
+        "override": "0",
+        "actual_exit_code": 0,
+        "stderr": "{\"ssm_group4_dispatch\":true,\"candidate\":false,\"selected_calls\":0,\"native_calls\":4,\"failed_calls\":1}\n"
+      },
+      {
+        "mode": "asan",
+        "override": "1",
+        "actual_exit_code": 0,
+        "stderr": "{\"ssm_group4_dispatch\":true,\"candidate\":true,\"selected_calls\":2,\"native_calls\":2,\"failed_calls\":1}\n"
+      },
+      {
+        "mode": "asan",
+        "override": "invalid",
+        "actual_exit_code": 2,
+        "stderr": ""
+      }
+    ],
+    "GPU_used": false
+  },
+  "artifact_root": "evidence/q2-ar-prefill-recovery-20261019",
+  "limits": [
+    "Synthetic timing has order interaction: candidate wins only3/6 pairs.",
+    "No long-context, MTP, concurrency or task-quality qualification.",
+    "Frozen reviewer field buffered means candidate membership; actual IO is identical in both arms.",
+    "Standing original-FD/GLM-off waivers; no held-five-FD claim."
+  ]
+}

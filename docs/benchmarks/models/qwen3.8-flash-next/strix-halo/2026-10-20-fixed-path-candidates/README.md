@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Current-parent SSM group4 qualification](SSM-GRID-ORDER.md) retains exact
+component arrays and all32 model jobs, but no reproducible model gain; native
+SSM remains selected. The audit also fixes padded HIP code-object extraction,
+confirming all1,232parent device-function instances remain unchanged.
+
 [Phase-selection recovery audit](PHASE-SELECTION-AUDIT.md) separates one demonstrated PP/AR recovery from two still-unqualified selective candidates.
 
 [Current-source readiness attribution](CURRENT-READINESS.md) localizes one6K tail to row preparation and corrects the selected-archive compiler audit.

@@ -17,6 +17,22 @@
 #include <vector>
 #include <string>
 
+// Share the full-array/FP64/replay harness; each variant retains its own
+// graph ownership proof rather than qualifying an unselected sibling.
+#if defined(LIE_QWEN_SSM_GROUP4_DIAGNOSTIC) && LIE_QWEN_SSM_GROUP4_DIAGNOSTIC
+static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_group4;
+static constexpr bool kGroup4=true;
+static constexpr unsigned kVariant=4;
+static constexpr const char *kVariantField="row_group";
+static constexpr const char *kOperator="ssm-row-group4";
+#else
+static constexpr auto CandidateSsm=lie_hip_qwen_f16_ssm_wave16;
+static constexpr bool kGroup4=false;
+static constexpr unsigned kVariant=1;
+static constexpr const char *kVariantField="wave_variant";
+static constexpr const char *kOperator="ssm-wave16";
+#endif
+
 static void check(hipError_t error) {
   if(error!=hipSuccess)throw std::runtime_error(hipGetErrorString(error));
 }
@@ -78,7 +94,7 @@ static std::uint64_t compare(gzFile output,unsigned trial,unsigned n,unsigned sl
 }
 int main(int argc,char**argv) {
   if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
-    std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"ssm-wave16\",\"performance_assessed\":false}");
+    std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"performance_assessed\":false}\n",kOperator);
     return 0;
   }
   if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
@@ -122,7 +138,7 @@ int main(int argc,char**argv) {
       require(lie_hip_qwen_f16_ssm(weights+G*4,input+G,conv+G,history+G,qa+G,va+G,n,M,K,C,4,owned.stream),"Parent refused");
       check(hipGetLastError());
       (void)mode;
-      require(lie_hip_qwen_f16_ssm_wave16(weights+G*4,input+G,conv+G,history+G,qb+G,vb+G,n,M,K,C,4,owned.stream),"Candidate refused");
+      require(CandidateSsm(weights+G*4,input+G,conv+G,history+G,qb+G,vb+G,n,M,K,C,4,owned.stream),"Candidate refused");
       check(hipGetLastError());
     };
     auto blank=[&]{
@@ -175,12 +191,12 @@ int main(int argc,char**argv) {
       // comparison is discriminating, without changing retained GPU outputs.
       auto corrupted=std::bit_cast<std::uint32_t>(b[G])^1u;
       require(corrupted!=std::bit_cast<std::uint32_t>(a[G]),"Difference detector failed");
-      std::printf("{\"case\":%u,\"rows\":%u,\"wave_variant\":%u,\"graph\":%s,\"mismatched_values\":%llu,\"guards\":true,\"required_stores\":true,\"arrays\":2}\n",
-                  cases,n,mode,replay?"true":"false",static_cast<unsigned long long>(differences));
+      std::printf("{\"case\":%u,\"rows\":%u,\"%s\":%u,\"graph\":%s,\"mismatched_values\":%llu,\"guards\":true,\"required_stores\":true,\"arrays\":2}\n",
+                  cases,n,kVariantField,mode,replay?"true":"false",static_cast<unsigned long long>(differences));
       std::fflush(stdout);++cases;
     };
     const auto original_input=hx;
-    for(unsigned mode:{1u}){
+    for(unsigned mode:{kVariant}){
       hx=original_input;put(input,hx,owned.stream);
       for(unsigned n:{1024u,1025u,1055u,1056u,2047u,2048u,2049u}){
         blank();launch(n,mode);check(hipStreamSynchronize(owned.stream));verify(n,mode,false);
@@ -192,12 +208,16 @@ int main(int argc,char**argv) {
       require(nodes_count==4,"SSM dispatch must enqueue one projection and one boundary per arm");
       std::vector<hipGraphNode_t>nodes(nodes_count);
       check(hipGraphGetNodes(owned.graph,nodes.data(),&nodes_count));
-      unsigned native_blocks=0,wave16_blocks=0;
+      unsigned native_blocks=0,wave16_blocks=0,projections=0;void *projection_functions[2]{};
       for(auto node:nodes){
         hipGraphNodeType type{};check(hipGraphNodeGetType(node,&type));
         require(type==hipGraphNodeTypeKernel,"Unexpected SSM graph node");
         hipKernelNodeParams params{};check(hipGraphKernelNodeGetParams(node,&params));
         require(params.blockDim.y==1&&params.blockDim.z==1,"Unexpected SSM block shape");
+        if(kGroup4 && params.gridDim.x==16 && params.gridDim.y==64 && params.gridDim.z==1){
+          require(projections<2 && params.blockDim.x==256,"Unexpected grouped projection");
+          projection_functions[projections++]=params.func;
+        }
         if(params.blockDim.x==512){
           ++wave16_blocks;
           require(params.gridDim.x==16&&params.gridDim.y==64&&params.gridDim.z==1,
@@ -207,8 +227,15 @@ int main(int argc,char**argv) {
           ++native_blocks;
         }
       }
-      require(native_blocks==3&&wave16_blocks==1,"SSM native/diagnostic launch ownership mismatch");
-      std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":3,\"block512\":1}");
+      if constexpr(kGroup4){
+        require(native_blocks==4 && wave16_blocks==0 && projections==2 &&
+                projection_functions[0]!=projection_functions[1],
+                "Grouped/native projection functions must be distinct");
+        std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":4,\"block512\":0,\"distinct_projection_functions\":2}");
+      }else{
+        require(native_blocks==3&&wave16_blocks==1,"SSM native/diagnostic launch ownership mismatch");
+        std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":3,\"block512\":1}");
+      }
       check(hipGraphInstantiate(&owned.replay,owned.graph,nullptr,nullptr,0));
       for(unsigned pass=0;pass<3;++pass){
         for(std::size_t i=G;i<hx.size()-G;++i)
@@ -221,7 +248,7 @@ int main(int argc,char**argv) {
     }
     auto refused=[&](const void*w,const void*x,const float*c,const float*h,float*q,float*v,
         unsigned n,unsigned m,unsigned k,unsigned channels,unsigned taps){
-      require(!lie_hip_qwen_f16_ssm_wave16(w,x,c,h,q,v,n,m,k,channels,taps,owned.stream),"Invalid binding admitted");++refusals;
+      require(!CandidateSsm(w,x,c,h,q,v,n,m,k,channels,taps,owned.stream),"Invalid binding admitted");++refusals;
     };
     auto test=[&](unsigned mask,unsigned n,unsigned m,unsigned k,unsigned channels,unsigned taps){
       refused(mask==0?nullptr:weights+G*4,mask==1?nullptr:input+G,
@@ -243,7 +270,7 @@ int main(int argc,char**argv) {
     for(auto*d:{qa,qb}){auto v=get(d,Q+2*G);for(float f:v)require(std::bit_cast<std::uint32_t>(f)==0xa5a5a5a5u,"Rejected schedule wrote projection");}
     for(auto*d:{va,vb}){auto v=get(d,V+2*G);for(float f:v)require(std::bit_cast<std::uint32_t>(f)==0xa5a5a5a5u,"Rejected schedule wrote convolution");}
     require(get(weights,hw.size())==hw&&get(input,hx.size())==hx&&get(conv,hc.size())==hc&&get(history,hh.size())==hh,"Input mutation");
-    blank();launch(2048,1);check(hipStreamSynchronize(owned.stream));verify(2048,1,false);
+    blank();launch(2048,1);check(hipStreamSynchronize(owned.stream));verify(2048,kVariant,false);
     const auto reference_q=get(qa,Q+2*G),reference_v=get(va,V+2*G);
     constexpr unsigned banks=3;
     unsigned char* bank_w[banks]{};
@@ -264,7 +291,7 @@ int main(int argc,char**argv) {
       for(unsigned bank=0;bank<banks;++bank){
         if(arm==0)require(lie_hip_qwen_f16_ssm(bank_w[bank],input+G,conv+G,history+G,
           bank_q[arm][bank]+G,bank_v[arm][bank]+G,2048,M,K,C,4,owned.stream),"Timing parent refused");
-        else require(lie_hip_qwen_f16_ssm_wave16(bank_w[bank],input+G,conv+G,history+G,
+        else require(CandidateSsm(bank_w[bank],input+G,conv+G,history+G,
           bank_q[arm][bank]+G,bank_v[arm][bank]+G,2048,M,K,C,4,owned.stream),"Timing candidate refused");
       }
       check(hipStreamEndCapture(owned.stream,&timing_graphs[arm]));

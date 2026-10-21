@@ -586,7 +586,7 @@
                               (BM == 128 && WM == 4 && WN == 2))) ||
                             (BM == 256 && BN == 64 && BK == 1 && WM == 8 && WN == 1) ||
                             (BM == 128 && BN == 256 && BK == 2 && WM == 4 && WN == 2));
-              static_assert(!kHcMix && kRowGroup == 1);
+              static_assert(!kHcMix && (kRowGroup == 1 || kRowGroup == 4));
               constexpr std::uint32_t channels = 10240;
               if (tok < batch) {
 #pragma unroll

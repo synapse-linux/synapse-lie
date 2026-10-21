@@ -23706,3 +23706,51 @@ build/install/tuning/model hash/mutation/foreign cleanup.
 [Product evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-IO-PRODUCT.md),
 [validation](development/validation/qwen-row-io-product-2026-10-21.json),
 [phase-selection audit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PHASE-SELECTION-AUDIT.md).
+
+
+## 2026-10-21 — SSM group4 requalification and remaining proposals
+
+The diagnostic-only four-feature-tile SSM ordering preserves geometry,
+wave32, K accumulation, convolution and native default selection. Pure C17
+geometry/refusal checks pass normally and with ASan/UBSan. The common synthetic
+harness retains its old wave16 checker and adds a distinct group4 graph witness.
+All22complete output pairs,44FP64 witnesses,19invalid bindings,3changed-input
+continuations and48timed arrays pass;12negative reviewer controls reject.
+R138 component aggregate latency changes4.441303->4.355063ms(-1.942%), but
+only3/6pairs improve with strong first-arm interaction. No stable component
+speedup is inferred from the aggregate alone.
+
+R140's eight matched same-binary original-Qwen corpus walks/32jobs preserve
+PP2048/chunk2048/TG128, physical2/4/6/8K, RAM0/liveOFF/SSD0 checkpoint protocol
+and R136 buffered I/O in both arms. PP changes-0.118/+0.040/-0.101/+0.037%;
+no reproducible model gain. Native SSM remains selected; all samples and the
+component-positive diagnostic are retained. Frozen review0, identical separate
+CPU replay and77collection hashes pass. Actual C17 call counters confirm
+selection with zero failures; this is not a model rocprof launch trace. No new
+MTP, long-context, concurrency or task-quality result is claimed.
+
+A padded-ELF cursor bug in the external audit script initially reported false
+missing/extra GPU modules. Preserve that failure. The new local bounded
+extractor and5synthetic tests correct the inventory without editing external
+skill files or executable inputs: all1,232parent device-function instances are
+unchanged and exactly one diagnostic function is added. This is a static
+inventory, not1,232selected model kernels. The report retains the candidate's
+416-byte hidden-argument ABI versus the parent's160bytes rather than claiming
+all resources are identical.
+
+The existing roadmap now links a reconciled inventory including unimplemented
+GPU, reactive and exploratory NPU proposals. Existing multirow/fusion/state
+features and completed negative axes are not listed as missing implementations.
+Targets2300PP/37ordinaryAR remain open, MTP optimization remains paused and
+R136 remains the selected product. No new GPU window is admitted.
+
+R140 strong694950b35b84a2b62b74c941a3ba61d528c0488eac94b20572d9313c2bea60bb;
+release1b80ad2f42ab08782cb5f34a7a65515cc9a72f04f8a4a0df8c641460e321d219.
+Two external scans verify owned PID/start/groups absent, KFD empty, unchanged
+model metadata and matching registry release. Standing original-FD/GLM-off
+waivers apply; no held-five-FD claim or remote build/install/tuning/model hash,
+foreign cleanup or future reservation.
+
+[Qualification](development/validation/qwen-ssm-group4-2026-10-21.json),
+[model/component report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID-ORDER.md),
+[remaining proposals](development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#proposal-reconciliation-including-unimplemented-mechanisms--october21).

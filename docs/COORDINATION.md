@@ -8564,3 +8564,71 @@ Standing original-FD/GLM-off waivers apply; no held/released-five-FD claim.
 No remote build/install/tuning/model hash/conversion/mutation/foreign cleanup.
 No owned GPU job, live handle, FD/lease/waiter/reservation/future grant remains.
 Any next window requires its own frozen plan and fresh live admission.
+
+
+### 2026-10-21 — R138 SSM grid-order component frozen
+
+Plan343f6801efd7b5bd84bf124d9055483a814ba635cec328e2841a74fdbcadc78e
+(`evidence/q2-ar-prefill-recovery-20261019/r138-ssm-group4/window-plan.json`)
+requalifies historical row-group4 on the selected current SSM parent. One
+synthetic GPU fixture only, no model inference/access beyond metadata. Original
+Q8_0/F16 operands, K16 products, output tile and convolution remain; only grid
+traversal changes. All22parent GPU functions and their metadata are unchanged.
+Both variants use220VGPR/49,152B LDS/zero scratch; the candidate has a different
+hidden-argument descriptor and is not claimed identical in every resource.
+C17 normal+ASan/UBSan geometry/operand checks pass;12invalid reviewer controls
+are rejected, preserving the legacy wave16 log contract. Full arrays/guards/
+FP64/replay/invalid-bindings and distinct projection launches are required
+before the complete-operator timing decision.
+
+Predecessor R136 strong58120554d3560d7b9364057bf7f6b2122dcab1ba8ca949456a22efd65d8334fc
+and release686a66d401672d1fd9a41b94eba11e1b8894aa7dee0eba27ea37c2d3ee1d9942
+match the fresh registry tail; KFD empty/modelstat unchanged. Standing original-
+FD/GLM-off waivers apply, with no held/released-five-FD claim. Fresh live
+boot/registry/KFD/model/memory/disk/100C admission, bounded2400s keeper and900s
+fixture, owned strong closure/release/external checks remain. No remote build/
+install/tuning/model hash/conversion/mutation/foreign cleanup/future grant.
+The frozen plan is not admission and no new model/default variant is enabled.
+
+
+### 2026-10-21 — R138 retired; R140 SSM current-model comparison frozen
+
+R138 frozen review0/full-array replay passes;21hashes verify(20local, full
+array gzip retained/reverified remotely). Strong1fa27f12695cc74693641b96df06b41ec2e6596142ed5973edc9476e7eb0f184;
+release68317b1b87ff328b4bc0c4f810b7f08c95d9272a8947428b900bdf0cb50430d8.
+External two-scan retirement passes. Numerical component is exact, but its
+mean latency-1.942% has order interaction(3/6wins); no model promotion follows.
+
+R140 frozen plan03496f5e8c2e90bd01aa15ca42baaefbe73102885df61c7c7580e06f522b1165
+binds eight fresh-process original-Qwen C1 AR ABBA+BAAB walks/32jobs. Same
+binary OFF/ON SSM grid-group4 only; PP2048/chunk2048/TG128, physical2/4/6/8K,
+capacity262273/YaRN2, historical RAM0/liveOFF/SSD0 core-checkpoint route. New
+qualified buffered row I/O is retained in both arms. C17 call counters require
+the selected HIP entry to be reached; modelrocprof launch proof is separate.
+The exactR136parent relink and all1,232parent device functions are unchanged,
+with exactly one extra diagnostic variant. A padded-ELF scanner advancement
+bug was caught by the audit and corrected locally before freeze; no unrelated
+MTP/vision kernels actually disappeared. Four CPU normal+ASan/UBSan contracts,
+selector routing/failure checks and14negative reviewer controls pass.
+
+Standing original-FD/GLM-off waivers apply; no held/released-five-FD claim.
+Fresh boot/registry/KFD/modelstat/memory/100C admission, bounded3900s keeper/
+420scommands, owned strong closure/release/external verification remain. No
+MTP/model modification/remote build/install/tuning/hash/conversion/foreign
+cleanup or future grant. This plan is not GPU admission.
+
+
+### R140 SSM group4 window closed — 2026-10-21
+
+`lie-q2-ssm-group4-model-20261021-r140`, plan
+`03496f5e8c2e90bd01aa15ca42baaefbe73102885df61c7c7580e06f522b1165`,
+completed all eight bounded walks/32model jobs and independent review with exit0.
+77artifact hashes and identical local CPU review replay verify. Strong receipt
+`694950b35b84a2b62b74c941a3ba61d528c0488eac94b20572d9313c2bea60bb`;
+release `1b80ad2f42ab08782cb5f34a7a65515cc9a72f04f8a4a0df8c641460e321d219`.
+Two independent external scans find all owned PID/start identities/groups absent
+and KFD empty; model metadata and registry tail match. Standing original-FD and
+GLM-off waivers apply; there is no held-five-FD assertion. No owned GPU job,
+waiter or reservation remains, and no later window is granted or started.
+Production SSM stays native because matched PP results are mixed; no quality
+assessment or new MTP/concurrency/long-context claim.
