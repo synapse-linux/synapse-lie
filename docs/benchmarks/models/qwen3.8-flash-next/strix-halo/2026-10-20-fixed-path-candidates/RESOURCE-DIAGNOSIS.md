@@ -85,14 +85,69 @@ must distinguish first eager execution, graph capture and established replay.
 All gaps and slow samples remain retained; none is excluded from accounting.
 
 The fixed Q8 and HC costs justify keeping ordinary-AR investigation separate
-from the prefill SSM matrix instrument. They do not yet choose an optimization:
-remaining-format/intermediate read budgets, cache/DRAM traffic, dependency cost
-and sustained/long-context behavior remain unqualified. No bandwidth ceiling
-is inferred. A single-step
-trace cannot dismiss attention at deep context or multi-row amortization.
+from the prefill SSM matrix instrument. The additional projection budget below
+prices the major remaining weight formats, but does not yet choose an
+optimization: intermediate/cache/DRAM traffic, dependency cost and sustained/
+long-context behavior remain unqualified. No bandwidth ceiling is inferred.
+A single-step trace cannot dismiss attention at deep context or multi-row amortization.
+
+### Prepared projection weights and existing reuse
+
+The exact retained executor/loader, selected archive map, original tensor
+catalog and source bodies unchanged since R165 close the large-projection
+weight budget. Router and alpha/beta are stored F32 but prepared as F16;
+HC injection is stored F16 but widened to F32. Pricing file widths alone
+therefore gives the wrong runtime operand budget.
+
+| Reached AR projection | Logical prepared weight bytes per step | Kernel time, ms |
+|---|---:|---:|
+| All Q8 roles above | 3,822,796,800 | 16.729838 |
+| HC down, 97 calls | 635,699,200 | 2.894125 |
+| HC up/mix, including 96 F32 injection branches | 651,427,840 | 3.155481 |
+| Router stack, 48 calls | 126,074,880 | 1.334291 |
+| SSM alpha/beta, 36 calls | 17,694,720 | 0.468107 |
+| IQ2 paired expert gate/up, ten slots per layer | 405,504,000 | 2.446263 |
+| Q2 expert down, ten slots per layer | 309,657,600 | 2.181669 |
+
+This subtotal is 5,968,855,040 bytes: 5,253,693,440 fixed plus 715,161,600 routed.
+The fixed share is 88.018% **of this projection-weight subtotal**, not of total
+DRAM traffic or total execution time. Associated kernels account for 29.209774 ms,
+88.385% of the recorded cold-step kernel sum. Weight payload is one logical
+pass over prepared operands; repeated requests, caching, activations and state
+are excluded. Expert payload assumes ten nonnegative slots; the trace does
+not capture their actual IDs. No bandwidth ceiling follows from this arithmetic.
+
+The Q2 down reader traverses all three 84-byte blocks of physical K768 per row,
+although only 640 activation elements are live. The fixed launcher quantizes a
+1024-wide padded input and still passes 768 to the weight reader. Zero padding
+does not make its third block disappear. This is source/dispatch accounting,
+not a proposal to truncate the row or change the affine correction.
+
+Two existing mechanisms prevent mistaken optimization credit:
+
+- The scalar HC up/mix kernel already reuses each low-rank input across four
+  stream outputs. Its logical input footprint is 1280 bytes, with 3,276,800 bytes
+  of repeated source value reads per call; these are not measured DRAM reads.
+  The full gate plane is already absent on the selected non-witness route.
+- The GDN kernel keeps each F32 state slice in registers across the call, then
+  writes it back. At one row, the unique state read plus write is 226,492,416 bytes
+  across 36 layers, with no intermediate rollback snapshot writes. This existing
+  residency is not a new candidate.
+
+AR and prefill materializations must also stay separate. All 96 scalar HC
+boundaries represent 1,966,080 bytes for one unique block-output write plus read
+per boundary. Four stream blocks can read the same value, and normalization
+has other consumers. This small C1 footprint does not inherit the chunk2048
+prefill volume or prove a fusion gain. Remaining activation/quantization,
+KV/mask, convolution/history and PLE delivery budgets are incomplete.
+
+The next ordinary-AR discriminator should target SSM input/output and HC
+weight delivery under established replay. Preserve the separate prefill
+producer/consumer investigation; do not substitute another already-present
+input reuse or count a removed buffer as saved device traffic.
 
 [Portable attribution and limits](../../../../../development/validation/qwen-selected-ar-attribution-2026-10-21.json).
-The reproduction scripts (`analyze.py` followed by `roles.py`) and replay results are retained in
+The reproduction scripts (`analyze.py`, then `roles.py`, then `budgets.py`) and replay results are retained in
 `evidence/q2-ar-prefill-recovery-20261019/ar-direction-audit-20261021/`.
 No GPU workload, selected product change or new speed gain accompanies this audit.
 

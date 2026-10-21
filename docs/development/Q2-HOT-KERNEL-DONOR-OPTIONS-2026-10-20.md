@@ -795,6 +795,11 @@ Concrete gaps in the optimization process and acceptance remain:
   reuse/dependency discriminator; do not turn missing data into a bandwidth
   ceiling. The existing legacy calibration source is reference only: no remote
   compilation/installation or uncalibrated all-zero counter acceptance.
+  The later selected-AR audit now prices the large prepared projection
+  operands: 5.254 GB fixed and 0.715 GB routed at ten active expert slots, covering
+  88.385% of cold-step kernel time. It confirms existing HC four-stream input
+  reuse and GDN state residency; these must not be proposed as new work.
+  Actual traffic, remaining intermediates and steady replay are still open.
 - **Critical-path scope:** whole producer/preparation/consumer chains and exposed
   host readiness still matter. Existing fused MoE and norm/injection paths are
   already the baseline. F32 normalized values have real raw mix/inject readers.

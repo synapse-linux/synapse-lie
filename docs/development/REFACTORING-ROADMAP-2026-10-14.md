@@ -220,7 +220,13 @@ are unchanged.
       agreement:219 calls,327 target Q8 tensors,3,822,796,800 logical weight
       bytes per step. Generic-grid aliases are separated; this is not a
       per-launch argument capture or a measurement of DRAM transactions.
-    - [ ] Complete remaining-format/intermediate read/dependency budgets and
+    - [x] Price the remaining large AR projection weights against original
+      tensors, prepared formats and reached calls: 5.254 GB fixed plus 0.715 GB routed
+      at ten active expert slots; associated kernels cover 88.385% of the cold
+      trace's kernel time. Preserve F32-to-F16 stacks, F16-to-F32 injection,
+      Q2 physical K768, existing four-stream HC reuse and GDN state residency.
+      These logical budgets are not measured DRAM traffic or a ceiling.
+    - [ ] Complete remaining activation/state/KV/PLE read/dependency budgets and
       distinguish first eager, capture and established AR replay. Two initial
       routed-path gaps account for5.908136 of9.554121ms in the single cold-step
       trace; their cause is unproven. Do not target them as sustained reactive

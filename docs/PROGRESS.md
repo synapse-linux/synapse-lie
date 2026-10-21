@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — AR projection read budget and existing-reuse audit
+
+The saved selected-R165 source, original tensor catalog and R166 trace now
+price the major non-Q8 projection operands as well. Fixed projection weights
+total 5,253,693,440 bytes per logical pass; routed weights add 715,161,600 bytes
+assuming ten nonnegative expert slots. The associated kernels cover 88.385%
+of this single cold-step kernel time. These are prepared-operand budgets,
+not actual DRAM traffic, full bytes/token or a bandwidth ceiling.
+
+The audit preserves F32 router/alpha-beta stacks prepared as F16, F16 HC
+injection widened to F32 and all three encoded Q2 blocks at physical K768.
+It also confirms that scalar HC already shares low-rank input across four
+streams and omits the gate plane. GDN state residency is already present.
+The 96 AR block-output boundaries represent only 1.875 MiB for one unique
+write/read pass; they cannot borrow the chunk2048 prefill traffic argument.
+Remaining activation/state/KV/PLE transactions and sustained replay need
+separate evidence before another variant is selected.
+
+All original phase totals, source hashes, catalog dimensions and call counts
+reconcile through CPU replay. No kernel, model, product or default changes.
+SSH again exits 255 before stage. Read-only network diagnosis finds the route
+via `wlan0` from `.155`, but the `.157` neighbor entry is `FAILED`; this does not establish
+whether the machine is powered off. The next GPU qualification remains blocked
+by target reachability, with no live owned GPU work.
+[Projection budget and reproduction](development/validation/qwen-selected-ar-attribution-2026-10-21.json).
+
 ## October21 — Q8 role budgets resolved; cold AR gaps cannot rank replay work
 
 The retained selected-R165 executor, R166 trace neighborhoods and host counts
