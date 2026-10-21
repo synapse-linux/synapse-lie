@@ -9755,3 +9755,43 @@ profiles improve at all64depths; unprofiled PP is mixed37positive/27negative,
 so no automatic-default admission. Large PLE dependency-boundary gaps are
 retained for fresh diagnostic coordination,not attributed to a CPU/DMA cause
 without direct evidence. Next work needs a fresh frozen scope/live admission.
+
+## October21 — R208 PLE dependency diagnostic, fresh scope
+
+Frozen `lie-q2-ple-dependency-profile32k-20261021-r208`, plan SHA256
+`6af469f25d0c7dfec87ed0f8a3365e305cdee613f7c47ab628ad24fb8959570d`,
+binds the R207 strong/release and current free registry/KFD/model metadata.
+One GPU-masked build-info and two diagnostic native-HC corpus walks cover
+2K..32K by2K, PP2048/chunk2048/TG1,C1AR,noMTP,ctx262273,YARN2,
+RAM0/liveOFF/SSD0 and exact snapshots:32 original-model jobs. Same canonical
+benchmark implementation and full HIP module as R207; only link-time C17
+submit/wait/stage-copy/HIP-upload observers are added. Normal and ASan/UBSan
+forwarding/lifetime fixtures and deliberately invalid checker fixtures pass.
+Completion `elements` is the total output count, not row width; the initial
+local observer assumption was corrected before any admission. The sandbox
+LeakSanitizer/ptrace failure is preserved; the complete outside-ptrace CPU
+fixture passes. No GPU result follows from these CPU checks.
+
+Traces include HIP APIs,kernels and memory copies. Review requires exact
+R207 native output IDs/per-depth launch counts, temporally nested matching
+thread HIP API envelopes and copy correlation/direction. Five bounded segments
+must close each exposed PLE kernel gap; CPU memcpy and GPU copy durations are
+reported separately without double counting. These profiled walks make no
+throughput or task-quality claim. Each command900s,whole2400s,CPU98C; no remote
+build/install/model hash/conversion/tuning/foreign cleanup. Standing original
+five-FD/GLM-off waivers apply without a held/released-FD claim. Fresh live gates,
+owned group retirement/strong closure/release and external two scans remain
+mandatory. No future grant. Preparation is not admission; START/FINE are retained
+only after their actual events.
+
+R208 completes both diagnostic commands and all32 original-model jobs with exit0.
+The frozen reviewer/launcher exits1 on an absent `NarrowKernel<half>` selector
+(actual `__half`) and an unhandled already-ready async call ordering. The exact
+failed review and strong/release remain unchanged. Corrected offline analysis
+of the38 hash-verified collected artifacts passes all32 symbol/copy-correlated
+clock checks and exact gap partitions; no GPU rerun or throughput claim.
+Strong `a56666b211fa28c898834ba4d5243c7ce3c041bb04f5b1d3dc7587a7f7652388`;
+release `8b045bc7595a394aa7441f51c199dac541587ee2795dc35dfd8cecbe418e93da`.
+External two-scan owned PID/group/KFD/modelstat/registry verification passes.
+CPU88.625C/GPU80C; no owned GPU job/waiter/reservation or future grant remains.
+Standing original-five-FD waiver applies without any held/released-FD claim.

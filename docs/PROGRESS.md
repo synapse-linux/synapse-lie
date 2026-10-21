@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — PLE gap localized; reader service remains open
+
+R208 completes32 original-model diagnostic jobs through32K with the same full
+HIP module and unchanged production link inputs. All native outputs and per-depth
+launch counts match R207. C17 completion timestamps, actual copy arguments and
+HIP/memory-copy correlations close32 gap partitions:99.4521% of their summed
+exposed interval precedes row readiness. CPU memcpy0.9466–1.2548ms; GPU H2D
+0.3162–1.1509ms. Reader submitted-to-ready ranges5.207–1270.300ms. The two
+identical-input processes differ sharply even at the same depth; context length
+alone is not the cause. The next existing R02/readiness task is to split reader
+I/O,conversion and scheduling; no policy/kernel change is admitted from this.
+
+The frozen reviewer/launcher exit1 remains preserved: its `half` symbol selector
+and CPU-order assumption miss the actual `__half`/async association. Corrected
+offline-only analysis passes exact-symbol/correlation checks and CPU negative
+fixtures.38 artifact hashes and external two-scan owned retirement/KFD/modelstat/
+registry checks pass. Strong a56666b2/release8b045bc7; CPU88.625C/GPU80C. No
+remaining owned GPU work or future grant; no held-FD claim under the standing
+waiver. All timings are diagnostic, not PP/TG. HC remains default OFF; no new
+precision change. The16 proposal rows remain open.
+[All measurements and preserved failure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PLE-DEPENDENCY.md).
+
 ## October21 —128K HC model qualification completes; E2E remains mixed
 
 R205 shared bench/server integration and R207 original-model qualification pass.

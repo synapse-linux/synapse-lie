@@ -996,3 +996,16 @@ next discriminator: C17 submitted/ready/read/cache data plus wait/upload/API
 intervals before assigning a CPU/I/O/DMA cause. Attention compute alone does not
 explain the low-throughput cells. No new variant or phase is invented, and the
 16proposal rows stay open. [All64cells and receipts](validation/qwen-hc-mix-parallel-128k-2026-10-21.json).
+
+
+R208 now localizes the exposed PLE interval on the unchanged current module.
+Across32 diagnostic points2K..32K,99.4521% of the sum of the measured dependency
+gaps precedes row readiness. CPU memcpy0.9466–1.2548ms and GPU-copy0.3162–1.1509ms
+are much smaller; reader service5.207–1270.300ms varies between identical-input
+processes. This refines existing R02/readiness work; the next discriminator is
+reader I/O/conversion/scheduling, not a new upload or attention variant. Preserve
+all slow samples. Same native output IDs and launch counts,38hashes and external
+closure pass. The frozen reviewer/launcher1 remains retained; corrected offline
+actual-symbol/async-copy association closes all32 gap partitions. No throughput,
+quality,default or phase-wide claim, and the16 open proposal rows stay open.
+[Full evidence](validation/qwen-ple-dependency-2026-10-21.json).

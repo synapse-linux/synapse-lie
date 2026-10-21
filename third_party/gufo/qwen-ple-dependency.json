@@ -1,0 +1,15 @@
+{
+  "schema": "synapse-lie.first-party-diagnostic-provenance.v1",
+  "license": "MIT",
+  "origin": "First-party link-only C17 diagnostic, extending the retained first-party R49/R50 observer method",
+  "files": [
+    "tools/qualification/row-dependency-probe.c",
+    "tools/qualification/test-row-dependency-probe.c"
+  ],
+  "production_changes": false,
+  "numerical_module_changed": false,
+  "upstream_code_copied": false,
+  "public_HIP_API": "hip/hip_runtime_api.h; AMD-provided declarations, not relabeled",
+  "scope": "Observe actual existing LIE C17 reader/stage calls and HIP upload; do not replace model arithmetic or source-format decoding",
+  "validation_record": "docs/development/validation/qwen-ple-dependency-2026-10-21.json"
+}

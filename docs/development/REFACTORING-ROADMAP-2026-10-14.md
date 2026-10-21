@@ -403,11 +403,18 @@ are unchanged.
       E2E PP37positive/27negative cells;55observed ranges overlap. Default OFF,
       positive component retained. R206 pre-admission failure stays retained.
       [Complete result](validation/qwen-hc-mix-parallel-128k-2026-10-21.json).
+    - [x] R208 attributes 32 current-parent PLE gap intervals through 32K:
+      99.4521% of their sum precedes row readiness; CPU/GPU copies each ~1ms,
+      reader service 5.207–1270.300ms and strong process-to-process variation.
+      Same full numerical module, exact native outputs/counts, 38 hashes and
+      external closure. Frozen reviewer/launcher1 is preserved; corrected
+      offline symbol/async-copy association passes all32 partitions. No speed
+      or task-quality claim. [Record](validation/qwen-ple-dependency-2026-10-21.json).
     - [ ] Resolve the exposed dependency/initialization variance before model
       default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
-      PLE-narrowing boundary. Existing R02/P05 scope: instrument C17 row
-      completion/read/cache counters and wait/upload intervals; distinguish
-      I/O/decode/locking/DMA/scheduling without changing the benchmark or
+      PLE-narrowing boundary. R208 measures C17 completion/read/cache counters
+      and wait/upload intervals in existing R02/P05 scope. Separate remaining
+      reader I/O/decode/locking/scheduling without changing the benchmark or
       arithmetic. Complete broader HC observer integration separately; no
       phase-wide/256K/concurrency/HTTP/task closure.
 
