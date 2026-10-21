@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — HC MoE-to-next-injection component qualified
+
+R197 preserves all72 complete native output arrays and553,392 independent
+FP64 witness values across nine cases, including tails, empty values,
+in-place injection, two continuations and three graph replays. All32 timed
+output checks pass. The full combine-plus-injection chain falls from2.217024
+to1.909842ms (-13.856%), with all six measured pairs favorable and none
+discarded. R195/R196's early numerical failures remain retained; the fix
+preserves both original F32 normalization orders and the native injection dot
+order explicitly. No tolerance was relaxed and no new precision reduction occurs.
+
+All19 native GPU functions and metadata remain identical. The candidate uses
+41,472bytes LDS,92VGPR and zero private scratch; existing half output and F32
+residual/scales are preserved. Frozen review, independent full-array CPU replay,
+20hashes and external retirement/registry/KFD checks pass. Standing FD waiver
+applied; no held/released-FD claim. Production R165 is unchanged. Actual shared
+model integration and PP2048/TG128 corpus-walk qualification are next; this
+component result does not close P05 or establish a model speedup.
+[Result and preserved failures](development/validation/qwen-hc-moe-next-qualification-2026-10-21.json).
+
 ## October21 — SSM row-fragment tradeoff rejected after complete qualification
 
 R194 tests the R192-directed loop hypothesis at native BM256/BN128/BK2,

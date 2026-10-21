@@ -337,6 +337,14 @@ are unchanged.
           pairs. Not selected. R193's missing private row-bound/fault and
           R194's normal/ASan/UBSan correction are preserved. No model speedup
           or resource-cause closure. [Result](validation/qwen-ssm-row-serial-qualification-2026-10-21.json).
+  - [x] P05 remaining deferred-MoE norm-to-next-injection component (R197):
+    72exact full-array pairs,553392 FP64 witnesses,32timed checks and3graph
+    replays pass. Complete chain2.217024->1.909842ms (-13.856%),6/6favorable;
+    R195/R196 failures retained. Native19GPU bodies unchanged,zero scratch.
+    [Qualification](validation/qwen-hc-moe-next-qualification-2026-10-21.json).
+    - [ ] Connect this distinct producer/consumer to the actual shared model
+      owner with typed one-use state, qualify launch and matched PP2048/TG128
+      corpus-walk. Existing projection/writeback scope remains open.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

@@ -9507,3 +9507,57 @@ One subsequent read-only SSH check also returned255. No claim is made that
 the device is currently free. R183 is the last observed release; a later
 attempt requires fresh connectivity and live predecessor checks. No future
 grant and no held/released-FD claim.
+
+
+### R195 HC MoE normalized-value reuse — frozen October21
+
+Single synthetic plan `lie-hc-moe-next-20261021-r195`, SHA256
+`a6abec759a26c8771888b33a4c5dfd3952760ddc823d37056b3a63c72f71c908`.
+Current R176 stage evidence prices MoE deferred-half combine72.579ms plus
+next injection18.781ms per2K frontier. Candidate reuses the computed F32 norm
+inside that producer; parent19device functions remain byte-identical.
+No production selector or model run. Nine numerical shapes,72complete array
+pairs,independent FP64 witnesses,3graph replays,8timing pairs at2048rows/10used
+experts; first2pairs are declared warmups,all remaining samples retained.
+One masked build-info then fixture<=900s,CPU review<=600s,whole<=2400s,CPU98C.
+Standing original-five-FD/GLM-off waivers apply; no held/released-FD claim.
+Fresh boot/registry/KFD/modelstat/memory gates passed against R194 strong
+`8241820e9d0bc420a66a18f228b7858c52de08cffbee0e009d3cadfb7df49bed`
+and release `14c10c91f1448b2046e8bcbf599433eb5b3ee15a7b43c5c1bed34193544bbd5a`.
+Live admission rechecks remain mandatory,followed by collection/hash,independent
+review,two owned retirement scans,strong closure/release and external check.
+No model payload/hash,remote build/install/tuning/foreign cleanup/future grant.
+
+
+R195 halted on the first injection-array mismatch before timing; no GPU fault.
+Strong `1677cde0022fe1830231072a3f9dea170528c4b1f37fbca3e46b90b3a96c50bb`,
+release `8c5861b6a6cca60f0b5ac5c0c1bb6221cc2c288a003a6e17f56255ab664fbe0e`;
+external two scans/KFD/model/registry checks passed. Failure retained.
+
+R196 `lie-hc-moe-next-20261021-r196`, new frozen SHA256 `0783cc725d327c6d8748399da96b1705394c8647a67ba035546d18af56c8159d`,
+keeps the same scope/limits and explicitly reproduces the selected injection
+ISA's `(residual*scale)*gamma` boundary and y-first dot initialization.
+The half-normalization producer keeps its separate original rounding.19native
+GPU functions and metadata remain identical; no default change. C17/sanitizer/
+reader checks pass. Fresh admission binds R195's clean owned closure/release;
+standing waivers remain,without any held-FD claim or future grant.
+
+
+R196 halted before timing on a half-output mismatch introduced by compiler
+reassociation while adding the injection norm. Strong
+`0d129914ecf4d93441e306a306e8826b3dfbe9834e99f220b64cee4eb246a829`,release
+`3f8428c373a58b6fc7f4f2e3b76f960dcfa74e3534f368d8e112980e8b698839`;
+external two scans/KFD/model/registry checks passed. Failure/source retained.
+
+R197 `lie-hc-moe-next-20261021-r197`, fresh SHA256 `a4f64b53c813da9852e5cf7cbd5cf330233c19cde2f7dbc28fc77ef3055cc0d4`,
+anchors both original normalization orders independently and retains the
+original injection dot graph. Same nine cases,one fixture and bounds as R196.
+C17/ASan/UBSan/reviewer and frozen stage tests pass; all19nativeGPU functions
+remain identical. Sources copied/hash-verified into the local capsule before
+admission. No tolerance relaxation,model/default change,future grant or FD claim.
+
+R197 frozen fixture/review/launcher and independent full-array CPU replay pass;
+20hashes verify. Strong `6b5321459aca4a70266aef83cffa9dd12cf9562b761cfb18df7c645cb0100384`,
+release `d01ef86b789f0c808911adb350db073d7c0ba979d14685188285d2b969450b1b`.
+External two owned scans,KFD,modelstat,registry checks pass. No model inference,
+held/released-FD claim or future grant; a model window needs a fresh frozen plan.
