@@ -63,7 +63,7 @@ Two external scans verify no owned process/group, empty KFD, unchanged model
 metadata and the matching release registry tail. Standing owner FD waivers
 apply; no held/released-five-FD claim or future grant.
 
-The next gate is the actual `Executor::HcMixPrepared` shared bench/server
+The next gate after R204 was the actual `Executor::HcMixPrepared` shared bench/server
 caller, scoped to qualified ordinary2048-row materialized-Q8/deferred-F16
 branches. Preserve injection reuse, row/stage identities and native fallbacks.
 Bind the exact qualified module, trace selected and excluded routes, close
@@ -82,14 +82,13 @@ preserves1235parent GPU bodies and1233metadata entries, while both added bodies
 and ABIs match R204. Bench/server use the same module. All four source
 compositions and three focused CTests, including ASan/UBSan, pass.
 
-The owner extends actual-model qualification through128K. R207 is admitted with
-64physical depths2K..128K by2K, unchanged canonical PP2048/chunk2048/TG128,C1AR,
-noMTP. Two declared process warmup walks precede four measured ABBA walks;
-two separate TG1 profiler walks check selection/geometry and per-kernel delta
-closure at every depth. All samples and identical-output checks are retained.
-No model speedup, regression envelope or product default is established yet.
-R206's masked preflight catches a fixture timing-macro mismatch before admission
-or GPU; that host-only correction and failure are retained. It does not change
-the model binary, numerical body, benchmark implementation or measurement scope.
+The owner extends actual-model qualification through128K. R207 now passes
+512jobs,94hashes,identical outputs and actual per-depth launch/delta checks.
+The HC target chain is faster at every depth, but end-to-end PP is mixed:
+37positive/27negative cells. Default remains OFF. Large gaps at the PLE row
+readiness/upload boundary need direct discrimination before admission.
+[All64contexts, sample spreads and next cause analysis](HC-MIX-PARALLEL-128K.md).
+R206's fixture-only masked preflight failure remains retained; it caused no
+admission/GPU command and does not change model numerical bodies.
 
-[Shared-caller build and pending128K gate](../../../../../development/validation/qwen-hc-mix-parallel-integration-2026-10-21.json).
+[Shared-caller integration and qualification](../../../../../development/validation/qwen-hc-mix-parallel-integration-2026-10-21.json).

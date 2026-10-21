@@ -9739,3 +9739,19 @@ order, bounds, live gates, owner waivers and closure requirements above remain.
 The re-audit again preserves1235parent bodies/1233metadata and exact qualified
 candidate bodies. The six-model-walk plus two-profiler protocol is unchanged;
 no performance benefit or model launch is inferred from these CPU checks.
+
+R207 completes all512model jobs,the production numerical fixture,two masked
+bench preflights and the masked fixture identity. Frozen review and launcher
+exit0.94artifact hashes verify(93local plus remote retained full-array archive),
+and the full independent CPU replay is identical. Both traces validate exact
+per-depth selection/geometry/non-target counts and kernel-delta closure.
+Strong closure
+`e06cd2d0e56c4f0346aa59d70a0156edaaa4121508ff7b1af79134f0c6b2f9b7`;
+release `56986af09e7eec358fff12114d181ec885b3925dfda8885a693a582f88bccbf2`.
+External two-scan identity/group/KFD/modelstat/registry checks pass. CPU94.125C,
+GPU82C. No owned .157job,waiter,reservation or future grant remains; standing
+original-FD waiver applies without any held/released-FD claim. Target-chain
+profiles improve at all64depths; unprofiled PP is mixed37positive/27negative,
+so no automatic-default admission. Large PLE dependency-boundary gaps are
+retained for fresh diagnostic coordination,not attributed to a CPU/DMA cause
+without direct evidence. Next work needs a fresh frozen scope/live admission.

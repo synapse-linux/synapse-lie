@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "schema": "synapse-lie.qwen-hc-mix-parallel-integration.v1",
-  "scope": "Shared bench/server diagnostic integration; actual-model128K window admitted and review pending; no product default or model-gain claim.",
+  "scope": "Shared bench/server diagnostic and original-model launch qualification through128K complete; model performance mixed; no product-default admission.",
   "component_qualification": "docs/development/validation/qwen-hc-mix-parallel-qualification-2026-10-21.json",
   "bench_sha256": "7ebfe634f2c612bc76942b233975cfa60052c41b9369511ea64eaef0178dd29f",
   "server_sha256": "10ecf8917b858bf8d185f9864b9dfb1417da77dcbab2fed1d323a09fd50d52fc",
@@ -44,13 +44,13 @@
   "focused_CTest_checks": 3,
   "ASan_UBSan_passed": true,
   "sandbox_LeakSanitizer_ptrace_failure_preserved": true,
-  "model_launch_verified": false,
+  "model_launch_verified": true,
   "model_performance_qualified": false,
   "default_enabled": false,
   "current_window": {
     "label": "lie-q2-hc-mix-parallel-128k-20261021-r207",
     "plan_sha256": "3b9e2282061d6d445eaa7db3aec5608afe59dc012cc2098b21e46a9b56cb52af",
-    "status": "admitted; complete review pending",
+    "status": "Complete:512jobs,94hashes,CPU replay and external closure pass",
     "context_points": 64,
     "depths": "2048..131072 by2048",
     "PP": 2048,
@@ -81,5 +81,8 @@
     "cmake/provider/Source.cmake": "1d4b38da7d64c1f2a9f34b670c08d3a28a8cf64edf7f12262b513b88bd57913d",
     "cmake/gufo-runtime/CMakeLists.txt": "2e62ca17a29802952015ef06d3ad9b9cd67b68a9e70cdc48aa49d1b58ac1a8d9",
     "cmake/qwen-matrix.cmake": "03024ed2e9a082cfc0b868093e1ca8b4e1474bfd0677cb4115aaf55e0ba77437"
-  }
+  },
+  "model_performance_assessed": true,
+  "model_performance_outcome": "Mixed; default OFF; positive target kernel retained",
+  "model_record": "docs/development/validation/qwen-hc-mix-parallel-128k-2026-10-21.json"
 }

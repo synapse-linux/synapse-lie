@@ -978,10 +978,21 @@ remaining dense/routed work and the overall targets remain open.
 R205 completes the shared bench/server diagnostic caller for those two qualified
 HC publication modes, with unchanged injection reuse and C17 stage identities.
 All1235parent GPU bodies/1233metadata stay exact; two added body/ABI pairs match
-R204. Default remains OFF. R207 now checks the actual original-model path at
+R204. Default remains OFF. R207 performs the original-model path comparison at
 64depths2K..128K in2Ksteps using canonical PP2048/chunk2048/TG128,C1AR: two
-predeclared full-walk warmups, four measured ABBA walks, two separate TG1 traces.
-Output identity, per-depth launch geometry and per-kernel delta closure remain
-required. R206 stopped before admission/GPU on a fixture-only timing macro;
-its preserved failure does not change the model binaries. No128K results or
-phase-wide closure are available yet; the16open proposal rows above remain.
+predeclared full-walk warmups,four measured ABBA walks,two separate TG1 traces.
+R206 stopped before admission/GPU on a fixture-only timing macro; its preserved
+failure does not change model binaries. The complete R207 result follows;
+the16open proposal rows above remain.
+
+R207 now completes that128K experiment:512jobs,94hashes,all output IDs and exact
+per-depth launch/delta checks pass. The target HC chain is faster at all64depths
+(1.773–3.471ms saved), but E2E PP has37positive/27negative cells;55observed
+ranges overlap. Default remains OFF; the positive component is retained.
+At16–32K,1.3–1.9seconds of trace span are not kernel intervals. Their largest
+gap consistently brackets HC combine and PLE narrowing; the source caller waits
+for rows and uploads them there. Existing R02/readiness/P05 delivery is now the
+next discriminator: C17 submitted/ready/read/cache data plus wait/upload/API
+intervals before assigning a CPU/I/O/DMA cause. Attention compute alone does not
+explain the low-throughput cells. No new variant or phase is invented, and the
+16proposal rows stay open. [All64cells and receipts](validation/qwen-hc-mix-parallel-128k-2026-10-21.json).

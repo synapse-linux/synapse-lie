@@ -395,14 +395,21 @@ are unchanged.
       match R204. Three focused CTests including ASan/UBSan and all four source
       compositions pass. Diagnostic default stays OFF; integration/build proof
       is separate from model launch and performance qualification.
-    - [ ] R207 actual-model qualification: trace selected launches and exact
-      geometry, per-kernel delta closure, then matched PP2048/TG128 corpus walks.
-      Owner extends this gate to64depths2K..128K in2Ksteps: two declared process
-      warmups, four measured ABBA walks, two separate TG1 profiler walks.
-      R206 stopped at masked preflight before admission/GPU; the fixture-only
-      timing macro is corrected and that failure retained. R207 is admitted;
-      no new model-gain/default/128K or256K completion claim before review.
-      Component times are not model gains.
+    - [x] R207 actual-model qualification through128K:512jobs/94hashes,
+      exact outputs,3072raw/2944deferred parallel calls,128native raw calls,
+      zero parallel decode calls, matched remaining counts and exact per-depth
+      kernel-delta closure. Two declared warmup walks,four ABBA walks,twoTG1
+      traces;64depths2K..128K. Target savings1.773–3.471ms at all64depths.
+      E2E PP37positive/27negative cells;55observed ranges overlap. Default OFF,
+      positive component retained. R206 pre-admission failure stays retained.
+      [Complete result](validation/qwen-hc-mix-parallel-128k-2026-10-21.json).
+    - [ ] Resolve the exposed dependency/initialization variance before model
+      default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
+      PLE-narrowing boundary. Existing R02/P05 scope: instrument C17 row
+      completion/read/cache counters and wait/upload intervals; distinguish
+      I/O/decode/locking/DMA/scheduling without changing the benchmark or
+      arithmetic. Complete broader HC observer integration separately; no
+      phase-wide/256K/concurrency/HTTP/task closure.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

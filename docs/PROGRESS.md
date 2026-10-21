@@ -1,27 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## October21 — shared HC candidate integrated;128K comparison admitted
+## October21 —128K HC model qualification completes; E2E remains mixed
 
-R205 binds the R204-qualified cooperative HC up/mix publication through the
-shared bench/server owner. All1235parent GPU bodies and1233metadata records
-remain exact; the two added bodies/ABIs match the qualified component. C17
-borrowed spans and one-use stage publication preserve injection reuse and native
-phase/shape fallbacks. Four source compositions and three focused CTests,
-including ASan/UBSan outside the sandbox ptrace limitation, pass. Default OFF.
-R206 masked preflight catches a fixture-only timing macro mismatch before
-admission or GPU; failure and unchanged registry are retained. The corrected
-fixture has the same numerical bodies; model binaries are unchanged.
+R205 shared bench/server integration and R207 original-model qualification pass.
+The exact qualified raw-Q8/deferred-F16 bodies execute3072/2944times in the
+candidate trace, with128native raw calls remaining and zero parallel decode
+calls. All other launch counts, physical inputs and output IDs match.512model
+jobs,94artifact hashes, full CPU replay and two external closure scans pass.
+The target HC chain saves1.773–3.471ms at every depth; unprofiled PP has37positive
+and27negative cells,55with overlapping observed ranges. Default remains OFF.
+At2K measured controls1566.440/825.603PP and candidates1370.425/875.086PP are
+highly variable; warmups remain excluded, not substituted for these samples.
 
-R207 is admitted under frozen plan3b9e2282061d6d445eaa7db3aec5608afe59dc012cc2098b21e46a9b56cb52af.
-The owner requests64physical context depths2K..128K by2K, canonical shared-core
-corpus-walk PP2048/chunk2048/TG128,C1AR,noMTP,matched cache/snapshot conditions.
-Two declared full-walk warmups precede four measured ABBA walks and two separate
-TG1 profiler walks. All per-depth samples and launch/delta checks are retained;
-no model performance/admission conclusion is available yet. The proposal
-inventory still has16open rows (7kernel families,4reactive mechanisms,3NPU
-proposals,2retained-small/selection items), not16predefined experiments.128K does
-not close256K, concurrency, HTTP or task-quality qualification.
-
+The extension exposes a larger dependency cost. Around16–32K, gaps between
+traced kernels add roughly1.3–1.9seconds. The largest gap brackets HC combine
+and the first PLE narrowing/projection. The shared PLE caller waits for rows
+and uploads them at that boundary. I/O,decode,locks,upload and scheduling still
+need direct discrimination; no CPU/DMA cause is inferred from a gap alone.
+This redirects the existing R02/readiness/P05 delivery work before another
+microkernel. Broader HC plan observability,256K,C2–C8,HTTP and task quality
+remain open; no phase-wide closure. CPU94.125C/GPU82C. Strong e06cd2d0/release
+56986af0 and matching empty-owned/KFD/modelstat/registry checks verify closure.
+[Tables, every sample and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL-128K.md).
 
 ## October21 — HC up/mix cooperative publication component qualified
 

@@ -207,12 +207,14 @@
         ".workgroup_processor_mode": 1
       },
       "component_graph_launch_verified": true,
-      "actual_model_launch_verified": false,
-      "model_selected": false,
-      "fallback_reason": "Default OFF; original-model128K qualification pending; native decode/MTP/batch/other shapes retained",
+      "actual_model_launch_verified": true,
+      "model_selected": true,
+      "fallback_reason": "Product default OFF after mixed E2E qualification; native decode/MTP/batch/other shapes retained",
       "module_sha256": "e03e1a9f747c1c0179bf78379faeec7008767d55a52b572f1d4aaadbb1564fae",
       "module_path": "evidence/q2-ar-prefill-recovery-20261019/r204-hc-mix-parallel-warm/code-fixture-nodes/co00.hsaco",
-      "fingerprint_sha256": "545b35b0184f44e5b8e1482059c11763327d57a15fa9648fcebc809907993373"
+      "fingerprint_sha256": "545b35b0184f44e5b8e1482059c11763327d57a15fa9648fcebc809907993373",
+      "product_default": false,
+      "model_launch_scope": "R207diagnostic original-model C1AR,ordinary2048-row prefill through128K"
     },
     {
       "variant": "hc.mix.parallel.deferred.v1",
@@ -386,12 +388,14 @@
         ".workgroup_processor_mode": 1
       },
       "component_graph_launch_verified": true,
-      "actual_model_launch_verified": false,
-      "model_selected": false,
-      "fallback_reason": "Default OFF; original-model128K qualification pending; native decode/MTP/batch/other shapes retained",
+      "actual_model_launch_verified": true,
+      "model_selected": true,
+      "fallback_reason": "Product default OFF after mixed E2E qualification; native decode/MTP/batch/other shapes retained",
       "module_sha256": "e03e1a9f747c1c0179bf78379faeec7008767d55a52b572f1d4aaadbb1564fae",
       "module_path": "evidence/q2-ar-prefill-recovery-20261019/r204-hc-mix-parallel-warm/code-fixture-nodes/co00.hsaco",
-      "fingerprint_sha256": "9444f4ef95d52d3264d5ff139b4455c0701330b9054804701cd16dede181b553"
+      "fingerprint_sha256": "9444f4ef95d52d3264d5ff139b4455c0701330b9054804701cd16dede181b553",
+      "product_default": false,
+      "model_launch_scope": "R207diagnostic original-model C1AR,ordinary2048-row prefill through128K"
     }
   ],
   "qualified": true,
@@ -399,6 +403,8 @@
   "default_enabled": false,
   "record": "docs/development/validation/qwen-hc-mix-parallel-qualification-2026-10-21.json",
   "actual_model_caller": "Executor::HcMixPrepared",
-  "model_launch_verified": false,
-  "integration_status": "Shared bench/server diagnostic compiled and audited in R205/R207; all1235parent bodies/1233metadata and qualified R204 candidate body/ABI identical. R207 original-model128K window admitted; model launch/performance review pending. R206 retained as masked-preflight failure before GPU."
+  "model_launch_verified": true,
+  "integration_status": "R205shared caller built;R207512original-model jobs,94hashes,full CPU replay and actual64-depth launch/delta checks pass. Target chain improves all64depths; E2E37positive/27negative PPcells,default OFF. Larger PLE-boundary gaps require discrimination.",
+  "actual_model_hip_fatbin_sha256": "8e84fd136fc7fa17599bf61380e80def275ec18bcbfc22a8557435411ed5d92f",
+  "model_record": "docs/development/validation/qwen-hc-mix-parallel-128k-2026-10-21.json"
 }
