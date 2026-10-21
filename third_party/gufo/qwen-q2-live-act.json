@@ -1,0 +1,38 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo selected original Q2_K routed WMMA family",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_parent_commit": "f09480da7",
+  "adaptation": "First-party activation LDS-store liveness specialization. Suppress writes only for wholly dead16token fragments, preserving every zero needed by the final live fragment, original input/code values,affine/palette,F16 rounding,K16 WMMA order,barriers and output ownership. No paired-code transport combined.",
+  "candidate_file": "kernels/hip/qwen_flash/q2_live_act.hip",
+  "shared_numerical_body": "kernels/hip/qwen_flash/routed.hpp",
+  "C17_eligibility": "lie_qwen_routed_q2_down_diagnostic_eligible with shared original binding/grid plans; old pair eligibility remains compatible",
+  "compiled_gate": "LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=1 only in standalone gfx1151 qualifier",
+  "scope": "Q2_K down logicalK640/physicalK768,M2560,BM128/BN48/BK2,256threads",
+  "default_enabled": false,
+  "model_selector": false,
+  "selected_parent_GPU_bodies_identical": 42,
+  "static_candidate_resources": {
+    "VGPR": 96,
+    "SGPR": 38,
+    "LDS_bytes": 18560,
+    "private_bytes": 0
+  },
+  "GPU_qualified": true,
+  "performance_claim": false,
+  "numerical_GPU_qualified": true,
+  "component_latency_assessed": true,
+  "performance_promoted": false,
+  "qualification": "docs/development/validation/qwen-q2-live-act-2026-10-21.json",
+  "component_latency_delta_pct": {
+    "8": {
+      "7": 0.06634864439991617,
+      "8": -0.17244736123924742
+    },
+    "64": {
+      "7": 0.029272907795419023,
+      "8": -0.06756588903398253
+    }
+  },
+  "decision": "Retain mixed small skew-routing means for shared actual-model diagnostic qualification. No model selector or default promotion; all timing samples/order analysis preserved."
+}

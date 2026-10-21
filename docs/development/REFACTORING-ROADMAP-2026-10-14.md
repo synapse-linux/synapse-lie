@@ -167,9 +167,19 @@ are unchanged.
     20hashes/full local replay/external retirement pass; R169 pre-stage
     prefix failure preserved. This does not close the larger P03 proposal.
     [Record](validation/qwen-q2-pair-load-2026-10-21.json).
-  - [ ] Distinct P04 Q2 activation-stage liveness: prove every omitted dead
-    16token fragment has no reader,retain padding inside live fragments,then
-    compare a staging-only variant with the original. Not implemented here.
+  - [x] P04 isolated Q2 activation-stage liveness implementation/numerical
+    qualification,R171–R174:2993CPU configurations,4normal/sanitizer host tests,
+    42intact parentGPUbodies and unchanged96VGPR/18560LDS/0private. Both windows
+    pass33fullarraypairs/1056FP64/3graphs/112refusals,3nonpadded descriptors and
+    full zero-input check.20hashes perrun/full local replay/external closure.
+    Unchanged43body/ABI64call confirmation preserves small skew means
+    -0.172%/-0.068%;uniform+0.066%/+0.029%. Pair-order correlation/residual
+    uncertainty retained,no minimum gain threshold and no model speed claim.
+    [Record](validation/qwen-q2-live-act-2026-10-21.json).
+  - [ ] P04 shared ordinary non-MTP2048row prefill semantic/caller binding,
+    same bench/server core,matched actual-model PP2048/TG128 comparison and
+    actual launch/MTP-exclusion proof before normal admission. Diagnostic
+    component is retained; selectedR165 product unchanged. No phase closure.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

@@ -52,6 +52,12 @@ and2.938% on its two routing distributions. It remains qualifier-only and
 leaves the selected product unchanged. Fewer requested source bytes are not
 an observed bandwidth or throughput improvement.
 
+The separate [Q2 activation-store liveness experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-LIVE-ACT.md)
+passes complete numerical, graph and non-padded-tail qualification. Its small
+skew-routing means remain retained; pair-order effects leave the component
+performance decision uncertain. It has no model/default selector yet. Shared
+ordinary-prefill integration and real-model comparison remain the next gates.
+
 The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
 preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.
 The [normal shared-core integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PRODUCT.md)

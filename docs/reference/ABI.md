@@ -4486,3 +4486,30 @@ the original shifts,affine/palette/half rounding and ordered WMMA. Full30array/
 960FP64/3graph qualification passes,but complete operator latency+5.192%/+2.938%
 blocks promotion. It remains qualifier-only; normal R165 product is retained.
 [Qualification](../development/validation/qwen-q2-pair-load-2026-10-21.json).
+
+
+## Q2 activation-fragment diagnostic contract (October21)
+
+`lie_qwen_routed_q2_down_diagnostic_eligible` centralizes the existing exact
+scaled-half Q2 shape gate; `lie_qwen_routed_pair_load_eligible` remains a
+compatibility entry delegating to it. No request/plan/enum/wire/cache/state/
+metrics layout changes. The isolated gfx1151 qualifier adds borrowed-stream
+`lie_hip_qwen_routed_live_act` only under
+`LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=1`. It uses the common binding/grid validators,
+enqueues once and propagates the actual last error without allocation/wait or
+post-enqueue fallback. No executor/model selector is added at this checkpoint.
+
+The private numerical-template live-store flag defaults false and excludes
+combination with paired-code transport. It omits only t>=live_fragments*16
+activation stores; zero padding inside the final live fragment remains defined
+for padded and nonpadded buckets. The actual API's null alternate output binds
+an epilogue that uses disjoint prefix scratch. Code values/affine/half rounding,
+WMMA order,barriers and output maps remain unchanged. Static resources equal
+native96VGPR/18560LDS/0private; all42selected parent bodies/metadata remain intact.
+
+33fullarray/1056FP64/3graph/112refusal qualification passes. The64call internal
+qualifier confirmation changes no kernel (all43bodies/ABI identical) or public
+synapse-lie-bench measurement contract. Small mixed component means/order
+correlation are retained; actual ordinary non-MTP prefill caller,matched model
+comparison and launch/MTP-exclusion gates remain open before normal admission.
+[Qualification](../development/validation/qwen-q2-live-act-2026-10-21.json).

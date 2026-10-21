@@ -1,6 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October21 — Q2 activation-store liveness numerically qualified; model gate open
+
+R171/R172 suppress only wholly dead16-token activation LDS fragments.2993CPU
+configurations preserve the required zero padding,including480cases where a
+bucket-row shortcut would be wrong. The actual half-output API uses a disjoint
+4KiB epilogue prefix. Original values/affine/WMMA order/barriers/masks remain.
+The common C17 exact-down gate retains paired-code compatibility. Four normal/
+ASan/UBSan host tests pass; all42selected parent GPU bodies/metadata are intact.
+Candidate96VGPR/38SGPR/18560LDS/0private equals the native resource footprint.
+
+Both R172 and unchanged-kernel R174 pass33full guarded array pairs,1056synthetic
+encoded-weight FP64 witnesses,3changed-input graphs,112refusals,3explicit
+nonpadded descriptors and a complete zero-input output check.20hashes perrun,
+complete independent local replay and external retirement pass. Each replay
+covers1,903,382,658bytes per arm. The second2.038GBarchive has the same SHA and
+reuses immutable local bytes after verification; no inferred/regenerated data.
+
+Initial8call means are uniform+0.066%,skew-0.172%;64call confirmation gives
++0.029%/-0.068%. Within-pair wins occur only when candidate is first in both
+cohorts. Balanced means retain the small skew signal,with residual uncertainty;
+no gain threshold rejects it and no original-model speedup is claimed. The
+confirmation changes only internal qualifier repetitions,not a kernel or
+synapse-lie-bench protocol. All43device bodies/kernel ABI metadata are identical.
+
+The candidate remains opt-in with no model selector/default. Next close the
+shared ordinary non-MTP prefill caller and actual original-model PP2048/TG128
+comparison/launch/exclusion gates. SelectedR165 product is unchanged. Both
+windows released,no future grant. MTP optimization and2300PP/37AR remain open.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-LIVE-ACT.md).
+[Portable receipt](development/validation/qwen-q2-live-act-2026-10-21.json).
+
+
 ## October21 — exact Q2 paired-code delivery is slower and excluded
 
 R168 adds one opt-in adjacent-lane raw-code transport instance to the shared

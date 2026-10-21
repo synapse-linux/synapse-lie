@@ -47,7 +47,9 @@ typedef struct {
 /* Refusal leaves output unchanged. No device data access or allocation.
  * Gated F16 retains the original64/128-only tile selection. */
 bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *, lie_qwen_routed_plan *);
-/* Diagnostic shape gate only; no numerical/phase selector or default change. */
+/* Common exact-down shape gate; no numerical/phase selector or default change. */
+bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *);
+/* Retained compatibility entry for the isolated paired-code qualifier. */
 bool lie_qwen_routed_pair_load_eligible(const lie_qwen_routed_request *);
 bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *,
                                     const lie_qwen_routed_bindings *);

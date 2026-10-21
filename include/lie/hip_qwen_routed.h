@@ -15,6 +15,11 @@ bool lie_hip_qwen_routed(const lie_qwen_routed_request *, const lie_qwen_routed_
 bool lie_hip_qwen_routed_pair_load(const lie_qwen_routed_request *,
                                    const lie_qwen_routed_bindings *, void *stream);
 #endif
+#if defined(LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC) && LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC
+/* Isolated dead-fragment-store qualifier; same borrowed original Q2 bindings. */
+bool lie_hip_qwen_routed_live_act(const lie_qwen_routed_request *,
+                                 const lie_qwen_routed_bindings *, void *stream);
+#endif
 bool lie_hip_qwen_routed_scaled_pack(const float *input, void *half_output, float *inverse,
                                      uint32_t rows, uint32_t cols, void *stream);
 bool lie_hip_qwen_routed_compact(const int32_t *ids, const uint32_t *counts, int32_t *bounds,

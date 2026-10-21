@@ -205,3 +205,6 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/q2_pair_load.hip
   third_party/gufo/qwen-q2-pair-load.json)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  kernels/hip/qwen_flash/q2_live_act.hip
+  third_party/gufo/qwen-q2-live-act.json)

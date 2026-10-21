@@ -123,3 +123,8 @@ not achieved by this negative component result.
 [Portable qualification](../../../../../development/validation/qwen-q2-pair-load-2026-10-21.json).
 Evidence: `evidence/q2-ar-prefill-recovery-20261019/r168-q2-pair-load/`,
 failed pre-stage `r169-q2-pair-load/` and closed `r170-q2-pair-load/`.
+
+
+The later [R171–R174 store-liveness qualification](Q2-LIVE-ACT.md) implements
+that then-unimplemented P04 mechanism independently. Its numerical/component
+records do not promote or combine this rejected paired-code transport.

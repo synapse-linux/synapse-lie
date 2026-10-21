@@ -9215,3 +9215,86 @@ unchanged and registry release matches. Standing original-FD/GLM-off waivers,
 no held-five-FD claim. No owned .157job/waiter/reservation or future grant.
 No followup frozen/admitted. No model inference,remote build/install/tuning/
 modelhash/conversion/service change or foreign cleanup.
+
+### R172 Q2 activation-fragment liveness screen frozen — 2026-10-21
+
+Plan `6bd8d590c522f40ca875b51d0d50bb72df12d1cded06d787629225d87dc0edae`,
+label `lie-q2-live-act-20261021-r172`. One opt-in original-Q2 down activation
+LDS-store liveness specialization atM2560/logicalK640/physicalK768,BM128/BN48/
+BK2,256threads. Omit only wholly dead16token fragments; retain every zero in
+the last live fragment,including nonpadded buckets. Original code fetch/affine/
+palette/half rounding/WMMA order,barriers and output ownership unchanged.
+No rejected paired-code transport combined.2993CPU liveness configurations
+reject480unsafe nonpadded shortcuts; epilogue prefix scratch is disjoint from
+activation LDS in the actual API. Four normal/ASan/UBSan gate/original-dispatch
+tests pass. All42selected parent GPU bodies/metadata remain identical; candidate
+keeps96VGPR/38SGPR/18560LDS/0private. No measured speed/occupancy claim yet.
+
+One masked identity preflight,one bounded synthetic fixture:33complete guarded
+half-output pairs,1056original-code FP64 witnesses,3changed-input graph replays,
+112refusals. Three explicit nonpadded descriptors include unaligned output and
+a full zero-input check.2warmup+6measured balanced8call eager-stream pairs per
+uniform/skew routing,2conditioningcalls per arm; all samples retained. Seventeen
+primitive reviewer defects and3whole-protocol defects reject; full positive
+protocol fixture is visibly CPU-only. Actual frozen plan passes10bad-scope
+controls plus executable stage roundtrip. Fixture660s,review600s,whole1800s,
+CPU98C. Source capsule and all staged hashes are frozen.
+
+PredecessorR170 strong
+`5da0d9434942409342728144d90cdcb60500bf89435e84c93aafc4a4e182aeda`,
+release `fd133db698a51b18cde8fbd15f73f132e1cc0726e743c41dbf9d45fad70e24fc`.
+Fresh live boot/registry/KFD/modelstat/memory/thermal gates before stage;
+collection/hash/full independent CPU review,owned retirement/strong closure/
+release and external scans end scope. Standing original-FD/GLM-off waivers,
+no held-five-FD claim. No model inference/payload access/hash/conversion,remote
+build/install/tuning/service/foreign cleanup or future grant. MTP optimization
+remains paused. This note records frozen scope,not GPU admission.
+
+### R172 closed; unchanged-kernel R174 timing confirmation frozen — 2026-10-21
+
+R172 fixture/review/launcher exit0;33full guarded output pairs,1056encoded FP64
+witnesses,3changed-input graphs,112refusals,3explicit unpadded descriptors and
+full zero-input output pass.20hashes,complete local archive collection and
+identical fresh CPU replay pass. Strong
+`f87c833af00a9ef20a26c50858313331a6fbbe4ad584fe733111a6f368c8d0e5`,
+release `018e0ce45894bab3607ed048b26da8e43c25ca41fcb3b85d376b0a615e7ef048`;
+external owned scans/KFD/modelstat/registry checks pass. Initial8call timing is
+mixed:uniform+0.066%,skew-0.172%,3/6favorable each. Candidate wins only when
+first in both distributions; order correlation exceeds mean differences and
+is not a causal/speed claim. All original samples retained,no default change.
+
+R174 plan `6471521ff6c2741ce9cf5ffdb21c155e041cc815e1a74ff0e2dc6d86af17a7c2`,
+label `lie-q2-live-act-confirm-20261021-r174`, confirms that signal with the
+identical numerical kernel. All43GPU function bodies and complete kernel ABI
+metadata equalR171/R172. Only complete calls per timing arm change8->64;
+2conditioningcalls,2warmup+6measured balancedpairs peruniform/skew routing and
+all33array/1056FP64/3graph/112refusal/nonpadded/zero checks remain. This is an
+explicit component measurement change,not a kernel sweep or any lie-bench
+protocol change. One masked identity preflight must report64calls. Actual
+frozen plan passes10bad scope controls and executable staging roundtrip;
+17primitive+3whole-protocol reviewer defects reject. No promotion inferred.
+
+Fresh boot/registry/KFD/modelstat/memory/98C gates precede stage. Fixture660s,
+review600s,whole1800s. Source capsule/hash,full collection/CPUreview,owned strong
+retirement/release and external checks mandatory. Standing original-FD/GLM-off
+waivers,no held-five-FD claim. No model inference/payload/hash/conversion,
+remote build/install/tuning/service/foreign cleanup or future grant. MTP stays
+paused. This note records a fresh frozen scope,not admission.
+
+
+### R174 unchanged-kernel timing confirmation closed — 2026-10-21
+
+Fixture/review/launcher exit0;33fullarraypairs/1056encoded synthetic FP64witnesses,
+3graphs/112refusals/3nonpadded descriptors/completezero check pass.20hashes and
+identical fresh full local replay pass. Raw archive SHA equalsR172 and reuses
+those exact immutable bytes after verification; no new inferred outputs.
+64call means uniform+0.029%,skew-0.068%,3/6favorable each;first-only within-pair
+wins persist. Original8call samples/order analyses retained,no minimum gain
+threshold or model gain/default promotion. Shared actual-model gate remains open.
+Strong `2dc4ad3ae828fb73216b9daa16381f59b78f184e88794e4c6b3632dcab5437a7`;
+release `401b08d9f97bc8a4fe31a6d9995e4a4e2edaec685a62c161139d63313ed13ac2`.
+Two independent owned PID/start/group scans empty,KFD empty,modelstat unchanged,
+registry release matches. Standing original-FD/GLM-off waivers,no held-five-FD
+claim. No owned .157job/waiter/reservation or future grant; no later window
+frozen/admitted. SelectedR165 unchanged,MTP optimization paused. No model
+inference,remote build/install/tuning/modelhash/conversion/foreign cleanup.

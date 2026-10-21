@@ -43,7 +43,10 @@ static float decode(const unsigned char*w,unsigned k){
  const unsigned code=(b[16+(local/128)*32+local%32]>>(2*((local%128)/32)))&3;
  return value(half_bits(std::fma(float(code),d,bias)));
 }
-#if defined(LIE_Q2_CANDIDATE_PAIR_LOAD)
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT)
+constexpr auto kCandidate = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
+constexpr auto kOperatorName = "q2-live-act";
+#elif defined(LIE_Q2_CANDIDATE_PAIR_LOAD)
 constexpr auto kCandidate = LIE_QWEN_ROUTED_Q2_SCALED_HALF;
 constexpr auto kOperatorName = "q2-pair-load";
 #elif defined(LIE_Q2_CANDIDATE_BANKS)
@@ -60,9 +63,16 @@ constexpr auto kTimingRoute = "eager_stream_sync_wall_conditioned2";
 constexpr unsigned kConditioningCalls = 0;
 constexpr auto kTimingRoute = "eager_stream_sync_wall";
 #endif
+#ifdef LIE_Q2_TIMING_LONG
+constexpr unsigned kTimingRepeats = 64;
+#else
+constexpr unsigned kTimingRepeats = 8;
+#endif
 static bool route(bool candidate, const lie_qwen_routed_request* request,
                   const lie_qwen_routed_bindings* bindings, void* stream) {
-#ifdef LIE_Q2_CANDIDATE_PAIR_LOAD
+#if defined(LIE_Q2_CANDIDATE_LIVE_ACT)
+ if(candidate)return lie_hip_qwen_routed_live_act(request,bindings,stream);
+#elif defined(LIE_Q2_CANDIDATE_PAIR_LOAD)
  if(candidate)return lie_hip_qwen_routed_pair_load(request,bindings,stream);
 #else
  (void)candidate;
@@ -70,7 +80,7 @@ static bool route(bool candidate, const lie_qwen_routed_request* request,
  return lie_hip_qwen_routed(request,bindings,stream);
 }
 int main(int argc,char**argv){
- if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"timing_conditioning_calls\":%u,\"performance_assessed\":false}\n",kOperatorName,kConditioningCalls);return 0;}
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"timing_conditioning_calls\":%u,\"timing_repeats\":%u,\"performance_assessed\":false}\n",kOperatorName,kConditioningCalls,kTimingRepeats);return 0;}
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
  int fd=open(argv[2],O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)return 2;gzFile out=gzdopen(fd,"wb1");if(!out){close(fd);return 2;}
  std::ofstream witness(std::string(argv[2])+".witness.jsonl");
@@ -87,14 +97,34 @@ int main(int argc,char**argv){
   std::vector<std::vector<unsigned>>patterns={{0,1},{15,16,17},{31,32,33},{47,48,49},{63,64,65},{95,96,97},{1,129,3,64,0}};
   patterns.push_back(std::vector<unsigned>(Experts,40));std::vector<unsigned>skew(Experts);const unsigned bands[]={0,1,15,17,33,49,97};for(unsigned e=0;e<Experts;++e)skew[e]=bands[e%7];patterns.push_back(skew);
   patterns.push_back({1,17,49}); patterns.push_back({1,17,49});
+#ifdef LIE_Q2_CANDIDATE_LIVE_ACT
+  // Also exercise non-padded descriptors: the last live16fragment must
+  // receive explicit zeros even for rows beyond the actual bucket bound.
+  patterns.push_back({1,17,33});patterns.push_back({47,49});patterns.push_back({15,31});
+#endif
   for(unsigned index=0;index<patterns.size();++index){
    const auto&counts=patterns[index];unsigned slots=std::accumulate(counts.begin(),counts.end(),0u);
    std::vector<int32_t>bounds(counts.size()+1),tiles,map,slot_expert(slots);unsigned cursor=0;
-   for(unsigned e=0;e<counts.size();++e){unsigned padded=(counts[e]+15)/16*16;bounds[e+1]=bounds[e]+padded;
+   for(unsigned e=0;e<counts.size();++e){unsigned padded=(counts[e]+15)/16*16;
+#ifdef LIE_Q2_CANDIDATE_LIVE_ACT
+    if(index>=11)padded=counts[e];
+#endif
+    bounds[e+1]=bounds[e]+padded;
     for(unsigned t=0;t<padded;t+=48)tiles.push_back(int32_t(e|(t/48)<<16));
     for(unsigned t=0;t<padded;++t){int32_t slot=t<counts[e]?int32_t(slots-1-cursor++):-1;map.push_back(slot);if(slot>=0)slot_expert[slot]=e;}
    }
    need(cursor==slots&&!tiles.empty(),"Invalid fixture map");
+#ifdef LIE_Q2_CANDIDATE_LIVE_ACT
+   if(index>=11){
+    std::printf("{\"descriptors\":true,\"pattern\":%u,\"first_case\":%u,\"counts\":[",index,cases);
+    for(size_t j=0;j<counts.size();++j)std::printf("%s%u",j?",":"",counts[j]);
+    std::printf("],\"bounds\":[");
+    for(size_t j=0;j<bounds.size();++j)std::printf("%s%d",j?",":"",bounds[j]);
+    std::printf("],\"tiles\":[");
+    for(size_t j=0;j<tiles.size();++j)std::printf("%s%d",j?",":"",tiles[j]);
+    std::printf("]}\n");
+   }
+#endif
    Device d;ck(hipStreamCreate(&d.stream));bool closed=false,retirement_attempted=false;
    try{
     const unsigned offset=G+(index==patterns.size()-2?1:0);
@@ -126,7 +156,7 @@ int main(int argc,char**argv){
     if(index==7 || index==8){
      auto timed=[&](bool candidate_arm){
       const auto& request=candidate_arm?candidate:ref; const auto& binding=candidate_arm?bb:ba;
-      constexpr unsigned repeats=8;
+      constexpr unsigned repeats=kTimingRepeats;
       ck(hipStreamSynchronize(d.stream));
       // CPU archive/oracle work separates pairs. Condition each arm equally
       // immediately before timing; preserve the original unconditioned mode.
@@ -141,7 +171,7 @@ int main(int argc,char**argv){
       blank();double native_ms=0,candidate_ms=0;
       if(sample&1){candidate_ms=timed(true);native_ms=timed(false);}else{native_ms=timed(false);candidate_ms=timed(true);}
       const unsigned check_case=cases;verify(false);++timings;
-      std::printf("{\"timing\":true,\"pattern\":%u,\"sample\":%u,\"warmup\":%s,\"order\":\"%s\",\"native_ms\":%.12g,\"candidate_ms\":%.12g,\"repeats\":8,\"case\":%u,\"route\":\"%s\",\"conditioning_calls\":%u}\n",index,sample,sample<2?"true":"false",sample&1?"BA":"AB",native_ms,candidate_ms,check_case,kTimingRoute,kConditioningCalls);
+      std::printf("{\"timing\":true,\"pattern\":%u,\"sample\":%u,\"warmup\":%s,\"order\":\"%s\",\"native_ms\":%.12g,\"candidate_ms\":%.12g,\"repeats\":%u,\"case\":%u,\"route\":\"%s\",\"conditioning_calls\":%u}\n",index,sample,sample<2?"true":"false",sample&1?"BA":"AB",native_ms,candidate_ms,kTimingRepeats,check_case,kTimingRoute,kConditioningCalls);
      }
     }
     need(get(x,hx.size())==hx&&get(inverse,inv.size())==inv&&get(dt,tiles.size())==tiles&&get(db,bounds.size())==bounds&&get(dm,map.size())==map,"Borrowed input/map mutated");
@@ -151,7 +181,12 @@ int main(int argc,char**argv){
     retirement_attempted=true;closed=d.close();all_closed=closed&&all_closed;need(closed,"Fixture retirement failed");
    }catch(...){if(!retirement_attempted)all_closed=d.close()&&all_closed;throw;}
   }
-  need(get(dw,hw.size())==hw,"Encoded weights changed");witness.flush();need(bool(witness),"Witness write failed");passed=cases==30&&graphs==3&&refusals==88&&timings==16;
+  need(get(dw,hw.size())==hw,"Encoded weights changed");witness.flush();need(bool(witness),"Witness write failed");
+#ifdef LIE_Q2_CANDIDATE_LIVE_ACT
+  passed=cases==33&&graphs==3&&refusals==112&&timings==16;
+#else
+  passed=cases==30&&graphs==3&&refusals==88&&timings==16;
+#endif
  }catch(const std::exception&e){std::fprintf(stderr,"Q2 stage fixture: %s\n",e.what());}
  all_closed=weights.close()&&all_closed;bool archive=gzclose(out)==Z_OK;
  std::printf("{\"complete\":%s,\"cases\":%u,\"graph_replays\":%u,\"refusals\":%u,\"closed\":%s,\"archive_closed\":%s,\"performance_assessed\":true}\n",passed?"true":"false",cases,graphs,refusals,all_closed?"true":"false",archive?"true":"false");return passed&&all_closed&&archive?0:1;

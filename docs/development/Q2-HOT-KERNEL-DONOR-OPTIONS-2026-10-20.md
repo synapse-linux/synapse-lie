@@ -507,7 +507,7 @@ admission are the parent; their existence must not be counted as new work.
 | P01 dense Q8/F16/BF16/F32 fragment reuse; prefill and ready-row buckets separately | Broader reached-shape reuse beyond the measured BM512/BK1 SSM implementation; support for a larger K stage remains unverified | R158/R160 halve logical input loads but regress complete latency32.406%/65.024%; both excluded. These negatives test this geometry/compiler pair, not all reuse. Fixed-K, output-row grouping, planar SSM and staging also test particular axes. Compare complete operators at actual types, then matched PP2048/TG128. No automatic dtype conversion or unmeasured hardware ceiling. |
 | P02 IQ2 decoded-fragment sharing; repeated expert rows | Reuse reconstructed grid/sign/scale fragments across rows selecting the same expert, rather than repeating decoding | Distinct from table-in-LDS and sign-arithmetic trials. Keep IQ2 encoded values, scale/reduction boundaries, expert/slot identity; exhaustive decoder plus full routed-chain oracle before timing. |
 | P03 native expert panel lookahead | A bounded, demand-backed panel/activation delivery design that removes measured exposed work on the current parent | Raw prefetch, register staging and pingpong already have experiments. R168/R170 distinct adjacent-lane raw-code sharing is exact but slower+5.192%/+2.938%,0/6favorable each; excluded. A next design needs a different exposed dependency/layout. Charge preparation, barriers, spills and complete consumer latency together. |
-| P04 routed live-row item policy | Finer selection of full/tail work using real expert-row counts and a shared gate/up/down descriptor map | Grouping, compaction and paired gate/up/SwiGLU already exist. Q2 compute skips wholly dead16token fragments, while activation-stage dead-store suppression currently covers only IQ2 pairs. A distinct Q2 staging-only candidate must prove no omitted readers and retain zero padding inside live fragments. Count routing/packing/scatter/combine; preserve weighted slot order. |
+| P04 routed live-row item policy | Finer selection of full/tail work using real expert-row counts and a shared gate/up/down descriptor map | Grouping, compaction and paired gate/up/SwiGLU already exist. R171–R174 implement/prove isolated Q2 dead-activation-store suppression,including zero padding inside live fragments and nonpadded bounds. Numeric/graph/full replay pass; timing means are small/mixed with pair-order correlation. Shared actual-model ordinary-prefill admission remains open; no percentage threshold rejects the retained skew signal. Count routing/packing/scatter/combine; preserve weighted slot order. |
 | P05 HC projection/writeback and remaining normalized consumers | Remove a remaining `block_out` or injection materialization with an ownership-compatible producer/consumer design | Adjacent norm-to-next-injection is already selected after R103/R104; it does not implement projection/writeback. Preserve observability/steering fallbacks, original rounding/reduction, norm traffic and last readers. Deferred-Q8 norm is a distinct arithmetic/consumer contract, not a safe shortcut. |
 | P06 GDN state/operand delivery | A different value/head partition or transposed operand/live-range design preserving the F32 recurrence | Window8 and full-head F16-output fusion are completed neutral/negative experiments. State residency already exists. New work must preserve every state element, continuation and rollback, with complete-chain timing. |
 | P07 attention/indexer at long context | Cost-aware query ordering, helper/compute partition, LDS-bank delivery, and reuse of compact masks/keys only across actually identical consumers | Existing residual WMMA, tails/splits and mask-window compaction are retained. Several wave/BLAS/layout variants already ran. Measure preparation plus selected attention; retain exact mask, ranking/ties and empty-split behavior. Short2K attribution cannot rank deep-context work. |
@@ -715,6 +715,21 @@ Complete operator latency increases5.192%uniform and2.938%skew,0/6favorable each
 The isolated candidate remains unselected; no original-model run or throughput
 promotion follows.20hashes,full local array/witness replay and external closure
 pass. Source-load reduction is not a sufficient optimization verdict.
-A separate P04 dead-activation-fragment staging gap is documented above; it is
-unimplemented and must not be mixed with this rejected raw-code transport.
+A separate P04 dead-activation-fragment staging gap was still unimplemented at
+R170; the later qualification below keeps it separate from this rejected
+raw-code transport.
 [Q2 delivery evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-PAIR-LOAD.md).
+
+
+R171–R174 implement that separate P04 staging-only mechanism.2993CPU liveness
+configurations bind all retained readers/writers and disjoint reached epilogue
+scratch. Common C17 eligibility preserves the older paired-code entry. Candidate
+retains96VGPR/38SGPR/18560LDS/0private and all42selected parent device bodies.
+33fullarraypairs/1056FP64/3graphs/112refusals/nonpadded/zero checks pass in both
+8call and64call windows,20hashes perrun/full local replay/external closure.
+All43GPU bodies/ABI metadata are identical between measurement cohorts.
+Uniform means+0.066%/+0.029%,skew-0.172%/-0.068%; pair-position effects remain
+larger than the means. No model/default selector yet. The small signal is
+retained for explicit ordinary non-MTP shared-caller and actual-model canonical
+comparison,not discarded for magnitude or promoted from component timing.
+[Q2 store-liveness evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-LIVE-ACT.md).

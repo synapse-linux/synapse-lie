@@ -71,10 +71,13 @@ bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *r, lie_qwen_routed
     *out = p;
     return true;
 }
-bool lie_qwen_routed_pair_load_eligible(const lie_qwen_routed_request *r) {
+bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *r) {
     lie_qwen_routed_plan p;
     return r && r->operation == LIE_QWEN_ROUTED_Q2_SCALED_HALF &&
            r->m == 2560 && r->tile_rows == 48 && lie_qwen_routed_plan_make(r, &p);
+}
+bool lie_qwen_routed_pair_load_eligible(const lie_qwen_routed_request *r) {
+    return lie_qwen_routed_q2_down_diagnostic_eligible(r);
 }
 bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *r,
                                     const lie_qwen_routed_bindings *b) {

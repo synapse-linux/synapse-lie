@@ -1807,7 +1807,7 @@ __global__ void RoutedScatterKernel(const std::int32_t* __restrict__ ids,
 
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
          bool kPacked = false, bool kScaled = false, bool kWmmaBanks = false,
-         bool kPairedCodeLoad = false>
+         bool kPairedCodeLoad = false, bool kLiveActStores = false>
 __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
@@ -1833,6 +1833,7 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
   static_assert(kQ2 && kScaled && !kPair && !kPacked);
   static_assert(!kWmmaBanks || (BM == 128 && BN == 48 && BK == 2));
   static_assert(!kPairedCodeLoad || (BM == 128 && BN == 48 && BK == 2));
+  static_assert(!kLiveActStores || (!kPairedCodeLoad && BM == 128 && BN == 48 && BK == 2));
   constexpr bool kResidual = kQ2 && !kScaled;
   static_assert(!kScaled || (kQ2 && !kPacked && !kPair));
   constexpr bool kIQ2 = kType == WeightType::kIQ2_XXS;
@@ -1960,7 +1961,10 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
     // have no LDS reader. Decide this once, outside the stage loop.
     const bool store_live =
         chunk < kActChunks &&
-        (!(kIQ2 && kPair && kTokTiles > 1) || t < live_tok_tiles * 16);
+        (!(kIQ2 && kPair && kTokTiles > 1) || t < live_tok_tiles * 16) &&
+        // Every live16token WMMA fragment still needs its zero-padded
+        // quarters. Suppress only complete fragments with no reader.
+        (!kLiveActStores || t < live_tok_tiles * 16);
     // s_act[(kb * 4 + quarter) * kActStride + t]
     a_slot[i] = store_live ? (sub * kActStride) + t : -1;
   }
