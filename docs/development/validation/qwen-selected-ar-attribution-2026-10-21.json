@@ -1,0 +1,984 @@
+{
+  "schema": "synapse-lie.selected-ar-attribution.v1",
+  "date": "2026-10-21",
+  "evidence_kind": "CPU-only reanalysis of retained R166 selected-R165 trace",
+  "selected_binary_sha256": "a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777",
+  "sources": {
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/plan.json": "3d20a81024c84e63689cb4c814f070a519480cc21825cdfb6118aa3a855282d7",
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/2-profile-default-ar-command.json": "12b0760cce0a5f9e1515680e896356bf06abeb6c1f7945f15db2984141d90ec6",
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/2-profile-default-ar.jsonl": "b62ff64e16478f661f6881ee0d2f8a98ea8aa86a5ed94f23502104ff5f5bb310",
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/2-profile-default-ar-profile/cachyos-x8664/1563191_kernel_trace.csv": "bdaebdd6957cffc6c43a5b13d8b4d07af95a1d8236fd3b446ead25ecb891a4e8",
+    "evidence/q2-ar-prefill-recovery-20261019/r166-q8-k-product/lie-q2-q8-k-product-20261021-r166/independent-review.json": "b08bb13a5508a8bbc010c3c314eb712a6f0208266b7dc30affad5c0f6d8f5326"
+  },
+  "original_collection": {
+    "passed": true,
+    "artifact_hashes_verified": 51,
+    "strong_sha256": "e43f3ec4ed909933d93c426ae4d7faf57634407df715237d0abc9c5308acd387",
+    "release_sha256": "519b08b0f3dd9709b496b045f43a9ab8aaeda592f373660e7b17eaf9c49aafd2",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "protocol": {
+    "physical_prompt_tokens": 2048,
+    "prefill_chunk": 2048,
+    "users": 1,
+    "requested_output_tokens": 1,
+    "observed_decode_steps": 1,
+    "cache": "off",
+    "mtp": false,
+    "profiled": true
+  },
+  "step_divisor_evidence": {
+    "router": 48,
+    "iq2_expert": 48,
+    "q2_down": 48,
+    "gdn": 36,
+    "attention": 12,
+    "method": "48 layers: three independent per-layer counts; 36 GDN + 12 attention"
+  },
+  "phase": {
+    "kernel_ns": 33048238,
+    "union_ns": 33048238,
+    "span_ns": 42602359,
+    "gap_ns": 9554121,
+    "overlap_ns": 0
+  },
+  "core_decode_elapsed_ns": 42892022,
+  "outside_trace_span_ns": 289663,
+  "dispatches": 1473,
+  "distinct_kernel_names": 36,
+  "classified_duration_pct": 100,
+  "unclassified_dispatches": 0,
+  "families": [
+    {
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 219,
+      "kernel_ns": 16729838,
+      "kernel_time_share_pct": 50.62248099278395
+    },
+    {
+      "family": "HC down, up/mix and combine",
+      "dispatches": 290,
+      "kernel_ns": 6731273,
+      "kernel_time_share_pct": 20.36802385652149
+    },
+    {
+      "family": "Routed expert projections",
+      "dispatches": 96,
+      "kernel_ns": 4627932,
+      "kernel_time_share_pct": 14.003566544152823
+    },
+    {
+      "family": "Small dense F16-compute projections",
+      "dispatches": 84,
+      "kernel_ns": 1802398,
+      "kernel_time_share_pct": 5.4538399293783835
+    },
+    {
+      "family": "GDN and SSM recurrence",
+      "dispatches": 144,
+      "kernel_ns": 1131168,
+      "kernel_time_share_pct": 3.422778545712483
+    },
+    {
+      "family": "Attention and indexer",
+      "dispatches": 96,
+      "kernel_ns": 958417,
+      "kernel_time_share_pct": 2.9000547623749258
+    },
+    {
+      "family": "Routing and expert epilogue",
+      "dispatches": 96,
+      "kernel_ns": 392468,
+      "kernel_time_share_pct": 1.1875610433451853
+    },
+    {
+      "family": "Q8 activation preparation",
+      "dispatches": 314,
+      "kernel_ns": 379113,
+      "kernel_time_share_pct": 1.1471504169148141
+    },
+    {
+      "family": "Normalization and activations",
+      "dispatches": 127,
+      "kernel_ns": 236114,
+      "kernel_time_share_pct": 0.7144526131771382
+    },
+    {
+      "family": "PLE and history state",
+      "dispatches": 5,
+      "kernel_ns": 47037,
+      "kernel_time_share_pct": 0.1423283141449175
+    },
+    {
+      "family": "Embedding and runtime copy",
+      "dispatches": 2,
+      "kernel_ns": 12480,
+      "kernel_time_share_pct": 0.03776298149389992
+    }
+  ],
+  "kernels": [
+    {
+      "name": "lie::qwen_hip::vector::mul_mat_vec_q8_k_cooperative(lie::hip_formats::block_q8_0 const*, lie::hip_formats::block_q8_1 const*, float*)",
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 48,
+      "kernel_ns": 8693190,
+      "shapes": [
+        {
+          "grid": [
+            851968,
+            1,
+            1
+          ],
+          "workgroup": [
+            64,
+            1,
+            1
+          ],
+          "dispatches": 12
+        },
+        {
+          "grid": [
+            1048576,
+            1,
+            1
+          ],
+          "workgroup": [
+            64,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 122,
+      "kernel_ns": 4334378,
+      "shapes": [
+        {
+          "grid": [
+            4096,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 12
+        },
+        {
+          "grid": [
+            16384,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 12
+        },
+        {
+          "grid": [
+            81920,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 97
+        },
+        {
+          "grid": [
+            327680,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)",
+      "family": "HC down, up/mix and combine",
+      "dispatches": 97,
+      "kernel_ns": 3155481,
+      "shapes": [
+        {
+          "grid": [
+            81920,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 97
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)",
+      "family": "HC down, up/mix and combine",
+      "dispatches": 97,
+      "kernel_ns": 2894125,
+      "shapes": [
+        {
+          "grid": [
+            163840,
+            1,
+            1
+          ],
+          "workgroup": [
+            512,
+            1,
+            1
+          ],
+          "dispatches": 97
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::planar::Q8PlanarVocabularyKernel(int const*, unsigned short const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int)",
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 1,
+      "kernel_ns": 2860571,
+      "shapes": [
+        {
+          "grid": [
+            7946240,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::moe_vector::mul_mat_vec_q_moe<(lie::qwen_hip::moe_vector::QuantType)16, 2, true>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "family": "Routed expert projections",
+      "dispatches": 48,
+      "kernel_ns": 2446263,
+      "shapes": [
+        {
+          "grid": [
+            10240,
+            20,
+            1
+          ],
+          "workgroup": [
+            32,
+            2,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::moe_vector::Q2DownRowsKernel<(lie::qwen_hip::moe_vector::QuantType)10, 4, false>(void const*, void const*, int const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, void const*)",
+      "family": "Routed expert projections",
+      "dispatches": 48,
+      "kernel_ns": 2181669,
+      "shapes": [
+        {
+          "grid": [
+            20480,
+            8,
+            2
+          ],
+          "workgroup": [
+            32,
+            8,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::small::(anonymous namespace)::SmallGemmKernel<(lie::qwen_hip::small::WeightType)1, 1u, false>(void const*, float const*, float*, unsigned int, unsigned int)",
+      "family": "Small dense F16-compute projections",
+      "dispatches": 84,
+      "kernel_ns": 1802398,
+      "shapes": [
+        {
+          "grid": [
+            3072,
+            1,
+            1
+          ],
+          "workgroup": [
+            128,
+            1,
+            1
+          ],
+          "dispatches": 36
+        },
+        {
+          "grid": [
+            16512,
+            1,
+            1
+          ],
+          "workgroup": [
+            128,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::recurrent::GdnKernel<false>(float const*, float const*, float const*, float const*, float const*, float const*, float*, float*, lie_qwen_rollback_rows, unsigned int, unsigned int, unsigned int, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and SSM recurrence",
+      "dispatches": 36,
+      "kernel_ns": 906175,
+      "shapes": [
+        {
+          "grid": [
+            6144,
+            4,
+            1
+          ],
+          "workgroup": [
+            128,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, true, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Q8 dense projections and vocabulary",
+      "dispatches": 48,
+      "kernel_ns": 841699,
+      "shapes": [
+        {
+          "grid": [
+            20480,
+            1,
+            1
+          ],
+          "workgroup": [
+            32,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::AttentionKernel(float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, float*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 809302,
+      "shapes": [
+        {
+          "grid": [
+            6144,
+            1,
+            8
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::hc::HcCombineKernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, unsigned int, float)",
+      "family": "HC down, up/mix and combine",
+      "dispatches": 96,
+      "kernel_ns": 681667,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            4,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 96
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "family": "Q8 activation preparation",
+      "dispatches": 266,
+      "kernel_ns": 311875,
+      "shapes": [
+        {
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        },
+        {
+          "grid": [
+            2560,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 170
+        },
+        {
+          "grid": [
+            6144,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)",
+      "family": "Routing and expert epilogue",
+      "dispatches": 48,
+      "kernel_ns": 264309,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::token_ops::MoeEpilogueKernel(float const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)",
+      "family": "Routing and expert epilogue",
+      "dispatches": 48,
+      "kernel_ns": 128159,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            10,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)",
+      "family": "Normalization and activations",
+      "dispatches": 97,
+      "kernel_ns": 114674,
+      "shapes": [
+        {
+          "grid": [
+            512,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 97
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)",
+      "family": "Normalization and activations",
+      "dispatches": 18,
+      "kernel_ns": 106720,
+      "shapes": [
+        {
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 18
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::recurrent::SsmConv4Kernel<true, false>(float const*, unsigned int, float const*, float*, float*, unsigned int, unsigned int, lie_qwen_rollback_rows, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and SSM recurrence",
+      "dispatches": 36,
+      "kernel_ns": 99836,
+      "shapes": [
+        {
+          "grid": [
+            10240,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and SSM recurrence",
+      "dispatches": 36,
+      "kernel_ns": 77158,
+      "shapes": [
+        {
+          "grid": [
+            1536,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::vector::quantize_q8_1<false>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)",
+      "family": "Q8 activation preparation",
+      "dispatches": 48,
+      "kernel_ns": 67238,
+      "shapes": [
+        {
+          "grid": [
+            1024,
+            1,
+            10
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 48
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::recurrent::GdnPrepKernel<false>(float const*, float*, float*, unsigned int, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)",
+      "family": "GDN and SSM recurrence",
+      "dispatches": 36,
+      "kernel_ns": 47999,
+      "shapes": [
+        {
+          "grid": [
+            512,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 36
+        }
+      ]
+    },
+    {
+      "name": "void lie::qwen_hip::attention::PrepareAttentionKernel<1u>(float const*, unsigned int, float const*, float const*, float*, float*, __half*, __half*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int const*, float, float, lie_qwen_device_rope const*)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 34760,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            26,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::AttentionMergeKernel(float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 29998,
+      "shapes": [
+        {
+          "grid": [
+            6144,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 21560,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            257,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 19160,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 17358,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 16639,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            4,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::activations::(anonymous namespace)::SigmoidMulKernel(float*, float const*, unsigned long)",
+      "family": "Normalization and activations",
+      "dispatches": 12,
+      "kernel_ns": 14720,
+      "shapes": [
+        {
+          "grid": [
+            6144,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 14520,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)",
+      "family": "Attention and indexer",
+      "dispatches": 12,
+      "kernel_ns": 11759,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 12
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 10480,
+      "shapes": [
+        {
+          "grid": [
+            92160,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 8719,
+      "shapes": [
+        {
+          "grid": [
+            10240,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 7040,
+      "shapes": [
+        {
+          "grid": [
+            92160,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "__amd_rocclr_copyBuffer",
+      "family": "Embedding and runtime copy",
+      "dispatches": 1,
+      "kernel_ns": 6600,
+      "shapes": [
+        {
+          "grid": [
+            1024,
+            1,
+            1
+          ],
+          "workgroup": [
+            512,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)",
+      "family": "Embedding and runtime copy",
+      "dispatches": 1,
+      "kernel_ns": 5880,
+      "shapes": [
+        {
+          "grid": [
+            256,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    },
+    {
+      "name": "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)",
+      "family": "PLE and history state",
+      "dispatches": 1,
+      "kernel_ns": 4159,
+      "shapes": [
+        {
+          "grid": [
+            10240,
+            1,
+            1
+          ],
+          "workgroup": [
+            256,
+            1,
+            1
+          ],
+          "dispatches": 1
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Single profiled AR step at 2K; not TG128 sustained throughput or a long-context ranking.",
+    "The 9.554121 ms trace gap includes unknown profiler and host effects; no recoverable-latency claim.",
+    "Same grid/name can combine roles with different K; host snapshots are not per-launch correlation.",
+    "Original tensor storage type and prepared runtime operand type can differ; do not equate F16 compute with stored F16.",
+    "Full logical read budgets and actual DRAM/cache transactions are not established by this classification.",
+    "No bandwidth ceiling, stall cause, occupancy or new performance result is established.",
+    "R166 slower unprofiled samples and the later R167 throughput comparison remain separate records."
+  ],
+  "gpu_used": false,
+  "new_model_run": false,
+  "product_changed": false,
+  "resource_cause_qualified": false,
+  "sustained_AR_qualified": false
+}

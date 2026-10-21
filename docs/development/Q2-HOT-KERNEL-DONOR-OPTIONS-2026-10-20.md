@@ -883,9 +883,19 @@ existing items:
 The main outstanding omission is causal resource attribution, followed by
 current-composition acceptance coverage. Kernel-name counts, static register
 counts and a completed experiment ledger do not close either gap. Ordinary
-AR still needs its own dominant-cost diagnosis; the short-prefill table cannot
+AR needs its own causal diagnosis; the short-prefill table cannot
 be reused to rank decode or deep-context attention. MTP optimization remains
 paused. [R184 preparation](validation/qwen-lds-gap-preparation-2026-10-21.json).
+
+The saved selected-R165 ordinary-AR trace is now independently classified:
+Q8 dense/vocabulary50.622%, HC20.368%, routed experts14.004%, small F16-compute
+projections5.454%. All1,473dispatches/36names and phase totals reconcile with
+the frozen R166 review. This is one profiled step at2K, not sustained TG128 or
+long-context evidence. A9.554121ms trace gap remains unattributed; it is not
+automatically removable reactive latency. Role/shape read budgets remain open
+where the same generic kernel/grid combines different K values. This closes
+the short-context cost table, not resource causality or a performance family.
+[AR attribution](validation/qwen-selected-ar-attribution-2026-10-21.json).
 
 R185 advances the second item locally while .157 is unreachable. The native
 SSM projection contains both matrix work and a convolution/store epilogue;

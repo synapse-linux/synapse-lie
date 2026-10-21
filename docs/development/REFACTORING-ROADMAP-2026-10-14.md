@@ -211,6 +211,15 @@ are unchanged.
     static counts do not identify the limit.
     [Direction audit](Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#direction-audit--october21).
     R179 numerical/timing qualification remains pending behind that diagnosis.
+    - [x] Independently classify the saved selected-R165 ordinary-AR trace:
+      1,473 dispatches/36 names, all duration covered and frozen totals exact.
+      Q8 dense/vocabulary50.622%, HC20.368%, routed experts14.004%.
+      One profiled step at2K only; no new throughput or resource-cause claim.
+      [Record](validation/qwen-selected-ar-attribution-2026-10-21.json).
+    - [ ] Resolve ordinary-AR role/shape cost and read/dependency budgets;
+      the generic output-grid alias combines different K/roles. Investigate
+      trace gaps without equating profiler gaps with recoverable host time.
+      Sustained TG128, deeper contexts and multi-row coverage stay separate.
     R180 read-only actual-target metadata intake is complete;64explicitgfx1151
     definitions,KiB FETCH_SIZE and SQC-based LDS metric spelling are recorded.
     That metadata-only checkpoint identified no bottleneck.

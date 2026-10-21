@@ -5,6 +5,63 @@ R181 qualifies one specific wave/LDS counter group on the actual gfx1151 host.
 The selected R165 inference binary is unchanged. This diagnostic is not a
 throughput comparison, a measured DRAM ceiling, or an occupancy measurement.
 
+## Ordinary AR: separate current-selected cost attribution
+
+An October21 CPU-only replay of the saved R166 trace closes the missing
+short-context AR cost table. It binds to selected R165 binary SHA256
+`a63415bf1d5167268c8765e973e1d39f7f278ed35263064a91a3a5971ab43777`,
+the original strong receipt, and trace SHA256
+`bdaebdd6957cffc6c43a5b13d8b4d07af95a1d8236fd3b446ead25ecb891a4e8`.
+All 1,473 dispatches and 36 kernel names are classified. Recomputed phase
+totals and every kernel call count match the original frozen reviewer.
+
+This is one profiled AR step after physical2K/chunk2048 prefill, C1, cache off,
+no MTP. The divisor is verified by 48 router calls, 48 IQ2 expert calls,
+48 Q2-down calls and 36 GDN plus 12 attention calls, as well as the core's one
+recorded decode call. It is not a TG128 throughput measurement.
+
+| AR family | Dispatches | Kernel time, ms | Share of kernel time |
+|---|---:|---:|---:|
+| Q8 dense projections and vocabulary | 219 | 16.729838 | 50.622% |
+| HC down, up/mix and combine | 290 | 6.731273 | 20.368% |
+| Routed expert projections | 96 | 4.627932 | 14.004% |
+| Small dense F16-compute projections | 84 | 1.802398 | 5.454% |
+| GDN and SSM recurrence | 144 | 1.131168 | 3.423% |
+| Attention and indexer | 96 | 0.958417 | 2.900% |
+| Routing and expert epilogue | 96 | 0.392468 | 1.188% |
+| Q8 activation preparation | 314 | 0.379113 | 1.147% |
+| Normalization and activations | 127 | 0.236114 | 0.714% |
+| PLE and history state | 5 | 0.047037 | 0.142% |
+| Embedding and runtime copy | 2 | 0.012480 | 0.038% |
+
+Kernel sum and interval union both equal33.048238ms; trace span is42.602359ms,
+leaving9.554121ms without a recorded kernel and no recorded overlap. Core
+decode elapsed is42.892022ms, a further0.289663ms outside that span. These
+gaps include unresolved profiler/host effects. They are not a demonstrated
+reactive speedup opportunity or an explanation of the slower unprofiled R166
+samples. The later unprofiled R167 comparison remains separate.
+
+Within the Q8 row, the selected K-cooperative input projections cost8.693190ms,
+the ordinary vector projections5.176077ms, and vocabulary2.860571ms. The
+generic non-gated vector has97 calls at the same output grid that combine
+SSM output, attention output, shared-expert down and PLE value roles with
+different K. Grid and name alone cannot attribute those roles' separate costs;
+the aggregate host dispatch snapshot is not per-launch correlation. The
+portable record retains every actual shape instead of inventing that mapping.
+Small-GEMM specialization type1 means prepared F16 operands, not necessarily
+F16 in the original tensor table. Stored types must remain separately priced.
+
+The fixed Q8 and HC costs justify keeping ordinary-AR investigation separate
+from the prefill SSM matrix instrument. They do not yet choose an optimization:
+full read budgets, cache/DRAM traffic, dependency cost and sustained/long-context
+behavior remain unqualified. No bandwidth ceiling is inferred. A single-step
+trace cannot dismiss attention at deep context or multi-row amortization.
+
+[Portable attribution and limits](../../../../../development/validation/qwen-selected-ar-attribution-2026-10-21.json).
+The reproduction script and exact replay result are retained in
+`evidence/q2-ar-prefill-recovery-20261019/ar-direction-audit-20261021/`.
+No GPU workload, selected product change or new speed gain accompanies this audit.
+
 ## Known-work control
 
 The probe uses 16,384 threads, 256 threads per block, wave32, and 10 repetitions

@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — selected ordinary-AR costs audited separately from prefill
+
+CPU-only reanalysis of the saved R166 selected-R165 trace classifies all1,473
+AR dispatches and36kernel names. Original strong-receipt hashes, phase totals
+and every frozen call count reconcile. One complete decode step is confirmed
+by three independent48-layer call counts and36GDN/12attention calls.
+
+Q8 dense/vocabulary is50.622% of summed kernel time, HC20.368%, routed
+experts14.004%, and small F16-compute projections5.454%. Kernel union33.048238ms
+within a42.602359ms span leaves9.554121ms of gaps with unresolved profiler/host
+contribution. Generic output-grid aliases combine different K/roles; neither
+those gaps nor prepared-F16 names establish resource cause or stored bytes.
+
+This closes only the short-context AR cost table inside the existing diagnosis
+item. It is one profiled step at2K, not a new TG128 or long-context benchmark.
+The selected product is unchanged; no GPU run, speedup or broad phase closure.
+[Attribution record](development/validation/qwen-selected-ar-attribution-2026-10-21.json).
+
 ## October21 — SSM clock cross-check implemented, target execution pending
 
 R186 completes the local instrument gate for R185. A separate one-wave integer
