@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — HC up/mix cooperative publication component qualified
+
+R203/R204 preserve108complete array pairs,576FP64witnesses and actual captured
+kernel/function geometry per window, with20hashes and independent CPU replay.
+R203's order-dependent timings remain retained. R204 keeps the identical
+numerical module and warms each arm equally: materialized-Q8 complete latency
+0.953432->0.937063ms(-1.717%), deferred-F16 0.933150->0.919434ms(-1.470%),
+6/6favorable pairs each. All42native bodies/metadata stay identical; static
+barriers26->18,LDS24576->33280bytes,242VGPR and zero scratch. Three focused
+CTest checks pass, including ASan/UBSan. CPU78.5C/GPU61C and external closure
+pass. The positive component is retained for actual shared-model integration;
+R201 remains selected, with no new PP/TG/default or phase-wide completion claim.
+[Measurement and next gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL.md).
+
 ## October21 — shared HC deferred injection reaches original model; small PP gain confirmed
 
 R198 connects the R197 exact component through the actual shared model owner,

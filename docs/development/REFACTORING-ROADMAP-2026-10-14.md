@@ -381,6 +381,18 @@ are unchanged.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.
+  - [x] Distinct P05 HC up/mix cooperative publication component(R203/R204):
+    108exact arrays/576FP64witnesses per window,16actual graph bindings,
+    96timed checks and20hashes with CPU replay pass. Identical native bodies;
+    eight fewer epilogue barriers, larger LDS, unchanged242VGPR/zero scratch.
+    Equal per-arm warmup resolves the sign-changing timing interaction:
+    complete raw-Q8 latency-1.717%,deferred-F16-1.470%,6/6favorable each.
+    [Record](validation/qwen-hc-mix-parallel-qualification-2026-10-21.json).
+    - [ ] Connect the qualified ordinary2048-row branches in the actual
+      shared bench/server owner, preserving injection reuse and C17 stage
+      identities; verify exact body/ABI and native exclusions, trace launches
+      and per-kernel delta closure, then matched PP2048/TG128 corpus walks
+      before product-default admission. Component times are not model gains.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,

@@ -1,0 +1,393 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "5cf362498",
+  "origin": "Local cooperative epilogue derived from pinned MIT HC/F16 numerical port. Both native K16 sums remain separate until the native rounded low+high merge; no weight conversion or precision reduction.",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-port.json",
+    "third_party/gufo/qwen-f16-projection-port.json"
+  ],
+  "source_notice": "third_party/gufo/LICENSE and third_party/gufo-NOTICE retained",
+  "reference_functions": [
+    "DenseF16GEMMKernel<256,128,1,4,2,8,true,false,false,true,true>",
+    "HcMixDeferredNormKernel"
+  ],
+  "candidate_function": "HcMixParallelKernel<deferred>",
+  "prospective_model_caller": "Executor::HcMixPrepared",
+  "actual_model_caller_integrated": false,
+  "files": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "57f7a51d597c22d6476e1c4d7445faa7403596e695f6be41f9fca6843502395e",
+    "kernels/hip/qwen_flash/hc_mix_parallel_epilogue.inc": "1c14235b2fb797d32e40733c8310b02be48b43e149b43c3f0409f833cc668356",
+    "tools/qualification/hc-mix-parallel-probe.hip": "8e137376c8ff444d978ec5512680c51b68b2f0d08a17001e88ea79a8116c3117",
+    "tools/qualification/hc-mix-parallel-probe.h": "544fe24d6cb04217bf4cc8548e46b7d2f58a9342685d429460eca5aa3b8d5f77",
+    "tools/qualification/hc-mix-parallel-gpu.cpp": "84086096d2e68e98de43a7d5bb7e6634355a7443e11057c994e6fa095445967e",
+    "tools/qualification/hc_mix_parallel/CMakeLists.txt": "0f3615cd10a3221156e61909d108eaf242e162dfa7adb12608d4e85fd4119f41",
+    "tools/qualification/review-hc-mix-parallel.py": "b2efeb3750887aac7536876dcf40505ba6620f02d0d9f190c79897dd34b46123",
+    "tools/qualification/test-hc-mix-parallel-binding.c": "95aceee046e7dbb13c82aa2deedc1163f7c2d4e0b8a6c08354e4c49ae5e11779",
+    "tools/qualification/test-hc-mix-parallel-review.py": "f898f08ee75152d8f27b53c8dab4bd95ae45001bf429e654734ef1cf186b0836"
+  },
+  "variants": [
+    {
+      "variant": "hc.mix.parallel.raw.v1",
+      "phase": "ordinary2048-row-prefill component only",
+      "target": "gfx1151/wave32",
+      "weight_storage": "original F16 HC up weights",
+      "activation_storage": "existing F16 low-rank, F32 normalized row or residual/scales/gamma",
+      "shape": {
+        "m": 10240,
+        "k": 320,
+        "rows": 2048,
+        "hidden": 2560,
+        "streams": 4
+      },
+      "publication": "F32 mixed + RN-F16 + tiled-Q8",
+      "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_119HcMixParallelKernelILb0EEEvPKvPK6__halfPfmmmPKfPS6_PvSB_SB_",
+      "body_sha256": "2ebe0bf1fa0475cfb75e9eff1b549e0a2a0852b979ae146956f5d632a27a851f",
+      "resources": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 24,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".offset": 32,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".offset": 40,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 48,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 56,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 64,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 72,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 80,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 88,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_x"
+          },
+          {
+            ".offset": 92,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_y"
+          },
+          {
+            ".offset": 96,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_z"
+          },
+          {
+            ".offset": 100,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_x"
+          },
+          {
+            ".offset": 102,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_y"
+          },
+          {
+            ".offset": 104,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_z"
+          },
+          {
+            ".offset": 106,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_x"
+          },
+          {
+            ".offset": 108,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_y"
+          },
+          {
+            ".offset": 110,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_z"
+          },
+          {
+            ".offset": 128,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_x"
+          },
+          {
+            ".offset": 136,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_y"
+          },
+          {
+            ".offset": 144,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_z"
+          },
+          {
+            ".offset": 152,
+            ".size": 2,
+            ".value_kind": "hidden_grid_dims"
+          }
+        ],
+        ".group_segment_fixed_size": 33280,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 344,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 512,
+        ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_119HcMixParallelKernelILb0EEEvPKvPK6__halfPfmmmPKfPS6_PvSB_SB_",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 29,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_119HcMixParallelKernelILb0EEEvPKvPK6__halfPfmmmPKfPS6_PvSB_SB_.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 242,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "component_graph_launch_verified": true,
+      "actual_model_launch_verified": false,
+      "model_selected": false,
+      "fallback_reason": "component-only; model qualification pending",
+      "module_sha256": "e03e1a9f747c1c0179bf78379faeec7008767d55a52b572f1d4aaadbb1564fae",
+      "module_path": "evidence/q2-ar-prefill-recovery-20261019/r204-hc-mix-parallel-warm/code-fixture-nodes/co00.hsaco",
+      "fingerprint_sha256": "545b35b0184f44e5b8e1482059c11763327d57a15fa9648fcebc809907993373"
+    },
+    {
+      "variant": "hc.mix.parallel.deferred.v1",
+      "phase": "ordinary2048-row-prefill component only",
+      "target": "gfx1151/wave32",
+      "weight_storage": "original F16 HC up weights",
+      "activation_storage": "existing F16 low-rank, F32 normalized row or residual/scales/gamma",
+      "shape": {
+        "m": 10240,
+        "k": 320,
+        "rows": 2048,
+        "hidden": 2560,
+        "streams": 4
+      },
+      "publication": "F32 mixed + RN-F16, Q8 output untouched",
+      "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_119HcMixParallelKernelILb1EEEvPKvPK6__halfPfmmmPKfPS6_PvSB_SB_",
+      "body_sha256": "b56416c0bf0781c5bba9d8b3aea6c3d1f2cd9ab3c2db721b2db9434c6ae86a44",
+      "resources": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 24,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".offset": 32,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".offset": 40,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 48,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 56,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 64,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 72,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 80,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 88,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_x"
+          },
+          {
+            ".offset": 92,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_y"
+          },
+          {
+            ".offset": 96,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_z"
+          },
+          {
+            ".offset": 100,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_x"
+          },
+          {
+            ".offset": 102,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_y"
+          },
+          {
+            ".offset": 104,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_z"
+          },
+          {
+            ".offset": 106,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_x"
+          },
+          {
+            ".offset": 108,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_y"
+          },
+          {
+            ".offset": 110,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_z"
+          },
+          {
+            ".offset": 128,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_x"
+          },
+          {
+            ".offset": 136,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_y"
+          },
+          {
+            ".offset": 144,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_z"
+          },
+          {
+            ".offset": 152,
+            ".size": 2,
+            ".value_kind": "hidden_grid_dims"
+          }
+        ],
+        ".group_segment_fixed_size": 33280,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 344,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 512,
+        ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_119HcMixParallelKernelILb1EEEvPKvPK6__halfPfmmmPKfPS6_PvSB_SB_",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 33,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_119HcMixParallelKernelILb1EEEvPKvPK6__halfPfmmmPKfPS6_PvSB_SB_.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 242,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "component_graph_launch_verified": true,
+      "actual_model_launch_verified": false,
+      "model_selected": false,
+      "fallback_reason": "component-only; model qualification pending",
+      "module_sha256": "e03e1a9f747c1c0179bf78379faeec7008767d55a52b572f1d4aaadbb1564fae",
+      "module_path": "evidence/q2-ar-prefill-recovery-20261019/r204-hc-mix-parallel-warm/code-fixture-nodes/co00.hsaco",
+      "fingerprint_sha256": "9444f4ef95d52d3264d5ff139b4455c0701330b9054804701cd16dede181b553"
+    }
+  ],
+  "qualified": true,
+  "qualification_scope": "Synthetic complete-operator component only; all108full-array pairs and576FP64 witnesses per run, actual captured function geometry, current-parent exact body checks.",
+  "default_enabled": false,
+  "record": "docs/development/validation/qwen-hc-mix-parallel-qualification-2026-10-21.json"
+}

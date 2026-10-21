@@ -63,8 +63,16 @@
   // convolution transpose; its compute panels alone are not large enough.
   constexpr int kSsmTransposeChunks =
       kSsmConv ? kSsmScratchSlices * kSsmProjectionTileTokens * 36 * sizeof(float) / sizeof(uint4) : 0;
-  constexpr int kLdsStorage = kComputeStorage < kSsmTransposeChunks
+  constexpr int kNativeLdsStorage = kComputeStorage < kSsmTransposeChunks
                                 ? kSsmTransposeChunks : kComputeStorage;
+#if defined(LIE_QWEN_HC_PARALLEL_EPILOGUE) && LIE_QWEN_HC_PARALLEL_EPILOGUE
+  static_assert(kHcMix && kHcUpChains && BM == 256 && BN == 128 && BK == 1);
+  constexpr int kParallelGateChunks = 2 * 4 * 16 * (BM / 4 + 1) / 4;
+  constexpr int kLdsStorage = kNativeLdsStorage < kParallelGateChunks
+                                ? kParallelGateChunks : kNativeLdsStorage;
+#else
+  constexpr int kLdsStorage = kNativeLdsStorage;
+#endif
   static_assert(kLdsStorage * 16 >= 8 * 512 * 4, "epilogue transposes 16 KB");
   __shared__ __attribute__((aligned(16))) uint4 s_lds[kLdsStorage];
   auto* s_a = reinterpret_cast<uint4(*)[BM][4]>(s_lds);
@@ -451,6 +459,9 @@
   }
 
   if constexpr (kHcMix) {
+#if defined(LIE_QWEN_HC_PARALLEL_EPILOGUE) && LIE_QWEN_HC_PARALLEL_EPILOGUE
+#include "hc_mix_parallel_epilogue.inc"
+#else
     static_assert((BM == 128 || BM == 256) && (BN == 64 || BN == 128) &&
                   BK == 1 && WM == 4 && WN == 2);
     constexpr unsigned kHiddenTile = BM / 4;
@@ -561,6 +572,7 @@
       }
     }
     return;
+#endif
   }
 
   // Transpose the result through LDS, two row tiles at a time, so every

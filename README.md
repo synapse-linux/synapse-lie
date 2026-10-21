@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+A separate [HC up/mix publication component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL.md)
+preserves exact outputs and reduces complete operator latency1.717%/1.470%
+in its two prefill modes,6/6favorable comparisons each. Actual shared-model
+integration and throughput qualification remain pending; the selected product
+below is unchanged.
+
 The ordinary2048-row gfx1151 prefill path also reuses the deferred MoE
 normalization for the next attention injection. Exact component/model outputs
 and normal-default launch checks pass. Two matched windows retain small PP

@@ -958,3 +958,18 @@ This rules out this row-serial fragment policy at the tested shape; it does
 not establish an occupancy/bandwidth ceiling or close the broader P01/P02/P05
 mechanisms. R193's invalid-binding fault and its corrected pre-launch CPU gate
 are retained. [Result](validation/qwen-ssm-row-serial-qualification-2026-10-21.json).
+
+R203/R204 test a distinct remaining P05 HC up/mix cooperation boundary. The
+two K16 chains now publish to separate LDS planes before a single barrier;
+consumers retain the native rounded sum. Global traffic and242VGPR stay
+unchanged; static barriers26->18,LDS24576->33280bytes,zero scratch. All42native
+bodies/metadata remain exact. Each window preserves108full-array pairs,
+576FP64witnesses,16captured kernel bindings,six graph replays and96timed checks.
+The first timing has a sign-changing order interaction; R204 warms each arm
+equally and lengthens the event window with the identical numerical module.
+Complete raw-Q8 latency0.953432->0.937063ms(-1.717%),deferred-F16
+0.933150->0.919434ms(-1.470%),6/6favorable pairs each. The positive component
+is retained for actual shared-caller integration and model qualification,
+without a new default or PP/TG claim. Projection/writeback, broader descriptors,
+remaining dense/routed work and the overall targets remain open.
+[Samples and next gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL.md).

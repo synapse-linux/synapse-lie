@@ -9641,3 +9641,58 @@ All83 collected hashes and identical CPU replay pass. Strong
 Independent two-scan PID/group retirement/KFD/modelstat/registry check passes.
 No owned .157job, waiter, reservation or future grant remains; original-FD
 waiver applied without held/released-FD claims. Next work needs a fresh plan.
+
+### R203 HC parallel gate publication — frozen October21
+
+Run `lie-hc-mix-parallel-20261021-r203`, plan SHA256
+`6efa4178d6bf7ae920029aae45c806d4d2630fbb2e1f25c2a86c5996888e6efe`.
+Fresh read-only preflight verifies the R202 release
+`757f5f26f8ec7847f2ccb9d9b6a8e7e2323613ee30e9543e8d3017fa04ab068b`,
+strong closure `48f6432a050f1cd96698d37d83bd7f66fda38a52023e0d0da79ea1dbf4982d57`,
+empty KFD, unchanged boot/model metadata, memory and registry tail. One masked
+preflight and one bounded synthetic HC up/mix fixture only:36 full numerical
+cases,108 saved array pairs,576 independent FP64 witnesses,6 graph replays,
+16 captured kernel bindings, materialized-Q8 and deferred-F16 operator timings
+reported separately. No original-model inference or default selection change.
+The candidate changes only cooperative gate publication:8 fewer block barriers,
+LDS24576->33280bytes, unchanged242VGPR and zero scratch; measured benefit is
+unproven. CPU98C, command900s, whole2400s; owned retirement, independent CPU
+review, strong closure/release and external two-scan verification remain
+mandatory. Standing original-five-FD/GLM-off waivers apply without a held-FD
+claim. No model hash/change, remote build/install/tuning/cleanup or future grant.
+
+R203 closes successfully:108 exact array pairs,576 FP64 witnesses(maximum
+absolute error5.432e-8),6 replays,16 captured function/geometry bindings,
+96 timed output checks and20 hashes independently replayed. Strong
+`3c4ef2ea8076394e81c2df66d1e8e14bef74883535435a1740cb0004c6f839d4`,
+release `5b5ab2f0c913e95b97ea65366c8d974d7f67b270dad6f16106cab3e050941dc6`.
+Two external scans pass with no owned process/group or KFD client and unchanged
+model metadata. Raw-Q8 mean latency-2.085%, deferred-F16-0.464%, but each has
+only3/6 favorable pairs with a systematic first/second-arm interaction. These
+means do not qualify a default or model speedup. All samples retained.
+
+### R204 same-module HC timing confirmation — frozen October21
+
+Run `lie-hc-mix-parallel-20261021-r204`, plan SHA256
+`04ddec77b73299da4593acb87ef85f9bbcf6f07f9c55e1a6effc0ead303fa2cb`,
+binds the R203 strong/release above after fresh boot/registry/KFD/modelstat
+checks. The numerical object and every native/candidate device body are
+unchanged. Only the synthetic driver's timing protocol changes:8 untimed
+three-bank graph launches before each arm and32 measured graph launches
+(96 operators) per arm; alternating order,2 declared warmup pairs and6 retained
+measured pairs per mode. Every numerical case, actual kernel-node binding,
+immutable input and complete timed output check remains required. Same900s
+command/2400swhole/CPU98C bounds, owner waivers, owned strong retirement,
+external verification and no future grant. No original-model inference or
+clock/power tuning. This isolates the R203 order interaction before admission.
+
+R204 completes the fixture, frozen review and identical independent CPU replay
+with20hashes. Complete raw-Q8 latency0.953432->0.937063ms(-1.717%) and
+deferred-F16 0.933150->0.919434ms(-1.470%),6/6favorable pairs each.108exact
+arrays/576FP64witnesses,6replays/16actual graph bindings/96timed output checks
+pass. CPU78.5C/GPU61C. Strong
+`2567b3f6ebf8fc21a92e8cbe9da5533f8ece685838342d435091876c9b6e2943`;
+release `b8402533040b858cdc5c298ff2e83404558a250ca61f544d38bf661d2bb49e2a`.
+External two-scan process/group/KFD/modelstat/registry checks pass; no owned
+job/waiter/reservation or future grant remains. Component qualified; actual
+shared-model caller and PP2048/TG128 corpus-walk admission remain pending.
