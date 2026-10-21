@@ -1,6 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October21 — IQ2 half-wave delivery implemented; GPU gate still pending
+
+R177 addresses actual within-wave F16 operand replication,not the already
+present reuse across live token tiles. Each half-wave reconstructs one K16
+half and exchanges already-rounded words; compact LDS,original rounding,K16
+WMMA order,barriers,maps and F32 paired SwiGLU stay unchanged. C17 owns exact
+640x2560/BN128 diagnostic eligibility. No model selector/default change.
+
+Source proof checks327680unique values/655360replicated consumers per CTA;
+missing-exchange negative has327680mismatches. All256grid/128sign/8value
+comparisons pass against the independent original integer grid/parity oracle.
+Four normal/sanitizer C17 tests pass. Linked qualifier retains42identical parent
+GPU bodies/ABI plus one candidate. F16FMA32->16,VGPR150->149,but instruction
+count1686->1718 andSGPR34->38; LDS25728/private0 unchanged. No static speed or
+occupancy claim. GPU-masked local builds peak below90C; no GPU/model executed.
+
+The full-array/FP64/graph/timing fixture is built. Independent reviewer and
+bad-protocol controls,actual GPU component qualification,complete timing and
+retirement are still required before any performance verdict. Normal R165 and
+MTP pause remain unchanged. No follow-up .157 plan frozen/admitted.
+[Record](development/validation/qwen-iq2-halfwave-build-2026-10-21.json).
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HALFWAVE.md).
+
 ## October21 — Q2 live-store model gate complete; candidate retained diagnostically
 
 R176 completes8matched original-model AR walks through8K,2MTP cold/hit

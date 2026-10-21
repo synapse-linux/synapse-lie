@@ -762,3 +762,15 @@ P01 prepared expanded-F16 SSM operand is already the R57 negative(+18.219%);
 it is not a new open implementation. A next decoded-fragment or writeback
 proposal must name a different actual-reader/consumer mechanism. No achieved
 DRAM/occupancy ceiling is inferred from logical source loads or these traces.
+
+
+R177 implements a separate within-wave IQ2 F16-replica delivery diagnostic,
+not new reuse across live prefill token tiles (already in the parent) or
+separate waves (their rows differ). Half-waves reconstruct opposite K16 halves
+and exchange rounded words at unchanged compact LDS and accumulation. CPU
+source/grid/sign/C17 checks and linked42parent-body preservation pass. F16FMA
+32->16,but total instructions1686->1718; no speed verdict. Synthetic full-output
+fixture is built; independent reviewer and actual GPU numerical/timing gates
+remain pending. No model selector/default or .157 admission. Original P02
+repeated-expert grouped-vector reuse remains distinct and open.
+[Diagnostic report](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-HALFWAVE.md).

@@ -84,6 +84,12 @@ bool lie_qwen_routed_live_act_eligible(const lie_qwen_routed_request *r,
     return ordinary_prefill && rows == 2048 &&
            lie_qwen_routed_q2_down_diagnostic_eligible(r);
 }
+bool lie_qwen_routed_iq2_halfwave_eligible(const lie_qwen_routed_request *r) {
+    lie_qwen_routed_plan p;
+    return r && r->operation == LIE_QWEN_ROUTED_IQ2_PAIR &&
+           r->tile_rows == 128 && lie_qwen_routed_plan_make(r, &p) &&
+           p.fixed_iq2_bounds;
+}
 bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *r,
                                     const lie_qwen_routed_bindings *b) {
     if (!r || !b || !b->weights || !b->input || !b->tiles || !b->bounds || !b->rows_in ||

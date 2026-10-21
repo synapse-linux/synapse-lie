@@ -53,6 +53,8 @@ bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *
  * Caller carries session semantics; shape alone cannot identify this regime. */
 bool lie_qwen_routed_live_act_eligible(const lie_qwen_routed_request *,
                                       uint32_t rows, bool ordinary_prefill);
+/* Isolated original IQ2 fixed-bounds BN128 fragment-delivery qualifier only. */
+bool lie_qwen_routed_iq2_halfwave_eligible(const lie_qwen_routed_request *);
 /* Retained compatibility entry for the isolated paired-code qualifier. */
 bool lie_qwen_routed_pair_load_eligible(const lie_qwen_routed_request *);
 bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *,

@@ -188,6 +188,15 @@ are unchanged.
     sample; no stable envelope benefit or normal promotion established.
     SelectedR165 unchanged; this closes this experiment,not wider P04 policy.
     [Model record](validation/qwen-q2-live-act-model-2026-10-21.json).
+  - [x] R177 distinct IQ2 within-wave F16 replica delivery implemented;
+    327680unique/655360replicated source checks,262144grid/sign checks,
+    4normal/sanitizer host tests,42intact parent GPU bodies/ABI plus candidate.
+    F16FMA32->16,but instructions1686->1718; static tradeoffs retained.
+    [Build record](validation/qwen-iq2-halfwave-build-2026-10-21.json).
+  - [ ] R177 independent archive/FP64 reviewer with deliberate bad protocols,
+    then fresh bounded GPU full-output/graph/refusal/timing/closure gate.
+    No device numerical or latency verdict yet; no model/default selection.
+    Wider P02 grouped-vector repeated-expert sharing remains separate/open.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

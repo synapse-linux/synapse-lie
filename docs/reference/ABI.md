@@ -4548,3 +4548,22 @@ normal compile/default remains unchanged because matched PP means are mixed
 (negative2K/4K/8K,positive6K); no per-checkpoint policy is inferred. The additive
 C17 gate and default-false private arguments remain diagnostic-only.
 [Actual-model record](../development/validation/qwen-q2-live-act-model-2026-10-21.json).
+
+
+## IQ2 half-wave qualifier contract (R177, October21)
+
+Additive C17 `lie_qwen_routed_iq2_halfwave_eligible` admits only the original
+unpacked IQ2 pair,fixed640x2560,BN128 and nonempty original grid. Request,plan,
+enum,state,wire/cache and metrics layouts remain unchanged. The opt-in standalone
+gfx1151 HIP entry `lie_hip_qwen_routed_iq2_halfwave` requires
+`LIE_QWEN_IQ2_HALFWAVE_DIAGNOSTIC=1`,borrows original gate/up/input/maps/output/
+stream and retains the original IQ2 deferred last-error query by its caller.
+No allocation,wait,new stream or normal model selector exists.
+
+Private template flag kHalfWaveDecode defaults false. Only duplicate within-wave
+F16 reconstruction is split; permlanex16 exchanges original rounded bits.
+Compact LDS layout,scale/codebook/half arithmetic,K16 WMMA/barriers and paired
+F32 SwiGLU remain. CPU/source/static/linked-image checks pass; built GPU fixture
+is not numerical/launch/latency evidence until it actually executes and passes
+independent complete-output review. The selected R165 product is unchanged.
+[Build record](../development/validation/qwen-iq2-halfwave-build-2026-10-21.json).

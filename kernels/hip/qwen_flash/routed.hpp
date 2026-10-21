@@ -986,7 +986,7 @@ __launch_bounds__(256) __global__ void RoutedF16GEMMKernel(
 // SPDX-License-Identifier: MIT
 // Official-Gufo-derived fixed geometry; original arithmetic unchanged.
 template<WeightType kType, int BM, int BN, int BK, bool kPair = false,
-         bool kPacked = false, bool kScaled = false>
+         bool kPacked = false, bool kScaled = false, bool kHalfWaveDecode = false>
 __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
     const void* __restrict__ w,
     const std::conditional_t<kType == WeightType::kQ2_K && !kScaled, float,
@@ -1000,6 +1000,7 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
     const void* __restrict__ w_up) {
   static_assert(kType == WeightType::kIQ2_XXS && kPair && !kPacked && !kScaled);
   static_assert(BM == 128 && (BN == 64 || BN == 128) && BK == 2);
+  static_assert(!kHalfWaveDecode || BN == 128);
   // Only the guarded 640x2560 launcher may enter this private body.
   constexpr std::size_t m = 640, k = 2560;
   static_assert(BM == 128 || BM == 256, "eight waves, 16-row tiles");
@@ -1410,6 +1411,30 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
 #pragma unroll
       for (int u = 0; u < kWaveRowTiles; ++u) {
         const int row = (wave_id * 16) + (u * 128) + sub_lane;
+        if constexpr (kHalfWaveDecode) {
+          // Paired half-waves address the same weight row. Reconstruct each
+          // K16 operand only once, then exchange its already-rounded bits.
+          // Compact LDS bytes,scale boundary and WMMA K order stay original.
+          const __half2 sb = __builtin_bit_cast(__half2, s_scale[kb * BM + row]);
+          const __half2 scale2 = __low2half2(sb), bias2 = __high2half2(sb);
+          const uint4 raw_half = s_codes[swizzle(row, 2 * kb + half_id)];
+          const std::uint32_t words[4] = {raw_half.x, raw_half.y, raw_half.z, raw_half.w};
+          __half2 h[8];
+#pragma unroll
+          for (int i = 0; i < 4; ++i)
+            Iq2HalfBytesToHalves(words[i], scale2, bias2, h[2 * i], h[2 * i + 1]);
+          std::uint32_t lo[8], hi[8];
+#pragma unroll
+          for (int i = 0; i < 8; ++i) {
+            const auto own = __builtin_bit_cast(std::uint32_t, h[i]);
+            const auto peer = __builtin_amdgcn_permlanex16(
+                own, own, 0x76543210U, 0xFEDCBA98U, false, false);
+            lo[i] = half_id == 0 ? own : peer;
+            hi[i] = half_id == 0 ? peer : own;
+          }
+          __builtin_memcpy(&a_lo[u], lo, 32);
+          __builtin_memcpy(&a_hi[u], hi, 32);
+        } else {
         const __half2 sb =
             kQ2 ? __float2half2_rn(0.0F)
                 : __builtin_bit_cast(__half2, s_scale[(kb * BM) + row]);
@@ -1513,6 +1538,7 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
         }
         __builtin_memcpy(&a_lo[u], &h[0], 32);
         __builtin_memcpy(&a_hi[u], &h[8], 32);
+        }
       }
 #pragma unroll
       for (int j = 0; j < kTokTiles; ++j) {
