@@ -3,6 +3,7 @@
 #define LIE_QWEN_NGRAM_H
 #include "lie/qwen_mlx.h"
 #include "lie/weight_decode.h"
+#include "lie/row_reader.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -55,6 +56,13 @@ bool lie_qwen_ngram_plan(const lie_qwen_ngram_options *,const int32_t *history,
  * The reader still enforces its total owned-memory limit. No allocation here. */
 size_t lie_qwen_ngram_cache_budget(lie_weight_encoding encoding,uint32_t elements,
     size_t requested_bytes,bool expanded_candidate);
+/* Cold-open reader policy for the qualified gfx1151 BF16/160 table route.
+ * Preserve explicit BUFFERED/DIRECT_REQUIRED choices and unknown targets or
+ * geometry. No allocation, model forward, cache budget or numeric change.
+ * Bench/server share this policy through the same model table owner. */
+lie_row_io lie_qwen_ngram_reader_io(lie_weight_encoding encoding,uint32_t elements,
+    lie_row_io requested,const char *architecture);
+
 #ifdef __cplusplus
 }
 #endif

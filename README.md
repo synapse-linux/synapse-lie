@@ -565,6 +565,10 @@ and the frozen `.156` deployment are not changed by these numerical checks.
   cache selection never rewrites the prepared prompt. See the shared
   [cache policy](docs/reference/CACHE-DS4-POLICY.md) for historical qualification
   and the current canonical-token invariant.
+- The shared HIP model owner selects buffered table I/O automatically for
+  qualified gfx1151 BF16/160 rows, preserving other formats and explicit I/O
+  requests. [Original-Qwen qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-IO-PRODUCT.md)
+  records C1 PP2048/TG128 gains through8K and MTP cold/hot compatibility.
 - Fresh Spark builds select the qualified DS4 GDN decode and small-row HC
   writeback paths; prefill retains its separately selected implementation.
   Explicit CMake diagnostic overrides are preserved. See SP16/SP17 in

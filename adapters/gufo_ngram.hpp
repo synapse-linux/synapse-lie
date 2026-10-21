@@ -101,6 +101,11 @@ bool NgramTable::LieOpen(int fd,std::uint64_t offset,std::uint64_t rows,
     o.rows = rows;
     o.elements = dim;
     o.encoding = type == core::GgmlType::kBF16 ? LIE_WEIGHT_ENCODING_BF16 : LIE_WEIGHT_ENCODING_IQ4_NL;
+    // Model-owned C17 policy; the device gate verifies this target before use.
+    // No change to generic readers, encoded values, pool size or KV retention.
+#ifdef LIE_HIP_ARCHITECTURE
+    o.io = lie_qwen_ngram_reader_io(o.encoding, dim, o.io, LIE_HIP_ARCHITECTURE);
+#endif
     // Private cold-load comparison only; not a per-request switch or KV policy.
     const char* cache_candidate = std::getenv("LIE_QWEN_PLE_CACHE64K");
     o.cache_bytes = lie_qwen_ngram_cache_budget(o.encoding, dim, o.cache_bytes,

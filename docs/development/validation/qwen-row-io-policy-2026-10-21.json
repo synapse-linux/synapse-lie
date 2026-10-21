@@ -234,5 +234,281 @@
     "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/lie-q2-row-io-policy-20261021-r134/strong-closure.json": "c95b7dfa9f3d9a5056f5e4b53351b20228a4679befc69a3283dd0acd55e93c3b",
     "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/lie-q2-row-io-policy-20261021-r134/release.json": "03714d31a27d41c402fda3e8efe33b46b89594220922087080c7f8e0cf35f929",
     "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/lie-q2-row-io-policy-20261021-r134/independent-review.json": "1885f09ee1a94fbc6bc1c52845f02ff92a4f0d3896a6a540176c3ebdc9ca6203"
+  },
+  "R135_confirmation": {
+    "plan_sha256": "035e87ac48505cc9c382968cf97fa426f86e01d8d3b28c37c158c8f8602cd994",
+    "verification": {
+      "passed": true,
+      "artifact_hashes_verified": 77,
+      "strong_sha256": "187d20520b44a8385f6512bfc59bf912769c36f9eab96a0a1e7b7ac5db3cff7c",
+      "release_sha256": "7996d2456867904797fdd49559f169fb60dd5c944906175c846ef31103bc9373",
+      "external_passed": true,
+      "actual_launch_exit": 0,
+      "quality_assessed": false
+    },
+    "checker_negative_controls": 18,
+    "points": [
+      {
+        "contract": "historical",
+        "context": 2048,
+        "direct_PP": 1636.8069200494583,
+        "buffered_PP": 1659.7415080080448,
+        "PP_delta_pct": 1.4011785799325382,
+        "adjacent_PP_pair_delta_pct": [
+          1.361214437049174,
+          1.4409681073159764
+        ],
+        "direct_PP_samples": [
+          1641.0452336329977,
+          1632.590442582937
+        ],
+        "buffered_PP_samples": [
+          1663.3833782717172,
+          1656.1155501836458
+        ],
+        "direct_AR": 28.078187361556445,
+        "buffered_AR": 28.084424413139505,
+        "AR_delta_pct": 0.022213156080019836
+      },
+      {
+        "contract": "historical",
+        "context": 4096,
+        "direct_PP": 1543.2608658634258,
+        "buffered_PP": 1564.3787685103011,
+        "PP_delta_pct": 1.36839487827356,
+        "adjacent_PP_pair_delta_pct": [
+          1.1410190867475523,
+          1.5951095120186665
+        ],
+        "direct_PP_samples": [
+          1548.9856110733108,
+          1537.5782798989408
+        ],
+        "buffered_PP_samples": [
+          1566.6598325466305,
+          1562.1043372963418
+        ],
+        "direct_AR": 28.079212545343687,
+        "buffered_AR": 28.091150490794305,
+        "AR_delta_pct": 0.04251524301595033
+      },
+      {
+        "contract": "historical",
+        "context": 6144,
+        "direct_PP": 1516.1315235538832,
+        "buffered_PP": 1538.7449706152568,
+        "PP_delta_pct": 1.4915227808446785,
+        "adjacent_PP_pair_delta_pct": [
+          1.2399515528430216,
+          1.7421567809383198
+        ],
+        "direct_PP_samples": [
+          1522.7407365591519,
+          1509.5794350760143
+        ],
+        "buffered_PP_samples": [
+          1541.6219839678902,
+          1535.8786755678416
+        ],
+        "direct_AR": 28.08487308414148,
+        "buffered_AR": 28.087187956132265,
+        "AR_delta_pct": 0.008242415708448192
+      },
+      {
+        "contract": "historical",
+        "context": 8192,
+        "direct_PP": 1499.1144815668165,
+        "buffered_PP": 1518.0740446619386,
+        "PP_delta_pct": 1.2647174934436123,
+        "adjacent_PP_pair_delta_pct": [
+          1.2265598342013018,
+          1.3028080132257092
+        ],
+        "direct_PP_samples": [
+          1501.001266787902,
+          1497.2324338356136
+        ],
+        "buffered_PP_samples": [
+          1519.411945437175,
+          1516.7384979602384
+        ],
+        "direct_AR": 28.07467931286853,
+        "buffered_AR": 28.088129737625597,
+        "AR_delta_pct": 0.047909451100669465
+      },
+      {
+        "contract": "auto",
+        "context": 2048,
+        "direct_PP": 1631.3483200484327,
+        "buffered_PP": 1661.1519106652618,
+        "PP_delta_pct": 1.8269299235827319,
+        "adjacent_PP_pair_delta_pct": [
+          2.04323251336036,
+          1.6113347637571218
+        ],
+        "direct_PP_samples": [
+          1630.56111526737,
+          1632.1362852924817
+        ],
+        "buffered_PP_samples": [
+          1663.8772701247244,
+          1658.4354646492936
+        ],
+        "direct_AR": 28.011136703619893,
+        "buffered_AR": 28.060734149214692,
+        "AR_delta_pct": 0.1770633092101237
+      },
+      {
+        "contract": "auto",
+        "context": 4096,
+        "direct_PP": 1538.4353104046202,
+        "buffered_PP": 1564.4591750226502,
+        "PP_delta_pct": 1.6915800386293478,
+        "adjacent_PP_pair_delta_pct": [
+          1.6220139658162713,
+          1.7610543096448383
+        ],
+        "direct_PP_samples": [
+          1540.50558060257,
+          1536.370597169967
+        ],
+        "buffered_PP_samples": [
+          1565.4927962641227,
+          1563.426917783545
+        ],
+        "direct_AR": 28.064513127657058,
+        "buffered_AR": 28.06632538194071,
+        "AR_delta_pct": 0.0064574584829335535
+      },
+      {
+        "contract": "auto",
+        "context": 6144,
+        "direct_PP": 1513.141410762056,
+        "buffered_PP": 1534.0913964320382,
+        "PP_delta_pct": 1.3845358749009051,
+        "adjacent_PP_pair_delta_pct": [
+          1.4589400613028047,
+          1.310428262904817
+        ],
+        "direct_PP_samples": [
+          1515.0572914735046,
+          1511.2303694228096
+        ],
+        "buffered_PP_samples": [
+          1537.1610692505008,
+          1531.033959301327
+        ],
+        "direct_AR": 28.07620909597304,
+        "buffered_AR": 28.065545294487908,
+        "AR_delta_pct": -0.037981628676009294
+      },
+      {
+        "contract": "auto",
+        "context": 8192,
+        "direct_PP": 1495.9908548092183,
+        "buffered_PP": 1519.0423924122556,
+        "PP_delta_pct": 1.5408876016141937,
+        "adjacent_PP_pair_delta_pct": [
+          1.4464119330487746,
+          1.6354178934705699
+        ],
+        "direct_PP_samples": [
+          1496.9514273535287,
+          1495.031514245976
+        ],
+        "buffered_PP_samples": [
+          1518.603511430714,
+          1519.4815271429786
+        ],
+        "direct_AR": 28.07855559435003,
+        "buffered_AR": 28.058647297225942,
+        "AR_delta_pct": -0.07090214116317606
+      }
+    ],
+    "source_level_I_O_analysis": {
+      "source_sha256": {
+        "src/row_reader.c": "293060e6d5e74625c01a54fc114bf8152fc07fc1a740d982c85a629e32e77eec",
+        "include/lie/row_reader.h": "a6043af9565ec49d9e4a4ac6e69cd0c8a8156b0e2090e87a25254714f37e78b1",
+        "adapters/gufo_ngram.hpp": "d123961b4a0197fc87f1c63f0d584b121244cb5c410705f4e50ee8118fb4edc9",
+        "src/models/qwen_gguf_config.c": "4d8ad50ce2114f5aab688c93f68766fe240e5aac53b3200442f66645b9360c80",
+        "src/models/qwen_ngram.c": "3f67f745f605ab334fa2b08e20f953c2a963bc4d8b6d16d352f065cd7b5226b1"
+      },
+      "encoded_row_bytes": 320,
+      "requested_bytes_buffered_per_miss": 320,
+      "direct_requested_bytes_for_64_consecutive_aligned_rows": [
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        8192,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        8192,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        8192,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        8192,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096,
+        4096
+      ],
+      "mean_direct_requested_bytes": 4352.0,
+      "scope": "Source-level requested pread spans assuming page-aligned table start; not physical disk traffic, not actual filesystem/cache accounting or measured bandwidth. Direct reads span aligned4096-byte boundaries; buffered reads request320encoded bytes. No model or GPU access.",
+      "underlying_filesystem_latency_measured": false
+    },
+    "same_binary_as_R134": true,
+    "original_R134_tail_preserved": true,
+    "all16_PP_pairs_improve": true,
+    "excluded_samples": 0,
+    "MTP_and_long_context_qualified": false
   }
 }

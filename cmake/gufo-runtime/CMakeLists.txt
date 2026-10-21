@@ -152,6 +152,12 @@ add_subdirectory("${GUFO_SOURCE}/src/models/qwen38_flash_next" src/models/qwen38
 target_include_directories(gufo_qwen38_flash_next_mmq PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/kernels/hip")
 target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/adapters")
 target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/kernels/hip")
+# Host table I/O is selected by the shared C17 policy for this verified target.
+# Keep this definition on the owning TU, rather than an unused adapter target.
+set_source_files_properties("${GUFO_SOURCE}/src/models/qwen38_flash_next/ngram.cpp"
+  TARGET_DIRECTORY gufo_qwen38_flash_next PROPERTIES
+  COMPILE_DEFINITIONS "LIE_HIP_ARCHITECTURE=\"${LIE_HIP_ARCHITECTURE}\"")
+
 # Owned numerical ports inherit the exact original target's HIP dialect, wave
 # size and arithmetic flags. They do not create a different precision profile.
 foreach(file IN LISTS LIE_QWEN_NUMERICAL_SOURCES)

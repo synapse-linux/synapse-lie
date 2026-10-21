@@ -1,7 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Phase-selection recovery audit](PHASE-SELECTION-AUDIT.md) separates one demonstrated PP/AR recovery from two still-unqualified selective candidates.
+
 [Current-source readiness attribution](CURRENT-READINESS.md) localizes one6K tail to row preparation and corrects the selected-archive compiler audit.
 [Row I/O policy comparison](ROW-IO-POLICY.md) retains measured2K/4K/6K PP benefits on the unchanged historical reference;8K/default-cache confirmation remains open. The frozen reviewer geometry error and corrected offline review are both preserved.
+[Automatic C17 I/O product](ROW-IO-PRODUCT.md) qualifies the shared default and MTP cold/hot compatibility.
+[Independent I/O confirmation](ROW-IO-CONFIRM.md) verifies positive2..8K PP pairs separately with historical and default-AUTO RAM cache contracts.
 
 [SSM sixteen-wave qualification](SSM-WAVE16.md): exact outputs and corrected
 host dispatch, but component latency regresses24.806%; excluded from production.

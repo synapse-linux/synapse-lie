@@ -8499,3 +8499,68 @@ build/install/tuning/model hash/conversion/mutation/foreign cleanup occurs.
 No owned GPU job, handle, waiter, reservation or future grant remains. Any
 follow-up needs a fresh plan and live admission, retaining R134 failed
 frozen review separately from its corrected offline qualification.
+
+
+### 2026-10-21 — R135 bounded row-I/O confirmation frozen
+
+Plan `035e87ac48505cc9c382968cf97fa426f86e01d8d3b28c37c158c8f8602cd994`
+(`evidence/q2-ar-prefill-recovery-20261019/r135-row-io-confirm/window-plan.json`)
+binds the unchanged R134 binary951c82a69, one corrected reviewer with18negative
+controls, and eight fresh-process original-Qwen C1 AR walks/32jobs. Historical
+RAM0 checkpoint ABBA and default-AUTO RAM cache BAAB remain separate contracts;
+within each only C17 row I/O DIRECT_AUTO/BUFFERED differs. PP2048/chunk2048,
+TG128, physical2/4/6/8K, liveOFF/SSD0, same inputs/all output witnesses.
+No excluded/warmup samples, profiling or GPU numerical changes.
+
+Predecessor R134 frozen reviewer/runner1 is preserved; the hash-verified
+corrected offline review passes, and external retirement passed. Latest strong
+c95b7dfa9f3d9a5056f5e4b53351b20228a4679befc69a3283dd0acd55e93c3b and release
+03714d31a27d41c402fda3e8efe33b46b89594220922087080c7f8e0cf35f929 match
+the fresh read-only registry/model/KFD check. Standing original-FD/GLM-off
+waivers apply: no held/released-five-FD claim. Fresh boot/registry/KFD/model/
+memory/100C live admission, bounded3900s keeper, strong owned closure, release
+and external two-scan verification remain mandatory. No remote build/install/
+tuning/model hash/conversion/mutation/foreign cleanup or future grant.
+A frozen plan alone is not admission.
+
+
+### 2026-10-21 — R135 retired; R136 integrated I/O qualification frozen
+
+R135 plan035e87ac completes32original-model jobs and frozen review0;77hashes
+verify. Strong187d20520b44a8385f6512bfc59bf912769c36f9eab96a0a1e7b7ac5db3cff7c;
+release7996d2456867904797fdd49559f169fb60dd5c944906175c846ef31103bc9373.
+External two owned PID/group scans, KFD, modelstat and registry tail pass.
+No R135 job/handle/lease/waiter/reservation remains.
+
+R136 plan8ceb591b400ccfd497881c4c19da984d8673cef72d390f51614bf4d2bb530898
+qualifies the integrated C17 automatic gfx1151 BF16/160 row-I/O policy shared
+by bench/server. Two rebuilt host objects only; complete HIP fatbin identical.
+Seven commands/24jobs: one historical RAM0 AR corpus walk; default-AUTO RAM
+control/product/product/control ABBA2/4/6/8K; MTP8K cold/hot functional pair
+per arm. PP2048/chunk2048/TG128, liveOFF/SSD0, no warmups/exclusions. Startup
+observer delegates unmodified options and verifies actual I/O selection.
+MTP optimization stays paused; no new MTP performance promotion.12focused
+normal+ASan/UBSan contracts and15negative reviewer controls pass.
+
+Standing original-FD/GLM-off waivers apply; no held/released-five-FD claim.
+Fresh boot/registry/KFD/modelstat/memory/100C admission and bounded3900s
+keeper, strong owned retirement/release/external checks remain mandatory.
+No remote build/install/tuning/model hash/conversion/mutation/foreign cleanup
+or future grant. A frozen plan is not admission.
+
+
+### 2026-10-21 — R136 integrated I/O qualification strongly retired
+
+All seven commands/24original-model jobs and frozen reviewer exit0. All71
+collected hashes verify and CPU replay exactly matches the frozen review.
+Strong `58120554d3560d7b9364057bf7f6b2122dcab1ba8ca949456a22efd65d8334fc`;
+release `686a66d401672d1fd9a41b94eba11e1b8894aa7dee0eba27ea37c2d3ee1d9942`.
+External two-scan verification passes: all owned PID/start/groups absent,
+emptyKFD, unchanged model metadata and exact release registry tail.
+The integrated C17 table policy is promoted for gfx1151 BF16/160. Current
+MTP checks are functional cold/hot only; no new MTP performance claim.
+
+Standing original-FD/GLM-off waivers apply; no held/released-five-FD claim.
+No remote build/install/tuning/model hash/conversion/mutation/foreign cleanup.
+No owned GPU job, live handle, FD/lease/waiter/reservation/future grant remains.
+Any next window requires its own frozen plan and fresh live admission.

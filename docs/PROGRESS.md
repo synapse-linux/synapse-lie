@@ -23665,3 +23665,44 @@ empty local CTest selection is explicitly retained as a failure. External
 owned scans, KFD, model metadata and registry release pass; no owned GPU
 work remains. The overall2300PP/37AR goal stays open and MTP optimization
 remains paused. [Detailed I/O comparison](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-IO-POLICY.md).
+
+
+## 2026-10-21 — automatic C17 table I/O qualified and promoted
+
+R135 completes32original-Qwen C1 PP2048/chunk2048/TG128 corpus-walk jobs with
+identical input/output IDs, frozen review0, identical CPU replay,77verified
+hashes and external retirement. Historical and default-AUTO RAM protocols stay
+separate; every one of16paired PP comparisons improves.8K gains are+1.265%
+(historical) and+1.541%(AUTO), retaining R134's earlier buffered tail unchanged.
+
+R136 integrates the cold-open policy into the C17 shared bench/server model
+owner: only gfx1151 BF16/160 DIRECT_AUTO selects BUFFERED. Explicit requests,
+other targets/shapes/formats and generic reader defaults retain prior behavior.
+No CLI switch, encoded-byte/arithmetic change, pool/budget change or extra
+synchronization is introduced. Only two host archive members change; all other
+members,79retained link inputs and the complete HIP fatbin remain unchanged.
+The owning TU calls the policy; fresh CMake output carries its target define.
+Twelve focused normal+ASan/UBSan checks and15negative reviewer controls pass.
+An initial Make rules-regeneration/target-discovery failure remains preserved;
+explicit configure plus build/tests passes both complete six-test selections.
+
+Seven bounded commands/24jobs, frozen review0, identical offline replay and
+71hashes pass. AUTO RAM ABBA PP changes+1.798/+1.682/+2.994/+2.619% at2/4/6/8K;
+6/8K aggregate deltas include slow controls and all samples remain. AR~28.06t/s
+has unchanged numerical dispatch, guard-0.030..+0.012%. Both MTP arms pass
+cold/hot8K, same128output IDs, hot8192-token restore/0new-token PP(null).
+MTP optimization remains paused; this is functional compatibility. Promote the
+C17 policy for its specified table/device envelope.256K/concurrency/new task
+quality and remaining2300PP/37AR target are open, as is the underlying
+filesystem/scheduler contribution to all readiness tails.
+
+Strong58120554d3560d7b9364057bf7f6b2122dcab1ba8ca949456a22efd65d8334fc;
+release686a66d401672d1fd9a41b94eba11e1b8894aa7dee0eba27ea37c2d3ee1d9942.
+External two scans pass: owned PID/start/groups absent,KFD empty, modelstat and
+registry release match. No owned job/FD/lease/waiter/reservation/future grant.
+Standing original-FD/GLM-off waivers apply; no held-five-FD claim or remote
+build/install/tuning/model hash/mutation/foreign cleanup.
+
+[Product evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-IO-PRODUCT.md),
+[validation](development/validation/qwen-row-io-product-2026-10-21.json),
+[phase-selection audit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PHASE-SELECTION-AUDIT.md).

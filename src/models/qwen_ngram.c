@@ -10,6 +10,17 @@
 #include <string.h>
 struct lie_qwen_ngram { lie_qwen_ngram_info info; };
 /* First-party resource policy; independent of the indexing algorithm above. */
+lie_row_io lie_qwen_ngram_reader_io(lie_weight_encoding encoding,uint32_t elements,
+    lie_row_io requested,const char *architecture) {
+    /* Qualified encoded rows are smaller than the aligned direct-read span.
+     * Do not transfer this measured choice to other formats/devices by guess. */
+    if (requested == LIE_ROW_DIRECT_AUTO && encoding == LIE_WEIGHT_ENCODING_BF16 &&
+        elements == 160 && architecture && !strncmp(architecture, "gfx1151", 7) &&
+        (architecture[7] == '\0' || architecture[7] == ':'))
+        return LIE_ROW_BUFFERED;
+    return requested;
+}
+
 size_t lie_qwen_ngram_cache_budget(lie_weight_encoding encoding,uint32_t elements,
     size_t requested_bytes,bool expanded_candidate) {
     const size_t default_bytes = (size_t)8 * 1024 * 1024;

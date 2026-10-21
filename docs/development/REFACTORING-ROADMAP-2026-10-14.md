@@ -3207,7 +3207,21 @@ This updates the existing performance follow-up; it does not renumber A–F.
   incorrect row width is retained, corrected offline review passes. Buffered
   PP+1.621/+1.515/+3.302%2/4/6K with4/4positive pairs each;8K+0.015% has one tail and remains for
   confirmation, not discarded for small gain. Preserve positive results; no global default change
-  before8K/default-AUTO follow-up. [I/O-policy record](validation/qwen-row-io-policy-2026-10-21.json).
+  before8K/default-AUTO follow-up. R135 completes that follow-up:32jobs/reviewer0,77hashes and
+  external retirement pass; all16paired PP comparisons positive. Historical8K1499.114->1518.074PP
+  (+1.265%); default-AUTO8K1495.991->1519.042PP(+1.541%). Earlier R134 tail remains preserved.
+  R136 prepares the automatic C17 gfx1151 BF16/160 cold-open policy in the shared model owner,
+  preserving explicit I/O requests and unknown targets/formats.12normal+ASan/UBSan CPU checks pass;
+  same complete HIP fatbin and actual owning-TU call verified. R136 completes24original-model jobs,
+  frozen review0, identical offline replay,71hashes and external retirement. AUTO-RAM PP
+  1629.299->1658.602(+1.798%),1538.732->1564.611(+1.682%),1491.555->1536.217(+2.994%),
+  1480.798->1519.575(+2.619%) at2/4/6/8K;6/8K slow controls retained. OrdinaryAR~28.06,
+  guard deltas-0.030..+0.012%, no separate decode gain. MTP8K cold/hot preserves all128output IDs
+  and full8192-token prefix reuse; no new MTP performance promotion. Promote automatic cold-open
+  C17 policy for gfx1151 BF16/160, retain generic/other-format/target fallbacks and explicit I/O.
+  [Product qualification](validation/qwen-row-io-product-2026-10-21.json).
+  Underlying filesystem/scheduler cause and long-context qualification remain open.
+  [I/O-policy record](validation/qwen-row-io-policy-2026-10-21.json).
   [Automatic-cache delivery](validation/cache-ram-auto-2026-10-21.json).
 - [x] R75 proves retained R59 planar vocabulary in the current model: one cold pack, one final-prefill-logit consumer and128AR consumers; exact outputs,31hashes and external closure pass.
 - [x] R76 completes48unprofiled jobs/99hashes and closure; all16AR pairs improve (+0.317–0.387%), PP mixed. Retain AR benefit, native prefill.

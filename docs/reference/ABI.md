@@ -316,6 +316,18 @@ continuation, GPU faults, C2 numerical parity or throughput gains.
 
 ## Row preparation ABI 1
 
+The additive `lie_qwen_ngram_reader_io` C17 policy selects buffered reads at
+cold open for the qualified gfx1151 BF16/160 table geometry when the caller
+requests DIRECT_AUTO. Explicit BUFFERED/DIRECT_REQUIRED policies, other
+formats/shapes and unknown architectures are preserved. This changes no
+row-reader/ticket struct ABI, encoded values, request ordering, borrowing,
+retirement, pool size or cache budget. The transitional HIP table owner calls
+it for both bench and server; its owning translation unit receives the verified
+target explicitly. Generic reader defaults and CUDA table owners are unchanged.
+Performance and model qualification are recorded separately in the Qwen row-I/O
+validation record; source integration is not other-device/long-context evidence.
+
+
 `lie/row_reader.h` is a model-neutral C17 component shared by the core and the
 transitional provider. It owns a reopened regular-file descriptor, encoded-row
 cache, resident I/O pool and at most eight outstanding tickets. The file's

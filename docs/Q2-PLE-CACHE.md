@@ -194,3 +194,23 @@ are retired, KFD is empty and four original leases are free; independent
 observer retirement passes at 18:26:08. The next window returns to core.
 `config/q2-ple-cache-window-release.json` and `docs/COORDINATION.md` record
 the handover. No Q2 remote job or automatic retry remains.
+
+
+## Current C17 I/O selection — October21, R134–R136
+
+The encoded-row capacity experiment above remains distinct from I/O mode and
+from KV RAM retention. R134/R135 compare DIRECT_AUTO and BUFFERED with identical
+numerical modules,32readers and budgets. R135 confirms positive paired PP at
+2/4/6/8K separately on the retained RAM0 checkpoint contract and automatic RAM
+cache restore; all16paired comparisons improve. Its default-AUTO8K result is
+1495.991->1519.042PP(+1.541%). All original samples, including R134's8K tail,
+remain retained. This does not establish cold-storage or256K performance.
+
+R136 moves automatic selection into `lie_qwen_ngram_reader_io`, a C17 cold-open
+policy used by the shared HIP model table owner. BF16/160 on verifiedgfx1151
+selects buffered only for DIRECT_AUTO; explicit I/O requests and unqualified
+shapes/formats/devices preserve the prior path. No public tuning flag is added.
+Generic reader defaults, lossless decoding, ownership/tickets, encoded-cache
+capacity and KV policy are unchanged. The [confirmation report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-IO-CONFIRM.md)
+and [validation record](development/validation/qwen-row-io-policy-2026-10-21.json)
+distinguish diagnostic results from integrated-product and MTP functional checks.
