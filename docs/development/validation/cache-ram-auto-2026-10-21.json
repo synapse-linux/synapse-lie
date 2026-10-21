@@ -1403,8 +1403,11 @@
     "total_recorded_C17_compile_units": 77,
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r130-auto-cache-product/corrected-build/build-commands.json",
     "scope": "This retained product build only, not a general claim about C17 or all release builds",
-    "hypothesis": "Audit hot host readiness/compiler configuration before additional numerical geometry variants; an optimized host-only comparison requires unchanged numerical archives, CPU/lifetime gates and a fresh same-reference bounded plan",
-    "causality_or_speedup_claim": false
+    "hypothesis": "77 core/client units have no -O flag, but O0 PLE cannot explain the current readiness tail. Test the selected reader I/O policy as one controlled intervention before arbitrary compiler or numerical geometry changes.",
+    "causality_or_speedup_claim": false,
+    "current_diagnostic_receipt": "docs/development/validation/qwen-current-readiness-2026-10-21.json",
+    "current_R133_finding": "6K shortest/longest manual delta148.437ms closes;141.167ms is late row readiness,1.893ms is additional actual copy. No underlying syscall/scheduler cause established.",
+    "selected_PLE_implementation": "Link map and five identical retained archive members prove the reached C17 row/weight-decode/ngram/preparation path is -O2 in libgufo_core.a. Unoptimized sibling archives are not selected."
   },
   "automatic_ram_implementation_item_closed": true
 }

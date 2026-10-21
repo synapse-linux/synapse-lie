@@ -1,0 +1,106 @@
+{
+  "scope": "Current Qwen C1 prefill readiness localization, not completion of overall performance goal",
+  "source_commit": "64ab0d7564d3f4726f050e89f9fb6d7bc7ea896e",
+  "production_source_changed": false,
+  "GPU_numerical_module_changed": false,
+  "parent_binary_sha256": "8ed7cc1192ec393e3cf305641ddcfbb4b2e118f490a83002854240850dcdc574",
+  "diagnostic_binary_sha256": "4d5eb4a5c8d1467c83e3f662e2316fd1cb0264e91265413cc37571bb75e2fb64",
+  "hip_fatbin_sha256": "13309161e5775bbec634fce58971eb4c0cd3d4ebc5418db6f40ccf9e7b2e5911",
+  "measurement": {
+    "physical_frontiers": [
+      2048,
+      4096,
+      6144,
+      8192
+    ],
+    "chunk": 2048,
+    "new_PP_tokens": 2048,
+    "TG": 128,
+    "users": 1,
+    "MTP": false,
+    "RAM_modes": [
+      "explicit1024MiB",
+      "auto",
+      "auto",
+      "explicit1024MiB"
+    ],
+    "live_session": false,
+    "SSD": false,
+    "throughput_assessed": false,
+    "quality_assessed": false,
+    "model_jobs": 16,
+    "all_output_IDs_equal_to_retained_witness": true,
+    "discarded_samples": 0
+  },
+  "six_K_equal_mode_comparison": {
+    "context": 6144,
+    "shortest_case": "manual-a",
+    "longest_case": "manual-b",
+    "shortest_ms": 1346.817,
+    "longest_ms": 1495.254,
+    "delta_ms": 148.4369999999999,
+    "parts_delta_ms": {
+      "submit": 0.12487000000000004,
+      "bind_to_executor": -0.0062400000000000025,
+      "before_row_copy": 0.14591300000000018,
+      "row_copy_finish": 143.111645,
+      "after_row_copy": 5.061081999999942,
+      "outside_wrappers": -0.0002699999999999994
+    },
+    "readiness_delta_ms": 141.16660299999998,
+    "memcpy_delta_ms": 1.892984,
+    "arithmetic_closure_ms": 5.684341886080802e-14
+  },
+  "selected_implementation_audit": {
+    "actual_C17_PLE_archive": "libgufo_core.a",
+    "actual_C17_PLE_optimization": "-O2",
+    "matching_retained_archive_members": 5,
+    "standalone_O0_sibling_archives_not_selected": true,
+    "unoptimized_current_core_client_C17_units": 77,
+    "O0_PLE_causality_claim_rejected": true
+  },
+  "CPU": {
+    "wrapper_fixture_normal": true,
+    "wrapper_fixture_asan_ubsan_leak_check": true,
+    "negative_review_controls_rejected": 15,
+    "independent_collected_data_replay_byte_identical": true
+  },
+  "GPU_and_release": {
+    "passed": true,
+    "artifact_hashes_verified": 45,
+    "strong_sha256": "c7814870a8ee9cb5bacafae24f1f65ead6d8666980cdd11f699cfd4d8d72126a",
+    "release_sha256": "8a7ccc8871c8d17fb627f80fc054f2dd6f72db00a07cf94b34b178b596abe15e",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "retained_failures": [
+    {
+      "scope": "CPU sanitizer harness only",
+      "failure": "LeakSanitizer rejects ptrace sandbox; same fixture passes with leak detection outside tracing sandbox",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/relink-9.log"
+    }
+  ],
+  "evidence": {
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/window-plan.json": "3b73d1510e4f9eb792912b61affb1d9d39ae9151a0898b27d1884b92b0ed6e98",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/build-receipt.json": "7f29731e6c184da52502cd1db3a8e412df1293cac2b15a5b5d05a6f4c9af88d9",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/reviewer-fixture.json": "f8eb1d9919431454fe75763ba85bc5633e452c12c3c61d96847ba1f92322fdad",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/cpu-replay-verification.json": "0059fc2634cb094dc1b2b6aeb05f54b8a5df838fd635992949d9bb5097ef17f5",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/attribution.json": "79ef849a5574653f6045061a891a42de131a457fe58e78b1b39ea049b661f2d1",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/phase-costs.csv": "ac81caf10acea2a9c8760c302498e9a3b42b9be3d0b62b8f71d114338d7c0616",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/host-compiler-audit.json": "2173db0f46c5b5e391e36237c87a455c271fadec4dd4755ebd389775a8917ce6",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/verification.json": "ba8a7873828e2b39d04b6276f50d09f7ced03410b21df8d99e2f9a472ea1199d",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/external-check.json": "43bc5b12b9635742433630bb3e71cf7e99bcd8f1726c35b8d4823a27d77f549f",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/current-parent.map": "1edbf2b5abbbc1d43dc013f5c2413c15b0452231e86283c9f3ff10086cba97b9",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/lie-q2-current-readiness-20261021-r133/strong-closure.json": "c7814870a8ee9cb5bacafae24f1f65ead6d8666980cdd11f699cfd4d8d72126a",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/lie-q2-current-readiness-20261021-r133/release.json": "8a7ccc8871c8d17fb627f80fc054f2dd6f72db00a07cf94b34b178b596abe15e",
+    "evidence/q2-ar-prefill-recovery-20261019/r133-current-readiness/lie-q2-current-readiness-20261021-r133/independent-review.json": "c5fac689176b89b984ee364043ac6896d1764f4034db3194fac4f34a5f04df83"
+  },
+  "limits": [
+    "After-copy duration contains host and GPU work; it is not isolated kernel time.",
+    "Readiness delay does not by itself distinguish CPU decoding, filesystem I/O, worker scheduling or cache contention.",
+    "Two samples per RAM mode cannot establish a universal performance envelope.",
+    "Historical R73 attribution is not substituted for this current-binary measurement."
+  ],
+  "next": "One-axis DIRECT_AUTO vs BUFFERED historical-reference comparison; no production/default change before measurement."
+}

@@ -1,0 +1,238 @@
+{
+  "passed": true,
+  "frozen_remote_review_passed": false,
+  "actual_remote_runner_exit": 1,
+  "model_command_exits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "corrected_offline_review_passed": true,
+  "corrected_offline_only": true,
+  "original_failure_preserved": true,
+  "checker_correction": "One equality constant: row_bytes5120->320; per-head BF16 row160elements*2bytes.2560F32 values per token are16heads*160 and belong to the combined staging output, not one encoded table row.",
+  "geometry_evidence": {
+    "adapters/gufo_ngram.hpp": "d123961b4a0197fc87f1c63f0d584b121244cb5c410705f4e50ee8118fb4edc9",
+    "src/models/qwen_gguf_catalog.c": "b8ad02974fe907cf1dcf2f7bbc15c68f64af06c04ac54563de4ecfa431c949aa",
+    "src/models/qwen_gguf_config.c": "4d8ad50ce2114f5aab688c93f68766fe240e5aac53b3200442f66645b9360c80",
+    "src/weight_decode.c": "ee8a89495a58f856c68f19e835f4b06f328581d05b438d9ab779cfb2015cee7a"
+  },
+  "numeric_witnesses": "Same original physical IDs and all128output IDs at every2/4/6/8K frontier, all32jobs",
+  "samples_excluded": 0,
+  "aggregation": "Total equal token counts / summed phase time within one fixed context; contexts never pooled.",
+  "cells": [
+    {
+      "context": 2048,
+      "direct_PP": 1633.7117491561712,
+      "buffered_PP": 1660.1882498278508,
+      "PP_delta_pct": 1.6206347714249336,
+      "direct_AR": 28.035731043771353,
+      "buffered_AR": 28.037361331724487,
+      "AR_delta_pct": 0.0058150363569486885,
+      "adjacent_PP_pair_delta_pct": [
+        1.4693568125075274,
+        1.700409069606179,
+        1.5253104676167695,
+        1.787240059847739
+      ],
+      "positive_PP_pairs": 4,
+      "direct_PP_samples": [
+        1637.787446531318,
+        1633.39334493326,
+        1634.3294449470388,
+        1629.358827340205
+      ],
+      "buffered_PP_samples": [
+        1661.8523879513189,
+        1661.1677135128489,
+        1659.258043046159,
+        1658.4793810210945
+      ],
+      "direct_AR_samples": [
+        27.901426935430273,
+        28.092268775871663,
+        28.068899953312034,
+        28.081201596301177
+      ],
+      "buffered_AR_samples": [
+        27.991472411050975,
+        28.012285078248524,
+        28.064222450806678,
+        28.08165865080291
+      ]
+    },
+    {
+      "context": 4096,
+      "direct_PP": 1539.2963639112586,
+      "buffered_PP": 1562.6171530698728,
+      "PP_delta_pct": 1.515029185111394,
+      "direct_AR": 28.052206016687443,
+      "buffered_AR": 28.051786851000138,
+      "AR_delta_pct": -0.001494234311039122,
+      "adjacent_PP_pair_delta_pct": [
+        1.4012622865698043,
+        1.3495223898078557,
+        1.6783826109288302,
+        1.6306245207206693
+      ],
+      "positive_PP_pairs": 4,
+      "direct_PP_samples": [
+        1544.3580196577366,
+        1540.7936126990621,
+        1536.336733517084,
+        1535.7291219545532
+      ],
+      "buffered_PP_samples": [
+        1565.9985261568168,
+        1561.5869674831654,
+        1562.1223420977467,
+        1560.7710975889925
+      ],
+      "direct_AR_samples": [
+        27.99571739012689,
+        28.07810722064226,
+        28.04920336295021,
+        28.085974889651208
+      ],
+      "buffered_AR_samples": [
+        28.041796765149634,
+        28.00985527545644,
+        28.061936048013195,
+        28.09369182397941
+      ]
+    },
+    {
+      "context": 6144,
+      "direct_PP": 1488.1770453043025,
+      "buffered_PP": 1537.323479669828,
+      "PP_delta_pct": 3.3024588385232034,
+      "direct_AR": 28.075356447020283,
+      "buffered_AR": 28.07009892449296,
+      "AR_delta_pct": -0.018726467595320262,
+      "adjacent_PP_pair_delta_pct": [
+        1.177561968655949,
+        1.7144491250232319,
+        8.709591154694674,
+        1.5980833405895067
+      ],
+      "positive_PP_pairs": 4,
+      "direct_PP_samples": [
+        1523.892511322021,
+        1511.8217068149056,
+        1412.3786862395798,
+        1510.2115119358962
+      ],
+      "buffered_PP_samples": [
+        1541.8372899785452,
+        1537.741120839305,
+        1535.391095367095,
+        1534.3459505158087
+      ],
+      "direct_AR_samples": [
+        28.031978302688152,
+        28.101030814130894,
+        28.073082159999053,
+        28.095439634236957
+      ],
+      "buffered_AR_samples": [
+        28.065953568292464,
+        28.04097977309184,
+        28.06970355979485,
+        28.103830138811837
+      ]
+    },
+    {
+      "context": 8192,
+      "direct_PP": 1495.7575612107669,
+      "buffered_PP": 1495.9785110049913,
+      "PP_delta_pct": 0.014771765154608651,
+      "direct_AR": 28.059795641756782,
+      "buffered_AR": 28.060618618028514,
+      "AR_delta_pct": 0.0029329375104358846,
+      "adjacent_PP_pair_delta_pct": [
+        -4.5534164337766025,
+        1.714952110186374,
+        1.7639515360326596,
+        1.4071776284147575
+      ],
+      "positive_PP_pairs": 3,
+      "direct_PP_samples": [
+        1501.1231545638684,
+        1495.5671186132238,
+        1493.1316890094236,
+        1493.2363603864535
+      ],
+      "buffered_PP_samples": [
+        1432.7707661527315,
+        1521.2153784731347,
+        1519.4698083726958,
+        1514.2488483891664
+      ],
+      "direct_AR_samples": [
+        28.032704896549173,
+        28.08223488633118,
+        28.063252978747514,
+        28.061034396644658
+      ],
+      "buffered_AR_samples": [
+        28.079871331957285,
+        28.021777956635532,
+        28.047913274705696,
+        28.093022076478686
+      ]
+    }
+  ],
+  "decision": {
+    "retain_measured_positive_PP": [
+      2048,
+      4096,
+      6144
+    ],
+    "eight_K": "Retain small positive, inconclusive:3/4 improving pairs and one buffered tail1432.771PP; focused confirmation required. Do not discard the tail or reject the smaller gain solely for magnitude.",
+    "ordinary_AR": "Ranges overlap, mean changes within +/-0.02%; no established AR gain or regression.",
+    "production_default_changed": false,
+    "next": "Confirm original-reference8K envelope and default automatic RAM mode; attribute the I/O saving separately. Keep positive2/4/6K results and all existing numerical kernels."
+  },
+  "quality_assessed": false,
+  "source_changed": false,
+  "hip_fatbin_identical": true,
+  "GPU_used_for_offline_correction": false,
+  "retirement_verification": {
+    "passed": false,
+    "artifact_hashes_verified": 77,
+    "strong_sha256": "c95b7dfa9f3d9a5056f5e4b53351b20228a4679befc69a3283dd0acd55e93c3b",
+    "release_sha256": "03714d31a27d41c402fda3e8efe33b46b89594220922087080c7f8e0cf35f929",
+    "external_passed": true,
+    "actual_launch_exit": 1,
+    "quality_assessed": false
+  },
+  "source_commit": "64ab0d7564d3f4726f050e89f9fb6d7bc7ea896e",
+  "parent_binary_sha256": "8ed7cc1192ec393e3cf305641ddcfbb4b2e118f490a83002854240850dcdc574",
+  "candidate_binary_sha256": "951c82a69c6ac12868c7df32fa3bde6507d4aef86f37953332386a006ab5de4b",
+  "hip_fatbin_sha256": "13309161e5775bbec634fce58971eb4c0cd3d4ebc5418db6f40ccf9e7b2e5911",
+  "normal_SAN_CTest_executions": 10,
+  "original_reviewer_fixture_negatives": 12,
+  "corrected_reviewer_fixture_negatives": 13,
+  "evidence": {
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/window-plan.json": "0cb80419fed42e19d7c81c684c5ee9c7f240efe5806fa484537f0422181295b6",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/build-receipt.json": "2e090676549d999019614106f48d1f79179eb1aa38c184550fc6e2b53aad0111",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/review.py": "e0981eed730df53c4216b31ee5aca8c4a330df69965330dfc89913cb9b75c0e1",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/corrected-review.py": "c6a12fad9d7d2490d0a73ed286919e2f1e46c255885818f9bb1b3b0945727715",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/reviewer-fixture.json": "6c9158db79d2a7a730cc4a7eaeeb0040b3e60de6e6b84df975df68486ca89da1",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/corrected-reviewer-fixture.json": "3e1ce0b8a492771d6f14614ad638e860572800051f82eff2a2e210cf6a44d3d6",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/functional-initial-result.json": "0829813de0b4e62621bc8d380798a01132da2dd54e50ac5f88c8f7934dea7a65",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/functional-result.json": "83f530d867364d03c84fd4884ae27f95c599936d991e7bdb878ac9d175c07128",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/verification.json": "e687a4f713c70bae21c88f1e0f2e2034dcdadf0fd964c37fc2d13c8c84e3d68b",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/corrected-verification.json": "7b404c77901ee3194691ae0f90ceb3d5bccf7b2db2e921c025ed0a378cedd19c",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/external-check.json": "8b9239c7f7e05264f4b62e709b442657af6fbdd0efa571474f8245452fe72760",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/offline-corrected/independent-review.json": "71f669c0c8bc821c24a1832d0b99b94ecd1b21414ee931279e712fe77a877e26",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/lie-q2-row-io-policy-20261021-r134/strong-closure.json": "c95b7dfa9f3d9a5056f5e4b53351b20228a4679befc69a3283dd0acd55e93c3b",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/lie-q2-row-io-policy-20261021-r134/release.json": "03714d31a27d41c402fda3e8efe33b46b89594220922087080c7f8e0cf35f929",
+    "evidence/q2-ar-prefill-recovery-20261019/r134-row-io-policy/lie-q2-row-io-policy-20261021-r134/independent-review.json": "1885f09ee1a94fbc6bc1c52845f02ff92a4f0d3896a6a540176c3ebdc9ca6203"
+  }
+}

@@ -8474,3 +8474,28 @@ remote build, model mutation, tuning, foreign cleanup or future grant.
 No owned GPU work remains. Mixed capacity results remain private OFF.
 No owned GPU job, waiter, reservation or future grant remains. Any next
 window requires its own frozen plan and fresh live admission.
+
+
+### 2026-10-21 — R133/R134 independently retired
+
+R133 plan3b73d1510e4f9eb792912b61affb1d9d39ae9151a0898b27d1884b92b0ed6e98
+completes16 diagnostic model jobs, frozen review0, identical saved-data
+replay and45verified hashes. Strong
+`c7814870a8ee9cb5bacafae24f1f65ead6d8666980cdd11f699cfd4d8d72126a`;
+release `8a7ccc8871c8d17fb627f80fc054f2dd6f72db00a07cf94b34b178b596abe15e`.
+
+R134 plan0cb80419fed42e19d7c81c684c5ee9c7f240efe5806fa484537f0422181295b6
+completes eight original-model walks/32jobs exit0. Frozen reviewer/runner
+exit1 is preserved: wrong expected encoded-row width5120 instead of320.
+Separate corrected offline review passes all saved jobs; no GPU retry or
+remote receipt change. All77 hashes verify. Strong
+`c95b7dfa9f3d9a5056f5e4b53351b20228a4679befc69a3283dd0acd55e93c3b`;
+release `03714d31a27d41c402fda3e8efe33b46b89594220922087080c7f8e0cf35f929`.
+
+Both external checks pass two empty owned PID/start/group scans, emptyKFD,
+unchanged original-model metadata and exact registry release. The owner
+original-FD/GLM-off waivers apply; no held/released-five-FD claim. No remote
+build/install/tuning/model hash/conversion/mutation/foreign cleanup occurs.
+No owned GPU job, handle, waiter, reservation or future grant remains. Any
+follow-up needs a fresh plan and live admission, retaining R134 failed
+frozen review separately from its corrected offline qualification.

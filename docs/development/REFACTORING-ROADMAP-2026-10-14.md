@@ -3192,7 +3192,23 @@ This updates the existing performance follow-up; it does not renumber A–F.
 - [x] R74 ports the retained64K encoded-row cache candidate into selected C17 and completes48unprofiled jobs, same-binary OFF/ON plus original R45,99hashes and external retirement; no global promotion.
 - [ ] Retain R74's four-pair-positive6K prefill result for phase/context-aware qualification; preserve16K control at unqualified envelopes and evaluate AR separately. Current capacity is shared across phases and remains private OFF.
 - [ ] Resolve broad R71 PP timing variability before claiming stable model-rate gains.
-- [ ] Determine the underlying read/completion cause of the R73 readiness tail before changing that dependency; the ownership copy remains necessary. R131/R132 retain a6K snapshot-walk slowdown in both automatic and manual RAM modes (last pair1422.000/1421.964PP), so it is not unique to automatic budget probes. The exact cause remains open. The current retained C17 rebuild also records77 units with no optimization flag; audit that host configuration as a hypothesis, not a proven cause or speedup. [Automatic-cache delivery](validation/cache-ram-auto-2026-10-21.json).
+- [ ] Determine the underlying read/completion cause of the R73 readiness tail before changing that
+  dependency; the ownership copy remains necessary. R131/R132 retain a6K snapshot-walk slowdown in both
+  automatic and manual RAM modes (last pair1422.000/1421.964PP), so it is not unique to automatic budget
+  probes. The exact cause remains open. R133 current-binary16-job diagnostic closes a148.437ms6K
+  manual/manual delta:141.167ms late row readiness,1.893ms extra actual copy; underlying read/scheduling
+  cause remains open. Exact parent relink and identical complete HIP fatbin,15 negative controls,45
+  collected hashes and byte-identical CPU replay pass. The77 current core/client C17 units have no
+  optimization flag, but the link map and matching archive members prove the selected PLE
+  reader/decode/ngram/preparation functions already use -O2 in libgufo_core.a; standalone O0 sibling
+  archives are not selected. Do not optimize the wrong archive or claim an O0 PLE cause. [Current-source
+  attribution](validation/qwen-current-readiness-2026-10-21.json). R134 tests direct/buffered on the
+  unchanged historical reference:32jobs exit0,77hashes/external retirement pass; frozen reviewer1 from
+  incorrect row width is retained, corrected offline review passes. Buffered
+  PP+1.621/+1.515/+3.302%2/4/6K with4/4positive pairs each;8K+0.015% has one tail and remains for
+  confirmation, not discarded for small gain. Preserve positive results; no global default change
+  before8K/default-AUTO follow-up. [I/O-policy record](validation/qwen-row-io-policy-2026-10-21.json).
+  [Automatic-cache delivery](validation/cache-ram-auto-2026-10-21.json).
 - [x] R75 proves retained R59 planar vocabulary in the current model: one cold pack, one final-prefill-logit consumer and128AR consumers; exact outputs,31hashes and external closure pass.
 - [x] R76 completes48unprofiled jobs/99hashes and closure; all16AR pairs improve (+0.317–0.387%), PP mixed. Retain AR benefit, native prefill.
 - [x] Finish R77b automatic ordinary-decode-only integration for C1; phase/owner normal+ASan/UBSan pass, R78 proves native prefill/selected AR, R79 completes48 original-model jobs/99hashes and closure. AR+0.090–0.300%;2K remains noisy. No new prefill-kernel speed claim.

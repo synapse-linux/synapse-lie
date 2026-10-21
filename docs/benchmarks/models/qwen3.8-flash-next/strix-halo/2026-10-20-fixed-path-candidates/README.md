@@ -1,5 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Current-source readiness attribution](CURRENT-READINESS.md) localizes one6K tail to row preparation and corrects the selected-archive compiler audit.
+[Row I/O policy comparison](ROW-IO-POLICY.md) retains measured2K/4K/6K PP benefits on the unchanged historical reference;8K/default-cache confirmation remains open. The frozen reviewer geometry error and corrected offline review are both preserved.
+
 [SSM sixteen-wave qualification](SSM-WAVE16.md): exact outputs and corrected
 host dispatch, but component latency regresses24.806%; excluded from production.
 

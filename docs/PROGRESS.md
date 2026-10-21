@@ -23634,3 +23634,34 @@ with the current fixture because it expects a removed `--trace` JSON mode; that
 failure is retained rather than hidden. No original-weight inference, remote
 build or GPU mutation was performed for this conversion. Evidence:
 `docs/development/validation/refactor-e09-live-session-cache-2026-10-20.json`.
+
+
+### October21 — current readiness attribution and positive row I/O comparison
+
+R133 closes16 original-Qwen2..8K C1 diagnostic jobs with unchanged numerical
+modules and exact nanosecond partitions. A148.437ms6K manual/manual PP
+delta contains141.167ms late row readiness and1.893ms extra actual copy.
+The selected C17 PLE path is proven -O2 by the link map and five matching
+archive members; unselected O0 sibling libraries are not a valid diagnosis.
+All45 hashes, byte-identical offline replay and external retirement pass.
+The underlying syscall/scheduling cause is not yet established.
+
+R134 preserves the historical PP2048/chunk2048/TG128 core-checkpoint
+reference, RAM0/liveOFF/noMTP, for eight fresh-process ABBA/BAAB walks.
+Changing only the existing row-reader I/O policy to buffered yields
+PP1633.712->1660.188 at2K (+1.621%),1539.296->1562.617 at4K (+1.515%),
+1488.177->1537.323 at6K (+3.302%). All four pairs improve in each cell.
+Ordinary AR remains about28t/s; no decode gain/regression is established.
+The8K aggregate+0.015% has one retained buffered1432.771PP tail and
+requires confirmation. Positive results remain retained; no global
+production default is changed before8K and default-AUTO confirmation.
+
+All32 model jobs exit0 and77 hashes verify. The frozen reviewer/runner
+exit1 is preserved: its expected5120-byte PLE row confused a grouped
+output with an actual320-byte BF16 row. Only a separate offline checker
+changes that one constant; it passes every saved witness and13 negative
+controls. Ten focused normal+ASan/UBSan CPU CTests also pass. The initial
+empty local CTest selection is explicitly retained as a failure. External
+owned scans, KFD, model metadata and registry release pass; no owned GPU
+work remains. The overall2300PP/37AR goal stays open and MTP optimization
+remains paused. [Detailed I/O comparison](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-IO-POLICY.md).
