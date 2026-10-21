@@ -82,6 +82,12 @@ are unchanged.
   R107 preserves all22 original device functions and verifies the selected
   native/qualified-HC default through8K. This closes that experiment, not the
   larger projection or ordinary-AR optimization item.
+  R128 closes sixteen-wave ownership of the same native SSM tile: exact22
+  full-array pairs,44 FP64 witnesses,48 timed complete pairs and graph4-node
+  dispatch pass, but component latency regresses24.806%. R126's initial host
+  double-dispatch failure is preserved and corrected; R129's ordinary22 device
+  functions and9 host entries remain byte-identical and exclude the candidate.
+  [Qualification and launch correction](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE16.md).
   [Negative result and delivery tables](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PLANAR.md).
   R109 closes constant-K singleton Q8: exact outputs, latency+0.451%/+0.166%.
   R111 closes half-K-stage/two-buffer HC: exact outputs, latency+8.726%.
@@ -570,6 +576,27 @@ source/host slice is not original-model acceptance.
       This is a bounded cache/input qualification, not matched Gufo pp2048,
       Terminal Bench quality, normal6/8K speed repair or Session retirement.
       [Receipt](validation/refactor-e09-v-cacheoff-catalog-2026-10-18.json).
+    - [ ] Complete automatic serialized RAM-prefix-cache sizing in the shared
+      C17 core. Current live-KV sizing is automatic, but host snapshots default
+      to0; removing the old4GiB constant did not implement this requirement.
+      R124/R125's explicit1GiB bound is diagnostic only. Required substeps:
+      - [ ] Derive demand from actual model/state bytes and current context,
+        including fixed recurrent, predictor and auxiliary state; no universal
+        bytes/token guess or extra temporary GPU session just to estimate size.
+      - [ ] Apply available-memory/resource limits, overflow checks and safe
+        owner-only eviction/retirement; publish requested/effective budgets
+        and unsupported/pressure reasons. Never replace this with another fixed
+        GiB constant or eagerly allocate the whole budget.
+      - [ ] Share default resolution across bench, HTTP and model profiles;
+        explicit RAM0 continues to disable snapshots and preserves historical
+        benchmark commands. Keep working/live KV and optional disk policy
+        distinct. Unsupported automatic snapshots must remain observable
+        without inventing provider state support.
+      - [ ] Verify normal and ASan/UBSan lifetime/configuration/cache contracts,
+        then one coherent delivery with actual cold/hit/new-token counts,
+        original-model output witnesses, PP/TG and whole-job latency. Include
+        current Qwen/GLM and predictor capability boundaries. No completion
+        claim follows from a pure-policy fixture or successful compilation.
     - [x] Port the committed-token lookup and copy-plan host policy to C17.
       R88 preserves the pinned Gufo matching/tie order, first-step refusal,
       sampled prompt-only sources, resume cursor, stop truncation and neural

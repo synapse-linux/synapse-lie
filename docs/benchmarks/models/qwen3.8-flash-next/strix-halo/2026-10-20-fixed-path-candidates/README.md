@@ -1,5 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[SSM sixteen-wave qualification](SSM-WAVE16.md): exact outputs and corrected
+host dispatch, but component latency regresses24.806%; excluded from production.
+
 [Cache and timing comparability audit](CACHE-COMPARABILITY.md): the retained
 corpus walk already reuses its physical prefix despite serving RAM cache0;
 published cached-depth, cold-prefill and GPU+NPU figures require different

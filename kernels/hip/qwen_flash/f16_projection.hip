@@ -120,6 +120,26 @@ __launch_bounds__(256) __global__ void DenseF16SsmPlanarKernel(
 
 #endif
 
+#if defined(LIE_QWEN_SSM_WAVE16_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE16_DIAGNOSTIC
+// Same output tile and K16 products, twice the cooperating waves. Two cohorts
+// reuse the native eight transpose slices; no larger LDS allocation is needed.
+template<int BM=256,int BN=128,int BK=2,int WM=8,int WN=2,int kRowGroup=1,
+         bool kHcMix=false,bool kSsmConv=true,bool kAttention=false,
+         bool kHalfWeights=false,bool kHcUpChains=false,
+         bool kSsmScratchReuse=false,bool kPreparedSsmWeights=false,
+         bool kSsmSlidingEpilogue=false>
+__launch_bounds__(512) __global__ void DenseF16SsmWave16Kernel(
+    const void* __restrict__ w,const __half* __restrict__ x,float* __restrict__ y,
+    std::size_t batch,std::size_t runtime_m,std::size_t runtime_k,
+    const __half* xn,__half* mixed_half,void* mixed_q8,
+    const float* conv_w,float* conv_out,AttentionProjectionOutput attention={}) {
+#define LIE_QWEN_SSM_PLANAR 0
+#define LIE_QWEN_SSM_WAVE16 1
+#include "f16_projection_body.inc"
+#undef LIE_QWEN_SSM_WAVE16
+#undef LIE_QWEN_SSM_PLANAR
+}
+#endif
 
 bool AttentionF16GemmOwned(const void* weights, const __half* input,
                       const float* q_gamma, const float* k_gamma, float* query,
@@ -280,24 +300,38 @@ bool DenseF16GemmOwned(const void* w, const __half* x, float* out, std::size_t b
   return true;
 }
 
-template<bool kPreparedWeights = false, bool kPlanarWeights = false>
+template<bool kPreparedWeights = false, bool kPlanarWeights = false,
+         bool kWave16 = false>
 bool DenseF16SsmGemmOwned(const void* w, const __half* x, const float* conv_w,
                      const float* history, float* qkvz, float* convolved,
                      std::uint32_t n_tokens, std::uint32_t m, std::uint32_t k,
                      std::uint32_t channels, std::uint32_t kernel,
                      hipStream_t stream, const lie_qwen_f16_projection_plan& plan) {
 
+#if !defined(LIE_QWEN_SSM_WAVE16_DIAGNOSTIC) || !LIE_QWEN_SSM_WAVE16_DIAGNOSTIC
+  static_assert(!kWave16,"SSM sixteen-wave ownership is diagnostic only");
+#endif
+#if !defined(LIE_QWEN_SSM_PLANAR_DIAGNOSTIC) || !LIE_QWEN_SSM_PLANAR_DIAGNOSTIC
+  static_assert(!kPlanarWeights, "Planar SSM is a rejected diagnostic only");
+#endif
+  // Keep one complete compile-time selection chain. A preprocessor-disabled
+  // alternative must not leave an `else` attached to a static_assert and then
+  // enqueue the native route a second time with the diagnostic block size.
+  if constexpr(kWave16) {
+#if defined(LIE_QWEN_SSM_WAVE16_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE16_DIAGNOSTIC
+    static_assert(!kPreparedWeights && !kPlanarWeights);
+    hipLaunchKernelGGL((DenseF16SsmWave16Kernel<>),
+                     dim3(plan.grid_x,plan.grid_y),dim3(plan.threads),0,stream,
+                     w,x,qkvz,n_tokens,m,k,nullptr,nullptr,nullptr,conv_w,convolved);
+#endif
+  } else if constexpr(kPlanarWeights) {
 #if defined(LIE_QWEN_SSM_PLANAR_DIAGNOSTIC) && LIE_QWEN_SSM_PLANAR_DIAGNOSTIC
-  if constexpr(kPlanarWeights) {
     static_assert(!kPreparedWeights);
     hipLaunchKernelGGL((DenseF16SsmPlanarKernel<>),
                      dim3(plan.grid_x,plan.grid_y),dim3(plan.threads),0,stream,
                      w,x,qkvz,n_tokens,m,k,nullptr,nullptr,nullptr,conv_w,convolved);
-  } else
-#else
-  static_assert(!kPlanarWeights, "Planar SSM is a rejected diagnostic only");
 #endif
-  if constexpr(kPreparedWeights) {
+  } else if constexpr(kPreparedWeights) {
     hipLaunchKernelGGL((DenseF16GEMMKernel<256,128,2,8,1,1,false,true,
                                         false,false,false,false,true>),
                      dim3(plan.grid_x,plan.grid_y),dim3(plan.threads),0,stream,
@@ -339,7 +373,7 @@ bool DenseF16SsmGemmOwned(const void* w, const __half* x, const float* conv_w,
   hipLaunchKernelGGL(
       SsmConvBoundaryKernel,
       dim3(plan.boundary_grid_x, plan.boundary_grid_y, 3),
-      dim3(plan.threads), 0, stream, qkvz, conv_w, history, convolved, n_tokens,
+      dim3(kWave16 ? 256 : plan.threads), 0, stream, qkvz, conv_w, history, convolved, n_tokens,
       channels, m);
   return true;
 }
@@ -417,6 +451,22 @@ extern "C" bool lie_hip_qwen_f16_ssm_schedule(lie_qwen_ssm_schedule schedule,
       static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,
       channels,taps,static_cast<hipStream_t>(stream),p);
 }
+
+#if defined(LIE_QWEN_SSM_WAVE16_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE16_DIAGNOSTIC
+extern "C" bool lie_hip_qwen_f16_ssm_wave16(const void* w,const void* input,
+    const float* conv_w,const float* history,float* qkv,float* convolved,
+    uint32_t n,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void* stream) {
+  lie_qwen_f16_projection_plan p{};
+  if(!w||!input||!conv_w||!history||!qkv||!convolved||channels!=10240||taps!=4||
+     reinterpret_cast<uintptr_t>(w)%2||reinterpret_cast<uintptr_t>(input)%16||
+     reinterpret_cast<uintptr_t>(qkv)%16||reinterpret_cast<uintptr_t>(convolved)%16||
+     reinterpret_cast<uintptr_t>(conv_w)%16||reinterpret_cast<uintptr_t>(history)%16||
+     !lie_qwen_f16_ssm_wave16_plan_make(n,m,k,&p))return false;
+  return lie::qwen_hip::f16_projection::DenseF16SsmGemmOwned<false,false,true>(
+      w,static_cast<const __half*>(input),conv_w,history,qkv,convolved,n,m,k,
+      channels,taps,static_cast<hipStream_t>(stream),p);
+}
+#endif
 
 extern "C" int lie_hip_qwen_ssm_operand_apply(const lie_qwen_ssm_operand_io *io,
     const lie_qwen_ssm_operand_plan *p,void *stream) {

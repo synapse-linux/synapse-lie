@@ -51,6 +51,14 @@ bool lie_qwen_f16_ssm_variant_plan_make(bool tile128,size_t n,size_t m,size_t k,
     if(tile128){p.route=LIE_QWEN_F16_CONV_TILE128;p.grid_y=(uint32_t)(m/128);}
     *out=p;return true;
 }
+bool lie_qwen_f16_ssm_wave16_plan_make(size_t n,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out) {
+    lie_qwen_f16_projection_plan p;
+    if(!out||n>8192||!lie_qwen_f16_projection_plan_make(
+            LIE_QWEN_F16_SSM,n,m,k,&p))return false;
+    p.route=LIE_QWEN_F16_CONV_WAVE16;p.threads=512;
+    *out=p;return true;
+}
 
 bool lie_qwen_f16_output_variant_plan_make(bool tile128,size_t n,size_t m,
     size_t k,lie_qwen_f16_projection_plan *out) {

@@ -148,5 +148,21 @@ int lie_test_f16_projection_policy(void) {
     CHECK(!lie_qwen_f16_output_variant_plan_make(true,(size_t)INT_MAX+1,2560,6144,&p));
     CHECK(!lie_qwen_f16_output_variant_plan_make(false,2048,2560,6144,NULL));
     CHECK(!memcmp(&p,&intact,sizeof(p)));
+    for(size_t n=1024;n<=8192;++n){
+      lie_qwen_f16_projection_plan base,candidate;
+      CHECK(lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_SSM,n,16384,2560,&base));
+      CHECK(lie_qwen_f16_ssm_wave16_plan_make(n,16384,2560,&candidate));
+      CHECK(candidate.route==LIE_QWEN_F16_CONV_WAVE16&&candidate.threads==512);
+      CHECK(candidate.grid_x==base.grid_x&&candidate.grid_y==base.grid_y&&
+        candidate.boundary_grid_x==base.boundary_grid_x&&
+        candidate.boundary_grid_y==base.boundary_grid_y);
+    }
+    p=intact;
+    CHECK(!lie_qwen_f16_ssm_wave16_plan_make(1023,16384,2560,&p));
+    CHECK(!lie_qwen_f16_ssm_wave16_plan_make(8193,16384,2560,&p));
+    CHECK(!lie_qwen_f16_ssm_wave16_plan_make(2048,16383,2560,&p));
+    CHECK(!lie_qwen_f16_ssm_wave16_plan_make(2048,16384,2528,&p));
+    CHECK(!lie_qwen_f16_ssm_wave16_plan_make(2048,16384,2560,NULL));
+    CHECK(!memcmp(&p,&intact,sizeof(p)));
     puts("F16 dense/fused projection policy passed");return 0;
 }

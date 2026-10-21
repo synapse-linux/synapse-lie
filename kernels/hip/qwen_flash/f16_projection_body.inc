@@ -14,7 +14,15 @@
   static_assert(!kSsmSlidingEpilogue || (kSsmConv && !kStoredHalf &&
     !kHcMix && !kAttention && !kHcUpChains && !kSsmScratchReuse &&
     BM==256 && BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1));
-  static_assert(WM * WN == 8, "256 threads is 8 waves");
+#if defined(LIE_QWEN_SSM_WAVE16) && LIE_QWEN_SSM_WAVE16
+  constexpr bool kWave16 = true;
+  static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==2 &&
+    !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue);
+#else
+  constexpr bool kWave16 = false;
+#endif
+  static_assert(WM * WN == (kWave16 ? 16 : 8), "qualified wave ownership");
   static_assert(BM % (16 * WM) == 0 && BN % (16 * WN) == 0);
   constexpr int kRowTiles = BM / 16;
   constexpr int kTokTiles = BN / 16;
@@ -24,7 +32,7 @@
   // stage's block count is idle.
   static_assert(!kHcUpChains ||
                 (kHalfWeights && kHcMix && BM == 256 && BN == 128));
-  constexpr int kBlockThreads = kHcUpChains ? 512 : 256;
+  constexpr int kBlockThreads = (kHcUpChains || kWave16) ? 512 : 256;
   constexpr int kAUnits = BM * BK;
   constexpr int kBUnits = BN * BK;
   constexpr int kAPer = (kAUnits + kBlockThreads - 1) / kBlockThreads;
@@ -496,15 +504,18 @@
   static_assert(kSsmScratchSlices * kOutputTokens * kOutputStride * sizeof(float) <=
                 sizeof(s_lds));
   static_assert(kWaveRowTiles % 2 == 0, "the epilogue pairs row tiles");
+  constexpr unsigned kCohortWaves = kSsmScratchReuse ? 4 : 8;
+  constexpr unsigned kCohorts = (kSsmScratchReuse || kWave16) ? 2 : 1;
   float* tile_scratch =
       reinterpret_cast<float*>(s_lds) +
-      (kSsmScratchReuse ? wave_id % 4 : wave_id) * kOutputTokens * kOutputStride;
-  // The GEMM's final block barrier above retires all A/B readers. Four
-  // private slices can now be reused by two complete-wave cohorts. Every
+      (kCohorts == 2 ? wave_id % kCohortWaves : wave_id) *
+          kOutputTokens * kOutputStride;
+  // The GEMM's final block barrier above retires all A/B readers. The private
+  // scratch slices can now be reused by two complete-wave cohorts. Every
   // thread reaches the cohort barrier, including inactive cohort waves.
 #pragma unroll
-  for (unsigned cohort = 0; cohort < (kSsmScratchReuse ? 2u : 1u); ++cohort) {
-    if (!kSsmScratchReuse || static_cast<unsigned>(wave_id / 4) == cohort) {
+  for (unsigned cohort = 0; cohort < kCohorts; ++cohort) {
+    if (kCohorts == 1 || static_cast<unsigned>(wave_id / kCohortWaves) == cohort) {
 #pragma unroll
       for (int i = 0; i < kWaveRowTiles; i += 2) {
         // Diagnostic feature ownership: one lane retains one channel's four
@@ -570,7 +581,7 @@
             const auto* src = reinterpret_cast<const float4*>(
                 tile_scratch + (tok_l * kOutputStride) + row_l);
             if constexpr (kSsmConv) {
-              static_assert((BN == 128 && BK == 2 &&
+              static_assert(kWave16 || (BN == 128 && BK == 2 &&
                              ((BM == 256 && WM == 8 && WN == 1) ||
                               (BM == 128 && WM == 4 && WN == 2))) ||
                             (BM == 256 && BN == 64 && BK == 1 && WM == 8 && WN == 1) ||
@@ -637,7 +648,7 @@
         }
       }
     } // Active complete-wave cohort; no block barrier inside this predicate.
-    if constexpr (kSsmScratchReuse) {
-      if (cohort == 0) __syncthreads(); // All four slices retired before reuse.
+    if constexpr (kSsmScratchReuse || kWave16) {
+      if (cohort == 0) __syncthreads(); // Every scratch slice retires before reuse.
     }
   }

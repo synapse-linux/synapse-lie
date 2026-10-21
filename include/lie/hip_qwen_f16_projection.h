@@ -50,6 +50,13 @@ bool lie_hip_qwen_f16_ssm_schedule(lie_qwen_ssm_schedule,const void *weights,
     const void *half_input,const float *conv_weights,const float *history,
     float *qkv,float *convolved,uint32_t rows,uint32_t m,uint32_t k,
     uint32_t channels,uint32_t taps,void *stream);
+#if defined(LIE_QWEN_SSM_WAVE16_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE16_DIAGNOSTIC
+/* Narrow synthetic-only route. False refuses unsupported bindings before
+ * enqueue; true is borrowed-buffer enqueue only, not completion. */
+bool lie_hip_qwen_f16_ssm_wave16(const void *weights,const void *half_input,
+    const float *conv_weights,const float *history,float *qkv,float *convolved,
+    uint32_t rows,uint32_t m,uint32_t k,uint32_t channels,uint32_t taps,void *stream);
+#endif
 #ifdef __cplusplus
 }
 #endif

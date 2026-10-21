@@ -1,6 +1,26 @@
 # DS4 / synapse-lie coordination
 
 
+## October21 — SSM R126 failure and corrected R128 fully released
+
+R126 plan `9b1536ee72d904ddb59511faa85769f2d8ca549cc006e5a7d44dc2b86e4bb40e`
+retains a launch failure before the first compared case. Strong
+`de6e309ddaf2affc7d2ddfb0a56c9b312621eb6553747cc8864f3b177320e776`;
+release `a2ca482e6c0dfe56502c815b9f2204a4482dd73f719dfce95e4e61a78130de43`.
+All21 hashes and independent external closure pass; failure is not a timing.
+R128 plan `17e52024eeda6204b8286c21beaf8de32d9b34d79e30e8d056cc3268677553f1`
+corrects only the host selection, preserving every device function. Complete
+synthetic fixtures, graph ownership,21 hashes and remote full-array CPU replay
+pass. The sixteen-wave operator regresses24.806% and is not admitted to a model.
+Strong `4e5095a345a4738c6c1ade5a2da8ac848ed5653d0557a3948cc054651be4da98`;
+release `82d284530fc8a73e85f31f6afc1c1c4beab01685b174ec5870a0961d2e6a9399`.
+Both external keepers verify two empty owned PID/group scans, KFD empty,
+unchanged model metadata and exact release tails. Standing owner original-FD/
+GLM-off waivers apply with mandatory live guards and bounded owned retirement.
+No owned GPU job, waiter, reservation or future grant; no remote build/install/
+tuning, model mutation or foreign cleanup.
+
+
 ## October21 — cache comparison R124 released
 
 Owner-requested cache measurement, plan

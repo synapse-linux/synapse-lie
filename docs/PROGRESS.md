@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 
+## October21 — SSM sixteen-wave geometry qualified and excluded
+
+R126 preserves a host-dispatch launch failure before any compared case.
+A disabled preprocessor branch consumed the preceding else and allowed an
+extra native512-thread launch. The corrected single compile-time selection
+chain reduces host launch sites3->2 while all23 device functions stay exact.
+R128 verifies graph4-node ownership,22 complete output-array pairs,44 FP64
+witnesses,22 rejecting controls,19 invalid bindings and48 complete timed pairs.
+Component latency4.388341->5.476931ms (+24.806%,0/6 improving pairs), so the
+candidate is diagnostic-only and has no model caller. All21 hashes and a full
+GPU-masked CPU replay of the remote1,462,789,143-byte raw archive pass.
+R129's ordinary object keeps all22 native device functions and9 public host
+functions byte-identical, with no diagnostic entry. Focused C17/ASan/UBSan
+checks remain passed. No unchanged-product throughput test is repeated here.
+External release checks pass; no owned GPU job remains.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WAVE16.md).
+
+The owner clarified automatic RAM sizing. Current code automatically retains
+live KV by context/session count, while serialized RAM snapshots still default
+to0 and require an explicit budget. The prior fixed4GiB limit was removed in
+`d5c0f406`; automatic snapshot-budget resolution was not added. This remaining
+shared-core item is recorded within E09.V, without calling it implemented.
+The1GiB R124/R125 parameter was a bounded diagnostic, not a product default.
+
+
 ## October21 — real RAM-cache comparison completed
 
 R124 uses the unchanged qualified production binary for one historical8K

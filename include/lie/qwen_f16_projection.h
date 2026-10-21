@@ -20,7 +20,7 @@ typedef enum {
     LIE_QWEN_F16_MIX_RAW_Q8,LIE_QWEN_F16_CONV,LIE_QWEN_F16_CONV_TILE128,
     LIE_QWEN_F16_CONV_TILE64,LIE_QWEN_F16_CONV_TILE64_COMPACT,
     LIE_QWEN_F16_CONV_ASPECT,LIE_QWEN_F16_OUTPUT_TILE128,
-    LIE_QWEN_F16_CONV_SLIDING
+    LIE_QWEN_F16_CONV_SLIDING,LIE_QWEN_F16_CONV_WAVE16
 } lie_qwen_f16_projection_route;
 typedef struct {
     lie_qwen_f16_projection_route route;
@@ -48,6 +48,10 @@ bool lie_qwen_f16_ssm_schedule_plan_make(lie_qwen_ssm_schedule,
  * output unchanged. No SSM convolution, precision or default-policy change. */
 bool lie_qwen_f16_output_variant_plan_make(bool tile128,size_t rows,size_t m,
     size_t k,lie_qwen_f16_projection_plan *out);
+/* Diagnostic same-tile SSM: sixteen waves over the original Q8/F16 WMMA,
+ * eight transpose slices retired in two cohorts. No default selection. */
+bool lie_qwen_f16_ssm_wave16_plan_make(size_t rows,size_t m,size_t k,
+    lie_qwen_f16_projection_plan *out);
 #ifdef __cplusplus
 }
 #endif
