@@ -4288,3 +4288,19 @@ explicit off. `lie_prefix_cache_info` appends requested/desired byte counters,
 largest complete state size, observed/context frontiers and budget status.
 Rebuild consumers of this source API; no provider state, disk envelope or
 GPU ABI changes. See [STATE](STATE.md#automatic-ram-budget-october21).
+
+
+## Experimental SSM panel descriptor (October21)
+
+`lie_qwen_ssm_panel_plan` is an additive, nonowning C17 source API with
+`abi_version=1`, fixed16384x2560shape, eight blocks per272-byte panel and
+44,564,480-byte source/mirror budgets. Planning allocates nothing; invalid
+shape/budget/fields/spans/alignment/overlap refuse without publishing outputs.
+This layout is distinct from the planar descriptor and cannot be substituted
+for it. HIP pack/apply symbols are compiled only with
+`LIE_QWEN_SSM_PANEL8_DIAGNOSTIC=1`;0means enqueued,not completed,-1invalid
+binding before enqueue,-3HIP error. The caller owns storage, successful
+preparation completion and every consumer/graph retirement. Original encoded
+weights remain available. There is no automatic model selector, persisted-state
+change or product metric field. Synthetic `panel_ms` is a separate qualified
+operator timer, not owner PP/TG. [Negative qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md).

@@ -1,0 +1,445 @@
+{
+  "schema": "synapse-lie.qwen-ssm-panel8-qualification.v1",
+  "passed": true,
+  "production_promoted": false,
+  "model_inference": false,
+  "decision": "Exact synthetic complete operator but+2.205338% aggregate latency,3/6improving pairs with strong first-arm interaction. Retain diagnostic and every sample; native default unchanged. No model allocation/integration.",
+  "plan_sha256": "0919a5a7e5dc5194012dc5d8f9e9e74c423fcec727a3a0d1d703ea93ae98fa3f",
+  "binary_sha256": "8f2e82f37630dd711ab6a29bec85d450f1a0d570deff6787e8ba3e389b6e902e",
+  "source_sha256": {
+    "include/lie/hip_qwen_f16_projection.h": "151f5ba61ecb135f6c7010de3ee330d49fd41c11024a9254d710612d265871b4",
+    "include/lie/hip_qwen_ssm_operand.h": "df135ff0432caec1aa4eab94c2137eb52d85f4e3c673687960a6aa0fdc3cd86e",
+    "include/lie/qwen_f16_projection.h": "f3f42be25e8ffbaf3c718e3a1888d1c5343f37256d60051b3b37035c4898767c",
+    "include/lie/qwen_ssm_operand.h": "6aa41b24b41a702af4e6bf3f64ebb3e640b24b7a15c714afcda63728d5847333",
+    "kernels/hip/qwen_flash/f16_projection.hip": "d13e53e8ff78255b4b6cc262bb67de02d9b483e17da67a467dab742b15faacb0",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "6ce9af8a9647b14a45c38d6f6aea9b837b6c4ade83041fcecac1eaed96aeb349",
+    "kernels/hip/qwen_flash/ssm_panel.hip": "08cccfb0428786becec9f11d1ca7cd997ed92195b471b23e3a1ca7963510d0f4",
+    "src/models/qwen_f16_projection.c": "8786cd107a7c75bec05dc792ab8f7afa6fa9d551db21dbd8f7800c0543a03d89",
+    "src/models/qwen_ssm_operand.c": "dc9348c08e8861eff0e1b158716f9f4b64be805dee60bd8d60b8d34ebeff5182",
+    "tests/test_qwen_f16_projection.c": "f699d506d326d0b5144ff19986cf0155f2ef5fbd484881e0f53131d1a29382e2",
+    "tests/test_qwen_ssm_operand.c": "cfcf2621ee2bb63ce064dbfdf2f5c12ece125df3c0b6f45c9e716ada805120e4",
+    "tools/qualification/review-ssm-planar.py": "29c185c4b79cda2795dbb1ad0994e83d63fd57f1cf64d9aa427f232665d07f66",
+    "tools/qualification/ssm-planar-gpu.cpp": "70cc620c8ebd54bcb44f7096b066d5d029b7da92c9313ee321dc2744ed40c23b",
+    "tools/qualification/ssm_panel8/CMakeLists.txt": "3ca8680b122ca0270f0543185e1b578ad7ccff8ba2c11a2c77683325fb43b9ff"
+  },
+  "hypothesis": {
+    "bandwidth_ceiling": "Unclassified; no measured actual DRAM bytes or achieved-bandwidth verdict. Same encoded bytes are not a traffic-saving claim.",
+    "comparison_to_previous": "R106 planar mirror puts all scales separately after41943040codebytes and regresses2.455%; new per-eight-block scale/code locality is not that address map. No old result is invalidated.",
+    "default_changed": false,
+    "model_budget_if_later_admitted": {
+      "additional_immutable_mirror_per_tensor_bytes": 44564480,
+      "for_36_SSM_tensors_bytes": 1604321280,
+      "original_tensor_retained": true,
+      "packing": "GPU one-time per tensor; measure separately, publish only after completion, charge startup/memory and retire every consumer/graph before free"
+    },
+    "model_selected": false,
+    "reached_stage_evidence": "R78 historical exact parent36calls147.679ms at PP2048; not fresh R136/R140 timing. Current parent binary R136 and all22 dense-module device bodies are byte-identical to the retained reference. Current source has actual caller DenseF16SsmGemm->lie_hip_qwen_f16_ssm_variant at36 SSM layers.",
+    "required_gates": [
+      "All22parent functions preserved",
+      "C17 budget/shape/overlap/refusal and exact272-byte panel ownership",
+      "All65536scale bitpatterns and256signedcodes/scale copiedexactly",
+      "22complete outputpairs with tails/guards,44FP64witnesses,3changed-inputgraphs",
+      "4graphnodes with2distinct projectionfunctions andcommonboundary",
+      "2markedwarmup+6alternatingpairs,3distinctweight/mirrorbanks andall48timedarrayschecked",
+      "No modelhook until correctness/completeoperator measurement, preserving positive cells and all outliers"
+    ],
+    "sole_axis": "Lossless AoSoA eight-Q8-block panel: scales16B then codes256B. Each panel272B/16-aligned; same total44564480B. No geometry/K order/reconstruction/activation/convolution change.",
+    "stage": "SSM input Q8_0/F16 complete projection plus four-tap F32 convolution; ordinary prefill",
+    "static_finding": "Original already emits global_load_b128; no fewer-wide-load claim. Candidate has3925vs3877static instructions,219vs220VGPR,21vs19SGPR,49KiB LDS and no spills; only hardware comparison can establish whether local scale/code address grouping outweighs extra address arithmetic."
+  },
+  "resources": {
+    "candidate": {
+      ".group_segment_fixed_size": 49152,
+      ".kernarg_segment_size": 160,
+      ".max_flat_workgroup_size": 256,
+      ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_122DenseF16SsmPanelKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmS8_PS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 21,
+      ".sgpr_spill_count": 0,
+      ".vgpr_count": 219,
+      ".vgpr_spill_count": 0,
+      ".wavefront_size": 32,
+      "global_loads": {
+        "global_load_b128": 144,
+        "global_load_d16_b16": 2,
+        "global_load_u16": 2
+      },
+      "instructions": 3925,
+      "private_scratch_bytes": 0
+    },
+    "parent": {
+      ".group_segment_fixed_size": 49152,
+      ".kernarg_segment_size": 160,
+      ".max_flat_workgroup_size": 256,
+      ".name": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_118DenseF16GEMMKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 19,
+      ".sgpr_spill_count": 0,
+      ".vgpr_count": 220,
+      ".vgpr_spill_count": 0,
+      ".wavefront_size": 32,
+      "global_loads": {
+        "global_load_b128": 144,
+        "global_load_d16_b16": 2,
+        "global_load_u16": 2
+      },
+      "instructions": 3877,
+      "private_scratch_bytes": 0
+    }
+  },
+  "control_identity": {
+    "parent_device_functions": 22,
+    "all_parent_byte_identical": true,
+    "audit": "evidence/q2-ar-prefill-recovery-20261019/r141-ssm-panel8/isa-comparison.json"
+  },
+  "numerical_review": {
+    "passed": true,
+    "plan_sha256": "0919a5a7e5dc5194012dc5d8f9e9e74c423fcec727a3a0d1d703ea93ae98fa3f",
+    "timing": {
+      "pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 13.5729876,
+          "panel_ms": 13.6450272
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 13.435791,
+          "panel_ms": 13.3083944
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 12.9334431,
+          "panel_ms": 13.6702652
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 13.5479879,
+          "panel_ms": 13.3913918
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 12.9281626,
+          "panel_ms": 13.8242207
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 13.5617476,
+          "panel_ms": 13.4675493
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 13.3503132,
+          "panel_ms": 14.0300159
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 13.7384243,
+          "panel_ms": 13.4422312
+        }
+      ],
+      "native_ms_per_call": 4.44778215,
+      "panel_ms_per_call": 4.545870783333333,
+      "latency_delta_pct": 2.205338076940966,
+      "improving_pairs": 3,
+      "model_throughput_claim": false
+    },
+    "packing": [
+      {
+        "packing_case": 0,
+        "pack_ms": 1.000036,
+        "bytes": 44564480
+      },
+      {
+        "packing_case": 1,
+        "pack_ms": 0.512587011,
+        "bytes": 44564480
+      }
+    ],
+    "negative_controls": 22,
+    "timed_complete_array_comparisons": 48,
+    "timing_reference_case": 10,
+    "packing_scale_bits": 65536,
+    "fp64_witness_pairs": 44,
+    "cases": 11,
+    "graph_replays": 3,
+    "full_array_pairs": 22,
+    "compared_bytes": 2400316160,
+    "exact_bits": true,
+    "guards": true,
+    "arrays": [
+      {
+        "case": 0,
+        "slot": 0,
+        "parent_sha256": "053382cabfd1e1f5972296e0c3908fe9866ecd9954030f3ee89375150203dd96",
+        "candidate_sha256": "053382cabfd1e1f5972296e0c3908fe9866ecd9954030f3ee89375150203dd96"
+      },
+      {
+        "case": 0,
+        "slot": 1,
+        "parent_sha256": "15e6aac873ba7216357e6f67de0dc272e0ccb21ec38462dee0adcaef2a64a231",
+        "candidate_sha256": "15e6aac873ba7216357e6f67de0dc272e0ccb21ec38462dee0adcaef2a64a231"
+      },
+      {
+        "case": 1,
+        "slot": 0,
+        "parent_sha256": "b68b451f51978184704e9072144f9c8d254a825e34f7cc80ee5234b3b9408ef4",
+        "candidate_sha256": "b68b451f51978184704e9072144f9c8d254a825e34f7cc80ee5234b3b9408ef4"
+      },
+      {
+        "case": 1,
+        "slot": 1,
+        "parent_sha256": "096e04c85baa3fd256117cf15d4a03deebae3d47fa31ab36be6cf822df3ea2bc",
+        "candidate_sha256": "096e04c85baa3fd256117cf15d4a03deebae3d47fa31ab36be6cf822df3ea2bc"
+      },
+      {
+        "case": 2,
+        "slot": 0,
+        "parent_sha256": "51e7c06cb2c0a206120ca626aaebca7522cf8dd8ae8f98b8335e56748fbda425",
+        "candidate_sha256": "51e7c06cb2c0a206120ca626aaebca7522cf8dd8ae8f98b8335e56748fbda425"
+      },
+      {
+        "case": 2,
+        "slot": 1,
+        "parent_sha256": "ddf0bb1131d351c57c95910d9f9099c36b4e48c6e65d194503b7a910d5090cd3",
+        "candidate_sha256": "ddf0bb1131d351c57c95910d9f9099c36b4e48c6e65d194503b7a910d5090cd3"
+      },
+      {
+        "case": 3,
+        "slot": 0,
+        "parent_sha256": "d57e25ae2322555f49b2179261de46b14f705de1c1f52ab3c17e031c79853616",
+        "candidate_sha256": "d57e25ae2322555f49b2179261de46b14f705de1c1f52ab3c17e031c79853616"
+      },
+      {
+        "case": 3,
+        "slot": 1,
+        "parent_sha256": "2880e203ccc38fae668c3bbfbc95d905895e700d6f5fe92a27aa1804afe6201b",
+        "candidate_sha256": "2880e203ccc38fae668c3bbfbc95d905895e700d6f5fe92a27aa1804afe6201b"
+      },
+      {
+        "case": 4,
+        "slot": 0,
+        "parent_sha256": "c0ac3d5543d1df963287c3b6bb3ab9a93bdd505d9f3e1ed345dda6d7a6561b80",
+        "candidate_sha256": "c0ac3d5543d1df963287c3b6bb3ab9a93bdd505d9f3e1ed345dda6d7a6561b80"
+      },
+      {
+        "case": 4,
+        "slot": 1,
+        "parent_sha256": "144901dfe71f68b12fca29ce8371b95dd044d3e15ee64efd4e292f7fbfa7ca94",
+        "candidate_sha256": "144901dfe71f68b12fca29ce8371b95dd044d3e15ee64efd4e292f7fbfa7ca94"
+      },
+      {
+        "case": 5,
+        "slot": 0,
+        "parent_sha256": "3d617ffdd5ec91c071c75aecda89ba5484c1434267a342c84808f0e1653d7507",
+        "candidate_sha256": "3d617ffdd5ec91c071c75aecda89ba5484c1434267a342c84808f0e1653d7507"
+      },
+      {
+        "case": 5,
+        "slot": 1,
+        "parent_sha256": "1a8c7ccec38a0d89a5ebb5196e0e6a6248c2e9f2b9cecef83f15774c457c26ef",
+        "candidate_sha256": "1a8c7ccec38a0d89a5ebb5196e0e6a6248c2e9f2b9cecef83f15774c457c26ef"
+      },
+      {
+        "case": 6,
+        "slot": 0,
+        "parent_sha256": "54ddab612e2441a0f9b49e82253bb45ca980097e00359662f74d2b0dd232630a",
+        "candidate_sha256": "54ddab612e2441a0f9b49e82253bb45ca980097e00359662f74d2b0dd232630a"
+      },
+      {
+        "case": 6,
+        "slot": 1,
+        "parent_sha256": "96e97c3b2426fbbd8f57809155cb7278430fd76c8f3bc333cd2823c512fae034",
+        "candidate_sha256": "96e97c3b2426fbbd8f57809155cb7278430fd76c8f3bc333cd2823c512fae034"
+      },
+      {
+        "case": 7,
+        "slot": 0,
+        "parent_sha256": "17feca4d3eea8b9b49e6a80a60fb362728ddd3d427b01785c810880b17ec94b2",
+        "candidate_sha256": "17feca4d3eea8b9b49e6a80a60fb362728ddd3d427b01785c810880b17ec94b2"
+      },
+      {
+        "case": 7,
+        "slot": 1,
+        "parent_sha256": "54a26857e10016f6a6bc99bd597c1933408ec0195574416d159aa5e29f16c1ca",
+        "candidate_sha256": "54a26857e10016f6a6bc99bd597c1933408ec0195574416d159aa5e29f16c1ca"
+      },
+      {
+        "case": 8,
+        "slot": 0,
+        "parent_sha256": "25e56c4d9a21b195a7eec54a2efc67364b3c2e7dcb4872376d76aaed3e69303c",
+        "candidate_sha256": "25e56c4d9a21b195a7eec54a2efc67364b3c2e7dcb4872376d76aaed3e69303c"
+      },
+      {
+        "case": 8,
+        "slot": 1,
+        "parent_sha256": "de67fc87968b6e87685ad07c2292a0691d98418ce190d42c188c96a8d72462b3",
+        "candidate_sha256": "de67fc87968b6e87685ad07c2292a0691d98418ce190d42c188c96a8d72462b3"
+      },
+      {
+        "case": 9,
+        "slot": 0,
+        "parent_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d",
+        "candidate_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d"
+      },
+      {
+        "case": 9,
+        "slot": 1,
+        "parent_sha256": "61992e0e5873b022f2db208cbde909bb52e2ecc0ed05493a810ed96ef076705b",
+        "candidate_sha256": "61992e0e5873b022f2db208cbde909bb52e2ecc0ed05493a810ed96ef076705b"
+      },
+      {
+        "case": 10,
+        "slot": 0,
+        "parent_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d",
+        "candidate_sha256": "34d4959704146f3c2aa0751c8c3d4e98670b3ed798c82ee7cea6c1a3e516f64d"
+      },
+      {
+        "case": 10,
+        "slot": 1,
+        "parent_sha256": "61992e0e5873b022f2db208cbde909bb52e2ecc0ed05493a810ed96ef076705b",
+        "candidate_sha256": "61992e0e5873b022f2db208cbde909bb52e2ecc0ed05493a810ed96ef076705b"
+      }
+    ],
+    "model_inference": false
+  },
+  "functional": {
+    "passed": true,
+    "normal_tests_passed": 2,
+    "ASan_UBSan_LeakSanitizer_tests_passed": 2,
+    "initial_ptrace_failure_preserved": true,
+    "initial_commands": [
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+          "--parallel",
+          "2",
+          "--target",
+          "test-qwen-f16-projection",
+          "test-qwen-ssm-operand"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r141-ssm-panel8/functional-build.log"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-f16-projection-and-rope-contract|qwen-ssm-operand-contract)$"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r141-ssm-panel8/functional-test.log"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-asan-20261020",
+          "--parallel",
+          "2",
+          "--target",
+          "test-qwen-f16-projection",
+          "test-qwen-ssm-operand"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r141-ssm-panel8/functional-asan-build.log"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-asan-20261020",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-f16-projection-and-rope-contract|qwen-ssm-operand-contract)$"
+        ],
+        "actual_exit_code": 8,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r141-ssm-panel8/functional-asan-test.log"
+      }
+    ],
+    "untraced_retry_log": "evidence/q2-ar-prefill-recovery-20261019/r141-ssm-panel8/functional-asan-untraced.log",
+    "retry_exit_code": 0,
+    "GPU_used": false
+  },
+  "reviewer_negative_fixture": {
+    "passed": true,
+    "negative_controls_rejected": [
+      "old planar variant",
+      "duplicate projection",
+      "extra launch",
+      "wrong block shape",
+      "changed complete arrays",
+      "unwritten output",
+      "nonfinite timing",
+      "incomplete pack coverage",
+      "skipped timed outputs",
+      "failed close",
+      "invalid independent witness",
+      "one-bit complete array corruption"
+    ],
+    "legacy_planar_log_contract_preserved": true,
+    "GPU_used": false
+  },
+  "runner_fixture": {
+    "passed": true,
+    "stage_inventory_and_bytes": true,
+    "fixture_executable_mode": true,
+    "invalid_inventory_and_hash_rejected": 2,
+    "GPU_execution": false
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 21,
+    "local_artifact_hashes_verified": 20,
+    "remote_only_artifact_hashes_verified": 1,
+    "all_raw_arrays_collected_locally": false,
+    "raw_arrays_retained_remote": true,
+    "remote_complete_array_cpu_replay": true,
+    "strong_sha256": "c9d4eac2af19d4dd4b51724159922ddfee47925e23856af20865365a36e76343",
+    "release_sha256": "f7ffb3c55e48073124763d7d8c0b39ddf480d352ee2df9dc1fdb3c38e5e7fbf7",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "raw_array_sha256": "d21d8ebe2186e10c59bf6375e6cf526dcc2fe65e10b9e2343877c734a88427a3",
+  "raw_array_bytes": 1462789143,
+  "raw_arrays_collected_locally": false,
+  "remote_complete_CPU_replay_identical": true,
+  "artifact_root": "evidence/q2-ar-prefill-recovery-20261019/r142-ssm-panel8",
+  "quality_assessed": false,
+  "unsupported_claims": [
+    "No original-model PP/TG speedup",
+    "No measured achieved DRAM bandwidth/ceiling",
+    "No MTP,concurrency,long-context or task-quality qualification",
+    "No held/released-five-FD claim; standing owner waivers apply"
+  ]
+}

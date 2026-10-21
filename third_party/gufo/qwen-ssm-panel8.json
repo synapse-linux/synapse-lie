@@ -1,0 +1,94 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "local_parent_commit": "e3f5d75ef",
+  "reference": [
+    "DenseF16GEMMKernel/SsmConvBoundaryKernel numerical bodies, provenance in third_party/gufo/qwen-f16-projection-port.json",
+    "Original Q8_0 code/scale reconstruction in kernels/hip/qwen_flash/f16_math.hpp"
+  ],
+  "adaptation": "First-party lossless eight-block272-byte code/scale panel pack/address map. Shared inherited numerical body, geometry and reduction unchanged.",
+  "candidate": [
+    "kernels/hip/qwen_flash/ssm_panel.hip::PackQ8Panel8Kernel",
+    "kernels/hip/qwen_flash/f16_projection.hip::DenseF16SsmPanelKernel"
+  ],
+  "current_caller": "tools/qualification/ssm-planar-gpu.cpp with LIE_QWEN_SSM_PANEL8_DIAGNOSTIC -> pack once -> lie_hip_qwen_ssm_panel_apply; no model caller",
+  "original_weight_bytes_per_tensor": 44564480,
+  "extra_resident_bytes_per_mirror": 44564480,
+  "source_file_unchanged": true,
+  "weight_values_requantized": false,
+  "default_enabled": false,
+  "timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.5729876,
+        "panel_ms": 13.6450272
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 13.435791,
+        "panel_ms": 13.3083944
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 12.9334431,
+        "panel_ms": 13.6702652
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 13.5479879,
+        "panel_ms": 13.3913918
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 12.9281626,
+        "panel_ms": 13.8242207
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 13.5617476,
+        "panel_ms": 13.4675493
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 3,
+        "native_ms": 13.3503132,
+        "panel_ms": 14.0300159
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 3,
+        "native_ms": 13.7384243,
+        "panel_ms": 13.4422312
+      }
+    ],
+    "native_ms_per_call": 4.44778215,
+    "panel_ms_per_call": 4.545870783333333,
+    "latency_delta_pct": 2.205338076940966,
+    "improving_pairs": 3,
+    "model_throughput_claim": false
+  },
+  "qualification_record": "docs/development/validation/qwen-ssm-panel8-2026-10-21.json"
+}

@@ -128,11 +128,18 @@
 #if LIE_QWEN_SSM_PLANAR
       else {
         const std::size_t row=r_block+((p*kBlockThreads+tid)/BK);
+#if LIE_QWEN_SSM_PLANAR == 2
+        const std::size_t block=row*static_cast<std::size_t>(num_kb)+kb;
+        const auto* panel=w_bytes+(block/8)*272;
+        const auto* codes=reinterpret_cast<const uint4*>(panel+16+(block%8)*32);
+        a_d[p]=reinterpret_cast<const std::uint16_t*>(panel)[block%8];
+#else
         const auto* scales=reinterpret_cast<const std::uint16_t*>(
             w_bytes+static_cast<std::size_t>(m)*k);
         const auto* codes=reinterpret_cast<const uint4*>(
             a_ptr[p]+static_cast<std::size_t>(kb)*32);
         a_d[p]=scales[row*static_cast<std::size_t>(num_kb)+kb];
+#endif
         a_codes[p][0]=codes[0];
         a_codes[p][1]=codes[1];
       }

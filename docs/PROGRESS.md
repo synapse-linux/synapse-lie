@@ -23754,3 +23754,45 @@ foreign cleanup or future reservation.
 [Qualification](development/validation/qwen-ssm-group4-2026-10-21.json),
 [model/component report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID-ORDER.md),
 [remaining proposals](development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#proposal-reconciliation-including-unimplemented-mechanisms--october21).
+
+
+## 2026-10-21 — lossless local Q8 panel8 experiment completed
+
+R141 implements an additive C17 nonowning panel plan and diagnostic GPU pack/
+load adapter. Eight original scales followed by their codes occupy272bytes,
+16-byte aligned, with the same44,564,480encoded bytes per SSM matrix. Unlike
+the previous planar layout, scales remain near each local payload group. No
+requantization, geometry/WMMA/reduction/convolution change or model selector.
+Additional mirror memory is explicit; a hypothetical36-tensor mirror costs
+1,604,321,280extra bytes, but none is allocated by the model.
+
+All22parent device functions remain byte-identical. Parent already uses128-bit
+loads; candidate has3925vs3877instructions,219vs220VGPR,21vs19SGPR,same49152B
+LDS and no spills. No dynamic-traffic/occupancy/achieved-bandwidth claim follows.
+Two focused normal CTests and two ASan/UBSan/LSan checks pass. Initial sandbox
+LSan ptrace refusal(exit8) is retained; the untraced retry exits0 with leak
+detection enabled.12negative checker controls and staged inventory/hash tests
+pass. The shared full-array harness preserves the old planar contract.
+
+R142 synthetic fixture/review/launcher exit0. All65536scale-bit patterns and
+256signed codes per scale pack unchanged.22complete array pairs,44FP64witnesses,
+22one-bit rejections,16invalidbindings,3changed-inputgraphreplays and actual
+4-node/two-projection launch proof pass. All48timed complete arrays match
+retained references. Complete operator4.447782->4.545871ms(+2.205% latency),
+only3/6positive pairs, all candidate-first. Preserve all samples and order
+interaction; native default stays selected. No original-model trial is started
+for this component-negative design, and this is not a permanent algorithm veto.
+Packing1.000036/0.512587ms is measured separately, not claimed free.
+
+21hashes verify:20local and the full raw archive retained remotely. A new
+GPU-masked CPU replay reads every array and matches frozen review. Strong
+c9d4eac2af19d4dd4b51724159922ddfee47925e23856af20865365a36e76343;
+releasef7ffb3c55e48073124763d7d8c0b39ddf480d352ee2df9dc1fdb3c38e5e7fbf7.
+Two external scans find owned PID/start/groups absent and KFD empty; unchanged
+model metadata and registry release match. Standing original-FD/GLM-off waivers
+apply with no held-five-FD claim or future grant. No model inference,new MTP,
+concurrency,long-context or task-quality result. Targets remain open.
+
+[Qualification](development/validation/qwen-ssm-panel8-2026-10-21.json),
+[report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md),
+[provenance](../third_party/gufo/qwen-ssm-panel8.json).

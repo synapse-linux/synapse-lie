@@ -40,35 +40,41 @@ def witness_check(w):
   assert math.isfinite(value) and abs(value-reference)<=1e-5*absolute+1e-7,'FP64 witness error'
  assert w['parent_bits']==w['candidate_bits'],'Witness mismatch'
 
-def timing_check(t):
+def timing_check(t,key="planar_ms"):
  assert len(t)==8
  for i,x in enumerate(t):
   assert x['timing_round']==i and x['warmup']==(i<2) and x['first']==i%2 and x['calls']==3
-  for field in ['native_ms','planar_ms']:assert math.isfinite(x[field]) and x[field]>0,'Invalid time'
+  for field in ['native_ms',key]:assert math.isfinite(x[field]) and x[field]>0,'Invalid time'
  native=sum(x['native_ms'] for x in t[2:])/18
- candidate=sum(x['planar_ms'] for x in t[2:])/18
- return dict(pairs=t,native_ms_per_call=native,planar_ms_per_call=candidate,
-   latency_delta_pct=(candidate/native-1)*100,improving_pairs=sum(x['planar_ms']<x['native_ms'] for x in t[2:]),
+ candidate=sum(x[key] for x in t[2:])/18
+ return dict(pairs=t,native_ms_per_call=native,**{("panel_ms_per_call" if key=="panel_ms" else "planar_ms_per_call"):candidate},
+   latency_delta_pct=(candidate/native-1)*100,improving_pairs=sum(x[key]<x['native_ms'] for x in t[2:]),
    model_throughput_claim=False)
 
-def check(root,expected_sha):
- raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- p=json.loads(raw);assert p['schema']=='synapse-lie.ssm-planar-component.v1' and p['cases']==['fixture'] and p['performance_assessed']
- assert p['array_encoding']=='interleaved-16k-v1'
- logs=[json.loads(s)for s in(root/'fixture.jsonl').read_text().splitlines()]
+def log_check(logs,panel):
  assert logs[-1]==dict(complete=True,cases=11,graph_replays=3,refusals=16,closed=True,archive_closed=True,performance_assessed=True)
  cases=[x for x in logs if 'case' in x]
  assert len(cases)==11
  for i,row in enumerate(cases):
-  assert row==dict(case=i,rows=ROWS[i],operand_variant=1,graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2)
+  assert row==dict(case=i,rows=ROWS[i],operand_variant=2 if panel else 1,graph=7<=i<10,mismatched_values=0,guards=True,required_stores=True,arrays=2)
  assert [x for x in logs if 'packing' in x]==[dict(packing=True,scale_bit_patterns=65536,codes_per_scale=256,mirror_bytes=44564480,guards=True)]
  pack=[x for x in logs if 'packing_case' in x];assert len(pack)==2
  for i,x in enumerate(pack):assert x['packing_case']==i and x['bytes']==44564480 and math.isfinite(x['pack_ms']) and x['pack_ms']>0
- timing=timing_check([x for x in logs if 'timing_round' in x])
+ timing=timing_check([x for x in logs if 'timing_round' in x],'panel_ms' if panel else 'planar_ms')
  timed=[x for x in logs if 'timing_full_arrays_verified' in x]
  assert len(timed)==8
  for i,x in enumerate(timed):assert x==dict(timing_full_arrays_verified=True,round=i,banks=3,arms=2,reference_case=10,deduplicated_to_retained_full_arrays=True)
- assert len(logs)==31
+ assert len(logs)==(32 if panel else 31)
+ if panel:assert [x for x in logs if 'panel_dispatch_graph' in x]==[dict(panel_dispatch_graph=True,kernel_nodes=4,block256=4,distinct_projection_functions=2)]
+ return timing,pack
+
+def check(root,expected_sha):
+ raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
+ p=json.loads(raw);assert p['schema'] in ('synapse-lie.ssm-planar-component.v1','synapse-lie.ssm-panel8-component.v1') and p['cases']==['fixture'] and p['performance_assessed']
+ panel=p['schema']=='synapse-lie.ssm-panel8-component.v1'
+ assert p['array_encoding']=='interleaved-16k-v1'
+ logs=[json.loads(s)for s in(root/'fixture.jsonl').read_text().splitlines()]
+ timing,pack=log_check(logs,panel)
  witness=[json.loads(x)for x in(root/'arrays.bin.gz.witness.jsonl').read_text().splitlines()]
  assert len(witness)==44
  for i,w in enumerate(witness):

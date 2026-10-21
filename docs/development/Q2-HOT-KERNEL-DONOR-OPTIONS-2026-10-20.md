@@ -543,3 +543,13 @@ strong order interaction; matched original-model PP changes
 -0.118/+0.040/-0.101/+0.037% at2/4/6/8K. It remains a retained diagnostic,
 not an unimplemented proposal or an admitted speedup. Native default unchanged.
 [Full evidence and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GRID-ORDER.md).
+
+
+R141/R142 add and qualify one concrete P01 load-layout axis: eight original
+Q8blocks grouped as a272-byte local scale/code panel, unchanged total bytes,
+geometry and arithmetic. Exhaustive bit packing, complete arrays and FP64 pass;
+complete SSM latency increases2.205% with3/6order-dependent positive pairs.
+The diagnostic is retained, without a model mirror or default change. This is
+now a measured experiment, not an unimplemented panel8 proposal; broader
+multirow/fragment reuse and HC consumer-boundary work remain open.
+[Detailed result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md).

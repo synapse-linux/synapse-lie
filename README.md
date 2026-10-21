@@ -19,6 +19,10 @@ passes complete numerical checks but has mixed model timings, so native SSM
 remains selected. The [remaining proposal inventory](docs/development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#proposal-reconciliation-including-unimplemented-mechanisms--october21)
 separates unimplemented mechanisms, retained experiments and qualification gaps.
 
+The [lossless local Q8 panel experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md)
+passes numerical checks but increases complete SSM latency by2.205%; it remains
+excluded from model selection and introduces no production mirror allocation.
+
 The shared-core corpus walk now uses
 [automatic temporary checkpoints and replay](docs/development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),
 independently of serving cache quotas. The matched original-weight

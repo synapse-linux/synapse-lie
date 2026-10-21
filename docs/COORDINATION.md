@@ -8632,3 +8632,41 @@ GLM-off waivers apply; there is no held-five-FD assertion. No owned GPU job,
 waiter or reservation remains, and no later window is granted or started.
 Production SSM stays native because matched PP results are mixed; no quality
 assessment or new MTP/concurrency/long-context claim.
+
+### R142 panel8 synthetic qualification frozen — 2026-10-21
+
+`lie-q2-ssm-panel8-20261021-r142`, plan
+`0919a5a7e5dc5194012dc5d8f9e9e74c423fcec727a3a0d1d703ea93ae98fa3f`,
+is one synthetic gfx1151 SSM complete-operator comparison, not model inference.
+The new lossless Q8 panel keeps eight scales and code payloads together with
+16-byte alignment, preserving44,564,480total encoded bytes and all arithmetic.
+The additional immutable mirror coexists with the source; packing is separately
+measured. BM256/BN128/BK2/WM8/WN1, convolution/history and output contracts stay
+native. All22parent device functions are unchanged; no production route exists.
+
+Predecessor R140 strong694950b35b84a2b62b74c941a3ba61d528c0488eac94b20572d9313c2bea60bb,
+release1b80ad2f42ab08782cb5f34a7a65515cc9a72f04f8a4a0df8c641460e321d219,
+registry tail/KFD/boot/modelstat/memory/disk were verified read-only. The runner
+rechecks live conditions before staging; original-FD/GLM-off owner waivers
+apply with no held-five-FD claim. One masked build-info, one fixture<=900s,
+whole<=2400s and CPU<=100C; full arrays/tails,FP64,packing encodings,graph
+selection,all timing samples and independent CPU review before owned strong
+retirement/release/external scans. No remote build/install/tuning/model hash,
+model mutation/foreign cleanup or future grant. Local compiler temperatures
+peaked93.75C and fixtures93.5C, with GPU visibility masked. Initial LSan ptrace
+failure is retained; both untraced sanitizer tests pass.12checker rejection
+controls and stage-inventory/hash refusal tests pass before admission.
+
+
+### R142 closed — 2026-10-21
+
+Synthetic fixture, frozen independent review and launcher exit0;21hashes verify
+(20local plus raw gzip retained remotely). A fresh GPU-masked CPU replay reads
+every complete raw array and reproduces the frozen review. Strong receipt
+`c9d4eac2af19d4dd4b51724159922ddfee47925e23856af20865365a36e76343`,
+release `f7ffb3c55e48073124763d7d8c0b39ddf480d352ee2df9dc1fdb3c38e5e7fbf7`.
+Two external owned PID/start/group scans are empty, KFD empty, modelstat and
+registry release match. Owner original-FD/GLM-off waivers apply; no held-five-FD
+claim. No owned job/waiter/reservation or future grant remains. Complete SSM
+operator latency regresses2.205%; panel8 remains diagnostic-only, with no
+model inference or task-quality claim. No follow-up window is admitted.

@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Local Q8 panel8 experiment](SSM-PANEL8.md): exact numerical/packing checks,
+but2.205% slower complete SSM operator. Native default unchanged; no model
+mirror or throughput claim. All samples and independent release are retained.
+
 [Current-parent SSM group4 qualification](SSM-GRID-ORDER.md) retains exact
 component arrays and all32 model jobs, but no reproducible model gain; native
 SSM remains selected. The audit also fixes padded HIP code-object extraction,

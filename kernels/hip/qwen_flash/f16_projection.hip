@@ -120,6 +120,30 @@ __launch_bounds__(256) __global__ void DenseF16SsmPlanarKernel(
 
 #endif
 
+#if defined(LIE_QWEN_SSM_PANEL8_DIAGNOSTIC) && LIE_QWEN_SSM_PANEL8_DIAGNOSTIC
+// Same BM/BN/BK, cooperative ownership, dequantization and WMMA as the native
+// SSM. Only immutable Q8 load addresses use the lossless local eight-block panels.
+template<int BM=256,int BN=128,int BK=2,int WM=8,int WN=1,int kRowGroup=1,
+         bool kHcMix=false,bool kSsmConv=true,bool kAttention=false,
+         bool kHalfWeights=false,bool kHcUpChains=false,
+         bool kSsmScratchReuse=false,bool kPreparedSsmWeights=false,
+         bool kSsmSlidingEpilogue=false>
+__launch_bounds__(256) __global__ void DenseF16SsmPanelKernel(
+    const void* __restrict__ w, const __half* __restrict__ x,
+    float* __restrict__ y, std::size_t batch, std::size_t runtime_m,
+    std::size_t runtime_k, const __half* xn, __half* mixed_half, void* mixed_q8,
+    const float* conv_w, float* conv_out,
+    AttentionProjectionOutput attention = {}) {
+  static_assert(BM==256&&BN==128&&BK==2&&WM==8&&WN==1&&kRowGroup==1&&
+    kSsmConv&&!kHcMix&&!kAttention&&!kHalfWeights&&!kHcUpChains&&
+    !kSsmScratchReuse&&!kPreparedSsmWeights&&!kSsmSlidingEpilogue);
+#define LIE_QWEN_SSM_PLANAR 2
+#include "f16_projection_body.inc"
+#undef LIE_QWEN_SSM_PLANAR
+}
+
+#endif
+
 #if defined(LIE_QWEN_SSM_WAVE16_DIAGNOSTIC) && LIE_QWEN_SSM_WAVE16_DIAGNOSTIC
 // Same output tile and K16 products, twice the cooperating waves. Two cohorts
 // reuse the native eight transpose slices; no larger LDS allocation is needed.
@@ -512,6 +536,27 @@ extern "C" int lie_hip_qwen_ssm_planar_apply(const lie_qwen_ssm_operand_io *io,
     static_cast<const __half *>(io->input),io->conv_weights,io->history,
     io->qkv,io->convolved,io->rows,p->m,p->k,10240,4,
     static_cast<hipStream_t>(stream),launch);
+  return hipGetLastError()==hipSuccess?0:-3;
+}
+#endif
+
+#if defined(LIE_QWEN_SSM_PANEL8_DIAGNOSTIC) && LIE_QWEN_SSM_PANEL8_DIAGNOSTIC
+extern "C" int lie_hip_qwen_ssm_panel_apply(const lie_qwen_ssm_operand_io *io,
+    const lie_qwen_ssm_panel_plan *p,void *stream) {
+  lie_qwen_f16_projection_plan launch{};
+  if(!lie_qwen_ssm_panel_io_valid(io,p)||
+     !lie_qwen_f16_projection_plan_make(LIE_QWEN_F16_SSM,io->rows,p->m,p->k,&launch))return -1;
+  using namespace lie::qwen_hip::f16_projection;
+  hipLaunchKernelGGL((DenseF16SsmPanelKernel<>),
+    dim3(launch.grid_x,launch.grid_y),dim3(launch.threads),0,
+    static_cast<hipStream_t>(stream),io->operand,
+    static_cast<const __half*>(io->input),io->qkv,io->rows,p->m,p->k,
+    nullptr,nullptr,nullptr,io->conv_weights,io->convolved);
+  if(hipGetLastError()!=hipSuccess)return -3;
+  hipLaunchKernelGGL(SsmConvBoundaryKernel,
+    dim3(launch.boundary_grid_x,launch.boundary_grid_y,3),dim3(256),0,
+    static_cast<hipStream_t>(stream),io->qkv,io->conv_weights,io->history,
+    io->convolved,io->rows,10240,p->m);
   return hipGetLastError()==hipSuccess?0:-3;
 }
 #endif

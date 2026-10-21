@@ -69,5 +69,49 @@ int main(void) {
     CHECK(!lie_qwen_ssm_planar_io_valid(&valid,NULL));
     CHECK(lie_qwen_q8_planar_plan_make(2560,6144,SIZE_MAX,&planar));
     CHECK(!lie_qwen_ssm_planar_io_valid(&valid,&planar));
-    puts("SSM operand budget/span/shape and planar binding contract passed");return 0;
+    lie_qwen_ssm_panel_plan panel,saved;
+    memset(&panel,0xa5,sizeof panel);saved=panel;
+    CHECK(!lie_qwen_ssm_panel_plan_make(16384,2560,44564479,&panel));
+    CHECK(!lie_qwen_ssm_panel_plan_make(16383,2560,SIZE_MAX,&panel));
+    CHECK(!lie_qwen_ssm_panel_plan_make(16384,2528,SIZE_MAX,&panel));
+    CHECK(!lie_qwen_ssm_panel_plan_make(SIZE_MAX,2560,SIZE_MAX,&panel));
+    CHECK(!lie_qwen_ssm_panel_plan_make(16384,2560,SIZE_MAX,NULL));
+    CHECK(!memcmp(&panel,&saved,sizeof panel));
+    CHECK(lie_qwen_ssm_panel_plan_make(16384,2560,44564480,&panel));
+    CHECK(panel.panel_blocks==8&&panel.panel_bytes==272&&
+      panel.mirror_bytes==panel.source_bytes&&panel.blocks%8==0);
+#define BAD_PANEL(field) do {saved=panel;++saved.field;CHECK(!lie_qwen_ssm_panel_plan_valid(&saved));} while(0)
+    BAD_PANEL(abi_version);BAD_PANEL(m);BAD_PANEL(k);BAD_PANEL(blocks);
+    BAD_PANEL(pack_grid);BAD_PANEL(panel_blocks);BAD_PANEL(panel_bytes);
+    BAD_PANEL(source_bytes);BAD_PANEL(mirror_bytes);
+#undef BAD_PANEL
+    CHECK(!lie_qwen_ssm_panel_plan_valid(NULL));
+    CHECK(lie_qwen_ssm_panel_pack_valid(source,panel.source_bytes,
+      operand,panel.mirror_bytes,&panel));
+    CHECK(!lie_qwen_ssm_panel_pack_valid(source,panel.source_bytes-1,
+      operand,panel.mirror_bytes,&panel));
+    CHECK(!lie_qwen_ssm_panel_pack_valid(source,panel.source_bytes,
+      operand,panel.mirror_bytes-1,&panel));
+    CHECK(!lie_qwen_ssm_panel_pack_valid(source,panel.source_bytes,
+      (void*)source,panel.mirror_bytes,&panel));
+    CHECK(!lie_qwen_ssm_panel_pack_valid(source,panel.source_bytes,
+      (void*)((uintptr_t)operand+2),panel.mirror_bytes,&panel));
+    CHECK(!lie_qwen_ssm_panel_pack_valid((void*)(UINTPTR_MAX-1),panel.source_bytes,
+      operand,panel.mirror_bytes,&panel));
+    io=valid;io.operand_bytes=panel.mirror_bytes;
+    CHECK(lie_qwen_ssm_panel_io_valid(&io,&panel));
+    io.operand_bytes--;CHECK(!lie_qwen_ssm_panel_io_valid(&io,&panel));
+    io=valid;io.operand_bytes=panel.mirror_bytes;io.input=io.operand;
+    CHECK(!lie_qwen_ssm_panel_io_valid(&io,&panel));
+    CHECK(!lie_qwen_ssm_panel_io_valid(NULL,&panel));
+    CHECK(!lie_qwen_ssm_panel_io_valid(&valid,NULL));
+    // Every panel byte is owned exactly once; codes are16-byte aligned.
+    unsigned char mapped[272]={0};
+    for(unsigned b=0;b<8;++b){
+      CHECK((16+32*b)%16==0);
+      for(unsigned i=0;i<2;++i)CHECK(mapped[2*b+i]++==0);
+      for(unsigned i=0;i<32;++i)CHECK(mapped[16+32*b+i]++==0);
+    }
+    for(unsigned i=0;i<272;++i)CHECK(mapped[i]==1);
+    puts("SSM operand budget/span/shape, planar and panel binding contracts passed");return 0;
 }

@@ -20,6 +20,13 @@ int lie_hip_qwen_ssm_operand_apply(const lie_qwen_ssm_operand_io *,
 int lie_hip_qwen_ssm_planar_apply(const lie_qwen_ssm_operand_io *,
     const lie_qwen_q8_planar_plan *,void *stream);
 #endif
+#if defined(LIE_QWEN_SSM_PANEL8_DIAGNOSTIC) && LIE_QWEN_SSM_PANEL8_DIAGNOSTIC
+/* Diagnostic-only immutable panel; same enqueue/completion contract above. */
+int lie_hip_qwen_ssm_panel_pack(const void *,size_t,void *,size_t,
+    const lie_qwen_ssm_panel_plan *,void *stream);
+int lie_hip_qwen_ssm_panel_apply(const lie_qwen_ssm_operand_io *,
+    const lie_qwen_ssm_panel_plan *,void *stream);
+#endif
 #ifdef __cplusplus
 }
 #endif

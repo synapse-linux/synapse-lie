@@ -87,6 +87,13 @@ are unchanged.
   pass. Keep native SSM and the diagnostic; no minimum-gain veto, MTP resumption
   or target closure. [Receipt](validation/qwen-ssm-group4-2026-10-21.json).
 
+  R141/R142 implement a distinct local eight-block Q8 panel at unchanged
+  encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
+  exhaustive scale/code packing and48timedarrays pass; complete operator
+  latency4.447782->4.545871ms(+2.205%),3/6pairs with order interaction.
+  Native default retained, no model mirrors.21hashes,full CPU replay and
+  external release verify. This closes one implementation experiment, not
+  the larger fixed-path item or any target. [Record](validation/qwen-ssm-panel8-2026-10-21.json).
   R106 tests one lossless planar SSM operand axis: exact numerical output,
   but+2.455% complete-operator latency. It is excluded from production;
   R107 preserves all22 original device functions and verifies the selected

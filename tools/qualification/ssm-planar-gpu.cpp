@@ -19,6 +19,31 @@
 #include <vector>
 #include <string>
 
+// Share complete-output qualification across two distinct load layouts.
+#if defined(LIE_QWEN_SSM_PANEL8_DIAGNOSTIC) && LIE_QWEN_SSM_PANEL8_DIAGNOSTIC
+using OperandPlan=lie_qwen_ssm_panel_plan;
+static constexpr auto MakePlan=lie_qwen_ssm_panel_plan_make;
+static constexpr auto PackOperand=lie_hip_qwen_ssm_panel_pack;
+static constexpr auto ApplyOperand=lie_hip_qwen_ssm_panel_apply;
+static constexpr unsigned kVariant=2;
+static constexpr bool kPanel=true;
+static constexpr const char* kOperator="ssm-panel8-q8-operand";
+static constexpr const char* kTimingField="panel_ms";
+static size_t CodeOffset(const OperandPlan&,size_t b){return (b/8)*272+16+(b%8)*32;}
+static size_t ScaleOffset(const OperandPlan&,size_t b){return (b/8)*272+2*(b%8);}
+#else
+using OperandPlan=lie_qwen_q8_planar_plan;
+static constexpr auto MakePlan=lie_qwen_q8_planar_plan_make;
+static constexpr auto PackOperand=lie_hip_qwen_q8_planar_pack;
+static constexpr auto ApplyOperand=lie_hip_qwen_ssm_planar_apply;
+static constexpr unsigned kVariant=1;
+static constexpr bool kPanel=false;
+static constexpr const char* kOperator="ssm-planar-q8-operand";
+static constexpr const char* kTimingField="planar_ms";
+static size_t CodeOffset(const OperandPlan&,size_t b){return b*32;}
+static size_t ScaleOffset(const OperandPlan& p,size_t b){return p.scales_offset+b*2;}
+#endif
+
 static void check(hipError_t error) {
   if(error!=hipSuccess)throw std::runtime_error(hipGetErrorString(error));
 }
@@ -80,7 +105,7 @@ static std::uint64_t compare(gzFile output,unsigned trial,unsigned n,unsigned sl
 }
 int main(int argc,char**argv) {
   if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
-    std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"ssm-planar-q8-operand\",\"performance_assessed\":false}");
+    std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"performance_assessed\":false}\n",kOperator);
     return 0;
   }
   if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
@@ -120,8 +145,8 @@ int main(int argc,char**argv) {
     for(std::size_t i=G;i<hc.size()-G;++i)hc[i]=(int(random_word(state)%65)-32)/128.0f;
     for(std::size_t i=G;i<hh.size()-G;++i)hh[i]=(int(random_word(state)%65)-32)/32.0f;
     put(weights,hw,owned.stream);put(input,hx,owned.stream);put(conv,hc,owned.stream);put(history,hh,owned.stream);
-    lie_qwen_q8_planar_plan plan{};
-    require(lie_qwen_q8_planar_plan_make(M,K,44564480,&plan),"Plan refused");
+    OperandPlan plan{};
+    require(MakePlan(M,K,44564480,&plan),"Plan refused");
     auto*operand=owned.take<unsigned char>(plan.mirror_bytes+2*G*4);
     unsigned packing_case=0;
     auto prepare=[&](const std::vector<unsigned char>& bytes){
@@ -129,7 +154,7 @@ int main(int argc,char**argv) {
       check(hipMemsetAsync(operand,0xa5,plan.mirror_bytes+8*G,owned.stream));
       hipEvent_t start=nullptr,stop=nullptr;check(hipEventCreate(&start));check(hipEventCreate(&stop));
       check(hipEventRecord(start,owned.stream));
-      require(lie_hip_qwen_q8_planar_pack(weights+G*4,W,operand+G*4,
+      require(PackOperand(weights+G*4,W,operand+G*4,
         plan.mirror_bytes,&plan,owned.stream)==0,"Operand pack refused");
       check(hipEventRecord(stop,owned.stream));check(hipEventSynchronize(stop));
       float pack_ms=0;check(hipEventElapsedTime(&pack_ms,start,stop));
@@ -140,9 +165,9 @@ int main(int argc,char**argv) {
       for(unsigned i=0;i<G*4;++i)require(packed[i]==0xa5&&
         packed[packed.size()-1-i]==0xa5,"Planar pack guard");
       for(std::size_t b=0;b<plan.blocks;++b){
-        require(!std::memcmp(packed.data()+G*4+b*32,
+        require(!std::memcmp(packed.data()+G*4+CodeOffset(plan,b),
           bytes.data()+G*4+b*34+2,32),"Planar code bits changed");
-        require(!std::memcmp(packed.data()+G*4+plan.scales_offset+b*2,
+        require(!std::memcmp(packed.data()+G*4+ScaleOffset(plan,b),
           bytes.data()+G*4+b*34,2),"Planar scale bits changed");
       }
       return packed;
@@ -164,7 +189,7 @@ int main(int argc,char**argv) {
     auto launch=[&](unsigned n,unsigned mode){
       require(lie_hip_qwen_f16_ssm(weights+G*4,input+G,conv+G,history+G,qa+G,va+G,n,M,K,C,4,owned.stream),"Parent refused");
       (void)mode;const auto io=binding(n);
-      require(lie_hip_qwen_ssm_planar_apply(&io,&plan,owned.stream)==0,"Candidate refused");
+      require(ApplyOperand(&io,&plan,owned.stream)==0,"Candidate refused");
       check(hipGetLastError());
     };
     auto blank=[&]{
@@ -222,13 +247,30 @@ int main(int argc,char**argv) {
       std::fflush(stdout);++cases;
     };
     const auto original_input=hx;
-    for(unsigned mode:{1u}){
+    for(unsigned mode:{kVariant}){
       hx=original_input;put(input,hx,owned.stream);
       for(unsigned n:{1024u,1025u,1055u,1056u,2047u,2048u,2049u}){
         blank();launch(n,mode);check(hipStreamSynchronize(owned.stream));verify(n,mode,false);
       }
       blank();check(hipStreamBeginCapture(owned.stream,hipStreamCaptureModeThreadLocal));
       launch(2048,mode);check(hipStreamEndCapture(owned.stream,&owned.graph));
+      if constexpr(kPanel){
+        size_t count=0;check(hipGraphGetNodes(owned.graph,nullptr,&count));
+        require(count==4,"Expected two kernels per complete SSM arm");
+        std::vector<hipGraphNode_t> nodes(count);check(hipGraphGetNodes(owned.graph,nodes.data(),&count));
+        unsigned projections=0,boundaries=0;void* functions[2]{};
+        for(auto node:nodes){
+          hipGraphNodeType type{};check(hipGraphNodeGetType(node,&type));
+          require(type==hipGraphNodeTypeKernel,"Unexpected graph node");
+          hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(node,&p));
+          require(p.blockDim.x==256&&p.blockDim.y==1&&p.blockDim.z==1,"Unexpected block shape");
+          if(p.gridDim.x==16&&p.gridDim.y==64&&p.gridDim.z==1){
+            require(projections<2,"Extra projection");functions[projections++]=p.func;
+          }else{require(p.gridDim.x==40&&p.gridDim.y==64&&p.gridDim.z==3,"Unexpected boundary");++boundaries;}
+        }
+        require(projections==2&&boundaries==2&&functions[0]!=functions[1],"Parent/panel entry mismatch");
+        std::puts("{\"panel_dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":4,\"distinct_projection_functions\":2}");
+      }
       check(hipGraphInstantiate(&owned.replay,owned.graph,nullptr,nullptr,0));
       for(unsigned pass=0;pass<3;++pass){
         for(std::size_t i=G;i<hx.size()-G;++i)
@@ -240,7 +282,7 @@ int main(int argc,char**argv) {
       check(hipGraphDestroy(owned.graph));owned.graph=nullptr;
     }
     auto refused=[&](lie_qwen_ssm_operand_io io){
-      require(lie_hip_qwen_ssm_planar_apply(&io,&plan,owned.stream)==-1,
+      require(ApplyOperand(&io,&plan,owned.stream)==-1,
         "Invalid operand binding admitted");++refusals;
     };
     blank();
@@ -266,7 +308,7 @@ int main(int argc,char**argv) {
     require(get(weights,hw.size())==hw&&get(input,hx.size())==hx&&
             get(conv,hc.size())==hc&&get(history,hh.size())==hh,"Input mutation");
     require(get(operand,original_operand.size())==original_operand,"Immutable operand mutation");
-    blank();launch(2048,1);check(hipStreamSynchronize(owned.stream));verify(2048,1,false);
+    blank();launch(2048,1);check(hipStreamSynchronize(owned.stream));verify(2048,kVariant,false);
     const auto reference_q=get(qa,Q+2*G),reference_v=get(va,V+2*G);
     constexpr unsigned banks=3;
     unsigned char* bank_w[banks]{};unsigned char* bank_p[banks]{};
@@ -275,7 +317,7 @@ int main(int argc,char**argv) {
       bank_w[bank]=owned.take<unsigned char>(W);
       bank_p[bank]=owned.take<unsigned char>(plan.mirror_bytes);
       check(hipMemcpyAsync(bank_w[bank],weights+G*4,W,hipMemcpyDeviceToDevice,owned.stream));
-      require(lie_hip_qwen_q8_planar_pack(bank_w[bank],W,bank_p[bank],plan.mirror_bytes,&plan,owned.stream)==0,"Timing pack refused");
+      require(PackOperand(bank_w[bank],W,bank_p[bank],plan.mirror_bytes,&plan,owned.stream)==0,"Timing pack refused");
       for(unsigned arm=0;arm<2;++arm){
         bank_q[arm][bank]=owned.take<float>(Q+2*G);bank_v[arm][bank]=owned.take<float>(V+2*G);
         check(hipMemsetAsync(bank_q[arm][bank],0xa5,(Q+2*G)*4,owned.stream));
@@ -290,7 +332,7 @@ int main(int argc,char**argv) {
         if(arm==0)require(lie_hip_qwen_f16_ssm(bank_w[bank],input+G,conv+G,history+G,
           bank_q[arm][bank]+G,bank_v[arm][bank]+G,2048,M,K,C,4,owned.stream),"Timing parent refused");
         else {auto io=binding(2048);io.operand=bank_p[bank];io.qkv=bank_q[arm][bank]+G;io.convolved=bank_v[arm][bank]+G;
-          require(lie_hip_qwen_ssm_planar_apply(&io,&plan,owned.stream)==0,"Timing planar refused");}
+          require(ApplyOperand(&io,&plan,owned.stream)==0,"Timing planar refused");}
       }
       check(hipStreamEndCapture(owned.stream,&timing_graphs[arm]));
       check(hipGraphInstantiate(&timing_replays[arm],timing_graphs[arm],nullptr,nullptr,0));
@@ -307,8 +349,8 @@ int main(int argc,char**argv) {
         require(std::isfinite(elapsed[arm])&&elapsed[arm]>0,"Invalid event time");
       }
       // Retain every timing pair, including the marked warmups and slow runs.
-      std::printf("{\"timing_round\":%u,\"warmup\":%s,\"first\":%u,\"calls\":3,\"native_ms\":%.9g,\"planar_ms\":%.9g}\n",
-        round,round<2?"true":"false",round%2,elapsed[0],elapsed[1]);
+      std::printf("{\"timing_round\":%u,\"warmup\":%s,\"first\":%u,\"calls\":3,\"native_ms\":%.9g,\"%s\":%.9g}\n",
+        round,round<2?"true":"false",round%2,elapsed[0],kTimingField,elapsed[1]);
       for(unsigned arm=0;arm<2;++arm)for(unsigned bank=0;bank<banks;++bank){
         auto q=get(bank_q[arm][bank],Q+2*G),v=get(bank_v[arm][bank],V+2*G);
         require(!std::memcmp(q.data(),reference_q.data(),q.size()*4)&&
