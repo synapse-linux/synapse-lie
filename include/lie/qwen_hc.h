@@ -101,6 +101,20 @@ bool lie_qwen_hc_cache_rows_plan_make(uint32_t storage_type, uint32_t rows,
 /* Existing geometry/eligibility only. No allocation, device access, scheduling
  * or precision change. Invalid/index-overflow leaves output unchanged. */
 bool lie_qwen_hc_plan_make(lie_qwen_hc_operation,const lie_qwen_hc_shape *,lie_qwen_hc_plan *);
+/* Diagnostic prefill-only original F16 HC-down/SiLU/narrow chain. Borrowed,
+ * nonoverlapping spans; final activated F32 is still published. No allocation
+ * or default selection. Refusal leaves the output plan unchanged. */
+typedef struct {
+ const void *weights,*input;
+ float *activated;
+ void *half;
+ size_t weight_bytes,input_bytes,activated_bytes,half_bytes;
+ uint32_t rows,m,k,streams;
+} lie_qwen_hc_down_chain_bindings;
+typedef struct { uint32_t grid_x,grid_y,threads; float scale; }
+ lie_qwen_hc_down_chain_plan;
+bool lie_qwen_hc_down_chain_plan_make(const lie_qwen_hc_down_chain_bindings *,
+ lie_qwen_hc_down_chain_plan *);
 #ifdef __cplusplus
 }
 #endif

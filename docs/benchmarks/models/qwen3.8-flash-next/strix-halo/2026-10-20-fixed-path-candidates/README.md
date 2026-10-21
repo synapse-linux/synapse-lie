@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[HC-down/SiLU/narrow component](HC-DOWN-CHAIN.md) passes exactF32/half gates
+after a retained compiler-rounding correction. Complete operator latency
+improves1.861%,11/12pairs; actual original-model integration and PP/TG
+qualification remain pending. No automatic promotion from this component.
+
 [Local Q8 panel8 experiment](SSM-PANEL8.md): exact numerical/packing checks,
 but2.205% slower complete SSM operator. Native default unchanged; no model
 mirror or throughput claim. All samples and independent release are retained.

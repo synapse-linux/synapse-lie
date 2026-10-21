@@ -1,0 +1,150 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "inherited_sources": [
+    {
+      "source": "Aristo94/GSQHalo.cpp",
+      "pin": "5fc881b114c1ea130f5df6a30a98be2f8d397de6",
+      "file": "ggml/src/ggml-cuda/mmb.cu",
+      "boundary": "Existing owned HC-down fragment loaders and twoK16chains; ggml MIT notice retained in hc_down_f16.hip"
+    },
+    {
+      "source": "gufo-org/gufo",
+      "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "boundary": "Existing SiluF/activation/narrow helpers, provenance in scalar.hpp and activations.hip"
+    }
+  ],
+  "local_parent_commit": "8265c1f83",
+  "adaptation": "First-party producer epilogue fuses original matrix finalFP32sum,scale0.25/SiLU,FP32publication andRNhalf. Two explicit register boundaries preserve both prior materialization rounds. Shared numerical body avoids duplicated matrix implementation.",
+  "candidate_files": [
+    "kernels/hip/qwen_flash/hc_down_f16.hip",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc",
+    "src/models/qwen_hc.c"
+  ],
+  "current_caller": "Synthetic tools/qualification/hc-down-chain-gpu.cpp -> lie_hip_qwen_hc_down_silu_half; no original-model call yet",
+  "default_enabled": false,
+  "arithmetic_contract": "Exact parent final activatedF32 and half outputs; no weight/precision/state change",
+  "parent_GPU_functions_identical": 8,
+  "component_timing": {
+    "pairs": [
+      {
+        "timing_round": 0,
+        "warmup": true,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 33.6245842,
+        "fused_ms": 32.6125679
+      },
+      {
+        "timing_round": 1,
+        "warmup": true,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 33.8742142,
+        "fused_ms": 33.6127052
+      },
+      {
+        "timing_round": 2,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.4705582,
+        "fused_ms": 33.980896
+      },
+      {
+        "timing_round": 3,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.1369286,
+        "fused_ms": 33.8390541
+      },
+      {
+        "timing_round": 4,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.5792389,
+        "fused_ms": 33.4399872
+      },
+      {
+        "timing_round": 5,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.0821266,
+        "fused_ms": 33.4961891
+      },
+      {
+        "timing_round": 6,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.6511574,
+        "fused_ms": 33.7132187
+      },
+      {
+        "timing_round": 7,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.3367653,
+        "fused_ms": 33.5852242
+      },
+      {
+        "timing_round": 8,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.7548752,
+        "fused_ms": 33.6807404
+      },
+      {
+        "timing_round": 9,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.5445213,
+        "fused_ms": 34.3011665
+      },
+      {
+        "timing_round": 10,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.7065163,
+        "fused_ms": 33.7881355
+      },
+      {
+        "timing_round": 11,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.1187668,
+        "fused_ms": 34.3405228
+      },
+      {
+        "timing_round": 12,
+        "warmup": false,
+        "first": 0,
+        "calls": 48,
+        "parent_ms": 34.7538376,
+        "fused_ms": 33.6477051
+      },
+      {
+        "timing_round": 13,
+        "warmup": false,
+        "first": 1,
+        "calls": 48,
+        "parent_ms": 34.3488045,
+        "fused_ms": 33.9757347
+      }
+    ],
+    "parent_ms_per_call": 0.7178543345486111,
+    "fused_ms_per_call": 0.7044940526041666,
+    "latency_delta_percent": -1.8611410841233522,
+    "improving_pairs": 11,
+    "measured_pairs": 12,
+    "model_throughput_claim": false
+  },
+  "qualification": "docs/development/validation/qwen-hc-down-chain-2026-10-21.json"
+}

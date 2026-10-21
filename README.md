@@ -23,6 +23,11 @@ The [lossless local Q8 panel experiment](docs/benchmarks/models/qwen3.8-flash-ne
 passes numerical checks but increases complete SSM latency by2.205%; it remains
 excluded from model selection and introduces no production mirror allocation.
 
+The [HC-down/SiLU/narrow component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md)
+preserves exact F32/half outputs and reduces synthetic operator latency by1.861%.
+It still requires actual-model integration and PP/TG qualification; production
+selection remains unchanged.
+
 The shared-core corpus walk now uses
 [automatic temporary checkpoints and replay](docs/development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),
 independently of serving cache quotas. The matched original-weight

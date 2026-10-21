@@ -5,7 +5,37 @@
 #include <stdio.h>
 #include <string.h>
 #define CHECK(x) do { if(!(x)) { fprintf(stderr,"HC contract failed at %d: %s\n",__LINE__,#x);return 1; } } while(0)
+static int down_chain_contract(void) {
+ lie_qwen_hc_down_chain_bindings b={
+  (void*)(uintptr_t)0x10000000,(void*)(uintptr_t)0x20000000,
+  (void*)(uintptr_t)0x30000000,(void*)(uintptr_t)0x40000000,
+  320u*10240u*2u,8192u*10240u*2u,8192u*320u*4u,8192u*320u*2u,
+  2048,320,10240,4};
+ const lie_qwen_hc_down_chain_bindings good=b;
+ lie_qwen_hc_down_chain_plan p,old;memset(&p,0xa5,sizeof p);old=p;
+ CHECK(!lie_qwen_hc_down_chain_plan_make(NULL,&p));
+ CHECK(!lie_qwen_hc_down_chain_plan_make(&b,NULL));
+ CHECK(!memcmp(&p,&old,sizeof p));
+ for(unsigned n=96;n<=8192;++n){b.rows=n;
+  CHECK(lie_qwen_hc_down_chain_plan_make(&b,&p));
+  CHECK(p.grid_x==5&&p.grid_y==(n+31)/32&&p.threads==256&&p.scale==0.25f);
+ }
+ b=good;
+#define REFUSE(field,value) do {b=good;b.field=(value);p=old;CHECK(!lie_qwen_hc_down_chain_plan_make(&b,&p));CHECK(!memcmp(&p,&old,sizeof p));}while(0)
+ REFUSE(rows,0);REFUSE(rows,95);REFUSE(rows,8193);REFUSE(rows,UINT32_MAX);
+ REFUSE(m,319);REFUSE(m,321);REFUSE(k,10208);REFUSE(streams,3);
+ REFUSE(weights,NULL);REFUSE(input,NULL);REFUSE(activated,NULL);REFUSE(half,NULL);
+ REFUSE(weight_bytes,320u*10240u*2u-1);REFUSE(input_bytes,2048u*10240u*2u-1);
+ REFUSE(activated_bytes,2048u*320u*4u-1);REFUSE(half_bytes,2048u*320u*2u-1);
+ REFUSE(weights,(void*)(uintptr_t)0x10000002);REFUSE(input,(void*)(uintptr_t)0x20000002);
+ REFUSE(activated,(void*)(uintptr_t)0x30000001);REFUSE(half,(void*)(uintptr_t)0x40000001);
+ REFUSE(input,good.weights);REFUSE(activated,(void*)good.input);REFUSE(half,good.activated);
+ REFUSE(input,(void*)(UINTPTR_MAX-15));REFUSE(half_bytes,SIZE_MAX);
+#undef REFUSE
+ return 0;
+}
 int main(void) {
+    CHECK(down_chain_contract()==0);
     lie_qwen_hc_plan p;
     lie_qwen_hc_shape s={1,2560,4,10,8,257,320,false};
     CHECK(lie_qwen_hc_plan_make(LIE_QWEN_HC_COMBINE_F32,&s,&p)&&p.grid_y==4&&p.threads==256);

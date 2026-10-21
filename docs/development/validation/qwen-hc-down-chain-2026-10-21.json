@@ -1,0 +1,385 @@
+{
+  "schema": "synapse-lie.qwen-hc-down-chain-qualification.v1",
+  "passed": true,
+  "production_promoted": false,
+  "model_inference": false,
+  "model_runtime_integration": false,
+  "decision": "Retain positive exact complete down/SiLU/narrow component. Whole-model runtime integration and matched PP2048/TG128 qualification are required before automatic selection. No minimum gain threshold.",
+  "plan_sha256": "9641f40603affdf334449a6ccac49cb25d68c74b89120a60bc650ab30bb4407c",
+  "fixture_sha256": "be3a22c9244cd48bb2779ba41aff89e0f8792b7fd7c44d01ca10a5cf4d7e8343",
+  "source_sha256": {
+    "include/lie/hip_qwen_matrix.h": "c2200284b4b57577a5004944be0705a4157df67376bc6062385fb37af350b97e",
+    "include/lie/qwen_hc.h": "a046ade604f03cd0d875be4f78a8b940c12e0fd5396741aee1c2a4b1f25d4232",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "bb0c5ea29869d3aa65e044221518ac6ff37d5300e3a87cc1183fad970d18c854",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "3687025ea3f0a168bf11cdd630a0694f23cde1fd0249807661bdb4086c723e3a",
+    "kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51",
+    "src/models/qwen_hc.c": "064910c02d2383e6877a102d6a513c38431f9f39f275b1fdaee637c1383e0e2e",
+    "tests/test_qwen_hc.c": "1acd41fcc6a5b4262387fc4da5c0e6d160e988006a380a2b6f70c5959c224703",
+    "tools/qualification/hc-down-chain-gpu.cpp": "0c643d7e3b861b7e45bf65e6d11936f35735324665d3eca2d08f2c4873232288",
+    "tools/qualification/hc_down_chain/CMakeLists.txt": "bab06415fbb9c21406784db87c3d0f61705d3a714cd8f66d97e509a325efd811",
+    "tools/qualification/review-hc-down-chain.py": "715b03b9273c27b44e51b97c62768961ba0041bcbf46d4569afe8d629ef70738"
+  },
+  "hypothesis": {
+    "actual_caller": "Executor::HcMixPrepared raw F16 pair -> Dense(m.down) -> SiluScale(s.lo,1/4) -> NarrowActivations(s.lo,s.hc_gate,false); raw scalar/MTP/Q8 paths remain native",
+    "arithmetic_width": "Original F16weights/inputs;twoFP32WMMAchains;FP32SiLU thenF16RN;noquantizationchange",
+    "bandwidth": "Unclassified; no measured DRAM ceiling or achieved-bandwidth claim",
+    "default_changed": false,
+    "historical_attribution": {
+      "down_96_calls_ms": 82.522189,
+      "narrow_96_calls_ms": 0.704912,
+      "profile": "r78-planar-decode-profile/kernel-costs.csv control prefill PP2048",
+      "scope": "Historical selected exact numerical bodies, not fresh R136 elapsed times. The targeted separate elementwise passes total1.574242ms, not all82.522ms of matrix work.",
+      "silu_96_calls_ms": 0.86933
+    },
+    "logical_bytes": {
+      "conditional_removed_bytes_per_call": 7864320,
+      "new_PP_tokens": 2048,
+      "one_F32_plane": 2621440,
+      "rank": 320,
+      "scope": "Logical payloads, not observed DRAM transactions or predicted speedup. Keep finalF32/F16 outputs."
+    },
+    "model_selected": false,
+    "numerical_contract": "Exact-to-parent final activatedF32 andF16, explicit register rounding anchor after two K16 chains before scale; original genericSiLU fastmath contract. Independent FP64 dot/SiLU witnesses plus deliberately corrupt outputs.",
+    "required_gates": [
+      "Native HC-down and activation GPU functions preserved",
+      "C17 valid spans/shape/alias/budget and refusal; no allocations",
+      "FullF32/F16 arrays/guards/tails/changed-inputgraphs and independent witnesses before timing",
+      "Alltimed fullarrays against per-bank references,2markedwarmups12alternatingpairs,complete3kernelcontrolvs1candidate",
+      "Model actualcaller and C17owner integration only after measured component result"
+    ],
+    "sole_axis": "Perform the same final FP32 sum, scaledSiLU and RN half conversion in the existing HC-down output epilogue. Keep activated F32 publication too, remove raw store plus separate SiLU/narrow reads; no geometry/weights/K16 reduction/normalization change.",
+    "stage": "Original F16 HC-down prefill -> SiLU(scale0.25) -> F16 narrowing; fused epilogue only"
+  },
+  "resources": {
+    "candidate": [
+      {
+        ".group_segment_fixed_size": 50688,
+        ".kernarg_segment_size": 44,
+        ".max_flat_workgroup_size": 256,
+        ".name": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownBk256KernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_Pfiiiii",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 22,
+        ".sgpr_spill_count": 0,
+        ".vgpr_count": 138,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32
+      },
+      {
+        ".group_segment_fixed_size": 50688,
+        ".kernarg_segment_size": 60,
+        ".max_flat_workgroup_size": 256,
+        ".name": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 26,
+        ".sgpr_spill_count": 0,
+        ".vgpr_count": 138,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32
+      }
+    ],
+    "parent": [
+      {
+        ".group_segment_fixed_size": 50688,
+        ".kernarg_segment_size": 44,
+        ".max_flat_workgroup_size": 256,
+        ".name": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownBk256KernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_Pfiiiii",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 22,
+        ".sgpr_spill_count": 0,
+        ".vgpr_count": 138,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32
+      }
+    ]
+  },
+  "loaded_module_audit": {
+    "exact_parent_activation_functions": 7,
+    "exact_parent_hc_down_functions": 1,
+    "fixture_sha256": "be3a22c9244cd48bb2779ba41aff89e0f8792b7fd7c44d01ca10a5cf4d7e8343",
+    "loaded_function_inventory": {
+      "_ZN3lie8qwen_hip11activations12_GLOBAL__N_112NarrowKernelI12hip_bfloat16EEvPKfPT_m": "d9d7074683cda4cd06d733c984ac1095ab19738dfe8a10c58bc43c010c854968",
+      "_ZN3lie8qwen_hip11activations12_GLOBAL__N_112NarrowKernelI6__halfEEvPKfPT_m": "e95653c2434ee37bf5f6c4a9b32f6a8da59926518fca05aa703ebb466d2b4ec1",
+      "_ZN3lie8qwen_hip11activations12_GLOBAL__N_112SwigluKernelEPfPKfm": "d5d2d7a24e84a7ae6ad53ee5e21b958d6d89c074319158522a70f5478f8939a5",
+      "_ZN3lie8qwen_hip11activations12_GLOBAL__N_115SiluScaleKernelEPffm": "22c94b2374185f28a93b67c1350d1ba7380e1572594dd2d0fab8fb35bc43cd26",
+      "_ZN3lie8qwen_hip11activations12_GLOBAL__N_115WidenHalfKernelEPK6__halfPfm": "14ec3e8e1944e15afc6a60acf02379432909de13a81d609fecdc890e2ad4064e",
+      "_ZN3lie8qwen_hip11activations12_GLOBAL__N_116SigmoidMulKernelEPfPKfm": "fa47ca68f671663fbfa042c7245fbb5afac7194e39fa261d7b65f3c9dab895ea",
+      "_ZN3lie8qwen_hip11activations12_GLOBAL__N_116SwigluHalfKernelEPKfS4_P6__halfm": "07448245f567972f17bb4dbeb383615f7cc23d17dbdea1ba8f4834d3d8c77439",
+      "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_117HcDownBk256KernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_Pfiiiii": "7f44f51323f4d5c091b6c8bfe007184d9977223a15ca2e48f551116564a91ff4",
+      "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_120HcDownSiluHalfKernelILi64ELi32ELi16ELi16ELi256ELi1EEEvPKtS5_PfiiiiiP6__halff": "3842d13cb9aae92e723fd8ffc3055b656d7104a65776bca6ceb9c55b2536c106"
+    },
+    "new_candidate_functions": 1,
+    "passed": true
+  },
+  "rounding_correction": {
+    "corrected_mixed_half_fma_count": 0,
+    "corrected_separate_RN_half_convert_count": 8,
+    "explanation": "Initial fastmath fused final SiLU multiply directly into half FMA, bypassing parent F32 round. Second register anchor preserves that boundary, emitting separate FP32 multiply then native RN conversion.",
+    "initial_fused_half_fma_count": 8,
+    "parent_matrix_function_identical": true,
+    "passed": true
+  },
+  "initial_failure": {
+    "passed": false,
+    "expected_numerical_failure_preserved": true,
+    "artifact_hashes_verified": 20,
+    "all_raw_arrays_collected_locally": true,
+    "raw_archive_sha256": "e16bba82b4823108c04601e79c89e38555a130e8412bfadf98feb219a080b655",
+    "strong_sha256": "c8985e6e8c3f426beca5b8d867644db661d1690f9c77182ff6f775fb614be2d9",
+    "release_sha256": "e7f80563b37dd92ae8d58b33287c6b170e5c226e26bd0edc026d67e7517d012f",
+    "external_passed": true,
+    "actual_launch_exit": 1,
+    "quality_assessed": false,
+    "failure": "case97 F32exact buthalf differs; first96case retained; no timing run"
+  },
+  "initial_failure_partial_replay": {
+    "passed": true,
+    "scope": "Only first96-row case was archived by original harness; failing97-row arrays were not retained. No replay or numerical claim for the missing failing case. Corrected harness archives before assertions.",
+    "full_array_pairs_verified": 2,
+    "fp64_witnesses": 12,
+    "fp64_max_abs": 2.5754876010530836e-05,
+    "missing_failed_case_arrays": true
+  },
+  "numerical_review": {
+    "passed": true,
+    "plan_sha256": "9641f40603affdf334449a6ccac49cb25d68c74b89120a60bc650ab30bb4407c",
+    "exact_bits": true,
+    "full_array_pairs": 120,
+    "encoded_operand_cases": 18,
+    "half_round_checked_values": 6788800,
+    "negative_controls": 36,
+    "fp64_witnesses": 216,
+    "fp64_max_abs": 7.971531938366638e-05,
+    "timed_complete_arrays": 168,
+    "compared_parent_bytes": 236056320,
+    "guards": true,
+    "timing": {
+      "pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 33.6245842,
+          "fused_ms": 32.6125679
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 33.8742142,
+          "fused_ms": 33.6127052
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.4705582,
+          "fused_ms": 33.980896
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.1369286,
+          "fused_ms": 33.8390541
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.5792389,
+          "fused_ms": 33.4399872
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.0821266,
+          "fused_ms": 33.4961891
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.6511574,
+          "fused_ms": 33.7132187
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.3367653,
+          "fused_ms": 33.5852242
+        },
+        {
+          "timing_round": 8,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.7548752,
+          "fused_ms": 33.6807404
+        },
+        {
+          "timing_round": 9,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.5445213,
+          "fused_ms": 34.3011665
+        },
+        {
+          "timing_round": 10,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.7065163,
+          "fused_ms": 33.7881355
+        },
+        {
+          "timing_round": 11,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.1187668,
+          "fused_ms": 34.3405228
+        },
+        {
+          "timing_round": 12,
+          "warmup": false,
+          "first": 0,
+          "calls": 48,
+          "parent_ms": 34.7538376,
+          "fused_ms": 33.6477051
+        },
+        {
+          "timing_round": 13,
+          "warmup": false,
+          "first": 1,
+          "calls": 48,
+          "parent_ms": 34.3488045,
+          "fused_ms": 33.9757347
+        }
+      ],
+      "parent_ms_per_call": 0.7178543345486111,
+      "fused_ms_per_call": 0.7044940526041666,
+      "latency_delta_percent": -1.8611410841233522,
+      "improving_pairs": 11,
+      "measured_pairs": 12,
+      "model_throughput_claim": false
+    },
+    "model_inference": false,
+    "quality_assessed": false
+  },
+  "functional_tests": {
+    "passed": true,
+    "commands": [
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+          "--parallel",
+          "2",
+          "--target",
+          "test-qwen-hc",
+          "test-qwen-hc-projection-route",
+          "test-qwen-hc-epilogue-route"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r143-hc-down-chain/functional-build.log"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-20261020",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-hc-launch-and-state-contract|qwen-hc-original-projection-route|qwen-hc-original-epilogue-route)$"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r143-hc-down-chain/functional-test.log"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-asan-20261020",
+          "--parallel",
+          "2",
+          "--target",
+          "test-qwen-hc",
+          "test-qwen-hc-projection-route",
+          "test-qwen-hc-epilogue-route"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r143-hc-down-chain/functional-asan-build.log"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ds4-bench-core-parity-asan-20261020",
+          "--output-on-failure",
+          "-R",
+          "^(qwen-hc-launch-and-state-contract|qwen-hc-original-projection-route|qwen-hc-original-epilogue-route)$"
+        ],
+        "actual_exit_code": 0,
+        "log": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r143-hc-down-chain/functional-asan-test.log"
+      }
+    ],
+    "test_executions": 6,
+    "GPU_used": false
+  },
+  "checker_negative_controls": {
+    "passed": true,
+    "negative_controls_rejected": [
+      "extra candidate launch",
+      "parent skips conversion",
+      "same projection entry",
+      "nonfinite timing",
+      "skipped timed output",
+      "bad graph continuation",
+      "failed closure",
+      "one-bit F32 defect",
+      "one-bit half defect",
+      "same wrong half conversion",
+      "wrong independent FP64 SiLU witness"
+    ],
+    "GPU_used": false
+  },
+  "verification": {
+    "passed": true,
+    "artifact_hashes_verified": 20,
+    "local_artifact_hashes_verified": 19,
+    "remote_only_artifact_hashes_verified": 1,
+    "all_raw_arrays_collected_locally": false,
+    "raw_arrays_retained_remote": true,
+    "remote_complete_array_cpu_replay": true,
+    "strong_sha256": "6f63b7536e0f736cffa4f4dad46b7f5ea12b9d7ca60ecb2d1b635f8e9b073fac",
+    "release_sha256": "bfcfc85ea0841691558cb36c321839327127788b3a7cbfdee39cd121e9ec2fe5",
+    "external_passed": true,
+    "actual_launch_exit": 0,
+    "quality_assessed": false
+  },
+  "remote_CPU_review_identical": true,
+  "raw_array_sha256": "e676ab34199f6d2eaca44bd38e58ab8af938e75672c57985388e250b0f4774f3",
+  "raw_array_bytes": 1001210198,
+  "raw_archive_collected_locally": false,
+  "artifact_root": "evidence/q2-ar-prefill-recovery-20261019/r145-hc-down-chain",
+  "quality_assessed": false,
+  "limits": [
+    "Synthetic component only, not whole HC up/mix/combine nor original-model PP/TG.",
+    "No MTP/long-context/concurrency/task-quality qualification.",
+    "The theoretical removed payload is logical, not measured DRAM traffic.",
+    "Timed output arrays are checked after16graph-replay groups; no claim to capture every intermediate replay output.",
+    "Standing original-FD/GLM-off waivers, no held-five-FD claim."
+  ]
+}

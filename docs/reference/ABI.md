@@ -4304,3 +4304,18 @@ preparation completion and every consumer/graph retirement. Original encoded
 weights remain available. There is no automatic model selector, persisted-state
 change or product metric field. Synthetic `panel_ms` is a separate qualified
 operator timer, not owner PP/TG. [Negative qualification](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md).
+
+
+## Experimental HC-down chain descriptor (October21)
+
+The additive `lie_qwen_hc_down_chain_bindings`/`plan` source API borrows separate
+originalF16 weights/input and activatedF32/half destinations. C17 accepts only
+rows96..8192,M320,K10240,four streams, sufficient aligned nonoverlapping spans;
+invalid input leaves the plan unchanged. Planning allocates nothing and fixes
+the scale at0.25f. `lie_hip_qwen_hc_down_silu_half` is diagnostic-only under
+`LIE_QWEN_HC_DOWN_CHAIN_DIAGNOSTIC=1`:true means enqueue success, not completed
+output publication. The caller retains every buffer/graph lifetime and checks
+completion. Existing ABI structs and state/cache/metrics formats are unchanged.
+No model route is automatically selected. Synthetic timing covers down/SiLU/
+narrow only, not downstream HC up/mix or owner PP/TG.
+[Exact numerical/component receipt](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md).

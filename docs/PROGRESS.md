@@ -23796,3 +23796,52 @@ concurrency,long-context or task-quality result. Targets remain open.
 [Qualification](development/validation/qwen-ssm-panel8-2026-10-21.json),
 [report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md),
 [provenance](../third_party/gufo/qwen-ssm-panel8.json).
+
+
+## 2026-10-21 — exact HC-down/SiLU/narrow component positive
+
+R143 shares the original matrix body and adds a diagnostic producer epilogue
+publishing activatedF32 and RN-half directly. C17 validates originalF16 spans,
+shape96..8192/M320/K10240/four streams,alignment,overlap and bounds before
+enqueue; no allocations or model default. Native matrix body and all seven
+activation device functions are unchanged in the loaded fixture. Both matrix
+variants use138VGPR,50688B LDS,no spills; SGPR22->26,kernarg44->60. Six focused
+normal+ASan/UBSan/LSan CTests and11checker rejecting controls pass. An initial
+local helper signature compile failure remains with actual exit1; corrected
+fixture builds before GPU admission.
+
+R144 passes96rows then fails97row half exactness with identicalF32. No timing
+runs. ISA contains8mixed-half FMA instructions, skipping the original F32
+SiLU product rounding.20artifacts,including the partial raw archive,collect
+and hash-verify. First96row arrays/12FP64witnesses independently replay; the
+initial harness did not archive the failed97row case, so no such replay is
+claimed. The harness now archives before assertions. Failed source/object and
+all actual reviewer/launcher exit1 remain. External strong retirement passes.
+
+A second explicit register boundary afterSiLU yields8separate native RN half
+conversions and no mixed-half FMA, with unchanged native functions and no
+numerical-limit relaxation. R145 fixture/review/launcher exit0:120fullF32/half
+array pairs,216FP64witnesses,6,788,800independent half-rounds,36bit-corruption
+rejections,18invalidbindings and3changed-inputgraphs pass. Actual graph gate
+proves3control kernels versus1candidate. Three banks,2markedwarmups and12pairs
+retain every sample;168complete arrays checked after16-replay timing groups.
+This does not capture every intermediate replay overwrite.
+
+Complete down/SiLU/narrow latency0.717854335->0.704494053ms(-1.861141%),11/12
+pairs favorable. Retain the positive component; it is not a model PP/TG gain.
+Actual HcMixPrepared integration,semantic ordinary-prefill selection,up/mix
+consumer cost and matched corpus-walk qualification remain before promotion.
+No scalar AR or MTP change. The historical separate elementwise stages total
+only1.574242ms/96calls; the complete82.522ms down matrix is not a saving claim.
+
+20hashes verify(19local and full raw gzip remote); fresh GPU-masked CPU replay
+matches every frozen review field. R145 strong
+6f63b7536e0f736cffa4f4dad46b7f5ea12b9d7ca60ecb2d1b635f8e9b073fac,
+releasebfcfc85ea0841691558cb36c321839327127788b3a7cbfdee39cd121e9ec2fe5.
+Two external owned PID/start/group scans are empty,KFD empty,modelstat and
+registry release match. Original-FD/GLM-off waivers apply; no held-five-FD claim
+or new GPU window/reservation/future grant. Broader targets remain open.
+
+[Qualification](development/validation/qwen-hc-down-chain-2026-10-21.json),
+[all timing samples and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md),
+[provenance](../third_party/gufo/qwen-hc-down-chain.json).

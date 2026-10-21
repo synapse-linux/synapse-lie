@@ -553,3 +553,15 @@ The diagnostic is retained, without a model mirror or default change. This is
 now a measured experiment, not an unimplemented panel8 proposal; broader
 multirow/fragment reuse and HC consumer-boundary work remain open.
 [Detailed result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-PANEL8.md).
+
+
+R143–R145 implement a distinct remaining HC producer boundary: the original
+F16 down epilogue now has a diagnostic SiLU/narrow publication variant, keeping
+activatedF32 and exact RN-half output. Explicit register rounds prevent a
+compiler mixed-half FMA from bypassing the original F32 boundary; the initial
+failure is retained.120fullarray pairs,216FP64 witnesses,6.79M independent half
+rounds and actual3-vs1graph selection pass. Complete synthetic operator latency
+improves1.861%,11/12pairs favorable. This positive component is retained for
+actual-caller integration and whole-model qualification, not rejected as too
+small and not claimed as a1.861% PP gain. It does not implement the larger HC
+projection/writeback fusion or alter scalar decode/MTP. [Evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-CHAIN.md).

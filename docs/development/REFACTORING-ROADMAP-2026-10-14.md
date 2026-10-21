@@ -87,6 +87,13 @@ are unchanged.
   pass. Keep native SSM and the diagnostic; no minimum-gain veto, MTP resumption
   or target closure. [Receipt](validation/qwen-ssm-group4-2026-10-21.json).
 
+  R143–R145 complete the distinct HC-down/SiLU/narrow producer epilogue:
+ 120completeF32/half pairs,216FP64witnesses,6.79M independenthalfrounds and
+  actual3-vs1graph gate pass after preserving/correcting an initial compiler
+  mixed-half rounding failure. Complete operator-1.861%,11/12pairs favorable.
+  Retain this positive component. Actual model caller/semantic phase gating,
+  downstream up/mix and matched PP2048/TG128 qualification remain open; no
+  automatic promotion. [Receipt](validation/qwen-hc-down-chain-2026-10-21.json).
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged
   encoded byte count and arithmetic.22complete arrays,44FP64witnesses,
   exhaustive scale/code packing and48timedarrays pass; complete operator

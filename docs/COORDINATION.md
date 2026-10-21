@@ -8670,3 +8670,70 @@ registry release match. Owner original-FD/GLM-off waivers apply; no held-five-FD
 claim. No owned job/waiter/reservation or future grant remains. Complete SSM
 operator latency regresses2.205%; panel8 remains diagnostic-only, with no
 model inference or task-quality claim. No follow-up window is admitted.
+
+
+### R144 HC-down/SiLU/narrow synthetic window frozen — 2026-10-21
+
+`lie-q2-hc-down-chain-20261021-r144`, plan
+`78c7b2ce68f45b89aebe2c8d0ac9d00e480cc9b5f23cb025c32f41543e2152e9`,
+is one bounded synthetic original-F16 HC complete-chain comparison:3native
+kernels versus1fused output epilogue, preserving both activatedF32 and RN half.
+The matrix tile, two K16 chains and original scalar SiLU stay unchanged, with
+an explicit rounding boundary after the final chain sum. No model integration,
+precision/weight change, mirror or allocation by the kernel. One HC-down and
+seven activation parent device functions are unchanged in the loaded fixture.
+
+Predecessor R142 strongc9d4eac2af19d4dd4b51724159922ddfee47925e23856af20865365a36e76343,
+releasef7ffb3c55e48073124763d7d8c0b39ddf480d352ee2df9dc1fdb3c38e5e7fbf7,
+registry/boot/KFD/modelstat/memory/disk pass read-only checks. Standing owner
+original-FD/GLM-off waivers apply without held-five-FD claims. The runtime
+rechecks before stage. One masked preflight, one fixture<=900s, whole<=2400s,
+CPU<=100C; complete F32/half arrays,FP64/independent half rounding,3changed-input
+replays,18invalidbindings and actual3-vs1graph gate precede timing. Two marked
+warmups/12alternating pairs rotate3distinct banks; outputs are fully checked
+after timed replay groups. Review/strong retirement/release/external scans end
+this exact scope. No remote build/install/tuning/model hash/mutation/foreign
+cleanup or future grant. Initial local helper signature compile failure is
+retained; corrected fixture passes before freezing, along with6normal/sanitizer
+C17 checks and11checker rejecting controls. No model/task-quality claim.
+
+### R144 failure retained; R145 corrected rounding frozen — 2026-10-21
+
+R144 fixture/review/launcher exit1: first96-row case passes, next97-row case has
+exactF32 but differenthalf output. No timing starts. All20artifacts including
+the partial raw archive collect locally and hash-verify. Partial CPU replay
+proves only the archived96-row arrays/12FP64 witnesses; the failed97-row arrays
+were not written by that initial harness. Corrected harness now archives before
+asserting. Strongc8985e6e8c3f426beca5b8d867644db661d1690f9c77182ff6f775fb614be2d9;
+releasee7f80563b37dd92ae8d58b33287c6b170e5c226e26bd0edc026d67e7517d012f.
+External owned scans/KFD/modelstat/registry release pass despite numerical
+failure. The actual failed exits and initial compiled source/object remain.
+
+ISA identifies8mixed-half FMA instructions bypassing the parent's F32 final
+SiLU product round. A register boundary after SiLU produces8native RN half
+conversions and no mixed-half FMA; all8parent device functions remain unchanged.
+The next exact retry is `lie-q2-hc-down-chain-20261021-r145`, plan
+`9641f40603affdf334449a6ccac49cb25d68c74b89120a60bc650ab30bb4407c`.
+Same cases/operands/numerical limits,3-vs1kernel control,counters,timing protocol
+and<=900sfixture/<=2400swhole/100C bounds. Predecessor failure is admitted only
+as independently strongly retired, not as passing arithmetic. Fresh live checks
+and standing owner original-FD/GLM-off waivers apply, with no held-five-FD claim.
+No model inference,remote build/install/tuning/hash/mutation/cleanup/future grant.
+
+
+### R145 corrected HC chain closed — 2026-10-21
+
+Fixture, frozen independent review and launcher exit0.120completeF32/half array
+pairs,216FP64witnesses,6,788,800independent half-round checks,36rejecting bit
+corruptions,18invalid bindings and3changed-inputgraphreplays pass. Complete
+operator0.717854->0.704494ms(-1.861%),11/12measured pairs favorable; no model
+PP/TG or downstream-up/mix result.20hashes verify(19local, complete raw gzip
+remote); a fresh GPU-masked CPU replay reproduces every review field.
+
+Strong`6f63b7536e0f736cffa4f4dad46b7f5ea12b9d7ca60ecb2d1b635f8e9b073fac`,
+release`bfcfc85ea0841691558cb36c321839327127788b3a7cbfdee39cd121e9ec2fe5`.
+Two external scans verify owned PID/start/groups absent, KFD empty, unchanged
+model metadata and matching registry release. Original-FD/GLM-off waivers apply
+without a held-five-FD claim. No owned job/waiter/reservation or future grant
+remains; no follow-up window has been frozen or admitted. The component-positive
+candidate is retained for actual-caller integration and separate model admission.

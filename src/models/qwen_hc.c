@@ -165,3 +165,24 @@ bool lie_qwen_hc_plan_make(lie_qwen_hc_operation op,const lie_qwen_hc_shape *s,l
  }
  *out=p;return true;
 }
+
+bool lie_qwen_hc_down_chain_plan_make(const lie_qwen_hc_down_chain_bindings *b,
+ lie_qwen_hc_down_chain_plan *out) {
+ if(!b||!out||b->rows<96||b->rows>8192||b->m!=320||b->k!=10240||
+    b->streams!=4)return false;
+ const void *ptr[]={b->weights,b->input,b->activated,b->half};
+ const size_t bytes[]={b->weight_bytes,b->input_bytes,b->activated_bytes,b->half_bytes};
+ const size_t need[]={320u*10240u*2u,(size_t)b->rows*10240u*2u,
+   (size_t)b->rows*320u*4u,(size_t)b->rows*320u*2u};
+ const size_t align[]={16,16,4,2};
+ for(size_t i=0;i<4;++i){
+   const uintptr_t at=(uintptr_t)ptr[i];
+   if(!ptr[i]||bytes[i]<need[i]||at%align[i]||at>UINTPTR_MAX-bytes[i])return false;
+   for(size_t j=0;j<i;++j){
+     const uintptr_t other=(uintptr_t)ptr[j];
+     if(!(at+bytes[i]<=other||other+bytes[j]<=at))return false;
+   }
+ }
+ const lie_qwen_hc_down_chain_plan p={5,(b->rows+31)/32,256,0.25f};
+ *out=p;return true;
+}
