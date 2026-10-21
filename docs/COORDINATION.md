@@ -9795,3 +9795,51 @@ release `8b045bc7595a394aa7441f51c199dac541587ee2795dc35dfd8cecbe418e93da`.
 External two-scan owned PID/group/KFD/modelstat/registry verification passes.
 CPU88.625C/GPU80C; no owned GPU job/waiter/reservation or future grant remains.
 Standing original-five-FD waiver applies without any held/released-FD claim.
+
+## October21 — R209 reader-service diagnostic, fresh scope
+
+Frozen `lie-q2-row-service-profile32k-20261021-r209`, SHA256
+`83de478e099479f631ab48757ae3ae7693b21d0b75f113f3cef7d358e05ea318`,
+binds R208's verified strong/release and retained frozen-review failure, with
+corrected offline analysis kept separate. Fresh registry/KFD/modelstat/profiler
+checks pass before freeze; that observation is not GPU admission.
+
+One masked build-info and two original-Qwen-Q2 native-HC diagnostic walks cover
+2K..32K by2K, PP2048/chunk2048/TG1,C1AR,noMTP,ctx262273,YARN2,
+RAM0/liveOFF/SSD0 and exact snapshots:32 original-model jobs. Canonical benchmark
+implementation, original production link inputs and full HIP module are
+unchanged. Link-only C17 wrappers add bounded per-call records for actual
+`pread` and BF16/160 byte decoding, wall/thread-CPU clocks and RUSAGE_THREAD
+input/context-switch counters. Results, arguments and errno are preserved;
+no hot-path output. One large request at a time; overlap/incomplete/overflow
+invalidates measurement rather than overwriting live records. Full raw records
+are retained for independent union/remainder closure against submitted/ready
+completion timestamps. CPU/rusage brackets include observation overhead and
+parallel sums are not critical-path latency or physical bandwidth.
+
+Normal and ASan/UBSan byte/error/EOF/overlap fixtures pass; the raw-record checker
+rejects seven corrupted forms and deliberate failed operations. A same-name
+static `run` ambiguity in the first local disassembly check is retained; the
+final exact-address audit proves the actual worker/cache call sites. No GPU
+launch is inferred from these CPU checks. Each command900s,whole2400s,CPU98C;
+no remote build/install/model hash/conversion/tuning/foreign cleanup. Standing
+original-five-FD/GLM-off waivers apply without a held/released-FD claim. Runtime
+live gates, bounded owned groups, independent CPU review, strong retirement,
+release and external two scans remain mandatory. No future grant or throughput
+claim; START/FINE follow actual admission/closure only.
+
+
+R209 closes both diagnostic commands,all32 original-model jobs,frozen review
+and independent CPU replay with exit0;42artifact hashes verify. Native R207
+output IDs/counts and full HIP module match. Strong
+`684121cdd47f6c0cb267cd8e59a8a44a72d8818a1593c89c0f80b94057b71934`;
+release `d83c2d2454a4f28ed44431f1021d521a7ed4ad20c79dc921a4e96ab18262f412`.
+Two external owned-process/group/KFD/modelstat/registry scans pass. CPU90.75C,
+GPU76C. No remaining owned GPU job,waiter,reservation or future grant; no
+held/released-FD claim under the standing original-five-FD waiver.
+
+Separate read-only CPU metadata and index analysis after closure does not
+read tensor payload,alter the model/filesystem/cache policy or start GPU work.
+Five FIEMAP windows confirm sampled encoded PLE extents; exact C17/Python
+planning covers64depths through128K. These records do not edit frozen traces,
+review or closure. The current-read diagnostic is not a performance admission.

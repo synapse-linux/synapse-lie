@@ -9,6 +9,11 @@
 #include <time.h>
 #include <unistd.h>
 #include <sys/syscall.h>
+#ifdef LIE_ROW_SERVICE_PROBE
+bool lie_row_service_begin(void);
+void lie_row_service_abort(void);
+void lie_row_service_end(lie_row_ticket,const lie_row_completion *);
+#endif
 static _Thread_local struct {
     unsigned depth;
     uint64_t ordinal,copies,bytes,copy_ns;
@@ -55,7 +60,13 @@ lie_row_status __real_lie_row_reader_submit(lie_row_reader *,const uint32_t *,si
 lie_row_status __wrap_lie_row_reader_submit(lie_row_reader *r,const uint32_t *ids,size_t n,
     float *out,size_t cap,lie_row_priority priority,uint64_t tag,lie_row_ticket *ticket) {
     if(n>=512)probe.expected_upload=0;
+#ifdef LIE_ROW_SERVICE_PROBE
+    if(n>=512)(void)lie_row_service_begin();
+#endif
     uint64_t a=now_ns();lie_row_status rc=__real_lie_row_reader_submit(r,ids,n,out,cap,priority,tag,ticket);uint64_t b=now_ns();
+#ifdef LIE_ROW_SERVICE_PROBE
+    if(n>=512&&rc!=LIE_ROW_OK)lie_row_service_abort();
+#endif
     if(n>=512) {
         lie_row_reader_info info={0};int ir=(int)lie_row_reader_describe(r,&info);
         lie_row_completion c={.tag=tag,.rows=n,.status=rc};
@@ -69,12 +80,23 @@ lie_row_status __wrap_lie_row_reader_wait(lie_row_reader *r,lie_row_ticket ticke
     uint64_t a=now_ns();lie_row_status rc=__real_lie_row_reader_wait(r,ticket,out);uint64_t b=now_ns();
     const lie_row_completion *c=rc==LIE_ROW_OK?out:NULL;
     if(c&&c->rows>=512) {
+#ifdef LIE_ROW_SERVICE_PROBE
+        lie_row_service_end(ticket,c);
+#endif
         lie_row_reader_info info={0};int ir=(int)lie_row_reader_describe(r,&info);
         emit("reader_wait",ticket,rc,c,a,b,probe.depth!=0,&info,ir);
         if(!probe.depth)expected(c,ticket);
     }
     return rc;
 }
+#ifdef LIE_ROW_SERVICE_PROBE
+lie_row_status __real_lie_row_reader_collect(lie_row_reader *,lie_row_ticket,lie_row_completion *);
+lie_row_status __wrap_lie_row_reader_collect(lie_row_reader *r,lie_row_ticket ticket,lie_row_completion *out) {
+    lie_row_status rc=__real_lie_row_reader_collect(r,ticket,out);
+    if(rc==LIE_ROW_OK&&out&&out->rows>=512)lie_row_service_end(ticket,out);
+    return rc;
+}
+#endif
 lie_row_status __real_lie_row_stage_copy_finish(lie_row_stage *,lie_row_ticket,bool,lie_row_completion *);
 lie_row_status __wrap_lie_row_stage_copy_finish(lie_row_stage *s,lie_row_ticket t,bool wait,lie_row_completion *out) {
     if(probe.depth)return __real_lie_row_stage_copy_finish(s,t,wait,out);

@@ -8,8 +8,12 @@ caller passes original-model qualification through128K. The HC target is faster
 in all64traced cells, but whole-model PP is mixed (37positive/27negative cells),
 so the candidate stays default OFF. A separate [PLE diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PLE-DEPENDENCY.md)
 localizes99.452% of the summed dependency gaps before row readiness; actual
-CPU/GPU copies each take roughly1ms. Reader I/O/decoding/scheduling still need
-separation. No throughput gain is inferred. [Complete128K result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL-128K.md).
+CPU/GPU copies each take roughly1ms. The subsequent [reader-service audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE.md)
+finds actual read calls in progress during99.970% of submitted-to-ready time,
+with sharp process-to-process variance and sampled compressed PLE extents.
+Exact row-address planning through128K shows little intra-chunk locality.
+Filesystem service, decompression and scheduling still need discrimination;
+no throughput gain or I/O-policy change is inferred. [Complete128K result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL-128K.md).
 
 The ordinary2048-row gfx1151 prefill path also reuses the deferred MoE
 normalization for the next attention injection. Exact component/model outputs

@@ -1,5 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — reader-service attribution and deep storage/cache audit
+
+R209 closes32 current-parent diagnostic points through32K: frozen review,
+independent CPU replay,42hashes and external retirement pass. The actual read
+interval union covers99.9703% of17.656seconds of summed reader service;
+combined read/decode intervals leave3.933ms outside. BF16 conversion and H2D
+copies do not explain second-scale waits. Read CPU brackets are much smaller
+than parallel read wall sums in slow points; asynchronous filesystem work and
+storage/scheduling are not yet separated. No profiled PP/TG or quality claim.
+
+Read-only GGUF/FIEMAP inspection confirms original BF16/160 PLE rows and five
+encoded128KiB extents. C17 index planning and an independent integer oracle
+match all64 vectors through128K and all32 actual unique-row counts. Each2K
+chunk touches roughly32K rows across31K geometric regions; only~0.3% of reads
+are avoided by the current encoded-row cache. This does not turn geometric
+reuse into measured hits or task I/O accounting into SSD bandwidth. Historical
+RANDOM evidence/default0 and page-release callers are audited; no removed
+successful fix is demonstrated. The old raw RANDOM directory is absent here,
+so its retained summary is not a new full requalification.
+
+Existing R02/P05 remains open: distinguish filesystem/cache/decompression
+service and qualify one bounded reader intervention before new model defaults.
+All16proposal families remain open. Same HIP module and production inputs,
+no numerical/I/O/cache/default changes. CPU90.75C/GPU76C; strong684121cd,
+release d83c2d24; no held-FD claim under the standing waiver or future grant.
+[Deep findings, all samples and next checks](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE.md).
+
 ## October21 — PLE gap localized; reader service remains open
 
 R208 completes32 original-model diagnostic jobs through32K with the same full

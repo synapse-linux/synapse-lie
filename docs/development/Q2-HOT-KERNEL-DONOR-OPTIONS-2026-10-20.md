@@ -1009,3 +1009,18 @@ closure pass. The frozen reviewer/launcher1 remains retained; corrected offline
 actual-symbol/async-copy association closes all32 gap partitions. No throughput,
 quality,default or phase-wide claim, and the16 open proposal rows stay open.
 [Full evidence](validation/qwen-ple-dependency-2026-10-21.json).
+
+R209 completes the next attribution subtask with32 original-model jobs and
+unchanged numerical modules: actual read-interval union covers99.9703% of
+summed reader service,while BF16 conversion overlaps reads and accounts for
+only a few ms of union per point. Frozen review,CPU replay,42hashes and external
+retirement pass. Sampled PLE extents remain compressed128KiB regions; exact
+row-address planning through128K shows roughly32K distinct rows across31K
+geometric regions per2K chunk. Source/history audit retains the old RANDOM
+negative and its distinct DIRECT/synthetic scope; no removed enabled fix is
+demonstrated. Existing row-cache hits are~0.3%,but most rows are first-in-prompt,
+so retention alone cannot cure cold reads. Filesystem service,asynchronous
+decompression and scheduling remain distinct unmeasured components inside the
+read path. Existing R02/P05 continues with bounded cache/issue/readiness work
+and matched PP2048/TG128 checks; no new family,default or throughput claim.
+The16proposal rows remain open. [Deep audit and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE.md).

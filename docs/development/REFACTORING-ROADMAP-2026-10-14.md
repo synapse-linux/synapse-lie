@@ -410,11 +410,22 @@ are unchanged.
       external closure. Frozen reviewer/launcher1 is preserved; corrected
       offline symbol/async-copy association passes all32 partitions. No speed
       or task-quality claim. [Record](validation/qwen-ple-dependency-2026-10-21.json).
+    - [x] R209 separates actual reader calls and BF16 conversion on32 current
+      original-model points: read-interval union covers99.9703% of summed
+      reader service; combined call union leaves3.933ms outside over17.656s.
+      Both profiled commands,frozen review,CPU replay,42hashes and external
+      closure pass. Byte-identical numerical module; no speed/default claim.
+      Five read-only FIEMAP samples confirm encoded128KiB PLE extents. Exact
+      C17/Python ID census covers64depths through128K and matches all32 measured
+      unique-row counts. Historical RANDOM default/failure scope is audited;
+      no removed enabled fix is demonstrated. [Record](validation/qwen-row-service-2026-10-21.json).
     - [ ] Resolve the exposed dependency/initialization variance before model
       default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
       PLE-narrowing boundary. R208 measures C17 completion/read/cache counters
-      and wait/upload intervals in existing R02/P05 scope. Separate remaining
-      reader I/O/decode/locking/scheduling without changing the benchmark or
+      and wait/upload intervals in existing R02/P05 scope. R209 points to the
+      file-read service, not byte conversion or upload. Separate filesystem/
+      storage/decompression/scheduling and qualify one bounded reader change;
+      price cache reuse before enlarging it. Retain the same benchmark and
       arithmetic. Complete broader HC observer integration separately; no
       phase-wide/256K/concurrency/HTTP/task closure.
 
