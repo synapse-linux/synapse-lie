@@ -1,0 +1,609 @@
+{
+  "blocker_resolution": {
+    "action": "systemctl --user stop synapse-comfyui.service",
+    "authorization": "Explicit user permission to terminate obstructing processes",
+    "exit_code": 0,
+    "original_pid": 1105,
+    "permanently_disabled": false,
+    "receipt_sha256": "2cdad7fb60ca3806498dbe13e11a48201a53df23504582414b424346735dbb12",
+    "service": "synapse-comfyui.service",
+    "service_inactive": true,
+    "start_ticks": 975,
+    "two_empty_kfd_scans": true
+  },
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "case_observations": {
+    "gap-conflict": {
+      "active_nonzero_instances": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        20
+      ],
+      "measured_gap_ms": 201.564975,
+      "single_identical_slot": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "values": {
+        "LDSBankConflict": [
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          0.0,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817
+        ],
+        "SQC_LDS_BANK_CONFLICT": [
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          0.0,
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0
+        ],
+        "SQC_LDS_IDX_ACTIVE": [
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          0.0,
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0
+        ],
+        "SQ_WAVES_sum": [
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0
+        ]
+      }
+    },
+    "gap-contiguous": {
+      "active_nonzero_instances": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        20
+      ],
+      "measured_gap_ms": 201.801195,
+      "single_identical_slot": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "values": {
+        "LDSBankConflict": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "SQC_LDS_BANK_CONFLICT": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "SQC_LDS_IDX_ACTIVE": [
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0,
+          0.0,
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0
+        ],
+        "SQ_WAVES_sum": [
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0
+        ]
+      }
+    },
+    "pmc-conflict": {
+      "active_nonzero_instances": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "measured_gap_ms": 0.332537,
+      "single_identical_slot": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "values": {
+        "LDSBankConflict": [
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817,
+          96.49805447470817
+        ],
+        "SQC_LDS_BANK_CONFLICT": [
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0,
+          4063232.0
+        ],
+        "SQC_LDS_IDX_ACTIVE": [
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0,
+          4210688.0
+        ],
+        "SQ_WAVES_sum": [
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0
+        ]
+      }
+    },
+    "pmc-contiguous": {
+      "active_nonzero_instances": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "measured_gap_ms": 0.412809,
+      "single_identical_slot": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "values": {
+        "LDSBankConflict": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "SQC_LDS_BANK_CONFLICT": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "SQC_LDS_IDX_ACTIVE": [
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0,
+          147456.0
+        ],
+        "SQ_WAVES_sum": [
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0,
+          512.0
+        ]
+      }
+    }
+  },
+  "collection": {
+    "actual_launch_exit": 0,
+    "artifact_hashes_verified": 60,
+    "error": null,
+    "external_passed": true,
+    "passed": true,
+    "quality_assessed": false,
+    "release_sha256": "302282fe54223ed029144d78d78e83dc89d3c494c82c022e5922827e4f1abff4",
+    "strong_sha256": "54d1e8277603ba3761f7c773ff47c0795395865f9559a3c8948c61d0c7fa7113"
+  },
+  "command_exits": [
+    {
+      "actual_exit_code": 0,
+      "case": "pmc-contiguous",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "gap-contiguous",
+      "index": 1
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "pmc-conflict",
+      "index": 2
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "gap-conflict",
+      "index": 3
+    }
+  ],
+  "counter_group": [
+    "SQ_WAVES_sum",
+    "LDSBankConflict",
+    "SQC_LDS_IDX_ACTIVE",
+    "SQC_LDS_BANK_CONFLICT"
+  ],
+  "counter_persistence": {
+    "baseline_patterns_separate": true,
+    "cases": {
+      "gap-conflict": {
+        "all_20_active_instances": false,
+        "expected_wave_count": true,
+        "first5_median_ratio": 96.49805447470817,
+        "host_gap_contrast_valid": true,
+        "last5_median_ratio": 96.49805447470817,
+        "ratio_stable_within_1pp": false,
+        "raw_derived_agreement": false,
+        "single_identical_slot_count": 0
+      },
+      "gap-contiguous": {
+        "all_20_active_instances": false,
+        "expected_wave_count": true,
+        "first5_median_ratio": 0.0,
+        "host_gap_contrast_valid": true,
+        "last5_median_ratio": 0.0,
+        "ratio_stable_within_1pp": true,
+        "raw_derived_agreement": false,
+        "single_identical_slot_count": 0
+      },
+      "pmc-conflict": {
+        "all_20_active_instances": true,
+        "expected_wave_count": true,
+        "first5_median_ratio": 96.49805447470817,
+        "host_gap_contrast_valid": true,
+        "last5_median_ratio": 96.49805447470817,
+        "ratio_stable_within_1pp": true,
+        "raw_derived_agreement": true,
+        "single_identical_slot_count": 0
+      },
+      "pmc-contiguous": {
+        "all_20_active_instances": true,
+        "expected_wave_count": true,
+        "first5_median_ratio": 0.0,
+        "host_gap_contrast_valid": true,
+        "last5_median_ratio": 0.0,
+        "ratio_stable_within_1pp": true,
+        "raw_derived_agreement": true,
+        "single_identical_slot_count": 0
+      }
+    },
+    "counter_persistence_qualified": false,
+    "model_bottleneck_identified": false
+  },
+  "date": "2026-10-21",
+  "epoch_transition": {
+    "baseline_sha256": "697e232fafb8d16006f8ad25d3ffb6711e200d8b1da2f9b615e02ddc8646e9c4",
+    "previous_boot_id": "be3e89fd-955b-47a4-a385-11c3ad98bb78",
+    "previous_registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/be3e89fd-955b-47a4-a385-11c3ad98bb78/runs.jsonl",
+    "previous_registry_sha256": "6f6231ab9e2acc2c121251f9e1a5627b3f8102db03ab27101d4ed8c88bd5c5bd",
+    "release_sha256": "65ba3d4920ffb8abc54876591b952cf38a76d7c95fa2a8d92203f6b7fdc99410",
+    "strong_sha256": "6c690d12d663818f901a453e44849d66cd65039265d6ef88daf0d96f2c990a5f"
+  },
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r191-lds-gap",
+  "external_check_sha256": "b2c024e8cba5d938f9a59c08c73e36af41407b58751857a7e18a99075177b89e",
+  "external_verification": {
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "registry_tail": {
+      "at": "2026-10-21T17:08:27.942616+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "lie-lds-gap-20261021-r191",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-lds-gap-20261021-r191/release.json",
+      "receipt_sha256": "302282fe54223ed029144d78d78e83dc89d3c494c82c022e5922827e4f1abff4",
+      "strong_closure_sha256": "54d1e8277603ba3761f7c773ff47c0795395865f9559a3c8948c61d0c7fa7113"
+    },
+    "release_sha256": "302282fe54223ed029144d78d78e83dc89d3c494c82c022e5922827e4f1abff4",
+    "scans": [
+      {
+        "groups": {
+          "2461": [],
+          "2471": [],
+          "2478": [],
+          "2485": [],
+          "2492": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "2461": [],
+          "2471": [],
+          "2478": [],
+          "2485": [],
+          "2492": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "final_live_check": {
+    "KFD_empty": true,
+    "at": "2026-10-21T17:11:30.718826+00:00",
+    "receipt_sha256": "b36eaf21c59a57e2bc964e6e5b21554a650b37a05c1fb41daf9bbd485a52848e",
+    "registry_sha256": "7e05c806879d58224b5e4fa2a23182b2c8c92e2b0e67e18b74a0298521b9d35d",
+    "service": {
+      "service": "ActiveState=inactive\nSubState=dead\nMainPID=0\n",
+      "service_exit": 0
+    }
+  },
+  "full_output_checks": {
+    "gap-conflict": {
+      "full_arrays": 10,
+      "guard_words_per_array": 64,
+      "output_words_per_array": 16384,
+      "sha256": "311777344ff2db08068cffc51dfdcb702ff8c882e009ee17ecb7ea9bbcbff5d6"
+    },
+    "gap-contiguous": {
+      "full_arrays": 10,
+      "guard_words_per_array": 64,
+      "output_words_per_array": 16384,
+      "sha256": "8ce6d2791546dbfcdd2aeff39e780b49a8ac487986684b76235ccf751d6f146d"
+    },
+    "pmc-conflict": {
+      "full_arrays": 10,
+      "guard_words_per_array": 64,
+      "output_words_per_array": 16384,
+      "sha256": "311777344ff2db08068cffc51dfdcb702ff8c882e009ee17ecb7ea9bbcbff5d6"
+    },
+    "pmc-contiguous": {
+      "full_arrays": 10,
+      "guard_words_per_array": 64,
+      "output_words_per_array": 16384,
+      "sha256": "8ce6d2791546dbfcdd2aeff39e780b49a8ac487986684b76235ccf751d6f146d"
+    }
+  },
+  "future_grant": false,
+  "held_or_released_original_FDs_claimed": false,
+  "installed_files": [
+    {
+      "path": "/opt/rocm/bin/rocprofv3",
+      "sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc"
+    },
+    {
+      "path": "/opt/rocm/lib/libhsa-amd-aqlprofile64.so.1.0.0",
+      "sha256": "d1cf160461aad39c1e7032ff772c443cb75b0c94fc35df3ff0abe87e5207ac8e"
+    },
+    {
+      "path": "/opt/rocm/lib/librocprofiler-sdk.so.1.1.0",
+      "sha256": "88bec357fc33c6a3c2a1dd3f795d2bfe6e22247cc471c02aeff581b54e08889f"
+    },
+    {
+      "path": "/opt/rocm/share/rocprofiler-sdk/counter_defs.yaml",
+      "sha256": "a4f129653c1f1ea35458a09c81eb8f6e2be3be62661ec5bbd4b5aadceb11a2e5"
+    }
+  ],
+  "interpretation": {
+    "finding": "With the same loaded GPU body, both 200ms-gap runs lose all raw LDS active/conflict counts on repetition5 only; SQ_WAVES remains512 and complete outputs match. The next four dispatches recover. Both no-gap runs retain all20 active components and their known ratios.",
+    "limits": "Single bounded diagnostic on one current boot. It does not reproduce R183 persistent single-slot collapse, identify power/clock causality, or qualify resource attribution for model kernels. No dropped rows, assumed correction factor or measured bandwidth ceiling.",
+    "next": "Proceed with the independently prepared SSM clock/full-output/complete-operator overhead fixture before interpreting stage intervals. If clock or perturbation qualification fails, use fixed-operand complete-operator dependency/reuse comparisons; further counter repair is not a prerequisite."
+  },
+  "label": "lie-lds-gap-20261021-r191",
+  "lease_policy": "owner-waived-five-fds",
+  "local_guard_tests": {
+    "epoch_chain": {
+      "GPU_used": false,
+      "passed": true,
+      "plan_sha256": "1ee35e4cb34522a4513d19a57e3121570f7f6bf1695e6d78fbae007a87cd32c2",
+      "rejected": [
+        "state",
+        "new_gpu_admission",
+        "future_grant",
+        "boot_id",
+        "previous_boot_id",
+        "model_assets",
+        "previous_registry_path",
+        "previous_registry_sha256",
+        "old_registry",
+        "release",
+        "strong",
+        "baseline",
+        "live_registry_changed",
+        "pinned_event_changed"
+      ],
+      "runner_sha256": "306e099d8170a46caf424bc719398cf94eb1437f62c82cb994c55ee720573e7c"
+    },
+    "initial_test_cause": "Malformed historical registry refused with JSONDecodeError; negative fixture originally caught only RuntimeError. Corrected fixture accepts ValueError; runner unchanged.",
+    "retained_initial_test_exit": 1,
+    "stage_roundtrip": {
+      "GPU_used": false,
+      "actual_frozen_plan_sha256": "1ee35e4cb34522a4513d19a57e3121570f7f6bf1695e6d78fbae007a87cd32c2",
+      "actual_stage_roundtrip_and_executable_preflights": true,
+      "negative_controls": [
+        "schema",
+        "label",
+        "label",
+        "whole_seconds",
+        "per_command_seconds",
+        "future_grant",
+        "leases",
+        "lease_policy",
+        "cases",
+        "operation_contract",
+        "bad-stage-unexpected",
+        "bad-stage-../escape",
+        "bad-stage-fixture"
+      ],
+      "passed": true
+    }
+  },
+  "local_replay": {
+    "counter_persistence_qualified": false,
+    "full_arrays": 40,
+    "identical_to_remote": true,
+    "local_review_sha256": "f1c9c827b2927b0cd774a212cfc5206853c7d9a418087107d09efb51470a0cb1",
+    "passed": true,
+    "remote_review_sha256": "f1c9c827b2927b0cd774a212cfc5206853c7d9a418087107d09efb51470a0cb1"
+  },
+  "model_inference": false,
+  "model_resource_cause_qualified": false,
+  "new_epoch_baseline_sha256": "697e232fafb8d16006f8ad25d3ffb6711e200d8b1da2f9b615e02ddc8646e9c4",
+  "new_epoch_bootstrap_registry_sha256": "bcd036ff468475d0a99f5b795420cc209dac58d567ffa5d2258a8865e895d525",
+  "operation_contract": {
+    "block_threads": 256,
+    "host_gap_before_rep": 5,
+    "host_gap_ms": 200,
+    "iterations": 256,
+    "repetitions": 10,
+    "shared_bytes": 32768,
+    "threads": 16384,
+    "wave_size": 32
+  },
+  "peak_sampled_temperatures_mc": {
+    "amdgpu/temp1_input": 39000,
+    "k10temp/temp1_input": 80250
+  },
+  "plan_sha256": "1ee35e4cb34522a4513d19a57e3121570f7f6bf1695e6d78fbae007a87cd32c2",
+  "probe_binary_sha256": "e6f6b2ccb773e567aa447d88a2d5a5c8e5a3ee1e6dfe0894450b5ff03d4422ea",
+  "retained_pre_admission_failure": {
+    "exit_code": 255,
+    "label": "lie-lds-gap-20261021-r184",
+    "plan_sha256": "2f84a3186f9e469337e079ef180edfbed30ddc86530cbac6c7ecd747f8bac422",
+    "reason": "No route to host before stage/GPU admission"
+  },
+  "schema": "synapse-lie.lds-gap-qualification.v1",
+  "selected_model_binary_unchanged": true,
+  "status": "collected_and_independently_replayed_counter_persistence_rejected",
+  "throughput_assessed": false
+}

@@ -5,6 +5,39 @@ R181 qualifies one specific wave/LDS counter group on the actual gfx1151 host.
 The selected R165 inference binary is unchanged. This diagnostic is not a
 throughput comparison, a measured DRAM ceiling, or an occupancy measurement.
 
+## Idle-gap control: counter persistence fails
+
+R191 executes the prepared R184 known-work scope on the new boot after the
+owner-authorized stop of the blocking ComfyUI service. The GPU body, input
+geometry, binary and installed profiler identities are unchanged from that
+preparation. All four commands, independent review and launcher exit0; all60
+artifact hashes,40 complete arrays and identical local replay pass.
+
+| Synthetic pattern | Measured rep4-to-rep5 gap, ms | Raw LDS active components at rep5 | Conflict ratio at rep5 | Waves at every dispatch |
+|---|---:|---:|---:|---:|
+| Contiguous, uninterrupted | 0.412809 | 20 | 0% | 512 |
+| Contiguous, host gap | 201.801195 | 0 | undefined (profiler emits0%) | 512 |
+| Same-bank conflict, uninterrupted | 0.332537 | 20 | 96.498% | 512 |
+| Same-bank conflict, host gap | 201.564975 | 0 | undefined (profiler emits0%) | 512 |
+
+Both gap cases lose all raw LDS active/conflict counts at repetition5. The
+remaining four repetitions recover their original20 active components and
+ratios. Exact full-array hashes match between interrupted and uninterrupted
+runs. Therefore successful computation and expected wave counts do not suffice
+to qualify these LDS measurements across an idle gap. The frozen persistence
+gate correctly rejects both gap cases, including the apparently harmless0%
+contiguous result whose denominator is actually zero.
+
+This single bounded control does not explain the different persistent
+single-slot collapse in R183, establish a power/clock cause, or identify an
+inference bottleneck. No row is discarded and no assumed correction is applied.
+Next use the prepared SSM clock/full-array/complete-operator overhead fixture;
+interpret its intervals only after its separate device gates pass. Otherwise
+continue with fixed-operand complete-operator dependency/reuse comparisons.
+The selected model build is unchanged. Independent strong/release and external
+process/group/KFD/model/registry checks pass. Sampled CPU/GPU maxima80.25/39 C.
+[Portable result](../../../../../development/validation/qwen-lds-gap-qualification-2026-10-21.json).
+
 ## Ordinary AR: separate current-selected cost attribution
 
 An October21 CPU-only replay of the saved R166 trace closes the missing

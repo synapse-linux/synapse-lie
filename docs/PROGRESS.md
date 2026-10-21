@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October21 — blocker stopped; idle-gap counter failure reproduced
+
+The owner explicitly authorized terminating obstructing processes. The only
+observed `.157` GPU client was ComfyUI PID1105/start975. Stopping
+`synapse-comfyui.service` exits0; two subsequent scans find the service inactive,
+the original process absent and KFD empty. Its permanent service configuration
+is unchanged. The new boot receives an exclusive-create epoch baseline that
+pins the verified R183 strong/release receipts and original model identity;
+only the observed mount device changes from53 to52.
+
+R191 executes the prepared R184 idle-gap experiment under a fresh plan. All four
+commands, frozen independent review and launcher exit0. All60 collected hashes,
+40 complete output arrays and identical local CPU replay pass; external owned
+process/group/KFD/model/registry closure also passes. CPU/GPU sampled maxima are
+80.25/39 C. The selected R165 inference build is unchanged.
+
+Both uninterrupted controls retain512 waves,20 active LDS counter components
+and the expected0%/96.498% bank-conflict ratios. Immediately after each measured
+201.6–201.8ms gap, repetition5 reports zero raw LDS counts despite512 waves and
+correct complete output. The next four dispatches recover. Counter persistence
+therefore fails. This is a measured instrumentation failure, not proof of the
+R183 persistent single-slot anomaly's cause or of a model-kernel bottleneck.
+No rows are discarded and no counter correction or throughput gain is claimed.
+
+The next discriminator is the already prepared R186 clock/full-array/complete-
+operator overhead fixture. Its GPU qualification remains open; if the
+instrument fails, fixed-operand complete-operator comparisons remain usable.
+The broader optimization goal and long-context qualification remain open.
+[Portable result](development/validation/qwen-lds-gap-qualification-2026-10-21.json).
+
 ## October21 — exponent packing preserves original weights in CPU proof
 
 The owner's exponent-grouping proposal is evaluated in R189 on all 168

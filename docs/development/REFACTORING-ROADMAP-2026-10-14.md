@@ -290,14 +290,22 @@ are unchanged.
       instructions/descriptors/metadata, optional 200ms host interval, four
       profiler invocations and 40 expected complete arrays. Local build,
       reader/persistence rejection checks and actual stage roundtrip pass.
-    - [ ] Execute and review R184 after fresh connectivity/live checks.
-      The first SSH attempt exits255 (`No route to host`) before stage;
-      a single read-only connection retry also fails. No GPU result exists.
-      [Preparation record](validation/qwen-lds-gap-preparation-2026-10-21.json).
-    - [ ] Use that bounded result to choose a dominant-family discriminator.
-      If counters remain invalid, continue with fixed-operand complete-operator
-      dependency/reuse comparisons; instrument repair is not a prerequisite
-      for all P01/P02/P05 work. Preserve the separate ordinary-AR diagnosis.
+    - [x] Execute the prepared R184 scope as fresh R191 after the reboot and
+      owner-authorized ComfyUI stop. Four commands/review/launcher exit0,
+      60 hashes and40 complete arrays, identical CPU replay and external
+      closure pass. Both controls lose all raw LDS counts on repetition5
+      immediately after the measured201.6–201.8ms gap, then recover. Wave
+      counts and output arrays remain correct. Counter persistence fails;
+      R183's different persistent single-slot collapse remains unexplained.
+      Original R184 SSH255 before-stage failure remains retained.
+      [Preparation](validation/qwen-lds-gap-preparation-2026-10-21.json);
+      [result](validation/qwen-lds-gap-qualification-2026-10-21.json).
+    - [x] Use that bounded result to select independent clock/full-output/
+      complete-operator overhead qualification for the prepared SSM instrument.
+      If that instrument fails, continue with fixed-operand complete-operator
+      dependency/reuse comparisons. More counter repair is not a prerequisite
+      for P01/P02/P05. No dominant-family cause is established by this decision;
+      preserve the separate ordinary-AR diagnosis.
       - [x] R185 local SSM stage instrument: shared original numerical body,
         private three-marker instance, full-array/FP64/graph harness reuse;
         all 22 normal GPU bodies/metadata and nine host entries unchanged.
@@ -313,9 +321,10 @@ are unchanged.
           Nine reader/schema tests and two normal/sanitizer CTest cases pass;
           native and R185 SSM probe bodies remain exact.
           [Preparation](validation/qwen-ssm-clock-preparation-2026-10-21.json).
-        - [ ] Execute the prepared fixture after fresh .157 connectivity and
-          live admission checks. The latest SSH attempt still fails before
-          stage. No clock, stage-time or performance result is available.
+        - [ ] Execute the prepared fixture under a fresh plan bound to the
+          R191 new-boot release and live admission checks. Connectivity and
+          the ComfyUI blocker are resolved. No clock, stage-time or performance
+          result from this separate fixture is available yet.
   - [ ] Wider P04 descriptor/live-row policy beyond this mixed store-only
     instance; needs a distinct actual-reader/consumer design and complete-chain
     qualification,not benchmark-checkpoint selection. No phase closure.

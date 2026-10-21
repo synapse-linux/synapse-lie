@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## October21 — authorized ComfyUI stop; R191 closed on the new boot
+
+Explicit user authorization permits stopping the actual obstructing process.
+`systemctl --user stop synapse-comfyui.service` exits0 after matching
+PID1105/start975, cgroup and MainPID. Two scans confirm inactive service,
+retired identity and empty KFD. No permanent service configuration is changed.
+The new epoch baseline SHA256
+`697e232fafb8d16006f8ad25d3ffb6711e200d8b1da2f9b615e02ddc8646e9c4`
+records boot `eb0ad9dd-3e32-48aa-9916-c7e71fc3a597`, the exact prior R183
+registry/strong/release, and model inode/size/mtime/ctime unchanged. The mount
+device is observed afresh as52. Bootstrap itself is not GPU admission.
+
+Fresh R191 plan `1ee35e4cb34522a4513d19a57e3121570f7f6bf1695e6d78fbae007a87cd32c2`
+runs the unchanged four synthetic R184 idle-gap controls. Commands, review and
+launcher exit0;60 hashes and40 complete arrays verify with identical CPU replay.
+Strong `54d1e8277603ba3761f7c773ff47c0795395865f9559a3c8948c61d0c7fa7113`;
+release `302282fe54223ed029144d78d78e83dc89d3c494c82c022e5922827e4f1abff4`.
+Independent two-scan process/group/KFD, model identity and registry checks pass.
+Standing original-five-FD/GLM-off waivers apply without a held/released-FD claim.
+The frozen counter-persistence criterion fails, separately from successful
+collection. No model inference, throughput gain, remote build/install/tuning,
+future grant or remaining owned GPU work is claimed. R184's old-boot SSH255
+failure stays retained. A later scope requires fresh admission.
+
 ## October21 — R189 CPU-only exponent audit complete
 
 Plan `8c203035f623e94e3a40bc205258d3eabf09a88f2b62a8ef440bb1766279ee5a`
