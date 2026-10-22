@@ -1267,6 +1267,10 @@ development roadmap. Report problems or request features in
 [GitHub issues](https://github.com/synapse-linux/synapse-lie/issues), including
 the build, platform, model format and command used.
 
+The optional [private decompression qualification tools](tools/qualification/DECOMPRESSION.md)
+observe metadata through bounded, owned links. They are separate from product
+binaries and original-model performance measurements.
+
 Maintained by [Synapse Linux](https://github.com/synapse-linux).
 First-party code is [MIT licensed](LICENSE); bundled and linked components retain
 [their own licenses and attribution](third_party/README.md).

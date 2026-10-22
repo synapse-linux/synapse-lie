@@ -1353,3 +1353,19 @@ compute. Readiness/copy/host attribution and a controlled model/AR delivery
 gate remain open. This closes no family or objective and does not make the
 unmeasured R237carry a promoted variant.
 [All samples, profile ledgers and scope statuses](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR-MODEL128K.md).
+
+### R02 decompression discriminator checkpoint — October22
+
+- [x] Reuse existing copy/read-service/filemap evidence; do not repeat the already qualified copy-versus-readiness diagnosis.
+- [x] Discover the actual same-boot kernel callback signature and metadata layout without attachment or model payload access.
+- [x] Build a separate bounded C17/CO-RE observer with identity/range filtering, scheduled-CPU accounting, root drop and FD-only lifetime.
+- [x] Pass focused CTest, independent malformed/empty/foreign-identity controls, actual CLI refusals and ASan/UBSan/LSan. Retain the sandbox LSan failure.
+- [x] Qualify private compressed target/decoy files, full byte reads, cold/warm and wrong-device controls, independent saved-data replay and external PID/group/program/link retirement. Retain r1's pre-collector filename failure; r3 drains every frame before teardown.
+- [ ] Qualify the Btrfs root identity gate before model use: v1 inode/superblock-device filtering does not distinguish equal inode numbers in different subvolumes.
+- [ ] Bind the qualified observer to current original-model read-service frames under a separately frozen diagnostic; private-file timings are not model cost attribution.
+- [ ] Separate callback CPU/off-CPU from initial I/O, workspace and memory-reclaim waits. Keep activity without a measured causal association unassigned.
+- [ ] Implement and admit a bounded lossless remedy with preparation/memory/interference costs and matched PP2048/TG128/ordinary-AR checks.
+
+This closes the private instrument prerequisite only. NormalR223, original
+model files, benchmark, cache policy and all16proposal families remain intact;
+MTP optimization stays paused. [Private qualification and preserved failures](validation/qwen-decompression-private-qualification-2026-10-22.json).

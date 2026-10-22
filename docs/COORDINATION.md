@@ -1,5 +1,51 @@
 # DS4 / synapse-lie coordination
 
+## October 22 — R239 private decompression observer calibration frozen
+
+CPU-only `lie-r239-decompression-private-20261022-r1`, plan SHA256
+`e857c1936c89bcb76221be630c03902cdf80102069e32ccd2eca1b9d90398d0f`,
+creates only two new private 1MiB files. At most two 15-second FD-owned
+zstd/scheduler captures use explicit BPF LINK attachment, exact inode/device/
+logical-request filtering, root drop before readiness and no pinned objects or
+tracefs writes. A wrong-device empty capture is an expected negative control.
+Whole bound120s, CPU100C; DONTNEED is limited to these new private files.
+No original-model access, GPU work, global cache/settings change, remote build,
+installation, tuning, service change or foreign cleanup. Same-boot BTF/registry/
+KFD checks precede private stage. No GPU admission, lock claim or future grant.
+Local three-test CTest, independent wire mutations and actual CLI refusals pass;
+ASan/UBSan/LSan pass outside ptrace, with the sandbox LSan failure retained.
+Runtime calibration and external owned-link/program retirement are pending.
+
+The r1 fixture exits1 before starting a collector: its capture filename collides
+with its own target payload filename. Both new private files and the exact
+failure remain; no probe or GPU work starts. Refrozen r2 plan SHA256
+`2f0cfe99b5fc77bb566782c4d4436d25e5da0e13ad3b38b2e57be12d28281df6`
+uses distinct `.capture` paths and the same observer objects, private-file
+limits, exact-byte controls and closure requirements. No r1 success is claimed.
+
+The r2 private calibration passes:16selected callbacks, eight full1MiB byte
+comparisons, no target events during decoy/warm reads, and wrong-device capture
+exits1 with0selected events. Independent CPU replay and two external scans
+verify owned PIDs/groups, six program IDs and six link IDs absent, KFD empty
+and original registry unchanged. No model inference/performance claim follows.
+Refrozen r3 SHA256
+`12bc3681f66810a9553d1ca8f3efca9a1e987a90ded2a4509347154e622e27fd`
+also drains all callback frames before reverse-order link teardown; admission
+is read volatile so an in-flight entry observes stop. Same private scope/bounds.
+
+r3 fixture and independent saved-data replay exit0. Correct capture has16events,
+all counters close with0lost/map/read/clock/nesting/switch errors; wrong-device
+capture exits1with0events. Both report all frames drained and links closed.
+Two fresh independent external scans verify every owned PID/start/group and
+all12reported program/link IDs across r2/r3 absent, KFD empty and unchanged
+R238 registry SHA256
+`0c72b0d73a7fd51982d2994ea4dc738eecd254134829616c601f77e9a083d26b`.
+No model/GPU window was admitted; original release remains
+`5e4bc86bba83aae6f8db6afa8bb1e66696e7a68241f8f71b87b1cdf9b7f5d788`.
+No owned probe, job, waiter, reservation or future grant remains. Original-model
+observation needs a separate frozen scope and fresh live checks.
+[Private qualification](development/validation/qwen-decompression-private-qualification-2026-10-22.json).
+
 ## October 22 — R224 normal delivery strongly closed and independently verified
 
 Frozen `lie-q2-hc-q8-norm-normal-20261022-r224`, plan SHA256

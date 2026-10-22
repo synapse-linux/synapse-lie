@@ -1,0 +1,2076 @@
+{
+  "CPU_checks": {
+    "ASan_UBSan_LSan_actual_exit_code": 0,
+    "CTest_log_sha256": "f61d8d9eb3becf82bd20038bbc0d23e43e434db5f6a67616acf86220e4852865",
+    "actual_invalid_CLI_refusals": 13,
+    "focused_CTest_passed": 3,
+    "independent_wire_test_groups": 6,
+    "retained_sandbox_LSan_failure": {
+      "GPU_used": false,
+      "actual_exit_code": 1,
+      "classification": "sandbox ptrace prevents LSan; rerun identical self-test outside ptrace; not a passed sanitizer run",
+      "command": "ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=halt_on_error=1 decompression-capture-sanitized --self-test",
+      "probe_attached": false,
+      "stderr": "LeakSanitizer has encountered a fatal error. LeakSanitizer does not work under ptrace (strace, gdb, etc)"
+    },
+    "sanitizer_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitizer_stdout_sha256": "50bd4334ad35a9a51486ea090e59c70b8e7fab536945f89897c2f1b3d09b03eb",
+    "seeded_interval_partitions": 128
+  },
+  "GPU_used": false,
+  "MTP": "paused",
+  "build_commands": [
+    [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "tools/qualification/decompression-capture.c",
+      "-lbpf"
+    ],
+    [
+      "clang",
+      "-target",
+      "bpfel",
+      "-D__BPF__",
+      "-g",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Itools/qualification",
+      "-c",
+      "tools/qualification/decompression-probe.bpf.c"
+    ]
+  ],
+  "discovery": {
+    "GPU_used": false,
+    "argv": [
+      "bpftool",
+      "btf",
+      "dump",
+      "file",
+      "/sys/kernel/btf/vmlinux",
+      "format",
+      "raw"
+    ],
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "exit_code": 0,
+    "kernel": "7.2.2-1-cachyos",
+    "model_payload_read": false,
+    "raw_sha256": "bd7738b570b7fe987f36c5c249d1eb1795d90c045d7589a27b80ac16f449d7b8",
+    "settings_changed": false,
+    "stderr": "skipping /sys/kernel/btf/vmlinux (will be loaded as base)\n",
+    "trace_attached": false,
+    "types": {
+      "bio": "[82836] STRUCT 'bio' size=136 vlen=24\n\t'bi_next' type_id=1634 bits_offset=0\n\t'bi_bdev' type_id=758 bits_offset=64\n\t'bi_opf' type_id=83383 bits_offset=128\n\t'bi_flags' type_id=144887 bits_offset=160\n\t'bi_ioprio' type_id=144887 bits_offset=176\n\t'bi_write_hint' type_id=130609 bits_offset=192\n\t'bi_write_stream' type_id=144146 bits_offset=200\n\t'bi_status' type_id=83461 bits_offset=208\n\t'bi_bvec_gap_bit' type_id=144146 bits_offset=216\n\t'__bi_remaining' type_id=81810 bits_offset=224\n\t'bi_io_vec' type_id=1636 bits_offset=256\n\t'bi_iter' type_id=89714 bits_offset=320\n\t'(anon)' type_id=1635 bits_offset=480\n\t'bi_end_io' type_id=1637 bits_offset=512\n\t'bi_private' type_id=6 bits_offset=576\n\t'bi_blkg' type_id=1639 bits_offset=640\n\t'issue_time_ns' type_id=144142 bits_offset=704\n\t'bi_iocost_cost' type_id=144142 bits_offset=768\n\t'bi_crypt_context' type_id=1640 bits_offset=832\n\t'bi_integrity' type_id=1641 bits_offset=896\n\t'bi_vcnt' type_id=144887 bits_offset=960\n\t'bi_max_vecs' type_id=144887 bits_offset=976\n\t'__bi_cnt' type_id=81810 bits_offset=992\n\t'bi_pool' type_id=1642 bits_offset=1024\n",
+      "btrfs_bio": "[88173] STRUCT 'btrfs_bio' size=328 vlen=15\n\t'inode' type_id=14616 bits_offset=0\n\t'file_offset' type_id=144142 bits_offset=64\n\t'(anon)' type_id=18475 bits_offset=128\n\t'end_io_work' type_id=147987 bits_offset=1088\n\t'end_io' type_id=88179 bits_offset=1344\n\t'private' type_id=6 bits_offset=1408\n\t'pending_ios' type_id=81810 bits_offset=1472\n\t'mirror_num' type_id=144135 bits_offset=1504\n\t'status' type_id=83461 bits_offset=1520\n\t'csum_search_commit_root' type_id=83699 bits_offset=1528 bitfield_size=1\n\t'is_scrub' type_id=83699 bits_offset=1529 bitfield_size=1\n\t'is_remap' type_id=83699 bits_offset=1530 bitfield_size=1\n\t'async_csum' type_id=83699 bits_offset=1531 bitfield_size=1\n\t'can_use_append' type_id=83699 bits_offset=1532 bitfield_size=1\n\t'bio' type_id=82836 bits_offset=1536\n",
+      "btrfs_inode": "[88811] STRUCT 'btrfs_inode' size=936 vlen=37\n\t'root' type_id=14612 bits_offset=0\n\t'prop_compress' type_id=144146 bits_offset=64\n\t'defrag_compress' type_id=144146 bits_offset=72\n\t'defrag_compress_level' type_id=130660 bits_offset=80\n\t'lock' type_id=135968 bits_offset=96\n\t'extent_tree' type_id=102268 bits_offset=128\n\t'io_tree' type_id=102266 bits_offset=384\n\t'file_extent_tree' type_id=14622 bits_offset=576\n\t'log_mutex' type_id=118109 bits_offset=640\n\t'outstanding_extents' type_id=144884 bits_offset=832\n\t'ordered_tree_lock' type_id=135968 bits_offset=864\n\t'ordered_tree' type_id=127560 bits_offset=896\n\t'ordered_tree_last' type_id=176 bits_offset=960\n\t'delalloc_inodes' type_id=114945 bits_offset=1024\n\t'runtime_flags' type_id=144885 bits_offset=1152\n\t'generation' type_id=144142 bits_offset=1216\n\t'last_trans' type_id=144142 bits_offset=1280\n\t'logged_trans' type_id=144142 bits_offset=1344\n\t'last_sub_trans' type_id=109879 bits_offset=1408\n\t'last_log_commit' type_id=109879 bits_offset=1440\n\t'(anon)' type_id=14617 bits_offset=1472\n\t'(anon)' type_id=14618 bits_offset=1536\n\t'(anon)' type_id=14619 bits_offset=1600\n\t'disk_i_size' type_id=144142 bits_offset=1664\n\t'(anon)' type_id=14620 bits_offset=1728\n\t'dir_index' type_id=144142 bits_offset=1792\n\t'last_unlink_trans' type_id=144142 bits_offset=1856\n\t'(anon)' type_id=14621 bits_offset=1920\n\t'flags' type_id=144137 bits_offset=1984\n\t'ro_flags' type_id=144137 bits_offset=2016\n\t'block_rsv' type_id=88190 bits_offset=2048\n\t'delayed_node' type_id=14624 bits_offset=2432\n\t'i_otime_sec' type_id=144142 bits_offset=2496\n\t'i_otime_nsec' type_id=144137 bits_offset=2560\n\t'delayed_iput' type_id=114945 bits_offset=2624\n\t'i_mmap_lock' type_id=130610 bits_offset=2752\n\t'vfs_inode' type_id=109541 bits_offset=3008\n",
+      "btrfs_submit_compressed_read": "[89420] FUNC 'btrfs_submit_compressed_read' type_id=47209 linkage=static\n",
+      "btrfs_submit_compressed_read:prototype": "[47209] FUNC_PROTO '(anon)' ret_type_id=0 vlen=1\n\t'bbio' type_id=18472\n",
+      "bvec_iter": "[89714] STRUCT 'bvec_iter' size=20 vlen=4\n\t'bi_sector' type_id=132015 bits_offset=0\n\t'bi_size' type_id=144884 bits_offset=64\n\t'bi_idx' type_id=144884 bits_offset=96\n\t'bi_bvec_done' type_id=144884 bits_offset=128\n",
+      "compressed_bio": "[91723] STRUCT 'compressed_bio' size=352 vlen=6\n\t'start' type_id=144142 bits_offset=0\n\t'len' type_id=144884 bits_offset=64\n\t'compress_type' type_id=144146 bits_offset=96\n\t'writeback' type_id=83699 bits_offset=104\n\t'orig_bbio' type_id=18472 bits_offset=128\n\t'bbio' type_id=88173 bits_offset=192\n",
+      "inode": "[109541] STRUCT 'inode' size=560 vlen=55\n\t'i_mode' type_id=144542 bits_offset=0\n\t'i_opflags' type_id=144887 bits_offset=16\n\t'i_flags' type_id=144884 bits_offset=32\n\t'i_acl' type_id=336 bits_offset=64\n\t'i_default_acl' type_id=336 bits_offset=128\n\t'i_uid' type_id=114281 bits_offset=192\n\t'i_gid' type_id=113694 bits_offset=224\n\t'i_op' type_id=337 bits_offset=256\n\t'i_sb' type_id=380 bits_offset=320\n\t'i_mapping' type_id=329 bits_offset=384\n\t'i_security' type_id=6 bits_offset=448\n\t'i_ino' type_id=144142 bits_offset=512\n\t'(anon)' type_id=331 bits_offset=576\n\t'i_rdev' type_id=95117 bits_offset=608\n\t'i_size' type_id=115181 bits_offset=640\n\t'i_atime_sec' type_id=138696 bits_offset=704\n\t'i_mtime_sec' type_id=138696 bits_offset=768\n\t'i_ctime_sec' type_id=138696 bits_offset=832\n\t'i_atime_nsec' type_id=144137 bits_offset=896\n\t'i_mtime_nsec' type_id=144137 bits_offset=928\n\t'i_ctime_nsec' type_id=144137 bits_offset=960\n\t'i_generation' type_id=144137 bits_offset=992\n\t'i_lock' type_id=135968 bits_offset=1024\n\t'i_bytes' type_id=144887 bits_offset=1056\n\t'i_blkbits' type_id=144146 bits_offset=1072\n\t'i_write_hint' type_id=130609 bits_offset=1080\n\t'i_blocks' type_id=83558 bits_offset=1088\n\t'i_state' type_id=109592 bits_offset=1152\n\t'i_rwsem' type_id=130610 bits_offset=1216\n\t'dirtied_when' type_id=144885 bits_offset=1472\n\t'dirtied_time_when' type_id=144885 bits_offset=1536\n\t'i_hash' type_id=107186 bits_offset=1600\n\t'i_io_list' type_id=114945 bits_offset=1728\n\t'i_wb' type_id=627 bits_offset=1856\n\t'i_wb_frn_winner' type_id=109879 bits_offset=1920\n\t'i_wb_frn_avg_time' type_id=144135 bits_offset=1952\n\t'i_wb_frn_history' type_id=144135 bits_offset=1968\n\t'i_lru' type_id=114945 bits_offset=1984\n\t'i_sb_list' type_id=114945 bits_offset=2112\n\t'i_wb_list' type_id=114945 bits_offset=2240\n\t'(anon)' type_id=332 bits_offset=2368\n\t'i_version' type_id=81796 bits_offset=2496\n\t'i_sequence' type_id=81796 bits_offset=2560\n\t'i_count' type_id=81810 bits_offset=2624\n\t'i_dio_count' type_id=81810 bits_offset=2656\n\t'i_writecount' type_id=81810 bits_offset=2688\n\t'i_readcount' type_id=81810 bits_offset=2720\n\t'(anon)' type_id=333 bits_offset=2752\n\t'i_flctx' type_id=952 bits_offset=2816\n\t'i_data' type_id=79740 bits_offset=2880\n\t'(anon)' type_id=334 bits_offset=4096\n\t'(anon)' type_id=335 bits_offset=4224\n\t'i_fsnotify_mask' type_id=76213 bits_offset=4288\n\t'i_fsnotify_marks' type_id=955 bits_offset=4352\n\t'i_private' type_id=6 bits_offset=4416\n",
+      "pt_regs": "[126631] STRUCT 'pt_regs' size=168 vlen=21\n\t'r15' type_id=144885 bits_offset=0\n\t'r14' type_id=144885 bits_offset=64\n\t'r13' type_id=144885 bits_offset=128\n\t'r12' type_id=144885 bits_offset=192\n\t'bp' type_id=144885 bits_offset=256\n\t'bx' type_id=144885 bits_offset=320\n\t'r11' type_id=144885 bits_offset=384\n\t'r10' type_id=144885 bits_offset=448\n\t'r9' type_id=144885 bits_offset=512\n\t'r8' type_id=144885 bits_offset=576\n\t'ax' type_id=144885 bits_offset=640\n\t'cx' type_id=144885 bits_offset=704\n\t'dx' type_id=144885 bits_offset=768\n\t'si' type_id=144885 bits_offset=832\n\t'di' type_id=144885 bits_offset=896\n\t'orig_ax' type_id=144885 bits_offset=960\n\t'ip' type_id=144885 bits_offset=1024\n\t'(anon)' type_id=112 bits_offset=1088\n\t'flags' type_id=144885 bits_offset=1152\n\t'sp' type_id=144885 bits_offset=1216\n\t'(anon)' type_id=113 bits_offset=1280\n",
+      "super_block": "[136550] STRUCT 'super_block' size=1408 vlen=70\n\t's_list' type_id=114945 bits_offset=0\n\t's_dev' type_id=95117 bits_offset=128\n\t's_blocksize_bits' type_id=144883 bits_offset=160\n\t's_blocksize' type_id=144885 bits_offset=192\n\t's_maxbytes' type_id=115181 bits_offset=256\n\t's_type' type_id=381 bits_offset=320\n\t's_op' type_id=390 bits_offset=384\n\t'dq_op' type_id=769 bits_offset=448\n\t's_qcop' type_id=789 bits_offset=512\n\t's_export_op' type_id=809 bits_offset=576\n\t's_flags' type_id=144885 bits_offset=640\n\t's_iflags' type_id=144885 bits_offset=704\n\t's_magic' type_id=144885 bits_offset=768\n\t's_root' type_id=341 bits_offset=832\n\t's_umount' type_id=130610 bits_offset=896\n\t's_count' type_id=109879 bits_offset=1152\n\t's_active' type_id=81810 bits_offset=1184\n\t's_security' type_id=6 bits_offset=1216\n\t's_xattr' type_id=811 bits_offset=1280\n\t's_cop' type_id=822 bits_offset=1344\n\t's_master_keys' type_id=824 bits_offset=1408\n\t's_vop' type_id=825 bits_offset=1472\n\t's_encoding' type_id=827 bits_offset=1536\n\t's_encoding_flags' type_id=76212 bits_offset=1600\n\t's_roots' type_id=107185 bits_offset=1664\n\t's_roots_lock' type_id=135968 bits_offset=1728\n\t's_mounts' type_id=833 bits_offset=1792\n\t's_bdev' type_id=758 bits_offset=1856\n\t's_bdev_file' type_id=500 bits_offset=1920\n\t's_bdi' type_id=629 bits_offset=1984\n\t's_mtd' type_id=834 bits_offset=2048\n\t's_instances' type_id=107186 bits_offset=2112\n\t's_quota_types' type_id=144884 bits_offset=2240\n\t's_dquot' type_id=127258 bits_offset=2304\n\t's_writers' type_id=130786 bits_offset=4736\n\t's_fs_info' type_id=6 bits_offset=7232\n\t's_time_gran' type_id=144137 bits_offset=7296\n\t's_time_min' type_id=138696 bits_offset=7360\n\t's_time_max' type_id=138696 bits_offset=7424\n\t's_fsnotify_mask' type_id=144137 bits_offset=7488\n\t's_fsnotify_info' type_id=842 bits_offset=7552\n\t's_id' type_id=659 bits_offset=7616\n\t's_uuid' type_id=146200 bits_offset=7872\n\t's_uuid_len' type_id=144146 bits_offset=8000\n\t's_sysfs_name' type_id=844 bits_offset=8008\n\t's_max_links' type_id=144884 bits_offset=8320\n\t's_d_flags' type_id=144884 bits_offset=8352\n\t's_vfs_rename_mutex' type_id=118109 bits_offset=8384\n\t's_subtype' type_id=19 bits_offset=8576\n\t'__s_d_op' type_id=353 bits_offset=8640\n\t's_shrink' type_id=845 bits_offset=8704\n\t's_remove_count' type_id=81800 bits_offset=8768\n\t's_readonly_remount' type_id=109879 bits_offset=8832\n\t's_wb_err' type_id=100793 bits_offset=8864\n\t's_dio_done_wq' type_id=729 bits_offset=8896\n\t's_pins' type_id=107185 bits_offset=8960\n\t's_user_ns' type_id=849 bits_offset=9024\n\t's_dentry_lru' type_id=114947 bits_offset=9088\n\t's_inode_lru' type_id=114947 bits_offset=9472\n\t'rcu' type_id=89908 bits_offset=9856\n\t'destroy_work' type_id=147987 bits_offset=9984\n\t's_sync_lock' type_id=118109 bits_offset=10240\n\t's_stack_depth' type_id=109879 bits_offset=10432\n\t's_inode_list_lock' type_id=135968 bits_offset=10752\n\t's_inodes' type_id=114945 bits_offset=10816\n\t's_inode_wblist_lock' type_id=135968 bits_offset=10944\n\t's_inodes_wb' type_id=114945 bits_offset=11008\n\t's_min_writeback_pages' type_id=115213 bits_offset=11136\n\t's_pending_errors' type_id=128468 bits_offset=11200\n\t's_isw_nr_in_flight' type_id=81810 bits_offset=11232\n",
+      "trace_event_raw_sched_switch": "[142085] STRUCT 'trace_event_raw_sched_switch' size=64 vlen=9\n\t'ent' type_id=139736 bits_offset=0\n\t'prev_comm' type_id=203 bits_offset=64\n\t'prev_pid' type_id=124239 bits_offset=192\n\t'prev_prio' type_id=109879 bits_offset=224\n\t'prev_state' type_id=115213 bits_offset=256\n\t'next_comm' type_id=203 bits_offset=320\n\t'next_pid' type_id=124239 bits_offset=448\n\t'next_prio' type_id=109879 bits_offset=480\n\t'__data' type_id=482 bits_offset=512\n",
+      "zstd_decompress_bio": "[150243] FUNC 'zstd_decompress_bio' type_id=57303 linkage=static\n",
+      "zstd_decompress_bio:prototype": "[57303] FUNC_PROTO '(anon)' ret_type_id=109879 vlen=2\n\t'ws' type_id=167\n\t'cb' type_id=18509\n"
+    },
+    "versions": [
+      {
+        "argv": [
+          "bpftool",
+          "version"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "bpftool v7.8.0\nusing libbpf v1.8\nfeatures: llvm, crypto, skeletons\n"
+      },
+      {
+        "argv": [
+          "pkg-config",
+          "--modversion",
+          "libbpf"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "1.7.0\n"
+      },
+      {
+        "argv": [
+          "clang",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "clang version 22.1.8\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n"
+      }
+    ]
+  },
+  "external": {
+    "GPU_used": false,
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "model_access": false,
+    "owned": [
+      {
+        "group": 25046,
+        "pid": 25046,
+        "start": 10210584,
+        "state": "R"
+      },
+      {
+        "group": 25046,
+        "pid": 25048,
+        "start": 10210585,
+        "state": "S"
+      },
+      {
+        "group": 25053,
+        "pid": 25053,
+        "start": 10210608,
+        "state": "R"
+      },
+      {
+        "group": 25053,
+        "pid": 25055,
+        "start": 10210610,
+        "state": "S"
+      },
+      {
+        "group": 25101,
+        "pid": 25101,
+        "start": 10235625,
+        "state": "R"
+      },
+      {
+        "group": 25101,
+        "pid": 25103,
+        "start": 10235626,
+        "state": "S"
+      },
+      {
+        "group": 25108,
+        "pid": 25108,
+        "start": 10235649,
+        "state": "R"
+      },
+      {
+        "group": 25108,
+        "pid": 25110,
+        "start": 10235650,
+        "state": "S"
+      }
+    ],
+    "owned_link_ids": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "owned_program_ids": [
+      110,
+      111,
+      112,
+      119,
+      120,
+      121,
+      164,
+      165,
+      166,
+      173,
+      174,
+      175
+    ],
+    "passed": true,
+    "read_only": true,
+    "registry_sha256": "0c72b0d73a7fd51982d2994ea4dc738eecd254134829616c601f77e9a083d26b",
+    "scans": [
+      {
+        "kfd": [],
+        "live_owned_link_ids": [],
+        "live_owned_pids": [],
+        "live_owned_prog_ids": [],
+        "owned_group_members": []
+      },
+      {
+        "kfd": [],
+        "live_owned_link_ids": [],
+        "live_owned_pids": [],
+        "live_owned_prog_ids": [],
+        "owned_group_members": []
+      }
+    ]
+  },
+  "families_closed": 0,
+  "global_cache_changed": false,
+  "goal_achieved": false,
+  "model_access": false,
+  "normal_product": "R223 unchanged",
+  "passed": true,
+  "private_runs": [
+    {
+      "actual_fixture_exit_code": 1,
+      "artifacts": {
+        "decompression-capture": {
+          "bytes": 27224,
+          "sha256": "0999f6d92f9ddd42371374ec1679f3b3fe919792bf8eff14e8af4f26dad5c31f"
+        },
+        "decompression-decode.py": {
+          "bytes": 3972,
+          "sha256": "cde8a2bda69aa90aac440a34bf6aee519ae20dfcdf21d87cb870cc59cc410a2b"
+        },
+        "decompression-probe.bpf.o": {
+          "bytes": 28056,
+          "sha256": "830c70c4f4a2fdd4735f82f9282c187e0d373b4990e16027a03ab8f2e938dbf4"
+        },
+        "decoy.bin": {
+          "bytes": 1048576,
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"
+        },
+        "fixture-result.json": {
+          "bytes": 4778,
+          "sha256": "6c82ae43c2c7eae4639076efbbe86e2d68db28342cdc804d66b0744c2725a9e5"
+        },
+        "fixture.py": {
+          "bytes": 9245,
+          "sha256": "1fd246903d785ed4a0ec5d05c555eac3ed01902acd841458367b7eae8f61a6c8"
+        },
+        "launch-result.json": {
+          "bytes": 4051,
+          "sha256": "dab9f1750c3a110a007834ba169c912c3be3d706cad5878c6f92e0f33a837f32"
+        },
+        "plan.json": {
+          "bytes": 2668,
+          "sha256": "e857c1936c89bcb76221be630c03902cdf80102069e32ccd2eca1b9d90398d0f"
+        },
+        "target-config.json": {
+          "bytes": 90,
+          "sha256": "eb131fe01969a3d8b398058a1a5ac05311aa8bb85ee818221adaf38a55d726c4"
+        },
+        "target.bin": {
+          "bytes": 1048576,
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"
+        }
+      },
+      "captured_commands": [
+        {
+          "argv": [
+            "sudo",
+            "-n",
+            "--",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r1/decompression-capture",
+            "--object",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r1/decompression-probe.bpf.o",
+            "--seconds",
+            "15",
+            "--max-events",
+            "10000",
+            "--uid",
+            "1000",
+            "--gid",
+            "1000",
+            "--inode",
+            "5292580",
+            "--device",
+            "34",
+            "--begin",
+            "0",
+            "--end",
+            "1048576",
+            "--cookie",
+            "23901"
+          ],
+          "expected_exit_code": 0,
+          "label": "target",
+          "reads": []
+        }
+      ],
+      "error": "FileExistsError(17, 'File exists')",
+      "files": [
+        {
+          "encoded_extents": [
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 0,
+              "physical": 3788482158592
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 131072,
+              "physical": 3788477775872
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 262144,
+              "physical": 3788484296704
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 393216,
+              "physical": 3788484800512
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 524288,
+              "physical": 3788582408192
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 655360,
+              "physical": 3788496494592
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 786432,
+              "physical": 3788582465536
+            },
+            {
+              "flags": 9,
+              "length": 131072,
+              "logical": 917504,
+              "physical": 3788583940096
+            }
+          ],
+          "inode": 5292580,
+          "name": "target.bin",
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+          "stat_device": 52
+        },
+        {
+          "encoded_extents": [
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 0,
+              "physical": 3788584050688
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 131072,
+              "physical": 3788586508288
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 262144,
+              "physical": 3788712222720
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 393216,
+              "physical": 3788712427520
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 524288,
+              "physical": 3788897857536
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 655360,
+              "physical": 3788896890880
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 786432,
+              "physical": 3788898443264
+            },
+            {
+              "flags": 9,
+              "length": 131072,
+              "logical": 917504,
+              "physical": 3788911853568
+            }
+          ],
+          "inode": 5292581,
+          "name": "decoy.bin",
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+          "stat_device": 52
+        }
+      ],
+      "fixture_complete": false,
+      "plan_sha256": "e857c1936c89bcb76221be630c03902cdf80102069e32ccd2eca1b9d90398d0f",
+      "retired": true,
+      "run_id": "lie-r239-decompression-private-20261022-r1",
+      "staged_sha256": {
+        "decompression-capture": "0999f6d92f9ddd42371374ec1679f3b3fe919792bf8eff14e8af4f26dad5c31f",
+        "decompression-decode.py": "cde8a2bda69aa90aac440a34bf6aee519ae20dfcdf21d87cb870cc59cc410a2b",
+        "decompression-probe.bpf.o": "830c70c4f4a2fdd4735f82f9282c187e0d373b4990e16027a03ab8f2e938dbf4",
+        "fixture.py": "1fd246903d785ed4a0ec5d05c555eac3ed01902acd841458367b7eae8f61a6c8"
+      },
+      "temperatures_after": {
+        "/sys/class/hwmon/hwmon2/temp1_input": 36.0,
+        "/sys/class/hwmon/hwmon3/temp1_input": 37.875
+      },
+      "temperatures_before": {
+        "/sys/class/hwmon/hwmon2/temp1_input": 36.0,
+        "/sys/class/hwmon/hwmon3/temp1_input": 37.875
+      }
+    },
+    {
+      "actual_fixture_exit_code": 0,
+      "artifacts": {
+        "decompression-capture": {
+          "bytes": 27224,
+          "sha256": "0999f6d92f9ddd42371374ec1679f3b3fe919792bf8eff14e8af4f26dad5c31f"
+        },
+        "decompression-decode.py": {
+          "bytes": 3972,
+          "sha256": "cde8a2bda69aa90aac440a34bf6aee519ae20dfcdf21d87cb870cc59cc410a2b"
+        },
+        "decompression-probe.bpf.o": {
+          "bytes": 28056,
+          "sha256": "830c70c4f4a2fdd4735f82f9282c187e0d373b4990e16027a03ab8f2e938dbf4"
+        },
+        "decoy.bin": {
+          "bytes": 1048576,
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"
+        },
+        "fixture-result.json": {
+          "bytes": 8692,
+          "sha256": "cb200b602abdad51411dcaf06231c9423a8ebac984ff70fbd0865bf742da889c"
+        },
+        "fixture.py": {
+          "bytes": 9249,
+          "sha256": "f588f01fe4981e440d3bc01bb2dcdc7a4813296d0edec8678f3eb0fdee7ab38b"
+        },
+        "launch-result.json": {
+          "bytes": 6541,
+          "sha256": "6d70a179baae993dfe428f268495545de987e02c264ce40ba78f3b6b8f49fe79"
+        },
+        "plan.json": {
+          "bytes": 2668,
+          "sha256": "2f0cfe99b5fc77bb566782c4d4436d25e5da0e13ad3b38b2e57be12d28281df6"
+        },
+        "target-config.json": {
+          "bytes": 90,
+          "sha256": "357e9c633265946a9af24fef81ffa2d9430525a49e63f1a66b0cf1c783d8ecaa"
+        },
+        "target-lifecycle.json": {
+          "bytes": 652,
+          "sha256": "c87c33edd84305fd2867408cb2a669d3e54b37a4147e7e5858779306818ff416"
+        },
+        "target.bin": {
+          "bytes": 1048576,
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"
+        },
+        "target.capture": {
+          "bytes": 1416,
+          "sha256": "1da8dc9f762315db2712f8d055221fdd479c2d8bfb7ffd5e6d59cfaf04f2999e"
+        },
+        "target.log": {
+          "bytes": 435,
+          "sha256": "8bd4a6850978bf73ad1d52638cbab191da617954a0fb8316fe7f75393948a04d"
+        },
+        "wrong-device-config.json": {
+          "bytes": 90,
+          "sha256": "b7da7ad39d742ce92c8c869f0d4a9fc6cfb595c063b88ebb3472dd791e88d163"
+        },
+        "wrong-device-lifecycle.json": {
+          "bytes": 649,
+          "sha256": "2c4c9ade7f36e0b3b8d18836116dad6c22e3a0b2c7eecc0f645be5d921fa4b48"
+        },
+        "wrong-device.capture": {
+          "bytes": 8,
+          "sha256": "1564a95e5f8533b7317b44435b6752f6407efe8314ebc3df5361e15e800811a1"
+        },
+        "wrong-device.log": {
+          "bytes": 432,
+          "sha256": "3af89bd04b06ba02284fd97b146fc37ebe59c8f5bcbc33c7c68b4ee6e7e17a8c"
+        }
+      },
+      "captured_commands": [
+        {
+          "actual_exit_code": 0,
+          "argv": [
+            "sudo",
+            "-n",
+            "--",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r2/decompression-capture",
+            "--object",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r2/decompression-probe.bpf.o",
+            "--seconds",
+            "15",
+            "--max-events",
+            "10000",
+            "--uid",
+            "1000",
+            "--gid",
+            "1000",
+            "--inode",
+            "5292591",
+            "--device",
+            "34",
+            "--begin",
+            "0",
+            "--end",
+            "1048576",
+            "--cookie",
+            "23902"
+          ],
+          "expected_exit_code": 0,
+          "label": "target",
+          "lifecycle": [
+            {
+              "attach_mode": "LINK",
+              "clock": "CLOCK_MONOTONIC",
+              "gid": 1000,
+              "link_ids": [
+                7,
+                8,
+                9
+              ],
+              "pid": 25048,
+              "program_ids": [
+                112,
+                111,
+                110
+              ],
+              "ready": true,
+              "start_ns": 102105883958919,
+              "uid": 1000
+            },
+            {
+              "bytes": 1416,
+              "clock_errors": 0,
+              "completed": 16,
+              "end_ns": 102106048337963,
+              "entries": 25,
+              "exit_code": 0,
+              "links_closed": true,
+              "lost": 0,
+              "map_errors": 0,
+              "nested_errors": 0,
+              "read_errors": 0,
+              "reason": "requested",
+              "samples": 16,
+              "selected": 16,
+              "switch_errors": 0,
+              "unmatched_returns": 0
+            }
+          ],
+          "reads": [
+            {
+              "bytes": 1048576,
+              "end_ns": 102105919808787,
+              "inode": 5292592,
+              "label": "decoy-cold",
+              "start_ns": 102105918958548
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102105921612652,
+              "inode": 5292591,
+              "label": "target-cold",
+              "start_ns": 102105920978518
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102105922040622,
+              "inode": 5292591,
+              "label": "target-warm",
+              "start_ns": 102105921787358
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102105923287481,
+              "inode": 5292591,
+              "label": "target-cold-repeat",
+              "start_ns": 102105922907240
+            }
+          ],
+          "ready": {
+            "attach_mode": "LINK",
+            "clock": "CLOCK_MONOTONIC",
+            "gid": 1000,
+            "link_ids": [
+              7,
+              8,
+              9
+            ],
+            "pid": 25048,
+            "program_ids": [
+              112,
+              111,
+              110
+            ],
+            "ready": true,
+            "start_ns": 102105883958919,
+            "uid": 1000
+          },
+          "temperatures": [
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 36.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 36.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 36.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+            }
+          ]
+        },
+        {
+          "actual_exit_code": 1,
+          "argv": [
+            "sudo",
+            "-n",
+            "--",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r2/decompression-capture",
+            "--object",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r2/decompression-probe.bpf.o",
+            "--seconds",
+            "15",
+            "--max-events",
+            "10000",
+            "--uid",
+            "1000",
+            "--gid",
+            "1000",
+            "--inode",
+            "5292591",
+            "--device",
+            "35",
+            "--begin",
+            "0",
+            "--end",
+            "1048576",
+            "--cookie",
+            "23902"
+          ],
+          "expected_exit_code": 1,
+          "label": "wrong-device",
+          "lifecycle": [
+            {
+              "attach_mode": "LINK",
+              "clock": "CLOCK_MONOTONIC",
+              "gid": 1000,
+              "link_ids": [
+                10,
+                11,
+                12
+              ],
+              "pid": 25055,
+              "program_ids": [
+                121,
+                120,
+                119
+              ],
+              "ready": true,
+              "start_ns": 102106123565251,
+              "uid": 1000
+            },
+            {
+              "bytes": 8,
+              "clock_errors": 0,
+              "completed": 0,
+              "end_ns": 102106298336509,
+              "entries": 24,
+              "exit_code": 1,
+              "links_closed": true,
+              "lost": 0,
+              "map_errors": 0,
+              "nested_errors": 0,
+              "read_errors": 0,
+              "reason": "requested",
+              "samples": 0,
+              "selected": 0,
+              "switch_errors": 0,
+              "unmatched_returns": 0
+            }
+          ],
+          "reads": [
+            {
+              "bytes": 1048576,
+              "end_ns": 102106161766490,
+              "inode": 5292592,
+              "label": "decoy-cold",
+              "start_ns": 102106161125246
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102106162499052,
+              "inode": 5292591,
+              "label": "target-cold",
+              "start_ns": 102106162038484
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102106163186285,
+              "inode": 5292591,
+              "label": "target-warm",
+              "start_ns": 102106162967471
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102106163676853,
+              "inode": 5292591,
+              "label": "target-cold-repeat",
+              "start_ns": 102106163384331
+            }
+          ],
+          "ready": {
+            "attach_mode": "LINK",
+            "clock": "CLOCK_MONOTONIC",
+            "gid": 1000,
+            "link_ids": [
+              10,
+              11,
+              12
+            ],
+            "pid": 25055,
+            "program_ids": [
+              121,
+              120,
+              119
+            ],
+            "ready": true,
+            "start_ns": 102106123565251,
+            "uid": 1000
+          },
+          "temperatures": [
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 36.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 36.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "files": [
+        {
+          "encoded_extents": [
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 0,
+              "physical": 3788912701440
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 131072,
+              "physical": 3788922417152
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 262144,
+              "physical": 3788922945536
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 393216,
+              "physical": 3788923125760
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 524288,
+              "physical": 3789152489472
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 655360,
+              "physical": 3789225369600
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 786432,
+              "physical": 3789226242048
+            },
+            {
+              "flags": 9,
+              "length": 131072,
+              "logical": 917504,
+              "physical": 3789263855616
+            }
+          ],
+          "inode": 5292591,
+          "name": "target.bin",
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+          "stat_device": 52
+        },
+        {
+          "encoded_extents": [
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 0,
+              "physical": 3788781666304
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 131072,
+              "physical": 3788814659584
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 262144,
+              "physical": 3788814880768
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 393216,
+              "physical": 3788782338048
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 524288,
+              "physical": 3788355383296
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 655360,
+              "physical": 3788375547904
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 786432,
+              "physical": 3788341288960
+            },
+            {
+              "flags": 9,
+              "length": 131072,
+              "logical": 917504,
+              "physical": 3788341297152
+            }
+          ],
+          "inode": 5292592,
+          "name": "decoy.bin",
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+          "stat_device": 52
+        }
+      ],
+      "fixture_complete": true,
+      "independent_CPU_review": {
+        "full_private_byte_comparisons": 8,
+        "independent_CPU_replay": true,
+        "model_performance_measured": false,
+        "passed": true,
+        "resident_warm_read_excluded": true,
+        "result": {
+          "GPU_used": false,
+          "callback_cpu_sum_ns": 284802,
+          "callback_off_cpu_sum_ns": 27719,
+          "callback_wall_sum_ns": 312521,
+          "events": [
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 17970,
+              "device": 34,
+              "end_ns": 102105921305790,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 0,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105921287820,
+              "tgid": 24662,
+              "tid": 24662,
+              "version": 1,
+              "wall_ns": 17970
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 18019,
+              "device": 34,
+              "end_ns": 102105921328679,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 131072,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105921310660,
+              "tgid": 24152,
+              "tid": 24152,
+              "version": 1,
+              "wall_ns": 18019
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 16549,
+              "device": 34,
+              "end_ns": 102105921334809,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 262144,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105921318260,
+              "tgid": 24662,
+              "tid": 24662,
+              "version": 1,
+              "wall_ns": 16549
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 16680,
+              "device": 34,
+              "end_ns": 102105921353129,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 393216,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105921336449,
+              "tgid": 24152,
+              "tid": 24152,
+              "version": 1,
+              "wall_ns": 16680
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 17259,
+              "device": 34,
+              "end_ns": 102105921412797,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 524288,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105921395538,
+              "tgid": 24152,
+              "tid": 24152,
+              "version": 1,
+              "wall_ns": 17259
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 15810,
+              "device": 34,
+              "end_ns": 102105921436527,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 786432,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105921420717,
+              "tgid": 24152,
+              "tid": 24152,
+              "version": 1,
+              "wall_ns": 15810
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 19390,
+              "device": 34,
+              "end_ns": 102105921439057,
+              "inode": 5292591,
+              "off_cpu_ns": 7550,
+              "offset": 655360,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105921412117,
+              "tgid": 24878,
+              "tid": 24878,
+              "version": 1,
+              "wall_ns": 26940
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 25050,
+              "device": 34,
+              "end_ns": 102105921476516,
+              "inode": 5292591,
+              "off_cpu_ns": 13269,
+              "offset": 917504,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105921438197,
+              "tgid": 24662,
+              "tid": 24662,
+              "version": 1,
+              "wall_ns": 38319
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 19909,
+              "device": 34,
+              "end_ns": 102105923077256,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 0,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105923057347,
+              "tgid": 24662,
+              "tid": 24662,
+              "version": 1,
+              "wall_ns": 19909
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 18010,
+              "device": 34,
+              "end_ns": 102105923104866,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 131072,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105923086856,
+              "tgid": 24152,
+              "tid": 24152,
+              "version": 1,
+              "wall_ns": 18010
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 18620,
+              "device": 34,
+              "end_ns": 102105923105696,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 262144,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105923087076,
+              "tgid": 24662,
+              "tid": 24662,
+              "version": 1,
+              "wall_ns": 18620
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 19399,
+              "device": 34,
+              "end_ns": 102105923126365,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 393216,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105923106966,
+              "tgid": 24878,
+              "tid": 24878,
+              "version": 1,
+              "wall_ns": 19399
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 16039,
+              "device": 34,
+              "end_ns": 102105923151094,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 524288,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105923135055,
+              "tgid": 24878,
+              "tid": 24878,
+              "version": 1,
+              "wall_ns": 16039
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 17409,
+              "device": 34,
+              "end_ns": 102105923157074,
+              "inode": 5292591,
+              "off_cpu_ns": 0,
+              "offset": 655360,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105923139665,
+              "tgid": 24152,
+              "tid": 24152,
+              "version": 1,
+              "wall_ns": 17409
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 12330,
+              "device": 34,
+              "end_ns": 102105923173324,
+              "inode": 5292591,
+              "off_cpu_ns": 4290,
+              "offset": 786432,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105923156704,
+              "tgid": 24878,
+              "tid": 24878,
+              "version": 1,
+              "wall_ns": 16620
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23902,
+              "cpu_ns": 16359,
+              "device": 34,
+              "end_ns": 102105923194873,
+              "inode": 5292591,
+              "off_cpu_ns": 2610,
+              "offset": 917504,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102105923175904,
+              "tgid": 24662,
+              "tid": 24662,
+              "version": 1,
+              "wall_ns": 18969
+            }
+          ],
+          "logical_request_bytes_sum": 2097152,
+          "model_performance_measured": false,
+          "physical_storage_bytes_measured": false,
+          "schema": "lie-decompression-qualification-v1"
+        },
+        "wrong_device_empty_capture_rejected": true,
+        "wrong_inode_decoy_excluded": true
+      },
+      "independent_review_sha256": "99277d3fe0b959c5f456f3fd755141884c3231a9145aacf7fb396f1643404b9d",
+      "plan_sha256": "2f0cfe99b5fc77bb566782c4d4436d25e5da0e13ad3b38b2e57be12d28281df6",
+      "retired": true,
+      "run_id": "lie-r239-decompression-private-20261022-r2",
+      "staged_sha256": {
+        "decompression-capture": "0999f6d92f9ddd42371374ec1679f3b3fe919792bf8eff14e8af4f26dad5c31f",
+        "decompression-decode.py": "cde8a2bda69aa90aac440a34bf6aee519ae20dfcdf21d87cb870cc59cc410a2b",
+        "decompression-probe.bpf.o": "830c70c4f4a2fdd4735f82f9282c187e0d373b4990e16027a03ab8f2e938dbf4",
+        "fixture.py": "f588f01fe4981e440d3bc01bb2dcdc7a4813296d0edec8678f3eb0fdee7ab38b"
+      },
+      "temperatures_after": {
+        "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+        "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+      },
+      "temperatures_before": {
+        "/sys/class/hwmon/hwmon2/temp1_input": 36.0,
+        "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+      }
+    },
+    {
+      "actual_fixture_exit_code": 0,
+      "artifacts": {
+        "decompression-capture": {
+          "bytes": 27288,
+          "sha256": "0f1e13da5553ed5f4d0afb994fb2e4b57701356aaadf5c01cd5ef6fc79d1d841"
+        },
+        "decompression-decode.py": {
+          "bytes": 3972,
+          "sha256": "cde8a2bda69aa90aac440a34bf6aee519ae20dfcdf21d87cb870cc59cc410a2b"
+        },
+        "decompression-probe.bpf.o": {
+          "bytes": 28088,
+          "sha256": "2d3887a8bb1a6aa54e6478aef81a5706a235b4d9027cab5ab85062f51df1d5c6"
+        },
+        "decoy.bin": {
+          "bytes": 1048576,
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"
+        },
+        "fixture-result.json": {
+          "bytes": 8695,
+          "sha256": "4a5d469ce9ced438e2747d5835603717ea7c73e405564e0564cf5e902c313a25"
+        },
+        "fixture.py": {
+          "bytes": 9249,
+          "sha256": "f588f01fe4981e440d3bc01bb2dcdc7a4813296d0edec8678f3eb0fdee7ab38b"
+        },
+        "launch-result.json": {
+          "bytes": 6544,
+          "sha256": "c447562439914bf0e1d0b9f124159ad96491dfc7851e50ba6030bba6ed2adf31"
+        },
+        "plan.json": {
+          "bytes": 2795,
+          "sha256": "12bc3681f66810a9553d1ca8f3efca9a1e987a90ded2a4509347154e622e27fd"
+        },
+        "target-config.json": {
+          "bytes": 90,
+          "sha256": "5aed52b9a68e8ad3dc0a5a5424042ddd1be1a4f0ea7387db2794d3cbcfb8c2c2"
+        },
+        "target-lifecycle.json": {
+          "bytes": 683,
+          "sha256": "2769651dd84e6ff5a3227a90fc93c04c960639329236a886ce7a61b897e7e252"
+        },
+        "target.bin": {
+          "bytes": 1048576,
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83"
+        },
+        "target.capture": {
+          "bytes": 1416,
+          "sha256": "c397c0d73ea3b07ce8ef938731eb613c9bcc75124ba21bafe9e50b260a0c73dc"
+        },
+        "target.log": {
+          "bytes": 460,
+          "sha256": "d0df9f93b24b04b43f2c67ae0b1d02f21a9f34228680419a2d949292acea18d7"
+        },
+        "wrong-device-config.json": {
+          "bytes": 90,
+          "sha256": "144f9370bb1d1ee55e05859d3f5c783da061918b93ee93fc0089552d11d2bb6e"
+        },
+        "wrong-device-lifecycle.json": {
+          "bytes": 677,
+          "sha256": "367a0588f653bc504d31b11d5ea7467788bbcc083f21b57dac3df946306f58dc"
+        },
+        "wrong-device.capture": {
+          "bytes": 8,
+          "sha256": "1564a95e5f8533b7317b44435b6752f6407efe8314ebc3df5361e15e800811a1"
+        },
+        "wrong-device.log": {
+          "bytes": 454,
+          "sha256": "a76a2f5d9012c1aa45522b061d89967cffd46a3b0a945610cb67b58699edebeb"
+        }
+      },
+      "captured_commands": [
+        {
+          "actual_exit_code": 0,
+          "argv": [
+            "sudo",
+            "-n",
+            "--",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r3/decompression-capture",
+            "--object",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r3/decompression-probe.bpf.o",
+            "--seconds",
+            "15",
+            "--max-events",
+            "10000",
+            "--uid",
+            "1000",
+            "--gid",
+            "1000",
+            "--inode",
+            "5292609",
+            "--device",
+            "34",
+            "--begin",
+            "0",
+            "--end",
+            "1048576",
+            "--cookie",
+            "23903"
+          ],
+          "expected_exit_code": 0,
+          "label": "target",
+          "lifecycle": [
+            {
+              "attach_mode": "LINK",
+              "clock": "CLOCK_MONOTONIC",
+              "gid": 1000,
+              "link_ids": [
+                17,
+                18,
+                19
+              ],
+              "pid": 25103,
+              "program_ids": [
+                166,
+                165,
+                164
+              ],
+              "ready": true,
+              "start_ns": 102356286639208,
+              "uid": 1000
+            },
+            {
+              "bytes": 1416,
+              "clock_errors": 0,
+              "completed": 16,
+              "end_ns": 102356463632649,
+              "entries": 24,
+              "exit_code": 0,
+              "frames_drained": true,
+              "links_closed": true,
+              "lost": 0,
+              "map_errors": 0,
+              "nested_errors": 0,
+              "read_errors": 0,
+              "reason": "requested",
+              "samples": 16,
+              "selected": 16,
+              "switch_errors": 0,
+              "unmatched_returns": 0
+            }
+          ],
+          "reads": [
+            {
+              "bytes": 1048576,
+              "end_ns": 102356323023772,
+              "inode": 5292610,
+              "label": "decoy-cold",
+              "start_ns": 102356322221762
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102356324151344,
+              "inode": 5292609,
+              "label": "target-cold",
+              "start_ns": 102356323288156
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102356325404433,
+              "inode": 5292609,
+              "label": "target-warm",
+              "start_ns": 102356325150520
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102356326080157,
+              "inode": 5292609,
+              "label": "target-cold-repeat",
+              "start_ns": 102356325667527
+            }
+          ],
+          "ready": {
+            "attach_mode": "LINK",
+            "clock": "CLOCK_MONOTONIC",
+            "gid": 1000,
+            "link_ids": [
+              17,
+              18,
+              19
+            ],
+            "pid": 25103,
+            "program_ids": [
+              166,
+              165,
+              164
+            ],
+            "ready": true,
+            "start_ns": 102356286639208,
+            "uid": 1000
+          },
+          "temperatures": [
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+            }
+          ]
+        },
+        {
+          "actual_exit_code": 1,
+          "argv": [
+            "sudo",
+            "-n",
+            "--",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r3/decompression-capture",
+            "--object",
+            "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-r239-decompression-private-20261022-r3/decompression-probe.bpf.o",
+            "--seconds",
+            "15",
+            "--max-events",
+            "10000",
+            "--uid",
+            "1000",
+            "--gid",
+            "1000",
+            "--inode",
+            "5292609",
+            "--device",
+            "35",
+            "--begin",
+            "0",
+            "--end",
+            "1048576",
+            "--cookie",
+            "23903"
+          ],
+          "expected_exit_code": 1,
+          "label": "wrong-device",
+          "lifecycle": [
+            {
+              "attach_mode": "LINK",
+              "clock": "CLOCK_MONOTONIC",
+              "gid": 1000,
+              "link_ids": [
+                20,
+                21,
+                22
+              ],
+              "pid": 25110,
+              "program_ids": [
+                175,
+                174,
+                173
+              ],
+              "ready": true,
+              "start_ns": 102356524363453,
+              "uid": 1000
+            },
+            {
+              "bytes": 8,
+              "clock_errors": 0,
+              "completed": 0,
+              "end_ns": 102356701832152,
+              "entries": 24,
+              "exit_code": 1,
+              "frames_drained": true,
+              "links_closed": true,
+              "lost": 0,
+              "map_errors": 0,
+              "nested_errors": 0,
+              "read_errors": 0,
+              "reason": "requested",
+              "samples": 0,
+              "selected": 0,
+              "switch_errors": 0,
+              "unmatched_returns": 0
+            }
+          ],
+          "reads": [
+            {
+              "bytes": 1048576,
+              "end_ns": 102356557048148,
+              "inode": 5292610,
+              "label": "decoy-cold",
+              "start_ns": 102356556425434
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102356557834819,
+              "inode": 5292609,
+              "label": "target-cold",
+              "start_ns": 102356557390480
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102356558238259,
+              "inode": 5292609,
+              "label": "target-warm",
+              "start_ns": 102356558030554
+            },
+            {
+              "bytes": 1048576,
+              "end_ns": 102356558815425,
+              "inode": 5292609,
+              "label": "target-cold-repeat",
+              "start_ns": 102356558536032
+            }
+          ],
+          "ready": {
+            "attach_mode": "LINK",
+            "clock": "CLOCK_MONOTONIC",
+            "gid": 1000,
+            "link_ids": [
+              20,
+              21,
+              22
+            ],
+            "pid": 25110,
+            "program_ids": [
+              175,
+              174,
+              173
+            ],
+            "ready": true,
+            "start_ns": 102356524363453,
+            "uid": 1000
+          },
+          "temperatures": [
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+            },
+            {
+              "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+              "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "files": [
+        {
+          "encoded_extents": [
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 0,
+              "physical": 3788949057536
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 131072,
+              "physical": 3788915208192
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 262144,
+              "physical": 3788946165760
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 393216,
+              "physical": 3788947824640
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 524288,
+              "physical": 3788983361536
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 655360,
+              "physical": 3788948148224
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 786432,
+              "physical": 3788948889600
+            },
+            {
+              "flags": 9,
+              "length": 131072,
+              "logical": 917504,
+              "physical": 3788983762944
+            }
+          ],
+          "inode": 5292609,
+          "name": "target.bin",
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+          "stat_device": 52
+        },
+        {
+          "encoded_extents": [
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 0,
+              "physical": 3788990935040
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 131072,
+              "physical": 3788991139840
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 262144,
+              "physical": 3788991381504
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 393216,
+              "physical": 3789102850048
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 524288,
+              "physical": 3788713451520
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 655360,
+              "physical": 3788726837248
+            },
+            {
+              "flags": 8,
+              "length": 131072,
+              "logical": 786432,
+              "physical": 3788727517184
+            },
+            {
+              "flags": 9,
+              "length": 131072,
+              "logical": 917504,
+              "physical": 3788850286592
+            }
+          ],
+          "inode": 5292610,
+          "name": "decoy.bin",
+          "sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+          "stat_device": 52
+        }
+      ],
+      "fixture_complete": true,
+      "independent_CPU_review": {
+        "full_private_byte_comparisons": 8,
+        "independent_CPU_replay": true,
+        "model_performance_measured": false,
+        "passed": true,
+        "resident_warm_read_excluded": true,
+        "result": {
+          "GPU_used": false,
+          "callback_cpu_sum_ns": 207072,
+          "callback_off_cpu_sum_ns": 11020,
+          "callback_wall_sum_ns": 218092,
+          "events": [
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 8970,
+              "device": 34,
+              "end_ns": 102356323603608,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 0,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356323594638,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 8970
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 8369,
+              "device": 34,
+              "end_ns": 102356323621527,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 131072,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356323613158,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 8369
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 10670,
+              "device": 34,
+              "end_ns": 102356323670696,
+              "inode": 5292609,
+              "off_cpu_ns": 2020,
+              "offset": 393216,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356323658006,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 12690
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 32039,
+              "device": 34,
+              "end_ns": 102356323673076,
+              "inode": 5292609,
+              "off_cpu_ns": 9000,
+              "offset": 262144,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356323632037,
+              "tgid": 25100,
+              "tid": 25100,
+              "version": 1,
+              "wall_ns": 41039
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 10980,
+              "device": 34,
+              "end_ns": 102356323729935,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 655360,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356323718955,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 10980
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 8169,
+              "device": 34,
+              "end_ns": 102356323742444,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 786432,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356323734275,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 8169
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 7880,
+              "device": 34,
+              "end_ns": 102356323755384,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 917504,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356323747504,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 7880
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 34829,
+              "device": 34,
+              "end_ns": 102356323755524,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 524288,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356323720695,
+              "tgid": 25100,
+              "tid": 25100,
+              "version": 1,
+              "wall_ns": 34829
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 8270,
+              "device": 34,
+              "end_ns": 102356325859832,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 131072,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356325851562,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 8270
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 18149,
+              "device": 34,
+              "end_ns": 102356325860162,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 0,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356325842013,
+              "tgid": 25100,
+              "tid": 25100,
+              "version": 1,
+              "wall_ns": 18149
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 17149,
+              "device": 34,
+              "end_ns": 102356325895511,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 262144,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356325878362,
+              "tgid": 25100,
+              "tid": 25100,
+              "version": 1,
+              "wall_ns": 17149
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 8580,
+              "device": 34,
+              "end_ns": 102356325900931,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 393216,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356325892351,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 8580
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 8110,
+              "device": 34,
+              "end_ns": 102356325917941,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 524288,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356325909831,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 8110
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 8189,
+              "device": 34,
+              "end_ns": 102356325934670,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 655360,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356325926481,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 8189
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 8030,
+              "device": 34,
+              "end_ns": 102356325955460,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 786432,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356325947430,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 8030
+            },
+            {
+              "bytes": 131072,
+              "compression": 3,
+              "cookie": 23903,
+              "cpu_ns": 8689,
+              "device": 34,
+              "end_ns": 102356325972349,
+              "inode": 5292609,
+              "off_cpu_ns": 0,
+              "offset": 917504,
+              "reserved": 0,
+              "result": 0,
+              "size": 88,
+              "start_ns": 102356325963660,
+              "tgid": 24932,
+              "tid": 24932,
+              "version": 1,
+              "wall_ns": 8689
+            }
+          ],
+          "logical_request_bytes_sum": 2097152,
+          "model_performance_measured": false,
+          "physical_storage_bytes_measured": false,
+          "schema": "lie-decompression-qualification-v1"
+        },
+        "wrong_device_empty_capture_rejected": true,
+        "wrong_inode_decoy_excluded": true
+      },
+      "independent_review_sha256": "48cdd7390568f3ba17ec9de6e9ab75f8c962e51b39ec8e24fedb104e44f19baf",
+      "plan_sha256": "12bc3681f66810a9553d1ca8f3efca9a1e987a90ded2a4509347154e622e27fd",
+      "retired": true,
+      "run_id": "lie-r239-decompression-private-20261022-r3",
+      "staged_sha256": {
+        "decompression-capture": "0f1e13da5553ed5f4d0afb994fb2e4b57701356aaadf5c01cd5ef6fc79d1d841",
+        "decompression-decode.py": "cde8a2bda69aa90aac440a34bf6aee519ae20dfcdf21d87cb870cc59cc410a2b",
+        "decompression-probe.bpf.o": "2d3887a8bb1a6aa54e6478aef81a5706a235b4d9027cab5ab85062f51df1d5c6",
+        "fixture.py": "f588f01fe4981e440d3bc01bb2dcdc7a4813296d0edec8678f3eb0fdee7ab38b"
+      },
+      "temperatures_after": {
+        "/sys/class/hwmon/hwmon2/temp1_input": 37.0,
+        "/sys/class/hwmon/hwmon3/temp1_input": 38.375
+      },
+      "temperatures_before": {
+        "/sys/class/hwmon/hwmon2/temp1_input": 38.0,
+        "/sys/class/hwmon/hwmon3/temp1_input": 38.25
+      }
+    }
+  ],
+  "remaining": [
+    "Qualify a Btrfs root identity gate before model attribution; v1 inode/superblock-device filtering does not distinguish equal inode numbers in different subvolumes.",
+    "Bind this exact observer to current original-model read-service frames in a separate frozen diagnostic.",
+    "Separate callback CPU/off-CPU from initial I/O, workspace/scheduler and memory-reclaim waits; keep unmatched activity unassigned.",
+    "Implement and measure a bounded lossless remedy, including preparation/memory cost, with unchanged benchmark and no original-file/global eviction.",
+    "Qualify ordinary AR guards and shared indexer model delivery before promoting its positive GPU component."
+  ],
+  "schema": "synapse-lie.decompression-private-qualification.v1",
+  "scope": "CPU-only private compressed-file observer calibration; not original-model inference/performance or an optimization admission.",
+  "scope_limitations": [
+    "Private files share one known subvolume. Global file identity across Btrfs roots is not established by the v1 filter.",
+    "Inclusive callback CPU time includes observation and page reconstruction; physical I/O, workspace acquisition and outside-callback work remain unassigned."
+  ],
+  "settings_changed": false,
+  "source_sha256": {
+    "tools/qualification/decompression-capture.c": "d8917b8b9d5dc62200191afe914b1f14fdc161e8375995800aa1e62627b4e71b",
+    "tools/qualification/decompression-decode.py": "cde8a2bda69aa90aac440a34bf6aee519ae20dfcdf21d87cb870cc59cc410a2b",
+    "tools/qualification/decompression-private-fixture.py": "f588f01fe4981e440d3bc01bb2dcdc7a4813296d0edec8678f3eb0fdee7ab38b",
+    "tools/qualification/decompression-probe.bpf.c": "60ad03b59f7384c30690bb3ebd8abab99fff710d2d7ea8323b21fb7fc11a2e6f",
+    "tools/qualification/decompression-wire.h": "53aa6feea63ffe639676750bb64ab98949a147a679ee540d91fac867442c1318",
+    "tools/qualification/review-decompression-private.py": "d9e982320a31b0cc01bd7839ce1f9719ce2b16576132b9319c0a17075f897d4c",
+    "tools/qualification/test-decompression-capture.py": "36938ec5082171c1ba2ebc76dc3dc8cc8e3b4d0ef810fc103ba3de5fa29ae31f",
+    "tools/qualification/test-decompression-decode.py": "39a78e9de4a587d86f6e63babff8ca2ceb063a4a8189da9c094c2df5ada05115"
+  }
+}

@@ -1,5 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October22 — Private decompression observer qualified; model cause still open
+
+R239 closes one prerequisite inside existing R02/readiness, without changing
+the normal R223 product, source numerics, benchmark or cache policy. Read-only
+same-boot BTF identifies the actual `zstd_decompress_bio` signature and metadata
+fields. A separate C17/CO-RE qualification tool filters exact inode/superblock
+device/logical requests, records inclusive callback wall and scheduled-CPU
+time, drops root before readiness and uses only FD-owned links/maps. No
+tracefs/sysctl writes, pinning or dependency installation occurs.
+
+Three focused CTest checks, six independent decoder groups/128seeded interval
+partitions,13actual CLI refusals and ASan/UBSan/LSan pass. The ptrace LSan
+failure remains. Private r1 fails before any collector due to a capture/payload
+filename collision, retained with exit1; r2 corrects only that naming boundary.
+Final r3 also drains callback frames before reverse-order link closure.
+
+Each successful private calibration records16matching callbacks and checks
+all bytes in eight1MiBreads. No matching event occurs during decoy/warm reads.
+Wrong-device control exits1with0selected callbacks, and independent CPU replay
+rejects it. r3 has zero lost/map/read/clock/nesting/switch errors and both
+captures drain all frames. Two independent external scans find owned PID/start/
+groups and all12reported program/link IDs from r2/r3 absent; KFD empty and
+the original R238 registry release unchanged. CPU stays below39C.
+
+No model payload, GPU run, model performance result or physical-storage byte
+claim follows. The observer's private callback timing is not a model cost or
+isolated zstd algorithm time. Next bind this calibrated observer to current
+original-model read-service frames, leaving I/O/workspace/reclaim/unmatched
+activity unassigned until measured. The v1 filter also needs a qualified Btrfs
+root identity gate before model attribution: inode/superblock-device alone can
+collide across subvolumes. A bounded lossless remedy and matched
+PP2048/TG128/ordinary-AR admission remain open; all16families/2300PP/37AR goals
+remain open and MTP stays paused.
+[Exact plans, failures, callbacks and independent closure](development/validation/qwen-decompression-private-qualification-2026-10-22.json).
+
 ## October22 — Indexer full-depth evidence closed; model admission remains open
 
 R236 retains exit1 at its frozen98C bound: CPU98.125C stops the candidate
