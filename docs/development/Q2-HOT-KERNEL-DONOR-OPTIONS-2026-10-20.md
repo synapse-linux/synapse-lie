@@ -1147,3 +1147,13 @@ its failed numerical gate and independent release remain retained. R218 tests
 explicit reconstructed F32 round boundaries under fast-math, with a concrete
 reassociation-discriminating CPU fixture and improved unequal-array retention.
 No timing or model promotion is inferred from that local correction.
+
+R218 then passes the complete numerical gate: 120 GPU-output pairs and 15
+separately labelled CPU normalized reconstructions, 2.59 GB compared, five
+graph replays and 462,900 independent F32 witnesses. Complete-chain PP2048
+latency is 3.644056 to 3.300989 ms (−9.414%), 6/6 favorable measured pairs;
+all 20 hashes, saved-array CPU replay and external retirement pass. This
+qualifies the component, not the model selector. Shared C17 view/half-cache
+ownership, tracing/steering fallbacks, actual bench/server integration and
+matched model PP/AR remain required. No precision reduction or family closure.
+[Full component record](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW.md).

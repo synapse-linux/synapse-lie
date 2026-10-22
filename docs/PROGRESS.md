@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R218 exact complete-chain GPU qualification passed
+
+The reconstructed F32 round barriers correct the R217 up/mix mismatch without
+relaxing tolerance or changing the native kernels. All 120 complete GPU-output
+pairs and 15 separately labelled CPU-normalized reconstruction pairs are exact;
+2,591,589,536 bytes are compared. The full GPU-fixture CPU reconstruction and
+462,900 independent saved-data F32 witnesses agree. Five graph replays verify
+six nodes, five actual kernel identities, geometry and changed-input reuse.
+
+The complete producer/down/SiLU/up/mix sequence measures 3.644056 to 3.300989 ms
+per PP2048 call (−9.414% latency), six of six measured pairs favorable. The
+two predeclared warmups and all measured timings remain retained. Extra gamma
+loads, arithmetic and scale stores are included. The omitted normalized F32
+store is 80 MiB per boundary; the buffer remains allocated for poison checks.
+This is neither a memory-allocation saving nor a model token/s measurement.
+
+Frozen review, complete saved-array CPU replay, 20 hashes and independent
+external retirement pass. Strong `666a7ee7` / release `45e294b7`; no owned GPU
+work remains. No model inference or promotion occurred. The next P05 gate is
+the shared C17 single-use view/half-cache boundary, actual bench/server caller
+and matched original-model PP2048/TG128 comparison. All 16 proposal families
+remain open; MTP optimization stays paused.
+[Result, raw pairs and proof boundaries](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW.md).
+
 ## October 22 — R217 numerical failure closed; R218 rounding fix prepared
 
 R217 fails the first 96-row complete-chain comparison after exact residual,

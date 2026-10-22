@@ -1,0 +1,1909 @@
+{
+  "schema": "synapse-lie.qwen-hc-q8-normalized-view-result.v1",
+  "run": "lie-hc-q8-norm-view-20261022-r218",
+  "plan_sha256": "e46d61e90095e1f7159408266e7a459b07304dfe9f49f8df84949e21b0d2c982",
+  "source_commit": "939611bda4fb07d112864543fc70dfd74a3889e3",
+  "component_only": true,
+  "actual_model_selected": false,
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "precision": "Original F32 reconstructed with explicit multiply-round barriers; existing F16 down/SiLU and F16/Q8 mixed publications unchanged",
+  "preceding_failure": {
+    "status": "failed_numerical_gate_closed_verified",
+    "plan_sha256": "ef8a59861436b926b4450b590e9cdb721acef820ad4c24fafda904341b250666",
+    "failure": "First96-row complete output mismatch after exact residual, normalized half, next injection, down F32 and down half roles. First changed role is up/mix F32.",
+    "root_cause_status": "Hypothesis: reconstructed F32 operands need explicit round boundaries under enclosing fast-math; R218 must discriminate. Not established solely by code inspection.",
+    "GPU_roles_already_exact": [
+      0,
+      6,
+      8,
+      11,
+      12
+    ],
+    "performance_claim": false,
+    "default_changed": false,
+    "verification": {
+      "passed": false,
+      "local_artifact_hashes_verified": 14,
+      "artifact_hashes_verified": 14,
+      "raw_arrays_retained_remote": true,
+      "raw_arrays_collected_locally": false,
+      "full_array_CPU_replay": false,
+      "actual_launch_exit": 1,
+      "external_passed": true,
+      "strong_sha256": "589ac5889adb433f6cff641f9bf5387be95d133140f007e0277ff2caa0d39eb6",
+      "release_sha256": "5394cb78520bc626d9d1d8651014942635a3622e072389f39f880ba4638b0774",
+      "quality_assessed": false,
+      "performance_assessed": false,
+      "error": "RuntimeError('case 0/fixture exited 1')"
+    }
+  },
+  "numerical_review": {
+    "passed": true,
+    "plan_sha256": "e46d61e90095e1f7159408266e7a459b07304dfe9f49f8df84949e21b0d2c982",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "full_array_pairs": 135,
+    "full_array_bytes_compared": 2591589536,
+    "GPU_full_array_pairs": 120,
+    "CPU_normalized_reconstruction_pairs": 15,
+    "array_sha256": [
+      {
+        "record": 0,
+        "slot": 0,
+        "width": 4,
+        "bytes": 3932288,
+        "parent_sha256": "54fd13b740e11c34bb173fada69cd3c2fcde7015fbdbd18004fced8c56982f5f",
+        "candidate_sha256": "54fd13b740e11c34bb173fada69cd3c2fcde7015fbdbd18004fced8c56982f5f",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 0,
+        "slot": 6,
+        "width": 2,
+        "bytes": 1966144,
+        "parent_sha256": "6a20d44757c06c5d605ff1788b052293c86b0320c7c990658d647731214ce763",
+        "candidate_sha256": "6a20d44757c06c5d605ff1788b052293c86b0320c7c990658d647731214ce763",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 0,
+        "slot": 8,
+        "width": 4,
+        "bytes": 4736,
+        "parent_sha256": "63005e3b119b1229f23679516887ef004536d61e51b9d4341f98ef1ad2ddabcc",
+        "candidate_sha256": "63005e3b119b1229f23679516887ef004536d61e51b9d4341f98ef1ad2ddabcc",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 0,
+        "slot": 11,
+        "width": 4,
+        "bytes": 123008,
+        "parent_sha256": "da7ac457da47bf7f4d7810959aedf74b806dd9e12e7f3f3ce69eefd78ebd671d",
+        "candidate_sha256": "da7ac457da47bf7f4d7810959aedf74b806dd9e12e7f3f3ce69eefd78ebd671d",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 0,
+        "slot": 12,
+        "width": 2,
+        "bytes": 61504,
+        "parent_sha256": "2c5eefe928f311332cce516457449bc3c098c6c78d02fbf20a9753c571dd4ba7",
+        "candidate_sha256": "2c5eefe928f311332cce516457449bc3c098c6c78d02fbf20a9753c571dd4ba7",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 0,
+        "slot": 13,
+        "width": 4,
+        "bytes": 983168,
+        "parent_sha256": "4ad530bdc02d1c9642928673c55c0eac178321323abcb95e327f48cf2b2d99fa",
+        "candidate_sha256": "4ad530bdc02d1c9642928673c55c0eac178321323abcb95e327f48cf2b2d99fa",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 0,
+        "slot": 14,
+        "width": 2,
+        "bytes": 491584,
+        "parent_sha256": "f3e460ce61501af692da569598eaa2798d09e3f57606915d84038045ae84132a",
+        "candidate_sha256": "f3e460ce61501af692da569598eaa2798d09e3f57606915d84038045ae84132a",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 0,
+        "slot": 15,
+        "width": 1,
+        "bytes": 368672,
+        "parent_sha256": "8c7a017675b681be6b849b0f1df5235f9068972435979988fc5e3c4193cebe60",
+        "candidate_sha256": "8c7a017675b681be6b849b0f1df5235f9068972435979988fc5e3c4193cebe60",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 0,
+        "slot": 5,
+        "width": 4,
+        "bytes": 3932288,
+        "parent_sha256": "9260b899d629a7fffcdc964f00757faedc938c4d8235351868287f8de4a2bf3b",
+        "candidate_sha256": "9260b899d629a7fffcdc964f00757faedc938c4d8235351868287f8de4a2bf3b",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 1,
+        "slot": 0,
+        "width": 4,
+        "bytes": 3973248,
+        "parent_sha256": "623a1265fda75f6c24b8ec9ffcdd0200c5b008755714002b1077a15edb907b20",
+        "candidate_sha256": "623a1265fda75f6c24b8ec9ffcdd0200c5b008755714002b1077a15edb907b20",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 1,
+        "slot": 6,
+        "width": 2,
+        "bytes": 1986624,
+        "parent_sha256": "7af2279a1a35f72672f927f9502b6aa7b49b17c53c98ba0ca7e7079ad322368e",
+        "candidate_sha256": "7af2279a1a35f72672f927f9502b6aa7b49b17c53c98ba0ca7e7079ad322368e",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 1,
+        "slot": 8,
+        "width": 4,
+        "bytes": 4784,
+        "parent_sha256": "0a219bfebf764ae297aff7b530b6f6f68baa00864119838ae1e7311bdc0dad94",
+        "candidate_sha256": "0a219bfebf764ae297aff7b530b6f6f68baa00864119838ae1e7311bdc0dad94",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 1,
+        "slot": 11,
+        "width": 4,
+        "bytes": 124288,
+        "parent_sha256": "8862d9b699040d95d8e94831aa266857e4cecb5cda01d714f329b53f89442c2e",
+        "candidate_sha256": "8862d9b699040d95d8e94831aa266857e4cecb5cda01d714f329b53f89442c2e",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 1,
+        "slot": 12,
+        "width": 2,
+        "bytes": 62144,
+        "parent_sha256": "57af27832e94df4bc601f624d2d3768d7f142c7cf7adb2f5f0c42a99ca9c48c6",
+        "candidate_sha256": "57af27832e94df4bc601f624d2d3768d7f142c7cf7adb2f5f0c42a99ca9c48c6",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 1,
+        "slot": 13,
+        "width": 4,
+        "bytes": 993408,
+        "parent_sha256": "ee26793757bb57fa581b8ccebd17e3b50e2ab1f2c157b8c0b7edd0fd6f86ff7b",
+        "candidate_sha256": "ee26793757bb57fa581b8ccebd17e3b50e2ab1f2c157b8c0b7edd0fd6f86ff7b",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 1,
+        "slot": 14,
+        "width": 2,
+        "bytes": 496704,
+        "parent_sha256": "a42fa7201a4df84cb2d299b4aa8795f039bcccac37e673efe419e52482d6b033",
+        "candidate_sha256": "a42fa7201a4df84cb2d299b4aa8795f039bcccac37e673efe419e52482d6b033",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 1,
+        "slot": 15,
+        "width": 1,
+        "bytes": 368672,
+        "parent_sha256": "896b7c498035aad1946812a766cfaef5ccc00100b5f34edc674b523f3a28d0f3",
+        "candidate_sha256": "896b7c498035aad1946812a766cfaef5ccc00100b5f34edc674b523f3a28d0f3",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 1,
+        "slot": 5,
+        "width": 4,
+        "bytes": 3973248,
+        "parent_sha256": "4d19cc32a3f041a8146070ed5e8e0c271f4c65f1967349495d71f6b722397e2c",
+        "candidate_sha256": "4d19cc32a3f041a8146070ed5e8e0c271f4c65f1967349495d71f6b722397e2c",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 2,
+        "slot": 0,
+        "width": 4,
+        "bytes": 5202048,
+        "parent_sha256": "6bdd8da1daa6653deb9a6ff3f27cc21b4e9ee92e55eece76b770b6590e5aa45c",
+        "candidate_sha256": "6bdd8da1daa6653deb9a6ff3f27cc21b4e9ee92e55eece76b770b6590e5aa45c",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 2,
+        "slot": 6,
+        "width": 2,
+        "bytes": 2601024,
+        "parent_sha256": "fa1c8874876e42ab4a4a916fd28a53c43a0c1ea3ed105052ccdf54194788e5c8",
+        "candidate_sha256": "fa1c8874876e42ab4a4a916fd28a53c43a0c1ea3ed105052ccdf54194788e5c8",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 2,
+        "slot": 8,
+        "width": 4,
+        "bytes": 6224,
+        "parent_sha256": "aeae85c17dc18eee3017080538869ac9d591b7a3cd826f69e7752e06a6bc7168",
+        "candidate_sha256": "aeae85c17dc18eee3017080538869ac9d591b7a3cd826f69e7752e06a6bc7168",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 2,
+        "slot": 11,
+        "width": 4,
+        "bytes": 162688,
+        "parent_sha256": "f2efa76f24b2a5a96031a8021c92f8a1b2018ae7f1c3327ceb377eca78206b3c",
+        "candidate_sha256": "f2efa76f24b2a5a96031a8021c92f8a1b2018ae7f1c3327ceb377eca78206b3c",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 2,
+        "slot": 12,
+        "width": 2,
+        "bytes": 81344,
+        "parent_sha256": "437fc0aee3977ff1efb8353bbb04501576f764b3849d7c83fce2bf8c906cc942",
+        "candidate_sha256": "437fc0aee3977ff1efb8353bbb04501576f764b3849d7c83fce2bf8c906cc942",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 2,
+        "slot": 13,
+        "width": 4,
+        "bytes": 1300608,
+        "parent_sha256": "ea4f5b2135c20aceda88b32121c4e80d66e5c31145031d8c234116fd40601e46",
+        "candidate_sha256": "ea4f5b2135c20aceda88b32121c4e80d66e5c31145031d8c234116fd40601e46",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 2,
+        "slot": 14,
+        "width": 2,
+        "bytes": 650304,
+        "parent_sha256": "795b51369786631a20fca2fe18f80e9eec99631d882549056a74d385e8e543c4",
+        "candidate_sha256": "795b51369786631a20fca2fe18f80e9eec99631d882549056a74d385e8e543c4",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 2,
+        "slot": 15,
+        "width": 1,
+        "bytes": 368672,
+        "parent_sha256": "1b0d816f7d839e93052e1b1a7750f2afbf158f8dda55856f78c14bd80a5968b3",
+        "candidate_sha256": "1b0d816f7d839e93052e1b1a7750f2afbf158f8dda55856f78c14bd80a5968b3",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 2,
+        "slot": 5,
+        "width": 4,
+        "bytes": 5202048,
+        "parent_sha256": "448c97ce9413a2cf878557f0450d10608bd0d3294f685224b2dab4ec8161c0b7",
+        "candidate_sha256": "448c97ce9413a2cf878557f0450d10608bd0d3294f685224b2dab4ec8161c0b7",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 3,
+        "slot": 0,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "46a53238f1276b44f98bc5dc6d55923f583cebaabda1894069a398cdaf63cb27",
+        "candidate_sha256": "46a53238f1276b44f98bc5dc6d55923f583cebaabda1894069a398cdaf63cb27",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 3,
+        "slot": 6,
+        "width": 2,
+        "bytes": 2621504,
+        "parent_sha256": "e8c56a46972be3f75c8d6aac33d653b6d51a11826be86ffff45bf2d0db766109",
+        "candidate_sha256": "e8c56a46972be3f75c8d6aac33d653b6d51a11826be86ffff45bf2d0db766109",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 3,
+        "slot": 8,
+        "width": 4,
+        "bytes": 6272,
+        "parent_sha256": "611fe491b003c12e1eced5fef6379bf640e2eb9ed016ef5965e7c81387dc5bc8",
+        "candidate_sha256": "611fe491b003c12e1eced5fef6379bf640e2eb9ed016ef5965e7c81387dc5bc8",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 3,
+        "slot": 11,
+        "width": 4,
+        "bytes": 163968,
+        "parent_sha256": "de4f29ad34539b92f344d898591e60fcca60dc0485b5ada31346b45cbf72147d",
+        "candidate_sha256": "de4f29ad34539b92f344d898591e60fcca60dc0485b5ada31346b45cbf72147d",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 3,
+        "slot": 12,
+        "width": 2,
+        "bytes": 81984,
+        "parent_sha256": "af0ed1c45b266d8fa4910317decca057dae835e4861ee8f36e5b77eb3bd35ec0",
+        "candidate_sha256": "af0ed1c45b266d8fa4910317decca057dae835e4861ee8f36e5b77eb3bd35ec0",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 3,
+        "slot": 13,
+        "width": 4,
+        "bytes": 1310848,
+        "parent_sha256": "f2e067701f33272c027f095dd21904ad9c11c963191a7e9cbaecc7b59c6b6258",
+        "candidate_sha256": "f2e067701f33272c027f095dd21904ad9c11c963191a7e9cbaecc7b59c6b6258",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 3,
+        "slot": 14,
+        "width": 2,
+        "bytes": 655424,
+        "parent_sha256": "ce28baf29ed27f97bbfa16b625f6842b029bfcfcb3e60aa6b1f99663a41ca3f8",
+        "candidate_sha256": "ce28baf29ed27f97bbfa16b625f6842b029bfcfcb3e60aa6b1f99663a41ca3f8",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 3,
+        "slot": 15,
+        "width": 1,
+        "bytes": 368672,
+        "parent_sha256": "23ca1ef83321714e777c546244f1ba463e194f967a746f32d05b7b7f5f689edb",
+        "candidate_sha256": "23ca1ef83321714e777c546244f1ba463e194f967a746f32d05b7b7f5f689edb",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 3,
+        "slot": 5,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "dbf584121765eea26fd563e5e62af527bdc23f8531b6e97118a067a5dddb086a",
+        "candidate_sha256": "dbf584121765eea26fd563e5e62af527bdc23f8531b6e97118a067a5dddb086a",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 4,
+        "slot": 0,
+        "width": 4,
+        "bytes": 10526848,
+        "parent_sha256": "c46e079cb30e45938a7c374351f6a8e74ddf916eccadd157c7420628e34945e4",
+        "candidate_sha256": "c46e079cb30e45938a7c374351f6a8e74ddf916eccadd157c7420628e34945e4",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 4,
+        "slot": 6,
+        "width": 2,
+        "bytes": 5263424,
+        "parent_sha256": "6e40fe0db8d48ab55a634a09b74ef76826bfc396d9135e24551fa8c9505a550c",
+        "candidate_sha256": "6e40fe0db8d48ab55a634a09b74ef76826bfc396d9135e24551fa8c9505a550c",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 4,
+        "slot": 8,
+        "width": 4,
+        "bytes": 12464,
+        "parent_sha256": "50cbfcd368ea28d51c77a863d89653d556d54eef4b25395f6fa8dad0b9f2a642",
+        "candidate_sha256": "50cbfcd368ea28d51c77a863d89653d556d54eef4b25395f6fa8dad0b9f2a642",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 4,
+        "slot": 11,
+        "width": 4,
+        "bytes": 329088,
+        "parent_sha256": "994332940bbe29b1c078ed3716be0e89b1fab28a45a6bf7abc4f752a81fa7c02",
+        "candidate_sha256": "994332940bbe29b1c078ed3716be0e89b1fab28a45a6bf7abc4f752a81fa7c02",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 4,
+        "slot": 12,
+        "width": 2,
+        "bytes": 164544,
+        "parent_sha256": "8707a86bed8bbce20e6d10488524fac4796a92f6dde9de802cad2d9e2b941944",
+        "candidate_sha256": "8707a86bed8bbce20e6d10488524fac4796a92f6dde9de802cad2d9e2b941944",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 4,
+        "slot": 13,
+        "width": 4,
+        "bytes": 2631808,
+        "parent_sha256": "3e176e07d1575b264ab3e0f86cfb81ecbb6d22cf958c42724fea7526ff4e0e74",
+        "candidate_sha256": "3e176e07d1575b264ab3e0f86cfb81ecbb6d22cf958c42724fea7526ff4e0e74",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 4,
+        "slot": 14,
+        "width": 2,
+        "bytes": 1315904,
+        "parent_sha256": "8b082058eff56816c8635502f8cb84e92070dd8e8653aba327509f4649b19290",
+        "candidate_sha256": "8b082058eff56816c8635502f8cb84e92070dd8e8653aba327509f4649b19290",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 4,
+        "slot": 15,
+        "width": 1,
+        "bytes": 1105952,
+        "parent_sha256": "429b069743ce8af9357bc41f0e8345b9f15fd604fa59822bada46bf68346c28b",
+        "candidate_sha256": "429b069743ce8af9357bc41f0e8345b9f15fd604fa59822bada46bf68346c28b",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 4,
+        "slot": 5,
+        "width": 4,
+        "bytes": 10526848,
+        "parent_sha256": "17aa324a189fbd427a30cb1757c999fbbebcce360e27e688a8633ebbca9da965",
+        "candidate_sha256": "17aa324a189fbd427a30cb1757c999fbbebcce360e27e688a8633ebbca9da965",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 5,
+        "slot": 0,
+        "width": 4,
+        "bytes": 41943168,
+        "parent_sha256": "aafe1fb08da9c38d0fb6b416d6c226fc88d765f15f604684dbc80b23ea29bde7",
+        "candidate_sha256": "aafe1fb08da9c38d0fb6b416d6c226fc88d765f15f604684dbc80b23ea29bde7",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 5,
+        "slot": 6,
+        "width": 2,
+        "bytes": 20971584,
+        "parent_sha256": "23878cdfd9cffe431f5e18aca7439513cb54d563707ba904b023155103560202",
+        "candidate_sha256": "23878cdfd9cffe431f5e18aca7439513cb54d563707ba904b023155103560202",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 5,
+        "slot": 8,
+        "width": 4,
+        "bytes": 49280,
+        "parent_sha256": "d92215d0c8e7c0d11053be0495becb27199141eceb5286312bfbc88208e1f684",
+        "candidate_sha256": "d92215d0c8e7c0d11053be0495becb27199141eceb5286312bfbc88208e1f684",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 5,
+        "slot": 11,
+        "width": 4,
+        "bytes": 1310848,
+        "parent_sha256": "feefaa8d4b02021fd11bd14b9e98e4c7c364ad995095ab012c7c64c336006d26",
+        "candidate_sha256": "feefaa8d4b02021fd11bd14b9e98e4c7c364ad995095ab012c7c64c336006d26",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 5,
+        "slot": 12,
+        "width": 2,
+        "bytes": 655424,
+        "parent_sha256": "451433769d818c6dc93b3f009cd64b37f48635e648e4a7027f2c0f85534442ec",
+        "candidate_sha256": "451433769d818c6dc93b3f009cd64b37f48635e648e4a7027f2c0f85534442ec",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 5,
+        "slot": 13,
+        "width": 4,
+        "bytes": 10485888,
+        "parent_sha256": "e7ad473167daa4f4ecdb96e53d97a9539a5961b8e1252614db306c35822d8cf3",
+        "candidate_sha256": "e7ad473167daa4f4ecdb96e53d97a9539a5961b8e1252614db306c35822d8cf3",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 5,
+        "slot": 14,
+        "width": 2,
+        "bytes": 5242944,
+        "parent_sha256": "23b5d5b1c3fc3c251f6d083684976aee2776e8b8fc00d83fe9a74af172f7dc30",
+        "candidate_sha256": "23b5d5b1c3fc3c251f6d083684976aee2776e8b8fc00d83fe9a74af172f7dc30",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 5,
+        "slot": 15,
+        "width": 1,
+        "bytes": 2949152,
+        "parent_sha256": "5c1a294e5b3baf2faa547428dad318986ca9c0dc3baecebf85088afe1a7a060b",
+        "candidate_sha256": "5c1a294e5b3baf2faa547428dad318986ca9c0dc3baecebf85088afe1a7a060b",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 5,
+        "slot": 5,
+        "width": 4,
+        "bytes": 41943168,
+        "parent_sha256": "4caedf8769caeaaf696ee28a87cb8b9864bb3a1b5a8e9b761fe61fb420105b9e",
+        "candidate_sha256": "4caedf8769caeaaf696ee28a87cb8b9864bb3a1b5a8e9b761fe61fb420105b9e",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 6,
+        "slot": 0,
+        "width": 4,
+        "bytes": 83845248,
+        "parent_sha256": "5d35c7fd2ce801f2a1bdc313cdb17881737ed1c23912790d09a56a6204262e09",
+        "candidate_sha256": "5d35c7fd2ce801f2a1bdc313cdb17881737ed1c23912790d09a56a6204262e09",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 6,
+        "slot": 6,
+        "width": 2,
+        "bytes": 41922624,
+        "parent_sha256": "036b44e372aa45493b1d5d008e9ebd00dd072f06374dfa2a5ab3b7d56cd8b0db",
+        "candidate_sha256": "036b44e372aa45493b1d5d008e9ebd00dd072f06374dfa2a5ab3b7d56cd8b0db",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 6,
+        "slot": 8,
+        "width": 4,
+        "bytes": 98384,
+        "parent_sha256": "4c10002f92fe247c74438cff0657fb38e0ffaee1ddcae9bdd94ae763acda654d",
+        "candidate_sha256": "4c10002f92fe247c74438cff0657fb38e0ffaee1ddcae9bdd94ae763acda654d",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 6,
+        "slot": 11,
+        "width": 4,
+        "bytes": 2620288,
+        "parent_sha256": "3866745b86f8f381ee034ea72923d74d00060275b9366da1dd3dee8395bf79d2",
+        "candidate_sha256": "3866745b86f8f381ee034ea72923d74d00060275b9366da1dd3dee8395bf79d2",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 6,
+        "slot": 12,
+        "width": 2,
+        "bytes": 1310144,
+        "parent_sha256": "bb2e0a4045e1f0d24b3f997f1c7680e6ef20e22edeea7f4ddf6a85aabb6d8dbd",
+        "candidate_sha256": "bb2e0a4045e1f0d24b3f997f1c7680e6ef20e22edeea7f4ddf6a85aabb6d8dbd",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 6,
+        "slot": 13,
+        "width": 4,
+        "bytes": 20961408,
+        "parent_sha256": "9bbdab1277e258f5fc36917a2a0e5fabc0291c5c406433f1599ed9d80fcb9290",
+        "candidate_sha256": "9bbdab1277e258f5fc36917a2a0e5fabc0291c5c406433f1599ed9d80fcb9290",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 6,
+        "slot": 14,
+        "width": 2,
+        "bytes": 10480704,
+        "parent_sha256": "7511506c70d35c49fd759b1cd82a26c8de8394b9d99061d75ea92513ab4c0d04",
+        "candidate_sha256": "7511506c70d35c49fd759b1cd82a26c8de8394b9d99061d75ea92513ab4c0d04",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 6,
+        "slot": 15,
+        "width": 1,
+        "bytes": 5898272,
+        "parent_sha256": "2b6a47227ee15c35707010eb27d4fbde112fd4a5c18800a3f4c45e2fcd993278",
+        "candidate_sha256": "2b6a47227ee15c35707010eb27d4fbde112fd4a5c18800a3f4c45e2fcd993278",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 6,
+        "slot": 5,
+        "width": 4,
+        "bytes": 83845248,
+        "parent_sha256": "05711c03e09884febf8645991fd5bcd584d0f111e8494e9c33e476b9e00cfb76",
+        "candidate_sha256": "05711c03e09884febf8645991fd5bcd584d0f111e8494e9c33e476b9e00cfb76",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 7,
+        "slot": 0,
+        "width": 4,
+        "bytes": 83886208,
+        "parent_sha256": "549e6e7f8a61237f225b329687c00b5551fa0be542c29a8ea8c8a2c786af0983",
+        "candidate_sha256": "549e6e7f8a61237f225b329687c00b5551fa0be542c29a8ea8c8a2c786af0983",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 7,
+        "slot": 6,
+        "width": 2,
+        "bytes": 41943104,
+        "parent_sha256": "177c3980486c21e8ffd6b02fcd286461e834bf43cc16d736357f79fd4a964b43",
+        "candidate_sha256": "177c3980486c21e8ffd6b02fcd286461e834bf43cc16d736357f79fd4a964b43",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 7,
+        "slot": 8,
+        "width": 4,
+        "bytes": 98432,
+        "parent_sha256": "4bcc3c570298164ba9686933537f928a4082f61a894960a3b42146cd23091b84",
+        "candidate_sha256": "4bcc3c570298164ba9686933537f928a4082f61a894960a3b42146cd23091b84",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 7,
+        "slot": 11,
+        "width": 4,
+        "bytes": 2621568,
+        "parent_sha256": "8cdece6fba3eebdea62501ee867b17fe3500a66f53db0e7d14015a537751c495",
+        "candidate_sha256": "8cdece6fba3eebdea62501ee867b17fe3500a66f53db0e7d14015a537751c495",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 7,
+        "slot": 12,
+        "width": 2,
+        "bytes": 1310784,
+        "parent_sha256": "0425ae580ecfc8418015363674134209d3d18a96de80325959ad48d52c59b339",
+        "candidate_sha256": "0425ae580ecfc8418015363674134209d3d18a96de80325959ad48d52c59b339",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 7,
+        "slot": 13,
+        "width": 4,
+        "bytes": 20971648,
+        "parent_sha256": "e2c76c47aa6a00f96a0d752029f1f3d7308eecb5f5917670a0a146c6a9390970",
+        "candidate_sha256": "e2c76c47aa6a00f96a0d752029f1f3d7308eecb5f5917670a0a146c6a9390970",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 7,
+        "slot": 14,
+        "width": 2,
+        "bytes": 10485824,
+        "parent_sha256": "fdb0ed9db84428816758c947b41a18ac5e9712a0bd2cbf8c7a69e9d2f5fb5334",
+        "candidate_sha256": "fdb0ed9db84428816758c947b41a18ac5e9712a0bd2cbf8c7a69e9d2f5fb5334",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 7,
+        "slot": 15,
+        "width": 1,
+        "bytes": 5898272,
+        "parent_sha256": "bc1ab07d67e82bcdab0c060d11074224c39010a0c2d7449db99eee02a7549e7d",
+        "candidate_sha256": "bc1ab07d67e82bcdab0c060d11074224c39010a0c2d7449db99eee02a7549e7d",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 7,
+        "slot": 5,
+        "width": 4,
+        "bytes": 83886208,
+        "parent_sha256": "f34b1019cbe72add69894779cb84fbb8b0b3d1abdad1323739339ecb8d86d674",
+        "candidate_sha256": "f34b1019cbe72add69894779cb84fbb8b0b3d1abdad1323739339ecb8d86d674",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 8,
+        "slot": 0,
+        "width": 4,
+        "bytes": 83886208,
+        "parent_sha256": "43e2780d89481e07081d4913e7409b31036e275978cbc86d634d196967df1bfc",
+        "candidate_sha256": "43e2780d89481e07081d4913e7409b31036e275978cbc86d634d196967df1bfc",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 8,
+        "slot": 6,
+        "width": 2,
+        "bytes": 41943104,
+        "parent_sha256": "90e6f4aad4f4328cad2f10282e28f0e3540fe19c05cc92858c0c26d706d765c1",
+        "candidate_sha256": "90e6f4aad4f4328cad2f10282e28f0e3540fe19c05cc92858c0c26d706d765c1",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 8,
+        "slot": 8,
+        "width": 4,
+        "bytes": 98432,
+        "parent_sha256": "f7553cbe6d9ab909051e9c812b8bcf6d03036fabc23eeda816fa45dc88fe9e68",
+        "candidate_sha256": "f7553cbe6d9ab909051e9c812b8bcf6d03036fabc23eeda816fa45dc88fe9e68",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 8,
+        "slot": 11,
+        "width": 4,
+        "bytes": 2621568,
+        "parent_sha256": "044476a85f483eed35f36d454e2e286a3ec05693f3cf681f061f20dcaa0c102a",
+        "candidate_sha256": "044476a85f483eed35f36d454e2e286a3ec05693f3cf681f061f20dcaa0c102a",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 8,
+        "slot": 12,
+        "width": 2,
+        "bytes": 1310784,
+        "parent_sha256": "76adfa67a085559987e460982db710b8de776bf5fbaa6ed0848e08dbcfe2154e",
+        "candidate_sha256": "76adfa67a085559987e460982db710b8de776bf5fbaa6ed0848e08dbcfe2154e",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 8,
+        "slot": 13,
+        "width": 4,
+        "bytes": 20971648,
+        "parent_sha256": "01f7dfb38e90374f412c2f0b5cc619bdb88c24cf39eccaec0a6f31423a9edfdb",
+        "candidate_sha256": "01f7dfb38e90374f412c2f0b5cc619bdb88c24cf39eccaec0a6f31423a9edfdb",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 8,
+        "slot": 14,
+        "width": 2,
+        "bytes": 10485824,
+        "parent_sha256": "550891cfa2d7eb9b84d1407c9e883f7bac80d13900b167051e9f9b4022c6fe86",
+        "candidate_sha256": "550891cfa2d7eb9b84d1407c9e883f7bac80d13900b167051e9f9b4022c6fe86",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 8,
+        "slot": 15,
+        "width": 1,
+        "bytes": 5898272,
+        "parent_sha256": "506c94b0984fea39d57fbee40f04cd009ae881beffb2fd08cd2766917c3c0380",
+        "candidate_sha256": "506c94b0984fea39d57fbee40f04cd009ae881beffb2fd08cd2766917c3c0380",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 8,
+        "slot": 5,
+        "width": 4,
+        "bytes": 83886208,
+        "parent_sha256": "346e765d28cc9141c738f2269989a7772c5318b213c99e9dad63ff44f781d27a",
+        "candidate_sha256": "346e765d28cc9141c738f2269989a7772c5318b213c99e9dad63ff44f781d27a",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 9,
+        "slot": 0,
+        "width": 4,
+        "bytes": 83927168,
+        "parent_sha256": "e64de7791e24266a718b0fdcaf222f69d3a7933b9a5b419f2c74834a1d3a06da",
+        "candidate_sha256": "e64de7791e24266a718b0fdcaf222f69d3a7933b9a5b419f2c74834a1d3a06da",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 9,
+        "slot": 6,
+        "width": 2,
+        "bytes": 41963584,
+        "parent_sha256": "dead11cb92f9d6864c20e72118e6e74ca42e2ac5e0587dc395df6e767e65dbc0",
+        "candidate_sha256": "dead11cb92f9d6864c20e72118e6e74ca42e2ac5e0587dc395df6e767e65dbc0",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 9,
+        "slot": 8,
+        "width": 4,
+        "bytes": 98480,
+        "parent_sha256": "9ed739212a56a031d842bab741f5a71e20fffaf2f0ba07cdb9df742fbc348f8c",
+        "candidate_sha256": "9ed739212a56a031d842bab741f5a71e20fffaf2f0ba07cdb9df742fbc348f8c",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 9,
+        "slot": 11,
+        "width": 4,
+        "bytes": 2622848,
+        "parent_sha256": "d7533668f0d3b6fc8ea5ba7044ff103dbeb695f9a6df455a3d01425d62f1c0f3",
+        "candidate_sha256": "d7533668f0d3b6fc8ea5ba7044ff103dbeb695f9a6df455a3d01425d62f1c0f3",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 9,
+        "slot": 12,
+        "width": 2,
+        "bytes": 1311424,
+        "parent_sha256": "e93f80059a24429501994ee9433c7c8a9de8ac344dac2156ec80ae76739b67fa",
+        "candidate_sha256": "e93f80059a24429501994ee9433c7c8a9de8ac344dac2156ec80ae76739b67fa",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 9,
+        "slot": 13,
+        "width": 4,
+        "bytes": 20981888,
+        "parent_sha256": "df6ffb5f55a9606835537ae1d102c18b0c2d88b968b09798ab2a32705d2039bf",
+        "candidate_sha256": "df6ffb5f55a9606835537ae1d102c18b0c2d88b968b09798ab2a32705d2039bf",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 9,
+        "slot": 14,
+        "width": 2,
+        "bytes": 10490944,
+        "parent_sha256": "3c0bc0f85da6bee226092972a06432f957438e56aa660f287a72058e300c8864",
+        "candidate_sha256": "3c0bc0f85da6bee226092972a06432f957438e56aa660f287a72058e300c8864",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 9,
+        "slot": 15,
+        "width": 1,
+        "bytes": 6266912,
+        "parent_sha256": "0a728dc1068a5d111339604a787e3f543ba9525f33b99a7c69e2d4ad71ff66f1",
+        "candidate_sha256": "0a728dc1068a5d111339604a787e3f543ba9525f33b99a7c69e2d4ad71ff66f1",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 9,
+        "slot": 5,
+        "width": 4,
+        "bytes": 83927168,
+        "parent_sha256": "84f137612fdf9d42d8ddc14dfbf72c1fe774fb78618c4ae1efa4ee709ae7c5f9",
+        "candidate_sha256": "84f137612fdf9d42d8ddc14dfbf72c1fe774fb78618c4ae1efa4ee709ae7c5f9",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 10,
+        "slot": 0,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "ae9e710318b1ded0e35bfdf6de0c1466d2fe3a592cfe6cbf1e2d61f5fc16653b",
+        "candidate_sha256": "ae9e710318b1ded0e35bfdf6de0c1466d2fe3a592cfe6cbf1e2d61f5fc16653b",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 10,
+        "slot": 6,
+        "width": 2,
+        "bytes": 2621504,
+        "parent_sha256": "c92b51d118f748023c089993c5bd5346a900ee29d226783ac6382103626a75ef",
+        "candidate_sha256": "c92b51d118f748023c089993c5bd5346a900ee29d226783ac6382103626a75ef",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 10,
+        "slot": 8,
+        "width": 4,
+        "bytes": 6272,
+        "parent_sha256": "a84f6d1dc9a437fb4bcee7155da8dab4461bca28aa1c04639069b97d9cf03b0b",
+        "candidate_sha256": "a84f6d1dc9a437fb4bcee7155da8dab4461bca28aa1c04639069b97d9cf03b0b",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 10,
+        "slot": 11,
+        "width": 4,
+        "bytes": 163968,
+        "parent_sha256": "19ac7e569ab435ba247d5c9f0b666cd2802170f050407b15390df71ad17e5a7a",
+        "candidate_sha256": "19ac7e569ab435ba247d5c9f0b666cd2802170f050407b15390df71ad17e5a7a",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 10,
+        "slot": 12,
+        "width": 2,
+        "bytes": 81984,
+        "parent_sha256": "84719967f87d26b52c36e22efcd6b26cb27b34c85d780f0a0e8cf64a55590f4c",
+        "candidate_sha256": "84719967f87d26b52c36e22efcd6b26cb27b34c85d780f0a0e8cf64a55590f4c",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 10,
+        "slot": 13,
+        "width": 4,
+        "bytes": 1310848,
+        "parent_sha256": "f44a2c85abbf191092be2185847e120600ff4ed58b3eab7fb2834024b73b3cb4",
+        "candidate_sha256": "f44a2c85abbf191092be2185847e120600ff4ed58b3eab7fb2834024b73b3cb4",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 10,
+        "slot": 14,
+        "width": 2,
+        "bytes": 655424,
+        "parent_sha256": "9fbd6695e47907165c5b0547a354a9df4160d866324cc0a5a50d2b925ff3b4f7",
+        "candidate_sha256": "9fbd6695e47907165c5b0547a354a9df4160d866324cc0a5a50d2b925ff3b4f7",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 10,
+        "slot": 15,
+        "width": 1,
+        "bytes": 368672,
+        "parent_sha256": "076c7309faa1db4fde0bf9f3cd3a6f24b7a9864a607ae77341ea97ca60cd05a8",
+        "candidate_sha256": "076c7309faa1db4fde0bf9f3cd3a6f24b7a9864a607ae77341ea97ca60cd05a8",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 10,
+        "slot": 5,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "ae9e710318b1ded0e35bfdf6de0c1466d2fe3a592cfe6cbf1e2d61f5fc16653b",
+        "candidate_sha256": "ae9e710318b1ded0e35bfdf6de0c1466d2fe3a592cfe6cbf1e2d61f5fc16653b",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 11,
+        "slot": 0,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "1ce74ffd2ebe866a091d37b4ad7b418f56564e5f2f33e1cb6ad2ac3e01adde3d",
+        "candidate_sha256": "1ce74ffd2ebe866a091d37b4ad7b418f56564e5f2f33e1cb6ad2ac3e01adde3d",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 11,
+        "slot": 6,
+        "width": 2,
+        "bytes": 2621504,
+        "parent_sha256": "1b0a9642b197a998f8a6445223153e286b54d109e7f838090d3cf9d49d2071d1",
+        "candidate_sha256": "1b0a9642b197a998f8a6445223153e286b54d109e7f838090d3cf9d49d2071d1",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 11,
+        "slot": 8,
+        "width": 4,
+        "bytes": 6272,
+        "parent_sha256": "2c9564ecf1f7688c60923da0ab653eabf36615e780de0f659c9a5d412485c74f",
+        "candidate_sha256": "2c9564ecf1f7688c60923da0ab653eabf36615e780de0f659c9a5d412485c74f",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 11,
+        "slot": 11,
+        "width": 4,
+        "bytes": 163968,
+        "parent_sha256": "19ac7e569ab435ba247d5c9f0b666cd2802170f050407b15390df71ad17e5a7a",
+        "candidate_sha256": "19ac7e569ab435ba247d5c9f0b666cd2802170f050407b15390df71ad17e5a7a",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 11,
+        "slot": 12,
+        "width": 2,
+        "bytes": 81984,
+        "parent_sha256": "84719967f87d26b52c36e22efcd6b26cb27b34c85d780f0a0e8cf64a55590f4c",
+        "candidate_sha256": "84719967f87d26b52c36e22efcd6b26cb27b34c85d780f0a0e8cf64a55590f4c",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 11,
+        "slot": 13,
+        "width": 4,
+        "bytes": 1310848,
+        "parent_sha256": "46bdcac0572818fed4217c4315e1961adbf22801fe04940e17acf91d0b21e062",
+        "candidate_sha256": "46bdcac0572818fed4217c4315e1961adbf22801fe04940e17acf91d0b21e062",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 11,
+        "slot": 14,
+        "width": 2,
+        "bytes": 655424,
+        "parent_sha256": "0da6c3db6b9b68d1a96ee62b51c07ec8dc2c2ab973b758e4f5bcd26c0cbdea63",
+        "candidate_sha256": "0da6c3db6b9b68d1a96ee62b51c07ec8dc2c2ab973b758e4f5bcd26c0cbdea63",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 11,
+        "slot": 15,
+        "width": 1,
+        "bytes": 368672,
+        "parent_sha256": "16982fb15afacca5cc7b6a6468c1427e19f4fa28c0585e2ff26f0b7c0a3f796b",
+        "candidate_sha256": "16982fb15afacca5cc7b6a6468c1427e19f4fa28c0585e2ff26f0b7c0a3f796b",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 11,
+        "slot": 5,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "171960364e313b337d3540ce9e0dd60dc24965727ce5e6fef0877a503733dede",
+        "candidate_sha256": "171960364e313b337d3540ce9e0dd60dc24965727ce5e6fef0877a503733dede",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 12,
+        "slot": 0,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "77a491363598b0d26614c8285c4b32f31c2a415290dca69a87d301d3b61863dd",
+        "candidate_sha256": "77a491363598b0d26614c8285c4b32f31c2a415290dca69a87d301d3b61863dd",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 12,
+        "slot": 6,
+        "width": 2,
+        "bytes": 2621504,
+        "parent_sha256": "d76a14f88bfeb47be811498da6d636fa9b8900183abcc6c43ade32476f38b645",
+        "candidate_sha256": "d76a14f88bfeb47be811498da6d636fa9b8900183abcc6c43ade32476f38b645",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 12,
+        "slot": 8,
+        "width": 4,
+        "bytes": 6272,
+        "parent_sha256": "3938682e3e996ff55d0429ca6464785d8fd29a3bd407549c16dec06937abf848",
+        "candidate_sha256": "3938682e3e996ff55d0429ca6464785d8fd29a3bd407549c16dec06937abf848",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 12,
+        "slot": 11,
+        "width": 4,
+        "bytes": 163968,
+        "parent_sha256": "8107c096ef28f775673b67cf243c7f26d389fd90eab81df62023bd46a97ddcb1",
+        "candidate_sha256": "8107c096ef28f775673b67cf243c7f26d389fd90eab81df62023bd46a97ddcb1",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 12,
+        "slot": 12,
+        "width": 2,
+        "bytes": 81984,
+        "parent_sha256": "607ff8e2b0d459574f6ebb960b0c6fb5ad6ba7cdf2059fcab9b89dd255ca9100",
+        "candidate_sha256": "607ff8e2b0d459574f6ebb960b0c6fb5ad6ba7cdf2059fcab9b89dd255ca9100",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 12,
+        "slot": 13,
+        "width": 4,
+        "bytes": 1310848,
+        "parent_sha256": "a50243d65d046378f640d7dffbd37d3872c73ffb50143329e5677b6f32a3ebe6",
+        "candidate_sha256": "a50243d65d046378f640d7dffbd37d3872c73ffb50143329e5677b6f32a3ebe6",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 12,
+        "slot": 14,
+        "width": 2,
+        "bytes": 655424,
+        "parent_sha256": "450a046c05dfcf08ac91cc4385659adab35fd755648152edc59aa85df6fd66e7",
+        "candidate_sha256": "450a046c05dfcf08ac91cc4385659adab35fd755648152edc59aa85df6fd66e7",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 12,
+        "slot": 15,
+        "width": 1,
+        "bytes": 368672,
+        "parent_sha256": "0d4542c4433d758cc474456589c346f7b04b7a900670e59839bf11b657f1a8a1",
+        "candidate_sha256": "0d4542c4433d758cc474456589c346f7b04b7a900670e59839bf11b657f1a8a1",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 12,
+        "slot": 5,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "b1bc47c8fbd98349cc634cb054db16af39821234af8bb4abd5c16f4a8e5c01f5",
+        "candidate_sha256": "b1bc47c8fbd98349cc634cb054db16af39821234af8bb4abd5c16f4a8e5c01f5",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 13,
+        "slot": 0,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "99f27b23d549e75a55d1c10a242a7f9cb66f225ea8a36df75f8141ef9a41e9e2",
+        "candidate_sha256": "99f27b23d549e75a55d1c10a242a7f9cb66f225ea8a36df75f8141ef9a41e9e2",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 13,
+        "slot": 6,
+        "width": 2,
+        "bytes": 2621504,
+        "parent_sha256": "01b7da07674750c10f5c0b8c4e69e572185108c5b9e9a828172d95e63e8ace49",
+        "candidate_sha256": "01b7da07674750c10f5c0b8c4e69e572185108c5b9e9a828172d95e63e8ace49",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 13,
+        "slot": 8,
+        "width": 4,
+        "bytes": 6272,
+        "parent_sha256": "9ee4358c05f22e1deec46960f87cd3e5930492974204baa73f681e881935b5ea",
+        "candidate_sha256": "9ee4358c05f22e1deec46960f87cd3e5930492974204baa73f681e881935b5ea",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 13,
+        "slot": 11,
+        "width": 4,
+        "bytes": 163968,
+        "parent_sha256": "dfa1a4c74e23338b3bd1964f3cc0d2427951ef317d07a881ca2b3e66325444f0",
+        "candidate_sha256": "dfa1a4c74e23338b3bd1964f3cc0d2427951ef317d07a881ca2b3e66325444f0",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 13,
+        "slot": 12,
+        "width": 2,
+        "bytes": 81984,
+        "parent_sha256": "4d57ea5bf3b5b8dc7bcd27f546317691c07efa7f3387fff62e08bee0ee2df657",
+        "candidate_sha256": "4d57ea5bf3b5b8dc7bcd27f546317691c07efa7f3387fff62e08bee0ee2df657",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 13,
+        "slot": 13,
+        "width": 4,
+        "bytes": 1310848,
+        "parent_sha256": "99b3dd227a6bb535364f283d5b98255b4f6c0ab2cf19eb34f3c827802d4a1ad5",
+        "candidate_sha256": "99b3dd227a6bb535364f283d5b98255b4f6c0ab2cf19eb34f3c827802d4a1ad5",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 13,
+        "slot": 14,
+        "width": 2,
+        "bytes": 655424,
+        "parent_sha256": "c2a1026819f7fce6bcd2a071e5d15018cdd795ed24c864dc22ec647f124f7e9a",
+        "candidate_sha256": "c2a1026819f7fce6bcd2a071e5d15018cdd795ed24c864dc22ec647f124f7e9a",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 13,
+        "slot": 15,
+        "width": 1,
+        "bytes": 368672,
+        "parent_sha256": "622c0dc6800b66cdff0b5c312f602ea5ee7708f05feaef1b67acab275c0ac869",
+        "candidate_sha256": "622c0dc6800b66cdff0b5c312f602ea5ee7708f05feaef1b67acab275c0ac869",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 13,
+        "slot": 5,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "a141d4ce8e0291dd4669ff820196a8db2e3eb7882d4d48e085a825e6ad97763e",
+        "candidate_sha256": "a141d4ce8e0291dd4669ff820196a8db2e3eb7882d4d48e085a825e6ad97763e",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      },
+      {
+        "record": 14,
+        "slot": 0,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "0e29d00f82e6efe46a8eef5d8f08812728be5145c392b729bb8031a54a0e0671",
+        "candidate_sha256": "0e29d00f82e6efe46a8eef5d8f08812728be5145c392b729bb8031a54a0e0671",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 14,
+        "slot": 6,
+        "width": 2,
+        "bytes": 2621504,
+        "parent_sha256": "5fa155b3773c18e13834adee21ce488114883f7eea92245c88207021fda24e4a",
+        "candidate_sha256": "5fa155b3773c18e13834adee21ce488114883f7eea92245c88207021fda24e4a",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 14,
+        "slot": 8,
+        "width": 4,
+        "bytes": 6272,
+        "parent_sha256": "32694ed267ae39eab30e7cf97e1cf72537606b890eb381d32bdb44e94bf49bbc",
+        "candidate_sha256": "32694ed267ae39eab30e7cf97e1cf72537606b890eb381d32bdb44e94bf49bbc",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 14,
+        "slot": 11,
+        "width": 4,
+        "bytes": 163968,
+        "parent_sha256": "8ee929ed205ad81aa02392fd7eb36639028979d170fc7fe7961946019945bc6e",
+        "candidate_sha256": "8ee929ed205ad81aa02392fd7eb36639028979d170fc7fe7961946019945bc6e",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 14,
+        "slot": 12,
+        "width": 2,
+        "bytes": 81984,
+        "parent_sha256": "284e994826d977296c40dec42a9e9d1d346865261a03364e1ffe24e22b93cf43",
+        "candidate_sha256": "284e994826d977296c40dec42a9e9d1d346865261a03364e1ffe24e22b93cf43",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 14,
+        "slot": 13,
+        "width": 4,
+        "bytes": 1310848,
+        "parent_sha256": "a5d1d471d335f0c7311d0e2fbb68613668d1cbad82838d24532d59bb98c4da62",
+        "candidate_sha256": "a5d1d471d335f0c7311d0e2fbb68613668d1cbad82838d24532d59bb98c4da62",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 14,
+        "slot": 14,
+        "width": 2,
+        "bytes": 655424,
+        "parent_sha256": "9657e1b2939bd4347d72fbe3547b66fe63dbcc92dcb5b834af7b5bd41e69e833",
+        "candidate_sha256": "9657e1b2939bd4347d72fbe3547b66fe63dbcc92dcb5b834af7b5bd41e69e833",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 14,
+        "slot": 15,
+        "width": 1,
+        "bytes": 368672,
+        "parent_sha256": "06a2a34c268bb78306af727500838acdf5cf136d28c2b18ea45bb096a05b56f2",
+        "candidate_sha256": "06a2a34c268bb78306af727500838acdf5cf136d28c2b18ea45bb096a05b56f2",
+        "candidate_origin": "GPU output"
+      },
+      {
+        "record": 14,
+        "slot": 5,
+        "width": 4,
+        "bytes": 5243008,
+        "parent_sha256": "9a77e06499d3ac560ff60ea301be100e7a862e7d8652b679fe826bbc2b8d7d6a",
+        "candidate_sha256": "9a77e06499d3ac560ff60ea301be100e7a862e7d8652b679fe826bbc2b8d7d6a",
+        "candidate_origin": "CPU reconstruction from retained GPU residual/scales"
+      }
+    ],
+    "independent_F32_samples": 462900,
+    "timing": {
+      "pairs": [
+        {
+          "timing_trial": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 4,
+          "parent_ms": 14.850563,
+          "candidate_ms": 12.6773691,
+          "full_array_pairs": 9,
+          "matches_retained_reference": true
+        },
+        {
+          "timing_trial": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 4,
+          "parent_ms": 14.7015257,
+          "candidate_ms": 13.1861191,
+          "full_array_pairs": 9,
+          "matches_retained_reference": true
+        },
+        {
+          "timing_trial": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 4,
+          "parent_ms": 14.6330481,
+          "candidate_ms": 13.039361,
+          "full_array_pairs": 9,
+          "matches_retained_reference": true
+        },
+        {
+          "timing_trial": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 4,
+          "parent_ms": 14.7201662,
+          "candidate_ms": 13.2868671,
+          "full_array_pairs": 9,
+          "matches_retained_reference": true
+        },
+        {
+          "timing_trial": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 4,
+          "parent_ms": 14.4409018,
+          "candidate_ms": 13.5145512,
+          "full_array_pairs": 9,
+          "matches_retained_reference": true
+        },
+        {
+          "timing_trial": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 4,
+          "parent_ms": 14.6006479,
+          "candidate_ms": 13.1925993,
+          "full_array_pairs": 9,
+          "matches_retained_reference": true
+        },
+        {
+          "timing_trial": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 4,
+          "parent_ms": 14.2854548,
+          "candidate_ms": 13.0192823,
+          "full_array_pairs": 9,
+          "matches_retained_reference": true
+        },
+        {
+          "timing_trial": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 4,
+          "parent_ms": 14.7771254,
+          "candidate_ms": 13.1710787,
+          "full_array_pairs": 9,
+          "matches_retained_reference": true
+        }
+      ],
+      "parent_ms": 3.644056008333333,
+      "candidate_ms": 3.30098915,
+      "latency_delta_pct": -9.41442331151876,
+      "speed_delta_pct": 10.392850225918892,
+      "improving_pairs": 6
+    },
+    "GPU_normalized_materialization_elided": true,
+    "CPU_reconstruction_pair_separately_labelled": true,
+    "model_selected": false,
+    "model_throughput_claim": false
+  },
+  "verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 19,
+    "artifact_hashes_verified": 20,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "666a7ee7c69af51808b3911aa8f93e8c78e6799bc42de01db67f59249a699f95",
+    "release_sha256": "45e294b7ef0af763909743511d71667ad819fdcd454f6a67d75b999a9e1f8d1c",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "static_audit": {
+    "passed": true,
+    "unchanged_native_functions": 44,
+    "native_function_count": 44,
+    "changed_native": [],
+    "changed_native_metadata": [],
+    "new_functions": [
+      "_ZN3lie8qwen_hip14f16_projection15HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS5_PvSA_SA_",
+      "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_"
+    ],
+    "resources": {
+      "_ZN3lie8qwen_hip14f16_projection15HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS5_PvSA_SA_": {
+        ".args": [
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "read_only",
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".actual_access": "write_only",
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 24,
+            ".size": 8,
+            ".value_kind": "by_value"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 32,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 40,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 48,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 56,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 64,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 72,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_x"
+          },
+          {
+            ".offset": 76,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_y"
+          },
+          {
+            ".offset": 80,
+            ".size": 4,
+            ".value_kind": "hidden_block_count_z"
+          },
+          {
+            ".offset": 84,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_x"
+          },
+          {
+            ".offset": 86,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_y"
+          },
+          {
+            ".offset": 88,
+            ".size": 2,
+            ".value_kind": "hidden_group_size_z"
+          },
+          {
+            ".offset": 90,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_x"
+          },
+          {
+            ".offset": 92,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_y"
+          },
+          {
+            ".offset": 94,
+            ".size": 2,
+            ".value_kind": "hidden_remainder_z"
+          },
+          {
+            ".offset": 112,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_x"
+          },
+          {
+            ".offset": 120,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_y"
+          },
+          {
+            ".offset": 128,
+            ".size": 8,
+            ".value_kind": "hidden_global_offset_z"
+          },
+          {
+            ".offset": 136,
+            ".size": 2,
+            ".value_kind": "hidden_grid_dims"
+          }
+        ],
+        ".group_segment_fixed_size": 24576,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 328,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 512,
+        ".name": "_ZN3lie8qwen_hip14f16_projection15HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS5_PvSA_SA_",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 25,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip14f16_projection15HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS5_PvSA_SA_.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 256,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      },
+      "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_": {
+        ".args": [
+          {
+            ".address_space": "global",
+            ".offset": 0,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 8,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 16,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 24,
+            ".size": 4,
+            ".value_kind": "by_value"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 32,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 40,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 48,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".offset": 56,
+            ".size": 4,
+            ".value_kind": "by_value"
+          },
+          {
+            ".offset": 60,
+            ".size": 4,
+            ".value_kind": "by_value"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 64,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 72,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          },
+          {
+            ".address_space": "global",
+            ".offset": 80,
+            ".size": 8,
+            ".value_kind": "global_buffer"
+          }
+        ],
+        ".group_segment_fixed_size": 41472,
+        ".kernarg_segment_align": 8,
+        ".kernarg_segment_size": 88,
+        ".language": "OpenCL C",
+        ".language_version": [
+          2,
+          0
+        ],
+        ".max_flat_workgroup_size": 1024,
+        ".name": "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_",
+        ".private_segment_fixed_size": 0,
+        ".sgpr_count": 37,
+        ".sgpr_spill_count": 0,
+        ".symbol": "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_.kd",
+        ".uniform_work_group_size": 1,
+        ".uses_dynamic_stack": false,
+        ".vgpr_count": 73,
+        ".vgpr_spill_count": 0,
+        ".wavefront_size": 32,
+        ".workgroup_processor_mode": 1
+      }
+    },
+    "instructions": {
+      "_ZN3lie8qwen_hip14f16_projection15HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS5_PvSA_SA_": {
+        "s_load_b32": 1,
+        "s_and_b32": 30,
+        "v_mov_b32_e32": 131,
+        "s_delay_alu": 320,
+        "v_dual_mov_b32": 44,
+        "s_waitcnt": 285,
+        "s_mul_i32": 1,
+        "s_load_b64": 3,
+        "s_add_i32": 1,
+        "s_or_b32": 35,
+        "s_lshl_b32": 2,
+        "v_cmp_gt_u32_e64": 2,
+        "v_add_nc_u32_e32": 133,
+        "v_ashrrev_i32_e32": 2,
+        "v_cmp_gt_i32_e32": 25,
+        "v_lshrrev_b32_e32": 14,
+        "v_and_b32_e32": 34,
+        "v_sub_nc_u32_e32": 1,
+        "v_mad_u64_u32": 33,
+        "v_mad_i64_i32": 2,
+        "v_cndmask_b32_e32": 16,
+        "v_add_co_u32": 111,
+        "v_add_co_ci_u32_e64": 111,
+        "s_and_saveexec_b32": 34,
+        "s_cbranch_execz": 42,
+        "s_clause": 30,
+        "global_load_b128": 88,
+        "s_load_b256": 1,
+        "s_load_b128": 1,
+        "v_cmp_gt_i32_e64": 1,
+        "v_cndmask_b32_e64": 35,
+        "s_mov_b64": 1,
+        "v_cmp_ne_u64_e64": 1,
+        "v_bfe_u32": 4,
+        "v_or_b32_e32": 26,
+        "v_lshl_or_b32": 5,
+        "v_xor_b32_e32": 29,
+        "s_branch": 2,
+        "ds_load_b128": 32,
+        "v_wmma_f32_16x16x16_f16": 32,
+        "s_add_u32": 1,
+        "s_addc_u32": 1,
+        "s_cmpk_eq_i32": 1,
+        "s_barrier": 28,
+        "buffer_gl0_inv": 28,
+        "s_cbranch_scc1": 1,
+        "ds_store_b128": 16,
+        "v_mul_u32_u24_e32": 2,
+        "v_mad_u32_u24": 9,
+        "v_cmp_eq_u32_e64": 3,
+        "ds_store_2addr_b32": 224,
+        "ds_store_b32": 64,
+        "v_cmp_ne_u32_e64": 1,
+        "s_nor_b32": 2,
+        "ds_load_2addr_b32": 176,
+        "v_add_f32_e32": 113,
+        "v_dual_add_f32": 163,
+        "ds_load_b32": 32,
+        "s_ashr_i32": 1,
+        "s_cmp_lg_u64": 2,
+        "v_lshl_add_u32": 1,
+        "v_lshlrev_b64": 26,
+        "v_cmp_gt_u64_e32": 8,
+        "s_cselect_b32": 2,
+        "v_mul_f32_e32": 137,
+        "v_dual_mul_f32": 181,
+        "v_exp_f32_e32": 128,
+        "v_rcp_f32_e32": 136,
+        "v_fmac_f32_e32": 10,
+        "v_dual_fmac_f32": 45,
+        "s_and_not1_b32": 9,
+        "global_store_b128": 8,
+        "s_cbranch_vccnz": 16,
+        "v_cvt_f16_f32_e64": 4,
+        "v_pack_b32_f16": 16,
+        "global_store_b64": 8,
+        "v_mbcnt_lo_u32_b32": 8,
+        "v_max_f32_e64": 16,
+        "v_dual_max_f32": 24,
+        "v_max3_f32": 8,
+        "v_dual_cndmask_b32": 9,
+        "ds_bpermute_b32": 24,
+        "v_max_f32_e32": 32,
+        "v_cmp_neq_f32_e32": 8,
+        "v_trunc_f32_e32": 32,
+        "v_fma_f32": 32,
+        "v_cmp_ge_f32_e64": 32,
+        "v_bfi_b32": 32,
+        "v_cvt_i32_f32_e32": 32,
+        "v_lshlrev_b32_e32": 31,
+        "v_perm_b32": 8,
+        "v_or3_b32": 8,
+        "global_store_b32": 16,
+        "s_waitcnt_vscnt": 8,
+        "s_xor_b32": 1,
+        "v_cmp_ne_u32_e32": 7,
+        "v_cvt_f16_f32_e32": 28,
+        "s_endpgm": 1
+      },
+      "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_": {
+        "s_clause": 14,
+        "s_load_b32": 5,
+        "s_load_b128": 2,
+        "s_load_b64": 5,
+        "s_mov_b32": 13,
+        "s_waitcnt": 209,
+        "s_cmp_lg_u32": 4,
+        "s_cselect_b32": 1,
+        "s_lshl_b64": 40,
+        "s_cmp_eq_u32": 2,
+        "s_mul_i32": 30,
+        "s_cbranch_scc1": 5,
+        "s_mul_hi_u32": 27,
+        "s_add_i32": 29,
+        "s_add_u32": 57,
+        "s_addc_u32": 57,
+        "s_add_f32": 4,
+        "s_cbranch_scc0": 1,
+        "s_delay_alu": 389,
+        "s_mul_f32": 24,
+        "v_cndmask_b32_e64": 117,
+        "s_and_not1_b32": 2,
+        "s_cbranch_vccnz": 3,
+        "s_or_b32": 62,
+        "v_cmp_ne_u32_e32": 4,
+        "s_branch": 2,
+        "s_brev_b32": 4,
+        "s_cbranch_vccz": 3,
+        "v_exp_f32_e32": 4,
+        "v_dual_mov_b32": 16,
+        "v_dual_add_f32": 17,
+        "v_rcp_f32_e32": 4,
+        "s_lshr_b32": 1,
+        "v_cmp_gt_u64_e64": 10,
+        "s_cvt_f32_u32": 1,
+        "s_and_saveexec_b32": 59,
+        "s_cbranch_execz": 50,
+        "v_rcp_iflag_f32_e32": 21,
+        "s_sub_i32": 20,
+        "v_cmp_gt_u32_e64": 14,
+        "v_readfirstlane_b32": 20,
+        "s_cvt_u32_f32": 20,
+        "v_mul_hi_u32": 20,
+        "v_mul_lo_u32": 30,
+        "v_sub_nc_u32_e32": 30,
+        "v_subrev_nc_u32_e32": 20,
+        "v_cmp_le_u32_e32": 20,
+        "v_dual_cndmask_b32": 11,
+        "v_cndmask_b32_e32": 43,
+        "v_add_nc_u32_e32": 39,
+        "v_cmp_eq_u32_e32": 11,
+        "v_cmp_eq_u32_e64": 53,
+        "v_lshlrev_b32_e32": 38,
+        "global_load_b128": 78,
+        "v_fmac_f32_e32": 220,
+        "v_fma_f32": 31,
+        "v_mul_f32_e32": 68,
+        "global_store_b128": 10,
+        "v_mov_b32_e32": 48,
+        "v_add_f32_e32": 120,
+        "v_or_b32_e32": 3,
+        "s_cmp_eq_u64": 1,
+        "v_mbcnt_lo_u32_b32": 1,
+        "v_xor_b32_e32": 5,
+        "v_cmp_gt_i32_e32": 5,
+        "ds_bpermute_b32": 84,
+        "v_and_b32_e32": 1,
+        "v_lshrrev_b32_e32": 1,
+        "v_lshl_or_b32": 2,
+        "ds_store_b32": 16,
+        "s_waitcnt_vscnt": 2,
+        "s_barrier": 3,
+        "buffer_gl0_inv": 3,
+        "v_cmpx_gt_u32_e32": 1,
+        "ds_load_b128": 20,
+        "v_cmp_gt_f32_e64": 1,
+        "v_rsq_f32_e32": 1,
+        "global_store_b32": 1,
+        "s_cbranch_execnz": 10,
+        "v_cmp_le_u32_e64": 20,
+        "v_dual_mul_f32": 18,
+        "v_cvt_f16_f32_e32": 40,
+        "ds_store_b128": 10,
+        "v_pack_b32_f16": 20,
+        "global_store_b64": 10,
+        "v_lshl_add_u32": 3,
+        "s_lshl_b32": 1,
+        "ds_load_2addr_b32": 48,
+        "ds_load_2addr_b64": 12,
+        "v_mad_u64_u32": 1,
+        "v_mad_u32_u24": 1,
+        "global_store_b96": 1,
+        "s_endpgm": 1
+      }
+    },
+    "artifact_sha256": {
+      "build/q2-hc-q8-norm-view-r218-bound/parent-hc.hip.o": "54026a3d081e596bbc138a6215ce0537f238fdeecca961f826a1786ce5220d52",
+      "build/q2-hc-q8-norm-view-r218-bound/parent-f16_projection.hip.o": "cde119542a66d3a2c6d2af04798b21e4f0602f25680e8447498764bcc04f7bc9",
+      "build/q2-hc-q8-norm-view-r218-bound/parent-hc_down_f16.hip.o": "8dcbd277d1d67f201d4511f798815957d53dc116aa69968b9dc0f18b717203ce",
+      "build/q2-hc-q8-norm-view-r218-bound/probe.o": "0af58218c4dbc654683843c3669e45faba58fa651672e6fc95b0797ff31b3957",
+      "build/q2-hc-q8-norm-view-r218-bound/fixture/lie-hc-q8-norm-view-qualify": "c86dfe16f5811b5904e8680c4b8620a62c9f15686fd94f6d4065c2dc3dff270d"
+    },
+    "GPU_used": false,
+    "model_selected": false
+  },
+  "build": {
+    "build_and_static_passed": true,
+    "fixture": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-view-r218-bound/fixture/lie-hc-q8-norm-view-qualify",
+    "fixture_sha256": "c86dfe16f5811b5904e8680c4b8620a62c9f15686fd94f6d4065c2dc3dff270d",
+    "static_audit_sha256": "32a4af9d730c2986cc25f0695d472d7c8b413bdd8e64257809e123a1c57416d0",
+    "unchanged_parent_device_functions": 44,
+    "new_device_functions": 2,
+    "source_sha256": {
+      "tools/qualification/generate-hc-q8-norm-view.py": "d3d2a04bdaf59f7226441bbd23a8851d9ae0aeef5473cb6a95674f2f62b1d775",
+      "tools/qualification/hc-q8-norm-view-probe.h": "9ec60fc4e9f8abd6f696dd8ed042989bdd43e41e05eb1d8b24dad6deb3839059",
+      "tools/qualification/hc-q8-norm-view-gpu.cpp": "aa0afcfff06734c41bdacbb364e0abc17edc7018bae6528b85447f3ef2713e4f",
+      "tools/qualification/test-hc-q8-norm-view-binding.c": "436ef75d45e7ff68c6c7253b8b694cb32c08007f792d68069d0ae84ddbe670d0",
+      "tools/qualification/review-hc-q8-norm-view.py": "17d033ac727f2304a5b0fb79e8e1861511b63943cabafe7c278c7a98477efd21",
+      "tools/qualification/test-hc-q8-norm-view-review.py": "7c8a75e9631c4801d0330b2eddc442364c9403c8425775f13f1b081789fb5787",
+      "tools/qualification/hc_q8_norm_view/CMakeLists.txt": "ed11b80bbdf75b93eeab3e49b2f1e4be065c7c89100c39a85b989c49acdfe76e"
+    },
+    "generated": {
+      "source_sha256": {
+        "kernels/hip/qwen_flash/hc.hip": "39f835fde95e75f2134f8ba251a7b3bd83e7fb06b3365ec577ddb60cd9fa3315",
+        "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "0e3c015e97be39444a5dc310035f54832552b23dcf0a8ede0e61057149dbc40e",
+        "kernels/hip/qwen_flash/f16_projection.hip": "e06c8434e29e7cfae4739a384586a15d228f55479bea1d74c126cd38b39e43ca",
+        "kernels/hip/qwen_flash/f16_projection_body.inc": "57f7a51d597c22d6476e1c4d7445faa7403596e695f6be41f9fca6843502395e",
+        "kernels/hip/qwen_flash/hc_down_f16.hip": "606103c241ce2eb5096757885a266ed339d284d1f9a3fada120f699876ded77e"
+      },
+      "generated_sha256": {
+        "probe.hip": "9fe3edbbd8d6f5c6adba9ff8b9ce7f795a38a19b7d95612a9d09dd8ec32b71d4",
+        "combine.inc": "164cd03592afe1b36bbe5835ab3c83a07a5cc59cdb7a95959ff3731318c7a19b",
+        "mix.inc": "de0e55e555e14da1193fc4a48166ad1e4da3c6f2a37926639a7f0d82c8a1d339"
+      },
+      "production_modified": false,
+      "model_selected": false,
+      "GPU_used": false
+    },
+    "CPU_CTest_modes": [
+      "review",
+      "normal_binding",
+      "sanitized_binding"
+    ],
+    "source_commit": "4c53c4f724f0970447f54b91e2b3b523fa3d8982",
+    "GPU_numerical_passed": false,
+    "performance_assessed": false,
+    "model_selected": false,
+    "normalization_format": "Original F32 values reconstructed in F32; existing F16 down-input/Q8 mixed publications retained",
+    "peak_local_CPU_c": 85.875,
+    "injection_alias": "Exact input/next alias supported and used by every fixture arm; partial overlap refused",
+    "review_negative_controls": 21,
+    "graph_binding": "Actual five kernel function identities and six nodes, grid/block validated before replay",
+    "consumer_VGPR": 256,
+    "extra_rounding_boundaries": true
+  },
+  "contract": {
+    "calls_per_arm": 4,
+    "discard_slow_samples": false,
+    "minimum_gain_threshold": null,
+    "order": "alternating parent-first/candidate-first",
+    "predeclared_warmups": 2,
+    "rounds": 8,
+    "rows": 2048,
+    "target": "HC materialized producer + original fused F16 down/SiLU + F32 up/mix with Q8 publication",
+    "timing_scope": "HIP events around all3kernels; allocations, CPU checks, initial input transfers and archiving outside both arms"
+  },
+  "current_attribution": {
+    "HC_raw_up_ms": 44.86,
+    "HC_total_ms": 342.860808,
+    "limits": "Family times overlap roles beyond eligible boundaries; no gain inferred from the whole HC family or logical byte counts.",
+    "materialized_combine_next_ms": 79.081,
+    "numerical_module_sha256": "8e84fd136fc7fa17599bf61380e80def275ec18bcbfc22a8557435411ed5d92f",
+    "source": "R207 selected R201/R202 numerical module, PP2048 at2K"
+  },
+  "eligible_boundaries": 48,
+  "maximum_elided_F32_store_bytes_per2048_boundary": 83886080,
+  "extra_stream_scale_bytes_per2048_boundary": 32768,
+  "retained_F32_output_allocation": true,
+  "decision": "Complete component qualified: all six measured pairs improve with exact complete output arrays. Retain for adjacent ordinary-C1-prefill integration. No model throughput, quality, AR, MTP, batch or other shape promotion.",
+  "next": "P05 shared C17 single-use borrowed norm-view ticket, actual bench/server caller, trace/steering/native fallbacks, code-object binding and full-model PP2048/TG128 comparison; R02 service-aware reader policy and other 16 proposal families remain open"
+}

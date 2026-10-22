@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## October22 — R218 synthetic numerical and timing scope fully released
+
+Plan `e46d61e90095e1f7159408266e7a459b07304dfe9f49f8df84949e21b0d2c982`
+completes fixture, frozen review, launcher and full saved-array CPU replay exit 0.
+All 20 artifact hashes verify. Strong closure
+`666a7ee7c69af51808b3911aa8f93e8c78e6799bc42de01db67f59249a699f95`;
+release `45e294b7ef0af763909743511d71667ad819fdcd454f6a67d75b999a9e1f8d1c`.
+Independent owned PID/start/group scans, KFD, ports, registry and model metadata
+checks pass. No GPU job, waiter, reservation or future grant remains. No model
+inference/hash/change, remote build, installation, tuning or foreign cleanup.
+Standing original-FD/GLM-off waivers apply without a held/released-lock claim.
+The passing component is not model admission; later integration needs a fresh
+frozen scope and all live ownership/thermal gates.
+
 ## October22 — R217 numerical failure strongly closed
 
 Plan `ef8a59861436b926b4450b590e9cdb721acef820ad4c24fafda904341b250666`
