@@ -250,7 +250,10 @@ static void incremental_prefixes(void) {
       "} }</tool_call>\n<tool_call>{\"name\":\"run\",\"arguments\":{"
       "\"command\":\"second\",\"payload\":{}}}</tool_call>",
       "<tool_call>{\"arguments\":{\"command\":\"name after arguments\","
-      "\"payload\":{}},\"name\":\"run\"}</tool_call>"};
+      "\"payload\":{}},\"name\":\"run\"}</tool_call>",
+      "<tool_call><function=run><parameter=command>literal </tool_call> text</parameter>"
+      "<parameter=payload>{\"tag\":\"</tool_call>\",\"close\":\"</parameter>\"}</parameter>"
+      "</function></tool_call>"};
   for (size_t c = 0; c < sizeof(cases) / sizeof(*cases); ++c) {
     const char *text = cases[c];
     lie_output_turn previous = {0};

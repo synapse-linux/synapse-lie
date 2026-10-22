@@ -566,6 +566,42 @@ static bool json_prefix(const char *s, char name[129], const char **arguments,
   }
   return named;
 }
+/* Native parameter values may contain literal call closing tags. Follow the
+ * actual parameter boundaries, including quoted JSON, before treating a call
+ * as complete. A substring search would reject a valid streamed prefix. */
+static const char *native_call_end(const lie_output_policy *policy,
+                                   const char *payload) {
+  const char *cursor = payload;
+  char name[129];
+  if (!tag(&cursor, "<function=", name))
+    return strstr(payload, "</tool_call>");
+  const lie_chat_tool *fn = definition(policy, name);
+  if (!fn)
+    return strstr(payload, "</tool_call>");
+  oj_node *schema = oj_parse(fn->parameters_json, strlen(fn->parameters_json));
+  if (!schema)
+    return strstr(payload, "</tool_call>");
+  const oj_node *props = oj_field(schema, "properties");
+  const char *closed = NULL;
+  for (size_t count = 0; count <= LIE_CHAT_MAX_ARGUMENTS; ++count) {
+    spaces(&cursor);
+    if (take(&cursor, "</function>")) {
+      spaces(&cursor);
+      if (!strncmp(cursor, "</tool_call>", 12))
+        closed = cursor;
+      break;
+    }
+    if (!tag(&cursor, "<parameter=", name))
+      break;
+    const oj_node *field = oj_field(props, name);
+    const char *end = parameter_end(cursor, field && !oj_type_is(field, "string"));
+    if (!end)
+      break;
+    cursor = end + 12;
+  }
+  oj_free(schema);
+  return closed;
+}
 bool lie_output_preview_checked(const lie_output_policy *p, const char *text,
                                 size_t bytes, const char *identity,
                                 lie_output_turn *out, char error[256]) {
@@ -607,7 +643,7 @@ bool lie_output_preview_checked(const lie_output_policy *p, const char *text,
           closed = end;
       }
     } else
-      closed = strstr(payload, "</tool_call>");
+      closed = native_call_end(p, payload);
     if (closed) {
       lie_output_turn one = {0};
       char detail[256];
