@@ -22,7 +22,8 @@ observers narrow the next intervention without changing the numerical module.
 The [additional stability and measurement-boundary audit](#8-r212-stability-and-measurement-boundary-audit)
 rechecks all 512 retained jobs and 17 frozen artifacts. It quantifies repeated-
 walk variation, checkpoint costs and core timing enclosure without another GPU
-run. The R213 file/block instrument remains preparation, not qualified evidence.
+run. R213 now qualifies filemap/syscall capture on private CPU fixture files;
+original-model file/block attribution and observer overhead remain unqualified.
 
 ![Measured read concurrency and separate address-model analysis](ROW-READINESS-DEEP-AUDIT.svg)
 
@@ -543,15 +544,78 @@ evidence; they do not substitute for the large measured C1 costs. The lossless
 F32 exponent-packing proposal still needs a GPU consumer and a separate
 activation/accumulation contract. No new lossy conversion is selected.
 
-R213 preparation has only discovered read-only host capabilities and drafted
-an FD-owned tracepoint collector. It has **not** started a model, enabled a
-trace or supplied performance evidence. Its current draft still needs explicit
-throttle/error handling, strict record/schema validation, local fixture and
-overhead qualification. The available block issue/complete schemas contain no
+R213 now has a bounded, FD-owned tracepoint collector and an independent
+schema decoder. The private CPU fixture below qualifies filemap/syscall capture,
+not model attribution or overhead. No R213 model plan, admission or inference
+has started. The available block issue/complete schemas contain no
 unique request pointer, and block-device events do not themselves identify a
 model inode. A `(device,sector,length)` match can be ambiguous. Btrfs extent-
 map cache hits can also omit on-disk extent-detail events. Coverage gaps must
 remain unknown, never become zeros or claimed model I/O.
+
+## 11. Qualification found a false-zero trap in filesystem attribution
+
+The R213 collector is now compiled and tested locally, including ASan, UBSan
+and LeakSanitizer. Its independent binary/schema decoder rejects 28 malformed,
+lost, throttled, counter-mismatched or incomplete fixtures. The real capture
+uses Linux perf tracepoint FDs; it changes neither global tracefs configuration
+nor cache/sysctl settings. Root is dropped before capture. The live test creates
+two private 256 KiB files on `.157`; only those files receive `DONTNEED`.
+No original model bytes or GPU context are accessed.
+
+The initial live test rejected its executable-identity check: after dropping
+root, the helper's non-dumpable `/proc/PID/exe` was not readable as the ordinary
+user. A read-only `sudo readlink` for the exact owned PID/start fixes the check
+without weakening process protections. Both failures remain saved. The next
+attempt read the private files correctly but captured **zero events** and exited1.
+That is failed instrumentation, not zero filesystem cost.
+
+The cause is now observed and reproduced: the private file's `stat().st_dev`
+is52, while filemap records contain `s_dev=34`. `findmnt` reports the mount's
+device as0:34, with the same Btrfs UUID for `/` and `/home`; their `stat()`
+devices are36 and52 respectively. Upstream Btrfs exposes a root/subvolume
+anonymous device in [file attributes](https://raw.githubusercontent.com/torvalds/linux/master/fs/btrfs/inode.c),
+whereas [filemap tracepoints](https://raw.githubusercontent.com/torvalds/linux/master/include/trace/events/filemap.h)
+read the inode superblock device. These source definitions explain the observed
+identity distinction; they are not a claim that upstream master is this host's
+exact compiled kernel. Re-encoding device52 as major/minor still gives52 and
+does not repair this semantic mismatch.
+
+An inode-filtered diagnostic exposed device34. A separately frozen confirmation
+then bound the measured device, exact new target inode and fixture PID, with a
+target-FD `pread64` witness. Its full binary records pass independent decode:
+
+| Own read phase | `pread64` entries | Filemap get-pages events | Page-cache additions |
+|---|---:|---:|---:|
+| Unselected decoy file | 0 | 0 | 0 |
+| First target read | 1 | 3 | 64 |
+| Repeated target read | 1 | 3 | 0 |
+
+All64 page additions have order0 and exactly cover indices0–63. Every event
+belongs to the fixture thread and its declared read intervals; the decoy has
+no events. All72 records reconcile with perf's count; lost and throttle counts
+are zero and summed enabled/running times agree. Those summed times are across
+96 FDs, **not elapsed capture time**. Substituting the original stat device into
+the decoder's expected identity deliberately fails. This negative control
+protects against the exact false-zero interpretation encountered here.
+
+The five small fixture attempts retain25 hash-verified artifacts, actual exits
+and failures. The final fixed-filter fixture and its independent review exit0.
+Two external scans find all fixture PID/start identities and owned groups gone,
+KFD empty; the R212 release tail and original model metadata are unchanged.
+[Portable qualification record](../../../../../development/validation/qwen-tracepoint-private-qualification-2026-10-22.json),
+[collector](../../../../../../tools/qualification/tracepoint-capture.c),
+[decoder](../../../../../../tools/qualification/tracepoint-decode.py),
+[independent fixture review](../../../../../../tools/qualification/review-tracepoint-private-fixture.py).
+
+This closes the **instrument's private filemap/syscall fixture**, not R02.
+It measures neither original-model physical I/O bytes nor decompression time,
+and does not establish low observer overhead at millions of row reads. A
+subsequent model diagnostic must pin its actual superblock and subvolume,
+reader identities and clock intervals, prove coverage, retain any ambiguous
+asynchronous events, and measure observer cost separately. No global cache
+drop, model rewrite, benchmark-timer exclusion or numerical-policy change is
+justified by this result. P01/P05 numerical work remains independently open.
 
 The intended bounded diagnostic must therefore report file-specific evidence
 separately from device-wide context, reject lost/throttled/truncated traces,

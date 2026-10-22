@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — private filemap instrument qualified; model attribution remains open
+
+The bounded C17 perf-FD collector, schema decoder and independent private-file
+review now pass. Local normal and ASan/UBSan/LeakSanitizer self-tests exit0;
+28 decoder negative controls reject. Five tiny CPU fixture attempts retain
+25 hash-verified artifacts and their actual failures. The final exact-filter
+capture has72records: two owned target `pread64` calls, six get-pages events,
+and64order0 page additions only during the cold target read. The decoy and warm
+read have zero page additions; all events belong to the owned read intervals.
+Perf counts match records, no loss/throttle, enabled/running sums agree.
+
+The real false-zero filter was Btrfs identity: stat reports device52 for the
+home subvolume, but filemap emits superblock device34. Inode-only discovery,
+read-only mount metadata and a separately frozen device+inode+PID confirmation
+establish the distinction. Deliberately substituting52 in the independent
+review rejects. Initial post-setuid executable-inspection failures are retained;
+exact-child read-only sudo readlink fixes inspection without relaxing protection.
+
+Two external scans verify every fixture PID/start and owned group absent, KFD
+empty, original model metadata and R212 registry release unchanged. No model
+bytes, model inference, GPU work, global cache drop, remote build/install,
+service change or production-policy change occurred. This is instrument
+qualification only: original-model attribution, block/decompression costs and
+observer overhead remain unmeasured. All16proposal families remain open.
+[Evidence and limitations](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#11-qualification-found-a-false-zero-trap-in-filesystem-attribution).
+
 ## October 22 — retained 128K evidence audited for stability and timing boundaries
 
 CPU-only reanalysis rehashes 17 frozen R212 artifacts and checks all 512 native

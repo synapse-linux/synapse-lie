@@ -483,9 +483,18 @@ are unchanged.
       does not replace individual depth results. Core PP enclosure<=0.505ms
       excludes that boundary as the direct cause of second-scale stalls;
       checkpoint capture/restore and their possible memory interference remain
-      separate. R213 tracepoint collector is unqualified preparation only.
+      separate. The later R213 private-instrument qualification is listed below;
+      original-model file/block attribution remains unqualified.
       [Audit](validation/qwen-128k-stability-audit-2026-10-22.json).
       This closes analysis, not an optimization or any of the16open families.
+    - [x] R213 private filemap/syscall instrument: bounded C17 collector,
+      sanitizer self-tests,28negative decoder controls,72independently verified
+      live events on two private256KiBfiles. Corrected Btrfs stat-device versus
+      superblock-device filter; retained all3initial failures and25artifact hashes.
+      Exact target/decoy/cold/warm coverage and two external retirement scans pass.
+      No model/GPU work, production change or performance claim. This closes
+      the private fixture only, not original-model overhead/attribution or R02.
+      [Qualification](validation/qwen-tracepoint-private-qualification-2026-10-22.json).
     - [ ] Resolve the exposed dependency/initialization variance before model
       default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
       PLE-narrowing boundary. R208 measures C17 completion/read/cache counters

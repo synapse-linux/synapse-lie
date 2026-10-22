@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [file-read diagnostic instrument](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#11-qualification-found-a-false-zero-trap-in-filesystem-attribution)
+now passes a private CPU fixture and independent record review. It distinguishes
+Btrfs subvolume `stat` identity from the superblock device used by filemap
+events, avoiding a filter that silently observes nothing. Original-model I/O
+attribution and observer overhead remain open; production kernels and defaults
+are unchanged.
+
 An [independent 128K stability audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#8-r212-stability-and-measurement-boundary-audit)
 rechecks all 512 retained jobs and separates repeated-walk variation, checkpoint
 costs and core timing boundaries. It starts no new GPU work and changes no
