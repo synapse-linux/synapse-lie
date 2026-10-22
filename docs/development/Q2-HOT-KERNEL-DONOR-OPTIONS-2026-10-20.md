@@ -1225,3 +1225,19 @@ compatible optimizations. The original R201 reference is preserved. This closes
 one P05 slice, not the16family objective, and supplies the new control for the
 next R02/P01/P07work. No new precision conversion or fabricated bandwidth limit.
 [Normal admission and raw data](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-NORMAL.md).
+
+R225 prepares the next service-aware candidate inside the existing R02 scope.
+A whole-pool 32/64 credit limit reacts to a slow completed eight-read batch with
+eligible backlog; only the exact32768-row gather may expand, once per ticket.
+No context threshold is fitted to R216. Demand wins queued priority before
+credit checking, and cancellation returns only actually issued credits. Small
+nonmatching requests retain the32initial ceiling. Resident64thread stacks are
+additional resources, not hidden by the allocation budget. Clock failure alone
+cannot trigger expansion. Wall time includes read/decode/scheduling and is not
+an isolated device-service measurement or a justified optimal1ms threshold.
+22normal+22sanitized CPU checks pass; normal flag-zero code/relocations, ABI2,
+all numerical bodies/module and retained R223 products are unchanged. Private
+bench/server and separate readiness-observer clients are prepared. No GPU launch,
+performance admission or production default change yet. The next full128K
+comparison uses normal R223 as its immutable control. All16families remain open.
+[Preparation, failures and selected-stage attribution](validation/qwen-row-service-credits-preparation-2026-10-22.json).

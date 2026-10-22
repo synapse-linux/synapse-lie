@@ -1394,3 +1394,17 @@ to contain recurrent/KV tensors. Replay is chunked through the device owner,
 including normal asynchronous preparation and cancellation. Capture is before
 decode; no tensor-only rewind of Qwen hybrid state is assumed. See the
 [original DS4 bench contract](../development/DS4-BENCH-CACHE-PARITY-2026-10-20.md).
+
+## Private service-aware row requests (October 22)
+
+Qualification-only per-ticket expansion resets on slot/generation reuse. The
+reader chooses queued priority/generation before comparing its global issued
+batch count with the selected request's limit. Only an eligible slow completed
+batch with remaining unissued work may expand the exact work shape; a failed
+clock sample cannot trigger expansion. A completed batch returns one issued
+credit exactly once. Cancellation drops unissued rows without inventing credit
+returns and cannot publish completion until issued output writes retire.
+Already-issued reads are not preempted by demand. No API caller overlaps
+exclusive close; failed joins retain the owner for an explicit close retry.
+This private CPU-qualified state machine has no production-default or measured
+performance admission yet.

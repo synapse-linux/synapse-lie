@@ -4606,3 +4606,17 @@ checks are not device numerical or latency qualification. Normal parent machine
 code and complete ABI remain identical. No public layout/state/cache/metrics
 change or automatic promotion.
 [Build record](../development/validation/qwen-hc-down-retire-build-2026-10-21.json).
+
+## Private row-service credits qualification (October 22)
+
+`LIE_ROW_READER_ABI` remains2 with unchanged options/info/ticket/completion
+layouts. `row_service_credits.h` supplies only opt-in qualification declarations
+under `LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1`; normal builds omit the added
+implementation fields/code and expose no new product CLI or environment key.
+The copied generic policy owns bounded resident workers; global credits span
+all requests, including nonmatching/small requests. Maximum pool allocation is
+budgeted before creation; existing accounting excludes pthread stacks. Describe
+copies under the existing mutex. Exclusive checked close and partial-create
+retirement retain ownership on errors; no pointer into private state escapes.
+Normal flag-zero machine bodies/relocation records match the retained source.
+Actual-model qualification and any normal admission are separate gates.

@@ -677,6 +677,32 @@ if(BUILD_TESTING)
     endforeach()
   endforeach()
   add_executable(test-row-retirement tests/test_row_retirement.c)
+  add_executable(test-row-service-credits
+    tools/qualification/test-row-service-credits.c src/row_reader.c)
+  target_include_directories(test-row-service-credits PRIVATE include)
+  target_compile_definitions(test-row-service-credits PRIVATE
+    LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-service-credits PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-service-credits PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-service-credits PRIVATE
+    -Wl,--wrap=pthread_create,--wrap=pthread_join,--wrap=pread,--wrap=sysconf,--wrap=clock_gettime)
+  foreach(service_case disabled small normal priority global-cap other-shape
+      cancel close-held short error budget limits create-failure join-failure clock-failure ticket-reuse)
+    add_test(NAME core-row-service-credits-${service_case}
+      COMMAND test-row-service-credits ${service_case})
+    set_tests_properties(core-row-service-credits-${service_case} PROPERTIES TIMEOUT 30)
+  endforeach()
+  add_executable(test-row-service-credits-probe tools/qualification/test-row-service-credits-probe.c
+    tools/qualification/row-service-credits-probe.c src/row_reader.c)
+  target_include_directories(test-row-service-credits-probe PRIVATE include)
+  target_compile_definitions(test-row-service-credits-probe PRIVATE
+    LIE_ROW_SERVICE_CREDITS_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+  target_compile_options(test-row-service-credits-probe PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-service-credits-probe PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-service-credits-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=lie_row_reader_close)
+  add_test(NAME core-row-service-credits-probe COMMAND test-row-service-credits-probe)
+  set_tests_properties(core-row-service-credits-probe PROPERTIES TIMEOUT 30)
   target_link_libraries(test-row-retirement PRIVATE lie_row_reader)
   target_compile_options(test-row-retirement PRIVATE -UNDEBUG)
   target_link_options(test-row-retirement PRIVATE -Wl,--wrap=pthread_create,--wrap=pthread_join,--wrap=close,--wrap=pthread_cond_destroy,--wrap=pthread_mutex_destroy,--wrap=lie_row_reader_cancel,--wrap=lie_row_reader_wait)

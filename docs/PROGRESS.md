@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R225 private service-aware row delivery prepared
+
+The existing R02 PLE work now has a C17 service-triggered credit candidate.
+One resident 64-worker pool starts each request with 32 global issued-batch
+credits. Only the exact 32,768-row gather may expand once after an eight-read
+batch takes at least 1 ms and eligible work remains. Priority is selected
+before credit eligibility; lower-priority prefetch cannot bypass demand.
+Cancellation, reused ticket generations and exclusive checked retirement retain
+output borrows until all issued reads finish. This wall-time trigger includes
+read/decode and OS scheduling; it does not identify SSD time or an optimal
+threshold. No context cutoff, arithmetic, cache advice, future-token read or
+per-request worker/timer is added.
+
+22 focused checks pass normally and under ASan/UBSan, including global credit
+bounds, demand priority, cancellation/close while reads are held, short/EINTR/
+failed reads, clock failure, ticket reuse and creation/join failures. CPU peak
+85.5 C, GPUs masked. Normal flag-zero executable bodies/relocation entries are
+unchanged. Both normal ABI2 and selected R223 products remain unchanged.
+The private bench/server candidate replaces the C17 reader in both standalone
+and provider archives; all other members and the entire selected numerical HIP
+module are identical. Separate TG1 observer binaries associate actual readiness
+with policy counters without instrumenting throughput clients.
+
+GPU/model launch, performance and promotion remain pending. Compare against
+selected normal R223, not historical R201, through 128K with canonical
+PP2048/TG128 C1 ordinary AR. All 16 proposal families and the overall optimization
+objective remain open; MTP remains paused. Initial CPU/fixture/link failures are
+retained and corrected, not counted as model failures.
+[Preparation and stage attribution](development/validation/qwen-row-service-credits-preparation-2026-10-22.json).
+
 ## October 22 — R224 normal automatic prefill delivery admitted
 
 Normal R223 bench/server shares exactly the qualified numerical module, and
