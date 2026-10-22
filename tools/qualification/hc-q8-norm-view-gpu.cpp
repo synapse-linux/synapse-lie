@@ -1,0 +1,241 @@
+// SPDX-License-Identifier: MIT
+// Synthetic complete HC producer/down/mix; original storage and F32 order.
+#include "hc-q8-norm-view-probe.h"
+#include <hip/hip_runtime.h>
+#include <hip/hip_fp16.h>
+#include <zlib.h>
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <stdexcept>
+#include <vector>
+namespace {
+constexpr size_t G=16,H=2560,D=10240,K=320;
+using Bytes=std::vector<unsigned char>;
+constexpr std::array<unsigned,8> published={LIE_HQV_RES,LIE_HQV_NORM_HALF,
+    LIE_HQV_NEXT,LIE_HQV_LOW,LIE_HQV_LOW_HALF,LIE_HQV_MIX,LIE_HQV_MIX_HALF,LIE_HQV_Q8};
+void require(bool b,const char* text) { if(!b)throw std::runtime_error(text); }
+void hip(hipError_t e) { if(e!=hipSuccess)throw std::runtime_error(hipGetErrorString(e)); }
+size_t width(unsigned slot) {
+    if(slot==LIE_HQV_Q8)return 1;
+    if(slot==LIE_HQV_NORM_HALF||slot==LIE_HQV_LOW_HALF||slot==LIE_HQV_MIX_HALF||
+       slot==LIE_HQV_DOWN_W||slot==LIE_HQV_UP_W)return 2;
+    return 4;
+}
+std::array<size_t,LIE_HQV_COUNT> sizes(unsigned n) {
+    lie_qwen_q8_stage_plan q{};require(lie_qwen_q8_stage_plan_make(n,H,&q),"Q8 geometry");
+    return {n*D*4,n*H*4,n*12*4,D*4,4*D*4,n*D*4,n*D*2,n*4*4,n*12*4,
+        K*D*2,D*K*2,n*K*4,n*K*2,n*H*4,n*H*2,q.bytes};
+}
+uint32_t rng(uint32_t& x) { x^=x<<13;x^=x>>17;x^=x<<5;return x; }
+float random(uint32_t& x) {return float(int(rng(x)%65537)-32768)/65536.f;}
+struct Device {
+    hipStream_t stream{};hipEvent_t begin{},end{};hipGraph_t graph{};hipGraphExec_t replay{};
+    std::vector<void*> owned;
+    void* take(size_t bytes) { void* p=nullptr;hip(hipMalloc(&p,bytes));owned.push_back(p);return p; }
+    void put(void* p,const Bytes& b) {hip(hipMemcpyAsync(p,b.data(),b.size(),hipMemcpyHostToDevice,stream));}
+    Bytes get(void* p,size_t bytes) {
+        Bytes b(bytes);hip(hipMemcpyAsync(b.data(),p,bytes,hipMemcpyDeviceToHost,stream));
+        hip(hipStreamSynchronize(stream));return b;
+    }
+    void close() {
+        hip(hipStreamSynchronize(stream));
+        if(replay){hip(hipGraphExecDestroy(replay));replay=nullptr;}
+        if(graph){hip(hipGraphDestroy(graph));graph=nullptr;}
+        for(auto* p:owned)hip(hipFree(p));owned.clear();
+        hip(hipEventDestroy(begin));hip(hipEventDestroy(end));hip(hipStreamDestroy(stream));
+        begin=end=nullptr;stream=nullptr;
+    }
+    ~Device(){if(stream)hipStreamSynchronize(stream);if(replay)hipGraphExecDestroy(replay);
+        if(graph)hipGraphDestroy(graph);for(auto* p:owned)hipFree(p);
+        if(begin)hipEventDestroy(begin);if(end)hipEventDestroy(end);if(stream)hipStreamDestroy(stream);}
+};
+void write(gzFile f,const void* p,size_t bytes) {
+    const auto* in=static_cast<const unsigned char*>(p);
+    while(bytes){unsigned n=unsigned(std::min(size_t(16384),bytes));
+        require(gzwrite(f,in,n)==int(n),"Archive write");in+=n;bytes-=n;}
+}
+void pair(gzFile f,unsigned record,unsigned n,unsigned slot,const Bytes& a,const Bytes& b,size_t element) {
+    require(a==b,"Full published arrays differ");
+    require(a.size()>=2*G*element,"Guard geometry");
+    for(size_t i=0;i<G*element;++i)
+        require(a[i]==0xa5&&a[a.size()-1-i]==0xa5,"Output guard changed");
+    if(element==4)for(size_t i=G*4;i<a.size()-G*4;i+=4){float x;std::memcpy(&x,a.data()+i,4);require(std::isfinite(x),"Nonfinite F32 output");}
+    if(element==2)for(size_t i=G*2;i<a.size()-G*2;i+=2){uint16_t x;std::memcpy(&x,a.data()+i,2);require((x&0x7c00)!=0x7c00,"Nonfinite F16 output");}
+    const uint64_t header[]={record,n,slot,element,a.size()};write(f,header,sizeof(header));
+    for(size_t off=0;off<a.size();off+=16384){size_t n=std::min(size_t(16384),a.size()-off);write(f,a.data()+off,n);write(f,b.data()+off,n);}
+}
+float f32(const unsigned char* p) {float v;std::memcpy(&v,p,4);return v;}
+void store(Bytes& b,size_t at,float v){std::memcpy(b.data()+at,&v,4);}
+struct Fixture {
+    Device d;unsigned n;std::array<size_t,LIE_HQV_COUNT> length;
+    std::array<Bytes,LIE_HQV_COUNT> input;
+    std::array<std::array<void*,LIE_HQV_COUNT>,2> allocation{};
+    lie_hqv_binding binding[2]{};
+    Fixture(unsigned rows,unsigned pattern):n(rows),length(sizes(rows)) {
+        d.owned.reserve(2*LIE_HQV_COUNT);hip(hipStreamCreateWithFlags(&d.stream,hipStreamNonBlocking));
+        hip(hipEventCreate(&d.begin));hip(hipEventCreate(&d.end));
+        uint32_t seed=107u+pattern*313u+n;
+        for(unsigned s=0;s<LIE_HQV_COUNT;++s) {
+            size_t w=width(s);input[s]=Bytes(length[s]+2*G*w,0xa5);
+            if(s==LIE_HQV_RES||s==LIE_HQV_BLOCK||s==LIE_HQV_INJECT||s==LIE_HQV_GAMMA||s==LIE_HQV_NEXT_W)
+                for(size_t i=G*4;i<input[s].size()-G*4;i+=4){
+                    float v=random(seed);
+                    if(s==LIE_HQV_GAMMA)v=1+v*.25f;
+                    else if(s==LIE_HQV_NEXT_W)v*=.03125f;
+                    else if(s==LIE_HQV_INJECT||s==LIE_HQV_BLOCK)v*=.125f;
+                    if(pattern==1&&(s==LIE_HQV_RES||s==LIE_HQV_BLOCK))v=0;
+                    if(pattern==2&&(s==LIE_HQV_RES||s==LIE_HQV_BLOCK))v*=0x1p-40f;
+                    if(pattern==3&&s==LIE_HQV_GAMMA)v=random(seed)*8;
+                    store(input[s],i,v);
+                }
+            if(s==LIE_HQV_DOWN_W||s==LIE_HQV_UP_W)
+                for(size_t i=G*2;i<input[s].size()-G*2;i+=2){
+                    const uint16_t v=std::bit_cast<uint16_t>(__float2half_rn(random(seed)*.015625f));
+                    std::memcpy(input[s].data()+i,&v,2);
+                }
+        }
+        for(unsigned arm=0;arm<2;++arm) {
+            binding[arm].rows=n;
+            for(unsigned s=0;s<LIE_HQV_COUNT;++s) {
+                allocation[arm][s]=d.take(input[s].size());d.put(allocation[arm][s],input[s]);
+                binding[arm].span[s]={static_cast<unsigned char*>(allocation[arm][s])+G*width(s),length[s]};
+            }
+            // Match the actual model: injection is consumed then replaced by
+            // the next three partials. Keep allocation ownership independent.
+            allocation[arm][LIE_HQV_NEXT]=allocation[arm][LIE_HQV_INJECT];
+            binding[arm].span[LIE_HQV_NEXT]=binding[arm].span[LIE_HQV_INJECT];
+            require(lie_hqv_valid(&binding[arm]),"Valid in-place binding refused");
+        }
+        hip(hipStreamSynchronize(d.stream));
+    }
+    void reset(unsigned arm) {
+        d.put(allocation[arm][LIE_HQV_RES],input[LIE_HQV_RES]);
+        d.put(allocation[arm][LIE_HQV_INJECT],input[LIE_HQV_INJECT]);
+    }
+    void launch(unsigned arm) {require(lie_qualify_hc_q8_norm_view(&binding[arm],arm!=0,d.stream),"HC chain enqueue failed");}
+    std::vector<Bytes> compare(gzFile archive,unsigned record,bool retain) {
+        std::vector<Bytes> values;
+        for(unsigned slot:published) {
+            Bytes a=d.get(allocation[0][slot],input[slot].size()),b=d.get(allocation[1][slot],input[slot].size());
+            require(a==b,"Complete producer/down/mix output differs");
+            if(retain)pair(archive,record,n,slot,a,b,width(slot));values.push_back(std::move(a));
+        }
+        Bytes material=d.get(allocation[0][LIE_HQV_NORMAL],input[LIE_HQV_NORMAL].size());
+        Bytes unused=d.get(allocation[1][LIE_HQV_NORMAL],input[LIE_HQV_NORMAL].size());
+        require(unused==input[LIE_HQV_NORMAL],"Elided F32 output was written");
+        const Bytes residual=d.get(allocation[1][LIE_HQV_RES],input[LIE_HQV_RES].size());
+        const Bytes scales=d.get(allocation[1][LIE_HQV_SCALES],input[LIE_HQV_SCALES].size());
+        Bytes reconstructed(material.size(),0xa5);
+        for(size_t i=0;i<size_t(n)*D;++i) {
+            const size_t row=i/D,col=i%D,stream=col/H;
+            const float sc=f32(scales.data()+G*4+(row*4+stream)*4);
+            require(std::isfinite(sc)&&sc>0,"Invalid normalized view scale");
+            // Explicit F32 roundings; fixture is built without reassociation/FMA.
+            volatile float factor=sc*f32(input[LIE_HQV_GAMMA].data()+G*4+col*4);
+            volatile float value=f32(residual.data()+G*4+i*4)*factor;
+            store(reconstructed,G*4+i*4,value);
+        }
+        require(material==reconstructed,"Normalized F32 reconstruction differs");
+        if(retain) {
+            pair(archive,record,n,LIE_HQV_NORMAL,material,reconstructed,4);
+            // Retain the actual factors for independent saved-data F32 checks.
+            const uint64_t proof[]={record,input[LIE_HQV_GAMMA].size(),scales.size(),size_t(n)*D};
+            write(archive,proof,sizeof(proof));write(archive,input[LIE_HQV_GAMMA].data(),input[LIE_HQV_GAMMA].size());
+            write(archive,scales.data(),scales.size());
+        }
+        values.push_back(std::move(material));
+        for(unsigned arm=0;arm<2;++arm)for(unsigned s:{LIE_HQV_BLOCK,LIE_HQV_GAMMA,LIE_HQV_NEXT_W,LIE_HQV_DOWN_W,LIE_HQV_UP_W})
+            require(d.get(allocation[arm][s],input[s].size())==input[s],"Read-only operand changed");
+        return values;
+    }
+};
+}
+int main(int argc,char** argv) {
+    if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
+        std::puts("{\"operator\":\"hc-q8-norm-view\",\"target\":\"gfx1151\",\"model_inference\":false,\"candidate_elides_F32_materialization\":true,\"F16_down_input_retained\":true,\"inject_inplace\":true}");return 0;
+    }
+    if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
+    gzFile archive=nullptr;
+    try {
+        hipDeviceProp_t prop{};hip(hipGetDeviceProperties(&prop,0));
+        require(!std::strncmp(prop.gcnArchName,"gfx1151",7)&&prop.warpSize==32,"GPU target mismatch");
+        archive=gzopen(argv[2],"wb1x");require(archive,"Archive exists or unavailable");
+        const char magic[8]={'L','I','E','H','Q','V','0','1'};write(archive,magic,8);
+        unsigned record=0,graphs=0;
+        for(unsigned n:{96u,97u,127u,128u,257u,1024u,2047u,2048u,2049u}) {
+            Fixture f(n,0);
+            auto bad=f.binding[0];bad.span[LIE_HQV_NORMAL].data=nullptr;
+            require(!lie_qualify_hc_q8_norm_view(&bad,false,f.d.stream)&&!lie_qualify_hc_q8_norm_view(&bad,true,f.d.stream),"Malformed span enqueued");
+            for(unsigned arm=0;arm<2;++arm)f.launch(arm);
+            f.compare(archive,record,true);
+            std::printf("{\"record\":%u,\"rows\":%u,\"kind\":\"case\",\"full_array_pairs\":9,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true}\n",record++,n);std::fflush(stdout);
+            if(n==2048) {
+                std::vector<Bytes> reference;
+                for(unsigned trial=0;trial<8;++trial) {
+                    float elapsed[2]{};
+                    for(unsigned index=0;index<2;++index) {
+                        unsigned arm=(trial+index)&1;f.reset(arm);hip(hipEventRecord(f.d.begin,f.d.stream));
+                        for(unsigned rep=0;rep<4;++rep)f.launch(arm);
+                        hip(hipEventRecord(f.d.end,f.d.stream));hip(hipEventSynchronize(f.d.end));
+                        hip(hipEventElapsedTime(&elapsed[arm],f.d.begin,f.d.end));
+                    }
+                    const auto values=f.compare(archive,record,trial==0);
+                    if(trial==0){reference=values;
+                        std::printf("{\"record\":%u,\"rows\":2048,\"kind\":\"timing-reference\",\"full_array_pairs\":9,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true}\n",record++);
+                    } else require(values==reference,"Timed full arrays differ from retained reference");
+                    require(std::isfinite(elapsed[0])&&std::isfinite(elapsed[1])&&elapsed[0]>0&&elapsed[1]>0,"Invalid complete-chain time");
+                    std::printf("{\"timing_trial\":%u,\"warmup\":%s,\"first\":%u,\"calls\":4,\"parent_ms\":%.9g,\"candidate_ms\":%.9g,\"full_array_pairs\":9,\"matches_retained_reference\":true}\n",trial,trial<2?"true":"false",trial&1,double(elapsed[0]),double(elapsed[1]));std::fflush(stdout);
+                }
+            }
+            f.d.close();
+        }
+        for(unsigned pattern=1;pattern<=3;++pattern) {
+            Fixture f(128,pattern);hip(hipStreamBeginCapture(f.d.stream,hipStreamCaptureModeThreadLocal));
+            f.launch(0);f.launch(1);hip(hipStreamEndCapture(f.d.stream,&f.d.graph));
+            size_t nodes=0;hip(hipGraphGetNodes(f.d.graph,nullptr,&nodes));require(nodes==6,"Complete chain graph bindings");
+            std::vector<hipGraphNode_t> graph_nodes(nodes);hip(hipGraphGetNodes(f.d.graph,graph_nodes.data(),&nodes));
+            unsigned seen[2][3]{};
+            for(auto node:graph_nodes) {
+                hipGraphNodeType type;hip(hipGraphNodeGetType(node,&type));require(type==hipGraphNodeTypeKernel,"Unexpected graph node");
+                hipKernelNodeParams params{};hip(hipGraphKernelNodeGetParams(node,&params));
+                bool matched=false;
+                for(unsigned arm=0;arm<2&&!matched;++arm)for(unsigned stage=0;stage<3;++stage) {
+                    if(!seen[arm][stage]&&params.func==lie_qualify_hc_q8_norm_view_function(arm!=0,stage)) {
+                        require(params.blockDim.x==(stage==2?512u:256u)&&params.blockDim.y==1&&params.blockDim.z==1,
+                            "Graph kernel block differs");
+                        require(params.gridDim.x==(stage==0?128u:stage==1?5u:1u)&&
+                            params.gridDim.y==(stage==0?1u:stage==1?4u:40u)&&params.gridDim.z==1,
+                            "Graph kernel grid differs");
+                        ++seen[arm][stage];matched=true;break;
+                    }
+                }
+                require(matched,"Graph selected the wrong producer/down/mixer function");
+            }
+            for(const auto& arm:seen)for(auto count:arm)require(count==1,"Missing graph function");
+            hip(hipGraphInstantiate(&f.d.replay,f.d.graph,nullptr,nullptr,0));
+            Bytes last_mix;
+            for(unsigned replay=0;replay<(pattern==3?3u:1u);++replay) {
+                if(replay) {
+                    const float old=f32(f.input[LIE_HQV_RES].data()+G*4);
+                    store(f.input[LIE_HQV_RES],G*4,old+.125f);
+                }
+                f.reset(0);f.reset(1);
+                hip(hipGraphLaunch(f.d.replay,f.d.stream));
+                const auto values=f.compare(archive,record,true);
+                if(replay)require(values[5]!=last_mix,"Changed-input graph ignored its new input");
+                last_mix=values[5];
+                std::printf("{\"record\":%u,\"rows\":128,\"kind\":\"graph\",\"pattern\":%u,\"replay\":%u,\"nodes\":6,\"bound_functions\":5,\"full_array_pairs\":9,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true}\n",record++,pattern,replay);
+                ++graphs;
+            }
+            f.d.close();
+        }
+        require(gzclose(archive)==Z_OK,"Archive close");archive=nullptr;
+        std::printf("{\"complete\":true,\"records\":%u,\"graph_replays\":%u,\"array_pairs\":%u,\"timed_full_array_pairs\":72,\"retired\":true,\"archive_closed\":true,\"model_inference\":false}\n",record,graphs,record*9);return 0;
+    } catch(const std::exception& e) {
+        if(archive)gzclose(archive);std::fprintf(stderr,"HC Q8 norm-view qualification failed: %s\n",e.what());return 1;
+    }
+}

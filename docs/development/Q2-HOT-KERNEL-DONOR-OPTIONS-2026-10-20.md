@@ -1131,3 +1131,14 @@ this corpus is not justified. Reader-owned cost is +262,912 bytes, excluding
 thread stacks. This closes one comparison, not R02 or any of the 16 proposal
 families, and does not replace P01/P05/P07 numerical priorities.
 [Full results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PARALLELISM-128K.md).
+
+R217 advances existing P05 with an exact F32 normalized-view producer/consumer
+prototype. It keeps the existing F16 down input and native down/SiLU while
+removing only the intermediate F32 normalization store at the 48 Q8-publishing
+boundaries. The consumer reconstructs the original F32 multiply tree from
+residual, gamma and stored scales. All 44 native device functions/resources
+remain identical; three local CTests, sanitizer binding checks and 20 review
+negative controls pass. Synthetic GPU numerical and complete three-kernel
+timing gates are pending. No model selection, reduced precision, default
+promotion or family closure is implied. Tracing and stale-view lifetime
+fallbacks remain mandatory for any later actual-model integration.

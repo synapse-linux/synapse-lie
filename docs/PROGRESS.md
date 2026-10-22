@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R217 exact F32 normalized-view component prepared
+
+P05 now has a concrete complete-chain candidate at the 48 reached Q8-publishing
+HC boundaries. It retains the original F16 down input, down/SiLU operation,
+F32 residual and next injection. The producer omits only the normalized F32
+global store; the up/mix consumer reconstructs its original F32 multiply tree
+from the residual, original gamma and four stored stream scales. This changes
+neither weight precision nor the downstream F16/Q8 publications. Extra loads
+and arithmetic are charged with all three kernels, rather than timing the
+store removal alone.
+
+All 44 native device functions and resource metadata are byte-identical to
+the selected parent. The two new functions have no private spills. Three
+local CTest cases, C17 normal/ASan/UBSan bindings and 20 malformed-review
+controls pass. Graph tests require the five actual kernel identities and six
+nodes, including the shared down function. The fixture uses the actual exact
+input/next-injection alias; partial overlap is refused. Local CPU peaks at
+83.125 C with GPU visibility masked. Earlier local build failures are retained.
+
+GPU numerical/performance qualification is still pending. No model selector,
+production default or arithmetic tolerance changes. Integration would need a
+generation-bound shared C17 view ticket, the existing half-cache publication
+and a materialized fallback for tracing, steering or any mismatched consumer.
+MTP optimization remains paused; all 16 proposal families remain open.
+
 ## October 22 — R216 parallelism comparison closed through 128K
 
 R02 now has a concrete32/64-reader candidate using the existing C17 pool and
