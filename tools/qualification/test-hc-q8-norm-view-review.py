@@ -35,6 +35,21 @@ bad('short-normalized',lambda:m.norm_proof(res,norm[:-4],gamma,scales,1))
 wrong_streams=scales.copy()
 struct.pack_into('<4f',wrong_streams,m.G*4,4,2,3,1)
 bad('wrong-stream-mapping',lambda:m.norm_proof(res,norm,gamma,wrong_streams,1))
+# This concrete F32 triple separates the multiply trees; easy powers of two
+# would let a reassociated, numerically different implementation pass.
+r,g,s=0.6502882242202759,1.438017725944519,1.555604100227356
+assert m.f32(r*m.f32(s*g)) != m.f32(m.f32(r*s)*g)
+round_res,round_gamma,round_norm=res.copy(),gamma.copy(),norm.copy()
+round_scales=scales.copy()
+struct.pack_into('<f',round_scales,m.G*4,s)
+for i in range(m.H):
+    struct.pack_into('<f',round_res,(m.G+i)*4,r)
+    struct.pack_into('<f',round_gamma,(m.G+i)*4,g)
+    struct.pack_into('<f',round_norm,(m.G+i)*4,m.f32(r*m.f32(s*g)))
+assert m.norm_proof(round_res,round_norm,round_gamma,round_scales,1)>40
+struct.pack_into('<f',round_norm,m.G*4,m.f32(m.f32(r*s)*g))
+bad('reassociated-F32-multiply-tree',lambda:m.norm_proof(
+    round_res,round_norm,round_gamma,round_scales,1))
 z=bytes(norm[:16384]);m.check_chunk(z,z,0,count,4)
 wrong=bytearray(z);wrong[m.G*4]^=1
 bad('one-bit-output',lambda:m.check_chunk(z,wrong,0,count,4))

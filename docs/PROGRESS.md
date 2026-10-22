@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## October 22 — R217 exact F32 normalized-view component prepared
+## October 22 — R217 numerical failure closed; R218 rounding fix prepared
+
+R217 fails the first 96-row complete-chain comparison after exact residual,
+normalized F16, next-injection, down F32 and down F16 outputs. The first
+divergent role is the final F32 up/mix output. No performance result or model
+promotion follows. Fourteen hashes and independent retirement pass; strong
+`589ac588` / release `5394cb78`. No owned GPU work remains in that window.
+
+R218 tests explicit F32 round boundaries in the reconstructed consumer;
+fast-math reassociation is the hypothesis, pending the new GPU gate. The
+fixture now checks reconstructed normalized values before downstream outputs
+and preserves the first unequal full arrays with role/offset/word diagnostics.
+A concrete F32 triple distinguishes the two multiply trees; 21 malformed-review
+controls and three local normal/sanitized CTests pass. All 44 native device
+functions/resources remain identical; the new consumer uses 256 VGPR and zero
+private bytes. Local guarded CPU peak is 85.875 C. No reduced precision,
+relaxed tolerance, production selector or model inference is introduced.
+
+## October 22 — exact F32 normalized-view component preparation
 
 P05 now has a concrete complete-chain candidate at the 48 reached Q8-publishing
 HC boundaries. It retains the original F16 down input, down/SiLU operation,

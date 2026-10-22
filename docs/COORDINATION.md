@@ -1,5 +1,19 @@
 # DS4 / synapse-lie coordination
 
+## October22 — R217 numerical failure strongly closed
+
+Plan `ef8a59861436b926b4450b590e9cdb721acef820ad4c24fafda904341b250666`
+admits one synthetic HC complete-chain fixture after the verified R216 release.
+The fixture exits 1 on its first output mismatch; no performance completes.
+Automatic owned-group retirement and independent external scans pass; all 14
+collected artifacts verify. Strong closure
+`589ac5889adb433f6cff641f9bf5387be95d133140f007e0277ff2caa0d39eb6`;
+release `5394cb78520bc626d9d1d8651014942635a3622e072389f39f880ba4638b0774`.
+No GPU job, waiter, reservation or future grant remains. No model inference,
+model change, remote build, tuning or foreign cleanup occurred. Standing
+original-FD/GLM-off waivers apply without a held/released-lock claim. A retry
+requires its own frozen scope and fresh boot/KFD/registry/model/thermal gates.
+
 ## October22 — R216 comparison independently closed and released
 
 Plan`80507f1258eecc62aacb63990e3b0f0b573cc8e4bc46a3965f90cc70cbdd564e`

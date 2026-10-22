@@ -62,10 +62,16 @@ __device__ __forceinline__ float4 NormViewLoad4(const float* r,const float* g,fl
   const float4 value=Load4(r),gamma=Load4(g);
   // Match the selected producer's actual F32 multiply tree; no contraction
   // into the following FMA/half conversion and no precision conversion.
-  return float4{__fmul_rn(value.x,__fmul_rn(scale,gamma.x)),
-    __fmul_rn(value.y,__fmul_rn(scale,gamma.y)),
-    __fmul_rn(value.z,__fmul_rn(scale,gamma.z)),
-    __fmul_rn(value.w,__fmul_rn(scale,gamma.w))};
+  float4 factor{__fmul_rn(scale,gamma.x),__fmul_rn(scale,gamma.y),
+    __fmul_rn(scale,gamma.z),__fmul_rn(scale,gamma.w)};
+  // HIP's multiply intrinsic alone does not prevent an enclosing fast-math
+  // consumer from reassociating this tree. Keep both original F32 roundings
+  // before the mixer FMA, just as the materialized producer anchors its row.
+  asm("" : "+v"(factor.x), "+v"(factor.y), "+v"(factor.z), "+v"(factor.w));
+  float4 n{__fmul_rn(value.x,factor.x),__fmul_rn(value.y,factor.y),
+    __fmul_rn(value.z,factor.z),__fmul_rn(value.w,factor.w)};
+  asm("" : "+v"(n.x), "+v"(n.y), "+v"(n.z), "+v"(n.w));
+  return n;
 }
 template<int BM=256,int BN=128,int BK=1,int WM=4,int WN=2,int kRowGroup=8,
     bool kHcMix=true,bool kSsmConv=false,bool kAttention=false,

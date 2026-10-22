@@ -119,11 +119,6 @@ struct Fixture {
     void launch(unsigned arm) {require(lie_qualify_hc_q8_norm_view(&binding[arm],arm!=0,d.stream),"HC chain enqueue failed");}
     std::vector<Bytes> compare(gzFile archive,unsigned record,bool retain) {
         std::vector<Bytes> values;
-        for(unsigned slot:published) {
-            Bytes a=d.get(allocation[0][slot],input[slot].size()),b=d.get(allocation[1][slot],input[slot].size());
-            require(a==b,"Complete producer/down/mix output differs");
-            if(retain)pair(archive,record,n,slot,a,b,width(slot));values.push_back(std::move(a));
-        }
         Bytes material=d.get(allocation[0][LIE_HQV_NORMAL],input[LIE_HQV_NORMAL].size());
         Bytes unused=d.get(allocation[1][LIE_HQV_NORMAL],input[LIE_HQV_NORMAL].size());
         require(unused==input[LIE_HQV_NORMAL],"Elided F32 output was written");
@@ -140,6 +135,26 @@ struct Fixture {
             store(reconstructed,G*4+i*4,value);
         }
         require(material==reconstructed,"Normalized F32 reconstruction differs");
+        for(unsigned slot:published) {
+            Bytes a=d.get(allocation[0][slot],input[slot].size()),b=d.get(allocation[1][slot],input[slot].size());
+            if(a!=b) {
+                // Preserve unequal full arrays before failing; the independent
+                // checker must still reject them. No tolerance or skipped role.
+                const uint64_t header[]={record,n,slot,width(slot),a.size()};
+                write(archive,header,sizeof(header));
+                for(size_t off=0;off<a.size();off+=16384) {
+                    const size_t z=std::min(size_t(16384),a.size()-off);
+                    write(archive,a.data()+off,z);write(archive,b.data()+off,z);
+                }
+                const size_t at=std::mismatch(a.begin(),a.end(),b.begin()).first-a.begin();
+                unsigned pa=0,pb=0;const size_t base=at-at%width(slot);
+                std::memcpy(&pa,a.data()+base,width(slot));std::memcpy(&pb,b.data()+base,width(slot));
+                std::fprintf(stderr,"Full output differs: record=%u rows=%u slot=%u byte=%zu parent=0x%08x candidate=0x%08x\n",
+                    record,n,slot,at,pa,pb);
+                throw std::runtime_error("Complete producer/down/mix output differs");
+            }
+            if(retain)pair(archive,record,n,slot,a,b,width(slot));values.push_back(std::move(a));
+        }
         if(retain) {
             pair(archive,record,n,LIE_HQV_NORMAL,material,reconstructed,4);
             // Retain the actual factors for independent saved-data F32 checks.

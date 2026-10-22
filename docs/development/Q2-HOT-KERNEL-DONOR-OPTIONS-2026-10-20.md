@@ -1141,4 +1141,9 @@ remain identical; three local CTests, sanitizer binding checks and 20 review
 negative controls pass. Synthetic GPU numerical and complete three-kernel
 timing gates are pending. No model selection, reduced precision, default
 promotion or family closure is implied. Tracing and stale-view lifetime
-fallbacks remain mandatory for any later actual-model integration.
+fallbacks remain mandatory for any later actual-model integration. R217 then
+fails at the first up/mix output despite exact producer/down publications;
+its failed numerical gate and independent release remain retained. R218 tests
+explicit reconstructed F32 round boundaries under fast-math, with a concrete
+reassociation-discriminating CPU fixture and improved unequal-array retention.
+No timing or model promotion is inferred from that local correction.
