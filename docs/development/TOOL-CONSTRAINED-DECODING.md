@@ -5,7 +5,7 @@ Status: implementation/qualification on feature/tool-constrained-decoding;
 no develop merge or production activation yet. User requests merge after
 correction, followed by a commit-specific handoff to the Strix Halo owner.
 
-The shared tool-format policy constrains every nonempty tool list. Non-strict
+On bound providers, the shared tool-format policy constrains every nonempty tool list. Non-strict
 functions enforce call names, framing and valid JSON objects; argument-schema
 validation remains with the client. strict:true retains full schema enforcement.
 The isolated parser/event/header/test fixes from dd9e37d6f and35fb558df are
@@ -32,14 +32,21 @@ requests retain original argmax. Pending masks retire before completion/allocato
 The HIP adapter already binds grammar-aware sampling. The shared selection fix
 also enables syntax constraints on its optional non-strict tools. Its actual GPU
 qualification belongs to the Strix Halo owner; CPU/CUDA results do not prove it.
+An additive provider capability preserves optional non-strict behavior on
+unbound providers such as GLM; strict/required/structured requests still refuse
+when unsupported. The shared core does not silently relax explicit constraints.
 
-Six focused ASan/UBSan CTests pass: generation grammar, tool-format selection,
+Nine focused ASan/UBSan CTests pass: generation grammar, tool-format selection,
 composition, renderer, semantic events and actual executor control with simulated
 completions/IDs. They cover malformed array values, reasoning, independent state,
 forced-token rejection, stop policy, mixed requests and lifetime. The scripted
 fake backend deliberately emits raw faulty streams to test the parser independently
 of sampling. Inert HOST syntax checks are not actual CUDA SDK or GPU evidence.
 Initial build/test failures are retained in evidence/tool-grammar-20261022-r1/.
+The additional sampling-owner and two HTTP contracts also pass. All changed
+production C17 units and both CUDA masking units compile with the real CUDA SDK.
+The GPU fixture's initial warning-as-error initialization failure is retained;
+it occurred before any GPU command.
 
 Remaining: actual SDK build; discriminating full/partial GPU mask and sampling
 checks including pending-transfer abort; original-model optional/required/strict

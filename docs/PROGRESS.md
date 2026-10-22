@@ -6,8 +6,10 @@ Feature branch feature/tool-constrained-decoding starts from develop@b8af328a0.
 Optional non-strict tools now request syntax constraints; strict schema policy
 is separate. Native C17 schema/composition/vocabulary/request-state binding is
 connected to CUDA BF16 masking before GPU sampling, including mixed cohorts and
-forced-token refusal. Six focused ASan/UBSan CTests pass. Actual CUDA SDK, GPU
-and original-model/HTTP tests remain; no production activation or merge yet.
+forced-token refusal. Nine focused ASan/UBSan CTests pass, including HTTP and
+the opt-in capability preserving legacy optional tools on unbound providers.
+Production units compile with the actual CUDA SDK. GPU and original-model/HTTP
+qualification remain; no production activation or merge yet.
 [Implementation and remaining gates](development/TOOL-CONSTRAINED-DECODING.md).
 
 

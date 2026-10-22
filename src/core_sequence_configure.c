@@ -5,6 +5,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+/* Existing providers remain linkable without claiming a new sampler binding.
+ * CUDA/HIP supply strong model-facing implementations when bound. */
+__attribute__((weak)) uint32_t lie_model_tool_syntax_supported(lie_model *m) {
+  (void)m; return 0;
+}
 
 /* Identity is computed before selecting a resident slot. */
 lie_status lie_core_prepare_scope(lie_job *j, lie_vision_prompt *vision,
@@ -75,8 +80,12 @@ lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
       constraints.tool_count = tool_count;
     }
     if (rc == LIE_OK &&
-        (r->format != LIE_FORMAT_TEXT || plan.constrained))
-      rc = lie_sequence_constrain(sequence, &constraints, error);
+        (r->format != LIE_FORMAT_TEXT || plan.constrained)) {
+      const bool syntax_only = r->format == LIE_FORMAT_TEXT &&
+          !constraints.required && !plan.strict[0] && !plan.strict[1];
+      if (!syntax_only || lie_model_tool_syntax_supported(w->model))
+        rc = lie_sequence_constrain(sequence, &constraints, error);
+    }
   }
   if (rc == LIE_OK && r->generation.logprobs) {
     j->reporting_logits =

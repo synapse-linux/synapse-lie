@@ -358,6 +358,13 @@ static void nonstrict_client_validation(lie_core *c) {
     release(j,e);
   }
   lie_job_release(j);state(c,LIE_READY);
+  /* A provider without this additive binding keeps legacy optional serving.
+   * The policy must not break an unrelated backend by forcing an unbound API. */
+  fake_tool_syntax_enable(false);
+  fake_constraints before=fake_constraints_snapshot();
+  consume(submit(c,"TOOL",true,512,LIE_TOOLS_AUTO),LIE_TURN_TOOL_CALLS,1,false);
+  fake_constraints after=fake_constraints_snapshot();assert(after.calls==before.calls);
+  fake_tool_syntax_enable(true);
 }
 static void semantic_error_code(lie_core *c) {
   lie_job *j = submit(c, "TOOL-JSON-BAD", true, 512, LIE_TOOLS_AUTO);

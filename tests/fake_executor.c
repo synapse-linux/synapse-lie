@@ -55,6 +55,9 @@ lie_generation_options fake_generation_snapshot(void) {
   pthread_mutex_lock(&gate);lie_generation_options o=last_generation;pthread_mutex_unlock(&gate);return o;
 }
 static fake_constraints last_constraints;
+static atomic_bool tool_syntax_enabled=true;
+void fake_tool_syntax_enable(bool enabled) {atomic_store(&tool_syntax_enabled,enabled);}
+uint32_t lie_model_tool_syntax_supported(lie_model *m) {return m&&atomic_load(&tool_syntax_enabled);}
 fake_constraints fake_constraints_snapshot(void) {
   pthread_mutex_lock(&gate);fake_constraints o=last_constraints;pthread_mutex_unlock(&gate);return o;
 }

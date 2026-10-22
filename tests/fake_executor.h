@@ -12,6 +12,7 @@ void fake_barrier_wait(void);
 void fake_barrier_release(void);
 /* Reset only with no fixture worker running. */
 void fake_calls_reset(void);
+void fake_tool_syntax_enable(bool);
 /* Set with no fixture owner running; disable artificial decode latency for
  * large token-budget accounting checks. The normal fixture default is 1 ms. */
 void fake_decode_delay_ns(unsigned);

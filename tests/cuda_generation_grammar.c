@@ -72,8 +72,12 @@ int main(void) {
         lie_cuda_grammar_mask_status status;OK(lie_cuda_grammar_mask_snapshot(mask,&status,&e));
         assert(status.calls==1&&status.completed_masks==1&&status.skipped==!constrained);
         assert((status.kernel_submissions>0)==(constrained>0));
-        printf("{\"case\":%u,\"constrained_rows\":%u,\"full_BF16_values\":387,\"exact\":true,\"GPU_picks\":[%d,%d,%d],\"mask_kernels\":%llu}\n",
+        printf("{\"case\":%u,\"constrained_rows\":%u,\"full_BF16_values\":387,\"exact\":true,\"GPU_picks\":[%d,%d,%d],\"mask_kernels\":%llu,\"BF16_bits\":[",
             variant,constrained,picked[0],picked[1],picked[2],(unsigned long long)status.kernel_submissions);
+        /* Retain every GPU output for an independent CPU oracle, including
+         * unchanged rows and padding-vocabulary boundary columns. */
+        for(unsigned i=0;i<ROWS*VOCAB;++i)printf("%s%u",i?",":"",(unsigned)actual[i]);
+        puts("]}");
         OK(lie_cuda_grammar_mask_close(&mask,&e));
     }
     /* Abort a pending upload on its own queue without a sampling handoff. */

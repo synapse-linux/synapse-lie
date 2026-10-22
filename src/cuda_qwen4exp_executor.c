@@ -116,6 +116,7 @@ static lie_status drive(lie_sequence *q,lie_error *e) {
 const char *lie_backend_name(void){return "qwen4exp-cuda";}
 const char *lie_backend_ownership(void){return "lie-owned-c17-cuda";}
 const char *lie_backend_dense_sampling(void){return "lie-cuda-bf16";}
+uint32_t lie_model_tool_syntax_supported(lie_model *m){return m!=NULL;}
 const char *lie_backend_source_pin(void){return "ds4:31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e";}
 lie_status lie_backend_open_batch(const char *path,const lie_model_options *o,uint32_t width,lie_model **out,lie_error *e) {
     if(!path||!o||!out||*out||o->abi_version!=LIE_EXECUTOR_ABI||o->struct_bytes!=sizeof(*o))
