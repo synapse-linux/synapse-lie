@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October23 — SSM token reuse GPU-qualified, slower; native retained
+
+R246 closes the committed R245 P01 candidate with11exact cases,22complete
+projection/convolution pairs,44FP64witnesses,22one-bit controls,19binding
+refusals and three changed-input graph continuations. All48timed call outputs
+are checked. Actual four-node graph geometry and all24bound provider bodies
+verify; all23normal bodies/11host entries remain unchanged.
+
+Complete projection-plus-boundary latency rises4.809343to5.289488ms(+9.9836%),
+0/6favorable pairs. Two declared warmups and all slow observations remain.
+The candidate halves logical weight-load payload but increases LDS48to64KiB
+and uses16waves. No counter assigns causality to residency, LDS or compiler
+schedule, and no physical-bandwidth ceiling is inferred. It stays private;
+normalR223 and all compatible admitted paths remain selected.
+
+Workload/review/launcher/external verifier exit0,21artifact hashes verify and
+independent GPU-masked CPU replay checks all2.400GBper arm exactly. The1.463GB
+raw gzip remains retained remotely. Strong32a146c7/releasea0f84292 at23:34:52UTC;
+two external scans verify owned PID/start/groups absent, KFD empty, original
+model/boot and exact registry receipts unchanged. CPU79.375C/GPU50C, original-
+five-FD/GLM-off waivers without lock claims, no ports/BPF/foreign cleanup or
+future grant. No owned GPU job remains. Broader P01 delivery/fragment work,
+R02 useful phase/layout policy and P07 long contexts remain open; all16families
+and2300PP/37AR targets remain, MTPpaused.
+[Full result, source/ISA costs and preserved failures](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TOKEN-REUSE.md).
+
 ## October23 — Dominant SSM token-reuse candidate implemented; GPU gate next
 
 R245 implements a distinct P01 output-token reuse axis over the selected

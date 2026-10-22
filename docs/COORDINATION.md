@@ -10711,3 +10711,37 @@ scope. Original-five-FD/GLM-off waivers entail no lock ownership/release claim.
 No owned workload, waiter, reservation or future grant remains. No next GPU
 window is frozen or admitted. NormalR223 remains selected; the private
 capacity variant is not globally promoted after the mixed PP/AR comparison.
+
+
+## October23 — R246 SSM token-tile synthetic qualification
+
+Frozen label`lie-q2-ssm-token-reuse-20261023-r246`, plan SHA256`0ad869757fb1b5be9decec2511025409935f02ed5bea29ab70829a4f0fa92741`,
+source commit8ffbf757d. The current R244 strong/release and exact registry/boot,
+original model metadata and emptyKFD pass the read-only freeze check. Fresh live
+checks repeat before stage. Standing original-five-FD/GLM-off waivers apply:
+leases=[],owner-waived-five-fds, no held/released-lock claim or future grant.
+
+One bounded2400swindow, one synthetic command<=900s, CPU100C, original-Q8/F16
+SSM16384x2560 at1024..2049rows. Full arrays/FP64/graph/tail/refusal gates precede
+complete projection-plus-boundary timing, all slow samples retained. No model
+inference/hash/conversion/change, remote build/install/tuning/global eviction,
+service/port/BPF use or foreign cleanup. NormalR223 stays selected. Source and
+actual fixture binding, zero-scratch ISA resources, normal/sanitizer CPU checks
+and actual runner/stage/preflight negative controls pass. Owned collection,
+independent review, strong closure/release and external retirement are required.
+This freeze is not an admission or a measured performance result.
+
+R246 FINE: workload, frozen review and actual launcher exit0; all21hashes
+verify, including remotely retained full arrays, and independent GPU-masked
+CPU replay is identical. Strong closure SHA256
+`32a146c783fa97cde21fdbbf43168f12621d85c4b4db4b6c718645df22b1bec7`;
+release SHA256
+`a0f8429237543ef1f0c5cd8a5b207c8c48206abb34d83408cdd4dc099e6884f2`
+at2026-10-22T23:34:52.408649+00:00. Two independent external scans verify the
+two owned PID/start/groups absent, KFD empty, original model metadata and boot
+unchanged, exact plan/strong/release and registry receipts matching. CPU/GPU
+peaks79.375/50Cstay below100C. Ports and BPF are outside scope. Standing
+original-five-FD/GLM-off waivers entail no lock ownership/release claim.
+No owned GPU job, waiter, reservation or future grant remains. No following
+window is frozen or admitted. The private exact variant loses complete timing
+9.9836%and is not promoted; normalR223 stays selected.

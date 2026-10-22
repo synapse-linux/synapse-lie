@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-[SSM token-tile reuse](SSM-TOKEN-REUSE.md): private implementation and CPU/static
-qualification pass. The BN256/BK2variant halves logical weight-load payload,
-retains original output arithmetic and has no spills. GPU numerical/timing
-and model admission remain unverified; normalR223 stays selected.
+[SSM token-tile reuse](SSM-TOKEN-REUSE.md): full GPU arrays/FP64/graphs and
+independent CPU replay pass,21hashes and external closure verify. The zero-
+scratch BN256/BK2variant halves logical weight-load payload but increases the
+complete operator4.809to5.289ms(+9.984%),0/6favorable pairs. It stays private;
+normalR223 remains selected. Logical load savings are not a speed prediction.
 
 [Bounded lossless row-history capacity](ROW-HISTORY-CAPACITY.md) and its
 [completed original-model128K comparison](ROW-HISTORY-MODEL128K.md): CPU checks,

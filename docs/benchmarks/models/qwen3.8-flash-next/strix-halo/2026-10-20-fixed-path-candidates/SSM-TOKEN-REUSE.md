@@ -1,9 +1,42 @@
 <!-- SPDX-License-Identifier: MIT -->
-# SSM original-Q8 token-tile reuse — R245 preparation
+# SSM original-Q8 token-tile reuse — R245/R246
 
-The private candidate is implemented and CPU/static qualification passes.
-GPU numerical correctness, complete-operator timing and model admission remain
-unverified. Normal R223, ordinary AR and MTP dispatch remain unchanged.
+The candidate is numerically exact but increases complete projection plus
+convolution latency9.9836%, with0of6favorable pairs. It stays private and
+unselected. Normal R223, ordinary AR and MTP dispatch remain unchanged.
+
+|Complete synthetic operator|Mean ms/call|
+|---|---:|
+|Native BM256/BN128/BK2|4.809343011|
+|Token-reuse BM256/BN256/BK2|5.289488422|
+
+These are matched fixed-operand GPU times, not model PP/TG. Halving logical
+weight-load payload did not improve this implementation; the result does not
+establish a physical bandwidth ceiling or reject all weight reuse.
+
+## All timing pairs
+
+Each event includes three distinct44.56MBweight banks and separate output
+destinations, in the same captured-graph route. Full outputs from all48timed
+calls match the retained references before reuse. Checks and archiving are
+outside both timing arms. No sample is excluded.
+
+|Round|First arm|Warmup|Native3calls ms|Candidate3calls ms|
+|---:|---|---|---:|---:|
+|0|native|yes|14.3023520|15.7879620|
+|1|candidate|yes|14.6016665|15.8210011|
+|2|native|no|14.1395950|15.9983969|
+|3|candidate|no|14.6143045|15.5075674|
+|4|native|no|14.1915140|16.0718765|
+|5|candidate|no|14.5378265|15.6829243|
+|6|native|no|14.2169542|16.2902622|
+|7|candidate|no|14.8679800|15.6597643|
+
+Two declared warmup pairs are separate from six measured pairs. Per-call
+latency uses their18calls per arm. Whole fixture process time9.556s includes
+allocation, initialization, output transfer/checking and archiving; it is not
+GPU operator latency. No cause-specific counter or phase-resolved clock
+measurement assigns the loss to LDS, residency or compiler scheduling.
 
 ## Measured target and one hypothesis
 
@@ -53,8 +86,10 @@ plan dependency is also retained. Neither failure is hidden as a passing run.
 All23normal device bodies and11normal host entries match the selected archive
 byte for byte. The actual qualifier binds all24provider bodies, including the
 new candidate. It uses the same full-array/FP64/graph harness, with a new exact
-grid check: native16x64/256threads, candidate8x64/512threads at2048rows. A
-planned selection is not a verified device launch.
+grid check: native16x64/256threads, candidate8x64/512threads at2048rows.
+R246 verifies the actual four-node captured graph, two distinct projection
+functions and three changed-input continuations. No normal model selector or
+model launch is claimed.
 
 - Private C17 binding: `lie_qualify_ssm_token_reuse_binding_plan`.
 - HIP enqueue entry: `lie_qualify_ssm_token_reuse`.
@@ -66,7 +101,7 @@ The source derives from the existing MIT numerical port, independently pinned
 Gufo revision`f783fedb9bea2ec7de941f6da4e02f4a4596b29e`. SPDX and original
 notices remain; no additional donor code is imported.
 
-## Executed prerequisite checks and next gate
+## Executed numerical qualification and closure
 
 Three focused CTests pass, covering native reviewer compatibility, five
 dispatch/array/FP64 checker groups, stage-reader regression, complete token/
@@ -74,14 +109,34 @@ feature transpose ownership, tails and unchanged-output launch refusal. The
 binding check also passes ASan/UBSan/LeakSanitizer outside sandbox ptrace.
 Local GPU visibility is masked; peak CPU temperature is94.25C.
 
-The private descriptor accepts1024..8192rows, but no GPU envelope is yet
-qualified. The next bounded window must check complete projection/convolution
-arrays at1024/1025/1055/1056/2047/2048/2049rows, independent FP64 witnesses,
-poisoned unwritten regions, guards, changed-input graph replay and invalid
-bindings before any timing claim. Timing includes projection plus boundary,
-three distinct weight banks, all slow samples and complete timed output checks.
-Only a useful qualified result proceeds to shared model selection and the
-historical PP2048/TG128 corpus walk. All16families/2300PP/37AR remain open;
+R246 passes11cases and22complete projection/convolution array pairs,
+44independent FP64 witnesses,22one-bit corruption controls,19invalid bindings
+and three changed-input graph continuations. Required finite writes, poisoned
+unwritten interiors, guards, tail/history/Z stores and unchanged inputs pass.
+The private descriptor accepts1024..8192rows; the executed GPU envelope is
+1024/1025/1055/1056/2047/2048/2049only, not every descriptor value.
+
+All21artifact hashes verify:20local metadata/executable artifacts and the
+1,462,789,143-byte raw gzip retained remotely. Independent GPU-masked CPU
+replay rechecks all2,400,316,160compared bytes per arm and exactly matches the
+frozen reviewer. The raw arrays are not claimed collected locally. Workload,
+review, launcher and external verifier exit0. GPU-window CPU/GPU peaks are
+79.375/50C, below100C. The replay has a separate bounded CPU/thermal guard.
+
+Plan`0ad869757fb1b5be9decec2511025409935f02ed5bea29ab70829a4f0fa92741`;
+strong`32a146c783fa97cde21fdbbf43168f12621d85c4b4db4b6c718645df22b1bec7`;
+release`a0f8429237543ef1f0c5cd8a5b207c8c48206abb34d83408cdd4dc099e6884f2`.
+Two external scans find owned PID/start/groups absent, KFD empty, original
+model/boot unchanged and exact registry receipts matching. Ports are outside
+scope. Standing original-five-FD/GLM-off waivers apply without a held/released-
+lock claim. No inference/modelhash/modelchange, remote build/install/tuning,
+foreign cleanup or future grant occurs. No owned GPU workload remains.
+
+The candidate's normal admission is resolved negatively; no losing path is
+wired into the shared model. Broader P01 operand/fragment specialization and
+all16families/2300PP/37AR objectives remain open. The next useful design must
+address delivery/resource costs rather than infer speed from wider tiles.
 MTP optimization stays paused.
 
 [Portable CPU/static qualification](../../../../../development/validation/qwen-ssm-token-reuse-cpu-2026-10-23.json).
+[Full GPU result, all samples, artifact hashes and scope](../../../../../development/validation/qwen-ssm-token-reuse-2026-10-23.json).

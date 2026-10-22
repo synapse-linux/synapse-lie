@@ -21,6 +21,11 @@ These full-128K process/page histories differ from the short-walk scope above.
 
 The private [HC-down tile](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BALANCED-TILE.md) and [stage-width](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-STAGE128.md) experiments pass exact GPU numerical checks but increase complete-operator latency by 9.576% and 22.279%. Both remain disabled; the selected normal product above is unchanged.
 
+The private [SSM token-reuse variant](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TOKEN-REUSE.md)
+also passes full GPU numerical checks and independent replay but raises
+complete-operator latency9.984%, despite halving logical weight-load payload.
+It remains unselected; no model-throughput gain is claimed.
+
 The private [query-pair indexer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR.md)
 passes exact full score/mask and graph checks with independent saved-array
 replay. Complete score+mark latency improves33.571%at8K and12.449%at32K,
