@@ -10662,3 +10662,37 @@ below the new100Cguard. No owned job, waiter, reservation or future grant
 remains. Original-five-FD/GLM-off waivers entail no lock ownership claim.
 NormalR223 remains selected; kernel timing is positive but model/AR admission
 is unresolved. No following GPU window is frozen or admitted.
+
+
+## October22 — R244 bounded lossless row-history comparison
+
+Frozen label`lie-q2-row-history-model128k-20261022-r244`, plan`d84d7fb2a4da020624038eb48a7bbd21dfd1c60f92a4b2d6f62e3a7a47be5848`, against verified R242
+strong95775309/releasea4883b46. Fresh read-only freeze checks match the boot,
+exact release/strong receipts and registry, original model metadata and empty
+KFD. One bounded7200swindow, <=1200spercommand, CPU100C, no ports or BPF.
+Standing original-five-FD/GLM-off waivers apply: leases=[],owner-waived-five-fds;
+no held/released-lock claim or future grant. Live checks repeat before stage.
+
+The completed CPU block is committed fa5bbcb0. Same R223 numerical module
+and same throughput executable with cold-create capacity OFF/ON: original
+BF16/160 buffered32readers, native8MiBbudget/64MiBcap versus1Mslots/320MiB
+payload/512MiBowned cap. Only those two fields differ. Two complete warmup
+walks precede four ABBA PP2048/TG128C1ordinaryAR walks through all64depths
+2K..128K; two separate TG1readiness observations, collection/hash/independent
+review, owned-group strong closure/release and external keeper checks follow.
+Original physical IDs, snapshots, cacheRAM0/liveOFF/SSD0, ctx262273/YARN2,
+exact128output witnesses, arithmetic and all losses remain. Creation time,
+actual ownership, whole-reader counters and ordinaryAR are explicit guards.
+
+No remote build/install/tuning/modelhash/modelmutation/globalcacheeviction/
+future-input prewarm/foreign cleanup or production default change. NormalR223
+is retained; MTPoptimizationpaused and all16families/2300PP/37AR remain open.
+
+R244 admission verified at2026-10-22T21:54:48.388375+00:00: supervisor26127/
+start10725272, both frozen GPU-masked preflights exit0.
+The original throughput keeper/session remains live; at2026-10-22T22:00:58.329792+00:00
+the first declared control warmup has50of64points complete.
+Actual control constructor confirms32buffered readers,320-byte rows, native
+8MiBbudget/64MiBcap and5,703,936owned bytes. Candidate/throughput/review/closure
+remain pending. No claim that this active window is released or that any
+waived FD was held.
