@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -20,15 +21,48 @@ class ReachedArrayPhase(Exception):
 
 
 class SchemaDispatch(unittest.TestCase):
+    def test_complete_array_oracle_rejects_matching_poison_and_nonfinite_stores(self):
+        count=review.COUNTS[1];active=1024*review.C
+        good=bytearray(b'\xa5'*64+struct.pack('<4080f',*([0.25]*4080)))
+        review.chunk_check(good,good,0,active,count)
+        for bits,paired in [(0x3e800001,False),(0xa5a5a5a5,True),
+                            (0x7fc00000,True),(0x7f800000,True)]:
+            bad=bytearray(good);struct.pack_into('<I',bad,64,bits)
+            with self.subTest(bits=bits),self.assertRaises(AssertionError):
+                review.chunk_check(bad if paired else good,bad,0,active,count)
+        raw=review.COUNTS[0];active=1024*review.M;poison=b'\xa5'*16384
+        review.chunk_check(poison,poison,(review.G+3*review.M)*4,active,raw)
+        for offset in [(review.G+3*review.M+review.C)*4,
+                       (review.G+29*review.M)*4]:
+            with self.subTest(offset=offset),self.assertRaises(AssertionError):
+                review.chunk_check(poison,poison,offset,active,raw)
+        with self.assertRaises(AssertionError):
+            review.chunk_check(good[:-1],good[:-1],0,1024*review.C,count)
+
+    def test_independent_FP64_witness_rejects_wrong_value_or_scale(self):
+        weight=(struct.pack('<e',0.5)+bytes([1]*32))*80
+        inputs=struct.pack('<2560e',*([0.25]*2560))
+        bits=struct.unpack('<I',struct.pack('<f',320.0))[0]
+        w=dict(q8_hex=weight.hex(),input_hex=inputs.hex(),
+               parent_bits=bits,candidate_bits=bits)
+        review.witness_check(w)
+        for change in [dict(candidate_bits=0x7f800000),
+                       dict(parent_bits=0,candidate_bits=0),
+                       dict(q8_hex=(struct.pack('<e',1.0)+weight[2:]).hex()),
+                       dict(input_hex=inputs[:-2].hex())]:
+            with self.subTest(change=list(change)),self.assertRaises(AssertionError):
+                review.witness_check(w|change)
+
     def test_review_entry_preserves_legacy_and_new_modes(self):
         modes = [
-            ('wave16', (False, False, False, False, False)),
-            ('group4', (True, False, False, False, False)),
-            ('input-late', (False, True, False, False, False)),
-            ('feature-reuse', (False, False, True, False, False)),
-            ('stages', (False, False, False, True, False)),
-            ('stages.v2', (False, False, False, True, False)),
-            ('row-serial', (False, False, False, False, True)),
+            ('wave16', (False, False, False, False, False, False)),
+            ('group4', (True, False, False, False, False, False)),
+            ('input-late', (False, True, False, False, False, False)),
+            ('feature-reuse', (False, False, True, False, False, False)),
+            ('stages', (False, False, False, True, False, False)),
+            ('stages.v2', (False, False, False, True, False, False)),
+            ('row-serial', (False, False, False, False, True, False)),
+            ('token-reuse', (False, False, False, False, False, True)),
         ]
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -43,9 +77,9 @@ class SchemaDispatch(unittest.TestCase):
                     }).encode()
                     (root / 'plan.json').write_bytes(raw)
 
-                    def inspect(logs, group4, input_late, feature_reuse, stage, row_serial):
+                    def inspect(logs, group4, input_late, feature_reuse, stage, row_serial, token_reuse):
                         self.assertEqual(logs, [{'entry_probe': True}])
-                        actual = (group4, input_late, feature_reuse, stage, row_serial)
+                        actual = (group4, input_late, feature_reuse, stage, row_serial, token_reuse)
                         self.assertTrue(all(type(x) is bool for x in actual))
                         self.assertEqual(actual, flags)
                         raise ReachedArrayPhase
@@ -78,6 +112,36 @@ class SchemaDispatch(unittest.TestCase):
         logs[11]['distinct_projection_functions'] = 1
         with self.assertRaises(AssertionError):
             review.log_check(logs, False, row_serial=True)
+
+    def test_token_reuse_checks_actual_smaller_grid_and_retains_slow_pairs(self):
+        logs = [dict(case=i, rows=n, graph=7 <= i < 10,
+                     mismatched_values=0, guards=True, required_stores=True,
+                     arrays=2, token_tile=256) for i, n in enumerate(review.ROWS)]
+        logs.append(dict(dispatch_graph=True, kernel_nodes=4, block256=3,
+                         block512=1, distinct_projection_functions=2,
+                         candidate_grid_x=8, candidate_grid_y=64))
+        for i in range(8):
+            logs.append(dict(timing_round=i, warmup=i<2, first=i%2, calls=3,
+                             native_ms=12.0, candidate_ms=15.0 if i==7 else 12.0))
+            logs.append(dict(timing_full_arrays_verified=True, round=i, banks=3,
+                             arms=2, reference_case=10,
+                             deduplicated_to_retained_full_arrays=True))
+        logs.append(dict(complete=True, cases=11, graph_replays=3, refusals=19,
+                         closed=True, archive_closed=True, performance_assessed=True))
+        result=review.log_check(logs, False, token_reuse=True)
+        self.assertEqual(result['candidate_ms_per_call'],25/6)
+        with self.assertRaises(AssertionError):
+            review.log_check(logs, False, token_reuse=True, feature_reuse=True)
+        for field,value in [('candidate_grid_x',16),('candidate_grid_y',32),
+                            ('distinct_projection_functions',1),('kernel_nodes',5),
+                            ('block256',4),('block512',0)]:
+            original=logs[11][field];logs[11][field]=value
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                review.log_check(logs, False, token_reuse=True)
+            logs[11][field]=original
+        logs[0]['token_tile']=128
+        with self.assertRaises(AssertionError):
+            review.log_check(logs, False, token_reuse=True)
 
 
 if __name__ == '__main__':

@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[SSM token-tile reuse](SSM-TOKEN-REUSE.md): private implementation and CPU/static
+qualification pass. The BN256/BK2variant halves logical weight-load payload,
+retains original output arithmetic and has no spills. GPU numerical/timing
+and model admission remain unverified; normalR223 stays selected.
+
 [Bounded lossless row-history capacity](ROW-HISTORY-CAPACITY.md) and its
 [completed original-model128K comparison](ROW-HISTORY-MODEL128K.md): CPU checks,
 512model points, unchanged independent review/replay,84hashes and external

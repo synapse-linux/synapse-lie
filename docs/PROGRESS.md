@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October23 — Dominant SSM token-reuse candidate implemented; GPU gate next
+
+R245 implements a distinct P01 output-token reuse axis over the selected
+Q8_0/F16 SSM body: BM256/BN256/BK2,16waves,512threads. It halves logical
+weight-load payload while retaining input payload, original values, K16 order,
+four-tap convolution and complete boundary/history/Z writes. The existing
+eight transpose slices are reused by two retired complete-wave cohorts.
+
+Initial21spills/56private bytes remain as static negative evidence. A compiler
+scheduling anchor removes them without device synchronization:221VGPR,
+65536LDS, zero private/spills versus native220/49152/zero. All23native device
+bodies and11host entries remain identical; the actual qualifier binds all24
+provider bodies. Normal/sanitizer ownership/refusal checks and reviewer
+negative controls pass. Local GPU visibility remains masked; no new GPU
+numerical/timing/model result follows. The initial fixture link failure from
+the current HC C17 dependency is preserved and corrected.
+
+Next qualify full arrays/FP64/graphs/tails before complete-operator timing;
+only a useful result proceeds to shared model admission. NormalR223 and
+ordinaryAR stay selected, MTPpaused, all16families/2300PP/37AR goals open.
+[Implementation, exact budgets and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TOKEN-REUSE.md).
+
 ## October23 — Row-history comparison through128K closed; global policy not admitted
 
 R244 completes512original-model points:128declared warmup,256measured in four

@@ -1408,3 +1408,15 @@ cutoff. The normal R223 product remains unchanged. Phase/layout follow-up and
 ordinaryAR interference remain within the existing R02item; the immediate next
 priority returns to dominant reached P01/P05operators, with P07long contexts
 still open. [All64cells and512raw points](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md).
+
+### P01 SSM token-reuse checkpoint — October23
+
+- [x] Price the selected normal154.209ms exact SSM Q8_0/F16 entry and compare prior negatives by their actual geometry and K-stage scope.
+- [x] Implement BM256/BN256/BK2/WM8/WN2: halve repeated logical weight payload, preserve K order and the original convolution/history epilogue, reuse eight retired scratch slices.
+- [x] Preserve initial spills/link failure; qualify zero-scratch221VGPR/65536LDS image, byte-identical23native bodies/11host entries, actual fixture binding, C17 ownership/refusal and ASan/UBSan/LSan checks, discriminating full-array/FP64/launch reviewer controls.
+- [ ] Qualify full GPU outputs, tails, changed-input graphs and complete projection-plus-boundary timing with all slow samples.
+- [ ] If useful, bind the actual shared model selector and qualify historical PP2048/TG128 through128K with ordinaryAR guards; admit only the measured envelope.
+
+This is the existing P01 family, not another completed family or an extra
+proposal. The normal product remains R223; no GPU speed claim is inferred from
+logical payload or static resources. [Candidate and scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TOKEN-REUSE.md).

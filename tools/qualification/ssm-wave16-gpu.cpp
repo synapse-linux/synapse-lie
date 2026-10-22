@@ -29,10 +29,22 @@ static constexpr bool kRowSerial=true;
 #else
 static constexpr bool kRowSerial=false;
 #endif
+#if defined(LIE_QWEN_SSM_TOKEN_REUSE_DIAGNOSTIC) && LIE_QWEN_SSM_TOKEN_REUSE_DIAGNOSTIC
+#include "ssm-token-reuse-probe.h"
+static constexpr bool kTokenReuse=true;
+#else
+static constexpr bool kTokenReuse=false;
+#endif
 
 // Share the full-array/FP64/replay harness; each variant retains its own
 // graph ownership proof rather than qualifying an unselected sibling.
-#if defined(LIE_QWEN_SSM_ROW_SERIAL_DIAGNOSTIC) && LIE_QWEN_SSM_ROW_SERIAL_DIAGNOSTIC
+#if defined(LIE_QWEN_SSM_TOKEN_REUSE_DIAGNOSTIC) && LIE_QWEN_SSM_TOKEN_REUSE_DIAGNOSTIC
+static constexpr auto CandidateSsm=lie_qualify_ssm_token_reuse;
+static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
+static constexpr unsigned kVariant=256;
+static constexpr const char *kVariantField="token_tile";
+static constexpr const char *kOperator="ssm-token-reuse";
+#elif defined(LIE_QWEN_SSM_ROW_SERIAL_DIAGNOSTIC) && LIE_QWEN_SSM_ROW_SERIAL_DIAGNOSTIC
 static constexpr auto CandidateSsm=lie_qualify_ssm_row_serial;
 static constexpr bool kGroup4=false,kInputLate=false,kFeatureReuse=false;
 static constexpr unsigned kVariant=1;
@@ -325,9 +337,16 @@ int main(int argc,char**argv) {
               "Unexpected feature-reuse projection geometry");
           projection_functions[projections++]=params.func;
         }
+        if(kTokenReuse && params.gridDim.y==64 && params.gridDim.z==1){
+          require(projections<2 &&
+              ((params.gridDim.x==16 && params.blockDim.x==256) ||
+               (params.gridDim.x==8 && params.blockDim.x==512)),
+              "Unexpected token-reuse projection geometry");
+          projection_functions[projections++]=params.func;
+        }
         if(params.blockDim.x==512){
           ++wave16_blocks;
-          require(params.gridDim.x==16&&params.gridDim.y==(kFeatureReuse?32u:64u)&&params.gridDim.z==1,
+          require(params.gridDim.x==(kTokenReuse?8u:16u)&&params.gridDim.y==(kFeatureReuse?32u:64u)&&params.gridDim.z==1,
                   "Unexpected wave16 projection grid");
         }else{
           require(params.blockDim.x==256,"Unexpected native SSM block size");
@@ -339,6 +358,11 @@ int main(int argc,char**argv) {
                 projection_functions[0]!=projection_functions[1],
                 "Grouped/native projection functions must be distinct");
         std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":4,\"block512\":0,\"distinct_projection_functions\":2}");
+      }else if constexpr(kTokenReuse){
+        require(native_blocks==3 && wave16_blocks==1 && projections==2 &&
+                projection_functions[0]!=projection_functions[1],
+                "Token-reuse/native projection functions must be distinct");
+        std::puts("{\"dispatch_graph\":true,\"kernel_nodes\":4,\"block256\":3,\"block512\":1,\"distinct_projection_functions\":2,\"candidate_grid_x\":8,\"candidate_grid_y\":64}");
       }else if constexpr(kFeatureReuse){
         require(native_blocks==3 && wave16_blocks==1 && projections==2 &&
                 projection_functions[0]!=projection_functions[1],

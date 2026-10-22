@@ -19,7 +19,15 @@
   static_assert(!kSsmSlidingEpilogue || (kSsmConv && !kStoredHalf &&
     !kHcMix && !kAttention && !kHcUpChains && !kSsmScratchReuse &&
     BM==256 && BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1));
-#if defined(LIE_QWEN_SSM_FEATURE_REUSE) && LIE_QWEN_SSM_FEATURE_REUSE
+#if defined(LIE_QWEN_SSM_TOKEN_REUSE) && LIE_QWEN_SSM_TOKEN_REUSE
+  // A wider token tile shares each original Q8 load across two native-size
+  // token cohorts. Keep two row fragments and eight token fragments per wave;
+  // the existing eight transpose slices retire before the second cohort.
+  constexpr bool kWave16 = true;
+  static_assert(kSsmConv && BM==256 && BN==256 && BK==2 && WM==8 && WN==2 &&
+    kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue);
+#elif defined(LIE_QWEN_SSM_FEATURE_REUSE) && LIE_QWEN_SSM_FEATURE_REUSE
   constexpr bool kWave16 = true;
   static_assert(kSsmConv && BM==512 && BN==128 && BK==1 && WM==16 && WN==1 &&
     kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
@@ -349,7 +357,8 @@
           else if constexpr (!kHcUpChains)
             acc[i][j] = Wmma(a_hi[i], b_hi, acc[i][j]);
         }
-#if defined(LIE_QWEN_SSM_FEATURE_REUSE) && LIE_QWEN_SSM_FEATURE_REUSE
+#if (defined(LIE_QWEN_SSM_FEATURE_REUSE) && LIE_QWEN_SSM_FEATURE_REUSE) || \
+    (defined(LIE_QWEN_SSM_TOKEN_REUSE) && LIE_QWEN_SSM_TOKEN_REUSE)
         // Bound B-fragment lifetime across useful-output tiles. This is a
         // compiler scheduling anchor, not an extra device/CTA barrier.
         __builtin_amdgcn_sched_barrier(0);
