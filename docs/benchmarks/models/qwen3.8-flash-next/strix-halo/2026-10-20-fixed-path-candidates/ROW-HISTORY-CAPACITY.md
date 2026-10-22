@@ -2,8 +2,9 @@
 # Lossless encoded-row history capacity: CPU qualification
 
 R243 prepares a private capacity-only comparison for the original BF16/160
-row reader. No GPU model measurement or throughput gain is claimed here.
-Normal R223 remains selected. MTP optimization remains paused.
+row reader. The R244 warmups below verify selection and counters; measured
+ABBA throughput assessment is still pending. Normal R223 remains selected.
+MTP optimization remains paused.
 
 ## Why this capacity
 
@@ -13,10 +14,14 @@ bits. It cannot remove first-seen rows or every outside-callback wait.
 
 The current C17 planner and an independent Python implementation reproduce all
 64 original prompt row vectors through128K, matching the retained vector hash.
-The census also uses the exact 127 AR input steps from each saved128-token
-native output. First-token-from-prefill accounting and restored physical prompt
-history remain unchanged. Native small requests harvest cached hits before
-issuing misses; large gathers deduplicate/sort and look up in workers.
+The initial census mistakenly modeled127 AR input steps per128-token output.
+Runtime R244 counters and retained TG1 device traces show that this caller
+samples an anchor, forwards it and then publishes it, including the last
+emitted token. The corrected census therefore uses all128recorded output IDs.
+The original127-step data and its qualification scope remain retained. Neither
+the active benchmark nor numerical code is changed by this offline correction.
+Native small requests harvest cached hits before issuing misses; large gathers
+deduplicate/sort and look up in workers.
 
 The following results are **serial address simulations**, not runtime hit
 measurements, performance predictions or a claim about worker completion order.
@@ -24,11 +29,11 @@ All64depths and both prompt-only/prompt-plus-AR scenarios are retained.
 
 |Slots|Encoded payload MiB|Simulated prompt hit % with intervening AR|
 |---:|---:|---:|
-|16,384, current|5|0.3594|
-|65,536, old capacity experiment|20|2.3240|
-|262,144|80|6.2571|
-|1,048,576, candidate|320|10.7299|
-|2,097,152|640|12.2679|
+|16,384, current|5|0.3591|
+|65,536, old capacity experiment|20|2.3234|
+|262,144|80|6.2568|
+|1,048,576, candidate|320|10.7295|
+|2,097,152|640|12.2677|
 
 At128K the 1M-slot simulation retains12.3439% of the next prompt's unique
 rows. At the initial2K point it avoids zero prompt misses: all rows are cold.
@@ -40,6 +45,49 @@ The initial simulation omitted submit-side harvesting for small AR requests.
 Its original outputs remain with an invalid-for-selection annotation. The
 corrected census adds asymmetric deduplication/harvest/collision controls.
 No runtime or speed conclusion is drawn from either simulation.
+
+## Runtime count calibration and history scope
+
+Both completed R244 warmups contain2,179,311native unique-row jobs:
+2,048,239deduplicated prompt jobs plus64x128x16small AR rows. Native cache
+hits are78,834versus323,668with1Mslots. The corrected serial simulation gives
+78,824/323,671; actual workers may finish in another order or decline a busy
+slot. These small differences are retained, not forced to match.
+
+Runtime calls to `pread` fall2,100,477->1,855,643, or244,834fewer(-11.656%).
+Actual owned memory rises5,703,936->348,391,680bytes(+326.8125MiB).
+Both warmups exit0and close with no active/ready/borrowed output, I/O failures
+or cancelled requests. These are whole-reader counters from declared warmups,
+**not measured ABBA throughput results**, pure-prefill hit rates, physical I/O
+bytes or proof of a beneficial memory/time tradeoff.
+
+The128step accounting is corroborated by all64depths in each of two retained
+TG1profiles: one embedding dispatch and48router dispatches per point. The raw
+trace hashes and original frozen review/loaded-image checks are verified;
+no profile is repeated. Sampling the first token from prefill logits does not
+imply that this caller skips forwarding that token before publishing it.
+
+For this exact corpus, unlimited retention of previously requested row IDs
+would find293,561prompt jobs already requested(14.3324%). The1M-slot serial
+simulation captures74.8621%of that opportunity. The other1,754,678prompt jobs
+first request their row ID at that point. This is a history-cache abstraction,
+not a latency/physical-bandwidth ceiling: page/block reuse or other algorithms
+are outside its scope, and first requested does not mean cold physical I/O.
+
+The opportunity is uneven:
+
+|Row order|Prompt unique-row jobs|Previously requested prompt/AR rows|Reuse %|
+|---|---:|---:|---:|
+|2|1,000,701|267,896|26.7708|
+|3|1,047,538|25,665|2.4500|
+
+This argues for examining admission/pollution and allocation cost if another
+history design is needed, rather than repeatedly enlarging a uniform cache.
+It does not admit a new policy or justify sacrificing AR reuse. First finish
+the active matched model comparison and retain every regression.
+
+[All640corrected depth/scenario/capacity cells](ROW-HISTORY-CAPACITY-RUNTIME128.csv).
+[Runtime calibration, source/trace hashes and per-head opportunity](../../../../../development/validation/qwen-row-history-runtime-counts-2026-10-23.json).
 
 ## Exact private implementation
 

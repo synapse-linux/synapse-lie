@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October23 — Active capacity comparison and corrected AR address accounting
+
+R244 remains active under the same frozen plan and supervisor. Both complete
+64-depth warmups exit0; measured ABBA and final independent review/release are
+pending. Actual constructor/ownership witnesses confirm native versus1M-slot
+capacity with the same32buffered readers and unchanged numerical module.
+
+The warmups show2,179,311row jobs each. This detects the offline census's
+incorrect127-step AR assumption: the real caller samples, forwards and then
+publishes all128anchors. Corrected C17/Python replay closes the actual job
+count, and retained hash-verified TG1traces confirm one complete forward even
+atTG1. Original127-step outputs remain; no active plan/benchmark is changed.
+
+Real reader calls fall244,834(-11.656%), with+326.8125MiBowned memory. These
+are warmup counters, not a measured speedup or a promotion. Serial hits differ
+from native workers by+10/-3and remain explicitly separate. Requested-history
+opportunity14.3324%is not a hardware/time ceiling; it concentrates in order2
+26.7708%versus order3 2.4500%. Finish R244 before selecting a follow-up policy;
+normalR223, all16openfamilies and2300PP/37AR targets remain; MTPpaused.
+[Runtime count calibration and pending timing](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-CAPACITY.md).
+
 ## October22 — Bounded encoded-row history candidate prepared
 
 R243's current C17/independent Python census reproduces all64prompt vectors

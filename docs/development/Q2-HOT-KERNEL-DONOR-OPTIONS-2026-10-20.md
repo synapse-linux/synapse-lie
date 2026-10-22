@@ -1390,3 +1390,11 @@ MTP optimization stays paused. [Private qualification and preserved failures](va
 
 This prepares R243, not a new speed result, production default or family closure.
 [Capacity rationale and gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-CAPACITY.md).
+
+R244 runtime counters correct R243's127-step assumption: this AR caller forwards
+all128sampled anchors before publication. Both64-depth warmups close2,179,311
+row jobs; corrected serial/runtime hits differ by+10/-3. Calls fall11.656%
+with326.8125MiBextra ownership; no measured ABBA speed/promotion yet. Exact-row
+history opportunity14.3324%concentrates in order2(26.7708%versus2.4500%order3);
+this is not a physical/time ceiling or a veto on other algorithms. Original
+CPU records remain; all active frozen commands and the benchmark are unchanged.
