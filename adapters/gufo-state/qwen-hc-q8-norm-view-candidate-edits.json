@@ -1,0 +1,72 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Opt-in exact F32 HC normalized view; shared C17 spans and stack-scoped one-use ownership; native decode/MTP/batch/trace/steering fallback; full-model qualification pending",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "std::uint32_t MtpTracePosition() {",
+      "new": "bool HcQ8NormViewEnabled() {\n#if defined(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC) && LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC\n  static const bool enabled=[] {\n    const char* p=std::getenv(\"LIE_DIAG_HC_Q8_NORM_VIEW\");\n    return p && std::strcmp(p,\"1\")==0;\n  }();\n  return enabled;\n#else\n  return false;\n#endif\n}\n\nstd::uint32_t MtpTracePosition() {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#include \"lie/qwen_hc_state.h\"",
+      "new": "#include \"lie/qwen_hc_state.h\"\n#include \"lie/qwen_hc_q8_norm_view.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "const DeviceMixer* next, lie_qwen_hc_inject_ticket* ticket,\n      lie_qwen_hc_deferred_inject_ticket* deferred_ticket = nullptr) const;",
+      "new": "const DeviceMixer* next, lie_qwen_hc_inject_ticket* ticket,\n      lie_qwen_hc_deferred_inject_ticket* deferred_ticket = nullptr,\n      lie_qwen_hqv_ticket* q8_view = nullptr) const;\n  lie_qwen_hqv_binding HcNormViewBinding(const DeviceMixer& mixer,\n      const float* residual, std::uint32_t rows) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "lie_qwen_hc_inject_ticket* ticket, bool ordinary_prefill = false,\n      lie_qwen_hc_deferred_inject_ticket* deferred_ticket = nullptr) const;",
+      "new": "lie_qwen_hc_inject_ticket* ticket, bool ordinary_prefill = false,\n      lie_qwen_hc_deferred_inject_ticket* deferred_ticket = nullptr,\n      lie_qwen_hqv_ticket* q8_view = nullptr) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "lie_qwen_hc_deferred_inject_ticket* deferred_ticket) const {\n  lie_qwen_hc_inject_clear(ticket);",
+      "new": "lie_qwen_hc_deferred_inject_ticket* deferred_ticket,\n                       lie_qwen_hqv_ticket* q8_view) const {\n  lie_qwen_hqv_clear(q8_view);\n  lie_qwen_hc_inject_clear(ticket);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  // One adjacent producer/consumer handoff, no retained cross-request state.",
+      "new": "  // Ordinary C1 prefill only: a stack-scoped C17 view owns both consumers.\n  if (produce_half && q8_view && next && n_tokens==2048 &&\n      hc_state_.inject_parts==3 && gamma==next->norm.f32()) {\n    const auto request=HcProjection(*next,s_.inject,n_tokens,false);\n    if (HcQ8NormViewEnabled() && lie_qwen_hqv_model_eligible(&request,true,false,false)) {\n      const auto binding=HcNormViewBinding(*next,res,n_tokens);\n      if (lie_qwen_hqv_valid(&binding)) {\n        if (!lie_hip_qwen_hc_q8_norm_view_produce(&binding,c.rms_eps,stream_) ||\n            !lie_qwen_hqv_publish(q8_view,&binding)) {\n          lie_qwen_hqv_fail(q8_view);\n          return; // Accepted producer: never fall back on a mutated residual.\n        }\n        publish_half();\n        return;\n      }\n    }\n  }\n  // One adjacent producer/consumer handoff, no retained cross-request state."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "lie_qwen_hc_projection_request Executor::HcProjection",
+      "new": "lie_qwen_hqv_binding Executor::HcNormViewBinding(const DeviceMixer& m,\n    const float* res,std::uint32_t rows) const {\n  const auto& c=config(); const std::size_t n=rows,dim=c.HcDim(),h=c.hidden_size;\n  lie_qwen_hqv_binding b{rows,{}};\n  auto span=[&](unsigned role,const void* pointer,std::size_t bytes) {\n    b.span[role]={const_cast<void*>(pointer),bytes};\n  };\n  span(LIE_QWEN_HQV_RES,res,n*dim*4);\n  span(LIE_QWEN_HQV_BLOCK,s_.block_out,n*h*4);\n  span(LIE_QWEN_HQV_INJECT,s_.inject,n*12*4);\n  span(LIE_QWEN_HQV_GAMMA,m.norm.f32(),dim*4);\n  span(LIE_QWEN_HQV_NEXT_W,m.inject.f32(),4*dim*4);\n  span(LIE_QWEN_HQV_NORMAL,s_.xn,n*dim*4);\n  span(LIE_QWEN_HQV_NORM_HALF,s_.x_half,n*dim*2);\n  // The original low-rank half output uses only the arena's prefix.\n  span(LIE_QWEN_HQV_SCALES,s_.hc_gate+n*c.hc_low_rank,n*4*4);\n  span(LIE_QWEN_HQV_NEXT,s_.inject,n*12*4);\n  span(LIE_QWEN_HQV_DOWN_W,m.down.data,std::size_t(m.down.rows)*m.down.cols*2);\n  span(LIE_QWEN_HQV_UP_W,m.up.data,std::size_t(m.up.rows)*m.up.cols*2);\n  span(LIE_QWEN_HQV_LOW,s_.lo,n*c.hc_low_rank*4);\n  span(LIE_QWEN_HQV_LOW_HALF,s_.hc_gate,n*c.hc_low_rank*2);\n  span(LIE_QWEN_HQV_MIX,s_.mixed,n*h*4);\n  span(LIE_QWEN_HQV_MIX_HALF,s_.x_half,n*h*2);\n  lie_qwen_q8_stage_plan q{};\n  if (lie_qwen_q8_stage_plan_make(rows,h,&q))span(LIE_QWEN_HQV_Q8,s_.x_q8t,q.bytes);\n  return b;\n}\n\nlie_qwen_hc_projection_request Executor::HcProjection"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "lie_qwen_hc_deferred_inject_ticket* deferred_ticket) const {\n  const Config& c = config();\n  // Without `normed`",
+      "new": "lie_qwen_hc_deferred_inject_ticket* deferred_ticket,\n                     lie_qwen_hqv_ticket* q8_view) const {\n  const Config& c = config();\n  const bool use_q8_view=q8_view&&(q8_view->live||q8_view->failed);\n  lie_qwen_hqv_binding view_binding;\n  if (use_q8_view) {\n    view_binding=q8_view->binding;\n    const auto expected=HcNormViewBinding(m,res,n_tokens);\n    const auto request=HcProjection(m,inject,n_tokens,exact_verify_pair);\n    const bool eligible=normed&&produce_q8&&mixed==s_.mixed&&inject==s_.inject&&\n      hc_state_.inject_parts==3&&lie_qwen_hqv_model_eligible(&request,\n        ordinary_prefill,MtpTracePosition()!=UINT32_MAX,false);\n    const bool half_ready=lie_qwen_stage_match(&stage_cache_,LIE_QWEN_STAGE_F16,\n        s_.xn,n_tokens,c.HcDim());\n    if (!lie_qwen_hqv_take(q8_view,&expected,eligible,half_ready)) {\n      AssignError(error_msg,\"HC normalized-view ownership changed\");\n      return false; // No stale F32 fallback after an omitted publication.\n    }\n  }\n  // Without `normed`"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "const bool reused_inject = reused_materialized || reused_deferred;",
+      "new": "const bool reused_inject = reused_materialized || reused_deferred || use_q8_view;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "if (parallel_enabled && lie_qwen_hmp_eligible(&projection_request,",
+      "new": "if (!use_q8_view && parallel_enabled && lie_qwen_hmp_eligible(&projection_request,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!HcMixRawQ8F16Gemm(m.up.data,\n                           reinterpret_cast<const __half*>(s_.hc_gate), xn,",
+      "new": "    if (use_q8_view) {\n      if (!lie_hip_qwen_hc_q8_norm_view_mix(&view_binding,stream_)) {\n        AssignError(error_msg,\"HC normalized-view Q8 publication failed\");\n        return false;\n      }\n    } else if (!HcMixRawQ8F16Gemm(m.up.data,\n                           reinterpret_cast<const __half*>(s_.hc_gate), xn,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    lie_qwen_hc_inject_ticket next_inject{};\n    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32(), n, &l.hc_ffn,\n                    session.mtp_enabled_ || speculative ? nullptr : &next_inject);",
+      "new": "    lie_qwen_hc_inject_ticket next_inject{};\n    lie_qwen_hqv_ticket q8_norm_view;\n    const bool allow_q8_view=prefill_phase&&!session.mtp_enabled_&&!speculative&&\n        !session.LieSteeringActive()&&MtpTracePosition()==UINT32_MAX&&\n        HcQ8NormViewEnabled();\n    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32(), n, &l.hc_ffn,\n                    session.mtp_enabled_ || speculative ? nullptr : &next_inject,\n                    nullptr,allow_q8_view?&q8_norm_view:nullptr);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               &next_inject,\n               prefill_phase && !session.mtp_enabled_ && !speculative)) return false;",
+      "new": "               &next_inject,\n               prefill_phase && !session.mtp_enabled_ && !speculative,\n               nullptr,allow_q8_view?&q8_norm_view:nullptr)) return false;"
+    }
+  ]
+}

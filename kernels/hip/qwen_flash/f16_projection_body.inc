@@ -520,7 +520,12 @@
           for (unsigned stream = 0; stream < 4; ++stream) {
             const float* g = gates + stream * kPlane +
                              token_in_tile * kStreamStride + h_local;
+#if defined(LIE_HC_Q8_NORM_VIEW) && LIE_HC_Q8_NORM_VIEW
+            const float4 v = NormViewLoad4(xn + token * m + stream * hidden + h,
+                norm_gamma + stream * hidden + h, norm_scales[token * 4 + stream]);
+#else
             const float4 v = Load4(xn + token * m + stream * hidden + h);
+#endif
             // Preserve the separate mixer's F32 FMA rounding.
             value.x = __fmaf_rn(v.x, SigmoidF(g[0]), value.x);
             value.y = __fmaf_rn(v.y, SigmoidF(g[1]), value.y);

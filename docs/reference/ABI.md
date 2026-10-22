@@ -1,5 +1,18 @@
 # Experimental transitional execution ABI 6
 
+## Internal exact HC normalized view — October 22, 2026
+
+The additive `lie_qwen_hqv_binding` describes borrowed GPU spans only. Its
+single-use stack ticket is shared by the composed bench/server executor; it
+adds no persistent model/session field and changes no public execution ABI,
+HTTP protocol, snapshot format or KV policy. Both new numerical entries validate
+before enqueue and report HIP errors; an accepted producer failure cannot fall
+back on its already mutated residual. The adjacent consumer requires the exact
+binding and existing half-stage identity, including shared half-arena reuse.
+The qualified functions retain the original F16 down input and native F32/F16/Q8
+outputs while omitting one F32 materialization. Actual-model selection is still
+an internal opt-in until frozen PP/AR and trace qualification passes.
+
 ## Cache identity and queued cancellation — October 20, 2026
 
 Prepared physical prompt IDs remain immutable during RAM, SSD and resident

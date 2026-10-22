@@ -1157,3 +1157,15 @@ qualifies the component, not the model selector. Shared C17 view/half-cache
 ownership, tracing/steering fallbacks, actual bench/server integration and
 matched model PP/AR remain required. No precision reduction or family closure.
 [Full component record](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW.md).
+
+R219 moves those exact bodies into production numerical entries and qualifies
+the actual shared F16 scratch alias: 120 exact pairs, 20 hashes, independent
+replay/release and −12.073% complete-chain latency, 6/6 favorable. R220 builds
+the shared C17 one-use lifetime gate and bench/server caller, with native
+decode/MTP/batch/trace/steering fallbacks. Eight normal/sanitized CTests and four
+source signatures pass; all 32 original loaded modules retain body/ABI/resource
+multisets and only the two qualified bodies are added. Full original-model
+PP2048/TG128 and launch proof are the next gate; default remains OFF. This
+advances P05, without replacing its remaining observability work or closing
+any of the 16 families. Long-context attention and reader-service policy remain
+independent priorities.

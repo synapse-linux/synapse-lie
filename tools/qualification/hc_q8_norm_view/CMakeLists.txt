@@ -37,7 +37,9 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME hc_q8_norm_view_review COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_LIST_DIR}/../test-hc-q8-norm-view-review.py")
 foreach(mode IN ITEMS normal sanitized)
-  add_executable(hc_q8_norm_view_binding_${mode} ../test-hc-q8-norm-view-binding.c "${LIE_ROOT}/src/models/qwen_stage.c")
+  add_executable(hc_q8_norm_view_binding_${mode} ../test-hc-q8-norm-view-binding.c
+    "${LIE_ROOT}/src/models/qwen_stage.c" "${LIE_ROOT}/src/models/qwen_hc.c"
+    "${LIE_ROOT}/src/models/qwen_token_ops.c")
   target_include_directories(hc_q8_norm_view_binding_${mode} PRIVATE "${LIE_ROOT}/include")
   target_compile_options(hc_q8_norm_view_binding_${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
   if(mode STREQUAL "sanitized")

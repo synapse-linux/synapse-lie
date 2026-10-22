@@ -15,7 +15,8 @@ int main(void) {
         x=b; x.span[i].data=(void *)(UINTPTR_MAX-15); assert(!lie_hqv_valid(&x)); ++refused;
         for (unsigned j=0; j<i; ++j) {
             x=b; x.span[i].data=x.span[j].data;
-            if(i==LIE_HQV_NEXT && j==LIE_HQV_INJECT) {
+            if((i==LIE_HQV_NEXT && j==LIE_HQV_INJECT) ||
+               (i==LIE_HQV_MIX_HALF && j==LIE_HQV_NORM_HALF)) {
                 assert(lie_hqv_valid(&x));
                 x.span[i].data=(char *)x.span[j].data+16;
             }
@@ -25,5 +26,42 @@ int main(void) {
     assert(!lie_hqv_valid(NULL));
     b.rows=95; assert(!lie_hqv_valid(&b)); b.rows=2050; assert(!lie_hqv_valid(&b));
     for (unsigned n=96; n<=2049; ++n) { b.rows=n; assert(lie_hqv_valid(&b)); }
+    b.rows=2048;
+    lie_qwen_hqv_ticket t={0};
+    assert(lie_qwen_hqv_publish(&t,&b));
+    assert(lie_qwen_hqv_take(&t,&b,true,true));
+    assert(!lie_qwen_hqv_take(&t,&b,true,true));
+    for (unsigned i=0;i<LIE_HQV_COUNT;++i) {
+        lie_hqv_binding wrong=b;wrong.span[i].data=(char*)wrong.span[i].data+16;
+        assert(lie_qwen_hqv_publish(&t,&b));
+        assert(!lie_qwen_hqv_take(&t,&wrong,true,true)&&!t.live);
+        wrong=b;wrong.span[i].bytes+=16;
+        assert(lie_qwen_hqv_publish(&t,&b));
+        assert(!lie_qwen_hqv_take(&t,&wrong,true,true)&&!t.live);
+    }
+    assert(lie_qwen_hqv_publish(&t,&b));
+    assert(!lie_qwen_hqv_take(&t,&b,true,false)&&!t.live);
+    assert(lie_qwen_hqv_publish(&t,&b));
+    assert(!lie_qwen_hqv_take(&t,&b,false,true)&&!t.live);
+    lie_qwen_hqv_fail(&t);assert(t.failed);
+    assert(!lie_qwen_hqv_take(&t,&b,true,true)&&!t.failed);
+    assert(!lie_qwen_hqv_publish(NULL,&b));
+    assert(lie_qwen_hqv_publish(&t,&b));
+    assert(!lie_qwen_hqv_take(&t,NULL,true,true)&&!t.live);
+    lie_qwen_hc_projection_request q={0};
+    q.rows=q.max_batch=2048;q.max_half_cols=10240;
+    q.hidden=2560;q.streams=4;q.rank=320;q.hc_dim=10240;
+    q.down=(lie_qwen_hc_binding){LIE_GGUF_F16,320,10240};
+    q.up=(lie_qwen_hc_binding){LIE_GGUF_F16,10240,320};
+    q.inject=(lie_qwen_hc_binding){LIE_GGUF_F32,4,10240};
+    q.matrix_rows=q.inject_output=q.has_inject=true;
+    assert(lie_qwen_hqv_model_eligible(&q,true,false,false));
+    assert(!lie_qwen_hqv_model_eligible(&q,false,false,false));
+    assert(!lie_qwen_hqv_model_eligible(&q,true,true,false));
+    assert(!lie_qwen_hqv_model_eligible(&q,true,false,true));
+    q.rows=1;assert(!lie_qwen_hqv_model_eligible(&q,true,false,false));q.rows=2048;
+    q.xn_half=true;assert(!lie_qwen_hqv_model_eligible(&q,true,false,false));q.xn_half=false;
+    q.max_half_cols=2560;assert(!lie_qwen_hqv_model_eligible(&q,true,false,false));q.max_half_cols=10240;
+    q.down.storage_type=LIE_GGUF_Q8_0;assert(!lie_qwen_hqv_model_eligible(&q,true,false,false));
     printf("HC Q8 norm view: %u malformed spans refused, all admitted row counts checked\n",refused);
 }

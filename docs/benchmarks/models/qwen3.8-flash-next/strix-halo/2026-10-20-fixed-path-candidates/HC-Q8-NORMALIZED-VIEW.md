@@ -80,3 +80,31 @@ PP2048/TG128 performance are qualified. AR and MTP are outside this candidate.
 All 16 proposal families remain open.
 
 [Portable result, raw timings and output hashes](../../../../../development/validation/qwen-hc-q8-normalized-view-2026-10-22.json)
+
+## Production entry and actual half-arena qualification
+
+R219 calls the production numerical APIs through the shared C17 borrowed-span
+contract. The normalized and mixed F16 roles use the same allocation, matching
+the actual model scratch layout. The full allocation is compared, including
+its rewritten mixed prefix, untouched normalized tail and true GPU guards;
+a separate derived slice with fabricated guards is not reported.
+
+All 105 complete GPU-output pairs and 15 CPU-normalized reconstruction pairs
+match: 2,483,442,976 compared bytes, five graph replays and 462,900 independent
+F32 witnesses. The complete three-kernel latency is 3.713731 to 3.265379 ms
+(−12.073%), six of six measured pairs favorable. Native and all 46 prior-qualified
+device bodies/resources are identical; one anonymous-namespace symbol is
+explicitly mapped. No algorithm is duplicated in the qualifier now.
+
+All 20 hashes, independent saved-array CPU replay and external release pass.
+Strong `2dfe253dc5fc8f846a0bd91977634cb873976627e7811af309b9f37a45b9be7f`;
+release `bb5dbac7a496acde60d67ae47365b33df5e3a30eba07dd57074426bb073ab8e0`.
+This remains a component result, not a model token/s measurement. The R220
+shared bench/server diagnostic is built; all 32 original module multisets,
+1,235 device-function occurrences (1,040 unique symbols) remain identical,
+and only the two qualified functions are added. Module order and duplicated
+internal symbols are handled explicitly; these counts are not operation counts
+or evidence that a larger kernel count causes speed. Model launch proof and
+PP2048/TG128 throughput remain pending.
+
+[Production-bound result and raw timings](../../../../../development/validation/qwen-hc-q8-normalized-view-production-2026-10-22.json)

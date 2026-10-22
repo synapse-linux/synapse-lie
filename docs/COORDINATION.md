@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## October22 — R219 production-entry/half-alias scope independently released
+
+Plan `22cb6ddd7ccb4ef039daccc0f78a9b0fde9983bbebd89b4d4df6280da1d6a88b`
+completes one synthetic fixture, frozen review and full saved-array CPU replay
+exit 0. All 20 hashes verify; strong
+`2dfe253dc5fc8f846a0bd91977634cb873976627e7811af309b9f37a45b9be7f`;
+release `bb5dbac7a496acde60d67ae47365b33df5e3a30eba07dd57074426bb073ab8e0`.
+External two owned-process/group scans, KFD, ports, model metadata and registry
+tail pass. No owned GPU job, waiter, reservation or future grant remains. No
+model inference/hash/change, remote build/install/tuning or foreign cleanup.
+Standing original-FD/GLM-off waivers apply without a lock ownership claim.
+R220 is local GPU-masked model preparation only; R221 needs fresh admission.
+
 ## October22 — R218 synthetic numerical and timing scope fully released
 
 Plan `e46d61e90095e1f7159408266e7a459b07304dfe9f49f8df84949e21b0d2c982`

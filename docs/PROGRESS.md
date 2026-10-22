@@ -1,5 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R219 production entries qualified; R220 model diagnostic built
+
+The numerical qualifier now calls the production entries and shared C17 span
+contract. It reproduces the model's exact normalized/mixed half-arena alias,
+including the rewritten prefix, untouched tail and real GPU guards. All 105
+GPU-output pairs and 15 CPU-normalized reconstruction pairs match; five graph
+replays, complete saved-data replay, 20 hashes and independent release pass.
+Complete PP2048 chain latency is 3.713731 to 3.265379 ms (−12.073%), 6/6
+favorable pairs. Strong `2dfe253d` / release `bb5dbac7`; no GPU work remains.
+
+R220 builds the actual shared bench/server caller. Eight normal/sanitized CTest
+cases and all four base/exact/grouped/native source signatures pass. The same
+new numerical module is linked into both front ends. All 32 original module
+multisets, including duplicated internal symbols, retain all 1,235 device-body
+occurrences and resource/argument metadata; only the two qualified functions
+are added. Each new loaded body/resource matches R219. Initial symbol-only and
+module-order audit refusals are retained; the final module-multiset comparison
+does not discard duplicate symbols or infer a launch from a name.
+
+The C17 ticket is stack-scoped and consumed on success/mismatch; producer
+failure remains sticky and never falls back on mutated data. Half-stage
+identity, pointer extents and exact alias are required. Native decode, MTP,
+batch, steering and tracing retain the prior materialized path. Disabled paths
+avoid copying/zeroing the large binding or re-reading the environment per layer.
+No allocation, worker, synchronization, reduced precision or session ABI change.
+Local guarded CPU peaks at 95.25 C, below the owner's 100 C limit and 98 C guard.
+
+R221 original-model PP2048/TG128 ABBA and actual launch proof remain pending;
+the diagnostic stays default OFF. No model token/s gain or family closure is
+claimed. The full 16-family roadmap, 128K confirmation and other dominant
+families remain open. [Qualified component and prepared model binding](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW.md#production-entry-and-actual-half-arena-qualification).
+
 ## October 22 — R218 exact complete-chain GPU qualification passed
 
 The reconstructed F32 round barriers correct the R217 up/mix mismatch without

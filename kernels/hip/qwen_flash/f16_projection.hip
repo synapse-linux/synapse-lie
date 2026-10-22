@@ -97,6 +97,39 @@ __launch_bounds__(kHcUpChains ? 512 : 256) __global__ void DenseF16GEMMKernel(
 #undef LIE_QWEN_SSM_PLANAR
 }
 
+__device__ __forceinline__ float4 NormViewLoad4(const float* r,const float* g,float scale) {
+  const float4 value=Load4(r),gamma=Load4(g);
+  // Match the selected producer's actual F32 multiply tree; no contraction
+  // into the following FMA/half conversion and no precision conversion.
+  float4 factor{__fmul_rn(scale,gamma.x),__fmul_rn(scale,gamma.y),
+    __fmul_rn(scale,gamma.z),__fmul_rn(scale,gamma.w)};
+  // HIP's multiply intrinsic alone does not prevent an enclosing fast-math
+  // consumer from reassociating this tree. Keep both original F32 roundings
+  // before the mixer FMA, just as the materialized producer anchors its row.
+  asm("" : "+v"(factor.x), "+v"(factor.y), "+v"(factor.z), "+v"(factor.w));
+  float4 n{__fmul_rn(value.x,factor.x),__fmul_rn(value.y,factor.y),
+    __fmul_rn(value.z,factor.z),__fmul_rn(value.w,factor.w)};
+  asm("" : "+v"(n.x), "+v"(n.y), "+v"(n.z), "+v"(n.w));
+  return n;
+}
+template<int BM=256,int BN=128,int BK=1,int WM=4,int WN=2,int kRowGroup=8,
+    bool kHcMix=true,bool kSsmConv=false,bool kAttention=false,
+    bool kHalfWeights=true,bool kHcUpChains=true,bool kSsmScratchReuse=false,
+    bool kPreparedSsmWeights=false,bool kSsmSlidingEpilogue=false>
+__launch_bounds__(512) __global__ void HcQ8NormViewMix(
+    const void* __restrict__ w,const __half* __restrict__ x,float* __restrict__ y,
+    std::size_t batch,const float* xn,__half* mixed_half,void* mixed_q8,
+    const float* norm_gamma,const float* norm_scales) {
+  constexpr std::size_t runtime_m=10240,runtime_k=320;
+  const float* conv_w=nullptr; float* conv_out=nullptr;
+  AttentionProjectionOutput attention{};
+#define LIE_QWEN_SSM_PLANAR 0
+#define LIE_HC_Q8_NORM_VIEW 1
+#include "f16_projection_body.inc"
+#undef LIE_HC_Q8_NORM_VIEW
+#undef LIE_QWEN_SSM_PLANAR
+}
+
 #if defined(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC) && LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC
 #include "hc_mix_parallel.hpp"
 #endif
@@ -496,6 +529,22 @@ extern "C" bool lie_hip_qwen_f16_hc_mix(lie_qwen_f16_projection_kind kind,
     return HcMixRawQ8F16GemmOwned(up,static_cast<const __half*>(low_rank),static_cast<const float*>(xn),inject_w,mixed,static_cast<__half*>(mixed_half),mixed_q8,inject,n,hidden,rank,st,p);
   return false;
 }
+extern "C" bool lie_hip_qwen_hc_q8_norm_view_mix(
+    const lie_qwen_hqv_binding* b,void* stream) {
+  lie_qwen_f16_projection_plan p{};
+  if (!lie_qwen_hqv_valid(b) || !lie_qwen_f16_projection_plan_make(
+      LIE_QWEN_F16_HC_MIX_RAW_Q8,b->rows,10240,320,&p)) return false;
+  const auto f=[&](unsigned i){return static_cast<float*>(b->span[i].data);};
+  hipLaunchKernelGGL((lie::qwen_hip::f16_projection::HcQ8NormViewMix<>),
+      dim3(p.grid_x,p.grid_y),dim3(p.threads),0,static_cast<hipStream_t>(stream),
+      b->span[LIE_QWEN_HQV_UP_W].data,
+      static_cast<const __half*>(b->span[LIE_QWEN_HQV_LOW_HALF].data),
+      f(LIE_QWEN_HQV_MIX),b->rows,f(LIE_QWEN_HQV_RES),
+      static_cast<__half*>(b->span[LIE_QWEN_HQV_MIX_HALF].data),
+      b->span[LIE_QWEN_HQV_Q8].data,f(LIE_QWEN_HQV_GAMMA),f(LIE_QWEN_HQV_SCALES));
+  return hipGetLastError()==hipSuccess;
+}
+
 extern "C" bool lie_hip_qwen_f16_ssm(const void* w,const void* input,const float* conv_w,
     const float* history,float* qkv,float* convolved,uint32_t n,uint32_t m,uint32_t k,
     uint32_t channels,uint32_t taps,void* stream) {

@@ -91,6 +91,9 @@
       scale[k] = rsqrtf(total / static_cast<float>(hidden) + eps);
     }
   }
+#if defined(LIE_HC_Q8_NORM_VIEW) && LIE_HC_Q8_NORM_VIEW
+  if (threadIdx.x < 4) norm_scales[static_cast<std::size_t>(t)*4+threadIdx.x] = scale[threadIdx.x];
+#endif
 
 #pragma unroll
   for (std::uint32_t c = 0; c < kMaxChunks; ++c) {
@@ -108,7 +111,11 @@
       // Anchor F32 rounding before conversion. Without this barrier
       // fast-math can emit a mixed FMA rounding directly into F16.
       asm("" : "+v"(n.x), "+v"(n.y), "+v"(n.z), "+v"(n.w));
+#if defined(LIE_HC_Q8_NORM_VIEW) && LIE_HC_Q8_NORM_VIEW
+      if constexpr (kMaterialize) *reinterpret_cast<float4*>(out) = n;
+#else
       *reinterpret_cast<float4*>(out) = n;
+#endif
 #if LIE_HC_NEXT_INJECT
       *reinterpret_cast<float4*>(norm_row + e) = n;
 #endif

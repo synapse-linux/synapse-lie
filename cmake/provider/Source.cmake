@@ -312,6 +312,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # Shared adjacent deferred consumer, enabled only on its qualified target.
       list(APPEND manifests qwen-hc-moe-next-candidate-edits.json)
       list(APPEND manifests qwen-hc-mix-parallel-candidate-edits.json)
+      list(APPEND manifests qwen-hc-q8-norm-view-candidate-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

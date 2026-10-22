@@ -11,7 +11,7 @@ import struct
 import sys
 
 G, H, D = 16, 2560, 10240
-SLOTS = [0, 6, 8, 11, 12, 13, 14, 15, 5]
+SLOTS = [0, 6, 8, 11, 12, 13, 15, 5]
 ROWS = [96,97,127,128,257,1024,2047,2048,2048,2049,128,128,128,128,128]
 
 def read(stream, n):
@@ -74,13 +74,13 @@ def transcript(logs):
         raise ValueError('Incomplete retained records')
     for i,(row,n) in enumerate(zip(records,ROWS)):
         kind='timing-reference' if i==8 else 'case' if i<10 else 'graph'
-        expected=dict(record=i,rows=n,kind=kind,full_array_pairs=9,exact=True,elided_unchanged=True,inject_inplace=True)
+        expected=dict(record=i,rows=n,kind=kind,full_array_pairs=8,exact=True,elided_unchanged=True,inject_inplace=True,shared_half_arena=True)
         if i>=10:
             expected.update(pattern=1 if i==10 else 2 if i==11 else 3,replay=max(0,i-12),nodes=6,bound_functions=5)
         if row!=expected:
             raise ValueError('Retained record order or contract differs')
-    expected=dict(complete=True,records=15,graph_replays=5,array_pairs=135,
-                  timed_full_array_pairs=72,retired=True,archive_closed=True,model_inference=False)
+    expected=dict(complete=True,records=15,graph_replays=5,array_pairs=120,
+                  timed_full_array_pairs=64,retired=True,archive_closed=True,model_inference=False)
     if logs[-1]!=expected or len(logs)!=24:
         raise ValueError('Incomplete retirement/transcript')
     timings=[x for x in logs if 'timing_trial' in x]
@@ -88,7 +88,7 @@ def transcript(logs):
         raise ValueError('Missing paired timing')
     for i,t in enumerate(timings):
         if (t['timing_trial']!=i or t['warmup']!=(i<2) or t['first']!=i%2 or
-            t['calls']!=4 or t['full_array_pairs']!=9 or not t['matches_retained_reference'] or
+            t['calls']!=4 or t['full_array_pairs']!=8 or not t['matches_retained_reference'] or
             any(not math.isfinite(t[k]) or t[k]<=0 for k in ['parent_ms','candidate_ms'])):
             raise ValueError('Unmatched or invalid timing')
     used=timings[2:]
@@ -111,7 +111,7 @@ def check(root, wanted):
         raise ValueError('Fixture failed')
     hashes=[];proofs=0;total_bytes=0
     with gzip.open(root/'arrays.bin.gz','rb')as stream:
-        if read(stream,8)!=b'LIEHQV01':raise ValueError('Wrong array schema')
+        if read(stream,8)!=b'LIEHQV02':raise ValueError('Wrong array schema')
         for serial,n in enumerate(ROWS):
             retained={}
             for slot in SLOTS:

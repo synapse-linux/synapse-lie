@@ -1,0 +1,58 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "origin": "Local producer/consumer specialization of the pinned MIT HC combine and F16 up/mix ports. Preserve Gufo and ggml notices; no new donor import or model conversion.",
+  "parent_provenance": [
+    "third_party/gufo/qwen-hc-port.json",
+    "third_party/gufo/qwen-f16-projection-port.json"
+  ],
+  "numerical_contract": "Original F32 residual, gamma and multiply roundings; existing F16 down/SiLU and native F16/Q8 mixed publication. No new narrowing or reduction order.",
+  "candidate_functions": [
+    "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_115HcQ8NormViewMixILi256ELi128ELi1ELi4ELi2ELi8ELb1ELb0ELb0ELb1ELb1ELb0ELb0ELb0EEEvPKvPK6__halfPfmPKfPS6_PvSB_SB_",
+    "_ZN3lie8qwen_hip2hc20HcQ8NormViewProducerILb0EEEvPfPKfS5_jS5_S3_P6__halfjfS5_S3_S3_"
+  ],
+  "actual_model_callers": [
+    "Executor::ForwardBody",
+    "Executor::CombinePrepared",
+    "Executor::HcMixPrepared"
+  ],
+  "files": {
+    "include/lie/qwen_hc_q8_norm_view.h": "e1b9f0033dc0ae922a6339321f82ac37f7272d414ecef5d6d7a1d0174784e7c9",
+    "include/lie/hip_qwen_hc.h": "f6cfa054c866c3d5cdc529930db90e874ddf04287344563580610c5813f047c9",
+    "include/lie/hip_qwen_f16_projection.h": "2726f39c27d6d05b324e39bbae2228df7b74cfdf700ef3fcbbc41a5ab2843913",
+    "kernels/hip/qwen_flash/hc_combine.hpp": "ccac030a7810cba84257d07549cf2cb20c5cad6c1619ea00ac57e8003aa729e8",
+    "kernels/hip/qwen_flash/hc_combine_f32_half.inc": "08e40281ef224d63393cf5814341eb9b00528616d31730a143437ccc2950eaec",
+    "kernels/hip/qwen_flash/hc.hip": "3ad25d7b9cd17e68628d91ad70bda3319eec36344841cc899c8c18a7ed660c86",
+    "kernels/hip/qwen_flash/f16_projection.hip": "ad85527ffc807f13ef35ff9719216f784153a097eaf37d37c673fbc3ab870a42",
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "3a7b482a634dfbeab2f2ac7c4d1e6120ae8745e7bfbc845b7635a3c91048618a",
+    "adapters/gufo-state/qwen-hc-q8-norm-view-candidate-edits.json": "6c21d05cfd2f93a8e81751af80e24f064474d9e11c55a1ccc1a6beeef8091250"
+  },
+  "static_selection": {
+    "role": "hc.normalized-view.q8",
+    "phase": "ordinary-prefill",
+    "rows": 2048,
+    "hidden": 2560,
+    "streams": 4,
+    "rank": 320,
+    "parts": 3,
+    "down_up_storage": "original F16",
+    "gamma_residual_storage": "original F32",
+    "output": "F32/F16 and native Q8 activation tiles",
+    "selector": "lie_qwen_hqv_model_eligible plus explicit diagnostic build/mode",
+    "fallback_reason": [
+      "disabled",
+      "unsupported-target/profile",
+      "decode/MTP/batch",
+      "other-shape/storage",
+      "trace/steering",
+      "missing-half-stage"
+    ],
+    "post_enqueue_identity_mismatch": "error, never stale F32 fallback"
+  },
+  "built": true,
+  "component_launch_verified": true,
+  "actual_model_launch_verified": false,
+  "default_enabled": false,
+  "component_record": "docs/development/validation/qwen-hc-q8-normalized-view-production-2026-10-22.json",
+  "model_preparation_record": "docs/development/validation/qwen-hc-q8-normalized-view-model-preparation-2026-10-22.json"
+}

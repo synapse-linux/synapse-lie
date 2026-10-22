@@ -280,6 +280,21 @@ __global__ void HcCombineNextInjectKernel(float* res, const float* block_out,
 #undef LIE_HC_NEXT_INJECT
 }
 
+// Exact normalized view for the adjacent Q8-publishing HC mixer. Original
+// producer body and round barriers; only its separate F32 store is omitted.
+template<bool kMaterialize>
+__global__ void HcQ8NormViewProducer(float* res,const float* block_out,
+    const float* inject,std::uint32_t inject_parts,const float* gamma,float* xn,
+    __half* norm_half,std::uint32_t hidden,float eps,const float* next_w,
+    float* next_inject,float* norm_scales) {
+  constexpr bool kWaveScale=true;
+#define LIE_HC_NEXT_INJECT 1
+#define LIE_HC_Q8_NORM_VIEW 1
+#include "hc_combine_f32_half.inc"
+#undef LIE_HC_Q8_NORM_VIEW
+#undef LIE_HC_NEXT_INJECT
+}
+
 /// F32 MoE epilogue in LDS, followed by the original F32 combine's
 /// lane/chunk mapping and reduction tree. A shared row avoids reading each
 /// expert four times without materializing block_out in global memory.

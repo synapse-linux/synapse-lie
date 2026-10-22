@@ -169,6 +169,19 @@ extern "C" bool lie_hip_qwen_hc_combine_next_inject(float* res,
   return true;
 }
 
+extern "C" bool lie_hip_qwen_hc_q8_norm_view_produce(
+    const lie_qwen_hqv_binding* b,float eps,void* stream) {
+  if (!lie_qwen_hqv_valid(b) || !__builtin_isfinite(eps) || eps<=0) return false;
+  const auto f=[&](unsigned i){return static_cast<float*>(b->span[i].data);};
+  hipLaunchKernelGGL((lie::qwen_hip::hc::HcQ8NormViewProducer<false>),
+      dim3(b->rows),dim3(256),0,static_cast<hipStream_t>(stream),
+      f(LIE_QWEN_HQV_RES),f(LIE_QWEN_HQV_BLOCK),f(LIE_QWEN_HQV_INJECT),3,
+      f(LIE_QWEN_HQV_GAMMA),f(LIE_QWEN_HQV_NORMAL),
+      static_cast<__half*>(b->span[LIE_QWEN_HQV_NORM_HALF].data),2560,eps,
+      f(LIE_QWEN_HQV_NEXT_W),f(LIE_QWEN_HQV_NEXT),f(LIE_QWEN_HQV_SCALES));
+  return hipGetLastError()==hipSuccess;
+}
+
 extern "C" bool lie_hip_qwen_hc_combine_f32_half_native(float* res,
     const float* block_out, const float* inject, uint32_t inject_parts,
     const float* gamma, float* xn, void* norm_half_buffer, uint32_t n_tokens,

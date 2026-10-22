@@ -62,12 +62,12 @@ bad('equal-but-nonfinite-output',lambda:m.check_chunk(wrong,wrong,0,count,4))
 logs=[]
 for i,n in enumerate(m.ROWS):
     r=dict(record=i,rows=n,kind='timing-reference'if i==8 else'case'if i<10 else'graph',
-           full_array_pairs=9,exact=True,elided_unchanged=True,inject_inplace=True)
+           full_array_pairs=8,exact=True,elided_unchanged=True,inject_inplace=True,shared_half_arena=True)
     if i>=10:r.update(pattern=1 if i==10 else 2 if i==11 else 3,replay=max(0,i-12),nodes=6,bound_functions=5)
     logs.append(r)
 logs.extend(dict(timing_trial=i,warmup=i<2,first=i%2,calls=4,parent_ms=4.,candidate_ms=3.,
-    full_array_pairs=9,matches_retained_reference=True)for i in range(8))
-logs.append(dict(complete=True,records=15,graph_replays=5,array_pairs=135,timed_full_array_pairs=72,
+    full_array_pairs=8,matches_retained_reference=True)for i in range(8))
+logs.append(dict(complete=True,records=15,graph_replays=5,array_pairs=120,timed_full_array_pairs=64,
                  retired=True,archive_closed=True,model_inference=False))
 assert m.transcript(logs)['improving_pairs']==6
 for name,edit in [
@@ -76,6 +76,7 @@ for name,edit in [
     ('wrong-graph',lambda x:x[10].update(nodes=3)),
     ('wrong-kernel-binding',lambda x:x[10].update(bound_functions=3)),
     ('wrong-injection-alias',lambda x:x[0].update(inject_inplace=False)),
+    ('wrong-half-arena',lambda x:x[0].update(shared_half_arena=False)),
     ('unretired',lambda x:x[-1].update(retired=False)),
     ('wrong-timing-order',lambda x:x[-2].update(first=0)),
     ('missing-full-time-output-check',lambda x:x[-2].update(matches_retained_reference=False)),

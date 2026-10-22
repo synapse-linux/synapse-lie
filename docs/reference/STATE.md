@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state, RAM cache and optional SSD
 
+## Adjacent HC normalized-view scratch
+
+`lie/qwen_hc_q8_norm_view.h` owns the internal C17 borrowed-span contract and
+single-use ticket for an adjacent HC producer/down/mix sequence. It is not a
+KV/session cache and changes no snapshot bytes. All 16 pointer/extent identities
+must match; consuming on success or mismatch clears the ticket. A failed
+accepted producer publishes sticky failure for its adjacent consumer, which
+returns an error instead of reading the omitted F32 output.
+
+The down operation may read normalized F16 from the same arena that the later
+mix operation overwrites with mixed F16. Exact alias is permitted only after
+the down reads on the same ordered stream; partial overlap is refused. Exact
+input/next-injection alias also retains its existing ordering. The shared stage
+owner must still report the matching normalized half publication before use.
+No lock, allocation, new worker, cross-request retained state or synchronization
+is introduced. The model path is diagnostic-only for ordinary C1 PP2048;
+decode, MTP, batch, tracing, steering and unsupported shapes keep the native
+materialized route. These numerical kernels preserve original F32 roundings.
+
 The shared C17 state/cache/store owner accepts model-supplied component
 descriptors through `lie/state.h`. It owns immutable host state, capture/restore
 admission, identity/scope keys and the bounded SSD worker. Family codecs own

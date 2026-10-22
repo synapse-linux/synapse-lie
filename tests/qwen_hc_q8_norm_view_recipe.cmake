@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+include("${REPOSITORY}/tests/qwen_hc_mix_parallel_recipe.cmake")
+foreach(fragment
+    "lie_qwen_hqv_ticket q8_norm_view;"
+    "prefill_phase&&!session.mtp_enabled_&&!speculative"
+    "!session.LieSteeringActive()&&MtpTracePosition()==UINT32_MAX"
+    "nullptr,allow_q8_view?&q8_norm_view:nullptr"
+    "nullptr,allow_q8_view?&q8_norm_view:nullptr)"
+    "lie_qwen_hqv_valid(&binding)"
+    "lie_hip_qwen_hc_q8_norm_view_produce(&binding,c.rms_eps,stream_)"
+    "lie_qwen_hqv_fail(q8_view)"
+    "Accepted producer: never fall back"
+    "lie_qwen_stage_match(&stage_cache_,LIE_QWEN_STAGE_F16"
+    "lie_qwen_hqv_take(q8_view,&expected,eligible,half_ready)"
+    "No stale F32 fallback"
+    "reused_materialized || reused_deferred || use_q8_view"
+    "!use_q8_view && parallel_enabled"
+    "lie_hip_qwen_hc_q8_norm_view_mix(&view_binding,stream_)"
+    "span(LIE_QWEN_HQV_NORM_HALF,s_.x_half,n*dim*2)"
+    "span(LIE_QWEN_HQV_MIX_HALF,s_.x_half,n*h*2)"
+    "s_.hc_gate+n*c.hc_low_rank,n*4*4"
+    "LIE_DIAG_HC_Q8_NORM_VIEW")
+  string(FIND "${code}" "${fragment}" at)
+  if(at LESS 0)
+    message(FATAL_ERROR "HC normalized-view owner/phase/fallback lost ${fragment}")
+  endif()
+endforeach()
+if(format_code MATCHES "q8_norm_view|lie_qwen_hqv_")
+  message(FATAL_ERROR "Format-only caller acquired HC normalized view")
+endif()
+foreach(fragment "option(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC"
+    "exact HC normalized-view model comparison\" OFF)"
+    "HC normalized view requires optimized gfx1151")
+  string(FIND "${runtime}" "${fragment}" at)
+  if(at LESS 0)
+    message(FATAL_ERROR "HC normalized-view build gate lost ${fragment}")
+  endif()
+endforeach()
+message(STATUS "HC normalized-view ${HC_MOE_SIGNATURE} shared owner, stage alias, phase and failure propagation PASS; NOT-INFERENCE")

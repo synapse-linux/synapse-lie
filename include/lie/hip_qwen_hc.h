@@ -3,6 +3,7 @@
 #define LIE_HIP_QWEN_HC_H
 #include "lie/qwen_hc.h"
 #include "lie/qwen_hc_moe_next.h"
+#include "lie/qwen_hc_q8_norm_view.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -42,6 +43,11 @@ bool lie_hip_qwen_hc_combine_next_inject(float* res, const float* block_out,
     const float* inject, const float* gamma, float* xn, void* norm_half,
     const float* next_weights, float* next_inject, uint32_t rows,
     uint32_t hidden, uint32_t streams, uint32_t parts, float eps, void* stream);
+/* Exact F32 view, component-qualified but model diagnostic only. Validation
+ * precedes enqueue. A HIP failure after an accepted launch requires propagating
+ * failure; the owner must never retry the materialized producer on mutated res. */
+bool lie_hip_qwen_hc_q8_norm_view_produce(const lie_qwen_hqv_binding *,float eps,
+    void *stream);
 bool lie_hip_qwen_hc_combine_f32_half_native(float* res,
                       const float* block_out, const float* inject,
                       uint32_t inject_parts, const float* gamma, float* xn,

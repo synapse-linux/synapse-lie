@@ -4,6 +4,7 @@
 #include "lie/qwen_f16_projection.h"
 #include "lie/qwen_device_rope.h"
 #include "lie/qwen_hc_mix_parallel.h"
+#include "lie/qwen_hc_q8_norm_view.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -37,6 +38,9 @@ bool lie_hip_qwen_f16_hc_mix(lie_qwen_f16_projection_kind,const void *up,
     const void *low_rank,const void *xn,const float *inject_weights,float *mixed,
     void *mixed_half,void *mixed_q8,float *inject,uint32_t rows,uint32_t hidden,
     uint32_t rank,void *stream);
+/* Complete binding matches the adjacent producer; down reads finish on the
+ * same stream before this consumer may overwrite the shared half arena. */
+bool lie_hip_qwen_hc_q8_norm_view_mix(const lie_qwen_hqv_binding *,void *stream);
 /* Qualified component, internal model diagnostic until whole-model admission.
  * Validate borrowed ranges before enqueue. false after an accepted launch is
  * a HIP error: the owner must propagate it, never retry a fallback. */

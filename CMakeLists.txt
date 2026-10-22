@@ -977,6 +977,9 @@ if(BUILD_TESTING)
   add_executable(test-qwen-hc tests/test_qwen_hc.c)
   target_link_libraries(test-qwen-hc PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-hc-launch-and-state-contract COMMAND test-qwen-hc)
+  add_executable(test-qwen-hc-q8-norm-view tools/qualification/test-hc-q8-norm-view-binding.c)
+  target_link_libraries(test-qwen-hc-q8-norm-view PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-hc-q8-normalized-view-lifetime COMMAND test-qwen-hc-q8-norm-view)
   add_executable(test-qwen-hc-projection-route tests/test_qwen_hc_projection_route.cpp)
   target_compile_features(test-qwen-hc-projection-route PRIVATE cxx_std_20)
   target_link_libraries(test-qwen-hc-projection-route PRIVATE lie_qwen_matrix)
@@ -1822,6 +1825,10 @@ if(BUILD_TESTING)
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_moe_next_recipe.cmake)
   add_test(NAME qwen-hc-mix-parallel-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_mix_parallel_recipe.cmake)
+  add_test(NAME qwen-hc-q8-norm-view-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_q8_norm_view_recipe.cmake)
+  set_tests_properties(qwen-hc-q8-norm-view-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   set_tests_properties(qwen-hc-moe-next-source-contract qwen-hc-mix-parallel-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-hc-down-chain-source-contract COMMAND ${CMAKE_COMMAND}

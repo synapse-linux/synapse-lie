@@ -15,8 +15,11 @@
 namespace {
 constexpr size_t G=16,H=2560,D=10240,K=320;
 using Bytes=std::vector<unsigned char>;
-constexpr std::array<unsigned,8> published={LIE_HQV_RES,LIE_HQV_NORM_HALF,
-    LIE_HQV_NEXT,LIE_HQV_LOW,LIE_HQV_LOW_HALF,LIE_HQV_MIX,LIE_HQV_MIX_HALF,LIE_HQV_Q8};
+// The model reuses the normalized half arena for mixed half after down. Check
+// that entire GPU allocation once, including both the rewritten prefix and the
+// untouched normalized tail; do not fabricate a second slice's guard bytes.
+constexpr std::array<unsigned,7> published={LIE_HQV_RES,LIE_HQV_NORM_HALF,
+    LIE_HQV_NEXT,LIE_HQV_LOW,LIE_HQV_LOW_HALF,LIE_HQV_MIX,LIE_HQV_Q8};
 void require(bool b,const char* text) { if(!b)throw std::runtime_error(text); }
 void hip(hipError_t e) { if(e!=hipSuccess)throw std::runtime_error(hipGetErrorString(e)); }
 size_t width(unsigned slot) {
@@ -108,6 +111,8 @@ struct Fixture {
             // the next three partials. Keep allocation ownership independent.
             allocation[arm][LIE_HQV_NEXT]=allocation[arm][LIE_HQV_INJECT];
             binding[arm].span[LIE_HQV_NEXT]=binding[arm].span[LIE_HQV_INJECT];
+            allocation[arm][LIE_HQV_MIX_HALF]=allocation[arm][LIE_HQV_NORM_HALF];
+            binding[arm].span[LIE_HQV_MIX_HALF].data=binding[arm].span[LIE_HQV_NORM_HALF].data;
             require(lie_hqv_valid(&binding[arm]),"Valid in-place binding refused");
         }
         hip(hipStreamSynchronize(d.stream));
@@ -171,7 +176,7 @@ struct Fixture {
 }
 int main(int argc,char** argv) {
     if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
-        std::puts("{\"operator\":\"hc-q8-norm-view\",\"target\":\"gfx1151\",\"model_inference\":false,\"candidate_elides_F32_materialization\":true,\"F16_down_input_retained\":true,\"inject_inplace\":true}");return 0;
+        std::puts("{\"operator\":\"hc-q8-norm-view\",\"target\":\"gfx1151\",\"model_inference\":false,\"candidate_elides_F32_materialization\":true,\"F16_down_input_retained\":true,\"inject_inplace\":true,\"shared_half_arena\":true}");return 0;
     }
     if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;
     gzFile archive=nullptr;
@@ -179,7 +184,7 @@ int main(int argc,char** argv) {
         hipDeviceProp_t prop{};hip(hipGetDeviceProperties(&prop,0));
         require(!std::strncmp(prop.gcnArchName,"gfx1151",7)&&prop.warpSize==32,"GPU target mismatch");
         archive=gzopen(argv[2],"wb1x");require(archive,"Archive exists or unavailable");
-        const char magic[8]={'L','I','E','H','Q','V','0','1'};write(archive,magic,8);
+        const char magic[8]={'L','I','E','H','Q','V','0','2'};write(archive,magic,8);
         unsigned record=0,graphs=0;
         for(unsigned n:{96u,97u,127u,128u,257u,1024u,2047u,2048u,2049u}) {
             Fixture f(n,0);
@@ -187,7 +192,7 @@ int main(int argc,char** argv) {
             require(!lie_qualify_hc_q8_norm_view(&bad,false,f.d.stream)&&!lie_qualify_hc_q8_norm_view(&bad,true,f.d.stream),"Malformed span enqueued");
             for(unsigned arm=0;arm<2;++arm)f.launch(arm);
             f.compare(archive,record,true);
-            std::printf("{\"record\":%u,\"rows\":%u,\"kind\":\"case\",\"full_array_pairs\":9,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true}\n",record++,n);std::fflush(stdout);
+            std::printf("{\"record\":%u,\"rows\":%u,\"kind\":\"case\",\"full_array_pairs\":8,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true,\"shared_half_arena\":true}\n",record++,n);std::fflush(stdout);
             if(n==2048) {
                 std::vector<Bytes> reference;
                 for(unsigned trial=0;trial<8;++trial) {
@@ -200,10 +205,10 @@ int main(int argc,char** argv) {
                     }
                     const auto values=f.compare(archive,record,trial==0);
                     if(trial==0){reference=values;
-                        std::printf("{\"record\":%u,\"rows\":2048,\"kind\":\"timing-reference\",\"full_array_pairs\":9,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true}\n",record++);
+                        std::printf("{\"record\":%u,\"rows\":2048,\"kind\":\"timing-reference\",\"full_array_pairs\":8,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true,\"shared_half_arena\":true}\n",record++);
                     } else require(values==reference,"Timed full arrays differ from retained reference");
                     require(std::isfinite(elapsed[0])&&std::isfinite(elapsed[1])&&elapsed[0]>0&&elapsed[1]>0,"Invalid complete-chain time");
-                    std::printf("{\"timing_trial\":%u,\"warmup\":%s,\"first\":%u,\"calls\":4,\"parent_ms\":%.9g,\"candidate_ms\":%.9g,\"full_array_pairs\":9,\"matches_retained_reference\":true}\n",trial,trial<2?"true":"false",trial&1,double(elapsed[0]),double(elapsed[1]));std::fflush(stdout);
+                    std::printf("{\"timing_trial\":%u,\"warmup\":%s,\"first\":%u,\"calls\":4,\"parent_ms\":%.9g,\"candidate_ms\":%.9g,\"full_array_pairs\":8,\"matches_retained_reference\":true}\n",trial,trial<2?"true":"false",trial&1,double(elapsed[0]),double(elapsed[1]));std::fflush(stdout);
                 }
             }
             f.d.close();
@@ -243,13 +248,13 @@ int main(int argc,char** argv) {
                 const auto values=f.compare(archive,record,true);
                 if(replay)require(values[5]!=last_mix,"Changed-input graph ignored its new input");
                 last_mix=values[5];
-                std::printf("{\"record\":%u,\"rows\":128,\"kind\":\"graph\",\"pattern\":%u,\"replay\":%u,\"nodes\":6,\"bound_functions\":5,\"full_array_pairs\":9,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true}\n",record++,pattern,replay);
+                std::printf("{\"record\":%u,\"rows\":128,\"kind\":\"graph\",\"pattern\":%u,\"replay\":%u,\"nodes\":6,\"bound_functions\":5,\"full_array_pairs\":8,\"exact\":true,\"elided_unchanged\":true,\"inject_inplace\":true,\"shared_half_arena\":true}\n",record++,pattern,replay);
                 ++graphs;
             }
             f.d.close();
         }
         require(gzclose(archive)==Z_OK,"Archive close");archive=nullptr;
-        std::printf("{\"complete\":true,\"records\":%u,\"graph_replays\":%u,\"array_pairs\":%u,\"timed_full_array_pairs\":72,\"retired\":true,\"archive_closed\":true,\"model_inference\":false}\n",record,graphs,record*9);return 0;
+        std::printf("{\"complete\":true,\"records\":%u,\"graph_replays\":%u,\"array_pairs\":%u,\"timed_full_array_pairs\":64,\"retired\":true,\"archive_closed\":true,\"model_inference\":false}\n",record,graphs,record*8);return 0;
     } catch(const std::exception& e) {
         if(archive)gzclose(archive);std::fprintf(stderr,"HC Q8 norm-view qualification failed: %s\n",e.what());return 1;
     }
