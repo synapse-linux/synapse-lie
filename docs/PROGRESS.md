@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — offline Gemma4 and Qwen3.6 recipes retained on develop
+
+The offline conversion wrappers and guides are imported from
+`feature/gemma4-26b-antirez-quant@fc7dad797` and
+`feature/qwen36-antirez-quant@b0dce521a`, together with the small historical
+Gemma header/dry-run receipt. Original-model conversion remains subject to the
+coordination protocol; this integration performs no model hashing, conversion,
+GPU execution or publication.
+
+Synthetic regression checks found and corrected acceptance of duplicate tensor
+names in both audits, equal short reads in Gemma's fixed-tensor byte comparison,
+and Qwen dry-runs overwriting existing output-associated overrides/logs. Thirteen
+CPU policy tests pass, also through `quantization-recipes-cpu` in the optional
+Python CTest composition. Configuring `LIE_LEGACY_PYTHON_TESTS` ON or OFF
+succeeds. These checks
+cover metadata/layout, calibration, precision rules and artifact protection;
+they do not qualify full-model conversion or numerical/model quality.
+
+Qwen's ignored local Hugging Face staging directory contains a model card,
+Apache 2.0 model license, quantization manifest and payload checksum. Those
+four files are preserved verbatim with provenance under
+[`data/model-recipes/qwen36/`](../data/model-recipes/qwen36/). The weights,
+upload caches and conversion logs are not imported. No dedicated upload script
+was found, and remote publication was not verified. See the
+[recipe index and test instructions](../data/model-recipes/README.md).
+Local command logs and actual exit codes, including the initial failing
+regressions, are retained under
+`evidence/model-quantization-recipes-2026-10-22/`.
+The [validation receipt](development/validation/model-quantization-recipes-2026-10-22.json)
+records commands, exit codes and limits.
+
 
 ## October 20 — C audit closes a generation dispatch-gate race
 

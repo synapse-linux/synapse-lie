@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+Offline conversion recipes are available for
+[Gemma 4 routed experts](docs/development/GEMMA4-ROUTED-QUANT.md) and
+[Qwen3.6 IQ2/Q2/Q8](docs/development/QWEN36-ANTIREZ-QUANT.md), with
+[retained publication metadata](data/model-recipes/README.md). Runtime support
+and model quality require their own qualification.
+
 The shared-core corpus walk now uses
 [automatic temporary checkpoints and replay](docs/development/DS4-BENCH-CACHE-PARITY-2026-10-20.md),
 independently of serving cache quotas. This new path has CPU contract tests;

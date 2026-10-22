@@ -21,6 +21,9 @@ Implementation planning and validation, separate from user benchmarks.
 - [Read-only DS4 coverage comparison](DS4-COVERAGE.md).
 - [Long-context prefill: measurements and optimization boundaries](PREFILL-ANALYSIS.md).
 - [Benchmark closure and the 1M context gate](TEST-COVERAGE-LONG-CONTEXT.md).
+- [Gemma 4 routed-expert conversion recipe](GEMMA4-ROUTED-QUANT.md).
+- [Qwen3.6 routed-expert conversion recipe and Hugging Face staging files](QWEN36-ANTIREZ-QUANT.md).
+- [Offline recipe tests and retained model publication metadata](../../data/model-recipes/README.md).
 
 ## Validation protocols
 

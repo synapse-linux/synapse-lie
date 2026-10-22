@@ -1,0 +1,28 @@
+{
+  "source_branch": "feature/qwen36-antirez-quant",
+  "source_commit": "b0dce521ae098abf3398c528d341e641128573e4",
+  "source_staging_directory": "run/hf-upload/Qwen3.6-35B-A3B-IQ2XXS-Q2K-Q8-GGUF",
+  "files_copied_verbatim": [
+    {
+      "file": "huggingface/README.md",
+      "sha256": "3810ad3dcdd706a72b36a14bd69bfbfb8e9b14ac121316caf7d4077c70d2f37f"
+    },
+    {
+      "file": "huggingface/LICENSE",
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    {
+      "file": "huggingface/quantization.json",
+      "sha256": "e5ab03283b42c1b7ab0ec68e4855816464cb3100f3e4397727e8b9956b039a60"
+    },
+    {
+      "file": "huggingface/SHA256SUMS",
+      "sha256": "b480320b872a8778e17ab6aed7be405c21a126d5176c76319e95a81ad87108ab"
+    }
+  ],
+  "model_license": "Apache-2.0",
+  "weights_included": false,
+  "remote_publication_verified": false,
+  "source_staging_files_were_tracked": false,
+  "source_commit_scope": "Recipe checkout HEAD; the Hugging Face staging files were local ignored artifacts."
+}

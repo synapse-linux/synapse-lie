@@ -1,0 +1,42 @@
+{
+  "format": "GGUF",
+  "recipe": "qwen36-routed-IQ2_XXS-Q2_K-other-Q8_0-or-higher",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "source": {
+    "repository": "ggml-org/Qwen3.6-35B-A3B-GGUF",
+    "revision": "baec3ebee244827cda0f4557eafa8b28f7545fa6",
+    "filename": "Qwen3.6-35B-A3B-BF16.gguf",
+    "bytes": 69376637248,
+    "sha256": "2f33e1b02728bf63bde20fb675f734fd4e1e67f0f13aeeb92045f93f3512c9cf"
+  },
+  "imatrix": {
+    "repository": "unsloth/Qwen3.6-35B-A3B-GGUF",
+    "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+    "filename": "imatrix_unsloth.gguf_file",
+    "sha256": "1ff7ed0501e6abe596ffe0be0d6756d15a433358ba7537e4dd75ca9084a2bed2",
+    "chunks": 76
+  },
+  "quantizer": {
+    "repository": "ggml-org/llama.cpp",
+    "revision": "e60eff95fda7b6e46bf402a8e9f1e86d88ab29c8"
+  },
+  "output": {
+    "filename": "Qwen3.6-35B-A3B-IQ2XXS-Q2K-Q8.gguf",
+    "bytes": 11737315584,
+    "sha256": "7d7125c3a94ea7f82c603e33fd5a858048871ec59ebead6f19f33ff68c1f14ff",
+    "tensor_types": {
+      "IQ2_XXS": 80,
+      "Q2_K": 40,
+      "Q8_0": 312,
+      "F32": 301
+    },
+    "byte_exact_singleton_reshapes": 40
+  },
+  "validation": {
+    "tensor_layout_audit": "passed",
+    "sha256": "verified",
+    "inference_quality": "not_qualified",
+    "runtime_compatibility": "not_qualified",
+    "performance": "not_qualified"
+  }
+}

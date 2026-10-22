@@ -1,0 +1,27 @@
+{
+  "status": "header-and-imatrix-inspection-plus-sparse-fixture-dry-run; no complete model conversion",
+  "model": "google/gemma-4-26B-A4B-it",
+  "source_revision": "bb4531cda34d1ea09d9814959ed4d5833cf2a4c8",
+  "source_sha256_from_repository_api": "463c88dbc5f692e812013e6449253eae4cff0fc10fbbd8d0f038d3690f03eb72",
+  "source_bytes_from_http_content_range": 50505137152,
+  "http_range_status": 206,
+  "header_bytes_received": 16777216,
+  "parsed_header_end": 15823931,
+  "tensor_count": 658,
+  "routed_gate_up_tensors": 30,
+  "routed_down_tensors": 30,
+  "fixed_original_tensors": 598,
+  "imatrix_sha256": "8065033ecc77d819b6bca2fe1ae5e0b0e63b2ab2cb1221663a7d7265ee7f28e9",
+  "imatrix_chunks": 141,
+  "uncalibrated_distinct_experts": [[0, 42], [0, 82], [1, 17], [1, 126], [2, 89], [5, 12]],
+  "llama_cpp_commit": "e60eff95fda7b6e46bf402a8e9f1e86d88ab29c8",
+  "dry_runs": [
+    {"down_type": "Q2_0", "exit_code": 0, "changed_routed": 60, "changed_fixed": 0, "quantized_tensor_payload_mib": 10375.67},
+    {"down_type": "IQ4_NL", "exit_code": 0, "changed_routed": 60, "changed_fixed": 0, "quantized_tensor_payload_mib": 12417.55}
+  ],
+  "limitations": [
+    "The sparse dry-run fixture contains only the GGUF header, not model weights",
+    "No conversion, numerical quality, GPU performance or LIE runtime support was tested",
+    "The complete BF16 source SHA-256 was not calculated locally"
+  ]
+}

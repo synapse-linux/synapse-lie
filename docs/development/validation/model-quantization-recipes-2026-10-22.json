@@ -1,0 +1,66 @@
+{
+  "schema": "synapse-lie.validation.v1",
+  "date": "2026-10-22",
+  "scope": "Selective integration of the offline Gemma4 and Qwen3.6 conversion recipes and Qwen Hugging Face metadata; no historical runtime branch merge.",
+  "source_commits": {
+    "feature/gemma4-26b-antirez-quant": "fc7dad7978562f320aac550305b2b5d745796af0",
+    "feature/qwen36-antirez-quant": "b0dce521ae098abf3398c528d341e641128573e4"
+  },
+  "results": [
+    {
+      "command": "cmake -S . -B /tmp/lie-quantization-recipes-cpu-20261022 -G Ninja -DBUILD_TESTING=ON -DLIE_CORE_ONLY=ON -DLIE_LEGACY_PYTHON_TESTS=ON -DLIE_GUFO_SOURCE_TESTS=OFF -DLIE_CUDA_KERNELS=OFF -DLIE_SANITIZERS=ON -DPython3_EXECUTABLE=/usr/bin/python3",
+      "exit_code": 0,
+      "log": "evidence/model-quantization-recipes-2026-10-22/configure.log"
+    },
+    {
+      "command": "cmake -S . -B /tmp/lie-quantization-recipes-cpu-off-20261022 -G Ninja -DBUILD_TESTING=ON -DLIE_CORE_ONLY=ON -DLIE_LEGACY_PYTHON_TESTS=OFF -DLIE_GUFO_SOURCE_TESTS=OFF -DLIE_CUDA_KERNELS=OFF",
+      "exit_code": 0,
+      "log": "evidence/model-quantization-recipes-2026-10-22/configure-off.log"
+    },
+    {
+      "command": "python3 -B tests/test_quantization_recipes.py -v",
+      "exit_code": 0,
+      "log": "evidence/model-quantization-recipes-2026-10-22/tests.log"
+    },
+    {
+      "command": "ctest --test-dir /tmp/lie-quantization-recipes-cpu-20261022 -R '^quantization-recipes-cpu$' --output-on-failure -V",
+      "exit_code": 0,
+      "log": "evidence/model-quantization-recipes-2026-10-22/ctest.log"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "policy_tests_passed": 13,
+  "ctest_passed": 1,
+  "optional_registration": {
+    "LIE_LEGACY_PYTHON_TESTS_ON": 1,
+    "LIE_LEGACY_PYTHON_TESTS_OFF": 0,
+    "both_configures_exit_code": 0
+  },
+  "retained_initial_regression": {
+    "command": "python3 -B tests/test_quantization_recipes.py",
+    "exit_code": 1,
+    "failed_checks": 5,
+    "log": "evidence/model-quantization-recipes-2026-10-22/initial-tests.log",
+    "corrected": "Duplicate tensor acceptance in both audits; equal truncated fixed-tensor reads in Gemma; existing output/partial-associated metadata overwritten by Qwen dry-run."
+  },
+  "huggingface": {
+    "found_staging_files": [
+      "README.md",
+      "LICENSE",
+      "quantization.json",
+      "SHA256SUMS"
+    ],
+    "retained_directory": "data/model-recipes/qwen36/huggingface",
+    "files_copied_verbatim": true,
+    "dedicated_upload_script_found": false,
+    "remote_publication_verified": false
+  },
+  "limits": [
+    "Synthetic CPU policy/metadata fixtures only, with NumPy available. No original-weight conversion, model SHA-256, GPU execution or remote upload was performed.",
+    "The CMake test composition enables sanitizers on C/C++ targets; these recipe checks execute Python and do not constitute an ASan/UBSan qualification of a numerical converter.",
+    "The original upstream llama.cpp pin is retained; gguf-py and the real converter are not invoked by these fixtures."
+  ]
+}
