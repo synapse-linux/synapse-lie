@@ -42,16 +42,16 @@ that BTF signature; CO-RE relocates minimal metadata fields and refuses missing
 types/fields. It never assumes the structure offsets from a different kernel.
 
 Admission uses inode **and superblock device** and overlap with a logical
-request byte interval. Btrfs's `inode.i_sb.s_dev` can differ from `stat.st_dev`
+request byte interval, plus the **Btrfs root object ID**. Btrfs's
+`inode.i_sb.s_dev` can differ from `stat.st_dev`
 for a subvolume; bind the former to a separately qualified same-boot filemap
 observation. Do not guess it from `stat`. Kernel decompression workers need not
 share the requesting process's UID or group, so filtering by caller UID loses
 the work of interest. Only matching request metadata enters the event stream.
-The v1 filter does not distinguish Btrfs subvolume roots that reuse the same
-inode number on that superblock. The private fixture uses one known subvolume;
-before attributing original-model activity, add/qualify a root identity gate or
-otherwise establish that matching callbacks belong to that file. An inode/
-device match alone is not globally unique across Btrfs subvolumes.
+The current v2 filter obtains `btrfs_inode.root->root_key.objectid` through
+CO-RE and requires `--root-id`. It distinguishes subvolumes that reuse an inode
+number on one superblock. The older R239 v1 artifacts remain qualified only
+for their private-file scope and are decoded with their saved v1 decoder.
 
 The host opens bounded maps/ring and three links, reports their actual IDs,
 drops root and sets `NO_NEW_PRIVS` before admitting target callbacks. Kprobes
@@ -65,11 +65,13 @@ links in that order. Lost records, metadata/map/clock/nesting errors, outstandin
 frames or zero selected events prevent success. Independently verify owned
 PID/start/groups and reported program/link IDs absent after exit.
 
-`decompression-wire.h` defines little-endian `LIEZSTD1` /88-byte records.
+`decompression-wire.h` defines little-endian `LIEZSTD2` /96-byte records;
+configuration is48bytes. Every event records the matched root ID.
 The event's offset/bytes are the **original logical BIO request**, not compressed
 device sectors, decompressed extent size or physical storage bytes. CPU time
 comes from scheduler transitions within the inclusive callback. It includes
-observer/inclusive callback work and is not an isolated zstd algorithm cost.
+observer/inclusive callback work and interrupt residency between scheduler
+transitions; it is not an isolated zstd algorithm cost or cycle count.
 Workspace acquisition, block I/O and other work outside that callback remain
 unmeasured. Correlate matching callbacks with independently observed read frames;
 do not assign other activity or sum parallel callbacks as wall critical path.
@@ -80,8 +82,9 @@ do not assign other activity or sum parallel callbacks as wall critical path.
 creates two1MiB files. It verifies encoded FIEMAP extents without changing
 compression policy, checks every read byte, and applies DONTNEED **only** to
 those files. Correct-target cold/repeated reads must yield successful callbacks;
-decoy and warm reads must yield no selected events. A separate wrong-device
-capture must remain empty and exit1. An absent/unusable probe is not a pass.
+decoy and warm reads must yield no selected events. Separate wrong-device and
+wrong-root captures must remain empty and exit1. An absent/unusable probe is
+not a pass.
 `review-decompression-private.py` independently replays the saved capture and
 these controls, using the exact hash-bound decoder staged with the fixture.
 Never apply this fixture's private eviction step to original model files or

@@ -10,7 +10,9 @@
 #define CORE __attribute__((preserve_access_index))
 struct super_block { __u32 s_dev; } CORE;
 struct inode { struct super_block *i_sb; unsigned long i_ino; } CORE;
-struct btrfs_inode { struct inode vfs_inode; } CORE;
+struct btrfs_key { __u64 objectid; } CORE;
+struct btrfs_root { struct btrfs_key root_key; } CORE;
+struct btrfs_inode { struct btrfs_root *root; struct inode vfs_inode; } CORE;
 struct bvec_iter { __u32 bi_size; } CORE;
 struct bio { struct bvec_iter bi_iter; } CORE;
 struct btrfs_bio {
@@ -96,9 +98,10 @@ int decomp_enter(struct pt_regs *ctx) {
     struct btrfs_bio *original = 0;
     struct btrfs_inode *owner = 0;
     struct super_block *sb = 0;
+    struct btrfs_root *root = 0;
     unsigned long inode = 0;
     __u32 device = 0, bytes = 0;
-    __u64 offset = 0;
+    __u64 offset = 0, root_id = 0;
     __u8 compression = 0;
     READ(c, original, cb->orig_bbio);
     if (!original) { INC(c, read_errors); return 0; }
@@ -108,6 +111,9 @@ int decomp_enter(struct pt_regs *ctx) {
     READ(c, sb, owner->vfs_inode.i_sb);
     READ(c, device, sb->s_dev);
     if (device != cfg->device) return 0;
+    READ(c, root, owner->root);
+    READ(c, root_id, root->root_key.objectid);
+    if (root_id != cfg->root_id) return 0;
     READ(c, offset, original->file_offset);
     /* Original logical request bytes, NOT the compressed BIO/storage bytes. */
     READ(c, bytes, original->bio.bi_iter.bi_size);
@@ -120,7 +126,7 @@ int decomp_enter(struct pt_regs *ctx) {
         .version = LIE_DECOMP_VERSION, .size = sizeof(f->event),
         .start_ns = at, .offset = offset, .bytes = bytes, .inode = inode,
         .cookie = cfg->cookie, .device = device, .tid = tid,
-        .tgid = id >> 32, .compression = compression
+        .tgid = id >> 32, .compression = compression, .root_id = root_id
     };
     f->running_since = at;
     f->selected_depth = f->depth;

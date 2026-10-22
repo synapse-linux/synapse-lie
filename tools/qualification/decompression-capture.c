@@ -47,25 +47,25 @@ static bool number(const char *text, uint64_t max, uint64_t *out) {
 }
 static bool parse(int argc, char **argv, struct options *o) {
     const char *names[] = {"--seconds", "--max-events", "--inode", "--device",
-        "--begin", "--end", "--cookie", "--uid", "--gid", "--object"};
-    uint64_t values[9] = {0}, maxima[] = {1800, 4000000, UINT64_MAX,
-        UINT32_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX, INT_MAX, INT_MAX};
+        "--begin", "--end", "--cookie", "--uid", "--gid", "--root-id", "--object"};
+    uint64_t values[10] = {0}, maxima[] = {1800, 4000000, UINT64_MAX,
+        UINT32_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX, INT_MAX, INT_MAX, UINT64_MAX};
     unsigned seen = 0;
     for (int i = 1; i < argc; i += 2) {
         if (i + 1 == argc) return false;
         unsigned key = 0;
-        while (key < 10 && strcmp(argv[i], names[key])) ++key;
-        if (key == 10 || (seen & (1u << key))) return false;
+        while (key < 11 && strcmp(argv[i], names[key])) ++key;
+        if (key == 11 || (seen & (1u << key))) return false;
         seen |= 1u << key;
-        if (key == 9) { if (!argv[i + 1][0]) return false; o->object = argv[i + 1]; }
+        if (key == 10) { if (!argv[i + 1][0]) return false; o->object = argv[i + 1]; }
         else if (!number(argv[i + 1], maxima[key], &values[key])) return false;
     }
-    if (seen != 1023 || !values[0] || !values[1] || !values[2] ||
-        !values[3] || values[4] >= values[5] || !values[6] || !values[7] || !values[8]) return false;
+    if (seen != 2047 || !values[0] || !values[1] || !values[2] ||
+        !values[3] || values[4] >= values[5] || !values[6] || !values[7] || !values[8] || !values[9]) return false;
     o->seconds = values[0]; o->max_events = values[1];
     o->uid = values[7]; o->gid = values[8];
     o->cfg = (struct lie_decomp_config){.inode = values[2], .device = (__u32)values[3],
-        .begin = values[4], .end = values[5], .cookie = values[6]};
+        .begin = values[4], .end = values[5], .cookie = values[6], .root_id = values[9]};
     return true;
 }
 static bool valid_event(const struct lie_decomp_event *e, size_t size,
@@ -73,6 +73,7 @@ static bool valid_event(const struct lie_decomp_event *e, size_t size,
     return size == sizeof(*e) && e->size == sizeof(*e) &&
         e->version == LIE_DECOMP_VERSION && !e->reserved &&
         e->inode == c->inode && e->device == c->device && e->cookie == c->cookie &&
+        e->root_id == c->root_id &&
         e->tid && e->compression == 3 && e->start_ns && e->end_ns >= e->start_ns &&
         e->cpu_ns <= e->end_ns - e->start_ns && e->bytes &&
         e->offset <= UINT64_MAX - e->bytes &&
@@ -126,18 +127,19 @@ static bool counts_ok(const struct lie_decomp_counts *c, const struct output *o)
         !c->nested_errors && !c->switch_errors && !o->failed;
 }
 static bool self_test(void) {
-    struct lie_decomp_config c = {.inode = 7, .device = 9, .begin = 100, .end = 200, .cookie = 11};
-    struct lie_decomp_event e = {.version = 1, .size = sizeof(e), .start_ns = 10,
+    struct lie_decomp_config c = {.inode = 7, .device = 9, .begin = 100, .end = 200, .cookie = 11, .root_id = 257};
+    struct lie_decomp_event e = {.version = LIE_DECOMP_VERSION, .size = sizeof(e), .start_ns = 10,
         .end_ns = 30, .cpu_ns = 8, .offset = 80, .bytes = 40, .inode = 7,
-        .device = 9, .tid = 3, .cookie = 11, .compression = 3};
+        .device = 9, .tid = 3, .cookie = 11, .compression = 3, .root_id = 257};
     bool ok = valid_event(&e, sizeof(e), &c);
     struct lie_decomp_event bad = e;
 #define BAD(field, value) do { bad = e; bad.field = (value); \
     ok = ok && !valid_event(&bad, sizeof(bad), &c); } while (0)
-    BAD(version, 2); BAD(size, 0); BAD(reserved, 1); BAD(start_ns, 31);
+    BAD(version, 1); BAD(size, 0); BAD(reserved, 1); BAD(start_ns, 31);
     BAD(cpu_ns, 21); BAD(inode, 8); BAD(device, 8); BAD(cookie, 12);
     BAD(offset, UINT64_MAX); BAD(offset, 200); BAD(bytes, 20);
     BAD(bytes, 0); BAD(tid, 0); BAD(compression, 2);
+    BAD(root_id, 258);
 #undef BAD
     ok = ok && !valid_event(&e, sizeof(e) - 1, &c);
     struct lie_decomp_counts totals = {.selected = 1, .completed = 1};
@@ -157,7 +159,7 @@ int main(int argc, char **argv) {
     struct options o = {0};
     if (!parse(argc, argv, &o)) {
         fputs("Usage: decompression-capture --self-test | --object FILE --seconds N "
-            "--max-events N --inode N --device N --begin N --end N --cookie N --uid N --gid N\n", stderr);
+            "--max-events N --inode N --device N --root-id N --begin N --end N --cookie N --uid N --gid N\n", stderr);
         return 2;
     }
     uint16_t endian = 1;
@@ -207,7 +209,7 @@ int main(int argc, char **argv) {
         geteuid() != o.uid || getegid() != o.gid || prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0)) {
         reason = "credential_drop_failed"; goto cleanup;
     }
-    if (setvbuf(stdout, NULL, _IOFBF, 65536) || fwrite("LIEZSTD1", 8, 1, stdout) != 1) goto cleanup;
+    if (setvbuf(stdout, NULL, _IOFBF, 65536) || fwrite("LIEZSTD2", 8, 1, stdout) != 1) goto cleanup;
     output.bytes = 8;
     o.cfg.accept_new = 1;
     if (bpf_map_update_elem(cfg_fd, &zero, &o.cfg, BPF_ANY)) goto cleanup;

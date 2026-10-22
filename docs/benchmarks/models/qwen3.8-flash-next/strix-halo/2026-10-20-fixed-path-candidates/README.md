@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Current-model decompression/read-service through128K](DECOMPRESSION-SERVICE-128K.md):
+192diagnostic jobs, identical frozen/local review,58hashes and external release
+pass. Root-qualified callback intervals overlap70.827–74.170%of reader-service
+time; outside-callback waits and all192points remain. This is not a throughput
+gain or a pure-codec critical-path fraction. NormalR223 stays selected.
+
 [Buffered NORMAL/RANDOM through 128K](ROW-RANDOM-BUFFERED-128K.md): all 512 jobs,
 85 hashes and independent review/replay pass. PP has 27 positive/37 negative
 depths, AR 8 positive/56 negative. Favorable PP cells are retained, but RANDOM

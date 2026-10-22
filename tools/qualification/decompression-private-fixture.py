@@ -93,17 +93,18 @@ def main():
                                         sha256=hashlib.sha256(payload).hexdigest(),
                                         encoded_extents=extents(fd, len(payload))))
         assert record["files"][0]["inode"] != record["files"][1]["inode"]
-        for label, device, expected_exit in (("target", plan["filemap_device"], 0),
-                                              ("wrong-device", plan["filemap_device"] + 1, 1)):
+        for label, device, root_id, expected_exit in (("target", plan["filemap_device"], plan["root_id"], 0),
+                    ("wrong-device", plan["filemap_device"] + 1, plan["root_id"], 1),
+                    ("wrong-root", plan["filemap_device"], plan["root_id"] + 1, 1)):
             config = dict(inode=record["files"][0]["inode"], device=device, begin=0,
-                          end=len(payload), cookie=plan["cookie"])
+                          end=len(payload), cookie=plan["cookie"], root_id=root_id)
             save(directory / f"{label}-config.json", config)
             command = ["sudo", "-n", "--", str(directory / "decompression-capture"),
                        "--object", str(directory / "decompression-probe.bpf.o"),
                        "--seconds", str(plan["collector_seconds"]), "--max-events", "10000",
                        "--uid", str(os.getuid()), "--gid", str(os.getgid())]
             for key, value in config.items():
-                command += ["--" + key, str(value)]
+                command += ["--" + key.replace("_", "-"), str(value)]
             capture = dict(label=label, argv=command, reads=[], expected_exit_code=expected_exit)
             record["captures"].append(capture)
             helper = None

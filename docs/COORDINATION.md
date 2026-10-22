@@ -1,5 +1,92 @@
 # DS4 / synapse-lie coordination
 
+## October22 — R242 strongly closed, replayed and externally released
+
+Plan `089c54e1eb6361a6b98defa420c318190381e74f3483cf0eaad614686b2e81fc`
+completes three128K original-model walks/192jobs, both masked preflights,
+frozen review and identical independent CPU replay. All58collected hashes pass.
+Strong closure SHA256
+`95775309e0ac59a84b7cf308a1738761caa8bbc20640aade2f12041660824202`;
+release SHA256
+`a4883b46c69c04c6819a065d478b4855349309e6e2301c5f7048ef732384025e`
+at `2026-10-22T21:08:01.594373Z`. Two external scans find owned PID/start/
+groups and exact six program/six link IDs absent, KFD empty; original boot/model
+metadata and exact registry receipts match. Ports were not in scope. Original-
+FD/GLM-off waivers apply without held/released-lock claims. No owned job, probe,
+waiter, reservation or future grant remains. No later GPU window is frozen or
+admitted. Initial R241 pre-admission failure and local replay path failure
+remain; no original-model rerun or gate removal was used to repair them.
+The selected normal R223 product/numerical module is unchanged. These
+read/decompression observations are not throughput or task-quality admission.
+[All points, callbacks, ledger limits and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DECOMPRESSION-SERVICE-128K.md).
+
+## October22 — R242 corrected diagnostic frozen after pre-admission refusal
+
+R241 exits1 before admission, model execution or probe attachment: its inherited
+preflight tries the deliberately unstaged `qwen-reference`. Staged inputs and
+failed strong closure remain; there is no R241 registry admission/release.
+Freshly frozen `lie-q2-decompression-service128k-20261022-r242`, plan SHA256
+`089c54e1eb6361a6b98defa420c318190381e74f3483cf0eaad614686b2e81fc`,
+corrects that preflight inventory and run/cookie identity only. Same saved
+R223 numerical module, observer, original physical inputs, three128K diagnostic
+walks and all R241 limits/closure rules below. Actual stage modes/five rejection
+controls and the missing-preflight-reference regression check pass on CPU.
+Fresh live gates remain mandatory. No future grant or claimed lock ownership.
+
+R242 is admitted `2026-10-22T20:58:05.262208Z`, supervisor PID/start
+25428/10385270. Bench build-info and collector self-test exit0. The first
+full128K walk/capture exits0 with506044events, zero loss/read/map/clock/nesting/
+switch errors and drained frames/closed links; later cases and final review/
+strong closure/release/external verification remain pending.
+
+## October22 — R241 original-model decompression diagnostic frozen
+
+`lie-q2-decompression-service128k-20261022-r241`, frozen plan SHA256
+`d1242c97b551bb9a9f83f88bc62b2eb12ec85cca60c8ed3cb5f8d7b0eacb9e4c`,
+uses the selected R223 numerical module unchanged in a link-only read-service
+observer. Three original-model C1 AR PP2048/TG1 corpus walks through128K,
+decomp-a/observer/decomp-b, retain every64depths/input/output/cache witness.
+The two decompression captures use the R240 root-qualified exact host/object
+bytes, inode3116203/superblock34/root257 and only the frozen PLE byte interval.
+Independent per-read/decoder timestamps and callback CPU/offCPU intervals are
+associated temporally, without labelling parallel CPU sums critical-path time.
+This is diagnostic, not throughput or task-quality qualification.
+
+Each command<=900s, whole<=3000s, CPU100C; collector<=800s/one million events,
+4MiBring/4096frames. Root drops before readiness; owned links/maps remain
+unpinned and drain at exit. Fresh registry/boot/KFD/model metadata/memory/library/
+BTF gates precede stage; bench build-info and collector self-test are GPU masked.
+Standing original-five-FD/GLM-off waivers apply, with no lock claims. Owned
+workload/group strong closure, release and independent external PID/group/KFD/
+program/link checks are mandatory. No model hash/change/conversion, global cache
+eviction, remote build/install/tuning, benchmark/Harbor change, foreign cleanup
+or future grant. Five real stage rejection controls and overlap/crossing interval
+ledgers pass on CPU. R240 r2 private root/device controls and external retirement
+pass; its r1 pre-attachment CLI failure remains retained. No model job starts
+until the fresh live barrier passes.
+
+## October22 — R240 Btrfs root-filter calibration frozen
+
+CPU-private `lie-r240-decompression-root-private-20261022-r1`, plan SHA256
+`7804e050168db50d02d777533e2d3f0278dccdb95a7039beabc542aadf93f51d`,
+extends the R239 observer with actual CO-RE Btrfs root identity, private wirev2
+and a wrong-root empty negative control. Two new1MiBfiles only; at most three
+15-second captures, whole120s/CPU100C, FD-only links/maps, root dropped before
+readiness, all frames drained. Same-boot BTF independently binds
+`btrfs_inode.root->root_key.objectid`; no hard-coded kernel field offsets.
+Existing R239 artifacts remain immutable. No model/GPU work, global cache or
+filesystem policy change, remote build/install/tuning/service/foreign cleanup.
+Fresh registry/KFD/boot/BTF checks precede stage. Independent replay and owned
+PID/group/program/link retirement remain required. No GPU admission or future
+grant. CPU normal/decoder/CLI checks and ASan/UBSan/LSan pass.
+
+R240 r1 exits1 before attachment: fixture passes `--root_id` instead of the
+collector's `--root-id`; collector actually exits2. The failure/files remain.
+Refrozen r2 SHA256
+`19618c28dc8776d62f93385619f52d19c0b1b1f742a0e93e365282ad8af825cc`
+corrects only the fixture's CLI spelling; same observer binaries, root/device
+negative controls, resource limits and independent retirement requirements.
+
 ## October 22 — R239 private decompression observer calibration frozen
 
 CPU-only `lie-r239-decompression-private-20261022-r1`, plan SHA256

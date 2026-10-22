@@ -25,9 +25,10 @@ def main():
     config = json.loads((d / "target-config.json").read_text())
     lifecycle = json.loads((d / "target-lifecycle.json").read_text())
     positive = decoder.decode((d / "target.capture").read_bytes(), config, lifecycle)
-    target, negative = result["captures"]
-    assert [c["label"] for c in (target, negative)] == ["target", "wrong-device"]
-    assert target["actual_exit_code"] == 0 and negative["actual_exit_code"] == 1
+    target, *negatives = result["captures"]
+    expected_labels = ["wrong-device", "wrong-root"] if "root_id" in config else ["wrong-device"]
+    assert target["label"] == "target" and [c["label"] for c in negatives] == expected_labels
+    assert target["actual_exit_code"] == 0 and all(c["actual_exit_code"] == 1 for c in negatives)
     cold = [r for r in target["reads"] if r["label"] in ("target-cold", "target-cold-repeat")]
     ignored = [r for r in target["reads"] if r["label"] in ("decoy-cold", "target-warm")]
     assert len(cold) == len(ignored) == 2
@@ -38,24 +39,29 @@ def main():
     assert all(any(r["start_ns"] <= e["start_ns"] < r["end_ns"] for e in positive["events"]) for r in cold)
     assert all(e["flags"] & 8 for file in result["files"] for e in file["encoded_extents"])
     assert all(r["bytes"] == plan["bytes_per_file"] for c in result["captures"] for r in c["reads"])
-    wrong = json.loads((d / "wrong-device-lifecycle.json").read_text())
-    wrong_config = json.loads((d / "wrong-device-config.json").read_text())
-    assert wrong_config == dict(config, device=config["device"] + 1)
-    assert (d / "wrong-device.capture").read_bytes() == b"LIEZSTD1"
-    assert wrong[0]["ready"] and wrong[-1]["exit_code"] == 1 and wrong[-1]["links_closed"]
-    assert wrong[-1]["entries"] > 0
-    assert all(wrong[-1][key] == 0 for key in ("samples", "selected", "completed", "lost",
-        "map_errors", "read_errors", "clock_errors", "nested_errors", "switch_errors"))
-    try:
-        decoder.decode((d / "wrong-device.capture").read_bytes(), wrong_config, wrong)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("empty/failed capture was incorrectly accepted")
+    for negative in negatives:
+        label = negative["label"]
+        wrong = json.loads((d / (label + "-lifecycle.json")).read_text())
+        wrong_config = json.loads((d / (label + "-config.json")).read_text())
+        key = "device" if label == "wrong-device" else "root_id"
+        assert wrong_config == dict(config, **{key: config[key] + 1})
+        magic = b"LIEZSTD2" if "root_id" in config else b"LIEZSTD1"
+        assert (d / (label + ".capture")).read_bytes() == magic
+        assert wrong[0]["ready"] and wrong[-1]["exit_code"] == 1 and wrong[-1]["links_closed"]
+        assert wrong[-1]["entries"] > 0
+        assert all(wrong[-1][key] == 0 for key in ("samples", "selected", "completed", "lost",
+            "map_errors", "read_errors", "clock_errors", "nested_errors", "switch_errors"))
+        try:
+            decoder.decode((d / (label + ".capture")).read_bytes(), wrong_config, wrong)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("empty/failed capture was incorrectly accepted")
     print(json.dumps(dict(passed=True, independent_CPU_replay=True, result=positive,
-        full_private_byte_comparisons=len(target["reads"]) + len(negative["reads"]),
+        full_private_byte_comparisons=sum(len(c["reads"]) for c in result["captures"]),
         wrong_inode_decoy_excluded=True, resident_warm_read_excluded=True,
-        wrong_device_empty_capture_rejected=True, model_performance_measured=False), indent=2, sort_keys=True))
+        wrong_device_empty_capture_rejected=True, root_filter_qualified="root_id" in config,
+        model_performance_measured=False), indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

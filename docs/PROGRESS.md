@@ -1,5 +1,70 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October22 — Current-model decompression/read-service attribution closed
+
+R242 completes all192original-model PP2048/TG1 C1 walks through128K; frozen
+review exit0, unchanged local CPU replay identical,58artifact hashes and
+independent external closure pass. NormalR223/module unchanged, every physical
+prefix and one-token output witness preserved. The R241 pre-admission reference
+failure and initial local replay alias failure remain, without a repeated GPU
+request or weakened check.
+
+Matching same-file/root callback intervals cover25.349of34.177s(74.170%) and
+49.510of69.902s(70.827%)reader service in the two traced walks. Scheduled-CPU
+callback sums are38.757/76.210s across parallel workers, not wall critical-path
+time or pure zstd arithmetic. CPU/union ratios1.529/1.539 are observed overlap,
+not a proved worker-pool bound. Copies total0.073/0.074s over64points. The
+untraced middle walk has40.910sservice; callback metrics there are unknown,
+not zero. Different page histories prevent a causal observer-overhead A/B.
+
+At2K, B has less callback CPU work but longer service:1352.078vs981.127ms;
+outside-callback time675.887vs206.354ms is retained. Initial I/O, workspace,
+reclaim and interrupt/probe contributions remain separate open questions.
+Both complete captures506044/989163events have zero loss/read/map/clock/
+nesting/switch errors, with all frames drained. Nine/ten crossing associations
+and540/275not-wholly-assigned callbacks stay in the saved full review.
+
+Strong95775309/releasea4883b46 at21:08:01UTC; external two owned PID/start/
+group and exact six-program/six-link scans empty, KFD empty, boot/model/registry
+unchanged. CPU81.875C/GPU84C; ports outside scope and original-FD/GLM-off waivers
+without lock claims. No owned job/probe/waiter/reservation/future grant remains.
+No new t/s, AR-throughput, quality or default-selection claim. Next qualify a
+bounded lossless way to avoid repeated row/decompression work, charging memory,
+allocation and interference while preserving initial cold work, original
+files and benchmark. All16families/2300PP/37AR stay open; MTPpaused.
+[All192points, graph, exact scopes and failures](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DECOMPRESSION-SERVICE-128K.md).
+
+## October22 — Root identity qualified; current-model service attribution active
+
+R240 extends the private observer to wirev2 with explicit Btrfs root identity:
+actual CO-RE `btrfs_inode.root->root_key.objectid`, not assumed offsets or
+`stat.st_dev`. Correct capture has16callbacks of root257; decoy/warm reads
+and wrong-device/wrong-root controls select none. Twelve complete1MiBprivate
+reads, independent saved-data replay, three focused CTest checks,14CLI refusals
+and ASan/UBSan/LSan pass. Two external scans retire all nine owned program/link
+IDs and child groups, KFD empty and GPU registry unchanged. r1's pre-attachment
+CLI spelling failure remains. No original-model performance follows from this
+private qualification; R239's v1 artifact scope is not retroactively widened.
+
+The next R241 diagnostic client links the already qualified read-service and
+copy/ready observers to normalR223 without a numerical rebuild. Its complete
+HIP module is byte-identical, actual worker read/decode callsites are verified
+and masked build-info passes. Local compilation peaks92.5C. R241 launch then
+exits1 before admission because an inherited preflight references an unstaged
+second executable; no model/probe starts and the failed receipt remains.
+
+Corrected frozen R242 is admitted under the standing owner waivers and fresh
+live gates. Three original-model PP2048/TG1 C1 AR walks through128K retain the
+normal module, physical IDs, YARN2 and exact snapshot/cache contract. Two runs
+also capture root-qualified PLE decompression callbacks; one observes read
+service only. The reviewer keeps temporal/crossing/unassigned events distinct,
+closes service interval unions and never labels parallel CPU sums critical-path
+time. This is diagnostic, not unprofiled throughput, AR performance or quality.
+Whole3000s/900scommands/CPU100C; collection, independent replay and owned strong
+closure/release/external BPF retirement remain pending. NormalR223 unchanged;
+all16families/2300PP/37AR remain open and MTP optimization stays paused.
+[Root prerequisite and exact failures](development/validation/qwen-decompression-root-qualification-2026-10-22.json).
+
 ## October22 — Private decompression observer qualified; model cause still open
 
 R239 closes one prerequisite inside existing R02/readiness, without changing

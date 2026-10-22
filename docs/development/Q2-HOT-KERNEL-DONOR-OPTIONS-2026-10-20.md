@@ -1361,10 +1361,19 @@ unmeasured R237carry a promoted variant.
 - [x] Build a separate bounded C17/CO-RE observer with identity/range filtering, scheduled-CPU accounting, root drop and FD-only lifetime.
 - [x] Pass focused CTest, independent malformed/empty/foreign-identity controls, actual CLI refusals and ASan/UBSan/LSan. Retain the sandbox LSan failure.
 - [x] Qualify private compressed target/decoy files, full byte reads, cold/warm and wrong-device controls, independent saved-data replay and external PID/group/program/link retirement. Retain r1's pre-collector filename failure; r3 drains every frame before teardown.
-- [ ] Qualify the Btrfs root identity gate before model use: v1 inode/superblock-device filtering does not distinguish equal inode numbers in different subvolumes.
-- [ ] Bind the qualified observer to current original-model read-service frames under a separately frozen diagnostic; private-file timings are not model cost attribution.
+- [x] R240 qualifies the Btrfs root identity gate before model use: v2 records/filter require the actual root object ID; wrong-root and wrong-device captures remain empty and exit1. Twelve full private byte reads, independent replay and nine owned-link/program retirements pass; r1 CLI refusal remains retained.
+- [x] R242 binds the root-qualified observer to current R223 numerical-module read-service frames through128K:192jobs, exact frozen/local review,58hashes and external owned-process/BPF retirement pass. Original first attempts remain failed; private-file timings are not substituted for model measurements.
 - [ ] Separate callback CPU/off-CPU from initial I/O, workspace and memory-reclaim waits. Keep activity without a measured causal association unassigned.
 - [ ] Implement and admit a bounded lossless remedy with preparation/memory/interference costs and matched PP2048/TG128/ordinary-AR checks.
+
+R242 observes callback interval coverage74.170/70.827%of reader-service time,
+but not a pure-codec critical-path fraction. Scheduled callback CPU overlap is
+about1.5CPU-seconds per callback-union second; this is not a verified kernel
+worker limit or tuning authorization. The2Kcounterexample and outside-callback
+waits remain. NormalR223 stays selected. Next distinguish initial cold work
+from avoidable repeated encoded-row work and qualify a bounded lossless remedy;
+do not repeat the old small-capacity/cache-first experiment or warm future
+benchmark input outside measured work. [Every192point and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/DECOMPRESSION-SERVICE-128K.md).
 
 This closes the private instrument prerequisite only. NormalR223, original
 model files, benchmark, cache policy and all16proposal families remain intact;
