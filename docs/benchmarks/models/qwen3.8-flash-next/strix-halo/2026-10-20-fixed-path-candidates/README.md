@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Register-owned SSM A](SSM-REGISTER-A.md): implemented with the native geometry,
+global payload, decode count and convolution. CPU/static checks pass; LDS falls
+48to36KiB, VGPR220to234, no scratch/spills. GPU numerical/timing and actual-
+model admission remain unverified; normalR223 stays selected.
+
 [SSM token-tile reuse](SSM-TOKEN-REUSE.md): full GPU arrays/FP64/graphs and
 independent CPU replay pass,21hashes and external closure verify. The zero-
 scratch BN256/BK2variant halves logical weight-load payload but increases the

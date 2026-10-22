@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October23 — Register-owned SSM A delivery implemented; GPU gate pending
+
+R247 implements the distinct P01 delivery axis after the wider-token negative.
+Native geometry/K64 stage/global payload/Q8 decode count and convolution stay
+unchanged. Decoded A is retained per thread and exchanged within its wave,
+removing its LDS stores/reads. B staging/lookahead and two CTA barriers remain.
+Static LDS falls49152to36864bytes, VGPR220to234, no private bytes or spills;
+the64matrix instructions remain and64register-exchange instructions appear.
+These facts establish neither residency nor a performance gain.
+
+All23normal bodies/11host entries remain exact, and all24provider bodies are
+bound to the actual qualifier. Five normal and three ASan/UBSan/LSan CTests
+pass, including the now-shared private binding envelope and old variant
+contracts. CPU integer ownership and reviewer negative controls pass. No new
+GPU/model work has started. Next full GPU array/FP64/graph/tail qualification
+precedes complete-operator timing; only useful qualified results proceed to
+shared model PP2048/TG128 qualification. NormalR223 remains; all16families,
+2300PP/37AR and the MTP pause stay intact.
+[Priced costs and exact scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-REGISTER-A.md).
+
 ## October23 — SSM token reuse GPU-qualified, slower; native retained
 
 R246 closes the committed R245 P01 candidate with11exact cases,22complete

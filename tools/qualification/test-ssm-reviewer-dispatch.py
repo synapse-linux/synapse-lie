@@ -55,14 +55,15 @@ class SchemaDispatch(unittest.TestCase):
 
     def test_review_entry_preserves_legacy_and_new_modes(self):
         modes = [
-            ('wave16', (False, False, False, False, False, False)),
-            ('group4', (True, False, False, False, False, False)),
-            ('input-late', (False, True, False, False, False, False)),
-            ('feature-reuse', (False, False, True, False, False, False)),
-            ('stages', (False, False, False, True, False, False)),
-            ('stages.v2', (False, False, False, True, False, False)),
-            ('row-serial', (False, False, False, False, True, False)),
-            ('token-reuse', (False, False, False, False, False, True)),
+            ('wave16', (False, False, False, False, False, False, False)),
+            ('group4', (True, False, False, False, False, False, False)),
+            ('input-late', (False, True, False, False, False, False, False)),
+            ('feature-reuse', (False, False, True, False, False, False, False)),
+            ('stages', (False, False, False, True, False, False, False)),
+            ('stages.v2', (False, False, False, True, False, False, False)),
+            ('row-serial', (False, False, False, False, True, False, False)),
+            ('token-reuse', (False, False, False, False, False, True, False)),
+            ('register-a', (False, False, False, False, False, False, True)),
         ]
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -77,9 +78,9 @@ class SchemaDispatch(unittest.TestCase):
                     }).encode()
                     (root / 'plan.json').write_bytes(raw)
 
-                    def inspect(logs, group4, input_late, feature_reuse, stage, row_serial, token_reuse):
+                    def inspect(logs, group4, input_late, feature_reuse, stage, row_serial, token_reuse, register_a):
                         self.assertEqual(logs, [{'entry_probe': True}])
-                        actual = (group4, input_late, feature_reuse, stage, row_serial, token_reuse)
+                        actual = (group4, input_late, feature_reuse, stage, row_serial, token_reuse, register_a)
                         self.assertTrue(all(type(x) is bool for x in actual))
                         self.assertEqual(actual, flags)
                         raise ReachedArrayPhase
@@ -142,6 +143,32 @@ class SchemaDispatch(unittest.TestCase):
         logs[0]['token_tile']=128
         with self.assertRaises(AssertionError):
             review.log_check(logs, False, token_reuse=True)
+
+    def test_register_a_requires_distinct_native_geometry_and_does_not_drop_a_slow_pair(self):
+        logs=[dict(case=i,rows=n,graph=7<=i<10,mismatched_values=0,
+                   guards=True,required_stores=True,arrays=2,register_a=1)
+              for i,n in enumerate(review.ROWS)]
+        logs.append(dict(dispatch_graph=True,kernel_nodes=4,block256=4,
+                         block512=0,distinct_projection_functions=2))
+        for i in range(8):
+            logs.append(dict(timing_round=i,warmup=i<2,first=i%2,calls=3,
+                             native_ms=12.0,candidate_ms=15.0 if i==7 else 12.0))
+            logs.append(dict(timing_full_arrays_verified=True,round=i,banks=3,
+                             arms=2,reference_case=10,
+                             deduplicated_to_retained_full_arrays=True))
+        logs.append(dict(complete=True,cases=11,graph_replays=3,refusals=19,
+                         closed=True,archive_closed=True,performance_assessed=True))
+        self.assertEqual(review.log_check(logs,False,register_a=True)['candidate_ms_per_call'],25/6)
+        for field,value in [('distinct_projection_functions',1),('kernel_nodes',5),
+                            ('block256',3),('block512',1)]:
+            old=logs[11][field];logs[11][field]=value
+            with self.subTest(field=field),self.assertRaises(AssertionError):
+                review.log_check(logs,False,register_a=True)
+            logs[11][field]=old
+        with self.assertRaises(AssertionError):
+            review.log_check(logs,False,row_serial=True)
+        with self.assertRaises(AssertionError):
+            review.log_check(logs,False,register_a=True,token_reuse=True)
 
 
 if __name__ == '__main__':

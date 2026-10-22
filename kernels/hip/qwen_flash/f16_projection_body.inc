@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 // Shared numerical body; includer binds LIE_QWEN_SSM_PLANAR to0 or1.
+#if defined(LIE_QWEN_SSM_REGISTER_A) && LIE_QWEN_SSM_REGISTER_A
+  constexpr bool kRegisterA = true;
+  static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
+    kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
+    !kSsmScratchReuse && !kPreparedSsmWeights && !kSsmSlidingEpilogue &&
+    LIE_QWEN_SSM_PLANAR==0);
+#else
+  constexpr bool kRegisterA = false;
+#endif
 #if defined(LIE_QWEN_SSM_INPUT_LATE) && LIE_QWEN_SSM_INPUT_LATE
   static_assert(kSsmConv && BM==256 && BN==128 && BK==2 && WM==8 && WN==1 &&
     kRowGroup==1 && !kHcMix && !kAttention && !kHalfWeights && !kHcUpChains &&
@@ -63,7 +72,7 @@
                 !kHalfWeights && !kHcUpChains && BM == 256 && BN == 64 &&
                 BK == 1 && WM == 8 && WN == 1 && kRowGroup == 1));
   constexpr int kSsmScratchSlices = kSsmScratchReuse ? 4 : 8;
-  constexpr int kLdsChunks = BK * (BM + BN) * 4;
+  constexpr int kLdsChunks = BK * ((kRegisterA ? 0 : BM) + BN) * 4;
   constexpr int kTransposeChunks = 8 * 16 * 36 * sizeof(float) / sizeof(uint4);
   constexpr int kComputeStorage =
       kLdsChunks < kTransposeChunks ? kTransposeChunks : kLdsChunks;
@@ -84,7 +93,7 @@
   static_assert(kLdsStorage * 16 >= 8 * 512 * 4, "epilogue transposes 16 KB");
   __shared__ __attribute__((aligned(16))) uint4 s_lds[kLdsStorage];
   auto* s_a = reinterpret_cast<uint4(*)[BM][4]>(s_lds);
-  auto* s_b = reinterpret_cast<uint4(*)[BN][4]>(s_lds + (BK * BM * 4));
+  auto* s_b = reinterpret_cast<uint4(*)[BN][4]>(s_lds + (kRegisterA ? 0 : BK * BM * 4));
   const auto swizzle = [](int row, int c) { return c ^ ((row >> 1) & 3); };
 
   const int num_kb = static_cast<int>(k / 32);
@@ -114,7 +123,7 @@
 #pragma unroll
   for (int p = 0; p < kAPer; ++p) {
     const int idx = (p * kBlockThreads) + tid;
-    const int r = r_block + (idx / BK);
+    const int r = r_block + (kRegisterA ? tid : idx / BK);
     // Both SSM geometries cover full feature tiles and full K32 blocks.
     a_live[p] = kSsmConv || (idx < kAUnits && r < m_i);
     // Interleave the four gate streams within the tile, without repacking
@@ -138,11 +147,14 @@
   uint4 a_half[kStoredHalf ? kAPer : 1][4];
   std::uint32_t a_d[kAPer];
   uint4 b_data[kBPer][4];
+  // Register-A owns one complete feature row, both K32 blocks, per thread.
+  // It retires these exact decoded values after the matrix loop's K64 stage.
+  uint4 current_a[kRegisterA ? BK : 1][4];
 
   const auto fetch_stage = [&](int kb0) {
 #pragma unroll
     for (int p = 0; p < kAPer; ++p) {
-      const int kb = kb0 + (((p * kBlockThreads) + tid) % BK);
+      const int kb = kb0 + (kRegisterA ? p : ((p * kBlockThreads) + tid) % BK);
       const bool live = kSsmConv || (a_live[p] && kb < num_kb);
       if constexpr (kStoredHalf) {
         const auto* src = reinterpret_cast<const uint4*>(
@@ -233,7 +245,8 @@
         for (int c = 0; c < 4; ++c) {
           uint4 v;
           __builtin_memcpy(&v, &h[4 * c], 16);
-          s_a[kk][row][swizzle(row, c)] = v;
+          if constexpr (kRegisterA) current_a[p][c] = v;
+          else s_a[kk][row][swizzle(row, c)] = v;
         }
       }
     }
@@ -330,7 +343,17 @@
         uint4 c[4];
 #pragma unroll
         for (int q = 0; q < (kHcUpChains ? 2 : 4); ++q) {
-          c[q] = s_a[kb][row][swizzle(row, q + (kHcUpChains ? chain * 2 : 0))];
+          if constexpr (kRegisterA) {
+            // Each lane owns feature wave*32+lane. Both lane halves need
+            // the same sixteen-row fragment for WMMA. Every lane executes
+            // every exchange; no inactive-lane value or new rounding is used.
+            const uint4 own=current_a[kb][q];
+            const int source=sub_lane+i*16;
+            c[q]=make_uint4(__shfl(own.x,source,32),__shfl(own.y,source,32),
+                           __shfl(own.z,source,32),__shfl(own.w,source,32));
+          } else {
+            c[q] = s_a[kb][row][swizzle(row, q + (kHcUpChains ? chain * 2 : 0))];
+          }
         }
         __builtin_memcpy(&a_lo[i], &c[0], 32);
         if constexpr (!kHcUpChains)

@@ -1422,3 +1422,14 @@ proposal. The normal product remains R223; logical payload/static resources did
 not predict this measured loss. Useful operand/fragment delivery remains open,
 without repeating this wider-token geometry as a new hypothesis.
 [Candidate and complete evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TOKEN-REUSE.md).
+
+### P01 SSM register-delivery checkpoint — October23
+
+- [x] Price the actual normal SSM and prove native-geometry A fetch/fragment ownership, unchanged Q8 decode count/global payload and ordered K16 products.
+- [x] Implement register-owned A with the original B lookahead/LDS, matrix geometry and output convolution; qualify byte-identical23normal bodies/11host entries, actual fixture binding, zero-scratch234VGPR/36864LDS image and all five normal/three sanitizer CTests. Share the private C17 binding without changing the old qualifier contracts.
+- [ ] Qualify complete GPU arrays/FP64/graphs/tails before complete projection-plus-boundary timing, preserving all slow pairs and independent closure/replay.
+- [ ] If useful, connect the actual shared model selector and historical PP2048/TG128 through128K qualification with ordinaryAR guards; otherwise retain the exact scope and continue the broader P01 mechanism.
+
+This retains the existing P01 family and ordinaryAR/MTP boundaries. Logical
+LDS-byte removal does not predict speed; register exchanges and live ranges
+are explicit costs. [Implementation and gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-REGISTER-A.md).
