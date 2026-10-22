@@ -1,5 +1,18 @@
 # DS4 / synapse-lie coordination
 
+## October22 — R216 bounded parallelism comparison admitted
+
+Plan`80507f1258eecc62aacb63990e3b0f0b573cc8e4bc46a3965f90cc70cbdd564e`
+admitted04:31:33Z on R215 strong`6b9fe324`/release`563a9844`, with matching
+registry, boot, model identity and empty KFD before stage. Supervisor13340,
+start4466002 owns only the eight frozen128K walks: two warmups, four measured
+PP2048/TG128 ABBA and two separate TG1 diagnostics. Existing C17 reader32/64
+is the sole candidate delta. Original-five-FD/GLM-off waivers remain; no
+held/released-lock claim. CPU98C and bounded owned groups; collection/review,
+strong closure/release/external checks pending. No future grant, remote build,
+model modification, cache eviction, tuning or foreign cleanup.
+
+
 ## October21 — R193 failure closed; corrected R194 qualification closed
 
 R193 plan `fe2790a7cca632b8a862ee07e11f8d9a88a1734237ab7d231ac0cd1d4d1b7f15`

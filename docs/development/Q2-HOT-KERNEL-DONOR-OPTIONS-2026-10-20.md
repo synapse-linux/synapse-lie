@@ -1115,3 +1115,12 @@ retention would not remove most first reads. Next R02 work must discriminate
 actual missing-page service before another retention/issue-width intervention.
 Keep independent numerical Q8/HC and deep attention priorities. All16families
 remain open; this one experiment is closed. [R212 full analysis and results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RANDOM-BUFFERED-128K.md).
+
+R216 tests a concrete R02 delivery candidate after R215 separates initial cold
+pages from loader effects. The existing bounded C17 pool changes32to64 only
+for the private BF16/160 default-reader qualification; decode-sized16-row
+requests do not become64reads. A full32-worker software queue does not prove
+SSD bandwidth saturation. Same executable and numerical module, full128K
+PP2048/TG128 ABBA, separate observation and explicit lifecycle/resource checks.
+The plan is admitted; results and default disposition are pending. This does
+not close an item or replace P01/P05/P07 numerical priorities. [Scope](../../evidence/q2-ar-prefill-recovery-20261019/r216-row-parallelism128k/REPORT.md).

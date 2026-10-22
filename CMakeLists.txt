@@ -660,6 +660,22 @@ if(BUILD_TESTING)
         $<TARGET_FILE:test-row-advice-${row_advice_policy}> ${row_advice_policy})
     set_tests_properties(core-row-advice-${row_advice_policy} PROPERTIES TIMEOUT 30)
   endforeach()
+  add_executable(test-row-parallelism-probe
+    tools/qualification/test-row-parallelism-probe.c
+    tools/qualification/row-parallelism-probe.c src/row_reader.c)
+  target_include_directories(test-row-parallelism-probe PRIVATE include)
+  target_compile_options(test-row-parallelism-probe PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-parallelism-probe PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-parallelism-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=pread)
+  foreach(row_parallelism 32 64)
+    foreach(row_case normal cancel short)
+      add_test(NAME core-row-parallelism-${row_parallelism}-${row_case}
+        COMMAND test-row-parallelism-probe ${row_parallelism} ${row_case})
+      set_tests_properties(core-row-parallelism-${row_parallelism}-${row_case}
+        PROPERTIES TIMEOUT 30)
+    endforeach()
+  endforeach()
   add_executable(test-row-retirement tests/test_row_retirement.c)
   target_link_libraries(test-row-retirement PRIVATE lie_row_reader)
   target_compile_options(test-row-retirement PRIVATE -UNDEBUG)

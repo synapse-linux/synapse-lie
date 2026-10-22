@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R216 tests bounded PLE delivery parallelism
+
+R02 now has a concrete32/64-reader candidate using the existing C17 pool and
+unchanged BF16 rows, cache policy, GPU kernels and original model.12private
+normal/sanitizer fixtures and16focused CTest cases pass, including large/small
+values, cancellation with all readers blocked, short I/O and checked retirement.
+The initial fixture setup/link failures are retained. Driver/stage negative
+controls pass; numerical module is identical to selected R201/R202.
+
+Frozen plan`80507f12` is admitted at04:31:33Z on the closed R215 predecessor.
+Two warmups, four PP2048/TG128 ABBA walks through128K and two separate TG1
+observers are running. Small decode requests still issue only their own jobs;
+extra pool lifecycle/memory/CPU and complete PP/AR outcomes require measurement.
+No gain/default promotion or family closure yet; all16proposal families remain
+open. No model/cache mutation, remote build or tuning. Original-FD waiver
+applies without lock claims; automatic strong closure/release and independent
+external checks remain required. [Frozen scope and checks](../evidence/q2-ar-prefill-recovery-20261019/r216-row-parallelism128k/REPORT.md).
+
 ## October 22 — upload excluded; initial cold pages and later cache turnover separated
 
 R215 completes two original-Qwen-Q2 PP2048/TG1 walks through128K:128jobs,
