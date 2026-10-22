@@ -9980,3 +9980,47 @@ and exact registry release tail match. CPU/GPU peaks89.75/89C. No owned job,
 waiter, reservation or future grant remains. The original-five-FD waiver is
 explicit: no claim that waived locks were held or released. The result is
 mixed, retained without exclusion, and NORMAL remains the production default.
+
+## R213/R214 original-model filemap diagnostics closed — October 22
+
+Two separately frozen windows complete under the standing GLM-off and
+original-five-FD waivers: `leases=[]`, `owner-waived-five-fds`. No waived lock
+acquisition/release or peer ACK is claimed. Each verifies fresh boot, registry,
+empty KFD, original model metadata, memory and CPU<=98 C before stage. One
+GPU-masked identity check precedes three sequential C1 AR walks using the same
+saved reader-observer binary and numerical module. PP2048/chunk2048/TG1,
+ctx262273/YARN2, RAM0/liveOFF/SSD0, physical input and canonical snapshots stay
+fixed. There is no new model-page eviction, remote build/install, model hash,
+conversion, host tuning, foreign cleanup or future grant.
+
+`lie-q2-row-filemap8k-20261022-r213` binds plan SHA256
+`1fd876c34bf8829cb64d09c0cb9afaca84cff87d35e0e1d41d38d48a12537311`.
+It is admitted at `2026-10-22T02:57:17.351351+00:00`, supervisor
+PID/start `11839/3900469`, and released at `2026-10-22T02:58:20.231422+00:00`.
+All 12 original-model jobs and frozen review exit0; independent CPU replay and
+53 artifact hashes pass. Strong closure SHA256
+`59fe2e462777eeb9d86fd780b170d63bac0ca32206e9a26c1b9d0a0e95fe70ad`;
+release SHA256 `eab9ff9c5ea811a9c07c341d9ce5a776c7b8844f07f7bccfa5071e10c1669189`.
+
+`lie-q2-row-filemap128k-20261022-r214` binds plan SHA256
+`d0e3c1b96ba4b784ce5d90889eaae04e14d7cc0d4a525f7bf611e3cbb7cd58db`.
+It is admitted at `2026-10-22T03:01:47.073960+00:00`, supervisor
+PID/start `12135/3927457`, and released at `2026-10-22T03:11:11.000672+00:00`.
+All 192 original-model jobs and frozen review exit0; independent CPU replay and
+53 artifact hashes pass. Strong closure SHA256
+`ff0db337803f84e80a96c838460fb4acad675abf5d0bd025130e36499e118c3a`;
+release SHA256 `44084278c051f8920917d5081174a3d17b57681df4265669139b654a5abdc5ef`.
+
+Each model command is bounded at900s and each whole window at2400s. The
+file-specific perf-FD collector belongs to the model's bounded process group,
+uses the qualified superblock/subvolume identity and drops root after opening
+its filtered FDs. Collection preserves actual read intervals, all counters and
+unmatched events. The first R214 archive transfer exits1 at180s; its partial
+archive and error receipt remain. Only transfer is retried with a separate
+archive and900s bound; no workload is repeated.
+
+Two external scans per window verify every owned PID/start/group absent, KFD
+empty, original model metadata unchanged and the exact release registry tail.
+No owned job/waiter/reservation remains. These are instrumented TG1 diagnostics;
+no performance promotion, model-quality claim or production-default change.
+[Results, full hashes and closure](development/validation/qwen-filemap-readiness-2026-10-22.json).

@@ -7,8 +7,7 @@ dependency wait. The completed cache-first experiment addresses a replacement
 limitation but confirms limited reuse and mixed throughput. It cannot by itself be the
 plan for the entire prefill/decode target.
 
-This audit adds no model run, source-policy change or numerical conversion.
-It rechecks 32 hash-bound R209 syscall streams, the exact C17 row vectors at all
+The original offline audit rechecks 32 hash-bound R209 syscall streams, the exact C17 row vectors at all
 64 depths through 128K, and the R207 control trace. The separately admitted
 R210 comparison now completes512jobs,80verified hashes and external closure.
 Its measured results below are distinct from the address simulation.
@@ -22,8 +21,12 @@ observers narrow the next intervention without changing the numerical module.
 The [additional stability and measurement-boundary audit](#8-r212-stability-and-measurement-boundary-audit)
 rechecks all 512 retained jobs and 17 frozen artifacts. It quantifies repeated-
 walk variation, checkpoint costs and core timing enclosure without another GPU
-run. R213 now qualifies filemap/syscall capture on private CPU fixture files;
-original-model file/block attribution and observer overhead remain unqualified.
+run. R213 subsequently qualifies filemap/syscall capture on private CPU fixture
+files. The new [R213/R214 original-model diagnostics](#12-original-model-filemap-attribution-through-128k)
+complete 204 jobs and associate file-page insertions with the actual reader
+intervals through 128K. They explain much of the observed readiness variation;
+physical block service, decompression CPU time and causal observer overhead
+remain unmeasured. No production policy or numerical conversion changes.
 
 ![Measured read concurrency and separate address-model analysis](ROW-READINESS-DEEP-AUDIT.svg)
 
@@ -531,7 +534,7 @@ introduced and no family closes with this audit.
 
 | Existing item | Concrete missing evidence or implementation | Exit condition |
 |---|---|---|
-| R02, PLE file service | Attribute the same owned rows to file-page population, actual compressed extents, block service, blocked time and decompression where observable | Explain the slow consumer interval without substituting whole-device traffic or another pass; then test one lossless reader/retention policy |
+| R02, PLE file service | R213/R214 now attribute the same owned rows to file-page population and compressed-extent records; quantify residency loss and remaining blocked/block/decompression time before selecting one bounded lossless delivery policy | Reduce the exposed readiness interval with preparation, memory and cache interference charged; preserve whole-device/unmatched events as unassigned |
 | P01/P05, short-context PP | Reached dense and HC projection/writeback redesign beyond already selected norm/epilogue fusion | Complete component latency improves, actual shared caller selects it, and paired unprofiled whole-model cost confirms the supported phase |
 | P01/P05, ordinary AR | Current sustained replay attribution and one exact shape/format variant over the remaining dominant Q8/HC bodies | No MTP or PP dispatch spillover; numerical contract and full consumer cost pass; preserve small reproducible gains |
 | P07, long-context PP/AR | Attribute index selection, mask preparation and attention separately on the retained long-context shapes | Preserve masks, ties, tails and split behavior; preparation plus compute improves in the corresponding depth cells |
@@ -544,10 +547,10 @@ evidence; they do not substitute for the large measured C1 costs. The lossless
 F32 exponent-packing proposal still needs a GPU consumer and a separate
 activation/accumulation contract. No new lossy conversion is selected.
 
-R213 now has a bounded, FD-owned tracepoint collector and an independent
-schema decoder. The private CPU fixture below qualifies filemap/syscall capture,
-not model attribution or overhead. No R213 model plan, admission or inference
-has started. The available block issue/complete schemas contain no
+R213 has a bounded, FD-owned tracepoint collector and an independent
+schema decoder. The private CPU fixture below qualified filemap/syscall capture
+before the separately frozen model diagnostics in section 12. The available
+block issue/complete schemas contain no
 unique request pointer, and block-device events do not themselves identify a
 model inode. A `(device,sector,length)` match can be ambiguous. Btrfs extent-
 map cache hits can also omit on-disk extent-detail events. Coverage gaps must
@@ -626,6 +629,178 @@ rewriting the original checkpoint, changing mount options, issuing unscoped
 direct-block reads, enlarging queues or declaring storage bandwidth saturated.
 [FIEMAP's encoded-extent contract](https://docs.kernel.org/filesystems/fiemap.html#extent-mapping)
 also prevents interpreting encoded extent spans as directly readable payload.
+
+## 12. Original-model filemap attribution through 128K
+
+R213 runs three four-point walks through 8K. R214 runs three 64-point walks
+through 128K. Both use the saved R211 reader-observer binary, the identical
+selected numerical module and original Qwen Q2 model. The sequence is
+`filemap-a`, reader `observer` without perf capture, then `filemap-b`. Each
+request adds 2048 physical tokens, C1 AR, TG1, chunk2048, ctx262273/YARN2,
+RAM0/liveOFF/SSD0 and the canonical snapshot contract. These are instrumented
+diagnostics, not PP2048/TG128 throughput qualification or task-quality tests.
+The preceding R212 comparison remains the unprofiled performance evidence.
+
+The collector filters the actual model inode, filemap superblock device34,
+Btrfs subvolume257 and PLE address range. Independent review binds event times
+to the same reader TGID/TID, syscall interval and requested page range; every
+successful row read has a matching get-pages witness. All records reconcile
+with perf counters, with no lost or throttled records. Events outside actual
+row reads are retained separately rather than charged to prefill. The diagnostic
+adds no model-page eviction or rewrite; filesystem/clock settings remain unchanged.
+
+### 12.1 Readiness accounts for most of the repeated-walk variation
+
+The 8K run is fully resident: both captured passes cover 255,437 successful
+row reads and observe zero page insertions inside them. All 12 requests finish
+row preparation before the consumer needs it. This is a covered warm result,
+not a silent empty capture. The 128K run exposes a different cache history:
+
+| R214 pass, all 64 depths | Diagnostic prefill total, s | Exposed row-readiness interval, s | Arithmetic remainder, s | Reader service total, s |
+|---|---:|---:|---:|---:|
+| filemap-a | 97.425 | 3.842 | 93.583 | 4.548 |
+| observer | 133.591 | 40.309 | 93.282 | 41.530 |
+| filemap-b | 126.733 | 32.827 | 93.905 | 34.064 |
+
+The remainder is `prefill_ns - max(0, rows_ready_ns - consumer_start_ns)`,
+summed over the same requests. It varies by only 0.624 s across these walks,
+while total prefill varies by 36.166 s. It includes GPU computation and other
+runtime work; it is **not** an independently measured GPU total. This interval
+accounting supports row readiness as the main source of this variation.
+It does not make perf capture a speedup: the sequential histories differ and
+the instrumentation overhead is not causally isolated. These results do not
+erase earlier complete-operator regressions or automatically rehabilitate a
+rejected kernel. They show why small whole-model deltas need stable, matched
+delivery conditions as well as numerical and complete-consumer qualification.
+
+| Physical context | filemap-a reader service, ms | observer reader service, ms | filemap-b reader service, ms |
+|---|---:|---:|---:|
+| 2K | 10.698 | 827.132 | 503.906 |
+| 16K | 8.164 | 642.884 | 456.669 |
+| 32K | 8.291 | 472.036 | 368.426 |
+| 64K | 8.247 | 632.007 | 514.701 |
+| 96K | 8.617 | 614.444 | 542.770 |
+| 112K | 49.637 | 396.710 | 347.233 |
+| 120K | 683.660 | 321.264 | 282.460 |
+| 128K | 503.584 | 303.158 | 358.309 |
+
+The first pass has some missing pages as early as 12K and misses at 16 of
+64 depths. Both later passes have misses at every depth, including 2K. There
+is no universal 112K threshold, and a later walk is not necessarily warmer.
+At 128K, resident-read medians are 0.290–0.420 us; absent-page medians are
+2.848–2.908 ms. Increasing the existing 32-reader concurrency without explaining
+this service cost is not justified by an unfilled queue.
+
+![Actual reader service and page insertions at every depth](FILEMAP-READINESS-128K.svg)
+
+### 12.2 The actual file-cache amplification is now measured
+
+| Captured R214 pass | Useful row bytes, MiB | Page-cache insertions, MiB | Inserted/requested bytes | Insertions outside the immediate request's pages |
+|---|---:|---:|---:|---:|
+| filemap-a | 622.913 | 1832.984 | 2.943x | 89.748% |
+| filemap-b | 622.914 | 17046.375 | 27.366x | 91.097% |
+
+The second pass inserts 16.647 GiB cumulatively while returning about 623 MiB
+of requested row payload. At its 128K point alone, 10,212,160 requested bytes
+accompany 135,528,448 inserted bytes, or 13.271x. The first pass's 128K point
+has the same requested payload and 224,772,096 inserted bytes, or 22.010x.
+Within each point the insertion counts equal the union of inserted file pages;
+the result is not duplicate counting of the same page within that point.
+Across different points pages can recur, so totals are cumulative insertions,
+not unique whole-walk file coverage or a simultaneous resident footprint.
+
+These events occur on the same reader threads inside their actual reads.
+The extra pages are outside that immediate read; this does not prove that all
+are useless to another request or future chunk. Nor are insertion bytes SSD
+bytes: Linux emits the [filemap insertion event](https://raw.githubusercontent.com/torvalds/linux/master/mm/filemap.c)
+when the folio enters the mapping, independently of a completed physical read.
+
+There are 4,685 and 109,244 matched Btrfs regular-file extent records in the two
+passes; every reported compression code is3. Upstream
+[Btrfs compression code](https://raw.githubusercontent.com/torvalds/linux/master/fs/btrfs/compression.c)
+maps3 to Zstd and can populate additional folios within a compressed extent
+through `add_ra_bio_folios`. This is a source-supported mechanism consistent
+with the observed amplification. Upstream master is not a pin of this host's
+compiled kernel, and these tracepoints do not measure decompression CPU time,
+block-device bytes, page-lock waiting or the reason pages lost residency.
+Cached extent-map hits need not emit regular-file extent details, so the
+compression records are a witnessed subset, not a classification of all reads.
+
+The first capture also has 1,701 page insertions and the second 2,298 outside
+the observed row-read intervals; they remain unassigned. No whole-device
+traffic is substituted for missing per-file attribution. Turning transformer
+KV RAM off does not disable the Linux file cache, and enlarging the small
+encoded-row cache cannot remove first touches that have no prior row reuse.
+
+### 12.3 What this changes in the implementation order
+
+The next work has two distinct objectives: stabilize exposed data delivery and
+reduce the already measured numerical cost. R02 should test one bounded,
+lossless residency/delivery change after identifying what invalidates or
+displaces these pages. Count cache retention, requested/expanded/consumed bytes,
+preparation time and the complete consumer; no global cache drop, original
+model rewrite or precision narrowing is justified by this result. A larger
+row cache alone is an incomplete remedy because prior-prompt reuse is limited.
+Blindly raising threads, prefetch depth or geometric read size is also not an
+evidence-backed response to 27.366x observed page population.
+
+The inspected [C17 row-read loop](../../../../../../src/row_reader.c) performs
+the bounded `pread` and encoded-row copy; it contains no per-read `DONTNEED`.
+The separate [weight-upload fallback](../../../../../../src/weight_upload.c)
+does advise `DONTNEED` on each uploaded range. That source path's existence is
+not evidence that it evicts these PLE rows on the measured HIP route. A useful
+next residency check must bind any actual advice to the same inode and range,
+and distinguish explicit release from kernel reclaim. Do not remove an
+unrelated loader's memory policy merely because its function name matches.
+
+P01/P05 remain the next numerical implementation priority: dense projection
+and HC projection/writeback together take about 656 ms of the retained 2K
+GPU profile. The already admitted native Q8 K-cooperative decode and HC
+MoE-to-next injection are the baseline, not new candidates. Ordinary AR needs
+current sustained-replay attribution of its remaining Q8/HC shapes; the current
+TG1 observations cannot qualify sustained TG128. At long context, P07 deserves
+its own selected indexer/attention breakdown: its cost rises from 45.716 to
+335.822 ms, so short-context rankings cannot govern the entire 128K curve.
+
+There are still **16 open proposal families**, not 16 predetermined experiments:
+P01–P07 (7), R01–R04 (4), N01–N03 (3), remaining small F32 consumer fusion (1),
+and scalar-SSM/encoded-PLE policy (1). R213/R214 close two diagnostics within
+R02; they do not close that family or add a new roadmap. Small reproducible
+gains remain eligible for the applicable phase. Composition, 256K, C1–C8 and
+task quality are separate acceptance work; MTP optimization remains paused.
+
+### 12.4 Validation, failures and retirement
+
+R213/R214 complete 12/192 original-model jobs, respectively. Each frozen review
+and saved-data CPU replay exits0, verifies 53 artifacts, closes every service
+partition and checks the exact native first output IDs. This is a TG1
+diagnostic consistency check, not a broader quality gate. The frozen collector
+scope has 15 negative scope/archive controls and six attribution controls;
+the underlying decoder's 28 negative controls remain retained.
+
+The first R214 archive collection exits1 after a 180-second transport timeout.
+Its 211,091,456-byte partial archive, source hash and error receipt are retained.
+Only collection is retried with a separately retained gzip-1 archive and a
+900-second transfer bound; no model command is repeated. Final collection and
+independent replay pass. Offline reconciliation rehashes both artifact sets
+with GPU visibility masked and a 98 C CPU guard; its sampled peak is retained
+in the portable record.
+
+Both owned workloads are strongly closed and externally checked: two empty
+PID/start/process-group scans, empty KFD, unchanged model metadata and matching
+registry release. The standing original-five-FD waiver is explicit; no claim
+of acquiring or releasing waived locks is made. No GPU job, reservation or
+future grant remains. Production remains R201/R202; no default or numerical
+kernel changed in these diagnostics.
+
+| Window | Frozen plan SHA256 | Strong closure SHA256 | Release SHA256 |
+|---|---|---|---|
+| R213, 8K | `1fd876c34bf8829cb64d09c0cb9afaca84cff87d35e0e1d41d38d48a12537311` | `59fe2e462777eeb9d86fd780b170d63bac0ca32206e9a26c1b9d0a0e95fe70ad` | `eab9ff9c5ea811a9c07c341d9ce5a776c7b8844f07f7bccfa5071e10c1669189` |
+| R214, 128K | `d0e3c1b96ba4b784ce5d90889eaae04e14d7cc0d4a525f7bf611e3cbb7cd58db` | `ff0db337803f84e80a96c838460fb4acad675abf5d0bd025130e36499e118c3a` | `44084278c051f8920917d5081174a3d17b57681df4265669139b654a5abdc5ef` |
+
+[All 192 points and closure/source hashes](../../../../../development/validation/qwen-filemap-readiness-2026-10-22.json),
+[128K CSV](FILEMAP-READINESS-128K.csv),
+[offline reconciliation script](../../../../../../tools/analyze-q2-filemap-readiness.py).
 
 ## Reproduction and evidence boundary
 

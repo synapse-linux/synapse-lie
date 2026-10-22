@@ -515,7 +515,7 @@ admission are the parent; their existence must not be counted as new work.
 | Small F32 norm/activation/cast consumers | Fuse a genuinely remaining compatible pass | Existing norm/fusion paths are the baseline. Preserve rounding/observable outputs and measure the full operator; small reproducible gains count. No benefit is inferred from fewer launches. |
 | Scalar SSM planar Q8 and encoded PLE cache selection | Current-parent requalification and narrow phase/context policy for retained positives | Historical scalar component has a different current body; R74 cache64K has a positive6K cell but loses other contexts. Neither is a current global default. This PLE cache is separate from automatic KV RAM retention. |
 | R01 ready-row variant selection and multi-session one-row collapse | Complete the phase/row-descriptor connection where `ForwardBatch` becomes one row, then bind only qualified native variants | Core scheduling already exists. Preserve session IDs, cancellation and replay; do not make C1 wait for peers. Measure C1 latency and C2–C8 useful-token throughput separately. |
-| R02 demand-driven panel readiness | Connect known routed consumers to bounded preparation/credits and isolate exposed waits | Distinct from existing PLE lookahead and buffered table I/O. No prediction of unknown next-layer experts, unlimited expansion or extra per-launch synchronization. Measure prepared/consumed/discarded bytes and cache interference. |
+| R02 demand-driven panel readiness | Connect known routed consumers to bounded preparation/credits and reduce the observed data-readiness stalls | R213/R214 now bind actual PLE reads to file-page insertion through128K: one pass returns623MiB while inserting16.647GiB cumulatively. Three walks' prefill97.425–133.591s becomes93.282–93.905s after subtracting their own exposed readiness intervals; the remainder is not independent GPU time. Residency loss, block/blocked/decompression costs and a bounded lossless remedy remain open. Distinct from existing PLE lookahead and buffered I/O. No prediction of unknown experts or unlimited expansion. Charge preparation, memory, useful/expanded bytes and cache interference. |
 | R03 GPU/NPU completion banks | Generation-bound submit/collect/last-consumer retirement for an explicitly qualified partition | Proposal only; terminal errors must release waits without publishing outputs/state. Requires an actual transport/coherence contract and silicon qualification first. |
 | R04 scratch lifetime and fairness | Audit remaining phase-local/panel credit return and safe reconsideration points | Resource ownership/fair scheduling already exists. Demonstrate a remaining live-range or readiness deficit before changing policy; test held outputs, cancellation and peer progress. No claim of preempting a running kernel. |
 | N01 original-Q8 NPU arithmetic | Native-code group-scaled accumulation preserving scale placement | Source proposal, no admitted implementation. Include integer-range, per-group rounding and transfer/consumer cost; emulator or object compilation cannot establish silicon speed. |
@@ -528,6 +528,16 @@ expert-chain work remains material and is not excluded by its Q2 label. This is
 an ordering of investigation, not a promised speedup or permission to combine
 several changes into one causal experiment. Re-price the current stage before
 starting the next isolated candidate.
+
+R213/R214 close two diagnostic windows inside R02, not the family. The current
+order is bounded lossless file-read delivery/residency, dominant P01/P05 dense
+and HC numerical work, current sustained ordinary-AR Q8/HC attribution, then
+the P07 long-context indexer/attention partition. The latter grows45.716 to
+335.822ms in the retained2K/128K profile. Readiness repair alone cannot supply
+the desired numerical speedup; another broad thread/prefetch increase is not
+justified by the observed cache amplification. This table still contains16open
+families; native Q8 K cooperation is already admitted and does not count as
+a seventeenth. [Actual-file attribution, all depths and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#12-original-model-filemap-attribution-through-128k).
 
 Separate open acceptance work: new-composition256K and C1–C8 qualification,
 current Mini/Core-19 task behavior, remaining PP/readiness tails and MTP prompt

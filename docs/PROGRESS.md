@@ -1,5 +1,43 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — actual PLE file-page amplification measured through 128K
+
+R213/R214 complete 12/192 original-Qwen-Q2 C1 jobs with the saved R211 reader
+observer and unchanged selected HIP module. Each window's frozen review,
+independent CPU replay and 53 artifact hashes pass. Exact native first output
+IDs match; all service partitions close. These are PP2048/TG1 diagnostics,
+not a new throughput or task-quality qualification. The canonical PP2048/TG128
+R212 performance comparison and all slow samples remain retained.
+
+R213 is fully resident: 255,437 captured row reads have get-pages coverage and
+zero page additions inside the reads. R214 covers 4,082,325 captured reads
+across all 64 depths. The three 128K walks have diagnostic prefill totals
+97.425/133.591/126.733 s and exposed readiness totals 3.842/40.309/32.827 s.
+The arithmetic remainders are 93.583/93.282/93.905 s, supporting readiness as
+the main source of this variation without treating the remainder as GPU time.
+
+In the second captured R214 walk, about 623 MiB of requested row payload
+accompanies 16.647 GiB of cumulative file-cache insertions, 27.366x requested
+bytes; 91.097% of inserted pages lie outside their immediate read's page range.
+Matched Btrfs regular-extent records report compression code3. These are actual
+same-thread/read-interval observations, not a geometric extent estimate, SSD
+traffic, simultaneous memory footprint or measured decompression CPU time.
+The later walks have misses even at 2K; no depth threshold is inferred.
+All perf records reconcile without loss/throttle; unmatched events stay separate.
+
+The first R214 transfer times out at 180 s with exit1. Its partial archive and
+error receipt remain. Retrying collection only with a separate archive succeeds;
+no inference is restarted. Both external checks find owned PID/start/groups and
+KFD empty, model metadata unchanged and registry release matching. R213 strong
+`59fe2e46` / release `eab9ff9c`; R214 strong `ff0db337` / release `44084278`.
+The standing original-five-FD waiver is explicit; no waived-lock ownership claim.
+
+Production stays R201/R202; all 16 proposal families remain open. The existing
+roadmap now ties R02 to measured file-page amplification, keeps P01/P05 dense
+and HC work independent, and retains P07 long-context attention/indexer as a
+growing numerical cost. No precision narrowing, benchmark change, new default
+or MTP optimization. [Full analysis, every depth and reproduction](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#12-original-model-filemap-attribution-through-128k).
+
 ## October 22 — private filemap instrument qualified; model attribution remains open
 
 The bounded C17 perf-FD collector, schema decoder and independent private-file
