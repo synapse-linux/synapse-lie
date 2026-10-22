@@ -22,7 +22,7 @@ int main(void) {
     void *stream=NULL;OK(lie_cuda_memory_pin(memory,&stream,&e));
     lie_wake_options wo={10,lie_cuda_completion_storage()};lie_cuda_completion *completion=NULL;
     OK(lie_cuda_completion_create(stream,&wo,&completion,&e));
-    lie_draft_sampling profiles[ROWS]={{0}};
+    lie_draft_sampling profiles[ROWS]={0};
     lie_cuda_sampling_streams_options so={.abi_version=1,.struct_bytes=sizeof(so),
         .slots=ROWS,.max_stream_rows=1,.max_rows=ROWS,.vocabulary=VOCAB,.sampling=profiles,
         .device_budget_bytes=16u*1048576u,.pinned_budget_bytes=1048576,.metadata_budget_bytes=1048576};
