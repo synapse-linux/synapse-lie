@@ -802,6 +802,180 @@ kernel changed in these diagnostics.
 [128K CSV](FILEMAP-READINESS-128K.csv),
 [offline reconciliation script](../../../../../../tools/analyze-q2-filemap-readiness.py).
 
+## 13. R215 separates upload, initial cache state and later residency loss
+
+R215 completes two more original-model walks through 128K, 64 depths each,
+PP2048/TG1, the same physical IDs and the selected R201/R202 numerical module.
+A link-only C17 observer records the original weight-upload ranges and advice,
+four complete file-residency bitmaps, and the existing per-row read records.
+It introduces no cache advice, payload touch, model mutation or numerical path.
+Both frozen and independent CPU reviews pass; all 41 artifacts hash-verify.
+These observations answer a causal question and are not a TG128 performance
+qualification or a production improvement.
+
+### 13.1 The loader-eviction hypothesis is not supported
+
+Each walk performs 3,451 weight-upload reads returning 43,301,634,048 bytes;
+their descriptors all carry `O_DIRECT`. Its 1,223 upload-copy calls account for
+43,287,498,240 bytes. Neither read nor copy ranges overlap the PLE table.
+No wrapped `posix_fadvise` call targets this inode during either observed
+process. In particular, the fallback `DONTNEED` path is not reached.
+
+The initial PLE cache residency is 50.236 GiB in pass A and 47.311 GiB in B.
+Both retain exactly the same PLE page bits through upload finish and close:
+**zero losses and zero gains**. Global file-reclaim counters also do not move
+during upload. Cached memory grows by about 75 MiB, while GPU-active memory
+grows to about 41.75 GiB. Removing the loader's fallback policy would therefore
+not address the observed slow reads in these two walks.
+
+Descriptor flags alone are not a per-read physical-I/O proof: upstream
+[Btrfs documentation](https://btrfs.readthedocs.io/en/latest/Compression.html)
+states that direct reads of compressed data fall back to buffered I/O. The
+verdict here rests on the retained residency/range observations, not an
+assumption that `O_DIRECT` bypasses every filesystem mechanism.
+
+### 13.2 Runtime cache turnover is real, but most misses predate this walk
+
+| Observation | upload-a | upload-b |
+|---|---:|---:|
+| PLE resident after upload, GiB | 50.236 | 47.311 |
+| Initially resident PLE absent at exit, GiB | 3.087 | 17.441 |
+| Initially absent PLE resident at exit, GiB | 0.162 | 12.830 |
+| PLE resident at exit, GiB | 47.311 | 42.700 |
+| Global file pages reclaimed in the final interval | 4,920,767 | 4,671,092 |
+| Actual row reads with missing pages | 321,431 | 267,258 |
+| Those reads already not fully resident after upload | 321,429 | 266,600 |
+| Initially fully resident reads that later miss | 2 | 658 |
+
+The final interval includes runtime setup, inference, checkpoint activity,
+teardown and process exit. Its global `kswapd` counters increase; direct-reclaim
+and global cache-drop counters do not. This is consistent with system reclaim,
+but does not identify the evicting allocation or assign all reclaim to this
+model. `mincore` scans are observations over an interval, not atomic snapshots.
+
+The page-level join changes the interpretation: **99.9994% and 99.7538% of the
+missing-page reads concern pages already missing after upload**. Only two and
+658 reads lose initially resident pages before consumption; their first depths
+are 122K and 110K. It would be incorrect to explain all current waits by the
+large residency loss seen at process exit.
+
+Each walk touches 1,800,830 distinct file pages, about 6.870 GiB of page coverage,
+while returning about 623 MiB of row payload. Every successful read observes
+all its pages resident immediately afterwards. Nevertheless, at process exit
+340,084 and 267,256 requested pages are absent again, **18.8848% and 14.8407%**
+of the touched set. This provides a concrete mechanism for an incompletely
+warm repeat: pages read during a walk need not survive until its end.
+There are no intervening missing requested pages at the A-exit/B-start boundary:
+B's initial bitmap exactly matches A's final bitmap in the PLE range.
+
+Minimum sampled `MemAvailable` remains 64.377/64.389 GiB. This includes
+reclaimable memory and does not establish retention of any particular file
+page. It is not evidence that reclaim or residency loss cannot occur.
+The next missing attribution is the responsible live allocation/zone and
+per-file reclaim, not another aggregate-RAM estimate.
+
+### 13.3 Exposed delivery remains a separate, substantial latency term
+
+| Summed diagnostic phases over 64 depths | upload-a | upload-b |
+|---|---:|---:|
+| PP elapsed, s | 124.407 | 116.747 |
+| Exposed same-request row readiness, s | 31.282 | 23.310 |
+| PP minus exposed readiness, s | 93.125 | 93.437 |
+
+The remainder changes by 0.312 s while PP changes by 7.660 s. The accounting
+again separates a large delivery variation from the remainder; it does not
+turn that remainder into an independently measured GPU time.
+
+| Physical context | A exposed readiness, ms | B exposed readiness, ms |
+|---|---:|---:|
+| 2K | 470.908 | 482.137 |
+| 16K | 447.136 | 438.459 |
+| 32K | 355.166 | 311.442 |
+| 64K | 485.847 | 433.609 |
+| 96K | 528.546 | 198.340 |
+| 112K | 30.940 | 0.000 |
+| 120K | 22.145 | 0.000 |
+| 128K | 0.000 | 77.146 |
+
+An absent-page read can remain expensive even at the last depth; B's 128K
+absent-read median is 85.701 ms across only 12 absent/partial reads. Its resident
+median is 0.410 us. A has no missing reads at that depth. Neither a universal
+context threshold nor a monotonic degradation curve describes these data.
+Depths also consume different corpus chunks; they are not repeat samples.
+
+![Per-depth readiness and loss of initially resident requested pages](UPLOAD-RESIDENCY-128K.svg)
+
+### 13.4 Numerical work still has to improve independently
+
+The retained R207 control trace uses the identical numerical module. Rehashing
+and re-attributing it preserves caller-specific HC classification instead of
+classifying every `DenseF16` symbol as a stored F16 weight. The following is
+kernel execution time for one new 2048-token chunk, not whole-request wall time
+or a bandwidth estimate:
+
+| Reached prefill family | At 2K, ms | At 128K, ms |
+|---|---:|---:|
+| Routed experts and preparation | 393.483 | 380.996 |
+| HC projection and mixing | 342.861 | 340.666 |
+| Dense projection via F16 operands, mixed stored formats | 313.040 | 307.754 |
+| GDN/recurrent state | 127.289 | 122.220 |
+| Attention and indexer | 45.716 | 335.822 |
+| Q8 dense projection | 43.205 | 45.285 |
+
+HC plus the dense F16-operand family account for **51.045%** of the 2K kernel
+sum. The single reached stacked-SSM projection contributes 157.944 ms in 36
+calls. The routed Q2-down and IQ2-BN128 kernels contribute 156.772 and 137.025 ms.
+At 128K the attention/indexer family reaches **21.627%**: selected attention
+is 217.112 ms, indexer scoring 85.380 ms and marking 33.023 ms. These are more
+useful specialization targets than kernel-count growth or unspecified launch
+reduction. Prefill and sustained AR still require separate decisions; a TG1
+profile cannot qualify sustained TG128 decode.
+
+The existing 16 open families remain unchanged. R215 closes a diagnostic inside
+R02, not R02 itself. The concrete implications are:
+
+1. Do not patch weight upload as the alleged PLE eviction source: this run
+   excludes that hypothesis for the observed path.
+2. Treat initial missing-page service and retention between requests separately.
+   A bounded lossless delivery/retention candidate must count preparation,
+   cache footprint, useful versus expanded bytes and the complete consumer.
+   A known benchmark's future input must not be prewarmed outside its timer.
+3. Continue P01/P05 with the actual dominant shapes. Before skipping an HC F32
+   publication, prove every Q8/observation/steering consumer has an equivalent
+   input. The proposed deferred-Q8 norm has different rounding and load costs;
+   it is not a safe deletion of a redundant store.
+4. Rank P07 separately at long context. Its measured growth cannot be repaired
+   by a short-context-only variant or by faster file readiness alone.
+5. Recheck retained small positives after delivery conditions are accounted for;
+   keep every negative sample. A cleaner explanation of variance does not
+   automatically promote an old candidate or erase complete-operator losses.
+
+### 13.5 Qualification and closure
+
+The observer passes 12 normal/ASan/UBSan CPU fixtures and 12 negative reader/
+scope controls. Initial fixture-link and sandbox LeakSanitizer failures are
+retained; the corrected link and outside-sandbox sanitizer run pass. No frozen
+remote workload failed or was rerun. Both 128K commands, review, independent
+saved-data replay and external retirement exit0. All 128 first output-ID
+witnesses match the native reference; task quality is not assessed.
+
+The diagnostic executable differs only in link-time host observation; its
+GPU module remains `8e84fd136fc7fa17599bf61380e80def275ec18bcbfc22a8557435411ed5d92f`.
+The observed remote CPU peaks are 82.0/83.5 C. Offline analysis is GPU-masked,
+bounded and guarded at 98 C, below the owner's 100 C maximum.
+
+Frozen plan `522d48f85927b5550eb0b67d91818d2d820ce54ce35d4e2a31ae889e8a012530`;
+strong closure `6b9fe32454de54a774fb0e9ec532c3ba4598b6e64d0eb6dea38fb0a38dd27695`;
+release `563a98449bba8e3ecff07b83fd9b6037ab8b703bd5c07851631137fd97bd5acb`.
+Two external scans verify retired owned PID/start/groups, empty KFD, unchanged
+model metadata and the exact registry release. The original-five-FD waiver
+remains explicit; no lock acquisition/release is claimed. No owned GPU job or
+future grant remains. Production stays R201/R202 and MTP optimization is paused.
+
+[All 128 points, page joins, source hashes and numerical priorities](../../../../../development/validation/qwen-upload-residency-2026-10-22.json),
+[CSV](UPLOAD-RESIDENCY-128K.csv),
+[reproduction script](../../../../../../tools/analyze-q2-upload-residency.py).
+
 ## Reproduction and evidence boundary
 
 [Portable audit, hashes, all metrics and exact reused trace binding](../../../../../development/validation/qwen-row-readiness-deep-audit-2026-10-22.json).

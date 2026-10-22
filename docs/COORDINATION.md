@@ -10024,3 +10024,44 @@ empty, original model metadata unchanged and the exact release registry tail.
 No owned job/waiter/reservation remains. These are instrumented TG1 diagnostics;
 no performance promotion, model-quality claim or production-default change.
 [Results, full hashes and closure](development/validation/qwen-filemap-readiness-2026-10-22.json).
+
+## R215 upload/page-residency diagnosis — October 22
+
+Frozen `lie-q2-upload-residency128k-20261022-r215`, plan SHA256
+`522d48f85927b5550eb0b67d91818d2d820ce54ce35d4e2a31ae889e8a012530`.
+R214 strong/release and unchanged boot/model/registry plus empty KFD were
+freshly verified before freezing. Two original-Qwen-Q2 diagnostic C1 AR walks,
+64 depths each, PP2048/chunk2048/TG1, ctx262273/YARN2, RAM0/liveOFF/SSD0 and
+unchanged physical inputs/prefix snapshots. One masked identity check precedes
+128 jobs. This is not a throughput or task-quality qualification.
+
+The link-only observer retains complete packed `mincore` page-residency maps
+before upload, after upload finish/close and at process exit, along with actual
+uploaded ranges, original advice calls, successful-read descriptor flags,
+meminfo/vmstat/PSI and process-IO counters. It maps the original file PROT_NONE;
+it adds no payload read, cache advice, eviction, model rewrite or arithmetic.
+Existing per-read PLE observer remains. The numerical module and production
+link inputs are unchanged. Twelve normal/sanitizer fixtures and twelve
+checker/command negative controls pass. Initial fixture link failure and the
+sandbox LeakSanitizer/ptrace incompatibility are retained; corrected CPU runs
+pass outside ptrace under GPU masking and98C guard.
+
+Each command <=900s, whole <=2400s. Standing GLM-off/original-five-FD waivers
+apply: `leases=[]`, `owner-waived-five-fds`; no waived-lock ownership claim.
+Fresh live boot/registry/KFD/model/memory/CPU98C checks remain mandatory before
+stage; bounded owned groups, collection/hash, independent review, strong
+retirement/release and external verification follow. No remote build/install,
+heavy model hash, conversion, filesystem tuning, foreign cleanup or future grant.
+Preparation is not admission; START/FINE follow actual events.
+
+R215 START was admitted `2026-10-22T03:58:58.981958+00:00`, owned supervisor
+PID/start `12850/4270643`, with the masked identity check exit 0. Both bounded
+walks and all 128 original-model jobs exit 0. FINE: frozen review and independent
+saved-data CPU replay exit 0; 41 artifact hashes verify. Strong closure SHA256
+`6b9fe32454de54a774fb0e9ec532c3ba4598b6e64d0eb6dea38fb0a38dd27695`;
+release SHA256 `563a98449bba8e3ecff07b83fd9b6037ab8b703bd5c07851631137fd97bd5acb`
+at `2026-10-22T04:04:40.235173+00:00`. External two scans find owned PID/start/
+groups and KFD empty, unchanged model metadata, matching registry release.
+The waived five FDs are not claimed held or released. No owned GPU job, waiter,
+reservation or future grant remains. No numerical/default change or performance
+promotion. [Review and page-level reconciliation](development/validation/qwen-upload-residency-2026-10-22.json).

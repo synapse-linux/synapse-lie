@@ -1,5 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — upload excluded; initial cold pages and later cache turnover separated
+
+R215 completes two original-Qwen-Q2 PP2048/TG1 walks through128K:128jobs,
+unchanged R201 numerical module, native first output IDs, frozen review and
+independent saved-data CPU replay pass. All41 artifacts hash-verify. The new
+link-only C17 upload observer passes12 normal/sanitizer fixtures and12 negative
+scope/reader controls; initial fixture-link and sandbox LSan failures remain.
+Production code, cache advice, GGUF data and numerical kernels are unchanged.
+
+Both loaders perform3451reads through O_DIRECT descriptors,43,301,634,048bytes,
+without PLE overlap or observed DONTNEED. All initial PLE bits survive upload;
+no global file reclaim occurs in that interval. The later runtime-to-exit
+interval loses3.087/17.441GiB of initial PLE pages and gains0.162/12.830GiB,
+with global kswapd activity. These system counters do not name an allocation.
+
+The actual page join is essential:321429/321431 and266600/267258 missing-page
+reads were already not fully resident after upload. Only2/658 reads lose
+initially resident pages before consumption. All reads see their pages present
+afterwards, yet18.8848%/14.8407% of the1,800,830distinct requested pages are
+absent again at exit. Retention between walks and service of initially cold
+pages are separate problems; aggregate MemAvailable64.38GiB does not prove
+retention. Removing an unused loader fallback would not fix these cases.
+
+Summed diagnostic PP124.407/116.747s minus exposed readiness31.282/23.310s
+leaves93.125/93.437s, not independently measured GPU time. Rehashed R207
+same-module attribution retains HC+dense51.045% of2K kernel time and long-context
+attention/indexer335.822ms at128K. All16proposal families remain open. P01/P05
+and P07 need numerical work independently of R02 file delivery/retention.
+
+Strong`6b9fe324`/release`563a9844`; external two owned PID/start/group scans,
+KFD, registry and model-stat checks pass. Standing original-five-FD waiver;
+no lock ownership/release claim, new reservation or future grant. No GPU job
+remains. Selected production stays R201/R202; MTP optimization remains paused.
+[Full analysis,128page joins and reproduction](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#13-r215-separates-upload-initial-cache-state-and-later-residency-loss).
+
 ## October 22 — actual PLE file-page amplification measured through 128K
 
 R213/R214 complete 12/192 original-Qwen-Q2 C1 jobs with the saved R211 reader

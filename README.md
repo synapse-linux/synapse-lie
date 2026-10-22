@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [upload/runtime residency audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#13-r215-separates-upload-initial-cache-state-and-later-residency-loss)
+completes two further 128K diagnostic walks and 41 verified artifacts. Weight
+upload preserves every initially resident PLE page and makes no observed
+`DONTNEED` call. More than 99.75% of later missing-page reads were already cold
+after upload. Yet 14.84–18.88% of the actually requested pages are absent again
+at process exit, so a repeated walk is not guaranteed to stay warm. Exposed
+readiness totals 23.310–31.282 s; the PP remainder is 93.125–93.437 s. No
+numerical/default change or throughput gain is claimed. Dense/HC execution
+and long-context attention remain separate measured priorities.
+
 The [actual-file readiness diagnostic through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#12-original-model-filemap-attribution-through-128k)
 completes 204 original-model jobs across two bounded windows, with independent
 review/replay, 53 artifact hashes each and external retirement. Across three
