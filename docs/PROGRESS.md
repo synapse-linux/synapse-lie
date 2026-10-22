@@ -1,5 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R211 identifies missing file pages behind the PLE readiness stalls
+
+Two identical original-Qwen-Q2 C1 diagnostic corpus walks cover all 64 depths
+from 2K to 128K, with PP2048/chunk2048 and TG1. All 128 jobs, frozen review,
+independent CPU replay and 34 collection hashes pass. Physical inputs and native
+first output IDs match the retained reference. Production objects and the full
+HIP module are unchanged; no numerical or default-selection change is made.
+
+The observer records residency immediately before each actual read without
+touching payload, changing advice or evicting pages. Of 4,082,350 reads, 1,309,591
+of the 1,309,593 calls lasting at least 1 ms see a missing page. At 128K the
+reader takes 1.571–1.599 s and exposes 1.548–1.580 s of consumer wait; absent-page
+median reads take 2.477–2.686 ms, resident reads 0.320–0.330 us. The average
+number of reads in flight is 31.814 of the existing 32-worker pool. This is
+neither a device bandwidth measurement nor proof that more workers will help.
+
+All 128 service partitions close. Resource counters, actual preparation lead,
+observer sampling and post-readiness output costs stay separate. Filesystem
+page residency is distinct from the encoded-row cache and automatic KV RAM
+policy. The observation narrows R02; device, decompression, page locks and
+readahead inside the slow calls remain unresolved. Next is a bounded current-
+parent buffered NORMAL/RANDOM comparison with full PP2048/TG128 accounting.
+The historical DIRECT/synthetic negative does not qualify that different scope.
+All 16 proposal families remain open; P01/P05 GPU costs and P07 long-context
+attention remain independent priorities. TG1 observation is not a speed claim.
+
+Twelve standalone normal/sanitizer fixtures and six cases per mode under CTest
+pass; 14 malformed-record/command controls reject. The initial sandbox
+LeakSanitizer/ptrace failure is retained separately. Strong `d289e067`, release
+`b5834d88` and two external owned-process/group/KFD scans pass; model metadata
+and release tail match. Remote CPU peak 80 C and GPU peak 82 C. Standing waived-
+FD ownership applies without a held/released-FD claim. No owned GPU job or
+future grant remains. [Complete analysis, plot and every depth](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RESIDENCY-128K.md).
+
 ## October22 — cache-first128K comparison complete; production remains OFF
 
 R210 finishes all512original-model jobs:128declared warmup,256measured and

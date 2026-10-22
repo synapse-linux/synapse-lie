@@ -9871,3 +9871,55 @@ boot/registry/KFD/modelstat/memory/thermal gates, owned bounded groups,
 collection/hash, independent CPU review, strong retirement, release and external
 two scans remain required. No remote build/install/model hash/conversion/tuning,
 model mutation, foreign cleanup or future grant. START/FINE follow actual state.
+
+R210 completed all eight walks:512 original-model jobs, two masked preflights,
+frozen review and independent CPU replay exit0;80 collected hashes verified.
+Strong `17afbaf27f04c91ca10f37d916bf132e0949c566bf71732725244385fc0385ce`;
+release `669bddbc25d24b013011fb2dae0ce4a75d36ce03b6a10118c5a7a69e2ac20cc4`.
+Two external owned-process/group/KFD/modelstat/registry scans pass. The registry
+release is `2026-10-21T23:29:10.200232+00:00`. CPU87.375C/GPU88C.
+No remaining owned GPU job, waiter, reservation or future grant; the standing
+original-five-FD waiver entails no held/released-FD claim. The mixed result
+does not promote the private cache-first option. Fresh read-only verification
+before preparing R211 confirms the same release and empty KFD.
+
+## 2026-10-22 — R211 bounded read-residency diagnostic through128K
+
+Frozen `lie-q2-row-residency128k-20261022-r211`, plan SHA256
+`eb27f02d904ca035e603f886b4e1ed124823629cecaeab81b48400810fdf9d8b`,
+pins the verified R210 strong/release above and fresh registry/KFD/modelstat.
+One GPU-masked identity check precedes two identical original-Qwen-Q2 diagnostic
+walks at64 depths2K..128K: PP2048/chunk2048/TG1,C1AR,noMTP,ctx262273,YARN2,
+RAM0/liveOFF/SSD0 and unchanged exact-prefix snapshots. All128 jobs are retained;
+instrumented rates do not qualify performance or task quality.
+
+Production objects and full HIP module stay unchanged. Link-only C17 wrappers
+map the original BF16/160 table with PROT_NONE, without payload faults, preloads,
+cache advice or eviction. Each actual reader call records byte offset, before/
+after `mincore` snapshots, function wall/thread-CPU time and per-thread resource
+counters. Mapping identity and file ownership, single-request scope, bounds,
+complete records and original results must validate. Snapshot races, observer
+overhead and filesystem/device attribution limits remain explicit.12 normal/
+ASan/UBSan fixtures and14 malformed-record/command controls pass; the initial
+sandbox LeakSanitizer/ptrace failure is retained separately from the successful
+unsandboxed sanitizer run. Local GPU visibility was masked, CPU peak76.875C.
+
+Each command900s,whole2400s,CPU98C. Standing original-five-FD/GLM-off waivers
+apply without a held/released-FD claim. Fresh live gates, bounded owned groups,
+collection/hash, independent CPU review, strong retirement/release and external
+two scans remain required. No remote build/install/model hash/conversion/model
+mutation/tuning/foreign cleanup or future grant. Preparation is not admission;
+START/FINE follow actual events.
+
+R211 completed both diagnostic walks: 128 original-model jobs, the masked
+preflight, frozen review, launcher and independent CPU replay exit 0; all 34
+collected artifact hashes verify. Strong closure SHA256
+`d289e0672a2c64052d4724b438893a4bb3f2cf7dd86392f1c57ae32bc3e405ec`;
+release SHA256
+`b5834d882225e2cc024bcb9aad6d0712905d9dbd5be4d8181950f48df1b13e52`.
+The registry release is `2026-10-21T23:59:13.547948+00:00`. Two independent
+external scans find no owned processes/groups or KFD clients; original model
+metadata and the exact release tail match. Remote CPU peak 80 C, GPU peak 82 C.
+Standing original-five-FD waiver remains explicit: no held/released-FD claim.
+No remaining owned GPU job, waiter, reservation or future grant. The completed
+residency diagnostic does not authorize a subsequent window or change defaults.

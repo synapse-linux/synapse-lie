@@ -627,6 +627,22 @@ if(BUILD_TESTING)
   target_link_options(test-row-cache-first PRIVATE -Wl,--wrap=pread)
   add_test(NAME core-row-cache-first-diagnostic COMMAND test-row-cache-first)
   set_tests_properties(core-row-cache-first-diagnostic PROPERTIES TIMEOUT 30)
+  # The link-only observer is never part of a production library or client.
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_executable(test-row-residency-probe tools/qualification/test-row-residency-probe.c
+    tools/qualification/row-residency-probe.c src/row_reader.c)
+  target_include_directories(test-row-residency-probe PRIVATE include)
+  target_compile_options(test-row-residency-probe PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-residency-probe PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-residency-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=lie_row_reader_close,--wrap=pread,--wrap=mincore)
+  foreach(residency_case normal known-masks mincore-error overlap forward-errors disabled)
+    add_test(NAME core-row-residency-${residency_case}
+      COMMAND ${Python3_EXECUTABLE} -B
+        ${CMAKE_CURRENT_SOURCE_DIR}/tools/qualification/test_row_residency.py
+        $<TARGET_FILE:test-row-residency-probe> ${residency_case})
+    set_tests_properties(core-row-residency-${residency_case} PROPERTIES TIMEOUT 30)
+  endforeach()
   add_executable(test-row-retirement tests/test_row_retirement.c)
   target_link_libraries(test-row-retirement PRIVATE lie_row_reader)
   target_compile_options(test-row-retirement PRIVATE -UNDEBUG)

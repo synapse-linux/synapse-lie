@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [read-residency diagnostic through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RESIDENCY-128K.md)
+now links the exposed PLE prefill stalls to missing filesystem pages: 1,309,591
+of 1,309,593 reads lasting at least 1 ms observed a missing page immediately
+before the call. At 128K, reader service is 1.571–1.599 s and the consumer waits
+1.548–1.580 s; median absent-page reads take 2.477–2.686 ms versus 0.320–0.330 us
+for resident pages. Both diagnostic walks pass all 128 original-model jobs,
+native IDs, independent review, 34 collected hashes and external closure.
+This measures filesystem file-page residency, separately from encoded-row and
+transformer KV caches. Device, decompression, page-lock and readahead costs
+inside the slow reads still need separation. Production defaults are unchanged;
+instrumented TG1 rates are not performance evidence. The existing 16 proposal
+families remain open, with a concrete R02 buffered-access experiment next.
+
 A separate [HC up/mix publication component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL.md)
 preserves exact outputs and reduces complete operator latency1.717%/1.470%
 in its two prefill modes,6/6favorable comparisons each. The shared bench/server

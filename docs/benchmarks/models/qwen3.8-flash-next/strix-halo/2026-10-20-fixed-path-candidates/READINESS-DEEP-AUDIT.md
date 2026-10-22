@@ -12,6 +12,10 @@ It rechecks 32 hash-bound R209 syscall streams, the exact C17 row vectors at all
 64 depths through 128K, and the R207 control trace. The separately admitted
 R210 comparison now completes512jobs,80verified hashes and external closure.
 Its measured results below are distinct from the address simulation.
+The later [R211 residency diagnostic](ROW-RESIDENCY-128K.md) directly observes
+file-page state in 128 separate original-model jobs. It refines the next steps
+and cache table below; it does not replace these retained timings or turn the
+address simulation into a measurement.
 
 ![Measured read concurrency and separate address-model analysis](ROW-READINESS-DEEP-AUDIT.svg)
 
@@ -98,8 +102,8 @@ Three caches must remain distinct:
 
 | Cache | Data | Relevance to this diagnosis |
 |---|---|---|
-| PLE encoded-row cache | Original BF16 rows, 320 bytes each | The R210 policy under test |
-| Filesystem page cache | File pages and their storage-service history | A likely source of variability; residency and physical I/O remain unmeasured |
+| PLE encoded-row cache | Original BF16 rows, 320 bytes each | R210's completed same-capacity policy comparison; mixed PP/AR, default OFF |
+| Filesystem page cache | File pages and their storage-service history | R211 now measures residency and latency through 128K; physical I/O, decompression, readahead and page-lock attribution remain open |
 | Model KV/prefix cache | Attention/recurrent state for an exact token prefix | Disabled serving retention in this comparison; explicit benchmark prefix snapshots remain part of the unchanged protocol |
 
 An 8 MiB encoded-row budget rounds down to 16,384 power-of-two slots, holding
@@ -308,11 +312,15 @@ These are refinements of existing roadmap items, not new completed families:
    outputs, CPU replay and external retirement pass. Hit reuse improves, but
    PP37positive/27negative and AR18positive/46negative depth cells retain the
    candidate OFF. Keep positive cells; do not promote from the serial replay.
-2. **Resolve the remaining read-service cause in R02.** Separate page-cache
-   misses, actual device requests, asynchronous decompression and scheduling.
-   Use bounded validated observation or a one-factor issue-width comparison;
-   do not change mount options, rewrite the checkpoint, flush caches or alter
-   clocks to make the diagnosis appear cleaner.
+2. **Use the completed R211 attribution to test the next R02 intervention.**
+   [Direct residency observation](ROW-RESIDENCY-128K.md) now covers 128
+   original-model jobs through 128K: 1,309,591 of 1,309,593 reads lasting at
+   least 1 ms see a missing file page. At 128K, the actual consumer waits
+   1.548–1.580 s. Physical device requests, asynchronous decompression, page
+   locks and readahead within those slow reads remain distinct unknowns.
+   Test one current-parent buffered-access policy, preserving complete consumer
+   cost and matched PP2048/TG128. Do not change mount options, rewrite the
+   checkpoint, flush caches or alter clocks to make the diagnosis appear cleaner.
 3. **Price a replacement-policy intervention before another capacity increase.**
    The head/reuse imbalance motivates a same-budget retention hypothesis,
    measured with real request order and decode interference. Compare complete
@@ -334,7 +342,7 @@ Concrete next discriminators within the same open items are:
 
 | Existing item | Next action | Result that would justify proceeding |
 |---|---|---|
-| R02 / PLE | Use the closed R210 evidence, then correlate read service with task I/O, page residency and filesystem/device work, or run one bounded issue-width intervention | A reduction in complete submit-to-consumer time and matched PP, with all slow cells retained |
+| R02 / PLE | R211 now measures the missing-page/read-service association. Test current buffered NORMAL vs RANDOM advice, accounting for actual consumer wait; keep decompression, physical I/O and readahead attribution separate | A reduction in complete submit-to-consumer time and matched PP2048/TG128, with every depth and slow cell retained |
 | P05 / P01 | Price a remaining HC projection/writeback or dense SSM operand-delivery change; preserve original numerical order | Complete component cost falls, then the shared caller selects it and whole-model PP confirms it |
 | Native AR / P01 | Use current sustained replay to select one costly Q8/HC shape and inspect its actual operand/instruction delivery | A measured complete-kernel improvement without a new numerical narrowing or prefill regression |
 | P07 | Separate attention, indexer and compact-mask preparation at deep context; preserve masks, ties, tails and splits | Savings in the complete long-context operator and the corresponding corpus-walk cells |

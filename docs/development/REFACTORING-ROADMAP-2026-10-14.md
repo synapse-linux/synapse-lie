@@ -453,14 +453,27 @@ are unchanged.
       process/filesystem history remains distinct from cache-policy benefit.
       All depth/slow samples retained; this mechanism closes,not its family.
       [Complete evidence](validation/qwen-row-cache-first-2026-10-22.json).
+    - [x] R211 completes file-page residency attribution at all 64 depths through
+      128K in two identical diagnostic walks: 128 original-model jobs, native
+      IDs, frozen review/CPU replay, 34 hashes and external closure pass. Of
+      1,309,593 reads lasting at least 1 ms, 1,309,591 see a missing page before
+      the call. At 128K, exposed consumer wait is 1.548–1.580 s; resident reads
+      have sub-microsecond median latency. All 128 service partitions close.
+      Production objects/numerical module stay unchanged. Twelve standalone
+      normal/sanitizer checks, six CTests per mode and 14 malformed controls
+      pass. Filesystem cache, encoded-row cache and KV cache remain distinct;
+      no TG1 throughput or physical-device-bandwidth claim, and no family closes.
+      [Complete evidence](validation/qwen-row-residency-2026-10-22.json).
     - [ ] Resolve the exposed dependency/initialization variance before model
       default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
       PLE-narrowing boundary. R208 measures C17 completion/read/cache counters
       and wait/upload intervals in existing R02/P05 scope. R209 points to the
-      file-read service, not byte conversion or upload. Separate filesystem/
-      storage/decompression/scheduling and qualify one bounded reader change;
-      price cache reuse before enlarging it. Retain the same benchmark and
-      arithmetic. Complete broader HC observer integration separately; no
+      file-read service, not byte conversion or upload. R211 now observes missing
+      file pages behind almost every slow read. Separate storage/decompression/
+      page-lock/readahead work inside them; qualify current buffered NORMAL vs
+      RANDOM advice with matched PP2048/TG128 and actual consumer cost before
+      another capacity increase. Keep every depth and slow sample. Retain the
+      same benchmark and arithmetic. Complete broader HC observer integration separately; no
       phase-wide/256K/concurrency/HTTP/task closure.
 
   R141/R142 implement a distinct local eight-block Q8 panel at unchanged

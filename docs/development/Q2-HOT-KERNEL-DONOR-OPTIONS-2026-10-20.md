@@ -1061,3 +1061,24 @@ from2K to128K, but TG1 cannot qualify sustained replay. Refine existing
 P01/P05/P07 and R02 priorities; do not add another proposal family, relabel
 historical negatives as universal vetoes, or claim a DRAM ceiling. All16open
 families and separate current-composition/task-quality gates remain.
+
+R211 completes the direct file-page residency discriminator in the same R02
+item. Two identical original-Qwen-Q2 diagnostic walks cover all 64 depths to
+128K: 128 jobs, native IDs, frozen review/CPU replay, 34 hashes and external
+closure pass. Of 4,082,350 reads, 1,309,591 of the 1,309,593 calls lasting at
+least 1 ms observe a missing page immediately before the read. At 128K,
+resident median reads take 0.320–0.330 us versus 2.477–2.686 ms for absent pages;
+the actual consumer waits 1.548–1.580 s for readiness. Mean reads in flight is
+31.814 of the existing 32-worker pool. All 128 service partitions close.
+
+This measures the filesystem page cache, not the encoded-row cache or KV RAM
+policy. No payload is prefaulted or evicted; production objects and HIP module
+stay unchanged. Sampling is a racy observation and changes scheduling; TG1
+rates, resource counters and parallel call-time sums are not qualified PP/AR
+or physical-bandwidth measurements. Device, decompression, page-lock and
+readahead work inside slow reads remain unresolved. The next bounded R02
+intervention is current-parent buffered NORMAL versus RANDOM advice with full
+consumer accounting and matched PP2048/TG128. Historical DIRECT/synthetic
+negatives cannot replace that comparison. No family closes; all 16 open rows,
+independent Q8/HC/attention priorities and composition/task gates remain.
+[R211 report, all depths and receipts](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RESIDENCY-128K.md).
