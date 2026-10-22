@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — HC-down balanced tile rejected after exact GPU qualification
+
+R228 preserves every tested F32/F16 output, but changes the output tile from
+64 features × 32 tokens to 32 × 64. Complete-operator mean latency rises from
+0.760351 to 0.833165 ms (+9.576%); none of the 12 measured pairs improves.
+The current normal R223 product and both front-end callers remain unchanged.
+The fixture links the exact native object and one private candidate; two native
+functions/resources remain identical. Both variants use BK256, eight waves,
+50,688 bytes LDS and no reported spill or private scratch.
+
+All 120 full-array pairs, 216 FP64 witnesses, 36 one-bit negative controls,
+18 invalid bindings, three changed-input graph replays and 168 timed arrays
+pass. The reviewer now also rejects matching unwritten F32 output buffers.
+Frozen review and independent saved-array CPU replay agree; all 20 artifact
+hashes and external closure pass. No original-model run or performance
+promotion follows from the synthetic result. P05 and all 16 roadmap families
+remain open; MTP optimization remains paused.
+[Report and all timing samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BALANCED-TILE.md).
+
 ## October 22 — R226 full128K service-credit comparison closed, not admitted
 
 All512original-model jobs, four masked checks, frozen review, identical saved-data

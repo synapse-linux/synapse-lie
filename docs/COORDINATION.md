@@ -10279,3 +10279,32 @@ no server/HTTP port qualification is claimed. Original-five-FD waiver remains
 explicit; no waived-FD held/released claim. No owned GPU job/waiter/reservation
 or future grant remains. Performance is mixed; the private policy is not
 admitted and selected normal R223/32readers remains unchanged.
+
+## R228 balanced HC-down tile frozen — October 22
+
+`lie-hc-down-tile-20261022-r228`, frozen plan SHA256 `bb32a578644b240161854f89207af00d5ae788e4a3779bb78ce2d00f07ed765c`, prepares one bounded
+synthetic gfx1151 qualification against independently closed R226 release
+`5590d1fa36b73cfa050556c5faf76f8858e893af31b6b80a4b65c757cdb8c190`.
+Private BM32features/BN64tokens versus unchanged native BM64/BN32; BK256,
+one LDS buffer, both ordered F32 K16 chains, SiLU and F16 publication remain.
+There is no normal caller or model inference. Full guarded arrays, changed-input
+graph replays and FP64 witnesses precede12 measured complete-operator pairs.
+One900s fixture,600s CPU review and2400s whole scope, CPU98C. Standing GLM-off
+and original-five-FD waivers apply: `leases=[]`, `owner-waived-five-fds`; no
+waived-lock claim. Fresh boot/registry/KFD/modelstat/memory/thermal checks before
+stage, owned bounded groups, collection/hash/review/strong closure, release and
+independent external check remain required. No remote build/install, model hash,
+conversion, tuning, eviction, foreign cleanup or future grant.
+
+## R228 independently closed and released — October 22
+
+Plan `bb32a578644b240161854f89207af00d5ae788e4a3779bb78ce2d00f07ed765c` completes the one synthetic fixture and frozen CPU review,
+then identical independent saved-array CPU replay, all exit0. All20artifacts
+verify. Strong `a63978ef92f39901ba021e909166cfe8b5ec3588758e0032d30c3e0b598ace24`; release `3ccacdfaa0412d9b8fa0056680560f62ed56c8479663c0919b326a4828546922`
+at `2026-10-22T16:03:28.088812+00:00`. Two external scans find owned PID/start/groups
+absent, KFD empty, boot/modelstat and exact registry tail unchanged. The plan
+requested no server ports. Standing original-five-FD waiver entails no lock
+held/released claim. No owned job, waiter, reservation or future grant remains.
+The tile is numerically exact but9.576%slower (0/12favorable timing pairs), so
+normalR223 stays unchanged. A following window requires a fresh frozen scope
+and live admission.

@@ -10,6 +10,8 @@ All26jobs,83hashes, exact native output IDs, actual automatic launch,
 independent replay and external release pass. Both front ends share the same
 caller and numerical module; no new precision conversion or user switch.
 
+The private [HC-down tile experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BALANCED-TILE.md) passes exact GPU numerical checks but increases complete-operator latency by 9.576%. It remains disabled; the selected normal product above is unchanged.
+
 The [full128K HC view confirmation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-128K.md)
 passes512jobs,83hashes, independent replay and external closure. The complete
 HC target improves at all64depths (−9.761%aggregate GPU latency), with exact

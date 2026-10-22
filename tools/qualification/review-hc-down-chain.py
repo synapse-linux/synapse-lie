@@ -8,6 +8,7 @@ def exact(a,b,n):
  assert a==b,'Complete parent/candidate bits differ'
  assert a[:G*4]==CANARY*G and a[(G+n*M)*4:]==CANARY*(COUNT-G-n*M),'Guard/inactive write'
  assert all(math.isfinite(v[0]) for v in struct.iter_unpack('<f',a[G*4:(G+n*M)*4])),'Nonfinite output'
+ assert all(v[0]!=CANARY for v in struct.iter_unpack('<4s',a[G*4:(G+n*M)*4])),'Unwritten output'
 
 def witness(w,x,a,n):
  assert len(w)==(M*K+2*G)*2 and len(x)==(n*K+2*G)*2,'Operand span'
@@ -52,7 +53,7 @@ def log_check(logs,parent_kernels=3):
 
 def check(root,expected_sha,*,schema='synapse-lie.hc-down-chain-component.v1',parent_kernels=3):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- assert (schema,parent_kernels) in [('synapse-lie.hc-down-chain-component.v1',3),('synapse-lie.hc-down-retire-component.v1',1)]
+ assert (schema,parent_kernels) in [('synapse-lie.hc-down-chain-component.v1',3),('synapse-lie.hc-down-retire-component.v1',1),('synapse-lie.hc-down-tile-component.v1',1)]
  p=json.loads(raw);assert p['schema']==schema and p['cases']==['fixture'] and p['performance_assessed'] and p['array_encoding']=='hc-chain-typed-v1'
  assert json.loads((root/'fixture-exit.json').read_text())['actual_exit_code']==0
  logs=[json.loads(v) for v in (root/'fixture.jsonl').read_text().splitlines()]

@@ -1270,3 +1270,17 @@ benefit; this is no permanent algorithm veto and no minimum-gain cutoff.
 Normal R223/32readers remains selected, with its exact numerical module intact.
 Independent numerical P01/P05and P07long-context work remains next; all16families
 stay open. [Full results/limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE-CREDITS-128K.md).
+
+### P05 balanced HC-down tile checkpoint — October 22
+
+- [x] Bind the current native HC-down object; preserve its two GPU functions and resources.
+- [x] Prove feature/token tile ownership, source bounds and tail stores on CPU.
+- [x] Qualify private 32-feature/64-token tile with full F32/F16 arrays, FP64 witnesses, negative controls and changed-input graph replays.
+- [x] Measure the complete operator at PP2048: 0.760351 → 0.833165 ms (+9.576%), 0/12 favorable pairs; retain all samples.
+- [x] Replay saved arrays independently, verify 20 artifact hashes and strong closure/release.
+- [ ] Qualify another numerical/delivery improvement in P01/P05; do not promote this losing tile.
+- [ ] Complete remaining long-context P07 and qualified R02 service policy work.
+
+This closes one private experiment. All 16 original proposal families remain
+open, MTP optimization stays paused, and the normal R223 product is unchanged.
+[Exact scope and evidence](validation/qwen-hc-down-balanced-tile-2026-10-22.json).

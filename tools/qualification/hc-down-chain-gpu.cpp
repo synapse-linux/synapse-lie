@@ -2,6 +2,9 @@
 // Fixed F16 HC operands; exact parent comparison, not model inference.
 #include "lie/hip_qwen_matrix.h"
 #include "lie/hip_qwen_activations.h"
+#if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
+#include "hc-down-tile-probe.h"
+#endif
 #include <hip/hip_runtime_api.h>
 #include <zlib.h>
 #include <fcntl.h>
@@ -45,7 +48,9 @@ static void record(gzFile f,unsigned id,unsigned n,unsigned kind,unsigned ref,
 static bool equal(const std::vector<float>&a,const std::vector<float>&b){return a.size()==b.size()&&!std::memcmp(a.data(),b.data(),a.size()*4);}
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
-#if defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
+#if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-tile32x64\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
+#elif defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-final-stage-retirement\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
 #else
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-silu-half\",\"performance_assessed\":false}");
@@ -76,7 +81,12 @@ int main(int argc,char**argv){
      size_t(n)*K*2,size_t(n)*M*4,size_t(n)*M*2,n,M,K,4};
   };
   auto run=[&](const uint16_t*ww,const uint16_t*xx,float*yy,uint16_t*hh,unsigned n,bool fused){
-#if defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
+#if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
+   auto b=binding(ww,xx,yy,hh,n);
+   require(fused ? lie_qualify_hc_down_tile32x64(&b,own.stream)
+                 : lie_hip_qwen_hc_down_silu_half(&b,own.stream),
+           "HC down tile comparison refused");
+#elif defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
    auto b=binding(ww,xx,yy,hh,n);
    require(fused ? lie_hip_qwen_hc_down_silu_half_retired(&b,own.stream)
                  : lie_hip_qwen_hc_down_silu_half(&b,own.stream),
@@ -104,7 +114,7 @@ int main(int argc,char**argv){
    }
    require(hav==hbv,"Complete parent/candidate half arrays differ");
    for(size_t i=0;i<hav.size();++i)if(i<G||i>=G+size_t(n)*M)require(hav[i]==0x7e55,"Half guard/inactive write");else require((hav[i]&0x7c00)!=0x7c00,"Nonfinite/unwritten half output");
-   for(size_t i=0;i<av.size();++i)if(i<G||i>=G+size_t(n)*M)require(av[i]==blank[i],"Guard/inactive write");else require(std::isfinite(av[i]),"Nonfinite output");
+   for(size_t i=0;i<av.size();++i)if(i<G||i>=G+size_t(n)*M)require(av[i]==blank[i],"Guard/inactive write");else require(std::isfinite(av[i])&&av[i]!=blank[i],"Nonfinite/unwritten output");
    require(unchanged(w,hw)&&unchanged(x,hx),"Immutable input modified");
    std::printf("{\"case\":%u,\"rows\":%u,\"graph\":%s,\"exact_bits\":true,\"guards\":true,\"inputs_unchanged\":true}\n",cases++,n,graph?"true":"false");
   };
@@ -114,7 +124,7 @@ int main(int argc,char**argv){
   prepare(2048,0,salt++);hipGraph_t g=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));launch(2048);
   check(hipStreamEndCapture(own.stream,&g));own.graphs.push_back(g);
   size_t nodes_count=0;check(hipGraphGetNodes(g,nullptr,&nodes_count));
-#if defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
+#if (defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION) || (defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC)
   constexpr unsigned parent_kernels=1;
 #else
   constexpr unsigned parent_kernels=3;
@@ -122,7 +132,21 @@ int main(int argc,char**argv){
   require(nodes_count==parent_kernels+1,"Wrong complete comparison graph");
   std::vector<hipGraphNode_t> nodes(nodes_count);check(hipGraphGetNodes(g,nodes.data(),&nodes_count));
   unsigned projections=0,elementwise=0;void* functions[2]{};
+#if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
+  unsigned native_grid=0,candidate_grid=0;
+  for(auto node:nodes){
+   hipGraphNodeType type{};check(hipGraphNodeGetType(node,&type));require(type==hipGraphNodeTypeKernel,"Nonkernel node");
+   hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(node,&p));
+   require(p.blockDim.x==256&&p.blockDim.y==1&&p.blockDim.z==1&&p.gridDim.z==1,"Wrong tile block");
+   if(p.gridDim.x==5&&p.gridDim.y==64)++native_grid;
+   else if(p.gridDim.x==10&&p.gridDim.y==32)++candidate_grid;
+   else require(false,"Wrong tile grid");
+   require(projections<2,"Extra tile projection");functions[projections++]=p.func;
+  }
+  require(native_grid==1&&candidate_grid==1,"Tile geometry not selected");
+#else
   for(auto node:nodes){hipGraphNodeType type{};check(hipGraphNodeGetType(node,&type));require(type==hipGraphNodeTypeKernel,"Nonkernel node");hipKernelNodeParams p{};check(hipGraphKernelNodeGetParams(node,&p));require(p.blockDim.x==256&&p.blockDim.y==1&&p.blockDim.z==1,"Wrong block");if(p.gridDim.x==5&&p.gridDim.y==64&&p.gridDim.z==1){require(projections<2,"Extra projection");functions[projections++]=p.func;}else{require(p.gridDim.x==2560&&p.gridDim.y==1&&p.gridDim.z==1,"Wrong elementwise grid");++elementwise;}}
+#endif
   require(projections==2&&elementwise==parent_kernels-1&&functions[0]!=functions[1],"Wrong chain entries");
   std::printf("{\"dispatch_graph\":true,\"parent_kernels\":%u,\"candidate_kernels\":1,\"distinct_projection_functions\":2}\n",parent_kernels);
   hipGraphExec_t e=nullptr;check(hipGraphInstantiate(&e,g,nullptr,nullptr,0));own.execs.push_back(e);
@@ -131,7 +155,9 @@ int main(int argc,char**argv){
    poison();check(hipGraphLaunch(e,own.stream));check(hipStreamSynchronize(own.stream));verify(2048,true);++graphs;
   }
   auto refuse=[&](lie_qwen_hc_down_chain_bindings v){
-#if defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
+#if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
+   require(!lie_qualify_hc_down_tile32x64(&v,own.stream),"Invalid tile binding admitted");
+#elif defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
    require(!lie_hip_qwen_hc_down_silu_half_retired(&v,own.stream),"Invalid retired chain binding admitted");
 #else
    require(!lie_hip_qwen_hc_down_silu_half(&v,own.stream),"Invalid chain binding admitted");

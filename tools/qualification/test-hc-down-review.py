@@ -76,6 +76,8 @@ def run():
     badguard = bytearray(a)
     badguard[0] ^= 1
     reject('equal guard write', lambda: review.exact(badguard,badguard,n))
+    poisoned = review.CANARY*review.COUNT
+    reject('matching unwritten F32 arrays', lambda: review.exact(poisoned,poisoned,n))
     w = b'\x00\x3c'*(review.M*review.K+2*review.G)
     x = b'\x00\x3c'*(n*review.K+2*review.G)
     correct = review.CANARY*review.G + struct.pack('<f',2560.)*(n*review.M)
@@ -89,10 +91,11 @@ def run():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     result = run()
-    with args.output.open('x') as out:
-        json.dump(result, out, indent=2)
-        out.write('\n')
+    if args.output:
+        with args.output.open('x') as out:
+            json.dump(result, out, indent=2)
+            out.write('\n')
     print(json.dumps(result))
