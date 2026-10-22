@@ -1,0 +1,115 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.tool-constrained-decoding.qualification.v1",
+  "feature_commit": "df162d739eb61707f74b7c2ba9223bf896d1e6a0",
+  "GPU_mask_BF16_values_independently_verified": 1161,
+  "GPU_cases": [
+    "partial_two_of_three_rows",
+    "full_three_rows",
+    "no_mask_rows_unchanged"
+  ],
+  "GPU_pending_upload_abort": true,
+  "original_Qwen_Q2_arms": [
+    {
+      "arm": 0,
+      "prompt_tokens": 404,
+      "generated": 20,
+      "stopped": true,
+      "calls": 1,
+      "parsed": true,
+      "thinking": false
+    },
+    {
+      "arm": 1,
+      "prompt_tokens": 421,
+      "generated": 20,
+      "stopped": true,
+      "calls": 1,
+      "parsed": true,
+      "thinking": false
+    },
+    {
+      "arm": 2,
+      "prompt_tokens": 376,
+      "generated": 34,
+      "stopped": true,
+      "calls": 1,
+      "parsed": true,
+      "thinking": false
+    },
+    {
+      "arm": 3,
+      "prompt_tokens": 445,
+      "generated": 48,
+      "stopped": true,
+      "calls": 1,
+      "parsed": true,
+      "thinking": true
+    }
+  ],
+  "original_Qwen_Q2_arguments_verified": "All four returned edits[0].newText=\"# replacement\"; saved JSON parsed independently",
+  "sanitizer_tests": [
+    "c17-qwen-chat-rendering",
+    "core-tool-format-selection",
+    "qwen4exp-executor-lifecycle-cpu",
+    "generation-grammar-cpu",
+    "c17-grammar-composition-contract",
+    "core-semantic-events",
+    "cuda-original-sampling-streams-owner-cpu",
+    "openai-generation-state-http",
+    "semantic-http-contract"
+  ],
+  "native_literal_tags_streaming_regression": "Reproduced failure, corrected parameter-aware closing-tag scan; focused core/HTTP ASan/UBSan tests pass",
+  "HIP_GPU_qualified": false,
+  "performance_claim": false,
+  "task_quality_claim": false,
+  "new_runtime_dependencies": [],
+  "receipts": {
+    "spark-tool-grammar-gpu-20261022-r5": {
+      "plan_sha256": "ab8c247cf7137556ee32830b32fa6127b95418df24c0265c2f326ec55a7a33a8",
+      "result_sha256": "64bf5c26a5090022e549f20281fde127531657c49a8996734e208e3c88faa9ce",
+      "strong_closure_sha256": "e3ac79166a38304abfc5f7773d78e3b0da51c25eeebed4dfbb1a106e90465692",
+      "release_sha256": "19ed41f4e6ba61c0f54c4f6d624def9d1fe165ffa088d82a0760e02a1508b640",
+      "external_review_sha256": "8f283cc982a722bdfb9a7ce2a6896342fb4c50788ded91d5873ba664390ad5db",
+      "collected_artifacts": 21,
+      "exit_code": 0
+    },
+    "spark-tool-grammar-model-20261022-r4": {
+      "plan_sha256": "e5d3258d6170332fd0da3c1480a4fa8bc762e4c2ccabef11bd08667e2658586d",
+      "result_sha256": "f354eb7bd0fed9163141daa1abdda4f74ed2066e9daed15e1552b2cfd6173956",
+      "strong_closure_sha256": "e3ac79166a38304abfc5f7773d78e3b0da51c25eeebed4dfbb1a106e90465692",
+      "release_sha256": "7e6557e2c22378b3d204b1b9f318ce0755956b336395468c180c140d5bd4d72a",
+      "external_review_sha256": "8f283cc982a722bdfb9a7ce2a6896342fb4c50788ded91d5873ba664390ad5db",
+      "collected_artifacts": 37,
+      "exit_code": 0
+    }
+  },
+  "preserved_failure_evidence": [
+    "evidence/tool-grammar-20261022-r1/",
+    "spark-tool-grammar-gpu-20261022-r1 through r4",
+    "spark-tool-grammar-model-20261022-r1 through r3",
+    "spark-tool-grammar-server-20261022-r1; corrected serving flags in r2",
+    "spark-serving-156-20261022-r10/pi-check: called before model readiness;503 retained"
+  ],
+  "deployment": {
+    "host": "192.168.5.156",
+    "port": 8000,
+    "unit": "synapse-lie-qwen-156-20261022-r10.service",
+    "build_id": "spark-156-tool-constrained-df162d73-20261022",
+    "binary_sha256": "146026b39231753991e5730b539d8f927412e236c1df579d598fa8d6318c3dc0",
+    "context": 262144,
+    "chunk": 2048,
+    "ssd_quota_bytes": 85899345920,
+    "original_model_stat_unchanged": true,
+    "Pi": {
+      "exit_code": 0,
+      "errors": [],
+      "edit_called": true,
+      "read_called": true,
+      "fixture_edited": true,
+      "thinking_observed": true
+    },
+    "live_verification_sha256": "5c241e8788e52a6cebfd4f5a90ea4ddf1d5ebb1563a5896b2e91620787d8ea21",
+    "Pi_verification_sha256": "dc8e390b2d6744965418ee1cdbeb4d99794a6af04bb47309b4f6f53aa73e39ae"
+  }
+}

@@ -19,7 +19,8 @@ void lie_tool_format_plan_init(lie_tool_format_plan *);
 /* Shared request policy for rendering and sampling. AUTO prefers model-native
  * syntax for representable, entirely strict tool lists, otherwise exact JSON
  * schema constraints. Non-strict tools constrain the call envelope and generic
- * JSON object only; final tool argument validation remains mandatory. Explicit
+ * JSON object only; the client validates their argument schema and returns
+ * recoverable tool errors. Strict argument schemas remain mandatory. Explicit
  * NATIVE refuses unsupported lists; it never silently relaxes strict schemas.
  * Schemas containing decoded U+0000 refuse in every mode: current output and
  * history strings cannot represent that value. Literal backslash-u0000 text

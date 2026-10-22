@@ -34,6 +34,7 @@ struct lie_event_stream {
   uint64_t generation, offset;
   bool tools, borrowed, raw_loan, terminal, text_sent, done, checked;
   const char *failure;
+  char preview_error[256];
   lie_job_info final;
 };
 lie_event_stream *lie_event_stream_create(lie_job *job, lie_flow *flow,
@@ -143,7 +144,8 @@ static bool pending(const lie_event_stream *s) {
 }
 static bool preview(lie_event_stream *s) {
   lie_output_turn next = {0};
-  if (!lie_output_preview(&s->policy, s->buffer, s->bytes, s->identity, &next))
+  if (!lie_output_preview_checked(&s->policy, s->buffer, s->bytes, s->identity,
+                                  &next, s->preview_error))
     return false;
   bool ok =
       next.count >= s->preview.count && next.bytes >= s->sent_text &&
@@ -294,7 +296,8 @@ lie_flow_status lie_event_stream_next(lie_event_stream *s, lie_event *e) {
         lie_job_cancel(s->job);
       }
       if (s->tools && !s->failure && !preview(s)) {
-        s->failure = "invalid_tool_argument_prefix";
+        s->failure = *s->preview_error ? s->preview_error
+                                      : "invalid_tool_argument_prefix";
         lie_job_cancel(s->job);
       }
       e->kind = s->tools || s->thinking ? LIE_EVENT_PROGRESS : LIE_EVENT_TEXT;

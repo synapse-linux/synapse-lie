@@ -10,6 +10,7 @@
 #include "lie/store.h"
 #include "lie/cuda_qwen4exp_linear.h"
 #include "lie/cuda_q8_0_mm.h"
+#include "lie/generation_grammar.h"
 #include <cuda_runtime_api.h>
 #include <errno.h>
 #include <math.h>
@@ -21,6 +22,18 @@
 #include <string.h>
 #include <time.h>
 #define MIB UINT64_C(1048576)
+typedef struct {size_t used,limit;} grammar_heap;
+typedef union {max_align_t alignment;size_t bytes;} grammar_allocation;
+static void *grammar_allocate(void *ctx,size_t n) {
+    grammar_heap *h=ctx;
+    if(n>SIZE_MAX-sizeof(grammar_allocation)||n+sizeof(grammar_allocation)>h->limit-h->used)return NULL;
+    grammar_allocation *p=malloc(n+sizeof(*p));if(!p)return NULL;
+    p->bytes=n+sizeof(*p);h->used+=p->bytes;return p+1;
+}
+static void grammar_release(void *ctx,void *data) {
+    if(!data)return;
+    grammar_heap *h=ctx;grammar_allocation *p=(grammar_allocation *)data-1;h->used-=p->bytes;free(p);
+}
 struct lie_model {
     pthread_t owner;
     lie_gguf_file *file;
@@ -31,6 +44,9 @@ struct lie_model {
     lie_cuda_qwen4exp_resources_view view;
     struct lie_sequence *sequences[8];
     lie_cuda_qwen4exp_runtime *shared_runtime;
+    grammar_heap grammar_host;
+    lie_grammar_vocabulary *grammar_vocabulary;
+    int32_t *grammar_bits;
     uint64_t state_domain;
     uint32_t width,closing,failed;
 };
@@ -43,6 +59,7 @@ struct lie_sequence {
     uint32_t slot,prefill_chunk;
     unsigned char cache_scope[32];
     lie_generation_options generation;
+    lie_generation_grammar *grammar;
     atomic_bool cancelled;
     uint32_t started,ready,emitted,stopped;
     lie_eos_policy eos;
@@ -99,6 +116,7 @@ static lie_status drive(lie_sequence *q,lie_error *e) {
 const char *lie_backend_name(void){return "qwen4exp-cuda";}
 const char *lie_backend_ownership(void){return "lie-owned-c17-cuda";}
 const char *lie_backend_dense_sampling(void){return "lie-cuda-bf16";}
+uint32_t lie_model_tool_syntax_supported(lie_model *m){return m!=NULL;}
 const char *lie_backend_source_pin(void){return "ds4:31a4f814eb0c1c653d5ca1a3ca9e68ffa6aac29e";}
 lie_status lie_backend_open_batch(const char *path,const lie_model_options *o,uint32_t width,lie_model **out,lie_error *e) {
     if(!path||!o||!out||*out||o->abi_version!=LIE_EXECUTOR_ABI||o->struct_bytes!=sizeof(*o))
@@ -121,6 +139,10 @@ lie_status lie_backend_open_batch(const char *path,const lie_model_options *o,ui
     a.sampler_metadata_budget=8u*MIB+cells*16u;
     a.client_host_bytes=256u*MIB+(uint64_t)width*o->context_tokens*sizeof(int32_t)+
         (width>1?(uint64_t)width*cells*sizeof(float):0u);
+    /* Shared vocabulary/transient construction plus bounded request grammars
+     * and packed masks are part of admission before original weights load. */
+    a.client_host_bytes+=128u*MIB+(uint64_t)width*64u*MIB;
+    m->grammar_host.limit=128u*MIB;
     s=lie_cuda_qwen4exp_admit(m->model,&a,getenv("TENSORFOLD_MEMORY_RESERVE_GIB"),&m->plan,e);
     if(s==LIE_OK)s=lie_qwen_gguf_tokenizer_create(m->file,256u*MIB,&m->tokenizer,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_create(m->model,&m->plan.resources,&m->resources,e);
@@ -179,6 +201,7 @@ lie_status lie_model_close(lie_model **p,lie_error *e) {
         struct pollfd fd={lie_cuda_qwen4exp_resources_fd(m->resources),POLLIN,0};
         if(poll(&fd,1,50)<0&&errno!=EINTR)return LIE_BACKEND_FAILED;
     }
+    lie_vocabulary_release(m->grammar_vocabulary);grammar_release(&m->grammar_host,m->grammar_bits);
     lie_qwen_gguf_tokenizer_close(&m->tokenizer);lie_qwen4exp_gguf_close(&m->model);
     lie_gguf_close(&m->file);free(m);*p=NULL;return LIE_OK;
 }
@@ -253,8 +276,93 @@ lie_status lie_sequence_configure_prefill(lie_sequence *q,uint32_t chunk,const u
 }
 lie_status lie_sequence_set_eos_policy(lie_sequence *q,lie_eos_policy p,lie_error *e) {
     lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
-    if(q->started||(p!=LIE_EOS_STOP&&p!=LIE_EOS_IGNORE))return LIE_INVALID;
+    if(q->started||(p!=LIE_EOS_STOP&&p!=LIE_EOS_IGNORE)||(q->grammar&&p!=LIE_EOS_STOP))return LIE_INVALID;
     q->eos=p;return LIE_OK;
+}
+static lie_status grammar_vocabulary(lie_model *m,lie_error *e) {
+    if(m->grammar_vocabulary)return LIE_OK;
+    const uint32_t count=lie_qwen4exp_gguf_config(m->model)->vocabulary;
+    lie_token_piece *pieces=grammar_allocate(&m->grammar_host,(size_t)count*sizeof(*pieces));
+    if(!pieces)return LIE_RESOURCE_LIMIT;
+    memset(pieces,0,(size_t)count*sizeof(*pieces));
+    size_t total=0;lie_status rc=LIE_OK;
+    for(uint32_t i=0;i<count;++i) {
+        size_t n=0;uint32_t control,stop;
+        rc=lie_qwen_gguf_tokenizer_flags(m->tokenizer,(int32_t)i,&control,&stop,e);if(rc!=LIE_OK)break;
+        rc=lie_qwen_gguf_tokenizer_piece(m->tokenizer,(int32_t)i,NULL,0,&n,e);
+        if(rc!=LIE_OK&&rc!=LIE_BUFFER_SMALL)break;
+        if(n>4096u||total>64u*MIB-n){rc=LIE_RESOURCE_LIMIT;break;}
+        pieces[i].length=n;pieces[i].stop=stop!=0;total+=n;
+    }
+    unsigned char *bytes=NULL;
+    if(rc==LIE_OK||rc==LIE_BUFFER_SMALL) {
+        bytes=grammar_allocate(&m->grammar_host,total?total:1);
+        if(!bytes)rc=LIE_RESOURCE_LIMIT;
+        else {
+            size_t at=0;
+            for(uint32_t i=0;i<count;++i) {
+                size_t n=pieces[i].length,got=0;
+                rc=lie_qwen_gguf_tokenizer_piece(m->tokenizer,(int32_t)i,(char *)bytes+at,n,&got,e);
+                if(rc!=LIE_OK||got!=n)break;
+                pieces[i].bytes=bytes+at;at+=n;
+            }
+        }
+    }
+    if(rc==LIE_OK) {
+        lie_vocabulary_description d;lie_vocabulary_description_init(&d);
+        d.pieces=pieces;d.count=count;d.allocator=(lie_grammar_allocator){&m->grammar_host,grammar_allocate,grammar_release};
+        if(lie_vocabulary_create(&d,&m->grammar_vocabulary)!=LIE_GRAMMAR_OK)
+            rc=fail(e,LIE_RESOURCE_LIMIT,"Original vocabulary grammar trie exceeds its host reservation");
+    }
+    grammar_release(&m->grammar_host,bytes);grammar_release(&m->grammar_host,pieces);
+    if(rc==LIE_OK) {
+        size_t words=((size_t)count+31)/32;
+        m->grammar_bits=grammar_allocate(&m->grammar_host,words*m->width*sizeof(int32_t));
+        if(!m->grammar_bits){lie_vocabulary_release(m->grammar_vocabulary);m->grammar_vocabulary=NULL;rc=LIE_RESOURCE_LIMIT;}
+    }
+    return rc;
+}
+lie_status lie_sequence_constrain(lie_sequence *q,const lie_generation_constraints *o,lie_error *e) {
+    lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
+    if(!o||q->started||q->grammar||q->eos!=LIE_EOS_STOP)
+        return fail(e,LIE_INVALID,"Generation constraints require an unused stop-at-EOS sequence");
+    lie_generation_grammar *g=NULL;
+    s=lie_generation_grammar_create(o,lie_qwen_tool_syntax(),lie_qwen_reasoning_format()->close_marker,
+        64u*MIB,&g,e);
+    if(s==LIE_OK)s=grammar_vocabulary(q->model,e);
+    if(s!=LIE_OK){lie_generation_grammar_close(&g);return s;}
+    q->grammar=g;return LIE_OK;
+}
+static lie_status grammar_mask(lie_sequence *const *rows,size_t n,lie_error *e) {
+    lie_model *m=rows[0]->model;uint32_t used=0,indices[8];
+    const uint32_t vocab=lie_qwen4exp_gguf_config(m->model)->vocabulary,words=(vocab+31u)/32u;
+    for(size_t i=0;i<n;++i)if(rows[i]->grammar) {
+        const uint8_t *mask=NULL;size_t count=0;
+        lie_status s=lie_generation_grammar_mask(rows[i]->grammar,m->grammar_vocabulary,&mask,&count,e);
+        if(s!=LIE_OK)return s;
+        if(count!=vocab)return fail(e,LIE_INVALID,"Grammar vocabulary differs from original logits width");
+        uint32_t *bits=(uint32_t *)m->grammar_bits+(size_t)used*words;memset(bits,0,(size_t)words*4u);
+        for(uint32_t k=0;k<vocab;++k)if(mask[k])bits[k/32u]|=UINT32_C(1)<<(k%32u);
+        indices[used++]=(uint32_t)i;
+    }
+    if(!used)return LIE_OK;
+    lie_grammar_constraint_window w={.rows=(uint32_t)n,.constrained_rows=used,.words=words,
+        .indices=indices,.bits=m->grammar_bits,.generation=1};
+    return lie_cuda_qwen4exp_runtime_sampling_mask(rows[0]->runtime,&w,e);
+}
+static lie_status sample_ready(lie_sequence *q,int32_t *token,lie_error *e) {
+    lie_sequence *rows[]={q};lie_status s=grammar_mask(rows,1,e);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_sampling_begin(q->runtime,e);
+    const uint64_t deadline=now_ms()+60000u;
+    while(s==LIE_OK) {
+        uint32_t ready=0;s=lie_cuda_qwen4exp_runtime_sampling_advance(q->runtime,&ready,token,e);
+        if(s!=LIE_OK||ready)break;
+        if(now_ms()>=deadline)return fail(e,LIE_BACKEND_FAILED,"CUDA constrained sampling timeout");
+        struct pollfd fds[2]={{lie_cuda_qwen4exp_runtime_sampling_fd(q->runtime,0),POLLIN,0},
+            {lie_cuda_qwen4exp_runtime_sampling_fd(q->runtime,1),POLLIN,0}};
+        if(poll(fds,2,50)<0&&errno!=EINTR)return fail(e,LIE_BACKEND_FAILED,"CUDA constrained sampling wait failed");
+    }
+    return s;
 }
 static lie_status start(lie_sequence *q,lie_error *e) {
     lie_model *m=q->model;
@@ -280,7 +388,7 @@ static lie_status start(lie_sequence *q,lie_error *e) {
         m->view.memory,&m->plan.runtime,&q->runtime,e);
     q->started=1;
     if(s!=LIE_OK){m->failed=1;return s;}
-    if(q->generation.temperature>0) {
+    if(q->generation.temperature>0||q->grammar) {
         lie_cuda_qwen4exp_sampling_options o={.device_budget_bytes=m->plan.resolved.sampler_device_budget,
             .pinned_budget_bytes=m->plan.resolved.sampler_pinned_budget,.metadata_budget_bytes=m->plan.resolved.sampler_metadata_budget};
         o.sampling.present=1;o.sampling.options.temperature=q->generation.temperature;
@@ -296,7 +404,7 @@ static lie_status cache_cohort_frontier(lie_sequence *q,lie_error *e) {
     lie_status s=lie_cuda_qwen4exp_runtime_checkpoint_logits_read(q->runtime,
         q->cached_logits,count,e);
     int32_t selected=-1;
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_argmax(q->runtime,&selected,e);
+    if(s==LIE_OK)s=q->grammar?sample_ready(q,&selected,e):lie_cuda_qwen4exp_runtime_argmax(q->runtime,&selected,e);
     if(s!=LIE_OK)return checked(q->model,s);
     q->cached_token=selected;q->ready=1;return LIE_OK;
 }
@@ -305,6 +413,10 @@ static lie_status commit_token(lie_sequence *q,int32_t token,
     if(atomic_load(&q->cancelled))return LIE_CANCELLED;
     uint32_t stop=0;
     lie_status s=lie_model_token_is_stop(q->model,token,&stop,e);if(s!=LIE_OK)return s;
+    if(q->grammar) {
+        s=lie_generation_grammar_accept(q->grammar,q->model->grammar_vocabulary,(uint32_t)token,e);
+        if(s!=LIE_OK)return s;
+    }
     if(stop&&q->eos==LIE_EOS_STOP){
         q->stopped=1;q->terminal=token;
         *out=(lie_decode_result){.token=token,.stop=1,.position=(uint32_t)q->count};
@@ -355,19 +467,8 @@ lie_status lie_sequence_decode(lie_sequence *q,lie_decode_result *out,lie_error 
     }
     int32_t token=-1;
     if(q->forced>=0){token=q->forced;s=lie_cuda_qwen4exp_runtime_logits_discard(q->runtime,e);}
-    else if(q->generation.temperature==0)s=lie_cuda_qwen4exp_runtime_argmax(q->runtime,&token,e);
-    else {
-        s=lie_cuda_qwen4exp_runtime_sampling_begin(q->runtime,e);
-        const uint64_t deadline=now_ms()+60000u;
-        while(s==LIE_OK) {
-            uint32_t ready=0;s=lie_cuda_qwen4exp_runtime_sampling_advance(q->runtime,&ready,&token,e);
-            if(s!=LIE_OK||ready)break;
-            if(now_ms()>=deadline){s=fail(e,LIE_BACKEND_FAILED,"CUDA sampling timeout");break;}
-            struct pollfd fds[2]={{lie_cuda_qwen4exp_runtime_sampling_fd(q->runtime,0),POLLIN,0},
-                {lie_cuda_qwen4exp_runtime_sampling_fd(q->runtime,1),POLLIN,0}};
-            if(poll(fds,2,50)<0&&errno!=EINTR){s=LIE_BACKEND_FAILED;break;}
-        }
-    }
+    else if(q->generation.temperature==0&&!q->grammar)s=lie_cuda_qwen4exp_runtime_argmax(q->runtime,&token,e);
+    else s=sample_ready(q,&token,e);
     if(s!=LIE_OK)return checked(q->model,s);
     return commit_token(q,token,out,e);
 }
@@ -409,6 +510,8 @@ lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,lie_decode_ou
         lie_sequence *first=rows[pending[0]];
         if(s==LIE_OK)s=drive(first,e);
         first->ready=0;
+        lie_sequence *mask_rows[8];for(uint32_t i=0;i<pending_count;++i)mask_rows[i]=rows[pending[i]];
+        if(s==LIE_OK)s=grammar_mask(mask_rows,pending_count,e);
         if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_cohort_sampling_begin(m->shared_runtime,e);
         uint32_t slots[8]={0},count=0,ready=0;
         int32_t selected[8]={0};
@@ -446,6 +549,12 @@ lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,lie_decode_ou
 lie_status lie_sequence_force_next_token(lie_sequence *q,int32_t t,lie_error *e) {
     lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
     if(!q->count||q->stopped||t<0||(uint32_t)t>=lie_qwen4exp_gguf_config(q->model->model)->vocabulary)return LIE_INVALID;
+    if(q->grammar) {
+        const uint8_t *mask=NULL;size_t count=0;
+        s=lie_generation_grammar_mask(q->grammar,q->model->grammar_vocabulary,&mask,&count,e);
+        if(s!=LIE_OK)return s;
+        if((size_t)t>=count||!mask[t])return fail(e,LIE_INVALID,"Forced token violates generation grammar");
+    }
     q->forced=t;return LIE_OK;
 }
 lie_status lie_sequence_terminal_token(lie_sequence *q,int32_t *out,lie_error *e) {
@@ -513,6 +622,7 @@ lie_status lie_sequence_close(lie_sequence **ptr,lie_error *e) {
                 if(poll(fds,2,50)<0&&errno!=EINTR)return LIE_BACKEND_FAILED;
             }
         }
+        lie_generation_grammar_close(&q->grammar);
         m->sequences[q->slot]=NULL;free(q->cached_logits);free(q->prefix);free(q);
         *ptr=NULL;return LIE_OK;
     }
@@ -526,6 +636,7 @@ lie_status lie_sequence_close(lie_sequence **ptr,lie_error *e) {
             {lie_cuda_qwen4exp_runtime_io_fd(q->runtime,1),POLLIN,0}};
         if(poll(fds,2,50)<0&&errno!=EINTR)return LIE_BACKEND_FAILED;
     }
+    lie_generation_grammar_close(&q->grammar);
     m->sequences[q->slot]=NULL;free(q->prefix);free(q);*ptr=NULL;return LIE_OK;
 }
 

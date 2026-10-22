@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+Shared tool constraints have passed CUDA/original-model qualification and
+real Pi thinking/read/edit/read on .156; HIP GPU qualification is separate. See the
+[shared implementation record](docs/development/TOOL-CONSTRAINED-DECODING.md).
+
 Offline conversion recipes are available for
 [Gemma 4 routed experts](docs/development/GEMMA4-ROUTED-QUANT.md) and
 [Qwen3.6 IQ2/Q2/Q8](docs/development/QWEN36-ANTIREZ-QUANT.md), with

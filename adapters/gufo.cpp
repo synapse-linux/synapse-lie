@@ -811,6 +811,7 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
         auto rc=lie_state_identity_files(fds.data(),fds.size(),policy,id,e);if(rc==LIE_OK)*domain=m->runtime->state_domain;return rc;
     });
 }
+extern "C" uint32_t lie_model_tool_syntax_supported(lie_model *m) { return m != nullptr; }
 extern "C" lie_status lie_model_get_info(lie_model *m, lie_model_info *info, lie_error *e) {
     if (!m || !info) return error(e, LIE_INVALID, "invalid model/info");
     return guarded(m->runtime, e, [&] {

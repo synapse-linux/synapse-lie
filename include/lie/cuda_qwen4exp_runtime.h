@@ -7,6 +7,7 @@
 #include "lie/cuda_qwen4exp_state.h"
 #include "lie/cuda_qwen4exp_weights.h"
 #include "lie/draft.h"
+#include "lie/grammar_constraint.h"
 #include "lie/io.h"
 #include "lie/qwen4exp_ple_pipeline.h"
 #ifdef __cplusplus
@@ -199,6 +200,12 @@ lie_status lie_cuda_qwen4exp_runtime_sampling_configure_slots(
  * Borrow the sampler completion FDs through sampling_fd and drain them in the
  * same reactor that advances the runtime. */
 lie_status lie_cuda_qwen4exp_runtime_sampling_begin(lie_cuda_qwen4exp_runtime *,lie_error *);
+/* Optional request grammar mask before sampling. HOST bits/indices are copied
+ * by the existing CUDA mask owner; no logits or model forward run on CPU.
+ * rows follows the current single/cohort window, not physical slot numbers.
+ * Sampling advance progresses mask uploads on the same queue/completion. */
+lie_status lie_cuda_qwen4exp_runtime_sampling_mask(lie_cuda_qwen4exp_runtime *,
+    const lie_grammar_constraint_window *,lie_error *);
 lie_status lie_cuda_qwen4exp_runtime_sampling_advance(
     lie_cuda_qwen4exp_runtime *,uint32_t *ready,int32_t *physical_token_id,lie_error *);
 /* Submit one BF16 logits row per accepted decode-cohort State. Profiles and

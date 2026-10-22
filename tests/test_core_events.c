@@ -193,7 +193,7 @@ static void parser(void) {
       "{\"properties\":{\"path\":{\"type\":\"string\"},\"value\":{\"anyOf\":[{"
       "\"type\":\"integer\"},{\"type\":\"null\"}]}},\"required\":[\"path\"],"
       "\"additionalProperties\":false}";
-  lie_chat_tool tool = {"read", "", schema, "{}"};
+  lie_chat_tool tool = {"read", "", schema, "{\"function\":{\"strict\":true}}"};
   lie_output_policy p = {&tool, 1, LIE_TOOLS_AUTO, true, NULL};
   const char *one =
       "<tool_call><function=read><parameter=path> x "
@@ -250,7 +250,10 @@ static void incremental_prefixes(void) {
       "} }</tool_call>\n<tool_call>{\"name\":\"run\",\"arguments\":{"
       "\"command\":\"second\",\"payload\":{}}}</tool_call>",
       "<tool_call>{\"arguments\":{\"command\":\"name after arguments\","
-      "\"payload\":{}},\"name\":\"run\"}</tool_call>"};
+      "\"payload\":{}},\"name\":\"run\"}</tool_call>",
+      "<tool_call><function=run><parameter=command>literal </tool_call> text</parameter>"
+      "<parameter=payload>{\"tag\":\"</tool_call>\",\"close\":\"</parameter>\"}</parameter>"
+      "</function></tool_call>"};
   for (size_t c = 0; c < sizeof(cases) / sizeof(*cases); ++c) {
     const char *text = cases[c];
     lie_output_turn previous = {0};
@@ -287,6 +290,100 @@ static void incremental_prefixes(void) {
     lie_output_turn_clear(&previous);
     lie_output_turn_clear(&validated);
   }
+}
+static void invalid_edit_arguments(void) {
+  /* Same nested shape as the failed Pi edit: the two required fields were
+   * emitted in separate array items. Use synthetic text, no user's source. */
+  lie_chat_tool tool = {"edit", "Edit",
+      "{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},"
+      "\"edits\":{\"type\":\"array\",\"items\":{\"type\":\"object\","
+      "\"properties\":{\"oldText\":{\"type\":\"string\"},"
+      "\"newText\":{\"type\":\"string\"}},\"required\":[\"oldText\",\"newText\"]}}},"
+      "\"required\":[\"path\",\"edits\"]}", "{}"};
+  lie_output_policy p = {&tool, 1, LIE_TOOLS_AUTO, true, NULL};
+  const char *bad[] = {
+      "<tool_call>{\"name\":\"edit\",\"arguments\":{\"edits\":[{\"newText\":\"new\"},"
+      "{\"oldText\":\"old\"}],\"path\":\"fixture.txt\"}}</tool_call>",
+      "<tool_call><function=edit><parameter=edits>[{\"newText\":\"new\"},"
+      "{\"oldText\":\"old\"}]</parameter><parameter=path>fixture.txt</parameter>"
+      "</function></tool_call>",
+      "<tool_call>{\"name\":\"edit\",\"arguments\":{\"edits\":[{\"newText\":\"new\"},\"old\"]}}</tool_call>",
+      "<tool_call><function=edit><parameter=edits>[{\"newText\":\"new\"},\"old\"]</parameter></function></tool_call>"};
+  for (size_t i = 0; i < sizeof(bad) / sizeof(*bad); ++i) {
+    tool.definition_json = "{\"function\":{\"strict\":true}}";
+    lie_output_turn preview = {0}, final = {0};
+    char error[256], expected[256];
+    size_t n = strlen(bad[i]);
+    assert(lie_output_preview_checked(&p, bad[i], n - 1, "pi-edit", &preview, error));
+    assert(preview.count == 1 && preview.calls[0].arguments_bytes && !*error);
+    lie_output_turn_clear(&preview);
+    assert(!lie_output_parse(&p, bad[i], n, true, "pi-edit", &final, expected));
+    assert(!strcmp(expected, "invalid_tool_arguments"));
+    assert(!lie_output_preview_checked(&p, bad[i], n, "pi-edit", &preview, error));
+    assert(!preview.text && !preview.count && !strcmp(error, expected));
+    tool.definition_json = "{\"function\":{\"strict\":false}}";
+    assert(lie_output_parse(&p, bad[i], n, true, "pi-edit", &final, error));
+    assert(final.count == 1 && !strcmp(final.calls[0].name, "edit"));
+    for (size_t k = 0; k <= n; ++k) {
+      lie_output_turn next = {0};
+      assert(lie_output_preview_checked(&p, bad[i], k, "pi-edit", &next, error));
+      assert(next.count >= preview.count);
+      if (preview.count) {
+        assert(next.calls[0].arguments_bytes >= preview.calls[0].arguments_bytes);
+        assert(!memcmp(next.calls[0].arguments_json, preview.calls[0].arguments_json,
+                       preview.calls[0].arguments_bytes));
+      }
+      lie_output_turn_clear(&preview);preview=next;
+    }
+    assert(preview.count == 1 && !strcmp(preview.calls[0].arguments_json,
+                                         final.calls[0].arguments_json));
+    lie_output_turn_clear(&preview);lie_output_turn_clear(&final);
+  }
+}
+static void nonstrict_client_validation(lie_core *c) {
+  lie_core_request r;lie_core_request_init(&r);
+  lie_chat_message m={LIE_CHAT_USER,"TOOL-JSON",9};
+  lie_chat_tool t={"read","Read",
+    "{\"type\":\"object\",\"properties\":{\"missing\":{\"type\":\"string\"}},\"required\":[\"missing\"],\"additionalProperties\":false}",
+    "{\"function\":{\"strict\":false}}"};
+  r.chat.messages=&m;r.chat.count=1;r.chat.tools=&t;r.chat.tool_count=1;r.max_tokens=512;
+  lie_job *j=NULL;assert(lie_core_submit(c,&r,&j)==LIE_OK);unsigned calls=0;
+  for (;;) {
+    lie_event e=next(j);
+    if(e.kind==LIE_EVENT_TURN_END){
+      assert(calls==1 && e.reason==LIE_TURN_TOOL_CALLS && !e.info.output_invalid);
+      break;
+    }
+    if(e.kind==LIE_EVENT_TOOL_CALL){
+      oj_node *a=oj_parse(e.call->arguments_json,e.call->arguments_bytes);
+      assert(a&&!oj_field(a,"missing")&&oj_field(a,"path"));oj_free(a);++calls;
+    }
+    release(j,e);
+  }
+  lie_job_release(j);state(c,LIE_READY);
+  /* A provider without this additive binding keeps legacy optional serving.
+   * The policy must not break an unrelated backend by forcing an unbound API. */
+  fake_tool_syntax_enable(false);
+  fake_constraints before=fake_constraints_snapshot();
+  consume(submit(c,"TOOL",true,512,LIE_TOOLS_AUTO),LIE_TURN_TOOL_CALLS,1,false);
+  fake_constraints after=fake_constraints_snapshot();assert(after.calls==before.calls);
+  fake_tool_syntax_enable(true);
+}
+static void semantic_error_code(lie_core *c) {
+  lie_job *j = submit(c, "TOOL-JSON-BAD", true, 512, LIE_TOOLS_AUTO);
+  for (;;) {
+    lie_event e = next(j);
+    if (e.kind == LIE_EVENT_TURN_END) {
+      assert(e.reason == LIE_TURN_ERROR && e.info.retired && e.info.output_invalid);
+      assert(!strcmp(e.info.error, "invalid_tool_arguments"));
+      break;
+    }
+    assert(e.kind != LIE_EVENT_TOOL_CALL);
+    release(j, e);
+  }
+  lie_job_release(j);
+  state(c, LIE_READY);
+  consume(submit(c, "normal", false, 32, LIE_TOOLS_AUTO), LIE_TURN_STOP, 0, false);
 }
 static void required_dispatch(lie_core *c) {
   const char *schema = "{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"}},\"required\":[\"path\"]}";
@@ -396,6 +493,8 @@ static void family(const char *predictor) {
   lie_core_info info;
   lie_core_snapshot(c, &info);
   assert(info.output_validation_errors == 8);
+  nonstrict_client_validation(c);
+  semantic_error_code(c);
   required_dispatch(c);
   /* Hold a provisional argument loan while another row completes. */
   lie_job *tool_job = submit(c, "TOOL", true, 512, LIE_TOOLS_AUTO);
@@ -484,6 +583,7 @@ static void family(const char *predictor) {
 int main(void) {
   parser();
   incremental_prefixes();
+  invalid_edit_arguments();
   family(NULL);
 #if LIE_MTP
   family(":fixture:");

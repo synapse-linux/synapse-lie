@@ -119,6 +119,22 @@ static const lie_chat_tool *definition(const lie_output_policy *p,
       return &p->tools[i];
   return NULL;
 }
+/* Match the generation policy: only an explicitly strict function binds its
+ * complete argument schema. Non-strict JSON must reach the client's validator
+ * so it can return a tool error and let the model repair the call. */
+static bool tool_strict(const lie_chat_tool *tool, bool *strict) {
+  *strict = false;
+  if (!tool->definition_json || !*tool->definition_json)
+    return true;
+  oj_node *def = oj_parse(tool->definition_json, strlen(tool->definition_json));
+  const oj_node *fn = oj_field(def, "function"), *flag = oj_field(fn, "strict");
+  bool ok = def && def->type == OJ_OBJECT &&
+            (!flag || flag->type == OJ_NULL || flag->type == OJ_BOOL);
+  if (ok && flag && flag->type == OJ_BOOL)
+    *strict = flag->boolean;
+  oj_free(def);
+  return ok;
+}
 typedef struct {
   char *data;
   size_t bytes, capacity;
@@ -275,8 +291,13 @@ bool lie_output_parse(const lie_output_policy *policy, const char *text,
           why = "unknown_tool_call";
           goto fail;
         }
+        bool strict = false;
+        if (!tool_strict(fn, &strict)) {
+          why = "invalid_tool_schema";
+          goto fail;
+        }
         schema = oj_parse(fn->parameters_json, strlen(fn->parameters_json));
-        if (!schema || !oj_schema_accepts(schema, arguments)) {
+        if (!schema || (strict && !oj_schema_accepts(schema, arguments))) {
           why = "invalid_tool_arguments";
           goto fail;
         }
@@ -400,9 +421,14 @@ bool lie_output_parse(const lie_output_policy *policy, const char *text,
         why = "allocation_failed";
         goto fail;
       }
+      bool strict = false;
+      if (!tool_strict(fn, &strict)) {
+        why = "invalid_tool_schema";
+        goto fail;
+      }
       parsed = oj_parse(args.data, args.bytes);
-      if (!parsed || !args_valid(schema, parsed) ||
-          !oj_schema_accepts(schema, parsed)) {
+      if (!parsed || (strict && (!args_valid(schema, parsed) ||
+                                !oj_schema_accepts(schema, parsed)))) {
         why = "invalid_tool_arguments";
         goto fail;
       }
@@ -540,17 +566,57 @@ static bool json_prefix(const char *s, char name[129], const char **arguments,
   }
   return named;
 }
-bool lie_output_preview(const lie_output_policy *p, const char *text,
-                        size_t bytes, const char *identity,
-                        lie_output_turn *out) {
+/* Native parameter values may contain literal call closing tags. Follow the
+ * actual parameter boundaries, including quoted JSON, before treating a call
+ * as complete. A substring search would reject a valid streamed prefix. */
+static const char *native_call_end(const lie_output_policy *policy,
+                                   const char *payload) {
+  const char *cursor = payload;
+  char name[129];
+  if (!tag(&cursor, "<function=", name))
+    return strstr(payload, "</tool_call>");
+  const lie_chat_tool *fn = definition(policy, name);
+  if (!fn)
+    return strstr(payload, "</tool_call>");
+  oj_node *schema = oj_parse(fn->parameters_json, strlen(fn->parameters_json));
+  if (!schema)
+    return strstr(payload, "</tool_call>");
+  const oj_node *props = oj_field(schema, "properties");
+  const char *closed = NULL;
+  for (size_t count = 0; count <= LIE_CHAT_MAX_ARGUMENTS; ++count) {
+    spaces(&cursor);
+    if (take(&cursor, "</function>")) {
+      spaces(&cursor);
+      if (!strncmp(cursor, "</tool_call>", 12))
+        closed = cursor;
+      break;
+    }
+    if (!tag(&cursor, "<parameter=", name))
+      break;
+    const oj_node *field = oj_field(props, name);
+    const char *end = parameter_end(cursor, field && !oj_type_is(field, "string"));
+    if (!end)
+      break;
+    cursor = end + 12;
+  }
+  oj_free(schema);
+  return closed;
+}
+bool lie_output_preview_checked(const lie_output_policy *p, const char *text,
+                                size_t bytes, const char *identity,
+                                lie_output_turn *out, char error[256]) {
   lie_output_turn t = {0};
   buffer args = {0};
   oj_node *schema = NULL;
   char *copy = NULL;
   const char *first = NULL;
+  if (error)
+    snprintf(error, 256, "invalid_tool_preview");
   if (!p || !text || !identity || !out || out->count || out->text ||
       bytes > LIE_CHAT_BODY_BYTES || !lie_utf8_valid(text, bytes, false))
     return false;
+  if (error)
+    snprintf(error, 256, "allocation_failed");
   copy = strndup(text, bytes);
   if (!copy)
     return false;
@@ -577,15 +643,17 @@ bool lie_output_preview(const lie_output_policy *p, const char *text,
           closed = end;
       }
     } else
-      closed = strstr(payload, "</tool_call>");
+      closed = native_call_end(p, payload);
     if (closed) {
       lie_output_turn one = {0};
-      char error[256];
+      char detail[256];
       if (!lie_output_parse(p, cursor, (size_t)(closed + 12 - cursor), true,
-                            identity, &one, error) ||
+                            identity, &one, detail) ||
           one.count != 1) {
+        if (error)
+          snprintf(error, 256, "%s", *detail ? detail : "malformed_tool_output");
         lie_output_turn_clear(&one);
-        break;
+        goto fail;
       }
       args.data = (char *)one.calls[0].arguments_json;
       args.bytes = one.calls[0].arguments_bytes;
@@ -699,6 +767,11 @@ bool lie_output_preview(const lie_output_policy *p, const char *text,
           --n;
         value = strndup(raw + leading, n - leading);
       }
+      if (!value && end) {
+        if (error)
+          snprintf(error, 256, "invalid_tool_arguments");
+        goto fail;
+      }
       if (!value)
         break;
       ok = append(&args, value, strlen(value));
@@ -725,6 +798,8 @@ done:
   free(args.data);
   oj_free(schema);
   *out = t;
+  if (error)
+    error[0] = 0;
   return true;
 fail:
   free(copy);
@@ -732,4 +807,9 @@ fail:
   oj_free(schema);
   lie_output_turn_clear(&t);
   return false;
+}
+bool lie_output_preview(const lie_output_policy *p, const char *text,
+                        size_t bytes, const char *identity,
+                        lie_output_turn *out) {
+  return lie_output_preview_checked(p, text, bytes, identity, out, NULL);
 }

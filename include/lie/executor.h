@@ -160,6 +160,11 @@ typedef struct {
 lie_status lie_sequence_constrain(lie_sequence *,
                                   const lie_generation_constraints *,
                                   lie_error *);
+/* Additive provider opt-in for automatic optional/non-strict tool syntax.
+ * Zero preserves legacy optional behavior on an unbound provider; strict,
+ * required and explicit structured-output requests never silently fall back.
+ * Owner calls only, model remains alive. Default implementation returns zero. */
+uint32_t lie_model_tool_syntax_supported(lie_model *);
 typedef struct {
   int32_t token;
   double logprob;

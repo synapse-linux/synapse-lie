@@ -85,9 +85,9 @@ int main(void) {
   p = select(tools, 128, 0); assert(p.format == LIE_TOOL_FORMAT_JSON && p.constrained);
   assert(!lie_tool_format_strict(&p, 63) && !lie_tool_format_strict(&p, 64) && lie_tool_format_strict(&p, 127));
   tools[0].definition_json = loose; tools[0].parameters_json = "{\"type\":\"object\"}";
-  p = select(tools, 1, 0); assert(p.format == LIE_TOOL_FORMAT_JSON && !p.constrained);
+  p = select(tools, 1, 0); assert(p.format == LIE_TOOL_FORMAT_JSON && p.constrained && !p.strict[0]);
   p = select(tools, 1, 1); assert(p.format == LIE_TOOL_FORMAT_JSON && p.constrained && !p.strict[0]);
-  rendering(tools[0], false, false); rendering(tools[0], true, true);
+  rendering(tools[0], false, true); rendering(tools[0], true, true);
   const char *fallback[] = {
     "{\"$defs\":{\"args\":{\"type\":\"object\",\"properties\":{},\"additionalProperties\":false}},\"$ref\":\"#/$defs/args\"}",
     "{\"type\":\"object\",\"properties\":{\"x\":{\"type\":[\"string\",\"null\"]}},\"additionalProperties\":false,\"required\":[\"x\"]}",

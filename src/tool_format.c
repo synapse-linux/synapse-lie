@@ -37,7 +37,9 @@ lie_status lie_tool_format_select(const lie_chat_tool *tools, size_t count,
       (syntax && !lie_tool_syntax_valid(syntax)))
     return refuse(e, LIE_INVALID, "invalid tool format selection");
   lie_tool_format_plan plan; lie_tool_format_plan_init(&plan);
-  plan.constrained = required; bool native = syntax && count; size_t total = 0;
+  /* Optional/non-strict calls still need a syntactically valid argument
+   * object. strict controls schema enforcement, not JSON well-formedness. */
+  plan.constrained = count != 0; bool native = syntax && count; size_t total = 0;
   for (size_t i = 0; i < count; ++i) {
     const lie_chat_tool *tool = tools + i;
     const char *strings[] = {tool->name, tool->parameters_json, tool->definition_json};

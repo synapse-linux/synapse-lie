@@ -24,6 +24,8 @@ int executor_test_nanosleep(const struct timespec *delay,struct timespec *remain
     ++wait_sleeps;return 0;
 }
 static int calls,closed,discarded,fail_forward,cancel_forward,fail_profile;
+static uint32_t mask_calls,mask_rows,mask_selected,mask_index;
+static int32_t mask_first_word;
 static uint32_t variants[7];
 static char identity_policy[512];
 uint32_t lie_cuda_qwen4exp_ds4_dense_prefill_enabled(void){return variants[0];}
@@ -88,6 +90,11 @@ lie_status lie_cuda_qwen4exp_runtime_logits_discard(lie_cuda_qwen4exp_runtime *r
 lie_status lie_cuda_qwen4exp_runtime_argmax(lie_cuda_qwen4exp_runtime *r,int32_t *t,lie_error *e){(void)e;assert(r);*t=pick+(int32_t)active_slot;return LIE_OK;}
 lie_status lie_cuda_qwen4exp_runtime_close(lie_cuda_qwen4exp_runtime **r,lie_error *e){(void)e;assert(*r);*r=NULL;++closed;return LIE_OK;}
 lie_status lie_cuda_qwen4exp_runtime_sampling_configure(lie_cuda_qwen4exp_runtime *r,const lie_cuda_qwen4exp_sampling_options *o,lie_error *e){(void)r;(void)o;(void)e;return LIE_OK;}
+lie_status lie_cuda_qwen4exp_runtime_sampling_mask(lie_cuda_qwen4exp_runtime *r,
+    const lie_grammar_constraint_window *w,lie_error *e) {
+    (void)e;assert(r&&w&&w->words==9&&w->rows&&w->constrained_rows&&w->bits&&w->indices);
+    ++mask_calls;mask_rows=w->rows;mask_selected=w->constrained_rows;mask_index=w->indices[0];mask_first_word=w->bits[0];return LIE_OK;
+}
 lie_status lie_cuda_qwen4exp_runtime_sampling_begin(lie_cuda_qwen4exp_runtime *r,lie_error *e){(void)r;(void)e;return LIE_OK;}
 lie_status lie_cuda_qwen4exp_runtime_sampling_advance(lie_cuda_qwen4exp_runtime *r,uint32_t *ready,int32_t *t,lie_error *e){(void)r;(void)e;*ready=1;*t=pick;return LIE_OK;}
 int lie_cuda_qwen4exp_runtime_sampling_fd(const lie_cuda_qwen4exp_runtime *r,unsigned k){(void)r;(void)k;return -1;}
@@ -234,6 +241,34 @@ int main(void) {
     assert(lie_sequence_prefill(seq[0],ids,2,&e)==LIE_OK);
     for(unsigned i=0;i<3;++i)assert(lie_sequence_close(&seq[i],&e)==LIE_OK);
     assert(closed==before_closed+1&&!m.shared_runtime&&!m.sequences[0]&&!m.sequences[1]&&!m.sequences[2]);
+    /* Bind the real shared C grammar to simulated completed logits. No CPU
+     * model forward or claim of GPU masking: verify calls, state and ownership. */
+    m.width=1;m.grammar_host.limit=128u*MIB;pick='{';
+    lie_generation_constraints constraint={.format=LIE_FORMAT_JSON_OBJECT};
+    assert(lie_sequence_create(&m,&q,&e)==LIE_OK);
+    assert(lie_sequence_constrain(q,&constraint,&e)==LIE_OK&&q->grammar&&m.grammar_vocabulary);
+    assert(lie_sequence_constrain(q,&constraint,&e)==LIE_INVALID);
+    assert(lie_sequence_set_eos_policy(q,LIE_EOS_IGNORE,&e)==LIE_INVALID);
+    assert(lie_sequence_prefill(q,ids,2,&e)==LIE_OK);
+    unsigned masks_before=mask_calls;
+    assert(lie_sequence_decode(q,&out,&e)==LIE_OK&&out.token=='{'&&mask_calls==masks_before+1);
+    assert(mask_rows==1&&mask_selected==1&&mask_index==0&&!(mask_first_word&1));
+    assert(lie_sequence_force_next_token(q,'#',&e)==LIE_INVALID&&q->forced<0);
+    pick='}';assert(lie_sequence_decode(q,&out,&e)==LIE_OK&&out.token=='}');
+    pick=256;assert(lie_sequence_decode(q,&out,&e)==LIE_OK&&out.stop);
+    assert(lie_sequence_close(&q,&e)==LIE_OK);
+    m.width=4;lie_sequence *concurrent[2]={0};pick='{';
+    for(unsigned i=0;i<2;++i) {
+        assert(lie_sequence_create(&m,concurrent+i,&e)==LIE_OK);
+        if(!i)assert(lie_sequence_constrain(concurrent[i],&constraint,&e)==LIE_OK);
+        assert(lie_sequence_prefill(concurrent[i],ids,2,&e)==LIE_OK);
+    }
+    assert(lie_sequences_decode(concurrent,2,results,&e)==LIE_OK&&results[0].result.token=='{');
+    pick='}';assert(lie_sequences_decode(concurrent,2,results,&e)==LIE_OK&&results[0].result.token=='}');
+    assert(mask_rows==2&&mask_selected==1&&mask_index==0);
+    for(unsigned i=0;i<2;++i)assert(lie_sequence_close(concurrent+i,&e)==LIE_OK);
+    lie_vocabulary_release(m.grammar_vocabulary);grammar_release(&m.grammar_host,m.grammar_bits);
+    assert(!m.grammar_host.used);
     lie_qwen_gguf_tokenizer_close(&m.tokenizer);lie_gguf_close(&m.file);assert(!unlink(path));
     return 0;
 }

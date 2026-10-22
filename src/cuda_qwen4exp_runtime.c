@@ -6,6 +6,7 @@
 #include "lie/cuda_graph_context.h"
 #include "lie/cuda_completion.h"
 #include "lie/cuda_sampling_streams.h"
+#include "lie/cuda_grammar_mask.h"
 #include "qwen4exp_descriptor_snapshot.h"
 #include "qwen4exp_workspace_bind_internal.h"
 #include <cuda_runtime_api.h>
@@ -94,6 +95,9 @@ struct lie_cuda_qwen4exp_runtime {
     int64_t *argmax_host;
     lie_cuda_completion *sampling_completion;
     lie_cuda_sampling_streams *sampler;
+    lie_cuda_grammar_mask *grammar_mask;
+    lie_cuda_grammar_mask_options grammar_mask_options;
+    uint32_t grammar_pending;
     lie_cuda_sampling_streams_ticket sampling_ticket;
     lie_draft_sampling sampling_profile;
     uint32_t *row_ids;
@@ -1590,6 +1594,17 @@ static lie_status runtime_sampling_configure_profiles(
     s=lie_cuda_sampling_streams_create(r->memory,r->sampling_completion,
         &sampler_options,&r->sampler,e);
     if(s!=LIE_OK)return s;
+    lie_cuda_sampling_streams_sizes used;
+    s=lie_cuda_sampling_streams_sizes_get(r->sampler,&used,e);if(s!=LIE_OK)return s;
+    if(used.device_bytes>device_budget||used.pinned_bytes>pinned_budget||
+       used.metadata_bytes>metadata_budget-lie_cuda_completion_storage())
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp sampler exceeds its admitted reservation");
+    r->grammar_mask_options=(lie_cuda_grammar_mask_options){
+        .abi_version=1,.struct_bytes=sizeof(lie_cuda_grammar_mask_options),
+        .vocabulary=r->vocabulary,.maximum_rows=profile_count,.maximum_columns=r->vocabulary,
+        .device_budget_bytes=device_budget-used.device_bytes,
+        .pinned_budget_bytes=pinned_budget-used.pinned_bytes,
+        .metadata_budget_bytes=metadata_budget-lie_cuda_completion_storage()-(size_t)used.metadata_bytes};
     r->sampling_profile=copied[0];r->sampling_configured=1;return LIE_OK;
 }
 
@@ -1619,6 +1634,32 @@ lie_status lie_cuda_qwen4exp_runtime_sampling_configure_slots(
         o->device_budget_bytes,o->pinned_budget_bytes,o->metadata_budget_bytes,e);
 }
 
+lie_status lie_cuda_qwen4exp_runtime_sampling_mask(
+    lie_cuda_qwen4exp_runtime *r,const lie_grammar_constraint_window *window,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(!window||r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits||
+       !r->sampling_configured||r->sampling_active||r->grammar_pending||r->compute.head.output_f32||
+       window->rows!=(r->cohort_count?r->cohort_count:1u))
+        return fail(e,LIE_INVALID,"Grammar mask requires an idle sampler and the accepted logits window");
+    if(!r->grammar_mask) {
+        s=lie_cuda_grammar_mask_create(r->memory,r->sampling_completion,&r->grammar_mask_options,&r->grammar_mask,e);
+        if(s!=LIE_OK)return s;
+    }
+    s=lie_cuda_grammar_mask_begin(r->grammar_mask,r->compute.head.logits,r->vocabulary,0,
+        window,r->compute.completion_status,e);
+    if(s==LIE_OK)r->grammar_pending=1;
+    return s;
+}
+static lie_status mask_gate(lie_cuda_qwen4exp_runtime *r,uint32_t *ready,lie_error *e) {
+    *ready=1;
+    return r->grammar_pending?lie_cuda_grammar_mask_observe(r->grammar_mask,ready,e):LIE_OK;
+}
+static lie_status mask_retire(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
+    if(!r->grammar_pending)return LIE_OK;
+    lie_status s=lie_cuda_grammar_mask_take(r->grammar_mask,e);
+    if(s==LIE_OK)r->grammar_pending=0;
+    return s;
+}
 lie_status lie_cuda_qwen4exp_runtime_sampling_begin(
     lie_cuda_qwen4exp_runtime *r,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
@@ -1626,6 +1667,8 @@ lie_status lie_cuda_qwen4exp_runtime_sampling_begin(
        !r->sampling_configured||!r->sampler||r->sampling_active||
        r->cohort_count||r->compute.head.output_f32)
         return fail(e,LIE_INVALID,"Qwen4Exp sampling requires committed BF16 logits and an idle configured sampler");
+    uint32_t mask_ready=0;s=mask_gate(r,&mask_ready,e);if(s!=LIE_OK)return s;
+    if(!mask_ready){r->sampling_active=2;return LIE_OK;}
     lie_cuda_qwen_state_status state={0};
     s=lie_cuda_qwen_state_snapshot(r->state,&state,e);if(s!=LIE_OK)return s;
     int32_t starts[2]={0,1};uint32_t slots[1]={r->active_slot};
@@ -1660,12 +1703,17 @@ lie_status lie_cuda_qwen4exp_runtime_sampling_advance(
        !r->sampling_active||!r->sampler)
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp sampling advance or inactive sampling ticket");
     *ready=0;uint32_t done=0;
+    if(r->sampling_active==2) {
+        r->sampling_active=0;s=lie_cuda_qwen4exp_runtime_sampling_begin(r,e);
+        if(s!=LIE_OK||r->sampling_active==2)return s;
+    }
     s=lie_cuda_sampling_streams_observe(r->sampler,r->sampling_ticket,&done,e);
     if(s!=LIE_OK)return s;
     if(!done)return LIE_OK;
     int32_t selected=-1;
     s=lie_cuda_sampling_streams_take(r->sampler,r->sampling_ticket,&selected,1,e);
     if(s!=LIE_OK)return s;
+    s=mask_retire(r,e);if(s!=LIE_OK)return s;
     r->sampling_ticket=(lie_cuda_sampling_streams_ticket){0};r->sampling_active=0;
     if(selected<0||(uint32_t)selected>=r->vocabulary)
         return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp sampler returned an ID outside the physical vocabulary");
@@ -1680,6 +1728,8 @@ lie_status lie_cuda_qwen4exp_runtime_cohort_sampling_begin(
        r->cohort_count<2u||!r->sampling_configured||!r->sampler||
        r->sampling_active||r->compute.head.output_f32)
         return fail(e,LIE_INVALID,"Qwen4Exp cohort sampling requires accepted BF16 logits and an idle configured sampler");
+    uint32_t mask_ready=0;s=mask_gate(r,&mask_ready,e);if(s!=LIE_OK)return s;
+    if(!mask_ready){r->sampling_active=2;return LIE_OK;}
     int32_t starts[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS+1u];
     uint64_t positions[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
     uint32_t slots[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
@@ -1741,6 +1791,10 @@ lie_status lie_cuda_qwen4exp_runtime_cohort_sampling_advance(
        host_overlap(tokens,token_bytes,count,sizeof(*count)))
         return fail(e,LIE_INVALID,"Qwen4Exp cohort sampling outputs overlap");
     *ready=0u;
+    if(r->sampling_active==2) {
+        r->sampling_active=0;s=lie_cuda_qwen4exp_runtime_cohort_sampling_begin(r,e);
+        if(s!=LIE_OK||r->sampling_active==2)return s;
+    }
     uint32_t done=0;
     s=lie_cuda_sampling_streams_observe(r->sampler,r->sampling_ticket,&done,e);
     if(s!=LIE_OK)return s;
@@ -1749,6 +1803,7 @@ lie_status lie_cuda_qwen4exp_runtime_cohort_sampling_advance(
     s=lie_cuda_sampling_streams_take(r->sampler,r->sampling_ticket,selected,
         r->cohort_count,e);
     if(s!=LIE_OK)return s;
+    s=mask_retire(r,e);if(s!=LIE_OK)return s;
     r->sampling_ticket=(lie_cuda_sampling_streams_ticket){0};r->sampling_active=0u;
     for(uint32_t i=0;i<r->cohort_count;++i)
         if(selected[i]<0||(uint32_t)selected[i]>=r->vocabulary)
@@ -1773,7 +1828,7 @@ lie_status lie_cuda_qwen4exp_runtime_logits_copy(
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits||
        r->cohort_count||!host_logits||
-       !vocabulary||!output_f32||r->sampling_active)
+       !vocabulary||!output_f32||r->sampling_active||r->grammar_pending)
         return fail(e,LIE_INVALID,"Qwen4Exp logits require an accepted window with requested output");
     uint64_t element_bytes=r->compute.head.output_f32?sizeof(float):sizeof(uint16_t);
     uint64_t required=(uint64_t)r->vocabulary*element_bytes;
@@ -1793,7 +1848,7 @@ lie_status lie_cuda_qwen4exp_runtime_cohort_logits_copy(
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||
        r->cohort_count<2u||!host_logits||!slots||slot_capacity<r->cohort_count||
-       !count||!vocabulary||!output_f32||r->sampling_active)
+       !count||!vocabulary||!output_f32||r->sampling_active||r->grammar_pending)
         return fail(e,LIE_INVALID,"Qwen4Exp cohort logits require an accepted joined decode");
     const uint64_t element_bytes=r->compute.head.output_f32?sizeof(float):sizeof(uint16_t);
     uint64_t elements=(uint64_t)r->cohort_count*r->vocabulary,required=0;
@@ -1830,7 +1885,7 @@ lie_status lie_cuda_qwen4exp_runtime_cohort_logits_copy(
 lie_status lie_cuda_qwen4exp_runtime_logits_discard(
     lie_cuda_qwen4exp_runtime *r,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||r->sampling_active)
+    if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||r->sampling_active||r->grammar_pending)
         return fail(e,LIE_INVALID,"Qwen4Exp logits cannot be discarded before accepted completion");
     r->cohort_count=0;
     r->phase=LIE_QWEN4EXP_RUNTIME_IDLE;r->committed=0;r->compute_done=0;
@@ -1841,7 +1896,7 @@ lie_status lie_cuda_qwen4exp_runtime_argmax(
     lie_cuda_qwen4exp_runtime *r,int32_t *token,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
     if(r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits||!token||
-       r->cohort_count||(uintptr_t)token%_Alignof(int32_t)||r->sampling_active)
+       r->cohort_count||(uintptr_t)token%_Alignof(int32_t)||r->sampling_active||r->grammar_pending)
         return fail(e,LIE_INVALID,"Qwen4Exp GPU argmax requires committed logits and aligned token output");
     if(r->compute.head.output_f32)
         return fail(e,LIE_UNSUPPORTED,"Qwen4Exp GPU argmax currently accepts BF16 logits only");
@@ -1886,7 +1941,7 @@ lie_status lie_cuda_qwen4exp_runtime_snapshot(
 lie_status lie_cuda_qwen4exp_runtime_checkpoint_state(
     lie_cuda_qwen4exp_runtime *r,lie_cuda_qwen_state **out,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(!out||r->state_slots!=1u||r->sampling_active||
+    if(!out||r->state_slots!=1u||r->sampling_active||r->grammar_pending||
        (r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE&&r->phase!=LIE_QWEN4EXP_RUNTIME_READY))
         return fail(e,LIE_UNSUPPORTED,"Qwen4Exp checkpoint requires a retired single-State window");
     *out=r->states[0];return LIE_OK;
@@ -1895,7 +1950,7 @@ lie_status lie_cuda_qwen4exp_runtime_checkpoint_state(
 static lie_status checkpoint_logits(lie_cuda_qwen4exp_runtime *r,
     float *values,size_t count,int restore,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(!values||count!=r->vocabulary||r->sampling_active||
+    if(!values||count!=r->vocabulary||r->sampling_active||r->grammar_pending||
        (restore?r->state_slots!=1u||r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE:
         r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits)||
        !r->compute.head.logits.data)
@@ -1984,9 +2039,14 @@ lie_status lie_cuda_qwen4exp_runtime_close(
         if(state.phase!=LIE_SAMPLE_STREAMS_IDLE) {
             s=lie_cuda_sampling_streams_abort(r->sampler,e);if(s!=LIE_OK)return s;
         }
-        s=lie_cuda_sampling_streams_close(&r->sampler,e);if(s!=LIE_OK)return s;
     }
     if(r->sampling_completion) {
+        if(r->grammar_mask) {
+            s=lie_cuda_grammar_mask_abort(r->grammar_mask,e);if(s!=LIE_OK)return s;
+            s=lie_cuda_grammar_mask_close(&r->grammar_mask,e);if(s!=LIE_OK)return s;
+            r->grammar_pending=0;
+        }
+        if(r->sampler) {s=lie_cuda_sampling_streams_close(&r->sampler,e);if(s!=LIE_OK)return s;}
         s=lie_cuda_completion_close(&r->sampling_completion,e);if(s!=LIE_OK)return s;
     }
     if(r->ple_pipeline) {
