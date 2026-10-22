@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## October22 — R221 original-model comparison independently closed/released
+
+Plan `d8f85370774f7546016a8f3a2ba1ae449e5be7468b774b322ba6ab923b2734d5`
+admits at 11:52:21Z, supervisor PID17582/start7110947, after exact R219 release,
+boot/registry/KFD/modelstat/memory/CPU checks and two GPU-masked preflights.
+The same saved binary/module runs two process warmups, four original-Qwen-Q2
+C1 AR PP2048/TG128 ABBA walks through 8K and two separate 2K/TG1 launch traces.
+Only the internal HC normalized-view selection differs; all native device
+bodies/resources and original weight/cache contracts remain unchanged.
+All 26 model jobs, frozen review, launcher and identical local CPU replay exit
+0; 83 collected hashes verify. Strong closure
+`7a48511f16ae97d48b567854924ab493f7643236de48283eae596ceb7bf382d0`;
+release `955c55cf36ebebcad53583cc1b897d46a0432067ba12dd9b1b85d9912e1816ce`.
+External two owned PID/start/group scans, KFD, ports, registry and model
+metadata pass. Original-FD/GLM-off waivers apply without lock claims. No owned
+GPU job, waiter, reservation or future grant remains. No remote build/install,
+tuning, model hash/change or foreign cleanup. Any new scope needs fresh gates.
+
 ## October22 — R219 production-entry/half-alias scope independently released
 
 Plan `22cb6ddd7ccb4ef039daccc0f78a9b0fde9983bbebd89b4d4df6280da1d6a88b`

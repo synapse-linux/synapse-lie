@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R221 original-model prefill benefit and actual launch verified
+
+All 26 original-model jobs, frozen review, identical local CPU replay and
+external retirement pass; 83 artifact hashes verify. PP2048/TG128 C1 AR through
+2/4/6/8K improves +1.386/+1.490/+1.167/+1.165%, all eight adjacent pairs
+favorable with disjoint observed PP ranges. At 2K the matched means are
+1634.830 to 1657.481 t/s; at 8K, 1498.949 to 1516.418. Every physical input and
+128-token native output stream matches. AR remains about 27.7 t/s; its small
+positive mean drift and negative/positive pairs remain visible, without an AR
+algorithm gain claim. Two warmup processes are excluded only as predeclared.
+
+Separate traces prove 48 actual new producer/down/mixer triplets, with no new
+function in decode and every other prefill/decode count unchanged. Complete
+target time is 169.357597 to 154.148985 ms (−8.980%). It contributes −15.208612
+of the −17.818187 ms total GPU-kernel delta (85.354%); the complete per-kernel
+ledger closes, retaining the other −2.609575 ms as measured drift. Traces are
+not extra throughput samples and do not establish physical bandwidth.
+
+Strong `7a48511f` / release `955c55cf`; external PID/start/group, KFD, ports,
+registry and unchanged model metadata pass. No owned GPU work remains. The
+positive prefill change is retained. Next compare through 128K against the
+unchanged original R201 executable, covering common host handoff cost as well
+as the same-binary numerical screen, then qualify automatic delivery. Default
+remains OFF; all 16 proposal families and MTP optimization pause remain.
+[Full table, raw pairs and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-MODEL8K.md).
+
 ## October 22 — R219 production entries qualified; R220 model diagnostic built
 
 The numerical qualifier now calls the production entries and shared C17 span

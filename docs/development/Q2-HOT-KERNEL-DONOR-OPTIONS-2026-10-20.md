@@ -1169,3 +1169,14 @@ PP2048/TG128 and launch proof are the next gate; default remains OFF. This
 advances P05, without replacing its remaining observability work or closing
 any of the 16 families. Long-context attention and reader-service policy remain
 independent priorities.
+
+R221 verifies the actual original-model P05 consumer: +1.165..1.490% PP at
+2/4/6/8K, 8/8 favorable pairs, exact native output IDs and unchanged decode
+dispatch. All 26 jobs, 83 hashes, frozen/local CPU review and external release
+pass. The 48 actual producer/down/mixer triplets improve −8.980%; they explain
+85.354% of the total profiled kernel delta, whose complete named ledger closes.
+Retain this positive phase-specific result. Full 128K comparison against the
+unchanged R201 host executable and normal automatic delivery remain required;
+no context threshold or new task family is introduced. Other P05 work and all
+16 broader families stay open.
+[Actual-model table and proof](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-MODEL8K.md).

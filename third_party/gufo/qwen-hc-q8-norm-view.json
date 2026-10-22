@@ -51,8 +51,9 @@
   },
   "built": true,
   "component_launch_verified": true,
-  "actual_model_launch_verified": false,
+  "actual_model_launch_verified": true,
   "default_enabled": false,
   "component_record": "docs/development/validation/qwen-hc-q8-normalized-view-production-2026-10-22.json",
-  "model_preparation_record": "docs/development/validation/qwen-hc-q8-normalized-view-model-preparation-2026-10-22.json"
+  "model_preparation_record": "docs/development/validation/qwen-hc-q8-normalized-view-model-preparation-2026-10-22.json",
+  "model_qualification_record": "docs/development/validation/qwen-hc-q8-normalized-view-model8k-2026-10-22.json"
 }
