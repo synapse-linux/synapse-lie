@@ -10,6 +10,15 @@ All26jobs,83hashes, exact native output IDs, actual automatic launch,
 independent replay and external release pass. Both front ends share the same
 caller and numerical module; no new precision conversion or user switch.
 
+The [lossless row-history comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md)
+completes 512 points, unchanged independent review/replay, 84 verified hashes
+and external retirement. A private 1M-slot cache reduces whole-reader calls
+11.656% but adds 326.8125 MiB: measured PP improves at 30 depths and loses at
+34, while AR loses at 52 of 64 depths. At 128K PP improves 7.408%; at 2K and
+64K it falls 2.412% and 3.206%. Positive contexts remain qualified evidence for
+phase/layout follow-up; the global larger-cache default is not admitted.
+These full-128K process/page histories differ from the short-walk scope above.
+
 The private [HC-down tile](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BALANCED-TILE.md) and [stage-width](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-STAGE128.md) experiments pass exact GPU numerical checks but increase complete-operator latency by 9.576% and 22.279%. Both remain disabled; the selected normal product above is unchanged.
 
 The private [query-pair indexer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR.md)

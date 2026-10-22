@@ -10696,3 +10696,18 @@ Actual control constructor confirms32buffered readers,320-byte rows, native
 8MiBbudget/64MiBcap and5,703,936owned bytes. Candidate/throughput/review/closure
 remain pending. No claim that this active window is released or that any
 waived FD was held.
+
+R244 FINE: all eight frozen commands, independent review and actual launcher
+exit0. All512original-model points complete,84collection hashes and unchanged
+local CPU replay verify. Strong closure SHA256
+`9767b9dd2dc2b2509442836789332999679ad360fddd0996ab713cb5db59ed5d`;
+release SHA256
+`819b3b65d352bfe36c209d4dd048a9611eeaec44bea4bf148d377e918b57fdf5`
+at2026-10-22T22:51:15.132875Z. Two independent external scans find all nine
+owned groups and owned PID/start identities absent, KFD empty, original model
+metadata and boot unchanged, exact plan/strong/release and registry receipts
+matching. CPU/GPU peaks91.625/82Cstay below100C. Ports and BPF are outside
+scope. Original-five-FD/GLM-off waivers entail no lock ownership/release claim.
+No owned workload, waiter, reservation or future grant remains. No next GPU
+window is frozen or admitted. NormalR223 remains selected; the private
+capacity variant is not globally promoted after the mixed PP/AR comparison.

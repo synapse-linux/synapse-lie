@@ -1,8 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-[Bounded lossless row-history capacity](ROW-HISTORY-CAPACITY.md): current-address
-census and normal/sanitizer CPU checks pass; same R223 numerical module.
-The320MiBpayload comparison awaits real-model timing; no speed/default claim.
+[Bounded lossless row-history capacity](ROW-HISTORY-CAPACITY.md) and its
+[completed original-model128K comparison](ROW-HISTORY-MODEL128K.md): CPU checks,
+512model points, unchanged independent review/replay,84hashes and external
+closure pass. PP has30positive/34negative depths and AR12positive/52negative.
+The128K PP gain7.408%remains, alongside paired losses2.412%at2Kand3.206%at64K
+and326.8125MiBextra ownership. Keep the private qualified variant for phase/
+layout follow-up; no global larger-cache default. NormalR223 stays selected.
 
 [Current-model decompression/read-service through128K](DECOMPRESSION-SERVICE-128K.md):
 192diagnostic jobs, identical frozen/local review,58hashes and external release

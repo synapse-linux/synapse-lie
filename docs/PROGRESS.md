@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October23 — Row-history comparison through128K closed; global policy not admitted
+
+R244 completes512original-model points:128declared warmup,256measured in four
+ABBA walks and128separate TG1diagnostic points. All commands, frozen review
+and unchanged local CPU replay pass;84collected hashes verify. All64depths,
+both adjacent pairs, raw samples, creation/resource costs and counters are
+published. The entire R223 numerical module and exact native output IDs remain
+unchanged. This closes one comparison, not the broader optimization roadmap.
+
+PP has30positive/34negative depths; AR has12positive/52negative. At128K PP
+improves697.243to748.894t/s(+7.408%)with both adjacent pairs positive, but at2K
+it falls2.412%and at64K3.206%, both pairs negative. The larger cache adds
+326.8125MiBof actual ownership. The private variant and favorable cells remain
+available for a separately qualified phase/layout policy; the global1Mdefault
+is not admitted. No arbitrary context cutoff or minimum-gain threshold is
+introduced. Wide sample reversals at112K/114K remain explicit limitations.
+
+Strong9767b9dd/release819b3b65 at22:51:15UTC; two external scans find all nine
+owned groups and PID/start identities absent, KFD empty, original model/boot
+and exact registry receipts unchanged. CPU91.625C/GPU82Cstay below100C.
+Original-five-FD/GLM-off waivers apply without held/released-lock claims;
+ports and BPF are outside this scope. No owned job/waiter/reservation or future
+grant remains. The selected normal product stays R223. Its separately qualified
+short8K result is not pooled with these full128K process/page histories.
+
+Next implementation priority returns to the largest reached P01/P05 numerical
+operators, beginning with the exact SSM Q8/F16 projection's operand/epilogue
+ownership and static resources. R02 phase/layout and long-context P07 work
+remain open; all16families and2300PP/37AR targets remain; MTPpaused.
+[Full report, all512points, graph and portable validation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md).
+
 ## October23 — Active capacity comparison and corrected AR address accounting
 
 R244 remains active under the same frozen plan and supervisor. Both complete

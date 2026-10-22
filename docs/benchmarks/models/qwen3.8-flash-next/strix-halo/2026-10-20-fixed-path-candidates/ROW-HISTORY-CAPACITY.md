@@ -2,9 +2,11 @@
 # Lossless encoded-row history capacity: CPU qualification
 
 R243 prepares a private capacity-only comparison for the original BF16/160
-row reader. The R244 warmups below verify selection and counters; measured
-ABBA throughput assessment is still pending. Normal R223 remains selected.
-MTP optimization remains paused.
+row reader. The [completed R244 model comparison](ROW-HISTORY-MODEL128K.md)
+verifies actual selection, counters and all512points through128K. Results are
+mixed; the global larger-cache policy is not admitted. Normal R223 remains
+selected, while the qualified private variant and favorable contexts remain
+for phase/layout follow-up. MTP optimization remains paused.
 
 ## Why this capacity
 
@@ -83,8 +85,8 @@ The opportunity is uneven:
 
 This argues for examining admission/pollution and allocation cost if another
 history design is needed, rather than repeatedly enlarging a uniform cache.
-It does not admit a new policy or justify sacrificing AR reuse. First finish
-the active matched model comparison and retain every regression.
+It does not admit a new policy or justify sacrificing AR reuse. The completed
+matched model report retains every regression alongside favorable contexts.
 
 [All640corrected depth/scenario/capacity cells](ROW-HISTORY-CAPACITY-RUNTIME128.csv).
 [Runtime calibration, source/trace hashes and per-head opportunity](../../../../../development/validation/qwen-row-history-runtime-counts-2026-10-23.json).
@@ -122,8 +124,9 @@ All production link inputs are unchanged. Both throughput and separately
 observed executables preserve the entire normal HIP module at
 `dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168`.
 Disassembly confirms the actual NgramTable create/close callsites reach the
-wrapper. Static binding does not substitute for the pending runtime selection
-and performance gates. No public ABI or normal client behavior changes.
+wrapper. R244 separately verifies runtime selection and performance; static
+binding alone is not that evidence. No public ABI or normal client behavior
+changes.
 
 ## CPU qualification
 
@@ -143,7 +146,7 @@ full64-depth corpus/result controls. Original qualified files stay unchanged.
 All local controlled work remains below98C; the standing GPU-window CPU limit
 is100C. No model payload is read and no GPU work occurs in this CPU block.
 
-## Pending model gate
+## Model gate — completed without global promotion
 
 Compare disabled/enabled capacity in the same executable with the historical
 shared-core `synapse-lie-bench --suite corpus-walk-core` contract:
@@ -161,5 +164,14 @@ regression. The old32MiB/cache-first experiments are not repeated as new work.
 This prepares one R02 candidate; all16proposal families and2300PP/37AR
 objectives remain open. A positive result would still need a shared normal
 bench/server resource policy and ordinary integration qualification.
+
+R244 completes the scope above, including independent replay,84hashes and
+external closure. PP is positive at30of64depths, AR at12of64. At128K PP rises
+7.408%with both adjacent pairs favorable; at2K/64K it falls2.412%/3.206%with
+both pairs unfavorable. Whole-reader calls fall11.656%, but actual ownership
+rises326.8125MiBand most ARguards are negative. The global policy is therefore
+not admitted. The useful phase/layout envelope and shared normal-owner policy
+remain open, without discarding the positive results or fitting a cutoff to
+this corpus. [All samples, resource costs and decision](ROW-HISTORY-MODEL128K.md).
 
 [Portable census, exact binaries, tests and source hashes](../../../../../development/validation/qwen-row-history-capacity-cpu-2026-10-22.json).

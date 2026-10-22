@@ -1381,20 +1381,30 @@ MTP optimization stays paused. [Private qualification and preserved failures](va
 
 ### R02 encoded-row history checkpoint — October22
 
-- [x] Reproduce all64current C17 prompt vectors with an independent Python oracle and incorporate the exact retained127AR input steps per depth; retain the initial small-request harvesting omission.
+- [x] Reproduce all64current C17 prompt vectors with an independent Python oracle and incorporate all128committed ARanchors per depth; preserve the original127-step assumption and small-request harvesting omission with their corrections.
 - [x] Audit native16Kslots and old64Kslots against256K/1M/2Mcapacity hypotheses, preserving all640depth/scenario/capacity cells and distinguishing simulation from runtime hits.
 - [x] Implement a private capacity-only cold-create wrapper with charged metadata/planning allowance, unchanged numerical module, byte-identical parent reconstruction, real model callsite binding and normal/sanitizer lifetime/bit tests.
 - [x] Reject malformed stage/choice/binding/64-depth result controls before any new model admission.
-- [ ] Complete matched PP2048/TG128C1ABBA through128K, actual selection/counters, allocation/creation/memory costs, separate readiness diagnostics and independent closure/replay.
+- [x] R244 completes matched PP2048/TG128C1ABBA through128K, actual selection/counters, allocation/creation/memory costs, separate readiness diagnostics and independent closure/replay:512points,84hashes, actual commands/review/replay/external closure pass.
 - [ ] Admit only useful qualified phase/context envelopes through a shared normal bench/server policy; retain regressions and first-cold-row/outside-callback limitations.
 
-This prepares R243, not a new speed result, production default or family closure.
+R243 closes CPU preparation; R244 closes its model comparison. Neither closes
+the production policy or the family.
 [Capacity rationale and gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-CAPACITY.md).
 
 R244 runtime counters correct R243's127-step assumption: this AR caller forwards
 all128sampled anchors before publication. Both64-depth warmups close2,179,311
 row jobs; corrected serial/runtime hits differ by+10/-3. Calls fall11.656%
-with326.8125MiBextra ownership; no measured ABBA speed/promotion yet. Exact-row
+with326.8125MiBextra ownership. Exact-row
 history opportunity14.3324%concentrates in order2(26.7708%versus2.4500%order3);
 this is not a physical/time ceiling or a veto on other algorithms. Original
 CPU records remain; all active frozen commands and the benchmark are unchanged.
+
+The completed ABBA has30positive/34negative PPdepths and12positive/52negative
+ARdepths. At128K PP improves7.408%with both adjacent pairs positive; at2K/64K
+it loses2.412%/3.206%with both pairs negative. Keep all useful contexts and the
+private variant, but do not promote the global capacity policy or fit a context
+cutoff. The normal R223 product remains unchanged. Phase/layout follow-up and
+ordinaryAR interference remain within the existing R02item; the immediate next
+priority returns to dominant reached P01/P05operators, with P07long contexts
+still open. [All64cells and512raw points](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-MODEL128K.md).
