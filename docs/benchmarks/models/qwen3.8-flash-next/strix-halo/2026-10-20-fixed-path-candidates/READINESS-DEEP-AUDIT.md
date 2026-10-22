@@ -1000,3 +1000,57 @@ pairs, the latter both current-module128K traces. The final analysis/export
 CPU peak is94.25C. Their receipts bind source/output hashes, raw collections,
 every phase partition and the retained first matcher failure. They start no GPU
 work and change no serving or benchmark implementation.
+
+## 14. Next R02 intervention: bounded service-triggered issue credits
+
+This is an unimplemented design following R216, not an admitted optimization
+or a new proposal family. R216's64-reader comparison preserves all favorable
+long-depth cells and all early reversals. It does not justify selecting width
+from context length: every PP2048 gather still requests32768rows. Neither that
+experiment nor a full32-reader queue establishes an SSD/memory ceiling.
+
+The next candidate can keep a bounded64-worker pool but initially expose only
+32 issued-reader credits. Workers use the existing queue mutex; a queued
+request is eligible only when both its priority and current issue-credit bound
+permit it. The highest-priority queued demand is considered before prefetch;
+credits must not let lower-priority work bypass an unissued higher-priority
+request. Already issued reads remain nonpreemptible, as in the current contract.
+Do not create workers, timers or callbacks per request.
+
+A large gather may expand to64credits only after a completed native eight-row
+read batch demonstrates sustained slow wall service while unissued work remains.
+A one-millisecond batch threshold is a **candidate discriminator**, motivated by
+R209's retained millisecond read intervals, not a measured optimal setting or a
+context threshold. Scheduler preemption can also trip it. Keep the wall-service
+classification separate from a claim about physical I/O or decompression.
+Small16-row AR requests do not request expansion. Initial wakeups and the
+post-expansion credit return need explicit accounting: leaving all64workers
+broadcast-awake for every AR request would repeat the R216 guard concern.
+
+Before any model trial, the C17 implementation must prove all of the following:
+
+- Preserve the original exact BF16 decode, row/output order, duplicate-copy
+  behavior, cache policy, native read batches and error propagation.
+- Maintain both request-local and whole-pool outstanding-credit invariants;
+  do not accidentally allow two nonexpanded requests32credits each. Demand
+  priority, generation identity, cancellation and final copying remain valid.
+- A worker returning after cancellation/error releases its issued credit once;
+  queued retirement never releases a credit for work that was not issued.
+- All-worker slow-read, cancellation, close and partial-create/failed-join
+  fixtures account for every owned worker and preserve borrowed output until
+  actual retirement. Collect never means a GPU consumer has retired.
+- The resident-read, small-demand and steady AR path avoid the expansion clock
+  and secondary wake cost wherever possible. Charge every remaining clock,
+  mutex operation and wakeup in the complete model comparison.
+- Account for extra scratch, metadata and OS thread stacks separately. The
+  R216+262912-byte reader-owned delta excluded those stacks; it cannot price
+  a different implementation automatically.
+
+Use private synthetic files and deterministic held-read/error fixtures first,
+with focused normal and ASan/UBSan checks. Then compare the same canonical
+PP2048/TG128 corpus walks through128K against the unchanged32-reader product;
+retain all slow samples, AR guard losses and small favorable cells. Separate
+service observations cannot be subtracted causally from those uninstrumented
+runs. An implementation, a numerical fixture and measured useful performance
+remain three separate gates. R222's exact HC-view window changes none of this
+reader policy and must close before another GPU window is admitted.

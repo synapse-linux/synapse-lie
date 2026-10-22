@@ -198,6 +198,12 @@ option(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC
   "Build the internal qualified-component HC publication comparison" OFF)
 option(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC
   "Build the internal exact HC normalized-view model comparison" OFF)
+# The shared C17 owner still validates the exact ordinary-prefill shape,
+# half-stage identity and borrowed lifetime. No separate bench/server switch.
+set_property(SOURCE
+  "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_HC_Q8_NORM_VIEW_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
 if(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
     message(FATAL_ERROR "HC normalized view requires optimized gfx1151")

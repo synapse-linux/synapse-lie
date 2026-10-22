@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — full128K comparison active; normal shared caller prepared
+
+R222 is admitted at 12:26:00Z under plan `a022435a`. It compares the retained
+original R201 executable with R220 across all64 corpus-walk depths, with two
+warmups, four measured PP2048/TG128 walks and two separate TG1 launch profiles.
+Both masked preflights pass; the bounded keeper owns retirement and release.
+No interim throughput or complete-window success is inferred from warmups.
+
+R223 locally prepares normal automatic selection through the shared C17
+`lie_qwen_hqv_enabled` policy and existing shape/lifetime gate. The normal
+executor contains no private environment key; only diagnostic builds expose
+the OFF override, and no override can enable an unqualified device/profile.
+The normal bench and server share exactly the entire R220 numerical module;
+every numerical archive member is unchanged. Only the common host executor
+is rebuilt. Eight normal/ASan/UBSan checks and four strict source signatures
+pass, with local build CPU peak84.875C and host-check peak88.125C.
+
+This is prepared delivery, not a normal-build model launch or promotion. R222
+must first close and be reviewed; the final normal-mode launch confirmation
+then requires a new scope and fresh admission. R224 has local scripts only,
+no frozen plan, stage or GPU job. The selected product remains R201/R202 and
+all16 proposal families remain open.
+[Bound normal-build preparation](development/validation/qwen-hc-q8-normalized-view-normal-preparation-2026-10-22.json).
+
 ## October 22 — R221 original-model prefill benefit and actual launch verified
 
 All 26 original-model jobs, frozen review, identical local CPU replay and

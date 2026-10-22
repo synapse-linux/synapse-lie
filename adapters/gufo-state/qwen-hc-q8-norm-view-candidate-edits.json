@@ -1,12 +1,12 @@
 {
   "license": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Opt-in exact F32 HC normalized view; shared C17 spans and stack-scoped one-use ownership; native decode/MTP/batch/trace/steering fallback; full-model qualification pending",
+  "purpose": "Automatic exact F32 HC normalized view for qualified ordinary C1 gfx1151 prefill; shared C17 spans and single-use ownership; native decode/MTP/batch/trace/steering fallback; internal OFF override only in diagnostic builds",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "std::uint32_t MtpTracePosition() {",
-      "new": "bool HcQ8NormViewEnabled() {\n#if defined(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC) && LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC\n  static const bool enabled=[] {\n    const char* p=std::getenv(\"LIE_DIAG_HC_Q8_NORM_VIEW\");\n    return p && std::strcmp(p,\"1\")==0;\n  }();\n  return enabled;\n#else\n  return false;\n#endif\n}\n\nstd::uint32_t MtpTracePosition() {"
+      "new": "bool HcQ8NormViewEnabled() {\n#if defined(LIE_QWEN_HC_Q8_NORM_VIEW_ENABLED)\n  constexpr bool qualified_target=LIE_QWEN_HC_Q8_NORM_VIEW_ENABLED!=0;\n#else\n  constexpr bool qualified_target=false;\n#endif\n#if defined(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC) && LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC\n  static const bool enabled=lie_qwen_hqv_enabled(qualified_target,\n      std::getenv(\"LIE_DIAG_HC_Q8_NORM_VIEW\"));\n  return enabled;\n#else\n  return lie_qwen_hqv_enabled(qualified_target,nullptr);\n#endif\n}\n\nstd::uint32_t MtpTracePosition() {"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",

@@ -1180,3 +1180,24 @@ unchanged R201 host executable and normal automatic delivery remain required;
 no context threshold or new task family is introduced. Other P05 work and all
 16 broader families stay open.
 [Actual-model table and proof](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-MODEL8K.md).
+
+### P05 normalized-view delivery checkpoint — October22
+
+This checklist tracks the current P05 slice without renumbering or closing the
+broader proposal families:
+
+- [x] Exact complete producer/down/mix arrays, corner cases and graph reuse;
+  preserve the failed R217 rounding gate and corrected R218/R219 evidence.
+- [x] Production numerical entries, shared C17 one-use/half-stage ownership,
+  actual shared bench/server caller and all loaded native-body invariants.
+- [x] R221 original-model PP2048/TG128 through8K:8/8 favorable pairs, native
+  output IDs,48actual new triplets and a closed profile-delta ledger.
+- [x] R223 normal automatic caller built locally; no private environment lookup,
+  identical entire numerical module, normal/sanitized and source gates passed.
+- [ ] R222 full128K original R201 versus R220 comparison, all512jobs, complete
+  saved-data review,64depth launch attribution and verified release — active.
+- [ ] Fresh normal-build model launch/guard qualification and automatic delivery
+  decision. R224 is local preparation only, not a frozen/admitted window.
+- [ ] Remaining P05 projection/writeback and shared plan observability work.
+  R02 service-aware readers, dominant P01 dense paths and P07 long attention
+  remain separate existing priorities; no family is closed by this slice.

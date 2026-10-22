@@ -16,9 +16,12 @@ the down reads on the same ordered stream; partial overlap is refused. Exact
 input/next-injection alias also retains its existing ordering. The shared stage
 owner must still report the matching normalized half publication before use.
 No lock, allocation, new worker, cross-request retained state or synchronization
-is introduced. The model path is diagnostic-only for ordinary C1 PP2048;
+is introduced. The qualified model envelope is ordinary C1 PP2048;
 decode, MTP, batch, tracing, steering and unsupported shapes keep the native
 materialized route. These numerical kernels preserve original F32 roundings.
+R220/R221 use an internal diagnostic selector. The prepared normal shared
+caller instead uses the C17 qualified-target policy, with no environment read
+or additional session state. Its actual normal-model admission is still pending.
 
 The shared C17 state/cache/store owner accepts model-supplied component
 descriptors through `lie/state.h`. It owns immutable host state, capture/restore

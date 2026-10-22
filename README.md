@@ -14,8 +14,9 @@ reduces complete producer/down/mix latency from 3.644 to 3.301 ms (−9.414%),
 with all six measured pairs favorable and exact output arrays. It removes an
 intermediate F32 store by reconstructing the same F32 values; existing F16/Q8
 publications remain unchanged. Independent replay, 20 hashes and external
-retirement pass. Shared model integration and token/s qualification remain
-open; production defaults are unchanged.
+retirement pass. Shared model integration and token/s qualification through8K
+pass separately above; full128K and normal automatic delivery remain pending.
+The selected production build is unchanged.
 
 The [bounded PLE parallelism comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PARALLELISM-128K.md)
 completes 512 original-model jobs through 128K, independent review/replay,

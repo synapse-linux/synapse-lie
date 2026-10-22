@@ -20,6 +20,8 @@ foreach(fragment
     "span(LIE_QWEN_HQV_NORM_HALF,s_.x_half,n*dim*2)"
     "span(LIE_QWEN_HQV_MIX_HALF,s_.x_half,n*h*2)"
     "s_.hc_gate+n*c.hc_low_rank,n*4*4"
+    "lie_qwen_hqv_enabled(qualified_target"
+    "LIE_QWEN_HC_Q8_NORM_VIEW_ENABLED"
     "LIE_DIAG_HC_Q8_NORM_VIEW")
   string(FIND "${code}" "${fragment}" at)
   if(at LESS 0)
@@ -31,6 +33,7 @@ if(format_code MATCHES "q8_norm_view|lie_qwen_hqv_")
 endif()
 foreach(fragment "option(LIE_QWEN_HC_Q8_NORM_VIEW_DIAGNOSTIC"
     "exact HC normalized-view model comparison\" OFF)"
+    [=[LIE_QWEN_HC_Q8_NORM_VIEW_ENABLED=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>]=]
     "HC normalized view requires optimized gfx1151")
   string(FIND "${runtime}" "${fragment}" at)
   if(at LESS 0)

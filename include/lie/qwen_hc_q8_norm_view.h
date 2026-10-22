@@ -53,7 +53,15 @@ static inline void lie_qwen_hqv_clear(lie_qwen_hqv_ticket *t) {
 static inline void lie_qwen_hqv_fail(lie_qwen_hqv_ticket *t) {
     lie_qwen_hqv_clear(t); if (t) t->failed=true;
 }
-/* Diagnostic model envelope only. Architecture/profile enablement is supplied
+/* The build supplies qualification for its device/profile. A diagnostic may
+ * disable that admitted default, never opt an unqualified device in. Normal
+ * callers pass NULL and do not consult the process environment. */
+static inline bool lie_qwen_hqv_enabled(bool qualified_target,
+                                       const char *diagnostic_override) {
+    return qualified_target && !(diagnostic_override &&
+        diagnostic_override[0]=='0' && diagnostic_override[1]=='\0');
+}
+/* Model envelope only. Architecture/profile enablement is supplied
  * by the caller, never inferred merely from ISA legality or row capacity. */
 static inline bool lie_qwen_hqv_model_eligible(
         const lie_qwen_hc_projection_request *r,bool ordinary_prefill,

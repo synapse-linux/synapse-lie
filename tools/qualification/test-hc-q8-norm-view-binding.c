@@ -3,6 +3,11 @@
 #include <assert.h>
 #include <stdio.h>
 int main(void) {
+    const char *settings[]={NULL,"0","1","","00","false","unknown"};
+    for (unsigned i=0;i<sizeof(settings)/sizeof(settings[0]);++i) {
+        assert(!lie_qwen_hqv_enabled(false,settings[i]));
+        assert(lie_qwen_hqv_enabled(true,settings[i])==(i!=1));
+    }
     lie_hqv_binding b = {.rows=2048};
     for (unsigned i=0; i<LIE_HQV_COUNT; ++i)
         b.span[i]=(lie_hqv_span){(void *)((uintptr_t)0x10000000*(i+1)),0x10000000};

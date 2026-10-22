@@ -1,0 +1,86 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.hc-q8-norm-normal-preparation.v1",
+  "status": "normal-default-build-prepared-not-yet-admitted",
+  "binary_sha256": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+  "server_binary_sha256": "1b74a3bb1be95ae3c40601b8a884a2e3cf27ee6656f2a5f18344528d5bd58f37",
+  "parent_binary_sha256": "0854f5164a45ec97f39d5d0101c972711b8c58cae4bb44b5b7fce2ebceb5dabf",
+  "retained_reference_sha256": "178aaea95bd15085bcc514e6a8e84689618c86f6eedc70efb67aa297840ada6a",
+  "hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+  "all_numeric_objects_and_entire_module_identical": true,
+  "build_receipt_sha256": "e916060ac2c688311c163750886a2488ac0687f65127e022a2624f35b5f026c6",
+  "source_sha256": {
+    "include/lie/qwen_hc_q8_norm_view.h": "484cef04baffc641690796ae7631c162948c93922862bc337253495daf9083ce",
+    "adapters/gufo-state/qwen-hc-q8-norm-view-candidate-edits.json": "bdcc4baec4e40bade8b5e808346cc046fe5a1d5cff992b5fc1b985ab07315d3a",
+    "cmake/gufo-runtime/CMakeLists.txt": "546ff8c80561459527a15932c5640a648a1c8c1a3062469a4b39e5e1edcd35fd",
+    "tests/qwen_hc_q8_norm_view_recipe.cmake": "fe7a29e4b24b7190cdf25308056c8244cd090170141e2df9868b0cfd145e4e59",
+    "tools/qualification/test-hc-q8-norm-view-binding.c": "1e39ab0f355c89906fcd10cbcc72700043f88d48cee8caf474df307baa8906db"
+  },
+  "numeric_build_receipt_sha256": "4ffe281fddf2886115909d538061768c3ea44373187d95b67bf9270a280c1a2d",
+  "shared_C17_selector": "lie_qwen_hqv_enabled + lie_qwen_hqv_model_eligible",
+  "normal_environment_override": false,
+  "normal_object_excludes_private_environment_key": true,
+  "normal_and_sanitized_checks": {
+    "passed": true,
+    "normal": 4,
+    "ASan_UBSan": 4,
+    "source_signatures": [
+      "base",
+      "exact",
+      "grouped",
+      "native"
+    ],
+    "GPU_used": false
+  },
+  "thermal_results": {
+    "host_checks": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r223-hc-q8-norm-default/host-checks.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 51.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 88.125
+      },
+      "elapsed_s": 92.3655985009973
+    },
+    "build": {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "python3",
+        "-B",
+        "evidence/q2-ar-prefill-recovery-20261019/r223-hc-q8-norm-default/build.py"
+      ],
+      "child_exit_code": 0,
+      "exit_code": 0,
+      "reason": null,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 30.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 30.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 84.875
+      },
+      "elapsed_s": 30.15360131399939
+    }
+  },
+  "actual_normal_model_launch_verified": false,
+  "production_selection_changed": false,
+  "required_gates": [
+    "R222 full128K comparison against original R201 host",
+    "Fresh normal-build actual-model launch and output/guard confirmation"
+  ],
+  "GPU_used_in_this_preparation": false,
+  "MTP_optimization_paused": true,
+  "goal_complete": false
+}

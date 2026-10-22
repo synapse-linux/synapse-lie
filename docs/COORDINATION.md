@@ -1,5 +1,36 @@
 # DS4 / synapse-lie coordination
 
+## October 22 — R222 full-128K HC view comparison frozen
+
+Frozen `lie-q2-hc-q8-norm-model-20261022-r222`, plan SHA256
+`a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137`.
+Fresh read-only checks verify R221 strong `7a48511f` / release `955c55cf`,
+unchanged boot/model metadata/registry/profiler, empty KFD and sufficient memory
+and storage. The control is the retained original R201 executable
+`178aaea9`; candidate `0854f516` is the qualified R220 build. This compares
+the complete caller cost as well as the numerically exact HC view.
+
+Two predeclared warmup walks precede four measured ABBA C1 ordinary-AR walks,
+64 depths from 2K through 128K, PP2048/chunk2048/TG128. Two separate TG1 walks
+provide per-depth launch and complete-operator attribution. All 512 jobs use
+unchanged physical IDs, ctx262273/YARN2, RAM0/liveOFF/SSD0 and exact carried
+prefix snapshots; no MTP or quality gate. Every measured sample is retained.
+Actual launch qualification requires 48 producer/down/mixer triplets per depth,
+no new decode function, matching other dispatches and a closed kernel-delta
+ledger. Ten malformed-trace and thirteen actual runner/stage controls pass;
+synthetic CPU trace mutations are explicitly not GPU evidence.
+
+Each command is bounded at 1200s, the whole window at 9000s, CPU at 98 C.
+Standing original-five-FD/GLM-off waivers apply: `leases=[]`; no lock ownership
+or release claim. Fresh live admission and ongoing ownership/resource checks,
+owned-group retirement, collection/hash, independent CPU review, strong closure,
+release and external verification remain required. No remote build, model hash,
+conversion, install, tuning, cache eviction, foreign cleanup or future grant.
+R222 START is recorded at `2026-10-22T12:26:00.212445+00:00`, supervisor
+PID/start `18334/7312643`; both masked preflights exit0. Only this bounded
+window is active. FINE follows collection, review, strong closure, release and
+independent external verification; no following window is admitted.
+
 ## October22 — R221 original-model comparison independently closed/released
 
 Plan `d8f85370774f7546016a8f3a2ba1ae449e5be7468b774b322ba6ab923b2734d5`
