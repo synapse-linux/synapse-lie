@@ -21,7 +21,9 @@ decode, MTP, batch, MTP-stage tracing, steering and unsupported shapes keep the 
 materialized route. These numerical kernels preserve original F32 roundings.
 R220/R221 use an internal diagnostic selector. The prepared normal shared
 caller instead uses the C17 qualified-target policy, with no environment read
-or additional session state. Its actual normal-model admission is still pending.
+or additional session state. R224 qualifies that normal caller with actual
+model launches, exact native output IDs and PP/AR guards; the normal build is
+now selected for this envelope.
 The source/caller audit retains both normalized-value consumers and the gated
 MTP diagnostic reader. Activation observation receives the original block or
 residual and never reads the omitted normalized buffer.

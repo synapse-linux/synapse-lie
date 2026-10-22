@@ -1,5 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R224 normal automatic prefill delivery admitted
+
+Normal R223 bench/server shares exactly the qualified numerical module, and
+R224 proves its automatic model launch without the private HC selector.
+All26original-model jobs, two masked preflights, frozen review, identical local
+CPU replay and83hashes pass. Original physical/output IDs and all other
+prefill/decode counts match; the48new producer/down/mixer triplets execute
+only in prefill. Normal build and unchanged original R201 are compared.
+
+PP means at2/4/6/8K are1633.644→1658.307(+1.510%),1537.999→1561.188
+(+1.508%),1513.656→1532.098(+1.218%),1496.051→1516.999(+1.400%)t/s.
+All8adjacent pairs improve and candidate/control PP ranges are disjoint at
+every depth. AR means remain about27.7t/s, with mixed-sign pairs and overlapping
+arm ranges at all4depths; the6K−0.022333%mean is retained, with no isolated AR
+gain claim. The8Ksmall negative from R222 is not reproduced. Source/host-frame
+audits do not substitute for these actual guards.
+
+Separate2K/TG1 complete target time is168.595354→152.862275ms(−9.331858%).
+Target−15.733079ms plus other-kernel drift+0.786723ms closes total PP kernel
+delta−14.946356ms. R222 separately qualifies the same bodies through128K;
+the much larger file-history-confounded means there remain explicitly separate.
+
+Strong `58ce4c16` / release `9f49902c`, external two owned scans/KFD/ports/boot/
+model/receipt/registry checks pass. No owned GPU work or future grant remains;
+standing waived original locks are not claimed held/released. Normal automatic
+selection is admitted for optimized gfx1151 ordinary C1N2048, original F16
+down/up and F32control/residual, with native unsupported-phase/shape fallbacks.
+Both front ends use the shared C17 policy and single-use binding. The original
+R201 reference remains untouched. No new precision conversion, session field,
+allocation, worker, synchronization, HTTP or snapshot change.
+
+This closes the current normalized-view P05 delivery slice. The full16-family
+optimization objective remains active; next implement/qualify the existing
+bounded R02 service-aware reader design, retaining separate P01/P07 GPU work.
+MTP optimization stays paused. [Normal table, raw pairs, artifacts and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-NORMAL.md).
+
 ## October 22 — R222 full128K passes; complete HC target improves at every depth
 
 All512 original-model jobs, frozen review, identical local replay and83hashes

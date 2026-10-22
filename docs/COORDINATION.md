@@ -1,5 +1,32 @@
 # DS4 / synapse-lie coordination
 
+## October 22 — R224 normal delivery strongly closed and independently verified
+
+Frozen `lie-q2-hc-q8-norm-normal-20261022-r224`, plan SHA256
+`3c183ce1b72f0e2349652649257ae7a4fea059707c7c1ac9b1463f68988845df`,
+is admitted13:31:10.217773Z, supervisor PID/start19329/7703819, after fresh
+R222 release/boot/KFD/model/registry/memory/CPU checks and masked preflights.
+Two process warmups, four PP2048/TG128 C1 AR walks through8K and two separate
+2K/TG1profiles complete26original-model jobs, with review/replay exit0 and
+83verified artifact hashes. Only the normal qualified HC prefill selection
+differs from the unchanged original R201; no diagnostic override is present.
+
+Strong closure SHA256
+`58ce4c164fcdc2760f816d8738c4125ff5e3dd98fef0259b9dbfa38308d89b28`;
+release SHA256
+`9f49902c25f04091fded6d8a7651440312987918283f9fec03140e43f71a19ef`
+at `2026-10-22T13:35:32.038530+00:00`. Two external scans find owned PID/start/
+groups absent, KFD empty, ports free and boot/model/plan/strong/release/registry
+identity unchanged. Standing original-five-FD/GLM-off waivers apply, without
+held/released-lock claims. No job, waiter, reservation or future grant remains.
+No following window is frozen or admitted.
+
+All8PPpairs are favorable(+1.218..1.510%cell means); exact outputs and actual
+48new prefill triplets pass, with no new decode launch. Mixed-sign AR guards,
+including the small6Knegative mean, are retained. The normal shared bench/server
+caller is admitted for the qualified envelope. No task-quality, MTP, C2–C8 or
+new-composition256Kclaim. [Normal admission](development/validation/qwen-hc-q8-normalized-view-normal-2026-10-22.json).
+
 ## October 22 — R222 independently replayed, strongly closed and released
 
 Plan `a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137`

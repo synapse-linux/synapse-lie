@@ -47,18 +47,24 @@
       "MTP-stage-trace/steering",
       "missing-half-stage"
     ],
-    "post_enqueue_identity_mismatch": "error, never stale F32 fallback"
+    "post_enqueue_identity_mismatch": "error, never stale F32 fallback",
+    "variant_id": "hc.normalized-view.q8.gfx1151.n2048.v1",
+    "target_profile": "optimized gfx1151"
   },
   "built": true,
   "component_launch_verified": true,
   "actual_model_launch_verified": true,
-  "default_enabled": false,
+  "default_enabled": true,
   "component_record": "docs/development/validation/qwen-hc-q8-normalized-view-production-2026-10-22.json",
   "model_preparation_record": "docs/development/validation/qwen-hc-q8-normalized-view-model-preparation-2026-10-22.json",
   "model_qualification_record": "docs/development/validation/qwen-hc-q8-normalized-view-model8k-2026-10-22.json",
   "normal_preparation_record": "docs/development/validation/qwen-hc-q8-normalized-view-normal-preparation-2026-10-22.json",
   "normal_automatic_caller_prepared": true,
-  "normal_model_launch_verified": false,
-  "default_status": "Selected production remains R201/R202. Diagnostic actual model is qualified R221/R222 through128K. Normal automatic build prepared; fresh normal launch/AR guard confirmation pending.",
-  "model_full_context_qualification_record": "docs/development/validation/qwen-hc-q8-normalized-view128k-2026-10-22.json"
+  "normal_model_launch_verified": true,
+  "default_status": "Normal shared C17 caller admitted R224 for qualified optimized gfx1151 ordinary C1N2048 prefill; source/protocol/storage and other native phases preserved. R222 qualifies identical numerical bodies through128K. All raw guards retained.",
+  "model_full_context_qualification_record": "docs/development/validation/qwen-hc-q8-normalized-view128k-2026-10-22.json",
+  "normal_model_qualification_record": "docs/development/validation/qwen-hc-q8-normalized-view-normal-2026-10-22.json",
+  "normal_binary_sha256": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+  "normal_server_sha256": "1b74a3bb1be95ae3c40601b8a884a2e3cf27ee6656f2a5f18344528d5bd58f37",
+  "normal_module_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168"
 }

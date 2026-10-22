@@ -1,21 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [normal automatic HC view](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-NORMAL.md)
+is admitted for qualified gfx1151 ordinary C1 PP2048. Against the unchanged
+original build, normal PP improves1633.644to1658.307t/s at2K(+1.510%) and
+1496.051to1516.999at8K(+1.400%); all8adjacent pairs improve, with disjoint
+observed PP ranges. AR stays about27.7t/s with small mixed-sign guard changes.
+All26jobs,83hashes, exact native output IDs, actual automatic launch,
+independent replay and external release pass. Both front ends share the same
+caller and numerical module; no new precision conversion or user switch.
+
 The [full128K HC view confirmation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-128K.md)
 passes512jobs,83hashes, independent replay and external closure. The complete
 HC target improves at all64depths (−9.761%aggregate GPU latency), with exact
 native output IDs. All51positive/13negative PP cells and48positive/16negative
 AR cells remain in the tables. Strong process/page-history variation means the
 large PP means are not the isolated kernel gain. Normal automatic delivery is
-prepared and still needs its final actual-model launch/guard qualification.
+separately admitted above after its actual-model launch/guard qualification.
 
 The [original-model HC view comparison through 8K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-MODEL8K.md)
 passes 26 jobs, 83 hashes, independent replay and external retirement. All eight
 PP pairs improve: at 2K, 1634.830 becomes 1657.481 t/s (+1.386%); at 8K,
 1498.949 becomes 1516.418 t/s (+1.165%). Native output IDs and decode dispatch
 are identical. Separate traces verify 48 new complete HC triplets and an exact
-kernel-delta ledger. The positive result is retained; full 128K comparison and
-normal default delivery remain pending.
+kernel-delta ledger. The full128K comparison and normal automatic delivery
+above extend that retained positive result.
 
 The [exact HC normalized-view component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW.md)
 reduces complete producer/down/mix latency from 3.644 to 3.301 ms (−9.414%),
@@ -23,8 +32,7 @@ with all six measured pairs favorable and exact output arrays. It removes an
 intermediate F32 store by reconstructing the same F32 values; existing F16/Q8
 publications remain unchanged. Independent replay, 20 hashes and external
 retirement pass. Shared model integration and token/s qualification through8K
-pass separately above; full128K and normal automatic delivery remain pending.
-The selected production build is unchanged.
+pass separately above; full128K and normal automatic delivery are now qualified.
 
 The [bounded PLE parallelism comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PARALLELISM-128K.md)
 completes 512 original-model jobs through 128K, independent review/replay,
