@@ -10339,3 +10339,71 @@ were requested. Standing original-five-FD waiver entails no held/released-lock
 claim. No owned job, waiter, reservation or future grant remains.
 The private stage variant is22.279%slower, so normalR223 stays unchanged.
 Next indexer work is CPU source preparation only; no following scope is frozen.
+
+## R231 indexer query-pair synthetic comparison frozen — October 22
+
+`lie-indexer-query-pair-20261022-r231`, plan SHA256 `c5fa85e5cc44822186b685e8c66d3a82409ac16ca8f3955bcc7981742a216e9a`, compares the private
+two-adjacent-query key-reuse scorer against the exact selected native object.
+F32 queries/scores and dot/head order, native F16 keys, stable top-k mark and
+causal boundaries remain. All four native functions/resources are unchanged
+in the fixture. No model inference or normal caller/default changes.
+
+Six focused CPU tests pass including C17 span/alias and file/loader lifetime
+ASan/UBSan. Source proofs and independent rejecting score/mask oracles precede
+GPU work. The fixture must bind actual loaded code storage to frozen native
+and candidate ELF images before timing. Full F32 scores/U32 masks, graph/tail/
+position changes and independent F32/FP64/stable-rank review qualify correctness.
+Complete score+mark latency is measured at8K/32K/128K,512query rows,3banks,
+14alternating rounds per depth,2marked warmups,12calls/arm. Every timed round
+poisons both outputs before the events and checks all output bytes afterward.
+
+One900sfixture,600sCPUreview,2400swhole,CPU98C. Fresh boot/registry/KFD/modelstat/
+memory and installed HSA-library checks before stage; predecessor R229 strong
+d88fde66/releaseffe682c7. Standing GLM-off/original-five-FD waivers apply:
+`leases=[]`, `owner-waived-five-fds`; no waived-lock claim. Owned bounded groups,
+collection/hash/review/strong closure, release and external verification remain
+mandatory. No model inference/hash,remote build/install/tuning,conversion,
+eviction,service/Harbor change,foreign cleanup or future grant.
+
+
+## October 22 — R231 fixture failure closed; ordered R232 retry frozen
+
+R231 plan `c5fa85e5cc44822186b685e8c66d3a82409ac16ca8f3955bcc7981742a216e9a`
+stops before timings on case6. All123,296score differences contain poison in
+the native arm;0computed-value differences. Hash-verified raw-array CPU
+analysis identifies a default-stream fill racing the nonblocking consumer;
+loaded native/candidate image capture passes. Preserve this failure without
+an algorithmic or throughput verdict. Strong
+`62fa8bb6278b391bb9c3f29d4b1428ac89ad46d15b0c649454e7111acba9259a`,
+release `9bac80d46221ee003145ec6525958957807afb43c0796bb8767885dd18070d64`;
+external two owned-group/PID scans, KFD, boot/model and registry checks pass.
+No ports are in this synthetic scope; no model inference or future grant.
+
+R232 plan `2bca389c452b759212c3a9e213be3a10ef14953567f477973c161def041b8017`
+binds this release and only changes fixture fill ordering to the execution
+stream before event markers. Actual native/candidate device function bodies,
+resources and instruction counts remain identical; the fresh loaded-container
+identities are pinned separately. Same numerical/oracle/graph/operator scope
+at8K/32K/128K,900sfixture/2400swindow/CPU98C; no model work. Standing original-
+five-FD/GLM-off waivers apply without held/released-lock claims. Fresh live
+boot/KFD/registry/model/memory/thermal checks precede stage. Local CPU and
+ASan/UBSan tests pass. No admission or performance claim follows from freeze.
+
+
+## October 22 — R232 independently qualified and fully released
+
+Plan `2bca389c452b759212c3a9e213be3a10ef14953567f477973c161def041b8017`
+completes its synthetic fixture, frozen review and identical saved-array CPU
+replay exit0. All25artifact hashes verify, including the remotely retained
+full-array archive. Actual loaded-image identities and exact score/mask
+qualification pass. Strong `626b11edd7b490916ee624e61f9e0b618b34ee784caedbd91fd74d1280e70d26`;
+release `eb7169cb6ad57f8f644d3dd0958f46abd7ad198be6aeb01a4bb9ca1bd06ec0e8`
+at `2026-10-22T17:35:54.114739+00:00`. Two external owned PID/start/group scans,
+KFD, boot, model metadata and registry-tail receipt checks pass. Ports are
+outside this scope. Standing original-five-FD/GLM-off waivers entail no lock
+ownership/release claim. No owned job, waiter, reservation or future grant.
+No model inference/hash/change, remote build/install/tuning or foreign cleanup.
+
+All12timing pairs improve at8K and32K; all12regress at128K. Favorable points
+remain retained for selector/model qualification. No global default, model
+tokens/s or task-quality promotion follows. NormalR223 remains selected.

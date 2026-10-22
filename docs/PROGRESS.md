@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — Indexer pair qualified; fixture stream race fixed
+
+R232 preserves original F32 query/score arithmetic, F16 pooled-key bits,
+causality and the native stable-rank mark while reusing each key across two
+queries. Actual loaded native/candidate images,56complete-array pairs,
+8,253mask rows,320F32/FP64 witnesses,3changed-input/position graph replays,
+504timed array comparisons and independent CPU replay pass;25hashes and
+external closure verify. Six host tests including ASan/UBSan pass. Complete
+score+mark latency is0.509671→0.338568ms at8K(−33.571%),
+0.820819→0.718637ms at32K(−12.449%) and2.439304→2.566410ms
+at128K(+5.211%); all12pairs agree with each context's direction.
+
+The preceding R231failure is a fixture stream-ordering defect: all123,296score
+differences are native poison, with0computed-value differences. Same-stream
+initialization resolves it without changing device function bytes/resources
+or weakening checks. The failed arrays and closure remain retained.
+This is not a demonstrated normal-product defect. No original-model run,
+model throughput gain or default promotion is claimed. Keep favorable
+component contexts for shared C17 selector/model qualification and native
+128K/decode behavior; no unmeasured crossover threshold. All16families and
+2300PP/37ordinaryAR remain open; MTPpaused.
+[Result and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR.md).
+
 ## October 22 — HC-down smaller stage rejected; next indexer boundary audited
 
 R229 qualifies BK128/one buffer against selected BK256/one buffer at the same

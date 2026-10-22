@@ -1292,12 +1292,20 @@ open, MTP optimization stays paused, and the normal R223 product is unchanged.
 - [x] Retain all 12 negative timing pairs: 0.745701 → 0.911832 ms (+22.279%). Keep selected normal R223.
 - [x] Reconcile actual indexer score grids: 512 query rows in 3024 prefill calls, one query in 768 decode calls, not 131072/256 query rows from raw work-item counts.
 - [x] Confirm scorer types and existing reuse: F32 queries/scores, F16 pooled keys, one key reused over four heads. Q8 is a separate projection.
-- [ ] Implement one private P07 key-reuse instance across two adjacent queries, preserving each native F32 tree and causal boundary; native singleton decode stays separate.
-- [ ] Audit actual code objects/resources and prove pair/row/key ownership before GPU qualification.
-- [ ] Qualify full score arrays and stable top-k masks, odd/tail/budget/empty boundaries, changed-input graph replay, rejecting oracles and complete score+mark latency.
+- [x] Implement one private P07 key-reuse instance across two adjacent queries, preserving each native F32 tree and causal boundary; native singleton decode stays separate.
+- [x] Audit actual code objects/resources and prove pair/row/key ownership; R232 captures the actual loaded images and matches frozen hashes.
+- [x] Qualify full score arrays and stable top-k masks, odd/tail/budget/empty boundaries, changed-input graph replay, rejecting oracles and complete score+mark latency. R231 fixture stream race is fixed in R232 with identical device function bytes. Independent replay/25hashes/external closure pass.
 - [ ] Only after a qualified benefit, integrate the shared C17 plan/caller and qualify original-model PP2048/TG128 through128K plus decode guards.
 
 This is the next mechanism in existing P07, not an added roadmap family or
 performance claim. Remaining P01/P05/R02 and all16families stay open; MTPpaused.
 [HC stage result](validation/qwen-hc-down-stage128-2026-10-22.json).
 [Indexer source/trace preparation](validation/qwen-indexer-query-pair-preparation-2026-10-22.json).
+
+R232 closes the component qualification only: complete score+mark latency
+improves33.571%at8K and12.449%at32K(12/12favorable pairs each), but loses
+5.211%at128K(0/12). Preserve the positive contexts and the native long-context
+path. A shared C17 phase/position selector and actual-model PP2048/TG128
+qualification remain unchecked above; no unmeasured crossover, model gain,
+global default or family completion follows.
+[Full arrays/timing validation](validation/qwen-indexer-query-pair-2026-10-22.json).

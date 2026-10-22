@@ -12,6 +12,13 @@ caller and numerical module; no new precision conversion or user switch.
 
 The private [HC-down tile](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-BALANCED-TILE.md) and [stage-width](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-STAGE128.md) experiments pass exact GPU numerical checks but increase complete-operator latency by 9.576% and 22.279%. Both remain disabled; the selected normal product above is unchanged.
 
+The private [query-pair indexer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR.md)
+passes exact full score/mask and graph checks with independent saved-array
+replay. Complete score+mark latency improves33.571%at8K and12.449%at32K,
+but increases5.211%at128K. These are synthetic operator measurements, not
+model tokens/s. Favorable contexts are retained; a qualified shared selector
+and actual-model comparison remain pending. The normal product is unchanged.
+
 The [full128K HC view confirmation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-128K.md)
 passes512jobs,83hashes, independent replay and external closure. The complete
 HC target improves at all64depths (−9.761%aggregate GPU latency), with exact
