@@ -464,15 +464,29 @@ are unchanged.
       pass. Filesystem cache, encoded-row cache and KV cache remain distinct;
       no TG1 throughput or physical-device-bandwidth claim, and no family closes.
       [Complete evidence](validation/qwen-row-residency-2026-10-22.json).
+    - [x] R212 current buffered NORMAL/RANDOM through128K:512jobs,85hashes,
+      frozen/replayed review, native outputs and external closure pass. Actual
+      private-descriptor advice is witnessed once at startup; the full numerical
+      module and all other parent inputs stay exact. PP27positive/37negative,
+      AR8positive/56negative; retain the26 entirely favorable PP ranges and all
+      regressions. Global default stays NORMAL; no corpus-fitted threshold.
+      Eight CPU/sanitizer checks, six CTests,21scope and18runner controls pass.
+      All512jobs have one2048-token prefill call, so next-request corpus data
+      are not valid lookahead. Exact sparse-address and retention opportunity
+      audits remain separate from physical I/O/throughput claims. This closes
+      one mechanism, not R02 or the existing16families.
+      [Complete evidence](validation/qwen-row-random-buffered-2026-10-22.json).
     - [ ] Resolve the exposed dependency/initialization variance before model
       default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
       PLE-narrowing boundary. R208 measures C17 completion/read/cache counters
       and wait/upload intervals in existing R02/P05 scope. R209 points to the
       file-read service, not byte conversion or upload. R211 now observes missing
-      file pages behind almost every slow read. Separate storage/decompression/
-      page-lock/readahead work inside them; qualify current buffered NORMAL vs
-      RANDOM advice with matched PP2048/TG128 and actual consumer cost before
-      another capacity increase. Keep every depth and slow sample. Retain the
+      file pages behind almost every slow read. R212 verifies that buffered
+      RANDOM executes but does not remove slow service; both policies also
+      have fast128K observer gathers with the same logical payload. Separate
+      storage/decompression/page-lock/readahead work inside slow calls before
+      another retention or issue-width change. Preserve legitimate request
+      boundaries and preparation lead. Keep every depth and slow sample. Retain the
       same benchmark and arithmetic. Complete broader HC observer integration separately; no
       phase-wide/256K/concurrency/HTTP/task closure.
 

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [buffered NORMAL/RANDOM comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RANDOM-BUFFERED-128K.md)
+now completes all 512 original-model jobs, independent review/replay and 85
+verified artifacts. RANDOM is executed on the intended private descriptor but
+has mixed PP results (27 positive/37 negative depths) and mostly negative AR
+results (8 positive/56 negative). Favorable 32K/64K PP cells remain retained;
+the 128K PP regression is 32.493%. Production remains NORMAL. All numerical
+modules and native output IDs match. This closes one access-advice experiment,
+not the missing-page service problem or the 16 open proposal families.
+
 The [read-residency diagnostic through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RESIDENCY-128K.md)
 now links the exposed PLE prefill stalls to missing filesystem pages: 1,309,591
 of 1,309,593 reads lasting at least 1 ms observed a missing page immediately
@@ -12,7 +21,8 @@ This measures filesystem file-page residency, separately from encoded-row and
 transformer KV caches. Device, decompression, page-lock and readahead costs
 inside the slow reads still need separation. Production defaults are unchanged;
 instrumented TG1 rates are not performance evidence. The existing 16 proposal
-families remain open, with a concrete R02 buffered-access experiment next.
+families remain open; the R02 buffered-access comparison above does not remove
+the slow-read service or establish a physical bandwidth limit.
 
 A separate [HC up/mix publication component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MIX-PARALLEL.md)
 preserves exact outputs and reduces complete operator latency1.717%/1.470%

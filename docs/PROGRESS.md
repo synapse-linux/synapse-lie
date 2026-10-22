@@ -1,5 +1,45 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R212 buffered advice measured through 128K; default unchanged
+
+The same-source NORMAL/RANDOM comparison completes eight full corpus walks:
+128 declared warmup jobs, 256 measured ABBA jobs and 128 separate TG1 observer
+jobs. All 512 physical/native-output checks, frozen review, independent CPU
+replay and 85 artifact hashes pass. The shared bench/server reader is buffered;
+the startup-only witness verifies RANDOM success on the correct private file
+descriptor. The complete HIP module is identical in all six linked clients.
+
+PP improves at 27 depths and regresses at 37; 26 observed candidate ranges are
+entirely above control, four entirely below, 34 overlap. Retain 32K +51.994%
+and 64K +37.594%, alongside 8K -30.501%, 16K -23.119% and 128K -32.493%.
+AR has 8 positive/56 negative cells; no cell has both adjacent AR pairs positive.
+The 2K candidate AR sample 24.1325 remains with its 27.7219 companion; its cause
+is unresolved. No slow sample is excluded and no context selector is fitted.
+
+Separate observer walks show large-gather submit-to-ready totals 4.383/13.892 s
+for NORMAL/RANDOM and nearly identical encoded-row hits 0.347786/0.347640%.
+Their histories differ from the throughput arms, so these are not a causal
+subtraction of the measured PP delta. Both 128K observer gathers finish in
+about 4.35 ms of reader service, whereas R211 observed 1.57–1.60 s there.
+Context alone does not explain these waits. Filesystem expansion, decompression,
+page locks and physical service remain unresolved inside the slow calls.
+
+The exact address audit finds about 10.25 MB of useful rows spread across
+33,993 pages at 128K; geometric extent spans are not physical traffic. Only
+18.694% of rows have appeared in earlier prompt chunks. All 512 native jobs
+have exactly one new 2048-token prefill call: existing next-chunk lookahead has
+no second pending prompt chunk within these requests. The core correctly
+includes preparation/readiness in prefill time; no timer or benchmark changes.
+
+Eight standalone CPU/sanitizer checks and six focused CTests pass; 21 scope
+and 18 runner negative controls reject. Both early local build failures stay
+retained. Strong `e31a4dd5`, release `11513877`, two empty external owned scans,
+unchanged model metadata and registry tail verify. CPU/GPU remote peaks are
+89.75/89 C. Original-five-FD waiver is explicit; no held/released-FD claim or
+remaining owned GPU job. All 16 proposal families remain open; this experiment
+is complete and production remains NORMAL. [All depths, samples, analysis and
+closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RANDOM-BUFFERED-128K.md).
+
 ## October 22 — R211 identifies missing file pages behind the PLE readiness stalls
 
 Two identical original-Qwen-Q2 C1 diagnostic corpus walks cover all 64 depths

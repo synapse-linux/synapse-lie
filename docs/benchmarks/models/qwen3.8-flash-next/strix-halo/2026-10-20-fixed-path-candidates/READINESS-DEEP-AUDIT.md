@@ -16,6 +16,9 @@ The later [R211 residency diagnostic](ROW-RESIDENCY-128K.md) directly observes
 file-page state in 128 separate original-model jobs. It refines the next steps
 and cache table below; it does not replace these retained timings or turn the
 address simulation into a measurement.
+The subsequent [R212 buffered-advice comparison](ROW-RANDOM-BUFFERED-128K.md)
+now completes 512 jobs and 85 hash checks. Its mixed performance and separate
+observers narrow the next intervention without changing the numerical module.
 
 ![Measured read concurrency and separate address-model analysis](ROW-READINESS-DEEP-AUDIT.svg)
 
@@ -312,20 +315,24 @@ These are refinements of existing roadmap items, not new completed families:
    outputs, CPU replay and external retirement pass. Hit reuse improves, but
    PP37positive/27negative and AR18positive/46negative depth cells retain the
    candidate OFF. Keep positive cells; do not promote from the serial replay.
-2. **Use the completed R211 attribution to test the next R02 intervention.**
+2. **Use the completed R211/R212 evidence to isolate the remaining R02 cost.**
    [Direct residency observation](ROW-RESIDENCY-128K.md) now covers 128
    original-model jobs through 128K: 1,309,591 of 1,309,593 reads lasting at
    least 1 ms see a missing file page. At 128K, the actual consumer waits
    1.548–1.580 s. Physical device requests, asynchronous decompression, page
    locks and readahead within those slow reads remain distinct unknowns.
-   Test one current-parent buffered-access policy, preserving complete consumer
-   cost and matched PP2048/TG128. Do not change mount options, rewrite the
-   checkpoint, flush caches or alter clocks to make the diagnosis appear cleaner.
-3. **Price a replacement-policy intervention before another capacity increase.**
+   R212 executes the current-parent buffered NORMAL/RANDOM intervention with
+   complete consumer cost and matched PP2048/TG128. PP has 27 positive and37
+   negative depths, AR8positive/56negative; production remains NORMAL. Advice
+   alone does not remove the slow service. Do not change mount options, rewrite
+   the checkpoint, flush caches or alter clocks to make the diagnosis cleaner.
+3. **Price retention against first-read service before another cache change.**
    The head/reuse imbalance motivates a same-budget retention hypothesis,
    measured with real request order and decode interference. Compare complete
    submission and consumer time; count discarded reads and metadata. A different
-   hash constant alone is not that intervention.
+   hash constant alone is not that intervention. Across all64chunks,85.706%of
+   distinct gather requests have not appeared in earlier prompt chunks. At128K,
+   perfect prior-prompt retention still leaves26,044 first-in-prompt rows.
 4. **Continue dominant GPU work separately.** Dense projections, HC and routed
    preparation remain roughly 1.0 second of the retained short-context GPU sum.
    At long context, attention/indexer becomes similarly material. P01/P02/P05
@@ -342,7 +349,7 @@ Concrete next discriminators within the same open items are:
 
 | Existing item | Next action | Result that would justify proceeding |
 |---|---|---|
-| R02 / PLE | R211 now measures the missing-page/read-service association. Test current buffered NORMAL vs RANDOM advice, accounting for actual consumer wait; keep decompression, physical I/O and readahead attribution separate | A reduction in complete submit-to-consumer time and matched PP2048/TG128, with every depth and slow cell retained |
+| R02 / PLE | R211 identifies missing pages; R212 completes buffered advice with mixed results. Separate extent expansion/decompression, page-lock waits and actual block service before a new retention/issue-width intervention | A reduction in complete submit-to-consumer time and matched PP2048/TG128, with every depth and slow cell retained |
 | P05 / P01 | Price a remaining HC projection/writeback or dense SSM operand-delivery change; preserve original numerical order | Complete component cost falls, then the shared caller selects it and whole-model PP confirms it |
 | Native AR / P01 | Use current sustained replay to select one costly Q8/HC shape and inspect its actual operand/instruction delivery | A measured complete-kernel improvement without a new numerical narrowing or prefill regression |
 | P07 | Separate attention, indexer and compact-mask preparation at deep context; preserve masks, ties, tails and splits | Savings in the complete long-context operator and the corresponding corpus-walk cells |
@@ -361,6 +368,37 @@ small HC savings are overwhelmed by variable row service in the model timing.
 The next hypothesis must remove a measured complete-chain cost and preserve
 the independent prefill/decode selectors. A smaller instruction count, more
 kernel names or fewer synchronization calls is insufficient on its own.
+
+The R212 results expose why a depth-only policy would be premature. At2K the
+NORMAL PP samples are734.342/1638.192 and RANDOM1593.586/738.163tok/s: both
+policies have a fast and a slow sample. At32K and64K both RANDOM samples beat
+both controls, which is positive evidence worth retaining. But at128K RANDOM
+loses32.493% in the matched aggregate. Depths use different corpus chunks and
+share evolving file-page history; these observations do not establish a causal
+context threshold. Separate observer128K reads take about4.35ms under either
+policy, whereas R211 observed1.57–1.60seconds there. Logical gather size has
+not grown proportionally with context: about32,000 rows/10.25MB are requested
+at both2K and128K. Slow file-page service remains a different effect from the
+measured growth of attention/indexer computation.
+
+The exact address census strengthens this distinction. At128K those rows touch
+33,993 pages, about139.2MB of page address space. They also occupy31,458 geometric
+128KiB bins with only626 multi-row bins and at most3rows in any bin. A hypothetical
+full-bin expansion spans4.123GB, but this is not measured SSD traffic or actual
+decompression volume. Grouping requests by bins therefore has limited within-
+chunk reuse; it needs actual filesystem service evidence rather than an assumed
+hundreds-fold bandwidth gain. The complete arithmetic and all64depths are in
+the [R212 portable record](../../../../../development/validation/qwen-row-random-buffered-2026-10-22.json).
+
+Source and native-job evidence also limit the scheduler proposal. The shared
+core starts its PP work clock when preparation is submitted; pending binding
+overlaps preceding GPU work with the same read ticket. All512R212jobs have one
+2048-token prefill call, zero replayed prefix tokens and exactly2048new tokens.
+Existing next-chunk lookahead only accepts a second chunk already in the same
+prompt. The next corpus point is a later request and cannot be supplied early
+without changing the benchmark. A multi-chunk cold prompt or multiple ready
+sessions could offer more overlap, but needs its own complete latency/resource
+measurement. Moving the timer after readiness would only conceal the delay.
 
 The [canonical proposal inventory](../../../../../development/Q2-HOT-KERNEL-DONOR-OPTIONS-2026-10-20.md#proposal-reconciliation-including-unimplemented-mechanisms--october21)
 still has **16 open families**: seven GPU proposals, four reactive proposals,

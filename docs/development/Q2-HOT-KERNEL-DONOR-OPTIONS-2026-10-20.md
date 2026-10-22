@@ -1082,3 +1082,22 @@ consumer accounting and matched PP2048/TG128. Historical DIRECT/synthetic
 negatives cannot replace that comparison. No family closes; all 16 open rows,
 independent Q8/HC/attention priorities and composition/task gates remain.
 [R211 report, all depths and receipts](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RESIDENCY-128K.md).
+
+R212 completes that buffered NORMAL/RANDOM intervention, with actual startup
+advice/descriptor verification and identical full numerical modules. All512jobs,
+85hashes, frozen/replayed review and external closure pass. PP27positive/
+37negative and AR8positive/56negative cells retain NORMAL as default. The26
+entirely favorable PP ranges are retained, including32K+51.994% and64K+37.594%;
+128K regresses32.493%. No threshold is fitted to this single corpus/history.
+Separate observers have almost identical row-cache hits but very different
+readiness histories. They do not causally explain another pass's timings.
+
+The source/frontier audit confirms all512jobs add one2048-token chunk. Existing
+core lookahead cannot prepare a later request before it is submitted. Useful
+PLE payload stays about10.25MB at both2K and128K; at128K it touches33,993pages
+and31,458geometric128KiB bins. Those spans are not measured device bytes.
+Only18.694%of128K rows appeared in earlier prompt chunks, so unlimited prior
+retention would not remove most first reads. Next R02 work must discriminate
+actual missing-page service before another retention/issue-width intervention.
+Keep independent numerical Q8/HC and deep attention priorities. All16families
+remain open; this one experiment is closed. [R212 full analysis and results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RANDOM-BUFFERED-128K.md).

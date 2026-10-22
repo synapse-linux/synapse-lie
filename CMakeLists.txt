@@ -643,6 +643,23 @@ if(BUILD_TESTING)
         $<TARGET_FILE:test-row-residency-probe> ${residency_case})
     set_tests_properties(core-row-residency-${residency_case} PROPERTIES TIMEOUT 30)
   endforeach()
+  foreach(row_advice_policy 0 1)
+    add_executable(test-row-advice-${row_advice_policy}
+      tools/qualification/test-row-advice-probe.c
+      tools/qualification/row-advice-probe.c src/row_reader.c)
+    target_include_directories(test-row-advice-${row_advice_policy} PRIVATE include)
+    target_compile_definitions(test-row-advice-${row_advice_policy} PRIVATE
+      LIE_ROW_RANDOM_ACCESS=${row_advice_policy})
+    target_compile_options(test-row-advice-${row_advice_policy} PRIVATE -UNDEBUG)
+    target_link_libraries(test-row-advice-${row_advice_policy} PRIVATE lie_weight_decode Threads::Threads)
+    target_link_options(test-row-advice-${row_advice_policy} PRIVATE
+      -Wl,--wrap=lie_row_reader_create,--wrap=posix_fadvise)
+    add_test(NAME core-row-advice-${row_advice_policy}
+      COMMAND ${Python3_EXECUTABLE} -B
+        ${CMAKE_CURRENT_SOURCE_DIR}/tools/qualification/test_row_advice.py
+        $<TARGET_FILE:test-row-advice-${row_advice_policy}> ${row_advice_policy})
+    set_tests_properties(core-row-advice-${row_advice_policy} PROPERTIES TIMEOUT 30)
+  endforeach()
   add_executable(test-row-retirement tests/test_row_retirement.c)
   target_link_libraries(test-row-retirement PRIVATE lie_row_reader)
   target_compile_options(test-row-retirement PRIVATE -UNDEBUG)

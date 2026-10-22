@@ -9923,3 +9923,60 @@ metadata and the exact release tail match. Remote CPU peak 80 C, GPU peak 82 C.
 Standing original-five-FD waiver remains explicit: no held/released-FD claim.
 No remaining owned GPU job, waiter, reservation or future grant. The completed
 residency diagnostic does not authorize a subsequent window or change defaults.
+
+## 2026-10-22 — R212 current buffered NORMAL/RANDOM comparison through 128K
+
+Frozen `lie-q2-row-random-buffered-128k-20261022-r212`, plan SHA256
+`e29b21c0e69fbdac031587fe465c0d764515b67ee103a0753bbf08b8088a223d`.
+Fresh read-only checks verify the R211 strong/release above, unchanged boot,
+original model metadata, release tail and empty KFD. Same-source control and
+candidate change only `LIE_ROW_RANDOM_ACCESS=0/1` on the privately reopened C17
+reader descriptor. Full HIP module and all other production link inputs match.
+Existing cache-first and HC-mix-parallel diagnostics remain OFF in both arms.
+An identical link-only creation witness checks the selected advice and actual
+file identity once per process; it adds no per-read measurement to throughput
+clients. Unsupported advice remains a functional fallback, but cannot qualify
+this comparison as an executed RANDOM intervention.
+
+Four masked build-info checks precede eight sequential original-Qwen-Q2 walks:
+two declared full-process warmups, four measured ABBA walks, then two separate
+TG1 readiness observers. All 64 depths 2K..128K use identical physical inputs,
+PP2048/chunk2048, C1 AR/noMTP, ctx262273/YARN2, RAM0/liveOFF/SSD0 and the
+unchanged canonical exact-prefix snapshot contract. Measured walks use TG128;
+observer rates are not throughput evidence. Every native output ID is checked.
+The total frozen workload is 512 jobs, including 256 measured jobs. No page
+eviction, model rewrite, filesystem/clock tuning or benchmark adaptation.
+
+Eight normal/sanitizer CPU suites/creation fixtures pass, including descriptor
+isolation, unsupported advice, exact bytes, errors, cancellation and retirement.
+The initial observer signedness warning and compiler-command assertion are
+retained; both stopped locally before any stage or GPU work. Actual provider
+compilation inherits default RANDOM=0 from the source. Corrected explicit
+control/candidate definitions, unchanged module proof, command/checker and
+frozen stage/negative controls pass. The optional policy stays unpromoted.
+
+Each normal command is bounded at 1200 s, each observer at 900 s, whole window
+7200 s, CPU 98 C. Standing original-five-FD/GLM-off waivers apply without a
+held/released-FD claim. Fresh live boot/registry/KFD/model/memory/thermal gates,
+owned bounded groups, collection/hash, independent review, two retirement
+scans, strong closure, release and external verification remain required.
+No remote build/install/model hash/conversion/foreign cleanup or future grant.
+Preparation is not admission; START/FINE follow actual events.
+
+R212 START: admitted at `2026-10-22T00:27:29.832120+00:00`, supervisor
+PID/start `9917/3001356`, under that exact plan and the recorded original-five-FD
+waiver. Four GPU-masked build-info checks passed. The one-time original-model
+creation witness confirms a buffered 32-worker control with no RANDOM call on
+the pinned device/inode. The bounded keeper owns the eight walks and subsequent
+review/retirement/release; this START is not a completion or a future grant.
+
+R212 FINE: released at `2026-10-22T01:19:09.263396+00:00`. All eight model
+commands, 512 jobs, frozen review and exact independent CPU replay pass;
+85 collected/pinned artifact hashes verify. Strong closure SHA256
+`e31a4dd53f22353d4b4cab418b872cdd2608fec1b9cb2f5213787dcdfd4b737b`, release
+SHA256 `11513877767bae4f35ad7fa4d16b24bc760302e34cead7ffff081c71a7b6f8d3`.
+Two external scans find owned PID/start/groups and KFD empty; model metadata
+and exact registry release tail match. CPU/GPU peaks89.75/89C. No owned job,
+waiter, reservation or future grant remains. The original-five-FD waiver is
+explicit: no claim that waived locks were held or released. The result is
+mixed, retained without exclusion, and NORMAL remains the production default.

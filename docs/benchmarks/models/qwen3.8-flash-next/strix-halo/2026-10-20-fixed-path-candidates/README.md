@@ -1,5 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Buffered NORMAL/RANDOM through 128K](ROW-RANDOM-BUFFERED-128K.md): all 512 jobs,
+85 hashes and independent review/replay pass. PP has 27 positive/37 negative
+depths, AR 8 positive/56 negative. Favorable PP cells are retained, but RANDOM
+does not remove the slow-read dependency and remains unselected. Same numerical
+module, exact native IDs, all raw samples and separate observers preserved.
+[Integrated deep analysis and remaining priorities](READINESS-DEEP-AUDIT.md).
+
 [HC-down/SiLU/narrow component](HC-DOWN-CHAIN.md) passes exactF32/half gates
 after a retained compiler-rounding correction. Complete operator latency
 improves1.861%,11/12pairs. Subsequent [shared-core product qualification](HC-DOWN-PRODUCT.md)
