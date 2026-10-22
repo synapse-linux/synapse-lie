@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October22 — Indexer full-depth evidence closed; model admission remains open
+
+R236 retains exit1 at its frozen98C bound: CPU98.125C stops the candidate
+profile after49points. Both warmups, all four PP2048/TG128 ABBA walks and the
+control profile exit0;79hashes and independent external closure pass. The
+original whole-scope review did not run and remains unpassed. A separate
+completed-walk projection keeps every frozen command/input/output/cache/warmup
+check,384complete unprofiled jobs and all256measured samples without exclusion.
+
+R238 completes exactly two fresh full128K/TG1profiles under the owner's100C
+limit, repeating no throughput measurement. New128jobs, strict review,
+43hashes, identical local replay and external retirement/release pass. Actual
+loaded native/pair ELF images are101728/91360bytes and match frozen bytes.
+All624paired launches occur only at8K..32K; normalized other prefill/decode
+counts match at every depth. Score+mark is faster13/13selected depths:
+-35.044..-14.043%, summed-21.563%. All64named kernel-delta ledgers close.
+
+Whole-model timing remains unsuitable for promotion: selected PP means are
+2positive/11negative and ordinaryAR0positive/13negative, including a-5.789%
+guard cell. Large PP changes also occur in unselected2K/4Kpaths(+48/+65%).
+The separate2Kprofile has18.501vs1064.191msbetween kernel intervals, but only
+6.716msdifference in kernel sums. These gaps can include untraced copies and
+host/data waits; no syscall cause or subtraction from unprofiled throughput is
+claimed. Keep the positive kernel, the complete negative guards and normalR223.
+Next resolve delivery/readiness variability and a matched model/AR admission,
+without changing the benchmark contract. No family/2300PP/37AR goal is closed.
+[All64cells, samples, graph, original failure and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR-MODEL128K.md).
+
 ## October 22 — Indexer model comparison active; carry axis prepared locally
 
 R236 runs the frozen original-model C1 PP2048/TG128 comparison through128K,

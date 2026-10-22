@@ -1297,7 +1297,8 @@ open, MTP optimization stays paused, and the normal R223 product is unchanged.
 - [x] Qualify full score arrays and stable top-k masks, odd/tail/budget/empty boundaries, changed-input graph replay, rejecting oracles and complete score+mark latency. R231 fixture stream race is fixed in R232 with identical device function bytes. Independent replay/25hashes/external closure pass.
 - [x] R233 integrates one owned HIP/C17 implementation shared by component fixture, diagnostic bench and diagnostic server; all1237native device occurrences remain intact. Nine CPU/source/sanitizer checks pass.
 - [x] R234 requalifies the exact model object with full arrays, independent replay,25hashes and external closure. Benefits remain at8K/32K;128K stays negative.
-- [ ] Qualify the shared phase/position hypothesis on original-model PP2048/TG128 through128K, with actual new/native selection, unchanged decode and loaded-image evidence.
+- [x] Collect original-model PP2048/TG128 through128K and qualify actual new/native launches, exact output witnesses, unchanged decode counts and loaded images. R236 retains its thermal failure; separately closed R238 completes attribution without repeating throughput. End-to-end performance admission is not implied.
+- [ ] Resolve current delivery/readiness variability and the retained ordinary-AR timing losses with a matched model comparison; native dispatch counts do not establish unchanged throughput.
 - [ ] Promote only the accepted model envelope into normal delivery and verify it against the selected R223 product; retain the original path elsewhere.
 
 This is the next mechanism in existing P07, not an added roadmap family or
@@ -1337,3 +1338,18 @@ observations only. The original singleton scorer is not this control. Exact
 linked-body binding and masked fixture preflight pass; full numerical and
 timing qualification remain unrun. No model default or family is closed.
 [Private static preparation](validation/qwen-indexer-float-carry-static-2026-10-22.json).
+
+R236/R238 now close the model numerical/launch evidence in that checklist.
+R236 all six unprofiled walks pass their complete validation, but its candidate
+profile stops at98.125Cagainst frozen98C; actual exit1and79verified artifacts
+remain. R238's two new profiles use the standing100Cowner bound and pass128jobs,
+43hashes, identical CPU replay, exact loaded images and external release.
+No throughput is repeated or discarded. All624selected launches and64count/
+delta ledgers verify; complete score+mark is faster13/13selected contexts,
+-35.044..-14.043%,summed-21.563%. NormalR223 is not replaced: selected PP
+2positive/11negative and AR0positive/13negative cells remain, with large
+unselected-path changes and inter-kernel intervals not explained by scorer
+compute. Readiness/copy/host attribution and a controlled model/AR delivery
+gate remain open. This closes no family or objective and does not make the
+unmeasured R237carry a promoted variant.
+[All samples, profile ledgers and scope statuses](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR-MODEL128K.md).

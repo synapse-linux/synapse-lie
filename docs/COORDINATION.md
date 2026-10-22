@@ -10480,3 +10480,52 @@ following GPU window is frozen or admitted. R237 is local GPU-masked compiler
 and fixture preparation only, with no .157 stage or inference. FINE follows
 the current scope's frozen review, owned retirement, strong closure, release
 and independent external verification; no future grant is implied.
+
+## October22 — R236 thermal stop closed; R238 attribution-only completion
+
+R236 keeps its actual exit1 and frozen98C failure: CPU98.125C stops the
+candidate profile after49of64points. Both warmups, all four PP2048/TG128
+ABBA walks and the complete control profile exit0. The original whole-window
+review did not run and is not represented as passed. All79artifact hashes
+verify; independent external two owned-group/PID scans, KFD, boot, model
+metadata and registry receipt checks pass. Strong closure SHA256
+`9c8f62b4a929c30f672f5303cc1c2f50bad50b09f647b5bf116ff8fba71542d6`;
+release SHA256
+`5aa98995ebe5f98cd04d57ba95f5bca59c774154ec783d3ec353add0ffacace4`.
+No owned GPU workload, waiter, reservation or future grant remains.
+
+R238 `lie-q2-indexer-pair-profile128k-20261022-r238` is freshly frozen,
+plan SHA256 `f005be7b8073e78a3b5f3702126f336c914c5b3581495697bdeb62a2f3a3df65`.
+Exactly two new full128K/TG1 diagnostic profiles use the same saved binary,
+physical IDs, PP2048/chunk2048,C1AR,ctx262273/YARN2,RAM0/liveOFF/SSD0 and
+exact prefix snapshots. All256measured R236 jobs and128warmup jobs remain
+unchanged and separately hash-bound; no unprofiled benchmark is repeated.
+The six-walk projection retains every frozen input/output/cache/warmup check
+and explicitly leaves R236 failed and unqualified. New profiles must satisfy
+the identical strict64point launch/count/module and kernel-delta checks.
+
+The standing user limit is100C; this new scope uses100C without altering the
+older98C failure. Each command<=1200s,whole<=3000s. Fourteen actual-runner/
+stage controls, both masked preflights, eight unchanged trace controls and
+four completion-gate controls pass on CPU. Original-FD/GLM-off waivers remain;
+no held/released-lock claim. Fresh boot/registry/KFD/modelstat/memory/loader
+gates precede stage; owned retirement, collection/hash, independent review,
+strong closure, release and external verification follow. No model hash/change,
+remote build/install/tuning, cache eviction, foreign cleanup or future grant.
+Freeze and CPU checks are not GPU admission or a product-default promotion.
+
+R238 is admitted `2026-10-22T19:34:03.223220+00:00`, supervisor
+PID/start24372/9881056. Both masked preflights, the two new profiles, strict
+remote review and launcher exit0. All43new artifact hashes and identical local
+CPU replay verify, retaining R236's failed status and all79prior hashes.
+Strong closure SHA256
+`878390ea658e05545a32857d354779ee78d44c755c42007ce17eaa20d877560c`;
+release SHA256
+`5e4bc86bba83aae6f8db6afa8bb1e66696e7a68241f8f71b87b1cdf9b7f5d788`.
+Two independent external scans find owned PID/start/groups absent and KFD
+empty; boot/model metadata and exact plan/strong/release/registry receipts
+match. Ports are outside scope. Observed CPU/GPU peaks97.750/85.000C stay
+below the new100Cguard. No owned job, waiter, reservation or future grant
+remains. Original-five-FD/GLM-off waivers entail no lock ownership claim.
+NormalR223 remains selected; kernel timing is positive but model/AR admission
+is unresolved. No following GPU window is frozen or admitted.
