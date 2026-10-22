@@ -11,11 +11,15 @@ back on its already mutated residual. The adjacent consumer requires the exact
 binding and existing half-stage identity, including shared half-arena reuse.
 The qualified functions retain the original F16 down input and native F32/F16/Q8
 outputs while omitting one F32 materialization. R221 qualifies the diagnostic
-actual-model path through8K. Normal automatic caller delivery is prepared with
-the identical numerical module; full128K review and normal-launch admission
-remain pending. The internal C17 enablement policy accepts the build's qualified
+actual-model path through8K; R222 confirms it through128K with all output IDs
+and actual dispatches verified. Normal automatic caller delivery is prepared
+with the identical numerical module; normal-launch admission remains pending.
+The internal C17 enablement policy accepts the build's qualified
 device/profile predicate. A diagnostic may disable it, never enable an
 unqualified target. Normal builds do not read that environment override.
+MTP stage tracing keeps the original normalized F32 materialization. Ordinary
+activation observation reads the unchanged projected block/residual; profiler
+tracing itself does not disable the qualified view.
 
 ## Cache identity and queued cancellation — October 20, 2026
 

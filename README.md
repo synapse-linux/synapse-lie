@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+The [full128K HC view confirmation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-128K.md)
+passes512jobs,83hashes, independent replay and external closure. The complete
+HC target improves at all64depths (−9.761%aggregate GPU latency), with exact
+native output IDs. All51positive/13negative PP cells and48positive/16negative
+AR cells remain in the tables. Strong process/page-history variation means the
+large PP means are not the isolated kernel gain. Normal automatic delivery is
+prepared and still needs its final actual-model launch/guard qualification.
+
 The [original-model HC view comparison through 8K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-MODEL8K.md)
 passes 26 jobs, 83 hashes, independent replay and external retirement. All eight
 PP pairs improve: at 2K, 1634.830 becomes 1657.481 t/s (+1.386%); at 8K,

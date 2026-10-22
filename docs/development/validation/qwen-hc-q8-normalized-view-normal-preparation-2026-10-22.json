@@ -82,5 +82,50 @@
   ],
   "GPU_used_in_this_preparation": false,
   "MTP_optimization_paused": true,
-  "goal_complete": false
+  "goal_complete": false,
+  "static_host_frame_audit": {
+    "passed": true,
+    "audit_sha256": "3221af20bac4039ec577dee462167a23a49ee738914c8084566a2bd247514164",
+    "normal_minus_retained_reference_initial_rsp_bytes": {
+      "ForwardBody": 256,
+      "HcMixPrepared": 528,
+      "CombinePrepared": 80
+    },
+    "diagnostic_and_normal_initial_rsp_reservations_equal": true,
+    "performance_claim": false,
+    "scope": "Static x86 explicit initial stack reservation, excluding pushed registers and callees. Cold split symbols are retained separately and never overwrite main-body records. This is not measured CPU cost, total stack demand, runtime instruction count or an AR-regression cause.",
+    "guard": "R222 includes this common host change against the unchanged R201 executable; normal R224 proof remains required."
+  },
+  "source_consumer_audit": {
+    "passed": true,
+    "composed_executor_sha256": "4e6706e2aad6f2af18a33f689f0ebd4fd49666f5b81b9eba4913a01edc80f8b2",
+    "source_scope": "R223 shared actual bench/server executor",
+    "readers": [
+      {
+        "reader": "down projection",
+        "values": "retained original normalized F16 arena",
+        "guard": "existing half-stage identity; native Dense fallback also uses PrepareHalfInput and the matching cache"
+      },
+      {
+        "reader": "up/mix",
+        "values": "original normalized F32 multiply tree reconstructed on the GPU",
+        "guard": "one-use 16span binding and original F32 rounding boundaries"
+      },
+      {
+        "reader": "TraceMtpStage normalized F32 diagnostic",
+        "values": "materialized original normalized F32",
+        "guard": "any valid MTP stage trace position excludes the view; disabled trace returns before allocation or GPU read"
+      },
+      {
+        "reader": "LieObserveActivation",
+        "values": "original projected block or residual; not normalized s_.xn",
+        "guard": "unchanged observation sites and numerically identical published values"
+      }
+    ],
+    "rocprof_trace_does_not_disable_view": true,
+    "MTP_stage_trace_materialized_fallback": true,
+    "GPU_used": false,
+    "numerical_claim": "Source/caller completeness only; R218/R219 full-array gates and R221 actual launches are separate evidence."
+  },
+  "source_consumer_audit_sha256": "ec99460316832248bd585a9d303e44d0ac8652e5cc38572f1eb7ed5d04e40667"
 }

@@ -1194,10 +1194,20 @@ broader proposal families:
   output IDs,48actual new triplets and a closed profile-delta ledger.
 - [x] R223 normal automatic caller built locally; no private environment lookup,
   identical entire numerical module, normal/sanitized and source gates passed.
-- [ ] R222 full128K original R201 versus R220 comparison, all512jobs, complete
-  saved-data review,64depth launch attribution and verified release — active.
+- [x] R222 full128K original R201 versus R220 comparison:512jobs,83hashes,
+  identical replay/release; complete target faster64/64depths. All51positive/
+  13negative PP and48positive/16negative AR cells remain retained.
 - [ ] Fresh normal-build model launch/guard qualification and automatic delivery
   decision. R224 is local preparation only, not a frozen/admitted window.
 - [ ] Remaining P05 projection/writeback and shared plan observability work.
   R02 service-aware readers, dominant P01 dense paths and P07 long attention
   remain separate existing priorities; no family is closed by this slice.
+
+R222 closes the full128K comparison above. The complete HC target reduces
+10.844884to9.786310s across64separate TG1depths(-9.761%), and all64per-depth
+kernel-delta ledgers close. Large unprofiled PP means are confounded by process/
+page history: the2Kcontrol itself ranges796.366to1633.784t/s. This is not a
+24–34%kernel gain or a context threshold. Small AR losses, including-0.0374%
+at8K, are kept for the normal R224 guard. Normal automatic delivery, broader
+P05 observability/writeback, R02service policy and all16families remain open.
+[Full128K result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-128K.md).

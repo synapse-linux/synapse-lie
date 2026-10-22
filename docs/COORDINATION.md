@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## October 22 — R222 independently replayed, strongly closed and released
+
+Plan `a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137`
+completes all512 original-Qwen-Q2 jobs, both masked preflights, frozen review
+and identical independent CPU replay with83verified artifact hashes.
+Strong closure SHA256
+`0784a5c981fd9bbf455870d178d133046b487661302798a365b6c67af48c1b6d`;
+release SHA256
+`b7c1519d56dd6720a7eec9495adafeff1ba111e0e2fba2f9387c363b39e004f6`
+at `2026-10-22T13:15:21.327628+00:00`. Two external scans find all owned
+PID/start/groups absent and KFD/ports free; boot, model metadata and exact
+plan/strong/release/registry identities match. The original-five-FD waiver
+entails no held/released-lock claim. No owned job, waiter, reservation or
+future grant remains. A following normal-delivery window needs a new frozen
+scope and fresh live admission; R224 remains local preparation only.
+
+The complete HC target improves at all64depths, summed−9.761%; complete PP
+kernels−1.380%. Unprofiled PP51positive/13negative and AR48positive/16negative
+cells are all retained. Large combined PP means are confounded by process/page
+history and do not establish a24–34%kernel gain. No normal default promotion
+or task-quality result follows from this comparison alone.
+[Full retained result](development/validation/qwen-hc-q8-normalized-view128k-2026-10-22.json).
+
 ## October 22 — R222 full-128K HC view comparison frozen
 
 Frozen `lie-q2-hc-q8-norm-model-20261022-r222`, plan SHA256

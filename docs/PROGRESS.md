@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R222 full128K passes; complete HC target improves at every depth
+
+All512 original-model jobs, frozen review, identical local replay and83hashes
+pass. Two independent post-release scans verify owned PID/start/groups, KFD,
+ports, boot, exact plan/strong/release/registry identity and unchanged model.
+Strong `0784a5c9` / release `b7c1519d` at13:15:21Z; no owned GPU work remains.
+Standing five-FD waiver is explicit, without any lock-ownership/release claim.
+
+Across the64separate TG1 depths, the complete producer/down/mixer target is
+faster in64/64cells, with8.100..11.500%less latency. Summed target time is
+10.844884 to9.786310s (−9.761%); total PP kernels94.423989 to93.120825s
+(−1.380%). All64per-context named kernel-delta ledgers and the total close.
+Actual3072new producer/down/mixer triplets are verified, none in decode;
+other normalized prefill/decode dispatch counts match and all native output
+IDs remain identical. This is exact F32 rematerialization, not narrowing.
+
+Unprofiled PP means improve51/64cells and regress13; AR improves48and regresses16.
+The2Kcontrol samples1633.784/796.366and candidate1654.508/1110.725show why
+the24.128%combined mean must not be sold as the HC effect. File-page history
+remains uncontrolled; this run has no causal syscall attribution. AR6K retains
+a27.2162slow candidate sample, and8Khas a small-0.0374%mean loss. The normal
+delivery gate must include those guards; unchanged GPU bodies alone do not
+prove unchanged host cost. No sample or negative cell is discarded.
+
+R223 normal automatic caller preparation remains qualified locally; fresh
+normal R224 launch/review is next. No context threshold is fitted to this
+corpus and no normal product promotion is claimed yet. Other P05, R02,
+P01/P07and all16proposal families remain open; MTP optimization stays paused.
+[All64rates, raw pairs, figure and complete attribution](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-Q8-NORMALIZED-VIEW-128K.md).
+
 ## October 22 — full128K comparison active; normal shared caller prepared
 
 R222 is admitted at 12:26:00Z under plan `a022435a`. It compares the retained
@@ -16,6 +46,14 @@ The normal bench and server share exactly the entire R220 numerical module;
 every numerical archive member is unchanged. Only the common host executor
 is rebuilt. Eight normal/ASan/UBSan checks and four strict source signatures
 pass, with local build CPU peak84.875C and host-check peak88.125C.
+
+The static x86 audit also preserves a real host difference: initial stack
+reservations grow256bytes in `ForwardBody`,528in `HcMixPrepared`,80in
+`CombinePrepared`, equally in the diagnostic and normal build. These are not
+measured CPU latency or total stack demand. An initial ambiguous lambda match
+is refused and retained. R222's unchanged original reference and actual AR
+guards must cover this common footprint; unchanged GPU bodies alone cannot
+prove host-path nonregression.
 
 This is prepared delivery, not a normal-build model launch or promotion. R222
 must first close and be reviewed; the final normal-mode launch confirmation
