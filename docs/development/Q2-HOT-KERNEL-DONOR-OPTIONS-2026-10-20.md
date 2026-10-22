@@ -1321,3 +1321,19 @@ native; the interval remains an actual-model hypothesis. A separately frozen
 consumer after the C++ signature change, native functions and both component
 timing histories remain retained.
 [Shared-owner component](validation/qwen-indexer-query-pair-shared-2026-10-22.json).
+
+R236 is the active same-binary original-model comparison for that unchecked
+gate: two full128K warmups, four PP2048/TG128 ABBA walks and two separate TG1
+profiles. It does not promote the8K..32K hypothesis before complete review,
+actual module/launch evidence and independent closure. R235 was withdrawn
+before admission after its local stage-inventory check failed.
+
+R237 prepares a distinct register-representation axis locally: original F16
+keys become exact F32 register values once, while uniform query delivery,
+F32 arithmetic/tree and native mark remain unchanged. Against the qualified
+paired-query control, VGPR180to164,0LDS/private/spills, identical16wide key
+loads/64uniform query loads and768fused+256initial-product terms are static
+observations only. The original singleton scorer is not this control. Exact
+linked-body binding and masked fixture preflight pass; full numerical and
+timing qualification remain unrun. No model default or family is closed.
+[Private static preparation](validation/qwen-indexer-float-carry-static-2026-10-22.json).

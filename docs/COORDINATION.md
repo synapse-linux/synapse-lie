@@ -10442,3 +10442,41 @@ reservation or future grant remains; no model inference or modification.
 
 The exact owned object now has component qualification; the private shared
 C17 selector/model comparison is a later scope. NormalR223 remains selected.
+
+
+## October 22 — R236 original-model indexer comparison frozen
+
+R235 remains withdrawn before SSH/stage/admission after the local actual-stage
+fixture rejected an obsolete file inventory. Frozen bytes and failure remain
+retained. No model job or registry event arose from it.
+
+R236 `lie-q2-indexer-pair-model128k-20261022-r236`, plan SHA256
+`1092b5ea3a81623f76910e8c4185d872a95a7bd04cf52ef58c533413d1a32857`,
+binds verified R234 strong/release. Same saved diagnostic binary OFF/ON,
+original physical IDs, PP2048/chunk2048/TG128 ordinaryC1 AR through128K,
+ctx262273/YARN2,RAM0/liveOFF/SSD0 and unchanged exact snapshots. Two full
+process warmups precede four measured ABBA walks and two separate TG1traces;
+512original-model jobs total. Native kernels remain selected outside the
+8K..32K prefill hypothesis and in decode/MTP/batch/vision/steering. No task-
+quality or normal-default claim. Actual image capture follows the candidate
+profile's unchanged client main, outside benchmark timing intervals.
+
+The actual seven-file stage inventory, both masked executable preflights and
+13malformed plan/stage controls pass locally. The reviewer passes the retained
+64point native profile and rejects8deliberately wrong CPU trace records; those
+CPU mutations are not launch evidence. Each command<=1200s,whole<=9000s,
+CPU<=98C. Standing original-five-FD/GLM-off waivers apply, leases=[], without
+held/released-lock claims. Fresh boot/KFD/registry/modelstat/profiler/loader/
+memory checks precede stage. Owned-group monitoring, collection/hash, CPU
+review, strong closure, release and external checks remain mandatory. No
+remote build, model hash/change/conversion, install, tuning, service change,
+cache eviction, foreign cleanup or future grant. Freeze is not admission.
+
+R236 is admitted at `2026-10-22T18:27:47.381981+00:00`, supervisor
+PID/start23365/9483599, with both masked preflights exit0 and the standing
+owner-waived-five-FD policy. Both complete warmups and the first measured
+control/candidate pair exit0; the same bounded runner remains active. No
+following GPU window is frozen or admitted. R237 is local GPU-masked compiler
+and fixture preparation only, with no .157 stage or inference. FINE follows
+the current scope's frozen review, owned retirement, strong closure, release
+and independent external verification; no future grant is implied.

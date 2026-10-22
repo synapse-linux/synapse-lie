@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — Indexer model comparison active; carry axis prepared locally
+
+R236 runs the frozen original-model C1 PP2048/TG128 comparison through128K,
+with two complete process warmups, four ABBA measurements and two separate
+TG1 profiles. The same diagnostic binary differs only by the paired-query
+selector at8K..32K; native decode and other contexts remain unchanged. Both
+warmups and the first control/candidate pair exit0. Collection, independent
+saved-data replay, actual loaded-image/launch proof, complete kernel-delta
+closure and final delivery admission remain pending. NormalR223 stays selected.
+
+R237 is a separate local compiler study, not another GPU window. Converting
+the original F16 keys exactly once into F32 register carry reduces declared
+VGPR180to164 against the qualified paired-query control, with0LDS/private/spills.
+Both retain16wide key loads,64uniform query loads,768F32 fused terms and256
+initial products, counting both dual-issue slots. The rebuilt control's body
+and resources match R234 exactly; the existing full-array oracle links the
+new object exactly and its GPU-masked build-info passes. No new GPU numerical,
+timing, occupancy, model-quality or default-selection claim follows. Local
+CPU compilation peaks93.625C. No following GPU window is frozen or admitted.
+[Static scope and remaining gate](development/validation/qwen-indexer-float-carry-static-2026-10-22.json).
+
 ## October 22 — Indexer shared owner built and component-qualified
 
 R233 moves the private scorer/binding into the owned HIP/C17 family; fixtures

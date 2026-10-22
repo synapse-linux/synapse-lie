@@ -1,0 +1,84 @@
+{
+  "schema": "synapse-lie.indexer-float-carry-static.v1",
+  "SPDX-License-Identifier": "MIT",
+  "date": "2026-10-22",
+  "status": "private-local-build-only",
+  "source_commit": "e9555b69e",
+  "derived_from": "kernels/hip/qwen_flash/indexer_query_pair.hip",
+  "source_pin": "gufo-org/gufo@f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license_notice_preserved": true,
+  "axis": "Exact F16-to-F32 key conversion once into F32 register carry under unchanged uniform-query/restrict/unrolled scorer",
+  "original_stored_keys": "F16",
+  "query_and_score": "F32",
+  "control": "R234 qualified paired-query implementation; not the original singleton scorer",
+  "qualified_control_body_and_resources_identical": true,
+  "resources": {
+    "qualified": {
+      ".group_segment_fixed_size": 0,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 80,
+      ".sgpr_spill_count": 0,
+      ".vgpr_count": 180,
+      ".vgpr_spill_count": 0
+    },
+    "control": {
+      ".group_segment_fixed_size": 0,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 80,
+      ".sgpr_spill_count": 0,
+      ".vgpr_count": 180,
+      ".vgpr_spill_count": 0
+    },
+    "float-carry": {
+      ".group_segment_fixed_size": 0,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 80,
+      ".sgpr_spill_count": 0,
+      ".vgpr_count": 164,
+      ".vgpr_spill_count": 0
+    }
+  },
+  "validated_static_instruction_budget": {
+    "qualified": {
+      "F32_fused_terms": 768,
+      "F32_initial_zero_products": 256,
+      "global_load_b128": 16,
+      "uniform_query_s_load_b512": 64,
+      "counts_include_both_dual_slots": true
+    },
+    "control": {
+      "F32_fused_terms": 768,
+      "F32_initial_zero_products": 256,
+      "global_load_b128": 16,
+      "uniform_query_s_load_b512": 64,
+      "counts_include_both_dual_slots": true
+    },
+    "float-carry": {
+      "F32_fused_terms": 768,
+      "F32_initial_zero_products": 256,
+      "global_load_b128": 16,
+      "uniform_query_s_load_b512": 64,
+      "counts_include_both_dual_slots": true
+    }
+  },
+  "private_source_sha256": {
+    "control": "3d8e7388b039412553d1333147feaecad8f4025c7993b9c10c78724b834d4456",
+    "float-carry": "5f1c89fa7cb33b0af7ac0329ad0b07e1d5a79fd7b66f1d74e231529fe358c203"
+  },
+  "fixture_binary_sha256": "642ed108bcba8e9f4d53de38d178e57db584a99b477fc1253bd4fc8f3ef3b37b",
+  "fixture_loaded_body_binding_static_exact": true,
+  "GPU_used": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "model_selected": false,
+  "production_default_changed": false,
+  "next_gate": "Full-array and complete-operator GPU qualification after current R236 closure; no next GPU plan frozen or admitted",
+  "limits": "Static registers/instructions neither establish runtime speed nor measured occupancy. No F32 query narrowing or model weight modification. No global precision/quality claim.",
+  "evidence": "evidence/q2-ar-prefill-recovery-20261019/r237-indexer-carry-static",
+  "evidence_sha256": {
+    "static-audit.json": "e73d922612a9825bd9f9e57c2134200aa8a1f059606780a6e76ec1ab83c48ee0",
+    "fixture-build-receipt.json": "9a3d314971366bd72c7f9df20eb73dfc608021a18b2e29b9ad19e6c1ec43f3fe",
+    "build-thermal/result.json": "849ec3295cd4f9bf3b8baa9acb36f14955bc9b47ed99992d6b5a679e82489446",
+    "fixture-build-thermal/result.json": "421150a3daae5c7d4443682da0c965fa67ba7ca7e9332f31e40806ef3adc784b"
+  }
+}
