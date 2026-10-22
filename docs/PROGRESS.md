@@ -1,6 +1,42 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## October 22 — R227 selected-stage ledger reconciled; R226 still running
+## October 22 — R226 full128K service-credit comparison closed, not admitted
+
+All512original-model jobs, four masked checks, frozen review, identical saved-data
+CPU replay and89hashes pass; all physical/native output IDs match. Existing
+normal R223 is the unchanged control and remains selected. The private C17
+service policy is numerically/lifetime correct but loses35/64prefill means,
+including21both-pair losses/entirely lower observed ranges. Its29positive cells,
+12both-pair wins and5wholly favorable ranges all remain. At2K PP1016.587→809.273
+(−20.393%); at8K1051.820→726.702(−30.910%); at128K710.598→796.875(+12.141%),
+whose pairs−8.419%/+43.819%cross. These are this full-context protocol's actual
+matched samples, not replacements for historical warm short-window qualification.
+
+AR49positive/15negative means,38both-pair wins/3losses and all small negatives
+remain. The unchanged AR kernel does not isolate those end-to-end gains from
+host/readiness/cache/package effects. An AR-only benefit must be separately
+qualified; no favorable result is silently erased or permanently vetoed.
+The1ms eight-read trigger expands64/64gathers in all four candidate processes,
+with global peak64, zero issued credits at close and zero clock failures. It
+has not identified a promotable favorable envelope; no context cutoff is fitted.
+
+Separate TG1observers have almost identical653.48MBpayload/~0.347%row-cache
+hits. Exposed consumer-wait totals83.586→82.543s; all interval partitions close.
+These are distinct evolving page histories, not a causal subtraction from
+another throughput pass or a physical bandwidth measure. Numerical module,
+precision, snapshot/frontier and original model stay unchanged. CPU87.125C /
+GPU82C; no host tuning, eviction or benchmark/Harbor change.
+
+Strong `751e8742` / release `5590d1fa`, released15:35:54.208426UTC. Two external
+owned PID/start/group scans, KFD empty, boot/model metadata and exact registry
+receipts pass. No server ports were used or claimed checked. Standing waived
+original FDs are not claimed held/released. No owned GPU work or future grant
+remains. Keep32normal readers and the entire private experiment. Continue the
+existing P01/P05/P07numerical work after its measured/source audit; all16families
+and2300PP/37AR objectives remain open, MTPpaused.
+[All64cells, spreads, readiness, policy and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE-CREDITS-128K.md).
+
+## October 22 — R227 selected-stage ledger reconciled; R226 subsequently closed
 
 Saved-data analysis now binds all327original Q8 descriptors to actual normal
 R224 decode symbols, call counts, shapes and wave geometry. Its one-step divisor
@@ -24,8 +60,8 @@ this is not a measured occupancy or causal diagnosis. Source, byte, resource
 and duration gaps stay explicit rather than blaming F32 or spills by guess.
 
 No model payload read/hash, new GPU run, algorithm/default change or performance
-promotion is made for R227. R226 is independently running its full128K actual
-model comparison under its frozen scope. All16families and2300PP/37AR targets
+promotion is made for R227. R226 subsequently closes its independently frozen
+full128K comparison with89verified artifacts; the mixed policy is not admitted. All16families and2300PP/37AR targets
 remain open; MTP remains paused. P01/P05numerics, P07long-context work and
 R02file readiness retain separate priority and qualification.
 [Ledger, resource facts, all depths and SVG](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md).
@@ -54,9 +90,9 @@ module are identical. Separate TG1 observer binaries associate actual readiness
 with policy counters without instrumenting throughput clients.
 
 R226 subsequently admitted the full128K comparison at14:41:56UTC, supervisor
-20289/start8127083, plan `bd7693ef…`. Actual performance/review/closure and
-product promotion remain pending. It compares selected normal R223, not
-historical R201, with canonical PP2048/TG128 C1 ordinary AR. All 16 proposal families and the overall optimization
+20289/start8127083, plan `bd7693ef…`, and closed with89verified artifacts. It
+compares selected normal R223, not historical R201, with canonical
+PP2048/TG128 C1 ordinary AR. The mixed policy is not promoted. All 16 proposal families and the overall optimization
 objective remain open; MTP remains paused. Initial CPU/fixture/link failures are
 retained and corrected, not counted as model failures.
 [Preparation and stage attribution](development/validation/qwen-row-service-credits-preparation-2026-10-22.json).

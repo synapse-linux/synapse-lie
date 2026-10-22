@@ -1257,3 +1257,16 @@ This closes one saved-data audit, not an optimization family, a new algorithm
 or the separately running R226 service-credit comparison. The16rows above,
 independent numerical/readiness priorities and all task/composition gates stay.
 [Current ledger and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md).
+
+R226 closes the service-triggered R02candidate with512jobs,89hashes, identical
+frozen/replayed review and external strong retirement/release. Policy expands
+64/64gathers in all candidate processes; global peak64, returned credits0and
+clock failures0are verified. PP29positive/35negative means and AR49positive/
+15negative means all remain, including12both-pair PPwins and38ARwins. Broad
+prefill losses include21entirely lower ranges;128K+12.141%has crossingpairs.
+The private experiment is retained without automatic promotion or a fitted
+context threshold. A separately qualified AR/service policy may retain a real
+benefit; this is no permanent algorithm veto and no minimum-gain cutoff.
+Normal R223/32readers remains selected, with its exact numerical module intact.
+Independent numerical P01/P05and P07long-context work remains next; all16families
+stay open. [Full results/limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE-CREDITS-128K.md).

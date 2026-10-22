@@ -10267,3 +10267,15 @@ control warmup is in progress. This is actual admission under the standing
 waivers, with no claimed original-FD acquisition. The keeper owns the bounded
 walks and collection/review/strong closure/release. No performance result,
 completion, future reservation or product promotion is implied by START.
+
+R226 FINE: all eight commands/512jobs, frozen review and identical saved-data CPU
+replay pass;89artifact hashes verify. Strong closure SHA256
+`751e8742230a6b8b5eaeaa9fc5dde16d6138ab738ccd496cacc2d3adfa7cc249`;
+release SHA256`5590d1fa36b73cfa050556c5faf76f8858e893af31b6b80a4b65c757cdb8c190`,
+at`2026-10-22T15:35:54.208426+00:00`. External two scans find all nine owned
+PID/start identities and groups absent, KFD empty, original model metadata/boot
+unchanged and the exact release registry tail. The plan's port list is empty:
+no server/HTTP port qualification is claimed. Original-five-FD waiver remains
+explicit; no waived-FD held/released claim. No owned GPU job/waiter/reservation
+or future grant remains. Performance is mixed; the private policy is not
+admitted and selected normal R223/32readers remains unchanged.

@@ -5953,6 +5953,6 @@
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER-decode.csv": "19adee614cf0720e32e5e1e993f82d39c40364b68461ff90785185455e632dae",
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER-prefill128k.csv": "19e7b868c082a27de974a7d00b3a8567ead2660ddfb5c7530456460b47e8b4a8",
     "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.svg": "2f667e13fe3ee8d613fe32ad6a4b44892dbac656ec1a80e7a662ca66fed6eaa8",
-    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md": "1b3a0526bca445aa77277964368b98930031e3724f21b07d121ff328191c8b70"
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md": "a1e003fbc433c5277e509abb4cf0d0108829090314261600c56df0ee772c7ffa"
   }
 }

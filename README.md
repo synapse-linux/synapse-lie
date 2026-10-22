@@ -39,11 +39,11 @@ binds actual Q8/F16 work, wave geometry and static resources. It separates
 long-context attention growth from host readiness and logical weight payload
 from physical memory traffic; it claims no hardware ceiling or new speedup.
 
-The [service-aware PLE candidate](docs/development/validation/qwen-row-service-credits-preparation-2026-10-22.json)
-is prepared privately with 22 normal and 22 sanitized CPU checks. It bounds
-issued reads globally and expands eligible slow gathers from32to64 credits.
-The normal32-reader product and numerical module remain unchanged; actual-model
-performance and product admission are pending.
+The [service-aware PLE comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-SERVICE-CREDITS-128K.md)
+closes512original-model jobs and89verified artifacts through128K. The private
+32/64-credit policy improves29prefill cells and loses35; every favorable result
+and AR guard is retained. It remains diagnostic, with normal32readers selected.
+No numerical precision, model, benchmark or production-default change follows.
 
 The [bounded PLE parallelism comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PARALLELISM-128K.md)
 completes 512 original-model jobs through 128K, independent review/replay,

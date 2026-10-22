@@ -9,7 +9,7 @@ separate host dependency and cannot be folded into these kernel sums.
 
 This is a saved-data analysis, not a new GPU run, performance promotion or
 bandwidth ceiling. The complete optimization objective and all16proposal
-families remain open; the separate R226 service-credit comparison is ongoing.
+families remain open; R226 has since closed separately without policy promotion.
 
 ## Current-normal decode
 

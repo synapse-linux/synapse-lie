@@ -1408,3 +1408,9 @@ Already-issued reads are not preempted by demand. No API caller overlaps
 exclusive close; failed joins retain the owner for an explicit close retry.
 This private CPU-qualified state machine has no production-default or measured
 performance admission yet.
+
+R226 additionally verifies this private state machine through512original-model
+jobs: all64large completions per candidate process return issued credits to0,
+no clock error, and two external process/group/KFD scans pass after checked
+retirement. Numerical/output/state gates pass, but the mixed service-credit
+performance result is not admitted. The ordinary32-reader product is unchanged.
