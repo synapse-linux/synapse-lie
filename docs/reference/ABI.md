@@ -1,5 +1,28 @@
 # Experimental transitional execution ABI 6
 
+## Shared tool constraints — October22, 2026
+
+The additive owner query `lie_model_tool_syntax_supported` opts a provider into
+syntax constraints for optional non-strict tools. CUDA/HIP bound providers return
+one; the default zero retains legacy optional behavior for unbound providers.
+Strict, required and structured-output requests still require the provider
+constraint binding and refuse when unsupported. No struct layout or ABI version
+changes. All static providers/callers are rebuilt together.
+
+`lie_generation_grammar` owns compiled schemas, composed reasoning/tool programs,
+request state and mask-cache storage under an aggregate host ceiling. Model
+vocabulary is immutable and model-owned. Mask preparation does not accept a
+token. Only a committed accepted token advances request state. Non-strict syntax
+constraints preserve client-side schema-error feedback; strict schemas remain
+mandatory. No CPU model forward or post-generation argument repair is added.
+
+CUDA masks the accepted BF16 logits window on its existing queue before GPU
+sampling. Mixed constrained/unconstrained cohort rows retain independent state;
+only selected rows change. Host upload loans are copied into admitted pinned
+storage, parent completion retirement precedes mask retirement, and pending
+transfers retire before allocator/completion close. Unconstrained greedy callers
+retain the original argmax path. See the [qualification record](../development/TOOL-CONSTRAINED-DECODING.md).
+
 ## Cache identity and queued cancellation — October 20, 2026
 
 Prepared physical prompt IDs remain immutable during RAM, SSD and resident

@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
-Tool-constrained decoding is under qualification; see the
+Shared tool constraints have passed CUDA/original-model qualification and
+real Pi thinking/read/edit/read on .156; HIP GPU qualification is separate. See the
 [shared implementation record](docs/development/TOOL-CONSTRAINED-DECODING.md).
 
 Offline conversion recipes are available for
