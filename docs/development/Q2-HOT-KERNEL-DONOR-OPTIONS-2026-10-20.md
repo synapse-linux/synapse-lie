@@ -1378,3 +1378,15 @@ benchmark input outside measured work. [Every192point and limits](../benchmarks/
 This closes the private instrument prerequisite only. NormalR223, original
 model files, benchmark, cache policy and all16proposal families remain intact;
 MTP optimization stays paused. [Private qualification and preserved failures](validation/qwen-decompression-private-qualification-2026-10-22.json).
+
+### R02 encoded-row history checkpoint — October22
+
+- [x] Reproduce all64current C17 prompt vectors with an independent Python oracle and incorporate the exact retained127AR input steps per depth; retain the initial small-request harvesting omission.
+- [x] Audit native16Kslots and old64Kslots against256K/1M/2Mcapacity hypotheses, preserving all640depth/scenario/capacity cells and distinguishing simulation from runtime hits.
+- [x] Implement a private capacity-only cold-create wrapper with charged metadata/planning allowance, unchanged numerical module, byte-identical parent reconstruction, real model callsite binding and normal/sanitizer lifetime/bit tests.
+- [x] Reject malformed stage/choice/binding/64-depth result controls before any new model admission.
+- [ ] Complete matched PP2048/TG128C1ABBA through128K, actual selection/counters, allocation/creation/memory costs, separate readiness diagnostics and independent closure/replay.
+- [ ] Admit only useful qualified phase/context envelopes through a shared normal bench/server policy; retain regressions and first-cold-row/outside-callback limitations.
+
+This prepares R243, not a new speed result, production default or family closure.
+[Capacity rationale and gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-CAPACITY.md).

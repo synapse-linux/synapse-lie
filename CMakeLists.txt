@@ -609,6 +609,16 @@ if(BUILD_TESTING)
   target_compile_options(test-qwen-ngram-cache PRIVATE -UNDEBUG)
   add_test(NAME qwen-ngram-cache-capacity COMMAND test-qwen-ngram-cache)
   set_tests_properties(qwen-ngram-cache-capacity PROPERTIES TIMEOUT 30)
+  # Private link-only row-history capacity qualification, never a client default.
+  add_executable(test-row-history-probe tools/qualification/test-row-history-probe.c
+    tools/qualification/row-history-probe.c)
+  target_include_directories(test-row-history-probe PRIVATE tools/qualification)
+  target_link_libraries(test-row-history-probe PRIVATE lie_row_reader)
+  target_compile_options(test-row-history-probe PRIVATE -UNDEBUG)
+  target_link_options(test-row-history-probe PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=lie_row_reader_close,--wrap=malloc,--wrap=calloc)
+  add_test(NAME core-row-history-capacity COMMAND test-row-history-probe)
+  set_tests_properties(core-row-history-capacity PROPERTIES TIMEOUT 60)
   add_executable(test-qwen-ngram-chunks tests/test_qwen_ngram_chunks.c)
   target_link_libraries(test-qwen-ngram-chunks PRIVATE lie_qwen_ngram)
   target_compile_options(test-qwen-ngram-chunks PRIVATE -UNDEBUG)

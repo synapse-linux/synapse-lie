@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October22 — Bounded encoded-row history candidate prepared
+
+R243's current C17/independent Python census reproduces all64prompt vectors
+and exact retained AR histories through128K. A serial capacity hypothesis gives
+0.3594%prompt hits at16Kslots versus10.7299%at1Mslots/320MiBpayload;640MiB
+adds only1.538points. These are not runtime hits or throughput gains. The
+initial AR harvest omission and original outputs remain; corrected asymmetric
+small-request tests pass.
+
+A private C17 cold-create wrapper changes only cache budget and its necessary
+512MiBowned-allocation ceiling on exact default BF16/160 buffered geometry.
+Existing read/decode/replacement/worker/loan/checked-close code stays unchanged;
+no precision conversion or KV change. Four normal and four ASan/UBSan/LSan
+checks pass, including full-bit asymmetric sparse-file output, collision,
+allocation failure, budgets and existing reactive lifetime checks. The R223
+parent reconstructs byte-identically; complete HIP module stays identical.
+The actual upcoming runner/commands/reviewer pass5archive,8choice,14binding
+and7full64depth negative controls. No GPU work or product default admission.
+
+Next: one frozen PP2048/TG128 C1 ABBA through128K with separate diagnostics,
+actual cache selection/counters, memory/cold-create cost and ordinary AR guards.
+NormalR223 remains selected; MTP optimization paused; all16families/2300PP/37AR
+objectives remain open.
+[Scope, census and pending model gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-HISTORY-CAPACITY.md).
+
 ## October22 — Current-model decompression/read-service attribution closed
 
 R242 completes all192original-model PP2048/TG1 C1 walks through128K; frozen

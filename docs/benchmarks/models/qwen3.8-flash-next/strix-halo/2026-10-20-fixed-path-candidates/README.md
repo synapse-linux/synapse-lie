@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Bounded lossless row-history capacity](ROW-HISTORY-CAPACITY.md): current-address
+census and normal/sanitizer CPU checks pass; same R223 numerical module.
+The320MiBpayload comparison awaits real-model timing; no speed/default claim.
+
 [Current-model decompression/read-service through128K](DECOMPRESSION-SERVICE-128K.md):
 192diagnostic jobs, identical frozen/local review,58hashes and external release
 pass. Root-qualified callback intervals overlap70.827–74.170%of reader-service
