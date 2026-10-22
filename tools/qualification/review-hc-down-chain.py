@@ -53,7 +53,7 @@ def log_check(logs,parent_kernels=3):
 
 def check(root,expected_sha,*,schema='synapse-lie.hc-down-chain-component.v1',parent_kernels=3):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha
- assert (schema,parent_kernels) in [('synapse-lie.hc-down-chain-component.v1',3),('synapse-lie.hc-down-retire-component.v1',1),('synapse-lie.hc-down-tile-component.v1',1)]
+ assert (schema,parent_kernels) in [('synapse-lie.hc-down-chain-component.v1',3),('synapse-lie.hc-down-retire-component.v1',1),('synapse-lie.hc-down-tile-component.v1',1),('synapse-lie.hc-down-stage-component.v1',1)]
  p=json.loads(raw);assert p['schema']==schema and p['cases']==['fixture'] and p['performance_assessed'] and p['array_encoding']=='hc-chain-typed-v1'
  assert json.loads((root/'fixture-exit.json').read_text())['actual_exit_code']==0
  logs=[json.loads(v) for v in (root/'fixture.jsonl').read_text().splitlines()]

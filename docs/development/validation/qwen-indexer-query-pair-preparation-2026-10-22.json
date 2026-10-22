@@ -1,0 +1,85 @@
+{
+  "schema": "synapse-lie.indexer-query-pair-source-audit.v1",
+  "passed": true,
+  "GPU_used": false,
+  "new_model_access": false,
+  "source_trace_sha256": "7e04c1ed9cf9e70e8f587b713eae39f0478a243a6f823ce0042b9f620e200f85",
+  "source_scope": "R222 same module as normalR223,64depths,TG1:3024prefill and768decode SelectScore dispatches, not throughput. No score dispatch at first2Kpoint;48calls at each remaining63depths. Actual budget value is not inferred from dispatch counts.",
+  "score_dispatches": 3792,
+  "prefill_dispatches": 3024,
+  "decode_dispatches": 768,
+  "prefill_derived_grid": {
+    "work_items": [
+      131072,
+      257,
+      1
+    ],
+    "workgroup": [
+      256,
+      1,
+      1
+    ],
+    "blocks": [
+      512,
+      257,
+      1
+    ],
+    "inferred_query_rows": 512,
+    "keys_per_thread": 1,
+    "heads_per_score": 4,
+    "dimension": 128
+  },
+  "decode_derived_grid": {
+    "work_items": [
+      256,
+      257,
+      1
+    ],
+    "blocks": [
+      1,
+      257,
+      1
+    ],
+    "inferred_query_rows": 1
+  },
+  "grid_units_gate": "rocprof Grid_Size_Xisworkitems;dividebyWorkgroup_Size_X. Grid_Size_Y257 isblock count becauseWorkgroupY1. Neither131072nor256 isqueryrowcount.",
+  "native_types": {
+    "query": "F32",
+    "pooled_keys": "F16",
+    "score": "F32",
+    "mask": "U32 bitset",
+    "Q8_projection": "Separate upstream operator,not the score datatype"
+  },
+  "existing_reuse": "Native thread already reuses one128element key across4heads, exact per-lane4FMA+32partialbinarytree perhead. Do not count that as missing/new work.",
+  "proposed_one_axis": "Private two-adjacent-query per-key instance: load the existing F16 pooled key once for two queries, preserve original F32 dot/reduction/head order. Halve query-grid blocks, retain unchanged mark kernel, allocation and row stride. Normaldecode1query remains native; no query F16conversion or WMMA approximation.",
+  "source_hypothesis_only": true,
+  "candidate_implemented": false,
+  "candidate_compiled": false,
+  "candidate_launch_verified": false,
+  "performance_assessed": false,
+  "numerical_qualified": false,
+  "proposed_checks": [
+    "CPU pair/row/key ownership proof for odd rows and causal complete/budget boundaries, first_token offsets and graph position changes.",
+    "Keep exact native score/mark objects in control and bind actual source/modules/resources. Report all VGPR/SGPR spills and scratch, charging their impact to the full operator; reject invalid target or launch bindings. Lower resource counts alone establish no gain.",
+    "Full F32scores and U32masks exact, tail/inactive/canary/immutable checks, changed-input captured graph replays.",
+    "Independent F32tree/FP64 witnesses and full stable top-kmask oracle with lowest-index ties; reject swapped query,wrongstart,headpermutation,one-bit and matchingpoison cases.",
+    "Matched complete score+mark timing at actual512query rows and actual long-context live counts; preserve all samples. Separate preparation and score time, no model-speed claim from synthetic operator.",
+    "Only a qualified positive may enter the shared C17 plan/caller and normalmodel PP2048/TG128 through128K; ordinarydecode/MTP guard native."
+  ],
+  "causal_per_pair": "Each query computes complete=(start+first_token+t+1)/ratio independently. Load against max pair-complete only within max_blocks; skip unwritten scores for complete<=budget; exact rowoffset/maxblocksstride. Empty/odd secondquery must never load or publish.",
+  "at128k_from_R227_ms": {
+    "sparse_attention": 217.25924,
+    "indexer_score": 85.429922,
+    "indexer_mark": 31.285492
+  },
+  "no_claimed_bandwidth_or_gain": true,
+  "source_sha256": {
+    "kernels/hip/qwen_flash/indexer.hpp": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+    "kernels/hip/qwen_flash/indexer.hip": "2f76b02845c9ad6a462ae6fe8fe3682dede85dfccfb06f96bea8896bfdcc9d34",
+    "src/models/qwen_indexer.c": "dca832e3c965b49378fc77087c8629cd180198272a0a87761c575f6d118841c3",
+    "src/models/qwen_attention.c": "b7c28ea52850c37596a5fd90fa385dfbed7bcfc95e266bc4469e7c3b37bdf1f9",
+    "include/lie/qwen_indexer.h": "e05fdf182310921e3d555c9e50188e446b8d31f2603e0408e604a19694fb705b",
+    "third_party/gufo/qwen-attention-port.json": "3419a9cff3bfbf8794911a6c6074f457c8e8ea14b16c62ee1f5f0752139117ae",
+    "build/q2-hc-q8-norm-default-r223/provider-source/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "4e6706e2aad6f2af18a33f689f0ebd4fd49666f5b81b9eba4913a01edc80f8b2"
+  }
+}

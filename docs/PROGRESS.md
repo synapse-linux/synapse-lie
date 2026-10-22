@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — HC-down smaller stage rejected; next indexer boundary audited
+
+R229 qualifies BK128/one buffer against selected BK256/one buffer at the same
+64-feature/32-token tile and original F16/F32 arithmetic. VGPR138→97 and
+LDS50,688→26,112bytes decline, but complete latency0.745701→0.911832ms
+(+22.279%),0/12favorable pairs. All120full-array pairs,216FP64 witnesses,
+36one-bit defects,18invalid bindings,3graph replays and168timed arrays pass.
+The same saved arrays replay identically on CPU;20hashes and external release
+pass. NormalR223 remains unchanged, with no new original-model benchmark.
+The older two-buffer trial and R228output-tile result remain separate.
+
+The next P07source/trace audit binds3024prefill score dispatches to512query
+rows and768decode calls to1row. Queries/scores are F32, pooled keysF16; the
+upstream Q8projection is separate. The existing key-across-four-head reuse is
+already present. A proposed two-adjacent-query key-reuse instance must preserve
+the entire F32tree, causality, stable top-k masks and native decode, then pass
+complete score+mark timing before model integration. This is an unimplemented
+hypothesis, not a GPU plan, result, reservation or promotion. All16families
+remain open; MTP optimization stays paused.
+[HC result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-STAGE128.md).
+
 ## October 22 — HC-down balanced tile rejected after exact GPU qualification
 
 R228 preserves every tested F32/F16 output, but changes the output tile from

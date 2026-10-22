@@ -10308,3 +10308,34 @@ held/released claim. No owned job, waiter, reservation or future grant remains.
 The tile is numerically exact but9.576%slower (0/12favorable timing pairs), so
 normalR223 stays unchanged. A following window requires a fresh frozen scope
 and live admission.
+
+## R229 HC-down stage-width qualification frozen — October 22
+
+`lie-hc-down-stage-20261022-r229`, plan SHA256 `d90142ebb82dc3d2e6b7baaee1c49a7c263a736b3032d0a35318cf2106885dc6`, compares private
+BK128/one-buffer HC-down with the exact selected native BK256/one-buffer
+object. Output tile64features×32tokens, F16 operands, both ordered F32 K16
+chains and F32/F16 epilogue are retained. Candidate LDS26,112versus50,688bytes;
+VGPR97versus138; barriers161versus81. These are build facts, not a gain.
+The old BK128/two-buffer and R228output-tile negatives remain separate.
+
+One bounded synthetic fixture verifies full arrays/tails/graph replays before
+12complete-operator timing pairs. No model inference or normal caller change.
+Fixture900s,CPUreview600s,whole2400s,CPU98C. Predecessor R228
+release3ccacdfa/stronga63978ef and fresh boot/registry/KFD/modelstat/memory
+are checked before stage. Standing GLM-off/original-five-FD waivers apply:
+`leases=[]`, `owner-waived-five-fds`, no claimed lock acquisition/release.
+Owned bounded groups, collection/hash/review, strong closure, release and
+external verification remain mandatory; no future grant. No remote build,
+install, tuning, model hash/conversion, eviction or foreign cleanup.
+
+## R229 independently closed and released — October 22
+
+Plan `d90142ebb82dc3d2e6b7baaee1c49a7c263a736b3032d0a35318cf2106885dc6` completes its one synthetic fixture and frozen CPU review
+with exit0; independent full saved-array CPU replay is identical. All20hashes
+verify. Strong `d88fde664808054bcf2d2e50d3a6477ffa0f2a62d9b4460ac2fcd0de1e34ac27`; release `ffe682c7e481f6e844f744740563d71ab8d7798f11eed7016fd034be684e481e` at
+`2026-10-22T16:13:33.213993+00:00`. Two external scans find owned PID/start/groups
+absent, KFD empty, boot/modelstat and exact registry tail unchanged. No ports
+were requested. Standing original-five-FD waiver entails no held/released-lock
+claim. No owned job, waiter, reservation or future grant remains.
+The private stage variant is22.279%slower, so normalR223 stays unchanged.
+Next indexer work is CPU source preparation only; no following scope is frozen.

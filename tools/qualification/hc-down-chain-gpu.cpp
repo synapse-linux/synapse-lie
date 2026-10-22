@@ -5,6 +5,9 @@
 #if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
 #include "hc-down-tile-probe.h"
 #endif
+#if defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
+#include "hc-down-stage-probe.h"
+#endif
 #include <hip/hip_runtime_api.h>
 #include <zlib.h>
 #include <fcntl.h>
@@ -50,6 +53,8 @@ int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
 #if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-tile32x64\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
+#elif defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-stage128\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
 #elif defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"hc-down-final-stage-retirement\",\"parent_kernels\":1,\"candidate_kernels\":1,\"performance_assessed\":false}");
 #else
@@ -86,6 +91,11 @@ int main(int argc,char**argv){
    require(fused ? lie_qualify_hc_down_tile32x64(&b,own.stream)
                  : lie_hip_qwen_hc_down_silu_half(&b,own.stream),
            "HC down tile comparison refused");
+#elif defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
+   auto b=binding(ww,xx,yy,hh,n);
+   require(fused ? lie_qualify_hc_down_stage128(&b,own.stream)
+                 : lie_hip_qwen_hc_down_silu_half(&b,own.stream),
+           "HC down stage comparison refused");
 #elif defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
    auto b=binding(ww,xx,yy,hh,n);
    require(fused ? lie_hip_qwen_hc_down_silu_half_retired(&b,own.stream)
@@ -124,7 +134,7 @@ int main(int argc,char**argv){
   prepare(2048,0,salt++);hipGraph_t g=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));launch(2048);
   check(hipStreamEndCapture(own.stream,&g));own.graphs.push_back(g);
   size_t nodes_count=0;check(hipGraphGetNodes(g,nullptr,&nodes_count));
-#if (defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION) || (defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC)
+#if (defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION) || (defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION) || (defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC)
   constexpr unsigned parent_kernels=1;
 #else
   constexpr unsigned parent_kernels=3;
@@ -157,6 +167,8 @@ int main(int argc,char**argv){
   auto refuse=[&](lie_qwen_hc_down_chain_bindings v){
 #if defined(LIE_HC_DOWN_TILE_QUALIFICATION) && LIE_HC_DOWN_TILE_QUALIFICATION
    require(!lie_qualify_hc_down_tile32x64(&v,own.stream),"Invalid tile binding admitted");
+#elif defined(LIE_HC_DOWN_STAGE_QUALIFICATION) && LIE_HC_DOWN_STAGE_QUALIFICATION
+   require(!lie_qualify_hc_down_stage128(&v,own.stream),"Invalid stage binding admitted");
 #elif defined(LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC) && LIE_QWEN_HC_DOWN_RETIRE_DIAGNOSTIC
    require(!lie_hip_qwen_hc_down_silu_half_retired(&v,own.stream),"Invalid retired chain binding admitted");
 #else

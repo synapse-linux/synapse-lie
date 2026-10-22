@@ -1,0 +1,44 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "parent_record": "qwen-hc-down-chain.json",
+  "upstream_sources": [
+    {
+      "project": "Aristo94/GSQHalo.cpp",
+      "pin": "5fc881b114c1ea130f5df6a30a98be2f8d397de6",
+      "file": "ggml/src/ggml-cuda/mmb.cu",
+      "license": "MIT",
+      "notice": "Full notice retained in included kernels/hip/qwen_flash/hc_down_f16.hip"
+    },
+    {
+      "project": "gufo-org/gufo",
+      "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+      "boundary": "Existing scalar SiLU helper",
+      "license": "MIT"
+    }
+  ],
+  "adaptation": "Private BK128/one-buffer instance of current HC-down body at unchanged64feature/32token tile; original K16chains, SiLU and F32/F16publication retained. No production selector.",
+  "files": [
+    "tools/qualification/hc-down-stage-probe.hip",
+    "tools/qualification/hc-down-stage-probe.h"
+  ],
+  "source_at_qualification_sha256": {
+    "tools/qualification/hc-down-stage-probe.hip": "47ad7e1bbfdbe86aed348d14b463accbcaa589aa1cf1b9287694ba962b248a53",
+    "tools/qualification/hc-down-stage-probe.h": "2f6be1940153744299354ea70c12c51b3d33443968508c8dc3fc11142ed51ec8",
+    "tools/qualification/hc_down_stage128/CMakeLists.txt": "01c639f58f78757ff36def4827ebfb619bf37feb86d3891d8e3d26cd06287b1f",
+    "tools/qualification/hc-down-chain-gpu.cpp": "8083fe9980f96e0a89facb58d89e88998f0c285dff0c83a686eb7887a2c2468a",
+    "tools/qualification/review-hc-down-chain.py": "b4d2cc4853ddea2325f568329e0456b90844c52fe20271ebc0e68708e6d2f730",
+    "tools/qualification/test-hc-down-review.py": "14c1a1b1da1fb5ffd1a47bd9f0afc882aa30f4ede14f64f74243ff84027089a1",
+    "tools/qualification/prove-hc-down-tile.py": "61f17b770b19564215d33db333e18f6c62ad327a6573a44434e60220ff2f8223",
+    "kernels/hip/qwen_flash/hc_down_f16.hip": "606103c241ce2eb5096757885a266ed339d284d1f9a3fada120f699876ded77e",
+    "kernels/hip/qwen_flash/hc_down_f16_body.inc": "87928ce92c302ca03269ba4cba4c34c7e58021bd104b8f5cccd82562b58ba0bb",
+    "kernels/hip/qwen_flash/f16_math.hpp": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9",
+    "kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51",
+    "include/lie/hip_qwen_matrix.h": "f5291dd6b7868f63907412e999f58373b4c907f3a33da60912c5f7f21da8ae40",
+    "include/lie/qwen_hc.h": "4afa878d34334aa0bab2dc6c5df063fa412eab3b1e5ff9b66e1f1a30c1d556d2",
+    "src/models/qwen_hc.c": "1c38f9bdfc798a78d47508bf81a87be5cb5efd9d3d320953073276187a08a037",
+    "src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b",
+    "src/models/qwen_token_ops.c": "3ce8c3574b2385c0a9d75adcbe73c80e33f7a54d680b48915d3e309d512b880e"
+  },
+  "status": "Exact GPU numeric checks;22.279%slower;notadmitted",
+  "validation": "docs/development/validation/qwen-hc-down-stage128-2026-10-22.json"
+}

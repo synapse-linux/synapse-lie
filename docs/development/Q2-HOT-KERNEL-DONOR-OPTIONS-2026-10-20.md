@@ -1284,3 +1284,20 @@ stay open. [Full results/limits](../benchmarks/models/qwen3.8-flash-next/strix-h
 This closes one private experiment. All 16 original proposal families remain
 open, MTP optimization stays paused, and the normal R223 product is unchanged.
 [Exact scope and evidence](validation/qwen-hc-down-balanced-tile-2026-10-22.json).
+
+### P05 stage-width result and P07 next boundary — October 22
+
+- [x] R229 private BK128/one-buffer instance preserves exact native arithmetic, output tile and graph route.
+- [x] Full numerical review, independent saved-array replay, 20 hashes and external release pass.
+- [x] Retain all 12 negative timing pairs: 0.745701 → 0.911832 ms (+22.279%). Keep selected normal R223.
+- [x] Reconcile actual indexer score grids: 512 query rows in 3024 prefill calls, one query in 768 decode calls, not 131072/256 query rows from raw work-item counts.
+- [x] Confirm scorer types and existing reuse: F32 queries/scores, F16 pooled keys, one key reused over four heads. Q8 is a separate projection.
+- [ ] Implement one private P07 key-reuse instance across two adjacent queries, preserving each native F32 tree and causal boundary; native singleton decode stays separate.
+- [ ] Audit actual code objects/resources and prove pair/row/key ownership before GPU qualification.
+- [ ] Qualify full score arrays and stable top-k masks, odd/tail/budget/empty boundaries, changed-input graph replay, rejecting oracles and complete score+mark latency.
+- [ ] Only after a qualified benefit, integrate the shared C17 plan/caller and qualify original-model PP2048/TG128 through128K plus decode guards.
+
+This is the next mechanism in existing P07, not an added roadmap family or
+performance claim. Remaining P01/P05/R02 and all16families stay open; MTPpaused.
+[HC stage result](validation/qwen-hc-down-stage128-2026-10-22.json).
+[Indexer source/trace preparation](validation/qwen-indexer-query-pair-preparation-2026-10-22.json).
