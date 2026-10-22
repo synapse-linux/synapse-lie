@@ -131,6 +131,8 @@ int main(void) {
     assert(v.grammar.class_count >= 512);
     p = runtime(c, NULL); lie_composition_release(c);
     assert(text(p, call) && text(p, twice) == parallel);
+    char suffix[256];snprintf(suffix,sizeof(suffix),"%s extra prose",call);
+    assert(!text(p,suffix));
     assert(text(p, "A") == !required);
     assert(text(p, "ordinary text") == (plain && !required));
     assert(!text(p, "<tool_call>{\"name\":\"run\",\"arguments\":A}</tool_call>"));
@@ -141,7 +143,12 @@ int main(void) {
   lie_composition_tool same = {(const uint8_t *)"base", 4, base};
   assert(lie_composition_tools(&d, base, false, &same, 1, true, false, &c) == LIE_COMPOSITION_OK);
   lie_composition_view v; assert(lie_composition_describe(c, &v) == LIE_COMPOSITION_OK);
-  assert(v.grammar.class_count == 256 && !v.grammar.lexeme_count); ++oracles;
+  /* One shared whitespace class is added for the JSON call prefix; the base
+   * is still imported once rather than duplicating its256 singleton classes. */
+  assert(v.grammar.class_count == 257 && !v.grammar.lexeme_count); ++oracles;
+  p = runtime(c, NULL);
+  assert(text(p, "\n\t <tool_call>{\"name\":\"base\",\"arguments\":A}</tool_call>"));
+  lie_grammar_program_release(p); ++oracles;
   lie_composition_release(c);
   /* Every control byte, NUL, quote, slash and high byte is copied/quoted exactly. */
   for (unsigned b = 0; b < 256; ++b) {

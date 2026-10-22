@@ -1,5 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October22 — shared tool-constrained decoding under qualification
+
+Feature branch feature/tool-constrained-decoding starts from develop@b8af328a0.
+Optional non-strict tools now request syntax constraints; strict schema policy
+is separate. Native C17 schema/composition/vocabulary/request-state binding is
+connected to CUDA BF16 masking before GPU sampling, including mixed cohorts and
+forced-token refusal. Six focused ASan/UBSan CTests pass. Actual CUDA SDK, GPU
+and original-model/HTTP tests remain; no production activation or merge yet.
+[Implementation and remaining gates](development/TOOL-CONSTRAINED-DECODING.md).
+
+
 ## October 22 — offline Gemma4 and Qwen3.6 recipes retained on develop
 
 The offline conversion wrappers and guides are imported from

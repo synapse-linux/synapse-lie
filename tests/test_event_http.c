@@ -362,6 +362,26 @@ int main(int argc, char **argv) {
       valid(body, responses, stream);
       free(body);
       json_object_put(q);
+      /* A non-strict, syntactically valid call is client-validated. The same
+       * missing required field remains a server error for strict tools. */
+      q = request(responses, stream, "TOOL-JSON", 512, "auto", true);
+      json_object *tool=json_object_array_get_idx(nb_get(q,"tools"),0),
+                  *fn=responses?tool:nb_get(tool,"function"),
+                  *schema=nb_get(fn,"parameters");
+      json_object_array_add(nb_get(schema,"required"),json_object_new_string("missing"));
+      json_object *missing=json_object_new_object();
+      json_object_object_add(missing,"type",json_object_new_string("string"));
+      json_object_object_add(nb_get(schema,"properties"),"missing",missing);
+      json_object_object_add(fn,"strict",json_object_new_boolean(false));
+      body=post(api,responses,q,&status);
+      require(status==200,"non-strict schema mismatch must reach client");
+      valid(body,responses,stream);free(body);
+      json_object_object_add(fn,"strict",json_object_new_boolean(true));
+      body=post(api,responses,q,&status);
+      require(status==(stream?200:502),"strict schema mismatch status");
+      require(strstr(body,"invalid_tool_output")||strstr(body,"response.failed"),
+              "strict schema mismatch still rejected");
+      free(body);json_object_put(q);
       const char *inputs[] = {
           "TOOL-TRUNCATED", "TOOL-UNKNOWN", "TOOL-DUPLICATE", "TOOL-JSON-BAD",
           "TOOL",           "TOOL",         "TOOL-ABSENT",    "TOOL-TWICE"};
@@ -422,7 +442,7 @@ int main(int argc, char **argv) {
   json_object *snapshot = nb_http_get(health, 1, &err);
   require(snapshot != NULL, err.message);
   require(nb_number(nb_get(snapshot, "scheduler"),
-                    "output_validation_errors") == 32,
+                    "output_validation_errors") == 36,
           "core output error accounting");
   json_object_put(snapshot);
   /* A failed choice must use the same tool-error projection as n=1. */
@@ -451,7 +471,7 @@ int main(int argc, char **argv) {
   require(tool_errors != NULL &&
               nb_number(json_object_array_get_idx(
                             nb_get(tool_errors, "measurements"), 0),
-                        "value") == 34,
+                        "value") == 38,
           "each multi-choice tool error counted once");
   json_object_put(tool_errors);
   pid_t pid = owned;

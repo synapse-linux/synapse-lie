@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+Tool-constrained decoding is under qualification; see the
+[shared implementation record](docs/development/TOOL-CONSTRAINED-DECODING.md).
+
 Offline conversion recipes are available for
 [Gemma 4 routed experts](docs/development/GEMMA4-ROUTED-QUANT.md) and
 [Qwen3.6 IQ2/Q2/Q8](docs/development/QWEN36-ANTIREZ-QUANT.md), with

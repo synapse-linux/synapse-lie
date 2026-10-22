@@ -11,6 +11,9 @@ extern "C" {
  * Strings are NUL-terminated, borrowed for parse. Initialize the result to
  * zero; clear it before reuse. Failed parsing leaves that empty result
  * unchanged. */
+/* Known names, call framing and argument JSON are always validated. Full
+ * function-schema validation applies to strict:true tools; non-strict calls
+ * reach the client for validation and recoverable tool-error feedback. */
 typedef struct {
   const lie_chat_tool *tools;
   size_t tool_count;
@@ -32,6 +35,12 @@ void lie_output_turn_clear(lie_output_turn *);
  * call. Initialize/clear the owned result as for lie_output_parse. */
 bool lie_output_preview(const lie_output_policy *, const char *, size_t,
                         const char *identity, lie_output_turn *);
+/* Checked streaming variant. A completed invalid frame reports the same
+ * validation error as lie_output_parse instead of retracting its preview.
+ * error is caller-owned, 256 bytes; provisional calls never authorize tools. */
+bool lie_output_preview_checked(const lie_output_policy *, const char *, size_t,
+                                const char *identity, lie_output_turn *,
+                                char error[256]);
 #ifdef __cplusplus
 }
 #endif

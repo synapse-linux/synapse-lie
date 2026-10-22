@@ -364,22 +364,21 @@ static lie_composition_status compose_tools(const lie_composition_description *d
     size_t a = strlen(syntax->function_close), b = strlen(syntax->call_close);
     memcpy(close, syntax->function_close, a); memcpy(close + a, syntax->call_close, b);
     if (!literal(c, close, a + b, &end) || !native_whitespace(c, &ws)) goto refused;
-  } else if (!literal(c, (const uint8_t *)"}</tool_call>", 13, &end)) goto refused;
+  } else if (!literal(c, (const uint8_t *)"}</tool_call>", 13, &end) ||
+             !native_whitespace(c, &ws)) goto refused;
   uint32_t calls = new_rule(c);
   if (calls == NONE) goto refused;
   if (plain) {
     if (!marker(c, start, start_bytes, calls, true, &prose)) goto refused;
-    after = prose;
-    if (!syntax && !parallel && !marker(c, start, start_bytes, NONE, true, &after)) goto refused;
   }
-  if (!plain || syntax) {
-    after = new_rule(c);
-    if (after == NONE || !append(c, after, syntax ? &ws : NULL, syntax ? 1 : 0)) goto refused;
-    if (parallel) {
-      if (!literal(c, (const uint8_t *)start, start_bytes, &begin)) goto refused;
-      uint32_t v[] = {ws, begin, calls};
-      if (!append(c, after, syntax ? v : v + 1, syntax ? 3 : 2)) goto refused;
-    }
+  /* Match complete-call parsing: prose may precede the first call, while
+   * its suffix is whitespace or another permitted call. */
+  after = new_rule(c);
+  if (after == NONE || !append(c, after, &ws, 1)) goto refused;
+  if (parallel) {
+    if (!literal(c, (const uint8_t *)start, start_bytes, &begin)) goto refused;
+    uint32_t v[] = {ws, begin, calls};
+    if (!append(c, after, v, 3)) goto refused;
   }
   if (!plain) {
     if (!reserve(c, &c->imports, 1, d->max_rules)) goto refused;
@@ -409,8 +408,8 @@ static lie_composition_status compose_tools(const lie_composition_description *d
   if (root == NONE) goto refused;
   if (!required && !plain && !append(c, root, &answer, 1)) goto refused;
   uint32_t v[] = {ws, begin, calls};
-  if (!append(c, root, plain && !required ? &begin : syntax ? v : v + 1,
-              plain && !required ? 1 : syntax ? 3 : 2)) goto refused;
+  if (!append(c, root, plain && !required ? &begin : v,
+              plain && !required ? 1 : 3)) goto refused;
   return seal(c, root, !plain && !parallel, base, out);
 refused: {
   lie_composition_status rc = c->status; lie_composition_release(c); return rc;
