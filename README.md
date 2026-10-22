@@ -38,7 +38,7 @@ The [service-aware PLE candidate](docs/development/validation/qwen-row-service-c
 is prepared privately with 22 normal and 22 sanitized CPU checks. It bounds
 issued reads globally and expands eligible slow gathers from32to64 credits.
 The normal32-reader product and numerical module remain unchanged; actual-model
-performance and admission are pending.
+performance and product admission are pending.
 
 The [bounded PLE parallelism comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PARALLELISM-128K.md)
 completes 512 original-model jobs through 128K, independent review/replay,

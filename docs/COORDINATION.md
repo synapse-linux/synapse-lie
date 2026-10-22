@@ -10224,3 +10224,46 @@ groups and KFD empty, unchanged model metadata, matching registry release.
 The waived five FDs are not claimed held or released. No owned GPU job, waiter,
 reservation or future grant remains. No numerical/default change or performance
 promotion. [Review and page-level reconciliation](development/validation/qwen-upload-residency-2026-10-22.json).
+
+## R226 bounded service-aware PLE comparison — October 22
+
+Frozen `lie-q2-row-service-credits128k-20261022-r226`, plan SHA256
+`bd7693ef5e5f6381f13bf00afae831c657aaf8a832b5041b5e4c895aa3c736c3`. Selected normal R223 is the immutable control (bench SHA256
+`87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e`); R225 is a private C17 reader candidate,
+with the identical selected HIP numerical module. R224 predecessor strong
+`58ce4c164fcdc2760f816d8738c4125ff5e3dd98fef0259b9dbfa38308d89b28`
+and release `9f49902c25f04091fded6d8a7651440312987918283f9fec03140e43f71a19ef`
+were read/hash verified against the latest registry tail; KFD was empty.
+
+Two complete warmups, then four unprofiled ABBA C1 ordinary-AR corpus walks,
+physical IDs fixed, PP2048/chunk2048/TG128 through128K, ctx262273/YARN2,
+RAM0/liveOFF/SSD0, unchanged exact carried-prefix snapshots. Two separate
+TG1full128K walks observe readiness/copy/upload, with candidate policy counters
+bound to each completed ticket. Instrumented timing is not throughput.
+The same exact numerical arrays/greedy IDs, allocation and lifetime contracts
+are retained. No private HC override and no change to model math/precision.
+
+Only the candidate creates64resident reader threads, with32global issued-batch
+credits initially and maximum64after an eligible slow completed batch for the
+exact32768-row gather. No context cutoff is fitted; the1ms wall trigger includes
+read/decode/OS scheduling. Thread stacks are additional resources outside the
+preexisting reader-owned allocation metric. The normal product remains32.
+22normal/22sanitized C17 checks, actual executable stage roundtrip, eight mock
+command contracts, saved native64-depth replay and malformed guards pass before
+any model work. Preparation alone is not GPU admission or performance evidence.
+
+Each command<=1200s, whole<=7200s, CPU<=98C. Standing owner GLM-off/original-
+five-FD waivers apply: `leases=[]`, `owner-waived-five-fds`, no claim that waived
+FDs are held/released. Fresh boot/CPU/memory/KFD/registry/model metadata checks
+precede stage; all workload process groups belong to the keeper. Collection/hash,
+independent CPU review, two owned retirement scans/strong closure, release and
+external verification follow. No remote build/install/tuning, model hash/change/
+conversion, cache eviction/advice, foreign cleanup, Harbor patch, waiter,
+reservation or future grant. START/FINE will name actual admission/closure.
+
+R226 START: admitted `2026-10-22T14:41:56.236825+00:00`, owned supervisor
+PID/start `20289/8127083`. All four GPU-masked preflights passed; the first
+control warmup is in progress. This is actual admission under the standing
+waivers, with no claimed original-FD acquisition. The keeper owns the bounded
+walks and collection/review/strong closure/release. No performance result,
+completion, future reservation or product promotion is implied by START.

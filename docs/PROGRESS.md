@@ -23,9 +23,10 @@ and provider archives; all other members and the entire selected numerical HIP
 module are identical. Separate TG1 observer binaries associate actual readiness
 with policy counters without instrumenting throughput clients.
 
-GPU/model launch, performance and promotion remain pending. Compare against
-selected normal R223, not historical R201, through 128K with canonical
-PP2048/TG128 C1 ordinary AR. All 16 proposal families and the overall optimization
+R226 subsequently admitted the full128K comparison at14:41:56UTC, supervisor
+20289/start8127083, plan `bd7693ef…`. Actual performance/review/closure and
+product promotion remain pending. It compares selected normal R223, not
+historical R201, with canonical PP2048/TG128 C1 ordinary AR. All 16 proposal families and the overall optimization
 objective remain open; MTP remains paused. Initial CPU/fixture/link failures are
 retained and corrected, not counted as model failures.
 [Preparation and stage attribution](development/validation/qwen-row-service-credits-preparation-2026-10-22.json).

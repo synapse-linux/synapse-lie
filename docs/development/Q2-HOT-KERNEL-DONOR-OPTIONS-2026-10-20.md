@@ -1237,7 +1237,8 @@ cannot trigger expansion. Wall time includes read/decode/scheduling and is not
 an isolated device-service measurement or a justified optimal1ms threshold.
 22normal+22sanitized CPU checks pass; normal flag-zero code/relocations, ABI2,
 all numerical bodies/module and retained R223 products are unchanged. Private
-bench/server and separate readiness-observer clients are prepared. No GPU launch,
-performance admission or production default change yet. The next full128K
-comparison uses normal R223 as its immutable control. All16families remain open.
+bench/server and separate readiness-observer clients are prepared. R226 has
+subsequently admitted the frozen full128K comparison with normal R223 as its
+immutable control; performance/review/closure are pending. No production default
+change or performance admission yet. All16families remain open.
 [Preparation, failures and selected-stage attribution](validation/qwen-row-service-credits-preparation-2026-10-22.json).
