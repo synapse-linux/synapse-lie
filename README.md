@@ -1,11 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
-The [bounded PLE parallelism comparison](evidence/q2-ar-prefill-recovery-20261019/r216-row-parallelism128k/REPORT.md)
-is running through 128K with the same numerical module and PP2048/TG128
-contract. It tests 32 versus 64 existing C17 readers after CPU value/lifetime
-and sanitizer checks. Performance, resource disposition and promotion remain
-pending; selected production defaults are unchanged.
+The [bounded PLE parallelism comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PARALLELISM-128K.md)
+completes 512 original-model jobs through 128K, independent review/replay,
+85 verified artifacts and external retirement. With identical numerical kernels
+and output IDs, 64 readers improve mean PP in 61 of 64 contexts; at 128K,
+631.968 becomes 807.101 t/s (+27.712%). The three early negative PP means,
+strong sample reversals and small AR losses remain visible. These results
+require a qualified service-aware selection policy before global promotion;
+the selected production default remains 32 readers.
 
 The [upload/runtime residency audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#13-r215-separates-upload-initial-cache-state-and-later-residency-loss)
 completes two further 128K diagnostic walks and 41 verified artifacts. Weight

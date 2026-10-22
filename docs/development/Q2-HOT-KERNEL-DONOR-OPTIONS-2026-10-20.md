@@ -1122,5 +1122,12 @@ for the private BF16/160 default-reader qualification; decode-sized16-row
 requests do not become64reads. A full32-worker software queue does not prove
 SSD bandwidth saturation. Same executable and numerical module, full128K
 PP2048/TG128 ABBA, separate observation and explicit lifecycle/resource checks.
-The plan is admitted; results and default disposition are pending. This does
-not close an item or replace P01/P05/P07 numerical priorities. [Scope](../../evidence/q2-ar-prefill-recovery-20261019/r216-row-parallelism128k/REPORT.md).
+R216 completes all 512 jobs, independent review/replay, 85 hashes and external
+retirement. PP means improve 61/64 contexts, including +27.712% at 128K;
+2/4/6K means regress and the 2K pairs reverse sharply. All favorable cells,
+small AR guard losses and slow samples remain retained. Default stays at 32
+readers until a service-aware policy is qualified; an 8K threshold fitted to
+this corpus is not justified. Reader-owned cost is +262,912 bytes, excluding
+thread stacks. This closes one comparison, not R02 or any of the 16 proposal
+families, and does not replace P01/P05/P07 numerical priorities.
+[Full results](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PARALLELISM-128K.md).

@@ -1,6 +1,6 @@
 # DS4 / synapse-lie coordination
 
-## October22 — R216 bounded parallelism comparison admitted
+## October22 — R216 comparison independently closed and released
 
 Plan`80507f1258eecc62aacb63990e3b0f0b573cc8e4bc46a3965f90cc70cbdd564e`
 admitted04:31:33Z on R215 strong`6b9fe324`/release`563a9844`, with matching
@@ -8,9 +8,15 @@ registry, boot, model identity and empty KFD before stage. Supervisor13340,
 start4466002 owns only the eight frozen128K walks: two warmups, four measured
 PP2048/TG128 ABBA and two separate TG1 diagnostics. Existing C17 reader32/64
 is the sole candidate delta. Original-five-FD/GLM-off waivers remain; no
-held/released-lock claim. CPU98C and bounded owned groups; collection/review,
-strong closure/release/external checks pending. No future grant, remote build,
-model modification, cache eviction, tuning or foreign cleanup.
+held/released-lock claim. All 512 jobs, review, launcher and saved-data CPU
+replay exit 0; 85 collected hashes verify. Strong closure
+`eb89c066924c3d1a4b59c53a8618c3c9b830aa82dadc4ae2e91a5e2f55baa64e`;
+release `64a25a31168e9c23c81ecbad237da90254889a64ec34936b2c37e138ffaf20fa`
+at 05:25:28Z. Independent two owned PID/start/group scans, empty KFD, free
+ports, unchanged model metadata and matching registry tail pass. No owned
+GPU job, waiter, reservation or future grant remains. Production stays at 32
+readers; gains and early sample instability are retained in the result report.
+No remote build, model modification, cache eviction, tuning or foreign cleanup.
 
 
 ## October21 — R193 failure closed; corrected R194 qualification closed

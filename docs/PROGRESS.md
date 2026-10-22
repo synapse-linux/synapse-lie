@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## October 22 — R216 tests bounded PLE delivery parallelism
+## October 22 — R216 parallelism comparison closed through 128K
 
 R02 now has a concrete32/64-reader candidate using the existing C17 pool and
 unchanged BF16 rows, cache policy, GPU kernels and original model.12private
@@ -9,14 +9,28 @@ values, cancellation with all readers blocked, short I/O and checked retirement.
 The initial fixture setup/link failures are retained. Driver/stage negative
 controls pass; numerical module is identical to selected R201/R202.
 
-Frozen plan`80507f12` is admitted at04:31:33Z on the closed R215 predecessor.
-Two warmups, four PP2048/TG128 ABBA walks through128K and two separate TG1
-observers are running. Small decode requests still issue only their own jobs;
-extra pool lifecycle/memory/CPU and complete PP/AR outcomes require measurement.
-No gain/default promotion or family closure yet; all16proposal families remain
-open. No model/cache mutation, remote build or tuning. Original-FD waiver
-applies without lock claims; automatic strong closure/release and independent
-external checks remain required. [Frozen scope and checks](../evidence/q2-ar-prefill-recovery-20261019/r216-row-parallelism128k/REPORT.md).
+Frozen plan `80507f12` completes two warmups, four PP2048/TG128 ABBA walks
+through 128K and two separate TG1 observers: 512 jobs, 85 verified artifacts,
+independent review/replay and external retirement all pass. PP means improve
+61/64 contexts; 24 have both adjacent pairs favorable and 10 have disjoint
+observed ranges. At 128K, PP is 631.968 to 807.101 t/s (+27.712%). At 2K,
+control samples 1633.074/702.207 and candidate 655.251/1609.353 reverse sharply;
+all slow samples and negative 2/4/6K means remain. AR has 19 negative means,
+including seven contexts with both adjacent pairs negative. No context threshold
+is fitted from one corpus and evolving page-cache history.
+
+Reader-owned bytes increase by 262,912 (OS thread stacks excluded); sampled
+threads rise from 36 to 68. The separate observer's exposed waits total 81.833
+versus 39.083 seconds, but its different page history cannot causally explain
+another run's throughput. No measured SSD bandwidth is inferred. Production
+remains at 32 readers pending service-aware admission and the small-request AR
+guard. All 16 proposal families remain open; P01/P05 numerical work and P07
+long-context attention remain separate priorities.
+
+Strong `eb89c066` / release `64a25a31`; external owned PID/start/group scans,
+KFD, ports, registry and model-stat checks pass. Original-FD waiver applies
+without lock claims. No owned GPU work or future grant remains in this scope.
+[Complete results and raw spreads](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PARALLELISM-128K.md).
 
 ## October 22 — upload excluded; initial cold pages and later cache turnover separated
 
