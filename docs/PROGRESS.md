@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — retained 128K evidence audited for stability and timing boundaries
+
+CPU-only reanalysis rehashes 17 frozen R212 artifacts and checks all 512 native
+jobs. The same RANDOM binary takes 149.914 and 98.165 seconds of prefill across
+identical 64-point walks. Within-policy variation exceeds the mean policy delta
+at 40/64 PP and 57/64 AR depths. The two-walk aggregate is PP -2.576%, AR -0.163%;
+individual positive cells and every slow sample remain retained. This establishes
+the need for service attribution, not an alternative context-based selector.
+
+The recorded outer-core minus inner-phase PP enclosure is at most 0.505 ms,
+AR enclosure 1.593 ms, and admission queue 0.0465 ms across measured jobs. Those
+boundaries cannot directly explain second-scale stalls. Temporary checkpoint
+capture/restore costs are separate; peak payload is 3.897 GiB at 126K. Source
+and records show one carried checkpoint, not one retained snapshot per depth.
+Sampled available memory stays above 64.03 GiB, but this is not file-page
+residency or proof against indirect cache interference.
+
+The existing deep audit now gives explicit evidence gates for R02 file service,
+P01/P05 dense and HC numerical work, sustained ordinary AR, and P07 deep-context
+attention/indexer. All 16 families remain open; composition/256K/C1-C8/task
+acceptance remains separate. R213 has read-only capability discovery and an
+unqualified collector draft only: no trace activation, GPU work, kernel/default
+change or performance claim in this audit. CPU analysis peak 78.875 C.
+[Analysis and next steps](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#8-r212-stability-and-measurement-boundary-audit).
+
 ## October 22 — R212 buffered advice measured through 128K; default unchanged
 
 The same-source NORMAL/RANDOM comparison completes eight full corpus walks:

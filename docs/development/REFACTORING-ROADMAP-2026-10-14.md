@@ -476,6 +476,16 @@ are unchanged.
       audits remain separate from physical I/O/throughput claims. This closes
       one mechanism, not R02 or the existing16families.
       [Complete evidence](validation/qwen-row-random-buffered-2026-10-22.json).
+    - [x] Independent R212 stability/boundary audit:17 frozen input artifacts
+      rehashed and512native jobs rechecked without another GPU run. Same RANDOM
+      walks take149.914/98.165sPP; within-policy variation exceeds mean policy
+      difference at40/64PP and57/64ARdepths. Full-sequence PP-2.576%/AR-0.163%
+      does not replace individual depth results. Core PP enclosure<=0.505ms
+      excludes that boundary as the direct cause of second-scale stalls;
+      checkpoint capture/restore and their possible memory interference remain
+      separate. R213 tracepoint collector is unqualified preparation only.
+      [Audit](validation/qwen-128k-stability-audit-2026-10-22.json).
+      This closes analysis, not an optimization or any of the16open families.
     - [ ] Resolve the exposed dependency/initialization variance before model
       default admission:16–32K trace gaps reach1.3–1.9seconds at HC-combine to
       PLE-narrowing boundary. R208 measures C17 completion/read/cache counters

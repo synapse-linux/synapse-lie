@@ -19,6 +19,10 @@ address simulation into a measurement.
 The subsequent [R212 buffered-advice comparison](ROW-RANDOM-BUFFERED-128K.md)
 now completes 512 jobs and 85 hash checks. Its mixed performance and separate
 observers narrow the next intervention without changing the numerical module.
+The [additional stability and measurement-boundary audit](#8-r212-stability-and-measurement-boundary-audit)
+rechecks all 512 retained jobs and 17 frozen artifacts. It quantifies repeated-
+walk variation, checkpoint costs and core timing enclosure without another GPU
+run. The R213 file/block instrument remains preparation, not qualified evidence.
 
 ![Measured read concurrency and separate address-model analysis](ROW-READINESS-DEEP-AUDIT.svg)
 
@@ -406,6 +410,158 @@ three NPU proposals and two residual F32/scalar-SSM/PLE items. This is not a
 promise that exactly 16 more experiments will complete optimization. Current
 128K qualification, eventual 256K and C1–C8 delivery, and task-quality checks
 are separate acceptance work. MTP optimization remains paused.
+
+## 8. R212 stability and measurement-boundary audit
+
+The new CPU-only analysis rehashes the eight raw walk streams, their eight
+telemetry records and the frozen review against the strong-closure inventory.
+The strong/release identities match the published R212 record. All 512 jobs
+again satisfy the original C1 AR, one new PP2048 call, exact restored frontier,
+TG128/TG1 separation and owner-clock equations. This is a reanalysis of completed
+work, not another set of model requests. [Reproducible analysis](../../../../../../tools/analyze-q2-128k-stability.py)
+and [full portable result](../../../../../development/validation/qwen-128k-stability-audit-2026-10-22.json).
+
+The full measured walks contain identical useful work: 64 suffixes of 2048
+tokens and 64 ordinary-AR generations of 128 tokens. Their summed phase times
+are directly comparable for that complete fixed sequence:
+
+| Execution order | Row advice | Summed PP seconds | Summed AR seconds | Capture + restore seconds, outside PP/AR |
+|---|---|---:|---:|---:|
+| control-a | NORMAL | 124.269 | 301.230 | 8.071 |
+| candidate-a | RANDOM | 149.914 | 301.542 | 7.882 |
+| candidate-b | RANDOM | 98.165 | 301.799 | 7.585 |
+| control-b | NORMAL | 117.419 | 301.129 | 6.968 |
+
+Across both complete walks, RANDOM changes aggregate PP by **-2.576%** and
+aggregate AR by **-0.163%**. This does not replace the per-depth table: a full-
+sequence aggregate weights each chunk's actual time and describes this corpus
+mix only. In particular, candidate-a and candidate-b differ by **51.749 s** of
+prefill despite identical advice, input, binary and numerical dispatch. The
+control repetitions differ by 6.850 s. Averaging cannot establish what produced
+that difference.
+
+For each depth, compare the absolute mean policy difference in milliseconds
+with the larger within-policy two-sample difference. The within-policy
+difference is larger at **40/64 PP** and **57/64 AR** points. The two adjacent
+A/B comparisons reverse direction at **28 PP** and **29 AR** points. These are
+descriptive consistency checks, not confidence intervals or 64 independent
+experiments. They explain why a policy selected from a few favorable depths
+would be fragile. Positive component results and positive cells stay retained.
+
+The 2K candidate AR observation at 24.1325 tok/s is real in the saved record.
+It does not establish a phase-wide 6.816% decode regression: the other candidate
+sample is 27.7219, and the entire candidate AR sequence is only 0.163% slower.
+Its cause remains unattributed; it is included in every relevant total.
+
+### Timing, checkpoints and memory
+
+The maximum difference between the whole-core prefill interval and the inner
+prepared-phase interval is **0.504637 ms** across the 256 measured jobs. The
+largest corresponding AR enclosure is **1.592555 ms**, and the largest recorded
+admission queue time is **0.046419 ms**. Thus these measured boundaries cannot
+directly explain the second-scale PP spread or the roughly 0.68 s 2K AR outlier.
+This does not rule out a delay inside those intervals.
+
+Temporary prefix checkpoints are distinct from serving-cache retention. Their
+capture/restore costs are included in job total and recorded separately from
+PP/TG. The largest retained payload is **4,184,320,092 bytes**.
+At 126K it is 3990.479 MiB, approximately 3.897 GiB. The final 128K point restores the
+prior checkpoint and does not capture another. Source inspection shows that
+`sample_impl` releases its previous checkpoint handle after submission;
+`lie_core_checkpoint_begin` retires the job's resume handle before new prefill.
+This is not a growing list of one snapshot per depth. At 128K the four restore
+durations are about 52–65 ms, already excluded from PP/TG by the unchanged
+contract. Do not remove that exclusion or change the historical benchmark.
+
+The sampled `MemAvailable` minimum is about 64.05 GiB for the measured processes,
+and all eight walks stay above 64.03 GiB. That is an estimate including
+reclaimable memory, not 64 GiB of idle RAM or a residency guarantee for the PLE
+table. [Linux's definition](https://docs.kernel.org/filesystems/proc.html#meminfo).
+The retained telemetry does not provide file-LRU eviction/refault, memory-PSI,
+per-task blocked stacks or compressed-worker CPU attribution. No global
+out-of-memory cause or harmlessness of checkpoint memory can be proved from
+`MemAvailable` alone. Indirect cache interference remains a hypothesis.
+
+## 9. The diagnosis must separate service time from useful GPU work
+
+The table below summarizes the retained R207 control GPU attribution. It is
+diagnostic elapsed device work, not a second unprofiled throughput comparison.
+The individual family sums reconcile to the stated kernel totals; all symbols
+are classified. Stored tensor types must remain distinct from F16 computation.
+
+| Numerical family | PP2048 at 2K, ms | PP2048 at 128K, ms |
+|---|---:|---:|
+| Routed experts and preparation | 393.483 | 380.996 |
+| HC projection and mixing | 342.861 | 340.666 |
+| Dense projections using F16 operands from mixed original storage | 313.040 | 307.754 |
+| GDN/PLE recurrent state | 127.289 | 122.220 |
+| Attention and indexer | 45.716 | 335.822 |
+| Q8 dense projection | 43.205 | 45.285 |
+| Remaining explicitly classified families | 19.356 | 20.063 |
+| Total kernel interval union | 1284.950 | 1552.805 |
+
+Two consequences follow without assuming a memory-bandwidth ceiling:
+
+1. Removing PLE waits is necessary for stable PP, but cannot be the whole speed
+   plan. A 2300 PP target at 2048 new tokens allows 890.435 ms. Even without gaps,
+   the observed 2K kernel union would require about 30.7% less numerical time.
+   This is a budget against a diagnostic sample, not a prediction or a device
+   limit. Small HC changes remain useful, but a 2–3 ms saving cannot supply the
+   missing hundreds of milliseconds alone.
+2. The measured priority changes with depth. Attention/indexer grows from 3.56%
+   to 21.63% of GPU work. At 128K it is comparable to HC and dense projections.
+   Treating attention as permanently negligible because of a 2K profile would
+   omit an important part of the user's long-context objective.
+
+In the 128 current-module first-step AR observations, Q8 plus HC account for
+24.124 ms of 34.296 ms at 2K, and 23.962 ms of 35.284 ms at 128K. These are first-step
+means of the two diagnostic arms, not sustained TG128 results. The existing
+historical 2048-step replay evidence supports the same family priority. The
+already-selected K-cooperative Q8 body must not be proposed as new work; the
+remaining generic Q8 shapes, vocabulary consumer and HC projection/writeback
+need their own reached-shape and complete-cost analysis. A current sustained
+replay trace remains the missing acceptance evidence for their precise ranking.
+
+## 10. Concrete next work, with evidence gates
+
+The existing 16 families remain the inventory. They are not 16 known remaining
+experiments. The next work is ordered as follows; no new roadmap numbering is
+introduced and no family closes with this audit.
+
+| Existing item | Concrete missing evidence or implementation | Exit condition |
+|---|---|---|
+| R02, PLE file service | Attribute the same owned rows to file-page population, actual compressed extents, block service, blocked time and decompression where observable | Explain the slow consumer interval without substituting whole-device traffic or another pass; then test one lossless reader/retention policy |
+| P01/P05, short-context PP | Reached dense and HC projection/writeback redesign beyond already selected norm/epilogue fusion | Complete component latency improves, actual shared caller selects it, and paired unprofiled whole-model cost confirms the supported phase |
+| P01/P05, ordinary AR | Current sustained replay attribution and one exact shape/format variant over the remaining dominant Q8/HC bodies | No MTP or PP dispatch spillover; numerical contract and full consumer cost pass; preserve small reproducible gains |
+| P07, long-context PP/AR | Attribute index selection, mask preparation and attention separately on the retained long-context shapes | Preserve masks, ties, tails and split behavior; preparation plus compute improves in the corresponding depth cells |
+| Composition acceptance | Combine only compatible admitted variants, then verify the canonical walk and the explicitly requested wider regimes | Retain all slow samples; 256K, C1–C8 and task quality are separate from this 128K AR screen; MTP optimization stays paused |
+
+P02–P04 remain material expert work, but another prefetch/tile variant needs a
+distinct measured delivery or reuse deficit. R01/R04 multi-session/scratch and
+R03/N01–N03 GPU–NPU work need their own ownership, transport and contention
+evidence; they do not substitute for the large measured C1 costs. The lossless
+F32 exponent-packing proposal still needs a GPU consumer and a separate
+activation/accumulation contract. No new lossy conversion is selected.
+
+R213 preparation has only discovered read-only host capabilities and drafted
+an FD-owned tracepoint collector. It has **not** started a model, enabled a
+trace or supplied performance evidence. Its current draft still needs explicit
+throttle/error handling, strict record/schema validation, local fixture and
+overhead qualification. The available block issue/complete schemas contain no
+unique request pointer, and block-device events do not themselves identify a
+model inode. A `(device,sector,length)` match can be ambiguous. Btrfs extent-
+map cache hits can also omit on-disk extent-detail events. Coverage gaps must
+remain unknown, never become zeros or claimed model I/O.
+
+The intended bounded diagnostic must therefore report file-specific evidence
+separately from device-wide context, reject lost/throttled/truncated traces,
+verify private-file attribution before original-model use, and quantify its
+own perturbation. Existing metadata establishes available mechanisms, not the
+share of latency spent decompressing. There is no justification yet for
+rewriting the original checkpoint, changing mount options, issuing unscoped
+direct-block reads, enlarging queues or declaring storage bandwidth saturated.
+[FIEMAP's encoded-extent contract](https://docs.kernel.org/filesystems/fiemap.html#extent-mapping)
+also prevents interpreting encoded extent spans as directly readable payload.
 
 ## Reproduction and evidence boundary
 

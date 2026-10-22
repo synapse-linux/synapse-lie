@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+An [independent 128K stability audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/READINESS-DEEP-AUDIT.md#8-r212-stability-and-measurement-boundary-audit)
+rechecks all 512 retained jobs and separates repeated-walk variation, checkpoint
+costs and core timing boundaries. It starts no new GPU work and changes no
+production default; file service and dominant numerical costs remain distinct
+optimization priorities.
+
 The [buffered NORMAL/RANDOM comparison through 128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-RANDOM-BUFFERED-128K.md)
 now completes all 512 original-model jobs, independent review/replay and 85
 verified artifacts. RANDOM is executed on the intended private descriptor but
