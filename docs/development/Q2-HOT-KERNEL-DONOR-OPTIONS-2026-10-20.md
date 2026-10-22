@@ -1295,7 +1295,10 @@ open, MTP optimization stays paused, and the normal R223 product is unchanged.
 - [x] Implement one private P07 key-reuse instance across two adjacent queries, preserving each native F32 tree and causal boundary; native singleton decode stays separate.
 - [x] Audit actual code objects/resources and prove pair/row/key ownership; R232 captures the actual loaded images and matches frozen hashes.
 - [x] Qualify full score arrays and stable top-k masks, odd/tail/budget/empty boundaries, changed-input graph replay, rejecting oracles and complete score+mark latency. R231 fixture stream race is fixed in R232 with identical device function bytes. Independent replay/25hashes/external closure pass.
-- [ ] Only after a qualified benefit, integrate the shared C17 plan/caller and qualify original-model PP2048/TG128 through128K plus decode guards.
+- [x] R233 integrates one owned HIP/C17 implementation shared by component fixture, diagnostic bench and diagnostic server; all1237native device occurrences remain intact. Nine CPU/source/sanitizer checks pass.
+- [x] R234 requalifies the exact model object with full arrays, independent replay,25hashes and external closure. Benefits remain at8K/32K;128K stays negative.
+- [ ] Qualify the shared phase/position hypothesis on original-model PP2048/TG128 through128K, with actual new/native selection, unchanged decode and loaded-image evidence.
+- [ ] Promote only the accepted model envelope into normal delivery and verify it against the selected R223 product; retain the original path elsewhere.
 
 This is the next mechanism in existing P07, not an added roadmap family or
 performance claim. Remaining P01/P05/R02 and all16families stay open; MTPpaused.
@@ -1309,3 +1312,12 @@ path. A shared C17 phase/position selector and actual-model PP2048/TG128
 qualification remain unchecked above; no unmeasured crossover, model gain,
 global default or family completion follows.
 [Full arrays/timing validation](validation/qwen-indexer-query-pair-2026-10-22.json).
+
+R233/R234 extend implementation and component evidence to the exact shared
+model object without admitting the model hypothesis. Its internal selector
+tests ordinary2048-row prefill at8K..32K and keeps all unqualified routes
+native; the interval remains an actual-model hypothesis. A separately frozen
+128K comparison is still required. The original R231 failure, rebuilt batch
+consumer after the C++ signature change, native functions and both component
+timing histories remain retained.
+[Shared-owner component](validation/qwen-indexer-query-pair-shared-2026-10-22.json).

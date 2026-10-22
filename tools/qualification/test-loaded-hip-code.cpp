@@ -6,6 +6,13 @@
 #include <cstdlib>
 static std::array<std::vector<unsigned char>,2> images;
 static unsigned mode=0;
+static unsigned main_calls=0;
+static int main_result=0;
+extern "C" int __wrap_main(int,char**);
+extern "C" int __real_main(int argc,char** argv) {
+ assert(argc==1 && argv && argv[0] && std::strcmp(argv[0],"owned-fixture")==0);
+ ++main_calls;return main_result;
+}
 extern "C" hsa_status_t hsa_ven_amd_loader_loaded_code_object_get_info(
     hsa_loaded_code_object_t object,hsa_ven_amd_loader_loaded_code_object_info_t key,
     void*out){
@@ -56,6 +63,20 @@ int main(){
  mode=2;auto invalidbase=prepare("base");reject([&]{lie::qualify::capture_loaded_images(invalidbase);});
  assert(std::filesystem::exists(missing/"loaded-codeobjects.json"));
  assert(std::filesystem::exists(invalidbase/"loaded-codeobjects.json"));
+ // The wrapper follows the exact original main once, preserves failed exits,
+ // leaves capture disabled unless requested, and fails missing image evidence.
+ char marker[]="owned-fixture";char* argv[]={marker,nullptr};
+ unsetenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
+ assert(__wrap_main(1,argv)==0 && main_calls==1);
+ auto capture=prepare("wrapped");mode=0;
+ assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",capture.c_str(),1)==0);
+ main_result=7;assert(__wrap_main(1,argv)==7 && main_calls==2);
+ assert(!std::filesystem::exists(capture/"loaded-codeobjects.json"));
+ main_result=0;assert(__wrap_main(1,argv)==0 && main_calls==3);
+ assert(lie::qualify::code_input(capture/"loaded-parent-storage.hsaco")==images[0]);
+ assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",(root/"absent").c_str(),1)==0);
+ assert(__wrap_main(1,argv)==1 && main_calls==4);
+ unsetenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
  std::filesystem::remove_all(root);
- std::puts("Mock loader: 2 exact images, 6 negative controls; no GPU execution");return 0;
+ std::puts("Mock loader: 2 exact images, 6 negative controls, 4 main-wrapper paths; no GPU execution");return 0;
 }

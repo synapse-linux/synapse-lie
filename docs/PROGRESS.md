@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — Indexer shared owner built and component-qualified
+
+R233 moves the private scorer/binding into the owned HIP/C17 family; fixtures
+now forward to that same implementation. C17 owns the bounded ordinary-
+prefill phase/position/shape hypothesis, borrowed spans and launch geometry.
+The diagnostic executor supplies known host position without a device read or
+new synchronization. Existing batch consumers are rebuilt after its internal
+signature extension; all1237prior device-function occurrences/ABI/resources
+remain unchanged and one scorer is added. Bench/server share an identical
+numerical module. Nine final CPU/source/ASan/UBSan checks pass, with native
+decode, MTP, batch, vision, steering and captured paths excluded by contract.
+
+R234 links the exact model HIP object in the synthetic fixture: full arrays,
+independent CPU replay,25artifact hashes and external closure pass. Component
+latency changes−31.782%at8K,−13.531%at32K,+5.686%at128K; do not pool
+these samples with R232. The normal R223 default remains unchanged. Original-
+model C1 PP2048/TG128 OFF/ON, scoped launch proof, long/decode guards and
+normal admission remain pending. An optional qualification-only main wrapper
+captures actual loaded images after the unchanged client requests, outside
+benchmark intervals; four wrapper paths and missing-evidence refusal pass.
+[Shared-owner validation](development/validation/qwen-indexer-query-pair-shared-2026-10-22.json).
+
 ## October 22 — Indexer pair qualified; fixture stream race fixed
 
 R232 preserves original F32 query/score arithmetic, F16 pooled-key bits,

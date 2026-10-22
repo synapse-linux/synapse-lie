@@ -239,3 +239,9 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   third_party/gufo/qwen-hc-mix-parallel.json)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-hc-q8-norm-view-candidate-edits.json)
+list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_indexer_pair.c)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_indexer_pair.h)
+# The numerical instance/caller remain diagnostic-only until model admission.
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES include/lie/qwen_indexer_pair.h
+  src/models/qwen_indexer_pair.c kernels/hip/qwen_flash/indexer_query_pair.hip
+  adapters/gufo-state/qwen-indexer-pair-candidate-edits.json)

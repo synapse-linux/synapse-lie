@@ -1,0 +1,727 @@
+{
+  "schema": "synapse-lie.indexer-query-pair-shared-validation.v1",
+  "SPDX-License-Identifier": "MIT",
+  "date": "2026-10-22",
+  "status": "shared-owner-component-qualified-model-comparison-pending",
+  "plan_sha256": "ae8cd2ede17d3818b95f24cddbb453aea16f621d1939ab8f109f6cef22af6c5d",
+  "scope": "Private diagnostic only; normal selected R223 unchanged",
+  "C17_owns": [
+    "bounded phase/position/shape admission",
+    "disjoint borrowed spans",
+    "launch grids"
+  ],
+  "model_build": {
+    "passed": true,
+    "GPU_used": false,
+    "model_selected": false,
+    "production_default_changed": false,
+    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-indexer-pair-model-r233/synapse-lie-bench",
+    "binary_sha256": "fc2874f91529f727341ff2ccd0e6a1b1416bc43bd7f377866439a1ed01b1452a",
+    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-indexer-pair-model-r233/synapse-lie-server",
+    "server_binary_sha256": "45d94f92b054afcfd4bd6aaae4490ee243b19b498ffaf0e12afbafb0acaee080",
+    "parent_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-default-r223/synapse-lie-bench",
+    "parent_binary_sha256": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+    "hip_fatbin_sha256": "2a65e1b9b9a39192007556bd0117be3d123e7dcab832910f43ee7e68da6b07fd",
+    "parent_hip_fatbin_sha256": "dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168",
+    "actual_object_paths": {
+      "executor": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-indexer-pair-model-r233/provider-build/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/executor.cpp.o",
+      "kernel": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-indexer-pair-model-r233/provider-build/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/indexer_query_pair.hip.o",
+      "policy": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-indexer-pair-model-r233/provider-build/CMakeFiles/gufo_core.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_indexer_pair.c.o",
+      "batch": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-indexer-pair-model-r233/provider-build/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/kernels/rocm/batch.cpp.o",
+      "capture_wrapper": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-indexer-pair-model-r233/capture-loaded-main.o"
+    },
+    "object_sha256": {
+      "executor": "3eff4fe01817c3e38615daf4296ac20efee24f52b9dff743aa1fa6ab34ab1b2c",
+      "kernel": "f96ee3ea897b25b2eb9e9664d9bff8b0d1ac9039ad1514a31818098852f2031c",
+      "policy": "d34585974ebd4ef010e39a401156b76bbf5d7c09598a1ec39e63f2c3f596e0db",
+      "batch": "2e0b05de37d0fd89f3f6f464c75d643326fc359356d186670f521844e4058f7e",
+      "capture_wrapper": "9df45e31c22a37705410b23f180aea8ce49a34cdc86262e5a8de13d9f6f48fbf"
+    },
+    "source_sha256": {
+      "include/lie/qwen_indexer_pair.h": "41e69272abf5069f55868aac32bd7fa12d9186303e385049c80dcadfbb68b7fb",
+      "src/models/qwen_indexer_pair.c": "2ed137726e8192d087d2a7edb682ceab4675f90c3535f969d2f3ac0996d70ed9",
+      "kernels/hip/qwen_flash/indexer_query_pair.hip": "3d8e7388b039412553d1333147feaecad8f4025c7993b9c10c78724b834d4456",
+      "adapters/gufo-state/qwen-indexer-pair-candidate-edits.json": "308aed4dc601d60eea08bc3dc562de2b5306bf7ab1f1d4ffb4b16c8036083f70",
+      "cmake/provider/Source.cmake": "2c5dd253555dad1809031c39bd11db2227600eae33ac45f41ba5a470ea5785d8",
+      "cmake/qwen-matrix.cmake": "8b98f1677f1e0b841567cd1c23fa3b2b75a3445fd90f8f13bb3edd39a208a4dd",
+      "cmake/gufo-runtime/CMakeLists.txt": "b5bfc990ef9c619d6347d243b15a5a874d18c7d9c16bafb1ac26908e4151f010",
+      "tests/qwen_indexer_pair_recipe.cmake": "936266426c878e4827af24f198d93e54f47ff5ba0a2e9bac11ffc32363c208b3",
+      "tests/test_qwen_indexer_pair.c": "dd900e22210a66f23bcc48457603e283cfba6a8198843f1facadb596c9e3d7f5",
+      "tools/qualification/capture-loaded-main.cpp": "8fadeb5e493a3645550dac459e5c2f261da91f3f5a034e2f8afb8890150bc612",
+      "tools/qualification/capture-loaded-hip-code.hpp": "44f79046062c61fa9b6fc1d02ee7bf3b762a1e7c05a9e4b13c35904bf88aad25"
+    },
+    "all_parent_numeric_objects_retained": true,
+    "shared_bench_server_owner": true,
+    "identical_bench_server_HIP_fatbin": true,
+    "parent_inputs_sha256": {
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/core-bench.o": "4086b9d86403a2103767d7d711c3042163c10e3d2e40ee8e461399d6c73be2e0",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/liblie_bench_native.a": "32ac9376099ff8d5fd16d6462bfe8d766fd41416fb3c07470eeb2f5031bfccb6",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/liblie_core.a": "b3804e222f7943e648a74d22258604590363a92c709dfd4f79b66b0e0f0dc64a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/liblie_kernel_plan_json.a": "b0152d1dfbaedadf908cc7cd4c34098e00cb4a6defb5ba3203fd8e2c3e656211",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/liblie_memory_live_linux.a": "702013d1c25507b3ad6d9233397c69769075b1c640f72716d8633f6e2b1ec374",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/liblie_model_config.a": "18bf4ab5fd1ac4737ae71aa40a505b8f49cd680ad8588caab53e011a96d57e4b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/liblie_retention.a": "30e71123da2c72a0bcf8b7e2234a91ebf3824a4268f8fe16e4d84ea83f682a1c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/liblie_runtime.a": "f55397f76381cf5a9a0db8f755086c400760a83a8da5ac9a70ec6f188865e0b4",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/lie-bench.o": "0974b244cfde7fad57a28d90e500cf3d7d3df866542f930c1970a320a04deae9",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-auto-cache-product-r130c/state-bench.o": "d74dfdd7b4a87ac2f86c74204d199cf5573ec26f1a23ad5bb09827f51d47d9ac",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-next-product-r201/libgufo_core.a": "4ccf7fc744010d906461452cb6643a91c08235ea8a9bde301e6f0bdb577d1c24",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-next-product-r201/libgufo_qwen38_flash_next.a": "4850cab136fb3ff31bfb82734675dbfc2bc48e9c2197a4102b658c30d32babe2",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-moe-next-product-r201/liblie_qwen_matrix.a": "c1b59046ab162cf63619b66f10d88a1c2a0c8ad837c2d1e13817380afecb8dc1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-default-r223/libgufo_core.a": "4ccf7fc744010d906461452cb6643a91c08235ea8a9bde301e6f0bdb577d1c24",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-default-r223/libgufo_qwen38_flash_next.a": "cc2b0b8703614dddb34207b7bbcce3b24b74dc077b6ba654ef738b193ecc7903",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-default-r223/liblie_qwen_matrix.a": "c1b59046ab162cf63619b66f10d88a1c2a0c8ad837c2d1e13817380afecb8dc1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-default-r223/synapse-lie-bench": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-q8-norm-default-r223/synapse-lie-server": "1b74a3bb1be95ae3c40601b8a884a2e3cf27ee6656f2a5f18344528d5bd58f37",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/actuator.c.o": "8a755c1e7728411033885ec874a113c1624652582b530e0bb6f6f69c734f2625",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/connection_transport.c.o": "06f223042e2d2b207cd5c3a034c60557e3f7a30d413a3a5085c05e8707583f32",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/debug_witness.c.o": "3fea6b85056a12ad5e426782026ccc172cc9c6f0c40c5207e459e9b0347bb163",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/event_delivery.c.o": "fdd1b6834ad48f63474a27c951a2e5db14882e554cd41af43af70ff1b29a20b7",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai.c.o": "5da5d59c48f039f8a821801d9980cad62578ad76f5a004e2ea36c9009f095515",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_admission.c.o": "f10dd00e93585766e37c2fe7e459362dd45459c1750325f6165945792ee45ed4",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_admission_bridge.c.o": "5787348e113be652968d25ca568f0b57747845bc6721ce11adb8a4d79dcc907d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_choices.c.o": "878165132480badf25c899b45fc858d919a9de1cd950082d79750ce4bce8d049",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_models.c.o": "2ccecd7407a5b1afac02c1ef88aeda04a5e0865dda6efcb40cfe7b406db42b5f",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_replay.c.o": "7faf8affbc5cd13a3d0bdee071e769e13006fb7de0dbd0d02b32e430d3702740",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_request_options.c.o": "1f6d2c73c6eb77eac25ac45abccde15902473a9b22f015169b7a3453feaaa4d1",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_single.c.o": "eef8e2a071cc0268c06cbe6c1091cc774a65d1041a0d40609c2cc2175a9374a3",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_steering.c.o": "0bcdc2a96029b6f32f35364b6bc7fab5a2105e02191fdcbf5feb99034a8f63ca",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_steering_parse.c.o": "bf10b213fe334a5d72c5d176599e96d3321f9c56bb61cdb2a061f916936cbb79",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_steering_wire.c.o": "87db7d1f0589dc557caa81e740cfea5bbd1859cb6019e2282bbe9644c8bbb76e",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_stored.c.o": "75c3fc29f57e64459a8185eed3ca11b4d88a34a44f3f28bd78842e2c6ee24281",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_stored_metadata.c.o": "766f99554c23ec6fce0be6f69bf3ff072e19aac9e6cc231883bc2b30cca5ed40",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_stored_wire.c.o": "fc832e29d5e102ae52d366b1419bfe6ef39ea9059a4585fd20ec0e639d103326",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/openai_wire.c.o": "fc8283cfabb69673fd8e997fcae781263be3a778c96a52a5f533159ebffd56c4",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/request_admission.c.o": "4bb9aeb4eee20f697242b64112fa440071420a1f69f8dd6fb4446711271812f7",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/request_lifecycle.c.o": "fac340965b0f50115ff482b492f93b48ce453b23676d00e83711bb01392eb051",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/request_transport.c.o": "a02b9095ada2ce9c499f5620f7cd3a0eb9a02af715d369ee815d8be91c51d935",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/response.c.o": "971cf755cf50698e7d4c1d8196a3a0ec637f1d02bbf0dbe0e4cace361d8a23f6",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/server_options.c.o": "cc650fb8c05ce4682055cde88345d80982e85c2b0d8e151fda2c78df03b75947",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/server_views.c.o": "14f8826dddb446c940667dbfb999f6807a7e6000aec6c1b305ec7d5882fc8bf5",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/stored_admission.c.o": "6fb6e7506766fc0a718bec46e55e88aec0b531f41ed83802b9a925b978c623c0",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/stored_job_attach.c.o": "f9d527812aee2e4e78c356cc00a5b4002c7bbd30998cb31aaae0a021789a7133",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/stored_lifecycle.c.o": "415855dc2e097fb0422aef9bcdc6abe0309a541acdbda1449831eeb1ea7c638b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/stored_record_prepare.c.o": "68f824f557ee71f5f832cfe17c0fe932559bed4b8f98b011d82a26fc558a995f",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/telemetry.c.o": "b8b749dc8df30e33f15c64e64a06b3743c6fc5cbea7596fe2cecc7970ee72c02",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/telemetry_bridge.c.o": "1388a52ab00dc02e35d449ee65763dfe9c9e00e6a112f13ccb8cd58d16531b85",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/telemetry_detail.c.o": "5e2b848e990f46711a4415b6e44dc2151b17d7ba0e0d116205bf08d135fc21f7",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/telemetry_registration.c.o": "80b54c6dfd4a780677215833399dff15fdca885f57c98433c6ac081b667c2e7c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/http/url.c.o": "867470c50b2c7f4f47d4c259bd32c6d5a433ba613f1f117f83407b99b1d5b1e5",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/CMakeFiles/synapse-lie-server.dir/src/server.c.o": "3a1ed9a52e60b3c884a9c2a28341f50427f838c6519bf68ed563e0809a6bd9fa",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_byte_bpe.a": "02a6f2e546e51315c14665a0068f763c5ad26a64eacee29e4fbf913cc3e7f756",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_chat_history.a": "c7a88f856cbdcad6da8d304a53e97ca9a2cad443b1a8682021321f6bd637b201",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_dispatch.a": "d621891075b873e0de142d1951c5defd9f698b0696174ec06886539a93cd22a8",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_file_mapping.a": "54c339d2a34fa90bfe03481abe09d454a8737a017bef4f0665de75062759fe69",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_flow.a": "65dd03c1435230f6ba924efaf2cf9569c31fa0c23ba820aff983005b26cc4309",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_gguf.a": "762a58680f6f6d6fd767241cafccc294be7cec06016fbcdec13b4d6fc7f546db",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_gguf_geometry.a": "be078091a0afd2c8cc81d976bde6fe420f4abff5ef9908596ecd08b2b8e868fa",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_gguf_metadata.a": "767aed7c13fd3b769ab53efef8d91b0d329a80bbec7dc3921f925cb5c56a3ca2",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_gguf_reader.a": "39726dd8bde253b3912f5d317ab9f5d95e9ff241cddb71a61860dafb27e436a5",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_gguf_tensors.a": "6ded6f2d96a4d7e3aa8c863ed67950fd4acc1f0abf0bb16e3fe0bc8d61875bde",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_grammar_unicode.a": "edf47f7affdf6a8b4f48fffc0ac30de204356304307c827b793371f130e41983",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_gufo.a": "387d4bf97ced453bfc7b3253d147f1a9be7d94c62ff67c4f4cfcbccc206e4218",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_inference.a": "80969de9680ed6e6590882a4a5e9c6879985964190f063e5208db24a3db52ab8",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_kvc.a": "8f175cdba411014b75fed5d6e47c375e8337205a6a601f2445cc86816066f4bb",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_memory_live.a": "5eff7b850cf9eb99b77e02a1996c8766e33fc69277cadf45cff34ead563140b0",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_metrics.a": "4ea8e12ce4d800690ce2b716a79adf6accc2c51ada19fb9016e627141bc4ec02",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_model_files.a": "00d708168f740308bd385c685418c2df511d7a7b4123ddcbab221d4d69cc9873",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_model_open.a": "50e2de3dd042fa6428d190ea8b6bd2b5c42892451b53c9f6a7b1ec2964921401",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_model_root.a": "5bc4a8d571f4e4348dc1dca337088cacbb763d8ba1d59fde051986661d736a7b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_prompt.a": "7452705f8548fc1fb33a546210f4dbfeb5059e1a0a37573d5107915c70c6f3d5",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_prompt_policy.a": "8594299d33196b327224e72172e97c671d56562f3aaa29f413f40a2b94824bd7",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen35_split.a": "d399799b1bb97ae3be19de2748d9412d87a00504d5425e6ae9cc17f47ab3e6a6",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen_chat.a": "5a11ce94aae6a06eb3c901f61422d589f440e9160cf74061c57e62be33889eed",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen_gguf_catalog.a": "297382f68fd8d672f827b4ffaf1ab41cc5cb0d65650c21c41be758e400692b4f",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen_kvc.a": "5e38cdae52f1dd6f6281cdc53666b34eec86f76c1174f74914bd7c86e59b1a97",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen_model_construction.a": "bf26ad682f7f18d478367b075e57379ceb07dffdbf2ca3a557fcedb917b0ac7b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen_mtp_batch.a": "77ac0825ecc06c029597f801a88bc69206a302e367837636da5e32079c24d10a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen_ngram.a": "3d625d2b902808c5baf2fc96276beddf9a933bf9c8e3202be4853b5714fa432b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen_session_control.a": "5be682553f70aef79163bef4bf6d8f7fb596047a6362b7321f21a2b20699a78e",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen_state.a": "b76caffd831dfe06cd030131b8a2ebdf7cb55a603603fb9d4ee3ffd677c06016",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_qwen_tokenizer.a": "4f4ad8aabaa4af18d2263b3bf554cb610da82751645f7e61d3dcc6b6e0958fc6",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_reasoning.a": "ae5f449350d786cc8c876ea1307d795a75fbd5b5d3292ba9eec9e08083265d53",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_release_plan.a": "f01c014aaa50883fa232494885b47d38c18ae2d7c400cff59bafc86185808992",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_resource_slot.a": "4af4c93b337b6fd452b7bf055370a18868bc17bd876662bc67190ce3a2e2cef0",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_rope.a": "8bc586bb1a23d28ac3301bb14b6a7c3082b6d6a1d825e332490f8933e6031538",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_row_gather.a": "f5dbb10616cbafc607cbcdbb514ff34917305b3753d0994c4e675fcbff6acb0f",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_row_reader.a": "7a729d8e597eb3d31944695839877b3afeeb2596e21092e08d589ea7c04765dc",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_sampling.a": "db5ec191675d64da646c5ab0b1b27cc55ee9f08c56e4eca7fa6cae848207ce9a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_scheduler.a": "b24aca4dfb5bec78eb43c061aa615658c182171d804766c4c1b403435449347c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_sequence_policy.a": "a1bafde6e111b5d81ece4261ffabdb64c1fb8680703af11bf58b8a64d7f1afb3",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_session_storage.a": "a6b4f69751d01b07681ce7425375a8319e42ff4b6392571abd42a04eeee8750f",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_state.a": "d6bb0212eaafdf9e6b1b3e05c98e71c7841de2ca2442d32444c763975432d908",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_steering.a": "cbd08aa5c549d5520250cda16ddb911b0b0623f7f1a01a24add0f2f04d483734",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_steering_state.a": "35ad643d13a1114c2d2e50637bb6896fc20d91e7822f5cb5ec98c4caade9f7cc",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_store.a": "4dc282eedc9857a58f12fe1a003f111d7703b78bdc4be3860fdfbe7a9539066b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_text.a": "37feda6db38ba9ae75c40776fa41312b5494ad107c34e04f4097739362bded69",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_tool_arguments.a": "f4165b09128ff8ace7594dc960074379643011a727f52f98926db6c73773563c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_vision.a": "281803dc1abafdcf14da6590787222544b4cfb64a1137c30b4b33762192a4f27",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_vision_image_decode.a": "e634d98e1a6454f354d7de5bac29dfdde951fc8a767251326b5f29dffeb1de7b",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_weight_decode.a": "14d4cff4f6414df557eb6689f89d8a6a3761a40ce1491054a86749a8c89ff785",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_weight_upload.a": "c73d2646236a68cb6d426ae89864e64bc99061f6a31cd4e673ddcbdaa255c9c7",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/liblie_weights.a": "9ec28137960945c73aadf4cd88424c048dde12315cc9ecc5425475b7c579d428",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-product-r77b/third_party/libuv/libuv.a": "3917e193667426b0a9c0df89b0743a370b9861a407b4ae00f97b5a761eabd5d0",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-planar-decode-r77b/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a": "aec98a32912743701085a060f397ee8f3e2b97ef796ad20e27509f9c98a6933e",
+      "/opt/rocm/lib/libamdhip64.so.7.2.53211-3d9ef42": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea",
+      "/opt/rocm/lib/libhipblas.so.3.2": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f",
+      "/opt/rocm/lib/libhipblaslt.so.1.2": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3",
+      "/opt/rocm/lib/librocblas.so.5.2": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b",
+      "/usr/lib/libcrypto.so.3": "03526e3c2a358fb04de4297e0e89ac96af9d825c609c4ad752bde75adf64604b",
+      "/usr/lib/libcurl.so.4.8.0": "0126b6046cc17ae3b8a298397a348e43add21dd5c4d84a4d035e785eb2e060f6",
+      "/usr/lib/libicui18n.so.78.3": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022",
+      "/usr/lib/libicuuc.so.78.3": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27",
+      "/usr/lib/libjpeg.so.8.3.2": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665",
+      "/usr/lib/libjson-c.so.5.5.0": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e",
+      "/usr/lib/libllhttp.so.9.3.1": "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450",
+      "/usr/lib/libpng16.so.16.59.0": "da404854b03fe38b06f63dc19d99c8e573e3a724796e9f740bf999df932a5fae",
+      "/usr/lib/libyaml-0.so.2.0.9": "b5b99bfa486f3dcbb67e5a22b11ce3536e4bee576999d03f8d62a3b53612fda3",
+      "/usr/lib/libz.so.1.3.1.zlib-ng": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5",
+      "/usr/lib/libzstd.so.1.5.7": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    "original_inputs_unchanged": true
+  },
+  "static_module_audit": {
+    "passed": true,
+    "parent_module_count": 32,
+    "parent_function_occurrences": 1237,
+    "unique_parent_symbol_names": 1042,
+    "all_native_module_body_ABI_resource_multisets_identical": true,
+    "one_new_only_module": true,
+    "new_functions": [
+      "_ZN12_GLOBAL__N_121IndexerQueryPairScoreEPKfPK6__halfPfjPKjjjjj"
+    ],
+    "exact_qualified_body_and_resource_binding": true,
+    "shared_bench_server_device_bodies": true,
+    "negative_controls": 3,
+    "manifest_sha256": "27cf636688950b0e3381fc971233126a7f98ad0f53970127c58d09ab25bc3328",
+    "artifact_sha256": {
+      "build/q2-hc-q8-norm-default-r223/synapse-lie-bench": "87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e",
+      "build/q2-indexer-pair-model-r233/synapse-lie-bench": "fc2874f91529f727341ff2ccd0e6a1b1416bc43bd7f377866439a1ed01b1452a",
+      "build/q2-indexer-pair-model-r233/synapse-lie-server": "45d94f92b054afcfd4bd6aaae4490ee243b19b498ffaf0e12afbafb0acaee080",
+      "build/q2-indexer-pair-model-r233/provider-build/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/indexer_query_pair.hip.o": "f96ee3ea897b25b2eb9e9664d9bff8b0d1ac9039ad1514a31818098852f2031c"
+    },
+    "GPU_used": false,
+    "actual_model_launch_verified": false
+  },
+  "component_review": {
+    "passed": true,
+    "plan_sha256": "ae8cd2ede17d3818b95f24cddbb453aea16f621d1939ab8f109f6cef22af6c5d",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "exact_score_mask_bits": true,
+    "full_array_pairs": 56,
+    "encoded_operand_records": 28,
+    "mask_rows_checked": 8253,
+    "ranked_live_scores": 172951380,
+    "F32_FP64_witnesses": 320,
+    "FP64_max_abs": 6.7860799788377335e-06,
+    "compared_parent_bytes": 2146759072,
+    "timed_full_array_comparisons": 504,
+    "timed_lossless_reference_records": 126,
+    "references": {
+      "19": {
+        "rows": 512,
+        "start": 7680,
+        "score_sha256": "5d7c4736913dc29c7369235cb60afb56f7252c0d2f4c8d82d45790a554891ad1",
+        "mask_sha256": "e81528bedc9fbbb5e2a1b196508e1da1000a706582d7a12ce2afa4483a1038d5"
+      },
+      "20": {
+        "rows": 512,
+        "start": 7680,
+        "score_sha256": "8dba768a35efd1d0b5fb4bcabdb404f4e56c36f5ea030062e695e7f5451c1756",
+        "mask_sha256": "1dccb9a691f2dfc61c2a0f3307270be5b261bd626d5e6f9e5da07f55fcfef780"
+      },
+      "21": {
+        "rows": 512,
+        "start": 7680,
+        "score_sha256": "c13a8067b8d55bc9c031ab1b57b2dbfef9faa06044b570ead6072517d2c9f6b0",
+        "mask_sha256": "1429485563c3be9353e6885777d941bc823801060555b2ac60730bc242a53469"
+      },
+      "64": {
+        "rows": 512,
+        "start": 32256,
+        "score_sha256": "9cac5f6bc602209e4a801f41fa7dfa9e0556ec1dca3235aab5227d4ee573058f",
+        "mask_sha256": "31c4451412db06b6fcfc916cf2d952403ca6ac90a19454814ef7e8d35c44bc69"
+      },
+      "65": {
+        "rows": 512,
+        "start": 32256,
+        "score_sha256": "14c4ad311f0f67cf06ac460fb208479cf57299a0c3679b5877f3a5fd0963df06",
+        "mask_sha256": "856331be67c4145ab6075a00a8a6feb4573d0d2cab8c70faacc708e0ec57b6a1"
+      },
+      "66": {
+        "rows": 512,
+        "start": 32256,
+        "score_sha256": "34359965c05bceac9510ec0bc55036deab7ff7f429c99a6b71f873be7f856246",
+        "mask_sha256": "6173070ee1c78f214dc94ed2b4350e5f8e3f9ac94e2650349ba449908dd150e6"
+      },
+      "109": {
+        "rows": 512,
+        "start": 130560,
+        "score_sha256": "28280e4a949101023a440da982ad28abc29de84cccf6b00c6e1995094c156065",
+        "mask_sha256": "f00587609382dd77c7ca1dc7c46186c49e973ff587851371b20ef5db403ffea4"
+      },
+      "110": {
+        "rows": 512,
+        "start": 130560,
+        "score_sha256": "6242683fe8f6f716ea292b850599bd8a1873ddc2225c842550066ad946c14e37",
+        "mask_sha256": "fa51ed1ca4037ecd3568536e0a86612a55d646f69cdae6002891157b470385bf"
+      },
+      "111": {
+        "rows": 512,
+        "start": 130560,
+        "score_sha256": "a2a9e9e661b3f8142f859c1650847ce780b1a245b7ce801bb0b5d1e790bf1592",
+        "mask_sha256": "5e94a085d2e957b239ab955baa7ea8affbce5bd010408e2f0912d7e3d1505165"
+      }
+    },
+    "loaded_codeobjects": {
+      "parent": {
+        "expected_sha256": "8fe86b326e21cb4be82ca9882f85fca80a6d22c4cedf3e7e4242bfeee4685836",
+        "loaded_storage_sha256": "8fe86b326e21cb4be82ca9882f85fca80a6d22c4cedf3e7e4242bfeee4685836",
+        "loaded_storage_bytes": 101728
+      },
+      "candidate": {
+        "expected_sha256": "c104e9dfd41417363d0648dd92fdc9253c69d17e3b77cf80fde95a8f3e00ab07",
+        "loaded_storage_sha256": "c104e9dfd41417363d0648dd92fdc9253c69d17e3b77cf80fde95a8f3e00ab07",
+        "loaded_storage_bytes": 91360
+      }
+    },
+    "timing": [
+      {
+        "context": 8192,
+        "control_ms_per_operator": 0.49847162763888897,
+        "candidate_ms_per_operator": 0.34004890909722224,
+        "latency_delta_percent": -31.78169222831554,
+        "favorable_pairs": 12,
+        "measured_pairs": 12,
+        "pairs": [
+          {
+            "depth": 8192,
+            "timing_round": 0,
+            "warmup": true,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 6.4343071,
+            "candidate_ms": 3.99205303
+          },
+          {
+            "depth": 8192,
+            "timing_round": 1,
+            "warmup": true,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 5.92848206,
+            "candidate_ms": 4.09773016
+          },
+          {
+            "depth": 8192,
+            "timing_round": 2,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 5.95011997,
+            "candidate_ms": 4.06749201
+          },
+          {
+            "depth": 8192,
+            "timing_round": 3,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 5.92540121,
+            "candidate_ms": 4.02001095
+          },
+          {
+            "depth": 8192,
+            "timing_round": 4,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 5.95056009,
+            "candidate_ms": 4.06885099
+          },
+          {
+            "depth": 8192,
+            "timing_round": 5,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 5.98999882,
+            "candidate_ms": 4.13548803
+          },
+          {
+            "depth": 8192,
+            "timing_round": 6,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 5.94303989,
+            "candidate_ms": 3.98717308
+          },
+          {
+            "depth": 8192,
+            "timing_round": 7,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 5.92328119,
+            "candidate_ms": 4.17404699
+          },
+          {
+            "depth": 8192,
+            "timing_round": 8,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 5.95031977,
+            "candidate_ms": 4.06041098
+          },
+          {
+            "depth": 8192,
+            "timing_round": 9,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 6.1779542,
+            "candidate_ms": 4.1824069
+          },
+          {
+            "depth": 8192,
+            "timing_round": 10,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 5.95016003,
+            "candidate_ms": 3.98973298
+          },
+          {
+            "depth": 8192,
+            "timing_round": 11,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 5.92108202,
+            "candidate_ms": 4.09648895
+          },
+          {
+            "depth": 8192,
+            "timing_round": 12,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 5.95327997,
+            "candidate_ms": 3.98689294
+          },
+          {
+            "depth": 8192,
+            "timing_round": 13,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 6.14471722,
+            "candidate_ms": 4.19804811
+          }
+        ],
+        "model_throughput_claim": false
+      },
+      {
+        "context": 32768,
+        "control_ms_per_operator": 0.8284560503472223,
+        "candidate_ms_per_operator": 0.7163587940972223,
+        "latency_delta_percent": -13.530863369640167,
+        "favorable_pairs": 12,
+        "measured_pairs": 12,
+        "pairs": [
+          {
+            "depth": 32768,
+            "timing_round": 0,
+            "warmup": true,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 10.6820717,
+            "candidate_ms": 8.70576668
+          },
+          {
+            "depth": 32768,
+            "timing_round": 1,
+            "warmup": true,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 9.84297562,
+            "candidate_ms": 8.68604565
+          },
+          {
+            "depth": 32768,
+            "timing_round": 2,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 10.0013313,
+            "candidate_ms": 8.58257008
+          },
+          {
+            "depth": 32768,
+            "timing_round": 3,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 10.0272512,
+            "candidate_ms": 8.55540943
+          },
+          {
+            "depth": 32768,
+            "timing_round": 4,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 9.89945316,
+            "candidate_ms": 8.66300678
+          },
+          {
+            "depth": 32768,
+            "timing_round": 5,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 9.98905182,
+            "candidate_ms": 8.54601002
+          },
+          {
+            "depth": 32768,
+            "timing_round": 6,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 9.88857269,
+            "candidate_ms": 8.64680767
+          },
+          {
+            "depth": 32768,
+            "timing_round": 7,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 9.92445374,
+            "candidate_ms": 8.53680992
+          },
+          {
+            "depth": 32768,
+            "timing_round": 8,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 9.78885555,
+            "candidate_ms": 8.64944839
+          },
+          {
+            "depth": 32768,
+            "timing_round": 9,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 9.91121387,
+            "candidate_ms": 8.59996796
+          },
+          {
+            "depth": 32768,
+            "timing_round": 10,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 10.0246496,
+            "candidate_ms": 8.64004803
+          },
+          {
+            "depth": 32768,
+            "timing_round": 11,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 9.95041275,
+            "candidate_ms": 8.51037121
+          },
+          {
+            "depth": 32768,
+            "timing_round": 12,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 9.87421417,
+            "candidate_ms": 8.68372726
+          },
+          {
+            "depth": 32768,
+            "timing_round": 13,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 10.0182114,
+            "candidate_ms": 8.5414896
+          }
+        ],
+        "model_throughput_claim": false
+      },
+      {
+        "context": 131072,
+        "control_ms_per_operator": 2.4376168131944445,
+        "candidate_ms_per_operator": 2.5762155986111113,
+        "latency_delta_percent": 5.685831532932206,
+        "favorable_pairs": 0,
+        "measured_pairs": 12,
+        "pairs": [
+          {
+            "depth": 131072,
+            "timing_round": 0,
+            "warmup": true,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 29.3099728,
+            "candidate_ms": 30.6756573
+          },
+          {
+            "depth": 131072,
+            "timing_round": 1,
+            "warmup": true,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 29.2517757,
+            "candidate_ms": 30.5725002
+          },
+          {
+            "depth": 131072,
+            "timing_round": 2,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 29.1108971,
+            "candidate_ms": 31.1345634
+          },
+          {
+            "depth": 131072,
+            "timing_round": 3,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 29.4345322,
+            "candidate_ms": 30.7496967
+          },
+          {
+            "depth": 131072,
+            "timing_round": 4,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 29.1040192,
+            "candidate_ms": 31.1087265
+          },
+          {
+            "depth": 131072,
+            "timing_round": 5,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 29.4053326,
+            "candidate_ms": 30.7161751
+          },
+          {
+            "depth": 131072,
+            "timing_round": 6,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 29.0591393,
+            "candidate_ms": 31.1500435
+          },
+          {
+            "depth": 131072,
+            "timing_round": 7,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 29.4746494,
+            "candidate_ms": 30.6912556
+          },
+          {
+            "depth": 131072,
+            "timing_round": 8,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 29.0802193,
+            "candidate_ms": 31.1029263
+          },
+          {
+            "depth": 131072,
+            "timing_round": 9,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 29.4527702,
+            "candidate_ms": 30.6797352
+          },
+          {
+            "depth": 131072,
+            "timing_round": 10,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 29.0633793,
+            "candidate_ms": 31.0509281
+          },
+          {
+            "depth": 131072,
+            "timing_round": 11,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 29.3650112,
+            "candidate_ms": 30.6970158
+          },
+          {
+            "depth": 131072,
+            "timing_round": 12,
+            "warmup": false,
+            "first": 0,
+            "calls": 12,
+            "control_ms": 29.0190201,
+            "candidate_ms": 31.160284
+          },
+          {
+            "depth": 131072,
+            "timing_round": 13,
+            "warmup": false,
+            "first": 1,
+            "calls": 12,
+            "control_ms": 29.4478512,
+            "candidate_ms": 30.733696
+          }
+        ],
+        "model_throughput_claim": false
+      }
+    ],
+    "model_inference": false
+  },
+  "component_verification": {
+    "passed": true,
+    "local_artifact_hashes_verified": 24,
+    "artifact_hashes_verified": 25,
+    "raw_arrays_retained_remote": true,
+    "raw_arrays_collected_locally": false,
+    "full_array_CPU_replay": true,
+    "actual_launch_exit": 0,
+    "external_passed": true,
+    "strong_sha256": "f634b141bbc33d92c16d61366bd966f144eced6857dd1cb54300298f82256022",
+    "release_sha256": "94ac01237e21838ac29fbf55fba5314e82b7e5ca74c18a078c22a1aac06eeee0",
+    "quality_assessed": false,
+    "performance_assessed": true,
+    "error": null
+  },
+  "host_tests": 9,
+  "normal_default_changed": false,
+  "actual_model_launch_verified": false,
+  "remaining": [
+    "Full original-model OFF/ON PP2048/TG128 corpus-walk through128K",
+    "Actual scoped selection/decode fallback trace and loaded image binding",
+    "Retain all context results; qualify normal admission separately"
+  ],
+  "label": "lie-indexer-query-pair-20261022-r234"
+}

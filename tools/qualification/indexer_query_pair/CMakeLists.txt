@@ -20,15 +20,24 @@ if(NOT IS_ABSOLUTE "${LIE_INDEXER_OBJECT}" OR NOT EXISTS "${LIE_INDEXER_OBJECT}"
   message(FATAL_ERROR "Pin the unchanged selected indexer object")
 endif()
 set_source_files_properties("${LIE_INDEXER_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
-add_library(lie-indexer-pair-kernel OBJECT ../indexer-query-pair-probe.hip)
+add_library(lie-indexer-pair-kernel OBJECT "${LIE_ROOT}/kernels/hip/qwen_flash/indexer_query_pair.hip")
 set_source_files_properties(../indexer-query-pair-probe.hip PROPERTIES LANGUAGE HIP)
 target_include_directories(lie-indexer-pair-kernel PRIVATE "${LIE_ROOT}/include")
 target_compile_options(lie-indexer-pair-kernel PRIVATE -O3 -ffast-math -fno-finite-math-only)
 set_source_files_properties(../indexer-query-pair-gpu.cpp PROPERTIES LANGUAGE HIP
   COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
-add_executable(lie-indexer-pair-qualify ../indexer-query-pair-gpu.cpp
-  $<TARGET_OBJECTS:lie-indexer-pair-kernel> "${LIE_INDEXER_OBJECT}"
-  ../indexer-query-pair-plan.c "${LIE_ROOT}/src/models/qwen_indexer.c"
+set(pair_object $<TARGET_OBJECTS:lie-indexer-pair-kernel>)
+if(DEFINED LIE_INDEXER_PAIR_OBJECT)
+  if(NOT IS_ABSOLUTE "${LIE_INDEXER_PAIR_OBJECT}" OR NOT EXISTS "${LIE_INDEXER_PAIR_OBJECT}")
+    message(FATAL_ERROR "Pin an existing owned model indexer-pair object")
+  endif()
+  set_source_files_properties("${LIE_INDEXER_PAIR_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+  set(pair_object "${LIE_INDEXER_PAIR_OBJECT}")
+endif()
+add_executable(lie-indexer-pair-qualify ../indexer-query-pair-gpu.cpp ../indexer-query-pair-probe.hip
+  ${pair_object} "${LIE_INDEXER_OBJECT}"
+  ../indexer-query-pair-plan.c "${LIE_ROOT}/src/models/qwen_indexer_pair.c"
+  "${LIE_ROOT}/src/models/qwen_indexer.c"
   "${LIE_ROOT}/src/models/qwen_launch.c")
 target_include_directories(lie-indexer-pair-qualify PRIVATE "${LIE_ROOT}/include")
 target_link_libraries(lie-indexer-pair-qualify PRIVATE ZLIB::ZLIB "${LIE_HSA_RUNTIME}")
@@ -39,12 +48,21 @@ add_test(NAME indexer_pair_ownership COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_LIST_DIR}/../prove-indexer-query-pair.py")
 add_test(NAME indexer_pair_reviewer COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_LIST_DIR}/../test-indexer-query-pair-review.py")
+add_test(NAME indexer_pair_shared_source COMMAND "${CMAKE_COMMAND}"
+  "-DREPOSITORY=${LIE_ROOT}" -DHC_MOE_SIGNATURE=native
+  -P "${LIE_ROOT}/tests/qwen_indexer_pair_recipe.cmake")
+set_tests_properties(indexer_pair_shared_source PROPERTIES TIMEOUT 180)
 foreach(mode IN ITEMS normal sanitized)
-  add_executable(indexer_loaded_image_${mode} ../test-loaded-hip-code.cpp)
+  add_executable(indexer_loaded_image_${mode} ../test-loaded-hip-code.cpp ../capture-loaded-main.cpp)
   target_include_directories(indexer_loaded_image_${mode} PRIVATE "${LIE_HSA_INCLUDE}")
   target_compile_options(indexer_loaded_image_${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
   add_executable(indexer_pair_binding_${mode} ../test-indexer-query-pair-plan.c
-    ../indexer-query-pair-plan.c "${LIE_ROOT}/src/models/qwen_indexer.c")
+    ../indexer-query-pair-plan.c "${LIE_ROOT}/src/models/qwen_indexer_pair.c"
+    "${LIE_ROOT}/src/models/qwen_indexer.c")
+  add_executable(indexer_pair_selector_${mode} "${LIE_ROOT}/tests/test_qwen_indexer_pair.c"
+    "${LIE_ROOT}/src/models/qwen_indexer_pair.c" "${LIE_ROOT}/src/models/qwen_indexer.c")
+  target_include_directories(indexer_pair_selector_${mode} PRIVATE "${LIE_ROOT}/include")
+  target_compile_options(indexer_pair_selector_${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
   target_include_directories(indexer_pair_binding_${mode} PRIVATE "${LIE_ROOT}/include")
   target_compile_options(indexer_pair_binding_${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
   if(mode STREQUAL "sanitized")
@@ -52,7 +70,10 @@ foreach(mode IN ITEMS normal sanitized)
     target_link_options(indexer_loaded_image_${mode} PRIVATE -fsanitize=address,undefined -no-pie)
     target_compile_options(indexer_pair_binding_${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
     target_link_options(indexer_pair_binding_${mode} PRIVATE -fsanitize=address,undefined -no-pie)
+    target_compile_options(indexer_pair_selector_${mode} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+    target_link_options(indexer_pair_selector_${mode} PRIVATE -fsanitize=address,undefined -no-pie)
   endif()
   add_test(NAME indexer_pair_binding_${mode} COMMAND indexer_pair_binding_${mode})
+  add_test(NAME indexer_pair_selector_${mode} COMMAND indexer_pair_selector_${mode})
   add_test(NAME indexer_loaded_image_${mode} COMMAND indexer_loaded_image_${mode})
 endforeach()

@@ -10407,3 +10407,38 @@ No model inference/hash/change, remote build/install/tuning or foreign cleanup.
 All12timing pairs improve at8K and32K; all12regress at128K. Favorable points
 remain retained for selector/model qualification. No global default, model
 tokens/s or task-quality promotion follows. NormalR223 remains selected.
+
+
+## October 22 — R234 exact shared-object component frozen
+
+Plan `ae8cd2ede17d3818b95f24cddbb453aea16f621d1939ab8f109f6cef22af6c5d`,
+label `lie-indexer-query-pair-20261022-r234`, binds the independently verified
+R232 release. Its fixture links the exact owned HIP object now present in both
+private model front ends and forwards to the shared C17 borrowed binding.
+All1237prior native function occurrences/ABI/resources remain in the model;
+one scorer is added. Nine final CPU/source/ASan/UBSan tests and16actual frozen
+runner/stage negative controls pass. No model admission follows from those.
+
+Same bounded synthetic16case/3graph/3context full-array and complete-operator
+scope as R232:900scommand,2400swindow,CPU98C. Fresh boot/KFD/registry/modelstat/
+memory checks precede stage; collection/hash, independent review, owned-group
+strong closure/release and external checks remain mandatory. Standing
+original-five-FD/GLM-off waivers apply with no held/released-lock claim. No
+model inference/hash/change, remote build/install/tuning or future grant.
+The shared selector/model comparison remains a later separately frozen scope.
+
+
+## October 22 — R234 exact owned object independently released
+
+Plan `ae8cd2ede17d3818b95f24cddbb453aea16f621d1939ab8f109f6cef22af6c5d`
+completes fixture, frozen review and identical full saved-array CPU replay;
+25hashes verify. Strong
+`f634b141bbc33d92c16d61366bd966f144eced6857dd1cb54300298f82256022`;
+release `94ac01237e21838ac29fbf55fba5314e82b7e5ca74c18a078c22a1aac06eeee0`.
+External owned PID/start/group scans, KFD, boot/model metadata and registry
+receipt checks pass. No ports are in scope. Original-five-FD/GLM-off waivers
+apply without ownership/release-of-lock claims. No owned GPU job, waiter,
+reservation or future grant remains; no model inference or modification.
+
+The exact owned object now has component qualification; the private shared
+C17 selector/model comparison is a later scope. NormalR223 remains selected.

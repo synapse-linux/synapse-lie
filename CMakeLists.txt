@@ -1853,6 +1853,11 @@ if(BUILD_TESTING)
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_mix_parallel_recipe.cmake)
   add_test(NAME qwen-hc-q8-norm-view-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_hc_q8_norm_view_recipe.cmake)
+  add_test(NAME qwen-indexer-pair-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_indexer_pair_recipe.cmake)
+  set_tests_properties(qwen-indexer-pair-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   set_tests_properties(qwen-hc-q8-norm-view-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   set_tests_properties(qwen-hc-moe-next-source-contract qwen-hc-mix-parallel-source-contract PROPERTIES TIMEOUT 180
