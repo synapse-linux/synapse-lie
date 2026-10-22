@@ -1242,3 +1242,18 @@ subsequently admitted the frozen full128K comparison with normal R223 as its
 immutable control; performance/review/closure are pending. No production default
 change or performance admission yet. All16families remain open.
 [Preparation, failures and selected-stage attribution](validation/qwen-row-service-credits-preparation-2026-10-22.json).
+
+R227 refreshes the existing P01/P05/P07 attribution without another GPU run.
+All327original Q8descriptors, actual normal R224 shapes/calls and hardware wave
+geometry reconcile to the entire reached Q8stage. Current stacked inputs already
+use the admitted2-wave Kcooperation; HC has97down/up pairs, not48. Logical
+payload rates are not physical traffic/saturation/ceilings or candidate vetoes.
+The hash-bound same-module R222 trace is kept distinct from normal-host rates:
+at128Kattention/indexer334.284ms comprises217.259WMMA,85.430F32/F16scores,
+31.285exactmark and0.309identifiedother leaves. All64depths and signed deltas
+close. Static exact-body metadata for15hot entries shows no reported spills or
+private scratch; large VGPR/LDSalone does not identify the latency cause.
+This closes one saved-data audit, not an optimization family, a new algorithm
+or the separately running R226 service-credit comparison. The16rows above,
+independent numerical/readiness priorities and all task/composition gates stay.
+[Current ledger and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md).

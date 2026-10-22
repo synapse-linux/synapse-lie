@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October 22 — R227 selected-stage ledger reconciled; R226 still running
+
+Saved-data analysis now binds all327original Q8 descriptors to actual normal
+R224 decode symbols, call counts, shapes and wave geometry. Its one-step divisor
+is derived from48router/48layer calls and corroborated independently by48stacked
+Q8 calls and97HCdown/up calls. All Q8time closes exactly to the frozen stage
+sums. Large stacked Q8 decode already uses2waves/CTA, HC down16, HC up/mix8,
+head1; these are workgroup geometry, not total device participation. Logical
+weight-payload rates are not measured DRAM bandwidth, a hardware ceiling or
+permission to exclude another candidate. All97HCmatrices must be counted;
+counting48would manufacture a false byte/bandwidth diagnosis.
+
+Retained R222 full128K profiling has the identical numerical module as normal
+R223, but a different host selector. All64cells and total named-kernel sums
+reconcile. Attention/indexer grows44.061to334.284ms: at128K,217.259msWMMA,
+85.430msscores,31.285msmark and0.309msother identified leaves. Scores consume
+F32queries/F16pooled keys and produceF32scores; Q8projection weights are a
+separate stage. Mask output is uint32. A union does not change that contract.
+Qualified exact-body metadata also binds15hot symbols: all have zero reported
+spills/private scratch. The leading dense entry uses220VGPR/49152BstaticLDS;
+this is not a measured occupancy or causal diagnosis. Source, byte, resource
+and duration gaps stay explicit rather than blaming F32 or spills by guess.
+
+No model payload read/hash, new GPU run, algorithm/default change or performance
+promotion is made for R227. R226 is independently running its full128K actual
+model comparison under its frozen scope. All16families and2300PP/37AR targets
+remain open; MTP remains paused. P01/P05numerics, P07long-context work and
+R02file readiness retain separate priority and qualification.
+[Ledger, resource facts, all depths and SVG](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md).
+
 ## October 22 — R225 private service-aware row delivery prepared
 
 The existing R02 PLE work now has a C17 service-triggered credit candidate.

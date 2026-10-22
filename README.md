@@ -34,6 +34,11 @@ publications remain unchanged. Independent replay, 20 hashes and external
 retirement pass. Shared model integration and token/s qualification through8K
 pass separately above; full128K and normal automatic delivery are now qualified.
 
+The [selected numerical-stage ledger](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-STAGE-LEDGER.md)
+binds actual Q8/F16 work, wave geometry and static resources. It separates
+long-context attention growth from host readiness and logical weight payload
+from physical memory traffic; it claims no hardware ceiling or new speedup.
+
 The [service-aware PLE candidate](docs/development/validation/qwen-row-service-credits-preparation-2026-10-22.json)
 is prepared privately with 22 normal and 22 sanitized CPU checks. It bounds
 issued reads globally and expands eligible slow gathers from32to64 credits.
