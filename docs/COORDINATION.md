@@ -1,5 +1,20 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R261 stopped at frozen observer gate; fully released
+
+Both original-model diagnostic walks through256K exit0. The candidate wrapper
+exits1on a global GPU-start-order fingerprint across parallel streams; no
+warmup or measured TG128job starts. Original frozen failure and actual
+launcher/driver exits1remain.41artifacts hash-verify. Strong closure
+`a70071270bfb99f91845c0b819ad181ff71b852bb8ff3e62f336fcff48d1f4d5`,
+release`9bfae1162a7015f83da88dafff6f9555f3bcb18b7ad39125c665a7f6343881dc`.
+Two external own-group/PID scans and KFD empty,exact boot/modelstat/registry
+receipts match. No owned GPUjob/waiter/reservation/futuregrant; original-FD
+waiver applies without lock claims. Independent read-only per-stream replay
+qualifies the retained numerical/launch evidence separately,not the original
+frozen window. A throughput-only continuation needs its own frozen plan/live
+admission. [Failure record](development/validation/qwen-iq2-context-model256k-gate-failure-2026-10-23.json).
+
 ## October23 — R261 independent 256K IQ2 interval window frozen
 
 Only `lie-q2-iq2-context-commit-model256k-20261023-r261`, plan SHA256
