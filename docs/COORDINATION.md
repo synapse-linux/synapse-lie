@@ -1,6 +1,40 @@
 # DS4 / synapse-lie coordination
 
-## October24 — R280 direct execution not started
+## Current .157 authorization and admission rules — owner clarification, October 24
+
+The owner explicitly authorized R280 ("Autorizzo solo R280"), then made `.157`
+available for all required tests ("hai a disposizione la .157 per tutti i test").
+After reviewing the contradictory execution rejection, the owner instructed us
+to correct this document ("ok coreggi"). There is no blanket prohibition on
+new `.157` test windows after R277. The standing authorization remains subject
+to the runtime conditions below.
+
+- Each window needs its own frozen scope and fresh boot, registry predecessor,
+  KFD ownership, model metadata, memory and thermal checks before staging.
+  Conflicting ownership or a failed live check prevents admission.
+- The existing owner waivers cover the original five FDs and GLM-off peer
+  declarations only: `leases=[]`, `lease_policy="owner-waived-five-fds"`.
+  Do not claim waived locks were acquired, held, released or reacquired.
+- Preserve bounded commands, the 100 C CPU limit, owned process/group tracking,
+  collection and hash checks, independent review, strong closure, release
+  receipts and external verification. Stop on the frozen failure conditions.
+- No remote build, installation, model modification, host tuning, deployment
+  or foreign cleanup is added by this clarification. MTP optimization remains
+  paused. Sandbox and automatic execution review remain in force.
+
+Dated entries below are historical execution records. In particular, "No new
+window is frozen or admitted" describes the state at the time of that entry;
+it is not a prohibition on preparing or admitting a later window. Likewise,
+`future_grant=false` means that a completed run grants no automatic admission
+or reservation for another run. It does not revoke the owner's standing test
+authorization. Actual admission always requires the fresh checks above.
+
+The next prepared comparison is R280, frozen plan SHA256
+`c7254df7c7a0a67efab3bf4b64add5e3e5fd2651354db383389e87f664291de9`.
+Its scope, binaries, runtime checks and limits are unchanged. This document
+correction is not a claim that execution review or GPU admission has passed.
+
+## October24 — historical R280 execution rejections before clarification
 
 The user explicitly authorized R280andthen .157for all required tests.
 Automaticexecapproval nevertheless rejected the direct frozen launcher before
@@ -41,8 +75,11 @@ at2026-10-23T21:00:48.836299Z. Two external ownPID/start/group scans are empty,
 KFDempty,boot/model metadata and exact registry receipts match. No current
 owned .157stage/job/waiter/reservation/futuregrant. Standing originalfiveFD
 waiver:leases=[],no acquired/held/released/reacquired lockclaim. Any later
-window requires a new frozen scope and fresh live gates. No new window is
-frozen or admitted. Normalproduct unchanged,MTPpaused,optimization goal open.
+window requires a new frozen scope and fresh live gates. At the time of this
+R277 closure entry, no subsequent window had been frozen or admitted. The
+later R280 preparation supersedes that historical state, subject to the
+current admission rules above. Normal product unchanged, MTP paused,
+optimization goal open.
 [Actual observations and closure evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K-RESULT.md).
 
 ## October23 — R277 admitted; R278 HTTP qualification is CPU-only

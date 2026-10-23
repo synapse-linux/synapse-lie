@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — owner-authorized coordination wording correction
+
+The original session records confirm three automatic rejections of the R280
+launcher, including one that explicitly acknowledged the owner's authorization.
+The rejection cited a blanket prohibition after R277; the existing document
+instead required a new frozen scope and fresh live gates. After reviewing this
+discrepancy, the owner requested the wording correction.
+
+`docs/COORDINATION.md` now separates current authorization and admission rules
+from dated execution records. A historical absence of a new admitted window
+does not prohibit later windows, and `future_grant=false` does not revoke the
+owner's standing permission to test. Runtime ownership, registry, KFD, boot,
+model metadata, memory, temperature, bounded execution and closure checks remain
+required, as does ordinary automatic execution review. Only the previously
+authorized five-FD and GLM-off declaration waivers apply.
+
+R280 plan `c7254df7` and all frozen executable inputs remain unchanged. This is
+a documentation correction, not a new performance result or an assertion that
+execution review has accepted the retry. Original rejection records are retained
+under the R280 evidence directory in `original-approval-tool-records.json`.
+
 ## 2026-10-24 — R280 execution blocked externally; R281 address audit complete
 
 R280method remains committed5dc386583 and frozen c7254df7;no command or GPU
