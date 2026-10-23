@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## October24 — R280 capacity comparison frozen, not admitted
+
+Only lie-q2-row-capacity-envelope-model128k-20261023-r280, plan
+c7254df7c7a0a67efab3bf4b64add5e3e5fd2651354db383389e87f664291de9.
+Two full process warmups plus four original-Qwen Q2 C1AR ABBAwalks at
+capacity131201through128K,then two8Kguards preserving historical262273
+capacity. PP2048/chunk2048/TG128,normal versus automatic candidate with no
+override,no new hot observer. No model quality/default claim. Full command
+1500s,guard300s,whole10500s,CPU100C; stop first command/review/journal failure.
+Predecessor is exactly R277strong7df73e12/releasecf17ef74; read-only registry,
+KFD,boot,modelstat and memory match. Fresh live checks must repeat before stage.
+Standing five-FD/GLMoff waivers apply,leases=[],owner-waived-five-fds; no
+acquired/held/released/reacquired lockclaim,no futuregrant. No new admission,
+stage or GPUjob is inferred. Owned journal/strong closure/release/external
+verification remain mandatory. No remote build/install/tuning/model hash or
+mutation,service or foreign cleanup. [Frozen method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE.md).
+
 ## October23 — R277 completed and externally released
 
 Only lie-q2-row-context-readiness-model256k-20261023-r277, plan

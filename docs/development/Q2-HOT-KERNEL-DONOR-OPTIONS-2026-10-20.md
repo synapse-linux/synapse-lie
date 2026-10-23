@@ -1683,6 +1683,15 @@ are unchanged and currentHTTPdeadline/autoKVparsing fixes remain. No original
 model selection/performance/default claim. Fresh actual eligible-model and
 retained-normal/out-of-envelope guards remain before normal admission.
 [Capacity-profile source and exact remaining work](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE.md).
+R280now freezes the prospective128Kcomparison against the actual normalR223
+reference,whose complete ELF is reproduced exactly before unchanged post-main
+image observation. Two full warmups and four ABBAwalks use capacity131201;
+two8Kguards keep the historical262273capacity. Automatic override is absent;
+new-capacity output equivalence comes from the first validated normal walk,
+not a golden stream from another allocation.43reviewer and57scope controls,
+five CPUkeeper modes,driver tests and real masked preflights pass. No GPU
+admission or speed/default claim yet;this parent stays unchecked.
+[Frozen source,reference provenance and actual CPUexits](validation/qwen-context-envelope-model128k-plan-2026-10-24.json).
 [Saved-data audit and qualified observation method](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md).
 [Complete prospective result and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md).
 [Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).

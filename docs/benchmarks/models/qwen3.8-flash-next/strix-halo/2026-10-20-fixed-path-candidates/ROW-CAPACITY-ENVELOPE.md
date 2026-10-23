@@ -90,8 +90,52 @@ Remaining inside existing R02.scope4:
   broader16-family optimization objective. A capacity fallback is not a fix
   for initial cold service or proof of a physical-bandwidth ceiling.
 
-No new GPUwindow is frozen/admitted,model quality or speed is claimed,or
-normal default changed. MTP optimization remains paused. No merge,push,
+R279 itself did not freeze/admit a GPUwindow,claim speed or change a normal
+default. The subsequent R280method below is now frozen,not yet admitted.
+MTP optimization remains paused. No merge,push,
 deployment,remote build,installation,tuning,model conversion/hash or foreign
 cleanup occurs. [Exact sources,126tests,object neutrality,link calls and input hashes](../../../../../development/validation/qwen-context-envelope-owner-2026-10-23.json).
 [R277actual diagnostic and limitations](ROW-CONTEXT-READINESS-MODEL256K-RESULT.md).
+
+## Retained normal reference and prospective original-model comparison
+
+The hash-verified historical8Kand128Kwalks both allocated capacity262273.
+Their matching first64output vectors therefore do not qualify the changed
+131201capacity. The historical8Kguard must retain262273,not8193or8321.
+[Exact original identities and artifact checks](../../../../../development/validation/qwen-context-envelope-reference-geometry-2026-10-23.json).
+
+The normalR223link recipe now reproduces the entire retained ELF byte-for-byte,
+SHA256 `87c4a1ac888a8002d14333abc3b198090e8c62d3e3a5b4c90370c726f9f8fd9e`.
+Adding only the unchanged qualified post-main image observer produces normal
+reference `0517c2075a0575d9cb1c8ab56bbf752deb949a65ba76d34f524046d1a991b7ce`.
+No C17/C++/numerical object is recompiled. The reference has no private
+retention API/report; that absence is explicit rather than fabricated zero
+policy counters. Both clients expose their existing public core snapshots.
+The candidate adds only its already-qualified cold retirement report; neither
+side adds request/phase callbacks. Both numerical modules remain identical.
+
+R280freezes six fresh walks at capacity131201:one normal and one candidate
+full-process warmup,then control/candidate/candidate/control through all64
+frontiers2K..128K. Candidate override is absent,so actual automatic selection
+must be observed. The first fully validated retained-normal warmup supplies
+the new-capacity output-equivalence reference; it is not a task-quality gate.
+Two further8Kwalks preserve the historical262273capacity,check old output
+vectors,and require the candidate to remain native from creation. These two
+guards are not a replicated speed claim. All measured slow points remain.
+
+Canonical shared-core corpus-walk,C1AR,PP2048/chunk2048/TG128,YARN2,RAM0,
+liveOFF/SSD0and carried-prefix snapshots remain unchanged. The retrospective
+128Kbenefit is not substituted for this prospective comparison. All43reviewer
+negative controls,57scope/staging controls,real masked preflights,five CPU
+keeper failure/disconnect modes and foreground-driver controls pass. Changed
+geometry/counters in CPU parser fixtures are explicitly synthetic,not model
+evidence. Original failed local gates remain in evidence. All bounds and live
+ownership gates remain; leases=[],owner-waived-five-fds,no lockclaims.
+
+Plan `c7254df7c7a0a67efab3bf4b64add5e3e5fd2651354db383389e87f664291de9`,
+run `lie-q2-row-capacity-envelope-model128k-20261023-r280`.
+Full command<=1500s,guard<=300s,whole<=10500s,CPU100C. Stop first failed
+command/review/journal; strong owned closure,release and external verification
+remain mandatory. Actual model selection/performance/default admission and
+the broader256K/16-family/2300PP/37AR objective remain open.
+[Frozen method, source and actual CPU exits](../../../../../development/validation/qwen-context-envelope-model128k-plan-2026-10-24.json).

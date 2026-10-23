@@ -1,5 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R280 actual-normal capacity comparison qualified and frozen
+
+R279now has an exact retained-normal reference:the complete R223ELF is
+reproduced byte-for-byte before linking the unchanged post-main image bridge.
+No model/core/numerical object is recompiled. Its private retention API is
+absent; the reviewer checks existing public snapshots without inventing private
+policy counters. Both products preserve the entire numerical module.
+
+The historical8Kand128Kwalks both used262273capacity,so their matching output
+vectors do not qualify131201. A prospective8-process window is frozen:
+two full process warmups,then four ABBAwalks at131201through128K,then two
+historical8Kguards at262273. Automatic candidate override is absent. The first
+fully validated normal warmup supplies same-geometry output equivalence;
+the8Kguards retain actual historical outputs. PP2048/chunk2048/TG128/C1AR,
+YARN2,RAM0/liveOFF/SSD0and carried snapshots remain. No task-quality claim.
+
+All43reviewer negatives,57scope/staging controls,real masked preflights,
+five keeper disconnect/failure modes and foreground-driver controls pass.
+Parser fixtures change geometry/policy synthetically and are not model
+evidence. Local initial failures are preserved:normal-reference gate expected
+an output archive in the input-only receipt;parser fixture crossed filesystems
+then used the wrong walk-point key. Corrected checks pass with actual exits;
+no model workload or retained source/evidence was changed by these failures.
+Local qualification peaks78.625/94.75/91.125/87.25Cunder98C,GPUmasked,nice10.
+
+Plan c7254df7c7a0a67efab3bf4b64add5e3e5fd2651354db383389e87f664291de9,
+run lie-q2-row-capacity-envelope-model128k-20261023-r280. Frozen only;no new
+GPUadmission yet. Full command1500s,guard300s,whole10500s,CPU100C. Fresh
+live gates/owned journal/strong closure/release/external checks still apply;
+standing waivers leases=[],no lockclaims,no futuregrant. NormalR223unchanged,
+MTPpaused,R02.scope4and all16families/2300PP/37AR objectives remain open.
+[Exact method and next gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE.md),
+[source,actual CPUexits,plan and provenance](development/validation/qwen-context-envelope-model128k-plan-2026-10-24.json).
+
 ## 2026-10-23 — R279 shared capacity-profile source and clients qualified
 
 Existing R02.scope4 now has a prospective C17admission profile for exactly

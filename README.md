@@ -109,8 +109,10 @@ remains open. The [actual readiness diagnostic](docs/benchmarks/models/qwen3.8-f
 localizes the observed later timing shift inside reader service,with owner
 resume below37us. A [prospective capacity profile](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE.md)
 now passes63normal/63sanitizer CPUchecks and actual common bench/server
-linkage. It leaves larger capacities native from creation; original-model/
-retained-reference qualification remains pending. NormalR223 is unchanged.
+linkage. It leaves larger capacities native from creation. The normal reference
+has now been reproduced byte-for-byte; a prospective128KABBA comparison plus
+historical-capacity8Kguards is frozen,not yet admitted. Original-model/default
+qualification remains pending. NormalR223 is unchanged.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.
