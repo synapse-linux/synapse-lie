@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — IQ2 direct-group commit GPU component positive
+
+R251 passes30complete F32pairs,960FP64witnesses,3changed-input graphs,110refusals.
+Uniform5.670134to5.448245ms(-3.9133%),skew4.979402to4.779745ms(-4.0097%),
+6/6favorable each; slow samples retained.22hashes/exact fullCPUreplay/external
+closure pass. Next actual shared-model integration/PP2048/TG128 through128K;
+no normal/model/task-quality promotion. R223 unchanged,MTPpaused.
+Strong`ac89f696a139ef53ba316b67e3899a9c2745125fbe3ea14e765ec53daee58678`;
+release`ac8c62772023e822ca084377a88bd741dd98c040747dfc554c398bb4ada6ee78`.
+Two ownscans empty,KFD empty,boot/modelstat/registry match; standing originalFD/
+GLM-off waivers, no lock claim/future grant.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT.md).
+
+
 ## 2026-10-23 — IQ2 direct-group commit prepared against actual selected entry
 
 R250 qualifies one private BN128 fixed-bounds IQ2 original-group decode/store

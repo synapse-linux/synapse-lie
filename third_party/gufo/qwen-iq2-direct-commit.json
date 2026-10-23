@@ -14,7 +14,7 @@
   "C17_eligibility": "Private lie_iq2_commit_bindings_valid with original shared planner/binding validators",
   "default_enabled": false,
   "model_selector": false,
-  "GPU_qualified": false,
+  "GPU_qualified": true,
   "performance_claim": false,
   "oracle": {
     "SPDX-License-Identifier": "MIT",
@@ -31,5 +31,10 @@
     "source_inventory_file_key": "src/models/deepseek_v4_flash/kernels/rocm/iq2_tables.hip.hpp"
   },
   "qualification": "docs/development/validation/qwen-iq2-direct-commit-build-2026-10-23.json",
-  "decision": "CPU/ISA/binding qualified, GPU full numerical and component timing pending. Normal R223 unchanged."
+  "decision": "Exact outputs and both component distributions positive; shared-model integration/throughput pending, no normal selection.",
+  "GPU_qualification": "docs/development/validation/qwen-iq2-direct-commit-2026-10-23.json",
+  "measured_component_latency_delta_pct": {
+    "6": -3.9133015301819785,
+    "7": -4.00965960331543
+  }
 }
