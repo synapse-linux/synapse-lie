@@ -1,0 +1,29 @@
+{
+  "schema": "synapse-lie.prefill-scope-protocol-failure.v1",
+  "plan_sha256": "224e29bcfec4f34c95c978a6ad80fc1fa31c922177f723e201f80fca82617511",
+  "actual_launch_exit": 1,
+  "actual_case_wrapper_exit": 1,
+  "actual_collection_exit": 1,
+  "frozen_review_not_run": true,
+  "source_artifact_hashes_reverified": 18,
+  "strong_sha256": "0d1f14b300e65ce497d457e239c0a8ba0c02d7b5af8f2af5c1a6d75758b685bd",
+  "release_sha256": "caeca29f51d6d82ed8ffee841fa7676fca3c43a6771f3163a8be45fcccceb42e",
+  "external_two_scan_closure_passed": true,
+  "model_inference": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "GPU_numerics_qualified": false,
+  "normal_default_changed": false,
+  "error": "ROCm tool aborts at first roctxProfilerPause with Context ID not found; parent waits to50stimeout; no complete observer/array output. No original-model inference.",
+  "copy_transport_observed": "Two __amd_rocclr_copyBuffer launches around the first synthetic PrefillScopeKernel,correlated to HIP memcpy. No DMA copy CSV exists; absence is not absence of GPU copy work.",
+  "upstream_tool_source": {
+    "url": "https://raw.githubusercontent.com/ROCm/rocm-systems/rocm-7.2.0/projects/rocprofiler-sdk/source/lib/rocprofiler-sdk-tool/tool.cpp",
+    "bytes": 142191,
+    "sha256": "421861dee0d3d5bad53820b76c4b0c32fd9fc07c78150a2599581a88ddc42406",
+    "read_only": true,
+    "executed": false
+  },
+  "installed_cli_selected_regions_option_present": true,
+  "followup": "Fresh protocol only: official --selected-regions, edge-only pause/resume, exact copy-kernel/DMA transport ledger, no original-model or production numerical change.",
+  "original_failed_receipt_preserved": true
+}

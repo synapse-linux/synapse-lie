@@ -10977,3 +10977,25 @@ ownership/release claim. Ports and BPF are outside scope. No owned job, waiter,
 reservation or future grant remains; no next window is frozen or admitted.
 The exact private variant regresses complete timing8.5098%and is not promoted;
 normalR223 stays selected.
+
+
+## October23 — R265 synthetic prepared-scope protocol
+
+Frozen label `lie-q2-prefill-scope-protocol-20261023-r265`, plan SHA256
+`224e29bcfec4f34c95c978a6ad80fc1fa31c922177f723e201f80fca82617511`,
+source `c4aa74060`. Fresh read-only boot, exact R262 strong/release/registry,
+empty KFD, original model metadata, installed profiler and ROCtx identities
+match. Live checks repeat before stage. Standing original-five-FD/GLM-off
+waivers apply: leases=[], owner-waived-five-fds, no lock ownership/release
+claim or future grant.
+
+Exactly one tiny synthetic command <=60s, whole window <=600s, CPU100C.
+C17 owner, HIP integer tail oracle, eight retained 257-element arrays and
+three selected marker/kernel/copy regions. The 2/4/64/256K labels are artificial
+frontier inputs, not actual model contexts or inference. Four post-prefill
+outside kernels and the unselected 4K kernel must be absent from the trace.
+No original-model inference/hash/conversion/change, remote build/install/
+tuning/eviction, service/port use or foreign cleanup. Collection/hash,
+independent review, two owned-group retirement scans, strong closure/release
+and external verification are required. Normal R223 remains selected;
+actual ROCtx scope is pending. This frozen plan is not GPU admission.

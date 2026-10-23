@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — synthetic profiler failure retained; supported region protocol prepared
+
+R265 admits only the synthetic fixture and fails at its first pause: ROCm's
+tool reports Context ID not found. No model inference occurs; the observer
+and array files are incomplete, so no GPU numerical or performance pass is
+claimed. Actual case, launcher and collection exits1 remain. All18 artifact
+hashes and two external retirement scans pass; strong0d1f14b3/releasecaeca29f
+are retained. The first region also shows HIP copyBuffer kernels rather than
+DMA events, which the initial transport checker had not represented.
+[Exact failure, tool source and release record](development/validation/qwen-prefill-scope-protocol-failure-2026-10-23.json).
+
+R266 prepares the official selected-regions option with C17 pause/resume only
+on actual state changes. The checker accounts for all correlated GPU-copy or
+DMA transports instead of treating absent DMA output as absent work. Its
+36 negative controls and valid DMA, kernel-copy and mixed-transport CPU cases
+pass. The same19 boundary scenarios pass normally, under ASan/UBSan/LSan,
+and focused CTest. Relinking retains the exact R265 synthetic numerical
+module. ROCm, the model and production kernels are unchanged. Actual GPU
+protocol qualification is still pending.
+[Updated private observer qualification](development/validation/qwen-prefill-scope-protocol-v2-build-2026-10-23.json).
+
 ## 2026-10-23 — synthetic prepared-scope GPU oracle built
 
 R265 prepares the missing actual ROCtx scope check before model attribution.

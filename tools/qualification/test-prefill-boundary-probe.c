@@ -168,7 +168,7 @@ static void scenario(const char *root, int number) {
     assert(rc == (number == 15 ? 23 : good ? 0 : 1));
     if (number == 15) assert(errno == ENOTTY);
     if (number == 1) {
-        assert(submits == 10 && prefills == 10 && pauses == 13);
+        assert(submits == 10 && prefills == 10 && pauses == 8);
         static const char *expected[] = {"2048","8192","65536","131072","196608","229376","249856","262144"};
         for (unsigned i = 0; i < 8; ++i) { char label[80];
             snprintf(label, sizeof(label), "lie.prefill.prepared/%s", expected[i]);

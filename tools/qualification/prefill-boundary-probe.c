@@ -34,7 +34,7 @@ typedef struct {
     char label[80];
 } phase;
 static record records[LIE_DIAG_PREFILL_BOUNDARY_CAPACITY];
-static atomic_bool enabled, invalid;
+static atomic_bool enabled, invalid, tracing;
 static atomic_uint count, phase_owner;
 static _Thread_local phase current;
 
@@ -57,9 +57,14 @@ static bool selected(uint32_t n) {
     return false;
 }
 static void profiler(bool resume) {
+    /* The frozen command uses rocprofv3 --selected-regions, initially stopped.
+     * Issue only actual edges; an unselected phase or finalization must not
+     * repeatedly stop an already stopped context. */
+    if (atomic_load_explicit(&tracing, memory_order_relaxed) == resume) return;
     int saved = errno;
     int rc = resume ? roctxProfilerResume(0) : roctxProfilerPause(0);
     if (rc) atomic_store(&invalid, true);
+    else atomic_store_explicit(&tracing, resume, memory_order_relaxed);
     errno = saved;
 }
 static void emit(unsigned kind, uint64_t a, uint64_t b, int status) {
@@ -168,6 +173,7 @@ int lie_diag_prefill_run(int argc, char **argv, int (*client_main)(int, char **)
     FILE *out = fdopen(fd, "w");
     if (!out) { close(fd); atomic_store(&enabled, false); return 1; }
     atomic_store(&count, 0); atomic_store(&invalid, false); atomic_store(&phase_owner, 0);
+    atomic_store(&tracing, false);
     current = (phase){0};
     int actual = client_main(argc, argv);
     int saved = errno;
