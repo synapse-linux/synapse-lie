@@ -21,13 +21,17 @@ rejects55new controls and retains91unchanged original case guards. Exact frozen
 plan intake and full six-case parser fixtures pass too. Constructed continuation
 arrays/timings in CPU fixtures are explicitly not GPU or performance evidence.
 
-Fresh read-only registry/KFD/modelstat lookup matches R269release701c1a50;
-GPU admission is still pending fresh live gates. Each new model command<=2400s,
+Fresh live registry/KFD/boot/modelstat/memory/thermal gates passed before stage.
+Actual admission is2026-10-23T14:50:58.292711Z,supervisor38611/start16822178;
+both GPU-masked product preflights exit0. Candidate-a completes128frontiers
+through256K with model/wrapper/per-case review exit0;candidate-b is running.
+Control-b,combined review,retirement and release remain pending. Each new model command<=2400s,
 whole<=8400s,CPUreview<=600s,CPU100C. Standing original-FD/GLM-off waivers,
 leases=[],no lock claim,futuregrant:false. No new kernel/benchmark/math change,
 remote build/install/tuning/modelpayloadhash/mutation or foreigncleanup.
 NormalR223unchanged,MTPpaused,overall optimization goal remains open.
 [Frozen sources,exact prior binding and actual CPU evidence](development/validation/qwen-row-phase-admission-model256k-continuation-plan-2026-10-23.json).
+[Read-only admission and first-candidate completion checkpoint](development/validation/qwen-row-phase-admission-model256k-continuation-checkpoint-2026-10-23.json).
 
 ## 2026-10-23 — R269 partial256K data recovered; observer failure retained
 
