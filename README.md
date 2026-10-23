@@ -92,9 +92,12 @@ The [partial256Kmodel window](docs/development/validation/qwen-row-phase-admissi
 validates both warmups and control-a before an observer-channel BrokenPipe;
 384saved jobs/55hashes and external retirement verify separately. A fresh
 [journaled continuation](docs/development/validation/qwen-row-phase-admission-model256k-continuation-checkpoint-2026-10-23.json)
-has completed candidate-a through256K/model0/case-review0;candidate-b is active
-and control-b remains pending. The observer gap is explicit;no full ABBA speedup
-or promotion is claimed. A separate [slot-address audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CACHE-SLOT.md)
+now has all three new walks complete/model0/case-review0. The
+[closed comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PHASE-ADMISSION-MODEL256K.md)
+verifies67new/55prior hashes,exact CPU replay and external retirement. The
+observer gap remains explicit. Whole-curve PP-1.403%/AR-0.279%does not support
+global admission;favorable PPcontexts through128K are retained for a bounded
+policy qualification. A separate [slot-address audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CACHE-SLOT.md)
 retains small mixed serial improvements without mistaking them for live speed.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing

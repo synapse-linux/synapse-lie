@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R270 complete256K comparison; retain scoped positives
+
+All three continuation walks complete128frontiers/model0/wrapper0/case-review0.
+Together with immutable R269warmups/control-a,this closes768actual points,
+512measured ABBA/256declared warmup points,PP2048/chunk2048/TG128,C1AR,
+exact physical/native output vectors and unchanged cache/snapshot protocol.
+The original R269failed receipts remain failed;its unknown local exits stay
+unknown. The release-to-admission gap is2837.350212s,not an uninterrupted run.
+
+Frozen combined review,launcher and driver exit0. Collection verifies67new
+hashes;exact read-only two-root CPU replay rechecks both inventories,new67and
+prior55,and exactly reproduces the frozen result. CPUexit0,nice10,GPUmasked,
+peak92.875Cunder98C. Strongb8b90a3a/releasecfb61386,two external own-process/
+group scans,KFD,boot/modelstat/exactregistry checks pass. Standing original-FD
+waiver applies,leases=[],no lock claim or futuregrant. The GPUwindow is closed.
+
+Whole-curve descriptive PP817.393to805.927t/s(-1.403%),AR26.545to26.471t/s
+(-0.279%). Every depth and both pairs remain. PP71/128cells aggregate-positive,
+56both-pair-positive;AR30/128aggregate-positive,15both-pair-positive. Actual
+measured readcalls-0.828575%,encodedbytes-21,984,000B,unchanged owned/peak.
+No live per-phase hit attribution or speed follows from counters alone.
+
+Descriptive10K..128KPP+4.858%,aggregate pairs+3.703/+5.968%;AR-0.012308%
+with opposite pair signs. At256K,PP-5.473%in both pairs. The first2K/4KAR
+events explain64.716%of net added ARcore time and are never discarded. Keep
+every small favorable cell;do not globally promote or fit isolated winners.
+Next is a prospective shared C17phase/context/head-layout policy and actual
+whole-history qualification of its boundaries,including ARinterference.
+NormalR223unchanged,MTPpaused,normal admission/R02/broader16families remain open.
+[Complete tables,commands,receipts and evidence limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PHASE-ADMISSION-MODEL256K.md).
+
 ## 2026-10-23 — R270 missing-three-case256K continuation frozen
 
 Plan`976d5f813600df091487530f05a8afd0b131511de5d38484f5356a57c7cef86c`

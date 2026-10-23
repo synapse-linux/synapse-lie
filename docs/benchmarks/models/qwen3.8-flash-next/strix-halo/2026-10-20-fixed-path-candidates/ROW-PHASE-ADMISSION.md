@@ -1,5 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Phase-aware encoded-row cache admission: CPU-qualified candidate
+# Phase-aware encoded-row cache admission: qualified private candidate
+
+The [complete original-model comparison through256K](ROW-PHASE-ADMISSION-MODEL256K.md)
+is now closed and independently replayed. Results are mixed:whole-curve
+PP-1.403%/AR-0.279%,with retained favorable PPcontexts through128K and deeper
+regressions. No global default is promoted. The historical CPU/freeze/partial
+entries below remain as provenance,including the failed R269observer window.
 
 R268 implements a distinct R02 retention rule. It keeps the existing cache size,
 pool size, reads, original encoded BF16 bits and decoding. Only a matching large

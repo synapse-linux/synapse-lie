@@ -1584,7 +1584,7 @@ family closure,overall target completion or MTP work is implied.
 - [x] Price a different same-capacity admission axis using exact current C17and independent Python vectors at all128depths2K..256K,including all128ARanchors. Preserve all256policy/depth cells and the first-point ARloss.
 - [x] Implement the private C17cold policy:matching32768-row large prefill publishes2gram-range misses only;lookups accept every row and small/nonmatching work admits normally. No float format,output order,I/O mode,cache capacity,pool size or public ABI change.
 - [x] Pass32normal/32ASanUBSanLSan CTests,actual original-geometry private constructor binding,normal flag0machine-code/relocation neutrality,byte-identical R223parent reconstruction,shared bench/server callsites and unchanged complete HIPmodule.
-- [ ] Complete the actual OFF/ON model comparison:two declared full warmups/four ABBA PP2048/TG128walks through256K with exact saved physical/output IDs and cache/snapshot protocol. R269validates both warmups and control-a,including actual policy/counters/owned memory; observer BrokenPipe then stops the window. Three successful case reviews/384frontiers/55hashes and separate CPU recovery0are retained;original strong/release stay failed. R270is admitted14:50:58UTC with journaled observer integration,5owner-main CPU cases,50scope/stage and55combined-review refusals. Candidate-a completes128frontiers/model0/wrapper0/case-review0;candidate-b is running. Control-b,combined review and closure remain pending,with the observer gap explicit. This checkbox remains open.
+- [x] Complete and verify the actual OFF/ON comparison data:two declared full warmups/four ABBA PP2048/TG128walks through256K with exact saved physical/output IDs and cache/snapshot protocol. R269validates both warmups/control-a before observer BrokenPipe;original failed strong/release and unknown local exits remain. R270completes candidate-a/candidate-b/control-b,all model/wrapper/per-case reviews0. Combined frozen review,launcher,driver and exact two-root CPU replay0;67new/55prior hashes and external retirement pass. All768actual points/128comparison rows are retained. The2837.350212s observer gap remains explicit;this is not one uninterrupted window or a normal-product promotion.
 - [ ] Admit only the useful measured normal phase/context/resource envelope through the shared owner,including ordinaryAR and unchanged baseline guards. A serial address improvement is not automatic model performance eligibility.
 
 The address model has0.712%fewer PPmisses and8.203%fewer ARmisses with unchanged
@@ -1615,3 +1615,13 @@ No product source/default,cache capacity,actual GPUrun or checklist closure
 follows. Retain small positives for a distinct instruction/ownership/timing
 qualification rather than reject their magnitude or rerun odd constants.
 [Full source,address counts and limitations](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CACHE-SLOT.md).
+
+R270's completed comparison does not admit the global policy:whole-curve
+PP-1.403%/AR-0.279%. Retain all71PP/30ARaggregate-positive cells and both
+pair signs. The descriptive10K..128KPPcohort gains4.858%,both aggregate pairs
+positive;AR-0.012308%has opposite pair signs. At256K,PPregresses in both pairs.
+This supports a distinct prospective bounded phase/context hypothesis,not
+discarding small gains or declaring a winner-only gate qualified. Shared
+immutable model-layout/per-request context binding and normal-product
+whole-history/boundary/ARqualification remain the unchecked admission item.
+[Complete model tables and decision](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PHASE-ADMISSION-MODEL256K.md).

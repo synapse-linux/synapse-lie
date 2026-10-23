@@ -11161,3 +11161,23 @@ stage. Limits2400s/modelcommand,8400swhole,600sreview,CPU100C. Standingoriginal-
 FD/GLM-offwaivers,leases=[],no lock claim or futuregrant. No remotebuild/install/
 tuning/modelhash/mutation/conversion/globalcacheflush/foreigncleanup. Thisplan
 isnotadmission,no current ownedGPUjob. [Frozenplan and CPUqualification](development/validation/qwen-row-phase-admission-model256k-continuation-plan-2026-10-23.json).
+
+### 2026-10-23 — R270 actual admission,complete review and release
+
+The frozen continuation above is admitted2026-10-23T14:50:58.292711Z after
+fresh live gates,supervisor38611/start16822178. Both masked preflights and
+the three new256Kwalks(model/wrapper/case-review)exit0. Frozen combined review,
+launcher and driver exit0;67new hashes verify. Exact GPU-masked CPU replay
+reproduces all six logical case results and128comparison rows,with both new67
+and old55inventories checked before/after. Prior failed R269receipts and the
+2837.350212s gap are retained. No GPUrerun repairs old evidence.
+
+StrongSHA256`b8b90a3a8f3e734c9a51f3e69dbacdacdaed4c407ab63627114e73bb1b839092`.
+ReleaseSHA256`cfb613869614e1d22d258494d4bef8af7826fd8273d424a445ec09a5af597b62`.
+Two external owned-PID/start/group scans are empty,KFDempty,boot/modelstat
+unchanged and exact registry release matches. Ports=[];no server-port claim.
+Original-five-FD/GLM-off waivers apply:leases=[],no acquisition/held/release/
+reacquisition assertion,no futuregrant. No live owned .157job or reservation
+remains. Any subsequent GPUwork needs a fresh plan/live admission check.
+NormalR223unchanged;no global cache-policy promotion or task-quality claim.
+[Complete receipts,commands and all timing cells](development/validation/qwen-row-phase-admission-complete-model256k-2026-10-23.json).
