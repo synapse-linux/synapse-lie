@@ -43,11 +43,18 @@ static void pair(gzFile f,unsigned trial,unsigned slots,unsigned offset,const st
  uint64_t h[4]={trial,slots,offset,a.size()};bytes(f,h,sizeof(h));for(size_t off=0;off<a.size()*4;off+=16384){size_t n=std::min<size_t>(16384,a.size()*4-off);bytes(f,reinterpret_cast<const unsigned char*>(a.data())+off,n);bytes(f,reinterpret_cast<const unsigned char*>(b.data())+off,n);}
 }
 constexpr unsigned M=640,K=2560,G=16,Experts=512,XRows=2048,RowBytes=660,Poison=0x7fc1aa55U;
-#if defined(LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC
+#if defined(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC
+#include "iq2-narrow-commit-probe.h"
+static constexpr unsigned TileRows = 64;
+static constexpr const char *operator_name = "iq2-direct-commit-narrow";
+static bool route(bool candidate,const lie_qwen_routed_request*r,const lie_qwen_routed_bindings*b,void*s){return candidate?lie_hip_qwen_routed_iq2_narrow_commit(r,b,s):lie_hip_qwen_routed(r,b,s);}
+#elif defined(LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC
 #include "iq2-commit-probe.h"
+static constexpr unsigned TileRows = 128;
 static constexpr const char *operator_name = "iq2-direct-commit";
 static bool route(bool candidate,const lie_qwen_routed_request*r,const lie_qwen_routed_bindings*b,void*s){return candidate?lie_hip_qwen_routed_iq2_direct_commit(r,b,s):lie_hip_qwen_routed(r,b,s);}
 #else
+static constexpr unsigned TileRows = 128;
 static constexpr const char *operator_name = "iq2-halfwave";
 static bool route(bool candidate,const lie_qwen_routed_request*r,const lie_qwen_routed_bindings*b,void*s){return candidate?lie_hip_qwen_routed_iq2_halfwave(r,b,s):lie_hip_qwen_routed(r,b,s);}
 #endif
@@ -71,7 +78,7 @@ int main(int argc,char**argv){
    const auto&counts=patterns[index];const unsigned slots=std::accumulate(counts.begin(),counts.end(),0u),offset=G+(index==9?2:0);
    std::vector<int32_t>bounds(counts.size()+1),tiles,inputs,outputs,slot_expert(slots),slot_input(slots);unsigned cursor=0;
    for(unsigned e=0;e<counts.size();++e){const unsigned padded=index>=8?counts[e]:(counts[e]+15)/16*16;bounds[e+1]=bounds[e]+padded;
-    for(unsigned t=0;t<padded;t+=128)tiles.push_back(int32_t(e|(t/128)<<16));
+    for(unsigned t=0;t<padded;t+=TileRows)tiles.push_back(int32_t(e|(t/TileRows)<<16));
     for(unsigned t=0;t<padded;++t){int32_t dst=t<counts[e]?int32_t(slots-1-cursor++):-1;int32_t src=dst>=0?int32_t((unsigned(dst)*37+index*17)%XRows):-1;inputs.push_back(src);outputs.push_back(dst);if(dst>=0){slot_expert[dst]=e;slot_input[dst]=src;}}
    }
    need(cursor==slots&&!tiles.empty(),"Invalid fixture map");
@@ -81,7 +88,7 @@ int main(int argc,char**argv){
     std::vector<uint16_t>hx(size_t(XRows)*K+2*G,0x3555);for(size_t q=G;q<hx.size()-G;++q)hx[q]=half_bits(index==10?0.f:float(int(word(seed)%257)-128)/64.f);
     auto*x=d.take<uint16_t>(hx.size());put(x,hx);auto*dt=d.take<int32_t>(tiles.size());auto*db=d.take<int32_t>(bounds.size());auto*di=d.take<int32_t>(inputs.size());auto*dm=d.take<int32_t>(outputs.size());put(dt,tiles);put(db,bounds);put(di,inputs);put(dm,outputs);
     const size_t count=size_t(slots+13)*M+2*G+2;auto*a=d.take<uint32_t>(count);auto*b=d.take<uint32_t>(count);std::vector<uint32_t>poison(count,Poison);
-    lie_qwen_routed_request request{LIE_QWEN_ROUTED_IQ2_PAIR,16,128,uint32_t(tiles.size()),M,K,false};lie_qwen_routed_bindings ba{gate+G,up+G,x+G,nullptr,nullptr,dt,db,di,dm,a+offset,nullptr},bb=ba;bb.output=b+offset;
+    lie_qwen_routed_request request{LIE_QWEN_ROUTED_IQ2_PAIR,16,TileRows,uint32_t(tiles.size()),M,K,false};lie_qwen_routed_bindings ba{gate+G,up+G,x+G,nullptr,nullptr,dt,db,di,dm,a+offset,nullptr},bb=ba;bb.output=b+offset;
     auto blank=[&]{put(a,poison);put(b,poison);};auto launch=[&]{need(route(false,&request,&ba,d.stream),"Native refused");need(route(true,&request,&bb,d.stream),"Candidate refused");ck(hipGetLastError());};
     std::vector<uint32_t>canonical;
     auto verify=[&](bool graph,int archive_ref=-1){
@@ -112,7 +119,7 @@ int main(int argc,char**argv){
      for(unsigned sample=0;sample<8;++sample){blank();double na,ca;if(sample&1){ca=timed(true);na=timed(false);}else{na=timed(false);ca=timed(true);}unsigned checked=cases;verify(false,int(base_case));++timings;std::printf("{\"timing\":true,\"pattern\":%u,\"sample\":%u,\"warmup\":%s,\"order\":\"%s\",\"native_ms\":%.12g,\"candidate_ms\":%.12g,\"repeats\":64,\"case\":%u,\"route\":\"eager_stream_sync_wall_conditioned2\",\"conditioning_calls\":2}\n",index,sample,sample<2?"true":"false",sample&1?"BA":"AB",na,ca,checked);}
     }
     need(get(x,hx.size())==hx&&get(dt,tiles.size())==tiles&&get(db,bounds.size())==bounds&&get(di,inputs.size())==inputs&&get(dm,outputs.size())==outputs,"Borrowed input/map mutated");
-    blank();auto refuse=[&](lie_qwen_routed_request r,lie_qwen_routed_bindings b){need(!route(true,&r,&b,d.stream),"Invalid IQ2 diagnostic admitted");++refusals;};auto bad=request;bad.m--;refuse(bad,bb);bad=request;bad.k=2304;refuse(bad,bb);bad=request;bad.tile_rows=64;refuse(bad,bb);bad=request;bad.packed=true;refuse(bad,bb);bad=request;bad.tiles=0;refuse(bad,bb);bad=request;bad.storage_type=10;refuse(bad,bb);auto missing=bb;missing.up=nullptr;refuse(request,missing);missing=bb;missing.weights=nullptr;refuse(request,missing);missing=bb;missing.input=nullptr;refuse(request,missing);missing=bb;missing.output=nullptr;refuse(request,missing);ck(hipStreamSynchronize(d.stream));need(get(b,count)==poison,"Refused call wrote output");
+    blank();auto refuse=[&](lie_qwen_routed_request r,lie_qwen_routed_bindings b){need(!route(true,&r,&b,d.stream),"Invalid IQ2 diagnostic admitted");++refusals;};auto bad=request;bad.m--;refuse(bad,bb);bad=request;bad.k=2304;refuse(bad,bb);bad=request;bad.tile_rows=TileRows==128?64:128;refuse(bad,bb);bad=request;bad.packed=true;refuse(bad,bb);bad=request;bad.tiles=0;refuse(bad,bb);bad=request;bad.storage_type=10;refuse(bad,bb);auto missing=bb;missing.up=nullptr;refuse(request,missing);missing=bb;missing.weights=nullptr;refuse(request,missing);missing=bb;missing.input=nullptr;refuse(request,missing);missing=bb;missing.output=nullptr;refuse(request,missing);ck(hipStreamSynchronize(d.stream));need(get(b,count)==poison,"Refused call wrote output");
     attempted=true;all_closed=d.close()&&all_closed;need(all_closed,"Fixture retirement failed");
    }catch(...){if(!attempted)all_closed=d.close()&&all_closed;throw;}
   }

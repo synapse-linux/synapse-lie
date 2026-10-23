@@ -1491,3 +1491,16 @@ it. This is a priced conditional follow-up inside P02, not another family,
 implementation, performance result or GPU window. R253128K comparison remains
 the only active numerical work and normalR223 remains selected.
 [Selected-entry/resource intake](validation/qwen-iq2-narrow-intake-2026-10-23.json).
+
+- [x] R255 prepares the separate private BN64 numerical qualifier, preserving
+  the public shared BN128 model selector. Three normal/three sanitizer checks,
+  22CPU tile-map bijections and whole-protocol reviewer/20rejecting controls
+  pass. All42selected parent GPU bodies/metadata stay intact; rebuilding the
+  default128 qualifier retains the exact R252wide GPU body/ABI. Narrow ISA
+  removes8ds_bpermute,1005to976instructions and104to96VGPR,with unchanged
+  LDS17536/26SGPR/10barriers/16WMMA/zero scratch. No timing inference.
+- [ ] Qualify BN64 complete GPU arrays/FP64/graphs/nonpadded tails/refusals
+  and complete uniform/skew operator timing against its actual selected parent.
+  This is conditional follow-up within P02,not a new family or a grant to run
+  alongside R253. Shared-model narrow selection remains absent.
+[Private narrow preparation](validation/qwen-iq2-narrow-commit-build-2026-10-23.json).

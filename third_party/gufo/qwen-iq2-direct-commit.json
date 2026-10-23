@@ -39,5 +39,16 @@
   },
   "shared_model_build": "docs/development/validation/qwen-iq2-direct-commit-model-build-2026-10-23.json",
   "shared_model_implementation": true,
-  "actual_model_launch_verified": false
+  "actual_model_launch_verified": false,
+  "narrow_private_preparation": {
+    "candidate": "tools/qualification/iq2-narrow-commit-probe.hip",
+    "tile_rows": 64,
+    "reference": "RoutedIq2FixedBoundsKernel<IQ2_XXS,128,64,2,true,false,false>",
+    "qualification": "docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json",
+    "C17_gate": "lie_iq2_narrow_commit_plan; private numerical capability only",
+    "GPU_qualified": false,
+    "model_selector": false,
+    "default_enabled": false,
+    "GPU_window_frozen": false
+  }
 }

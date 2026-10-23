@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — IQ2 narrow-tile CPU preparation complete; GPU gates pending
+
+R255 adds a separate private BN64 qualifier without extending the shared
+BN128 model selector. The actual selected narrow parent remains intact in the
+linked fixture: all42GPU bodies and metadata match. Candidate instructions
+1005to976,VGPR104to96; LDS17536/SGPR26/10barriers/16WMMA/zero scratch remain.
+Eight ds_bpermute operations disappear; these are static facts,not speed claims.
+Three normal and three ASan/UBSan/LSan checks,22CPU tile-map bijections including
+97/129-row buckets,ownership/LUT proof and whole-protocol reviewer with20bad
+controls pass. Default128 qualifier still emits the exact R252wide GPU body/ABI.
+The initial CPU wrong-unit-proof expectation and pre-child thermal CLI errors
+remain recorded. No BN64 GPU run/window,model selection or default change.
+R253 remains the only active GPU scope; numerical arrays/graphs/tails and full
+operator timing for BN64 need a separately admitted window after its closure.
+[CPU/static record](development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json).
+
 ## 2026-10-23 — IQ2 actual model launch/loaded-image gate passes
 
 R253admitted00:53:14UTC,supervisor28126/start11796208. Both separate original

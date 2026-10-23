@@ -28,6 +28,15 @@ The separate [register-owned SSM operand](docs/benchmarks/models/qwen3.8-flash-n
 removes A LDS traffic but raises complete latency8.510%, also with exact GPU
 outputs. Both remain unselected; no model-throughput gain is claimed.
 
+The [IQ2 direct-group producer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT.md)
+passes exact GPU numerical checks and reduces complete wide-tile operator
+latency by 3.913%/4.010% for uniform/skewed routes. Shared C17 bench/server
+integration and actual-model launch checks pass; the matched model comparison
+through 128K remains active, so this is not a model-throughput promotion.
+The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
+passes CPU/static and sanitizer checks only. Its GPU correctness and timing
+remain unqualified; the selected normal build is unchanged.
+
 The private [query-pair indexer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR.md)
 passes exact full score/mask and graph checks with independent saved-array
 replay. Complete score+mark latency improves33.571%at8K and12.449%at32K,
