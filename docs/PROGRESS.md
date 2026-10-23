@@ -2,6 +2,10 @@
 
 ## 2026-10-23 — phase-aware admission256K model comparison frozen
 
+The frozen scope is now admitted at13:12:49UTC,supervisor37247/start16233439;
+both GPU-masked preflights exit0. Original-model walks are active under the
+same foreground driver; no completed comparison or speedup is claimed yet.
+
 R269freezes two full process warmups then four original-Qwen Q2C1AR ABBA
 walks through256K,PP2048/chunk2048/TG128,exact physical/output vectors,
 RAM0/liveOFF/SSD0/YARN2/carried-prefix snapshots. Same private executable
