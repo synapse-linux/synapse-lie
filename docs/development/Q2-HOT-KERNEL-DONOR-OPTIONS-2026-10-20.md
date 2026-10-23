@@ -1553,3 +1553,27 @@ GPU window is frozen; BN64 GPU follow-up stays pending behind that diagnosis.
   [build](validation/qwen-iq2-context-policy-build-2026-10-23.json),
   [frozen qualification](validation/qwen-iq2-context-model128k-plan-2026-10-23.json).
 [Host diagnostic result](validation/qwen-iq2-first-use-host-2026-10-23.json).
+
+### P02 / R02 same-history critical-path checkpoint through256K — October23
+
+This extends the existing selector/readiness blocks; it adds no family or new
+roadmap identifier. The earlier full256K ABBA table remains the throughput
+reference. R267 is a two-walk diagnostic with eight profiled regions per arm,
+PP2048/chunk2048/TG128 and unchanged original physical/output IDs.
+
+- [x] Extend actual shared-context/loaded-image selection and same-history dependency frames to all128frontiers through256K; preserve native below64K and the private interval through256K.
+- [x] Qualify the selected-region C17/ROCtx method on actual GPU,then observe actual model host/reader/stage/upload/kernel/DMA intervals. All256frames,16device ledgers and eight signed delta ledgers close.
+- [x] Distinguish actual reader wait from CPUcopy and H2D transport on the current walk. Wait overlaps98.345/98.938%of device gaps; CPUcopy medians1.133/1.139ms and all16actual20MiB DMA operations0.828–1.150ms. Do not substitute an old embedding-to-embedding window.
+- [x] Retain both successful model commands and the frozen reviewer/launcher/collector failure1. Correct only the stage-priority label in a separate read-only CPU replay:43rejecting controls,56hashes before/after,all native outputs and external retirement pass;no inference rerun or saved-evidence rewrite.
+- [ ] Reconcile R209/R213/R214/R242 current-file read/decompression evidence and R244 capacity interference with this256K critical-path ledger. The coarse process-I/O monitor is not per-file attribution or a bandwidth ceiling. Identify an actual remaining service mechanism before another intervention.
+- [ ] Qualify a bounded lossless R02 service remedy by phase/context,including CPU/memory/preparation and ordinaryAR interference. More readers,cache-first and RANDOM advice are prior mixed experiments,not missing implementations to retry globally.
+- [ ] Admit useful reproducible context intervals through the existing shared bench/server selector. Preserve every small positive component; do not promote isolated posthoc winning cells or the entire64K..256Kinterval from one instrumented pair.
+
+The six selected IQ2 target sums fall821.390to798.802ms(-2.750%); this useful
+component remains retained. At256K whole kernel union saves5.006ms but gaps
+grow390.835ms. Native2K/8K also have different waits,so a timing difference
+does not establish that IQ2 changed the storage algorithm. The reached blocker
+is readiness; its current per-file physical/decompression/scheduling breakdown
+is still not completely measured. NormalR223 stays selected;no new GPU window,
+family closure,overall target completion or MTP work is implied.
+[Actual256K attribution and complete tables](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREFILL-PREPARED-256K.md).

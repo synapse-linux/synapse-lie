@@ -72,10 +72,12 @@ clients. GPU-masked build-info and identical whole HIP module checks pass:
 normalR223/privateR260numerics and all I/O/resource policies stay intact.
 [Exact model-observer build](../../../../../development/validation/qwen-prefill-boundary-model256k-build-2026-10-23.json).
 
-The next unresolved gate remains the same: observe native and private full256K
+The subsequent R267 gate observes native and private full256K
 PP2048/TG128 walks at eight prepared frontiers,using identical physical IDs,
 cache0/carried-prefix snapshots,and no MTP. Match reader wait,stage copy,actual
 H2D API and device transport in the same pass. Account for host/profiler clock
 offset explicitly; the marker is an inner prepared subrange,not an assertion
-that it equals the outer core PP clock. No model window is frozen or admitted.
+that it equals the outer core PP clock. This gate is now completed:
+[actual model256K attribution, preserved frozen failure and CPU recovery](PREFILL-PREPARED-256K.md).
+No following model window is frozen or admitted.
 All16 optimization families and2300PP/37AR targets remain open;MTPpaused.

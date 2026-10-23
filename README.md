@@ -70,7 +70,17 @@ passes normal and sanitizer checks, with identical numerical modules. Its
 [actual GPU scope qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREFILL-BOUNDARY-SCOPE-PROTOCOL.md)
 now passes eight exact synthetic output arrays and complete marker/copy
 correlation checks. The failed first profiler attempt remains recorded.
-Same-history TG128 model attribution is still pending.
+The [same-history TG128 attribution through256K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREFILL-PREPARED-256K.md)
+now completes both128-frontier walks, with all native output vectors intact.
+Across eight actual prepared regions per arm, measured reader waits cover
+98.345/98.938% of device idle time. The six selected IQ2 targets improve2.750%,
+but much larger host-readiness variation dominates the observed span. CPU copy
+is about1.1ms and the correlated20MiB DMA about0.8–1.2ms; no precision change
+or inferred bandwidth ceiling is justified. All56hashes and external closure
+pass. A frozen reviewer priority-label mistake remains exit1; a separate
+read-only corrected CPU replay passes without rerunning inference or changing
+the saved evidence. This is diagnostic attribution, not a new throughput
+reference or normal-default promotion.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

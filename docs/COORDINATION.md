@@ -11064,3 +11064,27 @@ release andtwoexternalchecks required. No remote build/install/tuning/modelhash/
 conversion/change,globalcacheeviction,port/service/Harborpatch/foreigncleanup.
 NormalR223 staysselected; all16families/2300PP/37ARremainopen,MTPpaused.
 Thisfreeze isnot GPUadmission.
+
+R267 FINE at2026-10-23T11:34:07UTC. Native/candidate original-model commands,
+profiler wrappers and both masked preflights exit0;both walks reach262144 with
+all128native output vectors each. Frozen reviewer exits1 because it expects
+submit_demand while the unchanged staged row reader uses submit_prefetch.
+Actual launcher and collector exit1 remain. Original strong/release passed:false
+remain;they are not rewritten as successful frozen-review receipts.
+
+Strong SHA256`6f15368a1f0712bb866f3f1a083eb27278d3015c0f65a324ff64ec122ef76688`;
+release SHA256`9ea5f9fc7c8e3b4212a42214ef9b49fc21f18284e09d58a181af8599114dab1a`.
+All56artifact hashes verify. Separate read-only CPU replay changes only that
+priority label and passes all remaining command/input/output/clock/loaded-image/
+geometry/dependency/transport/ledger gates.43negative controls pass;no further
+inference,raw artifact or frozen command change. The local recovered-attribution
+receipt and portable validation distinguish this CPU recovery from the failed
+frozen pipeline. It is not a performance/default promotion or future admission.
+
+Two independent external scans verify all owned PID/start identities and groups
+absent,KFD empty,registry receipt hashes/boot/original model metadata matching.
+No owned GPU job,waiter,reservation or future grant remains. Standing waivers:
+leases=[],owner-waived-five-fds;no held/released/reacquired lock claim. The
+separate read-only process-I/O observer also exits0. No following GPU plan is
+frozen or admitted.
+[Recovered attribution and exact original receipts](development/validation/qwen-prefill-boundary-model256k-attribution-2026-10-23.json).

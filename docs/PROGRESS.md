@@ -1,5 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — actual 256K prepared-prefill attribution completed
+
+R267 completes both original-Qwen Q2 C1 AR walks through256K:128frontiers
+per arm,PP2048/chunk2048/TG128,identical physical IDs/cache0/carried-prefix
+history and all native128-token output vectors. Eight prepared regions per
+arm have exact C17/marker/HIP/kernel/DMA attribution; all256 host frames,
+16device ledgers and eight paired delta ledgers close. Numerical modules
+and the normal R223 build are unchanged.
+
+Measured reader wait covers98.345/98.938%of the observed device gaps,within
+each process/pass. Median reader wait738.696/1205.235ms contrasts with actual
+20MiB CPUcopy1.133/1.139ms and upload API0.080/0.081ms. All16copies correlate
+to H2D DMA,0.828–1.150ms. At256K the private IQ2 target saves3.626ms,while
+observed gaps grow390.835ms; the complete signed delta ledger closes.
+All six eligible target sums improve2.750%; retain this positive component.
+This pair does not establish a new throughput curve,or prove that IQ2 causes
+storage delay. Native2K/8Kalso show larger host waits in the candidate process.
+
+Both model/profiler commands and masked preflights exit0. Frozen review,
+launcher and collector remain exit1: the checker expected submit_demand,
+but C17 row staging correctly uses submit_prefetch priority for the current
+request. A separate GPU-masked read-only CPU replay corrects only this label,
+passes43negative controls and all other gates,and verifies56artifact hashes
+before/after. No saved artifact or failed receipt is rewritten,no inference
+repeated,and no full quality claim made.
+
+Strong6f15368a/release9ea5f9fc retain passed:false for the frozen check;
+two independent external scans confirm owned PID/groups absent,KFD empty,
+matching registry/boot and unchanged model metadata. Standing FD/GLM-off
+waivers apply,leases=[],no lock claim or futuregrant. No owned GPU job remains.
+The next R02block must reconcile prior syscall/filemap/decompression/cache
+evidence with this256Kcritical path before a bounded phase/context-specific
+service remedy; do not repeat an unchanged curve or choose isolated winners.
+NormalR223/MTPpaused/all16families and overall targets remain unchanged.
+[Complete tables, limits, original failure and CPU recovery](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREFILL-PREPARED-256K.md).
+
 ## 2026-10-23 — full256K same-history dependency attribution frozen
 
 R267 prepares two original-Qwen C1 AR walks with PP2048/TG128 at all128

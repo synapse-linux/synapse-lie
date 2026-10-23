@@ -1,5 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+[Actual prepared-prefill attribution through256K](PREFILL-PREPARED-256K.md):
+two complete PP2048/TG128 walks,256exact-output frames,16selected device
+profiles and56verified hashes. Reader waits overlap98.345/98.938%of observed
+device gaps; CPUcopy and DMA each take about1ms. The six IQ2 targets improve
+2.750%,but the larger readiness variation prevents normal interval admission.
+Frozen priority-label review failure1is retained; a separate read-only CPU
+replay passes without another inference run. External retirement passes;
+normalR223 remains selected and the full ABBA table stays the reference.
+
 [Register-owned SSM A](SSM-REGISTER-A.md): full GPU arrays/FP64/graphs and exact
 independent replay pass,21hashes and external closure verify. Native geometry,
 global payload, decode count and convolution remain. LDS falls48to36KiB but
