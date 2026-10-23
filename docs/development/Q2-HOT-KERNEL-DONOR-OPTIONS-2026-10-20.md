@@ -1518,3 +1518,12 @@ stable positive envelopes remain:16K+0.357%,128K+0.489%,both adjacent pairs
 positive. ARsmall mixed changes remain guards,not a causal decode gain. No new
 GPU window is frozen; BN64 GPU follow-up stays pending behind that diagnosis.
 [Every depth,adjacent pair,process cost and closure](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT-MODEL128K.md).
+
+- [x] R256 prepares a link-only C17 host launch/sync recorder with exact PIE
+  registration offsets and unchanged whole R252numerical fatbin. Normal and
+  ASan/UBSan/LSan ABI/lifetime/overflow mocks plus15reviewer bad controls pass.
+- [ ] Attribute the repeated first-point penalty using the bounded host probe
+  before changing normal selection. Context-specific selection remains a valid
+  phase/shape policy,with stable intervals and threshold checks; it must not
+  merely move an unresolved first-use delay to the first selected context.
+[Host observer preparation](validation/qwen-iq2-first-use-host-build-2026-10-23.json).

@@ -1,5 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — first-use host observer prepared without changing GPU code
+
+R256 adds a private bounded C17 recorder and a thin HIP ABI link bridge for
+launch/stream-sync entry and exit clocks. The observer's entire numerical fatbin
+equals R252; no new device call,synchronization,preload or inference algorithm.
+CPU mocks preserve arguments and real return values,check ownership/exclusive
+output/overflow/incomplete records; normal and ASan/UBSan/LSan pass. Independent
+host-span reviewer accepts both CPU mock arms and rejects15bad protocols.
+The initial non-PIE assumption fails locally; actual PIE image base and exact
+kernel registration offsets are now bound. No GPU run or cause established.
+Next bounded original-model diagnostic separates first-target API blocking from
+other observed calls and host gaps. Library-internal calls/device durations
+remain outside this observer. Context-specific phase/shape admission is valid,
+but an initial-use cost could move to a later threshold; qualify it separately.
+[CPU/static record](development/validation/qwen-iq2-first-use-host-build-2026-10-23.json).
+
 ## 2026-10-23 — IQ2 model128K closed; positives retained, initial penalty open
 
 R253 completes386original-Qwen-Q2 jobs:2diagnostic,128declared warmup and
