@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R261 independent 256K IQ2 interval window frozen
+
+Only `lie-q2-iq2-context-commit-model256k-20261023-r261`, plan SHA256
+`1ddf9afdbe9ed50bfce55a1a42b2a3767658e32917e99d1fdfa442c9373a52ac`:
+two separate TG1trace walks, two declared full256Kprocess warmups and four
+unprofiled PP2048/TG128 ABBA walks at128frontiers2K..256K. The private shared
+IQ2 selector uses64K..256Kinclusive; native below64K and ordinaryAR unchanged.
+All128output vectors compare against retained native control; normalized
+launch geometry/AR and full loaded images are checked before process warmups.
+No GPU above256K at fixed262273capacity. CPUreview/stage/driver checks pass.
+
+Predecessor R259 strong
+`a46bed9d92d4ea01c63ae859a58db14755882e79c6d5e68cc0d185c0ad16887f`,
+release`59b55af83f8b1238bc859b82b089ae0d61d461d825a333fd0d362d8783588bd3`.
+Fresh exact registry/boot/KFD/modelstat/memory/profiler/CPU checks remain before
+stage. Standing original-five-FD/GLM-off waivers: `leases=[]`, no lock claim.
+CPU100C,2400s/command,14400swhole; bounded own groups, collection/hash/review,
+strong closure/release, two external scans and exact saved-data CPUreplay.
+No remote build/install/tuning/model hash/change/cache eviction/foreign cleanup.
+No future grant; normalR223 unchanged,MTPpaused. The foreground launcher keeps
+heartbeats and actual exit codes; this frozen record is not GPU admission.
+[Portable plan](development/validation/qwen-iq2-context-model256k-plan-2026-10-23.json).
+
 ## October23 — R259 externally released; local supervision failure retained
 
 All8saved model commands and frozen reviewer exit0;514jobs,95hashes and
