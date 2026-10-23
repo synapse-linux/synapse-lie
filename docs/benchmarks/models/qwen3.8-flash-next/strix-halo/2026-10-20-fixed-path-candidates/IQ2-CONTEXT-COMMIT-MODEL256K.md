@@ -204,6 +204,13 @@ from these traces. Historical130Kfallback belongs only to the older128Kscope.
 
 ## Interpretation and interval decision
 
+R263's [same-data gap audit](IQ2-PREFILL-GAP-ATTRIBUTION-256K.md) clarifies the
+diagnostic interval columns: Embed2048-to-Embed1 is a heuristic device window,
+not the exact core PP boundary. It is wider in 254 of 256 cases; a signed
+scope residual must not be called host waiting time. This leaves individual
+kernel latencies, selection/output checks and the unprofiled PP/TG table
+unchanged. Actual PLE wait/copy/upload attribution remains pending.
+
 The predeclared64K..256K interval has64positive PPmeans in97cells,but only17
 cells have both adjacent PPpairs positive and14have both negative. Its aggregate
 PP is843.020to851.445t/s(+0.999%); this is an observed model result,not the

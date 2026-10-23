@@ -20,6 +20,18 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   all128native output vectors match. Actual target faster97/97(-2.646%).
   All69positive/59negative model PPcells retained;256K-13.057%with both pairs
   negative. Measurement is closed; normal interval admission remains open.
+- [x] R263 saved-trace gap attribution at all 256 diagnostic windows: 41 source
+  hashes reverified, exact unions/gaps, initial failed boundary assumption and
+  signed residuals retained. HC-to-PLE accounts for over 83% of uncovered
+  intervals; I/O/CPU/upload cause is still unproven. No new inference.
+- [x] R264 private C17 boundary observer: 19 normal and 19 sanitized scenarios,
+  row wait/copy/upload errno forwarding, unchanged native/private HIP modules
+  and masked build-info. CPU/static qualification only, no default change.
+- [ ] Qualify actual GPU marker/pause behavior, then observe the same full256K
+  PP2048/TG128 history at eight declared prepared frontiers. Attribute actual
+  row wait, stage copy and H2D publication within the observed subrange;
+  distinguish it from the outer core phase clock. No new window is frozen.
+  [Audit and precise remaining gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PREFILL-GAP-ATTRIBUTION-256K.md).
 
 - [x] Shared C17 physical-frontier eligibility, restored-prefix/capacity and
   overflow checks; normal CPU and ASan/UBSan/LSan qualification.

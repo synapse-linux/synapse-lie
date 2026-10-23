@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — 256K gap ledger closed; exact dependency observation prepared
+
+R263 reuses the saved R261 traces at all 128 frontiers per arm, with all 41
+source hashes reverified and no new inference. All 256 interval ledgers close.
+The dominant uncovered interval is HC combine to PLE projection: 150.149 s
+across the native walk and 147.700 s across the candidate walk, respectively
+83.641% and 86.357% of their uncovered device intervals. These are brackets,
+not attributed I/O waits or performance improvements. The embedding-based
+window is wider than the core prefill clock in 254 of 256 cases. Preserve
+the two actual failed nonnegative-residual assertions and signed replay;
+do not clamp those residuals or subtract TG1 timing from TG128 measurements.
+
+R264 closes the CPU/static observer block: 19 boundary/lifetime/error cases
+normally and under ASan/UBSan/LSan, plus row wait/copy/upload forwarding and
+errno preservation. The previous observer fails the new errno control with
+actual exit -6; no model failure is implied. Both private executables relink
+the exact native/private objects, with identical full HIP modules and masked
+build-info exit0. No numerical, I/O, resource, precision or default change.
+Actual ROCtx scoping needs a small synthetic GPU check before the two
+same-history PP2048/TG128 walks observed at eight frontiers through 256K.
+No following window is frozen or admitted; normal R223 and paused MTP remain.
+[Audit, ledgers, observer checks and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PREFILL-GAP-ATTRIBUTION-256K.md).
+
 ## 2026-10-23 — full256K interval comparison closed; global interval not admitted
 
 R262 completes768neworiginal-model C1AR points through256K:256declared warmup

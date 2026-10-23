@@ -4,6 +4,7 @@
 #define _GNU_SOURCE 1
 #include "lie/row_stage.h"
 #include <hip/hip_runtime_api.h>
+#include <errno.h>
 #include <inttypes.h>
 #include <stdio.h>
 #include <time.h>
@@ -50,20 +51,23 @@ static void emit(const char *event,lie_row_ticket t,lie_row_status status,
 void *__real_memcpy(void *,const void *,size_t);
 void *__wrap_memcpy(void *dst,const void *src,size_t n) {
     if(!probe.depth||n<4096)return __real_memcpy(dst,src,n);
-    uint64_t a=now_ns();void *out=__real_memcpy(dst,src,n);uint64_t b=now_ns();
+    int entry=errno;uint64_t a=now_ns();errno=entry;
+    void *out=__real_memcpy(dst,src,n);int saved=errno;uint64_t b=now_ns();
     if(!a||b<a||probe.copies==UINT64_MAX||n>UINT64_MAX-probe.bytes||b-a>UINT64_MAX-probe.copy_ns)probe.valid=0;
     else{++probe.copies;probe.bytes+=n;probe.copy_ns+=b-a;}
-    return out;
+    errno=saved;return out;
 }
 lie_row_status __real_lie_row_reader_submit(lie_row_reader *,const uint32_t *,size_t,
     float *,size_t,lie_row_priority,uint64_t,lie_row_ticket *);
 lie_row_status __wrap_lie_row_reader_submit(lie_row_reader *r,const uint32_t *ids,size_t n,
     float *out,size_t cap,lie_row_priority priority,uint64_t tag,lie_row_ticket *ticket) {
+    int entry=errno;
     if(n>=512)probe.expected_upload=0;
 #ifdef LIE_ROW_SERVICE_PROBE
     if(n>=512)(void)lie_row_service_begin();
 #endif
-    uint64_t a=now_ns();lie_row_status rc=__real_lie_row_reader_submit(r,ids,n,out,cap,priority,tag,ticket);uint64_t b=now_ns();
+    uint64_t a=now_ns();errno=entry;
+    lie_row_status rc=__real_lie_row_reader_submit(r,ids,n,out,cap,priority,tag,ticket);int saved=errno;uint64_t b=now_ns();
 #ifdef LIE_ROW_SERVICE_PROBE
     if(n>=512&&rc!=LIE_ROW_OK)lie_row_service_abort();
 #endif
@@ -73,11 +77,12 @@ lie_row_status __wrap_lie_row_reader_submit(lie_row_reader *r,const uint32_t *id
         emit(priority==LIE_ROW_PREFETCH?"submit_prefetch":"submit_demand",
             rc==LIE_ROW_OK&&ticket?*ticket:(lie_row_ticket){0},rc,&c,a,b,probe.depth!=0,&info,ir);
     }
-    return rc;
+    errno=saved;return rc;
 }
 lie_row_status __real_lie_row_reader_wait(lie_row_reader *,lie_row_ticket,lie_row_completion *);
 lie_row_status __wrap_lie_row_reader_wait(lie_row_reader *r,lie_row_ticket ticket,lie_row_completion *out) {
-    uint64_t a=now_ns();lie_row_status rc=__real_lie_row_reader_wait(r,ticket,out);uint64_t b=now_ns();
+    int entry=errno;uint64_t a=now_ns();errno=entry;
+    lie_row_status rc=__real_lie_row_reader_wait(r,ticket,out);int saved=errno;uint64_t b=now_ns();
     const lie_row_completion *c=rc==LIE_ROW_OK?out:NULL;
     if(c&&c->rows>=512) {
 #ifdef LIE_ROW_SERVICE_PROBE
@@ -87,36 +92,41 @@ lie_row_status __wrap_lie_row_reader_wait(lie_row_reader *r,lie_row_ticket ticke
         emit("reader_wait",ticket,rc,c,a,b,probe.depth!=0,&info,ir);
         if(!probe.depth)expected(c,ticket);
     }
-    return rc;
+    errno=saved;return rc;
 }
 #ifdef LIE_ROW_SERVICE_PROBE
 lie_row_status __real_lie_row_reader_collect(lie_row_reader *,lie_row_ticket,lie_row_completion *);
 lie_row_status __wrap_lie_row_reader_collect(lie_row_reader *r,lie_row_ticket ticket,lie_row_completion *out) {
     lie_row_status rc=__real_lie_row_reader_collect(r,ticket,out);
+    int saved=errno;
     if(rc==LIE_ROW_OK&&out&&out->rows>=512)lie_row_service_end(ticket,out);
-    return rc;
+    errno=saved;return rc;
 }
 #endif
 lie_row_status __real_lie_row_stage_copy_finish(lie_row_stage *,lie_row_ticket,bool,lie_row_completion *);
 lie_row_status __wrap_lie_row_stage_copy_finish(lie_row_stage *s,lie_row_ticket t,bool wait,lie_row_completion *out) {
     if(probe.depth)return __real_lie_row_stage_copy_finish(s,t,wait,out);
+    int entry=errno;
     ++probe.depth;probe.copies=probe.bytes=probe.copy_ns=0;probe.valid=1;
-    uint64_t a=now_ns();lie_row_status rc=__real_lie_row_stage_copy_finish(s,t,wait,out);uint64_t b=now_ns();--probe.depth;
+    uint64_t a=now_ns();errno=entry;
+    lie_row_status rc=__real_lie_row_stage_copy_finish(s,t,wait,out);int saved=errno;uint64_t b=now_ns();--probe.depth;
     const lie_row_completion *c=rc==LIE_ROW_OK?out:NULL;
     if(c&&c->rows>=512) {
         emit(wait?"stage_finish_wait":"stage_finish_collect",t,rc,c,a,b,false,NULL,-1);
         expected(c,t);
     }
-    return rc;
+    errno=saved;return rc;
 }
 hipError_t __real_hipMemcpyAsync(void *,const void *,size_t,hipMemcpyKind,hipStream_t);
 hipError_t __wrap_hipMemcpyAsync(void *dst,const void *src,size_t n,hipMemcpyKind kind,hipStream_t stream) {
+    int entry=errno;
     const bool track=probe.expected_upload&&n==probe.expected_upload&&kind==hipMemcpyHostToDevice;
-    uint64_t a=track?now_ns():0;hipError_t rc=__real_hipMemcpyAsync(dst,src,n,kind,stream);uint64_t b=track?now_ns():0;
+    uint64_t a=track?now_ns():0;errno=entry;
+    hipError_t rc=__real_hipMemcpyAsync(dst,src,n,kind,stream);int saved=errno;uint64_t b=track?now_ns():0;
     if(track) {
         fprintf(stderr,"{\"ple_dependency_probe\":true,\"event\":\"upload_api\",\"ordinal\":%" PRIu64 ",\"thread_id\":%ld,\"instance\":%" PRIu64 ",\"generation\":%" PRIu64 ",\"slot\":%u,\"status\":%d,\"bytes\":%zu,\"start_ns\":%" PRIu64 ",\"end_ns\":%" PRIu64 ",\"clock_valid\":%s}\n",
             ++probe.ordinal,(long)syscall(SYS_gettid),probe.upload_ticket.instance,probe.upload_ticket.generation,probe.upload_ticket.slot,(int)rc,n,a,b,a&&b>=a?"true":"false");
         probe.expected_upload=0;
     }
-    return rc;
+    errno=saved;return rc;
 }
