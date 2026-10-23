@@ -1,5 +1,29 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — actual context selection qualified; model timing remains confounded
+
+R259 completes514original-model jobs:130separate TG1diagnostic points,
+128declared warmup and256measured PP2048/TG128 points through128K. Actual
+65frontier traces prove native below64K,new IQ2 only64K..128K,native again at
+130K; all other normalized launches/AR and loaded images match. Frozen review,
+95hashes,unchanged independent CPUreplay and external retirement pass.
+
+Selected target latency falls4524.054to4414.989ms(-2.411%),faster33/33eligible
+profiled contexts. This component result remains useful. Whole-model PPmeans
+are positive33/33eligible cells,but only9have both adjacent pairs positive;
+at64K they reverse-20.002/+60.528%. The unchanged native region also appears
++14.916%faster. Those large means are not an isolated IQ2gain or a reason to
+fit a normal cutoff. Keep the shared selector/positive component; normalR223
+and all16family/2300PP/37AR objectives remain unchanged/open. MTPpaused.
+
+The local launch session actually exits143without its receipt; initial
+collection exits1on that missing file. Both failures remain. Saved remote
+commands/reviewer exit0and strong closure/release pass; read-only hash/replay
+and external checks recover the complete data without changing the frozen
+checker or rerunning the model. No successful local-launch status is claimed.
+CPU/GPU peaks96/85C. No owned GPUjob/waiter/reservation/futuregrant remains.
+[All64cells,samples,first-use,ledgers and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CONTEXT-COMMIT-MODEL128K.md).
+
 ## 2026-10-23 — shared physical-context eligibility prepared
 
 R258 adds an additive C17 context predicate to the existing IQ2 selection

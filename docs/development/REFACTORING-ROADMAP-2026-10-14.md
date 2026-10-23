@@ -12,11 +12,17 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   overflow checks; normal CPU and ASan/UBSan/LSan qualification.
 - [x] Actual shared bench/server caller and private model build; identical HIP
   module,1237unchanged native device occurrences and exact qualified new entry.
-- [ ] Actual GPU selection below/at/above the private interval boundaries.
-- [ ] First-use behavior at64K and independently matched PP2048/TG128 through
-  128K, with all slow samples and ordinary-AR guards retained.
+- [x] R259 actual GPU selection below/at/above the private interval boundaries:
+  65frontiers,native below64K/new64K..128K/native130K,unchanged AR/loaded images.
+- [x] R259 first-use behavior at64K and independently matched PP2048/TG128
+  through128K:514jobs/95hashes/frozen review/exact replay/external release.
+  Every slow sample and ARguard remains; local launcher143/collector1retained.
 - [ ] Admit a stable winning phase/context interval, if qualification supports
-  it. The private64K..128K diagnostic range is not an admitted default.
+  it. R259target latency-2.411%at33/33eligible profiled contexts,but large PP
+  changes also occur on unchanged native paths; only9/33eligible cells have
+  both PPpairs positive. Native preparation/readiness attribution remains,
+  rather than another unchanged full128Kcurve or a post-hoc fitted cutoff.
+  The private64K..128K diagnostic range is not an admitted default.
   [Build record](validation/qwen-iq2-context-policy-build-2026-10-23.json).
 
 - [x] October21 cache-method comparison: verify official Gufo/HipFire methods

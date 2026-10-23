@@ -42,8 +42,14 @@ The [private context selector](docs/development/validation/qwen-iq2-context-poli
 now builds in the shared C17 bench/server path. It tests the total physical
 frontier, including a restored prefix, rather than the chunk size alone.
 CPU/sanitizer checks and unchanged numerical modules pass; the diagnostic
-64K–128K interval still needs actual launch, boundary and throughput qualification.
-It is not an admitted winning interval and changes no normal default.
+64K–128K interval now has [actual boundary and model evidence](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CONTEXT-COMMIT-MODEL128K.md).
+All514model jobs,95hashes,unchanged independent replay and external release
+pass. Target latency falls2.411%at33/33eligible profiled frontiers; large
+unprofiled gains also appear where the new entry is absent,and paired samples
+reverse. Preserve the selector and component without promoting that confounded
+model interval. Local launcher143and collector1remain explicitly recorded;
+read-only recovery verified the saved data without a model rerun. NormalR223
+is unchanged.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

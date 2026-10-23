@@ -1,5 +1,23 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R259 externally released; local supervision failure retained
+
+All8saved model commands and frozen reviewer exit0;514jobs,95hashes and
+identical independent CPUreplay pass. Strong SHA256
+`a46bed9d92d4ea01c63ae859a58db14755882e79c6d5e68cc0d185c0ad16887f`;
+release SHA256
+`59b55af83f8b1238bc859b82b089ae0d61d461d825a333fd0d362d8783588bd3`.
+Two external owned PID/start/group scans empty,KFD empty,boot/modelstat and
+exact registry receipts match. CPU/GPU peaks96/85C. Standing originalFD/GLM-off
+waivers,no lock claim or futuregrant. No owned GPUjob or later frozen window.
+
+The local launch session returns143without its receipt; initial collector
+returns1because that file is absent. Saved remote commands/review and strong
+closure are preserved; read-only hash/replay/external recovery verifies the
+data without model rerun or successful-local-launch claim. Actual interval
+selection passes; normal model performance is not promoted from confounded
+timings. [Complete result and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CONTEXT-COMMIT-MODEL128K.md).
+
 ## October23 — R259 private IQ2 context interval qualification frozen
 
 `lie-q2-iq2-context-commit-model128k-20261023-r259`,planSHA256

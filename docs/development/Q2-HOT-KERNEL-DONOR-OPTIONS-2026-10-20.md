@@ -1534,9 +1534,22 @@ GPU window is frozen; BN64 GPU follow-up stays pending behind that diagnosis.
   actual48replacements/allother normalized host counts. Host-region ledgers
   close; library internals/device durations remain unobserved. TG1/singlepoint
   omits R253first checkpoint capture/fullwalk history; original cause stays open.
-- [ ] Prepare C17 total-physical-frontier interval eligibility in the shared
-  executor and independently qualify context/first-use boundaries before normal
-  selection. User confirms retaining improvements only in qualified contexts,
-  just as prefill/decode can have different selections. Do not derive an
-  automatic policy from isolated positive cells or conceal slow initial uses.
+- [x] R258 prepares C17 total-physical-frontier interval eligibility in the
+  shared bench/server executor. Normal/sanitizer checks and the actual composed
+  caller pass; all1237native device occurrences and the qualified new entry
+  remain identical. No numerical object or normal default changes.
+- [x] R259 qualifies actual context/first-use selection:65frontier launch
+  traces through130K,then historical PP2048/TG128 warmups/ABBA through128K.
+  514jobs,95hashes,unchanged frozen review/CPUreplay/external release pass.
+  Local launcher143and initial collector1remain; no model rerun was used.
+- [ ] Normal interval performance admission. Selected target is faster33/33
+  eligible profiled frontiers(-2.411%),but only9/33eligible PPcells have both
+  adjacent pairs positive; large changes also occur on native paths below64K.
+  Preserve the positive component and selector. Attribute canonical TG128
+  native preparation/readiness variability rather than fitting isolated cells
+  or repeating another unchanged full128Kcurve. No small-gain veto,normal
+  promotion,new family or futuregrant. MTPpaused.
+  [Result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CONTEXT-COMMIT-MODEL128K.md),
+  [build](validation/qwen-iq2-context-policy-build-2026-10-23.json),
+  [frozen qualification](validation/qwen-iq2-context-model128k-plan-2026-10-23.json).
 [Host diagnostic result](validation/qwen-iq2-first-use-host-2026-10-23.json).
