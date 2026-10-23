@@ -1,5 +1,25 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R253 complete and externally released
+
+The model128K plan below completes386jobs/frozen review with exit0,95verified
+artifact hashes and exact independent CPU replay. Strong closure SHA256
+`6c8fc7f7b7146f8ac810e8f42aff3aec42c94e7e8b6c0320db241d10fcb8ed25`;
+release SHA256
+`276cde0f10d2ba4c519eb0e9f84535a2d822cc1b2d87e14445b4d35233ba568e`
+at`2026-10-23T01:37:26.927962Z`. Two independent external owned PID/start/
+process-group scans empty,KFD empty,boot/model metadata/exact registry receipts
+match. CPU/GPU peaks87.25/83C. Standing original-five-FD/GLM-off waivers apply;
+no held/released/reacquired-lock claim. No owned job/waiter/reservation/future
+grant or later frozen GPU window. R255is local CPU-only preparation,not admission.
+
+Model timing remains mixed:PP49positive/15negative depths,including a repeated
+first-point2K penalty. NormalR223unchanged; retained positives and all regressions
+require explicit phase/cold-start qualification before normal admission. The
+first local replay path failure is preserved; read-only path translation fixes
+only its filesystem view,with unchanged frozen checks/data and no model rerun.
+[Full result and closure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT-MODEL128K.md).
+
 ## October23 — R253 IQ2 shared-model128K comparison frozen
 
 `lie-q2-iq2-direct-commit-model128k-20261023-r253`,planSHA256

@@ -31,8 +31,13 @@ outputs. Both remain unselected; no model-throughput gain is claimed.
 The [IQ2 direct-group producer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT.md)
 passes exact GPU numerical checks and reduces complete wide-tile operator
 latency by 3.913%/4.010% for uniform/skewed routes. Shared C17 bench/server
-integration and actual-model launch checks pass; the matched model comparison
-through 128K remains active, so this is not a model-throughput promotion.
+integration and actual-model launch checks pass. The [matched comparison through
+128K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT-MODEL128K.md)
+passes386jobs,95hashes,identical independent replay and external retirement:
+PP improves at49depths and loses at15. At128K1342.783becomes1349.352t/s;
+at2K1657.593falls to1123.776t/s,with both candidate samples slower. Preserve
+the positive contexts,but defer normal admission until this initial penalty
+is attributed and corrected; neither module loading nor readiness is proven.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

@@ -1468,9 +1468,14 @@ R251 component positive: uniform5.670134to5.448245ms(-3.9133%),skew4.979402to
   remain identical; the sole new body/metadata match the R251qualified object.
   Initial private batch-consumer link failure is retained and fixed by compiling
   that real header dependency. No legacy wrapper or arithmetic change.
-- [ ] Verify actual original-model launches/fallbacks and matched historical
-  PP2048/TG128 through128K plus ordinaryAR before automatic normal admission.
-  R223 stays selected; R252 is opt-in internal qualification, not a speed claim.
+- [x] R253 verifies actual original-model launches/fallbacks and completes the
+  matched historical PP2048/TG128 comparison through128K plus ordinaryAR:
+  386jobs/95hashes/frozen review/exact independent replay/external closure pass.
+- [ ] Attribute and correct the repeated candidate first-point penalty before
+  normal admission. PP49positive/15negative depths,44with both pairs positive;
+  retain these gains and every slowdown. At2K1657.593to1123.776(-32.204%),
+  at128K1342.783to1349.352(+0.489%). No proven module-load/readiness cause and
+  no arbitrary post-hoc context cutoff. R223 stays selected.
 [Full scope/samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT.md).
 
 R253 actual shared-model launch gate passes before the long comparison:
@@ -1504,3 +1509,12 @@ the only active numerical work and normalR223 remains selected.
   This is conditional follow-up within P02,not a new family or a grant to run
   alongside R253. Shared-model narrow selection remains absent.
 [Private narrow preparation](validation/qwen-iq2-narrow-commit-build-2026-10-23.json).
+
+R253final model result supersedes the active checkpoint above. All64depths and
+all386jobs remain. Candidate first2K PP1077.044/1174.746 versus native
+1657.088/1658.097 blocks global admission; candidate process warmup935.867
+reinforces the initial-use question,but does not identify its cause. Small
+stable positive envelopes remain:16K+0.357%,128K+0.489%,both adjacent pairs
+positive. ARsmall mixed changes remain guards,not a causal decode gain. No new
+GPU window is frozen; BN64 GPU follow-up stays pending behind that diagnosis.
+[Every depth,adjacent pair,process cost and closure](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT-MODEL128K.md).

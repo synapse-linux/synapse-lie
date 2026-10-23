@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — IQ2 model128K closed; positives retained, initial penalty open
+
+R253 completes386original-Qwen-Q2 jobs:2diagnostic,128declared warmup and
+256measured. Frozen review,95hashes,exact independent CPU replay and external
+closure pass. Both loaded-code images/48actual substitutions and every physical
+prefix/outputID/cache contract match. PP49positive/15negative depths,44with both
+adjacent pairs positive. AR51positive/13negative is an unchanged-dispatch guard.
+At16KPP1482.232to1487.529(+0.357%);128K1342.783to1349.352(+0.489%).
+First2K1657.593to1123.776(-32.204%):candidate1077.044/1174.746 versus
+control1657.088/1658.097; candidate process warmup also starts at935.867.
+Retain all slow samples and positive envelopes; no global normal promotion.
+Initial kernel/module use versus row-readiness/scheduling is unresolved,not a
+measured cause. Next audit/attribute that penalty before normal admission.
+The first local replay fails on remote paths; a read-only path view then runs
+the exact unedited frozen checks to an identical result,without rerunning models.
+Strong`6c8fc7f7b7146f8ac810e8f42aff3aec42c94e7e8b6c0320db241d10fcb8ed25`;
+release`276cde0f10d2ba4c519eb0e9f84535a2d822cc1b2d87e14445b4d35233ba568e`
+at01:37:26UTC. Two external own scans/KFD empty,boot/modelstat/registry match;
+originalFD/GLM-off waivers,no lock claims. No owned GPUjob or new frozen window.
+NormalR223 unchanged,MTPpaused; widerP02/all16families/2300PP/37AR remain open.
+[All64depths and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT-MODEL128K.md).
+
 ## 2026-10-23 — IQ2 narrow-tile CPU preparation complete; GPU gates pending
 
 R255 adds a separate private BN64 qualifier without extending the shared

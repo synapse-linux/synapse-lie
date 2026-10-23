@@ -31,7 +31,7 @@
     "source_inventory_file_key": "src/models/deepseek_v4_flash/kernels/rocm/iq2_tables.hip.hpp"
   },
   "qualification": "docs/development/validation/qwen-iq2-direct-commit-build-2026-10-23.json",
-  "decision": "Exact outputs and both component distributions positive; shared-model integration/throughput pending, no normal selection.",
+  "decision": "Exact component benefit and actual shared-model launches/outputs qualified. Model PP49positive/15negative depths, repeatable first-point penalty; retain positive envelopes, defer normal admission pending cause/guard qualification.",
   "GPU_qualification": "docs/development/validation/qwen-iq2-direct-commit-2026-10-23.json",
   "measured_component_latency_delta_pct": {
     "6": -3.9133015301819785,
@@ -39,7 +39,7 @@
   },
   "shared_model_build": "docs/development/validation/qwen-iq2-direct-commit-model-build-2026-10-23.json",
   "shared_model_implementation": true,
-  "actual_model_launch_verified": false,
+  "actual_model_launch_verified": true,
   "narrow_private_preparation": {
     "candidate": "tools/qualification/iq2-narrow-commit-probe.hip",
     "tile_rows": 64,
@@ -50,5 +50,6 @@
     "model_selector": false,
     "default_enabled": false,
     "GPU_window_frozen": false
-  }
+  },
+  "actual_model_qualification": "docs/development/validation/qwen-iq2-direct-commit-model128k-2026-10-23.json"
 }
