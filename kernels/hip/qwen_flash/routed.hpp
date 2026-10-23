@@ -1282,6 +1282,30 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
       if constexpr (kIQ2) {
         const uint2 group = f_iq2_group[u];
         const __half d = f_iq2_d[u];
+#if defined(LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC
+        // Original group ownership, same compact high-byte LDS representation.
+        // This retained historical delivery alternative is qualified separately
+        // on the actual fixed-bounds entry; it changes neither K16 arithmetic
+        // nor the original ten-byte prefetch and half-rounded scale boundary.
+        uint2 signed_codes[4];
+#pragma unroll
+        for (int part = 0; part < 4; ++part) {
+          const unsigned code = (group.x >> (8 * part)) & 255U;
+          const unsigned sign = (group.y >> (7 * part)) & 127U;
+          const uint2 magnitude =
+              reinterpret_cast<const uint2*>(kIq2HalfHighGrid)[code];
+          const uint2 mask = reinterpret_cast<const uint2*>(ksigns64)[sign];
+          signed_codes[part] = make_uint2(
+              magnitude.x ^ (mask.x & 0x80808080U),
+              magnitude.y ^ (mask.y & 0x80808080U));
+        }
+        s_codes[swizzle(row, 2 * f_c)] =
+            make_uint4(signed_codes[0].x, signed_codes[0].y,
+                       signed_codes[1].x, signed_codes[1].y);
+        s_codes[swizzle(row, 2 * f_c + 1)] =
+            make_uint4(signed_codes[2].x, signed_codes[2].y,
+                       signed_codes[3].x, signed_codes[3].y);
+#else
         // SPDX-License-Identifier: MIT
         // Each lane retains its original ten-byte prefetch and scale owner.
         // Four lanes transpose decode ownership: each writes one eight-value
@@ -1306,6 +1330,7 @@ __launch_bounds__(256) __global__ void RoutedIq2FixedBoundsKernel(
           reinterpret_cast<uint2*>(
               s_codes + swizzle(peer_row, chunk))[part & 1] = decoded;
         }
+#endif
         const float scale =
             __half2float(d) * float(2 * (group.y >> 28) + 1) * 0.125F;
         const std::uint32_t dm =

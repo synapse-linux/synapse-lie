@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — IQ2 direct-group commit prepared against actual selected entry
+
+R250 qualifies one private BN128 fixed-bounds IQ2 original-group decode/store
+instance against the actual R223 routed object. It restores a retained historical
+ownership alternative rather than inventing another algorithm. Numerical format,
+compact LDS bytes, half-rounded scale, original10byte prefetch, ordered K16 and
+SwiGLU are unchanged. Emitted code removes8ds_bpermute,4eight-byte stores become
+2sixteen-byte stores,1686to1662instructions and150to142VGPR;25728LDS/34SGPR,
+18barriers/32WMMA and zero scratch/spills remain. These are not timing claims.
+All42selected parent GPU bodies/metadata are unchanged in the linked fixture.
+Two normal and two ASan/UBSan/LSan CPU checks pass; ownership/LUT proof and
+complete-array/FP64 reviewer with20rejecting controls pass. The initial CPU
+proof delimiter failure is retained before the corrected build. Full GPU arrays,
+graphs/tails/refusals and complete uniform/skew component timing are next.
+No model/default change, new GPU admission or future grant. MTP stays paused.
+[Qualification](development/validation/qwen-iq2-direct-commit-build-2026-10-23.json).
+
+
 ## October23 — P02 reached IQ2 entry and parent identity verified
 
 R249 saved-data intake rehashes both R224normal-profile traces. The actual

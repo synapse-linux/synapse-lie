@@ -43,9 +43,16 @@ static void pair(gzFile f,unsigned trial,unsigned slots,unsigned offset,const st
  uint64_t h[4]={trial,slots,offset,a.size()};bytes(f,h,sizeof(h));for(size_t off=0;off<a.size()*4;off+=16384){size_t n=std::min<size_t>(16384,a.size()*4-off);bytes(f,reinterpret_cast<const unsigned char*>(a.data())+off,n);bytes(f,reinterpret_cast<const unsigned char*>(b.data())+off,n);}
 }
 constexpr unsigned M=640,K=2560,G=16,Experts=512,XRows=2048,RowBytes=660,Poison=0x7fc1aa55U;
+#if defined(LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC
+#include "iq2-commit-probe.h"
+static constexpr const char *operator_name = "iq2-direct-commit";
+static bool route(bool candidate,const lie_qwen_routed_request*r,const lie_qwen_routed_bindings*b,void*s){return candidate?lie_hip_qwen_routed_iq2_direct_commit(r,b,s):lie_hip_qwen_routed(r,b,s);}
+#else
+static constexpr const char *operator_name = "iq2-halfwave";
 static bool route(bool candidate,const lie_qwen_routed_request*r,const lie_qwen_routed_bindings*b,void*s){return candidate?lie_hip_qwen_routed_iq2_halfwave(r,b,s):lie_hip_qwen_routed(r,b,s);}
+#endif
 int main(int argc,char**argv){
- if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"iq2-halfwave\",\"timing_repeats\":64,\"performance_assessed\":false}");return 0;}
+ if(argc==2&&!std::strcmp(argv[1],"--build-info")){std::printf("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"%s\",\"timing_repeats\":64,\"performance_assessed\":false}\n",operator_name);return 0;}
  if(argc!=3||std::strcmp(argv[1],"--qualify"))return 2;int fd=open(argv[2],O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)return 2;gzFile out=gzdopen(fd,"wb1");if(!out){close(fd);return 2;}
  std::ofstream witness(std::string(argv[2])+".witness.jsonl");witness<<std::setprecision(17);
  bool passed=false,all_closed=true;unsigned cases=0,graphs=0,refusals=0,timings=0;Device weights;
@@ -110,6 +117,6 @@ int main(int argc,char**argv){
    }catch(...){if(!attempted)all_closed=d.close()&&all_closed;throw;}
   }
   need(get(gate,wg.size())==wg&&get(up,wu.size())==wu,"Encoded weights changed");witness.flush();need(bool(witness),"Witness write failed");passed=cases==30&&graphs==3&&refusals==110&&timings==16;
- }catch(const std::exception&e){std::fprintf(stderr,"IQ2 half-wave fixture: %s\n",e.what());}
+ }catch(const std::exception&e){std::fprintf(stderr,"%s fixture: %s\n",operator_name,e.what());}
  all_closed=weights.close()&&all_closed;const bool archive=gzclose(out)==Z_OK;std::printf("{\"complete\":%s,\"cases\":%u,\"graph_replays\":%u,\"refusals\":%u,\"closed\":%s,\"archive_closed\":%s,\"performance_assessed\":true}\n",passed?"true":"false",cases,graphs,refusals,all_closed?"true":"false",archive?"true":"false");return passed&&all_closed&&archive?0:1;
 }

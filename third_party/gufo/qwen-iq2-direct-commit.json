@@ -1,0 +1,35 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_parent_commit": "e7ad5444c",
+  "upstream": "Official Gufo IQ2 paired fixed-bounds WMMA family; original ggml IQ2 grid/sign representation",
+  "derived_from": [
+    "kernels/hip/qwen_flash/routed.hpp",
+    "experiments/q2-iq2-slice-commit-control.inc"
+  ],
+  "adaptation": "Requalify original group-owned compact IQ2 commit against selected four-peer fixed-bounds producer. Same original10byte fetch, exact codebook/signhighbytes, halfscale boundary, K16 accumulation, activation masks/tails and SwiGLU.",
+  "candidate": "kernels/hip/qwen_flash/iq2_direct_commit.hip",
+  "private_template_flag": "Fixed-bounds body renamed RoutedIq2DirectCommitKernel in standalone translation unit; no new normal template argument.",
+  "compiled_gate": "LIE_QWEN_IQ2_DIRECT_COMMIT_DIAGNOSTIC=1,standalone gfx1151 qualifier only",
+  "C17_eligibility": "Private lie_iq2_commit_bindings_valid with original shared planner/binding validators",
+  "default_enabled": false,
+  "model_selector": false,
+  "GPU_qualified": false,
+  "performance_claim": false,
+  "oracle": {
+    "SPDX-License-Identifier": "MIT",
+    "pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "source": ".deps/gufo-f783fedb/src/models/deepseek_v4_flash/kernels/rocm/iq2_tables.hip.hpp",
+    "source_sha256": "81aaeb908d8a4fc82b1161325732aa736a272d6854d7eeac372bcf3076cf3b9c",
+    "oracle_header": "tools/qualification/iq2_oracle_grid.hpp",
+    "oracle_header_sha256": "35beda7d97bc2c7279bc667d3ceb01469e669af0918e4c66f511d571b1f9c444",
+    "source_grid_entries": 256,
+    "not_model_data": true,
+    "verified_against_pinned_source_inventory": true,
+    "source_inventory": "third_party/gufo-source.json",
+    "source_inventory_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+    "source_inventory_file_key": "src/models/deepseek_v4_flash/kernels/rocm/iq2_tables.hip.hpp"
+  },
+  "qualification": "docs/development/validation/qwen-iq2-direct-commit-build-2026-10-23.json",
+  "decision": "CPU/ISA/binding qualified, GPU full numerical and component timing pending. Normal R223 unchanged."
+}

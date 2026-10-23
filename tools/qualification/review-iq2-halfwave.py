@@ -68,9 +68,9 @@ def timing_check(rows):
   result[str(pattern)]={'native_ms':a,'candidate_ms':b,'latency_delta_pct':100*(b/a-1),'favorable_pairs':sum(x['candidate_ms']<x['native_ms']for x in values[2:]),'samples':values}
  return result
 
-def check(root,expected_sha):
+def check(root,expected_sha,*,schema="synapse-lie.iq2-halfwave.v1"):
  raw=(root/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==expected_sha;p=json.loads(raw)
- assert p['schema']=='synapse-lie.iq2-halfwave.v1' and p['cases']==['fixture']
+ assert p['schema']==schema and p['cases']==['fixture']
  assert p['array_encoding']=='iq2-f32-interleaved-ref-v1' and p['performance_assessed']
  grid_bytes=(root/'oracle-grid.json').read_bytes();assert hashlib.sha256(grid_bytes).hexdigest()==p['staged_sha256']['oracle-grid.json'];grid=json.loads(grid_bytes)
  assert len(grid)==256 and all(isinstance(x,int)and 0<=x<1<<64 and all((x>>(8*j))&255 in [8,25,43]for j in range(8))for x in grid)
