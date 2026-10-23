@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — full256K interval comparison closed; global interval not admitted
+
+R262 completes768neworiginal-model C1AR points through256K:256declared warmup
+and512measured PP2048/TG128 points across128depths. It reuses256R261diagnostic
+points without repeating inference. All six model commands,frozen reviewer,
+foreground launcher/driver and exact saved-data CPUreplay exit0.69new hashes
+and41retained hashes verify. All128full output vectors match native at every
+depth; no precision/model changes or task-quality assessment. MTPpaused.
+
+Actual traces prove4656newcalls only64K..256K,native below64K and ordinaryAR
+unchanged. Target latency falls2.646%at97/97eligible contexts. The model result
+is mixed:69positive/59negative PPdepths; eligible64positive/33negative,only17
+with both adjacent pairs positive and14with both negative. Eligible aggregate
+843.020to851.445PP(+0.999%); above128Kaggregate+0.940%. Preserve every benefit,
+including small ones. At256KPP673.640to585.682(-13.057%),both pairs negative
+(-19.388%/-4.947%). Native-below64Kaggregate also moves-1.916%. No isolated
+whole-model gain or safe cutoff is inferred; normalR223 stays selected.
+
+Strong`21dc09a06858a4cfc525d988f856cfd338ae469bfda5c438198806b6450e9560`;
+release`67b1a16c385991bc2060cdeeaad60dec05be69bddc9e05d4eca19e59ed519a25`
+at06:42:27UTC. Two external ownPID/group scans empty,KFD empty,boot/modelstat/
+registry receipts match. CPU/GPUpeaks85.75/81Cwithin100Cbound. Standing FD/
+GLM-off waivers,no lockclaims or futuregrant; no ownedGPUjob remains. R261's
+original wrapper1is preserved independently. The previously unresolved native
+preparation/readiness variation remains causal work; do not fit winning cells
+or repeat unchanged fullcurves. All16family/2300PP/37ARobjectives remain open.
+[All128cells,1024samples,curves,process CPUcosts and exact ledgers](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CONTEXT-COMMIT-MODEL256K.md).
+
 ## 2026-10-23 — 256K traces complete; cross-stream observer ordering corrected
 
 R261 runs256original-model TG1diagnostic points through256K; both model

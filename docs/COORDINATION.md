@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R262 full256K comparison externally released
+
+Run`lie-q2-iq2-context-commit-model256k-20261023-r262`,frozen plan
+`f5169dcd5e827b1bbcbe146656184f964df10cc87fa1d32e99353cee69158014`:
+all six original-model commands,frozen independent review,foreground launcher/
+driver and unchanged saved-data CPUreplay exit0.768newpoints/69hashes verified;
+256previous diagnostics retained separately with their original wrapper1.
+Strong`21dc09a06858a4cfc525d988f856cfd338ae469bfda5c438198806b6450e9560`,
+release`67b1a16c385991bc2060cdeeaad60dec05be69bddc9e05d4eca19e59ed519a25`.
+Two independent external ownPID/start/group scans empty,KFD empty,exact boot/
+modelstat/registry receipts match. Actual CPU/GPUpeaks85.75/81C;100Cbound.
+Standing original-five-FD/GLM-off waivers:leases=[],no held/released/reacquired
+lock claim. No ownedGPUjob/waiter/reservation or futuregrant. No remote build,
+installation,tuning,model hash/mutation or foreigncleanup. No later window
+frozen/admitted; normalR223unchanged,MTPpaused. A new window needs fresh live
+admission. [Result and all limits](development/validation/qwen-iq2-context-commit-model256k-2026-10-23.json).
+
 ## October23 — R262 missing 256K throughput scope frozen
 
 Only `lie-q2-iq2-context-commit-model256k-20261023-r262`, plan SHA256

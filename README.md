@@ -50,13 +50,18 @@ reverse. Preserve the selector and component without promoting that confounded
 model interval. Local launcher143and collector1remain explicitly recorded;
 read-only recovery verified the saved data without a model rerun. NormalR223
 is unchanged.
-The [256K extension](docs/development/validation/qwen-iq2-context256-policy-build-2026-10-23.json)
-is CPU/static qualified in the same shared selector, with an inclusive private
-64K–256K interval and unchanged numerical modules. Actual256Kdiagnostic launches
-and first-token outputs match under independent per-stream dispatch replay.
-The [original global-timestamp ordering failure](docs/development/validation/qwen-iq2-context-model256k-gate-failure-2026-10-23.json)
-is preserved: both model exits0, wrapper1, no measured TG128jobs. Full-model
-PP2048/TG128 qualification is pending; this is not a normal-default change.
+The [full256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CONTEXT-COMMIT-MODEL256K.md)
+now completes128depths and1024points across the retained diagnostic and new
+performance windows:512measured,256declared warmup,256diagnostic. Actual
+64K–256Kselection,all native output IDs,69new hashes,unchanged CPUreplay and
+external closure pass. Selected target latency falls2.646%at97/97eligible
+profiled contexts. Whole-model PP improves69depths and loses59; at256K,
+673.640becomes585.682t/s(-13.057%),with both pairs slower. The interval's
+aggregate+0.999%does not justify enabling its regressing cells; normalR223
+remains selected. The [original cross-stream observer failure](docs/development/validation/qwen-iq2-context-model256k-gate-failure-2026-10-23.json)
+remains exit1; independent per-stream replay reuses its256saved diagnostic
+points without rerunning their inference. Full curves,samples and limits are
+retained; no small-benefit veto or inferred bandwidth ceiling.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

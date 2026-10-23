@@ -15,9 +15,11 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   both model exits0,256diagnostic points,41hashes,external retirement pass.
   Original frozen wrapper1for cross-stream GPU-start-order hashing is preserved;
   independent per-stream FIFO/geometry replay and31bad-protocol controls pass.
-- [ ] R262 full256K PP2048/TG128 warmups/ABBA, independent replay and external
-  release:768newpoints planned, reusing the256retained diagnostics. No model
-  throughput result or normal admission is claimed yet.
+- [x] R262 full256K PP2048/TG128 warmups/ABBA, unchanged independent CPUreplay
+  and external release:768newpoints plus256retained diagnostics,69new hashes,
+  all128native output vectors match. Actual target faster97/97(-2.646%).
+  All69positive/59negative model PPcells retained;256K-13.057%with both pairs
+  negative. Measurement is closed; normal interval admission remains open.
 
 - [x] Shared C17 physical-frontier eligibility, restored-prefix/capacity and
   overflow checks; normal CPU and ASan/UBSan/LSan qualification.
@@ -35,6 +37,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   rather than another unchanged full128Kcurve or a post-hoc fitted cutoff.
   The private64K..128K diagnostic range is not an admitted default.
   [Build record](validation/qwen-iq2-context-policy-build-2026-10-23.json).
+  R262extends this evidence through256K:eligible aggregate+0.999%,but only17/97
+  cells have both PPpairs positive and14both negative;256Kloses13.057%.
+  Native-below64Kalso moves-1.916%. Keep the component/positive cells and shared
+  selector; the full64K..256Kinterval is not admitted. Preparation/readiness
+  attribution remains; no post-hoc isolated-cell cutoff or unchanged curve rerun.
+  [Full256Kresult](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-CONTEXT-COMMIT-MODEL256K.md).
 
 - [x] October21 cache-method comparison: verify official Gufo/HipFire methods
   against retained R113 physical/new/reused token counts. Serving RAM cache0
