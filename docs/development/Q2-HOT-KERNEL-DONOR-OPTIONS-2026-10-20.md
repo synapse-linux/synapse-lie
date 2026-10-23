@@ -1584,7 +1584,7 @@ family closure,overall target completion or MTP work is implied.
 - [x] Price a different same-capacity admission axis using exact current C17and independent Python vectors at all128depths2K..256K,including all128ARanchors. Preserve all256policy/depth cells and the first-point ARloss.
 - [x] Implement the private C17cold policy:matching32768-row large prefill publishes2gram-range misses only;lookups accept every row and small/nonmatching work admits normally. No float format,output order,I/O mode,cache capacity,pool size or public ABI change.
 - [x] Pass32normal/32ASanUBSanLSan CTests,actual original-geometry private constructor binding,normal flag0machine-code/relocation neutrality,byte-identical R223parent reconstruction,shared bench/server callsites and unchanged complete HIPmodule.
-- [ ] Observe actual OFF/ON model policy/counters/owned memory and compare two declared full warmups/four ABBA PP2048/TG128walks through256K with exact saved physical/output IDs and cache/snapshot protocol. No plan or GPUwindow is frozen in this CPU checkpoint.
+- [ ] Complete the actual OFF/ON model comparison:two declared full warmups/four ABBA PP2048/TG128walks through256K with exact saved physical/output IDs and cache/snapshot protocol. R269validates both warmups and control-a,including actual policy/counters/owned memory; observer BrokenPipe then stops the window. Candidate-a/candidate-b/control-b remain unstarted. Three successful case reviews/384frontiers/55hashes and separate CPU recovery0are retained;original strong/release stay failed. A fresh frozen continuation and observer integration are still required.
 - [ ] Admit only the useful measured normal phase/context/resource envelope through the shared owner,including ordinaryAR and unchanged baseline guards. A serial address improvement is not automatic model performance eligibility.
 
 The address model has0.712%fewer PPmisses and8.203%fewer ARmisses with unchanged
@@ -1593,3 +1593,12 @@ but no t/s prediction. The private constructor adds40bytes for policy/counters,
 not another payload budget. First-seen reads and the rest ofR02remain open.
 This is a new admission axis,not a declaration that all preparation is fixed.
 [Qualified source and complete counts](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PHASE-ADMISSION.md).
+
+R269actual whole-walk warmup counters agree with the intended retention effect:
+hits212295to246683,readcalls-0.82949%,publications-51.35194%,identicalowned/
+peak5703976/6490408B. No t/s or separate actual phase-hit claim follows. Two
+external own-group/PID scans and KFD are empty;exact release is verified.
+Eight CPU observer-journal checks pass without changing the benchmark or
+numerical module. The new journal is not yet integrated into a frozen GPU
+window;this closes a CPU prerequisite,not the unchecked comparison/admission
+items. [Preserved failure and recovery](validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json).

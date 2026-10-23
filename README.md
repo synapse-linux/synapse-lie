@@ -88,6 +88,10 @@ while small decode requests and all cache lookups retain their behavior.
 Both clients link with identical whole GPU modules;32normal and32sanitizer
 checks pass. The full256K address simulation predicts fewer row misses,not
 measured speed. Original-model timing and normal-policy admission remain open.
+The [partial256Kmodel window](docs/development/validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json)
+validates both warmups and control-a before an observer-channel BrokenPipe;
+384saved jobs/55hashes and external retirement verify separately. The remaining
+three measured walks are unstarted; no full ABBA speedup or promotion is claimed.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

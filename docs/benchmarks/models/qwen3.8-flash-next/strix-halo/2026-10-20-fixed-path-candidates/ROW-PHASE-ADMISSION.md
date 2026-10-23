@@ -122,3 +122,34 @@ All128output vectors are guarded,including terminal snapshot omission and
 nonterminal captures. Both model modes,actual frozen stage permissions/hashes,
 failed exits and wrapper refusal paths pass on CPU. This remains a frozen scope,
 not a model performance result,normal promotion or future grant.
+
+## Partial model result and observer failure
+
+The two full256Kprocess warmups and control-a each finish128frontiers with
+model/wrapper/frozen case-review exit0. After control-a,the keeper encounters
+BrokenPipeError while publishing progress to its disconnected observer. The
+remaining candidate-a/candidate-b/control-b are unstarted. Original strong and
+release stay failed; the local launcher/driver exit codes are unknown. The
+collector exits1on its absent launcher receipt,after inventory/external checks.
+No complete ABBA timing result or new historical reference is claimed.
+
+A separate read-only replay of the exact frozen per-case reviewer passes over
+all384saved jobs and55verified hashes,including complete native output vectors,
+loaded images,policy and ownership. Two external own-PID/group scans and KFD
+are empty; model metadata,boot and exact release tail match. No model rerun
+repairs this evidence. Original failure receipts remain unchanged.
+
+The two declared warmups show actual whole-reader hits212295to246683 and
+readcalls4145682to4111294(-0.82949%). Publications fall4145680to2016793
+(-51.35194%),with identical5703976Bowned and6490408Bpeak. Actual IOerrors/
+cancelled/active/ready/output are0. These are mechanism/resource observations,
+not phase-specific hit rates or a speed claim. Warmup time is not promoted to
+measured PP/AR performance.
+
+The qualification-only progress journal is now CPU-tested against lost console
+receivers without concealing actual child failures or authoritative journal
+errors. It is not yet integrated into a new frozen remote window. Continuing
+the missing measured arms requires that integration,CPU refusal checks and a
+fresh frozen scope/live admission pinned to the actual failed release. Normal
+R223and the numerical module stay unchanged; MTPoptimizationpaused.
+[Complete partial result and actual closure](../../../../../development/validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json).

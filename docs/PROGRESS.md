@@ -1,5 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R269 partial256K data recovered; observer failure retained
+
+Both full process warmups and the first measured control complete128frontiers
+each,with model/wrapper/frozen per-case review exit0. The keeper then catches
+BrokenPipeError on its case-completion stdout after the local observer handle
+disappears. Candidate-a/candidate-b/control-b never start; no full ABBA result
+or normal promotion follows. Original strong/release remain passed:false.
+The original collector exits1because the local launcher receipt is absent;
+the launcher/driver actual exits are unknown,never replaced with success.
+
+Separate read-only CPU recovery reproduces all three frozen per-case results,
+verifies55artifact hashes before/after,all384physical/native output witnesses,
+native loaded images,policy and resource guards. Two external own-group/PID
+scans and KFD are empty; exact boot/modelstat/registry receipts match. Strong
+`c84e20942d916db0f7094deb84d5ce6359c8ec8ccc4a3a0f9106d486c993a8c5`,
+release`701c1a506f0cc1f172fb622e45a6da952cf26508f184acec1d74e219b97344f2`.
+Standing original-FD waiver applies without any lock claim or futuregrant.
+
+The two warmups show whole-reader hits212295to246683,readcalls4145682to4111294
+(-0.82949%),and cache publications-51.35194%,with identical5703976Bowned/
+6490408Bpeak. These counters verify the intended mechanism,not PP/AR speed or
+separate phase hit rates. Warmup timings stay excluded. NormalR223unchanged.
+
+A reusable qualification-only progress journal now treats stdout as optional
+observation and retains disconnection errno. Authoritative journal errors still
+propagate; real child exit7stays7. Eight CPU checks pass,including actual closed
+pipes,short/EINTR writes and invalid records. No benchmark/numerical path changes.
+Remote integration and a fresh frozen continuation remain pending; no GPUjob,
+waiter/reservation or later admitted window remains. MTPpaused,all16families/
+targets stay open. [Exact failure,partial recovery and observer CPU checks](development/validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json).
+
 ## 2026-10-23 — phase-aware admission256K model comparison frozen
 
 The frozen scope is now admitted at13:12:49UTC,supervisor37247/start16233439;

@@ -11115,3 +11115,25 @@ No remote build/install/tuning/modelhash/conversion/mutation/globalcacheflush,
 service/port/Harborchange/foreigncleanup or futuregrant. This freeze isnot
 GPUadmission,and no preceding peerACK or reservation is claimed.
 [Frozen scope and actual CPU refusal/fixture evidence](development/validation/qwen-row-phase-admission-model256k-plan-2026-10-23.json).
+
+
+## October23 — R269 observer failure, partial data and release verified
+
+Run`lie-q2-row-phase-admission-model256k-20261023-r269`,plan
+`5766bcd2bb27363348d3b96600e8ca9149a51e63e1013c110584f44fab16ada8`:
+both full256Kprocess warmups and control-a model/wrapper/case-review exit0,
+384saved frontiers. BrokenPipeError on the keeper progress channel stops the
+window before candidate-a/candidate-b/control-b. No full ABBA or speed claim.
+Original strong/release passed:false and collector1remain; local launcher/
+driver exit unknown,no fabricated success. Separate read-only exact per-case
+CPU recovery0verifies55hashes and native outputs/images/policy/resources.
+Strong`c84e20942d916db0f7094deb84d5ce6359c8ec8ccc4a3a0f9106d486c993a8c5`,
+release`701c1a506f0cc1f172fb622e45a6da952cf26508f184acec1d74e219b97344f2`
+at14:03:40UTC. Two independent owned PID/start/group scans and KFD empty;
+model metadata,boot and exact registry release match. Standing original-FD/
+GLM-off waivers,leases=[],no held/released/reacquired lock claim or futuregrant.
+No owned GPUjob/waiter/reservation or later admitted/frozen window. The CPU-only
+progress primitive has8passing checks; actual remote integration and fresh
+continuation plan/live gates are still required. No benchmark/algorithm change,
+remote build/install/tuning/modelpayloadhash/mutation/foreigncleanup.
+[Preserved failure and partial recovery](development/validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json).
