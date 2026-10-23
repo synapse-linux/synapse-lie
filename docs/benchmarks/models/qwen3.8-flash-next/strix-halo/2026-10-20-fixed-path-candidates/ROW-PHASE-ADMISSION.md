@@ -151,7 +151,14 @@ receivers without concealing actual child failures or authoritative journal
 errors. Completing the missing measured arms now has a
 [frozen R270continuation](../../../../../development/validation/qwen-row-phase-admission-model256k-continuation-plan-2026-10-23.json):
 the journal is integrated,5owner-main CPU fixtures/50scope and55combined-review
-refusals pass. Fresh live admission and actual missing-three timings remain
-pending,with the observation gap explicit and prior failed receipts preserved. Normal
+refusals pass. Fresh live admission passes at14:50:58UTC;candidate-a completes
+all128frontiers/model0/wrapper0/case-review0 and candidate-b is running.
+Control-b,combined review and closure remain pending,with the observation gap
+explicit and prior failed receipts preserved. Normal
 R223and the numerical module stay unchanged; MTPoptimizationpaused.
 [Complete partial result and actual closure](../../../../../development/validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json).
+
+The independent [R271slot-address audit](ROW-CACHE-SLOT.md) retains every
+positive/negative serial cell for three different hash mappings through256K.
+It neither changes this retention experiment nor establishes live cache hits
+or performance. Small favorable address counts remain unqualified candidates.

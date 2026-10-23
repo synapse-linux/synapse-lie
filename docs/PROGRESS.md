@@ -33,6 +33,26 @@ NormalR223unchanged,MTPpaused,overall optimization goal remains open.
 [Frozen sources,exact prior binding and actual CPU evidence](development/validation/qwen-row-phase-admission-model256k-continuation-plan-2026-10-23.json).
 [Read-only admission and first-candidate completion checkpoint](development/validation/qwen-row-phase-admission-model256k-continuation-checkpoint-2026-10-23.json).
 
+## 2026-10-23 — R271 serial cache-slot audit; no product change
+
+CPU-only address modelling checks whether a genuinely different slot hash can
+reduce encoded-row conflicts. Native odd multiplication followed by a14bit
+mask only permutes low bits; another odd constant cannot change serial key
+collisions. Three different mappings and two separately reported retention
+rules cover all128depths through256K,exact current C17/Python row vectors and
+all128saved native ARanchors. All256R268baseline cells reproduce exactly;
+all1024new address cells,including every regression,are retained.
+
+High-bit hashing with native publication has PPmisses+0.000882%and ARmisses
+-0.235196%;with two-gram publication,PPmisses-0.003554%and ARmisses-0.468886%.
+These are serial counts,not live worker hits,physical IO or PP/TG speed.
+Instruction,busy-slot and complete operator costs remain unmeasured. Preserve
+small favorable cells without a magnitude veto;no runtime default/admission
+or fitted context gate follows. CPUexit0,nice10,GPUmasked,peak95.625Cunder98C.
+R270continues unchanged;normalR223and paused MTP are unchanged. R02and all
+broader targets remain open.
+[Source,counts and evidence limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CACHE-SLOT.md).
+
 ## 2026-10-23 — R269 partial256K data recovered; observer failure retained
 
 Both full process warmups and the first measured control complete128frontiers
