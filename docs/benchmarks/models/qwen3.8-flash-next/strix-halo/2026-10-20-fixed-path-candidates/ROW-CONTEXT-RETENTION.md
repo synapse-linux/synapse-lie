@@ -125,4 +125,13 @@ optimization or completion of the broader 16-family roadmap follows.
 
 [Complete prospective table, decision and exact closure evidence](ROW-CONTEXT-RETENTION-MODEL256K.md).
 
+The subsequent R276 saved-data audit finds equal between-snapshot read/byte/hit
+counts at256K inside each pair, but those snapshots span phase boundaries and
+omit final decode work. They do not establish identical missed rows or service
+time. The observed span can include forward computation. A C17 observer for the
+already maintained ready/owner clocks now passes22normal/sanitizer CPU contract
+checks and actual private-bench linkage with unchanged numerical bytes. No
+original-model observation from that probe is claimed yet.
+[Attribution limits and qualified observation method](PREPARATION-SNAPSHOT-OBSERVER.md).
+
 [Exact sources, failed attempts, all checks, callsites and client hashes](../../../../../development/validation/qwen-context-retention-owner-2026-10-23.json).

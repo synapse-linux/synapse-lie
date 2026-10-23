@@ -1649,5 +1649,15 @@ aggregate pairs. No cause is assigned from whole-reader counters,no context
 is dropped or fitted after observing this result,and normalR223stays selected.
 The existing R02admission checkbox stays open;the next discriminator is
 actual readiness/service and later cache history,not another unchanged curve.
+R276 audits all768saved snapshots:256K between-snapshot read/byte/hit counts
+match within each pair,while the observed preparation span nearly equals PP
+and cannot isolate I/O. Snapshot freshness also excludes final decode work.
+The C17post-job observer now has22normal/sanitizer contract checks and actual
+private-client/ABI2 binding with identical numerical bytes. This is a CPU/
+static observation prerequisite,not actual model timing or normal admission.
+The next original-model diagnostic must expose the existing ready/owner clocks
+without enabling numerical GPU diagnostics;missing/stale/invalid records must
+fail qualification. No new family,context-fit or numerical selector is added.
+[Saved-data audit and qualified observation method](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md).
 [Complete prospective result and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md).
 [Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).

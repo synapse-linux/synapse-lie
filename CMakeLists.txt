@@ -666,6 +666,17 @@ if(BUILD_TESTING)
       COMMAND test-qwen-context-retention ${retention_case})
     set_tests_properties(qwen-context-retention-${retention_case} PROPERTIES TIMEOUT 30)
   endforeach()
+  add_executable(test-preparation-snapshot-probe
+    tools/qualification/test-preparation-snapshot-probe.c
+    tools/qualification/preparation-snapshot-probe.c)
+  target_include_directories(test-preparation-snapshot-probe PRIVATE include)
+  target_compile_options(test-preparation-snapshot-probe PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+  foreach(snapshot_case normal large unavailable invalid-time untimed error null-output
+      null-core abi short-info closed-stderr)
+    add_test(NAME core-preparation-snapshot-probe-${snapshot_case}
+      COMMAND test-preparation-snapshot-probe ${snapshot_case})
+    set_tests_properties(core-preparation-snapshot-probe-${snapshot_case} PROPERTIES TIMEOUT 30)
+  endforeach()
   add_executable(test-row-phase-admission
     tools/qualification/test-row-phase-admission.c src/row_reader.c)
   target_include_directories(test-row-phase-admission PRIVATE include)

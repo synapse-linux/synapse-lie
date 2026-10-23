@@ -1,5 +1,42 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R276 saved-snapshot audit and CPU-only observer qualified
+
+The R275 attribution follow-up checks all 768 saved preparation snapshots and
+rehashes source model logs before/after. At256K, between-snapshot read calls,
+encoded bytes and cache-hit counts match exactly inside both adjacent OFF/ON
+pairs despite the PP regression. This does not identify missed-row identities,
+file-page residency or service/GPU time. Each final snapshot trails reader
+retirement by48reads/15360encoded bytes/2000hits: the core exports its last
+preparation refresh, not a fresh reader query after decode. The observed span
+covers99.965312%..99.999463%of measured PP time and can end after forward; it is
+not disjoint I/O. Existing actual-ready/owner-resume clocks are omitted from all
+standard samples while numerical diagnostics are disabled. PP/AR rates remain
+unchanged and valid; causal attribution remains open.
+
+A qualification-only C17 wrapper exposes those existing fields at the same
+client snapshot call, without a new clock/read/forward/GPU diagnostic/sync/
+thread or public API. Eleven normal and eleven ASan/UBSan/LeakSanitizer CTests
+pass, with leak detection enabled outside ptrace and no suppressions. Fixtures
+cover result/output/error/errno preservation, unavailable/invalid/untimed data,
+unsigned64formatting, ABI/size rejection and failed observation output. They
+are CPU contract tests, not model timing or inference.
+
+The private bench's actual callsite enters the wrapper and delegates to the
+original C17 snapshot, ABI2/192bytes. All inherited objects/libraries and the
+complete numerical module are unchanged; masked build-info exits0. The first
+post-link call gate exits1 because its allowlist omits the required libc errno
+accessor. Its failure remains; correcting that gate admits the same binary
+without recompilation. The earlier JavaScript patch-generation failure also
+remains, with no child exit or product edit attributed to it.
+
+Local audit/CPUchecks/link/verification peaks85/86.25/86.25/85.5C under98C,
+GPU masked, nice10 and at most two build jobs. No model payload, GPU execution,
+measured speed gain, normal selection or new GPU admission follows. Existing
+R02.scope4 and all broader work remain open; MTP optimization stays paused.
+[Audit, complete snapshot data and method](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md),
+[exact source, tests, failures and machine-code binding](development/validation/qwen-preparation-snapshot-observer-2026-10-23.json).
+
 ## 2026-10-23 — R275 complete context-retention comparison released
 
 All six fresh original-Qwen Q2 processes, their per-case checks, the frozen full
