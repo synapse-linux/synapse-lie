@@ -36,6 +36,16 @@ ARguards are pending. No GPU window is frozen/admitted in this CPU block.
 NormalR223remains selected,MTPpaused;all16families/overalltargetsremainopen.
 [Source,callsite/build/bit/lifetime evidence and model gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PHASE-ADMISSION.md).
 
+R269prepares post-main loaded-image capture for that benchmark,using the
+unchanged qualified HSAbridge and a direct C17delegate. No phase/row/HIP hot
+instrumentation or extra synchronization is linked. Forwarding/refusal CPU
+oracles and masked build-info pass;full numerical module remains identical.
+The initial local linker1(missing ROCm library search path) is retained and
+the corrected local link passes. Read-only .157check finds R267release/KFDempty;
+this is not admission or a reservation. The six-walk256Kcomparison still needs
+its fresh frozen plan/reviewer/driver gates;no GPU work has begun.
+[Build,source and original linker failure](development/validation/qwen-row-phase-admission-model-build-2026-10-23.json).
+
 ## 2026-10-23 — actual 256K prepared-prefill attribution completed
 
 R267 completes both original-Qwen Q2 C1 AR walks through256K:128frontiers

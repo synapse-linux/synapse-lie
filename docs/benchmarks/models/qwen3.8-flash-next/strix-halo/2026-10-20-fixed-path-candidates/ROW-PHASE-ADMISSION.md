@@ -105,3 +105,12 @@ All16families and the PP/ordinary-AR targets remain open;MTP stays paused.
 Raw local evidence:`evidence/q2-ar-prefill-recovery-20261019/r268-row-phase-admission/`.
 No remote model/GPU work,build,installation,tuning,foreign cleanup or future grant
 occurs in this CPU block. Standing original-FD/GLM-off waivers remain unchanged.
+
+R269also prepares the same private benchmark with the unchanged,previously
+qualified HSA image bridge after main returns. A tiny C17delegate bypasses the
+phase observer entirely; no hot clock,marker,dependency probe or additional
+GPU synchronization is linked. The actual numerical module stays identical.
+Four CPU forwarding/refusal checks and masked build-info pass. The first local
+link failure1(missing library search path) remains; the corrected link passes
+without any remote stage. Actual loaded-model images still require the future
+window. [Exact build and retained failure](../../../../../development/validation/qwen-row-phase-admission-model-build-2026-10-23.json).
