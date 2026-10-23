@@ -1,5 +1,17 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R257 externally released
+
+Six2K/TG1 diagnostic commands,frozen review and exact CPU replay pass;68hashes.
+Strong`e622e53c3aa2a3eb9897803ef994c0bb7cd28e4444b45508207db37151485bdc`;
+release`fe2774e829044fecba34303722d5faebb8005a31427ab8e66c4901af4aa3230d`.
+Two external owned PID/start/group scans empty,KFD empty,boot/modelstat/exact
+registry receipts match. CPU/GPU peaks61.375/71C. Standing originalFD/GLM-off
+waivers,no lock claim/futuregrant. No owned GPUjob/waiter/reservation or later
+frozen window. Initial R253delay is not reproduced in this shorter scope; no
+causal fix or normal throughput admission follows. NormalR223unchanged.
+[Result](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FIRST-USE-HOST.md).
+
 ## October23 — R257 bounded IQ2 first-use diagnostic frozen
 
 `lie-q2-iq2-first-use-host-20261023-r257`,planSHA256

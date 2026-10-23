@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — first-use diagnostic closes without reproducing the large delay
+
+R257 completes6original2K/TG1 jobs,frozen review,68hashes,identical independent
+CPU replay and external closure. Same R252fatbin,source-identical OFF/ON pair
+and host-observed ABBA;48newcalls replace48nativewide calls with allnormalized
+host counts equal. First new launch API0.235/0.179ms; remaining47median1.91/
+2.02us. Plain PP elapsed1234.703/1229.733ms; the historical hundreds-of-ms
+penalty is not reproduced. This short TG1/single-point scope omits the R253
+checkpoint-capture/full128K process history; it neither fixes nor explains that
+failure. Host API spans do not identify internal loading/device execution.
+All firstAPI/otherAPIs/unobserved host-region ledgers close; unobserved spans
+include GPU execution and are not pure CPU wait. No normal admission.
+Strong`e622e53c3aa2a3eb9897803ef994c0bb7cd28e4444b45508207db37151485bdc`;
+release`fe2774e829044fecba34303722d5faebb8005a31427ab8e66c4901af4aa3230d`.
+Two external own scans/KFD empty,boot/modelstat/registry match; FD/GLM-off
+waivers,no lock claims or futuregrant. NormalR223unchanged,MTPpaused.
+Next shared physical-frontier interval eligibility and independent boundary
+qualification; preserve every positive envelope and earlier regression.
+[All observations and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FIRST-USE-HOST.md).
+
 ## 2026-10-23 — first-use host observer prepared without changing GPU code
 
 R256 adds a private bounded C17 recorder and a thin HIP ABI link bridge for

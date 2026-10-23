@@ -1527,3 +1527,16 @@ GPU window is frozen; BN64 GPU follow-up stays pending behind that diagnosis.
   phase/shape policy,with stable intervals and threshold checks; it must not
   merely move an unresolved first-use delay to the first selected context.
 [Host observer preparation](validation/qwen-iq2-first-use-host-build-2026-10-23.json).
+
+- [x] R257actual original-model host diagnostic completes6jobs,68hashes,
+  frozen review/exact CPU replay/external closure. First new API0.235/0.179ms;
+  historical hundreds-of-ms penalty not reproduced. Same numerical module and
+  actual48replacements/allother normalized host counts. Host-region ledgers
+  close; library internals/device durations remain unobserved. TG1/singlepoint
+  omits R253first checkpoint capture/fullwalk history; original cause stays open.
+- [ ] Prepare C17 total-physical-frontier interval eligibility in the shared
+  executor and independently qualify context/first-use boundaries before normal
+  selection. User confirms retaining improvements only in qualified contexts,
+  just as prefill/decode can have different selections. Do not derive an
+  automatic policy from isolated positive cells or conceal slow initial uses.
+[Host diagnostic result](validation/qwen-iq2-first-use-host-2026-10-23.json).
