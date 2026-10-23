@@ -1,5 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R275 prospective context-retention256K comparison frozen
+
+The now-linked R273C17selector/R274cold-only reports have a fresh six-process
+scope:two declared warmups and four original-model C1AR ABBA walks,all128
+frontiers2K..256K,PP2048/chunk2048/TG128,exact original physical/output vectors,
+same executable OFF/ON and unchanged cache/snapshot/restore protocol. Only
+prefill ends10K..128Kselect limited publication;later native/AR effects remain
+in the complete comparison. No prior timing is reused and no default changes.
+
+Reviewer's full saved128-frontier/input/output/image/clock fixture and114bad-
+data controls pass. Intake/tar/preflight and51scope controls pass,including
+the frozen plan. Actual keeper main passes five CPU-only mocked admission
+cases:early/late console disconnection,child7,owned timeout and journal fault;
+the latter three remain failures. Twelve live admission/ownership functions
+are AST-identical to R270. Driver success/failure/owned-timeout checks pass.
+Local reviewer-fixture SyntaxError1is retained;only its whitespace is corrected.
+These are CPUqualification records,not model outcomes. Peak95.5Cunder98C.
+
+Frozen SHA f97b26637b4cbe828582fd99c693dcfc74486f8505a8c78160fc4ef1b110c8bb.
+Read-only .157lookup still shows exact R270release,KFD empty,stable boot/model
+metadata and sufficient memory. Actual stage/admission must recheck them.
+Standing originalFD/GLM-off waivers apply;leases=[],no lock claim/futuregrant.
+No GPUwork at this documentation checkpoint;normalR223unchanged,MTPpaused.
+[Complete frozen plan and evidence limits](development/validation/qwen-context-retention-model256k-plan-2026-10-23.json).
+
 ## 2026-10-23 — R274 cold context-policy observations qualified
 
 The private context-policy bench/server now report copied owner choices and

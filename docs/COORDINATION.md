@@ -1,5 +1,26 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R275 prospective context-retention256K scope frozen
+
+Only `lie-q2-row-context-retention-model256k-20261023-r275`, plan SHA256
+`f97b26637b4cbe828582fd99c693dcfc74486f8505a8c78160fc4ef1b110c8bb`.
+One original-Qwen Q2 private executable OFF/ON, two declared full256K process
+warmups then four C1AR ABBA walks, PP2048/chunk2048/TG128, exact physical/native
+output vectors, context262273/YARN2 and unchanged RAM0/liveoff/SSD0/snapshot
+protocol. All128depths2K..256K remain. The C17policy is limited to prefill
+ends10K..128K; ordinaryAR/MTP/vision/unsupported paths stay native. Cold-only
+retirement reports verify requested masks separately from effective limits.
+No new numerical module or benchmark algorithm. MTPoptimization stays paused.
+
+Each model command<=2400s,whole<=15000s,CPUreview<=600s,CPU100C;first real
+command/review/journal failure stops. Standing original-five-FD and GLM-off
+waivers apply:leases=[],owner-waived-five-fds,no lock claim. Fresh live registry/
+KFD/boot/modelstat/memory/thermal gates precede stage and model work. Mandatory
+owned journal,group retirement,hash/review/strong closure,release and two
+external scans remain. No model hash,conversion,remote build,installation,
+tuning,foreign cleanup,cache eviction,task suite or future grant. Frozen scope
+alone is not admission. [Plan and exact checks](development/validation/qwen-context-retention-model256k-plan-2026-10-23.json).
+
 ## October23 — R262 full256K comparison externally released
 
 Run`lie-q2-iq2-context-commit-model256k-20261023-r262`,frozen plan
