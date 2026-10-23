@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R259 private IQ2 context interval qualification frozen
+
+`lie-q2-iq2-context-commit-model128k-20261023-r259`,planSHA256
+`9b3bbd35f3ab6fc04c607c16ed661912561c0231a631e327d69804696e2be094`,
+pins R257release`fe2774e829044fecba34303722d5faebb8005a31427ab8e66c4901af4aa3230d`.
+Two separate original-Qwen-Q2 C1AR TG1 traces walk through130K: native below64K,
+qualified wide IQ2 only at total physical frontier64K..128K, native again at
+130K. Each point must retain all other launch counts/geometries and native AR;
+actual loaded native/new code images must match frozen bytes before throughput.
+Then two declared full128K process warmups and four unprofiled ABBA walks use
+historical PP2048/chunk2048/TG128,ctx262273/YARN2,RAM0/liveOFF/SSD0 and exact
+carried-prefix snapshots.514jobs total; every slow sample remains. No normal
+promotion or claim that this interval wins; first activation at64K is tested.
+
+CPU100C,1200s/command,8400swhole. Standing original-five-FD/GLM-off waivers,
+leases=[],no lock claim. Freshboot/exactregistry/KFD/modelstat/memory/profiler
+gates before stage; owned bounded groups,collect/hash/independent review and
+CPUreplay,strong closure/release/two external scans. No remote build/install,
+model hash/change/conversion,tuning,globalcacheeviction,Harborpatch,foreign
+cleanup or futuregrant. Actual CPUstage/preflight and19rejecting controls pass;
+CPUreviewer boundary/native fixtures and21rejecting controls pass. No GPU
+admission follows from freezing. MTPoptimizationpaused.
+[Frozen scope and CPU checks](development/validation/qwen-iq2-context-model128k-plan-2026-10-23.json).
+
 ## October23 — R257 externally released
 
 Six2K/TG1 diagnostic commands,frozen review and exact CPU replay pass;68hashes.
