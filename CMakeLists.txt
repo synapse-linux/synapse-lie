@@ -650,21 +650,31 @@ if(BUILD_TESTING)
       COMMAND test-row-request-retention ${retention_case})
     set_tests_properties(core-row-request-retention-${retention_case} PROPERTIES TIMEOUT 30)
   endforeach()
-  add_executable(test-qwen-context-retention
+  set(LIE_CONTEXT_RETENTION_FIXTURE_SOURCES
     tools/qualification/test-qwen-context-retention.c src/models/qwen_ngram.c
     src/models/qwen_row_retention.c src/models/qwen_preparation.c src/row_reader.c src/row_stage.c)
-  target_include_directories(test-qwen-context-retention PRIVATE include)
-  target_compile_definitions(test-qwen-context-retention PRIVATE
-    LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
-  target_compile_options(test-qwen-context-retention PRIVATE -UNDEBUG)
-  target_link_libraries(test-qwen-context-retention PRIVATE lie_weight_decode Threads::Threads)
-  target_link_options(test-qwen-context-retention PRIVATE -Wl,--wrap=pread)
-  foreach(retention_case policy boundaries fallbacks cold reader-used submit legacy unconfigured
+  set(LIE_CONTEXT_RETENTION_FIXTURE_CASES policy boundaries fallbacks cold reader-used submit legacy unconfigured
       disabled lower-outside upper-boundary upper-outside multiple-sequences mtp vision width ar
       unknown-layout lookahead-lower lookahead-upper scope-mismatch restore cancel io-error duplicate-minimum)
-    add_test(NAME qwen-context-retention-${retention_case}
-      COMMAND test-qwen-context-retention ${retention_case})
-    set_tests_properties(qwen-context-retention-${retention_case} PROPERTIES TIMEOUT 30)
+  foreach(retention_profile context-retention context-envelope)
+    set(retention_target test-qwen-${retention_profile})
+    add_executable(${retention_target} ${LIE_CONTEXT_RETENTION_FIXTURE_SOURCES})
+    target_include_directories(${retention_target} PRIVATE include)
+    target_compile_definitions(${retention_target} PRIVATE
+      LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC=1 LIE_ROW_RANDOM_ACCESS=0)
+    target_compile_options(${retention_target} PRIVATE -UNDEBUG)
+    target_link_libraries(${retention_target} PRIVATE lie_weight_decode Threads::Threads)
+    target_link_options(${retention_target} PRIVATE -Wl,--wrap=pread)
+    set(retention_cases ${LIE_CONTEXT_RETENTION_FIXTURE_CASES})
+    if(retention_profile STREQUAL "context-envelope")
+      target_compile_definitions(${retention_target} PRIVATE LIE_QWEN_ROW_RETENTION_CAPACITY128K=1)
+      list(APPEND retention_cases automatic large-capacity)
+    endif()
+    foreach(retention_case IN LISTS retention_cases)
+      add_test(NAME qwen-${retention_profile}-${retention_case}
+        COMMAND ${retention_target} ${retention_case})
+      set_tests_properties(qwen-${retention_profile}-${retention_case} PROPERTIES TIMEOUT 30)
+    endforeach()
   endforeach()
   add_executable(test-preparation-snapshot-probe
     tools/qualification/test-preparation-snapshot-probe.c

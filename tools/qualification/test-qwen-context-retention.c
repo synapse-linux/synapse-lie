@@ -14,6 +14,11 @@
 #include <unistd.h>
 
 enum { WIDTH = 160, CHUNK = 2048, HEADS = 16, GUARD = 8 };
+#if defined(LIE_QWEN_ROW_RETENTION_CAPACITY128K) && LIE_QWEN_ROW_RETENTION_CAPACITY128K
+enum { CONTEXT = 131201, AUTOMATIC = 1 };
+#else
+enum { CONTEXT = 262273, AUTOMATIC = 0 };
+#endif
 static const uint64_t table_rows = UINT64_C(320001536), row_cut = UINT64_C(160000374);
 static pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t changed = PTHREAD_COND_INITIALIZER;
@@ -51,7 +56,7 @@ static lie_row_retention_geometry geometry(void) {
 static lie_qwen_row_retention_policy policy(void) {
     lie_qwen_ngram_options o = retention_fixture_profile();
     lie_row_retention_geometry g = geometry(); lie_qwen_row_retention_policy p;
-    assert(lie_qwen_row_retention_build(&o, &g, 262273, CHUNK, "gfx1151", "1", &p, NULL) == LIE_OK);
+    assert(lie_qwen_row_retention_build(&o, &g, CONTEXT, CHUNK, "gfx1151", "1", &p, NULL) == LIE_OK);
     assert(p.supported && p.enabled && p.row_end == row_cut && p.row_end != table_rows / 2);
     return p;
 }
@@ -61,14 +66,14 @@ static void pure(const char *which) {
     lie_row_retention_geometry g = geometry();
     if (!strcmp(which, "policy")) {
         assert(o.offsets[15] + o.vocab[15] == table_rows - 90);
-        assert(lie_qwen_row_retention_build(&o, &g, 262273, CHUNK, "gfx1151:xnack-", NULL, &p, NULL) == LIE_OK);
-        assert(p.supported && !p.enabled);
-        assert(lie_qwen_row_retention_build(&o, &g, 262273, CHUNK, "gfx1151", "0", &p, NULL) == LIE_OK);
+        assert(lie_qwen_row_retention_build(&o, &g, CONTEXT, CHUNK, "gfx1151:xnack-", NULL, &p, NULL) == LIE_OK);
+        assert(p.supported && p.enabled == !!AUTOMATIC);
+        assert(lie_qwen_row_retention_build(&o, &g, CONTEXT, CHUNK, "gfx1151", "0", &p, NULL) == LIE_OK);
         assert(p.supported && !p.enabled);
         p = prior;
-        assert(lie_qwen_row_retention_build(&o, &g, 262273, CHUNK, "gfx1151", "true", &p, NULL) == LIE_INVALID);
+        assert(lie_qwen_row_retention_build(&o, &g, CONTEXT, CHUNK, "gfx1151", "true", &p, NULL) == LIE_INVALID);
         assert(!memcmp(&p, &prior, sizeof(p)));
-        assert(lie_qwen_row_retention_build(NULL, &g, 262273, CHUNK, "gfx1151", "1", &p, NULL) == LIE_INVALID);
+        assert(lie_qwen_row_retention_build(NULL, &g, CONTEXT, CHUNK, "gfx1151", "1", &p, NULL) == LIE_INVALID);
         assert(!memcmp(&p, &prior, sizeof(p)));
     } else if (!strcmp(which, "boundaries")) {
         lie_qwen_row_retention_scope s = prefill();
@@ -96,7 +101,7 @@ static void pure(const char *which) {
     } else {
         for (unsigned k = 0; k < 22; ++k) {
             o = retention_fixture_profile(); g = geometry();
-            uint32_t context = 262273, chunk = CHUNK; const char *arch = "gfx1151";
+            uint32_t context = CONTEXT, chunk = CHUNK; const char *arch = "gfx1151";
             switch (k) {
             case 0: ++o.vocab[0]; break;
             case 1: ++o.offsets[8]; break;
@@ -124,6 +129,21 @@ static void pure(const char *which) {
             assert(lie_qwen_row_retention_build(&o, &g, context, chunk, arch, "1", &p, NULL) == LIE_OK);
             assert(!p.supported && !p.enabled && !p.row_end);
         }
+        /* Cold capacity selection, never a cutoff fitted to winning points.
+         * Even an explicit diagnostic enable cannot admit a different budget. */
+        const uint32_t capacities[] = {8193, 131072, 131200, 131201, 131202, 262273};
+        for (size_t k = 0; k < sizeof(capacities) / sizeof(capacities[0]); ++k) {
+            if (capacities[k] == CONTEXT) continue;
+            o = retention_fixture_profile(); g = geometry();
+            for (unsigned mode = 0; mode < 2; ++mode) {
+                assert(lie_qwen_row_retention_build(&o, &g, capacities[k], CHUNK,
+                    "gfx1151", mode ? "1" : NULL, &p, NULL) == LIE_OK);
+                assert(!p.supported && !p.enabled && !p.row_end);
+                lie_qwen_row_retention_scope s = prefill();
+                for (uint32_t n = 0; n < 128; ++n)
+                    assert(!lie_qwen_row_retention_choose(&p, &s, n * CHUNK, CHUNK, 1).row_end);
+            }
+        }
     }
 }
 typedef struct {
@@ -138,7 +158,7 @@ static void tokens(int32_t *out, size_t n, bool repeated) {
     for (size_t i = 0; i < n; ++i) out[i] = repeated ? 7 : (int32_t)((i * 7919 + 17) % 248000);
 }
 static uint16_t marker_bits(unsigned dim) { return (uint16_t)(0x3e00 + dim * 73); }
-static fixture create(bool configure, const char *mode, bool unknown) {
+static fixture create_at(uint32_t context, bool configure, const char *mode, bool unknown) {
     fixture f = {.fd = -1, .ngram = retention_fixture_profile()};
     if (unknown) ++f.ngram.multipliers[0];
     char path[] = "/tmp/lie-qwen-retention-XXXXXX";
@@ -162,11 +182,14 @@ static fixture create(bool configure, const char *mode, bool unknown) {
     lie_row_stage_options st; lie_row_stage_options_init(&st); st.reader = f.reader;
     assert(lie_row_stage_create(&st, &f.stage) == LIE_ROW_OK);
     lie_qwen_preparation_options p; lie_qwen_preparation_options_init(&p);
-    p.model = 1; p.context = 262273; p.vocabulary = 248320; p.max_chunk = CHUNK;
+    p.model = 1; p.context = context; p.vocabulary = 248320; p.max_chunk = CHUNK;
     p.ngram = f.ngram; p.reader = f.reader; p.stage = f.stage;
     assert(lie_qwen_preparation_create(&p, &f.owner, NULL) == LIE_OK);
     if (configure) assert(lie_qwen_preparation_retention_configure(f.owner, "gfx1151", mode, NULL) == LIE_OK);
     return f;
+}
+static fixture create(bool configure, const char *mode, bool unknown) {
+    return create_at(CONTEXT, configure, mode, unknown);
 }
 static void destroy(fixture *f) {
     lie_qwen_preparation_destroy(f->owner);
@@ -222,7 +245,9 @@ static void consume(fixture *f, lie_qwen_preparation_sequence *s, uint64_t ticke
 }
 static void single(const char *which) {
     bool configure = strcmp(which, "unconfigured") != 0;
-    fixture f = create(configure, !strcmp(which, "disabled") ? "0" : "1", !strcmp(which, "unknown-layout"));
+    const char *mode = !strcmp(which, "automatic") ? NULL : !strcmp(which, "disabled") ? "0" : "1";
+    fixture f = create_at(!strcmp(which, "large-capacity") ? 262273 : CONTEXT,
+                         configure, mode, !strcmp(which, "unknown-layout"));
     lie_qwen_preparation_sequence s = open_sequence(&f);
     lie_qwen_row_retention_scope scope = prefill();
     uint32_t begin = !strcmp(which, "lower-outside") ? 6144 : !strcmp(which, "upper-outside") ? 131072 :
@@ -232,8 +257,16 @@ static void single(const char *which) {
     if (!strcmp(which, "width")) scope.configured_width = 2;
     if (!strcmp(which, "ar")) scope.phase = LIE_QWEN_ROW_PHASE_AR;
     int32_t t[CHUNK], h[2] = {-1, -1}; tokens(t, CHUNK, !strcmp(which, "duplicate-minimum"));
+    if (AUTOMATIC && !strcmp(which, "upper-outside")) {
+        uint64_t untouched = 9876;
+        assert(lie_qwen_preparation_submit_scoped(f.owner, &s, begin, h, 2, t, CHUNK,
+            &scope, &untouched, NULL) == LIE_INVALID && untouched == 9876);
+        assert(!info(&f).limited_plans && !info(&f).native_plans);
+        destroy(&f); return;
+    }
     uint64_t ticket = submit(&f, &s, begin, h, t, !strcmp(which, "legacy") ? NULL : &scope);
-    bool limited = !strcmp(which, "submit") || !strcmp(which, "upper-boundary") || !strcmp(which, "duplicate-minimum");
+    bool limited = !strcmp(which, "submit") || !strcmp(which, "upper-boundary") ||
+                   !strcmp(which, "duplicate-minimum") || (AUTOMATIC && !strcmp(which, "automatic"));
     assert(info(&f).limited_plans == (uint64_t)limited && info(&f).native_plans == (uint64_t)!limited);
     uint32_t index = begin / CHUNK;
     assert((limited ? info(&f).limited_contexts[index / 64] : info(&f).native_contexts[index / 64]) ==
@@ -286,6 +319,14 @@ static void lookahead(const char *which) {
     size_t end = begin + 2 * CHUNK; int32_t *prefix = malloc(end * sizeof(*prefix)); assert(prefix);
     tokens(prefix, end, false);
     uint64_t parent = submit(&f, &s, begin, h, prefix + begin, &scope);
+    if (AUTOMATIC && !strcmp(which, "lookahead-upper")) {
+        assert(lie_qwen_preparation_lookahead(f.owner, &s, parent, prefix, end, NULL) == LIE_INVALID);
+        assert(!lie_qwen_preparation_has_lookahead(f.owner, &s));
+        assert(info(&f).limited_plans == 1 && !info(&f).native_plans);
+        consume(&f, &s, parent, begin, h, prefix + begin);
+        assert(reader_info(&f).bounded_requests == 1);
+        free(prefix); destroy(&f); return;
+    }
     assert(lie_qwen_preparation_lookahead(f.owner, &s, parent, prefix, end, NULL) == LIE_OK);
     assert(info(&f).limited_plans == 1 && info(&f).native_plans == 1);
     consume(&f, &s, parent, begin, h, prefix + begin);

@@ -4,6 +4,10 @@
 #include <stdio.h>
 #include <string.h>
 
+#ifndef LIE_QWEN_ROW_RETENTION_CAPACITY128K
+#define LIE_QWEN_ROW_RETENTION_CAPACITY128K 0
+#endif
+
 #if defined(LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC) && LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
 static bool profile(const lie_qwen_ngram_options *o, uint64_t rows, uint64_t *cut) {
     /* Original GGUF metadata retained in R209/R270. Unknown layouts preserve
@@ -35,9 +39,20 @@ lie_status lie_qwen_row_retention_build(const lie_qwen_ngram_options *o,
         return LIE_INVALID;
     }
     uint64_t cut = 0;
+    /* Prospective automatic profile, not a product default. Admission at cold
+     * creation keeps larger capacities native for their entire history. The
+     * legacy 256K diagnostic remains available in its original build profile.
+     * No request/header/benchmark identity participates in this decision. */
+#if LIE_QWEN_ROW_RETENTION_CAPACITY128K
+    const uint32_t admitted_context = 131201;
+    const bool automatic = true;
+#else
+    const uint32_t admitted_context = 262273;
+    const bool automatic = false;
+#endif
     bool supported = architecture && !strncmp(architecture, "gfx1151", 7) &&
         (architecture[7] == '\0' || architecture[7] == ':') &&
-        context == 262273 && max_chunk == 2048 &&
+        context == admitted_context && max_chunk == 2048 &&
         g->encoding == LIE_WEIGHT_ENCODING_BF16 && g->elements == 160 &&
         g->io == LIE_ROW_BUFFERED && !g->direct && !g->configured_readers && g->readers == 32 &&
         g->requests == 3 && g->cache_slots == 16384 && g->cache_payload_bytes == (size_t)5 * 1024 * 1024 &&
@@ -45,7 +60,7 @@ lie_status lie_qwen_row_retention_build(const lie_qwen_ngram_options *o,
         g->max_owned_bytes == (size_t)64 * 1024 * 1024 && g->max_rows >= 32768 &&
         profile(o, g->rows, &cut);
     *out = (lie_qwen_row_retention_policy){.supported = supported,
-        .enabled = supported && mode && !strcmp(mode, "1"), .chunk = 2048,
+        .enabled = supported && ((automatic && !mode) || (mode && !strcmp(mode, "1"))), .chunk = 2048,
         .min_end = 10240, .max_end = 131072, .row_end = supported ? cut : 0,
         .minimum_unique_rows = 1024};
     return LIE_OK;

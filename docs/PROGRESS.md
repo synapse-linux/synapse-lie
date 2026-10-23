@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R279 shared capacity-profile source and clients qualified
+
+Existing R02.scope4 now has a prospective C17admission profile for exactly
+capacity131201,PP2048/chunk2048/TG128. An absent diagnostic override enables
+only matching target/metadata/resources;0disables,1cannot force unsupported
+capacities. The old262273opt-in profile remains byte-identical in its two
+existing compile modes. A larger capacity stays native from creation across
+its entire history;this is not a new fitted active-frontier table.
+
+One shared CPUfixture covers25legacy+27new-owner+11reader/stage cases;all63
+pass normally and all63with ASan/UBSan/LSan,detect_leaks1 outsideptrace,no
+suppressions. Automatic cold selection,capacity neighbors/forced unsupported
+refusals,upper-bound parent preservation,exact BF16row bits,scope/lifetime/
+lookahead/restore/cancel/IOfaults pass. CMake fixture setup is shared.
+
+Both real model clients link the same C17builder/chooser/ticket path with
+actual capacity immediate131201. Only one C17archive member changes;all
+numerical archives/HIPmodule remain unchanged,and C++ is not recompiled.
+The server retains all35current HTTPobjects,the receive-deadline fix and
+automatic KV-RAM parser. Masked build-info/help and separate unchanged cold
+retirement/post-main image bindings pass. LocalCPUpeaks93/86.375/85C under98C,
+GPUmasked,nice10,j2. No new test failure or original-model evidence is claimed.
+
+Actual GPUselection/PP/AR/resource/retained-reference admission remains open.
+This is a private prospective build profile,not a normalproduct default.
+No newGPUplan/admission,service/merge/push or MTPwork. NormalR223unchanged;
+full256Kservice work and all16families/2300PP/37AR targets remain open.
+[Implementation,status and exact next gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE.md),
+[full source/tests/object/link evidence](development/validation/qwen-context-envelope-owner-2026-10-23.json).
+
 ## 2026-10-23 — R277 full256K readiness observation completed and released
 
 Both original-model walks, per-case/full reviews and foreground launcher/

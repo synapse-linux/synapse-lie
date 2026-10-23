@@ -1,5 +1,24 @@
 # Experimental transitional execution ABI 6
 
+## Prospective encoded-row capacity admission — October 23, 2026
+
+The private C17model-owner profile may be built for exactly context capacity
+131201and chunk2048. In that profile only, an absent diagnostic mode admits
+supported resources automatically; explicit0disables and1never bypasses the
+metadata/target/resource/capacity predicate. The legacy262273diagnostic profile
+keeps its original explicit opt-in behavior. Neither profile alters public C
+ABI/state/KV layouts. Existing construction-before-work,immutable per-ticket
+scope/hints and cancellation/restore/borrow rules are unchanged.
+
+The real bench/server provider binding delegates both creation and request
+selection to this same C17owner. No caller/HTTP/benchmark identity enters the
+predicate. Larger unsupported capacities remain native from their first
+request; actual eligible-model/performance and retained-reference qualification
+must precede normal delivery. The compile profile remains private; this is
+not an enabled product feature or new user option. Numerical GPU modules and
+the current shared HTTPdeadline/cache-parser fixes are preserved.
+[Qualification and outstanding gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE.md).
+
 ## HTTP receipt and execution deadlines — October 23, 2026
 
 The shared C17 transport uses `--request-timeout-ms` as two independent total

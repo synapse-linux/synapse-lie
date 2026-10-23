@@ -1674,6 +1674,15 @@ unchanged curve or promote the private256Kcapacitypolicy. A prospective normal
 resource/phase/context envelope remains inside existingR02.scope4; full256K
 service work and all16families/targets stay open. MTPpaused.
 [Actual clock curves and complete data](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K-RESULT.md).
+R279 implements the prospective capacity-scoped profile inside existingR02.scope4:
+exactctx131201,automatic matching-resource admission,no frontier/caller fitting;
+larger capacities remain native from creation. All63normal/63sanitizer CPU
+contracts and both old-profile whole-object neutrality pairs pass. Actual
+bench/server links select the common C17builder/chooser; numerical modules
+are unchanged and currentHTTPdeadline/autoKVparsing fixes remain. No original
+model selection/performance/default claim. Fresh actual eligible-model and
+retained-normal/out-of-envelope guards remain before normal admission.
+[Capacity-profile source and exact remaining work](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE.md).
 [Saved-data audit and qualified observation method](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md).
 [Complete prospective result and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md).
 [Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).

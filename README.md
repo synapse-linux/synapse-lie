@@ -103,8 +103,14 @@ The [private per-request retention primitive](docs/benchmarks/models/qwen3.8-fla
 now passes42normal/42sanitizer CPU tests;normal reader/stage objects and ABI2
 are unchanged. The [shared C17 context selector](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md)
 now passes69normal/69sanitizer tests and links into both private clients with
-unchanged numerical modules. Actual whole-history GPU/performance qualification
-remains pending;this private selector is not a new selected optimization.
+unchanged numerical modules. Its [complete256Kcomparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md)
+retains a2.449%midrange PPbenefit but a10.239%loss at256K;normal admission
+remains open. The [actual readiness diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K-RESULT.md)
+localizes the observed later timing shift inside reader service,with owner
+resume below37us. A [prospective capacity profile](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE.md)
+now passes63normal/63sanitizer CPUchecks and actual common bench/server
+linkage. It leaves larger capacities native from creation; original-model/
+retained-reference qualification remains pending. NormalR223 is unchanged.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.
