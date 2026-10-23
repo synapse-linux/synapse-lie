@@ -81,6 +81,12 @@ qualification or throughput. No new remote window is frozen or admitted.
 
 ## Remaining gate within the existing roadmap item
 
+R265/R266 subsequently close the first gate below with a corrected official
+selected-region protocol. The first failed attempt remains recorded; the
+successful fixture retains eight exact full arrays and every actual GPU copy
+transport. This does not close model attribution. [Actual GPU qualification
+and remaining work](PREFILL-BOUNDARY-SCOPE-PROTOCOL.md).
+
 1. Qualify actual marker/pause behavior with a tiny synthetic GPU fixture,
    including deliberately unselected and post-prefill kernels.
 2. Observe the same PP2048/TG128 full 256K walk history at the eight declared

@@ -10999,3 +10999,39 @@ tuning/eviction, service/port use or foreign cleanup. Collection/hash,
 independent review, two owned-group retirement scans, strong closure/release
 and external verification are required. Normal R223 remains selected;
 actual ROCtx scope is pending. This frozen plan is not GPU admission.
+
+
+R265 FINE: actual case/launcher/collection exit1 on profiler pause failure;
+no model inference or qualified GPU oracle result. All18saved hashes and two
+external own-process/KFD scans pass. Strong SHA256
+`0d1f14b300e65ce497d457e239c0a8ba0c02d7b5af8f2af5c1a6d75758b685bd`;
+release SHA256
+`caeca29f51d6d82ed8ffee841fa7676fca3c43a6771f3163a8be45fcccceb42e`.
+No owned job, waiter, reservation or future grant remains.
+
+Fresh R266 label`lie-q2-prefill-scope-protocol-20261023-r266`,plan SHA256
+`db0b3e7d97e3c0cf34da95f6fb636ad990d982a6a89e2ff671d31201f55fbdbf`,
+source38ac7d5c1. Exact R265 release/registry,boot,KFD/modelstat,profiler/ROCtx
+checks match read-only and repeat before stage. Same one <=60s synthetic
+fixture,whole600s,CPU100C,no model inference or throughput measurement. Only
+actual observer state edges with official selected-regions and a complete
+correlated HIP copy-kernel/DMA ledger; same numerical fixture module.19normal
+and19sanitized cases,focused CTest,36negative review controls and frozen stage
+roundtrip pass. Original-five-FD/GLM-off waivers remain; no lockclaim or future
+window. Strong owned closure/release/external verification required. No ROCm
+patch/install/tuning or production/default/model change. Not yet admission.
+
+
+R266 FINE: fixture,independent remote review,actual launcher/collector and
+unchanged CPU replay exit0;24/24hashes verify. Three synthetic selected kernels,
+six correlated HIP copy kernels,zero outside kernels,eight exact257-element
+arrays;12bad actual-data controls rejected. No original-model inference or
+performance result. Strong SHA256
+`3c521db758a0fcccd19f6e7b4557c7e1f6b399d2021d6b22fce62c36d4882287`;
+release SHA256
+`fbf32cbd40076e85e4c3fb0c8a3937ad5d941642a9bc619c818be690c999e2ce`
+at10:20:30.822552UTC. Two independent own PID/group scans and KFD empty,
+exact registry/boot/model metadata match. Observed CPU/GPU38.125/37C. Standing
+FD/GLM-off waivers entail no held/released/reacquired lock claim. No owned job,
+waiter,reservation or future grant remains. R267model observers were relinked
+locally GPU-masked only; no following model window is frozen or admitted.

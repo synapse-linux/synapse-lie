@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — actual GPU prepared-region scope qualified
+
+R266 synthetic fixture, frozen remote review, actual launcher/collector and
+unchanged CPU replay exit0. All24 hashes and two external closure scans pass.
+The trace records exactly three selected prefill kernels plus six correlated
+HIP copy kernels, with no outside or unselected kernel. Eight full257-element
+arrays match an independent oracle;12 corruptions of the actual saved data
+are rejected. This is the tiny protocol fixture, not full-context inference
+or a speed measurement. R265's failed first attempt remains exit1.
+
+Strong3c521db7/releasefbf32cbd at10:20:30UTC; owned PID/groups and KFD empty,
+boot/modelstat/registry match, no lock claim or future grant. Observed CPU/GPU
+38.125/37C. Original model, ROCm installation and numerical kernels unchanged.
+R267 also relinks the qualified C17 observer into retained native/private model
+clients: complete HIP modules remain identical and masked build-info passes.
+The same-history full256K PP2048/TG128 attribution has not been frozen or run.
+NormalR223 remains selected and MTP stays paused; all optimization goals remain.
+[Actual arrays, transport traces, failures and remaining model gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREFILL-BOUNDARY-SCOPE-PROTOCOL.md).
+
 ## 2026-10-23 — synthetic profiler failure retained; supported region protocol prepared
 
 R265 admits only the synthetic fixture and fails at its first pause: ROCm's

@@ -66,8 +66,11 @@ The [saved-trace gap audit through 256K](docs/benchmarks/models/qwen3.8-flash-ne
 now localizes over 83% of uncovered device time at the HC-to-PLE boundary.
 That bracket alone does not identify I/O or host cost. The old embedding-based
 window also extends beyond the exact core prefill scope. A private C17 observer
-passes normal and sanitizer checks, with identical numerical modules; actual
-GPU marker qualification and same-history TG128 attribution remain pending.
+passes normal and sanitizer checks, with identical numerical modules. Its
+[actual GPU scope qualification](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREFILL-BOUNDARY-SCOPE-PROTOCOL.md)
+now passes eight exact synthetic output arrays and complete marker/copy
+correlation checks. The failed first profiler attempt remains recorded.
+Same-history TG128 model attribution is still pending.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

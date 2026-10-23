@@ -32,6 +32,12 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
   row wait, stage copy and H2D publication within the observed subrange;
   distinguish it from the outer core phase clock. No new window is frozen.
   [Audit and precise remaining gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-PREFILL-GAP-ATTRIBUTION-256K.md).
+  First gate now closes in R266: actual selected-region GPU protocol, eight
+  exact257-element arrays, complete HIP copy transport,24hashes, unchanged
+  replay and external retirement pass. R265failure is preserved. R267model
+  observers relink with identical numerical modules. The combined checkbox
+  stays open for the actual full256K TG128dependency attribution; no new
+  model plan/admission. [GPU protocol evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREFILL-BOUNDARY-SCOPE-PROTOCOL.md).
 
 - [x] Shared C17 physical-frontier eligibility, restored-prefix/capacity and
   overflow checks; normal CPU and ASan/UBSan/LSan qualification.
