@@ -11,13 +11,16 @@ R282 plan `69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`
 changes the staged input to the exact original first131072 IDs. All main/guard
 physical prefixes and all executable stage inputs are unchanged. Actual saved
 binary parser checks now cover this input/capacity combination with GPUs masked
-and no model; the CPU reviewer and staging checks also pass. R282 is frozen,
-not yet an inference or performance result.
+and no model; the CPU reviewer and staging checks also pass. R282 was admitted
+at2026-10-23T22:38:40.180792+00:00, supervisor43905/start19628813. Both masked
+preflights exit0; the original-model control warmup completed through128K in
+488.898s with model/case-review exit0. The candidate warmup is running. Final
+selection/performance review and closure are pending.
 
 R279 implements the next existing R02.scope4 candidate in the shared C17 model
 owner. Source, CPU contracts and actual bench/server link selection are
 qualified. Original-model selection, speed and normal admission remain open.
-No GPU/model payload is accessed by this block; normal R223 stays selected.
+The R279 CPU block accessed no GPU/model payload; normal R223 stays selected.
 
 ## Selection and resource boundary
 
@@ -104,7 +107,8 @@ Remaining inside existing R02.scope4:
   for initial cold service or proof of a physical-bandwidth ceiling.
 
 R279 itself did not freeze/admit a GPUwindow,claim speed or change a normal
-default. The subsequent R280method below is now frozen,not yet admitted.
+default. The historical R280method below is retained after its failed input
+validation and complete closure; R282 above carries the corrected input.
 MTP optimization remains paused. No merge,push,
 deployment,remote build,installation,tuning,model conversion/hash or foreign
 cleanup occurs. [Exact sources,126tests,object neutrality,link calls and input hashes](../../../../../development/validation/qwen-context-envelope-owner-2026-10-23.json).

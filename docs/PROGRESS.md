@@ -1,5 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R282 admitted; original-model comparison running
+
+The input-corrected method is committed7a3dc92e5. Ordinary execution review
+accepted the direct driver. Fresh remote admission passed at
+2026-10-23T22:38:40.180792+00:00, supervisor43905/start19628813, under frozen
+plan69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4.
+Both masked preflights exit0; the control warmup completed all64 frontiers
+through128K in488.898s with model/case-review exit0. The candidate warmup and
+keeper are active. This is actual inference progress, not a final
+performance result, promotion or release. Existing live guards and automatic
+owned closure apply. The historical approval block is resolved.
+
 ## 2026-10-24 — approval block cleared; R280 failure isolated and R282 prepared
 
 Commit175c3b718 clarified the historical coordination wording at the owner's

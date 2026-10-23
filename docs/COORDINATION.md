@@ -29,10 +29,15 @@ it is not a prohibition on preparing or admitting a later window. Likewise,
 or reservation for another run. It does not revoke the owner's standing test
 authorization. Actual admission always requires the fresh checks above.
 
-The prepared retry is R282, frozen plan SHA256
+The current admitted window is R282, frozen plan SHA256
 `69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`.
 R280 passed ordinary execution review after this clarification, then failed
-input validation and closed. R282 still needs its own runtime admission.
+input validation and closed. R282 passed its fresh live admission at
+`2026-10-23T22:38:40.180792+00:00`, supervisor43905/start19628813, after ordinary
+execution review. Both masked preflights exit0; the original-model control
+warmup completed all64 frontiers through128K in488.898s, model/case-review exit0.
+The candidate warmup is running. No final result or release is claimed while the keeper is
+active. Follow this existing run; do not restart it on an observation timeout.
 
 ## October 24 — R282 input correction frozen; no admission yet
 
