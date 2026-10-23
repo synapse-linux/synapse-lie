@@ -1433,3 +1433,16 @@ without repeating this wider-token geometry as a new hypothesis.
 This retains the existing P01 family and ordinaryAR/MTP boundaries. Logical
 LDS-byte removal does not predict speed; register exchanges and live ranges
 are explicit costs. [Implementation and gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-REGISTER-A.md).
+
+### P02 actual-entry intake — October23
+
+- [x] Rehash both retained R224normal-profile CSVs and bind the actual routed entries:48wide IQ2,48narrow IQ2 and48Q2-down calls per profile. The selected R223 routed object is identical to the earlier R178control object; no new GPU run is needed for intake.
+- [x] Price original IQ2_XXS640x2560at660bytes/row:422400bytes/expert/projection,432537600bytes for paired gate/up over512experts. Verify that both reached IQ2 entries use `RoutedIq2FixedBoundsKernel`, not the general sibling. Preserve the actual seven-argument parent symbols; the current header's additional private half-wave parameter is not evidence of binary identity.
+- [ ] Implement a distinct fixed-bounds IQ2 commit-ownership comparison: direct original-group decode/store versus existing four-peer transpose, preserving ten-byte prefetch, compact LDS bytes/scales, matrix order and output math. Verify priced shuffle/store changes and bank/register costs in the emitted code.
+- [ ] Pass full-array/FP64/graph/tail/refusal and complete uniform/skew timing gates before shared-model PP2048/TG128 qualification. Do not repeat the R178within-wave half-conversion negative as this hypothesis.
+
+Observed wide/narrow IQ2 durations in the selected normal candidate profile
+are137.596/85.217ms; Q2-down is153.090ms. Actual expert-row distributions are
+not inferable from these kernel counts. This is source/artifact intake, not
+implementation, a performance gain or a new admitted window.
+[Exact intake and object/trace hashes](validation/qwen-iq2-commit-intake-2026-10-23.json).

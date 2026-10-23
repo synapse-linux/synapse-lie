@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October23 — P02 reached IQ2 entry and parent identity verified
+
+R249 saved-data intake rehashes both R224normal-profile traces. The actual
+paired IQ2 entries are fixed-bounds wide/narrow kernels,48calls each, rather
+than the general sibling; Q2-down adds48calls. Selected-normal candidate times
+are137.596/85.217/153.090ms respectively. The R223routed object is identical
+to the prior R178control object. Original IQ2 shapes/bytes are priced, not
+estimated from the model's Q2 label.
+
+The current header adds a private half-wave template parameter, while saved
+parent symbols have seven explicit arguments. Any candidate must pin the real
+control object/full symbols; changing an unselected general body would not
+change the measured fixed-bound launches. The next distinct axis is IQ2 commit
+decode/store ownership, with shuffle/coalescing/bank/register tradeoffs. Actual
+row distributions remain unknown. No new kernel, GPU run, speedup, admission
+or future grant is claimed. All16families/2300PP/37AR remain open; MTPpaused.
+[Artifact-bound intake](development/validation/qwen-iq2-commit-intake-2026-10-23.json).
 ## October23 — Register-owned SSM A exact but slower; routed work next
 
 R248 completes11cases/22full array pairs/44FP64witnesses,22corruption controls,
