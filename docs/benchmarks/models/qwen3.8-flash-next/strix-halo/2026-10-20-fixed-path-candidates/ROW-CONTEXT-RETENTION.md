@@ -134,4 +134,11 @@ checks and actual private-bench linkage with unchanged numerical bytes. No
 original-model observation from that probe is claimed yet.
 [Attribution limits and qualified observation method](PREPARATION-SNAPSHOT-OBSERVER.md).
 
+R277 qualifies and freezes two fresh diagnostic full256Kwalks using those
+existing clocks, with numerical modules and the canonical corpus protocol
+unchanged. CPU fixtures reject76packet/clock/command controls and55scope/stage
+controls; actual model observation remains pending at this checkpoint.
+R02.scope4 and normal admission remain open.
+[Exact diagnostic scope and qualification](ROW-CONTEXT-READINESS-MODEL256K.md).
+
 [Exact sources, failed attempts, all checks, callsites and client hashes](../../../../../development/validation/qwen-context-retention-owner-2026-10-23.json).

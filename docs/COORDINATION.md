@@ -1,5 +1,22 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R277 readiness diagnostic frozen; not yet admitted
+
+Only run lie-q2-row-context-readiness-model256k-20261023-r277, plan SHA256
+415ec89f665f0562ec82736b0780fd89a834b9202624dbc93c0bbc59d8d6b7d7.
+Exactly two original-Qwen Q2 C1AR full2K..256K walks,PP2048/chunk2048/TG128,
+control/candidate diagnostic only. Two GPU-masked build-info checks,collection,
+independent review,strong owned group closure,release and external checks.
+No speed/quality promotion. Eachmodel<=2400s,whole<=6000s,CPU100C;review<=600s.
+Normalbinary and all numerical image bytes unchanged;MTPpaused. No remote
+build/install/model hash/mutation/tuning/service/foreign cleanup/future grant.
+Predecessor R275strong3272182a07e7970f6c41bbde4b848aea7b4883bf59c85f3d5606bfca0bab226c,
+release4dc7d26a7668ef16420af6050f0f81264838fde48d3cacf271c7fa044c398f81.
+Read-only registry/KFD/boot/modelstat/memory lookup matches; live gates must
+repeat before stage. Standing original-five-FD/GLM-off owner waivers apply,
+leases=[],owner-waived-five-fds;no locks claimed. No current admission or job
+is inferred from this frozen plan. [Exact scope and CPU qualification](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K.md).
+
 ## October23 — R275 complete256K comparison externally released
 
 Only run lie-q2-row-context-retention-model256k-20261023-r275, frozen plan

@@ -1658,6 +1658,12 @@ static observation prerequisite,not actual model timing or normal admission.
 The next original-model diagnostic must expose the existing ready/owner clocks
 without enabling numerical GPU diagnostics;missing/stale/invalid records must
 fail qualification. No new family,context-fit or numerical selector is added.
+R277 now freezes exactly two fresh complete2K..256Kdiagnostic walks using the
+qualified observer,with76negative method controls,55scope/stage controls and
+five actual-keeper CPUmocks passing. All ownership functions and eight original
+input/output/policy/image review functions remain AST-identical. Actual model
+clock observations are pending;no two-walk speed or normal-promotion claim.
+[Frozen readiness diagnostic](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K.md).
 [Saved-data audit and qualified observation method](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md).
 [Complete prospective result and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md).
 [Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).

@@ -1,5 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R277 two-walk readiness method qualified and frozen
+
+R02.scope4 now has a frozen two-process original-model diagnostic through256K,
+plan415ec89f665f0562ec82736b0780fd89a834b9202624dbc93c0bbc59d8d6b7d7.
+Canonical C1AR/PP2048/chunk2048/TG128 and original input/output/image witnesses
+remain; numerical diagnostics stay disabled. The R276 observer exposes only
+existing actual-ready/owner-resume counters at the same post-job snapshot.
+All original ownership functions and eight original numerical/protocol review
+functions are retained. Complete method CPU fixtures pass with76negative
+controls,55scope/stage controls,five actual-keeper admission mocks and driver
+failure/timeout checks. Synthetic new clocks in CPU fixtures are explicitly
+not runtime evidence. Local peaks92.375/81.125/88.375C under98C,GPUmasked,nice10.
+Fresh lookup confirms the expected R275 release and empty KFD; live gates
+repeat before any stage. No GPU/model execution is claimed at this checkpoint.
+
+R275's midrange benefit stays retained; later-history attribution and separate
+normal-product admission remain open. Two diagnostic walks cannot establish
+an ABBA speed gain. NormalR223 unchanged,MTPpaused,all16families/targets open.
+[Scope and clock meanings](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K.md),
+[exact frozen sources and qualification](development/validation/qwen-context-readiness-method-2026-10-23.json).
+
 ## 2026-10-23 — R276 saved-snapshot audit and CPU-only observer qualified
 
 The R275 attribution follow-up checks all 768 saved preparation snapshots and
