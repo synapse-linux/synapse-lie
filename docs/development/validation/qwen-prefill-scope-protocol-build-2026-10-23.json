@@ -1,0 +1,210 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "target": "gfx1151",
+  "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/scope-fixture",
+  "binary_sha256": "caf1e224d77c0c3fc700fb6f8e4cc7fcdcb572e99dad9ffaea69811be7b58270",
+  "hip_module_sha256": "eabe06fef748834f5da981a01ed14b468358e1148612d5ca0b89ac416b4f7b91",
+  "sources": {
+    "tools/qualification/prefill-scope-fixture.c": "6a75c1e5ec31e97bc1625adafdd5379f8cc2d35eb547a85c41cd750d45e0f8c0",
+    "tools/qualification/prefill-scope-gpu.hip.cpp": "12e6dbcf5ed33da60ea62465ab9c63edcb63828a235a4185cf0d0b53769b4134",
+    "tools/qualification/prefill-scope-gpu.h": "8b7ca08f15d3e74605ff007f603ae6b1c268f41cd1e4086b558bccecc42ef7e2",
+    "tools/qualification/prefill-boundary-probe.c": "c640b069ac8288c5a0debc131a7cba7e46a4a910351953edbd2c0cf8b9c1aeb4",
+    "tools/qualification/prefill-boundary-probe.h": "1eeeb74d7a26a7bd16f782bc7d84ebc3f9a616bb4dbbc3c27a0a983b64cd792d"
+  },
+  "input_objects_sha256": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-scope-protocol-r265/fixture.o": "8071dc19fad5d356863f1e801ec2cf25537ffb59571e73ed9b2fb793914faecb",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-boundary-observer-r264/prefill-boundary.o": "192fe2b29c44b7ae7002a15b5fd61053c151e93bc9262c4c77d6a9628c207b48",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-scope-protocol-r265/gpu-arrays.o": "8484f9169557c9e55dbc533089f1bdf56a7a393096e5b20f945e39f971ec57da"
+  },
+  "build_commands_sha256": "f51ff5c4db8487b4e001c77330040c33c706eef5c3730a27ccd27e3b5eecfda1",
+  "full_array_exact_elements": 257,
+  "array_count": 8,
+  "selected_frontiers": [
+    2048,
+    65536,
+    262144
+  ],
+  "unselected_frontier": 4096,
+  "expected_traced_prefill_kernels": 3,
+  "expected_traced_outside_kernels": 0,
+  "actual_GPU_protocol_qualification_pending": true,
+  "full_arrays_retained_for_independent_CPU_replay": true,
+  "initial_compile_hip_module_sha256": "faf616f1703a1b638d921a29fe4d7bd436f8929a2f8488deb60af00d1b03968f",
+  "initial_synthetic_module_byte_identity_assertion_passed": false,
+  "initial_synthetic_module_assertion_actual_exit": 1,
+  "no_original_model_module_modified": true,
+  "array_build_commands_sha256": "02015d90b8f5fdb4ce8584742d98aa03157220f0154246cbf90c9dc81456b404",
+  "schema": "synapse-lie.prefill-scope-protocol-build.v1",
+  "reviewer_CPU_negative_controls": [
+    "missing selected kernel",
+    "extra outside kernel",
+    "selected kernel instead of unselected extra",
+    "wrong kernel name",
+    "wrong launch grid",
+    "wrong wave geometry",
+    "kernel outside marker",
+    "negative GPU interval",
+    "missing marker",
+    "unselected context marker",
+    "wrong marker domain",
+    "overlapping marker intervals",
+    "missing memory event",
+    "wrong copy direction",
+    "wrong byte accounting",
+    "copy outside marker",
+    "H2D after consumer",
+    "wrong copy correlation",
+    "wrong launch correlation",
+    "missing HIP copy API",
+    "zero HIP interval",
+    "wrong full output element",
+    "permuted output elements",
+    "missing full arrays",
+    "missing outside oracle",
+    "false exact flag",
+    "array context mismatch",
+    "original main failure hidden",
+    "observer overflow",
+    "incomplete observer scope",
+    "missing boundary",
+    "wrong PP geometry",
+    "wrong selected flag",
+    "forwarded failure hidden",
+    "wrong owner",
+    "range correlation mismatch"
+  ],
+  "reviewer_source_sha256": "c22f486ab701f998abac14abdc9d49e4f892a70c4ddf606b72c5397e45e2fc37",
+  "reviewer_fixture_actual_exit": 0,
+  "synthetic_module_note": "Adding retained host output changed the newly built synthetic module container; initial identity assertion exit1 preserved. Current synthetic module is pinned and still GPU-unqualified. No original-model module was rebuilt or changed.",
+  "actual_ROCtx_scope_verified": false,
+  "no_original_model_inference": true,
+  "initial_build_commands": [
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/prefill-scope-fixture.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-scope-protocol-r265/fixture.o"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/opt/rocm/bin/hipcc",
+        "-std=c++20",
+        "-O2",
+        "--offload-arch=gfx1151",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/prefill-scope-gpu.hip.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-scope-protocol-r265/gpu.o"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "c++",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-scope-protocol-r265/fixture.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-scope-protocol-r265/gpu.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-boundary-observer-r264/prefill-boundary.o",
+        "-L/opt/rocm/lib",
+        "-Wl,-rpath,/opt/rocm/lib",
+        "-lrocprofiler-sdk-roctx",
+        "-lamdhip64",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/scope-fixture"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/scope-fixture",
+        "--build-info"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/scope-fixture"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    },
+    {
+      "argv": [
+        "objcopy",
+        "-O",
+        "binary",
+        "--only-section=.hip_fatbin",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/scope-fixture",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/fixture.hipfatbin"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    }
+  ],
+  "final_array_build_commands": [
+    {
+      "argv": [
+        "/opt/rocm/bin/hipcc",
+        "-std=c++20",
+        "-O2",
+        "--offload-arch=gfx1151",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/prefill-scope-gpu.hip.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-scope-protocol-r265/gpu-arrays.o"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "c++",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-scope-protocol-r265/fixture.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-scope-protocol-r265/gpu-arrays.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/prefill-boundary-observer-r264/prefill-boundary.o",
+        "-L/opt/rocm/lib",
+        "-Wl,-rpath,/opt/rocm/lib",
+        "-lrocprofiler-sdk-roctx",
+        "-lamdhip64",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/scope-fixture"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/scope-fixture",
+        "--build-info"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r265-prefill-scope-protocol/scope-fixture"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    }
+  ]
+}

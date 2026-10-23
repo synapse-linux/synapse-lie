@@ -1,5 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — synthetic prepared-scope GPU oracle built
+
+R265 prepares the missing actual ROCtx scope check before model attribution.
+A C17 owner and tiny HIP numerical fixture run four synthetic frontiers,
+including an unselected 4K frontier and a deliberately outside kernel after
+each prefill. All eight 257-element integer arrays are retained for independent
+replay. The observer must record only three selected kernels, three explicit
+markers and six corresponding copy events. The independent checker passes a
+valid asymmetric CPU fixture and 36 missing/extra/wrong-output/scope/correlation
+negative controls. Build-info is GPU-masked; no inference or performance claim.
+An initial synthetic-module byte-identity assertion failed after adding host
+array output; actual exit1 is retained, final module bytes are pinned, and no
+original-model module changed. Actual GPU qualification remains pending.
+[Source, binary, commands and checker record](development/validation/qwen-prefill-scope-protocol-build-2026-10-23.json).
+
 ## 2026-10-23 — 256K gap ledger closed; exact dependency observation prepared
 
 R263 reuses the saved R261 traces at all 128 frontiers per arm, with all 41
