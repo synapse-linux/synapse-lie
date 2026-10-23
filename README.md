@@ -38,6 +38,12 @@ PP improves at49depths and loses at15. At128K1342.783becomes1349.352t/s;
 at2K1657.593falls to1123.776t/s,with both candidate samples slower. Preserve
 the positive contexts,but defer normal admission until this initial penalty
 is attributed and corrected; neither module loading nor readiness is proven.
+The [private context selector](docs/development/validation/qwen-iq2-context-policy-build-2026-10-23.json)
+now builds in the shared C17 bench/server path. It tests the total physical
+frontier, including a restored prefix, rather than the chunk size alone.
+CPU/sanitizer checks and unchanged numerical modules pass; the diagnostic
+64K–128K interval still needs actual launch, boundary and throughput qualification.
+It is not an admitted winning interval and changes no normal default.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

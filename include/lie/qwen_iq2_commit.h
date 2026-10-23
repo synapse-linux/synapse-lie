@@ -13,6 +13,14 @@ typedef struct {
     bool enabled, qualified_target, ordinary_prefill;
 } lie_qwen_iq2_commit_request;
 bool lie_qwen_iq2_commit_select(const lie_qwen_iq2_commit_request *);
+/* Inclusive physical frontier after this chunk, including restored prefix.
+ * Eligibility only: this structure never establishes measured admission. */
+typedef struct {
+    uint32_t minimum_tokens, maximum_tokens;
+} lie_qwen_iq2_commit_context_scope;
+bool lie_qwen_iq2_commit_context_allowed(
+    const lie_qwen_iq2_commit_context_scope *, uint32_t prefix_tokens,
+    uint32_t chunk_tokens, uint32_t context_capacity);
 /* Borrowed original buffers and stream. No allocation/wait/transfer of lifetime.
  * Refusal submits no work and leaves the plan unchanged. Once accepted, an
  * execution failure must never retry a different producer. */

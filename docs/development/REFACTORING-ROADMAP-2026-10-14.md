@@ -6,6 +6,19 @@
 This records commit status; existing phase IDs and qualification decisions below
 are unchanged.
 
+R258 context-selection follow-up, within the existing IQ2 optimization work:
+
+- [x] Shared C17 physical-frontier eligibility, restored-prefix/capacity and
+  overflow checks; normal CPU and ASan/UBSan/LSan qualification.
+- [x] Actual shared bench/server caller and private model build; identical HIP
+  module,1237unchanged native device occurrences and exact qualified new entry.
+- [ ] Actual GPU selection below/at/above the private interval boundaries.
+- [ ] First-use behavior at64K and independently matched PP2048/TG128 through
+  128K, with all slow samples and ordinary-AR guards retained.
+- [ ] Admit a stable winning phase/context interval, if qualification supports
+  it. The private64K..128K diagnostic range is not an admitted default.
+  [Build record](validation/qwen-iq2-context-policy-build-2026-10-23.json).
+
 - [x] October21 cache-method comparison: verify official Gufo/HipFire methods
   against retained R113 physical/new/reused token counts. Serving RAM cache0
   does not remove the advancing walk's temporary prefix checkpoint. Gufo depth

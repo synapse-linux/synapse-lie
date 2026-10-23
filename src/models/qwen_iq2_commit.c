@@ -10,6 +10,15 @@ bool lie_qwen_iq2_commit_select(const lie_qwen_iq2_commit_request *r) {
            r->tokens == 2048 && r->experts == 512 && r->used == 10 &&
            shape(&r->routed, &p);
 }
+bool lie_qwen_iq2_commit_context_allowed(
+    const lie_qwen_iq2_commit_context_scope *s, uint32_t prefix,
+    uint32_t rows, uint32_t capacity) {
+    if (!s || !s->minimum_tokens || s->minimum_tokens > s->maximum_tokens ||
+        !rows || !capacity || prefix > capacity || rows > capacity - prefix)
+        return false;
+    const uint32_t frontier = prefix + rows;
+    return frontier >= s->minimum_tokens && frontier <= s->maximum_tokens;
+}
 bool lie_qwen_iq2_commit_plan(const lie_qwen_routed_request *r,
                              const lie_qwen_routed_bindings *b, lie_qwen_routed_plan *out) {
     lie_qwen_routed_plan p;

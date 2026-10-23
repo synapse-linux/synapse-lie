@@ -30,6 +30,30 @@ int main(void) {
     memset(&before,0xa7,sizeof(before));p=before;
     assert(!lie_qwen_iq2_commit_plan(&r.routed,NULL,&p));
     assert(memcmp(&before,&p,sizeof(p))==0);
+    const lie_qwen_iq2_commit_context_scope long_scope={65536,131072};
+    assert(!lie_qwen_iq2_commit_context_allowed(&long_scope,0,2048,262273));
+    assert(!lie_qwen_iq2_commit_context_allowed(&long_scope,63487,2048,262273));
+    assert(lie_qwen_iq2_commit_context_allowed(&long_scope,63488,2048,262273));
+    assert(lie_qwen_iq2_commit_context_allowed(&long_scope,63489,2048,262273));
+    assert(lie_qwen_iq2_commit_context_allowed(&long_scope,129023,2048,262273));
+    assert(lie_qwen_iq2_commit_context_allowed(&long_scope,129024,2048,262273));
+    assert(!lie_qwen_iq2_commit_context_allowed(&long_scope,129025,2048,262273));
+    assert(!lie_qwen_iq2_commit_context_allowed(NULL,63488,2048,262273));
+    assert(!lie_qwen_iq2_commit_context_allowed(&long_scope,63488,0,262273));
+    assert(!lie_qwen_iq2_commit_context_allowed(&long_scope,63488,2048,0));
+    assert(!lie_qwen_iq2_commit_context_allowed(&long_scope,63488,2048,65535));
+    assert(lie_qwen_iq2_commit_context_allowed(&long_scope,63488,2048,65536));
+    assert(!lie_qwen_iq2_commit_context_allowed(&long_scope,UINT32_MAX,2048,262273));
+    assert(!lie_qwen_iq2_commit_context_allowed(&long_scope,UINT32_MAX,1,UINT32_MAX));
+    assert(!lie_qwen_iq2_commit_context_allowed(&long_scope,UINT32_MAX-1024,2048,UINT32_MAX));
+    const lie_qwen_iq2_commit_context_scope empty={0,131072},reversed={131072,65536};
+    assert(!lie_qwen_iq2_commit_context_allowed(&empty,63488,2048,262273));
+    assert(!lie_qwen_iq2_commit_context_allowed(&reversed,63488,2048,262273));
+    /* The same chunk size produces a different decision with a restored prefix. */
+    const uint32_t prefixes[]={0,2048,61440,63488,65536,126976,129024,131072};
+    const bool selected[]={false,false,false,true,true,true,true,false};
+    for(unsigned i=0;i<sizeof(prefixes)/sizeof(prefixes[0]);++i)
+        assert(lie_qwen_iq2_commit_context_allowed(&long_scope,prefixes[i],2048,262273)==selected[i]);
     puts("IQ2 commit shared model scope/refusal passed; no GPU work");
     return 0;
 }

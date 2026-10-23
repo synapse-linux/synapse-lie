@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Shared ordinary C1PP2048 original IQ2 BN128 component-to-model qualifier. Keep BN64/decode/MTP/batch/predictor/vision/steering native. Numerical body R251exact and faster; model admission pending.",
+  "purpose": "Shared ordinary C1PP2048 original IQ2 BN128 component-to-model qualifier. Keep BN64/decode/MTP/batch/predictor/vision/steering native. Numerical body R251exact and faster; model admission pending. Context qualifier is compile-time private, uses the actual restored physical frontier, and leaves the old diagnostic scope unchanged when off.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -11,7 +11,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "bool MatrixRows(std::uint32_t rows) {",
-      "new": "bool Iq2DirectCommitEnabled() {\n#if defined(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC\n  static const bool enabled=[] {\n    const char* value=std::getenv(\"LIE_DIAG_IQ2_DIRECT_COMMIT\");\n    return value && std::strcmp(value,\"1\")==0;\n  }();\n  return enabled;\n#else\n  return false;\n#endif\n}\nbool MatrixRows(std::uint32_t rows) {"
+      "new": "bool Iq2DirectCommitEnabled() {\n#if defined(LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC) && LIE_QWEN_IQ2_COMMIT_DIAGNOSTIC\n  static const bool enabled=[] {\n    const char* value=std::getenv(\"LIE_DIAG_IQ2_DIRECT_COMMIT\");\n    return value && std::strcmp(value,\"1\")==0;\n  }();\n  return enabled;\n#else\n  return false;\n#endif\n}\nbool Iq2DirectCommitContextAllowed(std::uint32_t prefix, std::uint32_t rows,\n                                   std::uint32_t capacity) {\n#if defined(LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC) && LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC\n  // Private independent interval qualification, not an admitted default.\n  constexpr lie_qwen_iq2_commit_context_scope scope{65536,131072};\n  return lie_qwen_iq2_commit_context_allowed(&scope,prefix,rows,capacity);\n#else\n  (void)prefix; (void)rows; (void)capacity;\n  return true;\n#endif\n}\nbool MatrixRows(std::uint32_t rows) {"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -41,7 +41,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "    } else if (!Moe(l, s_.mixed, s_.block_out, n, error_msg)) {",
-      "new": "    } else if (!Moe(l, s_.mixed, s_.block_out, n, error_msg, false,\n                   prefill_phase && !session.mtp_enabled_ && !speculative &&\n                   !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n                   session.VisionLayout().PrefixLength()==0)) {"
+      "new": "    } else if (!Moe(l, s_.mixed, s_.block_out, n, error_msg, false,\n                   prefill_phase && !session.mtp_enabled_ && !speculative &&\n                   !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n                   session.VisionLayout().PrefixLength()==0 &&\n                   Iq2DirectCommitContextAllowed(start_pos,n,session.max_context_))) {"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

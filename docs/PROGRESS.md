@@ -1,5 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — shared physical-context eligibility prepared
+
+R258 adds an additive C17 context predicate to the existing IQ2 selection
+contract. The shared executor supplies the restored physical prefix, current
+chunk and session capacity. Checked addition and inclusive boundaries prevent
+chunk-only selection, overflow and out-of-capacity activation. Decode/MTP,
+batch, vision and other existing exclusions retain their native path.
+
+Normal CPU tests, the actual composed executor recipe and ASan/UBSan/LSan pass.
+Both frontends build with identical HIP fatbins; all1237native device-function
+occurrences and the previously qualified new entry remain unchanged. No
+numerical object was rebuilt. The private64K..128K interval is a diagnostic
+hypothesis, not a performance admission. NormalR223 stays selected. Actual
+boundary launches, first activation at64K and an independent matched full128K
+comparison remain open; the R253 initial delay is not declared fixed.
+[Build and remaining gates](development/validation/qwen-iq2-context-policy-build-2026-10-23.json).
+
 ## 2026-10-23 — first-use diagnostic closes without reproducing the large delay
 
 R257 completes6original2K/TG1 jobs,frozen review,68hashes,identical independent
