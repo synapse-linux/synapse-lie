@@ -50,6 +50,10 @@ reverse. Preserve the selector and component without promoting that confounded
 model interval. Local launcher143and collector1remain explicitly recorded;
 read-only recovery verified the saved data without a model rerun. NormalR223
 is unchanged.
+The [256K extension](docs/development/validation/qwen-iq2-context256-policy-build-2026-10-23.json)
+is CPU/static qualified in the same shared selector, with an inclusive private
+64K–256K interval and unchanged numerical modules. Actual 256K launch, output
+and PP2048/TG128 qualification is pending; this is not a normal-default change.
 The [separate narrow-tile qualifier](docs/development/validation/qwen-iq2-narrow-commit-build-2026-10-23.json)
 passes CPU/static and sanitizer checks only. Its GPU correctness and timing
 remain unqualified; the selected normal build is unchanged.

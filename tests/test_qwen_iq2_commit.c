@@ -54,6 +54,16 @@ int main(void) {
     const bool selected[]={false,false,false,true,true,true,true,false};
     for(unsigned i=0;i<sizeof(prefixes)/sizeof(prefixes[0]);++i)
         assert(lie_qwen_iq2_commit_context_allowed(&long_scope,prefixes[i],2048,262273)==selected[i]);
+    /* Private 256K extension: the old 128K qualification remains distinct. */
+    const lie_qwen_iq2_commit_context_scope extended={65536,262144};
+    assert(lie_qwen_iq2_commit_context_allowed(&extended,131072,2048,262273));
+    assert(lie_qwen_iq2_commit_context_allowed(&extended,260095,2048,262273));
+    assert(lie_qwen_iq2_commit_context_allowed(&extended,260096,2048,262273));
+    assert(!lie_qwen_iq2_commit_context_allowed(&extended,260097,2048,262273));
+    assert(lie_qwen_iq2_commit_context_allowed(&extended,260096,2048,262144));
+    assert(!lie_qwen_iq2_commit_context_allowed(&extended,260096,2048,262143));
+    assert(!lie_qwen_iq2_commit_context_allowed(&extended,0,2048,262273));
+    assert(lie_qwen_iq2_commit_context_allowed(&extended,63488,2048,262273));
     puts("IQ2 commit shared model scope/refusal passed; no GPU work");
     return 0;
 }

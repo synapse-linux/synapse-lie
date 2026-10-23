@@ -23,6 +23,7 @@ foreach(fragment "#include \"lie/qwen_iq2_commit.h\""
     "Iq2DirectCommitContextAllowed(start_pos,n,session.max_context_)"
     "lie_qwen_iq2_commit_context_allowed(&scope,prefix,rows,capacity)"
     "LIE_QWEN_IQ2_COMMIT_CONTEXT_DIAGNOSTIC"
+    "scope{65536,262144}"
     "std::getenv(\"LIE_DIAG_IQ2_DIRECT_COMMIT\")"
     "return MoeExperts(l, x, out, n_tokens, error_msg, false, false,"
     "return RoutedGatedIQ2Gemm(l.ffn_gate_exps.data, l.ffn_up_exps.data")

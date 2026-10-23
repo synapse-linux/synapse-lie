@@ -1,5 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — requested 256K interval extension prepared
+
+R260 extends only the private shared IQ2 eligibility ceiling from128K to256K;
+the lower64K boundary and existing phase/shape exclusions stay intact. The
+physical frontier includes the restored prefix. Exact upper-bound, capacity
+and overflow tests, actual composition, ASan/UBSan/LSan and shared model builds
+pass. All1237native device-function occurrences and the qualified new entry
+remain unchanged; no numerical objects were rebuilt. NormalR223 is unchanged.
+
+R261 preparation covers128frontiers2K..256K: two separate TG1diagnostic walks,
+two declared full256Kprocess warmups and four unprofiled PP2048/TG128 ABBA walks.
+The independent checker rejects25bad protocols, compares all128output vectors
+against retained native control, and checks actual per-frontier launch geometry
+before process warmups. These are CPU/static checks, not new GPU evidence.
+Actual selection, resources, timings and external closure remain pending.
+MTP optimization stays paused; earlier R259 timing confounds remain open.
+[Build record and exact remaining gates](development/validation/qwen-iq2-context256-policy-build-2026-10-23.json).
+
 ## 2026-10-23 — actual context selection qualified; model timing remains confounded
 
 R259 completes514original-model jobs:130separate TG1diagnostic points,
