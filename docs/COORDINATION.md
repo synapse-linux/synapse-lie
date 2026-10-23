@@ -11088,3 +11088,30 @@ leases=[],owner-waived-five-fds;no held/released/reacquired lock claim. The
 separate read-only process-I/O observer also exits0. No following GPU plan is
 frozen or admitted.
 [Recovered attribution and exact original receipts](development/validation/qwen-prefill-boundary-model256k-attribution-2026-10-23.json).
+
+## October23 — R269 phase-aware cache admission,full256K comparison frozen
+
+Label`lie-q2-row-phase-admission-model256k-20261023-r269`,plan SHA256
+`5766bcd2bb27363348d3b96600e8ca9149a51e63e1013c110584f44fab16ada8`.
+Two full original-Qwen Q2C1AR process warmups followed by four ABBA walks,
+same source-matched executableOFF/ON,physical2K..256K in2048steps,PP2048/
+chunk2048/TG128/ctx262273/YARN2,RAM0/liveOFF/SSD0,exact carried-prefix snapshots,
+ignoreEOS,noMTP. C17cache admission is the sole delta;all GPU modules unchanged.
+No profiler/hot observer/extra synchronization;code images are inspected after
+main and both expected roles explicitly alias the same native image.
+
+Fresh read-only .157checks find R267release9ea5f9fc,strong6f15368a,registry
+SHA11afa384a17e1393384e7f0b3f5259feef9f44168b9ee339679e7d8e250d79ba,
+emptyKFD,unchanged boot/modelstat and installed tools. Original R267failed
+frozen review remains1;its priority-only CPUrecovery,56hashes and external
+owned retirement are explicitly pinned,not rewritten as passed receipts.
+
+Before stage the actual fresh registry/KFD/boot/model/memory/CPU100Cbarrier
+repeats. Standing original-five-FD/GLMoffwaivers:leases=[],owner-waived-five-fds;
+no held/released/reacquired lock claim. Each command<=2400s,whole<=15000s,
+finalCPUreview<=600s. First failed command or per-case review stops. Exact
+hash/review,owned-group strong retirement,release andtwoexternal scans follow.
+No remote build/install/tuning/modelhash/conversion/mutation/globalcacheflush,
+service/port/Harborchange/foreigncleanup or futuregrant. This freeze isnot
+GPUadmission,and no preceding peerACK or reservation is claimed.
+[Frozen scope and actual CPU refusal/fixture evidence](development/validation/qwen-row-phase-admission-model256k-plan-2026-10-23.json).

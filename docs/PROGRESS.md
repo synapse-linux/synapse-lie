@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — phase-aware admission256K model comparison frozen
+
+R269freezes two full process warmups then four original-Qwen Q2C1AR ABBA
+walks through256K,PP2048/chunk2048/TG128,exact physical/output vectors,
+RAM0/liveOFF/SSD0/YARN2/carried-prefix snapshots. Same private executable
+OFF/ON isolates the C17cache admission;normalR223is still the historical
+reference. No hot observers or profiler are linked; loaded native image roles
+explicitly alias the same unchanged bytes and are inspected after main.
+
+91reviewer corrupt-data controls pass,including all128native output vectors,
+plus31actual frozen scope/stage controls,four failed-status refusals and
+three actual case-wrapper CPU failure paths. Source/argument fixtures reuse
+the saved actual128-point native walk/images but explicitly synthetic new
+policy close counters;no runtime hits or speed is inferred. An initial
+CPUreviewer1wrongly required a terminal snapshot. The unchanged walker omits
+that unused capture at256K,while restoring its prior prefix. This is corrected
+before freeze/GPU;both terminal/nonterminal guards pass and the failure remains.
+
+The twelve ownership/KFD/thermal/process/retirement functions and foreground
+driver are unchanged from qualified R267. Each case<=2400s,whole<=15000s,
+finalCPUreview<=600s,CPU100C;first failed command or per-case review stops.
+Fresh read-only predecessor remains R267strong6f15368a/release9ea5f9fc;
+its original failed frozen review stays failed,with explicit CPU recovery,
+56rawhashes and external owned retirement verified. No fake receipt is created.
+
+Plan SHA256`5766bcd2bb27363348d3b96600e8ca9149a51e63e1013c110584f44fab16ada8`.
+This is not GPUadmission. Standing original-FD/GLM-off waivers,leases=[],
+fresh live gates and no futuregrant apply. NormalR223/MTPpaused/overalltargets
+remain unchanged. [Exact frozen sources,commands,bounds and refusal evidence](development/validation/qwen-row-phase-admission-model256k-plan-2026-10-23.json).
+
 ## 2026-10-23 — phase-aware encoded-row cache admission implemented privately
 
 R268 implements one new R02axis at native16Kcache slots/5MiBpayload,not another

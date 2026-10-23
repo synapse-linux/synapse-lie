@@ -98,7 +98,8 @@ Keep every slow point,first-cold cost and both signs of PP/AR change.
 The private OFF client is an experimental control,not a replacement historical
 reference. Normal-product promotion still needs comparison against retained
 R223and the shared automatic model-owner policy. No phase/context is admitted
-from this address simulation. No new GPU plan is frozen or admitted yet.
+from this address simulation. R269now freezes that comparison after its CPU
+guards;GPUadmission and actual timing remain pending.
 All16families and the PP/ordinary-AR targets remain open;MTP stays paused.
 
 [Portable census,full checks,actual callsites,build inputs and qualified C17source](../../../../../development/validation/qwen-row-phase-admission-cpu-2026-10-23.json).
@@ -114,3 +115,10 @@ Four CPU forwarding/refusal checks and masked build-info pass. The first local
 link failure1(missing library search path) remains; the corrected link passes
 without any remote stage. Actual loaded-model images still require the future
 window. [Exact build and retained failure](../../../../../development/validation/qwen-row-phase-admission-model-build-2026-10-23.json).
+
+[R269frozen plan and complete CPU gates](../../../../../development/validation/qwen-row-phase-admission-model256k-plan-2026-10-23.json):
+SHA256`5766bcd2bb27363348d3b96600e8ca9149a51e63e1013c110584f44fab16ada8`.
+All128output vectors are guarded,including terminal snapshot omission and
+nonterminal captures. Both model modes,actual frozen stage permissions/hashes,
+failed exits and wrapper refusal paths pass on CPU. This remains a frozen scope,
+not a model performance result,normal promotion or future grant.
