@@ -12,14 +12,17 @@ changes the staged input to the exact original first131072 IDs. All main/guard
 physical prefixes and all executable stage inputs are unchanged. Actual saved
 binary parser checks now cover this input/capacity combination with GPUs masked
 and no model; the CPU reviewer and staging checks also pass. R282 was admitted
-at2026-10-23T22:38:40.180792+00:00, supervisor43905/start19628813. Both masked
-preflights exit0; the original-model control warmup completed through128K in
-488.898s with model/case-review exit0. The candidate warmup is running. Final
-selection/performance review and closure are pending.
+at2026-10-23T22:38:40.180792+00:00, supervisor43905/start19628813. It has now
+completed all eight model processes and392frontiers, frozen review, unchanged
+local replay,133hashes and external closure. Eligible10K..128K PP gains0.293%
+with opposing pairs;128Kregresses0.380%in both pairs. Selection is verified,
+but the policy does not restore historical throughput and stays private.
+[Complete results, all samples and long-context dispatch audit](ROW-CAPACITY-ENVELOPE-MODEL128K.md).
 
 R279 implements the next existing R02.scope4 candidate in the shared C17 model
 owner. Source, CPU contracts and actual bench/server link selection are
-qualified. Original-model selection, speed and normal admission remain open.
+qualified. R282 now verifies original-model selection and measures speed;
+normal performance admission remains open.
 The R279 CPU block accessed no GPU/model payload; normal R223 stays selected.
 
 ## Selection and resource boundary
@@ -95,14 +98,15 @@ All retain numerical module
 
 Remaining inside existing R02.scope4:
 
--Verify automatic original-model selection with the candidate override absent,
+- [x] R282 verifies automatic original-model selection with no override,
   actual cold policy counts,physical/native output vectors and loaded images.
--Qualify the changed capacity/resource regime prospectively with canonical
-  corpus-walk-core C1AR,PP2048/chunk2048/TG128through128K,all64frontiers,
-  declared process warmups and ordinaryAR/preparation/memory costs.
--Compare against the retained normal product,including first-cold and
-  unsupported/out-of-envelope behavior,before enabling a normal default.
--Continue the large-capacity read-service investigation and full256K/
+- [x] R282 measures the changed capacity regime with canonical C1AR,
+  PP2048/chunk2048/TG128through128K,all64frontiers, process warmups and
+  ordinaryAR/preparation costs; historical-capacity guards also complete.
+- [ ] Resolve the retained timing regressions and first-cold/unsupported-path
+  variability before any normal default. The completed comparison does not
+  establish a stable non-regressing gain.
+- [ ] Continue the large-capacity read-service investigation and full256K/
   broader16-family optimization objective. A capacity fallback is not a fix
   for initial cold service or proof of a physical-bandwidth ceiling.
 

@@ -1712,12 +1712,20 @@ external retirement pass; the failed input and exact exits remain preserved.
 R282, method commit7a3dc92e5 and plan69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4,
 uses the exact original first131072 IDs. Every measured prefix and executable
 stage input remains unchanged. Both actual binaries pass the corrected-input
-parser checks; 43 reviewer and 57 scope controls pass. R282 is actually admitted at
-2026-10-23T22:38:40.180792+00:00, supervisor43905/start19628813. Both 128K warmups
-and their case reviews exit0; the four measured ABBA walks are in progress.
-R02.scope4 stays unchecked pending the collected comparison, final review and
-external closure. No normal promotion, completed whole-256K remedy or achieved
-2300 PP / 37 AR target is inferred from admission or warmup success. MTP is paused.
+parser checks; 43 reviewer and 57 scope controls pass. R282 was admitted at
+2026-10-23T22:38:40.180792+00:00, supervisor43905/start19628813, and is now
+strongly closed/released. All eight processes,392frontiers,133hashes, frozen
+review, unchanged CPU replay and external verification pass. Automatic model
+selection and unsupported historical-capacity guards are verified. The eligible
+10K..128K PP gain0.293%has opposing pairs;128K loses0.380%in both pairs. Retain
+all positive cells and every regression; the candidate stays private.
+R02.scope4 remains unchecked for normal non-regressing admission and first-cold
+service. The saved full128Ktrace audit finds no dense/HC/routed switch to generic
+kernels after8K; attention stays residual WMMA. Historical R253 normal1342.783PP
+at128K and the inactive-policy8Kguard variability require a causal fast/slow
+execution comparison. No compression-only cause, whole256Kremedy or achieved
+2300PP/37ARtarget is inferred. MTP remains paused.
+[All392samples, results and exact remaining limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE-MODEL128K.md).
 [Input correction and preserved prior failure](validation/qwen-context-envelope-input-correction-2026-10-24.json).
 
 [Saved-data audit and qualified observation method](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md).

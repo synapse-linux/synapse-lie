@@ -1,12 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-[Current capacity-scoped row-admission comparison](ROW-CAPACITY-ENVELOPE.md):
-R282 is admitted under plan69fb6b87 after the preserved R280 input-validation
-failure. Both full 128K process warmups and case reviews pass; the four measured
-ABBA walks and historical-capacity 8K guards are pending final review/closure.
-PP2048/TG128/C1 AR, identical numerical modules and original physical prefixes.
-The historical automatic-approval block is resolved. R02.scope4 remains open;
-no final speed or normal-promotion result is claimed while this run is active.
+[Completed capacity-scoped row comparison](ROW-CAPACITY-ENVELOPE-MODEL128K.md):
+R282 closes all392frontiers/133hashes, frozen review, exact CPU replay and
+external verification. Eligible10K..128K PP gains0.293%with opposing pairs;
+128K regresses0.380%in both pairs. No normal promotion. Every sample remains,
+including the large timing difference in inactive-policy8Kguards. A saved
+full128Kdispatch audit finds no blanket fallback after8K. Historical R253
+normal1342.783PPat128K remains evidence against accepting800t/s as a limit.
+The approval block is resolved; R02.scope4 and causal read-service work stay open.
 
 [Phase-aware encoded-row admission](ROW-PHASE-ADMISSION.md): a private C17
 same-capacity retention candidate with32normal/32sanitizer checks,actual

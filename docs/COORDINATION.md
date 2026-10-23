@@ -29,15 +29,19 @@ it is not a prohibition on preparing or admitting a later window. Likewise,
 or reservation for another run. It does not revoke the owner's standing test
 authorization. Actual admission always requires the fresh checks above.
 
-The current admitted window is R282, frozen plan SHA256
+The latest completed window is R282, frozen plan SHA256
 `69fb6b87eacf85f01c4494067257517bb19d35d6d09da4f38f35abab2e54e6c4`.
 R280 passed ordinary execution review after this clarification, then failed
 input validation and closed. R282 passed its fresh live admission at
 `2026-10-23T22:38:40.180792+00:00`, supervisor43905/start19628813, after ordinary
-execution review. Both masked preflights exit0; the original-model control
-warmup completed all64 frontiers through128K in488.898s, model/case-review exit0.
-The candidate warmup is running. No final result or release is claimed while the keeper is
-active. Follow this existing run; do not restart it on an observation timeout.
+execution review. All eight model processes, independent review and exact local
+replay exit0; 392 frontiers and 133 artifact hashes verify. Strong SHA256
+`a0298118973b58c79cba8d4e8d8cb869d8af8b782acdaf0eac78910cc3c0f40c`;
+release `c03aea8dcdbcf662527215dda54a3b9b7ab28a822c1211293ccdb7a99747ba78`
+at `2026-10-23T23:27:38.924811+00:00`. External verification passes two empty
+owned PID/group/KFD scans and exact boot/model/registry checks. No owned GPU
+job, waiter or reservation remains. A later window uses the standing user
+authorization and fresh gates above; this receipt is not a future admission.
 
 ## October 24 — R282 input correction frozen; no admission yet
 

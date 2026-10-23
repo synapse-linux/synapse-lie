@@ -1,5 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-24 — R282 closed; no normal promotion, long-context dispatch audited
+
+All eight original-model processes, frozen review and unchanged CPU replay
+exit0. The 392 frontiers and 133 collected hashes verify; two external scans,
+model metadata and registry closure pass. The approval correction is effective
+and the run is released. No owned GPU job remains.
+
+Eligible 10K..128K PP is 927.151 versus 929.871 t/s (+0.293%), with opposing
+adjacent pairs. At128K normal826.548 versus candidate823.408 regresses0.380%
+in both pairs. All positive cells and negative samples remain published; the
+capacity policy stays private and R02.scope4 remains open. The inactive 8K
+guard policy also has a large timing difference, so it is not credited as a
+retention gain. Normal R223 remains selected; MTP remains paused.
+
+The owner's historical objection is supported: retained R253 normal measured
+1342.783 PP at128K. A hash-bound audit of the same numerical module's saved
+64-depth trace finds no dense/HC/routed fallback after8K; HC and routed counts
+are identical throughout. Attention remains WMMA, with an explicit late-V
+variant. HC's8192-row bound concerns batch rows, not total context. This rules
+out a blanket8K fallback in the audited trace, not missing long-context
+optimization or a current unprofiled selection issue. Compression is not
+identified as the sole cause. Next isolate the fast/slow execution difference
+instead of treating800t/s as a ceiling or repeating unchanged curves.
+
+[Complete result, all392samples and dispatch audit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CAPACITY-ENVELOPE-MODEL128K.md).
+
 ## 2026-10-24 — R282 admitted; original-model comparison running
 
 The input-corrected method is committed7a3dc92e5. Ordinary execution review
