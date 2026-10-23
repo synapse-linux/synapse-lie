@@ -1,0 +1,64 @@
+{
+  "status": "active_not_closed",
+  "plan_sha256": "7a73f7685a1160781140ebba09230879e7a7ec4691cee2d684560ded1a1f6d43",
+  "admission": {
+    "at": "2026-10-23T00:53:14.358749+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "7a73f7685a1160781140ebba09230879e7a7ec4691cee2d684560ded1a1f6d43",
+    "preflight_exits": {
+      "qwen-bench": 0,
+      "qwen-captured": 0,
+      "qwen-reference": 0
+    },
+    "supervisor_pid": 28126,
+    "supervisor_start_ticks": 11796208
+  },
+  "observed_at": "2026-10-23T00:56:21.397895+00:00",
+  "actual_supervisor_live": true,
+  "launch_proofs": [
+    {
+      "case": "profile-control-ar",
+      "proof_sha256": "e67852c0d352b4e3f150c08753033c6c66b077a26cad060101cced25540fcad2",
+      "target_calls": 48,
+      "target_ns": 137369668,
+      "prefill_kernel_ns": 1237504519,
+      "candidate_launch_verified": false,
+      "actual_loaded_images": null
+    },
+    {
+      "case": "profile-candidate-ar",
+      "proof_sha256": "d5152d350a233843e27a707c0fbb8ec869b1fe4a17c424dc17ae667d4e2b25e9",
+      "target_calls": 48,
+      "target_ns": 134296071,
+      "prefill_kernel_ns": 1237855556,
+      "candidate_launch_verified": true,
+      "actual_loaded_images": {
+        "passed": true,
+        "memory_objects_observed": 21,
+        "targets": [
+          {
+            "name": "parent",
+            "expected_prefix_bytes": 2173352,
+            "loaded_storage_bytes": 2173352
+          },
+          {
+            "name": "candidate",
+            "expected_prefix_bytes": 130184,
+            "loaded_storage_bytes": 130184
+          }
+        ]
+      }
+    }
+  ],
+  "actual_source_commit": "d62bf46deeaf54034ef1591f284db58aeb112804",
+  "default_changed": false,
+  "unprofiled_performance_comparison_complete": false,
+  "quality_assessed": false,
+  "diagnostic_delta": {
+    "target_ns": -3073597,
+    "other_kernels_ns": 3424634,
+    "total_kernel_ns": 351037,
+    "closed": true
+  },
+  "diagnostic_limit": "One profile per arm, not throughput. Complete profile/loaded-image gates already passed before the long corpus-walk. Warmup measurements are excluded from ABBA estimates; whole-window review/closure/release pending."
+}

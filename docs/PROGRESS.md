@@ -1,5 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — IQ2 actual model launch/loaded-image gate passes
+
+R253admitted00:53:14UTC,supervisor28126/start11796208. Both separate original
+2K/TG1traces exit0and immediate numerical/input/launch/loaded-image review pass.
+48nativewide IQ2calls become48exact qualifiednewcalls;otherprefill/decodecounts
+and grids remain native. Both actualloadedimages match frozenfullbytes. Target
+137.369668to134.296071ms,otherkernels+3.424634ms,total+0.351037ms close; this
+is diagnostic,not PP/TGthroughput. Full128Kprocess warmups/ABBA are active under
+same bounded keeper,100C. No default promotion,final review/release or taskquality
+claim; selectedR223unchanged,MTPpaused,no secondGPUwindow or futuregrant.
+[Actual launch record](development/validation/qwen-iq2-direct-commit-model-launch-2026-10-23.json).
+
+
 ## 2026-10-23 — IQ2 component wired to shared C17 model qualifier
 
 R252 centralizes the exact numerical binding and ordinaryPP2048 selector in C17.

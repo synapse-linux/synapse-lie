@@ -1472,3 +1472,12 @@ R251 component positive: uniform5.670134to5.448245ms(-3.9133%),skew4.979402to
   PP2048/TG128 through128K plus ordinaryAR before automatic normal admission.
   R223 stays selected; R252 is opt-in internal qualification, not a speed claim.
 [Full scope/samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-DIRECT-COMMIT.md).
+
+R253 actual shared-model launch gate passes before the long comparison:
+48nativewide IQ2calls become48newcalls with identical geometry,allotherprefill
+and ordinaryARcounts unchanged. Actual HSAloaded native/candidate codeobjects
+match frozen fullbytes. Target137.369668to134.296071ms(-2.237%),other kernels
++3.424634ms,total kernel+0.351037ms closes exactly. This pair is diagnostic,
+not a throughput claim. The two fullwarmups/fourABBA128Kwalks are active;
+model performance/default admission remains unchecked.
+[Actual launch/loaded-image checkpoint](validation/qwen-iq2-direct-commit-model-launch-2026-10-23.json).
