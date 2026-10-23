@@ -35,8 +35,6 @@
 #include <unistd.h>
 #include <uv.h>
 
-#define TIMEOUT_NS UINT64_C(5000000000)
-
 lie_http_telemetry_view lie_http_server_telemetry_view(server *s) {
   return (lie_http_telemetry_view){.metrics=s->metrics, .telemetry=&s->telemetry,
                                    .worker=s->worker, .model_id=s->model_id,
@@ -47,11 +45,7 @@ static void tick(uv_timer_t *timer) {
   server *s = timer->data;
   uint64_t now_ns = lie_monotonic_ns();
   lie_http_telemetry_tick(s, now_ns);
-  for (connection *c = s->connections; c; c = c->next)
-    if (now_ns - c->started >= ((c->request.job || c->request.await_cancel || c->request.replay)
-                                    ? s->inference_timeout_ns
-                                    : TIMEOUT_NS))
-      lie_http_close_connection(c);
+  lie_http_transport_expire(s, now_ns);
   for (connection *c = s->connections; c; c = c->next)
     if (c->request.replay)
       lie_http_pump_replay(c);

@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R278 shared HTTP receive deadline corrected independently
+
+The first-party MIT C17fix37dc8c5018cff9c30150072fab762244889d23da is integrated
+as source/test hunks in this branch only, preserving the accepted automatic
+KV-RAM parser. An independently built unpatched CPUserver reproduces the
+five-second closure of progressing uploads (actual regression exit1). The
+corrected transport honors configured total receipt and processing budgets
+separately, returns408for expired incomplete requests, emits phase/time/byte
+diagnostics without content, and preserves asynchronous event-loan closure.
+All35actual HTTP/server units rebuild; seven focused tests pass normally and
+with ASan/UBSan/LSan, detect_leaks1 and no suppressions. Tests use private
+ephemeral loopback ports and own CPUfixture children, no model inference.
+
+Preparation failures remain: baseline preimage assertion1for the accepted
+local KVparser difference, wrong CORE_ONLY build2, initial CTest8for a missing
+monitor executable, and a post-test gate1assuming36units. The latter preserves
+all seven passing normal tests; the corrected gate checks all35actual CMake
+objects and proceeds to sanitizer checks without repeating normal tests.
+Local CPUguard98C,nice10,<=2compilerjobs; observed peak95.5C. No Harbor/Terminal
+Bench patch, deployment, dependency installation, GPU/numerical code change,
+throughput claim or normal-model binary replacement. This closes only the
+shared HTTP correction, not any kernel-family or target requirement.
+[Deadline/lifetime contract](reference/ABI.md#http-receipt-and-execution-deadlines--october-23-2026),
+[own source, actual exits, tests and preserved failures](development/validation/http-deadlines-core-integration-2026-10-23.json).
+
+R277 remains the only active .157window, frozen415ec89f665f0562ec82736b0780fd89a834b9202624dbc93c0bbc59d8d6b7d7,
+admitted20:27:45UTCsupervisor42563/start18841702. Its complete control256Kwalk,
+model and per-case review exit0; candidate is still running. The HTTPsource
+integration does not rebuild/mutate its staged binaries or numerical module.
+
 ## 2026-10-23 — R277 two-walk readiness method qualified and frozen
 
 R02.scope4 now has a frozen two-process original-model diagnostic through256K,

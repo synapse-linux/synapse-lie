@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Real libuv writes and core event loans, synthetic executor only. */
 #include "../src/http/server_internal.h"
+#include "../src/http/connection_transport.h"
 #include "../src/http/http_transport.h"
 #include "../src/http/request_lifecycle.h"
 #include "../src/http/stored_lifecycle.h"
@@ -127,6 +128,15 @@ static void write_case(lie_worker *worker, unsigned mode) {
       char *second=strdup("HTTP/1.1 200 OK\r\n\r\n");assert(second);
       lie_http_queue_write(c,second,strlen(second),WRITE_FINAL);
       assert(write_calls==1); /* The original pending write retains its loan. */
+    } else if (mode==4) {
+      s.inference_timeout_ns=1000;
+      c->started=1;c->last_read_ns=1000;c->input_completed_ns=1000;
+      c->input_done=true;c->responded=true;
+      lie_http_transport_expire(&s,1999);
+      assert(!c->closing && !c->timeout_reported);
+      lie_http_transport_expire(&s,2000);
+      assert(c->closing && c->timeout_reported);
+      lie_http_transport_expire(&s,2001); /* Close remains idempotent. */
     }
     assert(c->writing && lie_http_event_has_loan(c));
   }
@@ -177,7 +187,7 @@ int main(void) {
                               .chunk=2,.max_active=1};
   lie_worker *worker=lie_worker_create(&options);assert(worker);
   wait_state(worker,LIE_READY);
-  for (unsigned mode=0;mode<4;++mode)write_case(worker,mode);
+  for (unsigned mode=0;mode<5;++mode)write_case(worker,mode);
   lie_worker_stop(worker);wait_state(worker,LIE_STOPPED);lie_worker_destroy(worker);
   replay_options();
   puts("HTTP pending write / replay ownership: PASS; synthetic CPU only");

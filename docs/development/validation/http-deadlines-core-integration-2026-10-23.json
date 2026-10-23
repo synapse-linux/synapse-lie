@@ -1,0 +1,494 @@
+{
+  "schema": "synapse-lie.shared-http-deadlines-qualified.v1",
+  "source_parent_commit": "1310ec8c44bea2753e1116300e96dfa6a1030313",
+  "reference_commit": "37dc8c5018cff9c30150072fab762244889d23da",
+  "scope": "Independent shared C17 HTTP correction; CPU fixtures only; no numerical/model/service/Harbor change.",
+  "numerical_binary_R223_unchanged": true,
+  "R277_frozen_GPU_binary_unchanged": true,
+  "normal_model_binary_not_rebuilt": true,
+  "no_model_or_GPU_execution_for_this_block": true,
+  "no_deployment_merge_push_or_dependency_install": true,
+  "local_auto_KV_RAM_parser_preserved": true,
+  "source_sha256": {
+    "src/http/connection_transport.c": "ffca15cb69d1933a4da172aee0f4ac68bf0cffc61e2e5ffd4ab03863a5eace2d",
+    "src/http/connection_transport.h": "c06b98bef6b9975533b5abaca65c97b8eacadb1b0c7cb4e0612e84a3d73aeba1",
+    "src/http/response.c": "f2ce2d0ffa247e14d9351b9412fb4d8c2821c41253c39dfc720e7e0b618fbe2e",
+    "src/http/server_internal.h": "c1e60c8f45d703b7fcb8dc39b7ee43ec3c4eedf8423e2c6dccb4e890f7d5683d",
+    "src/http/server_options.c": "ab2a532363993de2eb5fcd1b628f0dd431b39cd5f60deedd7d1e705ef75dd0e3",
+    "src/server.c": "d293e3a49549615390a0543ab1107aa88793d72292c6089dad082e3c1fd73c89",
+    "CMakeLists.txt": "7c781cb733e8bb7abcbc99e441e47428e9df41ef20fcc5ef6bc2f220eb93c382",
+    "tests/test_http_timeouts.py": "38de82489c32af02579a0479b74b7cb04ef8b9b309cef23c49a1699f0cfc272d",
+    "tests/test_http_write_lifetime.c": "4e247eea3ebbe45df336970dd6fce70569b2c7828f70a8d029f39b5baa3c0853"
+  },
+  "source_comparison": "Seven source/test files exactly match the isolated reference. CMake keeps local targets and options keep accepted automatic KV-RAM parsing; only the reference deadline/help hunk is applied.",
+  "baseline": {
+    "source_commit": "1310ec8c44bea2753e1116300e96dfa6a1030313",
+    "reference_commit": "37dc8c5018cff9c30150072fab762244889d23da",
+    "transport_preimages_identical": true,
+    "GPU_used": false,
+    "local_auto_KV_RAM_parser_preserved": true,
+    "source_sha256": {
+      "src/http/connection_transport.c": "cf3f34cb445b7e847b4902155a13c1a75b5b4bf5f79ee6b9c4f78c92984416d5",
+      "src/http/connection_transport.h": "7614046ee8f5c1447bedccd36794bf404954d15409873a746aac97a080667622",
+      "src/http/response.c": "ee09c48b9de92d6441c6bbf2c5398b932106ae237cad902cb9a856c9dab8c6bb",
+      "src/http/server_internal.h": "90448f347c79263edcc77f9547563876af3c6793d822398bdb1ff96057b28bcc",
+      "src/http/server_options.c": "e0fa417b4a3842a53d442c7fe83cb15a5cfb28c56f80da2fb80e687794d5aa74",
+      "src/server.c": "34f4a5777629d70751cb3ade1934d3c1449b82a71ff58cb007d65530de63cefd",
+      "tests/test_http_write_lifetime.c": "fa58e3d013e7346105768016563471ec57c019289786e86fd593f2edd862f73e"
+    },
+    "test_sha256": "38de82489c32af02579a0479b74b7cb04ef8b9b309cef23c49a1699f0cfc272d",
+    "baseline_regression_actual_exit": 1,
+    "binary_sha256": "a91c98d9e423eccc8ec20488ba08ade69294595c2fd48652522c77d21dfb9300",
+    "baseline_failure_preserved": true,
+    "synthetic_CPU_only": true
+  },
+  "qualification": {
+    "passed": true,
+    "GPU_used": false,
+    "model_inference": false,
+    "synthetic_CPU_only": true,
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "suppressions": [],
+    "tests": [
+      "http-write-lifetime",
+      "http-protocol-routes",
+      "http-receipt-deadlines",
+      "http-monitor",
+      "http-synthetic",
+      "http-context-limits",
+      "http-responses-synthetic"
+    ],
+    "results": [
+      {
+        "mode": "normal",
+        "tests": 7,
+        "all_HTTP_units_rebuilt": 35,
+        "retained_normal_checks_not_rerun": true,
+        "binary_sha256": {
+          "test-synthetic-server": "7463bb417d03642f0851d1642e1bf478064610f7350fab26d1736b252149318e",
+          "test-http-write-lifetime": "c43c962ccaf32a7e6e6940b3fc4b38237a3205db0530daa98763b0681be7a0cf",
+          "synapse-lie-server": "939fb9c675fd9dbb4165118004e28ae6fcfd4ebd8a0c8c21a3af1b7c29fe440c"
+        }
+      },
+      {
+        "mode": "sanitizer",
+        "tests": 7,
+        "all_HTTP_units_rebuilt": 35,
+        "retained_normal_checks_not_rerun": false,
+        "binary_sha256": {
+          "test-synthetic-server": "4d7207f0aa8aed9ff33a1ca51a74bd33053aec56d7dfd0606194269e96c753d6",
+          "test-http-write-lifetime": "f6ef78775ac206b302e2b9cf6829029f03d83a7a6737370e74d777f8650239e4",
+          "synapse-lie-server": "18d5ffdccc6bdc6e50bba5a4817f7f257afd6cac86aa50f9caf9561b6ef228b1"
+        }
+      }
+    ],
+    "source_commit_reference": "37dc8c5018cff9c30150072fab762244889d23da",
+    "remote_or_service_changes": false,
+    "normal_model_binary_changed": false
+  },
+  "policy": {
+    "option": "--request-timeout-ms",
+    "default_ms": 600000,
+    "receipt_origin": "TCP acceptance",
+    "processing_origin": "parser message complete",
+    "separate_total_budgets": true,
+    "progress_extends_receipt_bound": false,
+    "new_idle_cutoff": false,
+    "incomplete_expiry_HTTP_status": 408,
+    "incomplete_expiry_code": "request_receive_timeout",
+    "pending_write_event_loan_preserved_until_callback": true,
+    "logs": "One structured phase/elapsed/idle/byte-count record per expiry; no request content, headers or URL."
+  },
+  "retained_failures": [
+    {
+      "exit_code": 1,
+      "phase": "first baseline preimage check",
+      "reason": "Accepted automatic KV-RAM options differ from reference parent. No build/test/server started; normalized only this reviewed difference for the check."
+    },
+    {
+      "exit_code": 2,
+      "phase": "second baseline build",
+      "reason": "LIE_CORE_ONLY=ON excludes the synthetic HTTP target; changed CPU configuration to OFF, no dependency installation."
+    },
+    {
+      "exit_code": 1,
+      "phase": "actual unpatched baseline regression",
+      "reason": "Progressing receipt closes at old five-second limit; expected negative control, original status preserved."
+    },
+    {
+      "exit_code": 8,
+      "phase": "first post-fix CTest",
+      "reason": "Six tests pass; http-monitor lacks its executable in the selected build target list. Added monitor; no production source or test changes."
+    },
+    {
+      "exit_code": 1,
+      "phase": "second post-fix qualification gate",
+      "reason": "All seven normal tests pass; the gate assumed 36 source units. Current CMake has 35. Corrected the gate to verify every actual CMake source/object, retained same passing tests and bytes without repeating normal tests."
+    }
+  ],
+  "thermal": {
+    "baseline-thermal/result.json": {
+      "sha256": "6382d1f45a126e139052d1f7c1aa4f01956ebfa2059294cd6f2b4fe96a2b070a",
+      "data": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "python3",
+          "-B",
+          "evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/baseline.py"
+        ],
+        "child_exit_code": 1,
+        "exit_code": 1,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 29.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 29.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 55.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 81.0
+        },
+        "elapsed_s": 1.0574778320151381
+      }
+    },
+    "baseline-attempt2-thermal/result.json": {
+      "sha256": "e846365872f944307c7c559cd42fbc8ded63094cf89170f0b0f6d27096f44aa9",
+      "data": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "python3",
+          "-B",
+          "evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/baseline.py"
+        ],
+        "child_exit_code": 2,
+        "exit_code": 2,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 29.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 29.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 56.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 81.875
+        },
+        "elapsed_s": 2.1030710760096554
+      }
+    },
+    "baseline-attempt3-thermal/result.json": {
+      "sha256": "31d792615b894d371ac0ae584b3701dcc61c286f6ee94fd89f7e1b6ab7d470fc",
+      "data": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "python3",
+          "-B",
+          "evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/baseline.py"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 29.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 29.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 55.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 81.625
+        },
+        "elapsed_s": 11.430084460007492
+      }
+    },
+    "qualification-thermal/result.json": {
+      "sha256": "65c6d11a50ce5bd2e0459121777cee0c3e5b0bd790d1031ae1b2ba891f591c81",
+      "data": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "python3",
+          "-B",
+          "evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/qualify.py"
+        ],
+        "child_exit_code": 8,
+        "exit_code": 8,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 33.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 33.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 62.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 95.25
+        },
+        "elapsed_s": 30.34582186699845
+      }
+    },
+    "qualification-r2-thermal/result.json": {
+      "sha256": "b6023d8ee633de83f2ee6425c83eb6a3bea1eea0d226ca5a1bb5bf4f9aa84be0",
+      "data": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "python3",
+          "-B",
+          "evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/qualify.py"
+        ],
+        "child_exit_code": 1,
+        "exit_code": 1,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 34.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 34.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 67.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 95.5
+        },
+        "elapsed_s": 28.345067641988862
+      }
+    },
+    "qualification-r3-thermal/result.json": {
+      "sha256": "284330ea2021f99247a13ed64cb3c5ef6f6215ec03523d4f268316be5adc862e",
+      "data": {
+        "argv": [
+          "nice",
+          "-n",
+          "10",
+          "python3",
+          "-B",
+          "evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/qualify.py",
+          "--resume-after-normal"
+        ],
+        "child_exit_code": 0,
+        "exit_code": 0,
+        "reason": null,
+        "peak_c": {
+          "/sys/class/hwmon/hwmon4/temp1_input": 33.85,
+          "/sys/class/hwmon/hwmon4/temp2_input": 33.85,
+          "/sys/class/hwmon/hwmon5/temp1_input": 57.0,
+          "/sys/class/hwmon/hwmon6/temp1_input": 91.75
+        },
+        "elapsed_s": 43.455160569021245
+      }
+    }
+  },
+  "commands": {
+    "baseline": [
+      {
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/baseline",
+          "-DLIE_CORE_ONLY=OFF",
+          "-DLIE_GUFO_STATE_ACCESS=ON",
+          "-DBUILD_TESTING=ON",
+          "-DLIE_SANITIZERS=OFF"
+        ],
+        "actual_exit_code": 0,
+        "stdout": "baseline-r3-configure.stdout",
+        "stderr": "baseline-r3-configure.stderr"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/baseline",
+          "--target",
+          "test-synthetic-server",
+          "--parallel",
+          "2"
+        ],
+        "actual_exit_code": 0,
+        "stdout": "baseline-r3-build.stdout",
+        "stderr": "baseline-r3-build.stderr"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/upstream-test_http_timeouts.py",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/baseline/test-synthetic-server"
+        ],
+        "actual_exit_code": 1,
+        "stdout": "baseline-r3-regression.stdout",
+        "stderr": "baseline-r3-regression.stderr"
+      }
+    ],
+    "qualified": [
+      {
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/normal",
+          "-DLIE_CORE_ONLY=OFF",
+          "-DLIE_GUFO_STATE_ACCESS=ON",
+          "-DBUILD_TESTING=ON",
+          "-DLIE_SANITIZERS=OFF"
+        ],
+        "actual_exit_code": 0,
+        "stdout": "r2-normal-configure.stdout",
+        "stderr": "r2-normal-configure.stderr"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/normal",
+          "--target",
+          "test-synthetic-server",
+          "test-http-write-lifetime",
+          "synapse-lie-server",
+          "synapse-lie-monitor",
+          "--parallel",
+          "2"
+        ],
+        "actual_exit_code": 0,
+        "stdout": "r2-normal-build.stdout",
+        "stderr": "r2-normal-build.stderr"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/normal",
+          "--verbose",
+          "-R",
+          "^(http-write-lifetime|http-protocol-routes|http-receipt-deadlines|http-monitor|http-synthetic|http-context-limits|http-responses-synthetic)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/r2-normal-ctest.xml"
+        ],
+        "actual_exit_code": 0,
+        "stdout": "r2-normal-ctest.stdout",
+        "stderr": "r2-normal-ctest.stderr"
+      },
+      {
+        "argv": [
+          "cmake",
+          "-S",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/sanitizer",
+          "-DLIE_CORE_ONLY=OFF",
+          "-DLIE_GUFO_STATE_ACCESS=ON",
+          "-DBUILD_TESTING=ON",
+          "-DLIE_SANITIZERS=ON"
+        ],
+        "actual_exit_code": 0,
+        "stdout": "r3-sanitizer-configure.stdout",
+        "stderr": "r3-sanitizer-configure.stderr"
+      },
+      {
+        "argv": [
+          "cmake",
+          "--build",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/sanitizer",
+          "--target",
+          "test-synthetic-server",
+          "test-http-write-lifetime",
+          "synapse-lie-server",
+          "synapse-lie-monitor",
+          "--parallel",
+          "2"
+        ],
+        "actual_exit_code": 0,
+        "stdout": "r3-sanitizer-build.stdout",
+        "stderr": "r3-sanitizer-build.stderr"
+      },
+      {
+        "argv": [
+          "ctest",
+          "--test-dir",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/sanitizer",
+          "--verbose",
+          "-R",
+          "^(http-write-lifetime|http-protocol-routes|http-receipt-deadlines|http-monitor|http-synthetic|http-context-limits|http-responses-synthetic)$",
+          "--output-junit",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/r3-sanitizer-ctest.xml"
+        ],
+        "actual_exit_code": 0,
+        "stdout": "r3-sanitizer-ctest.stdout",
+        "stderr": "r3-sanitizer-ctest.stderr"
+      }
+    ]
+  },
+  "fixture_sources": {
+    "baseline.py": {
+      "sha256": "cafdea3860e0ce98f854a4d993ef4a8ccdedfa09a2bf280869d9de0ec9533a60",
+      "source": "# SPDX-License-Identifier: MIT\n\"\"\"CPU-only baseline for an isolated shared C17 HTTP correction.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nH = Path(__file__).resolve().parent\nROOT = H.parents[2]\nUPSTREAM = '37dc8c5018cff9c30150072fab762244889d23da'\nBUILD = ROOT / 'build/q2-http-deadlines-r278/baseline'\nENV = dict(os.environ, HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1',\n           CUDA_VISIBLE_DEVICES='-1',LC_ALL='C')\nrows=[]\n\n\ndef run(argv, name, expected=0):\n    with (H/(name+'.stdout')).open('xb') as out, (H/(name+'.stderr')).open('xb') as err:\n        result=subprocess.run(argv,cwd=ROOT,env=ENV,stdout=out,stderr=err)\n    rows.append(dict(argv=argv,actual_exit_code=result.returncode,\n                     stdout=name+'.stdout',stderr=name+'.stderr'))\n    (H/'baseline-commands.json').write_text(json.dumps(rows,indent=2)+'\\n')\n    if expected is None:\n        assert result.returncode != 0, 'Baseline unexpectedly passes; investigate before applying fix'\n    elif result.returncode != expected:\n        print((H/(name+'.stderr')).read_text()[-3000:]);raise SystemExit(result.returncode)\n\n\ntest=subprocess.check_output(['git','show',UPSTREAM+':tests/test_http_timeouts.py'],cwd=ROOT)\n(H/'upstream-test_http_timeouts.py').write_bytes(test)\npaths=['src/http/connection_transport.c','src/http/connection_transport.h','src/http/response.c',\n       'src/http/server_internal.h','src/http/server_options.c','src/server.c',\n       'tests/test_http_write_lifetime.c']\nfor path in paths:\n    before=subprocess.check_output(['git','show',UPSTREAM+'^:'+path],cwd=ROOT)\n    if path != 'src/http/server_options.c':\n        assert (ROOT/path).read_bytes()==before, 'Local baseline differs: '+path\n    else:\n        # Reviewed local difference: the accepted automatic KV-RAM parser and\n        # its help text. Preserve it; never overwrite this file wholesale.\n        local=(ROOT/path).read_text()\n        normalized=local.replace('[--kv-cache-ram-mb auto|N]', '[--kv-cache-ram-mb 0]')\n        normalized=normalized.replace('''      if (!lie_cache_ram_parse_mb(v, &options.prefix_cache_bytes)) {\n''', '''      unsigned mib;\n      if (!lie_cli_uint(v, 0, 1048576, &mib)) {\n''').replace('''      }\n    } else if (!strcmp(key, \"--kv-live-session-cache\")) {''', '''      }\n      options.prefix_cache_bytes = (uint64_t)mib * 1024u * 1024u;\n    } else if (!strcmp(key, \"--kv-live-session-cache\")) {''')\n        assert normalized.encode()==before, 'Unexpected options difference'\nidentity=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),\n    reference_commit=UPSTREAM,transport_preimages_identical=True,GPU_used=False,\n    local_auto_KV_RAM_parser_preserved=True,\n    source_sha256={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in paths},\n    test_sha256=hashlib.sha256(test).hexdigest())\n(H/'baseline-identity.json').write_text(json.dumps(identity,indent=2)+'\\n')\nrun(['cmake','-S',str(ROOT),'-B',str(BUILD),'-DLIE_CORE_ONLY=OFF',\n     '-DLIE_GUFO_STATE_ACCESS=ON','-DBUILD_TESTING=ON','-DLIE_SANITIZERS=OFF'],'baseline-r3-configure')\nrun(['cmake','--build',str(BUILD),'--target','test-synthetic-server','--parallel','2'],'baseline-r3-build')\nrun([sys.executable,'-B',str(H/'upstream-test_http_timeouts.py'),str(BUILD/'test-synthetic-server')],\n    'baseline-r3-regression',expected=None)\nidentity.update(baseline_regression_actual_exit=rows[-1]['actual_exit_code'],\n                binary_sha256=hashlib.sha256((BUILD/'test-synthetic-server').read_bytes()).hexdigest(),\n                baseline_failure_preserved=True,synthetic_CPU_only=True)\n(H/'baseline-identity.json').write_text(json.dumps(identity,indent=2)+'\\n')\nprint(json.dumps(identity))\n"
+    },
+    "upstream-test_http_timeouts.py": {
+      "sha256": "38de82489c32af02579a0479b74b7cb04ef8b9b309cef23c49a1699f0cfc272d",
+      "source": "#!/usr/bin/env python3\n# SPDX-License-Identifier: MIT\n\"\"\"Real HTTP receipt/deadline tests; synthetic CPU executor, no model or GPU.\"\"\"\nimport contextlib\nimport http.client\nimport json\nfrom pathlib import Path\nimport select\nimport socket\nimport subprocess\nimport sys\nimport tempfile\nimport time\n\nBINARY = sys.argv[1]\n\n\ndef port():\n    with socket.socket() as s:\n        s.bind(('127.0.0.1', 0))\n        return s.getsockname()[1]\n\n\ndef get(p, path):\n    c = http.client.HTTPConnection('127.0.0.1', p, timeout=3)\n    try:\n        c.request('GET', path)\n        r = c.getresponse()\n        return r.status, json.loads(r.read())\n    finally:\n        c.close()\n\n\ndef connect(p):\n    return socket.create_connection(('127.0.0.1', p), timeout=4)\n\n\ndef receive(s):\n    r = http.client.HTTPResponse(s)\n    r.begin()\n    try:\n        return r.status, r.reason, json.loads(r.read())\n    finally:\n        r.close()\n\n\ndef request_header(length, method=b'GET', path=b'/v1/models'):\n    return (method + b' ' + path + b' HTTP/1.1\\r\\nHost: localhost\\r\\n'\n            b'Connection: close\\r\\nContent-Length: ' + str(length).encode() + b'\\r\\n\\r\\n')\n\n\ndef payload(text='normal'):\n    return json.dumps({'model': 'cpu-test-fixture', 'messages': [\n        {'role': 'user', 'content': text}], 'max_tokens': 8, 'temperature': 0}).encode()\n\n\n@contextlib.contextmanager\ndef serving(timeout_ms):\n    api, management = port(), port()\n    while api == management:\n        management = port()\n    with tempfile.TemporaryDirectory(prefix='lie-timeout-NOT-INFERENCE-') as directory:\n        log_path = Path(directory) / 'server.log'\n        with log_path.open('wb') as log:\n            child = subprocess.Popen([\n                BINARY, '--host', '127.0.0.1', '--port', str(api),\n                '--management-host', '127.0.0.1', '--management-port', str(management),\n                '--model', ':fixture:', '--kv-cache-ram-mb', '0',\n                '--request-timeout-ms', str(timeout_ms)], stdout=log, stderr=log)\n            try:\n                until = time.monotonic() + 5\n                while True:\n                    assert child.poll() is None, log_path.read_text()\n                    try:\n                        if get(management, '/actuator/health/readiness')[0] == 200:\n                            break\n                    except OSError:\n                        pass\n                    assert time.monotonic() < until, log_path.read_text()\n                    time.sleep(.02)\n                yield api, management, log_path\n            except BaseException:\n                print(log_path.read_text(), file=sys.stderr)\n                raise\n            finally:\n                if child.poll() is None:\n                    child.terminate()\n                try:\n                    child.wait(timeout=5)\n                except subprocess.TimeoutExpired:\n                    child.kill()\n                    child.wait(timeout=3)\n                    raise\n            output = log_path.read_text()\n            assert child.returncode == 0, output\n            assert 'AddressSanitizer' not in output and 'runtime error:' not in output, output\n\n\ndef progressing_receipt():\n    with serving(12000) as (api, management, log):\n        before = get(management, '/actuator/llm')[1]['scheduler']['completed']\n        with contextlib.ExitStack() as stack:\n            header, body, chunked, chat = [stack.enter_context(connect(api)) for _ in range(4)]\n            header.sendall(b'GET /v1/models HTTP/1.1\\r\\nHost: localhost\\r\\nX-Test: ')\n            body.sendall(request_header(13))\n            chunked.sendall(b'GET /v1/models HTTP/1.1\\r\\nHost: localhost\\r\\nTransfer-Encoding: chunked\\r\\n\\r\\n')\n            data = payload() + b' ' * (269 * 1024)\n            chat.sendall(request_header(len(data), b'POST', b'/v1/chat/completions'))\n            started = time.monotonic()\n            for i in range(13):\n                time.sleep(max(0, started + .5 * i - time.monotonic()))\n                header.sendall(b'x')\n                body.sendall(b'x')\n                chunked.sendall(b'1\\r\\nx\\r\\n')\n                chat.sendall(data[len(data) * i // 13:len(data) * (i + 1) // 13])\n                if i < 12:\n                    assert not select.select([header, body, chunked, chat], [], [], 0)[0], 'Receipt closed/responded before completion'\n                if i == 7:\n                    assert get(management, '/actuator/health/liveness')[0] == 200\n                    assert get(management, '/actuator/llm')[1]['scheduler']['completed'] == before\n            header.sendall(b'\\r\\n\\r\\n')\n            chunked.sendall(b'0\\r\\n\\r\\n')\n            replies = [receive(s) for s in (header, body, chunked, chat)]\n            assert all(r[0] == 200 for r in replies), replies\n            assert replies[3][2]['usage']['completion_tokens'] == 8\n            assert time.monotonic() - started > 5\n        assert '\"event\":\"http_timeout\"' not in log.read_text()\n        print('Slow headers, Content-Length, chunked body and 269 KiB Chat receipt exceed 5s: PASS')\n\n\ndef configured_bounds():\n    with serving(2000) as (api, management, log):\n        with contextlib.ExitStack() as stack:\n            header, body, chunked, progress = [stack.enter_context(connect(api)) for _ in range(4)]\n            header.sendall(b'GET /v1/models HTTP/1.1\\r\\nHost: ')\n            body.sendall(request_header(100) + b'xx')\n            chunked.sendall(b'GET /v1/models HTTP/1.1\\r\\nHost: x\\r\\nTransfer-Encoding: chunked\\r\\n\\r\\n1\\r\\nx\\r\\n')\n            progress.sendall(request_header(4096))\n            until = time.monotonic() + 4\n            while not select.select([progress], [], [], .05)[0]:\n                assert time.monotonic() < until\n                progress.sendall(b'x')\n            replies = [receive(s) for s in (header, body, chunked, progress)]\n            assert all(r[0:2] == (408, 'Request Timeout') for r in replies), replies\n            assert all(r[2]['error']['code'] == 'request_receive_timeout' for r in replies)\n        assert get(management, '/actuator/llm')[1]['scheduler']['completed'] == 0\n        timeouts = [json.loads(x) for x in log.read_text().splitlines() if x.startswith('{\"event\":\"http_timeout\"')]\n        assert len(timeouts) == 4, timeouts\n        assert sorted(x['phase'] for x in timeouts) == ['body', 'body', 'body', 'headers']\n        assert all(x['limit_ns'] == 2000000000 and x['phase_elapsed_ns'] >= x['limit_ns'] for x in timeouts)\n        fixed = next(x for x in timeouts if x['declared_body_bytes'] == 100)\n        advancing = next(x for x in timeouts if x['declared_body_bytes'] == 4096)\n        assert fixed['body_bytes'] == 2 and advancing['body_bytes'] > 0\n        assert advancing['receive_idle_ns'] < 500000000, advancing\n        assert sum(x['declared_body_bytes'] is None for x in timeouts) == 2\n        assert all(not x['response_started'] and not x['management'] for x in timeouts)\n        # Receipt consumes 1.8s, then the fake executor needs 0.5s. Its separate\n        # configured budget must start on completed input, not TCP acceptance.\n        data = payload('SLOW-PREFILL')\n        with connect(api) as s:\n            s.sendall(request_header(len(data), b'POST', b'/v1/chat/completions') + data[:-1])\n            time.sleep(1.8)\n            s.sendall(data[-1:])\n            status, _, result = receive(s)\n            assert status == 200 and result['usage']['completion_tokens'] == 8\n        assert get(management, '/actuator/llm')[1]['scheduler']['completed'] == 1\n        assert log.read_text().count('\"event\":\"http_timeout\"') == 4\n        print('Explicit receipt bounds, HTTP 408, progress/length diagnostics and independent execution budget: PASS')\n\n\nprogressing_receipt()\nconfigured_bounds()\nprint('HTTP deadline tests passed; synthetic CPU only, NOT-INFERENCE')\n"
+    },
+    "baseline-first-attempt.py": {
+      "sha256": "e75095b60af1ad4748cba15248e350abb4895283d686903515bf5b54b66b1a1e",
+      "source": "# SPDX-License-Identifier: MIT\n\"\"\"CPU-only baseline for an isolated shared C17 HTTP correction.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\n\nH = Path(__file__).resolve().parent\nROOT = H.parents[2]\nUPSTREAM = '37dc8c5018cff9c30150072fab762244889d23da'\nBUILD = ROOT / 'build/q2-http-deadlines-r278/baseline'\nENV = dict(os.environ, HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1',\n           CUDA_VISIBLE_DEVICES='-1',LC_ALL='C')\nrows=[]\n\n\ndef run(argv, name, expected=0):\n    with (H/(name+'.stdout')).open('xb') as out, (H/(name+'.stderr')).open('xb') as err:\n        result=subprocess.run(argv,cwd=ROOT,env=ENV,stdout=out,stderr=err)\n    rows.append(dict(argv=argv,actual_exit_code=result.returncode,\n                     stdout=name+'.stdout',stderr=name+'.stderr'))\n    (H/'baseline-commands.json').write_text(json.dumps(rows,indent=2)+'\\n')\n    if expected is None:\n        assert result.returncode != 0, 'Baseline unexpectedly passes; investigate before applying fix'\n    elif result.returncode != expected:\n        print((H/(name+'.stderr')).read_text()[-3000:]);raise SystemExit(result.returncode)\n\n\ntest=subprocess.check_output(['git','show',UPSTREAM+':tests/test_http_timeouts.py'],cwd=ROOT)\n(H/'upstream-test_http_timeouts.py').write_bytes(test)\npaths=['src/http/connection_transport.c','src/http/connection_transport.h','src/http/response.c',\n       'src/http/server_internal.h','src/http/server_options.c','src/server.c',\n       'tests/test_http_write_lifetime.c']\nfor path in paths:\n    before=subprocess.check_output(['git','show',UPSTREAM+'^:'+path],cwd=ROOT)\n    assert (ROOT/path).read_bytes()==before, 'Local baseline differs: '+path\nidentity=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),\n    reference_commit=UPSTREAM,source_preimages_identical=True,GPU_used=False,\n    source_sha256={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in paths},\n    test_sha256=hashlib.sha256(test).hexdigest())\n(H/'baseline-identity.json').write_text(json.dumps(identity,indent=2)+'\\n')\nrun(['cmake','-S',str(ROOT),'-B',str(BUILD),'-DLIE_CORE_ONLY=ON',\n     '-DLIE_GUFO_STATE_ACCESS=ON','-DBUILD_TESTING=ON','-DLIE_SANITIZERS=OFF'],'baseline-configure')\nrun(['cmake','--build',str(BUILD),'--target','test-synthetic-server','--parallel','2'],'baseline-build')\nrun([sys.executable,'-B',str(H/'upstream-test_http_timeouts.py'),str(BUILD/'test-synthetic-server')],\n    'baseline-regression',expected=None)\nidentity.update(baseline_regression_actual_exit=rows[-1]['actual_exit_code'],\n                binary_sha256=hashlib.sha256((BUILD/'test-synthetic-server').read_bytes()).hexdigest(),\n                baseline_failure_preserved=True,synthetic_CPU_only=True)\n(H/'baseline-identity.json').write_text(json.dumps(identity,indent=2)+'\\n')\nprint(json.dumps(identity))\n"
+    },
+    "qualify.py": {
+      "sha256": "406e1f7ceb6a1152c97f498f901eabdefbc0c79a73f482dced0d1bd3f0b810eb",
+      "source": "# SPDX-License-Identifier: MIT\n\"\"\"Independent normal and sanitizer qualification of the shared C17 HTTP fix.\"\"\"\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport xml.etree.ElementTree as ET\n\nH=Path(__file__).resolve().parent\nROOT=H.parents[2]\nrows=[]\nresume = sys.argv[1:] == ['--resume-after-normal']\nassert not sys.argv[1:] or resume\nif resume:\n    rows=json.loads((H/'qualification-commands.json.attempt2').read_text())\n    assert len(rows)==3 and all(r['actual_exit_code']==0 for r in rows)\nenv=dict(os.environ,HIP_VISIBLE_DEVICES='-1',ROCR_VISIBLE_DEVICES='-1',CUDA_VISIBLE_DEVICES='-1',\n         LC_ALL='C',ASAN_OPTIONS='detect_leaks=1:halt_on_error=1',UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')\ntests=['http-write-lifetime','http-protocol-routes','http-receipt-deadlines','http-monitor',\n       'http-synthetic','http-context-limits','http-responses-synthetic']\nregex='^('+ '|'.join(tests) +')$'\n\n\ndef run(argv,name):\n    name = 'r3-' + name\n    with(H/(name+'.stdout')).open('xb')as out,(H/(name+'.stderr')).open('xb')as err:\n        result=subprocess.run(argv,cwd=ROOT,env=env,stdout=out,stderr=err)\n    rows.append(dict(argv=argv,actual_exit_code=result.returncode,stdout=name+'.stdout',stderr=name+'.stderr'))\n    (H/'qualification-commands.json').write_text(json.dumps(rows,indent=2)+'\\n')\n    if result.returncode:\n        print((H/(name+'.stdout')).read_text()[-4000:]+(H/(name+'.stderr')).read_text()[-3000:])\n        raise SystemExit(result.returncode)\n\n\nsummary=[]\nfor mode,enabled in [('normal','OFF'),('sanitizer','ON')]:\n    build=ROOT/'build/q2-http-deadlines-r278'/mode\n    retained_normal = resume and mode=='normal'\n    xml_path=H/(('r2-'if retained_normal else'r3-')+mode+'-ctest.xml')\n    if not retained_normal:\n        run(['cmake','-S',str(ROOT),'-B',str(build),'-DLIE_CORE_ONLY=OFF',\n             '-DLIE_GUFO_STATE_ACCESS=ON','-DBUILD_TESTING=ON','-DLIE_SANITIZERS='+enabled],mode+'-configure')\n        run(['cmake','--build',str(build),'--target','test-synthetic-server','test-http-write-lifetime',\n             'synapse-lie-server','synapse-lie-monitor','--parallel','2'],mode+'-build')\n        run(['ctest','--test-dir',str(build),'--verbose','-R',regex,\n             '--output-junit',str(xml_path)],mode+'-ctest')\n    xml=ET.parse(xml_path).getroot()\n    cases=xml.findall('.//testcase')\n    assert sorted(x.attrib['name']for x in cases)==sorted(tests)\n    assert not xml.findall('.//failure') and not xml.findall('.//error')\n    # All HTTP units must rebuild after the private connection layout changes.\n    cmake=(ROOT/'CMakeLists.txt').read_text()\n    sources=cmake.split('set(LIE_SERVER_HTTP_SOURCES',1)[1].split(')',1)[0].split()\n    objects=[build/'CMakeFiles/test-synthetic-server.dir'/(source+'.o') for source in sources]\n    assert sources and len(sources)==len(set(sources)) and all(p.is_file() for p in objects)\n    assert all(obj.stat().st_mtime_ns >= (ROOT/source).stat().st_mtime_ns\n               for obj,source in zip(objects,sources))\n    private_header=(ROOT/'src/http/server_internal.h').stat().st_mtime_ns\n    assert all(p.stat().st_mtime_ns>=private_header for p in objects)\n    summary.append(dict(mode=mode,tests=len(cases),all_HTTP_units_rebuilt=len(objects),\n        retained_normal_checks_not_rerun=retained_normal,\n        binary_sha256={name:hashlib.sha256((build/name).read_bytes()).hexdigest()\n                       for name in ['test-synthetic-server','test-http-write-lifetime','synapse-lie-server']}))\nout=dict(passed=True,GPU_used=False,model_inference=False,synthetic_CPU_only=True,\n    ASAN_OPTIONS=env['ASAN_OPTIONS'],UBSAN_OPTIONS=env['UBSAN_OPTIONS'],suppressions=[],\n    tests=tests,results=summary,source_commit_reference='37dc8c5018cff9c30150072fab762244889d23da',\n    remote_or_service_changes=False,normal_model_binary_changed=False)\n(H/'qualification.json').write_text(json.dumps(out,indent=2)+'\\n')\nprint(json.dumps(out))\n"
+    },
+    "export.py": {
+      "sha256": "1a25901df3ccd40dae1766322a246f788ec6aa887bf2de2a2fbc9f53621efeac",
+      "source": "# SPDX-License-Identifier: MIT\n\"\"\"Export independently reproduced shared-HTTP qualification and all failures.\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\nimport xml.etree.ElementTree as ET\n\nH=Path(__file__).resolve().parent\nROOT=H.parents[2]\n\n\ndef sha(path):\n    with Path(path).open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()\n\n\ndef load(path):return json.loads(Path(path).read_text())\n\n\nq=load(H/'qualification.json');base=load(H/'baseline-identity.json')\nassert q['passed']and [x['tests']for x in q['results']]==[7,7]\nassert [x['all_HTTP_units_rebuilt']for x in q['results']]==[35,35]\nassert base['baseline_regression_actual_exit']==1 and base['baseline_failure_preserved']\nassert 'Receipt closed/responded before completion' in (H/'baseline-r3-regression.stderr').read_text()\nassert q['ASAN_OPTIONS']=='detect_leaks=1:halt_on_error=1' and not q['suppressions']\nsources=['src/http/connection_transport.c','src/http/connection_transport.h','src/http/response.c',\n    'src/http/server_internal.h','src/http/server_options.c','src/server.c','CMakeLists.txt',\n    'tests/test_http_timeouts.py','tests/test_http_write_lifetime.c']\nassert 'lie_cache_ram_parse_mb(v, &options.prefix_cache_bytes)'in(ROOT/'src/http/server_options.c').read_text()\nref='37dc8c5018cff9c30150072fab762244889d23da'\nfor path in sources:\n    if path in ['src/http/server_options.c','CMakeLists.txt']:continue\n    original=subprocess.check_output(['git','show',ref+':'+path],cwd=ROOT)\n    assert (ROOT/path).read_bytes()==original,path\nlogs={}\nfor name in ['baseline-thermal/result.json','baseline-attempt2-thermal/result.json',\n             'baseline-attempt3-thermal/result.json','qualification-thermal/result.json',\n             'qualification-r2-thermal/result.json','qualification-r3-thermal/result.json']:\n    logs[name]=dict(sha256=sha(H/name),data=load(H/name))\nassert [logs[n]['data']['exit_code']for n in logs]==[1,2,0,8,1,0]\nfiles={}\nfor file in H.iterdir():\n    if file.is_file():files[file.name]=sha(file)\nout=dict(schema='synapse-lie.shared-http-deadlines-qualified.v1',\n    source_parent_commit=base['source_commit'],reference_commit=ref,\n    scope='Independent shared C17 HTTP correction; CPU fixtures only; no numerical/model/service/Harbor change.',\n    numerical_binary_R223_unchanged=True,R277_frozen_GPU_binary_unchanged=True,\n    normal_model_binary_not_rebuilt=True,no_model_or_GPU_execution_for_this_block=True,\n    no_deployment_merge_push_or_dependency_install=True,local_auto_KV_RAM_parser_preserved=True,\n    source_sha256={p:sha(ROOT/p)for p in sources},\n    source_comparison='Seven source/test files exactly match the isolated reference. CMake keeps local targets and options keep accepted automatic KV-RAM parsing; only the reference deadline/help hunk is applied.',\n    baseline=base,qualification=q,\n    policy=dict(option='--request-timeout-ms',default_ms=600000,\n        receipt_origin='TCP acceptance',processing_origin='parser message complete',\n        separate_total_budgets=True,progress_extends_receipt_bound=False,new_idle_cutoff=False,\n        incomplete_expiry_HTTP_status=408,incomplete_expiry_code='request_receive_timeout',\n        pending_write_event_loan_preserved_until_callback=True,\n        logs='One structured phase/elapsed/idle/byte-count record per expiry; no request content, headers or URL.'),\n    retained_failures=[\n        dict(exit_code=1,phase='first baseline preimage check',reason='Accepted automatic KV-RAM options differ from reference parent. No build/test/server started; normalized only this reviewed difference for the check.'),\n        dict(exit_code=2,phase='second baseline build',reason='LIE_CORE_ONLY=ON excludes the synthetic HTTP target; changed CPU configuration to OFF, no dependency installation.'),\n        dict(exit_code=1,phase='actual unpatched baseline regression',reason='Progressing receipt closes at old five-second limit; expected negative control, original status preserved.'),\n        dict(exit_code=8,phase='first post-fix CTest',reason='Six tests pass; http-monitor lacks its executable in the selected build target list. Added monitor; no production source or test changes.'),\n        dict(exit_code=1,phase='second post-fix qualification gate',reason='All seven normal tests pass; the gate assumed 36 source units. Current CMake has 35. Corrected the gate to verify every actual CMake source/object, retained same passing tests and bytes without repeating normal tests.')],\n    thermal=logs,commands=dict(baseline=load(H/'baseline-commands.json'),qualified=load(H/'qualification-commands.json')),\n    fixture_sources={p.name:dict(sha256=sha(p),source=p.read_text())for p in H.glob('*.py')},\n    junit={n:(H/n).read_text()for n in ['normal-ctest.xml','r2-normal-ctest.xml','r3-sanitizer-ctest.xml']},\n    baseline_actual_failure=(H/'baseline-r3-regression.stderr').read_text(),\n    inventory=files,performance_assessed=False,task_quality_assessed=False)\npath=ROOT/'docs/development/validation/http-deadlines-core-integration-2026-10-23.json'\npath.write_text(json.dumps(out,indent=2)+'\\n')\nprint(json.dumps(dict(passed=True,artifact=str(path.relative_to(ROOT)),sha256=sha(path),\n    normal_tests=7,sanitizer_tests=7,actual_HTTP_server_units=35,model_inference=False)))\n"
+    }
+  },
+  "junit": {
+    "normal-ctest.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuite name=\"Linux-cc\"\n\ttests=\"7\"\n\tfailures=\"1\"\n\tdisabled=\"0\"\n\tskipped=\"0\"\n\thostname=\"cachyos-x8664\"\n\ttime=\"20\"\n\ttimestamp=\"2026-10-23T22:44:39\"\n\t>\n\t<testcase name=\"http-write-lifetime\" classname=\"http-write-lifetime\" time=\"0.0199508\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>{\"event\":\"http_timeout\",\"phase\":\"inference\",\"connection_started_ns\":1,\"phase_elapsed_ns\":1000,\"receive_idle_ns\":1000,\"limit_ns\":1000,\"wire_bytes\":0,\"body_bytes\":0,\"declared_body_bytes\":null,\"response_started\":true,\"management\":false}\nHTTP pending write / replay ownership: PASS; synthetic CPU only\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-protocol-routes\" classname=\"http-protocol-routes\" time=\"0.105031\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out></system-out>\n\t</testcase>\n\t<testcase name=\"http-receipt-deadlines\" classname=\"http-receipt-deadlines\" time=\"10.6322\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>Slow headers, Content-Length, chunked body and 269 KiB Chat receipt exceed 5s: PASS\nExplicit receipt bounds, HTTP 408, progress/length diagnostics and independent execution budget: PASS\nHTTP deadline tests passed; synthetic CPU only, NOT-INFERENCE\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-monitor\" classname=\"http-monitor\" time=\"0.0885139\" status=\"fail\">\n\t\t<failure message=\"Failed\"/>\n\t\t<properties/>\n\t\t<system-out>No-model build identity: {'build_id': 'unrecorded', 'engine': 'unavailable', 'source_pin': 'none', 'ownership': 'none', 'dense_sampling': 'none', 'hardware_qualified': False, 'cache_retention_policy': 'ds4-time-token-byte-utility-v1', 'checkpoint_compression': True, 'checkpoint_codec': 'byte-plane4-zstd1-v1', 'ds4_cache_policy': True, 'state_format': 'none'}\npromtool: NOT_INSTALLED; independent Python and C subset validators used\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_http.py\", line 188, in &lt;module&gt;\n    if __name__ == '__main__': main()\n                               ^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_http.py\", line 156, in main\n    assert 'OUT_OF_SERVICE' in monitor(['check', '--url', url]).stdout\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_http.py\", line 153, in monitor\n    r = subprocess.run([MONITOR, *args], text=True, capture_output=True, timeout=15)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/paperboy/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/home/paperboy/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-http-deadlines-r278/normal/synapse-lie-monitor'\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-synthetic\" classname=\"http-synthetic\" time=\"2.8969\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>API http://127.0.0.1:58349 management http://127.0.0.1:58929 backend=cpu-test-fixture-NOT-INFERENCE\n{\"event\":\"http_timeout\",\"phase\":\"inference\",\"connection_started_ns\":189893093818157,\"phase_elapsed_ns\":2138535896,\"receive_idle_ns\":2138536858,\"limit_ns\":2000000000,\"wire_bytes\":252,\"body_bytes\":176,\"declared_body_bytes\":176,\"response_started\":true,\"management\":false}\nWorker failed: synthetic_mutating_failure\n\nAPI http://127.0.0.1:58349 management http://127.0.0.1:58929 backend=cpu-test-fixture-NOT-INFERENCE\n{\"event\":\"http_timeout\",\"phase\":\"inference\",\"connection_started_ns\":189893093818157,\"phase_elapsed_ns\":2138535896,\"receive_idle_ns\":2138536858,\"limit_ns\":2000000000,\"wire_bytes\":252,\"body_bytes\":176,\"declared_body_bytes\":176,\"response_started\":true,\"management\":false}\nWorker failed: synthetic_mutating_failure\nAPI http://127.0.0.1:58349 management http://127.0.0.1:58929 backend=cpu-test-fixture-NOT-INFERENCE\n\nAPI http://127.0.0.1:58349 management http://127.0.0.1:58929 backend=cpu-test-fixture-NOT-INFERENCE\n...\n[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-context-limits\" classname=\"http-context-limits\" time=\"0.279974\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>256K context, &gt;1MiB Chat/Responses, exact body/message bounds and pre-forward overflow refusal: PASS; CPU fixture, NOT-INFERENCE\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-responses-synthetic\" classname=\"http-responses-synthetic\" time=\"6.8924\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out></system-out>\n\t</testcase>\n</testsuite>\n",
+    "r2-normal-ctest.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuite name=\"Linux-c++\"\n\ttests=\"7\"\n\tfailures=\"0\"\n\tdisabled=\"0\"\n\tskipped=\"0\"\n\thostname=\"cachyos-x8664\"\n\ttime=\"24\"\n\ttimestamp=\"2026-10-23T22:45:42\"\n\t>\n\t<testcase name=\"http-write-lifetime\" classname=\"http-write-lifetime\" time=\"0.0191102\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>{\"event\":\"http_timeout\",\"phase\":\"inference\",\"connection_started_ns\":1,\"phase_elapsed_ns\":1000,\"receive_idle_ns\":1000,\"limit_ns\":1000,\"wire_bytes\":0,\"body_bytes\":0,\"declared_body_bytes\":null,\"response_started\":true,\"management\":false}\nHTTP pending write / replay ownership: PASS; synthetic CPU only\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-protocol-routes\" classname=\"http-protocol-routes\" time=\"0.0997189\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out></system-out>\n\t</testcase>\n\t<testcase name=\"http-receipt-deadlines\" classname=\"http-receipt-deadlines\" time=\"10.6361\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>Slow headers, Content-Length, chunked body and 269 KiB Chat receipt exceed 5s: PASS\nExplicit receipt bounds, HTTP 408, progress/length diagnostics and independent execution budget: PASS\nHTTP deadline tests passed; synthetic CPU only, NOT-INFERENCE\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-monitor\" classname=\"http-monitor\" time=\"0.963386\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>No-model build identity: {'build_id': 'unrecorded', 'engine': 'unavailable', 'source_pin': 'none', 'ownership': 'none', 'dense_sampling': 'none', 'hardware_qualified': False, 'cache_retention_policy': 'ds4-time-token-byte-utility-v1', 'checkpoint_compression': True, 'checkpoint_codec': 'byte-plane4-zstd1-v1', 'ds4_cache_policy': True, 'state_format': 'none'}\npromtool: NOT_INSTALLED; independent Python and C subset validators used\nHTTP management, framing, bounds, concurrent clients, filters, unavailable inference, monitor modes/fixtures: PASS (CPU only)\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-synthetic\" classname=\"http-synthetic\" time=\"2.89507\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>API http://127.0.0.1:44581 management http://127.0.0.1:33717 backend=cpu-test-fixture-NOT-INFERENCE\n{\"event\":\"http_timeout\",\"phase\":\"inference\",\"connection_started_ns\":189957748152436,\"phase_elapsed_ns\":2147163998,\"receive_idle_ns\":2147166794,\"limit_ns\":2000000000,\"wire_bytes\":252,\"body_bytes\":176,\"declared_body_bytes\":176,\"response_started\":true,\"management\":false}\nWorker failed: synthetic_mutating_failure\n\nAPI http://127.0.0.1:44581 management http://127.0.0.1:33717 backend=cpu-test-fixture-NOT-INFERENCE\n{\"event\":\"http_timeout\",\"phase\":\"inference\",\"connection_started_ns\":189957748152436,\"phase_elapsed_ns\":2147163998,\"receive_idle_ns\":2147166794,\"limit_ns\":2000000000,\"wire_bytes\":252,\"body_bytes\":176,\"declared_body_bytes\":176,\"response_started\":true,\"management\":false}\nWorker failed: synthetic_mutating_failure\nAPI http://127.0.0.1:44581 management http://127.0.0.1:33717 backend=cpu-test-fixture-NOT-INFERENCE\n\nAPI http://127.0.0.1:44581 management http://127.0.0.1:33717 backend=cpu-test-fixture-NOT-INFERENCE\n...\n[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-context-limits\" classname=\"http-context-limits\" time=\"0.299673\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>256K context, &gt;1MiB Chat/Responses, exact body/message bounds and pre-forward overflow refusal: PASS; CPU fixture, NOT-INFERENCE\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-responses-synthetic\" classname=\"http-responses-synthetic\" time=\"9.64184\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out></system-out>\n\t</testcase>\n</testsuite>\n",
+    "r3-sanitizer-ctest.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuite name=\"Linux-cc\"\n\ttests=\"7\"\n\tfailures=\"0\"\n\tdisabled=\"0\"\n\tskipped=\"0\"\n\thostname=\"cachyos-x8664\"\n\ttime=\"30\"\n\ttimestamp=\"2026-10-23T22:47:30\"\n\t>\n\t<testcase name=\"http-write-lifetime\" classname=\"http-write-lifetime\" time=\"0.0316289\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>{\"event\":\"http_timeout\",\"phase\":\"inference\",\"connection_started_ns\":1,\"phase_elapsed_ns\":1000,\"receive_idle_ns\":1000,\"limit_ns\":1000,\"wire_bytes\":0,\"body_bytes\":0,\"declared_body_bytes\":null,\"response_started\":true,\"management\":false}\nHTTP pending write / replay ownership: PASS; synthetic CPU only\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-protocol-routes\" classname=\"http-protocol-routes\" time=\"0.155468\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out></system-out>\n\t</testcase>\n\t<testcase name=\"http-receipt-deadlines\" classname=\"http-receipt-deadlines\" time=\"10.6708\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>Slow headers, Content-Length, chunked body and 269 KiB Chat receipt exceed 5s: PASS\nExplicit receipt bounds, HTTP 408, progress/length diagnostics and independent execution budget: PASS\nHTTP deadline tests passed; synthetic CPU only, NOT-INFERENCE\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-monitor\" classname=\"http-monitor\" time=\"1.11828\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>No-model build identity: {'build_id': 'unrecorded', 'engine': 'unavailable', 'source_pin': 'none', 'ownership': 'none', 'dense_sampling': 'none', 'hardware_qualified': False, 'cache_retention_policy': 'ds4-time-token-byte-utility-v1', 'checkpoint_compression': True, 'checkpoint_codec': 'byte-plane4-zstd1-v1', 'ds4_cache_policy': True, 'state_format': 'none'}\npromtool: NOT_INSTALLED; independent Python and C subset validators used\nHTTP management, framing, bounds, concurrent clients, filters, unavailable inference, monitor modes/fixtures: PASS (CPU only)\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-synthetic\" classname=\"http-synthetic\" time=\"2.97293\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>API http://127.0.0.1:36321 management http://127.0.0.1:60281 backend=cpu-test-fixture-NOT-INFERENCE\n{\"event\":\"http_timeout\",\"phase\":\"inference\",\"connection_started_ns\":190065818255113,\"phase_elapsed_ns\":2138325533,\"receive_idle_ns\":2138330963,\"limit_ns\":2000000000,\"wire_bytes\":252,\"body_bytes\":176,\"declared_body_bytes\":176,\"response_started\":true,\"management\":false}\nWorker failed: synthetic_mutating_failure\n\nAPI http://127.0.0.1:36321 management http://127.0.0.1:60281 backend=cpu-test-fixture-NOT-INFERENCE\n{\"event\":\"http_timeout\",\"phase\":\"inference\",\"connection_started_ns\":190065818255113,\"phase_elapsed_ns\":2138325533,\"receive_idle_ns\":2138330963,\"limit_ns\":2000000000,\"wire_bytes\":252,\"body_bytes\":176,\"declared_body_bytes\":176,\"response_started\":true,\"management\":false}\nWorker failed: synthetic_mutating_failure\nAPI http://127.0.0.1:36321 management http://127.0.0.1:60281 backend=cpu-test-fixture-NOT-INFERENCE\n\nAPI http://127.0.0.1:36321 management http://127.0.0.1:60281 backend=cpu-test-fixture-NOT-INFERENCE\n...\n[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-context-limits\" classname=\"http-context-limits\" time=\"0.477664\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out>256K context, &gt;1MiB Chat/Responses, exact body/message bounds and pre-forward overflow refusal: PASS; CPU fixture, NOT-INFERENCE\n</system-out>\n\t</testcase>\n\t<testcase name=\"http-responses-synthetic\" classname=\"http-responses-synthetic\" time=\"15.3141\" status=\"run\">\n\t\t<properties/>\n\t\t<system-out></system-out>\n\t</testcase>\n</testsuite>\n"
+  },
+  "baseline_actual_failure": "API http://127.0.0.1:43355 management http://127.0.0.1:51619 backend=cpu-test-fixture-NOT-INFERENCE\n\nTraceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/upstream-test_http_timeouts.py\", line 171, in <module>\n    progressing_receipt()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r278-http-receipt-deadlines/upstream-test_http_timeouts.py\", line 117, in progressing_receipt\n    assert not select.select([header, body, chunked, chat], [], [], 0)[0], 'Receipt closed/responded before completion'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Receipt closed/responded before completion\n",
+  "inventory": {
+    "baseline.py": "cafdea3860e0ce98f854a4d993ef4a8ccdedfa09a2bf280869d9de0ec9533a60",
+    "upstream-test_http_timeouts.py": "38de82489c32af02579a0479b74b7cb04ef8b9b309cef23c49a1699f0cfc272d",
+    "baseline-first-attempt.py": "e75095b60af1ad4748cba15248e350abb4895283d686903515bf5b54b66b1a1e",
+    "baseline-identity.json": "563e1971662f94002e6fdbd6b9690a8fea9117d4250049a4c0c4390a620936e5",
+    "baseline-configure.stdout": "da46028fc0d1dc04b0acb7019910f3eba6ced1e4acab234935041e565ae2f989",
+    "baseline-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-commands.json": "9917b182c6908550828fe2a3ddb9d90a998b3ab04ccb7fea79a0f37381d552e6",
+    "baseline-build.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-build.stderr": "79d8eb20dabaf0c29781276348fc1c4dbd80d5aa86c03dc64bdb1388df658c65",
+    "baseline.py.attempt2": "2ebf8fc1ae134c0ce8049bd116ebc0abd305950da566fc56f961a29525f69bbb",
+    "baseline-commands.json.attempt2": "2e4d7579cc58493c948a644271325eab856d6480d5f253048a9887c647820d9d",
+    "baseline-identity.json.attempt2": "df119640afccbf3dd6c8736a9d383dbc911fd60c2a96293c09f4b56b51207d10",
+    "baseline-r3-configure.stdout": "8481faf29fb3cd824138aa4e267b8259d74d333df002a6087203f54f15b98050",
+    "baseline-r3-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-r3-build.stdout": "5f6c29f18036e77966308dddf6db7fd4850001a20025d4bb80ef2ccee514754b",
+    "baseline-r3-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-r3-regression.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline-r3-regression.stderr": "76754fa9b6e8633eaf678e5c8e7b395fabf730a39c2e7efdc2a6c811919088b5",
+    "shared-http-source.patch": "b07abc884190af9e4b2e9f07a63e9e15973dc4d016df6de4597624c6fa63fe5e",
+    "qualify.py": "406e1f7ceb6a1152c97f498f901eabdefbc0c79a73f482dced0d1bd3f0b810eb",
+    "normal-configure.stdout": "e59e14dd89af8c2d9be6044899eeefafbb4b39bd8154abd288b1ca673677dafd",
+    "normal-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification-commands.json": "4137e865ef6cb82ba08d6063cb202a5cf383eabaae1d79b609b48e3dc1b8837b",
+    "normal-build.stdout": "08320a61504bd12d909325032909d45cbce42566e55492999785d9d4fe8d306d",
+    "normal-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normal-ctest.stdout": "07ead2559a9d18e010f5c724386e464a19d254ef4c6d2fd255360fdcae07fe7e",
+    "normal-ctest.stderr": "a78168470d5ad2f84aa3b28a9d72a5c857a72950914e4ba7fa94288bb3bd0416",
+    "normal-ctest.xml": "49333faca5d9d567810f2a3161b36199c03351cbcc2493f6bf28e2ca41e1179a",
+    "qualify.py.attempt1": "faa25e3182bae2c46adc255882436c700cf6b2250c95825eb2ff8b9f0b22d1e2",
+    "qualification-commands.json.attempt1": "1eb4808dd3a7db775a37ccbd93584405a6cb34d405a28eb7ba579409e9994328",
+    "r2-normal-configure.stdout": "326371d666391c5b97fd27f1b73a00f1a6e489e3663e36ee22bc0ee3b7e9467d",
+    "r2-normal-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r2-normal-build.stdout": "68eeea8a7b2cae3200e30bd19498ff83c6ded8aa6eb609718e6bb9f12319b467",
+    "r2-normal-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r2-normal-ctest.stdout": "0ce1a00ed47c3ac731caf20c37bd70704a895244549abaa191d63839170c2608",
+    "r2-normal-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r2-normal-ctest.xml": "d5f0ca22ae8de259143f88ffccb9cddcb7561356e9de7a6373c067bbf9a2797d",
+    "qualify.py.attempt2": "2c76f273a1b888c14ba58688a4f82576e125dcac6a08012952858167b119f2cc",
+    "qualification-commands.json.attempt2": "d6b202c39cb676558e87b4fcb5e6b178e55d1e29c63d69f9afc45462856955f9",
+    "r3-sanitizer-configure.stdout": "246b75c11d6d088c035231994555f90ffd39a24f6b7f9f50738cc45b0a4f6445",
+    "r3-sanitizer-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r3-sanitizer-build.stdout": "b22d9aa1b5148bde03f5d7f99f7496ec27e8e650d169b54a51e69049f67b715b",
+    "r3-sanitizer-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r3-sanitizer-ctest.stdout": "af9e0e441a3d55845cb32922d28fbfa1ef87d2f7b48fe85602678c397abef858",
+    "r3-sanitizer-ctest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "r3-sanitizer-ctest.xml": "a4035fa7a0fb0759adb7fef1497bc09e03ce3f6eca8e11d9353b457fa89b5903",
+    "qualification.json": "15f13515e200da4bddaaabe77a03c58cbfcdbf487d8e9a3cf36f2c81173653b0",
+    "export.py": "1a25901df3ccd40dae1766322a246f788ec6aa887bf2de2a2fbc9f53621efeac"
+  },
+  "performance_assessed": false,
+  "task_quality_assessed": false
+}

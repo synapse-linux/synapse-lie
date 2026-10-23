@@ -110,6 +110,8 @@ const char *lie_http_status_reason(int code) {
     return "Conflict";
   case 405:
     return "Method Not Allowed";
+  case 408:
+    return "Request Timeout";
   case 413:
     return "Content Too Large";
   case 431:

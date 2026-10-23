@@ -1,5 +1,16 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R277 admitted; R278 HTTP qualification is CPU-only
+
+R277 plan415ec89f665f0562ec82736b0780fd89a834b9202624dbc93c0bbc59d8d6b7d7
+passed live gates and admitted20:27:45.451600UTC,supervisor42563/start18841702.
+Both masked preflights0. Control completes all128frontiers through256K with
+model/per-case review0; candidate is active under the same bounded keeper.
+No closure/release is claimed yet. Standing owner waivers remain leases=[],
+owner-waived-five-fds;no locks claimed. No second .157job or future grant.
+Separate R278sharedHTTP source/tests are localGPU-masked CPUqualification;
+no remote stage,service/deployment or modification of R277frozen binaries.
+
 ## October23 — R277 readiness diagnostic frozen; not yet admitted
 
 Only run lie-q2-row-context-readiness-model256k-20261023-r277, plan SHA256

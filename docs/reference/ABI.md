@@ -1,5 +1,37 @@
 # Experimental transitional execution ABI 6
 
+## HTTP receipt and execution deadlines — October 23, 2026
+
+The shared C17 transport uses `--request-timeout-ms` as two independent total
+budgets. Receipt starts at TCP acceptance; complete-request processing starts
+at the parser's message-complete event. Headers and body share the receipt
+budget. The default remains600000ms. Read progress updates observed idle time
+without extending the configured total bound; there is no separate five-second
+receive cutoff. Background stored jobs keep their admission-time deadline.
+
+An incomplete request that expires before a response starts receives HTTP408,
+`error.code=request_receive_timeout`. Started responses and expired execution
+use the existing asynchronous close/cancel path. A pending write keeps its
+event loan until its callback. Timeout-response writes close on completion or
+at the next timer observation; no successful terminal event is fabricated.
+Each expiry emits one `http_timeout` JSON record with phase (`headers`, `body`,
+`inference`, `response`), connection start, elapsed/idle/limit nanoseconds,
+wire/body byte counts, declared length (null when unknown/chunked), and
+response/management flags. Request content, headers and URLs are excluded.
+HTTP408 uses the existing4xxmetrics; core/provider ABI, KV format and public C
+layouts are unchanged. Private connection layout changes require every HTTP/
+server translation unit to rebuild together. HIP, CUDA and future backends
+share this transport policy.
+
+The isolated source correction is integrated from first-party MIT commit
+`37dc8c5018cff9c30150072fab762244889d23da`, preserving this branch's automatic
+KV-RAM parser and existing CMake targets. All35current HTTP/server source units
+rebuild in normal and sanitizer compositions. Seven focused HTTP tests pass
+in both, including pending-write lifetime and actual socket uploads over6s.
+These use CPU fixtures, not model serving or throughput evidence. No service
+deployment or numerical binary changes accompany this integration.
+[Exact tests, failures and source provenance](../development/validation/http-deadlines-core-integration-2026-10-23.json).
+
 ## Internal exact HC normalized view — October 22, 2026
 
 The additive `lie_qwen_hqv_binding` describes borrowed GPU spans only. Its

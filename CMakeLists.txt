@@ -4466,6 +4466,9 @@ if(BUILD_TESTING)
     add_test(NAME http-protocol-routes COMMAND ${Python3_EXECUTABLE} -B
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_http_routes.py $<TARGET_FILE:test-synthetic-server>)
     set_tests_properties(http-protocol-routes PROPERTIES TIMEOUT 15)
+    add_test(NAME http-receipt-deadlines COMMAND ${Python3_EXECUTABLE} -B
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_http_timeouts.py $<TARGET_FILE:test-synthetic-server>)
+    set_tests_properties(http-receipt-deadlines PROPERTIES TIMEOUT 35)
     add_test(NAME model-config-frontend-parity COMMAND ${Python3_EXECUTABLE} -B
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_model_config_frontends.py
       $<TARGET_FILE:test-steered-lie-bench> $<TARGET_FILE:test-synthetic-server>)

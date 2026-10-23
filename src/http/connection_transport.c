@@ -8,6 +8,8 @@
 #include "request_transport.h"
 #include "actuator_api.h"
 #include "telemetry.h"
+#include <inttypes.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -131,6 +133,45 @@ void lie_http_error_detail(connection *c, int code, const char *key,
 void lie_http_error_response(connection *c, int code, const char *key) {
   lie_http_error_detail(c, code, key, lie_http_status_reason(code));
 }
+void lie_http_transport_expire(server *s, uint64_t now_ns) {
+  for (connection *c = s->connections; c; c = c->next) {
+    if (c->closing)
+      continue;
+    const uint64_t begin = c->input_done ? c->input_completed_ns : c->started;
+    if (now_ns < begin || now_ns - begin < s->inference_timeout_ns)
+      continue;
+    /* A timed-out write may still own an event loan. Closing goes through
+     * the existing asynchronous write/retirement path, never a direct free. */
+    if (c->timeout_reported) {
+      lie_http_close_connection(c);
+      continue;
+    }
+    c->timeout_reported = true;
+    const bool execution = c->request.job || c->request.await_cancel || c->request.replay;
+    const char *phase = !c->input_done ? (c->headers_done ? "body" : "headers")
+                                     : execution ? "inference" : "response";
+    const uint64_t idle_ns = now_ns >= c->last_read_ns ? now_ns - c->last_read_ns : 0;
+    char declared[32];
+    if (c->body_length_known)
+      snprintf(declared, sizeof(declared), "%" PRIu64, c->declared_body_bytes);
+    else
+      strcpy(declared, "null");
+    fprintf(stderr,
+        "{\"event\":\"http_timeout\",\"phase\":\"%s\","
+        "\"connection_started_ns\":%" PRIu64 ",\"phase_elapsed_ns\":%" PRIu64 ","
+        "\"receive_idle_ns\":%" PRIu64 ",\"limit_ns\":%" PRIu64 ","
+        "\"wire_bytes\":%zu,\"body_bytes\":%zu,\"declared_body_bytes\":%s,"
+        "\"response_started\":%s,\"management\":%s}\n",
+        phase, c->started, now_ns - begin, idle_ns, s->inference_timeout_ns,
+        c->wire_size, c->body_size, declared, c->responded ? "true" : "false",
+        c->management ? "true" : "false");
+    if (!c->input_done && !c->responded && !c->writing)
+      lie_http_error_detail(c, 408, "request_receive_timeout",
+                            "Request receipt exceeded the configured timeout");
+    else
+      lie_http_close_connection(c);
+  }
+}
 static void route(connection *c) {
   char *query = strchr(c->url, '?');
   if (query) *query++ = 0;
@@ -148,6 +189,9 @@ static int on_header(llhttp_t *p, const char *data, size_t n) {
 }
 static int on_headers(llhttp_t *p) {
     connection *c = p->data;
+    c->headers_done = true;
+    c->body_length_known = (p->flags & F_CONTENT_LENGTH) != 0;
+    if (c->body_length_known) c->declared_body_bytes = p->content_length;
     if (p->upgrade) { lie_http_error_response(c, 400, "upgrade_unsupported"); return HPE_USER; }
     if (p->content_length > MAX_BODY) { lie_http_error_response(c, 413, "body_too_large"); return HPE_USER; }
     return 0;
@@ -167,7 +211,9 @@ static int on_body(llhttp_t *p, const char *data, size_t n) {
     memcpy(c->body+c->body_size,data,n); c->body_size+=n; c->body[c->body_size]=0; return 0;
 }
 static int complete(llhttp_t *p) {
-    connection *c=p->data; c->input_done=true; return HPE_PAUSED;
+    connection *c=p->data;
+    c->input_completed_ns=lie_monotonic_ns(); c->input_done=true;
+    return HPE_PAUSED;
 }
 static void alloc_buffer(uv_handle_t *h, size_t suggested, uv_buf_t *b) {
     (void)h; (void)suggested; b->base = malloc(8192); b->len = b->base ? 8192 : 0;
@@ -176,6 +222,7 @@ static void read_data(uv_stream_t *stream, ssize_t n, const uv_buf_t *b) {
     connection *c = stream->data;
     if (n > 0) {
         if (c->input_done) { free(b->base); lie_http_close_connection(c); return; }
+        c->last_read_ns = lie_monotonic_ns();
         c->wire_size += (size_t)n;
         if (c->wire_size > MAX_BODY + MAX_HEADERS + 2048) lie_http_error_response(c, 413, "request_too_large");
         else {
@@ -233,6 +280,7 @@ static void accepted(uv_stream_t *stream, int status) {
     connection *c = calloc(1, sizeof(*c)); if (!c) return;
     if (uv_tcp_init(&s->loop, &c->tcp)) { free(c); return; }
     c->owner = s; c->management = l->management; c->started = lie_monotonic_ns(); c->tcp.data = c; c->handles=1;
+    c->last_read_ns = c->started;
     c->next = s->connections; s->connections = c; ++s->active;
     if (uv_accept(stream, (uv_stream_t *)&c->tcp) || s->active > MAX_CONNECTIONS) { lie_http_close_connection(c); return; }
     lie_http_telemetry_connections(s, s->active);

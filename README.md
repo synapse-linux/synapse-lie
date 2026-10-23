@@ -695,6 +695,12 @@ keeps one event-loan and cancellation transition for Chat and Responses while
 the core retains output-credit policy.
 The retained steering route lends a typed, stack-only request view to its
 handler; libuv connection and record ownership remain with the HTTP transport.
+The configured `--request-timeout-ms` budget applies separately to HTTP receipt
+and complete-request execution. Progressing uploads can exceed five seconds;
+an expired incomplete request returns HTTP408 with a structured phase/time/
+byte-count diagnostic. Pending writes retain their event loans through closure.
+See the [deadline contract](docs/reference/ABI.md#http-receipt-and-execution-deadlines--october-23-2026)
+and [independent CPU qualification](docs/development/validation/http-deadlines-core-integration-2026-10-23.json).
 Actuator telemetry registration and projection are isolated from the HTTP
 transport in a C17 module. That module also owns HTTP metric handles and
 worker observation counters; the transport reports request and lifecycle
