@@ -1,5 +1,29 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R253 IQ2 shared-model128K comparison frozen
+
+`lie-q2-iq2-direct-commit-model128k-20261023-r253`,planSHA256
+`7a73f7685a1160781140ebba09230879e7a7ec4691cee2d684560ded1a1f6d43`,follows verified R251strong/release
+`ac89f696a139ef53ba316b67e3899a9c2745125fbe3ea14e765ec53daee58678`/
+`ac8c62772023e822ca084377a88bd741dd98c040747dfc554c398bb4ada6ee78`.
+First two2K/TG1traces verify actual48wide-IQ2 substitutions, unchanged native
+prefill/ARcounts and frozen actual HSA-loaded images before long performance
+work. Then two full128Kprocess warmups and four unprofiled original-Qwen-Q2
+C1AR corpuswalks PP2048/chunk2048/TG128,64depths2K..128K,ctx262273/YARN2,
+RAM0/liveOFF/SSD0/exact carried-prefix snapshots. Same reference R223 against
+R252 ordinary-prefill candidate; BN64/decode/MTP fallback stays native.
+
+CPU100C,eachcommand1200s,whole8400s; standing original-five-FD/GLM-off waivers,
+`leases=[]`,no held/released-lock claim. Freshboot/registry/KFD/modelstat/memory/
+profiler gates before stage; bounded owned groups, every command exit, complete
+hash/review/independentCPUreplay, strongclosure/release/two external scans.
+No remote build/model hash/change/conversion/install/tuning/globalcacheeviction/
+Harborpatch/foreigncleanup or futuregrant. CPU reviewer19negativecontrols and
+stage/plan17negativecontrols pass. This is a frozen plan, not admission or a
+new performance result. Selected normalR223 unchanged; MTPoptimizationpaused.
+[Plan/CPUvalidation](development/validation/qwen-iq2-direct-commit-model128k-plan-2026-10-23.json).
+
+
 ## October22 — R242 strongly closed, replayed and externally released
 
 Plan `089c54e1eb6361a6b98defa420c318190381e74f3483cf0eaad614686b2e81fc`
