@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R274 cold context-policy observations qualified
+
+The private context-policy bench/server now report copied owner choices and
+effective reader counters only at retirement. No phase/request/read observer
+or new GPUwait is inserted. Ten actual-owner cases pass in normal and sanitizer
+builds,20total:both frontier crossings,scope mismatch,repeated-row fallback,
+native/unconfigured paths,cancel and real EIO. Status/errno forwarding and
+requested versus effective counts remain separate. CPUpeak77.875Cunder98C.
+Actual runtime/table retirement calls link in both clients;the complete HIP
+module remains unchanged. The bench reuses the qualified post-main HSAimage
+bridge byte-for-byte. Source/static/CPU qualification only;no model work or
+performance/default claim. R02.scope4still awaits fresh prospective256Khistory.
+[Exact probe and client evidence](development/validation/qwen-context-retention-probe-2026-10-23.json).
+
 ## 2026-10-23 — R273 shared context-retention owner and clients qualified
 
 The private C17model owner now copies a policy derived from actual original

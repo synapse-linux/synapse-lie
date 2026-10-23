@@ -89,6 +89,17 @@ No failed test outcome is relabeled or hidden.
 
 ## Remaining admission
 
+R274adds qualification-only owner/reader retirement reports to both private
+clients. Ten actual-owner cases pass normally and with sanitizers,including
+both crossings,scope mismatch,minimum-unique fallback,cancellation and EIO.
+The two reports occur after cold owner/reader retirement only;there are no
+request/phase callbacks,per-read messages or added GPU synchronizations.
+They distinguish requested plan masks from effective limits and preserve real
+errors. Both linked HIPmodules remain identical. The bench additionally uses
+the already-qualified unchanged post-main loaded-image bridge. Peak CPU77.875C.
+[Exact probe source,20CPUchecks,links and bytes](../../../../../development/validation/qwen-context-retention-probe-2026-10-23.json).
+This closes the observation prerequisite,not actual model selection or speed.
+
 The next block is a fresh prospective original-model comparison of this exact
 selector over the entire advancing history through 256K, using PP2048/TG128,
 declared warmups and ABBA, fixed physical/native output vectors and unchanged
