@@ -11137,3 +11137,27 @@ progress primitive has8passing checks; actual remote integration and fresh
 continuation plan/live gates are still required. No benchmark/algorithm change,
 remote build/install/tuning/modelpayloadhash/mutation/foreigncleanup.
 [Preserved failure and partial recovery](development/validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json).
+
+
+## October23 — R270 remaining-three256K continuation frozen,not admission
+
+Only`lie-q2-row-phase-admission-model256k-20261023-r270`,planSHA256
+`976d5f813600df091487530f05a8afd0b131511de5d38484f5356a57c7cef86c`.
+Reuse immutable R269two declared full warmups/control-a after exact55hash/
+per-case CPU recovery;original failed receipts remain failed. Newscope only
+candidate-a,candidate-b,control-b:384new original-Qwen Q2C1AR frontiers through
+256K,PP2048/chunk2048/TG128,same binary/input/output/history/cache/snapshots,
+noMTP. The observation gap is explicit;no uninterrupted original-window claim.
+Owned progress journal survives receiver loss;actual model/review/journal errors
+stillstop. Five keeper-main CPU fixtures,50scope/prior/stage refusals,55combined
+reviewer refusals and91unchanged original case guards pass. Fifteen staged files,
+masked product preflights and exact frozen-plan CPU checks pass. No GPUinference
+is inferred from these fixtures.
+
+Fresh read-only predecessor is R269strongc84e2094/release701c1a50,registrySHA
+8191cc46b8f0699e1fd80b15c0621debd52526ea59416c6de0c233fe274dc0a8,
+KFDempty,boot/modelstat/tool hashes unchanged. Fresh live gates remain before
+stage. Limits2400s/modelcommand,8400swhole,600sreview,CPU100C. Standingoriginal-
+FD/GLM-offwaivers,leases=[],no lock claim or futuregrant. No remotebuild/install/
+tuning/modelhash/mutation/conversion/globalcacheflush/foreigncleanup. Thisplan
+isnotadmission,no current ownedGPUjob. [Frozenplan and CPUqualification](development/validation/qwen-row-phase-admission-model256k-continuation-plan-2026-10-23.json).

@@ -1584,7 +1584,7 @@ family closure,overall target completion or MTP work is implied.
 - [x] Price a different same-capacity admission axis using exact current C17and independent Python vectors at all128depths2K..256K,including all128ARanchors. Preserve all256policy/depth cells and the first-point ARloss.
 - [x] Implement the private C17cold policy:matching32768-row large prefill publishes2gram-range misses only;lookups accept every row and small/nonmatching work admits normally. No float format,output order,I/O mode,cache capacity,pool size or public ABI change.
 - [x] Pass32normal/32ASanUBSanLSan CTests,actual original-geometry private constructor binding,normal flag0machine-code/relocation neutrality,byte-identical R223parent reconstruction,shared bench/server callsites and unchanged complete HIPmodule.
-- [ ] Complete the actual OFF/ON model comparison:two declared full warmups/four ABBA PP2048/TG128walks through256K with exact saved physical/output IDs and cache/snapshot protocol. R269validates both warmups and control-a,including actual policy/counters/owned memory; observer BrokenPipe then stops the window. Candidate-a/candidate-b/control-b remain unstarted. Three successful case reviews/384frontiers/55hashes and separate CPU recovery0are retained;original strong/release stay failed. A fresh frozen continuation and observer integration are still required.
+- [ ] Complete the actual OFF/ON model comparison:two declared full warmups/four ABBA PP2048/TG128walks through256K with exact saved physical/output IDs and cache/snapshot protocol. R269validates both warmups and control-a,including actual policy/counters/owned memory; observer BrokenPipe then stops the window. Candidate-a/candidate-b/control-b remain unstarted. Three successful case reviews/384frontiers/55hashes and separate CPU recovery0are retained;original strong/release stay failed. R270now freezes the remaining3with journaled observer integration,5owner-main CPU cases,50scope/stage and55combined-review refusals;fresh live GPUadmission/timings remain pending.
 - [ ] Admit only the useful measured normal phase/context/resource envelope through the shared owner,including ordinaryAR and unchanged baseline guards. A serial address improvement is not automatic model performance eligibility.
 
 The address model has0.712%fewer PPmisses and8.203%fewer ARmisses with unchanged
@@ -1599,6 +1599,8 @@ hits212295to246683,readcalls-0.82949%,publications-51.35194%,identicalowned/
 peak5703976/6490408B. No t/s or separate actual phase-hit claim follows. Two
 external own-group/PID scans and KFD are empty;exact release is verified.
 Eight CPU observer-journal checks pass without changing the benchmark or
-numerical module. The new journal is not yet integrated into a frozen GPU
-window;this closes a CPU prerequisite,not the unchecked comparison/admission
-items. [Preserved failure and recovery](validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json).
+numerical module. R270integrates the journal in its frozen continuation keeper;
+actual lost-observer/child7/timeout/journal-fault CPUfixtures pass. This closes
+the CPU prerequisite,not the unchecked GPUcomparison/admission items.
+[Preserved failure and recovery](validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json),
+[frozen continuation](validation/qwen-row-phase-admission-model256k-continuation-plan-2026-10-23.json).

@@ -148,8 +148,10 @@ measured PP/AR performance.
 
 The qualification-only progress journal is now CPU-tested against lost console
 receivers without concealing actual child failures or authoritative journal
-errors. It is not yet integrated into a new frozen remote window. Continuing
-the missing measured arms requires that integration,CPU refusal checks and a
-fresh frozen scope/live admission pinned to the actual failed release. Normal
+errors. Completing the missing measured arms now has a
+[frozen R270continuation](../../../../../development/validation/qwen-row-phase-admission-model256k-continuation-plan-2026-10-23.json):
+the journal is integrated,5owner-main CPU fixtures/50scope and55combined-review
+refusals pass. Fresh live admission and actual missing-three timings remain
+pending,with the observation gap explicit and prior failed receipts preserved. Normal
 R223and the numerical module stay unchanged; MTPoptimizationpaused.
 [Complete partial result and actual closure](../../../../../development/validation/qwen-row-phase-admission-model256k-partial-2026-10-23.json).

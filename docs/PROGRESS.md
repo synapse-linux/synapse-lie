@@ -1,5 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R270 missing-three-case256K continuation frozen
+
+Plan`976d5f813600df091487530f05a8afd0b131511de5d38484f5356a57c7cef86c`
+reuses the three independently recovered R269cases read-only and executes only
+candidate-a,candidate-b,control-b:384new frontiers,PP2048/chunk2048/TG128,
+same private OFF/ON executable,physical/native output vectors and cache/snapshot
+protocol. The combined study retains two full process warmups and four ABBA
+walks;its observer gap/two-window provenance is explicit. R269failed receipts
+stay failed,missing local exits stay unknown. No new reference or promotion.
+
+The owner records progress into its own journal before optional console output;
+the final event precedes strong hashing. Five actual keeper-main CPU fixtures
+cover receiver loss during commands and after review,real child7,owned timeout
+and journal failure. Console loss permits completion;actual failures still stop
+and retire own groups. Twelve ownership/KFD/thermal/retirement functions and
+the model case builder remain byte/AST-identical. Fifty scope/prior/tar controls,
+fifteen-file stage and two masked product preflights pass;the combined reviewer
+rejects55new controls and retains91unchanged original case guards. Exact frozen
+plan intake and full six-case parser fixtures pass too. Constructed continuation
+arrays/timings in CPU fixtures are explicitly not GPU or performance evidence.
+
+Fresh read-only registry/KFD/modelstat lookup matches R269release701c1a50;
+GPU admission is still pending fresh live gates. Each new model command<=2400s,
+whole<=8400s,CPUreview<=600s,CPU100C. Standing original-FD/GLM-off waivers,
+leases=[],no lock claim,futuregrant:false. No new kernel/benchmark/math change,
+remote build/install/tuning/modelpayloadhash/mutation or foreigncleanup.
+NormalR223unchanged,MTPpaused,overall optimization goal remains open.
+[Frozen sources,exact prior binding and actual CPU evidence](development/validation/qwen-row-phase-admission-model256k-continuation-plan-2026-10-23.json).
+
 ## 2026-10-23 — R269 partial256K data recovered; observer failure retained
 
 Both full process warmups and the first measured control complete128frontiers
