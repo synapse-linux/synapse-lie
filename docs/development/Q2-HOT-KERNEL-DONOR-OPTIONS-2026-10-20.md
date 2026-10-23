@@ -1630,8 +1630,8 @@ whole-history/boundary/ARqualification remain the unchecked admission item.
 
 - [x] R02.scope1: implement immutable per-request retention delivery through the C17reader/staging owner. R272passes42normal/42sanitizer checks;all six normal/cold/service complete-object pairs are identical with the new flag0. No model selector or default is inferred.
 - [x] R02.scope2: R273 binds actual immutable model head offsets and authoritative prefill/frontier/configured width/registered preparation cohort in the shared C17owner. Native AR/MTP-admitted/vision/legacy/unsupported fallbacks, all128depth boundaries, lookahead crossing/scope mismatch, restore, cancellation and EIO pass69normal/69sanitizer checks. This is source/CPU qualification, not concurrent original-model performance admission.
-- [x] R02.scope3: R273 links both actual private model clients and verifies machine-code calls through shared C17configuration/scoped submission/staging/reader, unchanged complete HIPmodules and every unaffected archive member. Nine full C17object pairs and one full C++20provider pair are identical with flag0. Masked build-info/help pass; actual GPU policy selection is still unverified.
-- [ ] R02.scope4: fresh bounded original-model whole-history comparison through256K,including activation/deactivation and later ARcache effects;then separate normal-product admission against the retained reference.
+- [x] R02.scope3: R273 links both actual private model clients and verifies machine-code calls through shared C17configuration/scoped submission/staging/reader, unchanged complete HIPmodules and every unaffected archive member. Nine full C17object pairs and one full C++20provider pair are identical with flag0. Masked build-info/help pass. R275 additionally verifies actual model selection:60limited/68native plans and60effective reader limits in both measured ON arms,with original loaded images/output vectors.
+- [ ] R02.scope4: R275 completes the fresh bounded original-model whole256K comparison,including activation/deactivation and later ARcache effects:768points/104hashes,all commands/reviews/exact CPUreplay and external closure pass. The predeclared10K..128K PPgain2.449%has both pairs positive and is retained;256K PPregresses10.239%in both pairs. Attribute the later-history regression and qualify separate normal-product admission against the retained reference;this parent admission item remains open.
 
 These are substeps of the existing unchecked R02admission requirement,not new
 families or a renumbering of the16family roadmap. R272reads only owned CPU
@@ -1643,6 +1643,11 @@ R273completes scope2/scope3 only. Its private10K..128Kpolicy is derived from
 the retained R270descriptive cohort and actual GGUFoffset160000374,not half
 the padded table. Reader minimum1024distinct rows preserves repeated small
 work. No new model timing/default,altered numerical kernel or MTPwork follows.
-The next comparison must retain the complete256Khistory and ordinaryARguard;
-the parent R02admission checkbox stays open.
+R275retains the complete256Khistory and ordinaryARguard. Its wholePP+2.318%
+has opposite pair signs,while later-native ARregresses0.053298%in both
+aggregate pairs. No cause is assigned from whole-reader counters,no context
+is dropped or fitted after observing this result,and normalR223stays selected.
+The existing R02admission checkbox stays open;the next discriminator is
+actual readiness/service and later cache history,not another unchanged curve.
+[Complete prospective result and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md).
 [Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).

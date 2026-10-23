@@ -1,5 +1,39 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R275 complete context-retention comparison released
+
+All six fresh original-Qwen Q2 processes, their per-case checks, the frozen full
+review and foreground launcher/driver exit zero. The exact read-only CPU replay
+reproduces the remote review, with 104 hashes verified before/after. All 768
+actual points remain: 256 declared warmup points and 512 measured ABBA points.
+PP2048/chunk2048/TG128, physical 2K..256K, C1 AR, context262273/YARN2 and the
+original RAM0/liveOFF/SSD0/carried-snapshot protocol are unchanged. Both ON arms
+actually select 60 limited/68 native plans and 60 effective reader limits;
+native output vectors and actual loaded numerical images match.
+
+The predeclared 10K..128K cohort improves PP 2.449%, with both aggregate pairs
+positive (+1.869/+3.072%). This benefit is retained. Whole-history PP changes
++2.318%, but its pair signs differ (+5.900/-1.444%). At256K PP regresses 10.239%
+in both pairs; later-native AR changes -0.053298%, also with both aggregate
+pairs negative. The positive early-native AR cohort precedes any limited plan
+and is not attributed to this policy. No fitted winner-only gate, normal
+promotion or isolated storage/kernel cause follows. All individual slow and
+small-positive cells, phase rates, reader counters and separate process/
+snapshot costs are preserved. R02.scope4 still requires later-history
+attribution and separate normal-product admission; the 16 families and
+2300PP/37AR target remain open, MTP optimization paused.
+
+Strong3272182a07e7970f6c41bbde4b848aea7b4883bf59c85f3d5606bfca0bab226c;
+release4dc7d26a7668ef16420af6050f0f81264838fde48d3cacf271c7fa044c398f81.
+Two external owned PID/start/group scans and KFD are empty; boot, model metadata
+and exact registry receipts match. Standing original-five-FD waiver applies:
+leases=[], no held/released/reacquired lock claim or future grant. Local
+collection/replay/table/export peak94/95.25/92.125/88.75C under98C, GPU masked.
+No normal product, model, numerical module, benchmark or service is changed.
+
+[Complete table and admission limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md),
+[exact evidence and postprocessing](development/validation/qwen-context-retention-complete-model256k-2026-10-23.json).
+
 ## 2026-10-23 — R275 prospective context-retention256K comparison frozen
 
 The now-linked R273C17selector/R274cold-only reports have a fresh six-process

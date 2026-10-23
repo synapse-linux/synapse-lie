@@ -78,6 +78,7 @@ byte-for-byte; the complete HIP module in both binaries is unchanged:
 `dd022dc38b5a05980b7189b0ef84f4169c614f7ac19a3c83a8f527d3b1a38168`.
 Masked bench build-info and server help exit zero. This proves static linkage,
 not that a real GPU request has selected the new policy.
+The subsequent R275 comparison below separately verifies actual selection.
 
 Normal/sanitizer/object/client checks peak at 87.5/91.625/90.125/92.75 C CPU,
 under a 98 C guard, nice 10, at most two compiler jobs and GPU visibility masked.
@@ -100,16 +101,28 @@ the already-qualified unchanged post-main loaded-image bridge. Peak CPU77.875C.
 [Exact probe source,20CPUchecks,links and bytes](../../../../../development/validation/qwen-context-retention-probe-2026-10-23.json).
 This closes the observation prerequisite,not actual model selection or speed.
 
-The next block is a fresh prospective original-model comparison of this exact
-selector over the entire advancing history through 256K, using PP2048/TG128,
-declared warmups and ABBA, fixed physical/native output vectors and unchanged
-cache/snapshot protocol. It must verify requested-plan masks separately from
-effective reader limits, retain activation/deactivation and later AR effects,
-and include every positive and negative context. The old favorable interval is
-a hypothesis, not a fitted table of isolated winners.
+R275 now completes the fresh prospective original-model comparison over the
+entire advancing history through 256K: PP2048/TG128, two declared warmups and
+four ABBA walks, fixed physical/native output vectors and unchanged cache/
+snapshot protocol. All 768 points and 104 hashes verify; actual loaded images,
+requested-plan masks and effective reader limits pass in both measured ON arms.
+Each reports 60 limited/68 native plans and 60 effective limits, with no I/O or
+remaining-borrow faults. All commands, per-case/full reviews, exact saved-data
+CPU replay and external retirement pass.
+
+The predeclared 10K..128K PP benefit is +2.449%, with both aggregate pairs
+positive. It is retained. Whole-history PP is +2.318% with opposite pair signs;
+at 256K PP regresses 10.239% in both pairs. Later-native AR changes -0.053298%
+with both aggregate pairs negative. Native fallback after 128K has therefore
+not established the required whole-history guard. Every positive/negative
+context and separate load/snapshot/process cost remains.
 
 Normal-product admission against the retained selected reference remains open.
-No new GPU window, task-quality result, performance gain, MTP optimization or
-completion of the broader 16-family roadmap is claimed by this delivery.
+The next discriminator is actual readiness/service and later cache history;
+whole-reader counters do not attribute physical I/O or isolated phase wait.
+No fitted winner-only policy, normal promotion, task-quality result, MTP
+optimization or completion of the broader 16-family roadmap follows.
+
+[Complete prospective table, decision and exact closure evidence](ROW-CONTEXT-RETENTION-MODEL256K.md).
 
 [Exact sources, failed attempts, all checks, callsites and client hashes](../../../../../development/validation/qwen-context-retention-owner-2026-10-23.json).

@@ -1,5 +1,24 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R275 complete256K comparison externally released
+
+Only run lie-q2-row-context-retention-model256k-20261023-r275, frozen plan
+f97b26637b4cbe828582fd99c693dcfc74486f8505a8c78160fc4ef1b110c8bb.
+All six fresh model commands, per-case/full review and foreground launcher/
+driver exit0; unchanged saved-data CPU replay matches. All104 hashes and768
+points verify. Strong3272182a07e7970f6c41bbde4b848aea7b4883bf59c85f3d5606bfca0bab226c;
+release4dc7d26a7668ef16420af6050f0f81264838fde48d3cacf271c7fa044c398f81
+at2026-10-23T19:06:35.746325Z. Two external own PID/start/group scans and KFD
+are empty; exact boot/model metadata/registry receipts match. Standing original
+five-FD waiver: leases=[], no acquired/held/released/reacquired lock claim.
+No owned GPU job, waiter, reservation or future grant remains; another window
+requires fresh scope and live admission. No new window is frozen or admitted.
+
+10K..128K PP improves2.449% in both aggregate pairs, but256K PP regresses
+10.239% in both pairs. NormalR223 remains unchanged, MTP paused, broader work
+open. No model hash/mutation, remote build/install/tuning, service or foreign
+cleanup. [All results and exact closure evidence](development/validation/qwen-context-retention-complete-model256k-2026-10-23.json).
+
 ## October23 — R275 prospective context-retention256K scope frozen
 
 Only `lie-q2-row-context-retention-model256k-20261023-r275`, plan SHA256
