@@ -24,7 +24,9 @@ The private [HC-down tile](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/
 The private [SSM token-reuse variant](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-TOKEN-REUSE.md)
 also passes full GPU numerical checks and independent replay but raises
 complete-operator latency9.984%, despite halving logical weight-load payload.
-It remains unselected; no model-throughput gain is claimed.
+The separate [register-owned SSM operand](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-REGISTER-A.md)
+removes A LDS traffic but raises complete latency8.510%, also with exact GPU
+outputs. Both remain unselected; no model-throughput gain is claimed.
 
 The private [query-pair indexer](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-QUERY-PAIR.md)
 passes exact full score/mask and graph checks with independent saved-array

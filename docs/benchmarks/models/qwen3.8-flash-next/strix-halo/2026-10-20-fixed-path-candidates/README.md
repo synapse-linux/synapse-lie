@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-[Register-owned SSM A](SSM-REGISTER-A.md): implemented with the native geometry,
-global payload, decode count and convolution. CPU/static checks pass; LDS falls
-48to36KiB, VGPR220to234, no scratch/spills. GPU numerical/timing and actual-
-model admission remain unverified; normalR223 stays selected.
+[Register-owned SSM A](SSM-REGISTER-A.md): full GPU arrays/FP64/graphs and exact
+independent replay pass,21hashes and external closure verify. Native geometry,
+global payload, decode count and convolution remain. LDS falls48to36KiB but
+complete latency rises4.749to5.154ms(+8.510%),0/6favorable pairs. It remains
+private; normalR223 stays selected. Broader routed/fragment work stays open.
 
 [SSM token-tile reuse](SSM-TOKEN-REUSE.md): full GPU arrays/FP64/graphs and
 independent CPU replay pass,21hashes and external closure verify. The zero-

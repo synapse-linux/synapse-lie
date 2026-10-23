@@ -1,5 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## October23 — Register-owned SSM A exact but slower; routed work next
+
+R248 completes11cases/22full array pairs/44FP64witnesses,22corruption controls,
+19binding refusals,3changed-input graph continuations and48timed full-output
+checks. Complete projection-plus-boundary latency rises4.749428to5.153593ms
+(+8.5098%),0/6favorable pairs. All eight pairs and both warmups remain. Less
+LDS traffic/allocation did not improve this delivery design; no counter assigns
+the loss to exchange issue, coalescing, registers or a hardware ceiling.
+
+All21hashes verify and exact independent GPU-masked CPU replay checks2.400GB
+per arm. The1.463GBgzip remains remotely retained. Workload/review/launcher/
+external verifier exit0; strong951785cb/release5ae4f045 at23:57:44UTC. Two
+external owned PID/start/group scans are empty, KFD empty, model metadata/boot
+and registry receipts unchanged. CPU81.875C/GPU48C, standing original-five-FD/
+GLM-off waivers without lock claims; no ports/BPF/future grant. No owned job
+or next admitted/frozen window remains. NormalR223 and prior compatible
+improvements are unchanged; this private variant is not promoted.
+
+The next priority shifts to existing P02 routed-fragment reuse using real
+reached shapes and priced decode/delivery costs. The retained same-module2K
+profile attributes391.404msto routed experts. Broader P01/P05/R02/P07, all16
+families and2300PP/37AR remain open; MTP optimization stays paused.
+[Full measured result and static costs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-REGISTER-A.md).
 ## October23 — Register-owned SSM A delivery implemented; GPU gate pending
 
 R247 implements the distinct P01 delivery axis after the wider-token negative.

@@ -10745,3 +10745,36 @@ original-five-FD/GLM-off waivers entail no lock ownership/release claim.
 No owned GPU job, waiter, reservation or future grant remains. No following
 window is frozen or admitted. The private exact variant loses complete timing
 9.9836%and is not promoted; normalR223 stays selected.
+
+
+## October23 — R248 register-owned SSM A synthetic qualification
+
+Frozen label`lie-q2-ssm-register-a-20261023-r248`, plan SHA256`36f02fee71ef2de07b748df65583865e4805eb5c24759999419ba957c2d4b9c1`,
+source commit719070108. The verified R246 strong/release remains the exact
+registry predecessor; read-only boot/modelstat/KFD/memory checks pass and repeat
+before stage. Standing original-five-FD/GLM-off waivers apply: leases=[],
+owner-waived-five-fds, no held/released-lock claim or future grant.
+
+One synthetic command<=900s,whole<=2400s,CPU100C. Same original-Q8/F16 SSM
+shape16384x2560, native256x128/K64/eight-wave geometry; only decoded A delivery
+uses register ownership/exchange. Exact full arrays/FP64/graphs/tails/refusals
+precede complete projection-plus-boundary timing, all slow samples retained.
+No inference/modelhash/modelchange, remote build/install/tuning, global cache
+eviction, port/BPF/service or foreign cleanup. Source/fixture/static/normal/
+sanitizer and actual runner/stage/preflight checks pass; GPU qualification is
+pending. Collection/hash, independent CPU review, owned-group strong closure,
+release and external verification are required. NormalR223 stays selected.
+
+R248 FINE: workload, frozen review and actual launcher exit0. All21artifact
+hashes and exact independent GPU-masked CPU replay pass. Strong closure SHA256
+`951785cb2e3e705a18be0438cf123efe742607929af1641e1e2d1a06e4ea42c6`;
+release SHA256
+`5ae4f045463743dfe5056d238a41c30f0256c0bf81b52f6ff151c32f366e90fe`
+at2026-10-22T23:57:44.306852+00:00. Two independent external scans find the
+two owned PID/start/groups absent, KFD empty, model metadata and boot unchanged,
+exact plan/strong/release and registry receipts matching. CPU/GPU peaks
+81.875/48Cstay below100C. Original-five-FD/GLM-off waivers imply no lock
+ownership/release claim. Ports and BPF are outside scope. No owned job, waiter,
+reservation or future grant remains; no next window is frozen or admitted.
+The exact private variant regresses complete timing8.5098%and is not promoted;
+normalR223 stays selected.

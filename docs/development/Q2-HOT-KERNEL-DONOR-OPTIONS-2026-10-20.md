@@ -1427,8 +1427,8 @@ without repeating this wider-token geometry as a new hypothesis.
 
 - [x] Price the actual normal SSM and prove native-geometry A fetch/fragment ownership, unchanged Q8 decode count/global payload and ordered K16 products.
 - [x] Implement register-owned A with the original B lookahead/LDS, matrix geometry and output convolution; qualify byte-identical23normal bodies/11host entries, actual fixture binding, zero-scratch234VGPR/36864LDS image and all five normal/three sanitizer CTests. Share the private C17 binding without changing the old qualifier contracts.
-- [ ] Qualify complete GPU arrays/FP64/graphs/tails before complete projection-plus-boundary timing, preserving all slow pairs and independent closure/replay.
-- [ ] If useful, connect the actual shared model selector and historical PP2048/TG128 through128K qualification with ordinaryAR guards; otherwise retain the exact scope and continue the broader P01 mechanism.
+- [x] R248 qualifies complete GPU arrays/FP64/graphs/tails, all48timed outputs and complete projection-plus-boundary timing:11cases/22arraypairs/44FP64witnesses,21hashes and identical independent replay/external closure. Latency4.749428to5.153593ms(+8.5098%),0/6favorable pairs; this candidate's normal admission is resolved negatively.
+- [ ] Deliver a useful broader P01/P02 operand/fragment mechanism through actual shared model selection and historical PP2048/TG128 through128K qualification with ordinaryAR guards. This exact register-A implementation does not satisfy the gate; next prioritize reached routed experts rather than another small SSM retile.
 
 This retains the existing P01 family and ordinaryAR/MTP boundaries. Logical
 LDS-byte removal does not predict speed; register exchanges and live ranges
