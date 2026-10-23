@@ -1,5 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — 256K traces complete; cross-stream observer ordering corrected
+
+R261 runs256original-model TG1diagnostic points through256K; both model
+commands exit0. The frozen candidate wrapper exits1because its checker hashes
+global GPU-start order across parallel streams. Warmups and PP2048/TG128
+measurements do not start. Actual launcher/driver exit1is retained;41hashes,
+owned strong retirement/release and two independent external scans pass.
+
+Read-only replay identifies three changed global phase orderings,with identical
+launch-name/geometry multisets and FIFO dispatch sequences within every
+agent/queue/stream at all128frontiers. All128diagnostic outputs and loaded
+native/new images match. There are4656newcalls only64K..256K,and none in AR.
+Independent corrected stream-order checks pass31negative trace/protocol controls;
+the separate six-process performance checker passes21negative controls. No
+kernel,model,precision,source binary or saved failure is changed. Selected
+target latency falls2.646%across97/97eligible diagnostic contexts; no model
+throughput or task-quality gain is inferred.
+
+R262prepares only the missing full256Kprocess warmups/ABBA,768newpoints,
+reusing those256hash-verified diagnostics. No repeated diagnostic inference;
+normalR223 unchanged,MTPpaused. [Failure, actual binding and recovery boundary](development/validation/qwen-iq2-context-model256k-gate-failure-2026-10-23.json).
+
 ## 2026-10-23 — requested 256K interval extension prepared
 
 R260 extends only the private shared IQ2 eligibility ceiling from128K to256K;

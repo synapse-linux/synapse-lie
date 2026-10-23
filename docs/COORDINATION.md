@@ -1,5 +1,28 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R262 missing 256K throughput scope frozen
+
+Only `lie-q2-iq2-context-commit-model256k-20261023-r262`, plan SHA256
+`f5169dcd5e827b1bbcbe146656184f964df10cc87fa1d32e99353cee69158014`.
+Same R223normal/R260private binaries and original physical IDs, unchanged
+64K..256Kinclusive host selector and numerical module. Reuse256closed R261
+diagnostic points after independently checked per-stream FIFO/name/geometry,
+exact outputs/loaded images and31negative controls. Original wrapper exit1
+is retained. No diagnostic inference rerun. The new scope is two declared
+full256Kprocess warmups then four PP2048/TG128 C1AR ABBA walks:768newpoints.
+All128full output vectors must match current native control and prior first
+diagnostic tokens.21negative performance controls and frozen executable-stage
+roundtrip pass. CPU100C,2400s/command,14400swhole; no automatic promotion.
+
+Predecessor is the released R261failure above: strong`a70071270bfb99f91845c0b819ad181ff71b852bb8ff3e62f336fcff48d1f4d5`,
+release`9bfae1162a7015f83da88dafff6f9555f3bcb18b7ad39125c665a7f6343881dc`.
+Fresh registry/boot/KFD/modelstat/memory/profiler/CPU gates remain beforestage.
+Standing original-five-FD/GLM-off waivers apply,`leases=[]`,no lock claim.
+Bounded own groups,collection/hash/frozen review/strong retirement/release,
+two external scans and exact CPUreplay. No build/install/tuning/modelhash or
+mutation/globalcacheeviction/foreigncleanup/futuregrant. MTPpaused.
+This plan is not GPUadmission. [Portable plan](development/validation/qwen-iq2-context-model256k-performance-plan-2026-10-23.json).
+
 ## October23 — R261 stopped at frozen observer gate; fully released
 
 Both original-model diagnostic walks through256K exit0. The candidate wrapper

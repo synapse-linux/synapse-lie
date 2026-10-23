@@ -11,9 +11,13 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
 - [x] R260 user-requested extension of the private interval ceiling to256K:
   shared host eligibility, exact boundaries/capacity, CPU/sanitizer checks and
   unchanged numerical-module audit pass. NormalR223 remains unchanged.
-- [ ] R261 actual128frontier selection/output qualification through256K,
-  followed by full256K PP2048/TG128 warmups/ABBA, independent replay and external
-  release. CPU protocol preparation passes; no256K GPU result is claimed yet.
+- [x] R261 actual128frontier selection/output qualification through256K:
+  both model exits0,256diagnostic points,41hashes,external retirement pass.
+  Original frozen wrapper1for cross-stream GPU-start-order hashing is preserved;
+  independent per-stream FIFO/geometry replay and31bad-protocol controls pass.
+- [ ] R262 full256K PP2048/TG128 warmups/ABBA, independent replay and external
+  release:768newpoints planned, reusing the256retained diagnostics. No model
+  throughput result or normal admission is claimed yet.
 
 - [x] Shared C17 physical-frontier eligibility, restored-prefix/capacity and
   overflow checks; normal CPU and ASan/UBSan/LSan qualification.
