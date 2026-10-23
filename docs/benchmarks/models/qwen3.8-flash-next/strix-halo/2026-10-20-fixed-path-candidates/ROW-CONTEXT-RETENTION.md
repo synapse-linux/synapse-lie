@@ -141,4 +141,13 @@ controls; actual model observation remains pending at this checkpoint.
 R02.scope4 and normal admission remain open.
 [Exact diagnostic scope and qualification](ROW-CONTEXT-READINESS-MODEL256K.md).
 
+R277 then completes both actual256Kdiagnostic walks:all256clockpackets,48hashes,
+native inputs/outputs/images and exact CPUreplay pass. The later-native PP
+shift558.035ms per point tracks reader-ready558.990ms; owner resume stays
+below36.829us. This closes actual observer selection and reader-versus-owner
+attribution for this diagnostic. It does not distinguish physicalIO,codec,
+workspace,reclaim or scheduling,or establish that the policy causes the
+service shift. R275's midrange benefit remains retained; normal and full
+history admission stay open. [Actual data and limits](ROW-CONTEXT-READINESS-MODEL256K-RESULT.md).
+
 [Exact sources, failed attempts, all checks, callsites and client hashes](../../../../../development/validation/qwen-context-retention-owner-2026-10-23.json).

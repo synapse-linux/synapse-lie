@@ -1,5 +1,21 @@
 # DS4 / synapse-lie coordination
 
+## October23 — R277 completed and externally released
+
+Only lie-q2-row-context-readiness-model256k-20261023-r277, plan
+415ec89f665f0562ec82736b0780fd89a834b9202624dbc93c0bbc59d8d6b7d7.
+Both actual model commands/per-case/full reviews and foreground launcher/
+driver exit0; exact CPUreplay0 and48hashes verified. Strong SHA256
+7df73e12a62e0ee94c7967d8ad04885003e75ebe87f4d59b50e5188e4ba572f4;
+releasecf17ef7470658586c2af3c0d2d9380e725db86e7a7235d75302003eac4ddef27
+at2026-10-23T21:00:48.836299Z. Two external ownPID/start/group scans are empty,
+KFDempty,boot/model metadata and exact registry receipts match. No current
+owned .157stage/job/waiter/reservation/futuregrant. Standing originalfiveFD
+waiver:leases=[],no acquired/held/released/reacquired lockclaim. Any later
+window requires a new frozen scope and fresh live gates. No new window is
+frozen or admitted. Normalproduct unchanged,MTPpaused,optimization goal open.
+[Actual observations and closure evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K-RESULT.md).
+
 ## October23 — R277 admitted; R278 HTTP qualification is CPU-only
 
 R277 plan415ec89f665f0562ec82736b0780fd89a834b9202624dbc93c0bbc59d8d6b7d7

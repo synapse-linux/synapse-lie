@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Context-retention readiness diagnostic through 256K
 
+The actual model diagnostic is now complete, verified and externally released.
+All256records and48artifact hashes pass with exact CPUreplay. Mean later-native
+reader-ready shifts+558.990ms per point alongside corePP+558.035ms; owner resume
+never exceeds36.829us. Normal admission and the underlying service mechanism
+remain open. [Complete observations, curves and receipts](ROW-CONTEXT-READINESS-MODEL256K-RESULT.md).
+The frozen preparation checkpoint below remains historical.
+
 R277 qualifies and freezes the next attribution experiment inside R02.scope4.
 Original-model execution is pending at this checkpoint. The supported R275
 10K..128K prefill benefit remains retained; its later-history regression and

@@ -1,5 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## 2026-10-23 — R277 full256K readiness observation completed and released
+
+Both original-model walks, per-case/full reviews and foreground launcher/
+driver exit0. The exact read-only CPU replay matches;48hashes verify before/
+after. All256actual snapshot records match the original core fields, physical
+prefixes/native outputs and loaded numerical images. No model/default/numerical
+change or ABBA-speed/quality claim. Canonical C1AR/PP2048/chunk2048/TG128,
+2K..256K,ctx262273YARN2 and original RAM0/liveOFF/SSD0/snapshot protocol remain.
+
+At130K..256K, mean reader-ready grows594.300to1153.290ms while corePP grows
+2147.969to2706.004ms. At10K..128K, reader-ready falls57.707ms and PP57.441ms.
+At256K reader-ready grows84.868ms and PP81.610ms, with equal between-snapshot
+31756reads/10161920encoded bytes/2100hits. Owner resume is12.030/11.880us at
+256K and never exceeds36.829us. This localizes the observed timing shift within
+read service rather than seconds of owner resumption. It does not identify
+physical IO/codec CPU/workspace/reclaim/scheduling or prove that retention,
+rather than process/file history, causes slower service. Overlapping times
+are not subtracted into isolated GPU/IO. R275midrangegain remains retained;
+normal admission and existingR02physical-service remedy remain open.
+
+Strong7df73e12a62e0ee94c7967d8ad04885003e75ebe87f4d59b50e5188e4ba572f4;
+releasecf17ef7470658586c2af3c0d2d9380e725db86e7a7235d75302003eac4ddef27
+at21:00:48.836299UTC. Two external ownedPID/start/group scans and KFD empty;
+boot/modelstat/registry receipts match. StandingfiveFDwaiver,leases=[],no
+lockclaim/no futuregrant. No active job remains fromR277. CPUreplay/analysis/
+export peak93.25/83.375/91.5C under98C,GPUmasked,nice10. MTPpaused;all16families/
+2300PP/37AR goal open. No unchanged fullcurve rerun is implied.
+[All256observations, curves and exact limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K-RESULT.md),
+[source/reviews/exits/receipts](development/validation/qwen-context-readiness-model256k-2026-10-23.json).
+
 ## 2026-10-23 — R278 shared HTTP receive deadline corrected independently
 
 The first-party MIT C17fix37dc8c5018cff9c30150072fab762244889d23da is integrated

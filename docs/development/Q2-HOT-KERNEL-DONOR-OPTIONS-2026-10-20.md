@@ -1664,6 +1664,16 @@ five actual-keeper CPUmocks passing. All ownership functions and eight original
 input/output/policy/image review functions remain AST-identical. Actual model
 clock observations are pending;no two-walk speed or normal-promotion claim.
 [Frozen readiness diagnostic](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K.md).
+R277 now completes actual model observation:256validsnapshotpackets,48hashes,
+all native physical/output vectors/images and exact saved-review CPUreplay.
+Later-native mean PP+558.035ms tracks reader-ready+558.990ms; maximum owner
+resume36.829us. The observed delay is within readservice,not seconds of stage
+owner resumption. PhysicalIO/codec/workspace/reclaim/scheduling and retention
+versus process/file-history causality remain unproved. Do not repeat an
+unchanged curve or promote the private256Kcapacitypolicy. A prospective normal
+resource/phase/context envelope remains inside existingR02.scope4; full256K
+service work and all16families/targets stay open. MTPpaused.
+[Actual clock curves and complete data](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-READINESS-MODEL256K-RESULT.md).
 [Saved-data audit and qualified observation method](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PREPARATION-SNAPSHOT-OBSERVER.md).
 [Complete prospective result and limits](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION-MODEL256K.md).
 [Shared owner,actual client bindings and exact remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-CONTEXT-RETENTION.md).
